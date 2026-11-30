@@ -1,848 +1,842 @@
 ---
-title: Environment Variables
-description: Every OpenSRE setting you can put in the environment or a .env file.
+title: 环境变量
+description: OpenSRE 所有可通过环境变量或 .env 文件设置的配置项。
 ---
 
-All configuration options for OpenSRE can be set via environment variables. This page provides a complete reference.
+OpenSRE 的所有配置项均可通过环境变量设置。本页提供完整参考。
 
-## Secret storage
+## 密钥存储
 
-Environment variables are checked first. Credentials you enter through
-`opensre onboard` for LLM setup, or through `opensre integrations setup` for
-tools, are written to `.env` and to an owner-only file at
-`~/.opensre/credentials.json` (mode `0600`). OpenSRE
-does not write secrets to the OS keychain.
+系统会优先检查环境变量。通过 `opensre onboard` 进行 LLM 设置、或通过 `opensre integrations setup` 设置工具时输入的凭证，会写入 `.env` 以及仅限所有者访问的文件 `~/.opensre/credentials.json`（权限为 `0600`）。OpenSRE 不会将密钥写入操作系统钥匙串。
 
-A value in the process environment or a local `.env` file wins over the
-credentials file. Keep `.env` out of source control.
+进程环境或本地 `.env` 文件中的值优先于凭证文件。请勿将 `.env` 纳入版本控制。
 
-Want credentials only from the environment, never on disk? Set
-`OPENSRE_DISABLE_KEYRING=1` and export everything yourself.
+希望凭证只来自环境、完全不离盘？设置 `OPENSRE_DISABLE_KEYRING=1` 并自行导出所有变量。
 
-## LLM providers
+## LLM 提供商
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `LLM_PROVIDER` | `anthropic` | Which LLM backend to use — see [LLM providers](/platform/llm-providers) |
-| `LLM_MAX_TOKENS` | `4096` | Max tokens for LLM responses |
-| `OPENSRE_LLM_TRANSPORT` | `sdk` | `sdk` (native SDKs) or `litellm` |
-| `OPENSRE_LLM_NATIVE_STRUCTURED_OUTPUT` |  | Opt-in provider-native structured outputs (`1`/`true`) |
+| `LLM_PROVIDER` | `anthropic` | 使用哪个 LLM 后端——参见 [LLM 提供商](/platform/llm-providers) |
+| `LLM_MAX_TOKENS` | `4096` | LLM 响应的最大 token 数 |
+| `OPENSRE_LLM_TRANSPORT` | `sdk` | `sdk`（原生 SDK）或 `litellm` |
+| `OPENSRE_LLM_NATIVE_STRUCTURED_OUTPUT` |  | 可选启用提供商原生结构化输出（`1`/`true`） |
 
 <AccordionGroup>
   <Accordion title="Anthropic">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `ANTHROPIC_API_KEY` |  | API key for Anthropic |
-| `ANTHROPIC_REASONING_MODEL` |  | Model for reasoning tasks |
-| `ANTHROPIC_TOOLCALL_MODEL` |  | Model for tool calling |
+| `ANTHROPIC_API_KEY` |  | Anthropic 的 API 密钥 |
+| `ANTHROPIC_REASONING_MODEL` |  | 用于推理任务的模型 |
+| `ANTHROPIC_TOOLCALL_MODEL` |  | 用于工具调用的模型 |
 
 
   </Accordion>
 
   <Accordion title="OpenAI">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENAI_API_KEY` |  | API key for OpenAI |
-| `OPENAI_REASONING_MODEL` |  | Model for reasoning tasks |
-| `OPENAI_TOOLCALL_MODEL` |  | Model for tool calling |
+| `OPENAI_API_KEY` |  | OpenAI 的 API 密钥 |
+| `OPENAI_REASONING_MODEL` |  | 用于推理任务的模型 |
+| `OPENAI_TOOLCALL_MODEL` |  | 用于工具调用的模型 |
 
 
   </Accordion>
 
   <Accordion title="OpenRouter">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENROUTER_API_KEY` |  | API key for OpenRouter |
-| `OPENROUTER_MODEL` |  | Shared model for all tasks |
-| `OPENROUTER_REASONING_MODEL` |  | Override model for reasoning |
-| `OPENROUTER_TOOLCALL_MODEL` |  | Override model for tool calling |
+| `OPENROUTER_API_KEY` |  | OpenRouter 的 API 密钥 |
+| `OPENROUTER_MODEL` |  | 所有任务共用的模型 |
+| `OPENROUTER_REASONING_MODEL` |  | 覆盖推理任务使用的模型 |
+| `OPENROUTER_TOOLCALL_MODEL` |  | 覆盖工具调用使用的模型 |
 
 
   </Accordion>
 
   <Accordion title="TrustedRouter">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `TRUSTEDROUTER_API_KEY` |  | API key for TrustedRouter |
-| `TRUSTEDROUTER_MODEL` |  | Shared model for all tasks |
-| `TRUSTEDROUTER_REASONING_MODEL` |  | Override model for reasoning |
-| `TRUSTEDROUTER_TOOLCALL_MODEL` |  | Override model for tool calling |
+| `TRUSTEDROUTER_API_KEY` |  | TrustedRouter 的 API 密钥 |
+| `TRUSTEDROUTER_MODEL` |  | 所有任务共用的模型 |
+| `TRUSTEDROUTER_REASONING_MODEL` |  | 覆盖推理任务使用的模型 |
+| `TRUSTEDROUTER_TOOLCALL_MODEL` |  | 覆盖工具调用使用的模型 |
 
 
   </Accordion>
 
   <Accordion title="DeepSeek">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `DEEPSEEK_API_KEY` |  | API key for DeepSeek |
-| `DEEPSEEK_MODEL` |  | Shared model for all tasks |
-| `DEEPSEEK_REASONING_MODEL` |  | Override model for reasoning |
-| `DEEPSEEK_TOOLCALL_MODEL` |  | Override model for tool calling |
+| `DEEPSEEK_API_KEY` |  | DeepSeek 的 API 密钥 |
+| `DEEPSEEK_MODEL` |  | 所有任务共用的模型 |
+| `DEEPSEEK_REASONING_MODEL` |  | 覆盖推理任务使用的模型 |
+| `DEEPSEEK_TOOLCALL_MODEL` |  | 覆盖工具调用使用的模型 |
 
 
   </Accordion>
 
   <Accordion title="Google Gemini">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `GEMINI_API_KEY` |  | API key for Google Gemini |
-| `GEMINI_MODEL` |  | Shared model for all tasks |
-| `GEMINI_REASONING_MODEL` |  | Override model for reasoning |
-| `GEMINI_TOOLCALL_MODEL` |  | Override model for tool calling |
+| `GEMINI_API_KEY` |  | Google Gemini 的 API 密钥 |
+| `GEMINI_MODEL` |  | 所有任务共用的模型 |
+| `GEMINI_REASONING_MODEL` |  | 覆盖推理任务使用的模型 |
+| `GEMINI_TOOLCALL_MODEL` |  | 覆盖工具调用使用的模型 |
 
 
   </Accordion>
 
   <Accordion title="NVIDIA">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `NVIDIA_API_KEY` |  | API key for NVIDIA NIM |
-| `NVIDIA_MODEL` |  | Shared model for all tasks |
-| `NVIDIA_REASONING_MODEL` |  | Override model for reasoning |
-| `NVIDIA_TOOLCALL_MODEL` |  | Override model for tool calling |
+| `NVIDIA_API_KEY` |  | NVIDIA NIM 的 API 密钥 |
+| `NVIDIA_MODEL` |  | 所有任务共用的模型 |
+| `NVIDIA_REASONING_MODEL` |  | 覆盖推理任务使用的模型 |
+| `NVIDIA_TOOLCALL_MODEL` |  | 覆盖工具调用使用的模型 |
 
 
   </Accordion>
 
   <Accordion title="MiniMax">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `MINIMAX_API_KEY` |  | API key for MiniMax |
-| `MINIMAX_MODEL` |  | Shared model for all tasks |
-| `MINIMAX_REASONING_MODEL` |  | Override model for reasoning |
-| `MINIMAX_TOOLCALL_MODEL` |  | Override model for tool calling |
+| `MINIMAX_API_KEY` |  | MiniMax 的 API 密钥 |
+| `MINIMAX_MODEL` |  | 所有任务共用的模型 |
+| `MINIMAX_REASONING_MODEL` |  | 覆盖推理任务使用的模型 |
+| `MINIMAX_TOOLCALL_MODEL` |  | 覆盖工具调用使用的模型 |
 
 
   </Accordion>
 
   <Accordion title="Groq">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `GROQ_API_KEY` |  | API key for Groq |
-| `GROQ_MODEL` |  | Shared model for all tasks |
-| `GROQ_REASONING_MODEL` |  | Override model for reasoning |
-| `GROQ_TOOLCALL_MODEL` |  | Override model for tool calling |
+| `GROQ_API_KEY` |  | Groq 的 API 密钥 |
+| `GROQ_MODEL` |  | 所有任务共用的模型 |
+| `GROQ_REASONING_MODEL` |  | 覆盖推理任务使用的模型 |
+| `GROQ_TOOLCALL_MODEL` |  | 覆盖工具调用使用的模型 |
 
 
   </Accordion>
 
   <Accordion title="Azure OpenAI">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `AZURE_OPENAI_BASE_URL` |  | Azure OpenAI resource URL (`https://<resource>.openai.azure.com`) |
-| `AZURE_OPENAI_API_KEY` |  | API key for Azure OpenAI |
-| `AZURE_OPENAI_API_VERSION` | `2024-10-21` | Azure OpenAI API version |
-| `AZURE_OPENAI_MODEL` |  | Shared deployment name for all slots |
-| `AZURE_OPENAI_REASONING_MODEL` | `gpt-5.4-mini` | Deployment for reasoning tasks |
-| `AZURE_OPENAI_CLASSIFICATION_MODEL` | `gpt-5.4-mini` | Deployment for classification |
-| `AZURE_OPENAI_TOOLCALL_MODEL` | `gpt-5.4-mini` | Deployment for tool calling |
+| `AZURE_OPENAI_BASE_URL` |  | Azure OpenAI 资源 URL（`https://<resource>.openai.azure.com`） |
+| `AZURE_OPENAI_API_KEY` |  | Azure OpenAI 的 API 密钥 |
+| `AZURE_OPENAI_API_VERSION` | `2024-10-21` | Azure OpenAI API 版本 |
+| `AZURE_OPENAI_MODEL` |  | 所有槽位共用的部署名称 |
+| `AZURE_OPENAI_REASONING_MODEL` | `gpt-5.4-mini` | 用于推理任务的部署 |
+| `AZURE_OPENAI_CLASSIFICATION_MODEL` | `gpt-5.4-mini` | 用于分类的部署 |
+| `AZURE_OPENAI_TOOLCALL_MODEL` | `gpt-5.4-mini` | 用于工具调用的部署 |
 
 
   </Accordion>
 
   <Accordion title="Amazon Bedrock">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `BEDROCK_REASONING_MODEL` |  | Model for reasoning tasks |
-| `BEDROCK_TOOLCALL_MODEL` |  | Model for tool calling |
-| `BEDROCK_CLASSIFICATION_MODEL` | `us.anthropic.claude-sonnet-4-6` | Model for classification |
+| `BEDROCK_REASONING_MODEL` |  | 用于推理任务的模型 |
+| `BEDROCK_TOOLCALL_MODEL` |  | 用于工具调用的模型 |
+| `BEDROCK_CLASSIFICATION_MODEL` | `us.anthropic.claude-sonnet-4-6` | 用于分类的模型 |
 
 
   </Accordion>
 
   <Accordion title="Google Vertex AI">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `VERTEX_AI_PROJECT` |  | GCP project ID (required for Vertex) |
-| `VERTEX_AI_LOCATION` | `us` | Vertex AI US multi-region; use a model-supported location |
-| `VERTEX_AI_REASONING_MODEL` | `gemini-3.8-flash` | Model for reasoning |
-| `VERTEX_AI_TOOLCALL_MODEL` | `gemini-3.5-flash-lite` | Model for tool calling |
-| `VERTEX_AI_CLASSIFICATION_MODEL` | `gemini-3.8-flash` | Model for classification |
-| `VERTEX_AI_MODEL` |  | Shared model override for all slots |
+| `VERTEX_AI_PROJECT` |  | GCP 项目 ID（使用 Vertex 时必填） |
+| `VERTEX_AI_LOCATION` | `us` | Vertex AI 美国多区域（multi-region）；请使用模型支持的区域 |
+| `VERTEX_AI_REASONING_MODEL` | `gemini-3.8-flash` | 用于推理的模型 |
+| `VERTEX_AI_TOOLCALL_MODEL` | `gemini-3.5-flash-lite` | 用于工具调用的模型 |
+| `VERTEX_AI_CLASSIFICATION_MODEL` | `gemini-3.8-flash` | 用于分类的模型 |
+| `VERTEX_AI_MODEL` |  | 覆盖所有槽位共用的模型 |
 
 
   </Accordion>
 
-  <Accordion title="Ollama (Local)">
+  <Accordion title="Ollama（本地）">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OLLAMA_MODEL` | `llama3.2` | Model name in Ollama |
-| `OLLAMA_HOST` | `http://localhost:11434` | Ollama server URL |
+| `OLLAMA_MODEL` | `llama3.2` | Ollama 中的模型名称 |
+| `OLLAMA_HOST` | `http://localhost:11434` | Ollama 服务器 URL |
 
 
   </Accordion>
 
 </AccordionGroup>
 
-## LLM Reasoning Effort
+## LLM 推理力度（Reasoning Effort）
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENSRE_REASONING_EFFORT` |  | Effort for extended-thinking models: `low`, `medium`, `high`, or `xhigh`. Unset keeps the provider default, except GPT-6.1 Sol and GPT-6.2 Sol on the native OpenAI SDK and Codex, which send `xhigh` (extra high) |
+| `OPENSRE_REASONING_EFFORT` |  | 扩展思考（extended-thinking）模型的推理力度：`low`、`medium`、`high` 或 `xhigh`。未设置时保持提供商默认值；例外是在原生 OpenAI SDK 与 Codex 上的 GPT-6.1 Sol 和 GPT-6.2 Sol，它们会发送 `xhigh`（超高） |
 
-## CLI providers
+## CLI 提供商
 
 <AccordionGroup>
   <Accordion title="Codex">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `CODEX_BIN` |  | Path to Codex CLI binary |
-| `CODEX_MODEL` |  | Model override for Codex |
+| `CODEX_BIN` |  | Codex CLI 可执行文件路径 |
+| `CODEX_MODEL` |  | 覆盖 Codex 模型 |
 
 
   </Accordion>
 
   <Accordion title="Claude Code">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `CLAUDE_CODE_BIN` |  | Path to Claude Code CLI binary |
-| `CLAUDE_CODE_MODEL` |  | Model override for Claude Code |
+| `CLAUDE_CODE_BIN` |  | Claude Code CLI 可执行文件路径 |
+| `CLAUDE_CODE_MODEL` |  | 覆盖 Claude Code 模型 |
 
 
   </Accordion>
 
   <Accordion title="Gemini CLI">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `GEMINI_CLI_BIN` |  | Path to Gemini CLI binary |
-| `GEMINI_CLI_MODEL` |  | Model override for Gemini CLI |
+| `GEMINI_CLI_BIN` |  | Gemini CLI 可执行文件路径 |
+| `GEMINI_CLI_MODEL` |  | 覆盖 Gemini CLI 模型 |
 
 
   </Accordion>
 
   <Accordion title="Antigravity">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `ANTIGRAVITY_CLI_BIN` |  | Path to Antigravity CLI binary |
-| `ANTIGRAVITY_CLI_MODEL` |  | Model override for Antigravity |
-| `ANTIGRAVITY_CLI_TIMEOUT_SECONDS` |  | Timeout for Antigravity CLI invocations |
+| `ANTIGRAVITY_CLI_BIN` |  | Antigravity CLI 可执行文件路径 |
+| `ANTIGRAVITY_CLI_MODEL` |  | 覆盖 Antigravity 模型 |
+| `ANTIGRAVITY_CLI_TIMEOUT_SECONDS` |  | Antigravity CLI 调用的超时时间 |
 
 
   </Accordion>
 
   <Accordion title="OpenCode">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENCODE_BIN` |  | Path to OpenCode CLI binary |
-| `OPENCODE_MODEL` |  | Model override for OpenCode |
+| `OPENCODE_BIN` |  | OpenCode CLI 可执行文件路径 |
+| `OPENCODE_MODEL` |  | 覆盖 OpenCode 模型 |
 
 
   </Accordion>
 
   <Accordion title="Cursor">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `CURSOR_BIN` |  | Path to Cursor CLI binary |
-| `CURSOR_MODEL` |  | Model override for Cursor |
+| `CURSOR_BIN` |  | Cursor CLI 可执行文件路径 |
+| `CURSOR_MODEL` |  | 覆盖 Cursor 模型 |
 
 
   </Accordion>
 
   <Accordion title="Kimi">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `KIMI_BIN` |  | Path to Kimi CLI binary |
-| `KIMI_MODEL` |  | Model override for Kimi |
-| `KIMI_API_KEY` |  | API key for Kimi |
+| `KIMI_BIN` |  | Kimi CLI 可执行文件路径 |
+| `KIMI_MODEL` |  | 覆盖 Kimi 模型 |
+| `KIMI_API_KEY` |  | Kimi 的 API 密钥 |
 
 
   </Accordion>
 
   <Accordion title="GitHub Copilot">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `COPILOT_BIN` |  | Path to GitHub Copilot CLI binary |
-| `COPILOT_MODEL` |  | Model override for Copilot |
-| `COPILOT_HOME` |  | Copilot config directory override |
-| `COPILOT_GITHUB_TOKEN` |  | GitHub token for Copilot auth |
+| `COPILOT_BIN` |  | GitHub Copilot CLI 可执行文件路径 |
+| `COPILOT_MODEL` |  | 覆盖 Copilot 模型 |
+| `COPILOT_HOME` |  | 覆盖 Copilot 配置目录 |
+| `COPILOT_GITHUB_TOKEN` |  | 用于 Copilot 认证的 GitHub token |
 
 
   </Accordion>
 
   <Accordion title="Grok / xAI">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `GROK_CLI_BIN` |  | Path to Grok Build CLI binary |
-| `GROK_CLI_MODEL` |  | Model override for Grok Build CLI |
-| `XAI_API_KEY` |  | API-key auth for Grok Build CLI |
-| `XAI_BASE_URL` |  | Override xAI API base URL |
-| `GROK_CLI_TIMEOUT_SECONDS` | `300` | Timeout for Grok CLI invocations |
+| `GROK_CLI_BIN` |  | Grok Build CLI 可执行文件路径 |
+| `GROK_CLI_MODEL` |  | 覆盖 Grok Build CLI 模型 |
+| `XAI_API_KEY` |  | Grok Build CLI 的 API 密钥认证 |
+| `XAI_BASE_URL` |  | 覆盖 xAI API 基础 URL |
+| `GROK_CLI_TIMEOUT_SECONDS` | `300` | Grok CLI 调用的超时时间 |
 
 
   </Accordion>
 
   <Accordion title="Pi">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `PI_BIN` |  | Path to Pi CLI binary |
-| `PI_MODEL` |  | Model override for Pi CLI (`provider/model`) |
-| `PI_AGENT_DIR` |  | Pi agent config directory override |
-| `PI_CONFIG_DIR` |  | Pi config directory override |
+| `PI_BIN` |  | Pi CLI 可执行文件路径 |
+| `PI_MODEL` |  | 覆盖 Pi CLI 模型（`provider/model`） |
+| `PI_AGENT_DIR` |  | 覆盖 Pi 智能体（agent）配置目录 |
+| `PI_CONFIG_DIR` |  | 覆盖 Pi 配置目录 |
 
 
   </Accordion>
 
-  <Accordion title="Custom endpoints">
+  <Accordion title="自定义端点">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `CUSTOM_OPENAI_BASE_URL` |  | Base URL for an OpenAI-compatible gateway |
-| `CUSTOM_OPENAI_API_KEY` |  | API key for `custom-openai` |
-| `CUSTOM_OPENAI_MODEL` |  | Shared model for all `custom-openai` roles |
-| `CUSTOM_OPENAI_TOOLCALL_MODEL` |  | Optional toolcall-model override |
-| `CUSTOM_ANTHROPIC_BASE_URL` |  | Base URL for an Anthropic-compatible gateway |
-| `CUSTOM_ANTHROPIC_API_KEY` |  | API key for `custom-anthropic` |
-| `CUSTOM_ANTHROPIC_MODEL` |  | Shared model for all `custom-anthropic` roles |
+| `CUSTOM_OPENAI_BASE_URL` |  | OpenAI 兼容网关的基础 URL |
+| `CUSTOM_OPENAI_API_KEY` |  | `custom-openai` 的 API 密钥 |
+| `CUSTOM_OPENAI_MODEL` |  | 所有 `custom-openai` 角色共用的模型 |
+| `CUSTOM_OPENAI_TOOLCALL_MODEL` |  | 可选的工具调用模型覆盖 |
+| `CUSTOM_ANTHROPIC_BASE_URL` |  | Anthropic 兼容网关的基础 URL |
+| `CUSTOM_ANTHROPIC_API_KEY` |  | `custom-anthropic` 的 API 密钥 |
+| `CUSTOM_ANTHROPIC_MODEL` |  | 所有 `custom-anthropic` 角色共用的模型 |
 
 
   </Accordion>
 
 </AccordionGroup>
 
-## Output & Debugging
+## 输出与调试
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `TRACER_VERBOSE` | `0` | Verbose OpenSRE CLI/UI output (`1`, `true`, `yes`) |
-| `TRACER_OUTPUT_FORMAT` |  | OpenSRE result output format |
-| `TRACER_API_URL` |  | Base URL for the tracer observability integration / report delivery |
-| `NO_COLOR` |  | Disable colored output (standard convention) |
-| `COLUMNS` | `80` | Terminal column width for output formatting |
-| `ENV` | `development` | Environment (`development`, `production`) |
+| `TRACER_VERBOSE` | `0` | OpenSRE CLI/UI 详细输出（`1`、`true`、`yes`） |
+| `TRACER_OUTPUT_FORMAT` |  | OpenSRE 结果输出格式 |
+| `TRACER_API_URL` |  | tracer 可观测性集成 / 报告投递的基础 URL |
+| `NO_COLOR` |  | 禁用彩色输出（通用惯例） |
+| `COLUMNS` | `80` | 用于输出格式的终端列宽 |
+| `ENV` | `development` | 环境（`development`、`production`） |
 
-## Credentials and authentication
+## 凭证与认证
 
-For secrets (`*_TOKEN`, `*_KEY`, `*_PASSWORD`, `*_SECRET`, and similar), OpenSRE looks in this order:
+对于密钥类变量（`*_TOKEN`、`*_KEY`、`*_PASSWORD`、`*_SECRET` 等），OpenSRE 按以下顺序查找：
 
-1. Your process environment
-2. The owner-only file `~/.opensre/credentials.json`
+1. 进程环境
+2. 仅限所有者访问的文件 `~/.opensre/credentials.json`
 
-`opensre onboard` saves LLM credentials there so they still work after you clear `.env`.
+`opensre onboard` 会将 LLM 凭证保存在这里，因此清空 `.env` 后仍可正常使用。
 
-**Not stored as secrets:** webhook-style URLs such as `SLACK_WEBHOOK_URL` and `ROCKETCHAT_WEBHOOK_URL`. Those stay in env / store only — treat them as secrets and don't log them.
+**不作为密钥存储**：诸如 `SLACK_WEBHOOK_URL` 与 `ROCKETCHAT_WEBHOOK_URL` 之类的 webhook 式 URL。它们只保存在 env / store 中——请将其视为密钥，不要写入日志。
 
-Want credentials only from the environment, never on disk? Set `OPENSRE_DISABLE_KEYRING=1` and export everything yourself.
+希望凭证只来自环境、完全不离盘？设置 `OPENSRE_DISABLE_KEYRING=1` 并自行导出所有变量。
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENSRE_DISABLE_KEYRING` | `0` | Disable local credential storage; credentials must come from the environment |
-| `OPENSRE_ACCOUNT_TOKEN` |  | Personal OpenSRE account token; with `OPENSRE_DISABLE_KEYRING=1`, also set `OPENSRE_APP_URL` |
-| `OPENSRE_APP_URL` | `https://app.opensre.com` | OpenSRE app origin; set it explicitly with an environment-only account token |
-| `OPENSRE_ACCOUNT_LLM_MODEL` | `gpt-6.2-sol` | Model-family hint for a non-interactive hosted gateway using the account LLM route; override only when the web app's hosted model changes family |
-| `OPENSRE_LLM_AUTH_METADATA_PATH` | `~/.opensre/llm-auth.json` | Non-secret LLM auth metadata path used by prompt-safe status checks |
+| `OPENSRE_DISABLE_KEYRING` | `0` | 禁用本地凭证存储；凭证必须来自环境 |
+| `OPENSRE_ACCOUNT_TOKEN` |  | 个人 OpenSRE 账户 token；设置 `OPENSRE_DISABLE_KEYRING=1` 时，还需设置 `OPENSRE_APP_URL` |
+| `OPENSRE_APP_URL` | `https://app.opensre.com` | OpenSRE 应用源（origin）；使用仅环境变量方式的账户 token 时需显式设置 |
+| `OPENSRE_ACCOUNT_LLM_MODEL` | `gpt-6.2-sol` | 使用账户 LLM 路由的非交互式托管网关的模型族提示；仅当 Web 应用的托管模型变更模型族时才需覆盖 |
+| `OPENSRE_LLM_AUTH_METADATA_PATH` | `~/.opensre/llm-auth.json` | 供提示词安全（prompt-safe）状态检查使用的非敏感 LLM 认证元数据路径 |
 
-## Telemetry & Monitoring
+## 遥测与监控
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENSRE_NO_TELEMETRY` | `0` | Disable all telemetry, including Sentry and product analytics (covers `$ai_generation` prompt/response events) |
-| `OPENSRE_ANALYTICS_DISABLED` | `0` | Disable product analytics only |
-| `OPENSRE_SENTRY_DISABLED` | `0` | Disable Sentry error reporting |
-| `OPENSRE_SENTRY_DSN` |  | Override Sentry DSN |
-| `OPENSRE_SENTRY_LOGGING_DISABLED` | `0` | Disable Sentry log integration |
-| `OPENSRE_DEPLOYMENT_METHOD` | `local` | Sentry deployment tag: railway, ec2, vercel, or local |
-| `OPENSRE_PROMPT_LOG_DISABLED` | `0` | Disable prompt logging entirely |
-| `OPENSRE_PROMPT_LOG_LOCAL_DISABLED` | `0` | Disable local prompt log file |
-| `OPENSRE_PROMPT_LOG_REDACT` | `1` | Redact known token shapes from prompts/responses before local or PostHog logging |
-| `OPENSRE_PROMPT_LOG_PATH` | `~/.opensre/prompt_log.jsonl` | Path to local prompt log file |
-| `OPENSRE_OPERATIONS_LOG_DISABLED` | `0` | Disable the local operations log |
-| `OPENSRE_OPERATIONS_LOG_PATH` | `~/.opensre/operations_log.jsonl` | Path to the local operations log |
-| `OPENSRE_OPERATIONS_LOG_MAX_BYTES` | `5242880` | Rotate the local operations log after this many bytes |
-| `DO_NOT_TRACK` | `0` | Honor global do-not-track preference |
-| `SENTRY_TRACES_SAMPLE_RATE` | `1.0` | Trace sampling rate for Sentry |
-| `SENTRY_ERROR_SAMPLE_RATE` | `1.0` | Error sampling rate for Sentry |
+| `OPENSRE_NO_TELEMETRY` | `0` | 禁用所有遥测，包括 Sentry 与产品分析（涵盖 `$ai_generation` 提示/响应事件） |
+| `OPENSRE_ANALYTICS_DISABLED` | `0` | 仅禁用产品分析 |
+| `OPENSRE_SENTRY_DISABLED` | `0` | 禁用 Sentry 错误上报 |
+| `OPENSRE_SENTRY_DSN` |  | 覆盖 Sentry DSN |
+| `OPENSRE_SENTRY_LOGGING_DISABLED` | `0` | 禁用 Sentry 日志集成 |
+| `OPENSRE_DEPLOYMENT_METHOD` | `local` | Sentry 部署标签：railway、ec2、vercel 或 local |
+| `OPENSRE_PROMPT_LOG_DISABLED` | `0` | 完全禁用提示词日志 |
+| `OPENSRE_PROMPT_LOG_LOCAL_DISABLED` | `0` | 禁用本地提示词日志文件 |
+| `OPENSRE_PROMPT_LOG_REDACT` | `1` | 在写入本地或 PostHog 日志前，从提示/响应中脱除已知格式的 token |
+| `OPENSRE_PROMPT_LOG_PATH` | `~/.opensre/prompt_log.jsonl` | 本地提示词日志文件路径 |
+| `OPENSRE_OPERATIONS_LOG_DISABLED` | `0` | 禁用本地操作日志 |
+| `OPENSRE_OPERATIONS_LOG_PATH` | `~/.opensre/operations_log.jsonl` | 本地操作日志路径 |
+| `OPENSRE_OPERATIONS_LOG_MAX_BYTES` | `5242880` | 本地操作日志达到该字节数后轮转 |
+| `DO_NOT_TRACK` | `0` | 遵循全局 do-not-track 偏好 |
+| `SENTRY_TRACES_SAMPLE_RATE` | `1.0` | Sentry 的追踪采样率 |
+| `SENTRY_ERROR_SAMPLE_RATE` | `1.0` | Sentry 的错误采样率 |
 
-## Paths & Directories
+## 路径与目录
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENSRE_HOME` | `~/.opensre` | Host root for scheduler files, gateway state, local configuration, and sessions when no organization context root is set |
-| `OPENSRE_PROJECT_ENV_PATH` | `PROJECT_ROOT/.env` | Path to project-level `.env` file |
-| `OPENSRE_WIZARD_STORE_PATH` | `~/.opensre/opensre.json` | Path to the local wizard/provider selection store |
-| `OPENSRE_CONTEXT_ROOT` |  | Mounted organization-scoped root for context and sessions; requires `ORGANIZATION_ID` |
-| `OPENSRE_INTEGRATIONS_STORE_PATH` |  | Override integrations store path |
+| `OPENSRE_HOME` | `~/.opensre` | 未设置组织上下文根目录时，调度器文件、网关状态、本地配置与会话的主机根目录 |
+| `OPENSRE_PROJECT_ENV_PATH` | `PROJECT_ROOT/.env` | 项目级 `.env` 文件路径 |
+| `OPENSRE_WIZARD_STORE_PATH` | `~/.opensre/opensre.json` | 本地向导/提供商选择存储的路径 |
+| `OPENSRE_CONTEXT_ROOT` |  | 挂载的组织作用域根目录，用于上下文与会话；需要 `ORGANIZATION_ID` |
+| `OPENSRE_INTEGRATIONS_STORE_PATH` |  | 覆盖集成存储路径 |
 
 
-## Conversation history
+## 会话历史
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENSRE_HISTORY_TOKEN_BUDGET` | `48000` | Estimated tokens of conversation history before it is compacted |
-| `OPENSRE_TOOL_OUTPUT_TOKEN_LIMIT` | `10000` | Approximate tokens per tool observation; output keeps its beginning and end, using four UTF-8 bytes per token |
-| `OPENSRE_HISTORY_TOOL_RESULT_CHARS` |  | Optional additional character cap for recorded tool results; unset keeps the tool observation budget with 20% extra space |
-| `OPENSRE_LLM_COMPACTION` | `1` | Set to `0` to compact history without a model-written summary |
-| `OPENSRE_STRUCTURED_HISTORY` | `1` | Set to `0` to send earlier turns as one text block instead of replaying them |
+| `OPENSRE_HISTORY_TOKEN_BUDGET` | `48000` | 会话历史在被压缩前的估算 token 数 |
+| `OPENSRE_TOOL_OUTPUT_TOKEN_LIMIT` | `10000` | 每条工具观测结果的近似 token 数；输出保留开头与结尾，按每 token 四个 UTF-8 字节计算 |
+| `OPENSRE_HISTORY_TOOL_RESULT_CHARS` |  | 可选：为记录的工具结果设置额外字符上限；未设置时按工具观测预算保留 20% 的额外空间 |
+| `OPENSRE_LLM_COMPACTION` | `1` | 设为 `0` 可在不生成模型撰写摘要的情况下压缩历史 |
+| `OPENSRE_STRUCTURED_HISTORY` | `1` | 设为 `0` 可将早前轮次作为单个文本块发送，而不是逐轮重放 |
 
-## Memory
+## 记忆
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENSRE_MEMORY_DISABLED` | `0` | Disable long-term memory |
-| `OPENSRE_MEMORY_DIR` |  | Override memory storage directory |
-| `OPENSRE_MEMORY_AUTOEXTRACT_DISABLED` | `0` | Disable automatic memory extraction and background upkeep |
-| `OPENSRE_MEMORY_GATEWAY_ENABLED` | `0` | Opt-in memory on shared gateway hosts |
+| `OPENSRE_MEMORY_DISABLED` | `0` | 禁用长期记忆 |
+| `OPENSRE_MEMORY_DIR` |  | 覆盖记忆存储目录 |
+| `OPENSRE_MEMORY_AUTOEXTRACT_DISABLED` | `0` | 禁用自动记忆提取与后台维护 |
+| `OPENSRE_MEMORY_GATEWAY_ENABLED` | `0` | 在共享网关主机上选择性启用记忆 |
 
-## Remote sync
+## 远程同步
 
-Mirror conversation history and memory to a user-owned object store. Details: [Remote sync](/install/remote-sync).
+将会话历史与记忆镜像到用户自有的对象存储。详情参见[远程同步](/install/remote-sync)。
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENSRE_REMOTE_SYNC` |  | Enable remote sync (`1`/`true`) |
-| `OPENSRE_REMOTE_SYNC_PROVIDER` | `aws` | Store backend (`aws`, `gcs`, `vercel`, `azure`, `s3compat`, or `neon`) |
-| `OPENSRE_REMOTE_SYNC_BUCKET` |  | Bucket / Blob store name (required when sync is on) |
-| `OPENSRE_REMOTE_SYNC_PREFIX` | `opensre` | Key prefix inside the store |
-| `OPENSRE_REMOTE_SYNC_REGION` |  | Region override |
-| `OPENSRE_REMOTE_SYNC_PROFILE` |  | Named credentials profile |
-| `OPENSRE_REMOTE_SYNC_ENDPOINT_URL` |  | Custom S3 endpoint when provider is `s3compat` or `neon` |
-| `OPENSRE_REMOTE_SYNC_EXCLUDE` |  | Comma-separated globs to exclude from sync |
-| `OPENSRE_REMOTE_SYNC_EXCLUDE_OFF` |  | Ignore configured exclusions for one run |
-| `BLOB_READ_WRITE_TOKEN` |  | Vercel Blob token (when provider is `vercel`) |
+| `OPENSRE_REMOTE_SYNC` |  | 启用远程同步（`1`/`true`） |
+| `OPENSRE_REMOTE_SYNC_PROVIDER` | `aws` | 存储后端（`aws`、`gcs`、`vercel`、`azure`、`s3compat` 或 `neon`） |
+| `OPENSRE_REMOTE_SYNC_BUCKET` |  | 存储桶 / Blob 存储名称（启用同步时必填） |
+| `OPENSRE_REMOTE_SYNC_PREFIX` | `opensre` | 存储内的键前缀 |
+| `OPENSRE_REMOTE_SYNC_REGION` |  | 覆盖区域 |
+| `OPENSRE_REMOTE_SYNC_PROFILE` |  | 具名凭证配置（profile） |
+| `OPENSRE_REMOTE_SYNC_ENDPOINT_URL` |  | 提供商为 `s3compat` 或 `neon` 时的自定义 S3 端点 |
+| `OPENSRE_REMOTE_SYNC_EXCLUDE` |  | 以逗号分隔的 glob，匹配的路径不参与同步 |
+| `OPENSRE_REMOTE_SYNC_EXCLUDE_OFF` |  | 单次运行忽略已配置的排除项 |
+| `BLOB_READ_WRITE_TOKEN` |  | Vercel Blob token（提供商为 `vercel` 时） |
 
-## Masking
+## 掩码（Masking）
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENSRE_MASK_ENABLED` | `false` | Enable reversible identifier masking before external LLM calls |
-| `OPENSRE_MASK_KINDS` |  | Comma-separated mask kinds to enable |
-| `OPENSRE_MASK_EXTRA_REGEX` |  | JSON map of extra mask kinds to regex patterns |
+| `OPENSRE_MASK_ENABLED` | `false` | 在调用外部 LLM 前启用可逆的标识符掩码 |
+| `OPENSRE_MASK_KINDS` |  | 以逗号分隔、要启用的掩码类别 |
+| `OPENSRE_MASK_EXTRA_REGEX` |  | 额外掩码类别到正则表达式的 JSON 映射 |
 
-## Feature Flags
+## 功能开关（Feature Flags）
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OSRE_HELM_INTEGRATION` |  | Enable Helm integration (1/true/yes) |
-| `HELM_PATH` | `helm` | Path to the Helm binary |
-| `HELM_KUBE_CONTEXT` |  | kubectl context for Helm |
-| `HELM_KUBECONFIG` |  | kubeconfig path for Helm |
-| `HELM_NAMESPACE` |  | Default Helm namespace |
-| `OPENSRE_RELEASES_API_URL` | GitHub releases API | Override releases API endpoint |
+| `OSRE_HELM_INTEGRATION` |  | 启用 Helm 集成（1/true/yes） |
+| `HELM_PATH` | `helm` | Helm 可执行文件路径 |
+| `HELM_KUBE_CONTEXT` |  | Helm 使用的 kubectl 上下文 |
+| `HELM_KUBECONFIG` |  | Helm 使用的 kubeconfig 路径 |
+| `HELM_NAMESPACE` |  | 默认 Helm 命名空间 |
+| `OPENSRE_RELEASES_API_URL` | GitHub releases API | 覆盖 releases API 端点 |
 
-## Gateway and scheduler runtime
+## 网关与调度器运行时
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `MODE` | `web` | Container entrypoint: `web`, `gateway`, or `scheduler` |
-| `PORT` | `8000` | HTTP port for the web surface |
-| `OPENSRE_HOME` | `~/.opensre` | Host root for scheduler files, gateway state, local configuration, and sessions when `OPENSRE_CONTEXT_ROOT` is unset |
-| `DATABASE_URL` |  | Postgres connection for gateway records shared across replicas; required for Slack Events API unless the single-replica local-dedup escape hatch is enabled |
-| `OPENSRE_SIZE_PROFILE` | `SMALL` | Deployment size profile; default turn caps are `SMALL=1`, `MEDIUM=2`, `LARGE=4` |
-| `OPENSRE_MAX_CONCURRENT_TURNS` | size-profile limit | Override the process-wide concurrent-turn cap with a positive integer |
-| `OPENSRE_SCHEDULER_MAX_CONCURRENT_RUNS` | `2` | Maximum scheduled callbacks executing at once; agent turns also need a process-wide turn permit |
-| `OPENSRE_GATEWAY_HOST_SCHEDULER` | `1` | Run the scheduler inside the gateway; set `0` when a dedicated `MODE=scheduler` service owns it |
-| `OPENSRE_SESSION_FILE_LOCK` | `0` | Serialize session-file writes with an OS lock; a shared mount is still required across processes |
+| `MODE` | `web` | 容器入口：`web`、`gateway` 或 `scheduler` |
+| `PORT` | `8000` | Web 界面的 HTTP 端口 |
+| `OPENSRE_HOME` | `~/.opensre` | 未设置 `OPENSRE_CONTEXT_ROOT` 时，调度器文件、网关状态、本地配置与会话的主机根目录 |
+| `DATABASE_URL` |  | 用于跨副本共享网关记录的 Postgres 连接；Slack Events API 必需，除非启用了单副本本地去重的备用开关 |
+| `OPENSRE_SIZE_PROFILE` | `SMALL` | 部署规模档位；默认轮次上限为 `SMALL=1`、`MEDIUM=2`、`LARGE=4` |
+| `OPENSRE_MAX_CONCURRENT_TURNS` | size-profile limit | 用正整数覆盖进程级并发轮次上限 |
+| `OPENSRE_SCHEDULER_MAX_CONCURRENT_RUNS` | `2` | 同时执行的定时回调上限；智能体轮次还需持有进程级轮次许可 |
+| `OPENSRE_GATEWAY_HOST_SCHEDULER` | `1` | 在网关内运行调度器；当由专门的 `MODE=scheduler` 服务负责时设为 `0` |
+| `OPENSRE_SESSION_FILE_LOCK` | `0` | 使用操作系统锁串行化会话文件写入；跨进程仍需共享挂载 |
 
-## Integration credentials
+## 集成凭证
 
 <AccordionGroup>
-  <Accordion title="Observability & Monitoring">
+  <Accordion title="可观测性与监控">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `GRAFANA_INSTANCE_URL` |  | Grafana instance URL |
+| `GRAFANA_INSTANCE_URL` |  | Grafana 实例 URL |
 | `GRAFANA_READ_TOKEN` |  | Grafana API token |
-| `GRAFANA_LOKI_DATASOURCE_UID` |  | UID of Loki datasource in Grafana |
-| `GRAFANA_TEMPO_DATASOURCE_UID` |  | UID of Tempo datasource in Grafana |
-| `GRAFANA_MIMIR_DATASOURCE_UID` |  | UID of Mimir datasource in Grafana |
-| `TEMPO_URL` |  | Grafana Tempo / Tempo API base URL |
-| `TEMPO_API_KEY` |  | Tempo API key (or use username/password) |
-| `TEMPO_USERNAME` |  | Tempo basic-auth username |
-| `TEMPO_PASSWORD` |  | Tempo basic-auth password |
-| `TEMPO_ORG_ID` |  | Tempo org ID (multi-tenant) |
-| `GRAFANA_VERIFY_SSL` | `true` | Verify Grafana SSL certificate |
-| `GRAFANA_CA_BUNDLE` |  | Path to a CA bundle for Grafana TLS verification (self-signed/internal CA) |
-| `DD_API_KEY` |  | Datadog API key |
-| `DD_APP_KEY` |  | Datadog application key |
-| `DD_SITE` | `datadoghq.com` | Datadog site (us/eu) |
-| `GROUNDCOVER_API_KEY` |  | groundcover read-only service-account token (alias: `GROUNDCOVER_MCP_TOKEN`) |
-| `GROUNDCOVER_MCP_URL` | `https://mcp.groundcover.com/api/mcp` | groundcover MCP endpoint |
-| `GROUNDCOVER_TENANT_UUID` |  | Tenant UUID (multi-workspace accounts) |
-| `GROUNDCOVER_BACKEND_ID` |  | Backend ID (multi-backend tenants) |
-| `GROUNDCOVER_TIMEZONE` | `UTC` | Timezone for returned timestamps (`X-Timezone`) |
-| `HONEYCOMB_API_KEY` |  | Honeycomb API key |
-| `HONEYCOMB_DATASET` | `__all__` | Honeycomb dataset slug |
-| `HONEYCOMB_API_URL` | `https://api.honeycomb.io` | Honeycomb API endpoint |
-| `CORALOGIX_API_KEY` |  | Coralogix API key |
-| `CORALOGIX_API_URL` | `https://api.coralogix.com` | Coralogix API endpoint |
-| `CORALOGIX_APPLICATION_NAME` |  | Application name in Coralogix |
-| `CORALOGIX_SUBSYSTEM_NAME` |  | Subsystem name in Coralogix |
-| `SIGNOZ_URL` |  | SigNoz instance URL |
-| `SIGNOZ_API_KEY` |  | SigNoz API key |
+| `GRAFANA_LOKI_DATASOURCE_UID` |  | Grafana 中 Loki 数据源的 UID |
+| `GRAFANA_TEMPO_DATASOURCE_UID` |  | Grafana 中 Tempo 数据源的 UID |
+| `GRAFANA_MIMIR_DATASOURCE_UID` |  | Grafana 中 Mimir 数据源的 UID |
+| `TEMPO_URL` |  | Grafana Tempo / Tempo API 基础 URL |
+| `TEMPO_API_KEY` |  | Tempo API 密钥（或使用用户名/密码） |
+| `TEMPO_USERNAME` |  | Tempo 基本认证用户名 |
+| `TEMPO_PASSWORD` |  | Tempo 基本认证密码 |
+| `TEMPO_ORG_ID` |  | Tempo 组织 ID（多租户） |
+| `GRAFANA_VERIFY_SSL` | `true` | 校验 Grafana SSL 证书 |
+| `GRAFANA_CA_BUNDLE` |  | 用于 Grafana TLS 校验的 CA 证书包路径（自签名/内部 CA） |
+| `DD_API_KEY` |  | Datadog API 密钥 |
+| `DD_APP_KEY` |  | Datadog 应用密钥 |
+| `DD_SITE` | `datadoghq.com` | Datadog 站点（us/eu） |
+| `GROUNDCOVER_API_KEY` |  | groundcover 只读服务账户 token（别名：`GROUNDCOVER_MCP_TOKEN`） |
+| `GROUNDCOVER_MCP_URL` | `https://mcp.groundcover.com/api/mcp` | groundcover MCP 端点 |
+| `GROUNDCOVER_TENANT_UUID` |  | 租户 UUID（多工作区账户） |
+| `GROUNDCOVER_BACKEND_ID` |  | 后端 ID（多后端租户） |
+| `GROUNDCOVER_TIMEZONE` | `UTC` | 返回时间戳使用的时区（`X-Timezone`） |
+| `HONEYCOMB_API_KEY` |  | Honeycomb API 密钥 |
+| `HONEYCOMB_DATASET` | `__all__` | Honeycomb 数据集 slug |
+| `HONEYCOMB_API_URL` | `https://api.honeycomb.io` | Honeycomb API 端点 |
+| `CORALOGIX_API_KEY` |  | Coralogix API 密钥 |
+| `CORALOGIX_API_URL` | `https://api.coralogix.com` | Coralogix API 端点 |
+| `CORALOGIX_APPLICATION_NAME` |  | Coralogix 中的应用名称 |
+| `CORALOGIX_SUBSYSTEM_NAME` |  | Coralogix 中的子系统名称 |
+| `SIGNOZ_URL` |  | SigNoz 实例 URL |
+| `SIGNOZ_API_KEY` |  | SigNoz API 密钥 |
 | `ALERTMANAGER_URL` |  | Alertmanager URL |
-| `ALERTMANAGER_BEARER_TOKEN` |  | Bearer token for Alertmanager |
-| `ALERTMANAGER_USERNAME` |  | Username for Alertmanager basic auth |
-| `ALERTMANAGER_PASSWORD` |  | Password for Alertmanager basic auth |
-| `SPLUNK_URL` |  | Splunk instance URL |
+| `ALERTMANAGER_BEARER_TOKEN` |  | Alertmanager 的 Bearer token |
+| `ALERTMANAGER_USERNAME` |  | Alertmanager 基本认证用户名 |
+| `ALERTMANAGER_PASSWORD` |  | Alertmanager 基本认证密码 |
+| `SPLUNK_URL` |  | Splunk 实例 URL |
 | `SPLUNK_TOKEN` |  | Splunk API token |
-| `SPLUNK_INDEX` | `main` | Splunk index |
-| `SPLUNK_VERIFY_SSL` | `true` | Verify Splunk SSL certificate |
-| `SPLUNK_CA_BUNDLE` |  | Path to a CA bundle for Splunk TLS verification |
-| `SENTRY_URL` | `https://sentry.io` | Sentry instance URL |
-| `SENTRY_ORG_SLUG` |  | Sentry organization slug |
-| `SENTRY_PROJECT_SLUG` |  | Sentry project slug |
-| `SENTRY_AUTH_TOKEN` |  | Sentry auth token |
-| `POSTHOG_PROJECT_ID` |  | PostHog project ID |
-| `POSTHOG_PERSONAL_API_KEY` |  | PostHog personal API key |
-| `POSTHOG_BASE_URL` | `https://us.posthog.com` | PostHog app URL (`https://eu.posthog.com` for EU) |
-| `POSTHOG_TIMEOUT_SECONDS` | `15.0` | Timeout in seconds for PostHog API requests |
-| `NEW_RELIC_API_KEY` |  | New Relic User key (`NRAK-...`) |
-| `NEW_RELIC_ACCOUNT_ID` |  | New Relic account ID |
-| `NEW_RELIC_API_URL` | `https://api.newrelic.com` | New Relic API URL (EU/JP endpoints supported) |
+| `SPLUNK_INDEX` | `main` | Splunk 索引 |
+| `SPLUNK_VERIFY_SSL` | `true` | 校验 Splunk SSL 证书 |
+| `SPLUNK_CA_BUNDLE` |  | 用于 Splunk TLS 校验的 CA 证书包路径 |
+| `SENTRY_URL` | `https://sentry.io` | Sentry 实例 URL |
+| `SENTRY_ORG_SLUG` |  | Sentry 组织 slug |
+| `SENTRY_PROJECT_SLUG` |  | Sentry 项目 slug |
+| `SENTRY_AUTH_TOKEN` |  | Sentry 认证 token |
+| `POSTHOG_PROJECT_ID` |  | PostHog 项目 ID |
+| `POSTHOG_PERSONAL_API_KEY` |  | PostHog 个人 API 密钥 |
+| `POSTHOG_BASE_URL` | `https://us.posthog.com` | PostHog 应用 URL（欧洲区为 `https://eu.posthog.com`） |
+| `POSTHOG_TIMEOUT_SECONDS` | `15.0` | PostHog API 请求的超时秒数 |
+| `NEW_RELIC_API_KEY` |  | New Relic User key（`NRAK-...`） |
+| `NEW_RELIC_ACCOUNT_ID` |  | New Relic 账户 ID |
+| `NEW_RELIC_API_URL` | `https://api.newrelic.com` | New Relic API URL（支持欧盟/日本端点） |
 
 
   </Accordion>
 
-  <Accordion title="Cloud Platforms">
+  <Accordion title="云平台">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `AWS_REGION` | `us-east-1` | AWS region |
-| `AWS_ROLE_ARN` |  | AWS role ARN for cross-account access |
-| `AWS_EXTERNAL_ID` |  | External ID for AWS cross-account role |
-| `AWS_ACCESS_KEY_ID` |  | AWS access key |
-| `AWS_SECRET_ACCESS_KEY` |  | AWS secret access key |
-| `AWS_SESSION_TOKEN` |  | AWS session token |
-| `CLOUD_PROVIDER` |  | Cloud provider hint for ambient region discovery |
-| `CLOUD_REGION` |  | Cloud region (falls back to `AWS_REGION`) |
-| `KUBECONFIG` |  | Path to kubeconfig file |
-| `KUBECONFIG_CONTENT` |  | Inline kubeconfig contents |
-| `KUBECONFIG_CONTEXT` |  | kubectl context |
-| `KUBECONFIG_NAMESPACE` | `default` | Default Kubernetes namespace |
-| `KUBECONFIG_NAMESPACES` | `KUBECONFIG_NAMESPACE` only | Comma-separated extra namespaces Kubernetes tools may target (`KUBECONFIG_NAMESPACE` is always allowed) |
-| `RDS_DB_INSTANCE_IDENTIFIER` |  | AWS RDS DB instance identifier |
-| `RDS_REGION` |  | AWS region for RDS (falls back to `AWS_REGION`) |
+| `AWS_REGION` | `us-east-1` | AWS 区域 |
+| `AWS_ROLE_ARN` |  | 用于跨账户访问的 AWS 角色 ARN |
+| `AWS_EXTERNAL_ID` |  | AWS 跨账户角色的外部 ID（External ID） |
+| `AWS_ACCESS_KEY_ID` |  | AWS 访问密钥 |
+| `AWS_SECRET_ACCESS_KEY` |  | AWS 秘密访问密钥 |
+| `AWS_SESSION_TOKEN` |  | AWS 会话 token |
+| `CLOUD_PROVIDER` |  | 供环境区域自动发现使用的云提供商提示 |
+| `CLOUD_REGION` |  | 云区域（回退到 `AWS_REGION`） |
+| `KUBECONFIG` |  | kubeconfig 文件路径 |
+| `KUBECONFIG_CONTENT` |  | 内联 kubeconfig 内容 |
+| `KUBECONFIG_CONTEXT` |  | kubectl 上下文 |
+| `KUBECONFIG_NAMESPACE` | `default` | 默认 Kubernetes 命名空间 |
+| `KUBECONFIG_NAMESPACES` | `KUBECONFIG_NAMESPACE` only | 以逗号分隔的额外命名空间，Kubernetes 工具可操作这些命名空间（`KUBECONFIG_NAMESPACE` 始终允许） |
+| `RDS_DB_INSTANCE_IDENTIFIER` |  | AWS RDS 数据库实例标识符 |
+| `RDS_REGION` |  | RDS 使用的 AWS 区域（回退到 `AWS_REGION`） |
 | `RAILWAY_TOKEN` |  | Railway API token |
-| `RAILWAY_PROJECT` |  | Railway project |
-| `RAILWAY_SERVICE` |  | Railway service |
-| `RAILWAY_ENVIRONMENT` | `production` | Railway environment |
-| `RAILWAY_PATH` | `railway` | Path to Railway CLI |
-| `ARGOCD_BASE_URL` |  | Argo CD API base URL |
-| `ARGOCD_AUTH_TOKEN` |  | Argo CD auth token |
-| `ARGOCD_TOKEN` |  | Alias for `ARGOCD_AUTH_TOKEN` |
-| `ARGOCD_USERNAME` |  | Argo CD username (basic auth) |
-| `ARGOCD_PASSWORD` |  | Argo CD password (basic auth) |
-| `ARGOCD_PROJECT` |  | Argo CD project |
-| `ARGOCD_APP_NAMESPACE` |  | Argo CD app namespace |
-| `ARGOCD_VERIFY_SSL` | `true` | Verify Argo CD TLS |
+| `RAILWAY_PROJECT` |  | Railway 项目 |
+| `RAILWAY_SERVICE` |  | Railway 服务 |
+| `RAILWAY_ENVIRONMENT` | `production` | Railway 环境 |
+| `RAILWAY_PATH` | `railway` | Railway CLI 路径 |
+| `ARGOCD_BASE_URL` |  | Argo CD API 基础 URL |
+| `ARGOCD_AUTH_TOKEN` |  | Argo CD 认证 token |
+| `ARGOCD_TOKEN` |  | `ARGOCD_AUTH_TOKEN` 的别名 |
+| `ARGOCD_USERNAME` |  | Argo CD 用户名（基本认证） |
+| `ARGOCD_PASSWORD` |  | Argo CD 密码（基本认证） |
+| `ARGOCD_PROJECT` |  | Argo CD 项目 |
+| `ARGOCD_APP_NAMESPACE` |  | Argo CD 应用命名空间 |
+| `ARGOCD_VERIFY_SSL` | `true` | 校验 Argo CD TLS |
 
 
   </Accordion>
 
-  <Accordion title="Messaging">
+  <Accordion title="消息平台">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
 | `SLACK_WEBHOOK_URL` |  | Slack incoming webhook URL |
 | `SLACK_BOT_TOKEN` |  | Slack bot token |
-| `SLACK_DEFAULT_CHAT_ID` |  | Default Slack channel for scheduled delivery (bot-token path) |
-| `SLACK_APP_TOKEN` |  | Slack app-level token (Socket Mode) |
-| `SLACK_GATEWAY_INBOUND_TRANSPORT` | `socket_mode` | How Slack delivers events: `socket_mode` or `events_api_http` |
-| `SLACK_SIGNING_SECRET` |  | Request-signature secret. Required for `events_api_http` |
-| `SLACK_GATEWAY_HTTP_PORT` | `3000` | Port the `events_api_http` listener binds |
-| `SLACK_GATEWAY_ALLOW_LOCAL_DEDUP` |  | Accept process-local event dedup when `DATABASE_URL` is unset. Single replica only |
-| `SLACK_GATEWAY_MAX_CONCURRENT` | size-profile limit | Parallel Slack turns before the process-wide cap is applied |
-| `SLACK_ALLOWED_USERS` |  | Comma-separated Slack user IDs allowed to talk to the bot |
-| `SLACK_ALLOW_OPEN_WORKSPACE` |  | Allow any workspace user (`1` for dogfood) |
-| `SLACK_ACCESS_TOKEN` |  | Slack user token |
-| `SLACK_GITHUB_ISSUES_WEBHOOK_URL` |  | Slack webhook for GitHub issues |
+| `SLACK_DEFAULT_CHAT_ID` |  | 定时投递使用的默认 Slack 频道（bot token 路径） |
+| `SLACK_APP_TOKEN` |  | Slack 应用级 token（Socket Mode） |
+| `SLACK_GATEWAY_INBOUND_TRANSPORT` | `socket_mode` | Slack 事件投递方式：`socket_mode` 或 `events_api_http` |
+| `SLACK_SIGNING_SECRET` |  | 请求签名密钥。`events_api_http` 必需 |
+| `SLACK_GATEWAY_HTTP_PORT` | `3000` | `events_api_http` 监听器绑定的端口 |
+| `SLACK_GATEWAY_ALLOW_LOCAL_DEDUP` |  | 未设置 `DATABASE_URL` 时接受进程内事件去重。仅限单副本 |
+| `SLACK_GATEWAY_MAX_CONCURRENT` | size-profile limit | 应用进程级上限之前允许的并行 Slack 轮次数 |
+| `SLACK_ALLOWED_USERS` |  | 允许与机器人对话的 Slack 用户 ID，逗号分隔 |
+| `SLACK_ALLOW_OPEN_WORKSPACE` |  | 允许工作区内任何用户（`1` 用于内部试用） |
+| `SLACK_ACCESS_TOKEN` |  | Slack 用户 token |
+| `SLACK_GITHUB_ISSUES_WEBHOOK_URL` |  | 用于 GitHub issues 的 Slack webhook |
 | `DISCORD_BOT_TOKEN` |  | Discord bot token |
-| `DISCORD_APPLICATION_ID` |  | Discord application ID |
-| `DISCORD_PUBLIC_KEY` |  | Discord public key |
-| `DISCORD_DEFAULT_CHANNEL_ID` |  | Default Discord channel |
-| `DISCORD_ALLOWED_USERS` |  | Comma-separated Discord user IDs allowed to talk to the bot |
-| `DISCORD_ALLOW_OPEN_GUILD` |  | Allow any guild member (`1` for dogfood) |
-| `DISCORD_GATEWAY_MAX_CONCURRENT` | size-profile limit | Parallel Discord turns before the process-wide cap is applied |
+| `DISCORD_APPLICATION_ID` |  | Discord 应用 ID |
+| `DISCORD_PUBLIC_KEY` |  | Discord 公钥 |
+| `DISCORD_DEFAULT_CHANNEL_ID` |  | 默认 Discord 频道 |
+| `DISCORD_ALLOWED_USERS` |  | 允许与机器人对话的 Discord 用户 ID，逗号分隔 |
+| `DISCORD_ALLOW_OPEN_GUILD` |  | 允许公会（guild）内任何成员（`1` 用于内部试用） |
+| `DISCORD_GATEWAY_MAX_CONCURRENT` | size-profile limit | 应用进程级上限之前允许的并行 Discord 轮次数 |
 | `TELEGRAM_BOT_TOKEN` |  | Telegram bot token |
-| `TELEGRAM_DEFAULT_CHAT_ID` |  | Default Telegram chat ID |
-| `TELEGRAM_ALLOWED_USERS` |  | Comma-separated Telegram user IDs allowed to talk to the bot |
-| `TELEGRAM_GATEWAY_MAX_CONCURRENT` | size-profile limit | Parallel Telegram turns before the process-wide cap is applied |
-| `BUZZ_PRIVATE_KEY` |  | Nostr private key used by the Buzz integration and gateway |
-| `BUZZ_RELAY_URL` | `http://localhost:3000` | Buzz relay URL |
-| `BUZZ_DEFAULT_CHANNEL` |  | Default Buzz channel UUID for delivery |
-| `BUZZ_AUTH_TAG` |  | Optional NIP-OA owner-attestation JSON |
-| `BUZZ_PATH` | `buzz` | Path to the Buzz CLI |
-| `BUZZ_ALLOWED_PUBKEYS` |  | Comma-separated 64-character hex pubkeys allowed to talk to the gateway |
-| `BUZZ_GATEWAY_MAX_CONCURRENT` | `4` | Parallel Buzz turns before the process-wide cap is applied |
-| `ROCKETCHAT_SERVER_URL` |  | Rocket.Chat server base URL |
-| `ROCKETCHAT_AUTH_TOKEN` |  | Rocket.Chat personal access token |
-| `ROCKETCHAT_USER_ID` |  | Rocket.Chat user ID for the token |
-| `ROCKETCHAT_DEFAULT_CHANNEL` |  | Default Rocket.Chat channel |
+| `TELEGRAM_DEFAULT_CHAT_ID` |  | 默认 Telegram 聊天 ID |
+| `TELEGRAM_ALLOWED_USERS` |  | 允许与机器人对话的 Telegram 用户 ID，逗号分隔 |
+| `TELEGRAM_GATEWAY_MAX_CONCURRENT` | size-profile limit | 应用进程级上限之前允许的并行 Telegram 轮次数 |
+| `BUZZ_PRIVATE_KEY` |  | Buzz 集成与网关使用的 Nostr 私钥 |
+| `BUZZ_RELAY_URL` | `http://localhost:3000` | Buzz 中继 URL |
+| `BUZZ_DEFAULT_CHANNEL` |  | 投递使用的默认 Buzz 频道 UUID |
+| `BUZZ_AUTH_TAG` |  | 可选的 NIP-OA 所有者证明 JSON |
+| `BUZZ_PATH` | `buzz` | Buzz CLI 路径 |
+| `BUZZ_ALLOWED_PUBKEYS` |  | 允许与网关对话的 64 位十六进制公钥，逗号分隔 |
+| `BUZZ_GATEWAY_MAX_CONCURRENT` | `4` | 应用进程级上限之前允许的并行 Buzz 轮次数 |
+| `ROCKETCHAT_SERVER_URL` |  | Rocket.Chat 服务器基础 URL |
+| `ROCKETCHAT_AUTH_TOKEN` |  | Rocket.Chat 个人访问 token |
+| `ROCKETCHAT_USER_ID` |  | 该 token 对应的 Rocket.Chat 用户 ID |
+| `ROCKETCHAT_DEFAULT_CHANNEL` |  | 默认 Rocket.Chat 频道 |
 | `ROCKETCHAT_WEBHOOK_URL` |  | Rocket.Chat incoming webhook URL |
-| `TWILIO_ACCOUNT_SID` |  | Twilio account SID |
-| `TWILIO_AUTH_TOKEN` |  | Twilio auth token |
-| `TWILIO_WHATSAPP_FROM` |  | WhatsApp sender number (Twilio) |
-| `WHATSAPP_DEFAULT_TO` |  | Default WhatsApp recipient |
-| `TWILIO_SMS_FROM` |  | SMS sender number (Twilio) |
-| `TWILIO_SMS_MESSAGING_SERVICE_SID` |  | SMS messaging service SID |
-| `TWILIO_SMS_DEFAULT_TO` |  | Default SMS recipient |
-| `SMTP_HOST` |  | SMTP server hostname |
-| `SMTP_PORT` | `587` | SMTP port |
-| `SMTP_SECURITY` | `starttls` | SMTP security (`starttls`, `ssl`, or `none`) |
-| `SMTP_USERNAME` |  | SMTP username |
-| `SMTP_PASSWORD` |  | SMTP password |
-| `SMTP_FROM_ADDRESS` |  | From address for outbound mail |
-| `SMTP_DEFAULT_TO` |  | Default recipient for notifications |
+| `TWILIO_ACCOUNT_SID` |  | Twilio 账户 SID |
+| `TWILIO_AUTH_TOKEN` |  | Twilio 认证 token |
+| `TWILIO_WHATSAPP_FROM` |  | WhatsApp 发送号码（Twilio） |
+| `WHATSAPP_DEFAULT_TO` |  | 默认 WhatsApp 接收方 |
+| `TWILIO_SMS_FROM` |  | 短信发送号码（Twilio） |
+| `TWILIO_SMS_MESSAGING_SERVICE_SID` |  | 短信消息服务 SID |
+| `TWILIO_SMS_DEFAULT_TO` |  | 默认短信接收方 |
+| `SMTP_HOST` |  | SMTP 服务器主机名 |
+| `SMTP_PORT` | `587` | SMTP 端口 |
+| `SMTP_SECURITY` | `starttls` | SMTP 安全方式（`starttls`、`ssl` 或 `none`） |
+| `SMTP_USERNAME` |  | SMTP 用户名 |
+| `SMTP_PASSWORD` |  | SMTP 密码 |
+| `SMTP_FROM_ADDRESS` |  | 外发邮件的发件人地址 |
+| `SMTP_DEFAULT_TO` |  | 通知的默认接收方 |
 
 
   </Accordion>
 
-  <Accordion title="Code & Collaboration">
+  <Accordion title="代码与协作">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `GITHUB_MCP_MODE` | `streamable-http` | GitHub MCP transport mode |
-| `GITHUB_MCP_URL` |  | GitHub MCP server URL |
-| `GITHUB_MCP_COMMAND` |  | GitHub MCP command to execute |
-| `GITHUB_MCP_ARGS` |  | GitHub MCP command arguments |
-| `GITHUB_MCP_AUTH_TOKEN` |  | Does not authorize agent GitHub tools |
-| `GITHUB_MCP_TOOLSETS` | `repos,issues,pull_requests,actions,search` | Enabled GitHub MCP toolsets |
-| `OPENSRE_GITHUB_MCP_REPO_PROBE_LIMIT` | `50` | Max repos to probe (5-500) |
-| `GITLAB_BASE_URL` |  | GitLab instance URL |
-| `GITLAB_ACCESS_TOKEN` |  | GitLab personal access token |
-| `GITLAB_PROJECT_ID` |  | GitLab project ID |
-| `JIRA_BASE_URL` |  | Jira instance URL |
-| `JIRA_EMAIL` |  | Jira user email |
+| `GITHUB_MCP_MODE` | `streamable-http` | GitHub MCP 传输模式 |
+| `GITHUB_MCP_URL` |  | GitHub MCP 服务器 URL |
+| `GITHUB_MCP_COMMAND` |  | 要执行的 GitHub MCP 命令 |
+| `GITHUB_MCP_ARGS` |  | GitHub MCP 命令参数 |
+| `GITHUB_MCP_AUTH_TOKEN` |  | 不会授权智能体的 GitHub 工具 |
+| `GITHUB_MCP_TOOLSETS` | `repos,issues,pull_requests,actions,search` | 启用的 GitHub MCP 工具集 |
+| `OPENSRE_GITHUB_MCP_REPO_PROBE_LIMIT` | `50` | 探测的仓库上限（5-500） |
+| `GITLAB_BASE_URL` |  | GitLab 实例 URL |
+| `GITLAB_ACCESS_TOKEN` |  | GitLab 个人访问 token |
+| `GITLAB_PROJECT_ID` |  | GitLab 项目 ID |
+| `JIRA_BASE_URL` |  | Jira 实例 URL |
+| `JIRA_EMAIL` |  | Jira 用户邮箱 |
 | `JIRA_API_TOKEN` |  | Jira API token |
-| `JIRA_PROJECT_KEY` |  | Default Jira project key |
-| `BITBUCKET_WORKSPACE` |  | Bitbucket workspace name |
-| `BITBUCKET_USERNAME` |  | Bitbucket username |
-| `BITBUCKET_APP_PASSWORD` |  | Bitbucket app password |
-| `BITBUCKET_MAX_RESULTS` | `25` | Max results per API call |
+| `JIRA_PROJECT_KEY` |  | 默认 Jira 项目键 |
+| `BITBUCKET_WORKSPACE` |  | Bitbucket 工作区名称 |
+| `BITBUCKET_USERNAME` |  | Bitbucket 用户名 |
+| `BITBUCKET_APP_PASSWORD` |  | Bitbucket 应用密码 |
+| `BITBUCKET_MAX_RESULTS` | `25` | 每次 API 调用的最大结果数 |
 | `INCIDENT_IO_BASE_URL` |  | incident.io API URL |
-| `INCIDENT_IO_API_KEY` |  | incident.io API key |
-| `PAGERDUTY_API_KEY` |  | PagerDuty API key |
-| `PAGERDUTY_BASE_URL` |  | PagerDuty API base URL |
-| `SERVICENOW_INSTANCE_URL` |  | ServiceNow instance URL |
-| `SERVICENOW_USERNAME` |  | ServiceNow username |
-| `SERVICENOW_PASSWORD` |  | ServiceNow password |
+| `INCIDENT_IO_API_KEY` |  | incident.io API 密钥 |
+| `PAGERDUTY_API_KEY` |  | PagerDuty API 密钥 |
+| `PAGERDUTY_BASE_URL` |  | PagerDuty API 基础 URL |
+| `SERVICENOW_INSTANCE_URL` |  | ServiceNow 实例 URL |
+| `SERVICENOW_USERNAME` |  | ServiceNow 用户名 |
+| `SERVICENOW_PASSWORD` |  | ServiceNow 密码 |
 | `VERCEL_API_TOKEN` |  | Vercel API token |
-| `VERCEL_TEAM_ID` |  | Vercel team ID |
-| `VERCEL_RUNTIME_LOGS_READ_TIMEOUT` | `600` | Seconds to wait per Vercel runtime-log read (minimum `30`) |
-| `NEON_API_KEY` |  | Neon API key |
-| `NEON_PROJECT_ID` |  | Neon project the Neon tools read |
-| `NEON_BRANCH_ID` |  | Branch for the Neon Object Storage tools (defaults to the project default branch) |
-| `GOOGLE_CREDENTIALS_FILE` |  | Path to Google service-account JSON for Docs export |
-| `GOOGLE_DRIVE_FOLDER_ID` |  | Google Drive folder for Docs export |
+| `VERCEL_TEAM_ID` |  | Vercel 团队 ID |
+| `VERCEL_RUNTIME_LOGS_READ_TIMEOUT` | `600` | 每次 Vercel 运行时日志读取的等待秒数（最小 `30`） |
+| `NEON_API_KEY` |  | Neon API 密钥 |
+| `NEON_PROJECT_ID` |  | Neon 工具读取的 Neon 项目 |
+| `NEON_BRANCH_ID` |  | Neon 对象存储工具使用的分支（默认为项目默认分支） |
+| `GOOGLE_CREDENTIALS_FILE` |  | 用于 Google Docs 导出的服务账户 JSON 路径 |
+| `GOOGLE_DRIVE_FOLDER_ID` |  | 用于 Google Docs 导出的 Google Drive 文件夹 |
 
 
   </Accordion>
 
-  <Accordion title="Databases">
+  <Accordion title="数据库">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `MONGODB_CONNECTION_STRING` |  | MongoDB connection string |
-| `MONGODB_DATABASE` |  | MongoDB database name |
-| `MONGODB_AUTH_SOURCE` | `admin` | MongoDB auth source |
-| `MONGODB_TLS` | `true` | Enable MongoDB TLS |
-| `MONGODB_ATLAS_PUBLIC_KEY` |  | MongoDB Atlas public API key |
-| `MONGODB_ATLAS_PRIVATE_KEY` |  | MongoDB Atlas private API key |
-| `MONGODB_ATLAS_PROJECT_ID` |  | MongoDB Atlas project ID |
-| `MONGODB_ATLAS_BASE_URL` | `https://cloud.mongodb.com/api/atlas/v2` | MongoDB Atlas API base URL |
-| `REDIS_HOST` |  | Redis host |
-| `REDIS_PORT` | `6379` | Redis port |
-| `REDIS_USERNAME` |  | Redis ACL username (Redis 6+) |
-| `REDIS_PASSWORD` |  | Redis password |
-| `REDIS_DATABASE` | `0` | Redis database number |
-| `REDIS_SSL` | `false` | Connect using TLS |
-| `POSTGRESQL_HOST` |  | PostgreSQL host |
-| `POSTGRESQL_PORT` | `5432` | PostgreSQL port |
-| `POSTGRESQL_DATABASE` |  | PostgreSQL database name |
-| `POSTGRESQL_USERNAME` | `postgres` | PostgreSQL username |
-| `POSTGRESQL_PASSWORD` |  | PostgreSQL password |
-| `POSTGRESQL_SSL_MODE` | `prefer` | PostgreSQL SSL mode |
-| `MYSQL_HOST` |  | MySQL host |
-| `MYSQL_PORT` | `3306` | MySQL port |
-| `MYSQL_DATABASE` |  | MySQL database name |
-| `MYSQL_USERNAME` | `root` | MySQL username |
-| `MYSQL_PASSWORD` |  | MySQL password |
-| `MYSQL_SSL_MODE` | `preferred` | MySQL SSL mode |
-| `MARIADB_HOST` |  | MariaDB host |
-| `MARIADB_PORT` | `3306` | MariaDB port |
-| `MARIADB_DATABASE` |  | MariaDB database name |
-| `MARIADB_USERNAME` |  | MariaDB username |
-| `MARIADB_PASSWORD` |  | MariaDB password |
-| `MARIADB_SSL` | `true` | Enable MariaDB SSL |
+| `MONGODB_CONNECTION_STRING` |  | MongoDB 连接字符串 |
+| `MONGODB_DATABASE` |  | MongoDB 数据库名称 |
+| `MONGODB_AUTH_SOURCE` | `admin` | MongoDB 认证源 |
+| `MONGODB_TLS` | `true` | 启用 MongoDB TLS |
+| `MONGODB_ATLAS_PUBLIC_KEY` |  | MongoDB Atlas 公开 API 密钥 |
+| `MONGODB_ATLAS_PRIVATE_KEY` |  | MongoDB Atlas 私有 API 密钥 |
+| `MONGODB_ATLAS_PROJECT_ID` |  | MongoDB Atlas 项目 ID |
+| `MONGODB_ATLAS_BASE_URL` | `https://cloud.mongodb.com/api/atlas/v2` | MongoDB Atlas API 基础 URL |
+| `REDIS_HOST` |  | Redis 主机 |
+| `REDIS_PORT` | `6379` | Redis 端口 |
+| `REDIS_USERNAME` |  | Redis ACL 用户名（Redis 6 及以上） |
+| `REDIS_PASSWORD` |  | Redis 密码 |
+| `REDIS_DATABASE` | `0` | Redis 数据库编号 |
+| `REDIS_SSL` | `false` | 使用 TLS 连接 |
+| `POSTGRESQL_HOST` |  | PostgreSQL 主机 |
+| `POSTGRESQL_PORT` | `5432` | PostgreSQL 端口 |
+| `POSTGRESQL_DATABASE` |  | PostgreSQL 数据库名称 |
+| `POSTGRESQL_USERNAME` | `postgres` | PostgreSQL 用户名 |
+| `POSTGRESQL_PASSWORD` |  | PostgreSQL 密码 |
+| `POSTGRESQL_SSL_MODE` | `prefer` | PostgreSQL SSL 模式 |
+| `MYSQL_HOST` |  | MySQL 主机 |
+| `MYSQL_PORT` | `3306` | MySQL 端口 |
+| `MYSQL_DATABASE` |  | MySQL 数据库名称 |
+| `MYSQL_USERNAME` | `root` | MySQL 用户名 |
+| `MYSQL_PASSWORD` |  | MySQL 密码 |
+| `MYSQL_SSL_MODE` | `preferred` | MySQL SSL 模式 |
+| `MARIADB_HOST` |  | MariaDB 主机 |
+| `MARIADB_PORT` | `3306` | MariaDB 端口 |
+| `MARIADB_DATABASE` |  | MariaDB 数据库名称 |
+| `MARIADB_USERNAME` |  | MariaDB 用户名 |
+| `MARIADB_PASSWORD` |  | MariaDB 密码 |
+| `MARIADB_SSL` | `true` | 启用 MariaDB SSL |
 
 
   </Accordion>
 
-  <Accordion title="Message Queues & Other Services">
+  <Accordion title="消息队列与其他服务">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `RABBITMQ_HOST` |  | RabbitMQ host |
-| `RABBITMQ_MANAGEMENT_PORT` | `15672` | RabbitMQ management port |
-| `RABBITMQ_USERNAME` |  | RabbitMQ username |
-| `RABBITMQ_PASSWORD` |  | RabbitMQ password |
+| `RABBITMQ_HOST` |  | RabbitMQ 主机 |
+| `RABBITMQ_MANAGEMENT_PORT` | `15672` | RabbitMQ 管理端口 |
+| `RABBITMQ_USERNAME` |  | RabbitMQ 用户名 |
+| `RABBITMQ_PASSWORD` |  | RabbitMQ 密码 |
 | `RABBITMQ_VHOST` | `/` | RabbitMQ vhost |
-| `RABBITMQ_SSL` | `false` | Enable RabbitMQ SSL |
-| `RABBITMQ_VERIFY_SSL` | `true` | Verify RabbitMQ SSL certificate |
-| `BETTERSTACK_QUERY_ENDPOINT` |  | Better Stack query endpoint |
-| `BETTERSTACK_USERNAME` |  | Better Stack username |
-| `BETTERSTACK_PASSWORD` |  | Better Stack password |
-| `BETTERSTACK_SOURCES` |  | Better Stack sources |
-| `KAFKA_BOOTSTRAP_SERVERS` |  | Kafka broker addresses |
-| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT` | Kafka security protocol |
-| `KAFKA_SASL_MECHANISM` |  | Kafka SASL mechanism |
-| `KAFKA_SASL_USERNAME` |  | Kafka SASL username |
-| `KAFKA_SASL_PASSWORD` |  | Kafka SASL password |
-| `DAGSTER_ENDPOINT` |  | Dagster GraphQL endpoint |
-| `DAGSTER_API_TOKEN` |  | Dagster Cloud User Token (leave empty for unauthenticated local OSS) |
-| `TEMPORAL_API_URL` |  | Temporal Cloud / server API URL |
-| `TEMPORAL_NAMESPACE` | `default` | Temporal namespace |
-| `TEMPORAL_API_KEY` |  | Temporal API key (optional for local) |
-| `JENKINS_URL` |  | Jenkins base URL |
-| `JENKINS_USER` |  | Jenkins username |
+| `RABBITMQ_SSL` | `false` | 启用 RabbitMQ SSL |
+| `RABBITMQ_VERIFY_SSL` | `true` | 校验 RabbitMQ SSL 证书 |
+| `BETTERSTACK_QUERY_ENDPOINT` |  | Better Stack 查询端点 |
+| `BETTERSTACK_USERNAME` |  | Better Stack 用户名 |
+| `BETTERSTACK_PASSWORD` |  | Better Stack 密码 |
+| `BETTERSTACK_SOURCES` |  | Better Stack 数据源 |
+| `KAFKA_BOOTSTRAP_SERVERS` |  | Kafka broker 地址 |
+| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT` | Kafka 安全协议 |
+| `KAFKA_SASL_MECHANISM` |  | Kafka SASL 机制 |
+| `KAFKA_SASL_USERNAME` |  | Kafka SASL 用户名 |
+| `KAFKA_SASL_PASSWORD` |  | Kafka SASL 密码 |
+| `DAGSTER_ENDPOINT` |  | Dagster GraphQL 端点 |
+| `DAGSTER_API_TOKEN` |  | Dagster Cloud User Token（本地开源（OSS）无认证时留空） |
+| `TEMPORAL_API_URL` |  | Temporal Cloud / 服务器 API URL |
+| `TEMPORAL_NAMESPACE` | `default` | Temporal 命名空间 |
+| `TEMPORAL_API_KEY` |  | Temporal API 密钥（本地部署可选） |
+| `JENKINS_URL` |  | Jenkins 基础 URL |
+| `JENKINS_USER` |  | Jenkins 用户名 |
 | `JENKINS_API_TOKEN` |  | Jenkins API token |
 
 
   </Accordion>
 
-  <Accordion title="Data & Search">
+  <Accordion title="数据与搜索">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENSEARCH_URL` |  | OpenSearch instance URL |
-| `OPENSEARCH_USERNAME` |  | OpenSearch username |
-| `OPENSEARCH_PASSWORD` |  | OpenSearch password |
-| `OPENSEARCH_API_KEY` |  | OpenSearch API key (alternative to username/password) |
-| `OPENSEARCH_INDEX_PATTERN` | `*` | OpenSearch index pattern |
-| `OPENSEARCH_MAX_RESULTS` | `100` | Max OpenSearch results |
-| `OPENOBSERVE_URL` |  | OpenObserve instance URL |
+| `OPENSEARCH_URL` |  | OpenSearch 实例 URL |
+| `OPENSEARCH_USERNAME` |  | OpenSearch 用户名 |
+| `OPENSEARCH_PASSWORD` |  | OpenSearch 密码 |
+| `OPENSEARCH_API_KEY` |  | OpenSearch API 密钥（可替代用户名/密码） |
+| `OPENSEARCH_INDEX_PATTERN` | `*` | OpenSearch 索引模式 |
+| `OPENSEARCH_MAX_RESULTS` | `100` | OpenSearch 最大结果数 |
+| `OPENOBSERVE_URL` |  | OpenObserve 实例 URL |
 | `OPENOBSERVE_TOKEN` |  | OpenObserve API token |
-| `OPENOBSERVE_USERNAME` |  | OpenObserve username |
-| `OPENOBSERVE_PASSWORD` |  | OpenObserve password |
-| `OPENOBSERVE_ORG` | `default` | OpenObserve organization |
-| `OPENOBSERVE_STREAM` |  | OpenObserve stream |
-| `OPENOBSERVE_MAX_RESULTS` | `100` | Max OpenObserve results |
-| `VICTORIA_LOGS_URL` |  | VictoriaLogs instance URL |
-| `VICTORIA_LOGS_TENANT_ID` |  | VictoriaLogs tenant ID |
-| `CLICKHOUSE_HOST` |  | ClickHouse host |
-| `CLICKHOUSE_PORT` | `8123` | ClickHouse port |
-| `CLICKHOUSE_DATABASE` | `default` | ClickHouse database |
-| `CLICKHOUSE_USER` | `default` | ClickHouse username |
-| `CLICKHOUSE_PASSWORD` |  | ClickHouse password |
-| `CLICKHOUSE_SECURE` | `false` | Enable ClickHouse TLS |
-| `SNOWFLAKE_ACCOUNT_IDENTIFIER` |  | Snowflake account identifier |
-| `SNOWFLAKE_ACCOUNT` |  | Snowflake account (alternative) |
+| `OPENOBSERVE_USERNAME` |  | OpenObserve 用户名 |
+| `OPENOBSERVE_PASSWORD` |  | OpenObserve 密码 |
+| `OPENOBSERVE_ORG` | `default` | OpenObserve 组织 |
+| `OPENOBSERVE_STREAM` |  | OpenObserve 流（stream） |
+| `OPENOBSERVE_MAX_RESULTS` | `100` | OpenObserve 最大结果数 |
+| `VICTORIA_LOGS_URL` |  | VictoriaLogs 实例 URL |
+| `VICTORIA_LOGS_TENANT_ID` |  | VictoriaLogs 租户 ID |
+| `CLICKHOUSE_HOST` |  | ClickHouse 主机 |
+| `CLICKHOUSE_PORT` | `8123` | ClickHouse 端口 |
+| `CLICKHOUSE_DATABASE` | `default` | ClickHouse 数据库 |
+| `CLICKHOUSE_USER` | `default` | ClickHouse 用户名 |
+| `CLICKHOUSE_PASSWORD` |  | ClickHouse 密码 |
+| `CLICKHOUSE_SECURE` | `false` | 启用 ClickHouse TLS |
+| `SNOWFLAKE_ACCOUNT_IDENTIFIER` |  | Snowflake 账户标识符 |
+| `SNOWFLAKE_ACCOUNT` |  | Snowflake 账户（替代写法） |
 | `SNOWFLAKE_TOKEN` |  | Snowflake token |
-| `SNOWFLAKE_USER` |  | Snowflake username |
-| `SNOWFLAKE_PASSWORD` |  | Snowflake password |
-| `SNOWFLAKE_WAREHOUSE` |  | Snowflake warehouse |
-| `SNOWFLAKE_ROLE` |  | Snowflake role |
-| `SNOWFLAKE_DATABASE` |  | Snowflake database |
+| `SNOWFLAKE_USER` |  | Snowflake 用户名 |
+| `SNOWFLAKE_PASSWORD` |  | Snowflake 密码 |
+| `SNOWFLAKE_WAREHOUSE` |  | Snowflake 仓库（warehouse） |
+| `SNOWFLAKE_ROLE` |  | Snowflake 角色 |
+| `SNOWFLAKE_DATABASE` |  | Snowflake 数据库 |
 | `SNOWFLAKE_SCHEMA` |  | Snowflake schema |
-| `SNOWFLAKE_MAX_RESULTS` | `50` | Max Snowflake results |
-| `AZURE_SQL_SERVER` |  | Azure SQL server name |
-| `AZURE_SQL_DATABASE` |  | Azure SQL database name |
-| `AZURE_SQL_PORT` | `1433` | Azure SQL port |
-| `AZURE_SQL_USERNAME` |  | Azure SQL username |
-| `AZURE_SQL_PASSWORD` |  | Azure SQL password |
-| `AZURE_SQL_DRIVER` | `ODBC Driver 18 for SQL Server` | Azure SQL ODBC driver |
-| `AZURE_SQL_ENCRYPT` | `true` | Enable Azure SQL encryption |
-| `AZURE_LOG_ANALYTICS_WORKSPACE_ID` |  | Azure Log Analytics workspace ID |
+| `SNOWFLAKE_MAX_RESULTS` | `50` | Snowflake 最大结果数 |
+| `AZURE_SQL_SERVER` |  | Azure SQL 服务器名称 |
+| `AZURE_SQL_DATABASE` |  | Azure SQL 数据库名称 |
+| `AZURE_SQL_PORT` | `1433` | Azure SQL 端口 |
+| `AZURE_SQL_USERNAME` |  | Azure SQL 用户名 |
+| `AZURE_SQL_PASSWORD` |  | Azure SQL 密码 |
+| `AZURE_SQL_DRIVER` | `ODBC Driver 18 for SQL Server` | Azure SQL ODBC 驱动 |
+| `AZURE_SQL_ENCRYPT` | `true` | 启用 Azure SQL 加密 |
+| `AZURE_LOG_ANALYTICS_WORKSPACE_ID` |  | Azure Log Analytics 工作区 ID |
 | `AZURE_LOG_ANALYTICS_TOKEN` |  | Azure Log Analytics token |
-| `AZURE_LOG_ANALYTICS_ENDPOINT` | `https://api.loganalytics.io` | Log Analytics Query API endpoint (sovereign clouds) |
-| `AZURE_TENANT_ID` |  | Azure tenant ID |
-| `AZURE_SUBSCRIPTION_ID` |  | Azure subscription ID |
-| `AZURE_MAX_RESULTS` | `100` | Max Azure results |
+| `AZURE_LOG_ANALYTICS_ENDPOINT` | `https://api.loganalytics.io` | Log Analytics 查询 API 端点（主权云） |
+| `AZURE_TENANT_ID` |  | Azure 租户 ID |
+| `AZURE_SUBSCRIPTION_ID` |  | Azure 订阅 ID |
+| `AZURE_MAX_RESULTS` | `100` | Azure 最大结果数 |
 
 
   </Accordion>
 
-  <Accordion title="MCP Servers">
+  <Accordion title="MCP 服务器">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `POSTHOG_MCP_MODE` | `streamable-http` | PostHog MCP transport mode |
+| `POSTHOG_MCP_MODE` | `streamable-http` | PostHog MCP 传输模式 |
 | `POSTHOG_MCP_URL` | `https://mcp.posthog.com/mcp` | PostHog MCP URL |
-| `POSTHOG_MCP_AUTH_TOKEN` |  | PostHog MCP auth token |
-| `POSTHOG_MCP_PROJECT_ID` |  | PostHog project scoped to MCP |
-| `POSTHOG_MCP_ORGANIZATION_ID` |  | PostHog organization scoped to MCP |
-| `POSTHOG_MCP_FEATURES` |  | Comma-separated PostHog MCP features |
-| `POSTHOG_MCP_READ_ONLY` | `true` | Restrict PostHog MCP to read-only |
-| `POSTHOG_MCP_COMMAND` |  | PostHog MCP stdio command |
-| `POSTHOG_MCP_ARGS` |  | PostHog MCP stdio args |
-| `SENTRY_MCP_MODE` | `streamable-http` | Sentry MCP transport mode |
+| `POSTHOG_MCP_AUTH_TOKEN` |  | PostHog MCP 认证 token |
+| `POSTHOG_MCP_PROJECT_ID` |  | MCP 作用域内的 PostHog 项目 |
+| `POSTHOG_MCP_ORGANIZATION_ID` |  | MCP 作用域内的 PostHog 组织 |
+| `POSTHOG_MCP_FEATURES` |  | 以逗号分隔的 PostHog MCP 功能 |
+| `POSTHOG_MCP_READ_ONLY` | `true` | 将 PostHog MCP 限制为只读 |
+| `POSTHOG_MCP_COMMAND` |  | PostHog MCP stdio 命令 |
+| `POSTHOG_MCP_ARGS` |  | PostHog MCP stdio 参数 |
+| `SENTRY_MCP_MODE` | `streamable-http` | Sentry MCP 传输模式 |
 | `SENTRY_MCP_URL` | `https://mcp.sentry.dev/mcp` | Sentry MCP URL |
-| `SENTRY_MCP_AUTH_TOKEN` |  | Sentry MCP auth token |
-| `SENTRY_MCP_HOST` |  | Self-hosted Sentry MCP host |
-| `SENTRY_MCP_ORGANIZATION_SLUG` |  | Sentry org slug for MCP |
-| `SENTRY_MCP_PROJECT_SLUG` |  | Sentry project slug for MCP |
-| `SENTRY_MCP_SKILLS` |  | Enabled Sentry MCP skills |
-| `SENTRY_MCP_COMMAND` |  | Sentry MCP stdio command |
-| `SENTRY_MCP_ARGS` |  | Sentry MCP stdio args |
+| `SENTRY_MCP_AUTH_TOKEN` |  | Sentry MCP 认证 token |
+| `SENTRY_MCP_HOST` |  | 自托管 Sentry MCP 主机 |
+| `SENTRY_MCP_ORGANIZATION_SLUG` |  | MCP 使用的 Sentry 组织 slug |
+| `SENTRY_MCP_PROJECT_SLUG` |  | MCP 使用的 Sentry 项目 slug |
+| `SENTRY_MCP_SKILLS` |  | 启用的 Sentry MCP 技能 |
+| `SENTRY_MCP_COMMAND` |  | Sentry MCP stdio 命令 |
+| `SENTRY_MCP_ARGS` |  | Sentry MCP stdio 参数 |
 
 
   </Accordion>
 
-  <Accordion title="Git Integrations">
+  <Accordion title="Git 集成">
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `GITHUB_EVENT_PATH` |  | GitHub Actions event payload path |
-| `GITHUB_REPOSITORY` |  | GitHub repository (owner/repo) |
-| `GITHUB_TOKEN` |  | Does not authorize agent GitHub tools; connect GitHub in the OpenSRE app |
-| `GH_TOKEN` |  | Does not authorize agent GitHub tools |
+| `GITHUB_EVENT_PATH` |  | GitHub Actions 事件负载路径 |
+| `GITHUB_REPOSITORY` |  | GitHub 仓库（owner/repo） |
+| `GITHUB_TOKEN` |  | 不会授权智能体的 GitHub 工具；请在 OpenSRE 应用中连接 GitHub |
+| `GH_TOKEN` |  | 不会授权智能体的 GitHub 工具 |
 
 
   </Accordion>
 
 </AccordionGroup>
 
-## Multi-instance integrations
+## 多实例集成
 
-Need more than one Datadog, Grafana, or AWS account (for example prod and staging)? Use a JSON `*_INSTANCES` variable:
+需要多个 Datadog、Grafana 或 AWS 账户（例如生产与预发环境）？可使用 JSON 格式的 `*_INSTANCES` 变量：
 
-| Variable | What it configures |
+| 变量 | 配置内容 |
 | --- | --- |
-| `GRAFANA_INSTANCES` | Multiple Grafana instances |
-| `DD_INSTANCES` | Multiple Datadog sites/accounts |
-| `GROUNDCOVER_INSTANCES` | Multiple groundcover instances |
-| `HONEYCOMB_INSTANCES` | Multiple Honeycomb instances |
-| `CORALOGIX_INSTANCES` | Multiple Coralogix instances |
-| `SPLUNK_INSTANCES` | Multiple Splunk instances |
-| `AWS_INSTANCES` | Multiple AWS accounts |
-| `ARGOCD_INSTANCES` | Multiple Argo CD instances |
+| `GRAFANA_INSTANCES` | 多个 Grafana 实例 |
+| `DD_INSTANCES` | 多个 Datadog 站点/账户 |
+| `GROUNDCOVER_INSTANCES` | 多个 groundcover 实例 |
+| `HONEYCOMB_INSTANCES` | 多个 Honeycomb 实例 |
+| `CORALOGIX_INSTANCES` | 多个 Coralogix 实例 |
+| `SPLUNK_INSTANCES` | 多个 Splunk 实例 |
+| `AWS_INSTANCES` | 多个 AWS 账户 |
+| `ARGOCD_INSTANCES` | 多个 Argo CD 实例 |
 
-Format and examples: [Multi-instance integrations](/platform/multi-instance-integrations).
+格式与示例：[多实例集成](/platform/multi-instance-integrations)。
 
-## LLM classification models
+## LLM 分类模型
 
-If you don't set these, OpenSRE falls back to the reasoning model (or the provider default):
+若未设置这些变量，OpenSRE 会回退到推理模型（或提供商默认值）：
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `ANTHROPIC_CLASSIFICATION_MODEL` | | Anthropic classification model |
-| `OPENAI_CLASSIFICATION_MODEL` | | OpenAI classification model |
-| `OPENROUTER_CLASSIFICATION_MODEL` | | OpenRouter classification model |
-| `TRUSTEDROUTER_CLASSIFICATION_MODEL` | | TrustedRouter classification model |
-| `DEEPSEEK_CLASSIFICATION_MODEL` | | DeepSeek classification model |
-| `GEMINI_CLASSIFICATION_MODEL` | | Gemini classification model |
-| `NVIDIA_CLASSIFICATION_MODEL` | | NVIDIA classification model |
-| `MINIMAX_CLASSIFICATION_MODEL` | | MiniMax classification model |
-| `GROQ_CLASSIFICATION_MODEL` | | Groq classification model |
+| `ANTHROPIC_CLASSIFICATION_MODEL` | | Anthropic 分类模型 |
+| `OPENAI_CLASSIFICATION_MODEL` | | OpenAI 分类模型 |
+| `OPENROUTER_CLASSIFICATION_MODEL` | | OpenRouter 分类模型 |
+| `TRUSTEDROUTER_CLASSIFICATION_MODEL` | | TrustedRouter 分类模型 |
+| `DEEPSEEK_CLASSIFICATION_MODEL` | | DeepSeek 分类模型 |
+| `GEMINI_CLASSIFICATION_MODEL` | | Gemini 分类模型 |
+| `NVIDIA_CLASSIFICATION_MODEL` | | NVIDIA 分类模型 |
+| `MINIMAX_CLASSIFICATION_MODEL` | | MiniMax 分类模型 |
+| `GROQ_CLASSIFICATION_MODEL` | | Groq 分类模型 |

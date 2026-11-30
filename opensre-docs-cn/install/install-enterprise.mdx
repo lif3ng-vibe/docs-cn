@@ -1,63 +1,55 @@
 ---
-title: "Enterprise setup (OpenSRE Cloud)"
-description: "Set up OpenSRE for your organization in the hosted OpenSRE Cloud web app"
+title: "企业版设置（OpenSRE Cloud）"
+description: "在托管的 OpenSRE Cloud Web 应用中为你的组织完成 OpenSRE 设置。"
 ---
 
-This guide is for teams using the hosted OpenSRE account and an optional
-organization-managed gateway at [app.opensre.com](https://app.opensre.com).
+本指南面向使用托管 OpenSRE 账户，并可选配组织托管网关（位于
+[app.opensre.com](https://app.opensre.com)）的团队。
 
-## 1) Create your organization account
+## 1）创建组织账户
 
-Sign up at [app.opensre.com](https://app.opensre.com) to create or join your
-organization workspace. The same account activates the hosted model when an
-engineer signs in from the CLI.
+在 [app.opensre.com](https://app.opensre.com) 注册，创建或加入你的组织工作区。当工程师从
+CLI 登录时，同一账户即会启用托管模型。
 
-## 2) Complete workspace onboarding
+## 2）完成工作区引导配置
 
-In the web app, complete the available workspace onboarding to:
+在 Web 应用中，完成可用的工作区引导配置，以便：
 
-- Confirm the organization and membership
-- Review account usage
-- Provision the organization-managed gateway, if your plan includes one
+- 确认组织与成员身份
+- 查看账户用量
+- 开通组织托管网关（如套餐包含）
 
-## 3) Run the local CLI
+## 3）运行本地 CLI
 
-Each engineer installs OpenSRE and signs in with the organization account:
+每位工程师安装 OpenSRE，并使用组织账户登录：
 
 ```bash
 curl -fsSL https://install.opensre.com | bash -s -- -dc
 opensre
 ```
 
-The browser sign-in activates the account-hosted model. GitHub and production
-systems are still optional integrations; account sign-in does not connect them.
+浏览器登录会启用账户托管模型。GitHub 与生产系统仍是可选集成；账户登录并不会连接它们。
 
-## 4) Manage the organization gateway
+## 4）管理组织网关
 
-An organization admin provisions the gateway from
-[Agent Backend settings](https://app.opensre.com/settings/agent-backend). Once
-it exists, a signed-in shell user can ask OpenSRE to check its health. Admins
-can also ask the shell to start or stop it; both operations require approval.
+由组织管理员在
+[Agent Backend 设置](https://app.opensre.com/settings/agent-backend)中开通网关。网关开通后，已登录的
+Shell 用户可以让 OpenSRE 检查其健康状态。管理员也可以让 Shell 启动或停止网关；这两种操作都需要审批。
 
-Stopping the gateway keeps its configuration and credentials. Remote loops and
-chat integrations remain stopped until an admin starts it again. See
-[Deployment](/guides/deployment#opensre-cloud-managed-gateway).
+停止网关会保留其配置与凭据。在管理员重新启动之前，远程循环与聊天集成将保持停止状态。参见
+[部署](/guides/deployment#opensre-cloud-managed-gateway)。
 
-## 5) Configure integrations locally
+## 5）在本地配置集成
 
-Organization-wide hosted connectors are not available in the current CLI
-release. Configure the integrations an engineer or self-hosted gateway needs on
-that machine:
+当前 CLI 版本尚不提供组织级的托管连接器。请在相应机器上配置该工程师或自托管网关所需的集成：
 
 ```bash
 opensre integrations setup <service>
 opensre integrations verify <service>
 ```
 
-Start with [Integrations overview](/integrations). The signed-in shell
-uses the account-hosted model. A bring-your-own provider is needed only where
-nobody is signed in: self-hosted gateways and headless `opensre ask` jobs on CI
-machines, see [LLM providers](/platform/llm-providers).
+从[集成概览](/integrations)开始。已登录的 Shell 使用账户托管模型。只有无人登录的场景才需要自带（bring-your-own）提供商：自托管网关，以及
+CI 机器上无头（headless）的 `opensre ask` 任务，参见 [LLM 提供商](/platform/llm-providers)。
 
-For a completely self-hosted gateway instead of the managed service, follow
-[Deployment](/guides/deployment#self-hosted-container).
+如果要完全自托管网关而非使用托管服务，请参照
+[部署](/guides/deployment#self-hosted-container)。

@@ -1,22 +1,22 @@
 ---
-title: "Sync to your own object store"
-description: "Copy sessions and memory between machines using an S3, GCS, Azure, Vercel Blob, or Neon Object Storage store you own."
+title: "同步到你自己的对象存储"
+description: "使用你自有的 S3、GCS、Azure、Vercel Blob 或 Neon Object Storage 存储，在多台机器之间复制会话与记忆。"
 ---
 
-By default OpenSRE keeps everything on your machine. Turn on remote sync to copy **conversations** and **memory** to a private store you own, so another laptop can continue where you left off.
+默认情况下，OpenSRE 会把所有内容都保留在你本机上。开启远程同步（remote sync）后，可将**对话**与**记忆**复制到你自有的私有存储中，让另一台笔记本从你上次停下的地方继续。
 
-Credentials and API keys stay local. You still run integration setup on each new machine.
+凭据与 API 密钥始终保留在本地。在每台新机器上，你仍需重新执行集成（integration）配置。
 
-| Copied | Not copied |
+| 会复制的内容 | 不会复制的内容 |
 | --- | --- |
-| `~/.opensre/sessions/` | Integration credentials |
-| `~/.opensre/memory/` | Model API keys |
+| `~/.opensre/sessions/` | 集成凭据 |
+| `~/.opensre/memory/` | 模型 API 密钥 |
 
 <Warning>
-Use a **private** store. It can hold incident chats and system details.
+请使用**私有**存储。其中可能保存有事件相关的对话与系统细节。
 </Warning>
 
-## Setup
+## 设置
 
 ```bash
 # Editable form inside the interactive shell (writes ~/.opensre/config.yml)
@@ -36,35 +36,19 @@ export BLOB_READ_WRITE_TOKEN=vercel_blob_rw_...
 opensre remote-sync setup --provider azure --bucket my-container
 ```
 
-In the interactive shell, run `/remote-sync setup` to open the editable form.
-Choose a provider and enter the **required** bucket, container, or store name. Provider defaults to `aws`. **Optional settings** contains the prefix (default
-`opensre`), provider-supported region/profile fields (optional, using ambient
-configuration when empty), and the enabled switch (default Yes for new setups).
+在交互式 Shell（interactive shell）中运行 `/remote-sync setup` 即可打开可编辑表单。选择一个提供商，并填写**必填**的存储桶（bucket）、容器或存储名称。提供商默认为 `aws`。**Optional settings**（可选设置）包含前缀（默认 `opensre`）、提供商支持的 region/profile 字段（可选，留空时使用环境中已有的配置），以及启用开关（新配置时默认为 Yes）。
 
-Existing stored settings and supplied flags prefill the form. Changing the
-provider updates its fields and credential guidance. **Save settings** writes
-`~/.opensre/config.yml`; Cancel, Esc from review, or Ctrl-C saves nothing.
-Validation errors keep your draft editable. Setup saves configuration only: it
-does not verify access, create a store, or transfer files. Use a private store.
+已存储的既有设置与传入的 flag 会预填到表单中。更换提供商时，其字段与凭据指引会随之更新。**Save settings**（保存设置）会写入 `~/.opensre/config.yml`；选择 Cancel、在确认界面按 Esc，或按 Ctrl-C，都不会保存任何内容。校验出错时，草稿仍保持可编辑。setup 仅保存配置：它不会验证访问权限、不会创建存储，也不会传输文件。请使用私有存储。
 
-External CLI commands (`opensre remote-sync setup`) and chat gateways use flags
-only, even on a TTY. Missing `--bucket` returns an actionable error without
-prompting or saving. Provider is optional and defaults to `aws`; for example,
-`opensre remote-sync setup --bucket my-opensre-bucket` saves directly. Complete
-REPL flag commands also save without opening the form. For example:
+外部 CLI 命令（`opensre remote-sync setup`）与聊天网关只使用 flag，即使在 TTY 中也是如此。缺少 `--bucket` 时会返回一条可据此行动的错误，且不会弹出提示或保存任何内容。提供商是可选的，默认为 `aws`；例如，`opensre remote-sync setup --bucket my-opensre-bucket` 会直接保存。完整的 REPL flag 命令同样无需打开表单即可保存。例如：
 
 ```bash
 /remote-sync setup --provider vercel --bucket opensre-remote-sync
 ```
 
-A flag missing its value is rejected before the form opens or anything is saved.
-`--prefix=` uses the default prefix. `setup --disabled` only turns sync off,
-keeping the stored destination; to save new settings while disabled, also supply
-`--bucket` (and optionally `--provider`). Credentials stay in the provider's
-ambient environment, not in this form or config file. Environment variables still override saved
-settings for a run.
+缺少取值的 flag 会在表单打开或任何内容被保存之前被拒绝。`--prefix=` 表示使用默认前缀。`setup --disabled` 只会关闭同步并保留已存储的目标位置；若想在禁用状态下保存新设置，还需同时提供 `--bucket`（以及可选的 `--provider`）。凭据始终留在提供商所在的环境中，不会进入此表单或配置文件。环境变量在单次运行中仍会覆盖已保存的设置。
 
-Or set env vars yourself:
+或者自行设置环境变量：
 
 ```bash
 export OPENSRE_REMOTE_SYNC=1
@@ -74,26 +58,26 @@ export OPENSRE_REMOTE_SYNC_BUCKET=my-opensre-bucket
 # export OPENSRE_REMOTE_SYNC_PREFIX=opensre # default
 ```
 
-A bucket name alone does nothing — you must also set `OPENSRE_REMOTE_SYNC=1` (or enable it via `opensre remote-sync setup`).
+只有存储桶名称本身不会产生任何效果——你还必须设置 `OPENSRE_REMOTE_SYNC=1`（或通过 `opensre remote-sync setup` 启用同步）。
 
-| Variable | What it does |
+| 环境变量 | 作用 |
 | --- | --- |
-| `OPENSRE_REMOTE_SYNC` | `1` / `true` turns sync on |
-| `OPENSRE_REMOTE_SYNC_PROVIDER` | `aws` (default), `gcs`, `vercel`, `azure`, `s3compat`, or `neon` |
-| `OPENSRE_REMOTE_SYNC_BUCKET` | Bucket, container, or Blob store name (required when on) |
-| `OPENSRE_REMOTE_SYNC_PREFIX` | Key prefix (default `opensre`). Same prefix = shared history |
-| `OPENSRE_REMOTE_SYNC_REGION` | AWS region (AWS only) |
-| `OPENSRE_REMOTE_SYNC_PROFILE` | AWS profile name, or Azure storage account name when `provider=azure` |
-| `OPENSRE_REMOTE_SYNC_ENDPOINT_URL` | Custom S3 endpoint when `provider=s3compat` (MinIO / R2 / Spaces) or `provider=neon` |
-| `BLOB_READ_WRITE_TOKEN` | Vercel Blob token (Vercel only) |
-| `OPENSRE_REMOTE_SYNC_EXCLUDE` | Comma-separated paths to skip (see below) |
-| `OPENSRE_REMOTE_SYNC_EXCLUDE_OFF` | `1` ignores exclusions for one run |
+| `OPENSRE_REMOTE_SYNC` | 设为 `1` / `true` 时开启同步 |
+| `OPENSRE_REMOTE_SYNC_PROVIDER` | `aws`（默认）、`gcs`、`vercel`、`azure`、`s3compat` 或 `neon` |
+| `OPENSRE_REMOTE_SYNC_BUCKET` | 存储桶、容器或 Blob 存储名称（开启时必填） |
+| `OPENSRE_REMOTE_SYNC_PREFIX` | 键前缀（默认 `opensre`）。相同前缀 = 共享历史记录 |
+| `OPENSRE_REMOTE_SYNC_REGION` | AWS 区域（仅 AWS） |
+| `OPENSRE_REMOTE_SYNC_PROFILE` | AWS profile 名称；当 `provider=azure` 时为 Azure 存储账户名称 |
+| `OPENSRE_REMOTE_SYNC_ENDPOINT_URL` | 当 `provider=s3compat`（MinIO / R2 / Spaces）或 `provider=neon` 时使用的自定义 S3 endpoint |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob token（仅 Vercel） |
+| `OPENSRE_REMOTE_SYNC_EXCLUDE` | 以逗号分隔的需跳过路径（见下文） |
+| `OPENSRE_REMOTE_SYNC_EXCLUDE_OFF` | 设为 `1` 时在单次运行中忽略排除规则 |
 
-Env vars override `~/.opensre/config.yml` for that run. `--region` / `--profile` only work with AWS and Azure (profile = storage account); setup rejects them for other providers.
+环境变量会在该次运行中覆盖 `~/.opensre/config.yml`。`--region` / `--profile` 只适用于 AWS 与 Azure（profile = 存储账户）；setup 会拒绝在其他提供商下使用它们。
 
-Every machine that should share history needs the **same provider, store, and prefix** (and for Vercel, a token for that store).
+每台需要共享历史记录的机器都必须使用**相同的提供商、存储和前缀**（对 Vercel 而言，还需要该存储对应的 token）。
 
-## Sync
+## 同步
 
 ```bash
 opensre remote-sync status          # what would move
@@ -102,45 +86,43 @@ opensre remote-sync sync --pull-only   # new machine: download only
 opensre remote-sync sync --push-only   # upload only
 ```
 
-In the shell: `/remote-sync status` and `/remote-sync sync`.
+在 Shell 中：`/remote-sync status` 与 `/remote-sync sync`。
 
-To run one full sync automatically after an interactive shell session exits:
+若要在交互式 Shell 会话退出后自动执行一次完整同步：
 
 ```bash
 opensre --sync-on-exit
 ```
 
-Run setup first. The flag applies only to that invocation; a normal `opensre`
-session remains manual-only. If the automatic sync fails, OpenSRE prints a
-warning without changing the shell's exit status.
+请先执行 setup。该 flag 仅对当次调用生效；普通的 `opensre` 会话仍保持纯手动。如果自动同步失败，OpenSRE 会打印一条警告，且不会改变 Shell 的退出状态。
 
 <Warning>
-Remote sync is for a **personal machine**. Org-bound Slack/Discord turns are refused — those already persist under the org context root.
+远程同步面向**个人机器**。绑定到组织（org）的 Slack/Discord 对话轮次会被拒绝——那些内容本就已持久化在组织上下文根目录之下。
 </Warning>
 
-## Providers
+## 提供商
 
-**AWS / S3** — private bucket. Uses your normal AWS credentials (`AWS_*`, profile, or SSO). Uploads use server-side encryption (`AES256`). Needs `s3:ListBucket`, `s3:GetObject`, and `s3:PutObject` on your prefix. Sync never deletes objects, so `s3:DeleteObject` is not required.
+**AWS / S3**——私有存储桶。使用你常用的 AWS 凭据（`AWS_*`、profile 或 SSO）。上传采用服务器端加密（`AES256`）。需要对你的前缀拥有 `s3:ListBucket`、`s3:GetObject` 和 `s3:PutObject` 权限。同步从不删除对象，因此不需要 `s3:DeleteObject`。
 
-**Google Cloud Storage** — private bucket. Set `OPENSRE_REMOTE_SYNC_PROVIDER=gcs`. Credentials come from Application Default Credentials (`gcloud auth application-default login`). Needs `storage.objects.list`, `storage.objects.get`, `storage.objects.create`, and `storage.objects.delete` (delete is required to replace an object even though sync never removes keys). A bucket-scoped `roles/storage.objectUser` binding covers all four.
+**Google Cloud Storage**——私有存储桶。设置 `OPENSRE_REMOTE_SYNC_PROVIDER=gcs`。凭据来自应用默认凭据（Application Default Credentials，通过 `gcloud auth application-default login` 获取）。需要 `storage.objects.list`、`storage.objects.get`、`storage.objects.create` 和 `storage.objects.delete` 权限（即使同步从不移除键，替换对象时也需要删除权限）。绑定到存储桶的 `roles/storage.objectUser` 角色即可覆盖这全部四项。
 
-**Vercel Blob** — private store. Set `BLOB_READ_WRITE_TOKEN`. `OPENSRE_REMOTE_SYNC_BUCKET` is the store name/id for status.
+**Vercel Blob**——私有存储。设置 `BLOB_READ_WRITE_TOKEN`。`OPENSRE_REMOTE_SYNC_BUCKET` 为该存储的名称/id（供 `status` 使用）。
 
-**Azure Blob Storage** — private container. Set `OPENSRE_REMOTE_SYNC_PROVIDER=azure`, `OPENSRE_REMOTE_SYNC_BUCKET` to the container name, and `OPENSRE_REMOTE_SYNC_PROFILE` to the storage account name. Auth uses ambient Azure credentials (`az login`, Managed Identity, or `AZURE_*`). The principal needs **Storage Blob Data Contributor** on the account (plain Contributor is not enough).
+**Azure Blob Storage**——私有容器。将 `OPENSRE_REMOTE_SYNC_PROVIDER` 设为 `azure`，`OPENSRE_REMOTE_SYNC_BUCKET` 设为容器名称，`OPENSRE_REMOTE_SYNC_PROFILE` 设为存储账户名称。认证使用环境中已有的 Azure 凭据（`az login`、Managed Identity 或 `AZURE_*`）。主体（principal）需要在该账户上拥有 **Storage Blob Data Contributor** 角色（仅有普通 Contributor 角色不够）。
 
-**S3-compatible (MinIO / R2 / Spaces)** — set `OPENSRE_REMOTE_SYNC_PROVIDER=s3compat` and `OPENSRE_REMOTE_SYNC_ENDPOINT_URL` to the custom endpoint (or `AWS_ENDPOINT_URL_S3`). Path-style addressing is enabled for MinIO. Use the same ambient S3 credentials as AWS.
+**S3 兼容（MinIO / R2 / Spaces）**——设置 `OPENSRE_REMOTE_SYNC_PROVIDER=s3compat`，并将 `OPENSRE_REMOTE_SYNC_ENDPOINT_URL` 设为自定义 endpoint（或 `AWS_ENDPOINT_URL_S3`）。MinIO 已启用路径式（path-style）寻址。使用与 AWS 相同的环境中已有的 S3 凭据。
 
-**Neon Object Storage**: private bucket on a Neon branch. Set `OPENSRE_REMOTE_SYNC_PROVIDER=neon` and run `neon env pull` in the shell (or `.env`) OpenSRE uses, which sets `AWS_ENDPOINT_URL_S3`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_REGION` for the linked branch. Without the CLI, set `OPENSRE_REMOTE_SYNC_ENDPOINT_URL` to the branch's `s3_endpoint` and use a key from `neon credentials create` with the `storage:read` and `storage:write` scopes. The endpoint is required: unlike `s3compat`, the `neon` provider refuses to start without one so it never falls back to AWS. Buckets belong to a branch, so every machine must use the same branch endpoint. `status` reports the bucket as public when its access level is `public_read`.
+**Neon Object Storage**：Neon 分支上的私有存储桶。设置 `OPENSRE_REMOTE_SYNC_PROVIDER=neon`，并在 OpenSRE 所使用的 Shell（或 `.env` 文件）中运行 `neon env pull`，它会为关联分支设置 `AWS_ENDPOINT_URL_S3`、`AWS_ACCESS_KEY_ID`、`AWS_SECRET_ACCESS_KEY` 和 `AWS_REGION`。如果不使用 CLI，则将 `OPENSRE_REMOTE_SYNC_ENDPOINT_URL` 设为该分支的 `s3_endpoint`，并使用 `neon credentials create` 创建的、带有 `storage:read` 和 `storage:write` 作用域的密钥。endpoint 是必需的：与 `s3compat` 不同，`neon` 提供商在没有 endpoint 时会拒绝启动，因此绝不会回退到 AWS。存储桶隶属于分支，因此每台机器都必须使用相同的分支 endpoint。当存储桶的访问级别为 `public_read` 时，`status` 会将其报告为公开。
 
-## Skip some paths
+## 跳过部分路径
 
-By default every session and memory file syncs. To hold some back:
+默认情况下，每个会话与记忆文件都会同步。若要将其中一些排除在外：
 
 ```bash
 export OPENSRE_REMOTE_SYNC_EXCLUDE='*.tmp,sessions/scratch-*'
 ```
 
-Or in `~/.opensre/config.yml`:
+或者在 `~/.opensre/config.yml` 中：
 
 ```yaml
 remote_sync:
@@ -151,20 +133,20 @@ remote_sync:
     - sessions/scratch-*
 ```
 
-If the env var is set, it **replaces** the config list for that run (it does not merge). Clearing the env var to empty does **not** turn exclusions off — use this instead:
+如果设置了该环境变量，它会在该次运行中**替换**配置文件中的列表（而不是合并）。把环境变量清为空**并不会**关闭排除规则——请改用下面这种方式：
 
 ```bash
 OPENSRE_REMOTE_SYNC_EXCLUDE_OFF=1 opensre remote-sync sync
 ```
 
-Patterns match keys like `sessions/…` or `memory/…` (case-sensitive). `*` can cross folders. Excluded paths are skipped both ways (not uploaded, not downloaded). Patterns starting with `!` are rejected. Sync never deletes from the store.
+模式会匹配诸如 `sessions/…` 或 `memory/…` 之类的键（区分大小写）。`*` 可以跨目录。被排除的路径在两个方向上都会被跳过（不上传、也不下载）。以 `!` 开头的模式会被拒绝。同步从不从存储中删除内容。
 
-## Conflicts
+## 冲突
 
-Sync pulls first, then pushes.
+同步先拉取，后推送。
 
-- Only on one side → copied to the other
-- Both changed → newer write wins
-- Nothing is deleted on either side
+- 只存在于其中一侧 → 复制到另一侧
+- 两侧都有改动 → 较新的写入获胜
+- 任何一侧都不会删除任何内容
 
-Deleting a session on one laptop does **not** remove it from the store or other machines. Delete the object in the store if you want it gone everywhere.
+在一台笔记本上删除某个会话**并不会**将其从存储或其他机器上移除。如果想让它在所有地方都消失，请在存储中删除相应对象。

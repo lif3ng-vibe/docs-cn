@@ -1,78 +1,78 @@
 ---
-title: "Local and on-prem setup"
-description: "Run OpenSRE on your laptop, a VM, or an on-prem host with the local CLI."
+title: "本地与本地化部署设置"
+description: "使用本地 CLI 在笔记本、虚拟机或本地化部署主机上运行 OpenSRE。"
 ---
 
-## Before you begin
+## 开始之前
 
-Make sure you have:
+请确保具备以下条件：
 
-- A terminal open in a code project
-- A Git repository (recommended for the full workflow demonstration)
+- 已在某个代码项目中打开终端
+- 一个 Git 仓库（建议准备，以便完整演示工作流）
 
-## Step 1: Install and start opensre
+## 步骤 1：安装并启动 opensre
 
 ```bash
 curl -fsSL https://install.opensre.com | bash -s -- -dc
 ```
 
-Then start OpenSRE:
+然后启动 OpenSRE：
 
 ```bash
 opensre
 ```
 
-![OpenSRE CLI welcome screen with the sign-in prompt](/images/opensre-welcome.png)
+![OpenSRE CLI 欢迎界面与登录提示](/images/opensre-welcome.png)
 
-On Windows, open PowerShell and run:
+在 Windows 上，打开 PowerShell 并运行：
 
 ```powershell
 & ([scriptblock]::Create((irm https://install.opensre.com/install.ps1))) -dc
 ```
 
-See [Windows](/install/windows-local).
+参见 [Windows](/install/windows-local)。
 
-You usually don't need `sudo`. The installer uses a writable directory on your PATH when it can. Otherwise, it uses `~/.local/bin` and prints how to add that to PATH.
+通常不需要 `sudo`。安装程序会尽可能使用 PATH 中可写的目录；否则会使用 `~/.local/bin`，并输出如何将该目录加入 PATH。
 
-For platform requirements, see [macOS](/install/macos), [Linux](/install/linux-local), or [Windows](/install/windows-local). For a container, see [Docker](/install/docker).
+各平台要求参见 [macOS](/install/macos)、[Linux](/install/linux-local) 或 [Windows](/install/windows-local)。容器方式参见 [Docker](/install/docker)。
 
-## Step 2: Sign in
+## 步骤 2：登录
 
-Choose **Sign in or create account** in the welcome screen. Your browser opens the OpenSRE sign-up page; sign in with email or another enabled provider. Signing in activates the hosted model, so you need no LLM key. Back in the terminal, OpenSRE confirms the session with the web app, opens the shell and offers the [demos](/getting-started/quickstart#step-3-pick-a-demo-or-skip-it); choose **E** to go straight to the prompt. If the sign-in screen comes back instead, `opensre account status` names what is wrong with the session.
+在欢迎界面选择**登录或创建账户**。浏览器会打开 OpenSRE 注册页，使用邮箱或其他已启用的登录方式登录。登录即启用托管模型，因此无需 LLM 密钥。回到终端后，OpenSRE 会与 Web 应用确认会话，打开 Shell 并提供[演示](/getting-started/quickstart#step-3-pick-a-demo-or-skip-it)；选择 **E** 可直接进入提示符。如果屏幕上反而再次出现登录界面，`opensre account status` 会指出会话出了什么问题。
 
-## Step 3: Check your tools
+## 步骤 3：检查你的工具
 
-Inside the shell:
+在 Shell 内执行：
 
 ```bash
 integrations verify
 ```
 
-One tool only:
+仅验证单个工具：
 
 ```bash
 integrations verify datadog
 ```
 
-From a normal terminal, prefix with `opensre` (for example `opensre integrations verify`).
+在普通终端中，需加上 `opensre` 前缀（例如 `opensre integrations verify`）。
 
-## Step 4: Ask a first question
+## 步骤 4：提出第一个问题
 
-Start the shell and describe what's going on in plain English:
+启动 Shell，用平实的语言描述当前发生的情况：
 
 ```bash
 opensre
 ```
 
-Ask: *why is checkout latency spiking?* The agent calls the tools you connected and answers in the shell.
+例如提问：*为什么结账延迟正在飙升？* 智能体（agent）会调用你已连接的工具，并直接在 Shell 中给出回答。
 
-## Where to connect tools
+## 在哪里连接工具
 
-The full tool list lives under **Integrations**, not Install.
+完整的工具列表位于**集成**（Integrations）版块，而非**安装**版块。
 
-Start at [Integrations overview](/integrations), then open each provider page for keys, permissions, and examples.
+从[集成概览](/integrations)开始，然后打开各提供商页面，查看密钥、权限与示例。
 
-## Related
+## 相关阅读
 
-- [Quickstart](/getting-started/quickstart) — install, sign in, pick a demo, and ask a question
-- [Deployment](/guides/deployment) — gateway and hosted options beyond a single laptop
+- [快速上手](/getting-started/quickstart)——安装、登录、选择演示并提出问题
+- [部署](/guides/deployment)——超越单台笔记本的网关与托管选项

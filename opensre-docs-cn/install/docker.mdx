@@ -1,84 +1,84 @@
 ---
 title: "Docker"
-description: "Run OpenSRE in Docker for a repeatable local or server setup."
+description: "在 Docker 中运行 OpenSRE，获得可复现的本地或服务器部署。"
 ---
 
-Use Docker when you want OpenSRE in a container — same image on your laptop or a server. For day-to-day CLI use on your machine, the normal [install](/install) is simpler.
+当你希望把 OpenSRE 放进容器运行时——例如在笔记本和服务器上使用同一镜像——请使用 Docker。如果只是想在本机日常使用 CLI，直接采用常规[安装](/install)更简单。
 
-## Prerequisites
+## 前提条件
 
-Install Docker first:
+请先安装 Docker：
 
 <CardGroup cols={2}>
-  <Card title="Docker Desktop (Mac)" href="https://docs.docker.com/desktop/install/mac-install/" icon="apple">
-    Install Docker Desktop on macOS.
+  <Card title="Docker Desktop（Mac）" href="https://docs.docker.com/desktop/install/mac-install/" icon="apple">
+    在 macOS 上安装 Docker Desktop。
   </Card>
-  <Card title="Docker Engine (Ubuntu)" href="https://docs.docker.com/engine/install/ubuntu/" icon="linux">
-    Install Docker Engine on Ubuntu.
+  <Card title="Docker Engine（Ubuntu）" href="https://docs.docker.com/engine/install/ubuntu/" icon="linux">
+    在 Ubuntu 上安装 Docker Engine。
   </Card>
 </CardGroup>
 
-Aim for a machine with enough CPU and RAM for your LLM calls and any tools you connect (roughly 4 cores / 8GB is a comfortable start).
+请选择 CPU 与内存足以支撑 LLM 调用及所连接工具的机器（大约 4 核 / 8GB 是比较从容的起点）。
 
-## 1. Build the image
+## 1. 构建镜像
 
-From a clone of the OpenSRE repo:
+在克隆好的 OpenSRE 仓库中执行：
 
 ```bash
 docker build -t opensre:latest .
 ```
 
-The image contains the runtime tools. It does not pin an OpenSRE build: on start it installs the current main-channel build. Inside a running container, `opensre update -y` installs a newer main build and restarts the process onto it. Rebuild the image when Git, the GitHub CLI, Node, or Codex should change, not for an application change.
+镜像内置运行时工具，但不固定 OpenSRE 版本：启动时会安装当前 main 通道的最新构建。在运行中的容器里，`opensre update -y` 会安装更新的 main 构建，并将进程重启到该版本。当 Git、GitHub CLI、Node 或 Codex 需要变更时才重建镜像，应用本身的变更无需重建。
 
-The image can run in two modes via `MODE`:
+镜像可通过 `MODE` 以两种模式运行：
 
-- **`web`** (default) — HTTP API for health checks
-- **`gateway`** — messaging gateway (Slack / Telegram / Discord / Buzz) plus related services
+- **`web`**（默认）——用于健康检查的 HTTP API
+- **`gateway`**——消息网关（Slack / Telegram / Discord / Buzz）及相关服务
 
-## 2. Run web mode
+## 2. 运行 web 模式
 
-Put your LLM keys (and any integration secrets) in a `.env` file — see `.env.example` in the repo — then:
+将你的 LLM 密钥（以及各集成的凭据）放入 `.env` 文件——参见仓库中的 `.env.example`——然后执行：
 
 ```bash
 docker run --rm -p 8000:8000 --env-file .env opensre:latest
 ```
 
-Check it's up:
+确认服务已启动：
 
 ```bash
 curl http://localhost:8000/health
 ```
 
-Minimum env for an LLM (example):
+LLM 所需的最小环境变量（示例）：
 
 ```bash
 LLM_PROVIDER=anthropic
 ANTHROPIC_API_KEY=...
 ```
 
-## 3. Run gateway mode (optional)
+## 3. 运行 gateway 模式（可选）
 
-If you want Slack Socket Mode, Telegram, Discord, and/or Buzz on the gateway:
+如果你希望在网关上启用 Slack Socket Mode、Telegram、Discord 和/或 Buzz：
 
 ```bash
 docker run --rm -e MODE=gateway --env-file .env opensre:latest
 ```
 
-You'll need the usual LLM vars plus the matching messaging tokens. Details: [Deployment](/guides/deployment) and [Messaging](/integrations/messaging).
+你需要常规的 LLM 环境变量，以及对应消息平台的 token。详见[部署](/guides/deployment)与[消息集成](/integrations/messaging)。
 
-## Prefer the CLI instead?
+## 更倾向直接用 CLI？
 
-On the host (not in Docker):
+在宿主机上（而非 Docker 中）执行：
 
 ```bash
 curl -fsSL https://install.opensre.com | bash -s -- -dc
 opensre
 ```
 
-See [Install](/install) and [Quickstart](/getting-started/quickstart).
+参见[安装](/install)与[快速入门](/getting-started/quickstart)。
 
-## Next
+## 下一步
 
-- [Deployment](/guides/deployment) — hosting, gateway commands, health checks
-- [Environment variables](/install/environment-variables) — full config list
-- [HTTP API](/guides/api) — health and status endpoints
+- [部署](/guides/deployment)——托管、网关命令与健康检查
+- [环境变量](/install/environment-variables)——完整配置清单
+- [HTTP API](/guides/api)——健康与状态端点

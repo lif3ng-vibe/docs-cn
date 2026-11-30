@@ -1,62 +1,61 @@
 ---
-title: "Quickstart"
+title: "快速开始"
 ---
 
-## Before you begin
+## 开始之前
 
-Make sure you have:
+请确保已具备以下条件：
 
-- A terminal open in a code project
-- A Git repository (recommended for the full workflow demonstration)
+- 一个已在代码项目中打开的终端
+- 一个 Git 仓库（推荐使用，以便完整演示工作流）
 
-## Step 1: Install and start opensre
+## 步骤 1：安装并启动 opensre
 
 ```bash
 curl -fsSL https://install.opensre.com | bash -s -- -dc
 ```
 
-Then start OpenSRE:
+然后启动 OpenSRE：
 
 ```bash
 opensre
 ```
 
-![OpenSRE CLI welcome screen with the sign-in prompt](/images/opensre-welcome.png)
+![OpenSRE CLI 欢迎界面与登录提示](/images/opensre-welcome.png)
 
-On Windows, open PowerShell and run:
+在 Windows 上，请打开 PowerShell 并运行：
 
 ```powershell
 & ([scriptblock]::Create((irm https://install.opensre.com/install.ps1))) -dc
 ```
 
-See [Windows](/install/windows-local).
+参见 [Windows](/install/windows-local)。
 
-Prebuilt Linux binaries require **glibc 2.35+** (Ubuntu 22.04+ or comparable). See [platform requirements](/install/linux-local#binary-compatibility) before installing on another distribution.
+预构建的 Linux 二进制文件要求 **glibc 2.35+**（Ubuntu 22.04+ 或同等版本）。在其他发行版上安装之前，请先参阅[平台要求](/install/linux-local#binary-compatibility)。
 
-## Step 2: Sign in
+## 步骤 2：登录
 
-Choose **Sign in or create account** in the welcome screen.
+在欢迎界面中选择**登录或创建账户**（Sign in or create account）。
 
-The browser opens the OpenSRE sign-up page, where you can use email or another enabled provider. Signing in activates the OpenSRE-hosted model, so you need no LLM key. Back in the terminal, OpenSRE confirms the session with the web app. If GitHub is not connected yet, the shell shows **Connect GitHub to continue** instead of the prompt: choose **Open the dashboard to connect GitHub**, connect your own account (or ask a workspace admin to connect one for everyone), then choose **I've connected GitHub, continue**. The shell opens once the app confirms the connection. If the sign-in screen comes back instead, see [troubleshooting](#troubleshooting).
+浏览器会打开 OpenSRE 的注册页面，你可以使用邮箱或其他已启用的登录方式。登录后会激活 OpenSRE 托管的模型，因此你无需任何 LLM 密钥。回到终端，OpenSRE 会与 Web 应用确认会话。如果尚未连接 GitHub，Shell 会显示 **Connect GitHub to continue**（连接 GitHub 以继续），而不是提示符：请选择 **Open the dashboard to connect GitHub**（打开仪表盘以连接 GitHub），连接你自己的账户（或请工作区管理员为所有人连接一个），然后选择 **I've connected GitHub, continue**（我已连接 GitHub，继续）。应用确认连接后，Shell 即会打开。如果这时出现的仍是登录界面，请参阅[故障排除](#故障排除)。
 
-### Sign in over SSH or on a server
+### 通过 SSH 或在服务器上登录
 
-When the terminal runs on a different machine from your browser (an SSH session, a cloud VM such as EC2, or a container), the browser cannot hand the sign-in back to the terminal. OpenSRE prints a link and asks for a code instead:
+当终端与你的浏览器不在同一台机器上时（例如 SSH 会话、EC2 这类云虚拟机或容器），浏览器无法把登录结果交还给终端。此时 OpenSRE 会改为打印一个链接，并要求输入代码：
 
-1. Open the link in a browser on any device and sign in.
-2. Confirm that you started the sign-in, then choose **Show sign-in code**.
-3. Copy the code and paste it at the `Code:` prompt.
+1. 在任意设备的浏览器中打开该链接并登录。
+2. 确认是你本人发起的登录，然后选择**显示登录代码**（Show sign-in code）。
+3. 复制该代码，并在 `Code:` 提示符处粘贴。
 
-OpenSRE switches to this automatically over SSH (`SSH_CONNECTION`, `SSH_CLIENT`, or `SSH_TTY` is set) and on Linux with neither `DISPLAY` nor `WAYLAND_DISPLAY` set. To choose yourself, run `opensre account login --paste-code`, or `--no-paste-code` to keep the browser redirect (for example through an SSH port forward).
+当通过 SSH 连接（设置了 `SSH_CONNECTION`、`SSH_CLIENT` 或 `SSH_TTY`），或在既未设置 `DISPLAY` 也未设置 `WAYLAND_DISPLAY` 的 Linux 上运行时，OpenSRE 会自动切换到这种方式。你也可以自行选择：运行 `opensre account login --paste-code`，或使用 `--no-paste-code` 保留浏览器重定向（例如通过 SSH 端口转发时）。
 
-The code works once, only in the terminal that started the sign-in, and expires five minutes after it is shown. Paste it only into a terminal you started yourself, and never send it to anyone. Pasting needs an interactive terminal, so `--paste-code` cannot be combined with `--json`.
+该代码只能使用一次，且仅在发起登录的那个终端中有效，显示五分钟后过期。请只把它粘贴进你自己启动的终端，切勿发送给任何人。粘贴需要交互式终端，因此 `--paste-code` 不能与 `--json` 同时使用。
 
-Connecting GitHub works the same way over SSH. When the shell shows **Connect GitHub to continue**, choose **Open the dashboard to connect GitHub**, open the printed link in a browser on any device, connect GitHub there, then choose **I've connected GitHub, continue**. OpenSRE does not launch a browser on the server.
+通过 SSH 连接 GitHub 的方式与此相同。当 Shell 显示**连接 GitHub 以继续**时，选择**打开仪表盘以连接 GitHub**，在任意设备的浏览器中打开打印出的链接并在那里连接 GitHub，然后选择**我已连接 GitHub，继续**。OpenSRE 不会在服务器上启动浏览器。
 
-## Step 3: Pick what to do
+## 步骤 3：选择要做什么
 
-The first shell prompt asks what OpenSRE should do first. Each option says
-what picking it does:
+第一个 Shell 提示会询问你想让 OpenSRE 先做什么。每个选项都说明了选中之后会发生什么：
 
 ```text
 Get started
@@ -70,7 +69,7 @@ What should OpenSRE do first?
       Type your own request. /demo brings this menu back
 ```
 
-Choosing **A** asks how that should run:
+选择 **A** 后，会询问以哪种方式运行：
 
 ```text
 Keep my CI/CD healthy automatically
@@ -83,44 +82,37 @@ Keep my CI/CD healthy automatically
       Hand off CI and DevOps chores by mentioning OpenSRE in Slack
 ```
 
-Choose **B** to see what OpenSRE does with a repository on your machine: it
-reads the last 30 days of GitHub Actions history and reports how reliable your
-CI is and how much developer time it costs. It needs GitHub access: connect it
-in the OpenSRE app through OAuth or its token-entry form. Run
-`opensre account login` to load that connection on this machine. If it is
-missing, the flow offers the app setup link. See
-[CI/CD analytics demo](/cicd/cicd-analytics-demo).
+选择 **B** 可以看看 OpenSRE 会如何分析你机器上的某个仓库：它会读取最近 30 天的 GitHub Actions 历史，并报告你的 CI 有多可靠、消耗了多少开发者时间。它需要 GitHub 访问权限：请在 OpenSRE 应用中通过 OAuth 或其令牌录入表单完成连接。运行 `opensre account login` 即可在本机加载该连接。如果缺失，流程会提供应用设置链接。参见 [CI/CD 分析演示](/cicd/cicd-analytics-demo)。
 
-Choose **C** to go straight to the prompt. Type `/demo` to open the menu again at
-any time, or start with `opensre --skip-onboarding` to skip it.
+选择 **C** 可直接进入提示符。随时输入 `/demo` 都能重新打开该菜单，也可以在启动时加 `opensre --skip-onboarding` 来跳过它。
 
-## Step 4: Ask your first question
+## 步骤 4：提出第一个问题
 
-Choose either path — both use the same local `opensre` binary:
+以下两种方式任选其一——它们使用的都是同一个本地 `opensre` 二进制文件：
 
-**Interactive shell** — start OpenSRE with no arguments and describe what's going on in plain English:
+**交互式 Shell**——不带任何参数启动 OpenSRE，然后用平实的自然语言描述当前发生了什么：
 
 ```bash
 opensre
 ```
 
-**One-shot headless run** — a single agent turn from your shell or a CI job:
+**单次无头运行**（headless）——从你的 Shell 或 CI 任务中发起的一个智能体（agent）回合：
 
 ```bash
 opensre ask "why did checkout latency increase today?"
 ```
 
-OpenSRE reasons across your connected systems, calling the tools it needs, and prints the answer. See [Headless CLI](/guides/headless-cli) for tool approvals, `--json` output, and exit codes.
+OpenSRE 会在你已连接的各系统之间进行推理，调用所需的工具，并输出答案。工具审批、`--json` 输出与退出码等细节，请参阅 [Headless CLI](/guides/headless-cli)。
 
-Inside the interactive shell, `/help` lists commands, `/status` shows the current setup, `/effort` changes reasoning effort, and `/exit` closes the shell.
+在交互式 Shell 中，`/help` 列出命令，`/status` 显示当前配置，`/effort` 调整推理力度，`/exit` 关闭 Shell。
 
 <Frame>
-  ![Running an OpenSRE turn on a sample incident](/images/quickstart-investigate.gif)
+  ![在一个示例事件（incident）上运行 OpenSRE 回合](/images/quickstart-investigate.gif)
 </Frame>
 
-Connect the tools OpenSRE should read with `opensre integrations setup <service>` or `/integrations setup <service>` in the shell.
+使用 `opensre integrations setup <service>`，或在 Shell 中使用 `/integrations setup <service>`，来接入 OpenSRE 需要读取的工具。
 
-Good first tasks, once GitHub is connected:
+连接 GitHub 之后，适合上手的首批任务：
 
 ```text
 analyze Tracer-Cloud/opensre CI/CD performance for the last 30 days
@@ -128,34 +120,34 @@ how many PRs and branches currently have failing CI across all my orgs?
 fix failing checks on Tracer-Cloud/opensre#4597
 ```
 
-More in [CI/CD with OpenSRE](/cicd/overview).
+更多内容见 [使用 OpenSRE 做 CI/CD](/cicd/overview)。
 
-## Step 5: Keep up to date
+## 步骤 5：保持更新
 
 ```bash
 opensre update
 ```
 
-## Uninstall
+## 卸载
 
-To remove opensre and all its local data from your machine:
+从你的机器上移除 opensre 及其全部本地数据：
 
 ```bash
 opensre uninstall
 ```
 
-Pass `--yes` to skip the confirmation prompt:
+传入 `--yes` 可跳过确认提示：
 
 ```bash
 opensre uninstall --yes
 ```
 
-## Troubleshooting
+## 故障排除
 
-- **`opensre` is not found**: Open a new terminal, or add the bin directory printed by the installer to `PATH`.
-- **The Linux binary does not start**: Prebuilt binaries require glibc 2.35 or newer; use a supported distribution or the [Docker guide](/install/docker).
-- **`make` is missing**: See the [development setup guide](https://github.com/Tracer-Cloud/opensre/blob/main/SETUP.md) if you are working from source.
-- **The demo menu did not appear**: Menus need an interactive terminal. Run `opensre` in a terminal window rather than through a pipe or a CI job, then type `/demo`.
-- **"OpenSRE needs a connected GitHub account"**: The hosted model, Slack and Telegram answers, and hosted-gateway prompts all wait for GitHub. Open the OpenSRE dashboard and finish **Connect GitHub**, or ask a workspace admin to connect GitHub for everyone, then retry. No credits are spent on a refused request.
-- **The sign-in screen comes back after you signed in**: Run `opensre account status`; it names what is wrong with the session (expired, revoked, or the web app unreachable).
-- **Sign-in waits for browser approval and never finishes**: The browser is on a different machine from the terminal. Run `opensre account login --paste-code`; see [Sign in over SSH or on a server](#sign-in-over-ssh-or-on-a-server).
+- **找不到 `opensre` 命令**：请打开一个新终端，或将安装器打印出的 bin 目录加入 `PATH`。
+- **Linux 二进制文件无法启动**：预构建的二进制文件要求 glibc 2.35 或更新版本；请使用受支持的发行版，或参阅 [Docker 指南](/install/docker)。
+- **缺少 `make`**：如果你要从源码构建，请参阅[开发环境搭建指南](https://github.com/Tracer-Cloud/opensre/blob/main/SETUP.md)。
+- **没有出现演示菜单**：菜单需要交互式终端。请在终端窗口中直接运行 `opensre`，而不是通过管道或 CI 任务运行，然后输入 `/demo`。
+- **提示"OpenSRE needs a connected GitHub account"（OpenSRE 需要先连接 GitHub 账户）**：托管模型、Slack 与 Telegram 应答，以及托管网关提示都在等待 GitHub。请打开 OpenSRE 仪表盘并完成 **Connect GitHub**（连接 GitHub），或请工作区管理员为所有人连接 GitHub，然后重试。被拒绝的请求不会消耗任何额度。
+- **登录后仍回到登录界面**：请运行 `opensre account status`；它会说明会话出了什么问题（已过期、已吊销，或 Web 应用不可达）。
+- **登录一直在等待浏览器批准、始终无法完成**：浏览器与终端不在同一台机器上。请运行 `opensre account login --paste-code`；参见[通过 SSH 或在服务器上登录](#通过-ssh-或在服务器上登录)。

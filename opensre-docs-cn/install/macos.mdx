@@ -1,48 +1,48 @@
 ---
 title: "macOS"
-description: "Install OpenSRE on a Mac and ask your first question."
+description: "在 Mac 上安装 OpenSRE 并提出你的第一个问题。"
 ---
 
-Install OpenSRE on macOS, sign in to your account, then ask the agent your first question.
+在 macOS 上安装 OpenSRE，登录你的账户，然后向智能体（agent）提出你的第一个问题。
 
-## 1. Install
+## 1. 安装
 
 ```bash
 curl -fsSL https://install.opensre.com | bash -s -- -dc
 ```
 
-You usually don't need `sudo`. If the terminal says `opensre: command not found`, open a new window or add the path the installer printed (often `~/.local/bin`).
+通常无需 `sudo`。如果终端提示 `opensre: command not found`，请打开一个新窗口，或将安装器输出的路径（通常为 `~/.local/bin`）加入 PATH。
 
-## 2. Set things up
+## 2. 完成设置
 
 ```bash
 opensre
 ```
 
-Create an OpenSRE account or sign in to activate the hosted model. The first prompt offers a demo; pick the CI/CD analysis of a repository on this machine, or choose **E** to skip it. Add tools later, when you need them:
+创建 OpenSRE 账户或登录，以启用托管模型。首个提示会提供一个演示；可选择对本机某个仓库进行 CI/CD 分析，或输入 **E** 跳过。工具可以在需要时再添加：
 
 ```bash
 opensre integrations setup <service>
 ```
 
-Then check connected tools:
+然后检查已连接的工具：
 
 ```bash
 opensre integrations verify
 ```
 
-## 3. Ask the agent
+## 3. 向智能体提问
 
-Open the shell and describe what's going on in plain English:
+打开 Shell，用自然语言描述当前发生的情况：
 
 ```bash
 opensre
 ```
 
-Ask: *why is checkout latency spiking?*
+提问：*为什么结算（checkout）延迟突然飙升？*
 
-## Next
+## 下一步
 
-- [Quickstart](/getting-started/quickstart) — same flow with screenshots
-- [Install locally](/install/install-local) — PATH notes, on-prem tips
-- [Integrations overview](/integrations) — connect more tools
+- [快速入门](/getting-started/quickstart)——同样流程，附带截图
+- [本地安装](/install/install-local)——PATH 说明与本地化部署（on-premises）技巧
+- [集成概览](/integrations)——连接更多工具

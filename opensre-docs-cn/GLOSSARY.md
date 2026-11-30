@@ -46,6 +46,7 @@
 | deploy / deployment | 部署 | |
 | enterprise | 企业版 | |
 | sync | 同步 | remote sync → 远程同步 |
+| on-prem / on-premises | 本地化部署 | 首现附「本地化部署（on-premises）」；区别于本地安装 install locally |
 | environment variable | 环境变量 | |
 | integration | 集成 | 名词；「集成（integration）」首现附英文 |
 
@@ -58,6 +59,7 @@ OpenSRE、OpenSRE CLI、Tracer Cloud、Tracer、Mintlify、GitHub、GitHub Actio
 - 中文全角标点（，。：；？！、（）""——）；中英文/数字之间一个半角空格；代码内半角
 - 引号统一 ""（不用「」）；破折号——不带空格
 - 术语首次出现附英文原词：「知识图谱（knowledge graph）」
+- 产品 UI 字面引用（按钮/菜单原文，如 **Connect GitHub to continue**）保留英文原样并在其后括注中文：「**Connect GitHub to continue**（连接 GitHub 以继续）」；括注后不得再接全角标点闭合在粗体内
 - 粗体闭合：句读/括注移出粗体（`**……。**后文` ✗ → `**……**。后文`；`**词（gloss）**后文` ✗ → `**词**（gloss）后文`）
 - 不译：代码块、命令、CLI 子命令、MCP 工具名、环境变量（`XXX_*`）、配置键、API 方法名、路径、报错原文、代码注释
 - 要译：frontmatter title/description（保持一句话）、正文意译、表格表头与说明列、:::tip/Note/Warning 块、组件 props 的 title/description 等可见文案、aria-label

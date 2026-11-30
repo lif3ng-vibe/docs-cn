@@ -1,11 +1,11 @@
 ---
 title: "Windows"
-description: "Install OpenSRE on Windows with the PowerShell installer."
+description: "使用 PowerShell 安装器在 Windows 上安装 OpenSRE。"
 ---
 
-Open PowerShell. The installer does not need an elevated session.
+打开 PowerShell。安装器无需以管理员身份运行的会话。
 
-## 1. Install and start OpenSRE
+## 1. 安装并启动 OpenSRE
 
 ```powershell
 & ([scriptblock]::Create((irm https://install.opensre.com/install.ps1))) -dc
@@ -15,23 +15,23 @@ Open PowerShell. The installer does not need an elevated session.
 opensre
 ```
 
-Create an OpenSRE account or sign in to activate the hosted model. The first prompt offers a demo; pick the CI/CD analysis of a repository on this machine, or choose **E** to skip it.
+创建 OpenSRE 账户或登录，以启用托管模型。首个提示会提供一个演示；可选择对本机某个仓库进行 CI/CD 分析，或输入 **E** 跳过。
 
-The installer puts `opensre.exe` in `%USERPROFILE%\.local\bin`. If `opensre` is not found, follow the PATH instructions printed by the installer or open a new terminal.
+安装器会将 `opensre.exe` 放入 `%USERPROFILE%\.local\bin`。如果找不到 `opensre` 命令，请按照安装器输出的 PATH 说明操作，或打开一个新终端。
 
-## 2. Connect tools
+## 2. 连接工具
 
 ```bash
 opensre integrations setup <service>
 opensre integrations verify
 ```
 
-## 3. Ask the agent
+## 3. 向智能体提问
 
-Ask in the interactive shell: *why is checkout latency spiking?*
+在交互式 Shell 中提问：*为什么结算（checkout）延迟突然飙升？*
 
-## Next
+## 下一步
 
-- [Quickstart](/getting-started/quickstart) — install, sign in, and ask your first question
-- [Install locally](/install/install-local) — PATH and account troubleshooting
-- [Integrations overview](/integrations) — connect more tools
+- [快速入门](/getting-started/quickstart)——安装、登录并提出你的第一个问题
+- [本地安装](/install/install-local)——PATH 与账户问题排查
+- [集成概览](/integrations)——连接更多工具
