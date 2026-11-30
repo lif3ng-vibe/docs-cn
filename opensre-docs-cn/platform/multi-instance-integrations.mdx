@@ -1,19 +1,17 @@
 ---
-title: "Multi-instance integrations"
-description: "Configure multiple accounts, regions, or clusters for the same provider."
+title: "多实例集成"
+description: "为同一提供商配置多个账号、区域或集群。"
 ---
 
-Use multiple **named instances** when you have more than one of the same
-provider — for example prod and staging Grafana, two AWS accounts, or several
-Kubernetes clusters. Each instance can carry **tags** for filtering.
+当你拥有同一提供商的多个实例时，可以使用多个**命名实例**（named instances）——例如生产与预发环境的 Grafana、两个 AWS 账号，或多个 Kubernetes 集群。每个实例可携带用于过滤的**标签**（tags）。
 
-Single-instance setups keep working. You do not need to change them.
+单实例配置无需改动，继续照常工作。
 
-## Configure instances
+## 配置实例
 
-### Environment variable
+### 环境变量
 
-Set `<SERVICE>_INSTANCES` to a JSON array:
+把 `<SERVICE>_INSTANCES` 设为一个 JSON 数组：
 
 ```bash
 export GRAFANA_INSTANCES='[
@@ -22,9 +20,9 @@ export GRAFANA_INSTANCES='[
 ]'
 ```
 
-Supported variables:
+支持的变量：
 
-| Variable | Provider |
+| 变量 | 提供商 |
 | --- | --- |
 | `GRAFANA_INSTANCES` | Grafana |
 | `DD_INSTANCES` | Datadog |
@@ -35,14 +33,11 @@ Supported variables:
 | `ARGOCD_INSTANCES` | Argo CD |
 | `SPLUNK_INSTANCES` | Splunk |
 
-When `<SERVICE>_INSTANCES` is set, the legacy single-instance variables for that
-service (for example `GRAFANA_INSTANCE_URL`, `GRAFANA_READ_TOKEN`) are ignored.
-If the JSON is invalid, OpenSRE logs a warning and falls back to the legacy
-variables.
+设置了 `<SERVICE>_INSTANCES` 后，该服务的旧版单实例变量（例如 `GRAFANA_INSTANCE_URL`、`GRAFANA_READ_TOKEN`）将被忽略。如果 JSON 无效，OpenSRE 会记录一条警告并回退到旧版变量。
 
-### Store file
+### 存储文件
 
-You can also define instances in `~/.opensre/integrations.json` (schema v2):
+也可以在 `~/.opensre/integrations.json`（schema v2）中定义实例：
 
 ```json
 {
@@ -61,18 +56,15 @@ You can also define instances in `~/.opensre/integrations.json` (schema v2):
 }
 ```
 
-Older v1 store files are migrated automatically on first load.
+旧版 v1 存储文件会在首次加载时自动迁移。
 
-If both the store and environment variables configure the same service, the
-**store takes precedence**. To use multi-instance env vars, remove that
-service from the store or add the instances in the store instead.
+如果存储文件和环境变量配置了同一服务，**以存储文件为准**。要使用多实例环境变量，请从存储文件中移除该服务，或改为在存储文件中添加实例。
 
-## Select an instance during a chat turn
+## 在对话轮次中选择实例
 
-### Alert hint (Grafana)
+### 告警提示（Grafana）
 
-Grafana alerts can include a `grafana_instance` field at the top level or in
-`annotations`:
+Grafana 告警可以在顶层或 `annotations` 中包含 `grafana_instance` 字段：
 
 ```json
 {
@@ -81,33 +73,28 @@ Grafana alerts can include a `grafana_instance` field at the top level or in
 }
 ```
 
-OpenSRE uses the matching instance when the hint is set. If it is missing or
-unknown, the default (first) instance is used.
+提示存在时，OpenSRE 会使用匹配的实例。若提示缺失或未知，则使用默认（第一个）实例。
 
-### Default for other providers
+### 其他提供商的默认行为
 
-Other multi-instance providers use the default (first) instance unless a
-selector is applied in code. Extending alert-based selection beyond Grafana is
-planned.
+其他多实例提供商默认使用默认（第一个）实例，除非代码中应用了选择器。将基于告警的选择扩展到 Grafana 之外已在计划之中。
 
-## Provider support
+## 提供商支持
 
-| Provider | `*_INSTANCES` env | Alert-based selection |
+| 提供商 | `*_INSTANCES` 环境变量 | 基于告警的选择 |
 | --- | --- | --- |
-| Grafana | Yes | Yes (`grafana_instance`) |
-| Datadog | Yes | Default instance |
-| Groundcover | Yes | Default instance |
-| Honeycomb | Yes | Default instance |
-| Coralogix | Yes | Default instance |
-| AWS | Yes | Default instance |
-| Argo CD | Yes | Default instance |
-| Splunk | Yes | Default instance |
-| Others | — | Default instance |
+| Grafana | 是 | 是（`grafana_instance`） |
+| Datadog | 是 | 默认实例 |
+| Groundcover | 是 | 默认实例 |
+| Honeycomb | 是 | 默认实例 |
+| Coralogix | 是 | 默认实例 |
+| AWS | 是 | 默认实例 |
+| Argo CD | 是 | 默认实例 |
+| Splunk | 是 | 默认实例 |
+| 其他 | — | 默认实例 |
 
-## Limitations
+## 限制
 
-- Only Grafana honors an alert-provided instance hint in this release.
-- The CLI setup wizard is not instance-aware yet. Configure multi-instance via
-  env vars or by editing the store JSON.
-- `opensre integrations verify` validates only the default instance of a
-  multi-instance record.
+- 本版本中只有 Grafana 会采用告警提供的实例提示。
+- CLI 设置向导尚不支持多实例。请通过环境变量或编辑存储 JSON 来配置多实例。
+- `opensre integrations verify` 只校验多实例记录中的默认实例。

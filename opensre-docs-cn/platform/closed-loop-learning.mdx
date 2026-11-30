@@ -1,20 +1,12 @@
 ---
-title: "Closed-Loop Learning"
-description: "How the agent carries lessons from one session into the next"
+title: "闭环学习"
+description: "智能体如何把经验教训从一个会话带入下一个会话"
 ---
 
-# Closed-Loop Learning
+# 闭环学习
 
-OpenSRE learns across sessions through [long-term memory](/platform/memory). When a
-conversation surfaces a durable fact — a root cause worth remembering, a
-known-flaky service, a naming convention, a preference — the agent stores it
-as a local memory file, and the memory index grounds every future
-conversation.
+OpenSRE 通过[长期记忆](/platform/memory)跨会话学习。当对话中出现值得留存的持久事实——一个值得铭记的根因、一个已知不稳定（flaky）的服务、一条命名约定、一项偏好——智能体会将其存为本地记忆文件，而记忆索引会为之后的每一次对话提供依据。
 
-There is nothing to configure: memories accrue as you work. Review what the
-agent has learned with `/memory`, inspect one entry with `/memory show
-<name>`, and correct course by deleting stale entries with `/memory forget
-<name>` or by simply telling the agent the updated fact.
+无需任何配置：记忆会在你工作的过程中不断积累。你可以通过 `/memory` 查看智能体学到了什么，通过 `/memory show <name>` 检查某一条目，并通过 `/memory forget <name>` 删除过时条目，或直接把更新后的事实告诉智能体来纠正方向。
 
-See [Long-Term Memory](/platform/memory) for storage locations, gateway scoping, and
-how to turn memory off.
+存储位置、网关作用域以及如何关闭记忆，请参见[长期记忆](/platform/memory)。

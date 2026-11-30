@@ -1,58 +1,58 @@
 ---
-title: "Session History"
-description: "Browse recent sessions, resume a conversation, compact long context, or start fresh."
+title: "会话历史"
+description: "浏览近期会话、恢复对话、压缩过长上下文，或重新开始。"
 ---
 
-## Commands at a glance
+## 命令一览
 
-| Command | What it does |
+| 命令 | 作用 |
 | --- | --- |
-| `/sessions` | Browse recent sessions and resume the highlighted one |
-| `/resume <id>` | Restore a past session so you can continue asking questions |
-| `/resume <id>:<entry>` | Restore a specific branch point by entry ID prefix |
-| `/compact` | Summarize older context into a replayable compaction entry |
-| `/context` | Show what the next model call will contain and how much of the history budget is used |
-| `/new` | Start a fresh session file while keeping the current conversation context |
+| `/sessions` | 浏览近期会话并恢复高亮选中的那个 |
+| `/resume <id>` | 恢复过去的会话，让你继续提问 |
+| `/resume <id>:<entry>` | 按条目 ID 前缀恢复特定的分支点 |
+| `/compact` | 把较早的上下文汇总为一条可重放的压缩条目 |
+| `/context` | 显示下一次模型调用将包含的内容，以及历史预算已用了多少 |
+| `/new` | 开启一个新的会话文件，同时保留当前对话上下文 |
 
 ---
 
-## Browsing past sessions — `/sessions`
+## 浏览历史会话——`/sessions`
 
 ```
 /sessions
 ```
 
-In a terminal, **↑/↓** moves the highlight, **Enter** resumes that session, and **Esc** closes the picker. It shows up to 20 sessions with relative times. The status line shows the selected session's ID, start time, duration, and turn count. The current session is marked, and the most recent previous session is highlighted by default when one exists.
+在终端中，**↑/↓** 移动高亮，**Enter** 恢复选中的会话，**Esc** 关闭选择器。列表最多显示 20 个会话，并附相对时间。状态栏显示所选会话的 ID、开始时间、时长与轮次数。当前会话会有标记，且若存在更早的会话，默认高亮最近的一个。
 
-When output is piped, `/sessions` prints a table with IDs, start times, durations, and turn counts. Use the displayed ID with `/resume <id>`. The current session updates its elapsed time live.
+输出经管道转发时，`/sessions` 会打印一张包含 ID、开始时间、时长与轮次数的表格。将显示的 ID 用于 `/resume <id>`。当前会话的已用时间会实时更新。
 
 ---
 
-## Resuming a past session — `/resume`
+## 恢复历史会话——`/resume`
 
-Use `/resume` with the first characters of the session ID from `/sessions`:
+将 `/resume` 与 `/sessions` 中会话 ID 的前几个字符搭配使用：
 
 ```
 /resume 9b2e4f7a
 ```
 
-From outside the REPL, pass the same ID or name substring to the CLI launcher (for example `opensre --resume 9b2e4f7a`, or `o --resume OOM` when `o` is your shell alias):
+在 REPL 之外，把相同的 ID 或名称子串传给 CLI 启动器（例如 `opensre --resume 9b2e4f7a`，或当 `o` 是你的 Shell 别名时的 `o --resume OOM`）：
 
 ```bash
 opensre --resume <uuid>
 ```
 
-In a TTY, bare `/resume` opens an interactive picker of recent sessions. New turns after a resume append to that same session file — `/resume` does not create a duplicate entry in `/sessions`.
+在 TTY 中，单独的 `/resume` 会打开近期会话的交互式选择器。恢复之后的新轮次会追加到同一个会话文件——`/resume` 不会在 `/sessions` 中创建重复条目。
 
-To resume a specific branch point, append an entry ID prefix after the session ID:
+要恢复特定的分支点，在会话 ID 后追加条目 ID 前缀：
 
 ```
 /resume 9b2e4f7a:abc123
 ```
 
-When the branch contains a compaction entry, replay inserts the saved summary before the kept messages so the assistant has the compacted context.
+当分支包含压缩条目时，重放会在保留的消息之前插入已保存的摘要，让智能体拥有压缩后的上下文。
 
-OpenSRE restores the conversation, shows the past exchanges, then lets you continue:
+OpenSRE 恢复对话、展示过去的交流，然后让你继续：
 
 ```
 resumed session 9b2e4f7a · why is CPU spiking on prod-api (14 messages)
@@ -63,36 +63,36 @@ The root cause is a connection pool leak in the orders service...
 ─────────────────────────────────────────────────────────────
 ```
 
-**What gets restored:**
+**恢复的内容**：
 
-| | Restored by `/resume` |
+| | `/resume` 恢复的内容 |
 | --- | --- |
-| Full conversation context (what you asked, what the assistant said) | Yes |
-| Infra context (service name, cluster, region learned mid-session) | Yes |
-| Trust mode, reasoning effort | No — these are per-session preferences |
+| 完整对话上下文（你问了什么、智能体答了什么） | 是 |
+| 基础设施上下文（会话中获知的服务名、集群、区域） | 是 |
+| 信任模式、推理力度 | 否——这些是会话级偏好 |
 
-You can also search by name instead of ID:
+也可以按名称而非 ID 搜索：
 
 ```
 /resume redis        # resumes the session whose name contains "redis"
 /resume cpu spike    # matches by name substring
 ```
 
-If the prefix matches more than one session, OpenSRE asks you to be more specific.
+如果前缀匹配到多个会话，OpenSRE 会请你更具体一些。
 
 ---
 
-## When you exit
+## 退出时
 
-When you leave the REPL, OpenSRE prints your session ID so you can resume later:
+离开 REPL 时，OpenSRE 会打印你的会话 ID，便于日后恢复：
 
-| Exit path | Behavior |
+| 退出路径 | 行为 |
 | --- | --- |
-| `/exit` or `/quit` | Prints `Resume this session with:`, `/resume <session-id>`, and `opensre --resume <session-id>`, then goodbye |
-| **Ctrl+C** twice within 2 seconds | Same resume hint, then exits |
-| **Ctrl+D** (EOF) | Same resume hint when no dispatch is running |
+| `/exit` 或 `/quit` | 打印 `Resume this session with:`、`/resume <session-id>` 和 `opensre --resume <session-id>`，随后告别 |
+| 2 秒内按两次 **Ctrl+C** | 显示同样的恢复提示，然后退出 |
+| **Ctrl+D**（EOF） | 无派发任务运行时显示同样的恢复提示 |
 
-Example:
+示例：
 
 ```
 Resume this session with:
@@ -101,13 +101,13 @@ opensre --resume 3f8a1c2d-…
 Goodbye!
 ```
 
-Copy the `/resume …` or `opensre --resume …` line from the terminal, or find the session later with `/sessions`.
+从终端复制 `/resume …` 或 `opensre --resume …` 那一行，之后也可用 `/sessions` 找到该会话。
 
 ---
 
-## Starting fresh with context — `/new`
+## 带着上下文重新开始——`/new`
 
-`/new` closes the current session and opens a new one, but carries the conversation forward:
+`/new` 关闭当前会话并开启新会话，但会把对话延续下去：
 
 ```
 /new
@@ -118,86 +118,77 @@ new session started — conversation context carried forward.
   14 messages in context · type to continue
 ```
 
-Use `/new` after a long session to keep `/sessions` tidy without losing your place in the conversation.
+在长会话之后使用 `/new`，既能保持 `/sessions` 整洁，又不丢失你在对话中的位置。
 
 ---
 
-## Compacting long sessions — `/compact`
+## 压缩长会话——`/compact`
 
-OpenSRE replays earlier turns of the session to the model in order, including the tool calls it made and what they returned (long tool output is shortened to its start and end). A follow-up such as "rerun the one that failed" can use a run ID from an earlier answer without fetching it again.
+OpenSRE 按顺序把会话较早的轮次重放给模型，包括它发起的工具调用及其返回结果（过长的工具输出会截取开头与结尾）。诸如 "rerun the one that failed"（重跑失败的那个）这样的后续请求，可以直接使用早前回答中的 run ID，而无需重新获取。
 
-When that history grows past its token budget, OpenSRE compacts it before the next turn: the model writes a summary of the older turns, and the most recent turns stay word for word with their tool results. `/compact` does the same on demand and keeps only your latest exchange:
+当历史超出其 token 预算时，OpenSRE 会在下一轮之前压缩它：模型撰写较早轮次的摘要，最近的轮次连同工具结果逐字保留。`/compact` 可按需执行同样的操作，且只保留你最近的一次交流：
 
 ```
 /compact
 ```
 
-The compaction is saved in the session file, so `/resume` restores exactly the summary and the turns that were kept. Run `/context` to see how much of the budget the history uses and what else the next model call carries.
+压缩结果会保存在会话文件中，因此 `/resume` 恢复的正是这份摘要与被保留的轮次。运行 `/context` 可查看历史占用了多少预算，以及下一次模型调用还会携带什么。
 
-| Variable | Default | Effect |
+| 变量 | 默认值 | 作用 |
 | --- | --- | --- |
-| `OPENSRE_HISTORY_TOKEN_BUDGET` | `48000` | Estimated tokens of history before automatic compaction |
-| `OPENSRE_HISTORY_TOOL_RESULT_CHARS` | `8000` | Characters of each tool result kept in history |
-| `OPENSRE_LLM_COMPACTION` | `1` | Set to `0` to summarize without a model call |
-| `OPENSRE_STRUCTURED_HISTORY` | `1` | Set to `0` to send earlier turns as a single text block (the previous behavior) |
+| `OPENSRE_HISTORY_TOKEN_BUDGET` | `48000` | 触发自动压缩前历史记录的估算 token 数 |
+| `OPENSRE_HISTORY_TOOL_RESULT_CHARS` | `8000` | 历史中每条工具结果保留的字符数 |
+| `OPENSRE_LLM_COMPACTION` | `1` | 设为 `0` 则不调用模型直接汇总 |
+| `OPENSRE_STRUCTURED_HISTORY` | `1` | 设为 `0` 则把较早轮次作为单个文本块发送（先前的行为） |
 
-**`/new` vs `/clear`:**
+**`/new` 与 `/clear` 的区别**：
 
-| Command | What it does |
+| 命令 | 作用 |
 | --- | --- |
-| `/clear` | Clears the terminal screen only — session and context unchanged |
-| `/new` | Opens a new session file; conversation context carried forward |
+| `/clear` | 只清空终端屏幕——会话与上下文不变 |
+| `/new` | 开启新的会话文件；对话上下文延续保留 |
 
 ---
 
-## What OpenSRE saves
+## OpenSRE 保存什么
 
-Each session records:
+每个会话都会记录：
 
-- When it started and ended, and how long it ran
-- Every message you sent and every response from the assistant
-- Tool calls, tool updates, tool results, model/tool changes, labels, custom messages, and compaction summaries
-- Infra context discovered while working (service names, cluster names, regions)
-- Turn counts
+- 开始与结束时间，以及运行时长
+- 你发送的每条消息与智能体的每条回复
+- 工具调用、工具更新、工具结果、模型/工具切换、标签、自定义消息，以及压缩摘要
+- 工作过程中发现的基础设施上下文（服务名、集群名、区域）
+- 轮次数
 
-Sessions are stored as files under `~/.opensre/sessions/`. Each file is plain text and human-readable.
+会话以文件形式存储在 `~/.opensre/sessions/` 下。每个文件都是纯文本，人类可读。
 
-## Inspecting a turn's decisions
+## 查看单轮决策
 
-Local session traces record the model's original closing, the reason a stop was
-accepted or rejected, the plan and pending questions, and the displayed and saved
-answers separately. These diagnostic records stay out of resumed conversation
-context. Known credential patterns are redacted; ordinary conversation text is retained.
+本地会话追踪会分别记录模型最初的收尾结论、停止被接受或拒绝的原因、计划与待解答的问题，以及展示版与保存版答案。这些诊断记录不会进入恢复后的对话上下文。已知凭据模式会被脱敏；普通对话文本则保留。
 
-Run `/sessions` to find the session ID, then use `jq` in your terminal. Replace
-`3f8a1c2d` with the ID prefix shown for your session:
+运行 `/sessions` 找到会话 ID，然后在终端使用 `jq`。把 `3f8a1c2d` 替换为你的会话所显示的 ID 前缀：
 
 ```bash
 jq 'select(.type == "trace_span" and .span_kind == "decision")' \
   ~/.opensre/sessions/3f8a1c2d*.jsonl
 ```
 
-Look for `goal_review` and `conclusion` to understand stopping, `agent_finished`
-for the original closing, `response_composition` for display filtering, and
-`response_displayed` / `assistant_persisted` for the two outputs. Rejected closing
-attempts appear as `model_conclusion` records. The records include the prompt turn
-ID when available; `assistant_persisted.message_id` identifies the saved message.
+用 `goal_review` 和 `conclusion` 了解停止判定，`agent_finished` 对应最初的收尾结论，`response_composition` 对应展示过滤，`response_displayed` / `assistant_persisted` 对应两份输出。被拒绝的收尾尝试以 `model_conclusion` 记录呈现。这些记录在可用时会包含提示词轮次 ID；`assistant_persisted.message_id` 标识被保存的消息。
 
-These records are added on new runs; older traces cannot recover text that was
-never recorded.
+这些记录只在新的运行中写入；旧追踪无法找回从未记录过的文本。
 
 ---
 
-## Privacy and what is not saved
+## 隐私与不予保存的内容
 
-- **Secrets or credentials** — known token shapes are redacted from the prompt log by default (set `OPENSRE_PROMPT_LOG_REDACT=0` to store raw text instead)
-- **Token usage** — tracked in `~/.opensre/prompt_log.jsonl` when prompt logging is enabled
+- **机密或凭据**——默认会从提示词日志中脱敏已知形态的 token（设置 `OPENSRE_PROMPT_LOG_REDACT=0` 可改为保存原始文本）
+- **token 用量**——启用提示词日志时记录在 `~/.opensre/prompt_log.jsonl`
 
-See [Interactive Shell Privacy](/platform/interactive-shell-privacy) for redaction controls.
+脱敏控制请参见[交互式 Shell 隐私](/platform/interactive-shell-privacy)。
 
 ---
 
-## Related
+## 相关内容
 
-- [Interactive Shell Privacy](/platform/interactive-shell-privacy) — command history, prompt/response logging, and redaction settings
-- [Environment variables](/install/environment-variables) — full prompt/response logging configuration
+- [交互式 Shell 隐私](/platform/interactive-shell-privacy)——命令历史、提示词/回复日志与脱敏设置
+- [环境变量](/install/environment-variables)——完整的提示词/回复日志配置

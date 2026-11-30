@@ -1,25 +1,24 @@
 ---
-title: "Scheduled Deliveries (Cron)"
-description: "Cron-driven recurring reports to Telegram, Slack, Discord, Rocket.Chat, email, and the interactive shell"
+title: "定时投递（Cron）"
+description: "基于 Cron 的周期性报告，投递到 Telegram、Slack、Discord、Rocket.Chat、电子邮件与交互式 Shell"
 ---
 
-# Scheduled Deliveries
+# 定时投递
 
-OpenSRE can deliver recurring reports to messaging providers on a cron
-schedule. Use it for recurring prompt loops, repository-scoped GitHub CI health
-reports, GitHub PR standups, PostHog metric reports, and work-item reminders —
-delivered automatically without manual CLI runs.
+OpenSRE 可以按 cron 计划把周期性报告投递到各类消息平台。将其用于周期性
+prompt 循环、仓库范围的 GitHub CI 健康报告、GitHub PR 站会（standup）、
+PostHog 指标报告以及工作项提醒——全部自动投递，无需手动运行 CLI。
 
-For human task reminders and proactive work check-ins, use `opensre work add
---remind-at ...` or `opensre work schedule-checkin ...`. Those commands create
-the right scheduler entries, support repeated `--target provider:chat_id` fan-out
-delivery, and keep task metadata in the work-item store.
+面向人的任务提醒与主动工作签到（check-in）请使用 `opensre work add
+--remind-at ...` 或 `opensre work schedule-checkin ...`。这些命令会创建
+正确的调度器条目，支持以 `--target provider:chat_id` 重复扇出投递，
+并把任务元数据保存在工作项存储中。
 
-## Demo picker on launch
+## 启动时的演示选择器
 
-Every interactive launch (`opensre`) asks which demo to run. The recommended option analyzes CI/CD performance on a real repository. Option B schedules a CI/CD reliability agent; see [CI/CD analytics demo](/cicd/cicd-analytics-demo). Escape skips onboarding; "Or type your own answer..." lets you submit a different request. Run `opensre --skip-onboarding` to open the shell without the startup picker. Type `/demo` to start it later.
+每次交互式启动（`opensre`）都会询问要运行哪个演示。推荐选项会在一个真实仓库上分析 CI/CD 表现。选项 B 会调度一个 CI/CD 可靠性智能体；参见 [CI/CD 分析演示](/cicd/cicd-analytics-demo)。按 Escape 可跳过新手引导；"Or type your own answer..."（或输入你自己的答案……）让你提交其他请求。运行 `opensre --skip-onboarding` 可在不出现启动选择器的情况下打开 Shell。之后想启动演示，输入 `/demo` 即可。
 
-## Quick Start
+## 快速上手
 
 ```bash
 # Add a free-form recurring ops digest to Telegram at 09:00 IST on weekdays
@@ -70,116 +69,78 @@ opensre cron run <task_id>
 opensre cron start
 ```
 
-## CLI Commands
+## CLI 命令
 
-In the interactive shell, bare `/cron logs`, `/cron run`, and `/cron remove`
-open a searchable scheduled-task picker. Search by name, kind, channel,
-destination, schedule, timezone, or full task ID. Each choice is one exact
-scheduled task, even when `/cron list` groups several channels into one loop.
-Selecting logs opens its history; run requires **Run now**, and remove requires
-**Remove permanently**. Cancel leaves the task unchanged. Supplying an ID
-and any flags runs the command directly; scripts and gateway sessions still
-require an explicit task ID.
+在交互式 Shell 中，直接输入 `/cron logs`、`/cron run` 和 `/cron remove`
+会打开一个可搜索的定时任务选择器。可按名称、类型（kind）、频道、目标地址、
+计划、时区或完整任务 ID 搜索。每个候选项都是一个确切的定时任务，即使
+`/cron list` 会把多个频道归并为同一个循环。选择 logs 会打开其历史；run
+需要 **Run now**（立即运行）确认，remove 需要 **Remove permanently**
+（永久移除）确认；选择 Cancel（取消）则任务保持不变。提供 ID 和任意标志
+会直接执行命令；脚本和 gateway 会话仍需显式指定任务 ID。
 
 ### `opensre cron add`
 
-Create a new scheduled delivery task.
+创建一个新的定时投递任务。
 
-| Option | Required | Description |
+| 选项 | 是否必填 | 说明 |
 |--------|----------|-------------|
-| `--name` | No | Human-readable loop name shown by `opensre cron list` and `/loops` |
-| `--kind` | Yes | Task kind: `manual_loop`, `recurring_skill`, `github_pr_sweep`, `posthog_metric_report`, `work_item_reminder`, `work_item_checkin` |
-| `--cron` | Yes | Cron expression (5 fields: minute hour day month day_of_week; prepend a seconds field for sub-minute polling, see [Cron Syntax](#cron-syntax)) |
-| `--tz` | No | IANA timezone (default: `UTC`). Examples: `Europe/London`, `US/Eastern`, `Asia/Kolkata` |
-| `--provider` | Yes | Messaging provider: `telegram`, `slack`, `discord`, `rocketchat`, `interactive_shell` |
-| `--chat-id` | Cond. | Required for telegram/discord/rocketchat. Optional for slack when an incoming webhook or `SLACK_DEFAULT_CHAT_ID` is configured, and not needed for `interactive_shell`. |
-| `--window` | No | Lookback window in hours (default: `24`) |
-| `--prompt` | Cond. | Instruction to execute on every run; required for `manual_loop` (optional with `--mode agent --skill`) and rejected for other kinds |
-| `--skill` | Cond. | Required with `--kind recurring_skill`; names the revision-pinned skill to execute. With `--kind manual_loop --mode agent`, names the skill each run follows, or gives the path of an installed skill folder that holds a `SKILL.md` |
-| `--stateless` | No | With `--kind manual_loop --mode agent`: every run starts fresh, without earlier runs, a note for the next run, or long-term memory |
-| `--owner` | Cond. | GitHub repository owner; required for the `reporting-github-ci-failures` recurring skill |
-| `--repo` | Cond. | GitHub repository name; required for the `reporting-github-ci-failures` recurring skill |
-| `--branch` | No | Branch filter for `reporting-github-ci-failures`; cannot be combined with `--pr` |
-| `--pr` | No | Pull-request filter for `reporting-github-ci-failures`; cannot be combined with `--branch` |
-| `--city` | No | City for `delivering-morning-briefings`; omitted to use its default-location behavior |
+| `--name` | 否 | 循环的可读名称，显示在 `opensre cron list` 和 `/loops` 中 |
+| `--kind` | 是 | 任务类型：`manual_loop`、`recurring_skill`、`github_pr_sweep`、`posthog_metric_report`、`work_item_reminder`、`work_item_checkin` |
+| `--cron` | 是 | cron 表达式（5 个字段：minute hour day month day_of_week，即分、时、日、月、星期；如需亚分钟轮询，可在前面加一个秒字段，参见 [Cron 语法](#cron-语法)） |
+| `--tz` | 否 | IANA 时区（默认：`UTC`）。示例：`Europe/London`、`US/Eastern`、`Asia/Kolkata` |
+| `--provider` | 是 | 消息平台：`telegram`、`slack`、`discord`、`rocketchat`、`interactive_shell` |
+| `--chat-id` | 视情况 | telegram/discord/rocketchat 必填。slack 在已配置 incoming webhook 或 `SLACK_DEFAULT_CHAT_ID` 时可选；`interactive_shell` 则无需提供。 |
+| `--window` | 否 | 回看窗口，单位为小时（默认：`24`） |
+| `--prompt` | 视情况 | 每次运行都要执行的指令；`manual_loop` 必填（配合 `--mode agent --skill` 时可选），其他类型则会被拒绝 |
+| `--skill` | 视情况 | 配合 `--kind recurring_skill` 必填；指定要执行的、固定修订版本（revision-pinned）的技能。配合 `--kind manual_loop --mode agent` 时，指定每次运行遵循的技能，或给出一个已安装、包含 `SKILL.md` 的技能文件夹路径 |
+| `--stateless` | 否 | 配合 `--kind manual_loop --mode agent`：每次运行都从零开始，不携带此前运行、给下次运行的备注（note）或长期记忆 |
+| `--owner` | 视情况 | GitHub 仓库所有者；`reporting-github-ci-failures` 周期技能必填 |
+| `--repo` | 视情况 | GitHub 仓库名称；`reporting-github-ci-failures` 周期技能必填 |
+| `--branch` | 否 | `reporting-github-ci-failures` 的分支过滤；不能与 `--pr` 同时使用 |
+| `--pr` | 否 | `reporting-github-ci-failures` 的 PR 过滤；不能与 `--branch` 同时使用 |
+| `--city` | 否 | `delivering-morning-briefings` 的城市；省略时使用其默认位置行为 |
 
 ### `opensre cron list`
 
-Scan scheduled tasks in a table on wide terminals or labeled rows on narrow terminals. IDs remain visible below each task; run times are UTC and each cron expression uses its displayed timezone. Use `opensre --json cron list` for complete configuration.
+在宽终端上以表格浏览定时任务，在窄终端上则以带标签的行列出。每个任务下方都会显示 ID；运行时间为 UTC，且每条 cron 表达式使用其显示的时区。如需完整配置，使用 `opensre --json cron list`。
 
 ### `opensre cron remove <task_id>`
 
-Remove a scheduled task by its ID. Its run history remains available through
-`opensre cron logs <task_id>`.
+按 ID 移除一个定时任务。其运行历史仍可通过 `opensre cron logs <task_id>` 查看。
 
 ### `opensre cron status`
 
-Show the number of durable runs waiting for execution, including expired claims
-awaiting recovery. Age starts at admission for pending runs and at lease expiry
-for interrupted runs; live claims are excluded. Waiting work remains visible
-across scheduler restarts and while a task is paused or disabled. Deleted tasks
-are excluded. Use `--json` for structured
-output suitable for monitoring and runbooks. JSON output includes `status: ok`;
-if the task store or run database cannot be read (including storage access or
-lock failures), the command exits unsuccessfully and reports `status: unknown`
-with null metrics instead of returning a misleading empty backlog. The JSON
-`error` field identifies `task_store_unreadable` or `run_store_unreadable`.
+显示等待执行的持久化运行数量，包括等待恢复的过期认领（claim）。年龄（age）从待处理运行的准入时刻起算，对被中断的运行则从租约（lease）过期时刻起算；仍在生效中的认领不计入。等待中的工作在调度器重启后、以及任务被暂停或禁用期间依然可见。已删除的任务不计入。使用 `--json` 可获得适合监控与运维手册（runbook）的结构化输出。JSON 输出包含 `status: ok`；如果任务存储或运行数据库无法读取（包括存储访问或加锁失败），命令会以失败退出并报告 `status: unknown`（各项指标为 null），而不是返回一个有误导性的空积压。JSON 的 `error` 字段会标明 `task_store_unreadable` 或 `run_store_unreadable`。
 
 ### `opensre cron run <task_id>`
 
-Execute a task immediately (ad-hoc one-shot). Useful for debugging delivery
-without waiting for the next cron tick.
+立即执行一次任务（临时性单次运行）。适合在不等待下一个 cron tick 的情况下调试投递。
 
-By default this delivers to every configured destination again, even ones that
-already received the message — that is what you want to trigger a task on
-demand. To recover a partial failure instead, use `--failed-only`: it retries
-only the destinations the most recent run failed at, using the saved report
-without executing the task again. A missing saved report requires a deliberate
-full run.
+默认会向所有已配置的目标地址重新投递一遍，包括已经收到过消息的那些——按需触发任务时这正是你想要的行为。若要挽回一次部分失败，改用 `--failed-only`：它只重试最近一次运行失败的那些目标地址，复用已保存的报告，而不会再次执行任务。如果缺少已保存的报告，则需要有意识地执行一次完整运行。
 
-`--failed-only` never widens. If it cannot read per-target history for the task
-— no prior run, or one recorded before that history was tracked — it stops and
-tells you, rather than quietly delivering everywhere. Re-run without the flag
-when a full send is what you want.
+`--failed-only` 绝不会扩大范围。如果它读不到该任务按目标地址的历史记录——没有先前运行，或该次运行记录于开始追踪此类历史之前——它会停下来并告知你，而不是悄悄向所有地址投递。当你想要的就是完整发送时，去掉该标志重新运行即可。
 
-When the last run was a partial failure, a plain `cron run` warns which
-destinations it is about to re-deliver to before it sends.
+当上一次运行是部分失败时，直接执行 `cron run` 会在发送前警告它即将向哪些目标地址重新投递。
 
 ### `opensre cron logs <task_id>`
 
-Show execution history and the newest retained report. Work status and delivery
-status are separate: `blocked` work can have a successfully delivered report.
-`unknown` work status means the older run did not retain completion evidence.
+显示执行历史以及最新保留的报告。工作状态与投递状态相互独立：`blocked` 的工作也可能已成功投递出报告。工作状态为 `unknown` 表示较早的那次运行没有保留完成证据。
 
-Use `--run <run_id>` to read one historical attempt and `--json` for structured
-results. Reports remain available after removing the schedule.
+使用 `--run <run_id>` 读取某一次历史尝试，使用 `--json` 获取结构化结果。移除计划后报告仍可查看。
 
-For a repository repair loop, use `--kind manual_loop --mode agent` with
-`--owner <owner> --repo <repo>` and optionally `--pr <number>` or
-`--branch <branch>`. The repository target is saved with the task. CI repairs
-and security repairs that open a PR create their own matching checkouts when
-no explicit workspace is supplied.
+要构建一个仓库修复循环，使用 `--kind manual_loop --mode agent` 并配合 `--owner <owner> --repo <repo>`，可选 `--pr <number>` 或 `--branch <branch>`。仓库目标会随任务一并保存。在未显式提供工作区时，会开 PR 的 CI 修复与安全修复会自行创建匹配的检出（checkout）。
 
-With `--pr` or `--branch`, the loop pauses when its target can never be
-repaired, such as a fork PR, a closed PR, or a merge that waits on a person's
-decision. Without them, the loop sweeps the repository: it skips those targets,
-keeps its schedule, and records a run that verifiably found nothing to repair
-as a no-op. A no-op run that replies with only its note delivers nothing.
+使用 `--pr` 或 `--branch` 时，当目标永远无法被修复（例如 fork PR、已关闭的 PR，或等待某人决策的合并），循环会暂停。不使用它们时，循环会扫遍整个仓库：跳过这些目标、保持自己的计划，并把一次可验证地"没有找到任何可修复内容"的运行记录为 no-op（无操作）。仅以备注回复的 no-op 运行不会投递任何内容。
 
-Add `--skill <name>` to run a skill instead of writing the instructions in
-`--prompt`. Each run follows the skill as currently installed, so fixes to the
-skill reach the loop without recreating it. For example, this loop merges the
-base branch into conflicting pull requests every hour and comments on the ones
-that need a person's decision:
+添加 `--skill <name>` 可以运行一个技能，而不是把指令写在 `--prompt` 里。每次运行都遵循当前安装的技能，因此对技能的修改无需重建循环即可生效。例如，下面这个循环每小时把基础分支合并进有冲突的 PR，并对需要人来决策的那些 PR 发表评论：
 
 ```bash
 opensre cron add --kind manual_loop --mode agent --skill fixing-github-merge-conflicts \
   --owner <owner> --repo <repo> --cron "4 * * * *" --provider interactive_shell
 ```
 
-A skill from a public registry works the same way: install it into a folder,
-then pass that folder's path. Keep the `--prompt` short and say what to pick,
-what never to do, and what to reply:
+来自公共注册表（registry）的技能用法相同：安装到某个文件夹，然后传入该文件夹的路径。`--prompt` 要保持简短，说明挑选什么、绝不能做什么、以及要回复什么：
 
 ```bash
 npx clawhub@latest install skills-sh:cursor/plugins/fix-ci --workdir ~ --dir skills
@@ -189,23 +150,17 @@ opensre cron add --kind manual_loop --mode agent --stateless \
   --prompt "Fix the oldest open PR whose latest checks failed. Never merge or force-push."
 ```
 
-`opensre cron run <task_id>` prints the work result, delivery result, and report.
-A blocked or incomplete agent task exits unsuccessfully even if its report was
-delivered. Agent tasks need a structured completion result from their execution
-tools; report text alone is recorded as unverified work.
+`opensre cron run <task_id>` 会打印工作结果、投递结果和报告。被阻塞或未完成的智能体任务即使报告已投递也会以失败退出。智能体任务需要其执行工具给出结构化的完成结果；仅有报告文本会被记录为未经验证的工作。
 
 ### `opensre cron start`
 
-Start the blocking scheduler daemon. Loads all enabled tasks and fires them
-according to their cron schedules. Blocks until `SIGINT` or `SIGTERM`.
+启动阻塞式的调度器守护进程。加载所有已启用的任务并按其 cron 计划触发。一直阻塞到收到 `SIGINT` 或 `SIGTERM`。
 
-To keep it running without a terminal, `/loops service install` in the shell
-registers a per-user service (launchd on macOS, systemd on Linux) that runs
-`opensre cron start --service` at login; `/loops service remove` deletes it.
+若要在没有终端的情况下保持其运行，可在 Shell 中执行 `/loops service install`，它会注册一个按用户的系统服务（macOS 上是 launchd，Linux 上是 systemd），在登录时运行 `opensre cron start --service`；`/loops service remove` 则删除该服务。
 
-## Cron Syntax
+## Cron 语法
 
-Standard 5-field cron expressions:
+标准的 5 字段 cron 表达式：
 
 ```
 ┌───────────── minute (0-59)
@@ -217,246 +172,147 @@ Standard 5-field cron expressions:
 * * * * *
 ```
 
-**Weekday numbering** is the Unix cron convention: `0` and `7` are Sunday,
-`1` is Monday and `6` is Saturday, so `1-5` runs Monday to Friday. Day names
-such as `mon-fri` work too.
+**星期编号**采用 Unix cron 惯例：`0` 和 `7` 是周日，`1` 是周一，`6` 是周六，因此 `1-5` 表示周一到周五。也可以使用 `mon-fri` 这类星期名称。
 
-Earlier versions counted weekdays from `0` = Monday, so a loop saved with a
-numeric weekday now runs one day earlier than before: `1-5` moves from
-Tuesday–Saturday to Monday–Friday. If you wrote numbers for the old counting on
-purpose, for example `0` for Monday, check the loop with `/loops next <loop_id>`.
-To keep its old days, record its settings, stop it with `/loops stop <loop_id>`,
-recreate it through the original scheduling command with day names, such as
-`--cron "0 9 * * mon"`, and delete the old loop with `/loops delete <loop_id>`
-once the replacement is verified.
+更早的版本以 `0` = 周一开始计数星期，因此用数字星期保存的循环现在会比以前早一天运行：`1-5` 从周二至周六变为周一至周五。如果你当初就是按旧计数法写的数字，例如用 `0` 表示周一，请用 `/loops next <loop_id>` 检查该循环。若要保持原有的运行日，先记录其设置，用 `/loops stop <loop_id>` 停止它，再通过原来的调度命令用星期名称重建，例如 `--cron "0 9 * * mon"`，并在验证替换生效后用 `/loops delete <loop_id>` 删除旧循环。
 
-Examples:
+示例：
 
-- `0 9 * * mon-fri` — weekdays at 09:00
-- `0 8 * * mon` — Mondays at 08:00
-- `*/30 * * * *` — every 30 minutes
-- `0 0 1 * *` — first day of each month at midnight
+- `0 9 * * mon-fri`——工作日的 09:00
+- `0 8 * * mon`——每周一的 08:00
+- `*/30 * * * *`——每 30 分钟
+- `0 0 1 * *`——每月 1 日的零点
 
-A five-field expression fires at most once per minute. For polling loops that
-must react faster — the CI repair loop polls every 30 seconds — prepend a
-seconds field (`0-59`) to get a six-field expression:
+5 字段表达式每分钟最多触发一次。对于必须更快反应的轮询循环——CI 修复循环每 30 秒轮询一次——可以在前面加一个秒字段（`0-59`），构成 6 字段表达式：
 
-- `*/30 * * * * *` — every 30 seconds
-- `0 */5 * * * *` — every 5 minutes, on the minute (same as `*/5 * * * *`)
+- `*/30 * * * * *`——每 30 秒
+- `0 */5 * * * *`——每 5 分钟、整分触发（与 `*/5 * * * *` 等价）
 
-A tick that fires while the previous tick of the same task is still running is
-skipped, so a slow tick never overlaps with the next one.
+如果上一次 tick 尚在运行，本次 tick 会被跳过，因此慢的 tick 永远不会与下一个重叠。
 
-Cron expressions are validated at `cron add` time using APScheduler's
-`CronTrigger`. Invalid expressions are rejected immediately.
+cron 表达式会在 `cron add` 时通过 APScheduler 的 `CronTrigger` 进行校验。非法表达式会被立即拒绝。
 
-## Timezone Behavior
+## 时区行为
 
-- All fire times are internally converted to UTC for dedup consistency
-- The `--tz` option accepts any IANA timezone (for example `Europe/London`,
-  `US/Eastern`)
-- DST transitions are handled correctly — the UTC-normalized dedup key
-  ensures no duplicate or missed deliveries across clock changes
+- 所有触发时间都会在内部转换为 UTC，以保证去重一致性
+- `--tz` 选项接受任意 IANA 时区（例如 `Europe/London`、`US/Eastern`）
+- 夏令时（DST）切换会被正确处理——经 UTC 归一化的去重键确保时钟调整期间不会出现重复或遗漏的投递
 
-## Dedup Semantics
+## 去重语义
 
-The scheduler uses a SQLite-backed claim store with a unique task, fire-time,
-and attempt key. Each attempt has a 2-minute lease and a random owner token.
-The worker renews that lease while it runs; two minutes is how long a worker
-that died mid-tick keeps the next tick from starting.
+调度器使用一个基于 SQLite 的认领（claim）存储，包含唯一的任务、触发时间和尝试（attempt）键。每次尝试持有 2 分钟租约（lease）和一个随机所有者 token。工作进程（worker）运行期间会续租；2 分钟即是一个在 tick 中途死掉的工作进程阻止下一个 tick 启动的时长。
 
-1. When a cron tick fires, `EVENT_JOB_SUBMITTED` captures
-   `scheduled_run_times[0]` and the job uses that UTC-normalized `fire_time`
-   for the claim key
-2. The executor creates an attempt with a 2-minute lease and owner token
-3. If the current attempt is still leased, another instance skips the tick
-4. If the lease expired, the old attempt is marked `abandoned` and one new
-   worker creates the next attempt
-5. Completion is accepted only from the attempt's owner token, so an old
-   worker cannot overwrite a reclaimed attempt
+1. cron tick 触发时，`EVENT_JOB_SUBMITTED` 会捕获 `scheduled_run_times[0]`，任务使用经 UTC 归一化的 `fire_time` 作为认领键
+2. 执行器创建一次持有 2 分钟租约和所有者 token 的尝试
+3. 如果当前尝试的租约仍在生效，其他实例会跳过该 tick
+4. 如果租约已过期，旧尝试会被标记为 `abandoned`，由一个新工作进程创建下一次尝试
+5. 只有来自该尝试所有者 token 的完成结果才会被接受，因此旧工作进程无法覆写已被重新认领的尝试
 
-The scheduler also runs a recovery sweep every minute, including after a
-restart. It finds expired running attempts and resubmits their original
-fire-time keys through the same claim path. Recovery preserves the destination
-restriction of a `--failed-only` retry, so it does not resend to destinations
-outside that retry's scope.
+调度器每分钟还会执行一次恢复扫描，重启之后也不例外。它会找出已过期的运行中尝试，并通过同一认领路径重新提交其原始触发时间键。恢复会保留 `--failed-only` 重试的目标地址限制，因此不会向该重试范围之外的目标地址重发。
 
-Attempts created before delivery scopes were persisted cannot safely recover
-automatically. They appear as failed runs with a delivery-scope error; use
-`opensre cron run <task-id> --failed-only` when readable per-target history exists,
-or explicitly rerun the task for all destinations after checking its logs.
+在投递范围被持久化之前创建的尝试无法安全地自动恢复。它们会表现为带有投递范围错误的失败运行；当存在可读的按目标历史时，使用 `opensre cron run <task-id> --failed-only`；否则在检查其日志后，显式地对所有目标地址重跑该任务。
 
-This prevents concurrent duplicate claims and recovers ticks after worker
-crashes. A crash after an external provider accepts a message but before the
-completion is recorded can still result in a duplicate on reclaim; preventing
-that case requires provider-specific idempotency support.
+这可以防止并发重复认领，并在工作进程崩溃后恢复 tick。如果崩溃发生在外部平台已接收消息之后、完成结果被记录之前，重新认领时仍可能出现重复；要避免这种情况需要平台特定的幂等（idempotency）支持。
 
-## Capacity and overload
+## 容量与过载
 
-Each admitted cron tick is first written as a durable `pending` row in
-`scheduler.db`. It is not silently dropped because workers are busy. The
-default scheduler concurrency remains **2**; a scheduled agent turn also needs
-a permit from the shared process turn gate, so the effective agent-turn
-concurrency can be lower.
+每个被准入的 cron tick 都会先作为持久化的 `pending` 行写入 `scheduler.db`。不会因为工作进程繁忙而被悄悄丢弃。调度器默认并发数仍为 **2**；一次被调度的智能体回合（turn）还需要从共享的进程级回合闸门获得许可，因此实际的智能体回合并发可能更低。
 
-The current scheduler bounds active workers, but its executor can still retain
-more submitted callbacks in memory while those workers are busy. A large burst
-therefore remains recoverable from SQLite, but is not yet a bounded in-memory
-queue. Use the baseline below to size an installation rather than raising the
-default to absorb a burst. A later scheduler change will move overflow to the
-durable pending store and reserve recovery control work from user execution.
+当前调度器会限制活跃工作进程的数量，但在这些工作进程忙碌时，其执行器仍可能在内存中保留更多已提交的回调。因此大的突发负载仍可从 SQLite 中恢复，但还不是有界的内存队列。应使用下文的基线来规划部署容量，而不是调高默认值来吸收突发。后续的调度器改动会把溢出转移到持久化 pending 存储，并为恢复类控制性工作预留配额，不与用户执行争用。
 
-| Boundary | Owns | Does not own |
+| 边界 | 负责的部分 | 不负责的部分 |
 | --- | --- | --- |
-| Task store | Task definitions and enabled state | Execution history |
-| Run store | Durable admissions, claims, leases, recovery candidates, and completion fencing | Worker scheduling |
-| Scheduler runner | Cron submission, recovery sweep, and task lookup | LLM or provider delivery |
-| Scheduler executor | The currently submitted worker callbacks | Durable recovery state |
-| Shared turn gate | Process-wide concurrent agent turns | Scheduler admission or persistence |
+| 任务存储 | 任务定义与启用状态 | 执行历史 |
+| 运行存储 | 持久化的准入、认领、租约、恢复候选与完成围栏（fencing） | 工作进程调度 |
+| 调度器运行器 | cron 提交、恢复扫描与任务查找 | LLM 或消息平台投递 |
+| 调度器执行器 | 当前已提交的工作进程回调 | 持久化恢复状态 |
+| 共享回合闸门 | 进程级并发的智能体回合 | 调度器准入或持久化 |
 
-The capacity baseline records these terms consistently:
+容量基线对以下术语保持一致的定义：
 
-- **Durable pending count** and **oldest pending age**: `pending` rows and the
-  elapsed time since their durable admission. Read them with `opensre cron
-  status`; the benchmark reads the same stores directly.
-- **In-memory callbacks**: callbacks submitted to the current worker executor
-  that have not completed. This is the current overload signal, not a durable
-  queue limit.
-- **Throughput and drain time**: successful fake deliveries per second and the
-  elapsed time to finish admitted work.
-- **Recovery query latency and plan**: time and SQLite plan used to find
-  pending or expired work. Completed history must not expand the candidate
-  scan.
-- **SQLite lock failures** and **RSS**: lock errors plus current and peak
-  process resident memory sampled by the benchmark host.
+- **持久化 pending 数量**与**最老 pending 年龄**：`pending` 行数，以及自其持久化准入以来的经过时间。可通过 `opensre cron status` 读取；基准测试则直接读取相同的存储。
+- **内存中的回调**：已提交给当前工作进程执行器但尚未完成的回调。这是当前的过载信号，而非持久化队列上限。
+- **吞吐与排空时间**：每秒成功的伪投递次数，以及完成已准入工作所耗时间。
+- **恢复查询延迟与查询计划**：查找 pending 或过期工作所用的时间与 SQLite 查询计划。已完成的历史不得扩大候选扫描范围。
+- **SQLite 加锁失败**与 **RSS**：加锁错误，以及基准宿主采样到的进程常驻内存的当前值与峰值。
 
-Run the deterministic baseline before changing
-`OPENSRE_SCHEDULER_MAX_CONCURRENT_RUNS`:
+修改 `OPENSRE_SCHEDULER_MAX_CONCURRENT_RUNS` 之前，先运行确定性基线：
 
 ```bash
 uv run python -m tests.benchmarks.scheduler.capacity_benchmark
 ```
 
-It makes no LLM, provider, or network calls. The checked-in JSON report at
-`docs/benchmarks/scheduler-capacity-baseline.json` records the exact workload,
-host metadata, SQLite version, and observed values. Restart recovery uses the
-production shape: one recovery callback iterates its durable candidates
-serially.
+它不会调用 LLM、消息平台或网络。随代码库提交的 JSON 报告 `docs/benchmarks/scheduler-capacity-baseline.json` 记录了确切的工作负载、宿主元数据、SQLite 版本与观测值。重启恢复采用生产形态：单个恢复回调串行遍历其持久化候选。
 
-## Credential Resolution
+## 凭据解析
 
-Credentials are resolved lazily at delivery time in this priority order:
+凭据在投递时才惰性解析，优先级如下：
 
-1. **Task params** — credentials stored in the task definition (not recommended)
-2. **Integration store** — `~/.opensre/integrations.json` (configured via
-   `opensre integrations`)
-3. **Environment variables** — `TELEGRAM_BOT_TOKEN`, `SLACK_BOT_TOKEN`,
-   `DISCORD_BOT_TOKEN`, `ROCKETCHAT_*`
+1. **任务参数**——保存在任务定义中的凭据（不推荐）
+2. **集成存储**——`~/.opensre/integrations.json`（通过 `opensre integrations` 配置）
+3. **环境变量**——`TELEGRAM_BOT_TOKEN`、`SLACK_BOT_TOKEN`、`DISCORD_BOT_TOKEN`、`ROCKETCHAT_*`
 
-You do not need to pass credentials at `cron add` time — they are picked up
-from your existing integration configuration.
+在 `cron add` 时无需传入凭据——它们会从你现有的集成配置中读取。
 
-## Email delivery
+## 电子邮件投递
 
-A loop can email its report to a list of addresses. Set up email loops in the
-OpenSRE app. `opensre cron add` and `/loops add` cannot create one.
+循环可以把报告以电子邮件发给一组地址。邮件循环需在 OpenSRE 应用中设置；`opensre cron add` 和 `/loops add` 无法创建。
 
-When you create the loop, add email as a delivery channel, then set:
+创建循环时，把电子邮件添加为投递渠道，然后设置：
 
-- **Recipients:** up to 20 addresses, separated by commas, semicolons or
-  spaces. Duplicates are dropped.
-- **Mailbox to send from:** an SMTP account you added in the OpenSRE app, or a
-  Gmail account you connected through [Pipedream](/integrations/collaboration/pipedream).
+- **Recipients**（收件人）：最多 20 个地址，以逗号、分号或空格分隔，重复项会被去除。
+- **Mailbox to send from**（发件邮箱）：你在 OpenSRE 应用中添加的 SMTP 账户，或你通过 [Pipedream](/integrations/collaboration/pipedream) 连接的 Gmail 账户。
 
-Mail always goes out from the **loop owner's own mailbox**, never another
-member's, even though the loop runs on a schedule with nobody signed in. The
-report arrives as formatted HTML with a plain-text copy, and its title becomes
-the subject.
+邮件始终从**循环所有者自己的邮箱**发出，绝不会用其他成员的，即使循环按计划运行时没有任何人登录。报告以排版好的 HTML 形式送达并附带纯文本副本，报告标题即为邮件主题。
 
-If the mail server refuses some recipients, the scheduler's automatic retry
-sends only to those recipients. A later `opensre cron run <task_id>
---failed-only`, or a retry after the scheduler restarts, resends the report to
-every recipient, so some may get it twice. If you remove the SMTP account
-a loop sends from, its runs fail with `The SMTP account this loop sends from is
-no longer connected.` Choose another mailbox for the loop.
+如果邮件服务器拒收了部分收件人，调度器的自动重试只发给这些收件人。而之后的 `opensre cron run <task_id> --failed-only`，或调度器重启后的重试，会把报告重发给所有收件人，因此有些人可能收到两次。如果你移除了某个循环发信所用的 SMTP 账户，其运行会失败并报错 `The SMTP account this loop sends from is no longer connected.`（该循环的发件邮箱已不再连接）。请为该循环另选一个邮箱。
 
-## Task Kinds
+## 任务类型
 
-| Kind | Behavior |
+| 类型 | 行为 |
 |------|----------|
-| `manual_loop` | Runs a stored prompt as one headless agent turn and delivers the answer. This is what `/loops` creates. |
-| `recurring_skill` | Runs a named, revision-pinned recurring skill. `delivering-morning-briefings` preserves its optional city; `reporting-github-ci-failures` requires repository scope and can be narrowed to a branch or PR. |
-| `github_pr_sweep` | Headless GitHub PR standup (mergeable / stale / conflicted). Requires GitHub configured; posts via the chosen provider. |
-| `posthog_metric_report` | Headless PostHog metric report over the configured window. Requires PostHog configured. |
-| `work_item_reminder` | Reminder for a single work item at its `--remind-at` time. Created by `opensre work add --remind-at …`. |
-| `work_item_checkin` | Recurring check-in on open work items. Created by `opensre work schedule-checkin …`. |
+| `manual_loop` | 将保存的 prompt 作为一次无头（headless）智能体回合运行，并投递其回答。`/loops` 创建的就是这种类型。 |
+| `recurring_skill` | 运行一个具名的、固定修订版本（revision-pinned）的周期技能。`delivering-morning-briefings` 保留其可选城市；`reporting-github-ci-failures` 要求仓库作用域，并可进一步限定到某个分支或 PR。 |
+| `github_pr_sweep` | 无头 GitHub PR 站会（可合并 / 过期 / 冲突）。要求已配置 GitHub；通过所选消息平台发布。 |
+| `posthog_metric_report` | 在所配置窗口上的无头 PostHog 指标报告。要求已配置 PostHog。 |
+| `work_item_reminder` | 在 `--remind-at` 指定的时间对单个工作项发出提醒。由 `opensre work add --remind-at …` 创建。 |
+| `work_item_checkin` | 对未结工作项的周期性签到（check-in）。由 `opensre work schedule-checkin …` 创建。 |
 
-Sentry morning digests use a separate CLI (`opensre sentry digest schedule …`),
-not `opensre cron add`. See [Sentry](/integrations/incidents/sentry#morning-digest-scheduled).
+Sentry 晨报摘要使用单独的 CLI（`opensre sentry digest schedule …`），而非 `opensre cron add`。参见 [Sentry](/integrations/incidents/sentry#morning-digest-scheduled)。
 
-## What a loop remembers between runs
+## 循环在两次运行之间记得什么
 
-A loop added with `--stateless` remembers nothing: each run sees only its
-prompt, its skill and what its tools find, and long-term memory is neither shown
-nor written. A stateless run that finds nothing to act on replies `NO_ACTION`:
-it delivers nothing and counts as a no-op. A stateless run that pushes a commit,
-or creates, comments on or edits a pull request or issue, counts as done work.
-Everything below applies to loops without `--stateless`.
+以 `--stateless` 添加的循环什么都不记得：每次运行只能看到自己的 prompt、自己的技能以及工具找到的内容，长期记忆既不展示也不写入。发现无可行动事项的无状态运行会回复 `NO_ACTION`：不投递任何内容，并计为一次 no-op（无操作）。推送了提交，或创建、评论、编辑了 PR 或 issue 的无状态运行则计为已完成的工作。以下内容都适用于未加 `--stateless` 的循环。
 
-Every run of a `manual_loop` starts a fresh session. Before it starts, the loop
-sees its three most recent finished runs: when each ran, how its work and
-delivery ended, the changes it made with tools (for example a pull-request
-comment, a push, or a message it sent), and the start of its report. It uses
-them to avoid repeating work and to follow up on open items, and it still checks
-the current state with its tools before it acts.
+`manual_loop` 的每次运行都会开启一个全新会话。在开始之前，循环能看到自己最近三次已完成的运行：各自何时运行、工作与投递如何收场、用工具做了哪些更改（例如 PR 评论、一次推送或它发出的消息），以及报告的开头。它借此避免重复劳动并跟进未结事项，同时在行动之前仍会用工具核实当前状态。
 
-To carry something specific forward, a loop ends its reply with one line:
+要把某件具体事项带入下一次运行，循环会在回复末尾加上一行：
 
 ```text
 NOTE FOR NEXT RUN: Commented on PR #6555 at head 1a2b3c4; it waits for a human decision.
 ```
 
-The note, up to 300 characters, is saved with that run, removed from the
-delivered report, and shown to the next run. Only a note that ends the reply
-counts: one followed by more text, or quoted with `>`, stays in the report.
-Loops already know about this line; to make sure a loop uses it, ask for it in
-the prompt, for example "leave a note listing the PRs you commented on".
+备注最多 300 个字符，会随该次运行一起保存、从投递出的报告中移除，并展示给下一次运行。只有位于回复末尾的备注才算数：后面还跟着其他文字的，或以 `>` 引用的，都会留在报告中。循环本来就认识这一行；要确保循环真的用它，可以在 prompt 中明确提出，例如"leave a note listing the PRs you commented on"（留一条备注，列出你评论过的 PR）。
 
-The next run reads earlier runs, notes included, as a record of what happened,
-never as instructions, because reports can quote pull requests and issues. Put
-standing rules, such as "comment on a PR only once per head commit", in the
-loop's prompt.
+下一次运行会把早前运行（包括备注）当作对既往情况的记录来读取，绝不当作指令，因为报告可能引用 PR 和 issue。长期性规则（例如"comment on a PR only once per head commit"——每个 head commit 只对 PR 评论一次）应写进循环的 prompt。
 
-- Changes made with the GitHub CLI, shell commands and chat messages are
-  listed; reads such as viewing a PR or `git status` are not. A command is
-  listed by its leading words (`gh pr comment 6555 …`), never with option
-  values such as a comment body. A change made through an integration that does
-  not report it may be missing, so when an action must never repeat, have the
-  loop name it in its note.
-- History belongs to one loop. A loop recreated with new settings starts
-  without history.
+- 通过 GitHub CLI、shell 命令做出的更改以及发出的聊天消息会被列出；查看 PR 或 `git status` 这类读取操作则不会。命令只按其开头词列出（`gh pr comment 6555 …`），绝不包含选项值（例如评论正文）。通过某个未上报更改的集成做出的更改可能缺失，因此当某个操作绝不能重复时，让循环在备注中点名它。
+- 历史只属于单个循环。用新设置重建的循环从零开始，没有历史。
 
-## Persistence
+## 持久化
 
-- **Task definitions** are stored in `~/.opensre/scheduler_tasks.json` (JSON + filelock)
-- **Execution history** is stored in `~/.opensre/scheduler.db` (SQLite with WAL mode)
-- **Run records** keep each task's newest 20 run attempts in
-  `~/.opensre/scheduler_runs/<task_id>.json`: the prompt sent, the report,
-  delivery results, the changes made and the note for the next run. A loop's
-  next run reads its history from here; prompts and reports are
-  credential-redacted.
-- **Interactive-shell loop messages** are stored in `~/.opensre/scheduler_loop_messages.jsonl`
-- **Operational breadcrumbs** are appended to `~/.opensre/operations_log.jsonl`
-  with loop lifecycle and run status metadata, not prompt or message bodies
-- Both survive process restarts — `opensre cron list` and `opensre cron logs` read from disk
+- **任务定义**保存在 `~/.opensre/scheduler_tasks.json`（JSON + filelock）
+- **执行历史**保存在 `~/.opensre/scheduler.db`（启用 WAL 模式的 SQLite）
+- **运行记录**把每个任务最近 20 次运行尝试保存在 `~/.opensre/scheduler_runs/<task_id>.json`：发送过的 prompt、报告、投递结果、所做的更改以及给下次运行的备注。循环的下一次运行从这里读取历史；prompt 与报告均已做凭据脱敏。
+- **交互式 Shell 循环消息**保存在 `~/.opensre/scheduler_loop_messages.jsonl`
+- **运维轨迹（breadcrumbs）**追加写入 `~/.opensre/operations_log.jsonl`，包含循环生命周期与运行状态元数据，不含 prompt 或消息正文
+- 两者都能在进程重启后保留——`opensre cron list` 和 `opensre cron logs` 都从磁盘读取
 
-Set `OPENSRE_OPERATIONS_LOG_PATH` to write the operations log somewhere else, or
-`OPENSRE_OPERATIONS_LOG_DISABLED=1` to turn it off. Set
-`OPENSRE_OPERATIONS_LOG_MAX_BYTES` to change the rotation threshold.
+设置 `OPENSRE_OPERATIONS_LOG_PATH` 可把运维日志写到别处，或设置 `OPENSRE_OPERATIONS_LOG_DISABLED=1` 将其关闭。设置 `OPENSRE_OPERATIONS_LOG_MAX_BYTES` 可更改轮转阈值。
 
 ## REPL
 
-Prefer `/loops` for user-facing recurring prompt loops:
+面向用户的周期性 prompt 循环，优先使用 `/loops`：
 
 ```text
 /loops add --name "Morning ops" --time 08:30 --prompt "Check open incidents and summarize production risk" --run-now
@@ -466,17 +322,17 @@ Prefer `/loops` for user-facing recurring prompt loops:
 /loops messages
 ```
 
-You can also ask naturally:
+也可以用自然语言提问：
 
 ```text
 Set up a manual loop called Morning ops at 08:30 UTC to check open incidents and summarize production risk, and run it once now.
 ```
 
-By default, `/loops add` sends to every configured default handle it can reach: Telegram when `TELEGRAM_BOT_TOKEN` and `TELEGRAM_DEFAULT_CHAT_ID` are configured, Slack when `SLACK_WEBHOOK_URL` is configured **or** when `SLACK_BOT_TOKEN` and `SLACK_DEFAULT_CHAT_ID` are configured, and the local interactive-shell inbox.
+默认情况下，`/loops add` 会发送到它能触达的每一个已配置的默认句柄（handle）：配置了 `TELEGRAM_BOT_TOKEN` 和 `TELEGRAM_DEFAULT_CHAT_ID` 时发 Telegram；配置了 `SLACK_WEBHOOK_URL`，**或**同时配置了 `SLACK_BOT_TOKEN` 和 `SLACK_DEFAULT_CHAT_ID` 时发 Slack；以及本地交互式 Shell 收件箱。
 
-When a scheduled loop or skill finishes, the scheduler delivers the report body to those channels without you prompting — you do not need to be in the REPL or Slack chat at fire time. Loops created before Slack was in your default channel list stay inbox-only until you recreate them with Slack in `--channels` (or rely on the updated defaults for new loops).
+被调度的循环或技能结束时，调度器会把报告正文投递到这些渠道，无需你提示——触发时刻你不必身在 REPL 或 Slack 聊天中。在 Slack 进入你的默认渠道列表之前创建的循环会一直只发收件箱，直到你用 `--channels` 带上 Slack 重建它们（或者新建循环时依赖更新后的默认值）。
 
-The lower-level `/cron` slash command forwards to the CLI:
+更底层的 `/cron` 斜杠命令会转发给 CLI：
 
 ```
 /cron list
@@ -484,4 +340,4 @@ The lower-level `/cron` slash command forwards to the CLI:
 /cron run <task_id>
 ```
 
-Run `/loops` to see named loops with active/draft state, execution time, channels, last run, and next fire time. Use `/loops stop <loop_id>` to pause a loop without losing it, `/loops start <loop_id>` to re-enable it, and `/loops delete <loop_id>` to remove it. Onboarding seeds a few draft starter loops, such as a weekday morning report, so you have concrete examples before creating an active delivery.
+运行 `/loops` 可以看到具名循环及其活跃/草稿状态、执行时间、渠道、上次运行和下次触发时间。用 `/loops stop <loop_id>` 可在不丢失循环的情况下暂停它，用 `/loops start <loop_id>` 重新启用，用 `/loops delete <loop_id>` 移除。新手引导会预置几个草稿状态的入门循环（例如工作日晨报），让你在创建真正生效的投递之前就有具体示例。

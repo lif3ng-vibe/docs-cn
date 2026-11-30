@@ -1,27 +1,25 @@
 ---
-title: "Work Management"
-description: "Track human tasks, choose what to do next, and schedule reminders or check-ins."
+title: "工作管理"
+description: "跟踪人工任务、挑选接下来要做什么，并安排提醒或签到（check-in）。"
 ---
 
-## Commands at a glance
+## 命令一览
 
-| Command | What it does |
+| 命令 | 作用 |
 | --- | --- |
-| `/work` | List open work items |
-| `/work add <title>` | Add a durable task |
-| `/work edit [id-or-title]` | Choose a task and edit its current details |
-| `/work done <id-or-title>` | Mark one or more tasks completed |
-| `/work next` | Rank open tasks by priority, due date, and age |
-| `/work path` | Print the local work-item store path |
-| `opensre work ...` | Script the same workflow from the terminal |
+| `/work` | 列出未结的工作项 |
+| `/work add <title>` | 添加一条持久任务 |
+| `/work edit [id-or-title]` | 选择一个任务并编辑其当前详情 |
+| `/work done <id-or-title>` | 将一个或多个任务标记为已完成 |
+| `/work next` | 按优先级、截止日期与创建时长对未完成任务排序 |
+| `/work path` | 输出本地工作项存储的路径 |
+| `opensre work ...` | 在终端以脚本方式执行同一工作流 |
 
-Use `/tasks` for OpenSRE runtime jobs. Use `/work` for human todos, hackathon
-work, and follow-ups. `/work add` does not schedule reminder delivery; use the
-destination-aware CLI form below or ask from a connected chat.
+OpenSRE 运行时作业请使用 `/tasks`；人工待办、黑客松工作与后续跟进请使用 `/work`。`/work add` 不会安排提醒投递；请使用下方的目标感知 CLI 形式，或从已连接的聊天会话中直接提出。
 
-## Natural language
+## 自然语言
 
-You can ask normally:
+你可以按平常的方式直接提问：
 
 ```text
 Add task "finish Slack reminder smoke test" for the hackathon, priority high.
@@ -39,12 +37,11 @@ What should I focus on next?
 Mark the docs and CLI tasks as completed.
 ```
 
-The agent stores these as work items and uses the same store when ranking or
-listing them later.
+智能体会把这些请求存为工作项，并在之后排序或列出它们时使用同一个存储。
 
-## Reminders and check-ins
+## 提醒与签到（check-in）
 
-One-off reminders:
+一次性提醒：
 
 ```bash
 opensre work add "ping owners about demo blockers" \
@@ -53,7 +50,7 @@ opensre work add "ping owners about demo blockers" \
   --provider slack --chat-id C0123ABCD
 ```
 
-Recurring check-ins:
+周期性签到（check-in）：
 
 ```bash
 opensre work schedule-checkin \
@@ -64,20 +61,11 @@ opensre work schedule-checkin \
   --project hackathon
 ```
 
-Slack, Telegram, and Discord gateway turns can default reminders and recurring
-check-ins to the current chat. Terminal commands require either `--provider` and
-`--chat-id`, or one or more `--target` flags.
-Use repeated `--target provider:chat_id` flags to send the same reminder or
-check-in to more than one service. Slack webhook delivery may use `--target
-slack` without a channel id; Telegram, Discord, and Rocket.Chat need explicit
-chat/channel ids.
+Slack、Telegram 与 Discord 的网关轮次可以把提醒和周期性签到默认指向当前会话。终端命令则必须提供 `--provider` 和 `--chat-id`，或提供一个或多个 `--target` 标志。
+使用重复的 `--target provider:chat_id` 标志，可以把同一条提醒或签到发送到多个服务。通过 Slack webhook 投递时，可以使用不带频道 id 的 `--target slack`；Telegram、Discord 与 Rocket.Chat 则需要明确的 chat/频道 id。
 
-## Storage
+## 存储
 
-Work items are stored locally as JSON under `~/.opensre/work_items/` by default.
-Set `OPENSRE_WORK_ITEMS_DIR` to choose another folder. Existing entries from the
-old Slack captured-task JSONL store are imported once into the new work-item
-store.
+工作项默认以 JSON 形式本地存储在 `~/.opensre/work_items/` 下。设置 `OPENSRE_WORK_ITEMS_DIR` 可以选择其他文件夹。旧版 Slack 已捕获任务 JSONL 存储中的既有条目会被一次性导入新的工作项存储。
 
-Recurring check-ins are stored in OpenSRE's scheduler store and run whenever the
-gateway scheduler or `opensre cron start` is active.
+周期性签到存储在 OpenSRE 的调度器存储中，只要网关调度器或 `opensre cron start` 处于活动状态就会运行。

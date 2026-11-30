@@ -1,106 +1,97 @@
 ---
-title: "LLM Providers"
-description: "Supported LLM APIs and CLIs, environment variables, and how to switch between them."
+title: "LLM 提供商"
+description: "受支持的 LLM API 与 CLI、环境变量，以及如何在它们之间切换。"
 ---
 
-The interactive shell uses your signed-in OpenSRE account by default. To select
-your own provider billing, run `opensre login` (or `/login` in the shell).
-Choose a provider, connect it, then select a model in the picker that opens
-automatically. Only selecting a model changes your active provider and billing;
-**Choose later** or Esc keeps the connection without switching. Your OpenSRE
-identity stays signed in.
+交互式 Shell 默认使用你已登录的 OpenSRE 账户。若要改用你自己的提供商计费，请运行 `opensre login`（或在 Shell 中运行 `/login`）。选择一个提供商并连接，然后在自动弹出的选择器中选定模型。只有选定模型才会切换你的当前提供商与计费；**Choose later**（稍后选择）或按 Esc 会保留连接但不切换。你的 OpenSRE 身份保持登录状态。
 
-Other hosts and account-independent CLI workflows can use the providers below.
-Choose one with `LLM_PROVIDER`; API providers use an API key stored in
-`~/.opensre/credentials.json` or the process environment. ChatGPT subscription
-credentials use separate storage.
+其他主机以及与账户无关的 CLI 工作流可以使用下述提供商。通过 `LLM_PROVIDER` 选择；API 提供商使用存储在 `~/.opensre/credentials.json` 或进程环境中的 API key。ChatGPT 订阅凭证使用独立的存储。
 
-Default model IDs are defined in
-[`config/llm_models.py`](https://github.com/Tracer-Cloud/opensre/blob/main/config/llm_models.py).
-Routing is in
-[`core/llm/factory.py`](https://github.com/Tracer-Cloud/opensre/blob/main/core/llm/factory.py).
+默认模型 ID 定义在
+[`config/llm_models.py`](https://github.com/Tracer-Cloud/opensre/blob/main/config/llm_models.py)
+中。路由逻辑在
+[`core/llm/factory.py`](https://github.com/Tracer-Cloud/opensre/blob/main/core/llm/factory.py)
+中。
 
-Each provider has two model roles:
+每个提供商有两种模型角色：
 
-- **Reasoning** — used for diagnosis, claim checks, and multi-step analysis
-- **Toolcall** — a lighter model used for tool selection and routing
+- **推理**（Reasoning）——用于诊断、论断核查与多步分析
+- **工具调用**（Toolcall）——用于工具选择与路由的更轻量模型
 
-## Quick reference
+## 快速参考
 
 <div className="llm-provider-ref">
 <Tabs>
-  <Tab title="API keys">
+  <Tab title="API 密钥">
 
-| Provider | Config | Default models |
+| 提供商 | 配置 | 默认模型 |
 | --- | --- | --- |
-| Anthropic API key | `LLM_PROVIDER=anthropic`<br />`ANTHROPIC_API_KEY` | Reasoning: `claude-opus-4-7`<br />Toolcall: `claude-haiku-4-5-20251001` |
-| OpenAI API key | `LLM_PROVIDER=openai`<br />`OPENAI_API_KEY` | Reasoning: `gpt-5.4-mini`<br />Toolcall: `gpt-5.4-mini` |
-| OpenRouter | `LLM_PROVIDER=openrouter`<br />`OPENROUTER_API_KEY` | Reasoning: `openrouter/auto`<br />Toolcall: `openrouter/auto` |
-| TrustedRouter | `LLM_PROVIDER=trustedrouter`<br />`TRUSTEDROUTER_API_KEY` | Reasoning: `trustedrouter/auto`<br />Toolcall: `trustedrouter/auto` |
-| DeepSeek | `LLM_PROVIDER=deepseek`<br />`DEEPSEEK_API_KEY` | Reasoning: `deepseek-v4-pro`<br />Toolcall: `deepseek-v4-flash` |
-| Google Gemini API key | `LLM_PROVIDER=gemini`<br />`GEMINI_API_KEY` | Reasoning: `gemini-3.1-pro-preview`<br />Toolcall: `gemini-3.1-flash-lite` |
-| NVIDIA NIM | `LLM_PROVIDER=nvidia`<br />`NVIDIA_API_KEY` | Reasoning: `meta/llama-3.1-405b-instruct`<br />Toolcall: `meta/llama-3.1-8b-instruct` |
-| MiniMax | `LLM_PROVIDER=minimax`<br />`MINIMAX_API_KEY` | Reasoning: `MiniMax-M3`<br />Toolcall: `MiniMax-M2.7-highspeed` |
-| Groq | `LLM_PROVIDER=groq`<br />`GROQ_API_KEY` | Reasoning: `openai/gpt-oss-120b`<br />Toolcall: `openai/gpt-oss-20b` |
-| Azure OpenAI | `LLM_PROVIDER=azure-openai`<br />`AZURE_OPENAI_API_KEY` + resource URL | Reasoning: `gpt-5.4-mini` (deployment name)<br />Toolcall: `gpt-5.4-mini` (deployment name) |
-| Custom OpenAI-compatible | `LLM_PROVIDER=custom-openai`<br />`CUSTOM_OPENAI_API_KEY` + `CUSTOM_OPENAI_BASE_URL` | Your `CUSTOM_OPENAI_MODEL` (both roles) |
-| Custom Anthropic-compatible | `LLM_PROVIDER=custom-anthropic`<br />`CUSTOM_ANTHROPIC_API_KEY` + `CUSTOM_ANTHROPIC_BASE_URL` | Your `CUSTOM_ANTHROPIC_MODEL` (both roles) |
+| Anthropic API key | `LLM_PROVIDER=anthropic`<br />`ANTHROPIC_API_KEY` | 推理：`claude-opus-4-7`<br />工具调用：`claude-haiku-4-5-20251001` |
+| OpenAI API key | `LLM_PROVIDER=openai`<br />`OPENAI_API_KEY` | 推理：`gpt-5.4-mini`<br />工具调用：`gpt-5.4-mini` |
+| OpenRouter | `LLM_PROVIDER=openrouter`<br />`OPENROUTER_API_KEY` | 推理：`openrouter/auto`<br />工具调用：`openrouter/auto` |
+| TrustedRouter | `LLM_PROVIDER=trustedrouter`<br />`TRUSTEDROUTER_API_KEY` | 推理：`trustedrouter/auto`<br />工具调用：`trustedrouter/auto` |
+| DeepSeek | `LLM_PROVIDER=deepseek`<br />`DEEPSEEK_API_KEY` | 推理：`deepseek-v4-pro`<br />工具调用：`deepseek-v4-flash` |
+| Google Gemini API key | `LLM_PROVIDER=gemini`<br />`GEMINI_API_KEY` | 推理：`gemini-3.1-pro-preview`<br />工具调用：`gemini-3.1-flash-lite` |
+| NVIDIA NIM | `LLM_PROVIDER=nvidia`<br />`NVIDIA_API_KEY` | 推理：`meta/llama-3.1-405b-instruct`<br />工具调用：`meta/llama-3.1-8b-instruct` |
+| MiniMax | `LLM_PROVIDER=minimax`<br />`MINIMAX_API_KEY` | 推理：`MiniMax-M3`<br />工具调用：`MiniMax-M2.7-highspeed` |
+| Groq | `LLM_PROVIDER=groq`<br />`GROQ_API_KEY` | 推理：`openai/gpt-oss-120b`<br />工具调用：`openai/gpt-oss-20b` |
+| Azure OpenAI | `LLM_PROVIDER=azure-openai`<br />`AZURE_OPENAI_API_KEY` + 资源 URL | 推理：`gpt-5.4-mini`（部署名）<br />工具调用：`gpt-5.4-mini`（部署名） |
+| 自定义 OpenAI 兼容 | `LLM_PROVIDER=custom-openai`<br />`CUSTOM_OPENAI_API_KEY` + `CUSTOM_OPENAI_BASE_URL` | 你的 `CUSTOM_OPENAI_MODEL`（两个角色均适用） |
+| 自定义 Anthropic 兼容 | `LLM_PROVIDER=custom-anthropic`<br />`CUSTOM_ANTHROPIC_API_KEY` + `CUSTOM_ANTHROPIC_BASE_URL` | 你的 `CUSTOM_ANTHROPIC_MODEL`（两个角色均适用） |
 
   </Tab>
-  <Tab title="Subscriptions">
+  <Tab title="订阅">
 
-| Provider | Setup | Model selection |
+| 提供商 | 配置方式 | 模型选择 |
 | --- | --- | --- |
-| ChatGPT | `opensre login chatgpt` | Models available to the signed-in account; `CHATGPT_MODEL` records the selected model |
-| Grok subscription (local testing) | `opensre login grok` | Browser login; no client-ID setup; `GROK_MODEL` records the selected account model |
+| ChatGPT | `opensre login chatgpt` | 已登录账户可用的模型；`CHATGPT_MODEL` 记录所选模型 |
+| Grok 订阅（本地测试） | `opensre login grok` | 浏览器登录；无需配置 client ID；`GROK_MODEL` 记录所选账户模型 |
 
   </Tab>
-  <Tab title="Cloud & local">
+  <Tab title="云与本地">
 
-| Provider | Config | Default models |
+| 提供商 | 配置 | 默认模型 |
 | --- | --- | --- |
-| Amazon Bedrock | `LLM_PROVIDER=bedrock`<br />AWS IAM (`AWS_REGION`) | Reasoning: `us.anthropic.claude-sonnet-4-6`<br />Toolcall: `us.anthropic.claude-haiku-4-5-20251001-v1:0` |
-| Google Vertex AI | `LLM_PROVIDER=vertex-ai`<br />Google ADC (`VERTEX_AI_PROJECT`) | Reasoning: `gemini-3.8-flash`<br />Toolcall: `gemini-3.5-flash-lite` |
-| Ollama (local) | `LLM_PROVIDER=ollama`<br />No API key (local daemon) | Reasoning: `llama3.2`<br />Toolcall: `llama3.2` |
+| Amazon Bedrock | `LLM_PROVIDER=bedrock`<br />AWS IAM（`AWS_REGION`） | 推理：`us.anthropic.claude-sonnet-4-6`<br />工具调用：`us.anthropic.claude-haiku-4-5-20251001-v1:0` |
+| Google Vertex AI | `LLM_PROVIDER=vertex-ai`<br />Google ADC（`VERTEX_AI_PROJECT`） | 推理：`gemini-3.8-flash`<br />工具调用：`gemini-3.5-flash-lite` |
+| Ollama（本地） | `LLM_PROVIDER=ollama`<br />无需 API key（本地守护进程） | 推理：`llama3.2`<br />工具调用：`llama3.2` |
 
   </Tab>
   <Tab title="CLI">
 
-| Provider | Config | Default models |
+| 提供商 | 配置 | 默认模型 |
 | --- | --- | --- |
-| Google Gemini CLI | `LLM_PROVIDER=gemini-cli`<br />`gemini` login or API key env | Gemini CLI default (both roles) |
-| Google Antigravity CLI | `LLM_PROVIDER=antigravity-cli`<br />`agy` browser login | Antigravity CLI configured model (both roles) |
-| GitHub Copilot CLI | `LLM_PROVIDER=copilot`<br />`copilot login` or `gh auth login` | Copilot CLI default (both roles) |
-| xAI Grok Build CLI | `LLM_PROVIDER=grok-cli`<br />`grok login` | Grok Build CLI default (both roles) |
-| Cursor Agent CLI | `LLM_PROVIDER=cursor`<br />`agent login` or `CURSOR_API_KEY` | Cursor CLI default (`CURSOR_MODEL` to override) |
-| OpenCode CLI | `LLM_PROVIDER=opencode`<br />`opencode auth login` or provider API keys | OpenCode configured model (`OPENCODE_MODEL` to override) |
-| Kimi Code CLI | `LLM_PROVIDER=kimi`<br />`kimi login` or `KIMI_API_KEY` | Kimi CLI default (`KIMI_MODEL` to override) |
-| Pi CLI (BYOK) | `LLM_PROVIDER=pi`<br />Provider API key env or `pi` → `/login` | Pi configured model (`PI_MODEL` to override; both roles) |
+| Google Gemini CLI | `LLM_PROVIDER=gemini-cli`<br />`gemini` 登录或 API key 环境变量 | Gemini CLI 默认模型（两个角色均适用） |
+| Google Antigravity CLI | `LLM_PROVIDER=antigravity-cli`<br />`agy` 浏览器登录 | Antigravity CLI 所配置的模型（两个角色均适用） |
+| GitHub Copilot CLI | `LLM_PROVIDER=copilot`<br />`copilot login` 或 `gh auth login` | Copilot CLI 默认模型（两个角色均适用） |
+| xAI Grok Build CLI | `LLM_PROVIDER=grok-cli`<br />`grok login` | Grok Build CLI 默认模型（两个角色均适用） |
+| Cursor Agent CLI | `LLM_PROVIDER=cursor`<br />`agent login` 或 `CURSOR_API_KEY` | Cursor CLI 默认模型（可用 `CURSOR_MODEL` 覆盖） |
+| OpenCode CLI | `LLM_PROVIDER=opencode`<br />`opencode auth login` 或提供商 API key | OpenCode 所配置的模型（可用 `OPENCODE_MODEL` 覆盖） |
+| Kimi Code CLI | `LLM_PROVIDER=kimi`<br />`kimi login` 或 `KIMI_API_KEY` | Kimi CLI 默认模型（可用 `KIMI_MODEL` 覆盖） |
+| Pi CLI（BYOK） | `LLM_PROVIDER=pi`<br />提供商 API key 环境变量，或 `pi` → `/login` | Pi 所配置的模型（可用 `PI_MODEL` 覆盖；两个角色均适用） |
 
   </Tab>
 </Tabs>
 </div>
 
-## Selecting a provider
+## 选择提供商
 
-Set `LLM_PROVIDER` (default: `anthropic`) in your environment or `.env` file:
+在你的环境或 `.env` 文件中设置 `LLM_PROVIDER`（默认：`anthropic`）：
 
 ```bash
 export LLM_PROVIDER=openai
 export OPENAI_API_KEY=sk-...
 ```
 
-Or use the onboarding wizard, which writes the same values to `.env`:
+也可以使用引导向导（onboarding wizard），它会把相同的值写入 `.env`：
 
 ```bash
 opensre onboard
 ```
 
-Onboarding collects an API key for API providers. Choose ChatGPT subscription
-under **Other LLM provider** to sign in using your browser.
+引导向导会为 API 提供商收集 API key。在 **Other LLM provider**（其他 LLM 提供商）下选择 ChatGPT 订阅，即可使用浏览器登录。
 
-Local provider configuration supports custom model IDs for OpenAI, OpenRouter, TrustedRouter, Gemini, NVIDIA, Bedrock, local CLIs, Ollama, and DeepSeek. When using OpenSRE hosted billing, set `OPENSRE_LLM_CONNECTION=local` alongside
-your provider settings to select your own billing instead:
+本地提供商配置支持为 OpenAI、OpenRouter、TrustedRouter、Gemini、NVIDIA、Bedrock、本地 CLI、Ollama 以及 DeepSeek 自定义模型 ID。当你在使用 OpenSRE 托管计费时，可在提供商设置之外再设置 `OPENSRE_LLM_CONNECTION=local`，改为选用你自己的计费：
 
 ```bash
 export OPENSRE_LLM_CONNECTION=local
@@ -109,136 +100,98 @@ export OPENAI_REASONING_MODEL=gpt-6.2-sol
 export OPENAI_TOOLCALL_MODEL=gpt-6.2-sol
 ```
 
-`gpt-6.2-sol` is the hosted account default. On the native OpenAI SDK and Codex, unset reasoning effort sends extra high (`xhigh`) for that model. LiteLLM and OpenRouter leave effort unset unless you set it. Tool calls on the native OpenAI SDK use the Responses API.
+`gpt-6.2-sol` 是托管账户的默认模型。在原生 OpenAI SDK 与 Codex 上，若不设置推理力度，该模型会以 extra high（`xhigh`）发送。LiteLLM 与 OpenRouter 则保持力度未设置，除非你显式指定。原生 OpenAI SDK 的工具调用使用 Responses API。
 
-`gpt-6.2-astra` is the most capable OpenAI model, at four times Sol's token price. `gpt-6.1-sol` remains available.
+`gpt-6.2-astra` 是能力最强的 OpenAI 模型，token 价格为 Sol 的四倍。`gpt-6.1-sol` 仍可使用。
 
-GPT-5.6 remains available as `gpt-5.6-sol`, `gpt-5.6-terra`, and `gpt-5.6-luna`. The bare `gpt-5.6` name maps to Sol.
+GPT-5.6 仍以 `gpt-5.6-sol`、`gpt-5.6-terra` 与 `gpt-5.6-luna` 提供。裸名 `gpt-5.6` 会映射到 Sol。
 
-Override defaults with env vars:
+用环境变量覆盖默认值：
 
 ```bash
 export OPENAI_REASONING_MODEL=gpt-5.4-mini
 export OPENAI_TOOLCALL_MODEL=gpt-5.4-mini
 ```
 
-`LLM_MAX_TOKENS` (default `25000`) sets the response token budget for all
-providers.
+`LLM_MAX_TOKENS`（默认 `25000`）为所有提供商设置响应 token 预算。
 
-## LiteLLM transport
+## LiteLLM 传输层
 
-You can send hosted API providers through [LiteLLM](https://docs.litellm.ai/)
-instead of the native vendor SDK. This is optional for most providers and
-**required** for Azure OpenAI.
+你可以让托管计费的 API 提供商经由 [LiteLLM](https://docs.litellm.ai/) 转发，而不使用厂商原生 SDK。对大多数提供商而言这是可选的，但对 Azure OpenAI 则是**必需**的。
 
-| Command / variable | What it does |
+| 命令 / 变量 | 作用 |
 | --- | --- |
-| `export OPENSRE_LLM_TRANSPORT=litellm` | Route API providers through LiteLLM |
-| unset or `export OPENSRE_LLM_TRANSPORT=sdk` | Use native SDK clients (default) |
-| `opensre onboard` → **Azure OpenAI** | Sets `OPENSRE_LLM_TRANSPORT=litellm` automatically |
+| `export OPENSRE_LLM_TRANSPORT=litellm` | 让 API 提供商经由 LiteLLM 路由 |
+| 未设置，或 `export OPENSRE_LLM_TRANSPORT=sdk` | 使用原生 SDK 客户端（默认） |
+| `opensre onboard` → **Azure OpenAI** | 自动设置 `OPENSRE_LLM_TRANSPORT=litellm` |
 
-CLI providers (`codex`, `claude-code`, `copilot`, `pi`, `cursor`, `opencode`,
-`kimi`, and others) always run as a subprocess. LiteLLM does not apply to them.
+CLI 提供商（`codex`、`claude-code`、`copilot`、`pi`、`cursor`、`opencode`、`kimi` 等）始终以子进程方式运行，LiteLLM 对它们不适用。
 
-### Providers supported via LiteLLM
+### LiteLLM 支持的提供商
 
-When `OPENSRE_LLM_TRANSPORT=litellm` (or `LLM_PROVIDER=azure-openai`), OpenSRE
-builds the same tool schemas as the SDK path and passes them to
-`litellm.completion(..., tools=..., tool_choice="auto")`. LiteLLM routes the
-request; OpenSRE still handles schema cleanup, retries, and message replay.
+当设置 `OPENSRE_LLM_TRANSPORT=litellm`（或 `LLM_PROVIDER=azure-openai`）时，OpenSRE 会构建与 SDK 路径相同的工具 schema，并传给 `litellm.completion(..., tools=..., tool_choice="auto")`。请求由 LiteLLM 路由；schema 清理、重试与消息重放仍由 OpenSRE 处理。
 
 <div className="llm-provider-ref">
 
-| `LLM_PROVIDER` | Native SDK path (default) | LiteLLM path | Notes |
+| `LLM_PROVIDER` | 原生 SDK 路径（默认） | LiteLLM 路径 | 说明 |
 | --- | --- | --- | --- |
-| `anthropic` | Anthropic SDK | `anthropic/<model>` | Opt-in with `OPENSRE_LLM_TRANSPORT=litellm` |
-| `openai` | OpenAI SDK | `openai/<model>` | Opt-in |
-| `bedrock` | boto3 / AnthropicBedrock / Converse | `bedrock/<model-id>` | Opt-in; uses AWS credentials |
-| `openrouter` | OpenAI-compatible SDK | `openai/<model>` + OpenRouter base URL | Opt-in |
-| `trustedrouter` | OpenAI-compatible SDK | `openai/<model>` + TrustedRouter base URL | Opt-in |
-| `deepseek` | OpenAI-compatible SDK | `openai/<model>` + DeepSeek base URL | Opt-in |
-| `gemini` | OpenAI-compatible SDK | `openai/<model>` + Gemini base URL | Opt-in |
-| `nvidia` | OpenAI-compatible SDK | `openai/<model>` + NVIDIA NIM base URL | Opt-in |
-| `minimax` | OpenAI-compatible SDK | `openai/<model>` + MiniMax base URL | Opt-in |
-| `groq` | OpenAI-compatible SDK | `openai/<model>` + Groq base URL | Opt-in |
-| `ollama` | OpenAI-compatible SDK | `openai/<model>` + `${OLLAMA_HOST}/v1` | Opt-in |
-| `azure-openai` | — | `azure/<deployment>` | **Always** via LiteLLM |
-| `vertex-ai` | — | `vertex_ai/<model>` | **Always** via LiteLLM; uses Google ADC |
+| `anthropic` | Anthropic SDK | `anthropic/<model>` | 需以 `OPENSRE_LLM_TRANSPORT=litellm` 主动启用 |
+| `openai` | OpenAI SDK | `openai/<model>` | 主动启用 |
+| `bedrock` | boto3 / AnthropicBedrock / Converse | `bedrock/<model-id>` | 主动启用；使用 AWS 凭证 |
+| `openrouter` | OpenAI 兼容 SDK | `openai/<model>` + OpenRouter base URL | 主动启用 |
+| `trustedrouter` | OpenAI 兼容 SDK | `openai/<model>` + TrustedRouter base URL | 主动启用 |
+| `deepseek` | OpenAI 兼容 SDK | `openai/<model>` + DeepSeek base URL | 主动启用 |
+| `gemini` | OpenAI 兼容 SDK | `openai/<model>` + Gemini base URL | 主动启用 |
+| `nvidia` | OpenAI 兼容 SDK | `openai/<model>` + NVIDIA NIM base URL | 主动启用 |
+| `minimax` | OpenAI 兼容 SDK | `openai/<model>` + MiniMax base URL | 主动启用 |
+| `groq` | OpenAI 兼容 SDK | `openai/<model>` + Groq base URL | 主动启用 |
+| `ollama` | OpenAI 兼容 SDK | `openai/<model>` + `${OLLAMA_HOST}/v1` | 主动启用 |
+| `azure-openai` | — | `azure/<deployment>` | **始终**经由 LiteLLM |
+| `vertex-ai` | — | `vertex_ai/<model>` | **始终**经由 LiteLLM；使用 Google ADC |
 
 </div>
 
-For GPT-5.6 agent tool calls, the native OpenAI SDK uses the Responses API and
-replays reasoning and function-call items between steps. Older OpenAI models and
-OpenAI-compatible providers still use Chat Completions.
+对 GPT-5.6 的智能体工具调用，原生 OpenAI SDK 使用 Responses API，并在各步骤之间重放推理与函数调用条目。较旧的 OpenAI 模型以及 OpenAI 兼容提供商仍使用 Chat Completions。
 
-LiteLLM supports [many more backends](https://docs.litellm.ai/docs/providers).
-OpenSRE only wires the providers listed above. Use one of those, or open an
-issue if you need another first-class provider.
+LiteLLM 支持[更多后端](https://docs.litellm.ai/docs/providers)。OpenSRE 仅接入了上文列出的提供商，请从中选用；如需将其他提供商作为一等支持接入，可以提交 issue。
 
-## Login and secret storage
+## 登录与密钥存储
 
-`/login` manages external provider connections; `/model` selects the active
-connection/model. OpenSRE hosted inference uses `/account` sign-in and OpenSRE
-credits, independently of provider connection commands. Connecting another
-provider does not switch inference or billing until you select its model.
+`/login` 管理外部提供商连接；`/model` 选择当前生效的连接/模型。OpenSRE 托管推理使用 `/account` 登录与 OpenSRE 额度，与提供商连接命令相互独立。连接另一个提供商并不会切换推理或计费，除非你选定它的模型。
 
-`opensre auth …` and `/auth …` remain compatibility commands for existing
-scripts and direct invocations. Prefer `opensre login …` for new workflows.
-No removal is scheduled; any future removal requires a release-note migration
-window. See [Compatibility commands and migration](/getting-started/interactive-shell-commands).
+`opensre auth …` 与 `/auth …` 仍是面向现有脚本和直接调用的兼容命令。新工作流请优先使用 `opensre login …`。目前没有移除计划；将来若要移除，会在 release note 中给出迁移窗口。参见[兼容命令与迁移](/getting-started/interactive-shell-commands)。
 
-Use `opensre login` (or `/login`) to choose **connect**, then **Subscription**, **API key**,
-**CLI-managed**, or **Local / cloud** in the standard subcommand-style submenu,
-then choose a provider in its submenu. Use ↑/↓ and Enter; there is no search/filter
-form for login. Esc from providers goes back to methods; Esc from methods cancels.
+使用 `opensre login`（或 `/login`）先选择 **connect**（连接），再在标准的子命令式子菜单中选择 **Subscription**（订阅）、**API key**（API 密钥）、**CLI-managed**（CLI 托管）或 **Local / cloud**（本地 / 云端），然后在其子菜单中选择一个提供商。使用 ↑/↓ 与 Enter；登录流程没有搜索/筛选表单。在提供商层按 Esc 返回方式层；在方式层按 Esc 则取消。
 
-Subscription and API billing stay separate. General Claude Code appears under
-**CLI-managed**, not Subscription: its vendor CLI can use different auth/billing
-paths. OAuth subscriptions use browser authorization; API-key providers use a
-hidden paste prompt. Existing supported sessions are reused. Direct commands
-such as `/login openai` bypass the method/provider pickers.
+订阅计费与 API 计费相互独立。通用 Claude Code 出现在 **CLI-managed** 下而非 Subscription 下：其厂商 CLI 可能走不同的认证/计费路径。OAuth 订阅使用浏览器授权；API key 提供商使用隐藏的粘贴提示。已受支持的现有会话会被复用。`/login openai` 这类直接命令会跳过方式/提供商选择器。
 
-After connecting, the terminal opens that provider's model choices automatically.
-`opensre model` (or `/model`) opens a searchable list across connected providers.
-Choose a row and press Enter once to activate it. The source label stays visible:
-Claude Code is **CLI-managed**, not a guarantee of subscription-only billing.
-Choose **+ Connect a provider** to add another source from the same picker.
+连接完成后，终端会自动打开该提供商的模型选项。`opensre model`（或 `/model`）会打开一个覆盖所有已连接提供商的可搜索列表。选中一行并按一次 Enter 即可激活。来源标签始终可见：Claude Code 显示为 **CLI-managed**，并不意味着保证只走订阅计费。选择 **+ Connect a provider**（连接一个提供商）可在同一选择器中添加另一个来源。
 
 <Warning>
-Non-interactive login now connects only by default. Scripts that previously
-expected login to activate a provider must pass
-`--set-provider --model <model-id>`. `--no-set-provider` always skips selection;
-`--model` alone supplies a validation/preselection hint, not permission to switch.
-Without a TTY there is no picker, hidden paste prompt or automatic browser launch.
-Required missing inputs fail with usage guidance.
+非交互式登录现在默认只建立连接。此前依赖登录即激活提供商的脚本必须传入
+`--set-provider --model <model-id>`。`--no-set-provider` 始终跳过选择；
+单独的 `--model` 只提供校验/预选提示，并不授权切换。
+没有 TTY 时没有选择器、隐藏粘贴提示，也不会自动打开浏览器。
+缺失必需输入时会以用法指引报错。
 </Warning>
 
-| Command | What it does |
+| 命令 | 作用 |
 | --- | --- |
-| `opensre login list` | Show model connection status and the active provider |
-| `opensre login deepseek` | Guide DeepSeek setup, validate `DEEPSEEK_API_KEY`, store it in `.env` and `~/.opensre/credentials.json`, then offer its models in a terminal; non-interactive login connects only |
-| `opensre model list` | List connected models, source/billing labels and active state without switching |
-| `opensre model show` | Show the active model and source; `opensre --json model show` emits JSON |
-| `opensre model set deepseek <model-id>` | Explicitly select an already-connected provider and model |
-| `opensre login verify deepseek` | Check DeepSeek credentials and refresh local metadata |
-| `opensre login disconnect deepseek` | Remove OpenSRE-managed DeepSeek credentials and metadata |
+| `opensre login list` | 显示模型连接状态与当前生效的提供商 |
+| `opensre login deepseek` | 引导完成 DeepSeek 配置，校验 `DEEPSEEK_API_KEY`，将其存入 `.env` 与 `~/.opensre/credentials.json`，然后在终端中列出其模型供选择；非交互式登录仅建立连接 |
+| `opensre model list` | 列出已连接的模型、来源/计费标签与激活状态，但不做切换 |
+| `opensre model show` | 显示当前生效的模型与来源；`opensre --json model show` 输出 JSON |
+| `opensre model set deepseek <model-id>` | 显式选择一个已连接的提供商与模型 |
+| `opensre login verify deepseek` | 检查 DeepSeek 凭证并刷新本地元数据 |
+| `opensre login disconnect deepseek` | 移除由 OpenSRE 管理的 DeepSeek 凭证与元数据 |
 
-Model browsing uses saved connections and cached model catalogs. It does not
-launch vendor CLIs, probe cloud credentials, or start sign-in. Use `/login` or
-`opensre login <provider>` to connect another provider or refresh its catalog;
-an installed CLI alone is not a connected provider. Unknown auth is labelled
-**Auth checked on use**. Model selection does not silently log in to another source.
+模型浏览基于已保存的连接与缓存的模型目录。它不会启动厂商 CLI、探测云端凭证，也不会发起登录。使用 `/login` 或 `opensre login <provider>` 连接另一个提供商或刷新其目录；仅安装了 CLI 并不等于已连接该提供商。未知认证状态会标注为 **Auth checked on use**（使用时校验认证）。模型选择不会静默登录另一个来源。
 
-API-key login writes the key to `.env` and `~/.opensre/credentials.json`.
+API key 登录会把密钥写入 `.env` 与 `~/.opensre/credentials.json`。
 
-`opensre login status` and `/login status` are safe to show in prompts: they do not read
-stored secrets. For API-key providers they check environment variables and
-non-secret metadata in `~/.opensre/llm-auth.json`. If you delete a key from
-the credentials file directly, status may look stale until you run
-`opensre login verify <provider>` or make a request. Verification marks the
-provider `stale` when the secret is gone.
+`opensre login status` 与 `/login status` 可以放心在提示符中展示：它们不会读取已存储的密钥。对 API key 提供商，它们会检查环境变量以及 `~/.opensre/llm-auth.json` 中的非机密元数据。如果你直接从凭证文件中删除了某个 key，status 在你运行 `opensre login verify <provider>` 或发起一次请求之前可能显示为过期。当密钥不存在时，校验会把该提供商标记为 `stale`。
 
-For account-independent CLI workflows:
+对于与账户无关的 CLI 工作流：
 
 ```bash
 opensre login openai
@@ -247,7 +200,7 @@ opensre login deepseek
 opensre login status
 ```
 
-## ChatGPT subscription
+## ChatGPT 订阅
 
 ```bash
 opensre login chatgpt
@@ -256,69 +209,31 @@ opensre login status chatgpt
 opensre login disconnect chatgpt
 ```
 
-Continue with ChatGPT in your browser and authorize OpenSRE to use your plan.
-Choose a model offered by your account, or pass `--model <model>`.
-ChatGPT plan access must be enabled during authorization; available models and
-usage limits depend on your account. Review usage and app access in
-[ChatGPT Settings → Usage](https://chatgpt.com/#settings/Usage).
-Verification checks credentials and model access; a completed inference request
-is still needed to confirm that plan usage is available.
+在浏览器中继续 ChatGPT 流程，并授权 OpenSRE 使用你的套餐。选择你账户提供的模型，或传入 `--model <model>`。必须在授权环节启用 ChatGPT 套餐访问；可用模型与用量上限取决于你的账户。可在 [ChatGPT Settings → Usage](https://chatgpt.com/#settings/Usage)（ChatGPT 设置 → 用量）中查看用量与应用访问。校验会检查凭证与模型访问权限；仍需完成一次推理请求，才能确认套餐用量可用。
 
-Use `--new-account` to add another account or workspace. Use
-`--profile <registration-id>` to sign in to a saved registration listed by
-`opensre login status chatgpt`. Registrations remain separate even when their
-email addresses match. Logout clears the selected account's tokens and retains
-its registration for later sign-in. Other saved accounts and API keys remain.
+使用 `--new-account` 添加另一个账户或工作区。使用 `--profile <registration-id>` 登录到 `opensre login status chatgpt` 列出的某个已保存注册。即使邮箱地址相同，各注册也相互独立。登出会清除所选账户的 token，并保留其注册以便日后登录。其他已保存账户与 API key 不受影响。
 
-Selecting a ChatGPT model sets `LLM_PROVIDER=chatgpt` and uses your own plan
-billing, while preserving your OpenSRE account identity. Authentication alone
-does not activate the subscription. `--no-set-provider` connects without opening
-the model picker. To restore OpenSRE hosted billing, choose the **OpenSRE hosted**
-row in `/model`, or run `opensre model set opensre-hosted`. To switch to API
-billing, choose a connected API model or run `opensre login openai` and
-select a model after connection. Subscription failures never fall back to an API key.
+选择一个 ChatGPT 模型会设置 `LLM_PROVIDER=chatgpt` 并使用你自己的套餐计费，同时保留你的 OpenSRE 账户身份。仅完成认证并不会激活订阅。`--no-set-provider` 只建立连接，不打开模型选择器。要恢复 OpenSRE 托管计费，请在 `/model` 中选择 **OpenSRE hosted**（OpenSRE 托管）行，或运行 `opensre model set opensre-hosted`。要切换到 API 计费，请选择一个已连接的 API 模型，或运行 `opensre login openai` 并在连接后选定模型。订阅失败时绝不会回退到 API key。
 
-Subscription credentials are stored separately in owner-only files under
-`~/.opensre/subscriptions/chatgpt/`; keep this directory private and out of
-source control. `OPENSRE_SUBSCRIPTION_AUTH_DIR` overrides the parent directory.
-Subscription login requires local credential storage and is unavailable when
-`OPENSRE_DISABLE_KEYRING` is set. Tokens renew automatically; an expired or
-revoked session requires another explicit login. ChatGPT requests use LiteLLM
-automatically, regardless of `OPENSRE_LLM_TRANSPORT`.
+订阅凭证单独存储在 `~/.opensre/subscriptions/chatgpt/` 下仅所有者可读的文件中；请保持该目录私密，且不要纳入版本控制。`OPENSRE_SUBSCRIPTION_AUTH_DIR` 可覆盖其父目录。订阅登录需要本地凭证存储；设置了 `OPENSRE_DISABLE_KEYRING` 时不可用。token 会自动续期；已过期或被吊销的会话需要再次显式登录。无论 `OPENSRE_LLM_TRANSPORT` 如何设置，ChatGPT 请求都会自动使用 LiteLLM。
 
-For a terminal without an available browser, pass `--no-open-browser` and open
-the displayed URL yourself. The browser must reach the terminal's loopback
-callback; for SSH, forward local port 1455 to the remote port 1455 before login.
-If that port is busy, login displays the alternate callback port to forward.
+若终端没有可用的浏览器，请传入 `--no-open-browser` 并自行打开显示的 URL。浏览器必须能访问终端的回环回调地址；通过 SSH 使用时，请先在登录前把本地端口 1455 转发到远程端口 1455。若该端口被占用，登录会显示需要转发的备用回调端口。
 
-Provider API keys remain available through the separate API-key path.
+提供商 API key 仍可通过独立的 API key 路径使用。
 
-## Grok subscription (local testing)
+## Grok 订阅（本地测试）
 
-Sign in with an eligible Grok subscription; no API key or client-ID setup is needed.
-**Live subscription inference and billing validation in OpenSRE remain pending.**
+使用符合条件的 Grok 订阅登录即可；无需 API key，也无需配置 client ID。**OpenSRE 中的实时订阅推理与计费校验仍待完成。**
 
 ```bash
 opensre login grok
 ```
 
-OpenSRE uses the public Grok CLI OAuth registration also used by OpenCode, Kilo,
-and Hermes. If you have a separate xAI-approved registration, optionally set
-`OPENSRE_GROK_OAUTH_CLIENT_ID` before adding an account. Existing accounts keep the
-registration used at sign-in, even if this override changes.
+OpenSRE 使用公开的 Grok CLI OAuth 注册，OpenCode、Kilo 与 Hermes 也使用同一注册。如果你有 xAI 单独批准的注册，可在添加账户前可选地设置 `OPENSRE_GROK_OAUTH_CLIENT_ID`。即便这一覆盖值发生变化，既有账户仍保留其登录时所用的注册。
 
-Login prints a verification URL containing your short user code and optionally opens
-it in a browser. For SSH/headless hosts, use `--no-open-browser` and open the URL on
-another device; no port forwarding is needed. Login polls until approval, denial, or
-expiry. Ctrl+C cancels without replacing your saved connection. Choose one of the
-account-visible models, or pass optional `--model <model-id>`; `GROK_MODEL` defaults
-to `grok-4.3` when no selection has been saved. Models must be recognized by the
-installed LiteLLM version for native streaming; an unknown model fails explicitly
-instead of silently substituting a buffered request.
+登录会打印包含你的短用户码的校验 URL，并可选择在浏览器中打开。对 SSH/无头（headless）主机，请使用 `--no-open-browser` 并在另一台设备上打开该 URL；无需端口转发。登录会持续轮询，直至获得批准、被拒绝或超时失效。Ctrl+C 可取消且不会替换你已保存的连接。请选择账户可见模型之一，或传入可选的 `--model <model-id>`；未保存过选择时，`GROK_MODEL` 默认为 `grok-4.3`。要进行原生流式输出，模型必须能被已安装的 LiteLLM 版本识别；未知模型会显式报错，而不是静默替换为缓冲式请求。
 
-Browser approval alone does not guarantee model access. If xAI denies access,
-check that the authorized account has an active eligible plan and remaining
-allowance. OpenSRE does not switch to a paid API key when subscription access fails.
+仅有浏览器批准并不保证能访问模型。如果 xAI 拒绝访问，请检查被授权账户是否拥有生效且符合条件的套餐以及剩余额度。订阅访问失败时，OpenSRE 不会切换到付费 API key。
 
 ```bash
 opensre login status grok
@@ -328,32 +243,17 @@ opensre login grok --profile <saved-account-id>
 opensre login disconnect grok
 ```
 
-`status` lists saved account IDs without reading tokens. `verify` checks renewal and
-model discovery; inference entitlement and quota are still enforced by xAI.
-`--no-set-provider` saves the account without changing the active model connection.
-Login otherwise selects `LLM_PROVIDER=grok` and `OPENSRE_LLM_CONNECTION=local`, keeping
-OpenSRE account identity separate from the chosen billing route.
+`status` 列出已保存的账户 ID，但不读取 token。`verify` 检查续期与模型发现；推理授权与配额仍由 xAI 执行。`--no-set-provider` 只保存账户，不改变当前生效的模型连接。除此之外，登录会选中 `LLM_PROVIDER=grok` 与 `OPENSRE_LLM_CONNECTION=local`，使 OpenSRE 账户身份与所选计费路径相互独立。
 
-Tokens are stored under `~/.opensre/subscriptions/grok/`, or under
-`$OPENSRE_SUBSCRIPTION_AUTH_DIR/grok/` if that optional override is set. Storage must
-be enabled (`OPENSRE_DISABLE_KEYRING` must be unset). Refresh and reconnect retain
-the client ID that issued the session. Logout clears only the selected account's
-tokens and attempts remote revocation; it reports if remote revocation is unconfirmed.
+token 存储在 `~/.opensre/subscriptions/grok/` 下；若设置了可选覆盖项，则存储在 `$OPENSRE_SUBSCRIPTION_AUTH_DIR/grok/` 下。必须启用存储（即不得设置 `OPENSRE_DISABLE_KEYRING`）。刷新与重连会保留签发会话的 client ID。登出只清除所选账户的 token 并尝试远程吊销；若远程吊销未获确认，会给出报告。
 
-Requests use LiteLLM automatically, require a completed Responses event, and preserve
-live text, tool/results, encrypted reasoning replay, cancellation cleanup, and token usage.
-Grok requests allow a 900-second timeout for long reasoning generations, following
-[xAI’s guidance](https://docs.x.ai/developers/model-capabilities/text/best-practices).
-An interrupted stream is an error. Quota/entitlement/auth failures never switch to
-`XAI_API_KEY`, another account, or usage billing.
+请求会自动使用 LiteLLM，要求收到完整的 Responses 事件，并保留实时文本、工具/结果、加密推理重放、取消清理以及 token 用量。遵循 [xAI 的指引](https://docs.x.ai/developers/model-capabilities/text/best-practices)，Grok 请求允许 900 秒超时，以支撑长时间的推理生成。被中断的流视为错误。配额/授权/认证失败绝不会切换到 `XAI_API_KEY`、另一个账户或用量计费。
 
-Before relying on this connection, locally validate login, actual inference, tool/result
-replay, reconnect, live renewal, quota handling, subscription billing attribution, and
-logout with an eligible account. The automated tests use synthetic credentials.
+在依赖这条连接之前，请用一个符合条件的账户在本地验证登录、实际推理、工具/结果重放、重连、实时续期、配额处理、订阅计费归属以及登出。自动化测试使用的是合成凭证。
 
-## API providers
+## API 提供商
 
-Open a provider for environment variables and setup notes.
+展开任一提供商，查看环境变量与配置说明。
 
 <AccordionGroup>
 <Accordion title="Anthropic">
@@ -366,15 +266,9 @@ export ANTHROPIC_REASONING_MODEL=claude-opus-4-7
 export ANTHROPIC_TOOLCALL_MODEL=claude-haiku-4-5-20251001
 ```
 
-Default provider. Uses the Anthropic Python SDK. Get an API key at
-[console.anthropic.com](https://console.anthropic.com/).
+默认提供商。使用 Anthropic Python SDK。可在 [console.anthropic.com](https://console.anthropic.com/) 获取 API key。
 
-Claude Sonnet 5.5 (`claude-sonnet-5-5`), Claude Opus 5.5 (`claude-opus-5-5`),
-Claude Fable 5.1 (`claude-fable-5-1`), and Claude Fable 5 (`claude-fable-5`) are
-also available (`/model set <model>`, onboarding, or the Claude Code CLI provider).
-Arbitrary unlisted model IDs are not automatically supported because direct
-Anthropic validation is restricted to curated models; the default reasoning model
-remains Claude Opus 4.7.
+Claude Sonnet 5.5（`claude-sonnet-5-5`）、Claude Opus 5.5（`claude-opus-5-5`）、Claude Fable 5.1（`claude-fable-5-1`）与 Claude Fable 5（`claude-fable-5`）也可使用（通过 `/model set <model>`、引导向导或 Claude Code CLI 提供商）。未列出的任意模型 ID 不受自动支持，因为 Anthropic 直接校验仅限于精选模型；默认推理模型仍是 Claude Opus 4.7。
 
 </Accordion>
 
@@ -388,21 +282,13 @@ export OPENAI_REASONING_MODEL=gpt-5.4-mini
 export OPENAI_TOOLCALL_MODEL=gpt-5.4-mini
 ```
 
-Uses the OpenAI SDK. Reasoning models (`o1`, `o3`, `o4`, `gpt-5*`) use
-`max_completion_tokens` instead of `max_tokens`.
+使用 OpenAI SDK。推理模型（`o1`、`o3`、`o4`、`gpt-5*`）使用 `max_completion_tokens` 而非 `max_tokens`。
 
 </Accordion>
 
 <Accordion title="Azure OpenAI">
 
-Azure OpenAI always goes through LiteLLM. Model env vars are **deployment
-names** from your Azure resource, not public OpenAI model IDs.
-Custom names such as `prod-chat` are supported. Explicit LiteLLM family routes
-`gpt5_series/prod-chat` and `o_series/prod-chat` (optionally prefixed with
-`azure/`) also work in both setup validation and runtime; only `prod-chat`
-is sent as the Azure deployment name. If Azure explicitly rejects
-`max_tokens`, runtime calls and credential validation retry once with
-`max_completion_tokens`, keeping the same deployment and token limit.
+Azure OpenAI 始终经由 LiteLLM。模型环境变量是你 Azure 资源中的**部署名**（deployment name），而不是公开的 OpenAI 模型 ID。支持 `prod-chat` 这类自定义名称。显式的 LiteLLM 家族路由 `gpt5_series/prod-chat` 与 `o_series/prod-chat`（可选加 `azure/` 前缀）在配置校验和运行时同样有效；只有 `prod-chat` 会作为 Azure 部署名发送。如果 Azure 明确拒绝 `max_tokens`，运行时调用与凭证校验会用 `max_completion_tokens` 重试一次，并保持相同的部署与 token 上限。
 
 ```bash
 export LLM_PROVIDER=azure-openai
@@ -419,42 +305,32 @@ export AZURE_OPENAI_TOOLCALL_MODEL=gpt-5.4-mini
 export AZURE_OPENAI_CLASSIFICATION_MODEL=gpt-5.4-mini
 ```
 
-Quick setup:
+快速配置：
 
 ```bash
 opensre onboard   # choose Azure OpenAI; paste resource URL, API key, deployment
 ```
 
-Onboarding asks for your **resource URL**, **API key**, then lists
-**deployments** for you to pick. OpenSRE sets
-`AZURE_OPENAI_API_VERSION=2024-10-21` and `OPENSRE_LLM_TRANSPORT=litellm` unless
-you override them in `.env`.
+引导向导会依次要求提供 **resource URL**（资源 URL）、**API key**，随后列出 **deployments**（部署）供你选择。除非你在 `.env` 中覆盖，否则 OpenSRE 会设置 `AZURE_OPENAI_API_VERSION=2024-10-21` 与 `OPENSRE_LLM_TRANSPORT=litellm`。
 
-In the REPL:
+在 REPL 中：
 
 ```bash
 /model set azure-openai gpt-5.4-mini
 /model set azure-openai gpt-5.4-mini --toolcall-model gpt-5.4-nano
 ```
 
-OpenAI-compatible endpoints may expose opaque model aliases, such as `prod-chat`,
-that hide the underlying model family. When a Chat Completions endpoint explicitly
-rejects `max_tokens`, runtime calls and setup validation retry once with
-`max_completion_tokens` using the same model and token limit. Other errors fail
-normally; a stream that has already emitted text is never replayed.
+OpenAI 兼容端点可能暴露不透明的模型别名（例如 `prod-chat`），掩盖底层模型家族。当 Chat Completions 端点明确拒绝 `max_tokens` 时，运行时调用与配置校验会用 `max_completion_tokens` 以相同模型和 token 上限重试一次。其他错误照常失败；已经输出过文本的流绝不会被重放。
 
-If deployment discovery fails during onboarding, enter the deployment name by
-hand. It must match a deployment in your Azure resource, not a model ID from
-`/openai/models`.
+如果引导过程中部署发现失败，请手动输入部署名。它必须对应你 Azure 资源中的某个部署，而不是 `/openai/models` 里的模型 ID。
 
 </Accordion>
 
-<Accordion title="Custom OpenAI / Anthropic endpoints">
+<Accordion title="自定义 OpenAI / Anthropic 端点">
 
-Point OpenSRE at an arbitrary base URL — a LiteLLM proxy, vLLM, LocalAI, or an
-internal model gateway — when direct calls to the public APIs are not allowed.
+当不允许直接调用公共 API 时，可以让 OpenSRE 指向任意 base URL——LiteLLM 代理、vLLM、LocalAI 或内部模型网关。
 
-**`custom-openai`** reuses the OpenAI-compatible client:
+**`custom-openai`** 复用 OpenAI 兼容客户端：
 
 ```bash
 export LLM_PROVIDER=custom-openai
@@ -465,7 +341,7 @@ export CUSTOM_OPENAI_MODEL=gpt-5.4                       # applies to every tier
 # export CUSTOM_OPENAI_TOOLCALL_MODEL=gpt-5.4-mini
 ```
 
-**`custom-anthropic`** uses the Anthropic SDK with a base-URL override:
+**`custom-anthropic`** 使用 Anthropic SDK 并覆盖 base URL：
 
 ```bash
 export LLM_PROVIDER=custom-anthropic
@@ -474,18 +350,13 @@ export CUSTOM_ANTHROPIC_API_KEY=your-key
 export CUSTOM_ANTHROPIC_MODEL=claude-opus-4-7
 ```
 
-Both require the base URL and a model — onboarding and startup fail if either is
-missing, rather than reaching a wrong endpoint mid-run.
+两者都要求提供 base URL 和模型——任一缺失时，引导和启动都会失败，而不是在运行中途打到错误的端点。
 
-- **The base URL is used verbatim.** Include the API path yourself (for example
-  `/v1` for OpenAI-compatible gateways). OpenSRE never appends a path.
-- **`custom-anthropic` is SDK-only.** It ignores `OPENSRE_LLM_TRANSPORT=litellm`
-  and errors if you force it; use `custom-openai` for a LiteLLM-proxied
-  OpenAI-compatible endpoint.
-- Run with `opensre --debug` (or set `TRACER_VERBOSE=1`) to print the resolved
-  provider, redacted base URL (host only — never a token), and model.
+- **base URL 按原样使用**。API 路径需自行包含（例如 OpenAI 兼容网关为 `/v1`）。OpenSRE 绝不会追加路径。
+- **`custom-anthropic` 仅支持 SDK**。它会忽略 `OPENSRE_LLM_TRANSPORT=litellm`，若强行指定则报错；LiteLLM 代理的 OpenAI 兼容端点请使用 `custom-openai`。
+- 使用 `opensre --debug`（或设置 `TRACER_VERBOSE=1`）运行，可打印解析出的提供商、脱敏后的 base URL（仅主机名——绝不包含 token）与模型。
 
-Quick setup:
+快速配置：
 
 ```bash
 opensre onboard   # choose the custom provider; paste base URL, API key, model
@@ -506,9 +377,7 @@ export OPENROUTER_REASONING_MODEL=anthropic/claude-sonnet-4-6
 export OPENROUTER_TOOLCALL_MODEL=openai/gpt-4o-mini
 ```
 
-OpenAI-compatible proxy. Pick any model on
-[openrouter.ai/models](https://openrouter.ai/models). Base URL:
-`https://openrouter.ai/api/v1`.
+OpenAI 兼容代理。可在 [openrouter.ai/models](https://openrouter.ai/models) 上任选模型。Base URL：`https://openrouter.ai/api/v1`。
 
 </Accordion>
 
@@ -524,25 +393,20 @@ export TRUSTEDROUTER_REASONING_MODEL=anthropic/claude-opus-4-7
 export TRUSTEDROUTER_TOOLCALL_MODEL=trustedrouter/fast
 ```
 
-OpenAI-compatible proxy. Base URL: `https://api.trustedrouter.com/v1`; keys at
-[trustedrouter.com/keys](https://trustedrouter.com/keys).
+OpenAI 兼容代理。Base URL：`https://api.trustedrouter.com/v1`；密钥见 [trustedrouter.com/keys](https://trustedrouter.com/keys)。
 
-Model ids are namespaced (`anthropic/claude-opus-4-7`, `openai/gpt-5.4-mini`) —
-a bare `gpt-5.4-mini` is rejected. Ids under `trustedrouter/` are routing
-policies rather than single models: each picks an upstream per request and
-fails over if it is down.
+模型 ID 带有命名空间（`anthropic/claude-opus-4-7`、`openai/gpt-5.4-mini`）——裸名 `gpt-5.4-mini` 会被拒绝。`trustedrouter/` 下的 ID 是路由策略而非单一模型：每个策略按请求挑选一个上游，并在其不可用时切换。
 
-| Route | Picks for |
+| 路由 | 选择依据 |
 | --- | --- |
-| `trustedrouter/auto` | Capability, with failover (default) |
-| `trustedrouter/fast` | Latency |
-| `trustedrouter/cheap` | Cost |
-| `trustedrouter/zdr` | Providers that retain no data |
-| `trustedrouter/e2e` | Confidential-compute providers |
-| `trustedrouter/eu` | EU-hosted providers |
+| `trustedrouter/auto` | 按能力选择，支持故障转移（默认） |
+| `trustedrouter/fast` | 延迟 |
+| `trustedrouter/cheap` | 成本 |
+| `trustedrouter/zdr` | 不保留数据的提供商 |
+| `trustedrouter/e2e` | 机密计算（confidential compute）提供商 |
+| `trustedrouter/eu` | 托管于欧盟的提供商 |
 
-The full catalog is at
-[api.trustedrouter.com/v1/models](https://api.trustedrouter.com/v1/models).
+完整目录见 [api.trustedrouter.com/v1/models](https://api.trustedrouter.com/v1/models)。
 
 </Accordion>
 
@@ -558,8 +422,7 @@ export DEEPSEEK_REASONING_MODEL=deepseek-v4-pro
 export DEEPSEEK_TOOLCALL_MODEL=deepseek-v4-flash
 ```
 
-Uses DeepSeek’s OpenAI-compatible API at `https://api.deepseek.com`. Run
-`opensre login deepseek` for guided key setup and secure local storage.
+使用 `https://api.deepseek.com` 的 DeepSeek OpenAI 兼容 API。运行 `opensre login deepseek` 可获得引导式的密钥配置与安全的本地存储。
 
 </Accordion>
 
@@ -575,9 +438,7 @@ export GEMINI_REASONING_MODEL=gemini-3.1-pro-preview
 export GEMINI_TOOLCALL_MODEL=gemini-3.1-flash-lite
 ```
 
-Uses Google’s OpenAI-compatible endpoint at
-`https://generativelanguage.googleapis.com/v1beta/openai/`. Get an API key at
-[aistudio.google.com](https://aistudio.google.com/app/apikey).
+使用 `https://generativelanguage.googleapis.com/v1beta/openai/` 的 Google OpenAI 兼容端点。可在 [aistudio.google.com](https://aistudio.google.com/app/apikey) 获取 API key。
 
 </Accordion>
 
@@ -593,8 +454,7 @@ export NVIDIA_REASONING_MODEL=meta/llama-3.1-405b-instruct
 export NVIDIA_TOOLCALL_MODEL=meta/llama-3.1-8b-instruct
 ```
 
-Uses NVIDIA’s OpenAI-compatible API at `https://integrate.api.nvidia.com/v1`.
-Browse models on [build.nvidia.com](https://build.nvidia.com/).
+使用 `https://integrate.api.nvidia.com/v1` 的 NVIDIA OpenAI 兼容 API。可在 [build.nvidia.com](https://build.nvidia.com/) 浏览模型。
 
 </Accordion>
 
@@ -610,8 +470,7 @@ export MINIMAX_REASONING_MODEL=MiniMax-M3
 export MINIMAX_TOOLCALL_MODEL=MiniMax-M2.7-highspeed
 ```
 
-OpenAI-compatible endpoint at `https://api.minimax.io/v1`. Temperature is fixed
-at `1.0` to match MiniMax guidance.
+OpenAI 兼容端点：`https://api.minimax.io/v1`。依照 MiniMax 官方指引，temperature 固定为 `1.0`。
 
 </Accordion>
 
@@ -627,7 +486,7 @@ export GROQ_REASONING_MODEL=openai/gpt-oss-120b
 export GROQ_TOOLCALL_MODEL=openai/gpt-oss-20b
 ```
 
-Uses Groq’s OpenAI-compatible API at `https://api.groq.com/openai/v1`.
+使用 `https://api.groq.com/openai/v1` 的 Groq OpenAI 兼容 API。
 
 </Accordion>
 
@@ -641,27 +500,15 @@ export BEDROCK_REASONING_MODEL=us.anthropic.claude-sonnet-4-6
 export BEDROCK_TOOLCALL_MODEL=us.anthropic.claude-haiku-4-5-20251001-v1:0
 ```
 
-No API key. Auth uses the AWS credential chain (environment variables, shared
-credentials file, or IAM role). Your principal needs permission to invoke the
-model IDs you configure (for example Bedrock `InvokeModel` / Converse access for
-those resources).
+无需 API key。认证使用 AWS 凭证链（环境变量、共享凭证文件或 IAM 角色）。你的主体（principal）需要具备调用所配置模型 ID 的权限（例如对这些资源拥有 Bedrock `InvokeModel` / Converse 访问权限）。
 
-**Model routing:**
+**模型路由**
 
-- **Anthropic Claude** on Bedrock (`anthropic.claude-*`, `us.anthropic.claude-*`,
-  and foundation-model ARNs that contain `anthropic.claude`) use the
-  **AnthropicBedrock** SDK path.
-- **Other Bedrock foundation models** (for example Mistral, Meta Llama, or Amazon
-  Titan IDs enabled in your account) use the **Bedrock Converse** API via
-  `boto3`. You can set `BEDROCK_REASONING_MODEL` to a non-Claude model ID when
-  needed.
-- **Application inference profile** ARNs
-  (`…:application-inference-profile/…`) do not encode the vendor in the ID.
-  Those always use **Converse**, which works for any model behind the profile.
+- Bedrock 上的 **Anthropic Claude**（`anthropic.claude-*`、`us.anthropic.claude-*` 以及包含 `anthropic.claude` 的基础模型 ARN）走 **AnthropicBedrock** SDK 路径。
+- **其他 Bedrock 基础模型**（例如你账户中已启用的 Mistral、Meta Llama 或 Amazon Titan ID）经由 `boto3` 使用 **Bedrock Converse** API。需要时可将 `BEDROCK_REASONING_MODEL` 设为非 Claude 模型 ID。
+- **应用推理配置文件**（application inference profile）ARN（`…:application-inference-profile/…`）不在 ID 中编码厂商。这类 ARN 始终使用 **Converse**，对该配置文件背后的任何模型都适用。
 
-Defaults in `config/llm_models.py` are US cross-region inference profile IDs for
-Anthropic Claude. Override with IDs or ARNs that are enabled for inference in
-your account and region.
+`config/llm_models.py` 中的默认值是 Anthropic Claude 的美国跨区域推理配置文件 ID。请用你账户和区域中已启用推理的 ID 或 ARN 覆盖。
 
 </Accordion>
 
@@ -677,28 +524,15 @@ export VERTEX_AI_REASONING_MODEL=gemini-3.8-flash
 export VERTEX_AI_TOOLCALL_MODEL=gemini-3.5-flash-lite
 ```
 
-No API key. Auth uses Google Application Default Credentials (ADC): run
-`gcloud auth application-default login`, set `GOOGLE_APPLICATION_CREDENTIALS` to
-a service-account key file, or use the GCE/GKE metadata server. Your principal
-needs the Vertex AI User role (or equivalent) on the project.
+无需 API key。认证使用 Google 应用默认凭证（ADC）：运行 `gcloud auth application-default login`、把 `GOOGLE_APPLICATION_CREDENTIALS` 指向服务账号密钥文件，或使用 GCE/GKE 元数据服务器。你的主体需要在项目上具备 Vertex AI User 角色（或同等权限）。
 
-Always routed through LiteLLM as `vertex_ai/<model>` (same pattern as Azure
-OpenAI). The wizard lists Gemini models; you can also type any other
-Vertex-supported model ID (`allow_custom_models`).
+始终经由 LiteLLM 以 `vertex_ai/<model>` 路由（与 Azure OpenAI 相同的模式）。向导会列出 Gemini 模型；你也可以输入任何其他 Vertex 支持的模型 ID（`allow_custom_models`）。
 
-Defaults are `gemini-3.8-flash` for reasoning/classification and
-`gemini-3.5-flash-lite` for tool calls. An unset `VERTEX_AI_LOCATION` defaults to
-`us`, the US multi-region endpoint supported by both models. Set `eu` for the
-EU multi-region or `global` for the global endpoint, according to your data
-residency requirements and model availability. Explicit model and location
-settings are preserved; existing `us-central1` configurations need an explicit
-location change when selecting these models. Older Gemini 2.5 models retired
-on Google Cloud on October 20, 2026; the Gemini Developer API has a separate
-lifecycle.
+默认推理/分类模型为 `gemini-3.8-flash`，工具调用模型为 `gemini-3.5-flash-lite`。未设置 `VERTEX_AI_LOCATION` 时默认为 `us`，即两个模型都支持的美国多区域端点。可根据你的数据驻留要求与模型可用性，设置为 `eu`（欧盟多区域）或 `global`（全球端点）。显式的模型与位置设置会被保留；既有的 `us-central1` 配置在选用这些模型时需要显式更改位置。较旧的 Gemini 2.5 模型已于 2026 年 10 月 20 日在 Google Cloud 上退役；Gemini Developer API 的生命周期则单独计算。
 
 </Accordion>
 
-<Accordion title="Ollama (local)">
+<Accordion title="Ollama（本地）">
 
 ```bash
 export LLM_PROVIDER=ollama
@@ -707,27 +541,19 @@ export OLLAMA_HOST=http://localhost:11434
 export OLLAMA_MODEL=llama3.2
 ```
 
-Run any local model from an [Ollama](https://ollama.com/) daemon. No API key.
-OpenSRE calls Ollama’s OpenAI-compatible endpoint at `${OLLAMA_HOST}/v1`.
+通过 [Ollama](https://ollama.com/) 守护进程运行任意本地模型。无需 API key。OpenSRE 调用 `${OLLAMA_HOST}/v1` 的 Ollama OpenAI 兼容端点。
 
 </Accordion>
 
 </AccordionGroup>
 
-## CLI providers (subprocess)
+## CLI 提供商（子进程）
 
-CLI providers run a vendor CLI instead of calling an HTTP API. OpenSRE finds the
-binary on `PATH` (or via an explicit env var) and reuses the existing session.
-CLI providers authenticate with the vendor’s own login command. OpenSRE does
-not start that login.
+CLI 提供商运行厂商 CLI，而不是调用 HTTP API。OpenSRE 会在 `PATH` 中（或通过显式环境变量）找到可执行文件，并复用已有会话。CLI 提供商使用厂商自己的登录命令完成认证，OpenSRE 不会代为发起该登录。
 
-**Turn timeouts:** Each ReAct turn runs one full CLI subprocess with
-the system prompt, tool schemas, and conversation history. The default budget is
-**300 seconds** (Python adds a small buffer). Override per provider when needed,
-for example `GEMINI_CLI_TIMEOUT_SECONDS`, `CLAUDE_CODE_TIMEOUT_SECONDS`, or
-`ANTIGRAVITY_CLI_TIMEOUT_SECONDS` (clamped 30–600 where supported).
+**回合超时**：每个 ReAct 回合都会运行一个完整的 CLI 子进程，包含系统提示词、工具 schema 与会话历史。默认预算为 **300 秒**（Python 端会加上少量缓冲）。需要时可按提供商覆盖，例如 `GEMINI_CLI_TIMEOUT_SECONDS`、`CLAUDE_CODE_TIMEOUT_SECONDS` 或 `ANTIGRAVITY_CLI_TIMEOUT_SECONDS`（在支持的地方限制在 30–600 之间）。
 
-Open a CLI provider for install, auth, and env overrides.
+展开任一 CLI 提供商，查看安装、认证与环境变量覆盖。
 
 <AccordionGroup>
 <Accordion title="GitHub Copilot">
@@ -750,28 +576,14 @@ export COPILOT_BIN=
 # export GITHUB_TOKEN=
 ```
 
-Requires the
-[GitHub Copilot CLI](https://docs.github.com/copilot/how-tos/use-copilot-agents/use-copilot-cli)
-(`npm i -g @github/copilot`). Login with `/login` inside Copilot or
-`copilot login`.
+需要 [GitHub Copilot CLI](https://docs.github.com/copilot/how-tos/use-copilot-agents/use-copilot-cli)（`npm i -g @github/copilot`）。可在 Copilot 内用 `/login` 登录，或运行 `copilot login`。
 
-OpenSRE checks auth in this order:
+OpenSRE 按以下顺序检查认证：
 
-1. `COPILOT_GITHUB_TOKEN` / `GH_TOKEN` / `GITHUB_TOKEN` in the environment
-2. [`gh auth status`](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli#authenticating-with-github-cli)
-   when `gh` is on `PATH` (including `✓ Logged in to github.com account …`,
-   `- Active account: true`, or a supported `- Token:` prefix: `gho_`,
-   `github_pat_`, `ghu_` — not `ghp_`). For a non-`github.com` host, it runs
-   `gh auth status --hostname …` when `COPILOT_GH_HOST` or `GH_HOST` is set.
+1. 环境中的 `COPILOT_GITHUB_TOKEN` / `GH_TOKEN` / `GITHUB_TOKEN`
+2. `gh` 位于 `PATH` 时运行 [`gh auth status`](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli#authenticating-with-github-cli)（识别 `✓ Logged in to github.com account …`、`- Active account: true`，或受支持的 `- Token:` 前缀：`gho_`、`github_pat_`、`ghu_`——不含 `ghp_`）。对非 `github.com` 主机，若设置了 `COPILOT_GH_HOST` 或 `GH_HOST`，则会运行 `gh auth status --hostname …`。
 
-It does **not** read plaintext `$COPILOT_HOME/config.json` (keychain-backed
-installs may omit that file; parsing arbitrary JSON risks false positives). If
-nothing matches, detection reports `logged_in=None` and the runner checks again
-at invoke time. If `COPILOT_MODEL` is unset, OpenSRE omits `--model`.
-OpenSRE passes the expanded prompt through stdin, keeping the command line short
-enough for Windows. It also prevents Copilot from waiting for user input. **BYOK
-/ `COPILOT_OFFLINE`:** GitHub auth may not be required; a `None` probe can still
-be fine if Copilot is set up for offline or external providers only.
+它**不会**读取明文 `$COPILOT_HOME/config.json`（基于钥匙串的安装可能没有该文件；解析任意 JSON 容易产生误报）。若无任何匹配，检测结果为 `logged_in=None`，运行器会在调用时再次检查。若未设置 `COPILOT_MODEL`，OpenSRE 会省略 `--model`。OpenSRE 通过 stdin 传入展开后的提示词，使命令行在 Windows 上保持足够短；这也避免 Copilot 等待用户输入。**BYOK / `COPILOT_OFFLINE`**：若 Copilot 只配置为离线或外部提供商，GitHub 认证可能并非必需，`None` 探测结果也可以接受。
 
 </Accordion>
 
@@ -787,15 +599,9 @@ export GEMINI_CLI_BIN=
 export GEMINI_CLI_TIMEOUT_SECONDS=300   # default 300; clamped 30–600
 ```
 
-Requires `@google/gemini-cli` (`npm i -g @google/gemini-cli`). If
-`GEMINI_CLI_MODEL` is unset, OpenSRE omits `--model` and the CLI uses its
-default. If `GEMINI_CLI_BIN` is unset, the binary is resolved from `PATH` and
-known install locations.
+需要 `@google/gemini-cli`（`npm i -g @google/gemini-cli`）。若未设置 `GEMINI_CLI_MODEL`，OpenSRE 会省略 `--model`，CLI 使用其默认值。若未设置 `GEMINI_CLI_BIN`，则从 `PATH` 与已知安装位置解析可执行文件。
 
-Google is moving Gemini CLI users to Antigravity CLI (see below). OpenSRE keeps
-`gemini-cli` so existing setups still work; the probe may note deprecation.
-Prefer `antigravity-cli` for new Google CLI setups unless you have a paid Gemini
-Code Assist licence that keeps Gemini CLI available.
+Google 正在把 Gemini CLI 用户迁移到 Antigravity CLI（见下文）。OpenSRE 保留 `gemini-cli`，让既有配置继续可用；探测结果可能会提示其已弃用。新的 Google CLI 配置请优先选择 `antigravity-cli`，除非你持有仍保留 Gemini CLI 可用性的付费 Gemini Code Assist 许可。
 
 </Accordion>
 
@@ -818,26 +624,13 @@ export ANTIGRAVITY_CLI_TIMEOUT_SECONDS=300   # default 300; clamped 30–600; ma
 # the chosen value with a small adapter change.
 ```
 
-Antigravity CLI (`agy`) is Google’s successor to Gemini CLI. Install with
-`curl -fsSL https://antigravity.google/cli/install.sh | bash`, then run
-`agy install` to set your shell `PATH`. Minimum tested version is **1.0.1** —
-older builds warn and point you to `agy update`.
+Antigravity CLI（`agy`）是 Google 对 Gemini CLI 的继任者。用 `curl -fsSL https://antigravity.google/cli/install.sh | bash` 安装，然后运行 `agy install` 配置 shell 的 `PATH`。最低已测试版本为 **1.0.1**——更旧的版本会给出警告并指引你运行 `agy update`。
 
-**Why two Google providers?** Google’s
-[transition announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
-says that **on 2026-06-18** Gemini CLI stops serving Pro/Ultra and free users.
-Paid Gemini Code Assist licences keep Gemini CLI. OpenSRE keeps both
-`gemini-cli` (deprecated alias with a probe notice) and `antigravity-cli` so
-either group can run.
+**为什么有两个 Google 提供商**？Google 的[迁移公告](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)指出，**自 2026-06-18 起** Gemini CLI 将停止服务 Pro/Ultra 与免费用户。付费 Gemini Code Assist 许可仍可继续使用 Gemini CLI。OpenSRE 同时保留 `gemini-cli`（带探测提示的弃用别名）与 `antigravity-cli`，两类用户都能继续运行。
 
-As a fallback, the probe treats `GEMINI_API_KEY` / `GOOGLE_API_KEY` /
-`GOOGLE_APPLICATION_CREDENTIALS` as authenticated (same idea as the Gemini CLI
-adapter), so you can keep env-based auth when migrating without repeating the
-browser flow.
+作为兜底，探测会把 `GEMINI_API_KEY` / `GOOGLE_API_KEY` / `GOOGLE_APPLICATION_CREDENTIALS` 视为已认证（与 Gemini CLI 适配器思路相同），因此迁移时可以继续使用基于环境变量的认证，无需重复浏览器流程。
 
-Invocations run as `agy -p PROMPT --print-timeout {N}s`. The adapter never
-passes `--continue` / `--conversation` / `--sandbox` /
-`--dangerously-skip-permissions`, so each OpenSRE call stays ephemeral.
+调用形式为 `agy -p PROMPT --print-timeout {N}s`。适配器绝不传递 `--continue` / `--conversation` / `--sandbox` / `--dangerously-skip-permissions`，因此每次 OpenSRE 调用都保持临时性。
 
 </Accordion>
 
@@ -854,11 +647,7 @@ export CURSOR_MODEL=
 export CURSOR_BIN=
 ```
 
-Requires the Cursor Agent CLI (`agent`). Install with
-`curl https://cursor.com/install -fsS | bash`. If `CURSOR_MODEL` is unset,
-OpenSRE omits the model flag and the CLI uses its default. If `CURSOR_BIN` is
-unset, the binary is resolved from `PATH` and known install locations.
-Invocations use non-interactive `agent --print`.
+需要 Cursor Agent CLI（`agent`）。用 `curl https://cursor.com/install -fsS | bash` 安装。若未设置 `CURSOR_MODEL`，OpenSRE 会省略模型参数，CLI 使用其默认值。若未设置 `CURSOR_BIN`，则从 `PATH` 与已知安装位置解析可执行文件。调用使用非交互式 `agent --print`。
 
 </Accordion>
 
@@ -874,10 +663,7 @@ export OPENCODE_MODEL=
 export OPENCODE_BIN=
 ```
 
-Requires the OpenCode CLI. Auth is checked with `opencode auth list` after
-`--version` (file credentials and/or environment provider keys). If
-`OPENCODE_MODEL` is unset, OpenSRE omits the model flag. If `OPENCODE_BIN` is
-unset, the binary is resolved from `PATH` and known install locations.
+需要 OpenCode CLI。先运行 `--version`，再用 `opencode auth list` 检查认证（文件凭证和/或环境中的提供商 key）。若未设置 `OPENCODE_MODEL`，OpenSRE 会省略模型参数。若未设置 `OPENCODE_BIN`，则从 `PATH` 与已知安装位置解析可执行文件。
 
 </Accordion>
 
@@ -894,10 +680,7 @@ export KIMI_MODEL=
 export KIMI_BIN=
 ```
 
-Requires the Kimi Code CLI (`kimi`). Auth is checked with `kimi login status`,
-then falls back to `KIMI_API_KEY` or keys in `~/.kimi/config.toml` (or
-`KIMI_SHARE_DIR`). If `KIMI_MODEL` is unset, OpenSRE omits the model flag.
-Invocations use non-interactive `kimi --print` / `-p` mode.
+需要 Kimi Code CLI（`kimi`）。认证先用 `kimi login status` 检查，再回退到 `KIMI_API_KEY` 或 `~/.kimi/config.toml`（或 `KIMI_SHARE_DIR`）中的 key。若未设置 `KIMI_MODEL`，OpenSRE 会省略模型参数。调用使用非交互式 `kimi --print` / `-p` 模式。
 
 </Accordion>
 
@@ -915,26 +698,13 @@ export GROK_CLI_BIN=            # explicit path to the `grok` binary
 export GROK_CLI_TIMEOUT_SECONDS=300   # default 300; clamped 30-600
 ```
 
-Requires the [xAI Grok Build CLI](https://x.ai/cli) (binary: `grok`). Install
-with `curl -fsSL https://x.ai/cli/install.sh | bash` (macOS/Linux) or
-`irm https://x.ai/cli/install.ps1 | iex` (Windows). If `GROK_CLI_MODEL` is
-unset, OpenSRE omits `-m` and the CLI uses its default. The wizard loads models
-from `grok models` at onboarding time so new models appear without an OpenSRE
-update.
+需要 [xAI Grok Build CLI](https://x.ai/cli)（可执行文件：`grok`）。用 `curl -fsSL https://x.ai/cli/install.sh | bash`（macOS/Linux）或 `irm https://x.ai/cli/install.ps1 | iex`（Windows）安装。若未设置 `GROK_CLI_MODEL`，OpenSRE 会省略 `-m`，CLI 使用其默认值。向导会在引导阶段通过 `grok models` 加载模型，因此新模型无需更新 OpenSRE 即会出现。
 
-Invocations run as `grok -p PROMPT --output-format plain` (one non-interactive
-turn). The adapter does not pass `--always-approve`: OpenSRE owns its own tools,
-so Grok is used as a text responder only and does not auto-run shell commands or
-file edits.
+调用形式为 `grok -p PROMPT --output-format plain`（单个非交互回合）。适配器不传递 `--always-approve`：OpenSRE 自带工具体系，Grok 只作为文本应答器使用，不会自动执行 shell 命令或文件编辑。
 
-**Auth detection:** OpenSRE runs `grok models` (~0.5 s, no LLM call). Success
-output includes "You are logged in". `XAI_API_KEY` counts as authenticated for
-headless / CI even when the probe is unclear. `XAI_API_KEY` is forwarded **only**
-to the Grok subprocess (not via the shared CLI env allowlist), so it cannot leak
-into other CLI adapters.
+**认证检测**：OpenSRE 运行 `grok models`（约 0.5 秒，不调用 LLM）。成功输出包含 "You are logged in"。即使探测结果不明确，`XAI_API_KEY` 在无头 / CI 场景下也会被视为已认证。`XAI_API_KEY` **只**转发给 Grok 子进程（不经过共享的 CLI 环境变量白名单），因此不会泄漏到其他 CLI 适配器。
 
-> **Not the same as `groq`.** `grok-cli` is xAI’s Grok Build CLI. `groq` is the
-> Groq HTTP API (a different company).
+> **与 `groq` 不是一回事**。`grok-cli` 是 xAI 的 Grok Build CLI；`groq` 是 Groq 的 HTTP API（另一家公司）。
 
 </Accordion>
 
@@ -951,106 +721,82 @@ export PI_MODEL=google/gemini-2.5-flash-lite  # provider/model; unset → Pi con
 export PI_BIN=                                # explicit path to the `pi` binary (optional)
 ```
 
-Requires the [Pi CLI](https://pi.dev)
-(`npm i -g @earendil-works/pi-coding-agent`). Pi is bring-your-own-key across
-about 30 providers, so `PI_MODEL` uses the `provider/model` form (for example
-`google/gemini-2.5-flash-lite`, `anthropic/claude-haiku-4-5`,
-`openai/gpt-4o-mini`). Run `pi --list-models` for the full list. If `PI_MODEL`
-is unset, OpenSRE omits `--model` and Pi uses its default. If `PI_BIN` is unset,
-the binary is resolved from `PATH` and known install locations.
+需要 [Pi CLI](https://pi.dev)（`npm i -g @earendil-works/pi-coding-agent`）。Pi 采用自带密钥（BYOK）模式，覆盖约 30 个提供商，因此 `PI_MODEL` 使用 `provider/model` 形式（例如 `google/gemini-2.5-flash-lite`、`anthropic/claude-haiku-4-5`、`openai/gpt-4o-mini`）。运行 `pi --list-models` 可查看完整列表。若未设置 `PI_MODEL`，OpenSRE 会省略 `--model`，Pi 使用其默认值。若未设置 `PI_BIN`，则从 `PATH` 与已知安装位置解析可执行文件。
 
-Invocations run as `pi -p PROMPT` (non-interactive print mode).
+调用形式为 `pi -p PROMPT`（非交互打印模式）。
 
-**Auth detection:** Pi has no non-interactive auth-status command, so OpenSRE
-infers auth from state:
+**认证检测**：Pi 没有非交互式的认证状态命令，因此 OpenSRE 从状态推断认证情况：
 
-1. A supported provider API key in the environment (`GEMINI_API_KEY`,
-   `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, …) → authenticated
-2. Otherwise, credentials in `~/.pi/agent/auth.json` (from `pi` `/login`) →
-   authenticated
-3. Neither → not authenticated
+1. 环境中存在受支持的提供商 API key（`GEMINI_API_KEY`、`ANTHROPIC_API_KEY`、`OPENAI_API_KEY` 等）→ 已认证
+2. 否则，`~/.pi/agent/auth.json` 中存在凭证（来自 `pi` 的 `/login`）→ 已认证
+3. 两者皆无 → 未认证
 
-Provider API keys are forwarded **only** to the Pi subprocess, never via the
-shared CLI env allowlist, so they cannot leak into other CLI adapters.
+提供商 API key **只**转发给 Pi 子进程，绝不经过共享的 CLI 环境变量白名单，因此不会泄漏到其他 CLI 适配器。
 
-See
-[`integrations/llm_cli/AGENTS.md`](https://github.com/Tracer-Cloud/opensre/blob/main/integrations/llm_cli/AGENTS.md)
-for how to add new CLI providers.
+新增 CLI 提供商的方法参见
+[`integrations/llm_cli/AGENTS.md`](https://github.com/Tracer-Cloud/opensre/blob/main/integrations/llm_cli/AGENTS.md)。
 
 </Accordion>
 
 </AccordionGroup>
 
-## Reasoning effort (interactive shell)
+## 推理力度（交互式 Shell）
 
-In the interactive shell (`opensre` with no subcommand), `/effort` sets a
-**session** preference for how hard reasoning models should think before
-answering. It applies only when `LLM_PROVIDER` is **`openai`** (HTTP API) or
-**`codex`** (Codex CLI). Other providers ignore it, and the shell tells you so.
+在交互式 Shell（不带子命令的 `opensre`）中，`/effort` 设置一项**会话**级偏好，控制推理模型在回答前应思考多深。仅当 `LLM_PROVIDER` 为 **`openai`**（HTTP API）或 **`codex`**（Codex CLI）时生效。其他提供商会忽略它，Shell 也会如实告知。
 
-| Input | Sent to the model |
+| 输入 | 发送给模型的值 |
 | --- | --- |
-| `low`, `medium`, `high`, `xhigh` | same string |
+| `low`、`medium`、`high`、`xhigh` | 原样发送同一字符串 |
 | `max` | `xhigh` |
 
-Run `/effort` alone to see the current value (or `(default)` when unset).
-`/new` starts a new session but **keeps** `/effort` (and trust mode), like other
-session preferences.
+单独运行 `/effort` 可查看当前值（未设置时显示 `(default)`）。`/new` 会开启新会话，但与其他会话偏好一样**保留** `/effort`（以及信任模式）。
 
-Outside the REPL, set a default with:
+在 REPL 之外，用以下方式设置默认值：
 
 ```bash
 export OPENSRE_REASONING_EFFORT=high   # low | medium | high | xhigh
 ```
 
-On the native OpenAI SDK and Codex, GPT-6.1 Sol and GPT-6.2 Sol send `xhigh` (extra high) when this variable and `/effort` are both unset. LiteLLM and OpenRouter do not add an effort value.
+在原生 OpenAI SDK 与 Codex 上，若该变量与 `/effort` 均未设置，GPT-6.1 Sol 与 GPT-6.2 Sol 会发送 `xhigh`（extra high）。LiteLLM 与 OpenRouter 不会附加力度值。
 
-Session `/effort` overrides this for interactive runs. Implementation:
-[`config/llm_reasoning_effort.py`](https://github.com/Tracer-Cloud/opensre/blob/main/config/llm_reasoning_effort.py).
+在交互式运行中，会话级 `/effort` 会覆盖该默认值。实现位于：
+[`config/llm_reasoning_effort.py`](https://github.com/Tracer-Cloud/opensre/blob/main/config/llm_reasoning_effort.py)。
 
-## Provider diagnostics
+## 提供商诊断
 
-OpenSRE does not silently switch providers when credentials are missing. It
-keeps the configured provider and reports missing or stale auth before LLM work
-starts.
+凭证缺失时，OpenSRE 不会静默切换提供商。它会保持所配置的提供商，并在 LLM 工作开始前报告认证缺失或过期。
 
-- **`opensre login status` and `/login status`** show status from environment variables,
-  provider metadata, CLI probes, or local config — without exposing secrets.
-- **`opensre login verify <provider>`** checks credentials at request time and
-  refreshes metadata.
-- **`opensre config` and `opensre doctor`** report the configured provider
-  and credential status without resolving secrets.
-- **Provider errors** include the configured provider name:
+- **`opensre login status` 与 `/login status`** 从环境变量、提供商元数据、CLI 探测或本地配置读取状态——不会暴露密钥。
+- **`opensre login verify <provider>`** 在请求时检查凭证并刷新元数据。
+- **`opensre config` 与 `opensre doctor`** 报告所配置的提供商与凭证状态，但不会解析密钥。
+- **提供商错误**会包含所配置的提供商名称：
 
   ```
   [LLM provider: openai]
   Missing credential for LLM provider 'openai'. Set OPENAI_API_KEY or run `opensre login openai`.
   ```
 
-If credentials are missing, set the provider API key, run
-`opensre login <provider>`, or change `LLM_PROVIDER` to a provider you have
-configured.
+若凭证缺失，请设置该提供商的 API key、运行 `opensre login <provider>`，或把 `LLM_PROVIDER` 改为你已配置的提供商。
 
-## Switching providers at runtime
+## 运行时切换提供商
 
-OpenSRE caches LLM clients on first use. To switch providers in the same process
-(tests, benchmarks), call `reset_llm_clients()` from `core.llm.factory` after
-updating env vars. A new process picks up the new `LLM_PROVIDER` automatically.
+OpenSRE 会在首次使用时缓存 LLM 客户端。若要在同一进程内切换提供商（测试、基准测试），请在更新环境变量后调用 `core.llm.factory` 中的 `reset_llm_clients()`。新进程会自动读取新的 `LLM_PROVIDER`。
 
-## Where this lives in the code
+## 代码中的位置
 
-- Provider names and settings:
+- 提供商名称与设置：
   [`config/llm_settings.py`](https://github.com/Tracer-Cloud/opensre/blob/main/config/llm_settings.py)
-  (`LLMProvider`, `LLMSettings`)
-- Model defaults:
+  （`LLMProvider`、`LLMSettings`）
+- 模型默认值：
   [`config/llm_models.py`](https://github.com/Tracer-Cloud/opensre/blob/main/config/llm_models.py)
-- Runtime routing:
+- 运行时路由：
   [`core/llm/factory.py`](https://github.com/Tracer-Cloud/opensre/blob/main/core/llm/factory.py)
-  (`resolve_llm_route`, `get_llm`) and client construction in
+  （`resolve_llm_route`、`get_llm`），以及
   [`core/llm/client_builders.py`](https://github.com/Tracer-Cloud/opensre/blob/main/core/llm/client_builders.py)
-- LiteLLM routing (when enabled):
+  中的客户端构建
+- LiteLLM 路由（启用时）：
   [`core/llm/transports/litellm/routing.py`](https://github.com/Tracer-Cloud/opensre/blob/main/core/llm/transports/litellm/routing.py)
-- API provider guide:
+- API 提供商指南：
   [`core/llm/AGENTS.md`](https://github.com/Tracer-Cloud/opensre/blob/main/core/llm/AGENTS.md)
-- CLI provider guide:
+- CLI 提供商指南：
   [`integrations/llm_cli/AGENTS.md`](https://github.com/Tracer-Cloud/opensre/blob/main/integrations/llm_cli/AGENTS.md)

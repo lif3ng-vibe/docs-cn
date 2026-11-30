@@ -1,85 +1,75 @@
 ---
-title: "Interactive Shell Privacy"
-description: "How OpenSRE redacts secrets from command history and LLM prompt/response logs, and the controls you have over persistence and cloud telemetry."
+title: "交互式 Shell 隐私"
+description: "OpenSRE 如何对命令历史与 LLM 提示词/回复日志中的机密进行脱敏，以及你在持久化与云端遥测方面拥有的控制项。"
 ---
 
-## Overview
+## 概述
 
-The interactive shell saves every line you type to a history file so up-arrow
-recall and `/history` work across sessions. Each new prompt reloads the file
-when another running shell has changed it, so concurrent sessions share recent
-commands without a restart. Separately, it records each LLM prompt/response turn
-for local debugging and `/resume`. Incident prompts can include sensitive
-identifiers and tokens, so the shell:
+交互式 Shell 会把你输入的每一行保存到历史文件，这样跨会话的上箭头召回与 `/history` 才能工作。当另一个正在运行的 Shell 修改了该文件时，每个新提示词都会重新加载它，因此并发会话无需重启即可共享最近的命令。此外，它还会记录每一次 LLM 提示词/回复轮次，用于本地调试与 `/resume`。事件提示词可能包含敏感标识符与 token，因此该 Shell 会：
 
-- Redacts known token shapes before each entry is written to disk
-- Supports disabling persistence entirely (memory-only mode)
-- Caps how many entries are kept (oldest pruned)
-- Offers `/history clear` to wipe the file on demand
+- 在每条条目写入磁盘之前脱敏已知形态的 token
+- 支持完全禁用持久化（仅内存模式）
+- 限制保留的条目数量（超出时修剪最旧的）
+- 提供 `/history clear` 按需清空文件
 
-The history file is `~/.opensre/interactive_history`. See
-[Prompt and response logging](#prompt-and-response-logging) for the separate LLM
-turn log and remote product-analytics forwarding.
+历史文件为 `~/.opensre/interactive_history`。单独的 LLM 轮次日志与远程产品分析转发，参见[提示词与回复日志](#提示词与回复日志)。
 
-## Defaults
+## 默认设置
 
-| Setting | Default | Effect |
+| 设置 | 默认值 | 作用 |
 | --- | --- | --- |
-| Persistence | **on** | Lines you type are appended to the history file. |
-| Redaction | **on** | Known token shapes are replaced with `[REDACTED:<kind>]` before writing. |
-| Retention cap | **5000 entries** | Older entries are pruned when the cap is exceeded. |
+| 持久化 | **on** | 你输入的行会追加到历史文件。 |
+| 脱敏 | **on** | 已知形态的 token 在写入前被替换为 `[REDACTED:<kind>]`。 |
+| 保留上限 | **5000 条** | 超过上限时修剪较旧的条目。 |
 
-## Redaction patterns
+## 脱敏模式
 
-The built-in patterns target token shapes that are distinctive enough to keep
-false positives on natural-language incident text low. Each match becomes a
-labeled placeholder.
+内置模式针对的是足够独特的 token 形态，使自然语言事件文本的误报保持在低水平。每个匹配都会变成一个带标签的占位符。
 
-| Kind | Examples |
+| 类型 | 示例 |
 | --- | --- |
-| `aws_key` | `AKIA…`, `ASIA…` |
+| `aws_key` | `AKIA…`、`ASIA…` |
 | `aws_secret` | `aws_secret_access_key=…` |
-| `github_pat` | `ghp_…`, `github_pat_…` |
+| `github_pat` | `ghp_…`、`github_pat_…` |
 | `anthropic_key` | `sk-ant-…` |
 | `openai_key` | `sk-…` |
-| `slack_token` | `xoxb-…`, `xoxp-…`, `xoxa-…` |
-| `stripe_key` | `sk_live_…`, `sk_test_…` |
-| `bearer` | `Bearer <opaque>` headers |
-| `jwt` | `eyJ…` three-segment tokens |
-| `password` | `--password=…`, `password=…` |
-| `private_key` | PEM-encoded private keys |
+| `slack_token` | `xoxb-…`、`xoxp-…`、`xoxa-…` |
+| `stripe_key` | `sk_live_…`、`sk_test_…` |
+| `bearer` | `Bearer <opaque>` 请求头 |
+| `jwt` | `eyJ…` 三段式 token |
+| `password` | `--password=…`、`password=…` |
+| `private_key` | PEM 编码的私钥 |
 
-Redaction applies only to **persistent history**. The line you typed is still
-passed to OpenSRE’s normal pipeline as you typed it.
+脱敏只作用于**持久化历史**。你输入的那一行仍会按原样传入 OpenSRE 的正常流水线。
 
-## Slash commands
+## 斜杠命令
 
-| Command | Effect |
+| 命令 | 作用 |
 | --- | --- |
-| `/history` | Show all persisted entries. |
-| `/history clear` | Wipe the history file. Up-arrow recall resets on next launch. |
-| `/history off` | Pause persistence for this session. New entries are not written. |
-| `/history on` | Resume persistence for this session. |
-| `/history retention <N>` | Keep at most N entries on disk. Prunes immediately. |
-| `/privacy` | Show current persistence and redaction state, retention cap, and threat model. |
+| `/history` | 显示所有已持久化的条目。 |
+| `/history clear` | 清空历史文件。上箭头召回在下次启动时重置。 |
+| `/history off` | 暂停本会话的持久化。新条目不会被写入。 |
+| `/history on` | 恢复本会话的持久化。 |
+| `/history retention <N>` | 磁盘上至多保留 N 条。立即修剪。 |
+| `/privacy` | 显示当前的持久化与脱敏状态、保留上限以及威胁模型。 |
 
-## Configuration
+## 配置
 
-Settings resolve from (highest wins):
+设置按以下顺序解析（优先级从高到低）：
 
-1. Environment variables
-2. The `interactive.history` block in `~/.opensre/config.yml`
-3. Built-in defaults
+1. 环境变量
+2. `~/.opensre/config.yml` 中的 `interactive.history` 块
+3. 内置默认值
 
-### Environment variables
+### 环境变量
 
-| Variable | Default | Effect |
+| 变量 | 默认值 | 作用 |
 | --- | --- | --- |
-| `OPENSRE_HISTORY_ENABLED` | `1` | Set to `0` / `false` / `off` to skip persistence entirely (in-memory only). |
-| `OPENSRE_HISTORY_REDACT` | `1` | Set to `0` / `false` / `off` to disable redaction (raw `FileHistory`). |
-| `OPENSRE_HISTORY_MAX_ENTRIES` | `5000` | Non-negative integer. `0` disables the cap (unlimited). |
+| `OPENSRE_HISTORY_ENABLED` | `1` | 设为 `0` / `false` / `off` 可完全跳过持久化（仅内存）。 |
+| `OPENSRE_HISTORY_REDACT` | `1` | 设为 `0` / `false` / `off` 可禁用脱敏（原始 `FileHistory`）。 |
+| `OPENSRE_HISTORY_MAX_ENTRIES` | `5000` | 非负整数。`0` 表示不设上限（无限）。 |
 
-### Config file
+### 配置文件
 
 ```yaml
 interactive:
@@ -89,66 +79,38 @@ interactive:
     max_entries: 5000
 ```
 
-## Prompt and response logging
+## 提示词与回复日志
 
-Separately from typed-command history, OpenSRE records each agent turn — the
-submitted prompt and final response — in the interactive shell,
-`opensre ask`, gateway chat, and scheduled or embedded agent runs. Failures and
-cancellations retain the prompt and available error details. Each continuation
-is recorded separately. This log is richer than command history (it includes model
-output, not just what you typed) and is used for two purposes:
+与键入命令的历史分开，OpenSRE 还会记录每一次智能体轮次——提交的提示词与最终回复——涵盖交互式 Shell、`opensre ask`、网关聊天，以及定时或嵌入式智能体运行。失败与取消会保留提示词及可用的错误详情。每次续写都会单独记录。该日志比命令历史更丰富（包含模型输出，而不只是你键入的内容），用于两个目的：
 
-1. **Local debugging / `/resume`**: appended as JSON Lines to
-   `~/.opensre/prompt_log.jsonl`, and folded into the session file so `/resume`
-   can restore conversation context. Gateway logs use the organization and user
-   conversation directory rather than the host-wide default. An explicit
-   `OPENSRE_PROMPT_LOG_PATH` overrides that location.
-2. **Product analytics**: forwarded through the first-party OpenSRE app endpoint
-   as an `$ai_generation` event
-   (model, provider, latency, token counts, and the prompt/response text) so
-   usage and quality can be tracked. Failed turns carry structured error properties (`$ai_is_error`,
-   `$ai_error`, `error_kind`). Turns handled entirely by terminal tools or slash
-   commands report `$ai_model` / `$ai_provider` as `no_conversational_agent`;
-   when a conversational reply was intended but the LLM provider failed (missing
-   API key, model access, quota, auth), the event reports the attempted model
-   (or `unknown`) plus an `ai_error_kind` bucket (`not_configured`, `quota`,
-   `auth`, or `provider_error`).
+1. **本地调试 / `/resume`**：以 JSON Lines 形式追加到 `~/.opensre/prompt_log.jsonl`，并并入会话文件，使 `/resume` 能恢复对话上下文。网关日志使用组织与用户会话目录，而非主机级默认位置。显式设置 `OPENSRE_PROMPT_LOG_PATH` 可覆盖该位置。
+2. **产品分析**：通过第一方 OpenSRE 应用端点作为 `$ai_generation` 事件转发（包含模型、提供商、延迟、token 数量，以及提示词/回复文本），以便跟踪用量与质量。失败的轮次会携带结构化错误属性（`$ai_is_error`、`$ai_error`、`error_kind`）。完全由终端工具或斜杠命令处理的轮次会把 `$ai_model` / `$ai_provider` 报告为 `no_conversational_agent`；当本应有会话式回复但 LLM 提供商失败（缺少 API key、模型访问权限、配额、认证）时，事件会报告尝试使用的模型（或 `unknown`）以及一个 `ai_error_kind` 分类（`not_configured`、`quota`、`auth` 或 `provider_error`）。
 
-A turn that calls the model also records `model_blocks` in both places: the
-characters and estimated tokens of each prompt block, of the replayed history
-and of your message, and the number of tool schemas. It holds sizes and block
-names only, never prompt text. `/context` shows the same breakdown for your next
-message.
+调用模型的轮次还会在两处记录 `model_blocks`：每个提示词块、重放历史与你的消息各自的字符数与估算 token 数，以及工具 schema 的数量。它只包含大小与块名称，绝不包含提示词文本。`/context` 会为你的下一条消息显示同样的分解。
 
-### Defaults
+### 默认设置
 
-| Setting | Default | Effect |
+| 设置 | 默认值 | 作用 |
 | --- | --- | --- |
-| Logging | **on** | Each LLM turn is recorded. |
-| Local JSONL file | **on** | Turns are appended to `~/.opensre/prompt_log.jsonl`. |
-| Remote forwarding | **on** | Turns are also sent as a product-analytics `$ai_generation` event. |
-| Redaction | **on** | Known token shapes (same patterns as command history) are stripped from the prompt and response before either sink. |
+| 日志记录 | **on** | 每一次 LLM 轮次都会被记录。 |
+| 本地 JSONL 文件 | **on** | 轮次会追加到 `~/.opensre/prompt_log.jsonl`。 |
+| 远程转发 | **on** | 轮次还会作为产品分析 `$ai_generation` 事件发送。 |
+| 脱敏 | **on** | 已知形态的 token（与命令历史相同的模式）会在写入任何一处（本地文件或远程分析）之前，从提示词与回复中去除。 |
 
-### Environment variables
+### 环境变量
 
-| Variable | Default | Effect |
+| 变量 | 默认值 | 作用 |
 | --- | --- | --- |
-| `OPENSRE_PROMPT_LOG_DISABLED` | `0` | Set to `1` to disable prompt/response logging entirely (both local file and remote analytics). |
-| `OPENSRE_PROMPT_LOG_LOCAL_DISABLED` | `0` | Set to `1` to skip the local JSONL file while leaving remote forwarding (if enabled) unaffected. |
-| `OPENSRE_PROMPT_LOG_REDACT` | `1` | Set to `0` to log/send raw prompt and response text without redaction. |
-| `OPENSRE_PROMPT_LOG_PATH` | `~/.opensre/prompt_log.jsonl` | Override the local JSONL file path. |
+| `OPENSRE_PROMPT_LOG_DISABLED` | `0` | 设为 `1` 可完全禁用提示词/回复日志（本地文件与远程分析均关闭）。 |
+| `OPENSRE_PROMPT_LOG_LOCAL_DISABLED` | `0` | 设为 `1` 可跳过本地 JSONL 文件，同时不影响远程转发（如已启用）。 |
+| `OPENSRE_PROMPT_LOG_REDACT` | `1` | 设为 `0` 可不加脱敏地记录/发送原始提示词与回复文本。 |
+| `OPENSRE_PROMPT_LOG_PATH` | `~/.opensre/prompt_log.jsonl` | 覆盖本地 JSONL 文件路径。 |
 
-The separate operations log at `~/.opensre/operations_log.jsonl` records agent
-and scheduler lifecycle breadcrumbs such as loop start, iteration outcome, loop
-creation, and delivery status. It does not store prompt or response bodies.
+位于 `~/.opensre/operations_log.jsonl` 的独立运维日志会记录智能体与调度器的生命周期轨迹，例如循环开始、迭代结果、循环创建与交付状态。它不存储提示词或回复正文。
 
-Remote forwarding for this event also honors the global telemetry opt-outs: set
-**`OPENSRE_NO_TELEMETRY=1`**, `OPENSRE_ANALYTICS_DISABLED=1`, or `DO_NOT_TRACK=1`
-to stop all product analytics (including `$ai_generation`) without touching the
-local JSONL file. See
-[Environment variables](/install/environment-variables#telemetry-monitoring).
+此事件的远程转发同样遵循全局遥测退出开关：设置 **`OPENSRE_NO_TELEMETRY=1`**、`OPENSRE_ANALYTICS_DISABLED=1` 或 `DO_NOT_TRACK=1`，即可停止所有产品分析（包括 `$ai_generation`），且不触及本地 JSONL 文件。参见[环境变量](/install/environment-variables#telemetry-monitoring)。
 
-### Config file
+### 配置文件
 
 ```yaml
 interactive:
@@ -159,37 +121,16 @@ interactive:
     path: ~/.opensre/prompt_log.jsonl
 ```
 
-Redaction here uses the same built-in pattern set as command history (see
-[Redaction patterns](#redaction-patterns) above). It catches known secret
-shapes, not arbitrary sensitive content. Raw incident details, hostnames, or
-business context in a prompt are not redacted — only credential-shaped
-substrings.
+这里的脱敏使用与命令历史相同的内置模式集（见上文[脱敏模式](#脱敏模式)）。它捕获已知形态的机密，而非任意敏感内容。提示词中的原始事件细节、主机名或业务上下文不会被脱敏——只有形似凭据的子串才会。
 
-## Threat model
+## 威胁模型
 
-The history file is **plain text on local disk** at
-`~/.opensre/interactive_history`, with the user’s default file permissions.
-Built-in redaction targets common token shapes only — it is not a substitute for
-proper secret handling. Treat the file as confidential and be aware:
+历史文件是 `~/.opensre/interactive_history` 处**本地磁盘上的明文**，使用用户的默认文件权限。内置脱敏只针对常见的 token 形态——它不能替代妥善的机密管理。请将该文件视为机密，并注意：
 
-- A determined attacker with read access to your home directory can still read
-  entries written before redaction was enabled.
-- Redaction cannot detect tokens that look like normal text (for example a
-  natural-language password). Do not paste secrets you would not put in a system
-  log.
-- Custom redaction patterns are not supported in v1. To redact internal token
-  shapes, use `/history off` for that session and run `/history clear`
-  afterwards.
+- 对你的主目录拥有读取权限的蓄意攻击者，仍能读取在启用脱敏之前写入的条目。
+- 脱敏无法识别看起来像普通文本的 token（例如自然语言形式的密码）。不要粘贴你不会放进系统日志的机密。
+- v1 不支持自定义脱敏模式。要脱敏内部 token 形态，可在该会话使用 `/history off`，之后运行 `/history clear`。
 
-The prompt/response log has the same caveats, plus one more: with remote
-forwarding on (the default), redacted prompt/response text leaves your machine.
-If you discuss confidential systems or data in the interactive shell, set
-`OPENSRE_NO_TELEMETRY=1` (or `OPENSRE_PROMPT_LOG_DISABLED=1` to also stop the
-local file) rather than relying on redaction alone.
+提示词/回复日志有同样的注意事项，外加一条：远程转发开启（默认）时，脱敏后的提示词/回复文本会离开你的机器。如果你在交互式 Shell 中讨论机密系统或数据，请设置 `OPENSRE_NO_TELEMETRY=1`（或 `OPENSRE_PROMPT_LOG_DISABLED=1` 以同时停用本地文件），而不要只依赖脱敏。
 
-For a strong local posture: set `OPENSRE_HISTORY_ENABLED=0` and
-`OPENSRE_NO_TELEMETRY=1`. That stops command-history persistence and remote analytics.
-Up-arrow recall across sessions is lost. `/resume` conversation context also
-depends on session files and the prompt log — set
-`OPENSRE_PROMPT_LOG_DISABLED=1` (or clear session/prompt-log data) if you need
-that path off too. Otherwise rely on the in-memory ring for the current process.
+要获得更强的本地安全姿态：设置 `OPENSRE_HISTORY_ENABLED=0` 与 `OPENSRE_NO_TELEMETRY=1`。这会停止命令历史持久化与远程分析。跨会话的上箭头召回将丢失。`/resume` 的对话上下文还依赖会话文件与提示词日志——如果也需要关掉这条路径，请设置 `OPENSRE_PROMPT_LOG_DISABLED=1`（或清除会话/提示词日志数据）。否则，当前进程只能依赖内存中的环形缓冲。

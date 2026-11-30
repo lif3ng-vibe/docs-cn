@@ -1,58 +1,46 @@
 ---
-title: "Long-Term Memory"
-description: "The agent remembers who you are and how your infrastructure works — durable facts persist across sessions as plain local files you control."
+title: "长期记忆"
+description: "智能体会记住你是谁、你的基础设施如何运作——持久事实以你可掌控的普通本地文件形式跨会话留存。"
 ---
 
-## Commands at a glance
+## 命令一览
 
-| Command | What it does |
+| 命令 | 作用 |
 | --- | --- |
-| `/memory` | List everything the agent remembers |
-| `/memory show <name>` | Print one memory in full |
-| `/memory forget <name>` | Delete one memory |
-| `/memory path` | Print the folder where memories are stored |
-| `opensre knowledge` | List your memories and the organization's workspace knowledge |
-| `opensre knowledge scan` | Scan connected integrations into workspace knowledge now (`--force` to refresh fresh ones) |
-| `opensre knowledge audit` | Check memory quality: duplicates, one-off status notes, missing evidence, stale entries |
+| `/memory` | 列出智能体记住的一切 |
+| `/memory show <name>` | 完整打印一条记忆 |
+| `/memory forget <name>` | 删除一条记忆 |
+| `/memory path` | 打印记忆所在的文件夹 |
+| `opensre knowledge` | 列出你的记忆与组织的工作区知识 |
+| `opensre knowledge scan` | 立即将已连接的集成扫描进工作区知识（`--force` 可刷新原本较新的条目） |
+| `opensre knowledge audit` | 检查记忆质量：重复项、一次性状态备注、缺失证据、过期条目 |
 
 ---
 
-## What the agent remembers
+## 智能体记住什么
 
-OpenSRE keeps durable knowledge across sessions so you never repeat yourself:
+OpenSRE 跨会话保留持久知识，让你不必重复自己：
 
-- **Who you are** — your name, role, and how you like to work
-- **Your infrastructure** — cluster names, naming conventions, known-flaky services
-- **Your repositories** — owner/name, purpose, default branch, CI behavior, and repo-specific conventions
-- **Your preferences** — report formats, notification choices, defaults
-- **Operational learnings** — failures, their causes, and the fix that worked
+- **你是谁**——你的名字、角色，以及你喜欢的工作方式
+- **你的基础设施**——集群名称、命名约定、已知不稳定的服务
+- **你的仓库**——owner/name、用途、默认分支、CI 行为，以及仓库特有的约定
+- **你的偏好**——报告格式、通知选择、默认值
+- **运维经验**——故障、其成因，以及行之有效的修复方法
 
-Every conversation sees two things:
+每次对话都会看到两样东西：
 
-- **An index of every memory** — one line each (name and summary), with your
-  profile and preferences first.
-- **The full text of the memories that match your request** — up to five,
-  picked by matching the words of your message, plus the active repository and
-  your connected integrations.
+- **每条记忆的索引**——每条一行（名称与摘要），你的个人档案与偏好排在最前。
+- **与请求匹配的记忆全文**——最多五条，按消息中的词语匹配挑选，外加当前活跃仓库与你已连接的集成。
 
-So a memory about `acme/payments` shows up in full when you ask about the
-checkout deploy, even if you saved ten other notes since. Any other memory is
-one `memory_recall` away; ask "what do you remember about the payments repo?"
-and the agent searches every memory for the words you used.
+因此，当你询问 checkout 部署时，关于 `acme/payments` 的记忆会以全文形式出现，即使在那之后你又保存了十条其他笔记。其他任何记忆都只差一次 `memory_recall`；问一句 "what do you remember about the payments repo?"（关于 payments 仓库你记得什么？），智能体就会在所有记忆中搜索你用到的词语。
 
-### Multiple repositories
+### 多仓库
 
-OpenSRE keeps one active repository per GitHub or GitLab context while retaining
-facts for many repositories. Naming a different repository makes it active for
-unqualified follow-up requests in that session; it does not delete or overwrite
-the repositories used earlier. Durable details are stored as separate
-`repository` memories, one per repository, and remain available in later
-sessions. A new session defaults the active target to the current workspace
-checkout, while the other repository memories stay available for recall.
+OpenSRE 在每个 GitHub 或 GitLab 上下文中只保留一个活跃仓库，同时为多个仓库保留事实。点名另一个仓库会使它在该会话中对后续不带仓库名限定的请求变为活跃；这不会删除或覆盖此前使用的仓库。持久细节以独立的 `repository` 记忆存储，每个仓库一条，并在之后的会话中仍然可用。新会话默认把活跃目标设为当前工作区检出（checkout），而其他仓库记忆仍可供调取。
 
-## Saving memories
+## 保存记忆
 
-Talk normally — no special phrasing:
+正常说话即可——无需特殊措辞：
 
 ```
 our prod cluster is eks-prod-1
@@ -66,11 +54,7 @@ Tracer-Cloud/opensre is our SRE assistant repo; its default branch is main
 my name is Vaibhav, I'm on the platform team
 ```
 
-When the agent judges a fact useful for future sessions, it stores it (and
-updates an existing entry instead of duplicating). Facts the agent verified
-with a tool — a CI job that fails only on Windows, the fix that made a run
-pass — can be remembered too, and the memory file records where each fact came
-from:
+当智能体判断某个事实对未来会话有用时，就会存储它（并更新已有条目而非重复创建）。智能体用工具验证过的事实——比如只在 Windows 上失败的 CI 作业、让一次运行通过的修复方法——同样可以被记住，记忆文件会记录每个事实的来源：
 
 ```
 source: tool
@@ -78,17 +62,11 @@ evidence: gh run view 18822 failed on windows-latest; retry passed
 verified: true
 ```
 
-A background pass also reviews the conversation every six turns and once more
-when you exit the shell, so knowledge lands even if the agent did not save it
-mid-turn. That pass saves at most five memories, and it only keeps facts you
-stated or a tool showed — never something only the agent claimed about your
-systems.
+还有一个后台过程每六轮审查一次对话，并在你退出 Shell 时再做一次，这样即使智能体没有在当轮保存，知识也能落盘。该过程最多保存五条记忆，且只保留你明确陈述过或工具展示过的事实——绝不会保存智能体单方面声称的关于你系统的内容。
 
-The background review skips demo and onboarding runs (`/demo` and the
-first-run picker), and memories about demo, sample, or synthetic repositories
-and runs are hidden from the agent and archived.
+后台审查会跳过演示与引导运行（`/demo` 和首次运行的选择器），关于演示、示例或合成仓库与运行的记忆会被隐藏并归档。
 
-## Viewing and deleting memories
+## 查看与删除记忆
 
 ```
 /memory
@@ -103,121 +81,73 @@ and runs are hidden from the agent and archived.
    user-profile              user            Vaibhav, platform team                2026-07-09
 ```
 
-Delete one with `/memory forget prod-cluster-conventions`, or ask the agent:
-"forget what you know about the prod cluster". Forgetting a memory also
-removes the consolidated summary, which is rewritten without it in the
-background as you keep chatting. Summaries of conversations that had started
-before you forgot it are not used to write the new one.
+用 `/memory forget prod-cluster-conventions` 删除一条，或直接让智能体："forget what you know about the prod cluster"（忘掉你关于 prod 集群所知的一切）。遗忘一条记忆也会移除汇总摘要——后台会在你继续交谈时重写摘要，且不再包含这条记忆。在你遗忘之前就已开始的对话，其摘要不会被用于撰写新摘要。
 
-## Upkeep
+## 维护
 
-When you send a message, at most once every six hours, OpenSRE tidies the
-store in the background:
+当你发送消息时，OpenSRE 每六小时至多一次在后台整理存储：
 
-- **Archives** demo, sample, and synthetic memories, and memories neither
-  updated nor used for 120 days. Your profile and preferences never expire.
-- **Merges duplicates** — two repository memories about the same `owner/repo`,
-  or two memories of one type that say the same thing ("prefers short
-  replies" saved under two names), become one: the most recently updated is
-  kept, the other's notes are added to it under a "Merged from" heading
-  (lines it already has are not repeated), and the other's file is archived.
-  When the notes would not fit in one memory, both memories stay as they are.
+- **归档**演示、示例与合成记忆，以及连续 120 天既未更新也未被使用的记忆。你的个人档案与偏好永不过期。
+- **合并重复项**——两条关于同一 `owner/repo` 的仓库记忆，或两条内容相同的同类型记忆（以两个名字保存的"偏好简短回复"），会合并为一条：保留最近更新的那条，另一条的笔记以 "Merged from"（合并自）标题追加进来（已有的行不重复），另一条的文件则被归档。当笔记无法容纳在一条记忆中时，两条记忆保持原样。
 
-The background review also folds a fact it already knows into the existing
-memory instead of saving it again under a new name.
-- **Writes `memory_summary.md`** — a short summary of who you are, your
-  preferences, your repositories, and recurring failures and fixes, shown to
-  the agent above the index. It is skipped when no LLM is configured.
+后台审查还会把已经知道的事实并入既有记忆，而不是以新名字再次保存。
+- **写入 `memory_summary.md`**——一份关于你是谁、你的偏好、你的仓库，以及反复出现的故障与修复的简短摘要，显示给智能体时位于索引之上。未配置 LLM 时会跳过这一步。
 
-Nothing is deleted. To bring an archived memory back, move its file from
-`.archive/` into the memory folder.
+没有任何内容被删除。要恢复一条已归档的记忆，把它的文件从 `.archive/` 移回记忆文件夹即可。
 
-## Where memories live
+## 记忆存储位置
 
-On a laptop, memories are plain markdown files under `~/.opensre/memory/`:
+在笔记本电脑上，记忆是 `~/.opensre/memory/` 下的普通 markdown 文件：
 
-| Path | What it holds |
+| 路径 | 内容 |
 | --- | --- |
-| `<name>.md` | One memory per file |
-| `MEMORY.md` | Generated list of every memory |
-| `memory_summary.md` | The consolidated summary |
-| `.archive/` | Archived memories, never shown to the agent |
-| `sessions/` | Short summaries of recent sessions (the last 30), read only by upkeep |
-| `.usage.json` | How often each memory was shown to the agent |
+| `<name>.md` | 每个文件一条记忆 |
+| `MEMORY.md` | 自动生成的全部记忆列表 |
+| `memory_summary.md` | 汇总摘要 |
+| `.archive/` | 已归档记忆，从不显示给智能体 |
+| `sessions/` | 最近会话（最近 30 个）的简短摘要，仅由维护过程读取 |
+| `.usage.json` | 每条记忆显示给智能体的频率 |
 
-OpenSRE creates the folder (and an empty index) the first time memory is used
-in a chat or via `/memory`. Files are stored **locally and unencrypted**.
+OpenSRE 会在聊天中或通过 `/memory` 首次使用记忆时创建该文件夹（以及空索引）。文件**以本地明文存储，不加密**。
 
-Override the directory with `OPENSRE_MEMORY_DIR` when you need a custom path.
+需要自定义路径时，可用 `OPENSRE_MEMORY_DIR` 覆盖该目录。
 
-On a Slack or Discord silo, each member gets a private memory folder inside the
-organization's mounted context volume
-(`<org root>/users/<user_id>/memory/`), not a shared host folder. Telegram
-turns are unbound and stay **host-global** under the flat `~/.opensre/memory/`
-layout.
+在 Slack 或 Discord silo 上，每个成员在组织挂载的上下文卷中（`<org root>/users/<user_id>/memory/`）获得一个私有记忆文件夹，而非共享的主机文件夹。Telegram 的对话轮次不绑定用户，在扁平的 `~/.opensre/memory/` 布局下保持**主机全局**（host-global）。
 
-The index, the matching memories, and the summary are sent to your configured
-LLM provider with each turn. You can open, edit, or delete the files directly
-at any time; the index rebuilds on the next write.
+索引、匹配到的记忆与摘要会随每一轮一起发送给你配置的 LLM 提供商。你可以随时直接打开、编辑或删除这些文件；索引会在下次写入时重建。
 
-## Workspace knowledge
+## 工作区知识
 
-Besides your own memory, the agent keeps knowledge about your organization
-that every member's conversations share:
+除你自己的记忆外，智能体还维护关于你所在组织的知识，供所有成员的对话共享：
 
-- **Organization** — the company, what it does, the team (names and titles),
-  and the busiest channels.
-- **One entry per connected integration** — for Slack, every public channel
-  and what it is for.
+- **组织**——公司、其业务、团队（姓名与头衔），以及最活跃的频道。
+- **每个已连接集成一条条目**——对 Slack 而言，即每个公开频道及其用途。
 
-It is written by a background scan when an integration is connected and
-refreshed weekly; you never write it by talking to the agent. The Slack scan
-reads only what any full member can: public channels, the member directory
-(never guests, bots, emails or phone numbers), and recent messages from public
-channels the agent was invited to, excluding channels shared with another
-organization. It never reads private channels, group DMs or DMs. Credentials
-in sampled messages are redacted before the summary model sees them.
+它由集成连接时的后台扫描写入，并每周刷新；你无法通过和智能体交谈来写入它。Slack 扫描只读取任何正式成员都能看到的内容：公开频道、成员目录（绝不包含访客、机器人、电子邮件或电话号码），以及智能体被邀请加入的公开频道的近期消息，不包括与其他组织共享的频道。它绝不读取私有频道、群组私信或私信。采样消息中的凭据会在摘要模型看到之前先行脱敏。
 
-Only full members of the workspace see it in their conversations: Slack
-guests and people from another organization in a shared channel never do. A
-scan that cannot read the member or channel list keeps the previous knowledge
-and tries again within the hour.
+只有工作区的正式成员能在自己的对话中看到它：Slack 访客以及共享频道中来自其他组织的人永远看不到。无法读取成员或频道列表的扫描会保留先前的知识，并在一小时内重试。
 
-Run a scan yourself with `opensre knowledge scan`; on a hosted gateway the
-Knowledge page in the OpenSRE app shows both tiers, and each member sees only
-their own memories there.
+你可以自己运行 `opensre knowledge scan`；在托管网关上，OpenSRE 应用中的 Knowledge（知识）页面会同时显示两个层级，每个成员在那里只能看到自己的记忆。
 
-| Environment variable | Effect |
+| 环境变量 | 作用 |
 | --- | --- |
-| `OPENSRE_KNOWLEDGE_DISABLED=1` | Turn workspace knowledge off (scans, prompt, Knowledge page sync) |
-| `OPENSRE_KNOWLEDGE_SCAN_MESSAGES=0` | Scan workspace metadata only; never read a channel message |
-| `OPENSRE_KNOWLEDGE_DIR` | Override the workspace knowledge directory |
+| `OPENSRE_KNOWLEDGE_DISABLED=1` | 关闭工作区知识（扫描、提示词、Knowledge 页面同步） |
+| `OPENSRE_KNOWLEDGE_SCAN_MESSAGES=0` | 仅扫描工作区元数据；绝不读取频道消息 |
+| `OPENSRE_KNOWLEDGE_DIR` | 覆盖工作区知识目录 |
 
-## Turning memory off
+## 关闭记忆
 
-| Environment variable | Effect |
+| 环境变量 | 作用 |
 | --- | --- |
-| `OPENSRE_MEMORY_DISABLED=1` | Disable long-term memory entirely |
-| `OPENSRE_MEMORY_AUTOEXTRACT_DISABLED=1` | Keep memory, but skip the background review and the upkeep |
-| `OPENSRE_MEMORY_GATEWAY_ENABLED=1` | Opt in on Slack/Telegram gateway (off by default — see below) |
-| `OPENSRE_MEMORY_DIR` | Override the memory storage directory |
+| `OPENSRE_MEMORY_DISABLED=1` | 完全禁用长期记忆 |
+| `OPENSRE_MEMORY_AUTOEXTRACT_DISABLED=1` | 保留记忆，但跳过后台审查与维护 |
+| `OPENSRE_MEMORY_GATEWAY_ENABLED=1` | 在 Slack/Telegram 网关上选择启用（默认关闭——见下文） |
+| `OPENSRE_MEMORY_DIR` | 覆盖记忆存储目录 |
 
-The background review makes one lightweight LLM call every six turns and one
-on exit; the upkeep makes at most one call every six hours. On shell exit the
-review runs to completion so durable facts are not dropped. Never share
-secrets or credentials expecting them to be remembered — the memory ingestion
-path blocks obvious tokens, passwords, private keys, and credential-shaped
-values, and redacts matching spans before anything is sent to the LLM.
+后台审查每六轮进行一次轻量 LLM 调用，退出时再进行一次；维护每六小时至多一次调用。退出 Shell 时审查会运行完毕，以免持久事实丢失。不要为了让内容被记住而分享机密或凭据——记忆摄取路径会拦截明显的 token、密码、私钥和形似凭据的值，并在任何内容发送给 LLM 之前对匹配的文本片段进行脱敏。
 
-## Gateway (Slack / Telegram / Discord / Buzz)
+## 网关（Slack / Telegram / Discord / Buzz）
 
-On Slack, Discord, and Buzz, when org scope is bound, memory is **per-user
-scoped** — each member's facts live under their own `users/<id>/memory/` folder
-inside the org volume, so one user's memories cannot appear in another's
-prompts or channel replies. Telegram turns are unbound and stay **host-global**.
+在 Slack、Discord 和 Buzz 上，当组织作用域已绑定时，记忆是**按用户作用域隔离**（per-user scoped）的——每个成员的事实存放在组织卷内各自的 `users/<id>/memory/` 文件夹下，因此一个用户的记忆不会出现在另一个用户的提示词或频道回复中。Telegram 的对话轮次不绑定用户，保持**主机全局**（host-global）。
 
-Because Telegram is host-global (and to keep memory off by default on shared
-hosts), the **Slack and Telegram** gateway path is **off by default**; opt in
-with `OPENSRE_MEMORY_GATEWAY_ENABLED=1`. Discord and Buzz use the same
-actor-scoped storage layout when scoped; they are not gated by that opt-in flag
-today — use `OPENSRE_MEMORY_DISABLED=1` if you need memory off there.
+由于 Telegram 是主机全局的（也为了让记忆在共享主机上默认关闭），**Slack 与 Telegram** 网关路径**默认关闭**；可通过 `OPENSRE_MEMORY_GATEWAY_ENABLED=1` 选择启用。Discord 与 Buzz 在作用域绑定时使用相同的主体作用域存储布局（actor-scoped）；目前它们不受该启用开关限制——如需在这些平台关闭记忆，请使用 `OPENSRE_MEMORY_DISABLED=1`。

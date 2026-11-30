@@ -1,41 +1,29 @@
 ---
-title: Principal-scoped storage (Slack and Discord)
-description: How OpenSRE gives each messaging user laptop-like session context while sharing org integrations on a multi-tenant gateway.
+title: 主体作用域存储（Slack 与 Discord）
+description: OpenSRE 如何在多租户网关上共享组织级集成的同时，为每个消息应用用户提供类似笔记本式的会话上下文。
 ---
 
-# Principal-scoped storage (Slack and Discord)
+# 主体作用域存储（Slack 与 Discord）
 
-For a **Slack or Discord user** on a team install, OpenSRE resolves one
-**principal** (the organization this deployment serves) and one **actor**
-(the messaging user). Team integrations and billing follow the principal.
-Conversation sessions follow the actor — the same private context a laptop
-CLI user keeps under `~/.opensre`.
+对于团队安装中的 **Slack 或 Discord 用户**，OpenSRE 会解析出一个**主体**（principal，即本次部署所服务的组织）和一个**操作者**（actor，即消息应用用户）。团队集成与计费跟随主体；会话则跟随操作者——与笔记本 CLI 用户保存在 `~/.opensre` 下的那份私有上下文完全一致。
 
-Local CLI and Telegram stay on the flat host home when no org scope is bound.
+未绑定组织作用域时，本地 CLI 与 Telegram 仍停留在扁平的主机主目录上。
 
-## Who owns the turn
+## 轮次的归属
 
-| Context | Principal | Actor |
+| 上下文 | 主体 | 操作者 |
 | --- | --- | --- |
-| Slack | Organization from `ORGANIZATION_ID` | Slack user id |
-| Discord | Organization from `ORGANIZATION_ID` | Discord user id |
-| Other surfaces (CLI, Telegram, …) | Unbound — flat host home | — |
+| Slack | 来自 `ORGANIZATION_ID` 的组织 | Slack 用户 id |
+| Discord | 来自 `ORGANIZATION_ID` 的组织 | Discord 用户 id |
+| 其他入口（CLI、Telegram、…） | 未绑定——扁平主机主目录 | — |
 
-With no organization configured, or a workspace outside the allowlist
-(`OPENSRE_SILO_TEAM_IDS` for Slack, `DISCORD_SILO_GUILD_IDS` for Discord), the
-turn is **refused** rather than billed or attributed to the wrong owner.
-Discord DMs use a sentinel guild id and skip the guild allowlist; they still
-require `ORGANIZATION_ID`.
+若未配置组织，或工作区不在允许列表内（Slack 对应 `OPENSRE_SILO_TEAM_IDS`，Discord 对应 `DISCORD_SILO_GUILD_IDS`），该轮请求会被**拒绝**，而不是被计费或归到错误的归属方。Discord 私信（DM）使用哨兵 guild id 并跳过 guild 允许列表；它们仍要求设置 `ORGANIZATION_ID`。
 
-## On-disk layout
+## 磁盘布局
 
-A laptop user keeps everything in `~/.opensre`. A Slack or Discord user gets
-the same private conversation context, filed under their organization.
+笔记本用户把所有内容都保存在 `~/.opensre`。Slack 或 Discord 用户获得的私有会话上下文与此完全相同，只是归档在其组织之下。
 
-Deployed, the organization root is the mounted volume named by
-`OPENSRE_CONTEXT_ROOT` (for example `/workspace/memories`). The infrastructure
-chroots that mount to one organization through a per-org access point, so
-OpenSRE adds no org segment of its own:
+部署环境下，组织根目录是由 `OPENSRE_CONTEXT_ROOT` 指定的挂载卷（例如 `/workspace/memories`）。基础设施通过按组织划分的访问点，将该挂载 chroot 到单一组织，因此 OpenSRE 自身不再添加任何组织层级段：
 
 ```text
 /workspace/memories/                     # = organizations/<organization_id>/
@@ -45,8 +33,7 @@ OpenSRE adds no org segment of its own:
     memory/
 ```
 
-Without the mount, a bound org principal nests under the host home so several
-organizations can be exercised on one machine:
+没有该挂载时，已绑定的组织主体会嵌套在主机主目录之下，这样一台机器就能同时运行多个组织：
 
 ```text
 ~/.opensre/
@@ -61,49 +48,33 @@ organizations can be exercised on one machine:
       memory/
 ```
 
-Integrations sit at the org root because credentials belong to the team:
-whoever connected Datadog, every member investigates with it. Sessions and
-memory sit under the user because conversation history is personal, the same
-way it is on a laptop.
+集成位于组织根目录，因为凭据属于整个团队：无论最初连接 Datadog 的是谁，每位成员都可以用它开展排查。会话与记忆位于用户之下，因为会话历史是个人私有的，与笔记本上的情形一致。
 
-Personal connections are different: the OpenSRE app authorizes them against
-the signed-in Clerk user and returns them only to that user. They are never
-materialized into an organization's shared `integrations.json`.
+个人连接则不同：OpenSRE 应用会针对当前登录的 Clerk 用户对其进行授权，并且只返回给该用户。它们永远不会被物化写入某个组织的共享 `integrations.json`。
 
-A deployed silo can also point integrations at ephemeral storage with
-`OPENSRE_INTEGRATIONS_STORE_PATH` (credentials re-hydrated at boot rather than
-kept on the shared mount).
+已部署的 silo（隔离部署实例）还可以通过 `OPENSRE_INTEGRATIONS_STORE_PATH` 把集成指向临时存储（凭据在启动时重新加载，而不保留在共享挂载上）。
 
-With no scope bound — a terminal run — every path resolves to the flat
-`~/.opensre` layout, unchanged.
+未绑定任何作用域时——即终端运行——所有路径都会解析为扁平的 `~/.opensre` 布局，保持不变。
 
-## What happens on a scoped turn
+## 作用域轮次中发生了什么
 
-1. Resolve `StorageScope` (`principal` + `actor`) at the start of the turn.
-2. Bind the scope for the turn (`bound_storage_scope`).
-3. Resolve paths: org home for integrations, member home for sessions.
-4. Look up / create session bindings with
-   `(platform, chat_id, principal_id, actor_id)`.
-5. Consume credits against `principal.id` (the org).
+1. 在轮次开始时解析 `StorageScope`（`principal` + `actor`）。
+2. 为该轮次绑定作用域（`bound_storage_scope`）。
+3. 解析路径：集成位于组织主目录，会话位于成员主目录。
+4. 以 `(platform, chat_id, principal_id, actor_id)` 查找/创建会话绑定。
+5. 向 `principal.id`（该组织）扣减额度。
 
-Alice and Bob in the same Slack thread or Discord channel get different
-session files and different binding rows. They share the org's integrations
-store.
+处于同一 Slack thread（消息串）或 Discord 频道中的 Alice 和 Bob 会得到不同的会话文件和不同的绑定记录；他们共享该组织的集成存储。
 
-## Other surfaces
+## 其他入口
 
-All four chat transports — Slack, Discord, Telegram, Buzz — resolve a scope
-and meter the turn. `principal` and `actor` stay optional on the binding store
-and resolver: the unbound CLI path omits them and keys bindings by empty
-principal/actor ids.
+全部四种聊天通道——Slack、Discord、Telegram、Buzz——都会解析作用域并对轮次计量。`principal` 与 `actor` 在绑定存储和解析器中保持可选：未绑定的 CLI 路径会省略它们，并以空的 principal/actor id 作为绑定的键。
 
-## Which organization a deployment serves
+## 一次部署服务哪个组织
 
-There is no install catalog. The workspace → organization mapping is
-control-plane data the webapp already owns, so OpenSRE does not keep a second
-copy that could drift.
+系统不存在安装目录表。工作区 → 组织的映射是 webapp 已经持有的控制面数据，因此 OpenSRE 不会另外保留一份可能产生漂移的副本。
 
-A deployment is told which organization it serves:
+部署通过如下方式被告知它服务哪个组织：
 
 ```bash
 export ORGANIZATION_ID=org_...
@@ -111,59 +82,42 @@ export OPENSRE_SILO_TEAM_IDS=T0123        # Slack — recommended in production
 export DISCORD_SILO_GUILD_IDS=G0123       # Discord — recommended with real credentials
 ```
 
-With the Slack or Discord allowlist set, only those workspaces/servers are
-served and every other one is refused. Unset, any workspace that installed the
-app (or any Discord server the bot is in) is served from the configured
-organization — convenient for dogfood, and logged as a warning because an
-uninvited workspace would inherit that organization's credentials.
+设置了 Slack 或 Discord 允许列表后，只有这些工作区/服务器会得到服务，其余一律被拒绝。未设置时，任何安装了该应用的工作区（或机器人所在的任何 Discord 服务器）都会从所配置的组织获得服务——这对内部试用（dogfood）很方便，但会以警告形式记录日志，因为未经邀请的工作区会继承该组织的凭据。
 
-**Consequence:** one process serves one organization. A gateway fronting
-several workspaces would need the workspace → organization lookup back,
-reading the webapp rather than a local catalog.
+**结论**：一个进程只服务一个组织。若网关要前置多个工作区，就需要恢复工作区 → 组织的查询逻辑——改为读取 webapp，而不是本地目录表。
 
-## Upgrading an existing deployment
+## 升级既有部署
 
-Session bindings moved out of the host SQLite database into a per-organization
-`bindings.json` beside that organization's context. SQLite is gone from the
-live path: the context root is an NFS-backed mount, where its advisory locking
-is unreliable, while a write-temp-then-rename is atomic.
+会话绑定已从主机 SQLite 数据库迁移到各组织上下文旁边的 `bindings.json`。SQLite 已退出实际运行路径：上下文根目录是一个 NFS 支持的挂载，在其上 SQLite 的咨询锁（advisory locking）并不可靠，而"先写临时文件再重命名"则是原子操作。
 
-Opening the JSON file for the first time adopts rows from any old SQLite
-index — including one written before scoping existed, which has neither
-`principal_id` nor `actor_id`; those adopt as unscoped rows and keep working
-for Telegram and the CLI. A deployment whose context moved onto a mounted
-volume also adopts from the host database.
+首次打开 JSON 文件时，会吸纳任何旧 SQLite 索引中的数据行——包括在作用域机制出现之前写入的索引，它们既没有 `principal_id` 也没有 `actor_id`；这些行将以未作用域行的形式被吸纳，并继续对 Telegram 与 CLI 生效。上下文已迁移到挂载卷的部署同样会从主机数据库吸纳数据。
 
-Scoped members still get a **new session on their first turn after upgrade**:
-an adopted row carries an empty actor id, so it no longer matches a
-member-scoped lookup. The transcript survives and remains readable.
+已作用域化的成员在升级后的第一轮仍会得到一个**全新会话**：被吸纳的行携带空的 actor id，因此不再匹配按成员作用域的查找。会话记录仍会保留，且依旧可读。
 
-Session transcripts and `integrations.json` are not copied automatically. To
-keep continuity on a silo, copy them once:
+会话记录与 `integrations.json` 不会被自动复制。若要在 silo 上保持连续性，请手动复制一次：
 
 ```bash
 mkdir -p ~/.opensre/orgs/$ORGANIZATION_ID/users
 cp ~/.opensre/integrations.json ~/.opensre/orgs/$ORGANIZATION_ID/
 ```
 
-Telegram and other unbound surfaces keep matching their migrated empty-actor
-rows.
+Telegram 及其他未绑定入口会继续匹配各自迁移而来的空 actor 行。
 
-## Related env vars
+## 相关环境变量
 
-| Env | Purpose |
+| 环境变量 | 用途 |
 | --- | --- |
-| `ORGANIZATION_ID` | The organization this deployment serves. Required for Slack and Discord turns, and required to use `OPENSRE_CONTEXT_ROOT` |
-| `OPENSRE_CONTEXT_ROOT` | Mounted, org-scoped volume holding this organization's context (for example `/workspace/memories`). Requires `ORGANIZATION_ID` to say who owns it |
-| `OPENSRE_SILO_TEAM_IDS` | Comma-separated Slack team ids this deployment serves. Unset, any workspace is served (with a warning); set, every other workspace is refused |
-| `DISCORD_SILO_GUILD_IDS` | Comma-separated Discord server ids allowed to use this deployment's organization. Unset serves every server the bot is in (with a warning) |
-| `OPENSRE_INTEGRATIONS_STORE_PATH` | Optional override for the integrations store path (common on deployed silos) |
+| `ORGANIZATION_ID` | 本次部署服务的组织。Slack 与 Discord 的轮次必需；使用 `OPENSRE_CONTEXT_ROOT` 也必需 |
+| `OPENSRE_CONTEXT_ROOT` | 已挂载的、按组织划定作用域的卷，存放该组织的上下文（例如 `/workspace/memories`）。需要 `ORGANIZATION_ID` 来说明它归属于谁 |
+| `OPENSRE_SILO_TEAM_IDS` | 本部署服务的 Slack team id，逗号分隔。未设置时任何工作区都会得到服务（伴随警告）；设置后其余工作区一律被拒绝 |
+| `DISCORD_SILO_GUILD_IDS` | 允许使用本部署组织的 Discord 服务器 id，逗号分隔。未设置时会服务机器人所在的每个服务器（伴随警告） |
+| `OPENSRE_INTEGRATIONS_STORE_PATH` | 集成存储路径的可选覆盖项（在已部署的 silo 上常见） |
 
-## Non-goals
+## 非目标
 
-- CLI emulation of a Slack or Discord member
-- Materializing personal webapp connections into a shared organization file
-- Nesting `opensre.json`, sessions, or REPL history under member homes
-- Changing local CLI individual home layout
-- A database of any kind: bindings are a JSON file
-- A workspace → organization catalog, so one process serves one organization
+- 用 CLI 模拟 Slack 或 Discord 成员
+- 把个人 webapp 连接物化写入共享的组织文件
+- 把 `opensre.json`、会话或 REPL 历史嵌套到成员主目录之下
+- 改变本地 CLI 的个人主目录布局
+- 任何形式的数据库：绑定就是一个 JSON 文件
+- 工作区 → 组织目录表——一个进程只服务一个组织
