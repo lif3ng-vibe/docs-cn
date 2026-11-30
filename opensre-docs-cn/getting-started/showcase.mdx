@@ -1,41 +1,41 @@
 ---
-title: "Showcase"
-description: "See what OpenSRE looks like in practice — install, chat, and share."
+title: "案例展示"
+description: "看看 OpenSRE 实际运行起来是什么样子——安装、对话，再分享。"
 ---
 
-Want to know what OpenSRE actually looks like when you run it? Here's a walkthrough of a first install, a first chat with the agent, and a way to put your own demos on the page.
+想知道 OpenSRE 真正跑起来是什么样子吗？这里带你完整走一遍：首次安装、与智能体（agent）的首次对话，以及把自己的演示放上本页的方法。
 
-## Watch a first run
+## 观看首次运行
 
-Install, sign in, and ask your first question. Most people are done in under ten minutes.
+安装、登录，然后提出第一个问题。大多数人十分钟内即可完成。
 
 ```bash
 curl -fsSL https://install.opensre.com | bash -s -- -dc
 opensre
 ```
 
-The first prompt offers a demo: the recommended one analyzes a repository on your machine and reports CI/CD reliability and the developer time lost to it. Skip it with **E** to go straight to the prompt.
+首次启动时会提供一个演示：推荐的演示会分析你机器上的一个仓库，报告 CI/CD 可靠性以及因此损失的开发者时间。按 **E** 跳过演示，直接进入提问界面。
 
 <Frame>
-  ![The CI/CD reliability report the recommended demo produces](/images/onboarding-ci-analysis-report.png)
+  ![推荐演示生成的 CI/CD 可靠性报告](/images/onboarding-ci-analysis-report.png)
 </Frame>
 
-Ask: *Why is the payments-api pod in production crash-looping?* The agent calls your connected tools and answers in the shell.
+试着提问：*为什么生产环境里的 payments-api pod 一直崩溃重启（crash-looping）？* 智能体会调用你已连接的工具，并直接在 Shell 中给出答案。
 
-Prefer a step-by-step walkthrough with screenshots? Start at the [Quickstart](/getting-started/quickstart).
+更喜欢带截图的分步教程？从[快速开始](/getting-started/quickstart)入手。
 
 <CardGroup cols={2}>
-  <Card title="Full quickstart" icon="rocket" href="/getting-started/quickstart">
-    Install, sign in, and ask your first question.
+  <Card title="完整快速开始" icon="rocket" href="/getting-started/quickstart">
+    安装、登录，并提出你的第一个问题。
   </Card>
-  <Card title="Install and start" icon="play" href="/getting-started/quickstart#step-1-install-and-start-opensre">
-    Start with the curl command and OpenSRE welcome screen.
+  <Card title="安装并启动" icon="play" href="/getting-started/quickstart#step-1-install-and-start-opensre">
+    从 curl 命令和 OpenSRE 欢迎界面开始。
   </Card>
 </CardGroup>
 
-## Show us what you built
+## 展示你构建的成果
 
-Got a demo, a runbook, or a post-mortem that used OpenSRE?
+有用 OpenSRE 做过演示、运维手册（runbook）或复盘（postmortem）吗？
 
-1. Post in [GitHub Discussions](https://github.com/Tracer-Cloud/opensre/discussions) with the **Showcase** tag — include the commands you ran, which tools were connected, and redacted output if you can.
-2. Join the [bi-weekly giveaway](/guides/bi-weekly-giveaway) when you share something — there's OpenSRE swag in the mix.
+1. 在 [GitHub Discussions](https://github.com/Tracer-Cloud/opensre/discussions) 中带上 **Showcase** 标签发帖——附上你运行过的命令、连接了哪些工具，以及（如有可能）已脱敏的输出。
+2. 分享内容时不妨参加[双周抽奖](/guides/bi-weekly-giveaway)——其中就有 OpenSRE 周边礼品。

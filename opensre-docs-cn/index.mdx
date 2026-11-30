@@ -1,106 +1,106 @@
 ---
-title: "Welcome to OpenSRE"
-description: "Install OpenSRE, run your first CI/CD demo, and scale from a single laptop to a managed gateway for your organization."
+title: "欢迎使用 OpenSRE"
+description: "安装 OpenSRE、运行你的第一个 CI/CD 演示，并从单台笔记本扩展到面向组织的托管网关。"
 ---
 
 <div className="index-actions">
-  <a className="index-action" href="/getting-started/quickstart">Quickstart guide →</a>
-  <a className="index-action index-action-secondary" href="https://app.opensre.com">Create an account →</a>
+  <a className="index-action" href="/getting-started/quickstart">快速入门指南 →</a>
+  <a className="index-action index-action-secondary" href="https://app.opensre.com">创建账号 →</a>
 </div>
 
-## Choose a path
+## 选择你的路径
 
-Start with a CI/CD outcome, an incident question, or a rollout for your organization. Pick the one that matches your goal.
+可以从一个 CI/CD 成果、一个事件问题，或面向组织的推广落地开始。选择与你的目标最匹配的一项。
 
 <CardGroup cols={3}>
-  <Card title="Measure and fix CI" icon="code-branch" href="/cicd/overview">
-    A 30-day reliability report for a repository, fixes for failing checks, and an agent that keeps pull requests green.
+  <Card title="度量和修复 CI" icon="code-branch" href="/cicd/overview">
+    一份面向仓库的 30 天可靠性报告、针对失败检查的修复，以及一个能让 PR 保持绿色的智能体（agent）。
 
-    **Run the CI/CD demo →**
+    **运行 CI/CD 演示 →**
   </Card>
-  <Card title="Investigate an incident" icon="magnifying-glass-chart" href="/getting-started/quickstart">
-    Paste an alert or describe what is wrong. OpenSRE reads logs, metrics and deploys from your connected tools and answers in plain English.
+  <Card title="调查一个事件" icon="magnifying-glass-chart" href="/getting-started/quickstart">
+    粘贴一条告警，或描述哪里出了问题。OpenSRE 会从你已连接的工具中读取日志、指标和部署信息，并用平实的语言给出答案。
 
-    **Run the quickstart →**
+    **运行快速入门 →**
   </Card>
-  <Card title="Roll it out to your team" icon="building" href="/install/install-enterprise">
-    One account for the organization and a managed gateway that keeps running repairs after the laptop closes. Slack and other integrations are configured on each engineer's machine.
+  <Card title="向你的团队推广" icon="building" href="/install/install-enterprise">
+    为组织提供一个账号，以及一台托管网关——即使笔记本合上，修复仍会持续运行。Slack 和其他集成在每位工程师自己的机器上配置。
 
-    **Review the enterprise setup →**
+    **查看企业版安装 →**
   </Card>
 </CardGroup>
 
-## Start with a surface
+## 从一个入口开始
 
-The same `opensre` binary runs everywhere. Pick a surface, install it, and start your first session.
+同一个 `opensre` 二进制文件可以在任何地方运行。选择一个入口，完成安装，然后开始你的第一个会话。
 
 <Tabs>
-  <Tab title="Interactive shell">
-    Install with one command, sign in, and pick a demo or type a request.
+  <Tab title="交互式 Shell">
+    一条命令完成安装，登录后选择一个演示，或直接输入请求。
 
     ```bash
     curl -fsSL https://install.opensre.com | bash -s -- -dc
     opensre
     ```
 
-    Windows uses PowerShell; see [Install](/install). The first prompt offers the CI/CD analysis of a repository on your machine, or skip it with **E**.
+    Windows 使用 PowerShell；参见[安装](/install)。第一个提示会提供对你本机仓库的 CI/CD 分析，也可以按 **E** 跳过。
 
     <Frame>
-      ![The CI/CD reliability report the first demo produces](/images/onboarding-ci-analysis-report.png)
+      ![首个演示生成的 CI/CD 可靠性报告](/images/onboarding-ci-analysis-report.png)
     </Frame>
   </Tab>
-  <Tab title="Headless CLI">
-    One agent turn from a script or a CI job, with JSON output and exit codes.
+  <Tab title="无头（headless）CLI">
+    在脚本或 CI 任务中运行单个智能体回合，输出 JSON 并返回退出码。
 
     ```bash
     opensre --json ask "how many PRs currently have failing CI in Tracer-Cloud?"
     ```
 
-    See [Headless CLI](/guides/headless-cli) for `--allowed-tool` and stdin prompts.
+    关于 `--allowed-tool` 和 stdin 提示，参见[无头 CLI](/guides/headless-cli)。
   </Tab>
   <Tab title="Slack">
-    Mention OpenSRE in a channel or DM it, and hand off DevOps chores to the team's agent.
+    在频道里提及 OpenSRE 或私聊它，把 DevOps 琐事交给团队智能体处理。
 
-    Demo option **D** in the shell connects Slack; see [Slack](/integrations/messaging/slack).
+    Shell 中的演示选项 **D** 用于连接 Slack；参见 [Slack](/integrations/messaging/slack)。
   </Tab>
-  <Tab title="Managed gateway">
-    An organization admin provisions a hosted gateway at app.opensre.com; repairs and scheduled loops run there with the organization's credentials.
+  <Tab title="托管网关">
+    组织管理员可在 app.opensre.com 开通一台托管网关；修复与定时循环会使用组织的凭证在那里运行。
 
-    See [Keep CI green with an agent](/cicd/ci-repair-agent#the-managed-service) and [Deployment](/guides/deployment#opensre-cloud-managed-gateway).
+    参见[用智能体保持 CI 绿色](/cicd/ci-repair-agent#the-managed-service)和[部署](/guides/deployment#opensre-cloud-managed-gateway)。
   </Tab>
 </Tabs>
 
 <Tip>
-  Follow the [Quickstart](/getting-started/quickstart) to install, sign in and run your first demo in a few minutes.
+  按照[快速入门](/getting-started/quickstart)操作，几分钟内即可完成安装、登录并运行你的第一个演示。
 </Tip>
 
-## Explore the docs
+## 探索文档
 
-- [Get started](/getting-started/quickstart): install on macOS, Linux, Windows or Docker, sign in, and the enterprise setup.
-- [CI/CD](/cicd/overview): the reliability report, fixing failing checks, the repair agent, and the organization-wide health scan.
-- [Using the shell](/getting-started/interactive-shell-commands): every slash command, how prompts map to tools, and goals that run across turns.
-- [Run it anywhere](/guides/deployment): the gateway daemon, headless CLI, HTTP and Python APIs, and the managed gateway.
-- [Platform](/platform/llm-providers): LLM providers, masking, sessions, memory, scheduled loops, and closed-loop learning.
-- [Integrations](/integrations): 60+ tools across monitoring, incidents, cloud, code, chat, databases and workflows.
-- [Community](/guides/bi-weekly-giveaway): the showcase giveaway and the pull request review flow.
+- [快速上手](/getting-started/quickstart)：在 macOS、Linux、Windows 或 Docker 上安装、登录，以及企业版安装。
+- [CI/CD](/cicd/overview)：可靠性报告、修复失败检查、修复智能体，以及全组织健康扫描。
+- [使用 Shell](/getting-started/interactive-shell-commands)：所有斜杠命令、提示如何映射到工具，以及可跨回合运行的目标。
+- [随处运行](/guides/deployment)：网关守护进程、无头 CLI、HTTP 和 Python API，以及托管网关。
+- [平台](/platform/llm-providers)：LLM 提供商、脱敏（masking）、会话、记忆、定时循环与闭环学习。
+- [集成](/integrations)：覆盖监控、事件、云、代码、聊天、数据库和工作流的 60 多款工具。
+- [社区](/guides/bi-weekly-giveaway)：展示抽奖活动和 PR 评审流程。
 
-## How a turn runs
+## 一个回合如何运行
 
-Say an alert fires and you paste it in:
+假设一条告警触发了，你把它粘贴进来：
 
-1. OpenSRE reads the alert and decides what kind of problem it is looking at.
-2. It gathers context: who owns the service, what changed recently, what is normal.
-3. It checks the tools you connected for logs, metrics and traces.
-4. It keeps digging and testing ideas until it can answer.
-5. It answers in the shell and sends the result where you asked: Slack, Telegram, a file.
+1. OpenSRE 读取告警，判断它面对的是哪一类问题。
+2. 它收集上下文：谁负责这个服务、最近有什么变更、什么才是正常状态。
+3. 它在你连接的工具中查找日志、指标和追踪数据。
+4. 它持续深挖并验证各种假设，直到能够给出答案。
+5. 它在 Shell 中给出答案，并把结果发送到你指定的地方：Slack、Telegram 或文件。
 
 <div className="index-diagram-frame">
-  <div className="index-diagram-kicker">Agent workflow</div>
+  <div className="index-diagram-kicker">智能体工作流</div>
   <img
     src="/images/how_tracer_works.png"
-    alt="How OpenSRE Works"
+    alt="OpenSRE 的工作原理"
     className="index-diagram-image"
   />
 </div>
 
-OpenSRE is open source. It works with the stack you already have, runs locally or hosted for a whole team, and shows how it reached every answer. The [FAQ](/guides/faq) has the short answers.
+OpenSRE 是开源的。它能与你现有的技术栈协同工作，既可以在本地运行，也可以托管给整个团队使用，并且会展示它是如何得出每一个答案的。[FAQ](/guides/faq) 中有简明扼要的答案。

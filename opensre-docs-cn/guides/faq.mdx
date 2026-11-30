@@ -1,19 +1,15 @@
 ---
-title: "FAQ"
-description: "Common questions about OpenSRE."
+title: "常见问题（FAQ）"
+description: "关于 OpenSRE 的常见问题。"
 ---
 
 <AccordionGroup>
-  <Accordion title="What is OpenSRE?">
-    OpenSRE is an open-source framework for AI SRE agents that answer questions
-    about production systems. It uses your observability stack, cloud context,
-    and runbooks, and can deliver its findings to Slack, local files, or other
-    messaging channels. See the
-    [Integrations overview](/integrations) for supported tools.
+  <Accordion title="什么是 OpenSRE？">
+    OpenSRE 是一个面向 AI SRE 智能体（agent）的开源框架，用于解答关于生产系统的问题。它会利用你的可观测性（observability）技术栈、云端上下文和运维手册（runbook），并将结果发送到 Slack、本地文件或其他消息渠道。受支持的工具请参阅[集成总览](/integrations)。
   </Accordion>
 
-  <Accordion title="How do I get started?">
-    Install OpenSRE, sign in, then ask it something:
+  <Accordion title="如何入门？">
+    安装 OpenSRE，登录，然后向它提问：
 
     ```bash
     curl -fsSL https://install.opensre.com | bash -s -- -dc
@@ -21,59 +17,32 @@ description: "Common questions about OpenSRE."
     opensre ask "why did checkout latency increase today?"
     ```
 
-    Full walkthrough: [Quickstart](/getting-started/quickstart).
+    完整流程参见[快速上手](/getting-started/quickstart)。
   </Accordion>
 
-  <Accordion title="Which deployment path should I use?">
-    Most users start with the local CLI (`curl` install, then
-    `opensre` to sign in, plus `opensre integrations setup` for the
-    tools you want OpenSRE to query). For an organization-managed runtime, use
-    [Enterprise setup](/install/install-enterprise) at
-    [app.opensre.com](https://app.opensre.com). Integrations connected in the
-    web app are also used by every signed-in shell and CLI, and take
-    precedence over local setup for the same service.
+  <Accordion title="应该选择哪种部署方式？">
+    大多数用户从本地 CLI 开始（先用 `curl` 安装，再运行 `opensre` 登录，并使用 `opensre integrations setup` 配置你希望 OpenSRE 查询的工具）。如果需要由组织托管的运行环境，请使用 [app.opensre.com](https://app.opensre.com) 上的[企业版设置](/install/install-enterprise)。在 Web 应用中连接的集成同样会被所有已登录的 Shell 和 CLI 使用，并且对于同一服务，其优先级高于本地配置。
 
-    Managed and self-hosted gateway options are covered in
-    [Deployment](/guides/deployment).
+    托管与自托管网关选项见[部署](/guides/deployment)。
   </Accordion>
 
-  <Accordion title="Can I self-host OpenSRE?">
-    Yes. Deploy the repository Docker image in `web`, `gateway`, or `scheduler`
-    mode. Set `LLM_PROVIDER` and the
-    matching provider API key (for example `ANTHROPIC_API_KEY` when
-    `LLM_PROVIDER=anthropic`). See [Deployment](/guides/deployment) and
-    [Environment variables](/install/environment-variables).
+  <Accordion title="可以自行托管 OpenSRE 吗？">
+    可以。以 `web`、`gateway` 或 `scheduler` 模式部署仓库中的 Docker 镜像，并设置 `LLM_PROVIDER` 及对应提供商的 API 密钥（例如 `LLM_PROVIDER=anthropic` 时设置 `ANTHROPIC_API_KEY`）。参见[部署](/guides/deployment)与[环境变量](/install/environment-variables)。
   </Accordion>
 
-  <Accordion title="Which model providers are supported?">
-    The signed-in interactive shell uses the account-hosted model. Other hosts
-    and account-independent CLI workflows support Anthropic, OpenAI, OpenRouter,
-    TrustedRouter, DeepSeek, Gemini, Bedrock, Azure OpenAI, and CLI-backed
-    providers through `LLM_PROVIDER`. Provider matrix and troubleshooting:
-    [LLM providers](/platform/llm-providers).
+  <Accordion title="支持哪些模型提供商？">
+    已登录的交互式 Shell（interactive shell）使用由账户托管的模型。其他主机以及不依赖账户的 CLI 工作流则通过 `LLM_PROVIDER` 支持 Anthropic、OpenAI、OpenRouter、TrustedRouter、DeepSeek、Gemini、Bedrock、Azure OpenAI，以及基于 CLI 的提供商。提供商矩阵与故障排查见 [LLM 提供商](/platform/llm-providers)。
   </Accordion>
 
-  <Accordion title="Does OpenSRE work with our existing tools?">
-    In most cases, yes. OpenSRE integrates with observability platforms
-    (Datadog, Grafana, Sentry), cloud environments (AWS, Kubernetes), incident
-    tools (PagerDuty, incident.io), databases, and messaging (Slack, Telegram).
-    Browse the [Integrations overview](/integrations) and run
-    `opensre integrations verify` after setup.
+  <Accordion title="OpenSRE 能与现有工具集成吗？">
+    大多数情况下可以。OpenSRE 可与可观测性平台（Datadog、Grafana、Sentry）、云环境（AWS、Kubernetes）、事件（incident）工具（PagerDuty、incident.io）、数据库以及消息渠道（Slack、Telegram）集成。浏览[集成总览](/integrations)，并在配置完成后运行 `opensre integrations verify`。
   </Accordion>
 
-  <Accordion title="What happens when I run opensre with no arguments?">
-    Running `opensre` signs you in (once) and starts the interactive shell. The
-    first prompt offers a demo; pick the CI/CD analysis of one of your repositories
-    or skip it with **E**. Then describe issues in plain language. Slash commands
-    such as `/help`, `/status`, `/demo`, and `/verify datadog` are documented in
-    [Shell commands](/getting-started/interactive-shell-commands).
+  <Accordion title="不带参数运行 opensre 会发生什么？">
+    运行 `opensre` 会（首次）为你完成登录并启动交互式 Shell。首个提示会提供一个演示：你可以选择对其中一个仓库进行 CI/CD 分析，也可以按 **E** 跳过。之后即可用自然语言描述问题。`/help`、`/status`、`/demo`、`/verify datadog` 等斜杠命令记录在 [Shell 命令](/getting-started/interactive-shell-commands)。
   </Accordion>
 
-  <Accordion title="How are security and telemetry handled?">
-    OpenSRE supports reversible [masking](/platform/masking) before external LLM calls
-    and command-history redaction via
-    [Interactive shell privacy](/platform/interactive-shell-privacy). Anonymous product
-    telemetry can be disabled with `OPENSRE_NO_TELEMETRY=1`. Report
-    vulnerabilities to `support@opensre.com`.
+  <Accordion title="安全与遥测是如何处理的？">
+    OpenSRE 支持在调用外部 LLM 之前进行可逆的[脱敏](/platform/masking)，并通过[交互式 Shell 隐私](/platform/interactive-shell-privacy)对命令历史进行脱敏。匿名产品遥测可通过 `OPENSRE_NO_TELEMETRY=1` 禁用。安全漏洞请报告至 `support@opensre.com`。
   </Accordion>
 </AccordionGroup>

@@ -24,7 +24,7 @@
 | 批 | 内容 | 状态 |
 |---|---|---|
 | B0 | 脚手架：源拷入（剔除未引用媒体）、package.json/.gitignore/scripts 工具链、npm install、validate、EN 基线导出、docs.json 中文化、GLOSSARY、progress | ✅（本 commit） |
-| B1 | 欢迎 4：index、getting-started/showcase、getting-started/features、guides/faq | ⬜ |
+| B1 | 欢迎 4：index、getting-started/showcase、getting-started/features、guides/faq | ✅（4 文件全译；页内锚点 0；跨页锚点待 B15 回修；映射 4 份） |
 | B2 | 快速上手 10：getting-started/quickstart + install×9 | ⬜ |
 | B3 | CI/CD 5：cicd/overview、cicd-analytics-demo、github-ci-fix、ci-repair-agent、github-ci-health-scan | ⬜ |
 | B4 | Shell 3：getting-started/interactive-shell-commands（62K 独占）、interactive-shell-assistant、goals | ⬜ |
@@ -43,11 +43,12 @@
 ## 已译文件清单
 
 - B0：docs.json（导航中文化）+ GLOSSARY.md（尚无正文页）
+- B1（4）：index、getting-started/showcase、getting-started/features、guides/faq（逐文件映射在 ../.anchor-maps-opensre/B1/）
 
 ## 锚点回修状态
 
-- 未开始（B15 用 repair-anchors-cn.mjs 对 /tmp/opensre-dist-en 与新导出做全站回修；逐文件映射在 ../.anchor-maps-opensre/<批>/）
+- 未开始（B15 用 repair-anchors-cn.mjs 对 /tmp/opensre-dist-en 与新导出做全站回修；逐文件映射在 ../.anchor-maps-opensre/〈批〉/）
 
 ## 下一步
 
-B1：欢迎 4 文件（index.mdx、showcase、features、guides/faq）——子代理逐文件翻译，产出锚点映射，随批 commit+push+回帖。
+B2：快速上手 10 文件（getting-started/quickstart + install/ 下 index、install-local、install-enterprise、macos、linux-local、windows-local、docker、environment-variables、remote-sync）——并发 ≤2 子代理逐文件翻译，随批 commit+push+回帖。

@@ -1,91 +1,91 @@
 ---
-title: "Features"
-description: "What OpenSRE can do today — tools, shell, privacy, and more."
+title: "功能"
+description: "OpenSRE 当下能做什么——工具、Shell、隐私，等等。"
 ---
 
-## Highlights
+## 亮点
 
 <CardGroup cols={2}>
   <Card title="CI/CD" icon="code-branch" href="/cicd/overview">
-    Measure CI reliability, fix failing checks, and keep pull requests green with an agent.
+    借助智能体（agent）度量 CI 可靠性、修复失败的检查项，让 PR 保持绿色。
   </Card>
-  <Card title="Interactive shell" icon="terminal" href="/getting-started/interactive-shell-commands">
-    Describe incidents in plain English, or drive everything with slash commands.
+  <Card title="交互式 Shell" icon="terminal" href="/getting-started/interactive-shell-commands">
+    用自然语言描述事件，或通过斜杠命令掌控一切。
   </Card>
-  <Card title="Integrations" icon="plug" href="/integrations">
-    60+ tools across monitoring, incidents, cloud, code, chat, and data.
+  <Card title="集成" icon="plug" href="/integrations">
+    覆盖监控、事件、云、代码、聊天与数据等领域的 60+ 款工具。
   </Card>
-  <Card title="Goals" icon="flag" href="/getting-started/goals">
-    Give the agent a finish line and let it work across several turns.
+  <Card title="目标" icon="flag" href="/getting-started/goals">
+    给智能体设定终点线，让它跨多个回合持续工作。
   </Card>
-  <Card title="Masking" icon="shield" href="/platform/masking">
-    Hide pods, hosts, and account IDs from external models — restore them in the answer.
+  <Card title="脱敏" icon="shield" href="/platform/masking">
+    对外部模型隐藏 Pod、主机与账号 ID——并在回答中还原。
   </Card>
-  <Card title="Messaging" icon="comments" href="/integrations/messaging">
-    Deliver results to Slack, Discord, Telegram, and more.
+  <Card title="消息推送" icon="comments" href="/integrations/messaging">
+    将结果投递到 Slack、Discord、Telegram 等平台。
   </Card>
-  <Card title="APIs" icon="code" href="/guides/api">
-    HTTP and Python APIs for alert intake and in-process agents.
+  <Card title="API" icon="code" href="/guides/api">
+    用于告警接入与进程内智能体的 HTTP 与 Python API。
   </Card>
 </CardGroup>
 
-## Full list
+## 完整列表
 
-**CI/CD:**
+**CI/CD：**
 
-- 30-day CI reliability report for one repository, with developer hours lost and a comparison to two open-source projects — [CI/CD analytics demo](/cicd/cicd-analytics-demo)
-- Fix failing GitHub Actions checks on a pull request or branch and push the repair — [Fix GitHub CI](/cicd/github-ci-fix)
-- A recurring reliability agent, a bounded repair loop for one PR, and the managed service for organizations — [Keep CI green with an agent](/cicd/ci-repair-agent)
-- One read-only scan for every failing PR and branch across your organizations — [Scan CI health](/cicd/github-ci-health-scan)
+- 面向单个仓库的 30 天 CI 可靠性报告，包含损失的开发者工时，以及与两个开源项目的对比——[CI/CD 数据分析演示](/cicd/cicd-analytics-demo)
+- 修复 PR 或分支上失败的 GitHub Actions 检查，并推送修复结果——[修复 GitHub CI](/cicd/github-ci-fix)
+- 可定期运行的可靠性智能体、针对单个 PR 的有界修复循环，以及面向组织的托管服务——[用智能体保持 CI 绿色](/cicd/ci-repair-agent)
+- 一次只读扫描，覆盖你所在各组织下所有失败的 PR 与分支——[扫描 CI 健康状况](/cicd/github-ci-health-scan)
 
-**Integrations:**
+**集成：**
 
-- 60+ tools across observability, incidents, cloud, code, messaging, databases, and workflows — [Integrations overview](/integrations)
-- Setup and verify with `opensre integrations setup` and `opensre integrations verify`
-- Multi-instance providers for prod/staging pairs — [Multi-instance integrations](/platform/multi-instance-integrations)
-- Bring-your-own LLM: Anthropic, OpenAI, Gemini, Ollama, Bedrock, OpenRouter, and more — [LLM providers](/platform/llm-providers)
-- MCP connections from the shell (`/mcp`)
+- 覆盖可观测性、事件、云、代码、消息、数据库与工作流的 60+ 款工具——[集成概览](/integrations)
+- 使用 `opensre integrations setup` 与 `opensre integrations verify` 完成配置与验证
+- 为生产/预发布环境对提供多实例提供商——[多实例集成](/platform/multi-instance-integrations)
+- 自带 LLM：支持 Anthropic、OpenAI、Gemini、Ollama、Bedrock、OpenRouter 等——[LLM 提供商](/platform/llm-providers)
+- 从 Shell 直连 MCP（`/mcp`）
 
-**Interactive shell:**
+**交互式 Shell：**
 
-- Plain-language prompts that map to tools and slash commands — [Assistant](/getting-started/interactive-shell-assistant)
-- Full slash-command surface via `/help` — [Shell commands](/getting-started/interactive-shell-commands)
-- Goals that persist across turns until the finish line is met — [Goals](/getting-started/goals)
-- Sessions you can list, resume, compact, and branch — [Sessions](/platform/sessions)
-- Long-term memory across chats — [Memory](/platform/memory)
-- Reasoning effort control (`/effort` or `OPENSRE_REASONING_EFFORT`)
+- 以自然语言下达的提示，自动映射到工具与斜杠命令——[助手](/getting-started/interactive-shell-assistant)
+- 通过 `/help` 查看完整的斜杠命令列表——[Shell 命令](/getting-started/interactive-shell-commands)
+- 跨回合持续生效的目标，直到达成终点线——[目标](/getting-started/goals)
+- 可列出、恢复、压缩与分支的会话——[会话](/platform/sessions)
+- 跨对话的长期记忆——[记忆](/platform/memory)
+- 推理力度（reasoning effort）控制（`/effort` 或 `OPENSRE_REASONING_EFFORT`）
 
-**Privacy and safety:**
+**隐私与安全：**
 
-- Reversible identifier masking before external LLM calls — [Masking](/platform/masking)
-- Command-history privacy controls — [Interactive shell privacy](/platform/interactive-shell-privacy)
-- Guardrails for hard-blocked secrets and PII
+- 在调用外部 LLM 之前进行可逆的标识符脱敏——[脱敏](/platform/masking)
+- 命令历史的隐私控制——[交互式 Shell 隐私](/platform/interactive-shell-privacy)
+- 内置防护机制（guardrail），硬性阻断机密信息与 PII
 
-**Messaging and automation:**
+**消息与自动化：**
 
-- Chat delivery and triggers: Slack, Discord, Telegram, and more — [Messaging](/integrations/messaging)
-- Scheduled digests, recurring prompt loops, and delivery jobs — [Cron](/platform/cron)
+- 聊天投递与触发：Slack、Discord、Telegram 等——[消息推送](/integrations/messaging)
+- 定时摘要、周期性提示循环与投递任务——[定时任务（Cron）](/platform/cron)
 
-**APIs and deployment:**
+**API 与部署：**
 
-- HTTP API for health checks and alert intake — [HTTP API](/guides/api)
-- Python API for in-process agents — [Python API](/guides/python-api)
-- Local CLI, an organization-managed gateway, gateway daemon (`opensre gateway start`), or host on Railway / ECS / Vercel — [Deployment](/guides/deployment)
-- Local and enterprise install paths — [Install](/install)
+- 用于健康检查与告警接入的 HTTP API——[HTTP API](/guides/api)
+- 用于进程内智能体的 Python API——[Python API](/guides/python-api)
+- 本地 CLI、组织管理的网关、网关守护进程（`opensre gateway start`），或托管到 Railway / ECS / Vercel——[部署](/guides/deployment)
+- 本地与企业版安装路径——[安装](/install)
 
-## Related
+## 相关阅读
 
 <CardGroup cols={2}>
-  <Card title="Showcase" icon="photo-film" href="/getting-started/showcase">
-    See a first run and sample output.
+  <Card title="案例展示" icon="photo-film" href="/getting-started/showcase">
+    观看一次首次运行与示例输出。
   </Card>
-  <Card title="Quickstart" icon="rocket" href="/getting-started/quickstart">
-    Install, sign in, and ask your first question in a few minutes.
+  <Card title="快速开始" icon="rocket" href="/getting-started/quickstart">
+    几分钟内完成安装、登录并提出第一个问题。
   </Card>
-  <Card title="Hosting the agent" icon="server" href="/guides/hosting-the-agent">
-    Embed the agent with your own sink, tools, and prompts.
+  <Card title="托管智能体" icon="server" href="/guides/hosting-the-agent">
+    使用你自己的数据汇、工具与提示词嵌入智能体。
   </Card>
-  <Card title="Integrations overview" icon="plug" href="/integrations">
-    Browse the full tool catalog by category.
+  <Card title="集成概览" icon="plug" href="/integrations">
+    按类别浏览完整的工具目录。
   </Card>
 </CardGroup>
