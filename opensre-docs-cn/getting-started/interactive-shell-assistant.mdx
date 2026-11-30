@@ -1,13 +1,13 @@
 ---
-title: "Agent with connected tools"
-description: "Ask the interactive shell in plain language — it can pull live data from your integrations before answering."
+title: "具备已连接工具的智能体"
+description: "用日常语言向交互式 Shell 提问——它会在回答前从你的集成中拉取实时数据。"
 ---
 
-In the interactive shell (`opensre`), ask a free-form question. If the answer needs data from a connected integration (GitHub, Datadog, Sentry, Grafana, and others), the agent calls those tools and answers from their results.
+在交互式 Shell（`opensre`）中，直接提出自由格式的问题。如果回答需要来自某个已连接集成（GitHub、Datadog、Sentry、Grafana 等）的数据，智能体（agent）会调用相应工具，并基于其结果作答。
 
-You do not pick a tool or run a slash command for this. Just ask.
+你无需为此挑选工具，也无需运行斜杠命令。直接提问即可。
 
-## Example
+## 示例
 
 ```text
 > can you check the github issues for the windows crashes in https://github.com/Tracer-Cloud/opensre?
@@ -24,39 +24,39 @@ Found 847 error log lines in the last hour for service:payment-service.
 Top pattern: ConnectionTimeout to postgres-primary…
 ```
 
-The dim progress line shows which integration and tool ran.
+暗色的进度行会显示运行的是哪个集成和哪个工具。
 
-For GitHub, you can put the repo URL in the question, mention it earlier in the session, set `GITHUB_REPOSITORY`, or let OpenSRE use the current checkout's `origin` remote when GitHub is connected.
+对于 GitHub，你可以把仓库 URL 直接写进问题里、在会话中提前提及、设置 `GITHUB_REPOSITORY`，或者在 GitHub 已连接时让 OpenSRE 使用当前检出代码的 `origin` 远程仓库。
 
-## How it works
+## 工作原理
 
-1. **You ask** a free-form question (not a `/slash` command).
-2. **OpenSRE decides** whether live data would help and calls the matching chat tools.
-3. **The ReAct loop is bounded** so the shell stays responsive. Tool results are returned to the same model before it answers.
-4. **Tools are read-only data fetches** — they run without a per-call confirmation (write actions ask for approval).
-5. **Progress** shows on the dim `· gathering via &lt;source&gt; · &lt;tool&gt; — &lt;hint&gt;…` line while tools run.
-6. **The agent answers** using that evidence and recent chat context.
+1. **你提问**：提出一个自由格式的问题（而非 `/slash` 斜杠命令）。
+2. **OpenSRE 判断**实时数据是否有帮助，并调用匹配的聊天工具。
+3. **ReAct 循环是有界的**，从而保证 Shell 保持响应。工具结果会在模型作答前返回给同一个模型。
+4. **工具都是只读的数据获取操作**——运行时无需逐次确认（写操作会请求批准）。
+5. **进度**会在工具运行时显示在暗色的 `· gathering via &lt;source&gt; · &lt;tool&gt; — &lt;hint&gt;…` 行上。
+6. **智能体给出回答**，依据这些证据和最近的聊天上下文。
 
-What happens when something goes wrong:
+出问题时会发生什么：
 
-| Situation | Result |
+| 情形 | 结果 |
 | --- | --- |
-| Ctrl+C during tool use | The turn stops |
-| Tool or integration unavailable | The agent reports what is unavailable |
-| No usable tools for the question | The agent answers without a tool call |
+| 工具使用期间按下 Ctrl+C | 该轮对话停止 |
+| 工具或集成不可用 | 智能体会说明哪些内容不可用 |
+| 没有适用于该问题的可用工具 | 智能体在不调用工具的情况下作答 |
 
-## Setup
+## 设置
 
-You need an LLM and at least one integration for live tool calls.
+你需要一个 LLM，以及至少一个用于实时工具调用的集成。
 
 **1. LLM**
 
-Sign in when `opensre` starts; the signed-in shell uses the account-hosted model.
-For a self-hosted gateway or headless jobs on a machine that is not signed in, set
-`LLM_PROVIDER` plus the provider API key — see [LLM providers](/platform/llm-providers).
-In the shell, `/model show` names the model in use.
+在 `opensre` 启动时登录；已登录的 Shell 会使用账户托管的模型。
+对于自托管网关，或未登录机器上的无头（headless）任务，请设置
+`LLM_PROVIDER` 以及对应服务商的 API 密钥——参见 [LLM 提供商](/platform/llm-providers)。
+在 Shell 中，`/model show` 会显示当前使用的模型。
 
-**2. Connect integrations**
+**2. 连接集成**
 
 ```bash
 opensre integrations setup datadog
@@ -66,9 +66,9 @@ opensre integrations setup github
 /integrations list
 ```
 
-Only **connected and verified** integrations contribute tools.
+只有**已连接且已验证**的集成才会提供工具。
 
-**3. Check that tools are available**
+**3. 确认工具可用**
 
 ```text
 /health          # which integrations look healthy
@@ -76,27 +76,27 @@ Only **connected and verified** integrations contribute tools.
 /tools           # registered tools
 ```
 
-If `/health` is red or `/tools` is empty for that source, fix setup first.
+如果某个来源的 `/health` 显示红色，或 `/tools` 为空，请先修复配置。
 
-**4. Ask**
+**4. 提问**
 
 ```text
 what do the datadog logs say about payment-service errors in the last hour?
 ```
 
-You should see a tool progress line when a tool runs. If you do not, the question may not need live data or that integration may be unavailable.
+工具运行时你应该能看到一条工具进度行。如果没有看到，说明该问题可能不需要实时数据，或该集成可能不可用。
 
-With **no** integrations connected, behavior is unchanged: answers come from text and docs only. Connect a source and matching questions start returning live data.
+在**没有**连接任何集成时，行为保持不变：回答仅基于文本和文档。连接一个数据源后，匹配的问题就会开始返回实时数据。
 
-| You ask | Typical source |
+| 你提问 | 典型数据源 |
 | --- | --- |
-| Check GitHub issues for Windows crashes | GitHub |
-| What do Datadog logs say about payment-service? | Datadog |
-| Recent Sentry errors on checkout? | Sentry |
-| Error rate in Grafana for prod-api? | Grafana |
+| 检查 GitHub 上关于 Windows 崩溃的 issue | GitHub |
+| Datadog 日志对 payment-service 说明了什么？ | Datadog |
+| checkout 上最近的 Sentry 错误？ | Sentry |
+| Grafana 中 prod-api 的错误率？ | Grafana |
 
-## Related
+## 相关阅读
 
-- [Shell commands](/getting-started/interactive-shell-commands)
-- [Integrations overview](/integrations)
+- [Shell 命令](/getting-started/interactive-shell-commands)
+- [集成概览](/integrations)
 - [GitHub](/integrations/code/github)

@@ -1,40 +1,35 @@
 ---
-title: "Goals"
-description: "Give OpenSRE a finish line with /goal and let it work through multi-step questions on its own"
+title: "目标"
+description: "用 /goal 给 OpenSRE 设定一条终点线，让它自主完成需要多步的问题"
 ---
 
-Most questions are answered in one reply. Some are not — "how many Windows users
-signed up last week?" may need OpenSRE to check whether PostHog is connected,
-write a query, run it, and only then answer.
+大多数问题在一次回复中就能得到答案，有些则不然——"上周有多少 Windows 用户注册？"可能需要 OpenSRE 先检查 PostHog 是否已连接，再编写查询、执行查询，然后才能作答。
 
-`/goal` gives OpenSRE a **finish line** instead of a single prompt. You state the
-condition once, and OpenSRE keeps taking turns until it reaches it, runs out of
-its turn budget, or you stop it. You can walk away and check the progress line
-when you come back.
+`/goal` 给 OpenSRE 一条**终点线**，而不是单次提示。你只需声明一次条件，OpenSRE 就会不断推进，直到达成目标、耗尽轮次预算（turn budget），或者你手动停止。你可以转身离开，回来时再看进度行。
 
-## Commands at a glance
+## 命令一览
 
-| Command | What it does |
+| 命令 | 作用 |
 | --- | --- |
-| `/goal` | Show the current goal, or say there is none |
-| `/goal show` | Same as bare `/goal` (`/goal status` also works) |
-| `/goal set <condition>` | Set a finish line and start working on it immediately |
-| `/goal set --max-turns N <condition>` | Same, but cap how many turns it may take |
-| `/goal <condition>` | Shorthand for `/goal set <condition>` |
-| `/goal pause` | Stop the next turn, keep the condition and progress |
-| `/goal resume` | Start working again from where it paused |
-| `/goal edit [condition]` | Review or change the condition without losing progress |
-| `/goal clear` | Drop the goal entirely (`/goal unset` also works) |
+| `/goal` | 显示当前目标，或说明当前没有目标 |
+| `/goal show` | 与单独的 `/goal` 相同（`/goal status` 也可以） |
+| `/goal set <condition>` | 设置一条终点线，并立即开始推进 |
+| `/goal set --max-turns N <condition>` | 同上，但限制可用的轮次数量 |
+| `/goal <condition>` | `/goal set <condition>` 的简写 |
+| `/goal pause` | 停止下一轮，但保留条件与进度 |
+| `/goal resume` | 从暂停处继续推进 |
+| `/goal edit [condition]` | 在不丢失进度的情况下查看或修改条件 |
+| `/goal clear` | 彻底丢弃目标（`/goal unset` 也可以） |
 
-## Try it
+## 试一试
 
-Paste this into the interactive shell:
+把下面这行粘贴进交互式 Shell：
 
 ```text
 /goal set --max-turns 4 How many Windows users in the last 7 days? Prefer live PostHog if connected; otherwise draft the HogQL and end with one setup CTA. Do not ask whether to continue.
 ```
 
-OpenSRE confirms the goal and immediately starts on it:
+OpenSRE 会确认目标并立即开始执行：
 
 ```text
 ◎ /goal active · 0s · turn 0/4 · +0 tokens
@@ -43,22 +38,15 @@ OpenSRE confirms the goal and immediately starts on it:
 → next: condition runs as its own prompt turn (look for [N] ❯ below). /goal · pause · resume · edit · clear
 ```
 
-Setting a goal **starts the work** — you do not need to retype the condition as a
-prompt. The confirmation turn itself does not count against the budget, so the
-first real attempt is turn 1 of 4.
+设定目标即**开始执行**——你无需把条件重新输入一遍作为提示。确认轮本身不计入预算，所以第一次真正的尝试是第 1 轮（共 4 轮）。
 
 <Tip>
-  Write the condition the way you would brief a teammate: say what "done" looks
-  like, and say what to do when something is missing ("otherwise draft the query
-  and end with one setup CTA"). After every turn a separate small model reads
-  what OpenSRE reported and decides met, not yet, or impossible, so the finish
-  line has to be something the reply can show: a count, a table, a passing
-  check. Numbered steps in the condition become the checklist.
+  像给同事交代任务那样来写条件：说明"完成"是什么样子，并说明缺少东西时该怎么做（"否则就起草查询，并以一条设置引导（CTA）收尾"）。每一轮结束后，一个独立的小模型会读取 OpenSRE 汇报的内容，判定"已达成""尚未达成"还是"无法达成"，因此终点线必须是回复能够展示出来的东西：一个数字、一张表格，或一项通过的检查。条件中的编号步骤会成为核对清单。
 </Tip>
 
-## Watching progress
+## 查看进度
 
-Run `/goal` at any time:
+随时运行 `/goal`：
 
 ```text
 ◎ /goal active · 1m 12s · turn 2/4 · +18.4k tokens
@@ -66,28 +54,26 @@ Run `/goal` at any time:
   reason: waiting for an achieved signal
 ```
 
-| Part of the line | Meaning |
+| 行中的部分 | 含义 |
 | --- | --- |
-| `active` | Current state — see [How a goal ends](#how-a-goal-ends) |
-| `1m 12s` | Time since you set the goal |
-| `turn 2/4` | Turns used out of the budget |
-| `+18.4k tokens` | Tokens spent on this goal since you set it |
-| `condition` | The finish line you asked for |
-| `reason` | Why OpenSRE is still going, or why it stopped |
+| `active` | 当前状态——参见[目标如何结束](#目标如何结束) |
+| `1m 12s` | 距你设定目标经过的时间 |
+| `turn 2/4` | 已用轮数与预算之比 |
+| `+18.4k tokens` | 自设定目标以来在该目标上花费的 token |
+| `condition` | 你设定的终点线 |
+| `reason` | OpenSRE 仍在推进或已停止的原因 |
 
-When OpenSRE breaks the work into steps, `/goal` also prints a checklist with
-`[x]` for finished items and `→` marking the one it is on.
+当 OpenSRE 把工作拆分为步骤时，`/goal` 还会打印一份核对清单：已完成项标记 `[x]`，当前项用 `→` 标出。
 
-If no goal is set, you get an empty state instead:
+如果没有设定目标，你会看到空状态：
 
 ```text
 no active goal. Set one with /goal set <condition>.
 ```
 
-## Pause and resume
+## 暂停与恢复
 
-`/goal pause` stops the next turn from firing but keeps everything else —
-condition, turn count, and progress so far:
+`/goal pause` 会让下一轮不再触发，但保留其余一切——条件、轮次数以及目前的进度：
 
 ```text
 ◎ /goal paused · 2m 05s · turn 2/4 · +18.4k tokens
@@ -96,87 +82,72 @@ condition, turn count, and progress so far:
 paused. /goal · resume · edit · clear
 ```
 
-While paused you can still chat normally — OpenSRE answers your message and then
-stays put instead of continuing the goal. This is the way to ask a quick
-side question without losing your place.
+暂停期间你仍然可以正常聊天——OpenSRE 会回答你的消息，然后停在原地，而不是继续推进目标。这正是插问一个小问题而不丢失当前位置的方法。
 
-`/goal resume` picks the work back up from the same turn count:
+`/goal resume` 会从相同的轮次数继续推进工作：
 
 ```text
 /goal resume
 ```
 
-## Change the condition
+## 修改条件
 
-`/goal edit` rewrites the finish line in place, keeping the turns already spent.
-Use it when the goal was nearly right but you want to redirect it.
+`/goal edit` 会原地改写终点线，并保留已经花费的轮次。当目标方向大致正确、但你想调整方向时，就用它。
 
-In an interactive terminal, bare `/goal edit` opens the current condition for
-review. Enter edits the condition; **Save changes** applies it and Esc cancels.
-The turn budget stays unchanged. You can also supply the replacement directly:
+在交互式终端中，单独运行 `/goal edit` 会打开当前条件供你查看。回车键修改条件；**Save changes**（保存修改）应用更改，Esc 取消。轮次预算保持不变。你也可以直接给出替换后的条件：
 
 ```text
 /goal edit How many Windows users in the last 7 days, broken down by country?
 ```
 
-If the goal is active, the updated condition starts running right away. If it is
-paused, the text changes and it stays paused until you `/goal resume`. Conditions
-longer than 400 characters are shortened.
+如果目标处于活动状态，更新后的条件会立即开始执行。如果目标处于暂停状态，则只更新文本并保持暂停，直到你运行 `/goal resume`。超过 400 个字符的条件会被缩短。
 
-## Stop the goal
+## 停止目标
 
-| You want to | Do this |
+| 你想做什么 | 操作方式 |
 | --- | --- |
-| Take a break, keep the goal | `/goal pause` |
-| Interrupt the turn running right now | **Ctrl+C** |
-| Forget the goal completely | `/goal clear` |
+| 暂作休息，但保留目标 | `/goal pause` |
+| 中断正在运行的一轮 | **Ctrl+C** |
+| 彻底忘掉目标 | `/goal clear` |
 
-`/goal clear` prints `goal cleared.` and removes it — there is nothing left to
-resume.
+`/goal clear` 会打印 `goal cleared.` 并移除目标——再没有任何可以恢复的内容。
 
-## How a goal ends
+## 目标如何结束
 
-| State | What happened |
+| 状态 | 发生了什么 |
 | --- | --- |
-| `active` | Still working |
-| `paused` | You ran `/goal pause`, the goal made no progress for two turns and is waiting for your pick, or a turn failed (for example the model call was rejected). Fix the cause, then `/goal resume` |
-| `achieved` | The judge confirmed the condition from what OpenSRE did and reported, backed by at least one successful tool call |
-| `impossible` | The judge decided this session cannot meet the condition (missing access, contradicted facts). Read the reason, then set a different goal |
-| `budget_exhausted` | It used every turn without getting there — read the last reply, then set a narrower goal or raise `--max-turns` |
-| `cancelled` | You interrupted the run with **Ctrl+C** |
-| `cleared` | You ran `/goal clear` |
+| `active` | 仍在推进 |
+| `paused` | 你运行了 `/goal pause`；目标连续两轮没有进展、正在等待你选择；或者某一轮失败了（例如模型调用被拒绝）。先排除原因，再运行 `/goal resume` |
+| `achieved` | 评判（judge）根据 OpenSRE 实际执行和汇报的内容确认条件已达成，且至少有一次成功的工具调用作为依据 |
+| `impossible` | 评判（judge）判定本次会话无法满足条件（缺少权限，或事实相互矛盾）。阅读原因，然后设定一个不同的目标 |
+| `budget_exhausted` | 用尽了所有轮次仍未达成——阅读最后一条回复，然后设定一个更窄的目标，或调大 `--max-turns` |
+| `cancelled` | 你用 **Ctrl+C** 中断了运行 |
+| `cleared` | 你运行了 `/goal clear` |
 
-The turn budget defaults to **5** and exists so an impossible condition cannot
-loop forever. Raise it with `--max-turns` when the work genuinely needs more
-steps.
+轮次预算默认为 **5**，其存在是为了让无法达成的条件不会永远循环下去。当工作确实需要更多步骤时，用 `--max-turns` 调大它。
 
-## `/goal` vs `/work` vs `/loops`
+## `/goal`、`/work` 与 `/loops` 的对比
 
-| Use | When |
+| 用途 | 适用时机 |
 | --- | --- |
-| `/goal` | One question that needs several turns to answer, and you want OpenSRE to keep going by itself |
-| [`/work`](/platform/work-management) | A durable human todo list that outlives the session |
-| [`/loops`](/platform/cron) | A recurring prompt that runs on a schedule and delivers its result to Slack, Telegram, or the shell inbox |
+| `/goal` | 一个需要多轮才能回答的问题，而且你希望 OpenSRE 自主持续推进 |
+| [`/work`](/platform/work-management) | 一份比会话更持久的、由人来维护的待办清单 |
+| [`/loops`](/platform/cron) | 按计划周期运行的提示，并把结果投递到 Slack、Telegram 或 Shell 收件箱 |
 
-## Where goals live
+## 目标存放在哪里
 
-A goal belongs to the session it was set in and is restored with it, so a goal
-you set in the shell is still there after `/resume`.
+目标归属于设定它的会话，并随会话一起恢复，因此你在 Shell 中设定的目标在 `/resume` 之后依然存在。
 
-Goals are remembered in chat transports such as Slack and Telegram as well, and
-the same status line appears in the timeline while OpenSRE works. `/goal set`
-starts the condition on that turn — the same as the interactive shell — and
-continuation proceeds from there.
+在 Slack、Telegram 等聊天渠道中，目标同样会被记住，而且 OpenSRE 工作时，时间线上会出现同样的状态行。`/goal set` 会在当轮开始执行条件——与交互式 Shell 相同——并从那里继续推进。
 
 <Note>
-  After `/goal set`, OpenSRE begins the work immediately. You do not need a
-  follow-up message to start the first turn.
+  运行 `/goal set` 后，OpenSRE 会立即开始工作。你无需再发一条后续消息来启动第一轮。
 </Note>
 
-## Related docs
+## 相关阅读
 
-- [Interactive Shell Commands](/getting-started/interactive-shell-commands) — the full slash command reference
-- [Work Management](/platform/work-management) — `/work` durable todos
-- [Scheduled deliveries](/platform/cron) — `/loops` recurring prompts
-- [Session History](/platform/sessions) — how sessions persist and resume
-- [PostHog](/integrations/monitoring/posthog) — connect PostHog so product questions can run live
+- [交互式 Shell 命令](/getting-started/interactive-shell-commands)——完整的斜杠命令参考
+- [工作管理](/platform/work-management)——`/work` 持久待办
+- [定时投递](/platform/cron)——`/loops` 周期提示
+- [会话历史](/platform/sessions)——会话如何持久化与恢复
+- [PostHog](/integrations/monitoring/posthog)——连接 PostHog，让产品问题可以实时查询
