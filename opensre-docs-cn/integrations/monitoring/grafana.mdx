@@ -1,28 +1,28 @@
 ---
 title: "Grafana"
-description: "Connect Grafana so OpenSRE can query metrics, dashboards, and alerts"
+description: "连接 Grafana，让 OpenSRE 能够查询指标、仪表盘与告警"
 ---
 
-## Overview
+## 概述
 
-OpenSRE queries Grafana (Cloud or self-hosted) for logs, metrics, traces, alert rules, and annotations. For a local Minikube lab with Prometheus and a sample app, see [Extras](#extras).
+OpenSRE 会从 Grafana（Cloud 或自托管）查询日志、指标、追踪、告警规则和注解（annotation）。如果要搭建一个带 Prometheus 和示例应用的本地 Minikube 实验环境，请参见[附加内容](#附加内容)。
 
-## Prerequisites
+## 前提条件
 
-- Grafana instance URL (Cloud stack URL or self-hosted origin)
-- Service account token with read access — see [Credentials](#credentials)
+- Grafana 实例 URL（Cloud stack URL 或自托管地址）
+- 具有读权限的服务账户（service account）token——参见[凭据](#凭据)
 
-## Setup
+## 设置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup grafana
 ```
 
-Provide the instance URL and service account token when prompted.
+按提示输入实例 URL 和服务账户 token。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 GRAFANA_INSTANCE_URL=https://your-stack.grafana.net
@@ -31,16 +31,16 @@ GRAFANA_VERIFY_SSL=true                    # optional — set false only for loc
 GRAFANA_CA_BUNDLE=/path/to/internal-ca.pem # optional — internal CA
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `GRAFANA_INSTANCE_URL` | — | **Required.** Grafana base URL |
-| `GRAFANA_READ_TOKEN` | — | **Required.** Service account token |
-| `GRAFANA_VERIFY_SSL` | `true` | Set `false` to skip TLS verification (lab only) |
-| `GRAFANA_CA_BUNDLE` | — | PEM file for private CA (recommended for internal Grafana) |
+| `GRAFANA_INSTANCE_URL` | — | **必填**。Grafana 基础 URL |
+| `GRAFANA_READ_TOKEN` | — | **必填**。服务账户 token |
+| `GRAFANA_VERIFY_SSL` | `true` | 设为 `false` 可跳过 TLS 验证（仅限实验环境） |
+| `GRAFANA_CA_BUNDLE` | — | 私有 CA 的 PEM 文件（内部 Grafana 推荐使用） |
 
-For prod/staging pairs, use `GRAFANA_INSTANCES` — see [Multi-instance integrations](/platform/multi-instance-integrations).
+对于生产/预发成对部署的场景，请使用 `GRAFANA_INSTANCES`——参见[多实例集成](/platform/multi-instance-integrations)。
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
 ```json
 {
@@ -60,96 +60,96 @@ For prod/staging pairs, use `GRAFANA_INSTANCES` — see [Multi-instance integrat
 }
 ```
 
-### Option 4: Hosted web app (OpenSRE Cloud)
+### 方式 4：托管 Web 应用（OpenSRE Cloud）
 
 <Info>
-Hosted OpenSRE Cloud is **coming soon**. Until then, use the local CLI, environment variables, or persistent store above.
+托管的 OpenSRE Cloud **即将上线**。在此之前，请使用上文中的本地 CLI、环境变量或持久化存储。
 </Info>
 
-When available, organization-wide Grafana connectors will be configured in the hosted web app:
+上线后，组织级别的 Grafana 连接器将在托管 Web 应用中配置：
 
-1. In [app.opensre.com](https://app.opensre.com), go to **Integrations** → **Grafana**
-2. Enter a name, instance URL, and service account token
-3. Click **Save**
+1. 在 [app.opensre.com](https://app.opensre.com) 中，进入 **Integrations**（集成）→ **Grafana**
+2. 输入名称、实例 URL 和服务账户 token
+3. 点击 **Save**（保存）
 
 <Frame>
-  ![Connect Grafana](/images/connect_grafana.png)
+  ![连接 Grafana](/images/connect_grafana.png)
 </Frame>
 
-### Self-signed or internal CA certificates
+### 自签名或内部 CA 证书
 
-If Grafana uses a certificate signed by an internal CA, `opensre integrations setup grafana` prompts for:
+如果 Grafana 使用由内部 CA 签发的证书，`opensre integrations setup grafana` 会提示：
 
-| Prompt | When to use it |
+| 提示项 | 使用时机 |
 | --- | --- |
-| **Verify SSL certificate?** | Answer `No` only for local/lab instances (skips TLS verification) |
-| **Path to CA bundle for SSL verification** | Point at a PEM file with your internal CA — keeps full TLS checks; preferred for real internal Grafana |
+| **Verify SSL certificate?**（是否验证 SSL 证书？） | 仅对本地/实验环境实例回答 `No`（跳过 TLS 验证） |
+| **Path to CA bundle for SSL verification**（用于 SSL 验证的 CA bundle 路径） | 指向包含内部 CA 的 PEM 文件——保留完整的 TLS 校验；真实的内部 Grafana 推荐这种方式 |
 
-You can also set these in `.env`:
+也可以在 `.env` 中设置：
 
-| Variable | Purpose |
+| 变量 | 用途 |
 | --- | --- |
 | `GRAFANA_VERIFY_SSL` | `true` / `false` |
-| `GRAFANA_CA_BUNDLE` | Path to a PEM CA bundle |
+| `GRAFANA_CA_BUNDLE` | PEM 格式 CA bundle 的路径 |
 
-## Credentials
+## 凭据
 
-Create a Grafana service account token with read access. See [Grafana service account tokens](https://grafana.com/docs/grafana/latest/administration/service-accounts/#add-a-token-to-a-service-account-in-grafana).
+创建一个具有读权限的 Grafana 服务账户 token。参见 [Grafana 服务账户 token](https://grafana.com/docs/grafana/latest/administration/service-accounts/#add-a-token-to-a-service-account-in-grafana)。
 
-1. In Grafana, open **Administration** → **Service accounts** (or your stack’s equivalent).
-2. Create a service account with read access to the datasources you want OpenSRE to query.
-3. Add a token to that service account and copy it (shown once).
+1. 在 Grafana 中，打开 **Administration**（管理）→ **Service accounts**（服务账户）（或你所在 stack 的对应入口）。
+2. 创建一个服务账户，并对希望 OpenSRE 查询的数据源（datasource）授予读权限。
+3. 为该服务账户添加一个 token 并复制（仅显示一次）。
 
-Use this value as `GRAFANA_READ_TOKEN` (CLI prompt: service account token).
+将此值用作 `GRAFANA_READ_TOKEN`（CLI 提示项：服务账户 token）。
 
-## Tools
+## 工具
 
-| Tool | Use it for |
+| 工具 | 用途 |
 | --- | --- |
-| `query_grafana_logs` | Loki log streams for a known `service_name` |
-| `query_grafana_metrics` | Mimir / Prometheus-style metrics |
-| `query_grafana_traces` | Tempo traces through the Grafana datasource proxy |
-| `query_grafana_alert_rules` | Alert rule configuration and thresholds |
-| `query_grafana_service_names` | Discover Loki `service_name` labels before querying logs |
+| `query_grafana_logs` | 查询已知 `service_name` 的 Loki 日志流 |
+| `query_grafana_metrics` | Mimir / Prometheus 风格的指标 |
+| `query_grafana_traces` | 通过 Grafana 数据源代理查询 Tempo 追踪 |
+| `query_grafana_alert_rules` | 告警规则的配置与阈值 |
+| `query_grafana_service_names` | 在查询日志前先发现 Loki 的 `service_name` 标签 |
 
-Deployment and config-change markers are covered on [Grafana Annotations](/integrations/monitoring/grafana_annotations). For standalone Tempo (no Grafana proxy), see [Grafana Tempo](/integrations/monitoring/tempo).
+部署与配置变更标记请参见 [Grafana 注解](/integrations/monitoring/grafana_annotations)。对于独立部署的 Tempo（不经 Grafana 代理），参见 [Grafana Tempo](/integrations/monitoring/tempo)。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify grafana
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **TLS / certificate errors** | For lab only, set `GRAFANA_VERIFY_SSL=false`. For internal Grafana, set `GRAFANA_CA_BUNDLE` to a PEM with your CA (preferred). |
-| **Auth failures** | Confirm the service account token is valid and has read access to the target datasources. |
-| **Multiple Grafana stacks** | Use `GRAFANA_INSTANCES` — see [Multi-instance integrations](/platform/multi-instance-integrations). |
+| **TLS / 证书错误** | 实验环境可设置 `GRAFANA_VERIFY_SSL=false`。对于内部 Grafana，建议将 `GRAFANA_CA_BUNDLE` 指向包含你 CA 的 PEM 文件（推荐）。 |
+| **认证失败** | 确认服务账户 token 有效，并对目标数据源具有读权限。 |
+| **多个 Grafana stack** | 使用 `GRAFANA_INSTANCES`——参见[多实例集成](/platform/multi-instance-integrations)。 |
 
-## Security
+## 安全
 
-- Prefer a dedicated service account token with read-only access.
-- Prefer `GRAFANA_CA_BUNDLE` over disabling TLS verification for real internal Grafana.
-- Set `GRAFANA_VERIFY_SSL=false` only for local/lab instances.
-- Store tokens in `.env` or your secret manager — not in source control.
+- 优先使用具有只读权限的专用服务账户 token。
+- 对于真实的内部 Grafana，应优先使用 `GRAFANA_CA_BUNDLE`，而不是禁用 TLS 验证。
+- 仅对本地/实验环境实例设置 `GRAFANA_VERIFY_SSL=false`。
+- 将 token 保存在 `.env` 或你的密钥管理工具中——不要提交到版本控制。
 
-## Extras
+## 附加内容
 
-### Local Grafana setup (Minikube example)
+### 本地 Grafana 环境搭建（Minikube 示例）
 
-Use this lab to run Grafana, Prometheus, and a sample app locally, then connect OpenSRE.
+使用这个实验环境在本地运行 Grafana、Prometheus 和一个示例应用，然后接入 OpenSRE。
 
-#### Steps
+#### 步骤
 
-1. Start Minikube:
+1. 启动 Minikube：
 
    ```bash
    minikube start
    ```
 
-2. Add Helm repositories and update:
+2. 添加 Helm 仓库并更新：
 
    ```bash
    helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
@@ -157,46 +157,46 @@ Use this lab to run Grafana, Prometheus, and a sample app locally, then connect 
    helm repo update
    ```
 
-3. Install the kube-prometheus stack:
+3. 安装 kube-prometheus stack：
 
    ```bash
    kubectl create namespace monitoring
    helm install kube-stack prometheus-community/kube-prometheus-stack -n monitoring
    ```
 
-4. Install the podinfo sample app:
+4. 安装 podinfo 示例应用：
 
    ```bash
    kubectl create namespace podinfo
    helm install podinfo podinfo/podinfo -n podinfo --set serviceMonitor.enabled=true
    ```
 
-5. (Optional) Check pods:
+5. （可选）查看 Pod：
 
    ```bash
    kubectl -n podinfo get pods
    kubectl -n monitoring get pods
    ```
 
-6. Port-forward podinfo (separate terminal):
+6. 为 podinfo 建立端口转发（在单独的终端中）：
 
    ```bash
    kubectl -n podinfo port-forward deploy/podinfo 8080:9898
    ```
 
-7. Port-forward Prometheus (separate terminal):
+7. 为 Prometheus 建立端口转发（在单独的终端中）：
 
    ```bash
    kubectl -n monitoring port-forward svc/kube-stack-kube-prometheus-prometheus 9090:9090
    ```
 
-8. Port-forward Grafana on all interfaces (separate terminal):
+8. 在所有网络接口上为 Grafana 建立端口转发（在单独的终端中）：
 
    ```bash
    kubectl -n monitoring port-forward --address 0.0.0.0 svc/kube-stack-grafana 3000:80
    ```
 
-9. Allow Prometheus to scrape podinfo ServiceMonitors:
+9. 允许 Prometheus 抓取 podinfo 的 ServiceMonitor：
 
    ```bash
    kubectl patch prometheus kube-stack-kube-prometheus-prometheus \
@@ -210,60 +210,58 @@ Use this lab to run Grafana, Prometheus, and a sample app locally, then connect 
    ```
 
    <Warning>
-   A JSON **merge** patch (`--type=merge`) with `{}` for a nested object field is a
-   no-op, not a replacement -- RFC 7396 merge-patch semantics only remove keys set to
-   `null`; an empty object leaves the existing `matchLabels: {release: kube-stack}`
-   in place, so podinfo's ServiceMonitor (which carries no such label) never gets
-   scraped and this step silently does nothing. Confirmed live: `kubectl patch
-   --type=merge` here reports `"patched (no change)"`, and `podinfo` never appears
-   in `http://localhost:9090/api/v1/targets` until switched to `--type=json` with an
-   explicit `replace` operation.
+   对嵌套对象字段使用 `{}` 的 JSON **merge** 补丁（`--type=merge`）是空操作，而不是替换——RFC 7396
+   merge-patch 语义只会移除值为 `null` 的键；空对象会保留已有的
+   `matchLabels: {release: kube-stack}`，因此不带该标签的 podinfo ServiceMonitor
+   永远不会被抓取，这一步会静默失效。已实测验证：此处 `kubectl patch --type=merge`
+   会返回 `"patched (no change)"`，且在改用 `--type=json` 并显式执行 `replace`
+   操作之前，`podinfo` 永远不会出现在 `http://localhost:9090/api/v1/targets` 中。
    </Warning>
 
-#### Grafana credentials
+#### Grafana 凭据
 
-Get the admin password:
+获取管理员密码：
 
 ```bash
 kubectl get secret kube-stack-grafana --namespace monitoring -o jsonpath="{.data.admin-password}" | base64 --decode ; echo
 ```
 
-Username is `admin`; password is the command output.
+用户名为 `admin`，密码为该命令的输出。
 
-#### Access
+#### 访问入口
 
-| Service | URL |
+| 服务 | URL |
 | --- | --- |
 | podinfo | [http://localhost:8080](http://localhost:8080) |
 | Prometheus | [http://localhost:9090](http://localhost:9090) |
 | Grafana | [http://localhost:3000](http://localhost:3000) |
 
-#### Simulate load
+#### 模拟负载
 
 ```bash
 while true; do curl -s http://localhost:8080/status/500 >/dev/null; sleep 1; done &
 while true; do curl -s http://localhost:8080/delay/5 >/dev/null; sleep 1; done &
 ```
 
-#### Sample Grafana queries
+#### Grafana 查询示例
 
-Request rate by status:
+按状态划分的请求速率：
 
 ```promql
 sum(rate(http_requests_total{job="podinfo"}[1m])) by (status)
 ```
 
-p95 latency:
+p95 延迟：
 
 ```promql
 histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job="podinfo"}[1m])) by (le))
 ```
 
 <Frame>
-  ![Spike in Error Rate in Grafana](/images/grafana-prometheus-visualisation.png)
+  ![Grafana 中的错误率飙升](/images/grafana-prometheus-visualisation.png)
 </Frame>
 
-#### Prometheus alert for high error rate
+#### 高错误率的 Prometheus 告警
 
 ```bash
 kubectl apply -f - <<'YAML'
@@ -288,15 +286,15 @@ spec:
 YAML
 ```
 
-The alert fires after about 30 seconds of elevated errors. Check [http://localhost:9090/alerts](http://localhost:9090/alerts).
+错误率升高约 30 秒后告警会触发。可查看 [http://localhost:9090/alerts](http://localhost:9090/alerts)。
 
 <Frame>
-  ![Prometheus Alert Firing](/images/prometheus-alert-firing.png)
+  ![Prometheus 告警触发中](/images/prometheus-alert-firing.png)
 </Frame>
 
-#### Connect OpenSRE to the lab Grafana
+#### 将 OpenSRE 接入实验环境的 Grafana
 
-1. Get your machine's LAN IP:
+1. 获取你机器的局域网 IP：
 
    ```bash
    hostname -I | awk '{print $1}' # Linux
@@ -305,34 +303,33 @@ The alert fires after about 30 seconds of elevated errors. Check [http://localho
    # Replace "Wi-Fi" with your interface name if needed.
    ```
 
-2. Create a Grafana service account token ([Grafana docs](https://grafana.com/docs/grafana/latest/administration/service-accounts/#add-a-token-to-a-service-account-in-grafana)).
+2. 创建一个 Grafana 服务账户 token（参见 [Grafana 文档](https://grafana.com/docs/grafana/latest/administration/service-accounts/#add-a-token-to-a-service-account-in-grafana)）。
 
-3. Run setup and enter:
+3. 运行配置并输入：
 
    ```bash
    opensre integrations setup grafana
    ```
 
-   | Prompt | Value |
+   | 提示项 | 取值 |
    | --- | --- |
-   | Instance URL | `http://<LAN_IP_ADDRESS>:3000` |
-   | Service account token | Token from step 2 |
+   | Instance URL（实例 URL） | `http://<LAN_IP_ADDRESS>:3000` |
+   | Service account token（服务账户 token） | 步骤 2 中获取的 token |
 
-   For local/lab TLS issues, set `GRAFANA_VERIFY_SSL=false` or answer the SSL prompts as described in [Setup](#setup).
+   如果本地/实验环境出现 TLS 问题，可设置 `GRAFANA_VERIFY_SSL=false`，或按[设置](#设置)所述回答 SSL 相关提示。
 
    <Frame>
-     ![Successful Grafana Integration with OpenSRE](/images/successful-grafana-opensre-integration.png)
+     ![Grafana 与 OpenSRE 集成成功](/images/successful-grafana-opensre-integration.png)
    </Frame>
 
-### Add Loki and Tempo for full tool coverage
+### 添加 Loki 与 Tempo 以获得完整工具覆盖
 
-The steps above give OpenSRE working metrics querying and (once a rule/annotation
-exists) alert-rule and annotation querying, but log search, service-name discovery, and
-trace querying need Loki and Tempo datasources, which this lab doesn't install by default.
-Verified live: without them, those three capabilities return
-`"Loki datasource not found"` / `"Tempo datasource not found"`, not real data.
+上面的步骤已让 OpenSRE 可以进行指标查询，以及（在存在规则/注解之后的）告警规则与注解查询，
+但日志搜索、服务名发现和追踪查询需要 Loki 与 Tempo 数据源，而这个实验环境默认并不安装它们。
+已实测验证：缺少它们时，这三项能力会返回
+`"Loki datasource not found"` / `"Tempo datasource not found"`，而不是真实数据。
 
-1. Add the Grafana chart repo and install Loki (bundled with Promtail) and Tempo:
+1. 添加 Grafana chart 仓库并安装 Loki（随附 Promtail）与 Tempo：
 
    ```bash
    helm repo add grafana https://grafana.github.io/helm-charts
@@ -343,7 +340,7 @@ Verified live: without them, those three capabilities return
    kubectl -n monitoring wait --for=condition=Ready pods -l "app.kubernetes.io/name=tempo" --timeout=180s
    ```
 
-2. Register both as Grafana datasources (the chart doesn't auto-provision them):
+2. 将两者注册为 Grafana 数据源（chart 不会自动预置它们）：
 
    ```bash
    GRAFANA_PW=$(kubectl get secret kube-stack-grafana --namespace monitoring \
@@ -359,20 +356,18 @@ Verified live: without them, those three capabilities return
    ```
 
 <Warning>
-Promtail's default relabeling produces `job`/`namespace`/`pod`/`app` labels on log
-streams, and the ServiceMonitor stack's default metric labels are `job`/`service` --
-neither includes a `service_name` label. Log search and service-name discovery both
-query Loki's `service_name` label specifically, and metrics querying filters on the same
-label when a service name is passed, so all three return empty against an unmodified
-stack even though the underlying log/metric data is present. Confirmed live: a Loki label query and a
-`service_name="podinfo"` Mimir query both returned nothing until the two relabelings
-below were added; a real user's own services will hit the same gap unless they already
-emit or relabel a `service_name` label.
+Promtail 默认的 relabel 会在日志流上产生 `job`/`namespace`/`pod`/`app` 标签，而
+ServiceMonitor stack 的默认指标标签是 `job`/`service`——两者都不包含 `service_name`
+标签。日志搜索和服务名发现都专门查询 Loki 的 `service_name` 标签，指标查询在传入服务名时
+也按同一标签过滤，因此在未改造的 stack 上这三项都会返回空，尽管底层的日志/指标数据其实存在。
+已实测验证：在添加下面两个 relabel 之前，Loki 标签查询和 `service_name="podinfo"` 的
+Mimir 查询都返回空；真实用户自己的服务也会遇到同样的缺口，除非它们已经输出或 relabel 出
+`service_name` 标签。
 </Warning>
 
-3. Add a `service_name` relabel to Promtail (derived from the pod's
-   `app.kubernetes.io/name` label) by upgrading the release with an extra
-   relabel config alongside Promtail's defaults:
+3. 为 Promtail 添加一个 `service_name` relabel（取自 Pod 的
+   `app.kubernetes.io/name` 标签），做法是在升级 release 时附加一段额外的
+   relabel 配置，与 Promtail 的默认配置并存：
 
    ```bash
    cat > /tmp/promtail-values.yaml << 'EOF'
@@ -411,18 +406,16 @@ emit or relabel a `service_name` label.
    ```
 
    <Warning>
-   Keep the heredoc terminator (`EOF`) flush against the left margin, not indented to
-   match this list item -- `<<'EOF'` requires an exact, unindented match to end the
-   here-document. An indented closing line is swallowed as YAML content instead of
-   ending the file, and the `helm upgrade` line after it gets swallowed too, silently
-   turning into dead text inside the values file instead of running. Confirmed live
-   by copy-pasting an indented version of this exact block.
+   heredoc 终止符（`EOF`）必须顶格写在左边界，不要为了对齐这个列表项而缩进——
+   `<<'EOF'` 要求精确、无缩进的匹配才能结束 here-document。缩进的结束行会被当作
+   YAML 内容吞掉而不是结束文件，其后的 `helm upgrade` 行也会被吞掉，静默变成
+   values 文件里的死文本而不被执行。已通过复制粘贴缩进版本的这个代码块实测验证。
    </Warning>
 
-4. Enable request tracing on podinfo -- it ships an OpenTelemetry exporter but keeps
-   it disabled until both `--otel-service-name` and an OTLP endpoint are set (the
-   chart's `extraEnvs` alone is not enough; confirmed via `podinfo --help`, which
-   states tracing is disabled unless `--otel-service-name` is set):
+4. 为 podinfo 启用请求追踪——它自带 OpenTelemetry exporter，但在同时设置
+   `--otel-service-name` 和 OTLP endpoint 之前保持禁用（仅靠 chart 的
+   `extraEnvs` 不够；已通过 `podinfo --help` 确认，其说明指出只有设置了
+   `--otel-service-name` 才会启用追踪）：
 
    ```bash
    cat > /tmp/podinfo-tracing-values.yaml << 'EOF'
@@ -438,12 +431,12 @@ emit or relabel a `service_name` label.
    kubectl -n podinfo wait --for=condition=Ready pods --all --timeout=60s
    ```
 
-   The upgrade replaces the podinfo pod, so re-run the port-forward from
-   [Steps](#steps) (step 6) if it's still attached to the old pod.
+   升级会替换 podinfo Pod，因此如果端口转发仍挂在旧 Pod 上，请按
+   [步骤](#步骤)（第 6 步）重新执行端口转发。
 
-5. Add the same `service_name` relabel to the podinfo ServiceMonitor for metrics
-   (`kubectl patch` here, since the podinfo chart doesn't expose `metricRelabelings`
-   as a values key):
+5. 为 podinfo 的 ServiceMonitor 添加相同的 `service_name` relabel 以用于指标
+   （这里用 `kubectl patch`，因为 podinfo chart 没有把 `metricRelabelings`
+   暴露为 values 键）：
 
    ```bash
    kubectl patch servicemonitor podinfo -n podinfo --type=json -p '[{
@@ -454,22 +447,21 @@ emit or relabel a `service_name` label.
    ```
 
    <Warning>
-   Do this **after** the tracing upgrade above, not before. `helm upgrade` re-applies
-   the ServiceMonitor via server-side apply; if `kubectl patch` already owns
-   `.spec.endpoints` from a prior patch, a later `helm upgrade podinfo` fails with
-   `Apply failed with 1 conflict: conflict with "kubectl-patch"`. Confirmed live by
-   running these two steps in the opposite order.
+   请在上面启用追踪的升级**之后**执行这一步，而不是之前。`helm upgrade` 会通过
+   server-side apply 重新应用 ServiceMonitor；如果 `kubectl patch` 已通过先前的
+   patch 拥有了 `.spec.endpoints`，之后的 `helm upgrade podinfo` 会失败并报
+   `Apply failed with 1 conflict: conflict with "kubectl-patch"`。已通过按相反顺序
+   执行这两步实测验证。
    </Warning>
 
-6. Generate some traffic so there's real data for every tool, then confirm each
-   datasource actually has it:
+6. 生成一些流量，让每个工具都有真实数据可查，然后确认每个数据源确实拿到了数据：
 
    ```bash
    for i in $(seq 1 10); do curl -s http://localhost:8080/ >/dev/null; done
    for i in $(seq 1 5); do curl -s http://localhost:8080/status/500 >/dev/null; done
    ```
 
-### Ask the agent
+### 询问智能体
 
 ```bash
 opensre integrations verify grafana
@@ -481,24 +473,22 @@ grafana │ local env │ ✓ passed │ Connected to http://localhost:3000 and
         │           │          │ discovered loki, prometheus, tempo datasources.
 ```
 
-Then start `opensre` and ask about the failing app from [Steps](#steps), e.g.
+然后启动 `opensre`，针对[步骤](#步骤)中那个出问题的应用提问，例如
 *Why is podinfo's error rate high? Check Grafana logs, metrics, and traces.*
+（为什么 podinfo 的错误率偏高？请检查 Grafana 的日志、指标和追踪。）
 
-All 6 registered tools return real data against this lab once the datasources and
-relabelings above are in place -- confirmed by direct calls to each tool: metrics
-querying (real `http_requests_total` series, `service_name="podinfo"`), log search (real
-podinfo log lines), trace querying (real spans like `GET /status/{code:[0-9]+}` from the
-generated load), service-name discovery (`["podinfo", ...]`), alert-rule querying (the
-rule created via `/api/v1/provisioning/alert-rules` below), and annotation querying (an
-annotation created via `/api/annotations`).
+只要上述数据源和 relabel 就绪，全部 6 个已注册工具在这个实验环境中都能返回真实数据——
+已通过对每个工具的直接调用确认：指标查询（真实的 `http_requests_total` 序列，
+`service_name="podinfo"`）、日志搜索（真实的 podinfo 日志行）、追踪查询（来自所生成流量
+的真实 span，例如 `GET /status/{code:[0-9]+}`）、服务名发现（`["podinfo", ...]`）、
+告警规则查询（下文通过 `/api/v1/provisioning/alert-rules` 创建的规则）以及注解查询
+（通过 `/api/annotations` 创建的注解）。
 
 <Info>
-Alert-rule and annotation querying use Grafana's own
-alerting/annotation APIs, not the raw `PrometheusRule` CRD from
-[Prometheus alert for high error rate](#prometheus-alert-for-high-error-rate) -- that
-CRD is evaluated by Prometheus itself and never becomes a Grafana-managed rule.
-To exercise these two tools with real data, create a rule and annotation through
-Grafana directly, for example:
+告警规则查询和注解查询使用的是 Grafana 自身的告警/注解 API，而不是
+[高错误率的 Prometheus 告警](#高错误率的-prometheus-告警)中那个原始的
+`PrometheusRule` CRD——该 CRD 由 Prometheus 自行评估，永远不会成为 Grafana
+托管的规则。要用真实数据练习这两个工具，请直接通过 Grafana 创建规则和注解，例如：
 
 ```bash
 GRAFANA_PW=$(kubectl get secret kube-stack-grafana --namespace monitoring \
@@ -528,11 +518,11 @@ curl -s -X POST -H "Content-Type: application/json" \
 ```
 </Info>
 
-### Teardown
+### 拆除环境
 
 ```bash
 kind delete cluster --name grafana-lab   # or: minikube delete
 ```
 
-If you started separate port-forward terminals per [Steps](#steps), `Ctrl-C` each one
-first (deleting the cluster also kills them, but not always cleanly on every platform).
+如果你按照[步骤](#步骤)为端口转发单独开了终端，请先逐个按 `Ctrl-C` 结束它们
+（删除集群也会终止这些进程，但在某些平台上未必能干净地退出）。

@@ -1,32 +1,32 @@
 ---
 title: "Better Stack Telemetry"
-description: "Connect Better Stack so OpenSRE can pull log evidence from your Telemetry sources"
+description: "连接 Better Stack，让 OpenSRE 从你的 Telemetry 源拉取日志证据"
 ---
 
-## Overview
+## 概览
 
-OpenSRE uses Better Stack's ClickHouse SQL Query API to read log evidence. It queries the configured source via `remote(<source>_logs)` for recent rows and `s3Cluster(primary, <source>_s3)` for historical rows, bounded by the incident time window.
+OpenSRE 使用 Better Stack 的 ClickHouse SQL Query API 读取日志证据。它通过 `remote(<source>_logs)` 查询已配置源的近期行，通过 `s3Cluster(primary, <source>_s3)` 查询历史行，并以事件时间窗口为边界。
 
-## Prerequisites
+## 前提条件
 
-- A Better Stack account with at least one **Telemetry source** collecting logs
-- A **ClickHouse HTTP client** credential pair (username + password) generated from the dashboard
-- The **region-specific query endpoint** for your workspace (for example `https://eu-nbg-2-connect.betterstackdata.com`)
-- Network access from the OpenSRE environment to that endpoint over HTTPS
+- 一个 Better Stack 账户，其中至少有一个正在收集日志的 **Telemetry source**（遥测源）
+- 从仪表盘生成的 **ClickHouse HTTP client** 凭据对（用户名 + 密码）
+- 你的工作区对应的**区域专属查询端点**（例如 `https://eu-nbg-2-connect.betterstackdata.com`）
+- OpenSRE 环境可通过 HTTPS 访问该端点
 
-## Setup
+## 配置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup betterstack
 ```
 
-You will be prompted for the query endpoint, username, password, and an optional comma-separated list of source IDs (planner hint).
+命令会依次提示输入查询端点、用户名、密码，以及可选的以逗号分隔的源 ID 列表（供规划器参考）。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
-Add to your `.env`:
+添加到你的 `.env`：
 
 ```bash
 BETTERSTACK_QUERY_ENDPOINT=https://eu-nbg-2-connect.betterstackdata.com
@@ -35,16 +35,16 @@ BETTERSTACK_PASSWORD=<clickhouse-http-password>
 BETTERSTACK_SOURCES=t123456_myapp,t123456_gateway
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `BETTERSTACK_QUERY_ENDPOINT` | — | **Required.** Region-specific SQL API host (for example `https://eu-nbg-2-connect.betterstackdata.com`) |
-| `BETTERSTACK_USERNAME` | — | **Required.** Username from **Connect ClickHouse HTTP client** |
-| `BETTERSTACK_PASSWORD` | — | **Required.** Password from the same dashboard flow |
-| `BETTERSTACK_SOURCES` | _(empty)_ | Optional comma-separated list of **base source IDs** (for example `t123456_myapp`). The integration appends `_logs` / `_s3` internally. If omitted, the planner must derive the source from alert metadata (via a `betterstack_source` annotation) |
+| `BETTERSTACK_QUERY_ENDPOINT` | — | **必填。** 区域专属的 SQL API 主机（例如 `https://eu-nbg-2-connect.betterstackdata.com`） |
+| `BETTERSTACK_USERNAME` | — | **必填。** 来自 **Connect ClickHouse HTTP client**（连接 ClickHouse HTTP 客户端）的用户名 |
+| `BETTERSTACK_PASSWORD` | — | **必填。** 同一仪表盘流程中的密码 |
+| `BETTERSTACK_SOURCES` | _（空）_ | 可选的以逗号分隔的**基础源 ID** 列表（例如 `t123456_myapp`）。集成会在内部追加 `_logs` / `_s3`。若省略，规划器必须从告警元数据推导源（通过 `betterstack_source` 注解） |
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
-Credentials are persisted to `~/.opensre/integrations.json` with `0o600` permissions:
+凭据会以 `0o600` 权限持久化到 `~/.opensre/integrations.json`：
 
 ```json
 {
@@ -65,65 +65,65 @@ Credentials are persisted to `~/.opensre/integrations.json` with `0o600` permiss
 }
 ```
 
-## Credentials
+## 凭据
 
-From the Better Stack dashboard:
+在 Better Stack 仪表盘中：
 
-1. Open **Telemetry** and pick the source you want OpenSRE to query.
-2. In the source sidebar, open **Integrations** → **Connect ClickHouse HTTP client**.
-3. Copy the generated **username**, **password**, and **query endpoint**. The endpoint's subdomain encodes the region (for example `eu-nbg-2-connect`, `us-connect`).
-4. The **base source ID** (for example `t123456_myapp`) is shown above the integration panel and is the value to supply for `BETTERSTACK_SOURCES`. Use the base name only — OpenSRE appends `_logs` and `_s3` internally.
+1. 打开 **Telemetry**（遥测）并选择你想让 OpenSRE 查询的源。
+2. 在源侧边栏中，打开 **Integrations**（集成）→ **Connect ClickHouse HTTP client**（连接 ClickHouse HTTP 客户端）。
+3. 复制生成的 **username**（用户名）、**password**（密码）与 **query endpoint**（查询端点）。端点的子域名编码了区域（例如 `eu-nbg-2-connect`、`us-connect`）。
+4. **基础源 ID**（例如 `t123456_myapp`）显示在集成面板上方，即 `BETTERSTACK_SOURCES` 应填的值。只填基础名——OpenSRE 会在内部追加 `_logs` 和 `_s3`。
 
-## Tools
+## 工具
 
-OpenSRE exposes one tool against a Better Stack source:
+OpenSRE 针对 Better Stack 源仅暴露一个工具：
 
 ### `query_betterstack_logs`
 
-Returns `(dt, raw)` pairs by UNIONing:
+通过 UNION 返回 `(dt, raw)` 对：
 
-- Recent rows from `remote(<source>_logs)`
-- Historical rows from `s3Cluster(primary, <source>_s3) WHERE _row_type = 1`
+- 来自 `remote(<source>_logs)` 的近期行
+- 来自 `s3Cluster(primary, <source>_s3) WHERE _row_type = 1` 的历史行
 
-Arguments the planner supplies:
+规划器（planner）提供的参数：
 
-| Argument | Default | Description |
+| 参数 | 默认值 | 说明 |
 | --- | --- | --- |
-| `source` | first configured `sources` entry | Base identifier (for example `t123456_myapp`) |
-| `since` / `until` | — | ISO-8601 timestamps that bound the `dt` column; typically derived from the alert window |
-| `limit` | `500` | Row cap |
+| `source` | 首个已配置的 `sources` 条目 | 基础标识符（例如 `t123456_myapp`） |
+| `since` / `until` | — | 约束 `dt` 列的 ISO-8601 时间戳；通常取自告警时间窗口 |
+| `limit` | `500` | 行数上限 |
 
-All queries run with `FORMAT JSONEachRow` and `output_format_pretty_row_numbers=0`. Source names are validated against `^[A-Za-z0-9_]+$` to prevent identifier injection.
+所有查询都使用 `FORMAT JSONEachRow` 和 `output_format_pretty_row_numbers=0` 运行。源名会按 `^[A-Za-z0-9_]+$` 校验，以防标识符注入。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify betterstack
 ```
 
-Expected output:
+预期输出：
 
 ```
 SERVICE       SOURCE      STATUS   DETAIL
 betterstack   store       passed   Connected to Better Stack SQL API at https://eu-nbg-2-connect.betterstackdata.com
 ```
 
-The verify step issues a cheap probe (`SELECT 1 FORMAT JSONEachRow`) against the configured endpoint using the stored credentials.
+验证步骤会用已存储的凭据向配置的端点发起一次轻量探测（`SELECT 1 FORMAT JSONEachRow`）。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **Authentication failed (401)** | Regenerate credentials via the dashboard's **Connect ClickHouse HTTP client** flow; confirm `BETTERSTACK_USERNAME` / `BETTERSTACK_PASSWORD` match exactly. |
-| **Endpoint not found / DNS error** | The region subdomain is wrong. Copy the endpoint directly from the dashboard (for example `eu-nbg-2-connect`, `us-connect`, `eu-fsn-3-connect`). |
-| **`invalid source name` error on query** | The `source` argument contains characters outside `[A-Za-z0-9_]`. Use the base ID shown in the dashboard — no dashes, no quotes, no whitespace. |
-| **Empty result set for a known-busy source** | Check that the alert window (`since` / `until`) actually overlaps with the source's `dt` range; historical rows older than recent retention live in `s3Cluster(primary, <source>_s3)`. |
-| **`planner did not configure a source` error** | Either set `BETTERSTACK_SOURCES`, or ensure the alert payload includes a `betterstack_source` annotation. |
+| **认证失败（401）** | 通过仪表盘的 **Connect ClickHouse HTTP client**（连接 ClickHouse HTTP 客户端）流程重新生成凭据；确认 `BETTERSTACK_USERNAME` / `BETTERSTACK_PASSWORD` 与其完全一致。 |
+| **端点未找到 / DNS 报错** | 区域子域名有误。请直接从仪表盘复制端点（例如 `eu-nbg-2-connect`、`us-connect`、`eu-fsn-3-connect`）。 |
+| **查询时报 `invalid source name` 错误** | `source` 参数包含 `[A-Za-z0-9_]` 之外的字符。请使用仪表盘显示的基础 ID——不带连字符、引号或空白字符。 |
+| **明知繁忙的源却返回空结果集** | 检查告警窗口（`since` / `until`）是否确实与该源的 `dt` 范围有交集；早于近期保留期的历史行存放在 `s3Cluster(primary, <source>_s3)` 中。 |
+| **报 `planner did not configure a source` 错误** | 要么设置 `BETTERSTACK_SOURCES`，要么确保告警负载包含 `betterstack_source` 注解。 |
 
-## Security
+## 安全
 
-- Use a **dedicated ClickHouse HTTP client credential** for OpenSRE — not your personal dashboard login.
-- Keep the credential pair out of source control — use `.env` or the persistent store (`~/.opensre/integrations.json`).
-- The integration is **read-only**: OpenSRE only issues `SELECT` statements against `remote(...)` and `s3Cluster(...)` table functions.
-- Source identifiers are allowlisted against `^[A-Za-z0-9_]+$` before being interpolated into SQL, preventing identifier-injection attacks from the alert payload.
-- Rotate credentials periodically via the Better Stack dashboard.
+- 为 OpenSRE 使用**专用的 ClickHouse HTTP client 凭据**——不要用你的个人仪表盘登录。
+- 凭据对不要提交到版本控制——使用 `.env` 或持久化存储（`~/.opensre/integrations.json`）。
+- 该集成是**只读**的：OpenSRE 只会针对 `remote(...)` 和 `s3Cluster(...)` 表函数发出 `SELECT` 语句。
+- 源标识符在插入 SQL 前会按 `^[A-Za-z0-9_]+$` 白名单校验，防止来自告警负载的标识符注入攻击。
+- 定期通过 Better Stack 仪表盘轮换凭据。

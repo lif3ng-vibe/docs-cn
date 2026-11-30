@@ -30,7 +30,7 @@
 | B4 | Shell 3：getting-started/interactive-shell-commands（62K 独占）、interactive-shell-assistant、goals | ✅（3 文件全译 49 标题；页内锚点改写 2 处；跨页入站深链 3 处记入映射待 B15；映射 3 份） |
 | B5 | 指南+随处运行+社区 9：guides/otel-payment-triage、deployment、headless-cli、api、python-api、hosting-the-agent、bi-weekly-giveaway、pr-review-flow + platform/masking | ✅（9 文件全译 55 标题；页内锚点 0；映射 9 份） |
 | B6 | 平台 9：llm-providers（45K 独占）、multi-instance-integrations、interactive-shell-privacy、sessions、principal-scoped-storage、memory、work-management、cron、closed-loop-learning | ✅（9 文件全译 89+26 标题；页内锚点改写 3 处；映射 9 份） |
-| B7 | 集成 9：integrations/index、mcp-servers + monitoring×7（azure-monitor、betterstack、coralogix、datadog、grafana、grafana_annotations、groundcover） | ⬜ |
+| B7 | 集成 9：integrations/index、mcp-servers + monitoring×7（azure-monitor、betterstack、coralogix、datadog、grafana、grafana_annotations、groundcover） | ✅（9 文件全译 124 标题；页内锚点改写 9 处；映射 9 份） |
 | B8 | monitoring×9：honeycomb、new_relic、openobserve、posthog、posthog-mcp、signoz、splunk、tempo、victoria_logs | ⬜ |
 | B9 | incidents×8 | ⬜ |
 | B10 | cloud×14（两个子代理各 7） | ⬜ |
@@ -49,6 +49,7 @@
 - B4（3）：getting-started/interactive-shell-commands（35 标题）、interactive-shell-assistant、goals（映射在 ../.anchor-maps-opensre/B4/）
 - B5（9）：guides/ 8 文件（otel-payment-triage、deployment、headless-cli、api、python-api、hosting-the-agent、bi-weekly-giveaway、pr-review-flow）+ platform/masking（映射在 ../.anchor-maps-opensre/B5/）
 - B6（9）：platform/ 全部 9 文件（llm-providers 46K/14 标题+22 Accordion、cron 26K/21 标题、memory、multi-instance-integrations、sessions、interactive-shell-privacy、principal-scoped-storage、work-management、closed-loop-learning）（映射在 ../.anchor-maps-opensre/B6/）
+- B7（9）：integrations/index、mcp-servers、monitoring×7（azure-monitor、betterstack、coralogix、datadog、grafana 20K/25 标题、grafana_annotations、groundcover）（映射在 ../.anchor-maps-opensre/B7/）
 
 ## 锚点回修状态
 
@@ -56,4 +57,4 @@
 
 ## 下一步
 
-B7：集成 9 文件（integrations/index、mcp-servers + monitoring 前 7：azure-monitor、betterstack、coralogix、datadog、grafana、grafana_annotations、groundcover）——并发 ≤2，随批 commit+push+回帖。
+B8：monitoring×9（honeycomb、new_relic、openobserve、posthog、posthog-mcp、signoz、splunk、tempo、victoria_logs）——并发 ≤2，随批 commit+push+回帖。

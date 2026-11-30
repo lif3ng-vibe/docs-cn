@@ -1,108 +1,108 @@
 ---
-title: "MCP servers"
-description: "Connect any Model Context Protocol server and let OpenSRE call its tools during investigations"
+title: "MCP 服务器"
+description: "连接任意 Model Context Protocol 服务器，让 OpenSRE 在排查过程中调用其工具"
 ---
 
-## Overview
+## 概览
 
-Connect any [Model Context Protocol](https://modelcontextprotocol.io) server, such as Grafana's, AWS's, or one your team runs, and OpenSRE can call its tools during an investigation. Each server tool becomes its own agent tool, named `mcp__<server>__<tool>`, with the server's own description and argument schema. The agent calls it directly with typed arguments, with no listing step first.
+连接任意 [Model Context Protocol](https://modelcontextprotocol.io) 服务器——比如 Grafana 的、AWS 的，或你们团队自建的——OpenSRE 就能在排查过程中调用它的工具。服务器上的每个工具都会成为独立的智能体（agent）工具，命名为 `mcp__<server>__<tool>`，并沿用服务器自带的描述与参数 schema。智能体直接以带类型的参数调用它，无需先执行列出步骤。
 
-What a tool may do depends on the server's `readOnlyHint` annotation:
+工具能做什么取决于服务器的 `readOnlyHint` 注解：
 
-| Server marks the tool | OpenSRE treats it as | `opensre ask` | Scheduled loops | Interactive shell |
+| 服务器将工具标记为 | OpenSRE 视其为 | `opensre ask` | 定时循环 | 交互式 Shell |
 | --- | --- | --- | --- | --- |
-| Read-only | `read_only` | Runs | Runs | Runs |
-| Anything else | `external` | Needs `--allowed-tool` | Not available | Asks first when `/auto` is below `high` |
+| 只读 | `read_only` | 运行 | 运行 | 运行 |
+| 其他任何标记 | `external` | 需要 `--allowed-tool` | 不可用 | `/auto` 低于 `high` 时先询问 |
 
-## Prerequisites
+## 前提条件
 
-- An MCP server reachable from where OpenSRE runs: a URL for HTTP servers (`streamable-http` or `sse`), or a command for local `stdio` servers.
-- Any credentials the server needs: an HTTP header for remote servers, or the command's own environment for `stdio` servers.
+- 一台 OpenSRE 运行环境可访问的 MCP 服务器：HTTP 服务器（`streamable-http` 或 `sse`）提供 URL，本地 `stdio` 服务器提供启动命令。
+- 服务器所需的凭据：远程服务器用 HTTP 请求头，`stdio` 服务器用命令自身的环境变量。
 
-## Setup
+## 配置
 
-Each server is one instance of the `mcp` integration. The instance name becomes the `<server>` part of the tool names, so give every server a short, distinct name using letters, digits, `-` and single `_`. If two servers share a name, only the first is used. A server or tool name with other characters still works, but its tool name gets a short hash suffix, e.g. `mcp__my_server__read_1a2b3c4d`; use the name shown in the tool list for `--allowed-tool`.
+每台服务器都是 `mcp` 集成的一个实例。实例名会成为工具名中 `<server>` 的部分，因此请为每台服务器取一个简短且唯一的名称，只使用字母、数字、`-` 和单个 `_`。如果两台服务器重名，只有第一个会被使用。含其他字符的服务器名或工具名仍然可用，但其工具名会附带一个短哈希后缀，例如 `mcp__my_server__read_1a2b3c4d`；用于 `--allowed-tool` 时请以工具列表中显示的名称为准。
 
-### Interactive setup (recommended)
+### 交互式配置（推荐）
 
-Run this once per server:
+每台服务器运行一次：
 
 ```bash
 opensre integrations setup mcp
 ```
 
-In the interactive shell, `/mcp connect` does the same.
+在交互式 Shell 中，`/mcp connect` 的作用相同。
 
-Re-running setup with an existing server name updates that server, and its saved answers are the defaults. Settings the prompts don't cover are kept: `timeout_seconds` always, and `headers` and an `sse` mode while the server still has a URL. A new bearer token replaces a saved `Authorization` header. Switching the server to a local command drops its headers.
+用已有的服务器名重新运行配置会更新该服务器，且其已保存的答案会成为默认值。提示未覆盖的设置会保留：`timeout_seconds` 始终保留；只要服务器仍有 URL，`headers` 和 `sse` 模式也会保留。新的 bearer token 会替换已保存的 `Authorization` 请求头。把服务器切换为本地命令则会丢弃其请求头。
 
-You choose how OpenSRE reaches the server, then answer:
+你先选择 OpenSRE 如何连接服务器，然后回答以下提示：
 
-| Prompt | Required | Default | Notes |
+| 提示项 | 是否必填 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| Server name | Yes | — | 1–32 lowercase letters, digits, `-` or `_`; prefixes the tool names |
-| Server URL | For a remote server | — | `http://` or `https://` endpoint |
-| Bearer token | No | — | Sent as `Authorization: Bearer …` |
-| Command | For a local server | — | Executable that starts the server, e.g. `uvx` |
-| Arguments | No | — | Space separated, e.g. `mcp-grafana`. Quote an argument that contains spaces: `"/path/with spaces/server.py"` |
-| Preset answers | For a preset | — | See [Official server presets](#official-server-presets) |
-| Read-only | No | `no` | `yes` exposes only the tools the server marks read-only |
-| Allowed tools | No | all tools | Comma-separated server tool names |
+| 服务器名 | 是 | — | 1–32 个小写字母、数字、`-` 或 `_`；作为工具名的前缀 |
+| 服务器 URL | 远程服务器必填 | — | `http://` 或 `https://` 端点 |
+| Bearer token | 否 | — | 以 `Authorization: Bearer …` 发送 |
+| 命令 | 本地服务器必填 | — | 启动服务器的可执行文件，例如 `uvx` |
+| 参数 | 否 | — | 以空格分隔，例如 `mcp-grafana`。含空格的参数需加引号：`"/path/with spaces/server.py"` |
+| 预设答案 | 使用预设时必填 | — | 参见[官方服务器预设](#官方服务器预设) |
+| 只读 | 否 | `no` | `yes` 表示仅暴露服务器标记为只读的工具 |
+| 允许的工具 | 否 | 全部工具 | 以逗号分隔的服务器工具名 |
 
-OpenSRE connects and lists the server's tools before saving. If it can't connect, or the server exposes no tools under your answers, nothing is saved. Run setup again with the same name to change a server; your other servers are kept.
+OpenSRE 会在保存前连接服务器并列出其工具。如果无法连接，或在你的答案下服务器未暴露任何工具，则不会保存任何内容。用相同名称再次运行配置即可修改该服务器；你的其他服务器会保留。
 
-### Check, list, and remove servers
+### 检查、列出与移除服务器
 
-| Task | CLI | Interactive shell |
+| 任务 | CLI | 交互式 Shell |
 | --- | --- | --- |
-| Check every server | `opensre integrations verify mcp` | `/verify mcp` |
-| See each server | — | `/mcp list` |
-| Remove one server | `opensre integrations remove mcp <name>` | `/mcp remove <name>` |
-| Remove every server | `opensre integrations remove mcp` | `/mcp disconnect mcp` |
+| 检查所有服务器 | `opensre integrations verify mcp` | `/verify mcp` |
+| 查看各服务器 | — | `/mcp list` |
+| 移除一台服务器 | `opensre integrations remove mcp <name>` | `/mcp remove <name>` |
+| 移除所有服务器 | `opensre integrations remove mcp` | `/mcp disconnect mcp` |
 
-- **Verify** connects to each server and lists its tools. Each server gets its own row, shown as `mcp/<name>`, so one failing server is not hidden behind a working one.
-- **`/mcp list`** shows one row per server: its name, transport, endpoint, whether it is read-only, and its status. Tokens, headers, URL query strings, and command arguments are never shown. In a terminal that supports it, `/mcp list` opens the interactive browser, which still shows MCP servers as a single `mcp` entry; use `/mcp list` from a script or pipe, or `/verify mcp`, for the per-server view.
-- **Remove** asks for confirmation. Skip it in the CLI with the global flag: `opensre --yes integrations remove mcp <name>`. An unknown name removes nothing and lists the saved names. Removing a server only changes the local store. A server set through `MCP_INSTANCES` is removed by editing that variable.
+- **验证**会连接每台服务器并列出其工具。每台服务器都有自己的行，显示为 `mcp/<name>`，因此一台失败的服务器不会藏在正常服务器后面。
+- **`/mcp list`** 为每台服务器显示一行：名称、传输方式、端点、是否只读以及状态。token、请求头、URL 查询字符串和命令参数永不显示。在支持的终端中，`/mcp list` 会打开交互式浏览视图，其中 MCP 服务器仍显示为单个 `mcp` 条目；要查看逐台服务器的视图，可从脚本或管道运行 `/mcp list`，或使用 `/verify mcp`。
+- **移除**会请求确认。在 CLI 中可用全局标志跳过确认：`opensre --yes integrations remove mcp <name>`。未知名称不会移除任何内容，并会列出已保存的名称。移除服务器只改动本地存储。通过 `MCP_INSTANCES` 设置的服务器需通过编辑该变量来移除。
 
-### Official server presets
+### 官方服务器预设
 
-For these vendors' own MCP servers, run `opensre integrations setup mcp` and pick the vendor instead of typing a command or URL. Then answer the server name (for example `grafana`, so its tools appear as `mcp__grafana__<tool>`), the vendor's own prompts below, read-only and allowed tools.
+对于这些厂商自有的 MCP 服务器，运行 `opensre integrations setup mcp` 并选择对应厂商，而无需手动输入命令或 URL。然后回答服务器名（例如 `grafana`，其工具会显示为 `mcp__grafana__<tool>`）、下表中厂商各自的提示项，以及只读与允许的工具。
 
-Credentials are passed to the server only as its environment variables (local servers) or request headers (remote servers), never as tool arguments. The local servers run with `uvx`, so [uv](https://docs.astral.sh/uv/getting-started/installation/) must be installed.
+凭据只会以服务器环境变量（本地服务器）或请求头（远程服务器）的形式传给服务器，绝不会作为工具参数传递。本地服务器通过 `uvx` 运行，因此必须安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)。
 
-| Preset | Server | Prompts | How credentials are passed |
+| 预设 | 服务器 | 提示项 | 凭据传递方式 |
 | --- | --- | --- | --- |
-| **Grafana** | [`grafana/mcp-grafana`](https://github.com/grafana/mcp-grafana), run as `uvx mcp-grafana` | Grafana URL, service account token | `GRAFANA_URL`, `GRAFANA_SERVICE_ACCOUNT_TOKEN` env vars |
-| **Datadog** | Datadog's [managed MCP server](https://docs.datadoghq.com/bits_ai/mcp_server/), `https://mcp.<site>/v1/mcp` | API key, application key, site (optional, default `datadoghq.com`) | `DD_API_KEY`, `DD_APPLICATION_KEY` headers |
-| **PagerDuty** | [`pagerduty-mcp`](https://github.com/PagerDuty/pagerduty-mcp-server), run as `uvx pagerduty-mcp` | User API token, API host (optional; `https://api.eu.pagerduty.com` for EU accounts) | `PAGERDUTY_USER_API_KEY`, `PAGERDUTY_API_HOST` env vars |
-| **AWS** | [awslabs MCP servers](https://github.com/awslabs/mcp): `cloudwatch`, `ecs`, `eks` or `prometheus` (Amazon Managed Service for Prometheus) | Which server, AWS region (optional), AWS profile (optional) | `AWS_REGION`, `AWS_PROFILE` env vars; otherwise the default AWS credential chain |
+| **Grafana** | [`grafana/mcp-grafana`](https://github.com/grafana/mcp-grafana)，以 `uvx mcp-grafana` 运行 | Grafana URL、服务账号 token | `GRAFANA_URL`、`GRAFANA_SERVICE_ACCOUNT_TOKEN` 环境变量 |
+| **Datadog** | Datadog 的[托管 MCP 服务器](https://docs.datadoghq.com/bits_ai/mcp_server/)，`https://mcp.<site>/v1/mcp` | API 密钥、应用密钥、站点（可选，默认 `datadoghq.com`） | `DD_API_KEY`、`DD_APPLICATION_KEY` 请求头 |
+| **PagerDuty** | [`pagerduty-mcp`](https://github.com/PagerDuty/pagerduty-mcp-server)，以 `uvx pagerduty-mcp` 运行 | 用户 API token、API 主机（可选；欧盟账号使用 `https://api.eu.pagerduty.com`） | `PAGERDUTY_USER_API_KEY`、`PAGERDUTY_API_HOST` 环境变量 |
+| **AWS** | [awslabs MCP 服务器](https://github.com/awslabs/mcp)：`cloudwatch`、`ecs`、`eks` 或 `prometheus`（Amazon Managed Service for Prometheus） | 选择哪台服务器、AWS 区域（可选）、AWS profile（可选） | `AWS_REGION`、`AWS_PROFILE` 环境变量；否则走默认 AWS 凭据链 |
 
-What each preset does about writes:
+各预设对写操作的处理：
 
-- **Grafana**: with **Read-only** set to `yes`, the server is also started with `--disable-write`. Its write tools (dashboards, alert rules, incidents) and raw-SQL query tools are then not registered at all.
-- **Datadog**: write tools are controlled by your Datadog account's `mcp_write` permission. **Read-only** `yes` hides tools Datadog doesn't mark read-only.
-- **PagerDuty**: the server exposes only read-only tools by default; OpenSRE never adds `--enable-write-tools`. PagerDuty has deprecated this local server in favour of its [hosted remote server](https://support.pagerduty.com/main/docs/pagerduty-mcp-server); the local one still works with a user API token.
-- **AWS**: ECS is given `ALLOW_WRITE=false` and `ALLOW_SENSITIVE_DATA=false`, and EKS runs without `--allow-write`, its read-only default. The CloudWatch and Prometheus servers have no write switch; their tools go through OpenSRE's approval gates as usual.
+- **Grafana**：将**只读**设为 `yes` 时，服务器还会以 `--disable-write` 启动。其写工具（仪表盘、告警规则、事件）与原生 SQL 查询工具届时完全不会被注册。
+- **Datadog**：写工具由你 Datadog 账户的 `mcp_write` 权限控制。**只读**设为 `yes` 会隐藏 Datadog 未标记为只读的工具。
+- **PagerDuty**：该服务器默认只暴露只读工具；OpenSRE 从不添加 `--enable-write-tools`。PagerDuty 已弃用这个本地服务器，转而推荐其[托管远程服务器](https://support.pagerduty.com/main/docs/pagerduty-mcp-server)；本地服务器仍可用用户 API token 运行。
+- **AWS**：ECS 会设置 `ALLOW_WRITE=false` 和 `ALLOW_SENSITIVE_DATA=false`；EKS 运行时不带 `--allow-write`（即其默认只读行为）。CloudWatch 与 Prometheus 服务器没有写开关；其工具照常经过 OpenSRE 的审批闸门。
 
-Give each credential the narrowest role that covers what you want the agent to read. To run a server another way, such as with Docker or with writes enabled, use the local-command option and set its environment with the `env` field in the store or `MCP_INSTANCES`.
+为每份凭据分配能满足智能体读取需求的最小权限角色。若要以其他方式运行服务器（例如用 Docker 或开启写权限），请使用本地命令选项，并通过存储中的 `env` 字段或 `MCP_INSTANCES` 设置其环境。
 
-### Server fields
+### 服务器字段
 
-| Field | Required | Default | Description |
+| 字段 | 是否必填 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `mode` | No | `stdio` when only `command` is set, else `streamable-http` | `streamable-http`, `sse`, or `stdio` |
-| `url` | For `streamable-http` and `sse` | — | Server endpoint, e.g. `http://localhost:8000/mcp` |
-| `command` | For `stdio` | — | Executable that starts the server |
-| `args` | No | `[]` | Arguments for `command` |
-| `env` | No | `{}` | Environment variables for a `stdio` server, e.g. its API keys. Added to OpenSRE's own environment |
-| `auth_token` | No | — | Sent as `Authorization: Bearer …` unless `headers` sets `Authorization` |
-| `headers` | No | `{}` | HTTP headers sent on every request |
-| `allowed_tools` | No | all tools | Only expose these server tool names: a list, or a comma- or space-separated string. Any other value makes the server's config invalid, so the server is skipped |
-| `read_only` | No | `false` | Expose only the tools the server marks read-only |
-| `timeout_seconds` | No | `20` | Per-request timeout |
+| `mode` | 否 | 仅设置 `command` 时为 `stdio`，否则为 `streamable-http` | `streamable-http`、`sse` 或 `stdio` |
+| `url` | `streamable-http` 和 `sse` 必填 | — | 服务器端点，例如 `http://localhost:8000/mcp` |
+| `command` | `stdio` 必填 | — | 启动服务器的可执行文件 |
+| `args` | 否 | `[]` | `command` 的参数 |
+| `env` | 否 | `{}` | `stdio` 服务器的环境变量，例如其 API 密钥。会并入 OpenSRE 自身的环境 |
+| `auth_token` | 否 | — | 以 `Authorization: Bearer …` 发送，除非 `headers` 已设置 `Authorization` |
+| `headers` | 否 | `{}` | 每个请求都会携带的 HTTP 请求头 |
+| `allowed_tools` | 否 | 全部工具 | 仅暴露这些服务器工具名：列表，或以逗号/空格分隔的字符串。其他任何取值都会使该服务器配置无效，从而跳过该服务器 |
+| `read_only` | 否 | `false` | 仅暴露服务器标记为只读的工具 |
+| `timeout_seconds` | 否 | `20` | 单请求超时时间 |
 
-### Manual: local store
+### 手动：本地存储
 
-Add each server to `~/.opensre/integrations.json` as an instance of an `mcp` record:
+将每台服务器作为 `mcp` 记录的一个实例添加到 `~/.opensre/integrations.json`：
 
 ```json
 {
@@ -129,11 +129,11 @@ Add each server to `~/.opensre/integrations.json` as an instance of an `mcp` rec
 }
 ```
 
-Keep any other records already in the file; add the `mcp` record beside them.
+文件中已有的其他记录保持不变；在其旁边添加 `mcp` 记录。
 
-### Manual: environment variable
+### 手动：环境变量
 
-Set `MCP_INSTANCES` to a JSON array, one object per server:
+将 `MCP_INSTANCES` 设为一个 JSON 数组，每台服务器一个对象：
 
 ```bash
 export MCP_INSTANCES='[
@@ -144,28 +144,28 @@ export MCP_INSTANCES='[
 ```
 
 <Warning>
-Environment integrations are read only when the local store has no integrations. If you already configured any integration with `opensre integrations setup`, add MCP servers with `opensre integrations setup mcp` instead.
+只有当本地存储中没有任何集成时，才会读取来自环境变量的集成。如果你已经用 `opensre integrations setup` 配置过任何集成，请改用 `opensre integrations setup mcp` 添加 MCP 服务器。
 </Warning>
 
-## How tools are discovered
+## 工具如何被发现
 
-- OpenSRE lists each server's tools when it builds a turn's tool list, then reuses that list for 5 minutes.
-- A server that fails or doesn't answer within 10 seconds contributes no tools, and isn't retried for 1 minute. The rest of the turn carries on.
-- Large servers don't flood the prompt: tools beyond the initial catalog are found through tool search when the agent needs them.
+- OpenSRE 在构建单轮工具列表时会列出每台服务器的工具，并在 5 分钟内复用该列表。
+- 失败或 10 秒内未应答的服务器不提供任何工具，且 1 分钟内不会重试。本轮的其余部分照常进行。
+- 大型服务器不会塞满提示词：超出初始目录的工具会在智能体需要时通过工具搜索找到。
 
-## Security
+## 安全
 
-- `readOnlyHint` is declared by the server itself. Only connect servers you trust. For a server you don't fully trust, set `read_only: true` so only its read-only tools are exposed, and use `allowed_tools` to narrow it further.
-- Credentials stay in the server config (`headers`, or the `stdio` command's environment). They are never shown to the model or passed as tool arguments.
-- Store tokens in `~/.opensre/integrations.json` or your secret manager, not in source control.
+- `readOnlyHint` 由服务器自行声明。只连接你信任的服务器。对不完全信任的服务器，设置 `read_only: true` 使其仅暴露只读工具，并用 `allowed_tools` 进一步收窄范围。
+- 凭据保存在服务器配置中（`headers`，或 `stdio` 命令的环境变量）。它们永远不会展示给模型，也不会作为工具参数传递。
+- token 请存放在 `~/.opensre/integrations.json` 或你的密钥管理器中，不要提交到版本控制。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **No `mcp__…` tools appear** | Check the store or `MCP_INSTANCES` JSON is valid and the record `status` is `active`. If you use `MCP_INSTANCES`, make sure the local store is empty, or move the servers into the store. |
-| **Setup says `Could not list tools`** | OpenSRE couldn't start or reach the server. For a local server, check the command runs on its own in a terminal; for a remote one, check the URL and token. Nothing was saved. |
-| **Setup says the server exposes no tools** | Your `Read-only` or `Allowed tools` answers filtered out every tool. Run setup again with fewer restrictions. |
-| **A server's tools disappear for a minute** | The server failed or timed out while listing tools. Check the URL or command, then retry after a minute. |
-| **A write tool is missing** | `read_only: true` hides every tool the server doesn't mark read-only, and `allowed_tools` hides any tool not listed. |
-| **`opensre ask` blocks a tool** | The server doesn't mark it read-only. Pass `--allowed-tool mcp__<server>__<tool>`, or ask the server's maintainer to set `readOnlyHint` on read tools. |
+| **未出现任何 `mcp__…` 工具** | 检查存储或 `MCP_INSTANCES` 的 JSON 是否有效，且记录的 `status` 为 `active`。如果你使用 `MCP_INSTANCES`，请确保本地存储为空，或将服务器移入存储。 |
+| **配置时提示 `Could not list tools`** | OpenSRE 无法启动或访问该服务器。本地服务器请在终端中单独运行其命令验证；远程服务器请检查 URL 与 token。未保存任何内容。 |
+| **配置时提示服务器未暴露任何工具** | 你对**只读**或**允许的工具**的回答过滤掉了所有工具。请放宽限制后重新运行配置。 |
+| **某台服务器的工具消失一分钟** | 该服务器在列出工具时失败或超时。检查 URL 或命令，一分钟后重试。 |
+| **缺少某个写工具** | `read_only: true` 会隐藏服务器未标记为只读的所有工具，`allowed_tools` 会隐藏未列出的任何工具。 |
+| **`opensre ask` 拦截了某个工具** | 服务器未将其标记为只读。传入 `--allowed-tool mcp__<server>__<tool>`，或请该服务器的维护者在读工具上设置 `readOnlyHint`。 |

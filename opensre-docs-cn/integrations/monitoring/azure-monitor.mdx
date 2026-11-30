@@ -1,30 +1,30 @@
 ---
 title: "Azure Monitor"
-description: "Connect Azure Monitor Log Analytics so OpenSRE can pull KQL log evidence"
+description: "连接 Azure Monitor Log Analytics，让 OpenSRE 拉取 KQL 日志证据"
 ---
 
-## Overview
+## 概览
 
-OpenSRE queries Azure Monitor Log Analytics through the public Query REST API. Each query is bounded by a `take` clause so result sets stay within a safe row limit.
+OpenSRE 通过公开的 Query REST API 查询 Azure Monitor Log Analytics。每条查询都带有 `take` 子句限制，因此结果集始终处于安全的行数上限之内。
 
-## Prerequisites
+## 前提条件
 
-- Azure subscription with at least one **Log Analytics Workspace** collecting logs
-- A **Microsoft Entra ID (Azure AD) app registration** authorized to query the workspace
-- The **Log Analytics Reader** role granted on the workspace (or its resource group / subscription) to the app's service principal
-- Network access from the OpenSRE environment to `https://api.loganalytics.io` (or the sovereign cloud equivalent) over HTTPS
+- 一个 Azure 订阅，其中至少有一个正在收集日志的 **Log Analytics Workspace**（Log Analytics 工作区）
+- 一个有权查询该工作区的 **Microsoft Entra ID（Azure AD）应用注册**
+- 在工作区（或其资源组/订阅）上为该应用的服务主体（principal）授予 **Log Analytics Reader** 角色
+- OpenSRE 环境可通过 HTTPS 访问 `https://api.loganalytics.io`（或对应的主权云端点）
 
-## Setup
+## 配置
 
 ```bash
 opensre integrations setup azure
 ```
 
-That writes the workspace id, bearer token, and optional fields to the store, keyring, and project `.env` in one pass. You can still set the same values by hand.
+该命令会一次性把工作区 ID、bearer token 和可选字段写入存储、keyring 以及项目的 `.env`。你仍然可以手动设置这些值。
 
-### Option 1: Environment variables
+### 方式 1：环境变量
 
-Add to your `.env`:
+添加到你的 `.env`：
 
 ```bash
 AZURE_LOG_ANALYTICS_WORKSPACE_ID=00000000-0000-0000-0000-000000000000
@@ -35,18 +35,18 @@ AZURE_SUBSCRIPTION_ID=<azure-subscription-id> # optional, informational
 AZURE_MAX_RESULTS=100                          # optional, capped at 200
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `AZURE_LOG_ANALYTICS_WORKSPACE_ID` | — | **Required.** Log Analytics Workspace ID (GUID) from the Azure portal |
-| `AZURE_LOG_ANALYTICS_TOKEN` | — | **Required.** Microsoft Entra ID OAuth2 bearer token with `Data.Read` on the workspace |
-| `AZURE_LOG_ANALYTICS_ENDPOINT` | `https://api.loganalytics.io` | Override for sovereign clouds (for example `https://api.loganalytics.azure.us` for Azure Government) |
-| `AZURE_TENANT_ID` | — | Microsoft Entra ID tenant ID (informational; useful for multi-tenant audits) |
-| `AZURE_SUBSCRIPTION_ID` | — | Azure subscription ID (informational) |
-| `AZURE_MAX_RESULTS` | `100` | Per-query row cap; OpenSRE clamps to a hard maximum of `200` |
+| `AZURE_LOG_ANALYTICS_WORKSPACE_ID` | — | **必填。** 来自 Azure 门户的 Log Analytics Workspace ID（GUID） |
+| `AZURE_LOG_ANALYTICS_TOKEN` | — | **必填。** 对工作区具有 `Data.Read` 权限的 Microsoft Entra ID OAuth2 bearer token |
+| `AZURE_LOG_ANALYTICS_ENDPOINT` | `https://api.loganalytics.io` | 主权云的覆盖配置（例如 Azure Government 使用 `https://api.loganalytics.azure.us`） |
+| `AZURE_TENANT_ID` | — | Microsoft Entra ID 租户 ID（仅作参考；对多租户审计有用） |
+| `AZURE_SUBSCRIPTION_ID` | — | Azure 订阅 ID（仅作参考） |
+| `AZURE_MAX_RESULTS` | `100` | 单次查询的行数上限；OpenSRE 会强制限制在硬上限 `200` 以内 |
 
-### Option 2: Persistent store
+### 方式 2：持久化存储
 
-Credentials are persisted to `~/.opensre/integrations.json` with `0o600` permissions:
+凭据会以 `0o600` 权限持久化到 `~/.opensre/integrations.json`：
 
 ```json
 {
@@ -69,27 +69,27 @@ Credentials are persisted to `~/.opensre/integrations.json` with `0o600` permiss
 }
 ```
 
-## Credentials
+## 凭据
 
-### 1. Find the Workspace ID
+### 1. 查找工作区 ID
 
-1. In the Azure portal, open **Log Analytics workspaces** and select your workspace.
-2. On the workspace **Overview** page, copy **Workspace ID** (a GUID).
+1. 在 Azure 门户中打开 **Log Analytics workspaces**（Log Analytics 工作区）并选择你的工作区。
+2. 在工作区的 **Overview**（概述）页面，复制 **Workspace ID**（工作区 ID，一个 GUID）。
 
-### 2. Register an Azure AD application
+### 2. 注册 Azure AD 应用
 
-1. Open **Microsoft Entra ID** → **App registrations** → **New registration**.
-2. Give the app a name (for example `opensre-log-analytics`) and register it as a single-tenant app.
-3. From the app's **Overview** page, copy the **Application (client) ID** and the **Directory (tenant) ID**.
-4. Open **Certificates & secrets** → **New client secret**, copy the **secret value** (it is shown only once).
+1. 打开 **Microsoft Entra ID** → **App registrations**（应用注册）→ **New registration**（新建注册）。
+2. 为应用取名（例如 `opensre-log-analytics`），并将其注册为单租户应用。
+3. 在应用的 **Overview**（概述）页面，复制 **Application (client) ID**（应用程序客户端 ID）与 **Directory (tenant) ID**（目录租户 ID）。
+4. 打开 **Certificates & secrets**（证书和机密）→ **New client secret**（新建客户端机密），复制 **secret value**（机密值，只显示一次）。
 
-### 3. Grant `Log Analytics Reader` on the workspace
+### 3. 在工作区上授予 `Log Analytics Reader` 角色
 
-1. Open the Log Analytics workspace in the portal.
-2. Go to **Access control (IAM)** → **Add** → **Add role assignment**.
-3. Pick the **Log Analytics Reader** role and assign it to the service principal created above.
+1. 在门户中打开该 Log Analytics 工作区。
+2. 前往 **Access control (IAM)**（访问控制(IAM)）→ **Add**（添加）→ **Add role assignment**（添加角色分配）。
+3. 选择 **Log Analytics Reader** 角色，并分配给上面创建的服务主体。
 
-### 4. Obtain a bearer token (client credentials flow)
+### 4. 获取 bearer token（client credentials 流程）
 
 ```bash
 curl -s -X POST \
@@ -101,64 +101,64 @@ curl -s -X POST \
   | jq -r '.access_token'
 ```
 
-Set the resulting token as `AZURE_LOG_ANALYTICS_TOKEN`. Tokens expire (usually after 60 minutes) — see the **Token rotation** note in [Security](#security).
+将得到的 token 设为 `AZURE_LOG_ANALYTICS_TOKEN`。token 会过期（通常在 60 分钟后）——参见[安全](#安全)中的 **Token rotation**（token 轮换）说明。
 
-## Tools
+## 工具
 
-OpenSRE exposes one tool against an Azure Monitor workspace:
+OpenSRE 针对 Azure Monitor 工作区仅暴露一个工具：
 
 ### `query_azure_monitor_logs`
 
-`POST`s a KQL query to `<endpoint>/v1/workspaces/<workspace_id>/query` and returns the first table flattened into row dicts.
+向 `<endpoint>/v1/workspaces/<workspace_id>/query` 发送 KQL 查询的 `POST` 请求，并把返回的第一张表展平为行字典。
 
-Arguments the planner supplies:
+规划器（planner）提供的参数：
 
-| Argument | Default | Description |
+| 参数 | 默认值 | 说明 |
 | --- | --- | --- |
-| `query` | `AppTraces \| order by TimeGenerated desc \| take <limit>` | KQL query text |
-| `time_range_minutes` | `60` | Sent as the `timespan` (`PT<N>M`) |
-| `limit` | `50` | Per-query row cap; clamped to `max_results` (hard limit `200`) |
+| `query` | `AppTraces \| order by TimeGenerated desc \| take <limit>` | KQL 查询文本 |
+| `time_range_minutes` | `60` | 以 `timespan`（`PT<N>M`）形式发送 |
+| `limit` | `50` | 单次查询的行数上限；强制限制在 `max_results`（硬上限 `200`）以内 |
 
-OpenSRE always appends a `| take <limit>` clause when one is missing, so the workspace never returns more rows than the configured cap. `AZURE_MAX_RESULTS` defaults to `100` and is hard-capped at `200`.
+缺少 `| take <limit>` 子句时，OpenSRE 总会自动补上，因此工作区返回的行数不会超过配置的上限。`AZURE_MAX_RESULTS` 默认为 `100`，硬上限为 `200`。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify azure
 ```
 
-Expected output:
+预期输出：
 
 ```
 SERVICE   SOURCE      STATUS   DETAIL
 azure     local env   passed   Configured for Azure Log Analytics workspace 00000000-0000-0000-0000-000000000000 via https://api.loganalytics.io.
 ```
 
-The verify step is a credential-shape check — it does not call the workspace. To exercise the live path, point OpenSRE at a synthetic alert that names `azure` as the source and inspect the resulting evidence.
+验证步骤只做凭据形态检查——并不会调用工作区。要走一遍真实链路，可以让 OpenSRE 处理一条 source 为 `azure` 的合成告警，并查看其产出的证据。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **401 Unauthorized** | Token is missing, expired, or scoped to the wrong audience. Regenerate with `scope=https://api.loganalytics.io/.default` and confirm the service principal has **Log Analytics Reader** on the workspace. |
-| **403 Forbidden** | The token is valid but the principal lacks `Data.Read`. Re-check the role assignment on the workspace (or its parent resource group). |
-| **Empty result set** | Either the KQL `where` filter excludes everything or the workspace has no data in the requested timespan. Run the same query in **Logs** in the portal to confirm. |
-| **Wrong endpoint / DNS error** | Sovereign clouds use a different host (for example `https://api.loganalytics.azure.us` for US Government, `https://api.loganalytics.azure.cn` for China). Set `AZURE_LOG_ANALYTICS_ENDPOINT` accordingly. |
-| **`Missing workspace_id` / `Missing access_token`** | One or both required credentials are absent. Confirm both env vars (or both fields in the persistent store) are populated. |
+| **401 Unauthorized** | token 缺失、过期，或受众（audience）不对。请用 `scope=https://api.loganalytics.io/.default` 重新生成，并确认服务主体在工作区上拥有 **Log Analytics Reader** 角色。 |
+| **403 Forbidden** | token 有效，但服务主体缺少 `Data.Read`。请重新检查工作区（或其父级资源组）上的角色分配。 |
+| **结果集为空** | 可能是 KQL 的 `where` 过滤排除了所有数据，也可能是工作区在请求的时间范围内没有数据。可在门户的 **Logs**（日志）中运行同一查询来确认。 |
+| **端点错误 / DNS 报错** | 主权云使用不同的主机（例如美国政府云为 `https://api.loganalytics.azure.us`，中国云为 `https://api.loganalytics.azure.cn`）。请相应设置 `AZURE_LOG_ANALYTICS_ENDPOINT`。 |
+| **`Missing workspace_id` / `Missing access_token`** | 一项或两项必填凭据缺失。请确认两个环境变量（或持久化存储中的两个字段）都已填写。 |
 
-## Security
+## 安全
 
-- Use a **dedicated app registration** for OpenSRE — do not reuse a personal token or a broadly-scoped service principal.
-- Grant only **Log Analytics Reader** on the workspace; OpenSRE only needs read access to query data.
-- Keep the client secret out of source control — store it in `.env` or in a secret manager and only export it long enough to mint a token.
-- **Rotate the bearer token** before its 60-minute expiry. Long-lived deployments should re-mint the token from the client secret on a schedule rather than pasting a static token into `.env`.
-- The integration is **read-only**: OpenSRE only issues `POST /v1/workspaces/<id>/query` requests with a `take`-bounded KQL string.
+- 为 OpenSRE 使用**专用的应用注册**——不要复用个人 token 或作用域过宽的服务主体。
+- 在工作区上只授予 **Log Analytics Reader**；OpenSRE 查询数据只需要读权限。
+- 客户端机密不要提交到版本控制——存放在 `.env` 或密钥管理器中，且只在铸造 token 所需的时间内导出。
+- 在 60 分钟过期前**轮换 bearer token**。长期部署应按计划用客户端机密重新铸造 token，而不是把静态 token 粘贴进 `.env`。
+- 该集成是**只读**的：OpenSRE 只会发出带 `take` 限制的 KQL 字符串的 `POST /v1/workspaces/<id>/query` 请求。
 
-## Extras
+## 补充
 
-### Example KQL queries
+### KQL 查询示例
 
-Recent application errors:
+最近的应用错误：
 
 ```kql
 AppTraces
@@ -169,7 +169,7 @@ AppTraces
 | take 50
 ```
 
-Error count by severity over the last hour:
+最近一小时按严重程度统计的错误数：
 
 ```kql
 AppTraces
@@ -178,7 +178,7 @@ AppTraces
 | order by SeverityLevel desc
 ```
 
-Failed dependency calls correlated with a request id:
+按请求 ID 关联的失败依赖调用：
 
 ```kql
 AppDependencies

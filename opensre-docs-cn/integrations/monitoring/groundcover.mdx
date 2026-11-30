@@ -1,35 +1,32 @@
 ---
 title: "groundcover"
-description: "Connect groundcover so OpenSRE can query logs and traces with gcQL"
+description: "连接 groundcover，让 OpenSRE 能够通过 gcQL 查询日志与追踪"
 ---
 
-## Overview
+## 概述
 
-Investigate incidents with [groundcover](https://groundcover.com) logs and traces, queried
-with **gcQL** (groundcover Query Language) over groundcover’s public, read-only **MCP**
-endpoint.
+使用 [groundcover](https://groundcover.com) 的日志与追踪排查事件，通过 groundcover 公开的
+只读 **MCP** 端点，以 **gcQL**（groundcover Query Language）进行查询。
 
-OpenSRE supports configuration, verification, and three read-only tools (logs, traces, and
-the gcQL reference). More signals (metrics, APM, Kubernetes events/entities, monitors,
-monitor issues) and alert-source routing land in follow-up releases. The integration is
-read-only — no monitor creation, silencing, or other mutating actions.
+OpenSRE 支持配置、验证，以及三个只读工具（日志、追踪和 gcQL 参考）。更多信号（指标、APM、
+Kubernetes 事件/实体、监控器、监控器问题）和告警来源路由将在后续版本中提供。该集成为只读——
+不支持创建监控器、静默或其他写入操作。
 
-## Prerequisites
+## 前提条件
 
-- A groundcover account with access to create a service-account API key
-- A **read-only** service-account token (see [Credentials](#credentials))
-- For multi-workspace / multi-backend accounts: tenant UUID and/or backend ID (verification
-  tells you which values to set)
+- 一个 groundcover 账户，且有权创建服务账户 API key
+- 一个**只读**的服务账户 token（参见[凭据](#凭据)）
+- 对于多工作区 / 多后端账户：租户 UUID 和/或后端 ID（验证时会提示你需要设置哪些值）
 
-## Setup
+## 设置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup groundcover
 ```
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 export GROUNDCOVER_API_KEY="<service-account-token>"   # alias: GROUNDCOVER_MCP_TOKEN
@@ -41,19 +38,18 @@ export GROUNDCOVER_TENANT_UUID="<tenant-uuid>"
 export GROUNDCOVER_BACKEND_ID="<backend-id>"
 ```
 
-| Variable | Alias / notes | Description |
+| 变量 | 别名 / 备注 | 说明 |
 | --- | --- | --- |
-| `GROUNDCOVER_API_KEY` | Alias: `GROUNDCOVER_MCP_TOKEN` | **Required.** Service-account token (setup writes `GROUNDCOVER_API_KEY`) |
-| `GROUNDCOVER_MCP_URL` | Default `https://mcp.groundcover.com/api/mcp` | MCP endpoint |
-| `GROUNDCOVER_TIMEZONE` | Default `UTC` | Timezone for query windows |
-| `GROUNDCOVER_TENANT_UUID` | Multi-workspace only | Workspace / tenant to route to |
-| `GROUNDCOVER_BACKEND_ID` | Multi-backend only | Backend to select when several exist |
-| `GROUNDCOVER_INSTANCES` | Multi-instance JSON | Prod/staging (or other) instances — see below |
+| `GROUNDCOVER_API_KEY` | 别名：`GROUNDCOVER_MCP_TOKEN` | **必填**。服务账户 token（setup 会写入 `GROUNDCOVER_API_KEY`） |
+| `GROUNDCOVER_MCP_URL` | 默认 `https://mcp.groundcover.com/api/mcp` | MCP 端点 |
+| `GROUNDCOVER_TIMEZONE` | 默认 `UTC` | 查询窗口使用的时区 |
+| `GROUNDCOVER_TENANT_UUID` | 仅多工作区 | 要路由到的工作区 / 租户 |
+| `GROUNDCOVER_BACKEND_ID` | 仅多后端 | 存在多个后端时要选择的后端 |
+| `GROUNDCOVER_INSTANCES` | 多实例 JSON | 生产/预发（或其他）实例——见下文 |
 
-Single-workspace accounts need only the token. If your account has multiple workspaces or
-backends, verification tells you which value to set.
+单工作区账户只需要 token。如果你的账户有多个工作区或后端，验证时会提示你需要设置哪个值。
 
-Multiple instances:
+多实例：
 
 ```bash
 export GROUNDCOVER_INSTANCES='[
@@ -62,78 +58,75 @@ export GROUNDCOVER_INSTANCES='[
 ]'
 ```
 
-`opensre integrations list` shows integrations saved to the local store (via `setup`).
-Environment-variable configuration is still picked up by `verify` and at runtime.
+`opensre integrations list` 显示保存到本地存储的集成（通过 `setup`）。
+环境变量配置仍会被 `verify` 和运行时读取。
 
-### Commands
+### 命令
 
-| Command | What it does |
+| 命令 | 作用 |
 | --- | --- |
-| `opensre integrations setup groundcover` | Store a groundcover service-account token and routing settings |
-| `opensre integrations verify groundcover` | Connect to the MCP endpoint, list tools, and check workspace routing |
+| `opensre integrations setup groundcover` | 保存 groundcover 服务账户 token 与路由设置 |
+| `opensre integrations verify groundcover` | 连接 MCP 端点、列出工具，并检查工作区路由 |
 
-## Credentials
+## 凭据
 
-In groundcover: **Settings → Access → Service Accounts** → create a service account with a
-**read-only** policy → create an **API key** and copy it (shown once). OpenSRE never
-performs write actions.
+在 groundcover 中：**Settings → Access → Service Accounts**（设置 → 访问 → 服务账户）→
+创建一个带**只读**策略的服务账户 → 创建一个 **API key** 并复制（仅显示一次）。OpenSRE 从不
+执行写入操作。
 
-## Tools
+## 工具
 
-| Tool | Use it for |
+| 工具 | 用途 |
 | --- | --- |
-| `get_groundcover_query_reference` | gcQL syntax reference — call once before writing queries |
-| `query_groundcover_logs` | Application errors, exceptions, and log events |
-| `query_groundcover_traces` | Slow/failing spans and request correlations |
+| `get_groundcover_query_reference` | gcQL 语法参考——编写查询前先调用一次 |
+| `query_groundcover_logs` | 应用错误、异常和日志事件 |
+| `query_groundcover_traces` | 慢/失败的 span 与请求关联分析 |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify groundcover
 ```
 
-Verification connects to the MCP endpoint, confirms the expected read-only tool surface is
-present, and lists your workspaces. It returns `passed`, `missing` (token not configured),
-or `failed` with an actionable message — for example, naming the missing or mistyped
-`GROUNDCOVER_TENANT_UUID` / `GROUNDCOVER_BACKEND_ID` when the account is ambiguous. Tokens
-are never printed.
+验证会连接 MCP 端点，确认预期的只读工具集存在，并列出你的工作区。它返回 `passed`、
+`missing`（token 未配置）或 `failed` 并附带可操作的信息——例如，当账户存在歧义时，指明
+缺失或填写错误的 `GROUNDCOVER_TENANT_UUID` / `GROUNDCOVER_BACKEND_ID`。token 永远不会被打印。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| `missing` on verify | Set `GROUNDCOVER_API_KEY` (or `GROUNDCOVER_MCP_TOKEN`). |
-| `401 Unauthorized` | Regenerate the service-account token; ensure it has read access. |
-| `Account has N workspaces…` | Set `GROUNDCOVER_TENANT_UUID` to the listed tenant. |
-| `…has N backends…` | Set `GROUNDCOVER_BACKEND_ID` to the listed backend. |
-| `failed to query …` | Project with `| fields …` or aggregate with `| stats …`; narrow the time window; avoid a bare raw select-all. |
-| Empty results | Run `* | field_names` to find real field names; avoid leading-wildcard globs. |
-| Not shown in `integrations list` | `list` shows the local store — run `opensre integrations setup groundcover` (env vars still work for `verify`/runtime). |
+| 验证时返回 `missing` | 设置 `GROUNDCOVER_API_KEY`（或 `GROUNDCOVER_MCP_TOKEN`）。 |
+| `401 Unauthorized` | 重新生成服务账户 token；确保它具有读权限。 |
+| `Account has N workspaces…` | 将 `GROUNDCOVER_TENANT_UUID` 设置为列出的租户。 |
+| `…has N backends…` | 将 `GROUNDCOVER_BACKEND_ID` 设置为列出的后端。 |
+| `failed to query …` | 用 `| fields …` 投影或用 `| stats …` 聚合；缩小时间窗口；避免裸的全量 select-all。 |
+| 结果为空 | 运行 `* | field_names` 找出真实字段名；避免以前导通配符开头的 glob。 |
+| 未出现在 `integrations list` 中 | `list` 只显示本地存储——请运行 `opensre integrations setup groundcover`（环境变量对 `verify`/运行时仍然有效）。 |
 
-## Security
+## 安全
 
-- Use a **read-only** service-account token. OpenSRE never performs write actions.
-- Store the token in `.env` or the local integrations store — not in source control.
-- Verification never prints tokens.
+- 使用**只读**的服务账户 token。OpenSRE 从不执行写入操作。
+- 将 token 保存在 `.env` 或本地集成存储中——不要提交到版本控制。
+- 验证过程永远不会打印 token。
 
-## Extras
+## 附加内容
 
-### Writing efficient gcQL
+### 编写高效的 gcQL
 
-gcQL is pipe-based: a query starts with a filter (or `*`) and pipes through operators.
-These rules keep queries fast and valid:
+gcQL 基于管道：查询以一个过滤条件（或 `*`）开头，再通过管道串联多个操作符。
+以下规则可让查询既快速又有效：
 
-- **Lead with the filter** — `level:error | …`, not `* | filter level:error`. The `| filter`
-  pipe is for post-aggregation conditions on computed aliases.
-- **Project or aggregate** — use `| fields a, b, …` or `| stats …`. A bare select-all
-  (`<filter> | limit N`) can be rejected by the backend.
-- **Keep the time window narrow.** Default is the last 1 hour; widen only after an empty or
-  inconclusive result.
-- **Always include `| limit N`** — it caps rows returned (not data scanned). For wide ranges,
-  prefer `stats` / aggregations.
-- **Discover fields** with `* | field_names` (or `get_groundcover_query_reference`).
+- **把过滤条件放在最前面**——用 `level:error | …`，而不是 `* | filter level:error`。
+  `| filter` 管道用于聚合之后对计算别名的条件过滤。
+- **投影或聚合**——使用 `| fields a, b, …` 或 `| stats …`。裸的全量选择
+  （`<filter> | limit N`）可能被后端拒绝。
+- **保持时间窗口尽量小**。默认是最近 1 小时；只有在结果为空或不确定时才扩大。
+- **始终带上 `| limit N`**——它限制的是返回的行数（而不是扫描的数据量）。对于较大的
+  时间范围，优先使用 `stats` / 聚合。
+- **发现字段**：使用 `* | field_names`（或 `get_groundcover_query_reference`）。
 
-Examples:
+示例：
 
 ```text
 # Recent error logs for a workload (projected)

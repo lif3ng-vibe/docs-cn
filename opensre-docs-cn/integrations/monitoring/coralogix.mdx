@@ -1,30 +1,30 @@
 ---
 title: "Coralogix"
-description: "Connect Coralogix so OpenSRE can query logs"
+description: "连接 Coralogix，让 OpenSRE 查询日志"
 ---
 
-## Overview
+## 概览
 
-OpenSRE queries Coralogix with DataPrime to retrieve logs — correlating log patterns with incidents and identifying root causes.
+OpenSRE 使用 DataPrime 查询 Coralogix 来获取日志——将日志模式与事件关联并识别根因。
 
-## Prerequisites
+## 前提条件
 
-- Coralogix account with DataPrime query access
-- Logs Query API key
+- 拥有 DataPrime 查询权限的 Coralogix 账户
+- Logs Query API 密钥
 
-## Setup
+## 配置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup coralogix
 ```
 
-You will be prompted for the DataPrime (Logs Query) API key, API URL, and optional application / subsystem filters.
+命令会依次提示输入 DataPrime（Logs Query）API 密钥、API URL，以及可选的应用/子系统过滤器。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
-Add to your `.env`:
+添加到你的 `.env`：
 
 ```bash
 CORALOGIX_API_KEY=your-logs-api-key
@@ -33,14 +33,14 @@ CORALOGIX_APPLICATION_NAME=my-app             # optional filter
 CORALOGIX_SUBSYSTEM_NAME=my-service           # optional filter
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `CORALOGIX_API_KEY` | — | **Required.** Coralogix Logs Query API key |
-| `CORALOGIX_API_URL` | `https://api.coralogix.com` | Endpoint for your Coralogix cluster |
-| `CORALOGIX_APPLICATION_NAME` | — | Filter queries to this application |
-| `CORALOGIX_SUBSYSTEM_NAME` | — | Filter queries to this subsystem |
+| `CORALOGIX_API_KEY` | — | **必填。** Coralogix Logs Query API 密钥 |
+| `CORALOGIX_API_URL` | `https://api.coralogix.com` | 你的 Coralogix 集群的端点 |
+| `CORALOGIX_APPLICATION_NAME` | — | 将查询过滤到该应用 |
+| `CORALOGIX_SUBSYSTEM_NAME` | — | 将查询过滤到该子系统 |
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
 ```json
 {
@@ -61,11 +61,11 @@ CORALOGIX_SUBSYSTEM_NAME=my-service           # optional filter
 }
 ```
 
-Store credentials use `base_url` (not `CORALOGIX_API_URL`).
+存储中的凭据使用 `base_url`（而非 `CORALOGIX_API_URL`）。
 
-### Option 4: Multi-instance
+### 方式 4：多实例
 
-For multiple Coralogix accounts or regions, use [multi-instance](/platform/multi-instance-integrations) with `CORALOGIX_INSTANCES`:
+对于多个 Coralogix 账户或区域，请结合 `CORALOGIX_INSTANCES` 使用[多实例集成](/platform/multi-instance-integrations)：
 
 ```bash
 CORALOGIX_INSTANCES='[
@@ -74,64 +74,64 @@ CORALOGIX_INSTANCES='[
 ]'
 ```
 
-When `CORALOGIX_INSTANCES` is set, the single-instance `CORALOGIX_*` variables are ignored.
+设置 `CORALOGIX_INSTANCES` 后，单实例的 `CORALOGIX_*` 变量会被忽略。
 
-## Credentials
+## 凭据
 
-1. In Coralogix, go to **Data Flow** → **API Keys**
-2. Click **+ New API Key**
-3. Select **Logs Query** as the key type
-4. Copy the key
+1. 在 Coralogix 中，前往 **Data Flow**（数据流）→ **API Keys**（API 密钥）
+2. 点击 **+ New API Key**（新建 API 密钥）
+3. 选择 **Logs Query**（日志查询）作为密钥类型
+4. 复制该密钥
 
-## Tools
+## 工具
 
-| Tool | Use it for |
+| 工具 | 用途 |
 | --- | --- |
-| `query_coralogix_logs` | DataPrime log search for error signatures and incident context |
+| `query_coralogix_logs` | 用 DataPrime 搜索日志，获取错误特征与事件上下文 |
 
-Arguments the planner commonly supplies:
+规划器（planner）通常提供的参数：
 
-| Argument | Default | Description |
+| 参数 | 默认值 | 说明 |
 | --- | --- | --- |
-| `query` | — | **Required.** DataPrime query text |
-| `time_range_minutes` | `60` | Lookback window |
-| `limit` | `50` | Row cap |
-| `application_name` | — | Optional application filter |
-| `subsystem_name` | — | Optional subsystem filter |
-| `trace_id` | — | Optional trace correlation |
+| `query` | — | **必填。** DataPrime 查询文本 |
+| `time_range_minutes` | `60` | 回看时间窗口 |
+| `limit` | `50` | 行数上限 |
+| `application_name` | — | 可选的应用过滤器 |
+| `subsystem_name` | — | 可选的子系统过滤器 |
+| `trace_id` | — | 可选的追踪（trace）关联 |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify coralogix
 ```
 
-Expected output:
+预期输出：
 
 ```
 SERVICE     SOURCE      STATUS   DETAIL
 coralogix   local env   passed   Connected to https://api.coralogix.com (application my-app); DataPrime returned 0 row(s)
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **401 Unauthorized** | Check the API key and ensure it is a Logs Query key |
-| **Connection timeout** | Verify `CORALOGIX_API_URL` matches your cluster region |
-| **No results** | Confirm `CORALOGIX_APPLICATION_NAME` and `CORALOGIX_SUBSYSTEM_NAME` match your data |
-| **Multiple Coralogix accounts** | Use `CORALOGIX_INSTANCES` — see [Multi-instance integrations](/platform/multi-instance-integrations) |
+| **401 Unauthorized** | 检查 API 密钥，并确认它是 Logs Query 类型 |
+| **连接超时** | 确认 `CORALOGIX_API_URL` 与你的集群区域一致 |
+| **无结果** | 确认 `CORALOGIX_APPLICATION_NAME` 与 `CORALOGIX_SUBSYSTEM_NAME` 与你的数据匹配 |
+| **多个 Coralogix 账户** | 使用 `CORALOGIX_INSTANCES`——参见[多实例集成](/platform/multi-instance-integrations) |
 
-## Security
+## 安全
 
-- Use a **read-only** Logs Query key — avoid admin or send-data keys.
-- Store the API key in `.env` or your secret manager — not in source control.
+- 使用**只读**的 Logs Query 密钥——避免使用管理员或发送数据类密钥。
+- API 密钥存放在 `.env` 或你的密钥管理器中——不要提交到版本控制。
 
-## Extras
+## 补充
 
-### Cluster endpoints
+### 集群端点
 
-| Region | API URL |
+| 区域 | API URL |
 | --- | --- |
 | US1 | `https://api.coralogix.com` |
 | EU1 | `https://api.eu1.coralogix.com` |

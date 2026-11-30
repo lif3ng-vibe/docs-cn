@@ -1,31 +1,31 @@
 ---
 title: "Datadog"
-description: "Connect Datadog so OpenSRE can query logs, metrics, monitors, and events"
+description: "连接 Datadog，让 OpenSRE 查询日志、指标、监控器与事件"
 ---
 
-## Overview
+## 概览
 
-OpenSRE queries Datadog when you ask about an incident — logs, metrics, monitor state, and events correlated with it.
+当你询问某个事件时，OpenSRE 会查询 Datadog——获取与该事件关联的日志、指标、监控器状态和事件。
 
-## Prerequisites
+## 前提条件
 
-- Datadog account with API access
-- API key (organization settings)
-- Application key with read scopes (`events_read`, `logs_read_data`, `logs_read_index_data`, `monitors_read`)
+- 拥有 API 访问权限的 Datadog 账户
+- API 密钥（组织设置）
+- 具有读取权限范围（`events_read`、`logs_read_data`、`logs_read_index_data`、`monitors_read`）的应用密钥
 
-## Setup
+## 配置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup datadog
 ```
 
-You will be prompted for API key, application key, and site (for example `datadoghq.com` or `datadoghq.eu`).
+命令会依次提示输入 API 密钥、应用密钥和站点（例如 `datadoghq.com` 或 `datadoghq.eu`）。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
-Add to your `.env`:
+添加到你的 `.env`：
 
 ```bash
 DD_API_KEY=your-api-key
@@ -33,15 +33,15 @@ DD_APP_KEY=your-application-key
 DD_SITE=datadoghq.com          # optional — default datadoghq.com; use datadoghq.eu for EU
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `DD_API_KEY` | — | **Required.** Datadog API key |
-| `DD_APP_KEY` | — | **Required.** Datadog application key |
-| `DD_SITE` | `datadoghq.com` | Datadog site hostname (EU: `datadoghq.eu`) |
+| `DD_API_KEY` | — | **必填。** Datadog API 密钥 |
+| `DD_APP_KEY` | — | **必填。** Datadog 应用密钥 |
+| `DD_SITE` | `datadoghq.com` | Datadog 站点主机名（欧洲：`datadoghq.eu`） |
 
-For multiple Datadog orgs or sites, use [multi-instance](/platform/multi-instance-integrations) with `DD_INSTANCES` (not `DATADOG_INSTANCES`).
+对于多个 Datadog 组织或站点，请结合 `DD_INSTANCES`（而非 `DATADOG_INSTANCES`）使用[多实例集成](/platform/multi-instance-integrations)。
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
 ```json
 {
@@ -61,70 +61,70 @@ For multiple Datadog orgs or sites, use [multi-instance](/platform/multi-instanc
 }
 ```
 
-### Option 4: Hosted web app (OpenSRE Cloud)
+### 方式 4：托管 Web 应用（OpenSRE Cloud）
 
 <Info>
-Hosted OpenSRE Cloud is **coming soon**. Until then, use the local CLI, environment variables, or persistent store above.
+托管版 OpenSRE Cloud **即将推出**。在此之前，请使用上方的本地 CLI、环境变量或持久化存储。
 </Info>
 
-When available, organization-wide Datadog connectors will be configured in the hosted web app:
+可用后，组织级的 Datadog 连接器将在托管 Web 应用中配置：
 
-1. In [app.opensre.com](https://app.opensre.com), go to **Integrations** → **Datadog**
-2. Enter a name, and paste your API and application keys
+1. 在 [app.opensre.com](https://app.opensre.com) 中，前往 **Integrations**（集成）→ **Datadog**
+2. 输入名称，并粘贴你的 API 密钥与应用密钥
 
 <Frame>
-  ![Connect Datadog](/images/connect_datadog.png)
+  ![连接 Datadog](/images/connect_datadog.png)
 </Frame>
 
-## Credentials
+## 凭据
 
-### API key
+### API 密钥
 
-1. In Datadog, go to **Organization Settings** → **API Keys** ([direct link](https://app.datadoghq.com/organization-settings/api-keys))
-2. Click **+ New Key** and name it (for example `opensre`)
-3. Copy the key
+1. 在 Datadog 中，前往 **Organization Settings**（组织设置）→ **API Keys**（API 密钥）（[直达链接](https://app.datadoghq.com/organization-settings/api-keys)）
+2. 点击 **+ New Key**（新建密钥）并命名（例如 `opensre`）
+3. 复制该密钥
 
 <Frame>
-  ![Datadog API Key](/images/datadog_api_key.webp)
+  ![Datadog API 密钥](/images/datadog_api_key.webp)
 </Frame>
 
-### Application key
+### 应用密钥
 
-1. Go to **User Settings** → **Application Keys** ([direct link](https://app.datadoghq.com/personal-settings/application-keys))
-2. Click **+ New Key** and name it (for example `opensre`)
-3. Under **Edit Scope**, enable at minimum: `events_read`, `logs_read_data`, `logs_read_index_data`, `monitors_read`
-4. Under **Actions API Access**, click **Enable**
-5. Copy the key
+1. 前往 **User Settings**（个人设置）→ **Application Keys**（应用密钥）（[直达链接](https://app.datadoghq.com/personal-settings/application-keys)）
+2. 点击 **+ New Key**（新建密钥）并命名（例如 `opensre`）
+3. 在 **Edit Scope**（编辑权限范围）下，至少启用：`events_read`、`logs_read_data`、`logs_read_index_data`、`monitors_read`
+4. 在 **Actions API Access**（Actions API 访问）下，点击 **Enable**（启用）
+5. 复制该密钥
 
 <Frame>
-  ![Datadog App Key](/images/datadog_app_key.webp)
+  ![Datadog 应用密钥](/images/datadog_app_key.webp)
 </Frame>
 
 <Frame>
-  ![Datadog App Key Scope](/images/datadog_app_key_scope.webp)
+  ![Datadog 应用密钥权限范围](/images/datadog_app_key_scope.webp)
 </Frame>
 
 <Note>
-  Some Datadog UI labels may still show an older product name. Any key name works — use `opensre` for clarity.
+  某些 Datadog UI 标签可能仍显示旧的产品名。任何密钥名称都可以——为了清晰起见建议用 `opensre`。
 </Note>
 
-## Tools
+## 工具
 
-| Tool | Use it for |
+| 工具 | 用途 |
 | --- | --- |
-| `query_datadog_logs` | Search logs with a concrete query (for example `service:checkout status:error`) |
-| `query_datadog_metrics` | Infrastructure and application metrics |
-| `query_datadog_monitors` | Monitor configuration and current states |
-| `query_datadog_events` | Deployments, alerts, and system change events |
-| `query_datadog_all` | Logs, monitors, and events in parallel for a fast first pass |
+| `query_datadog_logs` | 用具体查询搜索日志（例如 `service:checkout status:error`） |
+| `query_datadog_metrics` | 基础设施与应用指标 |
+| `query_datadog_monitors` | 监控器配置与当前状态 |
+| `query_datadog_events` | 部署、告警与系统变更事件 |
+| `query_datadog_all` | 并行查询日志、监控器与事件，用于快速初判 |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify datadog
 ```
 
-Expected output:
+预期输出：
 
 ```
 Service: datadog
@@ -132,24 +132,24 @@ Status: passed
 Detail: Connected to api.{site} and listed {N} monitors.
 ```
 
-Example for the default US site with 12 monitors:
+以默认美国站点、12 个监控器为例：
 
 ```
 Detail: Connected to api.datadoghq.com and listed 12 monitors.
 ```
 
-Inside the REPL: `/integrations verify datadog` or `/verify datadog`.
+在 REPL 中：`/integrations verify datadog` 或 `/verify datadog`。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **403 Forbidden** | Confirm application key scopes include `logs_read_data` and `monitors_read` |
-| **Wrong site / EU account** | Set `DD_SITE=datadoghq.eu` (or your site hostname) |
-| **Verify passes but no logs returned** | Check index retention and that the app key can read the target log index |
-| **Multiple Datadog accounts** | Use `DD_INSTANCES` — see [Multi-instance integrations](/platform/multi-instance-integrations) |
+| **403 Forbidden** | 确认应用密钥的权限范围包含 `logs_read_data` 和 `monitors_read` |
+| **站点错误 / 欧洲账户** | 设置 `DD_SITE=datadoghq.eu`（或你的站点主机名） |
+| **验证通过但未返回日志** | 检查索引保留期，以及应用密钥能否读取目标日志索引 |
+| **多个 Datadog 账户** | 使用 `DD_INSTANCES`——参见[多实例集成](/platform/multi-instance-integrations) |
 
-## Security
+## 安全
 
-- Create a dedicated application key with read-only scopes.
-- Store keys in `.env` or your secret manager — not in source control.
+- 创建一个只有只读权限范围的专用应用密钥。
+- 密钥存放在 `.env` 或你的密钥管理器中——不要提交到版本控制。
