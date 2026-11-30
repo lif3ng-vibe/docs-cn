@@ -1,0 +1,53 @@
+# progress — opensre-docs-cn（CI 模式）
+
+- 上游：Tracer-Cloud/opensre（快照 `d3d0af888005dd6ed29cb5a5ec7223c6150b1fdf`），文档在其 `docs/`（Mintlify，docs.json + .mdx）
+- 线上文档站：https://www.opensre.com/docs/（Mintlify on Vercel，同域 /docs 子路径；根域名是营销站，勿混）
+- 阶段：**A 进行中（B0 完成）**
+- 任务：issue #5，DEPLOY_MODE=auto，SLUG=opensre，Pages 路径 /docs-cn/opensre/
+- 构建链：`mintlify validate` / `mintlify export --disable-openapi`（匿名可用，同 claude-mem/pi/ollama/ag-ui 先例）→ `scripts/prefix-dist.mjs` 加 /docs-cn/opensre 前缀 → CI 纯拷贝
+- 基线英文导出（锚点底稿）：/tmp/opensre-dist-en（不进 git；续跑时重新生成）
+- 已知限制：匿名导出无搜索索引（搜索钮死，Mintlify 导出通病，同 pi/ag-ui）
+
+## 范围裁定（B0 确认，后续 run 沿用）
+
+- **线上 sitemap 169 URL；导航（docs.json groups）= 125 页**；匿名 export 渲染 = 125 页（与 llms.txt 一致，已三方对账）
+- **翻译范围 = 导航 125 页 + snippets×3（内嵌组件）= 128 文件**
+- **不译**（保持英文原样）：
+  - 44 个孤儿页：daily-updates 29 日期页 + overview、ARCHITECTURE.md、DEVELOPMENT.md、NAMING.md、agents.md、adding-tools-and-integrations.md、interactive-shell-action-policy.md、surface-boot-chain.md、terminal_metrics_runbook.md、tool-placement-policy.md——不在 docs.json 导航、匿名导出不渲染、导航站对它们零入链（daily-updates 仅被 overview.mdx 内链，自成孤岛）
+  - 未发布文件：README.md、benchmarks/README.md、good-first-issues/README.md、guardrails/README.md、development.mdx（sitemap 不含）
+- 资产：上游 208 个未被任何源文件引用的媒体文件（124MB，主要是 images/tutorials 孤儿树 59MB）**未入库**；被引用媒体全部保留（~13MB）
+- docs.json 中文化：name→「OpenSRE 文档」、9 顶层组+9 嵌套组全译、navbar Releases→版本发布、footer copyright 译；redirects/URL 一律不动
+- validate 基线：通过（2 条 duplicate-h1 警告=上游风格，忠实保留）
+
+## 批次
+
+| 批 | 内容 | 状态 |
+|---|---|---|
+| B0 | 脚手架：源拷入（剔除未引用媒体）、package.json/.gitignore/scripts 工具链、npm install、validate、EN 基线导出、docs.json 中文化、GLOSSARY、progress | ✅（本 commit） |
+| B1 | 欢迎 4：index、getting-started/showcase、getting-started/features、guides/faq | ⬜ |
+| B2 | 快速上手 10：getting-started/quickstart + install×9 | ⬜ |
+| B3 | CI/CD 5：cicd/overview、cicd-analytics-demo、github-ci-fix、ci-repair-agent、github-ci-health-scan | ⬜ |
+| B4 | Shell 3：getting-started/interactive-shell-commands（62K 独占）、interactive-shell-assistant、goals | ⬜ |
+| B5 | 指南+随处运行+社区 9：guides/otel-payment-triage、deployment、headless-cli、api、python-api、hosting-the-agent、bi-weekly-giveaway、pr-review-flow + platform/masking | ⬜ |
+| B6 | 平台 9：llm-providers（45K 独占）、multi-instance-integrations、interactive-shell-privacy、sessions、principal-scoped-storage、memory、work-management、cron、closed-loop-learning | ⬜ |
+| B7 | 集成 9：integrations/index、mcp-servers + monitoring×7（azure-monitor、betterstack、coralogix、datadog、grafana、grafana_annotations、groundcover） | ⬜ |
+| B8 | monitoring×9：honeycomb、new_relic、openobserve、posthog、posthog-mcp、signoz、splunk、tempo、victoria_logs | ⬜ |
+| B9 | incidents×8 | ⬜ |
+| B10 | cloud×14（两个子代理各 7） | ⬜ |
+| B11 | code×12（两个子代理各 6） | ⬜ |
+| B12 | collaboration×4 + messaging×9 | ⬜ |
+| B13 | databases×14（两个子代理各 7） | ⬜ |
+| B14 | workflows×6 + snippets×3 | ⬜ |
+| B15 | 终检（残留/锚点三轮回修/字面**）+ README + prefix 冒烟 + 阶段 C 五处同步 | ⬜ |
+
+## 已译文件清单
+
+- B0：docs.json（导航中文化）+ GLOSSARY.md（尚无正文页）
+
+## 锚点回修状态
+
+- 未开始（B15 用 repair-anchors-cn.mjs 对 /tmp/opensre-dist-en 与新导出做全站回修；逐文件映射在 ../.anchor-maps-opensre/<批>/）
+
+## 下一步
+
+B1：欢迎 4 文件（index.mdx、showcase、features、guides/faq）——子代理逐文件翻译，产出锚点映射，随批 commit+push+回帖。
