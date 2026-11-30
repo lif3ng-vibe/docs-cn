@@ -1,38 +1,26 @@
 ---
 title: "Python API"
-description: "Drive the OpenSRE agent in-process from Python."
+description: "在 Python 中以进程内方式驱动 OpenSRE 智能体。"
 ---
 
-Use the Python API when your code runs on the same machine as OpenSRE and you
-want agent responses without invoking the CLI. For network access, use the
-[HTTP API](/guides/api). To supply your own output sink, tools, prompts, or error
-reporting and drive one agent across many turns, see
-[Hosting the Agent](/guides/hosting-the-agent).
+当你的代码与 OpenSRE 运行在同一台机器上，且希望不经过 CLI 就能获得智能体（agent）响应时，可以使用 Python API。若需要通过网络访问，请使用 [HTTP API](/guides/api)。如果你想提供自己的输出接收器（sink）、工具、提示词或错误报告，并在多轮对话中驱动同一个智能体，请参阅[托管智能体](/guides/hosting-the-agent)。
 
-## OpenSRE as a teammate in your daily loop
+## OpenSRE 作为你日常工作流中的队友
 
-OpenSRE functions as an autonomous engineering teammate embedded directly into
-your daily operational workflows. Rather than treating the agent as an isolated
-chat interface, you can embed the Python API into scheduled cron jobs, CI/CD
-pipelines, and automated incident triage loops to perform recurring tasks —
-auditing repository health, triaging production alerts, and delivering digests
-to team channels like Slack, webhooks, or ticketing systems.
+OpenSRE 可以作为自主的工程队友，直接嵌入你的日常运维工作流。你无需把智能体当作孤立的聊天界面，而是可以把 Python API 嵌入定时任务（cron）、CI/CD 流水线和自动化的事件分诊（triage）循环中，用来执行周期性任务——审计仓库健康状况、分诊生产告警，并把摘要投递到 Slack、webhook 或工单系统等团队渠道。
 
-## Prerequisites
+## 前提条件
 
-The standalone CLI installer does not provide an importable package. Install
-from a source checkout:
+独立 CLI 安装器并不提供可导入的包。请从源码检出（checkout）安装：
 
 ```bash
 git clone https://github.com/Tracer-Cloud/opensre.git
 cd opensre && make install
 ```
 
-Configure a provider once (`opensre onboard`) — the session API reuses the same
-config and credentials as the CLI. Run your script inside the checkout's
-environment with `uv run python your_script.py`.
+先配置一次提供商（`opensre onboard`）——会话 API 复用与 CLI 相同的配置和凭据。请在检出目录的环境中用 `uv run python your_script.py` 运行你的脚本。
 
-Register adapters before the first turn:
+在第一轮对话之前注册适配器：
 
 ```python
 from infrastructure.process.boot import EMBEDDED_PROFILE
@@ -41,12 +29,11 @@ from surfaces.shared.process_boot import configure_process
 configure_process(EMBEDDED_PROFILE)
 ```
 
-## Daily engineering recipes
+## 日常工程实用方案
 
-### Recipe 1: Querying repository and workflow metrics
+### 方案 1：查询仓库与工作流指标
 
-Use `session.chat()` to query configured developer tools and observability
-sources (e.g. GitHub star velocity, PR backlog, deployment status):
+使用 `session.chat()` 查询已配置的开发者工具与可观测性数据源（例如 GitHub star 增速、PR 积压、部署状态）：
 
 ```python
 from core.agent_harness import AgentSession
@@ -73,11 +60,9 @@ if (
 print(result.primary_response_text)
 ```
 
-### Recipe 2: Automated alert triage
+### 方案 2：自动化告警分诊
 
-Hand a raw alert payload from your alertmanager, webhook, or monitoring system
-to the agent as a chat turn — it calls your connected integrations to gather
-context and answers with its findings:
+把来自 alertmanager、webhook 或监控系统的原始告警负载（payload）作为一轮对话交给智能体——它会调用你已连接的集成来收集上下文，并给出调查结论：
 
 ```python
 import json
@@ -108,12 +93,9 @@ if (
 print(result.primary_response_text)
 ```
 
-## One API — `chat`
+## 唯一的 API——`chat`
 
-Embedding and one-shot `opensre ask` use `chat`. The gateway and the
-interactive shell do not: they keep one agent per session in
-`SessionAgentPool` and call `handle`. See
-[Hosting the Agent](/guides/hosting-the-agent).
+嵌入式用法与一次性的 `opensre ask` 使用的是 `chat`。网关（gateway）和交互式 Shell 则不是：它们在 `SessionAgentPool` 中为每个会话保留一个智能体并调用 `handle`。参见[托管智能体](/guides/hosting-the-agent)。
 
 ```python
 from core.agent_harness import AgentSession
@@ -134,7 +116,7 @@ if (
     print(result.primary_response_text)
 ```
 
-Or the one-liner that wires the same boot step for you:
+或者使用下面这行代码，它会替你完成同样的启动步骤：
 
 ```python
 from surfaces.embedded import start_embedded_session
@@ -142,26 +124,17 @@ from surfaces.embedded import start_embedded_session
 session = start_embedded_session()
 ```
 
-`AgentSession.start()` resolves the environment, opens a session, and attaches
-an agent with the standard ports — the same tools and prompts the interactive
-shell uses. It does **not** register adapters (`core` may not import the
-hosts above it); call `configure_process` first or use
-`start_embedded_session`.
+`AgentSession.start()` 会解析环境、打开会话，并挂载一个使用标准端口（ports）的智能体——与交互式 Shell 所用的工具和提示词完全相同。它**不会**注册适配器（`core` 不能导入其上层的宿主）；请先调用 `configure_process`，或改用 `start_embedded_session`。
 
-`answered` means `primary_response_text` is non-empty. A failed model call
-still fills that text: `action_result.accounting_status` is `"not_run"` and
-`stop_reason` is `"error"`. Trust the text when accounting completed, the
-turn was not cancelled, and it did not hit the iteration cap.
+`answered` 表示 `primary_response_text` 非空。模型调用失败时该字段同样会被填充：此时 `action_result.accounting_status` 为 `"not_run"`，`stop_reason` 为 `"error"`。只有当记账已完成、该轮未被取消、且未触及迭代上限时，才可以信任这段文本。
 
-### Internal seams (not for hosts)
+### 内部接缝（不面向宿主）
 
-Chat hosts terminate at `dispatch_chat_turn` → `run_turn`. Do not invent
-parallel public entrypoints.
+聊天类宿主的调用链终止于 `dispatch_chat_turn` → `run_turn`。不要另行发明平行的公开入口。
 
-## Unattended daily delivery and background loops
+## 无人值守的日常投递与后台循环
 
-For recurring daily workflows (such as scheduled morning digests or CI health
-checks), start an in-process session and forward findings to team channels:
+对于周期性的日常工作流（例如定时晨报摘要或 CI 健康检查），可以启动一个进程内会话，并把结论转发到团队渠道：
 
 ```python
 from core.agent_harness import AgentSession
@@ -187,21 +160,18 @@ summary = result.primary_response_text
 print("Delivering daily digest:\n", summary)
 ```
 
-In the interactive shell, recurring unattended runs are managed with
-[`/loops`](/platform/cron) — each loop sends its result to the handles OpenSRE can reach
-(Telegram, Slack, and the local shell inbox).
+在交互式 Shell 中，周期性的无人值守运行由 [`/loops`](/platform/cron) 管理——每个循环都会把结果发送到 OpenSRE 可触达的句柄（Telegram、Slack 以及本地 Shell 收件箱）。
 
-## A conversation
+## 连续对话
 
-Each `chat` call is one turn in the same session, so follow-ups see earlier
-context:
+每次 `chat` 调用都是同一会话中的一轮，因此后续提问能看到之前的上下文：
 
 ```python
 session.chat("list unresolved Sentry issues from the last 24 hours")
 result = session.chat("which of those affect checkout?")
 ```
 
-To resume an existing session, pass its ID:
+要恢复已有会话，传入其 ID 即可：
 
 ```python
 from core.agent_harness import SessionConfig
@@ -210,11 +180,9 @@ from surfaces.embedded import start_embedded_session
 session = start_embedded_session(SessionConfig(session_id="abc123"))
 ```
 
-## Run until a goal is complete
+## 运行至目标完成
 
-Use `chat_until_goal` when one request may need several agent turns. Pass an
-explicit `SessionGoal` so the completion condition, checklist, and turn limit
-do not depend on the first turn inferring them:
+当一个请求可能需要多轮智能体轮次时，可以使用 `chat_until_goal`。请显式传入 `SessionGoal`，使完成条件、清单（checklist）和轮次上限不依赖于第一轮自行推断：
 
 ```python
 from core.agent_harness import AgentSession
@@ -253,21 +221,11 @@ if (
     print(last.primary_response_text)
 ```
 
-The loop stops when the goal is achieved, paused, cancelled, cleared, or its
-turn budget is exhausted. The result contains the final `goal`, the
-`last_result` from `chat`, and `turn_count`. Without `goal=`, the first action
-turn must attach a goal; otherwise `chat_until_goal` returns after that one
-turn. Use `cancel_requested` to stop between turns and `on_progress` to receive
-checklist updates.
+当目标已达成、暂停、取消、清除或轮次预算耗尽时，循环会停止。结果中包含最终的 `goal`、来自 `chat` 的 `last_result` 以及 `turn_count`。若不传 `goal=`，第一轮动作回合必须自行附加目标；否则 `chat_until_goal` 会在该轮结束后即返回。使用 `cancel_requested` 可以在轮次之间请求停止，使用 `on_progress` 可以接收清单更新。
 
-## Prompt surface
+## 提示词呈现层
 
-The agent assembles its prompt from the session — the system prompt, connected
-integrations, memory, the task plan, and earlier turns — so there is no prompt
-text to pass in. What you choose is the surface the turns run on:
-`interactive_shell` (the default), `headless_cli`, or `gateway`. The surface
-decides the surface-specific parts of the prompt, such as setup facts and
-whether the agent may open a menu.
+智能体从会话中组装提示词——系统提示词、已连接的集成、记忆、任务计划以及更早的轮次——因此不需要传入提示词文本。你所能选择的是轮次运行所在的呈现层（surface）：`interactive_shell`（默认）、`headless_cli` 或 `gateway`。呈现层决定提示词中与呈现层相关的部分，例如环境配置事实，以及智能体是否可以打开菜单。
 
 ```python
 from core.agent_harness import AgentSession, SessionConfig
@@ -278,17 +236,11 @@ configure_process(EMBEDDED_PROFILE)
 session = AgentSession.start(SessionConfig(), surface="headless_cli")
 ```
 
-A `prompts=` provider — `SessionConfig(prompts=…)`, or
-`DefaultHeadlessBuild.agent(prompts=…)` on the custom-ports path below — names
-the surface instead. It implements `core.agent_harness.ports.PromptContextProvider`,
-whose one method is `surface()`. If omitted,
-`core.agent_harness.spi.defaults.DefaultPromptContextProvider` is used.
+也可以改由 `prompts=` 提供者来指定呈现层——即 `SessionConfig(prompts=…)`，或下文自定义端口路径中的 `DefaultHeadlessBuild.agent(prompts=…)`。该提供者需实现 `core.agent_harness.ports.PromptContextProvider`，其唯一方法是 `surface()`。若省略，则使用 `core.agent_harness.spi.defaults.DefaultPromptContextProvider`。
 
-## Custom output and ports
+## 自定义输出与端口
 
-`start()` buffers all output. To capture tool progress yourself (for example to
-stream to a websocket), boot the process first (the snippets above), then
-build the agent and pass your own sink:
+`start()` 会缓冲全部输出。如果你想自己捕获工具进度（例如流式推送到 websocket），请先启动进程（即上面的代码片段），再构建智能体并传入你自己的输出接收器（sink）：
 
 ```python
 from core.agent_harness import AgentSession, SessionConfig
@@ -308,16 +260,11 @@ print(sink.lines)      # rendered output lines
 print(sink.streamed)   # streamed answer chunks
 ```
 
-Any object implementing the `OutputSink` protocol
-(`core.agent_harness.ports.OutputSink`: `print`, `render_response_header`,
-`render_error`, `stream`) may replace `BufferOutputSink`.
-`DefaultHeadlessBuild` also takes a custom logger, console, and prompt surface; its
-`agent()` takes your own tool provider (`tools=`, usually a configured
-`DefaultToolProvider`) and gather ports — see its docstring.
+任何实现了 `OutputSink` 协议的对象（`core.agent_harness.ports.OutputSink`：`print`、`render_response_header`、`render_error`、`stream`）都可以替代 `BufferOutputSink`。`DefaultHeadlessBuild` 还接受自定义的 logger、console 与提示词呈现层；其 `agent()` 接受你自己的工具提供者（`tools=`，通常是已配置好的 `DefaultToolProvider`）以及 gather 端口——详见其 docstring。
 
-## External tools
+## 外部工具
 
-Register a package before the first tool lookup:
+在首次工具查找之前注册一个包：
 
 ```python
 from tools.registry import register_external_tool_package
@@ -326,9 +273,7 @@ import my_agent_tools
 register_external_tool_package(my_agent_tools)
 ```
 
-Requirements:
+要求：
 
-1. Declare tools with `surfaces=("action",)` when the action loop should be
-   able to call them. The `@tool` default is `("chat",)`.
-2. Tools may be defined in the package `__init__.py` or in submodules; both are
-   discovered after registration.
+1. 如果希望动作循环（action loop）能够调用某个工具，请用 `surfaces=("action",)` 声明它。`@tool` 的默认值是 `("chat",)`。
+2. 工具可以定义在包的 `__init__.py` 或子模块中；注册之后两者都会被发现。

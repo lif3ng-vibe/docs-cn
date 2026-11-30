@@ -1,31 +1,30 @@
 ---
 title: "HTTP API"
-description: "Health checks and alert intake over HTTP."
+description: "基于 HTTP 的健康检查与告警接入。"
 ---
 
-The OpenSRE backend serves one HTTP API (FastAPI, `gateway/web/webapp.py`). All
-routes live on a single port (default `8000`). To drive the agent in-process
-from your own code instead, see the [Python API](/guides/python-api). In production, always call the
-API over HTTPS — deploy behind a TLS-terminating load balancer (the backend is
-Terraform-managed, separately from this repo).
+OpenSRE 后端对外提供一个 HTTP API（FastAPI，`gateway/web/webapp.py`）。所有
+路由都运行在单一端口上（默认 `8000`）。如果你想在自己的代码中以进程内方式驱动
+智能体（agent），请改用 [Python API](/guides/python-api)。在生产环境中，请务必通过 HTTPS 调用
+API——将服务部署在终止 TLS 的负载均衡器之后（后端由 Terraform 管理，独立于
+本仓库）。
 
-In production, terminate TLS at a load balancer or reverse proxy in front of
-the application.
+在生产环境中，应在应用前置的负载均衡器或反向代理上终止 TLS。
 
-## Authentication
+## 认证
 
-| Routes | Caller | Authentication |
+| 路由 | 调用方 | 认证方式 |
 | --- | --- | --- |
-| `POST /alerts` | Machines (alert sources, CI, schedulers) | Set `OPENSRE_ALERT_LISTENER_TOKEN` and send `Authorization: Bearer <token>`. If unset, only loopback callers are accepted. |
-| `GET /`, `/health`, `/ok`, `/healthz`, `/readyz` | Health probes | None |
+| `POST /alerts` | 机器调用（告警来源、CI、调度器） | 设置 `OPENSRE_ALERT_LISTENER_TOKEN` 并发送 `Authorization: Bearer <token>`。若未设置，则仅接受来自回环地址（loopback）的调用方。 |
+| `GET /`、`/health`、`/ok`、`/healthz`、`/readyz` | 健康探针 | 无 |
 
-## Health
+## 健康检查
 
-| Route | Behavior |
+| 路由 | 行为 |
 | --- | --- |
-| `GET /healthz` | Liveness. Always returns `{"status": "ok"}`. |
-| `GET /readyz` | Readiness after gateway startup. Returns `503` with `{"status": "not_ready"}` until ready. |
-| `GET /`, `/health`, `/ok` | LLM configuration check. Returns version and `llm_configured`. Status is `503` until an LLM is configured. |
+| `GET /healthz` | 存活检查。始终返回 `{"status": "ok"}`。 |
+| `GET /readyz` | 就绪检查。在网关就绪之前，返回 `503` 与 `{"status": "not_ready"}`。 |
+| `GET /`、`/health`、`/ok` | LLM 配置检查。返回版本号与 `llm_configured`。在配置 LLM 之前，状态码为 `503`。 |
 
 ```bash
 curl https://<host>/healthz
@@ -33,9 +32,9 @@ curl https://<host>/readyz
 curl https://<host>/health
 ```
 
-## Alert intake
+## 告警接入
 
-Enqueue an alert for background handling. Returns `202`:
+将一条告警加入队列，交由后台处理。返回 `202`：
 
 ```bash
 curl -X POST "https://<host>/alerts" \
@@ -44,20 +43,19 @@ curl -X POST "https://<host>/alerts" \
   -d '{"text": "CPU above 90% on checkout-db", "source": "grafana"}'
 ```
 
-Required field: `text`. Optional fields: `alert_name`, `severity`, `source`,
-`received_at`. Request bodies larger than 1 MiB return `413`.
+必填字段：`text`。可选字段：`alert_name`、`severity`、`source`、
+`received_at`。请求体超过 1 MiB 时返回 `413`。
 
-Queued alerts are picked up by the agent's alert inbox — the interactive shell
-surfaces them with `/alerts`, and chat gateways deliver them to the paired
-channel.
+入队的告警会由智能体的告警收件箱（alert inbox）接管——交互式 Shell 会通过
+`/alerts` 展示它们，聊天网关则会将其推送到配对的频道。
 
-## Status codes
+## 状态码
 
-| Code | Meaning |
+| 状态码 | 含义 |
 | --- | --- |
-| `202` | Accepted (`POST /alerts`) |
-| `400` | Malformed JSON or missing required fields |
-| `401` | Missing or invalid bearer token |
-| `403` | Non-loopback caller without `OPENSRE_ALERT_LISTENER_TOKEN` |
-| `413` | Alert body larger than 1 MiB |
-| `503` | LLM not configured (`/health`) or gateway not ready (`/readyz`) |
+| `202` | 已接受（`POST /alerts`） |
+| `400` | JSON 格式错误或缺少必填字段 |
+| `401` | 缺少 Bearer token 或其无效 |
+| `403` | 未设置 `OPENSRE_ALERT_LISTENER_TOKEN` 的非回环调用方 |
+| `413` | 告警内容超过 1 MiB |
+| `503` | LLM 未配置（`/health`）或网关未就绪（`/readyz`） |

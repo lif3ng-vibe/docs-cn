@@ -1,20 +1,15 @@
 ---
-title: "Deployment"
-description: "Run an organization-managed gateway or deploy the OpenSRE gateway yourself."
+title: "部署"
+description: "运行组织托管的网关，或自行部署 OpenSRE 网关。"
 ---
 
-Choose an OpenSRE Cloud managed gateway when your organization wants OpenSRE to
-operate the runtime, or deploy the repository `Dockerfile` when you want to own
-the process and storage. For local containers, see [Docker](/install/docker).
+当你的组织希望由 OpenSRE 来运维运行时，可选择 OpenSRE Cloud 托管网关；当你想自己掌控进程与存储时，可部署仓库中的 `Dockerfile`。本地容器部署参见 [Docker](/install/docker)。
 
-## OpenSRE Cloud managed gateway
+## OpenSRE Cloud 托管网关
 
-An organization admin provisions the managed gateway from
-[Agent Backend settings](https://app.opensre.com/settings/agent-backend). The
-gateway belongs to the organization associated with the account used by the
-local shell; users never enter an organization or gateway ID.
+组织管理员通过 [Agent Backend settings](https://app.opensre.com/settings/agent-backend)（Agent Backend 设置）开通托管网关。网关属于本地 shell 所用账号关联的组织；用户无需输入组织 ID 或网关 ID。
 
-After signing in with `opensre`, ask the shell naturally:
+使用 `opensre` 登录后，用自然语言向 shell 提问即可：
 
 ```text
 Check whether my organization's hosted gateway is running.
@@ -22,67 +17,51 @@ Start my organization's hosted gateway.
 Stop my organization's hosted gateway.
 ```
 
-The health check is read-only. Starting or stopping requires an explicit
-approval in the shell. Stopping preserves the gateway's
-configuration and credentials, but its remote loops and chat integrations do
-not run until it is started again.
+健康检查是只读的。启动或停止需要在 shell 中明确批准。停止会保留网关的配置和凭据，但在再次启动之前，其远程 loop 和聊天集成不会运行。
 
-These requests control the organization-managed gateway. The `opensre gateway
-start|status|stop` commands below control a separate daemon on the current
-machine.
+这些请求控制的是组织托管的网关。下文的 `opensre gateway start|status|stop` 命令控制的则是当前机器上一个独立的守护进程。
 
-## Self-hosted container
+## 自托管容器
 
-Use the repository `Dockerfile` with Railway, EC2, ECS, Vercel, or another
-container host.
+将仓库中的 `Dockerfile` 用于 Railway、EC2、ECS、Vercel 或其他容器托管平台。
 
-The image supports three values of `MODE`:
+该镜像支持三种 `MODE` 取值：
 
-| `MODE` | Runtime |
+| `MODE` | 运行时 |
 | --- | --- |
-| `web` (default) | HTTP API — health checks and alert intake |
-| `gateway` | Web app, configured chat transports, and the scheduler |
-| `scheduler` | Dedicated cron/loop scheduler service (no gateway or web) |
+| `web`（默认） | HTTP API——健康检查与告警接入 |
+| `gateway` | Web 应用、已配置的聊天传输通道，以及调度器 |
+| `scheduler` | 专用的 cron/loop 调度器服务（不含网关或 Web） |
 
-## Environment setup
+## 环境配置
 
-1. Deploy this repository using your host’s normal application workflow, or
-   build the `Dockerfile` and set `MODE` to `web` or `gateway`.
-2. Set `LLM_PROVIDER` to your model provider (`anthropic`, `openai`,
-   `openrouter`, `trustedrouter`, `deepseek`, or `gemini`).
-3. Set the corresponding API key:
+1. 使用托管平台的常规应用工作流部署本仓库，或构建 `Dockerfile` 并将 `MODE` 设为 `web` 或 `gateway`。
+2. 将 `LLM_PROVIDER` 设置为你的模型提供商（`anthropic`、`openai`、`openrouter`、`trustedrouter`、`deepseek` 或 `gemini`）。
+3. 设置对应的 API 密钥：
 
-   - `ANTHROPIC_API_KEY` for `anthropic`
-   - `OPENAI_API_KEY` for `openai`
-   - `OPENROUTER_API_KEY` for `openrouter`
-   - `TRUSTEDROUTER_API_KEY` for `trustedrouter`
-   - `DEEPSEEK_API_KEY` for `deepseek`
-   - `GEMINI_API_KEY` for `gemini`
+   - `ANTHROPIC_API_KEY` 对应 `anthropic`
+   - `OPENAI_API_KEY` 对应 `openai`
+   - `OPENROUTER_API_KEY` 对应 `openrouter`
+   - `TRUSTEDROUTER_API_KEY` 对应 `trustedrouter`
+   - `DEEPSEEK_API_KEY` 对应 `deepseek`
+   - `GEMINI_API_KEY` 对应 `gemini`
 
-4. Add any integration or storage environment variables required by your
-   deployment, then verify health with `GET /health` or `GET /ok`.
+4. 添加部署所需的其他集成或存储环境变量，然后用 `GET /health` 或 `GET /ok` 验证健康状态。
 
-Minimum configuration:
+最小配置：
 
 ```bash
 LLM_PROVIDER=anthropic
 ANTHROPIC_API_KEY=...
 ```
 
-Provider keys and optional model overrides are listed in `.env.example` and
-[Environment variables](/install/environment-variables).
+提供商密钥和可选的模型覆盖项列在 `.env.example` 与 [环境变量](/install/environment-variables) 中。
 
-Set `DATABASE_URL` when gateway records must be shared through Postgres. Slack
-Events API requires it unless you explicitly enable the single-replica local
-deduplication escape hatch. Scheduler state remains file-backed under
-`OPENSRE_HOME`. Organization-bound sessions use `OPENSRE_CONTEXT_ROOT` when it
-is set and otherwise fall back to `OPENSRE_HOME`; make both roots durable when
-they differ. See [HTTP API](/guides/api) for the route reference.
+当网关记录需要通过 Postgres 共享时，请设置 `DATABASE_URL`。Slack Events API 需要它，除非你明确启用单副本本地去重这一后备方案（escape hatch）。调度器状态仍以文件形式保存在 `OPENSRE_HOME` 下。绑定组织的会话在设置了 `OPENSRE_CONTEXT_ROOT` 时使用它，否则回退到 `OPENSRE_HOME`；若两者不同，请确保两个根目录都是持久化的。路由参考见 [HTTP API](/guides/api)。
 
-## Local gateway
+## 本地网关
 
-Start a local HTTP server for health checks and alert intake (and optional chat
-transports):
+启动一个本地 HTTP 服务器，用于健康检查和告警接入（以及可选的聊天传输通道）：
 
 ```bash
 uv run opensre gateway start                 # background daemon
@@ -91,14 +70,13 @@ uv run opensre gateway stop
 uv run opensre gateway status
 ```
 
-The web app listens on `0.0.0.0` using the `PORT` environment variable
-(default `8000`).
+Web 应用监听 `0.0.0.0`，使用 `PORT` 环境变量（默认 `8000`）。
 
 ```bash
 curl http://127.0.0.1:8000/ok
 ```
 
-Example alert push:
+告警推送示例：
 
 ```bash
 curl -X POST http://127.0.0.1:8000/alerts \
@@ -111,8 +89,7 @@ curl -X POST http://127.0.0.1:8000/alerts \
   }'
 ```
 
-By default, `/alerts` accepts only loopback callers. To allow remote access, set
-`OPENSRE_ALERT_LISTENER_TOKEN` and send it as a bearer token:
+默认情况下，`/alerts` 只接受回环（loopback）调用方。要允许远程访问，请设置 `OPENSRE_ALERT_LISTENER_TOKEN` 并将其作为 bearer token 发送：
 
 ```bash
 curl -X POST http://127.0.0.1:8000/alerts \
@@ -121,57 +98,34 @@ curl -X POST http://127.0.0.1:8000/alerts \
   -d '{"text":"test"}'
 ```
 
-Complete route reference: [HTTP API](/guides/api).
+完整路由参考：[HTTP API](/guides/api)。
 
 ## Railway
 
-1. Add Railway Postgres and set `DATABASE_URL` when you use Slack Events API or
-   another layout that needs gateway records shared between replicas.
-2. Add a shared `OPENSRE_HOME` volume when more than one process needs the same
-   scheduler tasks. If `OPENSRE_CONTEXT_ROOT` is set, make that root durable and
-   shared for organization-bound sessions too.
-3. Optionally set `OPENSRE_DEPLOYMENT_METHOD=railway` for telemetry labeling.
-4. Deploy the service through your Railway project. Redis is not used for
-   gateway persistence.
+1. 当你使用 Slack Events API 或其他需要网关记录在副本之间共享的部署方式时，添加 Railway Postgres 并设置 `DATABASE_URL`。
+2. 当多个进程需要同一批调度器任务时，添加共享的 `OPENSRE_HOME` 卷。如果设置了 `OPENSRE_CONTEXT_ROOT`，请确保该根目录持久化，并对绑定组织的会话同样共享。
+3. 可选：设置 `OPENSRE_DEPLOYMENT_METHOD=railway` 以便遥测打标。
+4. 通过你的 Railway 项目部署服务。Redis 不用于网关持久化。
 
-## Horizontal scale-out
+## 水平扩容
 
-Run **one** gateway task and leave `OPENSRE_SESSION_FILE_LOCK` off. More than
-one gateway task sharing a file-backed session store is not supported yet.
-Follow [#5474](https://github.com/Tracer-Cloud/opensre/issues/5474) and add a
-second task only after that lands.
+只运行**一个**网关任务，并保持 `OPENSRE_SESSION_FILE_LOCK` 关闭。目前尚不支持多个网关任务共享基于文件的会话存储。请关注 [#5474](https://github.com/Tracer-Cloud/opensre/issues/5474)，仅在该改动合入后再添加第二个任务。
 
-To serve more concurrent conversations today, raise concurrency on that single
-task (next section). After #5474, put every task on the same session store — a
-shared mount such as S3 Files or EFS — and set:
+就目前而言，要服务更多并发会话，请提高该单个任务的并发（见下一节）。在 #5474 之后，把所有任务放到同一个会话存储上——即 S3 Files 或 EFS 之类的共享挂载——并设置：
 
 ```bash
 OPENSRE_SESSION_FILE_LOCK=1
 ```
 
-Slack Events API tasks must also share `DATABASE_URL`. Without it, a Slack retry
-that lands on another replica runs the same turn twice. Socket Mode, Telegram,
-and Discord do not use that store. Do not set `SLACK_GATEWAY_ALLOW_LOCAL_DEDUP=1`
-on more than one replica.
+Slack Events API 任务还必须共享 `DATABASE_URL`。否则，落在另一个副本上的 Slack 重试会把同一轮（turn）执行两次。Socket Mode、Telegram 和 Discord 不使用该存储。不要在多于一个副本上设置 `SLACK_GATEWAY_ALLOW_LOCAL_DEDUP=1`。
 
-Do not turn the lock on to make a multi-task fleet safe until then. Even after
-the fix, `fcntl.flock` is weak on some shared mounts (NFS, and EFS depending on
-configuration) — stay on a single task there, or use a mount that honors POSIX
-locks.
+在那之前，不要为了让多任务集群变得安全而开启该锁。即使在修复之后，`fcntl.flock` 在某些共享挂载上也不可靠（NFS，以及视配置而定的 EFS）——在这些环境请保持单任务，或使用支持 POSIX 锁的挂载。
 
-### Concurrency per task
+### 每个任务的并发
 
-Each task has two caps, and the lower one wins. `OPENSRE_MAX_CONCURRENT_TURNS`
-limits every turn in the process (default 1 on SMALL). Slack, Telegram, and
-Discord each have their own pool (`SLACK_GATEWAY_MAX_CONCURRENT`,
-`TELEGRAM_GATEWAY_MAX_CONCURRENT`, `DISCORD_GATEWAY_MAX_CONCURRENT`), which also
-defaults to 1 on SMALL. Raising only the process cap leaves chat at one
-concurrent turn.
+每个任务有两个上限，取较低者生效。`OPENSRE_MAX_CONCURRENT_TURNS` 限制进程内的所有轮次（SMALL 档默认为 1）。Slack、Telegram 和 Discord 各有自己的池（`SLACK_GATEWAY_MAX_CONCURRENT`、`TELEGRAM_GATEWAY_MAX_CONCURRENT`、`DISCORD_GATEWAY_MAX_CONCURRENT`），在 SMALL 档同样默认为 1。只提高进程上限会让聊天仍停留在一次一个并发轮次。
 
-Turns are I/O-bound — mostly waiting on the model — so a small task can run
-several; the ceiling is the task's memory, since each concurrent turn holds its
-context resident. Raise both without changing the task size, using the transport
-vars for the chats you run:
+轮次属于 I/O 密集型——大部分时间在等待模型——因此一个小任务可以同时运行多个；上限是任务的内存，因为每个并发轮次都会把上下文常驻内存。无需改变任务大小即可同时调高两者，为你使用的聊天渠道设置对应的传输变量：
 
 ```bash
 OPENSRE_MAX_CONCURRENT_TURNS=2
@@ -180,85 +134,38 @@ TELEGRAM_GATEWAY_MAX_CONCURRENT=2
 DISCORD_GATEWAY_MAX_CONCURRENT=2
 ```
 
-Or set `OPENSRE_SIZE_PROFILE=MEDIUM` (2) or `LARGE` (4) to raise both defaults
-together. Remote prompts from the CLI and the web app need no separate setting:
-they run on as many workers as the process cap, and one conversation's prompts
-still run one at a time.
+或者设置 `OPENSRE_SIZE_PROFILE=MEDIUM`（2）或 `LARGE`（4），同时调高两个默认值。来自 CLI 和 Web 应用的远程提示词无需单独设置：它们可使用的 worker 数量即进程上限，且同一会话的提示词仍然逐个执行。
 
-Clones and coding agents (Codex, Claude Code) use far more memory than a turn
-that only waits on the model. However many turns run, at most
-`OPENSRE_MAX_CONCURRENT_HEAVY_WORK` (default 2) of these run at once; the rest
-wait up to five minutes, then the tool reports that the gateway is busy. On a
-task with little memory, set it to 1.
+克隆仓库和编码智能体（Codex、Claude Code）占用的内存远高于仅等待模型的轮次。无论运行多少轮次，这类工作同时最多运行 `OPENSRE_MAX_CONCURRENT_HEAVY_WORK`（默认 2）个；其余最多等待五分钟，之后工具会报告网关正忙。在内存较小的任务上，请将其设为 1。
 
-Size the task from a real run before raising either cap. Every
-`gateway_turn_completed` and `gateway_turn_failed` event carries
-`container_memory_bytes` and `container_memory_peak_bytes`. These are the whole
-task's memory, child processes included, so compare the peak against the task's
-memory limit.
+在调高任一上限之前，先根据一次真实运行来确定任务规格。每个 `gateway_turn_completed` 和 `gateway_turn_failed` 事件都带有 `container_memory_bytes` 和 `container_memory_peak_bytes`。这些值反映整个任务的内存（含子进程），因此请将峰值与任务的内存上限进行对比。
 
-### Dedicated scheduler service
+### 专用调度器服务
 
-Scheduled callbacks use a bounded worker pool. At most two distinct tasks run
-at once by default; set `OPENSRE_SCHEDULER_MAX_CONCURRENT_RUNS` to a positive
-integer to change that limit. A task never overlaps its own previous run.
-Runs waiting for a scheduler worker appear as `pending` in run history and
-resume after a scheduler restart. On restart, pending runs for paused tasks
-wait until the task is enabled again. Admitted runs wait until both a worker
-and the task are available. Cron ticks rejected because the same job is already
-queued or running are skipped.
-Invalid concurrency settings fall back to two workers.
+定时回调使用一个有界 worker 池。默认同时最多运行两个不同的任务；将 `OPENSRE_SCHEDULER_MAX_CONCURRENT_RUNS` 设为正整数可更改该上限。同一任务绝不会与它上一次运行重叠。等待调度器 worker 的运行会在运行历史中显示为 `pending`，并在调度器重启后继续。重启后，已暂停任务的待处理运行会等到该任务重新启用。已接纳的运行会等到 worker 和任务都可用。因同一作业已在排队或运行中而被拒绝的 cron 触发会被跳过。无效的并发设置会回退为两个 worker。
 
-Agentic scheduled runs also take a permit from
-`OPENSRE_MAX_CONCURRENT_TURNS`, so the lower of the scheduler and process-wide
-limits bounds their effective concurrency; interactive traffic shares the
-process-wide limit. Recovery work uses the same scheduler worker pool.
+智能体化的定时运行同样要从 `OPENSRE_MAX_CONCURRENT_TURNS` 获取许可，因此调度器上限与进程级上限中较低的那个决定了它们的实际并发；交互流量共享进程级上限。恢复工作使用同一个调度器 worker 池。
 
-By default the gateway process also runs the cron/loop scheduler. With more than
-one gateway task that would fire every scheduled task once per task. Run the
-scheduler as its own single service instead:
+默认情况下，网关进程也会运行 cron/loop 调度器。当有多个网关任务时，这会导致每个定时任务按任务数各触发一次。应改为将调度器作为单独的单实例服务运行：
 
-- Deploy one `MODE=scheduler` task. It runs `opensre cron start --service`,
-  idling until tasks exist rather than exiting.
-- Set `OPENSRE_GATEWAY_HOST_SCHEDULER=0` on the gateway tasks so they stop
-  hosting the scheduler in-process.
+- 部署一个 `MODE=scheduler` 任务。它运行 `opensre cron start --service`，在没有任务时保持空闲而不退出。
+- 在网关任务上设置 `OPENSRE_GATEWAY_HOST_SCHEDULER=0`，使其不再在进程内承载调度器。
 
-Run exactly one scheduler service, never one per gateway task.
+调度器服务必须恰好运行一个，绝不要每个网关任务各运行一个。
 
-The gateway image sets `CODING_AGENT_SANDBOX=host`: Fargate denies the user
-namespaces that the coding agent's own sandbox needs, so the task itself is the
-isolation boundary and the agent gets the whole process. Unset it (or set
-`agent`) only where the agent's sandbox can start, such as a VM or a container
-that allows user namespaces.
+网关镜像设置了 `CODING_AGENT_SANDBOX=host`：Fargate 禁止编码智能体自身沙箱所需的 user namespace，因此任务本身就是隔离边界，智能体会获得整个进程。只有在智能体沙箱能够启动的环境中（例如虚拟机或允许 user namespace 的容器）才取消该设置（或设为 `agent`）。
 
-With `host`, the agent can reach the task's filesystem and network, so treat
-the repair target as trusted code: approve repair loops only for repositories
-whose contributors you trust. Repairs run only on repositories an organization
-admin approved and only on branches inside that repository; pull requests from
-forks are refused before the agent starts.
+使用 `host` 时，智能体可以访问任务的文件系统和网络，因此请将修复目标视为受信任的代码：只为你信任其贡献者的仓库批准修复循环（repair loop）。修复只在组织管理员批准过的仓库内、且只在该仓库的分支上运行；来自 fork 的 PR 会在智能体启动前被拒绝。
 
-Set `ORGANIZATION_ID` on a single-organization deployment. Loops scheduled
-before organization stamping stay listed for that organization only when the
-deployment declares it.
+在单组织部署上设置 `ORGANIZATION_ID`。对于在组织标注（organization stamping）机制引入之前调度的 loop，只有当部署声明了组织时，才会保留在该组织的列表中。
 
-The scheduler service and every process that mutates tasks — the gateway,
-`opensre cron`, and `/loops` — must share the **same** task store: the same
-`OPENSRE_HOME` on a shared mount (S3 Files / EFS). The scheduler reconciles from
-that file, so a separate filesystem would leave it running a stale task set.
+调度器服务和每个会修改任务的进程——网关、`opensre cron` 和 `/loops`——都必须共享**同一个**任务存储：共享挂载（S3 Files / EFS）上相同的 `OPENSRE_HOME`。调度器从该文件进行协调，因此独立的文件系统会让它运行在一套过期的任务集上。
 
-### Optional: conversation affinity
+### 可选：会话亲和性
 
-Skip affinity until you run more than one gateway task (after #5474). Then it is
-a performance option: it keeps a conversation's warm agent in one task's memory
-instead of cold-rebuilding when a turn lands elsewhere.
+在运行多个网关任务之前（即 #5474 之后），先跳过亲和性。到那时它才是一种性能选项：它把会话的热智能体（warm agent）保留在某个任务的内存中，而不是在轮次落到其他任务时冷重建。
 
-Affinity is a routing concern, not an app setting:
+亲和性是路由层面的问题，而不是应用设置：
 
-- Behind an HTTP load balancer (Slack Events API), set the shared
-  `DATABASE_URL` above, then enable consistent hashing on the conversation
-  (Slack channel and thread) so a thread sticks to one task. Hashing does not
-  replace event dedup.
-- With the pull transports (Slack Socket Mode, Telegram, Discord), each task
-  connects independently and the provider spreads events across tasks, so there
-  is no built-in affinity. Affinity would need an external dispatcher and is
-  worth adding only when warm-agent reuse measurably helps.
+- 在 HTTP 负载均衡器之后（Slack Events API），先按上文设置共享的 `DATABASE_URL`，然后对会话（Slack 频道和线程）启用一致性哈希，使一个线程固定在同一个任务上。哈希不能取代事件去重。
+- 对于拉取式传输通道（Slack Socket Mode、Telegram、Discord），每个任务独立连接，事件由服务提供方分散到各任务，因此没有内置的亲和性。实现亲和性需要外部分发器，只有当热智能体复用能带来可衡量的收益时才值得添加。

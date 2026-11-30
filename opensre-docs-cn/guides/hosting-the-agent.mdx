@@ -1,31 +1,25 @@
 ---
-title: "Hosting the Agent"
-description: "Build the OpenSRE agent on your own ports and drive it per turn — the same way the gateway and the interactive shell do"
+title: "托管智能体"
+description: "用你自己的端口（ports）构建 OpenSRE 智能体并逐轮驱动——与网关和交互式 Shell 的做法相同"
 ---
 
-[Python API](/guides/python-api) covers **embedding**: `AgentSession.start()` and
-`chat()`, with the standard ports. This page is for a **host** — a program that
-supplies its own output sink, tools, prompts, or error reporting, and drives
-one agent across many turns. The gateway (Slack, Discord, Telegram, and Buzz)
-and the interactive shell are both hosts, and they are the same
-program with different ports.
+[Python API](/guides/python-api) 介绍的是**嵌入式用法**（embedding）：使用标准端口（ports）的 `AgentSession.start()` 和 `chat()`。本页面向**宿主**（host）——即提供自己的输出接收器（sink）、工具、提示词或错误报告，并在多轮对话中驱动同一个智能体的程序。网关（Slack、Discord、Telegram 与 Buzz）和交互式 Shell 都是宿主，它们是同一个程序，只是端口不同。
 
-## Four roles, five API modules
+## 四种角色，五个 API 模块
 
-Everything a host or tool author touches comes through five modules — the
-harness API. Nothing else under `core.agent_harness` is part of it.
+宿主或工具作者能接触到的所有内容都来自五个模块——即 harness API。`core.agent_harness` 之下的其他任何内容都不属于它。
 
-| Role | You want to… | Import |
+| 角色 | 你想做什么 | 导入 |
 | --- | --- | --- |
-| **Embed** | run turns with the standard ports | `core.agent_harness` — `AgentSession`, `SessionConfig`, `SessionCore`, `SessionManager`, `TurnResult`, `ToolCallingTurnResult`, `OutputSink` |
-| **Host** | build one agent from your ports, handle it per message | `core.agent_harness.runtime` — `DefaultHeadlessBuild`, `InMemoryHeadlessBuild`, `HeadlessAgent`, `TurnBinding`, `DefaultToolProvider`, `ActionTurnRunner`; also the ReAct engine itself (`AgentConfig`, `build_agent`, the default LLM factories) |
-| **Host** | call helpers around a turn | `core.agent_harness.spi.<role>` — `session_goal`, `session_state`, `cancel`, `accounting`, `prompt_chrome`, `integrations`, `grounding`, `defaults` |
-| **Write a tool** | implement an action tool | `core.agent_harness.tools` — `ActionToolScope`, `execute_with_action_context`, `capability_available_from_sources`, `HandoffField`, `EVIDENCE_KIND_VALUES` |
-| **Implement** | satisfy a protocol the harness calls | `core.agent_harness.ports` — `OutputSink`, `ToolProvider`, `PromptContextProvider`, `ReasoningClientProvider`, `RunRecordFactory`, `ErrorReporter`, `TurnAccounting`, `SessionState`, and the rebind mix-ins `ConsoleBindable` / `OutputBindable` / `SessionBindable` |
+| **嵌入** | 用标准端口运行轮次 | `core.agent_harness` — `AgentSession`, `SessionConfig`, `SessionCore`, `SessionManager`, `TurnResult`, `ToolCallingTurnResult`, `OutputSink` |
+| **宿主** | 用你的端口构建一个智能体，并逐条消息处理 | `core.agent_harness.runtime` — `DefaultHeadlessBuild`, `InMemoryHeadlessBuild`, `HeadlessAgent`, `TurnBinding`, `DefaultToolProvider`, `ActionTurnRunner`; also the ReAct engine itself (`AgentConfig`, `build_agent`, the default LLM factories) |
+| **宿主** | 调用轮次相关的辅助功能 | `core.agent_harness.spi.<role>` — `session_goal`, `session_state`, `cancel`, `accounting`, `prompt_chrome`, `integrations`, `grounding`, `defaults` |
+| **编写工具** | 实现一个动作工具 | `core.agent_harness.tools` — `ActionToolScope`, `execute_with_action_context`, `capability_available_from_sources`, `HandoffField`, `EVIDENCE_KIND_VALUES` |
+| **实现** | 满足 harness 会调用的某个协议 | `core.agent_harness.ports` — `OutputSink`, `ToolProvider`, `PromptContextProvider`, `ReasoningClientProvider`, `RunRecordFactory`, `ErrorReporter`, `TurnAccounting`, `SessionState`, and the rebind mix-ins `ConsoleBindable` / `OutputBindable` / `SessionBindable` |
 
-## The host loop
+## 宿主循环
 
-Build once, then one call per inbound message:
+构建一次，然后对每条入站消息调用一次：
 
 ```python
 from core.agent_harness.runtime import DefaultHeadlessBuild, TurnBinding
@@ -58,24 +52,13 @@ result = agent.handle(
 )
 ```
 
-`DefaultHeadlessBuild` holds what does not vary per host — reasoning client, run
-records, the default tool provider and prompt provider — and takes only the
-inputs those defaults need (`console`, `logger`, `surface`). Every port you pass
-to `agent()` replaces that default. `TurnBinding` is a value, not a set of
-keyword arguments: a field you omit is *this turn's value* (no hooks, no
-callback), never "leave alone", so a pooled agent cannot inherit another
-conversation's hooks by omission. `handle` is the only per-message call a host
-makes; `dispatch` (one engine turn) sits underneath it.
+`DefaultHeadlessBuild` 保存了不随宿主变化的部分——推理客户端、运行记录、默认工具提供者与默认提示词提供者——并且只接收这些默认项所需的输入（`console`、`logger`、`surface`）。你传给 `agent()` 的每个端口都会替换对应的默认值。`TurnBinding` 是一个值，而不是一组关键字参数：你省略的字段表示*本轮的取值*（无钩子、无回调），而绝不是"保持原样"，因此池化的智能体不会因为你少写了字段而继承另一个会话的钩子。`handle` 是宿主针对每条消息唯一要做的调用；`dispatch`（单次引擎轮次）位于其之下。
 
-The in-memory family is `InMemoryHeadlessBuild` — a script or test says
-`InMemoryHeadlessBuild().agent(tools=NullToolProvider())` and has an agent with zero
-configuration. There is one construction verb, `<family>.agent(...)`; hosts do
-not call `HeadlessAgent(...)` directly.
+内存（in-memory）系列是 `InMemoryHeadlessBuild`——脚本或测试只需写 `InMemoryHeadlessBuild().agent(tools=NullToolProvider())`，就能得到一个零配置的智能体。构建动词只有一个，即 `<family>.agent(...)`；宿主不应直接调用 `HeadlessAgent(...)`。
 
-## The same loop in the two shipped hosts
+## 两个内置宿主中的同一循环
 
-The gateway keeps one agent per logical session and calls `handle` per inbound
-message:
+网关为每个逻辑会话保留一个智能体，并对每条入站消息调用 `handle`：
 
 ```python
 agent = DefaultHeadlessBuild(session=session, output=live_sink, console=console, logger=log, surface="gateway").agent(
@@ -90,9 +73,7 @@ result = agent.handle(
 )
 ```
 
-The interactive shell shares the same `TurnRunner` → `SessionAgentPool` →
-`handle` path as the gateway (TTY accounting / `is_tty=True`). Direct construction
-for tests or a custom host looks like:
+交互式 Shell 与网关共享同一条 `TurnRunner` → `SessionAgentPool` → `handle` 路径（TTY 记账 / `is_tty=True`）。测试或自定义宿主的直接构建方式如下：
 
 ```python
 agent = DefaultHeadlessBuild(session=session, output=ShellOutputSink(console), console=console,
@@ -109,35 +90,24 @@ result = agent.handle(
 )
 ```
 
-Neither host replaces a stage of the agent (action selection, answering) and
-neither writes its own turn loop. They differ only in
-ports and in what they do with the result. Production gateway/shell submissions
-go through the pool; expand `AgentBuildConfig` with `resolve_agent_ports`.
+两个宿主都不替换智能体的任何阶段（动作选择、回答），也都不自己编写轮次循环。它们的差别只在端口，以及拿到结果之后做什么。生产环境的网关/Shell 提交都会经过池；用 `resolve_agent_ports` 扩展 `AgentBuildConfig`。
 
-## What you implement vs what you call
+## 你要实现的与你要调用的
 
-| You want to… | Implement | Call |
+| 你想做什么 | 实现 | 调用 |
 | --- | --- | --- |
-| Send output somewhere new (a websocket, a chat thread) | `OutputSink` — `print`, `stream`, `render_error`, `render_response_header` | `DefaultHeadlessBuild(output=…)` |
-| Add tools or change how they are rendered/confirmed | a `ToolProvider` — usually `DefaultToolProvider(...)` with your port factories | `.agent(tools=…)` |
-| Run turns under another surface's prompt (setup facts, menus) | nothing, or a `PromptContextProvider` whose `surface()` names it | `DefaultHeadlessBuild(surface=…)`, or `.agent(prompts=…)` |
-| Route swallowed exceptions (Sentry, logs) | `ErrorReporter` — `report(exc, context=…, expected=…)` | `DefaultHeadlessBuild(error_reporter=…)` |
-| Account a turn (telemetry, token totals) | `TurnAccounting` — `record_action_result`, `finalize` | `TurnBinding(accounting=…)` |
-| Approve or deny tool calls per conversation | — | `TurnBinding(tool_hooks=…)` |
-| Follow the turn's console or sink from your own port | `ConsoleBindable.bind_console` / `OutputBindable.bind_output` | happens on `bind_turn` |
-| Drive a multi-turn goal, read or set session state | — | `spi.session_goal`, `spi.session_state` |
+| 把输出发送到新的位置（websocket、聊天会话线程） | `OutputSink` — `print`, `stream`, `render_error`, `render_response_header` | `DefaultHeadlessBuild(output=…)` |
+| 增加工具，或改变工具的呈现/确认方式 | 一个 `ToolProvider` — 通常是带有你的端口工厂的 `DefaultToolProvider(...)` | `.agent(tools=…)` |
+| 在另一呈现层（surface）的提示词下运行轮次（环境配置事实、菜单） | 无需实现，或实现一个由 `surface()` 指明呈现层的 `PromptContextProvider` | `DefaultHeadlessBuild(surface=…)`，或 `.agent(prompts=…)` |
+| 把被吞掉的异常路由出去（Sentry、日志） | `ErrorReporter` — `report(exc, context=…, expected=…)` | `DefaultHeadlessBuild(error_reporter=…)` |
+| 对一轮做记账（遥测、token 统计） | `TurnAccounting` — `record_action_result`, `finalize` | `TurnBinding(accounting=…)` |
+| 按会话批准或拒绝工具调用 | — | `TurnBinding(tool_hooks=…)` |
+| 用自己的端口接管本轮的 console 或输出接收器 | `ConsoleBindable.bind_console` / `OutputBindable.bind_output` | 发生在 `bind_turn` 时 |
+| 驱动多轮目标，读取或设置会话状态 | — | `spi.session_goal`, `spi.session_state` |
 
-## Rules a host must keep
+## 宿主必须遵守的规则
 
-- **One agent per logical session; one turn at a time on it.** The agent
-  enforces this: a second `handle` while one is running raises `AgentBusyError`
-  rather than interleaving. Serialize turns *before* calling `handle` (the
-  gateway holds a per-session lock across it); do not catch the error to retry.
-- **State the whole turn.** Build a fresh `TurnBinding` per message and pass it
-  to `handle`; do not call `bind_turn`/`dispatch` yourself.
-- **Bind on the worker thread you dispatch from.** Storage scope is a
-  `ContextVar`; if you hand the turn to a thread pool, wrap it with
-  `config.scope_context.in_current_scope` on the calling thread.
-- **Do not import past the API.** Modules under `core.agent_harness.turns`,
-  `.tools`, `.session` and `.prompts` are internal; the shipped hosts pin their
-  remaining deep imports in shrink-only tests.
+- **每个逻辑会话一个智能体，且同一时刻在它上面只运行一轮**。智能体会强制执行这一点：当一轮尚在运行时再次调用 `handle` 会抛出 `AgentBusyError`，而不是交错执行。请在调用 `handle` *之前*对轮次做串行化（网关在整个调用期间持有一个按会话的锁）；不要捕获该错误来重试。
+- **完整声明本轮**。为每条消息构建新的 `TurnBinding` 并传给 `handle`；不要自己调用 `bind_turn`/`dispatch`。
+- **在派发调用所用的 worker 线程上绑定**。存储作用域是一个 `ContextVar`；如果你把轮次交给线程池，请在调用线程上用 `config.scope_context.in_current_scope` 包裹它。
+- **不要越过 API 导入**。`core.agent_harness.turns`、`.tools`、`.session` 和 `.prompts` 之下的模块都是内部实现；内置宿主通过 shrink-only 测试锁定其余的深层导入。

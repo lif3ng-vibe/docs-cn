@@ -1,15 +1,11 @@
 ---
-title: "OTel payment auto-triage pilot"
-description: "Run the payment demo, understand what OpenSRE watches, and receive failure and recovery reports."
+title: "OTel 支付自动分诊（triage）试点"
+description: "运行支付演示，了解 OpenSRE 监控的内容，并接收故障与恢复报告。"
 ---
 
-This opt-in pilot runs the official OpenTelemetry Demo payment service, one
-ClickStack Collector, and ClickHouse. OpenSRE checks the payment error rate,
-investigates a new incident, and reports its recovery. It does not change your
-application or require a dashboard.
-Existing vendor integrations are unchanged.
+这项可选择性加入的试点会运行官方 OpenTelemetry Demo 的 payment 服务、一个 ClickStack Collector 以及 ClickHouse。OpenSRE 检查支付错误率，调查新发生的事件，并报告其恢复情况。它不会改动你的应用程序，也不需要仪表盘。现有的厂商集成不受影响。
 
-## How the pieces fit together
+## 各部分如何协同工作
 
 ```text
 Payment service (standard OpenTelemetry SDK)
@@ -23,41 +19,29 @@ OpenSRE triage watch
   → saves the report locally and sends it to Telegram, if enabled
 ```
 
-**OpenSRE reads ClickHouse, not the Collector.** The Collector receives and
-forwards telemetry; it is not the history store. You configure these separately:
+**OpenSRE 读取的是 ClickHouse，而不是 Collector**。Collector 负责接收并转发遥测数据；它不是历史数据存储。你需要分别配置这两者：
 
-| File | What you configure |
+| 文件 | 配置内容 |
 | --- | --- |
-| `examples/telemetry-payment/collector.yaml` | How the Collector receives telemetry, derives request counts, and writes to ClickHouse. |
-| `examples/telemetry-payment/watch.yaml` | Where OpenSRE reads the stored data, which service to watch, and when to open or recover an incident. |
+| `examples/telemetry-payment/collector.yaml` | Collector 如何接收遥测数据、推导请求数并写入 ClickHouse。 |
+| `examples/telemetry-payment/watch.yaml` | OpenSRE 从哪里读取存储的数据、监控哪个服务，以及何时开启或恢复事件。 |
 
-Raw telemetry stays in ClickHouse. The local `watch.db` SQLite file stores
-incident state, reports, and pending deliveries—not the telemetry stream.
-The Collector's exporter creates and fills the telemetry tables; OpenSRE's
-read-only account does not create them or manage their schema.
+原始遥测数据保留在 ClickHouse 中。本地的 `watch.db` SQLite 文件存储事件状态、报告和待发送的投递——而不是遥测数据流。Collector 的导出器（exporter）负责创建并填充遥测表；OpenSRE 的只读账号既不创建这些表，也不管理其 schema。
 
-## Start the demo
+## 启动演示
 
-Use a source checkout with Docker Compose and a configured OpenSRE API model.
-A tool-enabled model CLI is not supported for this bounded investigation.
-For Telegram, first run `uv run opensre integrations setup telegram` and choose
-your own chat or a group the bot can access—not another bot's account.
-Omit `--telegram` for terminal-only reports.
+使用源码检出（source checkout）、Docker Compose，以及已配置好的 OpenSRE API 模型。这项范围受限的调查不支持带工具调用能力的模型 CLI。如需 Telegram，请先运行 `uv run opensre integrations setup telegram`，并选择你自己的会话或机器人可访问的群组——而不是其他机器人的账号。若只需终端报告，可省略 `--telegram`。
 
-From the repository root:
+在仓库根目录下执行：
 
 ```bash
 uv run python examples/telemetry-payment/setup.py init
 docker compose -f examples/telemetry-payment/compose.yaml up -d
 ```
 
-`init` creates random demo credentials in an owner-readable `.env` and starts
-with the fault disabled. It refuses to overwrite an existing credential file.
-Keep the checkout in a directory shared with Docker Desktop. Port `18123`
-must be free. Only ClickHouse HTTP is published, bound to `127.0.0.1`;
-OTLP, payment, and flagd stay inside the Compose network.
+`init` 会在仅所有者可读的 `.env` 中创建随机演示凭据，并以故障禁用状态启动。它会拒绝覆盖已存在的凭据文件。请将代码检出放在与 Docker Desktop 共享的目录中。端口 `18123` 必须空闲。只有 ClickHouse HTTP 对外发布并绑定在 `127.0.0.1` 上；OTLP、payment 和 flagd 都留在 Compose 网络内部。
 
-Load the demo reader credential in a Bash-compatible terminal, then start the watch:
+在兼容 Bash 的终端中加载演示读取凭据，然后启动 watch：
 
 ```bash
 set -a
@@ -69,15 +53,11 @@ uv run opensre triage watch \
   --telegram
 ```
 
-The foreground watch polls every 30 seconds. `--once` processes one completed
-window and exits. `--chat-id` optionally overrides the configured Telegram destination.
-Stop with Ctrl-C; retained reports and pending deliveries survive restart.
-Run the same command with the same state file to resume. Changing source, rule,
-bot identity, or destination requires a new state file.
+前台运行的 watch 每 30 秒轮询一次。`--once` 只处理一个已完成的时间窗口后即退出。`--chat-id` 可选，用于覆盖已配置的 Telegram 目标。使用 Ctrl-C 停止；已保留的报告和待发送的投递在重启后依然存在。用相同的状态文件运行相同的命令即可恢复。若更改了数据源、规则、机器人身份或目标，则需要新的状态文件。
 
-## Understand the watch configuration
+## 理解 watch 配置
 
-The included `watch.yaml` is ready for this demo:
+附带的 `watch.yaml` 已为本演示配置就绪：
 
 ```yaml
 source:
@@ -103,49 +83,40 @@ watch:
   healthy_windows: 2
 ```
 
-Read this as: **“Check payment in demo every 30 seconds. With at least five
-requests, open an incident if 20% or more fail. Recover only after two
-consecutive healthy windows.”**
+可以这样解读这段配置：**"每 30 秒检查一次 demo 中的 payment 服务。当请求数至少为 5 个时，若失败比例达到 20% 或以上，则开启一个事件。只有在连续两个健康窗口之后才标记恢复。"**
 
-| Setting | Meaning |
+| 配置项 | 含义 |
 | --- | --- |
-| `source` | The ClickHouse connection, using a read-only account. Port `18123` is ClickHouse HTTP, not an OTLP port. |
-| `service`, `environment` | Limit all metric, trace, and log reads to this service and environment. |
-| `metric` | Identify the request counter, its error label, and the label selecting incoming server requests. Keep this mapping unchanged for the demo. |
-| `window_seconds` | How much data each check covers and how often the watch checks. |
-| `ingestion_delay_seconds` | Wait before checking a completed window so telemetry has time to arrive. Late data can still be missed. |
-| `minimum_requests` | Below this request count, the result is unknown—not healthy. |
-| `error_ratio` | The fraction of requests that must fail to open an incident: `0.2` means 20%. |
-| `healthy_windows` | How many consecutive below-threshold windows, each with enough requests, are needed to recover. |
+| `source` | ClickHouse 连接，使用只读账号。端口 `18123` 是 ClickHouse HTTP 端口，不是 OTLP 端口。 |
+| `service`、`environment` | 将所有指标、追踪和日志的读取范围限制在该服务与环境内。 |
+| `metric` | 标识请求计数器、其错误标签，以及用于筛选入站服务端请求的标签。演示期间请保持此映射不变。 |
+| `window_seconds` | 每次检查覆盖多少数据，以及 watch 检查的频率。 |
+| `ingestion_delay_seconds` | 在检查一个已完成窗口之前的等待时间，让遥测数据有时间到达。迟到的数据仍可能被遗漏。 |
+| `minimum_requests` | 低于此请求数时，结果为未知——而不是健康。 |
+| `error_ratio` | 触发事件所需的请求失败比例：`0.2` 表示 20%。 |
+| `healthy_windows` | 恢复所需的连续低于阈值窗口数量，且每个窗口都必须有足够的请求数。 |
 
-Keep passwords out of YAML. The setup command creates the demo password;
-loading `.env` above supplies `OPENSRE_TELEMETRY_CLICKHOUSE_PASSWORD` to OpenSRE.
+不要把密码写进 YAML。安装命令会创建演示密码；加载上面的 `.env` 则会向 OpenSRE 提供 `OPENSRE_TELEMETRY_CLICKHOUSE_PASSWORD`。
 
-### What happens on each check?
+### 每次检查会发生什么？
 
-For example, a check at **12:01:15** examines **12:00:30–12:01:00**:
-a completed 30-second window with a 15-second allowance for ingestion.
+例如，**12:01:15** 进行的一次检查会检查 **12:00:30–12:01:00** 这个时间段：一个已完成的 30 秒窗口，外加 15 秒的数据到达宽限期。
 
-| Result in that window | What OpenSRE does |
+| 该窗口内的结果 | OpenSRE 的动作 |
 | --- | --- |
-| 30 requests, no errors, no open incident | Prints `Telemetry: healthy`; no model call or Telegram report. |
-| 30 requests, 30 errors, no open incident | Opens one incident, reads up to ten span rows and ten logs, and produces an opening report. |
-| Errors stay at or above 20% during that incident | Keeps the incident open; does not repeat model analysis or create another opening report. |
-| Two consecutive windows below 20%, each with at least five requests | Marks the incident recovered and produces a recovery report, without another model call. |
-| Missing data, fewer than five requests, or a failed query | Prints `Telemetry: unknown`; does not declare recovery. An unknown window resets the recovery streak. |
+| 30 个请求、无错误、无已开启事件 | 打印 `Telemetry: healthy`；不调用模型，也不发送 Telegram 报告。 |
+| 30 个请求、30 个错误、无已开启事件 | 开启一个事件，读取最多十条 span 记录和十条日志，并生成一份开启报告。 |
+| 事件期间错误率保持在 20% 或以上 | 保持事件开启；不重复模型分析，也不再生成新的开启报告。 |
+| 连续两个窗口低于 20%，且每个窗口至少有 5 个请求 | 将事件标记为已恢复并生成恢复报告，不再调用模型。 |
+| 数据缺失、请求少于 5 个或查询失败 | 打印 `Telemetry: unknown`；不宣布恢复。未知窗口会重置恢复连续计数。 |
 
-This watches **application telemetry, not Collector health**. An unknown result
-does not tell you whether the Collector stopped, the application stopped, or
-there was simply no traffic. Previously stored data may remain eligible briefly
-after collection stops; missing data is not detected instantly.
+这里监控的是**应用遥测数据，而不是 Collector 健康状态**。"未知"结果无法告诉你究竟是 Collector 停止了、应用程序停止了，还是根本没有流量。采集停止后，之前存储的数据可能在短时间内仍被纳入判定；数据缺失不会被即时检测到。
 
-Keep the watch terminal running: closing it pauses detection even if the
-Collector keeps storing data. Restarting resumes recent checks, but does not
-backfill missed windows. A slow investigation can also skip windows.
+请让 watch 终端保持运行：关闭终端会暂停检测，即使 Collector 仍在存储数据。重启后会恢复最近的检查，但不会回填错过的窗口。一次耗时过长的调查也可能跳过某些窗口。
 
-## Reproduce failure and recovery
+## 复现故障与恢复
 
-In another terminal:
+在另一个终端中：
 
 ```bash
 uv run python examples/telemetry-payment/setup.py fail
@@ -154,53 +125,31 @@ uv run python examples/telemetry-payment/setup.py recover
 # Wait for two consecutive healthy windows and a RECOVERED report.
 ```
 
-If a Docker Desktop bind mount does not propagate the flag change, run
-`docker compose -f examples/telemetry-payment/compose.yaml restart flagd`.
+如果 Docker Desktop 的绑定挂载没有传播标志变更，请运行 `docker compose -f examples/telemetry-payment/compose.yaml restart flagd`。
 
-The traffic generator sends synthetic requests to the unmodified upstream
-payment service. The official `paymentFailure` flag rejects these requests;
-`emitRawPii` stays disabled. No real payment provider is contacted.
+流量生成器向上游未改动的 payment 服务发送合成请求。官方的 `paymentFailure` 标志会拒绝这些请求；`emitRawPii` 保持禁用。不会联系任何真实的支付服务商。
 
-View complete retained reports without contacting ClickHouse or Telegram:
+无需连接 ClickHouse 或 Telegram，即可查看完整的保留报告：
 
 ```bash
 uv run opensre triage reports --state examples/telemetry-payment/watch.db
 ```
 
-Inside the REPL, use `/triage reports --state <file>`. The continuous watch
-runs in a separate terminal, not inside the REPL.
+在 REPL 内使用 `/triage reports --state <file>`。持续运行的 watch 在单独的终端中运行，而不是在 REPL 内。
 
-Telegram delivery retries the saved report, not the completed model analysis.
-Delivery is at-least-once: a crash after Telegram accepts a message but before
-OpenSRE saves its acknowledgment can produce a duplicate. Notifications carry
-an incident ID. Keep the local state file private; it contains investigation reports.
+Telegram 投递重试的是已保存的报告，而不是已完成的模型分析。投递遵循至少一次（at-least-once）语义：如果 Telegram 已接收消息而 OpenSRE 尚未保存其确认时发生崩溃，可能会产生重复消息。通知中携带事件 ID。请保持本地状态文件私密；其中包含调查报告。
 
-## Measurement and investigation limits
+## 度量与调查的局限
 
-The demo's application counter counts successful payments only. The Collector
-therefore derives a delta request counter from **unsampled SERVER spans**.
-`watch.yaml` explicitly maps that metric and its status/kind dimensions. Do not
-use this rule on sampled traces or substitute a cumulative counter: the reader
-rejects non-delta data. An application-native all-requests/error counter is a
-better production source when available, but requires an appropriate mapping.
+演示的应用计数器只统计成功的支付。因此 Collector 从**未采样的 SERVER span** 推导出增量（delta）请求计数器。`watch.yaml` 显式映射了该指标及其 status/kind 维度。不要将此规则用于已采样的追踪，也不要用累积计数器替代：读取器会拒绝非增量数据。如果应用程序原生提供全量请求/错误计数器，那是更好的生产数据源，但需要相应的映射。
 
-The model sees only the selected evidence from the incident's service,
-environment, and time window, with a 90-second analysis deadline. It cannot
-run tools, execute SQL, or make changes to the application. If evidence or the
-model is unavailable, OpenSRE saves a partial report with the cause marked
-unknown. A report is an evidence-based explanation, not a guaranteed root cause.
-The span sample is not a collection of complete distributed traces.
+模型只能看到从事件所属服务、环境和时间窗口中选取的证据，并有 90 秒的分析时限。它无法运行工具、执行 SQL，也无法对应用程序做任何更改。如果证据或模型不可用，OpenSRE 会保存一份部分报告，并将原因标记为未知。报告是基于证据的解释，而不是保证正确的根因。span 样本并不是完整分布式追踪的集合。
 
-## Live evidence query acceptance test
+## 实时证据查询验收测试
 
-The opt-in test sends synthetic standard OTLP payloads through a running pinned
-Collector to ClickHouse, then exercises the reader against its real tables.
-It covers token rejection, dependency timeout and DNS errors, parent links,
-scope/time isolation, truncation, redaction and database-enforced read-only
-access. It does not run an application workload or judge a model diagnosis.
+这项可选择性加入的测试会通过一个运行中的固定版本（pinned）Collector 向 ClickHouse 发送合成的标准 OTLP 负载，然后让读取器针对其真实表进行验证。它覆盖令牌拒绝、依赖超时与 DNS 错误、父链接（parent link）、scope/时间隔离、截断、脱敏，以及由数据库强制执行的只读访问。它不会运行应用负载，也不会评判模型诊断。
 
-Expose the test Collector's OTLP HTTP listener on a loopback port in your local
-test stack, keep the reader credential in the environment, then run:
+在本地测试栈中，把测试 Collector 的 OTLP HTTP 监听器暴露到一个回环端口，将读取凭据保留在环境变量中，然后运行：
 
 ```bash
 uv run python -m pytest tests/e2e/telemetry_evidence/test_local.py \
@@ -208,42 +157,19 @@ uv run python -m pytest tests/e2e/telemetry_evidence/test_local.py \
   --evidence-otlp-endpoint=http://127.0.0.1:14318
 ```
 
-Both selectors and the reader credential are required; absent configuration is
-reported as a skip. The suite is excluded from default pytest collection. Use a
-disposable local stack: the test writes synthetic telemetry under a unique
-service name, with the stack's normal TTL. It never starts/stops infrastructure
-or deletes data. Historical delta metric fixtures use timestamps in the pinned
-windows; Collector-generated span metrics use later flush times and remain
-outside those windows. The test supplies explicit population counters alongside
-representative spans; it does not claim span sampling establishes request rates.
+两个选择器与读取凭据均为必需；缺少配置会被报告为跳过（skip）。该测试套件已从默认的 pytest 收集中排除。请使用一次性的本地测试栈：测试以唯一的服务名写入合成遥测数据，并遵循测试栈的正常 TTL。它绝不会启动/停止基础设施，也不会删除数据。历史增量指标夹具（fixture）使用固定窗口内的时间戳；Collector 生成的 span 指标使用更晚的刷新时间，因此落在这些窗口之外。测试在提供代表性 span 的同时，还提供显式的总体计数器；它并不认为 span 采样能够确定请求速率。
 
-## Connect your own application
+## 接入你自己的应用
 
-Use standard OpenTelemetry instrumentation and OTLP. Supply `service.name`
-and `deployment.environment.name`. Your SDK or existing Collector can send to
-a secured Collector configured to write the same tables. This demo's private,
-unauthenticated OTLP listeners must not be exposed publicly.
+使用标准的 OpenTelemetry 插桩和 OTLP。提供 `service.name` 和 `deployment.environment.name`。你的 SDK 或现有 Collector 可以发送到一个已配置为写入相同表的安全 Collector。本演示的私有、未认证 OTLP 监听器绝不能公开暴露。
 
-The included Collector configuration is a complete, pinned ClickStack
-Map-schema configuration, not a HyperDX SDK requirement. OpenSRE is not an
-OTLP receiver: ClickHouse supplies the queryable history. Another backend
-needs an implementation of the evidence-reader contract; OTLP alone does not
-standardize historical queries. The current adapter supports the included
-Map-schema tables, not arbitrary ClickHouse or ClickStack JSON schemas.
+附带的 Collector 配置是一份完整的、固定版本的 ClickStack Map-schema 配置，并非 HyperDX SDK 的要求。OpenSRE 不是 OTLP 接收器：ClickHouse 提供可查询的历史数据。换用其他后端则需要实现证据读取器（evidence-reader）契约；仅靠 OTLP 并未将历史查询标准化。当前适配器支持附带的 Map-schema 表，不支持任意的 ClickHouse 或 ClickStack JSON schema。
 
-For another ClickHouse source, copy `watch.yaml`, set its connection and rule,
-and provide `OPENSRE_TELEMETRY_CLICKHOUSE_PASSWORD` through the environment or
-OpenSRE's credential store. Use a dedicated `readonly=2` account with SELECT
-only on `otel_metrics_sum`, `otel_traces`, and `otel_logs`; never use collector
-or administrator credentials. Use TLS for remote connections.
+若要使用另一个 ClickHouse 数据源，可复制 `watch.yaml`，设置其连接与规则，并通过环境变量或 OpenSRE 的凭据存储提供 `OPENSRE_TELEMETRY_CLICKHOUSE_PASSWORD`。请使用专门的 `readonly=2` 账号，且仅对 `otel_metrics_sum`、`otel_traces` 和 `otel_logs` 拥有 SELECT 权限；绝不要使用 collector 或管理员凭据。远程连接请使用 TLS。
 
-Known credentials, card-like numbers, and emails are redacted before model
-synthesis. This is not comprehensive DLP: remove sensitive content at collection
-time before using real telemetry with a model or Telegram. Resource/attribute
-maps are not exported into the report. Treat this as a single-owner reference
-pilot, not a hosted multi-tenant ingestion service.
+已知的凭据、类似卡号的数字和电子邮件会在模型合成前被脱敏。这并不是全面的 DLP：在将真实遥测数据交给模型或 Telegram 之前，请在采集阶段清除敏感内容。Resource/attribute 映射不会导出到报告中。请将此视为单所有者的参考试点，而不是托管的多租户摄取服务。
 
-## Stop and remove demo data
+## 停止并移除演示数据
 
 ```bash
 docker compose -f examples/telemetry-payment/compose.yaml down
@@ -251,6 +177,4 @@ docker compose -f examples/telemetry-payment/compose.yaml down
 docker compose -f examples/telemetry-payment/compose.yaml down -v
 ```
 
-Telemetry has a 24-hour TTL; expiry is asynchronous. Local reports persist
-until you remove the chosen SQLite state file and its sidecars. Preserve that
-state if you intend to resume the same watch.
+遥测数据的 TTL 为 24 小时；过期是异步进行的。本地报告会一直保留，直到你删除所选的 SQLite 状态文件及其附属（sidecar）文件。如果你打算恢复同一个 watch，请保留该状态。
