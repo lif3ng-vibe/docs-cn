@@ -1,42 +1,40 @@
 ---
 title: "PagerDuty"
-description: "Connect PagerDuty so OpenSRE can read incidents, on-call schedules, and service topology"
+description: "连接 PagerDuty，让 OpenSRE 能够读取事件、值班（on-call）排班与服务拓扑"
 ---
 
-## Overview
+## 概述
 
-OpenSRE queries PagerDuty for active incidents, timelines, on-call responders, and
-service / escalation-policy configuration so the agent can correlate incident
-management data with infrastructure events.
+OpenSRE 会向 PagerDuty 查询进行中的事件、时间线、值班响应人员，以及服务与升级策略配置，让智能体（agent）能够将事件管理数据与基础设施事件关联起来。
 
-## Prerequisites
+## 前提条件
 
-- PagerDuty account
-- REST API key with read access
+- PagerDuty 账号
+- 具有读取权限的 REST API key
 
-## Setup
+## 设置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup pagerduty
 ```
 
-Provide your API key when prompted.
+在提示时输入你的 API key 即可。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 PAGERDUTY_API_KEY=your-api-key
 PAGERDUTY_BASE_URL=https://api.pagerduty.com   # optional
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `PAGERDUTY_API_KEY` | — | **Required.** PagerDuty REST API v2 key |
-| `PAGERDUTY_BASE_URL` | `https://api.pagerduty.com` | Override only for EU or custom instances |
+| `PAGERDUTY_API_KEY` | — | **必填。** PagerDuty REST API v2 key |
+| `PAGERDUTY_BASE_URL` | `https://api.pagerduty.com` | 仅在欧盟或自定义实例时覆盖 |
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
 ```json
 {
@@ -54,40 +52,40 @@ PAGERDUTY_BASE_URL=https://api.pagerduty.com   # optional
 }
 ```
 
-## Credentials
+## 凭据
 
-1. In PagerDuty, go to **Integrations** → **Developer Tools** → **API Access Keys**
-2. Click **Create New API Key**
-3. Add a description (for example `opensre read-only`)
-4. Copy the key immediately — it is shown only once
+1. 在 PagerDuty 中，依次进入 **Integrations**（集成）→ **Developer Tools**（开发者工具）→ **API Access Keys**（API 访问密钥）
+2. 点击 **Create New API Key**（创建新 API key）
+3. 添加一段描述（例如 `opensre read-only`）
+4. 立即复制该 key——它只会显示一次
 
 <Info>
-PagerDuty API keys are account-level. Use a read-only key for least privilege.
+PagerDuty API key 是账号级别的。请使用只读 key 以遵循最小权限原则。
 </Info>
 
-## Tools
+## 工具
 
-| Tool | Description |
+| 工具 | 说明 |
 | --- | --- |
-| `pagerduty_incidents` | List and search incidents (status, urgency, service, time range) |
-| `pagerduty_incident_detail` | Full incident details and activity timeline (log entries) |
-| `pagerduty_oncall` | Current on-call responders by escalation policy |
-| `pagerduty_services` | Services with escalation policies, integrations, and alert routing |
+| `pagerduty_incidents` | 列出并搜索事件（状态、紧急程度、服务、时间范围） |
+| `pagerduty_incident_detail` | 完整事件详情与活动时间线（日志条目） |
+| `pagerduty_oncall` | 按升级策略列出当前值班响应人员 |
+| `pagerduty_services` | 列出服务及其升级策略、集成与告警路由 |
 
-When investigating an incident, OpenSRE may use these tools to:
+调查事件时，OpenSRE 可能使用这些工具来：
 
-- Find incidents around the alert time window
-- Identify who was on-call and how quickly incidents were acknowledged
-- Map services and escalation policies involved
-- Correlate PagerDuty timelines with Grafana / Datadog metrics
+- 查找告警时间窗口前后的事件
+- 确定当时谁在值班，以及事件被确认（acknowledge）的速度
+- 梳理涉及的服务与升级策略
+- 将 PagerDuty 时间线与 Grafana / Datadog 指标相关联
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify pagerduty
 ```
 
-Expected output:
+预期输出：
 
 ```
 Service: pagerduty
@@ -95,17 +93,17 @@ Status: passed
 Detail: Connected to PagerDuty; API key accepted.
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **401 Unauthorized** | Check the API key — use a valid REST API v2 key |
-| **403 Forbidden** | The key may lack required permissions; recreate with full read access |
-| **429 Rate Limited** | PagerDuty limits apply (about 960 requests/min); reduce query frequency |
-| **No incidents returned** | Check time-range filters — default returns recent incidents only |
+| **401 Unauthorized** | 检查 API key——请使用有效的 REST API v2 key |
+| **403 Forbidden** | 该 key 可能缺少所需权限；请以完整读取权限重新创建 |
+| **429 Rate Limited** | 受 PagerDuty 限流阈值（rate limit）约束（约 960 次请求/分钟）；请降低查询频率 |
+| **没有返回事件** | 检查时间范围过滤条件——默认只返回近期事件 |
 
-## Security
+## 安全
 
-- Use a **read-only API key** — OpenSRE does not need to modify PagerDuty resources.
-- Store the API key in `.env` or your secret manager — not in source control.
-- Rotate API keys periodically via PagerDuty Developer Tools.
+- 使用**只读 API key**——OpenSRE 不需要修改 PagerDuty 资源。
+- 将 API key 存放在 `.env` 或你的密钥管理器中，不要提交到版本控制。
+- 定期通过 PagerDuty Developer Tools 轮换 API key。

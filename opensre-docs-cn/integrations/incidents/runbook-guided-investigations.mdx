@@ -1,40 +1,33 @@
 ---
-title: "Runbook-guided investigations"
-description: "Configure trusted GitHub Markdown runbooks that steer OpenSRE incident investigations"
+title: "运维手册引导的调查"
+description: "配置可信的 GitHub Markdown 运维手册（runbook），引导 OpenSRE 的事件调查"
 ---
 
-OpenSRE can load an organization-owned runbook before choosing diagnostic steps. The
-same behavior is available in the interactive shell and gateway chats, including
-Discord.
+OpenSRE 可以在选择诊断步骤之前加载组织自有的运维手册（runbook）。同样的行为在交互式 Shell 与网关聊天（包括 Discord）中均可用。
 
-The first release supports GitHub-hosted Markdown. Its source contract is
-provider-neutral so later providers can use the same selection and provenance rules.
+首个版本支持由 GitHub 托管的 Markdown。其源契约是提供方中立的，因此后续提供方可以复用相同的选择与来源追溯规则。
 
-## V1 behavior
+## V1 行为
 
-OpenSRE selects a runbook in this order:
+OpenSRE 按以下顺序选择运维手册：
 
-1. An explicit runbook URL supplied by the user or returned by an alert tool.
-2. An exact manifest match using `alertname`, `service`, and labels.
+1. 由用户提供或由告警工具返回的显式运维手册 URL。
+2. 使用 `alertname`、`service` 和标签进行的精确清单（manifest）匹配。
 
-The selected document is fetched through the existing verified GitHub integration and
-pinned to the commit returned by GitHub. OpenSRE includes that immutable revision in the
-investigation evidence.
+选定的文档通过现有的、已验证的 GitHub 集成获取，并固定到 GitHub 返回的 commit。OpenSRE 会将该不可变修订版本纳入调查证据。
 
-Runbooks steer the investigation; they do not bypass safety policy. OpenSRE treats their
-contents as guidance, verifies claims with live tools, and keeps the normal approval path
-for mutations.
+运维手册引导调查方向，但不会绕过安全策略。OpenSRE 将其内容视为指引，用实时工具验证其中的论断，并保留针对变更操作的常规审批路径。
 
-## Configure a source
+## 配置源
 
-Connect and verify GitHub first:
+先连接并验证 GitHub：
 
 ```bash
 opensre integrations setup github
 opensre integrations verify github
 ```
 
-Register the repository. A manifest is optional when you only use explicit URLs.
+注册该仓库。如果只用显式 URL，清单是可选的。
 
 ```bash
 opensre runbooks add github \
@@ -47,14 +40,11 @@ opensre runbooks verify platform-runbooks
 opensre runbooks list
 ```
 
-Use `opensre runbooks remove platform-runbooks` to remove it. The source settings
-are stored with other local OpenSRE settings, while credentials remain owned by the
-GitHub integration.
+使用 `opensre runbooks remove platform-runbooks` 移除它。源设置与其他本地 OpenSRE 设置存放在一起，而凭据仍由 GitHub 集成持有。
 
-## Add a manifest
+## 添加清单
 
-The V1 manifest is strict YAML. Document paths must be repository-relative Markdown
-files. Every entry needs an `alertname` or `service` match.
+V1 清单是严格的 YAML。文档路径必须是指向仓库内相对路径的 Markdown 文件。每个条目都需要一个 `alertname` 或 `service` 匹配。
 
 ```yaml
 version: 1
@@ -69,14 +59,11 @@ runbooks:
         severity: critical
 ```
 
-Matching is exact and deterministic. Alert name plus labels outranks alert name alone,
-which outranks service alone. More matching labels win within the same tier. OpenSRE
-reports equally specific matches as ambiguous instead of guessing.
+匹配是精确且确定的。告警名加标签的优先级高于仅告警名，后者又高于仅服务。在同一层级内，匹配标签更多者胜出。当出现同等具体程度的匹配时，OpenSRE 会将其报告为有歧义，而不是擅自猜测。
 
-## Try the bundled demo
+## 试用内置演示
 
-After this version is available on the repository's default branch, register its public
-demo runbook:
+当此版本在仓库的默认分支上可用后，注册其公开的演示运维手册：
 
 ```bash
 opensre runbooks add github \
@@ -88,37 +75,32 @@ opensre runbooks add github \
 opensre runbooks verify opensre-demo
 ```
 
-Start `opensre` and ask:
+启动 `opensre` 并提问：
 
 ```text
 Investigate CheckoutHighLatency for service checkout with severity=critical.
 Use the configured runbook and tell me which checks you can verify.
 ```
 
-The runbook should resolve to `checkout-high-latency`, show a commit-pinned GitHub URL,
-and guide the diagnostic sequence. With no monitoring integrations connected, OpenSRE
-should clearly report which live checks it could not perform instead of inventing data.
+该运维手册应解析为 `checkout-high-latency`，展示一个固定到 commit 的 GitHub URL，并引导诊断流程。在未连接任何监控集成的情况下，OpenSRE 应清楚地报告哪些实时检查无法执行，而不是编造数据。
 
-To test explicit URL precedence, ask with this URL:
+要测试显式 URL 的优先级，请携带此 URL 提问：
 
 ```text
 Investigate using https://github.com/Tracer-Cloud/opensre/blob/main/docs/snippets/runbooks/checkout-high-latency.md
 ```
 
-For Discord, run the gateway with GitHub and Discord connected, then send the same prompt
-in a DM, mention, or active thread. No Discord-specific runbook configuration is needed.
+对于 Discord，在连接了 GitHub 和 Discord 的情况下运行网关，然后在私信、提及或活跃的线程中发送同样的提示词。无需任何 Discord 专属的运维手册配置。
 
-## Verify a production rollout
+## 验证生产上线
 
-Test these cases before enabling a source for responders:
+在向响应人员开放某个源之前，请测试以下场景：
 
-- A valid explicit URL loads only from the configured repository and ref.
-- An untrusted repository, unsafe path, or non-Markdown document is rejected.
-- One exact manifest match loads the expected document and commit revision.
-- Equally specific entries return candidate IDs and do not choose one.
-- Missing GitHub access or an invalid manifest produces a safe, actionable failure.
-- The final investigation distinguishes runbook guidance from observed evidence.
+- 有效的显式 URL 只会从所配置的仓库和 ref 加载。
+- 不受信任的仓库、不安全的路径或非 Markdown 文档会被拒绝。
+- 恰好一条精确清单匹配时，加载预期的文档和 commit 修订版本。
+- 同等具体程度的条目会返回候选 ID，而不会擅自选定其一。
+- 缺少 GitHub 访问权限或清单无效时，会产生安全且可操作的失败信息。
+- 最终调查结果能区分运维手册指引与实际观测到的证据。
 
-V1 does not crawl directories, semantically search documents, execute embedded commands,
-or support GitLab, local files, object stores, or knowledge bases. Those providers and
-discovery modes can be added behind the same source contract in later releases.
+V1 不会爬取目录、不会对文档进行语义搜索、不会执行内嵌命令，也不支持 GitLab、本地文件、对象存储或知识库。这些提供方和发现模式可以在后续版本中挂在同一源契约之下加入。

@@ -1,36 +1,35 @@
 ---
 title: "Alertmanager"
-description: "Connect Alertmanager so OpenSRE can surface firing alerts and active silences"
+description: "连接 Alertmanager，让 OpenSRE 呈现正在触发的告警与生效中的静默（silence）"
 ---
 
-## Overview
+## 概述
 
-OpenSRE queries Alertmanager for firing, silenced, and inhibited alerts so the agent
-can correlate the alert you ask about with other concurrent signals.
+OpenSRE 会向 Alertmanager 查询正在触发（firing）、已静默（silenced）与被抑制（inhibited）的告警，以便智能体把你问到的告警与其他并发信号关联起来。
 
-## Prerequisites
+## 前提条件
 
-- Alertmanager v0.20+ reachable from the machine running OpenSRE
-- The Alertmanager URL (for example `http://alertmanager.monitoring.svc:9093`)
-- Credentials if your instance uses authentication (bearer token **or** basic auth — not both)
+- 运行 OpenSRE 的机器能够访问 v0.20+ 版本的 Alertmanager
+- Alertmanager 的 URL（例如 `http://alertmanager.monitoring.svc:9093`）
+- 若实例启用了身份验证，则需凭据（Bearer token **或** basic auth——二者不可同时使用）
 
-## Setup
+## 配置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup alertmanager
 ```
 
-The wizard asks for:
+向导会依次询问：
 
-1. **Alertmanager URL** — base URL of your Alertmanager instance
-2. **Authentication method** — one of:
-   - **None** — unauthenticated instances on an internal network
-   - **Bearer token** — reverse proxy that accepts a token
-   - **Basic auth** — username and password
+1. **Alertmanager URL**——你的 Alertmanager 实例的基准 URL
+2. **身份验证方式**——以下之一：
+   - **None**（无）——用于内网中无身份验证的实例
+   - **Bearer token**——接受 token 的反向代理
+   - **Basic auth**——用户名与密码
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 ALERTMANAGER_URL=http://alertmanager.monitoring.svc:9093
@@ -43,17 +42,16 @@ ALERTMANAGER_USERNAME=admin
 ALERTMANAGER_PASSWORD=secret
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `ALERTMANAGER_URL` | — | **Required.** Base URL of your Alertmanager instance |
-| `ALERTMANAGER_BEARER_TOKEN` | — | Bearer token for reverse-proxy auth |
-| `ALERTMANAGER_USERNAME` | — | Basic auth username |
-| `ALERTMANAGER_PASSWORD` | — | Basic auth password |
+| `ALERTMANAGER_URL` | — | **必填。** 你的 Alertmanager 实例的基准 URL |
+| `ALERTMANAGER_BEARER_TOKEN` | — | 用于反向代理认证的 Bearer token |
+| `ALERTMANAGER_USERNAME` | — | basic auth 用户名 |
+| `ALERTMANAGER_PASSWORD` | — | basic auth 密码 |
 
-Use **at most one** auth method. Setting both a bearer token and basic auth credentials
-is rejected.
+身份验证方式**最多选一种**。同时设置 Bearer token 与 basic auth 凭据会被拒绝。
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
 ```json
 {
@@ -74,46 +72,43 @@ is rejected.
 }
 ```
 
-## Credentials
+## 凭证
 
-Alertmanager itself often has no built-in API key UI. Credentials usually come from the
-reverse proxy or basic auth in front of the instance. Prefer a **read-only** token or
-user — OpenSRE only reads alerts and silences.
+Alertmanager 本身通常没有内置的 API 密钥管理界面。凭据一般来自实例前面的反向代理或 basic auth。请优先使用**只读**的 token 或用户——OpenSRE 只会读取告警与静默。
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 用途 |
 | --- | --- |
-| `alertmanager_alerts` | Queries `/api/v2/alerts` for firing, silenced, and inhibited alerts |
-| `alertmanager_silences` | Queries `/api/v2/silences` for active silences |
+| `alertmanager_alerts` | 查询 `/api/v2/alerts`，获取正在触发、已静默与被抑制的告警 |
+| `alertmanager_silences` | 查询 `/api/v2/silences`，获取生效中的静默 |
 
 ### `alertmanager_alerts`
 
-Typical uses:
+典型用途：
 
-- Discover other alerts firing at the same time as the triggering alert
-- Check whether the triggering alert is already silenced or inhibited
-- Understand blast radius from active alert labels
-- Correlate Prometheus alerts (OOM, latency, error-rate) into one timeline
+- 发现与触发告警同时处于触发状态的其他告警
+- 检查触发告警是否已被静默或抑制
+- 通过生效中告警的标签了解影响范围
+- 把 Prometheus 告警（OOM、延迟、错误率）关联到同一条时间线
 
-Name the alert in your question — the agent filters on the `alertname` label so
-results stay scoped to the incident.
+在你的问题中点名该告警——智能体会按 `alertname` 标签过滤，让结果始终限定在这起事件（incident）范围内。
 
 ### `alertmanager_silences`
 
-Typical uses:
+典型用途：
 
-- See whether a noisy alert was silenced on purpose
-- Surface maintenance windows that overlap the incident
-- Avoid false root-cause conclusions from suppressed alerts
+- 查看某个吵闹的告警是否被有意静默
+- 找出与这起事件重叠的维护窗口
+- 避免因被抑制的告警得出错误的根因结论
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify alertmanager
 ```
 
-Expected output:
+预期输出：
 
 ```
 Service: alertmanager
@@ -121,9 +116,9 @@ Status:  passed
 Detail:  Connected to Alertmanager at http://alertmanager.monitoring.svc:9093; cluster status: ready.
 ```
 
-### Local Docker verification
+### 本地 Docker 验证
 
-Start a disposable Alertmanager without external credentials:
+启动一个一次性的 Alertmanager，无需外部凭据：
 
 ```bash
 docker run --rm --detach --name opensre-alertmanager \
@@ -139,8 +134,7 @@ for attempt in $(seq 1 30); do
 done
 ```
 
-Seed one firing alert and one active silence so both tools return
-real data:
+预置一个正在触发的告警与一个生效中的静默，让两个工具都能返回真实数据：
 
 ```bash
 curl --fail --silent --request POST \
@@ -156,16 +150,13 @@ curl --fail --silent --request POST \
   http://127.0.0.1:9093/api/v2/silences
 ```
 
-From a source checkout, run `uv run opensre integrations setup alertmanager`.
-Enter `http://127.0.0.1:9093` as the URL and select **None** for authentication,
-then verify the connection:
+在源码检出目录中运行 `uv run opensre integrations setup alertmanager`。URL 填 `http://127.0.0.1:9093`，身份验证方式选择 **None**，然后验证连接：
 
 ```bash
 uv run opensre integrations verify alertmanager
 ```
 
-The verifier should report cluster status `ready`. Exercise both tools through
-an agent turn:
+校验器应报告集群状态为 `ready`。通过一轮智能体对话来实际调用这两个工具：
 
 ```bash
 uv run opensre ask \
@@ -174,29 +165,27 @@ uv run opensre ask \
   "Report the firing Alertmanager alert and the active silence."
 ```
 
-The result should include the `OpenSREHighLatency` alert and the
-`OpenSREMaintenance` silence. Stop the disposable instance when finished:
+结果中应包含 `OpenSREHighLatency` 告警与 `OpenSREMaintenance` 静默。结束后停止这个一次性实例：
 
 ```bash
 docker stop opensre-alertmanager
 ```
 
-This unauthenticated instance binds only to loopback and is for local
-verification only.
+这个无身份验证的实例只绑定在回环地址上，仅供本地验证使用。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决办法 |
 | --- | --- |
-| **Status: missing** | Set `ALERTMANAGER_URL` or run `opensre integrations setup alertmanager` |
-| **Connection refused** | Confirm the URL is reachable from this host; check firewall rules |
-| **401 Unauthorized** | Supply a bearer token **or** basic auth credentials (not both) |
-| **Both auth methods set** | Clear either `ALERTMANAGER_BEARER_TOKEN` or the basic-auth pair |
-| **SSL error** | Trust the CA cert, or use an `http://` URL for internal instances |
-| **Empty alert list** | Normal when nothing is firing — check the Alertmanager UI |
+| **Status: missing**（状态缺失） | 设置 `ALERTMANAGER_URL`，或运行 `opensre integrations setup alertmanager` |
+| **Connection refused**（连接被拒绝） | 确认该 URL 可从本机访问；检查防火墙规则 |
+| **401 Unauthorized**（未授权） | 提供 Bearer token **或** basic auth 凭据（不可同时提供） |
+| **Both auth methods set**（同时设置了两种认证方式） | 清除 `ALERTMANAGER_BEARER_TOKEN` 或 basic auth 那对凭据 |
+| **SSL error**（SSL 错误） | 信任该 CA 证书，或对内部实例改用 `http://` URL |
+| **Empty alert list**（告警列表为空） | 没有告警在触发时属正常现象——可查看 Alertmanager UI |
 
-## Security
+## 安全
 
-- Prefer a **read-only** reverse-proxy token — OpenSRE never writes to Alertmanager.
-- Store credentials in `.env` or your secret manager — not in source control.
-- For internal Kubernetes deployments, prefer network isolation over exposing credentials.
+- 优先使用**只读**的反向代理 token——OpenSRE 从不向 Alertmanager 写入。
+- 将凭据存放在 `.env` 或你的密钥管理服务中，不要放进版本控制。
+- 对于内部 Kubernetes 部署，优先采用网络隔离，而非暴露凭据。

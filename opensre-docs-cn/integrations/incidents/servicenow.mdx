@@ -1,32 +1,28 @@
 ---
 title: "ServiceNow"
-description: "Connect a ServiceNow instance so OpenSRE can check its configuration and credentials"
+description: "连接 ServiceNow 实例，让 OpenSRE 能够检查其配置与凭据"
 ---
 
-## Overview
+## 概述
 
-OpenSRE connects to ServiceNow so the CLI and interactive shell can answer
-configuration questions about your instance — for example
-`opensre integrations verify servicenow` and shell questions like
-*"Is ServiceNow configured?"*.
+OpenSRE 会连接到 ServiceNow，让 CLI 与交互式 Shell 能够回答关于你实例的配置问题——例如 `opensre integrations verify servicenow`，以及诸如*"ServiceNow 是否已配置？"*之类的 Shell 提问。
 
-ServiceNow today is a **config and verify** integration. It does not register
-agent query tools.
+ServiceNow 目前是一个**配置与验证**类的集成，不注册任何智能体（agent）查询工具。
 
-## Prerequisites
+## 前提条件
 
-- A ServiceNow instance URL (a free [developer instance](https://developer.servicenow.com) works)
-- A user with read access to the `sys_user` table (used for the live connectivity check)
+- 一个 ServiceNow 实例 URL（使用免费的[开发者实例](https://developer.servicenow.com)即可）
+- 一个对 `sys_user` 表具有读取权限的用户（用于实时连通性检查）
 
-## Setup
+## 设置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup servicenow
 ```
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 export SERVICENOW_INSTANCE_URL=https://dev12345.service-now.com
@@ -34,10 +30,9 @@ export SERVICENOW_USERNAME=admin
 export SERVICENOW_PASSWORD=your-password
 ```
 
-`SERVICENOW_PASSWORD` is also resolved from `~/.opensre/credentials.json` when the environment
-variable is not set (the wizard stores it there).
+当环境变量未设置时，`SERVICENOW_PASSWORD` 也会从 `~/.opensre/credentials.json` 中解析（安装向导会把它存放在那里）。
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
 ```json
 {
@@ -57,56 +52,52 @@ variable is not set (the wizard stores it there).
 }
 ```
 
-| Field | Description |
+| 字段 | 说明 |
 | --- | --- |
-| `instance_url` | **Required.** Instance URL (for example `https://dev12345.service-now.com`). Must use `https://` — plain `http://` is accepted only for localhost/loopback. |
-| `username` | **Required.** ServiceNow username for HTTP Basic authentication |
-| `password` | **Required.** Password for the user |
+| `instance_url` | **必填。** 实例 URL（例如 `https://dev12345.service-now.com`）。必须使用 `https://`——仅对 localhost/loopback 接受纯 `http://`。 |
+| `username` | **必填。** 用于 HTTP Basic 认证的 ServiceNow 用户名 |
+| `password` | **必填。** 该用户的密码 |
 
-## Credentials
+## 凭据
 
-Use a dedicated ServiceNow user with the minimum roles needed for a one-row read
-of `sys_user` (for example `itil`). Prefer `opensre integrations setup servicenow`
-so the password stays in `~/.opensre/credentials.json` instead of `.env`.
+使用一个专用的 ServiceNow 用户，仅授予读取 `sys_user` 单行数据所需的最小角色（例如 `itil`）。优先使用 `opensre integrations setup servicenow`，让密码保存在 `~/.opensre/credentials.json` 中，而不是 `.env`。
 
-## Tools
+## 工具
 
-None. ServiceNow is used for configuration and verification only. The interactive
-shell can still answer *"Is ServiceNow configured?"* by running the verifier.
+无。ServiceNow 仅用于配置与验证。交互式 Shell 仍可以通过运行验证器来回答*"ServiceNow 是否已配置？"*。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify servicenow
 ```
 
-Verify is a **live** check: it validates the URL shape (HTTPS or loopback) and
-calls `GET …/api/now/table/sys_user?sysparm_limit=1`.
+验证是一次**实时**检查：它会校验 URL 形态（HTTPS 或 loopback），并调用 `GET …/api/now/table/sys_user?sysparm_limit=1`。
 
-Expected detail on success:
+成功时的预期输出：
 
 ```
 ServiceNow connected as <username> at https://dev12345.service-now.com.
 ```
 
-You can also ask the interactive shell:
+你也可以直接向交互式 Shell 提问：
 
 ```
 > Is ServiceNow configured?
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **Status `missing`** | Set `instance_url`, `username`, and `password` via any setup option above |
-| **401 Unauthorized** | Check the username and password combination |
-| **403 Forbidden** | User authenticated but cannot read `sys_user` — grant a role with table read access (for example `itil`) |
-| **404 Not Found** | Verify the instance URL (include `https://`, no path) |
-| **Developer instance unreachable** | Free developer instances hibernate after inactivity — wake it from the developer portal and retry |
+| **状态为 `missing`** | 通过上文任意一种设置方式配置 `instance_url`、`username` 和 `password` |
+| **401 Unauthorized** | 检查用户名与密码组合 |
+| **403 Forbidden** | 用户已通过认证但无法读取 `sys_user`——授予具有表读取权限的角色（例如 `itil`） |
+| **404 Not Found** | 核对实例 URL（包含 `https://`，不带路径） |
+| **开发者实例不可达** | 免费的开发者实例在不活跃后会休眠——从开发者门户唤醒它后重试 |
 
-## Security
+## 安全
 
-- Use a **dedicated ServiceNow user** with minimum read roles.
-- Prefer `opensre integrations setup servicenow` so the password stays in `~/.opensre/credentials.json`.
-- Rotate the password periodically and remove the integration when it is no longer needed.
+- 使用具有最小读取角色的**专用 ServiceNow 用户**。
+- 优先使用 `opensre integrations setup servicenow`，让密码保存在 `~/.opensre/credentials.json` 中。
+- 定期轮换密码，并在不再需要时移除该集成。

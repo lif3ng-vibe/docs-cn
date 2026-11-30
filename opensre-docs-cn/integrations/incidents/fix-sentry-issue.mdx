@@ -1,41 +1,30 @@
 ---
-title: "Fix a Sentry issue"
-description: "Paste a Sentry issue URL and have the Pi coding agent propose a fix — as a reviewable diff or a pull request."
+title: "修复 Sentry issue"
+description: "粘贴一个 Sentry issue URL，让 Pi 编码智能体提出修复方案——以可评审的 diff 或 pull request 的形式。"
 ---
 
-## Overview
+## 概述
 
-The **Sentry issue-fix tool** lets you point OpenSRE at a [Sentry](https://sentry.io)
-issue and have the [Pi](https://pi.dev) coding agent propose a fix. OpenSRE
-fetches the issue context, runs Pi in your current repository, and returns a
-summary plus the git diff.
+**Sentry issue 修复工具**（Sentry issue-fix tool）让你把 OpenSRE 指向一个 [Sentry](https://sentry.io) issue，并由 [Pi](https://pi.dev) 编码智能体提出修复方案。OpenSRE 会获取该 issue 的上下文，在你当前所在的仓库中运行 Pi，然后返回一段摘要与 git diff。
 
-By default it **only edits the working tree** so you can review the diff. When
-you ask it to `open_pr` (and enable the ship switch), it also commits the fix to
-a fresh branch, pushes it, and opens a **pull request** — it **never pushes to
-your base/`main` branch**.
+默认情况下它**只编辑工作区（working tree）**，方便你评审 diff。当你要求它 `open_pr`（并启用 ship 开关）时，它还会把修复提交到一个全新分支并推送，然后发起一个 **pull request**——它**绝不会向你的 base / `main` 分支推送**。
 
-This is a **tool page**, not a full integration setup page. It depends on the
-[Sentry](/integrations/incidents/sentry) integration plus local Pi and opt-in env gates.
+本页是一个**工具页**，而非完整的集成配置页。它依赖 [Sentry](/integrations/incidents/sentry) 集成，外加本地的 Pi 与需主动开启的环境变量门控。
 
 <Warning>
-This is a **mutating** tool — it changes files on disk and can open a PR. It is
-**disabled by default**: the fix step needs `PI_ISSUE_FIX_ENABLED=1`, Sentry
-configured, and the Pi CLI installed. Opening a PR needs a **second** switch,
-`PI_ISSUE_FIX_SHIP_ENABLED=1`, plus a GitHub token. Enable each deliberately.
+这是一个**会改动状态**的工具——它会修改磁盘上的文件，并可能发起 PR。它**默认关闭**：修复步骤需要 `PI_ISSUE_FIX_ENABLED=1`、已配置的 Sentry 以及已安装的 Pi CLI。发起 PR 还需要**第二个**开关 `PI_ISSUE_FIX_SHIP_ENABLED=1`，外加一个 GitHub token。请审慎地逐项启用。
 </Warning>
 
-## Prerequisites
+## 前提条件
 
-- Sentry configured (org + auth token) — see [Sentry](/integrations/incidents/sentry)
-- Pi coding agent CLI installed and authenticated
-- `PI_ISSUE_FIX_ENABLED=1` to allow the fix step
-- For PRs: `PI_ISSUE_FIX_SHIP_ENABLED=1` and a GitHub connection in the OpenSRE app with
-  `repo` / `pull_request` write access
+- 已配置 Sentry（组织 + 认证 token）——参见 [Sentry](/integrations/incidents/sentry)
+- 已安装并通过身份验证的 Pi 编码智能体 CLI
+- 设置 `PI_ISSUE_FIX_ENABLED=1` 以允许修复步骤
+- 如需 PR：设置 `PI_ISSUE_FIX_SHIP_ENABLED=1`，并在 OpenSRE 应用中建立具备 `repo` / `pull_request` 写权限的 GitHub 连接
 
-## Setup
+## 配置
 
-1. Configure Sentry and install Pi:
+1. 配置 Sentry 并安装 Pi：
 
 ```bash
 export SENTRY_ORG_SLUG=your-org
@@ -43,114 +32,109 @@ export SENTRY_AUTH_TOKEN=...           # token with issue read access
 npm i -g @earendil-works/pi-coding-agent
 ```
 
-2. Turn the tool on:
+2. 打开该工具：
 
 ```bash
 export PI_ISSUE_FIX_ENABLED=1
 export PI_CODING_MODEL=anthropic/claude-haiku-4-5   # optional
 ```
 
-3. (Optional) Allow OpenSRE to open a pull request:
+3. （可选）允许 OpenSRE 发起 pull request：
 
 ```bash
 export PI_ISSUE_FIX_SHIP_ENABLED=1
 opensre integrations setup github        # connect in the app with PR-create access
 ```
 
-| Env var | What it does |
+| 环境变量 | 作用 |
 | --- | --- |
-| `PI_ISSUE_FIX_ENABLED` | Opt-in for the fix step. Set to `1` to enable. Off by default. |
-| `PI_ISSUE_FIX_SHIP_ENABLED` | Second opt-in required to open a PR (`open_pr`). Off by default. |
-| GitHub app connection | Requires permission to open pull requests in the repository. |
-| `SENTRY_ORG_SLUG` / `SENTRY_AUTH_TOKEN` | Sentry org + token (`SENTRY_URL` for self-hosted). |
-| `PI_CODING_MODEL` | Pi model used for the fix (shared with the Pi coding tool). |
-| `PI_CODING_WORKSPACE` | Repository Pi edits. Defaults to the current directory. |
-| `PI_CODING_TIMEOUT_SECONDS` | Per-run timeout (default 600, clamped 60–1800). |
+| `PI_ISSUE_FIX_ENABLED` | 修复步骤的选择性开关。设为 `1` 启用。默认关闭。 |
+| `PI_ISSUE_FIX_SHIP_ENABLED` | 发起 PR（`open_pr`）所需的第二个选择性开关。默认关闭。 |
+| GitHub app 连接 | 需要在该仓库中发起 pull request 的权限。 |
+| `SENTRY_ORG_SLUG` / `SENTRY_AUTH_TOKEN` | Sentry 组织 + token（自托管用 `SENTRY_URL`）。 |
+| `PI_CODING_MODEL` | 修复所用的 Pi 模型（与 Pi 编码工具共用）。 |
+| `PI_CODING_WORKSPACE` | Pi 要编辑的仓库。默认为当前目录。 |
+| `PI_CODING_TIMEOUT_SECONDS` | 每次运行的超时时间（默认 600，限定在 60–1800 之间）。 |
 
-## Credentials
+## 凭证
 
-| System | What you need |
+| 系统 | 所需内容 |
 | --- | --- |
-| Sentry | Org slug + auth token with issue read access |
-| Pi | Installed/authenticated Pi CLI |
-| GitHub (PR only) | Token with permission to create PRs on the target repo |
+| Sentry | 组织 slug + 具有 issue 读取权限的认证 token |
+| Pi | 已安装 / 已认证的 Pi CLI |
+| GitHub（仅 PR） | 具有在目标仓库创建 PR 权限的 token |
 
-Your Sentry token is **never** sent to Pi. OpenSRE builds a short masked task
-(title, error, culprit, location) for the coding agent.
+你的 Sentry token **绝不会**发送给 Pi。OpenSRE 会为编码智能体构建一段简短的脱敏任务（标题、错误、嫌疑代码（culprit）与位置）。
 
-## Tools
+## 工具
 
-| Tool / action | What it does |
+| 工具 / 动作 | 作用 |
 | --- | --- |
-| `fix_sentry_issue` | Fetch issue context, run Pi, return summary + diff (optional PR) |
-| Shell action `fix_sentry_issue_start` | Interactive-shell path for natural-language fix requests |
+| `fix_sentry_issue` | 获取 issue 上下文，运行 Pi，返回摘要 + diff（可选 PR） |
+| Shell 动作 `fix_sentry_issue_start` | 交互式 Shell 中用于自然语言修复请求的路径 |
 
-| Parameter | What it does |
+| 参数 | 作用 |
 | --- | --- |
-| `sentry_url` | The Sentry issue URL to fix (**required**) |
-| `open_pr` | When `true`, commit to a fresh branch and open a PR. Defaults to `false` (diff only) |
+| `sentry_url` | 要修复的 Sentry issue URL（**必填**） |
+| `open_pr` | 为 `true` 时，提交到全新分支并发起 PR。默认为 `false`（仅输出 diff） |
 
-### Using it from the interactive shell
+### 在交互式 Shell 中使用
 
-Once enabled, ask in plain language in `opensre`:
+启用后，在 `opensre` 中用自然语言提出请求即可：
 
 ```
 fix this sentry issue https://your-org.sentry.io/issues/12345/ and open a pull request
 ```
 
-Say "open a pull request" (or "ship it") to open a PR; leave it out to get the
-diff only. Use a *fix* verb — "diagnose" / "analyze" requests are answered
-with the read-only Sentry tools instead.
+说“open a pull request”（发起 pull request）或“ship it”（就这么发）即可发起 PR；不说则只会得到 diff。请使用 *fix* 类动词——“diagnose”（诊断）/ “analyze”（分析）类请求会改由只读的 Sentry 工具来回答。
 
-## Verify
+## 验证
 
-1. `opensre integrations verify sentry` — Sentry REST config works
-2. Pi CLI available on `PATH`
-3. Env gates set (`PI_ISSUE_FIX_ENABLED=1`, and ship env if you need PRs)
+1. `opensre integrations verify sentry`——验证 Sentry REST 配置可用
+2. Pi CLI 在 `PATH` 上可用
+3. 环境变量门控已设置（`PI_ISSUE_FIX_ENABLED=1`；如需 PR 再加 ship 相关变量）
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决办法 |
 | --- | --- |
-| Tool disabled | Set `PI_ISSUE_FIX_ENABLED=1` |
-| PR not opened | Set `PI_ISSUE_FIX_SHIP_ENABLED=1` and connect GitHub in the OpenSRE app |
-| Unsupported URL | Use a supported Sentry issue URL shape (see Extras) |
-| Sentry unconfigured | Configure [Sentry](/integrations/incidents/sentry) first |
-| Pi missing | Install `@earendil-works/pi-coding-agent` and authenticate |
-| Fix OK but PR fails | You still get `diff` + `changed_files` plus `error_kind` to ship manually |
+| 工具未启用 | 设置 `PI_ISSUE_FIX_ENABLED=1` |
+| PR 未发起 | 设置 `PI_ISSUE_FIX_SHIP_ENABLED=1` 并在 OpenSRE 应用中连接 GitHub |
+| URL 不受支持 | 使用受支持的 Sentry issue URL 形式（见附加功能） |
+| Sentry 未配置 | 先配置 [Sentry](/integrations/incidents/sentry) |
+| 缺少 Pi | 安装 `@earendil-works/pi-coding-agent` 并完成认证 |
+| 修复成功但 PR 失败 | 你仍会拿到 `diff` + `changed_files` 以及 `error_kind`，可手动发起 PR |
 
-## Security
+## 安全
 
-- Dual opt-in by design: fix and ship are separate switches, both off by default.
-- OpenSRE **never** commits to or force-pushes your base/`main` branch.
-- Sentry tokens stay on the OpenSRE side; Pi receives masked issue context only.
-- Review the diff before merging any PR.
+- 设计上采用双重选择开启：修复与发 PR 是两个独立开关，默认都关闭。
+- OpenSRE **绝不会**向你的 base / `main` 分支提交或强推。
+- Sentry token 始终留在 OpenSRE 一侧；Pi 只会收到脱敏后的 issue 上下文。
+- 合并任何 PR 之前先评审 diff。
 
-## Extras
+## 附加功能
 
-### How it works
+### 工作原理
 
-1. You paste a Sentry issue URL and ask OpenSRE to fix it.
-2. OpenSRE resolves the issue and builds a short, **masked** task for Pi.
-3. Pi edits the current repository to implement the fix.
-4. You get `success`, a `summary`, `changed_files`, and the `diff`.
-5. If you asked for `open_pr` (and shipping is enabled), OpenSRE commits to a
-   fresh `opensre/sentry-fix-<id>-<sha>` branch, pushes it, opens a PR into
-   your base branch, and returns `branch_name`, `pr_url`, and `pr_number`.
+1. 你粘贴一个 Sentry issue URL，并请 OpenSRE 修复它。
+2. OpenSRE 解析该 issue，并为 Pi 构建一段简短的**脱敏**任务。
+3. Pi 在当前仓库中编辑代码以实现修复。
+4. 你会得到 `success`、`summary`、`changed_files` 以及 `diff`。
+5. 如果你要求了 `open_pr`（且 ship 已启用），OpenSRE 会把修复提交到全新的 `opensre/sentry-fix-<id>-<sha>` 分支并推送，向你的 base 分支发起 PR，然后返回 `branch_name`、`pr_url` 与 `pr_number`。
 
-### Opening a pull request
+### 发起 pull request
 
-- The fix always lands on a new namespaced branch and is proposed via PR.
-- The PR body links the Sentry issue and lists changed files.
-- If the fix succeeds but the PR cannot be opened, you still get the diff.
+- 修复总是落在一个新的带命名空间前缀的分支上，并通过 PR 提出。
+- PR 正文会链接对应的 Sentry issue，并列出变更文件。
+- 如果修复成功但 PR 未能发起，你仍然会拿到 diff。
 
-### Supported URLs
+### 受支持的 URL
 
 - `https://<org>.sentry.io/issues/<id>/`
 - `https://sentry.io/organizations/<org>/issues/<id>/`
 - Self-hosted `https://sentry.<company>.com/organizations/<org>/issues/<id>/`
 
-### Notes
+### 备注
 
-- Without `open_pr`, nothing is committed or pushed.
-- Failures return a clear `error_kind` instead of silently doing the wrong thing.
+- 不带 `open_pr` 时，不会提交或推送任何内容。
+- 失败时会返回明确的 `error_kind`，而不是悄无声息地做错事。

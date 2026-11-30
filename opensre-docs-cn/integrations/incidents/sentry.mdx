@@ -1,34 +1,31 @@
 ---
 title: "Sentry"
-description: "Connect Sentry so OpenSRE can surface error trends and issue details as evidence"
+description: "连接 Sentry，让 OpenSRE 将错误趋势与 issue 详情作为证据呈现"
 ---
 
-## Overview
+## 概述
 
-OpenSRE queries Sentry for recent issues, error events, and stack traces so
-the agent can correlate application errors with infrastructure alerts.
+OpenSRE 会向 Sentry 查询近期的 issue、错误事件与堆栈追踪，以便智能体（agent）把应用错误与基础设施告警关联起来。
 
-This page covers the **REST Sentry integration**. For the broader MCP surface
-(Seer, traces, replays, and more), see [Sentry (MCP)](/integrations/incidents/sentry-mcp).
+本页介绍的是 **REST Sentry 集成**。至于更广的 MCP 能力面（Seer、追踪、回放等），参见 [Sentry (MCP)](/integrations/incidents/sentry-mcp)。
 
-## Prerequisites
+## 前提条件
 
-- Sentry account with at least one organization
-- Auth token with `event:read` scope (Issues lookup)
-- For uptime watching: also `alerts:read` (or `org:read`) so
-  `opensre sentry uptime` can list monitors
+- 一个 Sentry 账号，且至少拥有一个组织
+- 具有 `event:read` 作用域的认证 token（用于 issue 查询）
+- 如需在线状态监视：还需 `alerts:read`（或 `org:read`），以便 `opensre sentry uptime` 能列出监控器
 
-## Setup
+## 配置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup sentry
 ```
 
-Provide your organization slug and auth token when prompted.
+在提示时输入你的组织 slug 与认证 token。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 SENTRY_ORG_SLUG=your-organization-slug
@@ -38,23 +35,19 @@ SENTRY_PROJECT_SLUG=my-project         # optional, to scope to one project
 SENTRY_STATS_PERIOD=24h                # optional, issue search time window
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `SENTRY_ORG_SLUG` | — | **Required.** Your Sentry organization slug |
-| `SENTRY_AUTH_TOKEN` | — | **Required.** Auth token with `event:read` (add `alerts:read` for uptime watch) |
-| `SENTRY_URL` | `https://sentry.io` | Override for self-hosted Sentry |
-| `SENTRY_PROJECT_SLUG` | — | Scope queries to a specific project |
-| `SENTRY_STATS_PERIOD` | `24h` | Time window for issue searches (for example `24h`, `14d`, `90d`) |
+| `SENTRY_ORG_SLUG` | — | **必填。** 你的 Sentry 组织 slug |
+| `SENTRY_AUTH_TOKEN` | — | **必填。** 具有 `event:read` 的认证 token（使用在线状态监视还需 `alerts:read`） |
+| `SENTRY_URL` | `https://sentry.io` | 自托管 Sentry 时覆盖此地址 |
+| `SENTRY_PROJECT_SLUG` | — | 将查询限定到某个具体项目 |
+| `SENTRY_STATS_PERIOD` | `24h` | issue 搜索的时间窗口（例如 `24h`、`14d`、`90d`） |
 
 <Info>
-A search returns up to 100 issues per query (Sentry's maximum page size) within
-the `SENTRY_STATS_PERIOD` window. Widen the window (for example
-`SENTRY_STATS_PERIOD=14d`) to surface older issues. If you expect more issues
-than appear, the cause is usually the time window or a `SENTRY_PROJECT_SLUG`
-scope — not a hard cap of one page forever.
+每次查询最多返回 100 个 issue（Sentry 的最大分页大小），且仅限于 `SENTRY_STATS_PERIOD` 窗口之内。把窗口调宽（例如 `SENTRY_STATS_PERIOD=14d`）即可看到更早的 issue。如果你预期的 issue 数量比实际出现的多，原因通常是时间窗口或 `SENTRY_PROJECT_SLUG` 作用域——而不是永远只有一页的硬性上限。
 </Info>
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
 ```json
 {
@@ -75,42 +68,40 @@ scope — not a hard cap of one page forever.
 }
 ```
 
-## Credentials
+## 凭证
 
-**Recommended: Organization Token**
+**推荐方式：Organization Token**（组织 token）
 
-1. In Sentry, go to **Settings** → **Developer Settings** → **Organization Tokens**
-2. Click **Create New Token**
-3. Enable the `event:read` scope (and `alerts:read` if you use uptime watch)
-4. Copy the token
+1. 在 Sentry 中，前往 **Settings**（设置） → **Developer Settings**（开发者设置） → **Organization Tokens**（组织 token）
+2. 点击 **Create New Token**（创建新 token）
+3. 启用 `event:read` 作用域（如使用在线状态监视，再启用 `alerts:read`）
+4. 复制该 token
 
-**Alternative: Internal Integration**
+**备选方式：Internal Integration**（内部集成）
 
-For broader access, create an Internal Integration under **Settings** →
-**Developer Settings** → **Internal Integrations**.
+如需更广的访问权限，可在 **Settings**（设置） → **Developer Settings**（开发者设置） → **Internal Integrations**（内部集成）下创建一个 Internal Integration。
 
 <Info>
-The organization slug appears in your Sentry URL:
-`https://sentry.io/organizations/<slug>/`
+组织 slug 会出现在你的 Sentry URL 中：`https://sentry.io/organizations/<slug>/`
 </Info>
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 用途 |
 | --- | --- |
-| `search_sentry_issues` | Search issues in the configured org / project window |
-| `get_sentry_issue_details` | Fetch details for one issue |
-| `list_sentry_issue_events` | List error events for an issue |
-| `list_sentry_uptime_alerts` | List uptime monitor health |
-| `get_sentry_uptime_digest` | Roll up recent DOWN / RECOVERED transitions for digests |
+| `search_sentry_issues` | 在所配置的组织 / 项目与时间窗口内搜索 issue |
+| `get_sentry_issue_details` | 获取单个 issue 的详情 |
+| `list_sentry_issue_events` | 列出某个 issue 的错误事件 |
+| `list_sentry_uptime_alerts` | 列出在线监控器的健康状态 |
+| `get_sentry_uptime_digest` | 汇总近期的 DOWN / RECOVERED 状态变化，供摘要使用 |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify sentry
 ```
 
-Expected output:
+预期输出：
 
 ```
 Service: sentry
@@ -118,46 +109,40 @@ Status: passed
 Detail: Sentry validated for org your-org; 30 issue(s) in the last 7 days.
 ```
 
-The count reflects issues seen in the last 7 days (capped at 100, shown as
-`100+` when it saturates). Use `search_sentry_issues` when investigating an
-issue to enumerate issues over a custom window.
+该计数反映的是最近 7 天内看到的 issue 数量（上限 100，达到上限时显示为 `100+`）。在调查某个 issue 时，可用 `search_sentry_issues` 在自定义时间窗口内枚举 issue。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决办法 |
 | --- | --- |
-| **403 Forbidden** | Ensure the token has `event:read`; for uptime watch also `alerts:read` |
-| **Organization not found** | Verify `SENTRY_ORG_SLUG` matches the slug in your Sentry URL |
-| **Connection refused** | Check `SENTRY_URL` for self-hosted instances |
-| **No issues returned** | Normal if none exist in the time window — check `SENTRY_PROJECT_SLUG` |
-| **Fewer issues than the Sentry UI shows** | Widen `SENTRY_STATS_PERIOD` (for example `14d`) and confirm project scope |
+| **403 Forbidden**（禁止访问） | 确认 token 具有 `event:read`；使用在线状态监视还需 `alerts:read` |
+| **Organization not found**（找不到组织） | 核对 `SENTRY_ORG_SLUG` 是否与你的 Sentry URL 中的 slug 一致 |
+| **Connection refused**（连接被拒绝） | 自托管实例请检查 `SENTRY_URL` |
+| **No issues returned**（未返回任何 issue） | 若时间窗口内本就没有 issue，这属正常现象——请检查 `SENTRY_PROJECT_SLUG` |
+| **Fewer issues than the Sentry UI shows**（issue 数量少于 Sentry 界面所显示） | 调宽 `SENTRY_STATS_PERIOD`（例如 `14d`）并确认项目作用域 |
 
-## Security
+## 安全
 
-- Use an **Organization Token** with only `event:read` (plus `alerts:read` if needed) — not an admin token.
-- Store the token in `.env` or your secret manager — not in source control.
-- Rotate tokens periodically.
+- 使用仅含 `event:read`（如有需要再加 `alerts:read`）的 **Organization Token**（组织 token），而不要用管理员 token。
+- 将 token 存放在 `.env` 或你的密钥管理服务中，不要放进版本控制。
+- 定期轮换 token。
 
-## Extras
+## 附加功能
 
-### Morning digest (scheduled)
+### 晨报摘要（定时）
 
-Deliver a daily unresolved-issues summary to Slack, Telegram, or Rocket.Chat.
-This uses the headless **summarizing-sentry-issues** skill path (tools + LLM via the
-gateway), not generic `opensre cron` kinds.
-When an uptime watch schedule is running, the skill also calls
-`get_sentry_uptime_digest` to include downtime/recovery context.
+将每日未解决 issue 的摘要投递到 Slack、Telegram 或 Rocket.Chat。它使用无头（headless）的 **summarizing-sentry-issues** 技能路径（通过网关调用工具与 LLM），而非通用的 `opensre cron` 任务类型。当在线状态监视计划正在运行时，该技能还会调用 `get_sentry_uptime_digest`，把宕机 / 恢复的上下文一并纳入。
 
-| Command | What it does |
+| 命令 | 用途 |
 | --- | --- |
-| `/sentry digest schedule add …` | Same as CLI — schedule from the REPL |
-| `opensre sentry digest run` | Run once and print the digest to stdout |
-| `opensre sentry digest schedule add` | Schedule daily delivery (cron + provider + chat) |
-| `opensre sentry digest schedule list` | List Sentry digest schedules |
-| `opensre sentry digest schedule run TASK_ID` | Run a scheduled digest immediately |
-| `opensre sentry digest schedule remove TASK_ID` | Remove a schedule |
+| `/sentry digest schedule add …` | 与 CLI 相同——在 REPL 中创建计划 |
+| `opensre sentry digest run` | 运行一次并把摘要打印到 stdout |
+| `opensre sentry digest schedule add` | 创建每日投递计划（cron + 提供商 + 聊天） |
+| `opensre sentry digest schedule list` | 列出 Sentry 晨报摘要计划 |
+| `opensre sentry digest schedule run TASK_ID` | 立即运行一个已计划的摘要 |
+| `opensre sentry digest schedule remove TASK_ID` | 移除一个计划 |
 
-Example — weekdays at 08:00 London time to Telegram:
+示例——每个工作日伦敦时间 08:00 投递到 Telegram：
 
 ```bash
 opensre sentry digest schedule add \
@@ -167,7 +152,7 @@ opensre sentry digest schedule add \
   --chat-id "-1001234567890"
 ```
 
-Example — Slack channel (`C…` member/channel id):
+示例——Slack 频道（`C…` 成员 / 频道 id）：
 
 ```bash
 opensre sentry digest schedule add \
@@ -177,9 +162,7 @@ opensre sentry digest schedule add \
   --chat-id C0123ABCD
 ```
 
-Example — Rocket.Chat (requires token credentials — see
-[Rocket.Chat](/integrations/messaging/rocketchat); an incoming webhook alone cannot target
-an explicit `--chat-id`):
+示例——Rocket.Chat（需要 token 凭据——参见 [Rocket.Chat](/integrations/messaging/rocketchat)；仅靠 incoming webhook 无法定位到明确的 `--chat-id`）：
 
 ```bash
 opensre sentry digest schedule add \
@@ -189,30 +172,25 @@ opensre sentry digest schedule add \
   --chat-id "#alerts"
 ```
 
-Optional `--project my-service` scopes the digest to one Sentry project.
+可选的 `--project my-service` 可把摘要限定到单个 Sentry 项目。
 
-When an **uptime watch** schedule is running, the digest includes an
-**Uptime / downtime (last 24h)** section. If no uptime watch history exists,
-the digest stays Issues-only.
+当**在线状态监视**计划正在运行时，摘要会包含**在线状态 / 宕机情况（最近 24 小时）**部分。若尚无在线状态监视历史，摘要仍只包含 issue。
 
-The gateway daemon picks up scheduled digests when it is running. If the LLM
-is unavailable, the run fails with an error.
+网关守护进程在运行时会接管这些已计划的摘要。若 LLM 不可用，该次运行会报错失败。
 
-### Uptime watch (downtime notifications)
+### 在线状态监视（宕机通知）
 
-Poll Sentry **uptime monitors** (Alerts / Uptime — not the Issues digest) and
-ping Slack, Telegram, or Rocket.Chat only when a monitor transitions to
-**down** or **recovered**. Quiet polls deliver nothing.
+轮询 Sentry 的**在线监控器**（Alerts / Uptime 部分——而非 issue 摘要），并且只在某个监控器转换为 **down**（宕机）或 **recovered**（恢复）时才通知 Slack、Telegram 或 Rocket.Chat。无变化的轮询不会投递任何内容。
 
-| Command | What it does |
+| 命令 | 用途 |
 | --- | --- |
-| `opensre sentry uptime check` | List current uptime monitor health once |
-| `opensre sentry uptime watch add` | Schedule polling (default every 5 minutes) |
-| `opensre sentry uptime watch list` | List uptime watch schedules |
-| `opensre sentry uptime watch run TASK_ID` | Run a watch tick now (may notify) |
-| `opensre sentry uptime watch remove TASK_ID` | Remove a watch schedule |
+| `opensre sentry uptime check` | 一次性列出当前在线监控器的健康状态 |
+| `opensre sentry uptime watch add` | 创建轮询计划（默认每 5 分钟一次） |
+| `opensre sentry uptime watch list` | 列出在线状态监视计划 |
+| `opensre sentry uptime watch run TASK_ID` | 立即执行一次监视周期（可能触发通知） |
+| `opensre sentry uptime watch remove TASK_ID` | 移除一个监视计划 |
 
-Example — poll every 5 minutes and ping Slack on transitions:
+示例——每 5 分钟轮询一次，并在状态变化时通知 Slack：
 
 ```bash
 opensre sentry uptime watch add \
@@ -222,32 +200,29 @@ opensre sentry uptime watch add \
   --chat-id C0123ABCD
 ```
 
-Requires `alerts:read` (or equivalent) on the Sentry token.
-`list_sentry_uptime_alerts` exposes the same monitor list in chat.
+要求 Sentry token 具有 `alerts:read`（或同等权限）。`list_sentry_uptime_alerts` 会在聊天中提供同样的监控器列表。
 
-Schedule an uptime watch alongside the morning digest so `summarizing-sentry-issues` can
-include yesterday's downtime summary via `get_sentry_uptime_digest`.
+在晨报摘要之外再创建一个在线状态监视计划，`summarizing-sentry-issues` 便能通过 `get_sentry_uptime_digest` 把昨日的宕机摘要一并纳入。
 
-Follow-ups (not in v1): inbound Sentry webhooks and auto-remediation attempts.
+后续计划（v1 尚未包含）：入站 Sentry webhook 与自动修复尝试。
 
-### Telemetry knobs (OpenSRE error reporting)
+### 遥测开关（OpenSRE 错误上报）
 
-These control OpenSRE's own Sentry error reporting — separate from the Issues
-integration above.
+这些变量控制 OpenSRE 自身的 Sentry 错误上报——与上文的 issue 集成相互独立。
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENSRE_SENTRY_DSN` | — | Override the bundled Sentry DSN |
-| `OPENSRE_SENTRY_DISABLED` | `0` | Set to `1` to disable Sentry entirely |
-| `OPENSRE_SENTRY_LOGGING_DISABLED` | `0` | Set to `1` to disable automatic forwarding of `logger.error` / `logger.exception` without affecting `capture_exception` |
+| `OPENSRE_SENTRY_DSN` | — | 覆盖内置的 Sentry DSN |
+| `OPENSRE_SENTRY_DISABLED` | `0` | 设为 `1` 可完全禁用 Sentry |
+| `OPENSRE_SENTRY_LOGGING_DISABLED` | `0` | 设为 `1` 可禁用 `logger.error` / `logger.exception` 的自动转发，且不影响 `capture_exception` |
 
-Send one test event:
+发送一个测试事件：
 
 ```bash
 opensre debug sentry
 ```
 
-For a custom or self-hosted project:
+对于自定义或自托管项目：
 
 ```bash
 OPENSRE_SENTRY_DSN=https://public-key@example.ingest.sentry.io/123 opensre debug sentry
@@ -259,5 +234,4 @@ Sentry event ID: <event-id>
 Sentry flush sent: yes
 ```
 
-The event is synthetic and tagged `debug=true`. If telemetry is disabled, the
-command exits non-zero without sending anything.
+该事件是合成的，并带有 `debug=true` 标签。若遥测已被禁用，该命令会以非零退出码结束，且不发送任何内容。
