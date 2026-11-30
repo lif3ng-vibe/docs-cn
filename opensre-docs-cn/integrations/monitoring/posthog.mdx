@@ -1,43 +1,43 @@
 ---
 title: "PostHog"
-description: "Connect PostHog REST credentials so OpenSRE can verify access to your project"
+description: "连接 PostHog REST 凭证，让 OpenSRE 能够验证你项目的访问权限"
 ---
 
-## Overview
+## 概览
 
-OpenSRE stores **your** PostHog project credentials for REST API access (project metadata and correlation). Configure with `opensre integrations setup posthog` or `POSTHOG_*` environment variables.
+OpenSRE 会保存**你的** PostHog 项目凭证，用于 REST API 访问（项目元数据与关联分析）。通过 `opensre integrations setup posthog` 或 `POSTHOG_*` 环境变量进行配置。
 
-This REST integration does **not** register agent tools. For agent tools (analytics, feature flags, HogQL), use [PostHog (MCP)](/integrations/monitoring/posthog-mcp).
+该 REST 集成**不会**注册智能体工具。如需智能体工具（分析、feature flag、HogQL），请使用 [PostHog (MCP)](/integrations/monitoring/posthog-mcp)。
 
-| What you want | Use | Setup |
+| 你的需求 | 使用 | 配置方式 |
 | --- | --- | --- |
-| Store PostHog REST credentials for your project | **PostHog** (this page) | `opensre integrations setup posthog` or env vars below |
-| Let the agent explore PostHog during incidents | [PostHog (MCP)](/integrations/monitoring/posthog-mcp) | `opensre integrations setup posthog_mcp` |
-| OpenSRE’s own product usage telemetry | Built-in analytics | Controlled by `OPENSRE_NO_TELEMETRY` — not your PostHog project |
+| 保存你项目的 PostHog REST 凭证 | **PostHog**（本页） | `opensre integrations setup posthog` 或下文的环境变量 |
+| 让智能体在事件期间探索 PostHog | [PostHog (MCP)](/integrations/monitoring/posthog-mcp) | `opensre integrations setup posthog_mcp` |
+| OpenSRE 自身的产品使用遥测 | 内置分析 | 由 `OPENSRE_NO_TELEMETRY` 控制——与你的 PostHog 项目无关 |
 
-## Prerequisites
+## 前置条件
 
-- A PostHog account (US, EU, or self-hosted)
-- Your PostHog **project ID**
-- A **personal API key** with read access to that project — see [PostHog personal API keys](https://posthog.com/docs/api/personal-api-keys)
+- 一个 PostHog 账户（US、EU 或自托管）
+- 你的 PostHog **project ID**（项目 ID）
+- 一个对该项目具备读取权限的 **personal API key**（个人 API 密钥）——参见 [PostHog personal API keys](https://posthog.com/docs/api/personal-api-keys)
 
-## Setup
+## 配置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup posthog
 ```
 
-In the interactive shell, use `/integrations setup posthog` or ask “Can you configure PostHog for me?”
+在交互式 Shell 中，使用 `/integrations setup posthog`，或直接提问 "Can you configure PostHog for me?"（你能帮我配置 PostHog 吗？）
 
-1. Choose US Cloud, EU Cloud, or your self-hosted app address. Setup links directly to that account's personal API key settings and explains the required read permissions before asking for a key.
-2. Choose your project by name. OpenSRE discovers the project ID for you. If it is not listed, you can retry, change the key or region, or enter the ID from project settings.
-3. OpenSRE verifies project access, saves the connection, and shows a summary. Failed checks can be retried in place; Ctrl+C cancels.
+1. 选择 US Cloud、EU Cloud 或你的自托管应用地址。配置流程会直接链接到对应账户的 personal API key 设置页，并在要求输入密钥前说明所需的读取权限。
+2. 按名称选择你的项目，OpenSRE 会自动发现项目 ID。如果列表中没有，你可以重试、更换密钥或区域，也可以从项目设置中手动输入 ID。
+3. OpenSRE 会验证项目访问权限、保存连接并显示摘要。未通过的检查可以原地重试；按 Ctrl+C 取消。
 
-Use a **personal API key** (`phx_...`) with `project:read` for setup and `query:read` for analytics queries. A project capture key (`phc_...`) cannot read your analytics.
+使用具备 `project:read` 权限的 **personal API key**（`phx_...`）进行配置，分析查询则需要 `query:read` 权限。项目捕获密钥（capture key，`phc_...`）无法读取你的分析数据。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 POSTHOG_PROJECT_ID=your_project_id
@@ -46,41 +46,41 @@ POSTHOG_BASE_URL=https://us.posthog.com             # optional — US Cloud
 POSTHOG_TIMEOUT_SECONDS=15.0                        # optional
 ```
 
-## Credentials
+## 凭证
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `POSTHOG_PROJECT_ID` | — | **Required.** Your PostHog project ID |
-| `POSTHOG_PERSONAL_API_KEY` | — | **Required.** Personal API key for the project |
-| `POSTHOG_BASE_URL` | `https://us.posthog.com` | App URL (`https://eu.posthog.com` for EU, or your self-hosted origin) |
-| `POSTHOG_TIMEOUT_SECONDS` | `15.0` | HTTP timeout in seconds |
+| `POSTHOG_PROJECT_ID` | — | **必填。** 你的 PostHog 项目 ID |
+| `POSTHOG_PERSONAL_API_KEY` | — | **必填。** 该项目的 personal API key |
+| `POSTHOG_BASE_URL` | `https://us.posthog.com` | 应用 URL（EU 使用 `https://eu.posthog.com`，或你的自托管 origin） |
+| `POSTHOG_TIMEOUT_SECONDS` | `15.0` | HTTP 超时（秒） |
 
-Get the **project ID** from PostHog project settings. Create a **personal API key** (`phx_...`) with read access — see [PostHog personal API keys](https://posthog.com/docs/api/personal-api-keys).
+**project ID** 可在 PostHog 项目设置中获取。创建一个具备读取权限的 **personal API key**（`phx_...`）——参见 [PostHog personal API keys](https://posthog.com/docs/api/personal-api-keys)。
 
-## Tools
+## 工具
 
-This REST integration does **not** register agent tools. For agent tools (analytics, feature flags, HogQL), use [PostHog (MCP)](/integrations/monitoring/posthog-mcp).
+该 REST 集成**不会**注册智能体工具。如需智能体工具（分析、feature flag、HogQL），请使用 [PostHog (MCP)](/integrations/monitoring/posthog-mcp)。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify posthog
 ```
 
-A successful check prints `PostHog validated.`
+检查成功时会输出 `PostHog validated.`
 
-For the MCP integration, use `opensre integrations verify posthog_mcp` instead.
+如果是 MCP 集成，请改用 `opensre integrations verify posthog_mcp`。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **Authentication failed (401)** | Check `POSTHOG_PERSONAL_API_KEY` is valid and has read access |
-| **Project not found (404)** | Confirm `POSTHOG_PROJECT_ID` matches the instance in `POSTHOG_BASE_URL` |
-| **Verify says not configured** | Both `POSTHOG_PROJECT_ID` and `POSTHOG_PERSONAL_API_KEY` must be set |
+| **Authentication failed (401)** | 检查 `POSTHOG_PERSONAL_API_KEY` 是否有效并具备读取权限 |
+| **Project not found (404)** | 确认 `POSTHOG_PROJECT_ID` 与 `POSTHOG_BASE_URL` 对应的实例一致 |
+| **Verify says not configured** | 必须同时设置 `POSTHOG_PROJECT_ID` 与 `POSTHOG_PERSONAL_API_KEY` |
 
-## Security
+## 安全
 
-- Use a dedicated personal API key with the minimum read permissions needed
-- Store credentials in environment variables or a secret manager — not in source code
-- Rotate keys periodically
+- 使用一个只具备所需最小读取权限的专用 personal API key
+- 将凭证保存在环境变量或密钥管理工具中——不要写入源代码
+- 定期轮换密钥

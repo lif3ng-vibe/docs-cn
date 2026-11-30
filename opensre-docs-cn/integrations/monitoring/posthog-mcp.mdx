@@ -1,35 +1,35 @@
 ---
 title: "PostHog (MCP)"
-description: "Connect PostHog's hosted MCP server so OpenSRE can query analytics, feature flags, error tracking, and HogQL"
+description: "连接 PostHog 的托管 MCP 服务器，让 OpenSRE 能够查询产品分析、功能开关、错误追踪与 HogQL"
 ---
 
-## Overview
+## 概览
 
-OpenSRE connects to PostHog’s hosted [Model Context Protocol (MCP)](https://posthog.com/docs/model-context-protocol) server. The agent can call PostHog products — product analytics, feature flags, error tracking, experiments, surveys, and HogQL — through MCP tools.
+OpenSRE 连接到 PostHog 托管的[模型上下文协议（Model Context Protocol，MCP）](https://posthog.com/docs/model-context-protocol)服务器。智能体（agent）可以通过 MCP 工具调用 PostHog 的各产品——产品分析（product analytics）、功能开关（feature flags）、错误追踪（error tracking）、实验（experiments）、调查问卷（surveys）以及 HogQL。
 
-This is separate from the [PostHog REST integration](/integrations/monitoring/posthog), which only stores project credentials for the REST API. Configure REST with `opensre integrations setup posthog`.
+它与 [PostHog REST 集成](/integrations/monitoring/posthog)相互独立，后者仅为 REST API 存储项目凭据。REST 集成通过 `opensre integrations setup posthog` 配置。
 
-## Prerequisites
+## 前提条件
 
-- A PostHog account (US or EU — the hosted server routes you automatically)
-- A PostHog **personal API key** created with the **MCP Server** preset. See [PostHog personal API keys](https://posthog.com/docs/api/personal-api-keys).
+- 一个 PostHog 账户（US 或 EU——托管服务器会自动为你路由）
+- 一个使用 **MCP Server** 预设创建的 PostHog **个人 API 密钥**。参见 [PostHog personal API keys](https://posthog.com/docs/api/personal-api-keys)。
 
 <Info>
-OpenSRE defaults to **read-only** access (`x-posthog-read-only: true`) so the agent cannot mutate your PostHog project. Set `POSTHOG_MCP_READ_ONLY=false` only if you explicitly want the agent to perform writes.
+OpenSRE 默认使用**只读**访问（`x-posthog-read-only: true`），这样智能体无法改动你的 PostHog 项目。仅当你明确希望智能体执行写操作时，才设置 `POSTHOG_MCP_READ_ONLY=false`。
 </Info>
 
-## Setup
+## 配置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup posthog_mcp
 opensre integrations verify posthog_mcp
 ```
 
-Or run `opensre integrations setup` and select **PostHog (MCP)**. Paste your personal API key. Setup uses the hosted Streamable HTTP transport; keep the default URL unless you have a reason to change it. For a local server, set `POSTHOG_MCP_MODE=stdio` (see below).
+或运行 `opensre integrations setup` 并选择 **PostHog (MCP)**。粘贴你的个人 API 密钥。安装流程使用托管的 Streamable HTTP 传输；除非有明确理由，否则请保留默认 URL。如需本地服务器，请设置 `POSTHOG_MCP_MODE=stdio`（见下文）。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 POSTHOG_MCP_MODE=streamable-http
@@ -41,19 +41,19 @@ POSTHOG_MCP_FEATURES=                 # optional, comma-separated feature filter
 POSTHOG_MCP_READ_ONLY=true            # optional, default true
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `POSTHOG_MCP_AUTH_TOKEN` | — | **Required** (hosted). Personal API key with the `MCP Server` preset |
-| `POSTHOG_MCP_URL` | `https://mcp.posthog.com/mcp` | MCP server URL (use `https://mcp-eu.posthog.com/mcp` to pin EU) |
-| `POSTHOG_MCP_MODE` | `streamable-http` | Transport: `streamable-http`, `sse`, or `stdio` |
-| `POSTHOG_MCP_PROJECT_ID` | — | Scope tools to a specific PostHog project |
-| `POSTHOG_MCP_ORGANIZATION_ID` | — | Scope tools to a specific organization |
-| `POSTHOG_MCP_FEATURES` | — | Comma-separated feature filter (e.g. `flags,error-tracking`) |
-| `POSTHOG_MCP_READ_ONLY` | `true` | Send the read-only header so the agent cannot mutate PostHog |
-| `POSTHOG_MCP_COMMAND` | — | Command to launch a local MCP server (`stdio` mode only) |
-| `POSTHOG_MCP_ARGS` | — | Arguments for the local MCP command (`stdio` mode only) |
+| `POSTHOG_MCP_AUTH_TOKEN` | — | **必填**（托管模式）。使用 `MCP Server` 预设创建的个人 API 密钥 |
+| `POSTHOG_MCP_URL` | `https://mcp.posthog.com/mcp` | MCP 服务器 URL（使用 `https://mcp-eu.posthog.com/mcp` 固定为 EU） |
+| `POSTHOG_MCP_MODE` | `streamable-http` | 传输方式：`streamable-http`、`sse` 或 `stdio` |
+| `POSTHOG_MCP_PROJECT_ID` | — | 将工具限定到特定的 PostHog 项目 |
+| `POSTHOG_MCP_ORGANIZATION_ID` | — | 将工具限定到特定的组织 |
+| `POSTHOG_MCP_FEATURES` | — | 逗号分隔的功能过滤（例如 `flags,error-tracking`） |
+| `POSTHOG_MCP_READ_ONLY` | `true` | 发送只读请求头，使智能体无法改动 PostHog |
+| `POSTHOG_MCP_COMMAND` | — | 启动本地 MCP 服务器的命令（仅 `stdio` 模式） |
+| `POSTHOG_MCP_ARGS` | — | 本地 MCP 命令的参数（仅 `stdio` 模式） |
 
-Local PostHog MCP server via `stdio`:
+通过 `stdio` 运行本地 PostHog MCP 服务器：
 
 ```bash
 POSTHOG_MCP_MODE=stdio
@@ -62,7 +62,7 @@ POSTHOG_MCP_ARGS=-y @posthog/mcp-server@latest
 POSTHOG_MCP_AUTH_TOKEN=phx_your_personal_api_key
 ```
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
 ```json
 {
@@ -84,65 +84,65 @@ POSTHOG_MCP_AUTH_TOKEN=phx_your_personal_api_key
 }
 ```
 
-## Credentials
+## 凭据
 
-Use a PostHog **personal API key** created with the **MCP Server** preset. See [PostHog personal API keys](https://posthog.com/docs/api/personal-api-keys).
+使用以 **MCP Server** 预设创建的 PostHog **个人 API 密钥**。参见 [PostHog personal API keys](https://posthog.com/docs/api/personal-api-keys)。
 
-Set it as `POSTHOG_MCP_AUTH_TOKEN` (or paste it during interactive setup). Optionally scope with `POSTHOG_MCP_PROJECT_ID` and `POSTHOG_MCP_ORGANIZATION_ID`.
+将其设置为 `POSTHOG_MCP_AUTH_TOKEN`（或在交互式安装时粘贴）。可选：通过 `POSTHOG_MCP_PROJECT_ID` 和 `POSTHOG_MCP_ORGANIZATION_ID` 限定作用范围。
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 功能说明 |
 | --- | --- |
-| `list_posthog_tools` | List tools the connected PostHog MCP server exposes (compact, filterable) |
-| `call_posthog_tool` | Call a named PostHog MCP tool (for example run a HogQL query, list feature flags, inspect an error) |
+| `list_posthog_tools` | 列出已连接的 PostHog MCP 服务器暴露的工具（紧凑、可过滤） |
+| `call_posthog_tool` | 调用指定名称的 PostHog MCP 工具（例如运行 HogQL 查询、列出功能开关、检查某个错误） |
 
-Typical flow: call `list_posthog_tools` first, then `call_posthog_tool` with the chosen name and arguments.
+典型流程：先调用 `list_posthog_tools`，再带着选定的名称与参数调用 `call_posthog_tool`。
 
-The same connection also gives the agent each PostHog MCP tool as its own typed tool, named `mcp__posthog__<tool>` (for example `mcp__posthog__execute-sql`), with the server's own description and argument schema. They are found through tool search rather than all shown at once, so the large catalog does not fill the context window. Tools the server marks read-only run like any read; every other one asks for approval the same way `call_posthog_tool` does. Your `read_only`, organization and project settings apply to these tools too. If you also configured a [custom MCP server](/integrations/mcp-servers) named `posthog`, that server keeps the name and these typed tools are not added.
+同一条连接还会把每个 PostHog MCP 工具作为独立的类型化工具提供给智能体，命名为 `mcp__posthog__<tool>`（例如 `mcp__posthog__execute-sql`），并带有服务器自身的描述与参数 schema。这些工具通过工具搜索来发现，而不是一次性全部展示，因此庞大的工具目录不会填满上下文窗口。服务器标记为只读的工具像普通读取一样执行；其余工具则与 `call_posthog_tool` 一样需要审批。你的 `read_only`、组织与项目设置同样作用于这些工具。如果你还配置了一个名为 `posthog` 的[自定义 MCP 服务器](/integrations/mcp-servers)，该服务器将保留此名称，而这些类型化工具不会被添加。
 
-The hosted PostHog MCP server exposes a large vendor catalog of tools (often 240+), each with a full input schema. Returning all of them at once exceeds most model context windows, so `list_posthog_tools` returns a **compact, bounded listing** — names plus short descriptions, without schemas.
+托管的 PostHog MCP 服务器暴露了庞大的厂商工具目录（通常有 240 个以上），每个工具都带有完整的输入 schema。一次性返回全部工具会超出大多数模型的上下文窗口，因此 `list_posthog_tools` 返回一份**紧凑、有上限的清单**——只有名称和简短描述，不含 schema。
 
-| Tip | Detail |
+| 技巧 | 说明 |
 | --- | --- |
-| Narrow the list | Pass `name_filter` (space- or comma-separated terms, e.g. `"events query sql"`) |
-| Fetch schemas | Pass `include_schema=true` on a narrowed list for the tool you intend to call |
-| Query events | Use `call_posthog_tool` with `tool_name="execute-sql"` and a HogQL query (e.g. `SELECT event, count() FROM events WHERE ... GROUP BY event`). There is no `search_events` tool. |
+| 收窄列表 | 传入 `name_filter`（空格或逗号分隔的词项，例如 `"events query sql"`） |
+| 获取 schema | 在收窄后的列表上为你打算调用的工具传入 `include_schema=true` |
+| 查询事件 | 使用 `call_posthog_tool`，传入 `tool_name="execute-sql"` 和一条 HogQL 查询（例如 `SELECT event, count() FROM events WHERE ... GROUP BY event`）。不存在 `search_events` 工具。 |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify posthog_mcp
 ```
 
-A successful check connects to the MCP server and reports how many tools it discovered.
+检查成功时会连接 MCP 服务器，并报告它发现了多少个工具。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| Missing or invalid personal API key | Use a key created with the `MCP Server` preset |
-| Blocked outbound HTTPS | Confirm reachability to `mcp.posthog.com` (or `mcp-eu.posthog.com` if pinned to EU) |
+| 个人 API 密钥缺失或无效 | 使用以 `MCP Server` 预设创建的密钥 |
+| 出站 HTTPS 被拦截 | 确认可以访问 `mcp.posthog.com`（若固定为 EU 则为 `mcp-eu.posthog.com`） |
 
-## Security
+## 安全
 
-OpenSRE defaults to **read-only** access (`x-posthog-read-only: true`) so the agent cannot mutate your PostHog project. Set `POSTHOG_MCP_READ_ONLY=false` only if you explicitly want the agent to perform writes.
-A successful check connects to the MCP server and reports how many tools it discovered. If it fails, the most common cause is a missing or invalid personal API key — confirm the key was created with the `MCP Server` preset and that outbound HTTPS to `mcp.posthog.com` is allowed.
+OpenSRE 默认使用**只读**访问（`x-posthog-read-only: true`），这样智能体无法改动你的 PostHog 项目。仅当你明确希望智能体执行写操作时，才设置 `POSTHOG_MCP_READ_ONLY=false`。
+检查成功时会连接 MCP 服务器，并报告它发现了多少个工具。如果失败，最常见的原因是个人 API 密钥缺失或无效——请确认该密钥是以 `MCP Server` 预设创建，并且到 `mcp.posthog.com` 的出站 HTTPS 已被放行。
 
-## Metric report (scheduled)
+## 指标报告（定时）
 
-Deliver a per-metric PostHog analytics pulse to Telegram, Slack, or Rocket.Chat, on demand or on a schedule — coworker-style digests (what moved and why it matters), not a raw dashboard dump. Slack delivery needs a bot token (a webhook alone cannot honor `--chat-id`). This uses the headless **summarizing-posthog-analytics** skill path (schema discovery, then one bounded HogQL query per metric), not generic `opensre cron` kinds. It requires the PostHog **MCP** integration above — the REST `posthog` integration alone cannot serve it.
+按需或按计划，将逐指标的 PostHog 分析简报推送到 Telegram、Slack 或 Rocket.Chat——是同事风格的摘要（哪些指标发生了变化、为什么重要），而不是原始仪表盘数据的倾倒。Slack 投递需要一个 bot token（仅凭 webhook 无法满足 `--chat-id`）。这使用无头（headless）的 **summarizing-posthog-analytics** skill 路径（先做 schema 探测，再对每个指标执行一条有上限的 HogQL 查询），而非通用的 `opensre cron` 种类。它依赖上文所述的 PostHog **MCP** 集成——仅有 REST `posthog` 集成无法支持。
 
-| Command | What it does |
+| 命令 | 功能说明 |
 | --- | --- |
-| `opensre posthog report run` | Run once and print the per-metric report to stdout |
-| `opensre posthog report run --period 30d --metrics "active users,pageviews"` | Run once for a custom window and metric focus |
-| `opensre posthog report schedule add` | Schedule recurring delivery (cron + provider + chat) |
-| `opensre posthog report schedule list` | List PostHog report schedules |
-| `opensre posthog report schedule run TASK_ID` | Run a scheduled report immediately |
-| `opensre posthog report schedule remove TASK_ID` | Remove a schedule |
+| `opensre posthog report run` | 运行一次并将逐指标报告打印到 stdout |
+| `opensre posthog report run --period 30d --metrics "active users,pageviews"` | 以自定义时间窗和指标焦点运行一次 |
+| `opensre posthog report schedule add` | 设置周期性投递（cron + provider + chat） |
+| `opensre posthog report schedule list` | 列出 PostHog 报告定时计划 |
+| `opensre posthog report schedule run TASK_ID` | 立即运行某个定时报告 |
+| `opensre posthog report schedule remove TASK_ID` | 移除一个定时计划 |
 
-Example — every Monday at 08:00 London time to Telegram:
+示例——每周一伦敦时间 08:00 推送到 Telegram：
 
 ```bash
 opensre posthog report schedule add \
@@ -153,7 +153,7 @@ opensre posthog report schedule add \
   --period 7d
 ```
 
-Example — same schedule to a Slack channel (`C…` member/channel id):
+示例——同样的定时计划推送到某个 Slack 频道（`C…` 成员/频道 id）：
 
 ```bash
 opensre posthog report schedule add \
@@ -164,12 +164,12 @@ opensre posthog report schedule add \
   --period 7d
 ```
 
-Slack delivery needs `SLACK_BOT_TOKEN`. A `SLACK_WEBHOOK_URL` alone will not work here: a webhook always posts to the one channel it was created for, so it cannot honour `--chat-id`.
+Slack 投递需要 `SLACK_BOT_TOKEN`。仅用 `SLACK_WEBHOOK_URL` 在这里行不通：webhook 始终发布到创建它时绑定的那一个频道，因此无法遵循 `--chat-id`。
 
-`--period` accepts a relative window (`24h`, `7d`, `30d`; default `7d`). Optional `--metrics` narrows the report to a comma-separated set instead of the default metric set.
+`--period` 接受相对时间窗（`24h`、`7d`、`30d`；默认 `7d`）。可选的 `--metrics` 将报告收窄为逗号分隔的一组指标，替代默认指标集。
 
-The gateway daemon picks up scheduled reports automatically when it is running. If the LLM is unavailable, the run fails with an error (no deterministic fallback).
+网关守护进程在运行时会自动接手定时报告。如果 LLM 不可用，该次运行会报错失败（没有确定性的回退）。
 
 <Note>
-The report compares the current window against the previous comparable window per metric. Real zeros are reported as zeros; failed queries are called out as failures — never silently widened or fabricated, and never presented as zero when the query did not run.
+报告会将每个指标的当前时间窗与上一个可比时间窗进行对比。真实的零值会如实报告为零；失败的查询会被明确标出为失败——绝不会静默拉宽时间窗或凭空捏造，也绝不会在查询未执行时呈现为零。
 </Note>

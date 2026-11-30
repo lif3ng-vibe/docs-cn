@@ -1,26 +1,25 @@
 ---
 title: "Splunk"
-description: "Connect Splunk so OpenSRE can search logs using SPL"
+description: "连接 Splunk，让 OpenSRE 能够使用 SPL 搜索日志"
 ---
 
-## Overview
+## 概览
 
-OpenSRE queries Splunk over the REST API. When you ask about logs, the agent
-writes an SPL `query` and calls `query_splunk_logs`.
+OpenSRE 通过 REST API 查询 Splunk。当你询问日志相关问题时，智能体（agent）会
+编写一条 SPL `query` 并调用 `query_splunk_logs`。
 
-There is **no** `opensre integrations setup splunk` handler today. Configure
-Splunk via environment variables or the integration store, then verify with
-`opensre integrations verify splunk`.
+目前**没有** `opensre integrations setup splunk` 处理器。请通过环境变量或集成
+存储配置 Splunk，然后使用 `opensre integrations verify splunk` 进行验证。
 
-## Prerequisites
+## 前提条件
 
-- Splunk Enterprise or Splunk Cloud (version 8.x or later)
-- REST API access on port 8089
-- A bearer token with search capability (see [Credentials](#credentials))
+- Splunk Enterprise 或 Splunk Cloud（8.x 或更高版本）
+- 端口 8089 上的 REST API 访问权限
+- 一个具备搜索能力的 bearer token（见[凭据](#凭据)）
 
-## Setup
+## 配置
 
-### Option 1: Environment variables
+### 方式 1：环境变量
 
 ```bash
 SPLUNK_URL=https://splunk.corp.com:8089    # REST API base URL (port 8089 default)
@@ -30,15 +29,15 @@ SPLUNK_VERIFY_SSL=true                     # Set false to skip SSL verification 
 SPLUNK_CA_BUNDLE=/etc/ssl/certs/corp-ca.pem  # Path to custom CA bundle (optional)
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `SPLUNK_URL` | — | **Required.** REST API base URL including port |
-| `SPLUNK_TOKEN` | — | **Required.** Bearer token with search capability |
-| `SPLUNK_INDEX` | `main` | Default index when the tool does not override `index` |
-| `SPLUNK_VERIFY_SSL` | `true` | Set to `false` to disable SSL verification (dev/local only) |
-| `SPLUNK_CA_BUNDLE` | — | Path to a PEM CA bundle for enterprise self-signed certificates |
+| `SPLUNK_URL` | — | **必填。**包含端口的 REST API 基础 URL |
+| `SPLUNK_TOKEN` | — | **必填。**具备搜索能力的 bearer token |
+| `SPLUNK_INDEX` | `main` | 工具未覆盖 `index` 时使用的默认索引 |
+| `SPLUNK_VERIFY_SSL` | `true` | 设为 `false` 可禁用 SSL 验证（仅限开发/本地环境） |
+| `SPLUNK_CA_BUNDLE` | — | 用于企业自签名证书的 PEM CA bundle 路径 |
 
-### Option 2: Persistent store
+### 方式 2：持久化存储
 
 ```json
 {
@@ -60,7 +59,7 @@ SPLUNK_CA_BUNDLE=/etc/ssl/certs/corp-ca.pem  # Path to custom CA bundle (optiona
 }
 ```
 
-### Option 4: Multi-instance
+### 方式 4：多实例
 
 ```bash
 SPLUNK_INSTANCES='[
@@ -69,23 +68,23 @@ SPLUNK_INSTANCES='[
 ]'
 ```
 
-When `SPLUNK_INSTANCES` is set it overrides the single-instance `SPLUNK_URL` /
-`SPLUNK_TOKEN` variables.
+设置 `SPLUNK_INSTANCES` 后，它将覆盖单实例的 `SPLUNK_URL` /
+`SPLUNK_TOKEN` 变量。
 
-## Credentials
+## 凭据
 
-OpenSRE uses **bearer tokens** — not basic auth and not HEC tokens.
+OpenSRE 使用 **bearer token**——既不是 basic auth，也不是 HEC token。
 
-**Via the Splunk UI:**
+**通过 Splunk UI：**
 
-1. Go to **Settings** → **Tokens**
-2. Click **New Token**
-3. In **User**, pick the existing Splunk user the token authenticates as
-4. Fill in **Audience** (required) and an expiry date
-5. Copy the generated token
+1. 进入 **Settings**（设置） → **Tokens**（令牌）
+2. 点击 **New Token**（新建令牌）
+3. 在 **User**（用户）中，选择该 token 所认证身份的现有 Splunk 用户
+4. 填写 **Audience**（受众，必填）以及有效期
+5. 复制生成的 token
 
-**Via the REST API** (replace `<PASSWORD>` with your admin password and
-`<SPLUNK_USER>` with the service account the token should authenticate as):
+**通过 REST API**（将 `<PASSWORD>` 替换为你的管理员密码，并将
+`<SPLUNK_USER>` 替换为该 token 应认证身份的服务账户）：
 
 ```bash
 curl -sk -u admin:<PASSWORD> \
@@ -99,21 +98,20 @@ curl -sk -u admin:<PASSWORD> \
 ```
 
 <Warning>
-`name` is the **existing Splunk user** the token authenticates as, not an arbitrary
-label — Splunk rejects an unrecognized name with `User "..." does not exist.` The token
-inherits that user's roles, so point it at a least-privilege service account rather than
-`admin`. `audience` is also required (a short free-text description of the token's
-purpose); omitting it fails with `The following required arguments are missing: audience.`
+`name` 是该 token 所认证身份的**现有 Splunk 用户**，而不是任意标签——名称无法
+识别时，Splunk 会报错 `User "..." does not exist.`。该 token 会继承该用户的
+角色，因此请将其指向一个最小权限的服务账户，而不是 `admin`。`audience` 也是
+必填项（对 token 用途的简短自由文本描述）；省略它会报错
+`The following required arguments are missing: audience.`
 </Warning>
 
-The token needs the `search` capability. The `admin` role includes this by
-default. For a dedicated service account, ensure the role includes:
+该 token 需要 `search` 能力。`admin` 角色默认包含此能力。对于专用的服务账户，
+请确保其角色包含：
 
 - `search`
-- `read_splunkd_private_settings` (needed for the verify call against
-  `/services/server/info`)
+- `read_splunkd_private_settings`（针对 `/services/server/info` 的验证调用所需）
 
-### Quick local test with Docker
+### 使用 Docker 快速本地测试
 
 ```bash
 docker run -d --name splunk-dev --platform linux/amd64 \
@@ -136,16 +134,16 @@ done
 ```
 
 <Warning>
-`splunk/splunk` publishes **amd64 only**, which is why `--platform linux/amd64` is
-already on the command above. On Apple Silicon it runs under emulation and can take
-15 minutes or more to report ready; on native amd64 the flag is a harmless no-op.
-Without `SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com` alongside
-`SPLUNK_START_ARGS=--accept-license`, the container exits immediately with
-`License not accepted` — newer images require both, not just the license flag
-documented in older Splunk Docker guides.
+`splunk/splunk` 镜像**仅发布 amd64 架构**，这正是上面命令中已带有
+`--platform linux/amd64` 的原因。在 Apple Silicon 上它会在模拟模式下运行，
+可能需要 15 分钟甚至更久才会报告就绪；在原生 amd64 上该标志是无害的空操作。
+如果 `SPLUNK_START_ARGS=--accept-license` 没有与
+`SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com` 同时设置，容器会
+立即退出并报错 `License not accepted`——较新的镜像要求两者同时具备，而不仅仅
+是旧版 Splunk Docker 指南中记载的许可标志。
 </Warning>
 
-Seed a test event and create a token:
+写入一条测试事件并创建一个 token：
 
 ```bash
 curl -sk -u admin:VerifyPass123! \
@@ -168,8 +166,7 @@ export SPLUNK_INDEX=main
 unset SPLUNK_INSTANCES SPLUNK_CA_BUNDLE
 ```
 
-Then point OpenSRE at an empty store, so the container is the only Splunk either
-command can reach:
+然后将 OpenSRE 指向一个空存储，使该容器成为这两条命令唯一能访问到的 Splunk：
 
 ```bash
 export OPENSRE_DEMO_STORE_DIR="$(mktemp -d /tmp/opensre-splunk-demo.XXXXXX)"
@@ -177,18 +174,17 @@ export OPENSRE_INTEGRATIONS_STORE_PATH="$OPENSRE_DEMO_STORE_DIR/integrations.jso
 ```
 
 <Warning>
-Do this **before** verifying, and keep it for the rest of the recipe. A saved Splunk
-record wins over `SPLUNK_URL` / `SPLUNK_TOKEN` for `opensre integrations verify`, so
-with your real store in play the check can pass against production while appearing to
-test localhost — the `SOURCE` column reads `local store` instead of `local env`.
-Chat sessions fail the other way: they only fall through to env vars when the
-store has **no records at all**, so a single record for any unrelated service blocks
-env resolution entirely. An empty store is the one state both surfaces agree on.
-`SPLUNK_INSTANCES` overrides `SPLUNK_URL` / `SPLUNK_TOKEN` outright, which is why the
-block above clears it.
+请在验证**之前**完成此操作，并在后续整个流程中保持该设置。对于
+`opensre integrations verify` 而言，已保存的 Splunk 记录优先于 `SPLUNK_URL` /
+`SPLUNK_TOKEN`，因此一旦你的真实存储生效，该检查可能在针对生产环境通过的同时
+看起来像是在测试 localhost——`SOURCE` 列会显示 `local store` 而非 `local env`。
+Chat 会话的失败方式则相反：只有当存储中**完全没有记录**时，它们才会回退到
+环境变量，因此哪怕某条无关服务仅有一条记录，也会彻底阻断环境变量解析。空存储
+是两种途径结论一致的唯一状态。`SPLUNK_INSTANCES` 会直接覆盖 `SPLUNK_URL` /
+`SPLUNK_TOKEN`，这正是上面的代码块要清除它的原因。
 </Warning>
 
-Verify:
+验证：
 
 ```bash
 opensre integrations verify splunk
@@ -199,18 +195,18 @@ SERVICE │ SOURCE    │ STATUS   │ DETAIL
 splunk  │ local env │ ✓ passed │ Connected to Splunk 10.4.2
 ```
 
-Now ask the agent about the seeded event:
+现在向智能体询问这条预置的事件：
 
 ```bash
 opensre
 ```
 
-Ask: *Search Splunk for payment-service errors in the last hour.*
+提问：*Search Splunk for payment-service errors in the last hour.*（在过去一小时中搜索 Splunk 里 payment-service 的错误。）
 
-The agent writes the SPL, calls `query_splunk_logs`, and surfaces the seeded
-`connection refused to billing-api` event from this exact local instance.
+智能体会编写 SPL、调用 `query_splunk_logs`，并从这个确切的本地实例中找出预置的
+`connection refused to billing-api` 事件。
 
-Teardown:
+清理：
 
 ```bash
 docker rm -f splunk-dev
@@ -219,27 +215,26 @@ unset OPENSRE_DEMO_STORE_DIR OPENSRE_INTEGRATIONS_STORE_PATH \
   SPLUNK_URL SPLUNK_TOKEN SPLUNK_VERIFY_SSL SPLUNK_INDEX
 ```
 
-## Tools
+## 工具
 
 ### `query_splunk_logs`
 
-| Argument | Required | Description |
+| 参数 | 是否必填 | 说明 |
 | --- | --- | --- |
-| `query` | **Yes** | SPL search string (for example `index=main error \| head 50`). Do not include a leading `search` keyword. |
-| `time_range_minutes` | No | Look-back window in minutes (default `60`) |
-| `limit` | No | Max events to return (default `50`) |
-| `index` | No | Overrides the integration default index |
+| `query` | **是** | SPL 搜索字符串（例如 `index=main error \| head 50`）。不要包含前导的 `search` 关键字。 |
+| `time_range_minutes` | 否 | 回溯时间窗（分钟，默认 `60`） |
+| `limit` | 否 | 返回事件数上限（默认 `50`） |
+| `index` | 否 | 覆盖集成的默认索引 |
 
-The agent writes the SPL `query` and calls the tool. OpenSRE does **not**
-build SPL from a fixed priority table.
+智能体编写 SPL `query` 并调用该工具。OpenSRE **不会**依据固定的优先级表构建 SPL。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify splunk
 ```
 
-Expected output:
+预期输出：
 
 ```
 Service: splunk
@@ -247,23 +242,23 @@ Status: passed
 Detail: Connected to Splunk 9.x.x
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| `SSL: CERTIFICATE_VERIFY_FAILED` | Set `SPLUNK_CA_BUNDLE=/path/to/corp-ca.pem` (preferred) or `SPLUNK_VERIFY_SSL=false` (dev only) |
-| `HTTP 401 Unauthorized` | Token expired or was generated with the wrong account — regenerate |
-| `HTTP 403 Forbidden` | Token lacks `search` capability — check the role assigned to the token |
-| Empty search results | Data may not have been ingested yet, or the index name is wrong |
-| `Connection refused` on port 8089 | Splunk management port may be firewalled; confirm network access |
-| `opensre integrations verify` fails | Check `SPLUNK_URL` includes the protocol and port (`https://host:8089`) |
-| `opensre integrations setup splunk` | Not available — use env vars or the store, then `verify` |
+| `SSL: CERTIFICATE_VERIFY_FAILED` | 设置 `SPLUNK_CA_BUNDLE=/path/to/corp-ca.pem`（推荐）或 `SPLUNK_VERIFY_SSL=false`（仅限开发环境） |
+| `HTTP 401 Unauthorized` | token 已过期或使用错误账户生成——请重新生成 |
+| `HTTP 403 Forbidden` | token 缺少 `search` 能力——请检查分配给该 token 的角色 |
+| 搜索结果为空 | 数据可能尚未被摄入，或索引名称有误 |
+| 端口 8089 出现 `Connection refused` | Splunk 管理端口可能被防火墙拦截；请确认网络可达性 |
+| `opensre integrations verify` 失败 | 检查 `SPLUNK_URL` 是否包含协议和端口（`https://host:8089`） |
+| `opensre integrations setup splunk` | 不可用——请使用环境变量或存储，然后执行 `verify` |
 
-## Security
+## 安全
 
-- Use a **read-only bearer token** — never use an admin token in production.
-- Store `SPLUNK_TOKEN` in `.env` or the credential store, not in source code or CI logs.
-- Prefer a dedicated `opensre` service account with only the `search` capability (plus `read_splunkd_private_settings` for verify).
-- For enterprise self-signed certificates, set `SPLUNK_CA_BUNDLE` rather than disabling verification entirely.
-- Set `SPLUNK_VERIFY_SSL=false` only in local or dev environments when you cannot supply a CA bundle.
-- Rotate tokens on a schedule and revoke them when no longer needed.
+- 使用**只读 bearer token**——在生产环境中切勿使用 admin token。
+- 将 `SPLUNK_TOKEN` 存放在 `.env` 或凭据存储中，不要写入源代码或 CI 日志。
+- 优先使用仅具备 `search` 能力的专用 `opensre` 服务账户（验证另需 `read_splunkd_private_settings`）。
+- 对于企业自签名证书，请设置 `SPLUNK_CA_BUNDLE`，而不是完全禁用验证。
+- 仅在无法提供 CA bundle 的本地或开发环境中才设置 `SPLUNK_VERIFY_SSL=false`。
+- 定期轮换 token，不再需要时予以吊销。

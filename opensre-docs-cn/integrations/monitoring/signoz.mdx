@@ -1,61 +1,60 @@
 ---
 title: "SigNoz"
-description: "Connect SigNoz so OpenSRE can query logs, metrics, and traces"
+description: "连接 SigNoz，让 OpenSRE 能够查询日志、指标与追踪"
 ---
 
-## Overview
+## 概览
 
-Query logs, metrics, and traces from [SigNoz](https://signoz.io) via the Query Range API.
+通过 Query Range API 查询 [SigNoz](https://signoz.io) 的日志、指标与追踪数据。
 
-OpenSRE uses `POST /api/v5/query_range` for `query_signoz_logs`, `query_signoz_metrics`, and `query_signoz_traces`. Configure **`SIGNOZ_URL`** and **`SIGNOZ_API_KEY`** (service account key).
+OpenSRE 使用 `POST /api/v5/query_range` 来驱动 `query_signoz_logs`、`query_signoz_metrics` 与 `query_signoz_traces`。请配置 **`SIGNOZ_URL`** 和 **`SIGNOZ_API_KEY`**（服务账户密钥）。
 
-## Prerequisites
+## 前提条件
 
-- A running SigNoz instance (Cloud, self-hosted, or [local Docker](#local-docker-quick-start))
-- A SigNoz **service account API key** (see [Credentials](#credentials))
+- 一个正在运行的 SigNoz 实例（Cloud、自托管，或[本地 Docker](#本地-docker-快速上手)）
+- 一个 SigNoz **服务账户 API 密钥**（见[凭据](#凭据)）
 
-## Setup
+## 配置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup signoz
 ```
 
-Setup prompts for SigNoz URL and API key only.
+该安装流程只会提示输入 SigNoz URL 和 API 密钥。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 export SIGNOZ_URL="http://localhost:8080"
 export SIGNOZ_API_KEY="<service-account-api-key>"
 ```
 
-| Variable | Description |
+| 变量 | 说明 |
 | --- | --- |
-| `SIGNOZ_URL` | SigNoz base URL (local Docker: `http://localhost:8080`) |
-| `SIGNOZ_API_KEY` | Service account API key |
+| `SIGNOZ_URL` | SigNoz 基础 URL（本地 Docker：`http://localhost:8080`） |
+| `SIGNOZ_API_KEY` | 服务账户 API 密钥 |
 
-### Local Docker quick start
+### 本地 Docker 快速上手
 
-If you already run SigNoz, skip to credentials and env setup above.
+如果你已经在运行 SigNoz，请跳过本节，直接进行上文的凭据与环境变量配置。
 
 <Warning>
-SigNoz has deprecated its `docker-compose.yaml` / `install.sh` install path entirely in
-favor of a new installer called **Foundry** -- a checked-out `signoz` repo no longer has
-a `signoz/docker/docker-compose.yaml` file at all. Confirmed live against the current
-`SigNoz/signoz` repo: `deploy/install.sh` now just prints a deprecation notice and exits,
-pointing to [signoz.io/docs/install/docker](https://signoz.io/docs/install/docker/).
+SigNoz 已彻底弃用其 `docker-compose.yaml` / `install.sh` 安装路径，转而采用名为
+**Foundry** 的新安装器——检出的 `signoz` 仓库中已完全不存在
+`signoz/docker/docker-compose.yaml` 文件。已对当前 `SigNoz/signoz` 仓库实测确认：
+`deploy/install.sh` 现在只会打印一条弃用通知后退出，并指向
+[signoz.io/docs/install/docker](https://signoz.io/docs/install/docker/)。
 </Warning>
 
 ```bash
 curl -fsSL https://signoz.io/foundry.sh | bash
 ```
 
-Piping a remote script into `bash` runs whatever that URL currently serves, with your
-shell's privileges. If that's a concern for your environment, download and verify a
-pinned release instead (`SigNoz/foundry` on GitHub publishes a checksums file with every
-release):
+将远程脚本通过管道传入 `bash`，会以你当前 shell 的权限执行该 URL 当前返回的任何内容。
+如果你的环境对此有顾虑，请改为下载并校验一个固定版本的发布包（GitHub 上的
+`SigNoz/foundry` 随每个版本发布校验和文件）：
 
 ```bash
 VERSION=v0.2.17
@@ -66,8 +65,8 @@ shasum -a 256 -c <(grep darwin_arm64 "foundry_${VERSION#v}_checksums.txt") && \
   sudo mv foundryctl /usr/local/bin/
 ```
 
-Swap `darwin_arm64` for your platform (`linux_amd64`, `linux_arm64`, etc.) and use
-`sha256sum` in place of `shasum -a 256` on Linux.
+请将 `darwin_arm64` 替换为你的平台（`linux_amd64`、`linux_arm64` 等），并在 Linux 上
+用 `sha256sum` 代替 `shasum -a 256`。
 
 ```bash
 cat > casting.yaml << 'EOF'
@@ -83,73 +82,72 @@ EOF
 foundryctl cast -f casting.yaml
 ```
 
-`foundryctl cast` validates the environment, generates the Docker Compose files under
-`pours/`, and starts every container in one step. Serves the UI and API on
-**http://localhost:8080** (not 3301).
+`foundryctl cast` 会校验环境、在 `pours/` 下生成 Docker Compose 文件，并一步启动
+所有容器。UI 与 API 监听 **http://localhost:8080**（不是 3301）。
 
 ```bash
 # ... later, teardown:
 docker compose -f pours/deployment/compose.yaml down
 ```
 
-## Credentials
+## 凭据
 
-In SigNoz: **Settings → Service Accounts** → create a service account → **Keys** → **Add Key**.
-Copy the key (shown once).
+在 SigNoz 中：进入 **Settings → Service Accounts**（设置 → 服务账户）→ 创建一个服务账户 → **Keys**（密钥）→ **Add Key**（添加密钥）。
+复制该密钥（仅显示一次）。
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 功能说明 |
 | --- | --- |
-| `query_signoz_logs` | Search logs by service, severity, and time window |
-| `query_signoz_metrics` | Query CPU, memory, and request-rate signals |
-| `query_signoz_traces` | Query error spans, latency percentiles, and dependencies |
+| `query_signoz_logs` | 按服务、严重级别与时间窗口搜索日志 |
+| `query_signoz_metrics` | 查询 CPU、内存与请求速率信号 |
+| `query_signoz_traces` | 查询错误 span、延迟分位数与依赖关系 |
 
-### Supported metrics (V1)
+### 支持的指标（V1）
 
-| Alias | Actual SigNoz metric |
+| 别名 | 实际的 SigNoz 指标 |
 |-------|---------------------|
 | `cpu_usage` | `system_cpu_usage` |
 | `memory_usage` | `system_memory_usage` |
 | `request_rate` | `signoz_calls_total` |
 
-You can also pass any raw metric name known to SigNoz.
-For latency percentiles (p95/p99), prefer `query_signoz_traces`.
+你也可以传入 SigNoz 已知的任何原始指标名称。
+对于延迟分位数（p95/p99），优先使用 `query_signoz_traces`。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify signoz
 ```
 
-Expected verify output mentions the SigNoz Query API (`/api/v2/metrics`, `/api/v5/query_range`).
+预期的验证输出会提及 SigNoz Query API（`/api/v2/metrics`、`/api/v5/query_range`）。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 |---|---|
-| `SigNoz configuration is incomplete` | Set both `SIGNOZ_URL` and `SIGNOZ_API_KEY`. |
-| `HTTP 401` on verify | Regenerate the service account key; check URL (local Docker: port **8080**). |
-| `No logs returned` | Confirm telemetry exists in SigNoz and filter fields match (`service.name` for logs). |
-| `No metrics returned` | Verify the metric name in SigNoz Metrics Explorer; empty results return a warning for unknown metrics. |
+| `SigNoz configuration is incomplete` | 同时设置 `SIGNOZ_URL` 和 `SIGNOZ_API_KEY`。 |
+| 验证时出现 `HTTP 401` | 重新生成服务账户密钥；检查 URL（本地 Docker：端口 **8080**）。 |
+| `No logs returned` | 确认 SigNoz 中存在遥测数据，且过滤字段匹配（日志对应 `service.name`）。 |
+| `No metrics returned` | 在 SigNoz Metrics Explorer 中核实指标名称；对未知指标，空结果会返回警告。 |
 
-## Security
+## 安全
 
-- Use a dedicated SigNoz service-account key with the minimum permissions needed for query access.
-- Store `SIGNOZ_API_KEY` in `.env` or your secret manager — not in source control.
+- 使用具有查询访问所需最小权限的专用 SigNoz 服务账户密钥。
+- 将 `SIGNOZ_API_KEY` 存放在 `.env` 或密钥管理器中——不要提交到版本控制。
 
-## Extras
+## 补充
 
-### API reference
+### API 参考
 
-- Endpoint: `POST {SIGNOZ_URL}/api/v5/query_range`
-- Auth header: `SigNoz-Api-Key: <YOUR_API_KEY>`
-- Validation probe: `GET {SIGNOZ_URL}/api/v2/metrics`
+- 端点：`POST {SIGNOZ_URL}/api/v5/query_range`
+- 认证头：`SigNoz-Api-Key: <YOUR_API_KEY>`
+- 验证探测：`GET {SIGNOZ_URL}/api/v2/metrics`
 
-### Local verification recipe
+### 本地验证流程
 
-Verified live against a real local SigNoz stack (via Foundry, above). Send some real
-telemetry first -- an empty stack proves connectivity, not that the tools return data:
+已对一个真实的本地 SigNoz 环境（通过上文的 Foundry）实测验证。请先发送一些真实
+遥测数据——空环境只能证明连通性，而不能证明工具能返回数据：
 
 ```bash
 python3 -m venv /tmp/signoz-otel-venv && source /tmp/signoz-otel-venv/bin/activate
@@ -196,19 +194,18 @@ trace_provider.shutdown(); meter_provider.shutdown(); log_provider.shutdown()
 PY
 ```
 
-`opensre integrations verify` checks a saved store record before env vars, and
-chat sessions only fall through to env vars when the store has no records at
-all -- any existing record, for any service, blocks env-var resolution entirely. Point
-`OPENSRE_INTEGRATIONS_STORE_PATH` at a path inside a fresh empty directory before
-verifying, so a real saved record can't shadow the `SIGNOZ_*` vars above, and your
-real config is never read or written:
+`opensre integrations verify` 会优先检查已保存的存储记录，其次才是环境变量，而
+Chat 会话只有在存储中完全没有记录时才会回退到环境变量——任何服务的任何现存记录
+都会彻底阻断环境变量解析。请在验证之前将 `OPENSRE_INTEGRATIONS_STORE_PATH` 指向
+一个全新空目录内的路径，这样真实保存的记录就不会遮蔽上文的 `SIGNOZ_*` 变量，
+你的真实配置也永远不会被读取或写入：
 
 ```bash
 export OPENSRE_DEMO_STORE_DIR="$(mktemp -d /tmp/opensre-signoz-demo.XXXXXX)"
 export OPENSRE_INTEGRATIONS_STORE_PATH="$OPENSRE_DEMO_STORE_DIR/integrations.json"
 ```
 
-Verify, then ask the agent:
+验证，然后询问智能体：
 
 ```bash
 opensre integrations verify signoz
@@ -224,14 +221,14 @@ signoz  │ local env │ ✓ passed │ Connected to SigNoz Query API (/api/v2/
 opensre
 ```
 
-Ask: *Why is payment-service-verify erroring? Check SigNoz logs, traces, and metrics.*
+提问：*Why is payment-service-verify erroring? Check SigNoz logs, traces, and metrics.*（为什么 payment-service-verify 在报错？检查 SigNoz 的日志、追踪与指标。）
 
-The agent calls `query_signoz_logs`, `query_signoz_traces`, and `query_signoz_metrics`
-against this exact local stack and finds the seeded failure: a single ERROR log from
-`payment-service-verify` reporting `connection refused to billing-api`, with zero
-`billing-api` telemetry across the window — the service is not running.
+智能体会针对这个确切的本地环境调用 `query_signoz_logs`、`query_signoz_traces` 与
+`query_signoz_metrics`，并找出预置的故障：来自 `payment-service-verify` 的
+一条 ERROR 日志，报告 `connection refused to billing-api`，且整个时间窗口内没有
+任何 `billing-api` 遥测数据——说明该服务并未运行。
 
-Teardown:
+清理：
 
 ```bash
 docker compose -f pours/deployment/compose.yaml down
