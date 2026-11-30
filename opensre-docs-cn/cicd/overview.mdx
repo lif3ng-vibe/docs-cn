@@ -1,53 +1,50 @@
 ---
-title: "CI/CD with OpenSRE"
-description: "Measure how reliable your CI is, fix failing checks, and keep pull requests green with a scheduled agent."
+title: "使用 OpenSRE 进行 CI/CD"
+description: "借助定时智能体衡量 CI 的可靠性、修复失败的检查项，并让 PR 保持绿色通过。"
 ---
 
-OpenSRE reads your GitHub Actions history, tells you what unreliable CI costs
-your team, fixes failing checks on a pull request, and can keep doing that on a
-schedule. Everything runs against the repositories you already have, on your
-machine or on your organization's hosted gateway.
+OpenSRE 会读取你的 GitHub Actions 历史，告诉你不可靠的 CI 给团队带来多大损失，修复 PR 上失败的检查项，并可以按计划持续执行这些操作。所有操作都针对你已有的仓库运行，既可以在你的机器上，也可以在贵组织的托管网关上。
 
-## Pick a starting point
+## 选择起点
 
 <CardGroup cols={2}>
-  <Card title="Measure CI reliability" icon="chart-line" href="/cicd/cicd-analytics-demo">
-    A 30-day report for one repository: failure rate, CI-caused versus code-caused failures, developer hours lost, red time on the default branch. The recommended first demo.
+  <Card title="衡量 CI 可靠性" icon="chart-line" href="/cicd/cicd-analytics-demo">
+    针对单个仓库的 30 天报告：失败率、CI 导致与代码导致的失败对比、损失的开发者工时、默认分支处于红色状态的时长。推荐作为首个演示。
   </Card>
-  <Card title="Fix failing CI on a PR" icon="wrench" href="/cicd/github-ci-fix">
-    Read the failing checks, apply a fix with a coding agent, push to the PR branch, and wait for the new checks.
+  <Card title="修复 PR 上失败的 CI" icon="wrench" href="/cicd/github-ci-fix">
+    读取失败的检查项，用编码智能体（coding agent）应用修复，推送到 PR 分支，然后等待新的检查结果。
   </Card>
-  <Card title="Keep CI green with an agent" icon="robot" href="/cicd/ci-repair-agent">
-    A recurring reliability report, a bounded repair loop for one PR, or the managed service that runs repairs for your organization.
+  <Card title="用智能体保持 CI 绿色" icon="robot" href="/cicd/ci-repair-agent">
+    周期性的可靠性报告、针对单个 PR 的有界修复循环，或为贵组织运行修复的托管服务。
   </Card>
-  <Card title="Find every red PR" icon="magnifying-glass" href="/cicd/github-ci-health-scan">
-    One read-only scan across all repositories your token can see: which PRs and branches are failing, and on which checks.
+  <Card title="找出所有红色的 PR" icon="magnifying-glass" href="/cicd/github-ci-health-scan">
+    对你的 token 可见的所有仓库进行一次只读扫描：哪些 PR 和分支正在失败，以及失败在哪些检查项上。
   </Card>
 </CardGroup>
 
-## Before you begin
+## 开始之前
 
 <Steps>
-  <Step title="Install and sign in">
-    Follow [Install](/install). Signing in activates the hosted model; no LLM key is needed.
+  <Step title="安装并登录">
+    按照[安装](/install)指引操作。登录即可激活托管模型，无需 LLM 密钥。
   </Step>
-  <Step title="Connect GitHub">
-    The demo offers this when GitHub is not connected yet. To do it yourself:
+  <Step title="连接 GitHub">
+    当 GitHub 尚未连接时，演示会主动提供此选项。若要自行操作：
 
     ```bash
     opensre integrations setup github
     ```
 
-    Choose **Authorize in browser**, or paste a token that can read Actions history. Fixing and pushing needs Contents and Pull requests write access on the repository. See [GitHub](/integrations/code/github).
+    选择 **Authorize in browser**（在浏览器中授权），或粘贴一个能读取 Actions 历史的 token。修复与推送需要该仓库的 Contents 和 Pull requests 写权限。参见 [GitHub](/integrations/code/github)。
   </Step>
-  <Step title="Pick the demo, or ask directly">
-    Start `opensre` and choose **A** in the demo picker, or type any of the prompts below.
+  <Step title="选择演示，或直接提问">
+    启动 `opensre`，在演示选择器中选择 **A**，或直接输入下方任意提示语。
   </Step>
 </Steps>
 
-## Your first CI/CD tasks
+## 你的首批 CI/CD 任务
 
-Type these in the shell, with your own repository:
+在 Shell 中输入以下内容，并把仓库换成你自己的：
 
 ```text
 analyze Tracer-Cloud/opensre CI/CD performance for the last 30 days
@@ -58,31 +55,28 @@ set up an agent that improves CI/CD reliability for Tracer-Cloud/opensre
 ```
 
 <Tip>
-  Analysis and the health scan are read-only. Fixing and repair loops push commits; they refuse pull requests opened from forks and never push directly to a protected branch such as `main`.
+  分析与健康扫描均为只读。修复与修复循环会推送提交；它们会拒绝来自 fork 的 PR，且绝不直接推送到受保护分支（例如 `main`）。
 </Tip>
 
-## What each capability does
+## 各能力的作用
 
-| Capability | Reads | Writes | Runs where |
+| 能力 | 读取 | 写入 | 运行位置 |
 | --- | --- | --- | --- |
-| [CI reliability analysis](/cicd/cicd-analytics-demo) | 30 days of Actions runs for one repository | A report in the shell | Your machine |
-| [Health scan](/cicd/github-ci-health-scan) | Open PRs and branch heads across your organizations | Nothing | Your machine |
-| [Fix a PR](/cicd/github-ci-fix) | Failing checks and logs of one PR or branch | A commit on the PR branch, or a fresh repair branch | Your machine |
-| [Reliability agent](/cicd/ci-repair-agent#the-reliability-agent) | The last 7 days, every weekday morning | A report in the shell inbox | Your machine, as a scheduled loop |
-| [Repair loop](/cicd/ci-repair-agent#the-repair-loop) | One PR's failing checks | Up to three repair pushes within ten minutes | Your machine, or the hosted gateway |
+| [CI 可靠性分析](/cicd/cicd-analytics-demo) | 单个仓库 30 天的 Actions 运行记录 | Shell 中的一份报告 | 你的机器 |
+| [健康扫描](/cicd/github-ci-health-scan) | 贵组织内已打开的 PR 与各分支最新提交 | 无 | 你的机器 |
+| [修复 PR](/cicd/github-ci-fix) | 单个 PR 或分支的失败检查项与日志 | PR 分支上的一个提交，或全新的修复分支 | 你的机器 |
+| [可靠性智能体](/cicd/ci-repair-agent#the-reliability-agent) | 最近 7 天的数据，每个工作日早晨运行 | Shell 收件箱中的一份报告 | 你的机器，以定时循环方式运行 |
+| [修复循环](/cicd/ci-repair-agent#the-repair-loop) | 单个 PR 的失败检查项 | 十分钟内最多三次修复推送 | 你的机器，或托管网关 |
 
-## From a script or a CI job
+## 通过脚本或 CI 作业
 
-`opensre ask` runs one turn and exits. The read-only tasks, analysis and the
-health scan, run headless as they are:
+`opensre ask` 运行一轮后即退出。只读任务——分析与健康扫描——无需任何改动即可无头（headless）运行：
 
 ```bash
 opensre --json ask "how many PRs currently have failing CI in Tracer-Cloud?"
 ```
 
-Fixing a PR or scheduling an agent uses tools that need approval, and a
-headless run has nobody to approve. Authorize the tool the task uses, for that
-run only:
+修复 PR 或调度智能体会用到需要审批的工具，而无头运行时无人进行审批。请针对该次运行授权任务所需的工具：
 
 ```bash
 # fix a pull request
@@ -95,15 +89,12 @@ opensre ask --allowed-tool schedule_ci_reliability_loop "set up an agent that im
 opensre ask --allowed-tool schedule_ci_repair_loop "schedule a CI repair loop for Tracer-Cloud/opensre pull request 6054"
 ```
 
-Each `--allowed-tool` covers one tool; a task that needs two takes the flag
-twice.
+每个 `--allowed-tool` 只覆盖一个工具；需要两个工具的任务就要使用该标志两次。
 
-A machine that is not signed in needs `LLM_PROVIDER` and a provider key plus a
-GitHub token in the environment. See [Headless CLI](/guides/headless-cli) for
-`--allowed-tool`, `--json` output and exit codes.
+未登录的机器需要在环境中提供 `LLM_PROVIDER`、提供商密钥以及 GitHub token。`--allowed-tool`、`--json` 输出与退出码详见 [Headless CLI](/guides/headless-cli)。
 
-## Where the results go
+## 结果去向
 
-- Analysis reports print in the shell; the scheduled agent also saves the raw figures under `~/.opensre/ci_reliability_reports/`.
-- A repair pushes to the pull request's own branch and reports the commit and the check results. `/loops show <task-id>` prints a finished repair's report with its evidence links.
-- The banner's **CI/CD fixes** counter shows how many distinct repairs pushed checks that passed.
+- 分析报告打印在 Shell 中；定时智能体还会把原始数据保存到 `~/.opensre/ci_reliability_reports/` 目录下。
+- 修复会推送到该 PR 自己的分支，并报告提交与检查结果。`/loops show <task-id>` 会打印一份已完成修复的报告及其证据链接。
+- 横幅中的 **CI/CD fixes**（CI/CD 修复）计数器显示有多少个不同的修复推送了最终通过的检查。

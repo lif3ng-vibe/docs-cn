@@ -1,50 +1,43 @@
 ---
-title: "Keep CI green with an agent"
-description: "A recurring reliability report, a bounded repair loop for one pull request, or the managed service that repairs CI for your organization."
+title: "用智能体保持 CI 绿色"
+description: "周期性的可靠性报告、针对单个 PR 的有界修复循环，或为贵组织修复 CI 的托管服务。"
 ---
 
-Three ways to let OpenSRE keep working on your CI after the first report. All
-of them start from the demo picker (`opensre`, or `/demo` in the shell) or from
-a plain request.
+有三种方式让 OpenSRE 在首份报告之后继续处理你的 CI。它们都从演示选择器（`opensre`，或 Shell 中的 `/demo`）或一条普通请求开始。
 
-## The reliability agent
+## 可靠性智能体
 
-Demo option **B**, "Set up an agent that improves CI/CD reliability over time",
-turns the [CI reliability analysis](/cicd/cicd-analytics-demo) into a recurring
-check for one repository.
+演示选项 **B**，"Set up an agent that improves CI/CD reliability over time"（随时间推移持续提升 CI/CD 可靠性），会把 [CI 可靠性分析](/cicd/cicd-analytics-demo) 转变为针对单个仓库的周期性检查。
 
 ```text
 set up an agent that improves CI/CD reliability for Tracer-Cloud/opensre
 ```
 
-- It analyzes the repository now, then schedules the report for weekdays at 08:00 local time. Later runs cover the last 7 days.
-- Reports land in the shell inbox: `/loops messages`. The agent never posts to Slack or another chat channel.
-- Manage it with `/loops list`, `/loops run <id>`, `/loops stop <id>` and `/loops delete <id>`.
-- The loop fires while the shell is open. `/loops service install` keeps it running after you close the terminal (launchd on macOS, systemd on Linux; Windows uses `opensre cron start --service` from Task Scheduler).
+- 它会立即分析该仓库，然后将报告安排在工作日当地时间 08:00 运行。后续运行覆盖最近 7 天。
+- 报告会送达 Shell 收件箱：`/loops messages`。智能体绝不会发布到 Slack 或其他聊天频道。
+- 使用 `/loops list`、`/loops run <id>`、`/loops stop <id>` 和 `/loops delete <id>` 管理它。
+- 该循环在 Shell 打开期间触发。`/loops service install` 可让它在你关闭终端后继续运行（macOS 使用 launchd，Linux 使用 systemd；Windows 则从任务计划程序（Task Scheduler）运行 `opensre cron start --service`）。
 
-## The repair loop
+## 修复循环
 
-A repair loop watches one pull request, edits, tests and pushes fixes for its
-failing GitHub Actions checks, and stops on its own:
+修复循环会监视一个 PR，针对其失败的 GitHub Actions 检查项进行编辑、测试并推送修复，然后自行停止：
 
-| Rule | Value |
+| 规则 | 取值 |
 | --- | --- |
-| Trigger | Every 30 seconds while active |
-| Attempts | At most three failed repair attempts |
-| Time budget | Ten minutes from scheduling |
-| Target | An open pull request whose branch lives in the same repository |
+| 触发条件 | 活跃期间每 30 秒一次 |
+| 尝试次数 | 最多三次失败的修复尝试 |
+| 时间预算 | 自调度起十分钟 |
+| 目标 | 分支位于同一仓库中的已打开 PR |
 
-Ask for it with the repository and the PR number:
+提供仓库与 PR 编号即可请求：
 
 ```text
 schedule a CI repair loop for Tracer-Cloud/opensre pull request 6054
 ```
 
-OpenSRE asks for approval before the loop starts, because it will push to the
-PR branch. A pull request that is closed, or opened from a fork, is refused
-before anything is scheduled, with the reason and what to choose instead.
+循环启动前 OpenSRE 会请求审批，因为它将推送到 PR 分支。已关闭或来自 fork 的 PR 会在任何调度发生之前被拒绝，并给出原因以及可选的替代方案。
 
-While it runs and after it finishes:
+运行期间及结束之后：
 
 ```text
 /loops show <task-id>     the report: outcome, attempts, evidence links
@@ -52,27 +45,22 @@ While it runs and after it finishes:
 what did the most recent CI repair run do
 ```
 
-A finished run keeps its report and attempt records and removes its checkout.
-Asking for the same PR again while a loop is active returns that loop with its
-original deadline.
+已结束的运行会保留其报告与尝试记录，并移除其检出（checkout）。在循环仍活跃时再次请求同一 PR，会返回该循环及其原始截止时间。
 
 <Note>
-  Want to see the loop end to end without touching a real PR? Ask for the demo repair: OpenSRE creates a small private repository named `opensre-ci-repair-demo-` plus four letters or digits, opens a pull request with a failing check, and repairs it. The repository and its pull request remain afterwards. It needs a GitHub token that may create a private repository and a signed-in coding agent.
+  想在不碰真实 PR 的情况下端到端查看这个循环？可以请求演示修复：OpenSRE 会创建一个名为 `opensre-ci-repair-demo-` 加四位字母或数字的小型私有仓库，打开一个带失败检查项的 PR 并将其修复。仓库与其 PR 在此之后会保留。这需要一个有权创建私有仓库的 GitHub token，以及一个已登录的编码智能体。
 </Note>
 
-## The managed service
+## 托管服务
 
-Demo option **C**, "Run CI/CD repairs remotely", runs the
-same repair loop on your organization's hosted gateway instead of your
-machine, so it keeps running after the shell closes and uses the
-organization's GitHub credential rather than yours.
+演示选项 **C**，"Run CI/CD repairs remotely"（远程运行 CI/CD 修复），会在贵组织的托管网关而非你的机器上运行同一个修复循环，因此在 Shell 关闭后仍会持续运行，并且使用的是贵组织的 GitHub 凭据而非你的。
 
-What you need:
+你需要：
 
-- An organization on [app.opensre.com](https://app.opensre.com) with the managed gateway provisioned from [Agent Backend settings](https://app.opensre.com/settings/agent-backend).
-- The organization's GitHub token connected on the web app's Integrations page. The gateway picks up a changed token within a minute.
+- 一个 [app.opensre.com](https://app.opensre.com) 上的组织，且已从 [Agent Backend settings](https://app.opensre.com/settings/agent-backend)（Agent Backend 设置）开通托管网关。
+- 在网页应用的 Integrations（集成）页面连接的贵组织 GitHub token。网关会在一分钟内识别更新后的 token。
 
-Then, in the shell:
+然后，在 Shell 中：
 
 ```text
 Check whether my organization's hosted gateway is running.
@@ -80,13 +68,10 @@ run the CI repair loop for Tracer-Cloud/opensre pull request 6054 on my org's ho
 what did the most recent CI repair run on the gateway do
 ```
 
-The gateway asks for approval through the shell before a loop starts, and
-answers questions about its loops while a repair is running. See
-[Deployment](/guides/deployment#opensre-cloud-managed-gateway) for starting and
-stopping the gateway.
+网关会在循环启动前通过 Shell 请求审批，并在修复运行期间回答关于其循环的问题。网关的启动与停止参见 [Deployment](/guides/deployment#opensre-cloud-managed-gateway)。
 
-## Related
+## 相关内容
 
-- [Fix GitHub CI](/cicd/github-ci-fix) — a one-off repair from the shell, no loop
-- [CI/CD analytics demo](/cicd/cicd-analytics-demo) — the report the reliability agent repeats
-- [Shell commands](/getting-started/interactive-shell-commands) — everything `/loops` can do
+- [修复 GitHub CI](/cicd/github-ci-fix) —— 从 Shell 发起的一次性修复，无循环
+- [CI/CD 分析演示](/cicd/cicd-analytics-demo) —— 可靠性智能体反复生成的那份报告
+- [Shell 命令](/getting-started/interactive-shell-commands) —— `/loops` 的全部能力

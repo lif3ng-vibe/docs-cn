@@ -1,29 +1,29 @@
 ---
-title: "Fix GitHub CI"
-description: "Use OpenSRE to inspect failing GitHub Actions checks on a pull request or branch, apply a fix, and push a repair branch."
+title: "修复 GitHub CI"
+description: "使用 OpenSRE 检查 PR 或分支上失败的 GitHub Actions 检查，应用修复，并推送修复分支。"
 ---
 
-## Overview
+## 概述
 
-OpenSRE can inspect failing GitHub Actions checks on a pull request or named branch, apply a code fix, commit it, push it, and wait for the new checks.
+OpenSRE 可以检查 PR 或指定分支上失败的 GitHub Actions 检查，应用代码修复，提交、推送，并等待新的检查结果。
 
-It can also fix failing CI on a branch with no PR — say "fix the CI on main" and OpenSRE inspects the failing workflow runs on that branch's head commit, applies a fix in a linked worktree, and pushes a fresh repair branch. Say "fix the CI on main and push straight to main" to push the fix onto the branch itself instead.
+它还可以修复没有 PR 的分支上失败的 CI——说 "fix the CI on main"（修复 main 上的 CI），OpenSRE 会检查该分支 head commit 上失败的工作流运行，在关联 worktree 中应用修复，并推送一个全新的修复分支。说 "fix the CI on main and push straight to main"（修复 main 上的 CI 并直接推送到 main）则可将修复直接推送到该分支本身。
 
 <Warning>
-This is mutating: OpenSRE checks out the branch, edits files, commits, and pushes. At the default autonomy level (`/auto high`) those steps run without prompts; set `/auto med` to be asked before each mutating step. See [Trust mode and `/auto`](/getting-started/interactive-shell-commands#trust-mode-auto-and-confirmations).
+该操作会修改状态：OpenSRE 会检出分支、编辑文件、提交并推送。在默认自治级别（`/auto high`）下，这些步骤无需确认即可执行；设置 `/auto med` 可在每个修改步骤前询问你。参见[信任模式与 `/auto`](/getting-started/interactive-shell-commands#trust-mode-auto-and-confirmations)。
 </Warning>
 
-## Prerequisites
+## 前置条件
 
-- Git installed on the machine running OpenSRE
-- `gh` on `PATH` for checks and logs
-- GitHub connected in the OpenSRE app with repository write access and workflow/check read access
-- Nothing extra for the fix itself: OpenSRE uses an installed coding-agent CLI (Pi, Claude Code, Codex, or Cursor) when one is logged in, and otherwise its built-in coding agent on the LLM you already configured
+- 运行 OpenSRE 的机器上已安装 Git
+- `PATH` 中包含 `gh`，用于获取检查与日志
+- OpenSRE 应用中已连接 GitHub，具有仓库写权限以及工作流/检查读权限
+- 修复本身无需额外准备：若已登录某个编码智能体 CLI（Pi、Claude Code、Codex 或 Cursor），OpenSRE 会使用它，否则使用内置编码智能体并运行在你已配置的 LLM 上
 
-## Setup
+## 设置
 
-There is no dedicated `integrations setup` target for this tool. Connect GitHub in the OpenSRE app with repository write and workflow/check read access. A named repository or PR URL uses an isolated checkout; an explicitly selected local checkout uses a linked worktree so your branch and uncommitted changes remain untouched.
-For requests about your current checkout, you can set the coding workspace:
+此工具没有专门的 `integrations setup` 目标。请在 OpenSRE 应用中连接 GitHub，并授予仓库写权限和工作流/检查读权限。按名称指定的仓库或 PR URL 会使用隔离检出；显式选择的本地检出则使用关联 worktree，因此你的分支和未提交的改动不会被触碰。
+对于涉及当前检出的请求，你可以设置编码工作区：
 
 ```bash
 export CODING_WORKSPACE=/path/to/repo  # optional, for current-checkout requests
@@ -32,30 +32,29 @@ export CODING_WORKSPACE=/path/to/repo  # optional, for current-checkout requests
 # export CODING_MODEL=...
 ```
 
-With `CODING_AGENT=auto` (the default) OpenSRE picks the first ready CLI and falls back to its built-in agent (`opensre`). The built-in agent reads, searches, and edits files and runs commands (tests, linters, builds) only inside the repair checkout, with `CI=true` and without your OpenSRE or provider secrets in its environment, and never commits or pushes itself. `CODING_MODEL` applies to CLIs only; the built-in agent uses your configured LLM.
+在 `CODING_AGENT=auto`（默认值）下，OpenSRE 会选择第一个就绪的 CLI，并回退到内置智能体（`opensre`）。内置智能体只在修复检出内读取、搜索、编辑文件和运行命令（测试、linter、构建），环境设有 `CI=true`，且不包含你的 OpenSRE 或提供商密钥；它自身绝不会提交或推送。`CODING_MODEL` 仅对 CLI 生效；内置智能体使用你配置的 LLM。
 
-## Credentials
+## 凭据
 
-| Need | Access |
+| 需求 | 所需权限 |
 | --- | --- |
-| Read failing checks / logs | Workflow and check read via token + `gh` |
-| Push code fix | Contents write on the same repository |
-| Apply the fix | A logged-in coding agent CLI when auto-detected, else the built-in agent on your configured LLM |
+| 读取失败的检查 / 日志 | 通过 token + `gh` 获得工作流与检查读权限 |
+| 推送代码修复 | 同一仓库的 Contents 写权限 |
+| 应用修复 | 自动检测到已登录的编码智能体 CLI 时使用之，否则使用内置智能体并运行在你配置的 LLM 上 |
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `fix_github_pr_ci` | Inspect failing Actions checks, apply a fix, commit, and push to the existing PR head branch or a fresh branch repair worktree |
+| `fix_github_pr_ci` | 检查失败的 Actions 检查，应用修复、提交，并推送到已有的 PR head 分支或全新的分支修复 worktree |
 
-Related skill: `repair-github-ci`.
+相关技能：`repair-github-ci`。
 
-Run `/demo` in the interactive shell for the guided CI/CD onboarding menu; its
-recommended first option is CI/CD analytics.
+在交互式 Shell 中运行 `/demo` 可打开引导式 CI/CD 上手菜单；其推荐的首个选项即 CI/CD 分析。
 
-### Use it
+### 使用方法
 
-In the interactive shell:
+在交互式 Shell 中：
 
 ```text
 fix CI on https://github.com/Tracer-Cloud/opensre/pull/4597 and push
@@ -66,52 +65,45 @@ fix the CI on main
 fix the CI on main in Tracer-Cloud/opensre-webapp and push straight to main
 ```
 
-### What happens
+### 具体流程
 
-1. OpenSRE reads PR metadata or the latest failing Actions run on the target branch.
-2. It fetches compact log excerpts for failing Actions jobs.
-3. It creates an isolated checkout for a named repository, or verifies that your explicitly selected checkout matches and uses a linked worktree for branch repairs.
-4. It refuses fork PRs because it only pushes to branches in the same repository.
-5. After approval, it checks out the PR head branch or creates a fresh repair branch for a branch target such as `main`; a selected local checkout uses a temporary linked worktree.
-6. If the PR branch is behind its base branch (whether or not GitHub already reports a conflict), it merges the base branch into the PR branch first, so the fix is made on top of the current base and a failure already fixed there needs no further change. Conflicts go to the coding agent, lockfiles are regenerated rather than hand-merged, and the merge is committed only when no conflict remains.
-7. If files changed, it commits only the fix-run changes and pushes the PR branch or fresh repair branch.
-8. It verifies the exact pushed commit, allows one minute for its checks to register,
-   waits for applicable workflows, and reports whether they passed, failed, were
-   superseded by another push, or did not finish within 15 minutes. If GitHub
-   reports the pushed commit as conflicted (the base moved during the repair),
-   it merges the base branch into the pushed branch once, pushes again, and
-   verifies that commit instead.
+1. OpenSRE 读取 PR 元数据或目标分支上最新一次失败的 Actions 运行。
+2. 它获取失败 Actions 作业的精简日志摘录。
+3. 它会为按名称指定的仓库创建隔离检出，或校验你显式选择的检出与之匹配，并为分支修复使用关联 worktree。
+4. 它会拒绝 fork PR，因为它只推送同一仓库内的分支。
+5. 获得批准后，它会检出 PR head 分支，或为 `main` 这类分支目标创建全新的修复分支；若选择了本地检出，则使用临时关联 worktree。
+6. 如果 PR 分支落后于其 base 分支（无论 GitHub 是否已报告冲突），它会先将 base 分支合并进 PR 分支，这样修复基于当前 base 进行，已在 base 上修好的失败无需再改。冲突交给编码智能体处理，lockfile 会重新生成而非手工合并，只有在没有剩余冲突时才提交该合并。
+7. 如果有文件变更，它只提交本次修复运行的改动，并推送 PR 分支或全新修复分支。
+8. 它会校验所推送的确切 commit，预留一分钟让检查完成注册，等待相关的工作流运行，并报告其通过、失败、被另一次推送取代，还是在 15 分钟内未完成。如果 GitHub 报告所推送的 commit 存在冲突（修复期间 base 发生了变动），它会将 base 分支合并进所推送的分支一次，再次推送，并改为校验新的 commit。
 
-If no checks are failing, OpenSRE says so and does not push. The one exception is a PR that conflicts with its base branch: GitHub never starts checks for it, so OpenSRE treats bringing the base branch in as the fix. It does **not** open a new PR. Merged or closed PRs are refused — if the failure already landed on the base branch, ask for the branch itself ("fix the CI on main").
+如果没有检查在失败，OpenSRE 会如实说明且不推送。唯一的例外是与 base 分支冲突的 PR：GitHub 永远不会为它启动检查，因此 OpenSRE 把引入 base 分支当作修复本身。它**不会**新建 PR。已合并或已关闭的 PR 会被拒绝——如果失败已经落到 base 分支上，请直接针对该分支提出请求（"fix the CI on main"）。
 
-In branch mode OpenSRE reads the failing workflow runs on the branch's head commit, creates a fresh `opensre/ci-fix-*` repair branch in the isolated checkout (or a linked worktree when you selected a local checkout), pushes that branch, and waits for the pushed commit's own workflow runs. It does **not** push directly to `main` unless you ask for that. When you explicitly ask to push straight to the branch ("push straight to main", "commit directly to main"), OpenSRE makes the fix in a fresh clone of that branch, commits it there, pushes it without force, and verifies that commit's workflow runs. If `main` moved during the repair, nothing is pushed. If a branch protection rule requires a pull request, GitHub refuses the push and OpenSRE reports that; ask for a repair branch instead.
+在分支模式下，OpenSRE 读取该分支 head commit 上失败的工作流运行，在隔离检出中创建全新的 `opensre/ci-fix-*` 修复分支（若你选择了本地检出则在关联 worktree 中），推送该分支，并等待所推送 commit 自身的工作流运行。除非你明确要求，它**不会**直接推送到 `main`。当你明确要求直接推送到该分支（"push straight to main"、"commit directly to main"）时，OpenSRE 会在该分支的全新克隆中进行修复、就地提交、以非强推方式推送，并校验该 commit 的工作流运行。如果修复期间 `main` 发生了移动，则不会推送任何内容。如果分支保护规则要求必须通过 PR，GitHub 会拒绝推送，OpenSRE 会报告这一点；此时请改为要求修复分支。
 
-## Verify
+## 验证
 
-There is no dedicated `integrations verify` target. Confirm readiness by:
+没有专门的 `integrations verify` 目标。可按以下方式确认就绪：
 
-1. An authorized GitHub connection in the OpenSRE app
-2. `gh` available on `PATH`
-3. If supplying a checkout explicitly, its `origin` matches the PR repository
-4. An LLM is configured for OpenSRE (the built-in agent uses it when no coding agent CLI is ready)
+1. OpenSRE 应用中存在已授权的 GitHub 连接
+2. `PATH` 中有可用的 `gh`
+3. 若显式提供检出，其 `origin` 与 PR 仓库一致
+4. 已为 OpenSRE 配置 LLM（在没有就绪的编码智能体 CLI 时，内置智能体会使用它）
 
-If a worker stops after pushing, retry the repair to resume verification of
-the recorded commit. A concurrent update to the PR stops verification of the
-older commit.
+如果 worker 在推送后停止，可重试修复以继续校验已记录的 commit。对 PR 的并发更新会中止对较旧 commit 的校验。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **Fork PR refused** | Only same-repository PR head branches are supported |
-| **No push when checks are green** | Expected — OpenSRE does not push when nothing is failing |
-| **"blocked on N file(s) a person must decide"** | The coding agent could not resolve those merge conflicts. The merge was aborted; resolve the listed files by hand, push, and run the fix again. If the message starts with "Pushed a CI fix", the fix commit is already on the branch and only the base merge is missing. When the agent named a choice only a person can make, OpenSRE also comments it on the PR and skips that PR until new commits land on it |
-| **Approval prompts** | Appear at `/auto med` or lower; the default `/auto high` runs the repair without them |
-| **gh / checks unavailable** | Install GitHub CLI and ensure the token can read Actions checks |
+| **Fork PR 被拒绝** | 仅支持同一仓库的 PR head 分支 |
+| **检查全绿时不推送** | 属预期行为——没有失败时 OpenSRE 不会推送 |
+| **"blocked on N file(s) a person must decide"**（阻塞于 N 个文件，需人工决断） | 编码智能体无法解决这些合并冲突。合并已中止；请手工解决列出的文件、推送，然后再次运行修复。如果消息以 "Pushed a CI fix" 开头，说明修复 commit 已经在分支上，只差 base 合并。当智能体指出一个只有人工才能做出的选择时，OpenSRE 还会将其评论到 PR 上，并在该 PR 有新 commit 落地之前跳过它 |
+| **审批提示** | 在 `/auto med` 或更低级别时出现；默认的 `/auto high` 无需这些提示即可执行修复 |
+| **gh / 检查不可用** | 安装 GitHub CLI，并确保 token 能读取 Actions 检查 |
 
-## Security
+## 安全
 
-- Asks before mutating the working tree or pushing when the autonomy level is `/auto med` or lower.
-- Pushes only to the existing PR head branch in the same repository.
-- For branch targets, creates and pushes a fresh repair branch unless you explicitly ask to push straight to the branch; a direct push is never forced.
-- Store tokens in `.env` or your secret manager — not in source control.
+- 当自治级别为 `/auto med` 或更低时，在修改工作树或推送前会先询问。
+- 只推送到同一仓库中已有的 PR head 分支。
+- 对于分支目标，除非你明确要求直接推送到该分支，否则会创建并推送全新的修复分支；直接推送永远不会使用强推。
+- 把 token 存放在 `.env` 或你的密钥管理器中——不要放入版本控制。

@@ -1,34 +1,34 @@
 ---
-title: "Scan CI health across repositories"
-description: "Find every open pull request and branch with failing CI across all your GitHub organizations and repositories in one call."
+title: "扫描跨仓库的 CI 健康状况"
+description: "一次调用即可找出你所有 GitHub 组织与仓库中 CI 失败的全部已打开 PR 和分支。"
 ---
 
-## Overview
+## 概述
 
-Ask OpenSRE "how many PRs and branches have failing CI across my organizations?" and it scans every repository your token can see, in parallel, and answers with the exact list: which PRs, which branches, which checks.
+向 OpenSRE 提问 "how many PRs and branches have failing CI across my organizations?"（我的各组织中有多少 PR 和分支的 CI 正在失败？），它会并行扫描你的 token 可见的每个仓库，并给出精确清单：哪些 PR、哪些分支、哪些检查项。
 
-The scan is read-only. It never re-runs, retries, or fixes anything; hand a result to [Fix GitHub CI](/cicd/github-ci-fix) for that.
+该扫描是只读的。它绝不重新运行、重试或修复任何东西；如需这些操作，请把结果交给[修复 GitHub CI](/cicd/github-ci-fix)。
 
-## Prerequisites
+## 前提条件
 
-- GitHub connected in the OpenSRE app via the [GitHub integration](/integrations/code/github)
-- Token scopes: `repo` (private repositories and their checks) and `read:org` (to list organizations)
+- 已在 OpenSRE 应用中通过 [GitHub integration](/integrations/code/github)（GitHub 集成）连接 GitHub
+- token 作用域：`repo`（私有仓库及其检查项）和 `read:org`（用于列出组织）
 
-A token without `read:org` still scans your own account and any owner you name explicitly.
+没有 `read:org` 的 token 仍可扫描你自己的账户，以及你显式指定的任何 owner。
 
-## What it scans
+## 扫描范围
 
-| Scope | Default | Option |
+| 范围 | 默认值 | 选项 |
 | --- | --- | --- |
-| Owners | Your account plus every organization you belong to | `owners: ["Tracer-Cloud", "davincios"]` |
-| Repositories | Not archived, pushed to in the last 365 days | `since_days: 0` scans everything; `visibility: private` narrows |
-| Heads per repository | Default branch head plus the 100 most recently updated open PRs | `include_all_branches: true` adds every branch head |
+| 所有者 | 你的账户加上你所属的每个组织 | `owners: ["Tracer-Cloud", "davincios"]` |
+| 仓库 | 未归档且最近 365 天内有推送 | `since_days: 0` 扫描全部；`visibility: private` 可缩小范围 |
+| 每个仓库的头指针 | 默认分支最新提交加上最近更新的 100 个已打开 PR | `include_all_branches: true` 会加入所有分支头 |
 
-A check counts as failing when its conclusion is `FAILURE`, `TIMED_OUT`, `ACTION_REQUIRED`, or `STARTUP_FAILURE`, or a commit status (Vercel, Aikido, and similar) is `FAILURE` or `ERROR`. Cancelled checks are listed separately and not counted; a cancelled run is usually superseded, not broken.
+当检查项的 conclusion（结论）为 `FAILURE`、`TIMED_OUT`、`ACTION_REQUIRED` 或 `STARTUP_FAILURE`，或 commit status（提交状态，来自 Vercel、Aikido 等类似来源）为 `FAILURE` 或 `ERROR` 时，该检查项计为失败。已取消的检查项会单独列出且不计入；被取消的运行通常是被新的运行取代，而非真正的故障。
 
-Stale branches are the reason `include_all_branches` is off by default. On a real organization almost every failing branch was either a years-old ref or a duplicate of a failing PR; the PR list is the signal.
+`include_all_branches` 默认关闭，原因正是陈旧分支。在真实组织中，几乎每个失败的分支要么是多年前的旧 ref，要么是某个失败 PR 的重复；PR 清单才是真正有价值的信号。
 
-## Example turn
+## 示例对话轮次
 
 ```text
 you> how many PRs and branches currently have failing CI across all my orgs?
@@ -47,29 +47,29 @@ Default branches
 - Tracer-Cloud/tracer-agent-archive main — Analyze (python), test-kubernetes, ...
 ```
 
-## Result fields
+## 结果字段
 
-| Field | Meaning |
+| 字段 | 含义 |
 | --- | --- |
-| `failing_prs` | Open PRs whose head commit has a failing check: repo, number, branch, sha, fork/draft flags, check names and links |
-| `failing_default_branches` | Repositories whose default branch head is red |
-| `failing_branches` | Other branch heads with failures; only filled with `include_all_branches` |
-| `counts` | Totals of the three lists |
-| `repos_in_scope`, `repos_scanned` | Attempted versus successfully read; the difference is in `errors` |
-| `errors` | Repositories that could not be read, with the reason |
-| `coverage_notices` | Every cap that applied: skipped stale repositories, owners that could not be listed, repositories with more than 100 open PRs, heads with more than 1000 checks |
-| `elapsed_seconds` | Wall-clock time of the scan |
-| `rate_limit_cost`, `rate_limit_remaining` | GraphQL points spent and left this hour |
+| `failing_prs` | 头提交存在失败检查项的已打开 PR：仓库、编号、分支、sha、fork/draft 标志、检查项名称与链接 |
+| `failing_default_branches` | 默认分支最新提交为红色的仓库 |
+| `failing_branches` | 其他存在失败的分支头；仅在 `include_all_branches` 开启时填充 |
+| `counts` | 上述三个列表的总计 |
+| `repos_in_scope`, `repos_scanned` | 计划读取与成功读取的数量；差值见 `errors` |
+| `errors` | 无法读取的仓库及其原因 |
+| `coverage_notices` | 生效的每项上限：被跳过的陈旧仓库、无法列出的 owner、已打开 PR 超过 100 个的仓库、检查项超过 1000 个的头指针 |
+| `elapsed_seconds` | 扫描的实际耗时 |
+| `rate_limit_cost`, `rate_limit_remaining` | 本小时已消耗与剩余的 GraphQL 点数 |
 
-## Speed and rate limits
+## 速度与 rate limit
 
-Repositories are read ten per GraphQL request, eight requests in flight at once. 150 repositories with 200 open PRs finish in about 7 seconds; with every branch head included, about 10 seconds. `concurrency` (1 to 16) tunes the fan-out.
+仓库读取为每个 GraphQL 请求 10 个，同时最多 8 个请求在途。150 个仓库、200 个已打开 PR 约在 7 秒内完成；包含所有分支头时约需 10 秒。`concurrency`（1 到 16）用于调节并发扇出。
 
-A full scan spends a few hundred of GitHub's 5000 hourly GraphQL points. When the budget is gone GitHub answers every request with a rate-limit error and the tool reports that once instead of listing 150 unreadable repositories. Wait for the hour to reset or pass `owners` to narrow the scan.
+一次完整扫描会消耗 GitHub 每小时 5000 个 GraphQL 点数中的几百个。当预算耗尽时，GitHub 会以限流错误（rate-limit error）响应每个请求，工具会一次性报告这一情况，而不是列出 150 个无法读取的仓库。请等待该小时配额重置，或传入 `owners` 以缩小扫描范围。
 
-## Gotchas
+## 注意事项
 
-- A PR from a fork shows as a failing PR but never as a failing branch; the branch lives in the fork.
-- A Vercel or Aikido "failure" is often a blocked preview deploy or a security gate rather than a broken build. The check name tells you which.
-- Only the 100 most recently updated open PRs per repository are scanned. A repository past that cap gets a coverage notice.
-- A misspelled or inaccessible owner in `owners` is reported in `coverage_notices`; the other owners are still scanned.
+- 来自 fork 的 PR 会显示为失败的 PR，但绝不会显示为失败的分支；该分支位于 fork 中。
+- Vercel 或 Aikido 的 "failure"（失败）通常是被阻塞的预览部署或安全门禁，而非构建损坏。检查项名称会告诉你属于哪种情况。
+- 每个仓库只扫描最近更新的 100 个已打开 PR。超过该上限的仓库会收到一条 coverage notice（覆盖范围提示）。
+- `owners` 中拼写错误或不可访问的 owner 会在 `coverage_notices` 中报告；其余 owner 仍会被扫描。

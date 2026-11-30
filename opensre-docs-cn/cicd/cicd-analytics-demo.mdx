@@ -1,20 +1,15 @@
 ---
-title: "CI/CD analytics demo"
-description: "See how reliable your CI is and how much developer time it costs, using real repositories on your machine."
+title: "CI/CD 分析演示"
+description: "使用你机器上的真实仓库，查看你的 CI 有多可靠、耗费了多少开发者时间。"
 ---
 
-## Overview
+## 概述
 
-On every interactive launch OpenSRE asks which demo to run. The recommended
-option analyzes a real repository from your machine and reports CI/CD
-reliability KPIs, including the developer time lost to unreliable CI. That
-analysis is read-only and takes a couple of minutes.
+每次以交互方式启动时，OpenSRE 都会询问要运行哪个演示。推荐选项会分析你机器上的一个真实仓库，并报告 CI/CD 可靠性 KPI，包括因 CI 不可靠而损失的开发者时间。该分析是只读的，耗时约几分钟。
 
-The other choices set up a recurring CI/CD agent, show the upcoming managed
-service, or connect Slack. Press Escape to skip, or use the custom-answer row
-to type a different request.
+其他选项用于设置周期性运行的 CI/CD 智能体、展示即将推出的托管服务，或连接 Slack。按 Escape 可跳过，也可以使用自定义回答一行输入其他请求。
 
-Run it again at any time with `/demo`, or by asking:
+随时可以通过 `/demo` 再次运行，或直接提问：
 
 ```text
 run the CI/CD analytics demo
@@ -22,118 +17,72 @@ analyze Tracer-Cloud/opensre CI/CD performance
 how much developer time does flaky CI cost us
 ```
 
-## Prerequisites
+## 前置条件
 
-- `git` on `PATH`
-- A GitHub connection in the OpenSRE app that can read Actions history
-- `opensre account login` on local machines to load app connections
+- `PATH` 中包含 `git`
+- OpenSRE 应用中已连接 GitHub，且能读取 Actions 历史
+- 本地机器上已执行 `opensre account login`，以加载应用连接
 
-## What happens
+## 具体流程
 
-The agent guides you through the selected demo in the shell.
+智能体会在 Shell 中引导你完成所选演示。
 
-1. **Scan.** It scans your home directory for git checkouts and paints a bar
-   chart of the last 30 days of commits, your own contributions first.
-   On macOS it leaves out Desktop, Documents and Downloads, which would open a
-   permission prompt. To include one, start `opensre` from inside that folder.
-   Outside this demo you can also ask for a folder directly, for example
-   `scan ~/Documents for git repositories`.
-2. **Pick a repository.** A menu lists your checkouts that have GitHub Actions
-   workflows, then the open-source example, then a row to type your own.
+1. **扫描**。它会扫描你的主目录以寻找 git 检出，并绘制最近 30 天提交的柱状图，你自己的贡献排在最前面。在 macOS 上会跳过 Desktop、Documents 和 Downloads，因为选择它们会触发权限弹窗。若想包含某个目录，请在该文件夹内启动 `opensre`。在此演示之外，你也可以直接指定文件夹，例如 `scan ~/Documents for git repositories`。
+2. **选择仓库**。菜单会先列出含有 GitHub Actions 工作流的本地检出，再列出开源示例仓库，最后是一行可自行输入的选项。
 
 <Frame>
-  ![The repository scan: checkouts found and commit activity over the last 30 days](/images/onboarding-ci-analysis-scan.png)
+  ![仓库扫描：发现的检出与最近 30 天的提交活动](/images/onboarding-ci-analysis-scan.png)
 </Frame>
 
-3. **Analyze.** It reads the repository's Actions history for the last 30 days
-   and paints the report: one sentence on what waiting on CI cost, the key
-   results, then a comparison table against langchain-ai/langchain and
-   anomalyco/opencode.
-   The benchmark columns ship with OpenSRE and name the day they were
-   measured. Every analysis reads GitHub; nothing is answered from a cache.
-4. **Next step.** A menu offers the CI reliability agent (it schedules the
-   check for the repository you just analyzed, no second repository question),
-   the Slack hand-off, or exit.
+3. **分析**。它会读取该仓库最近 30 天的 Actions 历史，并生成报告：先用一句话说明等待 CI 付出的代价，然后是关键结果，最后是与 langchain-ai/langchain 和 anomalyco/opencode 对比的表格。基准对比列随 OpenSRE 内置提供，并标注其测量日期。每次分析都会实时读取 GitHub；没有任何结果来自缓存。
+4. **下一步**。菜单会提供 CI 可靠性智能体（它会为你刚分析的仓库安排检查，不会再次询问仓库）、Slack 转接，或退出。
 
 <Frame>
-  ![The CI/CD reliability report for Tracer-Cloud/opensre with the comparison table](/images/onboarding-ci-analysis-report.png)
+  ![Tracer-Cloud/opensre 的 CI/CD 可靠性报告及对比表格](/images/onboarding-ci-analysis-report.png)
 </Frame>
 
-Typing a request such as `analyze owner/repo CI/CD performance for the last
-30 days` skips the scan and repository picker.
+直接输入诸如 `analyze owner/repo CI/CD performance for the last 30 days` 的请求，即可跳过扫描和仓库选择器。
 
-## The KPIs
+## 关键指标（KPI）
 
-| KPI | Meaning |
+| KPI | 含义 |
 | --- | --- |
-| GitHub Actions executions | Completed runs on the default branch and on pull requests in the window |
-| PR-triggered failed workflows and failure rate | Pull request runs that failed, including runs that only passed after a re-run |
-| CI reliability failures | Failures where the identical commit passed later, by re-run or a fresh run. CI, not the code, was at fault |
-| Source-code failures | Failures that passed only after the branch moved to a new commit |
-| Developer downtime from unreliable CI | The working-hours part of the wait below, attributed to each PR's author, with the heaviest-hit developers in hours per week |
-| Wall-clock wait on merged PRs | Per merged PR: how much later its commits went green than they would have had CI run normally. For each commit with a CI reliability failure, the expected green time is the first queued run plus the slowest workflow's normal duration; the actual green time is when its last workflow passed |
-| Normal duration | Per workflow, the median duration of first-attempt passing runs |
-| Default-branch red time | Hours during which the latest commit on the default branch had a failing push-triggered check, with mean time to recovery; the red time is attributed per workflow so one failing scan is not mistaken for a broken build |
+| GitHub Actions 执行次数 | 统计窗口内默认分支和 PR 上已完成的运行 |
+| PR 触发的失败工作流及失败率 | 失败的 PR 运行，包括重跑后才通过的运行 |
+| CI 可靠性失败 | 同一 commit 后来经重跑或全新运行而通过的那类失败。问题出在 CI，而非代码 |
+| 源代码失败 | 只有当分支推进到新 commit 后才通过的失败 |
+| 不可靠 CI 造成的开发者停工时长 | 下述等待时长中落在工作时间的部分，归属到各 PR 的作者名下，并以每周小时数列出受影响最重的开发者 |
+| 已合并 PR 的实际等待时长（wall-clock） | 对每个已合并 PR：其 commit 变绿的时间比 CI 正常运行时晚了多少。对于存在 CI 可靠性失败的每个 commit，预期变绿时间 = 首个排队运行时刻 + 最慢工作流的正常时长；实际变绿时间 = 其最后一个工作流通过的时刻 |
+| 正常时长 | 对每个工作流，取首次尝试即通过的运行时长的中位数 |
+| 默认分支红灯时长 | 默认分支上最新 commit 因 push 触发的检查处于失败状态的小时数，并附平均恢复时长；红灯时长按工作流归属，因此一次失败的扫描不会被误认为构建损坏 |
 
-Only PRs that were merged count toward blocked time, so the number reflects
-delays that sat on the path to a real merge. Workflows that fail and recover in
-parallel on the same commit count once, a commit's wait ends when the next
-commit of the same PR is pushed or the PR merges, and a commit whose workflows
-never all passed is left out. A later commit that triggered no workflow is
-invisible; the merge time still bounds the wait. When GitHub omits a PR number,
-the run belongs to the first later merge of that head repository and branch.
-When it attaches several, the run belongs to the merged PR whose lifetime
-contains the run.
+只有已合并的 PR 才计入阻塞时长，因此该数字反映的是真正发生在合并路径上的延迟。同一 commit 上并行失败又恢复的多个工作流只计一次；某个 commit 的等待会在同一 PR 的下一个 commit 推送或该 PR 合并时结束；工作流从未全部通过的 commit 会被排除。未触发任何工作流的后续 commit 不可见；合并时间仍是等待时长的上限。当 GitHub 未标注 PR 编号时，该运行归属到同一 head 仓库和分支上稍后的第一次合并；若标注了多个，则归属到其生命周期覆盖该运行的那个已合并 PR。
 
-Developer downtime is the part of each wait that falls inside working hours:
-Monday to Friday, 09:00 to 18:00 in this machine's timezone, printed with the
-figure. A re-run that happened over a weekend adds wall-clock wait but no
-downtime. Each blocked PR is attributed to its author, so the report can say
-how many hours a week the heaviest-hit developers lost.
+开发者停工时长是每段等待中落在工作时间内的部分：周一至周五、本机时区的 09:00 至 18:00，并随数字一并输出。发生在周末的重跑会增加实际等待时长，但不计入停工时长。每个被阻塞的 PR 都归属到其作者名下，因此报告可以说明受影响最重的开发者每周损失了多少小时。
 
-The report shows the calculation, not only its result. It states the formula
-(expected green = first run queued + normal duration; blocked = actually green
-minus expected green, in working hours), then a table of the most blocked PRs
-with their author, queue time, normal duration, expected and actual green
-times, and the working-hours and wall-clock wait, then the sum across all
-blocked PRs, the division by the developers affected, the per-week figure,
-and the heaviest-hit developers. The wall-clock total across PRs not merged
-yet is shown when it differs.
+报告展示的是计算过程，而不只是结果。它会先给出公式（预期变绿 = 首个运行排队 + 正常时长；阻塞 = 实际变绿 − 预期变绿，按工作时间计），然后列出阻塞最严重的 PR 表格，包含作者、排队时间、正常时长、预期与实际变绿时间，以及工作时间与实际等待时长；接着是所有被阻塞 PR 的总和、除以受影响的开发者人数、每周数字，以及受影响最重的开发者。尚未合并的 PR 的实际等待总时长若与之不同，也会一并显示。
 
-## The CI reliability agent
+## CI 可靠性智能体
 
-Pick "Set up an agent that improves CI/CD reliability over time" from the
-startup menu to analyze the repository now, then schedule that report as a
-recurring check.
-The demo scans your machine, asks which repository to watch, reads GitHub
-Actions (a token is required), and creates the loop (weekdays at 08:00 local
-time by default). Choosing this option after an analytics report schedules
-that repository without asking you to pick it again. Every later run analyzes
-the last 7 days; use `/loops run <id>` to run it now.
+在启动菜单中选择 "Set up an agent that improves CI/CD reliability over time"（设置一个持续提升 CI/CD 可靠性的智能体），即可立即分析该仓库，并将该报告安排为周期性检查。
+该演示会扫描你的机器，询问要监视哪个仓库，读取 GitHub Actions（需要 token），并创建循环（默认在工作日的本地时间 08:00）。在分析报告之后选择此选项，会直接为该仓库安排检查，而不会再让你选择一次。之后的每次运行都分析最近 7 天；可用 `/loops run <id>` 立即运行。
 
-- Reports land in this shell's inbox: `/loops messages`. The loop never posts
-  to Slack or any chat channel, even when those integrations are configured.
-- Manage it with `/loops list`, `/loops stop <id>`, and `/loops delete <id>`.
-- Each run is deterministic: no model turn sits between the schedule and the
-  report, and the raw figures are saved as JSON next to the report path named
-  at the end of every delivery, under `~/.opensre/ci_reliability_reports/`.
-- The loop fires while the shell is open. To keep it running when the shell is
-  closed, run `/loops service install`; it installs a per-user service (launchd
-  on macOS, systemd on Linux) that starts at login. `/loops service remove`
-  deletes it. Windows is not supported yet; run `opensre cron start --service`
-  from Task Scheduler instead.
-- Running the demo again for the same repository reuses the existing loop.
+- 报告会送入当前 Shell 的收件箱：`/loops messages`。即使已配置相关集成，该循环也绝不会发布到 Slack 或任何聊天频道。
+- 使用 `/loops list`、`/loops stop <id>` 和 `/loops delete <id>` 管理它。
+- 每次运行都是确定性的：计划与报告之间没有模型回合介入，原始数据会以 JSON 形式保存在报告路径旁边（每次交付的末尾都会给出该路径），位于 `~/.opensre/ci_reliability_reports/` 下。
+- 循环仅在 Shell 打开期间触发。若要在 Shell 关闭后仍持续运行，请执行 `/loops service install`；它会安装一个登录时启动的按用户服务（macOS 上为 launchd，Linux 上为 systemd）。`/loops service remove` 可将其删除。暂不支持 Windows；可改由任务计划程序（Task Scheduler）运行 `opensre cron start --service`。
+- 对同一仓库再次运行演示会复用已有的循环。
 
-## Limits
+## 限制
 
-- Windows up to 90 days. Each scope reads at most 2,000 runs; the report says so when a cap was hit.
-- Merged PR detection covers the 500 most recently updated closed PRs.
-- Scheduled and manually dispatched workflows count toward executions but not toward default-branch red time.
+- Windows 上最长 90 天。每个作用域最多读取 2,000 次运行；达到上限时报告中会注明。
+- 已合并 PR 的检测覆盖最近更新的 500 个已关闭 PR。
+- 按计划触发和手动触发的工作流计入执行次数，但不计入默认分支红灯时长。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **GitHub connection missing or rejected** | Connect or reconnect GitHub in the OpenSRE app, then select **I’ve connected GitHub — continue** |
-| **No repositories offered** | None of the checkouts under your home directory has a GitHub origin and a `.github/workflows` folder; pick the example repository |
-| **The picker did not appear** | It needs an interactive TTY. Run `uv run opensre` in a terminal, or type `/demo` |
+| **GitHub 连接缺失或被拒绝** | 在 OpenSRE 应用中连接或重新连接 GitHub，然后选择 **I’ve connected GitHub — continue**（我已连接 GitHub——继续） |
+| **未提供任何仓库** | 主目录下的检出中没有任何一个同时具备 GitHub origin 和 `.github/workflows` 文件夹；请选择示例仓库 |
+| **未出现选择器** | 它需要交互式 TTY。请在终端中运行 `uv run opensre`，或输入 `/demo` |
