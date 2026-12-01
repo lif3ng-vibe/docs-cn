@@ -1,26 +1,26 @@
 ---
 title: "MariaDB"
-description: "Connect MariaDB so OpenSRE can diagnose database issues"
+description: "连接 MariaDB，让 OpenSRE 诊断数据库问题"
 ---
 
-## Overview
+## 概览
 
-OpenSRE uses MariaDB diagnostics to investigate database issues — global status, process list, slow queries, InnoDB status, and replication. Operations are read-only.
+OpenSRE 使用 MariaDB 诊断功能调查数据库问题——全局状态、进程列表、慢查询、InnoDB 状态以及复制。所有操作均为只读。
 
-## Prerequisites
+## 前提条件
 
-- MariaDB instance reachable from OpenSRE
-- A user with monitoring privileges (`PROCESS`, `performance_schema` / InnoDB status as needed)
+- OpenSRE 可访问的 MariaDB 实例
+- 拥有监控权限的用户（`PROCESS`，以及按需的 `performance_schema` / InnoDB 状态权限）
 
-## Setup
+## 设置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup mariadb
 ```
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 MARIADB_HOST=your-mariadb-host
@@ -31,22 +31,22 @@ MARIADB_PASSWORD=your-password
 MARIADB_SSL=true
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `MARIADB_HOST` | — | **Required.** Hostname or IP |
-| `MARIADB_PORT` | `3306` | Port |
-| `MARIADB_DATABASE` | — | Target database |
-| `MARIADB_USERNAME` | — | Username |
-| `MARIADB_PASSWORD` | — | Password |
-| `MARIADB_SSL` | `true` | Boolean TLS enable (unlike MySQL's mode strings) |
+| `MARIADB_HOST` | — | **必填**。主机名或 IP |
+| `MARIADB_PORT` | `3306` | 端口 |
+| `MARIADB_DATABASE` | — | 目标数据库 |
+| `MARIADB_USERNAME` | — | 用户名 |
+| `MARIADB_PASSWORD` | — | 密码 |
+| `MARIADB_SSL` | `true` | 布尔值，控制是否启用 TLS（不同于 MySQL 的模式字符串） |
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
-Add an active `mariadb` record to `~/.opensre/integrations.json` with host, port, database, username, password, and `ssl`.
+在 `~/.opensre/integrations.json` 中添加一条处于启用状态的 `mariadb` 记录，包含主机、端口、数据库、用户名、密码和 `ssl`。
 
-## Credentials
+## 凭据
 
-### Recommended user setup
+### 推荐的用户配置
 
 ```sql
 CREATE USER 'opensre_readonly'@'%' IDENTIFIED BY 'secure-password';
@@ -57,27 +57,14 @@ GRANT SELECT ON your_database.* TO 'opensre_readonly'@'%';
 FLUSH PRIVILEGES;
 ```
 
-Four notes on these grants, each confirmed against a real server:
+关于这些授权的 4 点说明，每一点都已在真实服务器上验证过：
 
-- `information_schema` needs no explicit grant -- MariaDB exposes it automatically based on
-  a user's other privileges. `GRANT SELECT ON information_schema.*` is rejected outright
-  (`ERROR 1044`) and aborts the script before later grants run.
-- The grant on the **target database** (`MARIADB_DATABASE`) is required -- the connector
-  selects it as the default schema on connect, and without it every tool call fails with
-  `Access denied ... to database`.
-- The replication-status tool (`SHOW ALL SLAVES STATUS`) needs `SLAVE MONITOR`
-  -- MySQL's `REPLICATION CLIENT` name doesn't carry the same privilege on MariaDB (`SHOW
-  GRANTS` reports it back as `BINLOG MONITOR`, a related but different privilege that does
-  not cover replica status). Without it, that one tool fails with `Access denied; you need
-  (at least one of) the SLAVE MONITOR privilege(s)` even though `integrations verify
-  mariadb` and the other four tools pass. `SLAVE MONITOR` requires **MariaDB 10.5.9+**
-  (the privilege didn't exist before then); on any older MariaDB, grant `SUPER` instead --
-  it has covered `SHOW SLAVE STATUS` across every MariaDB version.
-- Slow queries need `performance_schema`, which is enabled by default on the official
-  `mariadb` Docker image but often disabled in production `my.cnf` -- check `SELECT
-  @@performance_schema` if the slow-queries tool returns an empty note.
+- `information_schema` 无需显式授权——MariaDB 会根据用户的其他权限自动暴露它。`GRANT SELECT ON information_schema.*` 会被直接拒绝（`ERROR 1044`），并导致脚本在后续授权执行之前中止。
+- 必须对**目标数据库**（`MARIADB_DATABASE`）授权——连接器在建立连接时会将其选为默认 schema，缺少该授权时每次工具调用都会以 `Access denied ... to database` 失败。
+- 复制状态工具（`SHOW ALL SLAVES STATUS`）需要 `SLAVE MONITOR` 权限——MySQL 的 `REPLICATION CLIENT` 在 MariaDB 上并不对应同等权限（`SHOW GRANTS` 会将其报告为 `BINLOG MONITOR`，这是一个相关但不同的权限，不覆盖副本状态）。缺少该权限时，即便 `integrations verify mariadb` 和其余 4 个工具都能通过，这一个工具仍会以 `Access denied; you need (at least one of) the SLAVE MONITOR privilege(s)` 失败。`SLAVE MONITOR` 要求 **MariaDB 10.5.9+**（此前版本不存在该权限）；在任何更旧的 MariaDB 上，请改为授予 `SUPER`——在所有 MariaDB 版本上它都能覆盖 `SHOW SLAVE STATUS`。
+- 慢查询依赖 `performance_schema`，它在官方 `mariadb` Docker 镜像中默认启用，但在生产环境的 `my.cnf` 中经常被禁用——如果慢查询工具返回空的备注，请检查 `SELECT @@performance_schema`。
 
-### Quick local test with Docker
+### 用 Docker 快速本地测试
 
 ```bash
 docker run -d --name mariadb-dev -p 127.0.0.1:3307:3306 \
@@ -94,12 +81,7 @@ done
 ```
 
 <Warning>
-Like MySQL, the official MariaDB image starts a **temporary** init-only server before the
-real one -- its own log line reports `port: 0`. A readiness check against the socket (e.g.
-`mariadb-admin ping`) can succeed against that temporary server and return moments before it
-shuts down and the real server restarts, causing the very next command to fail with `Access
-denied` or a socket error. Waiting for the final server's own log line (`port: 3306`) avoids
-the race.
+与 MySQL 一样，官方 MariaDB 镜像会在真正的服务器之前先启动一个**临时**的仅用于初始化的服务器——它自己的日志行会报告 `port: 0`。针对套接字（socket）的就绪检查（例如 `mariadb-admin ping`）可能恰好在这个临时服务器上成功返回，而它随即关闭、真正的服务器重新启动，导致紧接着的下一条命令以 `Access denied` 或套接字错误失败。等待最终服务器自己的日志行（`port: 3306`）即可避开这一竞态。
 </Warning>
 
 ```bash
@@ -127,7 +109,7 @@ export MARIADB_PASSWORD=verifypass
 export MARIADB_SSL=false
 ```
 
-Verify:
+运行验证：
 
 ```bash
 opensre integrations verify mariadb
@@ -139,32 +121,24 @@ mariadb  │ local env │ ✓ passed │ Connected to MariaDB 11.8.8-MariaDB-ub
          │           │          │ target database: app_db.
 ```
 
-Chat sessions (unlike `opensre integrations verify`) only fall through to env
-vars when the store has no records at all -- any existing record, for any service, blocks
-env-var resolution entirely. Point `OPENSRE_INTEGRATIONS_STORE_PATH` at a path inside a
-fresh empty directory instead, so your real config is never read or written and the
-`MARIADB_*` vars above are the only source of connection info:
+聊天会话（与 `opensre integrations verify` 不同）只有在存储中完全没有记录时才会回退到环境变量——只要存在任何记录（无论针对哪个服务），就会完全阻止环境变量解析。请把 `OPENSRE_INTEGRATIONS_STORE_PATH` 指向一个全新空目录内的路径，这样真实配置既不会被读取也不会被写入，而上面的 `MARIADB_*` 变量就是连接信息的唯一来源：
 
 ```bash
 export OPENSRE_DEMO_STORE_DIR="$(mktemp -d /tmp/opensre-mariadb-demo.XXXXXX)"
 export OPENSRE_INTEGRATIONS_STORE_PATH="$OPENSRE_DEMO_STORE_DIR/integrations.json"
 ```
 
-Now ask the agent about the seeded slow query:
+现在就这条预置的慢查询向智能体（agent）提问：
 
 ```bash
 opensre
 ```
 
-Ask: *Does the app_db MariaDB instance have any slow queries?*
+提问：*app_db 这个 MariaDB 实例有慢查询吗？*
 
-Against this exact local instance the agent calls all 5 registered tools — global
-status, process list, replication status, slow queries, and InnoDB status — and
-finds the one outlier: a `SELECT SLEEP(?)` statement at ~2001 ms in
-`performance_schema`, with every other engine, lock, and connection metric within
-normal bounds.
+在这个本地实例上，智能体会调用全部 5 个已注册工具——全局状态、进程列表、复制状态、慢查询和 InnoDB 状态——并找出那个异常点：`performance_schema` 中一条耗时约 2001 毫秒的 `SELECT SLEEP(?)` 语句，而其他所有引擎、锁和连接指标均在正常范围内。
 
-Teardown:
+清理环境：
 
 ```bash
 docker rm -f mariadb-dev
@@ -173,33 +147,33 @@ unset OPENSRE_DEMO_STORE_DIR OPENSRE_INTEGRATIONS_STORE_PATH
 unset MARIADB_HOST MARIADB_PORT MARIADB_DATABASE MARIADB_USERNAME MARIADB_PASSWORD MARIADB_SSL
 ```
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `get_mariadb_global_status` | Global status / health counters |
-| `get_mariadb_process_list` | Current process list |
-| `get_mariadb_slow_queries` | Slow query digests from `performance_schema` |
-| `get_mariadb_innodb_status` | InnoDB engine status |
-| `get_mariadb_replication_status` | Replication / slave status |
+| `get_mariadb_global_status` | 全局状态 / 健康计数器 |
+| `get_mariadb_process_list` | 当前进程列表 |
+| `get_mariadb_slow_queries` | 来自 `performance_schema` 的慢查询摘要 |
+| `get_mariadb_innodb_status` | InnoDB 引擎状态 |
+| `get_mariadb_replication_status` | 复制 / 从库（slave）状态 |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify mariadb
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **Connection refused** | Check host, port, firewall |
-| **SSL errors** | Confirm `MARIADB_SSL` matches server TLS config (default is on) |
-| **Slow queries empty** | Enable `performance_schema` and grant SELECT |
-| **Replication empty** | Expected on standalone primary |
+| **连接被拒绝** | 检查主机、端口、防火墙 |
+| **SSL 错误** | 确认 `MARIADB_SSL` 与服务器 TLS 配置一致（默认开启） |
+| **慢查询为空** | 启用 `performance_schema` 并授予 SELECT 权限 |
+| **复制信息为空** | 单机主节点上属预期行为 |
 
-## Security
+## 安全
 
-- Use a dedicated read-only user.
-- Keep TLS enabled (`MARIADB_SSL=true`) in production.
-- Store credentials out of source control.
+- 使用专用的只读用户。
+- 在生产环境中保持 TLS 开启（`MARIADB_SSL=true`）。
+- 将凭据保存在版本控制之外。

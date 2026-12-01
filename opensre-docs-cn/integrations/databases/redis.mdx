@@ -1,27 +1,27 @@
 ---
 title: "Redis"
-description: "Connect Redis so OpenSRE can diagnose cache, queue, and session issues during incidents"
+description: "连接 Redis，让 OpenSRE 在事件期间诊断缓存、队列和会话问题"
 ---
 
-## Overview
+## 概述
 
-OpenSRE uses Redis diagnostics to investigate cache and key-value store alerts — checking memory pressure and eviction rates, surfacing slow commands, monitoring replication lag, and inspecting key counts and TTLs. Works with Redis 5+ and compatible servers such as Valkey.
+OpenSRE 使用 Redis 诊断来排查缓存和键值（key-value）存储告警——检查内存压力和逐出（eviction）速率、呈现慢命令、监控复制延迟，并检查键数量和 TTL。支持 Redis 5+ 及 Valkey 等兼容服务器。
 
-## Prerequisites
+## 前置条件
 
-- Redis 5.0+ (or Valkey)
-- Network access from the OpenSRE environment to your Redis instance
-- Credentials, if authentication (`requirepass` or ACLs) is enabled
+- Redis 5.0+（或 Valkey）
+- OpenSRE 环境到 Redis 实例的网络访问
+- 如果启用了身份验证（`requirepass` 或 ACL），则需要凭据
 
-## Setup
+## 设置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup redis
 ```
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 REDIS_HOST=localhost
@@ -32,16 +32,16 @@ REDIS_DATABASE=0
 REDIS_SSL=false
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 描述 |
 | --- | --- | --- |
-| `REDIS_HOST` | — | **Required.** Redis hostname or IP |
-| `REDIS_PORT` | `6379` | Redis port |
-| `REDIS_USERNAME` | _(empty)_ | ACL username (Redis 6+); leave blank for password-only auth |
-| `REDIS_PASSWORD` | _(empty)_ | Password (`requirepass` or ACL) |
-| `REDIS_DATABASE` | `0` | Database number to inspect |
-| `REDIS_SSL` | `false` | Connect using TLS |
+| `REDIS_HOST` | — | **必填**。Redis 主机名或 IP |
+| `REDIS_PORT` | `6379` | Redis 端口 |
+| `REDIS_USERNAME` | _（空）_ | ACL 用户名（Redis 6+）；仅密码认证时留空 |
+| `REDIS_PASSWORD` | _（空）_ | 密码（`requirepass` 或 ACL） |
+| `REDIS_DATABASE` | `0` | 要检查的数据库编号 |
+| `REDIS_SSL` | `false` | 使用 TLS 连接 |
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
 ```json
 {
@@ -64,39 +64,37 @@ REDIS_SSL=false
 }
 ```
 
-## Credentials
+## 凭据
 
-- **Password only** (`requirepass`): set `REDIS_PASSWORD` and leave `REDIS_USERNAME` blank.
-- **ACL user** (Redis 6+): set both `REDIS_USERNAME` and `REDIS_PASSWORD`.
-- **No auth**: leave both blank (development only).
+- **仅密码**（`requirepass`）：设置 `REDIS_PASSWORD`，`REDIS_USERNAME` 留空。
+- **ACL 用户**（Redis 6+）：同时设置 `REDIS_USERNAME` 和 `REDIS_PASSWORD`。
+- **无认证**：两者都留空（仅用于开发环境）。
 
-Set `REDIS_SSL=true` for managed Redis / TLS endpoints (TLS is off by default). Confirm the server has TLS enabled (for example `tls-port 6379`).
+托管 Redis / TLS 端点请设置 `REDIS_SSL=true`（TLS 默认关闭）。确认服务器已启用 TLS（例如 `tls-port 6379`）。
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 功能说明 |
 | --- | --- |
-| `get_redis_server_info` | Memory, clients, stats, eviction |
-| `get_redis_client_list` | Connected clients |
-| `get_redis_slowlog` | Slow command log |
-| `get_redis_replication` | Replication role / lag |
-| `get_redis_latency_doctor` | Latency doctor output |
-| `get_redis_list_depth` | List key depth |
-| `scan_redis_keys` | Non-blocking `SCAN` (never `KEYS`), hard-capped at 10k keys |
+| `get_redis_server_info` | 内存、客户端、统计、逐出 |
+| `get_redis_client_list` | 已连接的客户端 |
+| `get_redis_slowlog` | 慢命令日志 |
+| `get_redis_replication` | 复制角色 / 延迟 |
+| `get_redis_latency_doctor` | Latency doctor 输出 |
+| `get_redis_list_depth` | List 键深度 |
+| `scan_redis_keys` | 非阻塞 `SCAN`（绝不使用 `KEYS`），硬性上限 1 万个键 |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify redis
 ```
 
-Alias: `valkey`.
+别名：`valkey`。
 
-### Local Docker verification
+### 本地 Docker 验证
 
-Use this disposable instance to verify Redis without external credentials. The
-diagnostic settings make the slow log and latency tools return useful sample
-data; do not copy them to a production server.
+用这个一次性实例来验证 Redis，无需外部凭据。这些诊断设置能让慢日志和延迟类工具返回有用的示例数据；不要把它们照搬到生产服务器。
 
 ```bash
 docker run --rm --detach --name opensre-redis \
@@ -108,7 +106,7 @@ docker run --rm --detach --name opensre-redis \
   --enable-debug-command yes
 ```
 
-Wait for Redis, then seed two keys and one latency event:
+等待 Redis 就绪，然后写入两个键和一个延迟事件：
 
 ```bash
 until docker exec opensre-redis redis-cli ping; do sleep 1; done
@@ -117,53 +115,49 @@ docker exec opensre-redis redis-cli SET opensre:service:status degraded EX 3600
 docker exec opensre-redis redis-cli DEBUG SLEEP 0.02
 ```
 
-From a source checkout, configure the local connection with
-`uv run opensre integrations setup redis` and use these answers:
+从源码检出目录出发，用 `uv run opensre integrations setup redis` 配置本地连接，并按下列内容回答：
 
-| Prompt | Answer |
+| 提示 | 回答 |
 | --- | --- |
-| Host | `127.0.0.1` |
-| Port | `6379` |
-| Username | leave blank |
-| Password | leave blank |
-| Database number | `0` |
-| Use TLS | `false` |
+| 主机 | `127.0.0.1` |
+| 端口 | `6379` |
+| 用户名 | 留空 |
+| 密码 | 留空 |
+| 数据库编号 | `0` |
+| 是否使用 TLS | `false` |
 
-Verify the connection:
+验证连接：
 
 ```bash
 uv run opensre integrations verify redis
 ```
 
-The result should report a successful connection to Redis 7 on database 0. To
-exercise `scan_redis_keys` through an agent turn, run:
+结果应显示已成功连接到数据库 0 上的 Redis 7。要通过一次智能体（agent）对话实际检验 `scan_redis_keys`，运行：
 
 ```bash
 uv run opensre ask --allowed-tool scan_redis_keys \
   "Use scan_redis_keys with pattern opensre:* and sample_limit 10. Report each key's type and TTL."
 ```
 
-The result should include the `opensre:jobs` list and the expiring
-`opensre:service:status` string. Stop the disposable instance when finished:
+结果应包含 `opensre:jobs` 列表和带过期时间的 `opensre:service:status` 字符串。完成后停止这个一次性实例：
 
 ```bash
 docker stop opensre-redis
 ```
 
-This local instance has no password. It binds only to loopback, and the recipe
-does not write a secret to the repository.
+这个本地实例没有密码。它只绑定到 loopback，且这套方案不会向仓库写入任何密钥。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **Connection refused** | Check host, port, firewall |
-| **NOAUTH / WRONGPASS** | Set password and optional ACL username |
-| **TLS handshake failed** | Set `REDIS_SSL=true` for TLS endpoints |
-| **Key scan truncated** | Expected at 10k keys — narrow the pattern |
+| **连接被拒绝** | 检查主机、端口、防火墙 |
+| **NOAUTH / WRONGPASS** | 设置密码和可选的 ACL 用户名 |
+| **TLS 握手失败** | TLS 端点请设置 `REDIS_SSL=true` |
+| **键扫描被截断** | 达到 1 万个键上限属预期行为——缩小 pattern 范围 |
 
-## Security
+## 安全
 
-- Prefer ACL users with least privilege over `requirepass` as root.
-- Enable TLS for managed / production Redis.
-- Store credentials out of source control.
+- 优先使用具最小权限的 ACL 用户，而不是把 `requirepass` 当作唯一认证手段。
+- 为托管 / 生产 Redis 启用 TLS。
+- 凭据不要提交到版本控制。

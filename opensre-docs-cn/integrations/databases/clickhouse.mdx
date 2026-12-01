@@ -1,23 +1,23 @@
 ---
 title: "ClickHouse"
-description: "Connect ClickHouse so OpenSRE can inspect query activity and system health"
+description: "连接 ClickHouse，让 OpenSRE 能够查看查询活动与系统健康状况"
 ---
 
-## Overview
+## 概述
 
-OpenSRE queries ClickHouse system tables to surface query activity and system health — helping diagnose database performance issues. Uses the HTTP client (`clickhouse_connect`). All operations are read-only with result caps.
+OpenSRE 查询 ClickHouse 系统表以呈现查询活动和系统健康状况——帮助诊断数据库性能问题。使用 HTTP 客户端（`clickhouse_connect`）。所有操作均为只读，且结果数量有上限。
 
-## Prerequisites
+## 前置条件
 
-- ClickHouse 21.x or later
-- Network access from the OpenSRE environment to your ClickHouse instance
-- A user with read access to system tables
+- ClickHouse 21.x 或更高版本
+- OpenSRE 环境到 ClickHouse 实例的网络访问
+- 一个对系统表拥有读取权限的用户
 
-## Setup
+## 设置
 
-There is no dedicated `opensre integrations setup clickhouse` wizard today. Configure via environment variables or the persistent store, then verify.
+目前没有专门的 `opensre integrations setup clickhouse` 向导。请先通过环境变量或持久化存储完成配置，然后再验证。
 
-### Option 1: Environment variables
+### 方式 1：环境变量
 
 ```bash
 CLICKHOUSE_HOST=your-clickhouse-host
@@ -25,19 +25,19 @@ CLICKHOUSE_PORT=8123
 CLICKHOUSE_DATABASE=default
 CLICKHOUSE_USER=default
 CLICKHOUSE_PASSWORD=your-password
-CLICKHOUSE_SECURE=false   # set to true for HTTPS
+CLICKHOUSE_SECURE=false   # 设为 true 以使用 HTTPS
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 描述 |
 | --- | --- | --- |
-| `CLICKHOUSE_HOST` | — | **Required.** ClickHouse hostname or IP |
-| `CLICKHOUSE_PORT` | `8123` | HTTP(S) port (8123 for HTTP, 8443 for HTTPS) |
-| `CLICKHOUSE_DATABASE` | `default` | Default database |
-| `CLICKHOUSE_USER` | `default` | Username |
-| `CLICKHOUSE_PASSWORD` | — | Password |
-| `CLICKHOUSE_SECURE` | `false` | Use HTTPS (`true`/`false`) |
+| `CLICKHOUSE_HOST` | — | **必填**。ClickHouse 主机名或 IP |
+| `CLICKHOUSE_PORT` | `8123` | HTTP(S) 端口（HTTP 用 8123，HTTPS 用 8443） |
+| `CLICKHOUSE_DATABASE` | `default` | 默认数据库 |
+| `CLICKHOUSE_USER` | `default` | 用户名 |
+| `CLICKHOUSE_PASSWORD` | — | 密码 |
+| `CLICKHOUSE_SECURE` | `false` | 是否使用 HTTPS（`true`/`false`） |
 
-### Option 2: Persistent store
+### 方式 2：持久化存储
 
 ```json
 {
@@ -60,9 +60,9 @@ CLICKHOUSE_SECURE=false   # set to true for HTTPS
 }
 ```
 
-## Credentials
+## 凭据
 
-### Creating a read-only user
+### 创建只读用户
 
 ```sql
 CREATE USER opensre_readonly IDENTIFIED BY 'secure-password';
@@ -70,22 +70,22 @@ GRANT SELECT ON system.* TO opensre_readonly;
 GRANT SELECT ON default.* TO opensre_readonly;
 ```
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 功能说明 |
 | --- | --- |
-| `get_clickhouse_system_health` | Metrics for connections, queries, replica status, uptime |
-| `get_clickhouse_query_activity` | Recent slow / failed queries from `system.query_log` |
+| `get_clickhouse_system_health` | 连接数、查询数、副本状态、运行时长等指标 |
+| `get_clickhouse_query_activity` | 来自 `system.query_log` 的近期慢查询 / 失败查询 |
 
-Tools require `connection_verified` after a successful verify.
+工具要求在验证成功后处于 `connection_verified` 状态。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify clickhouse
 ```
 
-Expected output:
+预期输出：
 
 ```
 Service: clickhouse
@@ -93,17 +93,17 @@ Status: passed
 Detail: Connected to ClickHouse 23.8.1; database: default
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **Connection refused** | Check host, port, and firewall. Use port `8443` with `CLICKHOUSE_SECURE=true` |
-| **Authentication failed** | Verify username and password |
-| **SSL error** | Set `CLICKHOUSE_SECURE=true` and use port `8443` |
-| **Access denied on system tables** | Grant `SELECT ON system.*` to the OpenSRE user |
+| **连接被拒绝** | 检查主机、端口和防火墙。使用 `CLICKHOUSE_SECURE=true` 时端口用 `8443` |
+| **身份验证失败** | 核对用户名和密码 |
+| **SSL 错误** | 设置 `CLICKHOUSE_SECURE=true` 并使用端口 `8443` |
+| **系统表访问被拒绝** | 向 OpenSRE 用户授予 `SELECT ON system.*` |
 
-## Security
+## 安全
 
-- Create a **dedicated read-only user** with access only to `system.*` and the databases OpenSRE needs.
-- Use **HTTPS** (`CLICKHOUSE_SECURE=true`) in production.
-- Store credentials in `.env` or your secret manager — not in source control.
+- 创建一个**专用的只读用户**，仅授予 `system.*` 以及 OpenSRE 所需数据库的访问权限。
+- 在生产环境中使用 **HTTPS**（`CLICKHOUSE_SECURE=true`）。
+- 将凭据存储在 `.env` 或你的密钥管理服务中——不要提交到版本控制。

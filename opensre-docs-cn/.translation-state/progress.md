@@ -36,8 +36,8 @@
 | B10 | cloud×14（两个子代理各 7） | ✅（14 文件全译 170 标题；页内锚点改写 4 处（aws #setup→#配置、cloudwatch #iam-permissions→#iam-权限、eks #kubernetes-access→#kubernetes-访问权限、helm #advanced→#进阶）；1 处 CJK 粗体闭合修复（helm L11）；跨页链接未动待 B15；映射 14 份） |
 | B11 | code×12（两个子代理各 6） | ✅（12 文件全译 124 标题；页内锚点 0；1 处跨页锚点提前回修（github-actions → github #故障排查，目标已译）；映射 12 份） |
 | B12 | collaboration×4 + messaging×9 | ✅（13 文件全译 165 标题；页内锚点改写 1 处（buzz #step-4-enable-two-way-chat→#步骤-4启用双向聊天）；CJK 粗体闭合修复 4 处（rocketchat×2、telegram、twilio-sms）；映射 13 份） |
-| B13 | databases×14（两个子代理各 7） | ⬜ |
-| B14 | workflows×6 + snippets×3 | ⬜ |
+| B13 | databases×14（两个子代理各 7） | ✅（14 文件全译 169 标题；页内锚点改写 2 处（neon #postgres-diagnostics-on-neon→#neon-上的-postgres-诊断、#remote-sync-to-neon-object-storage→#远程同步到-neon-object-storage）；映射 14 份） |
+| B14 | workflows×6 + snippets×3 | ⬜（snippets 部分已完成：snippet-intro.mdx 全译、code-preview.mdx UI 文案 2 处、checkout-high-latency.md 判定样例资产保持英文（正文以其上游 GitHub URL 为引用示例；非导航页不渲染）；映射 3 份；workflows×6 待译） |
 | B15 | 终检（残留/锚点三轮回修/字面**）+ README + prefix 冒烟 + 阶段 C 五处同步 | ⬜ |
 
 ## 已译文件清单

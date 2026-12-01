@@ -1,64 +1,64 @@
 ---
 title: "OpenSearch / Elasticsearch"
-description: "Connect OpenSearch or Elasticsearch so OpenSRE can search application logs and analytics indices"
+description: "连接 OpenSearch 或 Elasticsearch，让 OpenSRE 搜索应用日志和分析索引"
 ---
 
-## Overview
+## 概览
 
-OpenSRE queries OpenSearch (or Elasticsearch) to retrieve application logs, error events, and analytics records — pulling concrete log lines into its answers alongside metrics and traces from your other observability tools.
+OpenSRE 通过查询 OpenSearch（或 Elasticsearch）来获取应用日志、错误事件和分析记录——把具体的日志行与来自其他可观测性工具的指标和追踪（trace）一并纳入它的回答。
 
-For Amazon OpenSearch Service (AWS ES) domain specifics, see also [AWS Elasticsearch](/integrations/databases/elasticsearch).
+关于 Amazon OpenSearch Service（AWS ES）域（domain）的细节，另见 [AWS Elasticsearch](/integrations/databases/elasticsearch)。
 
-## Prerequisites
+## 前提条件
 
-- OpenSearch 1.x/2.x or Elasticsearch 7.x/8.x reachable from the machine running OpenSRE
-- The cluster URL (e.g. `https://my-cluster.us-east-1.es.amazonaws.com`)
-- Credentials for one of:
-  - HTTP Basic Auth (username and password) — typical for self-hosted OpenSearch
-  - API key — typical for Elastic Cloud
-  - No auth — only when the cluster has the security plugin disabled
+- 运行 OpenSRE 的机器可以访问的 OpenSearch 1.x/2.x 或 Elasticsearch 7.x/8.x
+- 集群 URL（例如 `https://my-cluster.us-east-1.es.amazonaws.com`）
+- 以下任一方式的凭据：
+  - HTTP Basic Auth（用户名和密码）——自托管（self-hosted）OpenSearch 的典型方式
+  - API key——Elastic Cloud 的典型方式
+  - 无身份验证——仅当集群禁用了 security 插件时
 
-OpenSearch authenticates clients via Basic Auth by default; the security plugin does not natively issue API keys ([opensearch-project/security#4009](https://github.com/opensearch-project/security/issues/4009)). Most self-hosted clusters use Basic Auth.
+OpenSearch 默认通过 Basic Auth 对客户端进行身份验证；security 插件原生并不支持签发 API key（[opensearch-project/security#4009](https://github.com/opensearch-project/security/issues/4009)）。大多数自托管集群使用 Basic Auth。
 
-## Setup
+## 设置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup opensearch
 ```
 
-Pick **OpenSearch / Elasticsearch**. Choose auth mode: **Username + Password**, **API key**, or **None**.
+选择 **OpenSearch / Elasticsearch**。选择身份验证方式：**Username + Password**（用户名 + 密码）、**API key** 或 **None**（无）。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 OPENSEARCH_URL=https://my-cluster.example.com
 
-# Basic Auth (typical for self-hosted OpenSearch)
+# Basic Auth（自托管 OpenSearch 的典型方式）
 OPENSEARCH_USERNAME=admin
 OPENSEARCH_PASSWORD=secret
 
-# API key (typical for Elastic Cloud — use instead of username/password)
+# API key（Elastic Cloud 的典型方式——用它替代用户名/密码）
 OPENSEARCH_API_KEY=your-api-key
 
-# Optional
+# 可选
 OPENSEARCH_INDEX_PATTERN=*
 OPENSEARCH_MAX_RESULTS=
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENSEARCH_URL` | — | **Required.** Base URL of your cluster |
-| `OPENSEARCH_USERNAME` | — | Basic auth username |
-| `OPENSEARCH_PASSWORD` | — | Basic auth password |
-| `OPENSEARCH_API_KEY` | — | API key (`Authorization: ApiKey …`) |
-| `OPENSEARCH_INDEX_PATTERN` | `*` | Default index pattern |
-| `OPENSEARCH_MAX_RESULTS` | — | Optional result cap |
+| `OPENSEARCH_URL` | — | **必填**。集群的基础 URL |
+| `OPENSEARCH_USERNAME` | — | Basic auth 用户名 |
+| `OPENSEARCH_PASSWORD` | — | Basic auth 密码 |
+| `OPENSEARCH_API_KEY` | — | API key（`Authorization: ApiKey …`） |
+| `OPENSEARCH_INDEX_PATTERN` | `*` | 默认索引模式（index pattern） |
+| `OPENSEARCH_MAX_RESULTS` | — | 可选的结果数量上限 |
 
-Use API key **or** basic auth, not both — verify rejects both set together. If only one of username/password is set, no `Authorization` header is emitted.
+使用 API key **或** basic auth，二者不可同时使用——两者同时设置时 verify 会拒绝。如果用户名/密码只设置了其中一个，则不会发出 `Authorization` 头。
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
 ```json
 {
@@ -78,11 +78,11 @@ Use API key **or** basic auth, not both — verify rejects both set together. If
 }
 ```
 
-## Credentials
+## 凭据
 
-Prefer a dedicated read-only user (or API key) scoped to the indices OpenSRE should search. For AWS ES, use fine-grained access control with an internal user — see [AWS Elasticsearch](/integrations/databases/elasticsearch).
+建议使用作用域限定在 OpenSRE 需要搜索的索引上的专用只读用户（或 API key）。对于 AWS ES，请使用细粒度访问控制并配合内部用户——参见 [AWS Elasticsearch](/integrations/databases/elasticsearch)。
 
-### Quick local test with Docker
+### 用 Docker 快速本地测试
 
 ```bash
 docker run -d --name opensearch-dev -p 127.0.0.1:9201:9200 \
@@ -99,7 +99,7 @@ until curl -sf -o /dev/null http://localhost:9201; do
 done
 ```
 
-Seed the index with an error **and** a non-error log line — both are needed to match the two-record output shown below. The tools sort on `@timestamp`, so use that field name, not `timestamp`:
+向索引写入一条错误**和**一条非错误的日志行——两者都需要，才能与下文展示的两条记录输出匹配。这些工具按 `@timestamp` 排序，所以请使用这个字段名，而不是 `timestamp`：
 
 ```bash
 curl -sf -X POST "http://localhost:9201/logs-app/_doc" -H "Content-Type: application/json" -d '{
@@ -121,7 +121,7 @@ curl -sf -X POST "http://localhost:9201/logs-app/_refresh" > /dev/null || { echo
 export OPENSEARCH_URL="http://localhost:9201"
 ```
 
-Verify:
+运行验证：
 
 ```bash
 opensre integrations verify opensearch
@@ -133,61 +133,57 @@ opensearch │ local env │ ✓ passed │ Configured for OpenSearch at
            │           │          │ http://localhost:9201.
 ```
 
-Register the local instance through the supported setup flow:
+通过受支持的 setup 流程注册本地实例：
 
 ```bash
 opensre integrations setup opensearch
 ```
 
-Now ask the agent about the seeded index:
+现在就预置的索引向智能体（agent）提问：
 
 ```bash
 opensre
 ```
 
-Ask: *Is payment-service throwing connection timeout errors calling billing-api? Check the logs.*
+提问：*payment-service 调用 billing-api 时是否抛出了连接超时错误？查一下日志。*
 
-Against this exact seeded index the agent finds the seeded error via
-`query_elasticsearch_logs` (one payment-service timeout, zero billing-api logs
-across the window) and concludes billing-api is not serving traffic. It didn't
-need `query_opensearch_analytics` here — both tools share the same credentials
-and index, so either is reachable from the same setup.
+在这个预置索引上，智能体通过 `query_elasticsearch_logs` 找到了预置的错误（时间窗口内有一条 payment-service 超时、零条 billing-api 日志），并得出 billing-api 没有在处理流量的结论。这里它不需要用到 `query_opensearch_analytics`——两个工具共享相同的凭据和索引，因此在同一套配置下两者都可用。
 
-Teardown:
+清理：
 
 ```bash
 docker rm -f opensearch-dev
 ```
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `query_opensearch_analytics` | Search analytics / log indices |
-| `query_elasticsearch_logs` | Log lines matching a query in a time range, plus error-like lines |
+| `query_opensearch_analytics` | 搜索分析 / 日志索引 |
+| `query_elasticsearch_logs` | 时间范围内匹配查询的日志行，外加类似错误的行 |
 
-Both become available once the `opensearch` integration is configured.
+配置好 `opensearch` 集成后，两个工具均可用。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify opensearch
 ```
 
-CLI verify is a **configuration-coherence** check (URL + XOR auth). Onboard may also call `GET /_cluster/health` for live feedback.
+CLI verify 是一项**配置一致性**检查（URL 加上互斥（XOR）的身份验证配置）。Onboard 也可能调用 `GET /_cluster/health` 来获取实时反馈。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **Both API key and basic auth set** | Clear one method — verify rejects both |
-| **403 Forbidden on AWS ES** | Enable fine-grained access control; use internal user/password (not IAM SigV4) |
-| **No tools in plan** | Confirm verify passes and sources include opensearch |
-| **Empty results** | Check `OPENSEARCH_INDEX_PATTERN` and index permissions |
-| **Agent asks you to re-run setup** | No cluster URL is saved, or the cluster refused the saved credentials. Run `opensre integrations setup opensearch` again |
+| **同时设置了 API key 和 basic auth** | 清除其中一种——两者并存时 verify 会拒绝 |
+| **AWS ES 上出现 403 Forbidden** | 启用细粒度访问控制；使用内部用户的用户名/密码（而非 IAM SigV4） |
+| **计划（plan）中没有工具** | 确认 verify 通过，且 sources 中包含 opensearch |
+| **结果为空** | 检查 `OPENSEARCH_INDEX_PATTERN` 和索引权限 |
+| **智能体要求你重新运行 setup** | 没有保存集群 URL，或集群拒绝了已保存的凭据。请再次运行 `opensre integrations setup opensearch` |
 
-## Security
+## 安全
 
-- Prefer least-privilege read users / API keys.
-- Do not use the master user for OpenSRE.
-- Store credentials out of source control.
+- 优先使用最小权限的只读用户 / API key。
+- 不要把 master 用户用于 OpenSRE。
+- 将凭据保存在版本控制之外。

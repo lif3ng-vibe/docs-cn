@@ -1,29 +1,29 @@
 ---
 title: "PostgreSQL"
-description: "Connect PostgreSQL so OpenSRE can diagnose database issues"
+description: "连接 PostgreSQL，让 OpenSRE 能够诊断数据库问题"
 ---
 
-## Overview
+## 概述
 
-OpenSRE uses PostgreSQL diagnostics to investigate database issues — checking server health, surfacing slow queries, monitoring replication status, and analyzing table statistics. All queries are read-only SELECTs.
+OpenSRE 使用 PostgreSQL 诊断来排查数据库问题——检查服务器健康状况、呈现慢查询、监控复制状态并分析表统计信息。所有查询均为只读 SELECT。
 
-## Prerequisites
+## 前置条件
 
-- PostgreSQL 10+ (12+ recommended for full `pg_stat_statements` support)
-- Network access from the OpenSRE environment to your PostgreSQL instance
-- A read-only user with access to system views
+- PostgreSQL 10+（要完整支持 `pg_stat_statements`，建议 12+）
+- OpenSRE 环境到 PostgreSQL 实例的网络访问
+- 一个能访问系统视图的只读用户
 
-## Setup
+## 设置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup postgresql
 ```
 
-Provide your host, database, and credentials when prompted.
+在提示时提供主机、数据库和凭据。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 POSTGRESQL_HOST=your-postgresql-host
@@ -31,19 +31,19 @@ POSTGRESQL_PORT=5432
 POSTGRESQL_DATABASE=your-database
 POSTGRESQL_USERNAME=opensre_readonly
 POSTGRESQL_PASSWORD=your-password
-POSTGRESQL_SSL_MODE=prefer   # prefer, require, or disable
+POSTGRESQL_SSL_MODE=prefer   # prefer、require 或 disable
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 描述 |
 | --- | --- | --- |
-| `POSTGRESQL_HOST` | — | **Required.** PostgreSQL hostname or IP |
-| `POSTGRESQL_PORT` | `5432` | PostgreSQL port |
-| `POSTGRESQL_DATABASE` | — | **Required.** Target database |
-| `POSTGRESQL_USERNAME` | `postgres` | Username |
-| `POSTGRESQL_PASSWORD` | _(empty)_ | Password |
-| `POSTGRESQL_SSL_MODE` | `prefer` | libpq SSL mode: `prefer`, `require`, or `disable` |
+| `POSTGRESQL_HOST` | — | **必填**。PostgreSQL 主机名或 IP |
+| `POSTGRESQL_PORT` | `5432` | PostgreSQL 端口 |
+| `POSTGRESQL_DATABASE` | — | **必填**。目标数据库 |
+| `POSTGRESQL_USERNAME` | `postgres` | 用户名 |
+| `POSTGRESQL_PASSWORD` | _（空）_ | 密码 |
+| `POSTGRESQL_SSL_MODE` | `prefer` | libpq SSL 模式：`prefer`、`require` 或 `disable` |
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
 ```json
 {
@@ -66,9 +66,9 @@ POSTGRESQL_SSL_MODE=prefer   # prefer, require, or disable
 }
 ```
 
-## Credentials
+## 凭据
 
-### Creating a read-only user
+### 创建只读用户
 
 ```sql
 CREATE USER opensre_readonly WITH PASSWORD 'secure-password';
@@ -80,25 +80,25 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO opensre_readonly;
 ```
 
 <Info>
-`pg_monitor` (PostgreSQL 10+) grants read access to monitoring views including `pg_stat_activity`, `pg_stat_replication`, and `pg_stat_statements` without superuser privileges.
+`pg_monitor`（PostgreSQL 10+）无需超级用户权限，即可授予对 `pg_stat_activity`、`pg_stat_replication`、`pg_stat_statements` 等监控视图的读取权限。
 </Info>
 
-### Enabling slow query tracking
+### 启用慢查询跟踪
 
-Add to `postgresql.conf`:
+添加到 `postgresql.conf`：
 
 ```ini
 shared_preload_libraries = 'pg_stat_statements'
 pg_stat_statements.track = all
 ```
 
-Restart PostgreSQL, then:
+重启 PostgreSQL，然后执行：
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
 ```
 
-### Quick local test with Docker
+### 使用 Docker 进行快速本地测试
 
 ```bash
 docker run -d --name postgres-dev -p 127.0.0.1:5433:5432 \
@@ -130,7 +130,7 @@ export POSTGRESQL_PASSWORD=verifypass
 export POSTGRESQL_SSL_MODE=disable
 ```
 
-Verify:
+验证：
 
 ```bash
 opensre integrations verify postgresql
@@ -142,29 +142,26 @@ postgresql │ local env │ ✓ passed │ Connected to PostgreSQL 16.15
            │           │          │ target database: app_db.
 ```
 
-Use a temporary integration-store path so saved integrations cannot override the demo environment variables:
+使用一个临时的集成存储（integration store）路径，避免已保存的集成覆盖演示用的环境变量：
 
 ```bash
 export OPENSRE_DEMO_STORE_DIR="$(mktemp -d /tmp/opensre-postgresql-demo.XXXXXX)"
 export OPENSRE_INTEGRATIONS_STORE_PATH="$OPENSRE_DEMO_STORE_DIR/integrations.json"
 ```
 
-The file does not need to exist. OpenSRE treats the missing temporary store as empty and resolves PostgreSQL from the exported variables above.
+该文件不需要存在。OpenSRE 会把缺失的临时存储视为空，并从上面导出的变量解析 PostgreSQL 连接。
 
-Now ask the agent about the slow query:
+现在向智能体（agent）询问慢查询的情况：
 
 ```bash
 opensre
 ```
 
-Ask: *Does the app_db PostgreSQL instance have any slow queries?*
+询问：*app_db 这个 PostgreSQL 实例有慢查询吗？*
 
-Against this exact local instance the agent calls all 6 registered tools — slow
-queries, server status, current queries, lock status, table stats, and replication
-status — and correctly identifies the intentional `SELECT pg_sleep($1)` call
-(~2016 ms average) as the only slow query, with every other health indicator normal.
+在这个完全相同的本地实例上，智能体会调用全部 6 个已注册的工具——慢查询、服务器状态、当前查询、锁状态、表统计和复制状态——并正确地把故意写入的 `SELECT pg_sleep($1)` 调用（平均约 2016 ms）识别为唯一的慢查询，其他所有健康指标均保持正常。
 
-Teardown:
+清理：
 
 ```bash
 docker rm -f postgres-dev
@@ -174,24 +171,24 @@ unset POSTGRESQL_HOST POSTGRESQL_PORT POSTGRESQL_DATABASE
 unset POSTGRESQL_USERNAME POSTGRESQL_PASSWORD POSTGRESQL_SSL_MODE
 ```
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 功能说明 |
 | --- | --- |
-| `get_postgresql_server_status` | Version, uptime, connection counts, commit/rollback rates, buffer cache hit ratio |
-| `get_postgresql_current_queries` | Active queries longer than a threshold (default 1s), with PID, user, wait event, truncated SQL |
-| `get_postgresql_slow_queries` | Highest mean execution time from `pg_stat_statements` (needs the extension) |
-| `get_postgresql_table_stats` | Per-table insert/update/delete/live/dead tuples, scan ratios, vacuum/analyze times, sizes |
-| `get_postgresql_lock_status` | Lock / blocking information |
-| `get_postgresql_replication_status` | Primary vs replica (`pg_is_in_recovery()`), WAL position, per-replica lag |
+| `get_postgresql_server_status` | 版本、运行时长、连接数、commit/rollback 速率、缓冲区缓存命中率 |
+| `get_postgresql_current_queries` | 超过阈值（默认 1 秒）的活动查询，含 PID、用户、等待事件、截断后的 SQL |
+| `get_postgresql_slow_queries` | 来自 `pg_stat_statements` 的平均执行时间最高的查询（需要该扩展） |
+| `get_postgresql_table_stats` | 每张表的 insert/update/delete/live/dead 元组数、扫描比例、vacuum/analyze 时间、大小 |
+| `get_postgresql_lock_status` | 锁 / 阻塞信息 |
+| `get_postgresql_replication_status` | 主库与副本（`pg_is_in_recovery()`）、WAL 位置、各副本的延迟 |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify postgresql
 ```
 
-Alias: `postgres`. Expected output:
+别名：`postgres`。预期输出：
 
 ```
 Service: postgresql
@@ -199,21 +196,21 @@ Status: passed
 Detail: Connected to PostgreSQL 16.1; target database: application_db
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **Connection refused** | Check host, port, firewall, `listen_addresses`, and `pg_hba.conf` |
-| **Authentication failed** | Confirm username/password and `pg_hba.conf` auth method (`md5`, `scram-sha-256`) |
-| **SSL error** | Try `POSTGRESQL_SSL_MODE=disable` or `require` |
-| **Permission denied on pg_stat_activity** | Grant `pg_monitor` to the OpenSRE user |
-| **pg_stat_statements not found** | Add to `shared_preload_libraries`, restart, then `CREATE EXTENSION` |
-| **Replication shows replica, not primary** | Expected — connect to the primary for lag details |
+| **连接被拒绝** | 检查主机、端口、防火墙、`listen_addresses` 和 `pg_hba.conf` |
+| **身份验证失败** | 确认用户名/密码以及 `pg_hba.conf` 中的认证方式（`md5`、`scram-sha-256`） |
+| **SSL 错误** | 尝试 `POSTGRESQL_SSL_MODE=disable` 或 `require` |
+| **pg_stat_activity 权限被拒绝** | 向 OpenSRE 用户授予 `pg_monitor` |
+| **未找到 pg_stat_statements** | 添加到 `shared_preload_libraries`，重启，然后执行 `CREATE EXTENSION` |
+| **复制状态显示的是副本而非主库** | 属预期行为——连接主库即可查看延迟详情 |
 
-## Security
+## 安全
 
-- Use a **dedicated read-only user** with `pg_monitor` — avoid superuser credentials.
-- Enable **SSL** (`POSTGRESQL_SSL_MODE=require`) in production.
-- Prefer `scram-sha-256` in `pg_hba.conf`.
-- Store credentials in `.env` or your secret manager — not in source control.
-- Rotate credentials periodically.
+- 使用带 `pg_monitor` 的**专用只读用户**——避免使用超级用户凭据。
+- 在生产环境中启用 **SSL**（`POSTGRESQL_SSL_MODE=require`）。
+- 在 `pg_hba.conf` 中优先使用 `scram-sha-256`。
+- 将凭据存储在 `.env` 或你的密钥管理服务中——不要提交到版本控制。
+- 定期轮换凭据。

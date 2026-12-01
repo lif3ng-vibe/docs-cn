@@ -1,36 +1,36 @@
 ---
 title: "Supabase"
-description: "Connect Supabase so OpenSRE can diagnose database, API, and authentication issues during incidents"
+description: "连接 Supabase，让 OpenSRE 在事件期间诊断数据库、API 和身份验证问题"
 ---
 
-## Overview
+## 概览
 
-When something goes wrong with your Supabase-backed database, APIs, or authentication flows, OpenSRE can use your project configuration to investigate issues, inspect resources, and gather operational insights.
+当基于 Supabase 的数据库、API 或身份验证流程出现问题时，OpenSRE 可以使用你的项目配置来调查问题、检查资源并收集运维洞察。
 
-## Prerequisites
+## 前提条件
 
-- A Supabase project
-- Your Supabase Project URL
-- A Supabase Service Role Key
-- Permissions to access project resources
+- 一个 Supabase 项目
+- 你的 Supabase Project URL
+- 一个 Supabase Service Role Key
+- 访问项目资源的权限
 
-## Setup
+## 设置
 
-There is no dedicated `opensre integrations setup supabase` wizard today. Configure via environment variables or the persistent store, then verify.
+目前没有专门的 `opensre integrations setup supabase` 向导。请通过环境变量或持久化存储进行配置，然后再验证。
 
-### Option 1: Environment variables
+### 方式 1：环境变量
 
 ```bash
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_SERVICE_KEY=your_service_role_key
 ```
 
-| Variable | Description |
+| 变量 | 说明 |
 | --- | --- |
-| `SUPABASE_URL` | Supabase project URL |
+| `SUPABASE_URL` | Supabase 项目 URL |
 | `SUPABASE_SERVICE_KEY` | Supabase service role key |
 
-### Option 2: Persistent store
+### 方式 2：持久化存储
 
 ```json
 {
@@ -49,32 +49,32 @@ SUPABASE_SERVICE_KEY=your_service_role_key
 }
 ```
 
-## Credentials
+## 凭据
 
-1. Log in to Supabase
-2. Open your project
-3. Navigate to **Settings** → **API**
-4. Copy the **Project URL**
-5. Copy the **Service Role Key** (not the anon key)
+1. 登录 Supabase
+2. 打开你的项目
+3. 导航到 **Settings**（设置）→ **API**
+4. 复制 **Project URL**（项目 URL）
+5. 复制 **Service Role Key**（服务角色密钥，而不是 anon key）
 
 <Info>
-The Service Role Key has elevated privileges. Store it securely and never expose it in client-side applications or public repositories.
+Service Role Key 拥有提升的权限。请妥善保管，切勿在客户端应用或公开仓库中暴露它。
 </Info>
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `get_supabase_service_health` | Health of PostgREST, Auth, Storage, and other services |
-| `get_supabase_storage_buckets` | Storage buckets and config (public/private, size limits, MIME types) |
+| `get_supabase_service_health` | PostgREST、Auth、Storage 及其他服务的健康状况 |
+| `get_supabase_storage_buckets` | 存储桶（bucket）及其配置（公开/私有、大小限制、MIME 类型） |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify supabase
 ```
 
-Expected output:
+预期输出：
 
 ```
 Service: supabase
@@ -82,17 +82,17 @@ Status: passed
 Detail: Connected to Supabase project ...
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **401 Unauthorized** | Confirm the **Service Role Key** (not the anon key) is set in `SUPABASE_SERVICE_KEY` |
-| **Invalid project URL** | Use the Project URL from Settings → API (`https://your-project.supabase.co`) |
-| **Health check shows degraded service** | Check the Supabase status page and project dashboard for the affected service |
-| **Storage bucket not found** | Verify the bucket name the agent queried matches an existing bucket |
+| **401 Unauthorized** | 确认 `SUPABASE_SERVICE_KEY` 中设置的是 **Service Role Key**（而不是 anon key） |
+| **项目 URL 无效** | 使用 Settings → API 中的 Project URL（`https://your-project.supabase.co`） |
+| **健康检查显示服务降级** | 在 Supabase 状态页和项目仪表盘上查看受影响的服务 |
+| **找不到存储桶** | 核实智能体（agent）查询的桶名与现有存储桶匹配 |
 
-## Security
+## 安全
 
-- Use the **service role key** only on the server side — never in client apps or public repos.
-- Rotate the service role key if it is ever exposed.
-- Prefer a dedicated Supabase project or restricted key for OpenSRE when possible.
+- **service role key** 只能在服务端使用——绝不要用于客户端应用或公开仓库。
+- 一旦 service role key 泄露，立即轮换。
+- 尽可能为 OpenSRE 使用专用的 Supabase 项目或受限密钥。

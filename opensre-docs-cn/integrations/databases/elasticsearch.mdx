@@ -1,31 +1,31 @@
 ---
 title: "AWS Elasticsearch (AWS ES)"
-description: "Connect Amazon OpenSearch Service (AWS ES) so OpenSRE can search application logs"
+description: "连接 Amazon OpenSearch Service（AWS ES），让 OpenSRE 能够搜索应用日志"
 ---
 
-## Overview
+## 概述
 
-OpenSRE queries Amazon OpenSearch Service (formerly Amazon Elasticsearch Service, AWS ES) over its REST API to pull error logs and application events into its answers. This page covers AWS ES specifically; for self-hosted OpenSearch or Elastic Cloud, see the [OpenSearch / Elasticsearch integration](/integrations/databases/opensearch).
+OpenSRE 通过 REST API 查询 Amazon OpenSearch Service（前身为 Amazon Elasticsearch Service，AWS ES），把错误日志和应用事件拉取到它的回答中。本页专门介绍 AWS ES；如果你使用的是自托管（self-hosted）OpenSearch 或 Elastic Cloud，请参阅 [OpenSearch / Elasticsearch 集成](/integrations/databases/opensearch)。
 
-AWS ES runs the same integration as self-hosted OpenSearch: there's no separate "AWS ES" config, just an `OPENSEARCH_URL` pointed at your domain endpoint. Verify and setup use the **`opensearch`** service name.
+AWS ES 与自托管 OpenSearch 使用的是同一个集成：没有单独的"AWS ES"配置，只需把 `OPENSEARCH_URL` 指向你的域端点（domain endpoint）即可。设置和验证都使用 **`opensearch`** 这个服务名。
 
-## Prerequisites
+## 前置条件
 
-- An Amazon OpenSearch Service (AWS ES) domain
-- The domain endpoint URL (e.g. `https://search-mydomain-xxxxx.us-east-1.es.amazonaws.com`)
-- Fine-grained access control enabled on the domain, with a dedicated internal user mapped to a read-only role (the built-in `readall` role works) rather than the master user
+- 一个 Amazon OpenSearch Service（AWS ES）域
+- 域端点 URL（例如 `https://search-mydomain-xxxxx.us-east-1.es.amazonaws.com`）
+- 域上已启用细粒度访问控制（fine-grained access control），并有一个映射到只读角色（内置的 `readall` 角色即可）的专用内部用户，而不是主用户（master user）
 
-## Setup
+## 设置
 
-### Option 1: CLI setup
+### 方式 1：CLI 设置
 
 ```bash
 opensre integrations setup opensearch
 ```
 
-Pick **OpenSearch / Elasticsearch**.
+选择 **OpenSearch / Elasticsearch**。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 OPENSEARCH_URL=https://search-mydomain-xxxxx.us-east-1.es.amazonaws.com
@@ -33,45 +33,45 @@ OPENSEARCH_USERNAME=opensre-reader
 OPENSEARCH_PASSWORD=opensre-reader-password
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 描述 |
 | --- | --- | --- |
-| `OPENSEARCH_URL` | — | **Required.** Your AWS ES domain endpoint |
-| `OPENSEARCH_USERNAME` | — | Internal user mapped to a read-only role, not the master user |
-| `OPENSEARCH_PASSWORD` | — | Password for that internal user |
+| `OPENSEARCH_URL` | — | **必填**。你的 AWS ES 域端点 |
+| `OPENSEARCH_USERNAME` | — | 映射到只读角色的内部用户，而非主用户 |
+| `OPENSEARCH_PASSWORD` | — | 该内部用户的密码 |
 
-## Credentials
+## 凭据
 
-Create an internal user in fine-grained access control and map it to a read-only role (for example `readall`). Do **not** use the master user for OpenSRE.
+在细粒度访问控制中创建一个内部用户，并将其映射到只读角色（例如 `readall`）。**不要**为 OpenSRE 使用主用户。
 
-## Tools
+## 工具
 
-| Tool | What it returns |
+| 工具 | 返回内容 |
 | --- | --- |
-| `query_elasticsearch_logs` | Log lines matching a query string within a time range, plus a filtered list of lines that look like errors (matches on `error`, `exception`, `timeout`, etc.) |
+| `query_elasticsearch_logs` | 在时间范围内匹配查询字符串的日志行，以及一个筛选出的、形似错误的日志行列表（匹配 `error`、`exception`、`timeout` 等） |
 
-The tool becomes available once the `opensearch` integration is configured. Availability is gated on `sources["opensearch"]`.
+`opensearch` 集成配置完成后，该工具即可使用。可用性取决于 `sources["opensearch"]`。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify opensearch
 ```
 
-There is no separate `elasticsearch` verify target. For a local recipe (Docker container, seeded index, real tool output), see [OpenSearch / Elasticsearch → Quick local test with Docker](/integrations/databases/opensearch#quick-local-test-with-docker).
+没有单独的 `elasticsearch` 验证目标。本地操作方案（Docker 容器、预填充索引、真实工具输出）请参阅 [OpenSearch / Elasticsearch → 使用 Docker 进行快速本地测试](/integrations/databases/opensearch#quick-local-test-with-docker)。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **403 Forbidden** | Enable fine-grained access control; unsigned IAM resource-policy domains reject anonymous requests |
-| **API key auth fails** | AWS ES / OpenSearch security plugin does not natively issue API keys — use Basic Auth |
-| **Wrong service name** | Always use `opensearch` for setup/verify |
+| **403 Forbidden** | 启用细粒度访问控制；采用未签名 IAM 资源策略的域会拒绝匿名请求 |
+| **API key 验证失败** | AWS ES / OpenSearch 安全插件原生不支持签发 API key——请使用 Basic Auth |
+| **服务名错误** | 设置/验证时始终使用 `opensearch` |
 
-### Gotcha
+### 常见坑
 
-This integration also supports an `OPENSEARCH_API_KEY` (used by Elastic Cloud), but AWS ES has no equivalent: the OpenSearch security plugin doesn't natively issue API keys ([opensearch-project/security#4009](https://github.com/opensearch-project/security/issues/4009)), so Basic Auth is the only option here. It does **not** sign requests with SigV4 either.
+该集成也支持 `OPENSEARCH_API_KEY`（Elastic Cloud 使用），但 AWS ES 没有对应机制：OpenSearch 安全插件原生并不签发 API key（[opensearch-project/security#4009](https://github.com/opensearch-project/security/issues/4009)），因此这里只能使用 Basic Auth。它也**不会**使用 SigV4 对请求进行签名。
 
-## Security
+## 安全
 
-- Prefer a dedicated internal read-only user, not the master user.
-- Store credentials out of source control.
+- 优先使用专用的内部只读用户，而不是主用户。
+- 凭据不要提交到版本控制。

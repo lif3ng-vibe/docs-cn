@@ -1,27 +1,27 @@
 ---
 title: "Snowflake"
-description: "Connect Snowflake so OpenSRE can query data warehouse and investigate analytics issues"
+description: "连接 Snowflake，让 OpenSRE 查询数据仓库并调查分析问题"
 ---
 
-## Overview
+## 概览
 
-OpenSRE connects to Snowflake to help investigate analytics pipeline issues — querying warehouse metadata and query history to surface failed queries, long-running statements, and warehouse usage patterns.
+OpenSRE 连接到 Snowflake 以帮助调查分析管道问题——查询仓库元数据和查询历史，找出失败的查询、长时间运行的语句以及仓库使用模式。
 
-Authentication uses a **programmatic access token** (Bearer). A password field may appear in config schemas but is ignored at runtime — `SNOWFLAKE_TOKEN` is required.
+身份验证使用**编程访问令牌（programmatic access token）**（Bearer）。配置结构中可能出现 password 字段，但运行时会忽略它——必须提供 `SNOWFLAKE_TOKEN`。
 
-## Prerequisites
+## 前提条件
 
-- A Snowflake account (trial or production)
-- A configured warehouse
-- A programmatic access token for API authentication
-- A database and schema to query
-- Network access from your OpenSRE environment to Snowflake
+- 一个 Snowflake 账户（试用或生产）
+- 一个已配置的仓库（warehouse）
+- 一个用于 API 身份验证的编程访问令牌
+- 要查询的数据库和 schema
+- OpenSRE 环境可以访问 Snowflake 的网络
 
-## Setup
+## 设置
 
-There is no dedicated `opensre integrations setup snowflake` wizard today. Configure via environment variables or the persistent store, then verify.
+目前没有专门的 `opensre integrations setup snowflake` 向导。请通过环境变量或持久化存储进行配置，然后再验证。
 
-### Option 1: Environment variables
+### 方式 1：环境变量
 
 ```bash
 SNOWFLAKE_ACCOUNT_IDENTIFIER=xy12345.us-east-1
@@ -34,23 +34,23 @@ SNOWFLAKE_SCHEMA=public
 SNOWFLAKE_ROLE=viewer
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `SNOWFLAKE_ACCOUNT_IDENTIFIER` | — | **Required.** Snowflake account identifier |
-| `SNOWFLAKE_ACCOUNT` | — | Alternative account variable |
-| `SNOWFLAKE_USER` | — | Snowflake username |
-| `SNOWFLAKE_TOKEN` | — | **Required.** Programmatic access token |
-| `SNOWFLAKE_PASSWORD` | — | Optional; ignored for SQL API auth today |
-| `SNOWFLAKE_WAREHOUSE` | — | Warehouse name (for example `COMPUTE_WH`) |
-| `SNOWFLAKE_DATABASE` | — | Default database |
-| `SNOWFLAKE_SCHEMA` | — | Default schema |
-| `SNOWFLAKE_ROLE` | — | Role with appropriate permissions |
+| `SNOWFLAKE_ACCOUNT_IDENTIFIER` | — | **必填**。Snowflake 账户标识符 |
+| `SNOWFLAKE_ACCOUNT` | — | 备用的账户变量 |
+| `SNOWFLAKE_USER` | — | Snowflake 用户名 |
+| `SNOWFLAKE_TOKEN` | — | **必填**。编程访问令牌 |
+| `SNOWFLAKE_PASSWORD` | — | 可选；目前在 SQL API 身份验证中被忽略 |
+| `SNOWFLAKE_WAREHOUSE` | — | 仓库名称（例如 `COMPUTE_WH`） |
+| `SNOWFLAKE_DATABASE` | — | 默认数据库 |
+| `SNOWFLAKE_SCHEMA` | — | 默认 schema |
+| `SNOWFLAKE_ROLE` | — | 拥有相应权限的角色 |
 
 <Info>
-OpenSRE requires `SNOWFLAKE_ACCOUNT_IDENTIFIER` (or `SNOWFLAKE_ACCOUNT`) and `SNOWFLAKE_TOKEN` to activate the integration. Generate a programmatic access token in Snowflake under your user's security settings.
+OpenSRE 需要 `SNOWFLAKE_ACCOUNT_IDENTIFIER`（或 `SNOWFLAKE_ACCOUNT`）和 `SNOWFLAKE_TOKEN` 才能激活该集成。在 Snowflake 中你用户的安全设置下生成编程访问令牌。
 </Info>
 
-### Option 2: Persistent store
+### 方式 2：持久化存储
 
 ```json
 {
@@ -75,16 +75,16 @@ OpenSRE requires `SNOWFLAKE_ACCOUNT_IDENTIFIER` (or `SNOWFLAKE_ACCOUNT`) and `SN
 }
 ```
 
-## Credentials
+## 凭据
 
-### Finding your account identifier
+### 查找你的账户标识符
 
-1. Open the Snowflake web interface
-2. Open your account or profile settings
-3. Locate your account identifier
-4. Use the full value for `SNOWFLAKE_ACCOUNT_IDENTIFIER`
+1. 打开 Snowflake Web 界面
+2. 打开你的账户或个人资料设置
+3. 找到你的账户标识符
+4. 将完整值用于 `SNOWFLAKE_ACCOUNT_IDENTIFIER`
 
-Examples:
+示例：
 
 ```text
 xy12345
@@ -94,10 +94,10 @@ myorg-myaccount.eu-west-1
 ```
 
 <Info>
-Use the full account identifier shown by Snowflake. Do not remove region or organization information unless your Snowflake deployment documentation explicitly instructs you to do so.
+使用 Snowflake 显示的完整账户标识符。除非你的 Snowflake 部署文档明确要求，否则不要移除区域或组织信息。
 </Info>
 
-### Best practice: dedicated role
+### 最佳实践：专用角色
 
 ```sql
 CREATE ROLE opensre_viewer;
@@ -110,21 +110,21 @@ CREATE USER opensre_user PASSWORD = 'strong_secure_password';
 GRANT ROLE opensre_viewer TO USER opensre_user;
 ```
 
-Then issue a programmatic access token for that user and use it in OpenSRE.
+然后为该用户签发一个编程访问令牌，并在 OpenSRE 中使用它。
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `query_snowflake_history` | Bounded, read-only query-history evidence (failed / long-running queries, warehouse usage) |
+| `query_snowflake_history` | 提供有范围限制的只读查询历史证据（失败 / 长时间运行的查询、仓库使用情况） |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify snowflake
 ```
 
-Expected output:
+预期输出：
 
 ```
 Service: snowflake
@@ -132,18 +132,18 @@ Status: passed
 Detail: Configured for Snowflake account xy12345.us-east-1
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **Missing token credentials** | Set `SNOWFLAKE_TOKEN`. Password alone does not activate the integration |
-| **Invalid account identifier** | Use the full identifier from Snowflake (including region/org suffix if shown) |
-| **Warehouse suspended** | Resume the warehouse or grant `OPERATE` on the warehouse to the OpenSRE role |
-| **Insufficient privileges** | Grant `MONITOR` on the warehouse and `SELECT` on `ACCOUNT_USAGE.QUERY_HISTORY` |
+| **缺少令牌凭据** | 设置 `SNOWFLAKE_TOKEN`。仅凭密码无法激活该集成 |
+| **账户标识符无效** | 使用 Snowflake 显示的完整标识符（如果显示了区域/组织后缀，则一并包含） |
+| **仓库已挂起** | 恢复仓库，或把仓库上的 `OPERATE` 权限授予 OpenSRE 角色 |
+| **权限不足** | 授予仓库上的 `MONITOR` 权限和 `ACCOUNT_USAGE.QUERY_HISTORY` 上的 `SELECT` 权限 |
 
-## Security
+## 安全
 
-- Use a dedicated Snowflake user for OpenSRE
-- Grant only the permissions the agent needs
-- Rotate credentials regularly
-- Monitor access through Snowflake audit logs
+- 为 OpenSRE 使用专用的 Snowflake 用户
+- 只授予智能体（agent）所需的权限
+- 定期轮换凭据
+- 通过 Snowflake 审计日志监控访问

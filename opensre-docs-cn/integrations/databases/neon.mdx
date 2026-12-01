@@ -1,52 +1,52 @@
 ---
 title: "Neon"
-description: "Connect Neon so OpenSRE can check compute state, control-plane operations, and Object Storage buckets during incidents"
+description: "连接 Neon，让 OpenSRE 在事件期间检查计算（compute）状态、控制面操作和 Object Storage 存储桶"
 ---
 
-## Overview
+## 概述
 
-OpenSRE reads your Neon project through the Neon API to answer the questions that come up first in a Postgres incident: is the compute running or scaled to zero, did a restart or branch operation fail, which branch is the app pointed at, and did the expected files land in Neon Object Storage.
+OpenSRE 通过 Neon API 读取你的 Neon 项目，回答 Postgres 事件中最先冒出来的那些问题：计算是在运行还是已缩容到零、重启或分支操作是否失败、应用指向的是哪个分支、预期的文件是否已经写入 Neon Object Storage。
 
-The integration is read-only. It never starts, suspends, resets, or deletes anything.
+该集成是只读的。它绝不会启动、挂起、重置或删除任何东西。
 
-Neon also plugs into two other parts of OpenSRE:
+Neon 还接入 OpenSRE 的另外两个部分：
 
-- **Postgres diagnostics** (active queries, locks, slow queries, table stats) come from the [PostgreSQL integration](/integrations/databases/postgresql) pointed at your Neon compute. See [Postgres diagnostics on Neon](#postgres-diagnostics-on-neon).
-- **Remote sync** can mirror sessions and memory to a Neon Object Storage bucket. See [Remote sync to Neon Object Storage](#remote-sync-to-neon-object-storage).
+- **Postgres 诊断**（活动查询、锁、慢查询、表统计）来自指向你的 Neon 计算的 [PostgreSQL 集成](/integrations/databases/postgresql)。参见 [Neon 上的 Postgres 诊断](#neon-上的-postgres-诊断)。
+- **远程同步**（remote sync）可以将会话和记忆镜像到 Neon Object Storage 存储桶。参见 [远程同步到 Neon Object Storage](#远程同步到-neon-object-storage)。
 
-## Prerequisites
+## 前置条件
 
-- A Neon project
-- A Neon API key that can read that project
-- The project ID (for example `little-lab-10567887`)
+- 一个 Neon 项目
+- 一个能读取该项目的 Neon API key
+- 项目 ID（例如 `little-lab-10567887`）
 
-## Setup
+## 设置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup neon
 ```
 
-Provide the API key, the project ID, and optionally a branch ID when prompted. Setup verifies the key against the project before saving.
+在提示时提供 API key、项目 ID，也可以选择提供分支 ID。设置流程会在保存之前针对项目验证该 key。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
-Add to your `.env`:
+添加到你的 `.env`：
 
 ```bash
 NEON_API_KEY=your-neon-api-key
 NEON_PROJECT_ID=little-lab-10567887
-NEON_BRANCH_ID=br-summer-art-bdbz1xg2   # optional
+NEON_BRANCH_ID=br-summer-art-bdbz1xg2   # 可选
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 描述 |
 | --- | --- | --- |
-| `NEON_API_KEY` | | **Required.** Neon API key |
-| `NEON_PROJECT_ID` | | **Required.** The project OpenSRE investigates |
-| `NEON_BRANCH_ID` | project default branch | Branch the Object Storage tools read when a call does not name one |
+| `NEON_API_KEY` | | **必填**。Neon API key |
+| `NEON_PROJECT_ID` | | **必填**。OpenSRE 要排查的项目 |
+| `NEON_BRANCH_ID` | 项目默认分支 | 当调用未指定分支时，Object Storage 工具读取的分支 |
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
 ```json
 {
@@ -66,34 +66,34 @@ NEON_BRANCH_ID=br-summer-art-bdbz1xg2   # optional
 }
 ```
 
-## Credentials
+## 凭据
 
-1. In the Neon Console, open **Organization settings** → **API keys**.
-2. Create a key and, under the project option, limit it to the project OpenSRE should read.
-3. Copy the key. It is shown once.
-4. Copy the project ID from **Project settings** → **General**, or from the URL of the project page.
+1. 在 Neon Console 中，打开 **Organization settings**（组织设置）→ **API keys**（API 密钥）。
+2. 创建一个 key，并在项目选项下将其限定为 OpenSRE 应读取的项目。
+3. 复制该 key。它只会显示一次。
+4. 从 **Project settings**（项目设置）→ **General**（常规）中复制项目 ID，也可以从项目页面的 URL 中获取。
 
-A personal API key (**Account settings** → **API keys**) also works but can read every project you can.
+个人 API key（**Account settings**（账户设置）→ **API keys**（API 密钥））也可以使用，但其读取权限覆盖你能访问的所有项目。
 
 <Info>
-The key is injected into each tool call by OpenSRE and hidden from the model, and the project ID is fixed to the configured one. The model can pick a branch inside that project but cannot point the key at another project.
+该 key 由 OpenSRE 注入到每次工具调用中、对模型不可见，且项目 ID 固定为配置的那个。模型可以在该项目内选择分支，但不能把 key 指向其他项目。
 </Info>
 
-OpenSRE calls the Neon API at `https://console.neon.tech/api/v2`.
+OpenSRE 调用的 Neon API 地址为 `https://console.neon.tech/api/v2`。
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 功能说明 |
 | --- | --- |
-| `get_neon_project_status` | Region, Postgres version, IP allowlist, branches and their state, compute endpoints (active or idle, autoscaling CU limits, scale-to-zero timeout, last active time), and recent operations with failed and in-progress ones listed separately. Optional `branch_id` narrows computes and operations to one branch. |
-| `get_neon_storage_buckets` | Whether Object Storage is enabled on a branch, its S3 endpoint and region, and every bucket with its access level. Public buckets are listed separately. |
-| `list_neon_storage_objects` | One page of objects (key, size, last modified, ETag) in a bucket, with optional `prefix`. Folders are collapsed on `/` unless `recursive` is true. Returns `next_cursor` when more objects exist. |
+| `get_neon_project_status` | 区域、Postgres 版本、IP 白名单、分支及其状态、计算端点（active 或 idle、自动伸缩 CU 上限、缩容到零超时、最近活跃时间），以及近期操作——失败和进行中的操作单独列出。可选的 `branch_id` 可将计算和操作范围缩小到单个分支。 |
+| `get_neon_storage_buckets` | 某分支上是否启用了 Object Storage、其 S3 端点和区域，以及每个存储桶及其访问级别。公开存储桶单独列出。 |
+| `list_neon_storage_objects` | 存储桶中一页对象（key、size、last modified、ETag），可带可选的 `prefix`。除非 `recursive` 为 true，否则文件夹会折叠在 `/` 下。若还有更多对象，则返回 `next_cursor`。 |
 
-The tools are available in both chat and investigation turns.
+这些工具在聊天和调查环节均可用。
 
-## Postgres diagnostics on Neon
+## Neon 上的 Postgres 诊断
 
-Configure the [PostgreSQL integration](/integrations/databases/postgresql) with your Neon connection details to get active queries, locks, replication, server status, slow queries, and table stats:
+使用你的 Neon 连接信息配置 [PostgreSQL 集成](/integrations/databases/postgresql)，即可获得活动查询、锁、复制、服务器状态、慢查询和表统计：
 
 ```bash
 POSTGRESQL_HOST=ep-sparkling-lake-bd31vdlv.c-8.us-east-2.aws.neon.tech
@@ -103,50 +103,50 @@ POSTGRESQL_PASSWORD=your-password
 POSTGRESQL_SSL_MODE=require
 ```
 
-- Use the **direct** compute host. The pooled host (the one with `-pooler` in its name) rejects the connection, because OpenSRE sets a statement timeout at connect time and Neon's connection pooler does not accept that startup parameter.
-- Set `POSTGRESQL_SSL_MODE=require`. Neon only accepts TLS connections.
-- For slow queries, run `CREATE EXTENSION pg_stat_statements;` once in the database. Neon already preloads the library.
-- A compute that has scaled to zero starts on the first connection, so the first diagnostic call after an idle period takes a moment longer.
+- 使用**直连**（direct）计算主机。连接池主机（名称中带 `-pooler` 的那个）会拒绝连接，因为 OpenSRE 会在建立连接时设置语句超时，而 Neon 的连接池不接受该启动参数。
+- 设置 `POSTGRESQL_SSL_MODE=require`。Neon 只接受 TLS 连接。
+- 对于慢查询，在数据库中执行一次 `CREATE EXTENSION pg_stat_statements;` 即可。Neon 已经预加载了该库。
+- 缩容到零的计算会在首次连接时启动，因此空闲一段时间后的第一次诊断调用会稍微慢一些。
 
-## Remote sync to Neon Object Storage
+## 远程同步到 Neon Object Storage
 
-[Remote sync](/install/remote-sync) can mirror your sessions and memory to a Neon Object Storage bucket:
+[远程同步](/install/remote-sync)（remote sync）可以把你的会话和记忆镜像到 Neon Object Storage 存储桶：
 
 ```bash
-neon env pull   # writes AWS_ENDPOINT_URL_S3, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION
+neon env pull   # 写入 AWS_ENDPOINT_URL_S3、AWS_ACCESS_KEY_ID、AWS_SECRET_ACCESS_KEY、AWS_REGION
 opensre remote-sync setup --provider neon --bucket opensre-sync
 opensre remote-sync status
 ```
 
-Keep the bucket private. `opensre remote-sync status` warns when the bucket's access level is `public_read`.
+保持存储桶私有。当存储桶的访问级别为 `public_read` 时，`opensre remote-sync status` 会发出警告。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify neon
 ```
 
-Expected output:
+预期输出：
 
 ```
 SERVICE │ SOURCE    │ STATUS   │ DETAIL
 neon    │ local env │ ✓ passed │ Connected to Neon project opensre-neon-test (little-lab-10567887, aws-us-east-2).
 ```
 
-Inside the REPL: `/integrations verify neon` or `/verify neon`.
+在 REPL 中：使用 `/integrations verify neon` 或 `/verify neon`。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **Neon rejected the API key (HTTP 401)** | The key was revoked or mistyped. Create a new one. |
-| **Neon resource not found (HTTP 404)** | Check `NEON_PROJECT_ID`. A project-scoped key also returns 404 for any other project. |
-| **Object Storage is not enabled on this branch** | Create a bucket on that branch first (Console or `neon buckets create`). |
-| **Bucket not found** | Buckets belong to a branch. Pass the branch the app uses, or set `NEON_BRANCH_ID`. |
-| **PostgreSQL tools fail with "unsupported startup parameter"** | `POSTGRESQL_HOST` points at the `-pooler` host. Use the direct host. |
+| **API key 被 Neon 拒绝（HTTP 401）** | key 已被吊销或输入有误。创建一个新 key。 |
+| **未找到 Neon 资源（HTTP 404）** | 检查 `NEON_PROJECT_ID`。项目作用域（project-scoped）的 key 访问其他项目时也会返回 404。 |
+| **该分支未启用 Object Storage** | 先在该分支上创建存储桶（通过 Console 或 `neon buckets create`）。 |
+| **未找到存储桶** | 存储桶属于分支。传入应用所用的分支，或设置 `NEON_BRANCH_ID`。 |
+| **PostgreSQL 工具报 "unsupported startup parameter" 错误** | `POSTGRESQL_HOST` 指向了 `-pooler` 主机。请使用直连主机。 |
 
-## Security
+## 安全
 
-- Prefer a project-scoped API key so OpenSRE can only read the project it investigates.
-- Store the key in `.env` or the OpenSRE credentials store, not in source code.
-- Rotate the key periodically and revoke it when you remove the integration.
+- 优先使用项目作用域的 API key，让 OpenSRE 只能读取它要排查的项目。
+- 把 key 存放在 `.env` 或 OpenSRE 凭据存储中，不要写进源代码。
+- 定期轮换 key，并在移除该集成时吊销它。
