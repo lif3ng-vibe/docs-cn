@@ -42,7 +42,7 @@ opensre ask --resume 489e2ba8 '{"Repository":"1","Window":"2"}'
 opensre ask --ephemeral "summarize this public status page"
 ```
 
-[提示词与响应日志](/platform/interactive-shell-privacy#prompt-and-response-logging)有独立的控制开关。设置 `OPENSRE_PROMPT_LOG_DISABLED=1` 可将其禁用，包括临时（ephemeral）请求在内。
+[提示词与响应日志](/platform/interactive-shell-privacy#提示词与回复日志)有独立的控制开关。设置 `OPENSRE_PROMPT_LOG_DISABLED=1` 可将其禁用，包括临时（ephemeral）请求在内。
 
 ## 实时活动
 
@@ -132,7 +132,7 @@ latency and errors return to baseline.
 
 只读工具会自动运行。会修改状态、联系外部服务、明确要求审批、或未声明自身副作用的工具，默认都会被拒绝。
 
-读取工作目录属于只读操作，因此关于仓库的提问无需任何参数：智能体会用 `read_file`、`search_files` 和 `list_files` 读取、搜索并列出其中的文件。关于这些工具不会触及的内容，参见[读取文件](/getting-started/interactive-shell-commands#reading-files)。编辑文件不是只读操作：请传入 `--allowed-tool apply_patch` 才能让智能体修改工作目录中的文件。
+读取工作目录属于只读操作，因此关于仓库的提问无需任何参数：智能体会用 `read_file`、`search_files` 和 `list_files` 读取、搜索并列出其中的文件。关于这些工具不会触及的内容，参见[读取文件](/getting-started/interactive-shell-commands#读取文件)。编辑文件不是只读操作：请传入 `--allowed-tool apply_patch` 才能让智能体修改工作目录中的文件。
 
 通过重复 `--allowed-tool`，仅为本次调用授权所需的工具：
 
@@ -152,7 +152,7 @@ opensre ask "perform the requested maintenance" --dangerously-bypass-approvals
 
 不要把该绕过参数与 `--allowed-tool` 组合使用。这两个选项都不会绕过适用于 OpenSRE 的操作系统权限或沙箱机制。
 
-通过 `shell_run` 授权的命令会使用宿主环境的 shell。关于原生 Windows `cmd.exe`、PowerShell、WSL 以及工作目录行为，参见 [Shell 命令语法](/getting-started/interactive-shell-commands#shell-command-syntax)。
+通过 `shell_run` 授权的命令会使用宿主环境的 shell。关于原生 Windows `cmd.exe`、PowerShell、WSL 以及工作目录行为，参见 [Shell 命令语法](/getting-started/interactive-shell-commands#shell-命令语法)。
 
 ## JSON 输出与退出码
 

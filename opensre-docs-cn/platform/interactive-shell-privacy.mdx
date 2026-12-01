@@ -108,7 +108,7 @@ interactive:
 
 位于 `~/.opensre/operations_log.jsonl` 的独立运维日志会记录智能体与调度器的生命周期轨迹，例如循环开始、迭代结果、循环创建与交付状态。它不存储提示词或回复正文。
 
-此事件的远程转发同样遵循全局遥测退出开关：设置 **`OPENSRE_NO_TELEMETRY=1`**、`OPENSRE_ANALYTICS_DISABLED=1` 或 `DO_NOT_TRACK=1`，即可停止所有产品分析（包括 `$ai_generation`），且不触及本地 JSONL 文件。参见[环境变量](/install/environment-variables#telemetry-monitoring)。
+此事件的远程转发同样遵循全局遥测退出开关：设置 **`OPENSRE_NO_TELEMETRY=1`**、`OPENSRE_ANALYTICS_DISABLED=1` 或 `DO_NOT_TRACK=1`，即可停止所有产品分析（包括 `$ai_generation`），且不触及本地 JSONL 文件。参见[环境变量](/install/environment-variables#遥测与监控)。
 
 ### 配置文件
 

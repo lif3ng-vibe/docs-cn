@@ -65,3 +65,15 @@ OpenSRE、OpenSRE CLI、Tracer Cloud、Tracer、Mintlify、GitHub、GitHub Actio
 - 要译：frontmatter title/description（保持一句话）、正文意译、表格表头与说明列、:::tip/Note/Warning 块、组件 props 的 title/description 等可见文案、aria-label
 - MDX 组件纪律：`<Card title="…">`、`<Tab title="…">`、`<Accordion title="…">` 等可见属性译；`href`、`id`、代码块、import 行一律不动；JSX 结构与组件树不变
 - 锚点：标题译后页内 `#锚点` 必须重算，每文件产出映射（见 .anchor-maps-opensre/）
+
+## 终检补充批次（B15 全站 grep 判定）
+
+| 术语 | 判定 |
+|---|---|
+| 智能体 vs 代理 | 智能体=AI agent（78 文件）；「代理」仅用于反向代理/数据源代理/Agent Token（代理令牌）等 proxy 语义，非分歧 |
+| 故障排查 | 全站统一故障排查（85 文件）；1 处「排障」已改写为「排查安装问题」（interactive-shell-commands.mdx） |
+| 告警 | 统一告警（45 文件）；「警报」1 处实为「告警报错」连读（安全告警的报错），非分歧 |
+| 仪表盘 vs 看板 | dashboard=仪表盘（10 文件）；看板仅用于 Trello board（标准译法），非分歧 |
+| 会话 vs 对话 | session=会话、conversation=对话，双词并存各司其义，非分歧 |
+| 工作区 | 统一工作区（25 文件），无「工作空间」 |
+| Mintlify slugger 实测 | 全角标点保留在 slug 中（如「步骤-3：选择要做什么」），拉丁与 CJK 间空格转 `-`；以 dist 实测 id 为唯一权威，禁止按规则估算 |

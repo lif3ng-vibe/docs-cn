@@ -56,6 +56,7 @@ jobs:
             lightpanda-docs-cn/package-lock.json
             handy-docs-cn/package-lock.json
             worktrunk-docs-cn/package-lock.json
+            opensre-docs-cn/package-lock.json
 
       - name: Prepare _site
         run: mkdir -p _site
@@ -212,6 +213,30 @@ jobs:
           rm -f export.zip
           node scripts/prefix-dist.mjs
           mv dist ../_site/ag-ui
+
+      # opensre 是 Mintlify 站（www.opensre.com/docs，源 Tracer-Cloud/opensre 仓库 docs/ 目录整拷）。
+      # 匿名 mintlify export + prefix-dist.mjs 加 /docs-cn/opensre 前缀（同 ag-ui/pi 先例）。
+      # 已知限制：匿名导出无搜索索引，站内搜索钮为死钮（Mintlify 导出通病）。
+      - name: Restore opensre-docs-cn dist
+        id: dist-opensre
+        uses: actions/cache@v4
+        with:
+          path: _site/opensre
+          key: dist-opensre-${{ hashFiles('opensre-docs-cn/**') }}
+
+      - name: Build opensre-docs-cn
+        if: steps.dist-opensre.outputs.cache-hit != 'true'
+        working-directory: opensre-docs-cn
+        env:
+          DOCS_BASE: /docs-cn/opensre
+        run: |
+          npm ci
+          rm -rf dist
+          npx mintlify export --disable-openapi
+          mkdir dist && (cd dist && unzip -q ../export.zip -x "export.zip" "Start Docs.bat" "Start Docs.command" "serve.js")
+          rm -f export.zip
+          node scripts/prefix-dist.mjs
+          mv dist ../_site/opensre
 
       - name: Restore codegraph-docs-cn dist
         id: dist-codegraph

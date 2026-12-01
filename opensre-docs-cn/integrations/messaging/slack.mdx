@@ -8,7 +8,7 @@ description: "通过 webhook 发布消息，并通过 Socket Mode 与智能体�
 Slack 集成覆盖两个层面：
 
 1. **入站 webhook（incoming webhook）**——将智能体消息和定时报告出站投递到某个频道。
-2. **Socket Mode 机器人**——与 OpenSRE 智能体双向聊天（提及和 DM），管理方式与 [Telegram 网关](/integrations/messaging/telegram#two-way-chat-gateway-dm-text)相同。
+2. **Socket Mode 机器人**——与 OpenSRE 智能体双向聊天（提及和 DM），管理方式与 [Telegram 网关](/integrations/messaging/telegram#双向聊天网关（dm-文本）)相同。
 
 ## 前提条件
 
@@ -201,7 +201,7 @@ opensre cron add --kind github_pr_sweep --cron "0 9 * * mon-fri" \
   --tz Europe/London --provider slack --chat-id C0123ABCD
 ```
 
-参见[定时投递](/platform/cron)和 [Sentry 晨报](/integrations/incidents/sentry#morning-digest-scheduled)。
+参见[定时投递](/platform/cron)和 [Sentry 晨报](/integrations/incidents/sentry#晨报摘要（定时）)。
 
 ### 双向聊天网关（Socket Mode）
 

@@ -623,5 +623,22 @@
       "stack": "Mintlify 原班工具链（export + prefix-dist 部署链）",
       "snap": "2026-11-26（ed94ca4a）"
     }
+  },
+  {
+    "name": "OpenSRE",
+    "slug": "opensre",
+    "desc": "OpenSRE（Tracer Cloud）AI 运维智能体官方文档全站中文镜像——快速上手与安装、交互式 Shell、CI/CD 修复与分诊、平台能力（LLM 提供商、记忆、定时任务、闭环学习）、云/代码/监控/事件/数据库/协作/消息/工作流全部集成指南。",
+    "tags": [
+      "ai-agent",
+      "deployment",
+      "testing"
+    ],
+    "orig": "https://www.opensre.com/docs/",
+    "repo": "https://github.com/Tracer-Cloud/opensre",
+    "meta": {
+      "pages": "导航 125 页 + snippets 共 128 文件（127 译，1 示例运维手册资产按裁定保持英文；44 孤儿页不译）",
+      "stack": "Mintlify 原班工具链（export + prefix-dist 部署链）",
+      "snap": "2026-11（d3d0af88）"
+    }
   }
 ]

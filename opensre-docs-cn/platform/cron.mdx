@@ -278,7 +278,7 @@ uv run python -m tests.benchmarks.scheduler.capacity_benchmark
 | `work_item_reminder` | 在 `--remind-at` 指定的时间对单个工作项发出提醒。由 `opensre work add --remind-at …` 创建。 |
 | `work_item_checkin` | 对未结工作项的周期性签到（check-in）。由 `opensre work schedule-checkin …` 创建。 |
 
-Sentry 晨报摘要使用单独的 CLI（`opensre sentry digest schedule …`），而非 `opensre cron add`。参见 [Sentry](/integrations/incidents/sentry#morning-digest-scheduled)。
+Sentry 晨报摘要使用单独的 CLI（`opensre sentry digest schedule …`），而非 `opensre cron add`。参见 [Sentry](/integrations/incidents/sentry#晨报摘要（定时）)。
 
 ## 循环在两次运行之间记得什么
 
@@ -305,7 +305,7 @@ NOTE FOR NEXT RUN: Commented on PR #6555 at head 1a2b3c4; it waits for a human d
 - **执行历史**保存在 `~/.opensre/scheduler.db`（启用 WAL 模式的 SQLite）
 - **运行记录**把每个任务最近 20 次运行尝试保存在 `~/.opensre/scheduler_runs/<task_id>.json`：发送过的 prompt、报告、投递结果、所做的更改以及给下次运行的备注。循环的下一次运行从这里读取历史；prompt 与报告均已做凭据脱敏。
 - **交互式 Shell 循环消息**保存在 `~/.opensre/scheduler_loop_messages.jsonl`
-- **运维轨迹（breadcrumbs）**追加写入 `~/.opensre/operations_log.jsonl`，包含循环生命周期与运行状态元数据，不含 prompt 或消息正文
+- **运维轨迹**（breadcrumbs）追加写入 `~/.opensre/operations_log.jsonl`，包含循环生命周期与运行状态元数据，不含 prompt 或消息正文
 - 两者都能在进程重启后保留——`opensre cron list` 和 `opensre cron logs` 都从磁盘读取
 
 设置 `OPENSRE_OPERATIONS_LOG_PATH` 可把运维日志写到别处，或设置 `OPENSRE_OPERATIONS_LOG_DISABLED=1` 将其关闭。设置 `OPENSRE_OPERATIONS_LOG_MAX_BYTES` 可更改轮转阈值。

@@ -85,8 +85,14 @@ const mapsAlias = (p) => {
   }
 };
 for (const dirBase of walk(MAPS, '.map.md')) {
-  const base = dirBase.split('/').pop().replace(/\.map\.md$/, '');
-  const pagePath = [...pagePaths].find((p) => p.replace(/\//g, '-') === base);
+  const base = dirBase.split('/').pop().replace(/\.map\.md$/, '').replace(/\.(mdx|md)$/, '');
+  // 精确匹配：全路径虚线形（integrations-incidents-sentry）；次选：唯一同名 basename
+  let pagePath = [...pagePaths].find((p) => p.replace(/\//g, '-') === base);
+  if (!pagePath) {
+    const byBase = [...pagePaths].filter((p) => p.split('/').pop() === base);
+    if (byBase.length === 1) pagePath = byBase[0];
+  }
+  if (!pagePath) continue; // snippets/ 等非页面映射（无对应 .mdx 源页），跳过注册
   const entries = [];
   for (const line of readFileSync(dirBase, 'utf8').split('\n')) {
     const m = line.match(/^([^|\n]+)\|([^|\n]+)\|([^|\n]+)$/);

@@ -10,7 +10,7 @@ OpenSRE 可以检查 PR 或指定分支上失败的 GitHub Actions 检查，应�
 它还可以修复没有 PR 的分支上失败的 CI——说 "fix the CI on main"（修复 main 上的 CI），OpenSRE 会检查该分支 head commit 上失败的工作流运行，在关联 worktree 中应用修复，并推送一个全新的修复分支。说 "fix the CI on main and push straight to main"（修复 main 上的 CI 并直接推送到 main）则可将修复直接推送到该分支本身。
 
 <Warning>
-该操作会修改状态：OpenSRE 会检出分支、编辑文件、提交并推送。在默认自治级别（`/auto high`）下，这些步骤无需确认即可执行；设置 `/auto med` 可在每个修改步骤前询问你。参见[信任模式与 `/auto`](/getting-started/interactive-shell-commands#trust-mode-auto-and-confirmations)。
+该操作会修改状态：OpenSRE 会检出分支、编辑文件、提交并推送。在默认自治级别（`/auto high`）下，这些步骤无需确认即可执行；设置 `/auto med` 可在每个修改步骤前询问你。参见[信任模式与 `/auto`](/getting-started/interactive-shell-commands#信任模式、/auto-与确认流程)。
 </Warning>
 
 ## 前置条件
