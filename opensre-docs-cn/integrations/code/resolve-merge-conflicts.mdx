@@ -1,34 +1,24 @@
 ---
-title: "Resolve merge conflicts"
-description: "Ask OpenSRE to resolve the conflicts of a git merge with a coding agent, review each hunk side by side, then commit and push."
+title: "解决合并冲突"
+description: "让 OpenSRE 借助编码智能体解决 git 合并的冲突，逐个 hunk 并排审阅，然后 commit 并 push。"
 ---
 
-## Overview
+## 概述
 
-When a `git merge` stops on conflicts, ask OpenSRE to resolve them. It hands the
-conflicted files to your installed coding agent, checks that no conflict marker
-or unmerged path is left, shows you each conflict side by side, then commits the
-merge and pushes the branch to the one it tracks, so the pull request updates.
-Files the agent cannot settle are named back to you and the merge stays open, so
-you decide them together and run it again.
+当 `git merge` 因冲突而停下时，可以让 OpenSRE 来解决它们。它会把冲突文件交给你已安装的编码智能体（coding agent），确认没有残留的冲突标记或未合并路径，将每个冲突并排展示给你，然后提交这次合并，并把分支 push 到它所跟踪的分支上，从而更新 PR。智能体无法处理的文件会被点名反馈给你，合并保持打开状态，你可以与它一起决定这些文件，然后再次运行。
 
 <Warning>
-This is a **mutating** tool: it edits the conflicted files in your repository,
-creates the merge commit, and pushes your branch. It never aborts a merge and
-never pushes to a protected branch such as `main`. Whether it asks before the
-commit and push follows your `/auto` level (see below).
+这是一个**变更型**工具：它会编辑仓库中的冲突文件，创建合并 commit，并 push 你的分支。它绝不会中止合并，也绝不会 push 到 `main` 这类受保护分支。commit 和 push 之前是否询问，取决于你的 `/auto` 级别（见下文）。
 </Warning>
 
-## Prerequisites
+## 前提条件
 
-- A coding agent CLI installed and logged in (Pi, Claude Code, Codex, or Cursor;
-  `CODING_AGENT=auto` picks the first ready one)
-- The repository checked out locally, with the merge already started or a branch
-  name to merge
+- 已安装并登录的编码智能体 CLI（Pi、Claude Code、Codex 或 Cursor；`CODING_AGENT=auto` 会选用第一个就绪的）
+- 仓库已在本地检出，且合并已经开始，或提供了要合并的分支名
 
-## Use it
+## 使用方法
 
-Start the merge yourself, or let OpenSRE start it, then ask in `opensre`:
+自己发起合并，或让 OpenSRE 发起，然后在 `opensre` 中提问：
 
 ```text
 resolve the merge conflicts
@@ -36,76 +26,50 @@ merge main into this branch and resolve the conflicts
 resolve the conflicts, keep our version of config.py
 ```
 
-Any decision you give ("keep our version of config.py") is passed to the coding
-agent word for word.
+你给出的任何决定（"保留我们的 config.py 版本"）都会逐字传递给编码智能体。
 
-### What happens
+### 处理流程
 
-1. OpenSRE reads the unmerged paths of the merge in progress in the current
-   directory. With no merge in progress, it merges the branch you named first.
-2. It prints a one-line overview per conflict right away (the first line of
-   each side), so you see what is disputed before anything runs.
-3. The coding agent resolves every file on its own, as Claude Code or Cursor
-   would. While it works, each step it takes is printed under the running tool
-   ("Inspecting the merge", "Reading migrations.py", "Editing migrations.py",
-   "Running tests: tests/scheduler", "Checking lint and types"), so you can
-   see what it is doing and stop it with ESC at any point. A decision you stated in your request ("take main's version of
-   config.py") is applied by git instead, and "decide file by file" opens a
-   menu per file (keep ours, take theirs, combine, or type what you want).
-   Lockfiles are regenerated from the resolved manifest, never merged by hand.
-4. OpenSRE verifies that no conflict marker or unmerged path remains and
-   prints a verdict per conflict: kept ours, took theirs, or combined, with
-   the merged code shown only for combined hunks. A file the agent could not
-   settle comes back as a menu showing both sides, and the merge waits.
-5. It asks to commit the merge and push the branch, following your `/auto`
-   level, then does both. Unrelated changes you had in the working tree stay
-   uncommitted. While a merge is in progress the shell refuses `git commit`,
-   `push`, `checkout`, `reset` and `merge` typed by the assistant, so the
-   merge only changes through this flow.
-6. When the branch has an open pull request on GitHub, it waits for that pull
-   request's checks (up to 15 minutes) and reports whether they passed, which
-   ones failed, or whether another commit replaced the merge. Pass
-   `wait_for_checks: false` in your request to skip the wait. Without a GitHub
-   origin, a GitHub token, or an open pull request, the checks are reported as
-   not watched.
+1. OpenSRE 读取当前目录下进行中合并的未合并路径。如果没有正在进行的合并，它会先合并你指定的分支。
+2. 它会立即为每个冲突打印一行概览（每一侧的首行），这样在任何操作开始之前你就能看到争议所在。
+3. 编码智能体会自行解决每个文件，就像 Claude Code 或 Cursor 那样。在它工作的过程中，它采取的每一步都会打印在运行中的工具下方（"Inspecting the merge"（检查合并）、"Reading migrations.py"（读取 migrations.py）、"Editing migrations.py"（编辑 migrations.py）、"Running tests: tests/scheduler"（运行测试：tests/scheduler）、"Checking lint and types"（检查 lint 与类型）），因此你能看到它在做什么，并随时用 ESC 停止它。你在请求中说明的决定（"采用 main 的 config.py 版本"）则改由 git 来执行，而"逐个文件决定"会为每个文件打开一个菜单（保留我们的、采用对方的、合并两者，或输入你的要求）。锁文件（lockfile）会根据已解决的清单重新生成，绝不手工合并。
+4. OpenSRE 会确认没有残留的冲突标记或未合并路径，并为每个冲突打印判定结果：保留我们的、采用对方的，或合并两者；合并后的代码只在"合并两者"的 hunk 中展示。智能体无法处理的文件会以同时显示双方内容的菜单形式返回，合并保持等待。
+5. 它会按照你的 `/auto` 级别询问是否 commit 这次合并并 push 分支，然后执行这两个操作。你工作树中不相关的变更会保持未提交状态。在合并进行期间，Shell 会拒绝智能体输入的 `git commit`、`push`、`checkout`、`reset` 与 `merge`，因此合并只能通过这条流程被改变。
+6. 当该分支在 GitHub 上有打开的 PR 时，它会等待该 PR 的检查（checks，最多 15 分钟），并报告检查是通过、哪些失败，还是合并已被另一个 commit 取代。在请求中传入 `wait_for_checks: false` 可跳过等待。如果没有 GitHub origin、GitHub token 或打开的 PR，检查会被报告为未监视。
 
-### Approval and unattended runs
+### 审批与无人值守运行
 
-The commit and push are one approval, recorded as the shell's `/auto` level:
+commit 与 push 合为一次审批，并记录为 Shell 的 `/auto` 级别：
 
-| `/auto` level | Behaviour |
+| `/auto` 级别 | 行为 |
 | --- | --- |
-| `high` (default) | Commits and pushes without asking |
-| `med`, `low`, `off` | Asks `[y/N]` after showing the side-by-side view; `n` leaves the resolved files in the working tree, uncommitted |
-| Unattended run (scheduled skill, no terminal) | Commits and pushes, like `high` |
+| `high`（默认） | 不询问直接 commit 并 push |
+| `med`、`low`、`off` | 在展示并排视图后询问 `[y/N]`；回答 `n` 时，已解决的文件会留在工作树中且不提交 |
+| 无人值守运行（定时技能，无终端） | 像 `high` 一样 commit 并 push |
 
-Run `/auto med` when you want to review before anything leaves your machine.
-After a decline, ask again ("commit and push the merge") once you are happy;
-the coding agent is not run a second time.
+如果你想在任何内容离开你的机器之前先审阅，请运行 `/auto med`。拒绝之后，等你满意时再问一次（"提交并 push 这次合并"）；编码智能体不会再次运行。
 
-| Env var | What it does |
+| 环境变量 | 作用 |
 | --- | --- |
-| `CODING_AGENT` | Which coding agent to run (`auto`, `pi`, `claude-code`, `codex`, `cursor`) |
-| `CODING_MODEL` | Optional model override for the coding agent |
-| `CODING_WORKSPACE` | Repository to work in. Defaults to the current directory |
-| `CODING_TIMEOUT_SECONDS` | Per-run timeout (default 600, clamped 60 to 1800) |
+| `CODING_AGENT` | 运行哪个编码智能体（`auto`、`pi`、`claude-code`、`codex`、`cursor`） |
+| `CODING_MODEL` | 可选，为编码智能体覆盖模型 |
+| `CODING_WORKSPACE` | 要在其中工作的仓库。默认为当前目录 |
+| `CODING_TIMEOUT_SECONDS` | 每次运行的超时时间（默认 600，限制在 60 到 1800 之间） |
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决办法 |
 | --- | --- |
-| "No merge is in progress" | Run `git merge <branch>` first, or name the branch in your request |
-| "none is ready" | Install and log in to a coding agent CLI |
-| "still need a person's decision" | Tell OpenSRE how to settle the named files and ask again |
-| "abandoned the merge" | The agent reset the merge; start it again with `git merge <branch>` |
-| "did not push it" | The merge is committed locally; push the branch yourself (`git push`) |
-| "checks failed" | The merge is pushed; open the named checks on the pull request, or ask OpenSRE to fix its CI |
-| "checks were not watched" | Connect GitHub in the OpenSRE app, install `gh`, and open a pull request for the branch |
+| "No merge is in progress" | 先运行 `git merge <branch>`，或在请求中指明分支 |
+| "none is ready" | 安装并登录一个编码智能体 CLI |
+| "still need a person's decision" | 告诉 OpenSRE 如何处理被点名的文件，然后再次询问 |
+| "abandoned the merge" | 智能体重置了合并；用 `git merge <branch>` 重新开始 |
+| "did not push it" | 合并已在本地提交；请自行 push 分支（`git push`） |
+| "checks failed" | 合并已 push；在 PR 上打开被点名的检查项，或让 OpenSRE 修复其 CI |
+| "checks were not watched" | 在 OpenSRE 应用中连接 GitHub，安装 `gh`，并为该分支打开一个 PR |
 
-## Security
+## 安全
 
-- The merge commit is authored and committed as the OpenSRE Agent GitHub
-  account, so the pull request shows who made it.
-- The push goes to the branch your checkout tracks, never to `main`, `master`,
-  `develop`, or `trunk`.
-- Review the side-by-side view before approving when your `/auto` level asks.
+- 合并 commit 以 OpenSRE Agent GitHub 账户的身份编写并提交，因此 PR 会显示是谁做的。
+- push 只会推到你的检出所跟踪的分支，绝不会推到 `main`、`master`、`develop` 或 `trunk`。
+- 当你的 `/auto` 级别要求确认时，先审阅并排视图再批准。

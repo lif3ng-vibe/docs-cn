@@ -1,17 +1,13 @@
 ---
-title: "Structured file reads"
-description: "Ask how many jobs a workflow defines or what a config section contains, and get the answer from a parser"
+title: "结构化文件读取"
+description: "询问工作流定义了多少个 job 或某个配置段包含什么，答案来自解析器"
 ---
 
-## Overview
+## 概述
 
-Questions like "how many jobs does this workflow define" have an exact answer,
-and it is easy to get wrong from the shell: a search for indented keys also
-matches `steps`, `env` and `permissions`, and reading the first 200 lines of a
-long file misses everything after them. OpenSRE reads YAML, JSON and TOML files
-with a parser instead, so the count is the count.
+"这个工作流定义了多少个 job"这类问题有精确答案，而在 Shell 里很容易搞错：搜索缩进的键也会匹配到 `steps`、`env` 与 `permissions`，而只读长文件的前 200 行会漏掉其后的一切。OpenSRE 改用解析器读取 YAML、JSON 与 TOML 文件，因此数出来是多少就是多少。
 
-Ask in the interactive shell (`opensre`):
+在交互式 Shell（`opensre`）中提问：
 
 ```
 How many top-level jobs does .github/workflows/ci.yml define?
@@ -19,9 +15,9 @@ What triggers .github/workflows/codeql.yml?
 How many dependencies are declared in pyproject.toml?
 ```
 
-## What you get back
+## 返回内容
 
-One sentence naming the count and the entry names:
+回答为一句话，给出数量与条目名称：
 
 ```
 7 entries under `jobs` in .github/workflows/ci.yml: quality-static,
@@ -29,28 +25,20 @@ quality-typecheck, test, coverage-report, session-store-locked,
 package-preflight, ci-gate
 ```
 
-Point at part of a file with a dotted path, such as `project.dependencies` or
-`jobs.test`. Leave it out for the top level of the file.
+可以用点分路径指向文件的一部分，例如 `project.dependencies` 或 `jobs.test`。省略该路径则指文件的顶层。
 
-## What it does not do
+## 它不做的事
 
-It reports names and counts, never a value. A configuration file may hold a
-token, so nothing from inside the file is echoed into the transcript. When you
-need a value, read it with a shell command.
+它只报告名称与数量，绝不报告值。配置文件中可能存有 token，因此文件内的任何内容都不会被回显到会话记录中。需要某个值时，请用 Shell 命令读取。
 
-It reads `.yml`, `.yaml`, `.json` and `.toml`. Anything else, including prose
-and code, is a job for a shell command.
+它能读取 `.yml`、`.yaml`、`.json` 与 `.toml`。其他任何内容——包括文本与代码——都请交给 Shell 命令处理。
 
-## Workflow files and the word `on`
+## 工作流文件与 `on` 这个词
 
-YAML treats a bare `on`, `off`, `yes` and `no` as true or false. A GitHub
-workflow's triggers live under `on:`, so a naive read reports the key as `True`
-and can merge two differently spelled keys into one. OpenSRE keeps keys as the
-file spells them, so `on` is both listed and reachable by name.
+YAML 会把单独出现的 `on`、`off`、`yes` 与 `no` 当作 true 或 false。GitHub 工作流的触发器位于 `on:` 之下，因此朴素的读取会把该键报告为 `True`，还可能把两个拼写不同的键合并成一个。OpenSRE 会按文件原有的拼写保留键名，因此 `on` 既会被列出，也可以按名称访问。
 
-## When the answer is not there
+## 当答案不在时
 
-- A path that does not parse says which format failed, without the parser's
-  internals.
-- A key that is not in the file says so rather than guessing a number.
-- Counting files in a directory is not this: use a shell command.
+- 解析失败的路径会说明是哪种格式失败，而不会暴露解析器内部细节。
+- 文件中不存在的键会被如实告知，而不是猜测一个数字。
+- 统计目录中的文件不属于此工具的职责：请使用 Shell 命令。

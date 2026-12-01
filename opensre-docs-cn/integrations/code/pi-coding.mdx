@@ -1,103 +1,103 @@
 ---
-title: "Pi coding tasks"
-description: "Let OpenSRE hand a coding task to the Pi agent, which edits the working tree and returns a diff."
+title: "Pi 编码任务"
+description: "让 OpenSRE 将编码任务交给 Pi 智能体（agent），由它编辑工作树并返回 diff。"
 ---
 
-## Overview
+## 概述
 
-The **Pi coding tool** lets OpenSRE submit a coding task to the [Pi](https://pi.dev) agent. Pi edits files in a workspace to implement the change and returns a summary plus the git diff. It **does not commit, push, or open a pull request** — it only edits the working tree so you can review the diff.
+**Pi 编码工具**让 OpenSRE 可以把编码任务提交给 [Pi](https://pi.dev) 智能体。Pi 会在工作区中编辑文件以实现该变更，并返回摘要与 git diff。它**不会 commit、push 或创建 PR**——只编辑工作树，以便你审阅 diff。
 
-This is different from using Pi as your LLM provider (`LLM_PROVIDER=pi`, see [LLM providers](/platform/llm-providers)). There Pi is the reasoning engine; here Pi is the thing that actually changes code.
+这与把 Pi 用作 LLM 提供方（`LLM_PROVIDER=pi`，参见 [LLM providers](/platform/llm-providers)）不同。在那里，Pi 是推理引擎；而在这里，Pi 是真正改动代码的一方。
 
 <Warning>
-This is a **mutating** tool — it changes files on disk. It is **disabled by default**: it only becomes available to the agent when `PI_CODING_ENABLED=1`. Enable it only when you want OpenSRE to make code changes. It never commits, pushes, or opens a PR, so you always review the diff.
+这是一个**变更型**工具——它会改动磁盘上的文件。它**默认处于禁用状态**：只有当设置了 `PI_CODING_ENABLED=1` 时，智能体才能使用它。仅当你希望 OpenSRE 修改代码时才启用它。它绝不会 commit、push 或创建 PR，因此你始终可以审阅 diff。
 </Warning>
 
-## Prerequisites
+## 前提条件
 
-- Pi CLI installed and authenticated (same binary/credentials as the Pi provider)
-- Explicit opt-in via `PI_CODING_ENABLED=1`
+- 已安装并完成认证的 Pi CLI（与 Pi 提供方使用相同的二进制/凭据）
+- 通过 `PI_CODING_ENABLED=1` 显式启用
 
-## Setup
+## 配置
 
-There is no `opensre integrations setup` target for Pi coding. Enable it with environment variables.
+Pi 编码没有 `opensre integrations setup` 目标。请通过环境变量启用。
 
-### Enable it
+### 启用方法
 
-1. Install and authenticate the Pi CLI:
+1. 安装并认证 Pi CLI：
    ```bash
    npm i -g @earendil-works/pi-coding-agent
-   # then authenticate: run `pi` and use /login, or export a provider key such as GEMINI_API_KEY
+   # 然后完成认证：运行 `pi` 并使用 /login，或导出诸如 GEMINI_API_KEY 的提供方密钥
    ```
-2. Turn the tool on:
+2. 打开该工具：
    ```bash
    export PI_CODING_ENABLED=1
-   export PI_CODING_MODEL=anthropic/claude-haiku-4-5   # optional
+   export PI_CODING_MODEL=anthropic/claude-haiku-4-5   # 可选
    ```
-3. Confirm Pi is ready:
+3. 确认 Pi 已就绪：
    ```bash
    uv run opensre doctor
    ```
 
-| Env var | What it does |
+| 环境变量 | 作用 |
 | --- | --- |
-| `PI_CODING_ENABLED` | Opt-in switch. Set to `1` to make the tool available. Off by default. |
-| `PI_CODING_MODEL` | Optional Pi model in `provider/model` form (for example `anthropic/claude-haiku-4-5`). |
-| `PI_CODING_WORKSPACE` | Default repository path Pi edits. Defaults to the current directory. |
-| `PI_CODING_TIMEOUT_SECONDS` | Per-task timeout (default 600, clamped 60–1800). |
-| `PI_BIN` | Optional explicit path to the `pi` binary. |
+| `PI_CODING_ENABLED` | 启用开关。设为 `1` 即可使该工具可用。默认关闭。 |
+| `PI_CODING_MODEL` | 可选的 Pi 模型，采用 `provider/model` 形式（例如 `anthropic/claude-haiku-4-5`）。 |
+| `PI_CODING_WORKSPACE` | Pi 默认编辑的仓库路径。默认为当前目录。 |
+| `PI_CODING_TIMEOUT_SECONDS` | 每个任务的超时时间（默认 600，限制在 60–1800 之间）。 |
+| `PI_BIN` | 可选，`pi` 二进制的显式路径。 |
 
-## Credentials
+## 凭据
 
-Pi coding shares the `pi` binary and provider credentials with the LLM-provider Pi path. Authenticate once with `/login` inside `pi`, or export the provider API key your Pi model needs. OpenSRE does not store a separate Pi coding token.
+Pi 编码与 LLM 提供方路径中的 Pi 共用 `pi` 二进制和提供方凭据。在 `pi` 内用 `/login` 认证一次，或导出你的 Pi 模型所需的提供方 API 密钥。OpenSRE 不会单独存储 Pi 编码 token。
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `pi_coding_task` | Run Pi headlessly on a coding task; return summary, changed files, and diff |
+| `pi_coding_task` | 以无头（headless）方式在编码任务上运行 Pi；返回摘要、变更文件列表与 diff |
 
-### How it works
+### 工作原理
 
-When the tool runs, it:
+该工具运行时会：
 
-1. runs `pi` in headless mode inside the workspace with your task plus a fixed set of rules (follow `AGENTS.md`, do not commit or push, do not run destructive git commands, preserve unrelated changes, summarize what changed),
-2. lets Pi edit the files,
-3. returns `success`, a `summary`, the list of `changed_files`, and the `diff` (truncated if large).
+1. 在工作区内以无头模式运行 `pi`，传入你的任务以及一组固定规则（遵循 `AGENTS.md`、不 commit 或 push、不运行破坏性 git 命令、保留无关变更、总结改动内容），
+2. 让 Pi 编辑文件，
+3. 返回 `success`、`summary`、`changed_files` 列表与 `diff`（过大时会截断）。
 
-You review the diff and decide whether to keep, commit, or revert the changes.
+你审阅 diff，并决定保留、commit 还是回滚这些变更。
 
-### Example
+### 示例
 
-Once enabled, the tool is available to the agent. Describe a scoped coding task, for example:
+启用后，智能体即可使用该工具。描述一个范围明确的编码任务，例如：
 
 ```
 add input validation to parse_config() in config/loader.py
 ```
 
-If the agent calls the tool, Pi edits `PI_CODING_WORKSPACE`, and you get back a summary and the diff to review. Nothing is committed. (The agent decides whether to call the tool; for a deterministic run, invoke `pi_coding_task` directly — see the tests.)
+如果智能体调用了该工具，Pi 会编辑 `PI_CODING_WORKSPACE`，你会得到一份摘要和可供审阅的 diff。任何内容都不会被 commit。（是否调用该工具由智能体决定；如需确定性的运行，可直接调用 `pi_coding_task`——参见测试用例。）
 
-## Verify
+## 验证
 
-There is no dedicated `integrations verify` target. Confirm readiness with:
+没有专门的 `integrations verify` 目标。请用以下命令确认就绪状态：
 
 ```bash
 uv run opensre doctor
 ```
 
-In-tool readiness also checks the Pi binary and auth via `verify_pi_coding()`. If `PI_CODING_ENABLED` is unset, or the Pi CLI is missing or unauthenticated, the tool stays unavailable and returns a clear message instead of running.
+工具内部的就绪检查还会通过 `verify_pi_coding()` 检查 Pi 二进制与认证状态。如果未设置 `PI_CODING_ENABLED`，或 Pi CLI 缺失、未认证，该工具将保持不可用，并返回一条明确的提示而不是直接运行。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决办法 |
 | --- | --- |
-| **Tool never offered** | Set `PI_CODING_ENABLED=1` |
-| **Pi missing / unauthenticated** | Install `@earendil-works/pi-coding-agent` and complete `/login` or export a provider key |
-| **Wrong workspace** | Set `PI_CODING_WORKSPACE` to the repo path |
-| **Timeouts** | Raise `PI_CODING_TIMEOUT_SECONDS` (max 1800) |
+| **从不提供该工具** | 设置 `PI_CODING_ENABLED=1` |
+| **Pi 缺失/未认证** | 安装 `@earendil-works/pi-coding-agent`，并完成 `/login` 或导出提供方密钥 |
+| **工作区不对** | 将 `PI_CODING_WORKSPACE` 设置为仓库路径 |
+| **超时** | 调高 `PI_CODING_TIMEOUT_SECONDS`（最大 1800） |
 
-## Security
+## 安全
 
-- Disabled by default — enable deliberately.
-- Edits the working tree only — never commits, pushes, or opens a PR.
-- Review every diff before you keep changes.
+- 默认禁用——请有意地启用。
+- 只编辑工作树——绝不 commit、push 或创建 PR。
+- 在保留变更之前，审阅每一份 diff。

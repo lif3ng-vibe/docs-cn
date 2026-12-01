@@ -1,115 +1,115 @@
 ---
 title: "GitLab"
-description: "Connect GitLab so OpenSRE can read merge requests, commits, pipelines, and files"
+description: "连接 GitLab，让 OpenSRE 能够读取合并请求（merge request）、commit、流水线与文件"
 ---
 
-## Overview
+## 概述
 
-OpenSRE's GitLab integration gives the agent read access to your merge requests, commits, pipelines, and files, so it can answer questions about recent changes and failing pipelines.
+OpenSRE 的 GitLab 集成为智能体（agent）提供对合并请求（merge request）、commit、流水线与文件的只读访问，使其能够回答有关最近变更与失败流水线的问题。
 
-## Prerequisites
+## 前提条件
 
-- GitLab.com or a self-hosted GitLab instance reachable from OpenSRE
-- A **Personal Access Token** or **Project Access Token**
-- Scopes: `read_api` (required); `api` only if you enable MR write-back
+- GitLab.com 或 OpenSRE 可访问的自托管 GitLab 实例
+- 一个**个人访问令牌**（Personal Access Token）或**项目访问令牌**（Project Access Token）
+- 权限范围（scope）：`read_api`（必需）；仅当启用 MR 回写（write-back）时才需要 `api`
 
-## Setup
+## 配置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup gitlab
 ```
 
-When prompted, enter:
+在提示时输入：
 
-- **GitLab base URL** — leave as `https://gitlab.com/api/v4` for GitLab.com, or change to your self-hosted instance URL (for example `https://gitlab.example.com/api/v4`)
-- **GitLab access token** — from Credentials below
+- **GitLab base URL**（GitLab 基础 URL）——GitLab.com 保持 `https://gitlab.com/api/v4` 不变，或改为你的自托管实例 URL（例如 `https://gitlab.example.com/api/v4`）
+- **GitLab access token**（GitLab 访问令牌）——来自下文"凭据"部分
 
-Setup validates your token by calling the GitLab API and writes credentials to your environment / store.
+配置过程会调用 GitLab API 验证你的 token，并将凭据写入你的环境/存储。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
-| Variable | Description |
+| 变量 | 说明 |
 | --- | --- |
-| `GITLAB_ACCESS_TOKEN` | Token used for all GitLab API calls |
-| `GITLAB_BASE_URL` | API base URL (defaults to `https://gitlab.com/api/v4`) |
-| `GITLAB_PROJECT_ID` | Optional default project scope helper |
-| `GITLAB_REF` | Optional default ref helper |
-| `GITLAB_FILE_PATH` | Optional default file-path helper |
+| `GITLAB_ACCESS_TOKEN` | 用于所有 GitLab API 调用的 token |
+| `GITLAB_BASE_URL` | API 基础 URL（默认为 `https://gitlab.com/api/v4`） |
+| `GITLAB_PROJECT_ID` | 可选的默认项目作用域辅助项 |
+| `GITLAB_REF` | 可选的默认 ref 辅助项 |
+| `GITLAB_FILE_PATH` | 可选的默认文件路径辅助项 |
 
 ```bash
 GITLAB_ACCESS_TOKEN=glpat-...
 GITLAB_BASE_URL=https://gitlab.com/api/v4
 ```
 
-GitLab tools use this configured integration for the base URL and token. Do not pass `gitlab_url` or `gitlab_token` as tool arguments; those values are resolved from the integration configuration. A self-hosted instance host such as `https://gitlab.example.com` is normalized to `https://gitlab.example.com/api/v4`.
+GitLab 工具会使用这条已配置的集成来获取基础 URL 与 token。不要把 `gitlab_url` 或 `gitlab_token` 作为工具参数传入；这些值会从集成配置中解析。诸如 `https://gitlab.example.com` 的自托管实例主机地址会被规范化为 `https://gitlab.example.com/api/v4`。
 
-## Credentials
+## 凭据
 
-OpenSRE supports both **Personal Access Tokens** and **Project Access Tokens**. A Project Access Token is recommended for production — it is scoped to a single project and does not depend on a user account.
+OpenSRE 同时支持**个人访问令牌**（Personal Access Token）与**项目访问令牌**（Project Access Token）。生产环境推荐使用项目访问令牌——它仅作用于单个项目，且不依赖任何用户账户。
 
-### Personal Access Token (quickest for local use)
+### 个人访问令牌（Personal Access Token，本地使用最快捷）
 
-1. In GitLab, go to your avatar → **Edit profile** → **Access Tokens**.
-2. Click **Add new token**.
-3. Give it a name (for example `opensre`) and set an expiry date.
-4. Select the following scopes:
-   - `read_api` — required for reading MRs, commits, pipelines, and files
-   - `api` — required only if you enable MR write-back (posting findings as MR notes)
-5. Click **Create personal access token** and copy the value immediately — it is shown only once.
+1. 在 GitLab 中，点击你的头像 → **Edit profile**（编辑个人资料） → **Access Tokens**（访问令牌）。
+2. 点击 **Add new token**（添加新令牌）。
+3. 为其命名（例如 `opensre`）并设置过期日期。
+4. 勾选以下权限范围（scope）：
+   - `read_api`——读取 MR、commit、流水线与文件所必需
+   - `api`——仅当启用 MR 回写（将发现结果作为 MR 评论发布）时才需要
+5. 点击 **Create personal access token**（创建个人访问令牌）并立即复制其值——该值只会显示一次。
 
-### Project Access Token (recommended for server deployments)
+### 项目访问令牌（Project Access Token，服务器部署推荐）
 
-1. Open your GitLab project → **Settings** → **Access Tokens**.
-2. Click **Add new token**.
-3. Give it a name, set a role of **Reporter** (or **Developer** if write-back is needed), and select the same scopes as above.
-4. Click **Create project access token** and copy the value.
+1. 打开你的 GitLab 项目 → **Settings**（设置） → **Access Tokens**（访问令牌）。
+2. 点击 **Add new token**（添加新令牌）。
+3. 为其命名，将角色设为 **Reporter**（如需回写则设为 **Developer**），并勾选与上文相同的权限范围。
+4. 点击 **Create project access token**（创建项目访问令牌）并复制其值。
 
 <Note>
-If your GitLab instance is self-hosted, make sure your OpenSRE server can reach it over the network before proceeding.
+如果你的 GitLab 实例是自托管的，请在继续之前确保 OpenSRE 服务器可以通过网络访问到它。
 </Note>
 
-## Tools
+## 工具
 
-| Tool | What it reads |
+| 工具 | 读取内容 |
 | --- | --- |
-| `list_gitlab_mrs` | MR title, description, author, reviewers, labels, diff stats |
-| `list_gitlab_commits` | Commit messages, authors, and changed files in a branch or MR |
-| `list_gitlab_pipelines` | Pipeline status, failed jobs, and job logs |
-| `get_gitlab_file` | File contents at a specific ref for diff analysis |
+| `list_gitlab_mrs` | MR 标题、描述、作者、评审人、标签与 diff 统计 |
+| `list_gitlab_commits` | 分支或 MR 中的 commit 信息、作者与变更文件 |
+| `list_gitlab_pipelines` | 流水线状态、失败作业与作业日志 |
+| `get_gitlab_file` | 特定 ref 处的文件内容，用于 diff 分析 |
 
-### Use GitLab tools in the interactive shell
+### 在交互式 Shell 中使用 GitLab 工具
 
-After connecting GitLab, include a GitLab project or file URL in your request. OpenSRE infers the project scope from the current message and keeps it for follow-up questions in the same session.
+连接 GitLab 后，在请求中附上 GitLab 项目或文件 URL。OpenSRE 会从当前消息推断项目作用域，并在同一会话的后续提问中沿用。
 
 ```text
 Read https://gitlab.com/group/project/-/blob/main/runbooks/api.md and summarize the recovery steps.
 ```
 
-Project URLs enable commits, merge request, and pipeline tools:
+项目 URL 会启用 commit、合并请求与流水线工具：
 
 ```text
 Check recent changes and failed pipelines for https://gitlab.com/group/project.
 ```
 
-OpenSRE also checks recent conversation, `GITLAB_PROJECT_ID`, `GITLAB_REF`, `GITLAB_FILE_PATH`, and the current repository's GitLab origin remote when the current message does not contain a URL.
+当当前消息不包含 URL 时，OpenSRE 还会检查近期对话、`GITLAB_PROJECT_ID`、`GITLAB_REF`、`GITLAB_FILE_PATH`，以及当前仓库的 GitLab origin 远程地址。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify gitlab
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决办法 |
 | --- | --- |
-| **Validation fails with 401** | Your token is invalid or has expired. Regenerate it in GitLab and re-run setup. |
-| **Validation fails with 403** | Ensure `read_api` is selected. |
-| **Self-hosted instance not reachable** | Verify that `GITLAB_BASE_URL` ends in `/api/v4` and that OpenSRE can reach the host. Test with `curl -H "Authorization: Bearer <token>" https://your-gitlab-host/api/v4/user`. |
+| **验证失败并返回 401** | Token 无效或已过期。请在 GitLab 中重新生成，然后重新运行配置。 |
+| **验证失败并返回 403** | 确认已勾选 `read_api`。 |
+| **无法访问自托管实例** | 检查 `GITLAB_BASE_URL` 是否以 `/api/v4` 结尾，以及 OpenSRE 是否能访问该主机。可用 `curl -H "Authorization: Bearer <token>" https://your-gitlab-host/api/v4/user` 测试。 |
 
-## Security
+## 安全
 
-- Prefer a **Project Access Token** with **Reporter** for read-only access.
-- Store tokens in `.env` or your secret manager — not in source control.
+- 只读访问优先使用具备 **Reporter** 角色的**项目访问令牌**（Project Access Token）。
+- 将 token 存放在 `.env` 或你的密钥管理服务中——不要提交到版本控制。

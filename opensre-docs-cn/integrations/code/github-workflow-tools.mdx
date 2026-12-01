@@ -1,155 +1,155 @@
 ---
-title: "GitHub workflow tools"
-description: "Use GitHub-backed tools for read snapshots, status reports, follow-up summaries, and approved issue mutations"
+title: "GitHub 工作流工具"
+description: "使用基于 GitHub 的工具读取快照、生成状态报告与跟进摘要，并执行经批准的 issue 变更"
 ---
 
-## Overview
+## 概述
 
-OpenSRE provides GitHub workflow tools for engineering coordination. The public workflow is:
+OpenSRE 提供一组用于工程协作的 GitHub 工作流工具。公开的工作流程如下：
 
-1. Read a GitHub snapshot.
-2. Generate a report or community follow-up summary.
-3. Render a mutation proposal for explicit Slack-sourced task requests.
-4. Execute the proposal only through the runtime approval path.
+1. 读取 GitHub 快照。
+2. 生成报告或社区跟进摘要。
+3. 针对来自 Slack 的明确任务请求，生成变更提案。
+4. 仅通过运行时审批路径执行提案。
 
-The workflow tools deliberately separate read-only snapshots from mutating execution. Headless or non-approved runs can produce proposals, but they cannot execute workflow mutations.
+这些工作流工具刻意将只读快照与变更执行分开。无头（headless）运行或未经批准的运行可以生成提案，但无法执行工作流变更。
 
-For ad-hoc chat mutations outside the Slack proposal flow (create issue, assign, merge, `gh api`, etc.), use **`github_cli`** instead — see [GitHub](/integrations/code/github).
+对于 Slack 提案流程之外的临时聊天变更操作（创建 issue、指派、合并、`gh api` 等），请改用 **`github_cli`**——参见 [GitHub](/integrations/code/github)。
 
-## Prerequisites
+## 前提条件
 
-- GitHub connected via [GitHub integration](/integrations/code/github)
-- Token with at least `repo` scope; add security-alert scopes for `list_github_security_alerts`
+- 已通过 [GitHub 集成](/integrations/code/github)连接 GitHub
+- Token 至少具备 `repo` 权限范围（scope）；如需使用 `list_github_security_alerts`，还要添加安全告警相关 scope
 
-## Setup
+## 配置
 
-Workflow tools use the same GitHub MCP credentials as the [GitHub integration](/integrations/code/github).
+工作流工具使用与 [GitHub 集成](/integrations/code/github)相同的 GitHub MCP 凭据。
 
 ```bash
 opensre integrations setup github
 opensre integrations verify github
 ```
 
-| Requirement | Details |
+| 要求 | 说明 |
 | --- | --- |
-| **Token** | Connect GitHub in the OpenSRE app |
-| **Scopes** | `repo` minimum; add security alert scopes for `list_github_security_alerts` |
-| **Alternate env** | Local environment tokens do not authorize these tools |
+| **Token** | 在 OpenSRE 应用中连接 GitHub |
+| **权限范围（scopes）** | 最低要求 `repo`；如需使用 `list_github_security_alerts`，还要添加安全告警相关 scope |
+| **备用环境变量** | 本地环境中的 token 不会为这些工具授权 |
 
-### Example REPL turn
+### REPL 会话示例
 
 ```text
 > generate a Slack-ready morning check-in for Tracer-Cloud/opensre
 · gathering via GitHub · list work items…
 ```
 
-## Credentials
+## 凭据
 
-Connect or reconnect GitHub in the OpenSRE app.
+在 OpenSRE 应用中连接或重新连接 GitHub。
 
-Security alert endpoints require token scopes that GitHub enforces separately. If the token cannot read one alert class, the tool returns an error for that alert type while still returning any alert classes it can read.
+安全告警相关的端点需要 GitHub 单独强制实施的 token scope。如果 token 无法读取某一类告警，工具会对该告警类型返回错误，同时仍然返回它能够读取的其他告警类别。
 
-## Tools
+## 工具
 
-| Tool | Role | Side effects |
+| 工具 | 作用 | 副作用 |
 | --- | --- | --- |
-| `list_github_work_items` | Reads issues and classifies work as `taken`, `up_for_grabs`, or `unassigned`. | None |
-| `summarize_github_pr_status` | Reads PR detail endpoints, authoritative mergeability, check runs, and blocking reasons. | None |
-| `list_github_security_alerts` | Reads Dependabot, secret-scanning, and code-scanning alerts when token scope allows. | None |
-| `generate_work_status_report` | Produces a Slack-ready status report from work items and PR status. | None |
-| `summarize_community_followups` | Reads repository issue comments, then summarizes unanswered questions, agenda items, and suggested replies. | None |
-| `propose_github_issue_mutation_from_slack` | Builds a deterministic proposal for creating, updating, or closing a GitHub issue from an explicit Slack request. | None |
-| `execute_github_issue_mutation` | Executes an approved proposal. | Mutating; requires runtime approval |
+| `list_github_work_items` | 读取 issue，并将工作分类为 `taken`、`up_for_grabs` 或 `unassigned`。 | 无 |
+| `summarize_github_pr_status` | 读取 PR 详情端点，获取权威的可合并性、检查运行结果与阻塞原因。 | 无 |
+| `list_github_security_alerts` | 在 token scope 允许时，读取 Dependabot、密钥扫描与代码扫描告警。 | 无 |
+| `generate_work_status_report` | 基于工作项与 PR 状态生成可直接发到 Slack 的晨间简报。 | 无 |
+| `summarize_community_followups` | 读取仓库 issue 评论，然后汇总未回答的问题、议程事项与建议回复。 | 无 |
+| `propose_github_issue_mutation_from_slack` | 根据来自 Slack 的明确请求，为创建、更新或关闭 GitHub issue 构建确定性提案。 | 无 |
+| `execute_github_issue_mutation` | 执行已获批准的提案。 | 有变更；需要运行时审批 |
 
-### Workflow
+### 工作流程
 
-#### 1. Read snapshot
+#### 1. 读取快照
 
-Use read tools first:
+先使用读取类工具：
 
 - `list_github_work_items`
 - `summarize_github_pr_status`
-- `list_github_security_alerts` when security status is relevant
+- 当安全状态相关时使用 `list_github_security_alerts`
 
-`summarize_github_pr_status` does not trust list-endpoint mergeability. It fetches each PR detail endpoint so `mergeable` and `mergeable_state` are authoritative. Unknown mergeability is reported as `unknown`, not as ready to merge.
+`summarize_github_pr_status` 不会信任列表端点返回的可合并性。它会获取每个 PR 的详情端点，因此 `mergeable` 与 `mergeable_state` 是权威的。可合并性未知时会报告为 `unknown`，而不会报告为可以合并。
 
-#### 2. Report or summarize
+#### 2. 报告或汇总
 
-Use `generate_work_status_report` for morning check-ins, Slack updates, blockers, owners, and next actions.
+使用 `generate_work_status_report` 生成晨间简报、Slack 更新、阻塞项、负责人与下一步行动等内容。
 
-If the report tool performs its own GitHub reads and a required read fails, it returns:
+如果报告工具自行执行 GitHub 读取，而其中必需的读取失败，它会返回：
 
 - `available: false`
 - `incomplete: true`
-- an `errors` list
+- 一个 `errors` 列表
 
-It must not produce a false "no blockers" report from partial data.
+它绝不能基于部分数据生成虚假的"无阻塞项"报告。
 
-Use `summarize_community_followups` for contributor questions, community meeting agenda items, and suggested replies. It reads repository issue comments directly with pagination instead of performing one request per issue.
+使用 `summarize_community_followups` 处理贡献者提问、社区会议议程事项与建议回复。它直接以分页方式读取仓库 issue 评论，而不是对每个 issue 单独发起一次请求。
 
-#### 3. Propose mutation
+#### 3. 提出变更提案
 
-Only when the user explicitly asks to turn a Slack request into a GitHub task, call `propose_github_issue_mutation_from_slack`.
+只有当用户明确要求把某条 Slack 请求转化为 GitHub 任务时，才调用 `propose_github_issue_mutation_from_slack`。
 
-Good proposal triggers:
+适合触发提案的说法：
 
-- "Add this Slack request to the project task list."
-- "Create a GitHub task from this thread."
-- "Update issue 42 with this Slack context."
-- "Close task 51; PR #2973 shipped."
+- "把这条 Slack 请求添加到项目任务列表里。"
+- "从这个会话串创建一个 GitHub 任务。"
+- "用这条 Slack 上下文更新 issue 42。"
+- "关闭任务 51；PR #2973 已发布。"
 
-The proposal includes:
+提案包含以下内容：
 
-- operation: `create`, `update`, or `close`
-- target issue, when applicable
-- rendered GitHub payload
-- source Slack link
-- deterministic `proposal_id`
-- idempotency marker for retry detection
+- 操作类型：`create`、`update` 或 `close`
+- 目标 issue（如适用）
+- 已渲染的 GitHub payload
+- 来源 Slack 链接
+- 确定性的 `proposal_id`
+- 用于重试检测的幂等标记
 
-#### 4. Execute mutations
+#### 4. 执行变更
 
-`execute_github_issue_mutation` is the only **workflow** mutating tool. It has no `confirm` argument. Ad-hoc GitHub writes in chat go through `github_cli`.
+`execute_github_issue_mutation` 是唯一具备变更能力的**工作流**工具。它没有 `confirm` 参数。聊天中的临时 GitHub 写操作通过 `github_cli` 完成。
 
-Mutation behavior:
+变更行为：
 
-- **create**: searches for the idempotency marker first; creates only if no existing issue is found.
-- **update**: fetches the issue, adds the Slack follow-up as a comment unless the proposal marker is already present, and patches title/labels/assignees only when those fields are explicitly present. It never replaces the issue body.
-- **close**: fetches the issue, adds a closing comment unless the proposal marker is already present, then patches `state=closed` and `state_reason=completed`. It never replaces the issue body.
+- **create**：先搜索幂等标记；只有未找到已有 issue 时才会创建。
+- **update**：获取该 issue，除非提案标记已存在，否则将 Slack 跟进内容作为评论添加；仅在这些字段明确出现时才更新标题/标签/指派人。它绝不会替换 issue 正文。
+- **close**：获取该 issue，除非提案标记已存在，否则添加一条关闭评论，然后提交 `state=closed` 与 `state_reason=completed` 的更新。它绝不会替换 issue 正文。
 
 <Warning>
-Do not expose `execute_github_issue_mutation` outside the runtime approval path. Headless runs may render proposals, but should not execute mutations directly.
+不要让 `execute_github_issue_mutation` 脱离运行时审批路径被调用。无头运行可以渲染提案，但不应直接执行变更。
 </Warning>
 
-### Example prompts
+### 示例提示词
 
-- "Which PRs are mergeable, blocked, or unknown in `Tracer-Cloud/opensre`?"
-- "What issues are taken vs up for grabs?"
-- "Generate a Slack-ready morning check-in from current GitHub work."
-- "List unanswered community questions from recent issue comments."
-- "Propose a GitHub issue from this Slack request and keep the source link."
-- "Execute this approved GitHub issue proposal."
+- "在 `Tracer-Cloud/opensre` 中，哪些 PR 可合并、被阻塞或状态未知？"
+- "哪些 issue 已被认领，哪些还可认领？"
+- "根据当前 GitHub 工作生成一份可直接发到 Slack 的晨间简报。"
+- "从最近的 issue 评论中列出尚未回答的社区问题。"
+- "根据这条 Slack 请求提议一个 GitHub issue，并保留来源链接。"
+- "执行这条已获批准的 GitHub issue 提案。"
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify github
 ```
 
-There is no separate `github-workflow` verify target. Workflow tools become available when GitHub credentials validate.
+没有单独的 `github-workflow` 验证目标。GitHub 凭据验证通过后，工作流工具即可使用。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决办法 |
 | --- | --- |
-| **Tools unavailable** | Connect GitHub in the OpenSRE app, then refresh the connection |
-| **Security alerts error for one class** | Token lacks that alert scope — other alert classes may still return |
-| **False "no blockers" concern** | If report reads fail, expect `available: false` / `incomplete: true` rather than an empty green report |
-| **Mutation not executing** | Headless/non-approved runs can propose only — execute needs the runtime approval path |
-| **Want ad-hoc issue create outside Slack flow** | Use `github_cli` — see [GitHub](/integrations/code/github) |
+| **工具不可用** | 在 OpenSRE 应用中连接 GitHub，然后刷新连接 |
+| **某一类安全告警报错** | Token 缺少该类告警的 scope——其他告警类别可能仍能返回 |
+| **出现虚假的"无阻塞项"报告** | 如果报告读取失败，应预期 `available: false` / `incomplete: true`，而不是一份空的全绿报告 |
+| **变更未执行** | 无头/未经批准的运行只能生成提案——执行需要运行时审批路径 |
+| **想在 Slack 流程之外临时创建 issue** | 使用 `github_cli`——参见 [GitHub](/integrations/code/github) |
 
-## Security
+## 安全
 
-- Keep read tools and mutating execute on separate approval paths.
-- Prefer least-privilege tokens; add security scopes only when you need alert listing.
-- Store tokens in `.env`, not in source control.
+- 将读取类工具与变更执行保持在不同的审批路径上。
+- 优先使用最小权限 token；只有在需要列出告警时才添加安全相关 scope。
+- 将 token 存放在 `.env` 中，不要提交到版本控制。

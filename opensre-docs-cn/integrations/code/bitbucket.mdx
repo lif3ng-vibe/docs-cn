@@ -1,42 +1,42 @@
 ---
 title: "Bitbucket"
-description: "Connect Bitbucket so OpenSRE can correlate recent commits and code changes with incidents"
+description: "连接 Bitbucket，让 OpenSRE 能将最近的 commit 与代码变更和事件关联起来"
 ---
 
-## Overview
+## 概述
 
-OpenSRE queries Bitbucket to retrieve recent commits, file contents, and code search results — helping trace which change in a Bitbucket-hosted repository triggered an incident. All operations are read-only.
+OpenSRE 通过查询 Bitbucket 来获取最近的 commit、文件内容与代码搜索结果——帮助追查 Bitbucket 托管仓库中的哪次变更触发了事件。所有操作均为只读。
 
-## Prerequisites
+## 前提条件
 
-- Bitbucket Cloud account
-- App password with repository read access
-- Workspace slug (the identifier in `https://bitbucket.org/<workspace>/`)
+- Bitbucket Cloud 账号
+- 具有仓库读取权限的应用密码（app password）
+- 工作区 slug（即 `https://bitbucket.org/<workspace>/` 中的标识符）
 
-## Setup
+## 配置
 
-Bitbucket is configured through environment variables or the persistent integration store. There is no dedicated `opensre integrations setup bitbucket` wizard today.
+Bitbucket 通过环境变量或持久化集成存储进行配置。目前没有专门的 `opensre integrations setup bitbucket` 向导。
 
-### Option 1: Environment variables
+### 方式 1：环境变量
 
-Add to your `.env`:
+添加到你的 `.env`：
 
 ```bash
 BITBUCKET_WORKSPACE=your-workspace-slug
 BITBUCKET_USERNAME=your-username
 BITBUCKET_APP_PASSWORD=your-app-password
-# optional:
+# 可选：
 # BITBUCKET_BASE_URL=https://api.bitbucket.org/2.0
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `BITBUCKET_WORKSPACE` | — | **Required.** Bitbucket workspace slug |
-| `BITBUCKET_USERNAME` | — | **Required.** Bitbucket username |
-| `BITBUCKET_APP_PASSWORD` | — | **Required.** Bitbucket app password |
-| `BITBUCKET_BASE_URL` | `https://api.bitbucket.org/2.0` | Bitbucket API base URL |
+| `BITBUCKET_WORKSPACE` | — | **必填**。Bitbucket workspace slug |
+| `BITBUCKET_USERNAME` | — | **必填**。Bitbucket 用户名 |
+| `BITBUCKET_APP_PASSWORD` | — | **必填**。Bitbucket 应用密码 |
+| `BITBUCKET_BASE_URL` | `https://api.bitbucket.org/2.0` | Bitbucket API 基础 URL |
 
-### Option 2: Persistent store
+### 方式 2：持久化存储
 
 ```json
 {
@@ -56,37 +56,37 @@ BITBUCKET_APP_PASSWORD=your-app-password
 }
 ```
 
-## Credentials
+## 凭据
 
-### Creating an app password
+### 创建应用密码
 
-1. In Bitbucket, go to **Personal settings** → **App passwords**
-2. Click **Create app password**
-3. Give it a label (for example `opensre`)
-4. Enable the following permissions: **Repositories: Read**
-5. Copy the generated password
+1. 在 Bitbucket 中，进入 **Personal settings**（个人设置） → **App passwords**（应用密码）
+2. 点击 **Create app password**（创建应用密码）
+3. 为它起一个标签（例如 `opensre`）
+4. 启用以下权限：**Repositories: Read**（仓库：读取）
+5. 复制生成的密码
 
 <Info>
-The workspace slug is the identifier in your Bitbucket URL: `https://bitbucket.org/<workspace>/`
+工作区 slug 就是你 Bitbucket URL 中的标识符：`https://bitbucket.org/<workspace>/`
 </Info>
 
-Auth uses HTTP Basic with username + app password.
+认证使用 HTTP Basic，即用户名 + 应用密码。
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `list_bitbucket_commits` | Recent commits for a repository, optionally filtered by file path |
-| `get_bitbucket_file_contents` | Contents of a file at a specific revision |
-| `search_bitbucket_code` | Search code across the workspace or a specific repository |
+| `list_bitbucket_commits` | 获取仓库最近的 commit，可按文件路径过滤 |
+| `get_bitbucket_file_contents` | 获取某个特定修订版本的文件内容 |
+| `search_bitbucket_code` | 在整个工作区或特定仓库中搜索代码 |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify bitbucket
 ```
 
-Expected output:
+预期输出：
 
 ```
 Service: bitbucket
@@ -94,17 +94,17 @@ Status: passed
 Detail: Authenticated as Your Name; workspace: your-workspace
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **401 Unauthorized** | Check username and app password combination |
-| **Workspace not found** | Verify the workspace slug — it is case-sensitive |
-| **403 Forbidden** | Ensure the app password has **Repositories: Read** permission |
-| **Code search unavailable** | Code search requires a Bitbucket Cloud Standard or Premium plan |
+| **401 Unauthorized** | 检查用户名与应用密码的组合 |
+| **Workspace not found** | 核实工作区 slug——它区分大小写 |
+| **403 Forbidden** | 确保应用密码具有 **Repositories: Read**（仓库：读取）权限 |
+| **代码搜索不可用** | 代码搜索需要 Bitbucket Cloud Standard 或 Premium 套餐 |
 
-## Security
+## 安全
 
-- Use an **app password** rather than your account password — app passwords can be revoked individually.
-- Scope permissions to **Repositories: Read** only.
-- Store credentials in `.env`, not in source code.
+- 使用**应用密码**（app password）而非账号密码——应用密码可以单独吊销。
+- 将权限范围限定为仅 **Repositories: Read**（仓库：读取）。
+- 把凭据保存在 `.env` 中，不要放在源代码里。

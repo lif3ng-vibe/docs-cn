@@ -1,13 +1,11 @@
 ---
-title: "Counting files"
-description: "Ask how many files of a kind a directory holds and get the project's files, not its caches"
+title: "统计文件数量"
+description: "询问某个目录下有多少同类文件，得到的是项目自身的文件，而不是它的缓存"
 ---
 
-## Overview
+## 概述
 
-OpenSRE counts the files that belong to your project: the modules you wrote,
-not the compiled caches and vendored packages sitting beside them. Ask in the
-interactive shell (`opensre`):
+OpenSRE 统计属于你项目的文件：你编写的模块，而不是躺在它们旁边的编译缓存与第三方依赖包。可以在交互式 Shell（`opensre`）中提问：
 
 ```
 How many test files are under tests/interactive_shell?
@@ -15,31 +13,25 @@ How many Python files does surfaces/interactive_shell have?
 How many workflow files are in .github/workflows?
 ```
 
-## What you get back
+## 你会得到什么
 
-One sentence naming the count, the pattern and the directory:
+一句话说明数量、匹配模式与目录：
 
 ```
 103 files matching test_*.py under tests/interactive_shell, not counting
 generated directories
 ```
 
-Up to twenty matching paths come back as examples. The count itself always
-covers the whole tree.
+最多会返回二十条匹配路径作为示例。计数本身始终覆盖整棵目录树。
 
-## What is skipped
+## 会跳过什么
 
-Directories whose contents are generated, vendored, or version-control
-bookkeeping: `__pycache__`, `.venv`, `venv`, `site-packages`, `node_modules`,
-`build`, `dist`, `.git`, and the `.mypy_cache`, `.pytest_cache`, `.ruff_cache`
-and `.tox` caches.
+内容属于生成产物、第三方依赖（vendored）或版本控制簿记的目录：`__pycache__`、`.venv`、`venv`、`site-packages`、`node_modules`、`build`、`dist`、`.git`，以及 `.mypy_cache`、`.pytest_cache`、`.ruff_cache` 和 `.tox` 缓存目录。
 
-Symlinked directories are not followed, so a link pointing back up the tree
-cannot make the count run away.
+不会跟随符号链接目录，因此指回目录树上层的链接不会让计数失控。
 
-## What it does not do
+## 它不做什么
 
-- Counting entries inside a YAML, JSON or TOML file is a different question:
-  see [Structured file reads](/integrations/code/structured-file-tool).
-- Searching file contents is a shell command with `rg`.
-- Listing every file name: you get the count and a few examples.
+- 统计 YAML、JSON 或 TOML 文件内部的条目是另一个问题：参见[结构化文件读取](/integrations/code/structured-file-tool)。
+- 搜索文件内容需要使用带 `rg` 的 shell 命令。
+- 列出每一个文件名：你只会得到计数和少量示例。

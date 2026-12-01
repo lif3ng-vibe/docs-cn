@@ -1,46 +1,45 @@
 ---
 title: "GitHub Actions"
-description: "Trace incidents back to failing GitHub Actions workflow runs, jobs, and step logs"
+description: "将事件追溯到失败的 GitHub Actions 工作流运行、job 与步骤日志"
 ---
 
-## Overview
+## 概述
 
-OpenSRE’s GitHub Actions tools help you trace incidents back to the workflow run that caused them. They are designed for situations where a failed deploy, a flaky test, or a broken secret rotation explains a production problem.
+OpenSRE 的 GitHub Actions 工具帮助你把事件追溯到引发它的那次工作流运行。它们适用于这样的情形：一次失败的部署、一个不稳定测试（flaky test）或一次出错的密钥轮换解释了生产环境的问题。
 
-This is **not** a separate integration id — it uses the same GitHub MCP credentials as [GitHub](/integrations/code/github). For mutating CI fixes, see [Fix GitHub CI](/cicd/github-ci-fix).
+它**不是**一个单独的集成 id——它使用与 [GitHub](/integrations/code/github) 相同的 GitHub MCP 凭据。涉及变更操作的 CI 修复，参见[修复 GitHub CI](/cicd/github-ci-fix)。
 
-## Prerequisites
+## 前提条件
 
-- GitHub connected via [GitHub integration](/integrations/code/github)
-- MCP toolsets that include `actions` (default: `repos,issues,pull_requests,actions`)
-- Token access to the repositories whose workflows you want to inspect
+- 已通过 [GitHub 集成](/integrations/code/github) 连接 GitHub
+- 包含 `actions` 的 MCP 工具集（默认：`repos,issues,pull_requests,actions`）
+- token 对你想检查其工作流的仓库具有访问权限
 
-## Setup
+## 配置
 
 ```bash
 opensre integrations setup github
 opensre integrations verify github
 ```
 
-Ensure the GitHub MCP toolsets include `actions`.
+确保 GitHub MCP 工具集包含 `actions`。
 
-GitHub access comes from your selected connection in the OpenSRE app. Reconnect or
-review repository and Actions access there when a request is rejected.
+GitHub 访问来自你在 OpenSRE 应用中所选的连接。当请求被拒绝时，在该处重新连接或检查仓库与 Actions 访问权限。
 
-## Credentials
+## 凭据
 
-Use the same token and scopes as [GitHub](/integrations/code/github). For private repos, the token needs access to that repository. Confirm verify output mentions Actions tools.
+使用与 [GitHub](/integrations/code/github) 相同的 token 和权限范围。对于私有仓库，token 需要能够访问该仓库。确认 verify 输出中提到 Actions 工具。
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `list_github_actions_workflow_runs` | Recent workflow runs for a repository, including status and trigger |
-| `list_github_actions_active_runs` | Queued and in-progress runs |
-| `list_github_actions_run_jobs` | Jobs and step outcomes for a run |
-| `get_github_actions_step_log` | Log output for a failed job step |
+| `list_github_actions_workflow_runs` | 仓库最近的工作流运行，包括状态与触发方式 |
+| `list_github_actions_active_runs` | 排队中与进行中的运行 |
+| `list_github_actions_run_jobs` | 某次运行的 job 与步骤结果 |
+| `get_github_actions_step_log` | 失败 job 步骤的日志输出 |
 
-### Examples
+### 示例
 
 ```json
 {
@@ -60,47 +59,47 @@ Use the same token and scopes as [GitHub](/integrations/code/github). For privat
 }
 ```
 
-### Typical workflow
+### 典型工作流
 
-1. Find the workflow run that happened right before the incident.
-2. Open the job list and identify the failed job or step.
-3. Pull the failed step log and look for the exact deployment/test error.
-4. Use the run metadata to correlate the failure with commits, pull requests, or a secret/config change.
+1. 找到发生在事件之前紧邻的那次工作流运行。
+2. 打开 job 列表，找出失败的 job 或步骤。
+3. 拉取失败步骤的日志，查找确切的部署/测试报错。
+4. 利用运行元数据，把该失败与 commit、PR 或密钥/配置变更关联起来。
 
-### Example RCA usage
+### RCA 用法示例
 
-A failed deployment workflow often shows up as:
+一次失败的部署工作流通常表现为：
 
-- a run with `conclusion: failure`
-- a job named `deploy`, `release`, or `rollout`
-- a step such as `Deploy`, `Apply manifests`, or `Run migrations`
+- 一次 `conclusion: failure` 的运行
+- 一个名为 `deploy`、`release` 或 `rollout` 的 job
+- 一个类似 `Deploy`、`Apply manifests` 或 `Run migrations` 的步骤
 
-That context is usually enough to connect the incident to a recent workflow change.
+这些上下文通常足以把事件与最近的一次工作流变更联系起来。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify github
 ```
 
-Confirm the verify output mentions Actions tools. Then test from the REPL:
+确认 verify 输出中提到 Actions 工具。然后在 REPL 中测试：
 
 ```text
 > list recent failed workflow runs for Tracer-Cloud/opensre
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **GitHub integration unavailable** | Reconnect GitHub or review repository access in the OpenSRE app |
-| **No workflow runs returned** | Confirm `owner`/`repo` match the repository; check token access to private repos |
-| **Step log empty** | Use `job_id` and exact `step_name` from `list_github_actions_run_jobs` |
-| **MCP connection failed** | Verify `GITHUB_MCP_URL` is reachable; see [GitHub troubleshooting](/integrations/code/github#troubleshooting) |
-| **Actions tools missing** | Ensure `GITHUB_MCP_TOOLSETS` includes `actions` |
+| **GitHub 集成不可用** | 重新连接 GitHub，或在 OpenSRE 应用中检查仓库访问权限 |
+| **没有返回工作流运行** | 确认 `owner`/`repo` 与仓库匹配；检查 token 对私有仓库的访问权限 |
+| **步骤日志为空** | 使用 `list_github_actions_run_jobs` 返回的 `job_id` 和准确的 `step_name` |
+| **MCP 连接失败** | 检查 `GITHUB_MCP_URL` 是否可达；参见 [GitHub 故障排查](/integrations/code/github#故障排查) |
+| **缺少 Actions 工具** | 确保 `GITHUB_MCP_TOOLSETS` 包含 `actions` |
 
-## Security
+## 安全
 
-- Prefer a least-privilege token scoped to the repositories you investigate.
-- These tools are read-only; mutating CI fixes go through [GitHub CI fix](/cicd/github-ci-fix) with explicit confirmation.
-- Store tokens in `.env`, not in source code.
+- 优先使用最小权限（least privilege）且作用范围仅限于所调查仓库的 token。
+- 这些工具是只读的；涉及变更的 CI 修复需通过 [GitHub CI 修复](/cicd/github-ci-fix) 并经过明确确认。
+- 把 token 保存在 `.env` 中，不要放在源代码里。

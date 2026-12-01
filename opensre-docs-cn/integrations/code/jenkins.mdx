@@ -1,63 +1,63 @@
 ---
 title: "Jenkins"
-description: "Connect Jenkins so OpenSRE can correlate failed builds and deployments with incidents"
+description: "连接 Jenkins，让 OpenSRE 能够将失败构建与部署同事件（incident）关联起来"
 ---
 
-## Overview
+## 概述
 
-Correlate failed builds and deployments with incidents. OpenSRE reads your [Jenkins](https://www.jenkins.io) server over its REST API to answer: *"was there a recent build or deployment that coincides with this alert?"*
+将失败构建与部署同事件关联起来。OpenSRE 通过 REST API 读取你的 [Jenkins](https://www.jenkins.io) 服务器，以回答：*“最近是否有一次构建或部署恰好与这条告警同时发生？”*
 
-## Prerequisites
+## 前提条件
 
-- Jenkins server reachable from OpenSRE
-- Jenkins username with API access
-- A Jenkins **API token** (not your account password)
+- OpenSRE 可访问的 Jenkins 服务器
+- 具备 API 访问权限的 Jenkins 用户名
+- 一个 Jenkins **API token**（不是你的账户密码）
 
-## Setup
+## 配置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup jenkins
 ```
 
-You will be prompted for the Jenkins URL, username, and API token.
+系统会提示你输入 Jenkins URL、用户名与 API token。
 
-Related commands:
+相关命令：
 
-| Command | What it does |
+| 命令 | 作用 |
 | --- | --- |
-| `opensre integrations verify jenkins` | Check connectivity to the Jenkins server |
-| `opensre integrations show jenkins` | Show the configured Jenkins connection |
-| `opensre integrations remove jenkins` | Remove the stored Jenkins credentials |
+| `opensre integrations verify jenkins` | 检查与 Jenkins 服务器的连通性 |
+| `opensre integrations show jenkins` | 显示已配置的 Jenkins 连接 |
+| `opensre integrations remove jenkins` | 删除已存储的 Jenkins 凭据 |
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 export JENKINS_URL="http://localhost:8080"
-export JENKINS_USER="your-username"        # required — Basic auth is username:token
+export JENKINS_USER="your-username"        # 必填——Basic 认证格式为用户名:token
 export JENKINS_API_TOKEN="<your-api-token>"
 ```
 
-| Variable | Description |
+| 变量 | 说明 |
 | --- | --- |
-| `JENKINS_URL` | **Required.** Jenkins base URL |
-| `JENKINS_USER` | **Required.** Jenkins username for Basic auth |
-| `JENKINS_API_TOKEN` | **Required.** API token (not password) |
+| `JENKINS_URL` | **必填**。Jenkins 基础 URL |
+| `JENKINS_USER` | **必填**。用于 Basic 认证的 Jenkins 用户名 |
+| `JENKINS_API_TOKEN` | **必填**。API token（不是密码） |
 
-Folder-organized jobs are supported — pass the full path, for example `team/payment-service`.
+支持以文件夹组织的作业（job）——传入完整路径即可，例如 `team/payment-service`。
 
-## Credentials
+## 凭据
 
-### Create a Jenkins API token
+### 创建 Jenkins API token
 
-In Jenkins: click your **username** (top-right) → **Security** → **API Token** → **Add new Token** → **Generate**. Copy the token — Jenkins shows it only once.
+在 Jenkins 中：点击右上角你的 **username**（用户名） → **Security**（安全） → **API Token**（API 令牌） → **Add new Token**（添加新令牌） → **Generate**（生成）。复制该 token——Jenkins 只会显示一次。
 
-API access uses HTTP Basic auth with your **username** and this **token** (not your password).
+API 访问使用 HTTP Basic 认证，凭据为你的**用户名**与这个 **token**（不是你的密码）。
 
-### Quick local test with Docker
+### 使用 Docker 快速本地测试
 
-Bring up a disposable Jenkins with a pre-configured admin account (no setup wizard):
+启动一个一次性的 Jenkins 实例，它带有预配置的 admin 账户（跳过安装向导）：
 
 ```bash
 mkdir -p /tmp/jenkins-init
@@ -81,7 +81,7 @@ docker run -d --name jenkins-dev -p 127.0.0.1:8090:8080 \
   jenkins/jenkins:lts-jdk17
 ```
 
-Wait for it to come up, then create and run a job so there is a real build to inspect:
+等待它启动完成后，创建并运行一个作业，这样才有一个可供检查的真实构建：
 
 ```bash
 i=0
@@ -101,7 +101,7 @@ curl -s -b "$COOKIE_JAR" -u admin:admin -H "Jenkins-Crumb: $CRUMB" -H "Content-T
 curl -s -b "$COOKIE_JAR" -u admin:admin -H "Jenkins-Crumb: $CRUMB" -X POST \
   "http://localhost:8090/job/payment-service-deploy/build"
 
-# The build runs async — wait for it to leave the queue and finish before inspecting it
+# 构建是异步运行的——在检查之前，先等它离开队列并执行完毕
 i=0
 until curl -s -u admin:admin "http://localhost:8090/job/payment-service-deploy/lastBuild/api/json" \
   | python3 -c "import json,sys; sys.exit(0 if json.load(sys.stdin).get('result') else 1)" 2>/dev/null; do
@@ -114,15 +114,15 @@ done
 ```bash
 export JENKINS_URL="http://localhost:8090"
 export JENKINS_USER="admin"
-export JENKINS_API_TOKEN="admin"  # local demo only — real deployments must use a token, not a password
+export JENKINS_API_TOKEN="admin"  # 仅限本地演示——真实部署必须使用 token，而不是密码
 export OPENSRE_INTEGRATIONS_STORE_PATH="$(mktemp /tmp/opensre-jenkins-demo.XXXXXX)"
 ```
 
-`admin`/`admin` is only valid because this is a disposable local instance with anonymous read disabled — Jenkins accepts a real password over Basic auth the same way it accepts a token when no token is configured. Never do this against a real server.
+`admin`/`admin` 之所以可行，是因为这是一次性的本地实例且已禁用匿名读取——在没有配置 token 时，Jenkins 通过 Basic 认证接受真实密码的方式与接受 token 相同。千万不要对真实服务器这样做。
 
-The empty temporary integration store prevents saved integrations from overriding the demo environment variables.
+这个空的临时集成存储可以避免已保存的集成覆盖演示用的环境变量。
 
-Verify:
+验证：
 
 ```bash
 opensre integrations verify jenkins
@@ -134,25 +134,21 @@ jenkins │ local env │ ✓ passed │ Jenkins connectivity successful at
         │           │          │ http://localhost:8090 (node: built-in)
 ```
 
-The exported variables also make Jenkins available in chat; no separate setup step is required.
+导出的这些变量也会让 Jenkins 在聊天中可用；无需单独的配置步骤。
 
-Now ask the agent about the failing build:
+现在，向智能体询问这次失败的构建：
 
 ```bash
 opensre
 ```
 
-Ask: *Why did the latest build of the payment-service-deploy Jenkins job fail?*
+提问：*payment-service-deploy 这个 Jenkins 作业最近一次构建为什么失败？*
 
-Against this exact local build the agent calls `list_jenkins_jobs`,
-`list_jenkins_running_builds`, `get_jenkins_pipeline_stages`, and
-`get_jenkins_build_log`, and finds the real cause: the job's only 'Execute shell'
-step is a placeholder that runs `echo deploying payment-service` followed by
-`exit 1`, so every build fails deterministically.
+针对这个本地构建，智能体会调用 `list_jenkins_jobs`、`list_jenkins_running_builds`、`get_jenkins_pipeline_stages` 与 `get_jenkins_build_log`，并找出真正的原因：该作业唯一的"Execute shell"步骤只是一个占位符，它会先运行 `echo deploying payment-service` 再运行 `exit 1`，因此每次构建都必然失败。
 
-`list_jenkins_builds` is the one registered tool not needed here -- `list_jenkins_jobs` already returned this job's last-build number and status, so the agent went straight to `get_jenkins_pipeline_stages`/`get_jenkins_build_log` for that specific build instead of a redundant builds listing.
+`list_jenkins_builds` 是这里唯一用不上的已注册工具——`list_jenkins_jobs` 已经返回了该作业最近一次构建的编号与状态，因此智能体直接针对该特定构建调用 `get_jenkins_pipeline_stages`/`get_jenkins_build_log`，而不再做一次多余的构建列表查询。
 
-Teardown:
+清理：
 
 ```bash
 docker rm -f jenkins-dev
@@ -161,61 +157,61 @@ rm -f "$OPENSRE_INTEGRATIONS_STORE_PATH"
 unset JENKINS_URL JENKINS_USER JENKINS_API_TOKEN OPENSRE_INTEGRATIONS_STORE_PATH
 ```
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `list_jenkins_builds` | Recent builds for a job with status (SUCCESS / FAILURE / RUNNING / ABORTED) and timestamp |
-| `get_jenkins_build_log` | Console log for a specific build — the failing step or error |
-| `get_jenkins_pipeline_stages` | Per-stage status and duration for a Pipeline build (empty for freestyle jobs) |
-| `list_jenkins_jobs` | All jobs with their last-build status |
-| `list_jenkins_running_builds` | Builds currently in progress across all jobs |
+| `list_jenkins_builds` | 某个作业的最近构建，含状态（SUCCESS / FAILURE / RUNNING / ABORTED）与时间戳 |
+| `get_jenkins_build_log` | 特定构建的控制台日志——即失败的步骤或报错 |
+| `get_jenkins_pipeline_stages` | Pipeline 构建各阶段的状态与耗时（freestyle 作业为空） |
+| `list_jenkins_jobs` | 所有作业及其最近一次构建的状态 |
+| `list_jenkins_running_builds` | 所有作业中正在进行的构建 |
 
-### Example question
+### 示例提问
 
-Name the affected job so the agent can pull its recent builds and logs:
+在问题中点名受影响的作业，智能体就能拉取它的最近构建与日志：
 
 ```text
 Error rate spiked shortly after a deploy — did the payment-service-deploy Jenkins job fail recently?
 ```
 
-The agent lists recent builds for the job, spots the failed one near the time you mention, fetches its console log, and surfaces the failing step in its answer.
+智能体会列出该作业的最近构建，找到与你所说时间相近的那次失败构建，获取其控制台日志，并在回答中指出失败的步骤。
 
-### API reference
+### API 参考
 
-| Purpose | Endpoint |
+| 用途 | 端点 |
 | --- | --- |
-| Connectivity check | `GET {JENKINS_URL}/api/json` |
-| Recent builds | `GET {JENKINS_URL}/job/<job>/api/json?tree=builds[number,result,timestamp,duration,url,building]` |
-| Build console log | `GET {JENKINS_URL}/job/<job>/<number>/consoleText` |
-| Pipeline stages | `GET {JENKINS_URL}/job/<job>/<number>/wfapi/describe` (Pipeline Stage View) |
-| Job list | `GET {JENKINS_URL}/api/json?tree=jobs[name,url,color,lastBuild[...]]` |
+| 连通性检查 | `GET {JENKINS_URL}/api/json` |
+| 最近构建 | `GET {JENKINS_URL}/job/<job>/api/json?tree=builds[number,result,timestamp,duration,url,building]` |
+| 构建控制台日志 | `GET {JENKINS_URL}/job/<job>/<number>/consoleText` |
+| Pipeline 阶段 | `GET {JENKINS_URL}/job/<job>/<number>/wfapi/describe`（Pipeline Stage View） |
+| 作业列表 | `GET {JENKINS_URL}/api/json?tree=jobs[name,url,color,lastBuild[...]]` |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify jenkins
 ```
 
-A successful check reports the server it reached, for example:
+检查成功时会报告它访问到的服务器，例如：
 
 ```
 Jenkins connectivity successful at http://localhost:8080 (node: built-in)
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决办法 |
 | --- | --- |
-| `Jenkins base URL is required` | Set `JENKINS_URL` or run `opensre integrations setup jenkins`. |
-| `Jenkins API token is required` | Generate an API token (User → Security → API Token) and configure it. |
-| `HTTP 401` on verify | Check the username and regenerate the API token; passwords are not accepted. |
-| `HTTP 403` on verify | The user lacks Overall/Read permission, or CSRF/crumb settings block the token. |
-| No builds returned | Confirm the job name is correct and has at least one build. |
-| Pipeline stages empty | Freestyle jobs have no Stage View data — use console logs instead. |
+| `Jenkins base URL is required` | 设置 `JENKINS_URL`，或运行 `opensre integrations setup jenkins`。 |
+| `Jenkins API token is required` | 生成一个 API token（User → Security → API Token）并进行配置。 |
+| 验证时返回 `HTTP 401` | 检查用户名并重新生成 API token；不接受密码。 |
+| 验证时返回 `HTTP 403` | 用户缺少 Overall/Read 权限，或 CSRF/crumb 设置阻止了该 token。 |
+| 未返回任何构建 | 确认作业名称正确且至少有一次构建。 |
+| Pipeline 阶段为空 | freestyle 作业没有 Stage View 数据——请改用控制台日志。 |
 
-## Security
+## 安全
 
-- Use an API token, never your Jenkins password.
-- Prefer a dedicated Jenkins user with read access to the jobs OpenSRE should inspect.
-- Store credentials in `.env` or your secret manager — not in source control.
+- 使用 API token，绝不要使用你的 Jenkins 密码。
+- 优先使用一个专门的 Jenkins 用户，仅授予 OpenSRE 需要检查的作业的读取权限。
+- 将凭据存放在 `.env` 或你的密钥管理服务中——不要提交到版本控制。

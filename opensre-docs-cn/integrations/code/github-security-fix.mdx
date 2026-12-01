@@ -1,60 +1,60 @@
 ---
-title: "Fix GitHub security and quality findings"
-description: "Use OpenSRE to remediate Dependabot, code-scanning, and Code Quality findings, then open a pull request or push straight to the default branch."
+title: "修复 GitHub 安全与质量发现项"
+description: "使用 OpenSRE 修复 Dependabot、代码扫描与 Code Quality 发现项，然后发起 PR 或直接推送到默认分支。"
 ---
 
-## Overview
+## 概述
 
-OpenSRE can turn one GitHub security or quality finding into a local fix and, when approved, a pull request or a commit pushed straight to the default branch. It supports Dependabot alerts, code-scanning/CodeQL alerts, and GitHub Code Quality standard findings.
+OpenSRE 可以把一个 GitHub 安全或质量发现项变成一次本地修复，并在获得批准后进一步变成一个 PR，或一个直接推送到默认分支的 commit。它支持 Dependabot 告警、代码扫描/CodeQL 告警，以及 GitHub Code Quality 标准发现项。
 
 <Warning>
-This is mutating. OpenSRE asks before editing files, then asks again before committing, pushing, and opening a PR.
+这是会变更状态的操作。OpenSRE 在编辑文件之前会先询问，在 commit、推送和发起 PR 之前会再次询问。
 </Warning>
 
-## Prerequisites
+## 前提条件
 
-- Local checkout whose `origin` matches the finding repository
-- GitHub token with the access listed under Credentials
-- Optional coding-agent CLI (Pi, Claude Code, Codex, or Cursor) for findings that need broader reasoning
+- 本地 checkout，其 `origin` 与发现项所在的仓库匹配
+- 具备凭据一节所列访问权限的 GitHub token
+- 可选的编码智能体 CLI（Pi、Claude Code、Codex 或 Cursor），用于需要更广泛推理的发现项
 
-## Setup
+## 配置
 
-There is no dedicated `integrations setup` target for this tool. Connect GitHub in the OpenSRE app with repository write and security-alert read access. Configure the workspace:
-
-```bash
-export CODING_WORKSPACE=/path/to/repo  # optional; defaults to cwd
-```
-
-OpenSRE has built-in local fixers for some Code Quality findings, such as unused imports and unused local variables. For findings that need broader code reasoning, it automatically uses the first coding agent CLI it finds installed and logged in: Pi, Claude Code, Codex, or Cursor. No configuration is needed when one of those CLIs already works on your machine.
-
-To pin a specific agent instead of auto-detection:
+该工具没有专门的 `integrations setup` 目标。在 OpenSRE 应用中连接 GitHub，并授予仓库写入与安全告警读取权限。配置工作区：
 
 ```bash
-export CODING_AGENT=claude-code  # pi | claude-code | codex | cursor (default: auto)
-export CODING_MODEL=...          # optional model override for that agent
+export CODING_WORKSPACE=/path/to/repo  # 可选；默认为 cwd
 ```
 
-## Credentials
+OpenSRE 对部分 Code Quality 发现项内置了本地修复器，例如未使用的 import 和未使用的局部变量。对于需要更广泛代码推理的发现项，它会自动使用找到的第一个已安装且已登录的编码智能体 CLI：Pi、Claude Code、Codex 或 Cursor。当这些 CLI 中某一个在你的机器上已经可用时，无需任何配置。
 
-| Need | GitHub access |
+要固定使用某个特定的智能体而非自动检测：
+
+```bash
+export CODING_AGENT=claude-code  # pi | claude-code | codex | cursor（默认：auto）
+export CODING_MODEL=...          # 可选：为该智能体覆盖模型
+```
+
+## 凭据
+
+| 需求 | GitHub 权限 |
 | --- | --- |
-| Read Dependabot alerts | `security_events` on classic PATs for private repos, `public_repo` for public-only use, or Dependabot alerts read on fine-grained tokens |
-| Read code-scanning alerts | Code scanning alerts read |
-| Read Code Quality findings | `repo` on classic PATs, `public_repo` for public-only use, or Code quality read on fine-grained tokens |
-| Push a branch and open a PR | Contents write and pull requests write, or equivalent `repo` access |
-| Push straight to the default branch | Contents write, plus a bypass for any branch rule that requires pull requests (see Troubleshooting) |
+| 读取 Dependabot 告警 | 经典 PAT 上针对私有仓库的 `security_events`，仅公共仓库场景用 `public_repo`，或细粒度 token 上的 Dependabot alerts read |
+| 读取代码扫描告警 | Code scanning alerts read |
+| 读取 Code Quality 发现项 | 经典 PAT 上的 `repo`，仅公共仓库场景用 `public_repo`，或细粒度 token 上的 Code quality read |
+| 推送分支并发起 PR | Contents write 和 pull requests write，或等效的 `repo` 访问权限 |
+| 直接推送到默认分支 | Contents write，外加对任何要求 PR 的分支规则的绕过权限（bypass）（参见故障排查） |
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `fix_github_security_alert` | Remediate one Dependabot, code-scanning, or Code Quality finding; optionally open a PR |
+| `fix_github_security_alert` | 修复一个 Dependabot、代码扫描或 Code Quality 发现项；可选发起 PR |
 
-Related skill: `fixing-github-security-alerts`.
+相关技能（skill）：`fixing-github-security-alerts`。
 
-### Use it
+### 使用方式
 
-In the interactive shell:
+在交互式 Shell 中：
 
 ```text
 hey fix the security issues
@@ -63,55 +63,55 @@ fix the code quality findings on https://github.com/Tracer-Cloud/opensre/securit
 fix the security issues in Tracer-Cloud/opensre and raise a PR
 ```
 
-For a broad repo request, OpenSRE selects one open supported finding by severity, skipping findings that already have an open OpenSRE fix PR. When nothing is left, it reports that no PR was needed. If you do not name a repo, it uses the current checkout's GitHub `origin`. For a specific alert, include the alert URL or say the alert type and number:
+对于面向整个仓库的宽泛请求，OpenSRE 会按严重程度选择一个仍处于打开状态的受支持发现项，并跳过已有打开状态的 OpenSRE 修复 PR 的发现项。当没有剩余发现项时，它会报告无需发起 PR。如果你没有指明仓库，它会使用当前 checkout 的 GitHub `origin`。要修复特定告警，请附上告警 URL，或说明告警类型和编号：
 
 ```text
 fix Dependabot alert 12 in this repo
 fix the code scanning errors on https://github.com/acme/app/security/code-scanning and raise a PR
 fix https://github.com/acme/app/security/code-scanning/7 and open a PR
 fix Code Quality finding 42 in Tracer-Cloud/opensre and raise a PR
-fix the code scanning issues in Tracer-Cloud/opensre and push straight to main
+fix the security issues in Tracer-Cloud/opensre and push straight to main
 ```
 
-OpenSRE asks before editing files, then asks again before committing, pushing, and opening the PR.
+OpenSRE 在编辑文件之前会先询问，在 commit、推送和发起 PR 之前会再次询问。
 
-### What happens
+### 执行过程
 
-1. OpenSRE reads the GitHub alert or Code Quality finding details.
-2. It verifies the local checkout's `origin` matches the finding repository.
-3. OpenSRE first tries a built-in local fixer when one safely applies.
-4. If no built-in fixer applies, OpenSRE runs the auto-detected (or pinned) coding agent CLI to implement the fix in the local checkout.
-5. If PR shipping is requested and approved, OpenSRE commits only the files the fix run changed, pushes an `opensre/github-security-fix-*` branch, and opens a PR into the default branch.
-6. If you ask to push straight to the default branch, OpenSRE makes the fix in a fresh clone of that branch, commits it there, and pushes it without force. If someone else pushed in the meantime, it rebases the fix once and pushes again; if the fix conflicts with their change, nothing is pushed.
+1. OpenSRE 读取 GitHub 告警或 Code Quality 发现项的详情。
+2. 它会校验本地 checkout 的 `origin` 与发现项所在的仓库匹配。
+3. 当某个内置修复器可以安全适用时，OpenSRE 会先尝试它。
+4. 如果没有适用的内置修复器，OpenSRE 会运行自动检测到（或指定的）编码智能体 CLI，在本地 checkout 中实现修复。
+5. 如果要求以 PR 方式交付且获得批准，OpenSRE 只会 commit 修复过程中改动过的文件，推送一个 `opensre/github-security-fix-*` 分支，并向默认分支发起 PR。
+6. 如果你要求直接推送到默认分支，OpenSRE 会在该分支的一个全新克隆中进行修复，在那里 commit，然后以非强推方式推送。如果期间有他人推送过，它会对修复做一次 rebase 再重新推送；如果修复与他人的变更冲突，则不会推送任何内容。
 
-Secret-scanning alerts are not auto-fixed. Revoke or rotate the secret first, then plan repository cleanup separately.
+密钥扫描（secret scanning）告警不会被自动修复。请先吊销或轮换该密钥，再另行规划仓库清理。
 
-### Scheduled fixes on public repositories
+### 公共仓库上的定时修复
 
-A scheduled loop that opens PRs on a public repository should pass `quality_only=true`. OpenSRE then fixes only code-scanning and Code Quality findings without a security severity, so a vulnerability fix is never published in a public PR before you can handle it privately.
+在公共仓库上发起 PR 的定时循环应传入 `quality_only=true`。这样 OpenSRE 只会修复不带安全严重级别的代码扫描和 Code Quality 发现项，从而确保漏洞修复不会在你有机会私下处理之前就以公共 PR 的形式发布。
 
-## Verify
+## 验证
 
-There is no dedicated `integrations verify` target. Confirm readiness by:
+没有专门的 `integrations verify` 目标。可以通过以下方式确认就绪：
 
-1. An authorized GitHub connection in the OpenSRE app with the scopes above
-2. Local checkout `origin` matches the target repository
-3. A coding agent CLI is available when built-in fixers do not cover the finding
+1. OpenSRE 应用中具备上述权限范围的已授权 GitHub 连接
+2. 本地 checkout 的 `origin` 与目标仓库匹配
+3. 当内置修复器覆盖不到该发现项时，有可用的编码智能体 CLI
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **Secret-scanning refused** | Expected — revoke/rotate the secret first; this tool does not auto-fix secret leaks |
-| **Dual confirmation prompts** | Edit confirm, then commit/push/PR confirm when `open_pr` is requested |
-| **Wrong repository** | Ensure checkout `origin` matches the finding repo, or name the repo in the prompt |
-| **No coding agent found** | Install/login Pi, Claude Code, Codex, or Cursor, or pin `CODING_AGENT` |
-| **Asked to push to `main` but got a PR** | A branch rule on `main` requires pull requests, so OpenSRE opened one instead. To allow direct pushes, add the OpenSRE GitHub app as a bypass actor on that rule (repository Settings → Rules), or merge the PR |
-| **A loop reports nothing to fix while findings stay open** | Each remaining finding already has an open OpenSRE fix PR: merge or close those PRs, or dismiss findings you will not fix |
+| **密钥扫描被拒绝** | 这是预期行为——请先吊销/轮换密钥；本工具不会自动修复密钥泄露 |
+| **双重确认提示** | 先确认编辑，当请求了 `open_pr` 时再确认 commit/推送/PR |
+| **仓库不对** | 确保 checkout 的 `origin` 与发现项所在的仓库匹配，或在提示中指明仓库 |
+| **找不到编码智能体** | 安装并登录 Pi、Claude Code、Codex 或 Cursor，或通过 `CODING_AGENT` 指定 |
+| **要求推送到 `main` 却得到了 PR** | `main` 上的分支规则要求使用 PR，因此 OpenSRE 改为发起了一个 PR。要允许直接推送，请在该规则上把 OpenSRE GitHub 应用添加为绕过者（bypass actor）（仓库 Settings → Rules），或合并该 PR |
+| **发现项仍未关闭，而循环却报告没有可修复的内容** | 每个剩余发现项都已有一个处于打开状态的 OpenSRE 修复 PR：合并或关闭这些 PR，或对你不打算修复的发现项执行 dismiss |
 
-## Security
+## 安全
 
-- Dual confirmation when shipping: edit first, then commit/push/PR.
-- PR branches use the `opensre/github-security-fix-*` prefix.
-- OpenSRE pushes to the default branch only when you ask it to, from a fresh clone so your local commits and uncommitted work never ride along, and never with force.
-- Store tokens in `.env` or your secret manager — not in source control.
+- 交付时双重确认：先编辑，再 commit/推送/PR。
+- PR 分支使用 `opensre/github-security-fix-*` 前缀。
+- 只有在你要求时，OpenSRE 才会推送到默认分支，并且从一个全新克隆出发，因此你本地的 commit 和未提交的工作绝不会随之被带上，也从不使用强推。
+- 把 token 保存在 `.env` 或你的密钥管理服务中——不要放进版本控制。
