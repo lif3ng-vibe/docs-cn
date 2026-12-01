@@ -12,10 +12,14 @@ name: Translate docs site (issue 触发)
 #   checkpoint 每批都推，被取消最多丢当前未提交批
 # - 状态契约：claude 把本轮结局写进 <slug>-docs-cn/.translation-state/STATUS
 #   （done=建 PR；paused:needs-input/paused:quota=claude 已回帖，等用户 /reply
-#   或 /continue，本 run 正常结束不建 PR 不发兜底评论）
+#   或 /continue，本 run 正常结束不建 PR 不发兜底评论）。退出码 0 但 STATUS 不是
+#   done/paused:*（缺文件、空、契约外中间态）= 静默退出：回帖 + 转红
 # - 429：瞬时 429 由 CLI 内建退避消化；持续耗尽回帖 quota-blocked；功能死局
 #   回帖 blocked。注意 job 级 timeout 到点直接杀死整 job，兜底回帖不会执行，
 #   此场景直接 /continue 即可（checkpoint 已推）
+# - 后台子代理：claude -p 对主回合结束后仍在跑的子代理默认只等 10 分钟，到点强杀并以
+#   退出码 0 退出（大页批次单子代理 >10min 即中招）。翻译/对照两步统一设
+#   CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 无限等待，上限交给 job 级 timeout
 # - 硬超时 timeout-minutes: 350（GitHub job 上限 360，留余量）
 # - claude 走自定义中转端点：secrets ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN
 #   （可选 ANTHROPIC_MODEL 指定中转端模型名）
@@ -198,9 +202,19 @@ jobs:
           # 第一关：普通内容推送（凭据基本有效性）
           git push origin "translate/$SLUG"
           # 第二关：workflow 文件推送（推 deploy-pages.yml 构建段所需，fine-grained PAT
-          # 需 Workflows: Read and write）。临时文件用点前缀名不会被注册成 workflow，
-          # 加减两个 commit 后 PR diff 净值为零。
-          echo 'on: null' > .github/workflows/.push-preflight.yml
+          # 需 Workflows: Read and write）。注意临时文件会被 GitHub 注册成 workflow（点前缀名
+          # 不豁免），内容必须是合法且只在 workflow_dispatch 触发的空壳——此前写 on: null 每次
+          # 预检都多一条「workflow file issue」红 run。加减两个 commit 后 PR diff 净值为零。
+          cat > .github/workflows/.push-preflight.yml <<'EOF'
+          name: push-preflight (temp, 随后移除)
+          on:
+            workflow_dispatch:
+          jobs:
+            noop:
+              runs-on: ubuntu-latest
+              steps:
+                - run: echo "preflight 占位，不会被触发"
+          EOF
           git add .github/workflows/.push-preflight.yml
           git commit -q -m "ci: push 权限预检临时文件（随后移除）"
           if git push origin "translate/$SLUG" 2>/tmp/preflight-err.log; then
@@ -246,6 +260,10 @@ jobs:
           ANTHROPIC_AUTH_TOKEN: ${{ secrets.ANTHROPIC_AUTH_TOKEN }}
           ANTHROPIC_MODEL: ${{ secrets.ANTHROPIC_MODEL }}
           GH_TOKEN: ${{ github.token }}
+          # print 模式下主回合结束后对后台子代理的空闲等待上限默认 10 分钟，到点强杀子代理并以
+          # 退出码 0 结束（opensre B10 两个 cloud 子代理各 7 页 >10min 两次被杀）。0=无限等待，
+          # 上限交给 job 级 timeout-minutes；子代理完成后通知唤醒新回合，计时自动重置
+          CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS: '0'
           UPSTREAM_REPO: ${{ env.UPSTREAM_REPO }}
           DOCS_URL: ${{ env.DOCS_URL }}
           SLUG: ${{ env.SLUG }}
@@ -487,6 +505,8 @@ jobs:
           ANTHROPIC_MODEL: ${{ secrets.ANTHROPIC_MODEL }}
           GH_TOKEN: ${{ github.token }}
           DOCS_CN_PAT: ${{ secrets.DOCS_CN_PAT }}
+          # 同翻译步：取消 print 模式后台子代理 10 分钟等待上限
+          CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS: '0'
           SLUG: ${{ env.SLUG }}
           ISSUE_NUMBER: ${{ env.ISSUE_NUMBER }}
         run: |
@@ -536,19 +556,27 @@ jobs:
           gh issue edit "$ISSUE_NUMBER" --add-label blocked || true
 
       - name: 失败回帖（429/静默退出 → quota-blocked；其他 → blocked + /continue 指引）
-        if: always() && env.DOCS_RUN != 'false' && (!startsWith(env.CLAUDE_CODE, '0') || failure() || env.CLAUDE_STATUS == 'unknown')
+        # 静默退出 = 退出码 0 但 STATUS 不是契约终态（done / paused:*）：文件缺失（unknown）、空、
+        # 以及 claude 自行写的契约外中间态（opensre 实录 STATUS=running 两次假绿零反馈）都算
+        if: always() && env.DOCS_RUN != 'false' && (!startsWith(env.CLAUDE_CODE, '0') || failure() || (env.CLAUDE_STATUS != 'done' && !startsWith(env.CLAUDE_STATUS, 'paused')))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [ -f claude-run.log ] \
+          CONTRACT_END=0
+          case "${CLAUDE_STATUS:-}" in done|paused*) CONTRACT_END=1 ;; esac
+          if [ -f claude-run.log ] && grep -q 'Background tasks still running' claude-run.log; then
+            LABEL="blocked"
+            REASON="后台子代理被 print 模式等待上限截断（退出码 0，STATUS=${CLAUDE_STATUS:-空}）——CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 未生效或 CLI 行为变更"
+            NEXT="评论 \`/continue\` 从断点续跑（已完成批次不会重译）；并核对翻译步的 CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS 环境变量是否仍被当前 CLI 版本识别。"
+          elif [ -f claude-run.log ] \
              && grep -Eiq '429|rate.?limit|quota|insufficient|credit|usage limit' claude-run.log; then
             LABEL="quota-blocked"
             REASON="额度/限流耗尽（上游端点持续 429 或 credit 不足）"
             NEXT="等额度恢复后在本 issue 评论 \`/continue\`，CI 会从最后一次 checkpoint 断点续跑，已完成批次不会重译。"
-          elif [ "${CLAUDE_CODE}" = "0" ] && [ "${CLAUDE_STATUS}" = "unknown" ]; then
+          elif [ "${CLAUDE_CODE}" = "0" ] && [ "$CONTRACT_END" = "0" ]; then
             LABEL="quota-blocked"
-            REASON="claude 中途静默退出（退出码 0 但未按状态契约写 STATUS，通常死在批次中途）——常见为端点断流或额度耗尽"
+            REASON="claude 中途静默退出（退出码 0 但 STATUS=${CLAUDE_STATUS:-空}——未按状态契约写 done/paused:*，通常死在批次中途）——常见为端点断流或额度耗尽"
             NEXT="评论 \`/continue\` 从断点续跑（已完成批次不会重译）；反复出现请检查中转端点额度与稳定性。"
           elif [ "${CLAUDE_CODE}" != "0" ]; then
             LABEL="blocked"
@@ -575,7 +603,8 @@ jobs:
           gh issue edit "$ISSUE_NUMBER" --add-label "$LABEL" || true
 
       - name: 失败转红（回帖已发，job 状态要如实）
-        if: always() && env.DOCS_RUN != 'false' && !startsWith(env.CLAUDE_CODE, '0')
+        # 非零退出，或退出码 0 但 STATUS 非契约终态（静默退出）——与上一步回帖条件同口径
+        if: always() && env.DOCS_RUN != 'false' && (!startsWith(env.CLAUDE_CODE, '0') || (env.CLAUDE_STATUS != 'done' && !startsWith(env.CLAUDE_STATUS, 'paused')))
         run: |
-          echo "::error::claude 退出码 $CLAUDE_CODE——失败详情与 /continue 指引见 issue #${ISSUE_NUMBER} 回帖"
+          echo "::error::claude 退出码 $CLAUDE_CODE，STATUS=${CLAUDE_STATUS:-空}——失败详情与 /continue 指引见 issue #${ISSUE_NUMBER} 回帖"
           exit 1
