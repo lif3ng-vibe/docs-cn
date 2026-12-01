@@ -1,27 +1,27 @@
 ---
 title: "RabbitMQ"
-description: "Connect RabbitMQ so OpenSRE can diagnose queue backlogs, consumer issues, and broker health during incidents"
+description: "连接 RabbitMQ，让 OpenSRE 在事件期间诊断队列积压、消费者问题与 broker 健康状况"
 ---
 
-## Overview
+## 概述
 
-OpenSRE uses the RabbitMQ Management HTTP API to investigate message-bus incidents — checking queue backlogs, consumer health, broker-wide resource usage, cluster partition state, and connection patterns. From OpenSRE's perspective the Management API is **read-only** — no messages are published, consumed, or deleted.
+OpenSRE 使用 RabbitMQ 管理 HTTP API（Management HTTP API）排查消息总线事件——检查队列积压、消费者健康状况、broker 整体资源使用、集群分区状态与连接模式。从 OpenSRE 的视角看，Management API 是**只读**的——不会发布、消费或删除任何消息。
 
-## Prerequisites
+## 前提条件
 
-- RabbitMQ 3.12+ (3.13 recommended)
-- The **`rabbitmq_management`** plugin enabled on the broker:
+- RabbitMQ 3.12+（推荐 3.13）
+- 在 broker 上启用 **`rabbitmq_management`** 插件：
   ```bash
   rabbitmq-plugins enable rabbitmq_management
   ```
-- Network access from the OpenSRE environment to the Management API port (default **15672**, not AMQP 5672)
-- A user with at least the **`monitoring`** tag
+- 从 OpenSRE 环境可网络访问 Management API 端口（默认 **15672**，而非 AMQP 的 5672）
+- 一个至少拥有 **`monitoring`** 标签的用户
 
-## Setup
+## 配置
 
-There is no dedicated `opensre integrations setup rabbitmq` wizard today. Configure via environment variables or the persistent store, then verify. Alias service name: `amqp`.
+目前还没有专门的 `opensre integrations setup rabbitmq` 向导。请先通过环境变量或持久化存储完成配置，然后再进行验证。别名服务名：`amqp`。
 
-### Option 1: Environment variables
+### 方式 1：环境变量
 
 ```bash
 RABBITMQ_HOST=rmq.example.com
@@ -33,17 +33,17 @@ RABBITMQ_SSL=false
 RABBITMQ_VERIFY_SSL=true
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `RABBITMQ_HOST` | — | **Required.** RabbitMQ server hostname or IP |
-| `RABBITMQ_MANAGEMENT_PORT` | `15672` | Management API HTTP port (use `15671` for HTTPS) |
-| `RABBITMQ_USERNAME` | — | **Required.** Management API user |
-| `RABBITMQ_PASSWORD` | _(empty)_ | Management API password (empty allowed) |
-| `RABBITMQ_VHOST` | `/` | Target vhost — diagnostic queries are scoped here |
-| `RABBITMQ_SSL` | `false` | Use HTTPS for the Management API |
-| `RABBITMQ_VERIFY_SSL` | `true` | Verify TLS certificate; set `false` only for self-signed certs in trusted networks |
+| `RABBITMQ_HOST` | — | **必填**。RabbitMQ 服务器主机名或 IP |
+| `RABBITMQ_MANAGEMENT_PORT` | `15672` | Management API 的 HTTP 端口（HTTPS 使用 `15671`） |
+| `RABBITMQ_USERNAME` | — | **必填**。Management API 用户 |
+| `RABBITMQ_PASSWORD` | _（空）_ | Management API 密码（允许为空） |
+| `RABBITMQ_VHOST` | `/` | 目标 vhost——诊断查询的作用域限定在此 |
+| `RABBITMQ_SSL` | `false` | Management API 使用 HTTPS |
+| `RABBITMQ_VERIFY_SSL` | `true` | 校验 TLS 证书；仅对可信网络中的自签名证书才设为 `false` |
 
-### Option 2: Persistent store
+### 方式 2：持久化存储
 
 ```json
 {
@@ -67,74 +67,74 @@ RABBITMQ_VERIFY_SSL=true
 }
 ```
 
-## Credentials
+## 凭据
 
-### Recommended user setup
+### 推荐的用户配置
 
 ```bash
-# Create user
+# 创建用户
 rabbitmqctl add_user opensre_ro strong-password
 
-# Grant the monitoring tag (read-only management API access)
+# 授予 monitoring 标签（只读的 Management API 访问权限）
 rabbitmqctl set_user_tags opensre_ro monitoring
 
-# Grant read-only permissions on the target vhost
+# 在目标 vhost 上授予只读权限
 rabbitmqctl set_permissions -p / opensre_ro "^$" "^$" ".*"
 ```
 
-The `monitoring` tag grants read access to all management endpoints without the ability to publish, consume, create, or delete resources. The permissions line grants no configure or write access (`^$`), and read access to all resources (`.*`).
+`monitoring` 标签授予对所有管理端点的只读访问权限，但不能发布、消费、创建或删除资源。权限行不授予 configure 或 write 权限（`^$`），并对所有资源授予读权限（`.*`）。
 
 ### TLS
 
-SSL is disabled by default because many Management API deployments use HTTP internally. For production endpoints exposed over the network:
+SSL 默认关闭，因为许多 Management API 部署在内部使用 HTTP。对于通过网络暴露的生产端点：
 
 ```bash
 RABBITMQ_SSL=true
 RABBITMQ_MANAGEMENT_PORT=15671
 ```
 
-Set `RABBITMQ_VERIFY_SSL=false` only for self-signed certificates in trusted networks.
+仅对可信网络中的自签名证书才设置 `RABBITMQ_VERIFY_SSL=false`。
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `get_rabbitmq_queue_backlog` | Queues ranked by pending messages (ready + unacked); scoped to vhost |
-| `get_rabbitmq_consumer_health` | Active consumers: tag, ack mode, prefetch, channel/connection |
-| `get_rabbitmq_broker_overview` | Cluster summary: version, rates, totals, memory/disk/FD alarms |
-| `get_rabbitmq_node_health` | Per-node memory/disk/FD/sockets/Erlang processes, partition state |
-| `get_rabbitmq_connection_stats` | Connections sorted by recv rate; filtered to configured vhost |
+| `get_rabbitmq_queue_backlog` | 按待处理消息数（ready + unacked）对队列排序；作用域限定为 vhost |
+| `get_rabbitmq_consumer_health` | 活跃消费者：标签、ack 模式、prefetch、channel/connection |
+| `get_rabbitmq_broker_overview` | 集群摘要：版本、速率、总量、内存/磁盘/FD 告警 |
+| `get_rabbitmq_node_health` | 每个节点的内存/磁盘/FD/套接字/Erlang 进程与分区状态 |
+| `get_rabbitmq_connection_stats` | 按接收速率排序的连接；过滤为已配置的 vhost |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify rabbitmq
 ```
 
-Expected output:
+预期输出：
 
 ```
 SERVICE    SOURCE       STATUS    DETAIL
 rabbitmq   local env    passed    Connected to RabbitMQ 3.13.0 (cluster: rabbit@prod-01, vhost: /).
 ```
 
-Verify calls Management `GET /api/overview`.
+验证会调用 Management 的 `GET /api/overview`。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **Connection refused on port 15672** | Enable `rabbitmq_management` and confirm the port is reachable |
-| **Management API not found (404)** | Run `rabbitmq-plugins enable rabbitmq_management` (restart if needed) |
-| **Authentication failed (401)** | Confirm username/password (`rabbitmqctl list_users`) |
-| **Forbidden (403)** | Grant at least `monitoring`: `rabbitmqctl set_user_tags opensre_ro monitoring` |
-| **SSL: CERTIFICATE_VERIFY_FAILED** | Install the correct CA or set `RABBITMQ_VERIFY_SSL=false` in trusted networks |
-| **Queues/consumers from other vhosts appear** | Set `RABBITMQ_VHOST` correctly |
-| **Empty consumer list** | Confirm consumers on the configured vhost (`rabbitmqctl list_consumers -p /your-vhost`) |
+| **端口 15672 连接被拒绝** | 启用 `rabbitmq_management` 并确认端口可达 |
+| **Management API 未找到（404）** | 执行 `rabbitmq-plugins enable rabbitmq_management`（如有需要则重启） |
+| **认证失败（401）** | 确认用户名/密码（`rabbitmqctl list_users`） |
+| **禁止访问（403）** | 至少授予 `monitoring` 标签：`rabbitmqctl set_user_tags opensre_ro monitoring` |
+| **SSL: CERTIFICATE_VERIFY_FAILED** | 安装正确的 CA，或在可信网络中设置 `RABBITMQ_VERIFY_SSL=false` |
+| **出现其他 vhost 的队列/消费者** | 正确设置 `RABBITMQ_VHOST` |
+| **消费者列表为空** | 确认已配置 vhost 上存在消费者（`rabbitmqctl list_consumers -p /your-vhost`） |
 
-## Security
+## 安全
 
-- Use a **dedicated `monitoring` user** — never `guest` or an `administrator`-tagged user.
-- Enable **TLS** when the Management API is exposed over the network.
-- Keep passwords out of source control — use `.env` or the persistent store.
-- Rotate credentials periodically.
+- 使用**专用的 `monitoring` 用户**——绝不要使用 `guest` 或带 `administrator` 标签的用户。
+- 当 Management API 暴露在网络中时，启用 **TLS**。
+- 不要将密码提交到版本控制——使用 `.env` 或持久化存储。
+- 定期轮换凭据。

@@ -1,41 +1,41 @@
 ---
 title: "Kafka"
-description: "Connect Kafka so OpenSRE can inspect topic health and consumer group lag during incidents"
+description: "连接 Kafka，让 OpenSRE 在事件期间检查主题健康状况与消费组滞后"
 ---
 
-## Overview
+## 概述
 
-OpenSRE queries Kafka to retrieve topic partition health, consumer group lag, and broker metadata — helping diagnose lag spikes, under-replicated partitions, and consumer group failures during incidents. All operations are read-only.
+OpenSRE 通过查询 Kafka 获取主题分区健康状况、消费组滞后与 broker 元数据——帮助在事件期间诊断滞后激增、副本不足的分区（under-replicated partitions）以及消费组故障。所有操作均为只读。
 
-## Prerequisites
+## 前提条件
 
-- Apache Kafka cluster (2.x or later)
-- Network access from the OpenSRE environment to the Kafka brokers
-- `confluent_kafka` available in the OpenSRE environment (installed with the project)
+- Apache Kafka 集群（2.x 或更高版本）
+- 从 OpenSRE 环境可网络访问 Kafka broker
+- OpenSRE 环境中可用 `confluent_kafka`（随项目一并安装）
 
-## Setup
+## 配置
 
-There is no dedicated `opensre integrations setup kafka` wizard today. Configure via environment variables or the persistent store, then verify.
+目前还没有专门的 `opensre integrations setup kafka` 向导。请先通过环境变量或持久化存储完成配置，然后再进行验证。
 
-### Option 1: Environment variables
+### 方式 1：环境变量
 
 ```bash
 KAFKA_BOOTSTRAP_SERVERS=broker1:9092,broker2:9092
-KAFKA_SECURITY_PROTOCOL=PLAINTEXT    # or SASL_SSL, SSL, SASL_PLAINTEXT
-KAFKA_SASL_MECHANISM=PLAIN           # optional, for SASL
-KAFKA_SASL_USERNAME=your-username    # optional
-KAFKA_SASL_PASSWORD=your-password    # optional
+KAFKA_SECURITY_PROTOCOL=PLAINTEXT    # 或 SASL_SSL、SSL、SASL_PLAINTEXT
+KAFKA_SASL_MECHANISM=PLAIN           # 可选，用于 SASL
+KAFKA_SASL_USERNAME=your-username    # 可选
+KAFKA_SASL_PASSWORD=your-password    # 可选
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `KAFKA_BOOTSTRAP_SERVERS` | — | **Required.** Comma-separated broker addresses |
-| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT` | `PLAINTEXT`, `SSL`, `SASL_PLAINTEXT`, `SASL_SSL` |
-| `KAFKA_SASL_MECHANISM` | — | `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`, or `AWS_MSK_IAM` where supported |
-| `KAFKA_SASL_USERNAME` | — | SASL username |
-| `KAFKA_SASL_PASSWORD` | — | SASL password |
+| `KAFKA_BOOTSTRAP_SERVERS` | — | **必填**。以逗号分隔的 broker 地址 |
+| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT` | 可选值：`PLAINTEXT`、`SSL`、`SASL_PLAINTEXT`、`SASL_SSL` |
+| `KAFKA_SASL_MECHANISM` | — | `PLAIN`、`SCRAM-SHA-256`、`SCRAM-SHA-512`，或在支持的环境下使用 `AWS_MSK_IAM` |
+| `KAFKA_SASL_USERNAME` | — | SASL 用户名 |
+| `KAFKA_SASL_PASSWORD` | — | SASL 密码 |
 
-### Option 2: Persistent store
+### 方式 2：持久化存储
 
 ```json
 {
@@ -57,11 +57,11 @@ KAFKA_SASL_PASSWORD=your-password    # optional
 }
 ```
 
-## Credentials
+## 凭据
 
-### Common configurations
+### 常见配置
 
-**MSK (AWS Managed Kafka) with IAM:**
+**MSK（AWS 托管式 Kafka）配合 IAM**：
 
 ```bash
 KAFKA_BOOTSTRAP_SERVERS=b-1.your-cluster.kafka.us-east-1.amazonaws.com:9098
@@ -69,7 +69,7 @@ KAFKA_SECURITY_PROTOCOL=SASL_SSL
 KAFKA_SASL_MECHANISM=AWS_MSK_IAM
 ```
 
-**Confluent Cloud:**
+**Confluent Cloud**：
 
 ```bash
 KAFKA_BOOTSTRAP_SERVERS=pkc-xxxxx.us-east-1.aws.confluent.cloud:9092
@@ -79,20 +79,20 @@ KAFKA_SASL_USERNAME=your-api-key
 KAFKA_SASL_PASSWORD=your-api-secret
 ```
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `get_kafka_topic_health` | Partition metadata: leader, replicas, ISR, under-replicated partitions |
-| `get_kafka_consumer_group_lag` | Committed offsets vs high watermarks per partition for a consumer group |
+| `get_kafka_topic_health` | 分区元数据：leader、副本、ISR（同步副本）、副本不足的分区 |
+| `get_kafka_consumer_group_lag` | 消费组各分区的已提交偏移量与高水位（high watermark）对比 |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify kafka
 ```
 
-Expected output:
+预期输出：
 
 ```
 Service: kafka
@@ -100,19 +100,19 @@ Status: passed
 Detail: Connected to Kafka cluster with 3 broker(s) and 42 topic(s)
 ```
 
-Verify uses a live `AdminClient.list_topics` call.
+验证会实际执行一次 `AdminClient.list_topics` 调用。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **Connection timeout** | Check broker hostnames, ports, and firewall rules |
-| **Authentication failed** | Verify SASL credentials and mechanism match the broker config |
-| **SSL handshake error** | Ensure the broker's TLS certificate is trusted or configure a CA cert |
-| **Leader not available** | Broker may be restarting — wait and retry |
+| **连接超时** | 检查 broker 主机名、端口与防火墙规则 |
+| **认证失败** | 确认 SASL 凭据与认证机制同 broker 配置一致 |
+| **SSL 握手错误** | 确保 broker 的 TLS 证书受信任，或配置 CA 证书 |
+| **Leader 不可用** | broker 可能正在重启——请稍候重试 |
 
-## Security
+## 安全
 
-- Use **SASL_SSL** in production — avoid `PLAINTEXT` outside local development.
-- Create a dedicated Kafka user with **Describe** permissions only — no produce or consume.
-- Store credentials in `.env` or the integration store, not in source code.
+- 生产环境请使用 **SASL_SSL**——除本地开发外，避免使用 `PLAINTEXT`。
+- 创建仅具备 **Describe** 权限的专用 Kafka 用户——不授予生产（produce）或消费（consume）权限。
+- 将凭据存储在 `.env` 或集成存储（integration store）中，不要写入源代码。
