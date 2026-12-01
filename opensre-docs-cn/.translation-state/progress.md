@@ -2,7 +2,7 @@
 
 - 上游：Tracer-Cloud/opensre（快照 `d3d0af888005dd6ed29cb5a5ec7223c6150b1fdf`），文档在其 `docs/`（Mintlify，docs.json + .mdx）
 - 线上文档站：https://www.opensre.com/docs/（Mintlify on Vercel，同域 /docs 子路径；根域名是营销站，勿混）
-- 阶段：**A 进行中（B0 完成）**
+- 阶段：**A 进行中（B0–B10 完成，80/128 文件）**
 - 任务：issue #5，DEPLOY_MODE=auto，SLUG=opensre，Pages 路径 /docs-cn/opensre/
 - 构建链：`mintlify validate` / `mintlify export --disable-openapi`（匿名可用，同 claude-mem/pi/ollama/ag-ui 先例）→ `scripts/prefix-dist.mjs` 加 /docs-cn/opensre 前缀 → CI 纯拷贝
 - 基线英文导出（锚点底稿）：/tmp/opensre-dist-en（不进 git；续跑时重新生成）
@@ -33,7 +33,7 @@
 | B7 | 集成 9：integrations/index、mcp-servers + monitoring×7（azure-monitor、betterstack、coralogix、datadog、grafana、grafana_annotations、groundcover） | ✅（9 文件全译 124 标题；页内锚点改写 9 处；映射 9 份） |
 | B8 | monitoring×9：honeycomb、new_relic、openobserve、posthog、posthog-mcp、signoz、splunk、tempo、victoria_logs | ✅（9 文件全译 112 标题；页内锚点改写 3 处；映射 9 份） |
 | B9 | incidents×8 | ✅（8 文件全译 93 标题；页内锚点 0；跨页入站深链记录待 B15；映射 8 份） |
-| B10 | cloud×14（两个子代理各 7） | ⬜ |
+| B10 | cloud×14（两个子代理各 7） | ✅（14 文件全译 170 标题；页内锚点改写 4 处（aws #setup→#配置、cloudwatch #iam-permissions→#iam-权限、eks #kubernetes-access→#kubernetes-访问权限、helm #advanced→#进阶）；1 处 CJK 粗体闭合修复（helm L11）；跨页链接未动待 B15；映射 14 份） |
 | B11 | code×12（两个子代理各 6） | ⬜ |
 | B12 | collaboration×4 + messaging×9 | ⬜ |
 | B13 | databases×14（两个子代理各 7） | ⬜ |
@@ -52,6 +52,7 @@
 - B7（9）：integrations/index、mcp-servers、monitoring×7（azure-monitor、betterstack、coralogix、datadog、grafana 20K/25 标题、grafana_annotations、groundcover）（映射在 ../.anchor-maps-opensre/B7/）
 - B8（9）：monitoring×9（honeycomb、new_relic、openobserve、posthog、posthog-mcp、signoz、splunk、tempo、victoria_logs）（映射在 ../.anchor-maps-opensre/B8/）
 - B9（8）：incidents×8（sentry、sentry-mcp、fix-sentry-issue、alertmanager、runbook-guided-investigations、incident_io、pagerduty、servicenow）（映射在 ../.anchor-maps-opensre/B9/）
+- B10（14）：integrations/cloud/ 全部 14 文件（argocd、aws、aws_lambda、cloudtrail_events、cloudwatch、ec2、eks、elb、helm、kubernetes、railway、s3、sqs_queues、vercel）（映射在 ../.anchor-maps-opensre/B10/）
 
 ## 锚点回修状态
 
@@ -59,4 +60,4 @@
 
 ## 下一步
 
-B10：cloud×14（argocd、aws、aws_lambda、cloudtrail_events、cloudwatch、ec2、eks、elb、helm、kubernetes、railway、s3、sqs_queues、vercel）——并发 ≤2 两个子代理各 7 文件，随批 commit+push+回帖。
+B11：code×12（两个子代理各 6）——随批 commit+push+回帖。B15 需回修的跨页深链存量记录：elb/s3/sqs_queues → /integrations/cloud/aws（页内未动）、integrations/index.mdx 与 databases/rds.mdx → cloud 各页（rds 未译）。

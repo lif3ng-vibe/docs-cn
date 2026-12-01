@@ -1,46 +1,46 @@
 ---
 title: "Amazon CloudWatch"
-description: "Read CloudWatch Logs and AWS Batch metrics during an investigation"
+description: "在排查过程中读取 CloudWatch Logs 与 AWS Batch 指标"
 ---
 
-## Overview
+## 概述
 
-OpenSRE reads Amazon CloudWatch Logs to pull error tracebacks and correlated log lines from Lambda, ECS, Batch, or any other log group, and reads CloudWatch metrics for AWS Batch job queues. CloudWatch alarms also work as an alert source: OpenSRE takes the incident start time from the alarm's `StateUpdatedTimestamp`, including when the alarm arrives wrapped in SNS or EventBridge.
+OpenSRE 读取 Amazon CloudWatch Logs，从 Lambda、ECS、Batch 或任何其他日志组中提取错误堆栈与相关日志行，并读取 AWS Batch 任务队列的 CloudWatch 指标。CloudWatch 告警也可以作为告警源：OpenSRE 从告警的 `StateUpdatedTimestamp` 取事件开始时间，包括告警经 SNS 或 EventBridge 包装送达的情况。
 
-All CloudWatch calls are read-only.
+所有 CloudWatch 调用均为只读。
 
-## Prerequisites
+## 前提条件
 
-- AWS credentials configured per the [AWS integration](/integrations/cloud/aws)
-- The absolute name of the log group you want inspected (for example `/aws/lambda/checkout` or `/ecs/payments-api`)
-- IAM permissions listed in [IAM permissions](#iam-permissions)
+- 按照 [AWS 集成](/integrations/cloud/aws) 配置好 AWS 凭据
+- 要检查的日志组的绝对名称（例如 `/aws/lambda/checkout` 或 `/ecs/payments-api`）
+- [IAM 权限](#iam-权限)中列出的 IAM 权限
 
-## Setup
+## 配置
 
-CloudWatch has no separate setup target. Configure the [AWS integration](/integrations/cloud/aws). The CloudWatch tools become available when the investigation context contains a `cloudwatch` source:
+CloudWatch 没有独立的配置入口。请配置 [AWS 集成](/integrations/cloud/aws)。当排查上下文中包含 `cloudwatch` 来源时，CloudWatch 工具即可使用：
 
-| Source field | Required | Used by |
+| 来源字段 | 是否必填 | 使用者 |
 | --- | --- | --- |
-| `log_group` | Required for logs | `get_cloudwatch_logs` (absolute log group name) |
-| `log_stream` | Optional | `get_cloudwatch_logs` — when omitted, the newest stream in the group is read |
-| `correlation_id` | Optional | `get_cloudwatch_logs` — passed as the CloudWatch filter pattern |
-| `job_queue` | Required for metrics | `get_cloudwatch_batch_metrics` |
+| `log_group` | 读取日志时必填 | `get_cloudwatch_logs`（绝对日志组名称） |
+| `log_stream` | 可选 | `get_cloudwatch_logs`——省略时读取组内最新的日志流 |
+| `correlation_id` | 可选 | `get_cloudwatch_logs`——作为 CloudWatch 过滤模式传入 |
+| `job_queue` | 读取指标时必填 | `get_cloudwatch_batch_metrics` |
 
-### Environment variables
+### 环境变量
 
 ```bash
 AWS_REGION=us-east-1
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `AWS_REGION` | `us-east-1` | Region the log groups and metrics live in. Both tools read it; `AWS_DEFAULT_REGION` and profile regions are not used. |
+| `AWS_REGION` | `us-east-1` | 日志组和指标所在的区域。两个工具都会读取它；不会使用 `AWS_DEFAULT_REGION` 和配置文件中的区域。 |
 
-## Credentials
+## 凭据
 
-CloudWatch tools call AWS through the ambient boto3 credential chain (environment keys, shared credentials profile, or attached instance/task role). They do **not** assume `AWS_ROLE_ARN` for the API call, so grant the permissions below to the identity the OpenSRE process runs as.
+CloudWatch 工具通过环境中的 boto3 凭据链（环境变量密钥、共享凭据配置文件，或已挂载的实例/任务角色）调用 AWS。发起 API 调用时它们**不会**代入 `AWS_ROLE_ARN`，因此请把下面的权限授予 OpenSRE 进程的运行身份。
 
-### IAM permissions
+### IAM 权限
 
 ```json
 {
@@ -60,48 +60,48 @@ CloudWatch tools call AWS through the ambient boto3 credential chain (environmen
 }
 ```
 
-The AWS managed `ReadOnlyAccess` policy includes all of these.
+AWS 托管的 `ReadOnlyAccess` 策略已包含上述所有操作。
 
-## Tools
+## 工具
 
-| Tool | AWS API calls | What it returns |
+| 工具 | AWS API 调用 | 返回内容 |
 | --- | --- | --- |
-| `get_cloudwatch_logs` | `logs:DescribeLogStreams`, `logs:GetLogEvents`, `logs:FilterLogEvents` | Up to `limit` (default 100) recent events from one log group. With a filter pattern it searches every stream in the group; without one it reads a single stream (the given one, or the newest). |
-| `get_cloudwatch_batch_metrics` | `cloudwatch:GetMetricStatistics` | Average and maximum `CPUUtilization` or `MemoryUtilization` for an AWS Batch job queue (`AWS/Batch` namespace) over the **last hour**, in 5-minute points. |
+| `get_cloudwatch_logs` | `logs:DescribeLogStreams`、`logs:GetLogEvents`、`logs:FilterLogEvents` | 一个日志组内最多 `limit` 条（默认 100）近期事件。带过滤模式时会搜索组内所有日志流；不带时只读取单个日志流（指定的那个，或最新的）。 |
+| `get_cloudwatch_batch_metrics` | `cloudwatch:GetMetricStatistics` | AWS Batch 任务队列（`AWS/Batch` 命名空间）在**过去 1 小时**内 `CPUUtilization` 或 `MemoryUtilization` 的平均值与最大值，按 5 分钟粒度取点。 |
 
-### Use cases
+### 使用场景
 
-- Pulling the traceback behind a failing Lambda or ECS task
-- Searching a log group for a correlation ID or `ERROR` pattern
-- Checking whether an AWS Batch queue was CPU- or memory-constrained
+- 提取故障 Lambda 或 ECS 任务背后的堆栈信息
+- 在日志组中搜索关联 ID 或 `ERROR` 模式
+- 检查 AWS Batch 队列是否曾受 CPU 或内存制约
 
-### Gotchas
+### 注意事项
 
-- `log_group` must be the **absolute** name, starting with `/`. Short names are not resolved.
-- Filtered searches only look at the **last 2 hours** of events, and Batch metrics cover only the **last hour**. For older incidents, give the stream name instead of a filter pattern.
-- For Kubernetes pod logs use [EKS](/integrations/cloud/eks) or [Kubernetes](/integrations/cloud/kubernetes), not CloudWatch, unless you ship container logs to CloudWatch with Container Insights or Fluent Bit.
-- For Lambda functions, prefer the dedicated [Lambda tools](/integrations/cloud/aws_lambda), which derive the log group from the function name.
+- `log_group` 必须是以 `/` 开头的**绝对**名称。短名称不会被解析。
+- 过滤搜索只覆盖**最近 2 小时**的事件，Batch 指标只覆盖**过去 1 小时**。更早的事件请提供日志流名称而不是过滤模式。
+- Kubernetes Pod 日志请使用 [EKS](/integrations/cloud/eks) 或 [Kubernetes](/integrations/cloud/kubernetes)，而不是 CloudWatch——除非你通过 Container Insights 或 Fluent Bit 把容器日志送进了 CloudWatch。
+- 对 Lambda 函数，优先使用专用的 [Lambda 工具](/integrations/cloud/aws_lambda)，它们能从函数名推导出日志组。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify aws
 ```
 
-CloudWatch shares the AWS credential check; there is no separate `cloudwatch` verify target. A passing AWS verify confirms credentials, not log-group permissions, so a missing `logs:*` permission only shows up when a tool runs.
+CloudWatch 共用 AWS 的凭据检查；没有独立的 `cloudwatch` 验证目标。AWS 验证通过只能证明凭据有效，不代表日志组权限正确，缺失的 `logs:*` 权限只有在工具实际运行时才会暴露。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **`get_cloudwatch_logs` never selected** | Make sure the alert or prompt names an absolute `log_group` |
-| **`No log events found matching pattern`** | The pattern matched nothing in the last 2 hours; widen the pattern or read a specific stream |
-| **`No log streams found in log group`** | The group exists but is empty, or the name is wrong; check the region too |
-| **AccessDenied** | Attach the `logs:*` / `cloudwatch:GetMetricStatistics` actions above to the identity OpenSRE runs as |
-| **Wrong region, or `You must specify a region`** | Set `AWS_REGION` to the region that owns the log group or job queue. `AWS_DEFAULT_REGION` alone is not read. |
+| **始终未选中 `get_cloudwatch_logs`** | 确保告警或提问中给出了绝对的 `log_group` |
+| **`No log events found matching pattern`** | 过滤模式在最近 2 小时内没有匹配到任何内容；请放宽模式或改为读取特定日志流 |
+| **`No log streams found in log group`** | 日志组存在但为空，或名称有误；也请检查区域 |
+| **AccessDenied** | 把上面的 `logs:*` / `cloudwatch:GetMetricStatistics` 操作附加到 OpenSRE 的运行身份上 |
+| **区域不对，或报 `You must specify a region`** | 将 `AWS_REGION` 设为拥有该日志组或任务队列的区域。只设置 `AWS_DEFAULT_REGION` 不会被读取。 |
 
-## Security
+## 安全
 
-- All CloudWatch calls are read-only.
-- Log lines can contain secrets or personal data; scope `logs:*` permissions to the log groups OpenSRE needs (`arn:aws:logs:<region>:<account>:log-group:<name>:*`) if that matters in your environment.
-- Store AWS credentials in `.env` or your secret manager, not in source control.
+- 所有 CloudWatch 调用均为只读。
+- 日志行可能包含机密或个人数据；如果这在你环境中很重要，请把 `logs:*` 权限限定在 OpenSRE 需要的日志组范围内（`arn:aws:logs:<region>:<account>:log-group:<name>:*`）。
+- AWS 凭据存放在 `.env` 或你的密钥管理器中，不要提交到源码版本控制。

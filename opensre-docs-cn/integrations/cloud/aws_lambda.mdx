@@ -1,29 +1,29 @@
 ---
 title: "AWS Lambda"
-description: "Connect AWS Lambda so OpenSRE can inspect function configuration, invocation logs, and runtime errors."
+description: "连接 AWS Lambda，让 OpenSRE 能够检查函数配置、调用日志与运行时错误。"
 ---
 
-## Overview
+## 概述
 
-OpenSRE integrates with AWS Lambda to inspect function configuration, retrieve recent invocation logs from CloudWatch, and investigate runtime failures during incident response. All operations are read-only.
+OpenSRE 与 AWS Lambda 集成，用于检查函数配置、从 CloudWatch 获取最近的调用日志，并在事件响应过程中排查运行时故障。所有操作均为只读。
 
-## Prerequisites
+## 前提条件
 
-- An AWS account with AWS Lambda functions
-- AWS credentials configured for the runtime (see [AWS](/integrations/cloud/aws))
-- Permission to access Lambda and CloudWatch Logs
+- 一个拥有 AWS Lambda 函数的 AWS 账户
+- 运行环境已配置 AWS 凭据（参见 [AWS](/integrations/cloud/aws)）
+- 拥有访问 Lambda 与 CloudWatch Logs 的权限
 
-## Setup
+## 配置
 
-Lambda has no separate setup target. Configure the [AWS integration](/integrations/cloud/aws):
+Lambda 没有独立的配置入口，请配置 [AWS 集成](/integrations/cloud/aws)：
 
 ```bash
 opensre integrations setup aws
 ```
 
-### Environment variables
+### 环境变量
 
-Add the following to your `.env` (ambient credential chain used by Lambda tools):
+在 `.env` 中添加以下内容（Lambda 工具使用的环境凭据链）：
 
 ```bash
 AWS_ACCESS_KEY_ID=your-access-key
@@ -32,48 +32,48 @@ AWS_REGION=us-east-1
 AWS_SESSION_TOKEN=your-session-token    # optional
 ```
 
-| Variable | Required | Description |
+| 变量 | 是否必填 | 说明 |
 | --- | --- | --- |
-| `AWS_ACCESS_KEY_ID` | Yes\* | AWS access key ID |
-| `AWS_SECRET_ACCESS_KEY` | Yes\* | AWS secret access key |
-| `AWS_REGION` | No | AWS region (defaults to `us-east-1`) |
-| `AWS_SESSION_TOKEN` | No | Session token when using temporary credentials |
+| `AWS_ACCESS_KEY_ID` | 是\* | AWS 访问密钥 ID |
+| `AWS_SECRET_ACCESS_KEY` | 是\* | AWS 秘密访问密钥 |
+| `AWS_REGION` | 否 | AWS 区域（默认 `us-east-1`） |
+| `AWS_SESSION_TOKEN` | 否 | 使用临时凭据时的会话 token |
 
-\*Or use an instance/task role / shared profile instead of static keys. There are no Lambda-specific environment variables.
+\*也可以改用实例/任务角色或共享配置文件代替静态密钥。没有 Lambda 专属的环境变量。
 
-## Credentials
+## 凭据
 
-Lambda tools build clients through the ambient boto3 credential chain. They do **not** assume `AWS_ROLE_ARN` for API calls — that role is used by `opensre integrations verify aws` when set.
+Lambda 工具通过环境中的 boto3 凭据链构建客户端。发起 API 调用时它们**不会**代入 `AWS_ROLE_ARN`——设置该变量后，它只被 `opensre integrations verify aws` 使用。
 
-Give the running identity permission to:
+为运行身份授予以下权限：
 
-- Call Lambda read APIs (`lambda:List*`, `lambda:Get*`, and related describe/get actions your account uses)
-- Read CloudWatch Logs (`logs:FilterLogEvents`, `logs:GetLogEvents`) for invocation history
+- 调用 Lambda 只读 API（`lambda:List*`、`lambda:Get*`，以及你的账户会用到的相关 describe/get 操作）
+- 读取 CloudWatch Logs（`logs:FilterLogEvents`、`logs:GetLogEvents`）以获取调用历史
 
-If you already use the AWS managed `ReadOnlyAccess` policy on that identity, both are covered. See also the least-privilege example on the [AWS](/integrations/cloud/aws) page.
+如果该身份已经在使用 AWS 托管的 `ReadOnlyAccess` 策略，以上两条都已覆盖。另可参见 [AWS](/integrations/cloud/aws) 页面上的最小权限示例。
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `get_lambda_configuration` | Inspect runtime, handler, timeout, memory, IAM role, environment variables, and deployed version |
-| `inspect_lambda_function` | Retrieve deployment package metadata and inspect function contents when available |
-| `get_lambda_invocation_logs` | Retrieve recent invocation logs from CloudWatch Logs |
-| `get_lambda_errors` | Investigate recent runtime failures and execution errors |
+| `get_lambda_configuration` | 检查运行时（runtime）、handler、超时时间、内存、IAM 角色、环境变量以及已部署版本 |
+| `inspect_lambda_function` | 获取部署包元数据，并在可用时检查函数内容 |
+| `get_lambda_invocation_logs` | 从 CloudWatch Logs 获取最近的调用日志 |
+| `get_lambda_errors` | 排查最近的运行时故障与执行错误 |
 
-### Gotcha
+### 注意事项
 
-Lambda invocation history is retrieved from **CloudWatch Logs**. Ensure the configured AWS credentials have permission to access both **AWS Lambda** and **CloudWatch Logs**, otherwise log retrieval may fail even if Lambda access succeeds.
+Lambda 调用历史是从 **CloudWatch Logs** 获取的。请确保所配置的 AWS 凭据同时拥有访问 **AWS Lambda** 和 **CloudWatch Logs** 的权限，否则即使 Lambda 访问成功，日志获取也可能失败。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify aws
 ```
 
-There is no separate `aws_lambda` verify target. A successful AWS verify confirms the account credentials OpenSRE uses; Lambda tools then use the ambient credential chain when called.
+没有独立的 `aws_lambda` 验证目标。AWS 验证通过即确认 OpenSRE 所用的账户凭据；之后 Lambda 工具在调用时使用环境凭据链。
 
-Expected output (example):
+预期输出（示例）：
 
 ```text
 Service: aws
@@ -81,18 +81,18 @@ Status: passed
 Detail: Connected to AWS STS via static-creds in us-east-1; caller identity account=123456789012 arn=arn:aws:iam::123456789012:user/opensre.
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **Lambda tools fail after verify passes** | Verify assumes `AWS_ROLE_ARN` when set; Lambda tools use the ambient chain — attach Lambda and Logs permissions to that identity |
-| **Configuration works but logs/errors empty** | Grant CloudWatch Logs read access (`logs:FilterLogEvents`, `logs:GetLogEvents`) |
-| **Wrong region** | Set `AWS_REGION` to the region where the function is deployed |
-| **AccessDenied on Lambda APIs** | Attach `lambda:Get*` / `lambda:List*` (or broader read-only) to the ambient identity |
+| **验证通过后 Lambda 工具失败** | 验证会代入 `AWS_ROLE_ARN`（若设置）；Lambda 工具走的是环境凭据链——请把 Lambda 与 Logs 权限附加到该身份上 |
+| **配置能读取但日志/错误为空** | 授予 CloudWatch Logs 读取权限（`logs:FilterLogEvents`、`logs:GetLogEvents`） |
+| **区域不对** | 将 `AWS_REGION` 设为函数部署所在的区域 |
+| **AccessDenied on Lambda APIs** | 为环境身份附加 `lambda:Get*` / `lambda:List*`（或更宽的只读权限） |
 
-## Security
+## 安全
 
-- All Lambda tools are read-only.
-- Prefer IAM roles over long-lived static keys.
-- Scope permissions to the functions and log groups you want OpenSRE to inspect.
-- Store credentials in `.env` or your secret manager — not in source control.
+- 所有 Lambda 工具均为只读。
+- 优先使用 IAM 角色，而非长期静态密钥。
+- 将权限限定在你希望 OpenSRE 检查的函数与日志组范围内。
+- 凭据存放在 `.env` 或你的密钥管理器中——不要提交到源码版本控制。

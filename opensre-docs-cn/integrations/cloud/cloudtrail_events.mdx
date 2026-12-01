@@ -1,32 +1,32 @@
 ---
 title: "AWS CloudTrail"
-description: "Trace AWS configuration-change causality — who changed what, and when — during incidents"
+description: "在事件处置过程中追溯 AWS 配置变更的因果关系——谁在什么时候改了什么"
 ---
 
-## Overview
+## 概述
 
-OpenSRE uses AWS CloudTrail to answer the first question of every cloud post-mortem: **"who changed what, and when?"** When an AWS alert fires, the planner can look up recent management events — IAM changes, security-group mutations, EKS/Lambda config updates, and resource deletions — scoped to a resource, a principal, or a time window.
+OpenSRE 利用 AWS CloudTrail 回答每一次云上复盘（postmortem）的第一个问题：**"谁在什么时候改了什么？"** 当 AWS 告警触发时，规划器可以查找最近的管理事件——IAM 变更、安全组修改、EKS/Lambda 配置更新、资源删除——并可按资源、主体（principal）或时间窗口过滤。
 
-CloudTrail lookups are read-only and routed through the shared `aws_sdk_client` allowlist, so the integration cannot mutate any resources.
+CloudTrail 查询是只读的，并经由共享的 `aws_sdk_client` 白名单路由，因此该集成无法改动任何资源。
 
-## Prerequisites
+## 前提条件
 
-- AWS credentials configured per the [AWS integration](/integrations/cloud/aws) (role ARN recommended for verify) — CloudTrail reuses the same account credentials and region, so no extra setup is needed
-- IAM permission for the single read-only CloudTrail action listed below
+- 按照 [AWS 集成](/integrations/cloud/aws) 配置好 AWS 凭据（验证时推荐使用角色 ARN）——CloudTrail 复用同一账户凭据和区域，无需额外配置
+- 拥有下文列出的唯一一个只读 CloudTrail 操作的 IAM 权限
 
-## Setup
+## 配置
 
-CloudTrail is account-wide, so the tool becomes available to the planner whenever the [AWS integration](/integrations/cloud/aws) is configured — there is nothing resource-specific to set up. The region comes from the AWS integration (or `AWS_REGION`, defaulting to `us-east-1`).
+CloudTrail 是账户级的，因此只要配置了 [AWS 集成](/integrations/cloud/aws)，规划器就能使用该工具——没有任何资源级的配置要做。区域来自 AWS 集成（或 `AWS_REGION`，默认 `us-east-1`）。
 
 ```bash
 opensre integrations setup aws
 ```
 
-## Credentials
+## 凭据
 
-### IAM permissions
+### IAM 权限
 
-The tool only needs one read-only CloudTrail action:
+该工具只需要一个只读 CloudTrail 操作：
 
 ```json
 {
@@ -43,69 +43,79 @@ The tool only needs one read-only CloudTrail action:
 }
 ```
 
-Attach this policy to the same IAM role or user already configured for the [AWS integration](/integrations/cloud/aws). If you are already using the AWS managed `ReadOnlyAccess` policy, this action is already covered.
+把这条策略附加到已为 [AWS 集成](/integrations/cloud/aws) 配置好的同一个 IAM 角色或用户上。如果你已经在使用 AWS 托管的 `ReadOnlyAccess` 策略，该操作已被覆盖。
 
 <Note>
-**Execution identity:** the AWS integration's `role_arn` / credentials gate *availability* and supply the region, but the lookup itself runs through boto3's standard credential chain (environment variables, shared config, or the host's instance role) — the configured role is **not** assumed for the call. Ensure the identity the OpenSRE process runs as can perform `cloudtrail:LookupEvents`. This matches the other AWS tools (RDS/EKS).
+**执行身份**：AWS 集成的 `role_arn` / 凭据决定*可用性*并提供区域，但查询本身走的是
+boto3 的标准凭据链（环境变量、共享配置，或主机的实例角色）——调用时**不会**代入所
+配置的角色。请确保 OpenSRE 进程的运行身份能执行 `cloudtrail:LookupEvents`。这一点与
+其他 AWS 工具（RDS/EKS）一致。
 </Note>
 
-## Tools
+## 工具
 
-| Tool | AWS API call | What it returns |
+| 工具 | AWS API 调用 | 返回内容 |
 | --- | --- | --- |
-| `lookup_cloudtrail_events` | `cloudtrail:LookupEvents` | Recent management events — event name, time, source, acting username, affected resources, AWS region, source IP, and any error code. |
+| `lookup_cloudtrail_events` | `cloudtrail:LookupEvents` | 最近的管理事件——事件名称、时间、来源、操作用户、受影响资源、AWS 区域、来源 IP 以及错误码（如有）。 |
 
-### Parameters
+### 参数
 
-| Parameter | Default | Description |
+| 参数 | 默认值 | 说明 |
 | --- | --- | --- |
-| `resource_name` | — | Filter to events touching a specific resource name/ARN (the most specific filter). |
-| `event_source` | — | Filter by AWS service event source, e.g. `iam.amazonaws.com`, `ec2.amazonaws.com`. |
-| `username` | — | Filter by the acting principal / IAM username. |
-| `region` | `us-east-1` | AWS region to query. |
-| `duration_minutes` | `60` | Look-back window. CloudTrail retains 90 days of history (the upper bound). |
-| `max_results` | `50` | Maximum events to return (CloudTrail caps this at 50 per call). |
-| `next_token` | — | Pagination token from a previous truncated response; pass it to fetch the next page. |
+| `resource_name` | — | 只保留触及特定资源名称/ARN 的事件（最精确的过滤条件）。 |
+| `event_source` | — | 按 AWS 服务事件源过滤，例如 `iam.amazonaws.com`、`ec2.amazonaws.com`。 |
+| `username` | — | 按执行操作的主体（principal）/ IAM 用户名过滤。 |
+| `region` | `us-east-1` | 要查询的 AWS 区域。 |
+| `duration_minutes` | `60` | 回溯时间窗口。CloudTrail 保留 90 天历史（上限）。 |
+| `max_results` | `50` | 返回事件数上限（CloudTrail 每次调用最多 50 条）。 |
+| `next_token` | — | 上一次截断响应返回的分页 token；传入它可获取下一页。 |
 
 <Note>
-CloudTrail's `LookupEvents` API accepts **only one filter attribute per call**. When more than one filter is supplied, the tool sends the most specific one, in priority order: `resource_name` → `username` → `event_source`. With no filter, it returns recent account-wide events for the window.
+CloudTrail 的 `LookupEvents` API 每次调用**只接受一个过滤属性**。如果提供了多个过滤
+条件，工具会按优先级 `resource_name` → `username` → `event_source` 发送最精确的一个。
+不带过滤条件时，返回该时间窗口内账户范围的近期事件。
 </Note>
 
 <Note>
-CloudTrail returns at most 50 events per page. When more matching events exist, the response sets **`truncated: true`** and returns a **`next_token`** — pass it back via the `next_token` parameter to fetch the next page, so a busy account or wide window never silently drops events.
+CloudTrail 每页最多返回 50 个事件。当匹配事件更多时，响应会置 **`truncated: true`** 并
+返回 **`next_token`**——通过 `next_token` 参数把它传回即可获取下一页，因此繁忙的账户
+或宽时间窗口也不会悄悄丢事件。
 </Note>
 
 <Note>
-A single event can touch more resources than the transport layer returns inline (for example `CreateTags` across a fleet). When the affected-resources list for an event is trimmed, that event carries **`resources_truncated: true`**, signalling that the real blast radius is wider than the resources shown — so a large fan-out change is never silently understated.
+单个事件触及的资源可能多于传输层内联返回的数量（例如对一个集群批量执行
+`CreateTags`）。当某事件的受影响资源列表被裁剪时，该事件会带上
+**`resources_truncated: true`**，表明实际影响范围比展示的资源更广——大规模扇出的变更
+永远不会被悄悄低估。
 </Note>
 
-### Use cases
+### 使用场景
 
-- Finding who modified an IAM policy, role, or security group just before an incident
-- Tracing configuration changes to a specific resource (by resource name)
-- Auditing every action taken by a principal (by username)
-- Reviewing recent activity from a single AWS service (by event source)
-- Establishing change causality at the start of a post-mortem
+- 查明事件发生前是谁修改了 IAM 策略、角色或安全组
+- 追溯某个特定资源的配置变更（按资源名称）
+- 审计某个主体执行过的所有操作（按用户名）
+- 查看某个 AWS 服务的近期活动（按事件源）
+- 在复盘开始时建立变更因果关系
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify aws
 ```
 
-There is no separate `cloudtrail` verify target. CloudTrail availability is gated on the AWS integration; the lookup itself uses the ambient credential chain when called.
+没有独立的 `cloudtrail` 验证目标。CloudTrail 的可用性以 AWS 集成为前提；查询本身在调用时使用环境凭据链。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **AccessDenied on `cloudtrail:LookupEvents`** | Add the IAM policy above to the identity the OpenSRE process runs as (ambient chain), not only a role assumed during verify. |
-| **No events returned** | Widen `duration_minutes`, loosen the filter, or confirm you are querying the region where the activity occurred. Only management events are returned; data events are not. |
-| **ThrottlingException** | CloudTrail `LookupEvents` is rate-limited to two requests per second per account per region. Retry with a narrower window. |
-| **Tool reports the wrong region** | Set `AWS_REGION`, or check the `region` field on the configured AWS integration. |
+| **AccessDenied on `cloudtrail:LookupEvents`** | 把上面的 IAM 策略附加到 OpenSRE 进程的运行身份上（环境凭据链），而不要只附加到验证时代入的角色。 |
+| **没有返回事件** | 放宽 `duration_minutes`、放松过滤条件，或确认查询的是活动发生的区域。只返回管理事件，不返回数据事件。 |
+| **ThrottlingException** | CloudTrail `LookupEvents` 有每账户每区域每秒两次请求的限流阈值（rate limit）。请用更窄的时间窗口重试。 |
+| **工具报告的区域不对** | 设置 `AWS_REGION`，或检查所配置 AWS 集成的 `region` 字段。 |
 
-## Security
+## 安全
 
-- CloudTrail lookups are read-only and cannot mutate resources.
-- Prefer least-privilege IAM with only `cloudtrail:LookupEvents` if you do not need broader AWS access.
-- Store AWS credentials in `.env` or your secret manager — not in source control.
+- CloudTrail 查询是只读的，无法改动资源。
+- 如果不需要更广的 AWS 访问权限，推荐采用最小权限 IAM，只授予 `cloudtrail:LookupEvents`。
+- AWS 凭据存放在 `.env` 或你的密钥管理器中——不要提交到源码版本控制。

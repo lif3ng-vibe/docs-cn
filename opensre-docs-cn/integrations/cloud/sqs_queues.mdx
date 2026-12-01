@@ -1,74 +1,74 @@
 ---
 title: "AWS SQS"
-description: "Inspect SQS queue state — backlog depth, stuck consumers, and dead-letter wiring — during incidents"
+description: "在事件期间检查 SQS 队列状态——积压深度、卡住的消费者与死信队列配置"
 ---
 
-OpenSRE uses AWS SQS queue attributes to answer the first question of every queue-backed incident: **"what state is this queue actually in?"** When a queue alert fires, the planner can read message depth, in-flight count, visibility timeout, and dead-letter queue wiring — the signals that distinguish a normal backlog from consumers that are stuck.
+OpenSRE 使用 AWS SQS 队列属性，回答每个以队列为后盾的事件的第一个问题：**这个队列现在到底是什么状态**？当队列告警触发时，规划器（planner）可以读取消息积压深度、传输中消息数、可见性超时和死信队列配置——正是这些信号把正常积压与卡死的消费者区分开来。
 
-Queue inspection is read-only and routed through the shared `aws_sdk_client` allowlist, so the integration cannot send, consume, or delete messages.
+队列检查是只读的，并经由共享的 `aws_sdk_client` 白名单路由，因此该集成（integration）不能发送、消费或删除消息。
 
-## Why this exists
+## 为什么需要它
 
-Queue state lives in queue *attributes*, not in logs or metrics. A consumer that hangs without raising an exception writes no error line anywhere — so log search comes back clean while the queue quietly stops draining.
+队列状态存在于队列的*属性*（attributes）里，而不是日志或指标中。一个挂起却不抛异常的消费者不会在任何地方写下一行错误——于是日志搜索一无所获，而队列却在悄悄停止排空。
 
-The specific failure this surfaces: a message that causes a consumer to hang past its `VisibilityTimeout` becomes visible again and is redelivered to the next consumer, which also hangs. Every consumer ends up holding the same message. Nothing errors, so nothing reaches the logs, and without a `RedrivePolicy` there is no receive-count ceiling to break the cycle. Reading two attributes — `in_flight_count` pinned at the consumer count and `has_dlq: false` — identifies it immediately.
+它能暴露的具体故障是：某条消息导致消费者挂起超过其 `VisibilityTimeout`，该消息重新变为可见并被重新投递给下一个消费者，而后者同样挂起。最终每个消费者都握着同一条消息。没有任何报错，因此日志里什么都不会出现；而如果没有 `RedrivePolicy`，就没有接收次数上限来打破这个循环。只要读两个属性——`in_flight_count` 钉在消费者数量上、`has_dlq: false`——就能立即识别它。
 
-## Prerequisites
+## 前置条件
 
-- AWS credentials configured per the [AWS integration](/integrations/cloud/aws) (role ARN recommended) — SQS reuses the same account credentials and region, so no extra setup is needed
-- IAM permissions for the two read-only SQS actions listed below
+- 按 [AWS 集成](/integrations/cloud/aws) 配置好 AWS 凭证（建议使用角色 ARN）——SQS 复用同一账户的凭证与区域，无需额外设置
+- 下列两个只读 SQS 操作所需的 IAM 权限
 
-## How it works
+## 工作原理
 
-SQS inspection is account-wide, so the tool becomes available to the planner whenever the [AWS integration](/integrations/cloud/aws) is configured — there is nothing queue-specific to set up. The region comes from the AWS integration (or `AWS_REGION`, defaulting to `us-east-1`).
+SQS 检查是账户级的，因此只要配置了 [AWS 集成](/integrations/cloud/aws)，规划器即可使用该工具——没有任何队列特有的设置。区域来自 AWS 集成（或 `AWS_REGION`，默认 `us-east-1`）。
 
-The tool calls `ListQueues` to discover queues, then `GetQueueAttributes` for each one, so a prefix filter and a queue cap keep the fan-out bounded.
+工具先调用 `ListQueues` 发现队列，再对每个队列调用 `GetQueueAttributes`，因此用前缀过滤器和队列数量上限来约束扇出规模。
 
-## Tools
+## 工具
 
-| Tool | AWS API calls | What it returns |
+| 工具 | AWS API 调用 | 返回内容 |
 | --- | --- | --- |
-| `get_sqs_queue_attributes` | `sqs:ListQueues`, `sqs:GetQueueAttributes` | Per-queue state — visible depth, in-flight count, visibility timeout, DLQ wiring, and FIFO flag. |
+| `get_sqs_queue_attributes` | `sqs:ListQueues`、`sqs:GetQueueAttributes` | 每个队列的状态——可见消息深度、传输中消息数、可见性超时、DLQ 配置以及 FIFO 标志。 |
 
-### Parameters
+### 参数
 
-| Parameter | Default | Description |
+| 参数 | 默认值 | 说明 |
 | --- | --- | --- |
-| `queue_name_prefix` | — | Only inspect queues whose name starts with this prefix (e.g. `payments-`). Omit to inspect every queue. |
-| `max_queues` | `20` | Maximum queues to inspect (1–100). Bounds the per-queue attribute fan-out. |
-| `region` | `us-east-1` | AWS region to query. |
+| `queue_name_prefix` | — | 只检查名称以该前缀开头的队列（例如 `payments-`）。省略则检查所有队列。 |
+| `max_queues` | `20` | 检查的队列数量上限（1–100）。约束逐队列属性调用的扇出规模。 |
+| `region` | `us-east-1` | 要查询的 AWS 区域。 |
 
-### Output fields
+### 输出字段
 
-| Field | Meaning |
+| 字段 | 含义 |
 | --- | --- |
-| `visible_count` | Messages available for delivery (`ApproximateNumberOfMessages`). |
-| `in_flight_count` | Messages delivered but not yet deleted (`ApproximateNumberOfMessagesNotVisible`). |
-| `visibility_timeout_seconds` | How long a message stays hidden after delivery before redelivery. |
-| `has_dlq` / `redrive_policy` | Whether a dead-letter queue is configured, and its target plus `maxReceiveCount`. |
-| `is_fifo` | Whether the queue is FIFO. |
+| `visible_count` | 可投递的消息数（`ApproximateNumberOfMessages`）。 |
+| `in_flight_count` | 已投递但尚未删除的消息数（`ApproximateNumberOfMessagesNotVisible`）。 |
+| `visibility_timeout_seconds` | 消息投递后保持隐藏、直到重新投递的时长。 |
+| `has_dlq` / `redrive_policy` | 是否配置了死信队列（dead-letter queue），以及其目标与 `maxReceiveCount`。 |
+| `is_fifo` | 队列是否为 FIFO。 |
 
-### Reading the output
+### 解读输出
 
-| Signal | Normal backlog | Stuck consumers |
+| 信号 | 正常积压 | 消费者卡死 |
 | --- | --- | --- |
-| `visible_count` | High — producers outpacing consumers | Near zero |
-| `in_flight_count` | Low | Pinned at the consumer/pod count |
-| `has_dlq` | Usually `true` | Often `false` — nothing breaks the redelivery cycle |
+| `visible_count` | 高——生产者快于消费者 | 接近零 |
+| `in_flight_count` | 低 | 钉在消费者/Pod 数量上 |
+| `has_dlq` | 通常为 `true` | 常为 `false`——没有什么能打破重新投递循环 |
 
 <Note>
-A **missing** numeric attribute is reported as `null`, not `0`. An absent measurement and a genuinely empty queue are different findings, and collapsing them would let a metrics gap read as "the queue is drained".
+**缺失**的数值属性会报告为 `null`，而不是 `0`。一次缺失的测量和一个真正为空的队列是两种不同的结论，把二者混为一谈会让一次指标缺口被误读成"队列已排空"。
 </Note>
 
 <Note>
-Attributes prefixed `Approximate` are eventually consistent and can lag by around a minute. The field names keep the `approximate` semantics in mind — use them for shape and direction, not for exact reconciliation.
+以 `Approximate` 为前缀的属性是最终一致的，可能滞后约一分钟。字段名本身就保留了 `approximate` 语义——把它们用于判断形态与趋势，而不要用于精确对账。
 </Note>
 
 <Note>
-If one queue's attributes cannot be read (for example a per-queue policy denying `GetQueueAttributes`), that queue is returned with an `attributes_error` field and the remaining queues are still inspected — a single unreadable queue never sinks the whole investigation.
+如果某个队列的属性无法读取（例如队列级策略拒绝了 `GetQueueAttributes`），该队列会带着 `attributes_error` 字段返回，其余队列仍会继续检查——单个读不了的队列绝不会拖垮整个调查。
 </Note>
 
-## IAM permissions
+## IAM 权限
 
 ```json
 {
@@ -86,18 +86,18 @@ If one queue's attributes cannot be read (for example a per-queue policy denying
 }
 ```
 
-Attach this policy to the same IAM role or user already configured for the [AWS integration](/integrations/cloud/aws). If you are already using the AWS managed `ReadOnlyAccess` policy, both actions are already covered.
+将这条策略挂到已为 [AWS 集成](/integrations/cloud/aws) 配置的同一个 IAM 角色或用户上。如果你已经在用 AWS 托管的 `ReadOnlyAccess` 策略，则这两个操作均已覆盖。
 
 <Note>
-**Execution identity:** the AWS integration's `role_arn` / credentials gate *availability* and supply the region, but the calls themselves run through boto3's standard credential chain (environment variables, shared config, or the host's instance role) — the configured role is **not** assumed for the call. Ensure the identity the OpenSRE process runs as can perform these actions. This matches the other AWS tools (RDS/EKS/CloudTrail).
+**执行身份**：AWS 集成的 `role_arn` / 凭证门槛决定*可用性*并提供区域，但调用本身走 boto3 的标准凭证链（环境变量、共享配置，或主机的实例角色）——调用时**不会**代入所配置的角色。请确保 OpenSRE 进程的运行身份能执行这些操作。这与其他 AWS 工具（RDS/EKS/CloudTrail）一致。
 </Note>
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **AccessDenied on `sqs:ListQueues`** | Add the IAM policy above to the role or user used by the AWS integration. |
-| **No queues returned** | Check the prefix filter and confirm you are querying the region the queues live in. `ListQueues` is region-scoped. |
-| **A queue shows `attributes_error`** | That queue's resource policy likely denies `sqs:GetQueueAttributes`. Other queues are unaffected. |
-| **Fewer queues than expected** | The `max_queues` cap was hit; the response sets `truncated: true`. Raise `max_queues` (up to 100) or narrow with `queue_name_prefix`. |
-| **Tool reports the wrong region** | Set `AWS_REGION`, or check the `region` field on the configured AWS integration. |
+| **`sqs:ListQueues` 出现 AccessDenied** | 将上面的 IAM 策略加入 AWS 集成所用角色或用户的权限中。 |
+| **没有返回任何队列** | 检查前缀过滤器，并确认查询的是队列所在的区域。`ListQueues` 以区域为作用域。 |
+| **某个队列显示 `attributes_error`** | 该队列的资源策略很可能拒绝了 `sqs:GetQueueAttributes`。其他队列不受影响。 |
+| **返回的队列比预期少** | 触及了 `max_queues` 上限；响应中会设置 `truncated: true`。调高 `max_queues`（最大 100），或用 `queue_name_prefix` 收窄范围。 |
+| **工具报告的区域不对** | 设置 `AWS_REGION`，或检查所配置 AWS 集成上的 `region` 字段。 |

@@ -1,23 +1,23 @@
 ---
 title: "AWS S3"
-description: "Inspect S3 objects, metadata, and pipeline markers during incidents"
+description: "在事件期间检查 S3 对象、元数据与流水线标记"
 ---
 
-## Overview
+## 概览
 
-OpenSRE uses AWS S3 to read object metadata and content when an alert points at data in a bucket — inspecting the files a pipeline produced, sampling an object to spot a schema change, pulling an audit payload, or confirming a run finished by checking for a completion marker.
+当告警指向存储桶（bucket）中的数据时，OpenSRE 使用 AWS S3 读取对象元数据与内容——检查流水线（pipeline）产出的文件、抽样某个对象以发现 schema 变更、拉取审计载荷，或通过检查完成标记确认一次运行已经结束。
 
-All S3 access is read-only and routed through the shared AWS client, so the integration cannot mutate or delete your objects.
+所有 S3 访问均为只读，并经由共享的 AWS 客户端路由，因此该集成不会改动或删除你的对象。
 
-## Prerequisites
+## 前置条件
 
-- AWS credentials with S3 read access, configured per the [AWS integration](/integrations/cloud/aws)
-- An S3 bucket you want OpenSRE to read from
-- IAM permissions for the two S3 actions listed below
+- 具备 S3 读权限的 AWS 凭证，按 [AWS 集成](/integrations/cloud/aws) 配置
+- 你希望 OpenSRE 读取的 S3 存储桶
+- 下列两个 S3 操作所需的 IAM 权限
 
-## Setup
+## 设置
 
-S3 has no credentials of its own — it uses the same AWS credentials as the rest of the [AWS integration](/integrations/cloud/aws). The S3 tools build their client from the ambient AWS credential chain: environment keys, a shared credentials profile, or an attached instance/task role — plus the region.
+S3 没有自己的凭证——它与其余 [AWS 集成](/integrations/cloud/aws) 使用同一套 AWS 凭证。S3 工具基于 AWS 默认凭证链构建客户端：环境变量密钥、共享凭证 profile，或已附加的实例/任务角色——外加区域。
 
 ```bash
 AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
@@ -26,22 +26,22 @@ AWS_REGION=us-east-1
 ```
 
 <Info>
-`AWS_ROLE_ARN` is assumed only by `opensre integrations verify aws` — the S3 tools do **not** assume it. The credentials above must have S3 read access themselves.
+`AWS_ROLE_ARN` 只会被 `opensre integrations verify aws` 代入（assume）——S3 工具**不会**代入它。上述凭证本身必须具备 S3 读权限。
 </Info>
 
-The bucket, key, and prefix OpenSRE reads are **not** environment variables — they come from the alert's resolved sources. Each S3 tool turns on for the planner only when the sources carry the fields it needs:
+OpenSRE 读取的存储桶、key 和前缀**不是**环境变量——它们来自告警解析出的来源（sources）。只有当来源带有各自需要的字段时，对应的 S3 工具才会对规划器（planner）开启：
 
-| Source key | Fields | Turns on |
+| 来源键 | 字段 | 开启的工具 |
 | --- | --- | --- |
-| `s3` | `bucket`, `key`, `prefix` | `list_s3_objects` (needs `bucket`), `inspect_s3_object` / `get_s3_object` (need `bucket` + `key`), `check_s3_marker` (needs `bucket` + `prefix`) |
-| `s3_audit` | `bucket`, `key` | `get_s3_object` — fetch an audit payload referenced by an alert |
-| `s3_processed` | `bucket` (`prefix` optional) | `check_s3_marker` — check a pipeline's output location |
+| `s3` | `bucket`、`key`、`prefix` | `list_s3_objects`（需要 `bucket`）、`inspect_s3_object` / `get_s3_object`（需要 `bucket` + `key`）、`check_s3_marker`（需要 `bucket` + `prefix`） |
+| `s3_audit` | `bucket`、`key` | `get_s3_object`——获取告警引用的审计载荷 |
+| `s3_processed` | `bucket`（`prefix` 可选） | `check_s3_marker`——检查流水线的输出位置 |
 
-## Credentials
+## 凭证
 
-### IAM permissions
+### IAM 权限
 
-The integration only needs two read-only S3 actions:
+该集成只需要两个只读的 S3 操作：
 
 ```json
 {
@@ -59,33 +59,33 @@ The integration only needs two read-only S3 actions:
 }
 ```
 
-Attach this to the same IAM role or user the S3 tools actually use — the ambient credential chain (env keys or instance/task role), not only a role that the verifier assumes. If you already use the AWS managed `ReadOnlyAccess` policy, both actions are covered.
+把这条策略挂到 S3 工具实际使用的同一个 IAM 角色或用户上——即默认凭证链（环境变量密钥或实例/任务角色），而不只是验证器代入的那个角色。如果你已经在用 AWS 托管的 `ReadOnlyAccess` 策略，则这两个操作均已覆盖。
 
-## Tools
+## 工具
 
-| Tool | IAM action | What it returns |
+| 工具 | IAM 操作 | 返回内容 |
 | --- | --- | --- |
-| `list_s3_objects` | `s3:ListBucket` | Object keys under an optional prefix, each with size, last-modified, ETag, and storage class (up to 100 keys). |
-| `inspect_s3_object` | `s3:GetObject` | Object metadata — size, content type, ETag, version ID, user metadata — plus a decoded text sample of the first few KB. |
-| `get_s3_object` | `s3:GetObject` | The full object body (up to 1 MB) as text, for audit payloads, config, or manifest files. |
-| `check_s3_marker` | `s3:ListBucket` | Whether a completion marker is present under a prefix, plus the file list — a signal that a pipeline run finished. |
+| `list_s3_objects` | `s3:ListBucket` | 可选前缀下的对象 key 列表，每个对象附带大小、最后修改时间、ETag 和存储类别（最多 100 个 key）。 |
+| `inspect_s3_object` | `s3:GetObject` | 对象元数据——大小、内容类型、ETag、版本 ID、用户元数据——外加开头几 KB 解码后的文本样本。 |
+| `get_s3_object` | `s3:GetObject` | 以文本形式返回完整对象体（最大 1 MB），适用于审计载荷、配置或清单文件。 |
+| `check_s3_marker` | `s3:ListBucket` | 某前缀下是否存在完成标记，以及文件列表——这是流水线一次运行已结束的信号。 |
 
-### Use cases
+### 使用场景
 
-- Listing what a pipeline wrote to a bucket, or confirming an expected file is present
-- Sampling an object to detect a schema or format change in upstream input data
-- Reading an audit payload or manifest to trace an external vendor interaction
-- Confirming a batch job completed by checking for its `_SUCCESS` marker
+- 列出流水线写入存储桶的内容，或确认预期的文件已存在
+- 抽样对象以发现上游输入数据的 schema 或格式变更
+- 读取审计载荷或清单文件，追踪一次外部供应商交互
+- 通过检查 `_SUCCESS` 标记确认批处理任务已完成
 
-## Verify
+## 验证
 
-S3 shares the AWS integration's verification. Verify credentials and region with:
+S3 复用 AWS 集成的验证。使用以下命令验证凭证与区域：
 
 ```bash
 opensre integrations verify aws
 ```
 
-Expected output:
+预期输出：
 
 ```
 Service: aws
@@ -93,19 +93,19 @@ Status: passed
 Detail: Connected to AWS STS via static-creds in us-east-1; caller identity account=123456789012 arn=arn:aws:iam::123456789012:user/opensre.
 ```
 
-This confirms the credentials S3 rides on. It does not test bucket-level access — that is exercised the first time a tool runs against a bucket.
+这确认了 S3 所依赖的凭证。它不会测试存储桶级别的访问——那要到工具第一次对某个存储桶运行时才会实际验证。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **S3 tools never run** | The alert's sources have no `s3` entry, or it lacks the required field — object-level tools need both `bucket` **and** `key`, not just `bucket`. |
-| **AccessDenied on `GetObject` / `ListBucket`** | Attach the IAM policy above to the credentials the S3 tools actually use — the ambient credential chain (env keys or instance/task role), not only a role that the verifier assumes. |
-| **`check_s3_marker` reports no marker when the run finished** | It only counts files whose key contains `_SUCCESS` or `marker` (case-insensitive). A completion file named anything else won't be detected. |
-| **A binary object returns metadata but no readable text** | The object isn't UTF-8 (for example Parquet or gzip); you still get size, type, and ETag, but there is no text sample to read. |
+| **S3 工具从未运行** | 告警的来源中没有 `s3` 条目，或缺少必需字段——对象级工具需要 `bucket` **和** `key`，仅有 `bucket` 不够。 |
+| **`GetObject` / `ListBucket` 出现 AccessDenied** | 将上面的 IAM 策略挂到 S3 工具实际使用的凭证上——即默认凭证链（环境变量密钥或实例/任务角色），而不只是验证器代入的那个角色。 |
+| **运行已结束但 `check_s3_marker` 报告没有标记** | 它只统计 key 中包含 `_SUCCESS` 或 `marker`（不区分大小写）的文件。完成文件若用了其他名字，则不会被检测到。 |
+| **二进制对象只返回元数据而没有可读文本** | 该对象不是 UTF-8（例如 Parquet 或 gzip）；你仍能拿到大小、类型和 ETag，但没有文本样本可读。 |
 
-## Security
+## 安全
 
-- All S3 access is read-only — the integration cannot mutate or delete objects.
-- Prefer least-privilege IAM with only `s3:ListBucket` and `s3:GetObject` on the buckets you want OpenSRE to read.
-- Store AWS credentials in `.env` or your secret manager — not in source control.
+- 所有 S3 访问均为只读——该集成不会改动或删除对象。
+- 优先使用最小权限 IAM，仅对你希望 OpenSRE 读取的存储桶开放 `s3:ListBucket` 和 `s3:GetObject`。
+- 将 AWS 凭证存放在 `.env` 或你的密钥管理服务中——不要提交到版本控制。

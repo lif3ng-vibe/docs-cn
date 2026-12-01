@@ -1,45 +1,45 @@
 ---
 title: "AWS ELB"
-description: "Map a load balancer to its EC2 targets and surface unhealthy targets during incidents"
+description: "将负载均衡器映射到其背后的 EC2 目标，并在事件期间标记出不健康的目标"
 ---
 
-## Overview
+## 概览
 
-OpenSRE uses AWS Elastic Load Balancing (ELB v2 — ALB/NLB) to bridge a public-facing alert (DNS/LB) down to the EC2 instances behind it. It maps target groups to registered targets and flags unhealthy or draining targets, pairing with the EC2 tools to identify which application tier is driving load on a downstream dependency.
+OpenSRE 使用 AWS Elastic Load Balancing（ELB v2——ALB/NLB）把面向公众的告警（DNS/LB）逐层下钻到其背后的 EC2 实例。它会把目标组映射到已注册的目标，并标记出不健康（unhealthy）或排空中（draining）的目标；再配合 EC2 工具，定位是哪个应用层在对下游依赖施压。
 
-All ELB API calls are read-only and routed through the shared `aws_sdk_client` allowlist, so the integration cannot mutate your load balancers or target groups.
+所有 ELB API 调用均为只读，并经由共享的 `aws_sdk_client` 白名单路由，因此该集成（integration）不会改动你的负载均衡器或目标组。
 
-## Prerequisites
+## 前置条件
 
-- AWS credentials configured per the [AWS integration](/integrations/cloud/aws) (role ARN recommended for verify; ambient credentials for tool calls)
-- An ELB v2 (ALB or NLB) target group you want OpenSRE to investigate
-- IAM permissions for the two ELB describe actions listed below
+- 按 [AWS 集成](/integrations/cloud/aws) 配置好 AWS 凭证（verify 建议使用角色 ARN；工具调用使用环境自带的凭证）
+- 你希望 OpenSRE 调查的 ELB v2（ALB 或 NLB）目标组
+- 下列两个 ELB describe 操作所需的 IAM 权限
 
-## Setup
+## 设置
 
-ELB has no separate setup target. Configure the [AWS integration](/integrations/cloud/aws), then ensure alerts resolve sources with target group or load balancer ARNs.
+ELB 没有独立的设置目标。先配置 [AWS 集成](/integrations/cloud/aws)，然后确保告警解析出的来源（sources）带有目标组或负载均衡器 ARN。
 
-### Environment variables
+### 环境变量
 
 ```bash
 AWS_REGION=us-east-1
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `AWS_REGION` | `us-east-1` | AWS region the load balancer and target groups live in |
+| `AWS_REGION` | `us-east-1` | 负载均衡器和目标组所在的 AWS 区域 |
 
-The tool accepts `target_group_arns` (canonical), the singular `target_group_arn` alias, and `load_balancer_arn` as parameters.
+该工具接受参数 `target_group_arns`（标准形式）、单数别名 `target_group_arn`，以及 `load_balancer_arn`。
 
-When invoked via resolved sources, it reads `target_group_arns` and `load_balancer_arns` from the resolved `ec2` source (using the first load balancer ARN).
+通过已解析来源调用时，它会从解析出的 `ec2` 来源中读取 `target_group_arns` 和 `load_balancer_arns`（取第一个负载均衡器 ARN）。
 
-## Credentials
+## 凭证
 
-ELB uses the same AWS account as the [AWS integration](/integrations/cloud/aws). Tool calls use the ambient boto3 credential chain (environment keys, shared credentials profile, or attached instance/task role). They do **not** assume `AWS_ROLE_ARN` for the API call.
+ELB 与 [AWS 集成](/integrations/cloud/aws) 使用同一个 AWS 账户。工具调用走 boto3 的默认凭证链（环境变量密钥、共享凭证 profile，或已附加的实例/任务角色），API 调用**不会**代入（assume）`AWS_ROLE_ARN`。
 
-### IAM permissions
+### IAM 权限
 
-The integration only needs two read-only ELB v2 actions:
+该集成只需要两个只读的 ELB v2 操作：
 
 ```json
 {
@@ -57,45 +57,45 @@ The integration only needs two read-only ELB v2 actions:
 }
 ```
 
-Attach this policy to the identity the OpenSRE process runs as (and to the role used by `opensre integrations verify aws` if you use assume-role). If you already use the AWS managed `ReadOnlyAccess` policy, both actions are covered.
+将这条策略挂到 OpenSRE 进程的运行身份上（如果使用 assume-role，还要挂到 `opensre integrations verify aws` 所用的角色上）。如果你已经在用 AWS 托管的 `ReadOnlyAccess` 策略，则这两个操作均已覆盖。
 
-## Tools
+## 工具
 
-| Tool | AWS API calls | What it returns |
+| 工具 | AWS API 调用 | 返回内容 |
 | --- | --- | --- |
-| `get_elb_target_health` | `elasticloadbalancing:DescribeTargetGroups`, `elasticloadbalancing:DescribeTargetHealth` | Target groups in scope, healthy targets, unhealthy/draining targets, deduplicated EC2 instance IDs behind the load balancer, and a precomputed summary (total targets, healthy/unhealthy counts, healthy ratio %, unhealthy states, target group count). |
+| `get_elb_target_health` | `elasticloadbalancing:DescribeTargetGroups`、`elasticloadbalancing:DescribeTargetHealth` | 范围内的目标组、健康目标、不健康/排空中的目标、负载均衡器后去重后的 EC2 实例 ID，以及一份预计算的摘要（目标总数、健康/不健康数量、健康比例百分比、不健康状态、目标组数量）。 |
 
-The tool becomes available to the planner whenever `target_group_arns`, `target_group_arn`, or `load_balancer_arn` is present in the resolved `ec2` sources.
+只要解析出的 `ec2` 来源中带有 `target_group_arns`、`target_group_arn` 或 `load_balancer_arn`，规划器（planner）即可使用该工具。
 
-### Use cases
+### 使用场景
 
-- Mapping a target group ARN or load balancer ARN to the EC2 instance IDs serving traffic
-- Identifying unhealthy or draining targets correlated with a request-path alert
-- Bridging DNS → LB → EC2 when investigating a non-Kubernetes topology
+- 将目标组 ARN 或负载均衡器 ARN 映射到正在承载流量的 EC2 实例 ID
+- 识别与请求路径告警相关联的不健康或排空中的目标
+- 在调查非 Kubernetes 拓扑时打通 DNS → LB → EC2 链路
 
-### Gotcha
+### 常见陷阱
 
-Multi-target-group ALBs are common — a single ALB can front several listener rules, each pointing at a different target group. Pass the full `target_group_arns` list rather than a single `target_group_arn` if the load balancer has more than one target group, otherwise the tool only reports health for the one target group you named and unhealthy targets on the other groups will be silently missed.
+多目标组的 ALB 很常见——一个 ALB 可能前挂多条监听规则，每条规则指向不同的目标组。如果负载均衡器有多个目标组，请传入完整的 `target_group_arns` 列表而不是单个 `target_group_arn`，否则工具只报告你指定的那一个目标组的健康状况，其他目标组上的不健康目标会被悄悄漏掉。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify aws
 ```
 
-ELB shares the AWS integration's connection check — there is no separate `elb` verify target. A successful AWS verify confirms credentials are valid; the ELB tool itself becomes available once a target group ARN or load balancer ARN is present in the resolved sources.
+ELB 复用 AWS 集成的连接检查——没有单独的 `elb` verify 目标。AWS verify 成功即说明凭证有效；一旦解析出的来源中出现目标组 ARN 或负载均衡器 ARN，ELB 工具即可使用。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **Tool never selected** | Ensure resolved sources include `target_group_arns`, `target_group_arn`, or `load_balancer_arn` |
-| **Healthy targets look fine but traffic is bad** | Pass the full `target_group_arns` list for multi-TG ALBs — a single ARN can miss unhealthy groups |
-| **AccessDenied** | Attach `DescribeTargetGroups` and `DescribeTargetHealth` to the ambient identity OpenSRE runs as |
-| **Wrong region** | Set `AWS_REGION` to the region where the load balancer lives |
+| **工具从未被选中** | 确保解析出的来源包含 `target_group_arns`、`target_group_arn` 或 `load_balancer_arn` |
+| **目标健康但流量异常** | 多目标组 ALB 请传入完整的 `target_group_arns` 列表——单个 ARN 可能漏掉不健康的目标组 |
+| **AccessDenied** | 将 `DescribeTargetGroups` 和 `DescribeTargetHealth` 挂到 OpenSRE 运行所在的默认身份上 |
+| **区域不对** | 将 `AWS_REGION` 设置为负载均衡器所在的区域 |
 
-## Security
+## 安全
 
-- All ELB API calls are read-only.
-- Prefer a least-privilege IAM policy with only the two describe actions above if you do not need broader AWS access.
-- Store AWS credentials in `.env` or your secret manager — not in source control.
+- 所有 ELB API 调用均为只读。
+- 如果不需要更宽泛的 AWS 访问权限，建议使用仅包含上述两个 describe 操作的最小权限 IAM 策略。
+- 将 AWS 凭证存放在 `.env` 或你的密钥管理服务中——不要提交到版本控制。

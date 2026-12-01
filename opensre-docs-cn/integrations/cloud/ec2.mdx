@@ -1,48 +1,48 @@
 ---
 title: "AWS EC2"
-description: "Discover EC2 instances by tag, tier, or VPC to map application tiers and investigate non-Kubernetes issues"
+description: "按标签、层级（tier）或 VPC 发现 EC2 实例，梳理应用层级并排查非 Kubernetes 问题"
 ---
 
-## Overview
+## 概述
 
-OpenSRE uses AWS EC2 to discover virtual machine instances, filter them by tag (such as `tier`), instance IDs, or VPC, and group instances into application tiers (such as web or worker). This helps answer questions like "which application tier(s) plausibly drive load on this RDS?" when investigating non-Kubernetes alerts or bridging load balancers (ELB) and databases (RDS).
+OpenSRE 利用 AWS EC2 发现虚拟机实例，按标签（如 `tier`）、实例 ID 或 VPC 过滤，并把实例归组到应用层级（如 web 或 worker）。在排查非 Kubernetes 告警，或在负载均衡器（ELB）与数据库（RDS）之间建立关联时，这有助于回答"哪些应用层级可能在对这台 RDS 施加载荷？"之类的问题。
 
-All EC2 API calls are read-only and routed through the shared `aws_sdk_client` allowlist, so the integration cannot mutate your EC2 resources.
+所有 EC2 API 调用均为只读，并经由共享的 `aws_sdk_client` 白名单路由，因此该集成无法改动你的 EC2 资源。
 
-## Prerequisites
+## 前提条件
 
-- AWS credentials configured per the [AWS integration](/integrations/cloud/aws) (role ARN recommended for verify; ambient credentials for tool calls)
-- An EC2 environment with tagged instances, explicit instance IDs, or a VPC you want OpenSRE to inspect
-- IAM permissions for `ec2:DescribeInstances`
+- 按照 [AWS 集成](/integrations/cloud/aws) 配置好 AWS 凭据（验证推荐使用角色 ARN；工具调用使用环境凭据）
+- EC2 环境中要有带标签的实例、明确的实例 ID，或你希望 OpenSRE 检查的 VPC
+- 拥有 `ec2:DescribeInstances` 的 IAM 权限
 
-## Setup
+## 配置
 
-EC2 has no separate setup target. Configure the [AWS integration](/integrations/cloud/aws), then ensure alerts resolve an `ec2` source with the fields the tool needs.
+EC2 没有独立的配置入口。请配置 [AWS 集成](/integrations/cloud/aws)，然后确保告警能解析出包含该工具所需字段的 `ec2` 来源。
 
-### Environment variables
+### 环境变量
 
 ```bash
 AWS_REGION=us-east-1
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `AWS_REGION` | `us-east-1` | AWS region the EC2 instances live in |
+| `AWS_REGION` | `us-east-1` | EC2 实例所在的 AWS 区域 |
 
-The tool accepts parameter hints from the resolved `ec2` source:
+该工具接受来自解析出的 `ec2` 来源的参数提示：
 
-- `tiers`: List of tier names in the resolved `ec2` source (for example `["web"]` or `["web", "worker"]`). The parameter extractor maps a single item to the singular `tier` tool argument, or leaves `tier` empty when multiple tiers are in scope so instances across all tiers are enumerated and returned grouped in `by_tier`.
-- `instance_ids`: List of explicit EC2 instance IDs.
-- `vpc_id`: VPC ID filter to limit discovery to a specific network.
-- `region`: AWS region override (defaults to `AWS_REGION` or `us-east-1`).
+- `tiers`：解析出的 `ec2` 来源中的层级名称列表（例如 `["web"]` 或 `["web", "worker"]`）。参数提取器会把单项映射为工具的单数 `tier` 参数；当涉及多个层级时则将 `tier` 留空，从而枚举所有层级的实例，并以 `by_tier` 分组返回。
+- `instance_ids`：明确指定的 EC2 实例 ID 列表。
+- `vpc_id`：VPC ID 过滤条件，把发现范围限制在特定网络。
+- `region`：覆盖用的 AWS 区域（默认取 `AWS_REGION` 或 `us-east-1`）。
 
-## Credentials
+## 凭据
 
-EC2 uses the same AWS account as the [AWS integration](/integrations/cloud/aws). Tool calls use the ambient boto3 credential chain (environment keys, shared credentials profile, or attached instance/task role). They do **not** assume `AWS_ROLE_ARN` for the API call.
+EC2 使用与 [AWS 集成](/integrations/cloud/aws) 相同的 AWS 账户。工具调用通过环境中的 boto3 凭据链（环境变量密钥、共享凭据配置文件，或已挂载的实例/任务角色）。发起 API 调用时它们**不会**代入 `AWS_ROLE_ARN`。
 
-### IAM permissions
+### IAM 权限
 
-The integration only needs read-only EC2 describe permissions:
+该集成只需要只读的 EC2 describe 权限：
 
 ```json
 {
@@ -59,35 +59,35 @@ The integration only needs read-only EC2 describe permissions:
 }
 ```
 
-Attach this policy to the identity the OpenSRE process runs as (and to the role used by `opensre integrations verify aws` if you use assume-role). If you already use the AWS managed `ReadOnlyAccess` policy, `ec2:DescribeInstances` is included.
+把这条策略附加到 OpenSRE 进程的运行身份上（如果使用代入角色，也要附加到 `opensre integrations verify aws` 所用的角色上）。如果你已经在使用 AWS 托管的 `ReadOnlyAccess` 策略，其中已包含 `ec2:DescribeInstances`。
 
-## Tools
+## 工具
 
-| Tool | AWS API call | What it returns |
+| 工具 | AWS API 调用 | 返回内容 |
 | --- | --- | --- |
-| `ec2_instances_by_tag` | `ec2:DescribeInstances` | Active EC2 instances filtered by `tier` tag, instance IDs, or `vpc_id`. Returns per-instance metadata (ID, tier, ASG, private IP, VPC, subnet, AZ, state, instance type, security groups), a `by_tier` mapping of tier name to instance IDs, `tiers_detected`, and a precomputed summary (counts by tier, total active instances, primary tier, VPCs in scope, AZs in scope). |
+| `ec2_instances_by_tag` | `ec2:DescribeInstances` | 按 `tier` 标签、实例 ID 或 `vpc_id` 过滤出的活跃 EC2 实例。返回每个实例的元数据（ID、层级、ASG、私有 IP、VPC、子网、可用区、状态、实例类型、安全组）、层级名称到实例 ID 的 `by_tier` 映射、`tiers_detected`，以及一份预计算的摘要（各层级数量、活跃实例总数、主层级、涉及的 VPC、涉及的可用区）。 |
 
-The tool becomes available to the planner whenever `tiers`, `instance_ids`, `vpc_id`, or `_backend` is present in the resolved `ec2` sources.
+只要解析出的 `ec2` 来源中存在 `tiers`、`instance_ids`、`vpc_id` 或 `_backend`，规划器就能使用该工具。
 
-### Use cases
+### 使用场景
 
-- Discovering EC2 application tiers when investigating a non-Kubernetes issue
-- Mapping a tier name (`web`, `worker`, etc.) to its active instance IDs
-- Bridging EC2 → RDS when answering "which application tier drives database load"
+- 排查非 Kubernetes 问题时发现 EC2 应用层级
+- 把层级名称（`web`、`worker` 等）映射到其活跃实例 ID
+- 回答"哪个应用层级在驱动数据库负载"时打通 EC2 → RDS
 
-### Gotcha
+### 注意事项
 
-Terminated or stopped EC2 instances (`terminated`, `stopped`, `stopping`, `shutting-down`) are automatically excluded from the tool's results so they do not distort load-attribution or topology analysis. If an expected instance does not appear in the returned list, verify that the instance is in the `running` state and properly tagged with `tier` or `Tier`. Additionally, at least one filter (`tier`, `instance_ids`, or `vpc_id`) must be provided in the tool call or resolved sources, or the tool will return an unavailable status.
+已终止或已停止的 EC2 实例（`terminated`、`stopped`、`stopping`、`shutting-down`）会被自动排除在工具结果之外，以免干扰负载归因或拓扑分析。如果预期中的实例没有出现在返回列表里，请确认该实例处于 `running` 状态，且已正确打上 `tier` 或 `Tier` 标签。此外，工具调用或解析出的来源中必须至少提供一个过滤条件（`tier`、`instance_ids` 或 `vpc_id`），否则工具会返回不可用状态。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify aws
 ```
 
-EC2 shares the AWS integration's credential check — there is no separate `ec2` verify target. A successful AWS verify confirms your AWS credentials are valid; the EC2 tool becomes available whenever `tiers`, `instance_ids`, `vpc_id`, or `_backend` is present in the resolved `ec2` source.
+EC2 共用 AWS 集成的凭据检查——没有独立的 `ec2` 验证目标。AWS 验证通过即确认你的 AWS 凭据有效；只要解析出的 `ec2` 来源中存在 `tiers`、`instance_ids`、`vpc_id` 或 `_backend`，EC2 工具即可使用。
 
-Expected output:
+预期输出：
 
 ```
 Service: aws
@@ -95,17 +95,17 @@ Status: passed
 Detail: Authenticated via assume-role in us-east-1 as arn:aws:iam::123456789012:role/OpenSREReadOnly (account 123456789012)
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **Tool never selected** | Ensure the alert's resolved `ec2` source includes `tiers`, `instance_ids`, `vpc_id`, or `_backend` |
-| **Expected instance missing** | Confirm the instance is `running` and tagged with `tier` / `Tier`; stopped and terminated instances are excluded |
-| **AccessDenied on DescribeInstances** | Attach `ec2:DescribeInstances` to the ambient identity OpenSRE runs as |
-| **Wrong region** | Set `AWS_REGION` or pass `region` on the resolved source |
+| **始终未选中工具** | 确保告警解析出的 `ec2` 来源包含 `tiers`、`instance_ids`、`vpc_id` 或 `_backend` |
+| **预期实例缺失** | 确认实例处于 `running` 状态且已打上 `tier` / `Tier` 标签；已停止和已终止的实例会被排除 |
+| **AccessDenied on DescribeInstances** | 把 `ec2:DescribeInstances` 附加到 OpenSRE 的环境运行身份上 |
+| **区域不对** | 设置 `AWS_REGION`，或在解析出的来源上传入 `region` |
 
-## Security
+## 安全
 
-- All EC2 API calls are read-only.
-- Prefer a least-privilege IAM policy with only `ec2:DescribeInstances` if you do not need broader AWS access.
-- Store AWS credentials in `.env` or your secret manager — not in source control.
+- 所有 EC2 API 调用均为只读。
+- 如果不需要更广的 AWS 访问权限，推荐采用最小权限 IAM 策略，只授予 `ec2:DescribeInstances`。
+- AWS 凭据存放在 `.env` 或你的密钥管理器中——不要提交到源码版本控制。

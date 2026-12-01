@@ -1,27 +1,29 @@
 ---
 title: "Amazon EKS"
-description: "Inspect EKS clusters, node groups, addons, and workloads with your AWS credentials, no kubeconfig needed"
+description: "用你的 AWS 凭据检查 EKS 集群、节点组、插件与工作负载，无需 kubeconfig"
 ---
 
-## Overview
+## 概述
 
-OpenSRE investigates Amazon EKS clusters with your AWS credentials. It reads cluster, node group, and addon state from the EKS API, and reads pods, logs, events, deployments, namespaces, and nodes from the cluster's Kubernetes API. It authenticates to Kubernetes with an STS-signed token, the same way `aws eks get-token` does, so no `kubectl` binary or kubeconfig file is needed.
+OpenSRE 用你的 AWS 凭据排查 Amazon EKS 集群。它从 EKS API 读取集群、节点组与插件状态，并从集群的 Kubernetes API 读取 Pod、日志、事件、部署（deployment）、命名空间与节点。它使用 STS 签发的 token 向 Kubernetes 认证，方式与 `aws eks get-token` 相同，因此不需要 `kubectl` 二进制文件或 kubeconfig 文件。
 
-Every call is read-only.
+所有调用均为只读。
 
 <Note>
-Use this page for EKS clusters reached with AWS credentials. For any cluster reached with a kubeconfig (GKE, AKS, on-prem, kind, or EKS with a kubeconfig you already have), use the [Kubernetes integration](/integrations/cloud/kubernetes).
+本页面适用于用 AWS 凭据访问的 EKS 集群。凡是经 kubeconfig 访问的集群（GKE、AKS、
+本地化部署（on-premises）、kind，或你手上已有 kubeconfig 的 EKS），请使用
+[Kubernetes 集成](/integrations/cloud/kubernetes)。
 </Note>
 
-## Prerequisites
+## 前提条件
 
-- The [AWS integration](/integrations/cloud/aws) configured and passing `opensre integrations verify aws`
-- An EKS cluster whose Kubernetes API endpoint is reachable from where OpenSRE runs
-- The IAM identity OpenSRE uses mapped to read-only Kubernetes permissions (see [Kubernetes access](#kubernetes-access))
+- 已配置 [AWS 集成](/integrations/cloud/aws)，且 `opensre integrations verify aws` 通过
+- EKS 集群的 Kubernetes API 端点可以从 OpenSRE 的运行位置访问
+- OpenSRE 所用的 IAM 身份已映射到只读的 Kubernetes 权限（参见 [Kubernetes 访问权限](#kubernetes-访问权限)）
 
-## Setup
+## 配置
 
-EKS has no separate setup target. It uses the AWS integration's credentials:
+EKS 没有独立的配置入口，它使用 AWS 集成的凭据：
 
 ```bash
 AWS_ROLE_ARN=arn:aws:iam::123456789012:role/OpenSREReadOnly
@@ -29,18 +31,18 @@ AWS_EXTERNAL_ID=your-external-id     # optional
 AWS_REGION=us-east-1
 ```
 
-| Variable | Required | Default | Description |
+| 变量 | 是否必填 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `AWS_ROLE_ARN` | One of role or static keys | — | Role OpenSRE assumes for EKS and Kubernetes API calls |
-| `AWS_EXTERNAL_ID` | Optional | — | External ID for the role assumption |
-| `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | One of role or static keys | — | Static keys, used when no role is set |
-| `AWS_REGION` | Optional | `us-east-1` | Region of the EKS cluster |
+| `AWS_ROLE_ARN` | 角色或静态密钥二选一 | — | OpenSRE 调用 EKS 与 Kubernetes API 时代入的角色 |
+| `AWS_EXTERNAL_ID` | 可选 | — | 代入角色时使用的外部 ID（External ID） |
+| `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | 角色或静态密钥二选一 | — | 静态密钥，未设置角色时使用 |
+| `AWS_REGION` | 可选 | `us-east-1` | EKS 集群所在区域 |
 
-The EKS tools become available once the AWS connection is verified and the investigation names a cluster (`cluster_name`). Deployment and pod tools also need a `deployment` or `pod_name`. Workload lists default `namespace` to `all`; events default to `default`, so set `namespace` to `all` to read warnings across the cluster. Pod logs and deployment status need the resource's namespace.
+AWS 连接验证通过且排查目标中指明了集群（`cluster_name`）后，EKS 工具即可使用。部署与 Pod 工具还需要 `deployment` 或 `pod_name`。工作负载列表的 `namespace` 默认为 `all`；事件的 `namespace` 默认为 `default`，因此要读取整个集群的警告事件，请把 `namespace` 设为 `all`。Pod 日志与部署状态需要资源所在的命名空间。
 
-## Credentials
+## 凭据
 
-### IAM permissions
+### IAM 权限
 
 ```json
 {
@@ -62,13 +64,13 @@ The EKS tools become available once the AWS connection is verified and the inves
 }
 ```
 
-If you set `AWS_ROLE_ARN`, the identity running OpenSRE also needs `sts:AssumeRole` on that role.
+如果设置了 `AWS_ROLE_ARN`，运行 OpenSRE 的身份还需要对该角色持有 `sts:AssumeRole` 权限。
 
-### Kubernetes access
+### Kubernetes 访问权限
 
-IAM permissions only cover the EKS API. To read pods, logs, and events, the same IAM role must also be mapped to a Kubernetes identity, with an [EKS access entry](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html) (recommended) or the `aws-auth` ConfigMap.
+IAM 权限只覆盖 EKS API。要读取 Pod、日志与事件，同一个 IAM 角色还必须映射到一个 Kubernetes 身份，方式是 [EKS 访问条目（access entry）](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html)（推荐）或 `aws-auth` ConfigMap。
 
-A least-privilege read-only `ClusterRole` covering every EKS tool:
+覆盖所有 EKS 工具的最小权限只读 `ClusterRole`：
 
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -84,50 +86,50 @@ rules:
     verbs: ["get", "list"]
 ```
 
-Bind it to the Kubernetes group or username your access entry assigns to the OpenSRE role.
+把它绑定到你的访问条目分配给 OpenSRE 角色的 Kubernetes 组或用户名。
 
-## Tools
+## 工具
 
-| Tool | Reads | What it returns |
+| 工具 | 读取来源 | 返回内容 |
 | --- | --- | --- |
-| `list_eks_clusters` | EKS API | Clusters in the account and region |
-| `describe_eks_cluster` | EKS API | Status, version, endpoint, and logging config |
-| `get_eks_nodegroup_health` | EKS API | Instance types, scaling config, AMI version, and health issues per node group |
-| `describe_eks_addon` | EKS API | Addon status and version (coredns, kube-proxy, vpc-cni, aws-ebs-csi-driver, and others) |
-| `get_eks_node_health` | Kubernetes API | Node conditions, capacity, allocatable resources, and pod counts |
-| `list_eks_namespaces` | Kubernetes API | Namespaces and their status |
-| `list_eks_pods` | Kubernetes API | Pods in a namespace (or all), with the failing ones listed separately |
-| `get_eks_pod_logs` | Kubernetes API | Recent log lines from a pod (`tail_lines`, default 100) |
-| `get_eks_events` | Kubernetes API | Warning events in a namespace |
-| `list_eks_deployments` | Kubernetes API | Deployments with replica counts and availability |
-| `get_eks_deployment_status` | Kubernetes API | Desired, ready, and unavailable replicas for one deployment |
+| `list_eks_clusters` | EKS API | 账户与区域内的集群 |
+| `describe_eks_cluster` | EKS API | 状态、版本、端点与日志配置 |
+| `get_eks_nodegroup_health` | EKS API | 每个节点组的实例类型、伸缩配置、AMI 版本与健康问题 |
+| `describe_eks_addon` | EKS API | 插件状态与版本（coredns、kube-proxy、vpc-cni、aws-ebs-csi-driver 等） |
+| `get_eks_node_health` | Kubernetes API | 节点状况、容量、可分配资源与 Pod 数量 |
+| `list_eks_namespaces` | Kubernetes API | 命名空间及其状态 |
+| `list_eks_pods` | Kubernetes API | 某个命名空间（或全部）内的 Pod，故障 Pod 会单独列出 |
+| `get_eks_pod_logs` | Kubernetes API | Pod 的近期日志行（`tail_lines`，默认 100） |
+| `get_eks_events` | Kubernetes API | 某个命名空间内的警告事件 |
+| `list_eks_deployments` | Kubernetes API | 各 Deployment 的副本数与可用性 |
+| `get_eks_deployment_status` | Kubernetes API | 单个 Deployment 的期望/就绪/不可用副本数 |
 
-### Use cases
+### 使用场景
 
-- Finding which pods are crash-looping or `OOMKilled`, and why
-- Checking whether a rollout is stuck, with unavailable replicas
-- Spotting unhealthy nodes, degraded node groups, or a broken addon after an upgrade
+- 找出哪些 Pod 在反复崩溃或被 `OOMKilled`，以及原因
+- 检查发布是否卡住、是否存在不可用副本
+- 在升级后发现不健康的节点、降级的节点组或损坏的插件
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify aws
 ```
 
-`eks` is an alias for this check. A passing verify confirms AWS credentials only. Kubernetes access is checked when a Kubernetes API tool runs, so a missing access entry or RBAC binding shows up as an `Unauthorized` or `Forbidden` tool result.
+`eks` 是这项检查的别名。验证通过只确认 AWS 凭据。Kubernetes 访问权限要等 Kubernetes API 工具实际运行时才会检查，因此缺失的访问条目或 RBAC 绑定会表现为 `Unauthorized` 或 `Forbidden` 的工具结果。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **EKS tools never selected** | Confirm `opensre integrations verify aws` passes and the alert or prompt names the cluster |
-| **`Unauthorized` from Kubernetes API tools** | The IAM role has no access entry (or `aws-auth` mapping) on the cluster |
-| **`Forbidden` on pods, logs, or nodes** | The mapped Kubernetes identity lacks the RBAC rules above |
-| **Connection timeout to the cluster** | The cluster endpoint is private; run OpenSRE inside the VPC, or enable the public endpoint for OpenSRE's IP |
-| **Cluster not found** | Set `AWS_REGION` to the cluster's region |
+| **始终未选中 EKS 工具** | 确认 `opensre integrations verify aws` 通过，且告警或提问中指明了集群 |
+| **Kubernetes API 工具报 `Unauthorized`** | IAM 角色在该集群上没有访问条目（或 `aws-auth` 映射） |
+| **访问 Pod、日志或节点时报 `Forbidden`** | 映射出的 Kubernetes 身份缺少上面的 RBAC 规则 |
+| **连接集群超时** | 集群端点是私有的；请在 VPC 内运行 OpenSRE，或为 OpenSRE 的 IP 开启公网端点 |
+| **找不到集群** | 将 `AWS_REGION` 设为集群所在区域 |
 
-## Security
+## 安全
 
-- All EKS and Kubernetes calls are read-only.
-- The `ClusterRole` above does not grant access to `secrets` or `configmaps`; keep it that way unless you need it.
-- Prefer a dedicated IAM role for OpenSRE so its cluster access can be audited and revoked on its own.
+- 所有 EKS 与 Kubernetes 调用均为只读。
+- 上面的 `ClusterRole` 不授予 `secrets` 或 `configmaps` 的访问权限；除非确有需要，请保持这一限制。
+- 为 OpenSRE 使用专用的 IAM 角色，这样其集群访问可以被单独审计和吊销。

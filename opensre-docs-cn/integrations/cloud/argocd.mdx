@@ -1,25 +1,25 @@
 ---
 title: "Argo CD"
-description: "Connect Argo CD so OpenSRE can inspect GitOps application health, sync state, revisions, and drift"
+description: "连接 Argo CD，让 OpenSRE 能够检查 GitOps 应用的健康状态、同步状态、修订版本与漂移"
 ---
 
-## Overview
+## 概述
 
-OpenSRE queries the Argo CD REST API as a read-only evidence source when you ask about GitOps deployments. It can list visible applications, inspect one application's sync and health status, and fetch sanitized server-side diff output to show deployment drift.
+当你向 OpenSRE 询问 GitOps 部署相关问题时，它会将 Argo CD REST API 作为只读证据源进行查询。它可以列出可见的应用、检查单个应用的同步与健康状态，并获取脱敏后的服务端 diff 输出，用于展示部署漂移。
 
-## Prerequisites
+## 前提条件
 
-- Argo CD API server reachable from the machine running OpenSRE
-- A dedicated Argo CD account or API token with read access to the applications you want OpenSRE to inspect
-- The Argo CD base URL, for example `https://argocd.example.com`
+- 运行 OpenSRE 的机器能够访问 Argo CD API server
+- 一个专用的 Argo CD 账户或 API token，对你希望 OpenSRE 检查的应用具有只读权限
+- Argo CD 的基础 URL，例如 `https://argocd.example.com`
 
-## Setup
+## 配置
 
-Argo CD is configured through environment variables or the persistent integration store. There is no dedicated `opensre integrations setup argocd` wizard today.
+Argo CD 通过环境变量或持久化集成存储进行配置。目前还没有专门的 `opensre integrations setup argocd` 向导。
 
-### Option 1: Environment variables
+### 方式 1：环境变量
 
-Add one authentication method to your `.env`:
+在 `.env` 中添加一种认证方式：
 
 ```bash
 ARGOCD_BASE_URL=https://argocd.example.com
@@ -38,22 +38,22 @@ ARGOCD_APP_NAMESPACE=argocd
 ARGOCD_VERIFY_SSL=true
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `ARGOCD_BASE_URL` | — | **Required.** Argo CD API base URL. Remote URLs must use `https://`; plain `http://` is accepted only for loopback or localhost development URLs. |
-| `ARGOCD_AUTH_TOKEN` | — | Argo CD bearer/API token. Use this or username/password, not both. |
-| `ARGOCD_TOKEN` | — | Alias for `ARGOCD_AUTH_TOKEN`. |
-| `ARGOCD_USERNAME` | — | Username for Argo CD session login. Use together with `ARGOCD_PASSWORD`. |
-| `ARGOCD_PASSWORD` | — | Password for Argo CD session login. Use together with `ARGOCD_USERNAME`. |
-| `ARGOCD_PROJECT` | — | Optional Argo CD project filter for listing and application-specific requests. |
-| `ARGOCD_APP_NAMESPACE` | — | Optional application namespace passed as `appNamespace` for application-specific requests. |
-| `ARGOCD_VERIFY_SSL` | `true` | Whether to verify TLS certificates. Set to `false` only for trusted local or lab environments. |
+| `ARGOCD_BASE_URL` | — | **必填**。Argo CD API 基础 URL。远程地址必须使用 `https://`；纯 `http://` 仅接受回环或 localhost 开发地址。 |
+| `ARGOCD_AUTH_TOKEN` | — | Argo CD bearer/API token。与用户名/密码二选一，不要同时设置。 |
+| `ARGOCD_TOKEN` | — | `ARGOCD_AUTH_TOKEN` 的别名。 |
+| `ARGOCD_USERNAME` | — | 用于 Argo CD 会话登录的用户名。需与 `ARGOCD_PASSWORD` 配合使用。 |
+| `ARGOCD_PASSWORD` | — | 用于 Argo CD 会话登录的密码。需与 `ARGOCD_USERNAME` 配合使用。 |
+| `ARGOCD_PROJECT` | — | 可选的 Argo CD 项目过滤条件，作用于列表请求及单应用请求。 |
+| `ARGOCD_APP_NAMESPACE` | — | 可选的应用命名空间，在单应用请求中作为 `appNamespace` 传入。 |
+| `ARGOCD_VERIFY_SSL` | `true` | 是否校验 TLS 证书。仅在对可信的本地或实验环境中才设为 `false`。 |
 
-OpenSRE rejects ambiguous auth configuration. Do not set a bearer token and username/password at the same time.
+OpenSRE 会拒绝含糊的认证配置。不要同时设置 bearer token 与用户名/密码。
 
-### Option 2: Persistent store
+### 方式 2：持久化存储
 
-You can also add Argo CD to `~/.opensre/integrations.json`:
+你也可以把 Argo CD 加入 `~/.opensre/integrations.json`：
 
 ```json
 {
@@ -75,11 +75,11 @@ You can also add Argo CD to `~/.opensre/integrations.json`:
 }
 ```
 
-The store also accepts `auth_token` or `token` as aliases for `bearer_token`. For username/password auth, omit `bearer_token` and set `username` and `password` instead.
+该存储也接受 `auth_token` 或 `token` 作为 `bearer_token` 的别名。如果要使用用户名/密码认证，请省略 `bearer_token`，改为设置 `username` 和 `password`。
 
-### Option 3: Multiple Argo CD instances
+### 方式 3：多个 Argo CD 实例
 
-For multiple Argo CD instances, set `ARGOCD_INSTANCES` to a JSON array. The first valid instance is used as the default integration.
+如果存在多个 Argo CD 实例，可将 `ARGOCD_INSTANCES` 设置为一个 JSON 数组。第一个有效实例会作为默认集成使用。
 
 ```bash
 export ARGOCD_INSTANCES='[
@@ -102,30 +102,29 @@ export ARGOCD_INSTANCES='[
 ]'
 ```
 
-When `ARGOCD_INSTANCES` is set, the single-instance `ARGOCD_BASE_URL` and auth variables are ignored for this service. `opensre integrations verify argocd` validates the resolved default instance.
+设置 `ARGOCD_INSTANCES` 后，该服务会忽略单实例模式的 `ARGOCD_BASE_URL` 及各认证变量。`opensre integrations verify argocd` 校验的是解析出的默认实例。
 
-## Credentials
+## 凭据
 
-1. In Argo CD, create a dedicated **read-only** account or API token for OpenSRE.
-2. Grant that identity list/get access to the applications (and projects) you want investigated.
-3. Set either:
-   - `ARGOCD_AUTH_TOKEN` / `ARGOCD_TOKEN` (or store `bearer_token`), **or**
-   - `ARGOCD_USERNAME` + `ARGOCD_PASSWORD` (or store `username` / `password`)
-4. Set `ARGOCD_BASE_URL` to your API base (HTTPS for remote hosts).
+1. 在 Argo CD 中为 OpenSRE 创建一个专用的**只读**账户或 API token。
+2. 为该身份授予需要排查的应用（及项目）的列举与读取权限。
+3. 设置以下任意一种：
+   - `ARGOCD_AUTH_TOKEN` / `ARGOCD_TOKEN`（或存储 `bearer_token`），**或者**
+   - `ARGOCD_USERNAME` + `ARGOCD_PASSWORD`（或存储 `username` / `password`）
+4. 将 `ARGOCD_BASE_URL` 设为你的 API 基础地址（远程主机使用 HTTPS）。
 
-## Tools
+## 工具
 
-| Tool / evidence | What it does |
+| 工具 / 证据 | 作用 |
 | --- | --- |
-| `argocd_application_status` | With `application_name`, returns a compact summary: sync status, health status, current revision, operation phase/message, destination, images, and recent deployment history. Without `application_name`, lists visible applications (optionally scoped by `ARGOCD_PROJECT`). |
-| `argocd_application_diff` | Server-side diff for one application (requires `application_name`). Returns `drift_detected`, `diff_count`, and sanitized diff records for Kubernetes objects whose live state differs from GitOps. |
+| `argocd_application_status` | 传入 `application_name` 时返回精简摘要：同步状态、健康状态、当前修订版本、操作阶段/消息、目标位置、镜像以及近期部署历史。不传 `application_name` 时列出可见应用（可用 `ARGOCD_PROJECT` 进一步限定范围）。 |
+| `argocd_application_diff` | 单个应用的服务端 diff（需要 `application_name`）。返回 `drift_detected`、`diff_count`，以及实际状态与 GitOps 不一致的 Kubernetes 对象的脱敏 diff 记录。 |
 
-Once Argo CD is configured, start `opensre` and name the application in your question, e.g. *"Is checkout-api out of sync? What drifted?"*
+配置好 Argo CD 之后，启动 `opensre` 并在提问中点名应用即可，例如 *"checkout-api 是否不同步？漂移了什么？"*
 
-### Local verification recipe
+### 本地验证实操
 
-Verified both registered tools live against a real local Argo CD install with a real
-GitOps application synced from a public repo.
+以下流程已在一个真实的本地 Argo CD 安装上实测通过，其中包含一个从公共仓库同步而来的真实 GitOps 应用，两个已注册工具都在真实环境中运行验证过。
 
 ```bash
 if kind get clusters 2>/dev/null | grep -qx opensre-argocd-demo; then
@@ -142,11 +141,10 @@ kubectl -n argocd wait --for=condition=Available deployment/argocd-repo-server -
 ```
 
 <Warning>
-The stock `install.yaml` fails under a plain `kubectl apply` with `metadata.annotations:
-Too long: may not be more than 262144 bytes` -- the ApplicationSet CRD is large enough
-that client-side apply's `kubectl.kubernetes.io/last-applied-configuration` annotation
-exceeds Kubernetes' own annotation size limit. `--server-side --force-conflicts` avoids
-storing that annotation entirely.
+原版 `install.yaml` 在直接执行 `kubectl apply` 时会失败，报 `metadata.annotations:
+Too long: may not be more than 262144 bytes` —— ApplicationSet CRD 体量太大，
+客户端 apply 写入的 `kubectl.kubernetes.io/last-applied-configuration` 注解超出了
+Kubernetes 自身的注解大小上限。`--server-side --force-conflicts` 可以完全避免存储该注解。
 </Warning>
 
 ```bash
@@ -173,7 +171,7 @@ export ARGOCD_AUTH_TOKEN
 export ARGOCD_VERIFY_SSL=false
 ```
 
-Create a real Application synced from Argo CD's own public example repo:
+创建一个真实的 Application，从 Argo CD 官方公共示例仓库同步而来：
 
 ```bash
 cat > /tmp/argocd-app.yaml << 'YAML'
@@ -208,7 +206,7 @@ until kubectl -n argocd get application guestbook -o jsonpath='{.status.health.s
 done
 ```
 
-Verify:
+验证：
 
 ```bash
 opensre integrations verify argocd
@@ -219,42 +217,31 @@ SERVICE │ SOURCE    │ STATUS   │ DETAIL
 argocd  │ local env │ ✓ passed │ Connected to Argo CD and listed 1 application.
 ```
 
-Chat sessions (unlike `opensre integrations verify`) only fall through to env
-vars when the store has no records at all -- any existing record, for any service, blocks
-env-var resolution entirely. Point `OPENSRE_INTEGRATIONS_STORE_PATH` at a path inside a
-fresh empty directory instead, so your real config is never read or written and the
-`ARGOCD_*` vars above are the only source of connection info:
+聊天会话（与 `opensre integrations verify` 不同）只有在存储完全没有任何记录时才会回退到环境变量——只要存在任何服务的任何记录，就会完全阻断环境变量解析。请把 `OPENSRE_INTEGRATIONS_STORE_PATH` 指向一个全新空目录内的路径，这样你的真实配置既不会被读取也不会被写入，上面的 `ARGOCD_*` 变量就是唯一的连接信息来源：
 
 ```bash
 export OPENSRE_DEMO_STORE_DIR="$(mktemp -d /tmp/opensre-argocd-demo.XXXXXX)"
 export OPENSRE_INTEGRATIONS_STORE_PATH="$OPENSRE_DEMO_STORE_DIR/integrations.json"
 ```
 
-`argocd_application_diff` needs real drift to return anything interesting -- with
-`selfHeal: true` set above, Argo CD reverts live-cluster drift within seconds, so
-disable automated sync first to introduce a drift that actually sticks:
+`argocd_application_diff` 需要有真实的漂移才能返回有价值的结果——由于上面设置了 `selfHeal: true`，Argo CD 会在几秒内撤销集群中的漂移，因此请先关闭自动同步，制造一个能真正留存下来的漂移：
 
 ```bash
 kubectl -n argocd patch application guestbook --type merge -p '{"spec":{"syncPolicy":{"automated":null}}}'
 kubectl -n demo-app patch deployment guestbook-ui -p '{"spec":{"replicas":3}}'
 ```
 
-Now ask the agent about the drift:
+现在就这次漂移向智能体（agent）提问：
 
 ```bash
 opensre
 ```
 
-Ask: *Is the guestbook Argo CD application out of sync? What drifted?*
+提问：*"guestbook 这个 Argo CD 应用是否不同步？漂移了什么？"*
 
-The agent decides which tools to call on a given turn, so `argocd_application_diff`
-isn't guaranteed to run every time -- on a turn where it did, it correctly reported the
-drift introduced above: `guestbook-ui`'s replica count changed from the desired `1` to
-the live `3`. Both registered tools return real data through this same chat flow --
-`argocd_application_status` for sync/health status, revision, and operation phase, and
-`argocd_application_diff` for per-resource drift when the agent calls it.
+智能体会自行决定某一轮要调用哪些工具，因此 `argocd_application_diff` 并不保证每轮都会运行——在它实际运行的那一轮，它正确报告了上面制造的漂移：`guestbook-ui` 的副本数从期望值 `1` 变成了实际值 `3`。两个已注册工具都能通过同一聊天流程返回真实数据——`argocd_application_status` 返回同步/健康状态、修订版本与操作阶段，`argocd_application_diff` 在智能体调用时返回各资源的漂移。
 
-Teardown:
+清理：
 
 ```bash
 kill "$ARGOCD_PORT_FORWARD_PID" 2>/dev/null
@@ -263,13 +250,13 @@ rm -rf "$OPENSRE_DEMO_STORE_DIR"
 unset OPENSRE_DEMO_STORE_DIR OPENSRE_INTEGRATIONS_STORE_PATH ARGOCD_BASE_URL ARGOCD_AUTH_TOKEN ARGOCD_VERIFY_SSL ARGOCD_PORT_FORWARD_PID
 ```
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify argocd
 ```
 
-Expected output:
+预期输出：
 
 ```text
 Service: argocd
@@ -277,25 +264,25 @@ Status:  passed
 Detail:  Connected to Argo CD and listed 3 applications.
 ```
 
-Verification performs a read-only application list call. It proves OpenSRE can reach Argo CD and list visible applications with the configured credentials; it does not write to Argo CD or sync applications.
+验证过程会执行一次只读的应用列表调用。它证明 OpenSRE 能用所配置的凭据访问 Argo CD 并列出可见应用；不会向 Argo CD 写入任何内容，也不会同步应用。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **Status: missing** | Set `ARGOCD_BASE_URL` and exactly one auth method, or add an active `argocd` store entry. |
-| **Remote `http://` URL rejected** | Use `https://` for remote Argo CD. Use plain HTTP only for `localhost`, `127.0.0.1`, or `::1` development endpoints. |
-| **401 Unauthorized** | Check the token, or verify that username/password login can create an Argo CD session. |
-| **403 Forbidden** | Ensure the account can list applications and read the target application. |
-| **SSL error** | Fix the certificate chain or, for a trusted lab only, set `ARGOCD_VERIFY_SSL=false`. |
-| **No diff evidence** | The diff tool requires an application name — name the application in your question. |
-| **Application list succeeds but a named app fails** | Check `ARGOCD_PROJECT` and `ARGOCD_APP_NAMESPACE`, and confirm the account has access to that application. |
+| **状态：missing** | 设置 `ARGOCD_BASE_URL` 和恰好一种认证方式，或在存储中添加一条 active 状态的 `argocd` 记录。 |
+| **远程 `http://` URL 被拒绝** | 远程 Argo CD 请使用 `https://`。纯 HTTP 仅用于 `localhost`、`127.0.0.1` 或 `::1` 开发地址。 |
+| **401 Unauthorized** | 检查 token，或确认用户名/密码登录能够创建 Argo CD 会话。 |
+| **403 Forbidden** | 确认该账户能列出应用并读取目标应用。 |
+| **SSL error** | 修复证书链；仅限可信的实验环境，可设置 `ARGOCD_VERIFY_SSL=false`。 |
+| **没有 diff 证据** | diff 工具需要应用名——请在提问中点名应用。 |
+| **应用列表成功但指定应用失败** | 检查 `ARGOCD_PROJECT` 与 `ARGOCD_APP_NAMESPACE`，并确认该账户有权访问此应用。 |
 
-## Security
+## 安全
 
-- Use a dedicated read-only Argo CD account or token for OpenSRE.
-- Store credentials in `.env` or `~/.opensre/integrations.json`, not in source code.
-- Use `https://` for remote Argo CD URLs. Plain `http://` is accepted only for loopback or localhost development URLs.
-- Do not disable `ARGOCD_VERIFY_SSL` for production instances.
-- OpenSRE redacts bearer tokens, passwords, token-like strings, and Kubernetes `Secret` diffs before surfacing Argo CD errors or diff evidence.
-- The integration is read-only: it lists applications, reads application summaries, and reads server-side diff data. It does not sync, modify, or delete Argo CD resources.
+- 为 OpenSRE 使用专用的只读 Argo CD 账户或 token。
+- 把凭据存放在 `.env` 或 `~/.opensre/integrations.json` 中，不要写进源代码。
+- 远程 Argo CD 地址使用 `https://`。纯 `http://` 仅接受回环或 localhost 开发地址。
+- 不要对生产实例禁用 `ARGOCD_VERIFY_SSL`。
+- 在展示 Argo CD 报错或 diff 证据之前，OpenSRE 会脱敏 bearer token、密码、形似 token 的字符串以及 Kubernetes `Secret` 的 diff。
+- 该集成为只读：仅列出应用、读取应用摘要、读取服务端 diff 数据，不会同步、修改或删除 Argo CD 资源。

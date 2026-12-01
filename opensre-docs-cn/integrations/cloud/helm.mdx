@@ -1,34 +1,34 @@
 ---
-title: "Helm (CLI)"
-description: "Connect Helm 3 so OpenSRE can list releases, inspect status and history, and read rendered values and manifests"
+title: "Helm（CLI）"
+description: "连接 Helm 3，让 OpenSRE 列出发布、查看状态与历史，并读取渲染后的 values 与清单"
 ---
 
-## Overview
+## 概览
 
-OpenSRE runs the **Helm 3** command-line client on the machine where the agent executes. It uses **read-only** subcommands (`helm list`, `helm status`, `helm history`, `helm get values`, `helm get manifest`) with explicit `--kube-context` and `--kubeconfig` flags so tool calls target the same cluster your engineers use.
+OpenSRE 在智能体（agent）执行所在的机器上运行 **Helm 3** 命令行客户端。它只使用**只读**子命令（`helm list`、`helm status`、`helm history`、`helm get values`、`helm get manifest`），并显式带上 `--kube-context` 和 `--kubeconfig` 标志，使工具调用指向工程师们实际使用的同一个集群。
 
 <Note>
-  **Helm 2 is not supported.** Verification checks `helm version` and requires a Helm **3.x** client.
+  **不支持 Helm 2**。验证会检查 `helm version`，并要求使用 Helm **3.x** 客户端。
 </Note>
 
-## Prerequisites
+## 前置条件
 
-- **Helm 3** installed and on `PATH` (or configured via `helm_path`)
-- **`kubectl` access** to the cluster (kubeconfig on disk or in the default search path)
+- 已安装 **Helm 3** 并位于 `PATH` 中（或通过 `helm_path` 配置）
+- 拥有访问集群的 **`kubectl`** 权限（kubeconfig 已落盘或在默认搜索路径中）
 
-## Setup
+## 设置
 
-Configure Helm like other local integrations: run `opensre integrations setup helm`, use environment variables, and/or `~/.opensre/integrations.json`.
+与其他本地集成一样配置 Helm：运行 `opensre integrations setup helm`，和/或使用环境变量、`~/.opensre/integrations.json`。
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup helm
 ```
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
-Enable the integration and point it at your cluster:
+启用该集成并把它指向你的集群：
 
 ```bash
 # Required gate — set to 1, true, or yes
@@ -42,24 +42,24 @@ HELM_KUBECONFIG=
 HELM_NAMESPACE=
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OSRE_HELM_INTEGRATION` | — | **Required** to activate Helm from env. Must be `1`, `true`, or `yes` (case-insensitive). |
-| `HELM_PATH` | `helm` | Helm binary name or absolute path. |
-| `HELM_KUBE_CONTEXT` | — | Passed to every Helm invocation as `--kube-context`. |
-| `HELM_KUBECONFIG` | — | Passed as `--kubeconfig` (path to the kubeconfig file). |
-| `HELM_NAMESPACE` | — | `default_namespace` in the resolved integration; used as a fallback namespace when the alert does not supply one. |
+| `OSRE_HELM_INTEGRATION` | — | 从环境变量激活 Helm 的**必填**门槛。必须为 `1`、`true` 或 `yes`（不区分大小写）。 |
+| `HELM_PATH` | `helm` | Helm 可执行文件名或绝对路径。 |
+| `HELM_KUBE_CONTEXT` | — | 以 `--kube-context` 传入每次 Helm 调用。 |
+| `HELM_KUBECONFIG` | — | 以 `--kubeconfig` 传入（kubeconfig 文件路径）。 |
+| `HELM_NAMESPACE` | — | 解析后的集成中的 `default_namespace`；当告警未指明命名空间时作为兜底。 |
 
-To raise the maximum size of stored manifest text (see [Advanced](#advanced)):
+若要提高所存清单（manifest）文本的大小上限（参见[进阶](#进阶)）：
 
 ```bash
 # Integer, minimum 1024; default in code is 600_000 characters
 HELM_MANIFEST_MAX_CHARS=600000
 ```
 
-### Option 3: Persistent store
+### 方式 3：持久化存储
 
-Add an active `helm` record to `~/.opensre/integrations.json`:
+在 `~/.opensre/integrations.json` 中添加一条 `status` 为 `active` 的 `helm` 记录：
 
 ```json
 {
@@ -80,61 +80,59 @@ Add an active `helm` record to `~/.opensre/integrations.json`:
 }
 ```
 
-**Credential field aliases** (store / API compatibility): `context` for `kube_context`, `kubeconfig_path` or `kube_config` for `kubeconfig`, and `namespace` for `default_namespace`.
+**凭证字段别名**（存储 / API 兼容）：`kube_context` 可写作 `context`，`kubeconfig` 可写作 `kubeconfig_path` 或 `kube_config`，`default_namespace` 可写作 `namespace`。
 
-The setup/store path does not require `OSRE_HELM_INTEGRATION`; that env gate applies only when discovering Helm from environment variables alone.
+设置/存储路径不要求 `OSRE_HELM_INTEGRATION`；该环境变量门槛只在仅从环境变量发现 Helm 时生效。
 
-## Credentials
+## 凭证
 
-Helm uses your local Helm binary plus kubeconfig access to the cluster. There is no separate Helm API token.
+Helm 使用本地 Helm 二进制文件加上 kubeconfig 来访问集群，没有单独的 Helm API token。
 
-- Point `HELM_PATH` / `helm_path` at a Helm **3.x** binary.
-- Set `HELM_KUBECONFIG` / `kubeconfig` and `HELM_KUBE_CONTEXT` / `kube_context` when you need a specific cluster identity.
-- Prefer a dedicated kubeconfig or context with **least privilege** if your policy requires it.
+- 将 `HELM_PATH` / `helm_path` 指向 Helm **3.x** 的二进制文件。
+- 需要特定集群身份时，设置 `HELM_KUBECONFIG` / `kubeconfig` 和 `HELM_KUBE_CONTEXT` / `kube_context`。
+- 如果你的策略有要求，优先使用具备**最小权限**的专用 kubeconfig 或 context。
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `helm_list_releases` | Lists releases (JSON from `helm list`); uses all namespaces when no namespace filter is set. |
-| `helm_release_status` | `helm status -o json` for one release. |
-| `helm_release_history` | `helm history -o json` for one release. |
-| `helm_get_release_values` | `helm get values -o json` (user-supplied values; JSON `null` from Helm is treated as an empty object). |
-| `helm_get_release_manifest` | Rendered manifest YAML (may be truncated; see Advanced). |
+| `helm_list_releases` | 列出发布（JSON 来自 `helm list`）；未设置命名空间过滤时使用全部命名空间。 |
+| `helm_release_status` | 对单个发布执行 `helm status -o json`。 |
+| `helm_release_history` | 对单个发布执行 `helm history -o json`。 |
+| `helm_get_release_values` | `helm get values -o json`（用户提供的 values；Helm 返回的 JSON `null` 视为空对象）。 |
+| `helm_get_release_manifest` | 渲染后的清单 YAML（可能被截断；参见进阶）。 |
 
-### Evidence keys
+### 证据键
 
-Post-processing writes **distinct** evidence keys so parallel tools do not overwrite each other:
+后处理会写入**各自独立**的证据键，避免并行工具互相覆盖：
 
-| Evidence key | Content |
+| 证据键 | 内容 |
 | --- | --- |
-| `helm_releases` | Parsed release list |
-| `helm_release_status` | Status object from `helm status` |
-| `helm_release_history` | Revision history array |
-| `helm_release_values` | Values object |
-| `helm_release_manifest` | Rendered manifest YAML **string**; unchanged key name. When the manifest exceeds the size cap, this value is **truncated** text, not a separate key. |
-| `helm_manifest_truncated` | Boolean: `true` when `helm_release_manifest` was truncated because of `HELM_MANIFEST_MAX_CHARS` / the client default cap. |
+| `helm_releases` | 解析后的发布列表 |
+| `helm_release_status` | 来自 `helm status` 的状态对象 |
+| `helm_release_history` | 修订历史数组 |
+| `helm_release_values` | values 对象 |
+| `helm_release_manifest` | 渲染后的清单 YAML **字符串**；键名保持不变。当清单超过大小上限时，该值是**截断后**的文本，而不是另立新键。 |
+| `helm_manifest_truncated` | 布尔值：当 `helm_release_manifest` 因 `HELM_MANIFEST_MAX_CHARS` / 客户端默认上限而被截断时为 `true`。 |
 
-### Usage in chat
+### 在对话中使用
 
-Once Helm is configured, start `opensre` and name the release and namespace in your question, e.g. *"What changed in the `my-api` release in `prod`? Show its history and values."* When your question omits a namespace, `default_namespace` from the config is used as the fallback.
+配置好 Helm 后，启动 `opensre`，并在提问中写明发布与命名空间，例如 *"`prod` 里的 `my-api` 发布有什么变更？展示它的历史和 values。"* 当问题中未提及命名空间时，会使用配置中的 `default_namespace` 作为兜底。
 
-### Advanced
+### 进阶
 
-- **Manifest size:** Very large charts can produce multi-megabyte manifests. The client truncates manifest text by default; override with `HELM_MANIFEST_MAX_CHARS` (see Option 2).
-- **Local kind demo:** From a repo checkout with Docker, kind, kubectl, and Helm installed, run `./tests/e2e/kubernetes/helm/scripts/demo-helm-kind.sh` to create a sample cluster and release (see script comments for teardown).
+- **清单大小**：超大 chart 可能产生数 MB 的清单。客户端默认会截断清单文本；可用 `HELM_MANIFEST_MAX_CHARS` 覆盖（参见方式 2）。
+- **本地 kind 演示**：在装有 Docker、kind、kubectl 和 Helm 的仓库检出中，运行 `./tests/e2e/kubernetes/helm/scripts/demo-helm-kind.sh` 来创建示例集群和发布（清理方式见脚本注释）。
 
-### Local verification recipe
+### 本地验证方案
 
-Verified live: the demo script above produces a real cluster and release, then all 5
-registered tools were confirmed against it.
+已实测验证：上面的演示脚本会创建真实的集群与发布，5 个已注册工具均在该集群上逐一确认可用。
 
 ```bash
 ./tests/e2e/kubernetes/helm/scripts/demo-helm-kind.sh
 ```
 
-This creates a `kind` cluster named `opensre-helm-demo`, installs `bitnami/nginx` as
-release `demo` in namespace `demo`, and prints a Helm/kubectl snapshot.
+该脚本会创建名为 `opensre-helm-demo` 的 `kind` 集群，把 `bitnami/nginx` 安装为命名空间 `demo` 中的发布 `demo`，并打印一份 Helm/kubectl 快照。
 
 ```bash
 export OSRE_HELM_INTEGRATION=1
@@ -142,7 +140,7 @@ export HELM_KUBE_CONTEXT="kind-opensre-helm-demo"
 export HELM_NAMESPACE="demo"
 ```
 
-Verify:
+验证：
 
 ```bash
 opensre integrations verify helm
@@ -154,32 +152,24 @@ helm    │ local env │ ✓ passed │ Helm CLI is available and can reach the
         │           │          │ Kubernetes cluster.
 ```
 
-Chat sessions (unlike `opensre integrations verify`) only fall through to env
-vars when the store has no records at all -- any existing record, for any service, blocks
-env-var resolution entirely. Point `OPENSRE_INTEGRATIONS_STORE_PATH` at a path inside a
-fresh empty directory instead, so your real config is never read or written and the
-`HELM_*` vars above are the only source of connection info:
+对话会话（不同于 `opensre integrations verify`）只有在存储中完全没有记录时才会回退到环境变量——任何服务的任何已有记录都会完全阻断环境变量解析。请把 `OPENSRE_INTEGRATIONS_STORE_PATH` 指向一个全新空目录内的路径，这样你的真实配置不会被读取或写入，上述 `HELM_*` 环境变量就是连接信息的唯一来源：
 
 ```bash
 export OPENSRE_DEMO_STORE_DIR="$(mktemp -d /tmp/opensre-helm-demo.XXXXXX)"
 export OPENSRE_INTEGRATIONS_STORE_PATH="$OPENSRE_DEMO_STORE_DIR/integrations.json"
 ```
 
-Now ask the agent about the deployed release:
+现在向智能体询问已部署的发布：
 
 ```bash
 opensre
 ```
 
-Ask: *What Helm releases are in the demo namespace, and is the demo release healthy?*
+提问：*演示命名空间里有哪些 Helm 发布？demo 发布是否健康？*
 
-All 5 registered tools return real data against this cluster -- confirmed by direct
-calls to each: release listing, release status, release history, release values (empty
-`{}` here since the demo installs with default values only -- Helm's `get values`
-returns only user-supplied overrides, not the chart's own defaults), and the rendered
-manifest.
+全部 5 个已注册工具在该集群上都返回真实数据——已通过对每个工具的直接调用逐一确认：发布列表、发布状态、发布历史、发布 values（此处为空 `{}`，因为演示只用默认 values 安装——Helm 的 `get values` 只返回用户提供的覆盖项，不含 chart 自身的默认值），以及渲染后的清单。
 
-Teardown:
+清理：
 
 ```bash
 kind delete cluster --name opensre-helm-demo
@@ -187,26 +177,26 @@ rm -rf "$OPENSRE_DEMO_STORE_DIR"
 unset OPENSRE_DEMO_STORE_DIR OPENSRE_INTEGRATIONS_STORE_PATH OSRE_HELM_INTEGRATION HELM_KUBE_CONTEXT HELM_NAMESPACE
 ```
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify helm
 ```
 
-A passing check runs `helm version` (must report Helm 3) and a minimal `helm list -A --max 1 -o json` against your cluster to validate JSON output and reachability.
+通过检查需要运行 `helm version`（必须报告为 Helm 3），并对集群执行一次最小化的 `helm list -A --max 1 -o json`，以验证 JSON 输出与可达性。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | What to check |
+| 现象 | 检查点 |
 | --- | --- |
-| **Verify: missing** | Helm not in store / env gate `OSRE_HELM_INTEGRATION` not set / invalid JSON store entry. |
-| **Verify: Helm 3 required** | Upgrade to Helm 3 or point `helm_path` at a v3 binary. |
-| **Verify: list JSON / cluster** | kubeconfig and context; cluster reachable with `helm list -A` manually. |
-| **Wrong namespace / release not found** | Name the namespace in your question, or set `default_namespace` in config. |
+| **验证：缺失** | 存储中没有 Helm / 环境变量门槛 `OSRE_HELM_INTEGRATION` 未设置 / JSON 存储条目无效。 |
+| **验证：要求 Helm 3** | 升级到 Helm 3，或将 `helm_path` 指向 v3 二进制文件。 |
+| **验证：list JSON / 集群** | 检查 kubeconfig 与 context；手动执行 `helm list -A` 确认集群可达。 |
+| **命名空间不对 / 找不到发布** | 在提问中写明命名空间，或在配置中设置 `default_namespace`。 |
 
-## Security
+## 安全
 
-- The integration is **read-only**: it does not `install`, `upgrade`, or `uninstall` releases.
-- `helm get values` output can include **secrets**; treat evidence like any other sensitive kubectl/Helm output.
-- Prefer a dedicated kubeconfig or context with **least privilege** if your policy requires it.
-- Store paths and context names in `.env` or the integration store — not in source control.
+- 该集成是**只读**的：不会 `install`、`upgrade` 或 `uninstall` 发布。
+- `helm get values` 的输出可能包含**机密信息**（secrets）；请像对待其他敏感的 kubectl/Helm 输出一样对待这些证据。
+- 如果你的策略有要求，优先使用具备**最小权限**的专用 kubeconfig 或 context。
+- 将路径与 context 名称存放在 `.env` 或集成存储中——不要提交到版本控制。

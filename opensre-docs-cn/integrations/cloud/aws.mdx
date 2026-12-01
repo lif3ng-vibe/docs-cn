@@ -1,33 +1,30 @@
 ---
 title: "AWS"
-description: "Connect AWS so OpenSRE can map your infrastructure and investigate cloud-related issues"
+description: "连接 AWS，让 OpenSRE 能够梳理你的基础设施并排查云上问题"
 ---
 
-## Overview
+## 概述
 
-OpenSRE uses AWS to map your environment: Lambda functions, EKS clusters, S3 buckets, and more. It reads infrastructure state to build context when you ask about cloud resources.
+OpenSRE 利用 AWS 梳理你的环境：Lambda 函数、EKS 集群、S3 存储桶等。当你询问云资源时，它会读取基础设施状态来构建上下文。
 
-Related AWS tool pages (same credentials, no separate setup): [EC2](/integrations/cloud/ec2), [ELB](/integrations/cloud/elb), [S3](/integrations/cloud/s3), [Lambda](/integrations/cloud/aws_lambda), and [CloudTrail](/integrations/cloud/cloudtrail_events).
+相关 AWS 工具页面（凭据相同，无需单独配置）：[EC2](/integrations/cloud/ec2)、[ELB](/integrations/cloud/elb)、[S3](/integrations/cloud/s3)、[Lambda](/integrations/cloud/aws_lambda) 与 [CloudTrail](/integrations/cloud/cloudtrail_events)。
 
-## Prerequisites
+## 前提条件
 
-- AWS account with IAM permissions
-- Either a role ARN (recommended) or static access keys. A role ARN is *assumed* using your ambient AWS credentials — environment keys, an `aws configure` profile, or an attached instance/task role — so one of those must exist on the machine running OpenSRE
+- 拥有 IAM 权限的 AWS 账户
+- 二选一：角色 ARN（推荐）或静态访问密钥。角色 ARN 是借助环境中已有的 AWS 凭据来*代入*（assume）的——环境变量密钥、`aws configure` 配置文件，或已挂载的实例/任务角色——因此运行 OpenSRE 的机器上必须存在其中一种
 
-## Setup
+## 配置
 
-### Option 1: Interactive CLI
+### 方式 1：交互式 CLI
 
 ```bash
 opensre integrations setup aws
 ```
 
-Provide a role ARN or static access keys when prompted. If you pick a role
-and this machine has no base AWS credentials, setup offers to switch to
-access keys, pause so you can run `aws configure`, or continue anyway
-(for EC2/ECS/Lambda with an attached role).
+按提示提供角色 ARN 或静态访问密钥。如果你选择角色，而这台机器上没有任何基础 AWS 凭据，配置向导会提供选项：改用访问密钥、暂停以便你先运行 `aws configure`，或直接继续（适用于已挂载角色的 EC2/ECS/Lambda）。
 
-### Option 2: Environment variables (IAM role)
+### 方式 2：环境变量（IAM 角色）
 
 ```bash
 AWS_ROLE_ARN=arn:aws:iam::123456789012:role/OpenSREReadOnly
@@ -35,7 +32,7 @@ AWS_EXTERNAL_ID=your-external-id     # optional
 AWS_REGION=us-east-1
 ```
 
-### Option 3: Environment variables (static keys)
+### 方式 3：环境变量（静态密钥）
 
 ```bash
 AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
@@ -44,25 +41,25 @@ AWS_SESSION_TOKEN=...                # optional, for temporary credentials
 AWS_REGION=us-east-1
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `AWS_ROLE_ARN` | — | IAM role to assume (recommended) |
-| `AWS_EXTERNAL_ID` | — | External ID for role assumption |
-| `AWS_REGION` | `us-east-1` | AWS region |
-| `AWS_ACCESS_KEY_ID` | — | Static access key (if not using role) |
-| `AWS_SECRET_ACCESS_KEY` | — | Static secret key |
-| `AWS_SESSION_TOKEN` | — | Session token for temporary credentials |
+| `AWS_ROLE_ARN` | — | 要代入的 IAM 角色（推荐） |
+| `AWS_EXTERNAL_ID` | — | 代入角色时使用的外部 ID（External ID） |
+| `AWS_REGION` | `us-east-1` | AWS 区域 |
+| `AWS_ACCESS_KEY_ID` | — | 静态访问密钥（不使用角色时） |
+| `AWS_SECRET_ACCESS_KEY` | — | 静态秘密访问密钥 |
+| `AWS_SESSION_TOKEN` | — | 临时凭据所用的会话 token |
 
 <Info>
-Either `AWS_ROLE_ARN` or `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY` is required.
-`AWS_ROLE_ARN` alone is not enough on a laptop: the role is assumed with whatever
-credentials boto3 finds (env keys, `~/.aws/credentials`, or an instance/task role), and
-that identity needs `sts:AssumeRole` on the role.
+必须提供 `AWS_ROLE_ARN` 或 `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY` 之一。
+在笔记本上只设置 `AWS_ROLE_ARN` 是不够的：角色是使用 boto3 能找到的任何凭据
+（环境变量密钥、`~/.aws/credentials`，或实例/任务角色）来代入的，且该身份需要对
+目标角色持有 `sts:AssumeRole` 权限。
 </Info>
 
-For multiple AWS accounts or regions, use [multi-instance](/platform/multi-instance-integrations) with `AWS_INSTANCES`.
+如果有多个 AWS 账户或区域，请结合 `AWS_INSTANCES` 使用[多实例集成](/platform/multi-instance-integrations)。
 
-### Option 4: Persistent store
+### 方式 4：持久化存储
 
 ```json
 {
@@ -82,24 +79,24 @@ For multiple AWS accounts or regions, use [multi-instance](/platform/multi-insta
 }
 ```
 
-## Credentials
+## 凭据
 
-### IAM role (recommended)
+### IAM 角色（推荐）
 
-1. Create an IAM role that OpenSRE can assume (or attach to the host).
-2. Attach read-only permissions (see below).
-3. Set `AWS_ROLE_ARN` (and optional `AWS_EXTERNAL_ID`) or enter the ARN in `opensre integrations setup aws`.
+1. 创建一个 OpenSRE 可以代入的 IAM 角色（或挂载到主机上）。
+2. 附加只读权限（见下文）。
+3. 设置 `AWS_ROLE_ARN`（可选 `AWS_EXTERNAL_ID`），或在 `opensre integrations setup aws` 中输入该 ARN。
 
-### Static access keys
+### 静态访问密钥
 
-1. Create an IAM user with the same read-only permissions.
-2. Create an access key and set `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` (and `AWS_SESSION_TOKEN` if temporary).
+1. 创建一个具有相同只读权限的 IAM 用户。
+2. 创建访问密钥，并设置 `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`（临时凭据还需设置 `AWS_SESSION_TOKEN`）。
 
-### IAM permissions
+### IAM 权限
 
-OpenSRE needs read-only access. Attach the AWS managed `ReadOnlyAccess` policy, or a custom policy scoped to the services you want OpenSRE to inspect.
+OpenSRE 只需要只读权限。可以附加 AWS 托管的 `ReadOnlyAccess` 策略，或附加一条仅覆盖你希望 OpenSRE 检查的服务范围的自定义策略。
 
-For least privilege, the minimum services used are:
+按最小权限原则，实际用到的服务最少包括：
 
 ```json
 {
@@ -133,29 +130,32 @@ For least privilege, the minimum services used are:
 ```
 
 <Note>
-`opensre integrations verify aws` assumes `AWS_ROLE_ARN` when set. Many AWS tools (S3, CloudTrail, EC2, ELB, Lambda) call AWS through the ambient credential chain (environment keys, shared profile, or instance/task role) and do **not** assume that role for the API call. Give S3/CloudTrail/EC2 permissions to the identity the OpenSRE process actually runs as.
+设置了 `AWS_ROLE_ARN` 时，`opensre integrations verify aws` 会代入该角色。许多 AWS
+工具（S3、CloudTrail、EC2、ELB、Lambda）是通过环境凭据链（环境变量密钥、共享配置
+文件，或实例/任务角色）调用 AWS 的，API 调用**并不**代入该角色。请把
+S3/CloudTrail/EC2 所需权限授予 OpenSRE 进程实际运行所用的身份。
 </Note>
 
-## Tools
+## 工具
 
-| Area | Tools / capability |
+| 领域 | 工具 / 能力 |
 | --- | --- |
-| Core AWS | `execute_aws_operation` (manual / advanced; not auto-planned) |
-| EC2 | `ec2_instances_by_tag` — see [EC2](/integrations/cloud/ec2) |
-| ELB | `get_elb_target_health` — see [ELB](/integrations/cloud/elb) |
-| S3 | `list_s3_objects`, `inspect_s3_object`, `get_s3_object`, `check_s3_marker` — see [S3](/integrations/cloud/s3) |
-| Lambda | `get_lambda_configuration`, `inspect_lambda_function`, `get_lambda_invocation_logs`, `get_lambda_errors` — see [Lambda](/integrations/cloud/aws_lambda) |
-| CloudTrail | `lookup_cloudtrail_events` — see [CloudTrail](/integrations/cloud/cloudtrail_events) |
-| CloudWatch | `get_cloudwatch_logs`, `get_cloudwatch_batch_metrics` — see [CloudWatch](/integrations/cloud/cloudwatch) |
-| EKS | 11 cluster, node, and workload tools — see [EKS](/integrations/cloud/eks) |
+| 核心 AWS | `execute_aws_operation`（手动/高级；不会被自动规划调用） |
+| EC2 | `ec2_instances_by_tag`——见 [EC2](/integrations/cloud/ec2) |
+| ELB | `get_elb_target_health`——见 [ELB](/integrations/cloud/elb) |
+| S3 | `list_s3_objects`、`inspect_s3_object`、`get_s3_object`、`check_s3_marker`——见 [S3](/integrations/cloud/s3) |
+| Lambda | `get_lambda_configuration`、`inspect_lambda_function`、`get_lambda_invocation_logs`、`get_lambda_errors`——见 [Lambda](/integrations/cloud/aws_lambda) |
+| CloudTrail | `lookup_cloudtrail_events`——见 [CloudTrail](/integrations/cloud/cloudtrail_events) |
+| CloudWatch | `get_cloudwatch_logs`、`get_cloudwatch_batch_metrics`——见 [CloudWatch](/integrations/cloud/cloudwatch) |
+| EKS | 11 个集群、节点与工作负载工具——见 [EKS](/integrations/cloud/eks) |
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify aws
 ```
 
-Expected output (role example):
+预期输出（角色示例）：
 
 ```
 Service: aws
@@ -163,7 +163,7 @@ Status: passed
 Detail: Authenticated via assume-role in us-east-1 as arn:aws:iam::123456789012:role/OpenSREReadOnly (account 123456789012)
 ```
 
-Expected output (static keys example):
+预期输出（静态密钥示例）：
 
 ```
 Service: aws
@@ -171,15 +171,15 @@ Status: passed
 Detail: Connected to AWS STS via static-creds in us-east-1; caller identity account=123456789012 arn=arn:aws:iam::123456789012:user/opensre.
 ```
 
-Inside the REPL: `/integrations verify aws` or `/verify aws`. Aliases such as `eks` also map to this check.
+在 REPL 内使用 `/integrations verify aws` 或 `/verify aws`。`eks` 等别名也会映射到这项检查。
 
-## Local verification recipe
+## 本地验证实操
 
-A short end-to-end recipe to bring AWS up locally, confirm the verifier passes, exercise `execute_aws_operation` against real data, and tear everything down. This uses temporary credentials from an existing AWS account or SSO session — no long-lived infrastructure to provision.
+一份简短的端到端实操：在本地把 AWS 配置起来、确认验证器通过、用真实数据实测 `execute_aws_operation`，最后全部清理干净。全程使用来自现有 AWS 账户或 SSO 会话的临时凭据——无需开通任何长期存留的基础设施。
 
-### Bring it up (credentials)
+### 启动（凭据）
 
-If you authenticate with AWS SSO (`aws sso login`), the credentials are not exposed as environment variables by default. Export them into the variables OpenSRE's env resolver reads:
+如果你使用 AWS SSO（`aws sso login`）认证，凭据默认不会以环境变量形式暴露。请把它们导出到 OpenSRE 的环境变量解析器所读取的变量中：
 
 ```powershell
 # PowerShell (Windows)
@@ -196,15 +196,15 @@ eval "$(aws configure export-credentials --format env)"
 export AWS_REGION=us-east-1
 ```
 
-Static access keys or a role ARN work too — see [Setup](#setup) above.
+静态访问密钥或角色 ARN 也可以——参见上文[配置](#配置)。
 
-### Verify
+### 验证
 
 ```bash
 uv run opensre integrations verify aws
 ```
 
-Expected:
+预期输出：
 
 ```
 SERVICE │ SOURCE    │ STATUS   │ DETAIL
@@ -214,17 +214,17 @@ aws     │ local env │ ✓ passed │ Connected to AWS STS via static-creds
         │           │          │ account=<REDACTED> arn=<REDACTED>.
 ```
 
-### Exercise `execute_aws_operation`
+### 实测 `execute_aws_operation`
 
-`execute_aws_operation` is the registered AWS tool. It is read-only: the allowlist admits `describe_*`, `get_*`, `list_*`, `head_*`, `select_*`, `batch_get_*`, `lookup_*` (e.g. `cloudtrail.lookup_events`), and the exact operations `query` and `scan` (e.g. `dynamodb.query`). Mutating operations (e.g. `terminate_instances`) are rejected with an `"Operation not allowed"` error.
+`execute_aws_operation` 是已注册的 AWS 工具，只读：白名单允许 `describe_*`、`get_*`、`list_*`、`head_*`、`select_*`、`batch_get_*`、`lookup_*`（例如 `cloudtrail.lookup_events`），以及精确匹配的 `query` 和 `scan`（例如 `dynamodb.query`）。修改类操作（例如 `terminate_instances`）会被拒绝，并报 `"Operation not allowed"` 错误。
 
-The agent needs an explicit service and operation to call it, so to exercise it directly, look it up in the tool registry and run it. Any region works — set `AWS_REGION`, or pass a region-scoped service; `us-east-1` is used here as the example:
+智能体（agent）需要显式指定服务和操作才会调用它，因此若想直接实测，可在工具注册表中找到它并手动运行。任何区域都可以——设置 `AWS_REGION`，或传入带区域限定的服务；这里以 `us-east-1` 为例：
 
 ```bash
 uv run python -c "from tools.registry import get_registered_tool; import json; tool = get_registered_tool('execute_aws_operation'); print(json.dumps(tool.run(service='sts', operation='get_caller_identity'), indent=2, default=str))"
 ```
 
-A successful call returns a payload of this shape (redacted):
+调用成功时返回如下结构的负载（已脱敏）：
 
 ```json
 {
@@ -240,20 +240,20 @@ A successful call returns a payload of this shape (redacted):
 }
 ```
 
-Other read-only operations confirmed against a live account (output trimmed and redacted):
+以下其他只读操作已在真实账户上验证可用（输出有删节并脱敏）：
 
-- `ec2` / `describe_instances` — returned a running `t2.micro` in `us-east-1a` with full metadata.
-- `s3` / `list_buckets` — returned the account's real buckets.
-- `iam` / `list_roles` with `parameters={"MaxItems": 5}` — returned real IAM roles; confirms parameters pass through to the API.
-- `ecs` / `list_clusters` — returned `{"clusterArns": []}`, a valid empty result (`"found": true`), not a stub or error.
+- `ec2` / `describe_instances`——返回了一个运行中的 `t2.micro`（位于 `us-east-1a`），附带完整元数据。
+- `s3` / `list_buckets`——返回了该账户真实的存储桶列表。
+- `iam` / `list_roles`（带 `parameters={"MaxItems": 5}`）——返回了真实的 IAM 角色；确认参数能透传给 API。
+- `ecs` / `list_clusters`——返回 `{"clusterArns": []}`，这是有效的空结果（`"found": true`），而非占位或报错。
 
-Because AWS spans many regions, target another region either by exporting a different `AWS_REGION` or by passing a region-scoped `service`/`parameters` combination; global services (e.g. `iam`) report `"region": "aws-global"` in the metadata.
+由于 AWS 跨越多个区域，要切换目标区域，可以导出不同的 `AWS_REGION`，或传入带区域限定的 `service`/`parameters` 组合；全局服务（例如 `iam`）会在元数据中报告 `"region": "aws-global"`。
 
-### Teardown
+### 清理
 
-There is no cloud infrastructure to remove. What you clean up depends on how you configured AWS.
+没有需要删除的云基础设施。要清理什么，取决于你如何配置的 AWS。
 
-**If you only exported credentials for this session** (the SSO / env-var path above), clear them from your shell:
+**如果只为本次会话导出了凭据**（即上面的 SSO / 环境变量路径），请在 shell 中清除它们：
 
 ```powershell
 # PowerShell
@@ -265,39 +265,39 @@ Remove-Item Env:AWS_ACCESS_KEY_ID, Env:AWS_SECRET_ACCESS_KEY, Env:AWS_SESSION_TO
 unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_REGION
 ```
 
-**If you ran `opensre integrations setup aws`**, that writes to three tiers — the integration store, the project `.env` (non-secret fields), and an owner-only local secret file at `~/.opensre/credentials.json` (secret fields such as `AWS_SECRET_ACCESS_KEY` / `AWS_SESSION_TOKEN`). `opensre integrations remove aws` clears only the store entry, so clear the other two tiers too or the credentials stay resolvable:
+**如果你运行过 `opensre integrations setup aws`**，它会写入三层——集成存储、项目 `.env`（非密钥字段），以及仅限当前用户的本地密钥文件 `~/.opensre/credentials.json`（`AWS_SECRET_ACCESS_KEY` / `AWS_SESSION_TOKEN` 等密钥字段）。`opensre integrations remove aws` 只清除存储条目，所以另外两层也要清理，否则凭据仍可被解析到：
 
-1. Remove the store entry:
+1. 删除存储条目：
 
    ```bash
    opensre integrations remove aws
    ```
 
-2. Delete the non-secret `AWS_*` lines (`AWS_ROLE_ARN`, `AWS_EXTERNAL_ID`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`) from your project `.env`.
+2. 从项目 `.env` 中删除非密钥的 `AWS_*` 行（`AWS_ROLE_ARN`、`AWS_EXTERNAL_ID`、`AWS_REGION`、`AWS_ACCESS_KEY_ID`）。
 
-3. Delete the secret entries from the local secret store. OpenSRE stores secrets in `~/.opensre/credentials.json`, not the OS keychain. Remove the AWS keys from it:
+3. 从本地密钥存储中删除密钥条目。OpenSRE 把密钥存放在 `~/.opensre/credentials.json`，而不是操作系统钥匙串。从中删除 AWS 相关键：
 
    ```bash
    uv run python -c "from config.secrets.store import delete_secret; [delete_secret(k) for k in ('AWS_SECRET_ACCESS_KEY', 'AWS_SESSION_TOKEN')]"
    ```
 
-   `delete_secret` removes each key from every local tier. Deleting `~/.opensre/credentials.json` outright also works if it holds no other integration's secrets.
+   `delete_secret` 会把每个键从所有本地层中移除。如果 `~/.opensre/credentials.json` 里没有其他集成的密钥，直接删除该文件也可以。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 症状 | 解决方法 |
 | --- | --- |
-| **Unable to locate credentials** (role ARN setup) | You chose IAM Role ARN but nothing on this machine has base AWS credentials. The setup wizard detects this when you pick the role option and offers to switch to Access Key + Secret, or to pause while you run `aws configure` / export `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY` for an identity allowed to assume the role. If you set `AWS_ROLE_ARN` by hand instead of through the wizard, provide one of those base credentials |
-| **AccessDenied on STS** | Ensure the caller has `sts:AssumeRole` permission on the target role |
-| **InvalidClientTokenId** | Check that `AWS_ACCESS_KEY_ID` is correct and the key is active |
-| **Could not connect to endpoint** | Check `AWS_REGION` and network connectivity |
-| **ExpiredTokenException** | Refresh your session token or rotate the access key |
-| **Verify passes but S3/CloudTrail/EC2 tools fail** | Those tools use the ambient credential chain, not only the role assumed during verify — attach the needed IAM actions to that identity |
+| **Unable to locate credentials**（角色 ARN 配置） | 你选择了 IAM Role ARN，但这台机器上没有任何基础 AWS 凭据。配置向导会在你选择角色选项时检测到这一点，并提供选项：改用 Access Key + Secret，或暂停以便你运行 `aws configure` / 为可代入该角色的身份导出 `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY`。如果你绕过向导手动设置了 `AWS_ROLE_ARN`，请提供上述任一基础凭据 |
+| **AccessDenied on STS** | 确认调用方对目标角色持有 `sts:AssumeRole` 权限 |
+| **InvalidClientTokenId** | 检查 `AWS_ACCESS_KEY_ID` 是否正确、密钥是否处于启用状态 |
+| **Could not connect to endpoint** | 检查 `AWS_REGION` 和网络连通性 |
+| **ExpiredTokenException** | 刷新会话 token 或轮换访问密钥 |
+| **验证通过但 S3/CloudTrail/EC2 工具失败** | 这些工具使用环境凭据链，而不只是验证阶段代入的角色——请把所需的 IAM 操作附加到该身份上 |
 
-## Security
+## 安全
 
-- Prefer **IAM roles** over static keys wherever possible.
-- Scope IAM permissions to only the AWS services OpenSRE needs to inspect.
-- Rotate static access keys regularly.
-- Enable CloudTrail so all OpenSRE API calls are auditable.
-- Store keys in `.env` or your secret manager — not in source control.
+- 尽可能优先使用 **IAM 角色**而非静态密钥。
+- 将 IAM 权限限定在 OpenSRE 需要检查的 AWS 服务范围内。
+- 定期轮换静态访问密钥。
+- 启用 CloudTrail，使所有 OpenSRE API 调用可被审计。
+- 密钥存放在 `.env` 或你的密钥管理器中——不要提交到源码版本控制。
