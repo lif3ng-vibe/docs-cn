@@ -1,117 +1,117 @@
 ---
 title: "Discord"
-description: "Two-way OpenSRE chat in Discord DMs, channels, and threads."
+description: "在 Discord 私信、频道和线程中进行双向 OpenSRE 对话。"
 ---
 
-## Overview
+## 概览
 
-OpenSRE's Discord integration supports **two-way gateway chat** (DMs, @mentions, active threads). The gateway connects over Discord's Gateway WebSocket with `discord.py` — you do **not** need a public `/discord/interactions` URL for normal operation.
+OpenSRE 的 Discord 集成支持**双向 gateway 对话**（私信、@提及、进行中的线程）。gateway 通过 `discord.py` 经 Discord 的 Gateway WebSocket 连接——正常运行**无需**公开的 `/discord/interactions` URL。
 
-There are no registered Discord tool packages today — Discord is delivery + gateway chat.
+目前没有已注册的 Discord 工具包——Discord 承担的是消息投递 + gateway 对话。
 
-## Prerequisites
+## 前提条件
 
-- A Discord server where you can add applications (**Manage Server**).
-- An OpenSRE host running `opensre gateway start` (local or deployed).
-- Discord **Privileged Gateway Intent: Message Content** enabled for the bot (required to read @mentions and thread replies in servers).
+- 一个你可以添加应用的 Discord 服务器（需有 **Manage Server**（管理服务器）权限）。
+- 一台运行 `opensre gateway start` 的 OpenSRE 主机（本地或已部署）。
+- 为 Bot 启用 Discord **Privileged Gateway Intent: Message Content**（特权网关意图：消息内容，用于在服务器中读取 @提及和线程回复）。
 
-## Setup
+## 设置
 
-### Option 1: CLI setup
+### 方式 1：CLI 配置
 
 ```bash
 opensre integrations setup discord
 ```
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
-| Variable | Description |
+| 变量 | 说明 |
 | --- | --- |
-| `DISCORD_BOT_TOKEN` | Bot token (**required**) |
-| `DISCORD_APPLICATION_ID` | Application ID from the Developer Portal |
-| `DISCORD_PUBLIC_KEY` | Stored for integrations; not required for gateway chat |
-| `DISCORD_DEFAULT_CHANNEL_ID` | Optional fallback channel for outbound-only delivery |
-| `DISCORD_ALLOWED_USERS` | Comma-separated Discord user snowflakes allowed to chat |
-| `DISCORD_ALLOW_OPEN_GUILD` | Set to `1` to allow any member in server channels (dogfood only). DMs still require the allowlist |
-| `DISCORD_SILO_GUILD_IDS` | Comma-separated server ids allowed to use this deployment's organization. Unset serves every server the bot is in |
+| `DISCORD_BOT_TOKEN` | Bot token（**必填**） |
+| `DISCORD_APPLICATION_ID` | 来自 Developer Portal 的 Application ID |
+| `DISCORD_PUBLIC_KEY` | 为集成而存储；gateway 对话不需要 |
+| `DISCORD_DEFAULT_CHANNEL_ID` | 可选的兜底频道，用于仅出站投递 |
+| `DISCORD_ALLOWED_USERS` | 允许对话的 Discord 用户 snowflake ID，逗号分隔 |
+| `DISCORD_ALLOW_OPEN_GUILD` | 设为 `1` 可允许服务器频道中的任意成员对话（仅限内部试用）。私信仍需允许名单 |
+| `DISCORD_SILO_GUILD_IDS` | 允许使用本部署所属组织的 Discord 服务器 ID，逗号分隔。未设置时，Bot 所在的每个服务器都可使用 |
 
-Discord turns are billed and stored against the organization in `ORGANIZATION_ID`. Without it every turn is refused — the bot appears online and silently does nothing, and the reason is only in the gateway log.
+Discord 轮次会记账并存储到 `ORGANIZATION_ID` 所指的组织。缺少它时每一轮都会被拒绝——Bot 显示在线却静默不做任何事，原因只会出现在 gateway 日志中。
 
-Set `DISCORD_SILO_GUILD_IDS` on any deployment holding real credentials. Leaving it unset means any server that adds the bot inherits that organization's integrations.
+任何持有真实凭据的部署都应设置 `DISCORD_SILO_GUILD_IDS`。若不设置，任何添加该 Bot 的服务器都会继承该组织的集成。
 
-Approving a write action always requires `DISCORD_ALLOWED_USERS`. `DISCORD_ALLOW_OPEN_GUILD` opens chat, never approvals, so with no allowlist every Approve/Deny click is ignored.
+批准写操作始终需要 `DISCORD_ALLOWED_USERS`。`DISCORD_ALLOW_OPEN_GUILD` 只放开对话，不会放开批准，因此没有允许名单时，每次点击 Approve/Deny（批准/拒绝）都会被忽略。
 
-Allow yourself explicitly:
+显式将自己加入允许名单：
 
 ```bash
 opensre messaging allow -p discord -u <your_discord_user_id>
 ```
 
-Start the gateway:
+启动 gateway：
 
 ```bash
 opensre gateway start
 ```
 
-When configured, status includes `discord: connected via gateway`.
+配置完成后，状态中会包含 `discord: connected via gateway`。
 
-## Credentials
+## 凭据
 
-### Create a Discord application and bot
+### 创建 Discord 应用和 Bot
 
-1. Go to the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**.
-2. Open the **Bot** tab:
-   - Copy the **Token** (`DISCORD_BOT_TOKEN`).
-   - Enable **Message Content Intent** under **Privileged Gateway Intents**.
-3. On **General Information**, copy **Application ID** and **Public Key** (still used by setup and optional HTTP tooling).
+1. 前往 [Discord Developer Portal](https://discord.com/developers/applications)，点击 **New Application**（新建应用）。
+2. 打开 **Bot** 标签页：
+   - 复制 **Token**（令牌），即 `DISCORD_BOT_TOKEN`。
+   - 在 **Privileged Gateway Intents** 下启用 **Message Content Intent**（消息内容意图）。
+3. 在 **General Information**（常规信息）页面，复制 **Application ID**（应用 ID）和 **Public Key**（公钥）（配置流程和可选的 HTTP 工具仍会用到）。
 
-### Invite the bot with the right permissions
+### 以合适的权限邀请 Bot
 
-In **OAuth2 → URL Generator**, select the `bot` scope, then bot permissions:
+在 **OAuth2 → URL Generator** 中勾选 `bot` scope，然后选择 Bot 权限：
 
-- **View Channels**
-- **Read Message History**
-- **Send Messages**
-- **Send Messages in Threads**
-- **Embed Links**
-- **Add Reactions**
+- **View Channels**（查看频道）
+- **Read Message History**（读取消息历史）
+- **Send Messages**（发送消息）
+- **Send Messages in Threads**（在线程中发送消息）
+- **Embed Links**（嵌入链接）
+- **Add Reactions**（添加回应）
 
-Open the generated URL and add the bot to your server.
+打开生成的 URL，将 Bot 添加到你的服务器。
 
-## Chatting with the agent
+## 与智能体对话
 
-No Discord-specific tools are registered. **DM** the bot, **@mention** it in a channel, or reply in a **thread** where it is already engaged.
+没有注册任何 Discord 专属工具。你可以**私信（DM）** Bot、在频道中 **@mention** 它，或在它已参与的**线程**中回复。
 
-Gateway turns use the same agent session model as Slack and Telegram: `/new`, `/help`, and `/pair <code>` work in Discord text.
+gateway 轮次使用与 Slack 和 Telegram 相同的智能体会话模型：`/new`、`/help` 和 `/pair <code>` 在 Discord 文本中同样可用。
 
-Each member gets their own conversation, even in a shared channel: your history and `/new` never affect a teammate's. Integrations you connect are shared by the whole organization.
+即使在同一条共享频道中，每个成员也拥有各自独立的对话：你的历史记录和 `/new` 永远不会影响队友的对话。你接入的集成由整个组织共享。
 
-Pairing:
+配对：
 
 ```bash
 opensre messaging pair -p discord
-# then send /pair <code> to the bot
+# 然后向 Bot 发送 /pair <code>
 ```
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify discord
 ```
 
-Verification checks the bot token against Discord `/users/@me` only.
+验证仅通过 Discord 的 `/users/@me` 检查 Bot token。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **Bot online but ignores channel messages** | Enable **Message Content Intent** and restart the gateway. Ensure your user id is on the allowlist (`opensre messaging status --platform discord` or `DISCORD_ALLOWED_USERS`). |
-| **Gateway shows Discord not configured** | Set `DISCORD_BOT_TOKEN` and at least one allowed user (or `DISCORD_ALLOW_OPEN_GUILD=1`). |
-| **Bot online but silent turns** | Set `ORGANIZATION_ID` — without it every turn is refused. |
+| **Bot 在线但忽略频道消息** | 启用 **Message Content Intent**（消息内容意图）并重启 gateway。确认你的用户 ID 已在允许名单中（通过 `opensre messaging status --platform discord` 或 `DISCORD_ALLOWED_USERS`）。 |
+| **gateway 显示 Discord 未配置** | 设置 `DISCORD_BOT_TOKEN`，以及至少一个允许的用户（或设 `DISCORD_ALLOW_OPEN_GUILD=1`）。 |
+| **Bot 在线但轮次静默无响应** | 设置 `ORGANIZATION_ID`——缺少它时每一轮都会被拒绝。 |
 
-## Security
+## 安全
 
-- Prefer a dedicated Discord application for OpenSRE.
-- Keep `DISCORD_ALLOWED_USERS` set in production; treat `DISCORD_ALLOW_OPEN_GUILD=1` as dogfood only.
-- Set `DISCORD_SILO_GUILD_IDS` on deployments with real credentials.
-- Store the bot token in the store / keyring / secret manager — not in source control.
+- 优先为 OpenSRE 使用专用的 Discord 应用。
+- 在生产环境中保持设置 `DISCORD_ALLOWED_USERS`；将 `DISCORD_ALLOW_OPEN_GUILD=1` 视为仅限内部试用。
+- 在持有真实凭据的部署上设置 `DISCORD_SILO_GUILD_IDS`。
+- 将 Bot token 存储在持久化存储 / 密钥环 / 密钥管理服务中——不要提交到源码仓库。

@@ -1,55 +1,55 @@
 ---
 title: "Pipedream"
-description: "Use apps connected through Pipedream, such as Gmail, Google Drive and Linear, from OpenSRE chats"
+description: "在 OpenSRE 对话中使用通过 Pipedream 接入的应用，例如 Gmail、Google Drive 和 Linear"
 ---
 
-## Overview
+## 概览
 
-Pipedream lets OpenSRE use apps that have no built-in OpenSRE integration, such as Linear, Notion, Gmail, Google Drive or Outlook. You connect the apps in the OpenSRE app. In the interactive shell and in chat, OpenSRE finds the tools that each connected app offers and calls them for you.
+Pipedream 让 OpenSRE 可以使用那些没有内置 OpenSRE 集成（integration）的应用，例如 Linear、Notion、Gmail、Google Drive 或 Outlook。你在 OpenSRE 应用中接入这些应用。在交互式 Shell 和对话中，OpenSRE 会找到每个已接入应用提供的工具，并替你调用它们。
 
-You connect each app in one of two ways:
+每个应用有两种接入方式：
 
-- **For the workspace:** everyone in the workspace can use it, for example the team's Linear.
-- **For yourself:** only your own turns can use it, for example your Gmail or Drive. Other members, and scheduled loops owned by someone else, never reach it.
+- **面向工作区**：工作区中的每个人都能使用，例如团队的 Linear。
+- **面向你自己**：只有你自己的轮次可以使用，例如你的 Gmail 或 Drive。其他成员以及由他人创建的定时循环都无法访问它。
 
-Pipedream credentials stay in the OpenSRE app. Nothing is stored on your machine.
+Pipedream 凭据保存在 OpenSRE 应用中，你的机器上不会存储任何内容。
 
-## Prerequisites
+## 前提条件
 
-- An OpenSRE account. Pipedream does not work with a local-only setup.
-- The apps you want to use, connected in the OpenSRE app under **Integrations**.
+- 一个 OpenSRE 账号。Pipedream 不支持仅本地的部署方式。
+- 想要使用的应用，需已在 OpenSRE 应用的 **Integrations**（集成）页面中接入。
 
-## Setup
+## 设置
 
-1. In the OpenSRE app, open **Integrations** and connect the app through Pipedream. Choose whether it is for the workspace or just for you.
-2. On each machine where you run the CLI, sign in to the same account:
+1. 在 OpenSRE 应用中打开 **Integrations**（集成），通过 Pipedream 接入该应用，并选择是面向工作区还是仅面向你自己。
+2. 在每台运行 CLI 的机器上，登录同一账号：
 
    ```bash
    opensre account login
    ```
 
-There is no `opensre integrations setup` step and no environment variable to set.
+无需执行 `opensre integrations setup` 步骤，也无需设置任何环境变量。
 
-## Use it
+## 使用
 
-Ask for what you want in plain language:
+用自然语言说出你想要什么：
 
 ```text
 Create a Linear issue for the checkout latency regression and assign it to me.
 Find the emails from PagerDuty about the payments outage this morning.
 ```
 
-OpenSRE first lists the tools the app offers, then calls the one it needs. If you have connected more than one account for the same app, for example two Gmail accounts, name the one you mean in the request, such as its email address. Otherwise OpenSRE has to pick one from the list of connected accounts.
+OpenSRE 会先列出该应用提供的工具，再调用其中需要的那一个。如果你为同一个应用接入了多个账号，例如两个 Gmail 账号，请在请求中指明你要用的是哪一个，例如其邮箱地址；否则 OpenSRE 只能从已接入的账号列表中自行挑选。
 
-## Troubleshooting
+## 故障排查
 
-| Message | What to do |
+| 报错信息 | 处理方法 |
 | --- | --- |
-| `No Pipedream apps are connected` | Connect the app in the OpenSRE app under **Integrations**, then retry. |
-| `Sign in to OpenSRE before using Pipedream integrations` | Run `opensre account login`. |
-| `This account belongs to a member; it can be used only in their own turn` | The app is connected to another member personally. Ask them to run the request, or connect it for the workspace. |
-| `The OpenSRE Pipedream proxy is unavailable` | The OpenSRE app could not be reached. Check your network and retry. |
+| `No Pipedream apps are connected` | 在 OpenSRE 应用的 **Integrations**（集成）中接入该应用，然后重试。 |
+| `Sign in to OpenSRE before using Pipedream integrations` | 运行 `opensre account login`。 |
+| `This account belongs to a member; it can be used only in their own turn` | 该应用接入的是另一位成员的个人账号。请由其本人运行该请求，或将其接入为面向工作区。 |
+| `The OpenSRE Pipedream proxy is unavailable` | 无法访问 OpenSRE 应用。请检查网络后重试。 |
 
-## Related
+## 相关内容
 
-- [Scheduled email delivery](/platform/cron#email-delivery): send a loop's report from a Gmail account connected here.
+- [定时邮件投递](/platform/cron#email-delivery)：通过此处接入的 Gmail 账号发送循环的报告。

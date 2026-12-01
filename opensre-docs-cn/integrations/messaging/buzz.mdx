@@ -1,66 +1,66 @@
 ---
 title: "Buzz"
-description: "Chat with the agent and send messages to a Buzz (block/buzz) channel."
+description: "与智能体（agent）聊天，并向 Buzz（block/buzz）频道发送消息。"
 ---
 
-## Overview
+## 概述
 
-OpenSRE's Buzz integration posts messages to a channel in [Buzz](https://github.com/block/buzz), Block's self-hostable, Nostr-based workspace where humans and AI agents share rooms.
+OpenSRE 的 Buzz 集成可将消息发布到 [Buzz](https://github.com/block/buzz) 中的频道——Buzz 是 Block 推出的可自托管、基于 Nostr 的工作区，人类与 AI 智能体在其中共享房间。
 
-Start the interactive shell with `opensre` (no subcommand). Slash commands below are run from that REPL.
+使用 `opensre`（不带子命令）启动交互式 Shell。下文的斜杠命令均在该 REPL 中执行。
 
 <Note>
-Steps 1–3 give you **outbound delivery** for agent-requested messages. To `@mention` the agent from a Buzz channel and get replies, also do [Step 4](#step-4-enable-two-way-chat).
+步骤 1–3 为智能体请求发送的消息提供**出站投递**能力。若要在 Buzz 频道中 `@mention` 智能体并获得回复，还需完成[步骤 4](#步骤-4启用双向聊天)。
 </Note>
 
-## Prerequisites
+## 前提条件
 
-- A running Buzz relay (self-hosted) and its URL, e.g. `https://buzz.example.com` (defaults to `http://localhost:3000` for local dev).
-- The **`buzz` CLI** on `PATH`. It is not published to any package registry — build it from the [block/buzz](https://github.com/block/buzz) repo:
+- 一个运行中的 Buzz 中继（relay，自托管）及其 URL，例如 `https://buzz.example.com`（本地开发时默认为 `http://localhost:3000`）。
+- `PATH` 中已安装 **`buzz` CLI**。它未发布到任何软件包仓库——请从 [block/buzz](https://github.com/block/buzz) 仓库构建：
 
   ```bash
   cargo install --path crates/buzz-cli
   ```
 
-  If you can't put it on `PATH`, point OpenSRE at the binary with `BUZZ_PATH=/path/to/buzz` or the `buzz_path` field during setup.
-- An agent identity (a Nostr keypair). Generate one with the relay's admin tool:
+  如果无法将其放入 `PATH`，可在设置时通过 `BUZZ_PATH=/path/to/buzz` 或 `buzz_path` 字段告知 OpenSRE 二进制文件的位置。
+- 一个智能体身份（即一对 Nostr 密钥对）。使用中继的管理工具生成：
 
   ```bash
   buzz-admin generate-key
   ```
 
-  This prints a public key (`npub...`) and a private key (`nsec...` or hex). The private key is what OpenSRE needs — treat it like a password; it's routed to `~/.opensre/credentials.json`, never plain `.env`.
-- If your relay has `BUZZ_REQUIRE_RELAY_MEMBERSHIP` enabled, the agent's public key must be registered as a relay member before it can post — ask your Buzz admin to add it, or messages will fail silently.
+  该命令会输出一个公钥（`npub...`）和一个私钥（`nsec...` 或十六进制格式）。OpenSRE 需要的正是私钥——请像对待密码一样保管；它会被存入 `~/.opensre/credentials.json`，而不会写入普通的 `.env`。
+- 如果你的中继启用了 `BUZZ_REQUIRE_RELAY_MEMBERSHIP`，智能体的公钥必须先注册为中继成员才能发帖——请让 Buzz 管理员添加，否则消息会静默失败。
 
-## Setup
+## 设置
 
-### Find a channel
+### 查找频道
 
-Buzz channels are identified by **UUID**, not by name. List the channels your agent identity can see:
+Buzz 频道通过 **UUID**（而非名称）标识。列出你的智能体身份可见的频道：
 
 ```bash
 BUZZ_PRIVATE_KEY=<your-key> BUZZ_RELAY_URL=<your-relay> buzz channels list
 ```
 
-Copy the UUID of the channel messages should land in.
+复制消息应送达的频道的 UUID。
 
-### Option 1: CLI setup (recommended)
+### 方式 1：CLI 设置（推荐）
 
 ```bash
 opensre integrations setup buzz
 ```
 
-Interactive shell: `/integrations setup buzz`. The setup prompts for:
+交互式 Shell 中对应：`/integrations setup buzz`。设置过程会提示输入：
 
-- **Relay URL** (`BUZZ_RELAY_URL`, defaults to `http://localhost:3000`)
-- **Private key** (`BUZZ_PRIVATE_KEY` in `.env` and `~/.opensre/credentials.json`)
-- **Default channel** — the UUID from above (`BUZZ_DEFAULT_CHANNEL`)
-- **Auth tag** — optional NIP-OA JSON for owner attestation (`BUZZ_AUTH_TAG`)
-- **CLI binary path** — only if `buzz` isn't on `PATH` (`BUZZ_PATH`)
+- **中继 URL**（`BUZZ_RELAY_URL`，默认为 `http://localhost:3000`）
+- **私钥**（存入 `.env` 与 `~/.opensre/credentials.json` 中的 `BUZZ_PRIVATE_KEY`）
+- **默认频道**——即上文获取的 UUID（`BUZZ_DEFAULT_CHANNEL`）
+- **认证标签（auth tag）**——用于所有者证明的可选 NIP-OA JSON（`BUZZ_AUTH_TAG`）
+- **CLI 二进制路径**——仅当 `buzz` 不在 `PATH` 中时需要（`BUZZ_PATH`）
 
-Credentials are also saved to `~/.opensre/integrations.json` via `upsert_integration("buzz", ...)`.
+凭据还会通过 `upsert_integration("buzz", ...)` 保存到 `~/.opensre/integrations.json`。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 BUZZ_RELAY_URL=https://buzz.example.com
@@ -70,112 +70,112 @@ BUZZ_DEFAULT_CHANNEL=<channel-uuid>
 BUZZ_PATH=buzz
 ```
 
-| Variable | Description |
+| 变量 | 说明 |
 | --- | --- |
-| `BUZZ_RELAY_URL` | Buzz relay base URL. Defaults to `http://localhost:3000`. |
-| `BUZZ_PRIVATE_KEY` | Agent's Nostr private key (hex or `nsec1...`). Required. Resolved via env then keyring. |
-| `BUZZ_DEFAULT_CHANNEL` | Default delivery destination — a channel UUID from `buzz channels list`. Required for delivery. |
-| `BUZZ_AUTH_TAG` | Optional NIP-OA owner-attestation JSON, injected into every signed event. |
-| `BUZZ_PATH` | Override when the `buzz` binary isn't on `PATH`. Defaults to `buzz`. |
-| `BUZZ_ALLOWED_PUBKEYS` | Two-way chat only. Comma-separated 64-char hex pubkeys allowed to talk to the agent. |
-| `BUZZ_GATEWAY_POLL_INTERVAL_SECONDS` | Two-way chat only. How often to check for mentions. Defaults to `15`. |
-| `BUZZ_GATEWAY_MAX_CONCURRENT` | Two-way chat only. Turns run in parallel. Defaults to `4`. |
-| `BUZZ_GATEWAY_AUTO_START` | Two-way chat only. Set `false` to keep the gateway from starting Buzz polling. |
+| `BUZZ_RELAY_URL` | Buzz 中继的基础 URL。默认为 `http://localhost:3000`。 |
+| `BUZZ_PRIVATE_KEY` | 智能体的 Nostr 私钥（十六进制或 `nsec1...`）。必填。解析顺序为环境变量优先，其次 keyring。 |
+| `BUZZ_DEFAULT_CHANNEL` | 默认投递目标——`buzz channels list` 列出的频道 UUID。投递必需。 |
+| `BUZZ_AUTH_TAG` | 可选的 NIP-OA 所有者证明 JSON，会注入每个已签名事件。 |
+| `BUZZ_PATH` | 当 `buzz` 二进制不在 `PATH` 中时用于覆盖路径。默认为 `buzz`。 |
+| `BUZZ_ALLOWED_PUBKEYS` | 仅双向聊天使用。允许与智能体对话的 64 位十六进制公钥，逗号分隔。 |
+| `BUZZ_GATEWAY_POLL_INTERVAL_SECONDS` | 仅双向聊天使用。检查提及的间隔。默认为 `15`。 |
+| `BUZZ_GATEWAY_MAX_CONCURRENT` | 仅双向聊天使用。并行运行的对话轮次数。默认为 `4`。 |
+| `BUZZ_GATEWAY_AUTO_START` | 仅双向聊天使用。设为 `false` 可阻止网关启动 Buzz 轮询。 |
 
 <Note>
-**Credential resolution.** `BUZZ_PRIVATE_KEY` resolves via store → env → `~/.opensre/credentials.json`. The rest (relay URL, default channel, auth tag, binary path) stay plain env / store.
+**凭据解析**。`BUZZ_PRIVATE_KEY` 的解析顺序为：凭据存储（store）→ 环境变量 → `~/.opensre/credentials.json`。其余项（中继 URL、默认频道、认证标签、二进制路径）仍以普通环境变量 / store 形式保存。
 </Note>
 
-## Credentials
+## 凭据
 
-1. Build/install the `buzz` CLI.
-2. Generate a keypair with `buzz-admin generate-key`.
-3. Register the public key as a relay member if your relay requires membership.
-4. List channels and copy the destination UUID.
-5. Store the private key via setup (keyring) or `BUZZ_PRIVATE_KEY`.
+1. 构建 / 安装 `buzz` CLI。
+2. 使用 `buzz-admin generate-key` 生成密钥对。
+3. 如果中继要求成员身份，请将公钥注册为中继成员。
+4. 列出频道并复制目标频道的 UUID。
+5. 通过设置流程（keyring）或 `BUZZ_PRIVATE_KEY` 保存私钥。
 
-## Buzz tools
+## Buzz 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `buzz_send_message` | Post a message to the configured (or explicit) Buzz channel |
+| `buzz_send_message` | 向已配置（或显式指定）的 Buzz 频道发布一条消息 |
 
-## Verify
+## 验证
 <Note>
-**Verify does not test two-way chat.** It confirms the relay accepts your key; it does not start a listening process. If you `@mention` the agent at this point, nothing will answer. Complete Step 4 for that.
+**验证不测试双向聊天**。它只确认中继接受你的密钥，并不会启动监听进程。此时若 `@mention` 智能体，不会有任何回应。要做到这一点，请完成步骤 4。
 </Note>
 
 ---
 
-## Step 4: Enable two-way chat
+## 步骤 4：启用双向聊天
 
-> **Skip this step if you only need outbound delivery.** Steps 1–3 are sufficient for that.
+> **如果你只需要出站投递，可跳过本步骤**。步骤 1–3 已足以满足该需求。
 
-### 4a — Give the agent a name and add it to the channel
+### 4a：为智能体命名并将其加入频道
 
-Run both with the agent's own `BUZZ_PRIVATE_KEY`:
+以下两条命令均使用智能体自己的 `BUZZ_PRIVATE_KEY` 运行：
 
 ```bash
 buzz users set-profile --name opensre
 buzz channels join --channel <channel-uuid>
 ```
 
-The name is what makes `@opensre` work: Buzz resolves `@Name` against the channel's member profiles to get a pubkey. Without one the agent shows as a raw hex key and is effectively unmentionable. Skipping the join is the most common cause of "the gateway is running but nothing happens" — the agent only sees messages that mention it, and only members can be mentioned.
+正是这个名字让 `@opensre` 生效：Buzz 会依据频道成员资料解析 `@Name`，得到对应的公钥。没有名字的智能体会显示为一串原始十六进制密钥，实际上无法被提及。跳过加入频道是“网关在运行却毫无反应”的最常见原因——智能体只会看到提及它的消息，而只有成员才能被提及。
 
 <Note>
-This is **not** the same as a Buzz *managed agent* (`buzz agents draft-create`). Those are agents Buzz itself runs — the record holds a system prompt, provider, and model, and Buzz drives the loop. OpenSRE runs its own agent loop and uses Buzz purely as a chat surface, so it joins as a normal identity. Mention delivery works the same either way.
+这与 Buzz *托管智能体（managed agent）*（`buzz agents draft-create`）**不是**一回事。后者由 Buzz 自行运行——记录中保存系统提示词、提供商与模型，循环由 Buzz 驱动。而 OpenSRE 运行自己的智能体循环，仅将 Buzz 作为聊天界面使用，因此以普通身份加入。无论哪种方式，提及消息的投递行为都相同。
 </Note>
 
-### 4b — Allow your own pubkey
+### 4b：允许你自己的公钥
 
 ```text
 /messaging allow -p buzz -u <your-64-char-hex-pubkey>
 ```
 
-CLI:
+CLI 方式：
 
 ```bash
 opensre messaging allow -p buzz -u <your-64-char-hex-pubkey>
 ```
 
-Or set in `.env`:
+或者在 `.env` 中设置：
 
 ```bash
-BUZZ_ALLOWED_PUBKEYS=<hex-pubkey>   # comma-separated for multiple people
+BUZZ_ALLOWED_PUBKEYS=<hex-pubkey>   # 多人场景以逗号分隔
 ```
 
 <Warning>
-Use the **64-character hex** public key, not the `npub1...` form. Inbound authorization matches the hex key that Nostr events actually carry, so an `npub` entry can never match a real sender. `opensre messaging allow -p buzz` rejects anything that isn't 64 hex characters. Your own hex key is the `pubkey` field of `buzz users get` (run with your key, no `--pubkey` flag), or your key generator's hex output.
+请使用 **64 位十六进制**格式的公钥，而不要使用 `npub1...` 形式。入站授权匹配的是 Nostr 事件实际携带的十六进制密钥，因此 `npub` 条目永远无法匹配真实的发送者。`opensre messaging allow -p buzz` 会拒绝任何不是 64 位十六进制字符的输入。你自己的十六进制密钥就是 `buzz users get`（用你的密钥运行，不带 `--pubkey` 标志）输出中的 `pubkey` 字段，也可取自密钥生成工具输出的十六进制结果。
 </Warning>
 
-### 4c — Start the gateway daemon
+### 4c：启动网关守护进程
 
 ```bash
 opensre gateway start
 ```
 
-Then `@mention` the agent in the channel. Follow-up messages **in the same channel do not need a mention** — the agent keeps your session and picks up the thread. Each person gets their own private session, so two people in one channel never see each other's context.
+然后在频道中 `@mention` 智能体。**同一频道内的后续消息无需再次提及**——智能体会保留你的会话并接上话题。每个人都拥有自己的私有会话，因此同一频道中的两个人永远不会看到彼此的上下文。
 
-| You type | What happens |
+| 你输入 | 发生什么 |
 |---|---|
-| `@agent why is checkout-service erroring?` | Starts (or continues) your session |
-| `/new` | Drops your session history and starts fresh |
-| `/help` | Built-in command list |
-| `/pair <code>` | Completes pairing when your pubkey isn't allowlisted yet |
+| `@agent why is checkout-service erroring?` | 开始（或继续）你的会话 |
+| `/new` | 清空你的会话历史并重新开始 |
+| `/help` | 内置命令列表 |
+| `/pair <code>` | 当你的公钥尚未加入允许列表时，完成配对 |
 
-Manage the daemon with `opensre gateway status`, `opensre gateway logs -f`, and `opensre gateway stop`.
+使用 `opensre gateway status`、`opensre gateway logs -f` 和 `opensre gateway stop` 管理守护进程。
 
 <Note>
-Buzz has no push socket here — the gateway polls the relay every 15 seconds (`BUZZ_GATEWAY_POLL_INTERVAL_SECONDS`). Expect up to that long before the agent starts typing. Restarting the gateway can re-deliver the single most recent mention; it never replays your whole history.
+此处的 Buzz 没有推送套接字——网关每 15 秒轮询一次中继（`BUZZ_GATEWAY_POLL_INTERVAL_SECONDS`）。智能体开始输入前可能需要等待这么久。重启网关可能会重新投递最近的一条提及消息；它绝不会重放你的全部历史。
 </Note>
 
-### Approving write actions
+### 审批写操作
 
-Tools that change something ask before running. The agent posts a prompt in the channel and you answer by **replying to that message** with `approve` or `deny` — no mention needed, and no buttons (Buzz has none).
+会改变状态的工具在执行前会先征求确认。智能体会在频道中发布一条确认提示，你通过**回复该消息**并输入 `approve` 或 `deny` 来作答——无需提及，也没有按钮（Buzz 不提供按钮）。
 
-- **Only the person whose request triggered it can answer**, in the channel it was posted to. Another channel member replying `approve` is ignored, even if they are allowlisted.
-- A reply that is neither approve nor deny (`hold on, checking`) leaves the prompt open rather than counting as a refusal.
-- Unanswered prompts expire after 3 minutes and the action is skipped.
+- **只有触发该请求的人才能作答**，且必须在发布该提示的频道中回复。其他频道成员回复 `approve` 会被忽略，即使他们已在允许列表中。
+- 既非 approve 也非 deny 的回复（例如 `hold on, checking`）会让提示保持待处理状态，而不会被视作拒绝。
+- 未回应的提示会在 3 分钟后过期，相应操作将被跳过。
 
 ---
 
@@ -183,21 +183,21 @@ Tools that change something ask before running. The agent posts a prompt in the 
 opensre integrations verify buzz
 ```
 
-Interactive shell: `/integrations verify buzz`.
+交互式 Shell 中对应：`/integrations verify buzz`。
 
-This resolves the `buzz` binary, then runs `buzz channels list` against the configured relay. A missing binary or key reports **missing** with an install/setup hint; an unreachable relay or rejected key reports **failed**.
+它会先解析 `buzz` 二进制，然后针对已配置的中继运行 `buzz channels list`。二进制或密钥缺失时报告 **missing**，并附安装 / 设置提示；中继不可达或密钥被拒时报告 **failed**。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **missing binary / key** | Install `buzz` CLI or set `BUZZ_PATH`; configure `BUZZ_PRIVATE_KEY` |
-| **failed: unreachable relay** | Check `BUZZ_RELAY_URL` and network path |
-| **Messages fail silently** | If `BUZZ_REQUIRE_RELAY_MEMBERSHIP` is on, register the agent public key |
-| **Wrong destination** | Channels are UUIDs — use `buzz channels list`, not `#names` |
+| **missing binary / key**（二进制 / 密钥缺失） | 安装 `buzz` CLI 或设置 `BUZZ_PATH`；配置 `BUZZ_PRIVATE_KEY` |
+| **failed: unreachable relay**（中继不可达） | 检查 `BUZZ_RELAY_URL` 与网络链路 |
+| **消息静默失败** | 如果启用了 `BUZZ_REQUIRE_RELAY_MEMBERSHIP`，请注册智能体公钥 |
+| **目标频道错误** | 频道以 UUID 标识——请使用 `buzz channels list`，而非 `#names` |
 
-## Security
+## 安全注意事项
 
-- Treat the Nostr private key like a password; prefer `~/.opensre/credentials.json`.
-- Use a dedicated agent identity for OpenSRE.
-- Do not commit private keys to source control.
+- 像对待密码一样保管 Nostr 私钥；优先使用 `~/.opensre/credentials.json`。
+- 为 OpenSRE 使用专用的智能体身份。
+- 不要将私钥提交到源码版本控制。

@@ -1,22 +1,22 @@
 ---
 title: "Jira"
-description: "Connect Jira so OpenSRE can create and update incident tickets automatically"
+description: "连接 Jira，让 OpenSRE 自动创建和更新事件工单"
 ---
 
-## Overview
+## 概览
 
-OpenSRE connects to Jira to create incident tickets, update existing issues, and add the agent's findings as comments — keeping your team's workflow in sync.
+OpenSRE 连接 Jira 以创建事件工单、更新现有问题（issue），并将智能体（agent）的调查发现添加为评论——让团队的工作流保持同步。
 
-## Prerequisites
+## 前提条件
 
-- Jira Cloud account (Jira Server/Data Center also supported)
-- API token and project access
+- Jira Cloud 账号（也支持 Jira Server/Data Center）
+- API token 与项目访问权限
 
-## Setup
+## 设置
 
-There is no dedicated `opensre integrations setup jira` command today. Configure Jira through environment variables or the persistent store.
+目前没有专门的 `opensre integrations setup jira` 命令。请通过环境变量或持久化存储来配置 Jira。
 
-### Option 1: Environment variables
+### 方式 1：环境变量
 
 ```bash
 JIRA_BASE_URL=https://your-org.atlassian.net
@@ -25,16 +25,16 @@ JIRA_API_TOKEN=your-api-token
 JIRA_PROJECT_KEY=OPS
 ```
 
-| Variable | Description |
+| 变量 | 说明 |
 | --- | --- |
-| `JIRA_BASE_URL` | **Required.** Your Jira instance URL (for example `https://your-org.atlassian.net`) |
-| `JIRA_EMAIL` | **Required.** Email address associated with the API token |
-| `JIRA_API_TOKEN` | **Required.** Jira API token |
-| `JIRA_PROJECT_KEY` | Default project key for new issues (for example `OPS`, `SRE`) |
+| `JIRA_BASE_URL` | **必填**。你的 Jira 实例 URL（例如 `https://your-org.atlassian.net`） |
+| `JIRA_EMAIL` | **必填**。与 API token 关联的邮箱地址 |
+| `JIRA_API_TOKEN` | **必填**。Jira API token |
+| `JIRA_PROJECT_KEY` | 新建问题的默认 project key（例如 `OPS`、`SRE`） |
 
-### Option 2: Persistent store
+### 方式 2：持久化存储
 
-Add to `~/.opensre/integrations.json`:
+添加到 `~/.opensre/integrations.json`：
 
 ```json
 {
@@ -55,46 +55,46 @@ Add to `~/.opensre/integrations.json`:
 }
 ```
 
-| Field | Description |
+| 字段 | 说明 |
 | --- | --- |
-| `base_url` | **Required.** Your Jira instance URL |
-| `email` | **Required.** Email address associated with the API token |
-| `api_token` | **Required.** Jira API token |
-| `project_key` | **Required** for create flows. Default project key for new issues |
+| `base_url` | **必填**。你的 Jira 实例 URL |
+| `email` | **必填**。与 API token 关联的邮箱地址 |
+| `api_token` | **必填**。Jira API token |
+| `project_key` | 创建流程中**必填**；新建问题的默认 project key |
 
-## Credentials
+## 凭据
 
-### Creating a Jira API token
+### 创建 Jira API token
 
-1. Go to [id.atlassian.com/manage-profile/security/api-tokens](https://id.atlassian.com/manage-profile/security/api-tokens)
-2. Click **Create API token**
-3. Give it a label (for example `opensre`)
-4. Copy the token
+1. 访问 [id.atlassian.com/manage-profile/security/api-tokens](https://id.atlassian.com/manage-profile/security/api-tokens)
+2. 点击 **Create API token**（创建 API token）
+3. 为其添加标签（例如 `opensre`）
+4. 复制该 token
 
 <Info>
-For Jira Data Center/Server, use a personal access token from **Profile** → **Personal Access Tokens** instead.
+对于 Jira Data Center/Server，请改用 **Profile**（个人资料）→ **Personal Access Tokens**（个人访问令牌）中的个人访问令牌（personal access token）。
 </Info>
 
-Auth uses REST API v3 with Basic auth (email + API token). Issue descriptions use Atlassian Document Format (ADF) on create.
+身份验证使用 REST API v3 的 Basic 认证（邮箱 + API token）。创建问题时，问题描述采用 Atlassian Document Format（ADF）。
 
-## Tools
+## 工具
 
-| Tool | What it does |
+| 工具 | 功能说明 |
 | --- | --- |
-| `jira_create_issue` | Create an issue in the configured (or specified) project |
-| `jira_add_comment` | Add a comment with investigation findings |
-| `jira_issue_detail` | Fetch details for an existing issue |
-| `jira_search_issues` | Search issues with JQL |
+| `jira_create_issue` | 在已配置（或指定）的项目中创建问题 |
+| `jira_add_comment` | 添加包含调查发现的评论 |
+| `jira_issue_detail` | 获取现有问题的详情 |
+| `jira_search_issues` | 使用 JQL 搜索问题 |
 
-`project_key` is required for create (from config or the tool call).
+创建问题时必须提供 `project_key`（来自配置或工具调用）。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify jira
 ```
 
-Expected output on success:
+成功时的预期输出：
 
 ```
 Service: jira
@@ -102,19 +102,19 @@ Status:  passed
 Detail:  Configured for Jira at https://your-org.atlassian.net.
 ```
 
-CLI verify is a **configuration-presence** check (`base_url`, `email`, and `api_token` are all set) rather than a live API call. The onboard wizard performs a live validation when you configure interactively.
+CLI verify 只做**配置存在性**检查（即 `base_url`、`email` 和 `api_token` 均已设置），而不会发起实时 API 调用。当你以交互方式配置时，onboard 向导会执行一次实时验证。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **401 Unauthorized** | Check email and API token combination |
-| **404 Not Found** | Verify `base_url` (include `https://`) and `project_key` |
-| **403 Forbidden** | The user may lack permission to create issues in the project |
-| **Create fails without project** | Set `JIRA_PROJECT_KEY` / store `project_key`, or pass a project key on the tool call |
+| **401 Unauthorized** | 检查邮箱与 API token 的组合是否正确 |
+| **404 Not Found** | 检查 `base_url`（需包含 `https://`）和 `project_key` |
+| **403 Forbidden** | 该用户可能没有在项目中创建问题的权限 |
+| **未指定项目导致创建失败** | 设置 `JIRA_PROJECT_KEY` / 存储 `project_key`，或在工具调用中传入 project key |
 
-## Security
+## 安全
 
-- Use a **dedicated Jira user** for OpenSRE with only the permissions it needs (create and comment on issues).
-- Prefer storing credentials in `~/.opensre/integrations.json` or a secret manager — not in source control.
-- Rotate the API token periodically.
+- 为 OpenSRE 使用**专用的 Jira 用户**，只授予其所需权限（创建问题和发表评论）。
+- 优先将凭据存储在 `~/.opensre/integrations.json` 或密钥管理服务中——不要提交到源码仓库。
+- 定期轮换 API token。

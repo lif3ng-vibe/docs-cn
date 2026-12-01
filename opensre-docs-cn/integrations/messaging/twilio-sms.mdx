@@ -1,73 +1,73 @@
 ---
 title: "Twilio SMS"
-description: "Send OpenSRE notifications via Twilio SMS as a standalone, independently configurable channel."
+description: "通过 Twilio SMS 发送 OpenSRE 通知，作为一个独立、可单独配置的渠道。"
 ---
 
-## Overview
+## 概览
 
-OpenSRE's Twilio integration sends notifications via **SMS** using the Twilio Messaging API. It is configured independently of the existing `whatsapp` integration, though both can share the same Twilio account credentials. Delivery-only — no gateway or pairing.
+OpenSRE 的 Twilio 集成通过 Twilio Messaging API 以**短信**（SMS）发送通知。它与现有的 `whatsapp` 集成相互独立配置，但两者可以共用同一套 Twilio 账号凭据。仅投递——没有 gateway 或配对。
 
 <Note>
-WhatsApp delivery is owned entirely by the separate `whatsapp` integration (`opensre integrations setup whatsapp`) — see the [WhatsApp](/integrations/messaging/whatsapp) page. The `twilio` integration documented here is SMS-only. For voice paging on critical incidents, route through PagerDuty, which provides voice escalation with proper acknowledgement.
+WhatsApp 投递完全由独立的 `whatsapp` 集成（`opensre integrations setup whatsapp`）负责——参见 [WhatsApp](/integrations/messaging/whatsapp) 页面。本文档介绍的 `twilio` 集成仅支持短信。关键事件如需语音呼叫（voice paging），请走 PagerDuty，它提供带正式确认机制的语音升级。
 </Note>
 
-## Prerequisites
+## 前提条件
 
-- A Twilio account: [Sign up](https://www.twilio.com/try-twilio).
-- A Twilio-provisioned phone number **or** a Messaging Service SID.
+- 一个 Twilio 账号：[注册](https://www.twilio.com/try-twilio)。
+- 一个 Twilio 开通的电话号码**或**一个 Messaging Service SID。
 
-## Setup
+## 设置
 
-### Option 1: CLI wizard (recommended)
+### 方式 1：CLI 向导（推荐）
 
 ```bash
 opensre integrations setup twilio
 ```
 
-You'll be prompted for:
+系统会提示你输入：
 
-- **Twilio Account SID** (starts with `AC...`)
+- **Twilio Account SID**（以 `AC...` 开头）
 - **Twilio Auth Token**
-- **Twilio SMS From number** (E.164, e.g. `+14155551234`) — or leave blank and provide a **Messaging Service SID** (starts with `MG...`)
-- optional **default recipient**
+- **Twilio SMS 发信号码**（E.164 格式，例如 `+14155551234`）——也可留空，改填 **Messaging Service SID**（以 `MG...` 开头）
+- 可选的**默认收件人**
 
-Twilio SMS is configured separately from first-run onboarding — use this setup command. The service key is `twilio` (docs path `/messaging/twilio-sms`).
+Twilio SMS 与首次运行引导是分开配置的——请使用这条 setup 命令。服务键为 `twilio`（文档路径 `/messaging/twilio-sms`）。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 TWILIO_ACCOUNT_SID=AC...
 TWILIO_AUTH_TOKEN=your_auth_token
 
-# Set either TWILIO_SMS_FROM or TWILIO_SMS_MESSAGING_SERVICE_SID
+# 设置 TWILIO_SMS_FROM 或 TWILIO_SMS_MESSAGING_SERVICE_SID 之一
 TWILIO_SMS_FROM=+14155551234
 TWILIO_SMS_MESSAGING_SERVICE_SID=
 TWILIO_SMS_DEFAULT_TO=+1234567890
 ```
 
-| Variable | Description |
+| 变量 | 说明 |
 | --- | --- |
-| `TWILIO_ACCOUNT_SID` | Twilio account SID (shared with WhatsApp) |
-| `TWILIO_AUTH_TOKEN` | Twilio auth token (shared with WhatsApp) |
-| `TWILIO_SMS_FROM` | SMS from number (XOR with Messaging Service SID) |
-| `TWILIO_SMS_MESSAGING_SERVICE_SID` | Messaging Service SID (XOR with from number) |
-| `TWILIO_SMS_DEFAULT_TO` | Default recipient for auto-delivery |
+| `TWILIO_ACCOUNT_SID` | Twilio 账号 SID（与 WhatsApp 共用） |
+| `TWILIO_AUTH_TOKEN` | Twilio auth token（与 WhatsApp 共用） |
+| `TWILIO_SMS_FROM` | 短信发信号码（与 Messaging Service SID 二选一） |
+| `TWILIO_SMS_MESSAGING_SERVICE_SID` | Messaging Service SID（与发信号码二选一） |
+| `TWILIO_SMS_DEFAULT_TO` | 自动投递的默认收件人 |
 
-The `twilio` env-bootstrap activates when the account + token are set and an SMS sender (`TWILIO_SMS_FROM` or `TWILIO_SMS_MESSAGING_SERVICE_SID`) is present. The legacy `whatsapp` record is bootstrapped independently from `TWILIO_WHATSAPP_FROM`.
+当账号 + token 已设置，且存在短信发送方（`TWILIO_SMS_FROM` 或 `TWILIO_SMS_MESSAGING_SERVICE_SID`）时，`twilio` 的环境变量引导即会激活。旧的 `whatsapp` 记录则独立地从 `TWILIO_WHATSAPP_FROM` 引导。
 
-## Credentials
+## 凭据
 
-1. Create or open a Twilio account.
-2. Provision a phone number **or** Messaging Service for SMS.
-3. Copy Account SID and Auth Token.
-4. Set exactly one SMS sender: `TWILIO_SMS_FROM` **or** `TWILIO_SMS_MESSAGING_SERVICE_SID` (enforced by the verifier).
-5. Set `TWILIO_SMS_DEFAULT_TO` as the default recipient.
+1. 创建或打开一个 Twilio 账号。
+2. 开通一个用于短信的电话号码**或** Messaging Service。
+3. 复制 Account SID 和 Auth Token。
+4. 恰好设置一个短信发送方：`TWILIO_SMS_FROM` **或** `TWILIO_SMS_MESSAGING_SERVICE_SID`（由验证器强制检查）。
+5. 将 `TWILIO_SMS_DEFAULT_TO` 设置为默认收件人。
 
-## Twilio tools
+## Twilio 工具
 
-| Tool | What it does |
+| 工具 | 功能说明 |
 | --- | --- |
-| `twilio_notify` | Send a short SMS notification body; returns the Twilio Message SID |
+| `twilio_notify` | 发送一段简短的短信通知正文；返回 Twilio Message SID |
 
 ```json
 {
@@ -79,39 +79,39 @@ The `twilio` env-bootstrap activates when the account + token are set and an SMS
 }
 ```
 
-Message bodies are truncated to the SMS body limit (1600 chars) and posted via the Twilio Messaging API to the configured recipient.
+消息正文会截断到短信正文上限（1600 字符），并通过 Twilio Messaging API 发送到已配置的收件人。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify twilio
 ```
 
-A passing verification confirms:
+验证通过即确认：
 
-- The Twilio account credentials authenticate against the Twilio Account API.
-- The SMS channel is enabled and has a usable sender (`from_number` or `messaging_service_sid`).
+- Twilio 账号凭据可通过 Twilio Account API 认证。
+- 短信渠道已启用，且拥有可用的发送方（`from_number` 或 `messaging_service_sid`）。
 
-Sample passing output:
+通过时的输出示例：
 
 ```
 twilio: passed — Connected to Twilio account My Company; SMS channel ready.
 ```
 
-If the account authenticates but the SMS channel has no sender, verification returns `failed` with a message telling you to set a `from_number` or `messaging_service_sid`.
+如果账号能通过认证但短信渠道没有发送方，验证会返回 `failed`，并提示你设置 `from_number` 或 `messaging_service_sid`。
 
-## Troubleshooting
+## 故障排查
 
-| Detail | Likely cause |
+| 详情 | 可能原因 |
 | --- | --- |
-| `Missing account_sid` | `TWILIO_ACCOUNT_SID` is unset. |
-| `Missing auth_token` | `TWILIO_AUTH_TOKEN` is unset. |
-| `Twilio API check failed: 401` | The SID/token pair is invalid. |
-| `SMS channel is not ready` | No SMS sender — set `TWILIO_SMS_FROM` or `TWILIO_SMS_MESSAGING_SERVICE_SID`. |
-| SMS never arrives but verify passes | Confirm sender is provisioned for the destination country; recipient in E.164; trial accounts need verified caller IDs. Inspect Twilio Console Messages for error codes (`30007`, `21610`, etc.). |
+| `Missing account_sid` | 未设置 `TWILIO_ACCOUNT_SID`。 |
+| `Missing auth_token` | 未设置 `TWILIO_AUTH_TOKEN`。 |
+| `Twilio API check failed: 401` | SID / token 组合无效。 |
+| `SMS channel is not ready` | 没有短信发送方——请设置 `TWILIO_SMS_FROM` 或 `TWILIO_SMS_MESSAGING_SERVICE_SID`。 |
+| 短信始终未送达但验证通过 | 确认发送方已为目标国家 / 地区开通；收件人号码使用 E.164 格式；试用账号需要已验证的来电号码。可在 Twilio Console 的 Messages 中查看错误码（`30007`、`21610` 等）。 |
 
-## Security
+## 安全
 
-- Treat Twilio auth tokens like passwords.
-- Prefer a dedicated Twilio project for OpenSRE.
-- Store credentials in `.env` or your secret manager — not in source control.
+- 像对待密码一样对待 Twilio auth token。
+- 优先为 OpenSRE 使用专用的 Twilio 项目。
+- 将凭据存储在 `.env` 或密钥管理服务中——不要提交到源码仓库。

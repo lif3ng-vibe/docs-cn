@@ -1,49 +1,48 @@
 ---
 title: "SMTP"
-description: "Configure SMTP so OpenSRE can send email through your existing relay."
+description: "配置 SMTP，让 OpenSRE 通过你现有的中继发送电子邮件。"
 ---
 
-## Overview
+## 概览
 
-OpenSRE can send email through any existing SMTP relay you already use. You do **not** need to run your own mail server.
+OpenSRE 可以通过你已经在用的任意 SMTP 中继发送电子邮件。你**不需要**自己运行邮件服务器。
 
-Typical providers:
+典型服务提供商：
 
 - Google Workspace / Gmail SMTP
 - Microsoft 365 SMTP
 - AWS SES SMTP
 - SendGrid / Postmark / Mailgun / Groundmail SMTP
-- local dev SMTP sinks like Mailpit or MailHog
+- 本地开发的 SMTP 接收器，例如 Mailpit 或 MailHog
 
-## Prerequisites
+## 前提条件
 
-- An SMTP host you can reach from OpenSRE
-- A sender address the relay will accept
-- Optional username/password if the relay requires auth
+- 一个 OpenSRE 可访问的 SMTP 主机
+- 一个中继会接受的发件人地址
+- 可选：若中继要求身份验证，还需用户名 / 密码
 
-## Setup
+## 设置
 
-### Option 1: CLI wizard
+### 方式 1：CLI 向导
 
 ```bash
 opensre integrations setup smtp
 ```
 
-You'll be prompted for:
+系统会提示你输入：
 
-- SMTP host
-- SMTP port
-- security mode: `starttls`, `ssl`, or `none`
-- optional username/password
-- sender address
-- optional default recipient
+- SMTP 主机
+- SMTP 端口
+- 安全模式：`starttls`、`ssl` 或 `none`
+- 可选的用户名 / 密码
+- 发件人地址
+- 可选的默认收件人
 
-SMTP is configured separately from first-run onboarding — use this setup command.
+SMTP 与首次运行引导是分开配置的——请使用这条 setup 命令。
 
-To email a scheduled loop's report from your own mailbox, add the SMTP account
-in the OpenSRE app instead. See [Email delivery](/platform/cron#email-delivery).
+如果你想用自己邮箱发送定时循环的报告，请改为在 OpenSRE 应用中添加 SMTP 账号。参见[电子邮件投递](/platform/cron#email-delivery)。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 SMTP_HOST=smtp.example.com
@@ -55,21 +54,21 @@ SMTP_FROM_ADDRESS=opensre@example.com
 SMTP_DEFAULT_TO=team@example.com
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `SMTP_HOST` | — | SMTP hostname |
-| `SMTP_PORT` | `587` | SMTP port |
-| `SMTP_SECURITY` | `starttls` | `starttls`, `ssl`, or `none` |
-| `SMTP_USERNAME` | — | Optional auth username (set with password) |
-| `SMTP_PASSWORD` | — | Optional auth password (set with username) |
-| `SMTP_FROM_ADDRESS` | — | Sender address |
-| `SMTP_DEFAULT_TO` | — | Default recipient for outbound email |
+| `SMTP_HOST` | — | SMTP 主机名 |
+| `SMTP_PORT` | `587` | SMTP 端口 |
+| `SMTP_SECURITY` | `starttls` | `starttls`、`ssl` 或 `none` |
+| `SMTP_USERNAME` | — | 可选的认证用户名（与密码成对设置） |
+| `SMTP_PASSWORD` | — | 可选的认证密码（与用户名成对设置） |
+| `SMTP_FROM_ADDRESS` | — | 发件人地址 |
+| `SMTP_DEFAULT_TO` | — | 对外邮件的默认收件人 |
 
-If authentication is required, set **both** `SMTP_USERNAME` and `SMTP_PASSWORD`.
+如果需要身份验证，请**同时**设置 `SMTP_USERNAME` 和 `SMTP_PASSWORD`。
 
-## Credentials
+## 凭据
 
-Use any SMTP relay your org already trusts. For local testing, Mailpit is a good fake SMTP target:
+可以使用你的组织已信任的任意 SMTP 中继。本地测试时，Mailpit 是一个不错的假 SMTP 目标：
 
 ```bash
 docker run -p 1025:1025 -p 8025:8025 axllent/mailpit
@@ -83,35 +82,35 @@ SMTP_FROM_ADDRESS=opensre@example.com
 SMTP_DEFAULT_TO=team@example.com
 ```
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify smtp
 ```
 
-A passing verification confirms OpenSRE can:
+验证通过即确认 OpenSRE 可以：
 
-- connect to the SMTP server
-- negotiate TLS when configured
-- authenticate when credentials are provided
+- 连接 SMTP 服务器
+- 在已配置时协商 TLS
+- 在提供凭据时完成认证
 
-Sample success output:
+成功输出示例：
 
 ```text
 smtp: passed — Connected to SMTP server successfully.
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Detail | Likely cause |
+| 详情 | 可能原因 |
 | --- | --- |
-| `Missing recipient email address` | No `SMTP_DEFAULT_TO` is configured yet. |
-| `username and password must both be set` | Only one auth field was provided. |
-| `from_address must look like an email address` | Sender address is malformed. |
-| `SMTP connection failed` | Host/port/TLS settings are wrong, or the relay is unreachable. |
+| `Missing recipient email address` | 尚未配置 `SMTP_DEFAULT_TO`。 |
+| `username and password must both be set` | 只提供了其中一个认证字段。 |
+| `from_address must look like an email address` | 发件人地址格式有误。 |
+| `SMTP connection failed` | 主机 / 端口 / TLS 设置有误，或中继不可达。 |
 
-## Security
+## 安全
 
-- Prefer app passwords / SMTP credentials scoped to a mailer account.
-- Store passwords in `.env` or your secret manager — not in source control.
-- Use `starttls` or `ssl` in production; reserve `none` for local sinks.
+- 优先使用限定在发信账号范围内的应用专用密码 / SMTP 凭据。
+- 将密码存储在 `.env` 或密钥管理服务中——不要提交到源码仓库。
+- 在生产环境中使用 `starttls` 或 `ssl`；`none` 仅保留给本地接收器。

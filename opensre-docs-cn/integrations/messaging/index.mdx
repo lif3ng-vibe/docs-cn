@@ -1,55 +1,55 @@
 ---
-title: "Messaging"
-description: "Chat with the OpenSRE agent and receive scheduled reports via Slack, Discord, Telegram, Rocket.Chat, WhatsApp, Twilio SMS, Buzz, or email (SMTP)."
+title: "消息集成"
+description: "通过 Slack、Discord、Telegram、Rocket.Chat、WhatsApp、Twilio SMS、Buzz 或电子邮件（SMTP）与 OpenSRE 智能体对话并接收定时报告。"
 ---
 
-## Overview
+## 概览
 
-OpenSRE can chat two-way on some platforms and post messages — agent replies and scheduled reports — through messaging and email. Pick the channel where your team already responds to incidents.
+OpenSRE 可以在部分平台上进行双向对话，并通过消息渠道和电子邮件发布消息——包括智能体回复和定时报告。请选择你的团队已在其中响应事件的渠道。
 
-## Prerequisites
+## 前提条件
 
-- Admin or install rights on the platform you choose
-- An OpenSRE host that can reach the platform API (and run `opensre gateway start` for two-way chat)
+- 在你选择的平台上拥有管理员或安装权限
+- 一台能访问平台 API 的 OpenSRE 主机（若需双向对话，还要能运行 `opensre gateway start`）
 
-## Setup
+## 设置
 
-| Platform | Best for | Two-way chat? | Configured by | Setup time |
+| 平台 | 最适合 | 支持双向对话？ | 配置方式 | 配置耗时 |
 | --- | --- | --- | --- | --- |
-| [**Slack**](/integrations/messaging/slack) | Teams already paged in Slack channels | ✅ Socket Mode chat via `opensre gateway start` (+ webhook delivery) | `opensre integrations setup slack` | ~10 min |
-| [**Discord**](/integrations/messaging/discord) | Communities and teams using Discord servers | ✅ Gateway chat via `opensre gateway start` | `opensre integrations setup discord` | ~10 min |
-| [**Telegram**](/integrations/messaging/telegram) | Mobile-first and on-call rotations | ✅ DM text chat via `opensre gateway start` | `opensre integrations setup telegram` | ~5 min |
-| [**Rocket.Chat**](/integrations/messaging/rocketchat) | Self-hosted and open-source workspaces | ❌ delivery only | `opensre integrations setup rocketchat` | ~5 min |
-| [**WhatsApp**](/integrations/messaging/whatsapp) | Mobile alerting via Twilio WhatsApp | ❌ delivery only | `opensre integrations setup whatsapp` | ~5 min |
-| [**Twilio SMS**](/integrations/messaging/twilio-sms) | SMS paging via Twilio (separate from WhatsApp) | ❌ delivery only | `opensre integrations setup twilio` | ~5 min |
-| [**Buzz**](/integrations/messaging/buzz) | Block Buzz / Nostr workspaces | ✅ channel mentions via `opensre gateway start` | `opensre integrations setup buzz` | ~5 min |
-| [**SMTP**](/integrations/messaging/smtp) | Outbound email | ❌ email only | `opensre integrations setup smtp` | ~5 min |
+| [**Slack**](/integrations/messaging/slack) | 已经在 Slack 频道中接收告警的团队 | ✅ 通过 `opensre gateway start` 的 Socket Mode 对话（+ webhook 投递） | `opensre integrations setup slack` | 约 10 分钟 |
+| [**Discord**](/integrations/messaging/discord) | 使用 Discord 服务器的社区和团队 | ✅ 通过 `opensre gateway start` 的 gateway 对话 | `opensre integrations setup discord` | 约 10 分钟 |
+| [**Telegram**](/integrations/messaging/telegram) | 移动优先的场景和值班（on-call）轮换 | ✅ 通过 `opensre gateway start` 的私信文本对话 | `opensre integrations setup telegram` | 约 5 分钟 |
+| [**Rocket.Chat**](/integrations/messaging/rocketchat) | 自托管的开源工作区 | ❌ 仅投递 | `opensre integrations setup rocketchat` | 约 5 分钟 |
+| [**WhatsApp**](/integrations/messaging/whatsapp) | 通过 Twilio WhatsApp 进行移动端告警 | ❌ 仅投递 | `opensre integrations setup whatsapp` | 约 5 分钟 |
+| [**Twilio SMS**](/integrations/messaging/twilio-sms) | 通过 Twilio 进行短信告警（与 WhatsApp 相互独立） | ❌ 仅投递 | `opensre integrations setup twilio` | 约 5 分钟 |
+| [**Buzz**](/integrations/messaging/buzz) | Block Buzz / Nostr 工作区 | ✅ 通过 `opensre gateway start` 的频道提及 | `opensre integrations setup buzz` | 约 5 分钟 |
+| [**SMTP**](/integrations/messaging/smtp) | 对外发送电子邮件 | ❌ 仅电子邮件 | `opensre integrations setup smtp` | 约 5 分钟 |
 
-If you're not sure, start with Slack. Pick Discord if you want chat with threaded follow-ups. Pick WhatsApp or Twilio SMS when your team already pages via Twilio.
+如果不确定，先从 Slack 开始。如果想要带线程跟进的对话，选 Discord。如果团队已经通过 Twilio 接收告警，选 WhatsApp 或 Twilio SMS。
 
-You can configure more than one. Each is independent and uses its own credentials.
+你可以同时配置多个平台。它们相互独立，各自使用自己的凭据。
 
-Two-way pairing (`opensre messaging pair|allow|revoke`) applies to **Telegram, Slack, Discord, and Buzz** only.
+双向配对（`opensre messaging pair|allow|revoke`）仅适用于 **Telegram、Slack、Discord 和 Buzz**。
 
-In the interactive shell, run `/messaging` to choose an action and platform;
-`allow` and `revoke` also collect a user ID. Outside the shell, pass `--platform`
-and, when needed, `--user-id`.
+在交互式 Shell 中，运行 `/messaging` 选择操作和平台；
+`allow` 和 `revoke` 还会收集用户 ID。在 Shell 之外，请传入 `--platform`，
+并在需要时传入 `--user-id`。
 
-## Credentials
+## 凭据
 
-Each platform guide covers:
+每个平台指南都包含：
 
-1. **Prerequisites** — workspace/server admin rights, Twilio account, etc.
-2. **Create the bot/app** — BotFather, Discord Developer Portal, Slack App, etc.
-3. **Credentials** — the exact tokens, IDs, and keys to copy.
-4. **OpenSRE setup** — `opensre integrations setup …`.
-5. **Verify** — how to confirm delivery is working.
-6. **Troubleshooting** — common failures.
+1. **前提条件**——工作区 / 服务器管理员权限、Twilio 账号等
+2. **创建 Bot / 应用**——BotFather、Discord Developer Portal、Slack App 等
+3. **凭据**——需要复制的具体 token、ID 和密钥
+4. **OpenSRE 配置**——`opensre integrations setup …`
+5. **验证**——如何确认投递正常工作
+6. **故障排查**——常见失败情形
 
-### Common environment variables
+### 通用环境变量
 
 ```bash
-# Slack — webhook delivery and/or Socket Mode gateway
+# Slack——webhook 投递和 / 或 Socket Mode gateway
 SLACK_WEBHOOK_URL=
 SLACK_BOT_TOKEN=
 SLACK_APP_TOKEN=
@@ -66,20 +66,20 @@ TELEGRAM_BOT_TOKEN=
 TELEGRAM_DEFAULT_CHAT_ID=
 TELEGRAM_ALLOWED_USERS=
 
-# Rocket.Chat (token mode and/or webhook mode)
+# Rocket.Chat（token 模式和 / 或 webhook 模式）
 ROCKETCHAT_SERVER_URL=
 ROCKETCHAT_AUTH_TOKEN=
 ROCKETCHAT_USER_ID=
 ROCKETCHAT_DEFAULT_CHANNEL=
 ROCKETCHAT_WEBHOOK_URL=
 
-# WhatsApp (Twilio)
+# WhatsApp（Twilio）
 TWILIO_ACCOUNT_SID=
 TWILIO_AUTH_TOKEN=
 TWILIO_WHATSAPP_FROM=
 WHATSAPP_DEFAULT_TO=
 
-# Twilio SMS (shares TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN)
+# Twilio SMS（共用 TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN）
 TWILIO_SMS_FROM=
 TWILIO_SMS_MESSAGING_SERVICE_SID=
 TWILIO_SMS_DEFAULT_TO=
@@ -89,47 +89,47 @@ BUZZ_RELAY_URL=
 BUZZ_PRIVATE_KEY=
 BUZZ_DEFAULT_CHANNEL=
 
-# SMTP (email)
+# SMTP（电子邮件）
 SMTP_HOST=
 SMTP_PORT=587
 SMTP_FROM_ADDRESS=
 SMTP_DEFAULT_TO=
 ```
 
-## Agent tools
+## 智能体工具
 
-Platform-specific send/read tools and gateway behavior are documented on each page (for example `slack_send_message`, `telegram_send_message`, `buzz_send_message`, `twilio_notify`).
+各平台专属的发送 / 读取工具和 gateway 行为记录在各自页面上（例如 `slack_send_message`、`telegram_send_message`、`buzz_send_message`、`twilio_notify`）。
 
-## Verify
+## 验证
 
-After editing `.env` or the store, run:
+编辑 `.env` 或存储后，运行：
 
 ```bash
 opensre integrations verify <service>
 ```
 
-Examples: `telegram`, `slack`, `whatsapp`, `twilio`, `buzz`, `smtp`.
+例如：`telegram`、`slack`、`whatsapp`、`twilio`、`buzz`、`smtp`。
 
-Note that `opensre doctor` only inspects the integrations store (`~/.opensre/integrations.json`), so it does **not** detect env-var-only configurations.
+注意，`opensre doctor` 只检查集成存储（`~/.opensre/integrations.json`），因此**不会**检测仅通过环境变量的配置。
 
-### Re-running setup
+### 重新运行配置
 
 ```bash
 opensre integrations setup <service>
 ```
 
-Existing values are often pre-populated so you can press Enter to keep what you have. Slack, Telegram, Discord, Rocket.Chat, Buzz, WhatsApp, Twilio SMS, and SMTP each have a dedicated setup path as listed in the table above.
+已有值通常会预填充，直接按 Enter 即可保留现有配置。如上表所列，Slack、Telegram、Discord、Rocket.Chat、Buzz、WhatsApp、Twilio SMS 和 SMTP 都有各自的专用配置路径。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **Doctor misses env-only config** | Expected — use `opensre integrations verify <service>` |
-| **Gateway ignores chat** | Pairing/allow-list applies to Telegram, Slack, Discord, and Buzz — see that platform's page |
-| **Not sure which platform** | Start with Slack webhook for delivery; add Socket Mode / Telegram later for two-way chat |
+| **doctor 检测不到仅环境变量的配置** | 属预期行为——请使用 `opensre integrations verify <service>` |
+| **gateway 忽略对话** | 配对 / 允许名单仅适用于 Telegram、Slack、Discord 和 Buzz——参见对应平台的页面 |
+| **不确定选哪个平台** | 先用 Slack webhook 做投递；之后需要双向对话时再加 Socket Mode / Telegram |
 
-## Security
+## 安全
 
-- Treat webhooks and bot tokens like passwords.
-- Prefer dedicated bot accounts and least-privilege scopes.
-- Store secrets in the integration store / `~/.opensre/credentials.json` / secret manager — not in source control.
+- 像对待密码一样对待 webhook 和 bot token。
+- 优先使用专用 bot 账号和最小权限 scope。
+- 将密钥存储在集成存储 / `~/.opensre/credentials.json` / 密钥管理服务中——不要提交到源码仓库。

@@ -1,39 +1,39 @@
 ---
 title: "WhatsApp"
-description: "Deliver OpenSRE messages to WhatsApp via Twilio."
+description: "通过 Twilio 将 OpenSRE 消息投递到 WhatsApp。"
 ---
 
-## Overview
+## 概览
 
-OpenSRE's WhatsApp integration delivers messages to any WhatsApp number via Twilio's Messaging API. Delivery-only — no gateway or pairing.
+OpenSRE 的 WhatsApp 集成通过 Twilio 的 Messaging API 将消息投递到任意 WhatsApp 号码。仅投递——没有 gateway 或配对。
 
 <Note>
-This integration uses Twilio as the WhatsApp provider. SMS is a separate integration — see [Twilio SMS](/integrations/messaging/twilio-sms).
+本集成使用 Twilio 作为 WhatsApp 服务提供商。短信是另一个独立的集成——参见 [Twilio SMS](/integrations/messaging/twilio-sms)。
 </Note>
 
-## Prerequisites
+## 前提条件
 
-- A Twilio account: [Sign up](https://www.twilio.com/try-twilio)
-- Twilio WhatsApp Sandbox (for demos) or a production WhatsApp-enabled sender
+- 一个 Twilio 账号：[注册](https://www.twilio.com/try-twilio)
+- Twilio WhatsApp Sandbox（用于演示），或一个已启用 WhatsApp 的生产环境发送方
 
-## Setup
+## 设置
 
-### Option 1: CLI wizard (recommended)
+### 方式 1：CLI 向导（推荐）
 
 ```bash
 opensre integrations setup whatsapp
 ```
 
-You'll be prompted for:
+系统会提示你输入：
 
-- **Twilio Account SID** (starts with `AC...`)
+- **Twilio Account SID**（以 `AC...` 开头）
 - **Twilio Auth Token**
-- **Twilio WhatsApp From number** (for example `whatsapp:+14155238886`)
-- **Default recipient phone number** (optional)
+- **Twilio WhatsApp 发信号码**（例如 `whatsapp:+14155238886`）
+- **默认收件人电话号码**（可选）
 
-WhatsApp is configured separately from first-run onboarding — use this setup command.
+WhatsApp 与首次运行引导是分开配置的——请使用这条 setup 命令。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
 TWILIO_ACCOUNT_SID=AC...
@@ -42,42 +42,42 @@ TWILIO_WHATSAPP_FROM=whatsapp:+14155238886
 WHATSAPP_DEFAULT_TO=+1234567890
 ```
 
-| Variable | Description |
+| 变量 | 说明 |
 | --- | --- |
-| `TWILIO_ACCOUNT_SID` | Twilio account SID (shared with SMS) |
-| `TWILIO_AUTH_TOKEN` | Twilio auth token (shared with SMS) |
-| `TWILIO_WHATSAPP_FROM` | WhatsApp sender (auto-prefixed `whatsapp:` if needed) |
-| `WHATSAPP_DEFAULT_TO` | Default recipient (international format) |
+| `TWILIO_ACCOUNT_SID` | Twilio 账号 SID（与短信共用） |
+| `TWILIO_AUTH_TOKEN` | Twilio auth token（与短信共用） |
+| `TWILIO_WHATSAPP_FROM` | WhatsApp 发送方（必要时自动添加 `whatsapp:` 前缀） |
+| `WHATSAPP_DEFAULT_TO` | 默认收件人（国际格式） |
 
-## Credentials
+## 凭据
 
-1. Create or open a Twilio account.
-2. Enable WhatsApp Sandbox or a production WhatsApp sender.
-3. Copy Account SID and Auth Token from the Twilio Console.
-4. Set `TWILIO_WHATSAPP_FROM` to your WhatsApp-enabled sender.
-5. Set `WHATSAPP_DEFAULT_TO` as the default recipient.
+1. 创建或打开一个 Twilio 账号。
+2. 启用 WhatsApp Sandbox 或一个生产环境的 WhatsApp 发送方。
+3. 从 Twilio Console 复制 Account SID 和 Auth Token。
+4. 将 `TWILIO_WHATSAPP_FROM` 设置为你已启用 WhatsApp 的发送方。
+5. 将 `WHATSAPP_DEFAULT_TO` 设置为默认收件人。
 
-From/to numbers are auto-prefixed with `whatsapp:` in delivery. No WhatsApp-specific agent tools are registered — this is a delivery channel only. Long messages are truncated to WhatsApp limits.
+发件人 / 收件人号码在投递时会自动添加 `whatsapp:` 前缀。没有注册任何 WhatsApp 专属的智能体工具——这只是一个投递渠道。超长消息会按 WhatsApp 的长度上限截断。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify whatsapp
 ```
 
-This calls the Twilio Account API to verify the credentials. It does **not** prove WhatsApp sender readiness for a specific destination.
+该命令会调用 Twilio Account API 来验证凭据。它**不能**证明 WhatsApp 发送方对某个特定目的地已就绪。
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **`Missing account_sid`** | Set `TWILIO_ACCOUNT_SID` |
-| **`Missing auth_token`** | Set `TWILIO_AUTH_TOKEN` |
-| **`Twilio API check failed: 401`** | The SID/token pair is invalid |
-| **Messages never arrive but verify passes** | Confirm `TWILIO_WHATSAPP_FROM` is a valid WhatsApp sender; recipient in international format; for sandbox, join from the destination WhatsApp number |
+| **`Missing account_sid`** | 设置 `TWILIO_ACCOUNT_SID` |
+| **`Missing auth_token`** | 设置 `TWILIO_AUTH_TOKEN` |
+| **`Twilio API check failed: 401`** | SID / token 组合无效 |
+| **消息始终未送达但验证通过** | 确认 `TWILIO_WHATSAPP_FROM` 是有效的 WhatsApp 发送方；收件人使用国际格式；使用 Sandbox 时，需从目标 WhatsApp 号码加入 |
 
-## Security
+## 安全
 
-- Treat Twilio auth tokens like passwords.
-- Prefer a dedicated Twilio project for OpenSRE.
-- Store credentials in `.env` or your secret manager — not in source control.
+- 像对待密码一样对待 Twilio auth token。
+- 优先为 OpenSRE 使用专用的 Twilio 项目。
+- 将凭据存储在 `.env` 或密钥管理服务中——不要提交到源码仓库。

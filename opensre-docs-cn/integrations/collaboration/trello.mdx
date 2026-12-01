@@ -1,27 +1,27 @@
 ---
 title: "Trello"
-description: "Connect Trello so OpenSRE can create cards on boards during incident follow-up"
+description: "连接 Trello，让 OpenSRE 在事件跟进期间在看板上创建卡片"
 ---
 
-## Overview
+## 概览
 
-When incidents happen, keeping everyone organized matters. OpenSRE can talk to the Trello API with an API key and token so you can create incident cards on a board and list you choose.
+当事件发生时，让每个人保持条理至关重要。OpenSRE 可以使用 API key 和 token 与 Trello API 通信，从而在你选定的看板和列表中创建事件卡片。
 
 <Note>
-Trello is configured via environment variables or the persistent store. There is currently no `opensre integrations setup trello` wizard, no `opensre integrations verify trello` target, and no registered tool package — card creation is available through the Trello client helpers (`create_trello_card`) when you wire credentials yourself.
+Trello 通过环境变量或持久化存储进行配置。目前没有 `opensre integrations setup trello` 向导，没有 `opensre integrations verify trello` 验证目标，也没有注册的工具包——在你自行配置好凭据后，可以通过 Trello 客户端辅助函数（`create_trello_card`）创建卡片。
 </Note>
 
-## Prerequisites
+## 前提条件
 
-- A Trello account with access to the boards you want OpenSRE to use
-- A Trello API key and token
-- Optional board and list IDs for automatic card creation
+- 一个 Trello 账号，且有权访问你希望 OpenSRE 使用的看板
+- Trello API key 和 token
+- 可选：用于自动创建卡片的看板和列表 ID
 
-## Setup
+## 设置
 
-### Option 1: Environment variables
+### 方式 1：环境变量
 
-Add these to your `.env`:
+将这些添加到你的 `.env`：
 
 ```bash
 TRELLO_API_KEY=your_api_key
@@ -31,17 +31,17 @@ TRELLO_LIST_ID=list_id_optional
 TRELLO_BASE_URL=https://api.trello.com/1
 ```
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `TRELLO_API_KEY` | — | **Required.** Trello API key |
-| `TRELLO_TOKEN` | — | **Required.** Trello API token |
-| `TRELLO_BOARD_ID` | *(empty)* | Optional default board ID |
-| `TRELLO_LIST_ID` | *(empty)* | Optional default list ID for card creation |
-| `TRELLO_BASE_URL` | `https://api.trello.com/1` | Trello API base URL |
+| `TRELLO_API_KEY` | — | **必填**。Trello API key |
+| `TRELLO_TOKEN` | — | **必填**。Trello API token |
+| `TRELLO_BOARD_ID` | *（空）* | 可选的默认看板 ID |
+| `TRELLO_LIST_ID` | *（空）* | 可选的默认列表 ID，用于创建卡片 |
+| `TRELLO_BASE_URL` | `https://api.trello.com/1` | Trello API 基础 URL |
 
-### Option 2: Persistent store
+### 方式 2：持久化存储
 
-You can also save your Trello configuration to `~/.opensre/integrations.json`:
+你也可以将 Trello 配置保存到 `~/.opensre/integrations.json`：
 
 ```json
 {
@@ -62,83 +62,83 @@ You can also save your Trello configuration to `~/.opensre/integrations.json`:
 }
 ```
 
-## Credentials
+## 凭据
 
-### Getting your API key and token
+### 获取 API key 和 token
 
-1. Visit https://trello.com/app-key
-2. Copy your Trello API key
-3. Generate a token from the same page
-4. Authorize access when prompted
-5. Store both values securely
+1. 访问 https://trello.com/app-key
+2. 复制你的 Trello API key
+3. 在同一页面生成 token
+4. 在提示时授权访问
+5. 妥善保管这两个值
 
-### Optional: Finding board and list IDs
+### 可选：查找看板和列表 ID
 
-If you'd like OpenSRE to create cards in a specific location, you'll need the board and list IDs.
+如果你希望 OpenSRE 在特定位置创建卡片，就需要看板 ID 和列表 ID。
 
-#### Using the API
+#### 使用 API
 
 ```bash
 curl "https://api.trello.com/1/members/me/boards?key=${TRELLO_API_KEY}&token=${TRELLO_TOKEN}"
 ```
 
-#### Manual method
+#### 手动方法
 
-1. Open the board in Trello
-2. Append `.json` to the board URL
-3. Search the response for the board ID
-4. Locate the desired list and copy its ID
+1. 在 Trello 中打开该看板
+2. 在看板 URL 末尾追加 `.json`
+3. 在响应中查找看板 ID
+4. 找到目标列表并复制其 ID
 
-### Token longevity
+### Token 有效期
 
-Trello tokens can be created with different expiration periods. When generating a token, choose an expiration period that aligns with your organization's security requirements.
+Trello token 可以设置不同的有效期。生成 token 时，请选择符合组织安全要求的有效期。
 
-For long-lived OpenSRE integrations, consider using an appropriately scoped token and rotating it regularly according to your security policies.
+对于长期使用的 OpenSRE 集成，建议使用权限范围恰当的 token，并按照你的安全策略定期轮换。
 
-### Required permissions
+### 所需权限
 
-Your Trello token should have:
+你的 Trello token 应具备：
 
-- **read** — Allows OpenSRE to view boards, lists, and cards
-- **write** — Allows OpenSRE to create or update cards during incident follow-up
+- **read**——允许 OpenSRE 查看看板、列表和卡片
+- **write**——允许 OpenSRE 在事件跟进期间创建或更新卡片
 
-## Tools
+## 工具
 
-There is no registered Trello tool package today. The integration library exposes:
+目前没有已注册的 Trello 工具包。集成库提供了：
 
-| Helper | What it does |
+| 辅助函数 | 功能说明 |
 | --- | --- |
-| `validate_trello_connection` | Connectivity probe (`GET /members/me`) |
-| `create_trello_card` | Create a card (`POST /cards`) — needs a `list_id` (argument or `TRELLO_LIST_ID`) |
+| `validate_trello_connection` | 连通性探测（`GET /members/me`） |
+| `create_trello_card` | 创建卡片（`POST /cards`）——需要 `list_id`（作为参数或来自 `TRELLO_LIST_ID`） |
 
-Set `TRELLO_LIST_ID` to the list where new cards should appear. If omitted, card creation requires the list ID at call time. `board_id` is stored for reference; card create uses the list ID.
+将 `TRELLO_LIST_ID` 设置为新卡片应出现的列表。如果未设置，创建卡片时需要在调用时传入列表 ID。`board_id` 仅作参考存储；创建卡片使用的是列表 ID。
 
-Once credentials are set, you can:
+设置好凭据后，你可以：
 
-- Create Trello cards from the agent's findings (via the client helper)
-- Send incident titles and descriptions to a target list
-- Track follow-up tasks on your incident board
+- 根据智能体的调查发现创建 Trello 卡片（通过客户端辅助函数）
+- 将事件标题和描述发送到目标列表
+- 在事件看板上跟踪后续任务
 
-## Verify
+## 验证
 
-Trello does **not** currently support `opensre integrations verify trello`. Confirm credentials by calling the members probe (or creating a test card):
+Trello 目前**不**支持 `opensre integrations verify trello`。请通过调用 members 探测接口（或创建一张测试卡片）来确认凭据：
 
 ```bash
 curl "https://api.trello.com/1/members/me?key=${TRELLO_API_KEY}&token=${TRELLO_TOKEN}"
 ```
 
-## Troubleshooting
+## 故障排查
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **401 / unauthorized** | Regenerate the API key and token from https://trello.com/app-key |
-| **Card create fails without list** | Set `TRELLO_LIST_ID` or pass `list_id` to `create_trello_card` |
-| **Board not visible** | Confirm the token has access to that board |
-| **No Trello tools available** | Expected today — there is no registered Trello tool package yet |
+| **401 / unauthorized** | 从 https://trello.com/app-key 重新生成 API key 和 token |
+| **未指定列表导致创建失败** | 设置 `TRELLO_LIST_ID`，或在调用 `create_trello_card` 时传入 `list_id` |
+| **看不到看板** | 确认 token 有权访问该看板 |
+| **没有可用的 Trello 工具** | 属于预期现状——目前还没有已注册的 Trello 工具包 |
 
-## Security
+## 安全
 
-- Scope the token to **read** and **write** only as needed.
-- Prefer a dedicated Trello account or token for OpenSRE.
-- Rotate tokens regularly according to your security policies.
-- Store credentials in `.env` or your secret manager — not in source control.
+- 按需将 token 权限范围限定为 **read** 和 **write**。
+- 优先为 OpenSRE 使用专用的 Trello 账号或 token。
+- 按照你的安全策略定期轮换 token。
+- 将凭据存储在 `.env` 或密钥管理服务中——不要提交到源码仓库。

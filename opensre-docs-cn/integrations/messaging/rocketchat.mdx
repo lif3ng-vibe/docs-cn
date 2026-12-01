@@ -1,106 +1,106 @@
 ---
 title: "Rocket.Chat"
-description: "Deliver agent messages, alarms, and scheduled reports to a Rocket.Chat channel."
+description: "将智能体消息、告警和定时报告投递到 Rocket.Chat 频道。"
 ---
 
-## Overview
+## 概述
 
-OpenSRE's Rocket.Chat integration delivers agent-requested posts and scheduled reports to any channel your user or bot account can post to. Useful for teams running self-hosted or cloud Rocket.Chat workspaces.
+OpenSRE 的 Rocket.Chat 集成可将智能体请求发布的帖子和定时报告投递到你的用户或机器人账号有权发帖的任意频道。对于运行自托管或云端 Rocket.Chat 工作区的团队来说非常实用。
 
-Start the interactive shell with `opensre` (no subcommand). Slash commands below are run from that REPL.
+使用 `opensre`（不带子命令）启动交互式 Shell。下文的斜杠命令均在该 REPL 中执行。
 
 <Note>
-Rocket.Chat support is **outbound delivery only**. Chatting with the agent from Rocket.Chat is not supported yet. There is no gateway inbound / `messaging pair` for Rocket.Chat.
+Rocket.Chat 目前**仅支持出站投递**。尚不支持从 Rocket.Chat 与智能体对话。Rocket.Chat 也没有网关入站 / `messaging pair` 功能。
 </Note>
 
-## Prerequisites
+## 前提条件
 
-- A Rocket.Chat workspace (self-hosted or cloud) and its base URL, e.g. `https://chat.example.com`.
-- An account allowed to post in the destination channel. A dedicated bot account is recommended so messages are not attributed to a personal user.
-- The **Personal Access Tokens** feature enabled on the server (`Admin → Settings → Accounts → Personal Access Tokens`, on by default in most installs) — or admin access to create an **incoming webhook**.
+- 一个 Rocket.Chat 工作区（自托管或云端）及其基础 URL，例如 `https://chat.example.com`。
+- 一个有权在目标频道发帖的账号。建议使用专用机器人账号，以免消息被归到某个个人用户名下。
+- 服务器上已启用**个人访问令牌**（Personal Access Tokens，PAT）功能（`Admin → Settings → Accounts → Personal Access Tokens`，多数安装默认开启）——或者拥有创建**入站 webhook**（incoming webhook）的管理员权限。
 
-## Setup
+## 设置
 
-### Pick a mode
+### 选择模式
 
-| Mode | Credentials | Destination | Best for |
+| 模式 | 凭据 | 目标 | 适用场景 |
 | --- | --- | --- | --- |
-| **Personal Access Token** (recommended) | `server_url` + `auth_token` + `user_id` | Any channel, chosen per message | Dynamic channel targeting, verifiable via `/api/v1/me` |
-| **Incoming webhook** | single `webhook_url` | Fixed channel chosen when the webhook is created | Simplest setup; no bot account needed |
+| **个人访问令牌**（推荐） | `server_url` + `auth_token` + `user_id` | 任意频道，按条消息选择 | 动态选择目标频道，可通过 `/api/v1/me` 验证 |
+| **入站 webhook** | 单个 `webhook_url` | 创建 webhook 时选定的固定频道 | 设置最简单；无需机器人账号 |
 
-You can configure both — when both are present, delivery prefers the webhook. Incomplete token trio fails verify.
+两种方式可以同时配置——当两者都存在时，投递优先使用 webhook。令牌三项配置不完整时验证会失败。
 
-### Option 1: CLI setup (recommended)
+### 方式 1：CLI 设置（推荐）
 
 ```bash
 opensre integrations setup rocketchat
 ```
 
-Interactive shell: `/integrations setup rocketchat`. Choose **token**, **webhook**, or **both**. The setup prompts for:
+交互式 Shell 中对应：`/integrations setup rocketchat`。可选择 **token**（令牌）、**webhook** 或 **both**（两者）。设置过程会提示输入：
 
-- Token mode: **Server URL** (`ROCKETCHAT_SERVER_URL`), **personal access token** (`ROCKETCHAT_AUTH_TOKEN` in `.env` and `~/.opensre/credentials.json`), **user ID** (`ROCKETCHAT_USER_ID`), and **default channel** (`ROCKETCHAT_DEFAULT_CHANNEL`)
-- Webhook mode: **webhook URL** — saved to the integration store (`~/.opensre/integrations.json`) and/or `ROCKETCHAT_WEBHOOK_URL` in `.env`; never written to the keyring (`*_URL` is non-keyring config). The URL often embeds a token — treat the whole URL like a password.
+- 令牌模式：**服务器 URL**（`ROCKETCHAT_SERVER_URL`）、**个人访问令牌**（存入 `.env` 与 `~/.opensre/credentials.json` 的 `ROCKETCHAT_AUTH_TOKEN`）、**用户 ID**（`ROCKETCHAT_USER_ID`）和**默认频道**（`ROCKETCHAT_DEFAULT_CHANNEL`）
+- webhook 模式：**webhook URL**——保存到集成存储（`~/.opensre/integrations.json`）和 / 或 `.env` 中的 `ROCKETCHAT_WEBHOOK_URL`；绝不写入 keyring（`*_URL` 属于非 keyring 配置）。该 URL 中通常内嵌令牌——请把整个 URL 当作密码对待。
 
-Credentials are also saved via `upsert_integration("rocketchat", ...)`.
+凭据还会通过 `upsert_integration("rocketchat", ...)` 保存。
 
-### Option 2: Environment variables
+### 方式 2：环境变量
 
 ```bash
-# Token mode
+# 令牌模式
 ROCKETCHAT_SERVER_URL=https://chat.example.com
 ROCKETCHAT_AUTH_TOKEN=<personal-access-token>
 ROCKETCHAT_USER_ID=<user-id>
 ROCKETCHAT_DEFAULT_CHANNEL=#incidents
 
-# Webhook mode (either mode alone is enough; both may be set)
+# webhook 模式（任一模式单独即可；两者也可同时设置）
 ROCKETCHAT_WEBHOOK_URL=https://chat.example.com/hooks/<id>/<token>
 ```
 
-| Variable | Description |
+| 变量 | 说明 |
 | --- | --- |
-| `ROCKETCHAT_SERVER_URL` | Base URL of your Rocket.Chat server. Required for token mode. |
-| `ROCKETCHAT_AUTH_TOKEN` | Personal access token. Required for token mode. Resolved via env then keyring. |
-| `ROCKETCHAT_USER_ID` | User ID shown alongside the token. Required for token mode. |
-| `ROCKETCHAT_DEFAULT_CHANNEL` | Default delivery destination (`#channel` or `@user`). Required for token-mode delivery. |
-| `ROCKETCHAT_WEBHOOK_URL` | Incoming webhook URL. Store/env only — never keyring. Enables webhook mode on its own; preferred over token mode when both are set. |
+| `ROCKETCHAT_SERVER_URL` | Rocket.Chat 服务器的基础 URL。令牌模式必需。 |
+| `ROCKETCHAT_AUTH_TOKEN` | 个人访问令牌。令牌模式必需。解析顺序为环境变量优先，其次 keyring。 |
+| `ROCKETCHAT_USER_ID` | 与令牌一同显示的用户 ID。令牌模式必需。 |
+| `ROCKETCHAT_DEFAULT_CHANNEL` | 默认投递目标（`#channel` 或 `@user`）。令牌模式投递必需。 |
+| `ROCKETCHAT_WEBHOOK_URL` | 入站 webhook URL。仅存于存储 / 环境变量——绝不写入 keyring。仅凭它即可启用 webhook 模式；两者同时设置时优先于令牌模式。 |
 
 <Note>
-**Credential resolution.** Token mode: store → `resolve_env_credential("ROCKETCHAT_AUTH_TOKEN")` (env then keyring). Webhook mode: store → plain `ROCKETCHAT_WEBHOOK_URL` env — never keyring. Server URL, user id, and default channel stay plain env / store.
+**凭据解析**。令牌模式：凭据存储（store）→ `resolve_env_credential("ROCKETCHAT_AUTH_TOKEN")`（先环境变量，后 keyring）。webhook 模式：store → 普通的 `ROCKETCHAT_WEBHOOK_URL` 环境变量——绝不写入 keyring。服务器 URL、用户 ID 和默认频道仍以普通环境变量 / store 形式保存。
 </Note>
 
-## Credentials
+## 凭据
 
-### Token mode: Create a Personal Access Token
+### 令牌模式：创建个人访问令牌（PAT）
 
-1. Sign in to Rocket.Chat with the account that should post messages.
-2. Open **My Account → Personal Access Tokens** (avatar menu → **My Account**).
-3. Enter a token name (e.g. `opensre`) and select **Add**. Leave *Ignore Two Factor Authentication* checked unless your policy requires otherwise.
-4. Rocket.Chat shows the **token** and your **user ID** once. Copy both — the token is your `auth_token` and the ID is your `user_id`. Treat the token like a password.
+1. 使用将要发帖的账号登录 Rocket.Chat。
+2. 打开 **My Account → Personal Access Tokens**（我的账户 → 个人访问令牌；入口为头像菜单 → **My Account**）。
+3. 输入令牌名称（例如 `opensre`），然后选择 **Add**（添加）。除非你的策略另有要求，否则保持 *Ignore Two Factor Authentication*（忽略双因素认证）勾选。
+4. Rocket.Chat 只会显示一次**令牌**和你的**用户 ID**。请把两者都复制下来——令牌即你的 `auth_token`，ID 即你的 `user_id`。请像对待密码一样保管令牌。
 
 <Tip>
-If you missed the user ID, it is also shown when you regenerate the token, or under `Admin → Users` for admins.
+如果错过了用户 ID，重新生成令牌时也会再次显示；管理员也可以在 `Admin → Users`（管理 → 用户）下找到。
 </Tip>
 
-### Token mode: Pick a destination channel
+### 令牌模式：选择目标频道
 
-Messages are posted with the standard `chat.postMessage` REST endpoint:
+消息通过标准的 `chat.postMessage` REST 端点发布：
 
-| Destination | Format | Example |
+| 目标 | 格式 | 示例 |
 | --- | --- | --- |
-| Public/private channel | `#channel-name` | `#incidents` |
-| Direct message to a user | `@username` | `@marcos` |
+| 公开 / 私有频道 | `#channel-name` | `#incidents` |
+| 发给用户的私信 | `@username` | `@marcos` |
 
-Make sure the token's account is a member of the channel (or has permission to post there).
+请确保令牌所属账号是该频道的成员（或有权在该频道发帖）。
 
-### Webhook mode: Create an incoming webhook
+### webhook 模式：创建入站 webhook
 
-1. As an admin, open **Administration → Workspace → Integrations → New → Incoming**.
-2. Enable the integration, set a name (e.g. `opensre`), pick the destination **channel**, and choose the user the messages post as.
-3. Select **Save**. Rocket.Chat shows the **Webhook URL** (`https://<server>/hooks/<id>/<token>`). Copy it — treat the whole URL like a password.
+1. 以管理员身份打开 **Administration → Workspace → Integrations → New → Incoming**（管理 → 工作区 → 集成 → 新建 → 入站）。
+2. 启用该集成，设置名称（例如 `opensre`），选择目标**频道**，并选择消息以哪个用户身份发布。
+3. 选择 **Save**（保存）。Rocket.Chat 会显示 **Webhook URL**（`https://<server>/hooks/<id>/<token>`）。请复制它——把整个 URL 当作密码对待。
 
-### Quick local test with Docker (token mode)
+### 用 Docker 快速本地测试（令牌模式）
 
-Requires `--platform linux/amd64` on Apple Silicon (no arm64 image) and **MongoDB 7.0**, not 8.0 — 8.0 refuses to start under Docker Desktop's Linux VM ("kernel versions 6.19 and newer has a known incompatibility").
+在 Apple Silicon 上需要 `--platform linux/amd64`（没有 arm64 镜像），并且需要 **MongoDB 7.0** 而非 8.0——8.0 在 Docker Desktop 的 Linux 虚拟机中拒绝启动（“kernel versions 6.19 and newer has a known incompatibility”）。
 
 ```bash
 docker network create rc-net
@@ -127,7 +127,7 @@ docker run -d --name rc-dev --network rc-net --platform linux/amd64 -p 127.0.0.1
   rocket.chat:8.5.1
 ```
 
-The `OVERWRITE_SETTING_Show_Setup_Wizard=completed` and `ADMIN_*` variables skip the manual setup wizard. The 2FA override lets this disposable instance generate a PAT without a database change or restart.
+`OVERWRITE_SETTING_Show_Setup_Wizard=completed` 和 `ADMIN_*` 变量用于跳过手动设置向导。2FA 覆盖项让这个一次性实例无需修改数据库或重启即可生成 PAT。
 
 ```bash
 i=0
@@ -138,7 +138,7 @@ until curl -sf -o /dev/null http://localhost:3201/api/info; do
 done
 ```
 
-Log in and generate a PAT via the API. The password stays out of curl's own argv (piped via stdin, not `-d "password=..."`), and the token is captured into a variable rather than printed:
+通过 API 登录并生成 PAT。密码不会出现在 curl 自身的 argv 中（经 stdin 管道传入，而不是 `-d "password=..."`），令牌会被捕获到变量里而不是直接打印出来：
 
 ```bash
 RC_LOGIN=$(printf 'user=verifyadmin&password=verify-admin-pass' | curl -s -X POST http://localhost:3201/api/v1/login --data-binary @-)
@@ -159,7 +159,7 @@ export ROCKETCHAT_DEFAULT_CHANNEL="#general"
 unset RC_PAT RC_AUTH_TOKEN RC_USER_ID
 ```
 
-Verify:
+验证：
 
 ```bash
 opensre integrations verify rocketchat
@@ -170,7 +170,7 @@ SERVICE    │ SOURCE    │ STATUS   │ DETAIL
 rocketchat │ local env │ ✓ passed │ Connected to Rocket.Chat as @verifyadmin.
 ```
 
-Teardown:
+清理：
 
 ```bash
 docker rm -f rc-dev rc-mongo && docker network rm rc-net
@@ -178,11 +178,11 @@ unset ROCKETCHAT_SERVER_URL ROCKETCHAT_AUTH_TOKEN
 unset ROCKETCHAT_USER_ID ROCKETCHAT_DEFAULT_CHANNEL
 ```
 
-## Rocket.Chat tools
+## Rocket.Chat 工具
 
-| Tool | What it does |
+| 工具 | 作用 |
 | --- | --- |
-| `rocketchat_send_message` | Send a message to the default channel or an explicit `channel` |
+| `rocketchat_send_message` | 向默认频道或显式指定的 `channel` 发送一条消息 |
 
 ```json
 {
@@ -194,45 +194,45 @@ unset ROCKETCHAT_USER_ID ROCKETCHAT_DEFAULT_CHANNEL
 }
 ```
 
-The tool resolves credentials internally from the integration store, then the same env/keyring rules as setup (PAT via `resolve_env_credential`; webhook URL via plain env) — the agent never sees them. In token mode an explicit `channel` (or the configured `default_channel`) is targeted via `chat.postMessage`; in webhook-only mode messages go to the webhook's fixed destination, and an explicit `channel` returns a configuration error instead of being silently ignored.
+该工具在内部从集成存储解析凭据，规则与设置时相同（PAT 走 `resolve_env_credential`；webhook URL 走普通环境变量）——智能体永远看不到这些凭据。令牌模式下，显式指定的 `channel`（或配置的 `default_channel`）通过 `chat.postMessage` 定位；仅 webhook 模式下消息发往 webhook 的固定目标，此时显式指定 `channel` 会返回配置错误，而不是被静默忽略。
 
-Delivery is an external side effect but does not require a separate approval. The result includes a stable `status`, `sent`, `error_type`, `channel`, and `message_length` shape so follow-up tool calls can tell configuration failures from Rocket.Chat delivery failures.
+投递属于外部副作用，但不需要单独审批。结果包含稳定的 `status`、`sent`、`error_type`、`channel` 和 `message_length` 字段结构，便于后续工具调用区分配置失败与 Rocket.Chat 投递失败。
 
-### Scheduled deliveries (cron)
+### 定时投递（cron）
 
 ```bash
 opensre cron add --kind github_pr_sweep --cron "0 9 * * mon-fri" \
   --tz America/Sao_Paulo --provider rocketchat --chat-id "#ops"
 ```
 
-`--chat-id` is the Rocket.Chat destination (`#channel` or `@user`). Scheduled deliveries always target that explicit destination, so they require **token credentials** — an incoming webhook's destination is fixed at creation time and cannot honor `--chat-id`. See [Cron](/platform/cron).
+`--chat-id` 是 Rocket.Chat 的投递目标（`#channel` 或 `@user`）。定时投递始终以该显式目标为准，因此需要**令牌凭据**——入站 webhook 的目标在创建时就已固定，无法响应 `--chat-id`。参见 [Cron](/platform/cron)。
 
-## Verify
+## 验证
 
 ```bash
 opensre integrations verify rocketchat
 ```
 
-Interactive shell: `/integrations verify rocketchat` or `/verify rocketchat`.
+交互式 Shell 中对应：`/integrations verify rocketchat` 或 `/verify rocketchat`。
 
-With token credentials configured, this calls Rocket.Chat's [`/api/v1/me`](https://developer.rocket.chat/apidocs/get-user-information) endpoint and reports the authenticated `@username`. With webhook-only configuration, it runs a **non-posting reachability probe** against the webhook URL (a 404 means the URL or its embedded token is wrong; no message is delivered by the probe).
+配置了令牌凭据时，它会调用 Rocket.Chat 的 [`/api/v1/me`](https://developer.rocket.chat/apidocs/get-user-information) 端点并报告认证到的 `@username`。仅 webhook 配置时，它会针对 webhook URL 运行**不发帖的可达性探测**（404 表示 URL 或其内嵌令牌有误；探测本身不会投递任何消息）。
 
-Long messages are truncated to 4,096 characters.
+长消息会被截断到 4096 个字符。
 
-## Troubleshooting
+## 故障排查
 
-`/integrations verify rocketchat` only calls `/api/v1/me` (or the webhook reachability probe), so it surfaces credential errors but cannot detect channel-routing problems. Delivery-time errors only show up when a message actually posts; they appear in OpenSRE logs as `[rocketchat] post message failed: <error>`.
+`/integrations verify rocketchat` 只调用 `/api/v1/me`（或 webhook 可达性探测），因此能暴露凭据错误，但无法发现频道路由问题。投递时错误只有在消息真正发布时才会出现，会以 `[rocketchat] post message failed: <error>` 的形式出现在 OpenSRE 日志中。
 
-| Symptom | Fix |
+| 现象 | 解决方法 |
 | --- | --- |
-| **`Rocket.Chat auth failed: auth_token or user_id is invalid or expired.`** | Regenerate the token under **My Account → Personal Access Tokens** and update both values. |
-| **`error-room-not-found` (delivery-time)** | Check `ROCKETCHAT_DEFAULT_CHANNEL` spelling (including `#`) and membership. |
-| **`Rocket.Chat API check failed: <connection error>`** | Confirm `ROCKETCHAT_SERVER_URL` includes the scheme and is reachable. |
-| **`Rocket.Chat webhook returned 404`** | Re-copy the full enabled webhook URL from **Administration → Integrations**. |
-| **Messages never arrive, but verify passes** | In token mode, confirm `ROCKETCHAT_DEFAULT_CHANNEL` is set — without it (and without a webhook), delivery is silently skipped. In webhook mode, confirm the webhook posts to the channel you expect. |
+| **`Rocket.Chat auth failed: auth_token or user_id is invalid or expired.`**（认证失败：令牌或用户 ID 无效 / 已过期） | 在 **My Account → Personal Access Tokens**（我的账户 → 个人访问令牌）下重新生成令牌，并更新这两个值。 |
+| **`error-room-not-found`（投递时）** | 检查 `ROCKETCHAT_DEFAULT_CHANNEL` 的拼写（包括 `#`）以及成员身份。 |
+| **`Rocket.Chat API check failed: <connection error>`**（API 检查失败：连接错误） | 确认 `ROCKETCHAT_SERVER_URL` 包含协议前缀且可达。 |
+| **`Rocket.Chat webhook returned 404`**（webhook 返回 404） | 从 **Administration → Integrations**（管理 → 集成）重新复制完整的已启用 webhook URL。 |
+| **消息始终未送达，但验证通过** | 令牌模式下，确认已设置 `ROCKETCHAT_DEFAULT_CHANNEL`——缺省（且无 webhook）时投递会被静默跳过。webhook 模式下，确认 webhook 发布到你预期的频道。 |
 
-## Security
+## 安全注意事项
 
-- Prefer a dedicated bot account and Personal Access Token for OpenSRE.
-- Treat PAT and webhook URLs like passwords; webhook URLs are never stored in the keyring.
-- Store secrets in the integration store / keyring / secret manager — not in source control.
+- 为 OpenSRE 优先使用专用机器人账号和个人访问令牌。
+- 把 PAT 和 webhook URL 当作密码对待；webhook URL 绝不存入 keyring。
+- 把密钥存入集成存储 / keyring / 密钥管理器——不要提交到源码版本控制。

@@ -2,7 +2,7 @@
 
 - 上游：Tracer-Cloud/opensre（快照 `d3d0af888005dd6ed29cb5a5ec7223c6150b1fdf`），文档在其 `docs/`（Mintlify，docs.json + .mdx）
 - 线上文档站：https://www.opensre.com/docs/（Mintlify on Vercel，同域 /docs 子路径；根域名是营销站，勿混）
-- 阶段：**A 进行中（B0–B11 完成，92/128 文件）**
+- 阶段：**A 进行中（B0–B12 完成，105/128 文件）**
 - 任务：issue #5，DEPLOY_MODE=auto，SLUG=opensre，Pages 路径 /docs-cn/opensre/
 - 构建链：`mintlify validate` / `mintlify export --disable-openapi`（匿名可用，同 claude-mem/pi/ollama/ag-ui 先例）→ `scripts/prefix-dist.mjs` 加 /docs-cn/opensre 前缀 → CI 纯拷贝
 - 基线英文导出（锚点底稿）：/tmp/opensre-dist-en（不进 git；续跑时重新生成）
@@ -35,7 +35,7 @@
 | B9 | incidents×8 | ✅（8 文件全译 93 标题；页内锚点 0；跨页入站深链记录待 B15；映射 8 份） |
 | B10 | cloud×14（两个子代理各 7） | ✅（14 文件全译 170 标题；页内锚点改写 4 处（aws #setup→#配置、cloudwatch #iam-permissions→#iam-权限、eks #kubernetes-access→#kubernetes-访问权限、helm #advanced→#进阶）；1 处 CJK 粗体闭合修复（helm L11）；跨页链接未动待 B15；映射 14 份） |
 | B11 | code×12（两个子代理各 6） | ✅（12 文件全译 124 标题；页内锚点 0；1 处跨页锚点提前回修（github-actions → github #故障排查，目标已译）；映射 12 份） |
-| B12 | collaboration×4 + messaging×9 | ⬜ |
+| B12 | collaboration×4 + messaging×9 | ✅（13 文件全译 165 标题；页内锚点改写 1 处（buzz #step-4-enable-two-way-chat→#步骤-4启用双向聊天）；CJK 粗体闭合修复 4 处（rocketchat×2、telegram、twilio-sms）；映射 13 份） |
 | B13 | databases×14（两个子代理各 7） | ⬜ |
 | B14 | workflows×6 + snippets×3 | ⬜ |
 | B15 | 终检（残留/锚点三轮回修/字面**）+ README + prefix 冒烟 + 阶段 C 五处同步 | ⬜ |
@@ -54,6 +54,7 @@
 - B9（8）：incidents×8（sentry、sentry-mcp、fix-sentry-issue、alertmanager、runbook-guided-investigations、incident_io、pagerduty、servicenow）（映射在 ../.anchor-maps-opensre/B9/）
 - B10（14）：integrations/cloud/ 全部 14 文件（argocd、aws、aws_lambda、cloudtrail_events、cloudwatch、ec2、eks、elb、helm、kubernetes、railway、s3、sqs_queues、vercel）（映射在 ../.anchor-maps-opensre/B10/）
 - B11（12）：integrations/code/ 全部 12 文件（architecture-audit-tool、bitbucket、counting-files、github、github-actions、github-security-fix、github-workflow-tools、gitlab、jenkins、pi-coding、resolve-merge-conflicts、structured-file-tool）（映射在 ../.anchor-maps-opensre/B11/）
+- B12（13）：integrations/collaboration/ 全部 4 文件（google-docs、jira、pipedream、trello）+ integrations/messaging/ 全部 9 文件（buzz、discord、index、rocketchat、slack、smtp、telegram、twilio-sms、whatsapp）（映射在 ../.anchor-maps-opensre/B12/）
 
 ## 锚点回修状态
 
@@ -61,4 +62,4 @@
 
 ## 下一步
 
-B12：collaboration×4 + messaging×9（13 文件）——随批 commit+push+回帖。B15 需回修的跨页深链存量记录：elb/s3/sqs_queues → /integrations/cloud/aws（页内未动）、integrations/index.mdx 与 databases/rds.mdx → cloud 各页（rds 未译）；messaging/buzz.mdx 1 处、databases/neon.mdx 2 处页内锚点待改写。
+B13：databases×14（两个子代理各 7）——随批 commit+push+回帖；neon.mdx 2 处页内锚点待改写（#postgres-diagnostics-on-neon、#remote-sync-to-neon-object-storage）。B15 需回修的跨页深链存量记录：elb/s3/sqs_queues → /integrations/cloud/aws（页内未动）、integrations/index.mdx 与 databases/rds.mdx → cloud 各页（rds 未译）。
