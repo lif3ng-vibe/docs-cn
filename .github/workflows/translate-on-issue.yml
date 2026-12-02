@@ -171,7 +171,7 @@ jobs:
             cat parse-err.log
             echo '```'
             echo
-            echo "修正方式：编辑本 issue 正文把对应字段改对，然后重新触发（\`gh workflow run translate-on-issue.yml -f issue=${ISSUE_NUMBER}\`，或移除 translate label 再重新打上）。常见问题：仓库与文档站两个 URL 填反（github/gitlab/gitee/bitbucket 已支持自动对调）、slug 含非法字符。"
+            echo "修正方式：编辑本 issue 正文把对应字段改对，然后重新触发（\`gh workflow run translate-on-issue.yml -f issue=${ISSUE_NUMBER}\`，或移除 translate label 再重新打上）。常见问题：仓库与文档站两个 URL 填反（github/gitlab/gitee/bitbucket 已支持自动对调）、站点形态=仅仓库 Markdown 但没填上游 git 仓库、slug 含非法字符。"
           } > parse-err-post.md
           gh issue comment "$ISSUE_NUMBER" -R "$REPO" --body-file parse-err-post.md
           gh issue edit "$ISSUE_NUMBER" -R "$REPO" --add-label blocked || true
@@ -192,6 +192,28 @@ jobs:
             git checkout -B "$BRANCH"
             echo "RESUME=0" >> "$GITHUB_ENV"
             echo "全新开工：创建 $BRANCH"
+          fi
+
+      - name: 升级 impeccable skill 到上游最新（from-md 设计稿依赖；失败回退仓库内版本不阻塞）
+        if: env.DOCS_RUN != 'false' && env.COMPARE_ONLY != 'true' && env.SITE_MODE == 'from-md'
+        run: |
+          set -euo pipefail
+          if git clone --depth 1 https://github.com/pbakaus/impeccable /tmp/impeccable-latest 2>/tmp/impeccable-clone.log; then
+            SRC="/tmp/impeccable-latest/.github/skills/impeccable"
+            [ -d "$SRC" ] || SRC="/tmp/impeccable-latest/.claude/skills/impeccable"
+            OLD="$(grep -m1 '^version:' .github/skills/impeccable/SKILL.md | awk '{print $2}')"
+            rm -rf .github/skills/impeccable
+            cp -r "$SRC" .github/skills/impeccable
+            NEW="$(grep -m1 '^version:' .github/skills/impeccable/SKILL.md | awk '{print $2}')"
+            echo "impeccable：${OLD:-仓库内} → ${NEW:-未知}"
+            git add -A .github/skills/impeccable
+            if ! git diff --cached --quiet; then
+              git commit -q -m "ci: impeccable skill 升级 ${OLD:-仓库内} → ${NEW}（issue #${ISSUE_NUMBER}，随 translate 分支生效）"
+            fi
+            rm -rf /tmp/impeccable-latest
+          else
+            echo "impeccable 上游 clone 失败，回退仓库内已装版本继续（不阻塞设计稿环节）："
+            cat /tmp/impeccable-clone.log || true
           fi
 
       - name: Push 权限预检（普通内容 + workflow 文件，失败即终止不进翻译）
@@ -266,6 +288,7 @@ jobs:
           CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS: '0'
           UPSTREAM_REPO: ${{ env.UPSTREAM_REPO }}
           DOCS_URL: ${{ env.DOCS_URL }}
+          SITE_MODE: ${{ env.SITE_MODE }}
           SLUG: ${{ env.SLUG }}
           SUBDIR: ${{ env.SUBDIR }}
           SCOPE: ${{ env.SCOPE }}
@@ -279,7 +302,8 @@ jobs:
 
           任务参数（来自 issue 表单，workflow 已解析）：
           - 上游 git 仓库：${UPSTREAM_REPO:-无——闭源站}
-          - 文档站 URL：${DOCS_URL}
+          - 文档站 URL：${DOCS_URL:-无}
+          - 站点形态：${SITE_MODE:-mirror}（mirror=在线文档站镜像/翻译；from-md=上游仅仓库 Markdown——按 publishing-docs-cn「CI 模式协议」的「自建模式（from-md）」节执行：营销页先行翻译 + impeccable 设计稿回帖供选择，用户 /reply 选定后续跑建站）
           - 站点 slug：${SLUG}（项目目录 ./${SLUG}-docs-cn/ 建在仓库根；Pages 路径 /docs-cn/${SLUG}/）
           - 仓库内文档子目录：${SUBDIR:-无}
           - 范围裁剪：${SCOPE:-全站}

@@ -9,6 +9,7 @@ body:
         填完后**不会自动启动**：需要由有写权限的人补打 `translate` label 才触发 CI 翻译（防外部 issue 烧 token）。
         - **有源码仓库（推荐）**：填「上游 git 仓库」，按 Markdown 源翻译，质量最好
         - **闭源站**：上游仓库留空即可，CI 走「抓站 → HTML 就地翻译 → 静态镜像」模式；正文全靠 JS 渲染的站 CI 会先回帖问询
+        - **仅仓库 Markdown（无在线文档站）**：站点形态选「仅仓库 Markdown」，上游 git 仓库必填、文档站 URL 留空。CI 先翻译仓库内营销页（如有），再用 impeccable 出 2-3 个文档站设计稿（截图回帖），你回复 `/reply 选 A/B/C` 确认后 CI 自建 web 端交付
         - CI 遇到不确定的点会回帖并打 `needs-input` label——**回复 `/reply <你的答复>`（或 `/continue`）即继续执行**，进度不丢
         - PR 创建后仍可继续回复 `/reply 修改：…` 迭代，CI 会更新同一个 PR
         - 大站（>150 页）务必填「范围裁剪」，否则 CI 会回帖询问
@@ -21,13 +22,24 @@ body:
       placeholder: https://github.com/user/repo（闭源站留空）
     validations:
       required: false
+  - type: dropdown
+    id: site-mode
+    attributes:
+      label: 站点形态
+      description: 在线文档站=上游有已上线的文档站，走镜像/翻译；仅仓库 Markdown=上游只有仓库里的 .md 没有在线站，CI 翻译营销页 + impeccable 出设计稿回帖供选择，/reply 选定后自建 web 端
+      options:
+        - 在线文档站（镜像/翻译）
+        - 仅仓库 Markdown（自建 web 端）
+    validations:
+      required: false
   - type: input
     id: docs-url
     attributes:
       label: 文档站 URL
-      placeholder: https://docs.example.com
+      description: 站点形态=在线文档站时必填；「仅仓库 Markdown」留空（上游没有线上站，若 README 提及未来文档站可填作参考）
+      placeholder: https://docs.example.com（仅仓库 Markdown 时留空）
     validations:
-      required: true
+      required: false
   - type: input
     id: slug
     attributes:
