@@ -146,6 +146,8 @@ async function fetchSitemapPages(orig, fetchImpl = fetchText) {
     }
     // 归一化以被抓站自身为 base：上游与镜像（/docs-cn/<slug>/ 前缀）才能落到同一路径坐标系
     const pages = new Set(locs.map(l => lib.normalizePagePath(l, orig)).filter(Boolean));
+    // 空 sitemap（HTTP 200 但 0 loc，如 SPA 壳 HTML）按不可用处理：继续试下一候选；全部落空则视同无 sitemap
+    if (pages.size === 0) continue;
     return { rawUrls: locs, pages, from: u };
   }
   return { rawUrls: [], pages: null, from: null };
