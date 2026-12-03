@@ -6,9 +6,10 @@
 //     --out 写 changes-report.json（未来增量重译的消费接口）
 //   node scripts/check-upstream.mjs --post-delivery --site <slug>
 //     翻译交付后写基线：git 站写 upstreamSha/updatedAt；HTML 站生成清单；一律写 translatedAt
+//   node scripts/check-upstream.mjs --accept-baseline --site <slug>（只推基线不写 translatedAt——上游改了但不跟进时止血噪音）
 // 退出码：任一站得出 clean/updated → 0；全部站无法检查或运行失败（含 sites.json 缺失/损坏等基础设施故障）→ 1
 //         参数错误 → 2
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
@@ -27,8 +28,9 @@ const SITE = flag('--site');
 const INIT = argv.includes('--init');
 const OUT = flag('--out');
 const POST = argv.includes('--post-delivery');
+const ACCEPT = argv.includes('--accept-baseline');
 const isMain = import.meta.url === pathToFileURL(process.argv[1] || '').href;
-if (isMain && (!SITE || (POST && INIT) || (POST && SITE === 'all'))) {
+if (isMain && (!SITE || (POST && INIT) || (POST && SITE === 'all') || (POST && ACCEPT) || (INIT && ACCEPT))) {
   console.error('用法：--site <slug|all> [--init] [--out f.json]；或 --post-delivery --site <slug>（两模式互斥）');
   process.exit(2);
 }
@@ -119,13 +121,10 @@ async function checkGitSite(site) {
   } catch (e) {
     return { verdict: 'error', note: `compare API 失败（基线 ${base.slice(0, 7)}）：${String(e.message).split('\n')[0]}` };
   }
-  const files = (cmp.files || []).map(f => ({ status: f.status, filename: f.filename }));
-  const truncated = files.length >= 300; // compare API files 上限 300，truncated 时分类不完整（truncated 标志已由上游携带）
-  const mdCount = files.filter(f => /\.(md|mdx|mdoc)$/i.test(f.filename)).length;
-  // 按 compare API 的 status 分类，供汇总表格新增/修改/删除计数
-  const added = files.filter(f => f.status === 'added').map(f => f.filename);
-  const removed = files.filter(f => f.status === 'removed').map(f => f.filename);
-  const changed = files.filter(f => !['added', 'removed'].includes(f.status)).map(f => f.filename);
+  const files = (cmp.files || []).map((f) => ({ status: f.status, filename: f.filename, previous_filename: f.previous_filename }));
+  const truncated = files.length >= 300; // compare API files 上限 300
+  const mdCount = files.filter((f) => /\.(md|mdx|mdoc)$/i.test(f.filename)).length;
+  const { added, changed, removed } = lib.classifyCompareFiles(files);
   return {
     verdict: 'updated', currentSha: head.sha, truncated, mdCount, files,
     added, changed, removed,
@@ -185,16 +184,52 @@ async function buildManifestFromUrls(rawUrls, fetchImpl = fetchText, origin = ''
   return { origin, generatedAt: new Date().toISOString().slice(0, 10), pages, failed };
 }
 
+// 本地产物枚举（sitemap 双缺失时的最后兜底；html 镜像站目录即产物）
+function localMirrorPathsForTest(dir) {
+  const out = [];
+  const walk = (d) => {
+    let entries;
+    try {
+      entries = readdirSync(d, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const e of entries) {
+      if (e.name === 'node_modules' || e.name === '.git' || e.name === '.translation-state') continue;
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.html?$/i.test(e.name)) out.push(p);
+    }
+  };
+  walk(dir);
+  const paths = new Set();
+  for (const f of out) {
+    const rel = path.relative(dir, f).split(path.sep).join('/');
+    const np = lib.normalizePagePath(`https://local/${rel}`);
+    if (np) paths.add(np); // 根 index.html 归一化为空串被弃（已知口径：首页不入清单）
+  }
+  return paths;
+}
+const localMirrorPaths = (slug) => {
+  const dir = siteDir(slug);
+  return dir ? localMirrorPathsForTest(dir) : null;
+};
+
 async function buildManifest(site) {
   const up = await fetchSitemapPages(site.orig);
   let rawUrls = up.rawUrls;
   if (!up.pages) {
-    // 降级链：上游无 sitemap → 用镜像站 sitemap 的路径集反推上游 URL（尽力而为，失败页计入 failed）
+    const origin = site.orig.endsWith('/') ? site.orig : `${site.orig}/`;
     const mirror = site.slug.startsWith('http') ? site.slug : HUB_MIRROR(site.slug);
     const mp = await fetchSitemapPages(mirror);
-    if (!mp.pages) throw new Error('上游与镜像 sitemap 均不可用，无法确定页面清单');
-    const origin = site.orig.endsWith('/') ? site.orig : `${site.orig}/`;
-    rawUrls = [...mp.pages].map(p => joinUrl(origin, p));
+    if (mp.pages && mp.pages.size) {
+      rawUrls = [...mp.pages].map((p) => joinUrl(origin, p));
+    } else {
+      const local = localMirrorPaths(site.slug);
+      if (!local || !local.size) throw new Error('上游/镜像 sitemap 与本地产物枚举均不可用，无法确定页面清单');
+      rawUrls = [...local].map((p) => joinUrl(origin, p));
+      console.error(`[manifest] ${site.slug}: sitemap 双缺失，按本地产物枚举 ${local.size} 页`);
+    }
   }
   const man = await buildManifestFromUrls(rawUrls, fetchText, site.orig);
   if (man.failed) console.error(`[manifest] ${site.slug}: ${man.failed} 页抓取失败未入清单`);
@@ -274,6 +309,7 @@ async function main() {
   }
   const checkable = lib.filterCheckableSites(sites);
   if (POST) return postDeliveryMain(sites, SITE);
+  if (ACCEPT) return postDeliveryMain(sites, SITE, { acceptOnly: true });
   const targets = SITE === 'all' ? checkable : (() => {
     const s = sites.find(x => x.slug === SITE);
     if (!s) {
@@ -284,6 +320,7 @@ async function main() {
   })();
 
   const results = [];
+  let metaDirty = false;
   for (const s of targets) {
     const mode = lib.resolveMode(s);
     let r;
@@ -297,6 +334,9 @@ async function main() {
             const d = path.join(dir, '.translation-state');
             mkdirSync(d, { recursive: true });
             writeFileSync(path.join(d, 'upstream-manifest.json'), JSON.stringify(man, null, 2) + '\n');
+            if (!s.meta) s.meta = {};
+            s.meta.updatedAt = man.generatedAt; // 清单基线时点=字段口径，不再说谎
+            metaDirty = true;
             r.initGenerated = true;
             r.note = `已生成基线（${Object.keys(man.pages).length} 页${man.failed ? `，${man.failed} 页抓取失败未入` : ''}），下次运行起可比对`;
           } else {
@@ -318,6 +358,17 @@ async function main() {
   }
 
   console.log(lib.renderSummary(results));
+
+  const updatedSites = results.filter((r) => r.verdict === 'updated');
+  if (updatedSites.length) {
+    console.log('\n## 一键开单（增量同步）\n');
+    console.log('对下面的站点执行命令即可开同步单（命令自带 sync label，开单即触发增量 CI）：\n');
+    console.log('```bash');
+    for (const r of updatedSites) console.log(lib.syncIssueCommand(r));
+    console.log('```');
+  }
+
+  if (metaDirty) writeFileSync('sites.json', JSON.stringify(sites, null, 2) + '\n');
   if (OUT) {
     writeFileSync(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), sites: results }, null, 2) + '\n');
   }
@@ -326,19 +377,20 @@ async function main() {
 
 // ---------- post-delivery ----------
 // git 站交付元数据写入（纯函数便于测试）
-function applyDeliveryMeta(site, head, today) {
+function applyDeliveryMeta(site, head, today, { markTranslated = true } = {}) {
   if (!site.meta) site.meta = {};
   site.meta.upstreamSha = head.sha;
   site.meta.updatedAt = head.date.slice(0, 10);
-  site.meta.translatedAt = today;
+  if (markTranslated) site.meta.translatedAt = today;
 }
 
-async function postDeliveryMain(sites, slug) {
+async function postDeliveryMain(sites, slug, { acceptOnly = false } = {}) {
   const s = sites.find(x => x.slug === slug);
   if (!s) {
     console.error(`site=${slug} 不在 sites.json`);
     process.exit(2);
   }
+  if (acceptOnly) console.log(`[post-delivery] ${slug} accept-baseline：只推基线，不写 translatedAt`);
   const mode = lib.resolveMode(s);
   const today = new Date().toISOString().slice(0, 10);
   if (!s.meta) s.meta = {};
@@ -346,9 +398,9 @@ async function postDeliveryMain(sites, slug) {
     const repo = repoSlug(s);
     if (!repo) throw new Error(`repo 非 GitHub 仓库：${s.repo}`);
     const head = await upstreamHead(repo);
-    applyDeliveryMeta(s, head, today);
+    applyDeliveryMeta(s, head, today, { markTranslated: !acceptOnly });
     // updatedAt 打印实际写入值（applyDeliveryMeta 写的是上游 head 日期，非当天）
-    console.log(`[post-delivery] ${slug} [git] upstreamSha=${head.sha.slice(0, 7)} updatedAt=${head.date.slice(0, 10)} translatedAt=${today}`);
+    console.log(`[post-delivery] ${slug} [git] upstreamSha=${head.sha.slice(0, 7)} updatedAt=${head.date.slice(0, 10)} translatedAt=${acceptOnly ? '不写' : today}`);
   } else {
     const dir = siteDir(slug);
     if (!dir) throw new Error('站点目录不在 hub 仓库内，无法写清单');
@@ -357,14 +409,14 @@ async function postDeliveryMain(sites, slug) {
     mkdirSync(d, { recursive: true });
     writeFileSync(path.join(d, 'upstream-manifest.json'), JSON.stringify(man, null, 2) + '\n');
     s.meta.updatedAt = today;
-    s.meta.translatedAt = today;
-    console.log(`[post-delivery] ${slug} [html] 清单 ${Object.keys(man.pages).length} 页（${man.failed} 失败） updatedAt=${today} translatedAt=${today}`);
+    if (!acceptOnly) s.meta.translatedAt = today;
+    console.log(`[post-delivery] ${slug} [html] 清单 ${Object.keys(man.pages).length} 页（${man.failed} 失败） updatedAt=${today} translatedAt=${acceptOnly ? '不写' : today}`);
   }
   writeFileSync('sites.json', JSON.stringify(sites, null, 2) + '\n');
   return 0;
 }
 
-export { buildManifestFromUrls, checkHtmlSiteForTest, applyDeliveryMeta };
+export { buildManifestFromUrls, checkHtmlSiteForTest, applyDeliveryMeta, localMirrorPathsForTest };
 
 if (isMain) {
   main().then(code => process.exit(code)).catch(e => {

@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { hashHtml } from './check-upstream-lib.mjs';
+import { execSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 
 // 主脚本以 ESM 导入（CLI 部分有 isMain 守卫不会执行）
 const cu = await import('./check-upstream.mjs');
@@ -83,4 +87,32 @@ test('applyDeliveryMeta：git 站写三字段', () => {
   assert.equal(site.meta.upstreamSha, 'abcdef1234567890');
   assert.equal(site.meta.updatedAt, '2026-12-01');
   assert.equal(site.meta.translatedAt, '2026-12-03');
+});
+
+test('applyDeliveryMeta：acceptOnly 不写 translatedAt', () => {
+  const s = { slug: 'x', meta: {} };
+  cu.applyDeliveryMeta(s, { sha: 'abc1234', date: '2026-12-01T00:00:00Z' }, '2026-12-03');
+  assert.equal(s.meta.translatedAt, '2026-12-03');
+  const s2 = { slug: 'x', meta: {} };
+  cu.applyDeliveryMeta(s2, { sha: 'abc1234', date: '2026-12-01T00:00:00Z' }, '2026-12-03', { markTranslated: false });
+  assert.equal(s2.meta.upstreamSha, 'abc1234');
+  assert.equal(s2.meta.updatedAt, '2026-12-01');
+  assert.equal(s2.meta.translatedAt, undefined);
+});
+
+test('localMirrorPaths：html 目录枚举，忽略 node_modules/.translation-state', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'lmp-'));
+  try {
+    writeFileSync(path.join(dir, 'index.html'), '<p>root</p>');
+    mkdirSync(path.join(dir, 'docs'), { recursive: true });
+    writeFileSync(path.join(dir, 'docs', 'foo.html'), '<p>f</p>');
+    mkdirSync(path.join(dir, 'node_modules'), { recursive: true });
+    writeFileSync(path.join(dir, 'node_modules', 'x.html'), '<p>x</p>');
+    mkdirSync(path.join(dir, '.translation-state'), { recursive: true });
+    writeFileSync(path.join(dir, '.translation-state', 'y.html'), '<p>y</p>');
+    const got = cu.localMirrorPathsForTest(dir);
+    assert.deepEqual([...got].sort(), ['docs/foo']); // 根 index.html 归一化为空串被弃（已知口径）
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

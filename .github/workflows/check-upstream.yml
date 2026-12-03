@@ -112,7 +112,7 @@ jobs:
           [ "$COUNT" -gt 0 ] || { echo "无新增清单，跳过提交"; exit 0; }
           git config user.name "lifeng"
           git config user.email "294916781@qq.com"
-          git add -A -- '*/.translation-state/upstream-manifest.json'
+          git add -A -- '*/.translation-state/upstream-manifest.json' sites.json
           git commit -q -m "ci: 初始化源站检查基线清单 ×${COUNT}（check-upstream）"
           git push origin HEAD:master
           echo "已推送 ${COUNT} 份基线清单到 master（会触发一次 deploy，属预期）"
