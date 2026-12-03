@@ -1,0 +1,153 @@
+// check-upstream 纯函数库：站点分类 / snap 解析 / 路径与 HTML 归一化 / sitemap 提取 /
+// 集合差 / 下拉选项生成重写 / 汇总渲染。CLI 主脚本见 check-upstream.mjs，单测见同名 .test.mjs。
+import { createHash } from 'node:crypto';
+
+export const REPO_HOSTS = new Set(['github.com', 'gitlab.com', 'gitee.com', 'bitbucket.org']);
+
+export function hostOf(u) {
+  try {
+    return new URL(u).hostname.toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+// 形态判定：check 显式字段优先（repo 指向仓库并非站点源码的闭源站靠它纠正），其次 repo host
+export function resolveMode(site) {
+  if (site.check === 'git' || site.check === 'html') return site.check;
+  return site.repo && REPO_HOSTS.has(hostOf(site.repo)) ? 'git' : 'html';
+}
+
+// meta.snap 自由文本提取上游快照日期
+export function parseSnapDate(snap) {
+  const m = /(\d{4}-\d{2}-\d{2})/.exec(snap || '');
+  return m ? m[1] : null;
+}
+
+// meta.snap 自由文本提取快照 SHA（≥7 位 hex 连排；日期数字串 4-8 位但被 -/（） 断开，
+// "2026" 只 4 位，均不会满足 ≥7 且前后无 hex 字符的约束）
+export function parseSnapSha(snap) {
+  const m = /(?:^|[^0-9a-f])([0-9a-f]{7,40})(?![0-9a-f])/i.exec(snap || '');
+  return m ? m[1] : null;
+}
+
+// URL → 归一化页面路径（站点内/镜像间对比的统一口径）
+export function normalizePagePath(rawUrl, base = '') {
+  let u;
+  try {
+    u = new URL(rawUrl);
+  } catch {
+    return null;
+  }
+  let p;
+  try {
+    p = decodeURIComponent(u.pathname);
+  } catch {
+    p = u.pathname;
+  }
+  if (base) {
+    const b = base.endsWith('/') ? base : `${base}/`;
+    const bp = new URL(b, u.origin).pathname;
+    if (p.startsWith(bp)) p = p.slice(bp.length - 1); // 保留 leading /
+  }
+  return p
+    .replace(/\/index\.html$/i, '')
+    .replace(/\.html$/i, '')
+    .replace(/^\/+/, '')
+    .replace(/\/+$/, '');
+}
+
+// HTML 正文归一化：去注释/script/style/noscript → 去标签 → 折叠空白
+export function normalizeHtml(html) {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|noscript)\b[\s\S]*?<\/\1\s*>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function hashHtml(html) {
+  return createHash('sha256').update(normalizeHtml(html)).digest('hex');
+}
+
+// sitemap/说明：loc 提取（一层即可，sitemapindex 由调用方展开）
+export function extractSitemapLocs(xml) {
+  return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map(m => m[1].trim());
+}
+
+export const isSitemapIndex = (xml) => /<sitemapindex[\s>]/i.test(xml);
+
+// URL 集合差（入参为归一化路径 Set），输出排序
+export function diffUrlSets(upstream, mirror) {
+  const added = [...upstream].filter(x => !mirror.has(x)).sort();
+  const removed = [...mirror].filter(x => !upstream.has(x)).sort();
+  return { added, removed };
+}
+
+// 下拉只列中文站（en 镜像不检查、不进下拉）
+export function filterCheckableSites(sites) {
+  return sites.filter(s => s.lang !== 'en');
+}
+
+// workflow options 列表行（缩进 10 空格对齐），all 置顶
+export function optionLines(sites) {
+  return ['all', ...filterCheckableSites(sites).map(s => s.slug)].map(s => `          - ${s}`);
+}
+
+// 重写标记区间（幂等）；标记缺失返回 null 由调用方报错
+export function rewriteCheckOptions(workflowText, lines) {
+  const re = /([ \t]*#[ \t]*CHECK_SITE_OPTIONS:BEGIN[^\n]*\n)[\s\S]*?([ \t]*#[ \t]*CHECK_SITE_OPTIONS:END[^\n]*)/;
+  if (!re.test(workflowText)) return null;
+  return workflowText.replace(re, `$1${lines.join('\n')}\n$2`);
+}
+
+// 结果数组 → step summary markdown（表格 + 每个有更新站的折叠明细）
+export function renderSummary(results) {
+  const ICON = { clean: '✅', updated: '🔔', error: '❌', 'baseline-missing': '⚠️', 'manifest-missing': '⚠️' };
+  const LABEL = { clean: '无更新', updated: '有更新', error: '检查失败', 'baseline-missing': '基线缺失', 'manifest-missing': '清单缺失' };
+  const scaleOf = (r) => {
+    if (r.verdict === 'clean') return '—';
+    if (r.verdict !== 'updated') return r.note || '—';
+    const t = r.truncated ? '（文件清单已截断 ≥300）' : '';
+    return `新增 ${(r.added || []).length} · 修改 ${(r.changed || r.files || []).length} · 删除 ${(r.removed || []).length}${t}`;
+  };
+  const lines = [
+    '## 源站更新检查结果',
+    '',
+    '| 站点 | 翻译时间 | 更新时间 | 结论 | 变更规模 |',
+    '|---|---|---|---|---|',
+    ...results.map(r =>
+      `| ${r.name}（${r.slug}） | ${r.translatedAt || '—'} | ${r.updatedAt || '—'} | ${ICON[r.verdict] || '❓'} ${LABEL[r.verdict] || r.verdict} | ${scaleOf(r)} |`),
+  ];
+  for (const r of results.filter(x => x.verdict === 'updated')) {
+    lines.push('', `<details><summary>${r.name}（${r.slug}）变更明细</summary>`, '');
+    if (r.files) {
+      const show = r.files.slice(0, 50);
+      lines.push(
+        `变更文件（${r.files.length}${r.truncated ? '，已截断' : ''}，其中 md/mdx ${r.mdCount} 个）：`,
+        '',
+        '```',
+        ...show.map(f => `${f.status}  ${f.filename}`),
+        ...(r.files.length > 50 ? [`… 其余 ${r.files.length - 50} 个省略`] : []),
+        '```');
+    } else {
+      const sec = (title, list) => (list.length
+        ? [`${title}（${list.length}）：`, '', '```', ...list.slice(0, 50), ...(list.length > 50 ? [`… 其余 ${list.length - 50} 个省略`] : []), '```', '']
+        : []);
+      lines.push(
+        ...sec('新增页', r.added || []),
+        ...sec('内容变更页', r.changed || []),
+        ...((r.removed || []).length
+          ? [`上游消失页（${r.removed.length}，可能为刻意不收录，不计更新信号）：`, '', '```', ...r.removed.slice(0, 20), '```', '']
+          : []));
+    }
+    lines.push('</details>');
+  }
+  return lines.join('\n');
+}
+
+// 红/绿：任一站得出 clean/updated 即绿；全部站无法检查/失败 → 红
+export function evaluateRunOutcome(results) {
+  return results.some(r => r.verdict === 'clean' || r.verdict === 'updated') ? 'ok' : 'fail';
+}
