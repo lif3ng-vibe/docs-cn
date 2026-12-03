@@ -366,6 +366,27 @@ jobs:
           fi
           echo "产物校验通过"
 
+      - name: 写检查基线（upstreamSha/updatedAt/translatedAt + HTML 清单 + 下拉选项）
+        # compare-only run 到此步时 CLAUDE_STATUS 尚未写 done，天然跳过
+        if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ env.SLUG }}
+          ISSUE_NUMBER: ${{ env.ISSUE_NUMBER }}
+        run: |
+          set -euo pipefail
+          node scripts/check-upstream.mjs --post-delivery --site "$SLUG" \
+            || echo "⚠️ 检查基线写入失败（不阻塞交付，可本地补跑 --post-delivery）"
+          node scripts/gen-check-options.cjs
+          git add -A -- sites.json .github/workflows/check-upstream.yml
+          for f in "${SLUG}-docs-cn/.translation-state/upstream-manifest.json" \
+                   "${SLUG}-cn/.translation-state/upstream-manifest.json"; do
+            if [ -f "$f" ]; then git add -A -- "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -q -m "ci: 写源站检查基线（issue #${ISSUE_NUMBER}）"
+          fi
+
       - name: 兜底残留提交 + 最终 push
         if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done'
         run: |
