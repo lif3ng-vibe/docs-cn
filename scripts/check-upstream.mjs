@@ -6,7 +6,7 @@
 //     --out 写 changes-report.json（未来增量重译的消费接口）
 //   node scripts/check-upstream.mjs --post-delivery --site <slug>
 //     翻译交付后写基线：git 站写 upstreamSha/updatedAt；HTML 站生成清单；一律写 translatedAt
-// 退出码：任一站得出 clean/updated → 0；全部站 error/baseline-missing/manifest-missing → 1
+// 退出码：任一站得出 clean/updated → 0；全部站无法检查或运行失败（含 sites.json 缺失/损坏等基础设施故障）→ 1
 //         参数错误 → 2
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { execFile } from 'node:child_process';
@@ -120,11 +120,15 @@ async function checkGitSite(site) {
     return { verdict: 'error', note: `compare API 失败（基线 ${base.slice(0, 7)}）：${String(e.message).split('\n')[0]}` };
   }
   const files = (cmp.files || []).map(f => ({ status: f.status, filename: f.filename }));
-  const truncated = files.length >= 300; // compare API files 上限 300
+  const truncated = files.length >= 300; // compare API files 上限 300，truncated 时分类不完整（truncated 标志已由上游携带）
   const mdCount = files.filter(f => /\.(md|mdx|mdoc)$/i.test(f.filename)).length;
+  // 按 compare API 的 status 分类，供汇总表格新增/修改/删除计数
+  const added = files.filter(f => f.status === 'added').map(f => f.filename);
+  const removed = files.filter(f => f.status === 'removed').map(f => f.filename);
+  const changed = files.filter(f => !['added', 'removed'].includes(f.status)).map(f => f.filename);
   return {
     verdict: 'updated', currentSha: head.sha, truncated, mdCount, files,
-    added: [], changed: [], removed: [],
+    added, changed, removed,
   };
 }
 
@@ -142,6 +146,9 @@ async function fetchSitemapPages(orig, fetchImpl = fetchText) {
     let locs = lib.extractSitemapLocs(xml);
     if (lib.isSitemapIndex(xml)) {
       const children = await mapLimit(locs, 4, (u) => fetchImpl(u).then(lib.extractSitemapLocs));
+      const failedKids = children.filter(a => !Array.isArray(a)).length;
+      // 子 sitemap 抓取失败不能静默：页面清单会不完整，漏报新增页
+      if (failedKids) console.error(`[sitemap] sitemapindex 子抓取失败 ${failedKids} 个（页面清单可能不完整）`);
       locs = children.flatMap(a => (Array.isArray(a) ? a : []));
     }
     // 归一化以被抓站自身为 base：上游与镜像（/docs-cn/<slug>/ 前缀）才能落到同一路径坐标系
@@ -257,7 +264,14 @@ const checkHtmlSite = (site) => {
 
 // ---------- main ----------
 async function main() {
-  const sites = JSON.parse(readFileSync('sites.json', 'utf8'));
+  let sites;
+  try {
+    sites = JSON.parse(readFileSync('sites.json', 'utf8'));
+  } catch (e) {
+    // sites.json 缺失/损坏属基础设施故障（退出码 1），不是参数错误（2）
+    console.error(`::error::无法读取/解析 sites.json：${String(e.message || e).split('\n')[0]}`);
+    process.exit(1);
+  }
   const checkable = lib.filterCheckableSites(sites);
   if (POST) return postDeliveryMain(sites, SITE);
   const targets = SITE === 'all' ? checkable : (() => {
@@ -333,7 +347,8 @@ async function postDeliveryMain(sites, slug) {
     if (!repo) throw new Error(`repo 非 GitHub 仓库：${s.repo}`);
     const head = await upstreamHead(repo);
     applyDeliveryMeta(s, head, today);
-    console.log(`[post-delivery] ${slug} [git] upstreamSha=${head.sha.slice(0, 7)} updatedAt=${today} translatedAt=${today}`);
+    // updatedAt 打印实际写入值（applyDeliveryMeta 写的是上游 head 日期，非当天）
+    console.log(`[post-delivery] ${slug} [git] upstreamSha=${head.sha.slice(0, 7)} updatedAt=${head.date.slice(0, 10)} translatedAt=${today}`);
   } else {
     const dir = siteDir(slug);
     if (!dir) throw new Error('站点目录不在 hub 仓库内，无法写清单');
@@ -354,6 +369,7 @@ export { buildManifestFromUrls, checkHtmlSiteForTest, applyDeliveryMeta };
 if (isMain) {
   main().then(code => process.exit(code)).catch(e => {
     console.error(e);
-    process.exit(2);
+    // 运行期异常（网络/API/IO）属基础设施故障 → 1；参数错误只在 CLI 校验处 → 2
+    process.exit(1);
   });
 }

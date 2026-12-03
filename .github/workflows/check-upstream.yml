@@ -87,7 +87,8 @@ jobs:
             const sites = JSON.parse(require("fs").readFileSync("sites.json", "utf8"));
             const valid = ["all", ...sites.filter(s => s.lang !== "en").map(s => s.slug)];
             if (!valid.includes(process.env.SITE)) {
-              console.error("::error::site=[" + process.env.SITE + "] 不在已收录列表。合法值：\n" + valid.join("\n"));
+              // workflow 命令协议单行生效：换行须用 %0A 编码，否则注解只剩第一行
+              console.error("::error::site=[" + process.env.SITE + "] 不在已收录列表。合法值：%0A" + valid.join("%0A"));
               process.exit(1);
             }
           '

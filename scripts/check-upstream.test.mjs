@@ -1,8 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  normalizePagePath, extractSitemapLocs,
-} from './check-upstream-lib.mjs';
+import { hashHtml } from './check-upstream-lib.mjs';
 
 // 主脚本以 ESM 导入（CLI 部分有 isMain 守卫不会执行）
 const cu = await import('./check-upstream.mjs');
@@ -22,7 +20,7 @@ test('buildManifestFromUrls：rawUrls → pages{path:{url,hash}}，失败计数'
   assert.equal(man.failed, 1);
 });
 
-test('checkHtmlSite：新增页 + 内容变更 + 全净三种结论', async () => {
+test('checkHtmlSite：新增页 + 内容变更 + 镜像不可达退化为清单基线', async () => {
   const manifest = {
     origin: 'https://x.dev',
     generatedAt: '2026-01-01',
@@ -56,6 +54,27 @@ test('checkHtmlSite：新增页 + 内容变更 + 全净三种结论', async () =
   const r2 = await cu.checkHtmlSiteForTest({ slug: 'x', orig: 'https://x.dev/' }, manifest2, impl2);
   assert.equal(r2.verdict, 'clean');
   assert.deepEqual(r2.changed, []);
+});
+
+test('checkHtmlSite：空 sitemap（200 + 0 loc）退化为清单指纹对比，不炸不产幻影页', async () => {
+  // 8d0b79d2 回归钉子：空 Set 也是 truthy，上游 sitemap 必须按不可用处理而非按 0 页集合参与 diff
+  const html = '<p>正文</p>';
+  const manifest = {
+    origin: 'https://x.dev',
+    generatedAt: '2026-01-01',
+    pages: { 'a': { url: 'https://x.dev/a', hash: hashHtml(html) } },
+  };
+  const impl = async (u) => {
+    if (!u.startsWith('https://x.dev/')) throw new Error('HTTP 404'); // 镜像不可达
+    return u.endsWith('.xml')
+      ? '<!doctype html><html><body>SPA 壳，无任何 loc</body></html>'
+      : html;
+  };
+  const r = await cu.checkHtmlSiteForTest({ slug: 'x', orig: 'https://x.dev/' }, manifest, impl);
+  assert.equal(r.verdict, 'clean'); // 结论来自清单指纹（内容未变 → clean）
+  assert.deepEqual(r.added, []); // 空清单不得产生幻影新增页
+  assert.deepEqual(r.removed, []);
+  assert.equal(r.note, '上游无 sitemap，仅做清单内页指纹对比');
 });
 
 test('applyDeliveryMeta：git 站写三字段', () => {

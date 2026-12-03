@@ -104,18 +104,33 @@ test('rewriteCheckOptions：幂等重写标记区间，缺标记返回 null', ()
   assert.equal(rewriteCheckOptions('no markers here', ['          - all']), null);
 });
 
-test('renderSummary：表格 + 折叠明细', () => {
+test('renderSummary：表格 + 折叠明细（git 形态 changed:[]+files 与 html 形态纯数组都要渲染正确）', () => {
   const md = renderSummary([
     { slug: 'a', name: 'A 站', verdict: 'clean', translatedAt: '2026-01-01', updatedAt: '2026-01-02' },
     {
+      // git 站新形态：三分类数组恒定义，空 changed 是真零（不回退 files，防止全为新增文件时修改虚高）
       slug: 'b', name: 'B 站', verdict: 'updated', translatedAt: '2026-01-01', updatedAt: '2026-01-02',
-      added: ['docs/new'], changed: ['docs/x', 'docs/y'], removed: [], mdCount: 2, files: [
+      added: [], changed: [], removed: [], mdCount: 2, files: [
         { status: 'modified', filename: 'docs/x' }, { status: 'modified', filename: 'docs/y' },
       ],
     },
+    {
+      // changed 未定义（如旧数据/html 变体）时修改数才回退 files.length
+      slug: 'e', name: 'E 站', verdict: 'updated', translatedAt: '2026-01-01', updatedAt: '2026-01-02',
+      added: [], removed: [], mdCount: 2, files: [
+        { status: 'modified', filename: 'docs/x' }, { status: 'modified', filename: 'docs/y' },
+      ],
+    },
+    {
+      // html 站形态：只有 added/changed/removed 数组，无 files
+      slug: 'd', name: 'D 站', verdict: 'updated', translatedAt: '2026-01-01', updatedAt: '2026-01-02',
+      added: ['docs/new'], changed: ['docs/z'], removed: [],
+    },
     { slug: 'c', name: 'C 站', verdict: 'baseline-missing', note: '基线缺失——当前 HEAD abc1234' },
   ]);
-  assert.ok(md.includes('| B 站（b） | 2026-01-01 | 2026-01-02 | 🔔 有更新 | 新增 1 · 修改 2 · 删除 0 |'));
+  assert.ok(md.includes('| B 站（b） | 2026-01-01 | 2026-01-02 | 🔔 有更新 | 新增 0 · 修改 0 · 删除 0 |'));
+  assert.ok(md.includes('| E 站（e） | 2026-01-01 | 2026-01-02 | 🔔 有更新 | 新增 0 · 修改 2 · 删除 0 |'));
+  assert.ok(md.includes('| D 站（d） | 2026-01-01 | 2026-01-02 | 🔔 有更新 | 新增 1 · 修改 1 · 删除 0 |'));
   assert.ok(md.includes('✅ 无更新'));
   assert.ok(md.includes('⚠️ 基线缺失'));
   assert.ok(md.includes('<details>'));

@@ -109,8 +109,11 @@ export function renderSummary(results) {
   const scaleOf = (r) => {
     if (r.verdict === 'clean') return '—';
     if (r.verdict !== 'updated') return r.note || '—';
+    // git 站 changed:[] 是真零（checkGitSite 恒定义三数组）；仅 changed 未定义（html 形态无分类数组）才回退 files 计数
+    const cnt = (arr) => (arr && arr.length) || 0;
+    const changedCount = r.changed ? r.changed.length : ((r.files && r.files.length) || 0);
     const t = r.truncated ? '（文件清单已截断 ≥300）' : '';
-    return `新增 ${(r.added || []).length} · 修改 ${(r.changed || r.files || []).length} · 删除 ${(r.removed || []).length}${t}`;
+    return `新增 ${cnt(r.added)} · 修改 ${changedCount} · 删除 ${cnt(r.removed)}${t}`;
   };
   const lines = [
     '## 源站更新检查结果',
@@ -125,7 +128,7 @@ export function renderSummary(results) {
     if (r.files) {
       const show = r.files.slice(0, 50);
       lines.push(
-        `变更文件（${r.files.length}${r.truncated ? '，已截断' : ''}，其中 md/mdx ${r.mdCount} 个）：`,
+        `变更文件（${r.files.length}${r.truncated ? '，已截断' : ''}，其中 md/mdx ${r.mdCount || 0} 个）：`,
         '',
         '```',
         ...show.map(f => `${f.status}  ${f.filename}`),

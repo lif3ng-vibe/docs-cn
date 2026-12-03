@@ -488,7 +488,7 @@
       "ai-app-dev"
     ],
     "orig": "https://lightpanda.io/docs/",
-    "repo": "https://github.com/lightpanda-io/browser",
+    "repo": "https://github.com/lightpanda-io/docs",
     "meta": {
       "pages": "50 页",
       "stack": "Nextra 4 + Next 15 原班构建（私有共享包本地桩实现）",
