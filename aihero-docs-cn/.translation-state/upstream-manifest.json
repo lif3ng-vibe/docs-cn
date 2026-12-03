@@ -1,0 +1,863 @@
+{
+  "origin": "https://www.aihero.dev/",
+  "generatedAt": "2026-12-03",
+  "pages": {
+    "newsletter": {
+      "url": "https://www.aihero.dev/newsletter",
+      "hash": "cbd497fac997405e575ed1a38828f08cefb9cc894c6f2fd73b153399afaa7a4c"
+    },
+    "skills": {
+      "url": "https://www.aihero.dev/skills",
+      "hash": "bd63d31373cc1455bf9f5da0f5770aef0fb124860dd0447a5d660ffe6c1c0828"
+    },
+    "skills/subscribe": {
+      "url": "https://www.aihero.dev/skills/subscribe",
+      "hash": "8fed344bf1f019a4b909b57086e1ee09ff9d8a4070956643c0fa165dc5a4c710"
+    },
+    "workshops/ai-coding-crash-course": {
+      "url": "https://www.aihero.dev/workshops/ai-coding-crash-course",
+      "hash": "4f826a1a3ac3a8b07614a834dd9f57607ee502009800d3fa1720c6230b9e01ed"
+    },
+    "workshops/ai-sdk-v6-crash-course": {
+      "url": "https://www.aihero.dev/workshops/ai-sdk-v6-crash-course",
+      "hash": "1a7c63f45c6a4a45ab1ea5352289f13558f2f88a1a2288f819e6bed72f3fb122"
+    },
+    "workshops/ai-sdk-v6-crash-course/generating-objects-via-output~dkm2k": {
+      "url": "https://www.aihero.dev/workshops/ai-sdk-v6-crash-course/generating-objects-via-output~dkm2k",
+      "hash": "0ff68b0032e400764b96cbdcb36043d67652b3f0f46267ca0aba0cb5962b80d1"
+    },
+    "skills-catalog": {
+      "url": "https://www.aihero.dev/skills-catalog",
+      "hash": "d73709c6c6fc91414da7ccc6c26fe32a72ddad3f67b924e0ab0004308daf5055"
+    },
+    "llm-fundamentals": {
+      "url": "https://www.aihero.dev/llm-fundamentals",
+      "hash": "e7b431812aa27a22431acdbefa10b62275f1b5a9cd50350b31596c9948399ab8"
+    },
+    "ai-engineer-roadmap": {
+      "url": "https://www.aihero.dev/ai-engineer-roadmap",
+      "hash": "0ee09da36b8c1878782f96afa488ff3028f928a0255e0f5b823ae77d1c8b9b28"
+    },
+    "model-context-protocol-tutorial": {
+      "url": "https://www.aihero.dev/model-context-protocol-tutorial",
+      "hash": "c7cbd8a8bdd3dcbd45a738d26d53f2af59dbbac650c42759f70f6e5f602fa22f"
+    },
+    "vercel-ai-sdk-tutorial": {
+      "url": "https://www.aihero.dev/vercel-ai-sdk-tutorial",
+      "hash": "8a41945cca91f2a6886753c22295d1d2613846d1433fb2431fc5930ca8f8b02f"
+    },
+    "armin-ronacher-and-mario-zechner-on-coding-with-agents~fn8vd": {
+      "url": "https://www.aihero.dev/armin-ronacher-and-mario-zechner-on-coding-with-agents~fn8vd",
+      "hash": "8db38174fbdde49b803d325d573f61f68c3e1a832420f2b59e2b0b1b295d5edd"
+    },
+    "watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n": {
+      "url": "https://www.aihero.dev/watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n",
+      "hash": "f5baf2446d182e3249a4db1f7448e8fed11ced9cfe95562d9e88fc02a2193ece"
+    },
+    "the-home-repo-pattern": {
+      "url": "https://www.aihero.dev/the-home-repo-pattern",
+      "hash": "2643cfa1a4b033da203800fa95119d752d5eeb346927dfd62b616eb6c059cd46"
+    },
+    "skills-changelog-v13-implement-spec-pr-retro-and-glossary-md": {
+      "url": "https://www.aihero.dev/skills-changelog-v13-implement-spec-pr-retro-and-glossary-md",
+      "hash": "0c9690609f2a37196799a1502ba1e519765767eff4d72c47896e1c6cda23c28f"
+    },
+    "skills-implement-spec": {
+      "url": "https://www.aihero.dev/skills-implement-spec",
+      "hash": "8efe9cc2cad12dfcf12f005fcc0b2e2e5268cefc8a3be93ff3f3637b100bd115"
+    },
+    "skills-pr": {
+      "url": "https://www.aihero.dev/skills-pr",
+      "hash": "c949d59a7bd90605a4985b528d2ed3027130785a1e44543f5869c7d7669474de"
+    },
+    "skills-retro": {
+      "url": "https://www.aihero.dev/skills-retro",
+      "hash": "38e6a8c0959cdc6fa5f0923e0b1472b538f2e7f9dd31f1d31ec70b3a78ab0b8e"
+    },
+    "skills-grill-with-docs": {
+      "url": "https://www.aihero.dev/skills-grill-with-docs",
+      "hash": "abb6c7c38f1e67c21a33dfd683d9c539083ffccab16a0638ed5b8984d3587d15"
+    },
+    "skills-implement": {
+      "url": "https://www.aihero.dev/skills-implement",
+      "hash": "60d7bad8604623b73e88e08de2eb95f25df3299666cbdde745e281979684108c"
+    },
+    "skills-wayfinder": {
+      "url": "https://www.aihero.dev/skills-wayfinder",
+      "hash": "f6f6e283c0f7343f6c4a893a1009ae2284741ce12fdbc7dc0e3ff0b668b62ac8"
+    },
+    "skills-domain-modeling": {
+      "url": "https://www.aihero.dev/skills-domain-modeling",
+      "hash": "6f3690d62dc635e1b36d2cf330e1de629ddae4b9ffde36774a4279cbbc0f007a"
+    },
+    "skills-wizard": {
+      "url": "https://www.aihero.dev/skills-wizard",
+      "hash": "44513c25496176c3a44aca89dd1f1fcea80c2fd7c97ed8a119a31291ea25d755"
+    },
+    "skills-teach": {
+      "url": "https://www.aihero.dev/skills-teach",
+      "hash": "fb11bd2cb7b17afc5bb0d2cf9cc87c4b29534825662949eeffc5a6ea1a626c5d"
+    },
+    "skills-grilling": {
+      "url": "https://www.aihero.dev/skills-grilling",
+      "hash": "fca6b8fef2279e20ea3e5bc4e97649fa20f2edc50f99e9dd4ce5460691da6440"
+    },
+    "skills-code-review": {
+      "url": "https://www.aihero.dev/skills-code-review",
+      "hash": "ac1a1b89e1e81ff949d230b657c2035c7b3c40acbf8da2c817b0f6ba76f6222a"
+    },
+    "skills-to-questionnaire": {
+      "url": "https://www.aihero.dev/skills-to-questionnaire",
+      "hash": "728665cc0c7679c8d112f7b8720215a5bd01d7f30095ff8bc093348bc45d923a"
+    },
+    "skills-triage": {
+      "url": "https://www.aihero.dev/skills-triage",
+      "hash": "c888072390840bfa13a10df45b056b52e6a528e7d6a1186d215036e55e61feea"
+    },
+    "skills-codebase-design": {
+      "url": "https://www.aihero.dev/skills-codebase-design",
+      "hash": "ad89572eeb31b3b8fb9243ac21c374871a8ff043202af83d94a5529949a35d3c"
+    },
+    "skills-setup-matt-pocock-skills": {
+      "url": "https://www.aihero.dev/skills-setup-matt-pocock-skills",
+      "hash": "dd9f7e1e4d3ed77169103485fe9ebca62168b804a9fbda048ed213d3424cf3b7"
+    },
+    "skills-diagnosing-bugs": {
+      "url": "https://www.aihero.dev/skills-diagnosing-bugs",
+      "hash": "d7ccba8cee381f98addfde464f53ce4aaa9178a247d760b87284f76c113140d8"
+    },
+    "skills-tdd": {
+      "url": "https://www.aihero.dev/skills-tdd",
+      "hash": "52f8fe1b23ee432f43eae549092f8e3a75c1e7904267c858bb0403a50e713818"
+    },
+    "skills-handoff": {
+      "url": "https://www.aihero.dev/skills-handoff",
+      "hash": "38fbcdde85ef62e0fda724f8f63f021af8ecee60084a9daea5b8b4caa0fdc16c"
+    },
+    "skills-grill-me": {
+      "url": "https://www.aihero.dev/skills-grill-me",
+      "hash": "5312673674ea48e3cc9fafda2f7caa910d6a156b1e6ce51cde7593216253c8ab"
+    },
+    "skills-to-spec": {
+      "url": "https://www.aihero.dev/skills-to-spec",
+      "hash": "cc83dea1b073fa2b69918e232eede61f9d578ed131c8e56ae4123eb91c39555d"
+    },
+    "skills-improve-codebase-architecture": {
+      "url": "https://www.aihero.dev/skills-improve-codebase-architecture",
+      "hash": "50f0e41b8e2764bbce2769348391b1cc0a8feba9f00dda6c91e027abdad3dd96"
+    },
+    "skills-to-tickets": {
+      "url": "https://www.aihero.dev/skills-to-tickets",
+      "hash": "520f8d20603a4c648fdeea244812684f59b727562c55bbf769e8f3f9427d172e"
+    },
+    "skills-prototype": {
+      "url": "https://www.aihero.dev/skills-prototype",
+      "hash": "41684e31b8ceb6183577c291fe827f3019ff344b59f8fffe8f9463cf468c8191"
+    },
+    "skills-writing-for-agents": {
+      "url": "https://www.aihero.dev/skills-writing-for-agents",
+      "hash": "0c66c8e98ece50dc449c6a20ef172da1711b470e00375e9ce4f8a236a35fa3e5"
+    },
+    "skills-resolving-merge-conflicts": {
+      "url": "https://www.aihero.dev/skills-resolving-merge-conflicts",
+      "hash": "411d7e2af5e47f2bd2a6f7f753373f24b3d8d974e773e5470e67ab9e6877696f"
+    },
+    "skills-ask-matt": {
+      "url": "https://www.aihero.dev/skills-ask-matt",
+      "hash": "3b1e60fcb5fda9b0ba01c8ff8e5571a382a55224b2bdb7fd6821ad3e084ce68f"
+    },
+    "skills-research": {
+      "url": "https://www.aihero.dev/skills-research",
+      "hash": "e8be99df9b37f642e2fd0816d10974e10635c34811a8d5fb88000d82a3186314"
+    },
+    "skills-wait-what": {
+      "url": "https://www.aihero.dev/skills-wait-what",
+      "hash": "5a3b23b2b8e7b5a5b12c07c243c5b836ea08f92eb9416b80e1c7a17a43e210f9"
+    },
+    "how-to-kill-the-bloat-in-claude-codes-system-prompt": {
+      "url": "https://www.aihero.dev/how-to-kill-the-bloat-in-claude-codes-system-prompt",
+      "hash": "5f7f562fc2a8d362a28334721e2886280ae463012d8550e1593899c2b79bdc65"
+    },
+    "learn-anything-with-my-teach-skill": {
+      "url": "https://www.aihero.dev/learn-anything-with-my-teach-skill",
+      "hash": "ea44f4fbdfc79248dae3c390bf6c6e0273c0a79604bd1fa033e76b0cb24df1a8"
+    },
+    "things-people-get-wrong-with-grill-me-and-grill-with-docs": {
+      "url": "https://www.aihero.dev/things-people-get-wrong-with-grill-me-and-grill-with-docs",
+      "hash": "ae9e8d63e4055c4957e288959f9961d6f11ee3cbabbf10c3f8b8f61e61f17421"
+    },
+    "how-to-improve-your-llm-powered-app": {
+      "url": "https://www.aihero.dev/how-to-improve-your-llm-powered-app",
+      "hash": "9523dc92bf431749b4cec134bcf0361b7e439ea6129c993b93834ddb7647af6d"
+    },
+    "grill-with-docs": {
+      "url": "https://www.aihero.dev/grill-with-docs",
+      "hash": "11480c8deb4ec70f8dcd7fb27d18adfcf23f86f02b4ca4f88259bda6493a9b01"
+    },
+    "burn-through-your-backlog-with-my-triage-skill": {
+      "url": "https://www.aihero.dev/burn-through-your-backlog-with-my-triage-skill",
+      "hash": "bf4daba352bf5a8446b3b432ceac72167ff27dfa52f97230d3c074279d2fae34"
+    },
+    "skills-changelog-ubiquitous-language-grill-with-docs": {
+      "url": "https://www.aihero.dev/skills-changelog-ubiquitous-language-grill-with-docs",
+      "hash": "b5fd285393910b088fe2e63bbdddd2ecb273ea851b6b8531dfc4c2da6c86b593"
+    },
+    "my-grill-me-skill-has-gone-viral": {
+      "url": "https://www.aihero.dev/my-grill-me-skill-has-gone-viral",
+      "hash": "e5ee001ef1e72c937f1f30e152d86436af1422f6a5cf9810b683a3fa3e534e09"
+    },
+    "real-world-feature-build-with-claude-code": {
+      "url": "https://www.aihero.dev/real-world-feature-build-with-claude-code",
+      "hash": "e9de6699e3da175a53e52efff1a16ac0f1e82a516b50a8bf8cede8920477ed71"
+    },
+    "5-agent-skills-i-use-every-day": {
+      "url": "https://www.aihero.dev/5-agent-skills-i-use-every-day",
+      "hash": "08a2959677910b8e23add8d9b0dcf0f8d5d3856e5429a89c76d69d511ef83352"
+    },
+    "my-7-phases-of-ai-development": {
+      "url": "https://www.aihero.dev/my-7-phases-of-ai-development",
+      "hash": "e830b843bd4febc9816771f76852dc73b6e63371eedd5492d5dcb9cb758d155a"
+    },
+    "my-claude-code-cohort-a-teaser": {
+      "url": "https://www.aihero.dev/my-claude-code-cohort-a-teaser",
+      "hash": "4e50b9cc8a12adba922fca409c71399ff2187e79ce10743c6877f272beb95786"
+    },
+    "ways-ai-coding-has-rewired-my-brain": {
+      "url": "https://www.aihero.dev/ways-ai-coding-has-rewired-my-brain",
+      "hash": "160b0c0255b8a6ac98151a8d05af0e5e4ff4e0eba44ce2bc4301e256a88d4284"
+    },
+    "how-to-make-codebases-ai-agents-love": {
+      "url": "https://www.aihero.dev/how-to-make-codebases-ai-agents-love",
+      "hash": "4b7218354789afd1275307ad32e8bf94e3843236de0f751170028831eda4357d"
+    },
+    "how-to-use-claude-code-hooks-to-enforce-the-right-cli": {
+      "url": "https://www.aihero.dev/how-to-use-claude-code-hooks-to-enforce-the-right-cli",
+      "hash": "865da81f53c26c3c3b1d48096f0ba10bcd5d97a77fb263028f267d5741d6226b"
+    },
+    "never-run-claude-init": {
+      "url": "https://www.aihero.dev/never-run-claude-init",
+      "hash": "8dcfc7650251122774657bbdbba7a25a8dbbff6e96662c88f7a9bf5f4962e587"
+    },
+    "this-hook-stops-claude-code-running-dangerous-git-commands": {
+      "url": "https://www.aihero.dev/this-hook-stops-claude-code-running-dangerous-git-commands",
+      "hash": "6630dbfefb590c810c87461e2f509f87cd5354a15d822d98d527b9756933138d"
+    },
+    "skill-test-driven-development-claude-code": {
+      "url": "https://www.aihero.dev/skill-test-driven-development-claude-code",
+      "hash": "e933c99aa1b814eb9c9c5dea201433e07639613521664f6d6acdf362c7944fa7"
+    },
+    "why-the-anthropic-ralph-plugin-sucks": {
+      "url": "https://www.aihero.dev/why-the-anthropic-ralph-plugin-sucks",
+      "hash": "bb88ad2faa73d2915fe746772e12187790fcd8249185a0f1874c412a690cb39e"
+    },
+    "tracer-bullets": {
+      "url": "https://www.aihero.dev/tracer-bullets",
+      "hash": "5aff83b82b667fcc1c18b231e23189bf4b988cd92aeabe5f7072bec4dbc91762"
+    },
+    "heres-how-to-stream-claude-code-with-afk-ralph": {
+      "url": "https://www.aihero.dev/heres-how-to-stream-claude-code-with-afk-ralph",
+      "hash": "326512a6a443c5a74367d49caf73024ce6f814d4c89f8bcbe9b5228a6599e011"
+    },
+    "a-complete-guide-to-agents-md": {
+      "url": "https://www.aihero.dev/a-complete-guide-to-agents-md",
+      "hash": "6b6e5e1333d918542179407fbb99ad79f45e6191384ca9ede3b4653eb9233055"
+    },
+    "essential-ai-coding-feedback-loops-for-type-script-projects": {
+      "url": "https://www.aihero.dev/essential-ai-coding-feedback-loops-for-type-script-projects",
+      "hash": "ad1532d60dac68a3489b6ca6040250b79f38cecd1441501b6611c6608500c17b"
+    },
+    "my-agents-md-file-for-building-plans-you-actually-read": {
+      "url": "https://www.aihero.dev/my-agents-md-file-for-building-plans-you-actually-read",
+      "hash": "c20f4f20f44015bd717fc23673558aa888eb3c3dcaf5d631ef8f28b26ad89fef"
+    },
+    "plan-mode-introduction": {
+      "url": "https://www.aihero.dev/plan-mode-introduction",
+      "hash": "de65892dab48cd73f9c5a7e4f01bd5b19c43271cfc9f9bb2e492360dff7980f7"
+    },
+    "getting-started-with-ralph": {
+      "url": "https://www.aihero.dev/getting-started-with-ralph",
+      "hash": "5498f0461405a85800177a5c15d6987b83556d2c0e428935f91d2c88ad70884b"
+    },
+    "tips-for-ai-coding-with-ralph-wiggum": {
+      "url": "https://www.aihero.dev/tips-for-ai-coding-with-ralph-wiggum",
+      "hash": "e535e76df2f231663306ec13c8fcccdfd6348ed6744c20095baf6620d38bb623"
+    },
+    "evalite-v1-preview": {
+      "url": "https://www.aihero.dev/evalite-v1-preview",
+      "hash": "e706a50cc518ae3fd06cefe8b4aa0f08671c3ddf555010bfd726f1f7d46cc377"
+    },
+    "personal-software-is-insane-in-the-age-of-ai-u2hx2": {
+      "url": "https://www.aihero.dev/personal-software-is-insane-in-the-age-of-ai-u2hx2",
+      "hash": "187cd29c989373f4b72213a233482ead72eb2be2239cabd14e5377a92f7c1bdf"
+    },
+    "creating-the-perfect-claude-code-status-line": {
+      "url": "https://www.aihero.dev/creating-the-perfect-claude-code-status-line",
+      "hash": "e72f00dd82a212fe6cefe0fb4697534fb13da27388a41afb0cf05bb224554170"
+    },
+    "what-is-an-agent": {
+      "url": "https://www.aihero.dev/what-is-an-agent",
+      "hash": "d53ca6919417ef0a7726d0daa6f1be75a9594c5cb33d1df69d7df1c20ffa61a0"
+    },
+    "what-are-tools": {
+      "url": "https://www.aihero.dev/what-are-tools",
+      "hash": "6a42116f35b9596eaa6e64643b6ef4d0702cbf4c7894e5014ea3327d4a8ae961"
+    },
+    "what-is-the-context-window": {
+      "url": "https://www.aihero.dev/what-is-the-context-window",
+      "hash": "57faa6e8f3b588e16b41e9598f05b86ead01fc551fbfe34ba0d8e171f854a654"
+    },
+    "messages-system-prompts-and-reasoning-tokens": {
+      "url": "https://www.aihero.dev/messages-system-prompts-and-reasoning-tokens",
+      "hash": "ad8fb55dff1fe548c72449ead63d41fd8f8591120808b90188f2e605196afb86"
+    },
+    "what-are-tokens": {
+      "url": "https://www.aihero.dev/what-are-tokens",
+      "hash": "93f5891a0821e2b683447a0522220d0e64ab9ff1a20e2b97a7abcdd7ae01230b"
+    },
+    "securing-your-ai-app-with-guardrails": {
+      "url": "https://www.aihero.dev/securing-your-ai-app-with-guardrails",
+      "hash": "c9300f5daaea36a70201f2b543440b5d173b13af5c36d5156e574782bbdf4455"
+    },
+    "streaming-in-next-question-suggestions-with-the-ai-sdk": {
+      "url": "https://www.aihero.dev/streaming-in-next-question-suggestions-with-the-ai-sdk",
+      "hash": "3aa622d6572652c21b1144ae322f7eef9f582a789d87c70a85ceb704dc7893ea"
+    },
+    "what-is-an-ai-engineer": {
+      "url": "https://www.aihero.dev/what-is-an-ai-engineer",
+      "hash": "88144d574af4717b9782251854b9896dc677b027a58c485070824febb1118d80"
+    },
+    "the-ai-engineer-mindset": {
+      "url": "https://www.aihero.dev/the-ai-engineer-mindset",
+      "hash": "fc54bb410b577db076275dfc83d6c0bacc795b92cc26583b0e74c79a6f40ad5a"
+    },
+    "implementing-anthropics-think-tool-in-typescript": {
+      "url": "https://www.aihero.dev/implementing-anthropics-think-tool-in-typescript",
+      "hash": "254edee910b94857f6463610172d1e330485d2e3b6f1a25bdf90a2b0fbc1f6fd"
+    },
+    "what-are-llms-used-for": {
+      "url": "https://www.aihero.dev/what-are-llms-used-for",
+      "hash": "861c448a3e65c00b6db6623214c8d6d0890ff15f225ef9d8dc8651eac0b36b53"
+    },
+    "how-to-choose-an-llm": {
+      "url": "https://www.aihero.dev/how-to-choose-an-llm",
+      "hash": "fb6c741c6428f475ef77d5959d2ae838cef49da01ea2ec93cead24eda82e67f1"
+    },
+    "what-is-an-llm": {
+      "url": "https://www.aihero.dev/what-is-an-llm",
+      "hash": "f25ca86ddd14b5e217b2c0f7302788757be92b6be6b4e6d0698057af570745be"
+    },
+    "connect-claude-code-to-github": {
+      "url": "https://www.aihero.dev/connect-claude-code-to-github",
+      "hash": "ece54e4c468343665982f06bebea20e93844c54ede0ce5daf4f89c1786ed4e11"
+    },
+    "publish-your-mcp-server-to-npm": {
+      "url": "https://www.aihero.dev/publish-your-mcp-server-to-npm",
+      "hash": "0514022bad2e0d9f5c05f22bc1daed6d61432f687d214f144763303cfe50315a"
+    },
+    "the-problem-with-mcp-stateful-server": {
+      "url": "https://www.aihero.dev/the-problem-with-mcp-stateful-server",
+      "hash": "dd02e557812eaf051d3d5df66c99ba6d3ce8d1a055cb5672a469760dac9a14f7"
+    },
+    "logging-a-huge-mcp-footgun": {
+      "url": "https://www.aihero.dev/logging-a-huge-mcp-footgun",
+      "hash": "f7c51b41a4379d9eddeb7d5bdd5fb3f40fdfe6ad4a8bfedfe1057dca473e71fb"
+    },
+    "using-mcp-prompts": {
+      "url": "https://www.aihero.dev/using-mcp-prompts",
+      "hash": "2efa9150c80f56fe5384f9338c5ed8bb7e28125c1aa9d24e583422756cd4479a"
+    },
+    "how-does-the-model-context-protocol-work": {
+      "url": "https://www.aihero.dev/how-does-the-model-context-protocol-work",
+      "hash": "1f6edbe91509630e929b70375a45c7c0834e77ca8bf7864e0311d9a151685607"
+    },
+    "mcp-server-from-a-single-typescript-file": {
+      "url": "https://www.aihero.dev/mcp-server-from-a-single-typescript-file",
+      "hash": "d9a76284b7f7e89e36d5da03b653c2a5c40402a386e9822a6ced505e3cebe266"
+    },
+    "storm-generate-high-quality-articles-based-on-real-research": {
+      "url": "https://www.aihero.dev/storm-generate-high-quality-articles-based-on-real-research",
+      "hash": "eb7af142de5c5a7914244b31749dbc23288eded80fca1f193d19b325f643d0d0"
+    },
+    "google-agents-whitepaper-review": {
+      "url": "https://www.aihero.dev/google-agents-whitepaper-review",
+      "hash": "f417f26f1294e074dbdf84ee856ac1eca11d02e542008073e6bc14c01d52c93d"
+    },
+    "what-is-the-ai-sdk": {
+      "url": "https://www.aihero.dev/what-is-the-ai-sdk",
+      "hash": "88032d071e1ddc91b4766ca4cfec6e0a0074b8c7dcc5b0f0d1be38e39c524906"
+    },
+    "agents-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/agents-with-vercel-ai-sdk",
+      "hash": "43c7966d135c3f2765840e96c189a066e8b6d99df8580e6f23d6de462b2ace3f"
+    },
+    "generate-arrays-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/generate-arrays-with-vercel-ai-sdk",
+      "hash": "67e5806e7c4ed21ff177b0fe6eb369fdfd4470885036c5b75df5092069ef4d47"
+    },
+    "create-embeddings-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/create-embeddings-with-vercel-ai-sdk",
+      "hash": "c9033fd9390574064ed6152f3935778d2de8720215e491c8cb0a46165043b5ac"
+    },
+    "structured-data-from-pdfs-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/structured-data-from-pdfs-with-vercel-ai-sdk",
+      "hash": "a32eee42a9fc81deefe0b40f93d7b3108a7d669e4479ec482250d27d556b0a35"
+    },
+    "describe-images-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/describe-images-with-vercel-ai-sdk",
+      "hash": "f66ac4128019d9d7f2691c2b14407b0b9a4a255f7e86bd79ee5615146aea0c03"
+    },
+    "generate-enums-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/generate-enums-with-vercel-ai-sdk",
+      "hash": "3da4134df3ebf0e9bce867046ad48a467f35aa53bd673e3828c914552d9c1a98"
+    },
+    "streaming-objects-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/streaming-objects-with-vercel-ai-sdk",
+      "hash": "a8e7cfb895d25f55c81a5b38c1cde024ca4ec7eb648df2760a18da950963bf08"
+    },
+    "tool-calls-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/tool-calls-with-vercel-ai-sdk",
+      "hash": "7c4a6a5df8e561a6b50f4231e35a2f1a78e726fea10a0a8677a135b013c26124"
+    },
+    "structured-outputs-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/structured-outputs-with-vercel-ai-sdk",
+      "hash": "b9f3c8ec70ec0935b1d35b68a4b25fc6cc0eb58a4c13618dea249edaa8faed45"
+    },
+    "use-local-models-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/use-local-models-with-vercel-ai-sdk",
+      "hash": "5be43c57623fd6833c249c80a5453d5555299c98bd67dc46fb3e4ec4e6410e30"
+    },
+    "vercel-ai-sdk-messages-array": {
+      "url": "https://www.aihero.dev/vercel-ai-sdk-messages-array",
+      "hash": "e6fb5067c7cc822a8d569eaa9d286ef4f568f3b5e433584a9e8ff3379bc9b78d"
+    },
+    "swap-ai-models-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/swap-ai-models-with-vercel-ai-sdk",
+      "hash": "e1c2a371a23b37a0dfaa7c294f8d10a7b7ecd3328c0dbee68da4b19dfe1052a9"
+    },
+    "system-prompts-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/system-prompts-with-vercel-ai-sdk",
+      "hash": "8db403934b5ecb8ef3c1f0b0673c16e26749612e4b8ca488aef8b0e717702ebf"
+    },
+    "streaming-text-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/streaming-text-with-vercel-ai-sdk",
+      "hash": "a88b5eadf83c4dce3fc36563110478e7acf7488ce489766ee4c60635894ebd63"
+    },
+    "generate-text-with-vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/generate-text-with-vercel-ai-sdk",
+      "hash": "f2ffc881b011aa55a931c867aa286b13801fe3902386bdd83e3b24ace2448920"
+    },
+    "vercel-ai-sdk": {
+      "url": "https://www.aihero.dev/vercel-ai-sdk",
+      "hash": "1566f218309ad2eadfe1389340ec969ab4af97195c17b014a7b6c5998b7109bd"
+    },
+    "the-prompt-report": {
+      "url": "https://www.aihero.dev/the-prompt-report",
+      "hash": "d4d9d2c543962edd25121a4e4df584bbde0875f1ff1e8125583426de057ccfbb"
+    },
+    "building-effective-agents": {
+      "url": "https://www.aihero.dev/building-effective-agents",
+      "hash": "fd680af71bf4a84e44dd212ff6fe2aa2598ed9e7888d8db9209536049bf2d985"
+    },
+    "evalite-an-early-preview": {
+      "url": "https://www.aihero.dev/evalite-an-early-preview",
+      "hash": "ceaf9d904104f257e3eca7984c63f66c01987da65fff14bbc79a3ae99bc49d00"
+    },
+    "three-types-of-evals": {
+      "url": "https://www.aihero.dev/three-types-of-evals",
+      "hash": "e0e8e36cb6d2086101238a741875fc5377d06c5acdd5dca75726d89b651e6da0"
+    },
+    "anthropics-new-model-context-protocol-in-2-minutes~hc0tx": {
+      "url": "https://www.aihero.dev/anthropics-new-model-context-protocol-in-2-minutes~hc0tx",
+      "hash": "3c88044166cb50bad79abe80cd12a86eff6c89ad78850c7cade832ab91707ab4"
+    },
+    "2025-the-year-building-with-gen-ais-gets-boring~d53hd": {
+      "url": "https://www.aihero.dev/2025-the-year-building-with-gen-ais-gets-boring~d53hd",
+      "hash": "eed9d449bf69c68c24a2899e29a56cbfc9802b43bbbf488c76965968242edb80"
+    },
+    "what-are-evals": {
+      "url": "https://www.aihero.dev/what-are-evals",
+      "hash": "b86a097a466a7c3a003cc64f02bfcff41b3140c85bcbf118db89e1fd43b96f8d"
+    },
+    "ai-coding-dictionary": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary",
+      "hash": "366f304e5f0525651fd06256a66c17ed5c99ecca9b40e5d6e5a9196fe84e552f"
+    },
+    "ai-coding-dictionary/ai": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/ai",
+      "hash": "6f7197834d322ef84ae6696bf11c8fe08ac914f065869440ab1218e979cb4cf1"
+    },
+    "ai-coding-dictionary/model": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/model",
+      "hash": "bb410e3b84c5015a8b9b4957ab0129a4999a5c0b84c6e7ec30eec0ef867c60c8"
+    },
+    "ai-coding-dictionary/parameters": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/parameters",
+      "hash": "4c2d604f8520847e7f2616b8ce654528aae3acf0eaab511a9522fb75261fcc57"
+    },
+    "ai-coding-dictionary/training": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/training",
+      "hash": "0c7fece6b7752dad937464b6bb40e8be4bc810826e42aa094dc312785f1f93d9"
+    },
+    "ai-coding-dictionary/inference": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/inference",
+      "hash": "c85002257f8853e514389a52cd3cff31f3926f2f781b724e488d4f4b509b80e8"
+    },
+    "ai-coding-dictionary/effort": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/effort",
+      "hash": "f1d4c5a5fa4fd6a53b55131873881e473c037c8e848b032de142eb2c458ddd7a"
+    },
+    "ai-coding-dictionary/token": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/token",
+      "hash": "986c07df4b275b64560fa8591f082a16526407117adf345b2669639dd788e82e"
+    },
+    "ai-coding-dictionary/next-token-prediction": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/next-token-prediction",
+      "hash": "20de9f8d067d9f7273d411d42a0071dcfde40a41028f417241e02834f61dcfcd"
+    },
+    "ai-coding-dictionary/non-determinism": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/non-determinism",
+      "hash": "7645956bf3b35513624a968f860cd21ede7d2644e546fa71d66a0e926ddc77d3"
+    },
+    "ai-coding-dictionary/model-provider": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/model-provider",
+      "hash": "7371feaac0552cdb6509c790bac8baad3b8350012fb4f4ba2b55147b279d8662"
+    },
+    "ai-coding-dictionary/harness": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/harness",
+      "hash": "4e80cc72bfc7545b1205c0d900326b0dc57a64ebc945d24d50d37d2dbc8f29ca"
+    },
+    "ai-coding-dictionary/model-provider-request": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/model-provider-request",
+      "hash": "dadefb148662ba5f07048e961998768664b4b353674bb46566f147dd08f15f9c"
+    },
+    "ai-coding-dictionary/input-tokens": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/input-tokens",
+      "hash": "b431c4c103f0268673023ff26a1805bd03b84b46fb86f803086df46fa1153de8"
+    },
+    "ai-coding-dictionary/output-tokens": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/output-tokens",
+      "hash": "34952b668bff86c9c3eecb3abf802b35ad5d99dbcf266a2041c9f91305af0b15"
+    },
+    "ai-coding-dictionary/prefix-cache": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/prefix-cache",
+      "hash": "8ea34032373c96e0eb655d7e27759463a9bbd4280d2054fa62313afd634bca64"
+    },
+    "ai-coding-dictionary/cache-tokens": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/cache-tokens",
+      "hash": "25aad5d2b5c8f2608e0ac4f0047e69f55e3b9304d5b93707cba4b0842b34452a"
+    },
+    "ai-coding-dictionary/stateless": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/stateless",
+      "hash": "5fb4ed95bf9b2b71af4b16b8c3cab836c62d0abec88846e7a7f9684ad2cbd847"
+    },
+    "ai-coding-dictionary/context": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/context",
+      "hash": "b4cd73270781002bc63d3478f36d062863c11ad77c02699b9a34de1e96c8e6ec"
+    },
+    "ai-coding-dictionary/context-window": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/context-window",
+      "hash": "571cc447e4546e323e6743eefb2c146203554ddcabc81f5e87b953f8a9ca809c"
+    },
+    "ai-coding-dictionary/stateful": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/stateful",
+      "hash": "c7a71dadfff890f4ca79b20517b7116a386c0eac4fbd8f9987e2fa8a300a4673"
+    },
+    "ai-coding-dictionary/agent": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/agent",
+      "hash": "749e91663f3e5e2310f65a686e54159db2f30957e711acc7ac3a259fec7a1177"
+    },
+    "ai-coding-dictionary/system-prompt": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/system-prompt",
+      "hash": "cc48ac504da5f4677ead063cb0e719af3ab17ad82038576ea0dc0a2dc2d53742"
+    },
+    "ai-coding-dictionary/session": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/session",
+      "hash": "36ddd42d72f6f10463da7014c9118ea8f80c8439da88040834edfd62d01d4d70"
+    },
+    "ai-coding-dictionary/turn": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/turn",
+      "hash": "9ceb8611000d2788190a0752bb5d6212d3f2360ff605511f5f7e6a683df12461"
+    },
+    "ai-coding-dictionary/environment": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/environment",
+      "hash": "df46a8312ae4a076c72ee55c5f6f37f7a6d49956fef5daa0aff825ea20b944e9"
+    },
+    "ai-coding-dictionary/filesystem": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/filesystem",
+      "hash": "1ba35a506f2d7f48310a51d375462a6ab7ef1c410c2777cce53964f779428207"
+    },
+    "ai-coding-dictionary/tool": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/tool",
+      "hash": "00171a5425f79bd4b4d56395127c06b80d3b8cca6fafb0ea4179655079393977"
+    },
+    "ai-coding-dictionary/tool-call": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/tool-call",
+      "hash": "7ac988b35afd19ed42799457b0ff5492b8faa49410d665162faca5d0bdd06ff8"
+    },
+    "ai-coding-dictionary/tool-result": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/tool-result",
+      "hash": "6595f81cbf6ddbd2526e2f591c7e88c4c415fc04317181cb0d47425c0f726fed"
+    },
+    "ai-coding-dictionary/mcp": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/mcp",
+      "hash": "67dc4aeb77daada31ef3063c4a49d56434e4a51b1f0af348217d31550574b150"
+    },
+    "ai-coding-dictionary/permission-request": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/permission-request",
+      "hash": "2f900292717329ee49c37d92f31eb5aa700a92759c15890671799e3cf52baf75"
+    },
+    "ai-coding-dictionary/permission-mode": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/permission-mode",
+      "hash": "746652a8f9f5ed266cc42819e06ed5eda7fd1296035837c83be482d7e1a42f75"
+    },
+    "ai-coding-dictionary/agent-mode": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/agent-mode",
+      "hash": "64ecd87a6730b70eb0b28dedfd7efcd68655df42e42e8bcb8d870fc0c7c1bc03"
+    },
+    "ai-coding-dictionary/sandbox": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/sandbox",
+      "hash": "3982099228f1f4360c4e9e65043522c440ad0f132c1d952804bd0eb29e4308c2"
+    },
+    "ai-coding-dictionary/sycophancy": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/sycophancy",
+      "hash": "21116e38fb13cced0f943d086f4e0b529305ba6ea772a697a7eca269f3f73191"
+    },
+    "ai-coding-dictionary/hallucination": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/hallucination",
+      "hash": "703486cc360b4786d7c1bb4fe5f77e4f5805103cc357101ac1c317e070c736aa"
+    },
+    "ai-coding-dictionary/parametric-knowledge": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/parametric-knowledge",
+      "hash": "7f4ac65a514c32406c04eb237dca02974eb3f0cb20b8503995d1a9ff7e9ada7e"
+    },
+    "ai-coding-dictionary/knowledge-cutoff": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/knowledge-cutoff",
+      "hash": "0bb06dff5079a943903c0b74237c230a2b64654b0eb1e01d862ea691f98fdbc2"
+    },
+    "ai-coding-dictionary/contextual-knowledge": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/contextual-knowledge",
+      "hash": "b0c341017e8a85a68c3d1853aa1781c52f820d1e0774c3e573855791b69f4bd3"
+    },
+    "ai-coding-dictionary/attention-relationship": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/attention-relationship",
+      "hash": "2fb3858976bf64de6a34a1df3a01c8c82c6e7473a1e2f46a8f4d41c485ab5eb9"
+    },
+    "ai-coding-dictionary/attention-budget": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/attention-budget",
+      "hash": "8331965b569a1b39d042a1bb7741d6a18df36cff8e5a4b12fe2396d7cd01d38c"
+    },
+    "ai-coding-dictionary/attention-degradation": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/attention-degradation",
+      "hash": "ab354753a5f9c450f016d577e89ea800424c90ad0477c2323aedf6d09b61f506"
+    },
+    "ai-coding-dictionary/smart-zone": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/smart-zone",
+      "hash": "6309181ef3ff524e6af3d4d1d4496ca517080b45c0cd99fda6f7ebfc8854bfd8"
+    },
+    "ai-coding-dictionary/clearing": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/clearing",
+      "hash": "1f58b2db86fc595b7edfcd9cefa26a84d3eef8ac4ef915e75401f5d8d1cea54c"
+    },
+    "ai-coding-dictionary/handoff": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/handoff",
+      "hash": "bc880326ff0071e5607c3a15d398842272c6307ca76cc5ad6418a546412f8738"
+    },
+    "ai-coding-dictionary/primary-source": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/primary-source",
+      "hash": "7e510c2abd8ff2b9281ec99087aa9586de2dee65116a02227102518f4a944632"
+    },
+    "ai-coding-dictionary/secondary-source": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/secondary-source",
+      "hash": "b4c351f641c07a4dc5580b96be603d72723d7527caa884df74805380460ea3b7"
+    },
+    "ai-coding-dictionary/handoff-artifact": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/handoff-artifact",
+      "hash": "c01b7598b5f6c93d7d4b650362123e936cc09324fa7578fd76ebc18f9374a923"
+    },
+    "ai-coding-dictionary/spec": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/spec",
+      "hash": "cf7b5c3bcc51ceee1473efdb1267aad545012ea30f5de596bb337521c0afb359"
+    },
+    "ai-coding-dictionary/ticket": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/ticket",
+      "hash": "e6e70a63165ceb257f5cdca03dcb424fb350ce20751e5b87a11b760534844c39"
+    },
+    "ai-coding-dictionary/compaction": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/compaction",
+      "hash": "ccb20d0c525dc0b3d85b5d806ea8a9f8d2f57332503eaba93061d1c317eb3c6b"
+    },
+    "ai-coding-dictionary/autocompact": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/autocompact",
+      "hash": "40bc37bc68cce2a510c75df06413fbe144851ac7d0664588ea8ac7ffbf5866a7"
+    },
+    "ai-coding-dictionary/memory-system": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/memory-system",
+      "hash": "4a37c7cee704eaab8c0fd9ceb21646e91389e0fa21a29b2778ffaf895bc69931"
+    },
+    "ai-coding-dictionary/agents-md": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/agents-md",
+      "hash": "1221f743e3d40ad8256b12b2d67d53f858c969a3646847805aa399a9169d6fc6"
+    },
+    "ai-coding-dictionary/progressive-disclosure": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/progressive-disclosure",
+      "hash": "7f4c33fba44030ca99f29aeee5702655758d2f2cb2491a9aae3966c55e757380"
+    },
+    "ai-coding-dictionary/context-pointer": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/context-pointer",
+      "hash": "8b5312816dcb8699ed62f40a999c0b004532be0832bd558fae9a2fd9ce685e02"
+    },
+    "ai-coding-dictionary/skill": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/skill",
+      "hash": "67843bf4c92b04e26dcd4eccbd16aef6ee1a6cd218eafe23136507a003ca5e07"
+    },
+    "ai-coding-dictionary/subagent": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/subagent",
+      "hash": "e23a2fbc803f5414eac52ac0fecedfd0c4dc60c223e28ed15a6967b902ad794f"
+    },
+    "ai-coding-dictionary/home-repo": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/home-repo",
+      "hash": "39f0ef0609912cd9be55686b92ed3156c29f3fadeb8056ae20dba3f9a4fd6232"
+    },
+    "ai-coding-dictionary/human-in-the-loop": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/human-in-the-loop",
+      "hash": "51aaf3a360f73cc74c6d88d1b6afae3cb843a8f663e5ecb91a831b2d64f40ed2"
+    },
+    "ai-coding-dictionary/afk": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/afk",
+      "hash": "b44438b30a24969ee8b65d247d2aec6bf0a0bb3082b7946fbc8295069e0a082e"
+    },
+    "ai-coding-dictionary/automated-check": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/automated-check",
+      "hash": "95870276507cb5f02a89334eb72764049c06fcf83763a4f912101fdf9f75e704"
+    },
+    "ai-coding-dictionary/automated-review": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/automated-review",
+      "hash": "b58c4034150f33b41be98a5ccabf961f4b674f4eb14376238d48318cf1f29037"
+    },
+    "ai-coding-dictionary/human-review": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/human-review",
+      "hash": "19c483e90ed0c40fbef074aa14b8c96d477fd3825e417771169b3a81dc27814a"
+    },
+    "ai-coding-dictionary/vibe-coding": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/vibe-coding",
+      "hash": "db7318b10076a4ac4de2946b3e68d100e408d7d088428e503609c2c8c32a8cc4"
+    },
+    "ai-coding-dictionary/design-concept": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/design-concept",
+      "hash": "1d5d9fd10306e33aecbe3b7f2b714f5c00e02efcf4d8e1c7039848c2675a37e6"
+    },
+    "ai-coding-dictionary/grilling": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/grilling",
+      "hash": "9a195bc2e7bd147b9d78234b2b3860808531a83f5c734173668c8260fe026f94"
+    },
+    "ai-coding-dictionary/prototyping": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/prototyping",
+      "hash": "6d32fe38fbb7e745727510292058872f2b5666681e2bc5013131efa25de76333"
+    },
+    "ai-coding-dictionary/dx": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/dx",
+      "hash": "4e2cdbb037a3f89745106122f18626a6ac4a986b4872a634d39db709c330ef76"
+    },
+    "ai-coding-dictionary/ax": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/ax",
+      "hash": "7cec7264e762af3618d0bbad4b948533a60fe8d319ad593b279a66d7defb8d87"
+    },
+    "ai-coding-dictionary/software-factory": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/software-factory",
+      "hash": "03f16b0c960d78e8604fc963e79dba329e620a9617d6678e73ff2ab6a6f4e7ee"
+    },
+    "ai-coding-dictionary/dark-factory": {
+      "url": "https://www.aihero.dev/ai-coding-dictionary/dark-factory",
+      "hash": "2485ebaf119ac65d6d0a2c6fd1ed1f6a32dfd2f27e23d3558bee8305e8ed3fc3"
+    },
+    "sandcastle": {
+      "url": "https://www.aihero.dev/sandcastle",
+      "hash": "c7ac43a7026c8d35b6864036d98926b6fee25c74600160cf339b916008f8619a"
+    },
+    "sandcastle/getting-started": {
+      "url": "https://www.aihero.dev/sandcastle/getting-started",
+      "hash": "0aee922835bf38ecdd9cb882de66e4adb4f8e46cc9f1ed0730ccf473f741ebce"
+    },
+    "sandcastle/core-concepts": {
+      "url": "https://www.aihero.dev/sandcastle/core-concepts",
+      "hash": "91b4aa7a8ece6bd1eb1f2a7051989ca8ed603a98de2a5424a61fd48a0fd28c50"
+    },
+    "sandcastle/sandbox-providers": {
+      "url": "https://www.aihero.dev/sandcastle/sandbox-providers",
+      "hash": "cf334dbbf126aadeea712a7d584c010f92a768e4e814dff292dce25b8a93265a"
+    },
+    "sandcastle/branch-strategies": {
+      "url": "https://www.aihero.dev/sandcastle/branch-strategies",
+      "hash": "47c627abe3873d058d7500304d4f659d573601bfc3ebe0b7266f74500fa0d905"
+    },
+    "sandcastle/agent-providers": {
+      "url": "https://www.aihero.dev/sandcastle/agent-providers",
+      "hash": "dcc640057fd578e27434cf15311082c1240ec3ae1ae03d9e51ca41f8b775eeb0"
+    },
+    "sandcastle/agent-sessions": {
+      "url": "https://www.aihero.dev/sandcastle/agent-sessions",
+      "hash": "5bd1134a9067eca49e5ac8722fa8c6c864d1cf167fda38d0fe27a3663b1196ce"
+    },
+    "sandcastle/prompts": {
+      "url": "https://www.aihero.dev/sandcastle/prompts",
+      "hash": "19fa6160cd00e79c0666fc87db7a886bc98e2a10831107cf087697ac872756df"
+    },
+    "sandcastle/iterations": {
+      "url": "https://www.aihero.dev/sandcastle/iterations",
+      "hash": "c04967bb79dea0c5b97a202a76c4cd1362ae8d77730e2cdd70187094d07fc38f"
+    },
+    "sandcastle/structured-output": {
+      "url": "https://www.aihero.dev/sandcastle/structured-output",
+      "hash": "e1c3b81c246cddcae577272655110035cdf4fe3f105cc7fa79f27716311f111f"
+    },
+    "sandcastle/hooks": {
+      "url": "https://www.aihero.dev/sandcastle/hooks",
+      "hash": "d88073d3b63604176fdbe54a580bec8b9df6e3618da7f35c54553a0c967e168b"
+    },
+    "sandcastle/run-logs": {
+      "url": "https://www.aihero.dev/sandcastle/run-logs",
+      "hash": "769fdb7fcb4302d45927ac0c2af842e8a4fd0f8155167f1cc6615dff6e99dfb6"
+    },
+    "sandcastle/init": {
+      "url": "https://www.aihero.dev/sandcastle/init",
+      "hash": "4866461d7b956fa18c87a0d662b68d55bbe475d79523bd717539c8243e47b9a5"
+    },
+    "sandcastle/run": {
+      "url": "https://www.aihero.dev/sandcastle/run",
+      "hash": "4b457c24ff4459b98471251a124bf330f342a8a3989671a47ef08ed707199cf7"
+    },
+    "sandcastle/cli": {
+      "url": "https://www.aihero.dev/sandcastle/cli",
+      "hash": "e2069355f4669848186aef05a5e13e6bc13aa2282bb157c85679c92cc2cfd61c"
+    },
+    "sandcastle/glossary": {
+      "url": "https://www.aihero.dev/sandcastle/glossary",
+      "hash": "c0ed199837496649ea87db23665aea7f01c1fc9ead76c85fb04ed322a434fbaf"
+    },
+    "skills/skills-changelog-v13-implement-spec-pr-retro-and-glossary-md": {
+      "url": "https://www.aihero.dev/skills/skills-changelog-v13-implement-spec-pr-retro-and-glossary-md",
+      "hash": "ff60534faa2771cbe93789598b0289d828fabdef025a74ec6f447e8e157fcb85"
+    },
+    "skills/skills-changelog-v12-wait-what-writing-for-agents-claude-code-plugin-and-more": {
+      "url": "https://www.aihero.dev/skills/skills-changelog-v12-wait-what-writing-for-agents-claude-code-plugin-and-more",
+      "hash": "11f402132ae05051a9dca7d607a2da826658e78330e64dbf0ebd6e9456859e04"
+    },
+    "skills/skills-changelog-v1-1-wayfinder-to-spec-to-tickets-grilling-improvements": {
+      "url": "https://www.aihero.dev/skills/skills-changelog-v1-1-wayfinder-to-spec-to-tickets-grilling-improvements",
+      "hash": "307119460c7112b824052a1f1fff516da263cfa2a281a5cef64c991811ac29f4"
+    },
+    "skills/skills-changelog-v1-announcement": {
+      "url": "https://www.aihero.dev/skills/skills-changelog-v1-announcement",
+      "hash": "ec08a9aed3624971a58e14c2ef2d15ec1af097157d0212c0d7ce38d8d7fbb5a1"
+    },
+    "skills/skills-changelog-handoff-prototype-review-and-writing": {
+      "url": "https://www.aihero.dev/skills/skills-changelog-handoff-prototype-review-and-writing",
+      "hash": "4de26c5554fee847a47d55725de2c873f860cee77cbe7aee0d0b3a20ff540095"
+    },
+    "skills/skills-changelog-ubiquitous-language-grill-with-docs": {
+      "url": "https://www.aihero.dev/skills/skills-changelog-ubiquitous-language-grill-with-docs",
+      "hash": "f5d50889a5c6d4a4d492f1143bb3c3be025ea8b6890393a00987daaff7d82d6f"
+    }
+  },
+  "failed": 1
+}
