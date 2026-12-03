@@ -1,0 +1,84 @@
+name: 更新已收录站点
+description: 对已收录站点做增量同步——只译变更页、复用旧译文、跟随上游删页；打 sync label 后 CI 执行
+title: "[sync] <站点名>"
+labels: ["sync-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        填完后**不会自动启动**：需由有写权限的人补打 `sync` label 触发 CI（防外部 issue 烧 token）。
+        - 站点必须在 hub 已收录；上游无变更会直接关单（零 token）
+        - 变更页 >200 页会回帖分批方案，回复 `/reply <确认>` 后按批执行
+        - 上游删掉的页跟随上游从镜像删除（回帖列删除清单）
+        - 「检查源站更新」CI 的 summary 末尾有每个有更新站点的一键开单命令
+  - type: dropdown
+    id: site
+    attributes:
+      label: 站点 slug
+      description: 必须是 hub 已收录的中文站（en 镜像站不支持）
+      options:
+        # SYNC_SITE_OPTIONS:BEGIN（scripts/gen-check-options.cjs 重写此区间，勿手改）
+        - codegraph
+        - orca
+        - mattpocock-skills
+        - agency-agents
+        - ai-coding-dictionary
+        - ai-memory
+        - nimbus
+        - openrig
+        - openship
+        - agent-skills
+        - tester-army-e2e
+        - claude-mem
+        - ai-sdk
+        - pi
+        - openshell
+        - tailscale
+        - impeccable
+        - impeccable-mirror
+        - litellm
+        - coolify
+        - hallmark
+        - aihero
+        - https://lif3ng.github.io/copilotkit-docs-cn
+        - ollama
+        - lightpanda
+        - handy
+        - worktrunk
+        - gstack
+        - agent-desktop
+        - agent-browser
+        - astryx
+        - herdr
+        - diagram-design
+        - cli-anything
+        - app-store-compliance
+        - ag-ui
+        - opensre
+        # SYNC_SITE_OPTIONS:END
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: 只同步这些路径
+      description: 可选。如「仅 docs/guides/」，留空 = 全部变更
+    validations:
+      required: false
+  - type: dropdown
+    id: deploy-mode
+    attributes:
+      label: 上线方式
+      description: 自动合并=同步完成直接上线（增量风险低于新站，默认推荐）；人工 review=交付 PR 等确认
+      options:
+        - 自动合并上线
+        - 人工 review 后合并
+    validations:
+      required: false
+  - type: textarea
+    id: glossary
+    attributes:
+      label: 术语约定补充
+      description: 特殊译法/不译清单，仅本次同步生效
+    validations:
+      required: false
