@@ -30,7 +30,7 @@ hub 已收录 34+ 个汉化站点（`sites.json`），上游文档站持续演�
 新 workflow `.github/workflows/check-upstream.yml`，名字「检查源站更新」，**仅 `workflow_dispatch`**：
 
 - inputs 只有一个 `site`（`type: choice`）：`all` 置顶 + 各中文站 slug（按 `sites.json` 顺序）。`lang: "en"` 的英文镜像条目（agency-agents-en、openrig-en）不进下拉
-- GitHub choice 无法动态生成，选项块用标记区间包裹（`<!-- CHECK_SITE_OPTIONS:BEGIN -->` / `<!-- CHECK_SITE_OPTIONS:END -->`），由翻译 CI 自动重写；本地可跑 `scripts/gen-check-options.cjs` 手动重生成兜底
+- GitHub choice 无法动态生成，选项块用 `#` 注释标记区间包裹（`# CHECK_SITE_OPTIONS:BEGIN` / `# CHECK_SITE_OPTIONS:END`；YAML 不支持 HTML 注释），由翻译 CI 自动重写；本地可跑 `scripts/gen-check-options.cjs` 手动重生成兜底
 - 运行时仍校验 `site` 值命中 `sites.json`（或 `all`）：下拉过时或手输错值时，错误信息列出全部合法 slug（自愈）
 - 门禁：`workflow_dispatch` 本身要求写权限才能触发，无需额外校验（与 issue 事件不同，外部不可触发）
 - `concurrency: { group: check-upstream, cancel-in-progress: true }`
@@ -53,7 +53,7 @@ hub 已收录 34+ 个汉化站点（`sites.json`），上游文档站持续演�
 
 ## ③ 页级变更检测（scripts/check-upstream.mjs）
 
-每个选中站点按形态自动二选一。**判定规则**：`repo` 的 host 是代码托管域名（github.com / gitlab.com / gitee.com 等）→ git 站；否则（如 aihero 的 `repo` 是 `https://www.aihero.dev/`）→ HTML 闭源站。
+每个选中站点按形态自动二选一。**判定规则**：站点条目可选字段 `check`（`"git"` / `"html"`）优先；缺省按 `repo` 的 host 是否代码托管域名（github.com / gitlab.com / gitee.com 等）判定——是 → git 站，否则（如 aihero 的 `repo` 是 `https://www.aihero.dev/`）→ HTML 闭源站。注意 repo 指向的仓库**并非站点源码**的闭源站（herdr、diagram-design、impeccable-mirror 的 repo 虽是 GitHub URL 但站点本身闭源），自动规则会误判为 git，回填脚本对这四个站（含 aihero）显式写 `check: "html"`。
 
 ### git 站（`repo` 是代码仓库 URL）
 
