@@ -1,0 +1,125 @@
+name: 检查源站更新
+
+# 手动检查已收录站点的上游更新情况（只读报告，零 claude 调用零 token）：
+# - git 站：上游 HEAD SHA vs sites.json 记录的基线 meta.upstreamSha，compare API 列变更文件（页级）
+# - HTML 闭源站：上游 sitemap/页面指纹 vs <站点目录>/.translation-state/upstream-manifest.json
+# - 页级变更清单上传为 changes-report artifact（未来增量重译的直接输入）
+# - 唯一写操作：HTML 站清单缺失时生成基线清单，单 commit 推 master（从此刻起可检测后续变更）
+# - 下拉选项由 scripts/gen-check-options.cjs 依据 sites.json 重写（翻译 CI 收录新站时自动维护）
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: '要检查的站点（all = 全部已收录中文站）'
+        type: choice
+        default: 'all'
+        options:
+          # CHECK_SITE_OPTIONS:BEGIN（scripts/gen-check-options.cjs 重写此区间，勿手改）
+          - all
+          - codegraph
+          - orca
+          - mattpocock-skills
+          - agency-agents
+          - ai-coding-dictionary
+          - ai-memory
+          - nimbus
+          - openrig
+          - openship
+          - agent-skills
+          - tester-army-e2e
+          - claude-mem
+          - ai-sdk
+          - pi
+          - openshell
+          - tailscale
+          - impeccable
+          - impeccable-mirror
+          - litellm
+          - coolify
+          - hallmark
+          - aihero
+          - https://lif3ng.github.io/copilotkit-docs-cn
+          - ollama
+          - lightpanda
+          - handy
+          - worktrunk
+          - gstack
+          - agent-desktop
+          - agent-browser
+          - astryx
+          - herdr
+          - diagram-design
+          - cli-anything
+          - app-store-compliance
+          - ag-ui
+          - opensre
+          # CHECK_SITE_OPTIONS:END
+
+concurrency:
+  group: check-upstream
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: checkout hub（PAT：清单基线初始化时需要推 master）
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          token: ${{ secrets.DOCS_CN_PAT || github.token }}
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 校验 site 参数（下拉过时/手输错值时列出全部合法 slug）
+        env:
+          SITE: ${{ inputs.site }}
+        run: |
+          node -e '
+            const sites = JSON.parse(require("fs").readFileSync("sites.json", "utf8"));
+            const valid = ["all", ...sites.filter(s => s.lang !== "en").map(s => s.slug)];
+            if (!valid.includes(process.env.SITE)) {
+              console.error("::error::site=[" + process.env.SITE + "] 不在已收录列表。合法值：\n" + valid.join("\n"));
+              process.exit(1);
+            }
+          '
+
+      - name: 运行检查（--init：顺带为缺清单的 HTML 站生成基线）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE: ${{ inputs.site }}
+        run: |
+          set +e
+          node scripts/check-upstream.mjs --site "$SITE" --init --out changes-report.json > check-summary.md
+          CODE=$?
+          set -e
+          cat check-summary.md >> "$GITHUB_STEP_SUMMARY"
+          exit $CODE
+
+      - name: 清单基线初始化提交（仅当本次生成了新清单）
+        run: |
+          set -euo pipefail
+          COUNT="$(node -e 'const r=JSON.parse(require("fs").readFileSync("changes-report.json","utf8"));console.log(r.sites.filter(s=>s.initGenerated).length)')"
+          [ "$COUNT" -gt 0 ] || { echo "无新增清单，跳过提交"; exit 0; }
+          git config user.name "lifeng"
+          git config user.email "294916781@qq.com"
+          git add -A -- '*/.translation-state/upstream-manifest.json'
+          git commit -q -m "ci: 初始化源站检查基线清单 ×${COUNT}（check-upstream）"
+          git push origin HEAD:master
+          echo "已推送 ${COUNT} 份基线清单到 master（会触发一次 deploy，属预期）"
+
+      - name: 上传变更清单 artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: changes-report
+          path: changes-report.json
+          if-no-files-found: ignore
