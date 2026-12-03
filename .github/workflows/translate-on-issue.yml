@@ -36,11 +36,12 @@ on:
         required: false
         type: string
       mode:
-        description: 'run=完整管线；compare=仅对照登记（站点须已合并上线）；probe=仅测 PAT 对 docs-compare 访问'
+        description: 'run=完整翻译管线；sync=已收录站点增量同步（需 sync-site 表单 issue）；compare=仅对照登记；probe=仅测 PAT 对 docs-compare 访问'
         type: choice
         default: 'run'
         options:
           - run
+          - sync
           - compare
           - probe
 
@@ -61,6 +62,9 @@ jobs:
       - name: 触发门禁（类型过滤 + 写权限校验）
         env:
           GH_TOKEN: ${{ github.token }}
+          # /continue|/reply 按 issue 当前 labels 路由要用 gh issue view——checkout 尚未执行，
+          # gh 无法从 git remote 推断仓库，须显式指仓（对显式 repos/... 路径的 gh api 无影响）
+          GH_REPO: ${{ github.repository }}
           EVENT: ${{ github.event_name }}
           LABEL: ${{ github.event.label.name }}
           COMMENT: ${{ github.event.comment.body }}
@@ -71,6 +75,7 @@ jobs:
           SKIP=0
           MODE="${{ inputs.mode }}"
           [ -n "$MODE" ] || MODE=run
+          SYNC_MODE=false
           # probe：只测 PAT 对 docs-compare 的访问（不进任何翻译/登记逻辑）
           if [ "$MODE" = "probe" ]; then
             if GH_TOKEN="${{ secrets.DOCS_CN_PAT }}" gh api repos/lif3ng-vibe/docs-compare --jq .full_name >/tmp/probe.out 2>&1; then
@@ -90,11 +95,12 @@ jobs:
           fi
           case "$EVENT" in
             issues)
-              if [ "$LABEL" != "translate" ]; then
-                echo "label=[$LABEL] 非 translate，跳过（run step 的 exit 78 不产生 neutral，用 DOCS_RUN 标志跳过剩余步骤保持绿）"
+              if [ "$LABEL" != "translate" ] && [ "$LABEL" != "sync" ]; then
+                echo "label=[$LABEL] 非 translate/sync，跳过"
                 SKIP=1
               else
                 ISSUE_NUMBER="${{ github.event.issue.number }}"
+                [ "$LABEL" = "sync" ] && SYNC_MODE=true || SYNC_MODE=false
               fi
               ;;
             issue_comment)
@@ -103,13 +109,16 @@ jobs:
                 # Windows Git Bash 下 gh CLI 发的 /continue 会被 MSYS 路径转换成
                 # C:/Program Files/Git/continue——容忍该特定前缀（web 端评论不受影响）
                 /continue|*"C:/Program Files/Git/continue"|/reply*|*"C:/Program Files/Git/reply"*) \
-                  ISSUE_NUMBER="${{ github.event.issue.number }}" ;;
+                  ISSUE_NUMBER="${{ github.event.issue.number }}"
+                  SYNC_LABELED="$(gh issue view "$ISSUE_NUMBER" --json labels --jq '[.labels[].name] | index("sync") != null' 2>/dev/null || echo false)"
+                  [ "$SYNC_LABELED" = "true" ] && SYNC_MODE=true || SYNC_MODE=false ;;
                 *) echo "非 /continue、/reply 评论，跳过"
                    SKIP=1 ;;
               esac
               ;;
             workflow_dispatch)
               ISSUE_NUMBER="$DISPATCH_ISSUE"
+              [ "$MODE" = "sync" ] && SYNC_MODE=true || SYNC_MODE=false
               ;;
             *)
               echo "未知事件 $EVENT，跳过"
@@ -136,6 +145,7 @@ jobs:
             *) echo "::error::触发者 $SENDER 对本仓库无写权限（$PERM），拒绝执行"; exit 1 ;;
           esac
           echo "ISSUE_NUMBER=$ISSUE_NUMBER" >> "$GITHUB_ENV"
+          echo "SYNC_MODE=$SYNC_MODE" >> "$GITHUB_ENV"
           echo "DOCS_RUN=true" >> "$GITHUB_ENV"
 
       - name: checkout hub（PAT 持久凭据，供 checkpoint push）
@@ -155,7 +165,58 @@ jobs:
           set -euo pipefail
           gh issue view "$ISSUE_NUMBER" --json title --jq .title
           gh issue view "$ISSUE_NUMBER" --json body --jq .body > issue-body.md
-          node scripts/ci-parse-translate-issue.mjs issue-body.md >> "$GITHUB_ENV" 2>parse-err.log
+          if [ "$SYNC_MODE" != "true" ]; then
+            node scripts/ci-parse-translate-issue.mjs issue-body.md >> "$GITHUB_ENV" 2>parse-err.log
+            exit 0
+          fi
+          # ---- sync 分支：解析 → slug 校验 → 重算变更 → verdict 分流 ----
+          node scripts/ci-parse-sync-issue.mjs issue-body.md >> "$GITHUB_ENV" 2>parse-err.log
+          # GITHUB_ENV 只对后续步生效——sync 分支在步内就要用 slug（校验/重算/回帖），从 env 文件读回
+          SLUG="$(sed -n '/^SLUG<<__SYNC_ENV_EOF__$/,/^__SYNC_ENV_EOF__$/{/^SLUG<</d;/^__SYNC_ENV_EOF__$/d;p}' "$GITHUB_ENV")"
+          export SLUG
+          node -e '
+            const sites = JSON.parse(require("fs").readFileSync("sites.json", "utf8"));
+            const s = sites.find((x) => x.slug === process.env.SLUG);
+            if (!s || s.lang === "en") {
+              console.error("::error::站点 [" + process.env.SLUG + "] 不在已收录中文站列表");
+              process.exit(1);
+            }
+          '
+          SYNC_EXIT=0
+          node scripts/check-upstream.mjs --site "$SLUG" --out sync-changes.json || SYNC_EXIT=$?
+          if [ ! -f sync-changes.json ]; then
+            echo "::error::检查脚本未产出 sync-changes.json（退出码 $SYNC_EXIT）——gh API 异常，转失败回帖路径"
+            exit 1
+          fi
+          VERDICT="$(node -e 'const r=JSON.parse(require("fs").readFileSync("sync-changes.json","utf8"));console.log(r.sites[0].verdict)')"
+          SITE_MODE="$(node -e 'const r=JSON.parse(require("fs").readFileSync("sync-changes.json","utf8"));console.log(r.sites[0].mode)')"
+          {
+            echo "SYNC_VERDICT=$VERDICT"
+            echo "SYNC_SITE_MODE=$SITE_MODE"
+          } >> "$GITHUB_ENV"
+          if [ "$VERDICT" = "clean" ]; then
+            gh issue close "$ISSUE_NUMBER" -c "✅ 上游无变更（检查基线已是最新），无需同步——已关单。"
+            echo "上游无变更，已关单（零 token）"
+            echo "DOCS_RUN=false" >> "$GITHUB_ENV"
+            echo "CLAUDE_CODE=skipped" >> "$GITHUB_ENV"
+          elif [ "$VERDICT" = "baseline-missing" ] || [ "$VERDICT" = "manifest-missing" ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "无法增量同步 ⛔ 该站尚无检查基线（verdict=${VERDICT}）——基线缺失时无法确定增量范围，本管线不做无基线全量重译。
+
+            请先跑一次「检查源站更新」（site=${SLUG}）：HTML 站会顺带建基线清单；git 站若报基线缺失需先补 \`meta.upstreamSha\`（或走一次新站交付自愈）。基线就位后的变更即可重新开单同步。"
+            gh issue edit "$ISSUE_NUMBER" --add-label blocked || true
+            echo "无检查基线，已回帖指引（零 token，issue 保持 open 待基线就位后 /continue 重试）"
+            echo "DOCS_RUN=false" >> "$GITHUB_ENV"
+            echo "CLAUDE_CODE=skipped" >> "$GITHUB_ENV"
+          else
+            COUNT="$(node -e 'import("./scripts/check-upstream-lib.mjs").then((m) => { const r = JSON.parse(require("fs").readFileSync("sync-changes.json", "utf8")); console.log(m.countSyncPages(r.sites[0])); })')"
+            OVER=0
+            [ "$COUNT" -gt 200 ] && OVER=1
+            {
+              echo "OVER_THRESHOLD=$OVER"
+              echo "SYNC_PAGE_COUNT=$COUNT"
+            } >> "$GITHUB_ENV"
+            echo "verdict=$VERDICT mode=$SITE_MODE 变更页=$COUNT 阈值超限=$OVER"
+          fi
 
       - name: 表单解析失败回帖（告诉用户哪里没填对，不进翻译）
         if: failure() && steps.parse.outcome == 'failure'
