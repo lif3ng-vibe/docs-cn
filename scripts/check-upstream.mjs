@@ -17,7 +17,7 @@ import * as lib from './check-upstream-lib.mjs';
 
 const execFileP = promisify(execFile);
 
-// ---------- CLI 解析 ----------
+// ---------- CLI 解析（参数校验只在 CLI 直跑时生效；测试以 ESM 导入本模块不应被 exit 打断） ----------
 const argv = process.argv.slice(2);
 const flag = (name) => {
   const i = argv.indexOf(name);
@@ -27,7 +27,8 @@ const SITE = flag('--site');
 const INIT = argv.includes('--init');
 const OUT = flag('--out');
 const POST = argv.includes('--post-delivery');
-if (!SITE || (POST && INIT) || (POST && SITE === 'all')) {
+const isMain = import.meta.url === pathToFileURL(process.argv[1] || '').href;
+if (isMain && (!SITE || (POST && INIT) || (POST && SITE === 'all'))) {
   console.error('用法：--site <slug|all> [--init] [--out f.json]；或 --post-delivery --site <slug>（两模式互斥）');
   process.exit(2);
 }
@@ -127,7 +128,132 @@ async function checkGitSite(site) {
   };
 }
 
-// ---------- main（check 模式骨架；HTML 路径 Task 5 补） ----------
+// ---------- sitemap / 清单 / HTML 检查 ----------
+// 抓 orig 的 sitemap：返回原始 loc 列表 + 归一化路径集合；找不到返回 pages:null
+async function fetchSitemapPages(orig, fetchImpl = fetchText) {
+  const root = orig.endsWith('/') ? orig : `${orig}/`;
+  for (const u of [`${root}sitemap.xml`, `${root}sitemap_index.xml`]) {
+    let xml;
+    try {
+      xml = await fetchImpl(u);
+    } catch {
+      continue;
+    }
+    let locs = lib.extractSitemapLocs(xml);
+    if (lib.isSitemapIndex(xml)) {
+      const children = await mapLimit(locs, 4, (u) => fetchImpl(u).then(lib.extractSitemapLocs));
+      locs = children.flatMap(a => (Array.isArray(a) ? a : []));
+    }
+    // 归一化以被抓站自身为 base：上游与镜像（/docs-cn/<slug>/ 前缀）才能落到同一路径坐标系
+    const pages = new Set(locs.map(l => lib.normalizePagePath(l, orig)).filter(Boolean));
+    return { rawUrls: locs, pages, from: u };
+  }
+  return { rawUrls: [], pages: null, from: null };
+}
+
+function loadManifest(slug) {
+  const p = manifestPath(slug);
+  if (!p || !existsSync(p)) return null;
+  try {
+    return JSON.parse(readFileSync(p, 'utf8'));
+  } catch (e) {
+    return { __broken: String(e.message) };
+  }
+}
+
+// rawUrls → 清单对象（页键 = 归一化路径，值 = 上游绝对 URL + 正文指纹）
+async function buildManifestFromUrls(rawUrls, fetchImpl = fetchText, origin = '') {
+  const entries = await mapLimit(rawUrls, 8, async (u) => {
+    const html = await fetchImpl(u);
+    return [lib.normalizePagePath(u), { url: u, hash: lib.hashHtml(html) }];
+  });
+  const pages = {};
+  let failed = 0;
+  for (const e of entries) {
+    if (!e || e.__err || !e[0]) { failed++; continue; }
+    pages[e[0]] = e[1];
+  }
+  return { origin, generatedAt: new Date().toISOString().slice(0, 10), pages, failed };
+}
+
+async function buildManifest(site) {
+  const up = await fetchSitemapPages(site.orig);
+  let rawUrls = up.rawUrls;
+  if (!up.pages) {
+    // 降级链：上游无 sitemap → 用镜像站 sitemap 的路径集反推上游 URL（尽力而为，失败页计入 failed）
+    const mirror = site.slug.startsWith('http') ? site.slug : HUB_MIRROR(site.slug);
+    const mp = await fetchSitemapPages(mirror);
+    if (!mp.pages) throw new Error('上游与镜像 sitemap 均不可用，无法确定页面清单');
+    const origin = site.orig.endsWith('/') ? site.orig : `${site.orig}/`;
+    rawUrls = [...mp.pages].map(p => joinUrl(origin, p));
+  }
+  const man = await buildManifestFromUrls(rawUrls, fetchText, site.orig);
+  if (man.failed) console.error(`[manifest] ${site.slug}: ${man.failed} 页抓取失败未入清单`);
+  return man;
+}
+
+// 镜像站归一化路径集合（slug 本身是 URL 的站直接用，copilotkit quirk）
+async function mirrorPaths(site, fetchImpl = fetchText) {
+  const mirror = site.slug.startsWith('http') ? site.slug : HUB_MIRROR(site.slug);
+  const mp = await fetchSitemapPages(mirror, fetchImpl);
+  return mp.pages; // 可能 null
+}
+
+// 可注入 fetch 的检查核心（测试走 checkHtmlSiteForTest；生产走 checkHtmlSite）
+async function checkHtmlSiteCore(site, manifest, fetchImpl) {
+  if (!manifest || manifest.__broken) {
+    return { verdict: 'manifest-missing', note: manifest && manifest.__broken ? `清单损坏：${manifest.__broken}` : '清单缺失（--init 可生成基线）' };
+  }
+  const known = Object.keys(manifest.pages);
+  const up = await fetchSitemapPages(site.orig, fetchImpl);
+  let added = [];
+  let removed = [];
+  let noSitemap = false;
+  if (up.pages) {
+    const mirrorSet = await mirrorPaths(site, fetchImpl).catch(() => null);
+    const baseline = mirrorSet || new Set(known);
+    const d = lib.diffUrlSets(up.pages, baseline);
+    added = d.added;
+    // 只报清单内有而上游消失的页；镜像多出的路径多为刻意不收录
+    removed = d.removed.filter(p => known.includes(p));
+  } else {
+    noSitemap = true;
+  }
+  const hashes = await mapLimit(known, 8, async (p) => {
+    const entry = manifest.pages[p];
+    const html = await fetchImpl(entry.url);
+    const h = lib.hashHtml(html);
+    return entry.hash == null ? null : (h === entry.hash ? null : h); // null=无变化；hash 缺失视为未变
+  });
+  const changed = [];
+  let fetchErrors = 0;
+  known.forEach((p, i) => {
+    const h = hashes[i];
+    if (h && h.__err) { fetchErrors++; return; }
+    if (typeof h === 'string') changed.push(p);
+  });
+  if (known.length && fetchErrors > known.length * 0.2) {
+    return { verdict: 'error', note: `抓取失败过多（${fetchErrors}/${known.length}），结果不可信` };
+  }
+  const updated = added.length > 0 || changed.length > 0;
+  return {
+    verdict: updated ? 'updated' : 'clean',
+    added, changed: changed.sort(), removed,
+    pages: known.length,
+    note: noSitemap ? '上游无 sitemap，仅做清单内页指纹对比' : undefined,
+  };
+}
+
+const checkHtmlSiteForTest = (site, manifest, fetchImpl) => checkHtmlSiteCore(site, manifest, fetchImpl);
+const checkHtmlSite = (site) => {
+  const manifest = loadManifest(site.slug);
+  if (!manifest) {
+    return Promise.resolve({ verdict: 'manifest-missing', note: siteDir(site.slug) ? '清单缺失（--init 可生成基线）' : '站点目录不在 hub 仓库内，无法存清单' });
+  }
+  return checkHtmlSiteCore(site, manifest, fetchText);
+};
+
+// ---------- main ----------
 async function main() {
   const sites = JSON.parse(readFileSync('sites.json', 'utf8'));
   const checkable = lib.filterCheckableSites(sites);
@@ -146,8 +272,24 @@ async function main() {
     const mode = lib.resolveMode(s);
     let r;
     try {
-      // 占位：HTML 路径 Task 5 实装后替换此处
-      r = mode === 'git' ? await checkGitSite(s) : { verdict: 'error', note: 'HTML 检查路径未实装' };
+      r = mode === 'git' ? await checkGitSite(s) : await checkHtmlSite(s);
+      if (INIT && mode === 'html' && r.verdict === 'manifest-missing' && !r.initGenerated) {
+        try {
+          const man = await buildManifest(s);
+          const dir = siteDir(s.slug);
+          if (dir) {
+            const d = path.join(dir, '.translation-state');
+            mkdirSync(d, { recursive: true });
+            writeFileSync(path.join(d, 'upstream-manifest.json'), JSON.stringify(man, null, 2) + '\n');
+            r.initGenerated = true;
+            r.note = `已生成基线（${Object.keys(man.pages).length} 页${man.failed ? `，${man.failed} 页抓取失败未入` : ''}），下次运行起可比对`;
+          } else {
+            r.note = '站点目录不在 hub 仓库内，无法生成清单';
+          }
+        } catch (e) {
+          r.note = `清单初始化失败：${String(e.message || e).split('\n')[0]}`;
+        }
+      }
     } catch (e) {
       r = { verdict: 'error', note: String(e.message || e).split('\n')[0] };
     }
@@ -166,17 +308,47 @@ async function main() {
   return lib.evaluateRunOutcome(results) === 'ok' ? 0 : 1;
 }
 
-// postDeliveryMain / HTML 路径在 Task 5 实装；先留最小桩保证骨架可跑
+// ---------- post-delivery ----------
+// git 站交付元数据写入（纯函数便于测试）
+function applyDeliveryMeta(site, head, today) {
+  if (!site.meta) site.meta = {};
+  site.meta.upstreamSha = head.sha;
+  site.meta.updatedAt = head.date.slice(0, 10);
+  site.meta.translatedAt = today;
+}
+
 async function postDeliveryMain(sites, slug) {
   const s = sites.find(x => x.slug === slug);
   if (!s) {
     console.error(`site=${slug} 不在 sites.json`);
     process.exit(2);
   }
-  throw new Error('post-delivery 未实装（Task 5）');
+  const mode = lib.resolveMode(s);
+  const today = new Date().toISOString().slice(0, 10);
+  if (!s.meta) s.meta = {};
+  if (mode === 'git') {
+    const repo = repoSlug(s);
+    if (!repo) throw new Error(`repo 非 GitHub 仓库：${s.repo}`);
+    const head = await upstreamHead(repo);
+    applyDeliveryMeta(s, head, today);
+    console.log(`[post-delivery] ${slug} [git] upstreamSha=${head.sha.slice(0, 7)} updatedAt=${today} translatedAt=${today}`);
+  } else {
+    const dir = siteDir(slug);
+    if (!dir) throw new Error('站点目录不在 hub 仓库内，无法写清单');
+    const man = await buildManifest(s);
+    const d = path.join(dir, '.translation-state');
+    mkdirSync(d, { recursive: true });
+    writeFileSync(path.join(d, 'upstream-manifest.json'), JSON.stringify(man, null, 2) + '\n');
+    s.meta.updatedAt = today;
+    s.meta.translatedAt = today;
+    console.log(`[post-delivery] ${slug} [html] 清单 ${Object.keys(man.pages).length} 页（${man.failed} 失败） updatedAt=${today} translatedAt=${today}`);
+  }
+  writeFileSync('sites.json', JSON.stringify(sites, null, 2) + '\n');
+  return 0;
 }
 
-const isMain = import.meta.url === pathToFileURL(process.argv[1] || '').href;
+export { buildManifestFromUrls, checkHtmlSiteForTest, applyDeliveryMeta };
+
 if (isMain) {
   main().then(code => process.exit(code)).catch(e => {
     console.error(e);
