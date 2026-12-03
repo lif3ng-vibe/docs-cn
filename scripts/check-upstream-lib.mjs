@@ -1,5 +1,7 @@
 // check-upstream 纯函数库：站点分类 / snap 解析 / 路径与 HTML 归一化 / sitemap 提取 /
-// 集合差 / 下拉选项生成重写 / 汇总渲染。CLI 主脚本见 check-upstream.mjs，单测见同名 .test.mjs。
+// 集合差 / 标记区间重写（rewriteMarkedOptions，marker 参数化）/ compare 分类（classifyCompareFiles）/
+// 同步页数口径（countSyncPages）/ 一键开单命令（syncIssueCommand）/ 汇总渲染。
+// CLI 主脚本见 check-upstream.mjs，单测见同名 .test.mjs。
 import { createHash } from 'node:crypto';
 
 export const REPO_HOSTS = new Set(['github.com', 'gitlab.com', 'gitee.com', 'bitbucket.org']);
@@ -95,11 +97,45 @@ export function optionLines(sites) {
   return ['all', ...filterCheckableSites(sites).map(s => s.slug)].map(s => `          - ${s}`);
 }
 
-// 重写标记区间（幂等）；标记缺失返回 null 由调用方报错
-export function rewriteCheckOptions(workflowText, lines) {
-  const re = /([ \t]*#[ \t]*CHECK_SITE_OPTIONS:BEGIN[^\n]*\n)[\s\S]*?([ \t]*#[ \t]*CHECK_SITE_OPTIONS:END[^\n]*)/;
-  if (!re.test(workflowText)) return null;
-  return workflowText.replace(re, `$1${lines.join('\n')}\n$2`);
+// 重写指定名标记区间（幂等）；marker 如 CHECK_SITE_OPTIONS / SYNC_SITE_OPTIONS；缺失返回 null
+export function rewriteMarkedOptions(text, marker, lines) {
+  const re = new RegExp(`([ \\t]*#[ \\t]*${marker}:BEGIN[^\\n]*\\n)[\\s\\S]*?([ \\t]*#[ \\t]*${marker}:END[^\\n]*)`);
+  if (!re.test(text)) return null;
+  return text.replace(re, `$1${lines.join('\n')}\n$2`);
+}
+
+// compare files 按状态分类；renamed 旧路径按删除计（旧路径页面已不存在）
+export function classifyCompareFiles(files) {
+  const added = [];
+  const changed = [];
+  const removed = [];
+  for (const f of files) {
+    if (f.status === 'added') added.push(f.filename);
+    else if (f.status === 'removed') removed.push(f.filename);
+    else {
+      changed.push(f.filename);
+      if (f.status === 'renamed' && f.previous_filename) removed.push(f.previous_filename);
+    }
+  }
+  return { added, changed, removed };
+}
+
+// 同步工作量口径：页数（removed 不计——删除便宜；git 站按 md/mdx/mdoc 过滤为页级）
+export function countSyncPages(result) {
+  if (!result) return 0;
+  const isDoc = (p) => /\.(md|mdx|mdoc)$/i.test(p);
+  if (result.mode === 'git') {
+    return [...(result.added || []), ...(result.changed || [])].filter(isDoc).length;
+  }
+  return (result.added || []).length + (result.changed || []).length;
+}
+
+// 🔔 站一键开单命令（开单即带 sync label——写权限者自己执行，符合门禁模型）
+export function syncIssueCommand(site, repo = 'lif3ng-vibe/docs-cn') {
+  const esc = (s) => s.replaceAll('\\', '\\\\').replaceAll("'", "\\'").replaceAll('\n', '\\n');
+  const title = `[sync] ${site.name}`;
+  const body = `### 站点 slug\n\n${site.slug}\n\n### 上线方式\n\n自动合并上线`;
+  return `gh issue create -R ${repo} --label sync -t $'${esc(title)}' -b $'${esc(body)}'`;
 }
 
 // 结果数组 → step summary markdown（表格 + 每个有更新站的折叠明细）

@@ -4,7 +4,8 @@ import {
   resolveMode, parseSnapDate, parseSnapSha, normalizePagePath,
   normalizeHtml, hashHtml, extractSitemapLocs, isSitemapIndex,
   diffUrlSets, filterCheckableSites, optionLines,
-  rewriteCheckOptions, renderSummary, evaluateRunOutcome,
+  rewriteMarkedOptions, renderSummary, evaluateRunOutcome,
+  classifyCompareFiles, countSyncPages, syncIssueCommand,
 } from './check-upstream-lib.mjs';
 
 test('resolveMode：check 字段优先于 repo host', () => {
@@ -86,7 +87,7 @@ test('filterCheckableSites / optionLines：排除 en 镜像，all 置顶', () =>
   assert.deepEqual(optionLines(sites), ['          - all', '          - codegraph', '          - openrig']);
 });
 
-test('rewriteCheckOptions：幂等重写标记区间，缺标记返回 null', () => {
+test('rewriteMarkedOptions：幂等重写标记区间，缺标记返回 null', () => {
   const wf = [
     '        options:',
     '          # CHECK_SITE_OPTIONS:BEGIN（勿手改）',
@@ -95,13 +96,13 @@ test('rewriteCheckOptions：幂等重写标记区间，缺标记返回 null', ()
     '          # CHECK_SITE_OPTIONS:END',
     '',
   ].join('\n');
-  const once = rewriteCheckOptions(wf, ['          - all', '          - new']);
+  const once = rewriteMarkedOptions(wf, 'CHECK_SITE_OPTIONS', ['          - all', '          - new']);
   assert.ok(once.includes('          - new'));
   assert.ok(!once.includes('old'));
-  const twice = rewriteCheckOptions(once, ['          - all', '          - x']);
+  const twice = rewriteMarkedOptions(once, 'CHECK_SITE_OPTIONS', ['          - all', '          - x']);
   assert.ok(twice.includes('          - x'));
   assert.ok(!twice.includes('          - new'));
-  assert.equal(rewriteCheckOptions('no markers here', ['          - all']), null);
+  assert.equal(rewriteMarkedOptions('no markers here', 'CHECK_SITE_OPTIONS', ['          - all']), null);
 });
 
 test('renderSummary：表格 + 折叠明细（git 形态 changed:[]+files 与 html 形态纯数组都要渲染正确）', () => {
@@ -142,4 +143,42 @@ test('evaluateRunOutcome：任一 clean/updated 即绿', () => {
   assert.equal(evaluateRunOutcome([{ verdict: 'error' }, { verdict: 'updated' }]), 'ok');
   assert.equal(evaluateRunOutcome([{ verdict: 'error' }, { verdict: 'baseline-missing' }]), 'fail');
   assert.equal(evaluateRunOutcome([]), 'fail');
+});
+
+test('classifyCompareFiles：renamed 旧路径进 removed，copied 归 changed', () => {
+  const r = classifyCompareFiles([
+    { status: 'added', filename: 'a.md' },
+    { status: 'removed', filename: 'b.md' },
+    { status: 'modified', filename: 'c.md' },
+    { status: 'renamed', filename: 'd-new.md', previous_filename: 'd-old.md' },
+    { status: 'copied', filename: 'e.md' },
+    { status: 'changed', filename: 'f.md' },
+  ]);
+  assert.deepEqual(r.added, ['a.md']);
+  assert.deepEqual(r.changed.sort(), ['c.md', 'd-new.md', 'e.md', 'f.md']);
+  assert.deepEqual(r.removed.sort(), ['b.md', 'd-old.md']);
+});
+
+test('countSyncPages：git 站 md 过滤 / html 站原样 / removed 不计', () => {
+  assert.equal(countSyncPages({ mode: 'git', added: ['a.md', 'b.ts'], changed: ['c.mdx', 'd.ts'] }), 2);
+  assert.equal(countSyncPages({ mode: 'git', added: [], changed: [], removed: ['gone.md'] }), 0);
+  assert.equal(countSyncPages({ mode: 'html', added: ['x', 'y'], changed: ['z'] }), 3);
+  assert.equal(countSyncPages(null), 0);
+});
+
+test('syncIssueCommand：一键开单命令含 label/标题/正文转义', () => {
+  const cmd = syncIssueCommand({ slug: 'handy', name: "Handy's 文档" });
+  assert.ok(cmd.startsWith('gh issue create -R lif3ng-vibe/docs-cn --label sync -t '));
+  assert.ok(cmd.includes(`$'[sync] Handy\\'s 文档'`));
+  assert.ok(cmd.includes(`-b $'### 站点 slug\\n\\nhandy\\n\\n### 上线方式\\n\\n自动合并上线'`));
+  const cmd2 = syncIssueCommand({ slug: 'handy', name: 'Handy' }, 'other/repo');
+  assert.ok(cmd2.startsWith('gh issue create -R other/repo '));
+});
+
+test('rewriteMarkedOptions：marker 参数化（CHECK/SYNC 两个标记名都能重写）', () => {
+  const wf = ['        options:', '          # SYNC_SITE_OPTIONS:BEGIN', '          - old', '          # SYNC_SITE_OPTIONS:END', ''].join('\n');
+  const once = rewriteMarkedOptions(wf, 'SYNC_SITE_OPTIONS', ['        - handy', '        - ollama']);
+  assert.ok(once.includes('        - handy'));
+  assert.ok(!once.includes('old'));
+  assert.equal(rewriteMarkedOptions(wf, 'CHECK_SITE_OPTIONS', ['          - all']), null);
 });
