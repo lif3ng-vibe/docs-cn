@@ -245,6 +245,8 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 
 > 仓库 Settings → Pages 的 Source 需设为 **GitHub Actions**。
 
+检查源站更新：Actions「检查源站更新」手动 dispatch（site=all 或选单站）；发现更新后跟进重译属后续增量同步能力，暂未实装。
+
 ## 许可
 
 翻译内容遵循各上游项目的原始许可。每个子目录的 README 标注了来源与快照日期。
