@@ -12,7 +12,9 @@
     "meta": {
       "pages": "18 页",
       "stack": "Starlight",
-      "snap": "2026-08-18"
+      "snap": "2026-08-18",
+      "translatedAt": "2026-08-19",
+      "updatedAt": "2026-08-18"
     }
   },
   {
@@ -27,7 +29,9 @@
     "repo": "https://github.com/stablyai/orca",
     "meta": {
       "stack": "Starlight",
-      "snap": "2026-08-19"
+      "snap": "2026-08-19",
+      "translatedAt": "2026-08-19",
+      "updatedAt": "2026-08-19"
     }
   },
   {
@@ -43,7 +47,9 @@
     "meta": {
       "pages": "25 篇",
       "stack": "Starlight",
-      "snap": "2026-08-20"
+      "snap": "2026-08-20",
+      "translatedAt": "2026-08-20",
+      "updatedAt": "2026-08-20"
     }
   },
   {
@@ -61,7 +67,9 @@
     "meta": {
       "pages": "326 篇",
       "stack": "Starlight",
-      "snap": "2026-10-08"
+      "snap": "2026-10-08",
+      "translatedAt": "2026-10-08",
+      "updatedAt": "2026-10-08"
     }
   },
   {
@@ -74,7 +82,9 @@
     "meta": {
       "pages": "326 页",
       "stack": "Starlight",
-      "snap": "2026-10-08"
+      "snap": "2026-10-08",
+      "translatedAt": "2026-10-08",
+      "updatedAt": "2026-10-08"
     }
   },
   {
@@ -89,7 +99,9 @@
     "meta": {
       "pages": "69 词条",
       "stack": "Starlight",
-      "snap": "2026-08-20"
+      "snap": "2026-08-20",
+      "translatedAt": "2026-08-20",
+      "updatedAt": "2026-08-20"
     }
   },
   {
@@ -106,7 +118,9 @@
     "meta": {
       "pages": "36 篇",
       "stack": "Starlight",
-      "snap": "2026-08-21"
+      "snap": "2026-08-21",
+      "translatedAt": "2026-08-21",
+      "updatedAt": "2026-08-21"
     }
   },
   {
@@ -121,7 +135,9 @@
     "meta": {
       "pages": "66 篇",
       "stack": "pnpm monorepo",
-      "snap": "2026-09-28"
+      "snap": "2026-09-28",
+      "translatedAt": "2026-09-28",
+      "updatedAt": "2026-09-28"
     }
   },
   {
@@ -138,7 +154,9 @@
     "meta": {
       "pages": "90 篇",
       "stack": "Starlight",
-      "snap": "2026-09-30"
+      "snap": "2026-09-30",
+      "translatedAt": "2026-09-30",
+      "updatedAt": "2026-09-30"
     }
   },
   {
@@ -151,7 +169,9 @@
     "meta": {
       "pages": "90 页",
       "stack": "Starlight",
-      "snap": "2026-09-30"
+      "snap": "2026-09-30",
+      "translatedAt": "2026-09-30",
+      "updatedAt": "2026-09-30"
     }
   },
   {
@@ -167,7 +187,9 @@
     "meta": {
       "pages": "164 篇",
       "stack": "fumadocs + Next.js 16",
-      "snap": "2026-09-30"
+      "snap": "2026-09-30",
+      "translatedAt": "2026-09-30",
+      "updatedAt": "2026-09-30"
     }
   },
   {
@@ -183,7 +205,9 @@
     "meta": {
       "pages": "36 页",
       "stack": "Astro 5",
-      "snap": "2026-10-08"
+      "snap": "2026-10-08",
+      "translatedAt": "2026-10-08",
+      "updatedAt": "2026-10-08"
     }
   },
   {
@@ -199,7 +223,9 @@
     "meta": {
       "pages": "52 篇",
       "stack": "Mintlify 导出",
-      "snap": "2026-10-08"
+      "snap": "2026-10-08",
+      "translatedAt": "2026-10-08",
+      "updatedAt": "2026-10-08"
     }
   },
   {
@@ -215,7 +241,9 @@
     "meta": {
       "pages": "49 篇",
       "stack": "Mintlify",
-      "snap": "2026-10-08"
+      "snap": "2026-10-08",
+      "translatedAt": "2026-10-08",
+      "updatedAt": "2026-10-08"
     }
   },
   {
@@ -231,7 +259,9 @@
     "meta": {
       "pages": "540 页",
       "stack": "geistdocs + Next.js 16",
-      "snap": "2026-10-09"
+      "snap": "2026-10-09",
+      "translatedAt": "2026-10-09",
+      "updatedAt": "2026-10-09"
     },
     "group": "docs-cn-2"
   },
@@ -249,7 +279,9 @@
     "meta": {
       "pages": "40 篇",
       "stack": "Mintlify",
-      "snap": "2026-10-09"
+      "snap": "2026-10-09",
+      "translatedAt": "2026-10-09",
+      "updatedAt": "2026-10-09"
     }
   },
   {
@@ -265,7 +297,9 @@
     "meta": {
       "pages": "65 篇",
       "stack": "Starlight",
-      "snap": "2026-10-25"
+      "snap": "2026-10-25",
+      "translatedAt": "2026-10-25",
+      "updatedAt": "2026-10-25"
     }
   },
   {
@@ -282,7 +316,9 @@
     "meta": {
       "pages": "700 页",
       "stack": "Starlight",
-      "snap": "2026-10-25"
+      "snap": "2026-10-25",
+      "translatedAt": "2026-10-25",
+      "updatedAt": "2026-10-25"
     },
     "group": "docs-cn-1"
   },
@@ -299,7 +335,9 @@
     "meta": {
       "pages": "53 页",
       "stack": "Astro 7",
-      "snap": "2026-10-25"
+      "snap": "2026-10-25",
+      "translatedAt": "2026-10-26",
+      "updatedAt": "2026-10-25"
     }
   },
   {
@@ -315,9 +353,12 @@
     "meta": {
       "pages": "49 页",
       "stack": "构建产物镜像",
-      "snap": "2026-10-25"
+      "snap": "2026-10-25",
+      "translatedAt": "2026-10-26",
+      "updatedAt": "2026-10-25"
     },
-    "group": "docs-cn-2"
+    "group": "docs-cn-2",
+    "check": "html"
   },
   {
     "name": "LiteLLM",
@@ -333,7 +374,9 @@
     "meta": {
       "pages": "715+ 文件",
       "stack": "Docusaurus 3.8",
-      "snap": "2026-10-26"
+      "snap": "2026-10-26",
+      "translatedAt": "2026-10-26",
+      "updatedAt": "2026-10-26"
     },
     "group": "docs-cn-2"
   },
@@ -350,7 +393,9 @@
     "meta": {
       "pages": "317 页（一期人工内容）",
       "stack": "fumadocs + TanStack Start",
-      "snap": "main@2026-10-24"
+      "snap": "main@2026-10-24",
+      "translatedAt": "2026-10-27",
+      "updatedAt": "2026-10-24"
     },
     "group": "docs-cn-1"
   },
@@ -368,7 +413,10 @@
     "meta": {
       "pages": "73 页 + README 译文",
       "stack": "纯静态 HTML（原班无构建）",
-      "snap": "main@6033bab 2026-10-28"
+      "snap": "main@6033bab 2026-10-28",
+      "translatedAt": "2026-10-28",
+      "updatedAt": "2026-10-28",
+      "upstreamSha": "6033bab"
     }
   },
   {
@@ -384,8 +432,11 @@
     "meta": {
       "pages": "210 页",
       "stack": "Next.js HTML 镜像（flight 同步汉化）",
-      "snap": "2026-10-30"
-    }
+      "snap": "2026-10-30",
+      "translatedAt": "2026-10-30",
+      "updatedAt": "2026-10-30"
+    },
+    "check": "html"
   },
   {
     "name": "CopilotKit 文档",
@@ -402,7 +453,9 @@
     "meta": {
       "pages": "4435 页",
       "stack": "Next.js 16 + fumadocs",
-      "snap": "2026-10-30"
+      "snap": "2026-10-30",
+      "translatedAt": "2026-11-02",
+      "updatedAt": "2026-10-30"
     }
   },
   {
@@ -419,7 +472,10 @@
     "meta": {
       "pages": "72 页",
       "stack": "Mintlify 原班工具链（匿名 export 静态导出汉化）",
-      "snap": "main@c1db5f9 2026-11-02"
+      "snap": "main@c1db5f9 2026-11-02",
+      "translatedAt": "2026-11-02",
+      "updatedAt": "2026-11-02",
+      "upstreamSha": "c1db5f9"
     }
   },
   {
@@ -436,7 +492,10 @@
     "meta": {
       "pages": "50 页",
       "stack": "Nextra 4 + Next 15 原班构建（私有共享包本地桩实现）",
-      "snap": "main@e45234d 2026-10-26"
+      "snap": "main@e45234d 2026-10-26",
+      "translatedAt": "2026-11-02",
+      "updatedAt": "2026-10-26",
+      "upstreamSha": "e45234d"
     }
   },
   {
@@ -451,7 +510,10 @@
     "meta": {
       "pages": "18 页",
       "stack": "Astro 5.8 + React + Tailwind 4 原班构建（下载引导指官方）",
-      "snap": "main@6e48765b 2026-10-24"
+      "snap": "main@6e48765b 2026-10-24",
+      "translatedAt": "2026-11-02",
+      "updatedAt": "2026-10-24",
+      "upstreamSha": "6e48765b"
     }
   },
   {
@@ -467,7 +529,10 @@
     "meta": {
       "pages": "18 页",
       "stack": "Astro 7.4 + Starlight 0.42 原班构建（base-links 插件免 sed，Node ≥22.23.4）",
-      "snap": "main@5bdb832 2026-11-04"
+      "snap": "main@5bdb832 2026-11-04",
+      "translatedAt": "2026-11-04",
+      "updatedAt": "2026-11-04",
+      "upstreamSha": "5bdb832"
     }
   },
   {
@@ -484,7 +549,10 @@
     "meta": {
       "pages": "35 页",
       "stack": "Starlight 自建站（上游无文档站工程；base-links 顶层 rehype 免 sed）",
-      "snap": "main@eaf1701 2026-11-06"
+      "snap": "main@eaf1701 2026-11-06",
+      "translatedAt": "2026-11-06",
+      "updatedAt": "2026-11-06",
+      "upstreamSha": "eaf1701"
     }
   },
   {
@@ -501,7 +569,9 @@
     "meta": {
       "pages": "38 页",
       "stack": "geistdocs (Next.js 16 静态导出)",
-      "snap": "2026-11-05"
+      "snap": "2026-11-05",
+      "translatedAt": "2026-11-08",
+      "updatedAt": "2026-11-05"
     }
   },
   {
@@ -518,7 +588,9 @@
     "meta": {
       "pages": "38 页 + 首页",
       "stack": "geistdocs (Next.js 16 静态导出)",
-      "snap": "2026-11-08"
+      "snap": "2026-11-08",
+      "translatedAt": "2026-11-09",
+      "updatedAt": "2026-11-08"
     }
   },
   {
@@ -536,7 +608,10 @@
     "meta": {
       "pages": "469 页（134 长文档 + 325 组件 + 模板/主题/博客）",
       "stack": "Next.js 16 + StyleX pnpm monorepo 静态导出",
-      "snap": "2026-11-09（9624a0b）"
+      "snap": "2026-11-09（9624a0b）",
+      "translatedAt": "2026-11-11",
+      "updatedAt": "2026-11-09",
+      "upstreamSha": "9624a0b"
     }
   },
   {
@@ -553,8 +628,11 @@
     "meta": {
       "pages": "912 页（15 官方页全译 + 888 画廊页模板汉化；TUI 官方自带中文不镜像）",
       "stack": "闭源 Astro 静态站 → HTML 产物镜像汉化",
-      "snap": "2026-11-12"
-    }
+      "snap": "2026-11-12",
+      "translatedAt": "2026-11-12",
+      "updatedAt": "2026-11-12"
+    },
+    "check": "html"
   },
   {
     "name": "Diagram Design",
@@ -570,8 +648,11 @@
     "meta": {
       "pages": "480 页（官网 9 页全译 + 画廊 /gallery/ 471 页：导航双语、235 张样张英文原版 + 235 张中文变体 EN/中文 切换默认中文）",
       "stack": "闭源手写静态站 → HTML 产物镜像汉化",
-      "snap": "2026-11-20"
-    }
+      "snap": "2026-11-20",
+      "translatedAt": "2026-11-20",
+      "updatedAt": "2026-11-20"
+    },
+    "check": "html"
   },
   {
     "name": "CLI-Anything Hub",
@@ -587,7 +668,10 @@
     "meta": {
       "pages": "8 个内容文件（index/docs/demos/index-modern 4 个 HTML 全译 + index/pricing.md + llms.txt/llms-full.txt；注册表 JSON 数据按上游不译）",
       "stack": "手写静态站（上游仓库 docs/hub/）→ 静态镜像汉化",
-      "snap": "2026-11-25（34f5195）"
+      "snap": "2026-11-25（34f5195）",
+      "translatedAt": "2026-11-25",
+      "updatedAt": "2026-11-25",
+      "upstreamSha": "34f5195"
     }
   },
   {
@@ -604,7 +688,10 @@
     "meta": {
       "pages": "32 篇 md + llms.txt 全译（125,565 词）：拒审地图、提交前清单、按应用类型、政策迁移指南、法规时间线（113 条合规记录）、问答索引（1302 条讨论链接）",
       "stack": "GitHub Pages 内建 Jekyll（jekyll-theme-primer）→ 翻译 markdown 源 + 上游原班 Jekyll 本地构建静态镜像",
-      "snap": "2026-11-25（5ee6c45c）"
+      "snap": "2026-11-25（5ee6c45c）",
+      "translatedAt": "2026-11-25",
+      "updatedAt": "2026-11-25",
+      "upstreamSha": "5ee6c45c"
     }
   },
   {
@@ -621,7 +708,10 @@
     "meta": {
       "pages": "导航 116 页 + omnara/snippets 共 120 文件全译（上游未发布的 dart/go/java/kotlin/ruby/rust SDK 树不译）",
       "stack": "Mintlify 原班工具链（export + prefix-dist 部署链）",
-      "snap": "2026-11-26（ed94ca4a）"
+      "snap": "2026-11-26（ed94ca4a）",
+      "translatedAt": "2026-11-26",
+      "updatedAt": "2026-11-26",
+      "upstreamSha": "ed94ca4a"
     }
   },
   {
@@ -638,7 +728,9 @@
     "meta": {
       "pages": "导航 125 页 + snippets 共 128 文件（127 译，1 示例运维手册资产按裁定保持英文；44 孤儿页不译）",
       "stack": "Mintlify 原班工具链（export + prefix-dist 部署链）",
-      "snap": "2026-11（d3d0af88）"
+      "snap": "2026-11（d3d0af88）",
+      "translatedAt": "2026-12-01",
+      "upstreamSha": "d3d0af88"
     }
   }
 ]
