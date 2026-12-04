@@ -21,6 +21,7 @@ export const REPAIRS = [
   ['Sidebar提供商', 'SidebarProvider'],
   ['TRPCReact提供商', 'TRPCReactProvider'],
   ['提供商s', 'Providers'],
+  ['Home Repo（主仓库） 模式', 'Home Repo 模式'],
 ];
 
 export function repair(out) {
