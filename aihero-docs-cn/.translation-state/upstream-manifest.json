@@ -1,6 +1,6 @@
 {
   "origin": "https://www.aihero.dev/",
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-04",
   "pages": {
     "newsletter": {
       "url": "https://www.aihero.dev/newsletter",
@@ -8,7 +8,7 @@
     },
     "skills": {
       "url": "https://www.aihero.dev/skills",
-      "hash": "bd63d31373cc1455bf9f5da0f5770aef0fb124860dd0447a5d660ffe6c1c0828"
+      "hash": "15fbadfd05d7b49835c18eb0e775ecbc94ad1b3ee1a95d12b48f0cfcfa2baecc"
     },
     "skills/subscribe": {
       "url": "https://www.aihero.dev/skills/subscribe",
@@ -24,7 +24,7 @@
     },
     "workshops/ai-sdk-v6-crash-course/generating-objects-via-output~dkm2k": {
       "url": "https://www.aihero.dev/workshops/ai-sdk-v6-crash-course/generating-objects-via-output~dkm2k",
-      "hash": "0ff68b0032e400764b96cbdcb36043d67652b3f0f46267ca0aba0cb5962b80d1"
+      "hash": "a4e652f5069f8e2056b677933bc894e5a15e78bb5b4eaf89405dd0de1e1d07c3"
     },
     "skills-catalog": {
       "url": "https://www.aihero.dev/skills-catalog",
@@ -64,7 +64,7 @@
     },
     "skills-implement-spec": {
       "url": "https://www.aihero.dev/skills-implement-spec",
-      "hash": "8efe9cc2cad12dfcf12f005fcc0b2e2e5268cefc8a3be93ff3f3637b100bd115"
+      "hash": "350dde332dc2c15906b8ec0f0b7d94785bafabe1dcd60466448edede09eb861d"
     },
     "skills-pr": {
       "url": "https://www.aihero.dev/skills-pr",
@@ -80,7 +80,7 @@
     },
     "skills-implement": {
       "url": "https://www.aihero.dev/skills-implement",
-      "hash": "60d7bad8604623b73e88e08de2eb95f25df3299666cbdde745e281979684108c"
+      "hash": "fa0e80a08463888934006b6e1f8bedd1d615465781f46112c9f7f629f8482ef7"
     },
     "skills-wayfinder": {
       "url": "https://www.aihero.dev/skills-wayfinder",
@@ -104,7 +104,7 @@
     },
     "skills-code-review": {
       "url": "https://www.aihero.dev/skills-code-review",
-      "hash": "ac1a1b89e1e81ff949d230b657c2035c7b3c40acbf8da2c817b0f6ba76f6222a"
+      "hash": "1845df68de41aacee98ca57a49ec17f7d347b37bf396dae7d79f269efc719885"
     },
     "skills-to-questionnaire": {
       "url": "https://www.aihero.dev/skills-to-questionnaire",
@@ -320,7 +320,7 @@
     },
     "streaming-in-next-question-suggestions-with-the-ai-sdk": {
       "url": "https://www.aihero.dev/streaming-in-next-question-suggestions-with-the-ai-sdk",
-      "hash": "3aa622d6572652c21b1144ae322f7eef9f582a789d87c70a85ceb704dc7893ea"
+      "hash": "71fcd2a1c8778317f5ac9da0d36f64657a8481f0e6f1761f4ba1d108a846d8c8"
     },
     "what-is-an-ai-engineer": {
       "url": "https://www.aihero.dev/what-is-an-ai-engineer",
@@ -480,7 +480,7 @@
     },
     "ai-coding-dictionary": {
       "url": "https://www.aihero.dev/ai-coding-dictionary",
-      "hash": "366f304e5f0525651fd06256a66c17ed5c99ecca9b40e5d6e5a9196fe84e552f"
+      "hash": "ce698d18e66e6a238eeffa6c4e53954c958dd5d9d002e433362d43f08fe14c3c"
     },
     "ai-coding-dictionary/ai": {
       "url": "https://www.aihero.dev/ai-coding-dictionary/ai",
@@ -772,7 +772,7 @@
     },
     "sandcastle": {
       "url": "https://www.aihero.dev/sandcastle",
-      "hash": "c7ac43a7026c8d35b6864036d98926b6fee25c74600160cf339b916008f8619a"
+      "hash": "3688055e0e5170fcede3a9c6d9db4f195c78f4a121f5b0e039ffa1a0558d36ea"
     },
     "sandcastle/getting-started": {
       "url": "https://www.aihero.dev/sandcastle/getting-started",
