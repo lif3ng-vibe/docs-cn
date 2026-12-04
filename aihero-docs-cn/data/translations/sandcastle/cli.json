@@ -161,5 +161,22 @@
  "— whether to create the": "——是否创建",
  "Hooks": "hook",
  "). Defaults to agent's default": "）。默认为智能体的默认模型",
- "so the image's": "，使镜像中的"
+ "so the image's": "，使镜像中的",
+ "and, for an image-based provider, builds the container image. This is the first command you run in a new repo.": "，并在使用基于镜像的提供商时构建容器镜像。这是你在新仓库中运行的第一个命令。",
+ "for what": "：了解",
+ "asks, checks and writes.": "会询问、检查并写入哪些内容。",
+ "Image name to build, also passed as": "要构建的镜像名，同时会作为",
+ "to the scaffolded main file's": "传入脚手架主文件的",
+ "Asked interactively": "以交互方式询问",
+ "to use (": "：要使用的（",
+ "— whether to build the sandbox image now (ignored with": "——是否立即构建沙箱镜像（使用",
+ "or a native provider)": "或原生提供商时忽略）",
+ "— whether to install template": "——是否安装模板的",
+ "deps (e.g.": "依赖（例如",
+ "Training partners": "培训合作方",
+ "Get the course": "购买课程",
+ "Armin Ronacher and Mario Zechner on Coding With Agents": "Armin Ronacher 与 Mario Zechner 谈智能体编程",
+ "Watch me ship a 21,000-line feature with mattpocock/skills": "看我用 mattpocock/skills 交付 21,000 行的功能",
+ "The Home Repo Pattern": "Home Repo 模式",
+ "Scaffolds the .sandcastle/ config directory and, for an image-based provider, builds the container image.": "生成 .sandcastle/ 配置目录，并在使用基于镜像的提供商时构建容器镜像。"
 }

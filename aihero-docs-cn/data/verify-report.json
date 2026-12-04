@@ -12,6 +12,9 @@
   "ai-coding-dictionary/agent": [
    "Agent（智能体）（智能体）｜AI 编码词典                                                         AI Hero         课程          搜索    通讯                              探索 \n  \n    地图 "
   ],
+  "ai-coding-dictionary/home-repo": [
+   "Home Repo（主仓库） | AI 编码词典                                                            AI Hero         课程          搜索    通讯                              探索 \n  \n   "
+  ],
   "ai-coding-dictionary/human-in-the-loop": [
    "Human-in-the-loop（人在回路）（人在回路）｜AI 编码词典                                                         AI Hero         课程          搜索    通讯                              "
   ],
@@ -19,10 +22,13 @@
    "Human review（人工评审）（人工评审） | AI 编码词典                                                         AI Hero         课程          搜索    通讯                              探索 "
   ],
   "ai-coding-dictionary": [
-   "AI 编码词典                                                          AI Hero         课程          搜索    通讯                                     地图     技能     开源     视"
+   "AI 编码词典                                                           AI Hero         课程          搜索    通讯                                     地图     技能     开源     "
   ],
   "ai-coding-dictionary/subagent": [
    "Sub智能体（agent）（子智能体）（子智能体）｜AI 编码词典                                                         AI Hero         课程          搜索    通讯                              探索 \n"
+  ],
+  "armin-ronacher-and-mario-zechner-on-coding-with-agents~fn8vd": [
+   "Armin Ronacher 与 Mario Zechner 谈智能体编程                                              AI Hero         课程          搜索    通讯                              探索 \n  \n    "
   ],
   "burn-through-your-backlog-with-my-triage-skill": [
    "triage：把混乱的待办变成智能体可执行的工作                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能"
@@ -47,7 +53,7 @@
    "我的 Claude Code 训练营——预告                                             AI Hero         课程          搜索    通讯（newsletter）                              探索 \n  \n    地图  "
   ],
   "my-grill-me-skill-has-gone-viral": [
-   "我的“Grill Me”技能火了                                             AI Hero         课程          搜索    通讯（newsletter）                              探索 \n  \n    地图   \n    "
+   "我的“Grill Me”技能火了                                              AI Hero         课程          搜索    通讯（newsletter）                              探索 \n  \n    地图   \n   "
   ],
   "plan-mode-introduction": [
    "计划模式（Plan Mode）入门                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能    \n  "
@@ -82,9 +88,6 @@
   "sandcastle/run": [
    "run() 与 createSandbox() | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程    "
   ],
-  "sandcastle/run-logs": [
-   "运行日志 | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯     "
-  ],
   "sandcastle/structured-output": [
    "结构化输出 | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯    "
   ],
@@ -92,8 +95,8 @@
    "我的技能让 Claude Code 的 TDD 水平大涨                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n    "
   ],
   "skills": [
-   "真正工程师的 AI 技能                                               AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能    \n    开",
-   "/grill-with-docs  技能仓库 changelog：/grill-with-docs、ADR、改进的架构语言、多工单追踪器支持与新调试技能。详情见内。             装上技能，开工干活  把想要的技能装进你在用的智能体。全部采用 MIT 许可，都在同一个仓库里。    306,533  matt",
+   "真正工程师的 AI 技能                                                AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能    \n    ",
+   "/grill-with-docs  技能仓库 changelog：/grill-with-docs、ADR、改进的架构语言、多工单追踪器支持与新调试技能。详情见内。             装上技能，开工干活  把想要的技能装进你在用的智能体。全部采用 MIT 许可，都在同一个仓库里。    338,588  matt",
    "/grill-with-docs  技能仓库 changelog：/grill-with-docs、ADR、改进的架构语言、多工单追踪器支持与新调试技能。详情见内。"
   ],
   "skills/skills-changelog-handoff-prototype-review-and-writing": [
@@ -118,7 +121,7 @@
    "/grill-with-docs  技能仓库 changelog：/grill-with-docs、ADR、改进的架构语言、多工单追踪器支持与新调试技能。详情见内。       Matt Pocock    订阅           复制页面  复制页面     分享            本页内容         仓"
   ],
   "skills-code-review": [
-   "/code-review 技能                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    Map   \n      技能       概"
+   "/code-review 技能                                              AI Hero         课程          搜索    通讯                              探索 \n  \n    Map   \n      技能       "
   ],
   "skills-diagnosing-bugs": [
    "/diagnosing-bugs 技能                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    Map   \n      技能    "
@@ -139,10 +142,10 @@
    "/h和off 技能                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能       概览      "
   ],
   "skills-implement": [
-   "/implement 技能                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能       概览  "
+   "/implement 技能                                              AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能       概览 "
   ],
   "skills-implement-spec": [
-   "/implement-规格（spec） 技能                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    Map   \n      技能 "
+   "/implement-规格（spec） 技能                                              AI Hero         课程          搜索    通讯                              探索 \n  \n    Map   \n      技能"
   ],
   "skills-improve-codebase-architecture": [
    "/improve-codebase-architecture 技能                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    Map  "
@@ -172,13 +175,16 @@
    "/wait（等等）-what 技能                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能       "
   ],
   "skills-wayfinder": [
-   "/wayfinder 技能                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能       概览  "
+   "/wayfinder 技能                                              AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能       概览 "
   ],
   "skills-wizard": [
    "/wizard 技能                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能       概览     "
   ],
   "skills-writing-for-agents": [
-   "/writing-f或-智能体s 技能                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能     "
+   "/writing-f或-智能体s 技能                                              AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能    "
+  ],
+  "the-home-repo-pattern": [
+   "Home Repo（主仓库） 模式                                              AI Hero         课程          搜索    通讯                              探索 \n  \n    Map   \n      技能    \n"
   ],
   "things-people-get-wrong-with-grill-me-and-grill-with-docs": [
    "人们对 /grill-me 和 /grill-with-docs 的 9 个常见误解                                             AI Hero         课程          搜索    通讯                              探索 \n  \n"
@@ -188,6 +194,9 @@
   ],
   "tracer-bullets": [
    "曳光弹（曳光弹（tracer bullet））：控制 AI slop                                             AI Hero         课程          搜索    通讯（newsletter）                              探索 "
+  ],
+  "watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n": [
+   "看我用 mattpocock/skills 交付 21,000 行的功能                                              AI Hero         课程          搜索    通讯                              探索 \n  \n    M"
   ],
   "what-are-tokens": [
    "什么是 token？                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能    \n    开源   "
@@ -613,6 +622,18 @@
    "https://www.aihero.dev/ai-coding-dictionary/harness#article",
    "https://www.aihero.dev/",
    "https://www.aihero.dev/s/c5-site-cta"
+  ],
+  "ai-coding-dictionary/home-repo": [
+   "https://www.aihero.dev/api/og?title=Home%20Repo%20%7C%20AI%20Coding%20Dictionary",
+   "https://www.aihero.dev/ai-coding-dictionary/home-repo#webpage",
+   "https://www.aihero.dev/ai-coding-dictionary/home-repo",
+   "https://www.aihero.dev/ai-coding-dictionary/home-repo#defined-term",
+   "https://www.aihero.dev/ai-coding-dictionary/home-repo#breadcrumb",
+   "https://www.aihero.dev/ai-coding-dictionary#defined-term-set",
+   "https://www.aihero.dev/ai-coding-dictionary",
+   "https://www.aihero.dev/ai-coding-dictionary/home-repo#article",
+   "https://www.aihero.dev/",
+   "https://www.aihero.dev/ai-coding-dictionary/home-repo?author=Matt"
   ],
   "ai-coding-dictionary/human-in-the-loop": [
    "https://www.aihero.dev/api/og?title=Human-in-the-loop%20%7C%20AI%20Coding%20Dictionary",
@@ -1142,6 +1163,18 @@
    "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
    "https://www.aihero.dev/sitemap.md"
   ],
+  "armin-ronacher-and-mario-zechner-on-coding-with-agents~fn8vd": [
+   "https://www.aihero.dev/api/og?resource=armin-ronacher-and-mario-zechner-on-coding-with-agents~fn8vd&amp;updatedAt=2026-11-24T08:52:26.632Z",
+   "https://www.aihero.dev/armin-ronacher-and-mario-zechner-on-coding-with-agents~fn8vd",
+   "https://www.aihero.dev/api/og?resource=armin-ronacher-and-mario-zechner-on-coding-with-agents~fn8vd&updatedAt=2026-11-24T08:52:26.632Z",
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt"
+  ],
   "building-effective-agents": [
    "https://www.aihero.dev/api/og?resource=building-effective-agents&amp;updatedAt=2024-12-27T14:41:50.709Z",
    "https://www.aihero.dev/building-effective-agents",
@@ -1581,13 +1614,13 @@
    "https://www.aihero.dev/api/og?resource=my-grill-me-skill-has-gone-viral&amp;updatedAt=2026-03-23T13:35:30.437Z",
    "https://www.aihero.dev/my-grill-me-skill-has-gone-viral",
    "https://www.aihero.dev/api/og?resource=my-grill-me-skill-has-gone-viral&updatedAt=2026-03-23T13:35:30.437Z",
-   "https://www.aihero.dev/s/c5-site-cta",
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
    "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
    "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
    "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
    "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
-   "https://www.aihero.dev/sitemap.md"
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt"
   ],
   "never-run-claude-init": [
    "https://www.aihero.dev/api/og?resource=never-run-claude-init&amp;updatedAt=2026-02-24T10:04:45.258Z",
@@ -1939,7 +1972,6 @@
   ],
   "skills": [
    "https://www.aihero.dev/skills/rss.xml",
-   "https://www.aihero.dev/s/c5-site-cta",
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
    "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
    "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
@@ -1947,7 +1979,8 @@
    "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
    "https://www.aihero.dev/sitemap.md",
    "https://www.aihero.dev/llms.txt",
-   "https://www.aihero.dev/skills.md"
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml"
   ],
   "skills/skills-changelog-handoff-prototype-review-and-writing": [
    "https://www.aihero.dev/api/og?resource=skills-changelog-handoff-prototype-review-and-writing&amp;updatedAt=2026-05-11T10:38:47.822Z",
@@ -2084,14 +2117,14 @@
   "skills-code-review": [
    "https://www.aihero.dev/skills-code-review",
    "https://www.aihero.dev/api/og?resource=skills-code-review&updatedAt=2026-08-24T09:14:47.195Z",
-   "https://www.aihero.dev/s/c5-site-cta",
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
    "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
    "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
    "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
    "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
    "https://www.aihero.dev/sitemap.md",
-   "https://www.aihero.dev/llms.txt"
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md"
   ],
   "skills-codebase-design": [
    "https://www.aihero.dev/skills-codebase-design",
@@ -2180,26 +2213,26 @@
   "skills-implement": [
    "https://www.aihero.dev/skills-implement",
    "https://www.aihero.dev/api/og?resource=skills-implement&updatedAt=2026-08-24T09:14:47.195Z",
-   "https://www.aihero.dev/s/c5-site-cta",
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
    "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
    "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
    "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
    "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
    "https://www.aihero.dev/sitemap.md",
-   "https://www.aihero.dev/llms.txt"
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md"
   ],
   "skills-implement-spec": [
    "https://www.aihero.dev/skills-implement-spec",
    "https://www.aihero.dev/api/og?resource=skills-implement-spec&updatedAt=2026-10-05T08:28:27.923Z",
-   "https://www.aihero.dev/s/c5-site-cta",
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
    "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
    "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
    "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
    "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
    "https://www.aihero.dev/sitemap.md",
-   "https://www.aihero.dev/llms.txt"
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md"
   ],
   "skills-improve-codebase-architecture": [
    "https://www.aihero.dev/skills-improve-codebase-architecture",
@@ -2372,14 +2405,14 @@
   "skills-wayfinder": [
    "https://www.aihero.dev/skills-wayfinder",
    "https://www.aihero.dev/api/og?resource=skills-wayfinder&updatedAt=2026-08-24T09:14:47.195Z",
-   "https://www.aihero.dev/s/c5-site-cta",
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
    "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
    "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
    "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
    "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
    "https://www.aihero.dev/sitemap.md",
-   "https://www.aihero.dev/llms.txt"
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md"
   ],
   "skills-wizard": [
    "https://www.aihero.dev/skills-wizard",
@@ -2396,14 +2429,14 @@
   "skills-writing-for-agents": [
    "https://www.aihero.dev/skills-writing-for-agents",
    "https://www.aihero.dev/api/og?resource=skills-writing-for-agents&updatedAt=2026-08-24T09:14:47.195Z",
-   "https://www.aihero.dev/s/c5-site-cta",
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
    "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
    "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
    "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
    "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
    "https://www.aihero.dev/sitemap.md",
-   "https://www.aihero.dev/llms.txt"
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md"
   ],
   "storm-generate-high-quality-articles-based-on-real-research": [
    "https://www.aihero.dev/api/og?resource=storm-generate-high-quality-articles-based-on-real-research&amp;updatedAt=2025-02-04T11:28:01.039Z",
@@ -2421,13 +2454,13 @@
    "https://www.aihero.dev/api/og?resource=streaming-in-next-question-suggestions-with-the-ai-sdk&amp;updatedAt=2025-08-24T12:17:16.084Z",
    "https://www.aihero.dev/streaming-in-next-question-suggestions-with-the-ai-sdk",
    "https://www.aihero.dev/api/og?resource=streaming-in-next-question-suggestions-with-the-ai-sdk&updatedAt=2025-08-24T12:17:16.084Z",
-   "https://www.aihero.dev/s/c5-site-cta",
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
    "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
    "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
    "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
    "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
-   "https://www.aihero.dev/sitemap.md"
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt"
   ],
   "streaming-objects-with-vercel-ai-sdk": [
    "https://www.aihero.dev/api/og?resource=streaming-objects-with-vercel-ai-sdk&amp;updatedAt=2025-01-07T14:57:33.952Z",
@@ -2512,6 +2545,18 @@
    "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
    "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
    "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript"
+  ],
+  "the-home-repo-pattern": [
+   "https://www.aihero.dev/api/og?resource=the-home-repo-pattern&amp;updatedAt=2026-11-12T10:30:12.788Z",
+   "https://www.aihero.dev/the-home-repo-pattern",
+   "https://www.aihero.dev/api/og?resource=the-home-repo-pattern&updatedAt=2026-11-12T10:30:12.788Z",
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt"
   ],
   "the-problem-with-mcp-stateful-server": [
    "https://www.aihero.dev/api/og?resource=the-problem-with-mcp-stateful-server&amp;updatedAt=2025-03-12T11:08:27.014Z",
@@ -2668,6 +2713,18 @@
    "https://www.aihero.dev/sitemap.md",
    "https://www.aihero.dev/llms.txt",
    "https://www.aihero.dev/skills.md"
+  ],
+  "watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n": [
+   "https://www.aihero.dev/api/og?resource=watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n&amp;updatedAt=2026-11-18T16:50:55.565Z",
+   "https://www.aihero.dev/watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n",
+   "https://www.aihero.dev/api/og?resource=watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n&updatedAt=2026-11-18T16:50:55.565Z",
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt"
   ],
   "ways-ai-coding-has-rewired-my-brain": [
    "https://www.aihero.dev/api/og?resource=ways-ai-coding-has-rewired-my-brain&amp;updatedAt=2026-03-11T14:33:11.900Z",

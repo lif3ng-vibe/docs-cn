@@ -221,8 +221,6 @@
  "shares the host working directory across all children, and": "会让所有子运行共享宿主机工作目录，而",
  "strategies are": "这两种策略",
  "to the": "到",
- ", and": "和",
- ", the": "，即",
  ": it continues from the last captured session but leaves the parent session JSONL untouched and writes the child under a new session id. The mechanism is the agent's native fork flag —": "互为姊妹方法：它从最近捕获的会话继续，但保持父会话 JSONL 原样不动，并以新的会话 ID 写入子会话。其机制是智能体原生的分叉旗标——",
  "fields are rewritten to match the host repo root, so the provider's native resume command works.": "字段都会被改写为与宿主机仓库根目录一致，因此提供方原生的恢复命令可以直接使用。"
 }

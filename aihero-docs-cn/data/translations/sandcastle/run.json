@@ -270,6 +270,5 @@
  "Watch me ship a 21,000-line feature with mattpocock/skills": "看我用 mattpocock/skills 交付 21,000 行的功能",
  "The Home Repo Pattern": "Home Repo 模式",
  "file (mutually exclusive with": "文件（与其他选项互斥：",
- ", or": "，或",
  "Grace window after the completion signal is seen but the agent process hasn't exited": "看到完成信号之后、智能体进程尚未退出时的宽限窗口"
 }

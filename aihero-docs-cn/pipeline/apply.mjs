@@ -5,6 +5,7 @@
 //       data/translations/_chrome.json（全站 UI 通用译文）+ data/translations/<page>.json（各页译文）
 // 产物：site/mirror.js、site/sitemap.xml、data/apply-report.json
 import fs from 'node:fs';
+import { repair } from './lib-repair.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -306,8 +307,8 @@ for (const page of pages) {
 
   // --- 8. 语言与注入 ---
   out = out.replace(/<html lang="en"/, '<html lang="zh-CN"');
-  // 后置修复：chrome 的 Search→搜索 级联命中注入值里的 DeepSearch（确定性还原）
-  out = out.replace(/Deep搜索/g, 'DeepSearch');
+  // 后置修复：级联产物确定性还原（见 lib-repair.mjs）
+  out = repair(out);
   const inject = `<script>window.__MIRROR_BASE__="${P}";</script><script src="${P}/mirror.js" defer></script></body>`;
   out = out.replace(/<\/body>/, inject);
 
