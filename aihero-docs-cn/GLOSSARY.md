@@ -133,6 +133,29 @@
 | previous lesson | 上一课 |
 | copied! | 已复制！ |
 
+## 终检补充批次（2026-12 增量同步 issue #7）
+
+| 英文 | 中文 |
+|---|---|
+| agent provider | 智能体提供商（agent provider） |
+| sandbox provider | 沙箱提供商（sandbox provider） |
+| no-sandbox provider | no-sandbox 提供商（保留 no-sandbox 原词） |
+| branch strategy | 分支策略 |
+| iteration | 迭代 |
+| run log | 运行日志 |
+| structured output | 结构化输出 |
+| prompt template | 提示词模板（prompt template） |
+| host | 宿主机（host）；裸词链接文本保留 host |
+| image（容器镜像） | 镜像 |
+| checkout | 检出 |
+| merge-base | 合并基（merge-base） |
+| draft PR | draft PR（不译） |
+| Home Repo | Home Repo（主仓库）；词典词条标题用此形态 |
+| waitlist | 候补名单 |
+| training partners | 培训合作方 |
+| stars（GitHub 计数） | 颗星 |
+| dark factories | 黑暗工厂 |
+
 ## 排版约定
 
 - 中文全角标点，中英文/数字之间一个半角空格

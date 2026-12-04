@@ -123,6 +123,9 @@ function segmentHtml(html) {
 }
 const FLIGHT_RX = /self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)/g;
 const PAYWALL_PATHS = /^\/(login|cohorts\/|products\/|confirm|check-your-email|thanks|welcome|team\/|progress|subscribe)/;
+// 未收录的营销/引导页（2026-12 sync 新增外链）→ 指回原站；带扩展名的资产（如 /landing/*.png）不在此列
+const EXTERNAL_PAGES = /^\/(training-partners|boss|landing)\b[^?]*$/;
+const isExternalPage = (v) => EXTERNAL_PAGES.test(v) && !/\.[a-zA-Z0-9]+$/.test(v);
 const RUNTIME_PATHS = /^\/(api\/|mcp|oauth|rss\.xml|[^\/]+\/rss\.xml|sitemap\.md|llms\.txt|skills\.md|sitemap\.xml|s\/)/;
 function decodeNextImageUrl(val) {
   try {
@@ -146,7 +149,7 @@ function prefixAttrValue(val) {
   }
   if (!v.startsWith('/')) return val;
   if (v === P || v.startsWith(P + '/')) return val;
-  if (PAYWALL_PATHS.test(v) || RUNTIME_PATHS.test(v)) return UPSTREAM + v;
+  if (PAYWALL_PATHS.test(v) || RUNTIME_PATHS.test(v) || isExternalPage(v)) return UPSTREAM + v;
   return wasAbsolute ? MIRROR_BASE + v : P + v;
 }
 
@@ -264,6 +267,7 @@ function applyPage(page) {
 
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, out);
+
   const untranslated = pageStrings.texts.filter(en => !chromeTable.has(en) && !(pt && pt.has(en)));
   return {
     htmlHits, attrHits, flightHits, pruned: [...pruned],

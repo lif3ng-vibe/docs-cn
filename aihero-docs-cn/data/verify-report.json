@@ -1,5 +1,19 @@
 {
- "brokenLinks": {},
+ "brokenLinks": {
+  "sandcastle/core-concepts": [
+   "/docs-cn/aihero/sandcastle/branch-strategies",
+   "/docs-cn/aihero/sandcastle/agent-providers",
+   "/docs-cn/aihero/sandcastle/agent-sessions",
+   "/docs-cn/aihero/sandcastle/iterations",
+   "/docs-cn/aihero/sandcastle/structured-output",
+   "/docs-cn/aihero/sandcastle/hooks",
+   "/docs-cn/aihero/sandcastle/run-logs",
+   "/docs-cn/aihero/sandcastle/init",
+   "/docs-cn/aihero/sandcastle/run",
+   "/docs-cn/aihero/sandcastle/cli",
+   "/docs-cn/aihero/sandcastle/glossary"
+  ]
+ },
  "flightParse": {},
  "noCjk": [],
  "enResidue": {
@@ -51,6 +65,9 @@
   ],
   "plan-mode-introduction": [
    "计划模式（Plan Mode）入门                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能    \n  "
+  ],
+  "sandcastle/core-concepts": [
+   "核心概念 | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯     "
   ],
   "skill-test-driven-development-claude-code": [
    "我的技能让 Claude Code 的 TDD 水平大涨                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n    "
@@ -1660,6 +1677,18 @@
    "https://www.aihero.dev/skills.md",
    "https://www.aihero.dev/rss.xml",
    "https://www.aihero.dev/s/c5-site-banner"
+  ],
+  "sandcastle/core-concepts": [
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml",
+   "https://www.aihero.dev/training-partners"
   ],
   "sandcastle/custom-sandbox-providers": [
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",

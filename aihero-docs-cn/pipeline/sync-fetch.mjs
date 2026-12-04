@@ -83,6 +83,9 @@ if (doAssets) {
     if (!u.startsWith('/')) return;
     if (u.startsWith('/api/') || u.startsWith('/mcp') || u.startsWith('/oauth')) return;
     if (/\.(html?|md|xml|txt|webmanifest)$/i.test(u) && !u.startsWith('/_next/')) return;
+    const clean = u.split('#')[0].split('?')[0];
+    // 无扩展名且非 _next → 是页面链接（如 /sandcastle/cli、/training-partners），不是静态资产
+    if (!u.startsWith('/_next/') && !/\.[a-zA-Z0-9]+$/.test(clean)) return;
     assets.add(u.split('#')[0]);
   }
   for (const p of pages) {

@@ -14,18 +14,18 @@
 
 | 批次 | 内容 | 页数 | 状态 |
 |---|---|---|---|
-| B0 | 探测+工具（sync-fetch/sync-diff/apply-pages）+ 全站 226 页 staging 取证 + twins + 工作清单 | - | ✅ |
-| B1 | _chrome 共享串 + sandcastle 板块（索引 + 12 新页） | 13 | ⬜ |
-| B2 | home + 新增 4 页（2 posts + 1 词典页 + the-home-repo-pattern）+ changed 11 页新串 | 12 | ⬜ |
-| B3 | 收尾：sitemap/README/GLOSSARY + verify 全绿 + STATUS=done | - | ⬜ |
+| B0 | 探测+工具（sync-fetch/sync-diff/apply-pages）+ 全站 226 页 staging 取证 + twins + 工作清单 | - | ✅ 2e8876e5 |
+| B1 | _chrome 共享串 + sandcastle 板块（索引 ✅ + core-concepts ✅ 锚点页；其余 10 页子代理翻译中） | 13 | 🔄 |
+| B2 | home ✅（chrome 覆盖）+ changed 11 页 ✅ + 新增 4 内容页（待翻译） | 12 | 🔄 |
+| B3 | 收尾：sitemap/README/GLOSSARY + verify 全绿 + STATUS=done（README/GLOSSARY 已就绪） | - | 🔄 |
 
-## 关键发现（B0）
+## B1 进展备注
 
-- 更新集 = 清单 27 页 + **home**（首页不在上游 sitemap → 检查清单无指纹、真实可见变化漏报，本轮顺手纳入）
-- **flight 层全站漂移**：检查脚本剥 script 哈希可见文本，探测不到客户端渲染层——上游全站换了促销横幅（Join the cohort→Get the course 等）、各页文章卡片列表、sandcastle 文档侧栏重构。按增量契约未列入清单的 199 页不动（旧 chunk+旧 flight 自洽，无死链）；此为系统性盲区，已回帖上报建议后续升级检查脚本（对 flight 子串层也做指纹）
-- 工作量：28 页 need 2048 处填充 / 去重 1380 串（共享侧栏/促销/卡片标题归 _chrome 一次译好）
-- 上游重新部署过（staging 抓取补了 100 个新 chunk 资产）
+- 工具链已验证端到端：spec→merge-tr→apply-pages→verify（core-concepts 锚点页通过：apply html=158/attr=26/flight=142，无 CJK 词中切割，残留=既有噪音同类）
+- 修复：sync-fetch 资产过滤器（无扩展名页面链接误下载成文件）；apply-pages 增加 EXTERNAL_PAGES（training-partners/boss/landing 营销页指回原站）
+- 排版统一：引号 ""（GLOSSARY 约定），「」已清零
+- 家具块（侧栏/页脚）已按既有表口径合并进 13 个 sandcastle 页表
 
 ## 下一步
 
-B1：_chrome 共享串 + sandcastle 板块翻译 → apply-pages 回填 → verify → commit/push/回帖。
+等子代理产出 glossary/agent-providers spec → merge → 继续剩余 sandcastle 页与 4 个内容页 → 全量 apply + verify → B1/B2 提交。

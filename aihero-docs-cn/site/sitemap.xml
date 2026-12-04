@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8">
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/2025-the-year-building-with-gen-ais-gets-boring~d53hd</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/5-agent-skills-i-use-every-day</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/a-complete-guide-to-agents-md</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/about</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/agents-with-vercel-ai-sdk</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/ai-coding-dictionary</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/ai-coding-dictionary/afk</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/ai-coding-dictionary/agent</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/ai-coding-dictionary/agent-mode</loc></url>
@@ -37,7 +39,6 @@
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/ai-coding-dictionary/harness</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/ai-coding-dictionary/human-in-the-loop</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/ai-coding-dictionary/human-review</loc></url>
-  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/ai-coding-dictionary</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/ai-coding-dictionary/inference</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/ai-coding-dictionary/input-tokens</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/ai-coding-dictionary/knowledge-cutoff</loc></url>
@@ -105,7 +106,6 @@
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/how-to-make-codebases-ai-agents-love</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/how-to-use-claude-code-hooks-to-enforce-the-right-cli</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/implementing-anthropics-think-tool-in-typescript</loc></url>
-  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/learn</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/learn-anything-with-my-teach-skill</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/llm-fundamentals</loc></url>
@@ -123,25 +123,19 @@
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/plan-mode-introduction</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/publish-your-mcp-server-to-npm</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/real-world-feature-build-with-claude-code</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/api</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/cli-commands</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/configuration</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/core-concepts</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/custom-sandbox-providers</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/getting-started</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/how-it-works</loc></url>
-  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/prompts</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/sandbox-providers</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/securing-your-ai-app-with-guardrails</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skill-test-driven-development-claude-code</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills</loc></url>
-  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/skills-changelog-handoff-prototype-review-and-writing</loc></url>
-  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/skills-changelog-ubiquitous-language-grill-with-docs</loc></url>
-  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/skills-changelog-v1-1-wayfinder-to-spec-to-tickets-grilling-improvements</loc></url>
-  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/skills-changelog-v1-announcement</loc></url>
-  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/skills-changelog-v12-wait-what-writing-for-agents-claude-code-plugin-and-more</loc></url>
-  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/skills-changelog-v13-implement-spec-pr-retro-and-glossary-md</loc></url>
-  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/subscribe</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills-ask-matt</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills-catalog</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills-changelog-ubiquitous-language-grill-with-docs</loc></url>
@@ -173,6 +167,13 @@
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills-wayfinder</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills-wizard</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills-writing-for-agents</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/skills-changelog-handoff-prototype-review-and-writing</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/skills-changelog-ubiquitous-language-grill-with-docs</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/skills-changelog-v1-1-wayfinder-to-spec-to-tickets-grilling-improvements</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/skills-changelog-v1-announcement</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/skills-changelog-v12-wait-what-writing-for-agents-claude-code-plugin-and-more</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/skills-changelog-v13-implement-spec-pr-retro-and-glossary-md</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills/subscribe</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/storm-generate-high-quality-articles-based-on-real-research</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/streaming-in-next-question-suggestions-with-the-ai-sdk</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/streaming-objects-with-vercel-ai-sdk</loc></url>
@@ -207,7 +208,7 @@
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/what-is-the-context-window</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/why-the-anthropic-ralph-plugin-sucks</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/workshops/ai-coding-crash-course</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/workshops/ai-sdk-v6-crash-course</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/workshops/ai-sdk-v6-crash-course/generating-objects-via-output~dkm2k</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/workshops/ai-sdk-v6-crash-course/generating-objects-via-output~dkm2k/solution</loc></url>
-  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/workshops/ai-sdk-v6-crash-course</loc></url>
 </urlset>
