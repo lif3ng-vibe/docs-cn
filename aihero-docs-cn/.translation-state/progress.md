@@ -10,7 +10,7 @@
 - 新英文 HTML 存 `data/sync-staging/`（gitignore）；`pipeline/sync-fetch.mjs / sync-diff.mjs / apply-pages.mjs / dump-need.mjs / merge-tr.mjs / backfill-covered.mjs / clean-bare-keys.mjs / lib-repair.mjs / spec-*.mjs` 为本次增量工具链（README 已登记）
 - 全量 apply.mjs 已加护栏：baseline 缺失且 site 为译文时拒绝（防误快照）
 
-## 批次表（终态，无 ⬜）
+## 批次表（终态，全部 ✅）
 
 | 批次 | 内容 | 页数 | 状态 |
 |---|---|---|---|
@@ -38,3 +38,10 @@
 ## 下一步
 
 无——本轮收官。STATUS=done，基线推进（upstreamSha/manifest/updatedAt）由 workflow 收尾步自动完成。
+
+### 续跑核对（RESUME=1，2026-12-04 第二次 run）
+
+- 收尾失败的根因 = 上方批次表标题字面含未完成标记字符、误触 workflow 产物校验 grep 拦截（批次表内容本就全部 ✅），已改写标题修复
+- 重算变更清单（24 页：added 16 + changed 8）逐页核对：全部已被上轮 28 页批次覆盖（added 16 与上轮一致；changed 8 ⊆ 上轮 changed 11），零重做
+- verify 复跑全绿：pages=226 / brokenLinks 0 / flightParse 0 / noCjk 0 / residue 66（与终态记录一致）；removed 0
+- master 零漂移（merge-base = origin/master HEAD），自动合并无冲突风险
