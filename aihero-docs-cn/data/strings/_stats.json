@@ -185,8 +185,8 @@
     "meta": 3
   },
   "ai-coding-dictionary": {
-    "texts": 280,
-    "attrs": 23,
+    "texts": 290,
+    "attrs": 21,
     "meta": 3
   },
   "ai-coding-dictionary/inference": {
@@ -580,7 +580,7 @@
     "meta": 2
   },
   "my-grill-me-skill-has-gone-viral": {
-    "texts": 185,
+    "texts": 184,
     "attrs": 29,
     "meta": 2
   },
@@ -645,7 +645,7 @@
     "meta": 3
   },
   "sandcastle": {
-    "texts": 127,
+    "texts": 198,
     "attrs": 19,
     "meta": 3
   },
@@ -670,7 +670,7 @@
     "meta": 2
   },
   "skills": {
-    "texts": 275,
+    "texts": 274,
     "attrs": 42,
     "meta": 2
   },
@@ -730,7 +730,7 @@
     "meta": 2
   },
   "skills-code-review": {
-    "texts": 311,
+    "texts": 331,
     "attrs": 40,
     "meta": 2
   },
@@ -770,12 +770,12 @@
     "meta": 2
   },
   "skills-implement": {
-    "texts": 332,
+    "texts": 331,
     "attrs": 41,
     "meta": 2
   },
   "skills-implement-spec": {
-    "texts": 298,
+    "texts": 302,
     "attrs": 40,
     "meta": 2
   },
@@ -851,7 +851,7 @@
   },
   "skills-wayfinder": {
     "texts": 364,
-    "attrs": 40,
+    "attrs": 39,
     "meta": 2
   },
   "skills-wizard": {
@@ -860,7 +860,7 @@
     "meta": 2
   },
   "skills-writing-for-agents": {
-    "texts": 273,
+    "texts": 298,
     "attrs": 40,
     "meta": 2
   },
@@ -870,7 +870,7 @@
     "meta": 2
   },
   "streaming-in-next-question-suggestions-with-the-ai-sdk": {
-    "texts": 181,
+    "texts": 184,
     "attrs": 26,
     "meta": 2
   },
@@ -1035,7 +1035,7 @@
     "meta": 2
   },
   "workshops/ai-sdk-v6-crash-course/generating-objects-via-output~dkm2k": {
-    "texts": 157,
+    "texts": 123,
     "attrs": 21,
     "meta": 2
   },
@@ -1047,6 +1047,91 @@
   "workshops/ai-sdk-v6-crash-course": {
     "texts": 225,
     "attrs": 18,
+    "meta": 2
+  },
+  "_home": {
+    "texts": 156,
+    "attrs": 34,
+    "meta": 2
+  },
+  "ai-coding-dictionary/home-repo": {
+    "texts": 173,
+    "attrs": 24,
+    "meta": 3
+  },
+  "armin-ronacher-and-mario-zechner-on-coding-with-agents~fn8vd": {
+    "texts": 175,
+    "attrs": 25,
+    "meta": 2
+  },
+  "sandcastle/agent-providers": {
+    "texts": 397,
+    "attrs": 24,
+    "meta": 3
+  },
+  "sandcastle/agent-sessions": {
+    "texts": 358,
+    "attrs": 24,
+    "meta": 3
+  },
+  "sandcastle/branch-strategies": {
+    "texts": 380,
+    "attrs": 24,
+    "meta": 3
+  },
+  "sandcastle/cli": {
+    "texts": 238,
+    "attrs": 23,
+    "meta": 3
+  },
+  "sandcastle/core-concepts": {
+    "texts": 231,
+    "attrs": 24,
+    "meta": 3
+  },
+  "sandcastle/glossary": {
+    "texts": 365,
+    "attrs": 23,
+    "meta": 3
+  },
+  "sandcastle/hooks": {
+    "texts": 269,
+    "attrs": 24,
+    "meta": 3
+  },
+  "sandcastle/init": {
+    "texts": 317,
+    "attrs": 24,
+    "meta": 3
+  },
+  "sandcastle/iterations": {
+    "texts": 239,
+    "attrs": 24,
+    "meta": 3
+  },
+  "sandcastle/run": {
+    "texts": 352,
+    "attrs": 24,
+    "meta": 3
+  },
+  "sandcastle/run-logs": {
+    "texts": 215,
+    "attrs": 24,
+    "meta": 3
+  },
+  "sandcastle/structured-output": {
+    "texts": 269,
+    "attrs": 24,
+    "meta": 3
+  },
+  "the-home-repo-pattern": {
+    "texts": 217,
+    "attrs": 27,
+    "meta": 2
+  },
+  "watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n": {
+    "texts": 226,
+    "attrs": 25,
     "meta": 2
   }
 }
