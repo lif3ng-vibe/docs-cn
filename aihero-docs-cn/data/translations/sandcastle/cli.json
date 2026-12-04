@@ -159,5 +159,7 @@
  "for the planner templates)": "，planner 模板需要）",
  "user matches the host UID — this prevents permission errors on image-built files without runtime chown.": "用户与宿主机 UID 一致——这样无需在运行时 chown，就能避免镜像构建产物上的权限错误。",
  "— whether to create the": "——是否创建",
- "Hooks": "hook"
+ "Hooks": "hook",
+ "). Defaults to agent's default": "）。默认为智能体的默认模型",
+ "so the image's": "，使镜像中的"
 }

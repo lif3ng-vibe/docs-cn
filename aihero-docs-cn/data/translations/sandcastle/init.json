@@ -230,5 +230,7 @@
  "# Token placeholders": "# 令牌占位符",
  "# Ignores .env, logs/, worktrees/": "# 忽略 .env、logs/、worktrees/",
  "# Or, non-interactively:": "# 或者，以非交互方式运行：",
- "first, preselected and marked &quot;(recommended)&quot;:": "，预选中并标注“（推荐）”："
+ "first, preselected and marked &quot;(recommended)&quot;:": "，预选中并标注“（推荐）”：",
+ "doesn't fail with": "就不会以",
+ "suited to a specific workflow. If your project's": "，适配特定的工作流。如果你项目的"
 }

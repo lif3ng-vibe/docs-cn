@@ -357,5 +357,9 @@
  "throws an error": "就会抛出错误",
  "— if they share any key,": "——只要存在任何一个同名键，",
  "— no need to pass them to the API. The required variables depend on the": "解析——无需手动传给 API。所需的变量取决于",
- ". Claude Code loads it into its &quot;flag settings&quot; layer, which is merged over the user&#x27;s and the project&#x27;s settings (": "。Claude Code 会把它加载进 \"flag settings\" 层，这一层会覆盖合并用户与项目的设置（"
+ ". Claude Code loads it into its &quot;flag settings&quot; layer, which is merged over the user&#x27;s and the project&#x27;s settings (": "。Claude Code 会把它加载进 \"flag settings\" 层，这一层会覆盖合并用户与项目的设置（",
+ "'s": "的",
+ "Maps to Claude's": "映射到 Claude 的",
+ "Maps to Codex's": "映射到 Codex 的",
+ "flag. When set, replaces Sandcastle's default": "旗标。设置后会替换 Sandcastle 在 AFK 运行时的默认"
 }

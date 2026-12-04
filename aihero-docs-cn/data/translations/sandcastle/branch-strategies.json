@@ -266,5 +266,7 @@
  "tears down the container only — the worktree remains.": "创建后，其销毁只会拆除容器——worktree 仍然保留。",
  "to target a repo other than": "来指定",
  "— when you want commits on a specific branch (e.g. for a PR). Pass": "——当你希望提交落在特定分支上时（例如为了发 PR）。传入",
- "A branch strategy controls where the agent&#x27;s commits land. Pass it to": "分支策略决定智能体的提交落点。把它传给"
+ "A branch strategy controls where the agent&#x27;s commits land. Pass it to": "分支策略决定智能体的提交落点。把它传给",
+ "(or": "（或",
+ "once it's complete. All 100% local.": "上拿到提交。全程 100% 本地。"
 }

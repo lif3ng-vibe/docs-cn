@@ -71,7 +71,7 @@
    "术语表 | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯      "
   ],
   "sandcastle/hooks": [
-   "hook | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯     "
+   "+   （并行）。 \n \n   宿主机 hook   在你的机器上而不是沙箱里运行其命令。它们接受   ——不支持  ，也不支持  。可改用   或在命令字符串中内联环境变量。 \n  沙箱 hook  accept   ——要提升权限就设置   来以 root 运行整条命令。在   and   上会以容器的 root "
   ],
   "sandcastle/init": [
    "Init | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯     "

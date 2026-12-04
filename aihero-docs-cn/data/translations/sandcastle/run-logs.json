@@ -140,5 +140,6 @@
  "tdd: Red, Green, Refactor for Agentic Coding": "tdd：智能体编码的红-绿-重构",
  "to-issues: Break a PRD Into Vertical-Slice GitHub Issues": "to-issues：把 PRD 拆成垂直切片的 GitHub issue",
  "to-prd: Turn Resolved Context Into a PRD": "to-prd：把已厘清的上下文变成 PRD",
- "triage: Turn Backlog Mess Into Agent-Ready Work": "triage：把积压的混乱变成智能体可直接开工的任务"
+ "triage: Turn Backlog Mess Into Agent-Ready Work": "triage：把积压的混乱变成智能体可直接开工的任务",
+ ": the": "序列："
 }
