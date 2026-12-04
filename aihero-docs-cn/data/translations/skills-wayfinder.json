@@ -369,5 +369,10 @@
  ", which /": "（这些是 /",
  "calls.": " 会调用的技能）。",
  "Read full SKILL.md": "阅读完整 SKILL.md",
- "View /wayfinder SKILL.md on mattpocock/skills": "在 mattpocock/skills 上查看 /wayfinder 的 SKILL.md"
+ "View /wayfinder SKILL.md on mattpocock/skills": "在 mattpocock/skills 上查看 /wayfinder 的 SKILL.md",
+ "Claude Code": "Claude Code",
+ "Enrollment open": "报名开放中",
+ "Install the skills install command": "整套技能安装命令",
+ "Skills.sh": "Skills.sh",
+ "domain-modeling": "领域建模（domain-modeling）"
 }

@@ -27,6 +27,13 @@ function copyRecursive(src, dest) {
 }
 // 基线管理：首次运行时存底稿；之后每次运行先还原（apply 可安全重跑）
 if (!fs.existsSync(BASELINE)) {
+  // 护栏：baseline 缺失（如全新 checkout）且 site/ 已是翻译产物时，快照会把中文当英文底稿
+  const probe = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  if (/lang="zh-CN"/.test(probe) || /[一-龥]/.test(probe.replace(/<script[\s\S]*?<\/script>/g, ''))) {
+    console.error('拒绝运行：data/site-en-baseline 缺失而 site/ 已是翻译产物——全量 apply 会把译文误存为英文底稿。');
+    console.error('增量更新请用 pipeline/apply-pages.mjs（定向回填）；确需全量重建请先跑 pipeline/download.mjs 抓英文底稿。');
+    process.exit(1);
+  }
   console.log('creating english baseline copy …');
   copyRecursive(SITE, BASELINE);
 } else {

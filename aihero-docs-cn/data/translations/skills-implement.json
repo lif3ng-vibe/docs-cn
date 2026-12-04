@@ -328,5 +328,12 @@
  "Read full SKILL.md": "阅读完整 SKILL.md",
  "Can I keep the review out of the run?": "能不能把评审从运行流程里拿掉？",
  "Yes. Some people do not want it there, because an agent reviewing the code it just wrote is biased toward its own solution. Running": "可以。有人不想把它放进流程：智能体评审自己刚写的代码，会偏袒自己的方案。运行",
- "View /implement SKILL.md on mattpocock/skills": "在 mattpocock/skills 上查看 /implement 的 SKILL.md"
+ "View /implement SKILL.md on mattpocock/skills": "在 mattpocock/skills 上查看 /implement 的 SKILL.md",
+ "AI Skills for Real Engineers · 7 min read · Updated Aug 24, 2026": "真正工程师的 AI 技能 · 7 分钟阅读 · 更新于 2026 年 8 月 24 日",
+ "Claude Code": "Claude Code",
+ "Enrollment open": "报名开放中",
+ "Install the skills install command": "整套技能安装命令",
+ "Prerequisites": "前置条件",
+ "Skills.sh": "Skills.sh",
+ "code-review": "code-review"
 }

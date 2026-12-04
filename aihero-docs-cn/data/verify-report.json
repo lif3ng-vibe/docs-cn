@@ -1,19 +1,5 @@
 {
- "brokenLinks": {
-  "sandcastle/core-concepts": [
-   "/docs-cn/aihero/sandcastle/branch-strategies",
-   "/docs-cn/aihero/sandcastle/agent-providers",
-   "/docs-cn/aihero/sandcastle/agent-sessions",
-   "/docs-cn/aihero/sandcastle/iterations",
-   "/docs-cn/aihero/sandcastle/structured-output",
-   "/docs-cn/aihero/sandcastle/hooks",
-   "/docs-cn/aihero/sandcastle/run-logs",
-   "/docs-cn/aihero/sandcastle/init",
-   "/docs-cn/aihero/sandcastle/run",
-   "/docs-cn/aihero/sandcastle/cli",
-   "/docs-cn/aihero/sandcastle/glossary"
-  ]
- },
+ "brokenLinks": {},
  "flightParse": {},
  "noCjk": [],
  "enResidue": {
@@ -51,7 +37,7 @@
    "grill-with-docs：动手之前先对齐                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能 "
   ],
   "(home)": [
-   "成为真正的 AI Hero                                              AI Hero         课程          搜索    通讯                            \n          真正的 AI 工程 · Matt Pocock 出品",
+   "成为真正的 AI Hero                                               AI Hero         课程          搜索    通讯                            \n          真正的 AI 工程 · Matt Pocock 出",
    "/grill-with-docs           视频  我的“Grill Me”技能火了           视频  用 Claude Code 构建真实特性：每一步都讲清楚         文章  曳光弹（tracer bullets）：把 AI 垃圾输出控制在范围内           视频  如何打造 AI"
   ],
   "llm-fundamentals": [
@@ -66,8 +52,41 @@
   "plan-mode-introduction": [
    "计划模式（Plan Mode）入门                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n      技能    \n  "
   ],
+  "sandcastle/agent-providers": [
+   "智能体提供商 | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯   "
+  ],
+  "sandcastle/agent-sessions": [
+   "智能体会话 | Sandcastle 文档 | AI Hero                                                           AI Hero        从这里开始       技能        开源        课程          搜索    通讯   "
+  ],
+  "sandcastle/branch-strategies": [
+   "分支策略 | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯     "
+  ],
+  "sandcastle/cli": [
+   "CLI 命令 | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯   "
+  ],
   "sandcastle/core-concepts": [
    "核心概念 | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯     "
+  ],
+  "sandcastle/glossary": [
+   "术语表 | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯      "
+  ],
+  "sandcastle/hooks": [
+   "hook | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯     "
+  ],
+  "sandcastle/init": [
+   "Init | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯     "
+  ],
+  "sandcastle/iterations": [
+   "迭代 | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯       "
+  ],
+  "sandcastle/run": [
+   "run() 与 createSandbox() | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程    "
+  ],
+  "sandcastle/run-logs": [
+   "运行日志 | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯     "
+  ],
+  "sandcastle/structured-output": [
+   "结构化输出 | Sandcastle 文档 | AI Hero                                                          AI Hero        从这里开始       技能        开源        课程          搜索    通讯    "
   ],
   "skill-test-driven-development-claude-code": [
    "我的技能让 Claude Code 的 TDD 水平大涨                                             AI Hero         课程          搜索    通讯                              探索 \n  \n    地图   \n    "
@@ -1427,8 +1446,6 @@
    "https://www.aihero.dev/sitemap.md"
   ],
   "(home)": [
-   "https://www.aihero.dev/s/c5-site-hero",
-   "https://www.aihero.dev/s/c5-site-cta",
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
    "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
    "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
@@ -1436,7 +1453,9 @@
    "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
    "https://www.aihero.dev/sitemap.md",
    "https://www.aihero.dev/llms.txt",
-   "https://www.aihero.dev/skills.md"
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml",
+   "https://www.aihero.dev/training-partners"
   ],
   "learn": [
    "https://www.aihero.dev/api/og/default",
@@ -1642,6 +1661,30 @@
    "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
    "https://www.aihero.dev/sitemap.md"
   ],
+  "sandcastle/agent-providers": [
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml",
+   "https://www.aihero.dev/training-partners"
+  ],
+  "sandcastle/agent-sessions": [
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml",
+   "https://www.aihero.dev/training-partners"
+  ],
   "sandcastle/api": [
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
    "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
@@ -1653,6 +1696,30 @@
    "https://www.aihero.dev/skills.md",
    "https://www.aihero.dev/rss.xml",
    "https://www.aihero.dev/s/c5-site-banner"
+  ],
+  "sandcastle/branch-strategies": [
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml",
+   "https://www.aihero.dev/training-partners"
+  ],
+  "sandcastle/cli": [
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml",
+   "https://www.aihero.dev/training-partners"
   ],
   "sandcastle/cli-commands": [
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
@@ -1714,6 +1781,30 @@
    "https://www.aihero.dev/rss.xml",
    "https://www.aihero.dev/s/c5-site-banner"
   ],
+  "sandcastle/glossary": [
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml",
+   "https://www.aihero.dev/training-partners"
+  ],
+  "sandcastle/hooks": [
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml",
+   "https://www.aihero.dev/training-partners"
+  ],
   "sandcastle/how-it-works": [
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
    "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
@@ -1736,7 +1827,31 @@
    "https://www.aihero.dev/llms.txt",
    "https://www.aihero.dev/skills.md",
    "https://www.aihero.dev/rss.xml",
-   "https://www.aihero.dev/s/c5-site-banner"
+   "https://www.aihero.dev/training-partners"
+  ],
+  "sandcastle/init": [
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml",
+   "https://www.aihero.dev/training-partners"
+  ],
+  "sandcastle/iterations": [
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml",
+   "https://www.aihero.dev/training-partners"
   ],
   "sandcastle/prompts": [
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
@@ -1750,6 +1865,30 @@
    "https://www.aihero.dev/rss.xml",
    "https://www.aihero.dev/s/c5-site-banner"
   ],
+  "sandcastle/run": [
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml",
+   "https://www.aihero.dev/training-partners"
+  ],
+  "sandcastle/run-logs": [
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml",
+   "https://www.aihero.dev/training-partners"
+  ],
   "sandcastle/sandbox-providers": [
    "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
    "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
@@ -1761,6 +1900,18 @@
    "https://www.aihero.dev/skills.md",
    "https://www.aihero.dev/rss.xml",
    "https://www.aihero.dev/s/c5-site-banner"
+  ],
+  "sandcastle/structured-output": [
+   "https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m",
+   "https://www.aihero.dev/cohorts/ai-coding-for-real-engineers-m0k0w",
+   "https://www.aihero.dev/cohorts/claude-code-for-real-engineers-2026-04",
+   "https://www.aihero.dev/cohorts/build-your-own-ai-personal-assistant-in-typescript",
+   "https://www.aihero.dev/cohorts/build-deepsearch-in-typescript",
+   "https://www.aihero.dev/sitemap.md",
+   "https://www.aihero.dev/llms.txt",
+   "https://www.aihero.dev/skills.md",
+   "https://www.aihero.dev/rss.xml",
+   "https://www.aihero.dev/training-partners"
   ],
   "securing-your-ai-app-with-guardrails": [
    "https://www.aihero.dev/api/og?resource=securing-your-ai-app-with-guardrails&amp;updatedAt=2025-09-11T11:24:45.165Z",

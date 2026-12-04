@@ -124,15 +124,26 @@
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/publish-your-mcp-server-to-npm</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/real-world-feature-build-with-claude-code</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/agent-providers</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/agent-sessions</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/api</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/branch-strategies</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/cli</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/cli-commands</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/configuration</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/core-concepts</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/custom-sandbox-providers</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/getting-started</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/glossary</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/hooks</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/how-it-works</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/init</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/iterations</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/prompts</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/run</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/run-logs</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/sandbox-providers</loc></url>
+  <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/sandcastle/structured-output</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/securing-your-ai-app-with-guardrails</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skill-test-driven-development-claude-code</loc></url>
   <url><loc>https://lif3ng-vibe.github.io/docs-cn/aihero/skills</loc></url>

@@ -185,5 +185,8 @@
  "Toggle Build a Software Factory section": "切换“打造软件工厂”板块",
  "Toggle Meta / Announcements section": "切换“Meta / 公告”板块",
  "Go deeper:": "深入阅读：",
- "join the waitlist for Software Factories for Real Engineers": "加入\"面向真正工程师的软件工厂\"候补名单"
+ "join the waitlist for Software Factories for Real Engineers": "加入\"面向真正工程师的软件工厂\"候补名单",
+ "Generate Text With Vercel's AI SDK": "用 Vercel AI SDK 生成文本",
+ "Next lesson": "下一课",
+ "Working With Message Histories In Vercel's AI SDK": "在 Vercel AI SDK 中处理消息历史"
 }
