@@ -214,6 +214,9 @@ jobs:
             COUNT="$(node -e 'import("./scripts/check-upstream-lib.mjs").then((m) => { const r = JSON.parse(require("fs").readFileSync("sync-changes.json", "utf8")); console.log(m.countSyncPages(r.sites[0])); })')"
             OVER=0
             [ "$COUNT" -gt 200 ] && OVER=1
+            # compare API 300 文件截断时清单不完整——强制走分批回帖，避免窗口外变更被基线推进吞掉
+            TRUNC="$(node -e 'const r=JSON.parse(require("fs").readFileSync("sync-changes.json","utf8"));console.log(r.sites[0].truncated?1:0)')"
+            [ "$TRUNC" = "1" ] && OVER=1
             {
               echo "OVER_THRESHOLD=$OVER"
               echo "SYNC_PAGE_COUNT=$COUNT"
@@ -385,6 +388,7 @@ jobs:
           - 范围过滤：${SCOPE:-无——全部变更}
           - 规模超限 OVER_THRESHOLD=${OVER_THRESHOLD}
           - 上线方式：${DEPLOY_MODE}（auto=完成后自动合并上线；review=建 PR 等人工）
+          - 术语约定补充：${GLOSSARY_NOTES:-无——仅本次同步生效}
           - 任务 issue：#${ISSUE_NUMBER}（label sync）
 
           增量协议（与翻译模式同纪律，但只动清单内页面）：
@@ -490,7 +494,7 @@ jobs:
           node scripts/check-upstream.mjs --post-delivery --site "$SLUG" \
             || echo "⚠️ 检查基线写入失败（不阻塞交付，可本地补跑 --post-delivery）"
           node scripts/gen-check-options.cjs
-          git add -A -- sites.json .github/workflows/check-upstream.yml
+          git add -A -- sites.json .github/workflows/check-upstream.yml .github/ISSUE_TEMPLATE/sync-site.yml
           for f in "${SLUG}-docs-cn/.translation-state/upstream-manifest.json" \
                    "${SLUG}-cn/.translation-state/upstream-manifest.json"; do
             if [ -f "$f" ]; then git add -A -- "$f"; fi

@@ -245,7 +245,7 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 
 > 仓库 Settings → Pages 的 Source 需设为 **GitHub Actions**。
 
-检查源站更新：Actions「检查源站更新」手动 dispatch（site=all 或选单站）；发现更新后跟进重译属后续增量同步能力，暂未实装。
+检查源站更新：Actions「检查源站更新」手动 dispatch（site=all 或选单站）；发现更新后可开「更新已收录站点」issue 增量跟进（见下行）。
 增量同步更新：检出变更后开「更新已收录站点」issue（check summary 有一键命令），打 sync label 后 CI 只译变更页并重新上线（>200 页回帖分批；上游删页跟随删除）。
 
 ## 许可

@@ -12,7 +12,8 @@ const sites = JSON.parse(readFileSync('sites.json', 'utf8'));
 const slugs = filterCheckableSites(sites).map((s) => s.slug);
 const TARGETS = [
   { file: '.github/workflows/check-upstream.yml', marker: 'CHECK_SITE_OPTIONS', lines: optionLines(sites) },
-  { file: '.github/ISSUE_TEMPLATE/sync-site.yml', marker: 'SYNC_SITE_OPTIONS', lines: slugs.map((s) => `        - ${s}`) },
+  // URL 形态 slug（copilotkit）无 hub 内站点目录，增量同步必为死端，不进同步下拉
+  { file: '.github/ISSUE_TEMPLATE/sync-site.yml', marker: 'SYNC_SITE_OPTIONS', lines: slugs.filter((s) => !s.startsWith('http')).map((s) => `        - ${s}`) },
 ];
 let failed = 0;
 for (const t of TARGETS) {
