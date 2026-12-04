@@ -270,7 +270,6 @@
  "Why the Anthropic Ralph plugin sucks (use a bash loop instead)": "Anthropic 的 Ralph 插件为什么不行（用 bash 循环替代）",
  "What Is An LLM?": "什么是 LLM（大语言模型）？",
  "What Are Tokens?": "什么是 token？",
- "What Is The Context Window?": "什么是上下文窗口（context window）？",
  "Messages, System Prompts and Reasoning Tokens": "消息、系统提示词与推理 token",
  "What Can You Use LLM's For?": "LLM 能用来做什么？",
  "What Is An Agent?": "什么是智能体（agent）？",
