@@ -13,11 +13,10 @@
  "Start Here": "从这里开始",
  "Getting started": "入门",
  "Concepts": "概念",
- "Sandbox providers": "沙箱提供商（sandbox provider）",
+ "Sandbox providers": "沙箱提供商",
  "Branch strategies": "分支策略",
  "Prompts": "提示词",
  "Structured output": "结构化输出",
- "Hooks": "hook",
  "CLI commands": "CLI 命令",
  "Sandcastle docs": "Sandcastle 文档",
  "Copy page": "复制页面",
@@ -186,5 +185,5 @@
  "to-issues: Break a PRD Into Vertical-Slice GitHub Issues": "to-issues：把 PRD 拆成垂直切片的 GitHub issue",
  "to-prd: Turn Resolved Context Into a PRD": "to-prd：把已厘清的上下文变成 PRD",
  "triage: Turn Backlog Mess Into Agent-Ready Work": "triage：把积压的混乱变成智能体可直接开工的任务",
- ", and": "和"
+ "Hooks": "hook"
 }

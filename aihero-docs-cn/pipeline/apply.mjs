@@ -306,6 +306,8 @@ for (const page of pages) {
 
   // --- 8. 语言与注入 ---
   out = out.replace(/<html lang="en"/, '<html lang="zh-CN"');
+  // 后置修复：chrome 的 Search→搜索 级联命中注入值里的 DeepSearch（确定性还原）
+  out = out.replace(/Deep搜索/g, 'DeepSearch');
   const inject = `<script>window.__MIRROR_BASE__="${P}";</script><script src="${P}/mirror.js" defer></script></body>`;
   out = out.replace(/<\/body>/, inject);
 

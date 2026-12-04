@@ -5350,9 +5350,9 @@
   "untranslatedCount": 16
  },
  "sandcastle/core-concepts": {
-  "htmlHits": 161,
+  "htmlHits": 156,
   "attrHits": 26,
-  "flightHits": 193,
+  "flightHits": 191,
   "pruned": [
    "Training partners"
   ],
@@ -5369,6 +5369,7 @@
    "or",
    "prompt",
    "iteration",
+   ", and",
    "worktree",
    "and",
    "api",
@@ -5407,12 +5408,12 @@
    "Engineering",
    "All"
   ],
-  "untranslatedCount": 49
+  "untranslatedCount": 50
  },
  "sandcastle/agent-providers": {
-  "htmlHits": 387,
+  "htmlHits": 385,
   "attrHits": 36,
-  "flightHits": 354,
+  "flightHits": 353,
   "pruned": [
    "Training partners",
    ". Claude Code loads it into its \"flag settings\" layer, which is merged over the user's and the project's settings ("
@@ -5422,6 +5423,7 @@
    "Hero",
    "Sandcastle",
    "@ai-hero/sandcastle",
+   "Hooks",
    "GitHub",
    "npm",
    "and",
@@ -5478,12 +5480,12 @@
    "() => string[]",
    "All"
   ],
-  "untranslatedCount": 59
+  "untranslatedCount": 60
  },
  "sandcastle/agent-sessions": {
-  "htmlHits": 196,
+  "htmlHits": 194,
   "attrHits": 29,
-  "flightHits": 219,
+  "flightHits": 217,
   "pruned": [
    "Training partners"
   ],
@@ -5494,11 +5496,13 @@
    "@ai-hero/sandcastle",
    "GitHub",
    "npm",
+   ", the",
    "agent",
    "iteration",
    "sandbox",
    "host",
    "fields are rewritten to match the host repo root, so the provider's native resume command works.",
+   ", and",
    "Pass",
    "to",
    "with the",
@@ -5629,12 +5633,12 @@
    "(first.iterations[",
    "All"
   ],
-  "untranslatedCount": 140
+  "untranslatedCount": 142
  },
  "sandcastle/branch-strategies": {
-  "htmlHits": 257,
+  "htmlHits": 251,
   "attrHits": 28,
-  "flightHits": 266,
+  "flightHits": 263,
   "pruned": [
    "Training partners"
   ],
@@ -5643,6 +5647,7 @@
    "Hero",
    "Sandcastle",
    "@ai-hero/sandcastle",
+   "Hooks",
    "GitHub",
    "npm",
    "Pass",
@@ -5659,6 +5664,7 @@
    "The",
    "on",
    "once it's complete. All 100% local.",
+   "(or",
    "Strategy",
    "Behavior",
    "Isolated",
@@ -5756,7 +5762,7 @@
    "close",
    "All"
   ],
-  "untranslatedCount": 116
+  "untranslatedCount": 118
  },
  "sandcastle/cli": {
   "htmlHits": 129,
@@ -5901,9 +5907,9 @@
   "untranslatedCount": 39
  },
  "sandcastle/hooks": {
-  "htmlHits": 141,
+  "htmlHits": 137,
   "attrHits": 27,
-  "flightHits": 159,
+  "flightHits": 157,
   "pruned": [
    "Training partners"
   ],
@@ -5951,6 +5957,7 @@
    ": which providers support",
    ", which run after sandbox hooks",
    "reference",
+   ": the",
    "option",
    "api",
    "sitemap.md",
@@ -6015,12 +6022,12 @@
    "Engineering",
    "All"
   ],
-  "untranslatedCount": 106
+  "untranslatedCount": 107
  },
  "sandcastle/init": {
-  "htmlHits": 165,
+  "htmlHits": 208,
   "attrHits": 27,
-  "flightHits": 181,
+  "flightHits": 229,
   "pruned": [
    "Training partners"
   ],
@@ -6031,49 +6038,21 @@
    "@ai-hero/sandcastle",
    "GitHub",
    "npm",
-   "What init does",
    "Templates",
-   "Template arguments",
    "Run",
    "init",
-   "once in a new repo. It asks for each choice, or takes them all as flags:",
-   "You choose a",
-   "during init. Init lists your OS's native",
    "sandbox",
    "first, preselected and marked \"(recommended)\":",
-   "on Linux and WSL2,",
-   "on macOS. Docker and Podman follow. On Windows outside WSL2, only Docker and Podman are offered.",
-   "A native provider",
-   ") writes no Dockerfile and skips the",
    "build-image",
-   "step. Init checks your",
    "host",
-   ": it warns, with the exact command to run, when the sandbox tool doesn't work yet (for example",
-   "isn't installed) or the chosen",
    "agent",
-   "'s CLI isn't on your",
-   ", and still writes the files. With Beads, the main file mounts your",
-   "at its host path and the agent uses your host's",
-   ". With GitHub Issues, put a",
    "in",
-   ", because the sandbox hides your host's",
-   "login.",
    "Docker",
-   "writes a",
    "Podman",
    "Zod",
-   "— ask you to install it with that package manager when it isn't already in your",
    "doesn't fail with",
-   "Every interactive question has a paired",
-   "so the entire init can run non-interactively (e.g. in CI or a scripted setup). When stdin is not a TTY, init checks every flag it would otherwise ask for before it writes anything, and fails with one error naming all the missing flags rather than wedging on a question or leaving a half-written",
-   "behind.",
-   "Every flag is listed under",
-   "asks you to choose a sandbox provider (your OS's native sandbox, Docker or Podman), an",
-   "(GitHub Issues, Beads, or Custom), which is where the agent finds its",
    "tasks",
-   ": the pieces of work it picks up, one per",
    "iteration",
-   ", and a template, which scaffolds a ready-to-use",
    "prompt",
    "and",
    "suited to a specific workflow. If your project's",
@@ -6081,12 +6060,6 @@
    "Custom",
    "Template",
    "Description",
-   "The scaffold templates contain",
-   "template arguments",
-   "placeholders that init replaces with your choices as it writes the files: for example,",
-   "in the Dockerfile becomes the setup for the issue tracker you chose. They use the same",
-   "syntax as",
-   ", but init fills them in once, when it writes the file.",
    "The",
    "Node.js 22",
    "git",
@@ -6094,13 +6067,7 @@
    "jq",
    "GitHub CLI",
    "Claude Code CLI",
-   ": the providers init offers, and build-image",
-   ": the agents init offers",
-   ": the scaffolded",
-   ": an iteration works on one",
    "task",
-   "from the issue tracker",
-   ": every",
    "flag",
    "api",
    "sitemap.md",
@@ -6108,7 +6075,6 @@
    "skills.md",
    "rss.xml",
    "Cohort",
-   "Init | Sandcastle docs | AI Hero",
    "bwrap",
    "seatbelt",
    "PATH",
@@ -6142,19 +6108,13 @@
    "Engineering",
    ".sandcastle/ ├── Dockerfile # Sandbox environment (Docker only; Containerfile for Podman; none for bwrap/seatbelt) ├── main.mts # Agent entry point (main.ts in an ESM package) ├── prompt.md # Agent instructions ├── .env.example # Token placeholders └── .gitignore # Ignores .env, logs/, worktrees/",
    "├── Dockerfile",
-   "# Sandbox environment (Docker only; Containerfile for Podman; none for bwrap/seatbelt)",
    "├── main.mts",
-   "# Agent entry point (main.ts in an ESM package)",
    "├── prompt.md",
-   "# Agent instructions",
    "├── .env.example",
-   "# Token placeholders",
    "└── .gitignore",
-   "# Ignores .env, logs/, worktrees/",
    "npx @ai-hero/sandcastle init # Or, non-interactively: npx @ai-hero/sandcastle init --agent claude-code --sandbox docker \\ --issue-tracker github-issues --template simple-loop \\ --create-label true --build-image true",
    "npx",
    "@ai-hero/sandcastle init",
-   "# Or, non-interactively:",
    "--agent",
    "claude-code",
    "--sandbox",
@@ -6165,7 +6125,7 @@
    "--create-label true --build-image true",
    "All"
   ],
-  "untranslatedCount": 139
+  "untranslatedCount": 92
  },
  "sandcastle/iterations": {
   "htmlHits": 137,
@@ -6260,9 +6220,9 @@
   "untranslatedCount": 81
  },
  "sandcastle/run": {
-  "htmlHits": 278,
+  "htmlHits": 292,
   "attrHits": 31,
-  "flightHits": 263,
+  "flightHits": 306,
   "pruned": [
    "Training partners"
   ],
@@ -6271,99 +6231,53 @@
    "Hero",
    "Sandcastle",
    "@ai-hero/sandcastle",
+   "Hooks",
    "GitHub",
    "npm",
-   "Every option and result field below links to the page for its term.",
    "Option",
    "Type",
    "Default",
    "Description",
    "AgentProvider",
-   "(e.g.",
-   "). See",
    "SandboxProvider",
    "string",
    "Host",
-   "repo directory — anchor for",
-   "(mutually exclusive with",
-   "Path to",
    "prompt",
-   "file (mutually exclusive with",
    "not",
    "number",
-   "Maximum",
    "iterations",
-   "to run. See",
    "SandboxHooks",
-   "Display name for the run, shown as a prefix in log output. See",
    "PromptArgs",
-   "placeholder substitution. See",
    "BranchStrategy",
+   ", or",
    "string[]",
-   "Host-relative file paths to copy into the",
    "sandbox",
-   "before start (not supported with",
    "object",
    "or",
    "string | string[]",
-   "String or array of strings the",
    "agent",
-   "emits to stop the iteration loop early. See",
-   "Idle timeout in seconds — resets on each agent output event. See",
-   "Grace window in seconds after the",
-   "is observed but the agent process has not exited (",
-   ". Session file must exist on host. See",
    "AbortSignal",
-   "Cancel the run when aborted. Kills the in-flight agent subprocess and cancels lifecycle hooks; the",
    "worktree",
-   "is preserved on disk. Rejects with",
    "Timeouts",
-   "(30 000). See",
    "OutputDefinition",
-   "definition (",
    "Field",
-   "for the count). See",
    "string?",
-   "if none fired. See",
-   "Commits created during the run. See",
-   "name. See",
-   "Path to the log file (only when logging to a file). See",
    "T?",
-   "option is set). See",
-   "Host path to the preserved worktree, set when the run succeeded but the worktree had uncommitted changes (or git couldn't check it for them). See",
-   "Continue the last captured",
-   "for one iteration. See",
-   "Fork the last captured agent session for one iteration. See",
-   "Input tokens of the iteration's last model call, cache included (shown as",
-   "after the run), or",
-   "when the agent reports no per-call figure (cursor)",
-   "Input tokens of the last model call, cached and uncached together. Never a turn total",
    "number?",
-   "The model's context window size, only when the agent reports it (codex)",
-   "Sources: claudeCode, pi, opencode and copilot read it from the agent's stream, so it works on every sandbox. codex reads it from its captured session, so it needs a bind-mount sandbox (docker, podman) with",
-   "on. cursor reports only a whole-turn total, so it has none.",
    "Use",
-   "defaults to the sandbox repo path. Pass",
    "calls",
-   "automatically when the block exits. If the sandbox has uncommitted changes, or git can't check it for them, the worktree is preserved on disk; if clean, both container and worktree are removed.",
    "Manual",
    "with",
    "string | undefined",
-   "The provider's id for the sandbox, so a supervisor outside the process can address it: the container name for",
-   "), the sandbox id for",
    "and",
-   ", the Sprite name for",
    "for",
    "Grace window after the completion signal is seen but the agent process hasn't exited",
-   "Fork the captured session for one iteration inside the same warm sandbox. The parent session is left intact.",
-   "Host path to the preserved worktree, set when it had uncommitted changes or git couldn't check it for them",
    "api",
    "sitemap.md",
    "llms.txt",
    "skills.md",
    "rss.xml",
    "Cohort",
-   "run() and createSandbox() | Sandcastle docs | AI Hero",
    "run()",
    "docker()",
    "RunOptions",
@@ -6405,12 +6319,12 @@
    "Engineering",
    "All"
   ],
-  "untranslatedCount": 137
+  "untranslatedCount": 91
  },
  "sandcastle/run-logs": {
-  "htmlHits": 115,
+  "htmlHits": 113,
   "attrHits": 26,
-  "flightHits": 131,
+  "flightHits": 130,
   "pruned": [
    "Training partners"
   ],
@@ -6443,6 +6357,7 @@
    ": each agent stream event carries its",
    "iteration",
    "number",
+   ": the",
    ", whose",
    "ignores",
    "reference",
@@ -6493,12 +6408,12 @@
    "(result.logFilePath);",
    "All"
   ],
-  "untranslatedCount": 77
+  "untranslatedCount": 78
  },
  "sandcastle/structured-output": {
-  "htmlHits": 131,
+  "htmlHits": 124,
   "attrHits": 28,
-  "flightHits": 153,
+  "flightHits": 147,
   "pruned": [
    "Training partners"
   ],
@@ -6522,6 +6437,8 @@
    "prompt",
    "must contain the configured opening tag literal.",
    "The tag can span several assistant messages. Some agents, such as Claude Code, continue a long reply across messages and then repeat only the last one as their final result. Sandcastle reads the whole reply in order, without the repeated last message, so a tag or a JSON string can continue from one message to the next.",
+   ", and",
+   "(and",
    "Pass",
    "to have Sandcastle handle the retry loop for you. Each retry resumes the same",
    "and feeds back a token-efficient description of the error, so the agent can re-emit a corrected tag without redoing the work. Retries require an",
@@ -6530,6 +6447,7 @@
    "with",
    "against a custom provider without",
    "throws immediately.",
+   ": the",
    ", which carries no payload",
    ": resuming a session, which",
    "uses",
@@ -6620,6 +6538,6 @@
    "e;",
    "All"
   ],
-  "untranslatedCount": 116
+  "untranslatedCount": 119
  }
 }

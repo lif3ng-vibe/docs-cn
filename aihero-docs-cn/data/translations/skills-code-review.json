@@ -323,6 +323,5 @@
  "prototype: Answer Questions With Throwaway Code": "prototype：用一次性代码回答问题",
  "to-issues: Break a PRD Into Vertical-Slice GitHub Issues": "to-issues：把 PRD 拆成垂直切片的 GitHub issue",
  "to-prd: Turn Resolved Context Into a PRD": "to-prd：把已厘清的上下文变成 PRD",
- "triage: Turn Backlog Mess Into Agent-Ready Work": "triage：把积压的混乱变成智能体可直接开工的任务",
- ", or": "，或"
+ "triage: Turn Backlog Mess Into Agent-Ready Work": "triage：把积压的混乱变成智能体可直接开工的任务"
 }

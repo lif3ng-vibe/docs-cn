@@ -11,11 +11,10 @@
  "Start Here": "从这里开始",
  "Getting started": "入门",
  "Concepts": "概念",
- "Sandbox providers": "沙箱提供商（sandbox provider）",
+ "Sandbox providers": "沙箱提供商",
  "Branch strategies": "分支策略",
  "Prompts": "提示词",
  "Structured output": "结构化输出",
- "Hooks": "hook",
  "Reference": "参考",
  "CLI commands": "CLI 命令",
  "Sandcastle docs": "Sandcastle 文档",
@@ -159,5 +158,6 @@
  "directory. Use this after modifying the Dockerfile. On Linux/macOS, the build automatically passes": "目录重建 Docker 镜像。修改 Dockerfile 后使用此命令。在 Linux/macOS 上，构建会自动传入",
  "for the planner templates)": "，planner 模板需要）",
  "user matches the host UID — this prevents permission errors on image-built files without runtime chown.": "用户与宿主机 UID 一致——这样无需在运行时 chown，就能避免镜像构建产物上的权限错误。",
- "— whether to create the": "——是否创建"
+ "— whether to create the": "——是否创建",
+ "Hooks": "hook"
 }
