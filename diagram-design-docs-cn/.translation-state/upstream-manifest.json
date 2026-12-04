@@ -1,0 +1,2915 @@
+{
+  "origin": "https://diagramdesign.dev",
+  "generatedAt": "2026-12-04",
+  "pages": {
+    "site/examples/axonometric-plan-campus-animated": {
+      "url": "https://diagramdesign.dev/site/examples/axonometric-plan-campus-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/examples/axonometric-plan-campus": {
+      "url": "https://diagramdesign.dev/site/examples/axonometric-plan-campus",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/examples/axonometric-plan": {
+      "url": "https://diagramdesign.dev/site/examples/axonometric-plan",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/examples/exploded-phone-animated": {
+      "url": "https://diagramdesign.dev/site/examples/exploded-phone-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/examples/exploded-phone": {
+      "url": "https://diagramdesign.dev/site/examples/exploded-phone",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/examples/exploded-unboxing-animated": {
+      "url": "https://diagramdesign.dev/site/examples/exploded-unboxing-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/examples/exploded-unboxing": {
+      "url": "https://diagramdesign.dev/site/examples/exploded-unboxing",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/examples/exploded": {
+      "url": "https://diagramdesign.dev/site/examples/exploded",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-arc-diagram-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-arc-diagram-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-arc-diagram-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-arc-diagram-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-arc-diagram-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-arc-diagram-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-arc-diagram-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-arc-diagram-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-arc-diagram-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-arc-diagram-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-arc-diagram": {
+      "url": "https://diagramdesign.dev/site/gallery/example-arc-diagram",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-containment-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-containment-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-containment-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-containment-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-containment-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-containment-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-containment-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-containment-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-containment-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-containment-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-containment": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-containment",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-delta-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-delta-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-delta-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-delta-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-delta-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-delta-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-delta-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-delta-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-delta-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-delta-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-delta": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-delta",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-architecture": {
+      "url": "https://diagramdesign.dev/site/gallery/example-architecture",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-campus-animated-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-campus-animated-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-campus-animated": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-campus-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-campus-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-campus-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-campus-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-campus-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-campus-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-campus-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-campus-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-campus-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-campus-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-campus-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-campus": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-campus",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-coffee-shop-animated-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-coffee-shop-animated-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-coffee-shop-animated": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-coffee-shop-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-coffee-shop-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-coffee-shop-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-coffee-shop-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-coffee-shop-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-coffee-shop-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-coffee-shop-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-coffee-shop-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-coffee-shop-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-coffee-shop-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-coffee-shop-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-coffee-shop": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-coffee-shop",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-warehouse-animated-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-warehouse-animated-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-warehouse-animated": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-warehouse-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-warehouse-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-warehouse-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-warehouse-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-warehouse-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-warehouse-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-warehouse-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-warehouse-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-warehouse-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-warehouse-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-warehouse-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-warehouse": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-warehouse",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-axonometric-plan": {
+      "url": "https://diagramdesign.dev/site/gallery/example-axonometric-plan",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bar-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bar-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bar-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bar-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bar-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bar-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bar-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bar-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bar-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bar-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bar": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bar",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-beeswarm-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-beeswarm-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-beeswarm-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-beeswarm-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-beeswarm-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-beeswarm-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-beeswarm-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-beeswarm-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-beeswarm-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-beeswarm-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-beeswarm": {
+      "url": "https://diagramdesign.dev/site/gallery/example-beeswarm",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-box-plot-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-box-plot-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-box-plot-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-box-plot-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-box-plot-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-box-plot-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-box-plot-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-box-plot-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-box-plot-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-box-plot-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-box-plot": {
+      "url": "https://diagramdesign.dev/site/gallery/example-box-plot",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bubble-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bubble-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bubble-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bubble-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bubble-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bubble-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bubble-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bubble-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bubble-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bubble-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bubble": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bubble",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bump-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bump-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bump-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bump-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bump-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bump-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bump-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bump-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bump-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bump-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-bump": {
+      "url": "https://diagramdesign.dev/site/gallery/example-bump",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-data-flow-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-data-flow-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-data-flow-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-data-flow-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-data-flow-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-data-flow-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-data-flow-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-data-flow-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-data-flow-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-data-flow-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-data-flow": {
+      "url": "https://diagramdesign.dev/site/gallery/example-data-flow",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-datalake-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-datalake-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-datalake-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-datalake-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-datalake-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-datalake-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-datalake-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-datalake-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-datalake-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-datalake-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-datalake": {
+      "url": "https://diagramdesign.dev/site/gallery/example-datalake",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-db-schema-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-db-schema-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-db-schema-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-db-schema-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-db-schema-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-db-schema-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-db-schema-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-db-schema-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-db-schema-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-db-schema-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-db-schema": {
+      "url": "https://diagramdesign.dev/site/gallery/example-db-schema",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dependency-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dependency-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dependency-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dependency-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dependency-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dependency-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dependency-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dependency-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dependency-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dependency-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dependency": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dependency",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-deployment-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-deployment-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-deployment-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-deployment-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-deployment-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-deployment-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-deployment-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-deployment-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-deployment-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-deployment-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-deployment": {
+      "url": "https://diagramdesign.dev/site/gallery/example-deployment",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dp-integration-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dp-integration-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dp-integration-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dp-integration-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dp-integration-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dp-integration-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dp-integration-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dp-integration-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dp-integration-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dp-integration-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dp-integration": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dp-integration",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dp-security-matrix-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dp-security-matrix-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dp-security-matrix-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dp-security-matrix-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dp-security-matrix-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dp-security-matrix-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dp-security-matrix-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dp-security-matrix-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dp-security-matrix-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dp-security-matrix-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-dp-security-matrix": {
+      "url": "https://diagramdesign.dev/site/gallery/example-dp-security-matrix",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-er-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-er-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-er-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-er-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-er-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-er-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-er-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-er-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-er-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-er-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-er": {
+      "url": "https://diagramdesign.dev/site/gallery/example-er",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-event-modeling-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-event-modeling-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-event-modeling-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-event-modeling-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-event-modeling-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-event-modeling-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-event-modeling-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-event-modeling-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-event-modeling-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-event-modeling-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-event-modeling": {
+      "url": "https://diagramdesign.dev/site/gallery/example-event-modeling",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-ai-stack-animated-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-ai-stack-animated-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-ai-stack-animated": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-ai-stack-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-ai-stack-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-ai-stack-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-ai-stack-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-ai-stack-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-ai-stack-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-ai-stack-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-ai-stack-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-ai-stack-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-ai-stack-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-ai-stack-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-ai-stack": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-ai-stack",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-keyboard-animated-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-keyboard-animated-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-keyboard-animated": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-keyboard-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-keyboard-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-keyboard-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-keyboard-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-keyboard-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-keyboard-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-keyboard-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-keyboard-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-keyboard-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-keyboard-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-keyboard-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-keyboard": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-keyboard",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-phone-animated-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-phone-animated-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-phone-animated": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-phone-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-phone-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-phone-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-phone-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-phone-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-phone-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-phone-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-phone-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-phone-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-phone-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-phone-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-phone": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-phone",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-unboxing-animated-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-unboxing-animated-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-unboxing-animated": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-unboxing-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-unboxing-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-unboxing-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-unboxing-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-unboxing-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-unboxing-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-unboxing-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-unboxing-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-unboxing-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-unboxing-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-unboxing-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-unboxing": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-unboxing",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-exploded": {
+      "url": "https://diagramdesign.dev/site/gallery/example-exploded",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-fishbone-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-fishbone-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-fishbone-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-fishbone-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-fishbone-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-fishbone-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-fishbone-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-fishbone-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-fishbone-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-fishbone-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-fishbone": {
+      "url": "https://diagramdesign.dev/site/gallery/example-fishbone",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-flowchart-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-flowchart-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-flowchart-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-flowchart-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-flowchart-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-flowchart-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-flowchart-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-flowchart-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-flowchart-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-flowchart-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-flowchart": {
+      "url": "https://diagramdesign.dev/site/gallery/example-flowchart",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-gantt-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-gantt-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-gantt-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-gantt-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-gantt-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-gantt-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-gantt-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-gantt-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-gantt-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-gantt-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-gantt": {
+      "url": "https://diagramdesign.dev/site/gallery/example-gantt",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-heatmap-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-heatmap-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-heatmap-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-heatmap-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-heatmap-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-heatmap-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-heatmap-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-heatmap-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-heatmap-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-heatmap-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-heatmap": {
+      "url": "https://diagramdesign.dev/site/gallery/example-heatmap",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-high-level-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-high-level-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-high-level-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-high-level-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-high-level-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-high-level-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-high-level-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-high-level-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-high-level-vertical-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-high-level-vertical-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-high-level-vertical-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-high-level-vertical-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-high-level-vertical-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-high-level-vertical-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-high-level-vertical-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-high-level-vertical-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-high-level-vertical-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-high-level-vertical-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-high-level-vertical": {
+      "url": "https://diagramdesign.dev/site/gallery/example-high-level-vertical",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-high-level-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-high-level-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-high-level": {
+      "url": "https://diagramdesign.dev/site/gallery/example-high-level",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-import-drawio-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-import-drawio-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-import-drawio": {
+      "url": "https://diagramdesign.dev/site/gallery/example-import-drawio",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-import-excalidraw-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-import-excalidraw-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-import-excalidraw": {
+      "url": "https://diagramdesign.dev/site/gallery/example-import-excalidraw",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-import-mermaid-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-import-mermaid-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-import-mermaid": {
+      "url": "https://diagramdesign.dev/site/gallery/example-import-mermaid",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-import-plantuml-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-import-plantuml-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-import-plantuml": {
+      "url": "https://diagramdesign.dev/site/gallery/example-import-plantuml",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-it-state-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-it-state-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-it-state-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-it-state-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-it-state-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-it-state-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-it-state-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-it-state-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-it-state-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-it-state-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-it-state": {
+      "url": "https://diagramdesign.dev/site/gallery/example-it-state",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-journey-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-journey-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-journey-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-journey-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-journey-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-journey-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-journey-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-journey-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-journey-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-journey-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-journey": {
+      "url": "https://diagramdesign.dev/site/gallery/example-journey",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-kanban-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-kanban-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-kanban-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-kanban-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-kanban-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-kanban-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-kanban-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-kanban-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-kanban-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-kanban-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-kanban": {
+      "url": "https://diagramdesign.dev/site/gallery/example-kanban",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-layers-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-layers-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-layers-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-layers-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-layers-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-layers-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-layers-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-layers-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-layers-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-layers-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-layers": {
+      "url": "https://diagramdesign.dev/site/gallery/example-layers",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-line-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-line-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-line-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-line-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-line-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-line-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-line-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-line-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-line-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-line-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-line": {
+      "url": "https://diagramdesign.dev/site/gallery/example-line",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-loop-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-loop-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-loop-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-loop-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-loop-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-loop-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-loop-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-loop-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-loop-terminal-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-loop-terminal-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-loop-terminal": {
+      "url": "https://diagramdesign.dev/site/gallery/example-loop-terminal",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-loop-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-loop-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-loop": {
+      "url": "https://diagramdesign.dev/site/gallery/example-loop",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-marimekko-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-marimekko-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-marimekko-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-marimekko-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-marimekko-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-marimekko-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-marimekko-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-marimekko-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-marimekko-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-marimekko-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-marimekko": {
+      "url": "https://diagramdesign.dev/site/gallery/example-marimekko",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-medallion-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-medallion-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-medallion-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-medallion-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-medallion-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-medallion-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-medallion-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-medallion-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-medallion-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-medallion-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-medallion": {
+      "url": "https://diagramdesign.dev/site/gallery/example-medallion",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-nested-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-nested-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-nested-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-nested-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-nested-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-nested-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-nested-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-nested-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-nested-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-nested-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-nested": {
+      "url": "https://diagramdesign.dev/site/gallery/example-nested",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-org-chart-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-org-chart-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-org-chart-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-org-chart-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-org-chart-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-org-chart-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-org-chart-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-org-chart-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-org-chart-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-org-chart-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-org-chart": {
+      "url": "https://diagramdesign.dev/site/gallery/example-org-chart",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-paved-road-animated-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-paved-road-animated-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-paved-road-animated": {
+      "url": "https://diagramdesign.dev/site/gallery/example-paved-road-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-polar-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-polar-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-polar-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-polar-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-polar-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-polar-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-polar-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-polar-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-polar-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-polar-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-polar": {
+      "url": "https://diagramdesign.dev/site/gallery/example-polar",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-policy-trace-animated-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-policy-trace-animated-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-policy-trace-animated": {
+      "url": "https://diagramdesign.dev/site/gallery/example-policy-trace-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-process-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-process-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-process-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-process-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-process-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-process-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-process-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-process-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-process-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-process-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-process": {
+      "url": "https://diagramdesign.dev/site/gallery/example-process",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-pyramid-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-pyramid-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-pyramid-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-pyramid-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-pyramid-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-pyramid-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-pyramid-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-pyramid-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-pyramid-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-pyramid-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-pyramid": {
+      "url": "https://diagramdesign.dev/site/gallery/example-pyramid",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-quadrant-consultant-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-quadrant-consultant-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-quadrant-consultant": {
+      "url": "https://diagramdesign.dev/site/gallery/example-quadrant-consultant",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-quadrant-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-quadrant-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-quadrant-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-quadrant-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-quadrant-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-quadrant-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-quadrant-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-quadrant-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-quadrant-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-quadrant-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-quadrant": {
+      "url": "https://diagramdesign.dev/site/gallery/example-quadrant",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-queue-animated-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-queue-animated-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-queue-animated": {
+      "url": "https://diagramdesign.dev/site/gallery/example-queue-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-radar-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-radar-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-radar-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-radar-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-radar-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-radar-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-radar-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-radar-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-radar-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-radar-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-radar": {
+      "url": "https://diagramdesign.dev/site/gallery/example-radar",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-requirement-traceability-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-requirement-traceability-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-requirement-traceability-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-requirement-traceability-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-requirement-traceability-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-requirement-traceability-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-requirement-traceability-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-requirement-traceability-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-requirement-traceability-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-requirement-traceability-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-requirement-traceability": {
+      "url": "https://diagramdesign.dev/site/gallery/example-requirement-traceability",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-ridgeline-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-ridgeline-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-ridgeline-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-ridgeline-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-ridgeline-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-ridgeline-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-ridgeline-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-ridgeline-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-ridgeline-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-ridgeline-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-ridgeline": {
+      "url": "https://diagramdesign.dev/site/gallery/example-ridgeline",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sankey-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sankey-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sankey-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sankey-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sankey-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sankey-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sankey-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sankey-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sankey-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sankey-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sankey": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sankey",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sbgn-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sbgn-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sbgn-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sbgn-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sbgn-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sbgn-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sbgn-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sbgn-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sbgn-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sbgn-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sbgn": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sbgn",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-scatter-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-scatter-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-scatter-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-scatter-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-scatter-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-scatter-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-scatter-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-scatter-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-scatter-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-scatter-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-scatter": {
+      "url": "https://diagramdesign.dev/site/gallery/example-scatter",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-schedule-network-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-schedule-network-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-schedule-network-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-schedule-network-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-schedule-network-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-schedule-network-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-schedule-network-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-schedule-network-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-schedule-network-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-schedule-network-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-schedule-network": {
+      "url": "https://diagramdesign.dev/site/gallery/example-schedule-network",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sequence-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sequence-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sequence-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sequence-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sequence-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sequence-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sequence-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sequence-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sequence-oauth-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sequence-oauth-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sequence-oauth-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sequence-oauth-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sequence-oauth-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sequence-oauth-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sequence-oauth-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sequence-oauth-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sequence-oauth-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sequence-oauth-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sequence-oauth": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sequence-oauth",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sequence-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sequence-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-sequence": {
+      "url": "https://diagramdesign.dev/site/gallery/example-sequence",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-service-blueprint-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-service-blueprint-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-service-blueprint-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-service-blueprint-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-service-blueprint-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-service-blueprint-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-service-blueprint-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-service-blueprint-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-service-blueprint-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-service-blueprint-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-service-blueprint": {
+      "url": "https://diagramdesign.dev/site/gallery/example-service-blueprint",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-slopegraph-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-slopegraph-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-slopegraph-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-slopegraph-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-slopegraph-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-slopegraph-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-slopegraph-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-slopegraph-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-slopegraph-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-slopegraph-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-slopegraph": {
+      "url": "https://diagramdesign.dev/site/gallery/example-slopegraph",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-state-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-state-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-state-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-state-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-state-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-state-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-state-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-state-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-state-lifecycle-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-state-lifecycle-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-state-lifecycle-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-state-lifecycle-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-state-lifecycle-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-state-lifecycle-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-state-lifecycle-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-state-lifecycle-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-state-lifecycle-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-state-lifecycle-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-state-lifecycle": {
+      "url": "https://diagramdesign.dev/site/gallery/example-state-lifecycle",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-state-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-state-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-state": {
+      "url": "https://diagramdesign.dev/site/gallery/example-state",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-steps-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-steps-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-steps-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-steps-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-steps-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-steps-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-steps-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-steps-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-steps-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-steps-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-steps": {
+      "url": "https://diagramdesign.dev/site/gallery/example-steps",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-story-map-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-story-map-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-story-map-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-story-map-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-story-map-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-story-map-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-story-map-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-story-map-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-story-map-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-story-map-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-story-map": {
+      "url": "https://diagramdesign.dev/site/gallery/example-story-map",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-streamgraph-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-streamgraph-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-streamgraph-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-streamgraph-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-streamgraph-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-streamgraph-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-streamgraph-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-streamgraph-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-streamgraph-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-streamgraph-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-streamgraph": {
+      "url": "https://diagramdesign.dev/site/gallery/example-streamgraph",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-swimlane-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-swimlane-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-swimlane-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-swimlane-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-swimlane-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-swimlane-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-swimlane-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-swimlane-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-swimlane-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-swimlane-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-swimlane": {
+      "url": "https://diagramdesign.dev/site/gallery/example-swimlane",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-timeline-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-timeline-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-timeline-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-timeline-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-timeline-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-timeline-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-timeline-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-timeline-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-timeline-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-timeline-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-timeline": {
+      "url": "https://diagramdesign.dev/site/gallery/example-timeline",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-tree-block-decomposition-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-tree-block-decomposition-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-tree-block-decomposition-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-tree-block-decomposition-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-tree-block-decomposition-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-tree-block-decomposition-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-tree-block-decomposition-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-tree-block-decomposition-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-tree-block-decomposition-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-tree-block-decomposition-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-tree-block-decomposition": {
+      "url": "https://diagramdesign.dev/site/gallery/example-tree-block-decomposition",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-tree-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-tree-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-tree-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-tree-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-tree-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-tree-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-tree-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-tree-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-tree-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-tree-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-tree": {
+      "url": "https://diagramdesign.dev/site/gallery/example-tree",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-treemap-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-treemap-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-treemap-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-treemap-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-treemap-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-treemap-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-treemap-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-treemap-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-treemap-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-treemap-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-treemap": {
+      "url": "https://diagramdesign.dev/site/gallery/example-treemap",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-uml-class-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-uml-class-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-uml-class-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-uml-class-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-uml-class-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-uml-class-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-uml-class-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-uml-class-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-uml-class-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-uml-class-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-uml-class": {
+      "url": "https://diagramdesign.dev/site/gallery/example-uml-class",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-unit-grid-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-unit-grid-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-unit-grid-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-unit-grid-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-unit-grid-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-unit-grid-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-unit-grid-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-unit-grid-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-unit-grid-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-unit-grid-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-unit-grid": {
+      "url": "https://diagramdesign.dev/site/gallery/example-unit-grid",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-venn-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-venn-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-venn-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-venn-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-venn-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-venn-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-venn-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-venn-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-venn-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-venn-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-venn": {
+      "url": "https://diagramdesign.dev/site/gallery/example-venn",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-wardley-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-wardley-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-wardley-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-wardley-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-wardley-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-wardley-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-wardley-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-wardley-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-wardley-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-wardley-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-wardley": {
+      "url": "https://diagramdesign.dev/site/gallery/example-wardley",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-waterfall-dark-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-waterfall-dark-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-waterfall-dark": {
+      "url": "https://diagramdesign.dev/site/gallery/example-waterfall-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-waterfall-full-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-waterfall-full-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-waterfall-full": {
+      "url": "https://diagramdesign.dev/site/gallery/example-waterfall-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-waterfall-zh": {
+      "url": "https://diagramdesign.dev/site/gallery/example-waterfall-zh",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/example-waterfall": {
+      "url": "https://diagramdesign.dev/site/gallery/example-waterfall",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery/icons": {
+      "url": "https://diagramdesign.dev/site/gallery/icons",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site/gallery": {
+      "url": "https://diagramdesign.dev/site/gallery",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "site": {
+      "url": "https://diagramdesign.dev/site",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream/examples/axonometric-plan-campus-animated": {
+      "url": "https://diagramdesign.dev/upstream/examples/axonometric-plan-campus-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream/examples/axonometric-plan-campus": {
+      "url": "https://diagramdesign.dev/upstream/examples/axonometric-plan-campus",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream/examples/axonometric-plan": {
+      "url": "https://diagramdesign.dev/upstream/examples/axonometric-plan",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream/examples/exploded-phone-animated": {
+      "url": "https://diagramdesign.dev/upstream/examples/exploded-phone-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream/examples/exploded-phone": {
+      "url": "https://diagramdesign.dev/upstream/examples/exploded-phone",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream/examples/exploded-unboxing-animated": {
+      "url": "https://diagramdesign.dev/upstream/examples/exploded-unboxing-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream/examples/exploded-unboxing": {
+      "url": "https://diagramdesign.dev/upstream/examples/exploded-unboxing",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream/examples/exploded": {
+      "url": "https://diagramdesign.dev/upstream/examples/exploded",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream": {
+      "url": "https://diagramdesign.dev/upstream",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-arc-diagram-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-arc-diagram-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-arc-diagram-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-arc-diagram-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-arc-diagram": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-arc-diagram",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-architecture-containment-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-architecture-containment-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-architecture-containment-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-architecture-containment-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-architecture-containment": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-architecture-containment",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-architecture-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-architecture-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-architecture-delta-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-architecture-delta-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-architecture-delta-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-architecture-delta-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-architecture-delta": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-architecture-delta",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-architecture-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-architecture-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-architecture": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-architecture",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-campus-animated": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-campus-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-campus-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-campus-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-campus-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-campus-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-campus": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-campus",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-coffee-shop-animated": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-coffee-shop-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-coffee-shop-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-coffee-shop-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-coffee-shop-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-coffee-shop-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-coffee-shop": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-coffee-shop",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-warehouse-animated": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-warehouse-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-warehouse-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-warehouse-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-warehouse-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-warehouse-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan-warehouse": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan-warehouse",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-axonometric-plan": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-axonometric-plan",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-bar-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-bar-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-bar-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-bar-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-bar": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-bar",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-beeswarm-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-beeswarm-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-beeswarm-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-beeswarm-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-beeswarm": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-beeswarm",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-box-plot-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-box-plot-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-box-plot-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-box-plot-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-box-plot": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-box-plot",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-bubble-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-bubble-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-bubble-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-bubble-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-bubble": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-bubble",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-bump-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-bump-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-bump-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-bump-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-bump": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-bump",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-data-flow-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-data-flow-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-data-flow-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-data-flow-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-data-flow": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-data-flow",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-datalake-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-datalake-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-datalake-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-datalake-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-datalake": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-datalake",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-db-schema-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-db-schema-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-db-schema-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-db-schema-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-db-schema": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-db-schema",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-dependency-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-dependency-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-dependency-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-dependency-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-dependency": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-dependency",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-deployment-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-deployment-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-deployment-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-deployment-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-deployment": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-deployment",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-dp-integration-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-dp-integration-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-dp-integration-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-dp-integration-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-dp-integration": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-dp-integration",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-dp-security-matrix-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-dp-security-matrix-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-dp-security-matrix-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-dp-security-matrix-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-dp-security-matrix": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-dp-security-matrix",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-er-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-er-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-er-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-er-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-er": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-er",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-event-modeling-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-event-modeling-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-event-modeling-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-event-modeling-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-event-modeling": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-event-modeling",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-ai-stack-animated": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-ai-stack-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-ai-stack-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-ai-stack-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-ai-stack-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-ai-stack-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-ai-stack": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-ai-stack",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-keyboard-animated": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-keyboard-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-keyboard-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-keyboard-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-keyboard-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-keyboard-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-keyboard": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-keyboard",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-phone-animated": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-phone-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-phone-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-phone-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-phone-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-phone-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-phone": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-phone",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-unboxing-animated": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-unboxing-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-unboxing-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-unboxing-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-unboxing-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-unboxing-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded-unboxing": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded-unboxing",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-exploded": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-exploded",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-fishbone-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-fishbone-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-fishbone-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-fishbone-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-fishbone": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-fishbone",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-flowchart-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-flowchart-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-flowchart-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-flowchart-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-flowchart": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-flowchart",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-gantt-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-gantt-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-gantt-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-gantt-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-gantt": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-gantt",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-heatmap-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-heatmap-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-heatmap-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-heatmap-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-heatmap": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-heatmap",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-high-level-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-high-level-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-high-level-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-high-level-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-high-level-vertical-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-high-level-vertical-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-high-level-vertical-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-high-level-vertical-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-high-level-vertical": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-high-level-vertical",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-high-level": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-high-level",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-import-drawio": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-import-drawio",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-import-excalidraw": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-import-excalidraw",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-import-mermaid": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-import-mermaid",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-import-plantuml": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-import-plantuml",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-it-state-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-it-state-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-it-state-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-it-state-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-it-state": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-it-state",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-journey-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-journey-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-journey-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-journey-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-journey": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-journey",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-kanban-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-kanban-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-kanban-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-kanban-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-kanban": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-kanban",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-layers-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-layers-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-layers-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-layers-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-layers": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-layers",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-line-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-line-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-line-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-line-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-line": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-line",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-loop-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-loop-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-loop-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-loop-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-loop-terminal": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-loop-terminal",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-loop": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-loop",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-marimekko-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-marimekko-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-marimekko-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-marimekko-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-marimekko": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-marimekko",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-medallion-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-medallion-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-medallion-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-medallion-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-medallion": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-medallion",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-nested-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-nested-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-nested-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-nested-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-nested": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-nested",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-org-chart-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-org-chart-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-org-chart-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-org-chart-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-org-chart": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-org-chart",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-paved-road-animated": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-paved-road-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-polar-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-polar-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-polar-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-polar-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-polar": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-polar",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-policy-trace-animated": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-policy-trace-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-process-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-process-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-process-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-process-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-process": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-process",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-pyramid-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-pyramid-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-pyramid-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-pyramid-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-pyramid": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-pyramid",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-quadrant-consultant": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-quadrant-consultant",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-quadrant-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-quadrant-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-quadrant-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-quadrant-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-quadrant": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-quadrant",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-queue-animated": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-queue-animated",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-radar-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-radar-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-radar-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-radar-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-radar": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-radar",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-requirement-traceability-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-requirement-traceability-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-requirement-traceability-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-requirement-traceability-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-requirement-traceability": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-requirement-traceability",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-ridgeline-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-ridgeline-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-ridgeline-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-ridgeline-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-ridgeline": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-ridgeline",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-sankey-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-sankey-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-sankey-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-sankey-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-sankey": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-sankey",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-sbgn-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-sbgn-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-sbgn-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-sbgn-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-sbgn": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-sbgn",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-scatter-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-scatter-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-scatter-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-scatter-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-scatter": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-scatter",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-schedule-network-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-schedule-network-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-schedule-network-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-schedule-network-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-schedule-network": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-schedule-network",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-sequence-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-sequence-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-sequence-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-sequence-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-sequence-oauth-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-sequence-oauth-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-sequence-oauth-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-sequence-oauth-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-sequence-oauth": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-sequence-oauth",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-sequence": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-sequence",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-service-blueprint-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-service-blueprint-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-service-blueprint-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-service-blueprint-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-service-blueprint": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-service-blueprint",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-slopegraph-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-slopegraph-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-slopegraph-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-slopegraph-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-slopegraph": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-slopegraph",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-state-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-state-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-state-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-state-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-state-lifecycle-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-state-lifecycle-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-state-lifecycle-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-state-lifecycle-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-state-lifecycle": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-state-lifecycle",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-state": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-state",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-steps-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-steps-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-steps-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-steps-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-steps": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-steps",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-story-map-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-story-map-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-story-map-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-story-map-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-story-map": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-story-map",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-streamgraph-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-streamgraph-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-streamgraph-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-streamgraph-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-streamgraph": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-streamgraph",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-swimlane-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-swimlane-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-swimlane-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-swimlane-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-swimlane": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-swimlane",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-timeline-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-timeline-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-timeline-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-timeline-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-timeline": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-timeline",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-tree-block-decomposition-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-tree-block-decomposition-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-tree-block-decomposition-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-tree-block-decomposition-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-tree-block-decomposition": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-tree-block-decomposition",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-tree-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-tree-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-tree-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-tree-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-tree": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-tree",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-treemap-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-treemap-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-treemap-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-treemap-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-treemap": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-treemap",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-uml-class-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-uml-class-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-uml-class-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-uml-class-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-uml-class": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-uml-class",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-unit-grid-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-unit-grid-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-unit-grid-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-unit-grid-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-unit-grid": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-unit-grid",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-venn-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-venn-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-venn-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-venn-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-venn": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-venn",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-wardley-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-wardley-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-wardley-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-wardley-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-wardley": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-wardley",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-waterfall-dark": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-waterfall-dark",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-waterfall-full": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-waterfall-full",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/example-waterfall": {
+      "url": "https://diagramdesign.dev/upstream-gallery/example-waterfall",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery/icons": {
+      "url": "https://diagramdesign.dev/upstream-gallery/icons",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    },
+    "upstream-gallery": {
+      "url": "https://diagramdesign.dev/upstream-gallery",
+      "hash": "0005fde5332d4e61a85efdc7a315537ee66549bb850e8930b0cd8175b6546b0b"
+    }
+  },
+  "failed": 0
+}
