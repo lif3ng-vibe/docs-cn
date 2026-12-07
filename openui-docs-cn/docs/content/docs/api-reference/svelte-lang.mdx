@@ -1,41 +1,40 @@
 ---
 title: "@openuidev/svelte-lang"
-description: API reference for Svelte 5 component libraries, streaming rendering, actions, form state, and validation.
+description: Svelte 5 组件库、流式渲染、动作、表单状态与校验的 API 参考。
 ---
 
-Use this package to define Svelte components a model can render, generate prompts from their schemas, and render streamed OpenUI Lang. It provides a `Renderer` component and context helpers for use inside rendered components. You supply your component library, styling, chat interface, and model transport.
+使用该包定义模型可以渲染的 Svelte 组件、根据组件 schema 生成提示词，并渲染流式的 OpenUI Lang。它提供 `Renderer` 组件以及供被渲染组件内部使用的上下文辅助函数。组件库、样式、聊天界面和模型传输由你自己提供。
 
-For a runnable SvelteKit chat integration with the Vercel AI SDK, see the [Svelte example](https://github.com/thesysdev/openui/tree/main/examples/app-frameworks/svelte).
+如需一个可运行的、结合 Vercel AI SDK 的 SvelteKit 聊天集成示例，请参阅 [Svelte 示例](https://github.com/thesysdev/openui/tree/main/examples/app-frameworks/svelte)。
 
-## Install
+## 安装
 
 ```bash
 npm install @openuidev/svelte-lang zod
 ```
 
-Version `0.4.1` requires Svelte `>=5.0.0` and Zod `^3.25.0 || ^4.0.0`. Use the `zod/v4` API when defining schemas.
+`0.4.1` 版本要求 Svelte `>=5.0.0` 与 Zod `^3.25.0 || ^4.0.0`。定义 schema 时请使用 `zod/v4` API。
 
 <Callout type="info">
-  This renderer is on 0.4. Keep `@openuidev/lang-core` at `^0.4` with it. The OpenUI Lang 1.0
-  features (single-step actions, custom functions, custom actions) need the [React
-  renderer](/docs/api-reference/react-lang) for now. See [What's New in
-  1.0](/docs/openui-lang/whats-new#vue-svelte-与-angular).
+  该渲染器目前是 0.4 版本。请将 `@openuidev/lang-core` 保持为 `^0.4`。OpenUI Lang 1.0
+  的特性（单步动作、自定义函数、自定义动作）暂时需要 [React
+  渲染器](/docs/api-reference/react-lang)。参见 [What's New in
+  1.0](/docs/openui-lang/whats-new#vue-svelte-与-angular)。
 </Callout>
 
 <Callout type="info">
-  The Svelte renderer covers component rendering, simple actions, and form state. It does not yet
-  evaluate prop expressions (ternaries, built-ins, `Each`, references), execute `Action([...])` step
-  plans, run `Query()` calls or mutations, or manage `$variable` state, and it has no
-  `toolProvider`, `queryLoader`, or `onError` props. The [React](/docs/api-reference/react-lang),
-  [Vue](/docs/api-reference/vue-lang), and [Angular](/docs/api-reference/angular-lang) runtimes
-  support them.
+  Svelte 渲染器支持组件渲染、简单动作和表单状态。它尚不支持求值 prop 表达式（三元表达式、内建函数、
+  `Each`、引用）、执行 `Action([...])` 步骤计划、运行 `Query()` 调用或变更、管理 `$variable`
+  状态，也没有 `toolProvider`、`queryLoader` 或 `onError` props。[React](/docs/api-reference/react-lang)、
+  [Vue](/docs/api-reference/vue-lang) 和 [Angular](/docs/api-reference/angular-lang)
+  运行时均支持这些能力。
 </Callout>
 
-## Define a library
+## 定义组件库
 
-`defineComponent(config)` accepts a name, description, ordered Zod object schema, and Svelte component. It returns a `DefinedComponent` whose `.ref` can be used in another component's schema, such as `z.array(Child.ref)`.
+`defineComponent(config)` 接受名称、描述、有序的 Zod 对象 schema 和 Svelte 组件，返回一个 `DefinedComponent`，其 `.ref` 可用于其他组件的 schema 中，例如 `z.array(Child.ref)`。
 
-Registered components receive a `props` prop containing the parsed values, plus a `renderNode` snippet. Props may be incomplete while the model streams; use optional access and empty-array fallbacks in markup.
+已注册的组件会收到包含解析后值的 `props` prop，以及一个 `renderNode` snippet。模型流式输出期间 props 可能不完整，请在模板中使用可选访问和空数组兜底。
 
 ```svelte title="Greeting.svelte"
 <script lang="ts">
@@ -69,13 +68,13 @@ const systemPrompt = library.prompt({
 const schema = library.toJSONSchema();
 ```
 
-`createLibrary(definition)` accepts `components` and an optional `root`, `id`, or `componentGroups`. It returns the component registry, `prompt(options?)`, and `toJSONSchema()`. Use `PromptOptions` for prompt options such as `preamble`, `additionalRules`, and `examples`.
+`createLibrary(definition)` 接受 `components` 和可选的 `root`、`id` 或 `componentGroups`，返回组件注册表、`prompt(options?)` 和 `toJSONSchema()`。提示词选项（如 `preamble`、`additionalRules`、`examples`）通过 `PromptOptions` 配置。
 
-The order of schema properties determines the positional argument order in OpenUI Lang. Generate the model prompt from the same definitions the renderer uses. For a SvelteKit server route, share the schema definitions and use `@openuidev/lang-core` to generate prompts without importing `.svelte` files.
+schema 属性的顺序决定了 OpenUI Lang 中位置参数的顺序。请基于渲染器所用的同一套定义生成模型提示词。对于 SvelteKit 服务端路由，可共享 schema 定义并使用 `@openuidev/lang-core` 生成提示词，无需导入 `.svelte` 文件。
 
 ## `Renderer`
 
-Pass the accumulated response text as it streams. Callbacks are ordinary props.
+流式输出时传入累积的响应文本。回调就是普通 props。
 
 ```svelte title="AssistantMessage.svelte"
 <script lang="ts">
@@ -93,27 +92,27 @@ Pass the accumulated response text as it streams. Callbacks are ordinary props.
 <Renderer {response} {library} {isStreaming} onAction={handleAction} />
 ```
 
-| Prop            | Type                                    | Purpose                                                        |
+| Prop            | 类型                                    | 用途                                                           |
 | :-------------- | :-------------------------------------- | :------------------------------------------------------------- |
-| `response`      | `string \| null`                        | Accumulated OpenUI Lang text                                   |
-| `library`       | `Library`                               | Library returned by `createLibrary`                            |
-| `isStreaming`   | `boolean`                               | Whether the model is still producing text; defaults to `false` |
-| `onAction`      | `(event: ActionEvent) => void`          | Continuation or URL action dispatched by a component           |
-| `onStateUpdate` | `(state: Record<string, any>) => void`  | Updated form state map                                         |
-| `initialState`  | `Record<string, any>`                   | Form state to hydrate; replaced when a new object is passed    |
-| `onParseResult` | `(result: ParseResult \| null) => void` | Current parse result                                           |
+| `response`      | `string \| null`                        | 累积的 OpenUI Lang 文本                                        |
+| `library`       | `Library`                               | `createLibrary` 返回的组件库                                   |
+| `isStreaming`   | `boolean`                               | 模型是否仍在生成文本；默认为 `false`                           |
+| `onAction`      | `(event: ActionEvent) => void`          | 组件派发的续聊或 URL 动作                                      |
+| `onStateUpdate` | `(state: Record<string, any>) => void`  | 更新后的表单状态映射                                           |
+| `initialState`  | `Record<string, any>`                   | 用于初始化的表单状态；传入新对象时会整体替换                   |
+| `onParseResult` | `(result: ParseResult \| null) => void` | 当前的解析结果                                                 |
 
-The renderer builds its parser from `library` once when it mounts. To switch libraries, wrap the `Renderer` in a `{#key library}` block.
+渲染器在挂载时会基于 `library` 构建一次解析器。若要切换组件库，请用 `{#key library}` 块包裹 `Renderer`。
 
-The renderer does not pass `library.root` to its parser. It renders the `root` statement when one exists, and otherwise the first component statement; `root` still shapes the generated prompt.
+渲染器不会把 `library.root` 传给解析器。存在 `root` 语句时渲染它，否则渲染第一条组件语句；`root` 仍会影响生成的提示词。
 
-`initialState` and `onStateUpdate` use the shape `{ [formName]: { [fieldName]: { value, componentType } } }`. Fields set without a form name are stored at the top level.
+`initialState` 与 `onStateUpdate` 的结构为 `{ [formName]: { [fieldName]: { value, componentType } } }`。未指定表单名设置的字段存储在顶层。
 
-A component that throws while rendering is logged to the console and renders nothing until its node or props change. Parse exceptions are also logged, and the renderer shows nothing until the response parses again.
+组件在渲染时抛出异常会被记录到控制台，并在其节点或 props 变化前不再渲染任何内容。解析异常同样会被记录，渲染器在响应再次解析成功前不显示任何内容。
 
-## Nested components with `renderNode`
+## 使用 `renderNode` 渲染嵌套组件
 
-`renderNode` is a Svelte snippet passed to every registered component. It renders values, arrays, and parsed element nodes. Render children with `{@render}`:
+`renderNode` 是一个 Svelte snippet，会传给每个已注册组件。它负责渲染值、数组和解析出的元素节点。用 `{@render}` 渲染子节点：
 
 ```svelte title="Card.svelte"
 <script lang="ts">
@@ -132,27 +131,27 @@ A component that throws while rendering is logged to the console and renders not
 </section>
 ```
 
-Register the container with `defineComponent` and describe its allowed children using their `.ref` schemas. `renderNode` is passed as a prop rather than through context, so forward it explicitly if a child Svelte component needs to render nested nodes.
+用 `defineComponent` 注册容器组件，并用子组件的 `.ref` schema 描述其允许的子节点。`renderNode` 以 prop 形式传递而非通过上下文，因此如果子级 Svelte 组件需要渲染嵌套节点，请显式向下转发。
 
-A form component can call `setFormNameContext(name)` so descendants can read it with `getFormName()`.
+表单组件可以调用 `setFormNameContext(name)`，让后代组件通过 `getFormName()` 读取表单名。
 
-## Context helpers
+## 上下文辅助函数
 
-Call these helpers during component initialization, in the `<script>` block of a component rendered inside `Renderer`. `getOpenUIContext()` throws when used outside a renderer.
+在 `Renderer` 所渲染组件的 `<script>` 块中、于组件初始化期间调用这些辅助函数。在渲染器外部使用 `getOpenUIContext()` 会抛出异常。
 
-| Helper                 | Returns                                       |
+| 辅助函数               | 返回值                                        |
 | :--------------------- | :-------------------------------------------- |
-| `getOpenUIContext()`   | Full `OpenUIContextValue`                     |
-| `getTriggerAction()`   | Runtime `triggerAction` function              |
+| `getOpenUIContext()`   | 完整的 `OpenUIContextValue`                   |
+| `getTriggerAction()`   | 运行时 `triggerAction` 函数                   |
 | `getIsStreaming()`     | `() => boolean` getter                        |
-| `getGetFieldValue()`   | Runtime `getFieldValue` function              |
-| `getSetFieldValue()`   | Runtime `setFieldValue` function              |
-| `getFormName()`        | Current form name, or `undefined`             |
-| `useSetDefaultValue()` | Nothing; persists a default value (see below) |
+| `getGetFieldValue()`   | 运行时 `getFieldValue` 函数                   |
+| `getSetFieldValue()`   | 运行时 `setFieldValue` 函数                   |
+| `getFormName()`        | 当前表单名，或 `undefined`                    |
+| `useSetDefaultValue()` | 无返回值；持久化一个默认值（见下文）          |
 
-`setOpenUIContext(value)` is exported for custom renderers; `Renderer` calls it for you.
+`setOpenUIContext(value)` 导出供自定义渲染器使用；`Renderer` 会替你调用它。
 
-`getIsStreaming()` returns a getter so the value stays reactive. Call it in markup:
+`getIsStreaming()` 返回一个 getter，保证值保持响应式。在模板中调用它：
 
 ```svelte
 <script lang="ts">
@@ -164,7 +163,7 @@ Call these helpers during component initialization, in the `<script>` block of a
 <button disabled={isStreaming()}>Submit</button>
 ```
 
-### Actions
+### 动作
 
 ```ts
 triggerAction(
@@ -174,11 +173,11 @@ triggerAction(
 ): void;
 ```
 
-Calling `triggerAction("Explain the chart")` emits a `BuiltinActionType.ContinueConversation` action. Pass `{ type, params }` as `action` to emit a different type, such as `BuiltinActionType.OpenUrl`. Handle `onAction` in the host to send a new model turn or open the URL. The renderer does not call an LLM itself.
+调用 `triggerAction("Explain the chart")` 会发出一个 `BuiltinActionType.ContinueConversation` 动作。把 `{ type, params }` 作为 `action` 传入即可发出其他类型的动作，例如 `BuiltinActionType.OpenUrl`。在宿主应用中处理 `onAction`，以发送新一轮模型请求或打开 URL。渲染器本身不会调用 LLM。
 
-`ActionEvent` includes `type`, `params`, `humanFriendlyMessage`, and optional `formState` and `formName`. When `formName` names a form that has values, `formState` contains only that form. Otherwise it contains all form state, or is `undefined` when no field has a value yet.
+`ActionEvent` 包含 `type`、`params`、`humanFriendlyMessage`，以及可选的 `formState` 和 `formName`。当 `formName` 指向一个已有值的表单时，`formState` 只包含该表单；否则包含全部表单状态，若尚无任何字段有值则为 `undefined`。
 
-### Field state and defaults
+### 字段状态与默认值
 
 ```ts
 getFieldValue(formName: string | undefined, name: string): any;
@@ -192,27 +191,27 @@ setFieldValue(
 ): void;
 ```
 
-Text inputs should pass `false` for `shouldTriggerSaveCallback` on change and `true` on blur. Discrete inputs such as selects and radio groups should pass `true`.
+文本输入框应在 change 时为 `shouldTriggerSaveCallback` 传 `false`、在 blur 时传 `true`。select 和单选组等离散型输入应传 `true`。
 
-`useSetDefaultValue({ formName?, componentType, name, defaultValue, shouldTriggerSaveCallback? })` persists `defaultValue` once streaming finishes, but only when the field has no value yet. `shouldTriggerSaveCallback` defaults to `false`. Call it during component initialization; it uses `$effect`.
+`useSetDefaultValue({ formName?, componentType, name, defaultValue, shouldTriggerSaveCallback? })` 会在流式输出结束后持久化 `defaultValue`，但仅在该字段尚无值时生效。`shouldTriggerSaveCallback` 默认为 `false`。请在组件初始化期间调用；其内部使用 `$effect`。
 
-## Form validation
+## 表单校验
 
-Validation helpers are opt-in for your custom form components:
+校验辅助函数供自定义表单组件按需选用：
 
-| Export                               | Purpose                                                         |
+| 导出项                               | 用途                                                            |
 | :----------------------------------- | :-------------------------------------------------------------- |
-| `createFormValidation()`             | Create a `FormValidationContextValue` backed by Svelte `$state` |
-| `setFormValidationContext(value)`    | Share a validation context with descendants                     |
-| `getFormValidation()`                | Read the closest context, or `null` when none was set           |
-| `parseRules`, `parseStructuredRules` | Convert validation declarations into parsed rules               |
-| `validate`, `builtInValidators`      | Run validation or access built-in validators                    |
+| `createFormValidation()`             | 创建基于 Svelte `$state` 的 `FormValidationContextValue`        |
+| `setFormValidationContext(value)`    | 与后代组件共享校验上下文                                        |
+| `getFormValidation()`                | 读取最近的上下文；未设置时返回 `null`                           |
+| `parseRules`, `parseStructuredRules` | 把校验声明转换为解析后的规则                                    |
+| `validate`, `builtInValidators`      | 执行校验，或访问内建校验器                                      |
 
-The context exposes a reactive `errors` record, `validateField`, `registerField`, `unregisterField`, `validateForm`, and `clearFieldError`. Register fields with `registerField(name, rules, getValue)`, unregister them in `onDestroy`, and call `validateForm()` before triggering the submit action. A validation context reports errors; your components render those messages and enforce submission behavior.
+该上下文暴露响应式的 `errors` 记录、`validateField`、`registerField`、`unregisterField`、`validateForm` 和 `clearFieldError`。用 `registerField(name, rules, getValue)` 注册字段，在 `onDestroy` 中注销，并在触发提交动作前调用 `validateForm()`。校验上下文只负责报告错误；错误消息的渲染和提交行为的拦截由你的组件完成。
 
-## Parser
+## 解析器
 
-`createParser` and `createStreamingParser` are re-exported from `@openuidev/lang-core`. A parser takes the library's JSON schema and optional root name:
+`createParser` 与 `createStreamingParser` 从 `@openuidev/lang-core` 转导出。解析器接受组件库的 JSON schema 和可选的根组件名：
 
 ```ts
 import { createParser } from "@openuidev/svelte-lang";
@@ -223,12 +222,12 @@ const result = parser.parse('root = Greeting("Alice")');
 console.log(result.root, result.meta.errors, result.meta.unresolved);
 ```
 
-In server-only code, import parser and prompt utilities directly from `@openuidev/lang-core`. Because the Svelte renderer has no `onError` prop, use `onParseResult` and inspect `result.meta.errors` to surface parser validation errors.
+在仅服务端代码中，请直接从 `@openuidev/lang-core` 导入解析器与提示词工具。由于 Svelte 渲染器没有 `onError` prop，请使用 `onParseResult` 并检查 `result.meta.errors` 来暴露解析器的校验错误。
 
-## Types
+## 类型
 
-The package exports `Library`, `LibraryDefinition`, `DefinedComponent`, `ComponentRenderer` (a Svelte `Component`), `ComponentRenderProps`, `ComponentGroup`, `SubComponentOf`, `PromptOptions`, `RendererProps`, `OpenUIContextValue`, `ActionConfig`, `FormValidationContextValue`, `ParsedRule`, `ValidatorFn`, and the shared Lang Core `ActionEvent`, `ElementNode`, `ParseResult`, and `LibraryJSONSchema` types.
+该包导出 `Library`、`LibraryDefinition`、`DefinedComponent`、`ComponentRenderer`（一个 Svelte `Component`）、`ComponentRenderProps`、`ComponentGroup`、`SubComponentOf`、`PromptOptions`、`RendererProps`、`OpenUIContextValue`、`ActionConfig`、`FormValidationContextValue`、`ParsedRule`、`ValidatorFn`，以及 Lang Core 共享的 `ActionEvent`、`ElementNode`、`ParseResult` 和 `LibraryJSONSchema` 类型。
 
-Other value exports are `tagSchemaId` and `BuiltinActionType`, re-exported from Lang Core.
+其他值导出为 `tagSchemaId` 和 `BuiltinActionType`，均从 Lang Core 转导出。
 
-See all [integrations](/docs/integrations).
+查看全部[集成](/docs/integrations)。

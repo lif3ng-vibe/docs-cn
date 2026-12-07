@@ -1,11 +1,11 @@
 ---
 title: "@openuidev/react-lang"
-description: API reference for the OpenUI Lang runtime, library, parser, and renderer.
+description: OpenUI Lang 运行时、组件库、解析器与渲染器的 API 参考。
 ---
 
-Use this package for OpenUI Lang authoring and rendering.
+使用本包进行 OpenUI Lang 的编写与渲染。
 
-## Import
+## 导入
 
 ```ts
 import {
@@ -26,7 +26,7 @@ import {
 
 ## `defineComponent(config)`
 
-Defines a single component with name, Zod schema, description, and React renderer. Returns a `DefinedComponent` with a `.ref` for cross-referencing in parent schemas.
+定义单个组件，包括名称、Zod schema、描述和 React 渲染函数。返回一个 `DefinedComponent`，其 `.ref` 可用于在父级 schema 中交叉引用。
 
 ```ts
 function defineComponent<T extends z.ZodObject<any>>(config: {
@@ -48,7 +48,7 @@ interface DefinedComponent<T extends z.ZodObject<any> = z.ZodObject<any>> {
 }
 ```
 
-The `component` receives `{ props, renderNode, statementId, bindSource }`. `bindSource()` returns data attributes that mark the component's root element, and `bindSource("value")` marks the element that shows that prop, for an inspect mode such as `LiveArtifactRenderer`'s `enableProvenance`. Spread them onto existing elements; `bindSource` is optional in the type, so call it as `bindSource?.()`. They change nothing visible. A component written inside a statement is marked with its component id (`lead.2`).
+`component` 接收 `{ props, renderNode, statementId, bindSource }`。`bindSource()` 返回用于标记组件根元素的 data 属性，`bindSource("value")` 则标记展示该 prop 的元素，供检查模式（inspect mode）使用，例如 `LiveArtifactRenderer` 的 `enableProvenance`。把它们展开到现有元素上即可；`bindSource` 在类型上是可选的，因此请以 `bindSource?.()` 的方式调用。它们不会改变任何可见内容。写在语句内部的组件会用其组件 id（`lead.2`）标记。
 
 ```tsx
 const Metric = defineComponent({
@@ -66,14 +66,14 @@ const Metric = defineComponent({
 
 ## `createLibrary(input)`
 
-Creates a `Library` from an array of defined components.
+用已定义组件的数组创建一个 `Library`。
 
 ```ts
 /** The result has functions, actions, and extend set (Required<Library>). */
 function createLibrary(input: LibraryDefinition): Required<Library>;
 ```
 
-Core types:
+核心类型：
 
 ```ts
 interface LibraryDefinition {
@@ -127,11 +127,11 @@ interface PromptOptions {
 }
 ```
 
-`createLibrary` throws when a function or action name is a built-in name, `Action`, `Query`, `Mutation`, or the name of a component, function, or action in the same library.
+当函数或动作的名称是内置名称、`Action`、`Query`、`Mutation`，或与同一组件库中已有组件、函数或动作重名时，`createLibrary` 会抛出异常。
 
 ## `defineFunction(config)`
 
-Defines a custom function, called as `@Name(...)` in programs. See [Functions](/docs/openui-lang/functions#自定义函数).
+定义一个自定义函数，在程序中以 `@Name(...)` 形式调用。参见[函数](/docs/openui-lang/functions#自定义函数)。
 
 ```ts
 function defineFunction<
@@ -149,11 +149,11 @@ function defineFunction<
 }): DefinedFunction<T, R>;
 ```
 
-A call with an invalid required argument, an `fn` that throws, or a result that does not match `returns` evaluates to `null`. An invalid optional argument falls back to its default.
+必填参数非法、`fn` 抛出异常，或结果与 `returns` 不匹配的调用，求值结果为 `null`。可选参数非法时回退到其默认值。
 
 ## `defineAction(config)`
 
-Defines a custom action step. The renderer does not run it: it calls `onAction` with `{ type: name, params }`. A step with any invalid argument is a no-op. See [Actions](/docs/openui-lang/actions#自定义动作).
+定义一个自定义动作步骤。渲染器不执行它：它会以 `{ type: name, params }` 调用 `onAction`。任何参数非法的步骤都是 no-op。参见[动作](/docs/openui-lang/actions#自定义动作)。
 
 ```ts
 function defineAction<const N extends string, T extends z.ZodObject>(config: {
@@ -172,19 +172,19 @@ interface DefinedAction<T, N> {
 }
 ```
 
-## `action()` and `steps`
+## `action()` 与 `steps`
 
-`action()` returns the schema for an action prop, tagged `ActionExpression`. In the JSON Schema the prop is `{"$ref": "#/$defs/ActionExpression"}`.
+`action()` 返回动作 prop 的 schema，并标记为 `ActionExpression`。在 JSON Schema 中，该 prop 为 `{"$ref": "#/$defs/ActionExpression"}`。
 
 ```ts
 props: z.object({ label: z.string(), action: action().optional() });
 ```
 
-`steps.OpenUrl.ref` and `steps.ToAssistant.ref` name built-in steps in a restricted slot, together with the `.ref` of custom actions. Restricted slots shape the prompt and the JSON Schema only; the runtime accepts any step. See [Actions](/docs/openui-lang/actions#只接受部分动作的槽位).
+`steps.OpenUrl.ref` 和 `steps.ToAssistant.ref` 可在受限槽位中指名内置步骤，也可以与自定义动作的 `.ref` 搭配。受限槽位只影响提示词和 JSON Schema；运行时接受任何步骤。参见[动作](/docs/openui-lang/actions#只接受部分动作的槽位)。
 
 ## `library.extend(extension)`
 
-Returns a new library with the additions. The base library is unchanged. See [Extending a library](/docs/openui-lang/defining-components#扩展组件库).
+返回一个包含新增内容的新组件库，原组件库保持不变。参见[扩展组件库](/docs/openui-lang/defining-components#扩展组件库)。
 
 ```ts
 interface LibraryExtension {
@@ -201,11 +201,11 @@ interface LibraryExtension {
 }
 ```
 
-`extend` throws when an added name exists, an overridden or removed name does not, a removal is the root or the only type of a slot, or a slot does not resolve to one content slot. The derived library has no `id`. Create it once at module scope, since parsers are cached per library object.
+当新增的名称已存在、被覆盖或被移除的名称不存在、移除的对象是根组件或某个槽位唯一的类型，或某个槽位无法解析出唯一的内容槽位时，`extend` 会抛出异常。派生的组件库没有 `id`。由于解析器按组件库对象缓存，请在模块作用域中只创建一次。
 
-## `buildMessage(input)` and `parseMessage(raw, options?)`
+## `buildMessage(input)` 与 `parseMessage(raw, options?)`
 
-Write and read a stored message with `]]>openui:` marker lines. See [Message Protocol](/docs/openui-lang/message-protocol).
+用 `]]>openui:` 标记行写入和读取已存储的消息。参见[消息协议](/docs/openui-lang/message-protocol)。
 
 ```ts
 function buildMessage(input: {
@@ -232,7 +232,7 @@ function parseMessage(
 
 ## `<Renderer />`
 
-Parses OpenUI Lang text and renders nodes with your `Library`.
+解析 OpenUI Lang 文本，并用你的 `Library` 渲染节点。
 
 ```ts
 interface RendererProps<L extends Library = Library> {
@@ -254,21 +254,21 @@ interface RendererProps<L extends Library = Library> {
 }
 ```
 
-## Renderer slots
+## 渲染器插槽
 
-`Renderer` keeps query defaults or cached results visible while loading and after failures, and reports errors through `onError`. A spinner is shown while queries load; provide `queryLoader` to customize it. No error/retry view is shown by default. To customize loading feedback and opt into an error/retry presentation, use `Renderer.Root` with these slots:
+`Renderer` 在加载中和失败后都会保持查询默认值或缓存结果可见，并通过 `onError` 上报错误。查询加载期间会显示 spinner；提供 `queryLoader` 可自定义。默认不显示错误/重试视图。要自定义加载反馈并启用错误/重试展示，请使用带以下插槽的 `Renderer.Root`：
 
-| Slot                      | Purpose                                                                                                |
+| 插槽                      | 用途                                                                                                   |
 | ------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `Renderer.Content`        | Generated UI; accepts div props and stays mounted during query failures.                               |
-| `Renderer.DefaultContent` | What `Renderer` shows without children, to render next to your own children.                           |
-| `Renderer.QueryLoading`   | Children shown while queries wait or fetch; omitted children use `queryLoader` or the default spinner. |
-| `Renderer.QueryError`     | Children shown when queries fail; renders nothing without children.                                    |
-| `Renderer.Retry`          | A retry button; accepts standard button props.                                                         |
+| `Renderer.Content`        | 生成的 UI；接受 div props，查询失败期间保持挂载。                                                      |
+| `Renderer.DefaultContent` | `Renderer` 在没有 children 时显示的内容，可与自己的 children 并列渲染。                                |
+| `Renderer.QueryLoading`   | 查询等待或请求期间显示的 children；未提供 children 时使用 `queryLoader` 或默认 spinner。               |
+| `Renderer.QueryError`     | 查询失败时显示的 children；未提供 children 时不渲染任何内容。                                          |
+| `Renderer.Retry`          | 重试按钮；接受标准 button props。                                                                      |
 
-Root accepts the same runtime props as Renderer and renders only its children. Put overlays in your own positioned container. Slots share context through wrappers and React portals. `useRendererQuery()` returns `{ isLoading, errors, retry, isRetrying }` within that root. `Renderer.Content` renders defaults or cached data while queries load and hides content on failure while preserving mounted state through retries.
+Root 接受与 Renderer 相同的运行时 props，且只渲染它的 children。覆盖层请放在你自己的定位容器中。插槽通过包装组件和 React portal 共享上下文。在该 root 内，`useRendererQuery()` 返回 `{ isLoading, errors, retry, isRetrying }`。查询加载期间，`Renderer.Content` 渲染默认值或缓存数据；失败时隐藏内容，并在重试过程中保持挂载状态。
 
-`Renderer` accepts slot children to replace its default content composition. Without children, Renderer keeps its default views. Calling `preventDefault()` in the retry button’s click handler cancels the retry.
+`Renderer` 接受插槽 children 来替换其默认的内容组合。没有 children 时，Renderer 保持默认视图。在重试按钮的点击处理器中调用 `preventDefault()` 可取消重试。
 
 ```tsx
 <Renderer.Root response={response} library={library} toolProvider={tools}>
@@ -283,16 +283,16 @@ Root accepts the same runtime props as Renderer and renders only its children. P
 </Renderer.Root>
 ```
 
-## Tool Provider
+## 工具提供者
 
-Handles `Query()` and `Mutation()` tool calls at runtime. The `toolProvider` prop accepts two forms:
+在运行时处理 `Query()` 和 `Mutation()` 工具调用。`toolProvider` prop 接受两种形式：
 
-- **Function map**: `Record<string, (args) => Promise<unknown>>`. The simplest option.
-- **MCP client**: any object implementing `callTool({ name, arguments })` (e.g. from `@modelcontextprotocol/sdk`)
+- **函数映射**：`Record<string, (args) => Promise<unknown>>`。最简单的选项。
+- **MCP 客户端**：任何实现了 `callTool({ name, arguments })` 的对象（例如来自 `@modelcontextprotocol/sdk`）
 
-The Renderer detects which form was passed and normalizes internally.
+Renderer 会检测传入的是哪种形式，并在内部归一化。
 
-## Error types
+## 错误类型
 
 ```ts
 type OpenUIErrorSource = "parser" | "runtime" | "query" | "mutation";
@@ -317,9 +317,9 @@ class ToolNotFoundError extends Error {
 }
 ```
 
-Error codes: `unknown-component`, `missing-required`, `null-required`, `type-mismatch`, `excess-args`, `inline-reserved`, `unknown-function`, `no-root`, `tool-not-found`, `tool-error`, `mcp-error`, `parse-failed`, `parse-exception`, `runtime-error`, `render-error`.
+错误码：`unknown-component`、`missing-required`、`null-required`、`type-mismatch`、`excess-args`、`inline-reserved`、`unknown-function`、`no-root`、`tool-not-found`、`tool-error`、`mcp-error`、`parse-failed`、`parse-exception`、`runtime-error`、`render-error`。
 
-## Actions
+## 动作
 
 ```ts
 enum BuiltinActionType {
@@ -336,7 +336,7 @@ interface ActionEvent {
 }
 ```
 
-Action steps (runtime types from the evaluator):
+动作步骤（来自求值器的运行时类型）：
 
 ```ts
 type ActionStep =
@@ -348,20 +348,20 @@ type ActionStep =
   | { type: "custom_action"; name: string; params: Record<string, unknown> };
 ```
 
-Every step call evaluates to a plan, `{ steps: ActionStep[] }`. A step that cannot run gives a plan with no steps.
+每个步骤调用都会求值为一个计划，即 `{ steps: ActionStep[] }`。无法运行的步骤会产出不含任何步骤的计划。
 
-| Step type                 | Triggered by          | Description                                                        |
+| 步骤类型                  | 触发方式              | 说明                                                               |
 | ------------------------- | --------------------- | ------------------------------------------------------------------ |
-| `"run"`                   | `@Run(ref)`           | Execute a Mutation or re-fetch a Query. `refType` indicates which. |
-| `"set"`                   | `@Set($var, val)`     | Change a `$variable`. `valueAST` is evaluated at click time.       |
-| `"reset"`                 | `@Reset($a, $b)`      | Restore `$variables` to declared defaults.                         |
-| `"continue_conversation"` | `@ToAssistant("msg")` | Send message to LLM. Optional `context` of any type.               |
-| `"open_url"`              | `@OpenUrl("url")`     | Open URL in new tab.                                               |
-| `"custom_action"`         | `@Name(...)`          | A custom action. Reaches `onAction` as `{ type: name, params }`.   |
+| `"run"`                   | `@Run(ref)`           | 执行一个变更，或重新请求一个查询。`refType` 指明是哪种。           |
+| `"set"`                   | `@Set($var, val)`     | 修改一个 `$variable`。`valueAST` 在点击时求值。                    |
+| `"reset"`                 | `@Reset($a, $b)`      | 把 `$variables` 恢复为声明的默认值。                               |
+| `"continue_conversation"` | `@ToAssistant("msg")` | 把消息发给 LLM。`context` 可选，类型不限。                         |
+| `"open_url"`              | `@OpenUrl("url")`     | 在新标签页打开 URL。                                               |
+| `"custom_action"`         | `@Name(...)`          | 自定义动作。以 `{ type: name, params }` 传给 `onAction`。          |
 
-## Parser APIs
+## 解析器 API
 
-Both `createParser` and `createStreamingParser` accept a `LibraryJSONSchema` (from `library.toJSONSchema()`).
+`createParser` 和 `createStreamingParser` 都接受一个 `LibraryJSONSchema`（来自 `library.toJSONSchema()`）。
 
 ```ts
 interface LibraryJSONSchema {
@@ -390,13 +390,13 @@ interface StreamParser {
 }
 ```
 
-Pass the root component name as `rootName`, usually `library.root`. A program without a `root` statement then falls back to the first statement that calls that component. Without `rootName`, such a program reports `no-root` and has no root.
+把根组件名作为 `rootName` 传入，通常为 `library.root`。这样，没有 `root` 语句的程序会回退到第一条调用该组件的语句。不传 `rootName` 时，这类程序会报告 `no-root` 且没有根。
 
 ```ts
 const parser = createParser(library.toJSONSchema(), library.root);
 ```
 
-Core parsed types:
+核心解析类型：
 
 ```ts
 interface ElementNode {
@@ -461,7 +461,7 @@ interface ParseResult {
 
 ## `readSourceTarget(target, boundary?)`
 
-The component, and prop, under a clicked element, for an inspect mode. It walks React's tree up to the nearest component that has a statement, so a component without `bindSource()` is found too, as is content it renders into a portal. If React's internals can't be read, it reads the `bindSource` attributes only.
+获取被点击元素下的组件及其 prop，用于检查模式。它会沿 React 的树向上追溯到最近的拥有语句的组件，因此没有 `bindSource()` 的组件也能找到，它通过 portal 渲染的内容也可以。如果无法读取 React 内部结构，则只读取 `bindSource` 属性。
 
 ```ts
 function readSourceTarget(
@@ -479,9 +479,9 @@ function readSourceTarget(
 } | null;
 ```
 
-A component written inside a statement resolves to its component id, such as `lead.2`: the third component call inside `lead`. Every item of an `@Each` shares its template's id.
+写在语句内部的组件解析为它的组件 id，例如 `lead.2`：即 `lead` 内部的第三个组件调用。`@Each` 的每个条目都共享其模板的 id。
 
-## Context hooks (inside renderer components)
+## 上下文 Hook（用于被渲染的组件内部）
 
 ```ts
 // Reactive state binding — preferred for form inputs and $variable-bound components
@@ -568,7 +568,7 @@ function useSetDefaultValue(options: {
 }): void;
 ```
 
-## Form validation APIs
+## 表单校验 API
 
 ```ts
 interface FormValidationContextValue {
@@ -593,7 +593,7 @@ function parseStructuredRules(rules: unknown): ParsedRule[];
 const builtInValidators: Record<string, ValidatorFn>;
 ```
 
-Context providers for advanced usage:
+供高级用法使用的上下文 Provider：
 
 ```ts
 const FormValidationContext: React.Context<FormValidationContextValue | null>;

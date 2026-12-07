@@ -1,17 +1,17 @@
 ---
 title: "@openuidev/server"
-description: API reference for OpenUIClient on your server, covering conversations, artifacts and dashboards, and SDK integrations with Autofix.
+description: 在服务端使用 OpenUIClient 的 API 参考，涵盖会话、工件与仪表盘，以及带 Autofix 的 SDK 集成。
 ---
 
-`@openuidev/server` connects your server to OpenUI Gateway. One client, `OpenUIClient`, holds your API key, so use it only on the server. This reference covers it in three parts:
+`@openuidev/server` 把你的服务端连接到 OpenUI Gateway。整个客户端只有一个 `OpenUIClient`，持有你的 API key，因此只能在服务端使用。本参考分三部分介绍：
 
-- [Conversations](#conversations): your users' conversations and their items.
-- [Artifacts](#artifacts): saved dashboards, slides and reports, and building dashboards.
-- [SDK integrations](#sdk-integrations): conversations in your SDK's messages, and Autofix for its output.
+- [会话](#conversations)：用户的会话及其条目。
+- [工件](#artifacts)：保存的仪表盘、幻灯片与报告，以及仪表盘的构建。
+- [SDK 集成](#sdk-integrations)：以你的 SDK 消息形式存取的会话，以及针对其输出的 Autofix。
 
-Import everything from `@openuidev/server`.
+所有内容都从 `@openuidev/server` 导入。
 
-## Install
+## 安装
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm add @openuidev/server
@@ -29,16 +29,16 @@ yarn add @openuidev/server
 npm install @openuidev/server
 ```
 
-Some parts use an optional peer. Install it only if you use that part:
+部分功能依赖可选的 peer 依赖，只有用到对应功能时才需要安装：
 
-| Peer                        | Used by                                               |
+| Peer 依赖                   | 使用场景                                              |
 | :-------------------------- | :---------------------------------------------------- |
-| `openai`                    | `openui.chat`, for its Chat Completions types         |
-| `ai`                        | `openui.ai`, for its Vercel AI SDK types              |
+| `openai`                    | `openui.chat`，用到它的 Chat Completions 类型         |
+| `ai`                        | `openui.ai`，用到它的 Vercel AI SDK 类型              |
 | `@langchain/core`           | `openui.langgraph`                                    |
-| `@modelcontextprotocol/sdk` | An MCP `Client` to pass as `mcp` to `defineDashboard` |
+| `@modelcontextprotocol/sdk` | 作为 `mcp` 传给 `defineDashboard` 的 MCP `Client`     |
 
-## Client
+## 客户端
 
 ### `new OpenUIClient(options?)`
 
@@ -57,13 +57,13 @@ new OpenUIClient(options?: {
 });
 ```
 
-- The key is read on each request, so a missing key fails the first call with `missing_api_key`, not the constructor.
-- With `appId`, frontend tokens, conversations and artifacts belong to that app, and scripts run only from it.
-- Calls act as your org, or as one of your users when you pass their `userId`, plus `groupIds` so group shares count. Take the user from your session, never from the browser. Dashboard calls always act as the user in `context`, and conversation calls by id always act as your org.
+- API key 在每次请求时读取，因此缺少 key 不会在构造函数报错，而是让第一次调用以 `missing_api_key` 失败。
+- 设置 `appId` 后，前端 token、会话与工件都归属该应用，脚本也只能从该应用运行。
+- 调用默认以你的组织身份执行；传入用户的 `userId` 和 `groupIds`（这样分组共享才会生效）时，则以该用户身份执行。用户信息应从你的会话中获取，绝不能来自浏览器。仪表盘调用始终以 `context` 中的用户身份执行，按 id 的会话调用始终以你的组织身份执行。
 
 ### `openui.createFrontendToken(params, options?)`
 
-Mints a frontend token for the signed-in user. The browser uses it to read their artifacts and conversations. Return it from your token route as is.
+为已登录用户签发前端 token。浏览器用它读取该用户的工件与会话。在你的 token 路由中原样返回即可。
 
 ```ts title="app/api/frontend-token/route.ts"
 import { openui } from "@/lib/openui";
@@ -88,14 +88,14 @@ function createFrontendToken(
 ): Promise<{ token: string; expires_at: number }>;
 ```
 
-- `token` is `fct_…`, and `expires_at` is in unix seconds. `OpenUICloudProvider` reads this shape.
-- `userId` is required. A user has up to 10 `groupIds`, each up to 64 characters. A change shows on the next token.
+- `token` 形如 `fct_…`，`expires_at` 为 unix 秒。`OpenUICloudProvider` 读取的就是这种结构。
+- `userId` 必填。每个用户最多 10 个 `groupIds`，每个最长 64 字符。变更会在下一个 token 上生效。
 
-See [Authentication](/docs/dashboards/authentication).
+参见[身份验证](/docs/dashboards/authentication)。
 
-## Conversations
+## 会话
 
-`openui.conversations` manages your users' conversations and their items, in OpenAI's Conversations API item shape. To store and read your SDK's messages instead, use [`openui.chat` or `openui.langgraph`](#conversation-messages).
+`openui.conversations` 管理用户的会话及其条目，条目采用 OpenAI Conversations API 的 item 结构。如果要改为存储和读取你的 SDK 消息，请使用 [`openui.chat` 或 `openui.langgraph`](#conversation-messages)。
 
 ```ts
 // A conversation id from the browser isn't proof: check it's the user's
@@ -162,21 +162,21 @@ type ConversationItemInput =
   | { type: "function_call_output"; call_id: string; output: string };
 ```
 
-- Calls by id act as your org. Before acting on an id from the browser, check the conversation's `userId` is the signed-in user.
-- `create` needs the owner's `userId`, so their frontend token can read the conversation. It belongs to the client's `appId`. `metadata` holds up to 16 pairs, with keys up to 64 characters and values up to 512.
-- `list` is newest first, and with `userId` lists only that user's conversations, in every app. `items.list` is newest first unless you pass `order: "asc"`.
-- `items.create` adds only the new turn, up to 100 items, and sends no request for none. System messages can't be stored. Stored items keep OpenAI's shape, with `created_at` in unix seconds: narrow on `type`.
-- `items.update` changes only an item's `content` and `status`. Deleted conversations can't be restored.
+- 按 id 的调用以你的组织身份执行。在处理来自浏览器的 id 之前，先确认该会话的 `userId` 就是当前登录用户。
+- `create` 需要所有者的 `userId`，这样其前端 token 才能读取该会话。会话归属客户端的 `appId`。`metadata` 最多 16 对，键最长 64 字符，值最长 512。
+- `list` 按最新在前排序；传入 `userId` 时只列出该用户跨所有应用的会话。`items.list` 同样最新在前，除非传入 `order: "asc"`。
+- `items.create` 只添加新的一轮，最多 100 个条目；没有新内容时不发请求。系统消息无法存储。存储的条目保持 OpenAI 结构，`created_at` 为 unix 秒：请按 `type` 收窄类型。
+- `items.update` 只修改条目的 `content` 和 `status`。已删除的会话无法恢复。
 
-See [Conversations from your server](/docs/gateway/conversations-from-server).
+参见[从服务端管理会话](/docs/gateway/conversations-from-server)。
 
-## Artifacts
+## 工件
 
-Saved dashboards, slides and reports. `openui.artifacts` reads and manages them, and `openui.defineDashboard` builds dashboards.
+保存的仪表盘、幻灯片与报告。`openui.artifacts` 读取并管理它们，`openui.defineDashboard` 用于构建仪表盘。
 
 ### `openui.artifacts`
 
-Pass `userId` and `groupIds` to act as that user, seeing what their frontend token would, or neither to act as your org.
+传入 `userId` 和 `groupIds` 即以该用户身份执行，看到的内容与其前端 token 一致；两者都不传则以你的组织身份执行。
 
 ```ts
 const asUser = { userId: session.user.id, groupIds: session.user.teamIds };
@@ -240,17 +240,17 @@ interface CloudArtifact {
 }
 ```
 
-- `list` is newest first. While `hasMore`, pass `lastId` as `after` for the next page.
-- `update` saves `content` as a new version, and a `name` alone renames. Acting as a user, `update`, `share` and `unshare` need edit access.
-- `pin` and `unpin` need `userId`: each user pins their own.
-- `view` opens and runs an artifact, and `edit` also edits, renames and shares it. Sharing again changes the access, and removing a share that isn't there does nothing.
-- Deleted artifacts can't be restored.
+- `list` 按最新在前排序。当 `hasMore` 为真时，把 `lastId` 作为 `after` 传入即可取下一页。
+- `update` 会把 `content` 保存为新版本；只传 `name` 则仅重命名。以用户身份执行时，`update`、`share` 和 `unshare` 需要编辑权限。
+- `pin` 和 `unpin` 需要 `userId`：每个用户只能置顶自己的工件。
+- `view` 可以打开并运行工件；`edit` 还能编辑、重命名和共享。重复共享会更新权限，移除不存在的共享则不做任何事。
+- 已删除的工件无法恢复。
 
-See [Manage from your server](/docs/dashboards/manage-from-server).
+参见[从服务端管理仪表盘](/docs/dashboards/manage-from-server)。
 
 ### `openui.defineDashboard(options)`
 
-Sets up how every dashboard is built: the components, the model and the data tools. Define it once.
+配置每个仪表盘的构建方式：组件、模型和数据工具。只需定义一次。
 
 ```ts title="lib/openui.ts"
 import { OpenUIClient } from "@openuidev/server";
@@ -280,30 +280,30 @@ function defineDashboard<Context extends ExecutionContext = ExecutionContext>(op
 }): Dashboard<Context>;
 ```
 
-| Option            | Description                                                                                                                              |
+| 选项              | 说明                                                                                                                                     |
 | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| `library`         | The component library's spec: `openui generate --spec` JSON, or `library.toSpec()`.                                                      |
-| `model`           | The model that builds and edits dashboards, as `provider/model`.                                                                         |
-| `tools`           | Your data tools, each `{ description, parameters, output, execute }`. See [Connect data](/docs/dashboards/connect-data).                 |
-| `mcp`             | MCP servers whose tools dashboards can call. See [MCP servers](#mcp-servers).                                                            |
-| `instructions`    | Your business context: what it does, who reads the dashboards, your terms, calendar and units. The same for every user.                  |
-| `promptOptions`   | `preamble`, `examples` and `additionalRules` added to the prompt.                                                                        |
-| `reasoningEffort` | How much the model thinks, for models that can.                                                                                          |
-| `maxToolRounds`   | Tool-call rounds before the model must write the dashboard. Default: `20`. With `0`, the model calls no tools, but its scripts still do. |
+| `library`         | 组件库的 spec：`openui generate --spec` 生成的 JSON，或 `library.toSpec()`。                                                              |
+| `model`           | 构建和编辑仪表盘的模型，格式为 `provider/model`。                                                                                        |
+| `tools`           | 你的数据工具，每个为 `{ description, parameters, output, execute }`。参见[连接数据](/docs/dashboards/connect-data)。                     |
+| `mcp`             | 仪表盘可以调用其工具的 MCP 服务器。参见 [MCP 服务器](#mcp-servers)。                                                                     |
+| `instructions`    | 你的业务背景：业务内容、仪表盘的读者、你的术语、日历与单位。对所有用户相同。                                                             |
+| `promptOptions`   | 加入提示词的 `preamble`、`examples` 和 `additionalRules`。                                                                               |
+| `reasoningEffort` | 模型的思考量，适用于支持该能力的模型。                                                                                                   |
+| `maxToolRounds`   | 模型必须写出仪表盘之前的工具调用轮数。默认 `20`。设为 `0` 时模型不调用工具，但它的脚本仍会调用。                                         |
 
-- `tools`, `mcp`, or both are required.
-- Bad options throw at once: `invalid_input` for a missing `model`, `library` or data tools, and `invalid_library` for a spec the prompt can't be built from.
-- Add your own fields to the context with the generic: `openui.defineDashboard<{ userId: string; accountId: string }>(…)`. Your tools then get them typed.
+- `tools`、`mcp` 至少提供一个，或两者都提供。
+- 配置错误会立即抛出：缺少 `model`、`library` 或数据工具时为 `invalid_input`；spec 无法构建提示词时为 `invalid_library`。
+- 通过泛型把自定义字段加入 context：`openui.defineDashboard<{ userId: string; accountId: string }>(…)`。这样你的工具就能拿到带类型的字段。
 
-See [Define dashboards](/docs/dashboards/define-dashboards).
+参见[定义仪表盘](/docs/dashboards/define-dashboards)。
 
-#### MCP servers
+#### MCP 服务器
 
-The `mcp` option offers an MCP server's tools to dashboards. Pass a client with `listTools` and `callTool`, such as `Client` from `@modelcontextprotocol/sdk`, or `{ client, include, outputs, connect }`, or an array of them. The tools the server marks read-only (`readOnlyHint`) are offered by default. `include` picks others, `outputs` gives example results, and `connect(context)` returns a client with the user's credentials. See [Connect data](/docs/dashboards/connect-data#mcp-servers).
+`mcp` 选项把 MCP 服务器的工具提供给仪表盘。传入一个带 `listTools` 和 `callTool` 的客户端（例如 `@modelcontextprotocol/sdk` 的 `Client`），或 `{ client, include, outputs, connect }`，或二者组成的数组。服务器标记为只读的工具（`readOnlyHint`）默认提供；`include` 用于选择其他工具，`outputs` 提供示例结果，`connect(context)` 返回带用户凭据的客户端。参见[连接数据](/docs/dashboards/connect-data#mcp-servers)。
 
-### Dashboard methods
+### 仪表盘方法
 
-`defineDashboard` returns `dashboards`. Each method takes the signed-in user as `context`, and acts as them.
+`defineDashboard` 返回 `dashboards`。每个方法都以登录用户作为 `context`，并以该用户身份执行。
 
 ```ts
 const user = { userId: session.user.id, groupIds: session.user.teamIds };
@@ -356,34 +356,34 @@ interface ExecutionContext {
 }
 ```
 
-- **`create` and `edit`** run the model's tool rounds, typically 20 to 45 seconds. Once generation starts, they resolve with the tool response: return it from your tool as is, and pass it to `LiveArtifactRenderer` as `response`. Later failures show in the renderer. With `{ stream: true }`, they yield a message once the dashboard has an id, and a last one once it's saved or failed: return the last one.
-- `prompt` is all the builder sees, so include any data it needs. A new dashboard is the user's alone until it's shared. Its owner can edit it, and so can anyone it's shared with for editing.
-- **`get`** reads a dashboard the user can open. Give the model its `name` and `content`, or the renderer its `id`.
-- **`tools`** returns the three tools your agent needs, with descriptions tuned for models. Each is `{ name, description, inputSchema, execute }`, and `inputSchema` is both a JSON Schema and a Standard Schema. The AI SDK takes the record as is; for LangChain, map each to `tool(t.execute, { name: t.name, description: t.description, schema: t.inputSchema })`. With `stream: true`, each `execute` is an async generator function: it yields its messages and returns the last, which the model reads. Create and edit yield each message as `create` with `stream: true` does, and get yields its one result. Use it with frameworks that support tool streaming, such as the AI SDK and LangChain (LangGraph's `tools` stream mode): they pass each message on, so the renderer shows the build at once. Leave it off for frameworks that expect `execute` to return the result. `signal` cancels every call, as well as the framework's own signal. A failure throws OpenUI Cloud's `OpenUIApiError` as is.
-- **`interpreter.execute`** runs your tool when `name` is one. Otherwise it runs a script the model wrote, from the dashboard `id` names, for users who can open it. A script for an older `version` than the saved one is refused with `409`. `timeoutMs` covers the whole run: default 60 seconds. Failures throw `ToolExecutionError`: `tool_not_found` (404), `tool_timeout` (504), `script_limit` or the script's own code (502), `invalid_input`, or the Gateway's code and status.
+- **`create` 与 `edit`** 会执行模型的工具调用轮次，通常耗时 20 到 45 秒。生成开始后，它们以工具响应完成（resolve）：在工具中原样返回该响应，并作为 `response` 传给 `LiveArtifactRenderer`。后续失败会显示在渲染器中。使用 `{ stream: true }` 时，仪表盘一有 id 就会产出一条消息，保存或失败后再产出最后一条：返回最后一条即可。
+- `prompt` 是构建者能看到的全部内容，所以要包含它需要的所有数据。新仪表盘在共享前只属于该用户。所有者可以编辑它，被授予编辑权限的共享对象也可以。
+- **`get`** 读取用户可以打开的仪表盘。把 `name` 和 `content` 给模型，或把 `id` 给渲染器。
+- **`tools`** 返回你的智能体所需的三个工具，描述专为模型调优。每个工具为 `{ name, description, inputSchema, execute }`，`inputSchema` 同时是 JSON Schema 和 Standard Schema。AI SDK 可以直接使用整个记录；LangChain 则把每个映射为 `tool(t.execute, { name: t.name, description: t.description, schema: t.inputSchema })`。使用 `stream: true` 时，每个 `execute` 是一个异步生成器函数：逐个产出消息并返回最后一条（模型读取的正是最后一条）。create 和 edit 与 `create` 的 `stream: true` 一样逐条产出消息，get 则产出其唯一结果。将其用于支持工具流式的框架，例如 AI SDK 和 LangChain（LangGraph 的 `tools` stream 模式）：它们会把每条消息继续传递，渲染器因此能即时展示构建过程。对于期望 `execute` 直接返回结果的框架则不要开启。`signal` 会取消所有调用，包括框架自己的 signal。失败时原样抛出 OpenUI Cloud 的 `OpenUIApiError`。
+- **`interpreter.execute`** 在 `name` 是你的工具时运行该工具；否则运行模型编写的脚本，通过仪表盘 `id` 解析其中的名字，且仅限能打开该仪表盘的用户。脚本请求的 `version` 早于已保存版本时会以 `409` 拒绝。`timeoutMs` 覆盖整个运行过程：默认 60 秒。失败抛出 `ToolExecutionError`：`tool_not_found`（404）、`tool_timeout`（504）、`script_limit` 或脚本自身的错误码（502）、`invalid_input`，或网关的错误码与状态。
 
-See [Generate](/docs/dashboards/generate), [Render](/docs/dashboards/render) and [Add to your agent](/docs/dashboards/add-to-your-agent).
+参见[生成仪表盘](/docs/dashboards/generate)、[渲染仪表盘](/docs/dashboards/render)与[添加到你的智能体](/docs/dashboards/add-to-your-agent)。
 
-## SDK integrations
+## SDK 集成
 
-The client has a namespace for each SDK it works with. Each takes and returns that SDK's own types.
+客户端为每个支持的 SDK 提供一个命名空间。各自接收并返回该 SDK 自身的类型。
 
-| Namespace          | SDK                     | Has                                 | Types from        |
+| 命名空间           | SDK                     | 提供                                 | 类型来源          |
 | :----------------- | :---------------------- | :---------------------------------- | :---------------- |
-| `openui.chat`      | OpenAI Chat Completions | `conversations` and `createAutofix` | `openai`          |
+| `openui.chat`      | OpenAI Chat Completions | `conversations` 与 `createAutofix`  | `openai`          |
 | `openui.langgraph` | LangGraph               | `conversations`                     | `@langchain/core` |
 | `openui.ai`        | Vercel AI SDK           | `createAutofix`                     | `ai`              |
 
-### Conversation messages
+### 会话消息
 
-`openui.chat.conversations` and `openui.langgraph.conversations` have the same calls as [`openui.conversations`](#conversations), but their items go in and come out as your SDK's messages:
+`openui.chat.conversations` 与 `openui.langgraph.conversations` 提供与 [`openui.conversations`](#conversations) 相同的调用，但条目以你的 SDK 消息形式传入和返回：
 
-- `openui.chat.conversations` takes and returns Chat Completions messages.
-- `openui.langgraph.conversations` takes LangChain messages, or the plain ones it returns, and returns plain `{ role, content }` messages that `graph.invoke` takes.
+- `openui.chat.conversations` 接收并返回 Chat Completions 消息。
+- `openui.langgraph.conversations` 接收 LangChain 消息或它自己返回的普通消息，并返回 `graph.invoke` 可用的普通 `{ role, content }` 消息。
 
 #### `items.create(id, messages, options?)`
 
-Stores the new turn, and resolves with it as stored, in the same shape `items.list` returns.
+存储新的一轮，并以其存储后的形态完成（resolve），与 `items.list` 返回的结构一致。
 
 ```ts tab="Chat Completions" tab-group="history-sdk"
 await openui.chat.conversations.items.create(threadId, [
@@ -406,14 +406,14 @@ function create(
 ): Promise<ChatCompletionMessageParam[]>; // LangGraph: Promise<LangGraphHistoryMessage[]>
 ```
 
-- Pass only the new turn. Earlier messages are already stored, so the full history would duplicate them.
-- System and developer messages are skipped.
-- A tool call is stored only together with its result, so a turn stopped mid tool call leaves the thread valid for the next request.
-- What's skipped isn't stored, so it isn't in the result. With nothing to store, it resolves with `[]` and sends no request.
+- 只传新的一轮。更早的消息已存储，传完整历史会造成重复。
+- 系统消息和 developer 消息会被跳过。
+- 工具调用只有连同其结果一起才会存储，因此一轮在中途停下也不会破坏线程，下一次请求仍然有效。
+- 被跳过的内容不会存储，因此也不会出现在结果中。没有可存储内容时，直接以 `[]` 完成且不发请求。
 
 #### `items.list(id, options?)`
 
-Reads the whole thread, oldest first, ready to send to the model. It reads every page.
+读取整个线程，最早在前，可直接发给模型。它会读取所有分页。
 
 ```ts tab="Chat Completions" tab-group="history-sdk"
 const history = await openui.chat.conversations.items.list(threadId);
@@ -442,16 +442,16 @@ type LangGraphHistoryMessage =
   | { role: "tool"; content: string; tool_call_id: string };
 ```
 
-- User images come back as `image_url` parts. Other stored items, such as `reasoning`, are skipped.
-- LangGraph messages are plain objects. `graph.invoke`, or `coerceMessageLikeToMessage` from `@langchain/core/messages`, turns them into LangChain messages.
+- 用户图片以 `image_url` part 返回。其他存储条目（如 `reasoning`）会被跳过。
+- LangGraph 消息是普通对象。`graph.invoke`，或 `@langchain/core/messages` 的 `coerceMessageLikeToMessage`，会把它们转换为 LangChain 消息。
 
 ### Autofix
 
-Autofix checks generated OpenUI Lang against your library and repairs invalid output through the [Autofix API](/docs/autofix).
+Autofix 会对照你的组件库检查生成的 OpenUI Lang，并通过[自动修复 API](/docs/autofix) 修复无效输出。
 
 #### `createAutofix(params)`
 
-Creates the Autofix helpers for your SDK: `openui.chat.createAutofix` for Chat Completions, `openui.ai.createAutofix` for the Vercel AI SDK.
+为你的 SDK 创建 Autofix 辅助函数：Chat Completions 用 `openui.chat.createAutofix`，Vercel AI SDK 用 `openui.ai.createAutofix`。
 
 ```ts tab="Chat Completions" tab-group="autofix-sdk"
 import library from "./openui.spec.json";
@@ -472,12 +472,12 @@ function createAutofix(params: { library: LibrarySpec & { schema: LibraryJSONSch
 };
 ```
 
-- Use the spec from `openui generate --spec`, for the same library as your renderer. It needs `schema`.
-- Requests use the client's API key, `baseUrl` and `fetch`.
+- 使用 `openui generate --spec` 生成的 spec，且与渲染器使用同一组件库。必须包含 `schema`。
+- 请求使用客户端的 API key、`baseUrl` 和 `fetch`。
 
 #### `autofix.fix(input)`
 
-Checks completed OpenUI text. Valid output is returned as is. Invalid output is sent to the Autofix API.
+检查已完成的 OpenUI 文本。有效输出原样返回；无效输出会发送给 Autofix API。
 
 ```ts
 const result = await autofix.fix({ generation, messages, signal });
@@ -513,13 +513,13 @@ interface AutofixDiagnostic {
 }
 ```
 
-- `generation` is the completed OpenUI text, up to 100,000 characters. `messages` is the conversation before it.
-- On `fixed`, `content` is the program the Autofix API returned.
-- Valid output needs no request, so it needs no API key.
+- `generation` 是已完成的 OpenUI 文本，最长 100,000 字符。`messages` 是其之前的会话。
+- 状态为 `fixed` 时，`content` 是 Autofix API 返回的程序。
+- 有效输出无需请求，因此也不需要 API key。
 
 #### `autofix.stream(input)`
 
-Wraps your SDK's stream. It forwards every event, and inserts a repair before the stream completes when the finished UI is invalid.
+包装你的 SDK 流。它转发每个事件，并在最终 UI 无效时于流完成前插入一次修复。
 
 ```ts title="app/api/chat/route.ts" tab="Chat Completions" tab-group="autofix-sdk"
 import OpenAI from "openai";
@@ -571,10 +571,10 @@ interface AutofixStream<Chunk> {
 }
 ```
 
-- From `openui.chat`, pass a Chat Completions stream; `toResponse()` is the SSE the frontend `openAIAdapter()` reads. From `openui.ai`, pass `toUIMessageStream({ stream: result.stream })`, not `result.stream`; `toResponse()` is the UI message stream `useChat` reads.
-- Read `chunks` or call `toResponse()`, once. `result` settles after that.
-- Save `result.content` when it's a string: that's the final program, not the joined stream text. `result` is `null` when Autofix didn't run.
-- A failed repair throws `AutofixError` with code `fix_failed`.
+- 从 `openui.chat` 传入 Chat Completions 流；`toResponse()` 就是前端 `openAIAdapter()` 读取的 SSE。从 `openui.ai` 则传入 `toUIMessageStream({ stream: result.stream })` 而非 `result.stream`；`toResponse()` 是 `useChat` 读取的 UI 消息流。
+- 读取 `chunks` 或调用 `toResponse()` 只能一次，之后 `result` 才会完成。
+- `result.content` 是字符串时请保存它：那是最终程序，而不是拼接的流文本。Autofix 未运行时 `result` 为 `null`。
+- 修复失败会抛出错误码为 `fix_failed` 的 `AutofixError`。
 
 ```ts
 const output = autofix.stream({ stream: source, messages, signal });
@@ -587,41 +587,41 @@ const settled = await output.result;
 if (settled?.content) await save(settled.content);
 ```
 
-#### Autofix errors
+#### Autofix 错误
 
-Autofix throws `AutofixError`, with a `code`:
+Autofix 会抛出带 `code` 的 `AutofixError`：
 
-| `code`                 | When                                               |
+| `code`                 | 触发条件                                           |
 | :--------------------- | :------------------------------------------------- |
-| `missing_api_key`      | No API key: pass `apiKey` or set `THESYS_API_KEY`  |
-| `invalid_library`      | `library.schema` is missing                        |
-| `generation_too_large` | The generation is over 100,000 characters          |
-| `http_error`           | The Autofix request failed. `status` is set.       |
-| `invalid_response`     | The Autofix response couldn't be read              |
-| `stream_consumed`      | `chunks` or `toResponse()` was used more than once |
-| `fix_failed`           | A streamed generation couldn't be repaired         |
+| `missing_api_key`      | 没有 API key：传入 `apiKey` 或设置 `THESYS_API_KEY` |
+| `invalid_library`      | 缺少 `library.schema`                              |
+| `generation_too_large` | 生成内容超过 100,000 字符                          |
+| `http_error`           | Autofix 请求失败。会设置 `status`。                |
+| `invalid_response`     | Autofix 响应无法读取                               |
+| `stream_consumed`      | `chunks` 或 `toResponse()` 被使用了不止一次        |
+| `fix_failed`           | 流式生成无法修复                                   |
 
-On `fix_failed`, `error.result` holds the diagnostics.
+`fix_failed` 时，`error.result` 保存诊断信息。
 
-## Errors
+## 错误
 
-Every error has a `code` string, and `status` when there's an HTTP status to report.
+每个错误都有 `code` 字符串；有 HTTP 状态可报告时还有 `status`。
 
-| Class                | Thrown by                                                                      |
+| 错误类               | 抛出者                                                                         |
 | :------------------- | :----------------------------------------------------------------------------- |
-| `OpenUIApiError`     | The client, `artifacts`, `conversations`, dashboards and `createFrontendToken` |
-| `ToolExecutionError` | `interpreter.execute`, and a bad `context` on any dashboard call               |
-| `AutofixError`       | Autofix; see [Autofix errors](#autofix-errors)                                 |
+| `OpenUIApiError`     | 客户端、`artifacts`、`conversations`、仪表盘和 `createFrontendToken`           |
+| `ToolExecutionError` | `interpreter.execute`，以及任何仪表盘调用中无效的 `context`                    |
+| `AutofixError`       | Autofix；参见 [Autofix 错误](#autofix-errors)                                  |
 
-| `code`             | `status`      | When                                                                                     |
+| `code`             | `status`      | 说明                                                                                     |
 | :----------------- | :------------ | :--------------------------------------------------------------------------------------- |
-| `missing_api_key`  | none          | No API key: pass `apiKey` or set `THESYS_API_KEY`                                        |
-| `invalid_input`    | none or `400` | A bad argument, caught before any request                                                |
-| `invalid_library`  | none          | `defineDashboard` couldn't build a prompt from `library`                                 |
-| `invalid_response` | `502`         | The Gateway's response couldn't be read                                                  |
-| the Gateway's      | the Gateway's | The Gateway refused the call, such as `404` for an artifact the user can't see, or `429` |
+| `missing_api_key`  | 无            | 没有 API key：传入 `apiKey` 或设置 `THESYS_API_KEY`                                      |
+| `invalid_input`    | 无或 `400`    | 无效参数，在任何请求发出前捕获                                                          |
+| `invalid_library`  | 无            | `defineDashboard` 无法从 `library` 构建提示词                                            |
+| `invalid_response` | `502`         | 网关响应无法读取                                                                         |
+| 网关的错误码       | 网关的状态    | 网关拒绝了调用，例如用户看不到的工件返回 `404`，或 `429`                                 |
 
-Return the `code` and `status` from your routes:
+在你的路由中返回 `code` 和 `status`：
 
 ```ts
 import { OpenUIApiError, ToolExecutionError } from "@openuidev/server";
@@ -637,18 +637,18 @@ function errorResponse(error: unknown) {
 }
 ```
 
-## Exports
+## 导出
 
-| Export                                                 | Description                  |
+| 导出项                                                 | 说明                         |
 | :----------------------------------------------------- | :--------------------------- |
-| `OpenUIClient`                                         | The client                   |
-| `OpenUIApiError`, `ToolExecutionError`, `AutofixError` | The [error classes](#errors) |
+| `OpenUIClient`                                         | 客户端                       |
+| `OpenUIApiError`, `ToolExecutionError`, `AutofixError` | [错误类](#errors)            |
 
-Types:
+类型：
 
-- **Client:** `OpenUIClientOptions`, `CloudList`.
-- **Conversations:** `CloudConversation`, `CloudConversationList`, `ConversationMetadata`, `ConversationItem`, `ConversationItemInput`, `ConversationItemList`, `ConversationItemStatus`, `ConversationContentPart`, `ListConversationsParams`, `ListConversationItemsParams`.
-- **Artifacts:** `CloudArtifact`, `CloudArtifactList`, `CloudArtifactShare`, `ListArtifactsParams`, `ShareArtifactParams`, `ArtifactShareTarget`.
-- **Dashboards:** `Dashboard`, `DashboardOptions`, `DataTool`, `ExecutionContext`, `InterpreterRequest`, `McpConfig`, `McpToolClient`, `DashboardTool`, `DashboardTools`, `DashboardToolSchema`, `DashboardToolsOptions`, `DashboardStreamTool`, `DashboardStreamTools`.
-- **SDK integrations:** `ChatConversations`, `LangGraphConversations`, `LangGraphHistoryMessage`, `MessageConversations`, `MessageConversationItems`.
-- **Autofix:** `ChatAutofix`, `AIAutofix`, `AutofixHelpers`, `CreateAutofixParams`, `AutofixInput`, `AutofixStreamInput`, `AutofixResult`, `AutofixDiagnostic`, `AutofixStream`.
+- **客户端：**`OpenUIClientOptions`、`CloudList`。
+- **会话：**`CloudConversation`、`CloudConversationList`、`ConversationMetadata`、`ConversationItem`、`ConversationItemInput`、`ConversationItemList`、`ConversationItemStatus`、`ConversationContentPart`、`ListConversationsParams`、`ListConversationItemsParams`。
+- **工件：**`CloudArtifact`、`CloudArtifactList`、`CloudArtifactShare`、`ListArtifactsParams`、`ShareArtifactParams`、`ArtifactShareTarget`。
+- **仪表盘：**`Dashboard`、`DashboardOptions`、`DataTool`、`ExecutionContext`、`InterpreterRequest`、`McpConfig`、`McpToolClient`、`DashboardTool`、`DashboardTools`、`DashboardToolSchema`、`DashboardToolsOptions`、`DashboardStreamTool`、`DashboardStreamTools`。
+- **SDK 集成：**`ChatConversations`、`LangGraphConversations`、`LangGraphHistoryMessage`、`MessageConversations`、`MessageConversationItems`。
+- **Autofix：**`ChatAutofix`、`AIAutofix`、`AutofixHelpers`、`CreateAutofixParams`、`AutofixInput`、`AutofixStreamInput`、`AutofixResult`、`AutofixDiagnostic`、`AutofixStream`。

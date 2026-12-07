@@ -1,11 +1,11 @@
 ---
 title: "@openuidev/react-headless"
-description: API reference for chat state, hooks, streaming adapters, and message types.
+description: 聊天状态、Hook、流式适配器与消息类型的 API 参考。
 ---
 
-Use this package when you want headless chat state + streaming, with or without prebuilt UI.
+当你需要 headless 的聊天状态与流式传输时使用该包，无论是否搭配预构建 UI。
 
-## Import
+## 导入
 
 ```ts
 import {
@@ -39,7 +39,7 @@ import {
 
 ## `ChatProvider`
 
-Provides chat, thread, streaming, and optional artifact state to its children.
+为子组件提供聊天、会话、流式以及可选的工件状态。
 
 ```ts
 interface ChatProviderProps {
@@ -52,8 +52,7 @@ interface ChatProviderProps {
 }
 ```
 
-`llm` is required. It sends messages to your backend and specifies the adapter used to parse the
-streaming response. Create one with `fetchLLM()` or implement the `ChatLLM` interface yourself.
+`llm` 为必填。它负责把消息发送到你的后端，并指定用于解析流式响应的适配器。可以用 `fetchLLM()` 创建，也可以自行实现 `ChatLLM` 接口。
 
 ```tsx
 const llm = fetchLLM({
@@ -70,9 +69,7 @@ function App() {
 }
 ```
 
-`storage` is optional. Without it, conversations are stored in memory and are cleared when the page
-reloads. Use `restStorage()` for the built-in REST conventions, or provide your own `ChatStorage`
-implementation:
+`storage` 为可选。不传时会话保存在内存中，页面刷新后即被清除。可以使用遵循内置 REST 约定的 `restStorage()`，也可以自行提供 `ChatStorage` 实现：
 
 ```tsx
 const storage = restStorage({ baseUrl: "/api/threads" });
@@ -84,14 +81,14 @@ const storage = restStorage({ baseUrl: "/api/threads" });
 
 ## `useThread()`
 
-Thread-level state/actions used throughout chat docs.
+聊天文档各处都会用到的会话级状态与操作。
 
 ```ts
 function useThread(): ThreadState & ThreadActions;
 function useThread<T>(selector: (state: ThreadState & ThreadActions) => T): T;
 ```
 
-Shape:
+结构如下：
 
 ```ts
 type ThreadState = {
@@ -113,7 +110,7 @@ type ThreadActions = {
 
 ## `useThreadList()`
 
-Thread list state/actions for sidebars and history.
+用于侧边栏与历史的会话列表状态与操作。
 
 ```ts
 function useThreadList(): ThreadListState & ThreadListActions;
@@ -122,17 +119,17 @@ function useThreadList<T>(selector: (state: ThreadListState & ThreadListActions)
 
 ## `useMessage()`
 
-Access the current message inside a message component.
+在消息组件内访问当前消息。
 
 ```ts
 function useMessage(): { message: Message };
 ```
 
-Provided via `MessageProvider` / `MessageContext`.
+通过 `MessageProvider` / `MessageContext` 提供。
 
-## Stream adapters
+## 流式适配器
 
-Adapters referenced in integration guides:
+集成指南中引用的适配器：
 
 ```ts
 function openAIAdapter(): StreamProtocolAdapter; // OpenAI Chat Completions stream
@@ -144,7 +141,7 @@ function langGraphAdapter(options?: LangGraphAdapterOptions): StreamProtocolAdap
 function eveAdapter(options?: EveAdapterOptions): StreamProtocolAdapter; // Vercel Eve NDJSON session stream
 ```
 
-Related type:
+相关类型：
 
 ```ts
 interface StreamProtocolAdapter {
@@ -152,9 +149,9 @@ interface StreamProtocolAdapter {
 }
 ```
 
-## Message format adapters
+## 消息格式适配器
 
-Converters referenced in integration guides:
+集成指南中引用的转换器：
 
 ```ts
 const openAIMessageFormat: MessageFormat; // Chat Completions format
@@ -164,7 +161,7 @@ const langGraphMessageFormat: MessageFormat; // LangGraph / LangChain message fo
 const identityMessageFormat: MessageFormat; // Pass-through (no conversion)
 ```
 
-Base type:
+基础类型：
 
 ```ts
 interface MessageFormat {
@@ -173,11 +170,9 @@ interface MessageFormat {
 }
 ```
 
-The Vercel AI SDK integration supports app-executed tools. Provider-executed tools
-(`providerExecuted: true`) are rejected because AG-UI messages cannot preserve
-their assistant-contained result semantics.
+Vercel AI SDK 集成支持由应用执行的工具。由 provider 执行的工具（`providerExecuted: true`）会被拒绝，因为 AG-UI 消息无法保留其结果包含在 assistant 消息中的语义。
 
-## Message types
+## 消息类型
 
 ```ts
 type Message =
@@ -190,7 +185,7 @@ type Message =
   | ReasoningMessage;
 ```
 
-Key message shapes:
+关键消息结构：
 
 ```ts
 interface UserMessage {
@@ -207,10 +202,10 @@ interface AssistantMessage {
 }
 ```
 
-## Streaming utilities
+## 流式工具
 
 ```ts
 function processStreamedMessage(/* ... */): Promise<void>;
 ```
 
-Low-level utility for processing a streamed response outside of `ChatProvider`.
+在 `ChatProvider` 之外处理流式响应的底层工具。

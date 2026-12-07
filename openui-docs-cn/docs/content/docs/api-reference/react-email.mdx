@@ -1,11 +1,11 @@
 ---
 title: "@openuidev/react-email"
-description: API reference for the pre-built email templates library and prompt options.
+description: 预置邮件模板组件库与提示词选项的 API 参考。
 ---
 
-Use this package for LLM-driven email template generation with 44 email building blocks.
+使用该包进行由 LLM 驱动的邮件模板生成，内置 44 个邮件构建块。
 
-## Install
+## 安装
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm add @openuidev/react-email @openuidev/react-lang @react-email/render
@@ -25,9 +25,9 @@ npm install @openuidev/react-email @openuidev/react-lang @react-email/render
 
 ## `emailLibrary`
 
-Pre-configured `Library` instance with all 44 email components registered. Root component is `EmailTemplate`.
+预配置好的 `Library` 实例，已注册全部 44 个邮件组件。根组件为 `EmailTemplate`。
 
-Use `emailLibrary.prompt()` to generate a system prompt for your LLM:
+使用 `emailLibrary.prompt()` 为你的 LLM 生成系统提示词：
 
 ```ts
 import { emailLibrary, emailPromptOptions } from "@openuidev/react-email";
@@ -41,11 +41,11 @@ const minimalPrompt = emailLibrary.prompt();
 
 ## `emailPromptOptions`
 
-Pre-built `PromptOptions` containing 10 complete email template examples and 30+ rules for high-quality email generation. Passing it to `emailLibrary.prompt()` includes these in the system prompt. Without it, the prompt contains only the component schema.
+预构建的 `PromptOptions`，包含 10 个完整的邮件模板示例和 30 多条规则，用于生成高质量的邮件。将其传给 `emailLibrary.prompt()` 即可把这些内容纳入系统提示词；不传则提示词只包含组件 schema。
 
-## Generating HTML
+## 生成 HTML
 
-Convert the rendered output to an email-safe HTML string with [`@react-email/render`](https://www.npmjs.com/package/@react-email/render):
+使用 [`@react-email/render`](https://www.npmjs.com/package/@react-email/render) 把渲染输出转换为邮件安全的 HTML 字符串：
 
 ```tsx
 import { Renderer } from "@openuidev/react-lang";
@@ -58,11 +58,11 @@ const html = await render(
 );
 ```
 
-## Exports
+## 导出
 
-| Export               | Type            | Description                                       |
-| :------------------- | :-------------- | :------------------------------------------------ |
-| `emailLibrary`       | `Library`       | Ready-to-use library with all 44 email components |
-| `emailPromptOptions` | `PromptOptions` | Examples + rules for `emailLibrary.prompt()`      |
+| 导出项               | 类型            | 说明                                       |
+| :------------------- | :-------------- | :----------------------------------------- |
+| `emailLibrary`       | `Library`       | 开箱即用的组件库，包含全部 44 个邮件组件   |
+| `emailPromptOptions` | `PromptOptions` | 供 `emailLibrary.prompt()` 使用的示例与规则 |
 
-See all [integrations](/docs/integrations).
+查看全部[集成](/docs/integrations)。

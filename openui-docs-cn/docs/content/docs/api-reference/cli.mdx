@@ -1,13 +1,13 @@
 ---
 title: "@openuidev/cli"
-description: API reference for the OpenUI CLI to scaffold apps, mint Gateway API keys, generate system prompts or library specs, and deploy projects.
+description: OpenUI CLI 的 API 参考：脚手架创建应用、签发 Gateway API 密钥、生成系统提示词或组件库 spec，以及部署项目。
 ---
 
-A command-line tool for scaffolding OpenUI apps, minting OpenUI Gateway API keys, generating system prompts and library specs from a component library, and deploying apps.
+一个命令行工具，用于脚手架创建 OpenUI 应用、签发 OpenUI Gateway API 密钥、从组件库生成系统提示词与组件库 spec，以及部署应用。
 
-## Installation
+## 安装
 
-Run without installing:
+免安装直接运行：
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpx @openuidev/cli@latest <command>
@@ -25,7 +25,7 @@ yarn dlx @openuidev/cli@latest <command>
 npx @openuidev/cli@latest <command>
 ```
 
-Or install globally:
+或全局安装：
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm add -g @openuidev/cli
@@ -43,205 +43,205 @@ yarn global add @openuidev/cli
 npm install -g @openuidev/cli
 ```
 
-## Global options
+## 全局选项
 
-Available on every command.
+适用于所有命令。
 
-| Flag                  | Description                                                                                                   |
+| Flag                  | 说明                                                                                                          |
 | --------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `--agent-name <name>` | Coding agents: declare your product slug, e.g. `codex` or `claude-code` (see [Coding agents](#coding-agents)) |
-| `--verbose`           | Stream full command logs                                                                                      |
-| `--no-telemetry`      | Disable anonymous usage analytics (`DO_NOT_TRACK=1` also works)                                               |
-| `-V, --version`       | Print the CLI version                                                                                         |
-| `-h, --help`          | Show help for a command                                                                                       |
+| `--agent-name <name>` | 编码智能体：声明你的产品 slug，例如 `codex` 或 `claude-code`（参见[编码智能体](#coding-agents)）              |
+| `--verbose`           | 流式输出完整命令日志                                                                                          |
+| `--no-telemetry`      | 关闭匿名使用统计（`DO_NOT_TRACK=1` 也可以）                                                                   |
+| `-V, --version`       | 打印 CLI 版本                                                                                                 |
+| `-h, --help`          | 显示某条命令的帮助                                                                                            |
 
 ## `create`
 
-Scaffolds a generative UI agent with Next.js and your choice of agent framework. No account or API key is needed to scaffold; add the key afterwards with [`generate-api-key`](#generate-api-key).
+用 Next.js 和你选择的智能体框架，脚手架创建一个生成式 UI（generative UI）智能体。脚手架创建不需要账号或 API 密钥；之后再通过 [`generate-api-key`](#generate-api-key) 添加密钥。
 
 ```
 openui create [directory] [options]
 ```
 
-**Options**
+**选项**
 
-| Flag                              | Description                                                                                              |
+| Flag                              | 说明                                                                                                     |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `-n, --name <string>`             | Project name (default: `openui-agent`)                                                                   |
-| `--backend-framework <framework>` | Backend framework: `langgraph` (default), `vercel-ai-sdk`, or `vercel-eve`                               |
-| `-e, --example <example>`         | Scaffold an [OpenUI example](https://github.com/thesysdev/openui/blob/main/examples) instead             |
-| `--no-skill`                      | Skip the [OpenUI agent skill](/docs/mcp#通过-skills-cli-安装推荐) for AI coding assistants |
-| `--no-install`                    | Scaffold without installing dependencies                                                                 |
-| `-i, --immediate`                 | Start the development server after installing                                                            |
-| `--no-immediate`                  | Install dependencies without starting the development server                                             |
-| `--no-interactive`                | Never prompt; use defaults for anything not passed                                                       |
+| `-n, --name <string>`             | 项目名（默认：`openui-agent`）                                                                           |
+| `--backend-framework <framework>` | 后端框架：`langgraph`（默认）、`vercel-ai-sdk` 或 `vercel-eve`                                           |
+| `-e, --example <example>`         | 改为脚手架创建一个 [OpenUI 示例](https://github.com/thesysdev/openui/blob/main/examples)                 |
+| `--no-skill`                      | 跳过面向 AI 编码助手的 [OpenUI agent skill](/docs/mcp#通过-skills-cli-安装推荐)                          |
+| `--no-install`                    | 脚手架创建但不安装依赖                                                                                   |
+| `-i, --immediate`                 | 安装完成后启动开发服务器                                                                                 |
+| `--no-immediate`                  | 安装依赖但不启动开发服务器                                                                               |
+| `--no-interactive`                | 从不提示；未传的参数一律使用默认值                                                                       |
 
-`--example` cannot be combined with `--backend-framework`. `--immediate` and `--no-immediate` cannot be used together.
+`--example` 不能与 `--backend-framework` 组合使用。`--immediate` 与 `--no-immediate` 不能同时使用。
 
-**Interactive and non-interactive runs**
+**交互式与非交互式运行**
 
-In a terminal, `create` prompts for anything you didn't pass: the project name, a backend framework or example, and Gateway sign-in. It then installs dependencies and starts the development server.
+在终端里，`create` 会对你没有传的项进行提示：项目名、后端框架或示例，以及 Gateway 登录。随后安装依赖并启动开发服务器。
 
-When nobody can answer prompts, `create` takes the defaults instead: `langgraph` and the name `openui-agent` (or `openui-agent-2`, `-3`, … if that directory exists). This happens when you pass `--no-interactive`, when there's no terminal attached (CI, scripts), or when a coding agent runs the CLI. In that mode it:
+当无人能回答提示时，`create` 会改用默认值：`langgraph` 和名称 `openui-agent`（若该目录已存在则为 `openui-agent-2`、`-3`……）。触发条件包括：传入 `--no-interactive`、没有连接终端（CI、脚本），或由编码智能体运行 CLI。在该模式下它会：
 
-- installs dependencies but doesn't start the development server (pass `--immediate` to start it)
-- skips Gateway sign-in and ends with the `generate-api-key` command to run next
+- 安装依赖但不启动开发服务器（传入 `--immediate` 可启动）
+- 跳过 Gateway 登录，并在结尾给出下一步要运行的 `generate-api-key` 命令
 
-An explicit `--name` that already exists is an error in non-interactive runs.
+在非交互式运行中，显式传入一个已存在的 `--name` 会报错。
 
-Pass `.` as the directory (`openui create .`) to scaffold into the current folder instead; it must be empty apart from editor or agent folders such as `.git`, `.vscode` or `.claude`, and the project is named after the folder.
+把 `.` 作为目录传入（`openui create .`）可改为在当前文件夹中脚手架创建；该文件夹除编辑器或智能体目录（如 `.git`、`.vscode`、`.claude`）外必须为空，且项目名沿用文件夹名。
 
-**Backend frameworks**
+**后端框架**
 
-| Value           | Description                                |
+| 取值            | 说明                                       |
 | --------------- | ------------------------------------------ |
-| `langgraph`     | LangGraph agent                            |
-| `vercel-ai-sdk` | Vercel AI SDK agent                        |
-| `vercel-eve`    | Eve agent rendered through Agent Interface |
+| `langgraph`     | LangGraph 智能体                           |
+| `vercel-ai-sdk` | Vercel AI SDK 智能体                       |
+| `vercel-eve`    | 通过 Agent Interface 渲染的 Eve 智能体     |
 
-**OpenUI examples**
+**OpenUI 示例**
 
-Loaded from [OpenUI examples](https://github.com/thesysdev/openui/blob/main/examples). Pass `--example <name>` with any catalog folder name; it can't be combined with `--backend-framework`.
+从 [OpenUI 示例](https://github.com/thesysdev/openui/blob/main/examples) 加载。`--example <name>` 可传任意目录清单中的文件夹名；不能与 `--backend-framework` 组合。
 
-**Examples**
+**示例**
 
 ```bash tab="pnpm" tab-group="pkg"
-# Prompt for anything not passed
+# 对未传的项进行提示
 pnpx @openuidev/cli@latest create
 
-# Pick a backend framework, or start from an example
+# 选择后端框架，或从示例开始
 pnpx @openuidev/cli@latest create --name my-app --backend-framework vercel-ai-sdk
 pnpx @openuidev/cli@latest create --name my-app --example shadcn
 
-# Never prompt, then add the key
+# 不提示，然后添加密钥
 pnpx @openuidev/cli@latest create --no-interactive --name my-app
 cd my-app && pnpx @openuidev/cli@latest generate-api-key
 ```
 
 ```bash tab="bun" tab-group="pkg"
-# Prompt for anything not passed
+# 对未传的项进行提示
 bunx @openuidev/cli@latest create
 
-# Pick a backend framework, or start from an example
+# 选择后端框架，或从示例开始
 bunx @openuidev/cli@latest create --name my-app --backend-framework vercel-ai-sdk
 bunx @openuidev/cli@latest create --name my-app --example shadcn
 
-# Never prompt, then add the key
+# 不提示，然后添加密钥
 bunx @openuidev/cli@latest create --no-interactive --name my-app
 cd my-app && bunx @openuidev/cli@latest generate-api-key
 ```
 
 ```bash tab="yarn" tab-group="pkg"
-# Prompt for anything not passed
+# 对未传的项进行提示
 yarn dlx @openuidev/cli@latest create
 
-# Pick a backend framework, or start from an example
+# 选择后端框架，或从示例开始
 yarn dlx @openuidev/cli@latest create --name my-app --backend-framework vercel-ai-sdk
 yarn dlx @openuidev/cli@latest create --name my-app --example shadcn
 
-# Never prompt, then add the key
+# 不提示，然后添加密钥
 yarn dlx @openuidev/cli@latest create --no-interactive --name my-app
 cd my-app && yarn dlx @openuidev/cli@latest generate-api-key
 ```
 
 ```bash tab="npm" tab-group="pkg"
-# Prompt for anything not passed
+# 对未传的项进行提示
 npx @openuidev/cli@latest create
 
-# Pick a backend framework, or start from an example
+# 选择后端框架，或从示例开始
 npx @openuidev/cli@latest create --name my-app --backend-framework vercel-ai-sdk
 npx @openuidev/cli@latest create --name my-app --example shadcn
 
-# Never prompt, then add the key
+# 不提示，然后添加密钥
 npx @openuidev/cli@latest create --no-interactive --name my-app
 cd my-app && npx @openuidev/cli@latest generate-api-key
 ```
 
 ## `deploy`
 
-Deploys an OpenUI project to Vercel.
+将 OpenUI 项目部署到 Vercel。
 
 ```
 openui deploy [dir] [options]
 ```
 
-**Arguments**
+**参数**
 
-| Argument | Description                                    |
+| 参数     | 说明                                           |
 | -------- | ---------------------------------------------- |
-| `[dir]`  | Project directory (default: current directory) |
+| `[dir]`  | 项目目录（默认：当前目录）                     |
 
-**Options**
+**选项**
 
-| Flag               | Description                                                               |
+| Flag               | 说明                                                                      |
 | ------------------ | ------------------------------------------------------------------------- |
-| `-y, --yes`        | Skip confirmation prompts and save missing env keys to the Vercel project |
-| `--skip-env`       | Don't pass or save local `.env` / `.env.local` values                     |
-| `--no-interactive` | Skip prompts (implies `--yes`)                                            |
+| `-y, --yes`        | 跳过确认提示，并把缺失的环境变量键保存到 Vercel 项目                      |
+| `--skip-env`       | 不传递也不保存本地 `.env` / `.env.local` 的值                             |
+| `--no-interactive` | 跳过提示（隐含 `--yes`）                                                  |
 
-Any other flags, such as `--prod`, are passed through to Vercel. Unlinked projects are linked first. Build logs are hidden unless you pass `--verbose`; failures always print the end of the log.
+其他任何 flag（如 `--prod`）都会透传给 Vercel。未关联的项目会先执行关联。构建日志默认隐藏，除非传入 `--verbose`；失败时总会打印日志末尾。
 
 ```bash tab="pnpm" tab-group="pkg"
-# Preview deploy from the project directory
+# 从项目目录进行预览部署
 pnpx @openuidev/cli@latest deploy
 
-# Production deploy
+# 生产环境部署
 pnpx @openuidev/cli@latest deploy --prod --yes
 
-# Deploy a specific directory without local env
+# 部署指定目录且不带本地环境变量
 pnpx @openuidev/cli@latest deploy ./my-app --skip-env
 ```
 
 ```bash tab="bun" tab-group="pkg"
-# Preview deploy from the project directory
+# 从项目目录进行预览部署
 bunx @openuidev/cli@latest deploy
 
-# Production deploy
+# 生产环境部署
 bunx @openuidev/cli@latest deploy --prod --yes
 
-# Deploy a specific directory without local env
+# 部署指定目录且不带本地环境变量
 bunx @openuidev/cli@latest deploy ./my-app --skip-env
 ```
 
 ```bash tab="yarn" tab-group="pkg"
-# Preview deploy from the project directory
+# 从项目目录进行预览部署
 yarn dlx @openuidev/cli@latest deploy
 
-# Production deploy
+# 生产环境部署
 yarn dlx @openuidev/cli@latest deploy --prod --yes
 
-# Deploy a specific directory without local env
+# 部署指定目录且不带本地环境变量
 yarn dlx @openuidev/cli@latest deploy ./my-app --skip-env
 ```
 
 ```bash tab="npm" tab-group="pkg"
-# Preview deploy from the project directory
+# 从项目目录进行预览部署
 npx @openuidev/cli@latest deploy
 
-# Production deploy
+# 生产环境部署
 npx @openuidev/cli@latest deploy --prod --yes
 
-# Deploy a specific directory without local env
+# 部署指定目录且不带本地环境变量
 npx @openuidev/cli@latest deploy ./my-app --skip-env
 ```
 
 ## `generate-api-key`
 
-Signs in with Thesys in the browser, mints an OpenUI Gateway API key, and writes it to an env file in the current project. It needs an interactive terminal; without one it exits with the command to run yourself.
+在浏览器中通过 Thesys 登录，签发一个 OpenUI Gateway API 密钥，并写入当前项目的 env 文件。该命令需要交互式终端；没有终端时会退出并给出需要你手动运行的命令。
 
 ```
 openui generate-api-key [options]
 ```
 
-**Options**
+**选项**
 
-| Flag                  | Description                                                                                     |
+| Flag                  | 说明                                                                                            |
 | --------------------- | ----------------------------------------------------------------------------------------------- |
-| `-f, --file <path>`   | Env file to write (default: `.env`)                                                             |
-| `-k, --key <name>`    | Environment variable name (default: `THESYS_API_KEY`)                                           |
-| `-n, --name <string>` | Name of the key in the Thesys console (default: the `package.json` name, or the directory name) |
+| `-f, --file <path>`   | 要写入的 env 文件（默认：`.env`）                                                               |
+| `-k, --key <name>`    | 环境变量名（默认：`THESYS_API_KEY`）                                                            |
+| `-n, --name <string>` | 密钥在 Thesys 控制台中的名称（默认：`package.json` 的名称，或目录名）                           |
 
-**Examples**
+**示例**
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpx @openuidev/cli@latest generate-api-key
@@ -265,96 +265,96 @@ npx @openuidev/cli@latest generate-api-key --file .env.local
 
 ## `generate`
 
-Generates the system prompt **and** the serialized library spec from a file that exports a `createLibrary()` result. Use the spec with `generateSystemPrompt` in backend routes; the prompt file supports static or legacy integrations.
+从一个导出 `createLibrary()` 结果的文件，生成系统提示词**和**序列化的组件库 spec。后端路由中把 spec 配合 `generateSystemPrompt` 使用；提示词文件适用于静态或旧式集成。
 
 ```
 openui generate [entry] [options]
 ```
 
-**Arguments**
+**参数**
 
-| Argument  | Description                                                             |
+| 参数      | 说明                                                                    |
 | --------- | ----------------------------------------------------------------------- |
-| `[entry]` | Path to a `.ts`, `.tsx`, `.js`, or `.jsx` file that exports a `Library` |
+| `[entry]` | 导出 `Library` 的 `.ts`、`.tsx`、`.js` 或 `.jsx` 文件路径               |
 
-**Options**
+**选项**
 
-| Flag                      | Description                                                                                 |
+| Flag                      | 说明                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------- |
-| `-o, --out <file>`        | Write the prompt to `<file>`; the spec uses the same basename with a `.spec.json` extension |
-| `--json-schema`           | Output only the JSON schema; it is not the input to `generateSystemPrompt`                  |
-| `--spec`                  | Output only the serialized library spec                                                     |
-| `--export <name>`         | Name of the library export to use                                                           |
-| `--prompt-options <name>` | Name of the `PromptOptions` export to use                                                   |
-| `--no-interactive`        | Fail instead of prompting for a missing `entry`                                             |
+| `-o, --out <file>`        | 把提示词写入 `<file>`；spec 使用相同的基础名加 `.spec.json` 扩展名                          |
+| `--json-schema`           | 只输出 JSON schema；它不是 `generateSystemPrompt` 的输入                                    |
+| `--spec`                  | 只输出序列化的组件库 spec                                                                   |
+| `--export <name>`         | 要使用的组件库导出名                                                                        |
+| `--prompt-options <name>` | 要使用的 `PromptOptions` 导出名                                                             |
+| `--no-interactive`        | 缺少 `entry` 时直接报错而不是提示                                                           |
 
-Without `--export`, the CLI uses an export named `library`, then the `default` export, then any export that is a library. Without `--prompt-options`, it uses an export named `promptOptions`, then `options`, then any export whose name ends with `PromptOptions`.
+不带 `--export` 时，CLI 依次使用名为 `library` 的导出、`default` 导出，以及任何本身是组件库的导出。不带 `--prompt-options` 时，依次使用名为 `promptOptions` 的导出、`options`，以及任何名称以 `PromptOptions` 结尾的导出。
 
-**Examples**
+**示例**
 
 ```bash tab="pnpm" tab-group="pkg"
-# Print the system prompt to stdout
+# 把系统提示词打印到 stdout
 pnpx @openuidev/cli@latest generate ./src/library.ts
 
-# Write the prompt and its .spec.json alongside it
+# 把提示词和对应的 .spec.json 写到旁边
 pnpx @openuidev/cli@latest generate ./src/library.ts --out ./src/generated/system-prompt.txt
 
-# Output only the spec or the JSON schema
+# 只输出 spec 或 JSON schema
 pnpx @openuidev/cli@latest generate ./src/library.ts --spec
 pnpx @openuidev/cli@latest generate ./src/library.ts --json-schema
 
-# Explicit export names
+# 显式指定导出名
 pnpx @openuidev/cli@latest generate ./src/library.ts --export myLibrary --prompt-options myOptions
 ```
 
 ```bash tab="bun" tab-group="pkg"
-# Print the system prompt to stdout
+# 把系统提示词打印到 stdout
 bunx @openuidev/cli@latest generate ./src/library.ts
 
-# Write the prompt and its .spec.json alongside it
+# 把提示词和对应的 .spec.json 写到旁边
 bunx @openuidev/cli@latest generate ./src/library.ts --out ./src/generated/system-prompt.txt
 
-# Output only the spec or the JSON schema
+# 只输出 spec 或 JSON schema
 bunx @openuidev/cli@latest generate ./src/library.ts --spec
 bunx @openuidev/cli@latest generate ./src/library.ts --json-schema
 
-# Explicit export names
+# 显式指定导出名
 bunx @openuidev/cli@latest generate ./src/library.ts --export myLibrary --prompt-options myOptions
 ```
 
 ```bash tab="yarn" tab-group="pkg"
-# Print the system prompt to stdout
+# 把系统提示词打印到 stdout
 yarn dlx @openuidev/cli@latest generate ./src/library.ts
 
-# Write the prompt and its .spec.json alongside it
+# 把提示词和对应的 .spec.json 写到旁边
 yarn dlx @openuidev/cli@latest generate ./src/library.ts --out ./src/generated/system-prompt.txt
 
-# Output only the spec or the JSON schema
+# 只输出 spec 或 JSON schema
 yarn dlx @openuidev/cli@latest generate ./src/library.ts --spec
 yarn dlx @openuidev/cli@latest generate ./src/library.ts --json-schema
 
-# Explicit export names
+# 显式指定导出名
 yarn dlx @openuidev/cli@latest generate ./src/library.ts --export myLibrary --prompt-options myOptions
 ```
 
 ```bash tab="npm" tab-group="pkg"
-# Print the system prompt to stdout
+# 把系统提示词打印到 stdout
 npx @openuidev/cli@latest generate ./src/library.ts
 
-# Write the prompt and its .spec.json alongside it
+# 把提示词和对应的 .spec.json 写到旁边
 npx @openuidev/cli@latest generate ./src/library.ts --out ./src/generated/system-prompt.txt
 
-# Output only the spec or the JSON schema
+# 只输出 spec 或 JSON schema
 npx @openuidev/cli@latest generate ./src/library.ts --spec
 npx @openuidev/cli@latest generate ./src/library.ts --json-schema
 
-# Explicit export names
+# 显式指定导出名
 npx @openuidev/cli@latest generate ./src/library.ts --export myLibrary --prompt-options myOptions
 ```
 
 ### `PromptOptions`
 
-Export a `PromptOptions` object next to your library to customize the generated system prompt.
+在组件库旁边导出一个 `PromptOptions` 对象，即可自定义生成的系统提示词。
 
 ```ts
 interface PromptOptions {
@@ -371,7 +371,7 @@ interface PromptOptions {
 }
 ```
 
-Built-in functions (`@Count`, `@Filter`, `@Sort`, `@Each`, etc.) are included in the prompt only when `toolCalls` or `bindings` is enabled.
+内置函数（`@Count`、`@Filter`、`@Sort`、`@Each` 等）只在 `toolCalls` 或 `bindings` 启用时才会包含进提示词。
 
 ```ts
 // src/library.ts
@@ -388,13 +388,13 @@ export const promptOptions: PromptOptions = {
 
 ## `setup-agent`
 
-Adds OpenUI instructions for coding agents to an existing project. It appends the [OpenUI skill](https://github.com/thesysdev/skills) to `AGENTS.md`, or creates the file. Running it again refreshes the OpenUI instructions and leaves the rest of the file alone. Projects made with `create` already have it.
+为现有项目添加面向编码智能体的 OpenUI 说明。它会把 [OpenUI skill](https://github.com/thesysdev/skills) 追加到 `AGENTS.md`，或在文件不存在时创建它。重复运行会刷新 OpenUI 说明，文件其余内容保持不动。用 `create` 创建的项目已经带有该说明。
 
 ```
 openui setup-agent [directory]
 ```
 
-`directory` defaults to the current folder.
+`directory` 默认为当前文件夹。
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpx @openuidev/cli@latest setup-agent
@@ -414,17 +414,17 @@ npx @openuidev/cli@latest setup-agent
 
 ## `feedback`
 
-Sends anonymous feedback to the OpenUI team. It isn't linked to your account, device, or IP address, and it's sent even when telemetry is disabled. Don't include personal data, secrets, or code.
+向 OpenUI 团队发送匿名反馈。它不与你的账号、设备或 IP 地址关联，且在遥测关闭时也会发送。不要包含个人数据、机密信息或代码。
 
 ```
 openui feedback [options] <message...>
 ```
 
-**Options**
+**选项**
 
-| Flag                        | Description                          |
+| Flag                        | 说明                                 |
 | --------------------------- | ------------------------------------ |
-| `-c, --category <category>` | `bug`, `feature`, `docs`, or `other` |
+| `-c, --category <category>` | `bug`、`feature`、`docs` 或 `other`  |
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpx @openuidev/cli@latest feedback --category docs "The streaming guide doesn't cover partial components"
@@ -442,20 +442,20 @@ yarn dlx @openuidev/cli@latest feedback --category docs "The streaming guide doe
 npx @openuidev/cli@latest feedback --category docs "The streaming guide doesn't cover partial components"
 ```
 
-## Coding agents
+## 编码智能体
 
-Coding agents should pass `--agent-name` with their stable, lowercase kebab-case product slug, such as `codex`, `claude-code`, `cline`, `factory-droid`, or `pi`. Don't pass a model version, user name, or session ID. Humans can omit it.
+编码智能体应传入 `--agent-name`，取值为稳定的小写 kebab-case 产品 slug，例如 `codex`、`claude-code`、`cline`、`factory-droid` 或 `pi`。不要传模型版本、用户名或会话 ID。人类可以省略它。
 
-`create` never waits on a prompt when an agent runs it, whether or not `--agent-name` is passed: it takes its [non-interactive defaults](#create) and prints any follow-up commands, such as `generate-api-key`, at the end. Its last line points the agent at the new project's README to get started.
+当由智能体运行时，无论是否传入 `--agent-name`，`create` 都不会等待提示：它会采用[非交互式默认值](#create)，并在结尾打印后续命令（如 `generate-api-key`）。最后一行会指向新项目的 README，让智能体从这里开始。
 
-## Telemetry
+## 遥测
 
-The CLI sends usage analytics: which commands and flags are used, and bounded failure codes. Browser sign-in may link usage to your Thesys account ID. It never sends code, prompts, API keys, env values, project paths, or command output. Disable it with `--no-telemetry` or `DO_NOT_TRACK=1`.
+CLI 会发送使用统计：使用了哪些命令和 flag，以及有界化的失败码。浏览器登录可能会把使用数据与你的 Thesys 账号 ID 关联。它从不发送代码、提示词、API 密钥、环境变量值、项目路径或命令输出。可用 `--no-telemetry` 或 `DO_NOT_TRACK=1` 关闭。
 
-## See also
+## 另请参阅
 
 <Cards>
   <Card title="@openuidev/react-lang" href="/docs/api-reference/react-lang">
-    `createLibrary`, `PromptOptions`, and the `Library` interface that `openui generate` reads.
+    `createLibrary`、`PromptOptions`，以及 `openui generate` 读取的 `Library` 接口。
   </Card>
 </Cards>

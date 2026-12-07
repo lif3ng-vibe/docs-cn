@@ -1,105 +1,105 @@
 ---
-title: API Reference
-description: Reference for every OpenUI package, grouped by what it does.
+title: API 参考
+description: OpenUI 各个包的参考文档，按用途分组。
 ---
 
-## Where to start
+## 从哪里开始
 
-- **A React chat app, fast:** [`@openuidev/react-ui`](/docs/api-reference/react-ui) gives you `AgentInterface`, a ready-made chat surface.
-- **Your own React chat UI:** [`@openuidev/react-headless`](/docs/api-reference/react-headless) for chat state and streaming, with [`@openuidev/react-lang`](/docs/api-reference/react-lang) to render OpenUI Lang.
-- **A Slack, Teams, Telegram, or WhatsApp bot:** [`@openuidev/channels`](/docs/api-reference/channels) renders OpenUI Lang as native, interactive messages.
-- **A backend, or a framework other than React:** [`@openuidev/lang-core`](https://github.com/thesysdev/openui/tree/main/packages/lang-core) for prompts and parsing, or the [Vue](/docs/api-reference/vue-lang), [Svelte](/docs/api-reference/svelte-lang), or [Angular](/docs/api-reference/angular-lang) bindings.
+- **快速搭一个 React 聊天应用**：[`@openuidev/react-ui`](/docs/api-reference/react-ui) 提供 `AgentInterface`，一个开箱即用的聊天界面。
+- **自定义 React 聊天界面**：用 [`@openuidev/react-headless`](/docs/api-reference/react-headless) 管理聊天状态与流式传输，配合 [`@openuidev/react-lang`](/docs/api-reference/react-lang) 渲染 OpenUI Lang。
+- **Slack、Teams、Telegram 或 WhatsApp 机器人**：[`@openuidev/channels`](/docs/api-reference/channels) 将 OpenUI Lang 渲染为原生的交互式消息。
+- **后端或 React 以外的框架**：使用 [`@openuidev/lang-core`](https://github.com/thesysdev/openui/tree/main/packages/lang-core) 处理提示词与解析，或使用 [Vue](/docs/api-reference/vue-lang)、[Svelte](/docs/api-reference/svelte-lang)、[Angular](/docs/api-reference/angular-lang) 绑定。
 
-## Core
+## 核心
 
 <Cards>
   <Card
     title="@openuidev/lang-core"
     href="https://github.com/thesysdev/openui/tree/main/packages/lang-core"
   >
-    Framework-agnostic parser, prompt generation, and runtime for OpenUI Lang. Docs on GitHub.
+    不依赖特定框架的解析器、提示词生成与 OpenUI Lang 运行时。文档见 GitHub。
   </Card>
 </Cards>
 
-## Renderers
+## 渲染器
 
 <Cards>
   <Card title="@openuidev/react-lang" href="/docs/api-reference/react-lang">
-    Define component libraries, generate prompts, and render streamed OpenUI Lang in React.
+    定义组件库、生成提示词，并在 React 中渲染流式的 OpenUI Lang。
   </Card>
   <Card title="@openuidev/vue-lang" href="/docs/api-reference/vue-lang">
-    Vue 3 bindings to define components and render streamed OpenUI Lang.
+    Vue 3 绑定，用于定义组件并渲染流式的 OpenUI Lang。
   </Card>
   <Card title="@openuidev/svelte-lang" href="/docs/api-reference/svelte-lang">
-    Svelte 5 bindings to define components and render streamed OpenUI Lang.
+    Svelte 5 绑定，用于定义组件并渲染流式的 OpenUI Lang。
   </Card>
   <Card title="@openuidev/angular-lang" href="/docs/api-reference/angular-lang">
-    Angular bindings to define components and render streamed OpenUI Lang.
+    Angular 绑定，用于定义组件并渲染流式的 OpenUI Lang。
   </Card>
 </Cards>
 
-## Chat
+## 聊天
 
 <Cards>
   <Card title="@openuidev/react-headless" href="/docs/api-reference/react-headless">
-    Chat state, thread hooks, and stream adapters, with no UI.
+    聊天状态、会话 Hook 与流式适配器，不含任何 UI。
   </Card>
   <Card title="@openuidev/react-ui" href="/docs/api-reference/react-ui">
-    `AgentInterface`, a ready-made chat surface with thread history.
+    `AgentInterface`，开箱即用的聊天界面，带会话历史。
   </Card>
 </Cards>
 
-## Agent integrations
+## 智能体集成
 
 <Cards>
   <Card title="@openuidev/assistant-ui" href="/docs/api-reference/assistant-ui">
-    OpenUI tool renderers and model instructions for assistant-ui apps.
+    为 assistant-ui 应用提供 OpenUI 工具渲染器与模型指令。
   </Card>
   <Card title="@openuidev/langchain" href="/docs/api-reference/langchain">
-    Relay LangChain and LangGraph agent streams to an OpenUI frontend.
+    将 LangChain 与 LangGraph 智能体的流式输出转发到 OpenUI 前端。
   </Card>
   <Card title="@openuidev/a2ui" href="/docs/api-reference/a2ui">
-    A2UI v1.0 client that uses OpenUI Lang for component payloads.
+    使用 OpenUI Lang 作为组件载荷的 A2UI v1.0 客户端。
   </Card>
 </Cards>
 
-## Chat platforms
+## 聊天平台
 
 <Cards>
   <Card title="@openuidev/channels" href="/docs/api-reference/channels">
-    Native, interactive cards for Slack, Microsoft Teams, Telegram, and WhatsApp.
+    为 Slack、Microsoft Teams、Telegram 与 WhatsApp 提供原生交互式卡片。
   </Card>
 </Cards>
 
-## Server
+## 服务端
 
 <Cards>
   <Card title="@openuidev/server" href="/docs/api-reference/server">
-    Autofix and conversation history for OpenUI Gateway.
+    为 OpenUI Gateway 提供自动修复与会话历史。
   </Card>
 </Cards>
 
-## Component libraries
+## 组件库
 
 <Cards>
   <Card title="@openuidev/react-email" href="/docs/api-reference/react-email">
-    Email components and prompt options for model-generated emails.
+    邮件组件与提示词选项，用于模型生成的邮件。
   </Card>
 </Cards>
 
-## Tooling
+## 工具
 
 <Cards>
   <Card title="@openuidev/cli" href="/docs/api-reference/cli">
-    Scaffold apps, generate prompts and library specs, and deploy.
+    脚手架搭建应用、生成提示词与组件库规范，并执行部署。
   </Card>
   <Card title="@openuidev/devtools" href="/docs/api-reference/devtools">
-    Development-only widget that shows captured errors and stack traces.
+    仅在开发环境使用的调试组件，展示捕获的错误与堆栈跟踪。
   </Card>
   <Card
     title="@openuidev/browser-bundle"
     href="https://github.com/thesysdev/openui/tree/main/packages/browser-bundle"
   >
-    Script-tag bundle for CDN, iframe, and no-build embeds. Docs on GitHub.
+    通过 script 标签引入的打包产物，适用于 CDN、iframe 与免构建嵌入场景。文档见 GitHub。
   </Card>
 </Cards>
