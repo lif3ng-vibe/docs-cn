@@ -29,7 +29,7 @@
 | B3 | agent/ 16 篇（该批的 api-reference 5 篇 / blog 1 篇仅锚点回修波及，未翻译） | ✅ 3a7b17ed |
 | B4 | build-agents/ 13 篇 | ✅ 3a7b17ed |
 | B5 | gateway/ 15 篇译文（api/ 下无 index 页，实测 15 mdx；映射 38 处） | ✅ 58af3630 |
-| B6 | dashboards/ 14 篇 + reliability/ 4 篇（映射 99 处，存 b6/dashboards/ + b6/reliability/） | ✅ commit见git log |
+| B6 | dashboards/ 14 篇 + reliability/ 4 篇（映射 99 处，存 b6/dashboards/ + b6/reliability/） | ✅ 6a021ad3 |
 | B7 | api-reference/ 15 篇全量（续跑核对：cli/react/vue/angular/svelte-lang 实为锚点波及未译） | ⬜ |
 | B8 | cookbooks/ 3 篇 + demos/ 1 篇 + blog/ 12 篇全量（how-claude-dashboards-work 同为锚点波及未译） | ⬜ |
 | B9 | 营销页 TSX（home/pricing/cloud/champions/dashboards/openclaw-os/appless/labs/oui-1）+ UI 文案（navbar/footer/搜索/复制反馈）+ benchmarks 4 页 + demo-unavailable/debug | ⬜ |
