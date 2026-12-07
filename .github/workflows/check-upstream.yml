@@ -54,6 +54,7 @@ on:
           - app-store-compliance
           - ag-ui
           - opensre
+          - openui
           # CHECK_SITE_OPTIONS:END
 
 concurrency:

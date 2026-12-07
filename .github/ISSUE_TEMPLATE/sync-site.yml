@@ -54,6 +54,7 @@ body:
         - app-store-compliance
         - ag-ui
         - opensre
+        - openui
         # SYNC_SITE_OPTIONS:END
     validations:
       required: true
