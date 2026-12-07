@@ -20,14 +20,14 @@ export function TweetWallStats() {
         <GitHubMark size={16} />
         <span className={styles.statText}>
           <span className={styles.statNumber}>{stars.toLocaleString()}</span>{" "}
-          <span className={styles.statLabel}>stars</span>
+          <span className={styles.statLabel}>颗 Star</span>
         </span>
       </span>
       <span className={styles.statChip}>
         <NpmMark />
         <span className={styles.statText}>
           <span className={styles.statNumber}>13M+</span>{" "}
-          <span className={styles.statLabel}>downloads across all packages</span>
+          <span className={styles.statLabel}>全包累计下载量</span>
         </span>
       </span>
     </div>

@@ -9,9 +9,9 @@ import styles from "./page.module.css";
    twice, short enough that it is gone by the time you scroll. */
 const NOTICE_MS = 4000;
 
-const SUCCESS = "You’re on the waitlist.";
-const OFFLINE = "Could not reach the server. Please try again.";
-const FALLBACK = "Something went wrong. Please try again.";
+const SUCCESS = "你已加入等待名单。";
+const OFFLINE = "无法连接服务器，请重试。";
+const FALLBACK = "出了点问题，请重试。";
 
 type Status = "idle" | "pending" | "done" | "error";
 
@@ -77,7 +77,7 @@ export function EarlyAccessForm() {
     <div className={styles.ctaGroup}>
       <form className={styles.emailForm} onSubmit={submit} noValidate>
         <label className={styles.emailLabel} htmlFor={inputId}>
-          Work email
+          工作邮箱
         </label>
         <input
           id={inputId}
@@ -86,7 +86,7 @@ export function EarlyAccessForm() {
           name="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          placeholder="Enter your work email"
+          placeholder="输入你的工作邮箱"
           autoComplete="email"
           required
         />
@@ -95,12 +95,12 @@ export function EarlyAccessForm() {
         <button
           className={`${bevel.button} ${bevel.primary} ${styles.emailSubmit}`}
           type="submit"
-          aria-label="Join waitlist"
+          aria-label="加入等待名单"
           /* Guards the double-submit; the label does not change, so the control
              keeps its width while the request is in flight. */
           disabled={status === "pending"}
         >
-          <span className={`${bevel.label} ${styles.emailSubmitText}`}>Join waitlist</span>
+          <span className={`${bevel.label} ${styles.emailSubmitText}`}>加入等待名单</span>
           <span className={bevel.badge} aria-hidden="true">
             <ArrowRight size={16} weight="bold" />
           </span>

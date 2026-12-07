@@ -39,7 +39,7 @@ const TYPES: {
      2,153 fixed: the cards' figures. */
   {
     code: "truncated-stream",
-    what: "Responses ended without a completion signal",
+    what: "响应在完成信号出现前就结束了",
     Icon: CircleAlert,
     count: 742,
     recovered: 0,
@@ -47,7 +47,7 @@ const TYPES: {
   },
   {
     code: "type-mismatch",
-    what: "Values failed the component schema",
+    what: "数值未通过组件 schema 校验",
     Icon: Shapes,
     count: 712,
     recovered: 705,
@@ -55,7 +55,7 @@ const TYPES: {
   },
   {
     code: "unknown-component",
-    what: "Output referenced unregistered components",
+    what: "输出引用了未注册的组件",
     Icon: Puzzle,
     count: 486,
     recovered: 481,
@@ -63,7 +63,7 @@ const TYPES: {
   },
   {
     code: "orphaned",
-    what: "Statements never reached the root",
+    what: "语句从未到达根节点",
     Icon: Unlink,
     count: 418,
     recovered: 414,
@@ -71,7 +71,7 @@ const TYPES: {
   },
   {
     code: "missing-prop",
-    what: "Cards rendered without a required title",
+    what: "Card 渲染时缺少必需的 title",
     Icon: SquareDashed,
     count: 326,
     recovered: 323,
@@ -79,7 +79,7 @@ const TYPES: {
   },
   {
     code: "null-required",
-    what: "Required props came back null",
+    what: "必需的 props 返回了 null",
     Icon: Ban,
     count: 232,
     recovered: 230,
@@ -87,7 +87,7 @@ const TYPES: {
   },
   {
     code: "rate-limited",
-    what: "Requests hit an account limit",
+    what: "请求触发了账户限额",
     Icon: CircleAlert,
     count: 204,
     recovered: 0,
@@ -95,7 +95,7 @@ const TYPES: {
   },
   {
     code: "provider-unavailable",
-    what: "The provider answered 503",
+    what: "提供商返回了 503",
     Icon: ServerCrash,
     count: 168,
     recovered: 0,
@@ -103,7 +103,7 @@ const TYPES: {
   },
   {
     code: "context-overflow",
-    what: "The prompt ran past the context window",
+    what: "提示词超出了上下文窗口",
     Icon: Layers,
     count: 94,
     recovered: 0,
@@ -244,28 +244,28 @@ const STATS: {
   data: number[];
 }[] = [
   {
-    label: "Total requests",
+    label: "总请求数",
     value: fmt(TOTAL),
     rate: "18.4%",
     tone: "neutral",
     data: TOTAL_SERIES,
   },
   {
-    label: "Non-recoverable",
+    label: "不可恢复",
     value: fmt(FAILED),
     rate: pct(FAILED, TOTAL),
     tone: "failed",
     data: FAILED_SERIES,
   },
   {
-    label: "Recoverable",
+    label: "可恢复",
     value: fmt(RECOVERABLE),
     rate: pct(RECOVERABLE, TOTAL),
     tone: "recoverable",
     data: RECOVERABLE_SERIES,
   },
   {
-    label: "Recovered",
+    label: "已恢复",
     value: fmt(RECOVERED),
     rate: pct(RECOVERED, RECOVERABLE),
     tone: "recovered",
@@ -305,19 +305,19 @@ export function MonitorDashboard({ bare = false }: { bare?: boolean }) {
           how many Autofix recovered and at what rate, and the split. */}
       <div className={styles.panel}>
         <div className={styles.panelHead}>
-          <span className={styles.panelTitle}>Error types</span>
+          <span className={styles.panelTitle}>错误类型</span>
           <span className={styles.segments}>
-            <span data-active="">All</span>
-            <span>Recoverable</span>
-            <span>Non-recoverable</span>
+            <span data-active="">全部</span>
+            <span>可恢复</span>
+            <span>不可恢复</span>
           </span>
         </div>
         <div className={styles.typesHead}>
-          <span>Type</span>
-          <span data-col="trend">Last 30 days</span>
-          <span data-col="num">Errors</span>
-          <span data-col="num">Recovered</span>
-          <span data-col="rate">Rate</span>
+          <span>类型</span>
+          <span data-col="trend">近 30 天</span>
+          <span data-col="num">错误数</span>
+          <span data-col="num">已恢复</span>
+          <span data-col="rate">比率</span>
           <span />
         </div>
         <ul className={styles.types}>

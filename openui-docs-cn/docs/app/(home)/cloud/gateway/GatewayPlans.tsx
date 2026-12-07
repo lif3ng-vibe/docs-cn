@@ -7,7 +7,7 @@ import { GATEWAY_PLANS } from "./gateway-plans";
 import details from "./GatewayPlans.module.css";
 import styles from "./sections.module.css";
 
-const STRIP = ["Free models", "Zero data retention"];
+const STRIP = ["免费模型", "零数据保留"];
 const formatPrice = (price: number) =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -41,14 +41,14 @@ export function GatewayPlans({ detailed = false }: { detailed?: boolean }) {
             className={styles.billingToggle}
             type="button"
             role="switch"
-            aria-label="Annual billing"
+            aria-label="按年计费"
             aria-checked={annualBilling}
             onClick={() => setAnnualBilling((current) => !current)}
           >
             <span className={styles.billingTrack} aria-hidden="true" />
-            <span>Annual billing</span>
+            <span>按年计费</span>
           </button>
-          <span className={styles.billingSaving}>Save up to 20%</span>
+          <span className={styles.billingSaving}>最高可省 20%</span>
         </div>
         <ul className={styles.priceStrip}>
           {STRIP.map((item) => (
@@ -58,10 +58,10 @@ export function GatewayPlans({ detailed = false }: { detailed?: boolean }) {
       </div>
       <div className={styles.pricingPanel}>
         <p className={styles.pricingCaption} aria-live="polite">
-          Gateway plans.{" "}
+          Gateway 套餐。{" "}
           {annualBilling
-            ? "Annual billing selected; prices shown per month."
-            : "Monthly billing selected."}
+            ? "已选择按年计费；价格按月显示。"
+            : "已选择按月计费。"}
         </p>
         <div className={`${styles.planGrid} ${detailed ? details.grid : ""}`}>
           {GATEWAY_PLANS.map((plan) => {
@@ -82,11 +82,11 @@ export function GatewayPlans({ detailed = false }: { detailed?: boolean }) {
                     {plan.name}
                   </h3>
                   <span className={`${styles.planPrice} ${detailed ? details.price : ""}`}>
-                    {price === null ? "Custom" : price === 0 ? "$0" : `${formatPrice(price)}/mo`}
+                    {price === null ? "定制" : price === 0 ? "$0" : `${formatPrice(price)}/月`}
                   </span>
                   {price !== null && price > 0 ? (
                     <span className={detailed ? details.cadence : styles.pricingCaption}>
-                      {annualBilling ? `${formatPrice(price * 12)} annually` : "Billed monthly"}
+                      {annualBilling ? `${formatPrice(price * 12)} /年` : "按月计费"}
                     </span>
                   ) : detailed ? (
                     <span className={details.cadence} aria-hidden="true">
@@ -98,7 +98,7 @@ export function GatewayPlans({ detailed = false }: { detailed?: boolean }) {
                   <>
                     <ul className={details.features}>
                       <li className={details.featureIntro}>
-                        <span>{plan.name === "Free" ? "Includes" : plan.features[0]}</span>
+                        <span>{plan.name === "Free" ? "包含" : plan.features[0]}</span>
                       </li>
                       {plan.features.slice(plan.name === "Free" ? 0 : 1).map((feature) => (
                         <li key={feature}>
@@ -123,15 +123,15 @@ export function GatewayPlans({ detailed = false }: { detailed?: boolean }) {
                 ) : (
                   <dl className={styles.planFeatures}>
                     <div>
-                      <dt>API calls/month</dt>
+                      <dt>API 调用/月</dt>
                       <dd>{plan.calls}</dd>
                     </div>
                     <div>
-                      <dt>Overage</dt>
+                      <dt>超额部分</dt>
                       <dd>{plan.overage}</dd>
                     </div>
                     <div>
-                      <dt>Includes</dt>
+                      <dt>包含</dt>
                       <dd>{plan.note}</dd>
                     </div>
                   </dl>

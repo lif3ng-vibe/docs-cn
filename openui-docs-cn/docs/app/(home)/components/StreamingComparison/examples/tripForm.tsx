@@ -17,47 +17,47 @@ import type { ComparisonExample } from "../types";
 /* Forms: "Help me plan my next vacation" (from the cloud demo's starters).
    Plain text asks a list of questions; OpenUI asks with a form. */
 export const TRIP_FORM: ComparisonExample = {
-  prompt: "Help me plan my next vacation",
+  prompt: "帮我规划下一次度假",
   left: {
-    label: "Without",
+    label: "不使用",
     follow: true,
     blocks: [
-      { type: "heading", text: "Let's Plan Your Vacation" },
+      { type: "heading", text: "让我们规划你的度假" },
       {
         type: "paragraph",
-        text: "I'd be happy to help you plan your next vacation! To give you the best recommendations, I'll need a few details first. Could you answer the following questions?",
+        text: "很乐意帮你规划下一次度假！为了给出最合适的建议，我需要先了解一些细节。你能回答下面几个问题吗？",
       },
       {
         type: "bullets",
         items: [
-          "Where would you like to go? Do you have a specific destination in mind, or should I suggest some options?",
-          "When are you planning to travel, and for how many days?",
-          "How many people will be travelling, and will there be any children?",
-          "What is your approximate budget per person, including flights and accommodation?",
-          "What kind of experiences are you interested in — for example beaches, food, culture, adventure, nightlife or relaxation?",
-          "Do you have any preferences for accommodation, such as hotels, resorts, or rentals?",
+          "你想去哪里？心中有明确的目的地，还是需要我推荐几个选择？",
+          "你计划什么时候出发，玩几天？",
+          "同行有几个人？有没有小孩？",
+          "每人预算大概多少（含机票和住宿）？",
+          "你对哪类体验感兴趣——比如海滩、美食、文化、探险、夜生活或休闲放松？",
+          "住宿有什么偏好吗，比如酒店、度假村或民宿短租？",
         ],
       },
       {
         type: "paragraph",
-        text: "Once you reply with these details, I'll put together a suggested itinerary with places to stay, things to do and an estimated budget for your trip.",
+        text: "等你回复这些信息后，我会整理一份建议行程，包含住宿地点、游玩项目和整趟旅行的预算估算。",
       },
     ],
   },
   right: {
-    label: "With OpenUI",
+    label: "使用 OpenUI",
     blocks: [
-      { type: "heading", text: "Plan your next vacation" },
-      { type: "muted", text: "Tell me a little about the trip and I'll build the itinerary." },
+      { type: "heading", text: "规划你的下一次度假" },
+      { type: "muted", text: "告诉我一些旅行偏好，我来帮你排出行程。" },
       {
         type: "form",
-        submit: "Plan my trip",
-        secondary: "Save for later",
+        submit: "规划我的行程",
+        secondary: "稍后保存",
         fields: [
-          { kind: "section", label: "Trip" },
+          { kind: "section", label: "行程" },
           {
             kind: "tags",
-            label: "Destinations",
+            label: "目的地",
             tags: [
               {
                 label: "Lisbon",
@@ -70,20 +70,20 @@ export const TRIP_FORM: ComparisonExample = {
                 icon: <Wine aria-hidden />,
               },
             ],
-            placeholder: "Add a city…",
+            placeholder: "添加城市…",
           },
           {
             kind: "row",
             fields: [
               {
                 kind: "text",
-                label: "Check-in",
+                label: "入住",
                 value: "Tue, May 12",
                 icon: <CalendarDays aria-hidden />,
               },
               {
                 kind: "text",
-                label: "Check-out",
+                label: "退房",
                 value: "Mon, May 18",
                 icon: <CalendarDays aria-hidden />,
               },
@@ -92,11 +92,11 @@ export const TRIP_FORM: ComparisonExample = {
           {
             kind: "row",
             fields: [
-              { kind: "stepper", label: "Adults", value: 2 },
-              { kind: "stepper", label: "Children", value: 0 },
+              { kind: "stepper", label: "成人", value: 2 },
+              { kind: "stepper", label: "儿童", value: 0 },
             ],
           },
-          { kind: "section", label: "Preferences" },
+          { kind: "section", label: "偏好" },
           {
             kind: "row",
             columns: "minmax(0, 1fr) auto",
@@ -105,34 +105,34 @@ export const TRIP_FORM: ComparisonExample = {
             fields: [
               {
                 kind: "chips",
-                label: "Interests",
+                label: "兴趣",
                 options: [
-                  { label: "Food", icon: <UtensilsCrossed aria-hidden /> },
-                  { label: "Culture", icon: <Landmark aria-hidden /> },
-                  { label: "Beaches", icon: <Waves aria-hidden /> },
-                  { label: "Nightlife", icon: <Martini aria-hidden /> },
-                  { label: "Hiking", icon: <Mountain aria-hidden /> },
-                  { label: "Relaxing", icon: <Sun aria-hidden /> },
+                  { label: "美食", icon: <UtensilsCrossed aria-hidden /> },
+                  { label: "文化", icon: <Landmark aria-hidden /> },
+                  { label: "海滩", icon: <Waves aria-hidden /> },
+                  { label: "夜生活", icon: <Martini aria-hidden /> },
+                  { label: "徒步", icon: <Mountain aria-hidden /> },
+                  { label: "放松", icon: <Sun aria-hidden /> },
                 ],
-                selected: ["Food", "Culture"],
+                selected: ["美食", "文化"],
                 columns: 3,
               },
               {
                 kind: "tiles",
-                label: "Stay",
+                label: "住宿",
                 options: [
-                  { label: "Boutique hotel", icon: <BedDouble aria-hidden /> },
-                  { label: "Apartment", icon: <Building2 aria-hidden /> },
-                  { label: "Resort", icon: <TreePalm aria-hidden /> },
+                  { label: "精品酒店", icon: <BedDouble aria-hidden /> },
+                  { label: "公寓", icon: <Building2 aria-hidden /> },
+                  { label: "度假村", icon: <TreePalm aria-hidden /> },
                 ],
-                selected: ["Boutique hotel", "Apartment"],
+                selected: ["精品酒店", "公寓"],
               },
             ],
           },
-          { kind: "section", label: "Budget" },
+          { kind: "section", label: "预算" },
           {
             kind: "range",
-            label: "Budget per person",
+            label: "每人预算",
             info: true,
             value: "$1,000 – $2,500",
             from: 0.2,

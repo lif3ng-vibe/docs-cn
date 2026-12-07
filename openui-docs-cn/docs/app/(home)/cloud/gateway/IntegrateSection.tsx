@@ -3,18 +3,18 @@ import styles from "./sections.module.css";
 
 const STEPS: CloudIntegrationStep[] = [
   {
-    title: "Generate an API key",
-    description: "Create a Gateway key in the OpenUI console.",
+    title: "生成 API 密钥",
+    description: "在 OpenUI 控制台创建一个 Gateway 密钥。",
     href: "https://console.thesys.dev/keys",
   },
   {
-    title: "Update your base URL and model",
+    title: "更新你的 base URL 和模型",
     description:
-      "Use the Gateway endpoint as your base URL and choose any provider/model identifier.",
+      "把 Gateway 端点用作你的 base URL，并选择任意供应商/模型标识符。",
   },
   {
-    title: "Enable Gateway in your prompt",
-    description: "Include your component schema so Gateway can validate each response.",
+    title: "在提示词中启用 Gateway",
+    description: "带上你的组件 schema，让 Gateway 能校验每个响应。",
   },
 ];
 
@@ -37,16 +37,16 @@ export function IntegrateSection() {
       <CloudIntegrationSetup
         title={
           <>
-            Adopt it by changing
-            <br className={styles.adoptionTitleBreak} /> your base URL
+            只需更改
+            <br className={styles.adoptionTitleBreak} /> base URL 即可接入
           </>
         }
         titleId="gateway-integrate"
         steps={STEPS}
         code={GATEWAY_EXAMPLE}
         highlightLines={[2, 6, 8]}
-        codeLabel="OpenUI Gateway client configuration"
-        action={{ label: "Read integration guide", href: "/docs/gateway/generate-openui-lang" }}
+        codeLabel="OpenUI Gateway 客户端配置"
+        action={{ label: "阅读集成指南", href: "/docs/gateway/generate-openui-lang" }}
         titleSize="medium"
       />
     </section>

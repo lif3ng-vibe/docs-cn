@@ -15,7 +15,7 @@ export const heroStyles = styles;
 
 // CTAs
 const primaryCTA = "pnpx @openuidev/cli@latest create";
-const secondaryCTA = "Try Playground";
+const secondaryCTA = "试用 Playground";
 const openclawOsHref = "/openclaw-os";
 
 // Package-manager runners for the desktop install-command dropdown. The pill
@@ -146,7 +146,7 @@ export function NpmButton({
         role="status"
         aria-live="polite"
       >
-        Copied. Paste in your terminal to install.
+        已复制。粘贴到终端即可安装。
       </div>
     </div>
   );
@@ -198,7 +198,7 @@ export function CommandDropdownButton({
         <div
           className={styles.commandMenuCard}
           role="menu"
-          aria-label="Copy the install command for another package manager"
+          aria-label="复制其他包管理器的安装命令"
         >
           <div className={styles.commandMenuHighlight} aria-hidden="true" />
           {variants.map((variant) => (
@@ -241,7 +241,7 @@ function CommandTabs({
   if (!secondaryCommand) return null;
 
   return (
-    <div className={styles.commandTabs} role="tablist" aria-label="Install platform">
+    <div className={styles.commandTabs} role="tablist" aria-label="安装平台">
       {PLATFORMS.map(({ id, label, Logo }) => {
         const isActive = platform === id;
         return (
@@ -282,14 +282,14 @@ function MobilePlaygroundButton({ className = "" }: { className?: string }) {
       className={`${styles.mobilePlaygroundButton} ${className}`.trim()}
       arrow={<TrailingArrow />}
     >
-      <span className={styles.mobilePlaygroundLabel}>Try Demo</span>
+      <span className={styles.mobilePlaygroundLabel}>查看演示</span>
     </PillLink>
   );
 }
 
 export function DesktopGithubButton({
   href,
-  label = "Star us on GitHub",
+  label = "在 GitHub 上给我们加星",
   className = "",
 }: {
   href: string;
@@ -606,7 +606,7 @@ function MobileHero({
               />
               <img
                 src={mobileHeroImage}
-                alt={mobileImageAlt ?? "OpenUI mobile hero preview"}
+                alt={mobileImageAlt ?? "OpenUI 移动端首屏预览"}
                 width={naturalWidth}
                 height={naturalHeight}
                 className={styles.mobileIllustrationImage}
@@ -674,7 +674,7 @@ function PreviewImage({
               />
               <img
                 src={desktopHeroImage}
-                alt={desktopImageAlt ?? "OpenUI desktop hero preview"}
+                alt={desktopImageAlt ?? "OpenUI 桌面端首屏预览"}
                 width={desktopImageWidth ?? DESKTOP_HERO_IMAGE.width}
                 height={desktopImageHeight ?? DESKTOP_HERO_IMAGE.height}
                 className={styles.previewImage}
@@ -701,8 +701,8 @@ export function Tagline({ children, compact }: { children?: ReactNode; compact?:
         <p className={`${styles.tagline} ${compact ? styles.taglineCompact : ""}`.trim()}>
           {children ?? (
             <>
-              An open source toolkit to make your <br className={styles.taglineBreak} />
-              AI agents respond with your UI.
+              一套开源工具包，让你的 <br className={styles.taglineBreak} />
+              AI 智能体用你自己的 UI 做出响应。
             </>
           )}
         </p>
@@ -717,7 +717,7 @@ export function Tagline({ children, compact }: { children?: ReactNode; compact?:
 
 export function HeroSection({
   title = "OpenUI",
-  subtitle = "The Open Standard for Generative UI",
+  subtitle = "生成式 UI（generative UI）的开放标准",
   command = primaryCTA,
   commandLabel,
   secondaryCommand,

@@ -12,38 +12,38 @@ import styles from "./sections.module.css";
 const STACK_FEATURES: GridFeature[] = [
   {
     icon: "chart",
-    title: "Provider pricing",
-    description: "Tokens are billed at provider rates, with no Gateway markup.",
+    title: "供应商定价",
+    description: "Token 按供应商费率计费，Gateway 不加价。",
   },
   {
     icon: "cloud",
-    title: "SDK support",
-    description: "Chat Completions and Responses endpoints work with your existing SDKs.",
+    title: "SDK 支持",
+    description: "Chat Completions 与 Responses 端点兼容你现有的 SDK。",
   },
   {
     icon: "key",
-    title: "Bring your own keys",
+    title: "自带密钥",
     description:
-      "Use your existing OpenAI, Anthropic, or Google Vertex credentials and commitments.",
+      "沿用你现有的 OpenAI、Anthropic 或 Google Vertex 凭证与合约用量。",
   },
   {
     icon: "handshake",
-    title: "Works with other gateways",
-    description: "Run Gateway behind any OpenAI-compatible gateway, including Portkey.",
+    title: "兼容其他网关",
+    description: "Gateway 可运行在任何 OpenAI 兼容网关（包括 Portkey）之后。",
   },
   {
     icon: "database",
-    title: "Keep your cache",
-    description: "Add Gateway without changing your upstream cache configuration.",
+    title: "保留你的缓存",
+    description: "接入 Gateway 无需改动你上游的缓存配置。",
   },
   {
     icon: "signal",
-    title: "Broad model support",
+    title: "广泛的模型支持",
     description: (
       <>
-        Use any model through one OpenAI-compatible API.{" "}
-        <ExternalTextLink href="/docs/gateway/models">View routing</ExternalTextLink>
-        {"."}
+        通过一个 OpenAI 兼容 API 使用任何模型。{" "}
+        <ExternalTextLink href="/docs/gateway/models">查看路由</ExternalTextLink>
+        {"。"}
       </>
     ),
   },
@@ -66,13 +66,12 @@ export function RepairSection() {
       <div className={styles.sectionLockup}>
         <div>
           <h2 id="gateway-repair" className={styles.heading}>
-            Fix invalid output before users see it
+            在用户看到之前，先修好无效输出
           </h2>
         </div>
         <p className={styles.lead}>
-          Every response is validated against your component library. Invalid ones are repaired in
-          the streaming path. Over {Math.floor(100 - production.userVisibleShare)}% render
-          successfully.
+          每个响应都会对照你的组件库做校验，无效响应在流式路径中就地修复。超过{" "}
+          {Math.floor(100 - production.userVisibleShare)}% 能成功渲染。
         </p>
       </div>
 
@@ -94,7 +93,7 @@ export function RepairSection() {
             <span className={styles.quoteLogo}>
               <Image
                 src="/docs-cn/openui/logos/entelligence-mark.svg"
-                alt="Entelligence logo"
+                alt="Entelligence 标志"
                 width={32}
                 height={32}
               />
@@ -102,7 +101,7 @@ export function RepairSection() {
             <span className={styles.quoteCompany}>Entelligence</span>
           </a>{" "}
           <span className={styles.quoteCopy}>
-            uses Gateway to catch invalid model output and keep Ask Ellie dependable in production.
+            使用 Gateway 拦截无效的模型输出，让 Ask Ellie 在生产环境中始终可靠。
           </span>
         </p>
       </aside>

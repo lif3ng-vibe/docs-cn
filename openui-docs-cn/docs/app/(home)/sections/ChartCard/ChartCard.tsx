@@ -7,10 +7,10 @@ import styles from "./ChartCard.module.css";
    One component per line of that answer (Card, StatCard, BarChart, Button),
    drawn by hand and monochrome, with hover on the bars so it reads as live UI. */
 const REGIONS = [
-  { name: "N. America", sales: 6.1 },
-  { name: "Europe", sales: 4.35 },
-  { name: "APAC", sales: 3.91 },
-  { name: "LATAM", sales: 1.83 },
+  { name: "北美", sales: 6.1 },
+  { name: "欧洲", sales: 4.35 },
+  { name: "亚太", sales: 3.91 },
+  { name: "拉美", sales: 1.83 },
 ];
 
 export function ChartCard() {
@@ -19,12 +19,12 @@ export function ChartCard() {
   return (
     <div className={styles.card}>
       <div className={styles.kpi}>
-        <span className={styles.kpiLabel}>Total sales</span>
+        <span className={styles.kpiLabel}>总销售额</span>
         <span className={styles.kpiValue}>$16.19M</span>
         <span className={styles.kpiDelta}>+10.7%</span>
       </div>
       <div className={styles.cardHead}>
-        <span className={styles.cardTitle}>Sales by region</span>
+        <span className={styles.cardTitle}>各区域销售额</span>
       </div>
       <div className={styles.chart}>
         {REGIONS.map((region, index) => (
@@ -46,7 +46,7 @@ export function ChartCard() {
         ))}
       </div>
       <button type="button" className={styles.action}>
-        Break it down by channel
+        按渠道细分
       </button>
     </div>
   );

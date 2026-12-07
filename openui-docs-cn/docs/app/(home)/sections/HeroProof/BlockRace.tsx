@@ -15,8 +15,8 @@ const BLOCK_MS = 90;
 
 const NOTES: Record<FormatId, string> = {
   openui: "",
-  a2ui: "by Google",
-  jsonRender: "by Vercel",
+  a2ui: "来自 Google",
+  jsonRender: "来自 Vercel",
 };
 
 const BARS = FORMAT_ORDER.map((id) => ({
@@ -77,14 +77,14 @@ export function BlockRace() {
   return (
     <div ref={ref} className={styles.race}>
       <div className={styles.head}>
-        <span>Tokens per generation</span>
+        <span>每次生成的 Token 数</span>
         <button
           type="button"
           className={styles.replay}
           onClick={() => setRun((r) => r + 1)}
           disabled={!done}
-          aria-label="Replay"
-          title="Replay"
+          aria-label="重播"
+          title="重播"
         >
           <RotateCcw size={13} />
         </button>
@@ -103,18 +103,18 @@ export function BlockRace() {
                   {bar.label}
                   {bar.note && <span className={styles.note}> {bar.note}</span>}
                 </span>
-                <span className={styles.count}>{count.toLocaleString("en-US")} tokens</span>
+                <span className={styles.count}>{count.toLocaleString("en-US")} Token</span>
                 <span className={styles.status}>
                   {finished ? (
                     isOpenui ? (
                       <span className={styles.badge}>
-                        <Check size={11} strokeWidth={3} /> Ready first
+                        <Check size={11} strokeWidth={3} /> 最先就绪
                       </span>
                     ) : (
-                      <span className={styles.done}>Done</span>
+                      <span className={styles.done}>已完成</span>
                     )
                   ) : started ? (
-                    <span className={styles.working}>building…</span>
+                    <span className={styles.working}>生成中…</span>
                   ) : null}
                 </span>
               </div>
@@ -134,8 +134,7 @@ export function BlockRace() {
       </ol>
 
       <p className={styles.foot}>
-        Each block is {BLOCK_TOKENS} tokens. Averages over 46 prompts and 6 AI models, streamed at
-        the same speed.
+        每个方块代表 {BLOCK_TOKENS} 个 Token。取 46 条提示词、6 个 AI 模型的平均值，以相同速度流式播放。
       </p>
     </div>
   );

@@ -8,43 +8,41 @@ import styles from "./EnterpriseSection.module.css";
 const ENTERPRISE_FEATURES: GridFeature[] = [
   {
     icon: "shield",
-    title: "Enterprise-grade security",
-    description: "SOC 2, ISO 27001, and GDPR compliant.",
+    title: "企业级安全",
+    description: "符合 SOC 2、ISO 27001 与 GDPR 合规要求。",
   },
   {
     icon: "database",
-    title: "Zero data retention for training",
-    description: "Your data is never used to train models.",
+    title: "零训练数据留存",
+    description: "你的数据绝不会用于训练模型。",
   },
   {
     icon: "cloud",
-    title: "Flexible deployment options",
-    description: "Choose fully managed cloud or deployment in your own environment.",
+    title: "灵活的部署选项",
+    description: "可选择全托管云，或部署在你自己的环境中。",
   },
   {
     icon: "chart",
-    title: "Enterprise observability",
-    description:
-      "Monitor usage, latency, failures, and rendered output across teams and environments.",
+    title: "企业级可观测性",
+    description: "跨团队与跨环境监控用量、延迟、失败情况与渲染输出。",
   },
   {
     icon: "pulse",
-    title: "Enterprise support & reliability",
-    description: "SLAs, proactive monitoring, and 24/7 support.",
+    title: "企业级支持与可靠性",
+    description: "SLA 保障、主动监控与 7×24 小时支持。",
   },
   {
     icon: "handshake",
-    title: "Hands-on support & co-building",
-    description:
-      "Work directly with our team to design, build, and launch your production OpenUI experience.",
+    title: "深度支持与共建",
+    description: "与我们的团队直接协作，设计、构建并上线你的生产级 OpenUI 体验。",
   },
 ];
 
 export function EnterpriseSection({
-  title = "Built for production-scale enterprise use",
+  title = "为生产级企业场景而打造",
   titleId = "enterprise-section-title",
   features = ENTERPRISE_FEATURES,
-  linkLabel = "View trust centre",
+  linkLabel = "查看信任中心",
   className,
 }: {
   title?: string;

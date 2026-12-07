@@ -16,7 +16,7 @@ function captureBuildChatCliCopy(command: string) {
 }
 
 function SectionTitle() {
-  return <p className={styles.title}>Build a Generative UI chat in minutes</p>;
+  return <p className={styles.title}>几分钟搭好一个生成式 UI（generative UI）聊天应用</p>;
 }
 
 function CtaButton() {

@@ -163,11 +163,11 @@ export function UILibrariesSection() {
         <div className={styles.header}>
           <h2 className={styles.title}>
             <span className={styles.mobileOnly}>
-              Works with any UI library.
+              兼容任何 UI 组件库。
               <br />
-              Including yours.
+              包括你自己的。
             </span>
-            <span className={styles.desktopOnly}>Works with any UI library. Including yours.</span>
+            <span className={styles.desktopOnly}>兼容任何 UI 组件库，包括你自己的。</span>
           </h2>
         </div>
 

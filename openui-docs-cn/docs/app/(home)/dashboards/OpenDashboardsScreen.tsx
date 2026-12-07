@@ -23,26 +23,26 @@ const SIDEBAR = 200;
 const CHAT = 960;
 
 const NAV = [
-  { label: "Revenue", Icon: CircleDollarSign },
-  { label: "Sales", Icon: BriefcaseBusiness },
-  { label: "Marketing", Icon: Megaphone },
-  { label: "Conversion", Icon: Filter },
-  { label: "Retention", Icon: Repeat },
+  { label: "营收", Icon: CircleDollarSign },
+  { label: "销售", Icon: BriefcaseBusiness },
+  { label: "市场", Icon: Megaphone },
+  { label: "转化", Icon: Filter },
+  { label: "留存", Icon: Repeat },
 ];
 
 const KPIS = [
-  { label: "MRR", value: "$412.6K", delta: "+3.6%", base: "vs $398.2K" },
-  { label: "Net new MRR", value: "$14.4K", delta: "+28.6%", base: "vs $11.2K" },
-  { label: "Net revenue retention", value: "112.4%", delta: "+2.6 pts", base: "vs 109.8%" },
-  { label: "Logo churn", value: "1.8%", delta: "-0.5 pts", base: "vs 2.3%" },
+  { label: "MRR", value: "$412.6K", delta: "+3.6%", base: "对比 $398.2K" },
+  { label: "净新增 MRR", value: "$14.4K", delta: "+28.6%", base: "对比 $11.2K" },
+  { label: "净收入留存率", value: "112.4%", delta: "+2.6 pts", base: "对比 109.8%" },
+  { label: "客户流失率", value: "1.8%", delta: "-0.5 pts", base: "对比 2.3%" },
 ];
 
 /* Shares add to 100; the gauge and the legend read from the same rows. */
 const PLANS = [
-  { name: "Enterprise", share: 40.8, value: "$168.4K", tone: styles.s1 },
-  { name: "Business", share: 29.4, value: "$121.3K", tone: styles.s2 },
-  { name: "Team", share: 20.5, value: "$84.6K", tone: styles.s3 },
-  { name: "Starter", share: 9.3, value: "$38.3K", tone: styles.s4 },
+  { name: "企业版", share: 40.8, value: "$168.4K", tone: styles.s1 },
+  { name: "商业版", share: 29.4, value: "$121.3K", tone: styles.s2 },
+  { name: "团队版", share: 20.5, value: "$84.6K", tone: styles.s3 },
+  { name: "入门版", share: 9.3, value: "$38.3K", tone: styles.s4 },
 ];
 
 /* MRR by month, in $K, ending on November's $412.6K. */
@@ -99,7 +99,7 @@ export function OpenDashboardsScreen({
       viewBox={`0 0 ${W} ${visibleHeight}`}
       className={`${styles.screen} ${className}`}
       role="img"
-      aria-label="Open Dashboards showing a revenue dashboard built from Stripe and PostgreSQL, with the chat that asked for it"
+      aria-label="Open Dashboards 展示一个基于 Stripe 和 PostgreSQL 数据构建的营收仪表盘，以及生成它的那段对话"
     >
       <defs>
         <clipPath id="od-window">
@@ -127,7 +127,7 @@ export function OpenDashboardsScreen({
         <rect x={14} y={56} width={172} height={32} rx={8} className={styles.button} />
         <Plus x={74} y={65} width={14} height={14} className={styles.icon} />
         <text x={92} y={76} className={`${styles.text} ${styles.small}`}>
-          New
+          新建
         </text>
         {NAV.map(({ label, Icon }, i) => {
           const y = 104 + i * 36;
@@ -171,15 +171,15 @@ export function OpenDashboardsScreen({
         </text>
         <Plus x={424} y={22} width={12} height={12} className={styles.iconMuted} />
         <text x={440} y={32} className={`${styles.muted} ${styles.small}`}>
-          Add data source
+          添加数据源
         </text>
 
         {/* Board */}
         <text x={left} y={104} className={`${styles.text} ${styles.title}`}>
-          Revenue
+          营收
         </text>
         <text x={left} y={128} className={`${styles.muted} ${styles.small}`}>
-          November from Stripe and PostgreSQL
+          11 月数据，来自 Stripe 和 PostgreSQL
         </text>
 
         <rect x={left} y={148} width={right - left} height={92} rx={12} className={styles.card} />
@@ -214,7 +214,7 @@ export function OpenDashboardsScreen({
 
         <rect x={left} y={254} width={right - left} height={30} rx={8} className={styles.fill} />
         <text x={left + 14} y={274} className={`${styles.text} ${styles.label}`}>
-          Where revenue comes from
+          营收来源
         </text>
 
         {/* MRR by plan */}
@@ -227,10 +227,10 @@ export function OpenDashboardsScreen({
           className={styles.card}
         />
         <text x={left + 20} y={cardTop + 28} className={`${styles.text} ${styles.label}`}>
-          MRR by plan
+          各套餐 MRR
         </text>
         <text x={left + 20} y={cardTop + 46} className={`${styles.muted} ${styles.tiny}`}>
-          November · USD
+          11 月 · 美元
         </text>
         {gaugeArcs(gaugeCx, gaugeCy, 92).map((arc) => (
           <path key={arc.d} d={arc.d} className={`${styles.arc} ${arc.tone}`} />
@@ -293,14 +293,14 @@ export function OpenDashboardsScreen({
           y={cardTop + 28}
           className={`${styles.text} ${styles.label}`}
         >
-          MRR by month
+          逐月 MRR
         </text>
         <text
           x={left + cardW + cardGap + 20}
           y={cardTop + 46}
           className={`${styles.muted} ${styles.tiny}`}
         >
-          Last 12 months · USD thousands
+          近 12 个月 · 千美元
         </text>
         <rect
           x={left + cardW + cardGap + 20}
@@ -345,11 +345,11 @@ export function OpenDashboardsScreen({
         {/* The next section, starting below the fold */}
         <rect x={left} y={630} width={right - left} height={30} rx={8} className={styles.fill} />
         <text x={left + 14} y={650} className={`${styles.text} ${styles.label}`}>
-          How customers grow
+          客户如何增长
         </text>
         {[
-          { title: "Expansion by plan", sub: "Last 6 months · USD" },
-          { title: "Churned MRR", sub: "Last 6 months · USD" },
+          { title: "各套餐的扩张收入", sub: "近 6 个月 · 美元" },
+          { title: "流失 MRR", sub: "近 6 个月 · 美元" },
         ].map((card, i) => {
           const x = left + i * (cardW + cardGap);
           return (
@@ -371,14 +371,14 @@ export function OpenDashboardsScreen({
         <PanelRightClose x={983} y={21} width={14} height={14} className={styles.iconMuted} />
         <rect x={1010} y={62} width={174} height={50} rx={14} className={styles.fill} />
         <text x={1024} y={83} className={`${styles.text} ${styles.small}`}>
-          How was revenue this
+          这个月的营收
         </text>
         <text x={1024} y={100} className={`${styles.text} ${styles.small}`}>
-          month?
+          怎么样？
         </text>
         {[
-          { name: "Read Stripe", tone: styles.stripe, mark: "S" },
-          { name: "Read PostgreSQL", tone: styles.postgres, mark: "" },
+          { name: "读取 Stripe", tone: styles.stripe, mark: "S" },
+          { name: "读取 PostgreSQL", tone: styles.postgres, mark: "" },
         ].map((step, i) => {
           const y = 136 + i * 22;
           return (
@@ -404,7 +404,7 @@ export function OpenDashboardsScreen({
             </g>
           );
         })}
-        {["MRR grew $14.4K. New business", "and expansion more than", "covered churn."].map(
+        {["MRR 增长了 $14.4K，新签与", "增购带来的收入", "超过了流失。"].map(
           (line, i) => (
             <text key={line} x={976} y={196 + i * 18} className={`${styles.text} ${styles.small}`}>
               {line}
@@ -413,7 +413,7 @@ export function OpenDashboardsScreen({
         )}
         <rect x={976} y={708} width={208} height={38} rx={19} className={styles.input} />
         <text x={992} y={731} className={`${styles.faint} ${styles.small}`}>
-          Ask anything…
+          有什么想问的…
         </text>
         <circle cx={1165} cy={727} r={13} className={styles.send} />
         <ArrowUp x={1159} y={721} width={12} height={12} className={styles.sendIcon} />

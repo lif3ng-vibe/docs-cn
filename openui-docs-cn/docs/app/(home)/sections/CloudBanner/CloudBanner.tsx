@@ -56,7 +56,7 @@ export function CloudBanner() {
     <Link
       href="/cloud/gateway"
       className={`${styles.banner} ${open ? styles.open : ""}`.trim()}
-      aria-label="OpenUI Gateway: Catch and fix invalid output before users see it."
+      aria-label="OpenUI Gateway：在用户看到之前捕获并修复无效输出。"
     >
       <span className={styles.content}>
         <span className={styles.text}>
@@ -64,7 +64,7 @@ export function CloudBanner() {
             OpenUI Gateway
             <span className={styles.colon}>:</span>
           </span>{" "}
-          <span className={styles.rest}>Catch and fix invalid output before users see it</span>
+          <span className={styles.rest}>在用户看到之前捕获并修复无效输出</span>
         </span>
         <ArrowRight className={styles.chevron} size={18} strokeWidth={2.25} aria-hidden="true" />
       </span>

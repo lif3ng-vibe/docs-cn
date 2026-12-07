@@ -7,39 +7,39 @@ import {
 // Fork it and make it yours), and Rabi's New Marketing Pages document.
 const faqs: MarketingFaq[] = [
   {
-    question: "What is AppLess?",
+    question: "AppLess 是什么？",
     answer: [
-      "AppLess is an open-source experiment in a phone without apps. Describe a task and it generates a native interface. Tap a row, card, or button to generate the next screen.",
+      "AppLess 是一项关于“没有 App 的手机”的开源实验。描述一个任务，它就会生成原生界面；点按任意一行、一张卡片或一个按钮，即可生成下一屏。",
     ],
   },
   {
-    question: "Can it place orders, book trips, or send payments?",
+    question: "它能下单、订行程或付款吗？",
     answer: [
-      "Those actions are simulated. AppLess has no real service integrations behind them yet. Fork the project and connect your own tools to turn a generated screen into a working service.",
+      "这些操作都是模拟的，AppLess 背后还没有接入真实服务。你可以 fork 该项目并接入自己的工具，让生成的界面变成真正可用的服务。",
     ],
   },
   {
-    question: "Does OUI-1 run on my phone?",
+    question: "OUI-1 运行在我的手机上吗？",
     answer: [
-      "The native app connects to OUI-1 running on a GPU host through vLLM. The phone renders the interface; it does not run the model inside the app.",
+      "原生应用通过 vLLM 连接到运行在 GPU 主机上的 OUI-1。手机只负责渲染界面，模型并不在应用内运行。",
     ],
   },
   {
-    question: "Does AppLess use real information?",
+    question: "AppLess 会使用真实信息吗？",
     answer: [
-      "Optional web and image tools can bring real places, prices, news, and photos into screens. Without those tools, the model generates sample content. Actions remain simulated until you add integrations.",
+      "可选的网页与图片工具能把真实的地点、价格、新闻和照片带入界面；不启用这些工具时，模型会生成示例内容。在你接入集成之前，操作始终保持模拟状态。",
     ],
   },
   {
-    question: "Does it work on iOS and Android?",
+    question: "它能在 iOS 和 Android 上运行吗？",
     answer: [
-      "Yes. One component contract renders as Cupertino on iOS and Material 3 on Android. The same generated interface uses the native design system for each platform.",
+      "可以。同一套组件契约在 iOS 上渲染为 Cupertino 风格，在 Android 上渲染为 Material 3，同一份生成的界面会使用各平台的原生设计系统。",
     ],
   },
   {
-    question: "Can I customize it?",
+    question: "可以自定义吗？",
     answer: [
-      "Yes. AppLess is MIT licensed. Fork it, add components to its contract, and connect tools for your own data and actions. The README includes setup instructions and integration ideas.",
+      "可以。AppLess 采用 MIT 许可证。你可以 fork 该项目、在组件契约中添加组件，并接入工具以获得自己的数据和操作。README 中附有配置说明与集成思路。",
     ],
   },
 ];

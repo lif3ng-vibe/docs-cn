@@ -8,13 +8,13 @@ import styles from "./AgentPicker.module.css";
 
 /* What the button puts on the clipboard. A prompt to paste into an agent, not
    a shell command: it is copied verbatim, with nothing appended. */
-export const AGENT_SETUP_PROMPT = `Install the OpenUI skill with \`npx skills add thesysdev/skills\`. Ask me what I want to build and whether to start a new app or integrate OpenUI into my existing one, then use the skill to complete it.`;
+export const AGENT_SETUP_PROMPT = `用 \`npx skills add thesysdev/skills\` 安装 OpenUI skill。问我想构建什么，以及是新建一个应用还是把 OpenUI 集成到现有应用里，然后用这个 skill 完成它。`;
 
 /* The Gateway page's prompt: the same skill, pointed at Gateway. */
-export const GATEWAY_SETUP_PROMPT = `Install the OpenUI skill with \`npx skills add thesysdev/skills\`. Ask me whether to build a new app on OpenUI Gateway or move my existing app onto it, then use the skill to complete it.`;
+export const GATEWAY_SETUP_PROMPT = `用 \`npx skills add thesysdev/skills\` 安装 OpenUI skill。问我是要在 OpenUI Gateway 上新建应用，还是把现有应用迁移到 Gateway 上，然后用这个 skill 完成它。`;
 
 /* The Dashboards page's prompt: the same skill, pointed at live dashboards. */
-export const DASHBOARDS_SETUP_PROMPT = `Install the OpenUI skill with \`npx skills add thesysdev/skills\`. Ask me whether to build a new app with live dashboards (scaffold it with \`npx @openuidev/cli@latest create --example assistant-ui-dashboards\`) or add them to my existing one, then follow the skill's dashboards guide to complete it.`;
+export const DASHBOARDS_SETUP_PROMPT = `用 \`npx skills add thesysdev/skills\` 安装 OpenUI skill。问我是要新建一个带实时仪表盘的应用（用 \`npx @openuidev/cli@latest create --example assistant-ui-dashboards\` 生成脚手架），还是把仪表盘加到现有应用里，然后按照该 skill 的 dashboards 指南完成它。`;
 
 // The coding agents the prompt is written for; their marks ride along after
 // the label. `wideMark` is for marks drawn small in their own box, which need
@@ -64,7 +64,7 @@ export function AgentPicker({
   onCopy,
   runner = true,
   analyticsSource = "homepage_hero",
-  label = "Setup for agents",
+  label = "接入智能体",
 }: {
   command: string;
   className?: string;
@@ -120,7 +120,7 @@ export function AgentPicker({
         type="button"
         onClick={handleClick}
         className={`${styles.build} ${className}`.trim()}
-        aria-label="Copy the setup prompt for your coding agent"
+        aria-label="复制面向你的编码智能体的设置提示词"
         /* Drives the tooltip's copied message; the button itself holds still. */
         data-copied={copied || undefined}
       >
@@ -136,7 +136,7 @@ export function AgentPicker({
                   .replace(/\s+/g, " ")
                   .trim()}
                 src={agent.mark}
-                alt={`${agent.label} logo`}
+                alt={`${agent.label} 标志`}
                 width={14}
                 height={14}
               />
@@ -149,7 +149,7 @@ export function AgentPicker({
             <Copy className={styles.tipCopy} size={13} strokeWidth={2} />
             <CheckCheck className={styles.tipCheck} size={14} strokeWidth={2.5} />
           </span>
-          {copied ? "Paste prompt in agent" : "Copy prompt for agent"}
+          {copied ? "去智能体里粘贴提示词" : "复制智能体提示词"}
         </span>
       </button>
       {/* The hand-run pairing: the same shape as the agent button, with the
@@ -164,7 +164,7 @@ export function AgentPicker({
             aria-haspopup="menu"
             onClick={() => handleRunnerCopy("pnpx", "primary")}
           >
-            <span className={styles.label}>Build with</span>
+            <span className={styles.label}>使用</span>
             <span className={styles.runnerPill}>
               {/* Keyed, so a hovered row's runner slides in from below. */}
               <span key={hoveredRunner ?? "pnpx"} className={styles.runnerName}>
@@ -173,10 +173,10 @@ export function AgentPicker({
             </span>
           </button>
           <span className={styles.srOnly} role="status">
-            {copiedRunner ? `Copied ${copiedRunner} ${CLI_SPEC}` : ""}
+            {copiedRunner ? `已复制 ${copiedRunner} ${CLI_SPEC}` : ""}
           </span>
           <div className={styles.runnerMenu} onMouseLeave={() => setHoveredRunner(null)}>
-            <div className={styles.runnerCard} role="menu" aria-label="Copy the create command">
+            <div className={styles.runnerCard} role="menu" aria-label="复制 create 命令">
               {CLI_RUNNERS.map((runner) => (
                 <button
                   key={runner}
@@ -197,7 +197,7 @@ export function AgentPicker({
                     aria-hidden="true"
                   >
                     <Check size={12} strokeWidth={2.75} />
-                    Copied
+                    已复制
                   </span>
                 </button>
               ))}

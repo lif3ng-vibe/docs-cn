@@ -31,61 +31,61 @@ const DEMO = "https://zcal.co/t/thesys/demo";
 
 /* What the hero's last word cycles through. Each one is something Cloud
    does: Gateway and Autofix make output reliable and repair it as it streams. */
-const OUTCOMES = [{ label: "production ready" }, { label: "reliable" }, { label: "self-healing" }];
+const OUTCOMES = [{ label: "生产就绪" }, { label: "可靠" }, { label: "自我修复" }];
 
 /* What Cloud does, under the headline: the page's three beats in order. */
-const HERO_CHECKS = ["Monitor renders", "Autofix broken UI", "Debug failures"];
+const HERO_CHECKS = ["Monitor 监控渲染", "Autofix 修复破损 UI", "Debug 排查失败"];
 
 /* The eight questions a team asks before it turns on Monitor and Autofix:
    setup first, then how Autofix behaves, then what is seen and kept. */
 const FAQS: MarketingFaq[] = [
   {
-    question: "Do I need to install anything?",
+    question: "需要安装什么吗？",
     answer: [
-      "Not if you use Gateway. Otherwise, install @openuidev/observability-cloud and create a client API key in the OpenUI Console.",
+      "使用 Gateway 就不需要。否则，请安装 @openuidev/observability-cloud，并在 OpenUI 控制台创建一个客户端 API 密钥。",
     ],
   },
   {
-    question: "I already use OpenUI Gateway. Do I need to add Autofix?",
+    question: "我已经在用 OpenUI Gateway，还需要添加 Autofix 吗？",
     answer: [
-      "No. Gateway already includes Autofix and Reliability Monitoring. Standalone Autofix is for output that doesn’t come through Gateway.",
+      "不需要。Gateway 已包含 Autofix 和可靠性监控。独立的 Autofix 用于不经 Gateway 的输出。",
     ],
   },
   {
-    question: "How does Autofix work?",
+    question: "Autofix 是如何工作的？",
     answer: [
-      "It's rule-based plus an LLM. The OpenUI parser validates output first, and output that is already valid passes through untouched and is never sent to the fixing model.",
-      "What fails validation goes through our Autofix pipeline, which combines deterministic code with a model and makes up to two attempts per generation. Gateway runs it during the stream.",
+      "它由规则加 LLM 组成。OpenUI 解析器先校验输出，已经有效的输出会原样通过，绝不会被发送给修复模型。",
+      "未通过校验的输出会进入我们的 Autofix 流水线，它把确定性代码与模型结合，每次生成最多尝试两次。Gateway 会在流式传输过程中运行它。",
     ],
   },
   {
-    question: "Does it support streaming?",
+    question: "支持流式传输吗？",
     answer: [
-      "The API returns one complete response. The stream helper passes your model’s output through as it arrives and appends the fix at the end if the output was invalid. OpenUI renderers handle this on the client for you.",
+      "API 返回一份完整的响应。流式辅助函数会在模型输出到达时原样传递，如果输出无效，则在末尾附加修复结果。OpenUI 渲染器会在客户端替你处理好这一切。",
     ],
   },
   {
-    question: "What if a fix fails?",
+    question: "如果修复失败怎么办？",
     answer: [
-      "The result comes back as fix_failed with no content, so you choose the fallback, such as plain text.",
+      "结果会以 fix_failed 状态返回且不带内容，由你选择回退方案，例如纯文本。",
     ],
   },
   {
-    question: "Where do I see the results?",
+    question: "在哪里查看结果？",
     answer: [
-      "In the reliability dashboard in the OpenUI Console, at console.thesys.dev/reliability. It shows each error, the generation behind it, and how often Autofix ran.",
+      "在 OpenUI 控制台的可靠性仪表盘中，地址是 console.thesys.dev/reliability。它展示每个错误、背后的生成结果，以及 Autofix 的运行频率。",
     ],
   },
   {
-    question: "How can I use Monitor without sharing my data?",
+    question: "如何在不共享数据的情况下使用 Monitor？",
     answer: [
-      "Set Monitor to store only the metadata and the error message, so your generated responses are never kept. If you want easier debugging, you can choose to store the entire errored response instead.",
+      "把 Monitor 设置为只存储元数据和错误消息，这样你生成的响应就不会被保留。如果想要更方便的调试，也可以选择存储完整的出错响应。",
     ],
   },
   {
-    question: "What does Autofix send to the fixing model?",
+    question: "Autofix 会把什么发送给修复模型？",
     answer: [
-      "The generation to fix plus the conversation context, limited to 20 turns and 8,000 characters. It isn’t stored beyond request logs.",
+      "待修复的生成结果加上会话上下文，上限为 20 轮对话和 8,000 个字符。除请求日志外不会另行存储。",
     ],
   },
 ];
@@ -102,7 +102,7 @@ function Actions({ className = "" }: { className?: string }) {
         href={DEMO}
         external
         variant="secondary"
-        label="Book a demo"
+        label="预约演示"
         badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
       />
     </div>
@@ -169,7 +169,7 @@ function CloudSection({
             <BevelButton
               href={docs}
               variant="secondary"
-              label="View docs"
+              label="查看文档"
               badge={<ArrowRight size={16} weight="bold" />}
             />
           </>
@@ -234,7 +234,7 @@ function CloudSection({
                   ))}
                 </span>
               ),
-              action: { label: "View docs", href: secondary.docs },
+              action: { label: "查看文档", href: secondary.docs },
               visual: (
                 <div
                   className={`${styles.window} ${styles.bannerWindow} ${
@@ -272,9 +272,9 @@ export default function CloudPage() {
               <span className={`${gatewayStyles.eyebrow} ${styles.heroEyebrow}`}>
                 OpenUI <span className={gatewayStyles.cloudTag}>Cloud</span>
               </span>
-              <span className={styles.heroAsk}>Built with OpenUI?</span>
+              <span className={styles.heroAsk}>用 OpenUI 构建的应用？</span>
               <span className={styles.heroAnswer}>
-                Now make it{" "}
+                现在让它{" "}
                 <span className={styles.heroShuffle}>
                   <ShufflingWord items={OUTCOMES} />
                 </span>
@@ -291,7 +291,7 @@ export default function CloudPage() {
                 </li>
               ))}
               {/* The payoff for all three, no check: it is what they add up to. */}
-              <li className={styles.heroChecksTail}>– all before users see it.</li>
+              <li className={styles.heroChecksTail}>——这一切都在用户看到之前完成。</li>
             </ul>
           }
           commandSlot={
@@ -305,7 +305,7 @@ export default function CloudPage() {
                 href={DEMO}
                 external
                 variant="secondary"
-                label="Book a demo"
+                label="预约演示"
                 badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
               />
             </div>
@@ -325,23 +325,23 @@ export default function CloudPage() {
           product="Monitor"
           title={
             <>
-              Discover rendering <span className={styles.errorPulse}>errors</span> your logs miss.
+              发现你的日志漏掉的渲染<span className={styles.errorPulse}>错误</span>。
             </>
           }
           prompt={RELIABILITY_SETUP_PROMPT}
-          agentLabel="Setup Monitor"
+          agentLabel="配置 Monitor"
           docs="/docs/reliability/dashboard"
           primary={{
             title: (
               <>
                 Monitor Dashboard{" "}
-                <span className={styles.titleMuted}>for investigating errors in production</span>
+                <span className={styles.titleMuted}>用于排查生产环境中的错误</span>
               </>
             ),
             points: [
-              { label: "Drop-in SDK, one init call", icon: "install" },
-              "Track recurring errors",
-              "Pinpoint their causes",
+              { label: "即插即用的 SDK，一次 init 调用", icon: "install" },
+              "追踪反复出现的错误",
+              "定位其成因",
             ],
             art: <MonitorEvents />,
           }}
@@ -349,10 +349,10 @@ export default function CloudPage() {
             title: (
               <>
                 Monitor DevTool{" "}
-                <span className={styles.titleMuted}>for catching errors as you build</span>
+                <span className={styles.titleMuted}>在构建时就捕获错误</span>
               </>
             ),
-            points: ["Runs in dev mode", "Watch generations live", "Debug parsing errors"],
+            points: ["在开发模式中运行", "实时观看生成过程", "调试解析错误"],
             docs: "/docs/openui-lang/developer-tools",
             art: <InspectDevtool />,
             screen: true,
@@ -364,21 +364,20 @@ export default function CloudPage() {
           product="Autofix"
           title={
             <>
-              <span className={styles.fixPulse}>Fix {production.repairedShare}%</span> of errors
-              before users see them.
+              在用户看到之前，<span className={styles.fixPulse}>修复 {production.repairedShare}%</span> 的错误。
             </>
           }
           prompt={RELIABILITY_SETUP_PROMPT}
-          agentLabel="Setup Autofix"
+          agentLabel="配置 Autofix"
           docs="/docs/autofix"
           primary={{
             title: (
               <>
                 Autofix SDK{" "}
-                <span className={styles.titleMuted}>for repairing broken generations</span>
+                <span className={styles.titleMuted}>修复损坏的生成结果</span>
               </>
             ),
-            points: [{ label: "Drop-in, one-line setup", icon: "install" }],
+            points: [{ label: "即插即用，一行代码接入", icon: "install" }],
             art: <MonitorDashboard />,
           }}
         />
@@ -388,34 +387,34 @@ export default function CloudPage() {
           product="Debug"
           title={
             <>
-              <span className={styles.debugPulse}>Resolve</span> the cause, not just the symptom.
+              <span className={styles.debugPulse}>解决</span>成因，而不只是症状。
             </>
           }
           prompt={RELIABILITY_SETUP_PROMPT}
-          agentLabel="Setup Debug"
+          agentLabel="配置 Debug"
           docs="/docs/reliability/optimizing"
           primary={{
             title: (
               <>
                 OpenUI Debug{" "}
-                <span className={styles.titleMuted}>tells you what to fix, and why.</span>
+                <span className={styles.titleMuted}>告诉你该修什么，以及为什么。</span>
               </>
             ),
             points: [
-              "Investigates recurring errors",
-              "Identifies their root causes",
-              "Prioritized list of fixes",
+              "调查反复出现的错误",
+              "识别其根本原因",
+              "按优先级排列的修复清单",
             ],
             art: <DebugBoard />,
           }}
           secondary={{
             title: (
               <>
-                Fix with your agent{" "}
-                <span className={styles.titleMuted}>Claude Code, Cursor, or Codex</span>
+                用你的智能体修复{" "}
+                <span className={styles.titleMuted}>Claude Code、Cursor 或 Codex</span>
               </>
             ),
-            points: ["Full context for your agent", "Fixes go straight into your code"],
+            points: ["为你的智能体提供完整上下文", "修复直接写进你的代码"],
             docs: "/docs/reliability",
             art: <FixWithAgent />,
             tall: true,
@@ -430,7 +429,7 @@ export default function CloudPage() {
 
         <div className={`${landing.statementBand} ${landing.closingBand}`}>
           <h2 className={`${landing.statement} ${landing.statementLarge}`}>
-            Ship OpenUI with confidence.
+            放心发布你的 OpenUI 应用。
           </h2>
           <Actions className={landing.statementActions} />
         </div>

@@ -41,17 +41,17 @@ const mk = (x: number, y: number, v: number, tone: Tone, label: string): Node =>
   value: v,
 });
 
-const errors = mk(X[0], TOP + GAP / 2, ERRORS, "total", "Errors");
-const recoverable = mk(X[1], TOP, RECOVERABLE, "recoverable", "Recoverable");
+const errors = mk(X[0], TOP + GAP / 2, ERRORS, "total", "错误");
+const recoverable = mk(X[1], TOP, RECOVERABLE, "recoverable", "可恢复");
 const nonRecoverable = mk(
   X[1],
   TOP + RECOVERABLE * s + GAP,
   NON_RECOVERABLE,
   "failed",
-  "Non-recoverable",
+  "不可恢复",
 );
-const fixed = mk(X[2], TOP, FIXED, "recovered", "Fixed by Autofix");
-const debug = mk(X[2], TOP + FIXED * s + GAP, TO_DEBUG, "debug", "To Debug");
+const fixed = mk(X[2], TOP, FIXED, "recovered", "Autofix 已修复");
+const debug = mk(X[2], TOP + FIXED * s + GAP, TO_DEBUG, "debug", "流向 Debug");
 
 /* A band from one node's right edge to the next's left, `v` thick, leaving
    at `sy` and arriving at `ty`, the curve's handles at the midpoint. */
@@ -180,9 +180,9 @@ export function RecoverySankey() {
   return (
     <div className={styles.panel}>
       <div className={styles.head}>
-        <span className={styles.title}>Recovery flow</span>
+        <span className={styles.title}>恢复流向</span>
         <span className={styles.note}>
-          <b>{Math.round((FIXED / RECOVERABLE) * 100)}%</b> of recoverable errors fixed
+          <b>{Math.round((FIXED / RECOVERABLE) * 100)}%</b>{" "}的可恢复错误已被修复
         </span>
       </div>
       <svg className={styles.chart} viewBox={`0 0 ${VB_W} ${VB_H}`} aria-hidden="true">

@@ -26,22 +26,24 @@ import { WhySection } from "./WhySection";
 const TRUST_ITEMS: GridFeature[] = [
   {
     icon: "key",
-    title: "Data controls",
-    description: "Keep responses in the browser and capture only the metadata you need.",
+    title: "数据控制",
+    description: "让响应留在浏览器里，只采集你需要的元数据。",
   },
   {
     icon: "shield",
-    title: "Your data stays yours",
+    title: "数据归你所有",
     description:
-      "Your data stays private and is never used to train models. Deploy in your VPC or self-host.",
+      "你的数据保持私密，绝不会被用于训练模型。可部署在你的 VPC 中或自行托管。",
   },
   {
     icon: "database",
-    title: "Compliance",
+    title: "合规",
     description: (
       <>
-        Find GDPR, SOC 2, and ISO 27001 evidence in the{" "}
-        <ExternalTextLink href="https://trust.thesys.dev">Trust centre</ExternalTextLink>.
+        在
+        <ExternalTextLink href="https://trust.thesys.dev">信任中心</ExternalTextLink>
+        查阅 GDPR、SOC 2 与 ISO 27001 的证明材料
+        。
       </>
     ),
   },
@@ -75,18 +77,18 @@ export default function ObservabilityPage() {
               {/* The break is real markup but only takes effect on the desktop
                   lockup; the mobile one shares this node and wraps on its own. */}
               <span className={cloudStyles.title}>
-                User analytics <br className={cloudStyles.titleBreak} />
-                for AI agents
+                面向 AI 智能体的 <br className={cloudStyles.titleBreak} />
+                用户分析
               </span>
             </span>
           }
           subtitle={
             <span className={cloudStyles.subtitle}>
-              See what users saw and did, where your agent fell short, and what to build next.
+              看清用户看到并做了什么、你的智能体在哪里有所不足，以及接下来该构建什么。
               <span className={cloudStyles.subtitleTerms}>
                 <span className={cloudStyles.subtitleTermsInner}>
                   <Gift aria-hidden="true" size={20} weight="bold" />
-                  Free during early access
+                  早享访问期间免费
                 </span>
               </span>
             </span>
@@ -107,7 +109,7 @@ export default function ObservabilityPage() {
               <Image
                 className={`${cloudStyles.heroImage} ${cloudStyles.heroImageLight}`}
                 src="/docs-cn/openui/openui-observability/hero-light.webp"
-                alt="OpenUI Observability insights preview"
+                alt="OpenUI Observability 洞察预览"
                 width={1280}
                 height={600}
                 unoptimized
@@ -116,7 +118,7 @@ export default function ObservabilityPage() {
               <Image
                 className={`${cloudStyles.heroImage} ${cloudStyles.heroImageDark}`}
                 src="/docs-cn/openui/openui-observability/hero-dark.webp"
-                alt="OpenUI Observability dashboard"
+                alt="OpenUI Observability 仪表盘"
                 aria-hidden="true"
                 width={1280}
                 height={600}
@@ -132,7 +134,7 @@ export default function ObservabilityPage() {
               <Image
                 className={`${cloudStyles.heroImage} ${cloudStyles.heroImageMobile} ${cloudStyles.heroImageLight}`}
                 src="/docs-cn/openui/openui-observability/hero-mobile-light.webp"
-                alt="OpenUI Observability insights preview"
+                alt="OpenUI Observability 洞察预览"
                 width={924}
                 height={1040}
                 unoptimized
@@ -141,7 +143,7 @@ export default function ObservabilityPage() {
               <Image
                 className={`${cloudStyles.heroImage} ${cloudStyles.heroImageMobile} ${cloudStyles.heroImageDark}`}
                 src="/docs-cn/openui/openui-observability/hero-mobile-dark.webp"
-                alt="OpenUI Observability dashboard"
+                alt="OpenUI Observability 仪表盘"
                 aria-hidden="true"
                 width={924}
                 height={1040}
@@ -162,7 +164,7 @@ export default function ObservabilityPage() {
             where that data goes. */}
         <EnterpriseSection
           titleId="observability-trust"
-          title="Secure, compliant, and under your control"
+          title="安全、合规，且尽在你的掌控之中"
           className={cloudStyles.trustSection}
           features={TRUST_ITEMS}
         />

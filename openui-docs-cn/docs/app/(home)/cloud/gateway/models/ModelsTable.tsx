@@ -105,12 +105,12 @@ type Sort = { key: SortKey; dir: "asc" | "desc" };
 
 // Fixed column widths keep the table from resizing when search, sorting, or show more change the rows.
 const COLUMNS: { key: SortKey; label: string; align?: string; width?: string }[] = [
-  { key: "name", label: "Model" },
-  { key: "context", label: "Context", align: styles.numeric, width: styles.colContext },
-  { key: "input", label: "Input", align: styles.numeric, width: styles.colPrice },
-  { key: "output", label: "Output", align: styles.numeric, width: styles.colPrice },
+  { key: "name", label: "模型" },
+  { key: "context", label: "上下文", align: styles.numeric, width: styles.colContext },
+  { key: "input", label: "输入", align: styles.numeric, width: styles.colPrice },
+  { key: "output", label: "输出", align: styles.numeric, width: styles.colPrice },
   { key: "zdr", label: "ZDR", align: styles.center, width: styles.colZdr },
-  { key: "released", label: "Released", align: styles.numeric, width: styles.colDate },
+  { key: "released", label: "发布日期", align: styles.numeric, width: styles.colDate },
 ];
 
 const priceValue = (perToken?: string) => {
@@ -170,9 +170,9 @@ export function FreeModelsTable({ initialModels = null }: { initialModels?: Mode
         </colgroup>
         <thead>
           <tr>
-            <th scope="col">Model</th>
+            <th scope="col">模型</th>
             <th scope="col" className={styles.numeric}>
-              Context
+              上下文
             </th>
             <th scope="col" className={styles.center}>
               ZDR
@@ -187,13 +187,13 @@ export function FreeModelsTable({ initialModels = null }: { initialModels?: Mode
                 <td>
                   <ModelCell id={id} name={baseModel?.name ?? base} />
                 </td>
-                <td className={styles.numeric} data-label="Context">
+                <td className={styles.numeric} data-label="上下文">
                   {formatContext(baseModel?.context_length)}
                 </td>
                 <td className={styles.center} data-label="ZDR">
                   <span className={styles.zdrNote}>
                     <ZdrMark zdr={false} />
-                    <InfoTip text="Data may be retained for training." />
+                    <InfoTip text="数据可能会被保留用于训练。" />
                   </span>
                 </td>
               </tr>
@@ -258,7 +258,7 @@ export function ModelsTable({
   const start = current * perPage;
   const visibleRows = expanded ? rows.slice(start, start + perPage) : rows.slice(0, limit);
   const canToggle = expanded || rows.length > limit;
-  const label = PROVIDERS.find((p) => p.group === group)?.label ?? "other";
+  const label = PROVIDERS.find((p) => p.group === group)?.label ?? "其他";
   // Only the OpenAI, Anthropic, and Gemini tables have a ZDR column.
   const showZdr = group !== "other";
   const columns = showZdr ? COLUMNS : COLUMNS.filter((c) => c.key !== "zdr");
@@ -274,8 +274,8 @@ export function ModelsTable({
             setQuery(e.target.value);
             setPage(0);
           }}
-          placeholder="Search models"
-          aria-label={`Search ${label} models by name or ID`}
+          placeholder="搜索模型"
+          aria-label={`按名称或 ID 搜索 ${label} 模型`}
           className={styles.searchInput}
         />
       </label>
@@ -318,13 +318,13 @@ export function ModelsTable({
           <tbody>
             {failed ? (
               <StatusRow span={columns.length}>
-                Could not load the model list. View the{" "}
-                <a href="https://openrouter.ai/models">model list on OpenRouter</a> instead.
+                无法加载模型列表。可以改为查看{" "}
+                <a href="https://openrouter.ai/models">OpenRouter 上的模型列表</a>。
               </StatusRow>
             ) : !models ? (
-              <StatusRow span={columns.length}>Loading models...</StatusRow>
+              <StatusRow span={columns.length}>正在加载模型……</StatusRow>
             ) : rows.length === 0 ? (
-              <StatusRow span={columns.length}>No models match your search.</StatusRow>
+              <StatusRow span={columns.length}>没有符合搜索条件的模型。</StatusRow>
             ) : (
               visibleRows.map((m) => (
                 <ModelRow key={m.id} model={m} zdr={showZdr ? isZdr(m) : undefined} />
@@ -347,7 +347,7 @@ export function ModelsTable({
                     ) : (
                       <ChevronDown aria-hidden="true" size={16} />
                     )}
-                    {expanded ? "Show less" : `Show ${rows.length - limit} more`}
+                    {expanded ? "收起" : `显示其余 ${rows.length - limit} 个`}
                   </button>
                 </td>
               </tr>
@@ -359,25 +359,25 @@ export function ModelsTable({
       {pageCount > 1 ? (
         <div className={styles.pagination}>
           <span>
-            {start + 1}-{start + visibleRows.length} of {rows.length}
+            {start + 1}-{start + visibleRows.length} 项 / 共 {rows.length} 项
           </span>
           <div className={styles.pageControls}>
             <button
               type="button"
               className={styles.pageButton}
-              aria-label="Previous page"
+              aria-label="上一页"
               disabled={current === 0}
               onClick={() => setPage(current - 1)}
             >
               <ChevronLeft aria-hidden="true" size={16} />
             </button>
             <span>
-              Page {current + 1} of {pageCount}
+              第 {current + 1} 页，共 {pageCount} 页
             </span>
             <button
               type="button"
               className={styles.pageButton}
-              aria-label="Next page"
+              aria-label="下一页"
               disabled={current === pageCount - 1}
               onClick={() => setPage(current + 1)}
             >
@@ -400,15 +400,15 @@ function ModelRow({ model, zdr }: { model: Model; zdr?: boolean }) {
       <td>
         <ModelCell id={model.id} name={model.name} />
       </td>
-      <td className={styles.numeric} data-label="Context">
+      <td className={styles.numeric} data-label="上下文">
         {formatContext(model.context_length)}
       </td>
-      <td className={`${styles.numeric} ${input === "Free" ? styles.free : ""}`} data-label="Input">
+      <td className={`${styles.numeric} ${input === "Free" ? styles.free : ""}`} data-label="输入">
         {input}
       </td>
       <td
         className={`${styles.numeric} ${output === "Free" ? styles.free : ""}`}
-        data-label="Output"
+        data-label="输出"
       >
         {output}
       </td>
@@ -417,7 +417,7 @@ function ModelRow({ model, zdr }: { model: Model; zdr?: boolean }) {
           <ZdrMark zdr={zdr} />
         </td>
       ) : null}
-      <td className={`${styles.numeric} ${styles.muted}`} data-label="Released">
+      <td className={`${styles.numeric} ${styles.muted}`} data-label="发布日期">
         {releaseDate.format(model.created * 1000)}
       </td>
     </tr>
@@ -438,7 +438,7 @@ function ModelCell({ id, name }: { id: string; name: string }) {
             style={{ maskImage: `url(${icon.src})`, WebkitMaskImage: `url(${icon.src})` }}
           />
         ) : (
-          <Image src={icon.src} alt={`${slugOf(id)} logo`} width={16} height={16} unoptimized />
+          <Image src={icon.src} alt={`${slugOf(id)} 标志`} width={16} height={16} unoptimized />
         )}
       </span>
       <div className={styles.modelText}>
@@ -456,7 +456,7 @@ function ModelId({ id }: { id: string }) {
     <button
       type="button"
       className={styles.modelId}
-      aria-label={copied ? `Copied ${id}` : `Copy ${id}`}
+      aria-label={copied ? `已复制 ${id}` : `复制 ${id}`}
       onClick={onCopy}
     >
       <code>{id}</code>
@@ -469,12 +469,12 @@ function ZdrMark({ zdr }: { zdr: boolean }) {
   return zdr ? (
     <>
       <Check aria-hidden="true" size={16} className={styles.zdrYes} />
-      <span className={styles.srOnly}>Yes</span>
+      <span className={styles.srOnly}>是</span>
     </>
   ) : (
     <>
       <X aria-hidden="true" size={16} className={styles.zdrNo} />
-      <span className={styles.srOnly}>No</span>
+      <span className={styles.srOnly}>否</span>
     </>
   );
 }

@@ -116,7 +116,7 @@ export function GitHubButton({
 // --- desktopPill (= HeroSection's DesktopGithubButton) ----------------------
 function DesktopPillVariant({
   href,
-  label = "Star us on GitHub",
+  label = "在 GitHub 上 Star 我们",
   className,
   arrow,
   classes,
@@ -165,14 +165,14 @@ function DesktopGlowVariant({
         keepBlack ? styles.glowBtnKeepBlack : undefined,
         className,
       )}
-      aria-label={`Star us on GitHub — ${label} stars`}
+      aria-label={`在 GitHub 上 Star 我们——${label} 星标`}
     >
       <GitHubMark className={styles.glowSvg} />
       <span className={styles.glowCount} aria-hidden="true">
         {label}
       </span>
       <span className={styles.glowStars} aria-hidden="true">
-        stars
+        星标
       </span>
       {arrow}
     </a>
@@ -203,7 +203,7 @@ function MobileBannerVariant({
         </span>
         <span className={classes?.count}>{count.toLocaleString()}</span>
         {/* No label (home) mirrors the desktop star button: count + "stars". */}
-        {label ? <span>{label}</span> : <span className={classes?.stars}>stars</span>}
+        {label ? <span>{label}</span> : <span className={classes?.stars}>星标</span>}
       </span>
       {arrow}
     </a>

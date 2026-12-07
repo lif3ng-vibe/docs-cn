@@ -22,12 +22,12 @@ import { FaqSection } from "./FaqSection";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "OpenUI Dashboards | Live AI dashboards, inside your product" },
-  description: "Built by your agent from your components and APIs. No BI tool, no iframe.",
+  title: { absolute: "OpenUI Dashboards | 产品内的实时 AI 仪表盘" },
+  description: "由你的智能体用你的组件和 API 构建。不需要 BI 工具，也不需要 iframe。",
   alternates: { canonical: "/dashboards" },
   openGraph: {
-    title: "OpenUI Dashboards | Live AI dashboards, inside your product",
-    description: "Interactive dashboards built with your components and your APIs.",
+    title: "OpenUI Dashboards | 产品内的实时 AI 仪表盘",
+    description: "用你的组件和 API 构建的可交互仪表盘。",
     url: "/dashboards",
     type: "website",
   },
@@ -36,11 +36,11 @@ export const metadata: Metadata = {
 /* Kept to what the product verifiably includes. The comparison is with
    model-written HTML that has no runtime around it. */
 const COMPARISON = [
-  { label: "Safety", without: "Arbitrary scripts", with: "Your tools only" },
-  { label: "Speed", without: "Waits for full markup", with: "Streams live" },
-  { label: "Reliability", without: "Breaks on bad markup", with: "Self-repairs" },
-  { label: "Live data", without: "A frozen snapshot", with: "Always current" },
-  { label: "Design", without: "Inline styles", with: "Your components" },
+  { label: "安全性", without: "任意脚本", with: "只调用你的工具" },
+  { label: "速度", without: "等待完整标记", with: "实时流式呈现" },
+  { label: "可靠性", without: "坏标记就崩", with: "自我修复" },
+  { label: "实时数据", without: "一张冻结的快照", with: "始终最新" },
+  { label: "设计", without: "内联样式", with: "你的组件" },
 ];
 
 export default function DashboardsPage() {
@@ -60,16 +60,16 @@ export default function DashboardsPage() {
                 OpenUI <span className={gatewayStyles.cloudTag}>Dashboards</span>
               </span>
               <span className={gatewayStyles.title}>
-                <span className={styles.phoneHidden}>Live AI dashboards, inside your product</span>
-                <span className={styles.phoneOnly}>AI Dashboards in your product</span>
+                <span className={styles.phoneHidden}>产品内的实时 AI 仪表盘</span>
+                <span className={styles.phoneOnly}>产品里的 AI 仪表盘</span>
               </span>
             </span>
           }
           subtitle={
             <span className={`${gatewayStyles.subtitle} ${landing.heroSubtitle}`}>
-              Built by your agent from your components and APIs.
+              由你的智能体用你的组件和 API 构建。
               {/* Breaks on desktop only; on a phone the line flows. */}
-              <br className={landing.statementBreak} /> No BI tool, no iframe.
+              <br className={landing.statementBreak} /> 不需要 BI 工具，也不需要 iframe。
             </span>
           }
           commandSlot={
@@ -80,7 +80,7 @@ export default function DashboardsPage() {
                   href="https://zcal.co/t/thesys/demo"
                   external
                   variant="secondary"
-                  label="Book meeting"
+                  label="预约会议"
                   badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
                 />
               </div>
@@ -94,7 +94,7 @@ export default function DashboardsPage() {
           desktopPreviewSlot={<DashboardHeroStage />}
           mobilePreviewSlot={<DashboardHeroStage />}
         />
-        <LogoStrip title="Teams building with OpenUI" />
+        <LogoStrip title="正在用 OpenUI 构建的团队" />
         <div className={styles.container}>
           <DashboardForkCards />
         </div>
@@ -113,17 +113,17 @@ export default function DashboardsPage() {
           <div className={`${styles.container} ${styles.compare}`}>
             <div className={styles.compareIntro}>
               <h2 id="dashboard-compare-title" className={styles.heading}>
-                Why not just generate HTML?
+                为什么不直接生成 HTML？
               </h2>
               <p className={styles.lead}>
-                Generated HTML is a frozen page: it can&apos;t stream, refresh, or be trusted with
-                your data. OpenUI gives you a dashboard that keeps up.
+                生成的 HTML 是一张冻结的页面：它无法流式呈现、无法刷新，也不值得托付你的数据。
+                OpenUI 给你的仪表盘会一直跟上。
               </p>
             </div>
             <div className={`${viz.viz} ${viz.vivid} ${styles.compareTable}`}>
               <MarketingTable compact edgeToEdgeMobile className={viz.benchmarkTable}>
                 <caption className="sr-only">
-                  OpenUI Dashboards compared with LLM-written HTML
+                  OpenUI Dashboards 与 LLM 写的 HTML 对比
                 </caption>
                 <colgroup>
                   <col className={styles.capabilityColumn} />
@@ -133,12 +133,12 @@ export default function DashboardsPage() {
                 <thead>
                   <tr>
                     <th scope="col">
-                      <span className="sr-only">Capability</span>
+                      <span className="sr-only">能力</span>
                     </th>
                     {/* Same fixed block as the cells below, so the titles
                         share the marks' left edge. */}
                     <th scope="col">
-                      <span className={styles.cell}>LLM-written HTML</span>
+                      <span className={styles.cell}>LLM 写的 HTML</span>
                     </th>
                     <th scope="col" className={viz.s1}>
                       <span className={`${viz.colHead} ${styles.cell}`}>
@@ -178,7 +178,7 @@ export default function DashboardsPage() {
                 first, then all of OpenUI — as label/answer rows. */}
             <div className={styles.compareStacked}>
               <div>
-                <span className={styles.compareGroupHead}>LLM-written HTML</span>
+                <span className={styles.compareGroupHead}>LLM 写的 HTML</span>
                 {COMPARISON.map((row) => (
                   <div key={row.label} className={styles.compareRow}>
                     <span className={styles.compareRowLabel}>{row.label}</span>

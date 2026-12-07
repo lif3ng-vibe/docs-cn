@@ -25,7 +25,7 @@ export const CHAMPIONS: Champion[] = [
     name: "Shinobu Hayashi",
     handle: "Shinyaigeek",
     photo: "/docs-cn/openui/champions/shinyaigeek.webp",
-    bio: "Hardened the monorepo toolchain and fixed streaming in react-ui.",
+    bio: "加固了 monorepo 工具链，并修复了 react-ui 中的流式问题。",
     links: [
       { label: "GitHub", href: "https://github.com/Shinyaigeek" },
       { label: "X", href: "https://x.com/Shinyaigeek" },
@@ -36,7 +36,7 @@ export const CHAMPIONS: Champion[] = [
     name: "Sayandip Roy",
     handle: "shogun444",
     photo: "/docs-cn/openui/champions/shogun444.webp",
-    bio: "Brought tool providers and markdown to the Vue bindings.",
+    bio: "为 Vue 绑定带来了 tool provider 与 markdown 支持。",
     links: [{ label: "GitHub", href: "https://github.com/shogun444" }],
   },
 ];

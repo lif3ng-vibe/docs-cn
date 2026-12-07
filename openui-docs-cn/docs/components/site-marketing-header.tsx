@@ -86,7 +86,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
   const products = leafItems.filter(
     (leaf) => ("tag" in leaf && leaf.tag) || leaf.href === "/dashboards",
   );
-  if (products.length > 0) sections.unshift({ title: "Products", items: products });
+  if (products.length > 0) sections.unshift({ title: "产品", items: products });
 
   /* Top-level links that no section already covers get folded into the last one
      rather than trailing loose underneath it. Benchmarks is deliberately not one
@@ -126,7 +126,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
         aria-disabled
       >
         <span>{entry.title}</span>
-        <span className={styles.mobileTrayComingSoon}>Coming soon</span>
+        <span className={styles.mobileTrayComingSoon}>即将上线</span>
       </span>
     ) : (
       <Link
@@ -210,7 +210,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
                   aria-label={docsLink.title}
                 >
                   <BookOpen size={18} aria-hidden="true" />
-                  <span>Docs</span>
+                  <span>文档</span>
                 </Link>
               )}
               <GitHubButton
@@ -292,7 +292,7 @@ export function SiteMarketingHeader({
             <button
               className={styles.mobileMenuButton}
               onClick={toggleMobileMenu}
-              aria-label="Toggle menu"
+              aria-label="切换菜单"
             >
               <HamburgerIcon isOpen={isMobileMenuOpen} />
             </button>

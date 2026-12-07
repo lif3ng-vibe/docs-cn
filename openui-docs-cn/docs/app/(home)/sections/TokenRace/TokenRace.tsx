@@ -19,14 +19,14 @@ export type RaceRow = { id: SpeedFormatId; label: string; note?: string };
 const DEFAULT_ROWS: RaceRow[] = [
   { id: "openuiLang", label: "OpenUI" },
   { id: "c1Json", label: "JSON" },
-  { id: "jsonRenderPatch", label: "json-render", note: "by Vercel" },
+  { id: "jsonRenderPatch", label: "json-render", note: "来自 Vercel" },
 ];
 
 const LONGEST_MS = 6000;
 
 export function TokenRace({
   rows = DEFAULT_ROWS,
-  caption = "Building the same contact form, streaming at the same speed",
+  caption = "构建同一张联系表单，以相同速度流式传输",
   compact = false,
 }: {
   rows?: RaceRow[];
@@ -85,8 +85,8 @@ export function TokenRace({
           className={styles.replay}
           onClick={() => setRun((r) => r + 1)}
           disabled={!done}
-          aria-label="Replay"
-          title="Replay"
+          aria-label="重播"
+          title="重播"
         >
           <RotateCcw size={13} />
         </button>
@@ -114,7 +114,7 @@ export function TokenRace({
                 />
               </span>
               <span className={styles.count}>
-                {Math.round(progress * total).toLocaleString("en-US")} tokens
+                {Math.round(progress * total).toLocaleString("en-US")} Token
               </span>
               <span className={`${styles.status} ${finished ? styles.statusDone : ""}`.trim()}>
                 {finished ? (

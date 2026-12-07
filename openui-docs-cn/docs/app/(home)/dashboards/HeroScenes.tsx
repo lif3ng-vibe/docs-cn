@@ -146,7 +146,7 @@ function Roll({ k, states, className }: { k: Clock; states: string[]; className?
   );
 }
 
-const STATUS = ["Updated 1m ago", "Refreshing now", "Just refreshed"];
+const STATUS = ["1 分钟前更新", "正在刷新", "刚刚刷新"];
 
 /* One fixed slot: the old line rolls up and out as the new one rolls in. */
 function Status({ k }: { k: Clock }) {
@@ -245,18 +245,18 @@ const SALES_KPIS: {
   delta: string;
   down?: boolean;
 }[] = [
-  { icon: Wallet, label: "Pipeline", values: ["$6.8M", "$6.9M", "$7.1M", "$7.0M"], delta: "+12%" },
-  { icon: Briefcase, label: "Open deals", values: ["214", "217", "221", "219"], delta: "+6.1%" },
-  { icon: Target, label: "Win rate", values: ["27%", "27%", "28%", "28%"], delta: "+2.4%" },
+  { icon: Wallet, label: "销售管道", values: ["$6.8M", "$6.9M", "$7.1M", "$7.0M"], delta: "+12%" },
+  { icon: Briefcase, label: "进行中商机", values: ["214", "217", "221", "219"], delta: "+6.1%" },
+  { icon: Target, label: "赢单率", values: ["27%", "27%", "28%", "28%"], delta: "+2.4%" },
   {
     icon: Handshake,
-    label: "Average deal",
+    label: "平均单笔",
     values: ["$31.8K", "$31.6K", "$31.9K", "$32.1K"],
     delta: "\u22121.2%",
     down: true,
   },
 ];
-const STAGES = ["Prospecting", "Qualified", "Proposal", "Negotiation"];
+const STAGES = ["初步接洽", "确认资格", "方案报价", "商务谈判"];
 const STAGE_VALUES = [
   ["$2.9M", "$2.9M", "$3.0M", "$3.0M"],
   ["$1.9M", "$2.0M", "$2.1M", "$2.0M"],
@@ -316,10 +316,10 @@ function SalesPage({ T }: SceneProps) {
   const FH = 124;
   return (
     <div className={`${styles.look} ${styles.page}`} data-look="studio">
-      <Head title="Sales pipeline" k={k}>
+      <Head title="销售管道" k={k}>
         <Button icon={Bell} />
-        <Button icon={SlidersHorizontal} label="Filters" ghost />
-        <Button icon={Plus} label="New deal" />
+        <Button icon={SlidersHorizontal} label="筛选" ghost />
+        <Button icon={Plus} label="新建商机" />
       </Head>
       <div className={styles.kpis4}>
         {SALES_KPIS.map((kpi, i) => {
@@ -341,8 +341,8 @@ function SalesPage({ T }: SceneProps) {
       <div className={styles.salesRow}>
         <div className={styles.card} style={arrive(T, 5)}>
           <span className={styles.cardTop}>
-            <span className={styles.label}>Pipeline by stage</span>
-            <Select label="This quarter" />
+            <span className={styles.label}>各阶段管道</span>
+            <Select label="本季度" />
           </span>
           <span className={styles.valueRow}>
             <Roll k={k} states={SALES_KPIS[0].values} className={styles.value} />
@@ -375,8 +375,8 @@ function SalesPage({ T }: SceneProps) {
         </div>
         <div className={styles.card} style={arrive(T, 6)}>
           <span className={styles.cardTop}>
-            <span className={styles.label}>Bookings · Forecast</span>
-            <Select label="This year" />
+            <span className={styles.label}>订单额 · 预测</span>
+            <Select label="本年度" />
           </span>
           <span className={styles.valueRow}>
             <Roll
@@ -410,9 +410,9 @@ function SalesPage({ T }: SceneProps) {
         </div>
         <div className={styles.card} style={arrive(T, 7)}>
           <span className={styles.tabs}>
-            <span data-on>Reps</span>
-            <span>Teams</span>
-            <span>Regions</span>
+            <span data-on>销售</span>
+            <span>团队</span>
+            <span>区域</span>
           </span>
           <ul className={styles.reps}>
             {REPS.map((r, i) => {
@@ -436,14 +436,14 @@ function SalesPage({ T }: SceneProps) {
       </div>
       <div className={`${styles.card} ${styles.deals}`} style={arrive(T, 8)}>
         <span className={styles.cardTop}>
-          <span className={styles.label}>Closing this month</span>
-          <Button icon={Download} label="Export" ghost />
+          <span className={styles.label}>本月即将成交</span>
+          <Button icon={Download} label="导出" ghost />
         </span>
         <span className={styles.th}>
-          <span>Deal</span>
-          <span>Owner</span>
-          <span>Stage</span>
-          <span>Amount</span>
+          <span>商机</span>
+          <span>负责人</span>
+          <span>阶段</span>
+          <span>金额</span>
         </span>
       </div>
     </div>
@@ -462,14 +462,14 @@ const SUPPORT_KPIS: {
 }[] = [
   {
     icon: Inbox,
-    label: "Open tickets",
+    label: "未结工单",
     values: ["342", "338", "331", "336"],
     delta: "9%",
     tone: "green",
   },
   {
     icon: Timer,
-    label: "Within SLA",
+    label: "SLA 达标",
     values: ["91%", "92%", "93%", "92%"],
     delta: "2.1%",
     tone: "blue",
@@ -483,8 +483,8 @@ const SUPPORT_KPIS: {
   },
   {
     icon: Hourglass,
-    label: "First reply",
-    values: ["1h 48m", "1h 46m", "1h 43m", "1h 44m"],
+    label: "首次回复",
+    values: ["1 小时 48 分", "1 小时 46 分", "1 小时 43 分", "1 小时 44 分"],
     delta: "6%",
     tone: "orange",
     down: true,
@@ -515,9 +515,9 @@ const WHO = [
   [18, 4, 2],
 ];
 const PRIORITY = [
-  { label: "Urgent", count: ["38", "36", "33", "34"], split: [52, 30, 18] },
-  { label: "High", count: ["96", "94", "91", "92"], split: [64, 26, 10] },
-  { label: "Medium", count: ["142", "140", "137", "139"], split: [76, 18, 6] },
+  { label: "紧急", count: ["38", "36", "33", "34"], split: [52, 30, 18] },
+  { label: "高", count: ["96", "94", "91", "92"], split: [64, 26, 10] },
+  { label: "中", count: ["142", "140", "137", "139"], split: [76, 18, 6] },
 ];
 
 function SupportDesk({ T }: { T: number }) {
@@ -529,11 +529,11 @@ function SupportDesk({ T }: { T: number }) {
   const pills = who.flatMap((n, i) => Array.from({ length: n }, () => i));
   return (
     <div className={`${styles.look} ${styles.page} ${styles.left}`} data-look="vivid">
-      <Head title="Support desk" k={k}>
+      <Head title="客服工作台" k={k}>
         <span className={styles.segment}>
-          <span data-on>7 days</span>
-          <span>30 days</span>
-          <span>90 days</span>
+          <span data-on>7 天</span>
+          <span>30 天</span>
+          <span>90 天</span>
         </span>
       </Head>
       <div className={styles.kpis4}>
@@ -558,7 +558,7 @@ function SupportDesk({ T }: { T: number }) {
               <Roll k={k} states={kpi.values} className={styles.mono} />
               <span className={styles.pastelFoot}>
                 <Delta value={kpi.delta} down={kpi.down} />
-                vs last week
+                较上周
               </span>
             </div>
           );
@@ -567,9 +567,9 @@ function SupportDesk({ T }: { T: number }) {
       <div className={styles.supportRow}>
         <div className={styles.card} style={arrive(T, 4)}>
           <span className={styles.cardTop}>
-            <span className={styles.cardTitle}>Resolution over time</span>
+            <span className={styles.cardTitle}>解决率走势</span>
             <span className={styles.legend}>
-              <i data-c="green" /> Overall <i data-c="blue" /> AI only <i data-c="ink" /> Handoff
+              <i data-c="green" /> 整体 <i data-c="blue" /> 仅 AI <i data-c="ink" /> 人工接管
             </span>
           </span>
           <svg className={styles.lines} viewBox="0 0 440 178" aria-hidden="true">
@@ -633,7 +633,7 @@ function SupportDesk({ T }: { T: number }) {
           </svg>
         </div>
         <div className={styles.card} style={arrive(T, 5)}>
-          <span className={styles.cardTitle}>Who resolves</span>
+          <span className={styles.cardTitle}>由谁解决</span>
           <span className={styles.pills}>
             {pills.map((c, i) => (
               <i key={i} data-c={c} style={pop(T, at(5) + 0.12 + i * 0.025)} />
@@ -642,7 +642,7 @@ function SupportDesk({ T }: { T: number }) {
           <span className={styles.stats}>
             <span>
               <b>
-                <i data-c={0} /> AI resolved
+                <i data-c={0} /> AI 解决
               </b>
               <Roll
                 k={k}
@@ -652,7 +652,7 @@ function SupportDesk({ T }: { T: number }) {
             </span>
             <span>
               <b>
-                <i data-c={1} /> Human
+                <i data-c={1} /> 人工
               </b>
               <Roll
                 k={k}
@@ -662,7 +662,7 @@ function SupportDesk({ T }: { T: number }) {
             </span>
             <span>
               <b>
-                <i data-c={2} /> Unresolved
+                <i data-c={2} /> 未解决
               </b>
               <Roll k={k} states={["5.4%", "5.2%", "4.7%", "4.9%"]} className={styles.statValue} />
             </span>
@@ -671,9 +671,9 @@ function SupportDesk({ T }: { T: number }) {
       </div>
       <div className={styles.card} style={arrive(T, 6)}>
         <span className={styles.cardTop}>
-          <span className={styles.cardTitle}>Tickets by priority</span>
+          <span className={styles.cardTitle}>按优先级的工单</span>
           <span className={styles.legend}>
-            <i data-c="green" /> Resolved <i data-c="orange" /> Handoff <i data-c="red" /> Open
+            <i data-c="green" /> 已解决 <i data-c="orange" /> 人工接管 <i data-c="red" /> 未解决
           </span>
         </span>
         <div className={styles.rows}>
@@ -705,31 +705,31 @@ const FIN_KPIS: {
 }[] = [
   {
     icon: Landmark,
-    label: "Revenue",
+    label: "营收",
     values: ["$1.24M", "$1.25M", "$1.27M", "$1.26M"],
     delta: "+8.1%",
-    note: "Quarter to date",
+    note: "本季度迄今",
   },
   {
     icon: Receipt,
-    label: "Operating spend",
+    label: "运营支出",
     values: ["$812K", "$815K", "$819K", "$822K"],
-    delta: "4.0% under",
-    note: "Against budget",
+    delta: "低于预算 4.0%",
+    note: "对照预算",
   },
   {
     icon: PiggyBank,
-    label: "Gross margin",
+    label: "毛利率",
     values: ["62.4%", "62.6%", "62.9%", "62.7%"],
     delta: "+1.2 pt",
-    note: "Up from Q3",
+    note: "较 Q3 上升",
   },
   {
     icon: Wallet,
-    label: "Runway",
-    values: ["22 mo", "22 mo", "23 mo", "23 mo"],
-    delta: "+2 mo",
-    note: "At current burn",
+    label: "资金跑道",
+    values: ["22 个月", "22 个月", "23 个月", "23 个月"],
+    delta: "+2 个月",
+    note: "按当前消耗速度",
   },
 ];
 const WEEKS = 26;
@@ -747,52 +747,52 @@ const usdK = (n: number) => `$${Math.round(n)}K`;
    its quarterly budget ($1.45M in all). The spend states roll with the
    operating spend figure. */
 const TEAMS = [
-  { label: "Engineering", actual: 320, budget: 516 },
-  { label: "Sales", actual: 186, budget: 321 },
-  { label: "Marketing", actual: 118, budget: 251 },
-  { label: "Support", actual: 70, budget: 106 },
-  { label: "Operations", actual: 50, budget: 93 },
-  { label: "Finance", actual: 32, budget: 78 },
-  { label: "People", actual: 26, budget: 38 },
-  { label: "Legal", actual: 20, budget: 45 },
+  { label: "工程", actual: 320, budget: 516 },
+  { label: "销售", actual: 186, budget: 321 },
+  { label: "市场", actual: 118, budget: 251 },
+  { label: "客服", actual: 70, budget: 106 },
+  { label: "运营", actual: 50, budget: 93 },
+  { label: "财务", actual: 32, budget: 78 },
+  { label: "人事", actual: 26, budget: 38 },
+  { label: "法务", actual: 20, budget: 45 },
 ];
 const TEAM_SPEND_STATES = [812, 815, 819, 822];
 const INVOICES = [
   {
     vendor: "Vercel",
     logo: "/docs-cn/openui/brand-icons/vercel.svg",
-    category: "Infrastructure",
+    category: "基础设施",
     number: "INV-24081",
     due: "Nov 14",
     amount: "$84.2K",
-    status: "Paid",
+    status: "已支付",
   },
   {
     vendor: "Snowflake",
     logo: "https://cdn.simpleicons.org/snowflake",
-    category: "Data",
+    category: "数据",
     number: "INV-24093",
     due: "Nov 18",
     amount: "$36.8K",
-    status: "Scheduled",
+    status: "已排期",
   },
   {
     vendor: "Figma",
     logo: "https://cdn.simpleicons.org/figma",
-    category: "Design",
+    category: "设计",
     number: "INV-24102",
     due: "Nov 21",
     amount: "$9.4K",
-    status: "Overdue",
+    status: "已逾期",
   },
   {
     vendor: "Datadog",
     logo: "https://cdn.simpleicons.org/datadog",
-    category: "Monitoring",
+    category: "监控",
     number: "INV-24117",
     due: "Nov 28",
     amount: "$21.6K",
-    status: "Paid",
+    status: "已支付",
   },
 ];
 
@@ -838,9 +838,9 @@ export function FinanceBoard({ T }: { T: number }) {
   );
   return (
     <div className={`${styles.look} ${styles.board}`} data-look="grid" data-palette="blue">
-      <Head title="Q4 budget" k={k}>
-        <Select label="This quarter" />
-        <Button icon={Download} label="Export" ghost />
+      <Head title="Q4 预算" k={k}>
+        <Select label="本季度" />
+        <Button icon={Download} label="导出" ghost />
       </Head>
       <div className={styles.gridKpis}>
         {FIN_KPIS.map((kpi, i) => {
@@ -867,9 +867,9 @@ export function FinanceBoard({ T }: { T: number }) {
         <div className={styles.denseMain}>
           <div className={styles.gridCell} style={arrive(T, 5)}>
             <span className={styles.cardTop}>
-              <span className={styles.cardTitle}>Cash flow</span>
+              <span className={styles.cardTitle}>现金流</span>
               <span className={styles.legend}>
-                <i data-c="in" /> Cash in <i data-c="out" /> Cash out
+                <i data-c="in" /> 流入 <i data-c="out" /> 流出
               </span>
             </span>
             <svg className={styles.cells} viewBox={`0 0 640 ${grid.height}`} aria-hidden="true">
@@ -892,7 +892,7 @@ export function FinanceBoard({ T }: { T: number }) {
                   ),
                 ),
               )}
-              {["Aug", "Sep", "Oct", "Nov"].map((m, i) => (
+              {["8月", "9月", "10月", "11月"].map((m, i) => (
                 <text
                   key={m}
                   className={styles.axis}
@@ -906,15 +906,15 @@ export function FinanceBoard({ T }: { T: number }) {
             </svg>
           </div>
           <div className={styles.invoices} style={arrive(T, 7)}>
-            <span className={styles.cardTitle}>Recent invoices</span>
+            <span className={styles.cardTitle}>近期发票</span>
             <span className={`${styles.th} ${styles.invoiceGrid}`}>
-              <span>Vendor</span>
-              <span>Category</span>
-              <span>Invoice</span>
-              <span>Due</span>
-              <span>Amount</span>
-              <span>Status</span>
-              <span className={styles.invoiceActionsHead}>Actions</span>
+              <span>供应商</span>
+              <span>类别</span>
+              <span>发票号</span>
+              <span>到期日</span>
+              <span>金额</span>
+              <span>状态</span>
+              <span className={styles.invoiceActionsHead}>操作</span>
             </span>
             {INVOICES.map((row, i) => (
               <span
@@ -936,8 +936,8 @@ export function FinanceBoard({ T }: { T: number }) {
                 <span>
                   <span
                     className={styles.badge}
-                    data-late={row.status === "Overdue" || undefined}
-                    data-pending={row.status === "Scheduled" || undefined}
+                    data-late={row.status === "已逾期" || undefined}
+                    data-pending={row.status === "已排期" || undefined}
                   >
                     {row.status}
                   </span>
@@ -956,7 +956,7 @@ export function FinanceBoard({ T }: { T: number }) {
         </div>
         <div className={`${styles.gridCell} ${styles.teamCell}`} style={arrive(T, 6)}>
           <span className={styles.cardTop}>
-            <span className={styles.cardTitle}>Budget vs actual</span>
+            <span className={styles.cardTitle}>预算与实际</span>
             <span className={styles.trend}>
               <TrendingDown />
               4.0%
@@ -974,7 +974,7 @@ export function FinanceBoard({ T }: { T: number }) {
                     states={TEAM_SPEND_STATES.map((total) => usdK((team.actual * total) / 822))}
                     className={styles.listValue}
                   />{" "}
-                  of {usdK(team.budget)}
+                  / {usdK(team.budget)}
                 </span>
                 <i>
                   <b
@@ -987,8 +987,8 @@ export function FinanceBoard({ T }: { T: number }) {
             ))}
           </ul>
           <span className={styles.teamTotal}>
-            <span>Total</span>
-            <b>$822K of $1.45M</b>
+            <span>合计</span>
+            <b>$822K / $1.45M</b>
           </span>
         </div>
       </div>
@@ -1007,25 +1007,25 @@ const LOG_KPIS: {
 }[] = [
   {
     icon: PackageCheck,
-    label: "Delivered",
+    label: "已送达",
     values: ["1,284", "1,291", "1,303", "1,316"],
     delta: "+4%",
   },
-  { icon: Timer, label: "On time", values: ["96%", "96%", "97%", "97%"], delta: "+1.2%" },
-  { icon: Truck, label: "In transit", values: ["212", "205", "197", "190"], delta: "+8" },
+  { icon: Timer, label: "准时", values: ["96%", "96%", "97%", "97%"], delta: "+1.2%" },
+  { icon: Truck, label: "运输中", values: ["212", "205", "197", "190"], delta: "+8" },
   {
     icon: TriangleAlert,
-    label: "Delayed",
+    label: "延迟",
     values: ["18", "17", "15", "16"],
     delta: "+3",
     down: true,
   },
 ];
 const REGIONS = [
-  { label: "North", values: ["82%", "83%", "84%", "84%"] },
-  { label: "South", values: ["74%", "75%", "75%", "77%"] },
-  { label: "East", values: ["66%", "66%", "68%", "69%"] },
-  { label: "West", values: ["48%", "51%", "53%", "52%"] },
+  { label: "北部", values: ["82%", "83%", "84%", "84%"] },
+  { label: "南部", values: ["74%", "75%", "75%", "77%"] },
+  { label: "东部", values: ["66%", "66%", "68%", "69%"] },
+  { label: "西部", values: ["48%", "51%", "53%", "52%"] },
 ];
 const SHIPMENTS = [
   { route: "Oakland to Reno", eta: "2:40 pm", late: false },
@@ -1049,7 +1049,7 @@ function DeliveriesApp({ T, ask }: SceneProps) {
       {/* The answer in a sentence, in place of a title. It names no figures,
           so it holds while the numbers below roll. */}
       <p className={styles.mobileLead} style={arrive(T, 0)}>
-        Mostly on time, with the West running behind.
+        总体准时，西部略有延迟。
       </p>
       <div className={styles.kpis2}>
         {LOG_KPIS.map((kpi, i) => {
@@ -1070,8 +1070,8 @@ function DeliveriesApp({ T, ask }: SceneProps) {
       </div>
       <div className={styles.card} style={arrive(T, 5)}>
         <span className={styles.cardTop}>
-          <span className={styles.label}>On time by region</span>
-          <Select label="Today" />
+          <span className={styles.label}>各区域准时率</span>
+          <Select label="今天" />
         </span>
         <ul className={styles.reps} data-compact>
           {REGIONS.map((r, i) => {
@@ -1089,15 +1089,15 @@ function DeliveriesApp({ T, ask }: SceneProps) {
         </ul>
       </div>
       <div className={styles.card} style={arrive(T, 6)}>
-        <span className={styles.label}>Live shipments</span>
+        <span className={styles.label}>实时运单</span>
         {SHIPMENTS.map((s) => (
           <span key={s.route} className={styles.shipment}>
             <span>
               <b>{s.route}</b>
-              <em>ETA {s.eta}</em>
+              <em>预计 {s.eta} 到达</em>
             </span>
             <span className={styles.badge} data-late={s.late || undefined}>
-              {s.late ? "Delayed" : "On time"}
+              {s.late ? "延迟" : "准时"}
             </span>
           </span>
         ))}

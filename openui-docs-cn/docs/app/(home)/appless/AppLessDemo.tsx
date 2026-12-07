@@ -25,10 +25,10 @@ import mapStyles from "./DeliveryMap.module.css";
 import { scenes } from "./demo-programs";
 
 const mobileRequests = {
-  dinner: "Order dinner nearby",
-  truffle: "Customize my pizza",
-  cart: "Add the pizza to my cart",
-  checkout: "Checkout with saved details",
+  dinner: "在附近订晚餐",
+  truffle: "自定义我的披萨",
+  cart: "把这份披萨加入购物车",
+  checkout: "用已保存的信息结账",
 };
 
 // The presentation's component signatures, in their original positional order.
@@ -129,7 +129,7 @@ function DemoNode({
           {p.trailing ? (
             <span className={styles.trailing}>
               {p.trailing === "Selected" ? (
-                <Check size={15} aria-label="Selected" className={styles.selectedCheck} />
+                <Check size={15} aria-label="已选中" className={styles.selectedCheck} />
               ) : (
                 str(p.trailing)
               )}
@@ -178,7 +178,7 @@ function DemoNode({
             <small>{str(p.subtitle)}</small>
             <span className={styles.cartPrice}>
               <strong>{str(p.price)}</strong>
-              <small>Qty 1</small>
+              <small>数量 1</small>
             </span>
           </div>
         </div>
@@ -190,7 +190,7 @@ function DemoNode({
             className={mapStyles.map}
             viewBox="0 0 300 150"
             role="img"
-            aria-label={`Illustrative delivery map to ${str(p.address)}`}
+            aria-label={`示意配送地图，目的地为 ${str(p.address)}`}
           >
             <rect width="300" height="150" fill="var(--map-land)" />
             <path d="M0 0H46L15 150H0Z" fill="var(--map-water)" />
@@ -236,7 +236,7 @@ function DemoNode({
           </svg>
           <div>
             <span>
-              <b>Arriving in {str(p.eta)}</b>
+              <b>预计 {str(p.eta)} 后送达</b>
               <small>{str(p.address)}</small>
             </span>
             <span className={styles.deliveryDot} />
@@ -304,17 +304,17 @@ function DemoNode({
 // What each top-level block is called in the timeline. A list or key-value
 // block is named after its own header when it has one.
 const blockNames: Record<string, string> = {
-  CardHeader: "Header",
-  TextContent: "Section title",
-  ListBlock: "List",
-  KVList: "Summary",
-  ImageBlock: "Photo",
-  ProductDetails: "Product details",
-  ProductItem: "Cart item",
-  DeliveryMap: "Delivery map",
-  Chips: "Filter chips",
-  Button: "Button",
-  Buttons: "Actions",
+  CardHeader: "页头",
+  TextContent: "小节标题",
+  ListBlock: "列表",
+  KVList: "汇总",
+  ImageBlock: "图片",
+  ProductDetails: "商品详情",
+  ProductItem: "购物车条目",
+  DeliveryMap: "配送地图",
+  Chips: "筛选标签",
+  Button: "按钮",
+  Buttons: "操作区",
 };
 function blockName(node: ElementNode) {
   const header = str(node.props.header).toLowerCase();
@@ -376,23 +376,23 @@ export function AppLessDemo() {
     const lineOf = (id: string) => lines.findIndex((line) => line.startsWith(`${id} = `)) + 1;
     const rootLine = lineOf("root");
     return [
-      { key: "asked", label: "User asked a query", detail: scene.request, atLine: 0 },
-      { key: "writing", label: "OUI-1 started writing OpenUI Lang", atLine: 1 },
+      { key: "asked", label: "用户发出请求", detail: scene.request, atLine: 0 },
+      { key: "writing", label: "OUI-1 开始编写 OpenUI Lang", atLine: 1 },
       ...settled.map((node, index) => ({
         key: node.statementId ?? String(index),
-        label: `${blockName(node)} rendered`,
+        label: `${blockName(node)} 已渲染`,
         atLine: Math.max(rootLine, lineOf(node.statementId ?? "")),
       })),
-      { key: "ready", label: "Interface ready", atLine: lines.length },
+      { key: "ready", label: "界面就绪", atLine: lines.length },
     ];
   }, [lines, scene, settled]);
   const timer = (
     <div
       className={`${styles.timer} ${complete ? styles.timerDone : ""}`}
-      title="Elapsed time of the scripted browser replay, not model inference latency"
+      title="脚本化浏览器回放的已用时长，并非模型推理延迟"
     >
       {reduced ? (
-        <small>Static preview</small>
+        <small>静态预览</small>
       ) : (
         <strong>
           <time>
@@ -471,7 +471,7 @@ export function AppLessDemo() {
           <span>{mobileRequests[scene.key]}</span>
         </div>
         <div className={styles.mobileTiming}>
-          <span className={styles.mobileRequestLabel}>Time to render</span>
+          <span className={styles.mobileRequestLabel}>渲染耗时</span>
           {timer}
         </div>
       </div>
@@ -479,13 +479,13 @@ export function AppLessDemo() {
         {/* The same source and replay power all three panels. */}
         <div className={styles.panelHeader}>
           <span className={styles.codeLabel}>OpenUI Lang</span>
-          <span className={styles.panelMeta}>Source</span>
+          <span className={styles.panelMeta}>源码</span>
           <span className={styles.compactTimer}>{timer}</span>
         </div>
         <pre
           className={styles.code}
           ref={code}
-          aria-label="OpenUI Lang source for the phone interface"
+          aria-label="手机界面的 OpenUI Lang 源码"
         >
           <code>
             {lines.slice(0, count).map((line, i) => (
@@ -503,19 +503,19 @@ export function AppLessDemo() {
       </div>
       <div className={styles.previewPanel}>
         <div className={styles.panelHeader}>
-          <span className={styles.previewLabel}>Live preview</span>
+          <span className={styles.previewLabel}>实时预览</span>
           <div className={styles.controls}>
             <div>
               {!reduced && (
                 <button
-                  aria-label={paused ? "Play demo animation" : "Pause demo animation"}
+                  aria-label={paused ? "播放演示动画" : "暂停演示动画"}
                   onClick={() => setPaused(!paused)}
                 >
                   {paused ? <Play size={15} /> : <Pause size={15} />}
                 </button>
               )}
               <button
-                aria-label="Restart demo"
+                aria-label="重新播放演示"
                 onClick={() => {
                   setFrame({ scene: 0, tick: 0 });
                   setPaused(false);
@@ -545,7 +545,7 @@ export function AppLessDemo() {
               inert={compact}
               onPointerDown={() => setPaused(true)}
               onFocusCapture={() => setPaused(true)}
-              aria-label="Rendered phone interface"
+              aria-label="渲染出的手机界面"
               key={scene.key}
             >
               {settled.map((node, index) => {
@@ -568,11 +568,11 @@ export function AppLessDemo() {
       {/* Wide screens only: the replay told as events, right of the phone. */}
       <div className={styles.timeline}>
         <div className={styles.panelHeader}>
-          <span>Render trace</span>
+          <span>渲染轨迹</span>
           <span className={styles.panelMeta}>OUI-1</span>
         </div>
         <div className={styles.traceSummary}>
-          <span className={styles.timerLabel}>Time to render</span>
+          <span className={styles.timerLabel}>渲染耗时</span>
           {timer}
           <div className={styles.progressTrack} aria-hidden="true">
             <span
@@ -583,7 +583,7 @@ export function AppLessDemo() {
             />
           </div>
         </div>
-        <ol className={styles.events} aria-label="Replay timeline">
+        <ol className={styles.events} aria-label="回放时间线">
           {events.map((event) => (
             <li key={event.key} className={styles.event} data-done={count >= event.atLine}>
               {/* always present, so the rail keeps its place in a static preview */}

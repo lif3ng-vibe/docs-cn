@@ -17,20 +17,20 @@ const LESS_TO_STREAM = (20 / 4.9).toFixed(1);
 const NUMBERS = [
   {
     value: `${FEWER_TOKENS}%`,
-    benefit: "fewer tokens",
-    detail: "Than LLM-written HTML, per screen",
+    benefit: "更少 Token",
+    detail: "相比 LLM 直接写 HTML，按每屏计",
     Icon: ChartColumnDecreasing,
   },
   {
     value: `${LOWER_COST}%`,
-    benefit: "cheaper",
-    detail: "To generate each screen",
+    benefit: "更省钱",
+    detail: "每屏的生成成本",
     Icon: TrendingDown,
   },
   {
     value: `${LESS_TO_STREAM}×`,
-    benefit: "faster to stream",
-    detail: "So dashboards render sooner",
+    benefit: "流式更快",
+    detail: "仪表盘更早呈现",
     Icon: ChartLine,
   },
 ];
@@ -40,7 +40,7 @@ export function DashboardNumbers() {
     <section className={styles.numbersSection} aria-labelledby="dashboard-numbers-title">
       <div className={styles.container}>
         <h2 id="dashboard-numbers-title" className="sr-only">
-          Benchmark results
+          基准测试结果
         </h2>
         <dl className={styles.numbers}>
           {NUMBERS.map((item) => (
@@ -58,7 +58,7 @@ export function DashboardNumbers() {
           ))}
         </dl>
         <Link href="/benchmarks" className={styles.numbersLink}>
-          View benchmarks
+          查看基准测试
           <ArrowRight aria-hidden="true" />
         </Link>
       </div>

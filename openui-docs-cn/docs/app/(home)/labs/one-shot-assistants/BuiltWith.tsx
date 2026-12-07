@@ -25,19 +25,19 @@ const CARDS: {
   {
     id: "openui",
     chip: "OpenUI",
-    title: "Live UI for every step",
+    title: "每一步都有实时 UI",
     description:
-      "Turns each question and result into interactive components from your own design system. Open source.",
-    cta: { label: "Visit GitHub", href: OPENUI_GITHUB },
+      "把每个问题和结果都变成来自你自己设计系统的交互组件。开源。",
+    cta: { label: "访问 GitHub", href: OPENUI_GITHUB },
     screen: <RenderScreen />,
   },
   {
     id: "intent",
     chip: "Intent-1",
-    title: "Understands intent as you type",
+    title: "边输入边理解意图",
     description:
-      "Matches what the person types to what your product can do: its actions, catalogs and user data.",
-    cta: { label: "Visit website", href: INTENT_SITE },
+      "把用户输入的内容与你的产品能做的事匹配起来：它的操作、商品目录和用户数据。",
+    cta: { label: "访问网站", href: INTENT_SITE },
     screen: <IntentScreen />,
   },
 ];

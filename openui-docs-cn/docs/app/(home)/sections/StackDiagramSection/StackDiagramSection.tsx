@@ -30,7 +30,7 @@ type WorksWithMark =
 function WorksWith({ marks }: { marks: WorksWithMark[] }) {
   return (
     <div className={styles.panelWorks}>
-      <p className={styles.panelWorksLabel}>Works with</p>
+      <p className={styles.panelWorksLabel}>兼容</p>
       <div className={styles.panelWorksLogos}>
         {marks.map((mark) => {
           if ("text" in mark) {
@@ -171,41 +171,41 @@ const DESCRIPTIONS: Record<
   }
 > = {
   application: {
-    title: "What your users interact with",
+    title: "用户直接交互的界面",
     description:
-      "Integrate in your existing app surface or start with a production-grade starter template.",
-    cloudLabel: "With OpenUI Cloud you can generate",
-    cloud: ["Reports", "Slides", "Dashboards"],
+      "集成到你现有的应用界面中，或从生产级起步模板开始。",
+    cloudLabel: "通过 OpenUI Cloud 可以生成",
+    cloud: ["报告", "幻灯片", "仪表盘"],
     docsHref: "/docs/agent/getting-started/introduction",
-    ctaLabel: "Agent Interface",
+    ctaLabel: "智能体接口",
     worksWith: APP_SURFACE_MARKS,
   },
   rendering: {
-    title: "Render your UI components",
+    title: "渲染你的 UI 组件",
     description:
-      "The runtime renders with our open-source OpenUI library, ShadCN, Material, or your own components.",
-    cloud: ["Advanced UI library", "Responsive UI", "Production-grade rendering"],
+      "运行时使用开源的 OpenUI 组件库、ShadCN、Material 或你自己的组件进行渲染。",
+    cloud: ["高级 UI 组件库", "响应式 UI", "生产级渲染"],
     docsHref: "/docs/agent/core-concepts/generative-ui",
     worksWith: UI_LIBRARY_BADGES,
   },
   lang: {
-    title: "Connect models to UI",
+    title: "连接模型与 UI",
     description:
-      "A streaming protocol between your model and the UI runtime. 3x faster and consumes 67% fewer tokens.",
-    cloud: ["Output validation", "Automatic correction"],
+      "模型与 UI 运行时之间的流式协议。速度快 3 倍，Token 消耗减少 67%。",
+    cloud: ["输出校验", "自动修正"],
     docsHref: "/docs/openui-lang",
   },
   backend: {
-    title: "Bring your agent backend",
-    description: "Use any framework, tools, APIs, and data sources.",
-    cloud: ["Data persistence", "Reliability", "Observability", "Inbuilt tools"],
+    title: "自带智能体后端",
+    description: "任意框架、工具、API 和数据源都可以使用。",
+    cloud: ["数据持久化", "可靠性", "可观测性", "内置工具"],
     docsHref: "/docs/build-agents/tools",
     worksWith: FRAMEWORK_BADGES,
   },
   model: {
-    title: "Use any model",
-    description: "Generate OpenUI Lang with your preferred LLM.",
-    cloud: ["One API", "Provider fallbacks"],
+    title: "使用任意模型",
+    description: "用你偏好的 LLM 生成 OpenUI Lang。",
+    cloud: ["统一 API", "提供商回退"],
     docsHref: "/docs/agent/reference/adapters-and-formats",
     worksWith: LLM_BADGES,
   },
@@ -244,7 +244,7 @@ export function StackDiagramSection() {
         <div className={styles.diagram}>
           <div className={styles.group}>
             <div className={styles.chip}>
-              <span>Agentic Frontend</span>
+              <span>智能体前端</span>
             </div>
             <div {...layerProps("application")}>
               <div className={`${styles.content} ${styles.contentSplit}`}>
@@ -252,7 +252,7 @@ export function StackDiagramSection() {
                   <span className={styles.itemIcon}>
                     <Browser size={ICON_SIZE} />
                   </span>
-                  <span className={styles.itemTitle}>App surface</span>
+                  <span className={styles.itemTitle}>应用界面</span>
                 </div>
                 <span className={styles.layerArrow}>
                   <ArrowRight size={12} weight="bold" />
@@ -302,7 +302,7 @@ export function StackDiagramSection() {
 
           <div className={styles.group}>
             <div className={styles.chip}>
-              <span>Agentic Backend</span>
+              <span>智能体后端</span>
             </div>
             <div {...layerProps("backend")}>
               <div className={`${styles.content} ${styles.contentSplit}`}>
@@ -310,7 +310,7 @@ export function StackDiagramSection() {
                   <span className={styles.itemIcon}>
                     <TreeStructure size={ICON_SIZE} />
                   </span>
-                  <span className={styles.itemTitle}>Orchestration &amp; Tools</span>
+                  <span className={styles.itemTitle}>编排与工具</span>
                 </div>
                 <span className={styles.layerArrow}>
                   <ArrowRight size={12} weight="bold" />
@@ -345,7 +345,7 @@ export function StackDiagramSection() {
             type="button"
             className={styles.trayClose}
             onClick={() => setTrayOpen(false)}
-            aria-label="Close details"
+            aria-label="关闭详情"
           >
             <X size={16} weight="bold" />
           </button>
@@ -362,7 +362,7 @@ export function StackDiagramSection() {
               <span className={styles.ctaInline}>
                 <Button
                   href={active.docsHref}
-                  text={active.ctaLabel ?? "View Docs"}
+                  text={active.ctaLabel ?? "查看文档"}
                   variant="tertiary"
                 />
               </span>
@@ -370,7 +370,7 @@ export function StackDiagramSection() {
                 <BevelButton
                   variant="primary"
                   href={active.docsHref}
-                  label={active.ctaLabel ?? "View Docs"}
+                  label={active.ctaLabel ?? "查看文档"}
                   badge={<ArrowRight size={16} weight="bold" />}
                 />
               </span>
@@ -380,7 +380,7 @@ export function StackDiagramSection() {
 
             <div className={styles.panelCloud}>
               <p className={styles.panelCloudLabel}>
-                {active.cloudLabel ?? "With OpenUI Cloud you get"}
+                {active.cloudLabel ?? "通过 OpenUI Cloud 你可以获得"}
               </p>
               <ul className={styles.panelCloudChips}>
                 {active.cloud.map((feature) => (

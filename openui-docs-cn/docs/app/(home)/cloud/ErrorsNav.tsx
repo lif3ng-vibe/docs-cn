@@ -24,7 +24,7 @@ export function ErrorsNav({
 }) {
   return (
     <div className={`${styles.nav} ${className}`.trim()}>
-      <span className={styles.title}>Errors</span>
+      <span className={styles.title}>错误</span>
       <span className={styles.views}>
         {VIEWS.map((view, i) => (
           <span key={view} data-active={i === active}>
@@ -42,7 +42,7 @@ export function ErrorsNav({
         ))}
         <span className={styles.chip}>
           <Calendar />
-          Last 30 days
+          最近 30 天
         </span>
       </span>
     </div>

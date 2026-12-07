@@ -18,33 +18,33 @@ import { SurfaceStage } from "./SurfaceStage";
 import { UseCaseStage } from "./UseCaseStage";
 
 export const metadata: Metadata = {
-  title: "One-shot assistants | Assistants that respond as you type",
+  title: "One-shot 助手 | 随输入即时响应的助手",
   description:
-    "Intent-1 and OpenUI let people book, order and buy in one go. The interface builds itself as they type.",
+    "Intent-1 与 OpenUI 让用户一口气完成预订、下单和购买，界面随他们的输入自行生成。",
   alternates: { canonical: "/labs/one-shot-assistants" },
   openGraph: {
-    title: "One-shot assistants | Assistants that respond as you type",
-    description: "Intent-1 understands what people want as they type. OpenUI shows it as live UI.",
+    title: "One-shot 助手 | 随输入即时响应的助手",
+    description: "Intent-1 在用户输入时理解他们想要什么，OpenUI 将其呈现为实时 UI。",
     url: "/labs/one-shot-assistants",
     type: "website",
   },
 };
 
 /* The words that take turns at the end of the hero title. */
-const TITLE_WORDS = ["travel", "shopping", "research"] as const;
+const TITLE_WORDS = ["旅行", "购物", "调研"] as const;
 
 /* The two full-width feature stages under the problem cards. */
 const FEATURES = [
   {
     id: "use-case",
-    title: "Works across any use case",
-    lead: "Build one-shot assistants for shopping, food, rides, travel and tickets.",
+    title: "适用于任何场景",
+    lead: "为购物、外卖、打车、旅行和票务构建 One-shot 助手。",
     stage: <UseCaseStage />,
   },
   {
     id: "surface",
-    title: "Works across any surface",
-    lead: "Run one-shot assistants on laptops, phones, watches and more.",
+    title: "适用于任何设备",
+    lead: "让 One-shot 助手跑在笔记本电脑、手机、手表等设备上。",
     stage: <SurfaceStage />,
   },
 ];
@@ -66,7 +66,7 @@ export default function OneShotAssistantsPage() {
             <div className={deviceStyles.screen}>
               <iframe
                 src="/docs-cn/openui/one-shot-assistants/hero.html"
-                title="A sentence is typed, each phrase opens a picker, and a Yosemite weekend stay gets booked"
+                title="输入一句话，每个短语弹出选择器，一场 Yosemite 周末住宿就此订好"
                 className={page.reel}
                 scrolling="no"
               />
@@ -92,22 +92,21 @@ export default function OneShotAssistantsPage() {
               <span className={gatewayStyles.eyebrow}>
                 {/* One flex item, so the eyebrow's gap doesn't widen the spaces. */}
                 <span>
-                  Powered by <span className={page.fade}>OpenUI</span> and{" "}
-                  <span className={page.fade}>Intent-1</span>
+                  由 <span className={page.fade}>OpenUI</span> 与{" "}
+                  <span className={page.fade}>Intent-1</span> 驱动
                 </span>
               </span>
               <span className={gatewayStyles.title}>
-                Build one-shot
+                构建 One-shot
                 <br />
-                assistants for <RotatingWord words={TITLE_WORDS} />
+                助手，适用于 <RotatingWord words={TITLE_WORDS} />
               </span>
             </span>
           }
           subtitle={
             <span className={`${gatewayStyles.subtitle} ${styles.heroSubtitle}`}>
-              Skip the back-and-forth with your assistant.{" "}
-              <span className={page.nowrap}>One-shot</span> assistants get the whole task done in
-              one turn.
+              别再和助手反复拉扯。{" "}
+              <span className={page.nowrap}>One-shot</span> 助手一轮就能办完整件事。
             </span>
           }
           commandSlot={
@@ -116,14 +115,14 @@ export default function OneShotAssistantsPage() {
                 href={DEMO}
                 external
                 variant="primary"
-                label="Live Demo"
+                label="在线演示"
                 badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
               />
               <BevelButton
                 href={STARTER}
                 external
                 variant="secondary"
-                label="Explore GitHub"
+                label="前往 GitHub"
                 badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
               />
             </div>
@@ -138,7 +137,7 @@ export default function OneShotAssistantsPage() {
       <main>
         <section
           className={`${styles.statementBand} ${page.problemBand}`}
-          aria-label="The problem with today’s assistants"
+          aria-label="当今助手的问题"
         >
           <ProblemPair />
         </section>
@@ -175,7 +174,7 @@ export default function OneShotAssistantsPage() {
         >
           <div className={styles.howInner}>
             <h2 id="one-shot-built-title" className={`${styles.howTitle} ${page.center}`}>
-              Built with OpenUI and Intent-1.
+              基于 OpenUI 与 Intent-1 构建。
             </h2>
             <BuiltWith />
           </div>
@@ -184,21 +183,21 @@ export default function OneShotAssistantsPage() {
         {/* The closing line and the hero's two actions, as the Cloud pages close. */}
         <div className={`${styles.statementBand} ${styles.closingBand} ${page.closing}`}>
           <h2 className={`${styles.statement} ${styles.statementLarge}`}>
-            Build your first <span className={page.nowrap}>one-shot</span> assistant.
+            构建你的第一个 <span className={page.nowrap}>one-shot</span> 助手。
           </h2>
           <div className={`${gatewayStyles.ctaGroup} ${styles.statementActions}`}>
             <BevelButton
               href={DEMO}
               external
               variant="primary"
-              label="Live Demo"
+              label="在线演示"
               badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
             />
             <BevelButton
               href={STARTER}
               external
               variant="secondary"
-              label="Explore GitHub"
+              label="前往 GitHub"
               badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
             />
           </div>

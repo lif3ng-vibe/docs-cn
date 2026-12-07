@@ -11,23 +11,23 @@ import styles from "./TraceGapDiagram.module.css";
    not in here: it sits in the two headings as their second line, where it
    states the contrast the rest of the rows then work through. */
 const ROWS = [
-  { trace: "The request succeeded", outcome: "Did the user get what they needed?" },
-  { trace: "No errors occurred", outcome: "Did the experience actually work?" },
-  { trace: "The model and tools worked", outcome: "Why did the user retry or leave?" },
-  { trace: "The system behaved as expected", outcome: "What needs to improve for the user?" },
+  { trace: "请求成功了", outcome: "用户得到所需的东西了吗？" },
+  { trace: "没有发生错误", outcome: "体验真的有效吗？" },
+  { trace: "模型和工具都正常工作", outcome: "用户为什么重试或离开？" },
+  { trace: "系统按预期运行", outcome: "对用户而言，什么需要改进？" },
 ];
 
 export function TraceGapDiagram() {
   return (
     <figure
       className={styles.diagram}
-      aria-label="What traces record compared with what users experience"
+      aria-label="链路追踪记录的内容与用户实际体验的对比"
     >
       <div className={styles.half}>
-        <p className={styles.eyebrow}>Execution : Successful</p>
+        <p className={styles.eyebrow}>执行：成功</p>
         <h3 className={styles.heading}>
-          Traces can tell you
-          <span className={styles.headingGloss}>What the agent did</span>
+          链路追踪能告诉你
+          <span className={styles.headingGloss}>智能体做了什么</span>
         </h3>
         <ul className={styles.list}>
           {ROWS.map(({ trace }) => (
@@ -44,10 +44,10 @@ export function TraceGapDiagram() {
       </div>
 
       <div className={styles.half}>
-        <p className={styles.eyebrow}>Outcome : Failed</p>
+        <p className={styles.eyebrow}>结果：失败</p>
         <h3 className={styles.heading}>
-          But traces can’t tell you
-          <span className={styles.headingGloss}>What the user experienced</span>
+          但链路追踪无法告诉你
+          <span className={styles.headingGloss}>用户体验到了什么</span>
         </h3>
         <ul className={styles.list}>
           {ROWS.map(({ outcome }) => (

@@ -31,7 +31,7 @@ export function FixWithAgent() {
         </div>
         <span className={styles.button} data-pressed="true">
           <Bot />
-          Fix with agent
+          用智能体修复
           <ChevronDown />
         </span>
       </div>
@@ -50,17 +50,17 @@ export function FixWithAgent() {
 
         <div className={styles.prompt}>
           <p>
-            In <code>prompts/hotel-search.md</code>, line 19 uses <code>PhotoGallery</code>, which
-            v2.4 removed. Replace it with <code>Carousel(images)</code>.
+            在 <code>prompts/hotel-search.md</code> 中，第 19 行使用了 <code>PhotoGallery</code>
+            ，而 v2.4 已将其移除。请替换为 <code>Carousel(images)</code>。
           </p>
-          <p>Then confirm the last 50 failing outputs no longer reference it.</p>
+          <p>然后确认最近 50 条失败的输出不再引用它。</p>
         </div>
 
         <div className={styles.foot}>
-          <span className={styles.hint}>Paste it into Claude Code</span>
+          <span className={styles.hint}>粘贴到 Claude Code</span>
           <span className={styles.secondary}>
             <Copy />
-            Copy prompt
+            复制提示词
           </span>
         </div>
       </div>

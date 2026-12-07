@@ -24,10 +24,10 @@ const MODELS: ProofItem[] = [
 export function ModelProof() {
   return (
     <RendererProofLine
-      lead="Generate with"
+      lead="由以下模型生成"
       items={MODELS}
       href="/cloud/gateway/models"
-      more="and hundreds more"
+      more="以及数百款其他模型"
       logosOnly
     />
   );
@@ -38,25 +38,25 @@ export function ModelProof() {
 const CASES = [
   {
     id: "finance",
-    label: "Finance",
+    label: "财务",
     form: "chat",
-    notch: "Your agent",
-    where: "as an answer in chat",
+    notch: "你的智能体",
+    where: "作为聊天中的一句回答",
   },
-  { id: "sales", label: "Sales", form: "page", notch: "Your app", where: "as a dashboard page" },
+  { id: "sales", label: "销售", form: "page", notch: "你的应用", where: "作为仪表盘页面" },
   {
     id: "support",
-    label: "Support",
+    label: "客服",
     form: "copilot",
-    notch: "Your copilot",
-    where: "beside a copilot",
+    notch: "你的 Copilot",
+    where: "在 Copilot 旁边",
   },
   {
     id: "logistics",
-    label: "Logistics",
+    label: "物流",
     form: "mobile",
-    notch: "Your app",
-    where: "in a mobile app",
+    notch: "你的应用",
+    where: "在移动应用里",
   },
 ] as const;
 
@@ -142,7 +142,7 @@ export function DashboardHeroStage() {
       <div
         className={`${gatewayStyles.heroArtSpace} ${styles.stage}`}
         role="img"
-        aria-label={`A live ${item.label.toLowerCase()} dashboard built from the product's own components, shown ${item.where}`}
+        aria-label={`由产品自身组件构建的实时${item.label}仪表盘，${item.where}`}
       >
         <FadedDither band="light" className={gatewayStyles.heroShader} />
         <div className={gatewayStyles.heroArtwork}>
@@ -153,7 +153,7 @@ export function DashboardHeroStage() {
                   {notch}
                   <Scene
                     T={T}
-                    ask={<Ask text="How are deliveries doing today?" style={pop(T, 0.05)} avatar />}
+                    ask={<Ask text="今天的配送情况怎么样？" style={pop(T, 0.05)} avatar />}
                   />
                 </div>
               </div>
@@ -173,15 +173,15 @@ export function DashboardHeroStage() {
                           <X />
                         </span>
                         <div className={styles.thread}>
-                          <Said who="User" style={pop(T, 0.2)}>
-                            <Ask text="Where are we missing SLA?" />
+                          <Said who="用户" style={pop(T, 0.2)}>
+                            <Ask text="我们在哪些地方没有达成 SLA？" />
                           </Said>
-                          <Said who="Assistant" style={focus(T, 0.55)}>
-                            <Reply text="Mostly urgent billing tickets after 6 pm. I added them to your board." />
+                          <Said who="助手" style={focus(T, 0.55)}>
+                            <Reply text="主要是下午 6 点之后的紧急账单工单。我已把它们加到你的看板里。" />
                           </Said>
                         </div>
                         <span className={styles.composer}>
-                          Ask for a change
+                          要求修改
                           <i>
                             <ArrowUp />
                           </i>
@@ -193,7 +193,7 @@ export function DashboardHeroStage() {
                     <>
                       <div className={styles.turn}>
                         <Ask
-                          text="How are we tracking against budget this quarter?"
+                          text="本季度的预算执行情况怎么样？"
                           style={pop(T, 0.05)}
                           avatar
                         />
@@ -214,7 +214,7 @@ export function DashboardHeroStage() {
       <button
         type="button"
         className={`${tabStyles.playToggle} ${styles.playToggle}`}
-        aria-label={paused ? "Resume rotating the use cases" : "Stop rotating the use cases"}
+        aria-label={paused ? "继续轮播用例" : "停止轮播用例"}
         onClick={() => setPaused((value) => !value)}
       >
         {paused ? (
@@ -224,7 +224,7 @@ export function DashboardHeroStage() {
         )}
       </button>
       <div className={`${tabStyles.tabsBar} ${styles.tabsBar}`}>
-        <div className={tabStyles.tabs} role="tablist" aria-label="Use cases">
+        <div className={tabStyles.tabs} role="tablist" aria-label="用例">
           {CASES.map((c, i) => (
             <button
               key={c.id}

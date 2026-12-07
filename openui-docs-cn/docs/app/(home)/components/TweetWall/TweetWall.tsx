@@ -40,7 +40,7 @@ export function TweetWall() {
     <div
       className={styles.root}
       role="region"
-      aria-label="What people are saying on X"
+      aria-label="大家在 X 上的评价"
       data-nosnippet=""
     >
       {mounted && (

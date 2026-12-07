@@ -27,9 +27,9 @@ import { blurIn, clamp01, easeOut, grown, lerp, pop, ramp } from "./motion";
    Analytics, Midnight from the dark overview. The regions sit in the same
    places in every look, so a theme switch restyles in place. */
 export const LOOKS = [
-  { id: "midnight", label: "Graphite" },
-  { id: "studio", label: "Indigo" },
-  { id: "vivid", label: "Pastel" },
+  { id: "midnight", label: "石墨" },
+  { id: "studio", label: "靛蓝" },
+  { id: "vivid", label: "粉彩" },
 ] as const;
 export type LookId = (typeof LOOKS)[number]["id"];
 /* Every look comes in light and dark. */
@@ -76,9 +76,9 @@ const growth = (s: DashState, id: keyof typeof ORDER): Grow => {
 /* ---------- Content ---------- */
 
 const TITLE: Record<LookId, string> = {
-  studio: "Newsletter analytics",
-  vivid: "Your newsletter",
-  midnight: "Newsletter performance",
+  studio: "邮件简报分析",
+  vivid: "你的邮件简报",
+  midnight: "简报表现",
 };
 
 type Kpi = {
@@ -93,69 +93,69 @@ const KPIS: Kpi[] = [
     icon: Users,
     value: ["18,420", "18,436"],
     delta: "8.2%",
-    label: { studio: "Active subscribers", vivid: "Subscribers", midnight: "Active subscribers" },
-    note: "Net audience growth",
+    label: { studio: "活跃订阅者", vivid: "订阅者", midnight: "活跃订阅者" },
+    note: "受众净增长",
   },
   {
     icon: MailOpen,
     value: ["47.8%", "47.9%"],
     delta: "3.1%",
-    label: { studio: "Open rate", vivid: "Opens", midnight: "Average open rate" },
-    note: "Across your latest campaigns",
+    label: { studio: "打开率", vivid: "打开数", midnight: "平均打开率" },
+    note: "来自最近的几期活动",
   },
   {
     icon: MousePointerClick,
     value: ["18.6%", "18.7%"],
     delta: "1.9%",
-    label: { studio: "CTR", vivid: "Clicks", midnight: "Click rate" },
-    note: "Audience link engagement",
+    label: { studio: "CTR", vivid: "点击数", midnight: "点击率" },
+    note: "受众的链接互动",
   },
   {
     icon: BadgeDollarSign,
     value: ["1,284", "1,286"],
     delta: "6.4%",
-    label: { studio: "Paid subscribers", vivid: "Paid members", midnight: "Paid subscribers" },
-    note: "Active paid members",
+    label: { studio: "付费订阅者", vivid: "付费会员", midnight: "付费订阅者" },
+    note: "当前付费成员",
   },
 ];
 
 /* The last 12 months, ending this month. */
-const MONTHS = ["Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
+const MONTHS = ["12月", "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月"];
 const OPEN = [40.8, 41.2, 42.6, 42.1, 44.8, 49.2, 45.9, 44.1, 46.7, 47.5, 46.9, 47.8];
 const CLICK = [14.2, 14.8, 15.6, 15.2, 16.9, 19.8, 17.6, 16.8, 18.1, 18.4, 18.2, 18.6];
 const NOW = { open: 48.6, click: 19.2 };
 
 const SOURCES = [
-  { label: "Paid subscriptions", value: [5240, 5240], prev: 4810 },
-  { label: "Sponsorships", value: [2180, 2240], prev: 2350 },
-  { label: "Digital products", value: [1040, 1040], prev: 860 },
+  { label: "付费订阅", value: [5240, 5240], prev: 4810 },
+  { label: "赞助", value: [2180, 2240], prev: 2350 },
+  { label: "数字产品", value: [1040, 1040], prev: 860 },
 ];
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
 const CAMPAIGNS = [
   {
-    name: "Weekly Creator Brief",
+    name: "创作者周刊",
     sent: "Nov 2, 2026",
     to: 17840,
     opened: ["8,024", "8,061"],
     clicked: ["3,186", "3,201"],
-    status: "Sending",
+    status: "发送中",
   },
   {
-    name: "AI Tools Worth Trying",
+    name: "值得试的 AI 工具",
     sent: "Oct 26, 2026",
     to: 17620,
     opened: ["8,986", "8,986"],
     clicked: ["2,490", "2,490"],
-    status: "Delivered",
+    status: "已送达",
   },
   {
-    name: "The Creator Economy Report",
+    name: "创作者经济报告",
     sent: "Oct 19, 2026",
     to: 17310,
     opened: ["8,214", "8,214"],
     clicked: ["2,436", "2,436"],
-    status: "Delivered",
+    status: "已送达",
   },
 ];
 const num = (s: string) => Number(s.replace(/[^\d.]/g, ""));
@@ -212,9 +212,9 @@ function Roll({
 }
 
 const STATUS = [
-  { text: "Updated 1m ago", icon: RefreshCw },
-  { text: "Refreshing now", icon: RefreshCw },
-  { text: "Just refreshed", icon: Check },
+  { text: "1 分钟前更新", icon: RefreshCw },
+  { text: "正在刷新", icon: RefreshCw },
+  { text: "刚刚刷新", icon: Check },
 ];
 
 /* One slot: the old line rolls up and out as the new one rolls in. */
@@ -264,9 +264,9 @@ function Head({ look, s }: { look: LookId; s: DashState }) {
         {look === "vivid" ? (
           <>
             <span className={styles.segment}>
-              <span>7 days</span>
-              <span data-on>30 days</span>
-              <span>90 days</span>
+              <span>7 天</span>
+              <span data-on>30 天</span>
+              <span>90 天</span>
             </span>
             <span className={styles.iconButton}>
               <Download />
@@ -279,23 +279,23 @@ function Head({ look, s }: { look: LookId; s: DashState }) {
             </span>
             <span className={styles.select}>
               <SlidersHorizontal />
-              Filters
+              筛选
             </span>
             <span className={styles.button}>
               <Plus />
-              New campaign
+              新建活动
             </span>
           </>
         ) : (
           <>
             <span className={styles.select}>
               <CalendarDays />
-              Last 30 days
+              近 30 天
               <ChevronDown />
             </span>
             <span className={styles.button}>
               <SquarePlus />
-              Create campaign
+              创建活动
             </span>
           </>
         )}
@@ -327,7 +327,7 @@ function Metric({ look, s, kpi, i }: { look: LookId; s: DashState; kpi: Kpi; i: 
           <TrendingUp />
           {look === "studio" ? `+${kpi.delta}` : look === "midnight" ? `+${kpi.delta}` : kpi.delta}
         </span>
-        <span className={styles.note}>{look === "vivid" ? "vs last month" : kpi.note}</span>
+        <span className={styles.note}>{look === "vivid" ? "较上月" : kpi.note}</span>
       </span>
     </div>
   );
@@ -413,16 +413,16 @@ function Squares({ open, click, g }: { open: number[]; click: number[] } & Grow)
       <g className={styles.tip} transform={`translate(${monthX(5) + 12} 4)`}>
         <rect width="96" height="52" rx="4" />
         <text x="9" y="16" data-b>
-          May 2026
+          2026 年 5 月
         </text>
         <text x="9" y="32">
-          Open:
+          打开：
         </text>
         <text x="87" y="32" textAnchor="end">
           {open[5]}%
         </text>
         <text x="9" y="45">
-          Click:
+          点击：
         </text>
         <text x="87" y="45" textAnchor="end">
           {click[5]}%
@@ -477,9 +477,9 @@ function Lines({ open, click, draw }: { open: number[]; click: number[] } & Grow
 }
 
 const CHART_TITLE: Record<LookId, string> = {
-  studio: "Open rate · CTR",
-  vivid: "Opens and clicks over time",
-  midnight: "Audience engagement",
+  studio: "打开率 · CTR",
+  vivid: "打开与点击走势",
+  midnight: "受众互动",
 };
 
 function Engagement({ look, s }: { look: LookId; s: DashState }) {
@@ -490,12 +490,12 @@ function Engagement({ look, s }: { look: LookId; s: DashState }) {
         <span className={styles.cardTitle}>{CHART_TITLE[look]}</span>
         <span className={styles.cardSide}>
           <span className={styles.legend}>
-            <i data-k="click" /> Click rate <i data-k="open" /> Open rate
+            <i data-k="click" /> 点击率 <i data-k="open" /> 打开率
           </span>
           {look === "vivid" ? null : (
             <span className={styles.select}>
               <CalendarDays />
-              {look === "studio" ? "This year" : "Month"}
+              {look === "studio" ? "本年度" : "按月"}
               <ChevronDown />
             </span>
           )}
@@ -515,9 +515,9 @@ function Engagement({ look, s }: { look: LookId; s: DashState }) {
 /* ---------- Newsletter revenue ---------- */
 
 const REVENUE_TITLE: Record<LookId, string> = {
-  studio: "Revenue by source",
-  vivid: "Where revenue comes from",
-  midnight: "Newsletter revenue",
+  studio: "按来源的营收",
+  vivid: "营收来自哪里",
+  midnight: "简报营收",
 };
 const DONUT_R = 44;
 const DONUT_C = 2 * Math.PI * DONUT_R;
@@ -563,7 +563,7 @@ function RevenueChart({ look, now, g, draw }: { look: LookId; now: number[] } & 
           {Math.round((now[0] / total) * 100)}%
         </text>
         <text x="100" y="106" textAnchor="middle" className={styles.gaugeLabel}>
-          Paid subscriptions
+          付费订阅
         </text>
       </svg>
     );
@@ -653,7 +653,7 @@ function RevenueBody({ look, s }: { look: LookId; s: DashState }) {
         ) : null}
       </div>
       {look === "midnight" ? (
-        <span className={styles.caption}>This month vs. previous month</span>
+        <span className={styles.caption}>本月对比上月</span>
       ) : null}
       <ul className={styles.sources}>
         {SOURCES.map((src, i) => (
@@ -710,33 +710,33 @@ function Campaigns({ look, s }: { look: LookId; s: DashState }) {
       <div className={styles.cardHead}>
         {look === "studio" ? (
           <span className={styles.tabs}>
-            <span data-on>Campaigns</span>
-            <span>Sources</span>
-            <span>Segments</span>
+            <span data-on>活动</span>
+            <span>来源</span>
+            <span>分组</span>
           </span>
         ) : (
           <span className={styles.cardTitle}>
-            {look === "vivid" ? "How campaigns did" : "Recent campaigns"}
+            {look === "vivid" ? "活动效果" : "近期活动"}
           </span>
         )}
         {look === "vivid" ? (
           <span className={styles.cardSide}>
             <span className={styles.legend}>
-              <i data-k="click" /> Clicked <i data-k="open" /> Opened <i data-k="rest" /> Not opened
+              <i data-k="click" /> 点击 <i data-k="open" /> 打开 <i data-k="rest" /> 未打开
             </span>
           </span>
         ) : look === "midnight" ? (
-          <span className={styles.ghost}>View campaign history</span>
+          <span className={styles.ghost}>查看活动历史</span>
         ) : null}
       </div>
       <div className={styles.table}>
         {look === "studio" ? null : (
           <span className={styles.th}>
-            <span>Campaign</span>
-            <span>Sent</span>
-            <span>{look === "vivid" ? "Outcome" : "Opened"}</span>
-            <span>{look === "vivid" ? "Open rate" : "Status"}</span>
-            <span>Clicked</span>
+            <span>活动</span>
+            <span>发送时间</span>
+            <span>{look === "vivid" ? "结果" : "打开数"}</span>
+            <span>{look === "vivid" ? "打开率" : "状态"}</span>
+            <span>点击数</span>
           </span>
         )}
         {CAMPAIGNS.map((c, i) => {
@@ -775,7 +775,7 @@ function Campaigns({ look, s }: { look: LookId; s: DashState }) {
                 <b>{rate}%</b>
               ) : (
                 <span>
-                  <span className={styles.pill} data-live={c.status === "Sending" || undefined}>
+                  <span className={styles.pill} data-live={c.status === "发送中" || undefined}>
                     <i />
                     {c.status}
                   </span>

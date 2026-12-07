@@ -34,7 +34,7 @@ export const COMMUNITY_SHOWCASE: ShowcaseRotation = {
       maker: "Jose Estevez",
       makerHref: "https://x.com/JoseEstevez520",
       description:
-        "A reading companion: answers render as generative UI, and clicking any highlighted term opens an explanation right where you are reading.",
+        "一款阅读伴侣：回答以生成式 UI（generative UI）呈现，点击任何高亮词语，就能在你阅读的位置直接展开解释。",
       video: "/docs-cn/openui/community-showcase/curio.mp4",
     },
     {
@@ -43,7 +43,7 @@ export const COMMUNITY_SHOWCASE: ShowcaseRotation = {
       maker: "Stefan Ernst",
       makerHref: "https://github.com/stefan-ernst",
       description:
-        "A self-hosted work management platform. Describe a dashboard widget and it is generated as OpenUI Lang and rendered with @openuidev/svelte-lang.",
+        "一个自托管的工作管理平台。描述一个仪表盘组件，它就会以 OpenUI Lang 生成，并用 @openuidev/svelte-lang 渲染。",
       video: "/docs-cn/openui/community-showcase/windshift.mp4",
     },
     {
@@ -52,7 +52,7 @@ export const COMMUNITY_SHOWCASE: ShowcaseRotation = {
       maker: "Jai Bhasin",
       makerHref: "https://x.com/bhasin_jai_",
       description:
-        "An infinite canvas: describe what you are planning and OpenUI fills it with a dashboard of movable, resizable widgets.",
+        "一块无限画布：描述你的规划，OpenUI 就会填入一个由可移动、可缩放组件组成的仪表盘。",
       video: "/docs-cn/openui/community-showcase/ai-native-dashboard.mp4",
     },
     {
@@ -61,7 +61,7 @@ export const COMMUNITY_SHOWCASE: ShowcaseRotation = {
       maker: "Michael Kolkov",
       makerHref: "https://x.com/michaelkolkov",
       description:
-        "A registry of soccer, NBA, and NFL components that a model fills in with OpenUI Lang: match cards, standings, leaderboards, and charts.",
+        "一个足球、NBA 与 NFL 组件注册表，由模型用 OpenUI Lang 生成填充：比赛卡片、积分榜、排行榜和图表。",
       video: "/docs-cn/openui/community-showcase/openui-sports.mp4",
     },
     {
@@ -70,7 +70,7 @@ export const COMMUNITY_SHOWCASE: ShowcaseRotation = {
       maker: "Ahmed Fahim",
       makerHref: "https://x.com/ahmedfahim21_",
       description:
-        "A lecture companion: pause any NPTEL lecture, ask in your own language, and get quizzes, flashcards, and concept maps.",
+        "一款课程学习伴侣：暂停任意 NPTEL 课程，用自己的语言提问，即可获得测验、记忆卡片和概念图。",
       video: "/docs-cn/openui/community-showcase/learnify.mp4",
     },
   ],

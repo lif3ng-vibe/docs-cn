@@ -30,28 +30,28 @@ function SvgPathIcon({ path, index }: { path: string; index: number }) {
 
 const DEFAULT_FEATURES: FeatureListItem[] = [
   {
-    title: "Live data",
-    description: "Query your tools and MCP servers at runtime",
+    title: "实时数据",
+    description: "运行时查询你的工具与 MCP 服务器",
     icon: <SvgPathIcon path={svgPaths.p10e86100} index={0} />,
   },
   {
-    title: "Works across platforms",
-    description: "React, React Native, Vue, etc",
+    title: "跨平台可用",
+    description: "支持 React、React Native、Vue 等",
     icon: <SvgPathIcon path={svgPaths.p2cbb5d00} index={1} />,
   },
   {
-    title: "Native Streaming",
-    description: "UI renders in real time",
+    title: "原生流式",
+    description: "UI 实时渲染",
     icon: <SvgPathIcon path={svgPaths.p33780400} index={2} />,
   },
   {
-    title: "Interactive",
-    description: "Reactive state, inputs, and tool-connected actions",
+    title: "可交互",
+    description: "响应式状态、输入控件，以及连接工具的操作",
     icon: <SvgPathIcon path={svgPaths.p17c7f700} index={3} />,
   },
   {
-    title: "Safe by Default",
-    description: "No arbitrary code execution",
+    title: "默认安全",
+    description: "不执行任意代码",
     icon: <SvgPathIcon path={svgPaths.p16eec200} index={4} />,
   },
 ];
@@ -68,15 +68,15 @@ export function FeaturesSection({
       <div className={styles.container}>
         {showCta && (
           <div className={styles.header}>
-            <h2 className={styles.title}>Renders 3 times faster</h2>
-            <p className={styles.subtitle}>With 67% fewer tokens</p>
-            <p className={styles.caption}>when compared to JSON-Render</p>
+            <h2 className={styles.title}>渲染速度快 3 倍</h2>
+            <p className={styles.subtitle}>Token 减少 67%</p>
+            <p className={styles.caption}>对比 JSON-Render</p>
             <div className={styles.ctaWrap}>
               <PillLink
                 href="/docs/openui-lang/benchmarks"
                 className={`${styles.ctaLink} ${styles.ctaButton}`}
               >
-                <span>View benchmarks</span>
+                <span>查看基准测试</span>
               </PillLink>
             </div>
           </div>

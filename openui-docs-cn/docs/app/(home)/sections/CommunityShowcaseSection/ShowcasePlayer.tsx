@@ -90,7 +90,7 @@ export function ShowcasePlayer({ projects }: { projects: ShowcaseProject[] }) {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Visit ${item.name}`}
+                    aria-label={`访问 ${item.name}`}
                   >
                     <ArrowUpRight size={18} aria-hidden="true" />
                   </a>
@@ -98,7 +98,7 @@ export function ShowcasePlayer({ projects }: { projects: ShowcaseProject[] }) {
                 <div className={styles.panel} inert={!isActive}>
                   <div className={styles.panelInner}>
                     <p className={styles.meta}>
-                      Built by{" "}
+                      来自{" "}
                       <a
                         className={styles.maker}
                         href={item.makerHref}
@@ -133,7 +133,7 @@ export function ShowcasePlayer({ projects }: { projects: ShowcaseProject[] }) {
         </ol>
         <p className={styles.more}>
           <Link className={styles.moreLink} href={MORE_HREF}>
-            and many more
+            还有更多
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <a
@@ -143,7 +143,7 @@ export function ShowcasePlayer({ projects }: { projects: ShowcaseProject[] }) {
             rel="noopener noreferrer"
           >
             <Plus size={14} aria-hidden="true" />
-            Add yours
+            添加你的项目
           </a>
         </p>
       </div>
@@ -159,7 +159,7 @@ export function ShowcasePlayer({ projects }: { projects: ShowcaseProject[] }) {
           muted
           playsInline
           preload="metadata"
-          aria-label={`Screen recording of ${project.name}`}
+          aria-label={`${project.name} 的屏幕录制`}
           onTimeUpdate={(event) => {
             const { currentTime, duration } = event.currentTarget;
             if (duration > 0) setProgress(currentTime / duration);
@@ -169,7 +169,7 @@ export function ShowcasePlayer({ projects }: { projects: ShowcaseProject[] }) {
         <button
           type="button"
           className={styles.playToggle}
-          aria-label={paused ? "Play the recordings" : "Pause the recordings"}
+          aria-label={paused ? "播放演示录像" : "暂停演示录像"}
           onClick={() => setUserPaused(!paused)}
         >
           {paused ? (

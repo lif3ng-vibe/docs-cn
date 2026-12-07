@@ -123,11 +123,11 @@ export const PRIMARY_SITE_NAV_ITEMS: NavItem[] = [
      and Cloud, the hosted products. */
   { title: "OpenUI", ...SITE_NAV_LINKS.openui, tag: "OSS", exact: true },
   { title: "OpenUI", ...SITE_NAV_LINKS.cloud, tag: "Cloud", match: "/cloud" },
-  { title: "Demos", ...SITE_NAV_LINKS.demos },
-  { title: "Documentation", ...SITE_NAV_LINKS.documentation, end: true },
-  { title: "Dashboards", ...SITE_NAV_LINKS.dashboards },
+  { title: "演示", ...SITE_NAV_LINKS.demos },
+  { title: "文档", ...SITE_NAV_LINKS.documentation, end: true },
+  { title: "仪表盘", ...SITE_NAV_LINKS.dashboards },
   {
-    title: "Resources",
+    title: "资源",
     layout: "list",
     /* The longest title ("Community projects") measures 153px unwrapped; the row
        adds 6px padding, a 24px tile, an 8px gap and 6px padding to that. 200
@@ -135,98 +135,95 @@ export const PRIMARY_SITE_NAV_ITEMS: NavItem[] = [
     cardTrack: 200,
     groups: [
       {
-        label: "Demos",
+        label: "演示",
         children: [
           {
-            title: "Sales Dashboard",
-            description: "Ask for a sales view and get a live dashboard over a Postgres database.",
+            title: "销售仪表盘",
+            description: "要一个销售视图，即可在 Postgres 数据库上得到实时仪表盘。",
             ...SITE_NAV_LINKS.salesDashboard,
             icon: PresentationChart,
           },
           {
             title: "Open Intelligent UI",
-            description: "Interactive maps, images, and editable itineraries built with OpenUI.",
+            description: "用 OpenUI 构建可交互地图、图片和可编辑行程。",
             ...SITE_NAV_LINKS.openIntelligentUi,
             icon: Monitor,
           },
           {
-            title: "F1 Dashboard",
-            description:
-              "Explore races, drivers, and teams with live standings and interactive charts.",
+            title: "F1 仪表盘",
+            description: "探索赛事、车手与车队，附实时积分榜和交互图表。",
             ...SITE_NAV_LINKS.f1Dashboard,
             icon: ChartPieSlice,
           },
           {
-            title: "Trip Planner",
-            description: "Plan a trip with visual itineraries, maps, and live hotel prices.",
+            title: "旅行规划器",
+            description: "用可视化行程、地图和实时酒店价格规划旅行。",
             ...SITE_NAV_LINKS.tripPlanner,
             icon: DeviceMobileCamera,
           },
         ],
       },
       {
-        label: "Lab projects",
+        label: "实验室项目",
         children: [
           {
-            title: "One-shot assistants",
-            description: "Assistants that respond as you type, with Intent-1",
+            title: "One-shot 助手",
+            description: "边输入边响应的助手，由 Intent-1 驱动",
             ...SITE_NAV_LINKS.oneShotAssistants,
             icon: Lightning,
           },
           {
             title: "AppLess",
-            description: "An open-source concept for an OS without any apps",
+            description: "一个没有应用的操作系统的开源概念设计",
             ...SITE_NAV_LINKS.appless,
             icon: DeviceMobileCamera,
-            tag: "New",
+            tag: "新",
           },
           {
             title: "OUI-1",
-            description: "An open-weight model built to generate interfaces with OpenUI Lang.",
+            description: "一个用 OpenUI Lang 生成界面的开放权重模型。",
             ...SITE_NAV_LINKS.oui1,
-            tag: "New",
+            tag: "新",
             icon: Code,
           },
           {
             title: "OpenClaw OS",
-            description: "A power-packed workspace for your OpenClaw agents",
+            description: "为你的 OpenClaw 智能体准备的强大工作区",
             ...SITE_NAV_LINKS.openClawOs,
             icon: Monitor,
           },
           {
-            title: "Integrations",
-            description:
-              "How OpenUI integrates easily with your AI frameworks, UI libraries, SDKs etc.",
+            title: "集成",
+            description: "OpenUI 如何轻松集成你的 AI 框架、UI 库和 SDK 等。",
             ...SITE_NAV_LINKS.integrations,
             icon: PlugsConnected,
           },
         ],
       },
       {
-        label: "Other",
+        label: "其他",
         children: [
           {
-            title: "Benchmarks",
-            description: "Compare how Generative UI frameworks perform across models",
+            title: "基准测试",
+            description: "对比各生成式 UI（generative UI）框架在不同模型上的表现",
             ...SITE_NAV_LINKS.benchmarks,
             icon: PresentationChart,
           },
           {
-            title: "Pricing",
-            description: "OpenUI, Gateway, and Observability pricing",
+            title: "定价",
+            description: "OpenUI、Gateway 与 Observability 的定价",
             ...SITE_NAV_LINKS.pricing,
             icon: CreditCard,
           },
           {
-            title: "Blogs",
-            description:
-              "Product updates, deep dives, and notes on building generative UI from our team.",
+            title: "博客",
+            description: "来自团队的产品更新、深度解析与生成式 UI 构建笔记。",
             ...SITE_NAV_LINKS.blog,
             icon: Book,
           },
           {
             title: "Champions",
-            description: "Meet the community members who help build and shape OpenUI.",
+            description: "认识参与构建并塑造 OpenUI 的社区成员。",
             ...SITE_NAV_LINKS.champions,
             icon: UsersThree,
           },
@@ -295,7 +292,7 @@ function renderBody(child: NavDropdownChild, layout: "cards" | "list") {
               there's no hydration flash on first paint. */}
           <img
             src={child.preview.light}
-            alt={`${child.title} preview`}
+            alt={`${child.title} 预览`}
             aria-hidden="true"
             width={852}
             height={480}
@@ -305,7 +302,7 @@ function renderBody(child: NavDropdownChild, layout: "cards" | "list") {
           />
           <img
             src={child.preview.dark}
-            alt={`${child.title} preview`}
+            alt={`${child.title} 预览`}
             aria-hidden="true"
             width={852}
             height={480}
@@ -339,7 +336,7 @@ function renderBody(child: NavDropdownChild, layout: "cards" | "list") {
         {/* Under the copy rather than beside the title: it is the last thing to
             read, once you know what the thing is. */}
         {child.comingSoon ? (
-          <ItemTag label="Coming soon" />
+          <ItemTag label="即将上线" />
         ) : child.tag && layout === "cards" ? (
           <ItemTag label={child.tag} />
         ) : null}

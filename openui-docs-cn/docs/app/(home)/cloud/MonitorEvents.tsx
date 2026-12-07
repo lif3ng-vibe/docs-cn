@@ -30,22 +30,22 @@ const EVENTS: {
 }[] = [
   {
     code: "truncated-stream",
-    message: "Stream ended before the root closed",
+    message: "流在根节点闭合前结束",
     model: "gpt",
     endpoint: "/v1/embed/chat/completions",
-    when: "2m ago",
+    when: "2 分钟前",
   },
   {
     code: "type-mismatch",
-    message: "Value didn’t match the component’s schema",
+    message: "数值不符合组件的 schema",
     statements: [{ kind: "component", name: "HorizontalBarChart" }],
     model: "gemini",
     endpoint: "/v1/embed/responses",
-    when: "14m ago",
+    when: "14 分钟前",
   },
   {
     code: "orphaned",
-    message: "Statements never reached the root",
+    message: "语句从未到达根节点",
     statements: [
       { kind: "value", name: "f1" },
       { kind: "value", name: "f2" },
@@ -53,91 +53,91 @@ const EVENTS: {
     ],
     model: "gemini",
     endpoint: "/v1/embed/responses",
-    when: "31m ago",
+    when: "31 分钟前",
   },
   {
     code: "unknown-component",
-    message: "PhotoGallery isn’t in the component library",
+    message: "组件库中没有 PhotoGallery",
     statements: [{ kind: "component", name: "PhotoGallery" }],
     model: "claude",
     endpoint: "/v1/embed/chat/completions",
-    when: "1h ago",
+    when: "1 小时前",
   },
   {
     code: "provider-unavailable",
     also: 1,
-    message: "The provider answered 503",
+    message: "提供商返回了 503",
     model: "gpt",
     endpoint: "/v1/embed/chat/completions",
-    when: "2h ago",
+    when: "2 小时前",
   },
   {
     code: "null-required",
     also: 2,
-    message: "A required prop came back null",
+    message: "某个必需的 prop 返回了 null",
     statements: [{ kind: "component", name: "Page" }],
     model: "claude",
     endpoint: "/v1/embed/chat/completions",
-    when: "4h ago",
+    when: "4 小时前",
   },
   {
     code: "type-mismatch",
-    message: "Value didn’t match the component’s schema",
+    message: "数值不符合组件的 schema",
     statements: [{ kind: "component", name: "Card" }],
     model: "gemini",
     endpoint: "/v1/embed/responses",
-    when: "5h ago",
+    when: "5 小时前",
   },
   {
     code: "orphaned",
-    message: "Statements never reached the root",
+    message: "语句从未到达根节点",
     statements: [
       { kind: "value", name: "src1" },
       { kind: "value", name: "src2" },
     ],
     model: "gemini",
     endpoint: "/v1/embed/responses",
-    when: "6h ago",
+    when: "6 小时前",
   },
   {
     code: "unknown-component",
-    message: "MapView isn’t in the component library",
+    message: "组件库中没有 MapView",
     statements: [{ kind: "component", name: "MapView" }],
     model: "gpt",
     endpoint: "/v1/embed/chat/completions",
-    when: "7h ago",
+    when: "7 小时前",
   },
   {
     code: "truncated-stream",
     also: 1,
-    message: "Stream ended before the root closed",
+    message: "流在根节点闭合前结束",
     model: "claude",
     endpoint: "/v1/embed/chat/completions",
-    when: "9h ago",
+    when: "9 小时前",
   },
   {
     code: "type-mismatch",
-    message: "Value didn’t match the component’s schema",
+    message: "数值不符合组件的 schema",
     statements: [{ kind: "component", name: "LineChart" }],
     model: "gpt",
     endpoint: "/v1/embed/responses",
-    when: "11h ago",
+    when: "11 小时前",
   },
   {
     code: "missing-prop",
-    message: "Card is missing its required title",
+    message: "Card 缺少必需的 title",
     statements: [{ kind: "component", name: "Card" }],
     model: "gemini",
     endpoint: "/v1/embed/chat/completions",
-    when: "13h ago",
+    when: "13 小时前",
   },
   {
     code: "orphaned",
-    message: "Statements never reached the root",
+    message: "语句从未到达根节点",
     statements: [{ kind: "value", name: "tbl" }],
     model: "claude",
     endpoint: "/v1/embed/responses",
-    when: "16h ago",
+    when: "16 小时前",
   },
 ];
 
@@ -248,7 +248,7 @@ export function MonitorEvents({ bare = false }: { bare?: boolean }) {
       <div className={styles.overview}>
         <div className={styles.summary}>
           <span className={styles.total}>3,382</span>
-          <span className={styles.totalLabel}>errors</span>
+          <span className={styles.totalLabel}>个错误</span>
           <span className={styles.trend}>
             <ArrowUp size={11} />
             9.6%
@@ -282,25 +282,25 @@ export function MonitorEvents({ bare = false }: { bare?: boolean }) {
           <span className={styles.stem} style={{ left: PINNED_X, bottom: PINNED_TOP }} />
           <div className={styles.tip} style={{ left: PINNED_X }}>
             <span className={styles.tipCount}>
-              <b>{HISTOGRAM[PINNED].toLocaleString("en-US")}</b> errors
+              <b>{HISTOGRAM[PINNED].toLocaleString("en-US")}</b> 个错误
             </span>
             <span className={styles.tipWhen}>{PINNED_LABEL}</span>
           </div>
         </Reveal>
         <div className={styles.span}>
-          <span>30 days ago</span>
-          <span>Now</span>
+          <span>30 天前</span>
+          <span>现在</span>
         </div>
       </div>
 
       {/* The log: the error and what it means, where it happened, when. */}
       <div className={styles.table}>
         <div className={styles.head}>
-          <span>Error</span>
-          <span data-col="statement">Statement</span>
-          <span data-col="model">Model</span>
-          <span data-col="endpoint">Endpoint</span>
-          <span className={styles.timeHead}>Time</span>
+          <span>错误</span>
+          <span data-col="statement">语句</span>
+          <span data-col="model">模型</span>
+          <span data-col="endpoint">端点</span>
+          <span className={styles.timeHead}>时间</span>
         </div>
         {EVENTS.map((event, i) => {
           const model = MODELS[event.model];

@@ -9,10 +9,10 @@ import styles from "./CloudPricing.module.css";
    for responses it fixes, and Debug is an open-source DevTool, always free.
    The full plans live on /pricing. */
 const POINTS = [
-  { product: "Debug", price: "Always free and open source" },
-  { product: "Ingestion", price: "Free up to 10K events, then $0.25 per 1,000 events" },
-  { product: "Monitor dashboard", price: "No additional cost" },
-  { product: "Autofix", price: "$0.02 per fix, only for responses that are fixed" },
+  { product: "Debug", price: "永久免费且开源" },
+  { product: "Ingestion", price: "1 万个事件内免费，之后每 1,000 个事件 $0.25" },
+  { product: "Monitor 仪表盘", price: "无需额外费用" },
+  { product: "Autofix", price: "每次修复 $0.02，仅对成功修复的响应计费" },
 ];
 
 /* One banner in the product cards' grey: the title with the prices as
@@ -23,7 +23,7 @@ export function CloudPricing() {
       <div className={styles.banner}>
         <div className={styles.copy}>
           <h2 id="cloud-pricing-title" className={styles.title}>
-            Pricing
+            定价
           </h2>
           <ul className={styles.points}>
             {POINTS.map((point) => (
@@ -39,7 +39,7 @@ export function CloudPricing() {
         <BevelButton
           href="/pricing"
           variant="secondary"
-          label="View pricing"
+          label="查看定价"
           badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
         />
       </div>

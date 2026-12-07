@@ -31,38 +31,38 @@ function NativeScreen({ android = false }: { android?: boolean }) {
           <ArrowLeft size={22} />
         ) : (
           <span>
-            <ChevronLeft size={20} /> Lists
+            <ChevronLeft size={20} /> 列表
           </span>
         )}
-        <b>Shopping list</b>
-        {android ? <MoreVertical size={22} /> : <span>Done</span>}
+        <b>购物清单</b>
+        {android ? <MoreVertical size={22} /> : <span>完成</span>}
       </div>
       <div className={styles.nativeContent}>
         {android ? (
-          <h4>Sunday dinner</h4>
+          <h4>周日晚餐</h4>
         ) : (
           <>
-            <span className={styles.nativeEyebrow}>Shopping list</span>
-            <h4>Sunday dinner</h4>
+            <span className={styles.nativeEyebrow}>购物清单</span>
+            <h4>周日晚餐</h4>
           </>
         )}
-        <p>Everything for a good evening.</p>
+        <p>备齐美好一夜所需的一切。</p>
         <div className={styles.nativeSegments}>
           <span>
-            To buy <b>4</b>
+            待买 <b>4</b>
           </span>
           <span>
-            In basket <b>2</b>
+            篮中 <b>2</b>
           </span>
         </div>
         <div className={styles.nativeList}>
           {[
-            ["Cherry tomatoes", "250 g", false],
-            ["Fresh mozzarella", "2 balls", false],
-            ["Sourdough", "1 loaf", false],
-            ["Basil", "1 bunch", false],
-            ["Olive oil", "3 tbsp", true],
-            ["Sea salt", "1 pinch", true],
+            ["樱桃番茄", "250 克", false],
+            ["新鲜马苏里拉", "2 个", false],
+            ["酸面包", "1 条", false],
+            ["罗勒", "1 束", false],
+            ["橄榄油", "3 汤匙", true],
+            ["海盐", "1 撮", true],
           ].map(([name, amount, checked]) => (
             <div key={String(name)} className={styles.nativeRow}>
               <i data-checked={checked || undefined}>
@@ -77,15 +77,15 @@ function NativeScreen({ android = false }: { android?: boolean }) {
         </div>
         <div className={styles.nativeReminder}>
           <div>
-            <strong>Remind me</strong>
-            <small>When I arrive at the store</small>
+            <strong>提醒我</strong>
+            <small>当我到达商店时</small>
           </div>
           <span className={styles.nativeSwitch}>
             <i />
           </span>
         </div>
         <div className={styles.nativeAdd}>
-          <Plus size={20} /> Add item
+          <Plus size={20} /> 添加商品
         </div>
       </div>
       <div className={styles.nativeHome} />

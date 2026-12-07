@@ -14,14 +14,14 @@ import { useCycle } from "./useCycle";
 
 const st = (i: number) => ({ "--i": i }) as CSSProperties;
 
-const CABIN: Segment = { chip: "cabin", tone: "stay", icon: House };
+const CABIN: Segment = { chip: "小木屋", tone: "stay", icon: House };
 const PARK: Segment = { chip: "Yosemite", tone: "park", icon: Mountain };
 const active = (s: Segment): Segment => (typeof s === "string" ? s : { ...s, active: true });
 
 const STAYS = [
-  { name: "Cabin", img: "cabin-5" },
-  { name: "Hotel", img: "hotel-2" },
-  { name: "Lodge", img: "cabin-4" },
+  { name: "小木屋", img: "cabin-5" },
+  { name: "酒店", img: "hotel-2" },
+  { name: "旅舍", img: "cabin-4" },
 ];
 
 const PARKS = [
@@ -84,14 +84,14 @@ export function OneLineDemo() {
   const sentence: Segment[] = done
     ? []
     : step === 1
-      ? ["Book a "]
+      ? ["订一间 "]
       : step === 2
-        ? ["Book a ", active(CABIN)]
+        ? ["订一间 ", active(CABIN)]
         : step === 3
-          ? ["Book a ", CABIN, " near "]
+          ? ["订一间 ", CABIN, "，就在 "]
           : step === 4
-            ? ["Book a ", CABIN, " near ", active(PARK)]
-            : ["Book a ", CABIN, " near ", PARK];
+            ? ["订一间 ", CABIN, "，就在 ", active(PARK)]
+            : ["订一间 ", CABIN, "，就在 ", PARK, " 附近"];
 
   /* The stay picker for steps 1 and 2, the park picker from step 3 on, so
      neither re-enters while its option is picked. */
@@ -103,7 +103,7 @@ export function OneLineDemo() {
       className={`${styles.canvas} ${palette}`}
       data-step={step}
       role="img"
-      aria-label="Book a cabin near Yosemite, typed as one line and booked: Black Oak A-frame, $824"
+      aria-label="一句话订下 Yosemite 附近的小木屋：Black Oak A-frame，$824"
     >
       <div className={styles.area}>
         <div key={panel} className={styles.panel} data-sending={sending || undefined}>
@@ -116,13 +116,13 @@ export function OneLineDemo() {
               <div className={styles.doneText}>
                 <span className={`${styles.booked} ${styles.st}`} style={st(1)}>
                   <Check aria-hidden="true" strokeWidth={3} />
-                  Booked
+                  已预订
                 </span>
                 <b className={styles.st} style={st(2)}>
                   Black Oak A-frame
                 </b>
                 <span className={`${styles.doneMeta} ${styles.st}`} style={st(3)}>
-                  <span className={styles.doneWhere}>Yosemite West · </span>Dec 11 to 13 · 2 nights
+                  <span className={styles.doneWhere}>Yosemite West · </span>12 月 11–13 日 · 2 晚
                 </span>
               </div>
               <b className={`${styles.total} ${styles.st}`} style={st(4)}>
@@ -132,13 +132,13 @@ export function OneLineDemo() {
           )}
           {panel === 1 && (
             <>
-              <Head title="What kind of stay?" note="Popular in winter" />
+              <Head title="想住哪种类型？" note="冬季热门" />
               <Tiles items={STAYS} selected={step === 2 ? 0 : -1} />
             </>
           )}
           {panel === 2 && (
             <>
-              <Head title="Near which park?" note="12 with cabins" />
+              <Head title="靠近哪个公园？" note="其中 12 个有木屋" />
               <Tiles items={PARKS} selected={step >= 4 ? 0 : -1} />
             </>
           )}

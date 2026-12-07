@@ -28,26 +28,26 @@ const logos = (items: StackChipItem[]) => ({
 const STEPS: Step[] = [
   {
     id: "library",
-    title: "Register your components",
-    description: "Your charts, tables, and filters.",
+    title: "注册你的组件",
+    description: "你的图表、表格和筛选器。",
     marks: logos(STACK_ROWS[2].items.filter((item) => item.iconKind !== "mascot")),
   },
   {
     id: "model",
-    title: "Pick a model",
-    description: "Hundreds of models through one API.",
+    title: "选择一个模型",
+    description: "一个 API，数百个模型。",
     marks: logos(STACK_ROWS[0].items),
   },
   {
     id: "data",
-    title: "Connect data and tools",
-    description: "Your APIs and databases, your agent’s tools, or an MCP server.",
+    title: "连接数据与工具",
+    description: "你的 API 和数据库、你的智能体工具，或一个 MCP 服务器。",
     marks: logos(STACK_ROWS[1].items),
   },
   {
     id: "render",
-    title: "Render the dashboard",
-    description: "In chat, a page, a side panel, or mobile.",
+    title: "渲染仪表盘",
+    description: "在聊天里、页面上、侧边面板中，或移动端。",
     marks: logos(STACK_ROWS[3].items),
   },
 ];
@@ -81,12 +81,12 @@ export function DashboardIntegration() {
       <div className={page.container}>
         <div className={landing.howHead}>
           <h2 id="dashboard-setup-title" className={landing.howTitle}>
-            Add dashboards to your product
+            把仪表盘接入你的产品
           </h2>
           <BevelButton
             href="/docs/dashboards/quickstart"
             variant="tertiary"
-            label="Read setup docs"
+            label="阅读接入文档"
             badge={<ArrowRight size={16} strokeWidth={2.25} />}
           />
         </div>

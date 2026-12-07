@@ -5,48 +5,48 @@ import { FinanceScene } from "./FinanceScene";
    Dashboards page hero. The text tells only what the board shows, with the
    board's own numbers. */
 export const FINANCE_DASHBOARD: ComparisonExample = {
-  prompt: "Make a finance dashboard for the Q4 budget",
+  prompt: "为第四季度预算做一个财务仪表盘",
   leftOnPhonesOnly: true,
   left: {
-    label: "Without",
+    label: "不使用",
     follow: true,
     blocks: [
-      { type: "heading", text: "Q4 budget overview" },
+      { type: "heading", text: "第四季度预算概览" },
       {
         type: "paragraph",
-        text: "Here's where the Q4 budget stands. Revenue reached $1.26M quarter to date, up 8.1%, while operating spend of $822K is running 4.0% under budget. Gross margin improved to 62.7%, up 1.2 points on Q3, and runway extended to 23 months at the current burn.",
+        text: "第四季度预算现状如下。收入季度累计达 $1.26M，增长 8.1%；运营支出 $822K，低于预算 4.0%。毛利率提升至 62.7%，较第三季度上升 1.2 个百分点；按当前消耗速度，资金跑道延长至 23 个月。",
       },
       {
         type: "bullets",
         items: [
-          "Revenue: $1.26M (+8.1% quarter to date)",
-          "Operating spend: $822K (4.0% under budget)",
-          "Gross margin: 62.7% (+1.2 pt on Q3)",
-          "Runway: 23 months (+2 months)",
+          "收入：$1.26M（季度累计 +8.1%）",
+          "运营支出：$822K（低于预算 4.0%）",
+          "毛利率：62.7%（较 Q3 +1.2 个百分点）",
+          "资金跑道：23 个月（+2 个月）",
         ],
       },
-      { type: "subheading", text: "Cash flow" },
+      { type: "subheading", text: "现金流" },
       {
         type: "paragraph",
-        text: "Cash in ran ahead of cash out every week from August through November, so the quarter stayed cash-flow positive throughout.",
+        text: "从 8 月到 11 月，每周现金流入都超过流出，整个季度始终保持正向现金流。",
       },
-      { type: "subheading", text: "Budget vs actual" },
+      { type: "subheading", text: "预算与实际对比" },
       {
         type: "bullets",
         items: [
-          "Engineering: $414K of a $430K budget",
-          "Sales: $245K of a $252K budget",
-          "Marketing: $163K of a $176K budget",
+          "工程：预算 $430K，已用 $414K",
+          "销售：预算 $252K，已用 $245K",
+          "市场：预算 $176K，已用 $163K",
         ],
       },
-      { type: "subheading", text: "Recent invoices" },
+      { type: "subheading", text: "近期发票" },
       {
         type: "bullets",
         items: [
-          "Vercel: $84.2K, due Nov 14, paid",
-          "Snowflake: $36.8K, due Nov 18, scheduled",
-          "Figma: $9.4K, due Nov 21, overdue",
-          "Datadog: $21.6K, due Nov 28, paid",
+          "Vercel：$84.2K，11 月 14 日到期，已支付",
+          "Snowflake：$36.8K，11 月 18 日到期，已排期",
+          "Figma：$9.4K，11 月 21 日到期，已逾期",
+          "Datadog：$21.6K，11 月 28 日到期，已支付",
         ],
       },
     ],
@@ -54,7 +54,7 @@ export const FINANCE_DASHBOARD: ComparisonExample = {
   /* The real board from the Dashboards hero, not a rebuild: it carries its
      own title, KPIs, charts and invoices, and animates itself in. */
   right: {
-    label: "With OpenUI",
+    label: "使用 OpenUI",
     bare: true,
     blocks: [{ type: "custom", node: <FinanceScene /> }],
   },

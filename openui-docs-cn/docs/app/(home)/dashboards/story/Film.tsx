@@ -97,7 +97,7 @@ type NeedSpec = {
 const NEEDS: NeedSpec[] = [
   {
     id: "month",
-    label: "This month",
+    label: "\u672c\u6708",
     icon: CalendarDays,
     y: 236,
     endpoint: "GET /campaigns",
@@ -107,7 +107,7 @@ const NEEDS: NeedSpec[] = [
   },
   {
     id: "subscribers",
-    label: "Subscribers",
+    label: "\u8ba2\u9605\u8005",
     icon: Users,
     y: 300,
     endpoint: "GET /subscribers",
@@ -117,7 +117,7 @@ const NEEDS: NeedSpec[] = [
   },
   {
     id: "revenue",
-    label: "Revenue by source",
+    label: "\u6309\u6765\u6e90\u7684\u8425\u6536",
     icon: ChartPie,
     y: 364,
     lit: 2.84,
@@ -128,11 +128,11 @@ const NEEDS: NeedSpec[] = [
 const AGE = NEEDS[2];
 
 const WORDS: { text: string; need?: Need }[] = [
-  { text: "Show" },
-  { text: "this month\u2019s", need: "month" },
-  { text: "subscribers", need: "subscribers" },
-  { text: "and" },
-  { text: "revenue by source", need: "revenue" },
+  { text: "\u663e\u793a" },
+  { text: "\u672c\u6708\u7684", need: "month" },
+  { text: "\u8ba2\u9605\u8005", need: "subscribers" },
+  { text: "\u548c" },
+  { text: "\u6309\u6765\u6e90\u7684\u8425\u6536", need: "revenue" },
 ];
 
 const SEND_AT = 1.55;
@@ -326,13 +326,13 @@ function Gap({ tc }: { tc: number }) {
           {swap.showNew ? (
             <>
               <ShieldCheck />
-              Interpreter
+              解释器
               <StatusIcon status={done ? "ok" : "loading"} />
             </>
           ) : (
             <>
               <X />
-              No endpoint
+              没有对应接口
             </>
           )}
         </span>
@@ -341,15 +341,15 @@ function Gap({ tc }: { tc: number }) {
         <div className={styles.gapCard} style={{ opacity: card }}>
           <div className={styles.gapHead}>
             <ShieldCheck />
-            Interpreter
+            解释器
             <span className={styles.gapStatus} data-done={done || undefined}>
               {done ? (
                 <span style={blurIn(tc, DONE_AT, 0.35, 0)}>
-                  <Check /> Done
+                  <Check /> 完成
                 </span>
               ) : (
                 <>
-                  <i className={styles.spinner} /> Running
+                  <i className={styles.spinner} /> 运行中
                 </>
               )}
             </span>
@@ -479,7 +479,7 @@ function DataGraph({ tc, anchors }: { tc: number; anchors: Anchors | null }) {
             </svg>
           </span>
           <span className={styles.dbName}>PostgreSQL</span>
-          <span className={styles.dbMeta}>database</span>
+          <span className={styles.dbMeta}>数据库</span>
         </div>
       ) : null}
     </>
@@ -519,7 +519,7 @@ const LIFT = { x: 600 - (REV.w * 1.45) / 2, y: 82, s: 1.45 };
 const LIFT_AT: [number, number] = [24.6, 25.3];
 const DROP_AT: [number, number] = [27.9, 28.6];
 const EDIT = { x: LIFT.x, y: LIFT.y + REV.h * LIFT.s + 18, w: REV.w * LIFT.s, h: 48 };
-const EDIT_WORDS = ["Show", "this", "as", "a", "donut", "chart"];
+const EDIT_WORDS = ["把它", "显示成", "环形图"];
 
 /* ---------- Cursor: screen keys ("s") or world keys ("w") ---------- */
 
@@ -742,7 +742,7 @@ export function Film({
         <div
           className={styles.tabs}
           role="group"
-          aria-label="Theme"
+          aria-label="主题"
           style={{ left: TABS.x, top: TABS.y, height: TABS.h, ...(chosenLook ? null : tabsStyle) }}
         >
           <span

@@ -22,7 +22,7 @@ const CUSTOMERS = [
     logoWidth: 153,
     logoHeight: 40,
     description:
-      "Pointlabs replaced A2UI with OpenUI Cloud to power a voice-first AI travel concierge",
+      "Pointlabs 用 OpenUI Cloud 替换 A2UI，为语音优先的 AI 旅行管家提供动力",
     href: "https://www.thesys.dev/customers/point-labs",
   },
   {
@@ -32,7 +32,7 @@ const CUSTOMERS = [
     logoWidth: 209,
     logoHeight: 40,
     description:
-      "Using OpenUI Cloud to deliver engineering intelligence through AI-native Generative UI experiences.",
+      "借助 OpenUI Cloud，通过 AI 原生的生成式 UI（Generative UI）体验交付工程智能。",
     href: "https://www.thesys.dev/customers/entelligence",
   },
   {
@@ -42,7 +42,7 @@ const CUSTOMERS = [
     logoWidth: 168,
     logoHeight: 40,
     description:
-      "Using OpenUI Cloud artifacts to create shareable reports with enterprise-ready business insights.",
+      "使用 OpenUI Cloud 工件（artifact）创建可共享的报告，内含面向企业的业务洞察。",
     href: null,
   },
 ] as const;
@@ -124,13 +124,13 @@ export function CloudIntegrationSetup({
 export function CloudIntegrationSection() {
   const steps: CloudIntegrationStep[] = [
     {
-      title: "Generate an API Key",
-      description: "Create a Cloud API key from the OpenUI console.",
+      title: "生成 API 密钥",
+      description: "在 OpenUI 控制台中创建 Cloud API 密钥。",
       href: "https://console.thesys.dev/keys",
     },
     {
-      title: "Update your base URL",
-      description: "Point your OpenAI-compatible client to the OpenUI Cloud endpoint.",
+      title: "更新你的 base URL",
+      description: "将兼容 OpenAI 的客户端指向 OpenUI Cloud 端点。",
     },
   ];
 
@@ -139,22 +139,22 @@ export function CloudIntegrationSection() {
       <CloudIntegrationSetup
         title={
           <>
-            Switch to OpenUI <span className={styles.cloudTag}>Cloud</span>
+            切换到 OpenUI <span className={styles.cloudTag}>Cloud</span>
             <br />
-            in seconds
+            只需几秒
           </>
         }
         titleId="cloud-integration-title"
         steps={steps}
         code={CLIENT_EXAMPLE}
-        codeLabel="Upgrade to OpenUI Cloud"
+        codeLabel="升级到 OpenUI Cloud"
       />
 
       <div className={styles.customers}>
         <h2 className={styles.customersTitle}>
-          Real products &amp; workflows,{" "}
+          真实的产品与工作流，{" "}
           <span className={styles.customersTitleSecondary}>
-            built with OpenUI <span className={styles.cloudTag}>Cloud</span>
+            基于 OpenUI <span className={styles.cloudTag}>Cloud</span> 打造
           </span>
         </h2>
 
@@ -164,7 +164,7 @@ export function CloudIntegrationSection() {
               <Image
                 className={styles.customerBackground}
                 src={customer.background}
-                alt={`${customer.name} background`}
+                alt={`${customer.name} 背景图`}
                 fill
                 sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px"
               />
@@ -180,7 +180,7 @@ export function CloudIntegrationSection() {
                 <p className={styles.customerDescription}>{customer.description}</p>
                 {customer.href ? (
                   <div className={styles.customerStory}>
-                    <Button href={customer.href} text="Read story" variant="tertiary" />
+                    <Button href={customer.href} text="阅读案例" variant="tertiary" />
                   </div>
                 ) : null}
               </div>

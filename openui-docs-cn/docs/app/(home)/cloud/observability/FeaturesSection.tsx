@@ -131,65 +131,65 @@ type Feature = {
    all of them, so it closes the loop instead of sitting inside step two. */
 const FEATURES: Feature[] = [
   {
-    title: "Session replay",
+    title: "会话回放",
     shot: "session-replay",
     headline: (
       <>
-        Understand every
+        看懂每一个
         <br />
-        user session
+        用户会话
       </>
     ),
-    description: "Replay the exact interface, responses, and interactions each user experienced.",
+    description: "回放每位用户实际经历的界面、响应与交互。",
   },
   {
-    title: "Triage",
+    title: "问题分诊",
     shot: "triage-figma",
     headline: (
       <>
-        Discover sessions
+        发现值得深入
         <br />
-        worth investigating
+        排查的会话
       </>
     ),
     description:
-      "Surface failed journeys, unmet needs, and high-impact issues to understand where users struggle.",
+      "浮现失败的旅程、未被满足的需求与高影响问题，看清用户在哪里受困。",
   },
   {
-    title: "Annotations",
+    title: "标注",
     shot: "annotations",
     headline: (
       <>
-        Turn bad responses
+        把糟糕的响应
         <br />
-        into feedback
+        变成反馈
       </>
     ),
-    description: "Mark the broken response, add context, and share the session with your team.",
+    description: "标记出问题的响应，补充上下文，并把会话分享给你的团队。",
   },
   {
-    title: "Evals",
+    title: "评测",
     shot: "evals-figma",
     headline: (
       <>
-        Prevent the same
+        同一问题
         <br />
-        issue twice
+        不再出现第二次
       </>
     ),
-    description: "Turn production failures into evals that catch regressions before release.",
+    description: "把生产环境的失败转化为评测用例，在发布之前捕获回归。",
   },
   {
-    title: "Insights",
+    title: "洞察",
     shot: "insights",
     headline: (
       <>
-        Discover what to
+        发现接下来
         <br />
-        build next
+        该构建什么
       </>
     ),
-    description: "Aggregate demand across every session to see which needs recur and how often.",
+    description: "汇总所有会话中的需求，看清哪些需求反复出现、出现频率有多高。",
   },
 ];
 
@@ -199,12 +199,12 @@ export function FeaturesSection() {
       <header className={styles.header}>
         <SectionHeader
           titleId="observability-features"
-          title="Product analytics for AI agents"
-          subtitle="that goes beyond traces"
+          title="面向 AI 智能体的产品分析"
+          subtitle="且不止于链路追踪"
           caption={
             <>
-              Connect each response to what users saw, <br className={styles.captionBreak} />
-              what they did, and whether it met their needs.
+              把每次响应与用户看到的内容、<br className={styles.captionBreak} />
+              他们的操作，以及是否满足了需求关联起来。
             </>
           }
         />
@@ -216,13 +216,13 @@ export function FeaturesSection() {
           <article key={feature.title} className={styles.card}>
             {index % 2 === 0 ? (
               <>
-                <FeatureShot shot={feature.shot} alt={`${feature.title} in OpenUI Observability`} />
+                <FeatureShot shot={feature.shot} alt={`${feature.title}（OpenUI Observability）`} />
                 <FeatureCopy {...feature} />
               </>
             ) : (
               <>
                 <FeatureCopy {...feature} />
-                <FeatureShot shot={feature.shot} alt={`${feature.title} in OpenUI Observability`} />
+                <FeatureShot shot={feature.shot} alt={`${feature.title}（OpenUI Observability）`} />
               </>
             )}
           </article>

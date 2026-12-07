@@ -26,12 +26,13 @@ const YOSEMITE_CHIP: Segment = { chip: "Yosemite", tone: "park", icon: Mountain 
 /* "hotel" stays plain text while its options render, and turns into a chip
    once they are in. */
 const FIND: Segment[] = [
-  "Find a ",
-  { chip: "hotel", tone: "stay", icon: House, active: true },
-  " near ",
+  "找一家 ",
+  { chip: "酒店", tone: "stay", icon: House, active: true },
+  "，就在 ",
   YOSEMITE_CHIP,
+  " 附近",
 ];
-const FIND_TYPED: Segment[] = ["Find a hotel near ", YOSEMITE_CHIP];
+const FIND_TYPED: Segment[] = ["找一家酒店，就在 ", YOSEMITE_CHIP, " 附近"];
 
 /* 0: rendered (the resting state), 1: skeletons shimmering. */
 export function RenderScreen() {
@@ -46,9 +47,9 @@ export function RenderScreen() {
         <div className={styles.label}>
           <span className={styles.status}>
             {ready ? <i className={styles.dot} /> : <i className={styles.spin} />}
-            {ready ? "4 stays near Yosemite" : "Rendering stays…"}
+            {ready ? "Yosemite 附近的 4 家住宿" : "正在渲染住宿…"}
           </span>
-          <span className={styles.labelNote}>From your design system</span>
+          <span className={styles.labelNote}>来自你的设计系统</span>
         </div>
         <div className={styles.hotels}>
           {HOTELS.map((hotel, i) => (
@@ -109,14 +110,14 @@ const CALLS: { text: string; at: number; call?: boolean }[] = [
 const RESULT_LINE = 8;
 
 const PLACES = [
-  { name: "Yosemite National Park", kind: "park", score: "0.98" },
-  { name: "Yosemite West", kind: "area", score: "0.71" },
-  { name: "Yosemite Valley", kind: "valley", score: "0.64" },
-  { name: "Yosemite Falls", kind: "trail", score: "0.52" },
-  { name: "Yountville", kind: "town", score: "0.31" },
-  { name: "York Peak", kind: "peak", score: "0.22" },
-  { name: "Yost Lake", kind: "lake", score: "0.18" },
-  { name: "Yuba River", kind: "river", score: "0.12" },
+  { name: "Yosemite National Park", kind: "公园", score: "0.98" },
+  { name: "Yosemite West", kind: "地区", score: "0.71" },
+  { name: "Yosemite Valley", kind: "山谷", score: "0.64" },
+  { name: "Yosemite Falls", kind: "步道", score: "0.52" },
+  { name: "Yountville", kind: "小镇", score: "0.31" },
+  { name: "York Peak", kind: "山峰", score: "0.22" },
+  { name: "Yost Lake", kind: "湖泊", score: "0.18" },
+  { name: "Yuba River", kind: "河流", score: "0.12" },
 ];
 
 /* 0: resolved (the resting state), 1: typing "Yos", 2: searching the
@@ -152,10 +153,11 @@ export function IntentScreen() {
   }, [flowing]);
 
   const sentence: Segment[] = [
-    "Book a ",
-    { chip: "cabin", tone: "stay", icon: House },
-    " near ",
+    "订一间 ",
+    { chip: "小木屋", tone: "stay", icon: House },
+    "，就在 ",
     resolved || flowing ? YOSEMITE : "Yos",
+    " 附近",
   ];
 
   return (
@@ -176,7 +178,7 @@ export function IntentScreen() {
           </ol>
           <div className={styles.catalog} data-on={order >= 2 || undefined}>
             <div className={styles.catalogHead}>
-              <span>places</span>
+              <span>地点</span>
               <span>12,480</span>
             </div>
             <ul>

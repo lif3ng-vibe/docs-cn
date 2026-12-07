@@ -34,13 +34,12 @@ export default function GatewayPage() {
               <span className={gatewayStyles.eyebrow}>
                 OpenUI <span className={gatewayStyles.cloudTag}>Gateway</span>
               </span>
-              <span className={gatewayStyles.title}>Production reliability for OpenUI</span>
+              <span className={gatewayStyles.title}>为 OpenUI 带来生产级可靠性</span>
             </span>
           }
           subtitle={
             <span className={gatewayStyles.subtitle}>
-              An OpenAI-compatible API that validates and repairs model output against your
-              component library as it streams.
+              一个 OpenAI 兼容 API：在流式传输过程中，对照你的组件库校验并修复模型输出。
             </span>
           }
           smallSubtitle
@@ -54,7 +53,7 @@ export default function GatewayPage() {
                 href="https://zcal.co/t/thesys/demo"
                 external
                 variant="secondary"
-                label="Book a demo"
+                label="预约演示"
                 badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
               />
             </div>
@@ -101,14 +100,14 @@ export default function GatewayPage() {
           <FaqSection />
         </div>
         <CloudCtaSection
-          title="Run OpenUI in production."
+          title="在生产环境中运行 OpenUI。"
           primary={{
-            label: "Get API key",
+            label: "获取 API 密钥",
             href: "https://console.thesys.dev/keys",
             external: true,
           }}
           secondary={{
-            label: "Book a demo",
+            label: "预约演示",
             href: "https://zcal.co/t/thesys/demo",
             external: true,
           }}

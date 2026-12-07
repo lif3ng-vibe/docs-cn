@@ -12,9 +12,9 @@ interface CtaAction {
 export function CloudCtaSection({
   className,
   description,
-  title = "Turn your OpenUI application into a production-grade experience.",
-  primary = { label: "Get API key", href: "https://console.thesys.dev/keys", external: true },
-  secondary = { label: "Book a demo", href: "https://zcal.co/t/thesys/demo", external: true },
+  title = "把你的 OpenUI 应用打造成生产级体验。",
+  primary = { label: "获取 API 密钥", href: "https://console.thesys.dev/keys", external: true },
+  secondary = { label: "预约演示", href: "https://zcal.co/t/thesys/demo", external: true },
 }: {
   className?: string;
   description?: ReactNode;

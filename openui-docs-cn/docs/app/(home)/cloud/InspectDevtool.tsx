@@ -9,12 +9,12 @@ import styles from "./InspectDevtool.module.css";
 const ERRORS = [
   {
     code: "validator / unknown-component",
-    message: "PhotoGallery isn’t in your component library",
-    hint: "Add it to the library, or let Autofix swap in a registered component.",
+    message: "你的组件库中没有 PhotoGallery",
+    hint: "把它加入组件库，或让 Autofix 换成已注册的组件。",
   },
   {
     code: "validator / missing-prop",
-    message: "Card is missing its required title",
+    message: "Card 缺少必需的 title",
   },
 ];
 
@@ -41,15 +41,15 @@ export function InspectDevtool() {
             <span className={styles.status}>
               <X size={11} strokeWidth={2.5} />
             </span>
-            <span className={styles.eventName}>OpenUI Lang stream</span>
-            <span className={styles.time}>3:25:43 pm</span>
+            <span className={styles.eventName}>OpenUI Lang 流</span>
+            <span className={styles.time}>下午 3:25:43</span>
             <ChevronDown size={14} className={styles.chevron} />
           </div>
           <span className={styles.eventMeta}>
-            4 statements <b>{ERRORS.length} errors</b>
+            4 条语句 <b>{ERRORS.length} 个错误</b>
           </span>
           <div className={styles.detail}>
-            <span className={styles.detailLabel}>Errors ({ERRORS.length})</span>
+            <span className={styles.detailLabel}>错误（{ERRORS.length}）</span>
             {ERRORS.map((error) => (
               <div key={error.code} className={styles.error}>
                 <code>{error.code}</code>
@@ -68,14 +68,14 @@ export function InspectDevtool() {
               </span>
               <span>
                 <Copy size={12} />
-                Copy
+                复制
               </span>
             </span>
           </div>
         </div>
 
         {/* The launcher: a red button in the corner, the count on it. */}
-        <span className={styles.launcher}>{ERRORS.length} errors</span>
+        <span className={styles.launcher}>{ERRORS.length} 个错误</span>
       </div>
     </div>
   );

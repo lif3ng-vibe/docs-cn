@@ -5,60 +5,60 @@ import {
 
 export const DASHBOARD_FAQS: MarketingFaq[] = [
   {
-    question: "Where can dashboards appear in my product?",
+    question: "仪表盘可以出现在我产品的哪些位置？",
     answer: [
-      "In your agent’s chat, on a full page, in a side panel, or inside a mobile app. The same response renders in each one.",
+      "智能体的聊天里、整页、侧边面板，或移动应用内。同一份响应在每处都能渲染。",
     ],
   },
   {
-    question: "Does the dashboard regenerate when the data changes?",
+    question: "数据变化时仪表盘会重新生成吗？",
     answer: [
-      "No. It is generated once. Filters and auto-refresh call your APIs and load new data into the same layout.",
+      "不会。它只生成一次。筛选和自动刷新会调用你的 API，把新数据装进同一套布局。",
     ],
   },
   {
-    question: "Can I use my own design system?",
+    question: "可以用我自己的设计系统吗？",
     answer: [
-      "Yes. Dashboards render only with the components you register, so they match your product.",
+      "可以。仪表盘只用你注册的组件渲染，因此能和你的产品保持一致。",
     ],
   },
   {
-    question: "Do I need a BI tool or semantic layer?",
-    answer: ["No. Dashboards call your existing APIs through tools you provide."],
+    question: "需要 BI 工具或语义层吗？",
+    answer: ["不需要。仪表盘通过你提供的工具调用你现有的 API。"],
   },
   {
-    question: "What if my API doesn’t return the numbers a user needs?",
+    question: "如果我的 API 没有返回用户需要的数字怎么办？",
     answer: [
-      "OpenUI writes a script that calculates them from the data your tools return and runs it in a safe interpreter. For example, it can group participants by age without an age-group\u00a0endpoint.",
-      "It can’t use fields your tools don’t return.",
+      "OpenUI 会写一个脚本，从你的工具返回的数据里算出这些数字，并在安全的解释器中运行。例如，即使没有按年龄分组的接口，它也能把参与者按年龄分组。",
+      "你的工具没有返回的字段，它用不了。",
     ],
   },
   {
-    question: "Can a dashboard show data a user shouldn’t see?",
+    question: "仪表盘会不会显示用户不该看到的数据？",
     answer: [
-      "No. Tools call your own API routes, so your existing auth decides what each user gets.",
+      "不会。工具调用的是你自己的 API 路由，由你现有的鉴权决定每个用户能看到什么。",
     ],
   },
   {
-    question: "Can users edit a dashboard?",
+    question: "用户可以编辑仪表盘吗？",
     answer: [
-      "Yes. They ask for a change, such as a new chart or filter. A targeted edit updates only that part.",
+      "可以。他们提出修改要求，比如加一张图表或一个筛选器，定点编辑只更新那一部分。",
     ],
   },
   {
-    question: "Who can access a shared dashboard?",
+    question: "谁能访问共享的仪表盘？",
     answer: [
-      "A dashboard can be shared with an individual user or a group. Viewers can open it, and editors can also make changes. Data tools run with each viewer’s own context.",
+      "仪表盘可以共享给单个用户或一个群组。查看者可以打开它，编辑者还能做出修改。数据工具以每个查看者自己的上下文运行。",
     ],
   },
   {
-    question: "Which models can I use?",
-    answer: ["Hundreds of models from OpenAI, Anthropic, Google, and other labs through one API."],
+    question: "可以使用哪些模型？",
+    answer: ["通过一个 API，使用来自 OpenAI、Anthropic、Google 等机构的数百个模型。"],
   },
   {
-    question: "Do I need to replace my agent?",
+    question: "需要替换我现有的智能体吗？",
     answer: [
-      "No. Keep your agent framework and tools. Add the OpenUI instructions and render the response in your product.",
+      "不需要。保留你的智能体框架和工具，加上 OpenUI 的指令，然后在你的产品里渲染响应即可。",
     ],
   },
 ];

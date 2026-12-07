@@ -10,18 +10,18 @@ const ICON_SIZE = 28;
 
 const NEGATIVES = [
   {
-    title: "No visibility",
-    description: "Agent actions and context are buried in chat. You can't see what it's doing.",
+    title: "没有可见性",
+    description: "智能体的操作和上下文都埋在聊天里，你看不到它在做什么。",
     icon: <EyeSlash size={ICON_SIZE} weight="light" />,
   },
   {
-    title: "No structure",
-    description: "Everything becomes one long scroll. Work gets scattered and hard to revisit.",
+    title: "没有结构",
+    description: "一切都变成一条长长的滚动流，工作散落各处，难以回看。",
     icon: <Scroll size={ICON_SIZE} weight="light" />,
   },
   {
-    title: "No control",
-    description: "You can't manage tasks, permissions, or execution. Only send messages.",
+    title: "没有控制权",
+    description: "任务、权限、执行都无法管理，只能发消息。",
     icon: <LockSimple size={ICON_SIZE} weight="light" />,
   },
 ];
@@ -37,9 +37,9 @@ export function StuckInChatSection({
     <section className={styles.section}>
       <div className={styles.container}>
         <div className={styles.header}>
-          <SectionHeader title="Is your agent still stuck in Telegram?">
+          <SectionHeader title="你的智能体还被困在 Telegram 里吗？">
             <p className={styles.description}>
-              OpenClaw is powerful, but you&apos;re limiting it by keeping it inside a chat thread.
+              OpenClaw 很强大，但把它困在聊天会话里，等于限制了它的能力。
             </p>
           </SectionHeader>
         </div>
@@ -55,7 +55,7 @@ export function StuckInChatSection({
         </ul>
 
         <div className={styles.cta}>
-          <p className={styles.ctaSub}>Setup OpenClaw OS in under a minute</p>
+          <p className={styles.ctaSub}>不到一分钟就能装好 OpenClaw OS</p>
           <InstallSplitButton macCommand={installCommand} winCommand={windowsInstallCommand} />
           <GitHubBanner
             href="https://github.com/thesysdev/openclaw-os"

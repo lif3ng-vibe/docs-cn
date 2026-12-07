@@ -12,8 +12,8 @@ export function CommunityShowcaseSection() {
       <div className={styles.header}>
         <SectionHeader
           titleId="community-showcase-title"
-          title="Built by the community"
-          caption="Featured projects people are building with OpenUI."
+          title="由社区构建"
+          caption="精选社区成员用 OpenUI 构建的项目。"
         />
       </div>
 

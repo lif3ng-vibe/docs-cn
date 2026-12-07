@@ -22,13 +22,13 @@ const formats = FORMATS.map((format) => ({ ...format, validity: completionMean(f
    illustration marks. */
 /* Each line, with only the thing that changed in bold. */
 const CHANGES = [
-  { before: "A new ", key: "model", after: " breaks what used to work." },
-  { before: "A ", key: "component", after: " update breaks old output." },
-  { before: "Models can generate invalid ", key: "references", after: "." },
-  { before: "Incomplete ", key: "responses", after: " can break renders." },
-  { before: "A reworded ", key: "prompt", after: " adds new errors." },
-  { before: "", key: "Provider", after: " updates change behavior overnight." },
-  { before: "New user ", key: "requests", after: " hit untested layouts." },
+  { before: "新的", key: "模型", after: "会破坏原本正常的功能。" },
+  { before: "一次", key: "组件", after: "更新会让旧输出失效。" },
+  { before: "模型可能生成无效的", key: "引用", after: "。" },
+  { before: "不完整的", key: "响应", after: "可能破坏渲染。" },
+  { before: "改写过的", key: "提示词", after: "会带来新的错误。" },
+  { before: "", key: "提供商", after: "的更新会在一夜之间改变行为。" },
+  { before: "新的用户", key: "请求", after: "会落到未经测试的布局上。" },
 ];
 
 /* The card's one action, the page's secondary button, left-aligned at the
@@ -48,14 +48,14 @@ function Foot({ href, label }: { href: string; label: string }) {
 
 export function ValiditySection() {
   return (
-    <section className={landing.statementBand} aria-label="How reliable OpenUI is">
+    <section className={landing.statementBand} aria-label="OpenUI 的可靠性">
       <Reveal className={styles.pair}>
         <article className={styles.card} aria-labelledby="cloud-format-title">
           <h2 id="cloud-format-title" className={styles.title}>
-            You’re already on the most reliable format.
+            你已经在最可靠的格式上了。
           </h2>
           <p className={styles.kicker}>
-            Valid renders across {BRIEFS} briefs and {MODELS.length} models
+            覆盖 {BRIEFS} 个简报与 {MODELS.length} 个模型的有效渲染
           </p>
           <ul className={styles.rows}>
             {formats.map((format, i) => (
@@ -78,17 +78,17 @@ export function ValiditySection() {
               </li>
             ))}
           </ul>
-          <Foot href="/benchmarks?view=formats" label="View benchmarks" />
+          <Foot href="/benchmarks?view=formats" label="查看基准测试" />
         </article>
 
         <article className={styles.card} aria-labelledby="cloud-immune-title">
           <h2 id="cloud-immune-title" className={styles.title}>
-            But production brings new challenges.
+            但生产环境会带来新的挑战。
           </h2>
           <p className={styles.kicker}>
             <span>
-              Countless reasons why <span className={styles.danger}>{production.triggerRate}%</span>{" "}
-              of renders could fail
+              无数原因可能导致 <span className={styles.danger}>{production.triggerRate}%</span>{" "}
+              的渲染失败
             </span>
           </p>
           <ul className={styles.changes}>
@@ -105,7 +105,7 @@ export function ValiditySection() {
               </li>
             ))}
           </ul>
-          <Foot href="/docs/openui-lang/reliability" label="Reliability guide" />
+          <Foot href="/docs/openui-lang/reliability" label="可靠性指南" />
         </article>
       </Reveal>
     </section>

@@ -25,32 +25,32 @@ const POINTS = [
   {
     id: "fetch",
     Icon: Database,
-    title: "Live data",
-    description: "Dashboards query your APIs through your tools. The model only writes the query.",
+    title: "实时数据",
+    description: "仪表盘通过你的工具查询你的 API。模型只负责写查询。",
   },
   {
     id: "transform",
     Icon: SquareFunction,
-    title: "Calculated fields",
-    description: "Missing a metric? A generated script calculates it in a safe interpreter.",
+    title: "计算字段",
+    description: "缺一个指标？生成的脚本会在安全的解释器里把它算出来。",
   },
   {
     id: "refresh",
     Icon: RefreshCw,
-    title: "Auto-refresh",
-    description: "Filters and refreshes load new data into the same layout. Nothing regenerates.",
+    title: "自动刷新",
+    description: "筛选和刷新把新数据装进同一套布局，不会重新生成任何东西。",
   },
   {
     id: "components",
     Icon: Blocks,
-    title: "On brand",
-    description: "Every chart, table, and filter is a component from your design system.",
+    title: "贴合品牌",
+    description: "每张图表、每个表格和筛选器，都是你设计系统里的组件。",
   },
   {
     id: "edit",
     Icon: PencilLine,
-    title: "Targeted edits",
-    description: "Ask for a new chart or filter. Only that part changes. The rest stays put.",
+    title: "定点编辑",
+    description: "让它加一张新图表或一个筛选器，只有那一处会变，其余原样不动。",
   },
 ];
 
@@ -142,11 +142,11 @@ export function DashboardStory() {
       <div className={page.container}>
         <div className={page.lockup}>
           <h2 id="dashboard-story-title" className={page.heading}>
-            Ask once.
-            <br className={page.phoneBreak} /> The dashboard keeps up.
+            只需问一次。
+            <br className={page.phoneBreak} /> 仪表盘自己会跟上。
           </h2>
           <p className={page.lead}>
-            Dashboards query your APIs, compute what’s missing, and render with your own components.
+            仪表盘查询你的 API，算出缺失的部分，并用你自己的组件渲染。
           </p>
         </div>
 
@@ -175,7 +175,7 @@ export function DashboardStory() {
               }
               setPausedChoice(!paused);
             }}
-            aria-label={paused ? "Play" : "Pause"}
+            aria-label={paused ? "播放" : "暂停"}
           >
             {paused ? (
               <Play size={14} strokeWidth={2.25} />
@@ -244,7 +244,7 @@ export function DashboardStory() {
           <button
             type="button"
             className={styles.stepNavButton}
-            aria-label="Previous step"
+            aria-label="上一步"
             onClick={() => goTo((active + POINTS.length - 1) % POINTS.length)}
           >
             <ChevronLeft size={16} strokeWidth={2.25} aria-hidden="true" />
@@ -252,7 +252,7 @@ export function DashboardStory() {
           <button
             type="button"
             className={styles.stepNavButton}
-            aria-label="Next step"
+            aria-label="下一步"
             onClick={() => goTo((active + 1) % POINTS.length)}
           >
             <ChevronRight size={16} strokeWidth={2.25} aria-hidden="true" />

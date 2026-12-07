@@ -23,20 +23,20 @@ const PATHS: Path[] = [
   {
     id: "api",
     chip: "API",
-    title: "Add to your own product",
+    title: "接入你自己的产品",
     description:
-      "Generate live dashboards inside your app, built with your components and model, on your data, APIs and tools.",
-    cta: { label: "Read setup docs", href: "/docs-cn/openui/docs/dashboards/quickstart", external: false },
+      "在你的应用内生成实时仪表盘——用你的组件和模型，跑在你自己的数据、API 和工具上。",
+    cta: { label: "阅读接入文档", href: "/docs-cn/openui/docs/dashboards/quickstart", external: false },
     screen: <DashboardCodeScreen />,
   },
   {
     id: "app",
-    chip: "App",
-    offer: "Try for free",
-    title: "Use the ready-made app",
+    chip: "应用",
+    offer: "免费试用",
+    title: "直接使用现成的应用",
     description:
-      "Connect your data and ask in plain language. Get a live dashboard you can share with your team.",
-    cta: { label: "Try Open Dashboards", href: "https://opendashboards.com", external: true },
+      "连接你的数据，用大白话提问，得到一个可以分享给团队的实时仪表盘。",
+    cta: { label: "试用 Open Dashboards", href: "https://opendashboards.com", external: true },
     screen: <OpenDashboardsScreen />,
   },
 ];

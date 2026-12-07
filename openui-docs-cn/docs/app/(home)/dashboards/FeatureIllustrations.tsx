@@ -50,7 +50,7 @@ export function ModelsIllustration() {
       {/* The extra right padding centres the label in the part of the button
           the stage leaves visible. */}
       <span className={appless.searchButton} style={{ paddingRight: 19.5 }}>
-        One API
+        一个 API
       </span>
       <span className={appless.exploreLink}>
         {Array.from({ length: 7 }, (_, i) => (
@@ -58,7 +58,7 @@ export function ModelsIllustration() {
         ))}
       </span>
       <div className={appless.hotelScreen}>
-        <span className={appless.screenTitle}>Models</span>
+        <span className={appless.screenTitle}>模型</span>
         {MODEL_ROWS.map((model, i) => (
           <div key={model.name} className={appless.hotel}>
             <span
@@ -98,8 +98,8 @@ const KPIS: Record<`${Range}-${Region}`, [string, string, string]> = {
   "7-europe": ["462", "118", "$64"],
   "30-europe": ["1,978", "441", "$66"],
 };
-const RANGE_LABEL: Record<Range, string> = { "7": "Last 7 days", "30": "Last 30 days" };
-const REGION_LABEL: Record<Region, string> = { all: "All regions", europe: "Europe" };
+const RANGE_LABEL: Record<Range, string> = { "7": "近 7 天", "30": "近 30 天" };
+const REGION_LABEL: Record<Region, string> = { all: "所有区域", europe: "欧洲" };
 /* Where the cursor rests between clicks, in scene pixels. */
 const REST = { x: 470, y: 250 };
 
@@ -211,18 +211,18 @@ export function InteractiveIllustration() {
               on={region !== "all"}
               onClick={hold(toggleRegion)}
             />
-            <span className={styles.filterStatic}>Plan: All</span>
+            <span className={styles.filterStatic}>套餐：全部</span>
           </div>
           <div className={`${oui.chartCard} ${styles.dashCard}`} aria-hidden="true">
             <div className={oui.chartCardHead}>
-              <span className={oui.chartCardTitle}>Revenue</span>
+              <span className={oui.chartCardTitle}>营收</span>
             </div>
             <div className={oui.chartCardTotal}>
               <b key={total} className={styles.swap}>
                 ${total}k
               </b>
               <span className={oui.chartCardDelta}>+12%</span>
-              <i>vs previous period</i>
+              <i>较上一周期</i>
             </div>
             <div className={`${oui.plot} ${styles.dashPlot}`}>
               <div className={oui.plotAxis}>
@@ -243,7 +243,7 @@ export function InteractiveIllustration() {
             </div>
           </div>
           <div className={styles.kpiRow} aria-hidden="true">
-            {(["Orders", "Customers", "Avg order"] as const).map((label, i) => (
+            {(["订单", "客户", "客单价"] as const).map((label, i) => (
               <div key={label} className={styles.kpiCard}>
                 <span>{label}</span>
                 <b key={kpis[i]} className={styles.swap}>
@@ -253,7 +253,7 @@ export function InteractiveIllustration() {
             ))}
           </div>
           <div className={styles.tableCard} aria-hidden="true">
-            <span>Top products</span>
+            <span>热门产品</span>
           </div>
         </div>
       </div>
@@ -296,7 +296,7 @@ export function AgentIllustration() {
     <Third>
       <div className={styles.layers}>
         <span className={styles.layer}>
-          agent
+          智能体
           <span className={styles.layerMarks}>
             {AGENT_MARKS.map((item) => (
               <span key={item.name} className={styles.layerMark}>
@@ -306,7 +306,7 @@ export function AgentIllustration() {
           </span>
         </span>
         <span className={styles.layer}>
-          tools
+          工具
           <span className={styles.layerMarks}>
             {TOOL_ICONS.map(({ Icon, name }) => (
               <span key={name} className={`${styles.layerMark} ${styles.layerIcon}`}>
@@ -316,7 +316,7 @@ export function AgentIllustration() {
           </span>
         </span>
         <span className={`${styles.layer} ${styles.layerHero}`}>
-          render
+          渲染
           <span className={styles.layerTag}>OpenUI</span>
         </span>
       </div>
@@ -349,13 +349,13 @@ export function ValidatedIllustration() {
           </div>
         </div>
         <span className={styles.flowLabel} data-side="in">
-          output
+          输出
         </span>
         <span className={styles.flowLabel} data-side="gate">
-          repair
+          修复
         </span>
         <span className={styles.flowLabel} data-side="out">
-          users
+          用户
         </span>
       </div>
     </Third>
@@ -386,7 +386,7 @@ export function SafetyIllustration() {
     <Third>
       <div className={styles.sieve}>
         <span className={styles.sieveGate} />
-        <span className={styles.sieveLabel}>registry</span>
+        <span className={styles.sieveLabel}>注册表</span>
         {REQUESTS.map((request) => (
           <div
             key={request.name}

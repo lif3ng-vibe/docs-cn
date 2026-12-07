@@ -328,7 +328,7 @@ function ShareLabel({ measure }: { measure?: Ref<HTMLSpanElement> }) {
   return (
     <span ref={measure} className={s.shareLabel}>
       <UserRoundPlus />
-      Share
+      共享
     </span>
   );
 }
@@ -351,7 +351,7 @@ const REST = [
 ];
 const BAR_AT = onCard(150, 78, false);
 const AVATAR_GAP = 50;
-const ASK = "Show this as a donut";
+const ASK = "把它显示成环形图";
 
 /* 0 rest, 1 to Share, 2 click, 3 Share becomes the editors' avatars, 4 the avatars fly out,
    drawing in to dots, while the widget rises in, 5 the dots sharpen into pointers as they land,
@@ -471,9 +471,9 @@ function Sharing({ step }: { step: number }) {
 
 /** The build's tool calls, as the dashboard's own build feed lists them. */
 const PROBES: { icon: ReactNode; label: string; source?: Source }[] = [
-  { icon: <Database />, label: "Querying signups", source: "posthog" },
-  { icon: <Database />, label: "Querying paid orders", source: "postgres" },
-  { icon: <FileCode2 />, label: "Preparing paid conversions by week" },
+  { icon: <Database />, label: "查询注册数据", source: "posthog" },
+  { icon: <Database />, label: "查询已支付订单", source: "postgres" },
+  { icon: <FileCode2 />, label: "按周整理付费转化" },
 ];
 
 /**
@@ -490,7 +490,7 @@ function Feed({
   skeleton: { w: number; h: number; top: number };
 }) {
   const shown = Math.min(step, PROBES.length - 1) + 1;
-  const headline = step < PROBES.length ? "Querying your data" : "Writing the dashboard";
+  const headline = step < PROBES.length ? "正在查询你的数据" : "正在生成仪表盘";
   return (
     <div
       className={s.feed}
@@ -598,8 +598,8 @@ function Draft({ on }: { on: boolean }) {
 
 /** Each source of the chart as the Sources panel lists it: what it is, and the call that read it. */
 const CHART_SOURCES: { source: Source; name: string; call: string }[] = [
-  { source: "posthog", name: "Signups", call: "posthog_query · events" },
-  { source: "postgres", name: "Paid orders", call: "postgres_query · orders" },
+  { source: "posthog", name: "注册数据", call: "posthog_query · events" },
+  { source: "postgres", name: "已支付订单", call: "postgres_query · orders" },
 ];
 
 /* The chart in focus while it's drawn and clicked; its Sources button sits under it. Clicked,
@@ -681,11 +681,11 @@ function Build({ step }: { step: number }) {
         }
       >
         <span ref={pillLabel} className={s.sourcesButton}>
-          <Layers3 /> Sources
+          <Layers3 /> 数据来源
         </span>
         <span className={s.sourcesPanel}>
           <span className={s.sourcesHead}>
-            <Layers3 /> Sources
+            <Layers3 /> 数据来源
           </span>
           {CHART_SOURCES.map((item) => (
             <span key={item.name} className={s.sourceRow}>

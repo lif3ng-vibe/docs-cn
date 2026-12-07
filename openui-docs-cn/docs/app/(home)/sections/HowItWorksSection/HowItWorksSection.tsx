@@ -87,11 +87,11 @@ const COMPONENT_NAMES = COMPONENTS.map((c) => c.name);
 const SCHEMA_MS = 1200;
 
 const MODEL_PROGRAM = `root = Card([total, chart, next])
-total = StatCard("Total sales", "$16.19M", "+10.7%")
-chart = BarChart("Sales by region",
-  ["N. America", "Europe", "APAC", "LATAM"],
+total = StatCard("总销售额", "$16.19M", "+10.7%")
+chart = BarChart("各区域销售额",
+  ["北美", "欧洲", "亚太", "拉美"],
   [6.10, 4.35, 3.91, 1.83])
-next = Button("Break it down by channel")`;
+next = Button("按渠道细分")`;
 
 type Step = {
   title: string;
@@ -101,18 +101,18 @@ type Step = {
 
 const STEPS: Step[] = [
   {
-    title: "Register your components",
-    body: "Describe the components your product already has: their names, and the props they take. That is the only vocabulary the model can use.",
+    title: "注册你的组件",
+    body: "描述你的产品已有的组件：它们的名称，以及各自接收的 props。这就是模型能使用的全部词汇。",
     visual: () => <RegisterVisual />,
   },
   {
-    title: "The model picks what to show",
-    body: "For each request, the model decides which components fit and writes a short description of the screen, instead of paragraphs of text.",
+    title: "由模型决定展示什么",
+    body: "面对每个请求，模型会判断哪些组件合适，并写出一小段界面描述，而不是大段文字。",
     visual: () => <ModelVisual />,
   },
   {
-    title: "OpenUI renders it, live",
-    body: "OpenUI turns that description into your real components as it streams in. Users click, filter, and fill them in, right inside the conversation.",
+    title: "OpenUI 实时渲染",
+    body: "OpenUI 在流式传输的同时，把这段描述变成你真实的组件。用户可以在会话中直接点击、筛选和填写。",
     visual: () => <RenderVisual />,
   },
 ];
@@ -146,11 +146,11 @@ export function HowItWorksSection() {
         id="how-it-works-title"
         title={
           <>
-            You choose the components. <FoldBreak />
-            The model picks what to show.
+            组件由你选择。 <FoldBreak />
+            展示什么由模型决定。
           </>
         }
-        subtitle="Works with any model, any frontend framework, and any design system or component library you already use."
+        subtitle="兼容任意模型、任意前端框架，以及你已在用的任何设计系统或组件库。"
       />
 
       <div className={styles.walkthrough}>
@@ -232,8 +232,8 @@ function RegisterVisual() {
 
   return (
     <div className={styles.visualStack}>
-      <div className={styles.library} role="tablist" aria-label="Your component library">
-        <span className={styles.libraryLabel}>Your library</span>
+      <div className={styles.library} role="tablist" aria-label="你的组件库">
+        <span className={styles.libraryLabel}>你的组件库</span>
         {COMPONENTS.map(({ name }, index) => (
           <button
             key={name}
@@ -283,12 +283,12 @@ function ModelVisual() {
   return (
     <div className={styles.visualStack}>
       <div className={styles.prompt}>
-        <span>How did our ad spend compare with sales by region?</span>
+        <span>我们的广告花费和各区域销售额比起来怎么样？</span>
         <span className={styles.promptSend} aria-hidden="true">
           <ArrowUp size={14} strokeWidth={2.25} />
         </span>
       </div>
-      <Window title={streaming ? "Model is answering…" : "Model answer"}>
+      <Window title={streaming ? "模型回答中…" : "模型回答"}>
         <pre className={styles.code}>
           <code>
             {highlight(MODEL_PROGRAM.slice(0, chars))}
@@ -321,7 +321,7 @@ function RenderVisual() {
       <div className={styles.rendered}>
         <ChartCard />
       </div>
-      <p className={styles.renderNote}>Rendered with your components. Hover the bars.</p>
+      <p className={styles.renderNote}>用你的组件渲染而成。把鼠标悬停在柱形上试试。</p>
     </div>
   );
 }

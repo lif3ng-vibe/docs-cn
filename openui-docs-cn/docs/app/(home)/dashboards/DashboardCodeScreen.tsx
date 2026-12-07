@@ -74,7 +74,7 @@ export function DashboardCodeScreen({ className = "" }: { className?: string }) 
       viewBox={`0 0 ${W} ${H}`}
       className={`${screen.screen} ${className}`}
       role="img"
-      aria-label="Code that creates a dashboard from a title and a prompt with dashboards.create"
+      aria-label="通过 dashboards.create 用标题和提示词创建仪表盘的代码"
     >
       <defs>
         <clipPath id="od-code-window">

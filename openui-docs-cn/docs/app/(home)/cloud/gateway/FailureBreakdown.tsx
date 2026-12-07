@@ -27,7 +27,7 @@ export function FailureBreakdown() {
   return (
     <figure
       className={`${chartStyles.viz} ${styles.figure}`}
-      aria-label="Failure categories as a percentage of failed generations"
+      aria-label="失败类别占失败生成结果的百分比"
     >
       <div className={styles.chartBody}>
         <div

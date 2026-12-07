@@ -7,10 +7,10 @@ import ui from "./IllustrationUi.module.css";
 import styles from "./PhoneIllustrations.module.css";
 
 const promptLabels = [
-  "Order dinner nearby",
-  "Customize my pizza",
-  "Add pizza to cart",
-  "Checkout my order",
+  "在附近订晚餐",
+  "自定义我的披萨",
+  "把披萨加入购物车",
+  "结算我的订单",
 ];
 
 function Restaurant({ kind = "pizza" }: { kind?: "pizza" | "sushi" }) {
@@ -19,7 +19,7 @@ function Restaurant({ kind = "pizza" }: { kind?: "pizza" | "sushi" }) {
     <div className={styles.restaurant}>
       <div className={styles.restaurantInfo}>
         <span className={styles.restaurantCategory}>
-          {sushi ? "Sushi · Japanese" : "Pizza · Italian"}
+          {sushi ? "寿司 · 日本菜" : "披萨 · 意大利菜"}
         </span>
         <strong>{sushi ? "Sakura Zen" : "Luigi’s Hearth"}</strong>
         <span className={styles.restaurantRating}>
@@ -27,7 +27,7 @@ function Restaurant({ kind = "pizza" }: { kind?: "pizza" | "sushi" }) {
           <small>{sushi ? "(320+)" : "(500+)"}</small>
         </span>
         <span className={styles.restaurantDelivery}>
-          {sushi ? "25–35 min · Free delivery" : "20–30 min · $2.99 delivery"}
+          {sushi ? "25–35 分钟 · 免配送费" : "20–30 分钟 · 配送费 $2.99"}
         </span>
       </div>
       <Image
@@ -45,13 +45,13 @@ function PhoneContent({ scene }: { scene: number }) {
     return (
       <>
         <div className={styles.answerHead}>
-          <strong>Dinner nearby</strong>
-          <span>Delivered to Home</span>
+          <strong>附近的晚餐</strong>
+          <span>配送到家</span>
         </div>
         <div className={styles.filters}>
-          <span className={`${ui.button} ${ui.solid}`}>All food</span>
-          <span className={ui.button}>Pizza</span>
-          <span className={ui.button}>Sushi</span>
+          <span className={`${ui.button} ${ui.solid}`}>全部美食</span>
+          <span className={ui.button}>披萨</span>
+          <span className={ui.button}>寿司</span>
         </div>
         <div className={styles.foodGrid}>
           <Restaurant />
@@ -67,17 +67,17 @@ function PhoneContent({ scene }: { scene: number }) {
           <Image src="/docs-cn/openui/appless/demo-pizza.jpg" fill sizes="(max-width: 767px) 42vw, 280px" alt="" />
         </div>
         <div className={styles.requestProductBody}>
-          <span className={styles.restaurantCategory}>Luigi’s Hearth · Pizza</span>
+          <span className={styles.restaurantCategory}>Luigi’s Hearth · 披萨</span>
           <div className={styles.requestProductTitle}>
-            <strong>Truffle Mushroom</strong>
+            <strong>松露蘑菇</strong>
             <b>$25.00</b>
           </div>
-          <p>Wood-fired crust, roasted mushrooms, mozzarella, and truffle oil.</p>
+          <p>果木炭烤饼底，配烤蘑菇、马苏里拉奶酪与松露油。</p>
           <span className={styles.requestProductMeta}>
-            <Star size={14} fill="currentColor" /> 4.7 <Clock3 size={14} /> 18–20 min
+            <Star size={14} fill="currentColor" /> 4.7 <Clock3 size={14} /> 18–20 分钟
           </span>
           <div className={styles.requestOption}>
-            Extra truffle oil <span>+$2.00</span>
+            多加松露油 <span>+$2.00</span>
           </div>
         </div>
       </>
@@ -87,36 +87,36 @@ function PhoneContent({ scene }: { scene: number }) {
     return (
       <>
         <div className={styles.answerHead}>
-          <strong>Your cart</strong>
+          <strong>你的购物车</strong>
           <span>Luigi’s Hearth</span>
         </div>
         <div className={styles.requestCartItem}>
           <Image src="/docs-cn/openui/appless/demo-pizza.jpg" width={110} height={110} alt="" />
           <div>
-            <strong>Truffle Mushroom Pizza</strong>
-            <span>12-inch · Extra truffle drizzle</span>
+            <strong>松露蘑菇披萨</strong>
+            <span>12 寸 · 多加松露淋酱</span>
             <b>$25.00</b>
           </div>
         </div>
         <div className={styles.requestCartTotal}>
           <span>
-            Subtotal <b>$25.00</b>
+            小计 <b>$25.00</b>
           </span>
           <span>
-            Delivery <b>$2.99</b>
+            配送费 <b>$2.99</b>
           </span>
           <span>
-            Total <b>$30.11</b>
+            合计 <b>$30.11</b>
           </span>
         </div>
-        <div className={styles.requestAction}>Checkout</div>
+        <div className={styles.requestAction}>结账</div>
       </>
     );
   }
   return (
     <>
       <div className={styles.answerHead}>
-        <strong>Checkout</strong>
+        <strong>结账</strong>
         <span>Luigi’s Hearth</span>
       </div>
       <div className={styles.requestMap}>
@@ -164,18 +164,18 @@ function PhoneContent({ scene }: { scene: number }) {
           />
         </svg>
         <div>
-          <strong>Arriving in 18–20 min</strong>
+          <strong>预计 18–20 分钟后送达</strong>
           <span>422 West 14th St</span>
         </div>
       </div>
       <div className={styles.requestCheckoutRow}>
-        <span>Home</span>
+        <span>家</span>
         <span>
           <Check size={14} /> 422 West 14th St
         </span>
       </div>
       <div className={styles.requestCheckoutRow}>
-        <span>Payment</span>
+        <span>支付方式</span>
         <span>Visa ···· 4822</span>
       </div>
     </>

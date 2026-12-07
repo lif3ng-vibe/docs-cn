@@ -3,19 +3,19 @@ import type { ReactNode } from "react";
 import styles from "./ComparisonSection.module.css";
 
 const COMPARISON_ROWS = [
-  ["OpenUI Lang", "Included", "Included"],
-  ["Model providers", "Manage yourself", "One API across supported providers, at cost"],
-  ["Data persistence", "Implement yourself", "Built in"],
-  ["Fallbacks", "Manage yourself", "Built in"],
-  ["Output validation & correction", "Implement yourself", "Built in"],
-  ["Slides, reports and dashboards", "Implement yourself", "Production-ready artifact generation"],
-  ["Infrastructure", "Manage yourself", "Fully managed"],
-  ["Scaling and reliability", "Manage yourself", "Fully managed"],
-  ["Observability", "Implement yourself", "Built-in production visibility"],
+  ["OpenUI Lang", "包含", "包含"],
+  ["模型提供商", "Manage yourself", "单一 API 覆盖所有支持的提供商，按成本计费"],
+  ["数据持久化", "Implement yourself", "内置"],
+  ["回退（fallback）", "Manage yourself", "内置"],
+  ["输出校验与修正", "Implement yourself", "内置"],
+  ["幻灯片、报告与仪表盘", "Implement yourself", "生产可用的工件生成"],
+  ["基础设施", "Manage yourself", "完全托管"],
+  ["扩展与可靠性", "Manage yourself", "完全托管"],
+  ["可观测性", "Implement yourself", "内置生产环境观测能力"],
   [
-    "UI Library",
+    "UI 库",
     "Basic components included",
-    "Production-tested, responsive components built for generative UI",
+    "为生成式 UI 打造、经生产环境验证的响应式组件",
   ],
 ] as const;
 
@@ -78,9 +78,9 @@ export function ComparisonSection() {
       titleId="cloud-comparison-title"
       title={
         <>
-          Purpose
-          <br className={styles.titleBreak} /> built for
-          <br className={styles.mobileTitleBreak} /> production use-cases
+          为生产级
+          <br className={styles.titleBreak} /> 用例
+          <br className={styles.mobileTitleBreak} /> 而打造
         </>
       }
     >
@@ -92,7 +92,7 @@ export function ComparisonSection() {
         </colgroup>
         <thead>
           <tr>
-            <th scope="col">Capability</th>
+            <th scope="col">能力</th>
             <th scope="col">OpenUI OSS</th>
             <th scope="col">OpenUI Cloud</th>
           </tr>

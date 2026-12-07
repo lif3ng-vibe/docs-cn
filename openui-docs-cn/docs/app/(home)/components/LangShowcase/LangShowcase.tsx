@@ -32,26 +32,26 @@ const AGENTS: Agent[] = [
     id: "f1",
     label: "F1 AI Insights",
     mascot: "/docs-cn/openui/homepage/shiro/shiro-f1.svg",
-    mascotAlt: "Shiro in a racing helmet",
+    mascotAlt: "戴着赛车头盔的 Shiro",
     demo: SITE_NAV_LINKS.f1Dashboard.href,
     answer: {
       src: "/docs-cn/openui/homepage/agents/f1-answer.mp4",
       playMs: 10920,
-      alt: "The F1 agent's answer: Antonelli against Russell on points, wins and podiums, the Mercedes drivers' standings, and follow-up questions.",
+      alt: "F1 智能体的回答：Antonelli 与 Russell 的积分、胜场与登台数对比，Mercedes 车手积分榜，以及后续追问。",
       width: 1100,
       height: 1183,
     },
   },
   {
     id: "travel",
-    label: "Travel Concierge",
+    label: "旅行管家",
     mascot: "/docs-cn/openui/homepage/shiro/shiro-travel.svg",
-    mascotAlt: "Shiro in a bucket hat",
+    mascotAlt: "戴着渔夫帽的 Shiro",
     demo: SITE_NAV_LINKS.tripPlanner.href,
     answer: {
       src: "/docs-cn/openui/homepage/agents/travel-kyoto-november.mp4",
       playMs: 4680,
-      alt: "The Travel agent's answer streaming in: Kyoto in November, taken slowly, with temple and garden picks and three November date windows to choose from.",
+      alt: "旅行智能体的回答流式输出中：十一月去京都慢慢游，含寺庙与庭园推荐，以及三个可选的十一月出行时段。",
       width: 1100,
       height: 2138,
     },
@@ -60,12 +60,12 @@ const AGENTS: Agent[] = [
     id: "intelligent-ui",
     label: "Intelligent UI",
     mascot: "/docs-cn/openui/homepage/shiro/shiro-woodworker.svg",
-    mascotAlt: "Shiro the woodworker",
+    mascotAlt: "木匠 Shiro",
     demo: SITE_NAV_LINKS.openIntelligentUi.href,
     answer: {
       src: "/docs-cn/openui/homepage/agents/ikea-kallax.mp4",
       playMs: 14250,
-      alt: "The Intelligent UI answer streaming in: a step-by-step KALLAX guide with an exploded drawing of the shelf, a view toggle and a slider to separate the parts.",
+      alt: "Intelligent UI 的回答流式输出中：KALLAX 分步安装指南，附书架分解图，以及视图切换开关和分离零件的滑块。",
       width: 1100,
       height: 1200,
     },
@@ -198,7 +198,7 @@ export function LangShowcase() {
                 <BevelButton
                   variant="primary"
                   href={agent.demo}
-                  label={agent.cta ?? "View demo"}
+                  label={agent.cta ?? "查看演示"}
                   external
                   badge={<ArrowUpRight size={16} weight="bold" />}
                 />

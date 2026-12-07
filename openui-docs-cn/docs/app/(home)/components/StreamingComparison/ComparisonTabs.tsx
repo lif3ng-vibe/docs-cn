@@ -67,7 +67,7 @@ export function ComparisonTabs({
       <button
         type="button"
         className={styles.playToggle}
-        aria-label={paused ? "Resume rotating the examples" : "Stop rotating the examples"}
+        aria-label={paused ? "恢复示例轮播" : "停止示例轮播"}
         onClick={() => setPaused((value) => !value)}
       >
         {/* Fill only: the gray is translucent, so a stroke over the fill
@@ -82,7 +82,7 @@ export function ComparisonTabs({
         <div
           className={styles.tabs}
           role="tablist"
-          aria-label="Examples"
+          aria-label="示例"
           aria-orientation="horizontal"
         >
           {tabs.map((item, index) => (

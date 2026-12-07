@@ -13,11 +13,11 @@ import { RequestIllustration } from "./RequestIllustration";
 function ExploreIllustration() {
   // Invented listings; the photos are credited in public/appless/photo-credits.txt.
   const hotels = [
-    ["The Larch House", "4.8", "$182 a night", "larch"],
-    ["Harbor Loft", "4.6", "$149 a night", "harbor"],
-    ["Casa Verde", "4.7", "$165 a night", "casa"],
-    ["Palm Court", "4.5", "$210 a night", "palm"],
-    ["Old Mill Inn", "4.9", "$128 a night", "mill"],
+    ["The Larch House", "4.8", "一晚 $182", "larch"],
+    ["Harbor Loft", "4.6", "一晚 $149", "harbor"],
+    ["Casa Verde", "4.7", "一晚 $165", "casa"],
+    ["Palm Court", "4.5", "一晚 $210", "palm"],
+    ["Old Mill Inn", "4.9", "一晚 $128", "mill"],
   ];
   return (
     /* A button running off the left edge, and the screen it leads to running
@@ -28,7 +28,7 @@ function ExploreIllustration() {
           <circle cx="5.2" cy="5.2" r="3.4" stroke="currentColor" strokeWidth="1.4" />
           <path d="m7.8 7.8 2.6 2.6" stroke="currentColor" strokeWidth="1.4" />
         </svg>
-        Search
+        搜索
       </span>
       {/* a still rail of arrows from the tap to the screen it opens */}
       <span className={styles.exploreLink}>
@@ -37,7 +37,7 @@ function ExploreIllustration() {
         ))}
       </span>
       <div className={styles.hotelScreen}>
-        <span className={styles.screenTitle}>Hotels nearby</span>
+        <span className={styles.screenTitle}>附近的酒店</span>
         {hotels.map(([name, rating, price, photo]) => (
           <div key={name} className={styles.hotel}>
             <Image
@@ -111,9 +111,9 @@ function LightspeedIllustration() {
   // Each option in the list, the screen prefetched for it, and where its
   // connector runs from the shared timing pill to the card's left edge.
   const options = [
-    { name: "The Larch House", price: "$182 a night", photo: "larch", from: 106, to: 31 },
-    { name: "Harbor Loft", price: "$149 a night", photo: "harbor", from: 140, to: 140 },
-    { name: "Casa Verde", price: "$165 a night", photo: "casa", from: 174, to: 253 },
+    { name: "The Larch House", price: "一晚 $182", photo: "larch", from: 106, to: 31 },
+    { name: "Harbor Loft", price: "一晚 $149", photo: "harbor", from: 140, to: 140 },
+    { name: "Casa Verde", price: "一晚 $165", photo: "casa", from: 174, to: 253 },
   ];
   return (
     /* A list on the left, and on the right the screen behind every option,
@@ -121,7 +121,7 @@ function LightspeedIllustration() {
        right and run off the top and bottom of the stage. */
     <div className={`${styles.scene} ${styles.sceneSmall}`} aria-hidden="true">
       <div className={styles.fromScreen}>
-        <span className={styles.screenTitle}>Hotels nearby</span>
+        <span className={styles.screenTitle}>附近的酒店</span>
         {options.map((option) => (
           <div key={option.name} className={styles.fromRow}>
             {option.name}
@@ -166,29 +166,29 @@ export function AppLessFeatures() {
     <IllustratedFeatures>
       <IllustratedFeature
         span="half"
-        title="Just ask"
-        description="From a weather dashboard to a booking form, describe the task and watch the screen appear."
+        title="只需开口"
+        description="从天气仪表盘到预订表单，描述任务，看界面应声而出。"
       >
         <RequestIllustration />
       </IllustratedFeature>
       <IllustratedFeature
         span="half"
-        title="Keep exploring"
-        description="Tap a row, button, or card to generate the next screen."
+        title="持续探索"
+        description="点按任意一行、按钮或卡片，生成下一屏。"
       >
         <ExploreIllustration />
       </IllustratedFeature>
       <IllustratedFeature
         span="half"
-        title="Instant next screens"
-        description="Prefetch makes the next likely screen appear at lightspeed."
+        title="下一屏即时呈现"
+        description="预取让最可能的下一屏光速出现。"
       >
         <LightspeedIllustration />
       </IllustratedFeature>
       <IllustratedFeature
         span="half"
-        title="Native on your phone"
-        description="Interactive components render as Cupertino on iOS and Material 3 on Android."
+        title="手机上的原生体验"
+        description="交互组件在 iOS 上渲染为 Cupertino 风格，在 Android 上渲染为 Material 3。"
       >
         <NativeIllustration />
       </IllustratedFeature>

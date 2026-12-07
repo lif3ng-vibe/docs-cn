@@ -16,62 +16,62 @@ type CloudFeature = {
 
 const FEATURES: CloudFeature[] = [
   {
-    title: "Report generation",
+    title: "报告生成",
     lightImage: "/docs-cn/openui/cloud-features/reports-light.webp",
     darkImage: "/docs-cn/openui/cloud-features/reports-dark.webp",
   },
   {
-    title: "Slides generation",
+    title: "幻灯片生成",
     lightImage: "/docs-cn/openui/cloud-features/slides-light.webp",
     darkImage: "/docs-cn/openui/cloud-features/slides-dark.webp",
   },
   {
-    title: "Dashboard and Apps",
+    title: "仪表盘与应用",
     lightImage: "/docs-cn/openui/cloud-features/dashboards-light.webp",
     darkImage: "/docs-cn/openui/cloud-features/dashboards-dark.webp",
   },
   {
-    title: "Advanced UI library",
+    title: "高级 UI 组件库",
     lightImage: "/docs-cn/openui/cloud-features/ui-component-library-light.webp",
     darkImage: "/docs-cn/openui/cloud-features/ui-component-library-dark.webp",
   },
   {
-    title: "Error correction",
+    title: "错误修正",
     lightImage: "/docs-cn/openui/cloud-features/error-correction-light.webp",
     darkImage: "/docs-cn/openui/cloud-features/error-correction-dark.webp",
   },
   {
-    title: "Provider fallback",
+    title: "提供商回退",
     lightImage: "/docs-cn/openui/cloud-features/model-fallbacks-light.webp",
     darkImage: "/docs-cn/openui/cloud-features/model-fallbacks-dark.webp",
   },
   {
-    title: "Conversation Persistence",
+    title: "会话持久化",
     lightImage: "/docs-cn/openui/cloud-features/conversation-history-light.webp",
     darkImage: "/docs-cn/openui/cloud-features/conversation-history-dark.webp",
   },
   {
-    title: "Built-in image search tool",
+    title: "内置图片搜索工具",
     lightImage: "/docs-cn/openui/cloud-features/image-search-light.webp",
     darkImage: "/docs-cn/openui/cloud-features/image-search-dark.webp",
   },
   {
-    title: "Built-in web search tool",
+    title: "内置网页搜索工具",
     lightImage: "/docs-cn/openui/cloud-features/web-search-light.webp",
     darkImage: "/docs-cn/openui/cloud-features/web-search-dark.webp",
   },
   {
-    title: "Audit trails",
+    title: "审计日志",
     lightImage: "/docs-cn/openui/cloud-features/audit-trails-light.webp",
     darkImage: "/docs-cn/openui/cloud-features/audit-trails-dark.webp",
   },
   {
-    title: "Session replays",
+    title: "会话回放",
     lightImage: "/docs-cn/openui/cloud-features/session-replays-light.webp",
     darkImage: "/docs-cn/openui/cloud-features/session-replays-dark.webp",
   },
   {
-    title: "Usage insights",
+    title: "用量洞察",
     lightImage: "/docs-cn/openui/cloud-features/usage-insights-light.webp",
     darkImage: "/docs-cn/openui/cloud-features/usage-insights-dark.webp",
   },
@@ -120,14 +120,14 @@ export function CloudFeatureMarquee() {
   } as CSSProperties;
 
   return (
-    <section className={styles.section} aria-label="What OpenUI Cloud adds">
+    <section className={styles.section} aria-label="OpenUI Cloud 新增功能">
       <div className={styles.row}>
         <button
           type="button"
           className={`${styles.arrow} ${styles.arrowPrev}`}
           onClick={() => step(-1)}
           disabled={atStart}
-          aria-label="Show previous features"
+          aria-label="查看上一组功能"
         >
           <ChevronLeft size={18} strokeWidth={2} aria-hidden="true" />
         </button>
@@ -136,7 +136,7 @@ export function CloudFeatureMarquee() {
           className={`${styles.arrow} ${styles.arrowNext}`}
           onClick={() => step(1)}
           disabled={atEnd}
-          aria-label="Show next features"
+          aria-label="查看下一组功能"
         >
           <ChevronRight size={18} strokeWidth={2} aria-hidden="true" />
         </button>
@@ -147,7 +147,7 @@ export function CloudFeatureMarquee() {
           onScroll={sync}
           tabIndex={0}
           role="group"
-          aria-label="OpenUI Cloud features"
+          aria-label="OpenUI Cloud 功能"
         >
           {FEATURES.map((feature, index) => (
             <article key={feature.title} className={styles.card}>

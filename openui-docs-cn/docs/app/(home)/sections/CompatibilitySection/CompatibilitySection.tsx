@@ -25,8 +25,8 @@ export const STACK_ROWS: StackRow[] = [
     /* OpenAI, xAI and DeepSeek are local files: Simple Icons carries no OpenAI
        mark, and its "x" is the social network, not xAI. */
     label: "LLMs",
-    title: "Your model",
-    description: "Closed or open, hosted or running on your own machine.",
+    title: "你的模型",
+    description: "闭源或开源、云端托管或本地运行，都可以。",
     items: [
       {
         name: "OpenAI",
@@ -90,8 +90,8 @@ export const STACK_ROWS: StackRow[] = [
     /* Llama, LlamaIndex and Mastra are absent: no logo could be found for any of
        them, and a row is better short than wrong. */
     label: "Backend",
-    title: "Your agents",
-    description: "Add it to your existing agent code. No rewrite needed.",
+    title: "你的智能体",
+    description: "接入现有的智能体代码即可，无需重写。",
     items: [
       {
         name: "Vercel AI SDK",
@@ -153,8 +153,8 @@ export const STACK_ROWS: StackRow[] = [
   },
   {
     label: "UI library",
-    title: "Your components",
-    description: "Bring your own design system and component library.",
+    title: "你的组件",
+    description: "自带设计系统和组件库即可。",
     items: [
       {
         name: "OpenUI Design system",
@@ -214,8 +214,8 @@ export const STACK_ROWS: StackRow[] = [
   },
   {
     label: "Clients",
-    title: "Your framework",
-    description: "Works in the web framework you build with today.",
+    title: "你的框架",
+    description: "在你当下使用的 Web 框架中即可运行。",
     items: [
       {
         name: "React",
@@ -284,8 +284,8 @@ export function CompatibilitySection() {
     <section className={styles.section} aria-labelledby="integrations-title">
       <FoldHeader
         id="integrations-title"
-        title="Works with the tools you already use."
-        subtitle="Works with any model, any frontend framework, and any design system or component library you already use."
+        title="与你已在用的工具协同工作。"
+        subtitle="兼容任意模型、任意前端框架，以及你已在用的任何设计系统或组件库。"
       />
       <div className={styles.container}>
         <ul className={styles.cards}>

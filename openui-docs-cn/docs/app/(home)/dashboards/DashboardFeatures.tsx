@@ -25,13 +25,13 @@ const ILLUSTRATIONS: Record<string, ReactNode> = {
 
 const LAUNCH_FEATURES = [
   {
-    title: "Share and edit",
-    description: "Your users can share a dashboard and edit it together.",
+    title: "共享与协作编辑",
+    description: "你的用户可以共享仪表盘，并一起编辑。",
     art: <SharingIllustration />,
   },
   {
-    title: "See the sources",
-    description: "Users watch it build, then see where each chart's data comes from.",
+    title: "查看数据来源",
+    description: "用户可以看着仪表盘生成，再看到每张图表的数据来自哪里。",
     art: <SourcesIllustration />,
   },
 ];
@@ -41,31 +41,31 @@ const LAUNCH_FEATURES = [
 const HALVES = [
   {
     id: "models",
-    title: "Hundreds of models",
-    description: "Use models from OpenAI, Anthropic, Google, and more through one API.",
+    title: "数百个模型",
+    description: "通过同一个 API 使用 OpenAI、Anthropic、Google 等众多模型。",
   },
   {
     id: "interactive",
-    title: "Interactive by default",
-    description: "Users filter and drill down into the data without another prompt.",
+    title: "默认可交互",
+    description: "用户无需再次给出提示词，即可筛选数据并逐层下钻。",
   },
 ];
 
 const THIRDS = [
   {
     id: "agent",
-    title: "Works with your agent",
-    description: "Keep your agent framework and tools. Change only how you render.",
+    title: "与你的智能体协作",
+    description: "保留你的智能体框架和工具，只改变渲染方式。",
   },
   {
     id: "validation",
-    title: "Validated output",
-    description: "Invalid output is caught and repaired before it reaches your users.",
+    title: "经过校验的输出",
+    description: "无效输出会在抵达用户之前被捕获并修复。",
   },
   {
     id: "safety",
-    title: "Safe by design",
-    description: "Only your components render, and only your tools get called.",
+    title: "设计即安全",
+    description: "只渲染你的组件，只调用你的工具。",
   },
 ];
 
@@ -77,9 +77,9 @@ export function DashboardFeatures() {
     >
       <div className={styles.container}>
         <h2 id="dashboard-features-title" className={landing.statement}>
-          Dashboards users can share and inspect{" "}
+          用户可以共享和检视的仪表盘{" "}
           <span>
-            Build with your existing agent, your data tools, and the components your users know.
+            用你现有的智能体、数据工具，以及用户熟悉的组件来构建。
           </span>
         </h2>
         <div className={styles.features}>

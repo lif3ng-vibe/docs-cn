@@ -41,35 +41,35 @@ export type GridFeature = {
 const FEATURES: GridFeature[] = [
   {
     Icon: Plugs,
-    title: "Live data",
+    title: "实时数据",
     description:
-      "Interfaces query your tools and MCP servers at runtime, so the data is always current.",
+      "界面在运行时查询你的工具与 MCP 服务器，数据始终是最新的。",
   },
   {
     Icon: Devices,
-    title: "Cross-platform",
+    title: "跨平台",
     description:
-      "One response renders across React, Vue, Svelte, React Native, email, and script tags.",
+      "一份响应可渲染到 React、Vue、Svelte、React Native、邮件和 script 标签。",
   },
   {
     Icon: Broadcast,
-    title: "Streaming-first",
-    description: "UI renders progressively as the model responds, not after the full output.",
+    title: "流式优先",
+    description: "模型边响应，UI 边渐进渲染，而非等全部输出结束后才显示。",
   },
   {
     Icon: CursorClick,
-    title: "Interactive",
-    description: "Generate UI that responds as users click, choose, and type.",
+    title: "可交互",
+    description: "生成的 UI 会随用户的点击、选择和输入做出响应。",
   },
   {
     Icon: ShieldCheck,
-    title: "Safe by default",
-    description: "The model only composes your components and never runs arbitrary code.",
+    title: "默认安全",
+    description: "模型只负责组合你的组件，绝不执行任意代码。",
   },
   {
     Icon: PuzzlePiece,
-    title: "Bring your own components",
-    description: "Build from the components and design system you already have.",
+    title: "自带组件",
+    description: "基于你已有的组件和设计系统来构建。",
   },
 ];
 
@@ -214,12 +214,12 @@ export function FeatureGridSection({
                 benchmark's contact-form screen against json-render
                 (lib/benchmark-data.ts), which TokenRace draws. */}
             <SectionHeader
-              title="Screens appear 3x faster"
-              subtitle="with 67% fewer tokens."
+              title="界面呈现快 3 倍"
+              subtitle="Token 减少 67%。"
               caption={
                 /* Narrow and quiet, like the captions under the fold headlines. */
                 <span className={styles.speedCaption}>
-                  Fewer tokens means screens show up sooner and cost less to generate.
+                  Token 更少，意味着界面出现得更快，生成成本也更低。
                 </span>
               }
             >
@@ -229,7 +229,7 @@ export function FeatureGridSection({
                   /* The format view, not the model board: this claim is about how OpenUI
                      compares with other formats, and the chart reads that param on load. */
                   href="/benchmarks?view=formats"
-                  label="See the benchmark"
+                  label="查看基准测试"
                   badge={<ArrowUpRight size={16} weight="bold" />}
                 />
               </div>

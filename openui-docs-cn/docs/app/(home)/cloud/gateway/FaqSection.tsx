@@ -5,50 +5,50 @@ import {
 
 const FAQS: MarketingFaq[] = [
   {
-    question: "Do I need OpenUI Gateway to use OpenUI?",
+    question: "使用 OpenUI 需要 OpenUI Gateway 吗？",
     answer: [
-      "No. OpenUI works without Gateway. You can call any supported LLM directly and use generatePrompt to create the system prompt.",
-      "For production applications, OpenUI Gateway adds validation and automatic corrections for generated UI, model routing, and provider fallbacks through an OpenAI-compatible API.",
+      "不需要。没有 Gateway 也能使用 OpenUI。你可以直接调用任何受支持的 LLM，并用 generatePrompt 创建系统提示词。",
+      "对于生产环境应用，OpenUI Gateway 通过 OpenAI 兼容 API，为生成的 UI 提供校验与自动修复，外加模型路由和供应商回退。",
     ],
   },
   {
-    question: "What happens to my data?",
+    question: "我的数据会被如何处理？",
     answer: [
-      "Your Gateway data is never used to train models. Chat Completions requests use zero data retention by default.",
+      "你的 Gateway 数据绝不会被用于训练模型。Chat Completions 请求默认零数据保留。",
     ],
   },
   {
-    question: "Can I use my existing OpenAI or Anthropic credits?",
+    question: "能使用我现有的 OpenAI 或 Anthropic 额度吗？",
     answer: [
-      "Yes. Bring your own key (BYOK) to use your existing OpenAI or Anthropic credits and commitments. BYOK carries no platform fee.",
+      "可以。通过自带密钥（BYOK，bring your own key）使用你现有的 OpenAI 或 Anthropic 额度与合约用量。BYOK 不收取平台费。",
     ],
   },
   {
-    question: "I already use open-source OpenUI. How do I add Gateway?",
+    question: "我已经在用开源版 OpenUI，如何接入 Gateway？",
     answer: [
-      "Create a Gateway API key, update your base URL and model, and enable Gateway in your prompt. The integration guide covers the full setup.",
-      "You can also give the setup prompt to your coding agent or book a call for help.",
+      "创建一个 Gateway API 密钥，更新你的 base URL 和模型，并在提示词中启用 Gateway。集成指南覆盖了完整的配置流程。",
+      "你也可以把配置提示词交给你的编码智能体，或预约通话获取帮助。",
     ],
   },
   {
-    question: "Can I use OpenUI Gateway with Portkey or another gateway?",
-    answer: ["Yes. Run OpenUI Gateway behind any OpenAI-compatible gateway, including Portkey."],
+    question: "OpenUI Gateway 能搭配 Portkey 或其他网关使用吗？",
+    answer: ["可以。OpenUI Gateway 可以运行在任何 OpenAI 兼容网关（包括 Portkey）之后。"],
   },
   {
-    question: "Will my cache configuration work?",
-    answer: ["Yes. OpenUI Gateway honors your upstream cache configuration."],
+    question: "我的缓存配置还能生效吗？",
+    answer: ["可以。OpenUI Gateway 会遵循你上游的缓存配置。"],
   },
   {
-    question: "Which model handles corrections, and are they billed separately?",
+    question: "由哪个模型执行修正？会单独计费吗？",
     answer: [
-      "Corrections use a dedicated model tuned for low latency, which we continue to improve. All correction calls are included in your plan and are not billed separately.",
+      "修正由一个为低延迟调优的专用模型执行，我们会持续改进它。所有修正调用都包含在你的套餐内，不单独计费。",
     ],
   },
   {
-    question: "Do I need OpenUI Observability with Gateway?",
+    question: "使用 Gateway 还需要 OpenUI Observability 吗？",
     answer: [
-      "No. OpenUI Gateway and OpenUI Observability work independently. Gateway does not require Observability.",
-      "We recommend using both. Gateway makes generated UI more reliable. Observability shows what users experienced and whether it worked.",
+      "不需要。OpenUI Gateway 与 OpenUI Observability 相互独立，Gateway 不依赖 Observability。",
+      "我们建议两者搭配使用。Gateway 让生成的 UI 更可靠，Observability 则展示用户的实际体验，以及它是否正常工作。",
     ],
   },
 ];
@@ -61,11 +61,11 @@ export function FaqSection() {
       firstOpen
       contact={
         <>
-          Have another question? Join our{" "}
+          还有其他问题？欢迎加入我们的{" "}
           <a href="https://discord.com/invite/Pbv5PsqUSv" target="_blank" rel="noopener noreferrer">
             Discord
           </a>
-          .
+          。
         </>
       }
     />

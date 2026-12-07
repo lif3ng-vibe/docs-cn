@@ -4,60 +4,60 @@ import type { ComparisonExample } from "../types";
    from the Dashboards page hero, with its KPIs, stage funnel, bookings bars
    and rep leaderboard. Sample data, matching the hero scene's numbers. */
 export const SALES_DASHBOARD: ComparisonExample = {
-  prompt: "Make a sales pipeline dashboard for this quarter",
+  prompt: "为本季度做一个销售管道仪表盘",
   leftOnPhonesOnly: true,
   left: {
-    label: "Without",
+    label: "不使用",
     follow: true,
     blocks: [
-      { type: "heading", text: "Sales pipeline, this quarter" },
+      { type: "heading", text: "本季度销售管道" },
       {
         type: "paragraph",
-        text: "Here's where the pipeline stands this quarter. Total pipeline reached $7.0M, up 12% on last quarter, across 219 open deals with a 28% win rate and a $32.1K average deal.",
+        text: "本季度管道现状如下。商机总额达 $7.0M，较上季度增长 12%，共 219 个进行中商机，赢单率 28%，平均单笔 $32.1K。",
       },
       {
         type: "bullets",
         items: [
-          "Pipeline: $7.0M (+12%)",
-          "Open deals: 219 (+6.1%)",
-          "Win rate: 28% (+2.4%)",
-          "Average deal: $32.1K (−1.2%)",
+          "销售管道：$7.0M（+12%）",
+          "进行中商机：219（+6.1%）",
+          "赢单率：28%（+2.4%）",
+          "平均单笔：$32.1K（−1.2%）",
         ],
       },
-      { type: "subheading", text: "Pipeline by stage" },
+      { type: "subheading", text: "各阶段商机" },
       {
         type: "paragraph",
-        text: "Prospecting holds $3.0M, qualified deals $2.0M, proposals $1.3M, and negotiation $0.7M. Bookings for the year are tracking to $1.53M, up 9.4% on forecast.",
+        text: "初步接洽 $3.0M，资格确认 $2.0M，方案报价 $1.3M，商务谈判 $0.7M。全年签单额预计 $1.53M，高于预测 9.4%。",
       },
-      { type: "subheading", text: "Top reps" },
+      { type: "subheading", text: "最佳销售" },
       {
         type: "bullets",
         items: [
-          "Maya Chen: $1.68M pipeline, 24% share",
-          "Leo Park: $1.47M pipeline, 21% share",
-          "Ana Ruiz: $1.05M pipeline, 15% share",
-          "Sam Patel: $0.77M pipeline, 11% share",
+          "Maya Chen：管道 $1.68M，占 24%",
+          "Leo Park：管道 $1.47M，占 21%",
+          "Ana Ruiz：管道 $1.05M，占 15%",
+          "Sam Patel：管道 $0.77M，占 11%",
         ],
       },
     ],
   },
   right: {
-    label: "With OpenUI",
+    label: "使用 OpenUI",
     sectioned: true,
     blocks: [
-      { type: "heading", text: "Sales pipeline" },
+      { type: "heading", text: "销售管道" },
       {
         type: "muted",
-        text: "Pipeline stands at $7.0M this quarter, up 12% across 219 open deals",
+        text: "本季度管道 $7.0M，较上季增长 12%，共 219 个进行中商机",
       },
       {
         type: "metrics",
         layout: "rules",
         metrics: [
-          { value: "$7.0M", label: "Pipeline" },
-          { value: "219", label: "Open deals" },
-          { value: "28%", label: "Win rate" },
-          { value: "$32.1K", label: "Average deal" },
+          { value: "$7.0M", label: "销售管道" },
+          { value: "219", label: "进行中商机" },
+          { value: "28%", label: "赢单率" },
+          { value: "$32.1K", label: "平均单笔" },
         ],
       },
       {
@@ -67,7 +67,7 @@ export const SALES_DASHBOARD: ComparisonExample = {
           [
             {
               type: "barChart",
-              title: "Bookings · Forecast",
+              title: "签单额 · 预测",
               unit: "K",
               bars: [
                 { label: "D", value: 96 },
@@ -88,21 +88,21 @@ export const SALES_DASHBOARD: ComparisonExample = {
           [
             {
               type: "funnel",
-              title: "Pipeline by stage",
+              title: "各阶段商机",
               steps: [
-                { label: "Prospecting", value: 3000000, display: "$3.0M", color: "#4f46e5" },
-                { label: "Qualified", value: 2000000, display: "$2.0M", color: "#6d72f0" },
-                { label: "Proposal", value: 1300000, display: "$1.3M", color: "#93b4f8" },
-                { label: "Negotiation", value: 700000, display: "$0.7M", color: "#c7d2fe" },
+                { label: "初步接洽", value: 3000000, display: "$3.0M", color: "#4f46e5" },
+                { label: "资格确认", value: 2000000, display: "$2.0M", color: "#6d72f0" },
+                { label: "方案报价", value: 1300000, display: "$1.3M", color: "#93b4f8" },
+                { label: "商务谈判", value: 700000, display: "$0.7M", color: "#c7d2fe" },
               ],
             },
           ],
         ],
       },
-      { type: "subheading", text: "Top reps this quarter" },
+      { type: "subheading", text: "本季度最佳销售" },
       {
         type: "table",
-        columns: ["Rep", "Open deals", "Pipeline", "Share"],
+        columns: ["销售", "进行中商机", "管道金额", "占比"],
         rows: [
           [
             { text: "Maya Chen", strong: true },

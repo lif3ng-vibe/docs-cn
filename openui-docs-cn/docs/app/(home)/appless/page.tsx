@@ -15,13 +15,13 @@ import { AppRail } from "./AppRail";
 import { FaqSection } from "./FaqSection";
 
 export const metadata: Metadata = {
-  title: "AppLess | What if your phone had no apps?",
+  title: "AppLess | 如果手机没有 App 会怎样？",
   description:
-    "Ask for what you need. AppLess creates a native interface for the task, then builds the next screen when you tap.",
+    "说出你的需求。AppLess 会为该任务生成原生界面；点按一下，下一屏随之而来。",
   alternates: { canonical: "/appless" },
   openGraph: {
-    title: "AppLess | What if your phone had no apps?",
-    description: "An open-source experiment in native interfaces generated around your intent.",
+    title: "AppLess | 如果手机没有 App 会怎样？",
+    description: "一项围绕你的意图生成原生界面的开源实验。",
     url: "/appless",
     type: "website",
   },
@@ -44,13 +44,12 @@ export default function AppLessPage() {
           title={
             <span className={gatewayStyles.titleBlock}>
               <span className={gatewayStyles.eyebrow}>AppLess</span>
-              <span className={gatewayStyles.title}>What if your phone had no apps?</span>
+              <span className={gatewayStyles.title}>如果手机没有 App 会怎样？</span>
             </span>
           }
           subtitle={
             <span className={`${gatewayStyles.subtitle} ${styles.heroSubtitle}`}>
-              Ask for what you need. AppLess creates a native interface for the task, then builds
-              the next screen when you tap.
+              说出你的需求。AppLess 会为该任务生成原生界面；点按一下，下一屏随之而来。
             </span>
           }
           commandSlot={
@@ -59,7 +58,7 @@ export default function AppLessPage() {
                 href={github}
                 external
                 variant="primary"
-                label="Explore GitHub"
+                label="前往 GitHub"
                 badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
               />
             </div>
@@ -74,9 +73,9 @@ export default function AppLessPage() {
       <main>
         <div className={styles.statementBand}>
           <p className={styles.statement}>
-            AppLess explores a future where software takes shape around your intent.{" "}
+            AppLess 探索这样一个未来：软件围绕你的意图成形。{" "}
             <span>
-              It’s an open-source experiment you can fork, extend, and connect to real services.
+              它是一项开源实验，你可以 fork、扩展，并接入真实服务。
             </span>
           </p>
         </div>
@@ -93,14 +92,14 @@ export default function AppLessPage() {
           <AutofixSection
             actionOnRight
             content={{
-              title: <>Powered by OUI-1</>,
+              title: <>由 OUI-1 驱动</>,
               description: (
                 <>
-                  OUI-1 is a model purpose-built for Generative UI. It generates the interface in
-                  OpenUI Lang, and OpenUI renders it into native components as it streams.
+                  OUI-1 是专为生成式 UI（Generative UI）打造的模型。它以 OpenUI Lang 生成界面，
+                  OpenUI 在流式输出的同时将其渲染为原生组件。
                 </>
               ),
-              action: { label: "Meet OUI-1", href: "/oui-1" },
+              action: { label: "了解 OUI-1", href: "/oui-1" },
             }}
           />
         </div>
@@ -108,38 +107,38 @@ export default function AppLessPage() {
           <div className={styles.howInner}>
             <div className={styles.howHead}>
               <h2 id="appless-how-title" className={styles.howTitle}>
-                Run AppLess yourself.
+                亲自运行 AppLess。
               </h2>
               <BevelButton
                 href={github + "#quick-start"}
                 external
                 variant="tertiary"
-                label="Read setup docs"
+                label="阅读配置文档"
                 badge={<ArrowRight size={16} strokeWidth={2.25} />}
               />
             </div>
             <ol className={styles.steps}>
               <li className={styles.step}>
                 <span className={styles.stepBadge}>1</span>
-                <h3 className={styles.stepTitle}>Get the app</h3>
+                <h3 className={styles.stepTitle}>获取应用</h3>
                 <p className={styles.stepDescription}>
-                  Clone the{" "}
+                  克隆{" "}
                   <a
                     className={styles.stepInlineLink}
                     href={github}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    repository
+                    仓库
                   </a>{" "}
-                  and install its dependencies.
+                  并安装其依赖。
                 </p>
               </li>
               <li className={styles.step}>
                 <span className={styles.stepBadge}>2</span>
-                <h3 className={styles.stepTitle}>Start OUI-1</h3>
+                <h3 className={styles.stepTitle}>启动 OUI-1</h3>
                 <p className={styles.stepDescription}>
-                  Serve OUI-1 on your GPU with{" "}
+                  用{" "}
                   <a
                     className={styles.stepInlineLink}
                     href="https://huggingface.co/thesysdev/OUI-1#vllm-recommended"
@@ -148,23 +147,23 @@ export default function AppLessPage() {
                   >
                     vLLM
                   </a>
-                  .
+                  在你的 GPU 上运行 OUI-1。
                 </p>
               </li>
               <li className={styles.step}>
                 <span className={styles.stepBadge}>3</span>
-                <h3 className={styles.stepTitle}>Launch and ask</h3>
+                <h3 className={styles.stepTitle}>启动并提问</h3>
                 <p className={styles.stepDescription}>
-                  Set your{" "}
+                  设置好{" "}
                   <a
                     className={styles.stepInlineLink}
                     href={github + "#quick-start"}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    server address
+                    服务器地址
                   </a>
-                  , launch on iOS or Android, and ask for a screen.
+                  ，在 iOS 或 Android 上启动，然后说出一个想要的界面。
                 </p>
               </li>
             </ol>
@@ -175,25 +174,25 @@ export default function AppLessPage() {
         </div>
         <div className={`${styles.statementBand} ${styles.closingBand}`}>
           <h2 className={`${styles.statement} ${styles.statementLarge}`}>
-            No apps. Just intent → interface.
+            没有 App。只有意图 → 界面。
           </h2>
           <AppRail />
           <p className={styles.statementLead}>
-            No apps to install. No menus to learn. No screen cluttered with countless app icons.
+            无需安装 App，无需学习菜单，也没有哪块屏幕被密密麻麻的 App 图标塞满。
           </p>
           <div className={`${gatewayStyles.ctaGroup} ${styles.statementActions}`}>
             <BevelButton
               href={github}
               external
               variant="primary"
-              label="Explore GitHub"
+              label="前往 GitHub"
               badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
             />
             <BevelButton
               href={github + "#quick-start"}
               external
               variant="secondary"
-              label="Read the setup guide"
+              label="阅读配置指南"
               badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
             />
           </div>

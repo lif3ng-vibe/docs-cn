@@ -22,12 +22,12 @@ export function GatewayDiagram() {
     <div
       className={styles.stage}
       role="img"
-      aria-label="Gateway detects an invalid series reference in a streaming chart component, repairs only that chunk, and lets the valid interface continue rendering."
+      aria-label="Gateway 检测到流式图表组件中一个无效的 series 引用，只修复该代码块，并让有效界面继续渲染。"
     >
       <div className={styles.streamColumn}>
         <div className={styles.columnLabel}>
           <Code size={18} weight="light" />
-          <span>Model stream</span>
+          <span>模型流</span>
         </div>
         <div className={styles.codeWindow}>
           <div className={styles.windowDots} aria-hidden="true">
@@ -45,7 +45,7 @@ export function GatewayDiagram() {
         </div>
         <span className={styles.failureLabel}>
           <StateIcon ok={false} />
-          Invalid reference
+          无效引用
         </span>
       </div>
 
@@ -58,28 +58,28 @@ export function GatewayDiagram() {
           <span className={styles.gatewayMark}>O</span>
           <span>
             <strong>OpenUI Gateway</strong>
-            <small>Checks each streamed node</small>
+            <small>检查每个流式节点</small>
           </span>
           <ShieldCheck size={20} weight="light" />
         </div>
         <div className={styles.checkList}>
           <span>
             <StateIcon ok />
-            <b>Component exists</b>
+            <b>组件存在</b>
           </span>
           <span>
             <StateIcon ok={false} />
-            <b>Reference resolves</b>
+            <b>引用可解析</b>
           </span>
           <span>
             <StateIcon ok />
-            <b>Arguments match</b>
+            <b>参数匹配</b>
           </span>
         </div>
         <div className={styles.patch}>
           <div className={styles.patchLabel}>
             <Wrench size={16} weight="light" />
-            Repair only the invalid chunk
+            只修复无效的代码块
           </div>
           <code>
             <del>series=&quot;revenue&quot;</del>
@@ -97,11 +97,11 @@ export function GatewayDiagram() {
       <div className={styles.resultColumn}>
         <div className={styles.columnLabel}>
           <ChartLine size={18} weight="light" />
-          <span>Interface keeps rendering</span>
+          <span>界面继续渲染</span>
         </div>
         <div className={styles.resultWindow}>
           <div className={styles.metric}>
-            <small>Revenue</small>
+            <small>营收</small>
             <strong>$2.15M</strong>
           </div>
           <div className={styles.chart} aria-hidden="true">
@@ -111,28 +111,28 @@ export function GatewayDiagram() {
             </svg>
           </div>
           <div className={styles.filterRow}>
-            <span>Region</span>
-            <b>All regions</b>
+            <span>地区</span>
+            <b>全部地区</b>
           </div>
         </div>
         <span className={styles.successLabel}>
           <StateIcon ok />
-          Valid UI delivered
+          已交付有效 UI
         </span>
       </div>
 
       <div className={styles.timeline} aria-hidden="true">
         <span>
           <i />
-          Stream starts
+          流开始
         </span>
         <span className={styles.repairMoment}>
           <i />
-          Invalid chunk repaired
+          无效代码块已修复
         </span>
         <span>
           <i />
-          Stream continues
+          流继续
         </span>
       </div>
     </div>

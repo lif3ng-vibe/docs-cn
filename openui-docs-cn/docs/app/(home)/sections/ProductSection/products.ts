@@ -35,15 +35,15 @@ import type { ProductSectionProps } from "./ProductSection";
 export const GATEWAY_PRODUCT: ProductSectionProps = {
   name: "OpenUI",
   tag: "Gateway",
-  headline: "OpenUI in production",
+  headline: "生产环境中的 OpenUI",
   description:
-    "Make agent responses more reliable in production. Gateway catches and repairs invalid output before users see it.",
+    "让智能体响应在生产环境中更可靠。Gateway 会在用户看到之前捕获并修复无效输出。",
   primaryCta: {
-    label: "Get API key",
+    label: "获取 API 密钥",
     href: "https://console.thesys.dev/keys",
     external: true,
   },
-  secondaryCta: { label: "Explore Gateway", href: "/cloud/gateway" },
+  secondaryCta: { label: "探索 Gateway", href: "/cloud/gateway" },
   tone: "dark",
   shot: "/homepage/gateway",
   fullBleedArt: true,
@@ -56,36 +56,36 @@ export const GATEWAY_PRODUCT: ProductSectionProps = {
     {
       Icon: ArrowsLeftRight,
       icon: "swap",
-      title: "Keep your existing SDK",
-      description: "Chat Completions and Responses endpoints work with existing SDKs.",
+      title: "沿用现有 SDK",
+      description: "Chat Completions 与 Responses 端点兼容现有 SDK。",
     },
     {
       Icon: Wrench,
       icon: "repair",
-      title: "Repair before users see it",
-      description: "Fix invalid output as it streams, before it reaches users.",
+      title: "在用户看到之前修复",
+      description: "在无效输出流式传输的过程中就完成修复，不让它到达用户眼前。",
     },
     {
       Icon: ArrowsClockwise,
       icon: "refresh",
-      title: "Stay online through outages",
-      description: "Gateway switches providers if one fails, keeping the same model.",
+      title: "故障期间依然在线",
+      description: "某个提供商故障时，Gateway 会切换提供商，模型保持不变。",
     },
     {
       Icon: Key,
       icon: "key",
-      title: "Use existing LLM spend",
-      description: "Use your existing model provider credentials and commitments.",
+      title: "复用现有 LLM 支出",
+      description: "使用你现有的模型提供商凭证与合约额度。",
     },
   ],
 };
 
 export const OBSERVABILITY_PRODUCT: ProductSectionProps = {
   name: "OpenUI Observability",
-  headline: "Product analytics for Generative UI.",
+  headline: "\u9762\u5411\u751f\u6210\u5f0f UI \u7684\u4ea7\u54c1\u5206\u6790\u3002",
   description:
-    "See what your agent generated, what users experienced, and where your product needs to improve.",
-  secondaryCta: { label: "View docs", href: "/docs/agent/getting-started/quickstart" },
+    "\u67e5\u770b\u667a\u80fd\u4f53\u751f\u6210\u4e86\u4ec0\u4e48\u3001\u7528\u6237\u4f53\u9a8c\u5230\u4e86\u4ec0\u4e48\uff0c\u4ee5\u53ca\u4ea7\u54c1\u8fd8\u6709\u54ea\u4e9b\u5730\u65b9\u9700\u8981\u6539\u8fdb\u3002",
+  secondaryCta: { label: "\u67e5\u770b\u6587\u6863", href: "/docs/agent/getting-started/quickstart" },
   tone: "dark",
   shot: "/homepage/observability",
   fullBleedArt: true,
@@ -96,26 +96,26 @@ export const OBSERVABILITY_PRODUCT: ProductSectionProps = {
     {
       Icon: PlayCircle,
       icon: "replay",
-      title: "Replay sessions",
-      description: "See the exact UI and interactions your users experienced.",
+      title: "\u56de\u653e\u4f1a\u8bdd",
+      description: "\u67e5\u770b\u7528\u6237\u7ecf\u5386\u7684\u6bcf\u4e00\u5e27 UI \u4e0e\u6bcf\u4e00\u6b21\u4ea4\u4e92\u3002",
     },
     {
       Icon: WarningDiamond,
       icon: "warning",
-      title: "Track every failure",
-      description: "Capture errors, corrections, fallbacks, and failed generations.",
+      title: "\u8ffd\u8e2a\u6bcf\u4e00\u6b21\u5931\u8d25",
+      description: "\u6355\u83b7\u9519\u8bef\u3001\u4fee\u6b63\u3001\u56de\u9000\u4e0e\u5931\u8d25\u7684\u751f\u6210\u3002",
     },
     {
       Icon: CursorClick,
       icon: "interaction",
-      title: "Understand users",
-      description: "See what people use, where they struggle, and what works.",
+      title: "\u7406\u89e3\u7528\u6237",
+      description: "\u770b\u5230\u7528\u6237\u5728\u7528\u4ec0\u4e48\u3001\u5728\u54ea\u91cc\u5361\u4f4f\u3001\u4ec0\u4e48\u771f\u6b63\u6709\u6548\u3002",
     },
     {
       Icon: MagnifyingGlass,
       icon: "search",
-      title: "Find what\u2019s missing",
-      description: "Surface unmet needs, emerging demand, and opportunities to improve.",
+      title: "\u53d1\u73b0\u7f3a\u5931\u4e4b\u5904",
+      description: "\u6d6e\u73b0\u672a\u88ab\u6ee1\u8db3\u7684\u9700\u6c42\u3001\u65b0\u5174\u8bc9\u6c42\u4e0e\u6539\u8fdb\u673a\u4f1a\u3002",
     },
   ],
 };
@@ -124,10 +124,10 @@ export const OBSERVABILITY_PRODUCT: ProductSectionProps = {
    carousel on the home page. */
 export const LANG_PRODUCT: ProductSectionProps = {
   name: "OpenUI",
-  tag: "Open Source",
-  headline: "A framework for agent-driven interfaces.",
+  tag: "开源",
+  headline: "面向智能体驱动界面的框架。",
   /* No description: the headline stands alone. */
-  secondaryCta: { label: "View docs", href: "/docs/openui-lang" },
+  secondaryCta: { label: "查看文档", href: "/docs/openui-lang" },
   tone: "light",
   /* The stage is live HTML (LangShowcase, passed as art from page.tsx): the
      KALLAX answer streams as OpenUI Lang beside its rendered preview. */

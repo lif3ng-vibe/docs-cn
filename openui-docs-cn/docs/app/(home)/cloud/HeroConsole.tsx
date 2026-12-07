@@ -49,22 +49,22 @@ const STEPS = [
     id: "monitor",
     label: "Monitor",
     icon: Activity,
-    lead: "Every generation, validated as it renders in production",
-    point: "Monitor every error",
+    lead: "每一次生成，都在生产环境渲染时接受校验",
+    point: "监控每一个错误",
   },
   {
     id: "autofix",
     label: "Autofix",
     icon: Wrench,
-    lead: "Broken output, repaired as it streams",
-    point: "Autofix as they stream",
+    lead: "破损的输出，在流式过程中就地修复",
+    point: "随流式输出自动修复",
   },
   {
     id: "debug",
     label: "Debug",
     icon: Bug,
-    lead: "What Autofix couldn’t fix, and why the rest broke",
-    point: "Debug the underlying issues",
+    lead: "Autofix 修不好的，以及其余为何出错",
+    point: "排查底层问题",
   },
 ] as const;
 
@@ -83,41 +83,41 @@ const n = (value: number) => value.toLocaleString("en-US");
 const ISSUES = [
   {
     code: "unknown-component",
-    message: "PhotoGallery isn’t in your library",
-    cause: "Prompt still uses PhotoGallery",
-    fix: "Swap PhotoGallery for Carousel in your prompt",
+    message: "组件库中没有 PhotoGallery",
+    cause: "提示词仍在使用 PhotoGallery",
+    fix: "在提示词中把 PhotoGallery 换成 Carousel",
     total: 1_236,
     fixed: 1_226,
   },
   {
     code: "truncated-stream",
-    message: "Stream ended mid-statement",
-    cause: "Long trips run past max_tokens",
-    fix: "Raise max_tokens for long itineraries",
+    message: "流在语句中途结束",
+    cause: "长途行程超出 max_tokens 限制",
+    fix: "为长途行程调高 max_tokens",
     total: 1_208,
     fixed: 0,
   },
   {
     code: "missing-prop",
-    message: "Card is missing its required title",
-    cause: "Cards lose their title with no name",
-    fix: "Fall back to the city when a hotel has no name",
+    message: "Card 缺少必需的 title",
+    cause: "酒店没有名称时，Card 会丢失标题",
+    fix: "酒店没有名称时回退为城市名",
     total: 452,
     fixed: 447,
   },
   {
     code: "type-mismatch",
-    message: "BarChart data is a string, not numbers",
-    cause: "Chart values arrive as strings",
-    fix: "Send chart values as numbers",
+    message: "BarChart 的数据是字符串，不是数字",
+    cause: "图表数值以字符串形式传入",
+    fix: "以数字形式发送图表数值",
     total: 280,
     fixed: 277,
   },
   {
     code: "orphaned",
-    message: "f1, f2 defined but never placed",
-    cause: "Filters declared but never placed",
-    fix: "Place declared filters in the layout",
+    message: "f1、f2 已定义但从未放置",
+    cause: "筛选器已声明但从未放置",
+    fix: "把已声明的筛选器放进布局",
     total: 206,
     fixed: 203,
   },
@@ -125,17 +125,17 @@ const ISSUES = [
 
 /* The open fix's evidence: each a figure and what it shows. */
 const EVIDENCE = [
-  { value: "1,186 of 1,236", label: "had line 19 in context" },
-  { value: "Nov 12", label: "began when v2.4 shipped" },
-  { value: "3 of 3", label: "models, evenly" },
+  { value: "1,186 / 1,236", label: "在上下文中包含第 19 行" },
+  { value: "11 月 12 日", label: "自 v2.4 发布起出现" },
+  { value: "3 / 3", label: "个模型，均匀分布" },
 ];
 
 /* The Debug view's filters, which sit in the Errors header beside the
    range: everything, what Autofix couldn't fix, and what it fixed. */
 const DEBUG_FILTERS: ErrorsFilter[] = [
-  { label: "All", count: String(ISSUES.length) },
-  { label: "Unfixed", count: n(UNFIXED), tone: "error" },
-  { label: "Autofixed", count: n(FIXED), tone: "ok" },
+  { label: "全部", count: String(ISSUES.length) },
+  { label: "未修复", count: n(UNFIXED), tone: "error" },
+  { label: "Autofix 已修复", count: n(FIXED), tone: "ok" },
 ];
 
 /* ---------- Pieces ---------- */
@@ -164,10 +164,10 @@ function Debug() {
         <div className={`${styles.card} ${styles.issues}`}>
           {/* The list's title, and how it's ordered: most errors first. */}
           <div className={styles.listHead}>
-            <span className={styles.listTitle}>Suggested fixes</span>
+            <span className={styles.listTitle}>建议修复</span>
             <span className={styles.sort}>
               <ArrowDownWideNarrow />
-              Most errors
+              错误最多
               <ChevronDown />
             </span>
           </div>
@@ -176,7 +176,7 @@ function Debug() {
               <span className={styles.issueCause}>{issue.fix}</span>
               <span className={styles.issueMeta}>
                 <Code>{issue.code}</Code>
-                {n(issue.total)} errors
+                {n(issue.total)} 个错误
               </span>
             </div>
           ))}
@@ -192,60 +192,59 @@ function Debug() {
                 <Code>{open.code}</Code>
                 <span className={styles.trend}>
                   <ArrowUp />
-                  Rising
+                  上升
                 </span>
               </span>
             </div>
             <span className={styles.button} data-primary="true">
               <Bot />
-              Fix with agent
+              用智能体修复
             </span>
           </div>
 
           {/* The fix's views: Overview open, the rest with their counts. */}
           <div className={styles.detailTabs}>
-            <span data-active="true">Overview</span>
+            <span data-active="true">概览</span>
             <span>
-              Events <i>{n(open.total)}</i>
+              事件 <i>{n(open.total)}</i>
             </span>
             <span>
-              Sessions <i>{n(open.total - open.fixed)}</i>
+              会话 <i>{n(open.total - open.fixed)}</i>
             </span>
-            <span>Activity</span>
+            <span>活动</span>
           </div>
 
           {/* What users saw, then why, with the figure that shows it. */}
           <div className={styles.summary}>
             <span className={styles.summaryHead}>
               <Sparkles />
-              AI summary
+              AI 摘要
             </span>
             <p>
-              Users saw hotel cards with an empty gallery. Your system prompt still shows
-              PhotoGallery in an example, but v2.4 removed it from your library. Autofix swapped in
-              Carousel {n(open.fixed)} times; {n(open.total - open.fixed)} broken cards reached
-              users.
+              用户看到的酒店卡片，画廊是空的。你的系统提示词在示例中仍在使用
+              PhotoGallery，但 v2.4 已将它从你的组件库中移除。Autofix 已 {n(open.fixed)}{" "}
+              次替换为 Carousel；仍有 {n(open.total - open.fixed)} 张破损卡片到达用户。
             </p>
           </div>
 
           {/* How much it costs: the count and its share, then how much of it
               Autofix caught and how much reached users. */}
           <section className={styles.section}>
-            <span className={styles.label}>Impact</span>
+            <span className={styles.label}>影响</span>
             <div className={styles.impact}>
               <span className={styles.impactHead}>
                 <span>
-                  <b>{n(open.total)}</b> failed · {((open.total / 48_320) * 100).toFixed(1)}% of
-                  requests · since Nov 12
+                  <b>{n(open.total)}</b> 次失败 · 占全部请求的{" "}
+                  {((open.total / 48_320) * 100).toFixed(1)}% · 自 11 月 12 日起
                 </span>
                 <span className={styles.impactKey}>
                   <span>
                     <i data-tone="ok" />
-                    {n(open.fixed)} fixed by Autofix
+                    {n(open.fixed)} 个由 Autofix 修复
                   </span>
                   <span>
                     <i data-tone="error" />
-                    {n(open.total - open.fixed)} reached users
+                    {n(open.total - open.fixed)} 个到达用户
                   </span>
                 </span>
               </span>
@@ -255,7 +254,7 @@ function Debug() {
 
           {/* Why we think so: three figures in one strip. */}
           <section className={styles.section}>
-            <span className={styles.label}>Evidence</span>
+            <span className={styles.label}>证据</span>
             <div className={styles.evidence}>
               {EVIDENCE.map((e) => (
                 <span key={e.label}>
@@ -268,7 +267,7 @@ function Debug() {
 
           {/* The change: the prompt's example, line for line. */}
           <section className={styles.section}>
-            <span className={styles.label}>Fix</span>
+            <span className={styles.label}>修复</span>
             <div className={styles.frame}>
               <span className={styles.frameHead}>
                 <FileCode />
@@ -276,16 +275,16 @@ function Debug() {
               </span>
               <pre>
                 <span>
-                  <em>18</em>Show each hotel as a Card with its name.
+                  <em>18</em>用 Card 展示每家酒店及其名称。
                 </span>
                 <span data-line="removed">
-                  <em>19</em>Put a PhotoGallery(images) above the card.
+                  <em>19</em>在卡片上方放置 PhotoGallery(images)。
                 </span>
                 <span data-line="added">
-                  <em>19</em>Put a Carousel(images) above the card.
+                  <em>19</em>在卡片上方放置 Carousel(images)。
                 </span>
                 <span>
-                  <em>20</em>Keep prices in the card’s footer.
+                  <em>20</em>价格放在卡片的页脚。
                 </span>
               </pre>
             </div>
@@ -299,22 +298,22 @@ function Debug() {
 /* The sidebar, in hairline-split groups without labels: Home, the app's
    pages with Errors open, billing, then the organization. */
 const NAV: ([ComponentType, string] | null)[] = [
-  [House, "Home"],
+  [House, "首页"],
   null,
-  [ChartColumn, "Activity"],
+  [ChartColumn, "活动"],
   [Activity, "Errors"],
-  [MessagesSquare, "Sessions"],
-  [MessageSquareText, "Annotations"],
+  [MessagesSquare, "会话"],
+  [MessageSquareText, "标注"],
   null,
-  [CreditCard, "Credits"],
-  [Gauge, "Limits"],
-  [Blocks, "BYOK"],
-  [ReceiptText, "Plans & billing"],
+  [CreditCard, "额度"],
+  [Gauge, "限额"],
+  [Blocks, "自带密钥"],
+  [ReceiptText, "套餐与账单"],
   null,
-  [Settings, "Organization"],
-  [KeyRound, "API keys"],
-  [LayoutGrid, "Apps"],
-  [Users, "Members"],
+  [Settings, "组织"],
+  [KeyRound, "API 密钥"],
+  [LayoutGrid, "应用"],
+  [Users, "成员"],
 ];
 
 const PANELS: Partial<Record<StepId, ComponentType>> = {
@@ -338,7 +337,7 @@ export function HeroConsole() {
         <div
           className={`${gatewayStyles.heroArtSpace} ${dash.stage} ${styles.stage}`}
           role="img"
-          aria-label={`The OpenUI Cloud console on its ${step.label} tab: ${step.lead.toLowerCase()}`}
+          aria-label={`OpenUI Cloud 控制台的 ${step.label} 标签页：${step.lead.toLowerCase()}`}
         >
           <FadedDither band="light" className={`${gatewayStyles.heroShader} ${styles.shader}`} />
           <div className={gatewayStyles.heroArtwork}>
@@ -350,7 +349,7 @@ export function HeroConsole() {
                     <span className={styles.brand}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src="/docs-cn/openui/shiro-logo.svg" alt="" />
-                      <span className={styles.switcher}>My AI app</span>
+                      <span className={styles.switcher}>我的 AI 应用</span>
                     </span>
                     <nav className={styles.nav}>
                       {NAV.map((item, i) =>
@@ -403,7 +402,7 @@ export function HeroConsole() {
         <button
           type="button"
           className={`${tabStyles.playToggle} ${dash.playToggle}`}
-          aria-label={paused ? "Resume rotating the steps" : "Stop rotating the steps"}
+          aria-label={paused ? "恢复轮换步骤" : "暂停轮换步骤"}
           onClick={() => setPaused((value) => !value)}
         >
           {paused ? (
@@ -463,7 +462,7 @@ export function HeroConsole() {
         <button
           type="button"
           className={story.stepNavButton}
-          aria-label="Previous step"
+          aria-label="上一步"
           onClick={() => go((active + STEPS.length - 1) % STEPS.length)}
         >
           <ChevronLeft size={16} strokeWidth={2.25} aria-hidden="true" />
@@ -471,7 +470,7 @@ export function HeroConsole() {
         <button
           type="button"
           className={story.stepNavButton}
-          aria-label="Next step"
+          aria-label="下一步"
           onClick={() => go((active + 1) % STEPS.length)}
         >
           <ChevronRight size={16} strokeWidth={2.25} aria-hidden="true" />

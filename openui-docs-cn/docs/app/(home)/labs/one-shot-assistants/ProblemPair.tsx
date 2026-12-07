@@ -12,14 +12,14 @@ import styles from "./ProblemPair.module.css";
    share one canvas size, so the cards line up. */
 
 const QUESTIONS: { text: string; x: number; y: number; r: number }[] = [
-  { text: "Where would you like to stay?", x: 0, y: 20, r: -4 },
-  { text: "Which dates work for you?", x: 194, y: 53, r: 3 },
-  { text: "How many guests?", x: 56, y: 87, r: 2 },
-  { text: "Are any of them kids?", x: 232, y: 120, r: -3 },
-  { text: "What’s your budget per night?", x: 0, y: 151, r: -2 },
-  { text: "Any must-haves?", x: 272, y: 184, r: 4 },
-  { text: "Which of these three cabins?", x: 24, y: 218, r: 3 },
-  { text: "Should I book it for $824?", x: 192, y: 251, r: -2 },
+  { text: "你想住在哪儿？", x: 0, y: 20, r: -4 },
+  { text: "哪些日期合适？", x: 194, y: 53, r: 3 },
+  { text: "几位客人？", x: 56, y: 87, r: 2 },
+  { text: "其中有小孩吗？", x: 232, y: 120, r: -3 },
+  { text: "每晚预算多少？", x: 0, y: 151, r: -2 },
+  { text: "有什么特别要求吗？", x: 272, y: 184, r: 4 },
+  { text: "这三间小木屋选哪间？", x: 24, y: 218, r: 3 },
+  { text: "要按 $824 帮你订下吗？", x: 192, y: 251, r: -2 },
 ];
 
 export function ProblemPair() {
@@ -27,11 +27,11 @@ export function ProblemPair() {
     <Reveal className={`${pair.pair} ${styles.pair}`}>
       <article className={pair.card} aria-labelledby="one-shot-chat-title">
         <h2 id="one-shot-chat-title" className={`${pair.title} ${styles.title}`}>
-          Stuck in another long chat with your assistant?
+          又陷入了与助手冗长的对话？
         </h2>
-        <p className={styles.lead}>Turn-based agents take forever to register a request.</p>
+        <p className={styles.lead}>回合制智能体要花很久才弄明白你的请求。</p>
         <div className={`${styles.picture} ${styles.lines}`}>
-          <ul className={`${styles.canvas} ${styles.pile} ${palette}`} aria-label="Questions">
+          <ul className={`${styles.canvas} ${styles.pile} ${palette}`} aria-label="一连串提问">
             {QUESTIONS.map((q, i) => (
               <li
                 key={q.text}
@@ -55,9 +55,9 @@ export function ProblemPair() {
 
       <article className={pair.card} aria-labelledby="one-shot-line-title">
         <h2 id="one-shot-line-title" className={`${pair.title} ${styles.title}`}>
-          One-shot assistants get it done in one go.
+          One-shot 助手一步到位。
         </h2>
-        <p className={styles.lead}>They enrich your query in real time, as you type.</p>
+        <p className={styles.lead}>它们在你输入时实时丰富你的请求。</p>
         <div className={`${styles.picture} ${styles.lines} ${styles.linesGood}`}>
           <OneLineDemo />
         </div>

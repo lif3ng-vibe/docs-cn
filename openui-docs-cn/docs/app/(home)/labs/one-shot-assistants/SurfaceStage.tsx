@@ -13,15 +13,15 @@ import { useCycle } from "./useCycle";
    screens show the same bar and options in low fidelity. */
 
 const SFO: Segment = { chip: "SFO", tone: "water", icon: Plane };
-const RIDE: Segment = { chip: "Comfort ride", tone: "people", icon: Car };
+const RIDE: Segment = { chip: "舒适型", tone: "people", icon: Car };
 
-const TYPED: Segment[] = ["Take me to ", SFO, " in a "];
+const TYPED: Segment[] = ["送我去 ", SFO, "，要一辆 "];
 const PICKED: Segment[] = [...TYPED, { ...RIDE, active: true }];
 
 const RIDES = [
-  { name: "Comfort", sub: "4 seats · 3 min away", price: "$48" },
-  { name: "XL", sub: "6 seats · 6 min away", price: "$62" },
-  { name: "Green", sub: "Electric · 5 min away", price: "$45" },
+  { name: "舒适型", sub: "4 座 · 3 分钟后到达", price: "$48" },
+  { name: "XL", sub: "6 座 · 6 分钟后到达", price: "$62" },
+  { name: "Green", sub: "电动 · 5 分钟后到达", price: "$45" },
 ];
 
 /* ---------- The phone ---------- */
@@ -103,8 +103,8 @@ function RideOptions({ picked }: { picked: boolean }) {
   return (
     <>
       <div className={styles.sheetHead}>
-        <span>Rides to SFO</span>
-        <span>Leaving now</span>
+        <span>前往 SFO 的行程</span>
+        <span>马上出发</span>
       </div>
       {RIDES.map((ride, i) => (
         <div key={ride.name} className={styles.ride} data-sel={(picked && i === 0) || undefined}>
@@ -128,9 +128,9 @@ function RideBooked() {
       <div className={styles.sheetHead}>
         <span className={styles.ok}>
           <Check aria-hidden="true" />
-          Ride booked
+          已叫到车
         </span>
-        <span>Comfort · $48</span>
+        <span>舒适型 · $48</span>
       </div>
       <div className={styles.driver}>
         <span
@@ -148,11 +148,11 @@ function RideBooked() {
       <div className={styles.trip}>
         <span>
           <i />
-          Pickup in 3 min
+          3 分钟后接驾
         </span>
         <span>
           <i data-end />
-          SFO, Terminal 2
+          SFO，2 号航站楼
         </span>
       </div>
     </>
@@ -165,8 +165,8 @@ function Keyboard() {
     <div className={styles.keyboard} aria-hidden="true">
       <div className={styles.suggest}>
         <span>SFO</span>
-        <span>Terminal 2</span>
-        <span>airport</span>
+        <span>2 号航站楼</span>
+        <span>机场</span>
       </div>
       {rows.map((row) => (
         <div key={row} className={styles.keys}>
@@ -287,7 +287,7 @@ export function SurfaceStage() {
       ref={ref}
       className={styles.stage}
       role="img"
-      aria-label="A phone books a ride to SFO from one sentence, with a laptop and a watch behind it"
+      aria-label="一部手机用一句话叫到前往 SFO 的车，身后是笔记本电脑和手表"
     >
       <div className={styles.scene}>
         <div className={`${styles.behind} ${palette}`} aria-hidden="true">

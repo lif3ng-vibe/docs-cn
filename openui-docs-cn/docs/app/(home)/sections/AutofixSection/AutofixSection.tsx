@@ -48,10 +48,10 @@ export function AutofixSection({
             {content?.title ?? (
               <>
                 <span className={styles.providerLine}>
-                  <span>Keep your existing model provider,</span>
+                  <span>保留现有模型提供商，</span>
                   <span
                     className={styles.providerStack}
-                    aria-label="Works with leading model providers and AI gateways"
+                    aria-label="兼容主流模型提供商与 AI 网关"
                   >
                     {PROVIDERS.map((provider) => (
                       <span
@@ -64,7 +64,7 @@ export function AutofixSection({
                         <Image
                           className={`${provider.markClass} ${"darkIcon" in provider ? styles.providerLogoLight : ""}`.trim()}
                           src={provider.icon}
-                          alt={`${provider.name} logo`}
+                          alt={`${provider.name} 标志`}
                           width={18}
                           height={18}
                         />
@@ -72,7 +72,7 @@ export function AutofixSection({
                           <Image
                             className={`${provider.markClass} ${styles.providerLogoDark}`}
                             src={provider.darkIcon}
-                            alt={`${provider.name} logo`}
+                            alt={`${provider.name} 标志`}
                             width={18}
                             height={18}
                           />
@@ -81,20 +81,20 @@ export function AutofixSection({
                     ))}
                   </span>
                 </span>
-                <span className={styles.titleLine}>Add reliability with Autofix.</span>
+                <span className={styles.titleLine}>用 Autofix 补齐可靠性。</span>
               </>
             )}
           </Heading>
           <p className={styles.description}>
             {content?.description ??
-              "Keep your existing model calls, direct or through AI gateways. Add one Autofix API call to repair invalid generations before users see them."}
+              "无论模型调用是直连还是经由 AI 网关，都可以原样保留。只需增加一次 Autofix API 调用，就能在用户看到之前修复无效的生成结果。"}
           </p>
           {!actionOnRight && (
             <BevelButton
               className={styles.cta}
               variant="secondary"
               href={content?.action.href ?? "/docs/autofix"}
-              label={content?.action.label ?? "View docs"}
+              label={content?.action.label ?? "查看文档"}
               badge={<ArrowRight size={16} weight="bold" />}
             />
           )}
@@ -106,7 +106,7 @@ export function AutofixSection({
               className={styles.cta}
               variant="secondary"
               href={content?.action.href ?? "/docs/autofix"}
-              label={content?.action.label ?? "View docs"}
+              label={content?.action.label ?? "查看文档"}
               badge={<ArrowRight size={16} weight="bold" />}
             />
           </div>
@@ -116,13 +116,13 @@ export function AutofixSection({
           <div
             className={styles.visual}
             role="img"
-            aria-label="Invalid generated output corrected into valid UI by Autofix"
+            aria-label="Autofix 将无效的生成输出修正为有效的 UI"
           >
             <div className={styles.illustration} aria-hidden="true">
               <Image
                 className={`${styles.illustrationImage} ${styles.illustrationImageLight}`}
                 src="/docs-cn/openui/images/gateway/autofix-illustration-light.webp"
-                alt="Invalid generated output corrected into valid UI by Autofix"
+                alt="Autofix 将无效的生成输出修正为有效的 UI"
                 width={1940}
                 height={636}
                 unoptimized
@@ -130,7 +130,7 @@ export function AutofixSection({
               <Image
                 className={`${styles.illustrationImage} ${styles.illustrationImageDark}`}
                 src="/docs-cn/openui/images/gateway/autofix-illustration-dark.webp"
-                alt="Invalid generated output corrected into valid UI by Autofix"
+                alt="Autofix 将无效的生成输出修正为有效的 UI"
                 width={1940}
                 height={636}
                 unoptimized

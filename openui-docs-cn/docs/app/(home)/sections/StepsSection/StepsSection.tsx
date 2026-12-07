@@ -8,43 +8,43 @@ const STEPS = [
   {
     title: (
       <>
-        You define <br className={styles.titleBreak} />
-        your library
+        你定义 <br className={styles.titleBreak} />
+        组件库
       </>
     ),
     description: (
       <>
-        Register components with <code className={styles.code}>defineComponent</code> &{" "}
-        <code className={styles.code}>createLibrary</code>.
+        用 <code className={styles.code}>defineComponent</code> 和{" "}
+        <code className={styles.code}>createLibrary</code> 注册组件。
       </>
     ),
   },
   {
     title: (
       <>
-        OpenUI generates <br className={styles.titleBreak} />
-        system prompt
+        OpenUI 生成 <br className={styles.titleBreak} />
+        系统提示词
       </>
     ),
-    description: "Generate a system prompt from your library and send it to LLM.",
+    description: "根据你的组件库生成系统提示词，并发送给 LLM。",
   },
   {
     title: (
       <>
-        LLM responds <br className={styles.titleBreak} />
-        in OpenUI Lang
+        LLM 用 OpenUI Lang <br className={styles.titleBreak} />
+        做出响应
       </>
     ),
-    description: "The model returns token-efficient, line-oriented OpenUI Lang.",
+    description: "模型返回节省 Token、面向行的 OpenUI Lang。",
   },
   {
     title: (
       <>
-        Renderer parses <br className={styles.titleBreak} />
-        and renders UI
+        渲染器解析 <br className={styles.titleBreak} />
+        并渲染 UI
       </>
     ),
-    description: "The renderer parses the output and renders UI in real time.",
+    description: "渲染器解析输出，并实时渲染 UI。",
   },
 ];
 

@@ -18,25 +18,25 @@ const ROTATE_MS = 6500;
 const DEMOS = [
   {
     id: "compare",
-    label: "Compare",
+    label: "对比",
     src: "/docs-cn/openui/homepage/showcase/compare-adspend.jpg",
-    alt: "The same question about ad spend and sales answered as plain text and as generative UI with stat cards and a bar chart",
+    alt: "同一个关于广告花费与销售额的问题，一边以纯文本回答，一边以带统计卡片和柱状图的生成式 UI 回答",
     prompt: "Tell me about the correlation between our ad spend and sales",
     href: `${SITE_NAV_LINKS.compare.href}?pair=markdown-cloud`,
   },
   {
     id: "f1",
-    label: "F1 Dashboard",
+    label: "F1 仪表盘",
     src: "/docs-cn/openui/homepage/showcase/f1-season.jpg",
-    alt: "The OpenUI F1 dashboard: the season's points race as a chart, and the Singapore podium with the three cars",
+    alt: "OpenUI F1 仪表盘：以图表呈现赛季积分之争，以及新加坡领奖台上的三辆赛车",
     prompt: "Who won in Singapore, and how did the title race change?",
     href: SITE_NAV_LINKS.f1Dashboard.href,
   },
   {
     id: "travel",
-    label: "Travel",
+    label: "旅行",
     src: "/docs-cn/openui/homepage/showcase/travel-answer.jpg",
-    alt: "The OpenUI trip planner demo showing a Tokyo spring trip as a magazine-style spread",
+    alt: "OpenUI 行程规划演示：以杂志式版面呈现东京春季之旅",
     prompt: "Plan a long weekend in Tokyo in spring",
     href: "https://www.openui.com/demo/trip-planner/planner/chat",
   },
@@ -97,14 +97,14 @@ export function DemoShowcase() {
           {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
         >
           <span className={styles.chatPrompt}>{demo.prompt}</span>
-          <span className={styles.chatHint}>Try the demo</span>
+          <span className={styles.chatHint}>试试演示</span>
           <span className={styles.chatSend} aria-hidden="true">
             <ArrowUp size={16} strokeWidth={2.25} />
           </span>
         </Link>
       </div>
 
-      <div className={styles.tabs} role="tablist" aria-label="Demos">
+      <div className={styles.tabs} role="tablist" aria-label="演示">
         {DEMOS.map((item, index) => {
           const isActive = index === active;
           return (

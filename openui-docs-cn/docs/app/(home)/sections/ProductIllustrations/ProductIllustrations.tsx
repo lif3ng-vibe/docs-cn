@@ -9,7 +9,7 @@ export { OpenSourceIllustration } from "./OpenSourceIllustration";
 
 export function GatewayReliabilityDashboardIllustration({
   inverted = false,
-  alt = "OpenUI Gateway reliability dashboard showing successful renders, errors, sanitizer triggers, and model fallbacks",
+  alt = "OpenUI Gateway 可靠性仪表盘：展示成功渲染、错误、修复触发与模型回退情况",
 }: {
   inverted?: boolean;
   alt?: string;
@@ -237,7 +237,7 @@ function GatewayReliabilityFlow({ openCanvas = false }: { openCanvas?: boolean }
     <div
       className={`${styles.responseFlowHero} ${openCanvas ? styles.responseFlowHeroOpen : ""}`.trim()}
       role="img"
-      aria-label="Model output streams through OpenUI Gateway. Gateway checks every response, shows fixes across no valid root, reference graph, enum, type and argument, and truncation errors, then delivers valid output to a rendered analytics interface."
+      aria-label="模型输出经流式传输进入 OpenUI Gateway。Gateway 检查每一份响应，按无有效根节点、引用图、枚举/类型与参数、截断等错误类别展示修复情况，然后将有效输出交付给渲染出的分析界面。"
     >
       <ResponsePaths openCanvas={openCanvas} />
       <ResponsePaths mobile />
@@ -253,7 +253,7 @@ function GatewayReliabilityFlow({ openCanvas = false }: { openCanvas?: boolean }
               key={`model-slot-${slot}`}
             >
               <span className={styles.modelSourceIcon}>
-                <Image src={model.src} alt={`${model.name} logo`} width={14} height={14} />
+                <Image src={model.src} alt={`${model.name} 标志`} width={14} height={14} />
               </span>
               <span>{model.name}</span>
             </div>
@@ -265,17 +265,17 @@ function GatewayReliabilityFlow({ openCanvas = false }: { openCanvas?: boolean }
         <div className={styles.gatewayHeader}>
           <span>OPENUI GATEWAY</span>
           <span className={styles.responseCount}>
-            <small>CHECKED/</small>
+            <small>已检查/</small>
             <AnimatedNumber value={diagnostics.checked} />
           </span>
         </div>
         <div className={styles.gatewayMetrics}>
-          <GatewayMetric label="No valid root" value={diagnostics.root} tone="root" />
-          <GatewayMetric label="Reference graph" value={diagnostics.reference} tone="reference" />
-          <GatewayMetric label="Enum, type & argument" value={diagnostics.type} tone="type" />
-          <GatewayMetric label="Truncation" value={diagnostics.truncation} tone="truncation" />
+          <GatewayMetric label="无有效根节点" value={diagnostics.root} tone="root" />
+          <GatewayMetric label="引用图" value={diagnostics.reference} tone="reference" />
+          <GatewayMetric label="枚举、类型与参数" value={diagnostics.type} tone="type" />
+          <GatewayMetric label="截断" value={diagnostics.truncation} tone="truncation" />
           <div className={styles.gatewayMetricsFooter}>
-            <span>TOTAL RESPONSES FIXED</span>
+            <span>累计修复响应数</span>
             <AnimatedNumber value={totalFixed} />
           </div>
         </div>
@@ -285,7 +285,7 @@ function GatewayReliabilityFlow({ openCanvas = false }: { openCanvas?: boolean }
         <Image
           className={styles.renderedInterfaceLight}
           src="/docs-cn/openui/images/gateway/rendered-ui-light@3x.png"
-          alt="Generative UI rendered by OpenUI"
+          alt="OpenUI 渲染的生成式 UI"
           width={1716}
           height={1367}
           unoptimized
@@ -293,7 +293,7 @@ function GatewayReliabilityFlow({ openCanvas = false }: { openCanvas?: boolean }
         <Image
           className={styles.renderedInterfaceDark}
           src="/docs-cn/openui/images/gateway/rendered-ui-dark@3x.png"
-          alt="Generative UI rendered by OpenUI"
+          alt="OpenUI 渲染的生成式 UI"
           width={1716}
           height={1367}
           unoptimized

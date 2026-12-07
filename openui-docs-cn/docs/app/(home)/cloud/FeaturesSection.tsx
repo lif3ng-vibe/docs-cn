@@ -11,27 +11,24 @@ import styles from "./FeaturesSection.module.css";
 const SUPPORTING_FEATURES: GridFeature[] = [
   {
     icon: "devices",
-    title: "Production grade rendering",
+    title: "生产级渲染",
     description:
-      "Render with production-tested, responsive components built to behave consistently across browsers, devices, and screen sizes.",
+      "使用经生产验证的响应式组件进行渲染，在浏览器、设备与屏幕尺寸之间保持一致表现。",
   },
   {
     icon: "interaction",
-    title: "Stateful experiences",
-    description:
-      "Preserve conversation context, actions, user input, and interface state across multi-step experiences.",
+    title: "有状态体验",
+    description: "在多步体验中保留会话上下文、操作、用户输入与界面状态。",
   },
   {
     icon: "signal",
-    title: "Observability",
-    description:
-      "Understand how models and rendered interfaces behave in production from a single operational view.",
+    title: "可观测性",
+    description: "通过单一的运维视图，了解模型与渲染界面在生产环境中的表现。",
   },
   {
     icon: "shield",
-    title: "Secure by default",
-    description:
-      "Protect production workloads with enterprise-grade security, compliance, and data controls.",
+    title: "默认安全",
+    description: "以企业级安全、合规与数据控制保护生产工作负载。",
   },
 ];
 
@@ -40,7 +37,7 @@ function FeatureCopy({
   headline,
   description,
   docsHref,
-  ctaText = "Read docs",
+  ctaText = "阅读文档",
 }: {
   title: string;
   headline: ReactNode;
@@ -185,30 +182,30 @@ export function CloudFeatureCard({
 export function FeaturesSection() {
   return (
     <>
-      <section className={styles.section} aria-label="OpenUI Cloud features">
+      <section className={styles.section} aria-label="OpenUI Cloud 功能">
         <CloudFeatureCard
           image="/docs-cn/openui/openui-cloud/validation.svg"
           imageDark="/docs-cn/openui/openui-cloud/validation-dark.svg"
-          imageAlt="OpenUI Cloud validating and correcting model output"
-          title="Reliability"
-          headline="Broken model output shouldn’t become broken UI"
-          description="Every response is validated against your component library and corrected in the streaming path, not as a retry your user waits through."
+          imageAlt="OpenUI Cloud 校验并修正模型输出"
+          title="可靠性"
+          headline="破损的模型输出，不应变成破损的 UI"
+          description="每条响应都会对照你的组件库进行校验，并在流式路径中直接修正，而不是让用户等待一次重试。"
           docsHref="https://www.openui.com/docs/openui-cloud/production-readiness"
         />
 
         <CloudFeatureCard
           image="/docs-cn/openui/openui-cloud/llm-gateway.svg"
           imageDark="/docs-cn/openui/openui-cloud/llm-gateway-dark.svg"
-          imageAlt="OpenUI Cloud routing requests across model providers"
-          title="Managed model access"
+          imageAlt="OpenUI Cloud 跨模型提供商路由请求"
+          title="托管模型访问"
           headline={
             <>
-              Every model.
+              所有模型。
               <br />
-              One API.
+              一个 API。
             </>
           }
-          description="Access leading models across providers through a single API. OpenUI Cloud handles fallbacks when a model or provider becomes unavailable."
+          description="通过单一 API 访问各提供商的领先模型。当某个模型或提供商不可用时，OpenUI Cloud 会自动处理回退。"
           docsHref="https://www.openui.com/docs/openui-cloud/production-readiness"
           imageFirst={false}
         />
@@ -216,10 +213,10 @@ export function FeaturesSection() {
         <CloudFeatureCard
           image="/openui-cloud/reports&presentation.png?v=20260723-1444"
           imageDark="/openui-cloud/reports&presentations-dark.png"
-          imageAlt="OpenUI Cloud reports and presentation artifacts"
-          title="Live & Static Artifacts"
-          headline="Generate more than chat responses"
-          description="Turn model output into complete, polished artifacts, from interactive dashboards and reports to polished & editable presentations & reports."
+          imageAlt="OpenUI Cloud 报告与演示文稿工件"
+          title="动态与静态工件"
+          headline="能生成的不只是聊天回复"
+          description="将模型输出转化为完整、精致的工件（artifact）：从交互式仪表盘与报告，到精美且可编辑的演示文稿。"
           docsHref="https://www.openui.com/docs/openui-cloud/build/slides"
           unoptimized
         />

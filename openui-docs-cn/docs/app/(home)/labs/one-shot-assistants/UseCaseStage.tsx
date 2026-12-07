@@ -16,10 +16,10 @@ const st = (i: number) => ({ "--i": i }) as CSSProperties;
 function SizePicker({ picked }: { picked: boolean }) {
   const sizes = ["8", "8.5", "9", "9.5", "10", "10.5", "11", "12"];
   const swatches = [
-    { name: "Ember", color: "#e0553a" },
-    { name: "Slate", color: "#5b6472" },
-    { name: "Sand", color: "#cdb895" },
-    { name: "Moss", color: "#5f7d55" },
+    { name: "炽橙", color: "#e0553a" },
+    { name: "石板灰", color: "#5b6472" },
+    { name: "沙色", color: "#cdb895" },
+    { name: "苔绿", color: "#5f7d55" },
   ];
   return (
     <div className={styles.panel} style={{ "--c": "var(--c-date)" } as CSSProperties}>
@@ -28,10 +28,10 @@ function SizePicker({ picked }: { picked: boolean }) {
           <Ruler aria-hidden="true" />
         </span>
         <span className={styles.headText}>
-          <b>Size</b>
-          <span>Cloudrunner 2 · US men’s</span>
+          <b>尺码</b>
+          <span>Cloudrunner 2 · 美码男款</span>
         </span>
-        <span className={styles.headNote}>Fits true to size</span>
+        <span className={styles.headNote}>尺码标准</span>
       </div>
       <div className={styles.sizes}>
         {sizes.map((size, i) => (
@@ -56,11 +56,11 @@ function SizePicker({ picked }: { picked: boolean }) {
               title={s.name}
             />
           ))}
-          <span>Ember</span>
+          <span>炽橙</span>
         </span>
         <span className={styles.matches}>
           <i />
-          18 in stock
+          有 18 件现货
         </span>
       </div>
     </div>
@@ -69,9 +69,9 @@ function SizePicker({ picked }: { picked: boolean }) {
 
 function DishPicker({ picked }: { picked: boolean }) {
   const dishes = [
-    { name: "Spicy miso ramen", sub: "Chili oil · chashu · soft egg", price: "$16", tone: "stay" },
-    { name: "Tantanmen", sub: "Sesame · ground pork", price: "$17", tone: "budget" },
-    { name: "Dan dan noodles", sub: "Sichuan pepper · peanuts", price: "$14", tone: "kid" },
+    { name: "辣味噌拉面", sub: "辣椒油 · 叉烧 · 溏心蛋", price: "$16", tone: "stay" },
+    { name: "日式担担面", sub: "芝麻 · 猪肉末", price: "$17", tone: "budget" },
+    { name: "川式担担面", sub: "花椒 · 花生", price: "$14", tone: "kid" },
   ];
   return (
     <div className={styles.panel} style={{ "--c": "var(--c-stay)" } as CSSProperties}>
@@ -81,7 +81,7 @@ function DishPicker({ picked }: { picked: boolean }) {
         </span>
         <span className={styles.headText}>
           <b>Menya Kaze</b>
-          <span>Ramen · 20 min · 0.6 mi</span>
+          <span>拉面 · 20 分钟 · 0.6 英里</span>
         </span>
         <span className={`${styles.headNote} ${styles.rating}`}>
           <Star aria-hidden="true" />
@@ -130,23 +130,23 @@ const CASES: {
 }[] = [
   {
     id: "shopping",
-    label: "Buy running shoes in size 10",
+    label: "买一双 10 码的跑鞋",
     sentence: [
-      "Buy ",
-      { chip: "running shoes", tone: "stay", icon: Footprints },
-      " in ",
-      { chip: "size 10", tone: "date", icon: Ruler, active: true },
+      "买一双 ",
+      { chip: "跑鞋", tone: "stay", icon: Footprints },
+      "，尺码 ",
+      { chip: "10 码", tone: "date", icon: Ruler, active: true },
     ],
     picker: (picked) => <SizePicker picked={picked} />,
   },
   {
     id: "food",
-    label: "From Menya Kaze, order two spicy noodles",
+    label: "在 Menya Kaze 点两份辣拉面",
     sentence: [
-      "From ",
+      "在 ",
       { chip: "Menya Kaze", tone: "park", icon: Store },
-      ", order two ",
-      { chip: "spicy noodles", tone: "stay", icon: Soup, active: true },
+      " 点两份 ",
+      { chip: "辣拉面", tone: "stay", icon: Soup, active: true },
     ],
     picker: (picked) => <DishPicker picked={picked} />,
   },
@@ -177,7 +177,7 @@ export function UseCaseStage() {
       ref={ref}
       className={styles.stage}
       role="img"
-      aria-label={`One sentence per task, with its picker open: ${CASES.map((c) => c.label).join("; ")}`}
+      aria-label={`每个任务一句话，选择器展开中：${CASES.map((c) => c.label).join("；")}`}
     >
       <div className={`${styles.scene} ${palette}`}>
         {CASES.map((c, i) => {
