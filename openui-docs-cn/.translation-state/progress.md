@@ -32,7 +32,7 @@
 | B6 | dashboards/ 14 篇 + reliability/ 4 篇（映射 99 处，存 b6/dashboards/ + b6/reliability/） | ✅ 6a021ad3 |
 | B7 | api-reference/ 15 篇全量（映射 147 处；server 654 行/react-lang 601 行大文件分两次写入已校验） | ✅ 56e896c9 |
 | B8 | cookbooks/ 3 篇 + demos/ 1 篇 + blog/ 12 篇全量 + 组件/数据 12 个；修复 B5-fix separator 断点与锚点对账 8 处漂移 | ✅ 1ce3cce1 |
-| B9 | 营销页 TSX（home sections/components/导航/cloud 全家/dashboards/benchmarks/appless/labs/oui-1/openclaw-os/pricing/champions/agent-interface）+ UI chrome（docs 侧栏/复制/搜索辅助/diagrams）+ demo-unavailable/debug + lib 数据（benchmark/diffusion/demos-offline）≈125 文件 ≈2100 处 | ⬜（本批 commit 回填） |
+| B9 | 营销页 TSX + UI chrome + benchmarks 4 页 + demo-unavailable/debug + lib 数据 ≈125 文件 ≈2100 处 | ✅ 88477816 |
 | B10 | 终检（残留/锚点/粗体闭合）+ README + 阶段 B 构建演练 | ⬜ |
 | B11 | 阶段 C 五处同步（sites.json/deploy-pages.yml/README 三处/gen-index）+ master 合流 + done | ⬜ |
 
@@ -56,7 +56,7 @@
   - 锚点全批次对账（verify-anchors 全量跑）8 处漂移清零：b1/b6 map col3 旧英文 slug 改实测 id、b8 how-claude col3 笔误、b2 syntax 幻影行（上游本无正文 h1）删除、b7 15 个平铺 map git mv 至 b7/api-reference/ 镜像结构（平铺名与根级 channels/index 撞 exact-match，channels 2 个同页链接据此漏修，归位后补修）
   - verify/repair 工具补占位行/自述行跳过；跨页回修两轮共 69 处
   - 终态：构建绿（BUILD_EXIT=0、0 Export error）、ANCHORS OK 全批次、dist 字面 ** = 0、产物抽检 title 中文、前缀无误
-- [x] B9：营销页 TSX + UI chrome + benchmarks 4 页 + lib 数据 ✅（本批 commit；中途检查点 fbb7e717）
+- [x] B9：营销页 TSX + UI chrome + benchmarks 4 页 + lib 数据 ✅ 88477816（中途检查点 fbb7e717）
   - 8 组代理（N1a sections 25 / N1b components+data+导航 15 / N2a cloud 顶层 14 / N2b gateway+observability+reliability+ErrorsNav 25 / N3a dashboards 15 / N3b benchmarks+charts 15 / N4 appless+labs 14 / N5 杂项产品页+debug 19 / N6 docs chrome+漏网 22 / N7 lib 数据 3——含清单外移交：gateway Why/Pricing、blog/page.tsx、methodology/metadata.ts、demos-offline.ts）
   - 判断键纪律贯穿：CSS data-* / 记录键 / TS 联合类型 / 跨文件比较键保留英文并逐条记录；同文件自包含键两侧同步译（HeroConsole Errors 导航、tripForm selected、INVOICES/CAMPAIGNS status、FailureBreakdown 死分支、diffusion-charts "to"）
   - 站点级元数据补译：SITE_NAME→“OpenUI - 生成式 UI 的开放标准”、OG 卡片标题、pricing metadata title；MonitorEvents 日期 locale 切 zh-CN；appless/labs `{" "}` 中文间空格收拢（拉丁边界保留）
@@ -103,7 +103,7 @@
 `.anchor-maps/<批次>/<file>.mdx.map.md`（行格式：`原英文标题 | 中文标题 | 新锚点`），随批提交。
 fumadocs 标题锚点由 github-slugger 生成（保留 CJK、空格转连字符）；MDX 页内 `#锚点` 链接需按映射回修。
 
-### B9（本批 commit，中途检查点 fbb7e717）营销页 + UI chrome ≈125 文件
+### B9（88477816，中途检查点 fbb7e717）营销页 + UI chrome ≈125 文件
 
 - home：sections/ 25、components/ 10、data/ 3、cloud/ 顶层 14 + gateway/ 14+WhySection+PricingSection + observability/ 8 + reliability/ 2 + ErrorsNav、dashboards/ 15、benchmarks/ 7、appless/ 7、labs/ 7、oui-1/ 4、openclaw-os/ 4、pricing/ 1+metadata、champions/ 1、agent-interface/ 1、blog/page.tsx
 - docs UI chrome：site-primary-nav、site-marketing-header、docs-sidebar-actions、docs-route-layout、CopyCommand、copyable-diff、copyable-model-id、C1DocsDialog、docs-page(No-op)、ai/page-actions、tweet-embed、diagram 组件 8 个（agent-turn/dashboard-flow/gateway-quickstart/gateway-reliability/openui-flow/openui-lang/fake-visual(No-op)/charts 8 个）
