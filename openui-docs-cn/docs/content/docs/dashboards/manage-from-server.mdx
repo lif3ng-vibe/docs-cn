@@ -1,9 +1,9 @@
 ---
-title: Manage dashboards from your server
-description: List, read, rename, pin, share, and delete saved dashboards on your server with openui.artifacts.
+title: 从服务端管理仪表盘
+description: 在服务端用 openui.artifacts 列出、读取、重命名、固定、共享和删除已保存的仪表盘。
 ---
 
-`openui.artifacts` reads, changes, and shares saved dashboards with your API key. Use it where there's no browser, such as a server route, a background job, or an admin tool. For an agent's tool, use [`dashboards.get()`](/docs/dashboards/add-to-your-agent#add-the-get-tool), which always reads as the signed-in user.
+`openui.artifacts` 用你的 API 密钥读取、修改和共享已保存的仪表盘。适用于没有浏览器的场景，例如服务端路由、后台任务或管理工具。智能体的工具则应使用 [`dashboards.get()`](/docs/dashboards/add-to-your-agent#add-the-get-tool)，它始终以登录用户的身份读取。
 
 ```ts title="app/api/dashboards/route.ts"
 import { openui } from "@/lib/openui";
@@ -22,53 +22,52 @@ export async function GET(request: Request) {
 }
 ```
 
-## Act as a user or as your org
+## 以用户或组织身份操作
 
-Every call takes an optional `userId`:
+每次调用都可传入可选的 `userId`：
 
-| `userId`    | The call acts as | It can                                                                                                   |
-| ----------- | ---------------- | -------------------------------------------------------------------------------------------------------- |
-| Omitted     | Your org         | Read, update, share, and delete every user's dashboards. It has no pins.                                 |
-| A user's id | That user        | Do what their [frontend token](/docs/dashboards/authentication) can, on their own and shared dashboards. |
+| `userId`    | 调用身份 | 权限                                                                                                     |
+| ----------- | -------- | -------------------------------------------------------------------------------------------------------- |
+| 未传        | 你的组织 | 读取、更新、共享和删除所有用户的仪表盘。组织没有固定（pin）状态。                                        |
+| 某用户的 id | 该用户   | 在其自己的和共享给他的仪表盘上，做其[前端令牌](/docs/dashboards/authentication)能做的一切。              |
 
-With a `userId`, also pass the user's `groupIds`, the same as on their frontend token, so dashboards [shared](/docs/dashboards/sharing) with their groups count. The client also sends its `appId`, so the call stays in that user's app, as their frontend token does.
+传入 `userId` 时，还要像其前端令牌那样传该用户的 `groupIds`，这样共享给其所在组的仪表盘也会被算入。客户端还会带上自己的 `appId`，因此调用始终限定在该用户的应用内，与前端令牌一致。
 
 <Callout type="warn">
-  Take `userId` from your session, as for [the user
-  id](/docs/dashboards/authentication#the-user-id). Never pass on a user id from the browser's query
-  string or request body, or anyone could read another user's dashboards. User ids can appear in
-  request URLs and logs, so use opaque ids, not emails.
+  和[用户 id](/docs/dashboards/authentication#the-user-id) 一节一样，`userId` 要从会话中获取。
+  绝不要转发来自浏览器查询串或请求体的用户 id，否则任何人都能读到其他用户的仪表盘。用户 id
+  会出现在请求 URL 和日志中，因此请使用无意义的 id，不要用邮箱。
 </Callout>
 
-## Methods
+## 方法
 
-| Method                                      | Description                                                    |
+| 方法                                        | 描述                                                           |
 | ------------------------------------------- | -------------------------------------------------------------- |
-| `list(params?)`                             | One page of dashboards, newest first.                          |
-| `get(id, options?)`                         | One dashboard, with its program.                               |
-| `update(id, { name?, content? }, options?)` | Renames it, saves an edited program as a new version, or both. |
-| `delete(id, options?)`                      | Deletes it. A deleted dashboard can't be restored.             |
-| `pin(id, { userId })`                       | Pins it for that user.                                         |
-| `unpin(id, { userId })`                     | Unpins it for that user.                                       |
-| `share(id, { type, id, access }, options?)` | Shares it, or changes the access of an existing share.         |
-| `unshare(id, { type, id }, options?)`       | Removes a share.                                               |
+| `list(params?)`                             | 一页仪表盘，最新的在前。                                       |
+| `get(id, options?)`                         | 单个仪表盘，含其程序。                                         |
+| `update(id, { name?, content? }, options?)` | 重命名、把编辑后的程序保存为新版本，或两者同时。               |
+| `delete(id, options?)`                      | 删除它。删除后无法恢复。                                       |
+| `pin(id, { userId })`                       | 为该用户固定它。                                               |
+| `unpin(id, { userId })`                     | 为该用户取消固定。                                             |
+| `share(id, { type, id, access }, options?)` | 共享它，或修改已有共享的访问级别。                             |
+| `unshare(id, { type, id }, options?)`       | 移除一个共享。                                                 |
 
-`options` takes `userId`, `groupIds`, and a `signal` that cancels the call. `pin` and `unpin` always need a `userId`, because pins belong to a user.
+`options` 接受 `userId`、`groupIds` 和一个取消调用的 `signal`。`pin` 和 `unpin` 必须传 `userId`，因为固定状态属于用户。
 
-## List
+## 列表
 
-| Param             | Description                                                                               |
+| 参数              | 描述                                                                                      |
 | ----------------- | ----------------------------------------------------------------------------------------- |
-| `kind`            | Only these kinds, such as `"dashboard"`.                                                  |
-| `name`            | Match on the name.                                                                        |
-| `pinned`          | `true` for the user's pinned dashboards only, `false` for the rest. Needs `userId`.       |
-| `isOwner`         | `true` for the user's own dashboards, `false` for those shared with them. Needs `userId`. |
-| `conversationId`  | Only the dashboards made in this conversation.                                            |
-| `limit`           | Page size, from 1 to 100. Default: 100.                                                   |
-| `after`, `before` | The page after `lastId`, or before `firstId`.                                             |
-| `order`           | `"desc"` (newest first, the default) or `"asc"`.                                          |
+| `kind`            | 只返回这些类型，例如 `"dashboard"`。                                                      |
+| `name`            | 按名称匹配。                                                                              |
+| `pinned`          | `true` 只返回该用户固定的仪表盘，`false` 返回其余。需要 `userId`。                        |
+| `isOwner`         | `true` 返回该用户自己的仪表盘，`false` 返回共享给他的。需要 `userId`。                    |
+| `conversationId`  | 只返回在此会话中创建的仪表盘。                                                            |
+| `limit`           | 每页数量，1 到 100。默认值：100。                                                         |
+| `after`, `before` | `lastId` 之后的页，或 `firstId` 之前的页。                                                |
+| `order`           | `"desc"`（最新的在前，默认）或 `"asc"`。                                                  |
 
-`list` returns `{ data, hasMore, firstId, lastId }`. To load every page, pass `lastId` back as `after`:
+`list` 返回 `{ data, hasMore, firstId, lastId }`。要加载每一页，把 `lastId` 作为 `after` 传回：
 
 ```ts
 let after: string | undefined;
@@ -79,9 +78,9 @@ do {
 } while (after);
 ```
 
-## Share
+## 共享
 
-Share with one user, or with a group the user is in, to `view` or `edit`. See [Share dashboards](/docs/dashboards/sharing) for who can do what.
+可以共享给单个用户或用户所在的组，权限为 `view` 或 `edit`。谁能做什么见[共享仪表盘](/docs/dashboards/sharing)。
 
 ```ts
 const asUser = { userId: session.user.id, groupIds: session.user.teamIds };
@@ -90,32 +89,32 @@ await openui.artifacts.share(id, { type: "group", id: "team:sales", access: "vie
 await openui.artifacts.unshare(id, { type: "group", id: "team:sales" }, asUser);
 ```
 
-As a user, only the owner and `edit` shares can share. Without a `userId`, your org can share any dashboard.
+以用户身份时，只有所有者和拥有 `edit` 权限的共享者可以共享。不传 `userId` 时，你的组织可以共享任何仪表盘。
 
-## The dashboard
+## 仪表盘对象
 
-| Field                    | Description                                                                                               |
+| 字段                     | 描述                                                                                                      |
 | ------------------------ | --------------------------------------------------------------------------------------------------------- |
-| `id`                     | `art_…`. Pass it to `LiveArtifactRenderer` or `dashboards.edit`.                                          |
-| `kind`                   | `"dashboard"`, `"slides"`, or `"report"`.                                                                 |
-| `name`                   | The title.                                                                                                |
-| `content`                | The openui-lang program. Data scripts stay in OpenUI Cloud and aren't included.                           |
-| `version`                | Changes with every edit.                                                                                  |
-| `pinned`                 | Whether the user pinned it. Always `false` for your org.                                                  |
-| `isOwner`                | Whether the user made it. Always `false` for your org.                                                    |
-| `isEditable`             | Whether the caller can edit, rename, and share it. Always `true` for your org.                            |
-| `shares`                 | Who it's shared with: `type`, `id`, `access`, `createdBy`, and `createdAt` in ms. Only when `isEditable`. |
-| `userId`, `appId`        | The user it was made for, and their app.                                                                  |
-| `conversationId`         | The conversation it was made in, if any.                                                                  |
-| `createdAt`, `updatedAt` | Unix milliseconds.                                                                                        |
+| `id`                     | `art_…`。传给 `LiveArtifactRenderer` 或 `dashboards.edit`。                                               |
+| `kind`                   | `"dashboard"`、`"slides"` 或 `"report"`。                                                                 |
+| `name`                   | 标题。                                                                                                    |
+| `content`                | openui-lang 程序。数据脚本留在 OpenUI Cloud，不包含在内。                                                 |
+| `version`                | 每次编辑都会变化。                                                                                        |
+| `pinned`                 | 该用户是否固定了它。组织身份下始终为 `false`。                                                            |
+| `isOwner`                | 是否由该用户创建。组织身份下始终为 `false`。                                                              |
+| `isEditable`             | 调用方能否编辑、重命名和共享它。组织身份下始终为 `true`。                                                 |
+| `shares`                 | 共享给了谁：`type`、`id`、`access`、`createdBy` 和毫秒级 `createdAt`。仅在 `isEditable` 时返回。           |
+| `userId`, `appId`        | 创建它的用户及其应用。                                                                                    |
+| `conversationId`         | 创建它的会话（如有）。                                                                                    |
+| `createdAt`, `updatedAt` | Unix 毫秒时间戳。                                                                                         |
 
-## Errors
+## 错误
 
-A failed call throws `OpenUIApiError`, with a `code` and the HTTP `status`.
+调用失败会抛出 `OpenUIApiError`，带有 `code` 和 HTTP `status`。
 
-| Status | `code`                | When                                                      |
+| 状态码 | `code`                | 场景                                                      |
 | ------ | --------------------- | --------------------------------------------------------- |
-| 404    | `http_error`          | The dashboard doesn't exist, or the user can't see it.    |
-| 403    | `insufficient_access` | The user can see it, but their access doesn't allow this. |
-| 400    | `needs_user`          | `isOwner` without a `userId`.                             |
-| 400    | `invalid_input`       | A bad `userId`, `groupIds`, or share target.              |
+| 404    | `http_error`          | 仪表盘不存在，或该用户看不到它。                          |
+| 403    | `insufficient_access` | 该用户能看到它，但其权限不允许此操作。                    |
+| 400    | `needs_user`          | 使用了 `isOwner` 但没有传 `userId`。                      |
+| 400    | `invalid_input`       | `userId`、`groupIds` 或共享目标无效。                     |

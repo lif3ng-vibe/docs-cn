@@ -1,9 +1,9 @@
 ---
-title: Render a dashboard
-description: Show a dashboard with LiveArtifactRenderer, from a tool response or an id.
+title: 渲染仪表盘
+description: 使用 LiveArtifactRenderer，通过工具响应或 id 展示仪表盘。
 ---
 
-`LiveArtifactRenderer` shows a dashboard in the browser. It sends the dashboard's data requests to your interpreter route, and switches to the new version after an edit.
+`LiveArtifactRenderer` 在浏览器中展示仪表盘。它会把仪表盘的数据请求发送到你的 interpreter 路由，并在编辑之后切换到新版本。
 
 ```tsx title="components/dashboard.tsx"
 "use client";
@@ -22,38 +22,38 @@ export function Dashboard({ response }: { response: string }) {
 }
 ```
 
-The renderer must sit inside [`OpenUICloudProvider`](/docs/dashboards/authentication#connect-the-browser), which supplies the user's frontend token.
+渲染器必须位于 [`OpenUICloudProvider`](/docs/dashboards/authentication#connect-the-browser) 内部，由它提供用户的前端 token。
 
-## Props
+## 属性
 
-| Prop                                    | Description                                                                                                                               |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `response`                              | The response from `create` or `edit`, unchanged.                                                                                          |
-| `id`                                    | The dashboard's id, instead of `response`. Use it to open a saved dashboard, such as one from the list.                                   |
-| `library`                               | The component library. Use the same library the spec on the server came from.                                                             |
-| `interpreter`                           | Where queries run: `{ url, headers? }` for a route, or an async function that takes the request.                                          |
-| `preview`                               | `true` (default): a card that opens the dashboard. `false`: the dashboard renders in place.                                               |
-| `renderInHtmlElement`                   | The element the dashboard opens in, such as a side panel. Default: under the card.                                                        |
-| `isOpen`, `onOpenChange`, `defaultOpen` | Control whether the dashboard is open from its card.                                                                                      |
-| `actions`                               | Buttons in the open dashboard's bar, next to the close button.                                                                            |
-| `enableProvenance`                      | Show where the data comes from: a Sources button in the bar, inspect mode and a popover per component. See [Data sources](#data-sources). |
-| `onError`                               | Receives rendering, query, and loading errors.                                                                                            |
-| `pollInterval`                          | How often the open dashboard checks for edits and access changes, in ms (at least 3s). `false`: never.                                    |
-| `className`                             | Added to the root element.                                                                                                                |
+| 属性                                    | 说明                                                                                      |
+| --------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `response`                              | `create` 或 `edit` 返回的响应，原样传入。                                                 |
+| `id`                                    | 仪表盘的 id，用来代替 `response`。用于打开已保存的仪表盘，例如来自列表中的仪表盘。        |
+| `library`                               | 组件库。使用与服务器上规范来源相同的组件库。                                              |
+| `interpreter`                           | 查询在哪里运行：路由用 `{ url, headers? }`，或是一个接受该请求的异步函数。                |
+| `preview`                               | `true`（默认）：显示一张可打开仪表盘的卡片。`false`：仪表盘就地渲染。                     |
+| `renderInHtmlElement`                   | 仪表盘打开时所在的元素，例如侧边面板。默认：卡片下方。                                    |
+| `isOpen`, `onOpenChange`, `defaultOpen` | 控制仪表盘是否从它的卡片打开。                                                            |
+| `actions`                               | 打开的仪表盘工具栏中的按钮，位于关闭按钮旁边。                                            |
+| `enableProvenance`                      | 展示数据来自哪里：工具栏中的 Sources 按钮、检查模式，以及每个组件的气泡弹窗。参见[数据来源](#data-sources)。 |
+| `onError`                               | 接收渲染、查询和加载错误。                                                                |
+| `pollInterval`                          | 打开的仪表盘检查编辑与访问权限变更的频率，单位毫秒（至少 3s）。`false`：从不检查。        |
+| `className`                             | 附加到根元素上。                                                                          |
 
-## Layouts
+## 布局
 
-### Card in the chat
+### 聊天中的卡片
 
-By default, the renderer shows a card with the dashboard's title and status. Clicking it opens the dashboard under the card.
+默认情况下，渲染器会显示一张卡片，上面有仪表盘的标题和状态。点击它即可在卡片下方打开仪表盘。
 
 ```tsx
 <LiveArtifactRenderer response={response} library={library} interpreter={interpreter} />
 ```
 
-### Side panel
+### 侧边面板
 
-Pass the panel's element as `renderInHtmlElement`. The card stays in the chat, and the dashboard opens in the panel:
+把面板元素作为 `renderInHtmlElement` 传入。卡片仍留在聊天中，仪表盘则在面板中打开：
 
 ```tsx
 const [panel, setPanel] = useState<HTMLElement | null>(null);
@@ -71,19 +71,19 @@ const [panel, setPanel] = useState<HTMLElement | null>(null);
 </>;
 ```
 
-### In place
+### 就地渲染
 
-With `preview={false}`, the dashboard renders where the renderer is, without a card. Use it for a full page or a panel the app manages itself:
+设置 `preview={false}` 后，仪表盘会在渲染器所在的位置渲染，不带卡片。适用于整页展示，或由应用自行管理的面板：
 
 ```tsx
 <LiveArtifactRenderer id={id} library={library} interpreter={interpreter} preview={false} />
 ```
 
-In this mode the renderer draws no frame unless a `Chrome` slot is passed. See [Slots](#slots).
+在此模式下，除非传入 `Chrome` 插槽，否则渲染器不会绘制外框。参见[插槽](#slots)。
 
-### Before the tool returns
+### 工具返回之前
 
-The model writes the tool call's arguments before `create` runs, which can take a while. Mount the renderer as soon as the call starts, without `response` or `id`. Until the result arrives it shows the `Pending` slot, a sketch of a dashboard, and then the same renderer streams the dashboard:
+模型会在 `create` 运行之前就写出工具调用的参数，而这可能需要一段时间。在调用开始时便挂载渲染器，不传 `response` 或 `id`。在结果到达之前，它会显示 `Pending` 插槽（一张仪表盘草图），随后由同一个渲染器流式输出仪表盘：
 
 ```tsx
 <LiveArtifactRenderer
@@ -94,26 +94,26 @@ The model writes the tool call's arguments before `create` runs, which can take 
 />
 ```
 
-Unmount it if the call stops or fails without a result, or it stays pending. In `AgentInterface`, `defineLiveArtifactRenderer` from `@openuidev/react-ui/cloud/agent-interface` does both.
+如果调用停止或失败且没有返回结果，请卸载它，否则它会一直停留在 pending 状态。在 `AgentInterface` 中，来自 `@openuidev/react-ui/cloud/agent-interface` 的 `defineLiveArtifactRenderer` 会同时处理这两件事。
 
-The result can arrive before the dashboard is written, while the model still calls your data tools. `Pending` then keeps showing until the dashboard starts streaming. In the middle of the area, the build's feed says what it's doing now: "Thinking…", then the calls by name ("Calling list_orders…" while it calls tools, "Writing and testing revenueByDay…" while it writes scripts), then "Building dashboard…" while it's written.
+结果可能在仪表盘还没写出来时就到达，此时模型仍在调用你的数据工具。这种情况下 `Pending` 会一直显示，直到仪表盘开始流式输出。区域中央的构建动态会说明它当前在做什么：先是 “Thinking…”，随后是按名称显示的各项调用（调用工具时显示 “Calling list_orders…”，编写脚本时显示 “Writing and testing revenueByDay…”），接着在编写仪表盘时显示 “Building dashboard…”。
 
-## Slots
+## 插槽
 
-Each part of the renderer is a slot, passed as a child. A slot can be left out to keep the default, given props to change the default's values, or given children to replace its look.
+渲染器的每个部分都是一个插槽，以子组件的形式传入。插槽可以省略以保留默认外观，可以传入 props 来修改默认值，也可以传入 children 来替换它的外观。
 
-| Slot                                                                          | Region  | What it is                                                                                                 |
+| 插槽                                                                          | 区域    | 说明                                                                                                       |
 | ----------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| `Preview`                                                                     | Preview | The card that opens the dashboard.                                                                         |
-| `PreviewTitle`, `PreviewDescription`, `PreviewLoader`, `PreviewError`         | Preview | The card's parts.                                                                                          |
-| `Chrome`                                                                      | Chrome  | The frame around the open dashboard: a bar, then the content.                                              |
-| `ChromeTitle`, `ChromeLoader`, `EditedNotice`, `ChromeActions`, `CloseButton` | Chrome  | The bar's parts.                                                                                           |
-| `ProvenanceToggle`                                                            | Chrome  | The Sources button. Only with `enableProvenance`.                                                          |
-| `Content`                                                                     | Chrome  | The dashboard itself.                                                                                      |
-| `Pending`, `Loading`, `Error`                                                 | Content | Shown only before the dashboard has content, while it loads, or after it fails, even with custom children. |
-| `Provenance`                                                                  | Content | Takes `describeSource`. Only with `enableProvenance`.                                                      |
+| `Preview`                                                                     | Preview | 打开仪表盘的卡片。                                                                                         |
+| `PreviewTitle`, `PreviewDescription`, `PreviewLoader`, `PreviewError`         | Preview | 卡片的各个部分。                                                                                           |
+| `Chrome`                                                                      | Chrome  | 打开的仪表盘外框：一条工具栏，然后是内容。                                                                 |
+| `ChromeTitle`, `ChromeLoader`, `EditedNotice`, `ChromeActions`, `CloseButton` | Chrome  | 工具栏的各个部分。                                                                                         |
+| `ProvenanceToggle`                                                            | Chrome  | Sources 按钮。仅在启用 `enableProvenance` 时可用。                                                         |
+| `Content`                                                                     | Chrome  | 仪表盘本身。                                                                                               |
+| `Pending`, `Loading`, `Error`                                                 | Content | 仅在仪表盘尚无内容、正在加载或失败之后显示，即使传入了自定义 children 也会显示。                           |
+| `Provenance`                                                                  | Content | 接受 `describeSource`。仅在启用 `enableProvenance` 时可用。                                                |
 
-For example, a full-height panel with its own header:
+例如，一个带有自定义页头的全高面板：
 
 ```tsx
 <LiveArtifactRenderer id={id} library={library} interpreter={interpreter} preview={false}>
@@ -133,11 +133,11 @@ For example, a full-height panel with its own header:
 </LiveArtifactRenderer>
 ```
 
-Slots render only in their region: `ChromeTitle` outside `Chrome` renders nothing.
+插槽只会在它所属的区域内渲染：`ChromeTitle` 放在 `Chrome` 之外不会渲染任何内容。
 
-## Renderer state
+## 渲染器状态
 
-`useArtifactRenderer()` returns the renderer's state inside any slot:
+`useArtifactRenderer()` 可以在任意插槽内部获取渲染器的状态：
 
 ```tsx
 import { useArtifactRenderer } from "@openuidev/react-ui/cloud";
@@ -163,31 +163,31 @@ function DashboardError() {
 }
 ```
 
-| Field                     | Description                                                                                                 |
+| 字段                      | 说明                                                                                                        |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `id`, `title`             | The dashboard's id and title.                                                                               |
-| `isOwner`, `isEditable`   | Whether the user owns it, and whether they can edit, rename, and share it. Kept current while it's open.    |
-| `isPending`               | Nothing to show yet: the tool call that makes it is running, or the build hasn't started writing it.        |
-| `isStreaming`             | The dashboard is being generated.                                                                           |
-| `isEditing`               | A new version is streaming in over the one on screen (an edit).                                             |
-| `isFetching`              | Its queries are running.                                                                                    |
-| `isLoading`               | Any of the three.                                                                                           |
-| `step`                    | During a build, `{ tools, scripts }`: the data tools it's calling and scripts it's writing, empty at first. |
-| `justUpdated`             | A newer version replaced the one on screen in the last few seconds.                                         |
-| `error`                   | A loading error (`source: "artifact"`) or a query error (`source: "query"`).                                |
-| `retry`                   | Retries what failed. Undefined when there's nothing to retry.                                               |
-| `isOpen`, `open`, `close` | The open state, when the dashboard has a card.                                                              |
-| `preview`                 | Whether the renderer has a card.                                                                            |
+| `id`, `title`             | 仪表盘的 id 和标题。                                                                                        |
+| `isOwner`, `isEditable`   | 用户是否为所有者，以及能否编辑、重命名和共享。在打开期间保持最新。                                          |
+| `isPending`               | 还没有可显示的内容：创建它的工具调用正在运行，或构建尚未开始写入。                                          |
+| `isStreaming`             | 仪表盘正在生成。                                                                                            |
+| `isEditing`               | 新版本正流式覆盖屏幕上的版本（一次编辑）。                                                                  |
+| `isFetching`              | 它的查询正在运行。                                                                                          |
+| `isLoading`               | 以上三者之一。                                                                                              |
+| `step`                    | 构建期间为 `{ tools, scripts }`：正在调用的数据工具和正在编写的脚本，初始为空。                              |
+| `justUpdated`             | 最近几秒内，更新的版本替换了屏幕上的版本。                                                                  |
+| `error`                   | 加载错误（`source: "artifact"`）或查询错误（`source: "query"`）。                                            |
+| `retry`                   | 重试失败的部分。没有可重试的内容时为 undefined。                                                            |
+| `isOpen`, `open`, `close` | 仪表盘带卡片时的打开状态。                                                                                  |
+| `preview`                 | 渲染器是否带卡片。                                                                                          |
 
-## Data sources
+## 数据来源
 
-With `enableProvenance`, the bar gets a Sources button. It turns on inspect mode, which outlines every component that reads a query; clicking one opens a popover with its queries, formula and results. The chevron beside it opens All sources, which lists every query in the dashboard.
+启用 `enableProvenance` 后，工具栏会出现一个 Sources 按钮。它会开启检查模式，为每个读取查询的组件描边；点击某个组件会打开一个气泡弹窗，列出它的查询、公式和结果。旁边的箭头则会打开 All sources（全部来源），其中列出仪表盘中的每一个查询。
 
 ```tsx
 <LiveArtifactRenderer id={id} library={library} interpreter={interpreter} enableProvenance />
 ```
 
-Pass `describeSource` to `Provenance` to name your tools and show the code they ran:
+把 `describeSource` 传给 `Provenance`，即可标注你的工具名称并展示它们运行的代码：
 
 ```tsx
 import type { SourceDescription } from "@openuidev/react-ui/cloud";
@@ -208,17 +208,17 @@ function describeSource(toolName: string, args: unknown): SourceDescription | un
 </LiveArtifactRenderer>;
 ```
 
-In a `Chrome` with your own children, place the Sources button with `ProvenanceToggle`, as with `CloseButton`.
+在使用了自定义 children 的 `Chrome` 中，用 `ProvenanceToggle` 放置 Sources 按钮，方式与 `CloseButton` 相同。
 
-Components are found through React's own tree, with no change to the library. Where that tree can't be read, only components marked with `bindSource()` are found (see [`defineComponent`](/docs/api-reference/react-lang#definecomponentconfig)). Pass the same `library` object on every render, such as one created at module level: a new library each render makes the whole dashboard render again.
+组件通过 React 自身的组件树来查找，组件库无需任何改动。在无法读取该组件树的地方，只会找到标记了 `bindSource()` 的组件（参见 [`defineComponent`](/docs/api-reference/react-lang#definecomponentconfig)）。每次渲染都传入同一个 `library` 对象，例如在模块层创建的那个：每次渲染都新建组件库会导致整个仪表盘重新渲染。
 
-## Theme
+## 主题
 
-`ThemeProvider` from `@openuidev/dashboard-library` sets the components' mode, `"light"` (default) or `"dark"`, and takes `lightTheme` and `darkTheme` overrides. It's optional.
+`@openuidev/dashboard-library` 的 `ThemeProvider` 用于设置组件的模式，即 `"light"`（默认）或 `"dark"`，并接受 `lightTheme` 和 `darkTheme` 覆盖项。它是可选的。
 
-## Interpreter as a function
+## interpreter 作为函数
 
-`interpreter` also takes an async function, such as a server action. It receives the request and returns the result:
+`interpreter` 也接受一个异步函数，例如 server action。它接收请求并返回结果：
 
 ```tsx
 <LiveArtifactRenderer
@@ -228,4 +228,4 @@ Components are found through React's own tree, with no change to the library. Wh
 />
 ```
 
-The request has `id`, `version`, `name`, and `arguments`. Pass it to `dashboards.interpreter.execute()` on the server, as in the [interpreter route](/docs/dashboards/connect-data#add-the-interpreter-route).
+请求中包含 `id`、`version`、`name` 和 `arguments`。把它传给服务器端的 `dashboards.interpreter.execute()`，做法见 [interpreter 路由](/docs/dashboards/connect-data#add-the-interpreter-route)。

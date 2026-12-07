@@ -1,45 +1,45 @@
 ---
-title: How it works
-description: How a dashboard is generated, loads its data, and changes with an edit.
+title: 工作原理
+description: 仪表盘如何生成、如何加载数据，以及如何随编辑而更新。
 ---
 
 import { DashboardFlowDiagram } from "@/components/dashboard-flow-diagram";
 
-A dashboard is generated once and loads its data every time it opens.
+仪表盘只生成一次，之后每次打开都会加载数据。
 
 <DashboardFlowDiagram />
 
-**Set up:**
+**准备**：
 
-- **Component library:** The charts, tables, KPIs, and filters dashboards are built from. Use the prebuilt dashboard library, or your design system's components.
-- **Data tools:** The APIs a dashboard can call for its data, such as "orders by day". They run on your server, or come from an MCP server.
+- **组件库**：构建仪表盘所用的图表、表格、KPI 和筛选器。可以使用预置的仪表盘组件库，也可以使用你的设计系统组件。
+- **数据工具**：仪表盘可以调用以获取数据的 API，例如“按天统计的订单”。它们在你的服务器上运行，或来自 MCP 服务器。
 
-**Generate:** The user asks for a dashboard in the chat. The agent calls a tool that creates the dashboard. OpenUI's model first [calls your data tools](#how-a-dashboard-is-built) to see real data, then writes the dashboard from the component library. For data that has to be derived, such as a metric that combines several data tools, it also writes a script and runs it once. The dashboard is checked and repaired before it's saved. The tool returns a response, and the chat renders the dashboard from it.
+**生成**：用户在聊天中要求一个仪表盘，智能体调用创建仪表盘的工具。OpenUI 的模型先[调用你的数据工具](#how-a-dashboard-is-built)查看真实数据，然后基于组件库写出仪表盘。对于需要派生的数据，比如要综合多个数据工具才能得到的指标，模型还会写一个脚本并运行一次。仪表盘在保存之前会经过检查和修复。工具返回响应，聊天界面根据响应渲染出仪表盘。
 
-**Load data:** Each time it opens, the dashboard calls its data tools for live data, without a model call. Scripts run in OpenUI's [JS interpreter](/docs/dashboards/security#the-js-interpreter) and call the data tools they need.
+**加载数据**：每次打开时，仪表盘都会调用自己的数据工具获取实时数据，不会调用模型。脚本运行在 OpenUI 的 [JS 解释器](/docs/dashboards/security#the-js-interpreter)中，并调用所需的数据工具。
 
-**Edit:** A follow-up request calls a tool that edits the dashboard. The model calls the data tools that new or changed queries need, and OpenUI patches only the parts the request describes. Renderers keep showing the current version until the new one is ready.
+**编辑**：后续请求会调用编辑仪表盘的工具。模型会调用新增或变更的查询所需的数据工具，OpenUI 只修改请求所描述的部分。在新版本就绪之前，渲染器会继续显示当前版本。
 
-## How a dashboard is built
+## 仪表盘的构建过程
 
-The model works from a prompt made for dashboards. Before it writes, it calls your data tools to see the real data. Each call runs on your server with the creator's `context`, or the editor's for an edit, and the results go to OpenUI and the model provider. For example, "orders by day for the last 30 days" calls `get_orders_by_day` with `{ "days": 30 }`, and the model reads the 30 rows. While it writes, OpenUI checks that it uses only your components and data tools, and that each script runs without an error. When it's done, the dashboard is run once on the real data to catch mistakes, such as `orders.totl` instead of `orders.total`. The model fixes what's wrong. If it can't, the dashboard is saved as it is.
+模型基于专为仪表盘设计的提示词工作。在写出结果之前，它会先调用你的数据工具查看真实数据。每次调用都在你的服务器上运行，携带创建者的 `context`（编辑时则携带编辑者的 `context`），结果会发送给 OpenUI 和模型提供商。例如，“过去 30 天按天统计的订单”会以 `{ "days": 30 }` 调用 `get_orders_by_day`，模型会读取这 30 行数据。写出过程中，OpenUI 会检查它只使用你的组件和数据工具，并且每个脚本都能无错误地运行。写完之后，仪表盘会在真实数据上运行一次以发现错误，比如把 `orders.total` 写成了 `orders.totl`。模型会修复发现的问题；如果修不了，仪表盘就按原样保存。
 
-So return only the fields a dashboard needs, and offer only read-only tools, since the model calls them without asking the user. Make each tool's `output` example match what it really returns, because the model plans its queries from it. To stop the model calling your tools, set `maxToolRounds: 0` in `defineDashboard`. It then sees only the results of the scripts it writes. See [Security](/docs/dashboards/security#what-goes-to-the-model-provider) for everything the model provider receives.
+因此，只返回仪表盘需要的字段，并且只提供只读工具——因为模型会在不询问用户的情况下调用它们。让每个工具的 `output` 示例与它实际返回的内容保持一致，因为模型会据此规划查询。要阻止模型调用你的工具，可以在 `defineDashboard` 中设置 `maxToolRounds: 0`，这样模型就只能看到它自己写的脚本的结果。模型提供商收到的全部内容见[安全](/docs/dashboards/security#what-goes-to-the-model-provider)。
 
-## Key concepts
+## 核心概念
 
-### Model
+### 模型
 
-The model that builds and edits dashboards: any supported model. Its output is checked and repaired before it's saved. See [Define dashboards](/docs/dashboards/define-dashboards).
+构建和编辑仪表盘的模型：任何受支持的模型都可以。其输出在保存之前会经过检查和修复。参见[定义仪表盘](/docs/dashboards/define-dashboards)。
 
-### JS interpreter
+### JS 解释器
 
-A dashboard can run a generated script that calls several data tools and computes new metrics from their results. Scripts run in OpenUI's JS interpreter, which has no network or file access, and never reach the browser. See [Security](/docs/dashboards/security#the-js-interpreter).
+仪表盘可以运行生成的脚本，调用多个数据工具并根据其结果计算新指标。脚本运行在 OpenUI 的 JS 解释器中，该解释器无法访问网络或文件，脚本也永远不会进入浏览器。参见[安全](/docs/dashboards/security#the-js-interpreter)。
 
-### Renderer
+### 渲染器
 
-The renderer shows a dashboard from the agent's tool response or from its id: as a card in the chat, in a side panel, or on its own page. Filters and refreshes load new data into the same layout, without another model call. See [Render a dashboard](/docs/dashboards/render).
+渲染器根据智能体的工具响应或仪表盘 id 展示仪表盘：可以是聊天中的卡片、侧边面板，也可以是独立页面。筛选和刷新会把新数据加载进同一布局，不会再次调用模型。参见[渲染仪表盘](/docs/dashboards/render)。
 
-### Edits
+### 编辑
 
-A follow-up request patches only the parts it describes, and the rest of the dashboard stays as it is. See [Edit a dashboard](/docs/dashboards/edit).
+后续请求只修改它所描述的部分，仪表盘其余部分保持原样。参见[编辑仪表盘](/docs/dashboards/edit)。

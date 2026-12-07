@@ -1,25 +1,25 @@
 ---
-title: Quick Start
-description: Run a chat app that builds live dashboards about npm packages and GitHub repositories.
+title: 快速开始
+description: 运行一个可构建 npm 包与 GitHub 仓库实时仪表盘的聊天应用。
 ---
 
-The assistant-ui dashboards example is a Next.js chat app whose agent builds dashboards about npm packages and GitHub repositories. Each dashboard loads downloads and releases from npm, stars and commit activity from GitHub, and known vulnerabilities from OSV.dev through an MCP server.
+assistant-ui 仪表盘示例是一个 Next.js 聊天应用，其中的智能体会构建关于 npm 包和 GitHub 仓库的仪表盘。每个仪表盘会从 npm 加载下载量和发布记录，从 GitHub 加载 star 数和提交动态，并通过一个 MCP 服务器从 OSV.dev 加载已知漏洞。
 
-[View source on GitHub →](https://github.com/thesysdev/openui/tree/main/examples/miscellaneous/assistant-ui-dashboards)
+[在 GitHub 上查看源码 →](https://github.com/thesysdev/openui/tree/main/examples/miscellaneous/assistant-ui-dashboards)
 
-## Run the example
+## 运行示例
 
 ```bash
 npx @openuidev/cli@latest create --example assistant-ui-dashboards
 ```
 
-The command creates the app, generates an API key, and starts the dev server.
+该命令会创建应用、生成 API 密钥并启动开发服务器。
 
-## Try it
+## 试一试
 
-- "Compare weekly npm downloads for react, vue and svelte over the last 6 months."
-- "A health dashboard for vercel/next.js: stars, open issues, release cadence and npm downloads."
-- "Security overview for lodash: known vulnerabilities by severity and which versions fix them."
-- With a dashboard open: "add a GitHub stars row for each framework."
+- “比较 react、vue 和 svelte 过去 6 个月的每周 npm 下载量。”
+- “为 vercel/next.js 做一个健康状态仪表盘：star 数、未关闭 issue、发布节奏和 npm 下载量。”
+- “lodash 的安全概览：按严重程度列出已知漏洞，以及哪些版本修复了它们。”
+- 在仪表盘打开时：“为每个框架添加一行 GitHub star 数。”
 
-Reload the page to see your saved dashboards under **Dashboards**, where you can pin, unpin, or delete each one.
+刷新页面，即可在 **仪表盘** 分区下看到已保存的仪表盘，每个仪表盘都可以固定、取消固定或删除。

@@ -1,31 +1,31 @@
 ---
-title: Authentication
-description: Set up the API key on the server and a per-user frontend token in the browser.
+title: 身份验证
+description: 在服务端配置 API 密钥，在浏览器中使用按用户颁发的前端令牌。
 ---
 
-Dashboards use two credentials. The API key authenticates your server and never reaches the browser. A frontend token is a short-lived credential scoped to one user, which the browser uses to stream and list that user's dashboards.
+仪表盘使用两种凭证。API 密钥用于验证你的服务器，绝不会到达浏览器。前端令牌是一种限定于单个用户的短期凭证，浏览器用它来流式获取和列出该用户的仪表盘。
 
-Every dashboard belongs to the user who created it. Users can share their [dashboards](/docs/dashboards/sharing) to allow other users to view or edit them.
+每个仪表盘都属于创建它的用户。用户可以[共享](/docs/dashboards/sharing)自己的仪表盘，允许其他用户查看或编辑。
 
-## API key
+## API 密钥
 
-Create a key in the [Thesys Console](https://console.thesys.dev/keys) and store it in your server environment as `THESYS_API_KEY`.
+在 [Thesys 控制台](https://console.thesys.dev/keys)创建密钥，并以 `THESYS_API_KEY` 的形式保存在服务器环境中。
 
-To create one from the command line instead:
+也可以改用命令行创建：
 
 ```bash
 npx @openuidev/cli generate-api-key --file .env.local
 ```
 
-## Create the client
+## 创建客户端
 
-Install the server package:
+安装服务端包：
 
 ```bash
 npm install @openuidev/server
 ```
 
-Create one `OpenUIClient` for your server. It reads `THESYS_API_KEY` from the environment:
+为你的服务器创建一个 `OpenUIClient`。它会从环境中读取 `THESYS_API_KEY`：
 
 ```ts title="lib/openui.ts"
 import { OpenUIClient } from "@openuidev/server";
@@ -33,15 +33,15 @@ import { OpenUIClient } from "@openuidev/server";
 export const openui = new OpenUIClient();
 ```
 
-| Option    | Description                                                                                                                                               |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apiKey`  | The API key. Default: `process.env.THESYS_API_KEY`.                                                                                                       |
-| `baseUrl` | The API origin, without `/v1`. Default: `https://api.thesys.dev`.                                                                                         |
-| `appId`   | Separates apps that share one API key. Users' tokens and dashboards belong to the given app. Without it, users only reach dashboards made without an app. |
+| 选项      | 描述                                                                                       |
+| --------- | ------------------------------------------------------------------------------------------ |
+| `apiKey`  | API 密钥。默认值：`process.env.THESYS_API_KEY`。                                           |
+| `baseUrl` | API 源地址，不含 `/v1`。默认值：`https://api.thesys.dev`。                                 |
+| `appId`   | 区分共享同一个 API 密钥的多个应用。用户的令牌和仪表盘归属于所给的应用。不设置时，用户只能访问未指定应用创建的仪表盘。 |
 
-## The user id
+## 用户 id
 
-Every server call takes a `context` with the signed-in user's id. Take it from your session, never from the request body:
+每次服务端调用都传入带有登录用户 id 的 `context`。请从会话中获取，绝不要从请求体中获取：
 
 ```ts
 const context = { userId: session.user.id };
@@ -51,21 +51,21 @@ await dashboards.edit({ id, prompt }, context);
 await dashboards.interpreter.execute(request, context);
 ```
 
-`create` makes the dashboard belong to `context.userId`. `edit` and `interpreter.execute` run for its owner and anyone it's [shared with](/docs/dashboards/sharing). `edit` is only available to users who have edit access.
+`create` 让仪表盘归属于 `context.userId`。`edit` 和 `interpreter.execute` 对所有者以及被[共享](/docs/dashboards/sharing)给的用户可用。`edit` 仅对拥有编辑权限的用户开放。
 
-To share dashboards with groups, add the groups the user is in, from your own system, as `groupIds`. Up to 10, each up to 64 characters:
+要按组共享仪表盘，请把用户在你自己系统中所属的组作为 `groupIds` 加入。最多 10 个，每个最多 64 个字符：
 
 ```ts
 const context = { userId: session.user.id, groupIds: session.user.teamIds };
 ```
 
-`context` can carry more than the user id. Your data tools receive the whole object, which is useful for scoping data to what the user may see. See [Connect data](/docs/dashboards/connect-data#use-the-context).
+`context` 可以携带的不只是用户 id。你的数据工具会收到整个对象，这对把数据限定在用户可见范围内很有用。参见[连接数据](/docs/dashboards/connect-data#use-the-context)。
 
-To list, read, change, or share a user's saved dashboards from your server, pass the same `userId` and `groupIds` to `openui.artifacts`. See [Manage dashboards from your server](/docs/dashboards/manage-from-server).
+要在服务端列出、读取、修改或共享某用户已保存的仪表盘，请把相同的 `userId` 和 `groupIds` 传给 `openui.artifacts`。参见[从服务端管理仪表盘](/docs/dashboards/manage-from-server)。
 
-## Frontend token route
+## 前端令牌路由
 
-Add a route that returns a frontend token for the signed-in user:
+添加一个为登录用户返回前端令牌的路由：
 
 ```ts title="app/api/frontend-token/route.ts"
 import { OpenUIApiError } from "@openuidev/server";
@@ -89,21 +89,21 @@ export async function POST(request: Request) {
 }
 ```
 
-`createFrontendToken` returns `{ token, expires_at }`. Return it unchanged: the browser reads that shape.
+`createFrontendToken` 返回 `{ token, expires_at }`。请原样返回：浏览器按这个结构读取。
 
-Use the same user id here as in the server calls. A token reads its user's dashboards and those shared with them, and no others.
+这里使用的用户 id 必须与服务端调用中的一致。令牌只能读取其用户的仪表盘以及共享给该用户的仪表盘，其他一概不可。
 
-If you share with groups, pass the same `groupIds` as in the server calls: `{ userId: session.user.id, groupIds: session.user.teamIds }`. The token keeps them until it expires, after 15 minutes, so a user you remove from a group keeps that group's dashboards until their next token.
+如果按组共享，请传入与服务端调用相同的 `groupIds`：`{ userId: session.user.id, groupIds: session.user.teamIds }`。令牌会把它们保留到过期为止（15 分钟后过期），因此被移出某个组的用户在拿到下一个令牌之前，仍能访问该组的仪表盘。
 
-## Connect the browser
+## 连接浏览器
 
-Install the React packages:
+安装 React 包：
 
 ```bash
 npm install @openuidev/react-ui @openuidev/react-headless @openuidev/react-lang
 ```
 
-Wrap the part of the app that shows dashboards in `OpenUICloudProvider`, with the token route's URL:
+用 `OpenUICloudProvider` 包裹应用中展示仪表盘的部分，并传入令牌路由的 URL：
 
 ```tsx title="app/providers.tsx"
 "use client";
@@ -115,13 +115,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
 }
 ```
 
-The provider requests a token when a renderer or list first needs one, caches it, and requests a new one shortly before it expires.
+提供者会在渲染器或列表首次需要令牌时请求一个，将其缓存，并在即将过期时请求新的。
 
-| Prop    | Description                                                              |
-| ------- | ------------------------------------------------------------------------ |
-| `token` | The token route's URL, or an async function that returns a token string. |
+| 属性    | 描述                                                       |
+| ------- | ---------------------------------------------------------- |
+| `token` | 令牌路由的 URL，或返回令牌字符串的异步函数。               |
 
-Use a function to call the token route with custom headers, such as an `Authorization` header for apps that don't use cookies:
+如果应用不使用 cookie，可以用函数形式调用令牌路由并附带自定义请求头，例如 `Authorization` 头：
 
 ```tsx
 <OpenUICloudProvider

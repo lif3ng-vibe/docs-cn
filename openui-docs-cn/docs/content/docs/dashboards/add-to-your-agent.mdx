@@ -1,17 +1,17 @@
 ---
-title: Add to your agent
-description: Give an agent create_dashboard, edit_dashboard, and get_dashboard tools, and render the dashboards in the chat.
+title: 添加到你的智能体
+description: 为智能体提供 create_dashboard、edit_dashboard 和 get_dashboard 工具，并在聊天中渲染仪表盘。
 ---
 
-An agent creates, edits, and reads dashboards through three tools: `create_dashboard` calls [`dashboards.create()`](/docs/dashboards/generate), `edit_dashboard` calls [`dashboards.edit()`](/docs/dashboards/edit), and `get_dashboard` calls `dashboards.get()`. The create and edit tools return the response unchanged, and the chat renders it with `LiveArtifactRenderer`.
+智能体通过三个工具来创建、编辑和读取仪表盘：`create_dashboard` 调用 [`dashboards.create()`](/docs/dashboards/generate)，`edit_dashboard` 调用 [`dashboards.edit()`](/docs/dashboards/edit)，`get_dashboard` 调用 `dashboards.get()`。create 和 edit 工具会原样返回响应，聊天界面再用 `LiveArtifactRenderer` 把它渲染出来。
 
-The agent keeps its existing tools and model. The data tools stay with the dashboard definition: the agent never calls them.
+智能体保留其原有的工具和模型。数据工具仍留在仪表盘定义中：智能体从不直接调用它们。
 
-This page assumes [Authentication](/docs/dashboards/authentication), [Define dashboards](/docs/dashboards/define-dashboards), and [Connect data](/docs/dashboards/connect-data) are set up.
+本页假定[身份验证](/docs/dashboards/authentication)、[定义仪表盘](/docs/dashboards/define-dashboards)和[连接数据](/docs/dashboards/connect-data)已经完成配置。
 
-## Add the create tool
+## 添加 create 工具
 
-The tool takes a title and a prompt, and passes them to `dashboards.create()` with the signed-in user.
+该工具接受一个标题和一个提示词，并把它们连同已登录用户一起传给 `dashboards.create()`。
 
 <Tabs items={["OpenAI SDK", "Vercel AI SDK"]}>
   <Tab value="OpenAI SDK">
@@ -75,9 +75,9 @@ export function dashboardTools(context: { userId: string }) {
   </Tab>
 </Tabs>
 
-## Add the edit tool
+## 添加 edit 工具
 
-The tool takes the dashboard's id and the change. The model reads the id from the earlier `create_dashboard` result.
+该工具接受仪表盘的 id 和要做的修改。模型会从之前 `create_dashboard` 的结果中读取 id。
 
 <Tabs items={["OpenAI SDK", "Vercel AI SDK"]}>
   <Tab value="OpenAI SDK">
@@ -126,9 +126,9 @@ export function dashboardTools(context: { userId: string }) {
   </Tab>
 </Tabs>
 
-## Add the get tool
+## 添加 get 工具
 
-The tool takes the dashboard's id and gives the model its name, its program, and whether the user can edit it. The model uses it to answer questions about a dashboard, or to plan a change to one from an earlier chat.
+该工具接受仪表盘的 id，并把它的名称、程序，以及用户能否编辑它提供给模型。模型用它来回答关于某个仪表盘的问题，或者规划对早前聊天中某个仪表盘的修改。
 
 <Tabs items={["OpenAI SDK", "Vercel AI SDK"]}>
   <Tab value="OpenAI SDK">
@@ -202,13 +202,13 @@ export function dashboardTools(context: { userId: string }) {
   </Tab>
 </Tabs>
 
-`dashboards.get()` reads as the user in `context`, so the model can only read dashboards that user can open. A dashboard that doesn't exist, or that they can't open, throws `OpenUIApiError` with status 404. Pick the fields the model needs: the full dashboard also lists who it's shared with.
+`dashboards.get()` 会以 `context` 中的用户身份读取，因此模型只能读取该用户能打开的仪表盘。不存在或该用户无法打开的仪表盘会抛出状态码为 404 的 `OpenUIApiError`。请只挑选模型需要的字段：完整的仪表盘还会列出它共享给了谁。
 
-The get tool's result isn't a dashboard response, so the chat doesn't render it. To show the dashboard too, pass its id to `LiveArtifactRenderer` as `id`.
+get 工具的结果并不是仪表盘响应，所以聊天不会渲染它。如果还想展示仪表盘本身，把它的 id 作为 `id` 传给 `LiveArtifactRenderer`。
 
-## Call the tools from the chat route
+## 在聊天路由中调用工具
 
-Pass the tools to the model with the signed-in user, and return each tool's response as its result.
+把工具连同已登录用户一起传给模型，并把每个工具的响应作为它的结果返回。
 
 <Tabs items={["OpenAI SDK", "Vercel AI SDK"]}>
   <Tab value="OpenAI SDK">
@@ -298,11 +298,11 @@ export async function POST(request: Request) {
   </Tab>
 </Tabs>
 
-The tools return as soon as the dashboard has an id, so the model replies right away while the dashboard is generated in the browser.
+这些工具在仪表盘有了 id 之后立即返回，因此模型可以马上回复，而仪表盘则在浏览器中生成。
 
-## Instruct the agent
+## 指导智能体
 
-Add guidance for the dashboard tools to the agent's system prompt:
+在智能体的系统提示词中加入针对仪表盘工具的指引：
 
 ```ts title="lib/prompt.ts"
 export const systemPrompt = `You help the team understand the store's orders, customers, and refunds.
@@ -319,11 +319,11 @@ Dashboards load their own data from these tools every time they open:
 - You can't see the data, so don't state numbers.`;
 ```
 
-Listing the data tools tells the agent what dashboards can show, so it can turn down requests outside that data.
+列出这些数据工具，可以让智能体知道仪表盘能展示什么，从而拒绝超出该数据范围的请求。
 
-## Render the tool result
+## 渲染工具结果
 
-Render each dashboard tool result with `LiveArtifactRenderer`, passing the result as `response`. See [Render a dashboard](/docs/dashboards/render) for layouts and slots.
+使用 `LiveArtifactRenderer` 渲染每个仪表盘工具结果，把结果作为 `response` 传入。布局与插槽参见[渲染仪表盘](/docs/dashboards/render)。
 
 <Tabs items={["OpenAI SDK", "Vercel AI SDK"]}>
   <Tab value="OpenAI SDK">
@@ -403,8 +403,8 @@ export function Message({ message }: { message: UIMessage }) {
   </Tab>
 </Tabs>
 
-An edit's result renders as a second card for the same dashboard. Both cards show the new version once it's ready.
+编辑的结果会渲染为同一个仪表盘的第二张卡片。新版本就绪后，两张卡片都会显示新版本。
 
-## Reload the chat
+## 重新加载聊天
 
-The tool result holds the dashboard's reference. Save it with the rest of the message, and the card renders again when the chat loads, showing the dashboard's latest version.
+工具结果保存着仪表盘的引用。把它与其余消息一起保存，聊天加载时卡片就会再次渲染，并显示仪表盘的最新版本。

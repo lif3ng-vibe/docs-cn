@@ -1,38 +1,38 @@
 ---
-title: Dashboard
-description: Find recurring OpenUI errors and inspect affected generations in Reliability Monitoring.
+title: 仪表盘
+description: 在可靠性监控中找出反复出现的 OpenUI 错误，并检查受影响的生成内容。
 ---
 
-Open the [Reliability dashboard](https://console.thesys.dev/reliability) to understand how generated interfaces behave across real requests. Tracking is automatic for Gateway generations and Autofix requests. For other generation paths, follow [Setup](/docs/reliability/installation) to connect the Observability SDK.
+打开[可靠性仪表盘](https://console.thesys.dev/reliability)，了解生成的界面在真实请求中的表现。Gateway 的生成和 Autofix 的请求会自动进行跟踪。对于其他生成路径，请按照[安装](/docs/reliability/installation)接入可观测性 SDK。
 
-Use the dashboard to answer three questions:
+用仪表盘回答三个问题：
 
-1. **How often does generation fail?** Track the share of responses with OpenUI parsing, validation, or rendering errors.
-2. **What fails repeatedly?** Group failures by error kind to identify components, schemas, prompt rules, or model choices that need attention.
-3. **Which generations were affected?** Inspect the context attached to an event so the failure can be reproduced in development.
+1. **生成失败的频率有多高**？跟踪出现 OpenUI 解析、校验或渲染错误的响应占比。
+2. **哪些错误反复出现**？按错误类型对失败分组，找出需要关注的组件、schema、提示词规则或模型选择。
+3. **哪些生成受到了影响**？查看事件附带的上下文，以便在开发环境中复现失败。
 
-## Reliability dashboard
+## 可靠性仪表盘
 
-![OpenUI Reliability dashboard showing successful requests, errors over time, and errors grouped by category](/images/observability/reliability-dashboard.png)
+![OpenUI 可靠性仪表盘，展示成功请求数、随时间变化的错误数，以及按类别分组的错误](/images/observability/reliability-dashboard.png)
 
-The dashboard summarizes the percentage of requests rendered successfully, the total number of requests, and the number of errors for the selected time period. The timeline shows when errors occurred, making spikes and changes in reliability easier to identify.
+仪表盘会汇总所选时间段内成功渲染的请求百分比、请求总数和错误数量。时间线展示错误发生的时间，便于识别可靠性的激增与变化。
 
-Errors are also grouped by category, with their share, count, and most recent occurrence. Use this breakdown to find the failure types affecting the most generations and decide what to investigate first.
+错误还会按类别分组，显示各自的占比、数量和最近一次出现的时间。利用这个分组找出影响生成最多的一批失败类型，决定先排查哪个。
 
-## Inspect an error category
+## 查看错误类别
 
-Select an error category to open a sidebar with every occurrence in the chosen time range.
+选择一个错误类别，即可打开一个侧边栏，其中列出所选时间范围内的每次出现。
 
-![Error category sidebar showing its occurrence timeline and affected renders](/images/observability/error-category-list.png)
+![错误类别侧边栏，展示其出现时间线和受影响的渲染](/images/observability/error-category-list.png)
 
-The timeline shows when the error occurred and helps reveal whether it is isolated or recurring. The list below identifies each affected render with the number of errors, related error codes, occurrence time. Use these details to narrow when the issue started occuring.
+时间线展示错误何时发生，有助于判断它是偶发还是反复出现。下方的列表会标识每个受影响的渲染，包括错误数量、相关错误代码和出现时间。利用这些细节可以缩小问题开始出现的时间范围。
 
-## Inspect a single occurrence
+## 查看单次出现
 
-Click on an error occurance to inspect the errors associated with a specific generated interface.
+点击一次错误出现（occurrence），即可检查与某个特定生成界面相关联的错误。
 
-![Error occurrence sidebar showing its timestamp, stream ID, generated output, and individual errors](/images/observability/single-error.png)
+![错误出现详情侧边栏，展示其时间戳、stream ID、生成的输出和各个错误](/images/observability/single-error.png)
 
-The detail view shows when the occurrence was recorded, and the generated OpenUI Lang that caused the failure. Each error includes a code, a readable explanation, and relevant details such as the component or statement involved.
+详情视图会展示这次出现被记录的时间，以及导致失败的生成 OpenUI Lang。每个错误都包含一个代码、一段易懂的解释，以及相关细节（例如涉及的组件或语句）。
 
-See [Improve reliability](/docs/reliability/optimizing) for a repeatable improvement loop.
+参见[提升可靠性](/docs/reliability/optimizing)，了解可重复执行的改进循环。

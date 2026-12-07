@@ -1,9 +1,9 @@
 ---
-title: Edit a dashboard
-description: Change a saved dashboard in place with dashboards.edit.
+title: 编辑仪表盘
+description: 使用 dashboards.edit 就地修改已保存的仪表盘。
 ---
 
-`dashboards.edit()` changes a saved dashboard from a prompt that describes the change. It patches only the parts the prompt describes, and the rest of the dashboard stays as it is.
+`dashboards.edit()` 根据一段描述本次修改的提示词来修改已保存的仪表盘。它只修改提示词所描述的部分，仪表盘其余部分保持原样。
 
 ```ts
 import { dashboards } from "@/lib/openui";
@@ -18,34 +18,34 @@ const response = await dashboards.edit(
 );
 ```
 
-| Parameter | Description                                |
-| --------- | ------------------------------------------ |
-| `id`      | The dashboard's id.                        |
-| `prompt`  | The change to make, and any data it needs. |
+| 参数      | 说明                                   |
+| --------- | -------------------------------------- |
+| `id`      | 仪表盘的 id。                          |
+| `prompt`  | 要做的修改，以及修改所需的任何数据。   |
 
-Only the dashboard's owner, and users it's [shared with](/docs/dashboards/sharing) to edit, can edit it. `context` says who's asking: `userId`, plus `groupIds` if you share with groups.
+只有仪表盘的所有者，以及被[共享](/docs/dashboards/sharing)了编辑权限的用户，才能编辑它。`context` 表明是谁在发起请求：即 `userId`，如果与组共享则还包括 `groupIds`。
 
-`edit` resolves with a response, like [`create`](/docs/dashboards/generate#the-response). Return it as the tool result, or pass it to the renderer.
+`edit` 与 [`create`](/docs/dashboards/generate#the-response) 一样，会返回一个响应。把它作为工具结果返回，或者传给渲染器。
 
-A dashboard takes one edit at a time. While it's being created or edited, another `edit` is rejected, not queued: it throws an `OpenUIApiError` with `status` 409. Return the error's message to the model, so it can ask the user to try again. An edit that stops partway frees the dashboard within 5 minutes.
+一个仪表盘同一时间只能接受一次编辑。在它正在创建或编辑期间，另一个 `edit` 会被直接拒绝而不是排队：它会抛出 `status` 为 409 的 `OpenUIApiError`。请把错误信息返回给模型，让它提示用户重试。中途停止的编辑会在 5 分钟内释放该仪表盘。
 
-## Get the id
+## 获取 id
 
-The id comes from one of two places:
+id 来自以下两处之一：
 
-- **The tool result:** In a chat, the model reads the id from the earlier `create_dashboard` result and passes it to `edit_dashboard`. See [Add to your agent](/docs/dashboards/add-to-your-agent#add-the-edit-tool).
-- **The list:** Each item from [`useArtifactList`](/docs/dashboards/list) has an `id`.
+- **工具结果**：在聊天中，模型会从之前的 `create_dashboard` 结果里读取 id，再传给 `edit_dashboard`。参见[添加到你的智能体](/docs/dashboards/add-to-your-agent#add-the-edit-tool)。
+- **列表**：[`useArtifactList`](/docs/dashboards/list) 返回的每一项都带有 `id`。
 
-## Write the prompt
+## 编写提示词
 
-The model applies the change to the saved dashboard, so describe only what changes:
+模型会把修改应用到已保存的仪表盘上，所以只需描述变化的部分：
 
-- "Add a table of failed payments below the chart."
-- "Switch the revenue chart to weekly totals."
-- "Remove the refunds section."
+- “在图表下方添加一个支付失败记录表格。”
+- “把收入图表切换为每周合计。”
+- “移除退款区块。”
 
-## What the user sees
+## 用户看到什么
 
-1. The open dashboard stays on screen.
-2. When the new version is ready, every renderer showing the dashboard switches to it, including renderers opened from the list.
-3. The dashboard loads its data again for the new version.
+1. 打开中的仪表盘仍停留在屏幕上。
+2. 新版本就绪后，所有正在展示该仪表盘的渲染器都会切换过去，包括从列表中打开的渲染器。
+3. 仪表盘会为新版本重新加载数据。

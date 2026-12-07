@@ -1,19 +1,19 @@
 ---
-title: Setup
-description: Enable reliability tracking through Gateway, Autofix, or the Observability SDK.
+title: 安装
+description: 通过 Gateway、Autofix 或可观测性 SDK 启用可靠性跟踪。
 ---
 
-## Using Gateway or Autofix
+## 使用 Gateway 或 Autofix
 
-Reliability tracking is automatically enabled for generations through [Gateway](/docs/gateway) and requests sent to [Autofix](/docs/autofix). Open the [Reliability dashboard](https://console.thesys.dev/reliability) to inspect those requests. No SDK installation is required for this tracking.
+通过 [Gateway](/docs/gateway) 进行的生成和发送到 [Autofix](/docs/autofix) 的请求会自动启用可靠性跟踪。打开[可靠性仪表盘](https://console.thesys.dev/reliability)即可查看这些请求。这种跟踪无需安装 SDK。
 
-## Using your own model integration
+## 使用自有模型集成
 
-If you use neither Gateway nor Autofix, install `@openuidev/observability-cloud` in the application that renders OpenUI interfaces. The Observability SDK sends supported runtime telemetry to Reliability Monitoring.
+如果 Gateway 和 Autofix 你都没有使用，请在渲染 OpenUI 界面的应用中安装 `@openuidev/observability-cloud`。可观测性 SDK（Observability SDK）会把支持的运行时遥测数据发送到可靠性监控。
 
-You can also use the SDK alongside Gateway or Autofix to capture supported parsing and rendering signals from your application.
+你也可以在 Gateway 或 Autofix 之外同时使用该 SDK，从应用中捕获受支持的解析与渲染信号。
 
-### 1. Install the SDK
+### 1. 安装 SDK
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm add @openuidev/observability-cloud
@@ -31,13 +31,13 @@ yarn add @openuidev/observability-cloud
 npm install @openuidev/observability-cloud
 ```
 
-### 2. Create a client key
+### 2. 创建客户端密钥
 
-Create a client API key in the [Thesys Console](https://console.thesys.dev/client-api-keys). Client keys are intended for application runtime telemetry; do not substitute a Gateway server API key.
+在 [Thesys Console](https://console.thesys.dev/client-api-keys) 中创建一个客户端 API 密钥。客户端密钥用于应用运行时遥测；不要用 Gateway 服务器 API 密钥代替。
 
-### 3. Initialize once
+### 3. 初始化一次
 
-Initialize the SDK at the root of the application before rendering OpenUI responses:
+在应用根目录、渲染 OpenUI 响应之前初始化 SDK：
 
 ```ts
 import * as Observability from "@openuidev/observability-cloud";
@@ -47,6 +47,6 @@ Observability.init({
 });
 ```
 
-Deploy the application and exercise representative generative UI flows. Runtime errors will begin appearing in the Console's reliability views.
+部署应用，并实际运行有代表性的生成式 UI（generative UI）流程。运行时错误就会开始出现在 Console 的可靠性视图中。
 
-Continue with [Dashboard](/docs/reliability/dashboard) to interpret the data.
+继续阅读[仪表盘](/docs/reliability/dashboard)一文，了解如何解读这些数据。

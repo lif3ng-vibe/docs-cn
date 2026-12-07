@@ -1,30 +1,30 @@
 ---
-title: Improve reliability
-description: Turn recurring runtime errors into focused improvements to components, prompts, and model selection.
+title: 提升可靠性
+description: 把反复出现的运行时错误转化为对组件、提示词和模型选择的针对性改进。
 ---
 
-Use Reliability Monitoring as a feedback loop. Choose a focused change based on recurring production errors, then verify the result against the same signal.
+把可靠性监控当作一个反馈循环：根据生产环境中反复出现的错误选定一个聚焦的改动，再用同一指标验证结果。
 
-## 1. Find a repeated failure
+## 1. 找出重复出现的失败
 
-Prioritize high-frequency errors and failures that make the interface unusable. Record the event kind, affected component or statement, model, and a representative request.
+优先处理高频错误，以及会让界面不可用的失败。记录事件类型、受影响的组件或语句、模型，以及一个有代表性的请求。
 
-## 2. Reproduce it locally
+## 2. 在本地复现
 
-Copy the affected OpenUI Lang into [OpenUI Debug](/debug) or replay the request in a test environment with the same component library. A reproducible failure is easier to classify than a dashboard symptom.
+把受影响的 OpenUI Lang 复制到 [OpenUI Debug](/debug)，或在装有相同组件库的测试环境中重放该请求。可复现的失败比仪表盘上的症状更容易归类。
 
-## 3. Change the right layer
+## 3. 改动正确的层
 
-| Failure pattern                                | First intervention                                                                    |
+| 失败模式                                       | 首选干预手段                                                                          |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Model invents a component or property          | Clarify names, descriptions, and schemas.                                             |
-| Model repeatedly chooses the wrong composition | Add a focused rule or valid example to the system prompt.                             |
-| One model fails much more often                | Evaluate a different model against the same request set.                              |
-| Valid output fails in the browser              | Fix the component renderer or application integration.                                |
-| Provider availability interrupts streams       | Review [Gateway fallbacks](/docs/gateway/reliability#recover-from-provider-failures). |
+| 模型凭空发明组件或属性                         | 澄清名称、描述和 schema。                                                             |
+| 模型反复选择错误的组合方式                     | 在系统提示词中加入一条聚焦的规则或有效示例。                                          |
+| 某个模型的失败率高得多                         | 用同一组请求评估其他模型。                                                            |
+| 输出有效但在浏览器中失败                       | 修复组件渲染器或应用集成。                                                            |
+| 提供商可用性导致流式输出中断                   | 查看 [Gateway 回退](/docs/gateway/reliability#recover-from-provider-failures)。       |
 
-## 4. Verify the change
+## 4. 验证改动
 
-Deploy one focused change and compare the same error group over a meaningful traffic window. Watch for new error kinds rather than assuming a lower count means the underlying problem is gone.
+部署一个聚焦的改动，然后在一个有意义的流量窗口内对比同一错误组。要留意新的错误类型，而不要以为错误数量下降就意味着根本问题已经解决。
 
-For broader design guidance, see [OpenUI Lang Reliability](/docs/openui-lang/reliability).
+如需更广泛的设计指导，参见 [OpenUI Lang 可靠性](/docs/openui-lang/reliability)。

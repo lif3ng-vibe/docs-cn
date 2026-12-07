@@ -1,18 +1,18 @@
 ---
-title: Overview
-description: Live dashboards that an agent generates from a prompt and that load fresh data every time they open.
+title: 概览
+description: 由智能体根据提示词生成、每次打开都会加载最新数据的实时仪表盘。
 hideFooter: true
 ---
 
-Dashboards are live artifacts, like [Claude's live artifacts](https://support.claude.com/en/articles/14729249): the agent builds one once, and the user reopens, filters, and refreshes it without another model call. OpenUI provides APIs to generate them in your own agentic application.
+仪表盘是实时工件（live artifacts），类似 [Claude 的实时工件](https://support.claude.com/en/articles/14729249)：智能体只需构建一次，用户即可重新打开、筛选和刷新，无需再次调用模型。OpenUI 提供相关 API，让你在自己的智能体应用中生成仪表盘。
 
-For example, the request "compare weekly npm downloads for react, vue, and svelte over the last 6 months" produces a dashboard with a chart and a table. Each time it opens, it calls the npm downloads tool again and shows the latest numbers.
+例如，请求“比较 react、vue 和 svelte 过去 6 个月的每周 npm 下载量”会生成一个包含图表和表格的仪表盘。每次打开时，它都会重新调用 npm 下载量工具，并显示最新数字。
 
 <div className="not-prose my-6 overflow-hidden rounded-xl border border-fd-border">
   <LazyVideo
     src="/docs-cn/openui/videos/dashboards/openui-dashboards.mp4"
     poster="/docs-cn/openui/videos/dashboards/openui-dashboards-poster.jpg"
-    aria-label="An agent building a live dashboard from a chat request"
+    aria-label="智能体根据聊天请求构建实时仪表盘"
     autoPlay
     muted
     loop
@@ -24,68 +24,68 @@ For example, the request "compare weekly npm downloads for react, vue, and svelt
 
 <p>
   <a href="https://www.openui.com/demo/sales-dashboard" target="_blank" rel="noopener noreferrer">
-    Try the live demo →
+    试用在线演示 →
   </a>
 </p>
 
-## Use cases
+## 用例
 
-- **Analytics inside a product:** A user asks about data in their own account and gets a dashboard built from the product's components. For example, "orders and refunds by day for the last 30 days, with a status filter".
-- **Operations and support:** For example, "tickets missing SLA this week, by queue and priority".
-- **Finance and planning:** For example, "spend against budget this quarter, by team".
-- **Developer tools:** For example, "weekly npm downloads and GitHub stars for react, vue, and svelte", as in the [Quick Start](/docs/dashboards/quickstart) app.
+- **产品内分析**：用户询问自己账户中的数据，即可得到一个用产品自身组件构建的仪表盘。例如“过去 30 天按天统计的订单与退款，带状态筛选器”。
+- **运营与支持**：例如“本周按队列和优先级统计超出 SLA 的工单”。
+- **财务与规划**：例如“本季度按团队统计的预算支出对比”。
+- **开发者工具**：例如“react、vue 和 svelte 的每周 npm 下载量与 GitHub star 数”，[快速开始](/docs/dashboards/quickstart)中的示例应用就是这样。
 
-## Get started
+## 开始使用
 
 <Cards>
-  <Card title="Quick Start" href="/docs/dashboards/quickstart">
-    Run the example and try prompts that create and edit dashboards.
+  <Card title="快速开始" href="/docs/dashboards/quickstart">
+    运行示例应用，试用创建和编辑仪表盘的提示词。
   </Card>
-  <Card title="How it works" href="/docs/dashboards/how-it-works">
-    Follow a dashboard from the chat message to its live data.
+  <Card title="工作原理" href="/docs/dashboards/how-it-works">
+    跟踪一个仪表盘从聊天消息到实时数据的完整过程。
   </Card>
 </Cards>
 
-Create and run a chat app whose agent builds dashboards about npm packages and GitHub repositories. The command generates an API key and starts the dev server:
+创建并运行一个聊天应用，其中的智能体会构建关于 npm 包和 GitHub 仓库的仪表盘。该命令会生成 API 密钥并启动开发服务器：
 
 ```bash
 npx @openuidev/cli@latest create --example assistant-ui-dashboards
 ```
 
-## Features
+## 功能特性
 
-### Live data
+### 实时数据
 
-Each time a dashboard opens, it loads its numbers through your data tools, so it always shows the current state of the data. For example, a dashboard of yesterday's orders shows today's orders when it's opened tomorrow.
+仪表盘每次打开时都会通过你的数据工具加载数字，因此始终展示数据的最新状态。例如，一个展示昨日订单的仪表盘，在明天打开时会显示今天的订单。
 
-### Auto-refresh
+### 自动刷新
 
-A dashboard can reload its data on an interval while it's open, such as every 30 seconds. Only the data reloads: the layout stays the same and no model is called. For example, a support queue dashboard refreshes its open tickets every minute.
+仪表盘打开期间可以按固定间隔重新加载数据，例如每 30 秒一次。只有数据会重新加载：布局保持不变，也不会调用模型。例如，一个客服队列仪表盘每分钟刷新一次未结工单。
 
-### Computed fields
+### 计算字段
 
-A generated script derives new metrics from the results of your data tools. The script runs in OpenUI's [JS interpreter](/docs/dashboards/security#the-js-interpreter), which has no network or file access, and can call only your data tools. For example, a dashboard can group customers by age range from a tool that returns each customer's birth date, without a new endpoint.
+生成的脚本可以从数据工具的结果中派生新指标。该脚本运行在 OpenUI 的 [JS 解释器](/docs/dashboards/security#the-js-interpreter)中，无法访问网络或文件，只能调用你的数据工具。例如，仪表盘可以基于一个返回客户出生日期的工具，按年龄段对客户分组，而无需新增接口。
 
-### Interactive filters
+### 交互式筛选器
 
-Filters, date ranges, and refresh buttons load new data into the same layout. The user explores the data without another prompt, and no model is called. For example, changing a status filter from "all" to "refunded" reloads the table and the chart with refunded orders only.
+筛选器、日期范围和刷新按钮会把新数据加载进同一布局。用户无需再次输入提示词即可探索数据，也不会调用模型。例如，把状态筛选器从“全部”改为“已退款”，表格和图表就只会重新加载已退款的订单。
 
-### Prebuilt and custom components
+### 预置与自定义组件
 
-A dashboard renders only with the component library passed in, so it uses the same charts, tables, and filters as the rest of the app. The prebuilt dashboard library works without any setup. Moving to your design system's components later changes the library, not the integration.
+仪表盘只用传入的组件库进行渲染，因此它使用的图表、表格和筛选器与应用其余部分完全一致。预置的仪表盘组件库无需任何配置即可使用。之后迁移到你的设计系统组件时，只需更换组件库，集成方式不变。
 
-### Incremental edits
+### 增量编辑
 
-A follow-up request patches only the parts of the dashboard it describes. The rest of the layout, its filters, and its queries stay as they are. For example, "add a pie chart of revenue by payment method" adds the chart without rebuilding the dashboard around it.
+后续请求只修改它所描述的那部分仪表盘，其余布局、筛选器和查询都保持原样。例如，“添加一个按支付方式统计收入的饼图”只会加入该图表，而不会重建整个仪表盘。
 
-### Validated output
+### 输出校验
 
-The model runs each query on your real data before it writes the dashboard. The output is checked against the component library as it's generated, queries and scripts are checked against your tools, and the finished dashboard is replayed on the real data before it's saved. Problems, such as an unknown component or a field the data doesn't have, are repaired. See [How a dashboard is built](/docs/dashboards/how-it-works#how-a-dashboard-is-built).
+模型在写出仪表盘之前，会先在真实数据上运行每一条查询。输出生成时会对照组件库进行检查，查询和脚本会对照你的工具进行检查，完成的仪表盘在保存之前还会在真实数据上重放。发现的问题——比如未知组件或数据中不存在的字段——都会被自动修复。参见[仪表盘的构建过程](/docs/dashboards/how-it-works#how-a-dashboard-is-built)。
 
-### Hundreds of models
+### 数百个模型
 
-Dashboards can be built and edited by hundreds of models from providers such as Anthropic, OpenAI, and Google. `google/gemini-4-neon-free` is recommended for building dashboards. See the [model list](/docs/gateway/models).
+仪表盘可由来自 Anthropic、OpenAI、Google 等提供商的数百个模型构建和编辑。构建仪表盘推荐使用 `google/gemini-4-neon-free`。参见[模型列表](/docs/gateway/models)。
 
-### MCP servers
+### MCP 服务器
 
-Dashboards can use APIs from MCP servers, next to the tools defined in code. For example, a dashboard can combine orders from an internal API with issues from the GitHub MCP server.
+除了代码中定义的工具，仪表盘还可以使用来自 MCP 服务器的 API。例如，一个仪表盘可以把内部 API 的订单与 GitHub MCP 服务器上的 issue 合并在一起。

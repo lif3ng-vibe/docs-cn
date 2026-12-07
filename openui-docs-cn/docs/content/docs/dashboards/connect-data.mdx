@@ -1,24 +1,24 @@
 ---
-title: Connect data
-description: Define the data tools dashboards call, connect MCP servers, and run queries through an interpreter route.
+title: 连接数据
+description: 定义仪表盘调用的数据工具、连接 MCP 服务器，并通过解释器路由运行查询。
 ---
 
-A dashboard loads its data through data tools: functions on your server that return JSON. When it builds the dashboard, the model sees each tool's description, arguments, and an example output, and [calls the tools](/docs/dashboards/how-it-works#how-a-dashboard-is-built) to see their real results. The browser runs the tools through an interpreter route on your server every time the dashboard opens.
+仪表盘通过数据工具加载数据：数据工具是你的服务器上返回 JSON 的函数。构建仪表盘时，模型会看到每个工具的描述、参数和一个示例输出，并[调用这些工具](/docs/dashboards/how-it-works#how-a-dashboard-is-built)查看真实结果。仪表盘每次打开时，浏览器都会通过你服务器上的解释器路由运行这些工具。
 
-To derive data, the model can also write a script that calls several tools and combines their results. Scripts run in the [OpenUI JS interpreter](/docs/dashboards/security#the-js-interpreter) and can only call the tools passed to `defineDashboard`.
+为了派生数据，模型还可以写一个脚本，调用多个工具并组合它们的结果。脚本运行在 [OpenUI JS 解释器](/docs/dashboards/security#the-js-interpreter)中，只能调用传给 `defineDashboard` 的工具。
 
-## Define a data tool
+## 定义数据工具
 
-A data tool has four fields:
+数据工具有四个字段：
 
-| Field         | Description                                                                              |
+| 字段          | 描述                                                                                     |
 | ------------- | ---------------------------------------------------------------------------------------- |
-| `description` | What the tool returns and when to use it.                                                |
-| `parameters`  | A JSON Schema for the arguments.                                                         |
-| `output`      | An example result. The model plans its queries from its shape. It's never shown as data. |
-| `execute`     | `(args, context, { signal })`, which returns the result. Runs on your server.            |
+| `description` | 工具返回什么，以及何时使用它。                                                           |
+| `parameters`  | 参数的 JSON Schema。                                                                     |
+| `output`      | 示例结果。模型根据它的结构规划查询。它绝不会作为数据展示。                               |
+| `execute`     | `(args, context, { signal })`，返回结果。在你的服务器上运行。                            |
 
-For example, a tool that returns orders per day:
+例如，一个返回每天订单数的工具：
 
 ```ts title="lib/data.ts"
 import type { DataTool } from "@openuidev/server";
@@ -47,7 +47,7 @@ export const dataTools: Record<string, DataTool> = {
 };
 ```
 
-Pass the tools to `defineDashboard`:
+把工具传给 `defineDashboard`：
 
 ```ts title="lib/openui.ts"
 export const dashboards = openui.defineDashboard({
@@ -57,17 +57,17 @@ export const dashboards = openui.defineDashboard({
 });
 ```
 
-### Guidelines
+### 编写准则
 
-- **Match `output` to the real shape:** Include the same nesting and field names. The model plans its queries from the example, and the build [checks them](/docs/dashboards/how-it-works#how-a-dashboard-is-built) against the real result, so a mismatch costs a repair. A query on a tool the build didn't call, such as with `maxToolRounds: 0`, isn't checked at all, and the example is all the model has.
-- **Read arguments leniently:** A filter nobody has picked yet arrives as `""` or `null`. Treat those as unset, and clamp limits instead of rejecting them.
-- **Return only what the dashboard needs:** Results go to the browser as is, and to the model while a dashboard is built.
-- **Honor `signal`:** It aborts when the dashboard's request ends or the time budget runs out.
-- **Prefer read-only tools:** The model calls tools while it builds, a dashboard runs its queries on every view, and scripts can call any tool in the list. None of these asks the user first.
+- **让 `output` 匹配真实结构**：包含同样的嵌套层级和字段名。模型根据示例规划查询，构建过程会[对照](/docs/dashboards/how-it-works#how-a-dashboard-is-built)真实结果检查这些查询，因此不匹配就要付出一次修复的代价。如果构建过程没有调用某个工具（例如设置了 `maxToolRounds: 0`），那么针对它的查询完全不会被检查，此时示例就是模型的全部依据。
+- **宽容地读取参数**：还没被用户选过的筛选器会以 `""` 或 `null` 传入。把这些当作未设置处理，对限制值做钳制而不是直接拒绝。
+- **只返回仪表盘需要的内容**：结果会原样发到浏览器，构建期间也会发给模型。
+- **遵守 `signal`**：当仪表盘的请求结束或时间预算耗尽时，它会中止执行。
+- **优先提供只读工具**：模型构建时会调用工具，仪表盘每次展示都会运行查询，脚本则可以调用列表中的任何工具。这些都不会先征求用户同意。
 
-## Use the context
+## 使用 context
 
-`execute` receives the `context` unchanged: the one passed to `create` or `edit` while a dashboard is built, and the one passed to the interpreter when it opens. Use it to return only the data the signed-in user may see:
+`execute` 原样收到 `context`：构建期间是传给 `create` 或 `edit` 的那个，仪表盘打开时则是传给解释器的那个。用它只返回登录用户有权看到的数据：
 
 ```ts
 execute: async (args, context, { signal }) => {
@@ -76,7 +76,7 @@ execute: async (args, context, { signal }) => {
 },
 ```
 
-Type the context with a generic so the fields are checked:
+用泛型为 context 标注类型，以便对字段做检查：
 
 ```ts
 type Context = { userId: string; accountId: string };
@@ -86,9 +86,9 @@ export const dataTools: Record<string, DataTool<Context>> = {/* … */};
 export const dashboards = openui.defineDashboard<Context>({/* … */});
 ```
 
-## MCP servers
+## MCP 服务器
 
-`mcp` offers an MCP server's tools to dashboards alongside, or instead of, your own. Pass a connected client, such as `Client` from `@modelcontextprotocol/sdk`:
+`mcp` 可以把 MCP 服务器的工具提供给仪表盘，与你的工具并存，也可以取代它们。传入一个已连接的客户端，例如 `@modelcontextprotocol/sdk` 的 `Client`：
 
 ```ts title="lib/openui.ts"
 export const dashboards = openui.defineDashboard({
@@ -104,20 +104,20 @@ export const dashboards = openui.defineDashboard({
 });
 ```
 
-The server's tools are listed on first use. By default, only the tools it marks read-only (`readOnlyHint`) are offered.
+服务器的工具会在首次使用时列出。默认只提供它标记为只读的工具（`readOnlyHint`）。
 
-| Option    | Description                                                                                   |
+| 选项      | 描述                                                                                          |
 | --------- | --------------------------------------------------------------------------------------------- |
-| `client`  | The MCP client.                                                                               |
-| `include` | Tool names, or a filter function, to offer instead of the read-only default.                  |
-| `outputs` | Example outputs by tool name, so the model knows the shape of each result.                    |
-| `connect` | `(context) => client`, for a client with the signed-in user's credentials. Default: `client`. |
+| `client`  | MCP 客户端。                                                                                  |
+| `include` | 工具名称或过滤函数，用来取代默认的只读工具集。                                                |
+| `outputs` | 按工具名称给出的示例输出，让模型了解每个结果的结构。                                          |
+| `connect` | `(context) => client`，用于携带登录用户凭证的客户端。默认值：`client`。                       |
 
-Pass an array to connect several servers. Optional arguments that arrive as `""` or `null` are left out before the call, since MCP servers validate strictly.
+传入数组即可连接多个服务器。形如 `""` 或 `null` 的可选参数会在调用前被剔除，因为 MCP 服务器的校验很严格。
 
-## Add the interpreter route
+## 添加解释器路由
 
-The renderer sends each of the dashboard's data requests to an interpreter route as a POST request. The route passes the request to `dashboards.interpreter.execute()` with the signed-in user, and returns `{ result }`:
+渲染器把仪表盘的每个数据请求都以 POST 请求发给解释器路由。该路由把请求连同登录用户一起传给 `dashboards.interpreter.execute()`，并返回 `{ result }`：
 
 ```ts title="app/api/interpreter/route.ts"
 import { OpenUIApiError, ToolExecutionError } from "@openuidev/server";
@@ -150,11 +150,11 @@ export async function POST(request: Request) {
 }
 ```
 
-`execute` runs the named data tool directly. When the name is a generated script, it runs the script in the [OpenUI JS interpreter](/docs/dashboards/security#the-js-interpreter). The script calls your tools on this server through the same handlers. Scripts run only for users who can open the dashboard: its owner, and anyone it's [shared with](/docs/dashboards/sharing). Your tools get the viewer's `context`, so each user sees their own data.
+`execute` 直接运行指定名称的数据工具。当名称是生成的脚本时，它会在 [OpenUI JS 解释器](/docs/dashboards/security#the-js-interpreter)中运行该脚本，脚本通过相同的处理器在这台服务器上调用你的工具。脚本只对能打开该仪表盘的用户运行：即所有者，以及被[共享](/docs/dashboards/sharing)给的用户。你的工具会拿到查看者的 `context`，因此每个用户看到的是自己的数据。
 
-| Option      | Description                                                  |
-| ----------- | ------------------------------------------------------------ |
-| `signal`    | Cancels the call.                                            |
-| `timeoutMs` | The total time budget, including your tools. Default: 60000. |
+| 选项        | 描述                                                          |
+| ----------- | ------------------------------------------------------------- |
+| `signal`    | 取消调用。                                                    |
+| `timeoutMs` | 总时间预算，包含你的工具的耗时。默认值：60000。               |
 
-Errors keep a stable `code`, such as `tool_not_found` or `tool_timeout`, and an HTTP `status`. The renderer shows the message in the dashboard's error slot.
+错误带有稳定的 `code`（例如 `tool_not_found` 或 `tool_timeout`）和 HTTP `status`。渲染器会把消息显示在仪表盘的错误槽位中。

@@ -1,9 +1,9 @@
 ---
-title: Define dashboards
-description: Choose the component library, the model, and the data tools that every dashboard is built from.
+title: 定义仪表盘
+description: 选择构成每个仪表盘的组件库、模型和数据工具。
 ---
 
-`openui.defineDashboard()` sets up how every dashboard in the app is built: the components it's made of, the model that builds it, and the data tools it can call. It returns an object with `create`, `edit`, `get`, and `interpreter`, which the rest of the integration uses.
+`openui.defineDashboard()` 用于设定应用中每个仪表盘的构建方式：由哪些组件构成、由哪个模型构建、可以调用哪些数据工具。它返回一个包含 `create`、`edit`、`get` 和 `interpreter` 的对象，集成的其余部分都会用到。
 
 ```ts title="lib/openui.ts"
 import { promptOptions } from "@openuidev/dashboard-library";
@@ -25,45 +25,45 @@ export const dashboards = openui.defineDashboard({
 });
 ```
 
-Define it once and import `dashboards` wherever the app creates, edits, or loads dashboards.
+只需定义一次，应用中创建、编辑或加载仪表盘的地方都导入 `dashboards` 即可。
 
-| Option          | Description                                                                                                                                    |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `library`       | The component library's spec. See [Component library](#component-library).                                                                     |
-| `model`         | The model that builds and edits dashboards, as `provider/model`. Recommended: `google/gemini-4-neon-free`. See [Models](/docs/gateway/models). |
-| `tools`         | Your data tools. See [Connect data](/docs/dashboards/connect-data).                                                                            |
-| `mcp`           | One or more MCP servers whose tools dashboards can call. See [Connect data](/docs/dashboards/connect-data#mcp-servers).                        |
-| `promptOptions` | `preamble`, `examples`, and `additionalRules` added to the prompt the model builds dashboards from.                                            |
+| 选项            | 描述                                                                           |
+| --------------- | ------------------------------------------------------------------------------ |
+| `library`       | 组件库的 spec。参见[组件库](#component-library)。                              |
+| `model`         | 构建和编辑仪表盘的模型，格式为 `provider/model`。推荐：`google/gemini-4-neon-free`。参见[模型](/docs/gateway/models)。 |
+| `tools`         | 你的数据工具。参见[连接数据](/docs/dashboards/connect-data)。                  |
+| `mcp`           | 一个或多个 MCP 服务器，仪表盘可以调用其工具。参见[连接数据](/docs/dashboards/connect-data#mcp-servers)。 |
+| `promptOptions` | 追加到模型构建仪表盘所用提示词中的 `preamble`、`examples` 和 `additionalRules`。 |
 
-`tools`, `mcp`, or both are required.
+`tools` 和 `mcp` 至少需要其一。
 
-## Component library
+## 组件库
 
-`@openuidev/dashboard-library` is a prebuilt component library for dashboards: layout, cards, metrics, charts, tables, and filters.
+`@openuidev/dashboard-library` 是一个预置的仪表盘组件库：包含布局、卡片、指标、图表、表格和筛选器。
 
-The server builds dashboards from the library's spec, a JSON description of its components. The browser renders them with the library itself.
+服务端根据组件库的 spec（对其组件的 JSON 描述）构建仪表盘，浏览器则用组件库本身渲染它们。
 
-### Generate the spec
+### 生成 spec
 
-Install the library:
+安装组件库：
 
 ```bash
 npm install @openuidev/dashboard-library
 ```
 
-Re-export it from a file in your app:
+从应用中的一个文件重新导出它：
 
 ```ts title="lib/dashboard-library.ts"
 export { library } from "@openuidev/dashboard-library";
 ```
 
-Generate the spec from that file:
+从该文件生成 spec：
 
 ```bash
 npx @openuidev/cli generate lib/dashboard-library.ts --spec --out generated/spec.json
 ```
 
-Run this before `dev` and `build`, for example as a `predev` and `prebuild` script, so the spec matches the installed library:
+在 `dev` 和 `build` 之前运行该命令，比如配置成 `predev` 和 `prebuild` 脚本，以保证 spec 与安装的组件库一致：
 
 ```json title="package.json"
 {
@@ -75,24 +75,24 @@ Run this before `dev` and `build`, for example as a `predev` and `prebuild` scri
 }
 ```
 
-Passing the JSON spec keeps the React components out of the server. `library.toSpec()` returns the same spec when importing the library on the server is fine.
+传入 JSON spec 可以避免把 React 组件引入服务端。如果可以在服务端导入组件库，`library.toSpec()` 也会返回相同的 spec。
 
-## Prompt options
+## 提示词选项
 
-`promptOptions` adds to the prompt the model builds dashboards from:
+`promptOptions` 会追加到模型构建仪表盘所用的提示词中：
 
-- `preamble`: what the dashboards are about, such as the domain and where its data comes from.
-- `examples`: example dashboards in OpenUI Lang. `@openuidev/dashboard-library` exports a set as `promptOptions.examples`.
-- `additionalRules`: extra rules for the model. The library exports its own as `promptOptions.additionalRules`.
+- `preamble`：仪表盘的主题，比如业务领域及其数据来源。
+- `examples`：以 OpenUI Lang 编写的示例仪表盘。`@openuidev/dashboard-library` 导出了一组，即 `promptOptions.examples`。
+- `additionalRules`：给模型的附加规则。组件库导出了自己的规则，即 `promptOptions.additionalRules`。
 
-Describe the domain in the `preamble`, and keep the library's examples and rules unless the dashboards need a different style.
+在 `preamble` 中描述业务领域；除非仪表盘需要不同的风格，否则保留组件库自带的示例和规则。
 
-## Bring your own library
+## 自带组件库
 
-Any OpenUI library can build dashboards. Generate its spec the same way and pass it as `library`:
+任何 OpenUI 组件库都可以构建仪表盘。用同样的方式生成其 spec，并作为 `library` 传入：
 
 ```bash
 npx @openuidev/cli generate lib/my-library.ts --spec --out generated/spec.json
 ```
 
-The browser must render with the same library the spec came from. See [Defining components](/docs/openui-lang/defining-components) for building a library.
+浏览器必须使用与 spec 来源相同的组件库进行渲染。构建组件库参见[定义组件](/docs/openui-lang/defining-components)。

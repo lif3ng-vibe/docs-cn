@@ -1,73 +1,73 @@
 ---
-title: Security
-description: What runs in the browser, where scripts run, and what data the model sees.
+title: 安全
+description: 浏览器里运行什么、脚本在哪里运行，以及模型能看到哪些数据。
 ---
 
-A model writes each dashboard, your users open it, and it loads data from your server. This page covers what runs where, and which data leaves your server.
+每个仪表盘都由模型写出，由你的用户打开，并从你的服务器加载数据。本页说明什么运行在哪里，以及哪些数据会离开你的服务器。
 
-## No generated code runs in the browser
+## 浏览器中不运行任何生成代码
 
-The model writes dashboards in [OpenUI Lang](/docs/openui-lang/overview), which has no HTML or JavaScript. The renderer only draws your components, runs OpenUI Lang's built-in functions, and calls your data tools. Anything else is an error. For example, a dashboard can't add a `<script>` tag, load another site, or call `fetch`.
+模型用 [OpenUI Lang](/docs/openui-lang/overview) 编写仪表盘，其中没有 HTML 或 JavaScript。渲染器只绘制你的组件、运行 OpenUI Lang 的内置函数，并调用你的数据工具。除此之外的一切都是错误。例如，仪表盘不能添加 `<script>` 标签、加载其他站点，也不能调用 `fetch`。
 
-## The JS interpreter
+## JS 解释器
 
-Some data has to be computed, such as revenue per customer from orders and customers. For that, the model writes a JavaScript script, and OpenUI runs it in its JS interpreter:
+有些数据必须经过计算，比如根据订单和客户算出每个客户的收入。为此，模型会写一个 JavaScript 脚本，OpenUI 在其 JS 解释器中运行它：
 
-- **A new VM each time:** Each run starts in a fresh QuickJS virtual machine, built on WebAssembly. Nothing carries over between runs or users.
-- **No network or files:** A script can't call `fetch`, open files, or use Node.js.
-- **Only your data tools:** A script gets data only from your data tools. Each call runs on your server with the viewer's `context`.
-- **Limits:** A run stops with an error if it uses too much memory or time, calls too many tools, or returns too much data. The dashboard shows the error.
+- **每次都是新 VM**：每次运行都从全新的 QuickJS 虚拟机开始，该虚拟机构建于 WebAssembly 之上。运行之间、用户之间不会残留任何状态。
+- **无网络、无文件**：脚本不能调用 `fetch`、打开文件，也不能使用 Node.js。
+- **只能用你的数据工具**：脚本只能从你的数据工具获取数据。每次调用都在你的服务器上运行，携带查看者的 `context`。
+- **资源限制**：如果运行占用过多内存或时间、调用过多工具，或返回过多数据，就会报错终止。仪表盘会显示该错误。
 
-## Scripts never reach the browser
+## 脚本永远不会进入浏览器
 
-The browser gets only the dashboard's OpenUI Lang. Scripts stay in OpenUI. To run one, the renderer sends its name to your server, your server passes it to OpenUI, and OpenUI runs it.
+浏览器只拿到仪表盘的 OpenUI Lang，脚本始终留在 OpenUI 侧。要运行某个脚本时，渲染器把脚本名称发给你的服务器，你的服务器把它传给 OpenUI，由 OpenUI 运行。
 
-Only users who can open the dashboard can run its scripts: the owner, and anyone it's [shared with](/docs/dashboards/sharing).
+只有能打开该仪表盘的用户才能运行它的脚本：即所有者，以及被[共享](/docs/dashboards/sharing)给的用户。
 
-## Your data tools
+## 你的数据工具
 
-Treat data tools like any other API route:
+把数据工具当作普通的 API 路由对待：
 
-- **They run on your server:** OpenUI never calls your database or APIs. MCP tools are called from your server too.
-- **Check access in each tool:** The browser can call any of your data tools with any arguments. Use `context` to return only what the signed-in user may see, and check the arguments like any user input.
-- **Offer read-only tools:** The model calls tools while it builds, dashboards call them each time they open, and scripts can call any of them. None of these asks the user first. From an MCP server, only read-only tools are offered by default.
+- **它们在你的服务器上运行**：OpenUI 从不直接调用你的数据库或 API。MCP 工具同样由你的服务器调用。
+- **在每个工具中校验访问权限**：浏览器可以用任意参数调用你的任何数据工具。请使用 `context` 只返回登录用户有权看到的内容，并像对待任何用户输入一样校验参数。
+- **只提供只读工具**：模型在构建时会调用工具，仪表盘每次打开时也会调用，脚本则可以调用其中任何工具。这些都不会先征求用户同意。对于 MCP 服务器，默认只提供只读工具。
 
-## What goes to the model provider
+## 发送给模型提供商的内容
 
-The model provider runs the `model` in `defineDashboard`, such as Google for `google/gemini-4-neon-free`. The model only runs while a dashboard is built or edited. It gets:
+模型提供商负责运行 `defineDashboard` 中的 `model`，例如 `google/gemini-4-neon-free` 由 Google 运行。模型只在仪表盘构建或编辑期间运行。它会收到：
 
-| What                                                                 | When                     |
-| -------------------------------------------------------------------- | ------------------------ |
-| The prompt passed to `create` or `edit`                              | Every build and edit     |
-| Your component library, `instructions`, and `promptOptions`          | Every build and edit     |
-| Each data tool's name, description, parameters, and `output` example | Every build and edit     |
-| Results of the data tools the model calls, as the creator or editor  | During a build or edit   |
-| Each script's result                                                 | During a build or edit   |
-| The dashboard's current OpenUI Lang and scripts                      | Every edit               |
-| The same user's earlier builds of the dashboard                      | Edits soon after a build |
+| 内容                                                               | 时机             |
+| ------------------------------------------------------------------ | ---------------- |
+| 传给 `create` 或 `edit` 的提示词                                   | 每次构建和编辑   |
+| 你的组件库、`instructions` 和 `promptOptions`                      | 每次构建和编辑   |
+| 每个数据工具的名称、描述、参数和 `output` 示例                     | 每次构建和编辑   |
+| 模型以创建者或编辑者身份调用的数据工具的结果                       | 构建或编辑期间   |
+| 每个脚本的结果                                                     | 构建或编辑期间   |
+| 仪表盘当前的 OpenUI Lang 和脚本                                    | 每次编辑         |
+| 同一用户此前对该仪表盘的构建                                       | 构建后不久的编辑 |
 
-To limit what the model sees, see [How a dashboard is built](/docs/dashboards/how-it-works#how-a-dashboard-is-built).
+要限制模型能看到的内容，参见[仪表盘的构建过程](/docs/dashboards/how-it-works#how-a-dashboard-is-built)。
 
-The model never gets:
+模型绝不会收到：
 
-- **Data loaded when a dashboard opens:** Opening, filtering, and refreshing a dashboard doesn't call the model.
-- **`context`:** It stays on your server. Only `userId` and `groupIds` go to OpenUI, for ownership and sharing.
+- **仪表盘打开时加载的数据**：打开、筛选和刷新仪表盘都不会调用模型。
+- **`context`**：它始终留在你的服务器上。只有 `userId` 和 `groupIds` 会发给 OpenUI，用于所有权和共享。
 
-## Data when a dashboard opens
+## 仪表盘打开时的数据
 
-- **Data tool queries** go from the browser to your server and back.
-- **A script's tool results** go to OpenUI only for that run, so the script can compute its result.
-- **Each query's last result** is saved in OpenUI by the browser, so the dashboard can show it while it reloads next time. See [What OpenUI stores](#what-openui-stores).
+- **数据工具查询**在浏览器与你的服务器之间往返。
+- **脚本的工具结果**只在当次运行时发送给 OpenUI，供脚本计算结果。
+- **每个查询的最近一次结果**由浏览器保存在 OpenUI 中，这样仪表盘下次重新加载时可以先显示它。参见 [OpenUI 存储什么](#what-openui-stores)。
 
-No model sees any of this data.
+任何模型都看不到这些数据。
 
-## What OpenUI stores
+## OpenUI 存储什么
 
-- **The dashboard:** its OpenUI Lang, scripts, owner, and shares, until it's deleted.
-- **Recent builds:** each user's messages and tool results, for a few hours after the dashboard's last build, so a follow-up edit can reuse them. One user's builds are never sent with another user's edit.
-- **Recent query results:** each user's last result for each query, for up to a day, so the dashboard can show it while it reloads. They're dropped when the dashboard changes. To turn this off, pass `cacheQueryResults: false` to `OpenUICloudProvider`.
+- **仪表盘本身**：它的 OpenUI Lang、脚本、所有者和共享记录，直到被删除。
+- **近期构建**：每个用户的消息和工具结果，在仪表盘最后一次构建后的几个小时内保留，供后续编辑复用。一个用户的构建内容绝不会随另一个用户的编辑一并发送。
+- **近期查询结果**：每个用户对每个查询的最近一次结果，最多保留一天，这样仪表盘重新加载时可以先显示它。仪表盘变更时即被丢弃。要关闭该功能，可以向 `OpenUICloudProvider` 传入 `cacheQueryResults: false`。
 
-## Access
+## 访问控制
 
-- **Authentication:** Your server uses the API key, which never reaches the browser. The browser uses a short-lived token for one user. See [Authentication](/docs/dashboards/authentication).
-- **Sharing:** A dashboard belongs to the user who created it. Others can view or edit it only once it's shared with them. See [Sharing](/docs/dashboards/sharing).
+- **身份验证**：你的服务器使用 API 密钥，它绝不会到达浏览器。浏览器则使用针对单个用户的短期令牌。参见[身份验证](/docs/dashboards/authentication)。
+- **共享**：仪表盘属于创建它的用户。只有共享给他人之后，他人才能查看或编辑。参见[共享](/docs/dashboards/sharing)。

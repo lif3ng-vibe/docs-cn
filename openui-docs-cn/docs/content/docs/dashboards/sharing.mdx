@@ -1,39 +1,39 @@
 ---
-title: Share dashboards
-description: Share a dashboard with a user or a group, to view or edit it.
+title: 共享仪表盘
+description: 把仪表盘共享给单个用户或一个组，权限为查看或编辑。
 ---
 
-A new dashboard is private to the user who created it. Its owner, and anyone it's shared with to edit, can share it with:
+新建的仪表盘只有创建它的用户能看到。所有者以及被授予编辑权限的共享者，可以把它共享给：
 
-| Target                  | Who it reaches                                                                                 |
+| 目标                    | 覆盖范围                                                                                       |
 | ----------------------- | ---------------------------------------------------------------------------------------------- |
-| `{ type: "user", id }`  | One user, by the id you pass as `userId`.                                                      |
-| `{ type: "group", id }` | Every user whose `groupIds` include `id`. Groups are yours: OpenUI never stores who's in them. |
+| `{ type: "user", id }`  | 单个用户，即你作为 `userId` 传入的那个 id。                                                    |
+| `{ type: "group", id }` | `groupIds` 中包含 `id` 的每个用户。组由你自己的系统管理：OpenUI 从不存储组成员。               |
 
-Each share gives `view` or `edit` access. A shared dashboard shares its layout and queries, never the sharer's data: its data tools always run with the viewer's own [`context`](/docs/dashboards/connect-data#use-the-context).
+每个共享授予 `view` 或 `edit` 权限。共享出去的是仪表盘的布局和查询，绝不包括共享者的数据：仪表盘的数据工具始终以查看者自己的 [`context`](/docs/dashboards/connect-data#use-the-context) 运行。
 
-## Who can do what
+## 谁能做什么
 
-| Action                              | Owner | `edit` | `view` | API key |
-| ----------------------------------- | :---: | :----: | :----: | :-----: |
-| Open and list                       |   ✓   |   ✓    |   ✓    |    ✓    |
-| Run its scripts                     |   ✓   |   ✓    |   ✓    |         |
-| Pin and unpin, for themselves       |   ✓   |   ✓    |   ✓    |         |
-| Edit with a prompt                  |   ✓   |   ✓    |        |         |
-| Rename, or save an edited program   |   ✓   |   ✓    |        |    ✓    |
-| See and change who it's shared with |   ✓   |   ✓    |        |    ✓    |
-| Delete                              |   ✓   |        |        |    ✓    |
+| 操作                                | 所有者 | `edit` | `view` | API 密钥 |
+| ----------------------------------- | :----: | :----: | :----: | :------: |
+| 打开和列出                          |   ✓    |   ✓    |   ✓    |    ✓     |
+| 运行其脚本                          |   ✓    |   ✓    |   ✓    |          |
+| 为自己固定和取消固定                |   ✓    |   ✓    |   ✓    |          |
+| 用提示词编辑                        |   ✓    |   ✓    |        |          |
+| 重命名或保存编辑后的程序            |   ✓    |   ✓    |        |    ✓     |
+| 查看和修改共享对象                  |   ✓    |   ✓    |        |    ✓     |
+| 删除                                |   ✓    |        |        |    ✓     |
 
-The API key column is for calls with your API key and no `userId`, which [act as your org](/docs/dashboards/manage-from-server#act-as-a-user-or-as-your-org). Your org manages dashboards, but making, editing with a prompt, running scripts, and pinning need a user: a dashboard's data tools run with their `context`. With a `userId`, the call is that user and gets their column.
+API 密钥一列对应不带 `userId`、只用你的 API 密钥发起的调用，也就是[以你的组织身份](/docs/dashboards/manage-from-server#act-as-a-user-or-as-your-org)执行的调用。你的组织可以管理仪表盘，但创建、用提示词编辑、运行脚本和固定都需要具体用户：仪表盘的数据工具要以该用户的 `context` 运行。传入 `userId` 后，调用就是那个用户，适用他所在的那一列。
 
-- A user gets the highest access any of their shares gives, so an `edit` share to one of their groups beats a `view` share to them.
-- Sharing with a target that's already shared changes its access. Sharing with the owner is refused.
-- Anyone who can share can remove any share, including their own, which is how an editor leaves a dashboard.
-- A user who can open a dashboard but not take an action gets a 403 with code `insufficient_access`. A user who can't open it gets a 404, as if it didn't exist.
+- 用户获得其各共享中最高的权限，因此共享给他所在组的 `edit` 权限优先于直接共享给他的 `view` 权限。
+- 对已经共享过的目标再次共享会修改其权限。共享给所有者会被拒绝。
+- 任何能共享的人都可以移除任何共享，包括自己被授予的那份——这也是编辑者退出某个仪表盘的方式。
+- 能打开仪表盘但无权执行某操作的用户会收到 403，代码为 `insufficient_access`。打不开的用户会收到 404，就像它不存在一样。
 
-## Groups
+## 组
 
-Pass the groups the user is in as `groupIds`, everywhere you pass `userId`: on the [frontend token](/docs/dashboards/authentication#frontend-token-route) and in the server [`context`](/docs/dashboards/authentication#the-user-id).
+凡是传 `userId` 的地方，都要把用户所在的组作为 `groupIds` 一起传：包括[前端令牌](/docs/dashboards/authentication#frontend-token-route)和服务端 [`context`](/docs/dashboards/authentication#the-user-id)。
 
 ```ts
 const groupIds = session.user.teamIds; // from your own system
@@ -42,15 +42,15 @@ await openui.createFrontendToken({ userId: session.user.id, groupIds });
 await dashboards.edit({ id, prompt }, { userId: session.user.id, groupIds });
 ```
 
-Group ids are strings you choose, such as `team:sales` or an account id. A user can be in up to 10 groups, a dashboard can be shared with up to 10 groups, and the user and group ids you share with are up to 64 characters. OpenUI doesn't check that a user or group exists.
+组 id 是你自己定义的字符串，例如 `team:sales` 或某个账户 id。一个用户最多属于 10 个组，一个仪表盘最多共享给 10 个组，共享所用的用户 id 和组 id 最多 64 个字符。OpenUI 不校验用户或组是否存在。
 
-To share with everyone, put every user in one group, such as `everyone`, and share with that group.
+要共享给所有人，可以把每个用户都放进一个组（例如 `everyone`），然后共享给这个组。
 
-Groups ride on the frontend token, which lasts 15 minutes. A user you remove from a group keeps that group's dashboards until their next token. Removing a share takes effect on the next request, and unpins the dashboard for users who pinned it only through that share.
+组信息随前端令牌传递，令牌有效期为 15 分钟。被你移出某个组的用户，在拿到下一个令牌之前仍能看到该组的仪表盘。移除共享在下一次请求时生效，并且会为那些仅通过该共享固定了仪表盘的用户取消固定。
 
-## Share from the browser
+## 从浏览器共享
 
-| Hook                    | Returns                                 |
+| Hook                    | 返回值                                  |
 | ----------------------- | --------------------------------------- |
 | `useArtifactShares(id)` | `{ shares, isLoading, error, refresh }` |
 | `useArtifactShare()`    | `share(id, { type, id, access })`       |
@@ -86,28 +86,28 @@ export function ShareDialog({ id }: { id: string }) {
 }
 ```
 
-The shares are part of the dashboard: `useArtifactShares` reads them from the dashboard a list loaded, or loads the dashboard if no list has. Each share has `type`, `id`, `access`, `createdBy`, and `createdAt` in milliseconds. `share` and `unshare` update every list and `useArtifactShares` right away, and revert if the request fails. Each also returns `isPending` and `error` for its last call.
+共享信息是仪表盘的一部分：`useArtifactShares` 会从列表已加载的仪表盘中读取它们，如果还没有任何列表加载过，就自己加载该仪表盘。每个共享包含 `type`、`id`、`access`、`createdBy` 和毫秒级 `createdAt`。`share` 和 `unshare` 会立即更新所有列表和 `useArtifactShares`，请求失败时回退。两者还会为最近一次调用返回 `isPending` 和 `error`。
 
-Only users who can edit a dashboard see its shares, so show sharing only for dashboards with `isEditable`. For other users, `shares` is empty and changes fail.
+只有能编辑仪表盘的用户才能看到它的共享信息，所以只对 `isEditable` 的仪表盘展示共享功能。对其他用户，`shares` 为空，修改也会失败。
 
-A user who removes the share that let them open a dashboard keeps seeing it in their lists until they `refresh`.
+移除了让自己得以打开某个仪表盘的共享之后，该仪表盘在用户调用 `refresh` 之前仍会出现在其列表中。
 
-The hooks must sit inside [`OpenUICloudProvider`](/docs/dashboards/authentication#connect-the-browser).
+这些 Hook 必须放在 [`OpenUICloudProvider`](/docs/dashboards/authentication#connect-the-browser) 内部。
 
-## Share from your server
+## 从服务端共享
 
-`openui.artifacts.share` and `unshare` take the same targets, with your API key, as a user or as your org. See [Manage dashboards from your server](/docs/dashboards/manage-from-server#share).
+`openui.artifacts.share` 和 `unshare` 接受相同的目标，使用你的 API 密钥，可以以用户或组织身份调用。参见[从服务端管理仪表盘](/docs/dashboards/manage-from-server#share)。
 
-## Lists
+## 列表
 
-Dashboards shared with a user show in their [lists](/docs/dashboards/list) next to their own. Filter with `isOwner` to show them apart, and read `isOwner` and `isEditable` on each one to choose which actions to show. Dashboards the user can edit also carry their `shares`, for a "Shared with 3" badge on each row.
+共享给某用户的仪表盘会和他的[列表](/docs/dashboards/list)中的自有仪表盘一起显示。可以用 `isOwner` 过滤把它们分开显示，并读取每条的 `isOwner` 和 `isEditable` 来决定展示哪些操作。用户可编辑的仪表盘还会带有 `shares`，用于在每行上显示“已共享给 3 人”之类的徽标。
 
-## Limits
+## 限制
 
-| Limit                        | Value           | Error                     |
-| ---------------------------- | --------------- | ------------------------- |
-| Groups per user              | 10              | 400 `invalid_input`       |
-| Length of a user or group id | 1–64 characters | 400 `invalid_input`       |
-| Shares per dashboard         | 100             | 409 `share_limit_reached` |
-| Groups per dashboard         | 10              | 409 `share_limit_reached` |
-| Pins per user                | 500             | 409 `pin_limit_reached`   |
+| 限制                         | 取值             | 错误                      |
+| ---------------------------- | ---------------- | ------------------------- |
+| 每用户的组数                 | 10               | 400 `invalid_input`       |
+| 用户或组 id 的长度           | 1–64 个字符      | 400 `invalid_input`       |
+| 每仪表盘的共享数             | 100              | 409 `share_limit_reached` |
+| 每仪表盘的组数               | 10               | 409 `share_limit_reached` |
+| 每用户的固定数               | 500              | 409 `pin_limit_reached`   |
