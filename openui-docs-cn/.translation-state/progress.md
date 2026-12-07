@@ -33,8 +33,8 @@
 | B7 | api-reference/ 15 篇全量（映射 147 处；server 654 行/react-lang 601 行大文件分两次写入已校验） | ✅ 56e896c9 |
 | B8 | cookbooks/ 3 篇 + demos/ 1 篇 + blog/ 12 篇全量 + 组件/数据 12 个；修复 B5-fix separator 断点与锚点对账 8 处漂移 | ✅ 1ce3cce1 |
 | B9 | 营销页 TSX + UI chrome + benchmarks 4 页 + demo-unavailable/debug + lib 数据 ≈125 文件 ≈2100 处 | ✅ 88477816 |
-| B10 | 终检（残留分诊实质 CLEAN）+ README 重写 + 终版构建演练 ×2（四件套全绿） | ✅ （本批 commit）|
-| B11 | 阶段 C 五处同步（sites.json/deploy-pages.yml/README 三处/gen-index）+ master 合流 + done | ✅ （本批 commit）|
+| B10 | 终检（残留分诊实质 CLEAN）+ README 重写 + 终版构建演练 ×2（四件套全绿） | ✅ d87a01e8 |
+| B11 | 阶段 C 五处同步（sites.json/deploy-pages.yml/README 三处/gen-index）+ master 合流 + done | ✅ d8cc714c |
 
 > 篇数为 2026-12-07 续跑核对实测（find 实数，首轮估算 33/17/15/19/13/5 与实际有偏差，以本表为准）。
 
@@ -62,11 +62,11 @@
   - 站点级元数据补译：SITE_NAME→“OpenUI - 生成式 UI 的开放标准”、OG 卡片标题、pricing metadata title；MonitorEvents 日期 locale 切 zh-CN；appless/labs `{" "}` 中文间空格收拢（拉丁边界保留）
   - 推文原文按第三方引述保留英文（home-tweets-static.ts 9 条）；JSON-LD 结构化数据按机器数据保留英文
   - 终验：构建绿（BUILD_EXIT=0、0 Export error）、ANCHORS OK 全批次、dist 字面 ** = 0
-- [x] B10：终检 + README + 阶段 B 构建演练 ✅（本批 commit）
+- [x] B10：终检 + README + 阶段 B 构建演练 ✅ d87a01e8
   - 全站残留复扫 100 条命中逐一分诊：全部为正当保留（引用英文产品 UI/演示输出/示例提示词、URL slug 误报、图示代码、上游 TODO 注释），实质 CLEAN
   - 项目 README 重写（中文镜像说明/翻译范围/本地开发/导出口径/目录速览/分叉清单，含快照 9230764 与非官方声明）
   - 终版构建演练 ×2（build4/5，BUILD_EXIT=0、0 Export error）；终态四件套：ANCHORS OK 全批次、dist 字面 ** = 0、canonical/llms.txt 带 /docs-cn/openui 前缀、233 页目录 + 78 桩 + 119 .mdx 端点、抽检 title 全中文
-- [x] B11：阶段 C 五处同步 + master 合流 + done ✅（本批 commit）
+- [x] B11：阶段 C 五处同步 + master 合流 + done ✅ d8cc714c
   - sites.json 加 OpenUI 条目（tags ai-agent/ai-app-dev/frontend-design，meta 含 snap 9230764）→ gen-index 重跑（40 站）
   - deploy-pages.yml 加 openui 构建段（openship 同构先例：corepack → install --frozen-lockfile → build:packages → docs build（NEXT_OUTPUT/NEXT_BASE_PATH/SITE_URL/DEMOS_DISABLED）→ export-stubs → mv docs/out _site/openui，免 sed）
   - hub README 三处：收录表行、monorepo 构建注记、仓库结构树行、访问地址列表行
