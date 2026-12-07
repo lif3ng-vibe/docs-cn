@@ -722,6 +722,36 @@ jobs:
           pnpm --filter @astryxdesign/docsite build:export
           mv apps/docsite/out ../_site/astryx
 
+      # openui 是 pnpm monorepo，上游 docs/ 子包即 www.openui.com 源码
+      # （Next.js 16 + Fumadocs 16）。与其他站不同，无需 sed：Next 按
+      # NEXT_BASE_PATH 自动给资源与内链加前缀，canonical/sitemap/llms.txt 由
+      # NEXT_PUBLIC_SITE_URL 注入。构建链 = 根 build:packages（依赖链）→
+      # docs build（NEXT_OUTPUT=export 静态导出）→ export-stubs.mjs 补
+      # redirects 桩页与 /demo/* 桩页（NEXT_PUBLIC_DEMOS_DISABLED=1，托管
+      # demo 是外部 Vercel 应用）。产物在 docs/out/。
+      - name: Restore openui-docs-cn dist
+        id: dist-openui
+        uses: actions/cache@v4
+        with:
+          path: _site/openui
+          key: dist-openui-${{ hashFiles('openui-docs-cn/**') }}
+
+      - name: Build openui-docs-cn
+        if: steps.dist-openui.outputs.cache-hit != 'true'
+        working-directory: openui-docs-cn
+        env:
+          NEXT_OUTPUT: export
+          NEXT_BASE_PATH: /docs-cn/openui
+          NEXT_PUBLIC_SITE_URL: https://lif3ng-vibe.github.io/docs-cn/openui
+          NEXT_PUBLIC_DEMOS_DISABLED: "1"
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm run build:packages
+          pnpm --filter @openuidev/docs build
+          node docs/scripts/export-stubs.mjs
+          mv docs/out ../_site/openui
+
       - name: Assemble Pages artifact
         run: |
           # 入口页由 sites.json 生成（加新站点改 sites.json 即可）；

@@ -732,5 +732,25 @@
       "translatedAt": "2026-12-01",
       "upstreamSha": "d3d0af88"
     }
+  },
+  {
+    "name": "OpenUI",
+    "slug": "openui",
+    "desc": "OpenUI 生成式 UI 框架官方文档全站中文镜像——OpenUI Lang 语言（规范 v0.1/v0.5、核心概念、示例）、Agent Interface 与 Build Agents 指南、OpenUI Gateway、Dashboards、Reliability、API 参考、实战示例与博客；营销页（首页/Cloud/Dashboards/Benchmarks/Appless/Labs/OUI-1/定价）与 docs UI 全量汉化。",
+    "tags": [
+      "ai-agent",
+      "ai-app-dev",
+      "frontend-design"
+    ],
+    "orig": "https://www.openui.com",
+    "repo": "https://github.com/thesysdev/openui",
+    "meta": {
+      "pages": "docs 119 篇 + blog 12 篇 + 营销页/UI ≈125 文件全译",
+      "stack": "上游原班 Next.js 16 + Fumadocs 16 pnpm monorepo（静态导出 + NEXT_BASE_PATH，免 sed；先 build:packages 再 docs build）",
+      "snap": "2026-12-07（main@9230764）",
+      "translatedAt": "2026-12-07",
+      "updatedAt": "2026-12-07",
+      "upstreamSha": "9230764"
+    }
   }
 ]

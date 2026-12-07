@@ -46,6 +46,9 @@
 | AG-UI | `ag-ui-docs-cn/` | https://docs.ag-ui.com | https://github.com/ag-ui-protocol/ag-ui（快照 `ed94ca4a`，docs/ 源目录整拷，Mintlify 原班工具链；导航 116 页全量 + omnara/snippets 共 120 文件全译，规范 1.0 与草案双树、TS/.NET/Python SDK；上游未发布的 dart/go/java/kotlin/ruby/rust SDK 树无导航无内链不译；锚点全站回修后仅存上游自身 2 处坏链；匿名导出无搜索索引（原生搜索死钮，同 Mintlify 导出通病）；非官方中文镜像） | 2026-11-26 |
 | OpenSRE | `opensre-docs-cn/` | https://www.opensre.com/docs/ | https://github.com/Tracer-Cloud/opensre（快照 `d3d0af88`，docs/ 源目录整拷，Mintlify 原班工具链；导航 125 页 + snippets 共 128 文件——127 译，1 示例运维手册资产以其上游 GitHub URL 为引用示例按裁定保持英文，44 孤儿页（daily-updates 日报树、工程文档）无导航无入链不译；跨页锚点三方核对全站回修至 verify CLEAN；匿名导出无搜索索引（原生搜索死钮，同 Mintlify 导出通病）；非官方中文镜像） | 2026-12-01 |
 
+| OpenUI | `openui-docs-cn/` | https://www.openui.com | https://github.com/thesysdev/openui（快照 `main@9230764`，docs/ 子包整拷，上游文档站即此包源码：Next.js 16 + Fumadocs 16 pnpm monorepo 静态导出；docs 119 篇 + blog 12 篇 + 营销页/UI ≈125 文件全译，判断键保留英文、推文按第三方引述保留原文；托管 demo 为外部应用，静态站桩页跳转 demo-unavailable；侧栏 separator 等数据驱动文案需与代码硬编码对齐（docs-navigation.ts）；锚点全站回修 ANCHORS OK；非官方中文镜像） | 2026-12-07 |
+
+> OpenUI 子站亦为 pnpm monorepo（docs 子包 = Next.js 16 + Fumadocs 16，上游即 www.openui.com 源码）：`pnpm install → build:packages → docs build`，Next 按 `NEXT_BASE_PATH` 自动加前缀**无需 sed**，canonical/sitemap/llms.txt 由 `NEXT_PUBLIC_SITE_URL` 注入；静态导出后 `export-stubs.mjs` 补 redirects 桩页与 /demo/* 桩页（`NEXT_PUBLIC_DEMOS_DISABLED=1`）；产物在 `docs/out/`（见 CI 的 openui 构建段与其 README）。
 > Nimbus 子站与其他不同：上游是 pnpm monorepo（Astro 7 + 自研框架包），构建走 `pnpm install → 框架包 build → apps/www build`（见 `nimbus-docs-cn/README.md` 与 CI 的 nimbus 构建段）。
 > e2e 子站与其他不同：上游是 Mintlify 站（无本地静态构建可用）——CI 用 MINT_CONFIG 凭据跑 `npx mint export`（云端生成）出纯静态产物，`postprocess-export.mjs` 再对其 HTML 内的根绝对引用加 `/docs-cn/tester-army-e2e/` 前缀（见该子站 README 与 CI 构建段）。
 > OpenShip 子站亦为 pnpm monorepo（fumadocs + Next.js 16 静态导出）：Next 按 `NEXT_BASE_PATH` 自动加前缀，**无需 sed**；canonical/sitemap 由 `NEXT_PUBLIC_SITE_URL` 注入；产物在 `apps/web/out/`（见 CI 的 openship 构建段与其 README）。
@@ -154,6 +157,7 @@ docs-cn/
 ├── app-store-compliance-docs-cn/       # App Store Compliance Playbook 中文镜像（GitHub Pages 内建 Jekyll 站：翻译 docs/ markdown 源 + 上游原班 Jekyll 本地构建，32 篇 md + llms.txt）
 ├── ag-ui-docs-cn/                      # AG-UI 协议中文文档（Mintlify 原班构建，117 页 + export+prefix 部署链；锚点映射与回修工具在 .anchor-maps-ag-ui/）
 ├── opensre-docs-cn/                    # OpenSRE AI 运维智能体中文文档（Mintlify 原班构建，125 页导航 + snippets + export+prefix 部署链；锚点映射与回修工具在 .anchor-maps-opensre/）
+├── openui-docs-cn/                     # OpenUI 中文文档（上游 docs/ 子包整拷：Next.js 16 + Fumadocs 16 静态导出，docs 119 + blog 12 + 营销页/UI ≈125 文件；锚点映射在 openui-docs-cn/.anchor-maps/）
 └── docs/                  # 翻译流程的设计文档与实施计划
 ```
 
@@ -238,6 +242,7 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 - astryx：https://lif3ng-vibe.github.io/docs-cn/astryx/
 - Herdr：https://lif3ng-vibe.github.io/docs-cn/herdr/
 - Diagram Design：https://lif3ng-vibe.github.io/docs-cn/diagram-design/
+- OpenUI：https://lif3ng-vibe.github.io/docs-cn/openui/
 - CLI-Anything Hub：https://lif3ng-vibe.github.io/docs-cn/cli-anything/
 - App Store Compliance Playbook：https://lif3ng-vibe.github.io/docs-cn/app-store-compliance/
 - AG-UI：https://lif3ng-vibe.github.io/docs-cn/ag-ui/
