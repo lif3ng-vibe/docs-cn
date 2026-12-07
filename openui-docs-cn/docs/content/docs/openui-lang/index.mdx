@@ -1,54 +1,53 @@
 ---
-title: Introduction
-seoTitle: "OpenUI Lang: a compact language for Generative UI"
-description: A streaming-first language that models use to build interfaces from your components, in up to 67% fewer tokens than JSON.
+title: 简介
+seoTitle: "OpenUI Lang：一门面向生成式 UI 的紧凑语言"
+description: 一门流式优先的语言，模型用它基于你的组件构建界面，Token 用量最多比 JSON 少 67%。
 ---
 
 import { StreamingComparison } from "@/app/docs/openui-lang/streaming-comparison";
 import { LangGlanceDiagram } from "@/components/openui-lang-diagrams";
 import { GatewayCallout } from "./components/gateway-callout";
 
-OpenUI Lang is an open, compact language for describing interfaces with components your application controls. Models generate it efficiently, renderers can display it progressively, and applications can use it with any model provider, agent framework, or chat library.
+OpenUI Lang 是一门开放的紧凑语言，用你应用自己掌控的组件来描述界面。模型生成它非常高效，渲染器可以渐进式地展示它，应用也能将其搭配任意模型提供商、智能体（agent）框架或聊天库使用。
 
-<GatewayCallout description="For production, route generation through the Gateway to correct invalid OpenUI Lang while it streams and recover from provider failures." />
+<GatewayCallout description="生产环境中，请将生成请求路由到网关（Gateway），以便在流式输出过程中纠正无效的 OpenUI Lang，并从提供商故障中恢复。" />
 
-## Architecture at a Glance
+## 架构一览
 
 <LangGlanceDiagram />
 
-1.  **System prompt includes OpenUI Lang spec**: Your backend adds the prompt generated from your component library to your system prompt. It tells the LLM to respond in OpenUI Lang instead of plain text or JSON.
+1.  **系统提示词包含 OpenUI Lang 规范**：你的后端会把由组件库生成的提示词加入系统提示词，让 LLM 用 OpenUI Lang 而非纯文本或 JSON 进行响应。
 
-2.  **LLM generates OpenUI Lang**: Instead of returning markdown, the model outputs a compact, line-oriented syntax (e.g., `root = Stack([chart])`) constrained to your component library.
+2.  **LLM 生成 OpenUI Lang**：模型不再返回 markdown，而是输出一种紧凑的、按行组织的语法（例如 `root = Stack([chart])`），且只能使用你组件库中的组件。
 
-3.  **Streaming render**: On the client, the `<Renderer />` component parses each line as it arrives and maps it to your React components. Structure renders first, then data fills in.
+3.  **流式渲染**：在客户端，`<Renderer />` 组件在每一行到达时即进行解析，并将其映射到你的 React 组件上。结构先渲染出来，数据随后填充。
 
-The result is a native UI dynamically composed by the AI, streamed efficiently, and rendered safely from your own components. For data-driven apps with live tools and reactive state, see [Architecture](/docs/openui-lang/architecture).
+最终你得到的是一个由 AI 动态组合的原生 UI：高效流式传输，并从你自己的组件中安全地渲染出来。关于带实时工具与响应式状态（reactive state）的数据驱动应用，参见[架构](/docs/openui-lang/architecture)。
 
 ## OpenUI Lang
 
-OpenUI Lang is a compact, line-oriented language designed specifically for Large Language Models (LLMs) to generate user interfaces. It uses fewer tokens than JSON and streams line by line. For the complete syntax reference, see the [Language Specification](/docs/openui-lang/specification).
+OpenUI Lang 是一种紧凑的、按行组织的语言，专为大型语言模型（LLM）生成用户界面而设计。它比 JSON 消耗更少的 Token，并逐行流式输出。完整语法请参见[语言规范](/docs/openui-lang/specification)。
 
-### Why a New Language?
+### 为什么需要一门新语言？
 
-While JSON is a common data interchange format, it has significant drawbacks when streamed directly from an LLM for UI generation. And there are multiple implementations around it, like Vercel [JSON-Render](https://json-render.dev/) and [A2UI](https://a2ui.org/).
+JSON 是一种常见的数据交换格式，但当它从 LLM 直接流式输出来生成 UI 时存在明显缺陷。围绕它也有多种实现，例如 Vercel 的 [JSON-Render](https://json-render.dev/) 和 [A2UI](https://a2ui.org/)。
 
-OpenUI Lang was created to solve these core issues:
+OpenUI Lang 正是为解决这些核心问题而生：
 
-- **Token Efficiency:** JSON repeats keys like `"component"`, `"props"`, and `"children"` for every element. Each repeated key costs tokens, which adds cost and latency. OpenUI Lang uses positional arguments instead. In our [benchmarks](/docs/openui-lang/benchmarks) it uses up to 67% fewer tokens than JSON.
+- **Token 效率**：JSON 会为每个元素重复 `"component"`、`"props"`、`"children"` 这类键。每个重复的键都消耗 Token，带来额外成本与延迟。OpenUI Lang 改用位置参数。在我们的[基准测试](/docs/openui-lang/benchmarks)中，它的 Token 用量最多比 JSON 少 67%。
 
-- **Streaming-First Design:** The language is line-oriented (`identifier = Expression`). The renderer can show each line as it arrives from the model. With JSON, the UI often waits until the object is complete enough to parse.
+- **流式优先设计**：这门语言按行组织（`identifier = Expression`）。渲染器可以在每一行从模型到达时立即展示。而使用 JSON 时，UI 往往要等到对象完整到可解析才能呈现。
 
-- **Robustness:** LLMs can invent component names or produce invalid structures. The parser validates the output, drops the invalid parts, and the renderer shows the rest.
+- **健壮性**：LLM 可能编造组件名或生成无效结构。解析器会校验输出、丢弃无效部分，渲染器则展示其余内容。
 
 <StreamingComparison />
 
-## What can you build?
+## 你能构建什么？
 
 <Cards>
-  <Card title="Dashboards & Apps" href="/docs/openui-lang/architecture">
-    Data-driven dashboards, CRUD interfaces, and monitoring tools, powered by live data from your
-    tools.
+  <Card title="仪表盘与应用" href="/docs/openui-lang/architecture">
+    由工具实时数据驱动的数据仪表盘、CRUD 界面和监控工具。
   </Card>
 </Cards>
 
-Want to try it? [Open the Demos](/demos) or follow the [Quick Start](/docs/openui-lang/quickstart).
+想试一试？[打开演示](/demos)，或跟随[快速开始](/docs/openui-lang/quickstart)。

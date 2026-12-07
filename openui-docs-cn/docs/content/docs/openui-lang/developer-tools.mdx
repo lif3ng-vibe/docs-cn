@@ -1,17 +1,17 @@
 ---
-title: Developer Tools
-description: Use Inspect and Debug in development to watch streams, catch errors, and try OpenUI Lang against your own components.
+title: 开发者工具
+description: 在开发阶段使用 Inspect 与 Debug 观察流、捕获错误，并针对你自己的组件试用 OpenUI Lang。
 ---
 
-OpenUI Developer Tools sit on your running app in development. They do not change production behavior. Two trays share a floating button: **Inspect** shows what the runtime is doing, and **Debug** lets you try OpenUI Lang against the same library the user sees.
+OpenUI 开发者工具叠加在开发环境里运行的应用之上，不会改变生产行为。两个面板共用一个悬浮按钮：**Inspect** 展示运行时正在做什么，**Debug** 让你针对用户所见的那份组件库试用 OpenUI Lang。
 
-See the [`@openuidev/devtools` API reference](/docs/api-reference/devtools) for install, props, and a walkthrough of the widget.
+安装方式、props 与组件的完整介绍见 [`@openuidev/devtools` API 参考](/docs/api-reference/devtools)。
 
-## Installation
+## 安装
 
-Apps created with `@openuidev/cli` already mount the widget. If you use `@openuidev/react-lang`, it also auto-mounts in development — look for the OpenUI Logo in the bottom-right corner.
+用 `@openuidev/cli` 创建的应用已经挂载了该组件。如果你使用 `@openuidev/react-lang`，它也会在开发环境自动挂载——在右下角找 OpenUI 标志即可。
 
-To add it to an existing app, install the package as a dev dependency:
+要把它加进现有应用，请作为 dev dependency 安装：
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm add -D @openuidev/devtools
@@ -29,7 +29,7 @@ yarn add -D @openuidev/devtools
 npm install -D @openuidev/devtools
 ```
 
-Then mount it once, anywhere in the tree. A manual instance replaces the auto-mounted one, so you can set the corner, theme, or other props:
+然后在组件树中的任意位置挂载一次。手动实例会替换自动挂载的那个，因此你可以设置角落位置、主题或其他 props：
 
 ```tsx
 import { OpenUIDevtools } from "@openuidev/devtools";
@@ -44,22 +44,22 @@ export function App() {
 }
 ```
 
-The widget is omitted from production builds unless you pass `enabled`. See [`OpenUIDevtools` props](/docs/api-reference/devtools) for the full list.
+除非传入 `enabled`，生产构建不会包含该组件。完整列表见 [`OpenUIDevtools` props](/docs/api-reference/devtools)。
 
 ## Inspect
 
-Use Inspect when a stream misbehaves and you want the live record, not a guess from the console.
+当流的表现异常，而你想要的是实时记录而不是从控制台猜测时，使用 Inspect。
 
-Each OpenUI Lang render publishes events as it streams and when it settles: the response text, parser issues, errors, and timing. Inspect lists those events in the app. Expand a stream to read the Lang, copy it, or open it in Debug.
+每次 OpenUI Lang 渲染都会在流式进行和结束时发布事件：响应文本、解析器问题、错误和计时。Inspect 在应用内列出这些事件。展开某个流即可阅读 Lang、复制它，或在 Debug 中打开。
 
-The header settings control auto-open on error, an errors-only filter, and light or dark theme. Close the tray with the X or Escape; the page behind stays usable.
+顶部设置可以控制出错时自动打开、仅显示错误的过滤，以及浅色或深色主题。用 X 或 Escape 关闭面板；背后的页面保持可用。
 
 ## Debug
 
-Use Debug when you already have a response and want to see how _this app_ parses, validates, and renders it.
+当你已经有了一份响应，想看_这个应用_如何解析、校验并渲染它时，使用 Debug。
 
-Expand a settled stream in Inspect and click **Debug**. The editor loads that response. Render uses the `createLibrary()` instance that produced the stream, including your components and CSS. `Query()` and `Mutation()` run against mocked tools so you can iterate without hitting a backend.
+在 Inspect 中展开一个已结束的流并点击 **Debug**。编辑器会加载那条响应。渲染使用产生该流的那个 `createLibrary()` 实例，包括你的组件和 CSS。`Query()` 和 `Mutation()` 会针对模拟工具运行，因此无需访问后端就能迭代。
 
-The other panels are for diagnosis: Validation groups parse errors, Tree and JSON show the parsed result, and Stream replays the editor chunk by chunk as if the model were still generating. Eject Debug into its own window when you need more space.
+其余面板用于诊断：Validation 汇总解析错误，Tree 和 JSON 展示解析结果，Stream 则像模型仍在生成那样逐块重放编辑器。需要更多空间时，可以把 Debug 弹出到独立窗口。
 
-[Try Debug here](/debug).
+[在这里试用 Debug](/debug)。

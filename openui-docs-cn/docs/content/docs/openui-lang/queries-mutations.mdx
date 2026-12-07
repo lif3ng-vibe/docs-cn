@@ -1,46 +1,46 @@
 ---
-title: Queries & Mutations
-description: Fetch and write data from your tools. The model writes the wiring, the runtime runs it.
+title: 查询与变更
+description: 通过你的工具读取和写入数据。模型负责写好接线，运行时负责执行。
 ---
 
 import { QueryFlowDiagram } from "@/components/openui-lang-diagrams";
 
-Queries and mutations connect a generated UI to your backend. The model writes which tool to call and where the result goes. The runtime calls your tools directly, without the model.
+查询（query）与变更（mutation）把生成的 UI 连接到你的后端。模型写出调用哪个工具、结果放在哪里；运行时直接调用你的工具，不经过模型。
 
-For example, a support agent asks for "a table of open tickets with a form to add one". The model writes one `Query` that lists tickets and one `Mutation` that creates a ticket. The table fills from your API, and each new ticket appears in it after the user submits the form. No click goes through the model.
+例如，客服智能体要求 “一个展示未关闭工单的表格，外加一个新建工单的表单”。模型写出一个列出工单的 `Query` 和一个创建工单的 `Mutation`。表格由你的 API 填充，用户提交表单后，每个新工单都会出现在表格里。没有任何一次点击经过模型。
 
 <QueryFlowDiagram />
 
-A **tool** is any function your app exposes: a database query, an API call, or a calculation. The model generates `Query` and `Mutation` statements that call these tools. The runtime runs them and feeds the results into your UI.
+**工具**（tool）是你的应用暴露的任何函数：数据库查询、API 调用或计算。模型生成调用这些工具的 `Query` 和 `Mutation` 语句，运行时执行它们并把结果填入你的 UI。
 
-## Reading data with Query
+## 用 Query 读取数据
 
 ```text
 data = Query("list_tickets", {}, {rows: []})
 ```
 
-What each argument means:
+各参数含义：
 
-1. `"list_tickets"`: the tool name. It matches a tool your `toolProvider` exposes.
-2. `{}`: the arguments passed to the tool.
-3. `{rows: []}`: the default value. The UI renders it until the tool responds.
+1. `"list_tickets"`：工具名称，对应你的 `toolProvider` 暴露的某个工具。
+2. `{}`：传给工具的参数。
+3. `{rows: []}`：默认值。在工具响应之前，UI 先渲染它。
 
-The default value lets the UI render while the data loads.
+有了默认值，UI 就能在数据加载期间先渲染出来。
 
-## Using Query results
+## 使用 Query 结果
 
-Query results are data. Access fields with dot notation:
+查询结果就是数据，用点号访问字段：
 
 ```text
 tbl = Table([Col("Title", data.rows.title), Col("Status", data.rows.status)])
 chart = LineChart(data.rows.day, [Series("Views", data.rows.views)])
 ```
 
-`data.rows.title` takes the `title` field from every row, like a column pluck.
+`data.rows.title` 会取每一行的 `title` 字段，相当于按列提取。
 
-### Reactive queries
+### 响应式查询
 
-Pass a `$variable` in the query arguments. The query runs again when the variable changes:
+在查询参数中传入 `$variable`，变量变化时查询会重新执行：
 
 ```text
 $days = "7"
@@ -48,50 +48,50 @@ data = Query("analytics", {days: $days}, {rows: []})
 filter = Select("days", [SelectItem("7", "7 days"), SelectItem("30", "30 days")], null, null, $days)
 ```
 
-The user picks "30", `$days` updates, the Query fetches again with `{days: "30"}`, and the chart updates.
+用户选择 “30” 后，`$days` 更新，Query 带着 `{days: "30"}` 重新拉取，图表随之更新。
 
-### Auto-refresh
+### 自动刷新
 
-A fourth argument sets a refresh interval in seconds:
+第四个参数以秒为单位设置刷新间隔：
 
 ```text
 health = Query("get_server_health", {}, {cpu: 0, memory: 0}, 30)
 ```
 
-This fetches the data again every 30 seconds.
+它会每 30 秒重新拉取一次数据。
 
-## Writing data with Mutation
+## 用 Mutation 写入数据
 
 ```text
 createResult = Mutation("create_ticket", {title: $title, priority: $priority})
 ```
 
-A Mutation does not run when the page loads. It runs only when an action runs it with `@Run`:
+Mutation 不会在页面加载时执行，只有在动作（action）用 `@Run` 运行它时才执行：
 
 ```text
 submitBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title)]))
 ```
 
-This button runs three actions in order:
+这个按钮按顺序执行三个动作：
 
-1. `@Run(createResult)` runs the mutation and creates the ticket.
-2. `@Run(tickets)` fetches the tickets query again, so the table refreshes.
-3. `@Reset($title)` clears the title field.
+1. `@Run(createResult)` 执行变更并创建工单。
+2. `@Run(tickets)` 重新拉取工单查询，表格随之刷新。
+3. `@Reset($title)` 清空标题字段。
 
-If the mutation fails, the actions after it do not run.
+如果变更失败，其后的动作不会执行。
 
-### Error handling
+### 错误处理
 
-Check `result.status` to show feedback. Assign each check to a statement and place it in the layout:
+检查 `result.status` 来展示反馈。把每个检查赋值给一条语句，再放进布局：
 
 ```text
 createError = createResult.status == "error" ? Callout("error", "Failed", createResult.error) : null
 createDone = createResult.status == "success" ? Callout("success", "Created", "Ticket added.") : null
 ```
 
-## How tools connect to the runtime
+## 工具如何接入运行时
 
-The `Renderer` takes a `toolProvider` prop that runs the tools. Pass a function map or an [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) client. The `Renderer` is a client component, so these functions run in the browser. Point them at your API routes:
+`Renderer` 接收一个执行工具的 `toolProvider` prop，可以传入函数映射表或 [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) 客户端。`Renderer` 是客户端组件，因此这些函数在浏览器中运行。把它们指向你的 API 路由：
 
 ```tsx
 // Function map
@@ -107,11 +107,11 @@ The `Renderer` takes a `toolProvider` prop that runs the tools. Pass a function 
 <Renderer toolProvider={mcpClient} response={code} library={library} />
 ```
 
-## Complete example
+## 完整示例
 
-A ticket tracker with a create form and a table.
+一个工单跟踪页面，包含创建表单和一个表格。
 
-Your app gives the renderer two tools. Each calls an API route on your server:
+你的应用向渲染器提供两个工具，每个工具调用你服务器上的一个 API 路由：
 
 ```tsx
 "use client";
@@ -136,7 +136,7 @@ export function Tickets({ response }: { response: string }) {
 }
 ```
 
-The model writes:
+模型输出如下：
 
 ```text
 root = Stack([CardHeader("Tickets"), form, createError, tbl])
@@ -152,17 +152,17 @@ createError = createResult.status == "error" ? Callout("error", "Could not creat
 tbl = Table([Col("Title", tickets.rows.title), Col("Priority", tickets.rows.priority)])
 ```
 
-The user sees a form and a table with the current tickets. The user types a title, picks a priority, and clicks "Create". The renderer calls `create_ticket`, then `list_tickets`, and the new ticket appears in the table. The form clears. If `create_ticket` fails, an error callout appears above the table.
+用户会看到一个表单和一张显示当前工单的表格。用户输入标题、选择优先级，然后点击 “Create”。渲染器先调用 `create_ticket`，再调用 `list_tickets`，新工单随即出现在表格中，表单被清空。如果 `create_ticket` 失败，表格上方会出现错误提示框。
 
-## When to use it
+## 何时使用
 
-Use queries and mutations when:
+以下场景适合使用查询和变更：
 
-- The UI shows data that lives in your systems, such as tickets, orders, or metrics.
-- The data changes after the response, and the UI should show the latest rows.
-- The user creates, updates, or deletes records from the UI.
+- UI 展示的数据存在于你的系统中，例如工单、订单或指标。
+- 数据在响应之后还会变化，而 UI 应显示最新的数据行。
+- 用户需要在 UI 中创建、更新或删除记录。
 
-Do not use them when:
+以下场景不要使用：
 
-- The data is small and fixed when the model answers. The model can write the values into the program.
-- The result needs the model to reason about it. Call the tool on your backend before the model answers, or use `@ToAssistant`.
+- 数据量小且在模型回答时已固定。模型可以直接把这些值写进程序。
+- 结果需要模型进一步推理。在模型回答前先在后端调用该工具，或改用 `@ToAssistant`。

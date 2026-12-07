@@ -1,11 +1,11 @@
 ---
-title: Shadcn Chat
-description: An example of connecting OpenUI Lang to a custom component library, using shadcn/ui as the design system.
+title: shadcn 聊天
+description: 以 shadcn/ui 为设计系统，把 OpenUI Lang 接入自定义组件库的示例。
 ---
 
-OpenUI Lang is not tied to any component library. The LLM generates abstract UI structure; your library definition decides how that structure renders. This example wires OpenUI Lang to [shadcn/ui](https://ui.shadcn.com/) — swapping in a custom `shadcnChatLibrary` in place of the built-in libraries — to show that any design system can sit behind the same protocol.
+OpenUI Lang 不绑定任何组件库。LLM 生成抽象的 UI 结构，你的库定义决定这些结构如何渲染。本示例把 OpenUI Lang 接到 [shadcn/ui](https://ui.shadcn.com/)——用自定义的 `shadcnChatLibrary` 替换内置库——以说明任何设计系统都可以放在同一套协议背后。
 
-[View source on GitHub →](https://github.com/thesysdev/openui/tree/main/examples/design-systems/shadcn)
+[在 GitHub 上查看源码 →](https://github.com/thesysdev/openui/tree/main/examples/design-systems/shadcn)
 
 <div className="bg-[rgba(0,0,0,0.05)] dark:bg-gray-900 rounded-2xl h-[500px] flex  p-2">
   <LazyVideo
@@ -20,11 +20,11 @@ OpenUI Lang is not tied to any component library. The LLM generates abstract UI 
   />
 </div>
 
-## Bringing your own component library
+## 自带组件库
 
-The bridge between OpenUI Lang and shadcn/ui is built with two primitives: `defineComponent` and `createLibrary` from `@openuidev/react-lang`.
+OpenUI Lang 与 shadcn/ui 之间的桥接由两个基础 API 构成：`@openuidev/react-lang` 中的 `defineComponent` 和 `createLibrary`。
 
-`defineComponent` maps a single OpenUI Lang node to a React component. Here's the root `Card` component from `shadcn-genui/index.tsx`:
+`defineComponent` 把一个 OpenUI Lang 节点映射到一个 React 组件。下面是 `shadcn-genui/index.tsx` 中的根组件 `Card`：
 
 ```tsx
 const ChatCard = defineComponent({
@@ -42,12 +42,12 @@ const ChatCard = defineComponent({
 });
 ```
 
-- `name` — the OpenUI Lang node name the LLM will emit
-- `props` — a Zod schema that validates the node's props as they stream in
-- `description` — included in the generated system prompt so the LLM knows when and how to use the component
-- `component` — the React component that renders it; `renderNode` recursively renders children
+- `name`——LLM 将输出的 OpenUI Lang 节点名称
+- `props`——一个 Zod schema，在节点 props 流式传入时进行校验
+- `description`——包含在生成的系统提示词（system prompt）中，让 LLM 知道何时以及如何使用该组件
+- `component`——渲染它的 React 组件；`renderNode` 递归渲染子节点
 
-Once you've defined your components, `createLibrary` assembles them into a library you pass to the renderer:
+定义好组件后，`createLibrary` 把它们组装成一个库，传给渲染器：
 
 ```tsx
 export const shadcnChatLibrary = createLibrary({
@@ -57,39 +57,39 @@ export const shadcnChatLibrary = createLibrary({
 });
 ```
 
-Swap `shadcnChatLibrary` for a library built on any other design system — Material UI, Radix, your own primitives — and the rest of the stack stays the same.
+把 `shadcnChatLibrary` 换成基于任何其他设计系统构建的库——Material UI、Radix 或你自己的基础组件——其余部分保持不变。
 
-See [Defining Components](/docs/openui-lang/defining-components) for the full `defineComponent` API.
+`defineComponent` 的完整 API 参见 [定义组件](/docs/openui-lang/defining-components)。
 
-## Architecture
+## 架构
 
 ```
 Browser (AgentInterface) -- POST /api/chat --> Next.js route --> Gateway --> model
                          <-- SSE stream --                       (corrected OpenUI Lang)
 ```
 
-The client sends a conversation to `/api/chat`. The API route loads the generated component instructions, sends the messages through the [Gateway](/docs/gateway), and returns SSE events. On the client, the stream adapter parses the response and `shadcnChatLibrary` maps each OpenUI Lang node to a shadcn/ui component that renders progressively as tokens arrive.
+客户端把会话发送到 `/api/chat`。API 路由加载生成的组件指令，把消息经由[网关](/docs/gateway)发出，并返回 SSE 事件。在客户端，流式适配器解析响应，`shadcnChatLibrary` 把每个 OpenUI Lang 节点映射到一个 shadcn/ui 组件，随 Token 到达逐步渲染。
 
-The key decoupling: the server streams OpenUI Lang — an abstract description of UI structure. The client's `shadcnChatLibrary` decides how each node renders. That's where shadcn/ui enters, and that's also where you'd plug in any other design system.
+关键的解耦点在于：服务器流式输出 OpenUI Lang——对 UI 结构的抽象描述；客户端的 `shadcnChatLibrary` 决定每个节点如何渲染。shadcn/ui 就是在这里介入的，任何其他设计系统也应插入在这里。
 
-The API route also supports **server-side tool execution**. When the model invokes a tool (weather, stock price, or web search), the route runs it and feeds the result back into the completion loop before streaming the final UI response.
+API 路由还支持**服务端工具执行**。当模型调用某个工具（天气、股价或网页搜索）时，路由会执行它，并把结果回填到补全循环中，然后再流式输出最终的 UI 响应。
 
-## Project layout
+## 项目结构
 
 ```
 examples/design-systems/shadcn/
-|- src/app/              # Next.js app (layout, page, API route)
-|- src/hooks/            # Theme detection and context
-|- src/components/ui/    # Base shadcn/ui primitives
-|- src/lib/shadcn-genui/ # Generative UI component library (40+ components)
-|- src/generated/        # Generated system prompt
+|- src/app/              # Next.js 应用（布局、页面、API 路由）
+|- src/hooks/            # 主题检测与上下文
+|- src/components/ui/    # 基础 shadcn/ui 原子组件
+|- src/lib/shadcn-genui/ # 生成式 UI（generative UI）组件库（40+ 组件）
+|- src/generated/        # 生成的系统提示词
 ```
 
-## Run the example
+## 运行示例
 
-Run these commands from `examples/design-systems/shadcn`.
+在 `examples/design-systems/shadcn` 目录下运行这些命令。
 
-1. Install dependencies:
+1. 安装依赖：
 
 ```bash tab="pnpm" tab-group="pkg"
 cd examples/design-systems/shadcn
@@ -111,13 +111,13 @@ cd examples/design-systems/shadcn
 npm install
 ```
 
-2. Create a `.env.local` file with your API key:
+2. 创建一个 `.env.local` 文件，写入你的 API 密钥：
 
 ```bash
 THESYS_API_KEY=sk-th-...
 ```
 
-3. Start the dev server:
+3. 启动开发服务器：
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm dev
@@ -135,4 +135,4 @@ yarn dev
 npm run dev
 ```
 
-See all [integrations](/docs/integrations).
+查看全部[集成](/docs/integrations)。

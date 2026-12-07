@@ -1,51 +1,51 @@
 ---
-title: Reliability
-seoTitle: Fix and prevent errors in LLM-generated UI
-description: Build reliable LLM-generated interfaces by measuring, reducing, and correcting generation errors.
+title: 可靠性
+seoTitle: 修复并预防 LLM 生成 UI 中的错误
+description: 通过度量、减少并纠正生成错误，构建可靠的 LLM 生成界面。
 ---
 
 import { GatewayReliabilityVisualization } from "@/components/gateway-reliability-visualization";
 
-Generative UI turns LLM output directly into interfaces that users see and interact with. The model receives a description of the available components and their properties, then generates an interface that follows that contract. Most generations follow it correctly, but an LLM can occasionally invent a component, use an unsupported value, leave a reference unresolved, or stop before completing the interface.
+生成式 UI（Generative UI）把 LLM 输出直接变成用户看到并与之交互的界面。模型收到一份关于可用组件及其属性的描述，然后生成遵循该契约的界面。大多数生成都会正确遵循契约，但 LLM 偶尔会编造组件、使用不支持的取值、留下未解析的引用，或在没有完成界面前就停下。
 
 <img
   src="/docs-cn/openui/images/openui-lang/reliability-benchmark.svg"
-  alt="Benchmark comparing completion rates and fully blank screens for OpenUI Lang, A2UI, and json-render"
+  alt="对比 OpenUI Lang、A2UI 与 json-render 完成率与整屏空白的基准测试"
   className="w-full"
 />
 
-In our [**Reliability benchmark**](/blog/generative-ui-benchmark), every tested format, including OpenUI, A2UI, and json-render, produced incomplete generations. OpenUI completed 92.9% of the evaluated tasks and produced only 2 blank screens across 1,104 runs, but it was not error-free. Even its strongest model pairing reached 99.5%, not 100%.
+在我们的[**可靠性基准测试**](/blog/generative-ui-benchmark)中，所有被测格式——包括 OpenUI、A2UI 和 json-render——都出现过不完整的生成。OpenUI 完成了 92.9% 的评估任务，在 1,104 次运行中只出现 2 次整屏空白，但并非零错误：即便是最强的模型组合也只达到 99.5%，而非 100%。
 
-## Improving reliability
+## 提升可靠性
 
 <img
   src="/docs-cn/openui/images/openui-lang/reliability-layers.svg"
-  alt="Reliability pipeline showing schema and prompt improvements, model selection, validation and correction, and reliability monitoring feedback"
+  alt="可靠性流水线：schema 与提示词改进、模型选择、校验与纠正，以及可靠性监控反馈"
   className="w-full"
 />
 
-There are four main ways to improve the reliability of LLM-generated interfaces:
+提升 LLM 生成界面可靠性的主要方法有四种：
 
-- **Simplify the component schema.** Use distinct component names, clear descriptions, focused properties, and unambiguous enum values. Remove overlapping components and group related ones with `componentGroups`. See [Defining Components](/docs/openui-lang/defining-components).
-- **Refine the system prompt.** Add targeted rules for recurring errors and provide valid examples for combinations the model finds difficult. In our benchmark, a single rule improved one model's completion rate by 13 percentage points, while an incorrect example caused double-digit regressions. See [System Prompts](/docs/openui-lang/system-prompts).
-- **Evaluate model selection.** Test models using your own component library and representative prompts. Run each prompt multiple times and compare reliability alongside latency and cost.
-- **Validate and correct generated output.** We recommend [Gateway](/docs/gateway) for correction during streaming, provider fallbacks, and automatic Reliability Monitoring. If you keep your existing inference setup, use [Autofix](/docs/autofix) to fix invalid generations.
+- **简化组件 schema**：使用互不混淆的组件名、清晰的描述、聚焦的属性和无歧义的枚举取值。移除相互重叠的组件，并用 `componentGroups` 把相关组件分组。参见[定义组件](/docs/openui-lang/defining-components)。
+- **打磨系统提示词**：为反复出现的错误添加针对性规则，并为模型难以处理的组合提供有效示例。在我们的基准测试中，一条规则让某个模型的完成率提高了 13 个百分点，而一个错误示例造成了两位数的退化。参见[系统提示词](/docs/openui-lang/system-prompts)。
+- **评估模型选择**：用你自己的组件库和有代表性的提示词来测试模型。每个提示词多次运行，把可靠性与延迟、成本放在一起比较。
+- **校验并纠正生成的输出**：我们推荐使用 [Gateway](/docs/gateway)，在流式过程中纠错、实现提供商回退，并自动接入可靠性监控（Reliability Monitoring）。如果你保留现有推理架构，可以用[自动修复](/docs/autofix)（Autofix）来修复无效的生成。
 
-Measure reliability before and after making these changes so you can identify the right intervention and verify that it worked.
+在做这些改动前后都度量可靠性，这样才能找对干预手段并验证其效果。
 
-## Measure reliability
+## 度量可靠性
 
-LLM generations are nondeterministic. The same model can produce different output for the same prompt, and an interface that rendered correctly once may contain errors on another attempt. Reliability therefore needs to be measured across representative prompts and repeated generations.
+LLM 生成是非确定性的。同一个模型面对同一个提示词可能产出不同输出，某次正确渲染的界面在下一次尝试中可能包含错误。因此可靠性需要在有代表性的提示词和重复生成上度量。
 
-### During development
+### 开发阶段
 
-OpenUI DevTools shows the errors captured while OpenUI parses and renders the generated interface. Each entry includes an error summary and additional details, such as the error code, affected component, or statement when available.
+OpenUI DevTools 会展示 OpenUI 解析和渲染生成界面时捕获的错误。每条记录包含错误摘要和更多细节，例如错误码、受影响的组件或语句（如果可用）。
 
-This helps identify failures that might otherwise be missed when the rest of the interface still renders. Test representative prompts during development and run important prompts multiple times.
+这有助于发现那些在界面其余部分仍正常渲染时容易被漏掉的失败。开发阶段请测试有代表性的提示词，并对重要提示词多次运行。
 
 <LazyVideo
   src="/docs-cn/openui/images/api-reference/devtools.mp4"
-  aria-label="OpenUI DevTools showing errors captured while rendering a generated interface"
+  aria-label="OpenUI DevTools 展示渲染生成界面时捕获的错误"
   className="w-full rounded-lg border"
   autoPlay
   muted
@@ -53,75 +53,74 @@ This helps identify failures that might otherwise be missed when the rest of the
   playsInline
 />
 
-Learn more in [developer tools docs](/docs/openui-lang/developer-tools).
+更多内容见[开发者工具文档](/docs/openui-lang/developer-tools)。
 
 <Callout type="info">
-  When you use `@openuidev/react-lang`, DevTools is automatically mounted in browser development
-  builds.
+  使用 `@openuidev/react-lang` 时，DevTools 会自动挂载到浏览器的开发构建中。
 </Callout>
 
-### In production
+### 生产环境中
 
-Use [Reliability Monitoring](/docs/reliability) to track generation failures, identify recurring errors, and inspect the affected generations. Follow the [setup guide](/docs/reliability/installation) to enable monitoring for your application.
+使用[可靠性监控](/docs/reliability)（Reliability Monitoring）跟踪生成失败、识别反复出现的错误，并检查受影响的生成。按照[安装指南](/docs/reliability/installation)为你的应用启用监控。
 
 <img
   src="/docs-cn/openui/images/openui-lang/reliability-dashboard.png"
-  alt="Reliability Monitoring dashboard showing generation errors and affected interfaces"
+  alt="可靠性监控仪表盘，展示生成错误与受影响的界面"
   className="w-full rounded-lg border"
 />
 
-Use these findings to prioritize improvements to your component library, system prompt, and model selection.
+用这些发现来排定组件库、系统提示词和模型选择方面的改进优先级。
 
 <Callout type="tip">
-  **Using a coding agent?** The OpenUI skill can help your agent configure Reliability Monitoring.
-  [Install the OpenUI skill](/docs/mcp#install-via-the-skills-cli-recommended).
+  **在用编码智能体？** OpenUI skill 可以帮你的智能体配置可靠性监控。
+  [安装 OpenUI skill](/docs/mcp#install-via-the-skills-cli-recommended)。
 </Callout>
 
-## Production reliability
+## 生产环境可靠性
 
-Even with a well-tuned schema, prompt, and model, some generations in production will still fail validation.
+即便 schema、提示词和模型都已调好，生产环境中仍会有一部分生成未通过校验。
 
-- **[OpenUI Gateway](#openui-gateway) (recommended):** correct output during streaming, recover from provider failures, and monitor generation reliability through one integration.
-- **[Autofix API](#autofix-api):** keep your existing inference setup and send completed generations for repair. You can start by monitoring errors with the Observability SDK, but SDK instrumentation is not required to use Autofix.
+- **[OpenUI Gateway](#openui-gateway)（推荐）**：一次集成即可在流式过程中纠正输出、从提供商故障中恢复，并监控生成可靠性。
+- **[自动修复 API](#autofix-api)**：保留现有推理架构，把已完成的生成送去修复。可以先用 Observability SDK 监控错误，但使用自动修复并不要求接入该 SDK。
 
 ### OpenUI Gateway
 
-OpenUI Gateway sits between your application and the LLM. It validates generated UI and fixes errors as it streams to your application.
+OpenUI Gateway 位于你的应用与 LLM 之间。它在生成结果流向你的应用时校验 UI 并修复错误。
 
 <GatewayReliabilityVisualization />
 
-For every generation, OpenUI Gateway:
+对每一次生成，OpenUI Gateway 会：
 
-- **Validates** generated UI as it streams.
-- **Fixes** malformed output and schema violations on the fly.
-- **Recovers** from model or provider failures using fallbacks.
-- **Tracks** generation reliability automatically in [Reliability Monitoring](/docs/reliability).
+- **校验**流式传输中的生成 UI。
+- **修复**畸形输出和违反 schema 的内容。
+- 借助回退机制从模型或提供商故障中**恢复**。
+- 自动在[可靠性监控](/docs/reliability)中**跟踪**生成可靠性。
 
-In production data from our [Reliability benchmark](/blog/generative-ui-benchmark), OpenUI Gateway's Autofix fixed **99% of generations** that initially failed validation.
+在我们[可靠性基准测试](/blog/generative-ui-benchmark)的生产数据中，OpenUI Gateway 的自动修复功能修复了**最初未通过校验的生成中的 99%**。
 
 <Callout type="tip">
-  **Using a coding agent?** The OpenUI skill can help your agent integrate OpenUI Gateway into your
-  application. [Install the OpenUI skill](/docs/mcp#install-via-the-skills-cli-recommended).
+  **在用编码智能体？** OpenUI skill 可以帮你的智能体把 OpenUI Gateway 集成到应用中。
+  [安装 OpenUI skill](/docs/mcp#install-via-the-skills-cli-recommended)。
 </Callout>
 
-#### Integrations options
+#### 集成选项
 
-OpenUI Gateway provides two OpenAI-compatible APIs for this generation flow:
+针对这条生成链路，OpenUI Gateway 提供两个与 OpenAI 兼容的 API：
 
-- **[Chat Completions](/docs/gateway/api/chat-completions):** A drop-in endpoint for applications that already use the OpenAI Chat Completions API for generative UI.
-- **[Responses API](/docs/gateway/api/responses):** Build stateful model interactions that continue from previous responses, with built-in persistence and hosted tools such as web search, image search, presentation generation, and more.
+- **[Chat Completions](/docs/gateway/api/chat-completions)**：对已经在用 OpenAI Chat Completions API 做生成式 UI 的应用，这是可直接替换的端点。
+- **[Responses API](/docs/gateway/api/responses)**：构建可以从先前响应继续的有状态模型交互，内置持久化与托管工具，例如网页搜索、图片搜索、演示文稿生成等。
 
-Learn more in the [OpenUI Gateway documentation](/docs/gateway).
+更多内容见 [OpenUI Gateway 文档](/docs/gateway)。
 
-### Autofix API
+### 自动修复 API
 
-The [Autofix API](/docs/autofix) repairs OpenUI Lang after your model has generated it, so your application keeps its own model calls, keys, and prompts.
+[自动修复 API](/docs/autofix) 在模型生成 OpenUI Lang 之后对其进行修复，你的应用得以保留自己的模型调用、密钥和提示词。
 
-For every generation, the Autofix API:
+对每一次生成，自动修复 API 会：
 
-- **Validates** the generation against your component library.
-- **Fixes** unknown components, missing references, and broken structure.
-- **Answers** with the complete fixed generation, ready to render.
+- **校验**生成结果是否符合你的组件库。
+- **修复**未知组件、缺失引用和损坏的结构。
+- **返回**修复完成的完整生成，可直接渲染。
 
 ```ts
 import { generateSystemPrompt } from "@openuidev/lang-core";
@@ -149,6 +148,6 @@ const completion = await client.chat.completions.create({
 // completion.choices[0].message.content holds the fixed generation.
 ```
 
-`openui.spec.json` is the component-library spec generated by `openui generate --spec`. Autofix reads it from the first system or developer message; do not pass a top-level `library` field. See [Generate OpenUI Lang](/docs/gateway/generate-openui-lang) for how to generate the spec.
+`openui.spec.json` 是由 `openui generate --spec` 生成的组件库 spec。自动修复会从第一条 system 或 developer 消息中读取它；不要传顶层的 `library` 字段。生成 spec 的方法参见[生成 OpenUI Lang](/docs/gateway/generate-openui-lang)。
 
-A generation that is already valid is free, and each fix is charged at a flat price. See the [Autofix API reference](/docs/autofix) for the full request and response format and the error codes.
+已经合规的生成是免费的，每次修复按固定价格计费。完整的请求与响应格式及错误码参见[自动修复 API 参考](/docs/autofix)。

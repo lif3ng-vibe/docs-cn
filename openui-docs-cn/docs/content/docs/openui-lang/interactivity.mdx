@@ -1,13 +1,13 @@
 ---
-title: Interactivity
-description: Handle actions, forms, and state in OpenUI components.
+title: 交互
+description: 处理 OpenUI 组件中的动作、表单与状态。
 ---
 
-OpenUI components can be interactive. The `Renderer` manages form state automatically and exposes callbacks for actions and persistence.
+OpenUI 组件可以具备交互能力。`Renderer` 会自动管理表单状态，并为动作与持久化提供回调。
 
-## Actions
+## 动作
 
-When a user clicks a button or follow-up, the component calls `triggerAction`. The `Renderer` turns the click into an event, an `ActionEvent`, and passes it to `onAction`.
+当用户点击按钮或后续追问时，组件会调用 `triggerAction`。`Renderer` 把这次点击转换成一个事件（`ActionEvent`），并传给 `onAction`。
 
 ```tsx
 <Renderer
@@ -25,15 +25,15 @@ When a user clicks a button or follow-up, the component calls `triggerAction`. T
 
 ### `ActionEvent`
 
-| Field                  | Type                               | Description                             |
+| 字段                   | 类型                               | 说明                                    |
 | :--------------------- | :--------------------------------- | :-------------------------------------- |
-| `type`                 | `string`                           | Action type (see built-in types below). |
-| `params`               | `Record<string, any>`              | Extra parameters from the component.    |
-| `humanFriendlyMessage` | `string`                           | Display label for the action.           |
-| `formState`            | `Record<string, any> \| undefined` | Raw field state at time of action.      |
-| `formName`             | `string \| undefined`              | Form that scoped the action, if any.    |
+| `type`                 | `string`                           | 动作类型（见下方内置类型）。            |
+| `params`               | `Record<string, any>`              | 来自组件的额外参数。                    |
+| `humanFriendlyMessage` | `string`                           | 动作的展示标签。                        |
+| `formState`            | `Record<string, any> \| undefined` | 动作触发时的原始字段状态。              |
+| `formName`             | `string \| undefined`              | 约束该动作的表单（如果有）。            |
 
-### Built-in action types
+### 内置动作类型
 
 ```ts
 // Dispatched via onAction callback
@@ -43,40 +43,40 @@ enum BuiltinActionType {
 }
 ```
 
-- `ContinueConversation`: sends the user's intent back to the LLM (`@ToAssistant`). The optional context from `@ToAssistant(message, context)` arrives unchanged in `params.context`, and can be any value.
-- `OpenUrl`: opens a URL in a new tab (`@OpenUrl`). The URL is in `params.url`.
+- `ContinueConversation`：把用户意图回传给 LLM（`@ToAssistant`）。`@ToAssistant(message, context)` 的可选上下文会原样出现在 `params.context` 中，可以是任意值。
+- `OpenUrl`：在新标签页打开 URL（`@OpenUrl`）。URL 位于 `params.url`。
 
-A [custom action](/docs/openui-lang/actions#custom-actions) from your library arrives with its own name as `type` and its arguments in `params`. When the library has custom actions, `onAction` is typed from the library, and checking `event.type` narrows `event.params`.
+来自你组件库的[自定义动作](/docs/openui-lang/actions#custom-actions)会以自己的名字作为 `type` 到达，参数放在 `params` 里。当组件库有自定义动作时，`onAction` 的类型来自组件库，检查 `event.type` 可以收窄 `event.params` 的类型。
 
-The renderer runs these actions itself and does not send them to `onAction`:
+渲染器会自己执行以下动作，不会把它们送往 `onAction`：
 
-- `@Run(ref)`: executes a Mutation or re-fetches a Query
-- `@Set($var, value)`: changes a reactive `$variable`
-- `@Reset($var1, $var2)`: restores `$variables` to their declared defaults
+- `@Run(ref)`：执行一次 Mutation 或重新获取一个 Query
+- `@Set($var, value)`：修改响应式 `$variable`
+- `@Reset($var1, $var2)`：把 `$variables` 恢复为声明时的默认值
 
-In OpenUI Lang, one action can be passed on its own, and several actions go in `Action([...])`:
+在 OpenUI Lang 中，单个动作可以单独传入，多个动作放进 `Action([...])`：
 
 ```text
 askBtn = Button("Tell me more", @ToAssistant("Tell me more about these tickets"))
 submitBtn = Button("Create", Action([@Run(createResult), @Run(tickets), @Reset($title)]))
 ```
 
-See [Actions](/docs/openui-lang/actions) for the full rules.
+完整规则参见[动作](/docs/openui-lang/actions)。
 
-See [Reactive State](/docs/openui-lang/reactive-state) for `$variables` and [Queries & Mutations](/docs/openui-lang/queries-mutations) for `@Run`.
+`$variables` 参见[响应式状态](/docs/openui-lang/reactive-state)，`@Run` 参见[查询与变更](/docs/openui-lang/queries-mutations)。
 
-### Inline mode
+### 内联模式
 
-When `inlineMode` is enabled in the prompt config, the LLM can respond with either:
+在提示词配置中启用 `inlineMode` 后，LLM 可以用以下任意一种方式响应：
 
-- **Code** (fenced in triple backticks), for creating or changing the UI
-- **Text only**, for answering questions without modifying the UI
+- **代码**（用三个反引号围起来），用于创建或修改 UI
+- **纯文本**，用于在不修改 UI 的情况下回答问题
 
-The parser extracts code from fences automatically. Text outside fences is shown as chat.
+解析器会自动从围栏中提取代码。围栏外的文本作为聊天内容展示。
 
-### Using `triggerAction` in components
+### 在组件中使用 `triggerAction`
 
-Inside `defineComponent`, use the `useTriggerAction` hook:
+在 `defineComponent` 内部使用 `useTriggerAction` hook：
 
 ```tsx
 const MyButton = defineComponent({
@@ -90,15 +90,15 @@ const MyButton = defineComponent({
 });
 ```
 
-`triggerAction(userMessage, formName?, action?)` accepts optional second and third arguments. To let the model choose what a component does on click, give it an `action()` prop and pass that prop as the third argument. See [Action props in your components](/docs/openui-lang/actions#action-props-in-your-components).
+`triggerAction(userMessage, formName?, action?)` 接受可选的第二、第三个参数。要让模型决定组件点击后的行为，给它一个 `action()` prop，并把该 prop 作为第三个参数传入。参见[组件中的动作 prop](/docs/openui-lang/actions#action-props-in-your-components)。
 
 ---
 
-## Reactive state (`$variables`)
+## 响应式状态（`$variables`）
 
-In OpenUI Lang, `$variables` hold reactive state that components can read and write. When the model writes `$days = "7"` and passes it to a Select, the renderer keeps the Select and `$days` in sync.
+在 OpenUI Lang 中，`$variables` 承载组件可以读写的响应式状态。当模型写下 `$days = "7"` 并把它传给一个 Select 时，渲染器会让 Select 与 `$days` 保持同步。
 
-For component authors building custom libraries, the `useStateField` hook provides this binding:
+对构建自定义组件库的组件作者来说，`useStateField` hook 提供了这种绑定：
 
 ```tsx
 import { useStateField, reactive } from "@openuidev/react-lang";
@@ -123,19 +123,19 @@ const MySelect = defineComponent({
 });
 ```
 
-`useStateField` unifies form state and reactive `$variable` binding. When the prop is a `$variable`, `setValue` updates the store and triggers all dependent queries and expressions to re-evaluate.
+`useStateField` 统一了表单状态与响应式 `$variable` 绑定。当 prop 是一个 `$variable` 时，`setValue` 会更新存储，并触发所有依赖它的查询与表达式重新求值。
 
-See [Reactive State](/docs/openui-lang/reactive-state) for the language-level documentation.
+语言层面的说明参见[响应式状态](/docs/openui-lang/reactive-state)。
 
 ---
 
-## Form state
+## 表单状态
 
-The `Renderer` tracks field values automatically. Components use `useStateField` (preferred) or the lower-level `useSetFieldValue` and `useGetFieldValue` to read and write state.
+`Renderer` 会自动跟踪字段值。组件使用 `useStateField`（首选）或更底层的 `useSetFieldValue` 与 `useGetFieldValue` 来读写状态。
 
-### Persistence
+### 持久化
 
-Use `onStateUpdate` to persist field state (e.g. to a message in your thread store) and `initialState` to hydrate it on load.
+用 `onStateUpdate` 持久化字段状态（例如存入你线程存储中的某条消息），用 `initialState` 在加载时填充。
 
 ```tsx
 <Renderer
@@ -149,25 +149,25 @@ Use `onStateUpdate` to persist field state (e.g. to a message in your thread sto
 />
 ```
 
-`onStateUpdate` fires on every field change. The state format is opaque, so persist and hydrate it as-is.
+`onStateUpdate` 在每次字段变化时触发。状态格式是不透明的，请原样持久化和填充。
 
-### Field hooks
+### 字段 Hook
 
-Use these inside `defineComponent` renderers:
+在 `defineComponent` 渲染器内部使用：
 
-| Hook                 | Signature                                                                                                                                    | Description                                                       |
+| Hook                 | 签名                                                                                                                                         | 说明                                                              |
 | :------------------- | :------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------- |
-| `useStateField`      | `(name: string, value?: unknown) => { value: unknown, setValue: (v: unknown) => void }`                                                      | **Preferred.** Unified form state + reactive `$variable` binding. |
-| `useGetFieldValue`   | `(formName: string \| undefined, name: string) => any`                                                                                       | Read a field's current value.                                     |
-| `useSetFieldValue`   | `(formName: string \| undefined, componentType: string \| undefined, name: string, value: any, shouldTriggerSaveCallback?: boolean) => void` | Write a field value.                                              |
-| `useFormName`        | `() => string \| undefined`                                                                                                                  | Get the enclosing form's name.                                    |
-| `useSetDefaultValue` | `(options: { formName?, componentType, name, existingValue, defaultValue, shouldTriggerSaveCallback? }) => void`                             | Set a default if no value exists.                                 |
+| `useStateField`      | `(name: string, value?: unknown) => { value: unknown, setValue: (v: unknown) => void }`                                                      | **首选。** 统一的表单状态 + 响应式 `$variable` 绑定。             |
+| `useGetFieldValue`   | `(formName: string \| undefined, name: string) => any`                                                                                       | 读取字段当前值。                                                  |
+| `useSetFieldValue`   | `(formName: string \| undefined, componentType: string \| undefined, name: string, value: any, shouldTriggerSaveCallback?: boolean) => void` | 写入字段值。                                                      |
+| `useFormName`        | `() => string \| undefined`                                                                                                                  | 获取外层表单的名字。                                              |
+| `useSetDefaultValue` | `(options: { formName?, componentType, name, existingValue, defaultValue, shouldTriggerSaveCallback? }) => void`                             | 在没有值时设置默认值。                                            |
 
 ---
 
-## Validation
+## 校验
 
-Form fields can declare validation rules. The `Form` component provides a validation context via `useFormValidation`.
+表单字段可以声明校验规则。`Form` 组件通过 `useFormValidation` 提供校验上下文。
 
 ```ts
 interface FormValidationContextValue {
@@ -180,6 +180,6 @@ interface FormValidationContextValue {
 }
 ```
 
-Built-in validators include `required`, `minLength`, `maxLength`, `min`, `max`, `pattern`, and `email`. Custom validators can be added via `builtInValidators`.
+内置校验器包括 `required`、`minLength`、`maxLength`、`min`、`max`、`pattern` 和 `email`。可以通过 `builtInValidators` 添加自定义校验器。
 
 ---

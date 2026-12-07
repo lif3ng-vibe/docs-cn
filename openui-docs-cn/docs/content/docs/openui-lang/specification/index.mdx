@@ -1,40 +1,40 @@
 ---
-title: Specification
-description: Language specification for OpenUI Lang 1.0. The entry rule, @-calls, action expressions, stored messages, and error codes.
+title: 规范
+description: OpenUI Lang 1.0 语言规范。入口规则、@ 调用、动作表达式、存储消息与错误码。
 ---
 
-OpenUI Lang 1.0 extends the [v0.5 specification](/docs/openui-lang/specification/v0.5). The statement syntax is unchanged. 1.0 adds one expression form, a lone action without an `Action([...])` wrapper. It also adds a clear entry rule, custom functions and actions, a format for stored messages, and new error codes. See [What's New in 1.0](/docs/openui-lang/whats-new) for upgrade notes.
+OpenUI Lang 1.0 在 [v0.5 规范](/docs/openui-lang/specification/v0.5)的基础上扩展。语句语法保持不变，1.0 新增了一种表达式形式——不带 `Action([...])` 包装的单独动作；还新增了明确的入口规则、自定义函数和动作、存储消息的格式以及新的错误码。升级说明参见 [1.0 新特性](/docs/openui-lang/whats-new)。
 
-## Syntax Overview
+## 语法概览
 
-A program is a list of **assignment statements**, one per line:
+程序是若干**赋值语句**的列表，每行一条：
 
 ```text
 identifier = Expression
 ```
 
-The statement kinds are the same as in v0.5: component or value statements, `$variable` declarations, and `Query` or `Mutation` statements. 1.0 adds these expression forms:
+语句种类与 v0.5 相同：组件或值语句、`$variable` 声明，以及 `Query` 或 `Mutation` 语句。1.0 新增了这些表达式形式：
 
-| Form            | Syntax              | Example                                |
+| 形式            | 语法                | 示例                                   |
 | --------------- | ------------------- | -------------------------------------- |
-| Function call   | `@Name(args)`       | `@Percent(done, total)`                |
-| Action          | `@Name(args)`       | `@ToAssistant("Tell me more")`         |
-| Several actions | `Action([actions])` | `Action([@Run(save), @Reset($title)])` |
+| 函数调用        | `@Name(args)`       | `@Percent(done, total)`                |
+| 动作            | `@Name(args)`       | `@ToAssistant("Tell me more")`         |
+| 多个动作        | `Action([actions])` | `Action([@Run(save), @Reset($title)])` |
 
-All other expressions and operators work as in v0.5.
+其余表达式和运算符与 v0.5 相同。
 
-## Core Rules
+## 核心规则
 
-1. **One statement per line:** `identifier = Expression`
-2. **Entry:** the statement named `root`. See [Entry Statement](#entry-statement).
-3. **Positional arguments:** mapped to props, function params, and action params by Zod key order. `null` skips an optional argument.
-4. **Forward references allowed:** a statement can use a name defined later.
-5. **`@` is required** for functions and actions. `Count(x)` is not a call. Only `Action([...])` works without the `@`.
-6. **Last definition wins:** if two statements share a name, the later one is used.
+1. **每行一条语句**：`identifier = Expression`
+2. **入口**：名为 `root` 的语句。参见 [入口语句](#entry-statement)。
+3. **位置参数**：按 Zod 键顺序映射到 props、函数参数和动作参数。`null` 跳过一个可选参数。
+4. **允许前向引用**：语句可以使用后面才定义的名称。
+5. **函数和动作必须带 `@`**：`Count(x)` 不是调用。只有 `Action([...])` 可以不带 `@`。
+6. **后定义优先**：如果两条语句同名，使用靠后的那条。
 
-## Entry Statement
+## 入口语句
 
-The entry is the statement named `root`. Its value must be a component: a call, a reference to one, or an expression that gives one.
+入口是名为 `root` 的语句。它的值必须是一个组件：一次调用、对组件的引用，或能求值为组件的表达式。
 
 ```text
 $compact = false
@@ -43,90 +43,90 @@ compactView = TextContent("3 open")
 fullView = Card([TextContent("3 open tickets")])
 ```
 
-With no `root` statement, the first statement that calls the library's root component is the entry, wherever it is. It renders, with a `no-root` warning:
+没有 `root` 语句时，第一条调用库根组件的语句就是入口，无论它在哪里。它会渲染，并伴随一条 `no-root` 警告：
 
 ```text
 title = TextContent("Orders")
 page = Card([title])
 ```
 
-In every other case nothing renders. The parser reports `no-root` on every parse. Renderers, such as the React `Renderer`, hold errors back until the stream ends, so a missing entry is not shown as an error while streaming.
+其他任何情况下什么都不渲染。解析器每次解析都会报告 `no-root`。渲染器（例如 React 的 `Renderer`）会把错误留到流结束后再报，因此缺少入口在流式传输期间不会作为错误显示。
 
-The fallback needs the root component name. The `Renderer` takes it from the library. A parser on the server needs it as the second argument: `createParser(library.toJSONSchema(), library.root)`.
+回退机制需要根组件名称。`Renderer` 从库中获取；服务器端的解析器则需要把它作为第二个参数传入：`createParser(library.toJSONSchema(), library.root)`。
 
-## Function Calls
+## 函数调用
 
-`@Name(args)` calls a built-in function or a custom function from the library. The built-ins are the same as in v0.5. Built-ins are looked up first, and a library cannot reuse the name of a built-in function or action.
+`@Name(args)` 调用内置函数或库中的自定义函数。内置函数与 v0.5 相同。查找时内置函数优先，库不能复用内置函数或动作的名称。
 
-Custom function arguments are checked like component props:
+自定义函数的参数像组件 props 一样检查：
 
-- A literal argument with the wrong type, or a required one that is missing or `null`, makes the call `null`. The error is `type-mismatch`, `missing-required`, or `null-required`.
-- A wrong optional argument is dropped and its default applies. Extra arguments report `excess-args` and are dropped.
-- A required argument that is `null` at runtime, such as an unset `$variable`, makes the call `null` with no error.
-- A wrong runtime type, a function that throws, or a result that does not match `returns` reports `runtime-error`. The call is `null`.
+- 字面量参数类型错误，或必填参数缺失/为 `null`，该调用求值为 `null`。错误码为 `type-mismatch`、`missing-required` 或 `null-required`。
+- 可选参数类型错误时被丢弃，改用默认值。多余参数报告 `excess-args` 并被丢弃。
+- 必填参数在运行时为 `null`（例如未赋值的 `$variable`）时，该调用求值为 `null`，不报错。
+- 运行时类型错误、函数抛出异常，或结果不符合 `returns`，报告 `runtime-error`。该调用为 `null`。
 
-Custom functions must be pure and synchronous. The client may call them any number of times, in any order.
+自定义函数必须纯净且同步。客户端可以以任意顺序调用任意多次。
 
-A call to an `@Name` that is not a built-in function, an action, or a library function reports `unknown-function` and evaluates to `null`. The rest of the statement still renders:
+调用一个既不是内置函数、动作，也不是库函数的 `@Name` 时，报告 `unknown-function` 并求值为 `null`。语句的其余部分仍会渲染：
 
 ```text
 root = Card([total])
 total = TextContent("Total: " + @Total(items))
 ```
 
-See [Functions](/docs/openui-lang/functions).
+参见 [函数](/docs/openui-lang/functions)。
 
-## Action Expressions
+## 动作表达式
 
-One action needs no wrapper. Several actions go in `Action([...])` and run in order:
+单个动作不需要包装。多个动作放进 `Action([...])`，按顺序执行：
 
 ```text
 askBtn = Button("Tell me more", @ToAssistant("Tell me more about this order"))
 saveBtn = Button("Save", Action([@Run(save), @Run(orders), @Reset($note)]))
 ```
 
-`@ToAssistant("Hi")` is the same as `Action([@ToAssistant("Hi")])`. A nested `Action([...])` is flattened. A plain list of actions, such as `[@Set($a, 1), @ToAssistant("Hi")]`, is not an action. It is plain data, with no error.
+`@ToAssistant("Hi")` 等价于 `Action([@ToAssistant("Hi")])`。嵌套的 `Action([...])` 会被展平。动作的普通列表，例如 `[@Set($a, 1), @ToAssistant("Hi")]`，不是动作，只是普通数据，不报错。
 
-### Built-in actions
+### 内置动作
 
-| Action                            | Description                                                              |
+| 动作                               | 说明                                                                     |
 | --------------------------------- | ------------------------------------------------------------------------ |
-| `@ToAssistant(message, context?)` | Send a `continue_conversation` event. `context` can be any value         |
-| `@OpenUrl(url)`                   | Send an `open_url` event                                                 |
-| `@Set($var, value)`               | Set a `$variable`. `value` is evaluated when the action runs             |
-| `@Reset($var1, $var2)`            | Restore `$variables` to declared defaults                                |
-| `@Run(ref)`                       | Run a Mutation or re-fetch a Query. A mutation that fails stops the rest |
-| `@Name(args)`                     | A custom action. Sends an event with `type: "Name"` and `params`         |
+| `@ToAssistant(message, context?)` | 发送 `continue_conversation` 事件。`context` 可以是任意值                |
+| `@OpenUrl(url)`                   | 发送 `open_url` 事件                                                     |
+| `@Set($var, value)`               | 设置一个 `$variable`。`value` 在动作执行时求值                           |
+| `@Reset($var1, $var2)`            | 将 `$variables` 恢复为声明时的默认值                                     |
+| `@Run(ref)`                       | 执行一个 Mutation 或重新拉取一个 Query。变更失败会阻止其后的动作         |
+| `@Name(args)`                     | 自定义动作。发送带 `type: "Name"` 和 `params` 的事件                     |
 
-The `context` of `@ToAssistant` reaches the host unchanged in `params.context`:
+`@ToAssistant` 的 `context` 在 `params.context` 中原样到达宿主：
 
 ```text
 approveBtn = Button("Approve", @ToAssistant("Approve this order", {orderId: 42}))
 ```
 
-Each event carries the form state as of when its action runs.
+每个事件携带其动作执行时刻的表单状态。
 
-### Invalid actions
+### 非法动作
 
-An action with invalid arguments is skipped and the rest still run. A mutation that runs and fails stops the rest. A custom action with any invalid argument, required or optional, is a no-op. It does not fall back to a default.
+参数非法的动作被跳过，其余动作照常执行。执行后失败的变更会阻止其后的动作。自定义动作只要有任何一个参数非法——无论必填还是可选——就是空操作，不会回退到默认值。
 
-Only an `@Name(...)` call written in the program creates a custom action. An object, a `$variable`, or a query row shaped like an action never reaches the host as one.
+只有程序中写出的 `@Name(...)` 调用才会成为自定义动作。形状像动作的对象、`$variable` 或查询行，永远不会以动作的身份到达宿主。
 
-### Restricted action slots
+### 受限动作槽位
 
-A prop can accept only some actions. The prompt prints it with the action names:
+prop 可以只接受部分动作。提示词会把它连同动作名一起打印：
 
 ```text
 ShareButton(label: string, share: @CopyToClipboard | @OpenUrl)
 ```
 
-In the JSON Schema, the prop is an `anyOf` of `$ref`s to the action names. A prop that takes any action is `{"$ref": "#/$defs/ActionExpression"}`. In 1.0 the restriction shapes the prompt and the schema only. At runtime the slot accepts any action.
+在 JSON Schema 中，该 prop 是指向动作名的 `$ref` 组成的 `anyOf`。接受任意动作的 prop 是 `{"$ref": "#/$defs/ActionExpression"}`。在 1.0 中，这种限制只影响提示词和 schema，运行时该槽位接受任何动作。
 
-See [Actions](/docs/openui-lang/actions).
+参见 [动作](/docs/openui-lang/actions)。
 
-## Stored Messages
+## 存储消息
 
-A host stores a response as text, with marker lines that start with `]]>openui:`. The model never writes or sees them.
+宿主把响应存为文本，附带以 `]]>openui:` 开头的标记行。模型从不写出也看不到这些标记。
 
 ```text
 ]]>openui:content?library=support%401.2.0
@@ -137,37 +137,37 @@ title = TextContent("Order 42")
 ]]>openui:end
 ```
 
-| Line                | Meaning                                            |
+| 行                  | 含义                                               |
 | ------------------- | -------------------------------------------------- |
-| `]]>openui:content` | Starts the program, or prose with fenced programs  |
-| `]]>openui:context` | Starts host data, such as form state. Usually JSON |
-| `]]>openui:end`     | The stream finished                                |
+| `]]>openui:content` | 开始程序正文，或带围栏程序的散文                   |
+| `]]>openui:context` | 开始宿主数据，例如表单状态。通常是 JSON            |
+| `]]>openui:end`     | 流已结束                                           |
 
-A `]]>openui:content` marker in the middle of a line is first moved onto its own line. Other markers count only at the start of a line. With several `content` sections, the last one wins. Text with no markers is the content. `end` is absent when the host did not mark the stream as finished. A message without it still renders. See [Message Protocol](/docs/openui-lang/message-protocol).
+行中间出现的 `]]>openui:content` 标记会先移到独立的一行。其他标记只有出现在行首才算数。有多个 `content` 部分时，最后一个生效。没有标记的文本就是内容。宿主未把流标记为已结束时，`end` 不存在；没有它消息仍能渲染。参见 [消息协议](/docs/openui-lang/message-protocol)。
 
-## Error Codes
+## 错误码
 
-| Code                | Meaning                                                  | Result                              |
+| 代码                | 含义                                                     | 结果                                |
 | ------------------- | -------------------------------------------------------- | ----------------------------------- |
-| `unknown-component` | Component not in the library                             | Component dropped                   |
-| `missing-required`  | Required prop or param missing                           | Default if any, else dropped        |
-| `null-required`     | Required prop or param is `null`                         | Same as `missing-required`          |
-| `type-mismatch`     | Wrong type, enum value, or data in a component-only slot | Default if any, else dropped        |
-| `excess-args`       | More arguments than props or params                      | Extras dropped, still renders       |
-| `inline-reserved`   | `Query` or `Mutation` used inline                        | Evaluates to nothing                |
-| `unknown-function`  | `@Name` is not a built-in, action, or library function   | Call is `null`, statement kept      |
-| `no-root`           | No usable entry                                          | Warning with the fallback, or fatal |
-| `parse-failed`      | Text with no statements                                  | Fatal                               |
-| `runtime-error`     | Evaluation or a function call failed                     | The prop or call is `null`          |
+| `unknown-component` | 组件不在库中                                             | 组件被丢弃                          |
+| `missing-required`  | 必填 prop 或参数缺失                                     | 有默认值则用默认值，否则丢弃        |
+| `null-required`     | 必填 prop 或参数为 `null`                                | 与 `missing-required` 相同          |
+| `type-mismatch`     | 类型、枚举值错误，或组件专用槽位中的数据非法             | 有默认值则用默认值，否则丢弃        |
+| `excess-args`       | 参数多于 props 或形参                                    | 多余的丢弃，仍渲染                  |
+| `inline-reserved`   | `Query` 或 `Mutation` 被内联使用                         | 求值为空                            |
+| `unknown-function`  | `@Name` 不是内置函数、动作或库函数                       | 调用为 `null`，语句保留             |
+| `no-root`           | 没有可用入口                                             | 警告并回退，或致命错误              |
+| `parse-failed`      | 文本中没有任何语句                                       | 致命错误                            |
+| `runtime-error`     | 求值或函数调用失败                                       | 该 prop 或调用为 `null`             |
 
-`unknown-function` and `no-root` are new in 1.0. Query, mutation, and render errors are as in the [Renderer](/docs/openui-lang/renderer) docs.
+`unknown-function` 和 `no-root` 是 1.0 新增的。查询、变更和渲染错误与 [Renderer](/docs/openui-lang/renderer) 文档中一致。
 
-An error with `severity: "warning"` did not stop the page from rendering. Today that is the `no-root` fallback. Skip warnings when you send errors back to the model.
+`severity: "warning"` 的错误没有阻止页面渲染。目前只有 `no-root` 回退属于这一类。把错误回传给模型时，跳过 warning 级别。
 
-## Prompt Feature Flags
+## 提示词功能开关
 
-The flags are the same as in v0.5, plus `builtinFunctions`. It lists the built-in functions in a library without `toolCalls` or `bindings`. A library's own functions and actions are always listed. See [System Prompts](/docs/openui-lang/system-prompts).
+开关与 v0.5 相同，外加 `builtinFunctions`。它让库在没有启用 `toolCalls` 或 `bindings` 时也列出内置函数。库自己的函数和动作始终会列出。参见 [系统提示词](/docs/openui-lang/system-prompts)。
 
-## Streaming
+## 流式传输
 
-Forward references and hoisting work as in v0.5. When the stream ends, the result equals a parse of the full text: statements, entry, errors, and state defaults.
+前向引用和提升与 v0.5 相同。流结束时，结果等价于对完整文本的一次解析：语句、入口、错误和状态默认值。

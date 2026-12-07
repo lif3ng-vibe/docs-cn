@@ -1,61 +1,61 @@
 ---
 title: v0.5
-description: Full language specification for OpenUI Lang v0.5 - reactive state, queries, mutations, and built-in functions.
+description: OpenUI Lang v0.5 完整语言规范——响应式状态、查询、变更与内置函数。
 ---
 
 <Callout type="info">
-  This is the **v0.5** specification, kept as it was released. For the current version, see the
-  [Specification](/docs/openui-lang/specification).
+  这是 **v0.5** 规范，按发布时的原样保留。当前版本请参见
+  [规范](/docs/openui-lang/specification)。
 </Callout>
 
-OpenUI Lang v0.5 extends the [v0.1 specification](/docs/openui-lang/specification/v0.1) with reactive state, data fetching, and built-in functions. See the [Evolution Guide](/docs/openui-lang/evolution-guide) to understand how the language evolved from static UI generation to interactive apps.
+OpenUI Lang v0.5 在 [v0.1 规范](/docs/openui-lang/specification/v0.1)的基础上增加了响应式状态、数据获取和内置函数。这门语言如何从静态 UI 生成演进到交互应用，参见 [演进指南](/docs/openui-lang/evolution-guide)。
 
-## Syntax Overview
+## 语法概览
 
-The language consists of **assignment statements** - one per line.
+这门语言由**赋值语句**组成——每行一条。
 
 ```text
 identifier = Expression
 ```
 
-Three types of statements:
+三种语句类型：
 
-| Statement         | Syntax                                       | Example                                |
+| 语句       | 语法                                         | 示例                                   |
 | ----------------- | -------------------------------------------- | -------------------------------------- |
-| Component         | `name = Component(args...)`                  | `header = CardHeader("Title")`         |
-| State declaration | `$name = defaultValue`                       | `$days = "7"`                          |
-| Data statement    | `name = Query(...)` / `name = Mutation(...)` | `data = Query("tool", {}, {rows: []})` |
+| 组件       | `name = Component(args...)`                  | `header = CardHeader("Title")`         |
+| 状态声明   | `$name = defaultValue`                       | `$days = "7"`                          |
+| 数据语句   | `name = Query(...)` / `name = Mutation(...)` | `data = Query("tool", {}, {rows: []})` |
 
-## Expressions & Types
+## 表达式与类型
 
-| Type           | Syntax              | Example                       |
+| 类型           | 语法                | 示例                          |
 | -------------- | ------------------- | ----------------------------- |
-| Component call | `Type(arg1, arg2)`  | `Header("Title", "Subtitle")` |
-| Built-in call  | `@Name(args)`       | `@Count(data.rows)`           |
-| String         | `"text"`            | `"Hello"`                     |
-| Number         | `123`, `12.5`, `-5` | `42`                          |
-| Boolean        | `true` / `false`    | `true`                        |
+| 组件调用       | `Type(arg1, arg2)`  | `Header("Title", "Subtitle")` |
+| 内置函数调用   | `@Name(args)`       | `@Count(data.rows)`           |
+| 字符串         | `"text"`            | `"Hello"`                     |
+| 数字           | `123`, `12.5`, `-5` | `42`                          |
+| 布尔值         | `true` / `false`    | `true`                        |
 | Null           | `null`              | `null`                        |
-| Array          | `[a, b, c]`         | `["Jan", "Feb"]`              |
-| Object         | `{key: val}`        | `{sql: "SELECT *"}`           |
-| Reference      | `identifier`        | `myHeader`                    |
-| State ref      | `$identifier`       | `$days`                       |
-| Member access  | `a.b.c`             | `data.rows.title`             |
-| Ternary        | `cond ? a : b`      | `$show ? form : null`         |
-| Binary ops     | `a + b`, `a == b`   | `"" + $days + " days"`        |
+| 数组           | `[a, b, c]`         | `["Jan", "Feb"]`              |
+| 对象           | `{key: val}`        | `{sql: "SELECT *"}`           |
+| 引用           | `identifier`        | `myHeader`                    |
+| 状态引用       | `$identifier`       | `$days`                       |
+| 成员访问       | `a.b.c`             | `data.rows.title`             |
+| 三元表达式     | `cond ? a : b`      | `$show ? form : null`         |
+| 二元运算       | `a + b`, `a == b`   | `"" + $days + " days"`        |
 
-### Operators
+### 运算符
 
-| Category   | Operators                        |
+| 类别   | 运算符                           |
 | ---------- | -------------------------------- |
-| Arithmetic | `+`, `-`, `*`, `/`, `%`          |
-| Comparison | `==`, `!=`, `>`, `<`, `>=`, `<=` |
-| Logical    | `&&`, `\|\|`                     |
-| Unary      | `!`, `-`                         |
+| 算术   | `+`, `-`, `*`, `/`, `%`          |
+| 比较   | `==`, `!=`, `>`, `<`, `>=`, `<=` |
+| 逻辑    | `&&`, `\|\|`                     |
+| 一元      | `!`, `-`                         |
 
-### Member access and array pluck
+### 成员访问与数组提取
 
-`data.rows.title` on an array extracts the `title` field from every element - column pluck.
+对数组使用 `data.rows.title` 会从每个元素中提取 `title` 字段——按列提取。
 
 ```text
 data = Query("list", {}, {rows: []})
@@ -63,18 +63,18 @@ tbl = Table([Col("Title", data.rows.title)])   // plucks title from each row
 kpi = TextContent("" + data.total)              // access a single field
 ```
 
-## Core Rules
+## 核心规则
 
-1. **One statement per line:** `identifier = Expression`
-2. **Root entry point:** `root = Root([children])`. If missing, nothing renders. The root component name comes from your library definition.
-3. **Top-down generation:** Layout → Components → Data for progressive streaming.
-4. **Positional arguments:** Mapped to props by Zod schema key order.
-5. **Forward references allowed:** `root = Stack([chart])` can appear before `chart = ...` is defined.
-6. **Positional only:** Write `Stack([children], "row", "l")` NOT `Stack([children], direction: "row", gap: "l")`.
+1. **每行一条语句**：`identifier = Expression`
+2. **根入口**：`root = Root([children])`。如果缺失，什么都不渲染。根组件名称来自你的库定义。
+3. **自上而下生成**：布局 → 组件 → 数据，便于渐进式流式输出。
+4. **位置参数**：按 Zod schema 键顺序映射到 props。
+5. **允许前向引用**：`root = Stack([chart])` 可以出现在 `chart = ...` 定义之前。
+6. **只支持位置传参**：写 `Stack([children], "row", "l")`，不要写 `Stack([children], direction: "row", gap: "l")`。
 
-## Reactive State (`$variables`)
+## 响应式状态（`$variables`）
 
-Declare with `$name = default`:
+用 `$name = default` 声明：
 
 ```text
 $days = "7"
@@ -82,15 +82,15 @@ $title = ""
 $showEdit = false
 ```
 
-Two-way binding: passing `$days` to `Select("days", $days, [...])` binds the variable to the input. User changes → variable updates → all expressions referencing it re-evaluate.
+双向绑定：把 `$days` 传给 `Select("days", $days, [...])` 就把变量绑定到了输入框。用户修改 → 变量更新 → 所有引用它的表达式重新求值。
 
-## Built-in Functions
+## 内置函数
 
-All built-in functions use the `@` prefix. Using bare names (`Count(...)`) is **not supported** - only `@Count(...)`.
+所有内置函数都带 `@` 前缀。不支持裸名称（`Count(...)`），只能用 `@Count(...)`。
 
-### Data builtins
+### 数据类内置函数
 
-| Function  | Signature                                                                                                    |
+| 函数      | 签名                                                                                                         |
 | --------- | ------------------------------------------------------------------------------------------------------------ |
 | `@Count`  | `@Count(array) → number`                                                                                     |
 | `@Sum`    | `@Sum(numbers[]) → number`                                                                                   |
@@ -106,68 +106,68 @@ All built-in functions use the `@` prefix. Using bare names (`Count(...)`) is **
 | `@Floor`  | `@Floor(number) → number`                                                                                    |
 | `@Ceil`   | `@Ceil(number) → number`                                                                                     |
 
-### Iteration
+### 迭代
 
-`@Each(array, varName, template)` - render template for each element. Loop variable is only available inline.
+`@Each(array, varName, template)`——为每个元素渲染模板。循环变量只能在内联处使用。
 
-### Action steps (inside `Action([...])`)
+### 动作步骤（`Action([...])` 内）
 
-| Step                   | Description                               |
+| 步骤                   | 说明                                      |
 | ---------------------- | ----------------------------------------- |
-| `@Run(ref)`            | Execute a Mutation or re-fetch a Query    |
-| `@Set($var, value)`    | Set a `$variable` to a value              |
-| `@Reset($var1, $var2)` | Restore `$variables` to declared defaults |
-| `@ToAssistant("msg")`  | Send message to the LLM                   |
-| `@OpenUrl("url")`      | Open URL in new tab                       |
+| `@Run(ref)`            | 执行一个 Mutation 或重新拉取一个 Query    |
+| `@Set($var, value)`    | 把 `$variable` 设为某个值                 |
+| `@Reset($var1, $var2)` | 将 `$variables` 恢复为声明时的默认值      |
+| `@ToAssistant("msg")`  | 向 LLM 发送消息                           |
+| `@OpenUrl("url")`      | 在新标签页打开 URL                        |
 
-## Query and Mutation
+## Query 与 Mutation
 
-### Query (read data)
+### Query（读取数据）
 
 ```text
 data = Query("tool_name", {arg: value}, {rows: []}, 30)
 ```
 
-| Position | Type              | Description                            |
+| 位置 | 类型              | 说明                                   |
 | -------- | ----------------- | -------------------------------------- |
-| 1        | string            | Tool name                              |
-| 2        | object            | Arguments (can reference `$variables`) |
-| 3        | object            | Defaults (renders before data arrives) |
-| 4        | number (optional) | Refresh interval in seconds            |
+| 1        | string            | 工具名称                               |
+| 2        | object            | 参数（可以引用 `$variables`）          |
+| 3        | object            | 默认值（数据到达前先渲染）             |
+| 4        | number（可选）    | 刷新间隔（秒）                         |
 
-Queries execute on load. When `$variables` in args change, the query re-fetches automatically.
+查询在加载时执行。参数中的 `$variables` 变化时，查询会自动重新拉取。
 
-### Mutation (write data)
+### Mutation（写入数据）
 
 ```text
 result = Mutation("tool_name", {title: $title})
 ```
 
-Mutations do NOT execute on load. Triggered via `@Run(result)` inside an `Action`.
+Mutation 不会在加载时执行。通过 `Action` 中的 `@Run(result)` 触发。
 
-### Action composition
+### 动作组合
 
 ```text
 submitBtn = Button("Create", Action([@Run(mutation), @Run(query), @Reset($title)]))
 ```
 
-Steps execute in order. If `@Run(mutation)` fails, remaining steps are skipped.
+步骤按顺序执行。如果 `@Run(mutation)` 失败，剩余步骤被跳过。
 
-## Component Resolution
+## 组件解析
 
-Positional arguments map to named props via Zod schema key order. See [v0.1 spec](/docs/openui-lang/specification/v0.1#component-resolution) for the full mapping logic.
+位置参数按 Zod schema 键顺序映射到命名 props。完整映射逻辑参见 [v0.1 规范](/docs/openui-lang/specification/v0.1#component-resolution)。
 
-## Prompt Feature Flags
+## 提示词功能开关
 
-The system prompt is generated with feature flags that control which language features the LLM is instructed to use. See [System Prompts](/docs/openui-lang/system-prompts) for configuration.
+系统提示词（system prompt）在生成时带有功能开关，控制指示 LLM 使用哪些语言特性。配置参见 [系统提示词](/docs/openui-lang/system-prompts)。
 
-| Flag         | What it enables                                                     | Default                       |
+| 开关         | 启用的功能                                                          | 默认值                        |
 | ------------ | ------------------------------------------------------------------- | ----------------------------- |
-| `toolCalls`  | `Query()`, `Mutation()`, `@Run`, tool workflow rules                | `true` if `tools` provided    |
-| `bindings`   | `$variables`, `@Set`, `@Reset`, reactive filters                    | `true` if `toolCalls` is true |
-| `editMode`   | Incremental editing (LLM outputs only changed statements)           | `false`                       |
-| `inlineMode` | Text + fenced code responses (LLM can answer without generating UI) | `false`                       |
+| `toolCalls`  | `Query()`、`Mutation()`、`@Run`、工具工作流规则                     | 提供了 `tools` 时为 `true`    |
+| `bindings`   | `$variables`、`@Set`、`@Reset`、响应式筛选器                        | `toolCalls` 为 true 时为 `true` |
+| `editMode`   | 增量编辑（LLM 只输出变化的语句）                                    | `false`                       |
+| `inlineMode` | 文字 + 围栏代码的响应（LLM 可以不生成 UI 直接回答）                 | `false`                       |
 
-## Streaming & Hoisting
+## 流式传输与提升
 
-Forward references are allowed. See [v0.1 spec](/docs/openui-lang/specification/v0.1#streaming--hoisting) for details.
+允许前向引用。详情参见 [v0.1 规范](/docs/openui-lang/specification/v0.1#streaming--hoisting)。

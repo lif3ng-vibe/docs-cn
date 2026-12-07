@@ -1,54 +1,54 @@
 ---
-title: Actions
-description: Write one action or several in Action([...]), define custom actions, and handle them in your app.
+title: 动作
+description: 用 Action([...]) 写单个或多个动作，定义自定义动作，并在你的应用中处理它们。
 ---
 
-Actions decide what happens when the user clicks. The model writes the action into a component's action prop, such as a button's. On click the renderer runs it, or hands it to your app as an event.
+动作（action）决定用户点击后发生什么。模型把动作写进组件的动作 prop（比如按钮的）。点击时，渲染器要么自己执行它，要么把它作为事件交给你的应用。
 
-For example, an order card has an "Approve" button. The model writes `Action([@Run(approveOrder), @Run(orders), @ToAssistant("Order approved")])`. On click, the renderer runs the mutation, refreshes the order list, and sends a message to the model, in that order.
+例如，订单卡片上有一个 “Approve” 按钮。模型写出 `Action([@Run(approveOrder), @Run(orders), @ToAssistant("Order approved")])`。点击后，渲染器按顺序执行变更（mutation）、刷新订单列表、并向模型发送一条消息。
 
-Each `@ToAssistant`, `@OpenUrl`, `@Set`, `@Reset`, `@Run`, or custom `@Name` call in an action prop is an action. `Action([...])` holds several actions that run in order. The API and the generated prompt call these steps (`ActionStep`, `{ steps: [...] }`). What your `onAction` handler receives is an event.
+动作 prop 中的每个 `@ToAssistant`、`@OpenUrl`、`@Set`、`@Reset`、`@Run` 或自定义 `@Name` 调用都是一个动作。`Action([...])` 容纳多个按顺序执行的动作。API 和生成的提示词把这些步骤称为 step（`ActionStep`、`{ steps: [...] }`），而你的 `onAction` 处理器收到的是事件。
 
-## One action needs no wrapper
+## 单个动作无需包装
 
 ```text
 askBtn = Button("Explain this chart", @ToAssistant("Explain the revenue chart"))
 docsBtn = Button("Docs", @OpenUrl("https://example.com/docs"))
 ```
 
-`@ToAssistant("...")` here is the same as `Action([@ToAssistant("...")])`.
+这里的 `@ToAssistant("...")` 等价于 `Action([@ToAssistant("...")])`。
 
-## Several actions in order
+## 顺序执行多个动作
 
-Put several actions in `Action([...])`. They run in order:
+在 `Action([...])` 中放入多个动作，它们会按顺序执行：
 
 ```text
 saveBtn = Button("Save", Action([@Run(createTicket), @Run(tickets), @Reset($title)]))
 ```
 
-`Action([...])` can be its own statement and be used in several places:
+`Action([...])` 也可以作为独立语句，并在多处使用：
 
 ```text
 onSave = Action([@Run(createTicket), @Run(tickets), @Reset($title)])
 saveBtn = Button("Save", onSave)
 ```
 
-## Built-in actions
+## 内置动作
 
-| Action                            | What it does                                                                                                       |
-| :-------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
-| `@ToAssistant(message, context?)` | Sends a `continue_conversation` event with the message. `context` can be any value and reaches the host unchanged. |
-| `@OpenUrl(url)`                   | Sends an `open_url` event with `params.url`.                                                                       |
-| `@Set($var, value)`               | Sets a `$variable`. `value` is evaluated when the action runs.                                                     |
-| `@Reset($a, $b, ...)`             | Restores `$variables` to their declared defaults.                                                                  |
-| `@Run(ref)`                       | Runs a `Mutation` or fetches a `Query` again. A failed mutation stops the actions after it.                        |
-| `@Name(...)`                      | A [custom action](#custom-actions) from your library. Sends an event with `type: "Name"`.                          |
+| 动作                               | 作用                                                                                                               |
+| :--------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
+| `@ToAssistant(message, context?)` | 发送一个带消息的 `continue_conversation` 事件。`context` 可以是任意值，并原样传给宿主应用。                        |
+| `@OpenUrl(url)`                    | 发送一个 `open_url` 事件，URL 在 `params.url` 中。                                                                 |
+| `@Set($var, value)`                | 设置一个 `$variable`。`value` 在动作执行时求值。                                                                   |
+| `@Reset($a, $b, ...)`              | 将 `$variables` 恢复为声明时的默认值。                                                                             |
+| `@Run(ref)`                        | 执行一个 `Mutation`，或重新拉取一个 `Query`。变更失败会阻止其后的动作执行。                                         |
+| `@Name(...)`                       | 来自你的库的[自定义动作](#custom-actions)。发送一个 `type: "Name"` 的事件。                                         |
 
-The renderer runs `@Set`, `@Reset`, and `@Run` itself. `@ToAssistant`, `@OpenUrl`, and custom actions reach your app as events.
+渲染器自己执行 `@Set`、`@Reset` 和 `@Run`；`@ToAssistant`、`@OpenUrl` 和自定义动作则以事件的形式到达你的应用。
 
-### Context for `@ToAssistant`
+### `@ToAssistant` 的上下文
 
-The second argument of `@ToAssistant` is optional context: a string, number, object, or array. The host receives it unchanged in `event.params.context`:
+`@ToAssistant` 的第二个参数是可选的上下文：字符串、数字、对象或数组。宿主应用在 `event.params.context` 中原样收到它：
 
 ```text
 approveBtn = Button("Approve", @ToAssistant("Approve this order", {orderId: 42}))
@@ -64,15 +64,15 @@ approveBtn = Button("Approve", @ToAssistant("Approve this order", {orderId: 42})
 }
 ```
 
-With no context, or `null`, `params` is `{}`. The host decides how the context reaches the model. The chat in `@openuidev/react-ui` adds it to the stored user turn, after the form state. See [Message Protocol](/docs/openui-lang/message-protocol#the-react-ui-chat-format).
+不传上下文或传 `null` 时，`params` 为 `{}`。上下文如何到达模型由宿主决定。`@openuidev/react-ui` 的聊天界面会把它追加到存储的用户消息（user turn）中，位于表单状态之后。参见 [消息协议](/docs/openui-lang/message-protocol#the-react-ui-chat-format)。
 
-## Custom actions
+## 自定义动作
 
-The built-in actions send messages, open links, change state, and run tools. A custom action is one your app defines, such as copying text, adding an item to a cart, or opening a panel in your app. The model uses it like a built-in action. The renderer does not run it. It sends an event to your `onAction` handler, and your code does the work.
+内置动作负责发送消息、打开链接、改变状态和运行工具。自定义动作是你的应用定义的动作，例如复制文本、把商品加入购物车、或在应用中打开某个面板。模型像使用内置动作一样使用它，渲染器不执行它，而是把事件发送给你的 `onAction` 处理器，由你的代码完成工作。
 
-### Define an action
+### 定义动作
 
-This file, `message.tsx`, defines a button, a custom action, the library, and the message component that handles the event:
+下面的 `message.tsx` 文件定义了一个按钮、一个自定义动作、一个库，以及处理该事件的消息组件：
 
 ```tsx
 "use client";
@@ -138,36 +138,36 @@ export function Message({ response }: { response: string }) {
 }
 ```
 
-The model can now write:
+现在模型可以写出：
 
 ```text
 root = Button("Copy order ID", @CopyToClipboard("ORD-1042"))
 ```
 
-The user sees a "Copy order ID" button. On click, the renderer sends a `CopyToClipboard` event to `onAction`, and your handler copies "ORD-1042". The `Button` in `@openuidev/react-ui` takes an action prop the same way.
+用户会看到一个 “Copy order ID” 按钮。点击后，渲染器向 `onAction` 发送 `CopyToClipboard` 事件，你的处理器复制 “ORD-1042”。`@openuidev/react-ui` 的 `Button` 以同样的方式接收动作 prop。
 
-### Fields
+### 字段
 
-| Field         | Description                                                                  |
+| 字段          | 说明                                                                         |
 | :------------ | :--------------------------------------------------------------------------- |
-| `name`        | The name after `@` in programs, and the `type` of the event `onAction` gets. |
-| `description` | Shown next to the signature in the prompt.                                   |
-| `params`      | A `z.object(...)`. Key order is the positional order of the arguments.       |
+| `name`        | 程序中 `@` 后面的名称，也是 `onAction` 收到的事件的 `type`。                 |
+| `description` | 显示在提示词中签名旁边。                                                     |
+| `params`      | 一个 `z.object(...)`。键的顺序就是参数的位置顺序。                           |
 
-`defineAction` returns the definition with a `.ref`, used for [slots that take only some actions](#slots-that-take-only-some-actions).
+`defineAction` 返回带有 `.ref` 的定义，用于[只接受部分动作的槽位](#slots-that-take-only-some-actions)。
 
-### Using it in a program
+### 在程序中使用
 
-A custom action works anywhere a built-in action does: alone, or with other actions in `Action([...])`:
+自定义动作可以用在内置动作能用的任何地方：单独使用，或在 `Action([...])` 中与其他动作一起使用：
 
 ```text
 copyBtn = Button("Copy", @CopyToClipboard(order.id))
 copyAndClose = Button("Copy and close", Action([@CopyToClipboard(order.id), @Set($open, false)]))
 ```
 
-Arguments are positional, in the key order of `params`, and defaults apply. `@CopyToClipboard("ORD-1042")` delivers `{ text: "ORD-1042", format: "plain" }`.
+参数按位置传递，顺序遵循 `params` 的键顺序，默认值照常生效。`@CopyToClipboard("ORD-1042")` 会传递 `{ text: "ORD-1042", format: "plain" }`。
 
-### The event
+### 事件对象
 
 ```ts
 {
@@ -179,19 +179,19 @@ Arguments are positional, in the key order of `params`, and defaults apply. `@Co
 }
 ```
 
-`formState` and `formName` work as they do for the built-in events. See [Interactivity](/docs/openui-lang/interactivity#actionevent).
+`formState` 和 `formName` 的行为与内置事件相同。参见 [交互](/docs/openui-lang/interactivity#actionevent)。
 
-## Handling actions in your app
+## 在应用中处理动作
 
-### Action props in your components
+### 组件中的动作 prop
 
-Use `action()` for a prop that takes an action, as the `Button` in [Define an action](#define-an-action) does: `action: action().optional()`.
+用 `action()` 声明接收动作的 prop，就像[定义动作](#define-an-action)中的 `Button` 那样：`action: action().optional()`。
 
-At runtime the prop holds an evaluated plan, `{ steps: [...] }`, with one entry per action. Pass it to `triggerAction(label, formName, action)`, which runs the actions in order and sends events to `onAction`. When the prop is empty, `triggerAction(label)` sends a `continue_conversation` event with the label as the message.
+在运行时，该 prop 保存一份已求值的执行计划 `{ steps: [...] }`，每个动作对应一项。把它传给 `triggerAction(label, formName, action)`，后者按顺序执行动作并把事件发送给 `onAction`。当该 prop 为空时，`triggerAction(label)` 会发送一个以 label 为消息的 `continue_conversation` 事件。
 
-### Slots that take only some actions
+### 只接受部分动作的槽位
 
-A prop can name the actions it accepts. Build it from the `.ref` of a custom action and the built-in action refs in `steps`:
+prop 可以声明它接受哪些动作。用自定义动作的 `.ref` 和 `steps` 中的内置动作 ref 来构建：
 
 ```tsx
 import { defineComponent, steps, useTriggerAction } from "@openuidev/react-lang";
@@ -217,16 +217,15 @@ const ShareButton = defineComponent({
 ```
 
 <Callout type="warn">
-  Restricted slots are not enforced yet. They shape the prompt and the JSON Schema only. At runtime
-  the slot accepts any action or `Action([...])`, so `ShareButton("Ask", @ToAssistant("Hi"))` still
-  sends a `continue_conversation` event.
+  受限槽位尚未强制生效，目前只影响提示词和 JSON Schema。运行时该槽位接受任何动作或 `Action([...])`，因此
+  `ShareButton("Ask", @ToAssistant("Hi"))` 仍会发送一个 `continue_conversation` 事件。
 </Callout>
 
-### `onAction` on the `Renderer`
+### `Renderer` 上的 `onAction`
 
-The `Message` component in [Define an action](#define-an-action) handles the custom action in `onAction`. `Renderer` types `onAction` from its `library`. When the library has custom actions, the event is a union on `type`, and checking `type` narrows `params`. Here `event.params` is `{ text: string; format: "plain" | "markdown" }`.
+[定义动作](#define-an-action)中的 `Message` 组件在 `onAction` 里处理自定义动作。`Renderer` 会根据它的 `library` 推导 `onAction` 的类型。当库里有自定义动作时，事件是按 `type` 区分的联合类型，检查 `type` 即可收窄 `params`。这里 `event.params` 的类型是 `{ text: string; format: "plain" | "markdown" }`。
 
-To type a handler outside the `Renderer`, use `LibraryActionEvent`:
+要在 `Renderer` 之外为处理器标注类型，请使用 `LibraryActionEvent`：
 
 ```ts
 import type { LibraryActionEvent } from "@openuidev/react-lang";
@@ -238,9 +237,9 @@ function handleAction(event: LibraryActionEvent<typeof library>) {
 }
 ```
 
-### `onAction` on `AgentInterface`
+### `AgentInterface` 上的 `onAction`
 
-`AgentInterface` from `@openuidev/react-ui` handles `@ToAssistant` (it sends a new user message) and `@OpenUrl` (it opens the link in a new tab). Its `onAction` prop receives the events the chat does not handle, such as the events from your custom actions:
+`@openuidev/react-ui` 的 `AgentInterface` 会处理 `@ToAssistant`（发送一条新的用户消息）和 `@OpenUrl`（在新标签页打开链接）。它的 `onAction` prop 接收聊天界面没有处理的事件，例如来自你的自定义动作的事件：
 
 ```tsx
 import { AgentInterface } from "@openuidev/react-ui";
@@ -256,17 +255,17 @@ import { AgentInterface } from "@openuidev/react-ui";
 />;
 ```
 
-Here `onAction` takes a plain `ActionEvent`, so `params` is not typed from the library.
+这里 `onAction` 接收的是普通的 `ActionEvent`，因此 `params` 不会根据库推导类型。
 
-When you pass `components.AssistantMessage`, `AgentInterface` does not render the messages and does not call `onAction`. Pass `onAction` to the `Renderer` in your message component instead.
+如果传入 `components.AssistantMessage`，`AgentInterface` 就不再渲染消息，也不会调用 `onAction`。此时应把 `onAction` 传给你消息组件里的 `Renderer`。
 
-### Renderer support
+### 渲染器支持
 
-Custom actions work in the React `Renderer` from `@openuidev/react-lang`. The Vue, Svelte, and Angular renderers are on 0.4 and do not support them yet.
+自定义动作在 `@openuidev/react-lang` 的 React `Renderer` 中可用。Vue、Svelte 和 Angular 渲染器仍处于 0.4 版本，尚不支持。
 
-## Complete example
+## 完整示例
 
-An order card where one button approves the order and another copies its ID. It adds `copyToClipboard` from [Define an action](#define-an-action) to `openuiLibrary`. `sendMessage` stands for your chat's send function:
+一张订单卡片，一个按钮批准订单，另一个按钮复制订单 ID。它把[定义动作](#define-an-action)中的 `copyToClipboard` 添加到 `openuiLibrary`。`sendMessage` 代表你聊天的发送函数：
 
 ```tsx
 "use client";
@@ -307,7 +306,7 @@ export function OrderMessage({
 }
 ```
 
-The model writes:
+模型输出如下：
 
 ```text
 root = Stack([card])
@@ -319,17 +318,17 @@ approveBtn = Button("Approve", Action([@Run(approveOrder), @ToAssistant("I appro
 copyBtn = Button("Copy ID", @CopyToClipboard("ORD-1042"), "secondary")
 ```
 
-The user sees an order card with two buttons. "Approve" runs the mutation, shows the "Approved" callout, and sends "I approved order ORD-1042" to the model. "Copy ID" copies "ORD-1042" through your handler. If `approve_order` fails, the message is not sent.
+用户会看到一张带两个按钮的订单卡片。“Approve” 执行变更、显示 “Approved” 提示框，并把 “I approved order ORD-1042” 发送给模型。“Copy ID” 通过你的处理器复制 “ORD-1042”。如果 `approve_order` 失败，消息不会发送。
 
-## When to use it
+## 何时使用
 
-Use actions when:
+以下场景适合使用动作：
 
-- A click should send a follow-up to the model: `@ToAssistant`.
-- A click should change the UI or the data without the model: `@Set`, `@Reset`, `@Run`.
-- A click should do something only your app can do, such as copy text or open a panel: a custom action.
+- 点击后需要向模型发送后续消息：`@ToAssistant`。
+- 点击后需要不经过模型就改变 UI 或数据：`@Set`、`@Reset`、`@Run`。
+- 点击后需要做只有你的应用才能做的事，例如复制文本或打开面板：自定义动作。
 
-Do not use them when:
+以下场景不要使用：
 
-- The UI only needs to show or hide something based on input. Bind a `$variable` to the input instead. See [Reactive State](/docs/openui-lang/reactive-state).
-- You need a value computed from data. Use a [function](/docs/openui-lang/functions).
+- UI 只需要根据输入显示或隐藏内容。此时应把 `$variable` 绑定到输入框。参见 [响应式状态](/docs/openui-lang/reactive-state)。
+- 需要从数据计算一个值。使用[函数](/docs/openui-lang/functions)。

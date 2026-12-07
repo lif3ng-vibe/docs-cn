@@ -1,21 +1,20 @@
 ---
 title: v0.1
-description: The original OpenUI Lang specification for declarative UI generation in chat responses.
+description: 最初的 OpenUI Lang 规范，用于在聊天响应中进行声明式 UI 生成。
 ---
 
 <Callout type="info">
-  This is the **v0.1** specification, the original language for generating static UI from LLM
-  output, kept as it was released. For the current version, see the
-  [Specification](/docs/openui-lang/specification).
+  这是 **v0.1** 规范——最初用于从 LLM 输出生成静态 UI 的语言，按发布时的原样保留。
+  当前版本请参见 [规范](/docs/openui-lang/specification)。
 </Callout>
 
-OpenUI Lang is the output format the LLM generates. It is a compact, declarative, line-oriented DSL designed specifically for streaming and token efficiency.
+OpenUI Lang 是 LLM 生成的输出格式。它是一门紧凑、声明式、面向行的 DSL，专为流式传输和 Token 效率而设计。
 
-While you rarely write this language manually, understanding the syntax is helpful for debugging raw LLM outputs or building custom parsers.
+虽然你很少手写这门语言，但理解其语法有助于调试原始 LLM 输出或构建自定义解析器。
 
-## Syntax Overview
+## 语法概览
 
-The language consists of a series of **assignment statements**. Every line binds a unique identifier to an expression.
+这门语言由一系列**赋值语句**组成。每一行把一个唯一的标识符绑定到一个表达式。
 
 ```text
 root = Root([header, chart])           // 1. Entry Point
@@ -26,41 +25,41 @@ s1 = Series("Product A", [10, 20, 30])
 s2 = Series("Product B", [5, 15, 25])
 ```
 
-## Core Rules
+## 核心规则
 
-1. **One statement per line:** `identifier = Expression`
-2. **Root Entry Point:** The first statement **must** assign to the identifier `root` (or call the Root component). If missing, nothing renders.
-3. **Top-Down Generation:** Statements are generally written top-down (Layout -> Components -> Data) to maximize perceived performance during streaming.
-4. **Positional Arguments:** Arguments are mapped to component props by position, defined by the order of keys in your Zod schema.
+1. **每行一条语句**：`identifier = Expression`
+2. **根入口**：第一条语句**必须**赋值给标识符 `root`（或调用 Root 组件）。如果缺失，什么都不渲染。
+3. **自上而下生成**：语句通常自上而下书写（布局 -> 组件 -> 数据），以最大化流式传输期间的感知性能。
+4. **位置参数**：参数按位置映射到组件 props，顺序由你的 Zod schema 的键顺序决定。
 
 ---
 
-## Expressions & Types
+## 表达式与类型
 
-OpenUI Lang supports a strict subset of JavaScript values.
+OpenUI Lang 支持 JavaScript 值的一个严格子集。
 
-| Type               | Syntax              | Example                       |
+| 类型               | 语法                | 示例                          |
 | :----------------- | :------------------ | :---------------------------- |
-| **Component Call** | `Type(arg1, arg2)`  | `Header("Title", "Subtitle")` |
-| **String**         | `"text"`            | `"Hello world"`               |
-| **Number**         | `123`, `12.5`, `-5` | `42`                          |
-| **Boolean**        | `true` / `false`    | `true`                        |
+| **组件调用**       | `Type(arg1, arg2)`  | `Header("Title", "Subtitle")` |
+| **字符串**         | `"text"`            | `"Hello world"`               |
+| **数字**           | `123`, `12.5`, `-5` | `42`                          |
+| **布尔值**         | `true` / `false`    | `true`                        |
 | **Null**           | `null`              | `null`                        |
-| **Array**          | `[a, b, c]`         | `["Jan", "Feb", "Mar"]`       |
-| **Object**         | `{key: val}`        | `{variant: "info", id: 1}`    |
-| **Reference**      | `identifier`        | `myTableData`                 |
+| **数组**           | `[a, b, c]`         | `["Jan", "Feb", "Mar"]`       |
+| **对象**           | `{key: val}`        | `{variant: "info", id: 1}`    |
+| **引用**           | `identifier`        | `myTableData`                 |
 
 ---
 
-## Component Resolution
+## 组件解析
 
-The parser maps **Positional Arguments** in OpenUI Lang to **Named Props** in React using your Zod definitions.
+解析器借助你的 Zod 定义，把 OpenUI Lang 中的**位置参数**映射为 React 中的**命名 props**。
 
-## The Mapping Logic
+## 映射逻辑
 
-The order of keys in your `z.object` schema defines the expected argument order.
+`z.object` schema 中的键顺序决定了预期的参数顺序。
 
-**1. The Schema (Zod)**
+**1. Schema（Zod）**
 
 ```typescript
 const HeaderSchema = z.object({
@@ -69,13 +68,13 @@ const HeaderSchema = z.object({
 });
 ```
 
-**2. The Output (OpenUI Lang)**
+**2. 输出（OpenUI Lang）**
 
 ```text
 h1 = Header("Dashboard", "Overview")
 ```
 
-**3. The Result (React Props)**
+**3. 结果（React Props）**
 
 ```json
 {
@@ -84,15 +83,15 @@ h1 = Header("Dashboard", "Overview")
 }
 ```
 
-### Critical implications for component design
+### 对组件设计的关键影响
 
-- **Key order in z.object is the API contract.** Changing key order breaks all existing LLM outputs.
-- **Required props must come before optional props** in the schema, since trailing optional args can be omitted.
-- **The LLM learns positions from the auto-generated system prompt.** If the prompt and schema disagree (e.g., after a schema change without regenerating the prompt), output will be garbled.
+- **`z.object` 的键顺序就是 API 契约**，改变键顺序会破坏所有既有的 LLM 输出。
+- **必填 prop 必须排在可选 prop 之前**，因为末尾的可选参数可以省略。
+- **LLM 从自动生成的系统提示词中学习位置**，如果提示词与 schema 不一致（例如修改了 schema 却没有重新生成提示词），输出会错乱。
 
-## Optional Arguments
+## 可选参数
 
-Optional arguments (trailing) can be omitted.
+可选参数（位于末尾）可以省略。
 
 ```text
 // Valid: subtitle is undefined
@@ -101,11 +100,11 @@ h1 = Header("Dashboard")
 
 ---
 
-## Streaming & Hoisting
+## 流式传输与提升
 
-OpenUI Lang allows **Forward References** (Hoisting). An identifier can be used as an argument _before_ it is defined in the stream. This is critical for progressive rendering.
+OpenUI Lang 允许**前向引用**（hoisting）。标识符可以在流中定义之前就作为参数使用，这对渐进式渲染至关重要。
 
-## How it works
+## 工作原理
 
 ```text
 root = Root([table]) // "table" is referenced here...
@@ -113,13 +112,13 @@ root = Root([table]) // "table" is referenced here...
 table = Table(rows)  // ...but defined here.
 ```
 
-1. **Step 1:** The renderer parses `root`. It sees `table` is undefined. It renders a **Skeleton/Placeholder** for the table.
-2. **Step 2:** The `table` definition arrives. The renderer updates the React tree, replacing the skeleton with the actual `Table` component.
-3. **Step 3:** `rows` arrives → Table fills in with data.
+1. **第 1 步**：渲染器解析 `root`，发现 `table` 未定义，于是为表格渲染一个**骨架占位**。
+2. **第 2 步**：`table` 的定义到达，渲染器更新 React 树，用真正的 `Table` 组件替换骨架。
+3. **第 3 步**：`rows` 到达 → 表格填入数据。
 
-## Complete Syntax Example
+## 完整语法示例
 
-A complex example showing nesting, arrays, and mixed types.
+一个展示嵌套、数组和混合类型的复杂示例。
 
 ```text
 root = Root([nav, dashboard])

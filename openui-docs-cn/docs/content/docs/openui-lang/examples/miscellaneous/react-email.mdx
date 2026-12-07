@@ -1,11 +1,11 @@
 ---
 title: React Email
-description: An AI-powered email generator that uses OpenUI Lang to render 44 React Email components from natural language descriptions.
+description: 一个 AI 邮件生成器，使用 OpenUI Lang 根据自然语言描述渲染 44 个 React Email 组件。
 ---
 
-OpenUI Lang isn't limited to chat interfaces — it can power any domain-specific UI generator. This example uses [React Email](https://react.email) components as the rendering target, letting users describe emails in plain English and see them rendered live. The `@openuidev/react-email` package ships 44 email components built with `defineComponent`, a ready-to-use `emailLibrary`, and a system prompt with examples and design rules — so the LLM generates well-structured, email-client-compatible HTML out of the box.
+OpenUI Lang 不局限于聊天界面——它可以驱动任何面向特定领域的 UI 生成器。本示例使用 [React Email](https://react.email) 组件作为渲染目标，让用户用自然语言描述邮件并实时看到渲染效果。`@openuidev/react-email` 包内置了 44 个用 `defineComponent` 构建的邮件组件、一个开箱即用的 `emailLibrary`，以及附带示例和设计规则的系统提示词（system prompt）——因此 LLM 开箱即可生成结构良好、兼容邮件客户端的 HTML。
 
-[View source on GitHub →](https://github.com/thesysdev/openui/tree/main/examples/miscellaneous/react-email)
+[在 GitHub 上查看源码 →](https://github.com/thesysdev/openui/tree/main/examples/miscellaneous/react-email)
 
 <div className="bg-[rgba(0,0,0,0.05)] dark:bg-gray-900 rounded-2xl h-[500px] flex p-2">
   <LazyVideo
@@ -20,9 +20,9 @@ OpenUI Lang isn't limited to chat interfaces — it can power any domain-specifi
   />
 </div>
 
-## Building an email library with OpenUI Lang
+## 用 OpenUI Lang 构建邮件组件库
 
-Each email component wraps a React Email primitive with inline styles (required by email clients that strip `<style>` tags). Here's a simplified example:
+每个邮件组件都用内联样式包装一个 React Email 原生组件（某些邮件客户端会剔除 `<style>` 标签，因此必须内联）。下面是一个简化示例：
 
 ```tsx
 const EmailButton = defineComponent({
@@ -49,7 +49,7 @@ const EmailButton = defineComponent({
 });
 ```
 
-All 44 components are assembled into `emailLibrary` via `createLibrary`. Consumers import the library and prompt options — individual components are internal:
+全部 44 个组件通过 `createLibrary` 组装进 `emailLibrary`。使用者只需导入库和提示词选项——单个组件并不对外暴露：
 
 ```tsx
 import { emailLibrary, emailPromptOptions } from "@openuidev/react-email";
@@ -61,45 +61,45 @@ const systemPrompt = emailLibrary.prompt(emailPromptOptions);
 <Renderer response={openuiCode} library={emailLibrary} isStreaming={isStreaming} />;
 ```
 
-Once streaming completes, the `useEmailRendering` hook calls `render()` from `@react-email/render` with `{ pretty: true }` client-side to produce formatted HTML for the "Copy HTML" button.
+流式传输完成后，`useEmailRendering` hook 会在客户端调用 `@react-email/render` 的 `render()` 并传入 `{ pretty: true }`，为 “Copy HTML” 按钮生成格式化的 HTML。
 
-See [Defining Components](/docs/openui-lang/defining-components) for the full `defineComponent` API.
+`defineComponent` 的完整 API 参见 [定义组件](/docs/openui-lang/defining-components)。
 
-## Architecture
+## 架构
 
 ```
 Browser (email editor) -- POST /api/chat --> Next.js route --> Gateway --> model
                         <-- SSE stream --                       (corrected OpenUI Lang)
 ```
 
-The client sends a conversation to `/api/chat`. The API route loads the generated `emailLibrary` instructions, sends messages through the [Gateway](/docs/gateway) with streaming, and returns SSE events. On the client, `emailLibrary` maps each OpenUI Lang node to a React Email component that renders progressively as tokens arrive.
+客户端把会话发送到 `/api/chat`。API 路由加载生成的 `emailLibrary` 指令，以流式方式把消息经由[网关](/docs/gateway)发出，并返回 SSE 事件。在客户端，`emailLibrary` 把每个 OpenUI Lang 节点映射到一个 React Email 组件，随 Token 到达逐步渲染。
 
-The key difference from other examples: the output isn't interactive UI — it's static email content. The split-view editor shows a live preview on the right and formatted HTML on the left, with copy buttons for both the HTML and the subject line.
+与其他示例的关键区别在于：输出不是可交互的 UI，而是静态邮件内容。分栏编辑器在右侧显示实时预览，左侧显示格式化的 HTML，HTML 和主题行都有对应的复制按钮。
 
-## Project layout
+## 项目结构
 
 ```
 examples/miscellaneous/react-email/
-|- src/app/                 # Next.js app (layout, page, API route)
+|- src/app/                 # Next.js 应用（布局、页面、API 路由）
 |- src/components/
-|  |- composePage/          # Landing page with conversation starters
-|  |- emailEditor/          # Split view (top bar, HTML panel, preview, input)
-|  |- loadingDots.tsx       # Loading animation (shared)
-|  |- session.ts            # Session persistence (shared)
-|- src/hooks/               # Theme, clipboard, auto-scroll, email rendering
-|- src/generated/           # Auto-generated system prompt
+|  |- composePage/          # 落地页（含会话开场示例）
+|  |- emailEditor/          # 分栏视图（顶栏、HTML 面板、预览、输入框）
+|  |- loadingDots.tsx       # 加载动画（共享）
+|  |- session.ts            # 会话持久化（共享）
+|- src/hooks/               # 主题、剪贴板、自动滚动、邮件渲染
+|- src/generated/           # 自动生成的系统提示词
 
 packages/react-email/
-|- src/components/          # 44 email components (defineComponent)
-|- src/index.ts             # Library, groups, examples, rules
-|- src/unions.ts            # Component type unions
+|- src/components/          # 44 个邮件组件（defineComponent）
+|- src/index.ts             # 库、分组、示例、规则
+|- src/unions.ts            # 组件类型联合
 ```
 
-## Run the example
+## 运行示例
 
-Run these commands from `examples/miscellaneous/react-email`.
+在 `examples/miscellaneous/react-email` 目录下运行这些命令。
 
-1. Install dependencies:
+1. 安装依赖：
 
 ```bash tab="pnpm" tab-group="pkg"
 cd examples/miscellaneous/react-email
@@ -121,13 +121,13 @@ cd examples/miscellaneous/react-email
 npm install
 ```
 
-2. Create a `.env.local` file with your API key:
+2. 创建一个 `.env.local` 文件，写入你的 API 密钥：
 
 ```bash
 THESYS_API_KEY=sk-th-...
 ```
 
-3. Start the dev server:
+3. 启动开发服务器：
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm dev
@@ -145,4 +145,4 @@ yarn dev
 npm run dev
 ```
 
-This auto-generates the system prompt from the email component library and starts the Next.js dev server.
+它会从邮件组件库自动生成系统提示词，并启动 Next.js 开发服务器。

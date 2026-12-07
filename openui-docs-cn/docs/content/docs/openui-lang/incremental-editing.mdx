@@ -1,13 +1,13 @@
 ---
-title: Incremental Editing
-description: Edit an existing UI by sending only what changed. The model writes a patch, mergeStatements merges it by name.
+title: 增量编辑
+description: 只发送变化的部分来修改已有 UI。模型写补丁，mergeStatements 按名称合并。
 ---
 
 import { IncrementalEditDiagram } from "@/components/openui-lang-diagrams";
 
-Incremental editing lets the model change an existing UI without writing it again. The model writes only the statements that changed or are new. Your app merges them into the previous program by statement name.
+增量编辑（incremental editing）让模型修改已有 UI 而无需重写它。模型只写出变化或新增的语句，你的应用按语句名称把它们合并进上一个程序。
 
-For example, a user has a ticket dashboard and says "add a pie chart". The model does not regenerate the whole dashboard. It writes two lines: a new `root` that includes the chart, and the chart itself. The queries, state, and table from the first response stay as they were.
+例如，用户有一个工单仪表盘，说 “加一个饼图”。模型不会重新生成整个仪表盘，只写两行：一个包含图表的新 `root`，以及图表本身。第一次响应中的查询、状态和表格保持不变。
 
 <IncrementalEditDiagram />
 
@@ -20,9 +20,9 @@ For example, a user has a ticket dashboard and says "add a pie chart". The model
   className="w-full rounded-lg"
 />
 
-## How it works
+## 工作原理
 
-**First response.** The model writes the full program:
+**第一次响应**。模型写出完整程序：
 
 ```text
 root = Stack([header, tbl])
@@ -31,40 +31,40 @@ tickets = Query("list_tickets", {}, {rows: []})
 tbl = Table([Col("Title", tickets.rows.title), Col("Status", tickets.rows.status)])
 ```
 
-**The user says:** _"add a pie chart showing ticket status breakdown"_
+**用户说**：_“加一个展示工单状态占比的饼图”_
 
-**The model writes only the patch:**
+**模型只写出补丁**：
 
 ```text
 root = Stack([header, chart, tbl])
 chart = PieChart(["Open", "Closed"], [@Count(@Filter(tickets.rows, "status", "==", "open")), @Count(@Filter(tickets.rows, "status", "==", "closed"))], "donut")
 ```
 
-`mergeStatements` merges by statement name:
+`mergeStatements` 按语句名称合并：
 
-- `root` is in the patch, so the new definition replaces the old one. It now includes `chart`.
-- `chart` is new, so it is added.
-- `header`, `tickets`, and `tbl` are not in the patch, so they are kept.
+- `root` 在补丁中，新定义替换旧定义，现在包含 `chart`。
+- `chart` 是新的，因此被添加。
+- `header`、`tickets` 和 `tbl` 不在补丁中，因此保留。
 
-## Merge rules
+## 合并规则
 
-- **Same name:** the patch definition replaces the old one.
-- **New name:** the statement is added to the program.
-- **Not in the patch:** the statement is kept.
-- **Removed from its parent:** when the model writes the parent again without a child, the child is no longer reachable from `root` and is dropped. `$variables` are always kept.
-- **`name = null`:** the statement is deleted.
+- **同名**：补丁中的定义替换旧定义。
+- **新名称**：该语句被添加到程序中。
+- **不在补丁中**：该语句保留。
+- **从父级中移除**：当模型重写父级但没有包含某个子级时，该子级从 `root` 出发不再可达，会被丢弃。`$variables` 始终保留。
+- **`name = null`**：该语句被删除。
 
-## Why use it
+## 为什么使用
 
-- **Fewer tokens.** The model writes 2 or 3 lines instead of the whole program.
-- **Faster.** There is less to stream and less to parse.
-- **State stays.** Existing queries, `$variables`, and bindings are not rebuilt.
+- **更省 Token**，模型只写两三行，而不是整个程序。
+- **更快**，需要流式传输和解析的内容更少。
+- **状态保留**，已有的查询、`$variables` 和绑定不会被重建。
 
-For example, a dashboard of 20 statements might take about 400 tokens and 2 seconds to stream in full. A patch of 2 statements might take about 60 tokens and 0.3 seconds. The real numbers depend on the program and the model.
+例如，一个包含 20 条语句的仪表盘完整流式输出约需 400 个 Token 和 2 秒，而只有 2 条语句的补丁约需 60 个 Token 和 0.3 秒。实际数字取决于程序和模型。
 
-## Enabling edit mode
+## 启用编辑模式
 
-Two prompt options control this behavior. Pass them to `generateSystemPrompt` in your backend:
+两个提示词选项控制这一行为。在后端把它们传给 `generateSystemPrompt`：
 
 ```ts
 import { generateSystemPrompt, type LibrarySpec } from "@openuidev/lang-core";
@@ -79,15 +79,15 @@ const systemPrompt = generateSystemPrompt({
 });
 ```
 
-**`editMode`** tells the model to write only the statements that changed or were added. Without it, the model writes the whole program on every turn, even for small changes.
+**`editMode`** 让模型只写出变化或新增的语句。没有它时，模型每一轮都会重写整个程序，即使只是很小的改动。
 
-**`inlineMode`** lets the model answer with text next to the code. The parser reads code from ` ```openui-lang ` fences and treats everything else as text. The model can say "I added a pie chart for the status breakdown" before the patch, so the user knows what changed.
+**`inlineMode`** 允许模型在代码旁附带文字作答。解析器从 ` ```openui-lang ` 围栏中读取代码，其余内容视为文字。模型可以在补丁之前说 “我为状态占比加了一个饼图”，用户就知道改了什么。
 
-Gateway builds its own prompt and drops `editMode` and `inlineMode`. Build the prompt in your backend to use edit mode. See [System Prompts](/docs/openui-lang/system-prompts).
+网关（gateway）会构建自己的提示词并丢弃 `editMode` 和 `inlineMode`。要使用编辑模式，请在你的后端构建提示词。参见 [系统提示词](/docs/openui-lang/system-prompts)。
 
-## Complete example
+## 完整示例
 
-Your backend builds the prompt with `editMode: true` as shown above and sends the full conversation, including the previous program, with each request. Your app keeps the current program and merges each new response into it:
+后端按上文所示用 `editMode: true` 构建提示词，并在每次请求中发送完整会话（包括上一个程序）。你的应用保存当前程序，并把每个新响应合并进去：
 
 ```tsx
 "use client";
@@ -109,18 +109,18 @@ export function Dashboard({
 }
 ```
 
-The component merges after the stream ends. While the patch streams, `root` is half written, and `mergeStatements` would drop the statements it cannot reach yet. After the merge, store `program` as the new `previous` for the next turn.
+组件在流结束后才合并。补丁流式传输期间，`root` 只写了一半，`mergeStatements` 会丢弃它暂时无法到达的语句。合并后，把 `program` 存为下一轮的 `previous`。
 
-The model writes the two-line patch from [How it works](#how-it-works). The user keeps seeing the same ticket table while the patch streams. When it ends, a donut chart appears between the header and the table, and the table keeps its data. The `list_tickets` query is not rebuilt.
+模型写出[工作原理](#how-it-works)中的两行补丁。补丁流式传输期间，用户看到的仍是原来的工单表格。传输结束后，一个环形图出现在标题和表格之间，表格数据保持不变。`list_tickets` 查询不会被重建。
 
-## When to use it
+## 何时使用
 
-Use incremental editing when:
+以下场景适合使用增量编辑：
 
-- Users refine a generated UI over several turns: "add a filter", "rename the title", "remove the chart".
-- Programs are long, so writing them again costs time and tokens.
+- 用户在多轮对话中逐步调整生成的 UI：“加个筛选器”、“改下标题”、“去掉图表”。
+- 程序很长，重写既费时又费 Token。
 
-Do not use it when:
+以下场景不要使用：
 
-- Each response is a new, unrelated UI, such as a chat that answers with a fresh card every turn.
-- Your app does not keep the previous program. Without it, there is nothing to merge into.
+- 每次响应都是全新且互不相关的 UI，例如每轮都用一张新卡片作答的聊天。
+- 你的应用没有保存上一个程序。没有它，就没有可合并的对象。

@@ -1,46 +1,37 @@
 ---
-title: Overview
-seoTitle: What is OpenUI Lang? Stream UI from LLM output
-description: Understand the language, prompt, parser, and renderer that turn model output into application UI.
+title: 概述
+seoTitle: 什么是 OpenUI Lang？从 LLM 输出流式生成 UI
+description: 了解将模型输出转化为应用 UI 的语言、提示词、解析器与渲染器。
 ---
 
 import { LangExample } from "./components/lang-example";
 import { GatewayCallout } from "./components/gateway-callout";
 
-OpenUI Lang is the contract between a model and your application. You define the components the
-model may use, generate instructions from those definitions, and stream the model's OpenUI Lang
-response into a renderer.
+OpenUI Lang 是模型与你的应用之间的契约。你定义模型可以使用的组件，从这些定义生成指令，再把模型的 OpenUI Lang 响应流式送入渲染器（renderer）。
 
-Four pieces make that flow work:
+四个部分让这条链路运转起来：
 
-- **Component library:** Your Zod schemas and framework components define what the model can use and
-  how each element behaves in your application.
-- **System prompt:** The prompt generator turns that library into component signatures, language
-  rules, examples, and streaming instructions for the model.
-- **Parser:** The streaming parser turns OpenUI Lang into a typed element tree, validates component
-  usage, and handles partial output while tokens arrive.
-- **Renderer:** The renderer maps the parsed tree to your components so the result uses your design
-  system and application behavior.
+- **组件库**：你的 Zod schema 和框架组件定义了模型可以使用什么，以及每个元素在你的应用中如何表现。
+- **系统提示词**：提示词生成器把这个组件库转换成面向模型的组件签名、语言规则、示例和流式指令。
+- **解析器**：流式解析器把 OpenUI Lang 转换为带类型的元素树，校验组件用法，并在 Token 陆续到达时处理不完整输出。
+- **渲染器**：渲染器把解析出的树映射到你的组件上，使结果使用你的设计系统与应用行为。
 
-<GatewayCallout description="For production, route generation through the Gateway to correct invalid OpenUI Lang while it streams and recover from provider failures." />
+<GatewayCallout description="生产环境中，请将生成请求路由到网关（Gateway），以便在流式输出过程中纠正无效的 OpenUI Lang，并从提供商故障中恢复。" />
 
-`@X(...)` is either a [function](/docs/openui-lang/functions), which computes a value, or an [action](/docs/openui-lang/actions), which runs on click. The name decides which. For example, `@Count(open)` in `TextContent("Open: " + @Count(open))` is a function, and `@ToAssistant("Explain this")` in `Button("Explain", @ToAssistant("Explain this"))` is an action.
+`@X(...)` 要么是一个[函数](/docs/openui-lang/functions)（用于计算值），要么是一个[动作](/docs/openui-lang/actions)（在点击时执行），由名字决定。例如 `TextContent("Open: " + @Count(open))` 中的 `@Count(open)` 是函数，而 `Button("Explain", @ToAssistant("Explain this"))` 中的 `@ToAssistant("Explain this")` 是动作。
 
-## The core loop
+## 核心循环
 
-1. Define the components your application supports.
-2. Generate model instructions from those definitions.
-3. Send the instructions and conversation to a model provider or route through [Gateway](/docs/gateway) for reliability.
-4. Stream the resulting OpenUI Lang into the renderer.
-5. Handle component interactions with application state, tools, queries, and mutations.
+1. 定义你的应用支持的组件。
+2. 从这些定义生成模型指令。
+3. 把指令和会话发送给模型提供商，或为了可靠性路由经过 [Gateway](/docs/gateway)。
+4. 把生成的 OpenUI Lang 流式送入渲染器。
+5. 用应用状态、工具、查询和变更处理组件交互。
 
-The language and renderer do not depend on a model provider, chat library, or hosted service. The
-Gateway is the default in these docs because it adds streaming correction and provider fallbacks
-without changing the component contract in your application.
+这门语言和渲染器不依赖任何模型提供商、聊天库或托管服务。本套文档默认使用 Gateway，因为它能在不改变你应用中组件契约的前提下，提供流式纠错和提供商回退。
 
-## Example
+## 示例
 
 <LangExample />
 
-Continue with [Defining Components](/docs/openui-lang/defining-components), then read
-[System Prompts](/docs/openui-lang/system-prompts) and [The Renderer](/docs/openui-lang/renderer).
+接下来阅读[定义组件](/docs/openui-lang/defining-components)，然后阅读[系统提示词](/docs/openui-lang/system-prompts)和[渲染器](/docs/openui-lang/renderer)。

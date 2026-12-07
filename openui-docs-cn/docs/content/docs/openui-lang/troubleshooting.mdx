@@ -1,23 +1,23 @@
 ---
-title: Troubleshooting
-description: Common issues and fixes when working with OpenUI Lang and the Renderer.
+title: 故障排查
+description: 使用 OpenUI Lang 和渲染器时的常见问题与解决办法。
 ---
 
-## Library Definition Issues
+## 组件库定义问题
 
-### Why do I get "Component was defined with a Zod 3 schema"?
+### 为什么会报 "Component was defined with a Zod 3 schema"？
 
-If you're on `zod@3.25.x`, import component schemas from `zod/v4`, not `zod`. OpenUI component definitions expect the Zod 4 schema objects, and the `zod@3.25` package ships those under the `zod/v4` subpath.
+如果你在用 `zod@3.25.x`，请从 `zod/v4` 而不是 `zod` 引入组件 schema。OpenUI 的组件定义需要 Zod 4 的 schema 对象，而 `zod@3.25` 包在 `zod/v4` 子路径下提供了它们。
 
 ```ts
 import { z } from "zod/v4";
 ```
 
-If you want one import path that works across `zod@3.25.x` and `zod@4`, prefer `zod/v4`.
+如果想要一个同时兼容 `zod@3.25.x` 与 `zod@4` 的 import 路径，请选 `zod/v4`。
 
-### Why does a prop show up as `any` in the generated prompt?
+### 为什么 prop 在生成的提示词里显示为 `any`？
 
-`defineComponent(...)` names component schemas, but a standalone helper schema has no prompt name by default. For an action prop, use `action()`. It prints as `ActionExpression` in the prompt:
+`defineComponent(...)` 会为组件 schema 起名，但独立的辅助 schema 默认在提示词里没有名字。动作 prop 请使用 `action()`，它在提示词中打印为 `ActionExpression`：
 
 ```ts
 import { action } from "@openuidev/react-lang";
@@ -28,15 +28,15 @@ props: z.object({
 });
 ```
 
-For other helper schemas, name them with `tagSchemaId(schema, "Name")`. See [Naming reusable helper schemas](/docs/openui-lang/defining-components#naming-reusable-helper-schemas).
+其他辅助 schema 用 `tagSchemaId(schema, "Name")` 命名。参见[为可复用的辅助 schema 命名](/docs/openui-lang/defining-components#naming-reusable-helper-schemas)。
 
-This only affects prompt signatures. Validation behavior stays the same.
+这只影响提示词中的签名，校验行为不变。
 
-## LLM Output Issues
+## LLM 输出问题
 
-### Why are extra arguments being dropped?
+### 为什么多余的参数被丢弃了？
 
-Providing more arguments than the schema defines causes the extra arguments to be dropped or the statement to fail validation.
+提供的参数多于 schema 定义时，多余的参数会被丢弃，或整条语句无法通过校验。
 
 ```text
 // Schema: z.object({ title: z.string(), subtitle: z.string() })
@@ -48,9 +48,9 @@ h1 = Header("Title", "Sub", "extra")
 h1 = Header("Title", "Sub")
 ```
 
-### Why is a component not appearing?
+### 为什么某个组件没有出现？
 
-The LLM may invent component names that are not in the library. The parser drops any statement that references an unknown component.
+LLM 可能编造组件库里不存在的组件名。解析器会丢弃任何引用未知组件的语句。
 
 ```text
 // Wrong: "Paragraph" is not registered
@@ -60,9 +60,9 @@ text = Paragraph("Hello world")
 text = TextContent("Hello world")
 ```
 
-### Can I nest children inline or do I need references?
+### 可以内联嵌套 children 吗，还是必须用引用？
 
-Both are valid. Inline children or references work.
+两种写法都有效，内联 children 或引用都可以。
 
 ```text
 // Inline
@@ -74,9 +74,9 @@ h = Header("Title")
 t = TextContent("Body")
 ```
 
-### Why doesn't `Count(arr)` work?
+### 为什么 `Count(arr)` 不起作用？
 
-Built-in functions require the `@` prefix. Use `@Count(arr)`, not `Count(arr)`.
+内置函数必须带 `@` 前缀。用 `@Count(arr)`，不要用 `Count(arr)`。
 
 ```text
 // Wrong
@@ -86,15 +86,15 @@ count = Count(items)
 count = @Count(items)
 ```
 
-The reverse also fails: components are called without `@`. `@Card(...)` reports `unknown-function` and evaluates to null.
+反过来也不行：组件调用不带 `@`。`@Card(...)` 会报告 `unknown-function` 并求值为 null。
 
-### Why does nothing render?
+### 为什么什么都不渲染？
 
-Check `onError` for `no-root`. A response without a `root` statement renders only when one of its statements calls the library's root component. See [Entry Statement](/docs/openui-lang/specification#entry-statement).
+在 `onError` 中检查 `no-root`。没有 `root` 语句的响应，只有在某条语句调用了组件库的根组件时才会渲染。参见[入口语句](/docs/openui-lang/specification#entry-statement)。
 
-### Query or Mutation used inline
+### Query 或 Mutation 被内联使用
 
-`Query` and `Mutation` must be top-level statements, not inside component arguments.
+`Query` 和 `Mutation` 必须是顶层语句，不能放在组件参数里。
 
 ```text
 // Wrong: Query inside Table
@@ -107,11 +107,11 @@ tbl = Table([Col("Title", data.rows.title)])
 
 ---
 
-## Renderer Issues
+## 渲染器问题
 
-### How do I debug errors?
+### 如何调试错误？
 
-Use the `onError` callback. It receives structured errors from the parser, runtime, and query system. Each error includes a `source`, `code`, `message`, and often a `hint` with a suggested fix.
+使用 `onError` 回调。它接收来自解析器、运行时和查询系统的结构化错误。每个错误包含 `source`、`code`、`message`，通常还有一个给出修复建议的 `hint`。
 
 ```tsx
 <Renderer
@@ -127,9 +127,9 @@ Use the `onError` callback. It receives structured errors from the parser, runti
 />
 ```
 
-Without `onError`, the Renderer logs errors to `console.warn`.
+没有设置 `onError` 时，渲染器会把错误记录到 `console.warn`。
 
-For LLM self-correction loops, format the errors and send them back:
+要做 LLM 自我纠错循环，把错误格式化后回传即可：
 
 ```tsx
 onError={(errors) => {
@@ -141,26 +141,26 @@ onError={(errors) => {
 }}
 ```
 
-Error codes:
+错误码：
 
-- `unknown-component`: component name not in the library (hint lists available components)
-- `missing-required`: required prop not provided
-- `null-required`: required prop explicitly set to null
-- `inline-reserved`: Query/Mutation used inline instead of top-level
-- `tool-not-found`: tool name not found in toolProvider (hint lists available tools)
-- `type-mismatch`: argument does not match the prop's type or enum
-- `unknown-function`: `@Name(...)` is not a built-in function, action, or library function (the call evaluates to null)
-- `no-root`: no usable entry statement; with `severity: "warning"` the page still rendered from a fallback entry (see [Entry Statement](/docs/openui-lang/specification#entry-statement))
-- `parse-failed`: response text produced no statements
-- `parse-exception`: parser crashed on malformed input
-- `runtime-error`: expression evaluation failed on a prop (falls back to raw value)
-- `render-error`: React component threw during render (falls back to last good state)
+- `unknown-component`：组件名不在组件库中（hint 会列出可用组件）
+- `missing-required`：必填 prop 未提供
+- `null-required`：必填 prop 被显式置为 null
+- `inline-reserved`：Query/Mutation 被内联使用，而不是放在顶层
+- `tool-not-found`：toolProvider 中找不到该工具名（hint 会列出可用工具）
+- `type-mismatch`：参数与 prop 的类型或枚举不匹配
+- `unknown-function`：`@Name(...)` 不是内置函数、动作或组件库函数（该调用求值为 null）
+- `no-root`：没有可用的入口语句；当 `severity: "warning"` 时页面仍从回退入口渲染出来（参见[入口语句](/docs/openui-lang/specification#entry-statement)）
+- `parse-failed`：响应文本没有产生任何语句
+- `parse-exception`：解析器在畸形输入上崩溃
+- `runtime-error`：表达式求值在某个 prop 上失败（回退为原始值）
+- `render-error`：React 组件在渲染时抛出异常（回退到上一个正常状态）
 
-### `onParseResult` vs `onError`
+### `onParseResult` 与 `onError` 的区别
 
-`onError` is for error handling. It collects errors from all layers (parser, runtime, queries) into a single callback.
+`onError` 用于错误处理。它把来自所有层（解析器、运行时、查询）的错误汇入同一个回调。
 
-`onParseResult` is for inspection. It gives you the raw parse tree: the AST, statement count, unresolved references, and orphaned statements. Use it when you need to see what the parser produced, not just what went wrong.
+`onParseResult` 用于检查。它给你原始的解析树：AST、语句数量、未解析引用和孤立语句。当你需要看清解析器产出了什么，而不只是哪里出错时，用它。
 
 ```tsx
 <Renderer
@@ -175,20 +175,20 @@ Error codes:
 />
 ```
 
-### Why are props appearing in the wrong position?
+### 为什么 props 出现在错误的位置？
 
-The key order in your `z.object({...})` is the contract for positional arguments. If you changed the key order without regenerating the system prompt, the LLM's arguments will map incorrectly.
+`z.object({...})` 中的键顺序就是位置参数的契约。如果改变了键顺序却没有重新生成系统提示词，LLM 的参数就会映射错位。
 
-Call `library.toJSONSchema()` to see exactly what the parser expects, and compare it against what the LLM is generating.
+调用 `library.toJSONSchema()` 可以看到解析器的确切预期，并与 LLM 的生成结果对照。
 
-### Why are parts of the UI missing?
+### 为什么 UI 的部分内容缺失？
 
-The parser drops invalid portions and renders everything else. If parts of the UI are missing, check `onError` for `unknown-component` or `missing-required` errors.
+解析器会丢弃无效部分并渲染其余内容。如果 UI 缺了一部分，在 `onError` 中检查 `unknown-component` 或 `missing-required` 错误。
 
-### Why isn't my Query fetching data?
+### 为什么 Query 没有获取到数据？
 
-Check that:
+请检查：
 
-1. The `toolProvider` prop is set on `<Renderer />`
-2. Your tool function or MCP server includes the tool name used in `Query("tool_name", ...)`
-3. The tool name in the code matches exactly (case-sensitive)
+1. `<Renderer />` 上是否设置了 `toolProvider` prop
+2. 你的工具函数或 MCP server 是否包含 `Query("tool_name", ...)` 中用到的工具名
+3. 代码中的工具名是否与之完全一致（区分大小写）

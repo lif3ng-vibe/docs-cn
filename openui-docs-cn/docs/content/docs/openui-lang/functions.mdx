@@ -1,93 +1,93 @@
 ---
-title: Functions
-description: Call built-in and custom @ functions, and define your own with defineFunction.
+title: 函数
+description: 调用内置与自定义的 @ 函数，并用 defineFunction 定义你自己的函数。
 ---
 
-Functions compute values inside a program. The model writes the call, and the renderer runs the code on the client. The numbers come from your data, not from the model.
+函数在程序中计算值。模型负责写出调用，渲染器在客户端执行代码。数值来自你的数据，而不是来自模型。
 
-For example, a ticket dashboard shows "Open tickets: 12". The model writes `@Count(@Filter(tickets.rows, "status", "==", "open"))`. The renderer counts the rows when the query returns and counts again when the rows change. The model never sees the rows.
+例如，工单仪表盘显示 “Open tickets: 12”。模型写出 `@Count(@Filter(tickets.rows, "status", "==", "open"))`，渲染器在查询返回时统计行数，并在行变化时重新统计。模型始终看不到这些行。
 
-Function calls start with `@`. The `@` marks a call (function or action), not a component. OpenUI Lang has built-in functions. When they are not enough, such as for currency formatting or a calculation specific to your domain, a library adds its own ([custom functions](#custom-functions)).
+函数调用以 `@` 开头。`@` 标记的是一次调用（函数或动作），而不是组件。OpenUI Lang 提供内置函数；当内置函数不够用时，例如货币格式化或特定领域的计算，可以通过库添加自己的函数（[自定义函数](#custom-functions)）。
 
-## Calling a function
+## 调用函数
 
 ```text
 openTickets = @Filter(tickets.rows, "status", "==", "open")
 ```
 
-Arguments are positional, the same rule as component props. `null` in place of an optional argument skips it. Calls can be nested:
+参数按位置传递，与组件 props 的规则一致。用 `null` 占位可跳过可选参数。调用可以嵌套：
 
 ```text
 openCount = @Count(@Filter(tickets.rows, "status", "==", "open"))
 ```
 
-The `@` is required. `Count(x)` is not a function call.
+`@` 不能省略，`Count(x)` 不是函数调用。
 
-### Invalid arguments
+### 非法参数
 
-Built-ins convert their arguments instead of validating them. `@Sum(["1", 2])` gives `3`.
+内置函数会转换参数而不是校验参数。`@Sum(["1", 2])` 的结果是 `3`。
 
-Custom function arguments go through the same checks as component props, so a mistake in one call does not break the page.
+自定义函数的参数经过与组件 props 相同的检查，因此某一次调用的错误不会破坏整个页面。
 
-Literal arguments are checked when the program is parsed:
+字面量参数在程序解析时检查：
 
-| Problem                          | Error code                            | Result                                           |
+| 问题                             | 错误码                                | 结果                                             |
 | :------------------------------- | :------------------------------------ | :----------------------------------------------- |
-| Wrong type for a required param  | `type-mismatch`                       | The call evaluates to `null`.                    |
-| Required param missing or `null` | `missing-required` or `null-required` | The call evaluates to `null`.                    |
-| Wrong type for an optional param | `type-mismatch`                       | The argument is dropped and the default applies. |
-| More arguments than params       | `excess-args`                         | The extra arguments are dropped. The call runs.  |
+| 必填参数类型错误                 | `type-mismatch`                       | 该调用求值为 `null`。                            |
+| 必填参数缺失或为 `null`          | `missing-required` 或 `null-required` | 该调用求值为 `null`。                            |
+| 可选参数类型错误                 | `type-mismatch`                       | 该参数被丢弃，改用默认值。                       |
+| 参数多于形参                     | `excess-args`                         | 多余的参数被丢弃，调用照常执行。                 |
 
-Arguments that are only known at runtime (a `$variable`, a reference, a query result, an expression) are checked when the call runs:
+只有在运行时才能确定的参数（`$variable`、引用、查询结果、表达式）在调用执行时检查：
 
-- A required argument that is `null` or missing, with no default, makes the call evaluate to `null` with no error. This covers an unset `$variable` or a query that has not returned yet.
-- A required argument of the wrong type reports `runtime-error`, and the call evaluates to `null`.
-- An optional argument of the wrong type reports `runtime-error`, and its default applies. The call runs.
-- If the function throws, the call reports `runtime-error` (`@Percent threw: ...`) and evaluates to `null`.
-- If the result does not match its `returns` schema, the call reports `runtime-error` and evaluates to `null`. Without `returns`, the result is used as is.
+- 必填参数为 `null` 或缺失且没有默认值时，该调用求值为 `null`，不报错。这包括未赋值的 `$variable` 和尚未返回的查询。
+- 必填参数类型错误会报告 `runtime-error`，该调用求值为 `null`。
+- 可选参数类型错误会报告 `runtime-error`，改用默认值，调用照常执行。
+- 如果函数抛出异常，该调用会报告 `runtime-error`（`@Percent threw: ...`）并求值为 `null`。
+- 如果结果不符合其 `returns` schema，该调用会报告 `runtime-error` 并求值为 `null`。没有 `returns` 时，结果原样使用。
 
-The React `Renderer` sends these errors to `onError` once the stream has ended.
+React 的 `Renderer` 会在流结束后把这些错误发送给 `onError`。
 
-Custom actions are stricter. Any invalid argument there, optional or not, makes the action a no-op.
+自定义动作（action）更严格：只要有一个参数非法——无论是否可选——该动作就会变成空操作。
 
-### Unknown functions
+### 未知函数
 
-A call to an `@Name` that is not a built-in function, an action, or a library function reports `unknown-function` and evaluates to `null`. The rest of the statement still renders:
+调用一个既不是内置函数、动作，也不是库函数的 `@Name` 时，会报告 `unknown-function` 并求值为 `null`。语句的其余部分仍会渲染：
 
 ```text
 root = TextContent("Total: " + @Total(items))
 ```
 
-If the library has no `Total` function, this renders "Total: ".
+如果库中没有 `Total` 函数，这里会渲染为 “Total: ”。
 
-## Built-in functions
+## 内置函数
 
-The system prompt lists the built-ins when `toolCalls` or `bindings` is enabled, or when you set the `builtinFunctions` prompt option. They are mostly used to filter, sort, and aggregate `Query` results.
+当启用 `toolCalls` 或 `bindings`，或设置了 `builtinFunctions` 提示词选项时，系统提示词（system prompt）会列出这些内置函数。它们主要用于过滤、排序和聚合 `Query` 结果。
 
-### Aggregation
+### 聚合
 
-| Function        | What it does    | Example                           |
+| 函数            | 作用           | 示例                              |
 | --------------- | --------------- | --------------------------------- |
-| `@Count(array)` | Length of array | `@Count(tickets.rows)` → `42`     |
-| `@Sum(array)`   | Sum of numbers  | `@Sum(data.rows.amount)` → `1250` |
-| `@Avg(array)`   | Average         | `@Avg(data.rows.score)` → `4.2`   |
-| `@Min(array)`   | Smallest value  | `@Min(data.rows.price)` → `9.99`  |
-| `@Max(array)`   | Largest value   | `@Max(data.rows.price)` → `99.99` |
-| `@First(array)` | First element   | `@First(data.rows)`               |
-| `@Last(array)`  | Last element    | `@Last(data.rows)`                |
+| `@Count(array)` | 数组长度        | `@Count(tickets.rows)` → `42`     |
+| `@Sum(array)`   | 数字求和        | `@Sum(data.rows.amount)` → `1250` |
+| `@Avg(array)`   | 平均值          | `@Avg(data.rows.score)` → `4.2`   |
+| `@Min(array)`   | 最小值          | `@Min(data.rows.price)` → `9.99`  |
+| `@Max(array)`   | 最大值          | `@Max(data.rows.price)` → `99.99` |
+| `@First(array)` | 第一个元素      | `@First(data.rows)`               |
+| `@Last(array)`  | 最后一个元素    | `@Last(data.rows)`                |
 
-### Filtering & Sorting
+### 过滤与排序
 
-| Function                           | What it does                                                                      |
+| 函数                               | 作用                                                                              |
 | ---------------------------------- | --------------------------------------------------------------------------------- |
-| `@Filter(array, field, op, value)` | Keep items where field matches. Ops: `==`, `!=`, `>`, `<`, `>=`, `<=`, `contains` |
-| `@Sort(array, field, direction?)`  | Sort by field. Direction: `"asc"` (default) or `"desc"`                           |
+| `@Filter(array, field, op, value)` | 保留字段匹配的项。运算符：`==`、`!=`、`>`、`<`、`>=`、`<=`、`contains`            |
+| `@Sort(array, field, direction?)`  | 按字段排序。方向：`"asc"`（默认）或 `"desc"`                                      |
 
 ```text
 sorted = @Sort(tickets.rows, "created", "desc")
 ```
 
-Nesting `@Count` and `@Filter` is the main pattern for KPI cards:
+嵌套使用 `@Count` 和 `@Filter` 是 KPI 卡片的主要模式：
 
 ```text
 kpi = Card([
@@ -96,32 +96,32 @@ kpi = Card([
 ])
 ```
 
-### Math
+### 数学运算
 
-| Function                    | What it does                                                    |
+| 函数                        | 作用                                                            |
 | --------------------------- | --------------------------------------------------------------- |
-| `@Round(number, decimals?)` | Round to N decimal places; a list is rounded element by element |
-| `@Abs(number)`              | Absolute value; a list is handled element by element            |
-| `@Floor(number)`            | Round down; a list is handled element by element                |
-| `@Ceil(number)`             | Round up; a list is handled element by element                  |
+| `@Round(number, decimals?)` | 四舍五入到 N 位小数；列表会逐元素处理                           |
+| `@Abs(number)`              | 绝对值；列表会逐元素处理                                        |
+| `@Floor(number)`            | 向下取整；列表会逐元素处理                                      |
+| `@Ceil(number)`             | 向上取整；列表会逐元素处理                                      |
 
-### Iteration with @Each
+### 使用 @Each 迭代
 
-Render a template for every item in an array:
+为数组中的每一项渲染一个模板：
 
 ```text
 priorityTags = @Each(tickets.rows, "t", Tag(t.priority, null, "sm"))
 ```
 
-The second argument (`"t"`) is the loop variable name. Use it inside the template.
+第二个参数（`"t"`）是循环变量名，在模板内部使用它。
 
-### Actions are not functions
+### 动作不是函数
 
-`@Run`, `@Set`, `@Reset`, `@ToAssistant`, and `@OpenUrl` are actions, not functions. A function computes a value for a prop. An action runs when the user clicks. See [Actions](/docs/openui-lang/actions).
+`@Run`、`@Set`、`@Reset`、`@ToAssistant` 和 `@OpenUrl` 是动作（action），不是函数。函数为 prop 计算值，动作在用户点击时执行。参见 [动作](/docs/openui-lang/actions)。
 
-### Built-in signatures
+### 内置函数签名
 
-The built-in functions are defined with `defineFunction` inside `@openuidev/lang-core`, so their prompt lines are generated the same way as custom ones:
+内置函数同样在 `@openuidev/lang-core` 中用 `defineFunction` 定义，因此它们的提示词行与自定义函数以相同方式生成：
 
 ```text
 @Sum(numbers: number[]) → number
@@ -129,11 +129,11 @@ The built-in functions are defined with `defineFunction` inside `@openuidev/lang
 @Filter(array: any[], field: string, operator: "==" | "!=" | ">" | "<" | ">=" | "<=" | "contains", value: any) → any[]
 ```
 
-## Custom functions
+## 自定义函数
 
-A library can add its own functions next to the built-ins. The model calls them with an `@` prefix, like `@Count`, and the renderer runs your implementation on the client. Use them for what the built-ins do not cover, such as formatting and small domain calculations that the model should not do by hand.
+库可以在内置函数之外添加自己的函数。模型用 `@` 前缀调用它们（如 `@Count`），渲染器在客户端执行你的实现。用它们覆盖内置函数做不到的事，例如格式化，以及模型不该手工完成的领域计算。
 
-### Define a function
+### 定义函数
 
 ```tsx
 import { createLibrary, defineComponent, defineFunction } from "@openuidev/react-lang";
@@ -164,55 +164,55 @@ export const library = createLibrary({
 });
 ```
 
-The model can now write:
+现在模型可以写出：
 
 ```text
 root = TextContent("Done: " + @Percent(42, 120))
 ```
 
-This renders "Done: 35.0%".
+渲染结果为 “Done: 35.0%”。
 
-To add a function to an existing library, such as `openuiLibrary` from `@openuidev/react-ui`, use [`library.extend`](/docs/openui-lang/defining-components#extending-a-library).
+要向现有库（例如 `@openuidev/react-ui` 的 `openuiLibrary`）添加函数，请使用 [`library.extend`](/docs/openui-lang/defining-components#extending-a-library)。
 
-### Fields
+### 字段
 
-| Field         | Description                                                                                    |
+| 字段          | 说明                                                                                           |
 | :------------ | :--------------------------------------------------------------------------------------------- |
-| `name`        | The name after `@` in programs. By convention, start it with an uppercase letter.              |
-| `description` | Shown next to the signature in the prompt.                                                     |
-| `params`      | A `z.object(...)`. Key order is the positional order of the arguments.                         |
-| `returns`     | Optional. A Zod schema for the result. It is printed in the prompt and checked at runtime.     |
-| `fn`          | The implementation. It receives one object keyed by the `params` names, with defaults applied. |
+| `name`        | 程序中 `@` 后面的名称。按惯例以大写字母开头。                                                  |
+| `description` | 显示在提示词中签名旁边。                                                                       |
+| `params`      | 一个 `z.object(...)`。键的顺序就是参数的位置顺序。                                             |
+| `returns`     | 可选。结果的 Zod schema。它会打印在提示词中，并在运行时检查。                                  |
+| `fn`          | 实现。它接收一个以 `params` 名称作为键的对象，默认值已应用。                                   |
 
-`params` must be a `z.object(...)`. Anything else throws when you call `defineFunction`.
+`params` 必须是 `z.object(...)`，传其他值会在调用 `defineFunction` 时抛出异常。
 
-### What `fn` receives
+### `fn` 接收什么
 
-Arguments map to `params` in key order. `fn` receives them as one object:
+参数按键的顺序映射到 `params`，`fn` 以一个对象的形式接收它们：
 
-| Call                 | `fn` receives              |
+| 调用                 | `fn` 接收到的值            |
 | :------------------- | :------------------------- |
 | `@Percent(42, 120)`  | `{ part: 42, total: 120 }` |
 | `@Percent(42)`       | `{ part: 42, total: 100 }` |
 | `@Percent(42, null)` | `{ part: 42, total: 100 }` |
 
-A missing optional argument, or `null` in its place, takes the param's default. An optional param with no default is left out of the object. Keep `fn` pure and synchronous; it can run many times.
+缺失的可选参数，或用 `null` 占位的可选参数，会取该形参的默认值。没有默认值的可选形参不会出现在对象中。`fn` 必须保持纯净且同步，因为它可能被执行多次。
 
-## Using functions in your app
+## 在应用中使用函数
 
-Pass the library to the `Renderer` from `@openuidev/react-lang`, or to `AgentInterface`. The renderer runs `fn` and sends errors to `onError`:
+把库传给 `@openuidev/react-lang` 的 `Renderer`，或传给 `AgentInterface`。渲染器会执行 `fn`，并把错误发送给 `onError`：
 
 ```tsx
 <Renderer library={library} response={response} onError={(errors) => console.warn(errors)} />
 ```
 
-The Vue, Svelte, and Angular renderers are on 0.4 and do not run custom functions yet. Parsers built from `library.toJSONSchema()`, including Autofix in `@openuidev/server`, accept the calls.
+Vue、Svelte 和 Angular 渲染器仍处于 0.4 版本，尚不支持执行自定义函数。由 `library.toJSONSchema()` 构建的解析器（包括 `@openuidev/server` 中的自动修复）接受这些调用。
 
-## Complete example
+## 完整示例
 
-A sales summary where the renderer computes the percentages.
+一个销售汇总页面，百分比由渲染器计算。
 
-Your app adds the function to `openuiLibrary` and renders with the extended library:
+你的应用把这个函数添加到 `openuiLibrary`，并用扩展后的库渲染：
 
 ```tsx
 "use client";
@@ -237,7 +237,7 @@ export function Summary({ response }: { response: string }) {
 }
 ```
 
-The model writes:
+模型输出如下：
 
 ```text
 root = Stack([header, tbl, summary])
@@ -249,17 +249,17 @@ tbl = Table([Col("Region", regions), Col("Sales", sales, "number"), Col("Target"
 summary = TextContent("North reached " + @Percent(42, 120) + " of its target. The team reached " + @Percent(@Sum(sales), @Sum(targets)) + ".")
 ```
 
-The user sees a table with three regions and the line "North reached 35.0% of its target. The team reached 74.1%." The renderer computed both numbers. The model only wrote the calls.
+用户会看到一张包含三个地区的表格，以及一行文字 “North reached 35.0% of its target. The team reached 74.1%.”。两个数字都是渲染器算出来的，模型只写了调用。
 
-## When to use it
+## 何时使用
 
-Use functions when:
+以下场景适合使用函数：
 
-- A value is derived from data: counts, sums, averages, or a filtered list.
-- The value depends on `Query` results or `$variables`, so it must update without the model.
-- Your app formats values in a fixed way, such as currency or percentages. Add a custom function for it.
+- 值由数据派生：计数、求和、平均值或过滤后的列表。
+- 值依赖 `Query` 结果或 `$variables`，因此必须在不依赖模型的情况下更新。
+- 应用以固定方式格式化值，例如货币或百分比。为它添加一个自定义函数。
 
-Do not use them when:
+以下场景不要使用：
 
-- The function would have side effects, such as writing data or opening a link. Use an [action](/docs/openui-lang/actions) instead.
-- The work is slow or async. `fn` must be pure and synchronous. Use a `Query` for data from your backend.
+- 函数会有副作用，例如写数据或打开链接。此时应使用[动作](/docs/openui-lang/actions)。
+- 工作耗时或异步。`fn` 必须是纯净的同步函数。后端数据请使用 `Query`。

@@ -1,13 +1,13 @@
 ---
-title: Patterns
-description: Complete examples showing how Query, $variables, @builtins, and actions compose together.
+title: 模式
+description: 完整示例，展示 Query、$变量、@内置函数与动作如何组合使用。
 ---
 
-Real dashboards combine multiple features. These patterns show complete, copy-paste-ready openui-lang snippets using the built-in `openuiLibrary` components (Stack, Card, Table, etc.). The same code works with a custom library once the component names match your own definitions.
+真实的仪表盘会组合多种特性。这些模式展示了完整、可直接复制使用的 openui-lang 片段，均使用内置的 `openuiLibrary` 组件（Stack、Card、Table 等）。只要组件名称与你自己的定义一致，同样的代码也能用于自定义库。
 
-## Searchable, sortable table
+## 可搜索、可排序的表格
 
-A text input filters rows, a dropdown sorts them. Both are reactive.
+文本输入框过滤数据行，下拉框负责排序，两者都是响应式的。
 
 ```text
 $search = ""
@@ -23,15 +23,15 @@ emptyState = @Count(filtered) > 0 ? tbl : TextContent("No results match your sea
 root = Stack([CardHeader("Repositories"), controls, emptyState])
 ```
 
-What's happening:
+背后的逻辑：
 
-- `$search` binds to the Input. User types, `@Filter` re-evaluates, table updates.
-- `$sortBy` binds to the Select. User picks a field, `@Sort` re-evaluates.
-- `@Count(filtered) > 0` shows an empty state when nothing matches.
+- `$search` 绑定到 Input。用户输入时，`@Filter` 重新求值，表格随之更新。
+- `$sortBy` 绑定到 Select。用户选择字段时，`@Sort` 重新求值。
+- `@Count(filtered) > 0` 在没有匹配结果时显示空状态。
 
-## CRUD with edit modal
+## 带编辑弹窗的 CRUD
 
-Create tickets with a form, edit them in a modal, refresh the table after each action.
+用表单创建工单，在弹窗中编辑，每次操作后刷新表格。
 
 ```text
 $title = ""
@@ -63,16 +63,16 @@ editModal = Modal("Edit Ticket", $showEdit, [editForm])
 root = Stack([CardHeader("Tickets"), createForm, tbl, editModal])
 ```
 
-What's happening:
+背后的逻辑：
 
-- Create form uses `Mutation` + `@Run` + `@Reset` to create and clear.
-- Edit button uses `@Set` to populate modal fields and open it.
-- Save button runs the update mutation, refreshes the query, and closes the modal.
-- `@Each` renders per-row Tag colors and Edit buttons.
+- 创建表单用 `Mutation` + `@Run` + `@Reset` 完成创建并清空输入。
+- 编辑按钮用 `@Set` 填充弹窗字段并打开弹窗。
+- 保存按钮执行更新变更、刷新查询并关闭弹窗。
+- `@Each` 为每行渲染 Tag 颜色和 Edit 按钮。
 
-## Dashboard with KPI cards
+## 带 KPI 卡片的仪表盘
 
-Aggregate query results into KPI cards using `@Count`, `@Sum`, and `@Filter`.
+用 `@Count`、`@Sum` 和 `@Filter` 把查询结果聚合到 KPI 卡片中。
 
 ```text
 $days = "7"
@@ -87,15 +87,15 @@ chart = Card([CardHeader("Daily Trend"), LineChart(data.data.day, [Series("Event
 root = Stack([CardHeader("Analytics"), filter, kpiRow, chart])
 ```
 
-What's happening:
+背后的逻辑：
 
-- One `$days` variable drives the Query args. Changing the Select re-fetches everything.
-- KPIs use direct field access (`data.totalEvents`) and computed values (`@Round(@Avg(...))`).
-- The chart uses array pluck (`data.data.day`) to extract columns from the query result.
+- 一个 `$days` 变量驱动 Query 的参数。切换 Select 会重新拉取全部数据。
+- KPI 同时使用直接字段访问（`data.totalEvents`）和计算值（`@Round(@Avg(...))`）。
+- 图表用数组提取（`data.data.day`）从查询结果中取出列数据。
 
-## Auto-refresh monitoring
+## 自动刷新监控
 
-The 4th argument to `Query` sets a refresh interval in seconds.
+`Query` 的第 4 个参数以秒为单位设置刷新间隔。
 
 ```text
 health = Query("get_server_health", {}, {cpu: 0, memory: 0, latencyP95: 0, errorRate: 0, timeseries: []}, 30)
@@ -110,15 +110,15 @@ refreshBtn = Button("Refresh Now", Action([@Run(health)]), "secondary")
 root = Stack([CardHeader("Server Health"), refreshBtn, kpiRow, chart])
 ```
 
-What's happening:
+背后的逻辑：
 
-- `Query(..., 30)` re-fetches every 30 seconds automatically.
-- `@Run(health)` on the button triggers an immediate manual refresh.
-- KPIs use `@Round` for clean number formatting.
+- `Query(..., 30)` 每 30 秒自动重新拉取。
+- 按钮上的 `@Run(health)` 触发立即手动刷新。
+- KPI 用 `@Round` 做简洁的数字格式化。
 
-## Shared filter across tabs
+## 跨标签页共享筛选器
 
-One `$days` variable works across all tab content because tabs share the same reactive scope.
+一个 `$days` 变量可以在所有标签页内容中生效，因为标签页共享同一个响应式作用域。
 
 ```text
 $days = "7"
@@ -135,8 +135,8 @@ tabs = Tabs([overviewTab, endpointsTab])
 root = Stack([CardHeader("Dashboard"), filter, tabs])
 ```
 
-What's happening:
+背后的逻辑：
 
-- Both `usage` and `endpoints` queries reference `$days` in their args.
-- Changing the filter re-fetches both queries, updating both tabs.
-- Each tab renders different data but shares the same reactive variable.
+- `usage` 和 `endpoints` 两个查询的参数都引用了 `$days`。
+- 修改筛选器会重新拉取这两个查询，两个标签页同时更新。
+- 每个标签页渲染不同的数据，但共享同一个响应式变量。

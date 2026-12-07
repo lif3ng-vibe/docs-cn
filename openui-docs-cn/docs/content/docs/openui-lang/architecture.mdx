@@ -1,45 +1,45 @@
 ---
-title: Architecture
-description: Build dashboards, CRUD interfaces, and monitoring tools. The LLM generates the UI once, then your app runs independently.
+title: 架构
+description: 构建仪表盘、CRUD 界面和监控工具。LLM 只生成一次 UI，之后你的应用独立运行。
 ---
 
 import { GenerateExecuteDiagram } from "@/components/openui-lang-diagrams";
 import { GatewayCallout } from "./components/gateway-callout";
 
-## The problem today
+## 当下的问题
 
-In most AI-powered applications, when a user interacts with a generated UI (filtering data, submitting a form, refreshing a view), the request goes back through the LLM. The model re-processes the context, calls tools, and regenerates the response. Every click costs tokens. Every interaction adds latency.
+在大多数 AI 应用中，当用户与生成出来的 UI 交互（筛选数据、提交表单、刷新视图）时，请求都会再次经过 LLM。模型重新处理上下文、调用工具并重新生成响应。每次点击都消耗 Token，每次交互都增加延迟。
 
-## How OpenUI changes this
+## OpenUI 如何改变这一点
 
-OpenUI separates **generation** from **execution**. The LLM generates the interface once. After that, the UI runs on its own: fetching data, handling state, and responding to user actions without any LLM involvement.
+OpenUI 把**生成**与**执行**分开。LLM 只生成界面一次。此后 UI 独立运行：获取数据、处理状态、响应用户操作，全程无需 LLM 参与。
 
 <GenerateExecuteDiagram />
 
-### Generate
+### 生成
 
-The user describes what they want. Your backend sends the request to an LLM along with a system prompt that includes your component library and tool descriptions. The LLM responds with OpenUI Lang, a compact format that describes the UI layout, data sources, and interactions.
+用户描述自己想要什么。你的后端把请求连同系统提示词一起发给 LLM，其中包含你的组件库和工具描述。LLM 以 OpenUI Lang 回应——这是一种紧凑的格式，描述 UI 布局、数据源和交互。
 
-### Execute
+### 执行
 
-The Renderer parses the generated code in the browser. When it reaches `Query("list_tickets")`, the runtime calls your tool through the `toolProvider`, with no LLM call. When the user clicks a button that runs `@Run(createResult)`, the runtime runs the mutation with your tool. When a dropdown changes a `$variable`, the runtime fetches every query that uses it again.
+渲染器在浏览器中解析生成的代码。当它执行到 `Query("list_tickets")` 时，运行时通过 `toolProvider` 调用你的工具，完全不需要调用 LLM。当用户点击一个执行 `@Run(createResult)` 的按钮时，运行时用你的工具执行该变更。当下拉框改变一个 `$variable` 时，运行时会重新获取所有使用它的查询。
 
-The LLM generated the wiring. The runtime executes it.
+LLM 生成了接线，运行时执行它。
 
-<GatewayCallout description="Keep this generation path reliable in production with streaming error correction and provider fallbacks." />
+<GatewayCallout description="借助流式纠错与提供商回退，让这条生成链路在生产环境中保持可靠。" />
 
-## What this enables
+## 这能带来什么
 
-- **Reactive dashboards** with date range filters, auto-refresh, and live KPIs computed from query results
-- **CRUD interfaces** with create forms, edit modals, tables with search and sort
-- **Monitoring tools** with periodic refresh, server health metrics, and error rate tracking
-- **Any tool-connected UI.** If you can expose it as a tool (via [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) or function map), the LLM can wire it into a UI
+- **响应式仪表盘**：带日期范围筛选、自动刷新，以及由查询结果计算出的实时 KPI
+- **CRUD 界面**：带创建表单、编辑弹窗，以及支持搜索和排序的表格
+- **监控工具**：带周期性刷新、服务器健康指标和错误率跟踪
+- **任何接工具的 UI**：只要你能把它暴露为工具（通过 [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) 或函数表），LLM 就能把它接入 UI
 
-Try it live: [Open the Sales Dashboard demo](https://www.openui.com/demo/sales-dashboard)
+在线试用：[打开销售仪表盘演示](https://www.openui.com/demo/sales-dashboard)
 
-## Iterate and refine
+## 迭代与打磨
 
-The LLM doesn't have to get it right the first time. With [incremental editing](/docs/openui-lang/incremental-editing), the user says "add a pie chart" and the LLM outputs only the 2-3 changed statements and the parser merges them into the existing code. Existing queries, state, and bindings stay intact.
+LLM 不必一次就做对。借助[增量编辑](/docs/openui-lang/incremental-editing)，用户说“加一个饼图”，LLM 只输出 2-3 条有变化的语句，解析器再把它们合并进现有代码。已有的查询、状态和绑定保持不变。
 
 ```
 Turn 1:                              Turn 2 (patch only):
@@ -50,7 +50,7 @@ tickets = Query(...)
 tbl = Table([...])
 ```
 
-For example, a full program of 20 lines might take about 400 tokens. A patch of 2 or 3 lines might take about 60.
+例如，一个 20 行的完整程序可能需要约 400 个 Token，而一个 2-3 行的补丁可能只要约 60 个。
 
 <LazyVideo
   src="/docs-cn/openui/videos/openui-lang/incremental-editing.mp4"
@@ -61,11 +61,11 @@ For example, a full program of 20 lines might take about 400 tokens. A patch of 
   className="w-full rounded-lg"
 />
 
-## Connecting tools
+## 接入工具
 
-The Renderer accepts a `toolProvider` prop that tells the runtime how to call your tools. Two options:
+渲染器接受一个 `toolProvider` prop，告诉运行时如何调用你的工具。两种方式：
 
-**Function map**, a plain object of async functions:
+**函数表**，一个由异步函数组成的普通对象：
 
 ```tsx
 <Renderer
@@ -79,7 +79,7 @@ The Renderer accepts a `toolProvider` prop that tells the runtime how to call yo
 />
 ```
 
-**[MCP](https://modelcontextprotocol.io/docs/getting-started/intro) client** for tools that run on an MCP server:
+**[MCP](https://modelcontextprotocol.io/docs/getting-started/intro) 客户端**，用于运行在 MCP server 上的工具：
 
 ```tsx
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -90,15 +90,15 @@ await client.connect(new StreamableHTTPClientTransport(new URL("/api/mcp")));
 <Renderer toolProvider={client} response={code} library={library} />;
 ```
 
-These examples leave out authentication, error handling, and connection lifecycle. Production code needs them.
+这些示例省略了鉴权、错误处理和连接生命周期。生产代码需要处理它们。
 
-The `toolProvider` runs in the browser, next to the `Renderer`, so a function map can call a public API from the browser directly. To keep data access on your server, point the functions at your API routes or connect an MCP client to your server.
+`toolProvider` 运行在浏览器中、`Renderer` 旁边，因此函数表可以直接从浏览器调用公共 API。要把数据访问留在你的服务器上，可以让这些函数指向你的 API 路由，或把 MCP 客户端连到你的服务器。
 
-## A concrete example
+## 一个具体例子
 
-Here's the full flow for a ticket tracker: define tools, generate the prompt, render the output.
+下面是一个工单追踪器的完整流程：定义工具、生成提示词、渲染输出。
 
-### 1. Define your tools
+### 1. 定义工具
 
 ```ts
 // tools.ts
@@ -137,9 +137,9 @@ export const tools: ToolSpec[] = [
 ];
 ```
 
-### 2. Generate the prompt and call the LLM
+### 2. 生成提示词并调用 LLM
 
-The prompt must list your tools, so your backend builds it with `generateSystemPrompt` and calls the provider. Gateway builds its own prompt from `generateSystemPrompt({ cloud: true, library })` and accepts only `preamble`, `examples`, and `additionalRules`. It drops every other option, including `tools`. [System Prompts](/docs/openui-lang/system-prompts#where-the-prompt-is-built) lists them all.
+提示词必须列出你的工具，因此你的后端要用 `generateSystemPrompt` 构建提示词并调用提供商。Gateway 用 `generateSystemPrompt({ cloud: true, library })` 构建自己的提示词，只接受 `preamble`、`examples` 和 `additionalRules`，其余选项一律丢弃，包括 `tools`。[系统提示词](/docs/openui-lang/system-prompts#where-the-prompt-is-built)列出了全部选项。
 
 ```ts
 // route.ts
@@ -165,9 +165,9 @@ const completion = await client.chat.completions.create({
 });
 ```
 
-### 3. Render the response
+### 3. 渲染响应
 
-The `Renderer` runs in the browser, and so does the `toolProvider`. Each tool calls an API route that reads or writes your database on the server:
+`Renderer` 运行在浏览器中，`toolProvider` 也是。每个工具调用一个 API 路由，由它在服务器上读写你的数据库：
 
 ```tsx
 // page.tsx, a client component
@@ -183,7 +183,7 @@ The `Renderer` runs in the browser, and so does the `toolProvider`. Each tool ca
 />
 ```
 
-### What the LLM generates
+### LLM 生成的内容
 
 ```text
 root = Stack([CardHeader("Ticket Tracker"), form, tbl])
@@ -210,12 +210,12 @@ tbl = Table([Col("Title", tickets.rows.title), Col("Priority", tickets.rows.prio
   className="w-full rounded-lg"
 />
 
-### What happens at runtime
+### 运行时发生了什么
 
-1. `Query("list_tickets")`: the runtime calls your tool and the table fills with data.
-2. The user types a title, picks a priority, and clicks "Create".
-3. `@Run(createResult)`: the runtime calls `create_ticket`.
-4. `@Run(tickets)`: the runtime fetches `list_tickets` again and the table updates.
-5. `@Reset($title, $priority)`: the form clears.
+1. `Query("list_tickets")`：运行时调用你的工具，表格随即填入数据。
+2. 用户输入标题、选择优先级并点击 “Create”。
+3. `@Run(createResult)`：运行时调用 `create_ticket`。
+4. `@Run(tickets)`：运行时再次获取 `list_tickets`，表格随之更新。
+5. `@Reset($title, $priority)`：表单被清空。
 
-The LLM is not called for any of these.
+以上任何一步都不会调用 LLM。

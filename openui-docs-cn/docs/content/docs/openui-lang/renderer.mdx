@@ -1,11 +1,11 @@
 ---
-title: The Renderer
-description: Parse and render OpenUI Lang streams in React.
+title: 渲染器
+description: 在 React 中解析并渲染 OpenUI Lang 流。
 ---
 
-`<Renderer />` converts OpenUI Lang text into React UI using your library.
+`<Renderer />` 使用你的组件库把 OpenUI Lang 文本转换为 React UI。
 
-## Basic usage
+## 基本用法
 
 ```tsx
 import { Renderer } from "@openuidev/react-lang";
@@ -24,23 +24,23 @@ export function AssistantMessage({
 
 ## Props
 
-| Prop            | Type                                                                                           | Description                                                                                                                                                      |
+| Prop            | 类型                                                                                           | 说明                                                                                                                                                             |
 | :-------------- | :--------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `response`      | `string \| null`                                                                               | Raw OpenUI Lang text, or a stored message. The Renderer renders its content and ignores the context. See [Message Protocol](/docs/openui-lang/message-protocol). |
-| `library`       | `Library`                                                                                      | Library created by `createLibrary(...)`.                                                                                                                         |
-| `isStreaming`   | `boolean`                                                                                      | Indicates stream is in progress.                                                                                                                                 |
-| `onAction`      | `(event: LibraryActionEvent<L>) => void`                                                       | Receives structured action events from interactive components. Typed from the library's custom actions.                                                          |
-| `onStateUpdate` | `(state: Record<string, any>) => void`                                                         | Called on form field changes with the raw field state map.                                                                                                       |
-| `initialState`  | `Record<string, any>`                                                                          | Hydrates form state on load (e.g. from persisted message).                                                                                                       |
-| `onParseResult` | `(result: ParseResult \| null) => void`                                                        | Debug/inspect latest parse result.                                                                                                                               |
-| `toolProvider`  | `Record<string, (args: Record<string, unknown>) => Promise<unknown>> \| McpClientLike \| null` | Handles `Query()` / `Mutation()` tool calls. Pass a function map or an [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) client.                 |
-| `queryLoader`   | `React.ReactNode`                                                                              | Custom loading indicator; defaults to a spinner.                                                                                                                 |
-| `children`      | `React.ReactNode`                                                                              | Optional Renderer slot composition; omit to keep content visible with a loading indicator.                                                                       |
-| `onError`       | `(errors: OpenUIError[]) => void`                                                              | Structured, LLM-friendly errors from the parser and query system. Suitable for automated correction loops. Called with `[]` when resolved.                       |
+| `response`      | `string \| null`                                                                               | 原始 OpenUI Lang 文本，或一条存储的消息。渲染器渲染其内容并忽略上下文。参见[消息协议](/docs/openui-lang/message-protocol)。                                       |
+| `library`       | `Library`                                                                                      | 由 `createLibrary(...)` 创建的组件库。                                                                                                                           |
+| `isStreaming`   | `boolean`                                                                                      | 表示流式传输正在进行。                                                                                                                                           |
+| `onAction`      | `(event: LibraryActionEvent<L>) => void`                                                       | 接收来自交互组件的结构化动作事件。类型来自组件库的自定义动作。                                                                                                   |
+| `onStateUpdate` | `(state: Record<string, any>) => void`                                                         | 表单字段变化时调用，携带原始的字段状态表。                                                                                                                       |
+| `initialState`  | `Record<string, any>`                                                                          | 加载时填充表单状态（例如来自持久化的消息）。                                                                                                                     |
+| `onParseResult` | `(result: ParseResult \| null) => void`                                                        | 调试/查看最近一次解析结果。                                                                                                                                      |
+| `toolProvider`  | `Record<string, (args: Record<string, unknown>) => Promise<unknown>> \| McpClientLike \| null` | 处理 `Query()` / `Mutation()` 工具调用。可传入函数表或 [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) 客户端。                                 |
+| `queryLoader`   | `React.ReactNode`                                                                              | 自定义加载指示器；默认为转圈动画。                                                                                                                               |
+| `children`      | `React.ReactNode`                                                                              | 可选的渲染器插槽组合；省略时内容与加载指示器一起显示。                                                                                                           |
+| `onError`       | `(errors: OpenUIError[]) => void`                                                              | 来自解析器与查询系统的结构化、对 LLM 友好的错误。适合自动纠错循环。问题解决时会以 `[]` 调用。                                                                    |
 
-## Connecting tools
+## 接入工具
 
-For UIs that use `Query()` and `Mutation()`, pass a `toolProvider`. Two options:
+对使用 `Query()` 和 `Mutation()` 的界面，传入一个 `toolProvider`。两种方式：
 
 ```tsx
 // Function map: one async function per tool
@@ -63,11 +63,11 @@ await client.connect(new StreamableHTTPClientTransport(new URL("/api/mcp")));
 <Renderer toolProvider={client} library={library} response={code} />;
 ```
 
-These examples are simplified for demonstration. In production, you'll need to handle authentication, error boundaries, and connection lifecycle.
+这些示例为演示做了简化。在生产环境中，你还需要处理鉴权、错误边界和连接生命周期。
 
-## Error handling
+## 错误处理
 
-`onError` receives structured errors suitable for sending back to the LLM for correction:
+`onError` 接收结构化错误，适合回传给 LLM 进行纠正：
 
 ```tsx
 <Renderer
@@ -88,39 +88,39 @@ These examples are simplified for demonstration. In production, you'll need to h
 />
 ```
 
-Error codes:
+错误码：
 
-| Code                | Source         | Description                                                                                        |
+| 代码                | 来源           | 说明                                                                                               |
 | :------------------ | :------------- | :------------------------------------------------------------------------------------------------- |
-| `unknown-component` | parser         | Component name not in the library                                                                  |
-| `missing-required`  | parser         | Required prop not provided                                                                         |
-| `null-required`     | parser         | Required prop explicitly null                                                                      |
-| `type-mismatch`     | parser         | Argument does not match the prop's type or enum                                                    |
-| `excess-args`       | parser         | More positional args than schema params (extras dropped, still renders)                            |
-| `inline-reserved`   | parser         | Query/Mutation used inline instead of top-level                                                    |
-| `unknown-function`  | parser         | `@Name(...)` is not a built-in function, action, or library function                               |
-| `no-root`           | parser         | No usable entry statement (see [Entry Statement](/docs/openui-lang/specification#entry-statement)) |
-| `parse-failed`      | parser         | Response text produced no statements                                                               |
-| `parse-exception`   | parser         | Parser crashed on malformed input                                                                  |
-| `tool-not-found`    | query/mutation | Tool name not found in toolProvider                                                                |
-| `tool-error`        | query/mutation | The tool call failed                                                                               |
-| `mcp-error`         | query/mutation | The MCP tool returned an error                                                                     |
-| `runtime-error`     | runtime        | Expression evaluation or a library function call failed on a prop                                  |
-| `render-error`      | runtime        | React component threw during render                                                                |
+| `unknown-component` | parser         | 组件名不在组件库中                                                                                 |
+| `missing-required`  | parser         | 必填 prop 未提供                                                                                   |
+| `null-required`     | parser         | 必填 prop 被显式置为 null                                                                          |
+| `type-mismatch`     | parser         | 参数与 prop 的类型或枚举不匹配                                                                     |
+| `excess-args`       | parser         | 位置参数多于 schema 参数（多余的被丢弃，仍会渲染）                                                 |
+| `inline-reserved`   | parser         | Query/Mutation 被内联使用，而不是放在顶层                                                          |
+| `unknown-function`  | parser         | `@Name(...)` 不是内置函数、动作或组件库函数                                                        |
+| `no-root`           | parser         | 没有可用的入口语句（参见[入口语句](/docs/openui-lang/specification#entry-statement)）              |
+| `parse-failed`      | parser         | 响应文本没有产生任何语句                                                                           |
+| `parse-exception`   | parser         | 解析器在畸形输入上崩溃                                                                             |
+| `tool-not-found`    | query/mutation | toolProvider 中找不到该工具名                                                                      |
+| `tool-error`        | query/mutation | 工具调用失败                                                                                       |
+| `mcp-error`         | query/mutation | MCP 工具返回了错误                                                                                 |
+| `runtime-error`     | runtime        | 表达式求值或组件库函数调用在某个 prop 上失败                                                       |
+| `render-error`      | runtime        | React 组件在渲染过程中抛出异常                                                                     |
 
-An error with `severity: "warning"` did not stop the page from rendering, for example a `no-root` fallback entry. Skip warnings when you send errors back to the LLM.
+`severity: "warning"` 的错误没有阻止页面渲染，例如 `no-root` 回退入口。把错误回传给 LLM 时请跳过 warning。
 
-If no `onError` callback is provided, errors are logged to `console.warn` instead of being silently swallowed.
+如果没有提供 `onError` 回调，错误会记录到 `console.warn`，而不是被静默吞掉。
 
-## Streaming behavior
+## 流式行为
 
-- Parser re-runs as chunks arrive.
-- Forward references resolve when their statements arrive.
-- Unresolved references and invalid components are dropped from arrays (not left as null holes).
-- `meta.orphaned` lists defined but unreachable statements on every chunk. Use it to debug while streaming.
-- There is no `nodePlaceholder` prop in the current renderer API.
+- 分块到达时解析器会重新运行。
+- 前向引用会在其语句到达时得到解析。
+- 未解析的引用和无效组件会从数组中剔除（不会留下 null 空洞）。
+- `meta.orphaned` 在每个分块上列出已定义但不可达的语句。可在流式过程中用它调试。
+- 当前渲染器 API 中没有 `nodePlaceholder` prop。
 
-## Actions
+## 动作
 
 ```tsx
 <Renderer
@@ -135,11 +135,11 @@ If no `onError` callback is provided, errors are logged to `console.warn` instea
 />
 ```
 
-## Hooks for component authors
+## 供组件作者使用的 Hook
 
-Use these inside components defined with `defineComponent(...)`. See [Reactive State](/docs/openui-lang/reactive-state) for how `$variables` work in the language.
+在用 `defineComponent(...)` 定义的组件内部使用。`$variables` 在语言中的工作方式参见[响应式状态](/docs/openui-lang/reactive-state)。
 
-- `useStateField(name, value?)` - reactive `$variable` binding (preferred for inputs)
+- `useStateField(name, value?)` —— 响应式 `$variable` 绑定（输入类组件首选）
 - `useIsStreaming()`
 - `useIsQueryLoading()`
 - `useTriggerAction()`
@@ -147,9 +147,9 @@ Use these inside components defined with `defineComponent(...)`. See [Reactive S
 - `useFormValidation()`
 - `useFormName()` / `useGetFieldValue()` / `useSetFieldValue()`
 
-In component renderers, `renderNode` is also passed directly as a prop.
+在组件渲染器中，`renderNode` 也会作为 prop 直接传入。
 
-## Example with nested children
+## 嵌套 children 的示例
 
 ```tsx
 const Dashboard = defineComponent({

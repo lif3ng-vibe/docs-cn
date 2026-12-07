@@ -1,13 +1,13 @@
 ---
-title: Reactive State
-description: Keep UI state in $variables so the generated UI updates without another model call when the user changes something.
+title: 响应式状态
+description: 将 UI 状态保存在 $变量 中，用户改动界面时无需再次调用模型即可更新生成的 UI。
 ---
 
 import { ReactivityDiagram } from "@/components/openui-lang-diagrams";
 
-Reactive state makes a generated UI interactive: filters, tabs, and inputs respond to the user without another model call. The model declares a `$variable` and uses it in several places. When the user changes it, the renderer updates every place that reads it.
+响应式状态（reactive state）让生成的 UI 具备交互性：筛选器、标签页和输入框可以响应用户操作，而无需再次调用模型。模型声明一个 `$variable`，并在多处使用它。当用户修改它时，渲染器会更新所有读取它的位置。
 
-For example, a dashboard has a date range picker, a heading, and a chart. The user picks "30 days". The heading changes to "Showing last 30 days" and the chart fetches 30 days of data. The model wrote that wiring once, in the first response.
+例如，一个仪表盘包含日期范围选择器、一个标题和一个图表。用户选择了 “30 days”，标题变为 “Showing last 30 days”，图表拉取 30 天的数据。这些联动逻辑是模型在第一次响应中一次性写好的。
 
 <LazyVideo
   src="/docs-cn/openui/videos/openui-lang/reactive.mp4"
@@ -18,9 +18,9 @@ For example, a dashboard has a date range picker, a heading, and a chart. The us
   className="w-full rounded-lg"
 />
 
-## Declaring a variable
+## 声明变量
 
-A `$variable` is a statement whose name starts with `$`:
+`$variable` 是一条名称以 `$` 开头的语句：
 
 ```text
 $days = "7"
@@ -28,47 +28,47 @@ $title = ""
 $showEdit = false
 ```
 
-The value on the right is the default.
+右侧的值就是默认值。
 
-## Binding to inputs
+## 绑定到输入框
 
-When a `$variable` is passed to an input's `value` prop, the two stay in sync. When the user changes the input, the variable updates. When the variable changes, the input shows the new value.
+当 `$variable` 被传给输入框的 `value` prop 时，二者保持同步：用户修改输入框，变量随之更新；变量变化时，输入框显示新值。
 
 ```text
 $days = "7"
 filter = Select("days", [SelectItem("7", "7 days"), SelectItem("30", "30 days")], null, null, $days)
 ```
 
-In `openuiLibrary`, `value` is the fifth argument of `Select` and `Input`, so the model writes `null` for the placeholder and rules it skips.
+在 `openuiLibrary` 中，`value` 是 `Select` 和 `Input` 的第五个参数，因此模型会用 `null` 占位，跳过它不使用的 placeholder 和 rules 参数。
 
-## Using variables in expressions
+## 在表达式中使用变量
 
-Any expression can read a `$variable`:
+任何表达式都可以读取 `$variable`：
 
 ```text
 title = TextContent("Showing last " + $days + " days")
 data = Query("analytics", {days: $days}, {rows: []})
 ```
 
-When the user picks "30" in the Select, `$days` changes. The renderer updates the title and fetches the Query again with the new value.
+当用户在 Select 中选择 “30” 时，`$days` 随之变化。渲染器会更新标题，并用新值重新拉取 Query。
 
-## Changing state from buttons
+## 通过按钮改变状态
 
-`@Set` is an action that sets a variable when the button is clicked:
+`@Set` 是一个动作（action），在按钮被点击时为变量赋值：
 
 ```text
 btn = Button("Show 30 days", @Set($days, "30"))
 ```
 
-To set several variables, put several actions in `Action([...])`. They run in order:
+要设置多个变量，可以在 `Action([...])` 中放入多个动作，它们会按顺序执行：
 
 ```text
 saveBtn = Button("Save", Action([@Set($showEdit, false), @Set($saved, true)]))
 ```
 
-## Resetting to defaults
+## 重置为默认值
 
-`@Reset` restores variables to their declared defaults:
+`@Reset` 将变量恢复为声明时的默认值：
 
 ```text
 $title = ""
@@ -76,11 +76,11 @@ $priority = "medium"
 resetBtn = Button("Clear", @Reset($title, $priority))
 ```
 
-After the click, `$title` is `""` again and `$priority` is `"medium"`.
+点击后，`$title` 恢复为 `""`，`$priority` 恢复为 `"medium"`。
 
-## Conditional rendering
+## 条件渲染
 
-A ternary shows or hides part of the UI based on state. The result must be assigned to a statement like any other expression:
+三元表达式可以根据状态显示或隐藏部分 UI。与其他表达式一样，其结果必须赋值给一条语句：
 
 ```text
 $showHelp = false
@@ -89,24 +89,24 @@ help = $showHelp ? Callout("info", "Tip", "Pick a range to update the chart.") :
 root = Stack([helpBtn, help])
 ```
 
-## How reactivity works
+## 响应式机制的工作原理
 
 <ReactivityDiagram />
 
-When a `$variable` changes, the renderer:
+当 `$variable` 变化时，渲染器会：
 
-1. Updates every input bound to it.
-2. Fetches every `Query` that uses it in its arguments again.
-3. Re-evaluates every expression that reads it.
-4. Re-renders the components whose props changed.
+1. 更新所有绑定到它的输入框。
+2. 重新拉取参数中用到它的所有 `Query`。
+3. 重新求值所有读取它的表达式。
+4. 重新渲染 props 发生变化的组件。
 
-The model declares the variable and uses it. The renderer keeps everything in sync.
+模型只负责声明并使用变量，渲染器负责让所有内容保持同步。
 
-## Complete example
+## 完整示例
 
-A usage dashboard where the date range drives the heading and the chart.
+一个用量仪表盘，日期范围驱动标题和图表。
 
-Your app renders the response with `openuiLibrary` and gives the renderer one tool:
+你的应用使用 `openuiLibrary` 渲染响应，并向渲染器提供一个工具：
 
 ```tsx
 "use client";
@@ -127,7 +127,7 @@ export function Dashboard({ response }: { response: string }) {
 }
 ```
 
-The model writes:
+模型输出如下：
 
 ```text
 root = Stack([header, filter, summary, chart])
@@ -139,26 +139,26 @@ summary = TextContent("Showing last " + $days + " days, " + @Sum(usage.rows.even
 chart = LineChart(usage.rows.day, [Series("Events", usage.rows.events)])
 ```
 
-The user sees a "Usage" card with a date range picker set to "7 days", a summary line, and a line chart. When the user picks "30 days", the summary changes to "Showing last 30 days" and the renderer calls `get_usage` with `{ days: "30" }`. The chart redraws with the new rows. The model is not called again.
+用户会看到一张 “Usage” 卡片，其中的日期范围选择器默认为 “7 days”，还有一行摘要和一个折线图。当用户选择 “30 days” 时，摘要变为 “Showing last 30 days”，渲染器带着 `{ days: "30" }` 调用 `get_usage`，图表用新数据重绘。整个过程不会再次调用模型。
 
-## What your component must do
+## 你的组件需要做什么
 
-The components in `openuiLibrary` already support `$variable` binding. A component in your own library supports it when it:
+`openuiLibrary` 中的组件已经支持 `$variable` 绑定。你自己库里的组件只要满足以下条件即可支持：
 
-1. Marks the prop with `reactive(...)`, for example `value: reactive(z.string().optional())`.
-2. Reads and writes the value through `useStateField(props.name, props.value)` instead of local React state.
+1. 用 `reactive(...)` 标记该 prop，例如 `value: reactive(z.string().optional())`。
+2. 通过 `useStateField(props.name, props.value)` 读写该值，而不是使用本地 React state。
 
-`useStateField` returns `{ value, setValue }`. Calling `setValue` updates the `$variable`, and the renderer re-evaluates everything that reads it. See [Interactivity](/docs/openui-lang/interactivity#reactive-state-variables) for a full component.
+`useStateField` 返回 `{ value, setValue }`。调用 `setValue` 会更新对应的 `$variable`，渲染器会重新求值所有读取它的表达式。完整组件示例参见 [交互](/docs/openui-lang/interactivity#reactive-state-variables)。
 
-## When to use it
+## 何时使用
 
-Use reactive state when:
+以下场景适合使用响应式状态：
 
-- A filter, tab, or toggle should change what the UI shows.
-- Form inputs feed a `Query` or `Mutation`.
-- A button should open a modal or show a section.
+- 筛选器、标签页或开关需要改变 UI 展示的内容。
+- 表单输入要作为 `Query` 或 `Mutation` 的输入。
+- 按钮需要打开弹窗或显示某个区块。
 
-Do not use it when:
+以下场景不要使用：
 
-- The change needs new reasoning or new layout from the model. Use `@ToAssistant` to send a message instead.
-- The value never changes. Use a plain statement, such as `title = "Usage"`.
+- 改动需要模型重新推理或重新布局。此时应改用 `@ToAssistant` 发送消息。
+- 该值从不变化。直接用普通语句即可，例如 `title = "Usage"`。

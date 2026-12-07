@@ -1,34 +1,29 @@
 ---
-title: Quick Start
-description: Build a Recipe Remix agent with OpenUI Gateway in about 10 minutes.
+title: 快速开始
+description: 用 OpenUI Gateway 在约 10 分钟内构建一个 Recipe Remix 智能体。
 ---
 
 import { CopyableDiff } from "@/components/copyable-diff";
 
-Build a Recipe Remix agent that reads your pantry, searches for real recipes,
-finds an image, and renders the results as interactive Generative UI.
+构建一个 Recipe Remix 智能体：它会读取你的食材储藏、搜索真实菜谱、找一张配图，并把结果渲染成交互式生成式 UI（Generative UI）。
 
-![Recipe Remix calling the pantry tool and rendering three interactive recipe cards](/images/openui-lang/recipe-remix-quickstart.gif)
+![Recipe Remix 调用食材储藏工具并渲染三张交互式菜谱卡片](/images/openui-lang/recipe-remix-quickstart.gif)
 
-The Gateway-backed starter already includes streaming chat, conversation history, web
-search, image search, reports, presentations, and an example function tool.
-You will keep those features and add one tool and one component.
+基于 Gateway 的起步项目已经包含流式聊天、会话历史、网页搜索、图片搜索、报告、演示文稿，以及一个示例函数工具。你将保留这些功能，并新增一个工具和一个组件。
 
-You need Node.js 20 or later.
+你需要 Node.js 20 或更高版本。
 
-## 1. Create the app
+## 1. 创建应用
 
 ```bash
 npx @openuidev/cli@latest create --name recipe-remix
 ```
 
-Follow the prompts. The CLI signs you in, creates the project, installs its
-dependencies, starts the agent, and opens it in your browser. Open the generated
-`recipe-remix` folder in your editor for the next steps.
+按提示操作即可。CLI 会帮你登录、创建项目、安装依赖、启动智能体，并在浏览器中打开它。在编辑器中打开生成的 `recipe-remix` 文件夹，继续后面的步骤。
 
-## 2. Replace the starter prompts
+## 2. 替换起步提示词
 
-Open `src/lib/starters.tsx` and replace the existing `STARTERS` array with:
+打开 `src/lib/starters.tsx`，把现有的 `STARTERS` 数组替换为：
 
 ```tsx
 export const STARTERS = [
@@ -50,7 +45,7 @@ export const STARTERS = [
 ];
 ```
 
-Update these lines in `src/components/cloud-chat.tsx`:
+更新 `src/components/cloud-chat.tsx` 中的这几行：
 
 <CopyableDiff
   code={`=<AgentInterface.Welcome
@@ -63,12 +58,11 @@ Update these lines in `src/components/cloud-chat.tsx`:
 =/>`}
 />
 
-This removes the general-purpose prompt templates while keeping the three
-recipe starters.
+这样会移除通用提示词模板，同时保留三个菜谱起步建议。
 
-## 3. Add a pantry tool
+## 3. 添加食材储藏工具
 
-Create `src/lib/tools/get-recipe-profile.ts`:
+创建 `src/lib/tools/get-recipe-profile.ts`：
 
 ```ts
 export const getRecipeProfileTool = {
@@ -96,9 +90,9 @@ export async function executeGetRecipeProfile(): Promise<string> {
 }
 ```
 
-Change the values in `executeGetRecipeProfile()` to match your kitchen.
+把 `executeGetRecipeProfile()` 里的值改成符合你家厨房的实际情况。
 
-Open `src/app/api/chat/route.ts` and update the imports:
+打开 `src/app/api/chat/route.ts` 并更新 import：
 
 <CopyableDiff
   code={`=import { runFunctionToolLoop } from "@/lib/tool-loop";
@@ -106,7 +100,7 @@ Open `src/app/api/chat/route.ts` and update the imports:
 =import { executeGetWeather, getWeatherTool } from "@/lib/tools/get-weather";`}
 />
 
-Register the executor beside the existing weather tool:
+在现有天气工具旁边注册执行器：
 
 <CopyableDiff
   code={`=const functionTools = {
@@ -115,7 +109,7 @@ Register the executor beside the existing weather tool:
 =};`}
 />
 
-Then add its declaration to the existing `tools` array:
+然后把它的声明加入现有的 `tools` 数组：
 
 <CopyableDiff
   code={`=tools: [
@@ -127,12 +121,11 @@ Then add its declaration to the existing `tools` array:
 =],`}
 />
 
-The generated route already runs the tool loop. Adding the declaration and
-executor is enough.
+生成的路由已经在运行工具循环。加上声明和执行器就够了。
 
-## 4. Add a recipe component
+## 4. 添加菜谱组件
 
-Create `src/lib/recipe-library.tsx`:
+创建 `src/lib/recipe-library.tsx`：
 
 <div className="[&_.fd-scroll-container]:overflow-x-hidden [&_.fd-scroll-container]:overflow-y-auto [&_pre]:!w-full [&_pre]:!min-w-0 [&_pre]:whitespace-pre-wrap [&_code]:break-words">
 
@@ -258,7 +251,7 @@ export const recipeLibrary = createLibrary({
 
 </div>
 
-Generate the serializable component specification used by the API route:
+生成 API 路由所使用的可序列化组件规范：
 
 ```bash
 npx @openuidev/cli@latest generate \
@@ -266,7 +259,7 @@ npx @openuidev/cli@latest generate \
   --out src/lib/recipe-library-spec.json
 ```
 
-Now update the imports in `src/app/api/chat/route.ts`:
+现在更新 `src/app/api/chat/route.ts` 中的 import：
 
 <CopyableDiff
   code={`=import { requiredEnv } from "@/lib/env";
@@ -275,7 +268,7 @@ Now update the imports in `src/app/api/chat/route.ts`:
 =import { runFunctionToolLoop } from "@/lib/tool-loop";`}
 />
 
-Below the imports, add:
+在 import 下方添加：
 
 ```ts
 const recipeInstructions = `
@@ -292,7 +285,7 @@ Never claim that a recipe is allergen-safe.
 `;
 ```
 
-Update the `instructions` field inside `createParams`:
+更新 `createParams` 内的 `instructions` 字段：
 
 <CopyableDiff
   code={`-instructions: generateSystemPrompt({ cloud: true }),
@@ -303,11 +296,11 @@ Update the `instructions` field inside `createParams`:
 +}),`}
 />
 
-Finally, update `src/components/cloud-chat.tsx`:
+最后，更新 `src/components/cloud-chat.tsx`：
 
 <CopyableDiff code={`+import { recipeLibrary } from "@/lib/recipe-library";`} />
 
-Remove the unused `chatLibrary` import, then update the `componentLibrary` prop:
+删除不再使用的 `chatLibrary` import，然后更新 `componentLibrary` prop：
 
 <CopyableDiff
   code={`-componentLibrary={chatLibrary}
@@ -315,20 +308,15 @@ Remove the unused `chatLibrary` import, then update the `componentLibrary` prop:
 />
 
 <Callout type="info">
-  `recipeLibrary` extends the standard `openuiLibrary` from `@openuidev/react-ui`, using `Stack` as
-  its root. The standard components are available alongside `RecipeRemix`. Gateway's search tools
-  and artifact renderers also remain available. See the [built-in component
-  libraries](/docs/api-reference/react-ui#component-library-exports).
+  `recipeLibrary` 扩展了来自 `@openuidev/react-ui` 的标准 `openuiLibrary`，以 `Stack` 作为根组件。标准组件与 `RecipeRemix` 一同可用。Gateway 的搜索工具和工件（artifact）渲染器也保持可用。参见[内置组件库](/docs/api-reference/react-ui#component-library-exports)。
 </Callout>
 
-## 5. Try it
+## 5. 试一试
 
-The agent is already running. Return to the browser and click **Cook from my
-pantry**. It should call your pantry tool, search for recipes, and render three
-recipe cards. Click **Remix this** to start a follow-up turn.
+智能体已经在运行。回到浏览器，点击 **Cook from my pantry**。它应当会调用你的食材储藏工具、搜索菜谱，并渲染出三张菜谱卡片。点击 **Remix this** 开启后续对话轮次。
 
-## Next steps
+## 下一步
 
-- [Add more tools](/docs/build-agents/tools)
-- [Define more components](/docs/openui-lang/defining-components)
-- [Add component interactions](/docs/openui-lang/interactivity)
+- [添加更多工具](/docs/build-agents/tools)
+- [定义更多组件](/docs/openui-lang/defining-components)
+- [添加组件交互](/docs/openui-lang/interactivity)

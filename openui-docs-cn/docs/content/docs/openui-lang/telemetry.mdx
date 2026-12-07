@@ -1,77 +1,77 @@
 ---
-title: Telemetry
-description: What OpenUI Lang collects, why it is collected, and how to control installation and runtime telemetry.
+title: 遥测
+description: OpenUI Lang 收集哪些内容、为什么收集，以及如何控制安装与运行时遥测。
 ---
 
-OpenUI Lang collects limited telemetry about how `@openuidev/lang-core` is installed and used. Installation telemetry is on by default and can be disabled. Runtime telemetry is off by default and must be enabled explicitly.
+OpenUI Lang 会收集有限的遥测数据，用于了解 `@openuidev/lang-core` 的安装与使用情况。安装遥测默认开启，可以禁用。运行时遥测默认关闭，必须显式启用。
 
-## Why is telemetry collected?
+## 为什么要收集遥测？
 
-We want OpenUI to work well beyond the environments and examples we test ourselves. Telemetry helps us understand common runtimes and the broad shape of component and tool setups, so we can improve OpenUI Lang generation, compatibility, performance, and developer experience.
+我们希望 OpenUI 在我们亲自测试过的环境和示例之外也能良好工作。遥测帮助我们了解常见的运行时以及组件与工具配置的大致形态，从而改进 OpenUI Lang 的生成质量、兼容性、性能和开发者体验。
 
-Runtime telemetry is optional, but enabling it helps us improve OpenUI based on real-world usage rather than assumptions.
+运行时遥测是可选的，但启用它能让我们基于真实使用情况而非假设来改进 OpenUI。
 
-## What is being collected?
+## 收集哪些内容？
 
-### During installation
+### 安装期间
 
-When `@openuidev/lang-core` is installed, we collect:
+安装 `@openuidev/lang-core` 时，我们收集：
 
-- A random installation ID
-- A project identifier created locally so the original repository URL or path is not sent
-- OpenUI Lang Core, Node.js, operating system, and package manager versions
-- Whether the installation is running in CI or Docker
+- 一个随机的安装 ID
+- 一个在本地生成的项目标识符，因此不会发送原始仓库 URL 或路径
+- OpenUI Lang Core、Node.js、操作系统和包管理器的版本
+- 安装是否运行在 CI 或 Docker 中
 
-This runs during package installation. It does not run during your application build unless the build also installs dependencies.
+这一步在包安装期间运行。除非你的构建过程也安装依赖，否则它不会在应用构建时运行。
 
-### At runtime
+### 运行时
 
-Runtime telemetry is off by default. When enabled, OpenUI Lang samples successful prompt generations on your server and sends telemetry for about 1 in 10 of them. Browser calls never send runtime telemetry.
+运行时遥测默认关闭。启用后，OpenUI Lang 会在你的服务器上对成功的提示词生成进行抽样，对其中约十分之一发送遥测。浏览器调用从不发送运行时遥测。
 
-We collect:
+我们收集：
 
-- OpenUI Lang Core and server runtime versions
-- Environment and CI information
-- The number of components and tools in the prompt setup
-- Project and prompt-setup identifiers created locally so the original values are not sent
+- OpenUI Lang Core 与服务器运行时版本
+- 环境与 CI 信息
+- 提示词配置中组件和工具的数量
+- 本地生成的项目与提示词配置标识符，因此不会发送原始值
 
-## What about sensitive data?
+## 敏感数据呢？
 
-We do not collect:
+我们不收集：
 
-- Prompts, messages, preambles, examples, additional rules, or generated output
-- Source code or full component, tool, or schema definitions
-- Repository URLs, project names, file paths, branches, or commits
-- Names, email addresses, usernames, user IDs, or chat data
-- Credentials, API keys, environment values, errors, logs, or stack traces
-- Routes, DOM data, or UI interactions
+- 提示词、消息、导语、示例、附加规则或生成的输出
+- 源代码，或完整的组件、工具、schema 定义
+- 仓库 URL、项目名、文件路径、分支或提交
+- 姓名、电子邮箱、用户名、用户 ID 或聊天数据
+- 凭据、API 密钥、环境变量值、错误、日志或堆栈跟踪
+- 路由、DOM 数据或 UI 交互
 
-## How do I opt out of installation telemetry?
+## 如何退出安装遥测？
 
-Set either variable when installing dependencies:
+安装依赖时设置以下任一变量：
 
 ```bash
 OPENUI_TELEMETRY_DISABLED=1 pnpm install
 ```
 
-or:
+或：
 
 ```bash
 DO_NOT_TRACK=1 pnpm install
 ```
 
-These variables also work with npm, Yarn, and Bun. In CI, set one before the dependency-install step.
+这些变量同样适用于 npm、Yarn 和 Bun。在 CI 中，请在安装依赖的步骤之前设置其中一个。
 
-## How do I opt in to runtime telemetry?
+## 如何启用运行时遥测？
 
-1. Set this variable in your server environment:
+1. 在服务器环境中设置这个变量：
 
 ```bash
 OPENUI_RUNTIME_TELEMETRY_ENABLED=1
 ```
 
-2. Restart your server or redeploy your application.
+2. 重启服务器或重新部署应用。
 
-To turn it off, remove `OPENUI_RUNTIME_TELEMETRY_ENABLED`. The global `OPENUI_TELEMETRY_DISABLED` and `DO_NOT_TRACK` settings always take priority.
+要关闭它，移除 `OPENUI_RUNTIME_TELEMETRY_ENABLED` 即可。全局的 `OPENUI_TELEMETRY_DISABLED` 和 `DO_NOT_TRACK` 设置始终拥有更高优先级。
 
-Please consider enabling runtime telemetry—it helps us improve OpenUI Lang for everyone.
+请考虑启用运行时遥测——这能帮助我们为所有人改进 OpenUI Lang。

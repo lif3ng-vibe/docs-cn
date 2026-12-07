@@ -1,25 +1,25 @@
 ---
-title: Message Protocol
-description: Store a response and show it again later, with form values kept, using buildMessage and parseMessage.
+title: 消息协议
+description: 用 buildMessage 和 parseMessage 存储响应并在之后重新展示，同时保留表单值。
 ---
 
 import { MessageProtocolDiagram } from "@/components/openui-lang-diagrams";
 
-The message protocol lets your app store a model response and show it again later, with the user's form values kept. Without stored context, a reloaded chat has no form values to restore.
+消息协议（message protocol）让你的应用存储模型响应，并在之后重新展示时保留用户填写的表单值。没有存储的上下文，重新加载的聊天就没有可恢复的表单值。
 
-For example, a user fills half of a booking form in a chat and closes the tab. When the user opens the chat again, the form is back with the same dates and guest count. Your app stored the response and the form values together as one message.
+例如，用户在聊天里填了一半预订表单，然后关掉了标签页。再次打开聊天时，表单恢复原样，日期和人数都还在。你的应用把响应和表单值作为一条消息存储在了一起。
 
-Three parties handle a stored message:
+一条已存储的消息由三方处理：
 
-- **Your app writes it.** `buildMessage` wraps the response text and the context, such as form values, in marker lines that start with `]]>openui:`.
-- **The Renderer reads it.** Pass the stored message as `response`. The Renderer renders the content and ignores the context.
-- **The model never sees the markers.** Before a stored message goes back to the model as history, your app strips the markers with `parseMessage`.
+- **你的应用负责写入**。`buildMessage` 把响应文本和上下文（例如表单值）包进以 `]]>openui:` 开头的标记行中。
+- **Renderer 负责读取**。把存储的消息作为 `response` 传入，Renderer 渲染内容并忽略上下文。
+- **模型永远看不到这些标记**。在存储的消息作为历史发回模型之前，你的应用要用 `parseMessage` 去掉标记。
 
 <MessageProtocolDiagram />
 
-Both functions are exported from `@openuidev/react-lang` and `@openuidev/lang-core`.
+这两个函数都从 `@openuidev/react-lang` 和 `@openuidev/lang-core` 导出。
 
-## Write a message
+## 写入消息
 
 ```ts
 import { buildMessage } from "@openuidev/react-lang";
@@ -32,16 +32,16 @@ const stored = buildMessage({
 });
 ```
 
-| Field        | Description                                                                                                               |
+| 字段         | 说明                                                                                                                      |
 | :----------- | :------------------------------------------------------------------------------------------------------------------------ |
-| `content`    | The response text.                                                                                                        |
-| `context`    | Optional. A string is written as is. Any other value is written as JSON. `null` or `undefined` writes no context section. |
-| `attributes` | Optional. Written after `?` on the content line, encoded like `URLSearchParams` (`@` becomes `%40`).                      |
-| `end`        | Optional. `true` adds the `end` line. Set it when the stream has finished.                                                |
+| `content`    | 响应文本。                                                                                                                |
+| `context`    | 可选。字符串原样写入；其他值以 JSON 写入。`null` 或 `undefined` 时不写入 context 部分。                                    |
+| `attributes` | 可选。写在 content 行 `?` 之后，编码方式类似 `URLSearchParams`（`@` 变成 `%40`）。                                        |
+| `end`        | 可选。`true` 时添加 `end` 行。在流已结束时设置。                                                                          |
 
-What the context holds is up to your app. OpenUI does not require a shape.
+context 里放什么由你的应用决定，OpenUI 不规定结构。
 
-## Read a message
+## 读取消息
 
 ```ts
 import { parseMessage } from "@openuidev/react-lang";
@@ -53,24 +53,24 @@ const { content, context, attributes, end } = parseMessage(stored);
 // end:        true
 ```
 
-| Field        | Description                                                                                                                   |
+| 字段         | 说明                                                                                                                          |
 | :----------- | :---------------------------------------------------------------------------------------------------------------------------- |
-| `content`    | The body of the content section. For text with no markers, the whole text.                                                    |
-| `context`    | The body of the context section, parsed as JSON. Raw text when it is not valid JSON. `null` when there is no context section. |
-| `attributes` | The decoded attributes of the content line.                                                                                   |
-| `end`        | `true` when the message has an `end` line.                                                                                    |
+| `content`    | content 部分的正文。没有标记的纯文本则是全部文本。                                                                            |
+| `context`    | context 部分的正文，按 JSON 解析；不是合法 JSON 时返回原始文本；没有 context 部分时为 `null`。                                |
+| `attributes` | content 行上解码后的 attributes。                                                                                             |
+| `end`        | 消息带 `end` 行时为 `true`。                                                                                                  |
 
-`end` is absent when the host did not mark the stream as finished. A message without it still renders.
+宿主未把流标记为已结束时，`end` 不存在。没有它消息仍能渲染。
 
-## Show a stored message again
+## 再次展示已存储的消息
 
-The `Renderer` accepts a stored message as `response`. It removes the marker lines and renders the content:
+`Renderer` 接受已存储的消息作为 `response`，会移除标记行并渲染内容：
 
 ```tsx
 <Renderer library={library} response={stored} />
 ```
 
-The `Renderer` does not read the context. To restore form values, read them yourself and pass them as `initialState`. To keep them up to date, write a new message from `onStateUpdate`:
+`Renderer` 不读取 context。要恢复表单值，需要你自己读取并以 `initialState` 传入。要保持表单值最新，在 `onStateUpdate` 中写出新消息：
 
 ```tsx
 import { buildMessage, parseMessage, Renderer, type Library } from "@openuidev/react-lang";
@@ -100,35 +100,35 @@ export function StoredMessage({
 }
 ```
 
-## Send history to the model
+## 把历史发送给模型
 
-Strip the markers before a stored message goes back to the model. For an assistant turn, send `parseMessage(stored).content`. If your app sends context to the model (form values, click data), turn it into plain text in the user turn. The model must never see `]]>openui:` lines.
+在存储的消息发回模型之前先去掉标记。助手轮次发送 `parseMessage(stored).content`。如果你的应用要向模型发送上下文（表单值、点击数据），把它转成纯文本放进用户轮次。模型绝不能看到 `]]>openui:` 行。
 
-## Complete example
+## 完整示例
 
-The `StoredMessage` component above is the whole client side. Your app also:
+上面的 `StoredMessage` 组件就是全部客户端逻辑。你的应用还需要：
 
-1. Saves each finished response: `save(buildMessage({ content: responseText, end: true }))`.
-2. Renders it with `<StoredMessage stored={row.message} library={openuiLibrary} save={...} />`, where `save` writes the new message back to the same row.
-3. Sends `parseMessage(row.message).content` as the assistant turn when it builds the history for the next request.
+1. 保存每个已完成的响应：`save(buildMessage({ content: responseText, end: true }))`。
+2. 用 `<StoredMessage stored={row.message} library={openuiLibrary} save={...} />` 渲染它，其中 `save` 把新消息写回同一行。
+3. 构建下一次请求的历史时，把 `parseMessage(row.message).content` 作为助手轮次发送。
 
-The user fills in a form, reloads the page, and sees the form with the same values. The model sees only the program, never a `]]>openui:` line.
+用户填写表单、刷新页面后，会看到表单恢复原值。模型只看到程序，永远不会看到 `]]>openui:` 行。
 
-## When to use it
+## 何时使用
 
-Use the message format when:
+以下场景适合使用消息格式：
 
-- Your app stores chat history and shows generated UI again after a reload.
-- Form values or click context should survive a reload.
+- 应用存储聊天历史，并在刷新后重新展示生成的 UI。
+- 表单值或点击上下文需要在刷新后保留。
 
-Do not use it when:
+以下场景不要使用：
 
-- Responses are shown once and never stored. Pass the raw text to the `Renderer`.
-- You use `AgentInterface` from `@openuidev/react-ui`. It already stores messages in this format. See [The react-ui chat format](#the-react-ui-chat-format).
+- 响应只展示一次、从不存储。把原始文本直接传给 `Renderer`。
+- 你使用 `@openuidev/react-ui` 的 `AgentInterface`。它已经按这种格式存储消息。参见 [react-ui 聊天格式](#the-react-ui-chat-format)。
 
-## Format
+## 格式
 
-A stored message is the response text with marker lines:
+存储的消息是带有标记行的响应文本：
 
 ```text
 ]]>openui:content?library=support%401.2.0
@@ -140,35 +140,35 @@ saveBtn = Button("Save", @ToAssistant("Save order", {orderId: 42}))
 ]]>openui:end
 ```
 
-| Line                | Meaning                                                                                      |
+| 行                  | 含义                                                                                         |
 | :------------------ | :------------------------------------------------------------------------------------------- |
-| `]]>openui:content` | Starts the content: the program, or prose with fenced programs. Attributes follow `?`.       |
-| `]]>openui:context` | Starts the context: data your app keeps with the message, such as form values. Usually JSON. |
-| `]]>openui:end`     | The stream finished. It is absent when the host did not mark the stream as finished.         |
+| `]]>openui:content` | 开始 content：程序正文，或带围栏程序的散文。attributes 跟在 `?` 后。                         |
+| `]]>openui:context` | 开始 context：你的应用随消息保存的数据，例如表单值。通常是 JSON。                            |
+| `]]>openui:end`     | 流已结束。宿主未标记流结束时没有这一行。                                                     |
 
-Reading rules:
+解析规则：
 
-- A `]]>openui:content` marker in the middle of a line is first moved onto its own line. Other markers count only at the start of a line, so `]]>openui:end` in the middle of a line is ordinary text.
-- With several content sections, the last one wins. A context section before it is ignored.
-- Text before the first marker is the content only when the message has no content marker.
-- Unknown marker kinds are skipped together with their text.
-- Plain text with no markers comes back unchanged as `content`, so older stored responses still read.
+- 行中间出现的 `]]>openui:content` 标记会先移到独立的一行。其他标记只有出现在行首才算数，因此行中间的 `]]>openui:end` 只是普通文本。
+- 有多个 content 部分时，最后一个生效，它之前的 context 部分被忽略。
+- 第一个标记之前的文本，只在消息没有 content 标记时才算作 content。
+- 未知的标记种类连同其后的文本一起被跳过。
+- 没有标记的纯文本原样作为 `content` 返回，因此旧的存储响应仍可读取。
 
-## While streaming
+## 流式传输期间
 
-Pass `{ streaming: true }` while the response is still arriving:
+响应仍在到达时传入 `{ streaming: true }`：
 
 ```ts
 const { content } = parseMessage(partialText, { streaming: true });
 ```
 
-A last line that is, or could become, a marker line (for example `]]>open`) is then held back until its newline arrives, so a half-written marker never shows up as content.
+此时，最后一行如果是标记行、或可能变成标记行（例如 `]]>open`），会被扣留到换行符到达为止，从而写了一半的标记永远不会作为内容显示出来。
 
-## The react-ui chat format
+## react-ui 聊天格式
 
-`AgentInterface` in `@openuidev/react-ui` stores its messages in this format:
+`@openuidev/react-ui` 的 `AgentInterface` 按这种格式存储消息：
 
-- An assistant message stores `[formState]` as its context once the user changes a field.
-- A user turn created by `@ToAssistant` stores the message as content and an array as context: `["User clicked: <message>", formState, context]`. The second element is the form state. It is present when there is form state or a context, and is `{}` when there is only a context. The third element, the `@ToAssistant` context, is present only when one is given.
+- 助手消息在用户修改某个字段后，把 `[formState]` 作为 context 存储。
+- 由 `@ToAssistant` 创建的用户轮次把消息存为 content，并把数组存为 context：`["User clicked: <message>", formState, context]`。第二个元素是表单状态，存在表单状态或上下文时才会出现，只有上下文时为 `{}`。第三个元素是 `@ToAssistant` 的 context，仅在提供了 context 时出现。
 
-It still reads messages stored in the older `<content>...</content><context>...</context>` envelope.
+它仍能读取以旧版 `<content>...</content><context>...</context>` 信封存储的消息。

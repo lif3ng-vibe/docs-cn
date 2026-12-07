@@ -1,43 +1,43 @@
 ---
 title: OpenUI vs A2UI vs json-render vs OpenGenerativeUI
-description: OpenUI vs json-render (Vercel), A2UI (Google), and CopilotKit OpenGenerativeUI.
+description: OpenUI 与 json-render（Vercel）、A2UI（Google）和 CopilotKit OpenGenerativeUI 的对比。
 ---
 
-Open-source Generative UI projects share a common goal: enabling agents to respond with interactive interfaces instead of only text. They differ in what the model generates, how applications control the available UI, and where the result can be rendered.
+开源的生成式 UI 项目有一个共同目标：让智能体用可交互的界面而不是纯文本来响应。它们在模型生成什么、应用如何控制可用 UI、结果能在哪里渲染这几方面各有不同。
 
-This page compares OpenUI with json-render, A2UI, and OpenGenerativeUI. These projects do not all solve the same part of the Generative UI stack, so the comparison focuses on their approach and intended use.
+本页对比 OpenUI 与 json-render、A2UI、OpenGenerativeUI。这些项目并非都解决生成式 UI 技术栈中的同一环节，因此对比聚焦于它们的方法与预期用途。
 
-## Generative UI frameworks
+## 生成式 UI 框架
 
-- **[OpenUI](https://github.com/thesysdev/openui)** uses a compact, line-based language designed for models to generate interfaces from registered components. Its runtime supports streamed rendering, application state, data access, and user interactions.
+- **[OpenUI](https://github.com/thesysdev/openui)** 使用一门紧凑的、按行组织的语言，专为模型从注册组件生成界面而设计。其运行时支持流式渲染、应用状态、数据访问和用户交互。
 
-- **[json-render](https://github.com/vercel-labs/json-render)** uses streaming JSONL patches generated from a component catalog.
+- **[json-render](https://github.com/vercel-labs/json-render)** 使用由组件目录生成的流式 JSONL patch。
 
-- **[A2UI](https://github.com/google/A2UI)** is a protocol for sending declarative interface descriptions from agents to client applications. The client maps those descriptions to trusted, platform-native components.
+- **[A2UI](https://github.com/google/A2UI)** 是一种把声明式界面描述从智能体发送到客户端应用的协议。客户端把这些描述映射到受信任的平台原生组件。
 
-- **[OpenGenerativeUI](https://github.com/CopilotKit/OpenGenerativeUI)** focuses on open-ended visual experiences built with CopilotKit. It supports registered React components and free-form HTML or SVG rendered inside sandboxed iframes.
+- **[OpenGenerativeUI](https://github.com/CopilotKit/OpenGenerativeUI)** 聚焦于用 CopilotKit 构建的开放式视觉体验。它支持注册的 React 组件，以及在沙箱 iframe 中渲染的自由格式 HTML 或 SVG。
 
-## Feature comparison
+## 功能对比
 
-|                            | **[OpenUI](https://github.com/thesysdev/openui)** | **[json-render](https://github.com/vercel-labs/json-render)** (Vercel) | **[A2UI](https://github.com/google/A2UI)** (Google) | **[CopilotKit OpenGenUI](https://github.com/CopilotKit/OpenGenerativeUI)** |
+|                            | **[OpenUI](https://github.com/thesysdev/openui)** | **[json-render](https://github.com/vercel-labs/json-render)**（Vercel） | **[A2UI](https://github.com/google/A2UI)**（Google） | **[CopilotKit OpenGenUI](https://github.com/CopilotKit/OpenGenerativeUI)** |
 | -------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------- |
-| **Tokens**                 | **1x**                                            | 3x                                                                     | 3x                                                  | 4x                                                                         |
-| **Latency (60 tok/s)**     | **4.9s**                                          | 14.2s                                                                  | 14.2s                                               | ~20s                                                                       |
-| **Streaming**              | Yes                                               | Yes                                                                    | Yes                                                 | Partial                                                                    |
-| **Consistent output**      | Yes                                               | Yes                                                                    | Yes                                                 | No                                                                         |
-| **Design system**          | Yes                                               | Yes                                                                    | Yes                                                 | No                                                                         |
-| **Components**             | Library + custom                                  | Library + custom                                                       | Custom only                                         | None                                                                       |
-| **Built-in data fetching** | Yes                                               | No                                                                     | No                                                  | No                                                                         |
-| **Chat UI included**       | Yes                                               | No                                                                     | No                                                  | Yes                                                                        |
-| **Multi-platform**         | Web, mobile, email                                | Web, mobile, PDF, email, video                                         | Web, iOS, Android                                   | Web                                                                        |
-| **Security risk**          | Minimal                                           | Minimal                                                                | Minimal                                             | Medium                                                                     |
-| **License**                | MIT                                               | Apache 2.0                                                             | Apache 2.0                                          | MIT                                                                        |
+| **Token 用量**             | **1x**                                            | 3x                                                                     | 3x                                                  | 4x                                                                         |
+| **延迟（60 tok/s）**       | **4.9s**                                          | 14.2s                                                                  | 14.2s                                               | ~20s                                                                       |
+| **流式**                   | 是                                                | 是                                                                     | 是                                                  | 部分                                                                       |
+| **输出一致**               | 是                                                | 是                                                                     | 是                                                  | 否                                                                         |
+| **设计系统**               | 是                                                | 是                                                                     | 是                                                  | 否                                                                         |
+| **组件**                   | 组件库 + 自定义                                   | 组件库 + 自定义                                                        | 仅自定义                                            | 无                                                                         |
+| **内置数据获取**           | 是                                                | 否                                                                     | 否                                                  | 否                                                                         |
+| **附带聊天界面**           | 是                                                | 否                                                                     | 否                                                  | 是                                                                         |
+| **多平台**                 | Web、移动端、邮件                                 | Web、移动端、PDF、邮件、视频                                           | Web、iOS、Android                                   | Web                                                                        |
+| **安全风险**               | 极低                                              | 极低                                                                   | 极低                                                | 中等                                                                       |
+| **许可证**                 | MIT                                               | Apache 2.0                                                             | Apache 2.0                                          | MIT                                                                        |
 
 ---
 
-## Choosing a framework
+## 如何选择框架
 
-- **Data-driven chat UIs and dashboards** → OpenUI
-- **One UI across web, mobile, PDF and email** → OpenUI
-- **Multi-agent systems across iOS, Android, and web** → OpenUI
-- **Creative one-off visuals (animations, generative art)** → CopilotKit OpenGenUI
+- **数据驱动的聊天界面与仪表盘** → OpenUI
+- **跨 Web、移动端、PDF 和邮件的同一套 UI** → OpenUI
+- **覆盖 iOS、Android 和 Web 的多智能体系统** → OpenUI
+- **创意型一次性视觉效果（动画、生成艺术）** → CopilotKit OpenGenUI
