@@ -1,21 +1,21 @@
 ---
-title: Migrate to OpenUI Gateway
-description: Move an existing OpenAI-compatible application to Gateway with minimal changes.
+title: 迁移到 OpenUI Gateway
+description: 以最小的改动将现有 OpenAI 兼容应用迁移到 Gateway。
 ---
 
-Move an existing OpenAI Chat Completions integration to OpenUI Gateway by changing the API key, base URL, and model identifier. Your existing messages, streaming, and function-tool workflows can remain unchanged.
+只需修改 API 密钥、base URL 和模型标识符，就能把现有的 OpenAI Chat Completions 集成迁移到 OpenUI Gateway。原有的消息、流式传输和函数工具工作流都可以保持不变。
 
-Already on Gateway with `https://api.thesys.dev/v1/embed`? See [Move from /v1/embed](#move-from-v1embed).
+已经在 Gateway 上使用 `https://api.thesys.dev/v1/embed`？参见[从 /v1/embed 迁移](#move-from-v1embed)。
 
-## Before you begin
+## 开始之前
 
-- Create an inference API key in the [Thesys Console](https://console.thesys.dev/keys).
-- Choose a supported model from [Models](/docs/gateway/models).
-- Decide whether to use managed inference or [bring your own provider key](/docs/gateway/byok).
+- 在 [Thesys Console](https://console.thesys.dev/keys) 中创建推理 API 密钥。
+- 从[模型](/docs/gateway/models)中选择一个受支持的模型。
+- 决定使用托管推理，还是[自带提供商密钥（BYOK）](/docs/gateway/byok)。
 
-## Update the client
+## 更新客户端
 
-Replace the OpenAI API key and add the Gateway base URL:
+替换 OpenAI API 密钥并添加 Gateway 的 base URL：
 
 ```diff title="lib/gateway.ts"
 import OpenAI from "openai";
@@ -27,11 +27,11 @@ export const client = new OpenAI({
 });
 ```
 
-Keep the inference API key on the server. See [Authentication](/docs/gateway/authentication) for credential requirements.
+推理 API 密钥应保存在服务端。凭证要求参见[身份验证](/docs/gateway/authentication)。
 
-## Update the model identifier
+## 更新模型标识符
 
-Gateway model identifiers use the `{provider}/{model}` format. Add the provider to the model used by your existing request:
+Gateway 模型标识符使用 `{provider}/{model}` 格式。在现有请求使用的模型前加上提供商前缀：
 
 ```ts
 // Before
@@ -41,17 +41,17 @@ model: "gpt-5";
 model: "openai/gpt-5";
 ```
 
-The Chat Completions request and response shapes remain compatible with the OpenAI API. Existing message history, streaming handlers, and function-tool loops do not need to be rewritten.
+Chat Completions 的请求和响应结构仍与 OpenAI API 兼容。现有的消息历史、流式处理逻辑和函数工具循环都无需重写。
 
-## Add Generative UI
+## 添加生成式 UI
 
-Migrating the client routes your existing model traffic through Gateway. To generate interfaces, add the OpenUI system prompt and connect the response stream to a renderer.
+完成客户端迁移后，现有的模型流量就会经由 Gateway 转发。要生成界面，需添加 OpenUI 系统提示词，并把响应流接到渲染器上。
 
-Follow the [Generative UI Quickstart](/docs/gateway/generate-openui-lang) to configure a component library and generate your first interface.
+按照[生成式 UI 快速开始](/docs/gateway/generate-openui-lang)配置组件库，生成你的第一个界面。
 
-## Move from /v1/embed
+## 从 /v1/embed 迁移
 
-`https://api.thesys.dev/v1/embed` is deprecated. If your client still uses it, change the base URL to `https://api.thesys.dev/v1`:
+`https://api.thesys.dev/v1/embed` 已弃用。如果你的客户端仍在使用它，请将 base URL 改为 `https://api.thesys.dev/v1`：
 
 ```diff title="lib/gateway.ts"
 export const gateway = new OpenAI({
@@ -61,14 +61,14 @@ export const gateway = new OpenAI({
 });
 ```
 
-Requests, responses, models, and billing are the same on both base URLs. With `/v1`, the same client also reaches the [Conversations API](/docs/gateway/api/conversations), so an application that kept a second client for conversations can use one.
+两个 base URL 下的请求、响应、模型和计费完全相同。改用 `/v1` 后，同一个客户端还能访问 [Conversations API](/docs/gateway/api/conversations)，原先为会话功能单独保留第二个客户端的应用现在只需一个即可。
 
-If you call the endpoints without an SDK, use `/v1/chat/completions`, `/v1/responses`, and `/v1/models` in place of the `/v1/embed/...` paths.
+如果不通过 SDK 直接调用端点，请将 `/v1/embed/...` 路径替换为 `/v1/chat/completions`、`/v1/responses` 和 `/v1/models`。
 
-## Verify the migration
+## 验证迁移结果
 
-- Confirm requests authenticate with `THESYS_API_KEY`.
-- Confirm the selected model uses the `{provider}/{model}` identifier.
-- Verify streaming responses still reach the application incrementally.
-- Run an existing function-tool flow and confirm tool calls are unchanged.
-- If Generative UI is enabled, confirm the generated interface renders correctly.
+- 确认请求使用 `THESYS_API_KEY` 完成身份验证。
+- 确认所选模型使用 `{provider}/{model}` 标识符。
+- 验证流式响应仍能增量到达应用。
+- 运行一个现有的函数工具流程，确认工具调用行为不变。
+- 如果启用了生成式 UI，确认生成的界面渲染正常。

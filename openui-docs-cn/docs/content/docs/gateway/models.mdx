@@ -1,11 +1,11 @@
 ---
-title: Models
-description: Find and use model identifiers supported by OpenUI Gateway.
+title: 模型
+description: 查找并使用 OpenUI Gateway 支持的模型标识符。
 ---
 
-OpenUI Gateway supports hundreds of models from OpenAI, Anthropic, Google, Meta, Mistral, and other model labs.
+OpenUI Gateway 支持来自 OpenAI、Anthropic、Google、Meta、Mistral 等模型实验室的数百个模型。
 
-Pass the model ID directly to the `model` field in either the [Chat Completions](/docs/gateway/api/chat-completions) or [Responses API](/docs/gateway/api/responses):
+将模型 ID 直接传入 [Chat Completions](/docs/gateway/api/chat-completions) 或 [Responses API](/docs/gateway/api/responses) 的 `model` 字段：
 
 ```ts
 const response = await gateway.chat.completions.create({
@@ -14,38 +14,37 @@ const response = await gateway.chat.completions.create({
 });
 ```
 
-## Availability and capabilities
+## 可用性与能力
 
-Input and output modalities, context length, tool support, and supported parameters vary by model. For models served via OpenRouter, please check the pricing and context windows on the [models page](/cloud/gateway/models).
+输入与输出模态、上下文长度、工具支持以及所支持的参数因模型而异。对于通过 OpenRouter 提供的模型，请在[模型页面](/cloud/gateway/models)上查看定价与上下文窗口。
 
-For Generative UI, choose a model that produces text and follows structured output instructions reliably. Use the [OpenUI model benchmarks](/benchmarks/language) as a guide when comparing models, alongside the latency, cost, context length, and capabilities required by your application. Gateway can validate and correct eligible OpenUI Lang errors, but the selected model still determines the quality and latency of the generated interface. See [Reliability](/docs/gateway/reliability) for details.
+对于生成式 UI（generative UI），请选择能够稳定产出文本并可靠遵循结构化输出指令的模型。在比较模型时，可以参考 [OpenUI 模型基准测试](/benchmarks/language)，同时结合你的应用所需的延迟、成本、上下文长度与能力。网关能够校验并修复符合条件的 OpenUI Lang 错误，但所选模型仍决定了生成界面的质量与延迟。详情参见[可靠性](/docs/gateway/reliability)。
 
-Add your own provider credentials with [BYOK](/docs/gateway/byok). For managed model usage and Gateway credits, see [Pricing](/docs/gateway/pricing-credits).
+通过 [BYOK](/docs/gateway/byok) 添加你自己的提供商凭据。托管模型用量与网关额度参见[定价](/docs/gateway/pricing-credits)。
 
-## Supported models
+## 支持的模型
 
-See the [Gateway models page](/cloud/gateway/models) for every supported model, including free models, with context windows and pricing. OpenUI Gateway uses [OpenRouter](https://openrouter.ai/) to serve third-party models from providers other than OpenAI, Anthropic, and Google Gemini. To require [Zero Data Retention (ZDR)](https://openrouter.ai/docs/guides/features/zdr) endpoints, select or exclude providers, or set other routing preferences, use the [`provider` object](#provider-routing).
+所有支持的模型（包括免费模型）及其上下文窗口与定价，参见 [Gateway 模型页面](/cloud/gateway/models)。OpenUI Gateway 使用 [OpenRouter](https://openrouter.ai/) 来提供 OpenAI、Anthropic 和 Google Gemini 之外提供商的第三方模型。若要求使用 [Zero Data Retention（ZDR）](https://openrouter.ai/docs/guides/features/zdr)端点、选择或排除提供商，或设置其他路由偏好，请使用 [`provider` 对象](#provider-routing)。
 
-Model IDs normally follow an `{author}/{model-slug}` format, such as `openai/gpt-5.6-sol`.
+模型 ID 通常遵循 `{author}/{model-slug}` 格式，例如 `openai/gpt-5.6-sol`。
 
-Use the complete ID. Do not pass only the model name:
+请使用完整的 ID。不要只传模型名：
 
 ```ts
 model: "openai/gpt-5.6-sol" // Correct
 model: "gpt-5.6-sol"        // Missing the author
 ```
 
-## Provider routing
+## 提供商路由
 
-OpenUI Gateway allows routing your request to a model provider of your choice. To configure routing, populate the `provider` object in [Chat Completions](/docs/gateway/api/chat-completions) or the [Responses API](/docs/gateway/api/responses).
+OpenUI Gateway 允许把你的请求路由到你选择的模型提供商。要配置路由，请在 [Chat Completions](/docs/gateway/api/chat-completions) 或 [Responses API](/docs/gateway/api/responses) 中填写 `provider` 对象。
 
 <Callout type="warn">
-  Provider routing settings affect throughput, availability, and data retention. Before pinning or
-  restricting providers, read each provider's policy on OpenRouter to understand what that endpoint
-  does with your data and how it behaves under load.
+  提供商路由设置会影响吞吐量、可用性与数据留存。在固定或限制提供商之前，请先阅读各提供商在
+  OpenRouter 上的政策，了解该端点会如何处理你的数据，以及它在高负载下的表现。
 </Callout>
 
-Example: run `google/gemma-4-31b-it` only on Cerebras:
+示例：让 `google/gemma-4-31b-it` 只在 Cerebras 上运行：
 
 ```ts
 const response = await gateway.chat.completions.create({
@@ -58,34 +57,34 @@ const response = await gateway.chat.completions.create({
 ```
 
 <Callout type="info">
-  Provider slugs in `order`, `only`, and `ignore` must match OpenRouter exactly — including
-  variants such as `cerebras/fp16`. On the model page on
-  [OpenRouter](https://openrouter.ai/google/gemma-4-31b-it), open the provider list and use the
-  copy button next to the provider name to get the exact slug.
+  `order`、`only` 和 `ignore` 中的提供商 slug 必须与 OpenRouter 完全一致——包括
+  `cerebras/fp16` 这样的变体。在
+  [OpenRouter](https://openrouter.ai/google/gemma-4-31b-it) 的模型页面上，打开提供商列表，使用提供商名称旁的复制按钮即可获得准确的
+  slug。
 </Callout>
 
-The structure of the `provider` object is:
+`provider` 对象的结构如下：
 
-### Important fields
+### 重要字段
 
-| Field | Type | Default | Description |
+| 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `order` | `string[]` | — | Provider slugs to try in order (for example, `["anthropic", "openai"]`). OpenRouter uses the first available provider in the list for the requested model. |
-| `zdr` | `boolean` | — | When `true`, restrict routing to [Zero Data Retention (ZDR)](https://openrouter.ai/docs/guides/features/zdr) endpoints that do not retain prompts. |
-| `only` | `string[]` | — | Allow only these provider slugs. Other providers are excluded, even if they serve the same model. |
-| `ignore` | `string[]` | — | Skip these provider slugs when routing. Remaining eligible providers can still be used. |
+| `order` | `string[]` | — | 按顺序尝试的提供商 slug（例如 `["anthropic", "openai"]`）。OpenRouter 会使用列表中第一个能为所请求模型提供服务的可用提供商。 |
+| `zdr` | `boolean` | — | 设为 `true` 时，仅路由到不保留提示词的 [Zero Data Retention（ZDR）](https://openrouter.ai/docs/guides/features/zdr)端点。 |
+| `only` | `string[]` | — | 只允许这些提供商 slug。其他提供商都会被排除，即使它们提供同一个模型。 |
+| `ignore` | `string[]` | — | 路由时跳过这些提供商 slug。其余符合条件的提供商仍可使用。 |
 
-### Other fields
+### 其他字段
 
-| Field | Type | Default | Description |
+| 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `allow_fallbacks` | `boolean` | `true` | When `true` (default), fall back to other providers if your chosen provider is unavailable. When `false`, the request fails if the selected provider cannot serve it. |
-| `require_parameters` | `boolean` | `false` | When `true`, route only to providers that support every parameter in your request. By default, providers ignore parameters they do not support. |
-| `data_collection` | `"allow"` \| `"deny"` | `"allow"` | `"allow"` (default) permits providers that may store or train on data. `"deny"` restricts routing to providers that do not collect user data. See [Provider Logging](https://openrouter.ai/docs/guides/privacy/provider-logging) for each provider's data policy. |
-| `enforce_distillable_text` | `boolean` | — | When `true`, route only to models whose authors have enabled text distillation. Useful for fine-tuning or distillation workflows. |
-| `quantizations` | `string[]` | — | Filter providers by quantization level. Common values include `int4`, `int8`, `fp8`, and `fp16`. |
-| `sort` | `string` \| `{ by: string; partition?: string }` | — | Sort providers by `"price"`, `"throughput"`, or `"latency"`. Can be a string or an object with `by` and optional `partition`. Disables default load balancing. |
-| `preferred_min_throughput` | `number` \| `Record<string, number>` | — | Prefer providers above this throughput (tokens/sec). Accepts a number (p50) or percentile cutoffs. Sub-threshold endpoints are deprioritized, not excluded. |
-| `preferred_max_latency` | `number` \| `Record<string, number>` | — | Prefer providers below this latency (seconds). Accepts a number (p50) or percentile cutoffs. Above-threshold endpoints are deprioritized, not excluded. |
+| `allow_fallbacks` | `boolean` | `true` | 设为 `true`（默认）时，若所选提供商不可用，则回退到其他提供商。设为 `false` 时，若所选提供商无法服务该请求，则请求失败。 |
+| `require_parameters` | `boolean` | `false` | 设为 `true` 时，仅路由到支持请求中每个参数的提供商。默认情况下，提供商会忽略自己不支持的参数。 |
+| `data_collection` | `"allow"` \| `"deny"` | `"allow"` | `"allow"`（默认）允许可能存储数据或用数据训练的提供商。`"deny"` 将路由限制在不收集用户数据的提供商。各提供商的数据政策参见 [Provider Logging](https://openrouter.ai/docs/guides/privacy/provider-logging)。 |
+| `enforce_distillable_text` | `boolean` | — | 设为 `true` 时，仅路由到作者已启用文本蒸馏的模型。适用于微调或蒸馏工作流。 |
+| `quantizations` | `string[]` | — | 按量化级别筛选提供商。常见取值包括 `int4`、`int8`、`fp8` 和 `fp16`。 |
+| `sort` | `string` \| `{ by: string; partition?: string }` | — | 按 `"price"`、`"throughput"` 或 `"latency"` 对提供商排序。可以是字符串，也可以是包含 `by` 和可选 `partition` 的对象。会禁用默认的负载均衡。 |
+| `preferred_min_throughput` | `number` \| `Record<string, number>` | — | 优先选择吞吐量高于该值（Token/秒）的提供商。接受一个数字（p50）或百分位阈值。低于阈值的端点会被降低优先级，但不会被排除。 |
+| `preferred_max_latency` | `number` \| `Record<string, number>` | — | 优先选择延迟低于该值（秒）的提供商。接受一个数字（p50）或百分位阈值。高于阈值的端点会被降低优先级，但不会被排除。 |
 
-For more details on each routing option, see [Provider Routing](https://openrouter.ai/docs/guides/routing/provider-selection) in the OpenRouter docs.
+各路由选项的更多细节，参见 OpenRouter 文档中的 [Provider Routing](https://openrouter.ai/docs/guides/routing/provider-selection)。

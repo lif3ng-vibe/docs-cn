@@ -1,86 +1,85 @@
 ---
-title: Pricing
-description: Understand Gateway plans, API call charges, model usage, and BYOK.
+title: 定价
+description: 了解网关套餐、API 调用费用、模型用量与 BYOK。
 ---
 
-**Gateway charges no markup on model tokens.** You pay the provider's list price on a pay-as-you-go basis. Purchased Gateway Credits are used automatically as requests are processed.
+**网关对模型 Token 零加价**。模型 Token 按提供商的官方定价、以按量付费方式收取。已购买的网关额度（Gateway Credits）会在请求处理时自动消耗。
 
-Every generated response also uses one API call from your plan.
+每次生成的响应还会消耗你套餐中的一个 API 调用。
 
-## Free and paid plans
+## 免费与付费套餐
 
-Gateway is available through Free, Build, Grow, and Scale plans. Paid plans include more API calls, higher request priority and rate limits, and additional support.
+网关提供 Free、Build、Grow 和 Scale 四种套餐。付费套餐包含更多 API 调用、更高的请求优先级与速率限制，以及额外支持。
 
-Annual billing saves up to 20%.
+按年计费最高可省 20%。
 
 |                                  | Free                                          | Build              | Grow                                       | Scale                                                        |
 | -------------------------------- | --------------------------------------------- | ------------------ | ------------------------------------------ | ------------------------------------------------------------ |
-| Monthly price                    | $0                                            | $49                | $499                                       | Custom                                                       |
-| Included API calls               | 3,000/month                                   | 25,000/month       | 500,000/month                              | Custom                                                       |
-| Additional API calls             | —                                             | $0.002/call        | $0.001/call                                | Custom                                                       |
-| Request priority and rate limits | Core limits                                   | Higher             | Highest                                    | Custom                                                       |
-| Support                          | Discord community                             | Email              | Priority support and solutions engineering | Support guarantees and SLAs                                  |
-| Additional features              | BYOK, style customization, and popular models | Everything in Free | Everything in Build, plus SSO/SAML         | Self-hosting, VPC deployment, compliance, and usage controls |
+| 月费                             | $0                                            | $49                | $499                                       | 定制                                                         |
+| 包含的 API 调用                  | 3,000/月                                      | 25,000/月          | 500,000/月                                 | 定制                                                         |
+| 额外 API 调用                    | —                                             | $0.002/次          | $0.001/次                                  | 定制                                                         |
+| 请求优先级与速率限制             | 基础限制                                      | 更高               | 最高                                       | 定制                                                         |
+| 支持                             | Discord 社区                                  | 邮件               | 优先支持与解决方案工程                     | 支持保障与 SLA                                               |
+| 附加功能                         | BYOK、样式定制与热门模型                      | 包含 Free 的全部功能 | 包含 Build 的全部功能，外加 SSO/SAML       | 自托管、VPC 部署、合规与用量控制                             |
 
 <Callout type="info">
-  Select models are available with no LLM token cost. These models are limited to approximately 100
-  calls per day and 3,000 calls per month, and request data may be used for training.
+  部分模型可免 LLM Token 费用使用。这些模型限制为每天约 100 次调用、每月 3,000 次调用，且请求数据可能用于训练。
 </Callout>
 
-Paid models use zero data retention.
+付费模型采用零数据留存。
 
-## Gateway rates
+## 网关费率
 
-The cost of a Gateway request has two parts:
+一次网关请求的成本包含两部分：
 
-- **API calls:** Included with your plan. Usage above the included amount is billed at your plan's additional-call rate.
-- **Model usage:** Based on the selected provider and model, and the number of input, output, and cache tokens processed.
+- **API 调用**：包含在你的套餐中。超出包含额度的用量按你套餐的额外调用单价计费。
+- **模型用量**：取决于所选的提供商与模型，以及处理的输入、输出和缓存 Token 数量。
 
-Model usage is billed at the provider's rates without markup. The Gateway API and OpenUI Lang correction behavior remain the same whether you use managed inference or your own provider key.
+模型用量按提供商费率计费，不加价。无论你使用托管推理还是自己的提供商密钥，Gateway API 与 OpenUI Lang 纠错行为都保持不变。
 
 ### Autofix API
 
-An [Autofix API](/docs/autofix) call that runs a fix costs a flat $0.02, deducted from your Gateway Credits. It does not use a plan API call. A generation that is already valid is free.
+执行修复的 [Autofix API](/docs/autofix) 调用固定收费 $0.02，从你的网关额度中扣除。它不消耗套餐 API 调用。已经有效的生成则免费。
 
 ### Web Search API
 
-A [Web Search API](/docs/gateway/api/web-search) call costs Exa's price without markup, currently $0.007, deducted from your Gateway Credits. It does not use a plan API call. A failed call is free.
+[Web Search API](/docs/gateway/api/web-search) 调用按 Exa 的价格收费，不加价，当前为 $0.007，从你的网关额度中扣除。它不消耗套餐 API 调用。失败的调用免费。
 
 ### Image Search API
 
-An [Image Search API](/docs/gateway/api/image-search) call costs a flat $0.005, deducted from your Gateway Credits. It does not use a plan API call. A failed call is free.
+[Image Search API](/docs/gateway/api/image-search) 调用固定收费 $0.005，从你的网关额度中扣除。它不消耗套餐 API 调用。失败的调用免费。
 
-### Hosted Tools
+### 托管工具
 
-Web search and image search in [Hosted Tools](/docs/gateway/api/responses/hosted-tools) cost the same per search. A model can run several searches in one response, and each search is charged.
+[托管工具](/docs/gateway/api/responses/hosted-tools)中的网页搜索与图片搜索每次搜索费用相同。模型可以在一次响应中执行多次搜索，每次搜索都会单独计费。
 
-### Finding model pricing
+### 查询模型定价
 
-Model prices vary by provider and model. View the latest rates on the [Gateway models page](/cloud/gateway/models), including:
+模型价格因提供商和模型而异。最新费率可在 [Gateway 模型页面](/cloud/gateway/models)上查看，包括：
 
-- Input tokens per 1 million tokens
-- Output tokens per 1 million tokens
-- Cache read and write rates
-- Models currently available without LLM token charges
+- 每百万 Token 的输入 Token 价格
+- 每百万 Token 的输出 Token 价格
+- 缓存读取与写入费率
+- 当前免 LLM Token 费用的模型
 
-## Bring your own key (BYOK)
+## 自带密钥（BYOK）
 
-Gateway supports [Bring Your Own Key](/docs/gateway/byok) on every plan. When a provider key is configured, Gateway uses it for requests to that provider, and the provider bills model usage directly to your account without an additional Gateway markup.
+网关在所有套餐上都支持[自带密钥（BYOK）](/docs/gateway/byok)。配置提供商密钥后，网关对发往该提供商的请求会使用它，模型用量由提供商直接计入你的账户，网关不加收额外费用。
 
-Your Gateway plan's API call limits and additional-call rates still apply. Requests to providers without a configured key use managed inference.
+你的网关套餐的 API 调用限额与额外调用单价仍然适用。发往未配置密钥的提供商的请求将使用托管推理。
 
-A provider key pays for model inference only. Autofix, web search, and image search are always deducted from your Gateway Credits.
+提供商密钥只用于支付模型推理费用。Autofix、网页搜索与图片搜索始终从你的网关额度中扣除。
 
-## Manage your plan in the Console
+## 在 Console 中管理套餐
 
-Organization admins manage billing in the [Thesys Console](https://console.thesys.dev):
+组织管理员在 [Thesys Console](https://console.thesys.dev) 中管理计费：
 
-| Page                                                            | Use it to                                                             |
+| 页面                                                            | 用途                                                                  |
 | --------------------------------------------------------------- | --------------------------------------------------------------------- |
-| [Plans](https://console.thesys.dev/plans)                       | Compare plans and upgrade or change yours                             |
-| [Credits](https://console.thesys.dev/credits)                   | Buy credits, turn on auto top-up, and set a monthly spend limit       |
-| [Limits](https://console.thesys.dev/limits)                     | See every limit, how much of it is used, and when it resets           |
-| [Plans & Billing](https://console.thesys.dev/plans-and-billing) | See your current plan, invoices, billing details, and payment methods |
-| [BYOK](https://console.thesys.dev/byok)                         | Add your own provider keys                                            |
+| [套餐](https://console.thesys.dev/plans)                        | 对比套餐并升级或更换                                                  |
+| [额度](https://console.thesys.dev/credits)                      | 购买额度、开启自动充值并设置每月支出上限                              |
+| [限额](https://console.thesys.dev/limits)                       | 查看所有限额、已用量及重置时间                                        |
+| [套餐与计费](https://console.thesys.dev/plans-and-billing)      | 查看当前套餐、发票、账单详情与支付方式                                |
+| [BYOK](https://console.thesys.dev/byok)                         | 添加你自己的提供商密钥                                                |
 
-When a request is refused for billing, Gateway answers `429` and the error `message` names the page that fixes it.
+当请求因计费原因被拒绝时，网关会返回 `429`，错误 `message` 中会指明解决该问题的页面。

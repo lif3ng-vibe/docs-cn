@@ -1,21 +1,21 @@
 ---
-title: Prompt Caching
-description: Reuse stable prompt prefixes to reduce model costs and response latency.
+title: 提示词缓存
+description: 复用稳定的提示词前缀，降低模型成本与响应延迟。
 ---
 
-Prompt caching is supported on the OpenUI Embed route through the OpenAI [explicit caching option](https://developers.openai.com/api/docs/guides/prompt-caching#how-caching-works).
+OpenUI Embed 路由通过 OpenAI 的[显式缓存选项](https://developers.openai.com/api/docs/guides/prompt-caching#how-caching-works)支持提示词缓存。
 
-## Why prompt caching matters
+## 提示词缓存的意义
 
-Prompt caching reuses work when requests share the same prompt prefix. This provides three main benefits:
+当请求共享相同的提示词前缀时，提示词缓存可以复用已完成的计算。它带来三个主要好处：
 
-- **Compute-efficient:** Avoid recalculating a prompt prefix that the model has already processed.
-- **Cheaper input tokens:** Pay the model's reduced cached-input rate for reused tokens.
-- **Faster:** Reduce the time spent processing input before the response starts.
+- **计算更高效**：避免重新计算模型已处理过的提示词前缀。
+- **输入 Token 更便宜**：被复用的 Token 按模型更低的缓存输入费率计费。
+- **更快**：缩短响应开始前处理输入所花的时间。
 
-## Enabling caching
+## 启用缓存
 
-Mark the end of the reusable prefix with `prompt_cache_breakpoint` on the corresponding content block. Content up to and including that block is cached.
+在相应的内容块上用 `prompt_cache_breakpoint` 标记可复用前缀的结尾。该块及其之前的内容会被缓存。
 
 ```python
 client.chat.completions.create(
@@ -36,16 +36,16 @@ client.chat.completions.create(
 )
 ```
 
-## Provider behavior
+## 各提供商的行为
 
-| Provider                   | Behavior                                                                                                    |
+| 提供商                     | 行为                                                                                                        |
 | :------------------------- | :---------------------------------------------------------------------------------------------------------- |
-| Anthropic (Claude)         | Content up to and including a marked block is cached. Without a breakpoint, your content is not cached.     |
-| OpenAI (GPT)               | A stable prompt prefix is cached automatically. Explicit caching requires GPT-5.6 or later (not supported). |
-| Google (Gemini) and others | Prefixes are cached automatically where the provider supports it. The breakpoint is ignored.                |
+| Anthropic（Claude）        | 会缓存标记块及其之前的内容。没有断点时，你的内容不会被缓存。                                                |
+| OpenAI（GPT）              | 稳定的提示词前缀会自动缓存。显式缓存需要 GPT-5.6 或更高版本（不支持）。                                     |
+| Google（Gemini）及其他     | 在提供商支持的地方，前缀会自动缓存。断点会被忽略。                                                          |
 
-For Anthropic models, caching your content is opt-in. OpenAI and Gemini cache eligible prefixes automatically.
+对于 Anthropic 模型，缓存你的内容需要主动开启。OpenAI 和 Gemini 会自动缓存符合条件的前缀。
 
-## Limitations
+## 限制
 
-- Setting a cache lifetime (`ttl`) on an individual breakpoint is not supported. The cache lifetime is fixed.
+- 不支持在单个断点上设置缓存生存期（`ttl`）。缓存生存期是固定的。

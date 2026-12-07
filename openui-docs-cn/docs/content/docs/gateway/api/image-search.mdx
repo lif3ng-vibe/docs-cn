@@ -1,15 +1,15 @@
 ---
 title: Image Search API
-description: Implement an image search tool for any model or agent framework.
+description: 为任何模型或智能体框架实现图片搜索工具。
 ---
 
-The Image Search API returns images for a query, with the page that shows each image. Results come from Google image search. Use it to implement an image search tool for any model or agent framework. The model calls your tool, your backend calls this endpoint, and the results go back to the model.
+Image Search API 针对查询返回图片，并附上显示每张图片的页面。结果来自 Google 图片搜索。可以用它为任何模型或智能体框架实现图片搜索工具：模型调用你的工具，你的后端调用该端点，结果再返回给模型。
 
-**Endpoint:** `POST https://api.thesys.dev/v1/search/images`
+**端点**：`POST https://api.thesys.dev/v1/search/images`
 
-The endpoint is not OpenAI compatible, so call it with `fetch` or another HTTP client. Server calls use the API key described in [Authentication](/docs/gateway/authentication).
+该端点与 OpenAI 不兼容，请用 `fetch` 或其他 HTTP 客户端调用。服务端调用使用[身份验证](/docs/gateway/authentication)中介绍的 API 密钥。
 
-## Make a request
+## 发起请求
 
 ```ts title="lib/search-images.ts"
 export async function searchImages(query: string) {
@@ -30,29 +30,29 @@ export async function searchImages(query: string) {
 }
 ```
 
-## Request
+## 请求参数
 
-| Field         | Type    | Required | Purpose                                            |
-| ------------- | ------- | -------- | -------------------------------------------------- |
-| `query`       | string  | Yes      | What to search images for, 1 to 2,048 characters   |
-| `num_results` | integer | No       | How many images to return, from 1 to 10, default 5 |
+| 字段          | 类型    | 必填 | 说明                                          |
+| ------------- | ------- | ---- | --------------------------------------------- |
+| `query`       | string  | 是   | 要搜索的图片内容，1 到 2,048 个字符           |
+| `num_results` | integer | 否   | 返回的图片数量，1 到 10，默认 5               |
 
-## Read the result
+## 读取结果
 
-`results` holds the matches, and can hold fewer than `num_results`. `usage.search_units` reports the searches charged, and is always 1.
+`results` 存放匹配结果，数量可能少于 `num_results`。`usage.search_units` 报告计费的搜索次数，恒为 1。
 
-| Field           | Type    | Always present | Content                                  |
-| --------------- | ------- | -------------- | ---------------------------------------- |
-| `title`         | string  | Yes            | The title of the image or its page       |
-| `image_url`     | string  | Yes            | The URL of the image file                |
-| `page_url`      | string  | Yes            | The URL of the page that shows it        |
-| `source`        | string  | Yes            | The domain of that page                  |
-| `width`         | integer | No             | The image width in pixels                |
-| `height`        | integer | No             | The image height in pixels               |
-| `thumbnail_url` | string  | No             | The URL of a smaller copy                |
-| `mime_type`     | string  | No             | The image type, for example `image/jpeg` |
+| 字段            | 类型    | 是否必有 | 内容                            |
+| --------------- | ------- | -------- | ------------------------------- |
+| `title`         | string  | 是       | 图片或其所在页面的标题          |
+| `image_url`     | string  | 是       | 图片文件的 URL                  |
+| `page_url`      | string  | 是       | 显示该图片的页面 URL            |
+| `source`        | string  | 是       | 该页面的域名                    |
+| `width`         | integer | 否       | 图片宽度（像素）                |
+| `height`        | integer | 否       | 图片高度（像素）                |
+| `thumbnail_url` | string  | 否       | 缩小副本的 URL                  |
+| `mime_type`     | string  | 否       | 图片类型，例如 `image/jpeg`     |
 
-A search with one result:
+一个只含单条结果的搜索：
 
 ```json
 {
@@ -73,9 +73,9 @@ A search with one result:
 }
 ```
 
-## Use as a function tool
+## 作为函数工具使用
 
-Declare the tool in your model request. This example uses the Chat Completions format. When the model calls the tool, call `searchImages` in your backend and return the results as the tool result. The loop is the same as for any other function tool. See [Function tools](/docs/gateway/api/chat-completions#function-tools).
+在模型请求中声明该工具。此示例使用 Chat Completions 格式。当模型调用工具时，在你的后端调用 `searchImages`，并把结果作为工具结果返回。循环流程与其他函数工具相同。参见[函数工具](/docs/gateway/api/chat-completions#function-tools)。
 
 ```ts title="lib/search-images-tool.ts"
 export const searchImagesTool = {
@@ -92,23 +92,23 @@ export const searchImagesTool = {
 } as const;
 ```
 
-The Responses API can also run image search inside the Gateway, with no function tool. See [Hosted Tools](/docs/gateway/api/responses/hosted-tools).
+Responses API 还可以在 Gateway 内部直接运行图片搜索，无需函数工具。参见[托管工具](/docs/gateway/api/responses/hosted-tools)。
 
-## Data
+## 数据
 
-The query you send is passed to Google, the search provider. The query and the results are not stored beyond the request logs.
+你发送的查询会传给搜索提供商 Google。除请求日志外，查询和结果都不会被存储。
 
-## Pricing
+## 定价
 
-Each successful call is charged a flat price from your credits, and does not use a plan API call. A call that finds no results is still charged. A failed call is free. See [Pricing](/docs/gateway/pricing-credits) for the current rate.
+每次成功调用都会按固定价格从你的额度中扣费，也不消耗套餐内的 API 调用次数。没有找到结果的调用同样计费。调用失败则免费。当前费率参见[定价](/docs/gateway/pricing-credits)。
 
-## Errors
+## 错误
 
-The endpoint returns the same error shape as the Chat Completions and Responses APIs. For a `400`, `message` is a list of every problem.
+该端点返回与 Chat Completions 和 Responses API 相同的错误结构。对于 `400`，`message` 是一个列出所有问题的列表。
 
-| Status | Type                    | When                                                                                                                                                                                                                            |
-| ------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `400`  | `invalid_request_error` | `query` is missing, empty, or longer than 2,048 characters, or `num_results` is not 1 to 10                                                                                                                                     |
-| `401`  | `invalid_api_key`       | The API key is missing or invalid                                                                                                                                                                                               |
-| `429`  | `rate_limit_error`      | The organization has no credits, has reached a limit, or billing is suspended. The `message` names the Console page that fixes it: [Limits](https://console.thesys.dev/limits) or [Credits](https://console.thesys.dev/credits) |
-| `500`  | `internal_server_error` | The search provider failed, and nothing is charged                                                                                                                                                                              |
+| 状态码 | 类型                    | 触发条件                                                                                                                                                                                                                    |
+| ------ | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | `invalid_request_error` | `query` 缺失、为空或超过 2,048 个字符，或 `num_results` 不在 1 到 10 之间                                                                                                                                                    |
+| `401`  | `invalid_api_key`       | API 密钥缺失或无效                                                                                                                                                                                                          |
+| `429`  | `rate_limit_error`      | 组织没有额度、已达到限额，或计费已暂停。`message` 会指明解决该问题的 Console 页面：[Limits](https://console.thesys.dev/limits) 或 [Credits](https://console.thesys.dev/credits)                                              |
+| `500`  | `internal_server_error` | 搜索提供商出错，不收取任何费用                                                                                                                                                                                              |

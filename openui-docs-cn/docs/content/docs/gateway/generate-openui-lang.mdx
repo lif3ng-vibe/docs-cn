@@ -1,17 +1,17 @@
 ---
-title: Generative UI Quickstart
-description: Generate validated OpenUI Lang through OpenUI Gateway.
+title: 生成式 UI 快速开始
+description: 通过 OpenUI Gateway 生成经过校验的 OpenUI Lang。
 ---
 
 import { GatewayQuickstartDiagram } from "@/components/gateway-quickstart-diagram";
 
-OpenUI Gateway natively supports Generative UI with OpenUI Lang. It validates model output against your component library, corrects eligible errors as responses stream, and automatically retries requests with other providers when one is unavailable.
+OpenUI Gateway 原生支持基于 OpenUI Lang 的生成式 UI（generative UI）。它会对照你的组件库校验模型输出，在响应流式传输的过程中修正可修复的错误，并在某个提供商不可用时自动改用其他提供商重试请求。
 
 <GatewayQuickstartDiagram />
 
-## 1. Create a component library
+## 1. 创建组件库
 
-Create a library containing the components the model can use:
+创建一个组件库，包含模型可以使用的组件：
 
 ```tsx title="src/lib/openui.tsx"
 import { createLibrary } from "@openuidev/react-lang";
@@ -23,31 +23,31 @@ export const library = createLibrary({
 });
 ```
 
-Learn more about defining components in the [OpenUI Lang documentation](/docs/openui-lang/defining-components).
+更多组件定义方式见 [OpenUI Lang 文档](/docs/openui-lang/defining-components)。
 
-## 2. Export the library specification
+## 2. 导出组件库规范
 
-Use the OpenUI CLI to serialize the component library for your server:
+使用 OpenUI CLI 为你的服务端序列化组件库：
 
 ```bash
 npx @openuidev/cli@latest generate src/lib/openui.tsx --spec --out src/lib/openui.spec.json
 ```
 
-The generated specification describes the available components and their properties. Regenerate it whenever the component library changes.
+生成的规范描述了可用的组件及其属性。组件库每次变更后都应重新生成。
 
-## 3. Create an inference API key
+## 3. 创建推理 API 密钥
 
-Create an inference key in the [Thesys Console](https://console.thesys.dev/keys), then add it to your server environment:
+在 [Thesys Console](https://console.thesys.dev/keys) 中创建一个推理密钥（inference key），然后加入服务端的环境变量：
 
 ```bash
 THESYS_API_KEY=sk-th-your-key-here
 ```
 
-Keep this key on the server and never expose it to browser code.
+请将密钥保存在服务端，切勿暴露给浏览器代码。
 
-## 4. Choose a generation endpoint
+## 4. 选择生成端点
 
-Both endpoints accept a system prompt generated from the exported library specification.
+两种端点都接受由导出的组件库规范生成的系统提示词（system prompt）。
 
 ```ts title="server.ts" tab="Chat Completions" tab-group="gateway-endpoint"
 import OpenAI from "openai";
@@ -87,11 +87,11 @@ const response = await gateway.responses.create({
 });
 ```
 
-Gateway validates the generated OpenUI Lang against the same library specification and corrects invalid output while it streams.
+Gateway 会用同一份组件库规范校验生成的 OpenUI Lang，并在流式输出过程中修正无效内容。
 
-## 5. Render the UI
+## 5. 渲染 UI
 
-Pass the accumulated OpenUI Lang text to `<Renderer />`. Set `isStreaming` until the server stream closes.
+把累积的 OpenUI Lang 文本传给 `<Renderer />`。在服务端流关闭之前保持 `isStreaming` 为真。
 
 ```tsx title="src/components/generated-interface.tsx"
 "use client";
@@ -111,6 +111,6 @@ export function GeneratedInterface({ response, isStreaming }) {
 }
 ```
 
-The renderer displays the interface progressively as the Gateway response arrives.
+随着 Gateway 响应的到来，渲染器会逐步呈现界面。
 
-Continue with the [Chat Completions](/docs/gateway/api/chat-completions) or [Responses API](/docs/gateway/api/responses) documentation for endpoint-specific options.
+继续阅读 [Chat Completions](/docs/gateway/api/chat-completions) 或 [Responses API](/docs/gateway/api/responses) 文档，了解各端点的专属选项。

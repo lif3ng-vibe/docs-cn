@@ -1,7 +1,7 @@
 ---
-title: Introduction
-seoTitle: "Gateway: one API for models across providers"
-description: Access models across providers with automatic failover and correction for generated interfaces.
+title: 简介
+seoTitle: "网关：一个 API 访问多家提供商的模型"
+description: 通过自动故障转移与生成界面纠错，访问多家提供商的模型。
 customHeader: true
 full: true
 ---
@@ -11,16 +11,15 @@ full: true
       OpenUI Gateway
     </h1>
     <div className="mt-6 text-lg leading-8 text-fd-muted-foreground">
-      OpenUI Gateway provides a unified API to access models across different providers through a
-      single endpoint. It adds reliability to OpenUI Lang generation with automatic failover and
-      model-output correction.
+      OpenUI Gateway 提供统一的 API，让你通过单一端点访问不同提供商的模型。它以自动故障转移和
+      模型输出纠错，为 OpenUI Lang 生成带来可靠性。
     </div>
     <div className="mt-8 flex flex-wrap gap-3">
       <a
         href="/docs-cn/openui/docs/gateway/generate-openui-lang"
         className="rounded-lg bg-fd-primary px-5 py-3 text-sm font-medium text-fd-primary-foreground no-underline"
       >
-        Get started
+        快速开始
       </a>
     </div>
   </div>
@@ -63,31 +62,31 @@ full: true
   </Tabs>
 </div>
 
-<Callout type="warn" title="The /v1/embed base URL is deprecated">
-  `https://api.thesys.dev/v1/embed` is deprecated. Use
-  `https://api.thesys.dev/v1` as your base URL. Requests and responses are unchanged, so the base URL
-  is the only thing to update. See [Migrate to OpenUI Gateway](/docs/gateway/migrate-to-openui-gateway#move-from-v1embed).
+<Callout type="warn" title="/v1/embed base URL 已弃用">
+  `https://api.thesys.dev/v1/embed` 已弃用。请使用
+  `https://api.thesys.dev/v1` 作为 base URL。请求和响应保持不变，因此唯一需要更新的就是 base URL。
+  参见[迁移到 OpenUI Gateway](/docs/gateway/migrate-to-openui-gateway#move-from-v1embed)。
 </Callout>
 
-  ## Choose an API
+  ## 选择 API
 
   <Cards>
     <Card title="Chat Completions" href="/docs/gateway/api/chat-completions">
-      Keep the standard messages format when integrating an existing OpenAI-compatible application.
+      在集成现有 OpenAI 兼容应用时，保留标准的 messages 格式。
     </Card>
     <Card title="Responses API" href="/docs/gateway/api/responses">
-      Build stateful model interactions with persistent conversations and hosted tools.
+      借助持久化会话与托管工具，构建有状态的模型交互。
     </Card>
   </Cards>
 
 <div style={{maxWidth: '900px'}}>
-  ## What OpenUI Gateway provides
+  ## OpenUI Gateway 提供什么
 
-  - **Validated generated UI.** Validates generated UI during the stream and fixes malformed syntax, invalid component usage, and schema violations before forwarding the response.
-  - **Unified API.** Switch between providers and models with minimal code changes.
-  - **High reliability.** Automatically retries requests with other providers if one fails.
-  - **Reliability tracking.** Generations through Gateway automatically appear in the [Reliability Monitoring](/docs/reliability).
-  - **No markup on tokens.** Tokens cost the same as they would from the provider directly, with zero markup, including with Bring Your Own Key (BYOK).
+  - **经过校验的生成式 UI**：在流式传输过程中校验生成的 UI，并在转发响应前修复畸形语法、无效的组件用法和 schema 违规。
+  - **统一的 API**：只需极少的代码改动，即可在不同提供商与模型之间切换。
+  - **高可靠性**：某个提供商失败时，会自动改用其他提供商重试请求。
+  - **可靠性追踪**：通过网关发起的生成会自动出现在[可靠性监控](/docs/reliability)中。
+  - **Token 零加价**：Token 的费用与直接向提供商支付完全相同，零加价，自带密钥（BYOK）同样适用。
 </div>
 
-Calling a model through your own integration? Use [Autofix](/docs/autofix) to repair completed OpenUI Lang without moving inference to Gateway.
+想在自己的集成中直接调用模型？可以使用 [Autofix](/docs/autofix) 修复已生成的 OpenUI Lang，而无需把推理迁移到网关。

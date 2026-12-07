@@ -1,20 +1,20 @@
 ---
 title: Responses API
-description: Generate corrected OpenUI Lang with persistent conversations and hosted tools.
+description: 通过持久化会话与托管工具生成经过修正的 OpenUI Lang。
 ---
 
-Gateway provides OpenAI-compatible Responses API endpoints, letting you use multiple AI providers through a familiar interface. You can use existing OpenAI client libraries, switch to Gateway with a URL change, and keep your current tools and workflows without code rewrites.
+Gateway 提供 OpenAI 兼容的 Responses API 端点，让你通过熟悉的接口使用多个 AI 提供商。你可以继续使用现有的 OpenAI 客户端库，只需改一个 URL 就能切换到 Gateway，并保留当前的工具和工作流，无需重写代码。
 
-The Responses API implements the same specification as the [**OpenAI Responses API**](https://platform.openai.com/docs/api-reference/responses).
+Responses API 实现了与 [**OpenAI Responses API**](https://platform.openai.com/docs/api-reference/responses) 相同的规范。
 
-**Endpoint:** `POST https://api.thesys.dev/v1/responses`
+**端点**：`POST https://api.thesys.dev/v1/responses`
 
-<Callout type="warn" title="The /v1/embed base URL is deprecated">
-  `https://api.thesys.dev/v1/embed` is deprecated. Use `https://api.thesys.dev/v1` as your base URL.
-  See [Move from /v1/embed](/docs/gateway/migrate-to-openui-gateway#move-from-v1embed).
+<Callout type="warn" title="/v1/embed base URL 已弃用">
+  `https://api.thesys.dev/v1/embed` 已弃用。请改用 `https://api.thesys.dev/v1` 作为 base URL。
+  参见[从 /v1/embed 迁移](/docs/gateway/migrate-to-openui-gateway#move-from-v1embed)。
 </Callout>
 
-## Configure the client
+## 配置客户端
 
 ```ts title="lib/gateway.ts"
 import OpenAI from "openai";
@@ -25,7 +25,7 @@ export const gateway = new OpenAI({
 });
 ```
 
-## Make a request
+## 发起请求
 
 ```ts title="server.ts"
 import { generateSystemPrompt } from "@openuidev/lang-core";
@@ -40,17 +40,17 @@ const response = await gateway.responses.create({
 });
 ```
 
-Relay the response stream through your server route without changing its event shape. In the browser, configure the appropriate [Agent Interface adapter and message format](/docs/agent/reference/adapters-and-formats) for the Responses stream.
+通过你的服务端路由转发响应流，不要改变其事件结构。在浏览器端，为 Responses 流配置相应的[智能体接口适配器与消息格式](/docs/agent/reference/adapters-and-formats)。
 
-## Conversation history
+## 会话历史
 
-Choose one state model for each application flow:
+为每个应用流程选择一种状态模型：
 
-| Pattern                              | Use it when                                                    |
-| ------------------------------------ | -------------------------------------------------------------- |
-| Send the full history in `input`     | Your application owns all message storage.                     |
-| Set `previous_response_id`           | You want to chain stored responses without a named thread.     |
-| Set `conversation` and `store: true` | You want a persistent thread managed by the Conversations API. |
+| 模式                                 | 适用场景                                     |
+| ------------------------------------ | -------------------------------------------- |
+| 在 `input` 中发送完整历史            | 消息存储完全由你的应用管理。                 |
+| 设置 `previous_response_id`          | 想串联已存储的响应，而不需要命名线程。       |
+| 设置 `conversation` 和 `store: true` | 想要由 Conversations API 管理的持久化线程。  |
 
 ```ts
 const first = await gateway.responses.create({
@@ -69,8 +69,8 @@ const followUp = await gateway.responses.create({
 });
 ```
 
-For named threads, see the [Conversations API](/docs/gateway/api/conversations).
+需要命名线程时，参见 [Conversations API](/docs/gateway/api/conversations)。
 
-## Tools
+## 工具
 
-Responses supports Gateway-hosted tools and application-run function tools. See [Hosted Tools](/docs/gateway/api/responses/hosted-tools) for declarations and execution ownership.
+Responses 同时支持 Gateway 托管的工具和由应用执行的函数工具。声明方式与执行方归属参见[托管工具](/docs/gateway/api/responses/hosted-tools)。

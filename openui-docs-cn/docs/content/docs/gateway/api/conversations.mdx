@@ -1,13 +1,13 @@
 ---
 title: Conversations API
-description: Create persistent Gateway conversations and use them with the Responses API.
+description: 创建 Gateway 持久化会话，并配合 Responses API 使用。
 ---
 
-The Conversations API stores persistent threads and their items. Responses can read and append to a conversation so the application does not need to resend the full history on every turn.
+Conversations API 存储持久化的会话线程及其条目。Responses 可以读取会话并向其追加内容，应用就不必在每一轮都重发完整历史。
 
-**Base URL:** `https://api.thesys.dev/v1`
+**Base URL**：`https://api.thesys.dev/v1`
 
-Conversations share the base URL of Chat Completions and Responses, so one client covers all three:
+Conversations 与 Chat Completions、Responses 共用同一个 base URL，一个客户端即可覆盖三者：
 
 ```ts title="lib/gateway.ts"
 import OpenAI from "openai";
@@ -18,7 +18,7 @@ export const gateway = new OpenAI({
 });
 ```
 
-## Create and use a conversation
+## 创建并使用会话
 
 ```ts
 import { generateSystemPrompt } from "@openuidev/lang-core";
@@ -38,9 +38,9 @@ const response = await gateway.responses.create({
 });
 ```
 
-Later Responses calls can reuse `conversation.id` and send only the new turn.
+之后的 Responses 调用可以复用 `conversation.id`，只发送新一轮内容。
 
-## Read conversation items
+## 读取会话条目
 
 ```ts
 const page = await gateway.conversations.items.list(conversation.id, {
@@ -53,19 +53,19 @@ for (const item of page.data) {
 }
 ```
 
-## Endpoint summary
+## 端点一览
 
-| Method                    | Path                                                  | Purpose                                     |
-| ------------------------- | ----------------------------------------------------- | ------------------------------------------- |
-| `GET` / `POST`            | `/v1/conversations`                                   | List or create conversations.               |
-| `GET` / `POST` / `DELETE` | `/v1/conversations/{conversation_id}`                 | Retrieve, update, or delete a conversation. |
-| `GET` / `POST`            | `/v1/conversations/{conversation_id}/items`           | List or add conversation items.             |
-| `GET` / `POST`            | `/v1/conversations/{conversation_id}/items/{item_id}` | Retrieve or update one item.                |
+| Method                    | Path                                                  | 用途                     |
+| ------------------------- | ----------------------------------------------------- | ------------------------ |
+| `GET` / `POST`            | `/v1/conversations`                                   | 列出或创建会话。         |
+| `GET` / `POST` / `DELETE` | `/v1/conversations/{conversation_id}`                 | 获取、更新或删除会话。   |
+| `GET` / `POST`            | `/v1/conversations/{conversation_id}/items`           | 列出或添加会话条目。     |
+| `GET` / `POST`            | `/v1/conversations/{conversation_id}/items/{item_id}` | 获取或更新单个条目。     |
 
-Server calls use the API key described in [Authentication](/docs/gateway/authentication). Browser access should use a scoped, short-lived frontend token rather than the server key.
+服务端调用使用[身份验证](/docs/gateway/authentication)中介绍的 API 密钥。浏览器访问应使用作用域受限、短期的前端 token，而不是服务端密钥。
 
-## Owners, from your server
+## 从你的服务端设置所有者
 
-With the API key, every call covers your whole org. To make a conversation one user's, send `user_id`, and `app_id` if their frontend token has one, in the `POST /v1/conversations` body: their frontend token can then read it. `GET /v1/conversations?user_id=<id>` lists that user's conversations, in every app.
+使用 API 密钥时，每次调用都作用于你的整个组织。要让某个会话归属于单个用户，请在 `POST /v1/conversations` 请求体中传入 `user_id`（如果该用户的前端 token 带有 `app_id`，也一并传入）：此后其前端 token 即可读取该会话。`GET /v1/conversations?user_id=<id>` 会列出该用户在所有应用中的会话。
 
-Calls by id with the API key aren't limited to one user. Before acting on a conversation id from the browser, check the conversation's `user_id` is the signed-in user. On your server, [`openui.conversations`](/docs/gateway/conversations-from-server) sets the owner and returns it as `userId`.
+使用 API 密钥按 id 调用时并不局限于单个用户。在浏览器端基于某个会话 id 执行操作之前，请检查该会话的 `user_id` 是否就是当前登录用户。在你的服务端，[`openui.conversations`](/docs/gateway/conversations-from-server) 会设置所有者，并以 `userId` 返回。

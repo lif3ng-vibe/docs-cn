@@ -1,20 +1,20 @@
 ---
-title: Hosted Tools
-description: Enable Gateway-hosted search and MCP tools in Responses API requests.
+title: 托管工具
+description: 在 Responses API 请求中启用 Gateway 托管的搜索与 MCP 工具。
 ---
 
-The Responses API can run supported tools inside the Gateway. Application function tools remain in your backend so your authorization and business logic stay under application control.
+Responses API 可以在 Gateway 内部运行受支持的工具。应用自己的函数工具仍留在你的后端，授权逻辑和业务逻辑始终由应用掌控。
 
-| Capability           | Declaration                                 | Runs in      |
-| -------------------- | ------------------------------------------- | ------------ |
-| Web search           | `{ type: "web_search" }`                    | Gateway      |
-| Image search         | `{ type: "image_search" }`                  | Gateway      |
-| Remote MCP           | `{ type: "mcp", server_label, server_url }` | Gateway      |
-| Application function | `{ type: "function", name, parameters }`    | Your backend |
+| 能力         | 声明                                        | 运行位置 |
+| ------------ | ------------------------------------------- | -------- |
+| 网页搜索     | `{ type: "web_search" }`                    | Gateway  |
+| 图片搜索     | `{ type: "image_search" }`                  | Gateway  |
+| 远程 MCP     | `{ type: "mcp", server_label, server_url }` | Gateway  |
+| 应用函数     | `{ type: "function", name, parameters }`    | 你的后端 |
 
-Web search uses [Exa](https://exa.ai) and image search uses Google, the same providers as the standalone search APIs.
+网页搜索使用 [Exa](https://exa.ai)，图片搜索使用 Google，与独立的搜索 API 使用相同的提供商。
 
-To build your own web search or image search tools, for any model or agent framework, use the [Web Search API](/docs/gateway/api/web-search) and the [Image Search API](/docs/gateway/api/image-search).
+要为任何模型或智能体框架构建你自己的网页搜索或图片搜索工具，请使用 [Web Search API](/docs/gateway/api/web-search) 和 [Image Search API](/docs/gateway/api/image-search)。
 
 ```ts
 import { generateSystemPrompt } from "@openuidev/lang-core";
@@ -38,6 +38,6 @@ const response = await gateway.responses.create({
 });
 ```
 
-The casts are required while image search and MCP remain Gateway extensions to the OpenAI SDK's published tool union.
+由于图片搜索和 MCP 仍是 Gateway 对 OpenAI SDK 已发布工具联合类型（tool union）的扩展，这些类型断言目前仍然必要。
 
-For a function tool, execute each returned `function_call` in your backend and continue the response with a matching `function_call_output`.
+对于函数工具，请在后端执行每个返回的 `function_call`，并以对应的 `function_call_output` 继续响应。

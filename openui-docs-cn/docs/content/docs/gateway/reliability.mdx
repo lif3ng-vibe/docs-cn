@@ -1,61 +1,60 @@
 ---
-title: Reliability
-seoTitle: Model fallbacks and Autofix for LLM requests
-description: Keep model requests working when providers are unavailable or models return invalid OpenUI Lang.
+title: 可靠性
+seoTitle: "LLM 请求的模型回退与 Autofix"
+description: 当提供商不可用或模型返回无效 OpenUI Lang 时，让模型请求依然可用。
 ---
 
-<Callout type="tip" title="New: Autofix API">
-  Not routing requests through Gateway? Send your model's OpenUI Lang generation to the [Autofix
-  API](/docs/autofix) and get back valid OpenUI Lang, at a flat price per fix.
+<Callout type="tip" title="新功能：Autofix API">
+  没有把请求路由到网关？可以把模型的 OpenUI Lang 生成结果发给 [Autofix
+  API](/docs/autofix)，拿回有效的 OpenUI Lang，每次修复按固定价格收费。
 </Callout>
 
-Applications that generate interfaces with AI face two common reliability problems. A model provider may be unavailable, or the model may return output that does not follow the OpenUI Lang instructions and component schemas. The first prevents a response; the second can produce an interface the application cannot render.
+用 AI 生成界面的应用面临两个常见的可靠性问题：模型提供商可能不可用，或者模型返回的输出不符合 OpenUI Lang 指令与组件 schema。前者会导致无法得到响应，后者可能产生应用无法渲染的界面。
 
-Gateway handles each problem differently. It automatically retries the request with other providers and corrects eligible errors in model output while the response streams.
+网关对这两个问题分别处理：它会自动改用其他提供商重试请求，并在响应流式传输的过程中修复模型输出中符合条件的错误。
 
-## How Gateway improves reliability
+## 网关如何提升可靠性
 
-| Problem                  | What happens                                                                                         | How Gateway responds                                                                                                   |
+| 问题                     | 发生了什么                                                                                           | 网关如何应对                                                                                                           |
 | ------------------------ | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **Provider unavailable** | An outage, capacity limit, or unavailable route prevents the selected provider from responding.      | Gateway retries through a compatible fallback route.                                                                   |
-| **Invalid model output** | The model returns OpenUI Lang with invalid syntax, references, components, properties, or structure. | Gateway corrects eligible errors and continues the stream, or fixes the generation on request through the Autofix API. |
+| **提供商不可用**         | 故障、容量限制或不可用的路由导致所选提供商无法响应。                                                 | 网关通过兼容的回退路由重试。                                                                                           |
+| **模型输出无效**         | 模型返回的 OpenUI Lang 存在无效的语法、引用、组件、属性或结构。                                       | 网关修复符合条件的错误并继续流式传输，或应请求通过 Autofix API 修复该生成结果。                                        |
 
-## Recover from provider failures
+## 从提供商故障中恢复
 
-The application continues to use the same Gateway API and `{provider}/{model}` naming convention when Gateway moves a request to a fallback. The Responses or Chat Completions API also remains the same, so the application does not need a separate integration for each provider.
+当网关把请求迁移到回退时，应用继续使用相同的 Gateway API 和 `{provider}/{model}` 命名约定。Responses 或 Chat Completions API 也保持不变，因此应用不需要为每个提供商单独做集成。
 
 <Callout type="info">
-  The exact fallback route depends on model compatibility and account configuration. Confirm the
-  active behavior for your project in the Thesys Console before relying on it for a strict model or
-  data-residency requirement.
+  确切的回退路由取决于模型兼容性与账户配置。在用它满足严格的模型或数据驻留要求之前，请先在
+  Thesys Console 中确认你的项目实际生效的行为。
 </Callout>
 
-## Correct invalid model output
+## 修复无效的模型输出
 
-Gateway validates OpenUI Lang while the model produces it. It can identify eligible problems such as:
+网关会在模型生成 OpenUI Lang 的同时进行校验。它能识别符合条件的问题，例如：
 
-- Malformed OpenUI Lang statements
-- References that cannot be resolved
-- Components that are not in the supplied library
-- Property values that violate a component schema
-- Structures that the renderer cannot safely construct
+- 格式错误的 OpenUI Lang 语句
+- 无法解析的引用
+- 所提供的组件库中不存在的组件
+- 违反组件 schema 的属性值
+- 渲染器无法安全构建的结构
 
-When an error can be corrected, Gateway repairs the affected output and continues the stream. It does not wait for the complete interface or require the application to retry the entire generation.
+当错误可以修复时，网关会修复受影响的输出并继续流式传输。它不会等待完整界面生成完毕，也不要求应用重新发起整次生成。
 
-Correction applies only to generated OpenUI Lang. Plain text, arbitrary JSON, application tool results, and component code are outside this boundary.
+纠错只作用于生成的 OpenUI Lang。纯文本、任意 JSON、应用工具结果和组件代码都不在此范围内。
 
-## What your application still controls
+## 你的应用仍需掌控的部分
 
-Gateway improves the reliability of model access and generated OpenUI Lang. Your application remains responsible for:
+网关提升了模型访问和生成 OpenUI Lang 的可靠性。你的应用仍需负责：
 
-- Fallback behavior when a fix fails, whether during a stream or through the Autofix API
-- Component behavior and UI error boundaries
-- Authentication and permissions
-- Tool authorization and input validation
-- Business rules and data validation
+- 修复失败时的回退行为，无论发生在流式传输中还是通过 Autofix API
+- 组件行为与 UI 错误边界
+- 身份验证与权限
+- 工具授权与输入校验
+- 业务规则与数据校验
 
-See [OpenUI Lang reliability](/docs/openui-lang/reliability) for component definitions, prompts, evaluations, and renderer safeguards.
+组件定义、提示词、评估与渲染器防护措施，参见 [OpenUI Lang 可靠性](/docs/openui-lang/reliability)。
 
-## Track reliability
+## 追踪可靠性
 
-Generations through Gateway automatically appear in the [Reliability Monitoring](/docs/reliability). No Observability SDK installation is required to track those requests. Use the dashboard to inspect affected generations and identify recurring errors.
+通过网关发起的生成会自动出现在[可靠性监控](/docs/reliability)中。追踪这些请求无需安装 Observability SDK。可以使用仪表盘检查受影响的生成并找出反复出现的错误。

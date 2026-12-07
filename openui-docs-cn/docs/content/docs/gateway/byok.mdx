@@ -1,22 +1,22 @@
 ---
-title: BYOK
-description: Route Gateway requests through your own OpenAI, Anthropic, or Google provider key.
+title: 自带密钥（BYOK）
+description: 使用你自己的 OpenAI、Anthropic 或 Google 提供商密钥来路由网关请求。
 ---
 
-Bring your own key (BYOK) lets an organization use its existing provider account while keeping the Gateway API, OpenUI Lang correction, and routing layer in the request path.
+自带密钥（BYOK，bring your own key）让组织可以沿用现有的提供商账户，同时在请求路径中仍保留 Gateway API、OpenUI Lang 纠错与路由层。
 
-## Add a provider key
+## 添加提供商密钥
 
-Add an OpenAI, Anthropic, or Google key from the [BYOK page in the Thesys Console](https://console.thesys.dev/byok). Only organization administrators can add or update provider credentials. Once configured, members of the organization can use models from that provider with the normal `{provider}/{model}` identifier.
+你可以在 [Thesys Console 的 BYOK 页面](https://console.thesys.dev/byok)中添加 OpenAI、Anthropic 或 Google 密钥。只有组织管理员可以添加或更新提供商凭据。配置完成后，组织成员即可使用常规的 `{provider}/{model}` 标识符调用该提供商的模型。
 
-BYOK is available on every plan, including the free tier.
+BYOK 在所有套餐（包括免费版）上都可用。
 
-## Provider-specific routing and billing
+## 各提供商的路由与计费
 
-A key applies only to its matching provider. For example, an OpenAI key is used for `openai/*` requests. Requests sent to another provider use managed Gateway credits unless that provider also has a configured key.
+一把密钥只适用于与之匹配的提供商。例如，OpenAI 密钥只用于 `openai/*` 请求。发送到其他提供商的请求将使用托管的网关额度，除非该提供商也配置了密钥。
 
-A provider key pays for model inference only. Autofix, web search, and image search, including searches in [Hosted Tools](/docs/gateway/api/responses/hosted-tools), are always deducted from your Gateway Credits.
+提供商密钥只用于支付模型推理费用。Autofix、网页搜索与图片搜索（包括[托管工具](/docs/gateway/api/responses/hosted-tools)中的搜索）始终从你的网关额度（Gateway Credits）中扣除。
 
-Provider keys are not exposed to application clients. Applications continue to authenticate to the Gateway with their Gateway API key.
+提供商密钥不会暴露给应用客户端。应用继续使用各自的 Gateway API 密钥向网关进行身份验证。
 
-See [Models](/docs/gateway/models) for identifiers and [Pricing](/docs/gateway/pricing-credits) for how managed usage and BYOK relate.
+模型标识符参见[模型](/docs/gateway/models)；托管用量与 BYOK 的关系参见[定价](/docs/gateway/pricing-credits)。
