@@ -19,9 +19,9 @@ const boxes: Box[] = [
     width: 200,
     height: 270,
     icon: AppWindow,
-    title: "Chat UI",
-    lines: ["Renders the stream", "with your components"],
-    footer: "Your frontend",
+    title: "聊天界面",
+    lines: ["用你的组件", "渲染流式内容"],
+    footer: "你的前端",
   },
   {
     x: 410,
@@ -29,9 +29,9 @@ const boxes: Box[] = [
     width: 200,
     height: 270,
     icon: Server,
-    title: "Agent backend",
-    lines: ["Adds OpenUI", "instructions to", "the system prompt"],
-    footer: "Your code",
+    title: "智能体后端",
+    lines: ["将 OpenUI", "指令添加到", "系统提示词"],
+    footer: "你的代码",
   },
   {
     x: 810,
@@ -39,8 +39,8 @@ const boxes: Box[] = [
     width: 200,
     height: 270,
     icon: Bot,
-    title: "Model",
-    lines: ["Any provider,", "or OpenUI Gateway"],
+    title: "模型",
+    lines: ["任意模型提供商，", "或 OpenUI Gateway"],
   },
   {
     x: 410,
@@ -48,15 +48,16 @@ const boxes: Box[] = [
     width: 200,
     height: 110,
     icon: Wrench,
-    title: "Tools",
-    lines: ["Run by your agent"],
+    title: "工具",
+    lines: ["由你的智能体执行"],
     compact: true,
   },
 ];
 
 const label = "fill-fd-foreground font-mono text-[13px] font-bold uppercase tracking-[0.1em]";
 // Approximate advance of one label character, used to place the step badge beside centered text.
-const labelCharWidth = 9.2;
+// CJK glyphs render at roughly full em width, so they get a wider estimate than latin caps.
+const labelCharWidth = (ch: string) => (/[⺀-鿿＀-￯]/.test(ch) ? 13.2 : 9.2);
 
 function BoxNode({ box }: { box: Box }) {
   const center = box.x + box.width / 2;
@@ -155,7 +156,7 @@ function Step({
 
   const badge = 22;
   const gap = 8;
-  const textWidth = text.length * labelCharWidth;
+  const textWidth = [...text].reduce((width, ch) => width + labelCharWidth(ch), 0);
   const total = badge + gap + textWidth;
   const left = anchor === "middle" ? x - total / 2 : anchor === "start" ? x : x - total;
   return (
@@ -187,14 +188,12 @@ export function AgentTurnDiagram({ showSteps = true }: { showSteps?: boolean }) 
         aria-labelledby="agent-turn-title agent-turn-description"
         className="h-auto w-full min-w-[640px] text-fd-foreground"
       >
-        <title id="agent-turn-title">One turn of an OpenUI agent</title>
+        <title id="agent-turn-title">OpenUI 智能体的一轮交互</title>
         <desc id="agent-turn-description">
-          The chat UI sends the user&apos;s message to the agent backend. The backend sends the
-          model a system prompt that includes OpenUI instructions, along with the messages. The
-          model may call tools, which the backend runs and returns results for. The model streams
-          OpenUI Lang to the backend, which forwards the stream to the chat UI, where the renderer
-          draws components as lines arrive. When the user clicks a button in the generated
-          interface, the chat UI sends the action and form values to the backend as a new turn.
+          聊天界面把用户消息发送给智能体后端。后端在向模型发送消息的同时，附带一份包含
+          OpenUI 指令的系统提示词。模型可能调用工具，由后端执行并回传结果。模型把 OpenUI Lang
+          流式传给后端，后端再将该流转发给聊天界面，渲染器随行的到达逐行绘制组件。当用户在生成的
+          界面中点击按钮时，聊天界面会把该操作和表单值作为新一轮交互发送给后端。
         </desc>
         <defs>
           <marker
@@ -221,16 +220,16 @@ export function AgentTurnDiagram({ showSteps = true }: { showSteps?: boolean }) 
         {/* Requests read left to right above their arrows, replies right to left below. */}
         {/* 1. The message goes to the backend; 2. the backend prompts the model. */}
         <Arrow x1={214} y1={90} x2={404} y2={90} />
-        <Step x={310} y={76} step={step(1)} text="Message" />
+        <Step x={310} y={76} step={step(1)} text="消息" />
         <Arrow x1={614} y1={90} x2={804} y2={90} />
-        <Step x={710} y={76} step={step(2)} text="Prompt" />
+        <Step x={710} y={76} step={step(2)} text="提示词" />
 
         {/* 3. Tools run in the backend between model calls. */}
         <Arrow x1={490} y1={294} x2={490} y2={364} />
         <Arrow x1={530} y1={366} x2={530} y2={296} />
-        <Step x={478} y={336} step={step(3)} text="Tool call" anchor="end" />
+        <Step x={478} y={336} step={step(3)} text="工具调用" anchor="end" />
         <text x={542} y={336} className={label}>
-          Result
+          结果
         </text>
 
         {/* 4. OpenUI Lang streams back through the backend to the chat UI. */}
@@ -238,19 +237,19 @@ export function AgentTurnDiagram({ showSteps = true }: { showSteps?: boolean }) 
         <Step x={710} y={168} step={step(4)} text="OpenUI Lang" />
         <Arrow x1={406} y1={140} x2={216} y2={140} />
         <text x={310} y={168} textAnchor="middle" className={label}>
-          Stream
+          流式输出
         </text>
 
         {/* 6. A click in the generated interface becomes a new turn. */}
         <Arrow x1={214} y1={240} x2={404} y2={240} />
-        <Step x={310} y={226} step={step(6)} text="Action" />
+        <Step x={310} y={226} step={step(6)} text="操作" />
         <text
           x={310}
           y={264}
           textAnchor="middle"
           className="fill-fd-muted-foreground font-sans text-[14px]"
         >
-          with form values
+          附带表单值
         </text>
 
         {boxes.map((box) => (
@@ -258,7 +257,7 @@ export function AgentTurnDiagram({ showSteps = true }: { showSteps?: boolean }) 
         ))}
 
         {/* 5. Rendering happens inside the chat UI. */}
-        {showSteps && <Step x={26} y={47} step={5} text="Render" anchor="start" />}
+        {showSteps && <Step x={26} y={47} step={5} text="渲染" anchor="start" />}
       </svg>
     </figure>
   );

@@ -11,14 +11,14 @@ import { FaqSection } from "./FaqSection";
 import { OuiFeatures } from "./OuiFeatures";
 
 export const metadata: Metadata = {
-  title: "OUI-1 | An open model built for Generative UI",
+  title: "OUI-1 | 为生成式 UI 打造的开放模型",
   description:
-    "A DiffusionGemma finetune that writes OpenUI Lang, with 4B active parameters, a 71.7% Generative UI Benchmark score, and Apache 2.0 weights.",
+    "一个基于 DiffusionGemma 微调、能编写 OpenUI Lang 的开放模型：4B 激活参数，生成式 UI 基准（Generative UI Benchmark）得分 71.7%，权重以 Apache 2.0 发布。",
   alternates: { canonical: "/oui-1" },
   openGraph: {
-    title: "OUI-1 | An open model built for Generative UI",
+    title: "OUI-1 | 为生成式 UI 打造的开放模型",
     description:
-      "Generate interfaces from your components with an open-weight model built for OpenUI Lang.",
+      "用一个为 OpenUI Lang 打造的开源权重模型，基于你的组件生成界面。",
     url: "/oui-1",
     type: "website",
   },
@@ -28,27 +28,27 @@ const research = "/blog/oui-1";
 const guide = "/docs/build-agents/ui-generation";
 const steps = [
   {
-    title: "Run OUI-1",
-    description: "Serve OUI-1 on your GPU with ",
-    descriptionEnd: ".",
+    title: "运行 OUI-1",
+    description: "在你的 GPU 上部署 OUI-1，使用 ",
+    descriptionEnd: "。",
     link: model + "#vllm-recommended",
     linkLabel: "vLLM",
     external: true,
   },
   {
-    title: "Define your components",
-    description: "Define your ",
-    descriptionEnd: ", then generate its system prompt.",
+    title: "定义你的组件",
+    description: "定义你的 ",
+    descriptionEnd: "，然后生成对应的系统提示词。",
     link: "/docs-cn/openui/docs/openui-lang/defining-components",
-    linkLabel: "component library",
+    linkLabel: "组件库",
     external: false,
   },
   {
-    title: "Render the interface",
-    description: "Send a request to OUI-1 and stream its response into the ",
-    descriptionEnd: ".",
+    title: "渲染界面",
+    description: "向 OUI-1 发送请求，并把它的响应流式送入 ",
+    descriptionEnd: "。",
     link: "/docs-cn/openui/docs/openui-lang/renderer",
-    linkLabel: "Renderer",
+    linkLabel: "渲染器",
     external: false,
   },
 ];
@@ -99,7 +99,7 @@ export default function OuiOnePage() {
       <div className={gatewayStyles.heroArtwork}>
         <iframe
           src="/docs-cn/openui/oui-1/hero.html"
-          title="The same question answered two ways: a wall of streamed text without OpenUI, and a rendered health dashboard with it"
+          title="同一个问题的两种回答：没有 OpenUI 时是一整面流式文本墙，有 OpenUI 时则是一个渲染好的健康仪表盘"
           className={styles.ouiArtFrame}
           scrolling="no"
         />
@@ -121,14 +121,14 @@ export default function OuiOnePage() {
               <span className={gatewayStyles.eyebrow}>
                 OpenUI <span className={gatewayStyles.cloudTag}>OUI-1</span>
               </span>
-              <span className={gatewayStyles.title}>An open model built for Generative UI</span>
+              <span className={gatewayStyles.title}>为生成式 UI 打造的开放模型</span>
             </span>
           }
           subtitle={
             <span className={`${gatewayStyles.subtitle} ${styles.heroSubtitle}`}>
-              Generate interfaces from your own components.{" "}
-              <span className={styles.noWrap}>OUI-1</span> writes{" "}
-              <span className={styles.noWrap}>OpenUI Lang,</span> ready to render as it streams.
+              用你自己的组件生成界面。{" "}
+              <span className={styles.noWrap}>OUI-1</span> 会写出{" "}
+              <span className={styles.noWrap}>OpenUI Lang，</span>随流式输出即可直接渲染。
             </span>
           }
           commandSlot={
@@ -137,13 +137,13 @@ export default function OuiOnePage() {
                 href={model}
                 external
                 variant="primary"
-                label="Get the model"
+                label="获取模型"
                 badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
               />
               <BevelButton
                 href={research}
                 variant="secondary"
-                label="Read the research"
+                label="阅读研究报告"
                 badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
               />
             </div>
@@ -158,11 +158,10 @@ export default function OuiOnePage() {
       <main>
         <div className={styles.statementBand}>
           <p className={styles.statement}>
-            General-purpose models are built for text.
-            <br className={styles.statementBreak} /> OUI-1 is purpose-built for interfaces.{" "}
+            通用模型为文本而生。
+            <br className={styles.statementBreak} /> OUI-1 则专为界面而生。{" "}
             <span>
-              It transforms natural language into fast, reliable, interactive interfaces using your
-              own components.
+              它借助你自己的组件，把自然语言转化为快速、可靠、可交互的界面。
             </span>
           </p>
         </div>
@@ -175,12 +174,12 @@ export default function OuiOnePage() {
           <div className={styles.howInner}>
             <div className={styles.howHead}>
               <h2 id="oui-how-title" className={styles.howTitle}>
-                Build with OUI-1.
+                用 OUI-1 构建。
               </h2>
               <BevelButton
                 href={guide}
                 variant="tertiary"
-                label="Read setup docs"
+                label="阅读接入文档"
                 badge={<ArrowRight size={16} strokeWidth={2.25} />}
               />
             </div>
@@ -211,28 +210,27 @@ export default function OuiOnePage() {
         <div className={`${styles.statementBand} ${styles.closingBand}`}>
           <div className={styles.openBadge}>
             <LaurelBranch />
-            <span className={styles.openLabel}>Open-Source</span>
+            <span className={styles.openLabel}>开源</span>
             <LaurelBranch mirrored />
           </div>
           <h2 className={`${styles.statement} ${styles.statementLarge}`}>
-            Open weights, Apache 2.0
+            开放权重，Apache 2.0
           </h2>
           <p className={styles.statementLead}>
-            Download, customize, fine-tune, and deploy OUI-1 on your own infrastructure. Built for
-            everyone, with no vendor lock-in.
+            下载、定制、微调，并在自己的基础设施上部署 OUI-1。为所有人而建，没有供应商锁定。
           </p>
           <div className={`${gatewayStyles.ctaGroup} ${styles.statementActions}`}>
             <BevelButton
               href={model}
               external
               variant="primary"
-              label="Get the model"
+              label="获取模型"
               badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
             />
             <BevelButton
               href={research}
               variant="secondary"
-              label="Read the research"
+              label="阅读研究报告"
               badge={<ArrowUpRight size={16} strokeWidth={2.25} />}
             />
           </div>

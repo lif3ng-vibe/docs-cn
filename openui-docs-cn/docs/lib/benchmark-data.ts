@@ -802,10 +802,10 @@ export const modelBoardFrontier = () =>
 /** Share of production failures by family, from a 15-day OpenUI Cloud parser
  *  log of 1,285 failed generations. */
 export const failureTaxonomy = [
-  { family: "No valid root (often truncation-related)", share: 44 },
-  { family: "Reference graph (dangling or orphaned refs)", share: 36 },
-  { family: "Enum, type and argument errors", share: 16 },
-  { family: "Truncation", share: 4 },
+  { family: "无有效根节点(常与截断有关)", share: 44 },
+  { family: "引用图(悬空或孤儿引用)", share: 36 },
+  { family: "枚举、类型与参数错误", share: 16 },
+  { family: "输出截断", share: 4 },
 ];
 
 /** A recent week of OpenUI Cloud streaming traffic. The upstream record is a
@@ -835,23 +835,23 @@ export const repairFunnel = {
   stages: [
     {
       id: "all",
-      label: "All generations",
+      label: "全部生成",
       share: 100,
-      fix: "Parser fixes syntax issues first",
+      fix: "先由解析器修复语法问题",
       llm: false,
     },
     {
       id: "failed",
-      label: "Fail validation",
+      label: "未通过校验",
       share: production.triggerRate,
-      fix: "Structural issues like dangling refs and bad enums",
+      fix: "悬空引用、无效枚举等结构性问题",
       llm: false,
     },
     {
       id: "broken",
-      label: "Reach a user broken",
+      label: "带问题到达用户",
       share: production.userVisibleShare,
-      fix: `${production.repairedShare}% are repaired via incremental editing`,
+      fix: `${production.repairedShare}% 已通过增量编辑修复`,
       llm: true,
     },
   ],

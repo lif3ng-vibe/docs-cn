@@ -466,18 +466,18 @@ export function ReliabilityByModel({
 
   return (
     <Chart
-      title={view === "board" ? "Model comparison" : "Format comparison"}
+      title={view === "board" ? "模型对比" : "格式对比"}
       sub={
         view === "board"
-          ? "Provider-coloured dots with one Pareto frontier. Key references are labeled; hover any point for its name and values."
-          : "The original six-model comparison, one line per format. Higher and further right is better."
+          ? "按提供方着色的数据点，外加一条 Pareto 前沿。关键参考模型已标注；悬停任意点可查看名称与数值。"
+          : "最初的六模型对比，每种格式一条线。越靠上、越靠右越好。"
       }
     >
       <div className={s.chartControlRow}>
         <div
           className={s.axisToggle}
           role="tablist"
-          aria-label="Chart view"
+          aria-label="图表视图"
           onKeyDown={(event) => {
             if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
             event.preventDefault();
@@ -508,7 +508,7 @@ export function ReliabilityByModel({
               setFormatHover(null);
             }}
           >
-            Model comparison
+            模型对比
           </button>
           <button
             id="benchmark-formats-tab"
@@ -524,48 +524,48 @@ export function ReliabilityByModel({
               setBoardHover(null);
             }}
           >
-            Format comparison
+            格式对比
           </button>
           <span id="benchmark-model-view-description" className={s.tableCaption}>
-            Compares OpenUI structural validity and cost across {OPENUI_MODEL_BOARD.length} models
-            using provider-coloured dots and one Pareto frontier.
+            用按提供方着色的点与一条 Pareto 前沿，对比 {OPENUI_MODEL_BOARD.length}{" "}
+            个模型生成 OpenUI 时的结构有效性与成本。
           </span>
           <span id="benchmark-format-view-description" className={s.tableCaption}>
-            Compares validity and cost across OpenUI, A2UI, and json-render for six models.
+            对比六个模型在 OpenUI、A2UI 与 json-render 下的有效性与成本。
           </span>
         </div>
 
         {view === "board" ? (
           <details className={s.modelSelect}>
             <summary
-              aria-label={`Filter models, ${selectedBoardIds.size} of ${OPENUI_MODEL_BOARD.length} selected`}
+              aria-label={`筛选模型，已选 ${selectedBoardIds.size} / ${OPENUI_MODEL_BOARD.length} 个`}
             >
-              <span>Models</span>
+              <span>模型</span>
               <strong>
                 {selectedBoardIds.size === OPENUI_MODEL_BOARD.length
-                  ? `All ${OPENUI_MODEL_BOARD.length}`
+                  ? `全部 ${OPENUI_MODEL_BOARD.length}`
                   : `${selectedBoardIds.size} / ${OPENUI_MODEL_BOARD.length}`}
               </strong>
               <span className={s.modelSelectChevron} aria-hidden>
                 ↓
               </span>
             </summary>
-            <div className={s.modelSelectMenu} role="group" aria-label="Models shown on chart">
+            <div className={s.modelSelectMenu} role="group" aria-label="图表中显示的模型">
               <span className={s.tableCaption} aria-live="polite">
-                {selectedBoardIds.size} of {OPENUI_MODEL_BOARD.length} models selected
+                已选 {selectedBoardIds.size} / {OPENUI_MODEL_BOARD.length} 个模型
               </span>
               <div className={s.modelSelectActions}>
-                <span>{selectedBoardIds.size} selected</span>
+                <span>已选 {selectedBoardIds.size} 个</span>
                 <button
                   type="button"
                   onClick={() =>
                     setSelectedBoardIds(new Set(OPENUI_MODEL_BOARD.map((point) => point.id)))
                   }
                 >
-                  All
+                  全选
                 </button>
                 <button type="button" onClick={() => setSelectedBoardIds(new Set())}>
-                  None
+                  全不选
                 </button>
               </div>
               <div className={s.modelSelectList}>
@@ -627,7 +627,7 @@ export function ReliabilityByModel({
             viewBox={`${-GUTTER} 0 ${width + GUTTER} ${boardHeight}`}
             style={{ marginLeft: -GUTTER }}
             role="img"
-            aria-label={`OpenUI structural validity versus cost per task for ${visibleBoardPoints.length} selected models; vertical axis ranges from ${boardYMin} to 100 percent`}
+            aria-label={`${visibleBoardPoints.length} 个所选模型的 OpenUI 结构有效性与单任务成本对比；纵轴范围为 ${boardYMin} 到 100`}
           >
             {boardYTicks.map((tick) => (
               <g key={tick}>
@@ -670,7 +670,7 @@ export function ReliabilityByModel({
               </g>
             ))}
             <text x={PL + 4} y={boardTop - 15} fontSize="13.5" fill="var(--ink)">
-              {narrow ? "Structural validity vs cost" : "Structural validity vs cost, by model"}
+              {narrow ? "结构有效性 vs 成本" : "各模型的结构有效性 vs 成本"}
             </text>
             {hanging ? (
               <text
@@ -678,14 +678,14 @@ export function ReliabilityByModel({
                 transform={`translate(${PL - GUTTER + 16}, ${boardTop + boardPlotHeight / 2}) rotate(-90)`}
                 textAnchor="middle"
               >
-                Structural validity
+                结构有效性
               </text>
             ) : null}
             <text x={PL + PW} y={boardTop - 15} textAnchor="end" fontSize="12.5" fill="var(--ink)">
-              better ↗
+              越好 ↗
             </text>
             <text className={s.axisTitle} x={PL + PW / 2} y={boardHeight - 10} textAnchor="middle">
-              Cost per task · USD
+              单任务成本 · 美元
             </text>
             {visiblePareto.length > 1 ? (
               <path
@@ -720,7 +720,7 @@ export function ReliabilityByModel({
                     fill={PROVIDER_HUE[point.provider]}
                     stroke="var(--surface)"
                     strokeWidth={2}
-                    aria-label={`${point.label}, ${point.provider}: ${point.score.toFixed(1)}% valid, ${"unpriced" in point ? "self-hosted, cost not comparable" : `$${modelBoardCostPerTask(point).toFixed(4)} per task`}`}
+                    aria-label={`${point.label}（${point.provider}）：有效性 ${point.score.toFixed(1)}%，${"unpriced" in point ? "自托管，成本不可比" : `每任务 $${modelBoardCostPerTask(point).toFixed(4)}`}`}
                     style={{ cursor: "default", "--d": `${300 + index * 18}ms` } as CSSProperties}
                     onMouseEnter={() => setBoardHover(point.id)}
                     onMouseLeave={() => setBoardHover(null)}
@@ -764,7 +764,7 @@ export function ReliabilityByModel({
             viewBox={`${-GUTTER} 0 ${width + GUTTER} ${H}`}
             style={{ marginLeft: -GUTTER }}
             role="img"
-            aria-label="Structural validity versus cost, one line per generative UI format across six models"
+            aria-label="结构有效性与成本对比：六个模型，每种生成式 UI 格式一条线"
           >
             {[60, 70, 80, 90, 100].map((tick) => (
               <g key={tick}>
@@ -812,7 +812,7 @@ export function ReliabilityByModel({
             <line x1={PL} x2={PL + PW} y1={PAD.top + PH} y2={PAD.top + PH} stroke="var(--rule)" />
             <line x1={PL + PW} x2={PL + PW} y1={PAD.top} y2={PAD.top + PH} stroke="var(--rule)" />
             <text x={PL + 4} y={formatY(100) - 14} fontSize="13.5" fill="var(--ink)">
-              {narrow ? "Structural validity vs cost" : "Structural validity vs cost, by format"}
+              {narrow ? "结构有效性 vs 成本" : "各格式的结构有效性 vs 成本"}
             </text>
             {hanging ? (
               <text
@@ -820,7 +820,7 @@ export function ReliabilityByModel({
                 transform={`translate(${PL - GUTTER + 16}, ${PAD.top + PH / 2}) rotate(-90)`}
                 textAnchor="middle"
               >
-                Structural validity
+                结构有效性
               </text>
             ) : null}
             <text
@@ -830,10 +830,10 @@ export function ReliabilityByModel({
               fontSize="12.5"
               fill="var(--ink)"
             >
-              better ↗
+              越好 ↗
             </text>
             <text className={s.axisTitle} x={PL + PW / 2} y={H - 10} textAnchor="middle">
-              {narrow ? "Cost per pass · 46 screens" : "Cost of one benchmark pass · 46 screens"}
+              {narrow ? "单轮成本 · 46 块屏幕" : "一轮基准测试成本 · 46 块屏幕"}
             </text>
             {[...formatSeries].reverse().map(({ format, points }) => {
               const stroke = FORMAT_HUE[format];
@@ -866,7 +866,7 @@ export function ReliabilityByModel({
                         fill={ours ? "var(--surface)" : stroke}
                         stroke={stroke}
                         strokeWidth={ours ? 2.5 : 0}
-                        aria-label={`${formatLabel(format)}, ${MODEL_NAME[point.model]}: ${point.score.toFixed(1)}% valid, $${point.cost.toFixed(2)} per pass`}
+                        aria-label={`${formatLabel(format)}，${MODEL_NAME[point.model]}：有效性 ${point.score.toFixed(1)}%，单轮 $${point.cost.toFixed(2)}`}
                         style={
                           { cursor: "default", "--d": `${350 + index * 45}ms` } as CSSProperties
                         }
@@ -920,12 +920,12 @@ export function ReliabilityByModel({
             <strong>{hoveredBoard.label}</strong>
             <span>{hoveredBoard.provider}</span>
             <span>
-              {hoveredBoard.score.toFixed(1)}% valid ·{" "}
+              {hoveredBoard.score.toFixed(1)}% 有效 ·{" "}
               {"unpriced" in hoveredBoard
-                ? "Self-hosted · cost not comparable"
+                ? "自托管 · 成本不可比"
                 : modelBoardCostPerTask(hoveredBoard) === 0
-                  ? "Free"
-                  : `$${modelBoardCostPerTask(hoveredBoard).toFixed(modelBoardCostPerTask(hoveredBoard) < 0.01 ? 4 : 3)} / task`}
+                  ? "免费"
+                  : `每任务 $${modelBoardCostPerTask(hoveredBoard).toFixed(modelBoardCostPerTask(hoveredBoard) < 0.01 ? 4 : 3)}`}
             </span>
           </div>
         ) : null}
@@ -940,7 +940,7 @@ export function ReliabilityByModel({
             <strong>
               {formatLabel(formatHover.f)} · {MODEL_NAME[formatHover.m]}
             </strong>
-            {hoveredFormat.score.toFixed(1)}% valid · ${hoveredFormat.cost.toFixed(2)} per pass
+            {hoveredFormat.score.toFixed(1)}% 有效 · 单轮 ${hoveredFormat.cost.toFixed(2)}
           </div>
         ) : null}
       </div>
@@ -952,15 +952,15 @@ export function ReliabilityByModel({
         hidden
       >
         {view === "board"
-          ? "Format comparison data is available in the chart data tables below."
-          : "Model comparison data is available in the chart data tables below."}
+          ? "格式对比数据见下方的图表数据表。"
+          : "模型对比数据见下方的图表数据表。"}
       </div>
 
       {view === "board" ? (
-        <div className={`${s.legend} ${s.legendCenter}`} aria-label="Model provider key">
+        <div className={`${s.legend} ${s.legendCenter}`} aria-label="模型提供方图例">
           <span className={s.key}>
             <span className={s.paretoKeyLine} aria-hidden />
-            Pareto frontier
+            Pareto 前沿
           </span>
           {visibleProviders.map((provider) => (
             <span key={provider} className={s.key}>
@@ -978,7 +978,7 @@ export function ReliabilityByModel({
            are keyed here; the models are keyed too, because their marks are on
            the plot and nothing else names them. */
         <>
-          <div className={`${s.legend} ${s.legendCenter} ${s.frontier}`} aria-label="Format key">
+          <div className={`${s.legend} ${s.legendCenter} ${s.frontier}`} aria-label="格式图例">
             {FORMATS.filter((f) => activeFormats.includes(f.id)).map((f) => (
               <span key={f.id} className={s.key}>
                 <span className={s.dot} style={{ background: FORMAT_HUE[f.id] }} aria-hidden />
@@ -986,7 +986,7 @@ export function ReliabilityByModel({
               </span>
             ))}
           </div>
-          <div className={`${s.legend} ${s.legendCenter} ${s.legendTight}`} aria-label="Model key">
+          <div className={`${s.legend} ${s.legendCenter} ${s.legendTight}`} aria-label="模型图例">
             {MODELS.filter((m) => pricedModels.includes(m.id)).map((m) => (
               <span key={m.id} className={s.key}>
                 <Mark id={m.mark} />
@@ -996,7 +996,7 @@ export function ReliabilityByModel({
           </div>
         </>
       ) : (
-        <div className={`${s.legend} ${s.legendCenter}`} aria-label="Model key">
+        <div className={`${s.legend} ${s.legendCenter}`} aria-label="模型图例">
           {MODELS.filter((m) => pricedModels.includes(m.id)).map((m) => (
             <span key={m.id} className={s.key}>
               <Mark id={m.mark} />
@@ -1006,29 +1006,29 @@ export function ReliabilityByModel({
         </div>
       )}
 
-      <ChartDataDisclosure label="View chart data">
+      <ChartDataDisclosure label="查看图表数据">
         <section className={s.dataSection} aria-labelledby="benchmark-model-data-heading">
           <h3 id="benchmark-model-data-heading" className={s.dataSectionHeading}>
-            Model comparison data
+            模型对比数据
           </h3>
           <DataTable>
             <caption>
-              OpenUI model-board structural validity and measured cost for all models
+              OpenUI 模型榜全部模型的结构有效性与实测成本
             </caption>
             <thead>
               <tr>
-                <th scope="col">Model</th>
-                <th scope="col">Provider</th>
-                <th scope="col">Family</th>
+                <th scope="col">模型</th>
+                <th scope="col">提供方</th>
+                <th scope="col">系列</th>
                 <th scope="col" data-numeric="true">
-                  Valid
+                  有效
                 </th>
                 <th scope="col" data-numeric="true">
-                  Cost per task
+                  单任务成本
                 </th>
-                <th scope="col">Pricing</th>
-                <th scope="col">Frontier (all {OPENUI_MODEL_BOARD.length})</th>
-                <th scope="col">Shown in chart</th>
+                <th scope="col">定价</th>
+                <th scope="col">前沿（全部 {OPENUI_MODEL_BOARD.length} 个）</th>
+                <th scope="col">图中显示</th>
               </tr>
             </thead>
             <tbody>
@@ -1044,49 +1044,47 @@ export function ReliabilityByModel({
                     <td data-numeric="true">{point.score.toFixed(1)}%</td>
                     <td data-numeric="true">
                       {unpriced
-                        ? "Not comparable"
+                        ? "不可比"
                         : cost === 0
-                          ? "$0 / free"
+                          ? "$0 / 免费"
                           : `$${cost.toFixed(4)}`}
                     </td>
-                    <td>{unpriced ? "Self-hosted" : cost === 0 ? "Free" : "List price"}</td>
+                    <td>{unpriced ? "自托管" : cost === 0 ? "免费" : "牌价"}</td>
                     <td>
-                      {!unpriced && BOARD_PARETO.some((row) => row.id === point.id) ? "Yes" : "No"}
+                      {!unpriced && BOARD_PARETO.some((row) => row.id === point.id) ? "是" : "否"}
                     </td>
-                    <td>{selectedBoardIds.has(point.id) ? "Yes" : "No"}</td>
+                    <td>{selectedBoardIds.has(point.id) ? "是" : "否"}</td>
                   </tr>
                 );
               })}
             </tbody>
           </DataTable>
           <p className={s.dataNote}>
-            All {OPENUI_MODEL_BOARD.length} models remain in this table and the downloads, including
-            models hidden by the chart&rsquo;s default filter. Frontier membership here is computed
-            over the full board, so it does not shift with the chart&rsquo;s selection; the drawn
-            line is the frontier of the models currently shown. Self-hosted cost is unknown, not
-            zero. Filter state is preserved in this page&rsquo;s URL. Focused benchmark:{" "}
-            <a href="/docs-cn/openui/benchmarks/language">language and model results</a>. Full dataset:{" "}
-            <a href="/docs-cn/openui/benchmarks/data.json">JSON</a>, <a href="/docs-cn/openui/benchmarks/data.csv">CSV</a>, or{" "}
-            <a href="/docs-cn/openui/benchmarks/agent.md">agent Markdown</a>.
+            全部 {OPENUI_MODEL_BOARD.length}{" "}
+            个模型都保留在本表与下载文件中，包括被图表默认筛选隐藏的模型。此处的“前沿”归属基于完整模型榜计算，因此不会随图表选择而变化；图中画出的线是当前显示模型的前沿。自托管的成本是未知，而非为零。筛选状态保留在本页{" "}
+            URL 中。专项基准：{" "}
+            <a href="/docs-cn/openui/benchmarks/language">语言与模型结果</a>。完整数据集：{" "}
+            <a href="/docs-cn/openui/benchmarks/data.json">JSON</a>、<a href="/docs-cn/openui/benchmarks/data.csv">CSV</a> 或{" "}
+            <a href="/docs-cn/openui/benchmarks/agent.md">智能体 Markdown</a>。
           </p>
         </section>
         <section className={s.dataSection} aria-labelledby="benchmark-format-data-heading">
           <h3 id="benchmark-format-data-heading" className={s.dataSectionHeading}>
-            Format comparison data
+            格式对比数据
           </h3>
           <DataTable>
             <caption>
-              Structural validity and cost per 46-screen pass for each model and format
+              各模型与各格式 46 块屏幕单轮的结构有效性与成本
             </caption>
             <thead>
               <tr>
-                <th scope="col">Model</th>
-                <th scope="col">Format</th>
+                <th scope="col">模型</th>
+                <th scope="col">格式</th>
                 <th scope="col" data-numeric="true">
-                  Valid
+                  有效
                 </th>
                 <th scope="col" data-numeric="true">
-                  Cost per pass
+                  单轮成本
                 </th>
               </tr>
             </thead>
@@ -1104,10 +1102,10 @@ export function ReliabilityByModel({
             </tbody>
           </DataTable>
           <p className={s.dataNote}>
-            Focused benchmark: <a href="/docs-cn/openui/benchmarks/framework">framework comparison</a>. Download
-            this comparison as <a href="/docs-cn/openui/benchmarks/framework/data.json">JSON</a>,{" "}
-            <a href="/docs-cn/openui/benchmarks/framework/data.csv">CSV</a>, or{" "}
-            <a href="/docs-cn/openui/benchmarks/framework/agent.md">agent Markdown</a>.
+            专项基准：<a href="/docs-cn/openui/benchmarks/framework">框架对比</a>。本对比可下载为{" "}
+            <a href="/docs-cn/openui/benchmarks/framework/data.json">JSON</a>、{" "}
+            <a href="/docs-cn/openui/benchmarks/framework/data.csv">CSV</a> 或{" "}
+            <a href="/docs-cn/openui/benchmarks/framework/agent.md">智能体 Markdown</a>。
           </p>
         </section>
       </ChartDataDisclosure>

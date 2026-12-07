@@ -11,14 +11,13 @@ export function PricingSection() {
         <div className={styles.sectionLockup}>
           <div>
             <h2 id="gateway-pricing" className={styles.heading}>
-              Built to scale
+              随用量增长
               <br />
-              with your usage
+              而从容扩展
             </h2>
           </div>
           <p className={styles.lead}>
-            Plans start free. Each response uses one API call plus LLM tokens at provider rates,
-            with corrections included.
+            套餐免费起步。每次响应消耗一次 API 调用，外加按提供商费率计费的 LLM Token，自动修正已包含在内。
           </p>
         </div>
         <div className={styles.diagram}>

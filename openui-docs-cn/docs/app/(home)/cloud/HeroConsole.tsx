@@ -301,7 +301,7 @@ const NAV: ([ComponentType, string] | null)[] = [
   [House, "首页"],
   null,
   [ChartColumn, "活动"],
-  [Activity, "Errors"],
+  [Activity, "错误"],
   [MessagesSquare, "会话"],
   [MessageSquareText, "标注"],
   null,
@@ -357,7 +357,7 @@ export function HeroConsole() {
                           <span
                             key={item[1]}
                             className={styles.navItem}
-                            data-active={item[1] === "Errors"}
+                            data-active={item[1] === "错误"}
                           >
                             {(() => {
                               const Icon = item[0];

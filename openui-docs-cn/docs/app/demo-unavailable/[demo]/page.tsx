@@ -16,7 +16,7 @@ import "./demo-unavailable.css";
    visitor keeps the demo's URL and sees how to run it locally instead. */
 
 export const metadata: Metadata = {
-  title: "Demo offline",
+  title: "演示暂时离线",
   robots: { index: false, follow: false },
 };
 
@@ -48,8 +48,8 @@ export default async function DemoUnavailablePage(props: PageProps<"/demo-unavai
         </picture>
         <div className="demo-unavailable-backdrop" aria-hidden="true" />
         <div className="demo-unavailable-card">
-          <h1>{title} is offline</h1>
-          <p>{DEMOS_PAUSED_MESSAGE} In the meantime, you can run it locally:</p>
+          <h1>{title} 暂时离线</h1>
+          <p>{DEMOS_PAUSED_MESSAGE} 在此期间，你可以在本地运行它：</p>
           <CopyCommand command={proxiedDemoLocalCommand(demo)} />
           <div className="demo-unavailable-actions">
             <a
@@ -58,10 +58,10 @@ export default async function DemoUnavailablePage(props: PageProps<"/demo-unavai
               target="_blank"
               rel="noreferrer"
             >
-              View on GitHub
+              在 GitHub 上查看
             </a>
             <Link className="demo-unavailable-secondary" href="/demos">
-              All demos
+              全部演示
             </Link>
           </div>
         </div>

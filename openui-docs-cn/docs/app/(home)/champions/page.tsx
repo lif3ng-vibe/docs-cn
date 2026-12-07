@@ -44,30 +44,30 @@ function LinkMark({ label }: { label: ChampionLink["label"] }) {
 
 const FAQS: MarketingFaq[] = [
   {
-    question: "How do I get listed as a Champion?",
+    question: "如何上榜成为 Champion？",
     answer: [
-      "You don't need to contribute to the OpenUI repo. If you've built something with OpenUI, such as a package, a repo, a demo, or a blog post, you can apply.",
-      "Share what you built in the Champions channel on the OpenUI Discord. The team reviews requests, adds new Champions to this page, and gives them the Champion role. The channel also has the full details on perks and what Champions do.",
+      "你不需要为 OpenUI 仓库贡献代码。只要用 OpenUI 构建过东西——比如一个包、一个仓库、一个演示或一篇博客文章——就可以申请。",
+      "把你构建的东西分享到 OpenUI Discord 的 Champions 频道。团队会审核申请，把新的 Champion 加到这个页面并授予 Champion 身份。频道里还有关于权益与 Champion 职责的完整说明。",
     ],
   },
   {
-    question: "Can I nominate someone?",
+    question: "可以提名别人吗？",
     answer: [
-      "Yes. If someone has been building with OpenUI or helping others, mention them in the Champions channel and tell us what they have done.",
+      "可以。如果有人一直在用 OpenUI 构建或在帮助他人，请在 Champions 频道 @ 他们，并告诉我们他们做了什么。",
     ],
   },
   {
-    question: "Is there an ongoing commitment?",
+    question: "有持续的义务要求吗？",
     answer: [
-      "There's no quota. Keep building, sharing, or helping when you can, and tag @openuidev on X when you post about your work so we can reshare it.",
-      "Profiles may be retired after a long quiet stretch.",
+      "没有配额要求。力所能及时持续构建、分享或帮忙即可；在 X 上发布你的作品时 @openuidev，我们会转发分享。",
+      "长期没有动静的主页可能会被移出页面。",
     ],
   },
   {
-    question: "I'm new to OpenUI. Where do I start?",
+    question: "我是 OpenUI 新手，该从哪里开始？",
     answer: [
-      "Scaffold an app with npx @openuidev/cli@latest create and follow the Getting Started guide in the docs.",
-      "To contribute, browse the open issues in the OpenUI GitHub repo, and ask in Discord if you want help picking one.",
+      "用 npx @openuidev/cli@latest create 生成应用骨架，然后按照文档中的快速开始（Getting Started）指南操作。",
+      "想参与贡献，可以浏览 OpenUI GitHub 仓库中的开放 issue；如果拿不准选哪个，可以在 Discord 里询问。",
     ],
   },
 ];
@@ -102,7 +102,7 @@ function ChampionCard({ champion }: { champion: Champion }) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${champion.name} on ${link.label}`}
+                  aria-label={`${champion.name} 的 ${link.label} 主页`}
                   title={link.label}
                 >
                   <LinkMark label={link.label} />
@@ -125,8 +125,8 @@ function JoinCard() {
         <span className={styles.joinIcon} aria-hidden="true">
           <Plus size={22} weight="bold" />
         </span>
-        <span className={styles.joinTitle}>Become a Champion</span>
-        <span className={styles.joinText}>Share what you built on Discord</span>
+        <span className={styles.joinTitle}>成为 Champion</span>
+        <span className={styles.joinText}>在 Discord 上分享你的作品</span>
       </a>
     </li>
   );
@@ -140,7 +140,7 @@ export default function ChampionsPage() {
           <HeroSection
             align="left"
             title="OpenUI Champions"
-            subtitle="The people building OpenUI."
+            subtitle="构建 OpenUI 的人们。"
             showCommand={false}
             showPreview={false}
             showPlaygroundButton={false}
@@ -152,7 +152,7 @@ export default function ChampionsPage() {
 
         <section className={styles.champions} aria-labelledby="meet-champions">
           <h2 id="meet-champions" className={styles.srOnly}>
-            Meet the Champions
+            认识这些 Champion
           </h2>
           <ul className={styles.grid}>
             {CHAMPIONS.map((champion) => (
@@ -161,8 +161,7 @@ export default function ChampionsPage() {
             <JoinCard />
           </ul>
           <p className={styles.note}>
-            Champions build with OpenUI and help shape it through code, product feedback, and
-            content for the community.
+            Champion 们用 OpenUI 构建，并通过代码、产品反馈与面向社区的内容帮助它不断成型。
           </p>
         </section>
 
@@ -173,13 +172,13 @@ export default function ChampionsPage() {
             firstOpen
             contact={
               <>
-                Have another question?
+                还有其他问题？
                 <br />
-                Ask in the{" "}
+                欢迎在{" "}
                 <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
-                  Champions channel
+                  Champions 频道
                 </a>
-                .
+                提问。
               </>
             }
           />

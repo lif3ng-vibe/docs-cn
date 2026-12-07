@@ -24,8 +24,8 @@ export function HelpDialog() {
         size="small"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        aria-label="How to use Debug"
-        title="How to use Debug"
+        aria-label="如何使用 Debug"
+        title="如何使用 Debug"
       >
         <HelpCircle size={16} />
       </Button>
@@ -35,73 +35,70 @@ export function HelpDialog() {
             className={styles.helpDialog}
             role="dialog"
             aria-modal="true"
-            aria-label="How to use Debug"
+            aria-label="如何使用 Debug"
             onClick={(e) => e.stopPropagation()}
           >
             <div className={styles.helpHeader}>
-              <h2>How to use Debug</h2>
+              <h2>如何使用 Debug</h2>
               <Button
                 variant="tertiary"
                 size="small"
                 iconLeft={<X size={14} />}
                 onClick={() => setOpen(false)}
-                aria-label="Close"
+                aria-label="关闭"
               />
             </div>
 
             <div className={styles.helpBody}>
               <p>
-                Debug is a playground for <strong>OpenUI Lang</strong>. Put code on the left; the
-                panels on the right show what the parser and renderer make of it.
+                Debug 是 <strong>OpenUI Lang</strong> 的演练场。左侧放代码，右侧的各面板会展示
+                解析器（parser）与渲染器（renderer）把它处理成了什么。
               </p>
 
-              <h3>Quick start</h3>
+              <h3>快速开始</h3>
               <ol>
                 <li>
-                  Pick an example from <strong>Examples</strong>, or paste your own Lang code
+                  从 <strong>Examples</strong> 里挑一个示例，或粘贴你自己的 Lang 代码
                 </li>
                 <li>
-                  Validation runs as you type against the selected <strong>lang-core</strong>{" "}
-                  version. Every published npm version is available and loaded on demand.
+                  校验随你的输入实时运行，针对所选的 <strong>lang-core</strong>{" "}
+                  版本。每个已发布的 npm 版本都可用，并按需加载。
                 </li>
                 <li>
-                  Switch the component <strong>Library</strong> (openui, openui chat) to validate
-                  and render against a different component set.
+                  切换组件<strong>Library</strong>（openui、openui chat），针对不同的组件集进行
+                  校验和渲染。
                 </li>
               </ol>
 
-              <h3>Panels</h3>
+              <h3>面板</h3>
               <ul>
                 <li>
-                  <strong>Render</strong>: live output. Interactive: forms hold state, and{" "}
-                  <code>Query()</code> calls resolve with mocked data (any tool name returns sample
-                  data; calls are logged under the canvas). Always rendered with the bundled
-                  renderer; the selected lang-core version drives the other panels.
+                  <strong>Render</strong>：实时输出。可交互：表单会保持状态，{" "}
+                  <code>Query()</code> 调用会以模拟数据返回（任何工具名都返回示例数据；调用会记录
+                  在画布下方）。始终使用内置的渲染器渲染；所选 lang-core 版本则驱动其他面板。
                 </li>
                 <li>
-                  <strong>Validation</strong>: errors grouped by code, with fix hints, plus
-                  unresolved refs and orphaned statements.
+                  <strong>Validation</strong>：按错误码分组的错误，附带修复提示，还有未解析的引用
+                  与孤立语句。
                 </li>
                 <li>
-                  <strong>Tree</strong>: the parsed element tree, state declarations, queries and
-                  mutations.
+                  <strong>Tree</strong>：解析出的元素树、状态声明、查询与变更。
                 </li>
                 <li>
-                  <strong>JSON</strong>: the raw ParseResult.
+                  <strong>JSON</strong>：原始的 ParseResult。
                 </li>
                 <li>
-                  <strong>Stream</strong>: a per-chunk trace of the streaming parse with a final
-                  streaming-vs-one-shot convergence check.
+                  <strong>Stream</strong>：流式解析的逐块追踪，最后附带一项流式与一次性整段解析的
+                  收敛一致性检查。
                 </li>
               </ul>
 
-              <h3>Streaming mode</h3>
+              <h3>流式模式</h3>
               <p>
-                <strong>Stream</strong> replays your code as if an LLM were emitting it.{" "}
-                <em>LLM-like</em> chunking adds realistic jitter and stalls (reproducible via{" "}
-                <strong>Seed</strong>). Watch the render window build up live, pause and{" "}
-                <strong>Step</strong> chunk by chunk, and check whether the root ever appears or
-                drops mid-stream.
+                <strong>Stream</strong> 会重放你的代码，就像 LLM 正在逐字吐出它一样。{" "}
+                <em>LLM-like</em> 分块会加入真实的抖动与停顿（可通过{" "}
+                <strong>Seed</strong> 复现）。看着渲染窗口实时搭建起来，暂停并用{" "}
+                <strong>Step</strong> 逐块推进，看看根元素是否出现过，或在中途丢失。
               </p>
             </div>
           </div>

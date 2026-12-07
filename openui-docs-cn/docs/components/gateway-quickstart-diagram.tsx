@@ -7,8 +7,8 @@ export function GatewayQuickstartDiagram() {
   return (
     <DiagramFrame
       id={m}
-      title="Generating OpenUI Lang through OpenUI Gateway"
-      description="Your component library is exported once with the OpenUI CLI as a library specification. Your app sends the user's request to your server, which adds a system prompt generated from the specification and calls OpenUI Gateway. Gateway sends the request to a model provider and retries another provider if one is unavailable. It checks the OpenUI Lang the model writes against your library and corrects eligible errors while it streams. Your server streams the corrected OpenUI Lang back to your app, where the Renderer shows the interface with your components."
+      title="通过 OpenUI Gateway 生成 OpenUI Lang"
+      description="你的组件库先用 OpenUI CLI 导出一次，得到库规范。你的应用把用户请求发给你的服务器，服务器附加一份由该规范生成的系统提示词，然后调用 OpenUI Gateway。Gateway 把请求发给模型提供商，若某家不可用会重试其他提供商。它会把模型写出的 OpenUI Lang 与你的组件库比对，并在流式输出的同时修复符合条件的错误。你的服务器把修正后的 OpenUI Lang 流式回传给你的应用，由渲染器用你的组件把界面画出来。"
       width={1020}
       height={450}
       minWidth={640}
@@ -19,8 +19,8 @@ export function GatewayQuickstartDiagram() {
         width={230}
         height={210}
         icon={AppWindow}
-        title="Your app"
-        lines={["The Renderer shows", "the UI as it streams"]}
+        title="你的应用"
+        lines={["渲染器在流式传输", "过程中呈现界面"]}
       />
       <Node
         x={395}
@@ -28,8 +28,8 @@ export function GatewayQuickstartDiagram() {
         width={230}
         height={210}
         icon={Server}
-        title="Your server"
-        lines={["Adds the system", "prompt made from", "the library spec"]}
+        title="你的服务器"
+        lines={["附加由库规范", "生成的", "系统提示词"]}
       />
       <Node
         x={780}
@@ -38,22 +38,22 @@ export function GatewayQuickstartDiagram() {
         height={210}
         icon={Sparkles}
         title="OpenUI Gateway"
-        lines={["Retries providers", "Corrects OpenUI Lang", "as it streams"]}
+        lines={["重试其他提供商", "在流式输出中", "修正 OpenUI Lang"]}
         highlight
       />
 
       <Arrow marker={m} x1={244} y1={110} x2={389} y2={110} />
       <Label x={317} y={98}>
-        Request
+        请求
       </Label>
       <Arrow marker={m} x1={391} y1={160} x2={246} y2={160} />
       <Label x={317} y={182}>
-        Stream
+        流式输出
       </Label>
 
       <Arrow marker={m} x1={629} y1={110} x2={774} y2={110} />
       <Label x={702} y={98}>
-        Prompt
+        提示词
       </Label>
       <Arrow marker={m} x1={776} y1={160} x2={631} y2={160} />
       <Label x={702} y={182}>
@@ -67,16 +67,16 @@ export function GatewayQuickstartDiagram() {
         width={230}
         height={120}
         icon={Bot}
-        title="Model providers"
-        lines={["OpenAI, Anthropic, …"]}
+        title="模型提供商"
+        lines={["OpenAI、Anthropic、…"]}
       />
       <Arrow marker={m} x1={860} y1={244} x2={860} y2={314} />
       <Label x={848} y={284} anchor="end">
-        Request
+        请求
       </Label>
       <Arrow marker={m} x1={930} y1={316} x2={930} y2={246} />
       <Label x={942} y={284} anchor="start">
-        Output
+        输出
       </Label>
 
       {/* Set up once: the library the Renderer uses, exported as the spec the server reads. */}
@@ -86,8 +86,8 @@ export function GatewayQuickstartDiagram() {
         width={230}
         height={120}
         icon={Blocks}
-        title="Component library"
-        lines={["Your components"]}
+        title="组件库"
+        lines={["你的组件"]}
       />
       <Node
         x={395}
@@ -95,7 +95,7 @@ export function GatewayQuickstartDiagram() {
         width={230}
         height={120}
         icon={FileCode}
-        title="Library spec"
+        title="库规范"
         lines={["openui.spec.json"]}
       />
       <Arrow marker={m} x1={244} y1={380} x2={389} y2={380} dashed />

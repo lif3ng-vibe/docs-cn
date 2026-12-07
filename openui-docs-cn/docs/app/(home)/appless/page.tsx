@@ -73,7 +73,7 @@ export default function AppLessPage() {
       <main>
         <div className={styles.statementBand}>
           <p className={styles.statement}>
-            AppLess 探索这样一个未来：软件围绕你的意图成形。{" "}
+            AppLess 探索这样一个未来：软件围绕你的意图成形。
             <span>
               它是一项开源实验，你可以 fork、扩展，并接入真实服务。
             </span>
@@ -122,7 +122,7 @@ export default function AppLessPage() {
                 <span className={styles.stepBadge}>1</span>
                 <h3 className={styles.stepTitle}>获取应用</h3>
                 <p className={styles.stepDescription}>
-                  克隆{" "}
+                  克隆
                   <a
                     className={styles.stepInlineLink}
                     href={github}
@@ -130,7 +130,7 @@ export default function AppLessPage() {
                     rel="noopener noreferrer"
                   >
                     仓库
-                  </a>{" "}
+                  </a>
                   并安装其依赖。
                 </p>
               </li>
@@ -146,7 +146,7 @@ export default function AppLessPage() {
                     rel="noopener noreferrer"
                   >
                     vLLM
-                  </a>
+                  </a>{" "}
                   在你的 GPU 上运行 OUI-1。
                 </p>
               </li>
@@ -154,7 +154,7 @@ export default function AppLessPage() {
                 <span className={styles.stepBadge}>3</span>
                 <h3 className={styles.stepTitle}>启动并提问</h3>
                 <p className={styles.stepDescription}>
-                  设置好{" "}
+                  设置好
                   <a
                     className={styles.stepInlineLink}
                     href={github + "#quick-start"}

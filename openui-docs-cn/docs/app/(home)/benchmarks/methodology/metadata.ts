@@ -2,11 +2,11 @@ import type { PageMetadataInput } from "@/lib/page-metadata";
 
 export default {
   pathname: "/benchmarks/methodology",
-  title: "Benchmark methodology",
+  title: "基准测试方法",
   description:
-    "How the OpenUI generative UI benchmark is run and scored: 46 briefs, 70 equivalent components, controlled generation settings, and SDK-native validation.",
+    "OpenUI 生成式 UI 基准测试如何运行与评分：46 个需求简报、70 个等价组件、受控的生成设置，以及基于 SDK 的校验。",
   openGraph: {
-    title: "Benchmark methodology",
-    description: "A concise explanation of how the benchmark is generated and scored.",
+    title: "基准测试方法",
+    description: "简述该基准测试的生成与评分方式。",
   },
 } satisfies PageMetadataInput;

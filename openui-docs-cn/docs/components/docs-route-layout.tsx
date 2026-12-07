@@ -100,7 +100,7 @@ function NestedSidebarHeader({ root }: { root: NestedDocsRoot }) {
         }}
       >
         <ChevronLeft aria-hidden className="size-4" />
-        {parent ? NESTED_DOCS_SECTIONS[parent].title : "All docs"}
+        {parent ? NESTED_DOCS_SECTIONS[parent].title : "全部文档"}
       </button>
       <p className="px-2 text-sm font-semibold text-fd-foreground">
         {NESTED_DOCS_SECTIONS[root].title}

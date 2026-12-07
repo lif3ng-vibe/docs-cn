@@ -44,14 +44,14 @@ export function DgScoreboard() {
   const ghost = SCATTER.find((p) => p.ghost)!;
 
   return (
-    <Chart title="Generative UI Benchmark, open-weight models up to 31B active">
+    <Chart title="生成式 UI 基准：激活参数不超过 31B 的开放权重模型">
       <div ref={holder} className={s.svgHolder} style={{ position: "relative" }}>
         <svg
           width={W}
           height={H}
           viewBox={`0 0 ${W} ${H}`}
           role="img"
-          aria-label="Scatter chart of Generative UI Benchmark score against active parameters for open-weight models up to 31B active. OUI-1 scores 71.7% at 4 billion active parameters; one 27B Qwen model scores higher."
+          aria-label="开放权重模型（激活参数不超过 31B）的生成式 UI 基准得分与激活参数散点图。OUI-1 在 40 亿激活参数下得分 71.7%；一个 27B 的 Qwen 模型得分更高。"
         >
           <rect
             x={PAD.left}
@@ -67,7 +67,7 @@ export function DgScoreboard() {
             fontSize="11.5"
             fill="var(--ink-muted)"
           >
-            {FRONTIER_BAND.label} · {FRONTIER_BAND.lo} to {FRONTIER_BAND.hi}%
+            {FRONTIER_BAND.label} · {FRONTIER_BAND.lo} 至 {FRONTIER_BAND.hi}%
           </text>
           {[0, 20, 40, 60, 80, 100].map((t) => (
             <g key={t}>
@@ -102,7 +102,7 @@ export function DgScoreboard() {
             fontSize="11.5"
             fill="var(--ink-muted)"
           >
-            fewer active parameters →
+            激活参数更少 →
           </text>
           <line
             x1={x(ghost.params)}
@@ -177,8 +177,8 @@ export function DgScoreboard() {
                     strokeWidth={4}
                     paintOrder="stroke"
                   >
-                    {p.score}% · {(p.score / SCATTER.find((q) => q.ghost)!.score).toFixed(1)}x the
-                    base model
+                    {p.score}% · 为基线模型的{" "}
+                    {(p.score / SCATTER.find((q) => q.ghost)!.score).toFixed(1)} 倍
                   </text>
                 </g>
               );
@@ -215,9 +215,9 @@ export function DgScoreboard() {
         <DataTable>
           <thead>
             <tr>
-              <th>model</th>
-              <th>active params</th>
-              <th>OpenUI score</th>
+              <th>模型</th>
+              <th>激活参数</th>
+              <th>OpenUI 得分</th>
             </tr>
           </thead>
           <tbody>
@@ -238,10 +238,10 @@ export function DgScoreboard() {
 export function DgAnatomy() {
   // wiring = undefined names + orphaned sections (see lib/diffusion-blog-data.ts)
   const CLASSES = [
-    { key: "schema" as const, label: "schema errors", slot: 1 as const },
+    { key: "schema" as const, label: "schema 错误", slot: 1 as const },
     {
       key: "wiring" as const,
-      label: "wiring errors: undefined names and orphaned sections",
+      label: "接线错误：未定义的名称与孤立分段",
       slot: 3 as const,
     },
   ];
@@ -253,7 +253,7 @@ export function DgAnatomy() {
   const reduction = (total(STAGES[0]) / total(STAGES[STAGES.length - 1])).toFixed(1);
   return (
     <Chart
-      title="Where the errors went"
+      title="错误都去了哪里"
       legend={CLASSES.map((c) => ({ label: c.label, slot: c.slot }))}
     >
       <div
@@ -288,7 +288,7 @@ export function DgAnatomy() {
                     className={slotClass(1)}
                     style={{ fontSize: 12.5, fontWeight: 800, marginLeft: 8 }}
                   >
-                    {reduction}× fewer
+                    减少 {reduction}×
                   </span>
                 ) : null}
               </span>
@@ -326,9 +326,9 @@ export function DgAnatomy() {
                   lineHeight: 1.5,
                 }}
               >
-                {st.complete}/{BOARD_RUNS} runs complete
+                {st.complete}/{BOARD_RUNS} 次生成完整
                 <br />
-                {rate} defects per 100 statements
+                每 100 条语句 {rate} 个缺陷
               </span>
             </div>
           );
@@ -340,16 +340,16 @@ export function DgAnatomy() {
 
 export function DgLoop() {
   const BOXES = [
-    { t: "generate", d: "the model writes a few hundred openui-lang programs" },
+    { t: "生成", d: "模型编写数百个 openui-lang 程序" },
     {
-      t: "verify",
-      d: "the parser keeps the ones that pass clean; a judge checks each against its brief",
+      t: "校验",
+      d: "解析器保留干净通过的程序；裁判逐一对照需求稿检查",
     },
-    { t: "repair", d: "near-misses fixed by an LLM, listed defects only, rewrites rejected" },
-    { t: "retrain", d: "the survivors become the next training set" },
+    { t: "修复", d: "接近达标的由 LLM 修复，只处理列出的缺陷，拒绝整段重写" },
+    { t: "再训练", d: "存活者成为下一轮训练集" },
   ];
   return (
-    <Chart title="Self-distillation: generate, verify, retrain">
+    <Chart title="自蒸馏：生成、校验、再训练">
       <div style={{ position: "relative", padding: "14px 4px 44px" }}>
         <div
           style={{
@@ -449,7 +449,7 @@ export function DgLoop() {
             whiteSpace: "nowrap",
           }}
         >
-          each pass trains the model that writes the next batch
+          每一轮都在训练写出下一批程序的模型
         </span>
       </div>
     </Chart>
@@ -460,9 +460,9 @@ export function DgSpeedArc() {
   const max = Math.max(...SPEED_ARC.map((r) => r.secPerScreen));
   return (
     <Chart
-      title="Seconds per output, before and after supervised finetuning"
-      sub="Same 20 light briefs, one request at a time, same serving settings for both rows: vLLM, FP8, one A100."
-      note="The finetuned model writes longer outputs and needs about twice the denoising steps per token: it is committing real names and values where DiffusionGemma commits short, generic ones."
+      title="单次输出的秒数：监督微调前后"
+      sub="同样 20 份轻量需求稿，每次一个请求，两行服务配置相同：vLLM、FP8、单张 A100。"
+      note="微调后的模型写出更长的输出，且每个 Token 需要约两倍的去噪步数：它写出的是真实的名称与取值，而 DiffusionGemma 写出的又短又泛。"
     >
       <div className={s.rows}>
         {SPEED_ARC.map((r, i) => (
@@ -486,9 +486,9 @@ export function DgCrossLibrary() {
   ];
   return (
     <Chart
-      title="Valid outputs on the appless phone library"
-      sub={`${CROSS_LIBRARY.asks} asks written independently of every training file, one output each, counted valid when it parses clean: no schema errors, every name defined, at least three statements.`}
-      note="A different component library from the benchmark's, with its own signatures in the system prompt. None of these asks or outputs were trained on."
+      title="appless 手机组件库上的有效输出"
+      sub={`${CROSS_LIBRARY.asks} 条提问独立于所有训练文件编写，每条一次输出；解析干净即计为有效：无 schema 错误、所有名称已定义、至少三条语句。`}
+      note="组件库与基准所用不同，系统提示词中有它自己的签名。这些提问与输出均未参与训练。"
     >
       <div className={s.rows}>
         {rows.map((r) => (
@@ -512,22 +512,22 @@ export function DgErrorExample() {
     { code: 'header = CardHeader("Spending", "last 7 days")' },
     {
       code: 'total  = Heading("$24,180", "h9")',
-      note: "schema: h9 is not a heading level",
+      note: "schema：h9 不是有效的标题层级",
       kind: "grammar",
     },
     {
       code: 'chart  = AreaChart(days, [spend], "wavy")',
-      note: 'schema: "wavy" is not a curve type',
+      note: "schema：“wavy” 不是有效的曲线类型",
       kind: "grammar",
     },
     {
       code: 'footer = TextContent("Updated today")',
-      note: "wiring: defined, never attached to root",
+      note: "wiring：已定义，但从未挂载到根节点",
       kind: "wiring",
     },
     {
       code: "root   = Card([header, total, chart, summary])",
-      note: "wiring: summary is never defined",
+      note: "wiring：summary 从未被定义",
       kind: "wiring",
     },
   ];

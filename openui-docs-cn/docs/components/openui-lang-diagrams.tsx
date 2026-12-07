@@ -34,8 +34,8 @@ export function LangGlanceDiagram() {
   return (
     <DiagramFrame
       id={m}
-      title="OpenUI Lang at a glance"
-      description="Your frontend sends the user's message to your backend. Your backend adds the prompt generated from your component library and calls the model. The model writes OpenUI Lang, for example root = Stack([chart]). Your backend streams it to your frontend, where the Renderer turns each line into your components."
+      title="OpenUI Lang 一览"
+      description="前端把用户消息发送给后端。后端附加一份由你的组件库生成的提示词，然后调用模型。模型写出 OpenUI Lang，例如 root = Stack([chart])。后端把它流式传给前端，渲染器在那里把每一行转换成你的组件。"
       width={1020}
       height={400}
       minWidth={640}
@@ -46,8 +46,8 @@ export function LangGlanceDiagram() {
         width={230}
         height={210}
         icon={AppWindow}
-        title="Your frontend"
-        lines={["The Renderer turns", "each line into your", "components"]}
+        title="你的前端"
+        lines={["渲染器把每一行", "转换成", "你的组件"]}
       />
       <Node
         x={395}
@@ -55,8 +55,8 @@ export function LangGlanceDiagram() {
         width={230}
         height={210}
         icon={Server}
-        title="Your backend"
-        lines={["Adds the prompt", "made from your", "component library"]}
+        title="你的后端"
+        lines={["附加由你的", "组件库生成的", "提示词"]}
       />
       <Node
         x={780}
@@ -64,23 +64,23 @@ export function LangGlanceDiagram() {
         width={230}
         height={210}
         icon={Bot}
-        title="Model"
-        lines={["Writes OpenUI Lang", "with your components"]}
+        title="模型"
+        lines={["用你的组件", "编写 OpenUI Lang"]}
         highlight
       />
 
       <Arrow marker={m} x1={244} y1={110} x2={389} y2={110} />
       <Label x={317} y={98}>
-        Message
+        消息
       </Label>
       <Arrow marker={m} x1={391} y1={160} x2={246} y2={160} />
       <Label x={317} y={182}>
-        Stream
+        流式输出
       </Label>
 
       <Arrow marker={m} x1={629} y1={110} x2={774} y2={110} />
       <Label x={702} y={98}>
-        Prompt
+        提示词
       </Label>
       <Arrow marker={m} x1={776} y1={160} x2={631} y2={160} />
       <Label x={702} y={182}>
@@ -94,7 +94,7 @@ export function LangGlanceDiagram() {
         width={290}
         height={120}
         icon={FileCode}
-        title="Example output"
+        title="示例输出"
         code={["root = Stack([chart])", "chart = PieChart(...)"]}
       />
     </DiagramFrame>
@@ -109,8 +109,8 @@ export function GenerateExecuteDiagram() {
   return (
     <DiagramFrame
       id={m}
-      title="Generate once, then execute"
-      description="Generate runs once per request: the user's request goes to your backend, which sends the system prompt and tool specs to the model, and the model writes an OpenUI Lang program. Execute runs after generation, without the model: the Renderer parses the program and renders your components. When the user clicks or changes a $variable, the runtime calls your tools through the toolProvider and sends the rows back to the components."
+      title="生成一次，随后执行"
+      description="生成阶段每个请求只运行一次：用户请求发到你的后端，后端把系统提示词和工具规格发给模型，模型写出一个 OpenUI Lang 程序。执行阶段在生成之后运行，无需模型：渲染器解析该程序并渲染你的组件。当用户点击或修改某个 $variable 时，运行时通过 toolProvider 调用你的工具，并把数据行回传给组件。"
       width={1020}
       height={520}
       minWidth={680}
@@ -120,8 +120,8 @@ export function GenerateExecuteDiagram() {
         y={10}
         width={1000}
         height={210}
-        title="Generate"
-        tag="Once per request"
+        title="生成"
+        tag="每个请求一次"
         tagWidth={170}
         tagRight
       />
@@ -131,8 +131,8 @@ export function GenerateExecuteDiagram() {
         width={w}
         height={140}
         icon={MessageSquare}
-        title="Request"
-        lines={["The user asks", "for a UI"]}
+        title="请求"
+        lines={["用户请求", "一个界面"]}
       />
       <Node
         x={xs[1]}
@@ -140,8 +140,8 @@ export function GenerateExecuteDiagram() {
         width={w}
         height={140}
         icon={Server}
-        title="Your backend"
-        lines={["System prompt", "and tool specs"]}
+        title="你的后端"
+        lines={["系统提示词", "与工具规格"]}
       />
       <Node
         x={xs[2]}
@@ -149,8 +149,8 @@ export function GenerateExecuteDiagram() {
         width={w}
         height={140}
         icon={Bot}
-        title="Model"
-        lines={["Writes the", "program"]}
+        title="模型"
+        lines={["编写", "程序"]}
       />
       <Node
         x={xs[3]}
@@ -159,7 +159,7 @@ export function GenerateExecuteDiagram() {
         height={140}
         icon={FileCode}
         title="OpenUI Lang"
-        lines={["Layout, queries,", "and actions"]}
+        lines={["布局、查询", "与操作"]}
         highlight
       />
       {[0, 1, 2].map((i) => (
@@ -168,7 +168,7 @@ export function GenerateExecuteDiagram() {
 
       <PathArrow marker={m} d="M905 204 V250 H125 V331" />
       <Label x={515} y={242}>
-        Program
+        程序
       </Label>
 
       <Lane
@@ -176,8 +176,8 @@ export function GenerateExecuteDiagram() {
         y={280}
         width={1000}
         height={230}
-        title="Execute"
-        tag="Every click, no model"
+        title="执行"
+        tag="每次点击，无需模型"
         tagWidth={200}
         tagRight
       />
@@ -187,8 +187,8 @@ export function GenerateExecuteDiagram() {
         width={w}
         height={140}
         icon={FileSearch}
-        title="Renderer"
-        lines={["Parses the", "program"]}
+        title="渲染器"
+        lines={["解析", "程序"]}
       />
       <Node
         x={xs[1]}
@@ -196,8 +196,8 @@ export function GenerateExecuteDiagram() {
         width={w}
         height={140}
         icon={LayoutDashboard}
-        title="Components"
-        lines={["Your design", "system"]}
+        title="组件"
+        lines={["你的设计", "系统"]}
       />
       <Node
         x={xs[2]}
@@ -205,8 +205,8 @@ export function GenerateExecuteDiagram() {
         width={w}
         height={140}
         icon={Cpu}
-        title="Runtime"
-        lines={["Runs queries", "and actions"]}
+        title="运行时"
+        lines={["运行查询", "与操作"]}
       />
       <Node
         x={xs[3]}
@@ -214,31 +214,31 @@ export function GenerateExecuteDiagram() {
         width={w}
         height={140}
         icon={Wrench}
-        title="Your tools"
-        lines={["Function map", "or MCP"]}
+        title="你的工具"
+        lines={["函数映射", "或 MCP"]}
       />
 
       <Arrow marker={m} x1={xs[0] + w + 4} y1={405} x2={xs[1] - 6} y2={405} />
       <Label x={xs[0] + w + 40} y={393}>
-        Renders
+        渲染
       </Label>
 
       <Arrow marker={m} x1={xs[1] + w + 4} y1={385} x2={xs[2] - 6} y2={385} />
       <Label x={xs[1] + w + 40} y={373}>
-        Clicks
+        点击
       </Label>
       <Arrow marker={m} x1={xs[2] - 4} y1={425} x2={xs[1] + w + 6} y2={425} />
       <Label x={xs[1] + w + 40} y={447}>
-        Data
+        数据
       </Label>
 
       <Arrow marker={m} x1={xs[2] + w + 4} y1={385} x2={xs[3] - 6} y2={385} />
       <Label x={xs[2] + w + 40} y={373}>
-        Call
+        调用
       </Label>
       <Arrow marker={m} x1={xs[3] - 4} y1={425} x2={xs[2] + w + 6} y2={425} />
       <Label x={xs[2] + w + 40} y={447}>
-        Rows
+        行数据
       </Label>
     </DiagramFrame>
   );
@@ -250,8 +250,8 @@ export function ReactivityDiagram() {
   return (
     <DiagramFrame
       id={m}
-      title="How a $variable change spreads"
-      description="The user picks 30 days in a Select. The Select is bound to $days, which changes from 7 to 30. The TextContent that reads $days shows the new text. The Query that takes $days in its arguments fetches again with days 30, and the Chart that reads the Query's rows re-renders."
+      title="$variable 变化如何扩散"
+      description="用户在 Select 中选择 30 days。Select 绑定到 $days，$days 由 7 变为 30。读取 $days 的 TextContent 显示新文本。参数里用到 $days 的 Query 以 days 为 30 重新请求，读取 Query 行数据的 Chart 重新渲染。"
       width={1020}
       height={450}
       minWidth={640}
@@ -263,7 +263,7 @@ export function ReactivityDiagram() {
         height={150}
         icon={ListFilter}
         title="Select"
-        lines={["The user picks", '"30 days"']}
+        lines={["用户选择", '"30 天"']}
       />
       <Node
         x={370}
@@ -278,16 +278,16 @@ export function ReactivityDiagram() {
       />
       <Arrow marker={m} x1={294} y1={95} x2={364} y2={95} />
       <Label x={329} y={83}>
-        Sets
+        设置
       </Label>
 
       <Arrow marker={m} x1={500} y1={174} x2={500} y2={274} />
       <PathArrow marker={m} d="M500 222 H170 V274" />
       <Label x={335} y={212}>
-        Re-evaluates
+        重新求值
       </Label>
       <Label x={512} y={212} anchor="start">
-        Re-fetches
+        重新请求
       </Label>
 
       <Node
@@ -297,7 +297,7 @@ export function ReactivityDiagram() {
         height={150}
         icon={Type}
         title="TextContent"
-        lines={['"Showing last', '30 days"']}
+        lines={['"显示最近', '30 天"']}
       />
       <Node
         x={360}
@@ -306,7 +306,7 @@ export function ReactivityDiagram() {
         height={150}
         icon={Search}
         title="Query"
-        lines={["Fetches again with", '{days: "30"}']}
+        lines={["用以下参数再次请求", '{days: "30"}']}
       />
       <Node
         x={690}
@@ -315,11 +315,11 @@ export function ReactivityDiagram() {
         height={150}
         icon={LineChart}
         title="Chart"
-        lines={["Re-renders with", "the new rows"]}
+        lines={["用新的行数据", "重新渲染"]}
       />
       <Arrow marker={m} x1={644} y1={355} x2={684} y2={355} />
       <Label x={665} y={343}>
-        Rows
+        行数据
       </Label>
     </DiagramFrame>
   );
@@ -331,8 +331,8 @@ export function QueryFlowDiagram() {
   return (
     <DiagramFrame
       id={m}
-      title="How a Query reaches your tools"
-      description="The program declares tickets = Query(list_tickets). On load, or when an action runs it with @Run, the runtime evaluates the arguments and calls the tool through toolProvider. Your tools, a function map or an MCP server, return rows. The runtime passes the rows to the components that read them, such as a table and a chart."
+      title="Query 如何到达你的工具"
+      description="程序声明了 tickets = Query(list_tickets)。页面加载时，或某个操作以 @Run 运行它时，运行时对参数求值，并通过 toolProvider 调用工具。你的工具——一个函数映射或 MCP 服务器——返回数据行。运行时把这些行传给读取它们的组件，例如表格和图表。"
       width={1020}
       height={460}
       minWidth={640}
@@ -348,10 +348,10 @@ export function QueryFlowDiagram() {
       />
       <Arrow marker={m} x1={314} y1={110} x2={414} y2={110} />
       <Label x={364} y={84}>
-        On load
+        加载时
       </Label>
       <Label x={364} y={100}>
-        or @Run
+        或 @Run
       </Label>
 
       <Node
@@ -360,8 +360,8 @@ export function QueryFlowDiagram() {
         width={180}
         height={160}
         icon={Cpu}
-        title="Runtime"
-        lines={["Evaluates the", "arguments"]}
+        title="运行时"
+        lines={["对参数", "求值"]}
         highlight
       />
 
@@ -380,13 +380,13 @@ export function QueryFlowDiagram() {
         width={200}
         height={160}
         icon={Wrench}
-        title="Your tools"
-        lines={["Function map", "or MCP server"]}
+        title="你的工具"
+        lines={["函数映射", "或 MCP 服务器"]}
       />
 
       <Arrow marker={m} x1={510} y1={194} x2={510} y2={290} />
       <Label x={522} y={248} anchor="start">
-        Rows
+        行数据
       </Label>
 
       <Node
@@ -395,8 +395,8 @@ export function QueryFlowDiagram() {
         width={270}
         height={150}
         icon={LayoutDashboard}
-        title="Your components"
-        lines={["The table and chart", "re-render with the rows"]}
+        title="你的组件"
+        lines={["表格与图表", "用这些行重新渲染"]}
       />
     </DiagramFrame>
   );
@@ -408,21 +408,21 @@ export function MessageProtocolDiagram() {
   return (
     <DiagramFrame
       id={m}
-      title="Storing and reloading a message"
-      description="Save: the model streams a response, your app wraps it with buildMessage into ]]>openui: marker lines, and stores it. Reload: your app reads the stored message with parseMessage. The content goes to the Renderer, the context goes to your app, for example to restore form values, and no marker lines go to the model."
+      title="存储并重新加载一条消息"
+      description="保存：模型流式输出响应，你的应用用 buildMessage 把它包装成 ]]>openui: 标记行并存下来。重新加载：你的应用用 parseMessage 读取已存储的消息。内容交给渲染器，上下文交给你的应用（例如恢复表单值），标记行绝不会发给模型。"
       width={1020}
       height={540}
       minWidth={680}
     >
-      <Lane x={10} y={10} width={1000} height={200} title="Save" />
+      <Lane x={10} y={10} width={1000} height={200} title="保存" />
       <Node
         x={40}
         y={55}
         width={220}
         height={135}
         icon={Bot}
-        title="Model"
-        lines={["Streams the", "response"]}
+        title="模型"
+        lines={["流式输出", "响应"]}
       />
       <Node
         x={400}
@@ -431,7 +431,7 @@ export function MessageProtocolDiagram() {
         height={135}
         icon={FilePen}
         title="buildMessage"
-        lines={["Your app adds the", "]]>openui: lines"]}
+        lines={["你的应用添加", "]]>openui: 行"]}
         codeTitle
         highlight
       />
@@ -441,27 +441,27 @@ export function MessageProtocolDiagram() {
         width={220}
         height={135}
         icon={Database}
-        title="Storage"
-        lines={["Your database"]}
+        title="存储"
+        lines={["你的数据库"]}
       />
       <Arrow marker={m} x1={264} y1={122} x2={394} y2={122} />
       <Label x={329} y={110}>
-        Text
+        文本
       </Label>
       <Arrow marker={m} x1={624} y1={122} x2={754} y2={122} />
       <Label x={689} y={110}>
-        Message
+        消息
       </Label>
 
-      <Lane x={10} y={240} width={1000} height={290} title="Reload" />
+      <Lane x={10} y={240} width={1000} height={290} title="重新加载" />
       <Node
         x={40}
         y={315}
         width={180}
         height={150}
         icon={Database}
-        title="Storage"
-        lines={["Stored message"]}
+        title="存储"
+        lines={["已存储的消息"]}
       />
       <Node
         x={300}
@@ -470,13 +470,13 @@ export function MessageProtocolDiagram() {
         height={150}
         icon={FileSearch}
         title="parseMessage"
-        lines={["Your app splits", "the message"]}
+        lines={["你的应用拆分", "该消息"]}
         codeTitle
         highlight
       />
       <Arrow marker={m} x1={224} y1={390} x2={294} y2={390} />
       <Label x={259} y={378}>
-        Load
+        加载
       </Label>
 
       <RowNode
@@ -485,8 +485,8 @@ export function MessageProtocolDiagram() {
         width={310}
         height={64}
         icon={AppWindow}
-        title="Renderer"
-        line="Renders the content"
+        title="渲染器"
+        line="渲染内容"
       />
       <RowNode
         x={680}
@@ -494,8 +494,8 @@ export function MessageProtocolDiagram() {
         width={310}
         height={64}
         icon={Server}
-        title="Your app"
-        line="Restores form values"
+        title="你的应用"
+        line="恢复表单值"
       />
       <RowNode
         x={680}
@@ -503,20 +503,20 @@ export function MessageProtocolDiagram() {
         width={310}
         height={64}
         icon={Bot}
-        title="Model"
-        line="Never sees the markers"
+        title="模型"
+        line="绝不会看到标记行"
       />
       <Arrow marker={m} x1={504} y1={390} x2={674} y2={390} />
       <PathArrow marker={m} d="M560 390 V310 H674" />
       <PathArrow marker={m} d="M560 390 V470 H674" dashed />
       <Label x={620} y={302}>
-        Content
+        内容
       </Label>
       <Label x={620} y={382}>
-        Context
+        上下文
       </Label>
       <Label x={620} y={462}>
-        No markers
+        无标记行
       </Label>
     </DiagramFrame>
   );
@@ -528,8 +528,8 @@ export function IncrementalEditDiagram() {
   return (
     <DiagramFrame
       id={m}
-      title="Merging a patch by statement name"
-      description="The previous program has root, header, tickets, and tbl. The model's patch redefines root to include chart and adds chart. mergeStatements merges them by name: root is replaced, header, tickets, and tbl are kept, and chart is added."
+      title="按语句名称合并补丁"
+      description="原程序包含 root、header、tickets 和 tbl。模型的补丁把 root 重新定义为包含 chart，并新增 chart。mergeStatements 按名称合并它们：root 被替换，header、tickets 和 tbl 保留，chart 新增。"
       width={1020}
       height={350}
       minWidth={680}
@@ -540,7 +540,7 @@ export function IncrementalEditDiagram() {
         width={350}
         height={162}
         icon={FileCode}
-        title="Previous program"
+        title="原程序"
         code={[
           "root = Stack([header, tbl])",
           'header = CardHeader("Tickets")',
@@ -554,7 +554,7 @@ export function IncrementalEditDiagram() {
         width={350}
         height={114}
         icon={Bot}
-        title="Model patch"
+        title="模型补丁"
         code={["root = Stack([header, chart, tbl])", "chart = PieChart(...)"]}
         highlight
       />
@@ -565,7 +565,7 @@ export function IncrementalEditDiagram() {
         height={150}
         icon={GitMerge}
         title="mergeStatements"
-        lines={["Merges", "by name"]}
+        lines={["按名称", "合并"]}
         codeTitle
       />
       <PathArrow marker={m} d="M364 91 H385 V150 H404" />
@@ -578,13 +578,13 @@ export function IncrementalEditDiagram() {
         width={390}
         height={186}
         icon={FileCode}
-        title="Merged program"
+        title="合并后的程序"
         code={[
-          { text: "root = Stack([header, chart, tbl])", tag: "Replaced" },
-          { text: 'header = CardHeader("Tickets")', tag: "Kept" },
-          { text: "tickets = Query(...)", tag: "Kept" },
-          { text: "tbl = Table([...])", tag: "Kept" },
-          { text: "chart = PieChart(...)", tag: "Added" },
+          { text: "root = Stack([header, chart, tbl])", tag: "替换" },
+          { text: 'header = CardHeader("Tickets")', tag: "保留" },
+          { text: "tickets = Query(...)", tag: "保留" },
+          { text: "tbl = Table([...])", tag: "保留" },
+          { text: "chart = PieChart(...)", tag: "新增" },
         ]}
       />
     </DiagramFrame>

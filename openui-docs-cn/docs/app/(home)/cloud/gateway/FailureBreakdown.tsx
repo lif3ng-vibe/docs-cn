@@ -80,11 +80,11 @@ export function FailureBreakdown() {
               <span className={`${styles.mobileKey} ${fills[index]}`} aria-hidden="true" />
               <span className={styles.share}>{entry.share}%</span>
               <span className={styles.family}>
-                {entry.label === "Enum, type and argument errors" ? (
+                {entry.label === "枚举、类型与参数错误" ? (
                   <>
-                    Enum, type and
+                    枚举、类型与
                     <br />
-                    argument errors
+                    参数错误
                   </>
                 ) : (
                   entry.label

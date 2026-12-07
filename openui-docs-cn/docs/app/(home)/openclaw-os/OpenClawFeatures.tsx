@@ -18,33 +18,33 @@ import {
 const OPENCLAW_FEATURES: GridFeature[] = [
   {
     Icon: MagicWand,
-    title: "Generative UI",
-    description: "Build apps, dashboards, and artifacts on demand.",
+    title: "生成式 UI",
+    description: "按需构建应用、仪表盘与工件。",
   },
   {
     Icon: PushPin,
-    title: "Persistent apps",
-    description: "Apps stay in place and refresh with live data automatically.",
+    title: "持久化应用",
+    description: "应用保持在原位，并随实时数据自动刷新。",
   },
   {
     Icon: SquaresFour,
-    title: "Structured workspace",
-    description: "Agents, sessions, artifacts, and apps in one organized space.",
+    title: "结构化工作区",
+    description: "智能体、会话、工件与应用，同处一个有序空间。",
   },
   {
     Icon: Eye,
-    title: "Full visibility",
-    description: "Inspect tool calls, context, and agent actions in real time.",
+    title: "全程可见",
+    description: "实时查看工具调用、上下文与智能体动作。",
   },
   {
     Icon: SlidersHorizontal,
-    title: "Direct control",
-    description: "Permissions, schedules, and execution from one interface.",
+    title: "直接掌控",
+    description: "权限、计划与执行，集于同一界面。",
   },
   {
     Icon: Bell,
-    title: "Live notifications",
-    description: "Stay updated with cron jobs and agent notifications.",
+    title: "实时通知",
+    description: "借助定时任务（cron job）与智能体通知随时掌握动态。",
   },
 ];
 
@@ -54,7 +54,7 @@ export function OpenClawFeatures() {
       features={OPENCLAW_FEATURES}
       showHeader={false}
       showCompat={false}
-      header="A power-packed workspace for your OpenClaw agents, where you can generate apps for every use case."
+      header="一个为 OpenClaw 智能体打造的强力工作区，可为各种用例生成应用。"
       showBottomSeparator={false}
       fadeColumnLines
     />

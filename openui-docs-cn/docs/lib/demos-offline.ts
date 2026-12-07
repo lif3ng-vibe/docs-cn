@@ -7,7 +7,7 @@ import { DEMO_CREDITS_EXHAUSTED_CODE } from "@/lib/demo-credits";
    redeploy to bring them back. */
 
 export const DEMOS_PAUSED_MESSAGE =
-  "Hosted demos are temporarily offline. Thanks for your patience while we bring them back.";
+  "托管演示暂时离线。正在努力恢复，感谢你的耐心等待。";
 
 /** Inlined at build time, so it reads the same on the server and in the browser. */
 export const DEMOS_DISABLED = process.env.NEXT_PUBLIC_DEMOS_DISABLED === "1";

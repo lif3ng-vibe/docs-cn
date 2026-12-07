@@ -78,7 +78,7 @@ export function TweetEmbed({ id }: { id: string }) {
           a.href = `https://twitter.com/i/web/status/${idForTweet}`;
           a.target = "_blank";
           a.rel = "noopener noreferrer";
-          a.textContent = "View post on X";
+          a.textContent = "在 X 上查看这条帖子";
           p.append(a);
           slot.append(p);
         }
@@ -95,7 +95,7 @@ export function TweetEmbed({ id }: { id: string }) {
   if (!tweetId) {
     return (
       <p className="not-prose my-6 text-center text-sm text-fd-muted-foreground">
-        Invalid tweet URL or ID.
+        无效的推文 URL 或 ID。
       </p>
     );
   }

@@ -83,23 +83,22 @@ export function CompletionByDensity({
 
   return (
     <Chart
-      title="Structural validity by screen complexity"
+      title="不同复杂度屏幕下的结构有效性"
       sub={
         sub ??
-        "The more a brief asks for, the less every format delivers. OpenUI and A2UI track each other closely at every size; json-render falls fastest and furthest."
+        "需求稿要求越多，各格式的产出越少。OpenUI 与 A2UI 在每个规模上都彼此贴近；json-render 跌得最快也最深。"
       }
       note={
         note !== undefined ? (
           note
         ) : (
           <>
-            {BRIEFS} briefs in 5 bands (10/10/10/8/8). ~9 briefs each, so read the slope, not the
-            points. Pooled over{" "}
+            {BRIEFS} 份需求稿分为 5 档（10/10/10/8/8），每档约 9 份，请看斜率而非单点。汇总自{" "}
             {modelCount === MODELS.length
-              ? "all six models"
-              : `${modelCount} of ${MODELS.length} models`}{" "}
-            at 184 runs per model per format ({completionByDensity[LAST].runs}–
-            {completionByDensity[0].runs} runs per format per band).
+              ? "全部六个模型"
+              : `${MODELS.length} 个模型中的 ${modelCount} 个`}
+            ，每模型每格式 184 次生成（每档每格式 {completionByDensity[LAST].runs}–
+            {completionByDensity[0].runs} 次）。
           </>
         )
       }
@@ -115,7 +114,7 @@ export function CompletionByDensity({
           height={H}
           viewBox={`0 0 ${W} ${H}`}
           role="img"
-          aria-label="Structural validity falls for all three formats as briefs ask for more"
+          aria-label="随需求稿要求增多，三种格式的结构有效性均下降"
         >
           {vivid
             ? completionByDensity.map((r, i) => {
@@ -228,7 +227,7 @@ export function CompletionByDensity({
             </text>
           ))}
           <text x={PAD.left} y={PAD.top + PH + 46} fontSize="13" fill="var(--ink-muted)">
-            requirements per screen
+            每块屏幕的需求数
           </text>
         </svg>
         {hover ? (
@@ -241,10 +240,10 @@ export function CompletionByDensity({
           >
             <strong>
               {FORMATS.find((f) => f.id === hover.id)!.label} · {completionByDensity[hover.i].band}{" "}
-              requirements
+              项需求
             </strong>
-            {completionByDensity[hover.i][hover.id].toFixed(1)}% structurally valid ·{" "}
-            {completionByDensity[hover.i].runs} runs
+            结构有效性 {completionByDensity[hover.i][hover.id].toFixed(1)}% ·{" "}
+            {completionByDensity[hover.i].runs} 次生成
           </div>
         ) : null}
       </div>
@@ -257,18 +256,18 @@ export function CompletionByDensity({
               style={vivid ? { background: frontierHue[f.id] } : undefined}
               aria-hidden
             />
-            {f.label}:&nbsp;<span className={s.legendVal}>{finalValue(f.id).toFixed(0)}%</span>
+            {f.label}：&nbsp;<span className={s.legendVal}>{finalValue(f.id).toFixed(0)}%</span>
           </span>
         ))}
       </div>
-      <ChartDataDisclosure label="View complexity data">
+      <ChartDataDisclosure label="查看复杂度数据">
         <DataTable>
-          <caption>Structural validity by brief requirement count and generative UI format</caption>
+          <caption>按需求稿要求数与生成式 UI 格式统计的结构有效性</caption>
           <thead>
             <tr>
-              <th scope="col">Requirements per screen</th>
+              <th scope="col">每屏需求数</th>
               <th scope="col" data-numeric="true">
-                Runs
+                生成次数
               </th>
               {shownFormats.map((format) => (
                 <th key={format} scope="col" data-numeric="true">

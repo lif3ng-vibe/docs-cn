@@ -54,27 +54,27 @@ export function C1DocsDialog() {
         <Dialog.Overlay className="c1-docs-dialog-overlay" />
         <Dialog.Content className="c1-docs-dialog">
           <Dialog.Close asChild>
-            <button className="c1-docs-dialog-close" aria-label="Close dialog">
+            <button className="c1-docs-dialog-close" aria-label="关闭对话框">
               <X size={16} />
             </button>
           </Dialog.Close>
 
           <Dialog.Title asChild>
-            <h2>Looking for C1 by Thesys documentation?</h2>
+            <h2>在找 Thesys 的 C1 文档？</h2>
           </Dialog.Title>
           <Dialog.Description asChild>
             <p>
-              OpenUI Cloud is the successor to C1 by Thesys. C1 remains supported, and its
-              documentation is available in our <a href={LEGACY_DOCS_URL}>legacy archive</a>.
+              OpenUI Cloud 是 C1 by Thesys 的继任者。C1 仍在维护中，其文档已归档至我们的
+              <a href={LEGACY_DOCS_URL}>历史存档</a>。
             </p>
           </Dialog.Description>
 
           <div className="c1-docs-dialog-actions">
             <a className="c1-docs-dialog-secondary" href={LEGACY_DOCS_URL}>
-              View C1 Legacy Docs
+              查看 C1 历史文档
             </a>
             <Dialog.Close asChild>
-              <button className="c1-docs-dialog-primary">Continue to OpenUI Cloud Docs</button>
+              <button className="c1-docs-dialog-primary">继续前往 OpenUI Cloud 文档</button>
             </Dialog.Close>
           </div>
         </Dialog.Content>

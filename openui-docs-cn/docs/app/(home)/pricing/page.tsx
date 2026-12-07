@@ -21,48 +21,48 @@ export const metadata = createPageMetadata(page);
 const BILLING_DETAILS: GridFeature[] = [
   {
     icon: "chart",
-    title: "Pay only provider rates",
+    title: "只按供应商费率付费",
     description:
-      "Keep model spend predictable with zero token markup, or bring your existing provider keys.",
+      "零 Token 加价，让模型支出可预测；也可以自带已有的供应商密钥（BYOK）。",
   },
   {
     icon: "shield",
-    title: "Never pay extra for repair",
-    description: "Every validation and correction call is already included in your Gateway plan.",
+    title: "修复调用永不额外收费",
+    description: "每一次校验与修正调用都已包含在 Gateway 套餐内。",
   },
   {
     icon: "database",
-    title: "Keep requests private",
-    description: "Chat Completions requests use zero data retention by default.",
+    title: "请求保持私密",
+    description: "Chat Completions 请求默认采用零数据保留（zero data retention）。",
   },
 ];
 
 // Existing answers from the homepage and product FAQs; no new pricing policy.
 const PRICING_FAQS: MarketingFaq[] = [
   {
-    question: "Is OpenUI free and open source?",
+    question: "OpenUI 免费且开源吗？",
     answer: [
-      "Yes. OpenUI is fully open source and works with your own models, infrastructure, components, and design system.",
-      "OpenUI Gateway and OpenUI Observability are managed services for teams running Generative UI in production.",
+      "是的。OpenUI 完全开源，可以配合你自己的模型、基础设施、组件与设计系统使用。",
+      "OpenUI Gateway 与 OpenUI Observability 是面向在生产环境运行生成式 UI 的团队的托管服务。",
     ],
   },
   {
-    question: "Which model handles corrections, and are they billed separately?",
+    question: "修正由哪个模型处理？会单独计费吗？",
     answer: [
-      "Corrections use a dedicated model tuned for low latency, which we continue to improve. All correction calls are included in your plan and are not billed separately.",
+      "修正使用一个专为低延迟调优的专用模型，我们会持续改进它。所有修正调用都包含在你的套餐内，不单独计费。",
     ],
   },
   {
-    question: "What does OpenUI Observability cost?",
+    question: "OpenUI Observability 要花多少钱？",
     answer: [
-      "OpenUI Observability is free during early access. Pricing will be published before paid access begins.",
+      "OpenUI Observability 在抢先体验阶段免费，正式收费前会公布定价。",
     ],
   },
   {
-    question: "Do I need both Gateway and Observability?",
+    question: "Gateway 和 Observability 都需要吗？",
     answer: [
-      "No. They work independently.",
-      "We recommend using both. Gateway makes generated UI more reliable. Observability shows what users experienced and whether it worked.",
+      "不需要，二者可以独立使用。",
+      "我们建议两者搭配：Gateway 让生成的 UI 更可靠，Observability 则让你看到用户的真实体验，以及界面是否如预期工作。",
     ],
   },
 ];
@@ -86,18 +86,18 @@ export default function PricingPage() {
             align="left"
             title={
               <span className={`${heroStyles.titleBlock} ${styles.titleBlock}`}>
-                <span className={heroStyles.eyebrow}>Pricing</span>
+                <span className={heroStyles.eyebrow}>定价</span>
                 <span className={heroStyles.title}>
-                  Three ways
+                  三种方式
                   <br />
-                  to use OpenUI.
+                  使用 OpenUI。
                 </span>
               </span>
             }
             subtitle={
               <span className={heroStyles.subtitle}>
-                Start with the open-source framework. Add Gateway for reliable production use and
-                Observability to understand what your users experience.
+                从开源框架开始；再加上 Gateway 获得可靠的生产环境使用体验，用
+                Observability 了解用户的真实体验。
               </span>
             }
             smallSubtitle
@@ -120,26 +120,26 @@ export default function PricingPage() {
           >
             <div className={layout.sectionLockup}>
               <div className={styles.productLead}>
-                <ProductLabel name="OpenUI" tag="Open source" />
+                <ProductLabel name="OpenUI" tag="开源" />
                 <h2 id="open-source-title" className={layout.heading}>
-                  Generative UI,
+                  生成式 UI，
                   <br />
-                  free by design.
+                  生而免费。
                 </h2>
                 <BevelButton
                   href="/docs/openui-lang"
                   variant="primary"
-                  label="Get started"
+                  label="快速开始"
                   badge={<ArrowRight size={16} />}
                 />
               </div>
               <div className={styles.productSupport}>
                 <p className={layout.lead}>
-                  Build agent-driven interfaces with any model, backend framework, client, or design
-                  system. Run it wherever you want with no usage limits from us.
+                  用任意模型、后端框架、客户端或设计系统构建智能体驱动的界面；想部署在哪里都可以，
+                  我们不设使用限制。
                 </p>
                 <ProductChips
-                  points={["Open source forever", "Self-host anywhere", "Bring your whole stack"]}
+                  points={["永远开源", "随处自托管", "带上你的整套技术栈"]}
                 />
               </div>
             </div>
@@ -154,17 +154,17 @@ export default function PricingPage() {
             <div className={styles.productLead}>
               <ProductLabel name="OpenUI" tag="Gateway" />
               <h2 id="gateway-plans" className={`${layout.heading} ${styles.gatewayTitle}`}>
-                Reliability for production
+                为生产环境的生成式 UI
                 <br />
-                Generative UI.
+                提供可靠性。
               </h2>
             </div>
             <div className={styles.supporting}>
               <p className={layout.lead}>
-                Ship Generative UI your users can trust. Gateway repairs invalid output, keeps
-                requests moving through provider outages, and shows where usage and spend go.
+                交付用户可以信赖的生成式 UI。Gateway 修复无效输出，在供应商故障期间让请求继续
+                畅通，并展示用量与支出的去向。
               </p>
-              <p className={styles.priceNote}>From $0 per month</p>
+              <p className={styles.priceNote}>每月 $0 起</p>
             </div>
           </div>
 
@@ -185,8 +185,8 @@ export default function PricingPage() {
             />
           </div>
           <p className={styles.freeModelNote}>
-            API calls are included in each plan. LLM tokens are billed separately at provider rates.
-            Annual billing saves up to 20%. Free models have zero LLM cost.
+            每个套餐均包含 API 调用。LLM Token 按供应商费率单独计费。按年付费最多可省
+            20%。免费模型零 LLM 成本。
           </p>
         </section>
 
@@ -200,22 +200,21 @@ export default function PricingPage() {
               <div className={styles.productLead}>
                 <ProductLabel name="OpenUI" tag="Observability" />
                 <h2 id="observability-pricing-title" className={layout.heading}>
-                  Free while in early access.
+                  抢先体验期间免费。
                 </h2>
                 <BevelButton
                   href="/cloud/observability"
                   variant="primary"
-                  label="Join waitlist"
+                  label="加入等候名单"
                   badge={<ArrowRight size={16} />}
                 />
               </div>
               <div className={styles.productSupport}>
                 <p className={layout.lead}>
-                  See what users saw, find the sessions worth opening, and turn problematic
-                  responses into feedback and evals.
+                  看到用户所见，找出值得打开的会话，把有问题的响应转化为反馈与评估。
                 </p>
                 <ProductChips
-                  points={["Session replay", "AI-assisted triage", "Feedback into evals"]}
+                  points={["会话回放", "AI 辅助分诊", "反馈沉淀为评估集"]}
                 />
               </div>
             </div>

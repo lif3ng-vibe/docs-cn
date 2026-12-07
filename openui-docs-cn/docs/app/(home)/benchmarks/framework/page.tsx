@@ -68,60 +68,59 @@ export default function FrameworkBenchmarkPage() {
         }}
       />
       <BenchmarkDetailPage
-        eyebrow="Generative UI benchmark · Frameworks"
-        title="Generative UI framework benchmark"
-        description="How do OpenUI, Google A2UI, and Vercel json-render compare under the same briefs and generation condition?"
+        eyebrow="生成式 UI 基准 · 框架"
+        title="生成式 UI 框架基准"
+        description="在相同的需求稿与生成条件下，OpenUI、Google A2UI 与 Vercel json-render 表现如何？"
         sections={[
-          { id: "answer", label: "What this answers" },
-          { id: "summary", label: "Format summary" },
-          { id: "results", label: "Results by model" },
-          { id: "condition", label: "Controlled condition" },
-          { id: "downloads", label: "Agent-readable data" },
+          { id: "answer", label: "本基准回答什么" },
+          { id: "summary", label: "格式总览" },
+          { id: "results", label: "分模型结果" },
+          { id: "condition", label: "受控条件" },
+          { id: "downloads", label: "智能体可读数据" },
         ]}
-        sibling={{ href: "/benchmarks/language", label: "Language/model benchmark" }}
+        sibling={{ href: "/benchmarks/language", label: "语言/模型基准" }}
         downloads={[
-          { href: "/docs-cn/openui/benchmarks/framework/agent.md", label: "Agent Markdown" },
+          { href: "/docs-cn/openui/benchmarks/framework/agent.md", label: "智能体 Markdown" },
           { href: "/docs-cn/openui/benchmarks/framework/data.json", label: "JSON" },
           { href: "/docs-cn/openui/benchmarks/framework/data.csv", label: "CSV" },
-          { href: LINKS.rawData, label: "Published raw results", external: true },
-          { href: "/docs-cn/openui/benchmarks/data.json", label: "Combined dataset" },
+          { href: LINKS.rawData, label: "已发布的原始结果", external: true },
+          { href: "/docs-cn/openui/benchmarks/data.json", label: "合并数据集" },
         ]}
       >
         <section id="answer" aria-labelledby="answer-heading">
-          <h2 id="answer-heading">What this benchmark answers</h2>
+          <h2 id="answer-heading">本基准回答什么</h2>
           <p>
-            This is a controlled comparison of three generative UI formats: OpenUI, Google A2UI, and
-            Vercel json-render. It covers {MODELS.length} models, {BRIEFS} briefs, and four
-            generations per brief: {RUNS_PER_FORMAT.toLocaleString("en-US")} runs per format and{" "}
-            {RUNS_TOTAL.toLocaleString("en-US")} scored runs in total.
+            这是对三种生成式 UI 格式的受控对比：OpenUI、Google A2UI 与 Vercel json-render。覆盖{" "}
+            {MODELS.length} 个模型、{BRIEFS} 份界面需求稿，每份需求稿生成 4 次：每种格式{" "}
+            {RUNS_PER_FORMAT.toLocaleString("en-US")} 次生成，总计{" "}
+            {RUNS_TOTAL.toLocaleString("en-US")} 次评分。
           </p>
           <p>
-            Structural validity and render success are separate. A generation can put something on
-            screen while still failing the complete structural checks.
+            结构有效性与渲染成功是两个独立指标。一次生成可能已经在屏幕上呈现出内容，却仍未能通过完整的结构检查。
           </p>
         </section>
 
         <section id="summary" aria-labelledby="summary-heading">
-          <h2 id="summary-heading">Format summary</h2>
+          <h2 id="summary-heading">格式总览</h2>
           <div className="not-prose overflow-x-auto">
             <table className="w-full min-w-[680px] border-collapse text-left text-sm">
-              <caption className="sr-only">Summary results for each generative UI format</caption>
+              <caption className="sr-only">各生成式 UI 格式的汇总结果</caption>
               <thead>
                 <tr className="border-b border-[color:var(--home-hairline)]">
                   <th scope="col" className="py-3 pr-5 font-medium">
-                    Format
+                    格式
                   </th>
                   <th scope="col" className="py-3 pr-5 text-right font-medium">
-                    Structural validity
+                    结构有效性
                   </th>
                   <th scope="col" className="py-3 pr-5 text-right font-medium">
-                    Render success
+                    渲染成功
                   </th>
                   <th scope="col" className="py-3 pr-5 text-right font-medium">
-                    Blank screens
+                    空白屏幕
                   </th>
                   <th scope="col" className="py-3 text-right font-medium">
-                    Runs
+                    生成次数
                   </th>
                 </tr>
               </thead>
@@ -149,31 +148,31 @@ export default function FrameworkBenchmarkPage() {
         </section>
 
         <section id="results" aria-labelledby="results-heading">
-          <h2 id="results-heading">Results by model and format</h2>
+          <h2 id="results-heading">分模型与格式的结果</h2>
           <div className="not-prose overflow-x-auto">
             <table className="w-full min-w-[800px] border-collapse text-left text-sm">
               <caption className="sr-only">
-                Structural validity, render success, and cost by model and format
+                按模型与格式统计的结构有效性、渲染成功与成本
               </caption>
               <thead>
                 <tr className="border-b border-[color:var(--home-hairline)]">
                   <th scope="col" className="py-3 pr-5 font-medium">
-                    Model
+                    模型
                   </th>
                   <th scope="col" className="py-3 pr-5 font-medium">
-                    Format
+                    格式
                   </th>
                   <th scope="col" className="py-3 pr-5 text-right font-medium">
-                    Valid runs
+                    有效生成
                   </th>
                   <th scope="col" className="py-3 pr-5 text-right font-medium">
-                    Validity
+                    有效性
                   </th>
                   <th scope="col" className="py-3 pr-5 text-right font-medium">
-                    Render success
+                    渲染成功
                   </th>
                   <th scope="col" className="py-3 text-right font-medium">
-                    Cost / 46 screens
+                    成本 / 46 块屏幕
                   </th>
                 </tr>
               </thead>
@@ -198,7 +197,7 @@ export default function FrameworkBenchmarkPage() {
                     </td>
                     <td className="py-3 text-right tabular-nums">
                       {row.cost_per_46_screen_pass_usd === null
-                        ? "Not available"
+                        ? "暂无数据"
                         : `$${row.cost_per_46_screen_pass_usd.toFixed(2)}`}
                     </td>
                   </tr>
@@ -209,22 +208,19 @@ export default function FrameworkBenchmarkPage() {
         </section>
 
         <section id="condition" aria-labelledby="condition-heading">
-          <h2 id="condition-heading">Controlled condition</h2>
+          <h2 id="condition-heading">受控条件</h2>
           <ul>
-            <li>One shared catalog of 70 equivalent components.</li>
-            <li>Each format uses the prompt generated by its own SDK.</li>
-            <li>The same two worked examples are carried by all three prompts.</li>
-            <li>Four generations per brief and a 16,384-token output ceiling.</li>
-            <li>Temperature 0.7 where supported, with minimal or no reasoning.</li>
-            <li>
-              Each SDK&rsquo;s shipped validation plus one identical shared completeness layer and
-              component-count floor.
-            </li>
+            <li>共用一份包含 70 个等价组件的目录。</li>
+            <li>每种格式使用由其自带 SDK 生成的提示词。</li>
+            <li>三份提示词都携带相同的两个完整示例。</li>
+            <li>每份需求稿生成 4 次，输出上限 16,384 Token。</li>
+            <li>支持的模型使用 temperature 0.7，推理保持最低或关闭。</li>
+            <li>各 SDK 自带的校验，外加一层完全相同的共享完整性检查与组件数量下限。</li>
           </ul>
           <p>
-            Every row is scored by one build of the shipped OpenUI parser, lang-core 0.2.16. See the
+            每一行都由同一个构建的 OpenUI 自带解析器（lang-core 0.2.16）评分。详见
             {` `}
-            <a href="/docs-cn/openui/benchmarks/methodology">complete methodology and reproduction steps</a>.
+            <a href="/docs-cn/openui/benchmarks/methodology">完整评测方法与复现步骤</a>。
           </p>
         </section>
       </BenchmarkDetailPage>

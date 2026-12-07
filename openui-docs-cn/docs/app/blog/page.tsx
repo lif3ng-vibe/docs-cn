@@ -27,7 +27,7 @@ const COMMUNITY_CARDS: BlogCardData[] = [
     date: "2026-05-16",
     featured: false,
     external: true,
-    tag: "Community",
+    tag: "社区",
     image: "/docs-cn/openui/images/blog/community-japan.png",
   },
   {
@@ -37,7 +37,7 @@ const COMMUNITY_CARDS: BlogCardData[] = [
     date: "2026-07-08",
     featured: false,
     external: true,
-    tag: "Community",
+    tag: "社区",
     image: "/docs-cn/openui/images/blog/community-note.jpg",
   },
   {
@@ -47,7 +47,7 @@ const COMMUNITY_CARDS: BlogCardData[] = [
     date: "2026-06-26",
     featured: false,
     external: true,
-    tag: "Community",
+    tag: "社区",
     image: "/docs-cn/openui/images/blog/community-zenn.jpg",
   },
   {
@@ -57,7 +57,7 @@ const COMMUNITY_CARDS: BlogCardData[] = [
     date: "2026-06-25",
     featured: false,
     external: true,
-    tag: "Community",
+    tag: "社区",
     image: "/docs-cn/openui/images/blog/community-ai-heartland.jpg",
   },
   {
@@ -67,13 +67,13 @@ const COMMUNITY_CARDS: BlogCardData[] = [
     date: "2026-06-12",
     featured: false,
     external: true,
-    tag: "Community",
+    tag: "社区",
     image: "/docs-cn/openui/images/blog/community-oodle.jpg",
   },
 ];
 
 function formatDate(date: string | Date) {
-  return new Date(date).toLocaleDateString("en-US", {
+  return new Date(date).toLocaleDateString("zh-CN", {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -195,9 +195,9 @@ function RegularCard({ card }: { card: BlogCardData }) {
 }
 
 export const metadata: Metadata = {
-  title: "Generative UI blog",
+  title: "生成式 UI 博客",
   description:
-    "Articles on Generative UI from the OpenUI team: OpenUI Lang, agent interfaces, benchmarks, and building apps that respond with UI.",
+    "来自 OpenUI 团队的生成式 UI（generative UI）文章：OpenUI Lang、智能体界面、基准测试，以及构建以 UI 回应用户的应用。",
 };
 
 export default function BlogIndex() {
@@ -211,7 +211,7 @@ export default function BlogIndex() {
       date: post.data.date,
       featured: Boolean(post.data.featured),
       external: false,
-      tag: post.data.featured ? "Featured" : undefined,
+      tag: post.data.featured ? "精选" : undefined,
       image: slug ? `/docs-cn/openui/images/blog/${slug}.png` : undefined, // 中文镜像：原生 <img> 需手动补前缀
     };
   });
@@ -234,7 +234,7 @@ export default function BlogIndex() {
                 OpenUI <PageHeroAccent>Library</PageHeroAccent>
               </>
             }
-            subtitle="Product updates, deep dives, and notes on building generative UI with OpenUI."
+            subtitle="产品更新、深度解析，以及用 OpenUI 构建生成式 UI 的实践笔记。"
             smallSubtitle
           />
         </div>
@@ -252,7 +252,7 @@ export default function BlogIndex() {
               </div>
             </div>
 
-            <h2 className={`${TITLE_CLASS} mt-20 mb-6 max-md:mt-12`}>From the community</h2>
+            <h2 className={`${TITLE_CLASS} mt-20 mb-6 max-md:mt-12`}>来自社区</h2>
             <div className="grid grid-cols-1 gap-5 auto-rows-fr md:grid-cols-2">
               {communityCards.map((card) => (
                 <RegularCard key={card.href} card={card} />

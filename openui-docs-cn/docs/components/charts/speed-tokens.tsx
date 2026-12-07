@@ -13,16 +13,16 @@ export function SpeedTokens({ note }: { note?: React.ReactNode | null } = {}) {
   const max = Math.max(...FORMAT_ORDER.map(secs));
   return (
     <Chart
-      title="Time to stream a screen"
-      sub="Mean output per screen, decoded at 50 tokens per second."
+      title="流式输出一块屏幕的耗时"
+      sub="每块屏幕的平均输出量，按每秒 50 个 Token 的解码速度折算。"
       note={
         note !== undefined ? (
           note
         ) : (
           <>
-            Derived, not wall-clock: mean output over {tokens.outputBasis.runs.toLocaleString()}
-            &#32;scored runs, at a fixed {DECODE_TPS}
-            &#32;tokens/second decode rate.
+            推算值而非实测时钟：全部 {tokens.outputBasis.runs.toLocaleString()}
+            &#32;次评分运行的平均输出，按固定的 {DECODE_TPS}
+            &#32;Token/秒解码速率折算。
           </>
         )
       }
@@ -35,7 +35,7 @@ export function SpeedTokens({ note }: { note?: React.ReactNode | null } = {}) {
             <Row
               key={id}
               label={f.label}
-              tip={`${f.label}: ${out.toLocaleString()} output tokens ≈ ${Math.round(out / DECODE_TPS)}s per screen at ${DECODE_TPS} tok/s`}
+              tip={`${f.label}：${out.toLocaleString()} 输出 Token ≈ 每屏约 ${Math.round(out / DECODE_TPS)} 秒（${DECODE_TPS} tok/s）`}
             >
               <span className={s.barSlot}>
                 <span
@@ -70,22 +70,22 @@ export function SpeedTokens({ note }: { note?: React.ReactNode | null } = {}) {
           );
         })}
       </div>
-      <ChartDataDisclosure label="View streaming data">
+      <ChartDataDisclosure label="查看流式数据">
         <DataTable>
           <caption>
-            Estimated streaming time from mean output tokens at 50 tokens per second
+            按每秒 50 Token 从平均输出 Token 数估算的流式时间
           </caption>
           <thead>
             <tr>
-              <th scope="col">Format</th>
+              <th scope="col">格式</th>
               <th scope="col" data-numeric="true">
-                Mean output tokens
+                平均输出 Token
               </th>
               <th scope="col" data-numeric="true">
-                Decode rate
+                解码速率
               </th>
               <th scope="col" data-numeric="true">
-                Estimated seconds
+                估算秒数
               </th>
             </tr>
           </thead>

@@ -52,38 +52,38 @@ function createVideoIllustration(src: string) {
 const AGENT_STEPS: StepsAccordionItem[] = [
   {
     number: 1,
-    title: "Analytics",
+    title: "数据分析",
     description:
-      "Help users move from raw data to dashboards, insights, and decision-ready reports.",
+      "帮用户从原始数据直达仪表盘、洞察与可用于决策的报告。",
     details: [],
     Illustration: createVideoIllustration("/docs-cn/openui/agent-interface/hostpog.mp4"),
   },
   {
     number: 2,
-    title: "CRM / Sales",
-    description: "Help teams turn account context into QBRs, follow-ups, and revenue actions.",
+    title: "CRM / 销售",
+    description: "帮团队把客户背景转化为 QBR、跟进事项与营收行动。",
     details: [],
     Illustration: createVideoIllustration("/docs-cn/openui/agent-interface/Play.mp4"),
   },
   {
     number: 3,
-    title: "Customer support",
+    title: "客户支持",
     description:
-      "Help support teams resolve issues faster with guided answers, actions, and workflows.",
+      "用引导式回答、操作与工作流，帮支持团队更快解决问题。",
     details: [],
     Illustration: createVideoIllustration("/docs-cn/openui/agent-interface/tendesk.mp4"),
   },
   {
     number: 4,
-    title: "DevTools",
-    description: "Help developers move from logs and errors to explanations, fixes, and workflows.",
+    title: "开发者工具",
+    description: "帮开发者从日志与报错直达解释、修复与工作流。",
     details: [],
     Illustration: createVideoIllustration("/docs-cn/openui/agent-interface/Fixpanel.mp4"),
   },
   {
     number: 5,
-    title: "Project management",
-    description: "Help teams turn scattered work into plans, summaries, blockers, and next steps.",
+    title: "项目管理",
+    description: "帮团队把零散工作整理成计划、摘要、阻塞点与下一步。",
     details: [],
     Illustration: createVideoIllustration("/docs-cn/openui/agent-interface/Linea.mp4"),
   },

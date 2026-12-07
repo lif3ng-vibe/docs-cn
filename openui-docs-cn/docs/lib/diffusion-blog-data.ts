@@ -26,7 +26,7 @@ export const SCATTER: ScatterPoint[] = [
   { id: "lfm", label: "LFM 2.5 2.6B", score: 3.3, params: 2.6 },
 ];
 
-export const FRONTIER_BAND = { lo: 90, hi: 99.5, label: "frontier models, open and closed" };
+export const FRONTIER_BAND = { lo: 90, hi: 99.5, label: "前沿模型（开源与闭源）" };
 
 export type Stage = {
   id: string;
@@ -53,7 +53,7 @@ export const STAGES: Stage[] = [
   },
   {
     id: "sft",
-    label: "after supervised finetuning",
+    label: "监督微调后",
     complete: 53,
     schema: 292,
     unresolved: 55,
@@ -80,13 +80,13 @@ export const SPEED_ARC = [
     id: "base",
     label: "DiffusionGemma",
     secPerScreen: 1.6,
-    note: "short outputs, 22 tokens per statement",
+    note: "输出偏短，每条语句 22 个 token",
   },
   {
     id: "sft",
-    label: "after supervised finetuning",
+    label: "监督微调后",
     secPerScreen: 4.3,
-    note: "32 tokens per statement, about twice the denoising steps per token",
+    note: "每条语句 32 个 token，每个 token 的去噪步数约为前者两倍",
   },
 ];
 

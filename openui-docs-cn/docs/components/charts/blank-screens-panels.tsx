@@ -42,8 +42,8 @@ export function BlankScreensPanels({
 
   return (
     <Chart
-      title="Render rate"
-      sub="Runs that rendered against runs that came back blank, out of 184 per model."
+      title="渲染成功率"
+      sub="每个模型 184 次生成中，渲染成功与返回空白的次数对比。"
     >
       <div className={s.panelGrid}>
         {shownFormats.map((f) => {
@@ -67,7 +67,7 @@ export function BlankScreensPanels({
                     <div
                       key={m.id}
                       className={`${s.colCell} ${s.tip} ${ghost ? s.colCellGhost : ""}`}
-                      data-tip={`${formatLabel(f)} · ${fullName(m)}: ${v.toFixed(1)}% rendered, ${blanks} blank of ${runsFor(m.id)}`}
+                      data-tip={`${formatLabel(f)} · ${fullName(m)}：渲染成功 ${v.toFixed(1)}%，${runsFor(m.id)} 次中 ${blanks} 次空白`}
                     >
                       {/* the space above the bar is the blank share: filled and
                           counted, rather than left as an empty gap */}
@@ -123,17 +123,17 @@ export function BlankScreensPanels({
           );
         })}
       </div>
-      <div className={`${s.legend} ${s.legendCenter}`} aria-label="Segment key">
+      <div className={`${s.legend} ${s.legendCenter}`} aria-label="分段图例">
         <span className={s.key}>
           <span className={`${s.dot} ${s.dotComplete}`} aria-hidden />
-          Rendered
+          已渲染
         </span>
         <span className={s.key}>
           <span className={`${s.dot} ${s.dotTop}`} aria-hidden />
-          Came back blank
+          返回空白
         </span>
       </div>
-      <div className={`${s.legend} ${s.legendCenter}`} aria-label="Model key">
+      <div className={`${s.legend} ${s.legendCenter}`} aria-label="模型图例">
         {MODELS.map((m) => (
           <span key={m.id} className={s.key}>
             <Mark id={m.mark} />
@@ -141,21 +141,21 @@ export function BlankScreensPanels({
           </span>
         ))}
       </div>
-      <ChartDataDisclosure label="View render data">
+      <ChartDataDisclosure label="查看渲染数据">
         <DataTable>
-          <caption>Rendered and blank runs for every model and generative UI format</caption>
+          <caption>各模型与各生成式 UI 格式的渲染成功与空白次数</caption>
           <thead>
             <tr>
-              <th scope="col">Model</th>
-              <th scope="col">Format</th>
+              <th scope="col">模型</th>
+              <th scope="col">格式</th>
               <th scope="col" data-numeric="true">
-                Rendered
+                渲染成功
               </th>
               <th scope="col" data-numeric="true">
-                Blank
+                空白
               </th>
               <th scope="col" data-numeric="true">
-                Render rate
+                渲染成功率
               </th>
             </tr>
           </thead>

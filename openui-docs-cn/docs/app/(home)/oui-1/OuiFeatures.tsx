@@ -65,7 +65,7 @@ function BenchmarkChart() {
       className={styles.chart}
       viewBox="0 0 384 280"
       role="img"
-      aria-label={`Generative UI Benchmark: the base model scores ${base.score}%, OUI-1 scores ${hero.score}%.`}
+      aria-label={`生成式 UI 基准（Generative UI Benchmark）：基座模型得分为 ${base.score}%，OUI-1 得分为 ${hero.score}%。`}
     >
       <defs>
         <linearGradient id="oui-bench-rise" x1="0" y1="0" x2="0" y2="1">
@@ -77,7 +77,7 @@ function BenchmarkChart() {
       <path className={styles.chartCurve} d={curve} />
       <circle className={styles.chartDot} cx={from.x} cy={from.y} r="4" />
       <text className={styles.chartLabel} x={from.x} y={from.y + 24} fontSize="12">
-        Base model · {base.score}%
+        基座模型 · {base.score}%
       </text>
       <circle className={styles.chartHeroHalo} cx={to.x} cy={to.y} r="12" />
       <circle className={styles.chartHero} cx={to.x} cy={to.y} r="5" />
@@ -141,39 +141,39 @@ export function OuiFeatures() {
     <IllustratedFeatures>
       <IllustratedFeature
         span="half"
-        title="Streams as it generates"
-        description="Screens start appearing before generation finishes."
+        title="边生成边流式输出"
+        description="生成尚未结束，界面就已开始出现。"
       >
         <DeviceScene />
       </IllustratedFeature>
       <IllustratedFeature
         span="half"
-        title="Up to 500 tokens/sec"
-        description="Ultra-fast generation for responsive interfaces."
+        title="最高 500 Token/秒"
+        description="极速生成，界面响应毫不迟滞。"
       >
         <PipelineIllustration />
       </IllustratedFeature>
       <IllustratedFeature
         span="third"
         shader={false}
-        title="71.7% benchmark score"
-        description="5.5× its base model’s score on the Generative UI Benchmark."
+        title="基准测试得分 71.7%"
+        description="在生成式 UI 基准（Generative UI Benchmark）上是基座模型得分的 5.5 倍。"
       >
         <BenchmarkChart />
       </IllustratedFeature>
       <IllustratedFeature
         span="third"
         shader={false}
-        title="4B active parameters"
-        description="A compact model purpose-built for Generative UI."
+        title="4B 激活参数"
+        description="一个专为生成式 UI 打造的紧凑模型。"
       >
         <ParamsIllustration />
       </IllustratedFeature>
       <IllustratedFeature
         span="third"
         shader={false}
-        title="Runs on consumer hardware"
-        description="Bring interface generation onto your own hardware."
+        title="消费级硬件即可运行"
+        description="把界面生成搬到自己的硬件上。"
       >
         <HardwareIllustration />
       </IllustratedFeature>

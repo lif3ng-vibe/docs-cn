@@ -27,11 +27,11 @@ export default function OpenClawOSPage() {
           }
           subtitle={
             <>
-              The Default workspace for{" "}
+              OpenClaw{" "}
               <span className={heroStyles.subtitleLogoTile} aria-hidden="true">
-                <img src="/docs-cn/openui/openclaw-dark.svg" alt="OpenClaw logo" />
+                <img src="/docs-cn/openui/openclaw-dark.svg" alt="OpenClaw 标志" />
               </span>
-              OpenClaw.
+               的默认工作区。
             </>
           }
           command={INSTALL_COMMAND}
@@ -41,12 +41,12 @@ export default function OpenClawOSPage() {
           align="left"
           desktopPreviewImage="/docs-cn/openui/openclaw-os/hero-light.webp"
           desktopPreviewImageDark="/docs-cn/openui/openclaw-os/hero-dark.webp"
-          desktopPreviewImageAlt="OpenClaw OS workspace"
+          desktopPreviewImageAlt="OpenClaw OS 工作区"
           desktopPreviewImageWidth={1568}
           desktopPreviewImageHeight={940}
           mobilePreviewImage="/docs-cn/openui/openclaw-os/hero-light.webp"
           mobilePreviewImageDark="/docs-cn/openui/openclaw-os/hero-dark.webp"
-          mobilePreviewImageAlt="OpenClaw OS workspace"
+          mobilePreviewImageAlt="OpenClaw OS 工作区"
           mobilePreviewImageWidth={1568}
           mobilePreviewImageHeight={940}
           smallSubtitle
@@ -59,30 +59,30 @@ export default function OpenClawOSPage() {
         <div className={styles.contentShell}>
           <OpenClawFeatures />
           <PossibilitiesSection
-            title="Generate an app for that..."
-            tagline="With OpenClaw OS, any use case becomes a working app, instantly generated and always updated with live data."
+            title="有什么场景，就生成一个应用……"
+            tagline="有了 OpenClaw OS，任何用例都能变成一个可用的应用——即时生成，并始终以实时数据保持更新。"
             cards={[
               {
-                titlePrefix: "An app to",
-                title: "track company sales.",
+                titlePrefix: "一个应用，",
+                title: "追踪公司销量。",
                 lightImage: "/docs-cn/openui/business-health-light.png",
                 darkImage: "/docs-cn/openui/business-health-dark.png",
               },
               {
-                titlePrefix: "An app to",
-                title: "monitor sprint progress.",
+                titlePrefix: "一个应用，",
+                title: "监控迭代进度。",
                 lightImage: "/docs-cn/openui/engineering-board-light.png",
                 darkImage: "/docs-cn/openui/engineering-board-dark.png",
               },
               {
-                titlePrefix: "An app to",
-                title: "observe social media.",
+                titlePrefix: "一个应用，",
+                title: "观察社交媒体动态。",
                 lightImage: "/docs-cn/openui/marketing-dashboard-light.png",
                 darkImage: "/docs-cn/openui/marketing-dashboard-dark.png",
               },
               {
-                titlePrefix: "An app to",
-                title: "track stock market.",
+                titlePrefix: "一个应用，",
+                title: "追踪股市行情。",
                 lightImage: "/docs-cn/openui/stocks-tracker-light.png",
                 darkImage: "/docs-cn/openui/stocks-tracker-dark.png",
               },

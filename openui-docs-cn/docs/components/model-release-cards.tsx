@@ -4,7 +4,7 @@ import styles from "./model-release-cards.module.css";
 
 export function ModelReleaseCards() {
   return (
-    <section className={styles.grid} aria-label="OUI-1 release resources">
+    <section className={styles.grid} aria-label="OUI-1 发布资源">
       <a
         className={`${styles.card} ${styles.primary}`}
         href="https://huggingface.co/thesysdev/OUI-1"
@@ -14,7 +14,7 @@ export function ModelReleaseCards() {
         <div className={styles.topline}>
           <span className={styles.eyebrow}>
             <span className={styles.dot} aria-hidden="true" />
-            Model release
+            模型发布
           </span>
           <span className={styles.external} aria-hidden="true">
             <ArrowUpRight size={16} weight="bold" />
@@ -22,12 +22,12 @@ export function ModelReleaseCards() {
         </div>
 
         <div className={styles.content}>
-          <h3 className={styles.title}>Get OUI-1</h3>
-          <p className={styles.description}>Download the open-weight model from Hugging Face.</p>
-          <span className={styles.meta}>26B parameters · 4B active · FP8</span>
+          <h3 className={styles.title}>获取 OUI-1</h3>
+          <p className={styles.description}>从 Hugging Face 下载这款开放权重模型。</p>
+          <span className={styles.meta}>26B 参数 · 4B 激活 · FP8</span>
           <span className={styles.cta}>
             <DownloadSimple size={16} weight="bold" aria-hidden="true" />
-            View model weights
+            查看模型权重
           </span>
         </div>
       </a>
@@ -41,7 +41,7 @@ export function ModelReleaseCards() {
         <div className={styles.topline}>
           <span className={styles.eyebrow}>
             <span className={styles.dot} aria-hidden="true" />
-            Open evaluation
+            开放评测
           </span>
           <span className={styles.external} aria-hidden="true">
             <ArrowUpRight size={16} weight="bold" />
@@ -49,14 +49,14 @@ export function ModelReleaseCards() {
         </div>
 
         <div className={styles.content}>
-          <h3 className={styles.title}>Explore the benchmark</h3>
+          <h3 className={styles.title}>查看基准测试</h3>
           <p className={styles.description}>
-            Review the scoring code and raw generations on GitHub.
+            在 GitHub 上查看评分代码与原始生成结果。
           </p>
           <span className={styles.meta}>71.7% Generative UI Benchmark</span>
           <span className={styles.cta}>
             <ChartLineUp size={16} weight="bold" aria-hidden="true" />
-            View benchmark
+            查看基准测试
           </span>
         </div>
       </a>

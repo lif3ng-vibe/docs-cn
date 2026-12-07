@@ -55,23 +55,23 @@ const HARDEST_SCREENS = completionByDensity[completionByDensity.length - 1];
 const HEADLINE_FEATURES: GridFeature[] = [
   {
     Icon: ShieldCheck,
-    title: `${BLANK_RATE.toFixed(1)}% render rate`,
-    description: `Only ${blankScreens.openui} of ${RUNS_PER_FORMAT.toLocaleString()} screens rendered blank.`,
+    title: `${BLANK_RATE.toFixed(1)}% 渲染成功率`,
+    description: `${RUNS_PER_FORMAT.toLocaleString()} 块屏幕中只有 ${blankScreens.openui} 块渲染成了空白。`,
   },
   {
     Icon: ChartLineUp,
-    title: `${completionOver("openui").toFixed(1)}% valid`,
-    description: "Parsed, rooted, and passed every structural check.",
+    title: `${completionOver("openui").toFixed(1)}% 结构有效`,
+    description: "成功解析、产出根节点，并通过全部结构检查。",
   },
   {
     Icon: CurrencyDollarSimple,
-    title: `${CHEAPER_LOW.toFixed(1)} to ${CHEAPER_HIGH.toFixed(1)}× cheaper`,
-    description: "Half the tokens: lower cost, faster streaming.",
+    title: `成本降低 ${CHEAPER_LOW.toFixed(1)}–${CHEAPER_HIGH.toFixed(1)}×`,
+    description: "Token 少一半：成本更低，流式更快。",
   },
   {
     Icon: Wrench,
-    title: `${repairedShare().toFixed(0)}% repaired in flight`,
-    description: "A sanitizer model patches only the broken lines, via incremental editing.",
+    title: `${repairedShare().toFixed(0)}% 生成途中即被修复`,
+    description: "由一个消毒模型只修补出错的行，全程采用增量编辑。",
   },
 ];
 
@@ -129,22 +129,22 @@ export function BenchmarksContent() {
         <header className={s.hero}>
           <div className={s.heroLockup}>
             <p className={s.heroAside}>
-              {MODEL_BOARD_SIZE} models on OpenUI, plus a 6-model comparison across 3 generative UI
-              formats
+              OpenUI 收录 {MODEL_BOARD_SIZE} 个模型，另附 6 模型在 3 种生成式 UI（generative UI）
+              格式间的对比
             </p>
             <div className={s.heroCopy}>
               <p className={s.heroEyebrow}>
                 <span>OpenUI</span>
-                <span className={s.heroTag}>Benchmarks</span>
+                <span className={s.heroTag}>基准测试</span>
               </p>
               <h1 className={s.heroTitle}>
-                <span>Generative UI</span> <span>Benchmark</span>
+                <span>生成式 UI</span> <span>基准测试</span>
               </h1>
             </div>
             <div className={s.heroActions}>
               <BevelButton
                 href="/benchmarks/methodology"
-                label="Methodology"
+                label="评测方法"
                 variant="primary"
                 className={s.heroButton}
                 badge={
@@ -153,7 +153,7 @@ export function BenchmarksContent() {
               />
               <BevelButton
                 href={LINKS.rawData}
-                label="Raw data"
+                label="原始数据"
                 variant="secondary"
                 className={s.heroButton}
                 external
@@ -165,13 +165,13 @@ export function BenchmarksContent() {
           </div>
         </header>
 
-        <section className={s.heroGrid} aria-label="Benchmark overview">
+        <section className={s.heroGrid} aria-label="基准概览">
           <ReliabilityByModel models={ALL_MODELS} formats={FORMAT_ORDER} />
         </section>
 
         <div className={s.featureBand} aria-labelledby="headline-results-heading">
           <h2 id="headline-results-heading" className={s.srOnly}>
-            Headline results
+            核心结果
           </h2>
           <FeatureGridSection
             features={HEADLINE_FEATURES}
@@ -186,19 +186,19 @@ export function BenchmarksContent() {
         <div className={s.column}>
           <Section
             id="blank-screens"
-            title="Blank screens vs. renders"
-            question="Did the generation actually render?"
+            title="空白屏幕 vs. 成功渲染"
+            question="生成结果真的渲染出来了吗？"
             description={
               <>
-                1,104 runs per format across 6 models. <br />
-                Counted as each SDK&rsquo;s own renderer produced them.
+                6 个模型、每种格式 1,104 次生成。<br />
+                按各家 SDK 自带渲染器的实际输出统计。
               </>
             }
             insight={
               <>
-                OpenUI had {blankScreens.openui} blank screen in {RUNS_PER_FORMAT.toLocaleString()}{" "}
-                runs, compared with {blankScreens.a2ui} for A2UI and {blankScreens.jsonRender} for
-                json-render.
+                OpenUI 在 {RUNS_PER_FORMAT.toLocaleString()} 次生成中只出现 {blankScreens.openui} 次
+                空白屏幕，A2UI 为 {blankScreens.a2ui} 次，json-render 为 {blankScreens.jsonRender}{" "}
+                次。
               </>
             }
             hideChartHead
@@ -208,16 +208,16 @@ export function BenchmarksContent() {
 
           <Section
             id="render-split"
-            title="Structural validity vs. render success"
-            question="Was the output valid, and did anything render?"
+            title="结构有效性 vs. 渲染成功率"
+            question="输出是否有效？页面上是否有东西渲染出来？"
             description={
               <>
-                Valid: every part it refers to exists, and every setting is a real one. Render
-                success: something appeared at all. 1,104 runs per format.
+                有效：引用的每个组件都存在，且每项设置都是真实取值。渲染成功：页面上至少出现了内容。
+                每种格式 1,104 次生成。
               </>
             }
             insight={
-              <>OpenUI leads on both; A2UI and json-render each trade one off against the other.</>
+              <>OpenUI 两项均领先；A2UI 与 json-render 则各以一项换另一项。</>
             }
             hideChartHead
           >
@@ -226,19 +226,18 @@ export function BenchmarksContent() {
 
           <Section
             id="completion"
-            title="Structural validity by model"
-            question="How often the component graph holds together"
+            title="各模型的结构有效性"
+            question="组件图保持完整的频率有多高"
             description={
               <>
-                Passes only if nothing is left dangling, nothing is invented, and every setting is
-                valid. 184 runs per model, per format.
+                只有不留悬空引用、不凭空捏造组件、且每项设置都有效时才通过。每个模型、每种格式各 184
+                次生成。
               </>
             }
             insight={
               <>
-                OpenUI leads overall: {completionOver("openui").toFixed(1)}% vs{" "}
-                {completionOver("a2ui").toFixed(1)}% for A2UI. The lead changes by model, with two
-                ties.
+                OpenUI 总体领先：{completionOver("openui").toFixed(1)}% 对 A2UI 的{" "}
+                {completionOver("a2ui").toFixed(1)}%。领先幅度因模型而异，其中两次打平。
               </>
             }
             hideChartHead
@@ -246,53 +245,53 @@ export function BenchmarksContent() {
             <CompletionByModel
               models={ALL_MODELS}
               formats={FORMAT_ORDER}
-              sub="Runs whose component graph parses, resolves and validates, judged by each format's own SDK."
+              sub="由各格式自带 SDK 判定：组件图可解析、引用可解析并通过校验的生成。"
               note={null}
             />
           </Section>
 
           <Section
             id="cost"
-            title="Token consumption and cost"
-            question="Is JSON or a compact UI language cheaper for an LLM to generate?"
+            title="Token 消耗与成本"
+            question="对 LLM 而言，JSON 和紧凑 UI 语言哪个生成起来更便宜？"
             description={
               <>
-                46 screens, <br />
-                priced at provider list prices.
+                46 块屏幕，<br />
+                按各厂商牌价计价。
               </>
             }
             insight={
               <>
-                OpenUI uses fewer tokens and costs {CHEAPER_LOW.toFixed(1)}–
-                {CHEAPER_HIGH.toFixed(1)}× less across every priced model.
+                OpenUI 用得更少，在所有可计价模型上便宜 {CHEAPER_LOW.toFixed(1)}–
+                {CHEAPER_HIGH.toFixed(1)}×。
               </>
             }
             spacious
           >
             <TokenMatrix
               formats={FORMAT_ORDER}
-              sub="System prompt + output for one screen"
+              sub="单块屏幕的系统提示词 + 输出"
               note={null}
             />
             <CostPerPass
               models={ALL_MODELS}
               formats={FORMAT_ORDER}
-              sub={`The same ${BRIEFS} screens at list prices`}
+              sub={`同样 ${BRIEFS} 块屏幕，按牌价计价`}
               note={null}
             />
           </Section>
 
           <Section
             id="speed"
-            title="Streaming speed"
-            question="How long a screen takes to render"
+            title="流式速度"
+            question="一块屏幕要多久才能渲染出来"
             description={
               <>
-                Mean output per screen, <br />
-                decoded at 50 tokens per second.
+                每块屏幕的平均输出量，<br />
+                按每秒 50 个 Token 的解码速度折算。
               </>
             }
-            insight="A screen streams in about half the time, because there is about half as much to write."
+            insight="一块屏幕的流式时间大约缩短一半，因为要写的内容也大约只有一半。"
             hideChartHead
           >
             <SpeedTokens note={null} />
@@ -300,18 +299,18 @@ export function BenchmarksContent() {
 
           <Section
             id="density"
-            title="Structural validity by screen complexity"
-            question="Validity as requirements increase"
+            title="不同复杂度屏幕下的结构有效性"
+            question="需求变多之后，有效性如何变化"
             description={
               <>
-                46 briefs across 5 complexity bands, <br />
-                about 9 per band.
+                46 份界面需求稿分布在 5 个复杂度档位，<br />
+                每档约 9 份。
               </>
             }
             insight={
               <>
-                As screens get harder, OpenUI and A2UI stay above 90%; json-render falls to{" "}
-                {HARDEST_SCREENS.jsonRender.toFixed(0)}%.
+                屏幕越难，OpenUI 与 A2UI 仍保持在 90% 以上；json-render 则跌至{" "}
+                {HARDEST_SCREENS.jsonRender.toFixed(0)}%。
               </>
             }
             hideChartHead
@@ -324,19 +323,17 @@ export function BenchmarksContent() {
           <div className={s.column}>
             <Section
               id="production"
-              title="Production repair"
-              question="What gets fixed before users see it"
+              title="生产环境修复"
+              question="在用户看到之前，有哪些问题已被修好"
               description={
                 <>
-                  Based on real production data: <br />
-                  OpenUI Cloud traffic, not benchmark runs.
+                  基于真实生产数据：<br />
+                  OpenUI Cloud 流量，而非基准测试运行。
                 </>
               }
               insight={
                 <>
-                  Only {production.userVisibleShare}% of generations reach a user broken. Of the
-                  ones that fail validation, {repairedShare().toFixed(0)}% are repaired via
-                  incremental editing.
+                  只有 {production.userVisibleShare}% 的生成结果带着问题到达用户眼前。在校验失败的生成中，{repairedShare().toFixed(0)}% 通过增量编辑完成修复。
                 </>
               }
               hideChartHead
@@ -347,13 +344,13 @@ export function BenchmarksContent() {
         </div>
 
         <CloudCtaSection
-          title="Improve your Generative UI reliability with OpenUI Gateway."
+          title="用 OpenUI Gateway 提升生成式 UI 的可靠性。"
           primary={{
-            label: "Get OpenUI Gateway",
+            label: "获取 OpenUI Gateway",
             href: "https://console.thesys.dev/keys",
             external: true,
           }}
-          secondary={{ label: "Explore Gateway", href: "/cloud/gateway" }}
+          secondary={{ label: "了解 Gateway", href: "/cloud/gateway" }}
         />
       </VizSkin>
     </main>

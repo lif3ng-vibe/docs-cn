@@ -33,8 +33,8 @@ const totals = (id: FormatId, models: readonly ModelId[]) =>
    Both cluster near 100%, so each column gets a truncated floor — disclosed in
    the subtitle — or all three bars would look the same length. */
 const COLS = [
-  { key: "inFull", label: "Structural validity", floor: 75 },
-  { key: "atAll", label: "Render success", floor: 95 },
+  { key: "inFull", label: "结构有效性", floor: 75 },
+  { key: "atAll", label: "渲染成功", floor: 95 },
 ] as const;
 
 export function RenderSplit({
@@ -61,14 +61,11 @@ export function RenderSplit({
 
   return (
     <Chart
-      title="Structural validity and render success"
-      sub={`Share of ${RUNS_PER_FORMAT.toLocaleString()} runs per format; longer is better. Scales start at ${COLS[0].floor}% and ${COLS[1].floor}%, not zero. Arrows compare with OpenUI.`}
+      title="结构有效性与渲染成功"
+      sub={`每种格式 ${RUNS_PER_FORMAT.toLocaleString()} 次生成中的占比；越长越好。坐标起点为 ${COLS[0].floor}% 和 ${COLS[1].floor}%，而非 0。箭头表示与 OpenUI 的对比。`}
       note={
         <>
-          <strong>What counts as valid.</strong>&#32;Parses, has a root, every reference resolves,
-          nothing orphaned or invented, no missing or out-of-range props, not truncated, and at
-          least as many components as the brief has requirements. That last one is a count floor,
-          not a check that each requirement was addressed: this measures structure, not coverage.
+          <strong>怎样才算有效</strong>。可解析、有根节点、所有引用均可解析、无孤立或凭空捏造的组件、属性不缺失且取值在有效范围内、未截断，且组件数量不少于需求稿的要求数。最后一条只是数量下限，并不检查每条需求都被落实：这里衡量的是结构，不是覆盖度。
         </>
       }
     >
@@ -86,7 +83,7 @@ export function RenderSplit({
             <div
               key={id}
               className={`${s.matrixRow} ${slotClass(f.series)} ${s.tip}`}
-              data-tip={`${formatLabel(id)}: ${r.counts.complete.toLocaleString()} rendered in full, ${(r.counts.runs - r.counts.blank).toLocaleString()} rendered at all, of ${r.counts.runs.toLocaleString()} runs (${r.counts.partial} partial, ${r.counts.blank} blank)`}
+              data-tip={`${formatLabel(id)}：${r.counts.runs.toLocaleString()} 次生成中，${r.counts.complete.toLocaleString()} 次完整渲染，${(r.counts.runs - r.counts.blank).toLocaleString()} 次有渲染输出（${r.counts.partial} 次部分渲染，${r.counts.blank} 次空白）`}
             >
               <span className={s.tokenName}>
                 <Chip mark={f.mark} />
@@ -130,26 +127,26 @@ export function RenderSplit({
           );
         })}
       </div>
-      <ChartDataDisclosure label="View validity and render data">
+      <ChartDataDisclosure label="查看有效性与渲染数据">
         <DataTable>
-          <caption>Structural validity and render success by format</caption>
+          <caption>各格式的结构有效性与渲染成功</caption>
           <thead>
             <tr>
-              <th scope="col">Format</th>
+              <th scope="col">格式</th>
               <th scope="col" data-numeric="true">
-                Valid runs
+                有效生成
               </th>
               <th scope="col" data-numeric="true">
-                Partial runs
+                部分渲染
               </th>
               <th scope="col" data-numeric="true">
-                Blank runs
+                空白
               </th>
               <th scope="col" data-numeric="true">
-                Validity
+                有效性
               </th>
               <th scope="col" data-numeric="true">
-                Render success
+                渲染成功
               </th>
             </tr>
           </thead>

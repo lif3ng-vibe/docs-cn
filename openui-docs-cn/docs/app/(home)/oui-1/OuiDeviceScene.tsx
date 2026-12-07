@@ -25,12 +25,12 @@ export function RevenueCard({ animated }: { animated?: boolean }) {
       }
     >
       <div className={styles.chartCardHead}>
-        <span className={styles.chartCardTitle}>Monthly revenue</span>
+        <span className={styles.chartCardTitle}>月度收入</span>
       </div>
       <div className={styles.chartCardTotal}>
         <b>${total}k</b>
         <span className={styles.chartCardDelta}>+12%</span>
-        <i>vs August</i>
+        <i>对比 8 月</i>
       </div>
       <div className={styles.plot}>
         <div className={styles.plotAxis}>
@@ -56,7 +56,7 @@ export function RevenueCard({ animated }: { animated?: boolean }) {
       </div>
       <div className={styles.streamDays}>
         {month.map((_, i) => (
-          <span key={i}>{i % 7 === 0 ? `Sep ${i + 1}` : ""}</span>
+          <span key={i}>{i % 7 === 0 ? `9 月 ${i + 1}` : ""}</span>
         ))}
       </div>
     </div>
@@ -80,7 +80,7 @@ export function DeviceScene() {
               </svg>
             </i>
             <span className={`${styles.bubble} ${styles.bubbleUser}`}>
-              How was revenue last month?
+              上个月收入怎么样？
             </span>
           </div>
           <div className={`${styles.streamBlock} ${styles.chatRow} ${styles.streamB}`}>
@@ -89,7 +89,7 @@ export function DeviceScene() {
                 <path d="M8 1.4 9.6 5.9 14.2 7.5 9.6 9.1 8 13.6 6.4 9.1 1.8 7.5 6.4 5.9z" />
               </svg>
             </i>
-            <span className={styles.bubble}>Here’s September, day by day.</span>
+            <span className={styles.bubble}>这是 9 月的逐日数据。</span>
           </div>
           <RevenueCard animated />
         </div>

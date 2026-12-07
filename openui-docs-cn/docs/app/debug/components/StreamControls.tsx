@@ -42,15 +42,15 @@ export function PlaybackButtons({
   const { state, start, pause, resume, step, reset } = playback;
   return (
     <>
-      <div className={styles.btnGroup} role="group" aria-label="Playback controls">
+      <div className={styles.btnGroup} role="group" aria-label="播放控制">
         {state.status === "playing" ? (
           <Button
             variant="primary"
             size="small"
             onClick={pause}
             disabled={disabled}
-            aria-label="Pause"
-            title="Pause"
+            aria-label="暂停"
+            title="暂停"
           >
             <Pause {...ICON} />
           </Button>
@@ -60,8 +60,8 @@ export function PlaybackButtons({
             size="small"
             onClick={resume}
             disabled={disabled}
-            aria-label="Resume"
-            title="Resume"
+            aria-label="继续"
+            title="继续"
           >
             <Play {...ICON} />
           </Button>
@@ -71,8 +71,8 @@ export function PlaybackButtons({
             size="small"
             onClick={() => start({ strategy: settings.strategy, seed: settings.seed })}
             disabled={disabled}
-            aria-label="Stream"
-            title="Stream (replay as simulated LLM output)"
+            aria-label="流式播放"
+            title="流式播放（重放为模拟的 LLM 输出）"
           >
             <Play {...ICON} />
           </Button>
@@ -82,8 +82,8 @@ export function PlaybackButtons({
           size="small"
           onClick={step}
           disabled={disabled || state.status !== "paused"}
-          aria-label="Step one chunk"
-          title="Step one chunk"
+          aria-label="单步推进一块"
+          title="单步推进一块"
         >
           <StepForward {...ICON} />
         </Button>
@@ -92,8 +92,8 @@ export function PlaybackButtons({
           size="small"
           onClick={reset}
           disabled={disabled || state.status === "idle"}
-          aria-label="Reset playback"
-          title="Reset playback"
+          aria-label="重置播放"
+          title="重置播放"
         >
           <RotateCcw {...ICON} />
         </Button>
@@ -101,7 +101,7 @@ export function PlaybackButtons({
       {state.totalChunks > 0 && (
         <span className={styles.streamProgress}>
           {state.chunkIndex}/{state.totalChunks}
-          {state.emulated && " · emulated"}
+          {state.emulated && " · 模拟"}
         </span>
       )}
     </>
@@ -126,21 +126,21 @@ export function StreamSettingsFields({
   return (
     <>
       <div className={styles.toolbarField}>
-        <Label className={styles.toolbarLabel}>Chunks</Label>
+        <Label className={styles.toolbarLabel}>分块</Label>
         <Select
           value={strategy}
           onValueChange={(v) => onStrategyChange(v as ChunkStrategy)}
           disabled={active}
           size="sm"
         >
-          <SelectTrigger size="sm" aria-label="Chunk strategy">
+          <SelectTrigger size="sm" aria-label="分块策略">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
             {CHUNK_STRATEGIES.map((s) => (
               <SelectItem key={s.id} value={s.id} disabled={s.id === "char" && bigInput}>
                 {s.label}
-                {s.id === "char" && bigInput ? " (input too large)" : ""}
+                {s.id === "char" && bigInput ? " （输入过大）" : ""}
               </SelectItem>
             ))}
           </SelectContent>
@@ -148,14 +148,14 @@ export function StreamSettingsFields({
       </div>
 
       <div className={styles.toolbarField}>
-        <Label className={styles.toolbarLabel}>Speed</Label>
+        <Label className={styles.toolbarLabel}>速度</Label>
         <Select
           value={String(speed)}
           onValueChange={(v) => setSpeed(Number(v))}
           disabled={disabled}
           size="sm"
         >
-          <SelectTrigger size="sm" aria-label="Playback speed">
+          <SelectTrigger size="sm" aria-label="播放速度">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

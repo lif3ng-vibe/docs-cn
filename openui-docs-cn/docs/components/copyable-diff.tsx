@@ -21,7 +21,7 @@ export function CopyableDiff({ code }: { code: string }) {
     <figure className="not-prose relative my-4 overflow-hidden rounded-xl border bg-fd-card text-sm shadow-sm">
       <button
         type="button"
-        aria-label={copied ? "Copied" : "Copy final code"}
+        aria-label={copied ? "已复制" : "复制最终代码"}
         onClick={copy}
         className="absolute top-2 right-2 z-10 inline-flex size-7 items-center justify-center rounded-md text-fd-muted-foreground backdrop-blur hover:bg-fd-accent hover:text-fd-accent-foreground"
       >

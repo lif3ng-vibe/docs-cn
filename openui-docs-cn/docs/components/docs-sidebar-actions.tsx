@@ -17,24 +17,24 @@ type SidebarAction = {
 
 const SIDEBAR_ACTIONS: SidebarAction[] = [
   {
-    label: "AI setup",
-    title: "Coding agent setup",
-    description: "Use the OpenUI agent skill or LLM-friendly docs with your coding agent.",
+    label: "AI 配置",
+    title: "编码智能体配置",
+    description: "在你的编码智能体中使用 OpenUI 智能体技能或面向 LLM 的文档。",
     href: "/docs/mcp",
     icon: Bot,
   },
   {
     label: "Discord",
-    title: "Ask on Discord",
-    description: "Get help from the OpenUI team and community, and share what you're building.",
+    title: "到 Discord 上提问",
+    description: "向 OpenUI 团队和社区寻求帮助，分享你正在构建的东西。",
     href: siteConfig.discordUrl,
     icon: MessageCircle,
   },
   {
-    label: "Talk to us",
-    title: "Stuck? Talk to us",
+    label: "与我们聊聊",
+    title: "卡住了？来聊聊",
     description:
-      "Tell us what's blocking you or what we should improve, and we'll help you on a call.",
+      "告诉我们你卡在哪里、我们该改进什么，我们会在通话中帮你解决。",
     href: "https://zcal.co/t/thesys/demo",
     icon: LifeBuoy,
   },
@@ -52,7 +52,7 @@ function destination(href: string) {
 export function DocsSidebarActions() {
   return (
     <Tooltip.Provider delayDuration={150} skipDelayDuration={300} disableHoverableContent>
-      <nav className={styles.sidebarActions} aria-label="Get started and get help">
+      <nav className={styles.sidebarActions} aria-label="入门与求助">
         {SIDEBAR_ACTIONS.map(({ label, title, description, href, icon: Icon }) => (
           <Tooltip.Root key={label}>
             <Tooltip.Trigger asChild>

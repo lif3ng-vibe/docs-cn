@@ -59,10 +59,10 @@ export function CompletionByModel({
   const shownFormats = FORMAT_ORDER.filter((f) => formats.includes(f));
   return (
     <Chart
-      title="Structural validity by model"
+      title="各模型的结构有效性"
       sub={
         sub ??
-        "How often the component graph parses, roots, resolves and validates. Two models clearly favor OpenUI, one clearly favors A2UI, and the other three sit inside the noise band."
+        "组件图解析、生成根节点、引用解析与校验通过的频率。两个模型明显偏向 OpenUI，一个明显偏向 A2UI，其余三个处于噪声区间内。"
       }
       tight
       note={
@@ -70,9 +70,9 @@ export function CompletionByModel({
           note
         ) : (
           <>
-            {BRIEFS} briefs · {runsOver(models).toLocaleString()} runs per format
-            {isFullSet(models) ? "" : ` over ${shownModels.length} of 6 models`}, 184 per cell, one
-            uniform condition for every model; gaps under ~3 points are noise.
+            {BRIEFS} 份需求稿 · 每种格式 {runsOver(models).toLocaleString()} 次
+            {isFullSet(models) ? "" : `（6 个模型中的 ${shownModels.length} 个）`}，每格 184 次，所有模型条件一致；小于约 3
+            个百分点的差距属于噪声。
           </>
         )
       }
@@ -83,11 +83,11 @@ export function CompletionByModel({
         className={`${s.benchmarkTable} ${s.tableWide} ${flatTable ? s.tableFlat : ""}`}
       >
         <caption className={s.tableCaption}>
-          Structural validity percentage for each model and generative UI format
+          各模型与各生成式 UI 格式的结构有效性百分比
         </caption>
         <thead>
           <tr>
-            <th scope="col">Model</th>
+            <th scope="col">模型</th>
             {FORMATS.filter((f) => shownFormats.includes(f.id)).map((f) => (
               <th key={f.id} scope="col" className={slotClass(f.series)}>
                 <span className={s.colHead}>
@@ -114,7 +114,7 @@ export function CompletionByModel({
                   <td
                     key={id}
                     className={`${slotClass(slotOf(id))} ${s.tip}`}
-                    data-tip={`${m.label} × ${formatLabel(id)}. ${runCounts[m.id][id].complete} of ${runCounts[m.id][id].runs} runs complete`}
+                    data-tip={`${m.label} × ${formatLabel(id)}。${runCounts[m.id][id].runs} 次生成中 ${runCounts[m.id][id].complete} 次完整`}
                   >
                     {completionByModel[m.id][id] === top ? (
                       <span className={s.best}>
@@ -131,7 +131,7 @@ export function CompletionByModel({
           })}
           {shownModels.length > 1 ? (
             <tr className={s.avgRow}>
-              <th scope="row">Average</th>
+              <th scope="row">平均</th>
               {shownFormats.map((id) => {
                 const bestMean = shownFormats.reduce((a, b) =>
                   completionOver(b, models) > completionOver(a, models) ? b : a,
@@ -171,19 +171,18 @@ export function BlankScreens({
   const fewest = Math.min(...shownFormats.map(count));
   return (
     <Chart
-      title="Fully blank screens"
-      sub="Runs where the user saw nothing at all. A broken OpenUI line costs you that line; a broken JSON document costs you the screen."
+      title="完全空白的屏幕"
+      sub="用户完全看不到任何内容的生成。OpenUI 一行出错只损失那一行；JSON 文档出错则损失整块屏幕。"
       note={
         full ? (
           <>
-            Out of {runs.toLocaleString()}&#32;runs per format, as each SDK&rsquo;s shipped renderer
-            produced them. OpenUI&rsquo;s single blank is an empty API response; A2UI drops a whole
-            updateComponents message on any invalid component.
+            每种格式 {runs.toLocaleString()}&#32;次生成，按各家 SDK 自带渲染器的实际输出统计。
+            OpenUI 唯一一次空白是一次空的 API 响应；A2UI 则会在任一组件无效时丢弃整条 updateComponents 消息。
           </>
         ) : (
           <>
-            Out of {runs.toLocaleString()}&#32;runs per format over {models.length}&#32;of 6 models,
-            as each SDK&rsquo;s shipped renderer produced them.
+            6 个模型中取 {models.length}&#32;个，每种格式 {runs.toLocaleString()}&#32;次生成，按各家 SDK
+            自带渲染器的实际输出统计。
           </>
         )
       }
@@ -194,7 +193,7 @@ export function BlankScreens({
             key={id}
             label={formatLabel(id)}
             mark={markOf(id)}
-            tip={`${formatLabel(id)}. ${count(id)} fully blank in ${runs.toLocaleString()} runs`}
+            tip={`${formatLabel(id)}：${runs.toLocaleString()} 次生成中 ${count(id)} 次完全空白`}
           >
             <span className={s.barSlot}>
               <span
@@ -236,19 +235,19 @@ export function TokenOverhead({
 
   return (
     <Chart
-      title="Token consumption"
+      title="Token 消耗"
       sub={
         sub ??
-        "System prompt and model output, stacked into one bar. Shorter bars use fewer tokens."
+        "系统提示词与模型输出堆叠为一根条形。条形越短，Token 用得越少。"
       }
       note={
         note !== undefined ? (
           note
         ) : (
           <>
-            System prompts from each SDK&rsquo;s own generator over the same 70-component catalog;
-            output is the mean over all {tokens.outputBasis.runs.toLocaleString()} scored runs
-            across the six models. tiktoken o200k on the exact prompts and outputs.
+            系统提示词来自各家 SDK 自带的生成器，基于同一份 70 组件目录；输出为六个模型全部{" "}
+            {tokens.outputBasis.runs.toLocaleString()} 次评分运行的平均值。使用 tiktoken o200k{" "}
+            对确切的提示词与输出计数。
           </>
         )
       }
@@ -262,7 +261,7 @@ export function TokenOverhead({
             <div
               key={id}
               className={`${s.tokenRow} ${slotClass(slotOf(id))} ${s.tip}`}
-              data-tip={`${formatLabel(id)}. ${prompt.toLocaleString()} prompt + ${output.toLocaleString()} output = ${combined.toLocaleString()} tokens per screen`}
+              data-tip={`${formatLabel(id)}：${prompt.toLocaleString()} 提示词 + ${output.toLocaleString()} 输出 = 每屏 ${combined.toLocaleString()} Token`}
             >
               <span className={s.tokenName}>
                 <Chip mark={markOf(id)} />
@@ -282,7 +281,7 @@ export function TokenOverhead({
                     {prompt / max >= 0.085 ? (
                       <span className={s.segNum}>
                         {prompt.toLocaleString()}
-                        {i === 0 ? " input" : ""}
+                        {i === 0 ? " 输入" : ""}
                       </span>
                     ) : null}
                   </span>
@@ -293,7 +292,7 @@ export function TokenOverhead({
                     {output / max >= 0.085 ? (
                       <span className={s.segNum}>
                         {output.toLocaleString()}
-                        {i === 0 ? " output" : ""}
+                        {i === 0 ? " 输出" : ""}
                       </span>
                     ) : null}
                   </span>
@@ -314,8 +313,8 @@ export function TokenOverhead({
    own scale so the differences stay legible. Page-only. */
 
 const TOKEN_COLS = [
-  { key: "prompt", label: "System prompt", val: (id: FormatId) => tokens.systemPrompt[id] },
-  { key: "output", label: "Output", val: (id: FormatId) => tokens.outputPerScreen[id] },
+  { key: "prompt", label: "系统提示词", val: (id: FormatId) => tokens.systemPrompt[id] },
+  { key: "output", label: "输出", val: (id: FormatId) => tokens.outputPerScreen[id] },
 ] as const;
 
 export function TokenMatrix({
@@ -331,15 +330,15 @@ export function TokenMatrix({
   const colMax = (col: (typeof TOKEN_COLS)[number]) => Math.max(...shown.map((id) => col.val(id)));
   return (
     <Chart
-      title="Token consumption"
-      sub={sub ?? "System prompt and output for one screen. Multiples compare with OpenUI."}
+      title="Token 消耗"
+      sub={sub ?? "单块屏幕的系统提示词与输出。倍数以 OpenUI 为基准。"}
       note={
         note !== undefined ? (
           note
         ) : (
           <>
-            System prompts from each SDK&rsquo;s own generator over the same 70-component catalog;
-            output is the mean over all {tokens.outputBasis.runs.toLocaleString()} scored runs.
+            系统提示词来自各家 SDK 自带的生成器，基于同一份 70 组件目录；输出为全部{" "}
+            {tokens.outputBasis.runs.toLocaleString()} 次评分运行的平均值。
           </>
         )
       }
@@ -357,7 +356,7 @@ export function TokenMatrix({
             <div
               key={id}
               className={`${s.matrixRow} ${slotClass(f.series)} ${s.tip}`}
-              data-tip={`${formatLabel(id)}: ${tokens.systemPrompt[id].toLocaleString()} input + ${tokens.outputPerScreen[id].toLocaleString()} output = ${(tokens.systemPrompt[id] + tokens.outputPerScreen[id]).toLocaleString()} tokens per screen`}
+              data-tip={`${formatLabel(id)}：${tokens.systemPrompt[id].toLocaleString()} 输入 + ${tokens.outputPerScreen[id].toLocaleString()} 输出 = 每屏 ${(tokens.systemPrompt[id] + tokens.outputPerScreen[id]).toLocaleString()} Token`}
             >
               <span className={s.tokenName}>
                 <Chip mark={f.mark} />
@@ -401,20 +400,20 @@ export function TokenMatrix({
           );
         })}
       </div>
-      <ChartDataDisclosure label="View token data">
+      <ChartDataDisclosure label="查看 Token 数据">
         <DataTable>
-          <caption>System prompt and mean output tokens per screen by format</caption>
+          <caption>各格式的系统提示词与每屏平均输出 Token</caption>
           <thead>
             <tr>
-              <th scope="col">Format</th>
+              <th scope="col">格式</th>
               <th scope="col" data-numeric="true">
-                System prompt
+                系统提示词
               </th>
               <th scope="col" data-numeric="true">
-                Mean output
+                平均输出
               </th>
               <th scope="col" data-numeric="true">
-                Combined
+                合计
               </th>
             </tr>
           </thead>
@@ -456,10 +455,10 @@ export function CostPerPass({
   const shownFormats = FORMAT_ORDER.filter((f) => formats.includes(f));
   return (
     <Chart
-      title="Cost of one benchmark pass"
+      title="一轮基准测试的成本"
       sub={
         sub ??
-        "What the same 46 screens cost in each format, at list prices. Cheapest in each row is highlighted."
+        "同样 46 块屏幕在各格式下按牌价的成本。每行最低者高亮显示。"
       }
       tight
       note={
@@ -467,16 +466,15 @@ export function CostPerPass({
           note
         ) : (
           <>
-            One pass = {BRIEFS} screens at provider list prices, all six models.
-            {` Per 1,000 screens on Opus: $${costPer1kScreens("opus", "openui").toFixed(0)} in OpenUI against $${costPer1kScreens("opus", "a2ui").toFixed(0)} in A2UI and $${costPer1kScreens("opus", "jsonRender").toFixed(0)} in json-render.`}
+            一轮 = {BRIEFS} 块屏幕，按厂商牌价计价，覆盖全部六个模型。
+            {` 以 Opus 计，每 1,000 块屏幕：OpenUI 为 $${costPer1kScreens("opus", "openui").toFixed(0)}，A2UI 为 $${costPer1kScreens("opus", "a2ui").toFixed(0)}，json-render 为 $${costPer1kScreens("opus", "jsonRender").toFixed(0)}。`}
           </>
         )
       }
     >
       {shownModels.length === 0 ? (
         <p className={s.note}>
-          None of the selected models has a public per-token price, so there is nothing to cost. Add
-          a priced model to the filter.
+          所选模型均无公开的按 Token 计价，因此无从计价。请在筛选中加入有定价的模型。
         </p>
       ) : (
         <MarketingTable
@@ -485,11 +483,11 @@ export function CostPerPass({
           className={`${s.benchmarkTable} ${flatTable ? s.tableFlat : ""}`}
         >
           <caption className={s.tableCaption}>
-            Cost in USD for one 46-screen benchmark pass by model and generative UI format
+            各模型与各生成式 UI 格式下 46 块屏幕一轮基准的成本（美元）
           </caption>
           <thead>
             <tr>
-              <th scope="col">Model</th>
+              <th scope="col">模型</th>
               {FORMATS.filter((f) => shownFormats.includes(f.id)).map((f) => (
                 <th key={f.id} scope="col" className={slotClass(f.series)}>
                   <span className={s.colHead}>
@@ -500,7 +498,7 @@ export function CostPerPass({
               ))}
               {shownFormats.length > 1 && !vivid ? (
                 <th scope="col" className={s.deltaHead}>
-                  Delta
+                  倍差
                 </th>
               ) : null}
             </tr>
@@ -529,7 +527,7 @@ export function CostPerPass({
                       <td
                         key={id}
                         className={`${slotClass(slotOf(id))} ${s.tip}`}
-                        data-tip={`${model.label} × ${formatLabel(id)}. ≈ $${costPer1kScreens(m, id).toFixed(0)} per 1,000 screens`}
+                        data-tip={`${model.label} × ${formatLabel(id)}。每 1,000 块屏幕约 $${costPer1kScreens(m, id).toFixed(0)}`}
                       >
                         {v === min ? (
                           <span className={s.best}>

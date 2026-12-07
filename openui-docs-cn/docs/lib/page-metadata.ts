@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { type OgImage, ogImageMetadata } from "./og/images";
 
-export const SITE_NAME = "OpenUI - The Open Standard for Generative UI";
+export const SITE_NAME = "OpenUI - 生成式 UI 的开放标准";
 
 /** Site-wide card, used by the homepage and the blog index. */
 export const SITE_OG_IMAGE: OgImage = {
   path: "/home",
-  card: { template: "home", title: "OpenUI, the open standard for Generative UI" },
+  card: { template: "home", title: "OpenUI，生成式 UI 的开放标准" },
 };
 
 export const SITE_OPEN_GRAPH = {

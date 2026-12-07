@@ -31,7 +31,7 @@ export function BenchmarkDetailPage({
         <main className="mx-auto flex w-full max-w-[var(--home-container-wide)] gap-4 px-4 pt-16 pb-40 lg:gap-28 lg:pr-8 min-[1249px]:pl-0 min-[1024px]:max-[1248px]:pl-8">
           <aside className="hidden w-56 shrink-0 lg:block">
             <div className="sticky top-24">
-              <p className="mb-3 text-sm font-medium text-fd-foreground">On this page</p>
+              <p className="mb-3 text-sm font-medium text-fd-foreground">本页内容</p>
               <ul className="space-y-2 text-sm text-[color:var(--openui-text-neutral-tertiary)]">
                 {sections.map((section) => (
                   <li key={section.id}>
@@ -53,17 +53,17 @@ export function BenchmarkDetailPage({
               {description}
             </p>
             <nav
-              aria-label="Benchmark pages"
+              aria-label="基准页面"
               className="-ml-3 flex flex-wrap items-center gap-1 border-b border-[color:var(--home-hairline)] pb-6"
             >
               <PillLink href="/benchmarks" variant="ghost">
-                Benchmark overview
+                基准总览
               </PillLink>
               <PillLink href={sibling.href} variant="ghost" external={sibling.external}>
                 {sibling.label}
               </PillLink>
               <PillLink href="/benchmarks/methodology" variant="ghost">
-                Methodology
+                评测方法
               </PillLink>
             </nav>
 
@@ -75,7 +75,7 @@ export function BenchmarkDetailPage({
               className="mt-12 border-t border-[color:var(--home-hairline)] pt-8"
             >
               <h2 id="downloads-heading" className="mb-4 text-xl font-medium">
-                Data for agents and analysis
+                面向智能体与分析的数据
               </h2>
               <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                 {downloads.map((link) => (

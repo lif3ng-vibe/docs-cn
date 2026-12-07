@@ -32,7 +32,7 @@ export function RepairFunnelFlow() {
     sub: st.fix,
     llm: st.llm,
     display: `${st.share}%`,
-    tip: `${st.label}: ${st.share}% of streaming generations. ${st.fix}`,
+    tip: `${st.label}：占全部流式生成的 ${st.share}%。${st.fix}`,
   }));
 
   const colW = W / stages.length;
@@ -47,8 +47,8 @@ export function RepairFunnelFlow() {
 
   return (
     <Chart
-      title="Repair funnel"
-      sub="What happens to a broken generation before it can reach a user."
+      title="修复漏斗"
+      sub="一次出错的生成在到达用户之前会经历什么。"
     >
       <div ref={holder} className={s.funnelWrap}>
         <svg
@@ -57,7 +57,7 @@ export function RepairFunnelFlow() {
           height={H}
           viewBox={`0 0 ${W} ${H}`}
           role="img"
-          aria-label={`About ${production.triggerRate}% of streaming generations fail validation on the first pass; the sanitizer repairs ${production.repairedShare}% of those, leaving ${100 - production.repairedShare}% still broken`}
+          aria-label={`约 ${production.triggerRate}% 的流式生成首次未通过校验；消毒模型修复其中 ${production.repairedShare}%，剩余 ${100 - production.repairedShare}% 仍有问题`}
         >
           {stages.map((st, i) => {
             const x0 = i * colW;
@@ -119,24 +119,24 @@ export function RepairFunnelFlow() {
               <strong>{st.display}</strong>
               <span className={s.funnelFootLabel}>{st.label}</span>
               <span className={st.llm ? s.funnelBadgeLlm : s.funnelBadge}>
-                {st.llm ? "One model call" : "No model call"}
+                {st.llm ? "调用一次模型" : "不调用模型"}
               </span>
             </span>
             <span className={s.funnelFootSub}>{st.sub}</span>
           </div>
         ))}
       </div>
-      <ChartDataDisclosure label="View repair data">
+      <ChartDataDisclosure label="查看修复数据">
         <DataTable>
-          <caption>Production repair funnel as a share of all streaming generations</caption>
+          <caption>生产环境修复漏斗（占全部流式生成的比例）</caption>
           <thead>
             <tr>
-              <th scope="col">Stage</th>
+              <th scope="col">阶段</th>
               <th scope="col" data-numeric="true">
-                Share of generations
+                生成占比
               </th>
-              <th scope="col">What happens</th>
-              <th scope="col">Model call</th>
+              <th scope="col">发生了什么</th>
+              <th scope="col">模型调用</th>
             </tr>
           </thead>
           <tbody>
@@ -145,12 +145,12 @@ export function RepairFunnelFlow() {
                 <th scope="row">{stage.label}</th>
                 <td data-numeric="true">{stage.value}%</td>
                 <td>{stage.sub}</td>
-                <td>{stage.llm ? "One model call" : "No model call"}</td>
+                <td>{stage.llm ? "调用一次模型" : "不调用模型"}</td>
               </tr>
             ))}
           </tbody>
         </DataTable>
-        <p className={s.dataNote}>Production traffic, not benchmark runs.</p>
+        <p className={s.dataNote}>生产环境真实流量，而非基准测试运行。</p>
       </ChartDataDisclosure>
     </Chart>
   );

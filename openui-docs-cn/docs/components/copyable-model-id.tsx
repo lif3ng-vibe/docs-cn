@@ -14,8 +14,8 @@ export function CopyableModelId({ value }: { value: string }) {
       <button
         type="button"
         className={cn(buttonVariants({ color: "ghost", size: "icon-xs" }), "shrink-0")}
-        aria-label={copied ? `Copied ${value}` : `Copy ${value}`}
-        title={copied ? "Copied" : "Copy model identifier"}
+        aria-label={copied ? `已复制 ${value}` : `复制 ${value}`}
+        title={copied ? "已复制" : "复制模型标识符"}
         onClick={onCopy}
       >
         {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}

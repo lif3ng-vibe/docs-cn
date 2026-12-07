@@ -194,7 +194,7 @@ const HISTOGRAM = apportion(weights, ERRORS);
 const PEAK = Math.max(...HISTOGRAM);
 
 const pinnedAt = new Date(START + PINNED * HOURS * 3_600_000);
-const PINNED_LABEL = `${pinnedAt.toLocaleDateString("en-US", {
+const PINNED_LABEL = `${pinnedAt.toLocaleDateString("zh-CN", {
   month: "short",
   day: "numeric",
   timeZone: "UTC",

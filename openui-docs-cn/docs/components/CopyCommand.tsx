@@ -16,7 +16,7 @@ export function CopyCommand({ command }: { command: string }) {
       <button
         type="button"
         className="copy-command-button"
-        aria-label={copied ? "Command copied" : "Copy command"}
+        aria-label={copied ? "命令已复制" : "复制命令"}
         onClick={onCopy}
       >
         {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}

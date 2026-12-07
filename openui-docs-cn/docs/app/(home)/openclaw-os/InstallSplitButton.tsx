@@ -71,7 +71,7 @@ export function InstallSplitButton({
 
   return (
     <div className={`${styles.unit} ${className ?? ""}`.trim()}>
-      <div className={styles.platforms} role="tablist" aria-label="Install platform">
+      <div className={styles.platforms} role="tablist" aria-label="选择安装平台">
         {PLATFORMS.map(({ id, label, Logo }) => {
           const isActive = platform === id;
           return (
@@ -97,7 +97,7 @@ export function InstallSplitButton({
         type="button"
         className={styles.command}
         onClick={handleCopy}
-        aria-label={copied ? "Command copied" : "Copy install command"}
+        aria-label={copied ? "命令已复制" : "复制安装命令"}
       >
         <span className={styles.commandText}>
           <span className={styles.commandTicker}>
@@ -121,7 +121,7 @@ export function InstallSplitButton({
         role="status"
         aria-live="polite"
       >
-        Copied. Paste in your terminal to install.
+        已复制。粘贴到终端即可安装。
       </div>
     </div>
   );

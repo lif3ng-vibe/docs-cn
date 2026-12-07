@@ -31,9 +31,9 @@ const boxes: Box[] = [
     width: 200,
     height: 184,
     icon: AppWindow,
-    title: "Your frontend",
-    lines: ["Renders the stream", "with your components"],
-    footer: "e.g. Agent Interface",
+    title: "你的前端",
+    lines: ["用你的组件", "渲染流式内容"],
+    footer: "如 Agent Interface",
   },
   {
     x: 10,
@@ -41,8 +41,8 @@ const boxes: Box[] = [
     width: 200,
     height: 150,
     icon: Blocks,
-    title: "Component library",
-    lines: ["What the model uses"],
+    title: "组件库",
+    lines: ["模型所使用的组件"],
     compact: true,
   },
   {
@@ -51,9 +51,9 @@ const boxes: Box[] = [
     width: 150,
     height: 520,
     icon: Server,
-    title: "Your backend",
-    lines: ["Runs your agent", "and tools"],
-    footer: "Your code",
+    title: "你的后端",
+    lines: ["运行你的智能体", "和工具"],
+    footer: "你的代码",
     contentY: 190,
   },
   {
@@ -63,7 +63,7 @@ const boxes: Box[] = [
     height: 175,
     icon: Sparkles,
     title: "OpenUI Gateway",
-    lines: ["Any model, one API", "Fixes the stream"],
+    lines: ["任意模型，一个 API", "修正流式输出"],
     highlight: true,
   },
   {
@@ -72,8 +72,8 @@ const boxes: Box[] = [
     width: 180,
     height: 175,
     icon: Bot,
-    title: "Any model",
-    lines: ["OpenAI, Anthropic,", "and more"],
+    title: "任意模型",
+    lines: ["OpenAI、Anthropic", "等更多"],
   },
   {
     x: 530,
@@ -81,8 +81,8 @@ const boxes: Box[] = [
     width: 180,
     height: 110,
     icon: Wrench,
-    title: "Autofix",
-    lines: ["Fixes the output"],
+    title: "自动修复",
+    lines: ["修复输出"],
     highlight: true,
     compact: true,
   },
@@ -92,14 +92,14 @@ const boxes: Box[] = [
     width: 180,
     height: 175,
     icon: Cloud,
-    title: "Your provider",
-    lines: ["Called directly", "by your backend"],
+    title: "你的提供商",
+    lines: ["由你的后端", "直接调用"],
   },
 ];
 
 const lanes = [
-  { y: 20, height: 250, title: "Through OpenUI Gateway", tag: "Recommended" },
-  { y: 290, height: 250, title: "Call models directly" },
+  { y: 20, height: 250, title: "经由 OpenUI Gateway", tag: "推荐" },
+  { y: 290, height: 250, title: "直接调用模型" },
 ];
 
 const label = "fill-fd-foreground font-mono text-[13px] font-bold uppercase tracking-[0.1em]";
@@ -222,14 +222,12 @@ export function OpenUIFlowDiagram() {
         aria-labelledby="openui-flow-title openui-flow-description"
         className="h-auto w-full min-w-[640px] text-fd-foreground"
       >
-        <title id="openui-flow-title">How OpenUI works</title>
+        <title id="openui-flow-title">OpenUI 的工作原理</title>
         <desc id="openui-flow-description">
-          Your component library gives your frontend its components and your backend its system
-          prompt. Your frontend sends a message to your backend, which calls a model in one of two
-          ways. The recommended way is through OpenUI Gateway, which calls any model and fixes the
-          OpenUI Lang stream as it arrives. Alternatively, your backend calls your model provider
-          directly and sends invalid output to Autofix to be fixed. Your backend streams the
-          generated UI back to your frontend.
+          组件库为前端提供组件，也为后端提供系统提示词。前端把消息发给后端，后端以两种方式之一调用模型。
+          推荐方式是经由 OpenUI Gateway，它能调用任意模型，并在 OpenUI Lang 流到达时即时修正。
+          另一种方式是后端直接调用你的模型提供商，并把无效输出发给自动修复来纠正。
+          后端把生成的 UI 流式回传给前端。
         </desc>
         <defs>
           <marker
@@ -291,21 +289,21 @@ export function OpenUIFlowDiagram() {
           </g>
         ))}
 
-        <Exchange from={210} to={290} y={108} gap={50} request="Message" reply="Stream" />
+        <Exchange from={210} to={290} y={108} gap={50} request="消息" reply="流式输出" />
 
         {/* The component library feeds both the renderer and the system prompt. */}
         <Arrow x1={110} y1={326} x2={110} y2={230} />
         <text x={122} y={283} className={label}>
-          Components
+          组件
         </text>
         <Arrow x1={214} y1={405} x2={284} y2={405} />
         <text x={250} y={393} textAnchor="middle" className={label}>
-          Prompt
+          提示词
         </text>
 
         {/* Through Gateway. */}
-        <Exchange from={440} to={530} y={140} request="Request" reply="Stream" />
-        <Exchange from={710} to={820} y={140} request="Prompt" reply="OpenUI Lang" />
+        <Exchange from={440} to={530} y={140} request="请求" reply="流式输出" />
+        <Exchange from={710} to={820} y={140} request="提示词" reply="OpenUI Lang" />
 
         {/* Directly: your backend calls your provider, then sends invalid output to Autofix. */}
         <Exchange
@@ -313,11 +311,11 @@ export function OpenUIFlowDiagram() {
           to={820}
           y={365}
           gap={30}
-          request="Prompt"
+          request="提示词"
           reply="OpenUI Lang"
           labelX={765}
         />
-        <Exchange from={440} to={530} y={455} gap={35} request="Output" reply="Fixed" />
+        <Exchange from={440} to={530} y={455} gap={35} request="输出" reply="已修复" />
 
         {boxes.map((box) => (
           <BoxNode key={box.title} box={box} />
