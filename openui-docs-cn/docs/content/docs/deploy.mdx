@@ -1,60 +1,60 @@
 ---
-title: Deploy your app
-description: Deploy an OpenUI app to Vercel with the OpenUI CLI.
+title: 部署你的应用
+description: 使用 OpenUI CLI 将 OpenUI 应用部署到 Vercel。
 ---
 
-Deploy a working OpenUI app from your project folder:
+从你的项目目录部署一个可运行的 OpenUI 应用：
 
 ```bash
 npx @openuidev/cli@latest deploy
 ```
 
-The command defaults to Vercel as the deployment platform. The CLI will prompt you to authenticate and connect the project to your Vercel organization and suitable project.
+该命令默认使用 Vercel 作为部署平台。CLI 会提示你完成认证，并把项目连接到你的 Vercel 组织和合适的项目。
 
-## Before you start
+## 开始之前
 
-- Have a working OpenUI web app.
-- Run your app's build command and try a prompt locally.
-- Have a Vercel account and the API keys your app needs.
+- 拥有一个可正常运行的 OpenUI Web 应用。
+- 在本地运行应用的构建命令，并试一条提示词。
+- 拥有 Vercel 账号以及应用所需的 API 密钥。
 
-Your app must be compatible with Vercel. If it uses a separately hosted backend, deploy that backend separately and configure a reachable URL.
+你的应用必须与 Vercel 兼容。如果它使用了单独托管的后端，请单独部署该后端，并配置一个可访问的 URL。
 
-## Deploy
+## 部署
 
-Run the command from the folder containing your app's `package.json`, or pass the folder explicitly:
+在包含应用 `package.json` 的目录下运行命令，或显式传入目录：
 
 ```bash
 npx @openuidev/cli@latest deploy ./my-app
 ```
 
-On first use, follow the prompts to sign in and select a Vercel team and project. Later runs reuse the project link.
+首次使用时，按照提示登录并选择 Vercel 团队和项目。之后的运行会复用该项目关联。
 
-To choose the deployment environment explicitly:
+如需显式选择部署环境：
 
 ```bash
-# Preview
+# 预览环境
 npx @openuidev/cli@latest deploy --target preview
 
-# Production
+# 生产环境
 npx @openuidev/cli@latest deploy --prod
 ```
 
-Without either flag, Vercel chooses the deployment environment. Check the destination and access settings before sharing the URL.
+不带这两个标志时，由 Vercel 选择部署环境。分享 URL 之前，请先检查目标环境和访问设置。
 
-## Configure API keys
+## 配置 API 密钥
 
-The CLI reads supported keys, such as `THESYS_API_KEY` and `OPENAI_API_KEY`, from your shell, `.env.local`, and `.env`. Shell values take priority, followed by `.env.local`.
+CLI 会从你的 shell、`.env.local` 和 `.env` 中读取受支持的密钥，例如 `THESYS_API_KEY` 和 `OPENAI_API_KEY`。shell 中的值优先，其次是 `.env.local`。
 
-These values are attached to the deployment's build and runtime. The CLI also asks whether to save missing file values to the Vercel project for future deployments.
+这些值会附加到部署的构建和运行时。CLI 还会询问是否把文件中缺失的值保存到 Vercel 项目，供以后的部署使用。
 
-That save applies to **production, preview, and development** wherever the key is missing. Existing saved values are not overwritten. Declining still uses local values for the current deployment.
+只要某个密钥缺失，保存操作就会应用于**生产环境、预览环境和开发环境**。已保存的值不会被覆盖。即使选择不保存，当前部署仍会使用本地值。
 
-To manage environment variables in Vercel yourself and skip automatic attachment and saving, use:
+如果你想自己在 Vercel 中管理环境变量，跳过自动附加和保存，可以使用：
 
 ```bash
 npx @openuidev/cli@latest deploy --skip-env
 ```
 
-Only supported keys are forwarded automatically; configure other application variables in Vercel. Keep server API keys out of browser-exposed variables such as `NEXT_PUBLIC_*`.
+只有受支持的密钥会被自动转发；其他应用变量请在 Vercel 中自行配置。服务端 API 密钥不要放进 `NEXT_PUBLIC_*` 这类暴露给浏览器的变量。
 
-See the [CLI reference](/docs/api-reference/cli#deploy) for all options.
+全部选项参见 [CLI 参考](/docs/api-reference/cli#deploy)。

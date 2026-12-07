@@ -1,36 +1,35 @@
 ---
-title: OpenUI in production
-description: Track generation failures, fix invalid OpenUI Lang, and keep model requests working in production.
+title: 生产环境中的 OpenUI
+description: 跟踪生成失败、修复无效的 OpenUI Lang，让模型请求在生产环境中持续可用。
 ---
 
 import { GatewayReliabilityVisualization } from "@/components/gateway-reliability-visualization";
 
-Running Generative UI reliably in production takes more than getting an interface to render once. Models can use unknown components, supply invalid properties, leave references unresolved, or stop before completing a response. Model Provider outages can also interrupt generation.
+在生产环境中可靠地运行生成式 UI，不只是让界面成功渲染一次。模型可能使用未知组件、提供无效属性、留下未解析的引用，或在响应完成前中断。模型服务商（Model Provider）的故障也可能打断生成过程。
 
-In our [**reliability benchmark**](/blog/generative-ui-benchmark), OpenUI achieved the highest overall structural validity and the fewest blank screens among the tested frameworks, but no framework was error-free.
+在我们的[**可靠性基准测试**](/blog/generative-ui-benchmark)中，OpenUI 在所有受测框架中取得了最高的整体结构有效性，白屏次数也最少，但没有一个框架能做到零错误。
 
-Production applications need ways to track these failures, fix invalid output, and recover from provider interruptions. OpenUI provides the following tools:
+生产应用需要跟踪这些失败、修复无效输出并从服务商中断中恢复的手段。OpenUI 提供以下工具：
 
 <Cards>
   <Card title="Gateway" href="/docs/gateway">
-    OpenRouter for Generative UI. Access models across providers with automatic fallbacks and
-    correction of invalid OpenUI Lang during streaming.
+    生成式 UI 领域的 OpenRouter。跨服务商访问模型，自动回退，并在流式传输过程中修正无效的 OpenUI Lang。
   </Card>
   <Card title="Autofix" href="/docs/autofix">
-    Fix invalid OpenUI Lang while keeping your existing model provider and inference setup.
+    修复无效的 OpenUI Lang，同时保留你现有的模型服务商和推理配置。
   </Card>
   <Card title="Reliability Monitoring" href="/docs/reliability">
-    Track generation failures, investigate affected interfaces, and identify recurring errors.
+    跟踪生成失败，排查受影响的界面，识别反复出现的错误。
   </Card>
 </Cards>
 
 ## Gateway
 
-OpenUI Gateway provides a unified API to access models across providers through a single endpoint. It sits between your application and the LLM, validates generated OpenUI Lang, and fixes errors as the response streams to your application. It also provides automatic provider fallbacks.
+OpenUI Gateway 提供统一的 API，通过单一端点访问各家服务商的模型。它位于你的应用与 LLM 之间，校验生成的 OpenUI Lang，并在响应流式传输到你的应用时修复错误。它还提供自动的服务商回退。
 
 <GatewayReliabilityVisualization />
 
-Integrate OpenUI Gateway with your existing backend stack, including LangGraph, Vercel AI SDK, or the OpenAI SDK. Gateway provides OpenAI-compatible Chat Completions and Responses APIs:
+将 OpenUI Gateway 集成到你现有的后端技术栈，包括 LangGraph、Vercel AI SDK 或 OpenAI SDK。Gateway 提供与 OpenAI 兼容的 Chat Completions 和 Responses API：
 
 <Tabs items={["Chat Completions", "Responses API"]}>
   <Tab value="Chat Completions">
@@ -71,18 +70,18 @@ Integrate OpenUI Gateway with your existing backend stack, including LangGraph, 
   </Tab>
 </Tabs>
 
-Learn more in the [OpenUI Gateway docs](/docs/gateway).
+更多内容参见 [OpenUI Gateway 文档](/docs/gateway)。
 
 ## Autofix
 
-When you call a model provider directly, invalid OpenUI Lang reaches your application without any correction. The Autofix API fixes it while you keep your existing inference setup. After generation completes, validate the output with the OpenUI Lang parser. If validation fails, send the generation, component specification, and conversation context to Autofix, which returns corrected OpenUI Lang.
+直接调用模型服务商时，无效的 OpenUI Lang 会不加任何修正地进入你的应用。Autofix API 可以修复它，同时保留你现有的推理配置。生成完成后，先用 OpenUI Lang 解析器校验输出；如果校验失败，把生成结果、组件规范和会话上下文发送给 Autofix，它会返回修正后的 OpenUI Lang。
 
-Learn more in the [Autofix docs](/docs/autofix).
+更多内容参见 [Autofix 文档](/docs/autofix)。
 
 ## Reliability Monitoring
 
-Fixing errors keeps interfaces working, but it doesn't tell you why they fail. Reliability Monitoring tracks how often generated interfaces fail and which errors recur, with insights into how to fix them. Inspect the affected OpenUI Lang to find the root cause, then improve your component library, system prompt, or model selection.
+修复错误能让界面继续工作，但不会告诉你失败的原因。Reliability Monitoring 会跟踪生成的界面失败频率以及哪些错误反复出现，并提供修复思路。检查受影响的 OpenUI Lang 找到根本原因，然后改进你的组件库、系统提示词或模型选择。
 
-Monitoring is automatically enabled for Gateway generations and Autofix requests. If you use neither, connect the Observability SDK to track parsing and rendering errors in your application.
+对于 Gateway 的生成和 Autofix 请求，监控会自动启用。如果两者都没使用，可以接入 Observability SDK 来跟踪应用中的解析和渲染错误。
 
-Learn more in the [Reliability Monitoring docs](/docs/reliability).
+更多内容参见 [Reliability Monitoring 文档](/docs/reliability)。

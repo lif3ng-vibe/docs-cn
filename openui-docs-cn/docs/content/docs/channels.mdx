@@ -1,12 +1,9 @@
 ---
 title: Channels
-description: Render OpenUI Lang as native, interactive messages in Slack, Microsoft Teams, Discord, Telegram, and WhatsApp.
+description: 将 OpenUI Lang 渲染为 Slack、Microsoft Teams、Discord、Telegram 和 WhatsApp 中的原生交互式消息。
 ---
 
-Channels lets your agent answer in chat platforms with native, interactive cards instead of
-markdown. The model writes one OpenUI Lang program, and
-[`@openuidev/channels`](/docs/api-reference/channels) compiles it to each platform's own message
-format: field grids, buttons, forms, tables, and charts that work where your users already are.
+Channels 让你的智能体在聊天平台上以原生交互式卡片（而非 markdown）作出回应。模型只需编写一个 OpenUI Lang 程序，[`@openuidev/channels`](/docs/api-reference/channels) 就会把它编译成各平台自己的消息格式：字段网格、按钮、表单、表格和图表，在用户所在的地方直接可用。
 
 <div className="bg-[rgba(0,0,0,0.05)] dark:bg-gray-900 rounded-2xl flex p-2">
   <LazyVideo
@@ -22,32 +19,26 @@ format: field grids, buttons, forms, tables, and charts that work where your use
   />
 </div>
 
-## Supported platforms
+## 支持的平台
 
-| Platform        | Renders to           | Entry point                    |
+| 平台            | 渲染为               | 入口                           |
 | :-------------- | :------------------- | :----------------------------- |
 | Slack           | Block Kit            | `@openuidev/channels/slack`    |
 | Microsoft Teams | Adaptive Cards 1.5   | `@openuidev/channels/teams`    |
 | Discord         | Components V2        | `@openuidev/channels/discord`  |
-| Telegram        | Rich messages        | `@openuidev/channels/telegram` |
-| WhatsApp        | Interactive messages | `@openuidev/channels/whatsapp` |
+| Telegram        | 富消息               | `@openuidev/channels/telegram` |
+| WhatsApp        | 交互式消息           | `@openuidev/channels/whatsapp` |
 
-On Slack, cards stream into the thread while the model writes them.
+在 Slack 上，模型边写，卡片就以流式方式进入会话线程。
 
-## How it works
+## 工作原理
 
-- **One program, every platform.** The model writes OpenUI Lang. Each entry point gives you a
-  system prompt for its platform and compiles the program to that platform's payload.
-- **Clicks don't call the model.** The program's `$variables` are the card's state. When a user
-  clicks a button or submits a form, the package re-renders the same program with the new state
-  and updates the message.
-- **Data comes from your tools.** `Query()` and `Mutation()` in the program call your own tools,
-  so cards show live data.
-- **Bring your own transport.** The package never owns webhooks, tokens, or delivery. Use it with
-  [Bolt](https://tools.slack.dev/bolt-js), Vercel's [Chat SDK](https://vercel.com/chat), Bot
-  Framework, or raw HTTP.
+- **一份程序，通用于所有平台**。模型编写 OpenUI Lang。每个入口都会提供针对其平台的系统提示词，并把程序编译成该平台的 payload。
+- **点击不会调用模型**。程序中的 `$variables` 就是卡片的状态。当用户点击按钮或提交表单时，该包会用新状态重新渲染同一个程序，并更新消息。
+- **数据来自你的工具**。程序中的 `Query()` 和 `Mutation()` 会调用你自己的工具，因此卡片展示的是实时数据。
+- **传输由你提供**。该包从不接管 webhook、token 或消息投递。可以搭配 [Bolt](https://tools.slack.dev/bolt-js)、Vercel 的 [Chat SDK](https://vercel.com/chat)、Bot Framework 或原始 HTTP 使用。
 
-## Install
+## 安装
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm add @openuidev/channels
@@ -65,11 +56,9 @@ yarn add @openuidev/channels
 npm install @openuidev/channels
 ```
 
-## Quickstart
+## 快速开始
 
-A Slack bot that answers every mention with a streamed, interactive card. It uses Bolt in Socket
-Mode and calls the model through [OpenUI Gateway](/docs/gateway) with the
-[AI SDK](https://ai-sdk.dev):
+一个 Slack 机器人，对每次提及都以流式交互式卡片回应。它使用 Socket Mode 的 Bolt，并通过 [OpenUI Gateway](/docs/gateway) 搭配 [AI SDK](https://ai-sdk.dev) 调用模型：
 
 ```ts
 import { App } from "@slack/bolt";
@@ -101,5 +90,4 @@ app.event("app_mention", async ({ event, client }) => {
 await app.start();
 ```
 
-For Teams, Discord, Telegram, and WhatsApp, and for wiring up button clicks, tools, and charts, see
-the [`@openuidev/channels` API reference](/docs/api-reference/channels).
+Teams、Discord、Telegram 和 WhatsApp 的用法，以及按钮点击、工具和图表的接线方式，见 [`@openuidev/channels` API 参考](/docs/api-reference/channels)。

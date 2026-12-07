@@ -1,29 +1,29 @@
 ---
-title: Getting Started
-description: Create a new OpenUI application or add OpenUI to an existing agent.
+title: 快速开始
+description: 创建一个新的 OpenUI 应用，或把 OpenUI 接入现有的智能体。
 ---
 
 import { OpenUIFlowDiagram } from "@/components/openui-flow-diagram";
 
-## Create a new app
+## 创建新应用
 
-You need Node.js 20 or later. Run:
+需要 Node.js 20 或更高版本。运行：
 
 ```bash
 npx @openuidev/cli@latest create
 ```
 
-The setup asks which agent framework to use, then creates the project, installs its dependencies, and can start the development server for you. See the [CLI reference](/docs/api-reference/cli) for framework options and deploying a preview.
+安装向导会询问使用哪个智能体框架，然后创建项目、安装依赖，并可以帮你启动开发服务器。框架选项与预览部署参见 [CLI 参考](/docs/api-reference/cli)。
 
-## End-to-end integration
+## 端到端集成
 
-Add OpenUI to an existing application: define the components the model can use, call a model with a system prompt generated from them, and render the response.
+把 OpenUI 接入现有应用：定义模型可用的组件，用由它们生成的系统提示词调用模型，然后渲染响应。
 
 <OpenUIFlowDiagram />
 
-### 1. Create a component library
+### 1. 创建组件库
 
-Create a library containing the components the model can use:
+创建一个组件库，包含模型可以使用的组件：
 
 ```tsx title="src/lib/openui.tsx"
 import { createLibrary } from "@openuidev/react-lang";
@@ -35,21 +35,21 @@ export const library = createLibrary({
 });
 ```
 
-Learn more about defining components in the [OpenUI Lang documentation](/docs/openui-lang/defining-components).
+关于定义组件的更多内容，参见 [OpenUI Lang 文档](/docs/openui-lang/defining-components)。
 
-### 2. Export the library specification
+### 2. 导出组件库规范
 
-Use the OpenUI CLI to serialize the component library for your server:
+使用 OpenUI CLI 为你的服务端序列化组件库：
 
 ```bash
 npx @openuidev/cli@latest generate src/lib/openui.tsx --spec --out src/lib/openui.spec.json
 ```
 
-The generated specification describes the available components and their properties. Regenerate it whenever the component library changes.
+生成的规范描述了可用组件及其属性。组件库每次变更后都要重新生成。
 
-### 3. Call a model
+### 3. 调用模型
 
-Generate the system prompt from the library specification and send it with the user's message.
+从组件库规范生成系统提示词，并随用户消息一起发送。
 
 ```ts title="server.ts"
 import OpenAI from "openai";
@@ -71,17 +71,17 @@ const completion = await gateway.chat.completions.create({
 });
 ```
 
-Generate an API key and write it to `.env` with the command below. Keep the key on the server and never expose it to browser code.
+用下面的命令生成 API 密钥并写入 `.env`。密钥要保存在服务端，绝不要暴露给浏览器代码。
 
 ```bash
 npx @openuidev/cli@latest generate-api-key
 ```
 
-Gateway repairs invalid OpenUI Lang as the response streams.
+在响应流式返回的过程中，Gateway 会修复无效的 OpenUI Lang。
 
-### 4. Render the UI
+### 4. 渲染 UI
 
-Pass the accumulated OpenUI Lang text to `<Renderer />`. Set `isStreaming` until the server stream closes.
+把累积的 OpenUI Lang 文本传给 `<Renderer />`。在服务端流关闭之前保持 `isStreaming` 为 true。
 
 ```tsx title="src/components/generated-interface.tsx"
 "use client";
@@ -101,10 +101,10 @@ export function GeneratedInterface({ response, isStreaming }) {
 }
 ```
 
-The renderer displays the interface progressively as the response arrives.
+渲染器会在响应到达时渐进式地显示界面。
 
-## Next steps
+## 下一步
 
-- **Add a chat interface:** use [Agent Interface](/docs/agent/getting-started/introduction) for a complete chat UI, add OpenUI to [assistant-ui or CopilotKit](/docs/build-agents), or render generated UI in a [custom chat UI](/docs/build-agents/custom-chat-ui).
-- **Go deeper on OpenUI Lang:** learn about [defining components](/docs/openui-lang/defining-components), [system prompts](/docs/openui-lang/system-prompts), and the [renderer](/docs/openui-lang/renderer).
-- **Run it in production:** read [OpenUI in production](/docs/production), set up [Reliability Monitoring](/docs/reliability), and [deploy your app](/docs/deploy).
+- **添加聊天界面**：使用 [Agent Interface](/docs/agent/getting-started/introduction) 获得完整的聊天 UI，把 OpenUI 接入 [assistant-ui 或 CopilotKit](/docs/build-agents)，或在[自定义聊天界面](/docs/build-agents/custom-chat-ui)中渲染生成的 UI。
+- **深入了解 OpenUI Lang**：学习[定义组件](/docs/openui-lang/defining-components)、[系统提示词](/docs/openui-lang/system-prompts)与[渲染器](/docs/openui-lang/renderer)。
+- **在生产环境运行**：阅读[生产环境中的 OpenUI](/docs/production)，配置 [Reliability Monitoring](/docs/reliability)，并[部署你的应用](/docs/deploy)。

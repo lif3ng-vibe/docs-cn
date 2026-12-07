@@ -1,19 +1,19 @@
 ---
-title: Introduction
-seoTitle: "Docs: build Generative UI from your own components"
-description: Learn to build Generative UI with OpenUI. Define your components, generate OpenUI Lang with any model, and render it as it streams.
+title: 简介
+seoTitle: "文档：用你自己的组件构建生成式 UI"
+description: 学习使用 OpenUI 构建生成式 UI（Generative UI）：定义你的组件，用任意模型生成 OpenUI Lang，并在流式传输过程中实时渲染。
 hideFooter: true
 ---
 
 import { OpenUIFlowDiagram } from "@/components/openui-flow-diagram";
 
-OpenUI is the open standard for Generative UI. At its core is **OpenUI Lang**, a compact language that lets models respond with live, interactive interfaces built from your own components, instead of only text. OpenUI Lang works with any model, agent framework, or chat UI.
+OpenUI 是生成式 UI（Generative UI）的开放标准。其核心是 **OpenUI Lang**——一种紧凑的语言，让模型能够用你自己组件构建的可交互界面来响应，而不只是返回文本。OpenUI Lang 可与任意模型、智能体（agent）框架或聊天界面配合使用。
 
 <div className="not-prose my-6 overflow-hidden rounded-xl border border-fd-border">
   <LazyVideo
     src="/docs-cn/openui/videos/openui-introduction.mp4"
     poster="/docs-cn/openui/videos/openui-introduction-poster.jpg"
-    aria-label="An OpenUI agent answering a question with a generated interface of stat cards and tables"
+    aria-label="OpenUI 智能体用生成的统计卡片与表格界面回答问题"
     autoPlay
     muted
     loop
@@ -23,42 +23,42 @@ OpenUI is the open standard for Generative UI. At its core is **OpenUI Lang**, a
   />
 </div>
 
-[Try the live demo →](/chat)
+[试用在线演示 →](/chat)
 
-Most AI applications are limited to returning text as Markdown or rendering pre-built UI responses. Markdown isn't interactive, and pre-built responses are rigid. They don't adapt to the context of the conversation.
+大多数 AI 应用只能返回 Markdown 文本，或渲染预先构建好的 UI 响应。Markdown 不具备交互性，预构建的响应则过于僵硬，无法适应当前会话的上下文。
 
-With Generative UI, the model composes the interface itself. It selects, configures, and combines components from your component library to build an interface for each request, whether that's an interactive chart, a form, or a multi-tab dashboard.
+有了生成式 UI，模型会自行组合界面。它会从你的组件库中挑选、配置并组合组件，为每个请求构建界面——可能是交互式图表、表单，也可能是多标签页的仪表盘。
 
-## How it works
+## 工作原理
 
-You define the components. The model decides how to combine them for each request, and your application renders the result.
+组件由你定义。模型决定针对每个请求如何组合它们，再由你的应用渲染结果。
 
 <OpenUIFlowDiagram />
 
-1. **Define your component library:** the components the model can use to generate UI.
-2. **Generate the system prompt:** OpenUI turns the library into instructions for the model.
-3. **Call a model:** through [OpenUI Gateway](/docs/gateway) (recommended), which validates and fixes the generation as it streams, or directly with your own provider, using [Autofix](/docs/autofix) to repair invalid output.
-4. **Render the stream:** the `Renderer` draws each component as its line arrives.
+1. **定义组件库**：即模型可用来生成 UI 的组件。
+2. **生成系统提示词**：OpenUI 将组件库转换为给模型的指令。
+3. **调用模型**：通过 [OpenUI Gateway](/docs/gateway)（推荐），它会在流式传输过程中校验并修复生成结果；或者直接使用你自己的服务商，并借助 [Autofix](/docs/autofix) 修复无效输出。
+4. **渲染流式输出**：`Renderer` 在每一行到达时绘制对应组件。
 
-See it end to end in [Getting Started](/docs/getting-started).
+在[快速开始](/docs/getting-started)中查看完整的端到端流程。
 
-## What's in OpenUI
+## OpenUI 包含什么
 
-OpenUI gives you the tools to build Generative UI into your application and run it reliably in production.
+OpenUI 为你提供一套工具，把生成式 UI 构建进你的应用，并在生产环境中可靠运行。
 
-To build Generative UI:
+要构建生成式 UI：
 
-- **[OpenUI Lang](/docs/openui-lang):** Describes interfaces with your own components. Models generate it in less than half the tokens of JSON-based formats, and the renderer displays it progressively as it streams.
-- **[Agent Interface](/docs/agent/getting-started/introduction):** A React SDK for a complete chat interface, with threads, streaming messages, tool activity, and generated components. Connect it to your existing agent backend, or add the renderer to assistant-ui, CopilotKit, or your own chat UI instead.
+- **[OpenUI Lang](/docs/openui-lang)**：用你自己的组件描述界面。模型生成它所需的 Token 不到 JSON 类格式的一半，渲染器会在流式传输过程中渐进式地呈现内容。
+- **[Agent Interface](/docs/agent/getting-started/introduction)**：一个 React SDK，提供完整的聊天界面，包含会话线程、流式消息、工具活动和生成的组件。你可以把它接入现有的智能体后端，也可以改为将渲染器接入 assistant-ui、CopilotKit 或你自己的聊天界面。
 
-To run it in production:
+要在生产环境中运行：
 
-- **[Gateway](/docs/gateway):** OpenRouter for Generative UI. One API for models across providers, with automatic failover when a provider is unavailable and Autofix built in to correct invalid OpenUI Lang as it streams.
-- **[Autofix](/docs/autofix):** Repairs invalid OpenUI Lang after generation with one API call. Keep your existing model provider, inference setup, and agent framework.
-- **[Reliability Monitoring](/docs/reliability):** Shows how often generated interfaces fail, which errors recur, and the generation behind each failure. It's enabled automatically with Gateway and Autofix, or through the Observability SDK with your own inference.
+- **[Gateway](/docs/gateway)**：生成式 UI 领域的 OpenRouter。一个 API 即可访问各家服务商的模型，当某个服务商不可用时自动故障转移，并内置 Autofix，在 OpenUI Lang 流式传输过程中修正无效输出。
+- **[Autofix](/docs/autofix)**：生成完成后，只需一次 API 调用即可修复无效的 OpenUI Lang。保留你现有的模型服务商、推理配置和智能体框架。
+- **[Reliability Monitoring](/docs/reliability)**：展示生成的界面失败频率、哪些错误反复出现，以及每次失败背后的生成内容。使用 Gateway 与 Autofix 时会自动启用，也可以通过 Observability SDK 配合你自己的推理接入。
 
-Learn about correction and monitoring options in [OpenUI in production](/docs/production).
+在[生产环境中的 OpenUI](/docs/production)中了解纠错与监控选项。
 
-## Integrations
+## 集成
 
-OpenUI works with the agent frameworks and frontends you already use, including LangChain & LangGraph, Vercel AI SDK, Google ADK, Mastra, AG-UI, assistant-ui, Vue, Angular, Svelte and React Native. See [all integrations](/docs/integrations).
+OpenUI 可以与你已在使用的智能体框架和前端配合，包括 LangChain 与 LangGraph、Vercel AI SDK、Google ADK、Mastra、AG-UI、assistant-ui、Vue、Angular、Svelte 和 React Native。查看[全部集成](/docs/integrations)。

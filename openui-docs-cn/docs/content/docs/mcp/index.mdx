@@ -1,36 +1,36 @@
 ---
-title: Coding Agent Setup
-description: Give your AI coding tools access to OpenUI with the agent skill or LLM-friendly docs.
+title: 编码智能体配置
+description: 通过智能体技能或对 LLM 友好的文档，让你的 AI 编码工具接入 OpenUI。
 ---
 
-## Agent Skill
+## 智能体技能
 
-OpenUI ships an [Agent Skill](https://agentskills.io) that teaches AI coding assistants how to build Generative UI apps with OpenUI Lang. Once installed, your AI assistant can scaffold projects, define components, generate system prompts, wire up the `Renderer`, and debug malformed LLM output.
+OpenUI 提供了一个 [Agent Skill（智能体技能）](https://agentskills.io)，教 AI 编码助手如何用 OpenUI Lang 构建生成式 UI（generative UI）应用。安装之后，你的 AI 助手就能搭建项目骨架、定义组件、生成系统提示词、接好 `Renderer`，并调试格式有误的 LLM 输出。
 
-Works with Claude Code, Cursor, GitHub Copilot, Codex, and any agent that supports the [agentskills.io](https://agentskills.io) standard.
+适用于 Claude Code、Cursor、GitHub Copilot、Codex，以及任何支持 [agentskills.io](https://agentskills.io) 标准的智能体。
 
-The skill and its supporting references are maintained in the [`thesysdev/skills`](https://github.com/thesysdev/skills/tree/main/skills/openui) repository.
+该技能及其配套参考资料维护在 [`thesysdev/skills`](https://github.com/thesysdev/skills/tree/main/skills/openui) 仓库中。
 
-### Install via the skills CLI (recommended)
+### 通过 skills CLI 安装（推荐）
 
 ```bash
 npx skills add thesysdev/skills --skill openui
 ```
 
-### What the skill covers
+### 技能覆盖的内容
 
-| Area               | Details                                                                       |
+| 领域               | 说明                                                                          |
 | :----------------- | :---------------------------------------------------------------------------- |
-| Component design   | `defineComponent`, `createLibrary`, `.ref` composition, schema ordering       |
-| OpenUI Lang syntax | Expression types, positional args, forward references, streaming rules        |
-| System prompts     | `library.prompt()`, `preamble`, `additionalRules`, `examples`, CLI generation |
-| Rendering          | `<Renderer />`, progressive rendering, `onAction`, `onParseResult`            |
-| SDK packages       | `react-lang`, `react-headless`, `react-ui` — when to use each                 |
-| Debugging          | Diagnosing malformed output, validation errors, unresolved forward refs       |
+| 组件设计           | `defineComponent`、`createLibrary`、`.ref` 组合、schema 排序                  |
+| OpenUI Lang 语法   | 表达式类型、位置参数、前向引用、流式规则                                      |
+| 系统提示词         | `library.prompt()`、`preamble`、`additionalRules`、`examples`、CLI 生成       |
+| 渲染               | `<Renderer />`、渐进式渲染、`onAction`、`onParseResult`                       |
+| SDK 包             | `react-lang`、`react-headless`、`react-ui`——各自适用的场景                    |
+| 调试               | 诊断格式有误的输出、校验错误、未解析的前向引用                                |
 
-## LLM-friendly docs
+## 对 LLM 友好的文档
 
-For tools that support `llms.txt`, or if you want to load docs directly into context:
+对于支持 `llms.txt` 的工具，或者当你想把文档直接加载进上下文时：
 
-- [`/llms.txt`](/llms.txt) — index of all doc pages
-- [`/llms-full.txt`](/llms-full.txt) — full documentation in a single file
+- [`/llms.txt`](/llms.txt)——所有文档页面的索引
+- [`/llms-full.txt`](/llms-full.txt)——完整文档合并为单文件
