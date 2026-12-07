@@ -46,7 +46,7 @@ enum BuiltinActionType {
 - `ContinueConversation`：把用户意图回传给 LLM（`@ToAssistant`）。`@ToAssistant(message, context)` 的可选上下文会原样出现在 `params.context` 中，可以是任意值。
 - `OpenUrl`：在新标签页打开 URL（`@OpenUrl`）。URL 位于 `params.url`。
 
-来自你组件库的[自定义动作](/docs/openui-lang/actions#custom-actions)会以自己的名字作为 `type` 到达，参数放在 `params` 里。当组件库有自定义动作时，`onAction` 的类型来自组件库，检查 `event.type` 可以收窄 `event.params` 的类型。
+来自你组件库的[自定义动作](/docs/openui-lang/actions#自定义动作)会以自己的名字作为 `type` 到达，参数放在 `params` 里。当组件库有自定义动作时，`onAction` 的类型来自组件库，检查 `event.type` 可以收窄 `event.params` 的类型。
 
 渲染器会自己执行以下动作，不会把它们送往 `onAction`：
 
@@ -90,7 +90,7 @@ const MyButton = defineComponent({
 });
 ```
 
-`triggerAction(userMessage, formName?, action?)` 接受可选的第二、第三个参数。要让模型决定组件点击后的行为，给它一个 `action()` prop，并把该 prop 作为第三个参数传入。参见[组件中的动作 prop](/docs/openui-lang/actions#action-props-in-your-components)。
+`triggerAction(userMessage, formName?, action?)` 接受可选的第二、第三个参数。要让模型决定组件点击后的行为，给它一个 `action()` prop，并把该 prop 作为第三个参数传入。参见[组件中的动作 prop](/docs/openui-lang/actions#组件中的动作-prop)。
 
 ---
 

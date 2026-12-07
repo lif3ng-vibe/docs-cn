@@ -1,13 +1,13 @@
 ---
-title: Set up UI generation
-description: Configure an agent backend to respond with OpenUI Lang built from your components.
+title: 配置 UI 生成
+description: 配置智能体后端，使其用由你的组件构建的 OpenUI Lang 进行响应。
 ---
 
-Keep the existing agent framework, tools, and streaming transport. To make the agent respond with generated UI, give it a component library to build from and the instructions for writing OpenUI Lang with that library.
+保留现有的智能体框架、工具和流式传输方式。要让智能体以生成的 UI 进行响应，只需给它一个可供构建的组件库，以及使用该库编写 OpenUI Lang 的说明。
 
-If you followed [Getting Started](/docs/getting-started), steps 2 to 4 will look familiar. This page covers the same setup from the point of view of an agent backend.
+如果你读过[入门指南](/docs/getting-started)，第 2 到第 4 步会似曾相识。本页从智能体后端的角度介绍同一套配置。
 
-## 1. Install the packages
+## 1. 安装依赖包
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm add @openuidev/react-lang @openuidev/react-ui @openuidev/lang-core
@@ -25,11 +25,11 @@ yarn add @openuidev/react-lang @openuidev/react-ui @openuidev/lang-core
 npm install @openuidev/react-lang @openuidev/react-ui @openuidev/lang-core
 ```
 
-`@openuidev/react-lang` renders OpenUI Lang, `@openuidev/react-ui` provides the built-in component library, and `@openuidev/lang-core` generates the system prompt on the server. If the agent uses only your own components, you can leave out `@openuidev/react-ui`.
+`@openuidev/react-lang` 负责渲染 OpenUI Lang，`@openuidev/react-ui` 提供内置组件库，`@openuidev/lang-core` 在服务端生成系统提示词。如果智能体只用你自己的组件，可以不装 `@openuidev/react-ui`。
 
-## 2. Define a component library
+## 2. 定义组件库
 
-The component library is the set of components the agent can use. Create one for the application's design system, or start with OpenUI's built-in library:
+组件库是智能体可以使用的组件集合。可以为应用的设计系统创建一个，或先使用 OpenUI 的内置库：
 
 ```tsx title="src/lib/openui.tsx" tab="Custom" tab-group="component-library"
 import { createLibrary } from "@openuidev/react-lang";
@@ -48,21 +48,21 @@ export {
 } from "@openuidev/react-ui";
 ```
 
-The chat UI imports `library` from this file to render responses, so the agent and the renderer always share the same components. See [Defining Components](/docs/openui-lang/defining-components) to build a custom library.
+聊天界面会从这个文件导入 `library` 来渲染响应，因此智能体和渲染器（renderer）始终共享同一套组件。要构建自定义组件库，参见[定义组件](/docs/openui-lang/defining-components)。
 
-## 3. Export the library specification
+## 3. 导出组件库规范
 
-The backend doesn't need the React components, only a description of them. Use the OpenUI CLI to serialize the library:
+后端并不需要 React 组件本身，只需要对它们的描述。使用 OpenUI CLI 序列化组件库：
 
 ```bash
 npx @openuidev/cli@latest generate src/lib/openui.tsx --spec --out src/lib/openui.spec.json
 ```
 
-The specification lists each component and its props. Regenerate it whenever the library changes, for example in a `prebuild` script.
+规范（specification）会列出每个组件及其属性。组件库每次变动后都要重新生成，例如放在 `prebuild` 脚本里执行。
 
-## 4. Call the model
+## 4. 调用模型
 
-`generateSystemPrompt` turns the specification into the instructions the agent needs to write OpenUI Lang. Send them as the system prompt and route the request through OpenUI Gateway, which corrects invalid OpenUI Lang as it streams and falls back to another provider when one is unavailable.
+`generateSystemPrompt` 把规范转换成智能体编写 OpenUI Lang 所需的说明。把它们作为系统提示词（system prompt）发送，并把请求路由到 OpenUI Gateway——它会在流式输出时修正无效的 OpenUI Lang，并在某个提供商不可用时切换到其他提供商。
 
 ```ts title="server.ts"
 import OpenAI from "openai";
@@ -86,21 +86,21 @@ const completion = await gateway.chat.completions.create({
 });
 ```
 
-If the agent already has a system prompt, append the OpenUI instructions after it.
+如果智能体已有系统提示词，把 OpenUI 说明追加在它后面即可。
 
-Generate an API key and write it to `.env` with:
+生成 API 密钥并写入 `.env`：
 
 ```bash
 npx @openuidev/cli@latest generate-api-key
 ```
 
-Gateway is OpenAI-compatible, so agent frameworks that accept an OpenAI client or base URL can use it without other changes. See the [Gateway documentation](/docs/gateway) for supported models and APIs.
+Gateway 兼容 OpenAI 接口，接受 OpenAI 客户端或 base URL 的智能体框架无需其他改动即可使用。支持的模型和 API 见 [Gateway 文档](/docs/gateway)。
 
-## 5. Stream the response to the chat UI
+## 5. 把响应流式传给聊天界面
 
-The agent's response is now OpenUI Lang text instead of Markdown. If the agent framework already streams text to its chat UI, keep that transport: nothing about it changes.
+智能体的响应现在是 OpenUI Lang 文本而不是 Markdown。如果智能体框架已经把文本流式传给聊天界面，沿用那条传输通道即可：它不需要任何改动。
 
-When writing the route by hand, stream the text deltas:
+如果需要手写路由，就流式输出文本增量：
 
 ```ts title="app/api/chat/route.ts"
 const encoder = new TextEncoder();
@@ -120,4 +120,4 @@ return new Response(body, {
 });
 ```
 
-The chat UI accumulates the text and passes it to the renderer, which draws each component as its line arrives.
+聊天界面累积文本并交给渲染器，渲染器在某一行文本到达时立即绘制对应组件。

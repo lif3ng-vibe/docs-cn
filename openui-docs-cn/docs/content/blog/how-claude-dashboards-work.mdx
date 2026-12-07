@@ -302,7 +302,7 @@ Claude Dashboards arrive at the same architecture as [OpenUI Lang](/docs/openui-
 | **Refresh** | Every visit, drawn first from a 24-hour copy in the reader's browser | 4th argument, in seconds |
 | **Derived values** | Hand-written JS in a `dash.calc` | [`@` functions](/docs/openui-lang/functions) such as `@Filter`, `@Sort` and `@Last`, or your own |
 | **Data into UI** | Hand-written JS: `dash.data(id)` inside `dash.draw` | `data.rows.signups` passed straight into components |
-| **Writes** | No write step in the format; any tool the reader grants can write | [`Mutation(...)`](/docs/openui-lang/queries-mutations#writing-data-with-mutation) run with `@Run` |
+| **Writes** | No write step in the format; any tool the reader grants can write | [`Mutation(...)`](/docs/openui-lang/queries-mutations#用-mutation-写入数据) run with `@Run` |
 | **What the model's output can call** | Any tool of the reader's connectors, each after the reader's consent | Only the tools in `toolProvider` |
 | **Read-only guard** | SQL check in the viewer, for datasets only | Whatever your tools enforce |
 | **Building blocks** | Tokens + d3; Claude writes the HTML | A component library, such as [`@openuidev/dashboard-library`](https://github.com/thesysdev/openui/tree/main/packages/libraries/dashboard) |

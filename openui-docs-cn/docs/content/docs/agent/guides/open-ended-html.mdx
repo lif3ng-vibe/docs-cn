@@ -1,15 +1,15 @@
 ---
-title: Open-ended HTML
-description: Generate self-contained HTML experiences and render them in an AgentInterface detailed view.
+title: 开放式 HTML
+description: 生成自包含的 HTML 体验，并在 AgentInterface 详细视图中渲染。
 ---
 
-OpenUI usually asks the model to compose components from a library. For open-ended generation, the model can instead produce a complete HTML/CSS/JavaScript experience as the props of one OpenUI component.
+OpenUI 通常要求模型从组件库中组合组件。而在开放式生成场景下，模型可以改为产出一个完整的 HTML/CSS/JavaScript 体验，作为单个 OpenUI 组件的 props。
 
-[View the complete example on GitHub →](https://github.com/thesysdev/openui/tree/main/examples/miscellaneous/html-artifact)
+[在 GitHub 上查看完整示例 →](https://github.com/thesysdev/openui/tree/main/examples/miscellaneous/html-artifact)
 
-## How it works
+## 工作原理
 
-The example defines a small library: a `Response` root, a `Markdown` component for normal replies, and an `HtmlArtifact` component the model uses only when asked to build something interactive.
+该示例定义了一个小型组件库：`Response` 根组件、用于普通回复的 `Markdown` 组件，以及只在被要求构建交互式内容时才由模型使用的 `HtmlArtifact` 组件。
 
 ```tsx
 const HtmlArtifactSchema = z.object({
@@ -30,31 +30,31 @@ export const library = createLibrary({
 });
 ```
 
-The model decides per reply: most responses are a `Response` with a single `Markdown` child; a request like "build me a sorting visualizer" produces an `HtmlArtifact`.
+模型对每条回复自行判断：大多数响应是带单个 `Markdown` 子元素的 `Response`；而像“给我做一个排序可视化器”这样的请求则会产出 `HtmlArtifact`。
 
-`HtmlArtifactRenderer` uses the existing chat stream:
+`HtmlArtifactRenderer` 复用现有的聊天流：
 
-1. `useIsStreaming()` tracks whether the document is still arriving.
-2. A compact preview remains inline in the conversation.
-3. `DetailedViewPanel` opens the result on the right.
-4. The **Raw** tab shows the incoming source.
-5. The **Rendered** tab shows a loading state, then switches to a sandboxed iframe when the stream completes.
+1. `useIsStreaming()` 跟踪文档是否仍在传输中。
+2. 紧凑的预览保持内嵌在会话中。
+3. `DetailedViewPanel` 在右侧打开结果。
+4. **Raw** 标签页显示传输中的源码。
+5. **Rendered** 标签页先显示加载状态，流结束后切换到沙箱化的 iframe。
 
-No additional streaming endpoint or tool call is required.
+不需要额外的流式端点或工具调用。
 
-## Teach the model
+## 教会模型
 
-Generate the system prompt with `openui generate`. Prompt rules should tell the model to:
+用 `openui generate` 生成系统提示词。提示词规则应告诉模型：
 
-- use `Markdown` for normal conversation and `HtmlArtifact` only when asked to build something interactive;
-- produce a self-contained HTML document or fragment;
-- use inline CSS and JavaScript;
-- avoid external scripts, styles, fonts, images, and network requests;
-- omit Markdown fences;
-- correctly escape the HTML inside the OpenUI Lang string.
+- 普通对话使用 `Markdown`，只有被要求构建交互式内容时才使用 `HtmlArtifact`；
+- 产出自包含的 HTML 文档或片段；
+- 使用内联 CSS 和 JavaScript；
+- 避免外部脚本、样式、字体、图片和网络请求；
+- 省略 Markdown 围栏；
+- 在 OpenUI Lang 字符串中正确转义 HTML。
 
-See the example's [`library.tsx`](https://github.com/thesysdev/openui/blob/main/examples/miscellaneous/html-artifact/src/library.tsx) for the complete prompt options.
+完整的提示词选项参见示例中的 [`library.tsx`](https://github.com/thesysdev/openui/blob/main/examples/miscellaneous/html-artifact/src/library.tsx)。
 
-## Before production
+## 上生产环境之前
 
-Generated HTML is untrusted content. Normalize and validate the document, enforce a Content Security Policy, restrict network access, keep the iframe sandbox narrow, and validate any messages crossing the iframe boundary.
+生成的 HTML 是不可信内容。请对文档做规范化与校验，实施内容安全策略（CSP），限制网络访问，尽量收窄 iframe 沙箱权限，并对所有跨越 iframe 边界的消息进行校验。

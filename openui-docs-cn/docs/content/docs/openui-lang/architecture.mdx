@@ -139,7 +139,7 @@ export const tools: ToolSpec[] = [
 
 ### 2. 生成提示词并调用 LLM
 
-提示词必须列出你的工具，因此你的后端要用 `generateSystemPrompt` 构建提示词并调用提供商。Gateway 用 `generateSystemPrompt({ cloud: true, library })` 构建自己的提示词，只接受 `preamble`、`examples` 和 `additionalRules`，其余选项一律丢弃，包括 `tools`。[系统提示词](/docs/openui-lang/system-prompts#where-the-prompt-is-built)列出了全部选项。
+提示词必须列出你的工具，因此你的后端要用 `generateSystemPrompt` 构建提示词并调用提供商。Gateway 用 `generateSystemPrompt({ cloud: true, library })` 构建自己的提示词，只接受 `preamble`、`examples` 和 `additionalRules`，其余选项一律丢弃，包括 `tools`。[系统提示词](/docs/openui-lang/system-prompts#提示词在哪里生成)列出了全部选项。
 
 ```ts
 // route.ts

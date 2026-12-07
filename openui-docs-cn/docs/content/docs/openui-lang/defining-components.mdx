@@ -151,7 +151,7 @@ const library = createLibrary({
 });
 ```
 
-参见[函数](/docs/openui-lang/functions)与[动作](/docs/openui-lang/actions)。若要在现有组件库之上追加，参见[扩展组件库](#extending-a-library)。
+参见[函数](/docs/openui-lang/functions)与[动作](/docs/openui-lang/actions)。若要在现有组件库之上追加，参见[扩展组件库](#扩展组件库)。
 
 ## `root` 字段
 
@@ -171,7 +171,7 @@ const library = createLibrary({
 
 `root` 必须与组件库中某个组件的 `name` 匹配。如果省略，提示词会用 "Root" 作为占位符。
 
-根组件还决定程序没有 `root` 语句时的回退行为。参见[入口语句](/docs/openui-lang/specification#entry-statement)。
+根组件还决定程序没有 `root` 语句时的回退行为。参见[入口语句](/docs/openui-lang/specification#入口语句)。
 
 内置组件库方面：`openuiLibrary` 使用 `Stack`（灵活的布局容器），而 `openuiChatLibrary` 使用 `Card`（为聊天响应优化的纵向容器）。
 
@@ -304,4 +304,4 @@ LLM 按名字挑选组件。`PricingTable` 比 `Table3` 更清晰。`description
 
 ### 用带 notes 的 `componentGroups`
 
-把相关组件分组，并加上诸如 “比较用 BarChart，趋势用 LineChart” 的说明来引导 LLM 的选择。参见上文[组件分组](#grouping-components-in-prompt-output)。
+把相关组件分组，并加上诸如 “比较用 BarChart，趋势用 LineChart” 的说明来引导 LLM 的选择。参见上文[组件分组](#在提示词输出中为组件分组)。

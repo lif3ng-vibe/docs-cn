@@ -9,4 +9,4 @@ Action props | 动作 prop | 动作-prop
 `library.extend` | `library.extend` | libraryextend
 Entry rule | 入口规则 | 入口规则
 Message format | 消息格式 | 消息格式
-Vue, Svelte, and Angular | Vue、Svelte 与 Angular | vue-svelte-与-angular
+Vue, Svelte, and Angular | Vue、Svelte 与 Angular | vuesvelte-与-angular

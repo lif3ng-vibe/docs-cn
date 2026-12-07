@@ -1,74 +1,74 @@
 ---
-title: "<AgentInterface> props"
-description: Every prop of AgentInterface, grouped by area (adapters, rendering, theme, branding, starters, routing, scrolling, and children).
+title: "<AgentInterface> 的 Props"
+description: AgentInterface 的全部 props，按用途分组（适配器、渲染、主题、品牌、起步建议、路由、滚动与 children）。
 ---
 
-`AgentInterface` from `@openuidev/react-ui` is the only chat component you mount. It owns the layout: sidebar, thread list, composer, routing, and the workspace rail. You configure all of it through `AgentInterfaceProps`. This page lists every prop, grouped by what it controls.
+`@openuidev/react-ui` 中的 `AgentInterface` 是你唯一需要挂载的聊天组件。它掌管整个布局：侧边栏、线程列表、输入框、路由和工作区栏。所有这些都通过 `AgentInterfaceProps` 配置。本页列出每个 prop，按其控制的方面分组。
 
-The only required prop is `llm`. Everything else is optional and falls back to a sensible default.
+唯一必填的 prop 是 `llm`。其余都是可选的，缺省时有合理的默认值。
 
-## At a glance
+## 一览
 
-| Prop                   | Type                                          | Required | Default                        |
+| Prop                   | 类型                                          | 必填    | 默认值                         |
 | ---------------------- | --------------------------------------------- | -------- | ------------------------------ |
-| `llm`                  | `ChatLLM`                                     | **Yes**  | none                           |
-| `storage`              | `ChatStorage`                                 | No       | internal in-memory (ephemeral) |
-| `artifactRenderers`    | `ReadonlyArray<ArtifactRendererConfig<any>>`  | No       | none                           |
-| `artifactCategories`   | `ArtifactCategory[]`                          | No       | none (single "Artifacts" item) |
-| `artifactAutoOpen`     | `boolean`                                     | No       | `true`                         |
-| `componentLibrary`     | `Library`                                     | No       | none (markdown rendering)      |
-| `onAction`             | `(event: ActionEvent) => void`                | No       | none                           |
-| `components`           | `AgentInterfaceComponents`                    | No       | none                           |
-| `theme`                | `ThemeProps`                                  | No       | built-in theme                 |
-| `disableThemeProvider` | `boolean`                                     | No       | `false`                        |
-| `logoUrl`              | `string`                                      | No       | none                           |
-| `agentName`            | `string`                                      | No       | none                           |
-| `labels`               | `AgentInterfaceLabels`                        | No       | built-in labels                |
-| `starters`             | `ConversationStarterProps[]`                  | No       | none                           |
-| `starterVariant`       | `"short" \| "long" \| "card"`                 | No       | none                           |
-| `path`                 | `string`                                      | No       | none (uncontrolled)            |
-| `defaultPath`          | `string`                                      | No       | thread view (`undefined`)      |
-| `onNavigate`           | `(next: string \| undefined) => void`         | No       | none (uncontrolled)            |
-| `scrollVariant`        | `"always" \| "once" \| "user-message-anchor"` | No       | `"user-message-anchor"`        |
-| `scrollOnLoad`         | `boolean`                                     | No       | `true`                         |
-| `children`             | `ReactNode`                                   | No       | none                           |
+| `llm`                  | `ChatLLM`                                     | **是**   | 无                             |
+| `storage`              | `ChatStorage`                                 | 否       | 内部内存存储（临时）           |
+| `artifactRenderers`    | `ReadonlyArray<ArtifactRendererConfig<any>>`  | 否       | 无                             |
+| `artifactCategories`   | `ArtifactCategory[]`                          | 否       | 无（单个 “Artifacts” 条目）    |
+| `artifactAutoOpen`     | `boolean`                                     | 否       | `true`                         |
+| `componentLibrary`     | `Library`                                     | 否       | 无（markdown 渲染）            |
+| `onAction`             | `(event: ActionEvent) => void`                | 否       | 无                             |
+| `components`           | `AgentInterfaceComponents`                    | 否       | 无                             |
+| `theme`                | `ThemeProps`                                  | 否       | 内置主题                       |
+| `disableThemeProvider` | `boolean`                                     | 否       | `false`                        |
+| `logoUrl`              | `string`                                      | 否       | 无                             |
+| `agentName`            | `string`                                      | 否       | 无                             |
+| `labels`               | `AgentInterfaceLabels`                        | 否       | 内置文案                       |
+| `starters`             | `ConversationStarterProps[]`                  | 否       | 无                             |
+| `starterVariant`       | `"short" \| "long" \| "card"`                 | 否       | 无                             |
+| `path`                 | `string`                                      | 否       | 无（非受控）                   |
+| `defaultPath`          | `string`                                      | 否       | 线程视图（`undefined`）        |
+| `onNavigate`           | `(next: string \| undefined) => void`         | 否       | 无（非受控）                   |
+| `scrollVariant`        | `"always" \| "once" \| "user-message-anchor"` | 否       | `"user-message-anchor"`        |
+| `scrollOnLoad`         | `boolean`                                     | 否       | `true`                         |
+| `children`             | `ReactNode`                                   | 否       | 无                             |
 
-The rest of this page explains each group.
+本页其余部分逐组说明。
 
-## Adapters
+## 适配器
 
-These two props connect `AgentInterface` to your backend. They are independent channels: `llm` produces replies, `storage` persists threads and artifacts.
+这两个 prop 把 `AgentInterface` 连接到你的后端。它们是相互独立的通道：`llm` 负责生成回复，`storage` 负责持久化线程和工件。
 
-| Prop      | Type          | Required | Default                        | Description                                           |
-| --------- | ------------- | -------- | ------------------------------ | ----------------------------------------------------- |
-| `llm`     | `ChatLLM`     | **Yes**  | none                           | Sends messages to your backend and streams the reply. |
-| `storage` | `ChatStorage` | No       | internal in-memory (ephemeral) | Persists thread history (and, optionally, artifacts). |
+| Prop      | 类型          | 必填   | 默认值                         | 说明                                                   |
+| --------- | ------------- | ------ | ------------------------------ | ------------------------------------------------------ |
+| `llm`     | `ChatLLM`     | **是** | 无                             | 把消息发送到你的后端并流式返回回复。                   |
+| `storage` | `ChatStorage` | 否     | 内部内存存储（临时）           | 持久化线程历史（以及可选的工件）。                     |
 
-`llm` is a `ChatLLM`, usually built with `fetchLLM()`. `fetchLLM()` POSTs `{ threadId, messages }` to your route and parses the streamed response. See [Conversations](/docs/agent/core-concepts/conversations) for the model, and the [Adapters & formats reference](/docs/agent/reference/adapters-and-formats) for the full `ChatLLM` / `fetchLLM()` surface and the stream adapters that parse each provider's stream.
+`llm` 是一个 `ChatLLM`，通常用 `fetchLLM()` 构建。`fetchLLM()` 向你的路由 POST `{ threadId, messages }` 并解析流式响应。模型相关见[会话](/docs/agent/core-concepts/conversations)；完整的 `ChatLLM` / `fetchLLM()` 接口面以及解析各提供商流的流式适配器，见[适配器与格式参考](/docs/agent/reference/adapters-and-formats)。
 
-`storage` is a `ChatStorage`: `{ thread: ThreadStorage; artifact?: ArtifactStorage }`. Omit it and conversations live only in memory: a page refresh clears everything. Build one with `restStorage()`, or implement the interfaces yourself. The full adapter interfaces (`ChatLLM`, `ChatStorage`, `ThreadStorage`, `ArtifactStorage`, `fetchLLM`, `restStorage`) are in the [Adapters & formats reference](/docs/agent/reference/adapters-and-formats).
+`storage` 是一个 `ChatStorage`：`{ thread: ThreadStorage; artifact?: ArtifactStorage }`。省略它，会话就只存在于内存中：刷新页面一切清空。可以用 `restStorage()` 构建一个，也可以自己实现这些接口。完整的适配器接口（`ChatLLM`、`ChatStorage`、`ThreadStorage`、`ArtifactStorage`、`fetchLLM`、`restStorage`）见[适配器与格式参考](/docs/agent/reference/adapters-and-formats)。
 
 <Callout type="info">
-  The provider API call always happens on your server. `fetchLLM()` only ever talks to your own
-  route, so provider keys never reach the browser.
+  提供商 API 调用总是发生在你的服务端。`fetchLLM()` 只与你自己路由通信，因此提供商密钥
+  永远不会到达浏览器。
 </Callout>
 
-## Rendering
+## 渲染
 
-These props control how the assistant's output renders: artifacts such as dashboards and apps, and the message body.
+这些 prop 控制智能体输出的渲染方式：仪表盘、应用等工件，以及消息正文。
 
-| Prop                 | Type                                         | Required | Default | Description                                                                           |
-| -------------------- | -------------------------------------------- | -------- | ------- | ------------------------------------------------------------------------------------- |
-| `artifactRenderers`  | `ReadonlyArray<ArtifactRendererConfig<any>>` | No       | none    | Renderers that display artifacts (from a tool call or from stored content).           |
-| `artifactCategories` | `ArtifactCategory[]`                         | No       | none    | User-defined groupings for the artifact browser and workspace rail.                   |
-| `artifactAutoOpen`   | `boolean`                                    | No       | `true`  | Opens a new artifact in the workspace panel while it streams. At most one per reply.  |
-| `componentLibrary`   | `Library`                                    | No       | none    | Turns on Generative UI: components rendered inline in chat.                           |
-| `onAction`           | `(event: ActionEvent) => void`               | No       | none    | Receives the Generative UI actions the chat does not handle, such as custom actions.  |
-| `components`         | `AgentInterfaceComponents`                   | No       | none    | Replace assistant answers, user messages, and the turn's tool timeline independently. |
+| Prop                 | 类型                                         | 必填 | 默认值 | 说明                                                                                   |
+| -------------------- | -------------------------------------------- | ---- | ------ | -------------------------------------------------------------------------------------- |
+| `artifactRenderers`  | `ReadonlyArray<ArtifactRendererConfig<any>>` | 否   | 无     | 展示工件的渲染器（来自工具调用或存储的内容）。                                         |
+| `artifactCategories` | `ArtifactCategory[]`                         | 否   | 无     | 工件浏览器与工作区栏中用户自定义的分组。                                               |
+| `artifactAutoOpen`   | `boolean`                                    | 否   | `true` | 工件流式生成时在工作区面板中打开它；每条回复最多一个。                                 |
+| `componentLibrary`   | `Library`                                    | 否   | 无     | 开启生成式 UI：组件内联渲染在聊天中。                                                  |
+| `onAction`           | `(event: ActionEvent) => void`               | 否   | 无     | 接收聊天未处理的生成式 UI 动作，例如自定义动作。                                       |
+| `components`         | `AgentInterfaceComponents`                   | 否   | 无     | 分别替换智能体回答、用户消息和该轮的工具时间线。                                       |
 
 ### `artifactRenderers`
 
-Each entry is built with `defineArtifactRenderer` and links a tool name (or names) to a `preview` (inline in the message) and an `actual` (full view in the workspace panel or a full-page artifact view). The registry indexes by both `toolName` and `type`. See the [`defineArtifactRenderer` reference](/docs/agent/reference/define-artifact-renderer).
+每一项都用 `defineArtifactRenderer` 构建，把一个（或多个）工具名关联到一个 `preview`（消息内嵌）和一个 `actual`（工作区面板或整页工件视图中的完整视图）。注册表同时按 `toolName` 和 `type` 索引。见 [`defineArtifactRenderer` 参考](/docs/agent/reference/define-artifact-renderer)。
 
 ```tsx
 import { AgentInterface, defineArtifactRenderer } from "@openuidev/react-ui";
@@ -86,7 +86,7 @@ const codeArtifact = defineArtifactRenderer({
 
 ### `artifactCategories`
 
-Categories group artifacts in the artifact browser. They do not depend on whether an artifact is static or live. Each is `{ name: string; filter: { type: string[] } }`. Without categories, the sidebar shows a single "Artifacts" item; with them, one item per category.
+分类在工件浏览器中对工件分组。它与工件是静态还是实时无关。每一项是 `{ name: string; filter: { type: string[] } }`。没有分类时，侧边栏只显示一个 “Artifacts” 条目；有了分类，每个分类一个条目。
 
 ```tsx
 <AgentInterface
@@ -101,7 +101,7 @@ Categories group artifacts in the artifact browser. They do not depend on whethe
 
 ### `componentLibrary`
 
-Pass a library (e.g. `openuiLibrary` from `@openuidev/react-ui/genui-lib`) to enable Generative UI: the LLM renders rich, interactive components **inline in chat messages**, beyond markdown. This is distinct from artifacts (durable outputs in panels and pages). See [Generative UI](/docs/agent/core-concepts/generative-ui).
+传入一个组件库（例如 `@openuidev/react-ui/genui-lib` 的 `openuiLibrary`）即可开启生成式 UI：LLM 能在**聊天消息中内联**渲染富交互组件，超越 markdown。这与工件（面板和页面中的持久输出）是两回事。见[生成式 UI](/docs/agent/core-concepts/generative-ui)。
 
 ```tsx
 import { AgentInterface } from "@openuidev/react-ui";
@@ -112,7 +112,7 @@ import { openuiLibrary } from "@openuidev/react-ui/genui-lib";
 
 ### `onAction`
 
-`AgentInterface` handles two actions of Generative UI components itself: `@ToAssistant` sends a new user message and `@OpenUrl` opens the link in a new tab. Those never reach `onAction`. `onAction` receives the other actions, such as the [custom actions](/docs/openui-lang/actions#custom-actions) your `componentLibrary` defines.
+`AgentInterface` 自行处理生成式 UI 组件的两种动作：`@ToAssistant` 发送一条新的用户消息，`@OpenUrl` 在新标签页打开链接。这些永远不会到达 `onAction`。`onAction` 接收其余动作，例如你的 `componentLibrary` 定义的[自定义动作](/docs/openui-lang/actions#自定义动作)。
 
 ```tsx
 <AgentInterface
@@ -126,55 +126,55 @@ import { openuiLibrary } from "@openuidev/react-ui/genui-lib";
 />
 ```
 
-`onAction` is only called for messages that `AgentInterface` renders from `componentLibrary`. When you pass `components.AssistantMessage`, it is not called. Pass `onAction` to the `Renderer` in your component instead.
+`onAction` 只对 `AgentInterface` 从 `componentLibrary` 渲染的消息触发。传入 `components.AssistantMessage` 后它就不会被调用；此时请把 `onAction` 传给你组件中的 `Renderer`。
 
 ### `components`
 
-Override the message components directly: `{ AssistantMessage?, ToolCallTimeline?, UserMessage? }`. Message rendering precedence is **`components` > `componentLibrary` > built-in default**, so an explicit `components` entry always wins. See [Message rendering](/docs/agent/customize/message-rendering).
+直接覆盖消息组件：`{ AssistantMessage?, ToolCallTimeline?, UserMessage? }`。消息渲染的优先级是 **`components` > `componentLibrary` > 内置默认**，因此显式的 `components` 条目总是胜出。见[消息渲染](/docs/agent/customize/message-rendering)。
 
-## Theme
+## 主题
 
-| Prop                   | Type         | Required | Default        | Description                                                          |
-| ---------------------- | ------------ | -------- | -------------- | -------------------------------------------------------------------- |
-| `theme`                | `ThemeProps` | No       | built-in theme | Customizes colors, radii, and typography.                            |
-| `disableThemeProvider` | `boolean`    | No       | `false`        | Skip the built-in theme provider when your app already supplies one. |
+| Prop                   | 类型         | 必填 | 默认值   | 说明                                                                   |
+| ---------------------- | ------------ | ---- | -------- | ---------------------------------------------------------------------- |
+| `theme`                | `ThemeProps` | 否   | 内置主题 | 自定义颜色、圆角和字体。                                               |
+| `disableThemeProvider` | `boolean`    | 否   | `false`  | 当你的应用已经提供了兼容的主题 provider 时，跳过内置主题 provider。    |
 
-Set `disableThemeProvider` to `true` when `AgentInterface` is mounted inside an app that already wraps it in a compatible theme provider, to avoid nesting two.
+当 `AgentInterface` 挂载在一个已经用兼容主题 provider 包裹它的应用里时，把 `disableThemeProvider` 设为 `true`，避免嵌套两层。
 
-## Branding
+## 品牌
 
-| Prop        | Type                   | Required | Default         | Description                                                                                   |
-| ----------- | ---------------------- | -------- | --------------- | --------------------------------------------------------------------------------------------- |
-| `logoUrl`   | `string`               | No       | none            | Logo shown in the sidebar header and the mobile header.                                       |
-| `agentName` | `string`               | No       | none            | Agent name shown next to the logo.                                                            |
-| `labels`    | `AgentInterfaceLabels` | No       | built-in labels | Text for the artifact browser and workspace: `{ defaultCategory?, workspaceToggle?, tabs? }`. |
+| Prop        | 类型                   | 必填 | 默认值   | 说明                                                                                          |
+| ----------- | ---------------------- | ---- | -------- | --------------------------------------------------------------------------------------------- |
+| `logoUrl`   | `string`               | 否   | 无       | 显示在侧边栏头部和移动端头部的 logo。                                                         |
+| `agentName` | `string`               | 否   | 无       | 显示在 logo 旁边的智能体名称。                                                                |
+| `labels`    | `AgentInterfaceLabels` | 否   | 内置文案 | 工件浏览器与工作区的文案：`{ defaultCategory?, workspaceToggle?, tabs? }`。                   |
 
-These feed the default `SidebarHeader` and `MobileHeader`. To go further, replace those slots. See [Sidebar](/docs/agent/customize/sidebar).
+这些值会进入默认的 `SidebarHeader` 和 `MobileHeader`。想更进一步，就替换这些 slot。见[侧边栏](/docs/agent/customize/sidebar)。
 
-## Starters
+## 起步建议
 
-Conversation starters are the suggested prompts shown on the welcome screen and in the composer.
+会话起步建议是显示在欢迎屏幕和输入框中的推荐提示词。
 
-| Prop             | Type                          | Required | Default | Description                                    |
-| ---------------- | ----------------------------- | -------- | ------- | ---------------------------------------------- |
-| `starters`       | `ConversationStarterProps[]`  | No       | none    | Suggested prompts to seed a conversation.      |
-| `starterVariant` | `"short" \| "long" \| "card"` | No       | none    | Layout variant for how starters are presented. |
+| Prop             | 类型                          | 必填 | 默认值 | 说明                                            |
+| ---------------- | ----------------------------- | ---- | ------ | ----------------------------------------------- |
+| `starters`       | `ConversationStarterProps[]`  | 否   | 无     | 用于开启会话的推荐提示词。                      |
+| `starterVariant` | `"short" \| "long" \| "card"` | 否   | 无     | 起步建议的呈现布局变体。                        |
 
-Each starter is `{ displayText: string; prompt: string; icon?: ReactNode }`. `displayText` is the label on the suggestion chip and `prompt` is the message sent when it is clicked. These props set the defaults for the `Welcome` and `Composer` slots; either slot can also take its own `starters` / `starterVariant`. See [Welcome & starters](/docs/agent/customize/welcome-and-starters).
+每个起步建议是 `{ displayText: string; prompt: string; icon?: ReactNode }`。`displayText` 是建议标签上的文字，`prompt` 是点击时发送的消息。这些 prop 为 `Welcome` 和 `Composer` slot 设置默认值；两个 slot 也都可以各自接收 `starters` / `starterVariant`。见[欢迎语与起步建议](/docs/agent/customize/welcome-and-starters)。
 
-## Routing
+## 路由
 
-`AgentInterface` has a built-in router. `undefined` is the thread view; non-`undefined` paths select Routes and the artifact browser.
+`AgentInterface` 内置路由。`undefined` 表示线程视图；非 `undefined` 的路径选中 Route 和工件浏览器。
 
-| Prop          | Type                                  | Required | Default                   | Description                                                    |
-| ------------- | ------------------------------------- | -------- | ------------------------- | -------------------------------------------------------------- |
-| `path`        | `string`                              | No       | none (uncontrolled)       | Controlled current route.                                      |
-| `defaultPath` | `string`                              | No       | thread view (`undefined`) | Uncontrolled initial route.                                    |
-| `onNavigate`  | `(next: string \| undefined) => void` | No       | none (uncontrolled)       | Navigation callback; **its presence selects controlled mode**. |
+| Prop          | 类型                                  | 必填 | 默认值                    | 说明                                                           |
+| ------------- | ------------------------------------- | ---- | ------------------------- | -------------------------------------------------------------- |
+| `path`        | `string`                              | 否   | 无（非受控）              | 受控的当前路由。                                               |
+| `defaultPath` | `string`                              | 否   | 线程视图（`undefined`）   | 非受控的初始路由。                                             |
+| `onNavigate`  | `(next: string \| undefined) => void` | 否   | 无（非受控）              | 导航回调；**它的存在即选择受控模式**。                         |
 
-Controlled mode is chosen by the **presence of `onNavigate`**, not by `path !== undefined`, because `undefined` is a valid path (the thread view). In controlled mode, drive `path` from your own router and update it inside `onNavigate`. In uncontrolled mode, set an initial route with `defaultPath` and let the component manage navigation internally.
+受控模式由 **`onNavigate` 是否存在** 决定，而不是 `path !== undefined`，因为 `undefined` 是一个有效路径（线程视图）。受控模式下，用你自己的路由驱动 `path`，并在 `onNavigate` 中更新它。非受控模式下，用 `defaultPath` 设置初始路由，让组件内部管理导航。
 
-Controlled consumers must round-trip the reserved artifact-browser paths (`artifacts/{category}` and `artifacts/{category}/{id}`), which are matched before your own `AgentInterface.Route` entries. Read the current route and navigate from anywhere inside the component with the `useNav()` hook (from `@openuidev/react-ui`).
+受控使用方必须把工件浏览器的保留路径（`artifacts/{category}` 和 `artifacts/{category}/{id}`）原样回传，它们会先于你自己的 `AgentInterface.Route` 条目被匹配。在组件内部任何位置都可以用 `useNav()` Hook（来自 `@openuidev/react-ui`）读取当前路由并发起导航。
 
 ```tsx
 // Uncontrolled: open on a specific route at mount.
@@ -184,20 +184,20 @@ Controlled consumers must round-trip the reserved artifact-browser paths (`artif
 <AgentInterface llm={llm} path={path} onNavigate={setPath} />;
 ```
 
-## Scrolling
+## 滚动
 
-| Prop            | Type                                          | Required | Default                 | Description                                                                                                                                                                                         |
-| --------------- | --------------------------------------------- | -------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scrollVariant` | `"always" \| "once" \| "user-message-anchor"` | No       | `"user-message-anchor"` | `"user-message-anchor"` pins the latest user message to the top. `"always"` follows the reply to the bottom until the user scrolls up. `"once"` scrolls to the bottom once when a message is added. |
-| `scrollOnLoad`  | `boolean`                                     | No       | `true`                  | Scroll to the latest message when a thread loads or the user switches threads.                                                                                                                      |
+| Prop            | 类型                                          | 必填 | 默认值                  | 说明                                                                                                                                                                                                |
+| --------------- | --------------------------------------------- | ---- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scrollVariant` | `"always" \| "once" \| "user-message-anchor"` | 否   | `"user-message-anchor"` | `"user-message-anchor"` 把最新的用户消息固定在顶部。`"always"` 跟随回复滚动到底部，直到用户向上滚动。`"once"` 在消息增加时滚动到底部一次。                                                           |
+| `scrollOnLoad`  | `boolean`                                     | 否   | `true`                  | 线程加载或用户切换线程时滚动到最新消息。                                                                                                                                                            |
 
 ## Children
 
-| Prop       | Type        | Required | Default | Description                                  |
-| ---------- | ----------- | -------- | ------- | -------------------------------------------- |
-| `children` | `ReactNode` | No       | none    | Slots, primitives, Routes, and free content. |
+| Prop       | 类型        | 必填 | 默认值 | 说明                                          |
+| ---------- | ----------- | ---- | ------ | --------------------------------------------- |
+| `children` | `ReactNode` | 否   | 无     | slot、基础组件、Route 和自由内容。            |
 
-`children` is where composition happens. Pass the compound statics on `AgentInterface`: slots (`AgentInterface.Sidebar`, `.Welcome`, `.Composer`, `.Workspace`, and so on), primitives (`AgentInterface.SidebarItem`, `.ThreadList`, `.Messages`, and so on), and `AgentInterface.Route` for multi-page content. Slots not provided fall back to their built-in defaults. See the [Components reference](/docs/agent/reference/components).
+`children` 是组合发生的地方。在 `AgentInterface` 上传入复合静态成员：slot（`AgentInterface.Sidebar`、`.Welcome`、`.Composer`、`.Workspace` 等）、基础组件（`AgentInterface.SidebarItem`、`.ThreadList`、`.Messages` 等），以及用于多页面内容的 `AgentInterface.Route`。未提供的 slot 会回退到内置默认。见[组件参考](/docs/agent/reference/components)。
 
 ```tsx
 <AgentInterface llm={llm}>
@@ -211,9 +211,9 @@ Controlled consumers must round-trip the reserved artifact-browser paths (`artif
 </AgentInterface>
 ```
 
-## Related references
+## 相关参考
 
-- [Adapters & formats](/docs/agent/reference/adapters-and-formats): `ChatLLM`, `ChatStorage`, `ThreadStorage`, `ArtifactStorage`, `fetchLLM`, `restStorage`, the stream adapters, and the message formats used to build `llm` and `storage`.
-- [`defineArtifactRenderer`](/docs/agent/reference/define-artifact-renderer): the shape of each `artifactRenderers` entry.
-- [Hooks](/docs/agent/reference/hooks): `useNav`, `useThread`, `useArtifactStorage`, and the rest.
-- [Components](/docs/agent/reference/components): the slots and primitives you pass as `children`.
+- [适配器与格式](/docs/agent/reference/adapters-and-formats)：`ChatLLM`、`ChatStorage`、`ThreadStorage`、`ArtifactStorage`、`fetchLLM`、`restStorage`，以及构建 `llm` 和 `storage` 所用的流式适配器与消息格式。
+- [`defineArtifactRenderer`](/docs/agent/reference/define-artifact-renderer)：每个 `artifactRenderers` 条目的结构。
+- [Hooks](/docs/agent/reference/hooks)：`useNav`、`useThread`、`useArtifactStorage` 等。
+- [组件](/docs/agent/reference/components)：作为 `children` 传入的 slot 与基础组件。

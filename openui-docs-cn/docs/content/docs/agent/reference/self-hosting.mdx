@@ -1,29 +1,28 @@
 ---
-title: Connect a backend
-description: Connect your LLM with a streaming route and persist threads and artifacts with your own storage.
+title: 连接后端
+description: 用流式路由连接你的 LLM，并用你自己的存储持久化线程和工件。
 ---
 
-`<AgentInterface>` connects to an agent through your application route. You run the backend with your own provider keys, database, and server framework.
+`<AgentInterface>` 通过你的应用路由连接到智能体。后端由你自己运行，使用自己的提供商密钥、数据库和服务端框架。
 
-Everything `<AgentInterface>` needs from a backend flows through two independent interfaces:
+`<AgentInterface>` 对后端的一切需求都通过两个相互独立的接口流转：
 
-- **`llm`** — a `ChatLLM` that produces replies. The browser-side [`fetchLLM`](/docs/agent/reference/adapters-and-formats) factory builds one for you.
-- **`storage`** — a `ChatStorage` that persists threads (and optionally artifacts). The [`restStorage`](/docs/agent/reference/adapters-and-formats) factory builds one for you.
+- **`llm`**——生成回复的 `ChatLLM`。浏览器端的 [`fetchLLM`](/docs/agent/reference/adapters-and-formats) 工厂可以帮你构建。
+- **`storage`**——持久化线程（以及可选工件）的 `ChatStorage`。[`restStorage`](/docs/agent/reference/adapters-and-formats) 工厂可以帮你构建。
 
-They are configured separately. You can run a real `llm` with ephemeral (in-memory) storage, or persistent storage with a placeholder `llm`. For the full type signatures of every interface and factory named here, see [Adapters & formats](/docs/agent/reference/adapters-and-formats); this page is the worked-example home for wiring them against your own backend.
+两者分别配置。你可以让真实 `llm` 搭配临时（内存）存储，也可以让持久存储搭配占位 `llm`。这里提到的每个接口和工厂的完整类型签名见[适配器与格式](/docs/agent/reference/adapters-and-formats)；本页是针对你自己的后端接线这些接口的实操示例集。
 
 <Callout type="info">
-  The provider key **always** lives server-side. `fetchLLM` only ever talks to your own origin (e.g.
-  `/api/chat`), never directly to `api.openai.com`. The key is read from `process.env` inside your
-  route and is never bundled into the browser.
+  提供商密钥**永远**保存在服务端。`fetchLLM` 只与你的源（例如 `/api/chat`）通信，绝不直接
+  访问 `api.openai.com`。密钥在你的路由内部从 `process.env` 读取，永远不会打包进浏览器。
 </Callout>
 
-## 1. Connect your LLM
+## 1. 连接你的 LLM
 
-The `llm` channel is two halves of one loop:
+`llm` 通道是同一个回路的两个半边：
 
-- **Browser half** — `fetchLLM({ url, streamAdapter, messageFormat })` POSTs an AG-UI-shaped body (`threadId`, `runId`, formatted `messages`, plus any extra `body` fields) to your route and parses the streamed reply.
-- **Server half** — a route handler that reads what it needs from that body, calls your provider with streaming on, and returns the stream.
+- **浏览器半边**——`fetchLLM({ url, streamAdapter, messageFormat })` 向你的路由 POST 一个 AG-UI 形状的 body（`threadId`、`runId`、格式化后的 `messages`，外加额外 `body` 字段），并解析流式回复。
+- **服务端半边**——一个路由处理函数，从该 body 读取所需内容，以流式模式调用你的提供商，并返回该流。
 
 ```tsx
 import { AgentInterface, fetchLLM, openAIAdapter, openAIMessageFormat } from "@openuidev/react-ui";
@@ -39,28 +38,28 @@ export default function App() {
 }
 ```
 
-Your route always receives a JSON body of `{ threadId, messages }` and returns a streaming `Response`. `fetchLLM` runs that response through `streamAdapter` to turn the bytes into the AG-UI events the UI renders.
+你的路由总是收到 `{ threadId, messages }` 的 JSON body，并返回一个流式 `Response`。`fetchLLM` 把该响应交给 `streamAdapter`，把字节转换成 UI 渲染的 AG-UI 事件。
 
-`threadId` is in the body so your route can scope context, log, or attach per-thread state. The minimal route can ignore it.
+`threadId` 包含在 body 中，让路由能圈定上下文、记录日志或附加每线程状态。最简路由可以忽略它。
 
-### Choosing `streamAdapter` and `messageFormat`
+### 选择 `streamAdapter` 与 `messageFormat`
 
-`streamAdapter` governs the **response** (how the streamed bytes are decoded); `messageFormat` governs the **request** (how outgoing `messages` are shaped). They are chosen independently but pair up by provider. Each adapter is a factory — **call it**: `openAIAdapter()`, not the bare reference.
+`streamAdapter` 管辖**响应**（流式字节如何解码）；`messageFormat` 管辖**请求**（发出的 `messages` 如何成形）。两者独立选择，但按提供商配对。每个适配器都是工厂——**要调用它**：写 `openAIAdapter()`，而不是裸引用。
 
-| Provider / route output                                                    | `streamAdapter`                 | `messageFormat`                    |
+| 提供商 / 路由输出                                                          | `streamAdapter`                 | `messageFormat`                    |
 | -------------------------------------------------------------------------- | ------------------------------- | ---------------------------------- |
-| OpenAI Chat Completions, NDJSON from `stream.toReadableStream()`           | `openAIReadableStreamAdapter()` | `openAIMessageFormat`              |
-| OpenAI Chat Completions, raw SSE (`data: {…}\n\n`, `data: [DONE]`)         | `openAIAdapter()`               | `openAIMessageFormat`              |
-| OpenAI **Responses / Conversations** API stream                            | `openAIResponsesAdapter()`      | `openAIConversationMessageFormat`  |
-| Vercel AI SDK v6 or v7 UIMessage stream from `toUIMessageStreamResponse()` | `vercelAIAdapter()`             | `vercelAIMessageFormat`            |
-| LangGraph stream (named SSE events)                                        | `langGraphAdapter()`            | `langGraphMessageFormat`           |
-| A backend that already emits AG-UI events                                  | `agUIAdapter()`                 | depends on what your route expects |
+| OpenAI Chat Completions，`stream.toReadableStream()` 的 NDJSON             | `openAIReadableStreamAdapter()` | `openAIMessageFormat`              |
+| OpenAI Chat Completions，原始 SSE（`data: {…}\n\n`、`data: [DONE]`）       | `openAIAdapter()`               | `openAIMessageFormat`              |
+| OpenAI **Responses / Conversations** API 流                                | `openAIResponsesAdapter()`      | `openAIConversationMessageFormat`  |
+| 来自 `toUIMessageStreamResponse()` 的 Vercel AI SDK v6 或 v7 UIMessage 流  | `vercelAIAdapter()`             | `vercelAIMessageFormat`            |
+| LangGraph 流（具名 SSE 事件）                                              | `langGraphAdapter()`            | `langGraphMessageFormat`           |
+| 已经输出 AG-UI 事件的后端                                                  | `agUIAdapter()`                 | 取决于你的路由期望什么             |
 
-The full catalogue and the precise wire format each adapter expects are in [Adapters & formats](/docs/agent/reference/adapters-and-formats).
+完整清单以及每个适配器期望的精确传输格式见[适配器与格式](/docs/agent/reference/adapters-and-formats)。
 
-### Recipe: OpenAI
+### 配方：OpenAI
 
-With `openAIMessageFormat` on the client, `messages` already arrives in OpenAI's chat shape, so you forward it straight to the SDK. `.asResponse()` preserves the SDK's SSE response without re-encoding it, and `openAIAdapter()` parses that stream on the client.
+客户端使用 `openAIMessageFormat` 时，`messages` 到达时已是 OpenAI 的聊天结构，直接转发给 SDK 即可。`.asResponse()` 原样保留 SDK 的 SSE 响应而不重新编码，`openAIAdapter()` 在客户端解析该流。
 
 ```ts
 // app/api/chat/route.ts
@@ -84,7 +83,7 @@ export async function POST(req: Request) {
 }
 ```
 
-**Variant — direct fetch.** If you proxy another OpenAI-compatible service without its SDK, return the SSE bytes unchanged and keep `openAIAdapter()`:
+**变体——直接 fetch**。如果你代理另一个 OpenAI 兼容服务而不使用其 SDK，原样返回 SSE 字节，继续使用 `openAIAdapter()`：
 
 ```ts
 export async function POST(req: Request) {
@@ -101,18 +100,18 @@ export async function POST(req: Request) {
 }
 ```
 
-### Recipe: Anthropic (translate to AG-UI)
+### 配方：Anthropic（转换为 AG-UI）
 
-Anthropic streams its own format, and OpenUI has **no built-in adapter for it**. Rather than invent one, the route translates Anthropic's stream into **AG-UI events** as it goes, and the client uses `agUIAdapter()`. AG-UI events are emitted as Server-Sent Events: each event is a line `data: {json}\n\n`, and the JSON's `type` field names the event. This is the general pattern for any provider OpenUI lacks a native adapter for.
+Anthropic 流式输出自己的格式，而 OpenUI **没有为它内置适配器**。与其发明一个，不如让路由在接收 Anthropic 流的同时把它转换为 **AG-UI 事件**，客户端则使用 `agUIAdapter()`。AG-UI 事件以 Server-Sent Events 输出：每个事件是一行 `data: {json}\n\n`，JSON 的 `type` 字段命名该事件。这是 OpenUI 缺少原生适配器的任何提供商的通用模式。
 
-The events a text reply needs:
+文本回复需要的事件：
 
-| Event `type`           | Fields               | Meaning                                          |
+| 事件 `type`            | 字段                 | 含义                                             |
 | ---------------------- | -------------------- | ------------------------------------------------ |
-| `TEXT_MESSAGE_START`   | `messageId`          | An assistant text message begins.                |
-| `TEXT_MESSAGE_CONTENT` | `messageId`, `delta` | A chunk of assistant text.                       |
-| `TEXT_MESSAGE_END`     | `messageId`          | The text message is complete.                    |
-| `RUN_ERROR`            | `message`            | The turn failed; surfaces as an error in the UI. |
+| `TEXT_MESSAGE_START`   | `messageId`          | 一条智能体文本消息开始。                         |
+| `TEXT_MESSAGE_CONTENT` | `messageId`, `delta` | 一段智能体文本。                                 |
+| `TEXT_MESSAGE_END`     | `messageId`          | 文本消息结束。                                   |
+| `RUN_ERROR`            | `message`            | 该轮失败；在 UI 中以错误形式呈现。               |
 
 ```ts
 // app/api/chat/route.ts
@@ -175,7 +174,7 @@ export async function POST(req: Request) {
 }
 ```
 
-Paired client — `agUIAdapter()` because the route emits AG-UI events; `openAIMessageFormat` shapes the outgoing `role` / `content` turns:
+配套客户端——路由输出 AG-UI 事件所以用 `agUIAdapter()`；`openAIMessageFormat` 为发出的 `role` / `content` 轮次成形：
 
 ```tsx
 import { agUIAdapter, openAIMessageFormat } from "@openuidev/react-ui";
@@ -187,24 +186,24 @@ const llm = fetchLLM({
 });
 ```
 
-To let the model call tools, declare provider-format tools on the request, run the ones it asks for, and emit the matching `TOOL_CALL_START` / `TOOL_CALL_ARGS` / `TOOL_CALL_END` / `TOOL_CALL_RESULT` events between the text events, looping back to the provider with each result until it returns a turn with no tool calls. (`TOOL_CALL_RESULT.content` is always a string.) See [Tools](/docs/build-agents/tools).
+要让模型调用工具，在请求中声明提供商格式的工具，执行它要求的那些，并在文本事件之间发出对应的 `TOOL_CALL_START` / `TOOL_CALL_ARGS` / `TOOL_CALL_END` / `TOOL_CALL_RESULT` 事件，带着每个结果循环回提供商，直到它返回一个没有工具调用的轮次。（`TOOL_CALL_RESULT.content` 始终是字符串。）见[工具](/docs/build-agents/tools)。
 
-## 2. Stream — your route must stream
+## 2. 流式——你的路由必须流式
 
-Streaming is a property of your **backend route**, not of `<AgentInterface>`. The frontend reads whatever the route sends; if the route buffers the full answer and returns it in one shot, the UI has nothing to stream. Two rules:
+流式是你**后端路由**的属性，不是 `<AgentInterface>` 的。前端读取路由发送的任何内容；如果路由把完整回答缓冲后一次性返回，UI 就没有流可读。两条规则：
 
-1. **Enable the provider's streaming mode** (`stream: true` for OpenAI, `messages.stream(...)` for Anthropic) and return the streamed body — never an `await`-ed full completion sent as JSON.
-2. **Close the stream when generation finishes.** The client's `isRunning` flips back to `false` only when the stream **closes**. A stream left open hangs the loader forever.
+1. **开启提供商的流式模式**（OpenAI 用 `stream: true`，Anthropic 用 `messages.stream(...)`）并返回流式 body——绝不返回 `await` 完整结果再以 JSON 发送。
+2. **生成结束后关闭流**。只有流**关闭**时，客户端的 `isRunning` 才会翻回 `false`。流一直开着，加载指示器就永远挂着。
 
-If responses arrive all-at-once, the cause is almost always one of two things: the route isn't actually streaming, or `streamAdapter` doesn't match the route's wire format (an adapter that can't decode the bytes can't render them incrementally). Check the network tab: if the response body trickles in gradually, the route streams and the problem is the adapter; if it completes in one shot after a pause, the problem is the route.
+如果响应一次性到达，原因几乎总是两者之一：路由实际上没有流式，或者 `streamAdapter` 与路由的传输格式不匹配（解码不了字节的适配器也无法增量渲染）。查看网络面板：如果响应体逐渐流入，说明路由在流式，问题出在适配器；如果停顿后一次性完成，问题出在路由。
 
-### Honor the abort signal
+### 遵守中止信号
 
-Every run is backed by an `AbortController`. `fetchLLM` threads the UI's `AbortSignal` into its `fetch`, so when the user hits stop, the HTTP request to your route is aborted. To stop the **upstream provider call** too, pass that request's signal into the provider SDK. Without it, the UI stops consuming the stream but the provider may keep generating server-side. A cancelled run is treated as intentional — it does not surface a thread error.
+每次运行都由一个 `AbortController` 支撑。`fetchLLM` 把 UI 的 `AbortSignal` 接入它的 `fetch`，用户点击停止时，对你的路由的 HTTP 请求会被中止。要同时停止**上游提供商调用**，把该请求的 signal 传给提供商 SDK。不传的话，UI 停止消费流，但提供商可能在服务端继续生成。取消的运行被视为有意为之——不会呈现为线程错误。
 
-## 3. Persist conversations
+## 3. 持久化会话
 
-Add a `storage` adapter and the default sidebar's thread list, "New chat" button, thread switching, and deletion all operate against your backend — conversations survive reloads. The fastest path is `restStorage`, which maps each `ChatStorage` operation to one HTTP call under a `baseUrl`:
+加一个 `storage` 适配器，默认侧边栏的线程列表、“新建聊天”按钮、线程切换与删除就都作用于你的后端——会话在刷新后依然存在。最快的途径是 `restStorage`，它把每个 `ChatStorage` 操作映射为 `baseUrl` 下的一次 HTTP 调用：
 
 ```tsx
 import { AgentInterface, fetchLLM, restStorage, agUIAdapter } from "@openuidev/react-ui";
@@ -217,17 +216,17 @@ export default function App() {
 }
 ```
 
-That's the whole frontend change — one prop. You implement the five endpoints `restStorage` calls; the sidebar's thread lifecycle comes for free. With `baseUrl: "/api/threads"`:
+这就是前端全部改动——一个 prop。你要实现 `restStorage` 调用的五个端点；侧边栏的线程生命周期随之免费获得。当 `baseUrl: "/api/threads"` 时：
 
-| Operation     | Method   | Path                             | Request body                                                      | Returns                    |
-| ------------- | -------- | -------------------------------- | ----------------------------------------------------------------- | -------------------------- |
-| List threads  | `GET`    | `/api/threads/get`               | — (append `?cursor={cursor}` to paginate)                         | `{ threads, nextCursor? }` |
-| Create thread | `POST`   | `/api/threads/create`            | `{ messages: [...] }` (first user message via the message format) | the new `Thread`           |
-| Get messages  | `GET`    | `/api/threads/get/{threadId}`    | —                                                                 | the thread's `Message[]`   |
-| Update thread | `PATCH`  | `/api/threads/update/{threadId}` | the full `Thread`                                                 | the updated `Thread`       |
-| Delete thread | `DELETE` | `/api/threads/delete/{threadId}` | —                                                                 | nothing                    |
+| 操作     | 方法     | 路径                             | 请求 body                                                         | 返回                       |
+| -------- | -------- | -------------------------------- | ----------------------------------------------------------------- | -------------------------- |
+| 列出线程 | `GET`    | `/api/threads/get`               | —（追加 `?cursor={cursor}` 以分页）                               | `{ threads, nextCursor? }` |
+| 创建线程 | `POST`   | `/api/threads/create`            | `{ messages: [...] }`（第一条用户消息经消息格式处理）             | 新的 `Thread`              |
+| 获取消息 | `GET`    | `/api/threads/get/{threadId}`    | —                                                                 | 该线程的 `Message[]`       |
+| 更新线程 | `PATCH`  | `/api/threads/update/{threadId}` | 完整的 `Thread`                                                   | 更新后的 `Thread`          |
+| 删除线程 | `DELETE` | `/api/threads/delete/{threadId}` | —                                                                 | 无                         |
 
-`restStorage` throws a descriptive error on any non-`ok` response. The `Thread` shape at the boundary is `{ id, title, createdAt: string | number, isPending? }`. By default `restStorage` uses the identity message format; pass `messageFormat` (and optional `headers` / `fetch`) if your backend stores a provider-specific shape — it is applied to the `create` body (`toApi`) and the `get/{threadId}` response (`fromApi`).
+`restStorage` 在任何非 `ok` 响应时抛出带描述的错误。边界处的 `Thread` 结构是 `{ id, title, createdAt: string | number, isPending? }`。默认情况下 `restStorage` 使用 identity 消息格式；如果后端存储的是某个提供商的结构，请传 `messageFormat`（以及可选的 `headers` / `fetch`）——它作用于 `create` 的 body（`toApi`）和 `get/{threadId}` 的响应（`fromApi`）。
 
 ```tsx
 import { openAIMessageFormat } from "@openuidev/react-ui";
@@ -239,7 +238,7 @@ const storage = restStorage({
 });
 ```
 
-A minimal Next.js App Router implementation, lining up exactly with the table:
+一个最小的 Next.js App Router 实现，与上表一一对应：
 
 ```ts
 // app/api/threads/get/route.ts — list threads (and paginate)
@@ -278,11 +277,11 @@ export async function DELETE(_req: NextRequest, { params }: { params: { threadId
 }
 ```
 
-`db` is a stand-in for your persistence layer—Postgres, SQLite, Redis, a hosted KV store, or anything similar. The endpoints are thin: read and write threads and messages, then return the shapes the table describes.
+`db` 是你的持久层的替身——Postgres、SQLite、Redis、托管 KV 存储或任何类似的东西。这些端点很薄：读写线程和消息，然后返回上表描述的结构。
 
-### Custom `ChatStorage` instead
+### 改用自定义 `ChatStorage`
 
-If the REST endpoint shape doesn't fit your backend — GraphQL, a client-side store like IndexedDB, a SaaS SDK, or just a different URL layout — implement `ChatStorage` directly. It's an object with a `thread` member satisfying `ThreadStorage` (five methods) plus an optional `artifact` member. `restStorage` is itself just a `ChatStorage` built this way for the common REST case.
+如果 REST 端点形态不适合你的后端——GraphQL、IndexedDB 这类客户端存储、SaaS SDK，或者只是不同的 URL 布局——就直接实现 `ChatStorage`。它是一个对象，包含满足 `ThreadStorage`（五个方法）的 `thread` 成员，外加可选的 `artifact` 成员。`restStorage` 本身就是按这种方式为常见 REST 场景构建的一个 `ChatStorage`。
 
 ```ts
 import type { ChatStorage } from "@openuidev/react-ui";
@@ -313,19 +312,19 @@ export const storage: ChatStorage = {
 };
 ```
 
-The five methods map one-to-one onto the sidebar:
+五个方法与侧边栏一一对应：
 
-| Method                       | When it runs                                                            |
+| 方法                         | 何时执行                                                                |
 | ---------------------------- | ----------------------------------------------------------------------- |
-| `listThreads(cursor?)`       | Populating the thread list; loading more on scroll.                     |
-| `createThread(firstMessage)` | User sends the first message of a new chat. Receives the `UserMessage`. |
-| `getMessages(threadId)`      | User opens a thread. Returns its `Message[]`.                           |
-| `updateThread(thread)`       | A thread changes (e.g. rename). Returns the updated `Thread`.           |
-| `deleteThread(id)`           | User deletes a thread.                                                  |
+| `listThreads(cursor?)`       | 填充线程列表；滚动时加载更多。                                          |
+| `createThread(firstMessage)` | 用户发送新聊天的第一条消息。收到 `UserMessage`。                        |
+| `getMessages(threadId)`      | 用户打开某个线程。返回其 `Message[]`。                                  |
+| `updateThread(thread)`       | 线程发生变化（例如重命名）。返回更新后的 `Thread`。                     |
+| `deleteThread(id)`           | 用户删除某个线程。                                                      |
 
-## 4. Store artifacts
+## 4. 存储工件
 
-Adding an optional `artifact` channel to your storage makes every stored dashboard or application view a durable, searchable, cross-thread record. `ArtifactStorage` is three methods:
+在存储中加入可选的 `artifact` 通道，让每个存储的仪表盘或应用视图都成为持久的、可搜索的、跨线程的记录。`ArtifactStorage` 是三个方法：
 
 ```ts
 interface ArtifactStorage {
@@ -377,14 +376,14 @@ const storage: ChatStorage = {
 };
 ```
 
-Four things to keep right (full contract in [Adapters & formats](/docs/agent/reference/adapters-and-formats)):
+四件要保持正确的事（完整契约见[适配器与格式](/docs/agent/reference/adapters-and-formats)）：
 
-- **`list` filters on the server.** `name` (partial-match search on `title`) and `type` go to your backend, not applied client-side — the browser's search box and category tabs become these params, paginated via `cursor` / `nextCursor`.
-- **`get` returns the full record** including `content`, which the renderer needs to draw the full view. On the storage path a renderer's `parser` is called as `parser({ args: undefined, response: artifact.content }, { isStreaming: false })`, so make your parser tolerate `args` being `undefined` and read the artifact's data from `response`.
-- **`update` is for editable artifacts.** A renderer reaches storage via the `useArtifactStorage()` hook (returns `ArtifactStorage | null` — guard for `null`) and calls `update({ id, content })` to persist.
-- **`threadId` is required on every `ArtifactSummary`.** It powers the "go to thread" jump from the artifact view back to the conversation that produced it.
+- **`list` 的过滤在服务端。**`name`（对 `title` 的部分匹配搜索）和 `type` 交给你的后端处理，不在客户端过滤——浏览器的搜索框和分类标签页变成这些参数，通过 `cursor` / `nextCursor` 分页。
+- **`get` 返回完整记录**，包括渲染器绘制完整视图所需的 `content`。存储路径上，渲染器的 `parser` 以 `parser({ args: undefined, response: artifact.content }, { isStreaming: false })` 形式调用，所以要让你的 parser 容忍 `args` 为 `undefined`，并从 `response` 读取工件数据。
+- **`update` 用于可编辑工件**。渲染器通过 `useArtifactStorage()` Hook 访问存储（返回 `ArtifactStorage | null`——要对 `null` 做保护），调用 `update({ id, content })` 持久化。
+- **每个 `ArtifactSummary` 都必须有 `threadId`**。它支撑从工件视图跳回产生它的会话的“前往线程”功能。
 
-The matching Next.js backend — filtering and pagination live on the server:
+配套的 Next.js 后端——过滤与分页都在服务端：
 
 ```ts
 // app/api/artifacts/route.ts — list (search + type filter + paginate)
@@ -414,11 +413,11 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 }
 ```
 
-The artifact `type` you store must match the `type` a registered renderer declares — it's the contract linking a stored artifact to the renderer that draws it. How artifacts get _written_ (a tool call, a background job, a direct write) is up to your agent; the browser only reads, gets, and updates. See [`<AgentInterface>` props](/docs/agent/reference/agentinterface-props) for the related API.
+你存储的工件 `type` 必须与已注册渲染器声明的 `type` 匹配——这是把存储的工件和绘制它的渲染器连起来的契约。工件如何被_写入_（工具调用、后台任务、直接写入）由你的智能体决定；浏览器只做读取、获取和更新。相关 API 见 [`<AgentInterface>` 的 Props](/docs/agent/reference/agentinterface-props)。
 
-## 5. Framework-agnostic (plain Web `Request`/`Response`)
+## 5. 框架无关（纯 Web `Request`/`Response`）
 
-None of the above is Next.js-specific. The only thing `ChatLLM.send` must return is a standard **Web `Response`** with a streaming body — the primitive that Next.js route handlers, Hono, Bun, Deno, and Cloudflare Workers all speak natively, and that Express can be adapted to in a few lines. Write the handler once, mount it anywhere.
+以上内容没有一处是 Next.js 专属的。`ChatLLM.send` 必须返回的只是一个带流式 body 的标准 **Web `Response`**——Next.js 路由处理函数、Hono、Bun、Deno 和 Cloudflare Workers 都原生支持的原语，Express 也能用几行代码适配。处理函数写一次，随处挂载。
 
 ```ts
 // chat-handler.ts — pure Web platform, no framework imports
@@ -439,7 +438,7 @@ export async function handleChat(req: Request): Promise<Response> {
 }
 ```
 
-Mounting it differs only at the edges:
+挂载方式只在边界处不同：
 
 ```ts
 // Next.js App Router — app/api/chat/route.ts
@@ -489,9 +488,9 @@ app.post("/api/chat", express.json(), async (req, res) => {
 });
 ```
 
-The handler is identical across all four — the framework only routes the request to it.
+四种框架下处理函数完全一致——框架只负责把请求路由给它。
 
-On the client, a fully custom `llm` is an object with `send` (returns a streaming `Response`, **forwards the `signal`**) and `streamProtocol` (the adapter matching your body's wire format):
+在客户端，完全自定义的 `llm` 是一个对象，包含 `send`（返回流式 `Response`，**转发 `signal`**）和 `streamProtocol`（与你 body 的传输格式匹配的适配器）：
 
 ```tsx
 import { type ChatLLM, type ChatStorage, openAIReadableStreamAdapter } from "@openuidev/react-ui";
@@ -509,21 +508,21 @@ const llm: ChatLLM = {
 };
 ```
 
-Because `send` is just a function returning a `Response`, you can layer logic around the request — a retry on 503, a fresh auth token per attempt, telemetry — without a proxy. It still runs in the browser, so it must call your **own** origin, never a provider API directly. The factory path and the custom path are the same two interfaces; they mix freely (e.g. `restStorage` for threads plus a custom `llm`), and `<AgentInterface>` can't tell the difference.
+由于 `send` 只是返回 `Response` 的函数，你可以在请求外层叠加逻辑——503 重试、每次尝试换新的鉴权 token、遥测——而无需代理。它仍在浏览器中运行，因此必须调用你**自己的**源，绝不直接调用提供商 API。工厂路径与自定义路径是同样的两个接口；可以自由混用（例如线程用 `restStorage`，`llm` 用自定义），`<AgentInterface>` 分不出区别。
 
-## What you have now
+## 你现在拥有什么
 
-A self-hosted `<AgentInterface>`: a model reply that streams (key server-side), durable threads and artifacts against your own storage, on any server framework — because the contract is two small interfaces over plain Web `Request`/`Response`.
+一个自托管的 `<AgentInterface>`：流式的模型回复（密钥在服务端）、对接你自己存储的持久线程和工件，跑在任何服务端框架上——因为契约只是基于纯 Web `Request`/`Response` 的两个小接口。
 
 <Cards>
-  <Card title="Adapters & formats" href="/docs/agent/reference/adapters-and-formats">
-    The full `ChatLLM`, `ChatStorage`, `ThreadStorage`, `ArtifactStorage` interfaces and the
-    `fetchLLM` / `restStorage` factories, plus every stream adapter and message format.
+  <Card title="适配器与格式" href="/docs/agent/reference/adapters-and-formats">
+    完整的 `ChatLLM`、`ChatStorage`、`ThreadStorage`、`ArtifactStorage` 接口与
+    `fetchLLM` / `restStorage` 工厂，外加每个流式适配器和消息格式。
   </Card>
-  <Card title="<AgentInterface> props" href="/docs/agent/reference/agentinterface-props">
-    The `llm`, `storage`, `artifactRenderers`, and `artifactCategories` props in full.
+  <Card title="<AgentInterface> 的 Props" href="/docs/agent/reference/agentinterface-props">
+    `llm`、`storage`、`artifactRenderers` 和 `artifactCategories` props 的完整说明。
   </Card>
-  <Card title="Conversations" href="/docs/agent/core-concepts/conversations">
-    How threads, messages, and streaming fit together.
+  <Card title="会话" href="/docs/agent/core-concepts/conversations">
+    线程、消息与流式如何协同工作。
   </Card>
 </Cards>

@@ -1,54 +1,54 @@
 ---
-title: Choose a chat UI
-description: Compare the chat UIs that can render OpenUI Lang and pick one for your agent.
+title: 选择聊天界面
+description: 对比可以渲染 OpenUI Lang 的各款聊天界面，为你的智能体挑选一款。
 hideFooter: true
 ---
 
-The chat UI has two jobs in an OpenUI agent:
+在 OpenUI 智能体中，聊天界面只有两项职责：
 
-1. **Render responses.** Pass the streamed OpenUI Lang to the renderer instead of a Markdown renderer.
-2. **Send actions back.** When the user clicks a button or submits a form in a generated interface, send it to the agent as a new user turn.
+1. **渲染响应。** 把流式输出的 OpenUI Lang 交给渲染器（renderer），而不是 Markdown 渲染器。
+2. **回传操作。** 用户在生成界面中点击按钮或提交表单时，把它作为新的用户轮次发送给智能体。
 
-Everything else, such as the message list, the composer, threads, and the transport, works as it did before. Use OpenUI's own chat UI, or keep the one you have.
+其余一切——消息列表、输入框、会话线程和传输通道——都照旧工作。可以用 OpenUI 自带的聊天界面，也可以保留你现有的那款。
 
-## Compare the options
+## 对比各选项
 
-|                         | [Agent Interface](/docs/agent/getting-started/introduction) | [assistant-ui](/docs/build-agents/assistant-ui) | [CopilotKit](/docs/build-agents/copilotkit) | [Custom chat UI](/docs/build-agents/custom-chat-ui) |
+|                         | [Agent Interface](/docs/agent/getting-started/introduction) | [assistant-ui](/docs/build-agents/assistant-ui) | [CopilotKit](/docs/build-agents/copilotkit) | [自定义聊天界面](/docs/build-agents/custom-chat-ui) |
 | :---------------------- | :---------------------------------------------------------- | :---------------------------------------------- | :------------------------------------------ | :-------------------------------------------------- |
-| **You start with**      | No chat UI                                                  | An assistant-ui chat                            | A CopilotKit chat                           | A chat you built yourself                           |
-| **What OpenUI adds**    | The whole chat UI                                           | The assistant message's text part               | The assistant message's Markdown renderer   | The assistant message component                     |
-| **Actions**             | Built in                                                    | `onAction` with `useAui()`                      | `onAction` with `useAgent()`                | `onAction` with your send function                  |
-| **Threads and history** | Built in, with a storage adapter for your backend           | assistant-ui's runtime                          | CopilotKit's runtime                        | Yours                                               |
-| **Tool activity**       | Built in                                                    | assistant-ui's tool UIs                         | CopilotKit's tool rendering                 | Yours                                               |
-| **Best when**           | You want a complete chat UI and don't have one yet          | You already use assistant-ui                    | You already use CopilotKit                  | You own the chat UI and want full control           |
+| **你的起点**            | 还没有聊天界面                                              | 一个 assistant-ui 聊天                          | 一个 CopilotKit 聊天                        | 你自己写的聊天                                      |
+| **OpenUI 增加的部分**   | 整个聊天界面                                                | 助手消息的文本部分                              | 助手消息的 Markdown 渲染器                  | 助手消息组件                                        |
+| **操作**                | 内置                                                        | 配合 `useAui()` 的 `onAction`                   | 配合 `useAgent()` 的 `onAction`             | 配合你的发送函数的 `onAction`                       |
+| **线程与历史**          | 内置，并带可对接你后端的存储适配器                          | assistant-ui 的运行时                           | CopilotKit 的运行时                         | 由你提供                                            |
+| **工具活动**            | 内置                                                        | assistant-ui 的工具 UI                          | CopilotKit 的工具渲染                       | 由你提供                                            |
+| **最适合的场景**        | 想要一个完整的聊天界面，而且还没有                          | 已经在用 assistant-ui                           | 已经在用 CopilotKit                         | 聊天界面归你所有，想要完全掌控                      |
 
-If you're starting a new chat UI, use Agent Interface. If you already have one, keep it: adding OpenUI changes a single component.
+如果要从零开始一个聊天界面，选 Agent Interface。如果已经有，就保留它：接入 OpenUI 只改动一个组件。
 
-## What every chat UI needs
+## 每个聊天界面都需要什么
 
-Whichever chat UI you pick, these pieces come up:
+无论选哪款聊天界面，下面这些环节都会遇到：
 
-- **The same component library as the agent.** Import `library` from the file created in [Set up UI generation](/docs/build-agents/ui-generation#2-define-a-component-library), so the renderer knows every component the agent can write.
-- **The component styles.** Import `@openuidev/react-ui/styles/index.css` once when using the built-in components.
-- **`isStreaming`.** Keep it true until the response stream closes, so the interface builds up as lines arrive.
-- **`onAction`.** Send `continue_conversation` events back as a user turn with the form values, and open `open_url` events in a new tab. See [Conversation history](/docs/build-agents/conversation-history#user-actions).
-- **`toolProvider` (optional).** Pass it when generated interfaces load live data with `Query()`. See [Tools](/docs/build-agents/tools#ui-side-tools).
+- **与智能体相同的组件库。** 从[配置 UI 生成](/docs/build-agents/ui-generation#2-定义组件库)创建的文件里导入 `library`，让渲染器认识智能体能写出的每个组件。
+- **组件样式。** 使用内置组件时，导入一次 `@openuidev/react-ui/styles/index.css`。
+- **`isStreaming`。** 在响应流关闭之前保持为 true，界面就会随文本行到达逐步成形。
+- **`onAction`。** 把 `continue_conversation` 事件连同表单值作为用户轮次回传，并在新标签页打开 `open_url` 事件。参见[会话历史](/docs/build-agents/conversation-history#用户操作)。
+- **`toolProvider`（可选）。** 生成界面用 `Query()` 加载实时数据时传入。参见[工具](/docs/build-agents/tools#界面侧工具)。
 
-Agent Interface handles streaming and actions for you; pass it the library through its `componentLibrary` prop. The other guides show each piece in that chat UI's own API.
+Agent Interface 会替你处理流式输出和操作；通过它的 `componentLibrary` 属性传入组件库即可。其余指南则会用各自聊天界面的 API 演示每个环节。
 
-## Guides
+## 指南
 
 <Cards>
   <Card title="Agent Interface" href="/docs/agent/getting-started/introduction">
-    OpenUI's complete React chat UI, with threads, streaming, tool activity, and actions built in.
+    OpenUI 完整的 React 聊天界面，内置会话线程、流式输出、工具活动和操作。
   </Card>
   <Card title="assistant-ui" href="/docs/build-agents/assistant-ui">
-    Keep assistant-ui in charge of the conversation while OpenUI renders the assistant's responses.
+    让 assistant-ui 继续管理会话，由 OpenUI 渲染助手的响应。
   </Card>
   <Card title="CopilotKit" href="/docs/build-agents/copilotkit">
-    Add OpenUI rendering to an application whose chat is built with CopilotKit.
+    为用 CopilotKit 构建聊天的应用添加 OpenUI 渲染。
   </Card>
-  <Card title="Custom chat UI" href="/docs/build-agents/custom-chat-ui">
-    Connect an existing message list and composer directly to the OpenUI renderer.
+  <Card title="自定义聊天界面" href="/docs/build-agents/custom-chat-ui">
+    把现有的消息列表和输入框直接接入 OpenUI 渲染器。
   </Card>
 </Cards>

@@ -25,7 +25,7 @@ const library = createLibrary({ root: "Card", components, functions: [percent] }
 share = TextContent("Share: " + @Percent(done, total))
 ```
 
-参数会像组件 props 一样被校验，调用失败时求值结果为 `null`，而不会弄垮页面。内置函数现在也以同样的方式定义，因此它们的提示词行带有类型，例如 `@Sum(numbers: number[]) → number`。参见[函数](/docs/openui-lang/functions#custom-functions)。
+参数会像组件 props 一样被校验，调用失败时求值结果为 `null`，而不会弄垮页面。内置函数现在也以同样的方式定义，因此它们的提示词行带有类型，例如 `@Sum(numbers: number[]) → number`。参见[函数](/docs/openui-lang/functions#自定义函数)。
 
 ## 自定义动作
 
@@ -45,7 +45,7 @@ copyBtn = Button("Copy", @CopyToClipboard(order.id))
 />
 ```
 
-`AgentInterface` 也接受 `onAction` prop，用途相同。参见[动作](/docs/openui-lang/actions#custom-actions)。
+`AgentInterface` 也接受 `onAction` prop，用途相同。参见[动作](/docs/openui-lang/actions#自定义动作)。
 
 ## 单个动作无需包装器
 
@@ -72,7 +72,7 @@ approveBtn = Button("Approve", @ToAssistant("Approve this order", {orderId: 42})
 - 在 JSON Schema 中，动作 prop 表现为 `{"$ref": "#/$defs/ActionExpression"}`，与组件插槽类似。
 - prop 可以声明它接受哪些动作，例如 `z.union([copyToClipboard.ref, steps.OpenUrl.ref])`，在提示词中打印为 `@CopyToClipboard | @OpenUrl`。这只影响提示词与 JSON Schema 的生成，运行时尚不强制校验。
 
-参见[动作](/docs/openui-lang/actions#action-props-in-your-components)。
+参见[动作](/docs/openui-lang/actions#组件中的动作-prop)。
 
 ## `library.extend`
 
@@ -90,11 +90,11 @@ const shopLibrary = openuiChatLibrary.extend({
 });
 ```
 
-派生出的库没有 `id`。请在模块作用域创建一次即可。参见[扩展组件库](/docs/openui-lang/defining-components#extending-a-library)。
+派生出的库没有 `id`。请在模块作用域创建一次即可。参见[扩展组件库](/docs/openui-lang/defining-components#扩展组件库)。
 
 ## 入口规则
 
-入口是名为 `root` 的语句。如果没有，则使用第一条调用组件库根组件的语句，并给出 `no-root` 警告。参见[入口语句](/docs/openui-lang/specification#entry-statement)。
+入口是名为 `root` 的语句。如果没有，则使用第一条调用组件库根组件的语句，并给出 `no-root` 警告。参见[入口语句](/docs/openui-lang/specification#入口语句)。
 
 在服务端，把根组件名传给解析器，该回退逻辑才能生效：
 

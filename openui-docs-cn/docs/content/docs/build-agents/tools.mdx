@@ -1,22 +1,22 @@
 ---
-title: "Tools: agent-side vs. UI-side"
-description: Fetch data in the agent before it responds, or let the generated UI fetch it live.
+title: "工具：智能体侧与界面侧"
+description: 在智能体响应前获取数据，或让生成的界面实时获取数据。
 ---
 
-With OpenUI, a tool can run in one of two places: in the agent, before it writes the response, or in the generated interface, after it renders. Your existing agent tools keep working unchanged. UI-side tools are an optional addition.
+在 OpenUI 中，工具可以在两个位置之一运行：在智能体中、于它写出响应之前；或在生成的界面中、于界面渲染之后。你现有的智能体工具无需改动即可继续工作。界面侧工具是可选的补充。
 
-## Which to use
+## 如何选择
 
-Ask one question: does the user need the data to change without asking the agent again?
+只需问一个问题：用户是否需要在不再次询问智能体的情况下让数据发生变化？
 
-- **Agent-side**, when a snapshot is enough. The agent fetches the data, answers with an interface, and the user asks a follow-up for anything new. Good for answers, summaries, and one-off lookups.
-- **UI-side**, when the user should filter, refresh, or edit the data in place. The interface calls the tool itself, so each change is a function call instead of a new model turn. Good for dashboards, filterable tables, and forms that create or update records.
+- **智能体侧**：快照够用的时候。智能体获取数据、用界面作答，用户想要新数据时再追问。适合回答、摘要和一次性查询。
+- **界面侧**：用户应当就地筛选、刷新或编辑数据的时候。界面自己调用工具，每次变化都是一次函数调用，而不是新的一轮模型调用。适合仪表盘、可筛选的表格，以及创建或更新记录的表单。
 
-Most agents start with agent-side tools and add UI-side tools for the interfaces users keep working in.
+大多数智能体先使用智能体侧工具，再为用户持续操作的界面加上界面侧工具。
 
-## Agent-side tools
+## 智能体侧工具
 
-The model calls the tool during its turn, your backend runs it, and the result returns to the model. The model then writes its OpenUI Lang response with the data filled in:
+模型在自己这一轮调用工具，你的后端执行它，结果返回给模型。随后模型把数据填进去，写出 OpenUI Lang 响应：
 
 ```text title="Tool call and result"
 get_weather({ city: "Tokyo" })  →  { tempC: 22, sky: "Clear" }
@@ -26,13 +26,13 @@ get_weather({ city: "Tokyo" })  →  { tempC: 22, sky: "Clear" }
 root = Card([CardHeader("Tokyo", "Clear"), TextContent("22°C", "large-heavy")])
 ```
 
-The values are written into the response, so the card shows the weather at the time of the answer.
+数值被写进了响应里，所以卡片显示的是作答时刻的天气。
 
-Agent-side tools need nothing OpenUI-specific: the agent framework declares and runs them as it already does, and the implementations and provider keys stay on the server. The [agent framework guides](/docs/build-agents/frameworks/vercel-ai-sdk) show this for each framework.
+智能体侧工具不需要任何 OpenUI 特有的东西：智能体框架照旧声明并执行它们，实现和提供商密钥也都留在服务端。[智能体框架指南](/docs/build-agents/frameworks/vercel-ai-sdk)逐个框架做了演示。
 
-## UI-side tools
+## 界面侧工具
 
-The model doesn't fetch the data. It writes OpenUI Lang that calls the tool from the interface: `Query()` to read and `Mutation()` to write. The renderer runs those calls in the browser and feeds the results into components.
+模型不获取数据。它写出的 OpenUI Lang 会从界面调用工具：用 `Query()` 读取、用 `Mutation()` 写入。渲染器（renderer）在浏览器中执行这些调用，并把结果喂给组件。
 
 ```text
 tickets = Query("list_tickets", {}, {rows: []})
@@ -40,9 +40,9 @@ tbl = Table([Col("Title", tickets.rows.title), Col("Priority", tickets.rows.prio
 root = Stack([CardHeader("Open tickets"), tbl])
 ```
 
-`Query` takes the tool name, its arguments, and a default value. The table renders immediately with the default (`{rows: []}`) and fills in when `list_tickets` responds.
+`Query` 接收工具名、参数和一个默认值。表格先用默认值（`{rows: []}`）立即渲染，等 `list_tickets` 返回后再填充数据。
 
-To filter or write data, the model binds the query to a `$variable` and adds a `Mutation` that a button runs:
+要筛选或写入数据，模型把查询绑定到 `$variable`，并添加一个由按钮触发的 `Mutation`：
 
 ```text
 $priority = "high"
@@ -56,12 +56,12 @@ tbl = Table([Col("Title", tickets.rows.title), Col("Priority", tickets.rows.prio
 root = Stack([CardHeader("Tickets"), filter, form, tbl])
 ```
 
-Changing the filter re-runs `list_tickets` with the new priority. Clicking **Add** runs `create_ticket`, re-fetches the list, and clears the title. None of this involves the model. See [Queries & Mutations](/docs/openui-lang/queries-mutations) for auto-refresh, error states, and the rest of the language.
+更改筛选会用新的优先级重新执行 `list_tickets`。点击 **Add** 会执行 `create_ticket`、重新拉取列表并清空标题。这些都不经过模型。自动刷新、错误状态以及语言的其他部分见[查询与变更](/docs/openui-lang/queries-mutations)。
 
-UI-side tools live in two places. The system prompt describes each tool's name, input, and output, so the model can write the calls. The renderer's `toolProvider` implements them and runs them in the browser. See [System Prompts](/docs/openui-lang/system-prompts#2-generatesystemprompt-recommended-backend-integration) and [Queries & Mutations](/docs/openui-lang/queries-mutations#how-tools-connect-to-the-runtime) for setup.
+界面侧工具分布在两处。系统提示词（system prompt）描述每个工具的名称、输入和输出，模型据此写出调用。渲染器的 `toolProvider` 实现这些工具并在浏览器中执行。配置方法见[系统提示词](/docs/openui-lang/system-prompts#2-generatesystemprompt推荐的后端集成方式)和[查询与变更](/docs/openui-lang/queries-mutations#工具如何接入运行时)。
 
-Treat their arguments as untrusted. The model chooses them, and the calls come from the browser, so validate them in your API routes like any client request.
+要把它们的参数视为不可信。参数由模型选择，调用又来自浏览器，所以请像对待任何客户端请求一样，在你的 API 路由中校验它们。
 
-## Using both
+## 两者结合使用
 
-The two kinds combine well. Ask "How is the Acme account doing?" and the agent calls an agent-side `find_account` tool to work out which account the user means. It then responds with a dashboard whose `Query("account_metrics", {id: "acc_123"}, ...)` loads that account's live data, so the user can change the date range or refresh the numbers without another turn.
+这两种工具配合得很好。用户问 “How is the Acme account doing?” 时，智能体先调用智能体侧的 `find_account` 工具，弄清用户指的是哪个账户；然后用一个仪表盘作答，其中的 `Query("account_metrics", {id: "acc_123"}, ...)` 会加载该账户的实时数据，用户因此可以调整日期范围或刷新数字，而不必再发起一轮对话。

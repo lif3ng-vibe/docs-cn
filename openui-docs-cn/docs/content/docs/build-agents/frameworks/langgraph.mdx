@@ -1,13 +1,11 @@
 ---
 title: LangGraph Platform
-description: Connect Agent Interface to a LangGraph Platform agent through @openuidev/langchain.
+description: 通过 @openuidev/langchain 把 Agent Interface 接到 LangGraph Platform 智能体。
 ---
 
-This example connects a [DeepAgents](https://docs.langchain.com/oss/javascript/deepagents/overview)
-agent running on LangGraph to `<AgentInterface />`. The supported `@openuidev/langchain`
-integration converts LangGraph protocol events into the AG-UI stream consumed by Agent Interface.
+这个示例把运行在 LangGraph 上的 [DeepAgents](https://docs.langchain.com/oss/javascript/deepagents/overview) 智能体接到 `<AgentInterface />`。受支持的 `@openuidev/langchain` 集成会把 LangGraph 协议事件转换成 Agent Interface 消费的 AG-UI 流。
 
-[View source on GitHub →](https://github.com/thesysdev/openui/tree/main/examples/agent-frameworks/langgraph-platform)
+[在 GitHub 上查看源码 →](https://github.com/thesysdev/openui/tree/main/examples/agent-frameworks/langgraph-platform)
 
 <div className="bg-[rgba(0,0,0,0.05)] dark:bg-gray-900 rounded-2xl h-[500px] flex p-2">
   <LazyVideo
@@ -21,7 +19,7 @@ integration converts LangGraph protocol events into the AG-UI stream consumed by
   />
 </div>
 
-## Architecture
+## 架构
 
 ```text
 browser ──fetch /api/chat──▶ Next.js route ──protocol v2──▶ LangGraph server
@@ -30,21 +28,20 @@ browser ──fetch /api/chat──▶ Next.js route ──protocol v2──▶ 
                   parsed by agUIAdapter()    custom:openui ◀─────┘
 ```
 
-The example runs a LangGraph server for the agent and a Next.js app for the UI.
-The browser talks only to the app's `/api/chat` route. That keeps the LangGraph
-deployment URL and optional LangSmith API key on the server.
+示例为智能体运行一个 LangGraph 服务器，为界面运行一个 Next.js 应用。
+浏览器只与应用的 `/api/chat` 路由通信。这样 LangGraph 的部署 URL
+和可选的 LangSmith API 密钥都留在服务端。
 
-The integration has two halves:
+这个集成分为两半：
 
-- `openUIStreamTransformer` runs with the graph and maps LangGraph protocol-v2
-  `messages` and `tools` events to AG-UI events on `custom:openui`.
-- `createLangChainStreamResponse` runs in the app route, starts a stateless
-  graph run, adds AG-UI run lifecycle events, and relays the custom channel as
-  AG-UI SSE.
+- `openUIStreamTransformer` 随图（graph）一起运行，把 LangGraph 协议 v2 的
+  `messages` 和 `tools` 事件映射到 `custom:openui` 上的 AG-UI 事件。
+- `createLangChainStreamResponse` 在应用路由中运行，启动一次无状态的图运行，
+  加上 AG-UI 运行生命周期事件，并把自定义通道中继为 AG-UI SSE。
 
-## Add the agent transformer
+## 添加智能体转换器
 
-Pass the transformer factory to the agent's `streamTransformers` option:
+把转换器工厂传给智能体的 `streamTransformers` 选项：
 
 ```ts
 import { cloudInstructions } from "@/lib/cloud-prompt";
@@ -72,16 +69,14 @@ export const graph = createDeepAgent({
 });
 ```
 
-`cloudInstructions()` loads the generated component-library specification and wraps it for OpenUI
-Gateway. This teaches the agent to return OpenUI Lang after it uses the mock weather, stock-price,
-and research tools.
+`cloudInstructions()` 会加载生成的组件库规范，并为 OpenUI Gateway 做一层包装。
+这样智能体在使用模拟的天气、股价和研究工具之后，就会用 OpenUI Lang 作答。
 
-The integration package does not depend on DeepAgents. It works with any agent
-surface that accepts LangGraph stream transformers.
+这个集成包不依赖 DeepAgents。任何接受 LangGraph 流转换器的智能体接口都能使用它。
 
-## Add the proxy route
+## 添加代理路由
 
-The route is a thin Web-standard adapter:
+这个路由是一个轻量的 Web 标准适配器：
 
 ```ts
 import { createLangChainStreamResponse } from "@openuidev/langchain";
@@ -98,22 +93,17 @@ export async function POST(request: Request) {
 }
 ```
 
-`createLangChainStreamResponse` validates AG-UI messages, converts text and
-multimodal content to LangChain messages, preserves complete tool transcripts,
-removes incomplete tool history that cannot be replayed safely, and calls the
-LangGraph protocol-v2 endpoints. Aborting the browser request also aborts the
-upstream subscription and run. Its temporary LangGraph thread is deleted after
-the run completes. The integration requires a server with `custom:*` and root
-`lifecycle` event-channel support; the tested local baseline is
-`@langchain/langgraph-cli` 1.4.x.
+`createLangChainStreamResponse` 会校验 AG-UI 消息、把文本和多模态内容转换成
+LangChain 消息、保留完整的工具调用记录、移除无法安全重放的不完整工具历史，
+然后调用 LangGraph 协议 v2 的端点。中止浏览器请求也会中止上游订阅和运行。
+它的临时 LangGraph 线程会在运行结束后删除。该集成要求服务器支持 `custom:*`
+和根 `lifecycle` 事件通道；经过测试的本地基线是 `@langchain/langgraph-cli` 1.4.x。
 
-Use the lower-level `streamOpenUI()` export when your route needs to build the
-graph input or response itself.
+如果你的路由需要自己构建图的输入或响应，可以使用更低层的 `streamOpenUI()` 导出。
 
-## Connect the frontend
+## 连接前端
 
-The proxy already returns AG-UI, so no LangChain-specific browser adapter or
-message conversion is needed:
+代理返回的已经是 AG-UI，所以不需要 LangChain 专用的浏览器适配器或消息转换：
 
 ```tsx
 import { AgentInterface, agUIAdapter, fetchLLM } from "@openuidev/react-ui";
@@ -127,24 +117,23 @@ const llm = fetchLLM({
 <AgentInterface llm={llm} componentLibrary={openuiLibrary} agentName="OpenUI + DeepAgents Chat" />;
 ```
 
-## Project layout
+## 项目结构
 
 ```text
 examples/agent-frameworks/langgraph-platform/
-|- src/app/page.tsx           # AgentInterface with agUIAdapter()
+|- src/app/page.tsx           # 搭配 agUIAdapter() 的 AgentInterface
 |- src/app/api/chat/route.ts  # createLangChainStreamResponse()
-|- src/agent/agent.ts         # DeepAgent with openUIStreamTransformer()
-|- src/agent/tools.ts         # Mock weather, finance, and research tools
-|- src/lib/cloud-prompt.ts    # Generated OpenUI Lang instructions for Gateway
-|- src/library.ts             # Components the model can render
-|- src/generated/             # Generated component-library specification
-|- langgraph.json             # Local and deployed graph configuration
+|- src/agent/agent.ts         # 搭配 openUIStreamTransformer() 的 DeepAgent
+|- src/agent/tools.ts         # 模拟的天气、金融和研究工具
+|- src/lib/cloud-prompt.ts    # 为 Gateway 生成的 OpenUI Lang 说明
+|- src/library.ts             # 模型可以渲染的组件
+|- src/generated/             # 生成的组件库规范
+|- langgraph.json             # 本地与部署环境的图配置
 ```
 
-## Run the example
+## 运行示例
 
-From `examples/agent-frameworks/langgraph-platform`, install dependencies and copy the environment
-template:
+在 `examples/agent-frameworks/langgraph-platform` 目录下安装依赖并复制环境变量模板：
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm install
@@ -166,8 +155,8 @@ npm install
 cp .env.example .env
 ```
 
-Add `THESYS_API_KEY` to `.env`, then start the LangGraph server and Next.js app together. The
-LangGraph process uses this key when it calls OpenUI Gateway:
+把 `THESYS_API_KEY` 加进 `.env`，然后同时启动 LangGraph 服务器和 Next.js 应用。
+LangGraph 进程调用 OpenUI Gateway 时会使用这个密钥：
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm dev
@@ -185,14 +174,13 @@ yarn dev
 npm run dev
 ```
 
-Open `http://localhost:3000` and try "Weather in Tokyo"
-or "AAPL stock price".
+打开 `http://localhost:3000`，试试 “Weather in Tokyo”
+或 “AAPL stock price”。
 
-## Deploy to LangGraph Platform
+## 部署到 LangGraph Platform
 
-The included `langgraph.json` can be deployed without changing app code. Configure
-`THESYS_API_KEY` for the LangGraph deployment, then point the Next.js proxy at that deployment
-through `.env`:
+自带的 `langgraph.json` 无需修改应用代码即可部署。为 LangGraph 部署配置
+`THESYS_API_KEY`，然后通过 `.env` 把 Next.js 代理指向该部署：
 
 ```bash
 LANGGRAPH_API_URL=https://your-deployment.us.langgraph.app
@@ -200,17 +188,16 @@ LANGGRAPH_ASSISTANT_ID=agent
 LANGSMITH_API_KEY=lsv2-...
 ```
 
-`LANGSMITH_API_KEY` is sent as `x-api-key` only from the server route. Restart
-the app after changing the environment.
+`LANGSMITH_API_KEY` 只会从服务端路由以 `x-api-key` 发送。修改环境变量后要重启应用。
 
-## Use a different chat UI
+## 使用其他聊天界面
 
-This guide renders the agent with Agent Interface. The backend doesn't depend on it: to use another chat UI, keep the backend from this guide, connect the chat UI to LangGraph with that chat UI's own integration, then follow its OpenUI guide to render responses and handle actions.
+本指南用 Agent Interface 渲染智能体。后端并不依赖它：要换用其他聊天界面，保留本指南的后端，用该聊天界面自己的集成接入 LangGraph，然后按它的 OpenUI 指南渲染响应并处理操作。
 
 <Cards>
   <Card title="assistant-ui" href="/docs/build-agents/assistant-ui" />
   <Card title="CopilotKit" href="/docs/build-agents/copilotkit" />
-  <Card title="Custom chat UI" href="/docs/build-agents/custom-chat-ui" />
+  <Card title="自定义聊天界面" href="/docs/build-agents/custom-chat-ui" />
 </Cards>
 
-See all [integrations](/docs/integrations).
+查看全部[集成](/docs/integrations)。

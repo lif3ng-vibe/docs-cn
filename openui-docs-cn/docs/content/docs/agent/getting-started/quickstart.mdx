@@ -1,13 +1,13 @@
 ---
-title: Quickstart
-description: Scaffold a streaming Agent Interface application with one command.
+title: 快速开始
+description: 用一条命令脚手架出流式 Agent Interface 应用。
 ---
 
-The OpenUI CLI can scaffold a Next.js agent application with Agent Interface, an OpenUI renderer, and a server route for model generation.
+OpenUI CLI 能够一键生成 Next.js 智能体应用，包含 Agent Interface、OpenUI 渲染器，以及用于模型生成的服务端路由。
 
-## 1. Create the application
+## 1. 创建应用
 
-Run the command:
+运行以下命令：
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpx @openuidev/cli@latest create
@@ -25,7 +25,7 @@ yarn dlx @openuidev/cli@latest create
 npx @openuidev/cli@latest create
 ```
 
-## 2. Run
+## 2. 运行
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm dev
@@ -35,11 +35,11 @@ pnpm dev
 npm run dev
 ```
 
-Open `http://localhost:3000` and request an interface such as a comparison table or interactive form.
+打开 `http://localhost:3000`，让模型生成一个界面，比如对比表格或交互式表单。
 
-## 3. Share a preview
+## 3. 分享预览
 
-Deploy a Vercel preview from the project directory:
+在项目目录下部署一个 Vercel 预览：
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpx @openuidev/cli@latest deploy
@@ -57,10 +57,10 @@ yarn dlx @openuidev/cli@latest deploy
 npx @openuidev/cli@latest deploy
 ```
 
-## What to read next
+## 延伸阅读
 
-- [Deploy with the CLI](/docs/api-reference/cli#deploy)
-- [Adapters and formats](/docs/agent/reference/adapters-and-formats)
-- [Generative UI](/docs/agent/core-concepts/generative-ui)
-- [Customize Agent Interface](/docs/agent/customize/welcome-and-starters)
-- [`AgentInterface` props](/docs/agent/reference/agentinterface-props)
+- [用 CLI 部署](/docs/api-reference/cli#deploy)
+- [适配器与格式](/docs/agent/reference/adapters-and-formats)
+- [生成式 UI](/docs/agent/core-concepts/generative-ui)
+- [定制 Agent Interface](/docs/agent/customize/welcome-and-starters)
+- [`AgentInterface` 的 Props](/docs/agent/reference/agentinterface-props)

@@ -1,15 +1,15 @@
 ---
-title: Custom artifacts
-description: "Add a custom artifact type: produce the data, write a renderer, and register it."
+title: 自定义工件
+description: "添加一种自定义工件类型：产出数据、编写渲染器并完成注册。"
 ---
 
-When your agent produces a first-class output such as a code snippet or a custom app, you add an artifact type: a tool returns the data, a renderer turns it into UI, and the `artifactRenderers` prop registers it. The same renderer draws the artifact whether it just streamed in or was loaded from storage.
+当智能体产出代码片段或自定义应用这类一等输出时，你需要添加一种工件类型：一个工具返回数据，一个渲染器把它变成 UI，再通过 `artifactRenderers` prop 注册。无论工件是刚流式传过来，还是从存储中加载的，都由同一个渲染器绘制。
 
-This guide builds one custom artifact end to end: a code snippet the agent generates. For the concept, see [Artifacts](/docs/agent/core-concepts/artifacts). For every renderer field and edge case, see [defineArtifactRenderer](/docs/agent/reference/define-artifact-renderer).
+本指南端到端地构建一个自定义工件：智能体生成的代码片段。概念部分见[工件](/docs/agent/core-concepts/artifacts)；渲染器的每个字段和边界情况见 [defineArtifactRenderer](/docs/agent/reference/define-artifact-renderer)。
 
-## 1. Produce the artifact
+## 1. 生成工件
 
-An artifact reaches the UI as the result of a tool call. Your agent calls a `create_code_artifact` tool, and its arguments are the artifact's data.
+工件以工具调用结果的形式到达 UI。你的智能体调用 `create_code_artifact` 工具，其参数就是工件的数据。
 
 ```ts
 interface CodeArtifact {
@@ -19,11 +19,11 @@ interface CodeArtifact {
 }
 ```
 
-## 2. Write the renderer
+## 2. 编写渲染器
 
-A renderer is keyed to an artifact `type`, not to a tool. Describe it with `defineArtifactRenderer`: a `parser` that reads the raw envelope into typed props, a `preview` for the inline chat card, and an `actual` view for the side panel or page.
+渲染器以工件 `type` 为键，而不是以工具为键。用 `defineArtifactRenderer` 描述它：一个 `parser` 把原始信封解析成带类型的 props，一个 `preview` 用于聊天内嵌卡片，一个 `actual` 视图用于侧边面板或页面。
 
-The `parser` must never throw. It runs on every stream update, including before the result exists, so read `response` as the source of truth, fall back to a tolerant parse of `args` for an early preview, and return `null` until there is enough to draw.
+`parser` 绝不能抛出异常。它在每次流更新时都会运行，包括结果尚未存在的时候；所以要把 `response` 作为唯一可信来源，在早期预览时退而使用对 `args` 的宽松解析，并在数据不足以绘制前返回 `null`。
 
 ```tsx
 import { defineArtifactRenderer, CodeBlock } from "@openuidev/react-ui";
@@ -65,9 +65,9 @@ function tryParse(args: unknown): CodeArtifact | null {
 }
 ```
 
-## 3. Register it
+## 3. 注册它
 
-Pass the renderer to `<AgentInterface>` through the `artifactRenderers` prop:
+通过 `artifactRenderers` prop 把渲染器传给 `<AgentInterface>`：
 
 ```tsx
 import { AgentInterface } from "@openuidev/react-ui";
@@ -75,4 +75,4 @@ import { AgentInterface } from "@openuidev/react-ui";
 <AgentInterface llm={llm} artifactRenderers={[codeArtifactRenderer]} />;
 ```
 
-The interface indexes each renderer by `toolName` for streamed tool calls and by `type` for stored artifacts. If registrations duplicate a `toolName` or `type`, the first one wins.
+界面会为每个渲染器建立索引：流式工具调用按 `toolName` 索引，已存储的工件按 `type` 索引。如果多个注册重复了同一个 `toolName` 或 `type`，先注册的生效。

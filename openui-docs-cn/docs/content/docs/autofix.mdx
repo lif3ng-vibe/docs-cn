@@ -179,7 +179,7 @@ export async function generate(messages: OpenAI.ChatCompletionMessageParam[]) {
 
 `send`、`replace` 和 `sendFallback` 代表你自己实现到浏览器的传输逻辑：转发一个增量、把已渲染的生成结果替换为修复后的版本，以及展示回退内容。
 
-`parse` 和 `push` 永远不会抛异常。它们接受带围栏或裸的 OpenUI Lang，并把属性错误报告在 `meta.errors` 中，错误码见[错误码](#error-codes)一节。对于已经完整拿到的生成结果，`createParser(library.schema, library.root).parse(generation)` 会给出相同的结果。
+`parse` 和 `push` 永远不会抛异常。它们接受带围栏或裸的 OpenUI Lang，并把属性错误报告在 `meta.errors` 中，错误码见[错误码](#错误码)一节。对于已经完整拿到的生成结果，`createParser(library.schema, library.root).parse(generation)` 会给出相同的结果。
 
 ## 修复无效的生成结果
 

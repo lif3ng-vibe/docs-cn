@@ -1,18 +1,18 @@
 ---
-title: Introduction
-seoTitle: "Agent Interface: React SDK for streaming agent UIs"
-description: A complete React SDK for building streaming agent interfaces with OpenUI Lang.
+title: 简介
+seoTitle: "Agent Interface：用于流式智能体 UI 的 React SDK"
+description: 一个完整的 React SDK，用于基于 OpenUI Lang 构建流式智能体界面。
 ---
 
-Agent Interface is OpenUI's optional React SDK for teams that want a complete chat surface instead of integrating the renderer into assistant-ui, CopilotKit, or a custom message UI.
+Agent Interface 是 OpenUI 提供的可选 React SDK，适合希望获得完整聊天界面的团队——无需再把渲染器集成到 assistant-ui、CopilotKit 或自建的消息界面中。
 
-It provides conversation layout, threads, streaming messages, tool activity, and generated OpenUI components in one customizable interface. OpenUI Lang remains the interchange format, and you can connect Agent Interface to your existing agent backend.
+它把会话布局、线程、流式消息、工具活动以及生成的 OpenUI 组件整合到一个可定制的界面中。OpenUI Lang 仍是交换格式，你可以把 Agent Interface 接到现有的智能体后端上。
 
 <div className="not-prose my-6 overflow-hidden rounded-xl border border-fd-border">
   <LazyVideo
     src="/docs-cn/openui/videos/openui-introduction.mp4"
     poster="/docs-cn/openui/videos/openui-introduction-poster.jpg"
-    aria-label="An OpenUI agent answering a question with a generated interface of stat cards and tables"
+    aria-label="OpenUI 智能体通过生成的统计卡片与表格界面回答问题"
     autoPlay
     muted
     loop
@@ -22,15 +22,15 @@ It provides conversation layout, threads, streaming messages, tool activity, and
   />
 </div>
 
-[Try the live demo →](/chat)
+[试试在线演示 →](/chat)
 
-## When to use Agent Interface
+## 何时使用 Agent Interface
 
-Choose Agent Interface when you want OpenUI to provide the complete agent UI shell. If an application already has a conversation framework, follow the [Build Agents guides](/docs/build-agents) to add the OpenUI Lang renderer instead.
+当你希望 OpenUI 提供完整的智能体 UI 外壳时，选择 Agent Interface。如果应用已有会话框架，请按照[构建智能体指南](/docs/build-agents)改为接入 OpenUI Lang 渲染器。
 
-## The integration boundary
+## 集成边界
 
-`<AgentInterface />` receives an `llm` transport, an optional conversation `storage` adapter, and your OpenUI component library. The transport streams agent events; Agent Interface manages the chat experience; the renderer turns OpenUI Lang into application components.
+`<AgentInterface />` 接收一个 `llm` 传输层、一个可选的会话 `storage` 适配器，以及你的 OpenUI 组件库。传输层负责流式传输智能体事件，Agent Interface 负责管理聊天体验，渲染器则把 OpenUI Lang 转换为应用组件。
 
 ```tsx
 import {
@@ -51,4 +51,4 @@ export function Agent() {
 }
 ```
 
-The `/api/chat` route connects to your agent backend and returns a supported stream. Continue with the [Quickstart](/docs/agent/getting-started/quickstart) or review the available [adapters and formats](/docs/agent/reference/adapters-and-formats).
+`/api/chat` 路由连接你的智能体后端，并返回受支持的流。接下来可以阅读[快速开始](/docs/agent/getting-started/quickstart)，或查看可用的[适配器与格式](/docs/agent/reference/adapters-and-formats)。

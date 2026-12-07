@@ -1,11 +1,11 @@
 ---
-title: Message rendering
-description: Replace how user and assistant messages render with your own React components, the escape hatch beyond Generative UI.
+title: 消息渲染
+description: 用自己的 React 组件替换用户消息与智能体消息的渲染方式，这是生成式 UI 之外的逃生通道。
 ---
 
-By default, `AgentInterface` renders each message for you: markdown for assistant text, the user's text as sent, tool calls inline. [Generative UI](/docs/agent/core-concepts/generative-ui) goes further, letting the model emit rich components inside an assistant message. In both, `AgentInterface` owns the rendering.
+默认情况下，`AgentInterface` 会替你渲染每条消息：智能体文本渲染为 markdown，用户文本按原样显示，工具调用内联展示。[生成式 UI](/docs/agent/core-concepts/generative-ui) 更进一步，让模型能在智能体消息内输出富组件。这两种情况下，渲染都由 `AgentInterface` 掌管。
 
-The `components` prop is the escape hatch past both. Hand `AgentInterface` your own `AssistantMessage`, `ToolCallTimeline` and `UserMessage` and they render every assistant, its tool calls and user message: markdown, layout, avatars, all of it.
+`components` prop 是越过这两者的逃生通道。把你自己的 `AssistantMessage`、`ToolCallTimeline` 和 `UserMessage` 交给 `AgentInterface`，所有智能体消息及其工具调用、用户消息都会由它们渲染：markdown、布局、头像，一切都归你管。
 
 ```tsx
 import { AgentInterface } from "@openuidev/react-ui";
@@ -16,11 +16,11 @@ import { AgentInterface } from "@openuidev/react-ui";
 />;
 ```
 
-All three keys are optional. Each omitted key keeps its default rendering. Matched tool and artifact previews are configured through `artifactRenderers` and remain separate from the timeline.
+这三个键都是可选的。省略的键会保留默认渲染。匹配的工具与工件预览通过 `artifactRenderers` 配置，与时间线相互独立。
 
-## What a component receives
+## 组件接收到什么
 
-`AssistantMessage` receives the turn's answer as `message`, plus an `isStreaming` boolean. It mounts when the turn exposes an answer; it does not mount during the tool-only phase. Its `message.toolCalls` is an empty array because the timeline owns tool rendering. Guard `message.content` because an answer can be empty.
+`AssistantMessage` 通过 `message` 接收该轮的回答，外加一个 `isStreaming` 布尔值。当该轮出现回答时它才挂载；在只有工具调用的阶段不会挂载。它的 `message.toolCalls` 是空数组，因为工具渲染由时间线负责。由于回答可能为空，请对 `message.content` 做保护。
 
 ```tsx
 import type { AssistantMessage } from "@openuidev/react-ui";
@@ -36,11 +36,11 @@ function MyAssistantMessage({
 }
 ```
 
-Once mounted, the component re-renders as the answer grows token by token. `UserMessage` receives each user message without `isStreaming`. Its `content` may be a string or, for multimodal input, an array.
+挂载之后，组件会随着回答逐 Token 增长而重新渲染。`UserMessage` 接收每条用户消息，但没有 `isStreaming`。它的 `content` 可能是字符串，多模态输入时也可能是数组。
 
-## A custom AssistantMessage
+## 自定义 AssistantMessage
 
-A complete renderer that adds a copy button while still rendering markdown:
+一个完整的渲染器，在渲染 markdown 的同时增加了一个复制按钮：
 
 ```tsx
 import { AgentInterface, type AssistantMessage } from "@openuidev/react-ui";
@@ -59,28 +59,28 @@ function CustomAssistantMessage({ message }: { message: AssistantMessage }) {
 <AgentInterface llm={llm} components={{ AssistantMessage: CustomAssistantMessage }} />;
 ```
 
-The markdown library is your choice; nothing is imposed once you have taken over.
+markdown 库由你自己选择；一旦接管渲染，就不会再有任何强加的方案。
 
 <img
   src="/docs-cn/openui/images/agent/custom-assistant-message.png"
-  alt="A custom assistant message bubble with a Copy button, beside the default rendering of the same reply"
+  alt="自定义的智能体消息气泡带有一个 Copy 按钮，旁边是同一条回复的默认渲染效果"
   className="w-full rounded-lg border"
 />
 
-## A custom tool timeline
+## 自定义工具时间线
 
-`ToolCallTimeline` mounts as soon as the first tool activity appears, before the answer. It receives live updates for the whole turn and replaces the built-in timeline. It remains available after the turn finishes.
+`ToolCallTimeline` 会在第一个工具活动出现时立即挂载，早于回答。它在整个轮次期间接收实时更新，并取代内置时间线。轮次结束后它仍然可用。
 
-The exported `ToolCallTimelineComponent` type defines its props:
+导出的 `ToolCallTimelineComponent` 类型定义了它的 props：
 
-| Prop               | Type             | Meaning                                                                                                |
+| Prop               | 类型             | 含义                                                                                                   |
 | ------------------ | ---------------- | ------------------------------------------------------------------------------------------------------ |
-| `activities`       | `ToolActivity[]` | The turn's tool calls paired with their available results and current statuses.                        |
-| `steps`            | `TimelineStep[]` | Ordered rows: `{ type: "text", id, text }` or `{ type: "activity", activity }`.                        |
-| `isLast`           | `boolean`        | Whether this turn is currently live. It is `false` for completed turns, including the most recent one. |
-| `awaitingResponse` | `boolean`        | Whether the turn is live and its answer has not started, includes the delay after tool results arrive. |
+| `activities`       | `ToolActivity[]` | 该轮的工具调用，与其可用的结果和当前状态配对。                                                          |
+| `steps`            | `TimelineStep[]` | 有序的行：`{ type: "text", id, text }` 或 `{ type: "activity", activity }`。                            |
+| `isLast`           | `boolean`        | 该轮当前是否正在进行。已完成的轮次为 `false`，包括最近一轮。                                            |
+| `awaitingResponse` | `boolean`        | 该轮正在进行且回答尚未开始，包括工具结果返回之后的等待时间。                                            |
 
-This example starts collapsed and updates its tool count as activities arrive:
+下面的示例默认折叠，并随活动到达更新工具数量：
 
 ```tsx
 import {
@@ -119,9 +119,9 @@ const ResearchSteps: ToolCallTimelineComponent = ({ activities, steps, isLast })
 />;
 ```
 
-`forceDefault` makes each `TimelineEntry` show the raw tool card. `AgentInterface` renders matched artifact previews outside the timeline, so allowing these entries to render those previews too would duplicate them. Use `forceDefault` as well if your override wraps the exported `ToolCallTimeline` component.
+`forceDefault` 让每个 `TimelineEntry` 显示原始工具卡片。`AgentInterface` 在时间线之外渲染匹配的工件预览，所以如果让这些条目也渲染那些预览，就会出现重复。如果你的覆盖组件包了一层导出的 `ToolCallTimeline`，同样要加上 `forceDefault`。
 
-When composing a custom thread region, pass the same component directly to `AgentInterface.Messages`:
+在组合自定义线程区域时，直接把同一个组件传给 `AgentInterface.Messages`：
 
 ```tsx
 <AgentInterface.Messages
@@ -130,14 +130,14 @@ When composing a custom thread region, pass the same component directly to `Agen
 />
 ```
 
-An override that returns `null` hides the timeline while leaving the answer and matched previews visible. Omit the override to keep the built-in timeline.
+返回 `null` 的覆盖组件会隐藏时间线，同时保留回答和匹配的预览。省略覆盖组件则继续使用内置时间线。
 
-## Precedence
+## 优先级
 
-For assistant answers and user messages, `AgentInterface` picks the first matching renderer:
+对于智能体回答和用户消息，`AgentInterface` 按顺序选择第一个匹配的渲染器：
 
-1. **`components`:** your explicit override, when set for that message.
-2. **`componentLibrary` (GenUI):** rich rendering so the model can emit components inline.
-3. **Built-in default:** markdown for assistant answers, plain text for user messages.
+1. **`components`**：你显式指定的覆盖，前提是为该消息设置了对应键。
+2. **`componentLibrary`**（生成式 UI）：富渲染，让模型可以内联输出组件。
+3. **内置默认**：智能体回答用 markdown，用户消息用纯文本。
 
-The timeline uses `components.ToolCallTimeline` when supplied and the built-in timeline otherwise. `componentLibrary` does not select the timeline renderer. Matched previews continue to use `artifactRenderers`.
+时间线在提供 `components.ToolCallTimeline` 时使用它，否则使用内置时间线。`componentLibrary` 不会选择时间线渲染器。匹配的预览继续使用 `artifactRenderers`。

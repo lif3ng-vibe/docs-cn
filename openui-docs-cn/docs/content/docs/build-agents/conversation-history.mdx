@@ -1,13 +1,13 @@
 ---
-title: Conversation history
-description: Send earlier turns, tool results, and user actions back to the model.
+title: 会话历史
+description: 把更早的轮次、工具结果和用户操作回传给模型。
 ---
 
-Each model request contains the whole conversation so far. With OpenUI, earlier assistant turns are OpenUI Lang instead of Markdown, and some user turns come from clicks in a generated interface instead of the composer. This page covers what to send for each.
+每次模型请求都包含到目前为止的完整会话。在 OpenUI 中，更早的助手轮次是 OpenUI Lang 而不是 Markdown，而且有些用户轮次来自在生成界面中的点击，而不是输入框。本页说明每一类该发送什么。
 
-## Earlier assistant turns
+## 更早的助手轮次
 
-Send each earlier assistant response back **as the OpenUI Lang it was generated as**, not as a summary or the rendered text:
+把每条更早的助手响应**按生成时的 OpenUI Lang 原样**回传，不要发摘要或渲染后的文本：
 
 ```ts
 const messages = [
@@ -21,27 +21,27 @@ chart = BarChart(["NA", "EU", "APAC"], [Series("Revenue", [420, 310, 180])])`,
 ];
 ```
 
-The model then knows exactly which interface the user is looking at and can change it ("make it a pie chart", "add Q3") instead of starting over.
+这样模型就确切知道用户正看着哪个界面，可以在其上修改（“改成饼图”“加上 Q3”），而不必从头再来。
 
-Most chat UIs already store the assistant's raw text and resend it, so this usually needs no change.
+大多数聊天界面本来就会存储助手的原始文本并原样重发，所以这一步通常不需要改动。
 
-## Tool calls and results
+## 工具调用与结果
 
-Keep agent-side tool calls and their results in the history the way the agent framework stores them. On later turns, the model can reuse the data instead of calling the tool again.
+智能体侧的工具调用及其结果，按智能体框架的存储方式保留在历史里。在之后的轮次中，模型可以复用这些数据，而不必再次调用工具。
 
-UI-side tools are different: `Query()` and `Mutation()` run in the browser and their results never enter the conversation. The model sees the OpenUI Lang that declares the query, not the rows it loaded. If the agent needs that data to answer a follow-up, give it an agent-side tool that returns the same data.
+界面侧工具则不同：`Query()` 和 `Mutation()` 在浏览器中运行，它们的结果不会进入会话。模型看到的是声明查询的 OpenUI Lang，而不是它加载到的数据行。如果智能体需要这些数据来回答追问，就给它一个返回相同数据的智能体侧工具。
 
-## User actions
+## 用户操作
 
-Buttons and follow-ups in a generated interface send a new user turn. The renderer reports them through `onAction` with a `continue_conversation` event:
+生成界面中的按钮和追问会发送一个新的用户轮次。渲染器（renderer）通过 `onAction` 以 `continue_conversation` 事件上报它们：
 
-| Field                  | Contains                                                     |
+| 字段                   | 内容                                                         |
 | :--------------------- | :----------------------------------------------------------- |
-| `humanFriendlyMessage` | The button or follow-up label, such as `"Book this flight"`. |
-| `formState`            | The values of the form fields when the user clicked.         |
-| `formName`             | The form that scoped the action, if any.                     |
+| `humanFriendlyMessage` | 按钮或追问的文案，例如 “Book this flight”。                  |
+| `formState`            | 用户点击时各表单字段的值。                                   |
+| `formName`             | 该操作所在的表单（如果有的话）。                             |
 
-Show `humanFriendlyMessage` in the chat as the user's message, but send the model the form values too. A label like "Submit" means nothing to the model without the data behind it:
+在聊天里把 `humanFriendlyMessage` 显示为用户的消息，但同时也要把表单值发给模型。像 “Submit” 这样的文案，如果缺少背后的数据，对模型来说毫无意义：
 
 ```ts
 function toModelMessage(event: ActionEvent) {
@@ -51,11 +51,11 @@ function toModelMessage(event: ActionEvent) {
 }
 ```
 
-Each chat UI guide shows where to call this: [assistant-ui](/docs/build-agents/assistant-ui#handle-actions), [CopilotKit](/docs/build-agents/copilotkit#handle-actions), and [custom chat UI](/docs/build-agents/custom-chat-ui#handle-actions). [Agent Interface](/docs/agent/getting-started/introduction) does this automatically.
+每篇聊天界面指南都说明了在哪里调用它：[assistant-ui](/docs/build-agents/assistant-ui#处理操作)、[CopilotKit](/docs/build-agents/copilotkit#处理操作) 和[自定义聊天界面](/docs/build-agents/custom-chat-ui#处理操作)。[Agent Interface](/docs/agent/getting-started/introduction) 会自动完成这一步。
 
-## Form values on earlier turns
+## 更早轮次中的表单值
 
-When the user fills in a form and reloads the thread, the form would render empty again. To keep the values, save them with the message and restore them when rendering:
+用户填完表单后重新加载会话线程时，表单会再次渲染为空。要保留这些值，就把它们随消息一起保存，渲染时再恢复：
 
 ```tsx
 <Renderer
@@ -66,11 +66,11 @@ When the user fills in a form and reloads the thread, the form would render empt
 />
 ```
 
-`saveFormState` is your own persistence, for example a field on the message in your thread store. See [Interactivity](/docs/openui-lang/interactivity#form-state) for details.
+`saveFormState` 由你自己的持久化逻辑实现，例如在线程存储的消息上增加一个字段。详情见[交互性](/docs/openui-lang/interactivity#表单状态)。
 
-## Long conversations
+## 长会话
 
-Generated interfaces are longer than typical chat replies, so long threads grow quickly. To keep requests small:
+生成界面的长度远超常见的聊天回复，所以长线程会快速增长。要保持请求体积小：
 
-- **Cache the prefix.** The system prompt and earlier turns rarely change. See [prompt caching](/docs/gateway/prompt-caching).
-- **Trim old turns.** For very long threads, keep the latest few interfaces in full and replace older assistant turns with a one-line summary of what they showed.
+- **缓存前缀。** 系统提示词和更早的轮次很少变化。参见[提示词缓存](/docs/gateway/prompt-caching)。
+- **裁剪旧轮次。** 对于非常长的线程，完整保留最近几个界面，把更早的助手轮次替换成一行它们所展示内容的摘要。

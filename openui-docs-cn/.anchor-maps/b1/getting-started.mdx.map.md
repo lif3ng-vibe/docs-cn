@@ -4,4 +4,4 @@ End-to-end integration | 端到端集成 | 端到端集成
 2. Export the library specification | 2. 导出组件库规范 | 2-导出组件库规范
 3. Call a model | 3. 调用模型 | 3-调用模型
 4. Render the UI | 4. 渲染 UI | 4-渲染-ui
-Next steps | 下一步 | next-steps
+Next steps | 下一步 | 下一步

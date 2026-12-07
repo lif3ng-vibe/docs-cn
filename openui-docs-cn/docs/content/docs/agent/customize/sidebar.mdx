@@ -1,15 +1,15 @@
 ---
-title: Sidebar
-description: Add your own nav items to the left sidebar, or replace it entirely through the Sidebar slot.
+title: 侧边栏
+description: 在左侧边栏中添加自己的导航项，或通过 Sidebar slot 完全替换它。
 ---
 
-The left sidebar holds the header and thread list. Add a couple of your own links above the threads, or take over the whole region.
+左侧边栏包含头部和线程列表。你可以在线程上方加几个自己的链接，也可以整个区域自己接管。
 
-Both go through the `Sidebar` slot. Its children replace the sidebar's inner content, so you re-include the default pieces you want to keep. `SidebarContent` and `SidebarSeparator` are primitives you compose inside the slot, not slots themselves.
+两种做法都通过 `Sidebar` slot 实现。它的 children 会替换侧边栏的内部内容，所以想保留哪些默认部分，就得自己重新引入。`SidebarContent` 和 `SidebarSeparator` 是在 slot 内组合使用的基础组件，本身不是 slot。
 
-## Add nav items above the thread list
+## 在线程列表上方添加导航项
 
-The common case: a few of your own links, with the default thread list underneath. Pass children to the `Sidebar` slot and re-include `SidebarHeader` and `ThreadList`.
+最常见的做法：放几个自己的链接，默认线程列表仍在其下方。给 `Sidebar` slot 传入 children，并重新引入 `SidebarHeader` 和 `ThreadList`。
 
 ```tsx
 import { AgentInterface } from "@openuidev/react-ui";
@@ -35,17 +35,17 @@ import { Home, LayoutDashboard } from "lucide-react";
 </AgentInterface>;
 ```
 
-A `SidebarItem` with `path` navigates. Without one, handle the click yourself via `onClick`. When `path` is set, the item highlights while its route is active, and clicking it calls the router. Your `onClick` runs first; call `event.preventDefault()` to suppress navigation.
+带有 `path` 的 `SidebarItem` 会进行导航；不带的话，点击行为由你通过 `onClick` 自行处理。设置了 `path` 时，当对应路由处于激活状态，该项会高亮，点击它会调用路由器。你的 `onClick` 会先执行；调用 `event.preventDefault()` 可以阻止导航。
 
 <img
   src="/docs-cn/openui/images/agent/sidebar-custom-nav-items.png"
-  alt="The sidebar with two custom nav items (Home and Dashboard) above the thread list"
+  alt="侧边栏在线程列表上方带有两个自定义导航项（Home 和 Dashboard）"
   className="w-full rounded-lg border"
 />
 
-## Wire items to pages
+## 将导航项连接到页面
 
-A navigating item only changes the route. Pair it with a `Route` to render something there.
+导航项只是改变路由。把它和一个 `Route` 搭配使用，才能在该路由下渲染内容。
 
 ```tsx
 <AgentInterface.SidebarItem path="dashboard">Dashboard</AgentInterface.SidebarItem>
@@ -55,11 +55,11 @@ A navigating item only changes the route. Pair it with a `Route` to render somet
 </AgentInterface.Route>
 ```
 
-When the path matches, the route replaces the thread region; clicking a thread returns to the conversation.
+路径匹配时，该路由会替换线程区域；点击某个线程则回到会话。
 
-## Replace the whole sidebar
+## 完全替换侧边栏
 
-For full control over header placement, section order, and dividers, compose every piece yourself. Nothing default is rendered; you own the structure.
+想完全掌控头部的位置、各部分的顺序和分隔线，就自己组合每一个部分。不会渲染任何默认内容；结构完全由你决定。
 
 ```tsx
 import { AgentInterface } from "@openuidev/react-ui";
@@ -90,4 +90,4 @@ import { Home, LifeBuoy } from "lucide-react";
 </AgentInterface>;
 ```
 
-Put `SidebarHeader` inside the slot, not at the top level. When you replace the sidebar, you compose the header there too. `NewChatButton` is not part of the default sidebar content (it lives in the mobile header), so place it yourself if you want it on desktop.
+把 `SidebarHeader` 放在 slot 内部，而不是顶层。替换侧边栏时，头部也在其中组合。`NewChatButton` 不属于默认侧边栏内容（它位于移动端头部），想在桌面端显示就得自己放置。

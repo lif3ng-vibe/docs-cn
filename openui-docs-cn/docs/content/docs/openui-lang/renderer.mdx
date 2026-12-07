@@ -99,7 +99,7 @@ await client.connect(new StreamableHTTPClientTransport(new URL("/api/mcp")));
 | `excess-args`       | parser         | 位置参数多于 schema 参数（多余的被丢弃，仍会渲染）                                                 |
 | `inline-reserved`   | parser         | Query/Mutation 被内联使用，而不是放在顶层                                                          |
 | `unknown-function`  | parser         | `@Name(...)` 不是内置函数、动作或组件库函数                                                        |
-| `no-root`           | parser         | 没有可用的入口语句（参见[入口语句](/docs/openui-lang/specification#entry-statement)）              |
+| `no-root`           | parser         | 没有可用的入口语句（参见[入口语句](/docs/openui-lang/specification#入口语句)）              |
 | `parse-failed`      | parser         | 响应文本没有产生任何语句                                                                           |
 | `parse-exception`   | parser         | 解析器在畸形输入上崩溃                                                                             |
 | `tool-not-found`    | query/mutation | toolProvider 中找不到该工具名                                                                      |

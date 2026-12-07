@@ -1,9 +1,9 @@
 ---
 title: defineArtifactRenderer
-description: Full reference for the artifact-renderer config — type, toolName, the parser contract, preview/actual, controls, and registry matching.
+description: 工件渲染器配置的完整参考——type、toolName、parser 契约、preview/actual、controls 与注册表匹配。
 ---
 
-A **renderer** describes how one kind of artifact — a dashboard, data explorer, or code file — turns into UI: an inline preview inside the chat message and a full view in a side panel or page. You build one with `defineArtifactRenderer(config)` and pass the results to `<AgentInterface>` through the [`artifactRenderers`](/docs/agent/reference/agentinterface-props#artifactrenderers) prop.
+**渲染器**描述某一类工件——仪表盘、数据浏览器或代码文件——如何变成 UI：聊天消息内的内嵌预览，以及侧边面板或页面中的完整视图。用 `defineArtifactRenderer(config)` 构建一个，然后通过 [`artifactRenderers`](/docs/agent/reference/agentinterface-props#artifactrenderers) prop 把结果传给 `<AgentInterface>`。
 
 ```tsx
 import { defineArtifactRenderer } from "@openuidev/react-ui";
@@ -21,11 +21,11 @@ const codeArtifactRenderer = defineArtifactRenderer({
 });
 ```
 
-`defineArtifactRenderer` returns its argument unchanged. Its only job is type inference: it infers the `Props` type from the `parser`'s return value, so `preview` and `actual` receive a fully-typed `props` without you annotating anything by hand. (Without it you'd have to write `const r: ArtifactRendererConfig<CodeArtifact> = { ... }`.)
+`defineArtifactRenderer` 原样返回其参数。它唯一的职责是类型推断：从 `parser` 的返回值推断 `Props` 类型，因此 `preview` 和 `actual` 拿到的 `props` 带完整类型，无需你手动标注。（没有它，你就得写 `const r: ArtifactRendererConfig<CodeArtifact> = { ... }`。）
 
-This page documents the precise renderer contract.
+本页记录渲染器的精确契约。
 
-## Config type
+## 配置类型
 
 ```ts
 function defineArtifactRenderer<Props>(
@@ -57,15 +57,15 @@ interface ArtifactRendererControls {
 }
 ```
 
-All five fields (`type`, `toolName`, `parser`, `preview`, `actual`) are required.
+五个字段（`type`、`toolName`、`parser`、`preview`、`actual`）都是必需的。
 
-| Field      | Type                                   | Purpose                                                                              |
+| 字段       | 类型                                   | 用途                                                                                 |
 | ---------- | -------------------------------------- | ------------------------------------------------------------------------------------ |
-| `type`     | `string`                               | The artifact kind — the key for the storage path and for category filters.           |
-| `toolName` | `string \| string[]`                   | The tool call(s) this renderer matches on the tool-call path.                        |
-| `parser`   | `(raw, ctx) => ParsedArtifact \| null` | Converts the raw envelope into typed `props` plus an optional `meta` registry entry. |
-| `preview`  | `(props, controls) => ReactNode`       | The compact inline view rendered in the chat message.                                |
-| `actual`   | `(props, controls) => ReactNode`       | The full view rendered in the detailed-view panel or full-page browser.              |
+| `type`     | `string`                               | 工件种类——存储路径和分类过滤所用的键。                                               |
+| `toolName` | `string \| string[]`                   | 该渲染器在工具调用路径上匹配的工具调用。                                             |
+| `parser`   | `(raw, ctx) => ParsedArtifact \| null` | 把原始信封转换为带类型的 `props`，外加一个可选的 `meta` 注册条目。                   |
+| `preview`  | `(props, controls) => ReactNode`       | 在聊天消息中渲染的紧凑内嵌视图。                                                     |
+| `actual`   | `(props, controls) => ReactNode`       | 在详细视图面板或整页浏览器中渲染的完整视图。                                         |
 
 ## `type`
 
@@ -73,13 +73,13 @@ All five fields (`type`, `toolName`, `parser`, `preview`, `actual`) are required
 type: string;
 ```
 
-The artifact kind — a literal string like `"code_artifact"` or `"code_block"`. It links three things together:
+工件种类——像 `"code_artifact"` 或 `"code_block"` 这样的字面字符串。它把三件事连在一起：
 
-- **this renderer**, for the storage path (the artifact browser looks up a renderer by `type`);
-- any [`artifactCategories`](/docs/agent/reference/agentinterface-props#artifactcategories) whose `filter.type` includes it;
-- **stored artifacts**, whose `ArtifactSummary.type` is matched against it.
+- **本渲染器**，用于存储路径（工件浏览器按 `type` 查找渲染器）；
+- 任何 `filter.type` 包含它的 [`artifactCategories`](/docs/agent/reference/agentinterface-props#artifactcategories)；
+- **已存储的工件**，其 `ArtifactSummary.type` 与它匹配。
 
-`type` is orthogonal to the static/live distinction — it is just an identifier you choose. On a duplicate `type` across renderers, the first registration wins (see [Registry behavior](#registry-behavior)).
+`type` 与静态/实时的区分正交——它只是你选的一个标识符。多个渲染器 `type` 重复时，先注册的生效（见[注册表行为](#注册表行为)）。
 
 ## `toolName`
 
@@ -87,13 +87,13 @@ The artifact kind — a literal string like `"code_artifact"` or `"code_block"`.
 toolName: string | string[];
 ```
 
-The tool call(s) this renderer matches on the tool-call path. Literal strings only — **no `RegExp`, no wildcards, no patterns**. A single string matches one tool; an array registers the _same_ renderer for several tool names (e.g. a create and an edit tool that both yield the same artifact):
+该渲染器在工具调用路径上匹配的工具调用。只支持字面字符串——**不支持 `RegExp`、通配符或模式**。单个字符串匹配一个工具；数组则为多个工具名注册_同一个_渲染器（例如一个创建工具和一个编辑工具产出同一种工件）：
 
 ```ts
 toolName: ["dashboard:create", "dashboard:edit"],
 ```
 
-On a duplicate `toolName` across renderers, the first registration wins.
+多个渲染器 `toolName` 重复时，先注册的生效。
 
 ## `parser`
 
@@ -104,43 +104,43 @@ parser: (
 ) => { props: Props; meta: { id; version; heading } | null } | null;
 ```
 
-The parser converts the raw envelope into typed `props` plus an optional `meta` registry entry. The SDK **does not pre-parse JSON** — `args` and `response` arrive exactly as the backend emitted them (typically a JSON _string_ for `args`, the raw deserialized value for `response`, depending on your stream adapter). Your parser owns deserialization and validation.
+parser 把原始信封转换为带类型的 `props`，外加一个可选的 `meta` 注册条目。SDK **不会预先解析 JSON**——`args` 和 `response` 按后端发出的原样到达（`args` 通常是 JSON _字符串_，`response` 是原始的反序列化值，取决于你的流式适配器）。反序列化和校验由你的 parser 负责。
 
-### Two invocation paths
+### 两条调用路径
 
-The same parser is called on both paths, with different inputs:
+两条路径调用的是同一个 parser，但输入不同：
 
 |                                            | `args`                           | `response`                                  | `ctx.isStreaming`                                          |
 | ------------------------------------------ | -------------------------------- | ------------------------------------------- | ---------------------------------------------------------- |
-| **Tool-call path** (matched by `toolName`) | the call's arguments, as emitted | the tool result, or `null` until it arrives | `true` while args stream in; `false` once the result lands |
-| **Storage path** (matched by `type`)       | `undefined`                      | `artifact.content`                          | always `false`                                             |
+| **工具调用路径**（按 `toolName` 匹配）     | 调用的参数，按发出原样           | 工具结果，未到达前为 `null`                 | args 流式传入期间为 `true`；结果落地后为 `false`           |
+| **存储路径**（按 `type` 匹配）             | `undefined`                      | `artifact.content`                          | 始终为 `false`                                             |
 
-Concretely, the storage path always calls:
+具体来说，存储路径总是调用：
 
 ```ts
 parser({ args: undefined, response: artifact.content }, { isStreaming: false });
 ```
 
-Two consequences your parser must respect:
+你的 parser 必须遵守的两个推论：
 
-1. **It is called on every update during streaming.** While `ctx.isStreaming` is `true`, `args` may be a _partial_ JSON string (the LLM is still emitting it) and `response` may be `null` (the tool result hasn't paired in yet). Tolerate both — wrap JSON parsing in `try/catch`, and bail with `return null` until you have enough to render.
-2. **Read everything you need out of `response`, not `args`.** Only the tool-call path populates `args`, and only the storage path guarantees a complete `response`. Treat `args` as a streaming nicety (useful for an early preview) and `response` as the source of truth. To make one renderer work on both paths, ensure whatever your tool _returns_ has the same shape as whatever you _persist_ as `artifact.content`.
+1. **流式期间的每次更新都会调用它**。当 `ctx.isStreaming` 为 `true` 时，`args` 可能是_不完整的_ JSON 字符串（LLM 还在输出），`response` 可能是 `null`（工具结果尚未配对到达）。两者都要容忍——JSON 解析包在 `try/catch` 里，数据不足以渲染前用 `return null` 返回。
+2. **所需的一切都从 `response` 读取，而不是 `args`**。只有工具调用路径会填充 `args`，只有存储路径能保证 `response` 完整。把 `args` 当作流式期间的便利品（对早期预览有用），把 `response` 当作唯一可信来源。要让一个渲染器在两条路径上都工作，请确保工具_返回_的内容与你持久化为 `artifact.content` 的内容结构一致。
 
-### Return value
+### 返回值
 
-| Return                                      | Effect                                                                                             |
+| 返回值                                      | 效果                                                                                               |
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `null` (outer)                              | Skip rendering this call entirely — no preview, no actual, no registry entry.                      |
-| `{ props, meta: { id, version, heading } }` | Render `preview`/`actual` with `props`, **and** register an entry in the per-thread ThreadContext. |
-| `{ props, meta: null }`                     | Render `preview`/`actual` with `props`, but do **not** register in ThreadContext.                  |
+| `null`（外层）                              | 完全跳过本次调用的渲染——没有预览、没有完整视图、没有注册条目。                                     |
+| `{ props, meta: { id, version, heading } }` | 用 `props` 渲染 `preview`/`actual`，**并且**在该线程的 ThreadContext 中注册一个条目。              |
+| `{ props, meta: null }`                     | 用 `props` 渲染 `preview`/`actual`，但**不**注册到 ThreadContext。                                 |
 
-`meta` controls the [per-thread artifact registry](/docs/agent/reference/hooks#useartifactlist) — the list backing `useArtifactList` and the [Workspace](/docs/agent/reference/components#agentinterfaceworkspace) rail:
+`meta` 控制[每线程的工件注册表](/docs/agent/reference/hooks#useartifactlist)——即支撑 `useArtifactList` 和 [Workspace](/docs/agent/reference/components#agentinterfaceworkspace) 侧栏的列表：
 
-- **`meta.id`** — a stable identifier for this logical entry. It should not change across re-runs of the same artifact.
-- **`meta.version`** — bump it when the content changes. When the `(id, version)` pair changes, the entry is re-registered.
-- **`meta.heading`** — the display label shown in workspace/registry lists.
+- **`meta.id`**——该逻辑条目的稳定标识符。同一工件重复运行时不应变化。
+- **`meta.version`**——内容变化时递增。当 `(id, version)` 组合变化时，该条目会重新注册。
+- **`meta.heading`**——工作区/注册表列表中显示的标签。
 
-A common pattern is to return `meta: null` while `ctx.isStreaming` is `true`, then a real `meta` once the result arrives — so the entry only appears in the registry after the artifact is complete:
+常见模式是在 `ctx.isStreaming` 为 `true` 时返回 `meta: null`，结果到达后再返回真正的 `meta`——这样条目只在工件完成后才出现在注册表中：
 
 ```ts
 parser: ({ args, response }, { isStreaming }) => {
@@ -160,7 +160,7 @@ parser: ({ args, response }, { isStreaming }) => {
 preview: (props: Props, controls: ArtifactRendererControls) => ReactNode;
 ```
 
-The compact view rendered **inline in the chat message** — typically a card or chip with a button that opens the full view via `controls.open()`. Receives the `props` your parser produced and the [`controls`](#controls).
+在**聊天消息内嵌**渲染的紧凑视图——通常是一张卡片或一个标签，带一个通过 `controls.open()` 打开完整视图的按钮。接收你的 parser 产出的 `props` 和 [`controls`](#controls)。
 
 ## `actual`
 
@@ -168,16 +168,16 @@ The compact view rendered **inline in the chat message** — typically a card or
 actual: (props: Props, controls: ArtifactRendererControls) => ReactNode;
 ```
 
-The **full view** of the artifact. It renders in one of two places depending on how the artifact was opened:
+工件的**完整视图**。根据工件打开的方式，它渲染在以下两处之一：
 
-- the in-thread **detailed-view panel** (the side panel opened by `controls.open()`), or
-- the **full-page artifact view** in the artifact browser (`artifacts/{category}/{id}`).
+- 线程内的**详细视图面板**（由 `controls.open()` 打开的侧边面板），或
+- 工件浏览器中的**整页工件视图**（`artifacts/{category}/{id}`）。
 
-Same `props`, same `controls` signature as `preview`.
+`props` 相同，`controls` 签名与 `preview` 一致。
 
 ## `controls`
 
-Both `preview` and `actual` receive a `controls` object:
+`preview` 和 `actual` 都接收一个 `controls` 对象：
 
 ```ts
 interface ArtifactRendererControls {
@@ -189,22 +189,22 @@ interface ArtifactRendererControls {
 }
 ```
 
-| Field         | Meaning                                                                                                                                                                                                        |
+| 字段          | 含义                                                                                                                                                                                                           |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `isActive`    | `true` when this renderer's detailed view is the currently active one. Lets a preview reflect that its panel is already open (e.g. highlight the card).                                                        |
-| `isStreaming` | Mirrors the `ctx.isStreaming` your parser saw — `true` while arguments arrive incrementally and no tool result has paired in, then `false` once the result lands. Always `false` for storage-opened artifacts. |
-| `open`        | Activate this renderer's detailed view.                                                                                                                                                                        |
-| `close`       | Close this renderer's detailed view if active.                                                                                                                                                                 |
-| `toggle`      | Toggle this renderer's detailed view.                                                                                                                                                                          |
+| `isActive`    | 该渲染器的详细视图是当前激活的那个时为 `true`。让预览能反映其面板已打开（例如高亮卡片）。                                                                                                                      |
+| `isStreaming` | 与 parser 看到的 `ctx.isStreaming` 一致——参数逐步到达且工具结果尚未配对时为 `true`，结果落地后变为 `false`。从存储打开的工件始终为 `false`。                                                                   |
+| `open`        | 激活该渲染器的详细视图。                                                                                                                                                                                       |
+| `close`       | 若激活则关闭该渲染器的详细视图。                                                                                                                                                                               |
+| `toggle`      | 切换该渲染器的详细视图。                                                                                                                                                                                       |
 
-The **same component instance is reused** across the streaming → completed transition (no remount), so you can swap UI states off `isStreaming` — a skeleton or "streaming…" badge during partial args, then the final view once the result lands.
+从流式到完成的转换过程中**复用同一个组件实例**（不重新挂载），因此可以基于 `isStreaming` 切换 UI 状态——参数不完整时显示骨架屏或“流式中…”徽标，结果落地后切换为最终视图。
 
-## Registry behavior
+## 注册表行为
 
-Pass an array of configs to `<AgentInterface artifactRenderers={[...]}>`. The interface builds a registry once at mount and indexes each renderer **two ways**:
+把配置数组传给 `<AgentInterface artifactRenderers={[...]}>`。界面在挂载时构建一次注册表，并以**两种方式**索引每个渲染器：
 
-- **by `toolName`** — used on the tool-call path. A renderer with an array of tool names is indexed once per name.
-- **by `type`** — used on the storage path (the artifact browser rendering stored artifacts).
+- **按 `toolName`**——用于工具调用路径。带工具名数组的渲染器按每个名字各索引一次。
+- **按 `type`**——用于存储路径（工件浏览器渲染已存储工件）。
 
 ```tsx
 <AgentInterface
@@ -213,17 +213,17 @@ Pass an array of configs to `<AgentInterface artifactRenderers={[...]}>`. The in
 />
 ```
 
-**First-wins on duplicates.** If two renderers register the same `toolName`, the first one in the array wins and the later one is ignored (with a dev-mode `console.warn`). The same rule applies independently to `type`. Because the rules are independent, a renderer whose `type` collides with an earlier one is still indexed under its own (non-colliding) `toolName`s — only the type-based lookup is deduped. **Put your custom renderers before any SDK defaults** so yours win.
+**重复时先注册者胜出**。如果两个渲染器注册了同一个 `toolName`，数组中靠前的胜出，靠后的被忽略（并发出开发模式 `console.warn`）。同样的规则独立地适用于 `type`。由于规则相互独立，`type` 与先前渲染器冲突的渲染器仍会按它自己的（不冲突的）`toolName` 被索引——只有按类型的查找会去重。**把你的自定义渲染器放在任何 SDK 默认项之前**，这样你的才会生效。
 
 <Callout type="warn">
-  The registry is built once and stays stable for the provider's lifetime; later changes to the
-  `artifactRenderers` prop are ignored (with a dev-mode warning). Pass a stable array — don't
-  construct a fresh `artifactRenderers` value on every render expecting it to swap renderers in.
+  注册表只构建一次，在组件的生命周期内保持稳定；之后对 `artifactRenderers` prop 的改动会被
+  忽略（并给出开发模式警告）。请传入稳定的数组——不要指望每次渲染都构造新的
+  `artifactRenderers` 值就能换入渲染器。
 </Callout>
 
-### Looking renderers up at runtime
+### 在运行时查找渲染器
 
-Resolve the matched renderer for a tool name with [`useArtifactRenderer`](/docs/agent/reference/hooks#useartifactrenderer):
+用 [`useArtifactRenderer`](/docs/agent/reference/hooks#useartifactrenderer) 解析某个工具名匹配到的渲染器：
 
 ```ts
 import { useArtifactRenderer } from "@openuidev/react-ui";
@@ -231,11 +231,11 @@ import { useArtifactRenderer } from "@openuidev/react-ui";
 const renderer = useArtifactRenderer("create_code_artifact"); // ArtifactRendererConfig | null
 ```
 
-It returns `null` on a miss (and when no `artifactRenderers` were provided). This is the normal way to resolve a renderer.
+未命中时返回 `null`（未提供 `artifactRenderers` 时也是）。这是解析渲染器的常规方式。
 
-#### Advanced: the raw registry
+#### 进阶：原始注册表
 
-For custom dispatching — when you need to iterate every registered renderer, or do your own matching rather than looking up a single tool name — [`useArtifactRendererRegistry`](/docs/agent/reference/hooks#useartifactrendererregistry) is the escape hatch. It returns the whole `ArtifactRendererRegistry` (or `null` when no `artifactRenderers` were provided):
+对于自定义分发——需要遍历所有已注册渲染器，或者自己做匹配而不是查找单个工具名——[`useArtifactRendererRegistry`](/docs/agent/reference/hooks#useartifactrendererregistry) 是逃生通道。它返回整个 `ArtifactRendererRegistry`（未提供 `artifactRenderers` 时返回 `null`）：
 
 ```ts
 import { useArtifactRendererRegistry } from "@openuidev/react-ui";
@@ -245,9 +245,9 @@ const registry = useArtifactRendererRegistry();
 //             byType: Map<string, ArtifactRendererConfig> } | null
 ```
 
-The two indexes mirror the [two-way indexing](#registry-behavior) above: `byToolName` is keyed on every registered tool name (a renderer with an array of tool names appears once per name) and `byType` is keyed on each renderer's `type`. The `lookupArtifactRenderer` (by tool name) and `lookupArtifactRendererByType` (by type) helpers do a single lookup against a registry object directly, without a hook. Reach for the registry only when the single-tool `useArtifactRenderer` lookup isn't enough.
+这两个索引与上文[双向索引](#注册表行为)一致：`byToolName` 以每个注册的工具名为键（带工具名数组的渲染器按每个名字出现一次），`byType` 以每个渲染器的 `type` 为键。`lookupArtifactRenderer`（按工具名）和 `lookupArtifactRendererByType`（按类型）辅助函数可直接对注册表对象做单次查找，无需 Hook。只有当单工具的 `useArtifactRenderer` 查找不够用时才动用注册表。
 
-## Full example
+## 完整示例
 
 ```tsx
 import { defineArtifactRenderer } from "@openuidev/react-ui";
@@ -287,8 +287,8 @@ export const codeBlockRenderer = defineArtifactRenderer({
 });
 ```
 
-## See also
+## 另请参阅
 
-- [Hooks](/docs/agent/reference/hooks) — `useArtifactRenderer`, `useArtifactRendererRegistry`, `useArtifactList`.
-- [`<AgentInterface>` props](/docs/agent/reference/agentinterface-props) — `artifactRenderers`, `artifactCategories`.
-- [Components](/docs/agent/reference/components#agentinterfaceworkspace) — the Workspace rail backed by the registry.
+- [Hooks](/docs/agent/reference/hooks)——`useArtifactRenderer`、`useArtifactRendererRegistry`、`useArtifactList`。
+- [`<AgentInterface>` 的 Props](/docs/agent/reference/agentinterface-props)——`artifactRenderers`、`artifactCategories`。
+- [组件](/docs/agent/reference/components#agentinterfaceworkspace)——由注册表支撑的 Workspace 侧栏。

@@ -1,9 +1,9 @@
 ---
-title: Components
-description: Reference for the slots and primitive statics on AgentInterface — Sidebar, SidebarFooter, ThreadHeader, Welcome, Composer, Workspace, SidebarItem, Route, ThemeModeToggle, and the rest.
+title: 组件
+description: AgentInterface 上的 slot 与基础组件静态成员参考——Sidebar、SidebarFooter、ThreadHeader、Welcome、Composer、Workspace、SidebarItem、Route、ThemeModeToggle 等。
 ---
 
-Every customizable region of `AgentInterface` is exposed as a **compound static** — a component hung off `AgentInterface` (e.g. `AgentInterface.Welcome`, `AgentInterface.SidebarItem`). You compose the interface by placing these as children:
+`AgentInterface` 的每个可定制区域都以**复合静态成员**的形式暴露——挂在 `AgentInterface` 上的组件（例如 `AgentInterface.Welcome`、`AgentInterface.SidebarItem`）。把这些作为 children 放置，就能组合出整个界面：
 
 ```tsx
 import { AgentInterface } from "@openuidev/react-ui";
@@ -21,37 +21,37 @@ import { AgentInterface } from "@openuidev/react-ui";
 </AgentInterface>;
 ```
 
-There are two kinds:
+分为两类：
 
-- **Slots** — named regions of the layout (`Sidebar`, `Welcome`, `Composer`, …). `AgentInterface` matches them **by component reference** (not by position or string), routes each into the right region, and treats anything unrecognized as free content. Order doesn't matter. Slots support a subset of three override modes:
-  - **A — omit:** the built-in default renders.
-  - **B — props:** the default structure renders with your values swapped into specific pieces.
-  - **C — children:** your children replace the region entirely (children win over props; a dev warning fires if you pass both).
-- **Primitives / statics** — building blocks you place _inside_ slots (or, for `Route`, at the top level) to assemble custom layouts: `SidebarItem`, `SidebarContent`, `SidebarSeparator`, `ArtifactNav`, `Route`, `NewChatButton`, `HistoryButton`, `ThemeModeToggle`, `ThreadList`, `Messages`, `MessageLoading`, `ScrollArea`.
+- **Slot**——布局中的命名区域（`Sidebar`、`Welcome`、`Composer` 等）。`AgentInterface` 按**组件引用**匹配它们（而不是按位置或字符串），把每个 slot 路由到正确的区域，无法识别的内容一律当作自由内容。顺序无关紧要。Slot 支持以下三种覆盖模式的子集：
+  - **A——省略**：渲染内置默认。
+  - **B——props**：默认结构渲染，但特定部分换成你的值。
+  - **C——children**：你的 children 完全替换该区域（children 优先于 props；两者都传会触发开发警告）。
+- **基础组件 / 静态成员**——放在 slot _内部_（`Route` 则放在顶层）用来组装自定义布局的积木：`SidebarItem`、`SidebarContent`、`SidebarSeparator`、`ArtifactNav`、`Route`、`NewChatButton`、`HistoryButton`、`ThemeModeToggle`、`ThreadList`、`Messages`、`MessageLoading`、`ScrollArea`。
 
-All of these are also reachable as named exports from `@openuidev/react-ui`, but the compound-static form (`AgentInterface.X`) is the documented usage.
+这些也都可以作为 `@openuidev/react-ui` 的具名导出使用，但文档推荐的用法是复合静态成员形式（`AgentInterface.X`）。
 
 ## Slots
 
-Pass these at the top level of `<AgentInterface>` to override a layout region. The **Modes** column lists which of the three override modes (A — omit, B — props, C — children) each slot supports.
+在 `<AgentInterface>` 顶层传入这些 slot 即可覆盖布局区域。**模式**列列出每个 slot 支持的三种覆盖模式（A——省略、B——props、C——children）中的哪几种。
 
-| Slot                           | Region                                               | Modes   |
+| Slot                           | 区域                                                 | 模式    |
 | ------------------------------ | ---------------------------------------------------- | ------- |
-| `AgentInterface.Sidebar`       | The entire left sidebar                              | A, C    |
-| `AgentInterface.SidebarHeader` | Header at the top of the sidebar                     | A, B, C |
-| `AgentInterface.SidebarFooter` | Footer pinned to the bottom of the sidebar           | C       |
-| `AgentInterface.MobileHeader`  | Top bar shown on mobile in place of the sidebar      | A, B, C |
-| `AgentInterface.ThreadHeader`  | Header above the active conversation                 | A, C    |
-| `AgentInterface.Welcome`       | Empty-state screen shown before a thread starts      | A, B, C |
-| `AgentInterface.Composer`      | Message input at the bottom of the thread            | A, B, C |
-| `AgentInterface.Workspace`     | Per-thread right rail listing the thread's artifacts | A, C    |
+| `AgentInterface.Sidebar`       | 整个左侧边栏                                         | A, C    |
+| `AgentInterface.SidebarHeader` | 侧边栏顶部的头部                                    | A, B, C |
+| `AgentInterface.SidebarFooter` | 固定在侧边栏底部的页脚                               | C       |
+| `AgentInterface.MobileHeader`  | 移动端代替侧边栏显示的顶栏                           | A, B, C |
+| `AgentInterface.ThreadHeader`  | 当前会话上方的头部                                   | A, C    |
+| `AgentInterface.Welcome`       | 线程开始前显示的空状态屏幕                           | A, B, C |
+| `AgentInterface.Composer`      | 线程底部的消息输入框                                 | A, B, C |
+| `AgentInterface.Workspace`     | 每个线程的右侧栏，列出该线程的工件                   | A, C    |
 
 ### `AgentInterface.Sidebar`
 
-The whole left sidebar. **Modes A, C.**
+整个左侧边栏。**模式 A、C。**
 
-- **A — omit:** the default sidebar renders (`SidebarHeader` + `SidebarContent` containing `ArtifactNav` when `storage.artifact` is configured, a `SidebarSeparator`, and `ThreadList`).
-- **C — children:** your children replace the sidebar's inner content. You compose `SidebarHeader`, `SidebarItem`, `SidebarSeparator`, `ThreadList`, etc. as you like.
+- **A——省略**：渲染默认侧边栏（`SidebarHeader` + `SidebarContent`（配置了 `storage.artifact` 时包含 `ArtifactNav`）、一个 `SidebarSeparator`，以及 `ThreadList`）。
+- **C——children**：你的 children 替换侧边栏的内部内容。可以随意组合 `SidebarHeader`、`SidebarItem`、`SidebarSeparator`、`ThreadList` 等。
 
 ```tsx
 <AgentInterface.Sidebar>
@@ -64,33 +64,34 @@ The whole left sidebar. **Modes A, C.**
 </AgentInterface.Sidebar>
 ```
 
-| Prop       | Type        | Notes                                          |
+| Prop       | 类型        | 说明                                           |
 | ---------- | ----------- | ---------------------------------------------- |
-| `children` | `ReactNode` | Mode C — replaces the sidebar's inner content. |
+| `children` | `ReactNode` | 模式 C——替换侧边栏的内部内容。                 |
 
 <Callout type="info">
-When you provide `<AgentInterface.Sidebar>`, a `<AgentInterface.SidebarHeader>` placed at the **top level** (outside `Sidebar`) is ignored with a dev warning — put it inside `Sidebar`.
+提供了 `<AgentInterface.Sidebar>` 时，放在**顶层**（`Sidebar` 之外）的
+`<AgentInterface.SidebarHeader>` 会被忽略并触发开发警告——请把它放进 `Sidebar` 内部。
 </Callout>
 
 ### `AgentInterface.SidebarHeader`
 
-The header strip at the top of the sidebar — brand logo, agent name, and the collapse button. **Modes A, B, C.**
+侧边栏顶部的头部条——品牌 logo、智能体名称和折叠按钮。**模式 A、B、C。**
 
-| Prop             | Type                 | Notes                                            |
+| Prop             | 类型                 | 说明                                             |
 | ---------------- | -------------------- | ------------------------------------------------ |
-| `logo`           | `ReactNode`          | Defaults to `logoUrl` from `<AgentInterface>`.   |
-| `agentName`      | `ReactNode`          | Defaults to `agentName` from `<AgentInterface>`. |
-| `collapseButton` | `ReactNode \| false` | Pass `false` to hide the collapse control.       |
-| `children`       | `ReactNode`          | Mode C — replaces the header body.               |
+| `logo`           | `ReactNode`          | 默认取 `<AgentInterface>` 的 `logoUrl`。         |
+| `agentName`      | `ReactNode`          | 默认取 `<AgentInterface>` 的 `agentName`。       |
+| `collapseButton` | `ReactNode \| false` | 传 `false` 隐藏折叠控件。                        |
+| `children`       | `ReactNode`          | 模式 C——替换头部主体。                          |
 | `className`      | `string`             |                                                  |
 
 ### `AgentInterface.SidebarFooter`
 
-Pinned to the bottom of the sidebar, below the thread list: a place for controls like [`ThemeModeToggle`](#agentinterfacethememodetoggle). Nothing renders there unless you pass children. **Mode C.**
+固定在侧边栏底部、线程列表之下：放置 [`ThemeModeToggle`](#agentinterfacethememodetoggle) 之类控件的地方。不传 children 就什么都不渲染。**模式 C。**
 
-| Prop        | Type        | Notes                 |
+| Prop        | 类型        | 说明                  |
 | ----------- | ----------- | --------------------- |
-| `children`  | `ReactNode` | The footer's content. |
+| `children`  | `ReactNode` | 页脚的内容。          |
 | `className` | `string`    |                       |
 
 ```tsx
@@ -105,48 +106,48 @@ const { mode, setPreference } = useThemeModePreference();
 
 ### `AgentInterface.MobileHeader`
 
-The top bar shown on mobile viewports in place of the (collapsed) sidebar. **Modes A, B, C.**
+在移动端视口中代替（折叠的）侧边栏显示的顶栏。**模式 A、B、C。**
 
-| Prop            | Type                 | Notes                                                  |
+| Prop            | 类型                 | 说明                                                   |
 | --------------- | -------------------- | ------------------------------------------------------ |
 | `logo`          | `ReactNode`          |                                                        |
 | `agentName`     | `ReactNode`          |                                                        |
-| `menuButton`    | `ReactNode \| false` | Opens the mobile sidebar drawer. Pass `false` to hide. |
-| `newChatButton` | `ReactNode \| false` | Pass `false` to hide.                                  |
-| `actions`       | `ReactNode`          | Extra controls, right-aligned.                         |
-| `children`      | `ReactNode`          | Mode C — replaces the header.                          |
+| `menuButton`    | `ReactNode \| false` | 打开移动端侧边栏抽屉。传 `false` 隐藏。                |
+| `newChatButton` | `ReactNode \| false` | 传 `false` 隐藏。                                      |
+| `actions`       | `ReactNode`          | 额外控件，右对齐。                                     |
+| `children`      | `ReactNode`          | 模式 C——替换头部。                                    |
 | `className`     | `string`             |                                                        |
 
 ### `AgentInterface.ThreadHeader`
 
-Desktop header above the active conversation: leading content, the chat title in the centre, then the workspace toggle and a Rename/Delete menu. Hidden on mobile (use `MobileHeader`). **Modes A, B.**
+桌面端当前会话上方的头部：起始内容、居中的聊天标题，然后是工作区开关和重命名/删除菜单。移动端隐藏（用 `MobileHeader`）。**模式 A、B。**
 
-| Prop              | Type        | Notes                                           |
+| Prop              | 类型        | 说明                                            |
 | ----------------- | ----------- | ----------------------------------------------- |
-| `start`           | `ReactNode` | Leading content, e.g. a model switcher.         |
-| `center`          | `ReactNode` | Replaces the chat title.                        |
-| `end`             | `ReactNode` | Trailing content, before the workspace toggle.  |
-| `children`        | `ReactNode` | Shorthand for `end`.                            |
-| `showChatTitle`   | `boolean`   | Show the selected chat's title. Default `true`. |
-| `showChatActions` | `boolean`   | Show the Rename/Delete menu. Default `true`.    |
+| `start`           | `ReactNode` | 起始内容，例如模型切换器。                      |
+| `center`          | `ReactNode` | 替换聊天标题。                                  |
+| `end`             | `ReactNode` | 结尾内容，位于工作区开关之前。                  |
+| `children`        | `ReactNode` | `end` 的简写。                                  |
+| `showChatTitle`   | `boolean`   | 显示所选聊天的标题。默认 `true`。               |
+| `showChatActions` | `boolean`   | 显示重命名/删除菜单。默认 `true`。              |
 | `className`       | `string`    |                                                 |
 
 ### `AgentInterface.Welcome`
 
-The empty-state screen shown before the first message of a thread. **Modes A, B, C.** As with every slot, `children` (mode C) win over the content props (mode B) and a dev warning fires if you pass both.
+线程第一条消息之前显示的空状态屏幕。**模式 A、B、C**。与其他 slot 一样，`children`（模式 C）优先于内容 props（模式 B），两者都传会触发开发警告。
 
-| Prop               | Type                           | Notes                                                                                                                                                           |
+| Prop               | 类型                           | 说明                                                                                                                                                            |
 | ------------------ | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`            | `string`                       | Greeting/title text.                                                                                                                                            |
-| `description`      | `string`                       | Sub-text under the title.                                                                                                                                       |
-| `image`            | `{ url: string } \| ReactNode` | `{ url }` renders a styled 64×64 rounded `<img>`; a `ReactNode` is rendered as-is.                                                                              |
-| `starters`         | `ConversationStarterProps[]`   | Conversation starters. Inherits from `<AgentInterface starters>` when omitted.                                                                                  |
-| `starterVariant`   | `"short" \| "long" \| "card"`  | Layout for the starters; `card` shows each as a card with its icon. Inherits from `<AgentInterface starterVariant>`.                                            |
-| `promptTemplates`  | `PromptTemplate[]`             | Fill-in-the-blank templates shown as tabs between the composer and the starters. Picking one drops its prompt stem into the composer and lists its completions. |
-| `startersTabLabel` | `string`                       | Label of the leading tab that lists the default starters (shown with `promptTemplates`). Default `"Getting started"`.                                           |
-| `startersTabIcon`  | `ReactNode`                    | Icon of that leading tab.                                                                                                                                       |
-| `glowAnimation`    | `boolean`                      | Plays the one-time welcome entrance and dither around the composer. Default `false`.                                                                            |
-| `children`         | `ReactNode`                    | Mode C — replaces the screen; when passed, `title`/`description`/`image`/`starters` are ignored (dev warning).                                                  |
+| `title`            | `string`                       | 问候语/标题文字。                                                                                                                                               |
+| `description`      | `string`                       | 标题下方的副文本。                                                                                                                                              |
+| `image`            | `{ url: string } \| ReactNode` | `{ url }` 渲染为带样式的 64×64 圆角 `<img>`；`ReactNode` 则原样渲染。                                                                                          |
+| `starters`         | `ConversationStarterProps[]`   | 会话起步建议。省略时继承 `<AgentInterface starters>`。                                                                                                          |
+| `starterVariant`   | `"short" \| "long" \| "card"`  | 起步建议的布局；`card` 把每条显示为带图标的卡片。继承 `<AgentInterface starterVariant>`。                                                                       |
+| `promptTemplates`  | `PromptTemplate[]`             | 以标签页形式显示在输入框与起步建议之间的填空模板。选中一个会把它的提示词主干填入输入框，并列出可选补全。                                                         |
+| `startersTabLabel` | `string`                       | 列出默认起步建议的前置标签页的文字（与 `promptTemplates` 一起显示）。默认 `"Getting started"`。                                                                 |
+| `startersTabIcon`  | `ReactNode`                    | 该前置标签页的图标。                                                                                                                                            |
+| `glowAnimation`    | `boolean`                      | 播放一次性的欢迎入场动画和输入框周围的抖动光效。默认 `false`。                                                                                                  |
+| `children`         | `ReactNode`                    | 模式 C——替换整个屏幕；传入后 `title`/`description`/`image`/`starters` 被忽略（开发警告）。                                                                     |
 | `className`        | `string`                       |                                                                                                                                                                 |
 
 ```tsx
@@ -159,67 +160,67 @@ The empty-state screen shown before the first message of a thread. **Modes A, B,
 />
 ```
 
-Each entry in `starters` is a `ConversationStarterProps`: `{ displayText: string; prompt: string; icon?: ReactNode }`. See [Welcome & starters](/docs/agent/customize/welcome-and-starters) for the full guide.
+`starters` 的每一项是一个 `ConversationStarterProps`：`{ displayText: string; prompt: string; icon?: ReactNode }`。完整指南见[欢迎语与起步建议](/docs/agent/customize/welcome-and-starters)。
 
 ### `AgentInterface.Composer`
 
-The message input at the bottom of the thread. **Modes A, B, C.**
+线程底部的消息输入框。**模式 A、B、C。**
 
-| Prop             | Type                          | Notes                                                                                                  |
+| Prop             | 类型                          | 说明                                                                                                   |
 | ---------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `placeholder`    | `string`                      | Input placeholder.                                                                                     |
-| `starters`       | `ConversationStarterProps[]`  | Starter chips shown above the input when the chat is empty. Inherits from `<AgentInterface starters>`. |
-| `starterVariant` | `"short" \| "long" \| "card"` | Inherits from `<AgentInterface starterVariant>`.                                                       |
-| `children`       | `ReactNode`                   | Mode C — fully replaces the composer area; auto-starter rendering is then disabled.                    |
+| `placeholder`    | `string`                      | 输入框 placeholder。                                                                                   |
+| `starters`       | `ConversationStarterProps[]`  | 聊天为空时显示在输入框上方的起步建议标签。继承 `<AgentInterface starters>`。                           |
+| `starterVariant` | `"short" \| "long" \| "card"` | 继承 `<AgentInterface starterVariant>`。                                                               |
+| `children`       | `ReactNode`                   | 模式 C——完全替换输入框区域；此后不再自动渲染起步建议。                                                 |
 | `className`      | `string`                      |                                                                                                        |
 
 ### `AgentInterface.Workspace`
 
-The per-thread right rail listing the artifacts registered in the active thread. **Modes A, C.**
+每个线程的右侧栏，列出当前线程注册的工件。**模式 A、C。**
 
-- **Auto-shows on the first registered artifact** and renders nothing while the thread's registry is empty — drop-in users with no artifact renderers never see it.
-- Sections are driven by the `artifactCategories` configured on `<AgentInterface>`; a single "Artifacts" section lists everything when no categories are configured.
-- Clicking an item opens the corresponding artifact's detailed view.
-- Rendered **only in the thread view** — hidden on `Route` pages and the artifact browser. Hidden on mobile.
+- **注册第一个工件时自动显示**，线程注册表为空时不渲染任何内容——没有工件渲染器的开箱用户永远看不到它。
+- 分区由 `<AgentInterface>` 上配置的 `artifactCategories` 驱动；未配置分类时，由单个 “Artifacts” 分区列出全部。
+- 点击条目会打开对应工件的详细视图。
+- **只在线程视图中渲染**——在 `Route` 页面和工件浏览器中隐藏。移动端隐藏。
 
-| Prop        | Type        | Notes                                                                  |
+| Prop        | 类型        | 说明                                                                   |
 | ----------- | ----------- | ---------------------------------------------------------------------- |
-| `children`  | `ReactNode` | Mode C — replaces the entire rail (you own its chrome and visibility). |
+| `children`  | `ReactNode` | 模式 C——替换整个侧栏（外观与可见性由你掌控）。                        |
 | `className` | `string`    |                                                                        |
 
-See [`<AgentInterface>` props](/docs/agent/reference/agentinterface-props) for the Workspace APIs.
+Workspace 的 API 见 [`<AgentInterface>` 的 Props](/docs/agent/reference/agentinterface-props)。
 
-## Primitives & statics
+## 基础组件与静态成员
 
-Place these inside slots — or, for `Route`, at the top level — to build custom layouts. Unlike slots, primitives are not matched by reference into a region; they render wherever you put them.
+把这些放进 slot 内部——`Route` 则放在顶层——以构建自定义布局。与 slot 不同，基础组件不会按引用匹配到某个区域；放在哪里就在哪里渲染。
 
-| Primitive                         | Role                                                       |
+| 基础组件                          | 作用                                                       |
 | --------------------------------- | ---------------------------------------------------------- |
-| `AgentInterface.SidebarContent`   | Scrollable body region of the sidebar.                     |
-| `AgentInterface.SidebarSeparator` | Styled divider between sidebar groups.                     |
-| `AgentInterface.SidebarItem`      | Clickable nav row, optionally path-bound.                  |
-| `AgentInterface.ArtifactNav`      | Sidebar nav into the global artifact browser.              |
-| `AgentInterface.Route`            | Top-level exact-path view that replaces the thread region. |
-| `AgentInterface.NewChatButton`    | Button that starts a fresh thread.                         |
-| `AgentInterface.HistoryButton`    | Thread-history menu on the collapsed sidebar rail.         |
-| `AgentInterface.ThemeModeToggle`  | Light/dark toggle, made for `SidebarFooter`.               |
-| `AgentInterface.ThreadList`       | List of the user's threads from `storage.thread`.          |
-| `AgentInterface.Messages`         | The active thread's messages + streaming message.          |
-| `AgentInterface.MessageLoading`   | Default "assistant is thinking" indicator.                 |
-| `AgentInterface.ScrollArea`       | Bottom-pinned scroll container for thread content.         |
+| `AgentInterface.SidebarContent`   | 侧边栏的可滚动主体区域。                                   |
+| `AgentInterface.SidebarSeparator` | 侧边栏分组之间带样式的分隔线。                             |
+| `AgentInterface.SidebarItem`      | 可点击的导航行，可绑定路径。                               |
+| `AgentInterface.ArtifactNav`      | 侧边栏中进入全局工件浏览器的导航。                         |
+| `AgentInterface.Route`            | 顶层的精确路径视图，替换线程区域。                         |
+| `AgentInterface.NewChatButton`    | 开启新线程的按钮。                                         |
+| `AgentInterface.HistoryButton`    | 折叠侧边栏上的线程历史菜单。                               |
+| `AgentInterface.ThemeModeToggle`  | 亮色/暗色切换，为 `SidebarFooter` 设计。                   |
+| `AgentInterface.ThreadList`       | 来自 `storage.thread` 的用户线程列表。                     |
+| `AgentInterface.Messages`         | 当前线程的消息 + 流式消息。                                |
+| `AgentInterface.MessageLoading`   | 默认的“智能体思考中”指示器。                              |
+| `AgentInterface.ScrollArea`       | 线程内容的底部固定滚动容器。                               |
 
 ### `AgentInterface.SidebarContent`
 
-The scrollable body region of the sidebar — where nav items and the thread list live. Place it inside `<AgentInterface.Sidebar>` to wrap your sidebar content.
+侧边栏的可滚动主体区域——导航项和线程列表所在之处。放在 `<AgentInterface.Sidebar>` 内部以包裹你的侧边栏内容。
 
-| Prop        | Type        | Notes                  |
+| Prop        | 类型        | 说明                   |
 | ----------- | ----------- | ---------------------- |
-| `children`  | `ReactNode` | The content to render. |
+| `children`  | `ReactNode` | 要渲染的内容。         |
 | `className` | `string`    |                        |
 
 ### `AgentInterface.SidebarSeparator`
 
-A styled divider rule for visually grouping sidebar sections. Takes no props; drop it between groups inside the sidebar.
+用于在视觉上给侧边栏分区分组的一条带样式分隔线。不接受 props；放在侧边栏内各分组之间即可。
 
 ```tsx
 <AgentInterface.SidebarItem path="dashboards">Dashboards</AgentInterface.SidebarItem>
@@ -229,18 +230,18 @@ A styled divider rule for visually grouping sidebar sections. Takes no props; dr
 
 ### `AgentInterface.SidebarItem`
 
-A styled clickable row for use inside the sidebar. Visually matches `ThreadList` rows so custom nav blends in with the thread list. Spreads remaining props onto the underlying `<button>`.
+侧边栏内使用的带样式可点击行。视觉上与 `ThreadList` 行一致，让自定义导航融入线程列表。其余 props 会透传到底层 `<button>`。
 
-| Prop             | Type                                 | Notes                                                                                                                                                    |
+| Prop             | 类型                                 | 说明                                                                                                                                                     |
 | ---------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `icon`           | `ReactNode`                          | Leading icon.                                                                                                                                            |
-| `trailing`       | `ReactNode`                          | Right-aligned trailing content (badges, counts).                                                                                                         |
-| `path`           | `string`                             | When set, clicking calls `navigate(path)`; the item auto-selects when the current path matches. Works in controlled and uncontrolled `<AgentInterface>`. |
-| `selected`       | `boolean`                            | Active state. Defaults to `currentPath === path` when `path` is set; pass explicitly to override.                                                        |
-| `children`       | `ReactNode`                          | The label. (Required.)                                                                                                                                   |
-| `...buttonProps` | `ComponentPropsWithoutRef<"button">` | `onClick`, `disabled`, `aria-*`, etc.                                                                                                                    |
+| `icon`           | `ReactNode`                          | 前置图标。                                                                                                                                               |
+| `trailing`       | `ReactNode`                          | 右对齐的结尾内容（徽标、计数）。                                                                                                                         |
+| `path`           | `string`                             | 设置后，点击会调用 `navigate(path)`；当前路径匹配时自动选中。受控与非受控的 `<AgentInterface>` 都适用。                                                   |
+| `selected`       | `boolean`                            | 激活状态。设置了 `path` 时默认为 `currentPath === path`；显式传入可覆盖。                                                                                |
+| `children`       | `ReactNode`                          | 标签文字。（必填。）                                                                                                                                     |
+| `...buttonProps` | `ComponentPropsWithoutRef<"button">` | `onClick`、`disabled`、`aria-*` 等。                                                                                                                     |
 
-**Click order with `path`:** your `onClick` fires first (call `preventDefault()` to suppress navigation) → then `navigate(path)` → then the mobile sidebar closes.
+**带 `path` 时的点击顺序**：你的 `onClick` 先触发（调用 `preventDefault()` 可阻止导航）→ 然后 `navigate(path)` → 最后移动端侧边栏关闭。
 
 ```tsx
 <AgentInterface.SidebarItem path="settings" icon={<GearIcon />} trailing={<Badge>3</Badge>}>
@@ -248,19 +249,19 @@ A styled clickable row for use inside the sidebar. Visually matches `ThreadList`
 </AgentInterface.SidebarItem>
 ```
 
-Pair with [`AgentInterface.Route`](#agentinterfaceroute) to render a view at that path. See [Sidebar](/docs/agent/customize/sidebar).
+与 [`AgentInterface.Route`](#agentinterfaceroute) 搭配，在该路径下渲染视图。见[侧边栏](/docs/agent/customize/sidebar)。
 
 ### `AgentInterface.ArtifactNav`
 
-Sidebar navigation for the global artifact browser. Renders one `SidebarItem` per configured `artifactCategories` entry — or a single "Artifacts" item when no categories are configured. Each item navigates to the reserved `artifacts/{category}` path, which `AgentInterface` renders as the searchable artifact browser in the thread region.
+全局工件浏览器的侧边栏导航。每配置一个 `artifactCategories` 条目就渲染一个 `SidebarItem`——未配置分类时则是单个 “Artifacts” 条目。每个条目导航到保留的 `artifacts/{category}` 路径，`AgentInterface` 会把它渲染为线程区域中可搜索的工件浏览器。
 
-- **Included automatically** in the default sidebar when `storage.artifact` is configured.
-- **Renders nothing** when `storage.artifact` is not configured.
-- When you build a custom `<AgentInterface.Sidebar>`, add it back manually where you want it.
+- 配置了 `storage.artifact` 时**自动包含**在默认侧边栏中。
+- 未配置 `storage.artifact` 时**不渲染任何内容**。
+- 构建自定义 `<AgentInterface.Sidebar>` 时，手动把它加回你想要的位置。
 
-| Prop        | Type        | Notes                                                           |
+| Prop        | 类型        | 说明                                                            |
 | ----------- | ----------- | --------------------------------------------------------------- |
-| `icon`      | `ReactNode` | Leading icon for every category item. Defaults to a boxes icon. |
+| `icon`      | `ReactNode` | 每个分类条目的前置图标。默认是一个盒子图标。                    |
 | `className` | `string`    |                                                                 |
 
 ```tsx
@@ -274,16 +275,16 @@ Sidebar navigation for the global artifact browser. Renders one `SidebarItem` pe
 </AgentInterface.Sidebar>
 ```
 
-See [`<AgentInterface>` props](/docs/agent/reference/agentinterface-props).
+见 [`<AgentInterface>` 的 Props](/docs/agent/reference/agentinterface-props)。
 
 ### `AgentInterface.Route`
 
-Declares a routable view. Placed at the **top level** of `<AgentInterface>` (not inside a slot). When the current nav path **exactly matches** `path`, the Route's children **replace the entire thread region** — `MobileHeader`, `ThreadHeader`, the message scroll area, and `Composer` are all hidden. When no Route matches, the thread region renders normally.
+声明一个可路由的视图。放在 `<AgentInterface>` 的**顶层**（不在 slot 内）。当当前导航路径与 `path` **完全匹配**时，Route 的 children **替换整个线程区域**——`MobileHeader`、`ThreadHeader`、消息滚动区域和 `Composer` 全部隐藏。没有 Route 匹配时，线程区域正常渲染。
 
-| Prop       | Type        | Notes                                            |
+| Prop       | 类型        | 说明                                             |
 | ---------- | ----------- | ------------------------------------------------ |
-| `path`     | `string`    | Exact string match — **no wildcards or params**. |
-| `children` | `ReactNode` | Content shown in the thread region when active.  |
+| `path`     | `string`    | 精确字符串匹配——**不支持通配符或参数**。         |
+| `children` | `ReactNode` | 激活时显示在线程区域的内容。                     |
 
 ```tsx
 <AgentInterface llm={llm}>
@@ -294,13 +295,13 @@ Declares a routable view. Placed at the **top level** of `<AgentInterface>` (not
 </AgentInterface>
 ```
 
-Use multiple `<AgentInterface.Route>` siblings to define separate views. The paths `artifacts/{category}` and `artifacts/{category}/{id}` are reserved by the artifact browser and matched before your Routes.
+用多个 `<AgentInterface.Route>` 兄弟节点定义各自独立的视图。路径 `artifacts/{category}` 和 `artifacts/{category}/{id}` 由工件浏览器保留，会先于你的 Route 被匹配。
 
 ### `AgentInterface.NewChatButton`
 
-A styled button that starts a fresh thread (clears the active thread and returns to the empty/welcome state). Drop it anywhere inside the sidebar or a custom header.
+开启新线程的带样式按钮（清除当前线程并回到空状态/欢迎状态）。放在侧边栏或自定义头部的任何位置即可。
 
-| Prop        | Type     | Notes |
+| Prop        | 类型     | 说明  |
 | ----------- | -------- | ----- |
 | `className` | `string` |       |
 
@@ -311,27 +312,27 @@ A styled button that starts a fresh thread (clears the active thread and returns
 
 ### `AgentInterface.HistoryButton`
 
-A shortcut to the thread history for the collapsed sidebar rail. It opens a menu of threads beside the rail, and picking one switches to it without expanding the sidebar. It renders only on the collapsed desktop rail, since the expanded sidebar already lists threads. The default sidebar includes it.
+折叠侧边栏上直达线程历史的捷径。它会在侧栏旁打开线程菜单，选择一个即可切换过去，无需展开侧边栏。只在折叠的桌面侧栏上渲染，因为展开的侧边栏本身已列出线程。默认侧边栏包含它。
 
-| Prop        | Type     | Notes |
+| Prop        | 类型     | 说明  |
 | ----------- | -------- | ----- |
 | `className` | `string` |       |
 
 ### `AgentInterface.ThemeModeToggle`
 
-A round button that flips between light and dark, made for [`SidebarFooter`](#agentinterfacesidebarfooter). It shows the mode it switches to (a moon in light mode, a sun in dark) and works on the collapsed rail too. Pair it with `useThemeModePreference`, which saves the choice and returns the `mode` to pass to `<AgentInterface theme={{ mode }}>`.
+在亮色与暗色间切换的圆形按钮，为 [`SidebarFooter`](#agentinterfacesidebarfooter) 设计。它显示将要切换到的模式（亮色模式下显示月亮，暗色模式下显示太阳），在折叠侧栏上也能工作。与 `useThemeModePreference` 搭配使用，它会保存选择并返回传给 `<AgentInterface theme={{ mode }}>` 的 `mode`。
 
-| Prop           | Type                                | Notes                                    |
+| Prop           | 类型                                | 说明                                     |
 | -------------- | ----------------------------------- | ---------------------------------------- |
-| `mode`         | `"light" \| "dark"`                 | The mode currently shown.                |
-| `onModeChange` | `(next: "light" \| "dark") => void` | Called with the other mode when pressed. |
+| `mode`         | `"light" \| "dark"`                 | 当前显示的模式。                         |
+| `onModeChange` | `(next: "light" \| "dark") => void` | 按下时以另一个模式调用。                 |
 | `className`    | `string`                            |                                          |
 
 ### `AgentInterface.ThreadList`
 
-Renders the list of the user's threads from `storage.thread` (one row per thread). Clicking a row opens that thread and **auto-clears the current path** (returning to the thread view from any Route or the artifact browser).
+渲染来自 `storage.thread` 的用户线程列表（每个线程一行）。点击一行会打开该线程并**自动清除当前路径**（从任何 Route 或工件浏览器回到线程视图）。
 
-| Prop        | Type     | Notes |
+| Prop        | 类型     | 说明  |
 | ----------- | -------- | ----- |
 | `className` | `string` |       |
 
@@ -343,14 +344,14 @@ Renders the list of the user's threads from `storage.thread` (one row per thread
 
 ### `AgentInterface.Messages`
 
-Renders the active thread's messages, including the in-flight streaming message and the loading indicator. Used inside a custom thread region (typically wrapped in `ScrollArea`).
+渲染当前线程的消息，包括传输中的流式消息和加载指示器。用于自定义线程区域内部（通常包在 `ScrollArea` 中）。
 
-| Prop               | Type        | Notes                                                                                                            |
+| Prop               | 类型        | 说明                                                                                                             |
 | ------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------- |
-| `loader`           | `ReactNode` | Custom loading indicator shown while a response is pending. Defaults to `MessageLoading`.                        |
-| `assistantMessage` | component   | Override for rendering the turn's assistant answer. Mirrors `components.AssistantMessage` on `<AgentInterface>`. |
-| `userMessage`      | component   | Override for rendering user messages. Mirrors `components.UserMessage`.                                          |
-| `toolCallTimeline` | component   | Override for the turn's tool timeline from the first activity onward. Mirrors `components.ToolCallTimeline`      |
+| `loader`           | `ReactNode` | 等待响应时显示的自定义加载指示器。默认为 `MessageLoading`。                                                      |
+| `assistantMessage` | component   | 覆盖该轮智能体回答的渲染。对应 `<AgentInterface>` 上的 `components.AssistantMessage`。                           |
+| `userMessage`      | component   | 覆盖用户消息的渲染。对应 `components.UserMessage`。                                                              |
+| `toolCallTimeline` | component   | 从第一个活动起覆盖该轮的工具时间线。对应 `components.ToolCallTimeline`                                           |
 | `className`        | `string`    |                                                                                                                  |
 
 ```tsx
@@ -359,17 +360,17 @@ Renders the active thread's messages, including the in-flight streaming message 
 </AgentInterface.ScrollArea>
 ```
 
-Pass overrides directly when composing `Messages`. For example:
+组合 `Messages` 时直接传入覆盖即可。例如：
 
 ```tsx
 <AgentInterface.Messages assistantMessage={MyAssistantMessage} toolCallTimeline={MyResearchSteps} />
 ```
 
-Omitting `toolCallTimeline` preserves the built-in timeline. Matched artifact previews remain separate and continue to use `artifactRenderers`. For prop definitions and a complete example, see [Message rendering](/docs/agent/customize/message-rendering#a-custom-tool-timeline).
+省略 `toolCallTimeline` 会保留内置时间线。匹配的工件预览保持独立，继续使用 `artifactRenderers`。prop 定义与完整示例见[消息渲染](/docs/agent/customize/message-rendering#自定义工具时间线)。
 
 ### `AgentInterface.MessageLoading`
 
-The default "assistant is thinking" indicator. Render it standalone, or pass it (or your own) to `Messages` via the `loader` prop. Takes no props.
+默认的“智能体思考中”指示器。可以单独渲染，也可以通过 `loader` prop 传给 `Messages`（或换成你自己的）。不接受 props。
 
 ```tsx
 <AgentInterface.Messages loader={<AgentInterface.MessageLoading />} />
@@ -377,13 +378,13 @@ The default "assistant is thinking" indicator. Render it standalone, or pass it 
 
 ### `AgentInterface.ScrollArea`
 
-A scroll container that keeps the conversation pinned to the bottom as messages stream in. Wrap `Messages` (or any thread content) in it when composing a custom thread region.
+一个滚动容器，在消息流式到达时把会话固定在底部。组合自定义线程区域时，用它包裹 `Messages`（或任何线程内容）。
 
-| Prop                  | Type            | Notes                                                                         |
+| Prop                  | 类型            | 说明                                                                          |
 | --------------------- | --------------- | ----------------------------------------------------------------------------- |
-| `scrollVariant`       | `ScrollVariant` | Controls the scroll-to-bottom behavior when the last message is added.        |
-| `userMessageSelector` | `string`        | CSS selector identifying the user message element (used to anchor scrolling). |
-| `children`            | `ReactNode`     | Scrollable content.                                                           |
+| `scrollVariant`       | `ScrollVariant` | 控制添加最后一条消息时的滚动到底行为。                                        |
+| `userMessageSelector` | `string`        | 标识用户消息元素的 CSS 选择器（用于锚定滚动）。                               |
+| `children`            | `ReactNode`     | 可滚动内容。                                                                  |
 | `className`           | `string`        |                                                                               |
 
 ```tsx
@@ -392,7 +393,7 @@ A scroll container that keeps the conversation pinned to the bottom as messages 
 </AgentInterface.ScrollArea>
 ```
 
-## See also
+## 另请参阅
 
-- [Sidebar](/docs/agent/customize/sidebar) — building custom sidebars with `SidebarItem`, `ArtifactNav`, and `ThreadList`.
-- [`<AgentInterface>` props](/docs/agent/reference/agentinterface-props) — the top-level props (`logoUrl`, `agentName`, `starters`, `path`/`onNavigate`, …) that these components inherit from.
+- [侧边栏](/docs/agent/customize/sidebar)——用 `SidebarItem`、`ArtifactNav` 和 `ThreadList` 构建自定义侧边栏。
+- [`<AgentInterface>` 的 Props](/docs/agent/reference/agentinterface-props)——这些组件继承自的顶层 props（`logoUrl`、`agentName`、`starters`、`path`/`onNavigate` 等）。

@@ -1,15 +1,15 @@
 ---
 title: assistant-ui
-description: Render OpenUI Lang in an existing assistant-ui chat.
+description: 在现有的 assistant-ui 聊天中渲染 OpenUI Lang。
 ---
 
-This guide assumes the application already has a working [assistant-ui](https://www.assistant-ui.com) chat, and that its backend responds with OpenUI Lang. If it doesn't yet, follow [Set up UI generation](/docs/build-agents/ui-generation) first.
+本指南假设应用已经有一个能正常工作的 [assistant-ui](https://www.assistant-ui.com) 聊天，并且它的后端以 OpenUI Lang 响应。如果还没有，请先阅读[配置 UI 生成](/docs/build-agents/ui-generation)。
 
-The change is in one place: the assistant message's text part. The thread, composer, runtime, and message layout stay the same.
+改动只集中在一处：助手消息的文本部分。会话线程、输入框、运行时和消息布局都保持不变。
 
-## Install
+## 安装
 
-Skip this step if the chat UI and the backend share a package and you already installed these in [Set up UI generation](/docs/build-agents/ui-generation#1-install-the-packages).
+如果聊天界面与后端共用一个包，而且你在[配置 UI 生成](/docs/build-agents/ui-generation#1-安装依赖包)时已经装过这些依赖，可以跳过这一步。
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm add @openuidev/react-lang @openuidev/react-ui
@@ -27,19 +27,19 @@ yarn add @openuidev/react-lang @openuidev/react-ui
 npm install @openuidev/react-lang @openuidev/react-ui
 ```
 
-`@openuidev/react-lang` renders OpenUI Lang. `@openuidev/react-ui` provides the built-in component library and its styles; if the agent uses only your own components, skip it and the styles import below.
+`@openuidev/react-lang` 负责渲染 OpenUI Lang。`@openuidev/react-ui` 提供内置组件库及其样式；如果智能体只用你自己的组件，可以跳过它和下面的样式导入。
 
-When using the built-in library, import its styles once, from the application's global stylesheet:
+使用内置库时，在应用的全局样式表中导入一次它的样式：
 
 ```css title="app/globals.css"
 @import "@openuidev/react-ui/styles/index.css";
 ```
 
-The examples below import `library` from `src/lib/openui.tsx`, the file created in [Set up UI generation](/docs/build-agents/ui-generation#2-define-a-component-library). If the chat UI lives in a separate package, define the same library there so it renders every component the agent can write.
+下面的示例从 `src/lib/openui.tsx` 导入 `library`，也就是[配置 UI 生成](/docs/build-agents/ui-generation#2-定义组件库)中创建的那个文件。如果聊天界面在单独的包里，就在那边定义同一个组件库，确保它能渲染智能体写出的每个组件。
 
-## Render OpenUI Lang
+## 渲染 OpenUI Lang
 
-In the existing `AssistantMessage` component, replace the Markdown text renderer passed to [`MessagePrimitive.Parts`](https://www.assistant-ui.com/docs/primitives/message) with the OpenUI renderer:
+在现有的 `AssistantMessage` 组件中，把传给 [`MessagePrimitive.Parts`](https://www.assistant-ui.com/docs/primitives/message) 的 Markdown 文本渲染器换成 OpenUI 渲染器（renderer）：
 
 ```tsx title="src/components/assistant-message.tsx"
 "use client";
@@ -61,18 +61,18 @@ export function AssistantMessage() {
 }
 ```
 
-`text` is the accumulated response supplied by assistant-ui, and `status.type` stays `"running"` until the stream closes, so the renderer draws each component as it arrives.
+`text` 是 assistant-ui 提供的已累积响应，`status.type` 在流关闭之前一直是 `"running"`，因此渲染器会随文本行到达逐个绘制组件。
 
-See [The Renderer](/docs/openui-lang/renderer) for all of its props, including error handling.
+它的全部属性（包括错误处理）见[渲染器](/docs/openui-lang/renderer)。
 
-## Handle actions
+## 处理操作
 
-Buttons, follow-ups, and forms in a generated interface report clicks through the renderer's `onAction` callback. Without it, they do nothing. Handle the two built-in action types:
+生成界面中的按钮、追问和表单通过渲染器的 `onAction` 回调上报点击。不处理的话，它们不会有任何反应。需要处理这两种内置操作类型：
 
-- `continue_conversation`: send a new user turn. Include the form values so the model knows what the user entered, as described in [Conversation history](/docs/build-agents/conversation-history#user-actions).
-- `open_url`: open `event.params.url` in a new tab.
+- `continue_conversation`：发送一个新的用户轮次。要带上表单值，让模型知道用户填了什么，详见[会话历史](/docs/build-agents/conversation-history#用户操作)。
+- `open_url`：在新标签页打开 `event.params.url`。
 
-Append the user turn with assistant-ui's `useAui()` API:
+用 assistant-ui 的 `useAui()` API 追加用户轮次：
 
 ```tsx title="src/components/assistant-message.tsx"
 "use client";
@@ -112,6 +112,6 @@ function OpenUIText({ text, status }: TextMessagePartProps) {
 }
 ```
 
-The appended message starts a new run, just like a message typed in the composer.
+追加的消息会启动新一轮运行，和在输入框里输入一条消息一样。
 
-See all [integrations](/docs/integrations).
+查看全部[集成](/docs/integrations)。

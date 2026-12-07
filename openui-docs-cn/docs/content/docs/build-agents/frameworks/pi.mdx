@@ -1,13 +1,13 @@
 ---
 title: Pi
-description: Connect Agent Interface to the pi coding agent over an OpenAI-compatible stream.
+description: 通过兼容 OpenAI 的流把 Agent Interface 接到 pi 编码智能体。
 ---
 
-Anything that can stream text can drive OpenUI's renderer, including a full **coding agent**. This example connects [pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) (`@earendil-works/pi-coding-agent`), running its default `read` / `bash` / `edit` / `write` tools, to `<AgentInterface>`. Pi calls **OpenUI Gateway** Completions; `generateSystemPrompt({ cloud: true, library })` is appended so it emits [OpenUI Lang](/docs/openui-lang/overview) for `openuiLibrary` instead of markdown.
+任何能流式输出文本的东西都可以驱动 OpenUI 的渲染器（renderer），完整的**编码智能体**也不例外。这个示例把 [pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent)（`@earendil-works/pi-coding-agent`）接到 `<AgentInterface>`，并运行它默认的 `read` / `bash` / `edit` / `write` 工具。Pi 调用 **OpenUI Gateway** 的 Completions；追加了 `generateSystemPrompt({ cloud: true, library })` 之后，它会为 `openuiLibrary` 输出 [OpenUI Lang](/docs/openui-lang/overview) 而不是 markdown。
 
-Its mid-turn activity (reasoning and tool runs) surfaces as cards too.
+它的轮中活动（推理与工具执行）同样会以卡片形式呈现。
 
-[View source on GitHub →](https://github.com/thesysdev/openui/tree/main/examples/harnesses/pi)
+[在 GitHub 上查看源码 →](https://github.com/thesysdev/openui/tree/main/examples/harnesses/pi)
 
 <div className="bg-[rgba(0,0,0,0.05)] dark:bg-gray-900 rounded-2xl h-[500px] flex p-2">
   <LazyVideo
@@ -22,20 +22,20 @@ Its mid-turn activity (reasoning and tool runs) surfaces as cards too.
   />
 </div>
 
-## How it connects
+## 连接方式
 
-| Piece            | File                              | Role                                                                                                                                                         |
-| ---------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Frontend         | `src/app/page.tsx`                | A single `<AgentInterface>` wired with `fetchLLM({ streamAdapter: openAIReadableStreamAdapter(), messageFormat: openAIMessageFormat })` and `openuiLibrary`. |
-| Bridge route     | `src/app/api/chat/route.ts`       | Drives a pi `AgentSession` against OpenUI Gateway Completions and re-emits its events as NDJSON OpenAI chunks (`delta.content` is OpenUI Lang).              |
-| Session registry | `src/lib/pi-session.ts`           | One persistent `AgentSession` per chat thread, keyed by `threadId`. Injects `generateSystemPrompt({ cloud: true, library })` and the Gateway model.          |
-| Agent            | `@earendil-works/pi-coding-agent` | The pi coding agent: `read` / `bash` / `edit` / `write` on the workspace you choose at launch.                                                               |
+| 组成部分     | 文件                              | 职责                                                                                                                                                         |
+| ------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 前端         | `src/app/page.tsx`                | 一个 `<AgentInterface>`，配置了 `fetchLLM({ streamAdapter: openAIReadableStreamAdapter(), messageFormat: openAIMessageFormat })` 和 `openuiLibrary`。        |
+| 桥接路由     | `src/app/api/chat/route.ts`       | 驱动 pi `AgentSession` 调用 OpenUI Gateway Completions，并把其事件重新发为 NDJSON OpenAI 分块（`delta.content` 是 OpenUI Lang）。                             |
+| 会话注册表   | `src/lib/pi-session.ts`           | 每个聊天线程一个常驻 `AgentSession`，以 `threadId` 为键。注入 `generateSystemPrompt({ cloud: true, library })` 和 Gateway 模型。                              |
+| 智能体       | `@earendil-works/pi-coding-agent` | pi 编码智能体：在你启动时选择的工作区上执行 `read` / `bash` / `edit` / `write`。                                                                              |
 
-Everything runs in **one Next.js process**: the App-Router route _is_ the backend. The pi SDK is embedded directly (no separate server), so there is no second service and no CORS. Each chat thread maps to one persistent pi `AgentSession`, so multi-turn context is preserved.
+一切都在**一个 Next.js 进程**中运行：App Router 路由_就是_后端。pi SDK 直接内嵌（没有独立服务器），所以既没有第二个服务，也不需要 CORS。每个聊天线程对应一个常驻的 pi `AgentSession`，因此多轮上下文得以保留。
 
-## Connecting the frontend
+## 连接前端
 
-The client is a single `<AgentInterface>` (the artifact chat surface with sidebar thread history). It parses the response with `openAIReadableStreamAdapter()` (NDJSON OpenAI chunks). The Gateway-managed system prompt is attached server-side:
+客户端就是一个 `<AgentInterface>`（带侧边栏线程历史的工件聊天界面）。它用 `openAIReadableStreamAdapter()`（NDJSON OpenAI 分块）解析响应。由 Gateway 管理的系统提示词在服务端附加：
 
 ```tsx
 import {
@@ -55,11 +55,11 @@ const llm = fetchLLM({
 <AgentInterface llm={llm} componentLibrary={openuiLibrary} agentName="OpenUI Agent Harness" />;
 ```
 
-`generateSystemPrompt({ cloud: true, library })` from `@openuidev/lang-core` sends the component-library specification with the Gateway request, so the model's markup matches `openuiLibrary`.
+`@openuidev/lang-core` 的 `generateSystemPrompt({ cloud: true, library })` 会随 Gateway 请求一起发送组件库规范，所以模型输出的标记语言与 `openuiLibrary` 一致。
 
-## The bridge route
+## 桥接路由
 
-The route keys a persistent `AgentSession` by `threadId`, injects the OpenUI Lang prompt via `appendSystemPrompt`, subscribes to the session's events, and re-emits them as NDJSON OpenAI chunks. Because pi keeps its own transcript, only the newest user turn is sent to `session.prompt()`:
+路由以 `threadId` 为键维护一个常驻 `AgentSession`，通过 `appendSystemPrompt` 注入 OpenUI Lang 提示词，订阅会话事件，并把它们重新发为 NDJSON OpenAI 分块。因为 pi 自己保存对话记录，所以只有最新的用户轮次会传给 `session.prompt()`：
 
 ```ts
 // lib/pi-session.ts: one AgentSession per conversation, model = OpenUI Gateway
@@ -107,11 +107,11 @@ await session.prompt(lastUserText);
 enqueue(ndjsonChunk({}, "stop"));
 ```
 
-The pi SDK is ESM-only, so it is loaded with a native dynamic `import()` and marked as a webpack external in `next.config.ts` (the example runs with `--webpack`).
+pi SDK 只支持 ESM，所以它用原生动态 `import()` 加载，并在 `next.config.ts` 中标记为 webpack external（示例使用 `--webpack` 运行）。
 
-## Thinking states
+## 思考状态
 
-The route also forwards pi's **reasoning** and **tool executions**, mapped onto OpenAI `tool_calls`, which OpenUI renders as cards in a collapsible "behind the scenes" section:
+路由还会转发 pi 的**推理**和**工具执行**，映射到 OpenAI 的 `tool_calls` 上，OpenUI 把它们渲染为可折叠的“幕后”区域中的卡片：
 
 ```ts
 } else if (event.type === "tool_execution_start") {
@@ -123,45 +123,45 @@ The route also forwards pi's **reasoning** and **tool executions**, mapped onto 
 // thinking_delta events stream into a single "Thinking" card the same way.
 ```
 
-Tool _results_ (command output) are not rendered yet: OpenUI's streaming path renders tool calls but not inline results, so surfacing those would take a custom adapter/renderer.
+工具_结果_（命令输出）暂不渲染：OpenUI 的流式路径只渲染工具调用，不渲染内联结果，要展示它们需要自定义适配器或渲染器。
 
-## Choosing the workspace
+## 选择工作目录
 
-Because this is a _coding_ agent, you pick the directory it operates on at launch. `pnpm dev` runs a small wrapper that takes the path (or prompts for it) and starts Next with `PI_AGENT_CWD` set:
+由于这是一个_编码_智能体，你需要在启动时选择它操作的目录。`pnpm dev` 运行一个小型包装脚本，接收路径（或提示输入），并以 `PI_AGENT_CWD` 启动 Next：
 
 ```bash
-pnpm dev -- /path/to/your/project   # explicit
-pnpm dev                            # prompts for the workspace
+pnpm dev -- /path/to/your/project   # 显式指定
+pnpm dev                            # 提示选择工作区
 ```
 
-The agent's `read` / `bash` / `edit` / `write` tools act on that directory.
+智能体的 `read` / `bash` / `edit` / `write` 工具都作用于该目录。
 
-## Security
+## 安全
 
-This example executes real code on your machine. The agent has the full `read` / `bash` / `edit` / `write` toolset, tools execute **without an approval prompt**, and the route is **unauthenticated**, so treat reaching the port as remote code execution.
+这个示例会在你的机器上执行真实代码。智能体拥有完整的 `read` / `bash` / `edit` / `write` 工具集，工具执行**没有审批提示**，路由也**未经认证**，所以请把能访问这个端口视为远程代码执行。
 
-- Local, single-user use is equivalent to running the pi CLI yourself.
-- For anything networked: set `PI_WEB_TOOLS=read-only`, put it behind auth, bind to loopback (`next start -H 127.0.0.1`), and sandbox the agent. `PI_AGENT_CWD` is a discovery root, **not** a sandbox: `bash` can escape it.
+- 本地单用户使用等同于你自己运行 pi CLI。
+- 任何联网场景：设置 `PI_WEB_TOOLS=read-only`，加上认证，绑定到回环地址（`next start -H 127.0.0.1`），并把智能体放入沙箱。`PI_AGENT_CWD` 是一个发现根目录，**不是**沙箱：`bash` 可以越出它。
 
-## Authentication
+## 认证
 
-Pi calls OpenUI Gateway Chat Completions. Set `THESYS_API_KEY` from [console.thesys.dev/keys](https://console.thesys.dev/keys). Optional: `OPENUI_MODEL` (default `google/gemini-3.6-flash-free`). The pi CLI is **not** required.
+Pi 调用 OpenUI Gateway 的 Chat Completions。从 [console.thesys.dev/keys](https://console.thesys.dev/keys) 获取并设置 `THESYS_API_KEY`。可选：`OPENUI_MODEL`（默认 `google/gemini-3.6-flash-free`）。不需要 pi CLI。
 
-## Project layout
+## 项目结构
 
 ```
 examples/harnesses/pi/
 |- src/app/page.tsx                    # <AgentInterface> + chatLibrary
-|- src/app/api/chat/route.ts           # pi event stream into NDJSON OpenAI chunks
-|- src/lib/pi-session.ts               # one persistent pi AgentSession per conversation
-|- src/lib/openui-cloud-models.json    # Pi provider pointing at Gateway Completions
-|- scripts/launch.mjs                  # picks the agent workspace, then starts Next
-|- next.config.ts                      # keeps the ESM-only pi SDK external
+|- src/app/api/chat/route.ts           # pi 事件流转为 NDJSON OpenAI 分块
+|- src/lib/pi-session.ts               # 每个会话一个常驻 pi AgentSession
+|- src/lib/openui-cloud-models.json    # 指向 Gateway Completions 的 Pi 提供商
+|- scripts/launch.mjs                  # 选择智能体工作区，然后启动 Next
+|- next.config.ts                      # 将仅支持 ESM 的 pi SDK 保持为 external
 ```
 
-## Run the example
+## 运行示例
 
-From the repo root, install workspace deps once, then run the example pointed at a project:
+在仓库根目录安装一次工作区依赖，然后让示例指向一个项目运行：
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm install
@@ -181,20 +181,20 @@ npm install
 
 ```bash
 cd examples/harnesses/pi
-cp .env.example .env          # set THESYS_API_KEY
+cp .env.example .env          # 设置 THESYS_API_KEY
 pnpm dev -- /path/to/your/project
 ```
 
-Open `http://localhost:3000` and try "Summarize the files in this project as a card" or "Read package.json and list its scripts". pi's tools run and the result renders as generative UI.
+打开 `http://localhost:3000`，试试 “Summarize the files in this project as a card” 或 “Read package.json and list its scripts”。pi 的工具会执行，结果以生成式 UI（generative UI）呈现。
 
-## Use a different chat UI
+## 使用其他聊天界面
 
-This guide renders the agent with Agent Interface. The backend doesn't depend on it: to use another chat UI, keep the backend from this guide, connect the chat UI to pi with that chat UI's own integration, then follow its OpenUI guide to render responses and handle actions.
+本指南用 Agent Interface 渲染智能体。后端并不依赖它：要换用其他聊天界面，保留本指南的后端，用该聊天界面自己的集成接入 pi，然后按它的 OpenUI 指南渲染响应并处理操作。
 
 <Cards>
   <Card title="assistant-ui" href="/docs/build-agents/assistant-ui" />
   <Card title="CopilotKit" href="/docs/build-agents/copilotkit" />
-  <Card title="Custom chat UI" href="/docs/build-agents/custom-chat-ui" />
+  <Card title="自定义聊天界面" href="/docs/build-agents/custom-chat-ui" />
 </Cards>
 
-See all [integrations](/docs/integrations).
+查看全部[集成](/docs/integrations)。

@@ -1,14 +1,14 @@
 ---
 title: Hooks
-description: Reference for every AgentInterface hook — navigation, artifact storage and registry, threads and messages, and the detailed-view system.
+description: AgentInterface 每个 Hook 的参考——导航、工件存储与注册表、线程与消息，以及详细视图系统。
 ---
 
-These hooks let your own components read and drive the state inside `<AgentInterface>` — the current route, the artifact storage adapter, the per-thread artifact registry, the active thread and message, and the detailed-view panel system. They're the same hooks the built-in UI uses, so anything the default chrome does, your components can do too.
+这些 Hook 让你自己的组件读取并驱动 `<AgentInterface>` 内部的状态——当前路由、工件存储适配器、每线程工件注册表、当前线程和消息，以及详细视图面板系统。内置 UI 用的也是这些 Hook，因此默认界面能做的事，你的组件同样能做。
 
-Two rules apply to **all** of them:
+它们全都遵守两条规则：
 
-- **They only work inside `<AgentInterface>`.** Each reads from a context that the component provides. Call one outside that tree and you get either a thrown error or a `null`/empty result (noted per hook below). Renderer `preview`/`actual` functions, slot children, message components, and `Route` children are all inside the tree, so all of these are valid call sites.
-- **Import from `@openuidev/react-ui`.** Every hook on this page is exported from `@openuidev/react-ui`.
+- 它们只在 `<AgentInterface>` 内部有效。每个 Hook 都从组件提供的 context 读取。在该组件树之外调用，要么抛错，要么得到 `null`/空结果（下方每个 Hook 单独注明）。渲染器的 `preview`/`actual` 函数、slot children、消息组件和 `Route` children 都在组件树内，所以这些都是合法的调用位置。
+- **从 `@openuidev/react-ui` 导入**。本页的每个 Hook 都由 `@openuidev/react-ui` 导出。
 
 ```tsx
 import {
@@ -31,7 +31,7 @@ import {
 
 ---
 
-## Navigation
+## 导航
 
 ### `useNav`
 
@@ -42,9 +42,9 @@ function useNav(): {
 };
 ```
 
-**Imported from `@openuidev/react-ui`.** Reads the current route and lets you change it. `path` is the current route string (or `undefined`, which means the thread view). `navigate(next)` moves to a route; `navigate(undefined)` returns to the thread view.
+**从 `@openuidev/react-ui` 导入**。读取当前路由并允许你改变它。`path` 是当前路由字符串（或 `undefined`，表示线程视图）。`navigate(next)` 跳转到某个路由；`navigate(undefined)` 回到线程视图。
 
-In controlled mode (when you pass `onNavigate` to `AgentInterface`), `navigate` ultimately calls back through your `onNavigate` handler — the hook respects whichever mode the component is in. **Throws if called outside `<AgentInterface>`.**
+受控模式下（给 `AgentInterface` 传了 `onNavigate`），`navigate` 最终会回调到你的 `onNavigate` 处理函数——该 Hook 遵循组件所处的模式。**在 `<AgentInterface>` 之外调用会抛错。**
 
 ```tsx
 function GoToSettings() {
@@ -53,13 +53,13 @@ function GoToSettings() {
 }
 ```
 
-Reserved `artifacts/…` paths are matched before your own Routes.
+保留的 `artifacts/…` 路径会先于你自己的 Route 被匹配。
 
 ---
 
-## Artifact storage & registry
+## 工件存储与注册表
 
-These cover the two distinct artifact surfaces: the **storage adapter** (the global, cross-thread browser backed by `storage.artifact`) and the **per-thread registry** (the artifacts a renderer registered while rendering the current thread).
+这里涵盖两个不同的工件面：**存储适配器**（由 `storage.artifact` 支撑的、跨线程的全局浏览器）和**每线程注册表**（渲染器在渲染当前线程时注册的工件）。
 
 ### `useArtifactStorage`
 
@@ -67,7 +67,7 @@ These cover the two distinct artifact surfaces: the **storage adapter** (the glo
 function useArtifactStorage(): ArtifactStorage | null;
 ```
 
-Returns the `ArtifactStorage` adapter you configured via `storage.artifact`, or `null` when no artifact storage is configured. Use it to `list`/`get`/`update` artifacts from your own components — most commonly to **save an edited artifact** from a renderer's `actual` view. Always guard for `null` before calling.
+返回你通过 `storage.artifact` 配置的 `ArtifactStorage` 适配器；未配置工件存储时返回 `null`。在你自己的组件中用它 `list`/`get`/`update` 工件——最常见的是从渲染器的 `actual` 视图**保存被编辑的工件**。调用前务必对 `null` 做保护。
 
 ```tsx
 function SaveButton({ id, content }: { id: string; content: unknown }) {
@@ -77,7 +77,7 @@ function SaveButton({ id, content }: { id: string; content: unknown }) {
 }
 ```
 
-For the full `ArtifactStorage` shape see [Adapters & formats](/docs/agent/reference/adapters-and-formats).
+完整的 `ArtifactStorage` 结构见[适配器与格式](/docs/agent/reference/adapters-and-formats)。
 
 ### `useArtifactCategories`
 
@@ -85,7 +85,7 @@ For the full `ArtifactStorage` shape see [Adapters & formats](/docs/agent/refere
 function useArtifactCategories(): ArtifactCategory[];
 ```
 
-Returns the `artifactCategories` you passed to `AgentInterface` (each `{ name, filter: { type: string[] } }`), or an empty array if you passed none. Use it to render your own category-aware UI — a custom artifact nav, a filtered picker, grouping logic — instead of relying on the built-in `ArtifactNav`.
+返回你传给 `AgentInterface` 的 `artifactCategories`（每项 `{ name, filter: { type: string[] } }`）；没传则返回空数组。用它渲染你自己的感知分类的 UI——自定义工件导航、带过滤的选择器、分组逻辑——而不是依赖内置的 `ArtifactNav`。
 
 ```tsx
 function CategoryTabs() {
@@ -101,7 +101,7 @@ function useArtifactList(filter?: { type?: string[] }): Record<string, ArtifactE
 // ArtifactEntry = { id: string; version: number; heading: string; type: string }
 ```
 
-Returns the **per-thread artifact registry** — the artifacts a renderer registered while rendering the _current_ thread, keyed for grouping (the same data that powers the per-thread Workspace rail). Pass `filter.type` to limit to specific artifact types. This is the in-thread registry, **not** the global storage browser — it reflects what the open conversation produced and works even with ephemeral storage.
+返回**每线程工件注册表**——渲染器渲染_当前_线程时注册的工件，按分组键组织（与驱动每线程 Workspace 侧栏的是同一份数据）。传 `filter.type` 可限定特定工件类型。这是线程内注册表，**不是**全局存储浏览器——它反映当前打开的会话产出的内容，即使使用临时存储也可用。
 
 ```tsx
 function ThreadArtifacts() {
@@ -118,7 +118,7 @@ function ThreadArtifacts() {
 function useArtifactRenderer(toolName: string): ArtifactRendererConfig | null;
 ```
 
-Looks up a registered artifact renderer by its `toolName`, or `null` if none is registered for that name. Use it when you need to reach a renderer's config directly — for example, to render an artifact's `preview`/`actual` in a custom surface outside the default flow.
+按注册的 `toolName` 查找已注册的工件渲染器；该名字没有注册时返回 `null`。当你需要直接拿到渲染器配置时用它——例如在默认流程之外的自定义界面渲染工件的 `preview`/`actual`。
 
 ```tsx
 // `controls` is the same { isActive, isStreaming, open, close, toggle }
@@ -130,7 +130,7 @@ function CustomPreview({ toolName, props, controls }) {
 }
 ```
 
-The registry indexes renderers by both `toolName` and `type`; see [defineArtifactRenderer](/docs/agent/reference/define-artifact-renderer).
+注册表同时按 `toolName` 和 `type` 索引渲染器；见 [defineArtifactRenderer](/docs/agent/reference/define-artifact-renderer)。
 
 ### `useArtifactRendererRegistry`
 
@@ -142,7 +142,7 @@ function useArtifactRendererRegistry(): ArtifactRendererRegistry | null;
 // }
 ```
 
-An **advanced escape hatch** that returns the whole renderer registry, indexed both by `toolName` and by artifact `type`, or `null` when none is configured. Normal lookups should use `useArtifactRenderer(toolName)` above — reach for the registry only when you need custom dispatching (for example, resolving a renderer by `type` rather than by `toolName`). The standalone helpers `lookupArtifactRenderer` and `lookupArtifactRendererByType` resolve a single config against the same registry.
+一个**进阶逃生通道**，返回整个渲染器注册表（同时按 `toolName` 和工件 `type` 索引）；未配置时返回 `null`。常规查找请用上面的 `useArtifactRenderer(toolName)`——只有需要自定义分发时（例如按 `type` 而非 `toolName` 解析渲染器）才动用注册表。独立的辅助函数 `lookupArtifactRenderer` 和 `lookupArtifactRendererByType` 则在同一个注册表上解析单个配置。
 
 ```tsx
 function RendererByType({ type }: { type: string }) {
@@ -155,7 +155,7 @@ function RendererByType({ type }: { type: string }) {
 
 ---
 
-## Threads & messages
+## 线程与消息
 
 ### `useThread`
 
@@ -163,7 +163,7 @@ function RendererByType({ type }: { type: string }) {
 function useThread<T>(selector: (state: ThreadState) => T): T;
 ```
 
-A selector hook scoped to the **current thread** inside `<AgentInterface>`. Pass a function that picks the slice you need; the component only re-renders when that slice changes. The thread state exposes the running state — most notably `isRunning` (a reply is in flight) — along with a way to cancel the in-flight message. Select narrowly.
+作用域限定为 `<AgentInterface>` 内**当前线程**的选择器 Hook。传入一个挑选所需状态切片的函数；组件只会在该切片变化时重新渲染。线程状态暴露运行状态——最明显的是 `isRunning`（回复正在途中）——以及取消进行中消息的方法。尽量窄地选取。
 
 ```tsx
 function StopButton() {
@@ -174,7 +174,7 @@ function StopButton() {
 }
 ```
 
-See [Conversations](/docs/agent/core-concepts/conversations) for the run lifecycle, `isRunning`, and cancellation.
+运行生命周期、`isRunning` 与取消见[会话](/docs/agent/core-concepts/conversations)。
 
 ### `useThreadList`
 
@@ -182,7 +182,7 @@ See [Conversations](/docs/agent/core-concepts/conversations) for the run lifecyc
 function useThreadList<T>(selector: (state: ThreadListState) => T): T;
 ```
 
-A selector hook for the **list of threads** (the data behind `AgentInterface.ThreadList`) — loaded threads, pending state, and the actions for creating, selecting, and deleting threads. Like `useThread`, pass a selector so you only re-render on the slice you read. Use it to build a custom thread switcher or sidebar.
+针对**线程列表**（`AgentInterface.ThreadList` 背后的数据）的选择器 Hook——已加载的线程、加载中状态，以及创建、选择、删除线程的操作。与 `useThread` 一样，传入选择器，只在读取的切片变化时重新渲染。用它构建自定义线程切换器或侧边栏。
 
 ```tsx
 function ThreadCount() {
@@ -197,7 +197,7 @@ function ThreadCount() {
 function useMessage(): { message: Message };
 ```
 
-Returns an object containing the canonical `Message` for the **current message row** — the same hook the built-in message renderer uses, so you never thread the message through props. Because it returns the live message, your component re-renders as the reply streams in (`content` grows token by token). **Throws if called outside a message component** — it only works inside the components you pass via the `components` prop or inside `AgentInterface.Messages`.
+返回一个对象，包含**当前消息行**的标准 `Message`——内置消息渲染器用的也是这个 Hook，因此你无需把消息通过 props 层层传递。由于返回的是实时消息，回复流式传入时你的组件会随之重新渲染（`content` 逐 Token 增长）。在消息组件之外调用会抛错——它只在通过 `components` prop 传入的组件内部或 `AgentInterface.Messages` 内部有效。
 
 ```tsx
 function AssistantMessage() {
@@ -206,13 +206,13 @@ function AssistantMessage() {
 }
 ```
 
-See [Message rendering](/docs/agent/customize/message-rendering) for custom message components.
+自定义消息组件见[消息渲染](/docs/agent/customize/message-rendering)。
 
 ---
 
-## Detailed views
+## 详细视图
 
-The **detailed view** is the in-thread panel that opens when a user expands an artifact (the renderer's `actual` rendered in a side panel rather than inline). These hooks drive that system — they're for advanced custom surfaces; most apps never touch them directly because the renderer `controls` (`open`/`close`/`toggle`) and the Workspace rail handle the common cases.
+**详细视图**是用户展开工件时打开的线程内面板（渲染器的 `actual` 渲染在侧边面板而非内嵌）。这些 Hook 驱动这套系统——面向进阶的自定义界面；大多数应用从不需要直接使用它们，因为渲染器的 `controls`（`open`/`close`/`toggle`）和 Workspace 侧栏已经覆盖了常见情况。
 
 ### `useActiveDetailedView`
 
@@ -220,7 +220,7 @@ The **detailed view** is the in-thread panel that opens when a user expands an a
 function useActiveDetailedView(): /* the currently open detailed view, or null */;
 ```
 
-Returns the detailed view that's currently open, or a null/empty value when none is open. Use it to react to whichever view is active — e.g. a header that reflects the open artifact.
+返回当前打开的详细视图；没有打开的视图时返回 null/空值。用它响应当前激活的视图——例如一个反映已打开工件的头部。
 
 ```tsx
 const active = useActiveDetailedView();
@@ -232,7 +232,7 @@ const active = useActiveDetailedView();
 function useDetailedView(viewId: string): /* the detailed view for that id */;
 ```
 
-Looks up a specific detailed view by its id. Use it when you hold a known view id and need its state.
+按 id 查找特定的详细视图。持有已知的视图 id 并需要其状态时使用。
 
 ```tsx
 const view = useDetailedView(viewId);
@@ -244,7 +244,7 @@ const view = useDetailedView(viewId);
 function useDetailedViewStore(): /* the detailed-view store */;
 ```
 
-Returns the underlying store backing the detailed-view system — the registry of views plus the actions to open and close them. Use it to drive the panel programmatically from a custom surface.
+返回支撑详细视图系统的底层 store——视图注册表以及打开/关闭它们的操作。用它从自定义界面以编程方式驱动面板。
 
 ```tsx
 const store = useDetailedViewStore();
@@ -256,7 +256,7 @@ const store = useDetailedViewStore();
 function useDetailedViewPortalTarget(): /* the portal mount target */;
 ```
 
-Returns the DOM target the detailed-view panel portals into. Use it when you render custom panel content that must mount into the same target as the built-in detailed view.
+返回详细视图面板 portal 到的 DOM 目标。渲染的自定义面板内容必须挂载到与内置详细视图相同的目标时使用。
 
 ```tsx
 const target = useDetailedViewPortalTarget();
@@ -268,49 +268,48 @@ const target = useDetailedViewPortalTarget();
 function useThreadContextStore(): /* the thread-context store */;
 ```
 
-Returns the store holding the **thread context** — the per-thread registry of artifacts a renderer registered (via its `parser` returning non-null `meta`). This is the source the Workspace rail and `useArtifactList` read from. Use it directly only when you need lower-level access than `useArtifactList` provides.
+返回持有**线程上下文**的 store——渲染器注册（通过 `parser` 返回非 null 的 `meta`）的每线程工件注册表。Workspace 侧栏和 `useArtifactList` 读取的就是它。只有当需要比 `useArtifactList` 更底层的访问时才直接使用。
 
 ```tsx
 const ctx = useThreadContextStore();
 ```
 
 <Callout type="info">
-  The exact return shapes of the detailed-view hooks and `useThreadContextStore` are internal
-  store/view objects. For the common cases — opening the full view, listing a thread's artifacts —
-  prefer the renderer `controls`
-  ([defineArtifactRenderer](/docs/agent/reference/define-artifact-renderer)) and `useArtifactList`
-  over reaching into these stores.
+  详细视图相关 Hook 和 `useThreadContextStore` 的确切返回结构是内部 store/视图对象。对于
+  常见情况——打开完整视图、列出线程工件——优先使用渲染器的 `controls`
+  （[defineArtifactRenderer](/docs/agent/reference/define-artifact-renderer)）和 `useArtifactList`，
+  而不是深入这些 store。
 </Callout>
 
 ---
 
-## Where each hook can be called
+## 各 Hook 的可调用位置
 
-| Hook                                                                                                 | Call site                       | Outside `<AgentInterface>` |
-| ---------------------------------------------------------------------------------------------------- | ------------------------------- | -------------------------- |
-| `useNav`                                                                                             | anywhere in the tree            | throws                     |
-| `useArtifactStorage`                                                                                 | anywhere in the tree            | returns `null`             |
-| `useArtifactCategories`                                                                              | anywhere in the tree            | empty array                |
-| `useArtifactList`                                                                                    | inside a thread                 | empty / per-thread         |
-| `useArtifactRenderer`                                                                                | anywhere in the tree            | `null`                     |
-| `useArtifactRendererRegistry`                                                                        | anywhere in the tree            | `null`                     |
-| `useThread`                                                                                          | inside a thread                 | n/a                        |
-| `useThreadList`                                                                                      | anywhere in the tree            | n/a                        |
-| `useMessage`                                                                                         | inside a message component only | throws                     |
-| `useActiveDetailedView` · `useDetailedView` · `useDetailedViewStore` · `useDetailedViewPortalTarget` | inside a thread                 | n/a                        |
-| `useThreadContextStore`                                                                              | inside a thread                 | n/a                        |
+| Hook                                                                                                 | 调用位置                 | `<AgentInterface>` 之外    |
+| ---------------------------------------------------------------------------------------------------- | ------------------------ | -------------------------- |
+| `useNav`                                                                                             | 组件树任意位置           | 抛错                       |
+| `useArtifactStorage`                                                                                 | 组件树任意位置           | 返回 `null`                |
+| `useArtifactCategories`                                                                              | 组件树任意位置           | 空数组                     |
+| `useArtifactList`                                                                                    | 线程内部                 | 空 / 每线程                |
+| `useArtifactRenderer`                                                                                | 组件树任意位置           | `null`                     |
+| `useArtifactRendererRegistry`                                                                        | 组件树任意位置           | `null`                     |
+| `useThread`                                                                                          | 线程内部                 | 不适用                     |
+| `useThreadList`                                                                                      | 组件树任意位置           | 不适用                     |
+| `useMessage`                                                                                         | 仅消息组件内部           | 抛错                       |
+| `useActiveDetailedView` · `useDetailedView` · `useDetailedViewStore` · `useDetailedViewPortalTarget` | 线程内部                 | 不适用                     |
+| `useThreadContextStore`                                                                              | 线程内部                 | 不适用                     |
 
 <Cards>
-  <Card title="<AgentInterface> props" href="/docs/agent/reference/agentinterface-props">
-    Every prop AgentInterface accepts.
+  <Card title="<AgentInterface> 的 Props" href="/docs/agent/reference/agentinterface-props">
+    AgentInterface 接受的每个 prop。
   </Card>
-  <Card title="Adapters & formats" href="/docs/agent/reference/adapters-and-formats">
-    The storage and LLM adapter shapes hooks read from.
+  <Card title="适配器与格式" href="/docs/agent/reference/adapters-and-formats">
+    这些 Hook 读取的存储与 LLM 适配器结构。
   </Card>
   <Card title="defineArtifactRenderer" href="/docs/agent/reference/define-artifact-renderer">
-    Register renderers and their preview/actual controls.
+    注册渲染器及其 preview/actual 控件。
   </Card>
-  <Card title="Components" href="/docs/agent/reference/components">
-    The composable subcomponents of AgentInterface.
+  <Card title="组件" href="/docs/agent/reference/components">
+    AgentInterface 的可组合子组件。
   </Card>
 </Cards>

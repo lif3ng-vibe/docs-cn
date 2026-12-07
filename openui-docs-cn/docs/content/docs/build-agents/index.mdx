@@ -1,18 +1,18 @@
 ---
-title: Overview
-seoTitle: Build AI agents that respond with generative UI
-description: Build agents that respond with interactive interfaces made from your components.
+title: 概览
+seoTitle: 构建以生成式 UI 响应的 AI 智能体
+description: 构建能以由你的组件构成的交互式界面进行响应的智能体。
 ---
 
 import { AgentTurnDiagram } from "@/components/agent-turn-diagram";
 
-Build an agent that answers with charts, forms, tables, and dashboards made from your own components, instead of plain text or Markdown.
+构建一个智能体，让它用由你自己的组件构成的图表、表单、表格和仪表盘来作答，而不是纯文本或 Markdown。
 
 <div className="not-prose my-6 overflow-hidden rounded-xl border border-fd-border">
   <LazyVideo
     src="/docs-cn/openui/videos/openui-introduction.mp4"
     poster="/docs-cn/openui/videos/openui-introduction-poster.jpg"
-    aria-label="An OpenUI agent answering a question with a generated interface of stat cards and tables"
+    aria-label="一个 OpenUI 智能体用生成的统计卡片和表格界面回答问题"
     autoPlay
     muted
     loop
@@ -22,65 +22,65 @@ Build an agent that answers with charts, forms, tables, and dashboards made from
   />
 </div>
 
-[Try the live demo →](/chat)
+[试用在线演示 →](/chat)
 
-## Quickstart
+## 快速开始
 
-To create a new agent app, run the OpenUI CLI and customize the project it generates. You need Node.js 20 or later:
+要创建新的智能体应用，运行 OpenUI CLI 并定制它生成的项目。需要 Node.js 20 或更高版本：
 
 ```bash
 npx @openuidev/cli@latest create
 ```
 
-## How it works
+## 工作原理
 
-OpenUI works with any agent framework and chat UI. The agent writes its responses in [OpenUI Lang](/docs/openui-lang), and the chat UI renders them with the OpenUI renderer. The agent loop, tools, and conversation stay the way they are.
+OpenUI 可与任何智能体框架和聊天界面配合使用。智能体用 [OpenUI Lang](/docs/openui-lang) 编写响应，聊天界面再用 OpenUI 渲染器（renderer）将其渲染出来。智能体循环、工具和会话都保持原样。
 
 <AgentTurnDiagram showSteps={false} />
 
-Every agent needs two changes:
+每个智能体只需要两处改动：
 
-1. **The backend** adds instructions generated from the component library to the agent's system prompt, so the model writes OpenUI Lang.
-2. **The chat UI** renders the streamed OpenUI Lang with the renderer, and sends user interactions in the generated interface back to the agent.
+1. **后端**把由组件库生成的指令加入智能体的系统提示词（system prompt），让模型写出 OpenUI Lang。
+2. **聊天界面**用渲染器渲染流式输出的 OpenUI Lang，并把生成界面中的用户交互回传给智能体。
 
-For a step-by-step walkthrough of one turn, read the [full explanation](/docs/build-agents/how-it-works).
+想逐步了解一轮对话的完整过程，请阅读[完整说明](/docs/build-agents/how-it-works)。
 
-## Set up the backend
+## 配置后端
 
 <Cards>
-  <Card title="Set up UI generation" href="/docs/build-agents/ui-generation">
-    Define the component library and add its generated instructions to the agent.
+  <Card title="配置 UI 生成" href="/docs/build-agents/ui-generation">
+    定义组件库，并把由它生成的指令加入智能体。
   </Card>
-  <Card title="Tools: agent-side vs. UI-side" href="/docs/build-agents/tools">
-    Fetch data in the agent before it responds, or let the generated UI fetch it live.
+  <Card title="工具：智能体侧与界面侧" href="/docs/build-agents/tools">
+    在智能体响应前获取数据，或让生成的界面实时获取。
   </Card>
-  <Card title="Conversation history" href="/docs/build-agents/conversation-history">
-    Send earlier turns, tool results, and user actions back to the model.
+  <Card title="会话历史" href="/docs/build-agents/conversation-history">
+    把更早的轮次、工具结果和用户操作回传给模型。
   </Card>
-  <Card title="Agent frameworks" href="/docs/build-agents/frameworks/vercel-ai-sdk">
-    Complete guides for the Vercel AI SDK, LangGraph Platform, Vercel Eve, and Pi.
+  <Card title="智能体框架" href="/docs/build-agents/frameworks/vercel-ai-sdk">
+    Vercel AI SDK、LangGraph Platform、Vercel Eve 和 Pi 的完整指南。
   </Card>
 </Cards>
 
-## Choose a chat UI
+## 选择聊天界面
 
-[Compare the options](/docs/build-agents/chat-ui) to see what each one handles for you.
+[对比各个选项](/docs/build-agents/chat-ui)，了解它们各自能帮你处理什么。
 
 <Cards>
   <Card title="Agent Interface" href="/docs/agent/getting-started/introduction">
-    OpenUI's complete React chat UI, with threads, streaming, tool activity, and actions built in.
+    OpenUI 完整的 React 聊天界面，内置会话线程、流式输出、工具活动和操作。
   </Card>
   <Card title="assistant-ui" href="/docs/build-agents/assistant-ui">
-    Keep assistant-ui in charge of the conversation while OpenUI renders the assistant's responses.
+    让 assistant-ui 继续管理会话，由 OpenUI 渲染助手的响应。
   </Card>
   <Card title="CopilotKit" href="/docs/build-agents/copilotkit">
-    Add OpenUI rendering to an application whose chat is built with CopilotKit.
+    为用 CopilotKit 构建聊天的应用添加 OpenUI 渲染。
   </Card>
-  <Card title="Custom chat UI" href="/docs/build-agents/custom-chat-ui">
-    Connect an existing message list and composer directly to the OpenUI renderer.
+  <Card title="自定义聊天界面" href="/docs/build-agents/custom-chat-ui">
+    把现有的消息列表和输入框直接接入 OpenUI 渲染器。
   </Card>
 </Cards>
 
-## Run it in production
+## 在生产环境运行
 
-Route model requests through [Gateway](/docs/gateway) to correct invalid OpenUI Lang as it streams and fail over to another provider when one is unavailable. See [OpenUI in production](/docs/production) for Autofix, Reliability Monitoring, and deployment.
+把模型请求路由到 [Gateway](/docs/gateway)，在流式输出过程中修正无效的 OpenUI Lang，并在某个提供商不可用时切换到其他提供商。Autofix、可靠性监控与部署请参阅 [OpenUI 生产环境指南](/docs/production)。

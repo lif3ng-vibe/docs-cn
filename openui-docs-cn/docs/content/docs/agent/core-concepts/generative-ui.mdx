@@ -1,13 +1,11 @@
 ---
-title: Generative UI
-description: Render streamed OpenUI Lang as interactive application components inside a conversation.
+title: 生成式 UI
+description: 在会话内把流式传输的 OpenUI Lang 渲染为可交互的应用组件。
 ---
 
-An assistant message is normally markdown text. With OpenUI Lang, the agent can compose the
-components your application defines: tables, forms, charts, cards, or domain-specific controls.
-The interface renders progressively as the response streams.
+智能体消息通常是 markdown 文本。借助 OpenUI Lang，智能体可以组合你的应用定义的组件：表格、表单、图表、卡片或领域专属控件。随着响应流式传输，界面会逐步渲染出来。
 
-Build the component library with OpenUI Lang, then pass the same library to Agent Interface:
+用 OpenUI Lang 构建组件库，然后把同一个组件库传给 Agent Interface：
 
 ```tsx
 import { AgentInterface } from "@openuidev/react-ui";
@@ -16,9 +14,7 @@ import { library } from "./library";
 <AgentInterface llm={llm} componentLibrary={library} />;
 ```
 
-The component definitions remain in your application. They determine what the model may generate,
-how each element renders, and which interactions are available. Start with the
-[OpenUI Lang Quick Start](/docs/openui-lang/quickstart) to create that contract.
+组件定义保留在你的应用中。它们决定了模型可以生成什么、每个元素如何渲染，以及有哪些交互可用。可以从 [OpenUI Lang 快速开始](/docs/openui-lang/quickstart)入手，建立这份约定。
 
 <LazyVideo
   src="/docs-cn/openui/videos/agent/generative-ui-chart-inline.mp4"
@@ -29,12 +25,11 @@ how each element renders, and which interactions are available. Start with the
   className="w-full rounded-lg border"
 />
 
-## Interactivity
+## 交互性
 
-Generated components can continue the conversation or update locally:
+生成的组件可以继续会话，也可以在本地更新：
 
-- **Continue the conversation:** Send an interaction and its current values back as the next turn.
-- **Update in place:** Refresh data, change state, or open a link without another model request.
+- **继续会话**：把交互及其当前值作为下一轮发回。
+- **就地更新**：刷新数据、改变状态或打开链接，无需再发起一次模型请求。
 
-Form state is tracked with the thread, so an in-progress interaction can survive navigation and
-reloads. See [Interactivity](/docs/openui-lang/interactivity) for the language and renderer behavior.
+表单状态会随线程一起跟踪，因此进行中的交互可以在页面跳转和刷新后保留。语言与渲染器行为详见[交互性](/docs/openui-lang/interactivity)。

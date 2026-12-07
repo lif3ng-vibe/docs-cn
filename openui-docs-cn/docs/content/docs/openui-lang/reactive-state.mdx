@@ -148,7 +148,7 @@ chart = LineChart(usage.rows.day, [Series("Events", usage.rows.events)])
 1. 用 `reactive(...)` 标记该 prop，例如 `value: reactive(z.string().optional())`。
 2. 通过 `useStateField(props.name, props.value)` 读写该值，而不是使用本地 React state。
 
-`useStateField` 返回 `{ value, setValue }`。调用 `setValue` 会更新对应的 `$variable`，渲染器会重新求值所有读取它的表达式。完整组件示例参见 [交互](/docs/openui-lang/interactivity#reactive-state-variables)。
+`useStateField` 返回 `{ value, setValue }`。调用 `setValue` 会更新对应的 `$variable`，渲染器会重新求值所有读取它的表达式。完整组件示例参见 [交互](/docs/openui-lang/interactivity#响应式状态variables)。
 
 ## 何时使用
 

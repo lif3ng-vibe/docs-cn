@@ -1,18 +1,18 @@
 ---
-title: Adapters & formats
-description: Complete reference for AgentInterface's backend channels — the ChatLLM/ChatStorage/ThreadStorage/ArtifactStorage interfaces, the fetchLLM and restStorage factories, the Thread type, the bundled stream adapters, and the message formats.
+title: 适配器与格式
+description: AgentInterface 后端通道的完整参考——ChatLLM/ChatStorage/ThreadStorage/ArtifactStorage 接口、fetchLLM 与 restStorage 工厂、Thread 类型、内置流式适配器，以及消息格式。
 ---
 
-`AgentInterface` talks to your backend through two independent channels, each an _adapter_ you supply:
+`AgentInterface` 通过两条相互独立的通道与你的后端通信，每条通道都是你提供的一个_适配器_：
 
-- **`llm`** — a `ChatLLM` that produces replies. **Required.**
-- **`storage`** — a `ChatStorage` that persists threads, messages, and (optionally) artifacts. Optional; defaults to an internal in-memory store that's wiped on reload.
+- **`llm`** —— 生成回复的 `ChatLLM`。**必填。**
+- **`storage`** —— 持久化线程、消息以及（可选）工件的 `ChatStorage`。可选项；默认是内部内存存储，刷新页面即清空。
 
-This page is the exhaustive reference for both channels, the factories that build them (`fetchLLM`, `restStorage`), the `Thread` record, the bundled **stream adapters** that parse provider wire formats, and the **message formats** that translate message shapes. For the task-oriented walkthrough, see [Conversations](/docs/agent/core-concepts/conversations).
+本页是这两条通道的详尽参考，包括构建它们的工厂（`fetchLLM`、`restStorage`）、`Thread` 记录、解析提供商传输格式的内置**流式适配器**，以及转换消息结构的**消息格式**。面向任务的逐步讲解见[会话](/docs/agent/core-concepts/conversations)。
 
-## Import sources
+## 导入来源
 
-Everything on this page imports from `@openuidev/react-ui`: `AgentInterface`, `useNav`, the `fetchLLM` and `restStorage` factories, the adapter and storage types, the stream adapters, and the message formats.
+本页的所有内容都从 `@openuidev/react-ui` 导入：`AgentInterface`、`useNav`、`fetchLLM` 和 `restStorage` 工厂、适配器与存储类型、流式适配器，以及消息格式。
 
 ```ts
 // Factories + types
@@ -46,11 +46,11 @@ import {
 ```
 
 <Callout type="warn">
-  All seven stream adapters are **factory functions** — always call them with `()`. `streamAdapter:
-  openAIAdapter()` is correct; a bare `streamAdapter: openAIAdapter` is wrong.
+  全部 7 个流式适配器都是**工厂函数**——调用时务必带上 `()`。`streamAdapter:
+  openAIAdapter()` 是正确的；直接写 `streamAdapter: openAIAdapter` 是错误的。
 </Callout>
 
-## The two channels
+## 两条通道
 
 ```tsx
 import { AgentInterface } from "@openuidev/react-ui";
@@ -61,13 +61,13 @@ import { AgentInterface } from "@openuidev/react-ui";
 />;
 ```
 
-`llm` and `storage` are wholly separate. You can run a real LLM with ephemeral storage, or persistent storage with a placeholder LLM — they're configured and resolved independently.
+`llm` 和 `storage` 完全独立。你可以让真实 LLM 搭配临时存储，也可以让持久存储搭配占位 LLM——两者的配置和解析互不影响。
 
 ---
 
 ## `ChatLLM`
 
-The object `AgentInterface` calls when the user sends a message.
+用户发送消息时 `AgentInterface` 调用的对象。
 
 ```ts
 interface ChatLLM {
@@ -76,14 +76,14 @@ interface ChatLLM {
 }
 ```
 
-- **`send`** receives the current `threadId`, the full `messages` array, and an `AbortSignal` wired to the UI's stop/cancel control. It returns a streaming `Response` (a standard `fetch` `Response` whose body is a readable stream).
-- **`streamProtocol`** is the [stream adapter](#stream-adapters) that parses the returned `Response` body into the canonical AG-UI events the UI renders (`TEXT_MESSAGE_*`, `TOOL_CALL_START` / `TOOL_CALL_ARGS` / `TOOL_CALL_END`, `TOOL_CALL_RESULT`, `RUN_ERROR`).
+- **`send`** 接收当前的 `threadId`、完整的 `messages` 数组，以及连接到 UI 停止/取消控件的 `AbortSignal`。它返回一个流式 `Response`（body 为可读流的标准 `fetch` `Response`）。
+- **`streamProtocol`** 是[流式适配器](#流式适配器)，把返回的 `Response` body 解析为 UI 渲染的标准 AG-UI 事件（`TEXT_MESSAGE_*`、`TOOL_CALL_START` / `TOOL_CALL_ARGS` / `TOOL_CALL_END`、`TOOL_CALL_RESULT`、`RUN_ERROR`）。
 
-Most apps never construct a `ChatLLM` by hand — `fetchLLM` builds one for the common "POST to my route, parse the stream" case. Implement the interface directly only when you need to call `send` in a way `fetchLLM` doesn't cover (e.g. a non-`fetch` transport).
+大多数应用从不需要手动构造 `ChatLLM`——针对常见的“POST 到我的路由，解析流”场景，`fetchLLM` 会帮你构建一个。只有当你需要以 `fetchLLM` 未覆盖的方式调用 `send`（例如非 `fetch` 传输层）时，才需要直接实现该接口。
 
 ### `fetchLLM`
 
-Builds a `ChatLLM` that POSTs a JSON body to a URL and parses the streamed reply.
+构建一个 `ChatLLM`：向 URL POST 一个 JSON body，并解析流式返回的回复。
 
 ```ts
 function fetchLLM(options: {
@@ -96,16 +96,16 @@ function fetchLLM(options: {
 }): ChatLLM;
 ```
 
-| Option          | Type                      | Required | What it does                                                                                |
-| --------------- | ------------------------- | -------- | ------------------------------------------------------------------------------------------- |
-| `url`           | `string`                  | Yes      | The endpoint `fetchLLM` POSTs to (your own route — never the provider directly).            |
-| `streamAdapter` | `StreamProtocolAdapter`   | Yes      | Parses the streamed response into UI events. Becomes the `ChatLLM`'s `streamProtocol`.      |
-| `messageFormat` | `MessageFormat`           | No       | Converts outgoing `messages` to your provider's shape. Defaults to `identityMessageFormat`. |
-| `headers`       | `Record<string, string>`  | No       | Extra headers merged into every request (e.g. a session token). **Browser-visible.**        |
-| `fetch`         | `typeof fetch`            | No       | Override `fetch` (auth wrappers, instrumentation, tests).                                   |
-| `body`          | `Record<string, unknown>` | No       | Extra fields merged into the request body (e.g. `model`)                                    |
+| 选项            | 类型                      | 必填 | 作用                                                                                       |
+| --------------- | ------------------------- | ---- | ------------------------------------------------------------------------------------------ |
+| `url`           | `string`                  | 是   | `fetchLLM` POST 的目标端点（你自己的路由——绝不直接请求提供商）。                           |
+| `streamAdapter` | `StreamProtocolAdapter`   | 是   | 把流式响应解析为 UI 事件。将成为 `ChatLLM` 的 `streamProtocol`。                           |
+| `messageFormat` | `MessageFormat`           | 否   | 把发出的 `messages` 转换为提供商的结构。默认为 `identityMessageFormat`。                   |
+| `headers`       | `Record<string, string>`  | 否   | 合并进每个请求的额外 header（例如会话 token）。**浏览器端可见。**                          |
+| `fetch`         | `typeof fetch`            | 否   | 覆盖 `fetch`（鉴权包装、埋点、测试）。                                                     |
+| `body`          | `Record<string, unknown>` | 否   | 合并进请求 body 的额外字段（例如 `model`）                                                 |
 
-**Request body.** `fetchLLM` POSTs JSON `{ threadId, messages }`, where `messages` is run through `messageFormat.toApi`, and threads the `AbortSignal` from the UI:
+**请求 body。** `fetchLLM` POST 的 JSON 为 `{ threadId, messages }`，其中 `messages` 已经过 `messageFormat.toApi` 处理，并接入了来自 UI 的 `AbortSignal`：
 
 ```ts
 // Inside fetchLLM — shown for reference; you don't write this.
@@ -124,7 +124,7 @@ fetch(url, {
 });
 ```
 
-Your route receives this shape (destructure just the fields you need, e.g. `{ messages }`) and must return a streaming `Response`. `fetchLLM` runs that response through `streamAdapter`.
+你的路由会收到这个结构（只解构需要的字段即可，例如 `{ messages }`），并且必须返回一个流式 `Response`。`fetchLLM` 会把该响应交给 `streamAdapter` 处理。
 
 ```tsx
 import { fetchLLM, openAIReadableStreamAdapter, openAIMessageFormat } from "@openuidev/react-ui";
@@ -137,16 +137,15 @@ const llm = fetchLLM({
 ```
 
 <Callout type="warn">
-  `headers` are headers on the browser's request to *your* route. Use them for things like a session
-  token or CSRF token — never a provider API key. The provider key lives only in your server-side
-  route handler.
+  `headers` 是浏览器请求*你的*路由时携带的 header。用于会话 token 或 CSRF token 之类的
+  东西——绝不要放提供商 API 密钥。提供商密钥只应存在于你的服务端路由处理函数中。
 </Callout>
 
 ---
 
 ## `ChatStorage`
 
-The persistence channel. A `ChatStorage` is an object with a required `thread` member and an optional `artifact` member:
+持久化通道。`ChatStorage` 是一个对象，包含必需的 `thread` 成员和可选的 `artifact` 成员：
 
 ```ts
 interface ChatStorage {
@@ -155,14 +154,14 @@ interface ChatStorage {
 }
 ```
 
-- **`thread`** persists conversations — the thread list, message history, renames, and deletes.
-- **`artifact`** persists durable artifacts such as dashboards, data explorers, and apps, and powers the artifact browser. It is optional and independent of `thread`. See [`ArtifactStorage`](#artifactstorage-optional) below.
+- **`thread`** 持久化会话——线程列表、消息历史、重命名与删除。
+- **`artifact`** 持久化仪表盘、数据浏览器、应用等持久工件，并驱动工件浏览器。它是可选的，独立于 `thread`。见下文 [`ArtifactStorage`](#artifactstorage-optional)。
 
-Omit `storage` entirely and `AgentInterface` uses an internal in-memory store — fine for prototyping, but ephemeral.
+完全省略 `storage`，`AgentInterface` 就会使用内部内存存储——原型开发没问题，但数据是临时的。
 
 ### `ThreadStorage`
 
-The five methods that back thread management. Implement these and the default sidebar's thread list, "New chat" button, thread switching, and deletion all operate against your backend.
+支撑线程管理的五个方法。实现它们之后，默认侧边栏的线程列表、“新建聊天”按钮、线程切换与删除都会作用于你的后端。
 
 ```ts
 interface ThreadStorage {
@@ -174,15 +173,15 @@ interface ThreadStorage {
 }
 ```
 
-| Method                       | Returns                    | When `AgentInterface` calls it                                                          |
+| 方法                         | 返回值                     | `AgentInterface` 何时调用                                                               |
 | ---------------------------- | -------------------------- | --------------------------------------------------------------------------------------- |
-| `listThreads(cursor?)`       | `{ threads, nextCursor? }` | Populating the thread list; loading more when `nextCursor` exists and the user scrolls. |
-| `createThread(firstMessage)` | the new `Thread`           | The user sends the first message of a new chat.                                         |
-| `getMessages(threadId)`      | `Message[]`                | The user opens a thread.                                                                |
-| `updateThread(thread)`       | the updated `Thread`       | A thread changes (e.g. a rename).                                                       |
-| `deleteThread(id)`           | `void`                     | The user deletes a thread.                                                              |
+| `listThreads(cursor?)`       | `{ threads, nextCursor? }` | 填充线程列表；当存在 `nextCursor` 且用户滚动时加载更多。                                |
+| `createThread(firstMessage)` | 新的 `Thread`              | 用户发送新聊天的第一条消息。                                                            |
+| `getMessages(threadId)`      | `Message[]`                | 用户打开某个线程。                                                                      |
+| `updateThread(thread)`       | 更新后的 `Thread`          | 线程发生变化（例如重命名）。                                                            |
+| `deleteThread(id)`           | `void`                     | 用户删除某个线程。                                                                      |
 
-Implement these directly when your storage doesn't fit the REST shape `restStorage` expects — a different route layout, GraphQL, or a client-side store like IndexedDB:
+当你的存储不符合 `restStorage` 期望的 REST 形态时——比如不同的路由布局、GraphQL，或 IndexedDB 这类客户端存储——就直接实现这些方法：
 
 ```ts
 import type { ChatStorage } from "@openuidev/react-ui";
@@ -218,11 +217,11 @@ export const storage: ChatStorage = {
 };
 ```
 
-`restStorage` is itself just a `ChatStorage` built this way for the common REST case.
+`restStorage` 本身就是按这种方式为常见 REST 场景构建的一个 `ChatStorage`。
 
 ### `Thread`
 
-The thread record at the storage boundary.
+存储边界上的线程记录。
 
 ```ts
 type Thread = {
@@ -233,18 +232,18 @@ type Thread = {
 };
 ```
 
-| Field       | Type                 | Notes                                                                                         |
+| 字段        | 类型                 | 说明                                                                                          |
 | ----------- | -------------------- | --------------------------------------------------------------------------------------------- |
-| `id`        | `string`             | Stable thread identifier.                                                                     |
-| `title`     | `string`             | Shown in the sidebar thread list.                                                             |
-| `createdAt` | `string \| number`   | ISO string or epoch — used for ordering/display.                                              |
-| `isPending` | `boolean` (optional) | Marks a thread that's being created (e.g. optimistic insert before the create call resolves). |
+| `id`        | `string`             | 稳定的线程标识符。                                                                            |
+| `title`     | `string`             | 显示在侧边栏线程列表中。                                                                      |
+| `createdAt` | `string \| number`   | ISO 字符串或时间戳——用于排序与展示。                                                          |
+| `isPending` | `boolean`（可选）    | 标记正在创建中的线程（例如 create 调用返回前的乐观插入）。                                    |
 
 ---
 
 ## `restStorage`
 
-Builds a `ChatStorage` wired to a fixed set of REST endpoints under one `baseUrl`. The fastest path to durable history — you implement the endpoints, the factory does the wiring.
+构建一个连接到同一 `baseUrl` 下固定一组 REST 端点的 `ChatStorage`。这是获得持久历史的最快途径——端点由你实现，接线由工厂完成。
 
 ```ts
 function restStorage(options: {
@@ -255,12 +254,12 @@ function restStorage(options: {
 }): ChatStorage;
 ```
 
-| Option          | Type                     | Required | What it does                                                                      |
-| --------------- | ------------------------ | -------- | --------------------------------------------------------------------------------- |
-| `baseUrl`       | `string`                 | Yes      | Root path for the endpoints below (e.g. `/api/threads`).                          |
-| `messageFormat` | `MessageFormat`          | No       | Converts messages to/from your stored shape. Defaults to `identityMessageFormat`. |
-| `headers`       | `Record<string, string>` | No       | Sent on every request (e.g. a tenant or session header).                          |
-| `fetch`         | `typeof fetch`           | No       | Override `fetch` (auth, instrumentation, tests).                                  |
+| 选项            | 类型                     | 必填 | 作用                                                                              |
+| --------------- | ------------------------ | ---- | --------------------------------------------------------------------------------- |
+| `baseUrl`       | `string`                 | 是   | 下列端点的根路径（例如 `/api/threads`）。                                         |
+| `messageFormat` | `MessageFormat`          | 否   | 在消息与存储结构之间双向转换。默认为 `identityMessageFormat`。                    |
+| `headers`       | `Record<string, string>` | 否   | 随每个请求发送（例如租户或会话 header）。                                         |
+| `fetch`         | `typeof fetch`           | 否   | 覆盖 `fetch`（鉴权、埋点、测试）。                                                |
 
 ```tsx
 import { restStorage, openAIMessageFormat } from "@openuidev/react-ui";
@@ -272,38 +271,38 @@ const storage = restStorage({
 });
 ```
 
-### Endpoint contract
+### 端点约定
 
-Each `ThreadStorage` operation maps to exactly one HTTP call under `baseUrl`. The paths are literal — these are the exact five endpoints you implement.
+每个 `ThreadStorage` 操作恰好对应 `baseUrl` 下的一个 HTTP 调用。路径是字面量——这就是你要实现的五个端点，一字不差。
 
-| Operation     | Method   | Path                                                                 | Request body                                        | Response                                          |
-| ------------- | -------- | -------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------- |
-| List threads  | `GET`    | `{baseUrl}/get` — or `{baseUrl}/get?cursor={cursor}` when paginating | —                                                   | `{ threads: Thread[]; nextCursor?: string }`      |
-| Create thread | `POST`   | `{baseUrl}/create`                                                   | `{ messages: messageFormat.toApi([firstMessage]) }` | the new `Thread`                                  |
-| Get messages  | `GET`    | `{baseUrl}/get/{threadId}`                                           | —                                                   | `Message[]` (run through `messageFormat.fromApi`) |
-| Update thread | `PATCH`  | `{baseUrl}/update/{thread.id}`                                       | the `Thread`                                        | the updated `Thread`                              |
-| Delete thread | `DELETE` | `{baseUrl}/delete/{id}`                                              | —                                                   | —                                                 |
+| 操作     | 方法     | 路径                                                                 | 请求 body                                           | 响应                                              |
+| -------- | -------- | -------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------- |
+| 列出线程 | `GET`    | `{baseUrl}/get`——分页时为 `{baseUrl}/get?cursor={cursor}`            | —                                                   | `{ threads: Thread[]; nextCursor?: string }`      |
+| 创建线程 | `POST`   | `{baseUrl}/create`                                                   | `{ messages: messageFormat.toApi([firstMessage]) }` | 新的 `Thread`                                     |
+| 获取消息 | `GET`    | `{baseUrl}/get/{threadId}`                                           | —                                                   | `Message[]`（经过 `messageFormat.fromApi` 处理）  |
+| 更新线程 | `PATCH`  | `{baseUrl}/update/{thread.id}`                                       | 该 `Thread`                                         | 更新后的 `Thread`                                 |
+| 删除线程 | `DELETE` | `{baseUrl}/delete/{id}`                                              | —                                                   | —                                                 |
 
-With `baseUrl: "/api/threads"` the concrete paths are `/api/threads/get`, `/api/threads/create`, `/api/threads/get/{threadId}`, `/api/threads/update/{thread.id}`, and `/api/threads/delete/{id}`.
+当 `baseUrl: "/api/threads"` 时，具体路径为 `/api/threads/get`、`/api/threads/create`、`/api/threads/get/{threadId}`、`/api/threads/update/{thread.id}` 和 `/api/threads/delete/{id}`。
 
-### Message format application
+### 消息格式的应用时机
 
-`messageFormat` applies at exactly two points:
+`messageFormat` 恰好在两个时机生效：
 
-- **Create** — the request body's `messages` is `messageFormat.toApi([firstMessage])`.
-- **Get messages** — the `{baseUrl}/get/{threadId}` response is run through `messageFormat.fromApi` on the way back.
+- **创建**——请求 body 中的 `messages` 是 `messageFormat.toApi([firstMessage])` 的结果。
+- **获取消息**——`{baseUrl}/get/{threadId}` 的响应在返回途中经过 `messageFormat.fromApi` 处理。
 
-With the default `identityMessageFormat`, messages cross the wire as the canonical `Message` type unchanged. Pass a provider-specific format (e.g. `openAIMessageFormat`) when your backend stores messages in that provider's shape.
+使用默认的 `identityMessageFormat` 时，消息以标准 `Message` 类型原样传输。当后端按某个提供商的结构存储消息时，请传入该提供商专属的格式（例如 `openAIMessageFormat`）。
 
-### Error behavior
+### 错误行为
 
-`restStorage` throws a **descriptive error on any non-`ok` response** (HTTP status outside 200–299). A failing endpoint surfaces clearly rather than being silently swallowed, so a misconfigured route or a backend error propagates to your error boundary instead of leaving the UI in a stuck state.
+`restStorage` 在**任何非 `ok` 响应**（HTTP 状态码不在 200–299 之间）时都会抛出**带描述的错误**。失败的端点会清晰地暴露出来，而不是被默默吞掉；因此配置错误的路由或后端错误会传播到你的错误边界，而不是让 UI 卡死在某个状态。
 
 ---
 
 ## `ArtifactStorage` (optional)
 
-The optional `artifact` member of `ChatStorage`. Configure it to store durable artifacts and enable the artifact browser.
+`ChatStorage` 中可选的 `artifact` 成员。配置它即可存储持久工件并启用工件浏览器。
 
 ```ts
 interface ArtifactStorage {
@@ -330,11 +329,11 @@ interface Artifact extends ArtifactSummary {
 }
 ```
 
-- **`list`** — `name` and `type` filtering is **server-side**; the factory passes them through so your backend does the filtering. Paginated via `cursor` / `nextCursor`.
-- **`get`** — returns the full `Artifact`, including `content`.
-- **`update`** — persists an edit to an editable artifact's `content`; returns the updated summary.
+- **`list`**——`name` 和 `type` 的过滤是**服务端**完成的；工厂只是把它们透传，由你的后端执行过滤。通过 `cursor` / `nextCursor` 分页。
+- **`get`**——返回完整的 `Artifact`，包括 `content`。
+- **`update`**——把对可编辑工件 `content` 的修改持久化；返回更新后的摘要。
 
-Attach it alongside `thread`:
+把它与 `thread` 一起挂载：
 
 ```ts
 const storage: ChatStorage = {
@@ -345,9 +344,9 @@ const storage: ChatStorage = {
 
 ---
 
-## Stream adapters
+## 流式适配器
 
-A **stream adapter** parses the streamed `Response` your route returns into the AG-UI events the UI renders. There is one per response _wire format_. It's a factory returning a `StreamProtocolAdapter`:
+**流式适配器**把你路由返回的流式 `Response` 解析成 UI 渲染的 AG-UI 事件。每种响应_传输格式_对应一个适配器。它是一个工厂，返回 `StreamProtocolAdapter`：
 
 ```ts
 interface StreamProtocolAdapter {
@@ -355,30 +354,29 @@ interface StreamProtocolAdapter {
 }
 ```
 
-`fetchLLM` calls `parse` on the `Response` your route returns and consumes the yielded AG-UI events. All seven bundled adapters are factories you call to get an instance — `agUIAdapter()`, `openAIAdapter()`, `openAIReadableStreamAdapter()`, `openAIResponsesAdapter()`, `vercelAIAdapter()`, `langGraphAdapter()`, `eveAdapter()`; only `langGraphAdapter()` and `eveAdapter()` accept options.
+`fetchLLM` 会对你的路由返回的 `Response` 调用 `parse`，并消费产出的 AG-UI 事件。内置的 7 个适配器都是工厂，调用后获得实例——`agUIAdapter()`、`openAIAdapter()`、`openAIReadableStreamAdapter()`、`openAIResponsesAdapter()`、`vercelAIAdapter()`、`langGraphAdapter()`、`eveAdapter()`；其中只有 `langGraphAdapter()` 和 `eveAdapter()` 接受选项。
 
 <Callout type="info">
-  The line-oriented adapters log and skip malformed lines. `vercelAIAdapter()` delegates validation
-  to the Vercel AI SDK and rejects invalid UIMessage chunks. Provider-level failures should be
-  surfaced as a `RUN_ERROR` event (the OpenAI Responses, Vercel AI SDK, LangGraph, and Eve adapters
-  do this for their error events).
+  面向行的适配器会记录并跳过格式错误的行。`vercelAIAdapter()` 把校验委托给 Vercel AI SDK，
+  并拒绝无效的 UIMessage 块。提供商层面的失败应以 `RUN_ERROR` 事件呈现（OpenAI Responses、
+  Vercel AI SDK、LangGraph 和 Eve 适配器对各自的错误事件都是这样处理的）。
 </Callout>
 
-### Selection guide
+### 选择指南
 
-Start from your provider and how the route streams its reply. The stream adapter and message format are independent knobs — pick the adapter to match how your backend _streams_, and the format to match how it represents _stored_ messages — but they typically pair up as below.
+从你的提供商以及路由如何流式返回回复入手。流式适配器与消息格式是两个独立的旋钮——适配器要与后端_流式传输_的方式匹配，格式要与它_存储_消息的方式匹配——但通常按下面的方式搭配。
 
-| Your backend streams…                                                    | Stream adapter                  | Pair with message format          |
+| 你的后端流式返回…                                                        | 流式适配器                      | 搭配的消息格式                    |
 | ------------------------------------------------------------------------ | ------------------------------- | --------------------------------- |
-| OpenAI **Chat Completions** SSE (`data: {…}` lines)                      | `openAIAdapter()`               | `openAIMessageFormat`             |
-| OpenAI SDK `stream.toReadableStream()` (NDJSON, no `data:` prefix)       | `openAIReadableStreamAdapter()` | `openAIMessageFormat`             |
+| OpenAI **Chat Completions** SSE（`data: {…}` 行）                        | `openAIAdapter()`               | `openAIMessageFormat`             |
+| OpenAI SDK 的 `stream.toReadableStream()`（NDJSON，无 `data:` 前缀）     | `openAIReadableStreamAdapter()` | `openAIMessageFormat`             |
 | OpenAI **Responses / Conversations** API SSE                             | `openAIResponsesAdapter()`      | `openAIConversationMessageFormat` |
-| **Vercel AI SDK v6 or v7** UIMessage SSE (`toUIMessageStreamResponse()`) | `vercelAIAdapter()`             | `vercelAIMessageFormat`           |
-| **LangGraph** named-event SSE (`event: messages\ndata: …`)               | `langGraphAdapter()`            | `langGraphMessageFormat`          |
-| **Vercel Eve** session stream (NDJSON harness events)                    | `eveAdapter()`                  | — (Eve keeps the transcript)      |
-| Already AG-UI events (your route emits AG-UI SSE directly)               | `agUIAdapter()`                 | `identityMessageFormat` (default) |
+| **Vercel AI SDK v6 或 v7** UIMessage SSE（`toUIMessageStreamResponse()`） | `vercelAIAdapter()`            | `vercelAIMessageFormat`           |
+| **LangGraph** 具名事件 SSE（`event: messages\ndata: …`）                 | `langGraphAdapter()`            | `langGraphMessageFormat`          |
+| **Vercel Eve** 会话流（NDJSON harness 事件）                             | `eveAdapter()`                  | —（Eve 自行保留对话记录）         |
+| 已经是 AG-UI 事件（你的路由直接输出 AG-UI SSE）                          | `agUIAdapter()`                 | `identityMessageFormat`（默认）   |
 
-Wrapping Anthropic, or any provider with no bundled adapter? You have two paths: translate to AG-UI events server-side and use `agUIAdapter()`, or re-emit your provider's stream as OpenAI Completions SSE and use `openAIAdapter()`.
+要接 Anthropic，或任何没有内置适配器的提供商？你有两条路：在服务端转换为 AG-UI 事件再使用 `agUIAdapter()`；或者把提供商的流重新封装为 OpenAI Completions SSE 再使用 `openAIAdapter()`。
 
 ### `agUIAdapter`
 
@@ -388,8 +386,8 @@ import { agUIAdapter, fetchLLM } from "@openuidev/react-ui";
 const llm = fetchLLM({ url: "/api/chat", streamAdapter: agUIAdapter() });
 ```
 
-- **Wire shape:** Server-Sent Events whose `data:` payload is already a serialized AG-UI event (`data: {"type":"TEXT_MESSAGE_CONTENT",…}`). `[DONE]` sentinels and blank lines are ignored.
-- **When to use:** Your route does the provider translation itself and emits AG-UI events directly. This is the lowest-overhead option when you control the backend — no per-provider parsing in the browser. It pairs naturally with `identityMessageFormat`, since both sides already speak AG-UI.
+- **传输格式**：Server-Sent Events，其 `data:` 载荷本身就是序列化的 AG-UI 事件（`data: {"type":"TEXT_MESSAGE_CONTENT",…}`）。`[DONE]` 哨兵行与空行会被忽略。
+- **何时使用**：你的路由自己完成提供商转换、直接输出 AG-UI 事件。在后端由你掌控时这是开销最低的选项——浏览器端不需要按提供商解析。它与 `identityMessageFormat` 天然搭配，因为双方都已经在说 AG-UI。
 
 ### `openAIAdapter`
 
@@ -403,9 +401,9 @@ const llm = fetchLLM({
 });
 ```
 
-- **Wire shape:** OpenAI **Chat Completions** streaming SSE — the raw `data: {…}` chunk format from `chat.completions.create({ stream: true })` (each line is a `ChatCompletionChunk`).
-- **What it emits:** `TEXT_MESSAGE_START` on the first content/role delta, `TEXT_MESSAGE_CONTENT` per content delta, `TOOL_CALL_START` / `TOOL_CALL_ARGS` for streamed tool calls (indexed by `tool_calls[].index`), and end events driven by `finish_reason` (`stop` → `TEXT_MESSAGE_END`, `tool_calls` → `TOOL_CALL_END` for each open call).
-- **When to use:** Your route forwards the OpenAI Completions stream as-is (the most common OpenAI setup). Pair with `openAIMessageFormat`.
+- **传输格式**：OpenAI **Chat Completions** 流式 SSE——`chat.completions.create({ stream: true })` 返回的原始 `data: {…}` chunk 格式（每行是一个 `ChatCompletionChunk`）。
+- **发出的事件**：首个 content/role delta 时发出 `TEXT_MESSAGE_START`，每个 content delta 发出 `TEXT_MESSAGE_CONTENT`，流式工具调用发出 `TOOL_CALL_START` / `TOOL_CALL_ARGS`（按 `tool_calls[].index` 索引），结束事件由 `finish_reason` 驱动（`stop` → `TEXT_MESSAGE_END`，`tool_calls` → 为每个未闭合的调用发出 `TOOL_CALL_END`）。
+- **何时使用**：你的路由原样转发 OpenAI Completions 流（最常见的 OpenAI 配置）。与 `openAIMessageFormat` 搭配。
 
 ### `openAIReadableStreamAdapter`
 
@@ -419,13 +417,13 @@ const llm = fetchLLM({
 });
 ```
 
-- **Wire shape:** **NDJSON** — one JSON object per line with no `data:` SSE prefix. This is exactly what the OpenAI SDK's `Stream.toReadableStream()` produces.
-- **When to use:** Your route returns `stream.toReadableStream()` from the OpenAI SDK directly, instead of re-serializing it as SSE. Same Completions chunk semantics as `openAIAdapter()` (same emitted events), only the line framing differs — it buffers partial lines across chunks rather than splitting on `data: `. Pair with `openAIMessageFormat`.
+- **传输格式**：**NDJSON**——每行一个 JSON 对象，没有 `data:` SSE 前缀。这正是 OpenAI SDK 的 `Stream.toReadableStream()` 产出的格式。
+- **何时使用**：你的路由直接返回 OpenAI SDK 的 `stream.toReadableStream()`，而不是重新序列化成 SSE。与 `openAIAdapter()` 的 Completions chunk 语义相同（发出的事件也相同），只是行的分帧方式不同——它跨 chunk 缓冲不完整的行，而不是按 `data: ` 切分。与 `openAIMessageFormat` 搭配。
 
 <Callout type="info">
-  `openAIAdapter()` and `openAIReadableStreamAdapter()` read the same OpenAI chunk objects — they
-  differ only in framing (`data:` SSE vs. bare NDJSON lines). Match the one your route actually
-  writes; using the wrong one will fail to parse every line.
+  `openAIAdapter()` 与 `openAIReadableStreamAdapter()` 读取的是同样的 OpenAI chunk 对象——
+  差别只在分帧（`data:` SSE 与纯 NDJSON 行）。请与你的路由实际输出的格式匹配；用错了会
+  一行都解析不出来。
 </Callout>
 
 ### `openAIResponsesAdapter`
@@ -444,9 +442,9 @@ const llm = fetchLLM({
 });
 ```
 
-- **Wire shape:** OpenAI **Responses API** (and Conversations API) streaming SSE — the item-based `ResponseStreamEvent` stream from `responses.create({ stream: true })`.
-- **What it handles:** `response.output_item.added` (assistant message start, `function_call` start, and server-side `function_call_output` → `TOOL_CALL_RESULT`), `response.output_text.delta` / `.done` for text, `response.function_call_arguments.delta` / `.done` for tool-call arguments (mapping `item_id` → `call_id`), and `error` / `response.failed` → `RUN_ERROR`. Lifecycle/metadata events (`response.created`, `response.completed`, etc.) are ignored.
-- **When to use:** You call the newer Responses or Conversations API rather than Chat Completions. Pair with `openAIConversationMessageFormat`.
+- **传输格式**：OpenAI **Responses API**（以及 Conversations API）流式 SSE——`responses.create({ stream: true })` 返回的基于条目的 `ResponseStreamEvent` 流。
+- **处理的事件**：`response.output_item.added`（智能体消息开始、`function_call` 开始，以及服务端 `function_call_output` → `TOOL_CALL_RESULT`）、用于文本的 `response.output_text.delta` / `.done`、用于工具调用参数的 `response.function_call_arguments.delta` / `.done`（把 `item_id` 映射到 `call_id`），以及 `error` / `response.failed` → `RUN_ERROR`。生命周期/元数据事件（`response.created`、`response.completed` 等）会被忽略。
+- **何时使用**：你调用的是较新的 Responses 或 Conversations API，而非 Chat Completions。与 `openAIConversationMessageFormat` 搭配。
 
 ### `vercelAIAdapter`
 
@@ -460,15 +458,14 @@ const llm = fetchLLM({
 });
 ```
 
-- **Wire shape:** Vercel AI SDK v6 or v7 UIMessage SSE, as returned by `result.toUIMessageStreamResponse()`.
-- **What it handles:** streamed text, streamed or complete tool input, successful, failed, or denied tool output, and SDK error chunks. The adapter delegates SSE decoding and chunk validation to the Vercel AI SDK, then projects the validated chunks into AG-UI events.
-- **Current scope:** reasoning, sources, assistant files, custom data, metadata, and tool-approval-request chunks have no equivalent in the current AgentInterface stream processor and are ignored. Approval-gated tools therefore need a custom flow today. Provider-executed tool chunks (`providerExecuted: true`) are rejected because AG-UI cannot preserve their assistant-contained result semantics.
-- **When to use:** Your route uses Vercel AI SDK `streamText()` and returns its UIMessage stream response. Pair with `vercelAIMessageFormat` so the route receives `UIMessage[]` that can be passed to `convertToModelMessages()`.
+- **传输格式**：Vercel AI SDK v6 或 v7 的 UIMessage SSE，即 `result.toUIMessageStreamResponse()` 的返回。
+- **处理的内容**：流式文本、流式或完整的工具输入、成功/失败/被拒绝的工具输出，以及 SDK 错误块。适配器把 SSE 解码和 chunk 校验委托给 Vercel AI SDK，然后把校验通过的 chunk 投影为 AG-UI 事件。
+- **当前范围**：reasoning、sources、assistant files、custom data、metadata 和工具审批请求块在当前 AgentInterface 流处理器中没有对应物，会被忽略。因此需要审批的工具目前要走自定义流程。提供商执行的 tool 块（`providerExecuted: true`）会被拒绝，因为 AG-UI 无法保留其结果包含在智能体消息中的语义。
+- **何时使用**：你的路由使用 Vercel AI SDK 的 `streamText()` 并返回其 UIMessage 流响应。与 `vercelAIMessageFormat` 搭配，这样路由收到的 `UIMessage[]` 可以直接传给 `convertToModelMessages()`。
 
 <Callout type="info">
-  Install `ai` (v6 or v7) alongside `@openuidev/react-ui` or `@openuidev/react-headless` when using
-  this integration. It is an optional peer dependency, so apps using other adapters do not need the
-  Vercel AI SDK.
+  使用该集成时，请在 `@openuidev/react-ui` 或 `@openuidev/react-headless` 旁边安装 `ai`
+  （v6 或 v7）。它是可选的 peer dependency，所以使用其他适配器的应用不需要 Vercel AI SDK。
 </Callout>
 
 ### `langGraphAdapter`
@@ -488,11 +485,11 @@ const llm = fetchLLM({
 });
 ```
 
-- **Wire shape:** LangGraph **named-event** SSE — `event: <type>\ndata: <json>\n\n` blocks, in the `messages` stream mode. Handles the `messages`, `metadata`, `updates`, `error`, and `end` event types; other event types (`values`, `debug`, `tasks`, `checkpoints`, `custom`) are ignored.
-- **What it handles:** AI message chunks → `TEXT_MESSAGE_*`; both streamed (`tool_call_chunks`) and complete (`tool_calls`) tool calls → `TOOL_CALL_*`; `error` events → `RUN_ERROR`. It closes out any open message/tool calls on the `end` event (or at stream end if no `end` arrives).
-- **Options** (`LangGraphAdapterOptions`):
-  - `onInterrupt?: (interrupt: unknown) => void` — invoked with the `__interrupt__` payload when a LangGraph interrupt surfaces in an `updates` event. `eveAdapter()` is the other adapter that takes options.
-- **When to use:** Your backend streams from a LangGraph deployment. Pair with `langGraphMessageFormat`.
+- **传输格式**：LangGraph **具名事件** SSE——`event: <type>\ndata: <json>\n\n` 块，位于 `messages` 流模式。处理 `messages`、`metadata`、`updates`、`error` 和 `end` 事件类型；其他事件类型（`values`、`debug`、`tasks`、`checkpoints`、`custom`）会被忽略。
+- **处理的内容**：AI 消息块 → `TEXT_MESSAGE_*`；流式（`tool_call_chunks`）与完整（`tool_calls`）的工具调用都 → `TOOL_CALL_*`；`error` 事件 → `RUN_ERROR`。它会在 `end` 事件（若未收到 `end` 则在流结束时）闭合所有未完成的消息/工具调用。
+- **选项**（`LangGraphAdapterOptions`）：
+  - `onInterrupt?: (interrupt: unknown) => void`——当 LangGraph 中断出现在 `updates` 事件中时，以 `__interrupt__` 载荷调用。`eveAdapter()` 是另一个接受选项的适配器。
+- **何时使用**：你的后端从 LangGraph 部署流式读取。与 `langGraphMessageFormat` 搭配。
 
 ### `eveAdapter`
 
@@ -507,32 +504,32 @@ const llm: ChatLLM = {
 };
 ```
 
-- **Wire shape:** Vercel Eve's newline-delimited JSON session stream (`GET /eve/v1/session/:id/stream`) — one harness event per line, no `data:` prefix.
-- **What it handles:** `actions.requested` → `TOOL_CALL_START` / `TOOL_CALL_ARGS` / `TOOL_CALL_END`; `action.result` → `TOOL_CALL_RESULT`; `message.appended` → `TEXT_MESSAGE_CONTENT` (with `message.completed` as the fallback for steps that streamed no deltas); `input.requested` → a `CUSTOM` event named `eve.input.requested` (exported as `EVE_INPUT_REQUESTED_EVENT`); `turn.failed` / `session.failed` → `RUN_ERROR`. Tool calls and text share one assistant message id. Parsing stops at the turn boundary (`session.completed`, `session.waiting`, `session.failed`).
-- **Options** (`EveAdapterOptions`):
-  - `onEvent?: (event: EveStreamEvent) => void` — receives every raw Eve event before translation, including types the adapter does not map (`session.started`, `reasoning.appended`, …).
-- **When to use:** Your browser talks to an Eve session directly (or through a same-origin proxy such as `withEve()`) and you want Eve's turns rendered by `AgentInterface`. Eve keeps the conversation server-side, so there is no paired message format: `send` delivers only the latest user turn and returns the session stream. See [Vercel Eve](/docs/build-agents/frameworks/vercel-eve) for the complete bridge.
+- **传输格式**：Vercel Eve 的换行分隔 JSON 会话流（`GET /eve/v1/session/:id/stream`）——每行一个 harness 事件，没有 `data:` 前缀。
+- **处理的事件**：`actions.requested` → `TOOL_CALL_START` / `TOOL_CALL_ARGS` / `TOOL_CALL_END`；`action.result` → `TOOL_CALL_RESULT`；`message.appended` → `TEXT_MESSAGE_CONTENT`（未流出任何 delta 的步骤以 `message.completed` 兜底）；`input.requested` → 名为 `eve.input.requested` 的 `CUSTOM` 事件（导出为 `EVE_INPUT_REQUESTED_EVENT`）；`turn.failed` / `session.failed` → `RUN_ERROR`。工具调用与文本共享同一个智能体消息 id。解析在轮次边界（`session.completed`、`session.waiting`、`session.failed`）停止。
+- **选项**（`EveAdapterOptions`）：
+  - `onEvent?: (event: EveStreamEvent) => void`——在转换之前接收每个原始 Eve 事件，包括适配器不映射的类型（`session.started`、`reasoning.appended` 等）。
+- **何时使用**：你的浏览器直接与 Eve 会话通信（或通过 `withEve()` 这类同源代理），并希望由 `AgentInterface` 渲染 Eve 的轮次。Eve 把会话保存在服务端，因此没有配套的消息格式：`send` 只发送最新的用户轮次并返回会话流。完整桥接见 [Vercel Eve](/docs/build-agents/frameworks/vercel-eve)。
 
-### AG-UI event vocabulary
+### AG-UI 事件词汇表
 
-Every stream adapter normalizes its provider's stream into the same set of **AG-UI events** — the agent↔UI event protocol OpenUI streams internally (from the `@ag-ui/core` package). These events progressively build the assistant message as they arrive.
+每个流式适配器都把其提供商的流规范化为同一组 **AG-UI 事件**——OpenUI 内部流式使用的智能体↔UI 事件协议（来自 `@ag-ui/core` 包）。这些事件随到达逐步构建智能体消息。
 
-| Event                  | Role                                                                  |
+| 事件                   | 作用                                                                  |
 | ---------------------- | --------------------------------------------------------------------- |
-| `TEXT_MESSAGE_START`   | Begins an assistant text message.                                     |
-| `TEXT_MESSAGE_CONTENT` | Appends a chunk of text to the in-progress message.                   |
-| `TEXT_MESSAGE_END`     | Closes the assistant text message.                                    |
-| `TOOL_CALL_START`      | Begins a tool call (carries the tool name / call id).                 |
-| `TOOL_CALL_ARGS`       | Appends a chunk of the tool call's streamed arguments.                |
-| `TOOL_CALL_END`        | Closes the tool call's arguments.                                     |
-| `TOOL_CALL_RESULT`     | Carries the result of a server-executed tool call.                    |
-| `RUN_ERROR`            | Signals a provider/run-level failure; surfaces as an error in the UI. |
+| `TEXT_MESSAGE_START`   | 开始一条智能体文本消息。                                              |
+| `TEXT_MESSAGE_CONTENT` | 向进行中的消息追加一段文本。                                          |
+| `TEXT_MESSAGE_END`     | 结束智能体文本消息。                                                  |
+| `TOOL_CALL_START`      | 开始一个工具调用（携带工具名 / call id）。                            |
+| `TOOL_CALL_ARGS`       | 追加一段流式传输的工具调用参数。                                      |
+| `TOOL_CALL_END`        | 结束工具调用的参数。                                                  |
+| `TOOL_CALL_RESULT`     | 携带服务端执行的工具调用的结果。                                      |
+| `RUN_ERROR`            | 表示提供商/运行层失败；在 UI 中以错误形式呈现。                       |
 
 ---
 
-## Message formats
+## 消息格式
 
-A **message format** converts between the canonical `Message` type at the boundary and your provider's message shape, in both directions. There is one per provider _message shape_:
+**消息格式**在边界处的标准 `Message` 类型与你的提供商的消息结构之间做双向转换。每种提供商_消息结构_对应一个格式：
 
 ```ts
 interface MessageFormat {
@@ -543,14 +540,14 @@ interface MessageFormat {
 }
 ```
 
-Both methods operate on **arrays**, so formats where one canonical message maps to several provider items (e.g. the Responses API, where tool calls are sibling items of the assistant message) work the same as 1-to-1 formats.
+两个方法都操作**数组**，因此一个标准消息映射到多个提供商条目的格式（例如 Responses API 中工具调用是智能体消息的兄弟条目）与一对一格式行为一致。
 
-Where formats are used:
+消息格式的使用位置：
 
-- **`fetchLLM`** runs `messageFormat.toApi(messages)` on the outgoing request body. (The reply is parsed by the _stream adapter_, not the message format.)
-- **`restStorage`** uses `toApi` when creating a thread and `fromApi` when loading a thread's messages — so the same format keeps your stored history and your live requests consistent.
+- **`fetchLLM`** 对发出的请求 body 执行 `messageFormat.toApi(messages)`。（回复由_流式适配器_解析，而不是消息格式。）
+- **`restStorage`** 在创建线程时用 `toApi`，在加载线程消息时用 `fromApi`——因此同一个格式能保证存储的历史与实时请求一致。
 
-If you omit `messageFormat`, both default to `identityMessageFormat`.
+省略 `messageFormat` 时，两者默认都是 `identityMessageFormat`。
 
 ### `identityMessageFormat` (default)
 
@@ -558,8 +555,8 @@ If you omit `messageFormat`, both default to `identityMessageFormat`.
 import { identityMessageFormat } from "@openuidev/react-ui";
 ```
 
-- **Conversion:** none — messages pass through as-is in canonical AG-UI form (`toApi` returns the array unchanged; `fromApi` casts it back to `Message[]`).
-- **When to use:** Your backend already speaks the canonical `Message` shape. This is the default, so you can simply omit `messageFormat`. Natural partner for `agUIAdapter()`.
+- **转换**：无——消息以标准 AG-UI 形式原样通过（`toApi` 原样返回数组；`fromApi` 把它断言回 `Message[]`）。
+- **何时使用**：你的后端已经使用标准 `Message` 结构。这是默认值，直接省略 `messageFormat` 即可。与 `agUIAdapter()` 是天然搭档。
 
 ### `openAIMessageFormat`
 
@@ -567,9 +564,9 @@ import { identityMessageFormat } from "@openuidev/react-ui";
 import { openAIMessageFormat } from "@openuidev/react-ui";
 ```
 
-- **Shape:** OpenAI **Chat Completions** messages (`ChatCompletionMessageParam[]`). 1-to-1: each canonical message becomes exactly one Completions message and vice versa.
-- **Conversions:** strips/regenerates `id`; `toolCalls` ↔ `tool_calls`; `toolCallId` ↔ `tool_call_id`; multipart user `content` ↔ OpenAI content parts (binary parts become `image_url`). `reasoning`/`activity` messages have no Completions equivalent and map to an empty `system` message outbound.
-- **When to use:** Pair with `openAIAdapter()` or `openAIReadableStreamAdapter()`.
+- **结构**：OpenAI **Chat Completions** 消息（`ChatCompletionMessageParam[]`）。一对一：每条标准消息恰好变成一条 Completions 消息，反之亦然。
+- **转换内容**：去除/重新生成 `id`；`toolCalls` ↔ `tool_calls`；`toolCallId` ↔ `tool_call_id`；多部分用户 `content` ↔ OpenAI content parts（二进制部分变成 `image_url`）。`reasoning`/`activity` 消息没有 Completions 对应物，出站时映射为空的 `system` 消息。
+- **何时使用**：与 `openAIAdapter()` 或 `openAIReadableStreamAdapter()` 搭配。
 
 ### `openAIConversationMessageFormat`
 
@@ -577,9 +574,9 @@ import { openAIMessageFormat } from "@openuidev/react-ui";
 import { openAIConversationMessageFormat } from "@openuidev/react-ui";
 ```
 
-- **Shape:** OpenAI's item-based format for the **Responses API** and **Conversations API**. `toApi` returns `ResponseInputItem[]` (accepted by both `responses.create({ input })` and `conversations.items.create({ items })`); `fromApi` reads `ConversationItem[]` / `ResponseItem[]`.
-- **Conversions:** assistant messages are _flattened_ into sibling items — a text `message` plus one `function_call` item per tool call; tool results become `function_call_output` items. Inbound, adjacent assistant `message` + `function_call` items are regrouped into one `AssistantMessage`, and Conversations-specific content parts (`reasoning_text`, `summary_text`, `refusal`, …) are folded into text.
-- **When to use:** Pair with `openAIResponsesAdapter()`.
+- **结构**：OpenAI 为 **Responses API** 和 **Conversations API** 设计的基于条目的格式。`toApi` 返回 `ResponseInputItem[]`（`responses.create({ input })` 和 `conversations.items.create({ items })` 都接受）；`fromApi` 读取 `ConversationItem[]` / `ResponseItem[]`。
+- **转换内容**：智能体消息被_摊平_为兄弟条目——一条文本 `message` 加上每个工具调用一个 `function_call` 条目；工具结果变成 `function_call_output` 条目。入站时，相邻的智能体 `message` + `function_call` 条目会重新组合为一条 `AssistantMessage`，Conversations 特有的 content parts（`reasoning_text`、`summary_text`、`refusal` 等）会被并入文本。
+- **何时使用**：与 `openAIResponsesAdapter()` 搭配。
 
 ### `vercelAIMessageFormat`
 
@@ -587,10 +584,10 @@ import { openAIConversationMessageFormat } from "@openuidev/react-ui";
 import { vercelAIMessageFormat } from "@openuidev/react-ui";
 ```
 
-- **Shape:** Vercel AI SDK v6 or v7 `UIMessage[]`, whose content is represented as typed `parts`.
-- **Conversions:** text and file inputs become UIMessage parts; AG-UI tool calls become `dynamic-tool` parts; separate AG-UI tool-result messages are folded into the matching tool part as an available or errored output. Inbound conversion accepts both `dynamic-tool` and statically named `tool-*` parts and expands completed outputs back into separate tool messages. (`developer` maps to `system`.)
-- **Unsupported and lossy fields:** this integration does not currently preserve reasoning, sources, custom data, assistant files, or approvals when converting stored messages. Provider-executed tool parts (`providerExecuted: true`) are rejected rather than converted; other provider metadata is not preserved.
-- **When to use:** Pair with `vercelAIAdapter()` and pass the received messages to Vercel AI SDK's `convertToModelMessages()` in your route.
+- **结构**：Vercel AI SDK v6 或 v7 的 `UIMessage[]`，其内容以带类型的 `parts` 表示。
+- **转换内容**：文本与文件输入变成 UIMessage parts；AG-UI 工具调用变成 `dynamic-tool` parts；独立的 AG-UI 工具结果消息会并入对应的 tool part，作为可用或出错输出。入站转换同时接受 `dynamic-tool` 和静态命名的 `tool-*` parts，并把已完成输出重新展开为独立的工具消息。（`developer` 映射为 `system`。）
+- **不支持与有损字段**：该集成目前在转换已存储消息时不保留 reasoning、sources、custom data、assistant files 和 approvals。提供商执行的 tool parts（`providerExecuted: true`）会被拒绝而非转换；其他提供商元数据不保留。
+- **何时使用**：与 `vercelAIAdapter()` 搭配，并在路由中把收到的消息传给 Vercel AI SDK 的 `convertToModelMessages()`。
 
 ### `langGraphMessageFormat`
 
@@ -598,21 +595,21 @@ import { vercelAIMessageFormat } from "@openuidev/react-ui";
 import { langGraphMessageFormat } from "@openuidev/react-ui";
 ```
 
-- **Shape:** LangChain-style messages as used by LangGraph's thread-state API — discriminated by `type` (`"human"`, `"ai"`, `"tool"`, `"system"`) rather than `role`, with snake_case fields.
-- **Conversions:** `role` ↔ `type` (`user` ↔ `human`, `assistant` ↔ `ai`); tool-call `arguments` JSON string ↔ args object; `toolCallId` ↔ `tool_call_id`; missing `id` is generated inbound. (`developer` maps to `system`.)
-- **When to use:** Pair with `langGraphAdapter()`.
+- **结构**：LangGraph 线程状态 API 使用的 LangChain 风格消息——用 `type`（`"human"`、`"ai"`、`"tool"`、`"system"`）而非 `role` 区分，字段为 snake_case。
+- **转换内容**：`role` ↔ `type`（`user` ↔ `human`，`assistant` ↔ `ai`）；工具调用 `arguments` JSON 字符串 ↔ args 对象；`toolCallId` ↔ `tool_call_id`；缺失的 `id` 在入站时生成。（`developer` 映射为 `system`。）
+- **何时使用**：与 `langGraphAdapter()` 搭配。
 
 ---
 
-## Related
+## 相关内容
 
 <Cards>
-  <Card title="AgentInterface props" href="/docs/agent/reference/agentinterface-props">
-    Where llm and storage are passed.
+  <Card title="AgentInterface 的 Props" href="/docs/agent/reference/agentinterface-props">
+    llm 和 storage 在这里传入。
   </Card>
-  <Card title="Conversations" href="/docs/agent/core-concepts/conversations">
-    How threads, messages, and persistence fit together.
+  <Card title="会话" href="/docs/agent/core-concepts/conversations">
+    线程、消息与持久化如何协同工作。
   </Card>
 </Cards>
 
-See all [integrations](/docs/integrations).
+查看全部[集成](/docs/integrations)。

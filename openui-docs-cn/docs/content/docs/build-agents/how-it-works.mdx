@@ -1,31 +1,31 @@
 ---
-title: How it works
-description: What happens in one turn of an agent that responds with OpenUI Lang.
+title: 工作原理
+description: 以 OpenUI Lang 响应的智能体在一轮对话中发生了什么。
 ---
 
 import { AgentTurnDiagram } from "@/components/agent-turn-diagram";
 
-An OpenUI agent is a regular agent with one change: it writes its responses in OpenUI Lang instead of Markdown. Everything else, from the agent loop and tools to the transport and the chat UI, stays the way it was.
+OpenUI 智能体就是一个普通智能体，只有一处改动：它用 OpenUI Lang 而不是 Markdown 来编写响应。其余一切——从智能体循环、工具到传输层和聊天界面——都保持原样。
 
-## One turn, end to end
+## 一轮对话的完整流程
 
 <AgentTurnDiagram />
 
-1. **The user sends a message.** The chat UI sends the conversation to the agent backend, as it would for any agent.
-2. **The agent prompts the model.** Its system prompt includes instructions generated from your component library, so the model knows which components exist and how to write OpenUI Lang. See [Set up UI generation](/docs/build-agents/ui-generation).
-3. **The model calls tools if it needs data.** The agent runs them and returns the results, exactly as before. See [Tools](/docs/build-agents/tools).
-4. **The model streams OpenUI Lang.** Instead of a Markdown answer, it writes OpenUI Lang that composes your components:
+1. **用户发送一条消息。** 聊天界面把会话发给智能体后端，与对接任何智能体时一样。
+2. **智能体调用模型。** 它的系统提示词（system prompt）包含由你的组件库生成的指令，模型因此知道有哪些组件、以及如何编写 OpenUI Lang。参见[配置 UI 生成](/docs/build-agents/ui-generation)。
+3. **模型在需要数据时调用工具。** 智能体执行工具并返回结果，与之前完全一样。参见[工具](/docs/build-agents/tools)。
+4. **模型流式输出 OpenUI Lang。** 它写出的不是 Markdown 答案，而是组合你组件的 OpenUI Lang：
 
    ```text
    root = Stack([CardHeader("Q3 revenue", "Up 18% on Q2"), chart])
    chart = BarChart(["Jul", "Aug", "Sep"], [Series("Revenue", [380, 410, 440])])
    ```
 
-5. **The chat UI renders it.** The chat UI passes the accumulated text to the OpenUI renderer, which draws each component as soon as its line arrives. The renderer uses the same component library as the agent's prompt, so every component the agent writes is one the chat UI can draw.
-6. **The user interacts.** The chat UI sends user interactions in the generated interface, such as button clicks, follow-ups, and form submissions, back to the agent as a new user turn, and the loop continues. See [Conversation history](/docs/build-agents/conversation-history).
+5. **聊天界面将其渲染。** 聊天界面把累积的文本交给 OpenUI 渲染器（renderer），渲染器在某一行文本到达时立即绘制对应组件。渲染器与智能体提示词使用同一套组件库，所以智能体写出的每个组件都是聊天界面能绘制的。
+6. **用户进行交互。** 聊天界面把生成界面中的用户交互——例如按钮点击、追问和表单提交——作为新的用户轮次回传给智能体，循环继续。参见[会话历史](/docs/build-agents/conversation-history)。
 
-## Where Gateway fits
+## Gateway 在其中的位置
 
-Models occasionally write invalid OpenUI Lang, such as an unknown component or a missing required prop. [Gateway](/docs/gateway) sits between the agent and the model provider: it corrects invalid output as it streams and fails over to another provider when one is unavailable. It's OpenAI-compatible, so most agent frameworks can use it by changing the base URL.
+模型偶尔会写出无效的 OpenUI Lang，比如未知组件或缺少必填属性。[Gateway](/docs/gateway) 位于智能体与模型提供商之间：它在流式输出时修正无效内容，并在某个提供商不可用时切换到其他提供商。它兼容 OpenAI 接口，大多数智能体框架只需修改 base URL 就能使用。
 
-To keep calling your provider directly, repair responses with [Autofix](/docs/autofix) instead. Gateway is optional either way: the turn above works the same without it.
+如果想继续直接调用你的提供商，可以改用 [Autofix](/docs/autofix) 修复响应。无论哪种方式，Gateway 都是可选的：上面这一轮对话在没有它时也照常工作。

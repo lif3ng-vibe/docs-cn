@@ -1,15 +1,15 @@
 ---
 title: CopilotKit
-description: Render OpenUI Lang in an existing CopilotKit chat.
+description: 在现有的 CopilotKit 聊天中渲染 OpenUI Lang。
 ---
 
-This guide assumes the application already has a working [CopilotKit](https://docs.copilotkit.ai) chat built with `CopilotChat`, and that its agent responds with OpenUI Lang. If it doesn't yet, follow [Set up UI generation](/docs/build-agents/ui-generation) first.
+本指南假设应用已经有一个用 `CopilotChat` 构建且能正常工作的 [CopilotKit](https://docs.copilotkit.ai) 聊天，并且它的智能体以 OpenUI Lang 响应。如果还没有，请先阅读[配置 UI 生成](/docs/build-agents/ui-generation)。
 
-The change is in one place: CopilotKit's [`assistantMessage.markdownRenderer`](https://docs.copilotkit.ai/custom-look-and-feel/slots#assistantmessage-sub-slots) slot. The chat, agent, and runtime stay the same.
+改动只集中在一处：CopilotKit 的 [`assistantMessage.markdownRenderer`](https://docs.copilotkit.ai/custom-look-and-feel/slots#assistantmessage-sub-slots) 插槽。聊天、智能体和运行时都保持不变。
 
-## Install
+## 安装
 
-Skip this step if the chat UI and the backend share a package and you already installed these in [Set up UI generation](/docs/build-agents/ui-generation#1-install-the-packages).
+如果聊天界面与后端共用一个包，而且你在[配置 UI 生成](/docs/build-agents/ui-generation#1-安装依赖包)时已经装过这些依赖，可以跳过这一步。
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm add @openuidev/react-lang @openuidev/react-ui
@@ -27,19 +27,19 @@ yarn add @openuidev/react-lang @openuidev/react-ui
 npm install @openuidev/react-lang @openuidev/react-ui
 ```
 
-`@openuidev/react-lang` renders OpenUI Lang. `@openuidev/react-ui` provides the built-in component library and its styles; if the agent uses only your own components, skip it and the styles import below.
+`@openuidev/react-lang` 负责渲染 OpenUI Lang。`@openuidev/react-ui` 提供内置组件库及其样式；如果智能体只用你自己的组件，可以跳过它和下面的样式导入。
 
-When using the built-in library, import its styles once, from the application's global stylesheet:
+使用内置库时，在应用的全局样式表中导入一次它的样式：
 
 ```css title="app/globals.css"
 @import "@openuidev/react-ui/styles/index.css";
 ```
 
-The examples below import `library` from `src/lib/openui.tsx`, the file created in [Set up UI generation](/docs/build-agents/ui-generation#2-define-a-component-library). If the chat UI lives in a separate package, define the same library there so it renders every component the agent can write.
+下面的示例从 `src/lib/openui.tsx` 导入 `library`，也就是[配置 UI 生成](/docs/build-agents/ui-generation#2-定义组件库)中创建的那个文件。如果聊天界面在单独的包里，就在那边定义同一个组件库，确保它能渲染智能体写出的每个组件。
 
-## Render OpenUI Lang
+## 渲染 OpenUI Lang
 
-Pass the OpenUI renderer as the assistant message's Markdown renderer:
+把 OpenUI 渲染器（renderer）作为助手消息的 Markdown 渲染器传入：
 
 ```tsx title="src/components/chat.tsx"
 "use client";
@@ -65,18 +65,18 @@ export function Chat() {
 }
 ```
 
-`content` is the accumulated response supplied by CopilotKit. The renderer re-parses it as it grows, so the interface builds up while the response streams.
+`content` 是 CopilotKit 提供的已累积响应。渲染器会随着文本增长重新解析，所以界面在响应流式输出的过程中逐步成形。
 
-See [The Renderer](/docs/openui-lang/renderer) for all of its props, including error handling.
+它的全部属性（包括错误处理）见[渲染器](/docs/openui-lang/renderer)。
 
-## Handle actions
+## 处理操作
 
-Buttons, follow-ups, and forms in a generated interface report clicks through the renderer's `onAction` callback. Without it, they do nothing. Handle the two built-in action types:
+生成界面中的按钮、追问和表单通过渲染器的 `onAction` 回调上报点击。不处理的话，它们不会有任何反应。需要处理这两种内置操作类型：
 
-- `continue_conversation`: send a new user turn. Include the form values so the model knows what the user entered, as described in [Conversation history](/docs/build-agents/conversation-history#user-actions).
-- `open_url`: open `event.params.url` in a new tab.
+- `continue_conversation`：发送一个新的用户轮次。要带上表单值，让模型知道用户填了什么，详见[会话历史](/docs/build-agents/conversation-history#用户操作)。
+- `open_url`：在新标签页打开 `event.params.url`。
 
-Add the user turn to the agent and run it, as described in CopilotKit's [programmatic control](https://docs.copilotkit.ai/programmatic-control) guide:
+把用户轮次交给智能体并运行，方法见 CopilotKit 的[程序化控制](https://docs.copilotkit.ai/programmatic-control)指南：
 
 ```tsx title="src/components/chat.tsx"
 "use client";
@@ -120,4 +120,4 @@ export function Chat() {
 }
 ```
 
-`copilotkit.runAgent` is the same entry point `CopilotChat` uses when the user sends a message, so the new turn streams into the chat as usual.
+`copilotkit.runAgent` 与用户发送消息时 `CopilotChat` 使用的入口相同，所以新轮次会照常流式进入聊天。

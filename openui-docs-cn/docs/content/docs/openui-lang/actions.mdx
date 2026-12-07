@@ -42,7 +42,7 @@ saveBtn = Button("Save", onSave)
 | `@Set($var, value)`                | 设置一个 `$variable`。`value` 在动作执行时求值。                                                                   |
 | `@Reset($a, $b, ...)`              | 将 `$variables` 恢复为声明时的默认值。                                                                             |
 | `@Run(ref)`                        | 执行一个 `Mutation`，或重新拉取一个 `Query`。变更失败会阻止其后的动作执行。                                         |
-| `@Name(...)`                       | 来自你的库的[自定义动作](#custom-actions)。发送一个 `type: "Name"` 的事件。                                         |
+| `@Name(...)`                       | 来自你的库的[自定义动作](#自定义动作)。发送一个 `type: "Name"` 的事件。                                         |
 
 渲染器自己执行 `@Set`、`@Reset` 和 `@Run`；`@ToAssistant`、`@OpenUrl` 和自定义动作则以事件的形式到达你的应用。
 
@@ -64,7 +64,7 @@ approveBtn = Button("Approve", @ToAssistant("Approve this order", {orderId: 42})
 }
 ```
 
-不传上下文或传 `null` 时，`params` 为 `{}`。上下文如何到达模型由宿主决定。`@openuidev/react-ui` 的聊天界面会把它追加到存储的用户消息（user turn）中，位于表单状态之后。参见 [消息协议](/docs/openui-lang/message-protocol#the-react-ui-chat-format)。
+不传上下文或传 `null` 时，`params` 为 `{}`。上下文如何到达模型由宿主决定。`@openuidev/react-ui` 的聊天界面会把它追加到存储的用户消息（user turn）中，位于表单状态之后。参见 [消息协议](/docs/openui-lang/message-protocol#react-ui-聊天格式)。
 
 ## 自定义动作
 
@@ -154,7 +154,7 @@ root = Button("Copy order ID", @CopyToClipboard("ORD-1042"))
 | `description` | 显示在提示词中签名旁边。                                                     |
 | `params`      | 一个 `z.object(...)`。键的顺序就是参数的位置顺序。                           |
 
-`defineAction` 返回带有 `.ref` 的定义，用于[只接受部分动作的槽位](#slots-that-take-only-some-actions)。
+`defineAction` 返回带有 `.ref` 的定义，用于[只接受部分动作的槽位](#只接受部分动作的槽位)。
 
 ### 在程序中使用
 
@@ -185,7 +185,7 @@ copyAndClose = Button("Copy and close", Action([@CopyToClipboard(order.id), @Set
 
 ### 组件中的动作 prop
 
-用 `action()` 声明接收动作的 prop，就像[定义动作](#define-an-action)中的 `Button` 那样：`action: action().optional()`。
+用 `action()` 声明接收动作的 prop，就像[定义动作](#定义动作)中的 `Button` 那样：`action: action().optional()`。
 
 在运行时，该 prop 保存一份已求值的执行计划 `{ steps: [...] }`，每个动作对应一项。把它传给 `triggerAction(label, formName, action)`，后者按顺序执行动作并把事件发送给 `onAction`。当该 prop 为空时，`triggerAction(label)` 会发送一个以 label 为消息的 `continue_conversation` 事件。
 
@@ -223,7 +223,7 @@ const ShareButton = defineComponent({
 
 ### `Renderer` 上的 `onAction`
 
-[定义动作](#define-an-action)中的 `Message` 组件在 `onAction` 里处理自定义动作。`Renderer` 会根据它的 `library` 推导 `onAction` 的类型。当库里有自定义动作时，事件是按 `type` 区分的联合类型，检查 `type` 即可收窄 `params`。这里 `event.params` 的类型是 `{ text: string; format: "plain" | "markdown" }`。
+[定义动作](#定义动作)中的 `Message` 组件在 `onAction` 里处理自定义动作。`Renderer` 会根据它的 `library` 推导 `onAction` 的类型。当库里有自定义动作时，事件是按 `type` 区分的联合类型，检查 `type` 即可收窄 `params`。这里 `event.params` 的类型是 `{ text: string; format: "plain" | "markdown" }`。
 
 要在 `Renderer` 之外为处理器标注类型，请使用 `LibraryActionEvent`：
 
@@ -265,7 +265,7 @@ import { AgentInterface } from "@openuidev/react-ui";
 
 ## 完整示例
 
-一张订单卡片，一个按钮批准订单，另一个按钮复制订单 ID。它把[定义动作](#define-an-action)中的 `copyToClipboard` 添加到 `openuiLibrary`。`sendMessage` 代表你聊天的发送函数：
+一张订单卡片，一个按钮批准订单，另一个按钮复制订单 ID。它把[定义动作](#定义动作)中的 `copyToClipboard` 添加到 `openuiLibrary`。`sendMessage` 代表你聊天的发送函数：
 
 ```tsx
 "use client";

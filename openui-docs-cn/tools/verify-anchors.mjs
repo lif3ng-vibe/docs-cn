@@ -26,7 +26,13 @@ function collectOut() {
     if (f.includes("/one-shot-assistants/")) continue;
     const h = fs.readFileSync(f, "utf8");
     for (const m of h.matchAll(/id="([^"]+)"/g)) ids.add(m[1]);
-    const arr = [...h.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    const arr = [...h.matchAll(/href="#([^"]+)"/g)].map((m) => {
+      try {
+        return decodeURIComponent(m[1]);
+      } catch {
+        return m[1];
+      }
+    });
     if (arr.length) links.set(f, arr);
   }
   return { ids, links };
@@ -42,8 +48,12 @@ for (const batch of fs.readdirSync(MAPS_ROOT)) {
   for (const f of walk(bdir, ".map.md")) {
     for (const line of fs.readFileSync(f, "utf8").split("\n")) {
       const m = line.match(/^(.+?)\s*\|\s*(.+?)\s*\|\s*(\S+)\s*$/);
-      if (!m) continue;
-      const [, , , anchor] = m;
+      if (!m || m[3] === '新锚点') continue; // 表头行
+      const [, , , anchorRaw] = m;
+      let anchor = anchorRaw;
+      try {
+        anchor = decodeURIComponent(anchorRaw);
+      } catch {}
       if (!ids.has(anchor)) {
         bad++;
         console.log(`MISSING id: ${anchor}  (${path.relative(MAPS_ROOT, f)})`);

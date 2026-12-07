@@ -1,13 +1,13 @@
 ---
 title: Vercel Eve
-description: Connect Agent Interface to Vercel Eve's resumable agent sessions.
+description: 把 Agent Interface 接到 Vercel Eve 的可恢复智能体会话。
 ---
 
-OpenUI can render output from a [Vercel Eve](https://github.com/vercel/eve) agent without replacing Eve's session protocol. This example uses Eve's built-in HTTP channel for delivery and resumable streaming. `eveAdapter()` from `@openuidev/react-headless` maps Eve's NDJSON session stream to AG-UI for `<AgentInterface />`.
+OpenUI 可以渲染 [Vercel Eve](https://github.com/vercel/eve) 智能体的输出，而不必替换 Eve 的会话协议。这个示例使用 Eve 内置的 HTTP 通道进行投递和可恢复的流式传输。`@openuidev/react-headless` 的 `eveAdapter()` 把 Eve 的 NDJSON 会话流映射为 AG-UI，供 `<AgentInterface />` 使用。
 
-The agent receives the OpenUI component-library prompt when a session starts, so its responses use OpenUI Lang and render as cards, tables, charts, forms, and other interactive components.
+智能体在会话启动时收到 OpenUI 组件库提示词，因此它的响应使用 OpenUI Lang，并渲染为卡片、表格、图表、表单和其他交互式组件。
 
-[View source on GitHub →](https://github.com/thesysdev/openui/tree/main/examples/agent-frameworks/vercel-eve)
+[在 GitHub 上查看源码 →](https://github.com/thesysdev/openui/tree/main/examples/agent-frameworks/vercel-eve)
 
 <div className="bg-[rgba(0,0,0,0.05)] dark:bg-gray-900 rounded-2xl h-[500px] flex p-2">
   <LazyVideo
@@ -22,23 +22,22 @@ The agent receives the OpenUI component-library prompt when a session starts, so
   />
 </div>
 
-## How it connects
+## 连接方式
 
-| Piece              | File                           | Role                                                                                 |
-| ------------------ | ------------------------------ | ------------------------------------------------------------------------------------ |
-| OpenUI chat        | `src/app/page.tsx`             | Renders `<AgentInterface />` with the built-in `openuiLibrary`.                      |
-| Session bridge     | `src/eve-chat.ts`              | Delivers turns through Eve's HTTP API and returns Eve's raw NDJSON stream.           |
-| Event adapter      | `eveAdapter()`                 | Maps Eve text, tool-call, and failure events to AG-UI (`@openuidev/react-headless`). |
-| Agent instructions | `agent/instructions/openui.ts` | Adds the Gateway-compatible OpenUI instructions when each Eve session starts.        |
+| 组成部分           | 文件                           | 职责                                                                 |
+| ------------------ | ------------------------------ | -------------------------------------------------------------------- |
+| OpenUI 聊天        | `src/app/page.tsx`             | 用内置的 `openuiLibrary` 渲染 `<AgentInterface />`。                 |
+| 会话桥接           | `src/eve-chat.ts`              | 通过 Eve 的 HTTP API 投递轮次，并返回 Eve 的原始 NDJSON 流。         |
+| 事件适配器         | `eveAdapter()`                 | 把 Eve 的文本、工具调用和失败事件映射为 AG-UI（`@openuidev/react-headless`）。 |
+| 智能体说明         | `agent/instructions/openui.ts` | 在每个 Eve 会话启动时加入兼容 Gateway 的 OpenUI 说明。               |
 
-The Next.js app and Eve development server start together through `withEve()`. The browser uses
-Eve's same-origin session endpoints directly, so the integration does not need a custom backend
-route or CORS configuration. OpenUI threads retain Eve's session ID, continuation token, and
-stream cursor, preserving multi-turn context and resumable delivery.
+Next.js 应用与 Eve 开发服务器通过 `withEve()` 一起启动。浏览器直接使用 Eve 的
+同源会话端点，所以这个集成不需要自定义后端路由或 CORS 配置。OpenUI 的会话线程
+会保留 Eve 的会话 ID、续传令牌和流游标，从而维持多轮上下文和可恢复投递。
 
-## Connecting OpenUI
+## 接入 OpenUI
 
-The page creates Eve-backed chat callbacks and passes them to `<AgentInterface />`. `eveAdapter()` consumes Eve's NDJSON session stream:
+页面创建基于 Eve 的聊天回调并传给 `<AgentInterface />`。`eveAdapter()` 消费 Eve 的 NDJSON 会话流：
 
 ```tsx
 import { AgentInterface } from "@openuidev/react-ui";
@@ -55,11 +54,11 @@ const { llm, storage } = createEveChatProps();
 />;
 ```
 
-`createEveChatProps()` sets `llm.streamProtocol` to `eveAdapter()` and provides OpenUI's thread callbacks. The example stores thread metadata, transcripts, Eve session IDs, continuation tokens, and stream cursors in `localStorage`, so each OpenUI thread resumes the corresponding Eve conversation.
+`createEveChatProps()` 把 `llm.streamProtocol` 设为 `eveAdapter()`，并提供 OpenUI 的会话线程回调。示例把线程元数据、对话记录、Eve 会话 ID、续传令牌和流游标存进 `localStorage`，因此每个 OpenUI 线程都能恢复对应的 Eve 会话。
 
-## Teaching Eve OpenUI Lang
+## 教 Eve 使用 OpenUI Lang
 
-Eve loads instructions from `agent/instructions`. A dynamic instruction adds the component library's generated prompt once when a session starts:
+Eve 从 `agent/instructions` 加载说明。一个动态指令会在会话启动时一次性加入组件库生成的提示词：
 
 ```ts
 import { cloudInstructions } from "../../src/lib/cloud-prompt";
@@ -75,12 +74,11 @@ export default defineDynamic({
 });
 ```
 
-`cloudInstructions()` loads the generated specification for the same `openuiLibrary` used by the
-renderer and wraps it for OpenUI Gateway.
+`cloudInstructions()` 会加载渲染器所用同一个 `openuiLibrary` 的生成规范，并为 OpenUI Gateway 做一层包装。
 
-## The session bridge
+## 会话桥接
 
-The browser talks to the same-origin Eve endpoints installed by `withEve()`:
+浏览器与 `withEve()` 安装的同源 Eve 端点通信：
 
 ```text
 POST /eve/v1/session
@@ -88,9 +86,8 @@ POST /eve/v1/session/:id
 GET  /eve/v1/session/:id/stream?startIndex=N
 ```
 
-The first turn creates a session. Follow-up turns send the saved continuation token, and the
-stream request resumes from the saved event index. Completed sessions clear the cursor; waiting
-and failed sessions remain resumable.
+第一轮对话创建会话。后续轮次发送保存的续传令牌，流请求则从保存的事件索引恢复。
+已完成的会话会清除游标；等待中与失败的会话仍然可以恢复。
 
 ```ts
 const delivered = await fetch(
@@ -105,9 +102,9 @@ const delivered = await fetch(
 const streamed = await fetch(`/eve/v1/session/${sessionId}/stream?startIndex=${state.streamIndex}`);
 ```
 
-## Tool calls and streamed UI
+## 工具调用与流式 UI
 
-Eve emits typed session events. `eveAdapter()` from `@openuidev/react-headless` converts the events OpenUI needs:
+Eve 发出带类型的会话事件。`@openuidev/react-headless` 的 `eveAdapter()` 转换 OpenUI 需要的事件：
 
 ```text
 actions.requested  -> TOOL_CALL_START / TOOL_CALL_ARGS / TOOL_CALL_END
@@ -118,110 +115,109 @@ turn.failed        -> RUN_ERROR
 session.failed     -> RUN_ERROR
 ```
 
-Tool calls and text share one assistant message ID. OpenUI renders tool activity in its behind-the-scenes section and the final OpenUI Lang response in the conversation.
+工具调用与文本共用一个助手消息 ID。OpenUI 在幕后的区域展示工具活动，并在会话中渲染最终的 OpenUI Lang 响应。
 
-The included `get_weather` tool calls Open-Meteo. The example disables Eve's built-in
-`ask_question` tool so clarifying questions remain visible in the chat. Additional Eve tools
-automatically surface through the same AG-UI tool-call mapping.
+自带的 `get_weather` 工具调用 Open-Meteo。示例禁用了 Eve 内置的
+`ask_question` 工具，以便澄清问题仍然在聊天中可见。其他 Eve 工具会自动通过
+同一套 AG-UI 工具调用映射呈现出来。
 
-## Thread persistence
+## 会话线程持久化
 
-`src/thread-store.ts` keeps OpenUI thread metadata and transcripts in browser `localStorage`.
-`src/eve-chat.ts` stores the Eve session ID, continuation token, and stream index under the same
-thread ID. Reopening a thread therefore restores both the visible transcript and its server-side
-Eve conversation.
+`src/thread-store.ts` 把 OpenUI 线程元数据和对话记录保存在浏览器 `localStorage`。
+`src/eve-chat.ts` 在同一个线程 ID 下保存 Eve 会话 ID、续传令牌和流索引。
+因此重新打开一个线程，既能恢复可见的对话记录，也能恢复其服务端的 Eve 会话。
 
-## Authentication and security
+## 认证与安全
 
-The demo channel uses anonymous authentication for local development. Replace `none()` in `agent/channels/eve.ts` with an authenticated Eve channel before exposing the application.
+演示通道在本地开发时使用匿名认证。在对外发布应用之前，请把 `agent/channels/eve.ts` 中的 `none()` 换成经过认证的 Eve 通道。
 
-## Project layout
+## 项目结构
 
 ```text
 examples/agent-frameworks/vercel-eve/
-|- agent/agent.ts                    # Eve model and build configuration
-|- agent/channels/eve.ts             # Eve HTTP session channel
-|- agent/instructions/identity.md    # Standing agent identity
-|- agent/instructions/openui.ts      # Generated OpenUI Lang instructions
-|- agent/tools/get_weather.ts        # Open-Meteo weather tool
-|- agent/tools/ask_question.ts       # Disables Eve's built-in ask_question tool
-|- src/app/page.tsx                  # OpenUI AgentInterface chat
-|- src/eve-chat.ts                   # Session transport, eveAdapter, persistence
-|- src/library.ts                    # Component library used to generate the prompt spec
-|- src/lib/cloud-prompt.ts           # Gateway-compatible OpenUI Lang instructions
-|- src/thread-store.ts               # Browser thread and transcript storage
-|- next.config.ts                    # Installs Eve with withEve()
+|- agent/agent.ts                    # Eve 模型与构建配置
+|- agent/channels/eve.ts             # Eve HTTP 会话通道
+|- agent/instructions/identity.md    # 智能体的常驻身份设定
+|- agent/instructions/openui.ts      # 生成的 OpenUI Lang 说明
+|- agent/tools/get_weather.ts        # Open-Meteo 天气工具
+|- agent/tools/ask_question.ts       # 禁用 Eve 内置的 ask_question 工具
+|- src/app/page.tsx                  # OpenUI AgentInterface 聊天
+|- src/eve-chat.ts                   # 会话传输、eveAdapter 与持久化
+|- src/library.ts                    # 用于生成提示词规范的组件库
+|- src/lib/cloud-prompt.ts           # 兼容 Gateway 的 OpenUI Lang 说明
+|- src/thread-store.ts               # 浏览器中的线程与对话记录存储
+|- next.config.ts                    # 用 withEve() 安装 Eve
 ```
 
-## Run the example
+## 运行示例
 
-Eve 0.11 requires Node.js 24. From the repository root, follow these steps:
+Eve 0.11 要求 Node.js 24。从仓库根目录开始，按以下步骤操作：
 
 ```bash tab="pnpm" tab-group="pkg"
-# 1. Install workspace dependencies.
+# 1. 安装工作区依赖。
 pnpm install
 
-# 2. Enter the example.
+# 2. 进入示例目录。
 cd examples/agent-frameworks/vercel-eve
 
-# 3. Configure OpenUI Gateway.
+# 3. 配置 OpenUI Gateway。
 cp .env.example .env
-# Edit .env and set THESYS_API_KEY.
+# 编辑 .env 并设置 THESYS_API_KEY。
 
-# 4. Start Next.js and the embedded Eve development server.
+# 4. 启动 Next.js 与内嵌的 Eve 开发服务器。
 pnpm dev
 ```
 
 ```bash tab="bun" tab-group="pkg"
-# 1. Install workspace dependencies.
+# 1. 安装工作区依赖。
 bun install
 
-# 2. Enter the example.
+# 2. 进入示例目录。
 cd examples/agent-frameworks/vercel-eve
 
-# 3. Configure OpenUI Gateway.
+# 3. 配置 OpenUI Gateway。
 cp .env.example .env
-# Edit .env and set THESYS_API_KEY.
+# 编辑 .env 并设置 THESYS_API_KEY。
 
-# 4. Start Next.js and the embedded Eve development server.
+# 4. 启动 Next.js 与内嵌的 Eve 开发服务器。
 bun dev
 ```
 
 ```bash tab="yarn" tab-group="pkg"
-# 1. Install workspace dependencies.
+# 1. 安装工作区依赖。
 yarn install
 
-# 2. Enter the example.
+# 2. 进入示例目录。
 cd examples/agent-frameworks/vercel-eve
 
-# 3. Configure OpenUI Gateway.
+# 3. 配置 OpenUI Gateway。
 cp .env.example .env
-# Edit .env and set THESYS_API_KEY.
+# 编辑 .env 并设置 THESYS_API_KEY。
 
-# 4. Start Next.js and the embedded Eve development server.
+# 4. 启动 Next.js 与内嵌的 Eve 开发服务器。
 yarn dev
 ```
 
 ```bash tab="npm" tab-group="pkg"
-# 1. Install workspace dependencies.
+# 1. 安装工作区依赖。
 npm install
 
-# 2. Enter the example.
+# 2. 进入示例目录。
 cd examples/agent-frameworks/vercel-eve
 
-# 3. Configure OpenUI Gateway.
+# 3. 配置 OpenUI Gateway。
 cp .env.example .env
-# Edit .env and set THESYS_API_KEY.
+# 编辑 .env 并设置 THESYS_API_KEY。
 
-# 4. Start Next.js and the embedded Eve development server.
+# 4. 启动 Next.js 与内嵌的 Eve 开发服务器。
 npm run dev
 ```
 
-Open `http://localhost:3000` and start a conversation. The example requires
-`THESYS_API_KEY` and accepts an optional `OPENUI_MODEL` override. The default model is
-`google/gemini-3.6-flash-free`.
+打开 `http://localhost:3000` 开始对话。示例需要 `THESYS_API_KEY`，
+并接受可选的 `OPENUI_MODEL` 覆盖。默认模型是
+`google/gemini-3.6-flash-free`。
 
-The repository scripts also expose Eve directly when you need to build or run the agent separately:
+如果需要单独构建或运行智能体，仓库脚本也提供了直接使用 Eve 的入口：
 
 ```bash tab="pnpm" tab-group="pkg"
 pnpm eve:dev
@@ -247,14 +243,14 @@ npm run eve:build
 npm run eve:start
 ```
 
-## Use a different chat UI
+## 使用其他聊天界面
 
-This guide renders the agent with Agent Interface. The backend doesn't depend on it: to use another chat UI, keep the backend from this guide, connect the chat UI to Vercel Eve with that chat UI's own integration, then follow its OpenUI guide to render responses and handle actions.
+本指南用 Agent Interface 渲染智能体。后端并不依赖它：要换用其他聊天界面，保留本指南的后端，用该聊天界面自己的集成接入 Vercel Eve，然后按它的 OpenUI 指南渲染响应并处理操作。
 
 <Cards>
   <Card title="assistant-ui" href="/docs/build-agents/assistant-ui" />
   <Card title="CopilotKit" href="/docs/build-agents/copilotkit" />
-  <Card title="Custom chat UI" href="/docs/build-agents/custom-chat-ui" />
+  <Card title="自定义聊天界面" href="/docs/build-agents/custom-chat-ui" />
 </Cards>
 
-See all [integrations](/docs/integrations).
+查看全部[集成](/docs/integrations)。

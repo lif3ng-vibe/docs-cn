@@ -7,7 +7,7 @@ description: 调用内置与自定义的 @ 函数，并用 defineFunction 定义
 
 例如，工单仪表盘显示 “Open tickets: 12”。模型写出 `@Count(@Filter(tickets.rows, "status", "==", "open"))`，渲染器在查询返回时统计行数，并在行变化时重新统计。模型始终看不到这些行。
 
-函数调用以 `@` 开头。`@` 标记的是一次调用（函数或动作），而不是组件。OpenUI Lang 提供内置函数；当内置函数不够用时，例如货币格式化或特定领域的计算，可以通过库添加自己的函数（[自定义函数](#custom-functions)）。
+函数调用以 `@` 开头。`@` 标记的是一次调用（函数或动作），而不是组件。OpenUI Lang 提供内置函数；当内置函数不够用时，例如货币格式化或特定领域的计算，可以通过库添加自己的函数（[自定义函数](#自定义函数)）。
 
 ## 调用函数
 
@@ -172,7 +172,7 @@ root = TextContent("Done: " + @Percent(42, 120))
 
 渲染结果为 “Done: 35.0%”。
 
-要向现有库（例如 `@openuidev/react-ui` 的 `openuiLibrary`）添加函数，请使用 [`library.extend`](/docs/openui-lang/defining-components#extending-a-library)。
+要向现有库（例如 `@openuidev/react-ui` 的 `openuiLibrary`）添加函数，请使用 [`library.extend`](/docs/openui-lang/defining-components#扩展组件库)。
 
 ### 字段
 

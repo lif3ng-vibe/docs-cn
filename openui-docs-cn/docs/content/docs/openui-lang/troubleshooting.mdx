@@ -28,7 +28,7 @@ props: z.object({
 });
 ```
 
-其他辅助 schema 用 `tagSchemaId(schema, "Name")` 命名。参见[为可复用的辅助 schema 命名](/docs/openui-lang/defining-components#naming-reusable-helper-schemas)。
+其他辅助 schema 用 `tagSchemaId(schema, "Name")` 命名。参见[为可复用的辅助 schema 命名](/docs/openui-lang/defining-components#为可复用的辅助-schema-命名)。
 
 这只影响提示词中的签名，校验行为不变。
 
@@ -90,7 +90,7 @@ count = @Count(items)
 
 ### 为什么什么都不渲染？
 
-在 `onError` 中检查 `no-root`。没有 `root` 语句的响应，只有在某条语句调用了组件库的根组件时才会渲染。参见[入口语句](/docs/openui-lang/specification#entry-statement)。
+在 `onError` 中检查 `no-root`。没有 `root` 语句的响应，只有在某条语句调用了组件库的根组件时才会渲染。参见[入口语句](/docs/openui-lang/specification#入口语句)。
 
 ### Query 或 Mutation 被内联使用
 
@@ -150,7 +150,7 @@ onError={(errors) => {
 - `tool-not-found`：toolProvider 中找不到该工具名（hint 会列出可用工具）
 - `type-mismatch`：参数与 prop 的类型或枚举不匹配
 - `unknown-function`：`@Name(...)` 不是内置函数、动作或组件库函数（该调用求值为 null）
-- `no-root`：没有可用的入口语句；当 `severity: "warning"` 时页面仍从回退入口渲染出来（参见[入口语句](/docs/openui-lang/specification#entry-statement)）
+- `no-root`：没有可用的入口语句；当 `severity: "warning"` 时页面仍从回退入口渲染出来（参见[入口语句](/docs/openui-lang/specification#入口语句)）
 - `parse-failed`：响应文本没有产生任何语句
 - `parse-exception`：解析器在畸形输入上崩溃
 - `runtime-error`：表达式求值在某个 prop 上失败（回退为原始值）

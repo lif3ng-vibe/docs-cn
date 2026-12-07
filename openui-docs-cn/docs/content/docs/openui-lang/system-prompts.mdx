@@ -126,7 +126,7 @@ const instructions = generateSystemPrompt({
 
 Gateway 工作流参见[生成式 UI 快速开始](/docs/gateway/generate-openui-lang)；要修复现有模型集成的输出，参见[自动修复 API](/docs/autofix)。
 
-只要启用了 `toolCalls` 或 `bindings`，提示词就会列出内置函数（`@Count`、`@Filter`、`@Sort`、`@Each` 等）。对于不做数据获取的静态 UI 组件库，为保持提示词简洁会省略它们；如仍需要，可设置 `builtinFunctions: true`。组件库自身的[自定义函数](/docs/openui-lang/functions#custom-functions)始终会列出。
+只要启用了 `toolCalls` 或 `bindings`，提示词就会列出内置函数（`@Count`、`@Filter`、`@Sort`、`@Each` 等）。对于不做数据获取的静态 UI 组件库，为保持提示词简洁会省略它们；如仍需要，可设置 `builtinFunctions: true`。组件库自身的[自定义函数](/docs/openui-lang/functions#自定义函数)始终会列出。
 
 ### `library.prompt()`（前端简写）
 
@@ -147,8 +147,8 @@ const systemPrompt = openuiLibrary.prompt(openuiPromptOptions);
 - 语法规则与表达式类型
 - 组件签名（来自你注册的组件）
 - 内置函数参考（`@Count`、`@Filter`、`@Sort` 等），仅在启用 `toolCalls`、`bindings` 或 `builtinFunctions` 时
-- 你的[自定义函数](/docs/openui-lang/functions#custom-functions)，当组件库有自定义函数时
-- Action 区块及可用动作，包括你的[自定义动作](/docs/openui-lang/actions#custom-actions)，当某组件有动作 prop 或组件库有自定义动作时
+- 你的[自定义函数](/docs/openui-lang/functions#自定义函数)，当组件库有自定义函数时
+- Action 区块及可用动作，包括你的[自定义动作](/docs/openui-lang/actions#自定义动作)，当某组件有动作 prop 或组件库有自定义动作时
 - Query/Mutation/Action 工作流（如果启用 `toolCalls`）
 - `$variable` 与响应式绑定规则（如果启用 `bindings`）
 - 工具描述与工具示例（如果提供了 `tools`）
