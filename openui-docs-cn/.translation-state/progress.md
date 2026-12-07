@@ -26,12 +26,12 @@
 | B0 | 脚手架 vendoring + 导出改造 + 依赖链/基线构建 | ✅ a5a3abd1 |
 | B1 | docs 根级 8 篇（index/getting-started/deploy/production/autofix/channels + mcp/ + integrations/）+ docs meta.json 侧栏 | ✅ 29766b3a |
 | B2 | openui-lang/ 29 篇（含 examples/ 2、specification/ index+v0.1+v0.5）+ openui-lang meta.json | ✅ 4982b87a |
-| B3 | agent/ 16 篇 + api-reference/ 框架页 5 篇（cli/react/vue/angular/svelte-lang）+ blog 1 篇（how-claude-dashboards-work） | ✅ 3a7b17ed |
+| B3 | agent/ 16 篇（该批的 api-reference 5 篇 / blog 1 篇仅锚点回修波及，未翻译） | ✅ 3a7b17ed |
 | B4 | build-agents/ 13 篇 | ✅ 3a7b17ed |
 | B5 | gateway/ 16 篇（含 api/ 6 篇） | ⬜ |
 | B6 | dashboards/ 14 篇 + reliability/ 4 篇 | ⬜ |
-| B7 | api-reference/ 剩余 10 篇（a2ui/assistant-ui/channels/devtools/index/langchain/react-email/react-headless/react-ui/server） | ⬜ |
-| B8 | cookbooks/ 3 篇 + demos/ 1 篇 + blog/ 剩余 11 篇 | ⬜ |
+| B7 | api-reference/ 15 篇全量（续跑核对：cli/react/vue/angular/svelte-lang 实为锚点波及未译） | ⬜ |
+| B8 | cookbooks/ 3 篇 + demos/ 1 篇 + blog/ 12 篇全量（how-claude-dashboards-work 同为锚点波及未译） | ⬜ |
 | B9 | 营销页 TSX（home/pricing/cloud/champions/dashboards/openclaw-os/appless/labs/oui-1）+ UI 文案（navbar/footer/搜索/复制反馈）+ benchmarks 4 页 + demo-unavailable/debug | ⬜ |
 | B10 | 终检（残留/锚点/粗体闭合）+ README + 阶段 B 构建演练 | ⬜ |
 | B11 | 阶段 C 五处同步（sites.json/deploy-pages.yml/README 三处/gen-index）+ master 合流 + done | ⬜ |
@@ -58,7 +58,7 @@
 
 ## 已译文件清单
 
-（随批追加，格式：路径 — commit；以下 71 篇均相对 `docs/content/`）
+（随批追加，格式：路径 — commit；以下 66 篇译文均相对 `docs/content/`）
 
 ### B1（29766b3a）docs 根级 8 篇
 
@@ -73,7 +73,7 @@
 ### B3（3a7b17ed）agent/ 16 篇 + api-reference 5 篇 + blog 1 篇
 
 - docs/agent/getting-started/{introduction,quickstart}.mdx、docs/agent/core-concepts/{artifacts,conversations,generative-ui}.mdx、docs/agent/guides/{custom-artifacts,open-ended-html}.mdx、docs/agent/customize/{message-rendering,sidebar,welcome-and-starters}.mdx、docs/agent/reference/{adapters-and-formats,agentinterface-props,components,define-artifact-renderer,hooks,self-hosting}.mdx — 3a7b17ed
-- docs/api-reference/{cli,react-lang,vue-lang,angular-lang,svelte-lang}.mdx、docs/blog/how-claude-dashboards-work.mdx — 3a7b17ed
+- （3a7b17ed 同时对 api-reference 5 篇与 blog 1 篇做了跨页锚点回修，正文未译，归 B7/B8 重译）
 
 ### B4（3a7b17ed）build-agents/ 13 篇
 

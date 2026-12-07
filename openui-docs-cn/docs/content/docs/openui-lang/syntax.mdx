@@ -1,15 +1,15 @@
 ---
-title: OpenUI Lang Syntax
-description: Expression grammar and common component signatures.
+title: OpenUI Lang 语法
+description: 表达式语法与常用组件签名。
 ---
 
-OpenUI Lang is line-oriented:
+OpenUI Lang 是面向行的语言：
 
 ```text
 identifier = Expression
 ```
 
-Example:
+示例：
 
 ```text
 root = Stack([title, form])
@@ -22,32 +22,32 @@ submitBtn = Button("Submit", @ToAssistant("Sign me up"), "primary")
 cancelBtn = Button("Cancel", @ToAssistant("Cancel sign up"), "secondary")
 ```
 
-## Supported expression types
+## 支持的表达式类型
 
-| Type           | Syntax                 | Example                           |
+| 类型           | 语法                   | 示例                              |
 | -------------- | ---------------------- | --------------------------------- |
-| Component call | `TypeName(arg1, arg2)` | `CardHeader("Title", "Subtitle")` |
-| String         | `"text"`               | `"hello"`                         |
-| Number         | `42`, `3.14`, `-1`     | `3.14`                            |
-| Boolean        | `true` / `false`       | `true`                            |
+| 组件调用       | `TypeName(arg1, arg2)` | `CardHeader("Title", "Subtitle")` |
+| 字符串         | `"text"`               | `"hello"`                         |
+| 数字           | `42`, `3.14`, `-1`     | `3.14`                            |
+| 布尔值         | `true` / `false`       | `true`                            |
 | Null           | `null`                 | `null`                            |
-| Array          | `[a, b, c]`            | `[col1, col2]`                    |
-| Object         | `{key: value}`         | `{variant: "info"}`               |
-| Reference      | `identifier`           | `nameField`                       |
+| 数组           | `[a, b, c]`            | `[col1, col2]`                    |
+| 对象           | `{key: value}`         | `{variant: "info"}`               |
+| 引用           | `identifier`           | `nameField`                       |
 
-## Rules
+## 规则
 
-- `root` is the entry point. Without it, the first statement that calls the root component is used.
-- For OpenUI library prompts, start with `root = Stack(...)`.
-- Arguments are positional, based on Zod key order.
-- Optional args can be omitted from the end.
-- Forward references are allowed.
+- `root` 是入口点。没有它时，使用第一条调用根组件的语句。
+- 使用 OpenUI 库提示词时，以 `root = Stack(...)` 开头。
+- 参数按位置传递，顺序基于 Zod 键序。
+- 可选参数可以从末尾省略。
+- 允许前向引用。
 
-## Common default-library signatures
+## 默认库常用签名
 
-These are the signatures in `openuiLibrary` from `@openuidev/react-ui`.
+以下是 `@openuidev/react-ui` 中 `openuiLibrary` 的签名。
 
-| Component     | Signature                                                             |
+| 组件          | 签名                                                                  |
 | ------------- | --------------------------------------------------------------------- |
 | `Stack`       | `Stack(children, direction?, gap?, align?, justify?, wrap?)`          |
 | `Card`        | `Card(children, variant?, direction?, gap?, align?, justify?, wrap?)` |
@@ -62,9 +62,9 @@ These are the signatures in `openuiLibrary` from `@openuidev/react-ui`.
 | `TabItem`     | `TabItem(value, trigger, content)`                                    |
 | `Table`       | `Table(columns)`                                                      |
 | `Col`         | `Col(label, data, type?)`                                             |
-| `BarChart`    | `BarChart(labels, series, variant?, xLabel?, yLabel?, height?)`       |
+| `BarChart`    | `BarChart(labels, series, variant?, xLabel?, yLabel?, height?)`        |
 
-For full generated signatures, inspect:
+查看完整生成签名：
 
 ```ts
 openuiLibrary.prompt(openuiPromptOptions);
