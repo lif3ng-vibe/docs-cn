@@ -1,5 +1,5 @@
 {
-  "title": "Reliability Monitoring",
+  "title": "可靠性监控",
   "root": true,
   "pages": ["[Introduction](/docs/reliability)", "installation", "dashboard", "optimizing"]
 }

@@ -1,23 +1,23 @@
 {
-  "title": "Dashboards",
+  "title": "仪表盘",
   "root": true,
   "pages": [
     "index",
     "quickstart",
     "how-it-works",
     "security",
-    "---Set up---",
+    "---准备工作---",
     "authentication",
     "define-dashboards",
     "connect-data",
-    "---Build---",
+    "---构建---",
     "generate",
     "edit",
     "render",
     "list",
     "sharing",
     "manage-from-server",
-    "---Agent integration---",
+    "---智能体集成---",
     "add-to-your-agent"
   ]
 }
