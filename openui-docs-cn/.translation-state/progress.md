@@ -31,7 +31,7 @@
 | B5 | gateway/ 15 篇译文（api/ 下无 index 页，实测 15 mdx；映射 38 处） | ✅ 58af3630 |
 | B6 | dashboards/ 14 篇 + reliability/ 4 篇（映射 99 处，存 b6/dashboards/ + b6/reliability/） | ✅ 6a021ad3 |
 | B7 | api-reference/ 15 篇全量（映射 147 处；server 654 行/react-lang 601 行大文件分两次写入已校验） | ✅ 56e896c9 |
-| B8 | cookbooks/ 3 篇 + demos/ 1 篇 + blog/ 12 篇全量 + 组件/数据 12 个（blog/components 7 + cookbook 图示 3 + showcase 3 + lib 数据 2，cards.tsx 无需改动）；同时修复 B5-fix 引入的 separator 硬编码断点（docs-navigation.ts）与全批次锚点对账 8 处漂移 | ✅ （本批 commit） |
+| B8 | cookbooks/ 3 篇 + demos/ 1 篇 + blog/ 12 篇全量 + 组件/数据 12 个；修复 B5-fix separator 断点与锚点对账 8 处漂移 | ✅ 1ce3cce1 |
 | B9 | 营销页 TSX（home/pricing/cloud/champions/dashboards/openclaw-os/appless/labs/oui-1）+ UI 文案（navbar/footer/搜索/复制反馈）+ benchmarks 4 页 + demo-unavailable/debug | ⬜ |
 | B10 | 终检（残留/锚点/粗体闭合）+ README + 阶段 B 构建演练 | ⬜ |
 | B11 | 阶段 C 五处同步（sites.json/deploy-pages.yml/README 三处/gen-index）+ master 合流 + done | ⬜ |
@@ -51,7 +51,7 @@
 - [x] B5：gateway/ 15 篇 ✅ 58af3630
 - [x] B6：dashboards/ 14 篇 + reliability/ 4 篇 ✅ 6a021ad3
 - [x] B7：api-reference/ 15 篇全量 ✅ 56e896c9
-- [x] B8：cookbooks 3 + demos 1 + blog 12 全量 + 组件/数据 12 个 ✅（本批 commit）
+- [x] B8：cookbooks 3 + demos 1 + blog 12 全量 + 组件/数据 12 个 ✅ 1ce3cce1
   - 全量构建首次在 B5-fix 之后跑通：暴露并修复 `docs-navigation.ts:214` 硬编码 separator `"Chat UI"` → `聊天界面`（B5-fix 译 meta.json 触发，getNestedDocsTree 抛错致导出失败；test fixtures 同步）
   - 锚点全批次对账（verify-anchors 全量跑）8 处漂移清零：b1/b6 map col3 旧英文 slug 改实测 id、b8 how-claude col3 笔误、b2 syntax 幻影行（上游本无正文 h1）删除、b7 15 个平铺 map git mv 至 b7/api-reference/ 镜像结构（平铺名与根级 channels/index 撞 exact-match，channels 2 个同页链接据此漏修，归位后补修）
   - verify/repair 工具补占位行/自述行跳过；跨页回修两轮共 69 处
@@ -83,7 +83,7 @@
 
 - docs/build-agents/{index,how-it-works,ui-generation,chat-ui,assistant-ui,copilotkit,custom-chat-ui,conversation-history,tools}.mdx、docs/build-agents/frameworks/{langgraph,pi,vercel-ai-sdk,vercel-eve}.mdx — 3a7b17ed
 
-### B8（本批 commit）cookbooks 3 + demos 1 + blog 12 + 组件/数据 12
+### B8（1ce3cce1）cookbooks 3 + demos 1 + blog 12 + 组件/数据 12
 
 - docs/cookbooks/{conversational-analytics,document-comparison,booking-assistant}.mdx、docs/demos/index.mdx — 本批
 - blog/{beyond-the-chatbar,oui-1,generative-ui-benchmark,intelligent-ui-needs-a-new-html,mcp-apps-put-the-interface-at-the-wrong-level,the-llm-is-not-your-query-engine,build-ai-dashboards-into-your-app,rust-wasm-parser,state-of-generative-ui-report,stop-making-ai-write-json,how-claude-dashboards-work,how-chatgpt-intelligent-ui-works}.mdx — 本批
