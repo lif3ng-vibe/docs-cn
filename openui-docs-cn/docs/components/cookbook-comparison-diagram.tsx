@@ -5,24 +5,24 @@ import { ChartColumn, MessagesSquare } from "lucide-react";
 // Every label avoids cookbook-specific terms so the diagram stands on its own.
 
 const pipeline = [
-  { title: "Annual reports", detail: "NVIDIA, AMD, Intel" },
-  { title: "Pages", detail: "Text read per page" },
-  { title: "Text chunks", detail: "Each keeps its page" },
-  { title: "Embeddings", detail: "Meaning as numbers" },
-  { title: "Database", detail: "Local SQLite file" },
+  { title: "年报", detail: "NVIDIA、AMD、Intel" },
+  { title: "页面", detail: "逐页读取文本" },
+  { title: "文本块", detail: "每块保留页码" },
+  { title: "嵌入", detail: "把意义变成数字" },
+  { title: "数据库", detail: "本地 SQLite 文件" },
 ];
 
 // After each answer: the thread is kept in a Gateway conversation.
 const thread = [
-  { title: "Turn", detail: "Question and answer" },
-  { title: "Conversation", detail: "Saved in Gateway" },
-  { title: "Thread", detail: "Reopens later" },
+  { title: "轮次", detail: "问题与回答" },
+  { title: "会话", detail: "保存在 Gateway" },
+  { title: "线程", detail: "之后可重新打开" },
 ];
 
 const companies = ["NVIDIA", "AMD", "Intel"];
 const criteria = [
-  { name: "Revenue", pages: ["Page 37", "Page 50", "Page 27"], y: 222 },
-  { name: "R&D spending", pages: ["Page 41", "Page 56", "Page 16"], y: 288 },
+  { name: "营收", pages: ["第 37 页", "第 50 页", "第 27 页"], y: 222 },
+  { name: "研发支出", pages: ["第 41 页", "第 56 页", "第 16 页"], y: 288 },
 ];
 
 const mono = "font-mono font-bold uppercase";
@@ -54,15 +54,11 @@ export function CookbookComparisonDiagram() {
         aria-labelledby={`${id}-title ${id}-description`}
         className="h-auto w-full min-w-[640px] text-fd-foreground"
       >
-        <title id={`${id}-title`}>From a question to a cited comparison</title>
+        <title id={`${id}-title`}>从一个问题到一次带引用的对比</title>
         <desc id={`${id}-description`}>
-          First, once: the annual reports of NVIDIA, AMD, and Intel are read page by page, split
-          into text chunks that keep their page number, turned into embeddings that capture their
-          meaning, and saved in a local database. Then, for each question, such as comparing revenue
-          and R&D spending, the model picks what to compare, the best-matching page in each report
-          is found for each item, and the answer appears in the chat as a table, charts, and quoted
-          sources. Finally, each question and answer is saved to the thread&apos;s Gateway
-          conversation, so the thread reopens later with its messages.
+          首先，一次性准备：NVIDIA、AMD 和 Intel
+          的年报被逐页读取，切分成保留页码的文本块，转换为承载语义的嵌入，并存入本地数据库。然后，对每个问题（例如对比营收和研发支出），模型挑选要对比的内容，为每个条目找到各报告中最匹配的页面，回答则以表格、图表和引用来源的形式出现在聊天中。最后，每个问题与回答都保存到该线程的
+          Gateway 会话中，线程之后可以连同消息一起重新打开。
         </desc>
         <defs>
           <marker
@@ -88,7 +84,7 @@ export function CookbookComparisonDiagram() {
 
         {/* Prepare once: npm run prepare:documents */}
         <text x={10} y={22} className={caption}>
-          Prepare the reports once
+          一次性准备报告
         </text>
         {pipeline.map((step, index) => {
           const x = 10 + index * 190;
@@ -122,12 +118,12 @@ export function CookbookComparisonDiagram() {
         {/* The search reads the chunks prepared above. */}
         <Arrow d="M845 94 V150 H545 V190" id={id} dashed />
         <text x={695} y={142} textAnchor="middle" className={caption}>
-          Searched for every question
+          每个问题都会检索
         </text>
 
         {/* Every question */}
         <text x={10} y={160} className={caption}>
-          Answer each question
+          回答每个问题
         </text>
 
         <rect x={10} y={196} width={170} height={150} rx={12} strokeWidth={1.75} className={box} />
@@ -141,7 +137,7 @@ export function CookbookComparisonDiagram() {
           aria-hidden="true"
         />
         <text x={95} y={268} textAnchor="middle" className={label}>
-          Question
+          问题
         </text>
         <text
           x={95}
@@ -149,7 +145,7 @@ export function CookbookComparisonDiagram() {
           textAnchor="middle"
           className="fill-fd-muted-foreground font-sans text-[14px]"
         >
-          “Compare revenue
+          “比较营收
         </text>
         <text
           x={95}
@@ -157,7 +153,7 @@ export function CookbookComparisonDiagram() {
           textAnchor="middle"
           className="fill-fd-muted-foreground font-sans text-[14px]"
         >
-          and R&D”
+          和研发”
         </text>
 
         {criteria.map((criterion) => (
@@ -220,7 +216,7 @@ export function CookbookComparisonDiagram() {
           aria-hidden="true"
         />
         <text x={832} y={268} textAnchor="middle" className={label}>
-          Comparison
+          对比
         </text>
         <text
           x={832}
@@ -228,7 +224,7 @@ export function CookbookComparisonDiagram() {
           textAnchor="middle"
           className="fill-fd-muted-foreground font-sans text-[14px]"
         >
-          Table and charts
+          表格与图表
         </text>
         <text
           x={832}
@@ -236,25 +232,25 @@ export function CookbookComparisonDiagram() {
           textAnchor="middle"
           className="fill-fd-muted-foreground font-sans text-[14px]"
         >
-          Quoted sources
+          引用来源
         </text>
 
         <text x={95} y={374} textAnchor="middle" className={caption}>
-          Chat interface
+          聊天界面
         </text>
         <text x={285} y={374} textAnchor="middle" className={caption}>
-          What to compare
+          对比什么
         </text>
         <text x={541} y={374} textAnchor="middle" className={caption}>
-          Best match in each report
+          每份报告的最佳匹配
         </text>
         <text x={832} y={374} textAnchor="middle" className={caption}>
-          Answer in the chat
+          聊天中的回答
         </text>
 
         {/* After each answer */}
         <text x={10} y={412} className={caption}>
-          Keep the thread
+          保存线程
         </text>
         {thread.map((step, index) => {
           const x = 10 + index * 190;

@@ -1,23 +1,23 @@
 ---
-title: Conversational analytics
-description: Build a chat assistant that answers questions about Formula 1 lap times with live charts and tables.
+title: 对话式分析
+description: 构建一个聊天助手，用实时图表和表格回答有关 Formula 1 圈速的问题。
 ---
 
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import { ArrowUpRight, Github } from "lucide-react";
 import { CookbookAnalyticsArchitecture } from "@/components/cookbook-analytics-architecture";
 
-Conversational analytics lets people ask questions of their data in plain language instead of writing queries or waiting for a new dashboard. Dashboards answer the questions someone anticipated. A conversation handles the follow-ups nobody planned for, such as "which region fell behind last quarter?" or "compare these two products over the last ten weeks".
+对话式分析（conversational analytics）让人们用自然语言向数据提问，而不用编写查询，也不用等待一张新的仪表盘。仪表盘只能回答人们预先想到的问题；对话则能应对没人预料到的追问，比如“上个季度哪个区域落后了？”或“比较这两个产品最近十周的表现”。
 
-A language model can turn a question like that into a query, but a text reply is a poor fit for the result. A ranking reads best as a table, a trend as a line chart, and a close comparison as the difference between two series. With generative UI, the model answers with those components directly, chosen for each question and filled with the values your query returned.
+语言模型可以把这类问题转换成查询，但用纯文本来呈现结果并不合适。排名最好用表格展示，趋势最好用折线图展示，而差距接近的对比则最好呈现两条序列之间的差异。借助生成式 UI（generative UI），模型会直接用这些组件作答：为每个问题选择合适的组件，并用查询返回的值填充。
 
-In this cookbook, you'll learn how to:
+在这篇实战示例中，你将学到：
 
-- Give the model access to your data through a function tool with typed, validated arguments, instead of letting it write SQL.
-- Describe a component library to the model, and render its answers with the same library.
-- Stream answers into [Agent Interface](/docs/agent/getting-started/introduction), OpenUI's ready-made React chat shell with threads, streaming messages, and tool activity, so charts and tables appear while the response is still being generated.
-- Generate answers with [OpenUI Gateway](/docs/gateway), OpenUI's hosted model API that routes requests to model providers and corrects generated UI, through its OpenAI-compatible [Chat Completions API](/docs/gateway/api/chat-completions).
-- Send the conversation with each question, so follow-up questions build on earlier answers.
+- 通过一个参数带类型、经过校验的函数工具让模型访问你的数据，而不是让它编写 SQL。
+- 向模型描述一套组件库，并用同一套组件库渲染它的回答。
+- 把回答流式输出到 [Agent Interface](/docs/agent/getting-started/introduction)——OpenUI 提供的现成 React 聊天外壳，具备线程、流式消息和工具活动，让图表和表格在响应仍在生成时就出现在界面上。
+- 通过 OpenAI 兼容的 [Chat Completions API](/docs/gateway/api/chat-completions)，使用 [OpenUI Gateway](/docs/gateway) 生成回答——这是 OpenUI 托管的模型 API，负责把请求路由到各模型提供商，并修正生成的 UI。
+- 每次提问时随请求发送完整会话，让追问建立在先前回答的基础上。
 
 <div className="not-prose my-6">
   <a
@@ -30,19 +30,19 @@ In this cookbook, you'll learn how to:
     })}
   >
     <Github className="size-4" aria-hidden="true" />
-    View example on GitHub
+    在 GitHub 上查看示例
     <ArrowUpRight className="size-4 text-fd-muted-foreground" aria-hidden="true" />
   </a>
 </div>
 
-## What you'll build
+## 你将构建什么
 
-The example answers questions about recorded lap times from the **2024 Miami Grand Prix**, provided by [OpenF1](https://openf1.org/docs/). Each record is one driver's time for one lap, in seconds. The dataset is small and public, and it covers two of the most common analytics questions: ranking items by a measure, and comparing a few items across a range. The same structure works for sales by region, product usage over time, or any data you can query.
+这个示例回答关于 **2024 年迈阿密大奖赛**（2024 Miami Grand Prix）圈速记录的问题，数据由 [OpenF1](https://openf1.org/docs/) 提供。每条记录是一位车手一圈的时间，以秒计。这个数据集很小且公开，涵盖了两种最常见的分析问题：按某个指标为条目排名，以及在一段范围内比较若干条目。同样的结构也适用于按区域的销售额、一段时间内的产品使用情况，或任何可查询的数据。
 
 <div className="bg-[rgba(0,0,0,0.05)] dark:bg-gray-900 rounded-2xl flex p-2">
   <LazyVideo
     src="/docs-cn/openui/videos/cookbooks/conversational-analytics.mp4"
-    aria-label="The data analyst example ranking the fastest Miami Grand Prix laps, comparing Piastri and Norris lap by lap, and adding Sainz through a follow-up suggestion"
+    aria-label="数据分析师示例对迈阿密大奖赛最快圈速进行排名、逐圈比较 Piastri 与 Norris，并通过一条追问建议加入 Sainz"
     playsInline
     muted
     preload="metadata"
@@ -52,32 +52,32 @@ The example answers questions about recorded lap times from the **2024 Miami Gra
   />
 </div>
 
-Try this conversation:
+试试这段对话：
 
-1. **“Which five drivers set the fastest laps in Miami?”** Get a ranked table.
-2. **“Compare Norris and Verstappen lap by lap.”** See their times in a line chart.
-3. **“Focus on their final ten laps.”** Narrow the chart while retaining the selected drivers.
+1. **“迈阿密最快圈速是哪五位车手跑出的？”** 得到一张排名表格。
+2. **“逐圈比较 Norris 和 Verstappen。”** 在折线图中查看两人的圈速。
+3. **“只看他们最后十圈。”** 收窄图表范围，同时保留所选车手。
 
-## How it works
+## 工作原理
 
-A conversational analytics assistant splits the work between your application and the model. Your application owns the data and decides which questions it can answer. The model interprets each question and decides how to present the answer.
+对话式分析助手把工作分给你的应用和模型：应用掌管数据，并决定它能回答哪些问题；模型解读每个问题，并决定如何呈现答案。
 
 <CookbookAnalyticsArchitecture />
 
-1. **The user asks a question.** Agent Interface sends the conversation to your server's chat route, which adds a system prompt that describes your components and a function tool that describes the queries you support, then calls OpenUI Gateway.
-2. **The model calls your tool.** Instead of writing SQL, it fills in the tool's structured arguments: which view, which items, and which range. Your server validates the arguments, runs a read-only, parameterized query, and returns the result as JSON. The model sees only what you send it, never the database itself.
-3. **The model composes the answer.** From the tool result, it writes the answer in OpenUI Lang, using only the components in your library: a table for a ranking, a line chart for a comparison, or a sentence for a single number. Gateway validates the OpenUI Lang against that library and corrects eligible errors as it streams.
-4. **Agent Interface renders it progressively.** The answer's OpenUI Lang starts with its root component, so each table or chart appears as soon as its data arrives. The next request includes the earlier questions and answers, so a follow-up such as "only the last ten laps" reuses that context and runs a fresh query.
+1. **用户提出问题**。Agent Interface 把会话发送到你服务器的聊天路由；该路由会附加一份描述你组件的系统提示词和一个描述你所支持查询的函数工具，然后调用 OpenUI Gateway。
+2. **模型调用你的工具**。它不编写 SQL，而是填入工具的结构化参数：使用哪个视图、涉及哪些条目、覆盖哪个范围。你的服务器校验这些参数，执行只读的参数化查询，并以 JSON 返回结果。模型只能看到你发送的内容，永远接触不到数据库本身。
+3. **模型组织答案**。它根据工具结果用 OpenUI Lang 撰写回答，只使用你组件库中的组件：排名用表格，对比用折线图，单个数字则用一句话。Gateway 会依据该组件库校验 OpenUI Lang，并在流式输出过程中修正符合条件的错误。
+4. **Agent Interface 渐进式渲染**。回答的 OpenUI Lang 以根组件开头，因此每张表格或图表的数据一到就会显示。下一次请求会带上之前的问题和回答，因此像“只看最后十圈”这样的追问可以复用该上下文，并执行一次新的查询。
 
-### Why a tool, not SQL
+### 为什么用工具而不是 SQL
 
-A function tool is a contract between your data and the model. Its JSON schema limits the model to the questions you support, and enums and ranges reject invalid values before any query runs. Your server decides exactly what executes against the database, so there is no generated SQL to sandbox or review.
+函数工具是你的数据与模型之间的一份契约。它的 JSON schema 把模型限制在你支持的提问范围内，枚举和取值范围会在任何查询执行之前拒绝无效值。针对数据库实际执行什么完全由你的服务器决定，因此不存在需要沙箱隔离或审查的生成式 SQL。
 
-Every number in the answer comes from a query result rather than the model's memory. That keeps charts accurate, and it lets the model say so when the data cannot answer a question. To support a new kind of question, you add a tool or extend an existing one.
+回答中的每个数字都来自查询结果，而非模型的记忆。这保证了图表的准确性，也让模型在数据无法回答某个问题时如实说明。要支持新的问题类型，你只需添加一个工具或扩展现有工具。
 
-## Run the example
+## 运行示例
 
-You need Node.js 22.13 or newer and npm.
+你需要 Node.js 22.13 或更高版本，以及 npm。
 
 ```bash
 git clone https://github.com/thesysdev/openui.git
@@ -86,27 +86,27 @@ npm ci
 npm run prepare:data
 ```
 
-Create an inference key in the [Thesys Console](https://console.thesys.dev/keys) and configure `THESYS_API_KEY` privately in the example's `.env.local`. Then start the app:
+在 [Thesys Console](https://console.thesys.dev/keys) 中创建一个推理密钥，并在示例的 `.env.local` 中私密配置 `THESYS_API_KEY`。然后启动应用：
 
 ```bash
 npm run dev
 ```
 
-Open `http://localhost:3000` and try a starter question. The default model is `openai/gpt-5.5`; use `OPENUI_MODEL` to select another supported [Gateway model](/docs/gateway/models).
+打开 `http://localhost:3000`，试一个起步问题。默认模型是 `openai/gpt-5.5`；可以用 `OPENUI_MODEL` 选择其他受支持的 [Gateway 模型](/docs/gateway/models)。
 
-## Build it step by step
+## 逐步搭建
 
-Each step covers one part of the example, in the order a request flows through it: the data, the tool, the components, the chat interface, and the streamed answer.
+每一步覆盖示例的一个部分，顺序与请求流经该示例的顺序一致：数据、工具、组件、聊天界面，以及流式回答。
 
-### 1. Prepare the data
+### 1. 准备数据
 
-`npm run prepare:data` downloads the race's drivers and lap times from OpenF1 and creates `data/f1.sqlite`. It runs once; subsequent questions query the local database.
+`npm run prepare:data` 会从 OpenF1 下载这场比赛的车手名单和圈速，并生成 `data/f1.sqlite`。它只需运行一次；之后的问题都查询这个本地数据库。
 
-The example covers 20 drivers and 57 race laps. You can rank drivers by their fastest recorded lap or compare selected drivers over a lap range. See [prepare-data.ts](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/conversational-analytics/scripts/prepare-data.ts) for the importer.
+示例涵盖 20 位车手和 57 个比赛圈。你可以按车手的最快记录圈速排名，也可以在某个圈数范围内比较选定的车手。数据导入脚本见 [prepare-data.ts](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/conversational-analytics/scripts/prepare-data.ts)。
 
-### 2. Expose a query tool
+### 2. 暴露一个查询工具
 
-Give Gateway a function tool named `query_lap_times`. It accepts the question's scope as structured arguments:
+给 Gateway 提供一个名为 `query_lap_times` 的函数工具。它以结构化参数接收问题的范围：
 
 ```json
 {
@@ -118,9 +118,9 @@ Give Gateway a function tool named `query_lap_times`. It accepts the question's 
 }
 ```
 
-These arguments compare Norris and Verstappen over the final ten laps. The other view, `fastest_laps`, ranks each driver's best time; `limit` controls the number of ranked drivers.
+这些参数表示在最后十圈中比较 Norris 和 Verstappen。另一个视图 `fastest_laps` 会对每位车手的最好成绩排名；`limit` 控制参与排名的车手数量。
 
-The [tool definition](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/conversational-analytics/src/lib/tools/lap-times.ts) declares both views, the available driver numbers, and the allowed lap range in its JSON schema. Your server validates the arguments and executes a read-only query:
+[工具定义](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/conversational-analytics/src/lib/tools/lap-times.ts)在其 JSON schema 中声明了这两个视图、可用的车手编号以及允许的圈数范围。你的服务器校验参数并执行只读查询：
 
 ```ts title="src/lib/tools/lap-times.ts"
 export async function executeQueryLapTimes(argsJson: string) {
@@ -134,31 +134,31 @@ export async function executeQueryLapTimes(argsJson: string) {
 }
 ```
 
-The result contains ranked lap times or aligned chart labels and series. Gateway uses those values to build the answer, and Agent Interface shows the call and its arguments in the **Behind the scenes** timeline.
+结果包含排名后的圈速，或对齐好的图表标签和序列。Gateway 用这些值组织答案，Agent Interface 则会在 **幕后**（Behind the scenes）时间线中展示这次调用及其参数。
 
-The query in the same file uses parameterized SQL. Missing times are left out of comparisons rather than plotted as zero.
+同一文件中的查询使用参数化 SQL。缺失的圈速会被排除在对比之外，而不会按零绘制。
 
-### 3. Choose the components
+### 3. 选择组件
 
-Use the chat library, React UI's built-in library for Agent Interface answers. Its tables, charts, and follow-up suggestions cover every answer, so the example uses it as is:
+使用聊天组件库，即 React UI 为 Agent Interface 回答内置的组件库。它的表格、图表和追问建议覆盖了所有答案类型，因此示例直接原样使用：
 
 ```ts title="src/library.ts"
 export { openuiChatLibrary as library } from "@openuidev/react-ui/genui-lib";
 ```
 
-Every answer is one `Card`: a `Table` or `BarChart` for a ranking, a `LineChart` for a lap-by-lap comparison, and a `FollowUpBlock` at the end. Clicking a follow-up sends its text as the next question.
+每个回答都是一个 `Card`：排名用 `Table` 或 `BarChart`，逐圈对比用 `LineChart`，结尾放一个 `FollowUpBlock`。点击追问建议会把它的文字作为下一个问题发送。
 
-Generate the server specification from the same library used by the renderer:
+用渲染器所用的同一套组件库生成服务端规范：
 
 ```bash
 npm run generate
 ```
 
-This runs `openui generate src/library.ts --spec --out src/generated/spec.json`. It also runs automatically before development and builds.
+该命令会运行 `openui generate src/library.ts --spec --out src/generated/spec.json`。开发和构建之前也会自动运行它。
 
-### 4. Connect Agent Interface
+### 4. 连接 Agent Interface
 
-Agent Interface provides the sidebar, composer, tool timeline, and stop control. Connect generation to the local chat route with `fetchLLM`. It sends the thread's messages in Chat Completions format and reads the route's stream with `openAIReadableStreamAdapter()`:
+Agent Interface 提供侧边栏、输入框、工具时间线和停止控件。用 `fetchLLM` 把生成连接到本地聊天路由。它以 Chat Completions 格式发送线程消息，并用 `openAIReadableStreamAdapter()` 读取路由的流：
 
 ```tsx title="src/components/analytics-chat.tsx"
 const llm = fetchLLM({
@@ -184,17 +184,17 @@ const storage = useOpenuiCloudStorage({
 </AgentInterface>;
 ```
 
-Chat Completions does not store conversations, so the chat route loads each thread's earlier turns from Gateway, with their tool calls and results, and sends them with every question. That is what lets a follow-up build on the previous answer.
+Chat Completions 不存储会话，因此聊天路由会从 Gateway 加载每个线程的先前轮次（包括工具调用及其结果），并随每个问题一并发送。正是这一点让追问能建立在先前回答的基础上。
 
-<Callout type="info" title="Thread storage">
+<Callout type="info" title="线程存储">
 
-`useOpenuiCloudStorage()` keeps the thread list in Gateway, and the chat route saves each turn, tool calls included, to its [Gateway conversation](/docs/gateway/conversations-from-server), so threads and their messages stay after a reload.
+`useOpenuiCloudStorage()` 把线程列表保存在 Gateway 中，聊天路由则把每一轮（包括工具调用）保存到对应的 [Gateway 会话](/docs/gateway/conversations-from-server)，因此刷新页面后线程及其消息仍然存在。
 
 </Callout>
 
-### 5. Stream the answer
+### 5. 流式输出回答
 
-The [prompt](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/conversational-analytics/src/lib/prompt.ts) combines the generated component specification with the available drivers and instructions to call `query_lap_times` before answering. It asks Gateway to choose a presentation that fits the question and use the returned values.
+[提示词](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/conversational-analytics/src/lib/prompt.ts)把生成的组件规范、可用车手信息，以及“先调用 `query_lap_times` 再回答”的指令组合在一起。它要求 Gateway 选择适合问题的呈现方式，并使用返回的值。
 
 ```ts title="src/app/api/chat/route.ts"
 const gateway = new OpenAI({
@@ -229,39 +229,39 @@ const runner = gateway.chat.completions.runTools(
 );
 ```
 
-The route runs `query_lap_times` whenever the model calls it and sends the result back, until the model answers. It streams the answer to Agent Interface as the model writes it, and **Behind the scenes** shows each tool call. Earlier turns come from the Gateway conversation rather than the browser, so every earlier result the model sees is one your server produced. The [chat route](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/conversational-analytics/src/app/api/chat/route.ts) has the details, including error handling.
+模型每次调用 `query_lap_times`，路由就执行它并把结果返回，直到模型给出回答。回答在模型书写的同时流式传给 Agent Interface，**幕后**时间线会展示每次工具调用。之前的轮次来自 Gateway 会话而不是浏览器，因此模型看到的每个先前结果都是你的服务器产生的。[聊天路由](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/conversational-analytics/src/app/api/chat/route.ts)中有包括错误处理在内的实现细节。
 
-## Verify it works
+## 验证效果
 
-In the browser:
+在浏览器中：
 
-1. Ask for the five fastest drivers. Expand **Behind the scenes** to inspect the `query_lap_times` call and its arguments.
-2. Ask for the Norris/Verstappen comparison. Confirm the answer starts appearing while generation is still active.
-3. Ask **“Focus on their final ten laps.”** Confirm the chart covers laps 48 through 57 and retains both drivers.
-4. Click a follow-up suggestion under an answer. Confirm the new answer keeps the drivers and laps from the conversation.
-5. Stop a generation and ask another question to check recovery.
-6. Reload the page and open an earlier thread. Confirm its messages load.
+1. 要求列出最快的五位车手。展开 **幕后**，检查 `query_lap_times` 调用及其参数。
+2. 要求 Norris/Verstappen 对比。确认回答在生成仍在进行时就开始显示。
+3. 提问 **“只看他们最后十圈。”** 确认图表覆盖第 48 圈到第 57 圈，并保留两位车手。
+4. 点击回答下方的追问建议。确认新回答沿用了会话中的车手和圈数。
+5. 中途停止一次生成，再提另一个问题，检查恢复情况。
+6. 刷新页面并打开一个较早的线程，确认其消息能正常加载。
 
-Generated layouts can vary. Check values against the race data in `data/f1.sqlite`. Missing data and tool errors should produce an explanation rather than invented points.
+生成的布局可能有差异。请对照 `data/f1.sqlite` 中的比赛数据核对数值。数据缺失和工具报错时应给出解释，而不是编造数据点。
 
-## Adapt it to your data
+## 适配你自己的数据
 
-Replace `queryLapTimes` with a query to your database or API. Update the tool's arguments and description, then add any components your answers need to `src/library.ts` and regenerate the specification.
+把 `queryLapTimes` 替换为对你自己的数据库或 API 的查询。更新工具的参数和描述，然后把回答所需的组件加入 `src/library.ts`，并重新生成规范。
 
-This example calls Gateway directly from a Next.js route, but the tool and prompt can also run on an agent framework such as LangGraph, the Vercel AI SDK, Mastra, or Google ADK. Agent Interface stays the same and reads the framework's stream with the matching adapter. See our [LangGraph Platform](/docs/build-agents/frameworks/langgraph), [Vercel AI SDK](/docs/build-agents/frameworks/vercel-ai-sdk), and [Vercel Eve](/docs/build-agents/frameworks/vercel-eve) integrations, or the [Mastra](https://github.com/thesysdev/openui/tree/main/examples/agent-frameworks/mastra) and [Google ADK](https://github.com/thesysdev/openui/tree/main/examples/agent-frameworks/google-adk) examples.
+这个示例直接从 Next.js 路由调用 Gateway，但工具和提示词也可以运行在 LangGraph、Vercel AI SDK、Mastra 或 Google ADK 等智能体框架上。Agent Interface 保持不变，用对应的适配器读取框架的流。参见我们的 [LangGraph Platform](/docs/build-agents/frameworks/langgraph)、[Vercel AI SDK](/docs/build-agents/frameworks/vercel-ai-sdk) 和 [Vercel Eve](/docs/build-agents/frameworks/vercel-eve) 集成，或 [Mastra](https://github.com/thesysdev/openui/tree/main/examples/agent-frameworks/mastra) 和 [Google ADK](https://github.com/thesysdev/openui/tree/main/examples/agent-frameworks/google-adk) 示例。
 
-This example runs locally without authentication. Before deploying it, add [authentication](/docs/gateway/authentication), limits on request size, and rate limits. See the [example README](https://github.com/thesysdev/openui/tree/main/examples/cookbooks/conversational-analytics) for the implementation notes.
+这个示例在本地运行时不带身份验证。部署之前，请加上[身份验证](/docs/gateway/authentication)、请求大小限制和速率限制。实现说明见[示例 README](https://github.com/thesysdev/openui/tree/main/examples/cookbooks/conversational-analytics)。
 
-## References
+## 参考资料
 
-- [`@openuidev/react-ui`](/docs/api-reference/react-ui): `AgentInterface` and the chat library.
-- [`@openuidev/react-headless`](/docs/api-reference/react-headless): `fetchLLM()`, `openAIReadableStreamAdapter()`, and `useOpenuiCloudStorage()`, which the example imports through `@openuidev/react-ui`.
-- [`@openuidev/lang-core`](/docs/openui-lang/system-prompts): `generateSystemPrompt()`.
-- [`@openuidev/server`](/docs/gateway/conversations-from-server): saves each turn to the thread's Gateway conversation.
-- [`@openuidev/cli`](/docs/api-reference/cli): `openui generate`.
-- [OpenAI SDK](https://github.com/openai/openai-node): `runTools()` and `toReadableStream()`.
-- [Gateway Chat Completions API](/docs/gateway/api/chat-completions).
-- [Agent Interface quickstart](/docs/agent/getting-started/quickstart).
-- [Agent tools](/docs/build-agents/tools).
+- [`@openuidev/react-ui`](/docs/api-reference/react-ui)：`AgentInterface` 和聊天组件库。
+- [`@openuidev/react-headless`](/docs/api-reference/react-headless)：`fetchLLM()`、`openAIReadableStreamAdapter()` 和 `useOpenuiCloudStorage()`，示例通过 `@openuidev/react-ui` 引入它们。
+- [`@openuidev/lang-core`](/docs/openui-lang/system-prompts)：`generateSystemPrompt()`。
+- [`@openuidev/server`](/docs/gateway/conversations-from-server)：把每一轮保存到线程的 Gateway 会话。
+- [`@openuidev/cli`](/docs/api-reference/cli)：`openui generate`。
+- [OpenAI SDK](https://github.com/openai/openai-node)：`runTools()` 和 `toReadableStream()`。
+- [Gateway Chat Completions API](/docs/gateway/api/chat-completions)。
+- [Agent Interface 快速开始](/docs/agent/getting-started/quickstart)。
+- [智能体工具](/docs/build-agents/tools)。
 
-Data source: [OpenF1](https://openf1.org/docs/), race session `9507`. OpenF1 is an independent project, unaffiliated with Formula 1.
+数据来源：[OpenF1](https://openf1.org/docs/)，比赛场次 `9507`。OpenF1 是独立项目，与 Formula 1 无隶属关系。

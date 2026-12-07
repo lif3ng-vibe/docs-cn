@@ -1,35 +1,35 @@
 ---
-title: Rewriting our Rust WASM Parser in TypeScript
-description: We rewrote our Rust WASM Parser in TypeScript - and it got 3x Faster
+title: 用 TypeScript 重写我们的 Rust WASM 解析器
+description: 我们用 TypeScript 重写了 Rust WASM 解析器——结果快了 3 倍
 author: Thesys Engineering Team
 date: 2026-03-13
 ---
 
-We built the openui-lang parser in Rust and compiled it to WASM.
-The logic was sound: Rust is fast, WASM gives you near-native speed in the browser,
-and our parser is a reasonably complex multi-stage pipeline.
-Why wouldn't you want that in Rust?
+我们最初用 Rust 编写了 openui-lang 解析器，并把它编译成 WASM。
+这个决策听起来很有道理：Rust 很快，WASM 能在浏览器里提供接近原生的速度，
+而我们的解析器又是一条相当复杂的多阶段流水线。
+有什么理由不用 Rust 呢？
 
-Turns out we were optimising the wrong thing.
+事实证明，我们优化的对象错了。
 
-## The Pipeline
+## 流水线
 
-The openui-lang parser converts a custom DSL emitted by an LLM into a React component tree. It runs on every streaming chunk — so latency matters a lot. The pipeline has six stages:
+openui-lang 解析器把 LLM 输出的自定义 DSL 转换成一棵 React 组件树。它在每个流式数据块上都会运行——因此延迟至关重要。流水线包含六个阶段：
 
 ```
 autocloser → lexer → splitter → parser → resolver → mapper → ParseResult
 ```
 
-- **Autocloser**: makes partial (mid-stream) text syntactically valid by appending minimal closing brackets/quotes
-- **Lexer**: single-pass character scanner, emits typed tokens
-- **Splitter**: cuts the token stream into `id = expression` statements
-- **Parser**: recursive-descent expression parser, builds an AST
-- **Resolver**: inline all variable references (hoisting support, circular ref detection)
-- **Mapper**: converts internal AST into the public `OutputNode` format consumed by the React renderer
+- **Autocloser**（自动闭合器）：通过追加最少的闭合括号或引号，让不完整（流式传输中途）的文本在语法上合法
+- **Lexer**（词法分析器）：单遍字符扫描器，产出带类型的 Token
+- **Splitter**（切分器）：把 Token 流切成一条条 `id = expression` 语句
+- **Parser**（解析器）：递归下降表达式解析器，构建 AST
+- **Resolver**（变量解析器）：内联所有变量引用（支持提升、检测循环引用）
+- **Mapper**（映射器）：把内部 AST 转换为 React 渲染器所消费的公开 `OutputNode` 格式
 
-## The WASM Boundary Tax
+## WASM 边界税
 
-Every call to the WASM parser pays a mandatory overhead regardless of how fast the Rust code itself runs:
+每次调用 WASM 解析器都要支付一笔强制性的开销，无论 Rust 代码本身跑得多快：
 
 ```
 JS world                              WASM world
@@ -48,57 +48,57 @@ wasmParse(input)
   return ParseResult
 ```
 
-The Rust parsing itself was never the slow part. The overhead was entirely in the boundary: copy string in, serialize result to JSON string, copy JSON string out, then V8 deserializes it back into a JS object.
+Rust 解析本身从来不是慢的部分。开销完全在边界上：把字符串拷进去，把结果序列化成 JSON 字符串，再把 JSON 字符串拷出来，然后由 V8 把它反序列化回 JS 对象。
 
-## Attempted Fix: Skip the JSON Round-Trip
+## 尝试的修复：跳过 JSON 往返
 
-The natural question was: what if WASM returned a JS object directly, skipping the JSON serialization step? We integrated `serde-wasm-bindgen` which does exactly this — it converts the Rust struct into a `JsValue` and returns it directly.
+一个自然的问题是：如果 WASM 直接返回 JS 对象、跳过 JSON 序列化这一步会怎样？我们集成了 `serde-wasm-bindgen`，它做的正是这件事——把 Rust 结构体转换成 `JsValue` 并直接返回。
 
-It was **30% slower**.
+结果反而**慢了 30%**。
 
-Here's why. JS cannot read a Rust struct's bytes from WASM linear memory as a native JS object — the two runtimes use completely different memory layouts. To construct a JS object from Rust data, `serde-wasm-bindgen` must recursively materialise Rust data into real JS arrays and objects, which involves many fine-grained conversions across the runtime boundary per `parse()` invocation.
+原因如下。JS 无法把 WASM 线性内存中 Rust 结构体的字节当作原生 JS 对象来读取——两个运行时使用完全不同的内存布局。要用 Rust 数据构造 JS 对象，`serde-wasm-bindgen` 必须递归地把 Rust 数据物化成真正的 JS 数组和对象，这意味着每次 `parse()` 调用都要跨越运行时边界进行大量细粒度的转换。
 
-Compare that to the JSON approach: `serde_json::to_string()` runs in pure Rust with zero boundary crossings, produces one string, one `memcpy` copies it to the JS heap, then V8's native C++ `JSON.parse` processes it in a single optimised pass. Fewer, larger, and more optimised operations win over many small ones.
+对比 JSON 方案：`serde_json::to_string()` 在纯 Rust 中运行，零边界穿越，产出一个字符串；一次 `memcpy` 把它拷到 JS 堆；然后 V8 原生的 C++ `JSON.parse` 用一趟优化过的流程处理完。更少、更大、更优化的操作，胜过大量小操作。
 
-### Benchmark: JSON string vs direct JsValue (1000 runs, µs per call)
+### 基准测试：JSON 字符串 vs 直接 JsValue（1000 次运行，单位 µs）
 
-| Fixture      | JSON round-trip | serde-wasm-bindgen | Change      |
+| 测试样本     | JSON 往返       | serde-wasm-bindgen | 变化        |
 | ------------ | --------------- | ------------------ | ----------- |
 | simple-table | 20.5            | 22.5               | -9% slower  |
 | contact-form | 61.4            | 79.4               | -29% slower |
 | dashboard    | 57.9            | 74.0               | -28% slower |
 
-We reverted this change immediately.
+我们立即回退了这个改动。
 
-## The Real Fix: Eliminate the Boundary Entirely
+## 真正的修复：彻底消除边界
 
-We ported the full parser pipeline to TypeScript. Same six-stage architecture, same `ParseResult` output shape — no WASM, no boundary, runs entirely in the V8 heap.
+我们把整条解析器流水线移植到了 TypeScript。同样的六阶段架构，同样的 `ParseResult` 输出结构——没有 WASM，没有边界，完全运行在 V8 堆里。
 
-### Benchmark Method: One-Shot Parse
+### 基准测试方法：单次解析
 
-**What is measured:** A single `parse(completeString)` call on the finished output string. This isolates per-call parser cost.
+**测量内容**：对最终输出字符串的一次 `parse(completeString)` 调用。这隔离出了每次调用的解析器开销。
 
-**How it was run:** 30 warm-up iterations to stabilise JIT, then 1000 timed iterations using `performance.now()` (µs precision). The median is reported. Fixtures are real LLM-generated component trees serialised in each format's real streaming syntax.
+**运行方式**：先做 30 次预热迭代以稳定 JIT，再用 `performance.now()`（微秒精度）计时 1000 次迭代，报告中位数。测试样本是真实的 LLM 生成组件树，按各自格式真实的流式语法序列化。
 
-**Fixtures:**
+**测试样本**：
 
-- `simple-table` — root + one Table with 3 columns and 5 rows (~180 chars)
-- `contact-form` — root + form layout with 6 input fields + submit button (~400 chars)
-- `dashboard` — root + sidebar nav + 3 metric cards + chart + data table (~950 chars)
+- `simple-table`——根节点 + 一个 3 列 5 行的 Table（约 180 字符）
+- `contact-form`——根节点 + 含 6 个输入框和提交按钮的表单布局（约 400 字符）
+- `dashboard`——根节点 + 侧边栏导航 + 3 个指标卡片 + 图表 + 数据表（约 950 字符）
 
-### Results: One-Shot Parse (median µs, 1000 runs)
+### 结果：单次解析（中位数 µs，1000 次运行）
 
-| Fixture      | TypeScript | WASM | Speedup  |
+| 测试样本     | TypeScript | WASM | 提速     |
 | ------------ | ---------- | ---- | -------- |
 | simple-table | 9.3        | 20.5 | **2.2x** |
 | contact-form | 13.4       | 61.4 | **4.6x** |
 | dashboard    | 19.4       | 57.9 | **3.0x** |
 
-## The Algorithmic Problem: O(N²) Streaming
+## 算法层面的问题：O(N²) 的流式解析
 
-Eliminating WASM fixed the per-call cost, but the streaming architecture still had a deeper inefficiency.
+消除 WASM 解决了单次调用的成本，但流式架构还藏着一个更深层的低效。
 
-The parser is called on every LLM chunk. The naïve approach accumulates chunks and re-parses the entire string from scratch each time:
+解析器在 LLM 的每个数据块上都会被调用。朴素的做法是不断累积数据块，并每次都从头重新解析整个字符串：
 
 ```
 Chunk 1:  parse("root = Root([t")              → 14 chars
@@ -106,11 +106,11 @@ Chunk 2:  parse("root = Root([tbl])\ntbl = T") → 27 chars
 Chunk 3:  parse(full_accumulated_string)        → ...
 ```
 
-For a 1000-char output delivered in 20-char chunks: 50 parse calls processing a cumulative total of ~25,000 characters. O(N²) in the number of chunks.
+对于一个 1000 字符的输出、按每次 20 字符分块送达：50 次 parse 调用累计要处理约 25,000 个字符——随数据块数量呈 O(N²) 增长。
 
-### The Fix: Statement-Level Incremental Caching
+### 修复方案：语句级增量缓存
 
-Statements terminated by a depth-0 newline are **immutable** — the LLM will never come back and modify them. We added a streaming parser that caches completed statement ASTs:
+以深度为 0 的换行符结尾的语句是**不可变的**——LLM 永远不会回头修改它们。我们加入了一个流式解析器，缓存已完成语句的 AST：
 
 ```
 State: { buf, completedEnd, completedSyms, firstId }
@@ -122,66 +122,66 @@ On each push(chunk):
   4. Merge cached + pending → resolve + map → return ParseResult
 ```
 
-Completed statements are never re-parsed. Only the trailing in-progress statement is re-parsed per chunk. O(total_length) instead of O(N²).
+已完成的语句永远不会被重新解析。每个数据块只重新解析末尾那条进行中的语句。复杂度从 O(N²) 降为 O(total_length)。
 
-### Benchmark Method: Full-Stream Total Parse Cost
+### 基准测试方法：全流式总解析成本
 
-**What is measured:** The **total parse overhead accumulated across every chunk call for one complete document**. This is different from the one-shot benchmark — it measures the sum of all parse calls during a real stream, not a single call. This is the number that affects actual user-perceived responsiveness.
+**测量内容**：**一份完整文档在每次数据块调用中累积下来的总解析开销**。这与单次解析基准不同——它度量的是真实流式传输期间所有 parse 调用的总和，而不是单次调用。这才是影响用户实际感知响应速度的数字。
 
-**How it was run:** Documents are replayed in 20-char chunks. Each chunk triggers a `parse()` (naïve) or `push()` (incremental) call. Total time across all calls is recorded. 100 full-stream replays, median taken.
+**运行方式**：文档以 20 字符的数据块重放。每个数据块触发一次 `parse()`（朴素）或 `push()`（增量）调用，记录所有调用的总耗时。重放 100 次完整流，取中位数。
 
-### Results: Full-Stream Total Parse Cost (median µs across all chunks)
+### 结果：全流式总解析成本（所有数据块的中位数 µs）
 
-| Fixture      | Naïve TS (re-parse every chunk) | Incremental TS (cache completed) | Speedup                                   |
+| 测试样本     | 朴素 TS（每块重解析）           | 增量 TS（缓存已完成）            | 提速                                      |
 | ------------ | ------------------------------- | -------------------------------- | ----------------------------------------- |
 | simple-table | 69                              | 77                               | none (single statement, no cache benefit) |
 | contact-form | 316                             | 122                              | **2.6x**                                  |
 | dashboard    | 840                             | 255                              | **3.3x**                                  |
 
-The `simple-table` fixture is a single statement — there's nothing to cache, so both approaches are equivalent. The benefit scales with the number of statements because more of the document gets cached and skipped on each chunk.
+`simple-table` 样本只有一条语句——没有东西可缓存，所以两种方式持平。收益随语句数量增长，因为每个数据块到来时，文档中有更多部分已被缓存并直接跳过。
 
-### Why the two TS numbers look different
+### 为什么两个 TS 数字看起来不一样
 
-The one-shot table shows 13.4µs for `contact-form`; the streaming table shows 316µs (naïve). These are not contradictory — they measure different things:
+单次解析表格中 `contact-form` 是 13.4µs；流式表格中是 316µs（朴素）。两者并不矛盾——它们度量的是不同的东西：
 
-- **13.4µs** = cost of one `parse()` call on the complete 400-char string
-- **316µs** = total cost of ~20 `parse()` calls during the stream (chunk 1 parses 20 chars, chunk 2 parses 40 chars, ..., chunk 20 parses 400 chars — cumulative sum of all those growing calls)
+- **13.4µs** = 对完整 400 字符字符串一次 `parse()` 调用的成本
+- **316µs** = 流式传输期间约 20 次 `parse()` 调用的总成本（第 1 块解析 20 字符，第 2 块解析 40 字符，……第 20 块解析 400 字符——所有这些不断变长的调用之和）
 
-## Summary
+## 总结
 
-| Approach                    | Per-call cost | Full-stream total | Notes                                   |
-| --------------------------- | ------------- | ----------------- | --------------------------------------- |
-| WASM + JSON round-trip      | 20-61µs       | baseline          | Copy overhead each call                 |
-| WASM + serde-wasm-bindgen   | 22-79µs       | +9-29% slower     | Hundreds of internal boundary crossings |
-| TypeScript (naïve re-parse) | 9-19µs        | 69-840µs          | No boundary, but O(N²) streaming        |
-| TypeScript (incremental)    | 9-19µs        | 69-255µs          | No boundary + O(N) streaming            |
+| 方案                        | 单次调用成本  | 全流式总计       | 备注                                   |
+| --------------------------- | ------------- | ---------------- | --------------------------------------- |
+| WASM + JSON 往返            | 20-61µs       | baseline         | 每次调用都有拷贝开销                    |
+| WASM + serde-wasm-bindgen   | 22-79µs       | +9-29% slower    | 数百次内部边界穿越                      |
+| TypeScript（朴素重解析）    | 9-19µs        | 69-840µs    | 无边界，但流式是 O(N²)                  |
+| TypeScript（增量）          | 9-19µs        | 69-255µs    | 无边界 + 流式是 O(N)                    |
 
-**End result: 2.2-4.6x faster per call and 2.6-3.3x lower total streaming cost.**
+**最终结果：单次调用快 2.2-4.6 倍，流式总成本降低 2.6-3.3 倍。**
 
-## When WASM Actually Helps
+## WASM 真正适用的场景
 
-This experience sharpened our thinking on the right use cases for WASM:
+这次经历让我们对 WASM 的适用场景想得更清楚了：
 
-✅ **Compute-bound with minimal interop**: image/video processing, cryptography, physics simulations, audio codecs. Large input → scalar output or in-place mutation. The boundary is crossed rarely.
+✅ **以计算为主、几乎不需要互操作**：图像/视频处理、密码学、物理模拟、音频编解码。大输入 → 标量输出或原地修改。很少跨越边界。
 
-✅ **Portable native libraries**: shipping C/C++ libraries (SQLite, OpenCV, libpng) to the browser without a full JS rewrite.
+✅ **可移植的原生库**：把 C/C++ 库（SQLite、OpenCV、libpng）带到浏览器，而不必用 JS 全部重写。
 
-❌ **Parsing structured text into JS objects**: you pay the serialization cost either way. The parsing computation is fast enough that V8's JIT eliminates any Rust advantage. The boundary overhead dominates.
+❌ **把结构化文本解析成 JS 对象**：无论如何你都要付出序列化成本。解析计算本身足够快，V8 的 JIT 会抹平 Rust 的任何优势。边界开销才是主导。
 
-❌ **Frequently-called functions on small inputs**: if the function is called 50 times per stream and the computation takes 5µs, you cannot amortise the boundary cost.
+❌ **在小输入上被频繁调用的函数**：如果一个函数在每次流中调用 50 次、而计算只耗时 5µs，你就无法摊薄边界成本。
 
-## Key Takeaways
+## 核心要点
 
-1. **Profile where time is actually spent before choosing the implementation language.**
-   For us, the cost was never in the computation - it was always in data transfer across the WASM-JS boundary.
+1. **在选择实现语言之前，先弄清时间到底花在哪里。**
+   对我们来说，成本从来不在计算上，而是一直在跨越 WASM-JS 边界的数据传输上。
 
-2. **"Direct object passing" through `serde-wasm-bindgen` is not cheaper.**
-   Constructing a JS object field-by-field from Rust involves more boundary crossings than a single JSON string transfer, not fewer.
-   The boundary crossings happen inside the single FFI call, invisibly.
+2. **通过 `serde-wasm-bindgen`“直接传递对象”并不更便宜**。
+   从 Rust 逐字段构造一个 JS 对象，所需的边界穿越次数比单次 JSON 字符串传输更多，而不是更少。
+   这些边界穿越发生在单次 FFI 调用内部，悄无声息。
 
-3. **Algorithmic complexity improvements dominate language-level optimisations.**
-   Going from O(N²) to O(N) in the streaming case had a larger practical impact than switching from WASM to TypeScript.
+3. **算法复杂度的改进胜过语言层面的优化**。
+   在流式场景中把 O(N²) 降到 O(N)，其现实影响比从 WASM 换成 TypeScript 更大。
 
-4. **WASM and JS do not share a heap.**
-   WASM has a flat linear memory (`WebAssembly.Memory`) that JS can read as raw bytes, but those bytes are Rust's internal layout - pointers, enum discriminants, alignment padding - completely opaque to the JS runtime.
-   Conversion is always required and always costs something.
+4. **WASM 和 JS 并不共享堆**。
+   WASM 拥有一块平坦的线性内存（`WebAssembly.Memory`），JS 可以把它当作原始字节读取，但这些字节是 Rust 的内部布局——指针、枚举判别值、对齐填充——对 JS 运行时完全不透明。
+   转换永远不可避免，而且永远有代价。

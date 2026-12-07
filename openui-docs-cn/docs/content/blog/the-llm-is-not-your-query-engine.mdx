@@ -1,51 +1,51 @@
 ---
-title: "Your LLM is not a query engine"
-description: "An architectural analysis of tool-calling loops in data applications: why routing every interaction through the model scales poorly in tokens, latency, and reliability, and how Generative UI restructures the data path."
+title: "你的 LLM 不是查询引擎"
+description: "对数据应用中工具调用循环的架构分析：为什么让每次交互都经过模型在 Token、延迟和可靠性上都难以扩展，以及生成式 UI 如何重构数据路径。"
 author: "Thesys Engineering Team"
 date: 2026-07-23
 ---
 
 import { LiveFilterDemo } from "./components/live-filter-demo";
 
-Conversational data applications give the model two jobs that are usually conflated: **understanding what the user wants** and **fetching the data**. The first is what language models are good at. The second is a systems problem that language models solve badly, at a cost that grows with every interaction.
+会话式数据应用给了模型两个通常被混为一谈的任务：**理解用户想要什么**和**取回数据**。前者是语言模型擅长的；后者是一个系统问题，语言模型解决得很糟，而且代价随每一次交互增长。
 
-This post examines the dominant architecture for these applications (the tool-calling loop), analyzes where its costs come from, and presents the Generative UI alternative: the model generates an interactive interface once, and all later data access happens outside the model. The demo below shows both side by side.
+本文分析这类应用的主流架构（工具调用循环），剖析它的成本从何而来，并给出生成式 UI 的替代方案：模型只生成一次可交互的界面，之后所有数据访问都发生在模型之外。下面的演示将两者并排展示。
 
 <LiveFilterDemo />
 
-## Status quo: the tool-calling loop
+## 现状：工具调用循环
 
-The standard architecture for an AI data application is a function-calling loop. The application exposes a set of tools (SQL queries, API endpoints, aggregation functions), and the model calls them in conversation. Every interaction, including trivial ones, flows through the model:
+AI 数据应用的标准架构是一个函数调用循环。应用暴露一组工具（SQL 查询、API 端点、聚合函数），模型在会话中调用它们。每一次交互——包括最微不足道的——都要流经模型：
 
-![Architecture comparison: a tool-calling loop routes every interaction and its data through the LLM, while Generative UI calls the LLM once and handles later interactions through a deterministic renderer](./images/tool-calling-loop-vs-generative-ui.png)
+![架构对比：工具调用循环让每次交互及其数据都流经 LLM，而生成式 UI 只调用一次 LLM，之后的交互由确定性的渲染器处理](./images/tool-calling-loop-vs-generative-ui.png)
 
-Consider the left panel of the demo above. A user is viewing revenue for the last 7 days and wants 30 instead. Here is that adjustment through both architectures:
+看一下上面演示的左侧面板。用户正在查看最近 7 天的收入，想改成 30 天。这个调整在两种架构下的过程如下：
 
-![The same filter change through both architectures: the tool-calling loop takes five steps including two LLM passes that rewrite the query and retype the numbers, while Generative UI takes three deterministic steps at zero tokens in about 100ms](./images/tool-calling-loop-vs-generative-ui-filter-change.png)
+![同一次筛选变更在两种架构下的对比：工具调用循环要五步，包括两次重写查询并重新抄写数字的 LLM 调用；生成式 UI 只要三步确定性操作，零 Token，约 100ms 完成](./images/tool-calling-loop-vs-generative-ui-filter-change.png)
 
-The model is called twice per turn: once to write the tool call, once to interpret its result. Both calls carry the full conversation history, and the result rows enter the context window, where they stay for the rest of the session.
+每一轮要调用模型两次：一次写工具调用，一次解读它的结果。两次调用都携带完整的会话历史，结果行进入上下文窗口，并在会话的剩余时间里一直留在那里。
 
-This architecture is the default for good reasons: it needs no client-side runtime, it handles arbitrary requests, and it maps directly onto the function-calling APIs every model provider ships. For one-off questions it is the right design. The problems appear when the workload is interactive, when the same user keeps adjusting the same data.
+这种架构成为默认选择是有充分理由的：它不需要客户端运行时，能处理任意请求，而且直接对应每家模型供应商都提供的函数调用 API。对于一次性的提问，它是正确的设计。当工作负载是交互式的——同一个用户不断调整同一份数据——问题就出现了。
 
-## Problem analysis
+## 问题分析
 
-Three costs compound in the tool loop, and all three scale with how often the user interacts, not with how hard the request is.
+工具循环里有三种成本在叠加，而这三种都随用户交互的频率增长，与请求本身有多复杂无关。
 
-**1. History accumulation.** Each turn re-sends the full conversation, which in a data application contains every previous tool result. The tenth filter adjustment costs more than the first, despite being the same operation.
+**1. 历史累积**：每一轮都重发完整会话，而在数据应用里，会话包含之前每一次工具的结果。第十次筛选调整比第一次更贵，尽管操作完全相同。
 
-**2. Data ingestion.** For data-heavy workloads this is the dominant term: a 500-row aggregate serializes to 10 to 20k tokens, and it stays in the context for every later turn. The model is being used as a channel for moving data, the most expensive one available.
+**2. 数据摄入**：对数据密集的工作负载来说这是占大头的一项：一个 500 行的聚合结果序列化后是 1 万到 2 万个 Token，并且会在之后的每一轮里都留在上下文中。模型被当成了搬运数据的通道，而且是现有选项里最贵的那一个。
 
-**3. Query re-derivation.** The query is rewritten from scratch on every turn, and each rewrite is a fresh sample from the model. A region filter set in turn 3 can be silently dropped in turn 7; nothing guarantees consistency between one turn's query and the next.
+**3. 查询重推导**：查询在每一轮都从头重写，而每次重写都是模型的一次全新采样。第 3 轮设置的地区筛选，到第 7 轮可能被悄悄丢掉；没有任何机制保证相邻两轮的查询彼此一致。
 
-There is a fourth cost that is harder to measure: **every number the user reads was retyped by the model.** It receives rows and types them back as prose. A transposed digit or a mixed-up row is a silent failure; no part of the system can check a narrated figure against the underlying data.
+还有第四种更难度量的成本：**用户读到的每一个数字，都是模型重新抄写出来的**。它接收数据行，再把它们打成文字。一位数字错位或一行数据张冠李戴都是静默失败；系统里没有任何环节能把叙述中的数字与底层数据核对。
 
-Latency has the same shape. Each adjustment pays two model calls with a growing prompt, so the smallest interactive change (a dropdown) pays the full round-trip price. And the answer is static prose: every adjustment to it forces another model call.
+延迟也是同样的形状。每次调整都要付两次模型调用的钱，而提示词还在不断变长，所以最小的一次交互变更（点一下下拉框）也要付完整的往返代价。而且答案是静态的文字：对它的每一次调整都迫使再调用一次模型。
 
-## The Generative UI alternative: the model generates the interface
+## 生成式 UI 的替代方案：让模型生成界面
 
-Generative UI changes the model's role. Instead of answering with data, the model writes a short declarative spec for an interactive widget: controls, visualizations, and the queries that feed them. Data access moves out of the model entirely and into a client-side runtime.
+生成式 UI 改变了模型的角色。模型不再用数据来回答，而是为一个可交互的控件写一份简短的声明式规格：控件、可视化，以及喂给它们数据的查询。数据访问完全移出模型，进入客户端运行时。
 
-In [OpenUI Lang](/docs/openui-lang/overview), the response to "show revenue by region, filterable by date range" is:
+在 [OpenUI Lang](/docs/openui-lang/overview) 中，对“按地区展示收入，可按日期范围筛选”的回应是：
 
 ```text
 $days = "7"
@@ -56,23 +56,23 @@ chart = BarChart(metrics.rows.region, [Series("Revenue", metrics.rows.revenue)])
 tbl = Table([Col("Region", metrics.rows.region), Col("Revenue", metrics.rows.revenue, "number")])
 ```
 
-Six statements, a few hundred output tokens, and no data anywhere in them. `metrics.rows.revenue` is a reference the runtime resolves, not a value the model typed. Three pieces make it work:
+六条语句、几百个输出 Token，其中不含任何数据。`metrics.rows.revenue` 是一个由运行时解析的引用，而不是模型抄写的值。让它运转起来的是三样东西：
 
-**Reactive state.** `$days` is a [state variable](/docs/openui-lang/reactive-state), bound two-way to the `Select`. State lives in the client runtime, not in the conversation.
+**响应式状态**：`$days` 是一个[状态变量](/docs/openui-lang/reactive-state)，与 `Select` 双向绑定。状态保存在客户端运行时里，而不是会话里。
 
-**Declared queries.** [`Query`](/docs/openui-lang/queries-mutations) names a tool, its parameters, and which state variables feed it. Whenever a referenced `$variable` changes, the query re-runs. The query itself is fixed at generation time; only its parameters change afterward.[^1]
+**声明的查询**：[`Query`](/docs/openui-lang/queries-mutations) 指明一个工具、它的参数，以及哪些状态变量喂给它。只要被引用的 `$variable` 发生变化，查询就重新执行。查询本身在生成时就已固定；之后变化的只有它的参数。[^1]
 
-**A runtime executor.** The renderer runs queries directly against the application's tool layer (an API route, an MCP endpoint, a database function). The model is not on this path.
+**运行时执行器**：渲染器直接对应用的工具层（一个 API 路由、一个 MCP 端点、一个数据库函数）执行查询。模型不在这条路径上。
 
-This is what the right panel of the demo does, and the right half of the diagram above: the state variable updates, the runtime re-runs the declared query in about 100ms at zero tokens, and the rows flow from the database straight to the browser. The model is never contacted: a filter change is deterministic re-execution of a declared query with new parameters. The model handles intent; the runtime handles interaction.
+演示的右侧面板和上面示意图的右半边做的正是这件事：状态变量更新，运行时在大约 100ms 内以零 Token 重新执行声明的查询，数据行从数据库直达浏览器。模型完全不被打扰：筛选变更只是用新参数对一条已声明查询做确定性重执行。模型负责意图；运行时负责交互。
 
-### Regeneration is also restructured
+### 重新生成也被重构了
 
-Interactions that change intent rather than parameters ("break this down by category instead") do return to the model, but the round trip is smaller on both sides.
+改变意图而非参数的交互（“改成按类别拆分”）确实会回到模型，但这个往返在两侧都更小。
 
-The input is data-free: the follow-up ships with the current widget spec, the six statements above, not the result sets behind them. Tool-loop history accumulates data; Generative UI history accumulates specs, a compact and roughly constant-size record of application state.
+输入不带数据：后续请求只附带当前的控件规格，也就是上面那六条语句，而不是它们背后的结果集。工具循环的历史累积数据；生成式 UI 的历史累积规格——一份紧凑、大小大致恒定的应用状态记录。
 
-The output is a delta. The spec language is assignment-based and the last definition of a name wins, so the model redeclares only the statements that changed:
+输出是一个增量。规格语言基于赋值语句，同一个名称以最后一次定义为准，所以模型只重新声明发生变化的那几条语句：
 
 ```text
 metrics = Query("query_orders", {days: $days, groupBy: "category"}, {rows: []})
@@ -80,61 +80,61 @@ chart = BarChart(metrics.rows.category, [Series("Revenue", metrics.rows.revenue)
 tbl = Table([Col("Category", metrics.rows.category), Col("Revenue", metrics.rows.revenue, "number")])
 ```
 
-The runtime merges these into the running program ([incremental editing](/docs/openui-lang/incremental-editing)). `$days`, `filter`, and `root` are untouched and keep working, and the new query runs outside the model, same as a filter change.
+运行时把这些合并进正在运行的程序（[增量编辑](/docs/openui-lang/incremental-editing)）。`$days`、`filter` 和 `root` 原封不动、继续工作，新查询照样在模型之外执行，和一次筛选变更一样。
 
-## Trade-off comparison
+## 权衡对比
 
-Both kinds of change compare favorably to the loop:
+两类变更与循环相比都占优：
 
-| Change type                            | Tool-calling loop                             | Generative UI                                                     |
+| 变更类型                               | 工具调用循环                                  | 生成式 UI                                                         |
 | -------------------------------------- | --------------------------------------------- | ----------------------------------------------------------------- |
-| Parameter change (filter, date range)  | Full round trip + result rows through context | **Zero tokens.** Runtime re-executes the declared query           |
-| Intent change (new breakdown, new viz) | Full round trip + result rows through context | **Reduced LLM call.** Spec in, delta out; data bypasses the model |
+| 参数变更（筛选器、日期范围）           | 完整往返 + 结果行经过上下文                   | **零 Token**：运行时重新执行已声明的查询                          |
+| 意图变更（新的拆分维度、新的可视化）   | 完整往返 + 结果行经过上下文                   | **LLM 调用缩减**：规格进、增量出；数据绕过模型                    |
 
-### **Generative UI can reduce LLM token usage by about 94%**
+### **生成式 UI 可将 LLM Token 用量降低约 94%**
 
-Consider a representative session with one initial question, five filter changes, and one intent change:
+考虑一个有代表性的会话：一次初始提问、五次筛选变更、一次意图变更：
 
-1. "Show revenue for the last 7 days by region."
-2. Change the range to 30 days.
-3. Select Europe.
-4. Select electronics.
-5. Return to 7 days.
-6. Select all regions.
-7. "Now group it by category."
+1. “按地区展示最近 7 天的收入。”
+2. 把范围改成 30 天。
+3. 选择欧洲。
+4. 选择电子产品。
+5. 改回 7 天。
+6. 选择全部地区。
+7. “现在按类别分组。”
 
-For a conservative estimate, assume each tool-loop turn costs 8k tokens for the query result and 2k for the prompt, tool call, and answer. We deliberately leave out re-sending earlier results, even though they stay in the history.
+为保守估算起见，假设工具循环的每一轮花费 8k Token 于查询结果、2k Token 于提示词、工具调用和回答。我们刻意没有计入早前结果的重发，尽管它们仍然留在历史里。
 
-![Token comparison showing a 94.3 percent reduction: 70k tokens for a seven-turn tool-calling loop versus 4k tokens for Generative UI](./images/tool-calling-vs-generative-ui-token-reduction.png)
+![Token 对比，降幅 94.3%：七轮工具调用循环耗 70k Token，而生成式 UI 只需 4k Token](./images/tool-calling-vs-generative-ui-token-reduction.png)
 
-The estimate favors the loop on purpose: in a real conversation, later turns also re-send earlier result sets, which makes them more expensive and the savings larger. Prompt caching narrows the history cost but not the rest. Rows still enter the context on every turn, and the model still rewrites the query on every turn.
+这个估算刻意偏向循环一方：在真实会话里，后面的轮次还会重发更早的结果集，这会让它们更贵，也让节省更多。提示词缓存能压缩历史成本，但压不掉其余部分。每一轮仍有数据行进入上下文，每一轮模型仍要重写查询。
 
-**Latency.** A parameter change drops from a two-call model round trip (seconds) to a single database query (~100ms). Intent changes are faster too: the model streams a three-statement delta while the existing interface stays rendered, and because the `root` statement streams early, the interface shell renders before generation completes.
+**延迟**：参数变更从两次模型调用的往返（秒级）降为一次数据库查询（约 100ms）。意图变更也更快：模型流式输出一个三语句的增量，而现有界面保持渲染；由于 `root` 语句很早流出，界面外壳在生成完成之前就已渲染出来。
 
-**Reliability.** The two architectures differ in what kind of error they make.
+**可靠性**：两种架构的差异在于它们会犯哪种错误。
 
-Tool-loop failures live in the data: made-up or miscopied values in narration, inconsistent query rewrites across turns. Both are silent; nothing exists to check a narrated number against.
+工具循环的失败藏在数据里：叙述中编造或抄错的取值、各轮之间互相矛盾的查询重写。两者都是静默的；没有任何东西可以用来核对叙述出来的数字。
 
-In Generative UI, **every displayed number comes from a real query result**: the model writes references that the runtime resolves, so an invented value would have to appear as a literal in the spec, where it is easy to catch. What can still go wrong is small and visible: a filter bound to the wrong parameter, a misleading chart title. The parser catches the structural cases before render and sends them back for correction, and the rest show up on screen, where a chart grouped by the wrong dimension gets fixed in one message. A wrong number in prose is never noticed.
+在生成式 UI 里，**每一个展示出来的数字都来自真实的查询结果**：模型写的是由运行时解析的引用，一个编造的值必须以字面量的形式出现在规格里，而那很容易被发现。仍可能出错的地方小而可见：筛选器绑错了参数、图表标题有误导性。解析器在渲染前捕获结构性问题并退回修正，其余问题直接出现在屏幕上——一个按错误维度分组的图表，一条消息就能修好。而文字里的错误数字从来无人察觉。
 
-## Edge cases and limitations
+## 边界情况与局限
 
-Generative UI changes where the model sits. It does not remove the model, and it does not fit every workload.
+生成式 UI 改变的是模型所处的位置。它并不移除模型，也不适用于每一种工作负载。
 
-**The widget only handles interactions it was built with.** If the dashboard has date and region filters, changing either is free. If the user asks to compare currencies and no currency control exists, the request returns to the model, which can add the control; after that, currency changes are free too.
+**控件只能处理它生来就有的交互**：如果仪表盘有日期和地区筛选器，改动两者都是免费的。如果用户要求比较货币，而货币控件不存在，请求就回到模型，由它加上这个控件；此后，货币变更也是免费的。
 
-**Some questions need new computation.** A predefined tool like `query_orders` covers common filters, but not "correlate refund rates with shipping carriers." For those, the model can generate a SQL or Python script, bind its output to the widget, and run it outside the LLM, which still keeps the result sets out of the context window. Generated code must run in a sandbox with restricted data access, time limits, and resource limits.
+**有些问题需要新的计算**：像 `query_orders` 这样的预定义工具覆盖常见筛选，但覆盖不了“把退款率与承运商关联起来”。对于这类问题，模型可以生成一段 SQL 或 Python 脚本，把它的输出绑定到控件上，并在 LLM 之外运行——这仍然能让结果集远离上下文窗口。生成的代码必须在沙箱里运行，带受限的数据访问、时间限制和资源限制。
 
-**The generated interface can still be wrong.** The model might wire a filter to the wrong parameter or pick the wrong chart. Structural problems (unknown components, invalid props, missing tools) are caught and can be sent back for correction; semantic mistakes still need user feedback, like "group this by category, not region."
+**生成的界面仍可能出错**：模型可能把筛选器接到错误的参数上，或选错图表。结构性的问题（未知组件、非法 props、缺失的工具）会被捕获并可退回修正；语义错误仍需要用户反馈，比如“按类别分组，而不是按地区”。
 
-**The gains come from repetition.** A dashboard that users filter and explore all day avoids dozens of model calls. A one-off question with no follow-up has nothing to save, and a plain tool loop serves it fine.
+**收益来自重复**：一个被用户整天筛选、探索的仪表盘能省下几十次模型调用。而一个没有后续追问的一次性提问没什么可省的，用普通的工具循环就很合适。
 
-## Summary
+## 总结
 
-The tool-calling loop puts the model on the data path and pays for it on every interaction: history that grows superlinearly, result sets serialized through the context window, queries rewritten by sampling, and numbers retyped by a process that can silently corrupt them.
+工具调用循环把模型放到了数据路径上，并在每一次交互中为此付费：超线性增长的历史、经上下文窗口序列化的结果集、靠采样重写的查询，以及由一个可能悄悄篡改它们的过程重新抄写的数字。
 
-Generative UI takes the model off that path. It compiles intent into an interface spec once, and a client runtime executes parameterized queries directly against the application's tool layer from then on. Parameter changes cost zero tokens; intent changes cost a small, data-free delta; and the remaining errors are schema-checkable and visible.
+生成式 UI 把模型从这条路径上请了下来。它把意图一次性编译成界面规格，此后由客户端运行时直接对应用的工具层执行参数化查询。参数变更花费零 Token；意图变更花费一个小的、不带数据的增量；剩余的错误都是可通过 schema 校验且可见的。
 
-We have argued before that [specification syntax matters](/blog/stop-making-ai-write-json) for token efficiency at the format level. The architectural version of that argument is larger: the dominant token expense in an interactive data application was never the output format. It was routing data through a language model on every interaction. The model decides what the interface should be. The runtime does the rest.
+我们此前论证过，在格式层面，[规范语法](/blog/stop-making-ai-write-json)对 Token 效率至关重要。而在架构层面，这个论证的分量更大：交互式数据应用中占主导的 Token 开销，从来都不是输出格式，而是让数据在每一次交互中都经过一个语言模型。由模型决定界面应该是什么样，其余的交给运行时。
 
-[^1]: Complex questions follow the same pattern. If the answer is a join, the model can declare one richer SQL query. If it does not fit a single SQL statement, the model can generate a small ephemeral script, bind the widget's filters to its parameters, and the runtime executes it on later interactions without the model, the way a dashboard binds its controls to a saved query.
+[^1]: 复杂问题也遵循同样的模式。如果答案是 join，模型可以声明一条更丰富的 SQL 查询。如果它塞不进单条 SQL 语句，模型可以生成一个小的临时脚本，把控件的筛选器绑定到它的参数上，运行时在之后的交互中不经模型直接执行它——就像仪表盘把控件绑定到一条保存的查询上那样。

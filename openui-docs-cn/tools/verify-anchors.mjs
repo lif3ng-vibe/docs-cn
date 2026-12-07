@@ -48,7 +48,8 @@ for (const batch of fs.readdirSync(MAPS_ROOT)) {
   for (const f of walk(bdir, ".map.md")) {
     for (const line of fs.readFileSync(f, "utf8").split("\n")) {
       const m = line.match(/^(.+?)\s*\|\s*(.+?)\s*\|\s*(\S+)\s*$/);
-      if (!m || m[3] === '新锚点') continue; // 表头行
+      // 表头行、占位行（无标题文件的 `（…） | - | -`）、`#` 开头的自述行都跳过
+      if (!m || m[3] === '新锚点' || m[3] === '-' || m[1].trimStart().startsWith('#') || m[1].trimStart().startsWith('（')) continue;
       const [, , , anchorRaw] = m;
       let anchor = anchorRaw;
       try {

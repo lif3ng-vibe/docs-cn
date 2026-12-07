@@ -29,10 +29,10 @@ export const dashboards = openui.defineDashboard({
 
 | 选项            | 描述                                                                           |
 | --------------- | ------------------------------------------------------------------------------ |
-| `library`       | 组件库的 spec。参见[组件库](#component-library)。                              |
+| `library`       | 组件库的 spec。参见[组件库](#组件库)。                              |
 | `model`         | 构建和编辑仪表盘的模型，格式为 `provider/model`。推荐：`google/gemini-4-neon-free`。参见[模型](/docs/gateway/models)。 |
 | `tools`         | 你的数据工具。参见[连接数据](/docs/dashboards/connect-data)。                  |
-| `mcp`           | 一个或多个 MCP 服务器，仪表盘可以调用其工具。参见[连接数据](/docs/dashboards/connect-data#mcp-servers)。 |
+| `mcp`           | 一个或多个 MCP 服务器，仪表盘可以调用其工具。参见[连接数据](/docs/dashboards/connect-data#mcp-服务器)。 |
 | `promptOptions` | 追加到模型构建仪表盘所用提示词中的 `preamble`、`examples` 和 `additionalRules`。 |
 
 `tools` 和 `mcp` 至少需要其一。

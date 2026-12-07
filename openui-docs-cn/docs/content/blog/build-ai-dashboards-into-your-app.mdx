@@ -1,31 +1,31 @@
 ---
-title: "What it takes to ship AI dashboards in your app"
-seoTitle: "How to build AI dashboards like OpenDashboards, Claude Dashboards and Claude Data into your own app"
-description: "Claude Dashboards turns a question about your data into an AI dashboard. This post walks through what it takes to build the same into your own app: making sure every dashboard works, keeping the numbers right, letting users edit without breaking anything, sharing safely, and keeping token costs down, along with how we solve each of these in the OpenUI Dashboards API."
+title: "在你的应用中上线 AI 仪表盘需要什么"
+seoTitle: "如何在你的应用中构建类似 OpenDashboards、Claude Dashboards 和 Claude Data 的 AI 仪表盘"
+description: "Claude Dashboards 能把一个关于你数据的问题变成 AI 仪表盘。本文将讲清要把同样的能力构建进你自己的应用需要什么：确保每个仪表盘都能用、保证数字准确、让用户编辑而不破坏已有内容、安全分享，并压低 Token 成本，以及在 OpenUI Dashboards API 中我们如何逐一解决这些问题。"
 author: Thesys Engineering Team
 date: 2026-11-27
 featured: false
 ---
 
-Claude Dashboards lets you ask Claude a question about your data and get an AI dashboard in return. Claude generates the dashboard once, and every time someone opens it, it loads fresh data without making another model call. We [took it apart](https://www.openui.com/blog/how-claude-dashboards-work) earlier this month. In this post, we'll look at what it takes to build something similar into your own app.
+Claude Dashboards 让你可以向 Claude 提一个关于数据的问题，然后得到一个 AI 仪表盘。Claude 只生成一次仪表盘，之后每次有人打开它，它都会加载新鲜数据，而无需再次调用模型。本月早些时候，我们[拆解过它的实现原理](https://www.openui.com/blog/how-claude-dashboards-work)。在这篇文章中，我们来看看要在你自己的应用里构建类似的东西，需要做些什么。
 
-Getting an LLM to generate a dashboard is surprisingly easy. Getting it to work reliably in production is a different story. You need to make sure that:
+让 LLM 生成一个仪表盘出人意料地简单。但要让它可靠地跑在生产环境里，就是另一回事了。你需要确保：
 
-- Every AI dashboard actually works.
-- The numbers it shows are accurate.
-- Users can edit a dashboard without breaking what's already there.
-- Dashboards can be shared without compromising data, security, or access permissions.
-- None of this costs a fortune in tokens.
+- 每个 AI 仪表盘都能真正跑起来。
+- 它展示的数字是准确的。
+- 用户可以编辑仪表盘，而不会破坏已有的内容。
+- 仪表盘可以在不危及数据、安全性和访问权限的前提下被分享。
+- 这一切都不会消耗大量 Token。
 
-We'll go through each of these challenges, why they arise, and how we solve them in the [OpenUI Dashboards API](https://openui.com/dashboards).
+我们会逐一分析这些挑战：它们为什么会出现，以及我们在 [OpenUI Dashboards API](https://openui.com/dashboards) 中是如何解决它们的。
 
-We've also built [OpenDashboards](https://opendashboards.com) on top of this API to show what a complete product can look like. Think Metabase, but instead of manually building dashboards, you connect your database or analytics tool, describe what you want in plain English, and refine it through conversation.
+我们还基于这个 API 构建了 [OpenDashboards](https://opendashboards.com)，用来展示一个完整的产品可以是什么样子。可以把它想象成 Metabase，但你不用手动搭建仪表盘，而是连接你的数据库或分析工具，用自然语言描述你想要什么，然后通过对话不断打磨。
 
 <div className="not-prose my-6 overflow-hidden rounded-xl border border-fd-border">
   <LazyVideo
     src="/docs-cn/openui/videos/dashboards/openui-dashboards.mp4"
     poster="/docs-cn/openui/videos/dashboards/openui-dashboards-poster.jpg"
-    aria-label="An agent building an AI dashboard from a chat request"
+    aria-label="一个智能体根据聊天请求构建 AI 仪表盘"
     autoPlay
     muted
     loop
@@ -35,53 +35,53 @@ We've also built [OpenDashboards](https://opendashboards.com) on top of this API
   />
 </div>
 
-## AI dashboards rest on a declarative program, not generated code
+## AI 仪表盘建立在声明式程序之上，而非生成的代码
 
-The OpenUI Dashboards API generates dashboards in [OpenUI Lang](https://www.openui.com/docs/openui-lang/overview). Instead of writing HTML or JavaScript, the model writes a short program that names components from your library. A `Query` in that program names one of your data tools, so the renderer loads fresh data every time the dashboard opens. OpenUI Lang has worked this way since v0.5 in April.
+OpenUI Dashboards API 用 [OpenUI Lang](https://www.openui.com/docs/openui-lang/overview) 生成仪表盘。模型不去写 HTML 或 JavaScript，而是写一段简短的程序，点名你组件库里的组件。程序中的 `Query` 指向你的某个数据工具，因此每次打开仪表盘时，渲染器都会加载新鲜数据。自 4 月的 v0.5 起，OpenUI Lang 就一直是这样工作的。
 
-This matters for everything that follows. The program only describes the dashboard; it doesn't run anything. That's what makes it possible to check a dashboard before anyone sees it, edit just part of it, and share it safely.
+这一点对后文的所有内容都很关键。这段程序只描述仪表盘，而不执行任何东西。正因如此，我们才能在任何人看到仪表盘之前对它做检查、只编辑其中的一部分，以及安全地分享它。
 
-## A model will sometimes write a dashboard that doesn't work
+## 模型有时会写出一个跑不起来的仪表盘
 
-Whatever format the model writes, whether that's HTML, JSON or OpenUI Lang, even a good model will sometimes get the markup wrong, the queries wrong, or both. When that happens, whoever opens the dashboard gets an error or an empty page. Cheaper models get it wrong more often.
+无论模型写的是什么格式——HTML、JSON 还是 OpenUI Lang——即使是好模型，有时也会把标记写错、把查询写错，或者两者都错。一旦发生这种情况，打开仪表盘的人就会看到报错或空白页面。更便宜的模型出错得更频繁。
 
-In a demo, you can retry until it works. In your app, you can't hand a user a broken dashboard and ask them to try again.
+在演示里，你可以不断重试直到成功。但在你的应用里，你不能把一个坏掉的仪表盘丢给用户，再让他们重试一次。
 
-In the OpenUI Dashboards API, we catch invalid OpenUI Lang and invalid queries before a dashboard is saved and fix them, so your users only ever get a dashboard that works.
+在 OpenUI Dashboards API 中，我们会在仪表盘保存之前捕获无效的 OpenUI Lang 和无效的查询并修复它们，因此你的用户拿到的仪表盘永远都是能用的。
 
-On our hardest set of requests (funnels, retention cohorts, web vitals, revenue against a target), about 1 in 7 of Claude Haiku 5.5's dashboards broke on its own. With these checks, none did.
+在我们最难的一组请求（漏斗、留存队列、web vitals、对照目标的营收）上，Claude Haiku 5.5 自己生成的仪表盘大约每 7 个就有 1 个跑不起来。加上这些检查之后，一个都没有。
 
-## A dashboard that works can still show the wrong numbers
+## 能跑起来的仪表盘也可能展示错误的数字
 
-A dashboard can load without errors and still show the wrong thing: a chart that reads a column that doesn't exist, or a total over the wrong rows. That's worse than a broken dashboard, because nothing tells your user something's off, and they act on the numbers.
+一个仪表盘可以毫无报错地加载出来，却依然展示错误的内容：图表读取了一个不存在的列，或者对错误的行做了求和。这比跑不起来的仪表盘更糟，因为没有任何东西提醒用户哪里不对，而他们会照着这些数字行动。
 
-This is where we put most of our effort, and it's [how the OpenUI Dashboards API works](https://www.openui.com/docs/dashboards/how-it-works):
+这正是我们投入最多精力的地方，也是 [OpenUI Dashboards API 的工作方式](https://www.openui.com/docs/dashboards/how-it-works)：
 
-- **A prompt tuned for dashboards.** We generate it from your component library, with rules for what makes a good dashboard: how to lay out a page, when to add filters and previous periods, and how to label numbers.
-- **Checks before and after the model writes.** Before writing, the model looks at your data by calling your tools, so its charts are bound to fields that actually exist. After, we check that every query and script it wrote matches the shape of what your tools return. A chart reading `rows.revenue` when the rows have `amount` is caught before anyone sees it.
-- **A replay before saving.** We run the finished dashboard and its scripts again on the server with your real data. Anything that comes out empty or broken goes back to the model to fix, so you never have to tell it "this chart is empty, fix it."
+- **针对仪表盘调优的提示词**。我们根据你的组件库生成它，其中包含关于什么样才算好仪表盘的规则：如何排版页面、何时添加筛选器和上一周期对比，以及如何标注数字。
+- **在模型写入前后都做检查**。写入之前，模型会通过调用你的工具来查看你的数据，因此它的图表会绑定到真实存在的字段。写入之后，我们会检查它写的每一条查询和每个脚本是否与你工具返回的数据结构匹配。当行数据里只有 `amount` 却有图表去读 `rows.revenue` 时，这个问题会在任何人看到之前被拦下。
+- **保存前先重放一遍**。我们会用你的真实数据在服务器上把完成后的仪表盘及其脚本再跑一遍。任何输出为空或出错的地方都会退回给模型修复，因此你永远不必对它说“这个图表是空的，修一下”。
 
-With these checks, Claude Haiku 5.5 scored 110 out of 120 in a blind review on our hardest requests, against 94 on its own.
+有了这些检查，Claude Haiku 5.5 在针对我们最难请求的盲评中拿到 120 分中的 110 分，而它自己生成时只有 94 分。
 
 <figure>
 
-![Claude Haiku 5.5 on our hardest dashboard requests. Quality, scored blind out of 120: 94 on its own, 110 with the checks. Dashboards that broke: about 14% on its own, none with the checks.](/images/blog/build-ai-dashboards-into-your-app/haiku-harness.svg)
+![Claude Haiku 5.5 在我们最难的仪表盘请求上的表现。质量按盲评打分，满分 120：自己生成 94 分，加检查 110 分。跑不起来的仪表盘：自己生成约 14%，加检查为 0。](/images/blog/build-ai-dashboards-into-your-app/haiku-harness.svg)
 
 </figure>
 
-## People never build a dashboard just once
+## 人们从来不会只建一次仪表盘
 
-Your users won't build a dashboard once and be done with it. They'll refine it, share it, and keep it open on a second screen.
+你的用户不会建好一个仪表盘就一劳永逸。他们会反复打磨它、分享它，并把它挂在第二块屏幕上。
 
-**Edits that keep what's there.** When someone asks to "add a pie chart by payment method", they expect a pie chart added, not the whole dashboard rebuilt and the filters they tuned lost. If the model rewrites the full dashboard on every edit, whatever format it writes, that's exactly what can happen.
+**编辑时保留已有内容**。当有人要求“按支付方式加一个饼图”时，他们期望的是添加一个饼图，而不是整个仪表盘被重建、调好的筛选器丢失。如果模型在每次编辑时都重写整个仪表盘——无论它写的是什么格式——这种情况就完全可能发生。
 
-In the OpenUI Dashboards API, [editing a dashboard](https://www.openui.com/docs/dashboards/edit) uses OpenUI Lang's [incremental editing](https://www.openui.com/docs/openui-lang/incremental-editing): the model writes only the parts that change, and we merge them into the dashboard. Every edit goes through the same checks as a new build, everyone stays on the current version until the new one is ready, and two people editing at once can't overwrite each other.
+在 OpenUI Dashboards API 中，[编辑仪表盘](https://www.openui.com/docs/dashboards/edit)使用 OpenUI Lang 的[增量编辑](https://www.openui.com/docs/openui-lang/incremental-editing)：模型只写发生变化的部分，我们再将其合并进仪表盘。每次编辑都要通过与全新构建相同的检查，在新版本就绪之前所有人都停留在当前版本，而且两个人同时编辑也不会互相覆盖。
 
 <div className="not-prose my-6 overflow-hidden rounded-xl border border-fd-border">
   <LazyVideo
     src="/docs-cn/openui/videos/blog/build-ai-dashboards-into-your-app/edit.mp4"
     poster="/docs-cn/openui/videos/blog/build-ai-dashboards-into-your-app/edit-poster.webp"
-    aria-label="An edit on a weekly signups dashboard at eight times speed: the request to add a third KPI goes in, the current dashboard stays on screen while the edit is built, then a new tile with the 4-week average appears next to the other two."
+    aria-label="以 8 倍速展示对周注册量仪表盘的一次编辑：输入添加第三个 KPI 的请求后，编辑构建期间当前仪表盘保持显示在屏幕上，随后一个包含 4 周平均值的新卡片出现在另外两个旁边。"
     autoPlay
     muted
     loop
@@ -92,74 +92,71 @@ In the OpenUI Dashboards API, [editing a dashboard](https://www.openui.com/docs/
 </div>
 
 <div className="text-sm text-fd-muted-foreground">
-  An edit in OpenDashboards, at 8× speed: the dashboard stays up while the new KPI is built, then it
-  slots in.
+  OpenDashboards 中的一次编辑，8 倍速播放：新 KPI 构建期间仪表盘保持显示，随后新卡片就位。
 </div>
 
-**Live updates for everyone watching.** While a dashboard is being built, everyone looking at it sees it appear at once and fill in as it's written. They see only the dashboard, never the model's commentary or script code.
+**为所有观看者实时更新**。仪表盘构建期间，所有正在查看的人都会看到它同时出现，并随着写入逐步填充。他们看到的只有仪表盘，绝不会看到模型的解说或脚本代码。
 
-## Sharing turns every dashboard into a security boundary
+## 分享让每个仪表盘都成为一道安全边界
 
-Sharing is what makes a dashboard useful. It also means a dashboard that one person asked a model to write opens in someone else's browser, with someone else's access. That can go wrong in three ways, and you need to handle each one.
+分享让仪表盘真正有用。它同时也意味着：一个人让模型写的仪表盘，会在另一个人的浏览器里、以另一个人的权限打开。这里可能出三种问题，每一种你都要处理。
 
-### Data leaks
+### 数据泄露
 
-If a shared dashboard carries the results its builder saw, or runs its queries as the builder, whoever opens it sees data that isn't theirs.
+如果共享的仪表盘携带了创建者所看到的结果，或者以创建者的身份运行查询，那么无论谁打开它，看到的都是不属于他们的数据。
 
-In the OpenUI Dashboards API, sharing a dashboard with a person or a team shares its layout and queries, never its results. Your [data tools](https://www.openui.com/docs/dashboards/connect-data) always run on your own servers, with the auth context of whoever is viewing the dashboard. So two people can open the same dashboard and each see only their own numbers.
+在 OpenUI Dashboards API 中，把仪表盘共享给某个人或某个团队时，共享的是它的布局和查询，绝不是它的结果。你的[数据工具](https://www.openui.com/docs/dashboards/connect-data)始终运行在你自己的服务器上，并带上当前查看者的鉴权上下文。因此两个人可以打开同一个仪表盘，却各自只看到自己的数据。
 
-### Code execution
+### 代码执行
 
-If a dashboard can run code in the browser, anyone who can build a dashboard can put a harmful script in one and send you the link. Just opening it could steal your cookies or farm crypto in your browser. In a multi-tenant app, that's a compliance nightmare.
+如果仪表盘能在浏览器里运行代码，那么任何能创建仪表盘的人都可以在里面塞进一个恶意脚本，然后把链接发给你。光是打开它，就可能盗走你的 cookie，或是在你的浏览器里挖矿。在多租户应用中，这是一场合规噩梦。
 
-Generating HTML or JavaScript is the default approach for a reason: it's flexible. But that flexibility is exactly the problem once dashboards can be shared.
+生成 HTML 或 JavaScript 是默认做法，自有其道理：它很灵活。但一旦仪表盘可以被分享，这种灵活性恰恰就成了问题。
 
-OpenUI Lang has no HTML or JavaScript in it. The model names components from your library, and data comes in through `Query`, which calls one of your tools and puts its result straight into those components. There's no code between your data and the screen, so a shared dashboard has nothing to run in the viewer's browser.
+OpenUI Lang 里没有 HTML 或 JavaScript。模型点名你组件库里的组件，数据通过 `Query` 进来——它调用你的某个工具，并把结果直接放进这些组件。在你的数据和屏幕之间没有任何代码，因此共享的仪表盘在查看者的浏览器里无代码可执行。
 
-Some numbers still need real logic, like grouping customers by age or combining two tools into one metric. For those, the model writes a small JavaScript script. In the OpenUI Dashboards API, scripts only ever run on the server, in a sandbox that:
+有些数字仍然需要真正的逻辑，比如按年龄段对客户分组，或把两个工具组合成一个指标。对于这些情况，模型会写一段小的 JavaScript 脚本。在 OpenUI Dashboards API 中，脚本只在服务器上运行，运行在一个这样的沙箱里：
 
-- **starts fresh and empty every time:** no network, no filesystem, thrown away after each run, with hard limits on time and memory so a runaway script stops;
-- **can call your other tools safely:** only the tools you registered, each call running on your server with the viewer's own access, so a script can combine data without reaching anything it shouldn't;
-- **keeps code on the server:** browsers get the dashboard, never the script, and nobody can swap in code of their own.
+- **每次都以全新的空环境启动**：无网络、无文件系统，每次运行结束后即被丢弃，并对时间和内存设置了硬性上限，从而让失控的脚本停下来；
+- **可以安全地调用你的其他工具**：仅限你注册的工具，每次调用都在你的服务器上以查看者自身的权限运行，因此脚本可以组合数据，却碰不到不该碰的东西；
+- **把代码留在服务器上**：浏览器拿到的是仪表盘，绝不是脚本，也没人能换上自己的代码。
 
-Because the rest of the dashboard can't run code, this sandbox can stay light. Each script runs in a fresh QuickJS virtual machine compiled to WebAssembly, so there's no full-blown sandbox, such as a container for every run, to operate.
+由于仪表盘的其他部分无法运行代码，这个沙箱可以保持轻量。每个脚本都在一个编译为 WebAssembly 的全新 QuickJS 虚拟机中运行，因此不需要维护完整的沙箱设施，比如每次运行都起一个容器。
 
-### Access control
+### 访问控制
 
-"Shared" isn't one permission. Someone with `view` access should be able to open a dashboard, and someone with `edit` access should be able to change it. If you don't model these explicitly, or you skip a check somewhere, someone can end up editing or resharing a dashboard they should only be able to see.
+“共享”并不只是一种权限。拥有 `view` 权限的人应该能打开仪表盘，拥有 `edit` 权限的人应该能修改它。如果你没有把这些权限明确建模，或者在某个环节漏掉了检查，就可能出现有人编辑或再分享了本只能查看的仪表盘。
 
-The OpenUI Dashboards API checks [access](https://www.openui.com/docs/dashboards/sharing) on every request, so removing a share takes effect on the next one, and someone without access can't tell the dashboard exists.
+OpenUI Dashboards API 在每次请求上都检查[访问权限](https://www.openui.com/docs/dashboards/sharing)，因此取消共享在下一次请求就会生效，而没有权限的人根本无法得知这个仪表盘的存在。
 
-The browser needs care too. It has to load a user's dashboards without ever holding your API key. With the API, your server mints a short-lived [token](https://www.openui.com/docs/dashboards/authentication) for each user, signed so it can't be altered to claim someone else, and refreshed before it expires.
+浏览器这一侧同样需要小心。它必须在不持有你的 API key 的前提下加载用户的仪表盘。有了这个 API，你的服务器会为每个用户签发一个短期的 [Token](https://www.openui.com/docs/dashboards/authentication)，经过签名因而无法被篡改成他人的身份，并在过期前自动刷新。
 
-## In your app, every token is on your bill
+## 在你的应用里，每个 Token 都计入你的账单
 
-Inside Claude, token cost is Anthropic's concern, not yours. When you ship dashboards in your own app, you pay for every build and every edit, so it's worth designing for cost from the start.
+在 Claude 里，Token 成本是 Anthropic 的事，与你无关。但当你在自己的应用里上线仪表盘时，每一次构建和每一次编辑都要你付费，所以值得从一开始就为成本做设计。
 
-A few things keep that bill down:
+有几件事能把账单压下来：
 
-- **Opening a dashboard costs nothing.** There's no model call when someone opens it; the renderer runs your queries for fresh data. You pay for a dashboard when it's built, not every time it's viewed.
-- **Edits cost less than rebuilds.** With incremental editing, the model writes only the parts that change, not the whole dashboard again.
-- **You can use a smaller model.** We built the API to work with any size of model, so you can choose by cost. The checks above are what make cheaper models work: DeepSeek v4.1 Flash built every test dashboard correctly at a third of a cent per build.
+- **打开仪表盘不花一分钱**。有人打开它时不会有任何模型调用；渲染器运行你的查询来获取新鲜数据。你为构建付费，而不是为每次查看付费。
+- **编辑比重建便宜**。有了增量编辑，模型只写发生变化的部分，而不是把整个仪表盘重写一遍。
+- **你可以用更小的模型**。我们把 API 设计成可以搭配任意规模的模型，因此你可以按成本选择。正是上面的那些检查让更便宜的模型变得可用：DeepSeek v4.1 Flash 以每次构建约 0.3 美分的价格正确构建了每一个测试仪表盘。
 
-Here's what that looks like in practice. We gave Claude Dashboards and the OpenUI Dashboards API the same request (eight weeks of signups: last week's number, the change on the week before, and a bar chart per week) on the same model, Claude Sonnet 5.5 at medium effort, three times each:
+实际效果如下。我们用同一个模型（中等推理力度的 Claude Sonnet 5.5）给 Claude Dashboards 和 OpenUI Dashboards API 下达了同一个请求（八周的注册数据：上周的数字、相对前一周的变化，以及每周一根柱状图），各跑三次：
 
-|                                | Time to a finished dashboard (median of 3) | Output tokens per build |
-| ------------------------------ | ------------------------------------------ | ----------------------- |
-| Claude Dashboards on claude.ai | 84 s                                       | about 3,900             |
-| OpenUI Dashboards API          | **5 s**                                    | **about 420**           |
+|                                | 完成仪表盘耗时（3 次的中位数） | 每次构建的输出 Token 数 |
+| ------------------------------ | ------------------------------ | ----------------------- |
+| claude.ai 上的 Claude Dashboards | 84 s                         | 约 3,900                |
+| OpenUI Dashboards API          | **5 s**                        | **约 420**              |
 
-Both got the numbers right every time. The difference is what the model has to write: for each dashboard, Claude writes a full HTML page with its own JavaScript and d3 code, while the API's model writes a few lines of OpenUI Lang that name components you already have. Fewer tokens out means a faster build and a smaller bill.
+两者每次都算对了数字。差别在于模型必须写什么：每个仪表盘，Claude 都要写一个完整的 HTML 页面，附带自己的 JavaScript 和 d3 代码；而 API 的模型只写几行 OpenUI Lang，点名你已有的组件。输出 Token 更少，意味着构建更快、账单更小。
 
 <div className="text-sm text-fd-muted-foreground">
-  Claude's tokens are what it wrote for the dashboard and its reply, counted with Anthropic's token
-  counter; its thinking isn't visible on claude.ai, so its real count is higher. The API's count is
-  exact, from its usage data.
+  Claude 的 Token 数是它为仪表盘和回复所写的内容，用 Anthropic 的 token 计数器统计；它的思考过程在 claude.ai 上不可见，因此实际数字更高。API 的统计是精确的，来自它的用量数据。
 </div>
 
-## Building this into your app
+## 把它构建进你的应用
 
-In the [OpenUI Dashboards API](https://openui.com/dashboards), we've taken care of all of this, so you don't have to. All it needs from you is your component library, a model and your data tools:
+在 [OpenUI Dashboards API](https://openui.com/dashboards) 中，这一切我们都已替你处理好。它只要求你提供组件库、一个模型和你的数据工具：
 
 ```ts title="lib/openui.ts"
 import { OpenUIClient } from "@openuidev/server";
@@ -173,12 +170,12 @@ export const dashboards = new OpenUIClient().defineDashboard({
 });
 ```
 
-To get started, ask your coding agent:
+要开始使用，请让你的编码智能体执行以下指令：
 
 ```text
 Install the OpenUI skill with `npx skills add thesysdev/skills`. Ask me whether to build a new app with live dashboards (scaffold it with `npx @openuidev/cli@latest create --example assistant-ui-dashboards`) or add them to my existing one, then follow the skill's dashboards guide to complete it.
 ```
 
-To see it in a complete product, try [OpenDashboards](https://opendashboards.com) or read [its source on GitHub](https://github.com/thesysdev/opendashboards).
+想看它在完整产品中的样子，可以试试 [OpenDashboards](https://opendashboards.com)，或阅读[它在 GitHub 上的源码](https://github.com/thesysdev/opendashboards)。
 
-The Dashboards API is part of OpenUI Cloud, which has a [free tier](https://www.openui.com/docs/gateway/pricing-credits).
+Dashboards API 是 OpenUI Cloud 的一部分，后者提供[免费额度](https://www.openui.com/docs/gateway/pricing-credits)。

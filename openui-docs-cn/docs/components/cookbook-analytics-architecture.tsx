@@ -19,9 +19,9 @@ const boxes: Box[] = [
     width: 210,
     height: 184,
     icon: MessagesSquare,
-    title: "Chat interface",
-    lines: ["Takes the question", "Shows the answer live"],
-    footer: "e.g. Agent Interface",
+    title: "聊天界面",
+    lines: ["接收问题", "实时展示回答"],
+    footer: "如 Agent Interface",
   },
   {
     x: 350,
@@ -30,7 +30,7 @@ const boxes: Box[] = [
     height: 184,
     icon: Sparkles,
     title: "OpenUI Gateway",
-    lines: ["Runs the model", "Checks the generated UI"],
+    lines: ["运行模型", "校验生成的 UI"],
     highlight: true,
   },
   {
@@ -39,9 +39,9 @@ const boxes: Box[] = [
     width: 210,
     height: 184,
     icon: Server,
-    title: "Your server",
-    lines: ["Runs the tool", "Checks its arguments"],
-    footer: "Application owned",
+    title: "你的服务器",
+    lines: ["运行工具", "校验参数"],
+    footer: "由应用管理",
   },
   {
     x: 705,
@@ -49,9 +49,9 @@ const boxes: Box[] = [
     width: 220,
     height: 146,
     icon: Database,
-    title: "Your data",
-    lines: ["Read-only queries"],
-    footer: "F1 lap times · SQLite",
+    title: "你的数据",
+    lines: ["只读查询"],
+    footer: "F1 圈速 · SQLite",
   },
   {
     x: 350,
@@ -59,16 +59,16 @@ const boxes: Box[] = [
     width: 230,
     height: 146,
     icon: History,
-    title: "Conversations",
-    lines: ["Keeps each thread"],
+    title: "会话",
+    lines: ["保存每个线程"],
     footer: "OpenUI Gateway",
   },
 ];
 
 // One request and one reply between each pair of boxes, read left to right.
 const links = [
-  { from: 220, to: 350, request: "Question", reply: "Answer" },
-  { from: 580, to: 710, request: "Tool call", reply: "Tool result" },
+  { from: 220, to: 350, request: "问题", reply: "回答" },
+  { from: 580, to: 710, request: "工具调用", reply: "工具结果" },
 ];
 
 const label = "fill-fd-foreground font-mono text-[13px] font-bold uppercase tracking-[0.1em]";
@@ -172,15 +172,12 @@ export function CookbookAnalyticsArchitecture() {
         aria-labelledby="analytics-architecture-title analytics-architecture-description"
         className="h-auto w-full min-w-[640px] text-fd-foreground"
       >
-        <title id="analytics-architecture-title">
-          How the conversational analytics example works
-        </title>
+        <title id="analytics-architecture-title">对话式分析示例的工作原理</title>
         <desc id="analytics-architecture-description">
-          A chat interface, such as Agent Interface, sends the question to OpenUI Gateway, which
-          runs the model. The model makes a tool call to your server, which runs a read-only query
-          against your data and returns the tool result. Gateway then streams the answer back to the
-          chat interface. Your server saves each turn to the thread&apos;s Gateway conversation, and
-          the chat interface lists and reopens threads from there.
+          聊天界面（例如 Agent Interface）把问题发送给运行模型的 OpenUI Gateway。模型向你的服务器
+          发起工具调用，服务器对你的数据执行只读查询并返回工具结果。随后 Gateway
+          把回答流式传回聊天界面。你的服务器把每一轮保存到该线程的 Gateway
+          会话中，聊天界面也从那里列出并重新打开线程。
         </desc>
         <defs>
           <marker
@@ -224,20 +221,20 @@ export function CookbookAnalyticsArchitecture() {
         <Arrow x1={790} y1={228} x2={790} y2={308} />
         <Arrow x1={840} y1={310} x2={840} y2={230} />
         <text x={780} y={274} textAnchor="end" className={label}>
-          Query
+          查询
         </text>
         <text x={850} y={274} className={label}>
-          Rows
+          数据行
         </text>
 
         {/* The chat interface lists and reopens threads; your server saves each turn. */}
         <Connector d="M115 228 V387 H344" both />
         <text x={127} y={312} className={label}>
-          Threads
+          线程
         </text>
         <Connector d="M706 206 H645 V387 H586" />
         <text x={633} y={312} textAnchor="end" className={label}>
-          Turns
+          轮次
         </text>
 
         {boxes.map((box) => (

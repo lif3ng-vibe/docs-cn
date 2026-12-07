@@ -1,85 +1,82 @@
 ---
-title: Generative UI Reliability benchmark
-description: "We evaluated the 3 popular Generative UI frameworks - OpenUI, A2UI & json-render against a real world component library to test how well they perform, how often they break and what are the common failure scenarios."
+title: 生成式 UI 可靠性基准
+description: "我们评测了 3 个流行的生成式 UI 框架——OpenUI、A2UI 与 json-render——对照真实世界的组件库，检验它们的表现如何、多容易出错、以及常见的失败场景是什么。"
 date: "2026-08-17"
 author: "Thesys Engineering Team"
 featured: false
 ---
 
-We ran the same 46 prompts through the 3 different Generative UI formats, OpenUI, Google A2UI and Vercel json-render on 6 different models across different model families.
+我们用来自不同模型系列的 6 个模型，把同样的 46 条提示词分别跑在 3 种生成式 UI 格式上：OpenUI、Google A2UI 和 Vercel json-render。
 
-<br /> On structural validity, OpenUI (96.5%) leads A2UI (95.7%), with json-render about 16 points
-behind both (80.2%). OpenUI also consumed less than half the output tokens per screen.
-<br /> A2UI performed the worst when it came to blank screens, with 35 out of 1,104 runs resulting
-in a fully blank screen, against 1 for OpenUI and 4 for json-render.
+<br /> 在结构有效性上，OpenUI（96.5%）领先 A2UI（95.7%），json-render 落后两者约 16 个百分点（80.2%）。OpenUI 每屏消耗的输出 Token 也不到一半。
+<br /> 在白屏方面 A2UI 表现最差：1,104 次运行中有 35 次得到完全空白的屏幕，而 OpenUI 只有 1 次，json-render 为 4 次。
 
 <CompletionByModel />
 
-## Methodology
+## 测试方法
 
-We chose 6 frontier models from various model families to test the 3 different Generative UI formats, OpenUI, Google A2UI and Vercel json-render.
-For all of these combinations we used the same catalog of 70 components, built entirely from OpenUI's public component library: the open-source chat set, six chat blocks from the same library, and twelve components from the public shadcn-chat example. The exact catalog is committed in the repo.
-For each format we used that SDK's own official prompt generator and parser, and gave all three the same two worked examples, so no format was hand-tuned against the others.
-Every model ran every prompt 4 times, giving 1,104 runs per format.
-In total 46 different prompts were used that mirror real life requests. None of them name a component or a layout to mimic real life user queries.
+我们从多个模型系列中挑选了 6 个前沿模型，来测试 3 种生成式 UI 格式：OpenUI、Google A2UI 和 Vercel json-render。
+所有这些组合都使用同一份 70 个组件的目录，完全取自 OpenUI 的公开组件库：开源聊天组件集、来自同一库的 6 个聊天区块，以及公开 shadcn-chat 示例中的 12 个组件。确切的目录已提交在仓库中。
+每种格式都使用该 SDK 自己的官方提示词生成器和解析器，并给三者提供同样的两个完整示例，因此没有任何格式是针对其他格式手工调优的。
+每个模型对每条提示词运行 4 次，每种格式共得到 1,104 次运行。
+总共使用 46 条模拟真实请求的提示词，其中没有一条指名某个组件或某种布局，以贴近真实用户的提问方式。
 
-For evaluation we used the following rubrics:
+评估采用以下评分标准：
 
-- Structural validity: a run passes when it parses, has a root, every reference resolves, nothing is orphaned or invented, required props and enums are valid, and the output is not truncated. It also needs at least as many components as the brief has requirements; that is a count floor, not a check that each requirement was addressed. Higher is better.
-- Render success: whether anything reached the screen at all, measured separately from structural validity. Higher is better.
+- 结构有效性（structural validity）：一次运行能通过解析、有根节点、所有引用都能解析、没有孤立或凭空发明的元素、必需的 props 和枚举值合法、且输出没有被截断，才算通过。同时组件数量至少要与需求条数相当——这只是数量下限，并不检查每条需求是否都被满足。分数越高越好。
+- 渲染成功（render success）：是否真的有内容出现在屏幕上，与结构有效性分开统计。分数越高越好。
 
-## Results
+## 结果
 
-### OpenUI leads on most models
+### OpenUI 在多数模型上领先
 
-- GPT-5.6 Sol is nearly flawless with OpenUI at 99.5%: one dangling reference in 184 runs, against 96.2% with A2UI.
-- Claude Opus 4.8 is A2UI's only win: 99.5% A2UI against 98.9% OpenUI, still within a point, with json-render trailing at 87.5%.
-- Kimi K3 goes to OpenUI: 96.7% against 95.7% A2UI, json-render at 71.2%.
-- Gemini 3.6 Flash is an exact tie: 95.1% for both OpenUI and A2UI, with json-render at 77.2%.
-- Qwen3.8 2.4T goes to OpenUI: 91.8% against 91.3% A2UI, with json-render at 81.0%. Qwen produced the most empty responses of any model and is the weakest on both OpenUI and A2UI.
-- Meta's Muse Spark is tied: 96.7% for both OpenUI and A2UI.
+- GPT-5.6 Sol 搭配 OpenUI 几近完美，达 99.5%：184 次运行中只有 1 个悬空引用，而 A2UI 为 96.2%。
+- Claude Opus 4.8 是 A2UI 唯一的胜场：A2UI 99.5% 对 OpenUI 98.9%，差距仍在 1 个百分点之内，json-render 以 87.5% 落后。
+- Kimi K3 由 OpenUI 胜出：96.7% 对 A2UI 的 95.7%，json-render 为 71.2%。
+- Gemini 3.6 Flash 完全打平：OpenUI 和 A2UI 均为 95.1%，json-render 为 77.2%。
+- Qwen3.8 2.4T 由 OpenUI 胜出：91.8% 对 A2UI 的 91.3%，json-render 为 81.0%。Qwen 产生的空响应在所有模型中最多，在 OpenUI 和 A2UI 两个格式上也都是最弱的。
+- Meta 的 Muse Spark 打平：OpenUI 和 A2UI 均为 96.7%。
 
-json-render's losses have one dominant cause: of 959 scoring errors across the six models, 929 are reference-graph failures, dangling and orphaned element ids. Its flat patch-registry format makes every parent-child link a string id the model must keep consistent across the whole stream, and models lose the thread as screens grow.
+json-render 的失利有一个主导原因：六个模型共 959 个评分错误中，有 929 个是引用图（reference graph）失败——悬空和孤立的元素 id。它扁平的补丁注册表格式让每一条父子链接都成为一个字符串 id，模型必须在整条流中保持一致，而随着屏幕变大，模型就会跟丢。
 
-Here's what surprised us. Modern models are post-trained heavily on JSON and agentic tool-calling, so we expected the JSON-based formats to hold a clear reliability edge. They didn't: a compact, line-based DSL, a format these models have seen far less of, matched them on structural validity (96.5% vs 95.7%: three model wins, two ties, one loss inside a point), and did it at less than half the output tokens. Reliability came out roughly format-agnostic; where the formats actually separate is cost and failure shape.
+让我们意外的是这一点。现代模型在后训练阶段大量接触 JSON 和智能体式工具调用，所以我们原以为基于 JSON 的格式会拥有明显的可靠性优势。事实并非如此：一种紧凑的、基于行的 DSL——模型见得少得多的格式——在结构有效性上与它们打平（96.5% 对 95.7%：三个模型胜出、两个打平、一次以不到 1 个百分点落败），而输出 Token 还不到一半。可靠性大体上与格式无关；各格式真正拉开差距的地方是成本和失败形态。
 
-### Screens get harder as they grow
+### 屏幕越大越难
 
 <CompletionByDensity />
 
-Every format trends downward as generations become complicated to involve more components (which is expected).
+随着生成结果变得复杂、涉及更多组件，每种格式的表现都在下滑（这在意料之中）。
 
-<br /> json-render falls fastest and furthest as requirement counts climb.
-<br /> OpenUI leads A2UI through the lighter bands; the two converge on the densest screens, where
-A2UI holds a small edge in both the 11-13 and 16-18 requirement tiers.
+<br /> 随着需求数量攀升，json-render 跌得最快、也跌得最深。
+<br /> 在较轻的区间里 OpenUI 领先 A2UI；两者在最密的屏幕上趋同，在 11-13 和 16-18 两个需求档位上 A2UI 略占上风。
 
-_Note: prompt content moves these numbers about as much as format choice does. One rule telling the model to "attach every component it defines" was worth 13 points to OpenUI on Kimi in earlier runs, and a single wrong worked example in our own prompt cost two models double digits until we caught it. Every model+format combination needs prompt care to get the most out of it._
+_注：提示词内容对这些数字的影响不亚于格式选择。一条让模型“挂载它定义的每个组件”的规则，在早前运行中就为 OpenUI 在 Kimi 上带来 13 个百分点；而我们自己提示词里一个错误的完整示例，让两个模型损失了两位数百分点，直到我们发现为止。每个模型加格式的组合都需要用心调提示词，才能发挥最大效用。_
 
-### When it fails, what does the user see?
+### 失败时用户看到什么？
 
 <BlankScreens />
 
-The structural-validity metric treats a missing component and a fully blank screen the same, but in real life your users wouldn't.
-We added a rescoring script to analyze how many of the generations actually resulted in a fully blank screen from the user's perspective.
+结构有效性指标把缺失组件和完全白屏同等对待，但现实中的用户不会。
+我们加了一个重新评分脚本，从用户的视角统计有多少生成结果实际上是一片完全空白的屏幕。
 
-OpenUI failed to render just once out of 1,104 runs, a Qwen generation that returned nothing. We score empties as blanks because that is what a user would see.
-A2UI's default renderer, which drops the whole updateComponents message if it has any invalid component structure, blanked out 35 times across the six models. Qwen alone accounted for 16 of those.
-json-render failed 4 times, all zero-byte Qwen responses of the same upstream kind.
+OpenUI 在 1,104 次运行中只出现一次渲染失败，是 Qwen 的一次空返回生成。我们把空响应按白屏计分，因为用户看到的就是一片空白。
+A2UI 的默认渲染器只要 updateComponents 消息里存在任何无效的组件结构就会丢弃整条消息，在六个模型中一共白屏 35 次，其中 16 次来自 Qwen。
+json-render 失败 4 次，全部是同一类上游问题的 Qwen 零字节响应。
 
-The main difference in how these formats are interpreted: each OpenUI component is one line, so a parse error only costs that line while a JSON document has no smaller unit to fall back to.
-This does lead to OpenUI trading blank screens for partial ones, which can be harder to notice, so we track structural validity separately.
-Rescoring scripts for both these rubrics are in the repo.
+这些格式在解析方式上的主要差异是：OpenUI 的每个组件占一行，解析错误只损失那一行，而 JSON 文档没有更小的回退单位。
+这确实让 OpenUI 用白屏换来了局部渲染，而后者可能更难察觉，所以我们把结构有效性单独统计。
+这两项标准的重新评分脚本都在仓库里。
 
-## Tokens
+## Token
 
 <TokenOverhead />
 
-Given input tokens & tool definitions are developer defined in all three formats, the token overhead comes from 2 categories:
+由于三种格式的输入 Token 和工具定义都由开发者决定，Token 开销来自两类：
 
-- **System Prompt** that goes in every request: 5,031 tokens for OpenUI, 7,651 for json-render, 12,610 for A2UI, all generated by the respective SDKs over the same component library.
-- **Output Tokens** become a factor of format verbosity: 1,362 mean tokens per screen for OpenUI against 3,258 for json-render and 2,823 for A2UI, a 2.1 to 2.4x gap. The same header is one line in OpenUI, a patch operation in json-render, a wrapped message in A2UI.
+- **系统提示词**：随每个请求发送。OpenUI 为 5,031 个 Token，json-render 为 7,651 个，A2UI 为 12,610 个——都由各自的 SDK 在同一组件库上生成。
+- **输出 Token**：取决于格式的冗长程度。OpenUI 每屏平均 1,362 个 Token，json-render 为 3,258 个，A2UI 为 2,823 个，差距达 2.1 到 2.4 倍。同一个页头，在 OpenUI 里是一行，在 json-render 里是一条补丁操作，在 A2UI 里是一条包裹的消息。
 
-The same header, in each format's wire shape
+同一个页头，在每种格式的线上形态
 
 ```text
 # openui-lang: one line
@@ -92,49 +89,49 @@ header = Header("Executive Revenue Dashboard", "Q4 Performance Overview")
 {"version":"v0.9","updateComponents":{"surfaceId":"main","components":[{...}]}}
 ```
 
-Token optimizations are not just about output token size but a leaner format streams much faster and reduces the context size on follow up turns leading to a better UX and more turns per 100k context window.
+Token 优化不只是缩小输出体量：更精简的格式流式输出快得多，并能在后续轮次中缩小上下文体积，带来更好的 UX，也让 100k 上下文窗口能容纳更多轮次。
 
-## Cost
+## 成本
 
-Generating the identical 46 screens costs 1.8 to 2.6x less in OpenUI across all six models at public list prices.
-One pass costs \$2.27 in OpenUI on Claude Opus 4.8. The same screens in A2UI cost \$5.85.
+按公开标价，用 OpenUI 生成同样的 46 个屏幕，在全部六个模型上都要便宜 1.8 到 2.6 倍。
+在 Claude Opus 4.8 上，OpenUI 一次全量生成的成本是 \$2.27，同样的屏幕在 A2UI 上要花 \$5.85。
 
 <CostPerPass />
 
-## Lessons from running Generative UI in production
+## 在生产环境运行生成式 UI 的经验
 
-We have run OpenUI and its predecessor (Thesys C1) in production for a year. A few things from the field.
+我们已在生产环境运行 OpenUI 及其前身（Thesys C1）一年。以下是一些来自一线的经验。
 
-Prompt tuning alone plateaued. On the older JSON format we tried few-shot examples, schema reordering, and different prompt styles; they changed which errors we saw, not the overall rate. More reasoning time helped but cost too much latency for real-time UI. So we built a repair layer instead.
+单靠调提示词会遇到瓶颈。在旧的 JSON 格式上，我们试过少样本示例、schema 重排序和不同的提示词风格；它们改变的只是我们看到的错误种类，而不是整体错误率。增加推理时间有帮助，但对实时 UI 来说延迟代价太高。于是我们转而构建了一个修复层。
 
-Over a recent week of production streaming traffic, about 7% of OpenUI-Lang generations tripped validation on the first pass. What tripped them:
+在最近一周的生产流式流量中，约 7% 的 OpenUI-Lang 生成结果在第一次就未通过校验。触发原因如下：
 
-| Failure family                              | Share |
+| 失败类别                                    | 占比  |
 | ------------------------------------------- | ----- |
-| No valid root (often truncation-related)    | 44%   |
-| Reference graph (dangling or orphaned refs) | 36%   |
-| Enum, type and argument errors              | 16%   |
-| Truncation                                  | 4%    |
+| 没有有效根节点（常与截断有关）              | 44%   |
+| 引用图（悬空或孤立引用）                    | 36%   |
+| 枚举、类型与参数错误                        | 16%   |
+| 截断                                        | 4%    |
 
-The pattern is structural, not semantic. Reference-graph failures dominate the explainable set. The model plans a screen top-down, listing a section's children before defining them, and in a long output it either forgets the one line that attaches a finished section to the root, or runs out of budget before writing the last few rows of a table. Enum errors are mostly a naming trap: a chart field named `unit` accepts magnitude suffixes (k, m, b, t), so models reasonably write "%" or "GB" instead. These are near-misses, not nonsense.
+这些错误的模式是结构性的，而非语义性的。在可解释的那部分错误里，引用图失败占主导。模型自顶向下规划一个屏幕，先列出一个区块的子组件再定义它们；在长输出里，它要么忘了把已完成区块挂到根节点的那一行，要么在写到表格最后几行之前就用完了预算。枚举错误大多是一个命名陷阱：名为 `unit` 的图表字段接受量级后缀（k、m、b、t），于是模型顺理成章地写成 “%” 或 “GB”。这些是差之毫厘，不是胡言乱语。
 
-The parser already absorbs the cosmetic breakage that sinks a strict JSON parser. Markdown fences, comments, and unclosed brackets are stripped or auto-closed before validation, so they never count as failures. When a generation still fails, it is a genuine structural error, and we repair it: the exact parser error goes to a small sanitizer model that edits only the broken lines and re-validates, retrying if needed. Because every OpenUI component is one named line, the edit is local, the same mechanism that powers [incremental editing](/docs/openui-lang/incremental-editing).
+解析器已经吸收掉了那些会压垮严格 JSON 解析器的表面破损。Markdown 围栏、注释和未闭合的括号都会在校验前被剥离或自动闭合，因此从不计入失败。当生成结果仍然失败时，那就是真正的结构性错误，我们会修复它：把确切的解析器报错交给一个小的清洗模型，它只修改出错的行并重新校验，必要时重试。因为 OpenUI 的每个组件都是一行有名字的代码，修改是局部的——这正是驱动[增量编辑](/docs/openui-lang/incremental-editing)的同一机制。
 
-That repair, Autofix, fixes 99% of first-pass failures, so under 0.1% of streaming screens reach a user broken, and we are working to push that toward zero.
+这套修复机制就是 Autofix（自动修复），它能修复 99% 的首轮失败，因此只有不到 0.1% 的流式屏幕会以损坏状态到达用户手中，而我们正在努力把这个数字推向零。
 
-Our takeaway is that structural validity isn't the whole story; how a format fails matters as much.
-OpenUI-Lang's line-level structure keeps failures small and local enough to repair, which is why we built the production system around repair instead of trying to eliminate generation errors outright.
-Whatever format you pick, at enough volume you'll want that repair layer too.
+我们的结论是：结构有效性并不是全部，一种格式如何失败同样重要。
+OpenUI-Lang 的行级结构让失败保持在小而局部、可修复的范围内，这也是我们把生产系统围绕修复来构建、而不是试图彻底消灭生成错误的原因。
+无论你选哪种格式，只要规模够大，你也会需要这样一个修复层。
 
 ---
 
-Footnotes:
+脚注：
 
-- We built OpenUI Lang, so read this as a first-party benchmark with everything disclosed, including that the 70-component catalog is derived from our own public component library.
-- A near-perfect cell means near-zero failures at this sample size, not a model that never fails; Sol's 99.5% is one failure in 184 runs.
-- An extended Terra run, also OpenAI, put OpenUI first at 98.4 vs 94.0 and 68.5, but stays out of the average to keep one seat per company.
-- The averages are the equal-weight mean of the six per-model structural-validity rates, computed from the exact run fractions (the per-model cells are shown rounded to one decimal). Every model ran 4 generations per prompt.
-- Prompt composition per format: all three carry the same two worked examples; OpenUI's prompt also adds its component groups and three rules (lang-core's official options), json-render its three custom rules, A2UI nothing beyond the examples.
-- Scoring is each SDK's own shipped code plus one shared structural-validation layer with a component-count floor; the layer credits json-render's native children slot wherever a component's single ref prop allows it, and consumes A2UI validation errors its itemized checks would miss.
-- The full judgment-call list, all code, prompts, and every raw output: [benchmark repo](https://github.com/thesysdev/generative-ui-bench).
-- The method builds on Mobile Reality's [MDMA benchmark](https://github.com/MobileReality/mdma/tree/main/benchmarks/genui-formats).
+- OpenUI Lang 是我们做的，所以请把这份基准当作一份完全披露的第一方基准来读——包括 70 个组件的目录也来自我们自己的公开组件库。
+- 接近满分的格子只表示在这个样本量下失败接近于零，并不表示该模型从不失败；Sol 的 99.5% 是 184 次运行中 1 次失败。
+- 另一次 OpenAI 的扩展 Terra 运行中，OpenUI 以 98.4 对 94.0 和 68.5 排名第一，但没有计入平均分，以保持每家公司一个席位。
+- 平均分是六个模型各自结构有效率的等权平均，由精确的运行比例计算得出（各模型格子按一位小数四舍五入显示）。每个模型对每条提示词生成 4 次。
+- 各格式的提示词构成：三者都带有同样的两个完整示例；OpenUI 的提示词还附加了它的组件分组和三条规则（lang-core 的官方选项），json-render 附加了它的三条自定义规则，A2UI 则除示例外没有其他内容。
+- 评分采用各 SDK 自带的代码，外加一个带组件数量下限的共享结构校验层；该层会在组件的单 ref prop 允许时认可 json-render 原生的 children 插槽，并消化 A2UI 校验错误中其逐项检查会漏掉的部分。
+- 完整的裁量项清单、全部代码、提示词和每一份原始输出：[基准仓库](https://github.com/thesysdev/generative-ui-bench)。
+- 本方法建立在 Mobile Reality 的 [MDMA 基准](https://github.com/MobileReality/mdma/tree/main/benchmarks/genui-formats)之上。

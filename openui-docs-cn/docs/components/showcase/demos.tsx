@@ -39,9 +39,9 @@ export function CommunityProjects() {
           <span className={styles.addCardIcon} aria-hidden>
             <Plus />
           </span>
-          <span className={styles.addCardTitle}>Add your project</span>
+          <span className={styles.addCardTitle}>添加你的项目</span>
           <span className={styles.addCardText}>
-            Built something with OpenUI? Open an issue with a link and a short description.
+            用 OpenUI 做了点什么？开一个 issue，附上链接和一段简短描述。
           </span>
         </a>
       }

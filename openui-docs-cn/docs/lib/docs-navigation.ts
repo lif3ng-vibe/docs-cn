@@ -211,10 +211,11 @@ export function getNestedDocsTree(tree: PageTree.Root, root: NestedDocsRoot): Pa
 
   if (root === "build-agents") {
     const chatUIIndex = folder.children.findIndex(
-      (node) => node.type === "separator" && node.name === "Chat UI",
+      // separator 名与 build-agents/meta.json 的 `---聊天界面---` 保持一致（中文镜像侧栏）
+      (node) => node.type === "separator" && node.name === "聊天界面",
     );
     if (chatUIIndex < 0 || folder.children[chatUIIndex + 1]?.type !== "page") {
-      throw new Error('Build Agents "Chat UI" group was not found in the page tree.');
+      throw new Error('Build Agents "聊天界面" group was not found in the page tree.');
     }
     // The Chat UI group opens with its "Choose a chat UI" page.
     const insertIndex = chatUIIndex + 2;

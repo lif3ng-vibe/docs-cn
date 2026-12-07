@@ -25,7 +25,7 @@ yarn add @openuidev/channels
 npm install @openuidev/channels
 ```
 
-`zod` 是必需的对等依赖。`react`、`react-dom`、`recharts` 2 和 `@resvg/resvg-js` 是可选对等依赖，仅在需要[栅格化图表](#charts)时用到。请安装 `recharts@^2.15`：recharts 3 在服务端会渲染出空图表。
+`zod` 是必需的对等依赖。`react`、`react-dom`、`recharts` 2 和 `@resvg/resvg-js` 是可选对等依赖，仅在需要[栅格化图表](#图表)时用到。请安装 `recharts@^2.15`：recharts 3 在服务端会渲染出空图表。
 
 ## 入口点
 
@@ -239,7 +239,7 @@ type Interaction = {
 
 ## Teams、Discord、Telegram 和 WhatsApp
 
-每个平台子路径都会导出自己的渠道、[入口点](#entry-points)表中的辅助函数，以及一个提示词构建器：
+每个平台子路径都会导出自己的渠道、[入口点](#入口点)表中的辅助函数，以及一个提示词构建器：
 
 ```ts
 function buildSystemPrompt(tools?: ToolSpec[], extraRules?: string[]): string;

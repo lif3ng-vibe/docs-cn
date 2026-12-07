@@ -1,27 +1,27 @@
 ---
-title: Booking assistant
-description: Build a chat assistant that turns a request for a stay into a prefilled form, searches live hotel prices through trivago's MCP server, and reviews the stay before booking.
+title: 预订助手
+description: 构建一个聊天助手，把住宿请求变成预填好的表单，通过 trivago 的 MCP 服务器搜索实时酒店价格，并在预订前确认住宿信息。
 ---
 
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import { ArrowUpRight, Github } from "lucide-react";
 import { CookbookBookingDiagram } from "@/components/cookbook-booking-diagram";
 
-Booking anything, a room, a table, an appointment, means collecting a handful of details: where, when, how many, and within what budget. People rarely give all of them at once. They say “a room in New York for two this weekend” and leave the rest for later. Chat assistants usually recover the missing details one question at a time, which is slow and easy to derail. Booking forms ask for everything up front, including what the person just said.
+预订任何东西——一间客房、一个餐位、一次预约——都意味着收集一些细节：地点、时间、人数，以及预算范围。人们很少一次性说全：他们会说“这周末订一间纽约的房间，两个人”，其余的留到以后再说。聊天助手通常一次问一个问题地补齐缺失细节，这样既慢又容易跑偏。预订表单则要求一开始就填所有信息，包括对方刚刚说过的那些。
 
-An adaptive form combines the two. A language model reads the request, fills in every detail it understood, and shows a form for the rest: a date picker for dates, a number field for guests, choices for stars and amenities, each with validation. The person corrects anything the model got wrong, adds what's missing, and submits once. With generative UI, the model writes that form itself, and the next steps too: the stays that match, and a summary to check before anything is booked.
+自适应表单把两者结合起来。语言模型读取请求，填入它理解的每个细节，并为其余信息显示表单：日期用日期选择器，人数用数字输入框，星级和设施用选项，每项都带校验。用户纠正模型理解错的地方，补上缺的信息，然后一次提交。借助生成式 UI（generative UI），这个表单由模型自己写出来，后续步骤也是：匹配的住宿，以及预订前用来确认的摘要。
 
-The search itself can come from a service you don't run. The [Model Context Protocol](https://modelcontextprotocol.io) (MCP) is a standard way for applications to offer tools to AI models, and many travel and booking companies now publish MCP servers.
+搜索本身可以来自一个不由你运营的服务。[Model Context Protocol](https://modelcontextprotocol.io)（MCP）是一种让应用向 AI 模型提供工具的标准方式，许多旅行和预订公司现在已经发布了 MCP 服务器。
 
-In this cookbook, you'll learn how to:
+在这篇实战示例中，你将学到：
 
-- Turn a request into a form prefilled with what the model understood, using a suitable control and validation rules for each detail.
-- Read submitted form values on the next turn, including fields the person left as prefilled.
-- Call a public MCP server from a function tool, and pass the model only the data it needs.
-- Show a summary before the person leaves for the booking site.
-- Replace a built-in component with your own version, so the model can prefill dates.
-- Generate answers with [OpenUI Gateway](/docs/gateway), OpenUI's hosted model API that routes requests to model providers and corrects generated UI, through its OpenAI-compatible [Chat Completions API](/docs/gateway/api/chat-completions).
-- Customize [Agent Interface](/docs/agent/getting-started/introduction), OpenUI's ready-made React chat shell with threads, streaming messages, and tool activity.
+- 把请求变成一个表单，预填模型理解的内容，并为每个细节选用合适的控件和校验规则。
+- 在下一轮读取提交的表单值，包括用户保留预填值的字段。
+- 从函数工具调用公共 MCP 服务器，只把模型需要的数据传给它。
+- 在用户跳转到预订网站之前展示一份摘要。
+- 用自己的版本替换内置组件，让模型能够预填日期。
+- 通过 OpenAI 兼容的 [Chat Completions API](/docs/gateway/api/chat-completions)，使用 [OpenUI Gateway](/docs/gateway) 生成回答——这是 OpenUI 托管的模型 API，负责把请求路由到各模型提供商，并修正生成的 UI。
+- 定制 [Agent Interface](/docs/agent/getting-started/introduction)——OpenUI 提供的现成 React 聊天外壳，具备线程、流式消息和工具活动。
 
 <div className="not-prose my-6">
   <a
@@ -34,19 +34,19 @@ In this cookbook, you'll learn how to:
     })}
   >
     <Github className="size-4" aria-hidden="true" />
-    View example on GitHub
+    在 GitHub 上查看示例
     <ArrowUpRight className="size-4 text-fd-muted-foreground" aria-hidden="true" />
   </a>
 </div>
 
-## What you'll build
+## 你将构建什么
 
-The example finds stays anywhere in the world through [trivago's public MCP server](https://mcp.trivago.com/docs), which compares prices across booking sites and needs no API key. Every search returns real hotels with live prices for the requested dates, guest ratings, amenities, a photo, and a link to book. There is nothing to download or host: the only key you need is for OpenUI Gateway. The assistant never takes payment. Its last step opens the stay on trivago, where the person picks a booking site and books there.
+这个示例通过 [trivago 的公共 MCP 服务器](https://mcp.trivago.com/docs)在世界任何地方查找住宿；它比较各预订网站的价格，且不需要 API 密钥。每次搜索都返回真实酒店，包含所请求日期的实时价格、住客评分、设施、照片和预订链接。无需下载或托管任何东西：你唯一需要的密钥是 OpenUI Gateway 的。助手从不经手付款，它的最后一步是在 trivago 上打开该住宿，用户在那里挑选预订网站并完成预订。
 
 <div className="bg-[rgba(0,0,0,0.05)] dark:bg-gray-900 rounded-2xl flex p-2">
   <LazyVideo
     src="/docs-cn/openui/videos/cookbooks/booking-assistant.mp4"
-    aria-label="The booking assistant turning a request for a 4-star hotel in Midtown Manhattan into a prefilled form, adding stars and must-haves, showing stays with photos and live prices, and reviewing a stay before continuing to book it on Expedia"
+    aria-label="预订助手把曼哈顿中城四星级酒店的请求变成预填表单，补充星级和必备设施，展示带照片和实时价格的住宿，并在继续到 Expedia 预订之前查看该住宿的摘要"
     playsInline
     muted
     preload="metadata"
@@ -56,37 +56,37 @@ The example finds stays anywhere in the world through [trivago's public MCP serv
   />
 </div>
 
-Try this conversation:
+试试这段对话：
 
-1. **“A 4-star hotel in Midtown Manhattan with a gym for a work trip, November 10 to 13.”** Get a form with the destination, dates, 4★, and Gym already filled in, and the budget in US dollars.
-2. **Add 5★ and Breakfast included, then Find stays.** See stays with live prices as cards with photos.
-3. **“Make it under $350 a night.”** The assistant searches again and says how many stays were over budget.
-4. **Pick a stay and review the summary.** Click **Continue to booking** to open it on trivago with your dates and guests.
+1. **“出差住曼哈顿中城的四星级酒店，要有健身房，11 月 10 日到 13 日。”** 得到一个表单，目的地、日期、4★ 和 Gym 都已填好，预算以美元计。
+2. **加上 5★ 和含早餐，然后点击 Find stays。** 看到带照片、价格实时的住宿卡片。
+3. **“改成每晚 350 美元以内。”** 助手再次搜索，并说明有多少住宿超出预算。
+4. **选择一家住宿并查看摘要。** 点击 **Continue to booking**，在 trivago 上按你的日期和人数打开它。
 
-## How it works
+## 工作原理
 
-A booking assistant splits the work between the model, your application, and the services behind it. The model understands the request, decides what to ask for, and presents each step. Your application decides what the model can search for and what it sees. trivago supplies the stays, and a booking site takes the booking.
+预订助手把工作分给模型、你的应用，以及应用背后的服务。模型理解请求，决定要请求什么，并呈现每一步。你的应用决定模型能搜索什么、能看到什么。住宿由 trivago 提供，预订由预订网站完成。
 
 <CookbookBookingDiagram />
 
-1. **The person describes their trip.** Agent Interface sends the conversation to your server's chat route, which adds a system prompt that describes the booking flow and your components and a `search_stays` function tool, then calls OpenUI Gateway.
-2. **The model replies with a prefilled form.** It works out what it can: “New York” becomes the destination, “this weekend” becomes this Friday to Sunday, and “for two” becomes two adults. It writes a form with those values filled in, empty fields for the rest, and a validation rule on each required field.
-3. **The person submits the form, and the model searches.** Agent Interface checks the rules in the browser, then sends the button label and the form's values as the next message. The model calls `search_stays`. Your server validates the arguments, calls trivago's MCP server, and returns the best matches, which the model shows as cards with photos.
-4. **The person picks a stay and reviews it.** The model shows a summary: dates, guests, price, and the booking site. **Continue to booking** opens the stay on trivago, where the person books with the site of their choice.
+1. **用户描述行程**。Agent Interface 把会话发送到你服务器的聊天路由；该路由附加一份描述预订流程和你的组件的系统提示词以及一个 `search_stays` 函数工具，然后调用 OpenUI Gateway。
+2. **模型回复一个预填好的表单**。它能推算的都推算出来：“纽约”变成目的地，“这周末”变成本周五到周日，“两个人”变成两位成人。它写出表单，填入这些值，其余字段留空，并给每个必填字段加上校验规则。
+3. **用户提交表单，模型开始搜索**。Agent Interface 先在浏览器中校验规则，然后把按钮文字和表单值作为下一条消息发送。模型调用 `search_stays`；你的服务器校验参数，调用 trivago 的 MCP 服务器，返回最匹配的结果，模型把它们显示为带照片的卡片。
+4. **用户挑选住宿并确认**。模型展示摘要：日期、人数、价格和预订网站。点击 **Continue to booking** 会在 trivago 上打开该住宿，用户在那里用自己选定的预订网站完成预订。
 
-### Why a prefilled form
+### 为什么用预填表单
 
-A form shows every detail at once, so the person can see what the assistant understood and fix it in one step, instead of answering questions one by one. Each detail gets the control that suits it, and validation catches a missing date before any search runs. Because the model writes the form for each request, it adapts: a detailed request arrives almost complete, a vague one such as “next month” leaves the dates empty and required rather than guessing, and a field for children's ages appears only when the person mentions children.
+表单一次性展示所有细节，用户能看到助手理解了什么，并一步修正，而不用逐个回答问题。每个细节都使用适合它的控件，校验能在任何搜索执行之前抓住缺失的日期。由于表单由模型针对每个请求生成，它能自适应：详细的请求到达时几乎已填完整；像“下个月”这样模糊的请求会把日期留空并设为必填，而不是瞎猜；只有当用户提到孩子时，才会出现儿童年龄字段。
 
-### Why call the MCP server from your own tool
+### 为什么通过自己的工具调用 MCP 服务器
 
-trivago's search result is built for chat clients that show it as is. It carries every hotel's photo as image data, about 665 KB for one search, and formatting instructions written for the model. Passing that to your model would be slow and expensive, and would let a third party's instructions steer your answers.
+trivago 的搜索结果是为原样展示它的聊天客户端设计的：它把每家酒店的照片作为图像数据携带（一次搜索约 665 KB），还带有写给模型的格式化指令。把这些原样传给你的模型既慢又昂贵，还会让第三方的指令左右你的回答。
 
-Calling the server from a function tool puts your application in between. It validates the arguments, adds a budget filter that trivago lacks, and returns only the fields the cards need: a few thousand tokens, in the shape your prompt expects. It treats the third-party result as data, so instructions inside it never reach your model.
+通过函数工具调用服务器，让你的应用站在中间。应用校验参数，补上 trivago 没有的预算过滤，只返回卡片需要的字段：几千个 Token，正好是你提示词期望的形状。应用把第三方结果当作数据处理，其中的指令永远不会到达你的模型。
 
-## Run the example
+## 运行示例
 
-You need Node.js 22.13 or newer and npm.
+你需要 Node.js 22.13 或更高版本，以及 npm。
 
 ```bash
 git clone https://github.com/thesysdev/openui.git
@@ -94,21 +94,21 @@ cd openui/examples/cookbooks/booking-assistant
 npm ci
 ```
 
-Configure `THESYS_API_KEY` from the [Thesys Console](https://console.thesys.dev/keys) privately in the example's `.env.local`, then start the app:
+在示例的 `.env.local` 中私密配置来自 [Thesys Console](https://console.thesys.dev/keys) 的 `THESYS_API_KEY`，然后启动应用：
 
 ```bash
 npm run dev
 ```
 
-Open `http://localhost:3000` and try a starter. A search takes about ten seconds, most of it on trivago's side. The default model is `openai/gpt-5.5`; use `OPENUI_MODEL` to select another supported [Gateway model](/docs/gateway/models).
+打开 `http://localhost:3000`，试一条起步建议。一次搜索大约需要十秒，大部分时间花在 trivago 那边。默认模型是 `openai/gpt-5.5`；可以用 `OPENUI_MODEL` 选择其他受支持的 [Gateway 模型](/docs/gateway/models)。
 
-## Build it step by step
+## 逐步搭建
 
-Each step covers one part of the example, in the order a request flows through it: the MCP server, the tool, the components, the prompt, and the chat interface.
+每一步覆盖示例的一个部分，顺序与请求流经该示例的顺序一致：MCP 服务器、工具、组件、提示词，以及聊天界面。
 
-### 1. Connect to the MCP server
+### 1. 连接 MCP 服务器
 
-trivago's server speaks MCP over HTTP at `https://mcp.trivago.com/mcp`. Its `trivago-accommodation-search` tool takes a destination, dates, guests, and optional filters for stars, guest rating, and amenities. The example calls it with the MCP TypeScript SDK and keeps only the structured hotel list:
+trivago 的服务器通过 HTTP 在 `https://mcp.trivago.com/mcp` 上讲 MCP。它的 `trivago-accommodation-search` 工具接收目的地、日期、人数，以及星级、住客评分和设施的可选过滤器。示例用 MCP TypeScript SDK 调用它，只保留结构化的酒店列表：
 
 ```ts title="src/lib/trivago.ts"
 export async function searchAccommodations(
@@ -137,11 +137,11 @@ export async function searchAccommodations(
 }
 ```
 
-`structuredContent` holds each hotel's name, prices, star and guest ratings, amenities, distance to the center, photo URL, and booking link. The schema drops everything else, including the embedded photos and the formatting instructions. See [trivago.ts](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/booking-assistant/src/lib/trivago.ts) for the complete client, which also reports errors from the server.
+`structuredContent` 里有每家酒店的名称、价格、星级和住客评分、设施、到市中心的距离、照片 URL 和预订链接。schema 丢弃其余所有内容，包括内嵌的照片和格式化指令。完整客户端见 [trivago.ts](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/booking-assistant/src/lib/trivago.ts)，它还会上报来自服务器的错误。
 
-### 2. Expose a search tool
+### 2. 暴露一个搜索工具
 
-Give Gateway a function tool named `search_stays`. It takes every detail of the trip:
+给 Gateway 提供一个名为 `search_stays` 的函数工具。它接收行程的所有细节：
 
 ```json
 {
@@ -160,7 +160,7 @@ Give Gateway a function tool named `search_stays`. It takes every detail of the 
 }
 ```
 
-Currencies, guest ratings, and amenities are enums of the values trivago accepts. Your server validates the arguments again, rejecting a check-in in the past or more rooms than adults, and maps them to trivago's filters. trivago has no price filter, so the tool applies the budget itself:
+币种、住客评分和设施都是 trivago 接受值的枚举。你的服务器再次校验参数——拒绝过去的入住日期或超过成人人数的房间数——并把它们映射到 trivago 的过滤器。trivago 没有价格过滤，所以工具自己应用预算：
 
 ```ts title="src/lib/tools/search-stays.ts"
 // trivago has no price filter, so apply the budget and track what it drops.
@@ -172,11 +172,11 @@ const inBudget = found.filter(
 const overBudget = found.filter((stay) => !inBudget.includes(stay));
 ```
 
-The result holds the top six stays and, when the budget left some out, how many and the cheapest price among them, so the model can suggest raising the limit. See [search-stays.ts](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/booking-assistant/src/lib/tools/search-stays.ts).
+结果包含前六家住宿；如果有住宿因预算被排除，还包括排除的数量和其中最低的价格，这样模型可以建议提高预算上限。详见 [search-stays.ts](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/booking-assistant/src/lib/tools/search-stays.ts)。
 
-### 3. Choose the components
+### 3. 选择组件
 
-Use the chat library, React UI's built-in library for Agent Interface answers. It has the form controls, summaries, and messages a booking needs, so the example replaces only its date picker:
+使用聊天组件库，即 React UI 为 Agent Interface 回答内置的组件库。它具备预订所需的表单控件、摘要和消息，因此示例只替换了它的日期选择器：
 
 ```ts title="src/library.ts"
 import { createLibrary } from "@openuidev/react-lang";
@@ -190,9 +190,9 @@ export const library = createLibrary({
 });
 ```
 
-Every answer is one `Card`. `Form` groups the fields and checks their validation rules when the person clicks a primary button. `Chips` covers short choices, such as stars and amenities. `OptionCards` shows the stays as selectable cards, each with an `Image` of the hotel. By default, an option card shows its image as a small thumbnail; one CSS rule in [styles.css](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/booking-assistant/src/app/styles.css) stretches it across the card.
+每个回答都是一个 `Card`。`Form` 把字段组织在一起，并在用户点击主按钮时检查校验规则。`Chips` 承载简短的选项，比如星级和设施。`OptionCards` 把住宿显示为可选卡片，每张带一张酒店 `Image`。默认情况下，选项卡片的图片显示为小缩略图；[styles.css](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/booking-assistant/src/app/styles.css) 中的一条 CSS 规则把它拉伸到整个卡片。
 
-React UI's own `DatePicker` stores JavaScript `Date` objects. The model can only write text, so it cannot prefill one, and a submitted `Date` reaches the model as a UTC timestamp that can fall on the day before. The example replaces it with a component that has the same name and props but reads and writes `YYYY-MM-DD` strings:
+React UI 自带的 `DatePicker` 存储的是 JavaScript `Date` 对象。模型只能写文本，所以无法预填它；而提交的 `Date` 到达模型时是一个 UTC 时间戳，可能会落在前一天。示例用一个同名同 props 的组件替换它，改为读写 `YYYY-MM-DD` 字符串：
 
 ```tsx title="src/components/date-picker.tsx"
 export const DatePicker = defineComponent({
@@ -214,23 +214,23 @@ export const DatePicker = defineComponent({
 });
 ```
 
-Spreading it after the chat library's components replaces the built-in `DatePicker`, which has the same name. Reusing the built-in props keeps it valid inside `FormControl`, and the new description tells the model the format. The [complete component](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/booking-assistant/src/components/date-picker.tsx) also registers validation rules and closes the calendar once a date is picked. Generate the server specification from the library with `npm run generate`, which also runs before development and builds.
+把它展开放在聊天组件库的组件之后，就会替换同名的内置 `DatePicker`。复用内置 props 保证它在 `FormControl` 内仍然有效，新的 description 则告诉模型日期格式。[完整组件](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/booking-assistant/src/components/date-picker.tsx)还注册了校验规则，并在选定日期后收起日历。用这套组件库运行 `npm run generate` 生成服务端规范，开发和构建之前也会自动运行。
 
-### 4. Describe the booking flow
+### 4. 描述预订流程
 
-The [prompt](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/booking-assistant/src/lib/prompt.ts) gives the model today's date and trivago's filter options, then describes each step. The first rule starts every new request with a form:
+[提示词](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/booking-assistant/src/lib/prompt.ts)给模型今天的日期和 trivago 的过滤选项，然后描述每一步。第一条规则要求每个新请求都以一个表单开始：
 
-> When someone asks for a new stay, reply with one short sentence and a Form named 'trip' before searching, even if they gave every detail. Prefill every field they mentioned with a literal value, never a $variable.
+> 当有人请求预订新的住宿时，先回复一句简短的话和一个名为 'trip' 的 Form，然后再搜索——即使对方已经给出了所有细节。对他们提到的每个字段，用字面值预填，绝不要用 $variable。
 
-The model prefills a field by passing its value, such as the date `"2026-10-02"` or the adults `"2"`. It picks the destination's currency unless the person names one, so a trip to Tokyo shows its budget in yen. When the person submits, the form sends only the fields they changed, so another rule covers the rest:
+模型通过传入值来预填字段，比如日期 `"2026-10-02"` 或成人人数 `"2"`。除非用户指名币种，否则它使用目的地当地的币种，因此去东京的行程会用日元显示预算。用户提交时，表单只发送他们改过的字段，所以另一条规则覆盖了其余情况：
 
-> Submitted form state contains only the fields the user changed. For every field missing from it, use the value you prefilled in that form.
+> 提交的表单状态只包含用户改过的字段。对于其中缺失的每个字段，使用你在该表单中预填的值。
 
-Agent Interface sends the whole conversation with every turn, so the model still sees its own form from the previous turn and can fill in the gaps. The remaining rules describe the stay cards, the summary, and the hand-off. Each stay card's value is the stay's booking link, so choosing a card sends the link back with the form, and the summary's **Continue to booking** button opens it with `@OpenUrl`. One OpenUI Lang example for each step, the trip form, the stay cards, and the summary, shows the model how the components fit together.
+Agent Interface 每一轮都发送完整会话，因此模型仍然能看到自己上一轮的表单并补齐缺口。其余规则描述住宿卡片、摘要和移交。每张住宿卡片的值是该住宿的预订链接，因此选中卡片会把链接随表单发回；摘要中的 **Continue to booking** 按钮用 `@OpenUrl` 打开它。行程表单、住宿卡片和摘要三个步骤各配一个 OpenUI Lang 示例，向模型展示这些组件如何组合。
 
-### 5. Connect Agent Interface
+### 5. 连接 Agent Interface
 
-Agent Interface provides the sidebar, composer, tool timeline, and stop control. Connect generation to the local chat route with `fetchLLM`. It sends the thread's messages in Chat Completions format and reads the route's stream with `openAIReadableStreamAdapter()`:
+Agent Interface 提供侧边栏、输入框、工具时间线和停止控件。用 `fetchLLM` 把生成连接到本地聊天路由。它以 Chat Completions 格式发送线程消息，并用 `openAIReadableStreamAdapter()` 读取路由的流：
 
 ```tsx title="src/components/booking-chat.tsx"
 const llm = fetchLLM({
@@ -252,54 +252,54 @@ const storage = useOpenuiCloudStorage({
 />;
 ```
 
-Chat Completions does not store conversations, so the chat route loads each thread's earlier turns from Gateway, with their searches and results, and sends them with every turn.
+Chat Completions 不存储会话，因此聊天路由会从 Gateway 加载每个线程的先前轮次（包括搜索及其结果），并随每一轮一并发送。
 
-<Callout type="info" title="Thread storage">
+<Callout type="info" title="线程存储">
 
-`useOpenuiCloudStorage()` keeps the thread list in Gateway, and the chat route saves each turn, tool calls included, to its [Gateway conversation](/docs/gateway/conversations-from-server), so threads and their messages stay after a reload.
+`useOpenuiCloudStorage()` 把线程列表保存在 Gateway 中，聊天路由则把每一轮（包括工具调用）保存到对应的 [Gateway 会话](/docs/gateway/conversations-from-server)，因此刷新页面后线程及其消息仍然存在。
 
 </Callout>
 
-The [chat route](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/booking-assistant/src/app/api/chat/route.ts) runs `search_stays` whenever the model asks for a search and streams the answer to Agent Interface as the model writes it, so **Behind the scenes** shows each search. Earlier turns come from the Gateway conversation, with their searches and results, so later steps can use the stays a search returned.
+模型每次请求搜索，[聊天路由](https://github.com/thesysdev/openui/blob/main/examples/cookbooks/booking-assistant/src/app/api/chat/route.ts)就执行 `search_stays`，并在模型书写的同时把回答流式传给 Agent Interface，因此 **幕后** 时间线会展示每次搜索。之前的轮次来自 Gateway 会话（包括搜索及其结果），因此后续步骤可以使用某次搜索返回的住宿。
 
-The example also customizes Agent Interface with a theme from `createTheme`, a logo, starters for four different trips, and a thread header that credits trivago. See [Welcome and starters](/docs/agent/customize/welcome-and-starters).
+这个示例还用 `createTheme` 生成的主题、一个 logo、四类行程的起步建议，以及一个标注 trivago 来源的线程头部来定制 Agent Interface。参见[欢迎语与起步建议](/docs/agent/customize/welcome-and-starters)。
 
-## Verify it works
+## 验证效果
 
-In the browser:
+在浏览器中：
 
-1. Ask **“Book a room in New York for two this weekend.”** Confirm the form shows New York, this Friday to Sunday, two adults, and a budget in US dollars.
-2. Clear the adults field and click **Find stays**. The field should report that it is required, and nothing is sent.
-3. Fill it in again and search. Open **Form data** above your message to see the values that were sent, and expand **Behind the scenes** to see the `search_stays` call.
-4. Ask for **“under $100 a night”**, and confirm the reply says how many stays were over budget and the cheapest price among them.
-5. Pick a stay, check the summary, and click **Continue to booking**. trivago should open the stay for your dates and guests.
-6. Reload the page and open an earlier thread. Confirm its messages load.
-7. Switch your operating system between light and dark mode, and confirm the theme follows.
+1. 提问 **“这周末在纽约订一间房，两个人。”** 确认表单显示纽约、本周五到周日、两位成人，以及以美元计的预算。
+2. 清空成人字段并点击 **Find stays**。该字段应提示必填，且不会发送任何内容。
+3. 重新填写并搜索。打开你消息上方的 **Form data** 查看发送的值，展开 **幕后** 查看 `search_stays` 调用。
+4. 要求 **“每晚 100 美元以内”**，确认回答说明有多少住宿超出预算，以及其中最低的价格。
+5. 挑选一家住宿，核对摘要，点击 **Continue to booking**。trivago 应按你的日期和人数打开该住宿。
+6. 刷新页面并打开一个较早的线程，确认其消息能正常加载。
+7. 在操作系统的浅色与深色模式之间切换，确认主题随之变化。
 
-Generated layouts can vary. Hotels, prices, photos, and links should always come from a search result, and prices can change between searches.
+生成的布局可能有差异。酒店、价格、照片和链接应始终来自搜索结果，且价格在两次搜索之间可能变化。
 
-## Adapt it to your inventory
+## 适配你自己的库存
 
-To use another MCP server, keep the `search_stays` contract and replace `searchAccommodations`. Kiwi.com, for example, publishes a public MCP server for [flight search](https://www.kiwi.com/en/pages/mcp/). For your own inventory, call your availability API from the tool, or publish it as an MCP server so other assistants can use it too.
+要使用其他 MCP 服务器，保持 `search_stays` 的契约不变，替换 `searchAccommodations` 即可。例如 Kiwi.com 就发布了用于[机票搜索](https://www.kiwi.com/en/pages/mcp/)的公共 MCP 服务器。对于你自己的库存，可以在工具中调用你的可订状态 API，或把它发布为 MCP 服务器，让其他助手也能使用。
 
-The form pattern carries over to anything that needs a few details before an action: a restaurant reservation, a support ticket, a travel request. Describe the details, their controls, and which are required, and keep the action behind a summary. Before relying on a third-party MCP server in production, check its terms and plan for it being slow or unavailable.
+表单模式适用于任何在执行动作前需要收集几项细节的场景：餐厅订位、支持工单、出差申请。描述这些细节、各自的控件以及哪些必填，并把动作放在摘要之后。在生产环境中依赖第三方 MCP 服务器之前，请阅读其条款，并为其变慢或不可用做好预案。
 
-This example calls Gateway directly from a Next.js route, but the tool and prompt can also run on an agent framework such as LangGraph, the Vercel AI SDK, Mastra, or Google ADK. Agent Interface stays the same and reads the framework's stream with the matching adapter. See our [LangGraph Platform](/docs/build-agents/frameworks/langgraph), [Vercel AI SDK](/docs/build-agents/frameworks/vercel-ai-sdk), and [Vercel Eve](/docs/build-agents/frameworks/vercel-eve) integrations, or the [Mastra](https://github.com/thesysdev/openui/tree/main/examples/agent-frameworks/mastra) and [Google ADK](https://github.com/thesysdev/openui/tree/main/examples/agent-frameworks/google-adk) examples.
+这个示例直接从 Next.js 路由调用 Gateway，但工具和提示词也可以运行在 LangGraph、Vercel AI SDK、Mastra 或 Google ADK 等智能体框架上。Agent Interface 保持不变，用对应的适配器读取框架的流。参见我们的 [LangGraph Platform](/docs/build-agents/frameworks/langgraph)、[Vercel AI SDK](/docs/build-agents/frameworks/vercel-ai-sdk) 和 [Vercel Eve](/docs/build-agents/frameworks/vercel-eve) 集成，或 [Mastra](https://github.com/thesysdev/openui/tree/main/examples/agent-frameworks/mastra) 和 [Google ADK](https://github.com/thesysdev/openui/tree/main/examples/agent-frameworks/google-adk) 示例。
 
-This example runs locally without authentication. Before deploying it, add [authentication](/docs/gateway/authentication), limits on request size, and rate limits. See the [example README](https://github.com/thesysdev/openui/tree/main/examples/cookbooks/booking-assistant) for the implementation notes.
+这个示例在本地运行时不带身份验证。部署之前，请加上[身份验证](/docs/gateway/authentication)、请求大小限制和速率限制。实现说明见[示例 README](https://github.com/thesysdev/openui/tree/main/examples/cookbooks/booking-assistant)。
 
-## References
+## 参考资料
 
-- [`@openuidev/react-ui`](/docs/api-reference/react-ui): `AgentInterface` and the chat library.
-- [`@openuidev/react-headless`](/docs/api-reference/react-headless): `fetchLLM()`, `openAIReadableStreamAdapter()`, and `useOpenuiCloudStorage()`, which the example imports through `@openuidev/react-ui`.
-- [`@openuidev/react-lang`](/docs/api-reference/react-lang): `createLibrary()` and `defineComponent()`.
-- [`@openuidev/lang-core`](/docs/openui-lang/system-prompts): `generateSystemPrompt()`.
-- [`@openuidev/server`](/docs/gateway/conversations-from-server): saves each turn to the thread's Gateway conversation.
-- [`@openuidev/cli`](/docs/api-reference/cli): `openui generate`.
-- [OpenAI SDK](https://github.com/openai/openai-node): `runTools()` and `toReadableStream()`.
-- [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk): the Streamable HTTP client that calls trivago's MCP server.
-- [Gateway Chat Completions API](/docs/gateway/api/chat-completions).
-- [Agent Interface quickstart](/docs/agent/getting-started/quickstart).
-- [Connect a backend](/docs/agent/reference/self-hosting).
+- [`@openuidev/react-ui`](/docs/api-reference/react-ui)：`AgentInterface` 和聊天组件库。
+- [`@openuidev/react-headless`](/docs/api-reference/react-headless)：`fetchLLM()`、`openAIReadableStreamAdapter()` 和 `useOpenuiCloudStorage()`，示例通过 `@openuidev/react-ui` 引入它们。
+- [`@openuidev/react-lang`](/docs/api-reference/react-lang)：`createLibrary()` 和 `defineComponent()`。
+- [`@openuidev/lang-core`](/docs/openui-lang/system-prompts)：`generateSystemPrompt()`。
+- [`@openuidev/server`](/docs/gateway/conversations-from-server)：把每一轮保存到线程的 Gateway 会话。
+- [`@openuidev/cli`](/docs/api-reference/cli)：`openui generate`。
+- [OpenAI SDK](https://github.com/openai/openai-node)：`runTools()` 和 `toReadableStream()`。
+- [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk)：调用 trivago MCP 服务器的 Streamable HTTP 客户端。
+- [Gateway Chat Completions API](/docs/gateway/api/chat-completions)。
+- [Agent Interface 快速开始](/docs/agent/getting-started/quickstart)。
+- [连接后端](/docs/agent/reference/self-hosting)。
 
-Hotels, prices, and photos: [trivago MCP](https://mcp.trivago.com/docs), fetched live for each search.
+酒店、价格和照片：[trivago MCP](https://mcp.trivago.com/docs)，每次搜索实时获取。

@@ -1,6 +1,6 @@
 Install | 安装 | 安装
 Define a library | 定义组件库 | 定义组件库
-Nested components with `useRenderNode` | 用 `useRenderNode` 嵌套组件 | 用-usereadernode-嵌套组件
+Nested components with `useRenderNode` | 用 `useRenderNode` 嵌套组件 | 用-userendernode-嵌套组件
 Context composables | 上下文组合式函数 | 上下文组合式函数
 Actions | 动作 | 动作
 Field state and defaults | 字段状态与默认值 | 字段状态与默认值

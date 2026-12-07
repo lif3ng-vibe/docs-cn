@@ -25,7 +25,7 @@ const response = await dashboards.edit(
 
 只有仪表盘的所有者，以及被[共享](/docs/dashboards/sharing)了编辑权限的用户，才能编辑它。`context` 表明是谁在发起请求：即 `userId`，如果与组共享则还包括 `groupIds`。
 
-`edit` 与 [`create`](/docs/dashboards/generate#the-response) 一样，会返回一个响应。把它作为工具结果返回，或者传给渲染器。
+`edit` 与 [`create`](/docs/dashboards/generate#响应) 一样，会返回一个响应。把它作为工具结果返回，或者传给渲染器。
 
 一个仪表盘同一时间只能接受一次编辑。在它正在创建或编辑期间，另一个 `edit` 会被直接拒绝而不是排队：它会抛出 `status` 为 409 的 `OpenUIApiError`。请把错误信息返回给模型，让它提示用户重试。中途停止的编辑会在 5 分钟内释放该仪表盘。
 
@@ -33,7 +33,7 @@ const response = await dashboards.edit(
 
 id 来自以下两处之一：
 
-- **工具结果**：在聊天中，模型会从之前的 `create_dashboard` 结果里读取 id，再传给 `edit_dashboard`。参见[添加到你的智能体](/docs/dashboards/add-to-your-agent#add-the-edit-tool)。
+- **工具结果**：在聊天中，模型会从之前的 `create_dashboard` 结果里读取 id，再传给 `edit_dashboard`。参见[添加到你的智能体](/docs/dashboards/add-to-your-agent#添加-edit-工具)。
 - **列表**：[`useArtifactList`](/docs/dashboards/list) 返回的每一项都带有 `id`。
 
 ## 编写提示词

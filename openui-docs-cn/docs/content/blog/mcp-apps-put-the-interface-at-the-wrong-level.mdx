@@ -1,167 +1,167 @@
 ---
-title: "MCP Apps put the interface at the wrong level"
-description: "An exploration of interface composition across tools, what we learned from a Generative UI MCP, and why the host is the natural place for it."
+title: "MCP Apps 把界面放错了层级"
+description: "探讨跨工具的界面组合、我们从一个生成式 UI MCP 中学到的东西，以及为什么宿主（host）才是它天然的归宿。"
 author: "Rabi Guha"
 date: 2026-10-03
 ---
 
 import Image from "next/image";
 
-The real power of MCP comes from chaining tools together and reasoning across their results, but MCP Apps ties interfaces to individual tools, making that same composition harder at the UI layer. We explored this by building a Generative UI MCP, and the experiment pointed us toward a higher layer: the [host](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2025-11-25/architecture/index.mdx), the application running the agent, where the context of the whole task comes together.
+MCP 真正的力量来自把工具串联起来并对它们的结果做跨工具推理，但 MCP Apps 把界面绑定到单个工具上，让同样的组合在 UI 层变得更难。我们通过构建一个生成式 UI MCP 来探索这个问题，而这个实验把我们指向了更高的一个层级：[宿主（host）](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2025-11-25/architecture/index.mdx)——运行智能体的那个应用，整个任务的上下文在那里汇聚。
 
-This post builds on the ideas we presented at AGNTCon + MCPCon Japan 2026.
+本文建立在我们在 AGNTCon + MCPCon Japan 2026 上分享的观点之上。
 
 {/* Add links to the talk slides and recording before publication. */}
 
-## MCP's power is in composition
+## MCP 的力量在于组合
 
-Imagine asking your agent to "find a good hotel near the conference venue."
+想象一下，让你的智能体“在会场附近找一家好酒店”。
 
-The agent may already know your preferences from the conversation. To find the right hotel, it could use MCP Servers that provide access to:
+智能体可能已经从会话中了解到你的偏好。要找到合适的酒店，它可以使用这些 MCP Server 提供的能力：
 
-- Booking.com for live hotel listings and prices.
-- Tripadvisor for traveller reviews.
-- SAP Concur for company travel policy.
-- A maps service for distances and travel times to the venue.
+- Booking.com：提供实时的酒店房源和价格。
+- Tripadvisor：提供旅行者的点评。
+- SAP Concur：提供公司差旅政策。
+- 一个地图服务：提供到会场的距离和行程时间。
 
-The agent combines these results with your preferences to recommend a hotel that fits your stay, commute, and company policy. That's the power of composition: tools built independently can work together around your task.
+智能体把这些结果与你的偏好结合起来，推荐一家符合你的住宿、通勤和公司政策的酒店。这就是组合的力量：彼此独立构建的工具能够围绕你的任务协同工作。
 
 <figure>
 
 <Image
   src="/docs-cn/openui/images/blog/mcp-apps/01-composed-recommendation.webp"
-  alt="An agent's text recommendation for Hotel Niwa Tokyo, with each fact highlighted by its source: price from Booking.com, travel time from Google Maps, policy limit from SAP Concur, rating from Tripadvisor, and the quiet-stay preference from the conversation."
+  alt="智能体对东京 Hotel Niwa 的文字推荐，每个事实都标出了来源：价格来自 Booking.com，行程时间来自 Google Maps，政策上限来自 SAP Concur，评分来自 Tripadvisor，偏好安静住宿来自会话。"
   width={2000}
   height={840}
   className="rounded-lg"
   unoptimized
 />
 
-<figcaption>One recommendation, five sources: each fact in the agent's answer comes from a different MCP Server or from the conversation itself.</figcaption>
+<figcaption>一条推荐，五个来源：智能体回答中的每个事实都来自不同的 MCP Server 或会话本身。</figcaption>
 
 </figure>
 
-## Now tools can bring their own interfaces
+## 现在工具可以自带界面
 
-[MCP Apps](https://apps.extensions.modelcontextprotocol.io/api/documents/overview.html) extends MCP so tools can present interactive interfaces alongside their results. A hotel search tool could show photos, prices, and room-selection controls; a maps tool could let you explore the neighbourhood.
+[MCP Apps](https://apps.extensions.modelcontextprotocol.io/api/documents/overview.html) 对 MCP 做了扩展，让工具可以在返回结果的同时展示可交互的界面。酒店搜索工具可以展示照片、价格和房型选择控件；地图工具可以让你探索周边街区。
 
-The mechanism is straightforward: an MCP Server associates a tool with a UI resource, which the host displays in a sandboxed iframe. The MCP Server authors the interface, while the host supplies the environment in which it runs. That interface can use a predefined template or be generated dynamically, including with a framework like [OpenUI](https://www.openui.com/).
+机制很直接：MCP Server 把一个工具与一个 UI 资源关联起来，宿主把它显示在一个沙箱化的 iframe 里。界面由 MCP Server 编写，运行环境由宿主提供。这个界面可以使用预定义模板，也可以动态生成，包括用 [OpenUI](https://www.openui.com/) 这样的框架。
 
 <figure>
 
 <Image
   src="/docs-cn/openui/images/blog/mcp-apps/02-tool-owned-ui.webp"
-  alt="A Claude conversation where the Booking.com search_hotels tool returns an embedded Booking.com interface listing three Tokyo hotels with photos, nightly prices, room-type selectors, and Select room buttons."
+  alt="一个 Claude 会话：Booking.com 的 search_hotels 工具返回一个内嵌的 Booking.com 界面，列出三家东京酒店，带照片、每晚价格、房型选择器和 Select room 按钮。"
   width={2200}
   height={1580}
   className="rounded-lg"
   unoptimized
 />
 
-<figcaption>An illustrative MCP App inside Claude: the Booking.com tool returns its own interface, with photos, prices, and room selection, rendered in the conversation.</figcaption>
+<figcaption>Claude 中的一个示意性 MCP App：Booking.com 工具返回自己的界面，带照片、价格和房型选择，直接渲染在会话中。</figcaption>
 
 </figure>
 
-## But who owns the UI?
+## 但界面该归谁所有？
 
-The agent arrives at a recommendation by reasoning across several MCP Servers. Which MCP Server's UI should it show? Booking.com has the hotel photos and prices. The maps tool can show their locations. Tripadvisor supplies the independent reviews and ratings that helped the agent choose.
+智能体是靠跨多个 MCP Server 推理才得出推荐的。那它该展示哪个 MCP Server 的界面？Booking.com 有酒店的照片和价格，地图工具可以展示它们的位置，Tripadvisor 提供了帮助智能体做选择的独立点评和评分。
 
-With separate MCP Apps for each service, the user could see Booking.com's view alongside a map, without either representing the combined recommendation. An MCP Server could extend its UI to accept travel times, ratings, and policy data, but its author would have to anticipate those combinations. That becomes harder as more tools enter the task.
+如果每个服务各有一个 MCP App，用户可以把 Booking.com 的视图和地图并排看，但两者都无法呈现那条综合后的推荐。某个 MCP Server 也可以扩展自己的 UI 来接受行程时间、评分和政策数据，但它的作者必须预先想到这些组合。参与任务的工具越多，这就越难。
 
-Now suppose you shortlist two hotels and ask to compare them. If the listing interface doesn't support that comparison, the agent may fall back to a Markdown table to bring the information together. The agent can compose the results, but the available interfaces don't give it the same freedom.
+再假设你把两家酒店加入候选清单，要求比较它们。如果房源界面不支持这种比较，智能体可能只好退回用一张 Markdown 表格来汇总信息。智能体能组合结果，但现有的界面没有给它同样的自由。
 
 <figure>
 
 <Image
   src="/docs-cn/openui/images/blog/mcp-apps/03-who-owns-ui.webp"
-  alt="A Claude conversation recommending Hotel Niwa Tokyo, with a Booking.com MCP App listing hotels and a Google Maps MCP App showing an 18-minute route to the venue side by side. The rating, policy limit, and quiet-stay preference are highlighted in the text because neither app shows them."
+  alt="一个推荐东京 Hotel Niwa 的 Claude 会话：Booking.com MCP App 列出酒店，Google Maps MCP App 并排显示到会场 18 分钟的路线。评分、政策上限和偏好安静住宿在文字中被标出，因为两个应用都没有展示它们。"
   width={2200}
   height={1224}
   className="rounded-lg"
   unoptimized
 />
 
-<figcaption>Two MCP Apps, one recommendation: Booking.com shows prices and Google Maps shows the route, but the reasons for the choice appear only in the agent's text.</figcaption>
+<figcaption>两个 MCP App，一条推荐：Booking.com 展示价格，Google Maps 展示路线，但选择的理由只出现在智能体的文字里。</figcaption>
 
 </figure>
 
-## Sometimes the tool is the right place
+## 有些时候工具确实是正确的位置
 
-Some tasks fit within one tool's interface. Consider an agent working on a design through Figma MCP. The brief, references, and design decisions may come from elsewhere, but the result is a design file that lives entirely within a Figma canvas. That canvas is also where the user can inspect and edit it.
+有些任务完全装得进一个工具的界面。设想一个通过 Figma MCP 做设计的智能体：需求简报、参考素材和设计决策可能来自别处，但产出是一个完全存在于 Figma 画布中的设计文件。这块画布也正是用户查看和编辑它的地方。
 
-In this case, the tool's interface covers the outcome of the task. The problem starts when the outcome spans several tools and no single interface can represent it.
+在这种情况下，工具的界面覆盖了任务的产出。问题从产出横跨多个工具、没有任何单一界面能呈现它的时候开始。
 
-## More often than not, it isn't
+## 但多数时候并不是
 
-There is a long history of building interfaces above the services that supply their data. [HousingMaps](https://web.mit.edu/adamross/www/SHAH_CSER07.pdf) combined Craigslist housing listings with Google Maps so people could browse homes by location. The useful interface came from bringing the two disconnected data sources together. [Retool](https://retool.com/resources/top-operations-integrations-in-retool) applies the same idea to enterprise workflows, bringing data and actions from databases, CRMs, and support systems into one interface built around a team's workflow.
+在提供数据的服务之上构建界面，有着很长的历史。[HousingMaps](https://web.mit.edu/adamross/www/SHAH_CSER07.pdf) 把 Craigslist 的房源信息与 Google Maps 结合起来，让人们可以按位置浏览房屋。有用的界面来自于把两个互不相干的数据源放到一起。[Retool](https://retool.com/resources/top-operations-integrations-in-retool) 把同样的思路应用到企业工作流上，把数据库、CRM 和客服系统的数据与操作汇入一个围绕团队工作流构建的界面。
 
-In both cases, the application decides how the pieces fit together, with each source contributing to the interface without defining the whole experience. We call an interface **host-authored** when the host decides how contributions from multiple tools fit together around the task.
+在这两个例子里，都是由应用决定各部分如何拼合，每个数据源为界面做出贡献，却不定义整体体验。当宿主决定来自多个工具的贡献如何围绕任务拼合时，我们把这样的界面称为**宿主编排**（host-authored）。
 
-The difference is that those earlier compositions were designed in advance by a developer who knew the sources. The open question is whether an agent can do this at runtime, for combinations nobody planned.
+区别在于，那些早期的组合是由了解这些数据源的开发者预先设计好的。悬而未决的问题是：智能体能否在运行时做到这一点，去应对没人计划过的组合。
 
-## Can't the host just generate this?
+## 宿主不能直接生成吗？
 
-Hosts can already generate interfaces using connected services, as [Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) demonstrates. Those interfaces can be interactive, but generating a new interface doesn't automatically reuse the room selector or map supplied by an MCP App.
+宿主已经可以利用所连接的服务生成界面，[Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) 就是例证。这些界面可以交互，但生成一个新界面并不会自动复用某个 MCP App 提供的房型选择器或地图。
 
-## We built a Generative UI MCP to explore this
+## 我们构建了一个生成式 UI MCP 来探索这一点
 
-We built an internal Generative UI MCP Server with one tool: take the results gathered by the agent and generate an interface using OpenUI. Since we didn't control the host, we instructed its agent to call this tool last whenever an answer needed a visual interface.
+我们构建了一个内部生成式 UI MCP Server，它只有一个工具：接收智能体收集到的结果，并用 OpenUI 生成一个界面。由于我们无法控制宿主，我们指示它的智能体在答案需要可视化界面时最后调用这个工具。
 
 <figure>
 
 <Image
   src="/docs-cn/openui/images/blog/mcp-apps/04-generative-ui-mcp.webp"
-  alt="A Claude conversation where the agent calls Booking.com, Tripadvisor, Google Maps, and SAP Concur, then calls the Generative UI MCP's visualize tool. The result is one generated comparison of three Tokyo hotels showing ratings, travel time, neighbourhood, policy fit, and price, with Hotel Niwa Tokyo marked as the best fit."
+  alt="一个 Claude 会话：智能体依次调用 Booking.com、Tripadvisor、Google Maps 和 SAP Concur，然后调用生成式 UI MCP 的 visualize 工具。结果是一份生成的三家东京酒店对比，展示评分、行程时间、周边环境、政策匹配度和价格，并将东京 Hotel Niwa 标记为最合适的选择。"
   width={2200}
   height={1576}
   className="rounded-lg"
   unoptimized
 />
 
-<figcaption>An illustrative run of the Generative UI MCP: after gathering results from four MCP Servers, the agent calls visualize last, and OpenUI turns those results into one comparison rendered as an MCP App.</figcaption>
+<figcaption>生成式 UI MCP 的一次示意性运行：智能体从四个 MCP Server 收集结果后最后调用 visualize，OpenUI 把这些结果变成一份对比，并作为 MCP App 渲染出来。</figcaption>
 
 </figure>
 
-**What worked:** The combined hotel view brought prices, travel times, reviews, and policy constraints into one place, so the user could compare options across tools.
+**奏效的部分**：合并后的酒店视图把价格、行程时间、点评和政策约束放进同一个地方，用户可以跨工具比较各个选项。
 
-**What didn't:**
+**没奏效的部分**：
 
-- **Unreliable invocation.** The host's agent didn't consistently call the tool. A "call me last" instruction left interface generation dependent on the model following that instruction after gathering the results.
-- **Cost and latency.** The MCP Server couldn't use the host's model, so each interface required a second LLM call.
-- **Lost context.** The MCP Server saw only what the agent passed to it, leaving out any conversation context the agent didn't include.
-- **No composition of existing UI.** It generated a new interface from the results, but still didn't compose the MCP Apps interfaces exposed by the underlying MCP Servers.
+- **调用不可靠**：宿主的智能体并不总是调用这个工具。一条“最后调用我”的指令，让界面生成依赖于模型在收集完结果之后还记得遵守这条指令。
+- **成本与延迟**：MCP Server 用不了宿主的模型，所以每个界面都需要额外一次 LLM 调用。
+- **上下文丢失**：MCP Server 只能看到智能体传给它的东西，智能体没有包含的会话上下文就全部丢失了。
+- **无法组合已有 UI**：它根据结果生成了一个新界面，但仍然没有组合底层 MCP Server 通过 MCP Apps 暴露出来的界面。
 
-## The host is the natural destination
+## 宿主才是天然的归宿
 
-The experiment's problems all came from generating the interface outside the host. The host already holds what the Generative UI MCP lacked: the whole conversation, its own model, and the results of every tool call. Interface composition belongs there, as a native capability of the host rather than a tool the agent has to remember to call.
+实验中的这些问题，全都源于在宿主之外生成界面。宿主已经握有生成式 UI MCP 所缺的一切：完整的会话、它自己的模型，以及每一次工具调用的结果。界面组合就该属于这里——它是宿主的原生能力，而不是一个智能体必须记得去调用的工具。
 
-That leaves the question of what MCP Servers should contribute. One answer is **UI atoms**: smaller pieces of interface, such as a room selector or a location view, that the host arranges into one screen. We don't think they compose cleanly. Each atom needs its own sandbox, yet a composed screen needs its pieces to share selection, layout, and focus. Atoms from different vendors would have to agree on what a hotel or a date range is, and even then they'd look stitched together. Vendors would also have to give up their branded experience to become parts of someone else's.
+剩下的问题是 MCP Server 应该贡献什么。一种答案是 **UI 原子**（UI atoms）：更小的界面部件，比如一个房型选择器或一个位置视图，由宿主把它们排进一个屏幕。我们认为它们无法干净地组合。每个原子都需要自己的沙箱，而组合出的屏幕却要求各个部件共享选中状态、布局和焦点。来自不同厂商的原子必须就“什么是酒店”“什么是日期范围”达成一致，即便如此，它们看起来仍会像拼贴出来的。厂商还得放弃自己的品牌体验，去成为别人体验的一部分。
 
-What composes well is what already composes in MCP: **data, actions, and instructions**. So instead of shipping a full interface, an MCP Server could ship **presentation guidelines**, much like a skill: which fields matter, what must always be shown, how its actions should be offered. The host's agent reads the guidelines from every tool in the task and generates one interface with its own components. The hotel comparison shows Booking.com's prices the way Booking.com asks, Tripadvisor's ratings with attribution, and a "View rooms" button that calls back to Booking.com.
+能组合好的，是在 MCP 中本来就能组合的东西：**数据、操作和指令**。因此，MCP Server 与其交付一个完整界面，不如交付**呈现指南**（presentation guidelines）——很像一个技能（skill）：哪些字段重要、什么必须始终展示、它的操作应当如何提供。宿主的智能体读取任务中每个工具的指南，用宿主自己的组件生成一个界面。酒店对比里，Booking.com 的价格按 Booking.com 要求的方式呈现，Tripadvisor 的评分带署名，还有一个回调 Booking.com 的 “View rooms” 按钮。
 
-Some interactions can't be generated from guidelines, like a seat map or a room tour. For these, a server could also provide **specialised components** that the host places in its generated screen, each in its own sandbox. Because they are the exception rather than the building blocks, they only need a narrow contract with the host, with data in and events out, rather than a shared vocabulary with every other tool. Choosing a seat becomes an event the host can act on, like any other result.
+有些交互无法从指南生成，比如座位图或房型实景。对于这些，服务端还可以提供**专用组件**（specialised components），由宿主放进自己生成的屏幕里，每个都待在各自的沙箱中。因为它们是例外而不是积木，所以只需要与宿主之间一份窄契约——数据进、事件出——而不必与其他每个工具共享词汇表。选座位变成了宿主可以响应的一个事件，和其他任何结果一样。
 
-MCP Apps already gives the host a way to pass its [theme, colours, typography, and fonts](https://apps.extensions.modelcontextprotocol.io/api/documents/overview.html#theming) into an app's sandbox. Specialised components would use the same **design tokens** wherever they can: their buttons, labels, and panels match the generated screen around them, while the parts that are their own, like a room tour's photos, keep their own look.
+MCP Apps 已经给宿主提供了一条把[主题、颜色、字体排印和字体](https://apps.extensions.modelcontextprotocol.io/api/documents/overview.html#theming)传入应用沙箱的途径。专用组件会在一切可能之处使用同一套**设计 Token**（design tokens）：它们的按钮、标签和面板与周围生成的屏幕保持一致，而属于它们自己的部分——比如房型实景的照片——则保留自己的外观。
 
 <figure>
 
 <Image
   src="/docs-cn/openui/images/blog/mcp-apps/05-host-composed.webp"
-  alt="A Claude conversation where the host reads guidelines from Booking.com, Tripadvisor, Google Maps, and SAP Concur and generates its own view of Hotel Niwa Tokyo, with each fact attributed to its source. A sandboxed Booking.com room tour sits inside the view, using the host's button style, and selecting a room sends a room_selected event back to the host."
+  alt="一个 Claude 会话：宿主读取来自 Booking.com、Tripadvisor、Google Maps 和 SAP Concur 的指南，生成自己对东京 Hotel Niwa 的视图，每个事实都标注来源。一个沙箱化的 Booking.com 房型实景嵌在视图内，使用宿主的按钮样式，选择房型时会向宿主发回 room_selected 事件。"
   width={2200}
   height={1400}
   className="rounded-lg"
   unoptimized
 />
 
-<figcaption>An illustrative host-composed screen: the host generates most of the interface from each server's guidelines, embeds one specialised component in its own sandbox, and receives its events.</figcaption>
+<figcaption>一个示意性的宿主编排屏幕：宿主根据每个服务的指南生成大部分界面，把一个专用组件嵌入它自己的沙箱，并接收它的事件。</figcaption>
 
 </figure>
 
-Guidelines are advisory, though. A host can ignore them, and anything that must render exactly, such as a regulated disclosure, may still need a real component. When the whole task lives inside one tool, like a design in a Figma canvas, the full MCP App is still the right interface.
+不过，指南只是建议性的。宿主可以忽略它们，而任何必须精确渲染的内容——比如受监管的披露信息——可能仍然需要一个真正的组件。当整个任务都装在一个工具里时，比如 Figma 画布中的一个设计，完整的 MCP App 仍然是正确的界面。
 
-## Where we see this going
+## 我们看到的走向
 
-None of this is simple. Composing interfaces across tools is a much harder problem than it looks on the surface, and every approach here comes with corner cases to work through: guidelines a host misreads, components that need more context than their contract allows, tokens that fit one host and clash with another. But a single tool running its own iframe isn't the answer either. It hands the screen to one tool when the task belongs to the user.
+这一切都不简单。跨工具组合界面是一个比表面看起来难得多的问题，这里的每种做法都带着需要解决的边角情况：宿主误读的指南、需要的上下文超出契约允许的组件、适配一个宿主却与另一个冲突的 Token。但让单个工具运行自己的 iframe 也不是答案——当任务属于用户时，它却把屏幕交给了某一个工具。
 
-MCP let agents compose tools. The next step is letting them compose the screen you act on, and the host is the layer that can.
+MCP 让智能体能够组合工具。下一步是让它们组合你实际操作的屏幕，而宿主正是能做到这一点的那个层级。

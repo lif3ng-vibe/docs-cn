@@ -64,7 +64,7 @@ npx @openuidev/cli@latest create --example assistant-ui-dashboards
 
 ### 计算字段
 
-生成的脚本可以从数据工具的结果中派生新指标。该脚本运行在 OpenUI 的 [JS 解释器](/docs/dashboards/security#the-js-interpreter)中，无法访问网络或文件，只能调用你的数据工具。例如，仪表盘可以基于一个返回客户出生日期的工具，按年龄段对客户分组，而无需新增接口。
+生成的脚本可以从数据工具的结果中派生新指标。该脚本运行在 OpenUI 的 [JS 解释器](/docs/dashboards/security#js-解释器)中，无法访问网络或文件，只能调用你的数据工具。例如，仪表盘可以基于一个返回客户出生日期的工具，按年龄段对客户分组，而无需新增接口。
 
 ### 交互式筛选器
 
@@ -80,7 +80,7 @@ npx @openuidev/cli@latest create --example assistant-ui-dashboards
 
 ### 输出校验
 
-模型在写出仪表盘之前，会先在真实数据上运行每一条查询。输出生成时会对照组件库进行检查，查询和脚本会对照你的工具进行检查，完成的仪表盘在保存之前还会在真实数据上重放。发现的问题——比如未知组件或数据中不存在的字段——都会被自动修复。参见[仪表盘的构建过程](/docs/dashboards/how-it-works#how-a-dashboard-is-built)。
+模型在写出仪表盘之前，会先在真实数据上运行每一条查询。输出生成时会对照组件库进行检查，查询和脚本会对照你的工具进行检查，完成的仪表盘在保存之前还会在真实数据上重放。发现的问题——比如未知组件或数据中不存在的字段——都会被自动修复。参见[仪表盘的构建过程](/docs/dashboards/how-it-works#仪表盘的构建过程)。
 
 ### 数百个模型
 

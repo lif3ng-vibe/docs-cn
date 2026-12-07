@@ -250,7 +250,7 @@ describe("nested docs navigation", () => {
               },
             ],
           },
-          { type: "separator", name: "Chat UI" },
+          { type: "separator", name: "聊天界面" },
           { type: "page", name: "Choose a chat UI", url: "/docs/build-agents/chat-ui" },
           { type: "page", name: "assistant-ui", url: "/docs/build-agents/assistant-ui" },
         ],
@@ -368,7 +368,7 @@ describe("nested docs navigation", () => {
             },
           ],
         },
-        { type: "separator", name: "Chat UI" },
+        { type: "separator", name: "聊天界面" },
         { type: "page", name: "Choose a chat UI", url: "/docs/build-agents/chat-ui" },
         {
           type: "page",

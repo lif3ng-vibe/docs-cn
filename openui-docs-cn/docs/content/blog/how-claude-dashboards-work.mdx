@@ -1,7 +1,7 @@
 ---
-title: "How Claude Dashboards work"
-seoTitle: "How Claude Dashboards work, from build time to run time"
-description: "Claude Dashboards work by having Claude write a small set of documents (a title, one dataset per data source, and an HTML page) that a fixed viewer runs in each reader's browser, with no model call at view time. We traced each layer, from how Claude probes connectors at build time to live queries, the verification loop and consent at run time."
+title: "Claude 仪表盘的工作原理"
+seoTitle: "Claude 仪表盘的工作原理：从构建时到运行时"
+description: "Claude 仪表盘的工作方式是：让 Claude 撰写一小组文档（一个标题、每个数据源一个数据集，以及一个 HTML 页面），再由一个固定的查看器在每位读者的浏览器中运行，查看时无需调用模型。我们逐层追踪了它的实现——从构建时 Claude 如何探测连接器，到运行时的实时查询、校验循环与授权确认。"
 author: Thesys Engineering Team
 date: 2026-11-03
 featured: false
@@ -9,13 +9,13 @@ featured: false
 
 import { BuildTimeline } from "./components/claude-dashboards-figures";
 
-## What are Claude Dashboards?
+## 什么是 Claude 仪表盘？
 
-Claude Dashboards is a capability, launched in beta on October 8, 2026 alongside Claude Motion, that lets Claude answer a question about your data with a live dashboard ([Anthropic announcement](https://claude.com/resources/articles/dashboards-and-motion)). You connect a data platform such as BigQuery, Databricks or Snowflake, or another connector such as Salesforce, and ask in plain language. Claude finds the data, builds the dashboard, and keeps it current as the data changes.
+Claude Dashboards 是 2026 年 10 月 8 日与 Claude Motion 一同以 beta 形式发布的一项能力，它让 Claude 用一个实时仪表盘来回答关于你数据的问题（[Anthropic 官方公告](https://claude.com/resources/articles/dashboards-and-motion)）。你接入一个数据平台，如 BigQuery、Databricks 或 Snowflake，或者另一个连接器，如 Salesforce，然后用自然语言提问。Claude 会找到数据、搭好仪表盘，并在数据变化时让它保持最新。
 
 <iframe
   src="https://www.youtube-nocookie.com/embed/en0GuyhieQk"
-  title="Introducing Claude Dashboards and Claude Motion"
+  title="Claude Dashboards 与 Claude Motion 介绍"
   style={{
     width: "100%",
     aspectRatio: "16 / 9",
@@ -28,27 +28,27 @@ Claude Dashboards is a capability, launched in beta on October 8, 2026 alongside
   loading="lazy"
 />
 
-The observations in this article were made on claude.ai for the web on November 2 and 3, 2026, across three dashboards we had Claude build: one from pasted data, one on Google Sheets, and one on the deepwiki connector.
+本文的观察来自 2026 年 11 月 2 日至 3 日在 claude.ai 网页版上的实测，涉及我们让 Claude 搭建的三个仪表盘：一个来自粘贴的数据，一个基于 Google Sheets，还有一个使用 deepwiki 连接器。
 
-## The problem a dashboard has to solve
+## 仪表盘必须解决的问题
 
-A chat answer is written once, for one person, at one moment. A dashboard is not. It is opened again next week, by people who weren't in the chat, and its numbers are expected to be current every time.
+聊天回答只写一次，面向一个人、一个时刻。仪表盘不是。它下周还会被打开，打开者可能并不在那次聊天里，而人们期望它的数字每次都是最新的。
 
-The simplest way to build one is to have the model query the data and write a page with the numbers in it. For a one-off answer that is the right design: there is nothing to run afterwards, and it works with any data the model can reach. It stops working once the page has to last. Five requirements follow, and each maps to a part of the design:
+最简单的构建方式，是让模型查询数据，然后把数字直接写进页面。对一次性的回答而言，这是正确的设计：事后无需运行任何东西，而且模型能触达的任何数据都适用。但一旦页面需要长期存在，它就失效了。由此得出五项要求，每一项都对应设计中的一个部分：
 
-- **Fresh.** Numbers typed into a page are a snapshot, out of date as soon as the data changes.
-- **Traceable.** A number the model typed can't be checked against anything. A reader who doubts it has to ask the model again.
-- **Cheap to use.** If every view or filter change goes back to the model, a dropdown costs a model call.
-- **Safe to share.** Each reader has their own access to the data. A page that carries one person's results, or one person's credentials, leaks both.
-- **Known to work.** The model writes the page but never sees it render in a reader's browser, so a broken chart can go unnoticed.
+- **新鲜（Fresh）**。直接写进页面的数字只是一个快照，数据一变就过时。
+- **可追溯（Traceable）**。模型写下的数字无从核对。怀疑它的读者只能再去问一遍模型。
+- **用起来便宜（Cheap to use）**。如果每次查看或筛选都要回到模型，一个下拉框就得花一次模型调用。
+- **分享安全（Safe to share）**。每位读者对数据的访问权限各不相同。一个携带某人结果或某人凭据的页面，会把两者一起泄露出去。
+- **已知可用（Known to work）**。模型写完页面，却从不见它在读者浏览器中渲染，因此一个坏掉的图表可能无人察觉。
 
-Claude Dashboards meet these by keeping the model out of the page at view time. Claude writes down where each number comes from and how to draw it, and a fixed runtime does the rest for each reader. The concepts below are the pieces of that design.
+Claude 仪表盘满足这些要求的方式，是在查看时把模型排除在页面之外。Claude 写下每个数字来自哪里、该如何绘制，剩下的工作由一个固定的运行时为每位读者完成。下文的概念就是这个设计的各个组成部分。
 
-## Concepts
+## 核心概念
 
-### Stored documents
+### 存储文档
 
-A dashboard is a small tree of stored documents, keyed by path. Each document holds one part of the dashboard: its name, where its data comes from, its filter defaults, and the page that lays everything out and binds the data to it. Claude doesn't stream a UI. It writes these documents, and every later change is a change to one of them.
+仪表盘是一小棵以路径为键的存储文档树。每个文档承载仪表盘的一部分：它的名称、数据来自哪里、筛选默认值，以及负责布局并把数据绑定上去的页面。Claude 不流式生成 UI。它写的是这些文档，此后的每次改动都是对其中某个文档的改动。
 
 ```text
 dash/meta
@@ -57,11 +57,11 @@ datasets/<id>      one per data source
 files/index.html
 ```
 
-### Datasets
+### 数据集
 
-A dataset never holds the numbers. It holds where they come from, so the numbers can be fetched fresh and traced back to a source. Each `datasets/<id>` document describes one source, and comes in one of two kinds.
+数据集从不保存数字本身。它保存数字来自哪里，这样数字就能随时重新拉取，并追溯到源头。每个 `datasets/<id>` 文档描述一个数据源，且只有两种类型之一。
 
-A **file** points to a CSV, TSV or JSON file of up to 8 MB attached to the dashboard, for data with no connector behind it. The signups numbers were pasted into the chat, so this is the dataset Claude wrote:
+**file**（文件）指向一个附着在仪表盘上的 CSV、TSV 或 JSON 文件，最大 8 MB，用于没有连接器支撑的数据。注册数是粘贴进聊天的，所以 Claude 写的是这样的数据集：
 
 ```json
 {
@@ -71,7 +71,7 @@ A **file** points to a CSV, TSV or JSON file of up to 8 MB attached to the dashb
 }
 ```
 
-A **query** is a saved tool call: a connector, one of its tools, and the arguments to call it with. If the same numbers lived in BigQuery, the dataset would look like this:
+**query**（查询）是一条保存下来的工具调用：一个连接器、它的某个工具，以及调用它所用的参数。如果同样的数字存放在 BigQuery 里，数据集会是这个样子：
 
 ```json
 {
@@ -86,34 +86,34 @@ A **query** is a saved tool call: a connector, one of its tools, and the argumen
 }
 ```
 
-The `title` and `description` aren't used to load anything. They are what a reader sees in the Sources panel after clicking a number.
+`title` 和 `description` 并不用于加载任何东西。它们是读者点击某个数字之后，在 Sources 面板里看到的内容。
 
-### The page
+### 页面
 
-`files/index.html` is plain HTML, CSS and JavaScript that Claude writes. What it leaves out matters more than what it contains: Claude never types a number into it. Every number on screen starts as a placeholder that names where its value comes from. This tile is from the signups dashboard:
+`files/index.html` 是 Claude 写的普通 HTML、CSS 和 JavaScript。它省略了什么，比它包含什么更重要：Claude 从不在其中直接写数字。屏幕上的每个数字最初都是一个占位符，标明它的值来自哪里。这个卡片（tile）来自注册数仪表盘：
 
 ```html
 <span class="ws-big dash-skeleton"
       data-draw="tile-signups" data-source="latest" data-field="signups">—</span>
 ```
 
-`data-source` picks the source, `data-field` picks one column of it, and `data-draw` names the draw that writes the value. Here is the whole path for the tile, and for the chart beside it:
+`data-source` 选定数据源，`data-field` 选定其中一列，`data-draw` 则指定负责写入该值的 draw。下面是这张卡片，以及它旁边那张图表的完整路径：
 
 <figure>
 
-![The weekly dataset, a file, feeds two paths. In the first, 8 rows go to the latest calc, which passes 1 row to the tile-signups draw, which writes 1,544 into the "Last week's signups" tile, marked data-source="latest", data-field="signups" and data-draw="tile-signups". In the second, 8 rows go to the chart draw, which writes the "Signups per week" bar chart, marked data-source="weekly" and data-draw="chart".](/images/blog/claude-dashboards/dataflow.webp)
+![每周数据集（一个文件）供给两条路径。第一条中，8 行数据进入 latest calc，它把 1 行传给 tile-signups draw，后者把 1,544 写入 “上周注册数” 卡片，标注 data-source="latest"、data-field="signups" 和 data-draw="tile-signups"。第二条中，8 行数据进入 chart draw，它绘制 “每周注册数” 柱状图，标注 data-source="weekly" 和 data-draw="chart"。](/images/blog/claude-dashboards/dataflow.webp)
 
 </figure>
 
-Until the draw runs, the reader sees a loading skeleton and a dash. Once it has, the span still carries its source and field. That is how the [Sources panel](#the-sources-panel) knows where a clicked number came from, and how the [verification loop](#the-verification-loop) can flag a number on screen that doesn't match its data.
+在 draw 运行之前，读者看到的是加载骨架屏和一个短横线。运行之后，这个 span 仍然带着它的 source 和 field。[Sources 面板](#sources-面板)正是据此知道被点击的数字来自哪里，[校验循环](#校验循环)也正是据此能在屏幕上标记出与其数据不符的数字。
 
-There is no component library. Claude gets theme tokens, Anthropic's fonts and d3 (v7.9.0), and writes every tile, chart and table itself. The signups page is 12 to 14 KB. The Dashboard type's instructions tell Claude to stick to d3 ("No network, modules or React"). Even so, in another dashboard built in chat, Claude's page loaded Plotly from a CDN by adding the script from code.
+这里没有组件库。Claude 拿到的是主题 token、Anthropic 的字体和 d3（v7.9.0），然后自己写出每个卡片、图表和表格。注册数页面大小为 12 到 14 KB。Dashboard 类型的指令要求 Claude 只用 d3（“No network, modules or React”）。即便如此，在另一个聊天里搭建的仪表盘中，Claude 的页面还是通过在代码里添加 script 标签，从 CDN 加载了 Plotly。
 
-### The Dash runtime
+### Dash 运行时
 
-A dataset returns raw rows, but a tile needs one formatted number. Something has to turn one into the other on every view, without the model. That is the Dash runtime: the `dash` object the viewer gives Claude's page. Claude declares functions on it, and the runtime decides when to run them.
+数据集返回的是原始行，而一张卡片只需要一个格式化好的数字。每次查看时，都得有什么东西在不用模型的情况下把前者变成后者。这就是 Dash 运行时：查看器提供给 Claude 页面的 `dash` 对象。Claude 在其上声明函数，运行时决定何时执行它们。
 
-A **calc** derives a new source from datasets or other calcs. The signups tile reads `latest`, a calc over the `weekly` dataset:
+**calc**（计算）从数据集或其他 calc 派生出一个新数据源。注册数卡片读取的 `latest`，就是对 `weekly` 数据集做的一个 calc：
 
 ```js
 dash.calc('latest', {
@@ -130,9 +130,9 @@ dash.calc('latest', {
 });
 ```
 
-The calc converts the CSV's text cells to numbers, sorts the weeks, and returns one row comparing the last week with the one before it. That is the query work a SQL connector would do, written as JavaScript.
+这个 calc 把 CSV 的文本单元格转成数字，给各周排序，并返回一行对比最近一周与前一周的数据。这本是 SQL 连接器要做的查询工作，这里用 JavaScript 写成。
 
-A **draw** doesn't return anything. It writes into its element: a single value for an element marked down to one cell, like the tile, or a whole chart for a container marked with only `data-source`, like the signups bar chart. It is registered under the name a placeholder gives in `data-draw`, and runs again whenever its data changes:
+**draw**（绘制）不返回任何东西。它直接写入自己的元素：对标记到单个单元格的元素（比如这张卡片），写入一个值；对只标记了 `data-source` 的容器（比如注册数柱状图），写入一整张图表。它以占位符在 `data-draw` 里给出的名字注册，并在数据变化时重新运行：
 
 ```js
 dash.draw('tile-signups', (el) => {
@@ -142,21 +142,21 @@ dash.draw('tile-signups', (el) => {
 });
 ```
 
-(Simplified: the page wraps this in a helper shared by all of its tiles, which also clears the loading skeleton and colours the change up or down.)
+（简化说明：页面把这段代码包在一个所有卡片共享的辅助函数里，该函数还会清掉加载骨架屏，并根据涨跌给变化值着色。）
 
-A **loader** turns a connector's answer into rows when it doesn't arrive as rows, such as a spreadsheet's grid of values or a plain-text list. The signups data needs no loader: the viewer already parses the CSV into rows.
+**loader**（加载器）在连接器的回答不是行数据时——比如电子表格的网格值，或一份纯文本列表——把它转成行。注册数数据不需要 loader：查看器已经把 CSV 解析成了行。
 
-### Params
+### 参数（Params）
 
-A reader who picks a different region or date range shouldn't have to wait for the model. Params are the dashboard's filter values, and changing one never involves Claude.
+选择不同地区或日期范围的读者，不该被迫等待模型。Params 是仪表盘的筛选值，改变它们完全不需要 Claude 参与。
 
-The signups dashboard we built has no filter. If it had one for how many weeks the chart shows, it would look like this. A default goes in `dash/params`:
+我们搭建的注册数仪表盘没有筛选器。如果它有一个控制图表显示多少周的筛选器，会是这样。默认值放在 `dash/params` 里：
 
 ```json
 { "weeks": 8 }
 ```
 
-The page sets the param from a control, and the draw reads it:
+页面从控件设置参数，draw 读取它：
 
 ```html
 <select class="ws-weeks" aria-label="Weeks shown">
@@ -175,21 +175,21 @@ The page sets the param from a control, and the draw reads it:
 </script>
 ```
 
-Here nothing is fetched again. No query names `weeks`, so a change redraws at once from the rows the page already has (`dash.resetParams` returns to the defaults).
+这里没有任何东西被重新拉取。没有查询引用 `weeks`，所以改变参数时会立即用页面已有的行重绘（`dash.resetParams` 会恢复默认值）。
 
-The other case is a param inside a query. A query can name a param as a `{{name}}` placeholder in its `args`. When that param changes, only the queries that name it run again, with the new value filled in as a single literal value. The rest of the dashboard stays as it is.
+另一种情况是查询内部引用了参数。查询可以在 `args` 里用 `{{name}}` 占位符引用一个参数。当该参数变化时，只有引用它的查询会重新运行，新值作为单个字面量填入。仪表盘其余部分保持原样。
 
-### The viewer
+### 查看器
 
-Every dashboard needs the same machinery around Claude's page: loading data, showing when it was updated, refreshing it, explaining it. Claude doesn't write any of that. The viewer is Anthropic's prebuilt runtime, shipped with the Dashboard type (`app.js`, about 1.9 MB, plus its stylesheet), and it is the same code for every dashboard. It runs in the reader's browser, inside an iframe on its own origin, `<dashboard-id>.frame.claudeusercontent.com`.
+每个仪表盘都需要同样的一套机器来围绕 Claude 的页面工作：加载数据、显示更新时间、刷新数据、解释数据。Claude 不写这些。查看器是 Anthropic 预先构建的运行时，随 Dashboard 类型一起发布（`app.js`，约 1.9 MB，外加样式表），对每个仪表盘都是同一份代码。它运行在读者的浏览器中，位于自己 origin 上的 iframe 里，即 `<dashboard-id>.frame.claudeusercontent.com`。
 
-The viewer reads the stored documents, cleans Claude's HTML, and runs its scripts with the [Dash runtime](#the-dash-runtime) passed in. Around the page it draws the toolbar ("Updated … ago", a refresh button, the Sources button), the [Sources panel](#the-sources-panel), and the [verification loop](#the-verification-loop).
+查看器读取存储文档，清理 Claude 的 HTML，并把 [Dash 运行时](#dash-运行时)作为参数传入来运行页面脚本。围绕页面，它绘制了工具栏（“Updated … ago”、刷新按钮、Sources 按钮）、[Sources 面板](#sources-面板)和[校验循环](#校验循环)。
 
-### The verification loop
+### 校验循环
 
-Claude writes the page but never sees it render. The page runs in a reader's browser, with real data, at whatever width that reader's window is. So the open page checks itself and reports back.
+Claude 写页面，但从不见它渲染。页面运行在读者的浏览器里，带着真实数据，宽度则取决于读者窗口的大小。所以打开的页面要自查，并回报结果。
 
-After every change to the page, the viewer looks for script errors, `NaN` on screen, empty charts, overlapping or cut-off labels, and numbers that don't match the cell their marks name. It writes the result to a document of its own, `data/users/<you>/check`, which Claude reads with `db_get`. When Claude added a "Total signups" tile to the signups dashboard, with two patches to the page, the reader's open page caught the moment between them:
+页面每次改动之后，查看器会检查脚本错误、屏幕上的 `NaN`、空图表、重叠或被裁切的标签，以及与其标记所指单元格不符的数字。它把结果写进一个属于自己的文档 `data/users/<you>/check`，Claude 用 `db_get` 读取。当 Claude 给注册数仪表盘添加一个 “Total signups”（注册总数）卡片时，用了两个补丁修改页面，读者打开的页面恰好捕捉到了两者之间的瞬间：
 
 ```json
 { "v": 1, "status": "checking", "at": "2026-11-02T15:03:17.177Z" }
@@ -197,119 +197,119 @@ After every change to the page, the viewer looks for script errors, `NaN` on scr
   "page": [{ "kind": "drawing", "what": "no_function", "count": 4 }] }
 ```
 
-The first patch had added the tile's four placeholders, and the second hadn't yet added the draws that fill them. Once it had, the check passed and the viewer deleted the document.
+第一个补丁加上了卡片的四个占位符，第二个补丁还没来得及加上填充它们的 draw。补齐之后，检查通过，查看器删除了该文档。
 
-### The Sources panel
+### Sources 面板
 
-A number on a dashboard is only useful if a reader can trust it without asking. The Sources panel answers "where did this come from?" for any marked number. Clicking a number opens its source, and the panel shows what produced it:
+仪表盘上的数字只有在读者无需提问就能信任它时才有用。Sources 面板为任何被标记的数字回答 “这个数字从哪来？”。点击一个数字会打开它的来源，面板会展示产出它的内容：
 
-- **A file or query dataset:** its title and description, then the file, or the stored query's arguments with its connector and tool.
-- **A calc:** its title, its inputs, and under **Formula**, the source code of its function as Claude wrote it.
-- **Result:** the rows the source produced, with the clicked cell highlighted, and buttons to copy or download them.
-
-<figure>
-
-![A test build of the weekly signups dashboard with the Sources panel open on a calc named "Change on the week before", showing the value 1,544, a Formula section with the calc's JavaScript, and a Result section.](/images/blog/claude-dashboards/sources-panel-formula.jpg)
-
-<figcaption>The Sources panel on a test build of the signups dashboard, open on the calc behind the highlighted 1,544. Marked numbers are underlined and the chart outlined, both dotted.</figcaption>
-
-</figure>
-
-Draws never appear in Sources: they use sources and don't create them. That's why the marks on the page matter. They are what connects a number on screen to the dataset or calc that produced it.
-
-## Putting it together: build time and run time
-
-The pieces split across two phases. At **build time**, Claude writes the documents in the chat. At **run time**, the viewer runs them in each reader's browser. The model works only at build time. Loading data, filters, clicks and refreshes all happen at run time, with no model call. The stored documents are the handoff between the two.
+- **file 或 query 数据集**：它的 title 和 description，然后是文件本身，或保存下来的查询参数（含连接器与工具）。
+- **calc**：它的 title、inputs，以及在 **Formula** 之下的函数源码（Claude 所写的原文）。
+- **Result**：该数据源产出的行，被点击的单元格高亮，并附复制或下载按钮。
 
 <figure>
 
-![Three panels. Build time, in the chat: Claude, the model, writes with create_from_type, db_write and db_str_replace. Stored documents: dash/meta, dash/params, datasets/weekly and files/index.html. Run time, in each reader's browser: the viewer and Dash runtime read them, with no model call. Below, live sync runs from build time to run time, and the verification loop and Ask Claude run back from run time to build time.](/images/blog/claude-dashboards/build-run.webp)
+![注册数仪表盘一次测试构建的截图，Sources 面板打开在一个名为 “Change on the week before”（前一周的变化）的 calc 上，显示值 1,544、一个包含 calc JavaScript 的 Formula 区块，以及一个 Result 区块。](/images/blog/claude-dashboards/sources-panel-formula.jpg)
+
+<figcaption>注册数仪表盘测试构建上的 Sources 面板，打开在高亮数字 1,544 背后的 calc 上。被标记的数字带下划线，图表带虚线外框。</figcaption>
 
 </figure>
 
-### Build time: Claude writes the documents
+Draw 从不出现在 Sources 里：它们使用数据源，而不创建数据源。这正是页面上的标记重要的原因。它们是把屏幕上的数字与产出它的数据集或 calc 连接起来的东西。
 
-The signups dashboard started from one message in a claude.ai chat:
+## 组装起来：构建时与运行时
 
-> Build me a dashboard of weekly signups from this data. Show last week's number, the change on the week before, and a bar chart per week. Data (week start, signups): 2026-09-07 1180, 2026-09-14 1245, …
+这些部件分布在两个阶段。**构建时（build time）**，Claude 在聊天中撰写文档。**运行时（run time）**，查看器在每位读者的浏览器中运行它们。模型只在构建时工作。加载数据、筛选、点击和刷新都发生在运行时，不调用模型。存储文档就是两个阶段之间的交接物。
 
-Claude builds a dashboard with tools from a built-in connector, `claude-artifacts`, and each call appears in the chat (with approvals on, on an approval card). "Dashboard" is an *artifact type* on claude.ai: a template that ships the viewer along with written instructions for Claude.
+<figure>
+
+![三个面板。构建时（聊天中）：Claude（模型）使用 create_from_type、db_write 和 db_str_replace 进行写作。存储文档：dash/meta、dash/params、datasets/weekly 和 files/index.html。运行时（每位读者的浏览器中）：查看器和 Dash 运行时读取它们，不调用模型。下方，live sync 从构建时流向运行时，校验循环和 Ask Claude 则从运行时流回构建时。](/images/blog/claude-dashboards/build-run.webp)
+
+</figure>
+
+### 构建时：Claude 撰写文档
+
+注册数仪表盘始于 claude.ai 聊天里的一条消息：
+
+> 用这份数据为我做一个每周注册数的仪表盘。显示上周的数字、相对前一周的变化，以及每周一根的柱状图。数据（周起始日，注册数）：2026-09-07 1180，2026-09-14 1245，……
+
+Claude 使用内置连接器 `claude-artifacts` 提供的工具来搭建仪表盘，每次调用都会出现在聊天里（开启审批时显示为一张审批卡片）。“Dashboard” 是 claude.ai 上的一种 *artifact type*（工件类型）：一个模板，既附带查看器，也附带写给 Claude 的书面指令。
 
 <BuildTimeline />
 
-Two steps need more than a line. When the data sits behind a connector, Claude first probes it. It calls the connector's tools itself, on the chat user's account, to learn which tools exist, whether the connector is signed in, what shape the answer takes, and which call returns the right data. It then saves the call that worked as a query dataset. The signups numbers were pasted into the chat, so there was nothing to probe, and Claude attached them as a file instead.
+有两步需要多说一句。当数据在某个连接器之后时，Claude 会先探测它。它以聊天用户的账号亲自调用连接器的工具，弄清有哪些工具、连接器是否已登录、回答是什么形状，以及哪次调用能返回正确的数据。随后它把有效的那次调用保存为 query 数据集。注册数是粘贴进聊天的，所以无需探测，Claude 直接把它们作为文件附加。
 
-The other is editing. A `db_str_replace` patch is a find-and-replace on one field of one document. Each patch carries `ifVersion`, the version Claude last read, so it applies only if nobody has changed the document since.
+另一步是编辑。`db_str_replace` 补丁是对某个文档某个字段的一次查找替换。每个补丁都带有 `ifVersion`，即 Claude 最后一次读取时的版本号，因此只有在此之后没人改过该文档时才会生效。
 
-### Run time: the viewer runs them for each reader
+### 运行时：查看器为每位读者运行文档
 
-When a reader opens the dashboard, the viewer loads the stored documents and works backwards from what the page needs to show:
+当读者打开仪表盘时，查看器加载存储文档，并从页面需要展示的内容倒推：
 
-1. The viewer cleans the HTML and runs the page's scripts. The scripts only register calcs and draws; they compute nothing yet.
-2. The viewer runs each draw. `tile-signups` asks for `dash.data('latest')`.
-3. `latest` is a calc over `weekly`, so the viewer loads `weekly`. For a file dataset, that means fetching `/_blob/…` from the dashboard's own origin and parsing the CSV into rows.
-4. The viewer calls the calc's function with those rows and gets back one row for the latest week.
-5. The draw runs again, now with data, and writes "1,544" into the tile.
+1. 查看器清理 HTML，运行页面脚本。脚本只注册 calc 和 draw；此时还不做任何计算。
+2. 查看器运行每个 draw。`tile-signups` 请求 `dash.data('latest')`。
+3. `latest` 是对 `weekly` 的 calc，所以查看器加载 `weekly`。对 file 数据集而言，这意味着从仪表盘自己的 origin 拉取 `/_blob/…`，并把 CSV 解析成行。
+4. 查看器用这些行调用 calc 的函数，取回最近一周的那一行。
+5. draw 再次运行，这次有了数据，把 “1,544” 写进卡片。
 
-A query dataset changes only step 3. Instead of fetching a file, the viewer asks claude.ai to make the stored call. claude.ai runs it on the reader's own connector, from its servers, and hands back the answer.
+query 数据集只改变第 3 步。查看器不拉取文件，而是请 claude.ai 执行保存下来的调用。claude.ai 在自己的服务器上、以读者自己的连接器权限运行它，并把答案交回。
 
-The same chain runs whenever data changes: a refresh, a new file, a filter. The page never fetches or polls on its own.
+每当数据变化，同样的链条都会运行：一次刷新、一个新文件、一次筛选。页面从不自行拉取或轮询。
 
-Every visit makes the live call again. So that the page can draw at once, the reader's browser keeps each answer for 24 hours, keyed by account, dashboard and exact call (each set of filter values is its own entry). The page draws from that copy, shows "Refreshing…", and swaps in the live answer when it arrives. Errors, tools that aren't read-only, and answers over 16 MB aren't kept. The viewer's code also has refresh choices other than "On each visit" (after 5 minutes, an hour, a day or a week). They sit behind a feature flag and weren't shown on our account.
+每次访问都会重新发起实时调用。为了让页面能立即绘制，读者的浏览器会把每个答案缓存 24 小时，以账号、仪表盘和精确的调用为键（每组筛选值各有自己的条目）。页面先从这份副本绘制，显示 “Refreshing…”，实时答案到达后再替换进去。出错的调用、非只读的工具、超过 16 MB 的答案都不会被缓存。查看器代码里还有 “On each visit” 之外的刷新选项（5 分钟、1 小时、1 天或 1 周后）。它们藏在功能开关之后，我们的账号上看不到。
 
-## Security
+## 安全性
 
-A dashboard page is code a model wrote, running in every reader's browser, with a path to that reader's connectors. A bug, an instruction injected through the data, or another editor could all put bad code there. Each layer below starts from what could go wrong.
+仪表盘页面是模型写的代码，运行在每位读者的浏览器中，并有一条通往该读者连接器的通路。一个 bug、一条通过数据注入的指令，或另一个编辑者，都可能把坏代码放进去。下文每一层都从可能出问题的地方讲起。
 
-### Sandboxing
+### 沙箱隔离
 
-A script served from claude.ai itself would run as the reader, with their session cookies, and could read their chats. Plain HTML could do damage too: a `meta refresh` to a fake sign-in page, or a `<form>` that posts what they type elsewhere.
+如果脚本由 claude.ai 自己提供，它就会以读者的身份运行，带着他们的会话 cookie，能读取他们的聊天。普通 HTML 也能造成破坏：一个跳转到假登录页的 `meta refresh`，或一个把用户输入提交到别处的 `<form>`。
 
-Instead, the page runs on its own origin (`<dashboard-id>.frame.claudeusercontent.com`) in a sandboxed iframe. The viewer strips `meta`, `form`, `iframe`, `on…` attributes and similar from Claude's HTML, and runs the page's inline scripts itself. The frame's Content-Security-Policy blocks `fetch`, images, WebSockets and frames to outside hosts. A `<script src>` to an outside host is stripped. A script that page code adds can still load, but only from six CDNs.
+实际上，页面运行在自己 origin（`<dashboard-id>.frame.claudeusercontent.com`）上的沙箱 iframe 里。查看器会从 Claude 的 HTML 中剥离 `meta`、`form`、`iframe`、`on…` 属性等类似内容，并亲自运行页面的内联脚本。这个 frame 的 Content-Security-Policy 阻止指向外部主机的 `fetch`、图片、WebSocket 和 frame。指向外部主机的 `<script src>` 会被剥离。页面代码自己添加的脚本仍然可以加载，但只能来自六个 CDN。
 
-### Credential handling
+### 凭据处理
 
-A page holding the reader's Google token could copy it out, and the token would keep working outside the dashboard.
+一个持有读者 Google token 的页面可以把它复制出去，而该 token 在仪表盘之外依然有效。
 
-The page never holds credentials. It can only post messages to the claude.ai page around it, which makes each request with a short-lived token issued to that dashboard's frame. Connector calls run on claude.ai's servers with the reader's own access. No Google token or `Bearer` header appears anywhere in our captured traffic.
+页面从不持有凭据。它只能向包裹它的 claude.ai 页面发消息，由后者用发给该仪表盘 frame 的短期 token 发起每个请求。连接器调用在 claude.ai 的服务器上、以读者自己的访问权限运行。在我们抓取的流量里，任何地方都没有出现 Google token 或 `Bearer` 头。
 
-### Access control
+### 访问控制
 
-If anyone could edit the page, one reader could rewrite the code everyone else runs. If opening a link were enough, a page could call tools on your connectors without asking. Three rules prevent that:
+如果任何人都能编辑页面，一个读者就能改写其他所有人运行的代码。如果打开链接就够了，页面就能未经询问调用你连接器上的工具。三条规则阻止了这些：
 
-- **Editing.** Only editors write the dashboard. A reader can write only their own check and run documents, which Claude is told to verify before trusting.
-- **Consent.** Each reader grants each tool, per dashboard, on a card that names the tool.
-- **Sharing.** A file travels with the link: anyone who can open the signups dashboard can read its CSV. Live data doesn't. A viewer from another account gets no connector access at all, even with the same connector of their own. People you invite, and teammates in your organisation, are treated differently. According to the viewer's code, the page can use their connectors too, and the per-tool consent card is the only thing that stops it. We couldn't test this: the share feature wasn't working when we ran our tests.
+- **编辑（Editing）**。只有编辑者能写仪表盘。读者只能写自己的 check 和 run 文档，而 Claude 被要求在信任它们之前先行校验。
+- **授权（Consent）**。每位读者针对每个仪表盘、逐个工具授权，授权卡片上写明工具名。
+- **分享（Sharing）**。文件随链接走：能打开注册数仪表盘的任何人，都能读到它的 CSV。实时数据不会。来自其他账号的查看者拿不到任何连接器访问权限，即便他们自己接了同样的连接器。你邀请的人，以及同一组织里的队友，则被区别对待。根据查看器代码，页面也可以使用他们的连接器，而唯一的阻碍就是逐工具的授权卡片。我们无法验证这一点：测试期间分享功能并不可用。
 
-### Permission boundary
+### 权限边界
 
-The saved datasets look like the limit of what a dashboard can do. They aren't. Page code can call any tool on the reader's connectors through `claude.use('mcp')`. In our tests, each new tool brought up its own consent card and then ran. That includes write tools: the card doesn't say a tool writes, and a test write reached Google with no further prompt, even with the tool set to "Needs approval".
+保存下来的数据集看起来就是仪表盘能力的上限。其实不是。页面代码可以通过 `claude.use('mcp')` 调用读者连接器上的任何工具。在我们的测试中，每个新工具都会弹出自己的授权卡片，然后运行。这包括写工具：卡片上并不会说明某工具会写入数据，一次测试性写入在无进一步提示的情况下直达 Google，即使该工具被设置为 “Needs approval”。
 
-The read-only SQL check has the same gap. The viewer refuses a query dataset that isn't a single `SELECT` or `WITH`, but page code calling a tool directly skips that check. Our test `DELETE` reached claude.ai's broker and stopped only because no SQL connector was connected. Whether claude.ai's servers refuse it is untested.
+只读 SQL 检查有同样的缺口。查看器会拒绝不是单一 `SELECT` 或 `WITH` 的查询数据集，但页面代码直接调用工具会绕过这项检查。我们测试的 `DELETE` 到达了 claude.ai 的代理，仅仅因为没有连接 SQL 连接器才停下。claude.ai 的服务器是否会拒绝它，未经测试。
 
-The consent click is the real boundary.
+真正的边界是那次授权点击。
 
-## Parting thoughts: Claude Dashboards and OpenUI
+## 结语：Claude 仪表盘与 OpenUI
 
-Claude Dashboards arrive at the same architecture as [OpenUI Lang](/docs/openui-lang/overview). The model writes the wiring once, at build time: which tool to call, how to shape the answer, and where each value goes. A runtime then executes that wiring for every reader, with no model call. Nearly every concept in this post has a direct counterpart:
+Claude 仪表盘得出了与 [OpenUI Lang](/docs/openui-lang/overview) 相同的架构。模型在构建时把接线写一次：调用哪个工具、如何塑形答案、每个值去向何处。运行时随后为每位读者执行这套接线，不调用模型。文中的几乎每个概念都有直接的对应物：
 
 | | Claude Dashboards | OpenUI Lang |
 | --- | --- | --- |
-| **Data binding** | A dataset document: `{connector, tool, args}` | [`data = Query("tool", args, default, refreshSecs)`](/docs/openui-lang/queries-mutations) in the program |
-| **Who runs it at view time** | The viewer → claude.ai page → claude.ai backend → the reader's connector | The app's `toolProvider` in the browser: a function map that calls your API routes, or an MCP client |
-| **Credentials** | claude.ai holds each reader's connector token | Your app's backend and auth; the browser calls your routes |
-| **Parameters** | `{{name}}` filled in as one literal value; `dash.setParams` | [`$variables`](/docs/openui-lang/reactive-state) in args; the query runs again when they change |
-| **Refresh** | Every visit, drawn first from a 24-hour copy in the reader's browser | 4th argument, in seconds |
-| **Derived values** | Hand-written JS in a `dash.calc` | [`@` functions](/docs/openui-lang/functions) such as `@Filter`, `@Sort` and `@Last`, or your own |
-| **Data into UI** | Hand-written JS: `dash.data(id)` inside `dash.draw` | `data.rows.signups` passed straight into components |
-| **Writes** | No write step in the format; any tool the reader grants can write | [`Mutation(...)`](/docs/openui-lang/queries-mutations#用-mutation-写入数据) run with `@Run` |
-| **What the model's output can call** | Any tool of the reader's connectors, each after the reader's consent | Only the tools in `toolProvider` |
-| **Read-only guard** | SQL check in the viewer, for datasets only | Whatever your tools enforce |
-| **Building blocks** | Tokens + d3; Claude writes the HTML | A component library, such as [`@openuidev/dashboard-library`](https://github.com/thesysdev/openui/tree/main/packages/libraries/dashboard) |
-| **Edits** | `db_str_replace` patches to stored documents | [Incremental editing](/docs/openui-lang/incremental-editing): only the changed statements |
-| **Error feedback** | The verification loop writes faults back for Claude | [`onError`](/docs/openui-lang/renderer) returns structured errors to send back to the model |
+| **数据绑定** | 一个 dataset 文档：`{connector, tool, args}` | 程序中的 [`data = Query("tool", args, default, refreshSecs)`](/docs/openui-lang/queries-mutations) |
+| **查看时由谁执行** | 查看器 → claude.ai 页面 → claude.ai 后端 → 读者的连接器 | 浏览器里应用自己的 `toolProvider`：调用你 API 路由的函数映射，或一个 MCP 客户端 |
+| **凭据** | claude.ai 持有每位读者的连接器 token | 你应用的后端与鉴权；浏览器调用你的路由 |
+| **参数** | `{{name}}` 作为单个字面量填入；`dash.setParams` | args 中的 [`$variables`](/docs/openui-lang/reactive-state)；参数变化时查询重新运行 |
+| **刷新** | 每次访问，先从读者浏览器里的 24 小时副本绘制 | 第 4 个参数，单位秒 |
+| **派生值** | `dash.calc` 里手写的 JS | [`@` 函数](/docs/openui-lang/functions)，如 `@Filter`、`@Sort`、`@Last`，或你自己的 |
+| **数据进入 UI** | 手写 JS：`dash.draw` 内的 `dash.data(id)` | `data.rows.signups` 直接传入组件 |
+| **写入** | 格式本身没有写步骤；读者授权的任何工具都可以写 | [`Mutation(...)`](/docs/openui-lang/queries-mutations#用-mutation-写入数据) 配合 `@Run` 运行 |
+| **模型输出能调用什么** | 读者连接器上的任何工具，每个都需读者授权 | 仅 `toolProvider` 里的工具 |
+| **只读防护** | 查看器中的 SQL 检查，仅针对数据集 | 由你的工具自行强制 |
+| **构建块** | Token + d3；HTML 由 Claude 写 | 组件库，如 [`@openuidev/dashboard-library`](https://github.com/thesysdev/openui/tree/main/packages/libraries/dashboard) |
+| **编辑** | 对存储文档的 `db_str_replace` 补丁 | [增量编辑](/docs/openui-lang/incremental-editing)：只改变动的语句 |
+| **错误反馈** | 校验循环把故障写回给 Claude | [`onError`](/docs/openui-lang/renderer) 返回结构化错误，可回传给模型 |
 
-Here is the signups dashboard's core in OpenUI Lang, using components from the default OpenUI library and a `weekly_signups` tool your app provides:
+下面是注册数仪表盘的核心用 OpenUI Lang 表达的样子，使用默认 OpenUI 库的组件，以及一个由你的应用提供的 `weekly_signups` 工具：
 
 ```text
 $weeks = "8"
@@ -320,14 +320,14 @@ latest = @Last(@Sort(weekly.rows, "week_start"))
 chart = BarChart(weekly.rows.week_start, [Series("Signups", weekly.rows.signups)])
 ```
 
-A tile reads `latest.signups`. That is the `latest` calc, the `weeks` param and the chart draw, in six statements and with no page code.
+一张卡片读取 `latest.signups`。这就是那个 `latest` calc、那个 `weeks` 参数和那个 chart draw，一共六条语句，且没有任何页面代码。
 
-### Security is smaller
+### 安全面更小
 
-A Claude Dashboard runs JavaScript the model wrote, which is why it needs a sandbox, HTML cleaning and a Content-Security-Policy. OpenUI Lang runs no model-written code. The renderer draws only components from your library, and calls only built-in functions, the functions you registered, and your tools. Anything else is an error.
+Claude 仪表盘运行模型写的 JavaScript，这正是它需要沙箱、HTML 清理和 Content-Security-Policy 的原因。OpenUI Lang 不运行任何模型写的代码。渲染器只绘制你组件库里的组件，只调用内置函数、你注册的函数和你的工具。其他任何东西都是错误。
 
-Authentication and authorization still need the same care. Your API routes must check who the user is and what each call may touch, and validate the arguments the model chose as you would any user input.
+鉴权与授权仍需同样的谨慎。你的 API 路由必须核对用户是谁、每次调用可以触达什么，并像对待任何用户输入一样校验模型选择的参数。
 
-## Methodology
+## 研究方法
 
-We traced Claude Dashboards on claude.ai on November 2 and 3, 2026, across three dashboards Claude built in chat (signups from pasted data, a Google Sheets sample and deepwiki) and one test dashboard. Our sources were Claude's tool-call logs, the traffic between the dashboard, the claude.ai page and claude.ai's servers, the viewer's JavaScript, and the Dashboard type's instructions to Claude. We did not test signed-out readers, the flagged refresh settings, or the mobile and desktop apps. Sharing wasn't working for us at the time, so we couldn't properly test sharing workflows beyond opening a link from a second account.
+我们在 2026 年 11 月 2 日至 3 日对 claude.ai 上的 Claude 仪表盘做了追踪，对象是 Claude 在聊天中搭建的三个仪表盘（粘贴数据的注册数、一个 Google Sheets 示例和 deepwiki），以及一个测试仪表盘。我们的信息来源包括 Claude 的工具调用日志、仪表盘与 claude.ai 页面及 claude.ai 服务器之间的流量、查看器的 JavaScript，以及 Dashboard 类型写给 Claude 的指令。我们没有测试未登录的读者、被功能开关隐藏的刷新设置，以及移动端和桌面应用。测试期间分享功能对我们不可用，因此无法充分测试打开第二个账号的链接之外的分享流程。

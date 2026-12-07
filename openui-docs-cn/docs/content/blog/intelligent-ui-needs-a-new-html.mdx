@@ -1,141 +1,141 @@
 ---
-title: "The Intelligent UI era needs its new HTML"
-seoTitle: "Why intelligent UI needs a shared interface language"
-description: "Every lab is inventing its own inference language for generating interfaces. HTML gave the web a common language that unlocked an entire ecosystem. The agentic era needs its own."
+title: "智能 UI 时代需要它自己的 HTML"
+seoTitle: "为什么智能 UI 需要一门共享的界面语言"
+description: "每家实验室都在为生成界面发明自己的推理语言。HTML 曾给 Web 一门共同语言，催生了一整个生态。智能体时代也需要属于它自己的那一门。"
 author: Rabi Guha
 date: 2026-10-15
 ---
 
 import comparisonStyles from "./components/comparison-image.module.css";
 
-## Every AI lab is inventing its own inference language
+## 每家 AI 实验室都在发明自己的推理语言
 
 <figure className={`${comparisonStyles.preview} not-prose`}>
   <img
     src="/docs-cn/openui/images/blog/intelligent-ui-needs-a-new-html/interface-languages.png"
-    alt="Examples of interface inference languages used to generate UI"
+    alt="用于生成 UI 的各种界面推理语言示例"
     width="1697"
     height="2048"
   />
 </figure>
 
-When ChatGPT launched Intelligent UI, we spent the day [taking it apart to see how it works](/blog/how-chatgpt-intelligent-ui-works). Under the hood was a new **Interface Inference Language (IIL)** OpenAI invented, the kind of language a model writes at inference time to describe an interface without rewriting the components from scratch. They called it DIL.
+ChatGPT 推出 Intelligent UI 的那天，我们花了一天时间[把它拆开来看看它是如何工作的](/blog/how-chatgpt-intelligent-ui-works)。它的底层是 OpenAI 发明的一种新语言——**界面推理语言**（Interface Inference Language，IIL）：模型在推理时写出的那种语言，用来描述界面，而不必从头重写组件。OpenAI 把它称为 DIL。
 
-DIL joins A2UI, OpenUI Lang, json-render, and possibly a longer list of implementations that aren’t public yet. They all solve the same underlying problem. Each is a different way for the model to describe the interface, and none of them speak each other’s language.
+DIL 加入了 A2UI、OpenUI Lang、json-render，以及一串可能更长的尚未公开的实现。它们解决的都是同一个底层问题。每一种都是模型描述界面的不同方式，而它们彼此之间谁也听不懂对方的语言。
 
-This is expected. Intelligent UI (or Generative UI) is a fundamentally different approach to building software, one that treats the interface as a generated, ephemeral object rather than a compiled artifact. When a shift that fundamental happens, people approach it differently.
+这在意料之中。Intelligent UI（或称生成式 UI，generative UI）是一种从根本上不同的软件构建方式：它把界面当作一个被生成、临时存在的对象，而不是编译出来的工件。当如此根本的转变发生时，人们自然会以不同的方式去应对。
 
-But it feels like we are now building the next generation of software on incompatible foundations, and that gets expensive **fast**.
+但感觉上，我们正在互不兼容的基础之上构建下一代软件，而且这会让代价**迅速**膨胀。
 
-## All of them arrive at the same architecture
+## 它们全都走向同一种架构
 
-Look closely at how these IILs work and the differences shrink. The syntax varies and the implementations differ, but the architecture doesn’t.
+仔细看这些 IIL 是如何工作的，差异就会缩小。语法各不相同，实现各有差异，但架构是一样的。
 
-Teams working independently, across different model families and product surfaces, landed on the same decisions:
+不同团队在不同模型系列和产品形态上独立工作，最后却落在同样的决策上：
 
-- **Constrained, not open-ended.** The model picks from a set of predefined components instead of writing arbitrary code.
+- **受限，而非开放式**：模型从一组预定义组件中挑选，而不是随意写代码。
 
-- **Built to stream.** Unlike traditional apps, the interface is generated token by token, so it has to render while it’s still being written.
+- **为流式而生**：与传统应用不同，界面是一个 Token 一个 Token 生成的，所以它必须边写边渲染。
 
-- **Data by reference.** Passing mission-critical data like product prices or SQL results through an LLM is wasteful and prone to errors. A generated interface references the data rather than inferring it.
+- **数据按引用传递**：让商品价格或 SQL 结果这类关键数据经过 LLM 既浪费又容易出错。生成的界面引用数据，而不是去推断它。
 
-- **Errors are forgiven.** A bad token, like a misplaced bracket or a missing argument, doesn’t break the interface.
+- **容错**：一个坏 Token，比如括号放错位置或缺了一个参数，不会让整个界面崩掉。
 
-- **Every token counts.** Inference is costly, and even more so when the output is an interactive interface. Compactness and expressiveness trade off along their own curve, and every language is trying to strike the balance.
+- **每个 Token 都要精打细算**：推理本来就很贵，当输出是一个可交互界面时更是如此。紧凑性与表达力沿着自己的曲线此消彼长，每种语言都在试图找到那个平衡点。
 
-When independent teams building separately reach the same answer, it’s no longer a design choice. It’s a new layer of the stack, the IIL. It doesn’t replace HTML or React. They stay the render targets, the layer that actually draws the interface, and the IIL sits above them.
+当各自独立构建的团队得出同一个答案，这就不再是一种设计选择，而是技术栈的一个新层级——IIL。它不取代 HTML 或 React。它们仍然是渲染目标，是真正画出界面的那一层，而 IIL 坐在它们之上。
 
-## We've seen this movie before
+## 这部电影我们看过
 
 <div className={comparisonStyles.centeredImage}>
 
-![Browser badges from the early web: best viewed in Netscape or Internet Explorer](/images/blog/intelligent-ui-needs-a-new-html/best-viewed-in-browser.png)
+![早期 Web 的浏览器徽章：建议使用 Netscape 或 Internet Explorer 浏览](/images/blog/intelligent-ui-needs-a-new-html/best-viewed-in-browser.png)
 
 </div>
 
-_Source: [The unwelcome return of “Best Viewed with Internet Explorer”](https://technologizer.com/2010/09/16/the-unwelcome-return-of-best-viewed-with-internet-explorer/index.html)._
+_来源：[“Best Viewed with Internet Explorer”的不受欢迎的回归](https://technologizer.com/2010/09/16/the-unwelcome-return-of-best-viewed-with-internet-explorer/index.html)。_
 
-The early web looked like this. Netscape shipped `<blink>` and IE shipped `<marquee>`. Each browser added tags only it could render and tried to get as many developers it could within its closed ecosystem. It was the developers who ended up paying for it: pages shipped with “Best Viewed in Netscape” badges and ultimately everyone ended up installing more libraries to paper over the differences.
+早期的 Web 就是这个样子。Netscape 推出了 `<blink>`，IE 推出了 `<marquee>`。每个浏览器都添加只有自己能渲染的标签，并尽力把更多开发者圈进自己的封闭生态。最终为这一切买单的是开发者：页面带着 “Best Viewed in Netscape” 徽章发布，到最后所有人都不得不安装更多库来抹平这些差异。
 
-_A universal HTML spec broke that pattern by doing two things at once. And we need both:_
+_一部通用的 HTML 规范打破了这个模式，靠的是同时做到两件事。而这两件事我们都需要：_
 
-### Vendor neutrality
+### 供应商中立
 
-A site written once worked in every browser so developers stopped building for a vendor and started building for the web.
+一个网站只需写一次，就能在所有浏览器中运行，于是开发者不再为某个供应商构建，而是开始为 Web 本身构建。
 
-Today developers have the same relationship with model providers. An agent built on OpenAI models needs to have the freedom to run on their own fine-tuned open sourced model without having to reimplement the entire stack. The renderer, component catalog or your client runtime shouldn’t have to be redefined again because you switched model providers.
+今天，开发者与模型供应商之间也是同样的关系。基于 OpenAI 模型构建的智能体，应当有自由改跑在自己微调的开源模型上，而不必重写整个技术栈。渲染器、组件目录或客户端运行时，不应该仅仅因为你换了模型供应商就要重新定义一遍。
 
-The reverse holds true too: a model post-trained once should work across all agents.
+反过来也一样：一个经过一次后训练的模型，应当能在所有智能体中工作。
 
-### A shared grammar for developers
+### 面向开发者的共享语法
 
-The bigger contribution of a spec like HTML wasn’t just vendor neutrality. It was what the shared grammar unlocked. A shared IIL would do the same.
+HTML 这类规范更大的贡献并不只是供应商中立，而是共享语法所解锁的东西。一门共享的 IIL 也能做到同样的事。
 
-| **What HTML gave the web**      | **What a shared IIL gives developers and model companies** |
+| **HTML 给了 Web 什么**          | **共享的 IIL 给开发者和模型公司带来什么**                  |
 | ------------------------------- | ---------------------------------------------------------- |
-| Browsers                        | Renderers on every platform                                |
-| DevTools                        | Inspectors and debuggers                                   |
-| Validators and linters          | Parsers, validators, and repair                            |
-| CSS and component libraries     | Component catalogs that plug in                            |
-| View-source                     | Datasets and examples anyone can learn from                |
-| One language every engine reads | One IIL for every lab to post-train on                     |
+| 浏览器                          | 各平台上的渲染器                                           |
+| DevTools                        | 检查器与调试器                                             |
+| 校验器与 linter                 | 解析器、校验器与修复                                       |
+| CSS 与组件库                    | 可插拔的组件目录                                           |
+| 查看源代码                      | 任何人都能学习的数据集与示例                               |
+| 每个引擎都读的一门语言          | 每家实验室都可以拿来后训练的一门 IIL                       |
 
-The biggest benefit is not just a shared grammar but rather what it unlocks: a shared ecosystem.
+最大的好处不只是共享语法，而是它解锁的东西：一个共享的生态。
 
-## Why not just HTML?
+## 为什么不直接用 HTML？
 
-HTML & React are excellent render targets but poor languages for a model to write directly.
+HTML 和 React 是出色的渲染目标，却不是适合模型直接书写的语言。
 
-For starters, the web is just one surface. On iOS the target is SwiftUI, on Android it’s Compose, cross platform tools like Lynx have their own, not to mention non standardized displays like Rabbit R1. Native code is compiled at build time so for a model to be able to write these interfaces there needs to be a translation layer at runtime.
+首先，Web 只是一种形态。在 iOS 上目标是 SwiftUI，在 Android 上是 Compose，Lynx 这类跨平台工具有自己的一套，更不用说 Rabbit R1 这类非标准显示屏。原生代码在构建期编译，所以模型要能写出这些界面，运行时就需要一个翻译层。
 
-The problems stack up from there:
+问题还不止于此：
 
-- **Constrained**: Arbitrary code lets the model write anything, so you need a sandbox to run it. Add the fact that conversations can be shared outside your account, and the attack surface grows, so each rollout needs a security review.
+- **受限性**：任意代码意味着模型什么都能写，所以你需要沙箱来运行它。再考虑到会话可能被分享到你的账号之外，攻击面随之扩大，每次上线都需要安全评审。
 
-- **Streaming**: HTML and React weren’t built to be written one token at a time. A half-finished tree is a broken layout, not a smaller interface.
+- **流式**：HTML 和 React 并不是为一次写一个 Token 而设计的。半成品树是一张破碎的布局，而不是一个更小的界面。
 
-- **Data by reference**: HTML has no notion of “the result of this query” so the model ends up retyping the data values each time.
+- **数据按引用**：HTML 没有“这条查询的结果”这个概念，于是模型每次都得把数据值重新打一遍。
 
-- **Token cost**: HTML and React are verbose and every token is paid for twice, once in dollars and again in latency. A concise model optimized Interface Inference Language improves the agent experience for both developers and consumers.
+- **Token 成本**：HTML 和 React 很啰嗦，而每个 Token 都要付两次钱——一次用美元，一次用延迟。一门为模型优化的、简洁的界面推理语言，能同时改善开发者和终端用户的智能体体验。
 
-But the biggest problem is the vocabulary. An agent should never emit `<div>` or `<span>`. A product is built on a shared brand, and an Airbnb screen is not just divs, it’s their brand language. Teams have spent years perfecting their component libraries and screens for their audience, and an agent-generated interface has to speak that same language.
+但最大的问题在于词汇表。智能体永远不应该输出 `<div>` 或 `<span>`。产品建立在共享的品牌之上，Airbnb 的屏幕不只是几个 div，那是他们的品牌语言。团队花了多年时间为自己的受众打磨组件库和界面，智能体生成的界面必须说同样的语言。
 
-Even OpenAI didn’t ask their model to write raw HTML or JSX. It invented DIL.
+连 OpenAI 都没有让它的模型去写原始的 HTML 或 JSX，而是发明了 DIL。
 
-## The cost of a fragmented future
+## 碎片化未来的代价
 
-Every new language multiplies the work: languages × surfaces × models. And it compounds fast.
+每多一门语言，工作量就乘一次：语言 × 形态 × 模型。而且复利增长得很快。
 
-The problem isn’t that there are many IILs. It’s that each lab welds its IIL to its own transport, runtime, and renderer, so swapping one means rebuilding the rest.
+问题不在于 IIL 太多，而在于每家实验室都把自己的 IIL 焊死在自己的传输层、运行时和渲染器上，换掉其中一个就意味着重建其余所有。
 
-Beyond the obvious cost of duplicated code (which no one writes anymore anyway), the real cost of competing specs is that they stop a bigger ecosystem from forming around any of them.
+除了重复代码这种显而易见的成本（反正如今也没人手写代码了），相互竞争的规范真正的代价是：它们阻止了一个更大的生态在任何一方周围成形。
 
-An IIL needs more than renderers. Debugging agent interfaces, for example, needs its own tools and integrations, and each IIL widens the surface to cover. Skills, recipes, and libraries don’t spread when the ecosystem is split.
+IIL 需要的不只是渲染器。比如调试智能体界面就需要自己的工具和集成，而每多一种 IIL，要覆盖的面就更宽。生态被割裂时，技能、实战示例和库都传播不起来。
 
-Evals become first-party only, so no one can compare models on neutral ground. Without a shared eval, model companies can’t hill-climb, and that makes it harder to improve the models. And these evals aren’t only about verifiable things. Human feedback will play an important role in improving quality over time, but today’s RLHF data is collected on text outputs. New datasets will need to be built for the Interface modality.
+评测（eval）变成第一方专属，没人能在中立的地面上比较模型。没有共享的评测，模型公司就无法爬山式改进，模型也就更难变好。而且这些评测不只关乎可验证的东西。人类反馈会在长期质量提升中扮演重要角色，但今天的 RLHF 数据是在文本输出上收集的。界面模态需要构建新的数据集。
 
 <div className={comparisonStyles.centeredImage}>
 
-![xkcd comic: an attempt to unify 14 competing standards results in 15 competing standards](/images/blog/intelligent-ui-needs-a-new-html/competing-standards.png)
+![xkcd 漫画：试图统一 14 个相互竞争的标准，结果出现了 15 个相互竞争的标准](/images/blog/intelligent-ui-needs-a-new-html/competing-standards.png)
 
 </div>
 
-_Source: [“Standards” by Randall Munroe, xkcd](https://xkcd.com/927/), [CC BY-NC 2.5](https://creativecommons.org/licenses/by-nc/2.5/)._
+_来源：[Randall Munroe 的 “Standards”，xkcd](https://xkcd.com/927/)，[CC BY-NC 2.5](https://creativecommons.org/licenses/by-nc/2.5/)。_
 
-## An HTML for the agentic era
+## 属于智能体时代的 HTML
 
-A shared language feels directionally right in the long term. [But if history is any guide, it won’t happen anytime soon](https://thehistoryoftheweb.com/blink-marquis-tag/). There are also good reasons not to converge too fast: committees slow down innovation, switching costs are still low right now, and labs have a reason to keep iterating on their languages while they post-train.
+从长期看，一门共享的语言在方向上是对的。[但如果历史有什么启示，它不会很快到来](https://thehistoryoftheweb.com/blink-marquis-tag/)。不过，不过快收敛也有充分的理由：委员会会拖慢创新，切换成本眼下还很低，而实验室在后训练的同时也有理由持续迭代自己的语言。
 
-Full disclosure: we build [OpenUI Lang](/docs/openui-lang/quickstart), one of the IILs in this pile, so weigh this accordingly.
+利益相关声明：我们做的 [OpenUI Lang](/docs/openui-lang/quickstart) 就是这堆 IIL 中的一员，请据此掂量本文的观点。
 
-So don’t start with a spec. Start with vocabulary. Generative UI is still a loose term, and the pieces inside these systems are understood even less. We should at least agree on names for them: IIL, transport, runtime, render target, catalog, data bindings, and actions.
+所以不要从规范开始，要从词汇表开始。生成式 UI 仍是一个含义松散的词，而这些系统内部的组成部分更是少有人真正理解。我们至少应该在命名上达成一致：IIL、传输层（transport）、运行时、渲染目标、目录、数据绑定和动作。
 
-From there, each layer can improve as more of these systems reach production. Until the world consolidates, translators can bridge IILs, and devtools can define a common interface so competing IILs can reuse them.
+在此基础上，随着更多这类系统进入生产环境，每一层都可以持续改进。在全世界收敛之前，翻译器可以桥接不同的 IIL，开发者工具可以定义一个公共接口，让相互竞争的 IIL 也能复用。
 
-A standard should also know what to stay out of. Standardize the contract, not the components. Agents need a canvas, not a cage, just as today’s web grew far beyond the foundations it started with.
+标准还应该知道哪些事不该管。标准化的是契约，而不是组件。智能体需要的是一块画布，而不是一个笼子——正如今天的 Web 早已远远超越了它最初的根基。
 
-## Parting thoughts
+## 结语
 
-The next generation of software won’t be written entirely by developers (with or without coding agents). Much of it will be built on demand by machines and we can build it on incompatible foundations or a common one.
+下一代软件不会完全由开发者编写（无论用不用编程智能体）。其中很大一部分将由机器按需构建，我们可以把它建在互不兼容的地基上，也可以建在共同的地基上。
 
-HTML didn’t win because it was perfect. It gave everyone enough common ground to build on. The agentic era needs the same.
+HTML 赢并不是因为它完美，而是因为它给了所有人足够多的共同地基去构建。智能体时代需要的正是同样的东西。

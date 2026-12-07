@@ -22,7 +22,7 @@ export function Dashboard({ response }: { response: string }) {
 }
 ```
 
-渲染器必须位于 [`OpenUICloudProvider`](/docs/dashboards/authentication#connect-the-browser) 内部，由它提供用户的前端 token。
+渲染器必须位于 [`OpenUICloudProvider`](/docs/dashboards/authentication#连接浏览器) 内部，由它提供用户的前端 token。
 
 ## 属性
 
@@ -36,7 +36,7 @@ export function Dashboard({ response }: { response: string }) {
 | `renderInHtmlElement`                   | 仪表盘打开时所在的元素，例如侧边面板。默认：卡片下方。                                    |
 | `isOpen`, `onOpenChange`, `defaultOpen` | 控制仪表盘是否从它的卡片打开。                                                            |
 | `actions`                               | 打开的仪表盘工具栏中的按钮，位于关闭按钮旁边。                                            |
-| `enableProvenance`                      | 展示数据来自哪里：工具栏中的 Sources 按钮、检查模式，以及每个组件的气泡弹窗。参见[数据来源](#data-sources)。 |
+| `enableProvenance`                      | 展示数据来自哪里：工具栏中的 Sources 按钮、检查模式，以及每个组件的气泡弹窗。参见[数据来源](#数据来源)。 |
 | `onError`                               | 接收渲染、查询和加载错误。                                                                |
 | `pollInterval`                          | 打开的仪表盘检查编辑与访问权限变更的频率，单位毫秒（至少 3s）。`false`：从不检查。        |
 | `className`                             | 附加到根元素上。                                                                          |
@@ -79,7 +79,7 @@ const [panel, setPanel] = useState<HTMLElement | null>(null);
 <LiveArtifactRenderer id={id} library={library} interpreter={interpreter} preview={false} />
 ```
 
-在此模式下，除非传入 `Chrome` 插槽，否则渲染器不会绘制外框。参见[插槽](#slots)。
+在此模式下，除非传入 `Chrome` 插槽，否则渲染器不会绘制外框。参见[插槽](#插槽)。
 
 ### 工具返回之前
 
@@ -228,4 +228,4 @@ function describeSource(toolName: string, args: unknown): SourceDescription | un
 />
 ```
 
-请求中包含 `id`、`version`、`name` 和 `arguments`。把它传给服务器端的 `dashboards.interpreter.execute()`，做法见 [interpreter 路由](/docs/dashboards/connect-data#add-the-interpreter-route)。
+请求中包含 `id`、`version`、`name` 和 `arguments`。把它传给服务器端的 `dashboards.interpreter.execute()`，做法见 [interpreter 路由](/docs/dashboards/connect-data#添加解释器路由)。

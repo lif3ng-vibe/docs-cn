@@ -68,7 +68,7 @@ for (const mf of walk(MAPS)) {
   const map = new Map();
   for (const line of fs.readFileSync(mf, "utf8").split("\n")) {
     const m = line.match(/^(.+?)\s*\|\s*(.+?)\s*\|\s*(\S+)\s*$/);
-    if (!m || m[3] === "新锚点") continue; // 表头行
+    if (!m || m[3] === "新锚点" || m[3] === "-" || m[1].trimStart().startsWith("#") || m[1].trimStart().startsWith("（")) continue; // 表头/占位/自述行
     const oldSlug = slugOf(m[1].trim());
     if (oldSlug && oldSlug !== m[3].trim()) map.set(oldSlug, m[3].trim());
   }

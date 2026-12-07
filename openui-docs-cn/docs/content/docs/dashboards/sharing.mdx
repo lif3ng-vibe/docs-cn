@@ -10,7 +10,7 @@ description: 把仪表盘共享给单个用户或一个组，权限为查看或�
 | `{ type: "user", id }`  | 单个用户，即你作为 `userId` 传入的那个 id。                                                    |
 | `{ type: "group", id }` | `groupIds` 中包含 `id` 的每个用户。组由你自己的系统管理：OpenUI 从不存储组成员。               |
 
-每个共享授予 `view` 或 `edit` 权限。共享出去的是仪表盘的布局和查询，绝不包括共享者的数据：仪表盘的数据工具始终以查看者自己的 [`context`](/docs/dashboards/connect-data#use-the-context) 运行。
+每个共享授予 `view` 或 `edit` 权限。共享出去的是仪表盘的布局和查询，绝不包括共享者的数据：仪表盘的数据工具始终以查看者自己的 [`context`](/docs/dashboards/connect-data#使用-context) 运行。
 
 ## 谁能做什么
 
@@ -24,7 +24,7 @@ description: 把仪表盘共享给单个用户或一个组，权限为查看或�
 | 查看和修改共享对象                  |   ✓    |   ✓    |        |    ✓     |
 | 删除                                |   ✓    |        |        |    ✓     |
 
-API 密钥一列对应不带 `userId`、只用你的 API 密钥发起的调用，也就是[以你的组织身份](/docs/dashboards/manage-from-server#act-as-a-user-or-as-your-org)执行的调用。你的组织可以管理仪表盘，但创建、用提示词编辑、运行脚本和固定都需要具体用户：仪表盘的数据工具要以该用户的 `context` 运行。传入 `userId` 后，调用就是那个用户，适用他所在的那一列。
+API 密钥一列对应不带 `userId`、只用你的 API 密钥发起的调用，也就是[以你的组织身份](/docs/dashboards/manage-from-server#以用户或组织身份操作)执行的调用。你的组织可以管理仪表盘，但创建、用提示词编辑、运行脚本和固定都需要具体用户：仪表盘的数据工具要以该用户的 `context` 运行。传入 `userId` 后，调用就是那个用户，适用他所在的那一列。
 
 - 用户获得其各共享中最高的权限，因此共享给他所在组的 `edit` 权限优先于直接共享给他的 `view` 权限。
 - 对已经共享过的目标再次共享会修改其权限。共享给所有者会被拒绝。
@@ -33,7 +33,7 @@ API 密钥一列对应不带 `userId`、只用你的 API 密钥发起的调用�
 
 ## 组
 
-凡是传 `userId` 的地方，都要把用户所在的组作为 `groupIds` 一起传：包括[前端令牌](/docs/dashboards/authentication#frontend-token-route)和服务端 [`context`](/docs/dashboards/authentication#the-user-id)。
+凡是传 `userId` 的地方，都要把用户所在的组作为 `groupIds` 一起传：包括[前端令牌](/docs/dashboards/authentication#前端令牌路由)和服务端 [`context`](/docs/dashboards/authentication#用户-id)。
 
 ```ts
 const groupIds = session.user.teamIds; // from your own system
@@ -92,11 +92,11 @@ export function ShareDialog({ id }: { id: string }) {
 
 移除了让自己得以打开某个仪表盘的共享之后，该仪表盘在用户调用 `refresh` 之前仍会出现在其列表中。
 
-这些 Hook 必须放在 [`OpenUICloudProvider`](/docs/dashboards/authentication#connect-the-browser) 内部。
+这些 Hook 必须放在 [`OpenUICloudProvider`](/docs/dashboards/authentication#连接浏览器) 内部。
 
 ## 从服务端共享
 
-`openui.artifacts.share` 和 `unshare` 接受相同的目标，使用你的 API 密钥，可以以用户或组织身份调用。参见[从服务端管理仪表盘](/docs/dashboards/manage-from-server#share)。
+`openui.artifacts.share` 和 `unshare` 接受相同的目标，使用你的 API 密钥，可以以用户或组织身份调用。参见[从服务端管理仪表盘](/docs/dashboards/manage-from-server#共享)。
 
 ## 列表
 

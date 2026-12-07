@@ -24,7 +24,7 @@ const response = await gateway.chat.completions.create({
 
 ## 支持的模型
 
-所有支持的模型（包括免费模型）及其上下文窗口与定价，参见 [Gateway 模型页面](/cloud/gateway/models)。OpenUI Gateway 使用 [OpenRouter](https://openrouter.ai/) 来提供 OpenAI、Anthropic 和 Google Gemini 之外提供商的第三方模型。若要求使用 [Zero Data Retention（ZDR）](https://openrouter.ai/docs/guides/features/zdr)端点、选择或排除提供商，或设置其他路由偏好，请使用 [`provider` 对象](#provider-routing)。
+所有支持的模型（包括免费模型）及其上下文窗口与定价，参见 [Gateway 模型页面](/cloud/gateway/models)。OpenUI Gateway 使用 [OpenRouter](https://openrouter.ai/) 来提供 OpenAI、Anthropic 和 Google Gemini 之外提供商的第三方模型。若要求使用 [Zero Data Retention（ZDR）](https://openrouter.ai/docs/guides/features/zdr)端点、选择或排除提供商，或设置其他路由偏好，请使用 [`provider` 对象](#提供商路由)。
 
 模型 ID 通常遵循 `{author}/{model-slug}` 格式，例如 `openai/gpt-5.6-sol`。
 

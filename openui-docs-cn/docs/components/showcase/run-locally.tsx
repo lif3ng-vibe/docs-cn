@@ -21,10 +21,10 @@ export function RunLocally({ title, name, env }: RunLocallyProps) {
     <Popover>
       <PopoverTrigger className={styles.runButton}>
         <SquareTerminal aria-hidden className={styles.cardLinkIcon} />
-        Run locally
+        本地运行
       </PopoverTrigger>
       <PopoverContent align="start" className={styles.runPopover}>
-        <p className={styles.runTitle}>Run {title} locally</p>
+        <p className={styles.runTitle}>本地运行 {title}</p>
         <div className={styles.runCommand}>
           {/* Wrap only between words so a flag like `--example` never splits across lines. */}
           <code>
@@ -38,7 +38,7 @@ export function RunLocally({ title, name, env }: RunLocallyProps) {
           <button
             type="button"
             className={styles.runCopy}
-            aria-label={copied ? "Copied command" : "Copy command"}
+            aria-label={copied ? "已复制命令" : "复制命令"}
             onClick={onCopy}
           >
             {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
@@ -47,13 +47,13 @@ export function RunLocally({ title, name, env }: RunLocallyProps) {
         <p className={styles.runNote}>
           {env?.key ? (
             <>
-              The CLI copies the example into a new folder and asks for your <code>{env.key}</code>,
-              which it saves to <code>{env.file}</code>.
+              CLI 会把这个示例复制到一个新文件夹，并要求输入你的 <code>{env.key}</code>，
+              它会将其保存到 <code>{env.file}</code>。
             </>
           ) : (
             <>
-              The CLI copies the example into a new folder. This one needs more than one API key, so
-              set them as its README describes.
+              CLI 会把这个示例复制到一个新文件夹。这个示例需要不止一个 API 密钥，
+              请按其 README 中的说明设置。
             </>
           )}
         </p>

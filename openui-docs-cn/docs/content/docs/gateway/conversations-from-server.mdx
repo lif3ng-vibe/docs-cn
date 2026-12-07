@@ -129,7 +129,7 @@ await openui.langgraph.conversations.items.create(threadId, messages.slice(histo
 | `function_call`        | `call_id`、`name` 和 `arguments`（JSON 字符串）。                                |
 | `function_call_output` | `call_id` 和 `output`。                                                          |
 
-要添加 Chat Completions 或 LangGraph 消息，请使用 [`openui.chat` 或 `openui.langgraph`](#chat-completions-and-langgraph-messages)。系统消息无法存储：它们是指令，而不是历史记录。`items.create` 最多接受 100 个条目，传 0 个则不发起调用。
+要添加 Chat Completions 或 LangGraph 消息，请使用 [`openui.chat` 或 `openui.langgraph`](#chat-completions-与-langgraph-消息)。系统消息无法存储：它们是指令，而不是历史记录。`items.create` 最多接受 100 个条目，传 0 个则不发起调用。
 
 ## 错误
 

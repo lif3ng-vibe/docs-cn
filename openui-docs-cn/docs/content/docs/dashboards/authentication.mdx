@@ -59,7 +59,7 @@ await dashboards.interpreter.execute(request, context);
 const context = { userId: session.user.id, groupIds: session.user.teamIds };
 ```
 
-`context` 可以携带的不只是用户 id。你的数据工具会收到整个对象，这对把数据限定在用户可见范围内很有用。参见[连接数据](/docs/dashboards/connect-data#use-the-context)。
+`context` 可以携带的不只是用户 id。你的数据工具会收到整个对象，这对把数据限定在用户可见范围内很有用。参见[连接数据](/docs/dashboards/connect-data#使用-context)。
 
 要在服务端列出、读取、修改或共享某用户已保存的仪表盘，请把相同的 `userId` 和 `groupIds` 传给 `openui.artifacts`。参见[从服务端管理仪表盘](/docs/dashboards/manage-from-server)。
 

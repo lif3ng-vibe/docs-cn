@@ -1,5 +1,5 @@
 Use cases | 用例 | 用例
-Get started | 开始使用 | get-started
+Get started | 开始使用 | 开始使用
 Features | 功能特性 | 功能特性
 Live data | 实时数据 | 实时数据
 Auto-refresh | 自动刷新 | 自动刷新

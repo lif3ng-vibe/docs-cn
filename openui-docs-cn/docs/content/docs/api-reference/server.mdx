@@ -5,9 +5,9 @@ description: 在服务端使用 OpenUIClient 的 API 参考，涵盖会话、工
 
 `@openuidev/server` 把你的服务端连接到 OpenUI Gateway。整个客户端只有一个 `OpenUIClient`，持有你的 API key，因此只能在服务端使用。本参考分三部分介绍：
 
-- [会话](#conversations)：用户的会话及其条目。
-- [工件](#artifacts)：保存的仪表盘、幻灯片与报告，以及仪表盘的构建。
-- [SDK 集成](#sdk-integrations)：以你的 SDK 消息形式存取的会话，以及针对其输出的 Autofix。
+- [会话](#会话)：用户的会话及其条目。
+- [工件](#工件)：保存的仪表盘、幻灯片与报告，以及仪表盘的构建。
+- [SDK 集成](#sdk-集成)：以你的 SDK 消息形式存取的会话，以及针对其输出的 Autofix。
 
 所有内容都从 `@openuidev/server` 导入。
 
@@ -95,7 +95,7 @@ function createFrontendToken(
 
 ## 会话
 
-`openui.conversations` 管理用户的会话及其条目，条目采用 OpenAI Conversations API 的 item 结构。如果要改为存储和读取你的 SDK 消息，请使用 [`openui.chat` 或 `openui.langgraph`](#conversation-messages)。
+`openui.conversations` 管理用户的会话及其条目，条目采用 OpenAI Conversations API 的 item 结构。如果要改为存储和读取你的 SDK 消息，请使用 [`openui.chat` 或 `openui.langgraph`](#会话消息)。
 
 ```ts
 // A conversation id from the browser isn't proof: check it's the user's
@@ -285,7 +285,7 @@ function defineDashboard<Context extends ExecutionContext = ExecutionContext>(op
 | `library`         | 组件库的 spec：`openui generate --spec` 生成的 JSON，或 `library.toSpec()`。                                                              |
 | `model`           | 构建和编辑仪表盘的模型，格式为 `provider/model`。                                                                                        |
 | `tools`           | 你的数据工具，每个为 `{ description, parameters, output, execute }`。参见[连接数据](/docs/dashboards/connect-data)。                     |
-| `mcp`             | 仪表盘可以调用其工具的 MCP 服务器。参见 [MCP 服务器](#mcp-servers)。                                                                     |
+| `mcp`             | 仪表盘可以调用其工具的 MCP 服务器。参见 [MCP 服务器](#mcp-服务器)。                                                                     |
 | `instructions`    | 你的业务背景：业务内容、仪表盘的读者、你的术语、日历与单位。对所有用户相同。                                                             |
 | `promptOptions`   | 加入提示词的 `preamble`、`examples` 和 `additionalRules`。                                                                               |
 | `reasoningEffort` | 模型的思考量，适用于支持该能力的模型。                                                                                                   |
@@ -299,7 +299,7 @@ function defineDashboard<Context extends ExecutionContext = ExecutionContext>(op
 
 #### MCP 服务器
 
-`mcp` 选项把 MCP 服务器的工具提供给仪表盘。传入一个带 `listTools` 和 `callTool` 的客户端（例如 `@modelcontextprotocol/sdk` 的 `Client`），或 `{ client, include, outputs, connect }`，或二者组成的数组。服务器标记为只读的工具（`readOnlyHint`）默认提供；`include` 用于选择其他工具，`outputs` 提供示例结果，`connect(context)` 返回带用户凭据的客户端。参见[连接数据](/docs/dashboards/connect-data#mcp-servers)。
+`mcp` 选项把 MCP 服务器的工具提供给仪表盘。传入一个带 `listTools` 和 `callTool` 的客户端（例如 `@modelcontextprotocol/sdk` 的 `Client`），或 `{ client, include, outputs, connect }`，或二者组成的数组。服务器标记为只读的工具（`readOnlyHint`）默认提供；`include` 用于选择其他工具，`outputs` 提供示例结果，`connect(context)` 返回带用户凭据的客户端。参见[连接数据](/docs/dashboards/connect-data#mcp-服务器)。
 
 ### 仪表盘方法
 
@@ -376,7 +376,7 @@ interface ExecutionContext {
 
 ### 会话消息
 
-`openui.chat.conversations` 与 `openui.langgraph.conversations` 提供与 [`openui.conversations`](#conversations) 相同的调用，但条目以你的 SDK 消息形式传入和返回：
+`openui.chat.conversations` 与 `openui.langgraph.conversations` 提供与 [`openui.conversations`](#会话) 相同的调用，但条目以你的 SDK 消息形式传入和返回：
 
 - `openui.chat.conversations` 接收并返回 Chat Completions 消息。
 - `openui.langgraph.conversations` 接收 LangChain 消息或它自己返回的普通消息，并返回 `graph.invoke` 可用的普通 `{ role, content }` 消息。
@@ -611,7 +611,7 @@ Autofix 会抛出带 `code` 的 `AutofixError`：
 | :------------------- | :----------------------------------------------------------------------------- |
 | `OpenUIApiError`     | 客户端、`artifacts`、`conversations`、仪表盘和 `createFrontendToken`           |
 | `ToolExecutionError` | `interpreter.execute`，以及任何仪表盘调用中无效的 `context`                    |
-| `AutofixError`       | Autofix；参见 [Autofix 错误](#autofix-errors)                                  |
+| `AutofixError`       | Autofix；参见 [Autofix 错误](#autofix-错误)                                  |
 
 | `code`             | `status`      | 说明                                                                                     |
 | :----------------- | :------------ | :--------------------------------------------------------------------------------------- |
@@ -642,7 +642,7 @@ function errorResponse(error: unknown) {
 | 导出项                                                 | 说明                         |
 | :----------------------------------------------------- | :--------------------------- |
 | `OpenUIClient`                                         | 客户端                       |
-| `OpenUIApiError`, `ToolExecutionError`, `AutofixError` | [错误类](#errors)            |
+| `OpenUIApiError`, `ToolExecutionError`, `AutofixError` | [错误类](#错误)            |
 
 类型：
 

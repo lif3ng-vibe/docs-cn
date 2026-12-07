@@ -3,35 +3,35 @@ import styles from "./claude-dashboards.module.css";
 const BUILD_STEPS = [
   {
     time: "0:00",
-    title: "Reads the instructions",
+    title: "读取指令",
     tools: ["list_types", "describe_type"],
-    note: "The Dashboard type's instructions, plus 2 of its 14 reference files.",
+    note: "Dashboard 类型的指令，外加它 14 份参考文件中的 2 份。",
   },
   {
     time: "~0:20",
-    title: "Creates the dashboard and attaches the data",
+    title: "创建仪表盘并附加数据",
     tools: ["create_from_type", "upload_asset"],
-    note: "The side panel opens, empty. The pasted numbers become a 147-byte CSV.",
+    note: "侧边面板打开，空无一物。粘贴的数字变成一个 147 字节的 CSV。",
     key: true,
   },
   {
     time: "",
-    title: "Writes the page in its sandbox",
+    title: "在沙箱中撰写页面",
     tools: [],
-    note: "About a minute for 12 KB of HTML and JavaScript. Nothing renders yet.",
+    note: "写 12 KB 的 HTML 和 JavaScript 用了约一分钟。此时还没有任何东西渲染。",
   },
   {
     time: "~2:45",
-    title: "Writes every document at once",
+    title: "一次写出全部文档",
     tools: ["db_write"],
-    note: "3 documents, 13,226 bytes. The dashboard is on screen about 3 seconds after approval.",
+    note: "3 个文档，13,226 字节。批准后约 3 秒，仪表盘出现在屏幕上。",
     key: true,
   },
   {
     time: "",
-    title: "Reads the check",
+    title: "读取检查结果",
     tools: ["db_get"],
-    note: "Later edits, like the Total signups tile, are db_str_replace patches.",
+    note: "此后的编辑，比如 Total signups 卡片，都是 db_str_replace 补丁。",
   },
 ];
 
@@ -39,10 +39,10 @@ export function BuildTimeline() {
   return (
     <figure
       className={`${styles.card} not-prose`}
-      aria-label="Timeline of the signups build. Claude reads the instructions, creates the dashboard and attaches the CSV at about 20 seconds, writes the page for about a minute, writes all three documents at about 2 minutes 45 seconds, and the dashboard appears about 3 seconds later. Claude then reads the check."
+      aria-label="注册数仪表盘构建过程时间线：Claude 读取指令，在约 20 秒时创建仪表盘并附加 CSV，撰写页面约一分钟，在约 2 分 45 秒时一次写出全部三个文档，约 3 秒后仪表盘出现，随后 Claude 读取检查结果。"
     >
-      <p className={styles.eyebrow}>Build time</p>
-      <p className={styles.title}>The signups build, turn 1</p>
+      <p className={styles.eyebrow}>构建时</p>
+      <p className={styles.title}>注册数仪表盘的构建，第 1 轮</p>
 
       <ol className={styles.timeline}>
         {BUILD_STEPS.map((step) => (
@@ -66,7 +66,7 @@ export function BuildTimeline() {
       </ol>
 
       <p className={styles.footnote}>
-        Times are approximate, from screenshots taken every 6 to 10 seconds.
+        时间为近似值，取自每 6 至 10 秒截取一次的屏幕截图。
       </p>
     </figure>
   );

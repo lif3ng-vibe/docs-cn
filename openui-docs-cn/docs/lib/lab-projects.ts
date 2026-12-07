@@ -40,7 +40,7 @@ export const labProjects: ProjectItem[] = [
   {
     name: "Curio",
     description:
-      "An open-source reading companion that uses OpenUI generative UI to explore words and phrases without leaving the text.",
+      "一个开源阅读伴侣，用 OpenUI 生成式 UI（generative UI）探究词语和短语，而不必离开当前文本。",
     type: "App",
     status: "Community",
     accent: "green",
@@ -48,13 +48,13 @@ export const labProjects: ProjectItem[] = [
     screenshot: "/docs-cn/openui/community-projects/curio.jpg",
     links: [
       { label: "GitHub", href: "https://github.com/JoseEstevez520/curio", external: true },
-      { label: "Website", href: "https://curio-landing-phi.vercel.app", external: true },
+      { label: "网站", href: "https://curio-landing-phi.vercel.app", external: true },
     ],
   },
   {
     name: "OpenUI Forge",
     description:
-      "A coding-assistant toolkit for generating and wiring OpenUI integrations across common AI stacks.",
+      "一套面向编程助手的工具包，用于在常见 AI 技术栈中生成并接线 OpenUI 集成。",
     type: "Tool",
     status: "Community",
     accent: "purple",
@@ -62,13 +62,13 @@ export const labProjects: ProjectItem[] = [
     screenshot: "/docs-cn/openui/community-projects/openui-forge.jpg",
     links: [
       { label: "GitHub", href: "https://github.com/OthmanAdi/openui-forge", external: true },
-      { label: "Website", href: "https://spruce-prism-8yya.here.now/", external: true },
+      { label: "网站", href: "https://spruce-prism-8yya.here.now/", external: true },
     ],
   },
   {
     name: "GAIA",
     description:
-      "A proactive personal AI assistant for inboxes, calendars, tools, and workflows built with OpenUI.",
+      "一个主动式个人 AI 助手，用 OpenUI 打造，覆盖收件箱、日历、工具和工作流。",
     type: "App",
     status: "Community",
     accent: "green",
@@ -76,20 +76,20 @@ export const labProjects: ProjectItem[] = [
     screenshot: "/docs-cn/openui/community-projects/gaia.jpg",
     links: [
       { label: "GitHub", href: "https://github.com/theexperiencecompany/gaia", external: true },
-      { label: "Website", href: "https://heygaia.io/", external: true },
+      { label: "网站", href: "https://heygaia.io/", external: true },
     ],
   },
   {
     name: "Noetic",
     description:
-      "An agent framework integration for returning OpenUI interfaces through a streaming output codec, durable surface layer, and transport.",
+      "一个智能体框架集成，通过流式输出编解码器、持久化表面层和传输层返回 OpenUI 界面。",
     type: "Framework",
     status: "Community",
     accent: "orange",
     icon: Sparkles,
     links: [
       {
-        label: "Docs",
+        label: "文档",
         href: "https://noetic.tools/docs/framework/generative-ui",
         external: true,
       },
@@ -98,7 +98,7 @@ export const labProjects: ProjectItem[] = [
   {
     name: "Field Theory UI",
     description:
-      "A local-first web interface for exploring X/Twitter bookmarks with OpenUI-powered interactive dashboards.",
+      "一个本地优先的 web 界面，用 OpenUI 驱动的交互式仪表盘探索 X/Twitter 收藏。",
     type: "App",
     status: "Community",
     accent: "green",
@@ -109,7 +109,7 @@ export const labProjects: ProjectItem[] = [
   },
   {
     name: "Open WebUI Plugin",
-    description: "Bring OpenUI-rendered interactive responses into Open WebUI chat workflows.",
+    description: "把 OpenUI 渲染的交互式响应带进 Open WebUI 聊天工作流。",
     type: "Plugin",
     status: "Official",
     accent: "blue",
@@ -117,17 +117,17 @@ export const labProjects: ProjectItem[] = [
     links: [
       { label: "GitHub", href: "https://github.com/thesysdev/openwebui-plugin", external: true },
       {
-        label: "Guide",
+        label: "指南",
         href: "https://openwebui.com/posts/generative_ui_plugin_for_open_webui_6c017d62",
         external: true,
       },
-      { label: "Open", href: "https://github.com/open-webui/open-webui", external: true },
+      { label: "打开", href: "https://github.com/open-webui/open-webui", external: true },
     ],
   },
   {
     name: "Ollama Integration",
     description:
-      "Use OpenUI with local Ollama models through an OpenAI-compatible route or an Open WebUI workflow.",
+      "通过 OpenAI 兼容路由或 Open WebUI 工作流，把 OpenUI 与本地 Ollama 模型搭配使用。",
     type: "Guide",
     status: "Community",
     featured: true,
@@ -135,7 +135,7 @@ export const labProjects: ProjectItem[] = [
     icon: Bot,
     links: [
       {
-        label: "Article",
+        label: "文章",
         href: "https://dev.to/shogun444/i-tested-openui-with-ollama-models-heres-what-actually-worked-45m7",
         external: true,
       },
@@ -150,7 +150,7 @@ export const labProjects: ProjectItem[] = [
   {
     name: "Genui VS Code Extension",
     description:
-      "Preview '.openui' files live in VS Code and Open VSX-compatible editors while agents write OpenUI Lang.",
+      "在 VS Code 及兼容 Open VSX 的编辑器里实时预览 '.openui' 文件，同时智能体编写 OpenUI Lang。",
     type: "Extension",
     status: "Community",
     accent: "blue",
@@ -170,7 +170,7 @@ export const labProjects: ProjectItem[] = [
   },
   {
     name: "OpenClaw OS Plugin",
-    description: "Use OpenUI inside OpenClaw OS through the external OpenClaw plugin package.",
+    description: "通过外部 OpenClaw 插件包，在 OpenClaw OS 内使用 OpenUI。",
     type: "Plugin",
     status: "Official",
     accent: "orange",
@@ -181,13 +181,13 @@ export const labProjects: ProjectItem[] = [
         href: "https://github.com/thesysdev/openclaw-os/tree/main/packages/claw-plugin",
         external: true,
       },
-      { label: "Website", href: "/openclaw-os", external: true },
+      { label: "网站", href: "/openclaw-os", external: true },
     ],
   },
   {
     name: "AppLess",
     description:
-      "An experimental no-app phone experience that streams OpenUI-generated native interfaces on iOS and Android.",
+      "一部实验性的无 App 手机体验，在 iOS 和 Android 上流式呈现 OpenUI 生成的原生界面。",
     type: "App",
     status: "Official",
     accent: "green",
@@ -197,7 +197,7 @@ export const labProjects: ProjectItem[] = [
   {
     name: "OpenUI Plotly",
     description:
-      "Scaffold a Next.js generative UI chat with typed Plotly chart components for data-heavy responses.",
+      "用带类型的 Plotly 图表组件搭建一个 Next.js 生成式 UI 聊天，适合数据密集的响应。",
     type: "Package",
     status: "Community",
     accent: "purple",
@@ -212,7 +212,7 @@ export const labProjects: ProjectItem[] = [
   },
   {
     name: "Vue Lang",
-    description: "Define OpenUI component libraries and render OpenUI Lang responses in Vue 3.",
+    description: "在 Vue 3 中定义 OpenUI 组件库并渲染 OpenUI Lang 响应。",
     type: "Framework",
     status: "Official",
     accent: "green",
@@ -228,7 +228,7 @@ export const labProjects: ProjectItem[] = [
   },
   {
     name: "Svelte Lang",
-    description: "Define OpenUI component libraries and render OpenUI Lang responses in Svelte 5.",
+    description: "在 Svelte 5 中定义 OpenUI 组件库并渲染 OpenUI Lang 响应。",
     type: "Framework",
     status: "Official",
     accent: "orange",
@@ -248,7 +248,7 @@ export const labProjects: ProjectItem[] = [
   },
   {
     name: "React Native Example",
-    description: "A mobile chat example showing OpenUI rendered in a React Native application.",
+    description: "一个移动端聊天示例，展示 OpenUI 在 React Native 应用中的渲染。",
     type: "Example",
     status: "Official",
     accent: "slate",
@@ -260,7 +260,7 @@ export const labProjects: ProjectItem[] = [
         external: true,
       },
       {
-        label: "Docs",
+        label: "文档",
         href: "/docs/integrations",
       },
     ],
@@ -268,7 +268,7 @@ export const labProjects: ProjectItem[] = [
   {
     name: "FastAPI Backend Example",
     description:
-      "A full-stack example streaming OpenUI Lang from a Python FastAPI backend into a Vite + React frontend.",
+      "一个全栈示例：从 Python FastAPI 后端向 Vite + React 前端流式传输 OpenUI Lang。",
     type: "Example",
     status: "Official",
     accent: "green",
@@ -284,7 +284,7 @@ export const labProjects: ProjectItem[] = [
   {
     name: "AI Native Dashboard",
     description:
-      "An OpenUI-powered infinite canvas for generating movable, resizable dashboard widgets from natural language.",
+      "一个由 OpenUI 驱动的无限画布，用自然语言生成可移动、可调整大小的仪表盘小组件。",
     type: "App",
     status: "Community",
     accent: "green",
@@ -296,7 +296,7 @@ export const labProjects: ProjectItem[] = [
   {
     name: "Learnify",
     description:
-      "Pause any NPTEL lecture and ask in your own language; OpenUI renders answers, quizzes, flashcards, and notes from the lecture.",
+      "暂停任意 NPTEL 课程并用你的语言提问；OpenUI 从课程内容渲染答案、测验、抽认卡和笔记。",
     type: "App",
     status: "Community",
     featured: true,
@@ -305,13 +305,13 @@ export const labProjects: ProjectItem[] = [
     screenshot: "/docs-cn/openui/community-projects/learnify.jpg",
     links: [
       { label: "GitHub", href: "https://github.com/ahmedfahim21/Learnify", external: true },
-      { label: "Website", href: "https://learnify.ahmedfahim.dev/", external: true },
+      { label: "网站", href: "https://learnify.ahmedfahim.dev/", external: true },
     ],
   },
   {
     name: "QwenPaw OpenUI",
     description:
-      "A QwenPaw plugin that brings tables, charts, forms, and sliders into chat, themed to match QwenPaw, so you can adjust inputs and send your choices back.",
+      "一个 QwenPaw 插件，把表格、图表、表单和滑块带进聊天，主题与 QwenPaw 一致，你可以调整输入并把选择发回。",
     type: "Plugin",
     status: "Community",
     accent: "orange",
@@ -323,13 +323,13 @@ export const labProjects: ProjectItem[] = [
         href: "https://github.com/agentscope-ai/QwenPaw/tree/main/plugins/bundle/qwenpaw-openui",
         external: true,
       },
-      { label: "Website", href: "https://qwenpaw.agentscope.io/", external: true },
+      { label: "网站", href: "https://qwenpaw.agentscope.io/", external: true },
     ],
   },
   {
     name: "AIRI",
     description:
-      "A self-hosted AI companion whose model writes a card in OpenUI Lang for each tool's results, rendered in AIRI's Vue stage UI with @openuidev/lang-core.",
+      "一个自托管的 AI 伙伴，其模型为每个工具的结果用 OpenUI Lang 写一张卡片，经 @openuidev/lang-core 渲染在 AIRI 的 Vue 舞台 UI 中。",
     type: "App",
     status: "Community",
     accent: "purple",
@@ -337,13 +337,13 @@ export const labProjects: ProjectItem[] = [
     screenshot: "/docs-cn/openui/community-projects/airi.jpg",
     links: [
       { label: "GitHub", href: "https://github.com/moeru-ai/airi", external: true },
-      { label: "Website", href: "https://airi.moeru.ai/docs/", external: true },
+      { label: "网站", href: "https://airi.moeru.ai/docs/", external: true },
     ],
   },
   {
     name: "OpenAlgo",
     description:
-      "An open-source trading platform whose agent answers in OpenUI Lang, rendered through a fixed component library next to its charts.",
+      "一个开源交易平台，其智能体用 OpenUI Lang 回答，经一个固定组件库渲染在它的图表旁边。",
     type: "App",
     status: "Community",
     accent: "green",
@@ -351,13 +351,13 @@ export const labProjects: ProjectItem[] = [
     screenshot: "/docs-cn/openui/community-projects/openalgo.jpg",
     links: [
       { label: "GitHub", href: "https://github.com/marketcalls/openalgo", external: true },
-      { label: "Website", href: "https://docs.openalgo.in", external: true },
+      { label: "网站", href: "https://docs.openalgo.in", external: true },
     ],
   },
   {
     name: "Windshift",
     description:
-      "A self-hosted work management platform where you build custom dashboard widgets in OpenUI Lang, rendered with @openuidev/svelte-lang.",
+      "一个自托管的工作管理平台，你用 OpenUI Lang 搭建自定义仪表盘小组件，经 @openuidev/svelte-lang 渲染。",
     type: "App",
     status: "Community",
     accent: "blue",
@@ -365,13 +365,13 @@ export const labProjects: ProjectItem[] = [
     screenshot: "/docs-cn/openui/community-projects/windshift.jpg",
     links: [
       { label: "GitHub", href: "https://github.com/Windshiftapp/core", external: true },
-      { label: "Website", href: "https://windshift.sh", external: true },
+      { label: "网站", href: "https://windshift.sh", external: true },
     ],
   },
   {
     name: "Peri",
     description:
-      "A lightweight Rust coding agent whose SDK ships an OpenUI renderer, so the agent's answers render as OpenUI programs in its clients.",
+      "一个轻量的 Rust 编程智能体，其 SDK 内置 OpenUI 渲染器，因此智能体的回答在它的客户端里渲染为 OpenUI 程序。",
     type: "App",
     status: "Community",
     accent: "orange",
@@ -379,13 +379,13 @@ export const labProjects: ProjectItem[] = [
     screenshot: "/docs-cn/openui/community-projects/peri.jpg",
     links: [
       { label: "GitHub", href: "https://github.com/KonghaYao/peri", external: true },
-      { label: "Website", href: "https://docs.peri-code.dev/", external: true },
+      { label: "网站", href: "https://docs.peri-code.dev/", external: true },
     ],
   },
   {
     name: "OriginTrail DKG",
     description:
-      "The Decentralized Knowledge Graph node UI streams OpenUI Lang from the node to render entity detail panels from knowledge graph data.",
+      "去中心化知识图谱（Decentralized Knowledge Graph）的节点 UI 从节点流式接收 OpenUI Lang，用知识图谱数据渲染实体详情面板。",
     type: "App",
     status: "Community",
     accent: "slate",
@@ -393,13 +393,13 @@ export const labProjects: ProjectItem[] = [
     screenshot: "/docs-cn/openui/community-projects/origintrail-dkg.jpg",
     links: [
       { label: "GitHub", href: "https://github.com/OriginTrail/dkg", external: true },
-      { label: "Website", href: "https://origintrail.io", external: true },
+      { label: "网站", href: "https://origintrail.io", external: true },
     ],
   },
   {
     name: "OpenUI Sports",
     description:
-      "A registry of soccer, NBA, and NFL components where a model answers sports questions in OpenUI Lang and an iOS app renders it as native SwiftUI views while it streams.",
+      "一套足球、NBA 和 NFL 组件注册表：模型用 OpenUI Lang 回答体育问题，iOS 应用在流式传输的同时把它渲染成原生 SwiftUI 视图。",
     type: "App",
     status: "Community",
     accent: "blue",
@@ -408,7 +408,7 @@ export const labProjects: ProjectItem[] = [
     links: [
       { label: "GitHub", href: "https://github.com/mireabot/openui-gen", external: true },
       {
-        label: "Website",
+        label: "网站",
         href: "https://naivesolution.dev/projects/openui-sports",
         external: true,
       },
@@ -417,20 +417,20 @@ export const labProjects: ProjectItem[] = [
   {
     name: "Bub",
     description:
-      "A tiny, plugin-based agent runtime whose AG-UI plugin streams replies and runs browser tools in an OpenUI chat frontend.",
+      "一个小巧的、基于插件的智能体运行时，其 AG-UI 插件在 OpenUI 聊天前端里流式输出回复并运行浏览器工具。",
     type: "Framework",
     status: "Community",
     accent: "purple",
     icon: Bot,
     links: [
       { label: "GitHub", href: "https://github.com/bubbuild/bub", external: true },
-      { label: "Docs", href: "https://bub.build/docs/integrations/ag-ui/", external: true },
+      { label: "文档", href: "https://bub.build/docs/integrations/ag-ui/", external: true },
     ],
   },
   {
     name: "Fleet Prime",
     description:
-      "A local browser workspace for coding and research with Prime Agent, where the agent builds dashboards and inline UI with OpenUI Lang from the session's data.",
+      "一个配合 Prime Agent 的本地浏览器工作区，用于编程和研究；智能体用 OpenUI Lang 从会话数据构建仪表盘和内联 UI。",
     type: "App",
     status: "Community",
     accent: "blue",
@@ -438,7 +438,7 @@ export const labProjects: ProjectItem[] = [
     links: [
       { label: "GitHub", href: "https://github.com/Qredence/fleet-prime-agent", external: true },
       {
-        label: "Docs",
+        label: "文档",
         href: "https://docs.qredence.ai/fleet-prime-agent/introduction",
         external: true,
       },
@@ -447,7 +447,7 @@ export const labProjects: ProjectItem[] = [
   {
     name: "bb Dashboards",
     description:
-      "A bb plugin where the agent writes dashboards in OpenUI Lang with the dashboard library, saves each change as a version, and refreshes live data without a model call.",
+      "一个 bb 插件：智能体用仪表盘库以 OpenUI Lang 编写仪表盘，把每次改动存为一个版本，并在不调用模型的情况下刷新实时数据。",
     type: "Plugin",
     status: "Community",
     accent: "blue",
@@ -460,7 +460,7 @@ export const labProjects: ProjectItem[] = [
         external: true,
       },
       {
-        label: "Website",
+        label: "网站",
         href: "https://muhammad-ahsan-dev.vercel.app/products/bb-dashboards",
         external: true,
       },
@@ -469,7 +469,7 @@ export const labProjects: ProjectItem[] = [
   {
     name: "Commonly",
     description:
-      "An open-source workspace where a team and its agents share pods, and agents post interactive cards in OpenUI Lang through Commonly's API, MCP server, and CLI.",
+      "一个开源工作区：团队与它的智能体共享 pods，智能体通过 Commonly 的 API、MCP 服务器和 CLI 发布 OpenUI Lang 交互卡片。",
     type: "App",
     status: "Community",
     accent: "blue",
@@ -477,9 +477,9 @@ export const labProjects: ProjectItem[] = [
     screenshot: "/docs-cn/openui/community-projects/commonly.jpg",
     links: [
       { label: "GitHub", href: "https://github.com/Team-Commonly/commonly", external: true },
-      { label: "Website", href: "https://commonly.me", external: true },
+      { label: "网站", href: "https://commonly.me", external: true },
       {
-        label: "Docs",
+        label: "文档",
         href: "https://github.com/Team-Commonly/commonly/blob/main/docs/api/agent-ui-cards.md",
         external: true,
       },
@@ -489,7 +489,7 @@ export const labProjects: ProjectItem[] = [
 
 /** The project's own site, as opposed to its repo, docs page, or an article about it. */
 export function getLiveLink(project: ProjectItem): ProjectLink | undefined {
-  return project.links.find((link) => link.label === "Website");
+  return project.links.find((link) => link.label === "网站");
 }
 
 /** Community projects on the Demos page, featured first: every one with a live site to

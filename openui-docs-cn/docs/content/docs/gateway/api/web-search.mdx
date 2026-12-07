@@ -73,7 +73,7 @@ export async function searchWeb(query: string) {
 
 ## 作为函数工具使用
 
-在模型请求中声明该工具。此示例使用 Chat Completions 格式。当模型调用工具时，在你的后端调用 `searchWeb`，并把结果作为工具结果返回。循环流程与其他函数工具相同。参见[函数工具](/docs/gateway/api/chat-completions#function-tools)。
+在模型请求中声明该工具。此示例使用 Chat Completions 格式。当模型调用工具时，在你的后端调用 `searchWeb`，并把结果作为工具结果返回。循环流程与其他函数工具相同。参见[函数工具](/docs/gateway/api/chat-completions#函数工具)。
 
 ```ts title="lib/search-web-tool.ts"
 export const searchWebTool = {

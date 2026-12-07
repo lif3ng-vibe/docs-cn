@@ -1,50 +1,50 @@
 ---
-title: "SaaS 2.0: Beyond the Chatbar"
-seoTitle: "Generative UI for SaaS: beyond the chat bar"
-description: "Generative UI for SaaS means the agent composes the product's interface for each user instead of answering in a chat bar. Linear, PostHog and Attio replaced their homepages with chat bars and people hated it. Here is what comes next."
+title: "SaaS 2.0：超越聊天框"
+seoTitle: "面向 SaaS 的生成式 UI：超越聊天框"
+description: "面向 SaaS 的生成式 UI（generative UI）意味着智能体为每位用户组装产品界面，而不是在聊天框里回答问题。Linear、PostHog 和 Attio 把首页换成了聊天框，人们并不买账。接下来会怎样。"
 author: Rabi Guha
 date: 2026-04-07
 ---
 
-A tweet I posted last week hit a nerve.
+我上周发的一条推文戳中了很多人的神经。
 
 <TweetEmbed id="https://x.com/rabi_guha/status/2040082295563169852" />
 
-Linear, PostHog, Attio — three of the most design-forward SaaS products out there — all quietly replaced their homepage with a chat bar. I pointed it out. More than a million people saw it. And the reaction was loud. CEOs had to publicly defend their decisions, stones were hurled every which way.
+Linear、PostHog、Attio——市面上最具设计感的三款 SaaS 产品——都悄悄把首页换成了聊天框。我指了出来，超过 100 万人看到了这条推文，反响异常激烈。CEO 们不得不公开为自己的决定辩护，各方口诛笔伐。
 
-While some seemed excited, most were visibly annoyed. Safe to say — people don't love it, **yet**.
+虽然有些人显得很兴奋，但大多数人都明显感到不快。可以说——大家并不喜欢它，**至少现在还不**。
 
-## But this isn't really a design trend
+## 但这其实不是设计潮流
 
-It's an admission that an agentic loop is more powerful than any predefined endpoint.
+它承认了一个事实：智能体循环（agentic loop）比任何预先定义好的接口端点都更强大。
 
-Traditional backends are rigid. Every action maps to a specific API call, every view is a hardcoded query, every workflow is a predefined sequence. You want a new view of your data? Someone has to build it first.
+传统后端是僵硬的：每个操作都对应一个特定的 API 调用，每个视图都是写死的查询，每个工作流都是预先定义的序列。想要一种新的数据视图？得先有人把它开发出来。
 
-An agentic loop reasons across all your data, all your APIs, all your context. It chains together what used to take 5 clicks, 3 filters, and a saved view. The ceiling of what a user can do is no longer limited by what a product team shipped — it's only limited by what the agent can figure out.
+智能体循环会对你的所有数据、所有 API、所有上下文进行推理。它能把过去需要 5 次点击、3 个筛选器和一个保存视图才能完成的事情串联起来。用户能做的事，上限不再取决于产品团队发布了什么——而只取决于智能体能想出什么。
 
-## Chat is a compromise
+## 聊天是一种妥协
 
-Until we figure out the ideal UX for an agentic loop, we are left with text-in, text-out chatbars. It's not ideal — you lose visual density, spatial reasoning, direct manipulation — everything that made traditional UI powerful in the first place. It's like replacing Google Maps with a guy giving you turn-by-turn over the phone.
+在为智能体循环找到理想 UX 之前，我们只能用文本进、文本出的聊天框。这并不理想——你失去了视觉密度、空间推理和直接操作，而这些正是传统 UI 强大的根本。就好比把 Google Maps 换成一个在电话里给你逐段指路的人。
 
-The frustration is valid. But (I think) it's aimed at the delivery mechanism, not the thing being delivered.
+这种不满是合理的。但（我认为）它针对的是交付机制，而不是被交付的东西本身。
 
-## Evolution of the Agentic Interface
+## 智能体界面的演进
 
-### Stage 1: Text
+### 第一阶段：文本
 
-Plain text responses. Markdown at best. This is where most agentic products live today. You ask a question, you get a wall of text back.
+纯文本回复，顶多带点 Markdown。如今大多数智能体产品都停在这一步：你提一个问题，得到一大段文字。
 
-![Text-only agent chat: terminal-style interface configuring a default model](/docs/blogs/step1-text.jpeg)
+![纯文本智能体聊天：用终端风格界面配置默认模型](/docs/blogs/step1-text.jpeg)
 
-### Stage 2: Inline Generative UI
+### 第二阶段：内联生成式 UI
 
-Still chat, but the agent responds with real components — forms, charts, tables, interactive elements.
+仍然是聊天，但智能体会用真实组件来回应——表单、图表、表格、交互元素。
 
-![Inline generative UI in chat: structured recipe card with images and controls](/docs/blogs/step2-inline-genui.jpeg)
+![聊天中的内联生成式 UI：带图片和控件的结构化食谱卡片](/docs/blogs/step2-inline-genui.jpeg)
 
-### Stage 3: Chat as a builder
+### 第三阶段：聊天作为构建器
 
-The agent doesn't just answer questions, it creates persistent views. "Build me a Q3 pipeline dashboard" and it does. The output outlives the conversation.
+智能体不只是回答问题，它还创建持久化的视图。一句“帮我做一个 Q3 销售管线仪表盘”，它就真的做出来。产出比会话本身活得更久。
 
 <LazyVideo
   src="/docs-cn/openui/docs/blogs/step3-chat-as-builder.mp4"
@@ -53,32 +53,32 @@ The agent doesn't just answer questions, it creates persistent views. "Build me 
   className="w-full max-w-3xl rounded-xl border border-fd-border my-6"
 />
 
-### Stage 4: Embedded Agentic SDK
+### 第四阶段：嵌入式智能体 SDK
 
-Generative UI embedded directly in the product. The agent composes the interface itself, personalized to each user. Software that builds itself around the way you work.
+生成式 UI 直接嵌入产品之中。智能体自行组装界面，并为每位用户做个性化。软件围绕你的工作方式自我构建。
 
-Chat becomes the escape hatch. You interact with the generated UI directly, and only drop into chat when you need something the current interface doesn't cover.
+聊天退居为应急出口。你直接与生成的 UI 交互，只有当当前界面覆盖不了你的需求时，才退回聊天。
 
 <TweetEmbed id="https://x.com/t_blom/status/2035810283193532873" />
 
-Something like this — except that the best changes might not need to go through a manual step.
+类似这样——只不过最好的改动或许根本不需要经过手动这一步。
 
-## But it still has a problem
+## 但它仍有一个问题
 
-This progression has a trap. Every stage starts with the same problem — a blank text box.
+这条演进路径里藏着一个陷阱：每个阶段都以同一个问题开场——一个空白的文本框。
 
-Day zero. You open the product. No context, no guidance, just a blinking cursor waiting for you to know what to ask. This is the onboarding problem all over again, except worse. Traditional SaaS solved this with default dashboards, guided tours, templates. Chat throws all of that away.
+第 0 天。你打开产品，没有上下文，没有引导，只有一个闪烁的光标，等着你想到该问什么。这是新手引导（onboarding）问题的重演，甚至更糟。传统 SaaS 用默认仪表盘、引导式教程和模板解决了这个问题，而聊天把这一切全部抛弃。
 
-Generative UI flips this. The agent already has context — your role, your data, your patterns. Day zero isn't blank. It's contextual nudges, links to commonly used views for someone "like you", a notification center of things that need attention, pre-composed dashboards that adapt as you use the product.
+生成式 UI 把这一点翻转了过来。智能体早已掌握上下文——你的角色、你的数据、你的使用模式。第 0 天不再是一片空白：它是贴合情境的轻推，是给“和你类似的人”的常用视图链接，是一个汇集待关注事项的通知中心，是随你使用产品而不断调整的预组装仪表盘。
 
-The agent doesn't wait for a prompt. It generates a starting point and evolves from there.
+智能体不会干等你输入提示词。它先生成一个起点，再从这里持续演化。
 
-## What it takes to get there
+## 要走到那一步需要什么
 
-Three things: reproducibility, consistency, and latency. The interface needs to be predictable, the output needs to match your software, your design system, and it all needs to happen fast enough to feel like a real app.
+三件事：可复现性、一致性，以及延迟。界面必须可预测，输出必须与你的软件、你的设计系统相匹配，而且这一切必须快到让你感觉这是一个真正的应用。
 
-For this to become a reality we need a basic level of abstraction beyond text.
+要让这一点成为现实，我们需要一层超越文本的基础抽象。
 
-For agents to do Generative UI, <abbr title="Large Language Models">LLMs</abbr> need to output UI operations — not just text.
+要让智能体做出生成式 UI，<abbr title="Large Language Models">LLMs</abbr> 需要输出的不只是文本，还有 UI 操作。
 
-This abstraction between LLMs & UI is why we built [openui.com](https://openui.com), so that we can fall in love with software once again. Try it out, fork it, make it your own.
+LLM 与 UI 之间的这层抽象，正是我们构建 [openui.com](https://openui.com) 的原因——希望我们能重新爱上软件。去试试吧，fork 它，把它变成你自己的。

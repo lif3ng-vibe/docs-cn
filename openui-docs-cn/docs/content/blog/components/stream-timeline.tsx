@@ -81,34 +81,34 @@ export function StreamTimeline() {
   const imagesDone = IMAGES.filter((img) => img.start + img.duration <= t).length;
 
   const stats = [
-    { kind: "full", value: count(FULL, t), label: "Structure changed" },
-    { kind: "constants", value: count(CONSTANTS, t), label: "Only text grew" },
-    { kind: "unchanged", value: count(UNCHANGED, t), label: "Inside an unfinished tag" },
-    { kind: "image", value: imagesDone, label: "Image results" },
+    { kind: "full", value: count(FULL, t), label: "结构变化" },
+    { kind: "constants", value: count(CONSTANTS, t), label: "仅文本增长" },
+    { kind: "unchanged", value: count(UNCHANGED, t), label: "在未完成的标签内" },
+    { kind: "image", value: imagesDone, label: "图片结果" },
   ];
 
   return (
     <figure
       ref={ref}
       className={`${styles.card} not-prose`}
-      aria-label="Timeline of one streamed response: text streams for 18.7 seconds, with 52 structure updates, 14 text-only updates, 10 updates inside an unfinished tag, and five image searches that each resolve in 1.4 to 1.7 seconds."
+      aria-label="一条流式响应的时间线：文本流式传输 18.7 秒，其间有 52 次结构更新、14 次仅文本更新、10 次发生在未完成标签内的更新，以及 5 次各在 1.4 至 1.7 秒内解析完成的图片搜索。"
     >
       <div className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>Captured stream</p>
-          <p className={styles.title}>One streamed response, update by update</p>
+          <p className={styles.eyebrow}>捕获的流</p>
+          <p className={styles.title}>一条流式响应，逐次更新</p>
           <p className={styles.subtitle}>
-            6,341 characters · 84 updates · text streamed for 18.7 s
+            6,341 字符 · 84 次更新 · 文本流式传输 18.7 秒
           </p>
         </div>
         <button
           type="button"
           className={styles.control}
           onClick={playing ? stop : play}
-          aria-label={playing ? "Stop replay" : "Replay the stream"}
+          aria-label={playing ? "停止重放" : "重放这条流"}
         >
           {playing ? <PauseIcon /> : <ReplayIcon />}
-          {playing ? "Stop" : "Replay"}
+          {playing ? "停止" : "重放"}
         </button>
       </div>
 
@@ -126,12 +126,12 @@ export function StreamTimeline() {
 
       <div className={styles.chart}>
         {[
-          ["Setup", 1],
-          ["Reasoning", 2],
-          ["Raw text", 3],
-          ["Compiled UI", 4],
-          ["Images", 5],
-          ["Finish", 6],
+          ["准备", 1],
+          ["推理", 2],
+          ["原始文本", 3],
+          ["编译后的 UI", 4],
+          ["图片", 5],
+          ["完成", 6],
         ].map(([label, row]) => (
           <span key={label} className={styles.laneLabel} style={{ gridRow: row }}>
             {label}
@@ -242,12 +242,12 @@ export function StreamTimeline() {
           ))}
           {t >= FINISH[0] && (
             <span className={styles.finishLabel} style={{ left: pct(FINISH[0]) }}>
-              last token
+              最后一个 token
             </span>
           )}
           {t >= FINISH[2] && (
             <span className={styles.finishLabel} style={{ left: pct(FINISH[2]) }}>
-              closed
+              已关闭
             </span>
           )}
         </div>
@@ -264,19 +264,19 @@ export function StreamTimeline() {
       <div className={styles.legend}>
         <span className={styles.legendItem}>
           <span className={styles.key} data-kind="full" aria-hidden="true" />
-          Full recompile: the whole program is resent
+          完整重编译：整个程序重新发送
         </span>
         <span className={styles.legendItem}>
           <span className={styles.key} data-kind="constants" aria-hidden="true" />
-          Constants patch only
+          仅补丁常量
         </span>
         <span className={styles.legendItem}>
           <span className={styles.key} data-kind="unchanged" aria-hidden="true" />
-          No UI change
+          UI 无变化
         </span>
         <span className={styles.legendItem}>
           <span className={styles.key} data-kind="image" aria-hidden="true" />
-          Image search, tag closed to result
+          图片搜索：从标签闭合到结果
         </span>
       </div>
     </figure>

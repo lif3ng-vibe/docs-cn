@@ -25,7 +25,7 @@ const response = await dashboards.create(
 | `title`   | 简短的标题，显示在渲染器和仪表盘列表中。                                 |
 | `prompt`  | 要构建的内容：包含哪些区块、指标、图表和表格，以及各自展示哪些数据。     |
 
-第二个参数是[上下文](/docs/dashboards/authentication#the-user-id)。仪表盘归属于 `context.userId`，该用户之后可以[共享](/docs/dashboards/sharing)它。第三个参数可选，接受一个 `signal`，用于在调用等待期间将其取消。
+第二个参数是[上下文](/docs/dashboards/authentication#用户-id)。仪表盘归属于 `context.userId`，该用户之后可以[共享](/docs/dashboards/sharing)它。第三个参数可选，接受一个 `signal`，用于在调用等待期间将其取消。
 
 ## 响应
 

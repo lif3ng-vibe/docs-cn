@@ -3,7 +3,7 @@ title: 从服务端管理仪表盘
 description: 在服务端用 openui.artifacts 列出、读取、重命名、固定、共享和删除已保存的仪表盘。
 ---
 
-`openui.artifacts` 用你的 API 密钥读取、修改和共享已保存的仪表盘。适用于没有浏览器的场景，例如服务端路由、后台任务或管理工具。智能体的工具则应使用 [`dashboards.get()`](/docs/dashboards/add-to-your-agent#add-the-get-tool)，它始终以登录用户的身份读取。
+`openui.artifacts` 用你的 API 密钥读取、修改和共享已保存的仪表盘。适用于没有浏览器的场景，例如服务端路由、后台任务或管理工具。智能体的工具则应使用 [`dashboards.get()`](/docs/dashboards/add-to-your-agent#添加-get-工具)，它始终以登录用户的身份读取。
 
 ```ts title="app/api/dashboards/route.ts"
 import { openui } from "@/lib/openui";
@@ -34,7 +34,7 @@ export async function GET(request: Request) {
 传入 `userId` 时，还要像其前端令牌那样传该用户的 `groupIds`，这样共享给其所在组的仪表盘也会被算入。客户端还会带上自己的 `appId`，因此调用始终限定在该用户的应用内，与前端令牌一致。
 
 <Callout type="warn">
-  和[用户 id](/docs/dashboards/authentication#the-user-id) 一节一样，`userId` 要从会话中获取。
+  和[用户 id](/docs/dashboards/authentication#用户-id) 一节一样，`userId` 要从会话中获取。
   绝不要转发来自浏览器查询串或请求体的用户 id，否则任何人都能读到其他用户的仪表盘。用户 id
   会出现在请求 URL 和日志中，因此请使用无意义的 id，不要用邮箱。
 </Callout>

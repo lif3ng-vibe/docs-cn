@@ -24,14 +24,14 @@ export function SliderInteraction() {
   return (
     <figure
       className={`${styles.card} not-prose`}
-      aria-label="Interactive illustration: moving the slider sends a callback to the sandboxed worker, which updates state and sends UI operations back to the page. No model call is made."
+      aria-label="交互示意：拖动滑块会向沙箱化的 worker 发送一个回调，worker 更新状态并把 UI 操作发回页面。全程没有模型调用。"
     >
       <div className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>Local interaction</p>
-          <p className={styles.title}>What happens when you move the slider</p>
+          <p className={styles.eyebrow}>本地交互</p>
+          <p className={styles.title}>拖动滑块时会发生什么</p>
           <p className={styles.subtitle}>
-            Drag it. The worker updates state and sends back operations, without calling the model.
+            拖动它。worker 更新状态并送回操作，不调用模型。
           </p>
         </div>
       </div>
@@ -39,11 +39,11 @@ export function SliderInteraction() {
       <div className={styles.flow}>
         <section className={styles.stage}>
           <div className={styles.stageHead}>
-            <span className={styles.stageLabel}>ChatGPT page</span>
-            <span className={styles.badge}>Native renderer</span>
+            <span className={styles.stageLabel}>ChatGPT 页面</span>
+            <span className={styles.badge}>原生渲染器</span>
           </div>
           <div className={styles.widget}>
-            <span className={styles.widgetTitle}>Team plan estimate</span>
+            <span className={styles.widgetTitle}>团队方案估价</span>
             <span className={styles.widgetPrice}>
               <span key={price} className={styles.flash}>
                 {fmt(price)}
@@ -51,7 +51,7 @@ export function SliderInteraction() {
               <span className={styles.widgetUnit}>/mo</span>
             </span>
             <label className={styles.widgetSeats} htmlFor="seat-slider">
-              {seats} {seats === 1 ? "seat" : "seats"}
+              {seats} 个席位
             </label>
             <input
               id="seat-slider"
@@ -69,7 +69,7 @@ export function SliderInteraction() {
         <div className={styles.wires} aria-hidden="true">
           <div className={styles.wire} data-dir="out">
             <span className={styles.wireLabel}>
-              callback <span className={styles.mono}>fn#1({seats})</span>
+              回调 <span className={styles.mono}>fn#1({seats})</span>
             </span>
             <span className={styles.wireLine}>
               <span key={`out-${interactions}`} className={styles.pulse} />
@@ -79,18 +79,18 @@ export function SliderInteraction() {
             <span className={styles.wireLine}>
               <span key={`back-${interactions}`} className={styles.pulse} />
             </span>
-            <span className={styles.wireLabel}>UI operations</span>
+            <span className={styles.wireLabel}>UI 操作</span>
           </div>
         </div>
 
         <section className={styles.stage}>
           <div className={styles.stageHead}>
-            <span className={styles.stageLabel}>Sandboxed worker</span>
-            <span className={styles.badge}>Runs the program</span>
+            <span className={styles.stageLabel}>沙箱化 worker</span>
+            <span className={styles.badge}>运行程序</span>
           </div>
           <div className={styles.worker} key={interactions}>
             <div className={styles.workerBlock}>
-              <span className={styles.workerHeading}>State</span>
+              <span className={styles.workerHeading}>状态</span>
               <code className={styles.workerLine}>
                 <span className={styles["tok-tag"]}>setSeats</span>({seats})
               </code>
@@ -102,11 +102,11 @@ export function SliderInteraction() {
               </code>
             </div>
             <div className={styles.workerBlock}>
-              <span className={styles.workerHeading}>Then</span>
-              <span className={styles.workerText}>Re-renders the component</span>
-              <span className={styles.workerText}>Compares the new tree with the previous one</span>
+              <span className={styles.workerHeading}>随后</span>
+              <span className={styles.workerText}>重新渲染组件</span>
+              <span className={styles.workerText}>把新树与前一棵树比较</span>
               <span className={styles.workerText}>
-                Returns the differences as update operations
+                把差异作为更新操作返回
               </span>
             </div>
           </div>
@@ -115,10 +115,10 @@ export function SliderInteraction() {
 
       <div className={styles.counters}>
         <span>
-          Interactions <strong>{interactions}</strong>
+          交互次数 <strong>{interactions}</strong>
         </span>
         <span>
-          Model calls <strong data-tone="accent">0</strong>
+          模型调用 <strong data-tone="accent">0</strong>
         </span>
       </div>
     </figure>

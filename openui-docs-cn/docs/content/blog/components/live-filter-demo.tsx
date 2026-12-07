@@ -62,9 +62,9 @@ const toolProvider = {
 // ─── Pre-played tool-loop conversation (left panel) ──────────────────────────
 
 const LOOP_TURNS = [
-  { user: "Show daily revenue by region for the last 7 days.", days: 7 },
-  { user: "Change it to 30 days.", days: 30 },
-  { user: "Now show 90 days.", days: 90 },
+  { user: "按地区展示最近 7 天的每日收入。", days: 7 },
+  { user: "改成 30 天。", days: 30 },
+  { user: "现在看 90 天。", days: 90 },
 ];
 
 // Token figures mirror the article's worked example: ~10k per tool-loop turn
@@ -131,8 +131,8 @@ export const LiveFilterDemo = () => {
         `}</style>
         {/* Tool-calling loop: the same three date changes, each a full model round trip */}
         <Panel
-          title="Tool-calling loop"
-          metric={`~${LOOP_TURNS.length * 10}k tokens · ~30s`}
+          title="工具调用循环"
+          metric={`~${LOOP_TURNS.length * 10}k Token · ~30s`}
           metricClass="text-red-700"
         >
           {LOOP_TURNS.map((turn, i) => {
@@ -144,7 +144,7 @@ export const LiveFilterDemo = () => {
                 <div className="flex flex-col items-start gap-1">
                   <div className={ASSISTANT_BUBBLE}>
                     <p>
-                      Over the last {turn.days} days, total revenue was {fmt(total)}. By region:
+                      最近 {turn.days} 天的总收入是 {fmt(total)}。按地区：
                     </p>
                     <ul className="mt-1.5 space-y-0.5">
                       {rows.map((r) => (
@@ -154,7 +154,7 @@ export const LiveFilterDemo = () => {
                       ))}
                     </ul>
                   </div>
-                  <span className={TOKEN_NOTE}>~10k tokens</span>
+                  <span className={TOKEN_NOTE}>~10k Token</span>
                 </div>
               </div>
             );
@@ -162,8 +162,8 @@ export const LiveFilterDemo = () => {
         </Panel>
 
         {/* Generative UI: one model call, then the dropdown re-queries for free */}
-        <Panel title="Generative UI" metric="~3.5k tokens · ~3s" metricClass="text-emerald-700">
-          <div className={USER_BUBBLE}>Show daily revenue by region for the last 7 days.</div>
+        <Panel title="生成式 UI" metric="~3.5k Token · ~3s" metricClass="text-emerald-700">
+          <div className={USER_BUBBLE}>按地区展示最近 7 天的每日收入。</div>
           <div className="flex flex-col items-start gap-1">
             {/* 0.8 (panel) × 0.875 ≈ 0.7 effective */}
             <div
@@ -178,7 +178,7 @@ export const LiveFilterDemo = () => {
               />
             </div>
             <span className={TOKEN_NOTE}>
-              ~3.5k tokens, once · filter changes: 0 tokens, ~100ms each
+              ~3.5k Token（一次性）· 筛选变更：0 Token，每次约 100ms
             </span>
           </div>
         </Panel>
