@@ -1,52 +1,52 @@
-# Troubleshooting
+# 故障排查
 
-Start with the machine, model and permission setting involved in the failed action.
+从失败操作涉及的机器、模型和权限设置入手。
 
-Avoid repeatedly sending a request when an earlier action may already have completed. Read the activity, check the resulting file or service state, and resolve uncertainty before retrying an action that changes something.
+当前面的操作可能已经完成时，不要反复发送请求。先查看活动记录，检查由此产生的文件或服务状态，弄清不确定之处，再重试任何会改变状态的操作。
 
-## Can't send or the model fails
+## 无法发送或模型出错
 
-- Open **Settings → Models & Keys** and test the provider. Check account access, model ID and any upstream error.
-- Select a connected model in the composer.
-- For a custom endpoint, test a short reply and a tool call; text-only compatibility isn't enough for agent tasks.
-- For a remote conversation, check the providers on the remote machine.
+- 打开 **设置 → 模型与密钥**（Settings → Models & Keys）并测试该提供商。检查账户访问、模型 ID 以及任何上游报错。
+- 在消息输入框（composer）中选择一个已连接的模型。
+- 对于自定义端点，请测试一条简短回复和一个工具调用；仅支持文本的兼容性不足以完成智能体任务。
+- 对于远程对话，请检查远程机器上的提供商。
 
-An authentication failure is different from a rate limit or a model-response error. Don't paste a key into chat to diagnose it. See [Connect a model](models.md).
+身份验证失败与速率限制或模型响应错误是不同的问题。不要为了诊断而把密钥粘贴到聊天中。参见[连接模型](models.md)。
 
-## Files can't be read or written
+## 文件无法读取或写入
 
-Check the conversation's **Access** section, the actual file path and read/write grant. A ZIP must be extracted before its contents behave like a normal folder.
+检查对话的 **访问权限**（Access）部分、实际的文件路径以及读写授权。ZIP 压缩包必须先解压，其中的内容才能像普通文件夹一样使用。
 
-On a remote machine, paths refer to that machine. In a sandbox, check the session's folder grants and toolchain configuration. If writing is blocked, check that you aren't in Discuss or Plan mode. See [Conversations and files](sessions-files.md).
+在远程机器上，路径指的是那台机器。在沙盒中，请检查会话的文件夹授权与工具链配置。如果写入被拒绝，请检查你是否处于讨论（Discuss）或规划（Plan）模式。参见[对话与文件](sessions-files.md)。
 
-## The agent is waiting
+## 智能体正在等待
 
-Look for an approval card, a question or an Inbox item. Auto-approve can still escalate to a human. A task waiting on a decision has not necessarily hung.
+查找审批卡片、提问或收件箱（Inbox）条目。自动批准仍可能把操作升级给人工处理。等待决策的任务并不一定已经卡住。
 
-For a long command, inspect its reported status and output before starting another copy. For an offline machine, wait for the connection to return before assuming a tool failed or completed.
+对于运行时间较长的命令，请先查看它已报告的状态与输出，再启动另一个副本。对于离线的机器，请先等待连接恢复，再断定某个工具是失败还是已经完成。
 
-## A remote machine won't connect
+## 远程机器无法连接
 
-Check the controller address and port shown by the app, the SSH tunnel or private-network route, and the machine service. An expired join command needs a fresh enrollment window, not reuse of the old token.
+检查应用显示的控制器地址与端口、SSH 隧道或私有网络路由，以及机器侧的服务。加入命令（join command）过期后，需要重新开启一个注册（enrollment）窗口，而不是复用旧的 token。
 
-If the remote agent starts but cannot call a model, check its own key deployment and provider configuration. If a protocol error appears, update the older side to a compatible build. See [Remote machine setup](machines.md).
+如果远程智能体已经启动却无法调用模型，请检查其自身的密钥部署与提供商配置。如果出现协议错误，请把较旧的一侧更新到兼容的版本。参见[远程机器设置](machines.md)。
 
-## A sandbox blocks work
+## 沙盒阻碍了工作
 
-Read the named prerequisite, folder or host in the error. Confirm that the runtime is running and start a new conversation after setup changes. Add narrowly scoped access for the task rather than disabling the sandbox as the first response.
+阅读报错中指名的前提条件、文件夹或主机。确认运行时（runtime）正在运行，并在设置变更后开启新对话。请为该任务添加范围收窄的访问权限，而不是把禁用沙盒当作第一反应。
 
-OpenShell image pulls need network access and disk space. Native sandbox tools may need a shared toolchain or login that an ordinary Terminal already has. See [Sandboxing](sandbox.md).
+OpenShell 镜像拉取需要网络访问和磁盘空间。原生沙盒工具可能需要共享的工具链或登录，而普通 Terminal 通常已经具备这些。参见[沙盒](sandbox.md)。
 
-## Voice input isn't ready
+## 语音输入未就绪
 
-Check **Settings → Voice input**, device compatibility, microphone permission and the model's verification status. Use **Repair** for a failed model verification. See [Voice and transcription](voice.md).
+检查 **设置 → 语音输入**（Settings → Voice input）、设备兼容性、麦克风权限以及模型的验证状态。模型验证失败时，请使用 **修复**（Repair）。参见[语音与转写](voice.md)。
 
-## Update the app
+## 更新应用
 
-Use **Settings → General → Check for updates** when available. Save work and review what will restart before installing. A current source feature may not yet exist in the installed build; don't use instructions for a button that isn't present without checking its availability.
+如果该功能可用，请使用 **设置 → 通用 → 检查更新**（Settings → General → Check for updates）。安装前请保存工作，并查看哪些内容会随重启而受影响。当前源代码中的功能可能尚未出现在已安装的版本里；如果说明里提到的按钮并不存在，请先核实它是否可用，再照做。
 
-## Report a problem
+## 报告问题
 
-Include your operating system, app version, selected coworker, local or remote machine, model/provider, sandbox mode and the steps that reproduce the failure. Add the relevant error and what you expected to happen.
+请附上你的操作系统、应用版本、所选的协作者（coworker）、本地或远程机器、模型/提供商、沙盒模式，以及能复现故障的操作步骤。同时附上相关报错，以及你期望发生的结果。
 
-Use a small synthetic example when possible. Redact credentials, enrollment links, private prompts and document contents before attaching screenshots or logs. Report issues in the [OpenWorker repository](https://github.com/andrewyng/openworker/issues).
+在可能的情况下，请使用一个小的合成示例。在附上截图或日志之前，先抹除凭据、注册链接、私密提示词和文档内容。请在 [OpenWorker 仓库](https://github.com/andrewyng/openworker/issues)中报告问题。

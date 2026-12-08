@@ -1,45 +1,45 @@
-# Privacy and stored data
+# 隐私与数据存储
 
-Understand where your work lives and which services receive it.
+了解你的工作内容存放在哪里，以及哪些服务会收到它。
 
-OpenWorker is local-first, but a workflow can still use cloud models, connected accounts, remote machines or third-party tool servers. The choices you make determine those data paths.
+OpenWorker 遵循本地优先（local-first）原则，但工作流仍可能使用云模型、已连接的账号、远程机器或第三方工具服务器。你所做的选择决定了这些数据路径。
 
-## Where information goes
+## 信息的去向
 
-| Information | Location or destination |
+| 信息 | 存放位置或去向 |
 |---|---|
-| Local conversations and working files | Stored on the computer running those sessions |
-| Model context | Sent to the selected model provider or model server, including relevant messages, attachments and tool results |
-| Connector requests | Sent to the connected service using its configured account |
-| Dictation audio | Processed locally by the native transcription engine; the recording is held in memory for the operation |
-| Transcribed text after you send it | Part of the conversation and its model context |
-| Remote conversations and outputs | Stored on the joined machine; the Desktop App may keep a read-only cache of viewed history |
-| Optional external recordings or telemetry | Sent to an export destination only when configured; review its content-capture settings |
+| 本地对话与工作文件 | 存储在运行这些会话的计算机上 |
+| 模型上下文 | 发送至所选的模型提供商或模型服务器，包括相关消息、附件与工具结果 |
+| 连接器请求 | 使用其已配置的账号发送至所连接的服务 |
+| 听写音频 | 由原生转写引擎在本地处理；录音仅在该操作期间保存在内存中 |
+| 发送后的转写文本 | 成为对话及其模型上下文的一部分 |
+| 远程对话与输出 | 存储在所加入的机器上；桌面应用（Desktop App）可能会对已查看的历史保留一份只读缓存 |
+| 可选的外部录制或遥测数据 | 仅在完成配置后才会发送至导出目的地；请检查其内容采集设置 |
 
-Using a local model does not turn off connectors or shell networking. Using local transcription does not stop the resulting message from going to a cloud model when you send it.
+使用本地模型并不会关闭连接器或 shell 的网络访问。使用本地转写也不会阻止你发送后的消息进入云模型。
 
-## Credentials and account connections
+## 凭据与账号连接
 
-Provider and connector credentials are managed through the app's local configuration and secret storage. Keep them out of prompts, screenshots and reports. Supported browser sign-ins may use OpenWorker's cloud service to broker an authorization flow; manual credential setup is available for supported integrations.
+提供商与连接器的凭据通过应用的本地配置和密钥存储进行管理。请不要把它们放进提示词、截图或报告中。受支持的浏览器登录可能会使用 OpenWorker 的云服务来代为完成授权流程；对于受支持的集成，也可以手动设置凭据。
 
-Deploying a key to a remote machine gives that machine its own copy. Encryption in transit to the machine does not mean the machine cannot use the credential after receiving it. Rotate or revoke it at the provider if the machine is no longer trusted.
+将某个密钥部署到远程机器上，会让该机器拥有自己的一份副本。传往机器过程中的加密并不意味着机器在收到凭据之后无法使用它。如果不再信任这台机器，请在提供商处轮换或吊销该凭据。
 
-Removing a connection from one machine need not revoke it at the provider or delete copies held elsewhere. Review the provider's own access controls too.
+从一台机器上移除某个连接，未必会在提供商处吊销它，也未必会删除存放在其他地方的副本。请同时检查提供商自身的访问控制。
 
-## Share files deliberately
+## 谨慎共享文件
 
-Give access to a task-specific folder. A shared file can be read into model context, even when you marked it read-only. Read-only controls modification; it is not a confidentiality setting.
+请只授予面向具体任务的文件夹的访问权限。共享出去的文件可能被读入模型上下文，即使你已将其标记为只读也是如此。只读限制的是修改，并不是一项保密设置。
 
-Sandboxes limit supported tool execution. The model loop and connectors operate outside them, and explicitly shared command-line credentials may be available inside. See [Sandboxing](sandbox.md).
+沙盒限制的是受支持的工具执行。模型循环与连接器在沙盒之外运行，而显式共享的命令行凭据在沙盒内可能仍然可用。参见[沙盒](sandbox.md)。
 
-## Memory, recordings and exports
+## 记忆、录制与导出
 
-Review saved preferences in **Settings → Memory** and remove details you don't want reused. Existing open conversations can still contain earlier context after a saved memory is changed.
+请在**设置 → 记忆**（Settings → Memory）中检查已保存的偏好设置，并移除你不希望被再次使用的细节。已保存的记忆被修改后，仍在进行中的现有对话可能依然包含较早的上下文。
 
-If your build exposes observability or recording export, review the selected machine, destination and included fields before enabling it. Messages, tool inputs/outputs and names can contain sensitive content. Exporting a recording creates another copy governed by the destination's retention and access policies.
+如果你的构建版本提供了可观测性或录制导出功能，请在启用之前检查所选的机器、目的地以及所包含的字段。消息、工具输入/输出与名称都可能包含敏感内容。导出一段录制内容会额外创建一份副本，该副本受目的地的保留与访问策略约束。
 
-## Before sharing diagnostics
+## 分享诊断信息之前
 
-Remove API keys, join links, private document contents, account identifiers and sensitive paths. Logs and transcripts can include tool arguments, provider error details and file excerpts. A masked credential field does not imply the rest of an exported conversation has been redacted.
+请移除 API 密钥、加入链接、私密文档内容、账号标识符以及敏感路径。日志与对话记录可能包含工具参数、提供商错误详情和文件摘录。某个凭据字段被遮蔽，并不代表导出对话的其余内容也已经过脱敏处理。
 
-For a useful bug report, see [Troubleshooting](troubleshooting.md#report-a-problem).
+如需了解如何提交一份有用的缺陷报告，参见[故障排查](troubleshooting.md#报告问题)。

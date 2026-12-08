@@ -22,7 +22,7 @@ never send it automatically. Show me the instructions before saving.
 
 技能本身不会授予任何账号、文件夹或发布权限。一项写作技能可以描述如何发送报告，但实际的发送仍会遵循当前会话的授权、工具权限与审批模式。
 
-应用构建技能（app-building skill）是面向使用 [Harness SDK](https://openworker.com/docs/sdk/) 的开发者的另一套工作流。使用桌面应用（Desktop App）技能并不需要安装它。开发者可以通过 `--agent openworker` 把它安装进本应用：这会将其加入项目的 `.coworker/skills` 文件夹，或者在配合 `--global` 时加入应用自身的技能文件夹；随后它会出现在 **设置 → 技能** 中。
+应用构建技能（app-building skill）是面向使用 [Harness SDK](/docs-cn/openworker/docs/sdk/) 的开发者的另一套工作流。使用桌面应用（Desktop App）技能并不需要安装它。开发者可以通过 `--agent openworker` 把它安装进本应用：这会将其加入项目的 `.coworker/skills` 文件夹，或者在配合 `--global` 时加入应用自身的技能文件夹；随后它会出现在 **设置 → 技能** 中。
 
 ## 查看已保存的记忆
 

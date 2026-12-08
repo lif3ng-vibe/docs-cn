@@ -1,52 +1,52 @@
-# Approvals and Auto-approve
+# 审批与自动批准
 
-Choose how proposed actions are reviewed before a coworker uses its tools.
+在协作者（coworker）使用工具之前，选择拟议操作如何接受审查。
 
-Use the mode menu in the composer. **Ask for approval** is the default starting mode; check it explicitly for an existing conversation because your earlier choices and saved permissions can affect behavior.
+使用消息输入框（composer）中的模式菜单。**请求审批**（Ask for approval）是默认的起始模式；在已有对话中请显式确认当前模式，因为你之前的选择和已保存的权限可能影响行为。
 
-## Understand the modes
+## 了解各模式
 
-| Mode | How to use it |
+| 模式 | 使用方式 |
 |---|---|
-| Discuss | Read and discuss without edits or command execution. Use it to explore a request before acting. |
-| Ask for approval | Review actions that require a decision. Reads and actions already allowed by rules can run without a new card. |
-| Auto-approve | Let the automatic reviewer clear eligible actions; decisions it cannot safely clear still reach you. |
-| Bypass approvals | Skip ordinary approval prompts without a reviewer. Some protected actions still require a human; this is not the same as Auto-approve. |
+| 讨论（Discuss） | 阅读与讨论，不进行编辑或执行命令。可在动手前用来探讨请求。 |
+| 请求审批（Ask for approval） | 逐一复核需要决策的操作。读取操作以及规则已放行的操作可以直接执行，无需再弹出审批卡片。 |
+| 自动批准（Auto-approve） | 由自动审查器放行符合条件的操作；它无法稳妥判定的决定仍会交给你。 |
+| 绕过审批（Bypass approvals） | 在没有审查器的情况下跳过常规审批提示。部分受保护的操作仍需要人工处理；这与自动批准并不相同。 |
 
-Available modes depend on the build and configuration. If Plan is offered, it is for read-only investigation and a proposed plan before implementation. A mode does not grant a missing connector credential or make a sandbox-denied host reachable.
+可用模式取决于构建版本与配置。如果提供 **规划**（Plan）模式，它用于只读调研并在实施前给出拟议方案。模式不会补齐缺失的连接器凭据，也不会让被沙盒拦截的主机变得可达。
 
-## Review an approval card
+## 审阅审批卡片
 
-Check the tool, its arguments, destination and scope. A request to write a file is different from a request to execute a script; a local change is different from sending or publishing it.
+请检查工具及其参数、目标与作用范围。写入文件的请求不同于执行脚本的请求；本地修改也不同于对外发送或发布。
 
-Approve an action when it matches your task. Otherwise decline it and explain what should change. If the card offers a lasting permission, consider whether you want to allow future calls too; don't select it merely to finish one task.
+当操作符合你的任务时予以批准；否则请拒绝，并说明应当如何调整。如果卡片提供长期生效的权限，请考虑是否也想允许未来的调用；不要只是为了完成眼前任务而顺手勾选。
 
-## Enable the automatic reviewer
+## 启用自动审查器
 
-In **Settings → General**, find **Auto-approve (experimental)** and enable **Auto-approve mode**. Then choose **Auto-approve** in the conversation's mode menu. Enabling the setting makes the mode available; it does not mean every conversation has switched to it.
+打开 **设置 → 通用**（Settings → General），找到 **自动批准（实验性）**（Auto-approve (experimental)）并启用 **自动批准模式**（Auto-approve mode）。然后在对话的模式菜单中选择 **自动批准**。启用该设置只是让该模式可用，并不意味着每个对话都已切换到它。
 
 <div class="app-screenshot screenshot-auto-approve">
 
-[![General settings explains Enable Auto-approve mode and Shadow evaluation, with review-cost and permission-rule notes.](images/auto-approve.jpg)](images/auto-approve.jpg)
+[![通用设置页面，展示了启用自动批准模式与影子评估的开关，并附有审查成本与权限规则的说明。](images/auto-approve.jpg)](images/auto-approve.jpg)
 
 </div>
 
-*The reviewer is enabled on this installation. The screenshot does not imply it is enabled by default.*
+*此安装环境中审查器处于启用状态。截图并不代表它默认启用。*
 
-## How a tool call is reviewed
+## 工具调用如何接受审查
 
-Permission rules first decide whether a call is allowed, blocked or needs a decision. In Auto-approve mode, an eligible call that still needs approval can be reviewed against the task, conversation and available policy context. Clear approvals can proceed; uncertainty or escalation returns control to a human. The reviewer cannot turn a rule-level block into permission.
+权限规则首先决定一次调用是放行、拦截还是需要决策。在自动批准模式下，仍需审批且符合条件的调用可以结合任务、对话与可用的策略上下文进行审查。结论明确的审批可以继续执行；拿不准或需要上报的情况会把控制权交还给人。审查器无法把规则层面的拦截变成放行。
 
-Not every tool call needs a separate reviewer-model request. Reads or supported low-risk actions can be allowed by rules first. Model reviews add latency and model usage when they occur. The setting in the captured build uses the session model for its reviewer.
+并非每次工具调用都需要单独发起一次审查模型请求。读取操作以及受支持的低风险操作可以由规则先行放行。模型审查一旦发生，会增加延迟与模型用量。截图所示构建中的该项设置使用会话模型作为审查器。
 
-A model's verdict is a judgment, not a security guarantee. Keep the task boundaries, account permissions and [sandbox restrictions](sandbox.md) appropriate even when the reviewer is enabled.
+模型的结论只是一种判断，并非安全保证。即使审查器已启用，也要让任务边界、账户权限与[沙盒限制](sandbox.md)保持适当。
 
-## Try shadow evaluation
+## 试用影子评估
 
-**Shadow evaluation** records what the reviewer would have decided alongside your own decision without using that verdict to approve the action. It is useful for evaluating the reviewer before relying on it, and can still incur model usage.
+**影子评估**（Shadow evaluation）会记录审查器本会作出的决定，并与你自己的决定并列对比，但不会用该结论来批准操作。它适合在依赖审查器之前先评估其表现，且仍可能产生模型用量。
 
-## When you are away
+## 当你不在时
 
-Unattended work can send pending questions and approvals to the Inbox. A parked action is waiting, not approved. Remote work also needs a connection when you return to answer it.
+无人值守的工作可以把待处理的问题与审批发送到收件箱（Inbox）。被搁置的操作只是在等待，并未获得批准。远程工作同样需要一条连接，供你回来后进行处理。
 
-Review [Automations](automations.md) before expecting a scheduled task to run without interruption. Approving one action does not automatically authorize every future action or recurring run.
+在期望定时任务不被打断地运行之前，请先阅读[自动化](automations.md)。批准一次操作并不等于自动授权未来的所有操作或周期性运行。

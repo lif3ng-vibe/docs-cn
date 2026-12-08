@@ -1,93 +1,93 @@
 export const desktopNavigation = [
   {
-    "title": "Get started",
+    "title": "开始使用",
     "links": [
       [
-        "Overview",
+        "概览",
         ""
       ],
       [
-        "Your first task",
+        "你的第一个任务",
         "first-task"
       ],
       [
-        "How OpenWorker works",
+        "OpenWorker 的工作原理",
         "how-it-works"
       ]
     ]
   },
   {
-    "title": "Models and voice",
+    "title": "模型与语音",
     "links": [
       [
-        "Connect a model",
+        "连接模型",
         "models"
       ],
       [
-        "Local models",
+        "本地模型",
         "local-models"
       ],
       [
-        "Voice and transcription",
+        "语音与转写",
         "voice"
       ]
     ]
   },
   {
-    "title": "Work with coworkers",
+    "title": "与协作者协作",
     "links": [
       [
-        "Choose a coworker",
+        "选择协作者",
         "coworkers"
       ],
       [
-        "Coding coworker",
+        "编程协作者",
         "coding"
       ],
       [
-        "Conversations and files",
+        "对话与文件",
         "sessions-files"
       ],
       [
-        "Connected apps and MCP",
+        "连接应用与 MCP",
         "connectors"
       ],
       [
-        "Skills and memory",
+        "技能与记忆",
         "skills-memory"
       ],
       [
-        "Automations",
+        "自动化",
         "automations"
       ]
     ]
   },
   {
-    "title": "Security coworkers",
+    "title": "安全类协作者",
     "links": [
       [
-        "Security overview",
+        "安全概览",
         "security"
       ]
     ]
   },
   {
-    "title": "Machines and sandboxing",
+    "title": "机器与沙盒",
     "links": [
       [
-        "Add a remote machine",
+        "添加远程机器",
         "machines"
       ],
       [
-        "Choose where work runs",
+        "选择工作在哪里运行",
         "run-location"
       ],
       [
-        "Sandbox overview",
+        "沙盒概览",
         "sandbox"
       ],
       [
-        "Mac and Windows sandbox",
+        "Mac 和 Windows 沙盒",
         "native-sandbox"
       ],
       [
@@ -97,18 +97,18 @@ export const desktopNavigation = [
     ]
   },
   {
-    "title": "Control and privacy",
+    "title": "控制与隐私",
     "links": [
       [
-        "Approvals and Auto-approve",
+        "审批与自动批准",
         "approvals"
       ],
       [
-        "Privacy and stored data",
+        "隐私与数据存储",
         "privacy"
       ],
       [
-        "Troubleshooting",
+        "故障排查",
         "troubleshooting"
       ]
     ]

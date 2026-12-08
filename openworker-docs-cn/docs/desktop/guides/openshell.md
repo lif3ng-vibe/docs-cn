@@ -1,41 +1,41 @@
-# NVIDIA OpenShell integration
+# NVIDIA OpenShell 集成
 
-Run supported agent commands and file tools inside an OpenShell-managed container sandbox.
+在由 OpenShell 托管的容器沙盒中运行受支持的智能体命令与文件工具。
 
-OpenWorker keeps the agent loop, model connections and approvals outside the execution container. It sends supported tool work to a runner inside the sandbox, where filesystem and network policy apply.
+OpenWorker 会把智能体循环、模型连接与审批保留在执行容器之外，只将受支持的工具工作交给沙盒内的 runner 执行，文件系统与网络策略在该沙盒内生效。
 
-## Prepare the machine
+## 准备机器
 
-Use a supported Linux host or a Mac with a working Docker Desktop setup. The Desktop App's **Settings → Sandbox** page offers OpenShell where supported and checks the required components.
+使用受支持的 Linux 主机，或一台 Docker Desktop 环境可正常工作的 Mac。桌面应用（Desktop App）的 **设置 → 沙盒**（Settings → Sandbox）页面会在受支持的情况下提供 OpenShell 选项，并检查所需的组件。
 
-Follow the setup path supplied by your OpenWorker build. OpenShell gateway, CLI and policy formats must be compatible; don't mix releases based on an unrelated SDK deployment guide. The app's checks and the errors they report are more useful than guessing a version.
+请遵循你的 OpenWorker 构建所提供的设置路径。OpenShell 网关、CLI 与策略格式必须相互兼容，不要依据无关的 SDK 部署指南混用不同版本。应用自带的检查及其报告的错误信息，比自行猜测版本更有参考价值。
 
-On macOS, the setup may require Docker Desktop host networking and a sufficiently recent Linux kernel in Docker's VM. Enabling host networking can require a Docker restart; wait for other container work to finish first.
+在 macOS 上，设置可能需要 Docker Desktop 的主机网络（host networking）模式，以及 Docker 虚拟机中足够新的 Linux 内核。启用主机网络可能需要重启 Docker，请先等待其他容器任务完成。
 
-## Set up OpenShell
+## 设置 OpenShell
 
-1. Open **Settings → Sandbox** on the machine that will run the work.
-2. Choose OpenShell and follow its prerequisite checks and **Set up** flow.
-3. Review the setup changes and image download before continuing. Allow several gigabytes of free space for container images and sandbox storage.
-4. Choose the folders and network access needed by the task.
-5. Start a new conversation and verify the sandbox indicator.
+1. 在将要执行工作的机器上打开 **设置 → 沙盒**。
+2. 选择 OpenShell，并按其前置条件检查与 **开始设置**（Set up）流程操作。
+3. 继续之前，先确认将要进行的设置更改与镜像下载。请为容器镜像和沙盒存储预留数 GB 的可用空间。
+4. 选择任务所需的文件夹与网络访问权限。
+5. 开启一个新对话，并确认沙盒指示器显示正常。
 
-## How files and tools work
+## 文件与工具的工作方式
 
-OpenWorker makes the session's selected folders available to the tool runner with their intended read/write grants. Other host files are not automatically present. A package or server installed in an ordinary host shell is not necessarily installed inside the container.
+OpenWorker 会按各自预期的读写授权，把会话中选定的文件夹提供给工具 runner。主机上的其他文件不会自动出现在其中。在普通主机 shell 中安装的软件包或服务，未必已安装在容器内。
 
-Shell processes execute in a Linux environment. A macOS application command or Windows executable won't become a Linux program because it was available on the controller.
+shell 进程在 Linux 环境中执行。macOS 应用命令或 Windows 可执行文件，并不会因为在控制器上可用就变成 Linux 程序。
 
-Network policy restricts the container's destinations. Check the host needed by a failed Git clone, package install or web request rather than granting unrestricted internet access as the first fix.
+网络策略会限制容器可访问的目的地。当 Git 克隆、软件包安装或网页请求失败时，应先排查其所需访问的主机，而不是把无限制的互联网访问当作首选解决方案。
 
-## Approvals and connectors still apply
+## 审批与连接器仍然适用
 
-OpenShell does not replace OpenWorker's [approval reviewer](approvals.md). The app decides whether a tool action may proceed; the execution boundary restricts what the permitted command can reach.
+OpenShell 并不会取代 OpenWorker 的[审批审查机制](approvals.md)。应用决定某个工具操作能否继续执行；执行边界限制的则是获准命令所能触达的范围。
 
-Service connectors run outside the tool sandbox. Their account permissions and approval rules remain important. Don't infer that a connector is blocked merely because a shell command cannot reach the same service.
+服务连接器运行在工具沙盒之外，其账户权限与审批规则依然重要。不要因为一条 shell 命令无法访问某个服务，就推断相应的连接器也被阻断。
 
-## When setup fails
+## 设置失败时
 
-Check that the container runtime and gateway are running, the required networking is enabled and disk space is available. Follow the app's reported prerequisite failure before retrying. Avoid repeated container recreation when a host prerequisite is still missing.
+请检查容器运行时与网关是否正在运行、所需网络是否已启用，以及磁盘空间是否可用。先处理应用报告的前置条件失败项，再进行重试。在主机前置条件尚未满足时，避免反复重建容器。
 
-This page covers the Desktop App integration. Deploying a Harness SDK service cluster is a separate [developer workflow](https://openworker.com/docs/sdk/openshell/).
+本页介绍的是桌面应用集成。部署 Harness SDK 服务集群则是另一条[开发者工作流](/docs-cn/openworker/docs/sdk/openshell/)。

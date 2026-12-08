@@ -50,6 +50,6 @@ OpenWorker 在你的电脑上运行，并基于你分享的上下文开展工作
 <details>
 <summary>想构建自己的 AI 应用？</summary>
 
-本文档面向 OpenWorker Desktop 应用使用者。[OpenWorker harness SDK](https://openworker.com/docs/sdk/) 面向的是用智能体、工具和持久化会话构建自己桌面或 Web 应用的开发者。
+本文档面向 OpenWorker Desktop 应用使用者。[OpenWorker harness SDK](/docs-cn/openworker/docs/sdk/) 面向的是用智能体、工具和持久化会话构建自己桌面或 Web 应用的开发者。
 
 </details>

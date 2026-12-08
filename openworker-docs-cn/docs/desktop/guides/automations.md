@@ -32,4 +32,4 @@ app for me to review. Don't post or send it anywhere.
 
 当自动化的输入、权限或目标受众发生变化时，先把它暂停。重新启用之前，检查其保存的指令和投递目标。上周一次成功的运行，并不能证明已经变更的外部服务或凭据今天仍然可用。
 
-无人值守时如何决策，请参阅[审批与自动批准](approvals.md#when-you-are-away)。
+无人值守时如何决策，请参阅[审批与自动批准](approvals.md#当你不在时)。

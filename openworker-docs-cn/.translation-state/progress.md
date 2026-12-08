@@ -15,8 +15,8 @@
 | B2 | SDK 指南·部署（deployment/railway/edge-inspection/private-kubernetes/aws/gcp/azure） | 7 | ✅ | ca1a6b26 |
 | B3 | SDK 指南·安全治理+运维（openshell/guardrails/alignment/compliance/observability/releases/upgrades/reference/troubleshooting） | 9 | ✅ | ddd1d19b |
 | B4 | Desktop 指南·入门+模型语音（index/first-task/how-it-works/models/local-models/voice/coworkers） | 7 | ✅ | b5a5e49b |
-| B5 | Desktop 指南·协作+安全（coding/sessions-files/connectors/skills-memory/automations/security/machines/run-location/sandbox/native-sandbox） | 10 | ✅ | 本批 |
-| B6 | Desktop 指南·收尾（openshell/approvals/privacy/troubleshooting）+ 侧边栏导航标签（navigation.mjs + desktop-navigation.mjs） | 4+nav | ⬜ | |
+| B5 | Desktop 指南·协作+安全（coding/sessions-files/connectors/skills-memory/automations/security/machines/run-location/sandbox/native-sandbox） | 10 | ✅ | 6175c16d |
+| B6 | Desktop 指南·收尾（openshell/approvals/privacy/troubleshooting）+ 侧边栏导航标签（navigation.mjs + desktop-navigation.mjs）+ 跨产品绝对内链改镜像路径 + verify-built 同胞树豁免 | 4+nav | ✅ | 本批 |
 | B7 | UI 文案中文化（StudioDocs.astro/SourceDrawer.astro/404.astro/src/scripts/*.ts/render-guide.mjs/product.mjs label/lang/字体 CJK fallback/测试适配） | — | ✅ 布局+脚本+字体完成（导航标签随 B6） | 待填 |
 | B8 | 营销页就地翻译（marketing/index.html + desktop/index.html）+ 残留扫描 | 2 | ⬜（路径改写已前置完成：assets 相对化+docs 链接前缀+法务页指回源站） | |
 | B9 | 全站终检（构建+锚点+残留+CJK 粗体闭合+**渲染产物扫字面 \*\***）+ README | — | ⬜ | |
@@ -24,7 +24,7 @@
 
 ## 阶段
 
-- 当前阶段：A（SDK 26/26 ✅ + Desktop 17/21 ✅；仅剩 B6 的 openshell/approvals/privacy/troubleshooting 4 篇 + 导航标签）
+- 当前阶段：A（docs 侧 47/47 全部完成：SDK 26 + Desktop 21，双产品 verify-built 全绿、13 测试全绿；剩 B8 营销页）
 - 锚点专项：sessions.md 页内锚点已重算；跨页 fragment 已按映射统一 resolver 改写（tools/sessions/index 旧值清零）；StudioDocs「Build with AI」按钮锚点已随标题改（#用你的编程智能体构建）；coding agent 统一译「编程智能体」（desktop/server 分歧已并轨）。dist 现存 fragment 失败仅剩未译页（alignment 等）指向已译锚点——属批次间中途态，B3 翻译时按映射清零，verify-built 终检兜底
 - GLOSSARY：初版已建（B0），终检补充批次待回写
 - 锚点回修：全 docs 仅 sessions.md 一处页内锚点链接（#tool-changes-and-saved-sessions），随 B1 译时重算；锚点映射逐文件落 .anchor-maps/
@@ -37,8 +37,9 @@
 - B3（docs/harness/guides/）：openshell、guardrails、alignment、compliance、observability、releases、upgrades、reference、troubleshooting（锚点映射在 .anchor-maps/b3/）
 - B4（docs/desktop/guides/）：index、first-task、how-it-works、models、local-models、voice、coworkers（锚点映射在 .anchor-maps/b4/）
 - B5（docs/desktop/guides/）：coding、sessions-files、connectors、skills-memory、automations、security、machines、run-location、sandbox、native-sandbox（锚点映射在 .anchor-maps/b5/；machines→connectors、sandbox/coding→native-sandbox 跨页 fragment 已互改）
+- B6（docs/desktop/guides/）：openshell、approvals、privacy、troubleshooting（锚点映射在 .anchor-maps/b6/；automations→approvals、privacy→troubleshooting fragment 已互改）+ navigation.mjs/desktop-navigation.mjs 标签全译
 - B7：StudioDocs.astro、SourceDrawer.astro、404.astro、guide.ts、docs-search.ts、source-explorer.ts、render-guide.mjs、product.mjs、code-tabs.mjs、studio.css/editorial-preview.css 字体、2 个测试适配
 
 ## 下一步
 
-B6：Desktop 收尾 4 篇（openshell/approvals/privacy/troubleshooting）+ 侧边栏导航标签中文化（navigation.mjs + desktop-navigation.mjs 与各页 H1 对齐）；automations→approvals 的 fragment 届时按映射改写。
+B8：营销页就地翻译（marketing/index.html 67KB + desktop/index.html 24KB，子代理各一，规则：只译 HTML 可见文本/aria-label/data-* UI 属性，script/style/URL 不动）；随后 B9 终检 + C 阶段五处同步。

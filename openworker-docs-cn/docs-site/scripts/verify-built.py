@@ -35,6 +35,10 @@ for file,page in parsed.items():
         url=urlsplit(target)
         if url.scheme or url.netloc: continue
         if url.path:
+            # 汉化镜像适配：Desktop 与 SDK 两个产品树互相内链（/docs-cn/openworker/docs/sdk），
+            # 目标在组装后的镜像站点（_site/openworker）下可达，但不在本产品 dist 内，故跳过本地存在性检查。
+            if url.path.startswith('/docs-cn/openworker/docs/'):
+                continue
             assert url.path.startswith(base+'/'), (file,target)
             path=output/unquote(url.path[len(base)+1:])
             if path.is_dir() or url.path.endswith('/'): path=path/'index.html'
