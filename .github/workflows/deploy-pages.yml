@@ -57,6 +57,7 @@ jobs:
             handy-docs-cn/package-lock.json
             worktrunk-docs-cn/package-lock.json
             opensre-docs-cn/package-lock.json
+            openworker-docs-cn/docs-site/package-lock.json
 
       - name: Prepare _site
         run: mkdir -p _site
@@ -752,6 +753,33 @@ jobs:
           node docs/scripts/export-stubs.mjs
           mv docs/out ../_site/openui
 
+      # openworker 是 andrewyng/openworker 仓库内的 Astro 5 静态站（openworker.com，
+      # 上游快照 main@83dc779，docs-site/ 工程整拷）。双产品构建：SDK 文档与 Desktop 指南
+      # 各自 OW_DOCS_BASE（上游自带 base env 机制，免 sed）；营销首页与 Desktop 产品页为
+      # 闭源静态 HTML 就地翻译镜像（marketing/，资产相对路径）。SourceDrawer 示例源码
+      # JSON 由 scripts/prepare.mjs 从仓库内 harness/examples/quickstart 生成。
+      - name: Restore openworker-docs-cn dist
+        id: dist-openworker
+        uses: actions/cache@v4
+        with:
+          path: _site/openworker
+          key: dist-openworker-${{ hashFiles('openworker-docs-cn/**', '.github/workflows/deploy-pages.yml') }}
+
+      - name: Build openworker-docs-cn
+        if: steps.dist-openworker.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p _site/openworker/docs
+          cd openworker-docs-cn/docs-site
+          npm ci
+          OW_DOCS_PRODUCT=sdk OW_DOCS_BASE=/docs-cn/openworker/docs/sdk npm run build
+          OW_DOCS_PRODUCT=desktop OW_DOCS_BASE=/docs-cn/openworker/docs/desktop npm run build
+          cd ..
+          mv docs-site/dist ../_site/openworker/docs/sdk
+          mv docs-site/dist-desktop ../_site/openworker/docs/desktop
+          cp marketing/index.html ../_site/openworker/index.html
+          cp -r marketing/desktop ../_site/openworker/desktop
+          cp -r marketing/assets ../_site/openworker/assets
+
       - name: Assemble Pages artifact
         run: |
           # 入口页由 sites.json 生成（加新站点改 sites.json 即可）；
@@ -805,6 +833,7 @@ jobs:
           echo '| gstack | ${{ steps.dist-gstack.outputs.cache-hit == 'true' }} |'
           echo '| agent-desktop | ${{ steps.dist-agent-desktop.outputs.cache-hit == 'true' }} |'
           echo '| agent-browser | ${{ steps.dist-agent-browser.outputs.cache-hit == 'true' }} |'
+          echo '| openworker | ${{ steps.dist-openworker.outputs.cache-hit == 'true' }} |'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-pages-artifact@v3

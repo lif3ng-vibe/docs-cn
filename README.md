@@ -38,6 +38,7 @@
 | gstack | `gstack-docs-cn/` | https://github.com/garrytan/gstack（上游无 web 文档站） | https://github.com/garrytan/gstack（快照 `main@eaf1701`，README 链接面 35 页自建 Starlight 0.42 站；base-links 挂 Astro 顶层 markdown rehype 免 sed；非官方中文翻译） | 2026-11-06 |
 | agent-desktop | `agent-desktop-docs-cn/` | https://agent-browser.dev/desktop | https://github.com/vercel-labs/agent-desktop（快照 `main@b43ac4f6`，apps/docs 工程整拷，geistdocs 2.14 + Next.js 16 静态导出原班构建，38 页全量；pnpm patch 桩 Server Action 与静态搜索，pnpm monorepo 免 sed；非官方中文镜像） | 2026-11-08 |
 | agent-browser | `agent-browser-docs-cn/` | https://agent-browser.dev | https://github.com/vercel-labs/agent-browser（快照 `main@4b0e9f01`，docs 工程整拷，geistdocs 2.7.5 + Next.js 16 静态导出原班构建，38 页 + 首页全量；pnpm patch 静态搜索 mandarin tokenizer，免 sed；非官方中文镜像） | 2026-11-08 |
+| OpenWorker | `openworker-docs-cn/` | https://openworker.com | https://github.com/andrewyng/openworker（快照 `main@83dc779`，docs-site Astro 5 工程整拷；SDK 26 篇 + Desktop 21 篇全量，OW_DOCS_BASE 双产品构建免 sed；营销首页与 Desktop 产品页为闭源静态 HTML 就地翻译镜像；非官方中文镜像） | 2026-12-08 |
 | astryx | `astryx-docs-cn/` | https://astryx.atmeta.com | https://github.com/meta/astryx（快照 `main@9624a0b`，pnpm monorepo 整拷，Next.js 16 + StyleX 原班构建，469 页全量：614 个 .doc.mjs 数据文档 + UI + 博客；静态导出 stub 交换 api/search 与 mcp，NEXT_PUBLIC_DOCS_TARGET=latest 消 Canary 横幅，Node 24；非官方中文镜像） | 2026-11-11 |
 | Herdr | `herdr-docs-cn/` | https://herdr.dev | 站点工程闭源（Cloudflare Pages，公开仓库仅 TUI 文档源码 https://github.com/herdrdev/herdr ；HTML 产物镜像汉化，912 页：15 官方页全译 + 888 画廊页模板汉化，社区卡片描述保留英文；TUI 官方自带中文不镜像、链接改指官方 zh-cn 版；非官方中文镜像） | 2026-11-12 |
 | Diagram Design | `diagram-design-docs-cn/` | https://diagramdesign.dev | https://github.com/cathrynlavery/diagram-design（站点工程闭源、纯手写静态站，公开仓库为技能本体；HTML 产物镜像汉化，480 页：官网 9 页全译 + 官方画廊 /gallery/ 471 页并入——导航层 89 类型按钮英中双语，样张双版本（235 张英文原版零改动 + 235 张 -zh 中文变体 SVG 按词典译、技术名词保留英文），顶部 EN/中文 切换默认中文且保持所选图表与风格；资源全相对路径子路径零改写；非官方中文镜像） | 2026-11-20 |
@@ -150,6 +151,7 @@ docs-cn/
 ├── gstack-docs-cn/                     # gstack 中文文档（自建 Starlight 0.42 站，35 页；base-links 挂顶层 markdown rehype 免 sed）
 ├── agent-desktop-docs-cn/              # agent-desktop 中文文档（geistdocs 2.14 + Next.js 16 静态导出，38 页；pnpm patch 桩 Server Action 与静态搜索）
 ├── agent-browser-docs-cn/              # agent-browser 中文文档（geistdocs 2.7.5 + Next.js 16 静态导出，38 页 + 首页；静态搜索 mandarin tokenizer 补丁）
+├── openworker-docs-cn/                 # OpenWorker 中文文档（上游 Astro 5 原班构建，SDK 26 + Desktop 21 + 营销 2 页；OW_DOCS_BASE 双产品构建）
 ├── astryx-docs-cn/                     # Astryx 设计系统中文文档（Meta 开源；Next.js 16 + StyleX pnpm monorepo，469 页；.doc.mjs 数据驱动内容，静态导出 stub 交换）
 ├── herdr-docs-cn/                      # Herdr 官网中文镜像（闭源 Astro 站 HTML 产物镜像汉化，912 页：官方页全译 + 画廊模板汉化；TUI 链接指官方 zh-cn）
 ├── diagram-design-docs-cn/             # Diagram Design 官网中文镜像（闭源手写静态站 HTML 产物镜像汉化，9 页：首页 + 8 示例页全译；资源相对路径零改写）
@@ -239,6 +241,7 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 - gstack：https://lif3ng-vibe.github.io/docs-cn/gstack/
 - agent-desktop：https://lif3ng-vibe.github.io/docs-cn/agent-desktop/
 - agent-browser：https://lif3ng-vibe.github.io/docs-cn/agent-browser/
+- OpenWorker：https://lif3ng-vibe.github.io/docs-cn/openworker/
 - astryx：https://lif3ng-vibe.github.io/docs-cn/astryx/
 - Herdr：https://lif3ng-vibe.github.io/docs-cn/herdr/
 - Diagram Design：https://lif3ng-vibe.github.io/docs-cn/diagram-design/
