@@ -1,26 +1,26 @@
-# How OpenWorker works
+# OpenWorker 的工作原理
 
-Choose a coworker, give it context and work together in a conversation.
+选择一位协作者（coworker），为它提供上下文，然后在对话中协同完成工作。
 
-Four concepts help explain the choices you see in the app. You don't need a remote machine or a sandbox to try your [first task](first-task.md).
+四个概念可以帮助你理解应用中看到的各项选择。尝试[第一个任务](first-task.md)并不需要远程机器或沙盒。
 
-## Coworkers have different jobs
+## 协作者各有分工
 
-A **coworker** is an agent configured for a role, with instructions, tools and skills suited to that work. The default OpenWorker coworker handles everyday tasks. Code focuses on a repository. Security coworkers focus on particular kinds of investigation.
+一名**协作者**是针对特定角色配置的智能体，具备与该工作相匹配的指令、工具和技能。默认的 OpenWorker 协作者处理日常任务。Code 专注于代码仓库。安全类协作者则专注于特定类型的调查工作。
 
-Choose the coworker when starting a conversation. Enabling a coworker makes it available in the picker; it does not give it every connected account or folder automatically. See [Choose a coworker](coworkers.md).
+在开始对话时选择协作者。启用一位协作者会让它出现在选择器中，但这并不会让它自动获得所有已连接的账户或文件夹。参见[选择协作者](coworkers.md)。
 
-## A conversation is the ongoing task
+## 对话就是进行中的任务
 
-A **conversation**, also called a session, holds your messages, the coworker's responses and its tool activity. A **turn** starts when you send a message and can contain several model calls and tool calls before the coworker responds or waits for you.
+一场**对话**（conversation，也称会话）保存着你发送的消息、协作者的回复以及它的工具活动。一个**回合**（turn）从你发送消息时开始，在协作者作出回应或等待你之前，其中可能包含多次模型调用和工具调用。
 
-Continue in the same conversation to refine earlier work. Start a new one for an unrelated task or a different coworker or machine. A saved conversation gives you continuity; it doesn't mean every command that was running survives a computer restart.
+要完善先前的成果，请继续使用同一场对话。如果是不相关的新任务，或者想换一位协作者或一台机器，请开启新的对话。已保存的对话能带来连续性，但这并不意味着计算机重启后，每一条正在运行的命令都能继续存活。
 
-## A machine is where work runs
+## 机器是工作运行的地方
 
-By default, work runs on your computer. You can [add another machine](machines.md), such as a Linux VM, and choose it before starting a conversation.
+默认情况下，工作在你的计算机上运行。你可以[添加另一台机器](machines.md)（例如 Linux 虚拟机），并在开始对话前选择它。
 
-The remote machine runs the agent and owns its files, conversation data and credentials. A folder on your laptop is not automatically a folder on that machine. The Desktop App lets you interact with the remote session and respond to its questions and approvals.
+远程机器运行智能体，并持有其文件、对话数据和凭据。你笔记本电脑上的文件夹并不会自动成为那台机器上的文件夹。桌面应用让你与远程会话交互，并回应它提出的问题和审批请求。
 
 ```text
                  Your Desktop App
@@ -36,16 +36,16 @@ The remote machine runs the agent and owns its files, conversation data and cred
         for supported tools    configured there
 ```
 
-## A sandbox limits tool execution
+## 沙盒限制工具执行
 
-A **sandbox** restricts supported commands and file tools using an operating-system or container boundary. It is separate from the machine choice: a remote VM is a machine, and that machine can also run sandboxed tools.
+**沙盒**通过操作系统或容器边界来限制受支持的命令和文件工具。它与机器选择是相互独立的两件事：远程虚拟机是一台机器，而这台机器同样可以运行受沙盒限制的工具。
 
-The agent loop, approvals and connectors run outside the tool sandbox. An action through a connected account is governed by that account's permissions and OpenWorker's approval rules, not by the sandbox's filesystem boundary.
+智能体循环（agent loop）、审批和连接器都在工具沙盒之外运行。通过已连接账户执行的操作，受该账户权限和 OpenWorker 审批规则的约束，而不受沙盒文件系统边界的限制。
 
-Read [Sandboxing](sandbox.md) before enabling it, especially if the task needs network access or command-line logins.
+在启用沙盒之前，请先阅读[沙盒](sandbox.md)指南；如果任务需要网络访问或命令行登录，尤其如此。
 
-## Permissions apply to actions
+## 权限作用于操作
 
-Folder access determines which files you share. Connected-account permissions determine what those tools can do. Approval mode determines how proposed actions are reviewed. Sandboxing adds an execution boundary.
+文件夹访问权限决定你共享哪些文件。已连接账户的权限决定这些工具能做什么。审批模式决定建议执行的操作如何接受复核。沙盒机制则额外增加一层执行边界。
 
-These controls work together; none is a substitute for the others. Start with a small folder and [Ask for approval](approvals.md), then expand access deliberately as your task needs it.
+这些控制手段协同配合，任何一个都不能替代其余几个。先从小文件夹和[请求审批](approvals.md)（Ask for approval）模式入手，再根据任务需要有意识地逐步扩大访问范围。

@@ -1,51 +1,51 @@
-# Connect a model
+# 连接模型
 
-Use your choice of provider, account or compatible model server in OpenWorker.
+在 OpenWorker 中，你可以自由选择提供商、账户或兼容的模型服务器。
 
-Open **Settings → Models & Keys**. Providers are grouped into models running on your hardware, supported account subscriptions and API-key providers. Use **Search providers…** or expand the remaining providers to find yours.
+打开 **设置 → 模型与密钥**（Settings → Models & Keys）。提供商分为三类：在你的硬件上运行的模型、受支持的账户订阅，以及 API 密钥提供商。使用 **搜索提供商…**（Search providers…），或展开其余提供商来找到你要用的那一个。
 
 <div class="app-screenshot screenshot-models">
 
-[![Models & Keys shows local model servers, supported account connections and API-key providers.](images/models.jpg)](images/models.jpg)
+[![模型与密钥页面展示本地模型服务器、受支持的账户连接与 API 密钥提供商。](images/models.jpg)](images/models.jpg)
 
 </div>
 
-*Captured in the Desktop App on macOS. Provider availability and the model list can change; open the image for a closer look.*
+*截图来自 macOS 上的 OpenWorker 桌面应用。提供商的可用性与模型列表可能发生变化；打开图片可放大查看。*
 
-## Connect with an API key
+## 使用 API 密钥连接
 
-1. Select your provider, such as Anthropic, OpenAI, Gemini, OpenRouter, Together or Fireworks.
-2. Enter its API key in the provider's setup form. Keep keys out of conversation messages.
-3. Use the test/connect action in the form and resolve any error before continuing.
-4. Select the models you want available in conversations.
+1. 选择你的提供商，例如 Anthropic、OpenAI、Gemini、OpenRouter、Together 或 Fireworks。
+2. 在该提供商的设置表单中输入其 API 密钥。不要把密钥放进对话消息中。
+3. 使用表单中的测试/连接操作，并在继续之前解决出现的报错。
+4. 选择你希望在对话中可用的模型。
 
-The provider supplies and bills model access. Connecting a key is separate from signing into an OpenWorker account. A connected provider is not a guarantee that every model it offers supports tools, images or PDFs.
+模型访问由提供商供给并计费。连接密钥与登录 OpenWorker 账户是相互独立的。连接了某个提供商，并不保证它提供的每个模型都支持工具、图像或 PDF。
 
-## Use a supported account connection
+## 使用受支持的账户连接
 
-Some provider cards let you sign in through a browser instead of pasting an API key. Follow the flow offered by that card. An account connection and an API-key connection are separate identities, even when both use the same provider.
+部分提供商卡片允许你通过浏览器登录，而不是粘贴 API 密钥。请按照该卡片提供的流程操作。账户连接与 API 密钥连接是两个独立的身份，即使两者使用的是同一家提供商。
 
-For example, **OpenRouter account** uses the browser account flow, while **OpenRouter** accepts a key. Check the provider and account shown on the model you select. Subscription support depends on the provider and your installed build; a subscription does not imply unlimited use through every API.
+例如，**OpenRouter 账户**（OpenRouter account）采用浏览器账户流程，而 **OpenRouter** 则接受密钥。请检查你所选模型上显示的提供商与账户。订阅支持取决于提供商以及你安装的版本；订阅并不意味着可以经由每个 API 无限制使用。
 
-## Add a custom endpoint
+## 添加自定义端点
 
-For a vendor or company gateway that implements a supported OpenAI-compatible API, find **Add an OpenAI-compatible provider** in the API-key group. Supply a name, the endpoint and the credential your gateway expects. Fetch the model list when the endpoint supports it, or enter its model IDs.
+如果某家厂商或公司网关实现了受支持的 OpenAI 兼容 API，可在 API 密钥分组中找到 **添加 OpenAI 兼容提供商**（Add an OpenAI-compatible provider）。填入名称、端点，以及你的网关所要求的凭据。如果端点支持，可以拉取模型列表；否则直接输入它的模型 ID。
 
-For Azure OpenAI, use its provider form with your resource endpoint and key. Model IDs are your Azure deployment names.
+对于 Azure OpenAI，请使用其提供商表单，填入你的资源端点与密钥。模型 ID 就是你的 Azure 部署名称。
 
-Compatibility still matters. Test both a short reply and a simple tool task before relying on a custom provider for agent work. A successful text reply alone does not prove tool calling works.
+兼容性依然重要。在把自定义提供商用于智能体工作之前，请同时测试一条简短回复和一个简单的工具任务。仅凭一次成功的文本回复，并不能证明工具调用可用。
 
-## Choose a model for a conversation
+## 为对话选择模型
 
-The model picker in the composer uses the models enabled in **Models & Keys**. Choose a model before sending a request. You can change the selection for subsequent messages; earlier usage remains associated with the model that produced it.
+消息输入框（composer）中的模型选择器，使用的是在 **模型与密钥** 中启用的模型。请在发送请求之前选择好模型。你可以为后续消息更改选择；先前的用量仍会归属于产生它的那个模型。
 
-Open a model's settings to adjust the options it supports, such as **Longest reply**, thinking/effort and **Auto-compact**. Options vary by model and server. Increasing a reply limit does not increase the model's context window.
+打开某个模型的设置，即可调整它支持的选项，例如 **最长回复**（Longest reply）、思考/努力程度（thinking/effort）和 **自动压缩**（Auto-compact）。选项因模型与服务器而异。调高回复上限并不会扩大模型的上下文窗口。
 
 <details>
-<summary>The provider is connected, but my model isn't listed</summary>
+<summary>提供商已连接，但我的模型不在列表中</summary>
 
-Check **Select what shows up for sessions** and use **Pick a model…** to add it. Confirm the model ID and account access. For a remote conversation, check the [remote machine's providers](run-location.md), rather than only the providers on your laptop.
+检查 **选择会话中显示的内容**（Select what shows up for sessions），并使用 **挑选模型…**（Pick a model…）添加它。请确认模型 ID 和账户访问权限。对于远程对话，请检查[远程机器上的提供商](run-location.md)，而不只是你笔记本电脑上的提供商。
 
 </details>
 
-Next: [Run local models](local-models.md) or [try a task with your connected model](first-task.md).
+下一步：[运行本地模型](local-models.md)，或[用已连接的模型试一个任务](first-task.md)。

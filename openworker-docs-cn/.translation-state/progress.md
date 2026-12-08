@@ -13,8 +13,8 @@
 | B0 | 脚手架（上游拷入 + npm ci + EN 基线双构建通过 + verify-built 双绿 + GLOSSARY） | 47+2 | ✅ | 待填 |
 | B1 | SDK 指南·入门+构建（index/architecture/desktop/server/providers/tools/sessions/subagents/attachments/streaming） | 10 | ✅ | 384fe0cc |
 | B2 | SDK 指南·部署（deployment/railway/edge-inspection/private-kubernetes/aws/gcp/azure） | 7 | ✅ | ca1a6b26 |
-| B3 | SDK 指南·安全治理+运维（openshell/guardrails/alignment/compliance/observability/releases/upgrades/reference/troubleshooting） | 9 | ✅ | 本批 |
-| B4 | Desktop 指南·入门+模型语音（index/first-task/how-it-works/models/local-models/voice/coworkers） | 7 | ⬜ | |
+| B3 | SDK 指南·安全治理+运维（openshell/guardrails/alignment/compliance/observability/releases/upgrades/reference/troubleshooting） | 9 | ✅ | ddd1d19b |
+| B4 | Desktop 指南·入门+模型语音（index/first-task/how-it-works/models/local-models/voice/coworkers） | 7 | ✅ | 本批 |
 | B5 | Desktop 指南·协作+安全（coding/sessions-files/connectors/skills-memory/automations/security/machines/run-location/sandbox/native-sandbox） | 10 | ⬜ | |
 | B6 | Desktop 指南·收尾（openshell/approvals/privacy/troubleshooting）+ 侧边栏导航标签（navigation.mjs + desktop-navigation.mjs） | 4+nav | ⬜ | |
 | B7 | UI 文案中文化（StudioDocs.astro/SourceDrawer.astro/404.astro/src/scripts/*.ts/render-guide.mjs/product.mjs label/lang/字体 CJK fallback/测试适配） | — | ✅ 布局+脚本+字体完成（导航标签随 B6） | 待填 |
@@ -24,7 +24,7 @@
 
 ## 阶段
 
-- 当前阶段：A（SDK 26/26 全部完成且 verify-built 全绿；Desktop 21 页待开工 B4-B6）
+- 当前阶段：A（SDK 26/26 ✅ + Desktop 7/21 ✅，双产品构建 verify 均绿；B5 待开工）
 - 锚点专项：sessions.md 页内锚点已重算；跨页 fragment 已按映射统一 resolver 改写（tools/sessions/index 旧值清零）；StudioDocs「Build with AI」按钮锚点已随标题改（#用你的编程智能体构建）；coding agent 统一译「编程智能体」（desktop/server 分歧已并轨）。dist 现存 fragment 失败仅剩未译页（alignment 等）指向已译锚点——属批次间中途态，B3 翻译时按映射清零，verify-built 终检兜底
 - GLOSSARY：初版已建（B0），终检补充批次待回写
 - 锚点回修：全 docs 仅 sessions.md 一处页内锚点链接（#tool-changes-and-saved-sessions），随 B1 译时重算；锚点映射逐文件落 .anchor-maps/
@@ -35,8 +35,9 @@
 - B1（docs/harness/guides/）：index、architecture、desktop、server、providers、tools、sessions、subagents、attachments、streaming（锚点映射在 .anchor-maps/b1/）
 - B2（docs/harness/guides/）：deployment、railway、edge-inspection、private-kubernetes、aws、gcp、azure（锚点映射在 .anchor-maps/b2/）
 - B3（docs/harness/guides/）：openshell、guardrails、alignment、compliance、observability、releases、upgrades、reference、troubleshooting（锚点映射在 .anchor-maps/b3/）
+- B4（docs/desktop/guides/）：index、first-task、how-it-works、models、local-models、voice、coworkers（锚点映射在 .anchor-maps/b4/）
 - B7：StudioDocs.astro、SourceDrawer.astro、404.astro、guide.ts、docs-search.ts、source-explorer.ts、render-guide.mjs、product.mjs、code-tabs.mjs、studio.css/editorial-preview.css 字体、2 个测试适配
 
 ## 下一步
 
-B4：Desktop 指南·入门+模型语音 7 篇（index/first-task/how-it-works/models/local-models/voice/coworkers）派发。
+B5：Desktop 指南·协作+安全 10 篇（coding/sessions-files/connectors/skills-memory/automations/security/machines/run-location/sandbox/native-sandbox）派发。

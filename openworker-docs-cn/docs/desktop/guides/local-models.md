@@ -1,44 +1,44 @@
-# Run local models
+# 运行本地模型
 
-Connect OpenWorker to a model server on your own hardware.
+将 OpenWorker 连接到你自己硬件上的模型服务器。
 
-A local model server runs inference; OpenWorker supplies the agent loop and tools. For file tasks, coding or connected-app work, choose a model and server configuration that support **tool calling**. Text generation alone is not enough.
+本地模型服务器负责运行推理；OpenWorker 提供智能体循环与工具。对于文件任务、编程或已连接应用相关的工作，请选择支持**工具调用**（tool calling）的模型与服务器配置。仅有文本生成能力是不够的。
 
-## Start with Ollama
+## 从 Ollama 开始
 
-Install and start [Ollama](https://ollama.com), then download a model suitable for your hardware and task. In **Settings → Models & Keys**, open **Ollama**, connect to the server and select an available model.
+安装并启动 [Ollama](https://ollama.com)，然后下载一个适合你的硬件与任务的模型。在**设置 → 模型与密钥**（Settings → Models & Keys）中，打开 **Ollama**，连接到服务器并选择一个可用模型。
 
-If the form offers model discovery or download, follow the controls shown there. Large downloads and larger context windows use disk space and memory; start with a model your machine can comfortably run.
+如果表单提供模型发现或下载功能，请按照其中显示的控件操作。大体积下载与更大的上下文窗口会占用磁盘空间和内存；请先从你的机器能轻松运行的模型入手。
 
-Select that model in the composer and try a small task, such as reading one Markdown file and summarizing it. If it only describes a tool call instead of executing one, check the model's tool support and server settings.
+在消息输入框（composer）中选择该模型，并尝试一个小任务，例如读取一个 Markdown 文件并总结它。如果它只是描述了一个工具调用却没有真正执行，请检查该模型的工具支持情况与服务器设置。
 
-## Use another local server
+## 使用其他本地服务器
 
-OpenWorker also supports several compatible servers. Choose the matching provider card when it is available in your build, or configure a compatible custom provider.
+OpenWorker 还支持多个兼容的服务器。如果你的构建版本中提供对应的提供商卡片，请选择它；也可以配置一个兼容的自定义提供商。
 
-| Server | Common default address | What to check |
+| 服务器 | 常见默认地址 | 检查要点 |
 |---|---|---|
-| llama.cpp | `http://localhost:8080` | Start `llama-server` with a suitable model and tool-capable chat template. |
-| vLLM | `http://localhost:8000` | Enable automatic tool choice and the tool parser required by the model. |
-| LM Studio | `http://localhost:1234` | Start its local server and load or enable the model. |
-| Jan | `http://127.0.0.1:1337` | Start the Local API Server. |
-| Docker Model Runner | `http://localhost:12434/engines` | Enable TCP host access and pull a model. |
-| mlx-lm | `http://127.0.0.1:8080` | Start its server on Apple Silicon. Use another port if llama.cpp already uses this one. |
+| llama.cpp | `http://localhost:8080` | 使用合适的模型和支持工具的聊天模板启动 `llama-server`。 |
+| vLLM | `http://localhost:8000` | 启用自动工具选择（automatic tool choice）以及该模型所需的工具解析器。 |
+| LM Studio | `http://localhost:1234` | 启动其本地服务器，并加载或启用该模型。 |
+| Jan | `http://127.0.0.1:1337` | 启动 Local API Server。 |
+| Docker Model Runner | `http://localhost:12434/engines` | 启用 TCP 主机访问，并拉取一个模型。 |
+| mlx-lm | `http://127.0.0.1:8080` | 在 Apple Silicon 上启动其服务器。如果 llama.cpp 已占用该端口，请改用其他端口。 |
 
-These are common defaults, not required ports. Enter the address your server actually uses. Supply an API key only when the server requires one.
+以上是常见默认值，并非强制端口。请填入你的服务器实际使用的地址。只有当服务器要求提供时，才填写 API 密钥。
 
-## Balance context, memory and speed
+## 平衡上下文、内存与速度
 
-A larger context window lets the model read more at once, but uses more memory. A longer reply limit lets it produce more output; it does not make the model faster or more capable.
+更大的上下文窗口让模型一次能读取更多内容，但会占用更多内存。更长的回复上限让它能生成更多输出；它并不会让模型更快或更强。
 
-Context size for servers such as llama.cpp and vLLM is set when the server starts. OpenWorker can show that value and use it for compaction, but changing an app preference cannot resize a running server's context window. LM Studio's loaded-model configuration has the same practical importance.
+对于 llama.cpp 和 vLLM 这类服务器，上下文大小是在服务器启动时设定的。OpenWorker 可以显示该值并将其用于压缩（compaction），但更改应用偏好设置无法调整正在运行的服务器的上下文窗口。LM Studio 中已加载模型的配置同样具有这种实际意义。
 
-## A server on another computer
+## 另一台计算机上的服务器
 
-You can point a provider at a reachable model server on your network. That is different from [running the agent on a remote machine](machines.md): only model inference moves in this arrangement; the conversation and tools still run on the machine hosting the agent.
+你可以把某个提供商指向你网络中一台可访问的模型服务器。这与[在远程机器上运行智能体](machines.md)不同：在这种安排下，只有模型推理发生了迁移；对话与工具仍然在承载智能体的那台机器上运行。
 
-`localhost` always refers to the machine making the request. A remote agent pointed at `localhost:1234` looks for a server on the remote machine, not on your laptop. Use an address reachable from that machine and configure authentication and network access appropriately.
+`localhost` 始终指发起请求的那台机器。指向 `localhost:1234` 的远程智能体，查找的是远程机器上的服务器，而不是你笔记本上的。请使用从那台机器可以访问到的地址，并合理配置身份验证与网络访问权限。
 
-## Understand the privacy boundary
+## 了解隐私边界
 
-Local inference can keep model-bound context on your hardware. Tools may still access network services, and connected apps still send their requests. Review [privacy and stored data](privacy.md) before treating a workflow as fully offline.
+本地推理可以把与模型相关的上下文保留在你的硬件上。但工具仍可能访问网络服务，已连接的应用也仍会发送它们的请求。在把某个工作流视为完全离线之前，请先阅读[隐私与存储的数据](privacy.md)。

@@ -1,55 +1,55 @@
 # OpenWorker Desktop
 
-Turn a request into finished work, using your files and the apps you already use.
+用你现有的文件和常用的应用，把一个请求变成完成的工作。
 
-OpenWorker runs on your computer and works with the context you share. Ask it to prepare a brief, investigate a codebase or finish a task across connected apps. It reads, uses tools and creates files while you follow its progress and decide which actions to allow.
+OpenWorker 在你的电脑上运行，并基于你分享的上下文开展工作。你可以让它准备一份简报、排查一个代码库，或跨已连接的应用完成一项任务。它负责读取内容、调用工具和创建文件，而你可以跟进它的进度，并决定允许哪些操作。
 
-## Start with work you already have
+## 从你手头已有的工作开始
 
-Give OpenWorker an outcome and the material it needs. You can start with a single folder; connected apps are optional.
+给 OpenWorker 一个目标结果，以及它所需的材料。你可以只从一个文件夹起步，连接应用是可选的。
 
-![Three meeting notes flow into OpenWorker, where you review the proposed action, and become a brief with decisions, open questions and next steps.](images/notes-to-brief.svg)
+![三份会议笔记汇入 OpenWorker，由你审阅建议执行的操作，最终变成一份包含决定、待解问题和后续步骤的简报。](images/notes-to-brief.svg)
 
-- **Make sense of information.** Compare documents, pull together research and turn scattered notes into a clear recommendation.
-- **Move a project forward.** Explore code, investigate a failing test or prepare changes you can review.
-- **Work across your apps.** Connect services such as GitHub, Slack or your calendar, then ask for work that brings them together.
+- **理清信息**。对比文档、汇总调研内容，把零散的笔记变成一条清晰的建议。
+- **推进项目**。浏览代码、排查一个失败的测试，或准备好可供审阅的改动。
+- **跨应用协作**。连接 GitHub、Slack 或你的日历等服务，然后让 OpenWorker 完成需要它们相互配合的工作。
 
-For a first try, [create a meeting brief from three sample notes](first-task.md). You'll choose a model, give access to a folder, review a proposed action and find the finished file.
+第一次上手，可以先[用三份示例笔记创建一份会议简报](first-task.md)。你会选择一个模型、授权访问一个文件夹、审阅一条建议执行的操作，并找到最终生成的文件。
 
-## Explore the app
+## 探索应用
 
-- [Connect a model](models.md), use [local inference](local-models.md), or [dictate requests with local transcription](voice.md).
-- [Choose a coworker](coworkers.md) for everyday work, [coding](coding.md) or a [security investigation](security.md).
-- [Connect your apps](connectors.md), teach a [reusable skill](skills-memory.md) or [schedule recurring work](automations.md).
-- [Add a remote machine](machines.md) and [choose where a conversation runs](run-location.md).
-- Review [approval modes](approvals.md), [sandboxing](sandbox.md) and [where your data goes](privacy.md).
+- [连接模型](models.md)、使用[本地推理](local-models.md)，或[用本地转写口述请求](voice.md)。
+- [选择协作者（coworker）](coworkers.md)来处理日常工作、[编程](coding.md)或[安全调查](security.md)。
+- [连接你的应用](connectors.md)、教它一项[可复用的技能](skills-memory.md)，或[把重复性工作安排成定时任务](automations.md)。
+- [添加远程机器](machines.md)，并[选择对话的运行位置](run-location.md)。
+- 了解[审批模式](approvals.md)、[沙盒](sandbox.md)与[数据去向](privacy.md)。
 
-## Give it a task, then work together
+## 交给它一项任务，然后一起协作
 
-1. **Choose a model.** Connect a cloud provider with your own key, or use a model running on your hardware.
-2. **Choose the context.** Share the files or connected services needed for this task.
-3. **Describe the outcome.** Say what you want created, where it should go and any boundaries to follow.
-4. **Review and refine.** Follow the activity, respond to approval requests and continue in the same session to improve the result.
+1. **选择模型**。用你自己的密钥连接云提供商，或使用跑在你自己硬件上的模型。
+2. **选定上下文**。共享这项任务所需的文件或已连接的服务。
+3. **描述想要的结果**。说明你希望生成什么、放在哪里，以及需要遵守哪些边界。
+4. **审阅并完善**。跟进执行动态、响应审批请求，并在同一会话中继续改进结果。
 
-You can return to a saved session rather than explaining the task again. Check important conclusions against the source material and open the generated files before sharing them.
+你可以回到已保存的会话，而不必重新解释一遍任务。分享之前，先用原始材料核对重要结论，并打开生成的文件确认。
 
-## Choose how much autonomy to give
+## 选择给它多大的自主权
 
-For your first task, use **Ask for approval**. Reads can happen without interrupting you; edits and commands can bring up an approval request. Review the proposed action and its arguments before allowing it. Previously saved permissions can affect when a request appears.
+第一项任务请使用**请求批准**（Ask for approval）模式。读取操作可以在不打扰你的情况下进行；编辑和命令则可能弹出审批请求。在允许之前，先审阅建议执行的操作及其参数。此前保存的权限可能影响请求出现的时机。
 
-**Auto-approve** uses a model to review actions and passes uncertain decisions to you. It reduces interruptions, but a model's judgment is not a guarantee. You can start with manual review and change the mode when you understand the workflow.
+**自动批准**（Auto-approve）会由一个模型来审查操作，并把拿不准的决定交给你。它能减少打扰，但模型的判断并非保证。你可以先从手动审阅开始，在熟悉整个流程之后再切换模式。
 
-Optional sandboxing can isolate supported commands and file tools using NVIDIA OpenShell or a supported platform sandbox. It is separate from approval mode and must be configured; choosing a folder alone does not create a sandbox.
+可选的沙盒功能可以借助 NVIDIA OpenShell 或受支持的平台沙盒，隔离受支持的命令和文件工具。它与审批模式相互独立，且必须另行配置；仅选择一个文件夹并不会创建沙盒。
 
-## Use your choice of model
+## 使用你选定的模型
 
-Set up providers in **Settings → Models & Keys**. Cloud providers need your credentials and may charge for model usage. Local model servers let you use models on your own hardware; choose one that supports tool calling for tasks that read or write files.
+在 **Settings → Models & Keys** 中设置提供商。云提供商需要你的凭据，并且可能按模型用量收费。本地模型服务器让你可以使用自己硬件上的模型；对于要读写文件的任务，请选择支持工具调用的模型。
 
-Your conversations and app settings are stored locally. When you use a cloud model, the task context sent to that model—including file contents the agent reads—is processed by that provider. Connected services receive the requests you make through them.
+你的对话和应用设置都存储在本地。使用云模型时，发送给该模型的任务上下文——包括智能体读取的文件内容——会由该提供商处理。已连接的服务则会收到你通过它们发起的请求。
 
 <details>
-<summary>Looking to build your own AI application?</summary>
+<summary>想构建自己的 AI 应用？</summary>
 
-This documentation is for using the OpenWorker Desktop App. The [OpenWorker Harness SDK](https://openworker.com/docs/sdk/) is for developers building their own desktop or web applications with agents, tools and durable sessions.
+本文档面向 OpenWorker Desktop 应用使用者。[OpenWorker harness SDK](https://openworker.com/docs/sdk/) 面向的是用智能体、工具和持久化会话构建自己桌面或 Web 应用的开发者。
 
 </details>

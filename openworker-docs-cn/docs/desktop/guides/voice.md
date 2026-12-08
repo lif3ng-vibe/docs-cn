@@ -1,48 +1,48 @@
-# Voice and local transcription
+# 语音输入与本地转写
 
-Speak a request and turn it into editable text without sending the recording to a cloud transcription service.
+说出一项请求，把它转成可编辑的文字，全程无需把录音发送给云端转写服务。
 
-Open **Settings → Voice input** to check compatibility, prepare the local model and test your microphone. Voice input is a Desktop App feature; the browser-only interface does not provide the native setup controls.
+打开 **设置 → 语音输入**（Settings → Voice input）来检查兼容性、准备本地模型并测试麦克风。语音输入是桌面应用（Desktop App）专属功能；纯浏览器界面不提供这些原生设置控件。
 
 <div class="app-screenshot screenshot-voice">
 
-[![Voice input shows device compatibility, the local Whisper model and a microphone readiness test.](images/voice.jpg)](images/voice.jpg)
+[![语音输入页面展示设备兼容性、本地 Whisper 模型和麦克风就绪测试。](images/voice.jpg)](images/voice.jpg)
 
 </div>
 
-*This Mac already has the English voice model installed and verified. Your setup screen may offer Download instead.*
+*这台 Mac 上英文语音模型已安装并通过验证。你的设置界面可能会改为显示"下载"。*
 
-## Prepare voice input
+## 准备语音输入
 
-1. Check **This device** for compatibility and any explanation shown there.
-2. If the voice model is missing, select **Download** and let verification complete. The current Whisper Base English model is about 141 MiB.
-3. Select **Test the microphone**. Grant microphone access through the operating system when prompted, speak a short sentence and stop the test.
-4. Review the resulting text and check that the screen reports **Ready**.
+1. 查看 **本设备**（This device）的兼容性结果及其中显示的说明。
+2. 如果缺少语音模型，请选择 **下载**（Download）并等待验证完成。当前的 Whisper Base 英文模型大小约为 141 MiB。
+3. 选择 **测试麦克风**（Test the microphone）。在操作系统弹出提示时授予麦克风访问权限，说一句简短的话，然后结束测试。
+4. 检查识别出的文字，并确认界面显示 **就绪**（Ready）。
 
-On supported Apple Silicon Macs, the app can be ready without a separate download. Supported Windows builds offer a whisper.cpp model download. Intel Mac voice input is not currently supported; the device check is the authority for your machine. A downloaded model needs disk space, and transcription uses local processing resources.
+在受支持的 Apple Silicon Mac 上，应用无需单独下载即可就绪。受支持的 Windows 版本提供 whisper.cpp 模型下载。目前不支持 Intel Mac 上的语音输入；设备检查结果是判断你这台机器能否使用的权威依据。已下载的模型需要占用磁盘空间，转写也会占用本地处理资源。
 
-## Dictate a message
+## 听写一条消息
 
-Open a conversation and use the microphone control in the composer to start recording. Stop when you've finished speaking, then review the transcription in the message box. Correct names, numbers and instructions before sending it to the coworker.
+打开一个会话，使用消息输入框（composer）中的麦克风控件开始录音。说完后停止录音，然后在消息框中检查转写内容。把姓名、数字和指令核对无误后，再发送给协作者（coworker）。
 
-Dictation prepares a normal message; it does not grant additional tools or permissions. Approval mode still applies when the coworker acts on that message.
+听写只是准备一条普通消息，并不会授予额外的工具或权限。当协作者根据这条消息行动时，审批模式（approval mode）仍然生效。
 
-## What stays local
+## 哪些内容留在本地
 
-The native transcription engine processes audio locally. Recordings are held in memory for the dictation operation rather than saved as an audio archive. The recognition model is kept on disk so it can be reused.
+原生转写引擎在本地处理音频。录音只会在听写操作期间保存在内存中，而不会存为音频归档。识别模型会保留在磁盘上，以便重复使用。
 
-Once you **send the transcribed text**, it becomes conversation content. If that conversation uses a cloud model, the text can be sent to that provider along with the rest of the request. Local transcription and local inference are separate choices.
+一旦你 **发送转写后的文字**，它就成为会话内容。如果该会话使用的是云模型，这段文字可能会随请求的其余部分一起发送给该提供商。本地转写与本地推理是两个独立的选择。
 
-This feature is for dictating requests in the composer. It is not a meeting recorder or a general audio-file transcription workflow.
+这项功能用于在消息输入框中听写请求，并不是会议录音工具，也不是通用的音频文件转写流程。
 
 <details>
-<summary>If voice input isn't working</summary>
+<summary>语音输入无法使用时</summary>
 
-- Check the device compatibility explanation and microphone permissions in system settings.
-- If verification fails, use **Repair** and check available disk space and download connectivity.
-- If the test reports no speech, check the selected system input device and try a short English sentence.
-- If the microphone button asks you to configure voice input, return to Settings and complete the readiness test.
+- 查看设备兼容性说明，以及系统设置中的麦克风权限。
+- 如果验证失败，请使用 **修复**（Repair），并检查可用磁盘空间和下载连接。
+- 如果测试报告未检测到语音，请检查系统中所选的输入设备，并试着说一句简短的英文。
+- 如果麦克风按钮提示你配置语音输入，请返回设置并完成就绪测试。
 
-Avoid deleting a working model as a first troubleshooting step; it will need to be downloaded again if your build requires it.
+不要把删除一个可正常工作的模型作为第一位的故障排查手段；如果你所用的版本需要这个模型，删除后就得重新下载。
 
 </details>
