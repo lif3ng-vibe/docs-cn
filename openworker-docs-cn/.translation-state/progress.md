@@ -20,7 +20,7 @@
 | B7 | UI 文案中文化（StudioDocs.astro/SourceDrawer.astro/404.astro/src/scripts/*.ts/render-guide.mjs/product.mjs label/lang/字体 CJK fallback/测试适配） | — | ✅ 布局+脚本+字体完成（导航标签随 B6） | 待填 |
 | B8 | 营销页就地翻译（marketing/index.html 约 300 处 + desktop/index.html 约 100 处）+ 残留扫描 + 术语统一（沙箱→沙盒、同事→协作者） | 2 | ✅ | 本批 |
 | B9 | 全站终检（构建+锚点+残留+CJK 粗体闭合+渲染产物扫字面 **）+ README | — | ✅ dist 扫 ** =0；双产品 verify 绿；营销页残留均产品名误报；README 落盘 | 本批 |
-| C | 并入 hub 五处同步（sites.json/gen-index/deploy-pages.yml/README×3/最终 merge master） | — | ⬜ | |
+| C | 并入 hub 五处同步（sites.json/gen-index/deploy-pages.yml/README×3/最终 merge master） | — | ✅ | bcf25403 |
 
 ## 阶段
 
@@ -42,6 +42,8 @@
 - B9：README.md 落盘；GLOSSARY 补 coding agent=编程智能体
 - B7：StudioDocs.astro、SourceDrawer.astro、404.astro、guide.ts、docs-search.ts、source-explorer.ts、render-guide.mjs、product.mjs、code-tabs.mjs、studio.css/editorial-preview.css 字体、2 个测试适配
 
-## 下一步（收官）
+## 收官说明
 
-C 阶段五处同步：sites.json 加条目 → node scripts/gen-index.cjs → deploy-pages.yml 加 openworker 构建段（双 Astro 构建 + marketing 拷贝 + Assemble mv）→ README 三处 → merge origin/master → 最终 push → STATUS=done → 回帖总结。
+全部批次完成：B0 脚手架（6ccf3cdf）→ B7 UI 层（2d20a491）→ B1 SDK 入门+构建 10 篇（384fe0cc）→ B2 SDK 部署 7 篇（ca1a6b26）→ B3 SDK 安全治理+运维 9 篇（ddd1d19b，SDK 26/26）→ B4 Desktop 入门+模型语音 7 篇（b5a5e49b）→ B5 Desktop 协作+安全 10 篇（6175c16d）→ B6 Desktop 收尾+导航（926e7c67，docs 47/47）→ B8+B9 营销页+终检（73ec8b10）→ C 五处同步（bcf25403）。
+
+终态：SDK 26 页 + Desktop 21 页 + 营销 2 页全量汉化；双产品 verify-built 全绿；dist 渲染产物扫字面 ** =0；13 个站点测试全绿；跨页/跨产品锚点全部经映射 resolver 对齐。merge origin/master 已确认 up to date。STATUS=done，workflow 接手 auto 合并上线。
