@@ -1,39 +1,39 @@
-# Native sandboxing on Mac and Windows
+# Mac 和 Windows 上的原生沙盒
 
-Use the operating system's protections to restrict supported agent tools without a container runtime.
+借助操作系统的保护机制，无需容器运行时即可限制受支持的智能体工具。
 
-Choose the machine in Settings, then open **Sandbox**. The native provider available there depends on its operating system. Setup and network settings are machine-specific.
+在 **设置**（Settings）中选择机器，然后打开 **沙盒**（Sandbox）页面。此处可用的原生提供商取决于所选机器的操作系统。设置过程与网络设置均因机器而异。
 
-## On macOS
+## 在 macOS 上
 
-Choose **macOS sandbox** after enabling sandboxing. OpenWorker runs supported command and file tools under a macOS Seatbelt profile derived from the session's folders and network settings.
+启用沙盒后，选择 **macOS 沙盒**。OpenWorker 会在一份 macOS Seatbelt 配置文件（profile）下运行受支持的命令与文件工具，该配置文件由会话的文件夹与网络设置推导而来。
 
-The profile allows the selected read-only and read-write folders, required system resources and private temporary storage. It does not grant general access to your home folder. Commands started by the runner inherit the restrictions.
+该配置文件允许访问选定的只读与读写文件夹、必需的系统资源以及私有的临时存储，但不会授予对你主文件夹的普遍访问权限。由 runner 启动的命令会继承这些限制。
 
-Developer tools under your home directory may need to be enabled in the sandbox's toolchain settings. Network access can use an allowlist proxy; check the chosen hosts before trying package installs or Git commands. Some system/process tools are restricted even when they work in an ordinary Terminal.
+主目录下的开发工具可能需要在沙盒的工具链设置中启用。网络访问可以使用允许列表代理；在尝试安装软件包或运行 Git 命令之前，请先核对已选定的站点。某些系统/进程工具即使能在普通 Terminal 中正常工作，在沙盒内也会受到限制。
 
-## On Windows
+## 在 Windows 上
 
-Choose **Windows sandbox** and follow **Set up** if prompted. Its one-time setup needs administrator rights. It creates restricted local accounts and configures the filesystem and network controls used by the runner.
+选择 **Windows 沙盒**，并在出现提示时按照 **开始设置**（Set up）流程操作。它的一次性设置需要管理员权限。该设置会创建受限的本地账户，并配置 runner 所使用的文件系统与网络控制。
 
-Commands run under a sandbox account, rather than as your normal desktop user. Session folders are explicitly granted, and the account has its own temporary area. This feature is OpenWorker's native Windows execution sandbox; it is not the Microsoft Windows Sandbox desktop application.
+命令在沙盒账户下运行，而不是以你平时的桌面用户身份运行。会话文件夹会被显式授权，且该账户拥有自己的临时存储区。此功能是 OpenWorker 原生的 Windows 执行沙盒，并不是 Microsoft 的 Windows Sandbox 桌面应用。
 
-Review the network mode carefully. **Allow everything** permits network access while keeping the filesystem boundary. **Only the sites you allow** uses the restricted network path and proxy. Don't assume that turning the sandbox on also selected a closed network policy.
+请仔细审查网络模式。**允许所有网络**（Allow everything）在保留文件系统边界的同时允许网络访问。**仅允许你指定的站点**（Only the sites you allow）则使用受限的网络路径与代理。不要以为开启沙盒就等于选定了封闭的网络策略。
 
-If you aren't an administrator, use the setup instructions to involve one. Don't replace a failed sandbox setup with broad permissions on your user profile.
+如果你不是管理员，请按照设置说明让管理员参与设置。不要用放宽你用户账户权限的做法来替代一次失败的沙盒设置。
 
-## Share logins deliberately
+## 刻意共享登录凭据
 
-In **Config & keys exposed to agents**, supported entries can make a command-line login or configuration available inside the sandbox. Examples include SSH, GitHub CLI, cloud CLI configuration or package-registry settings.
+在 **暴露给智能体的配置与密钥**（Config & keys exposed to agents）中，受支持的条目可以让命令行登录或配置在沙盒内可用。示例包括 SSH、GitHub CLI、云 CLI 配置或软件包注册表设置。
 
-Review the source path, whether it contains credentials and which hosts the tool needs. A credential can authorize consequential actions even when the file itself is copied read-only. OpenWorker's supported sharing mechanism copies selected entries into the session's private environment; it does not mean every login in your normal account is inherited.
+请审查源路径、其中是否包含凭据，以及该工具需要访问哪些站点。即使文件本身以只读方式复制，凭据也可能授权执行具有实际影响的操作。OpenWorker 受支持的共享机制会把选定的条目复制进会话的私有环境，这并不意味着你普通账户里的所有登录都会被继承。
 
-A browser login, OS credential store or SSH agent is not necessarily shareable as a file. A GitHub connector is a separate option: its credentials stay with the app's connector execution rather than being handed to `git` inside the sandbox.
+浏览器登录、操作系统凭据存储（OS credential store）或 SSH 代理不一定能以文件形式共享。GitHub 连接器是另一个独立的选项：其凭据保留在应用的连接器执行环节中，而不会交给沙盒内的 `git`。
 
-## Check and troubleshoot
+## 检查与故障排查
 
-Start a new session after changing the provider or profile. If a command can't see a toolchain, check its configured path. If a host is denied, review the named destination and add only the access the task needs.
+在更改提供商或配置文件后，请开启一个新会话。如果某条命令看不到某个工具链，请检查其配置的路径。如果某个站点被拒绝访问，请审查被指名的目的地，只添加该任务所需的访问权限。
 
-Adding folders to an existing session can require the tool environment to restart, which can lose shell state. Don't treat a background server as durable merely because the conversation remains saved.
+向现有会话添加文件夹可能需要重启工具环境，而这会丢失 shell 状态。不要仅仅因为对话仍然保存着，就认为后台服务器会持续存在。
 
-For an alternative execution boundary, see [NVIDIA OpenShell](openshell.md).
+如需另一种执行边界，请参见 [NVIDIA OpenShell](openshell.md)。

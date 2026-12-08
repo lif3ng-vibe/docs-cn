@@ -1,41 +1,41 @@
-# Sandbox tool execution
+# 沙盒工具执行
 
-Restrict supported commands and file tools to the environment you choose.
+将受支持的命令和文件工具限制在你选择的环境中。
 
-Open **Settings → Sandbox** for the selected machine. **Run agents in a sandbox** enables the configured provider for new sessions once its setup checks pass. Existing sessions keep their execution configuration; start a new conversation to use a changed sandbox setting.
+打开所选机器的 **设置 → 沙盒**（Settings → Sandbox）页面。**在沙盒中运行智能体**（Run agents in a sandbox）开关一旦通过其设置检查，便会为新会话启用所配置的提供商。现有会话保留其执行配置；如要使用变更后的沙盒设置，请开启新的对话。
 
 <div class="app-screenshot screenshot-sandbox">
 
-[![Sandbox settings provides the Run agents in a sandbox switch and explains that it applies to new sessions.](images/sandbox.jpg)](images/sandbox.jpg)
+[![沙盒设置页面，显示"在沙盒中运行智能体"开关，并说明该开关仅适用于新会话。](images/sandbox.jpg)](images/sandbox.jpg)
 
 </div>
 
-*The switch is off in this capture. Opening this page does not turn sandboxing on.*
+*此截图中开关处于关闭状态。打开本页面并不会开启沙盒。*
 
-## Choose an execution boundary
+## 选择执行边界
 
-| Option | Where it fits | Setup |
+| 选项 | 适用场景 | 设置要求 |
 |---|---|---|
-| macOS sandbox | Native execution on a Mac | Uses the operating system's sandbox; no container runtime required |
-| Windows sandbox | Native execution on a supported Windows PC | One-time administrator setup for restricted local accounts and network rules |
-| NVIDIA OpenShell | Linux container-based execution; also usable on supported Macs with Docker | OpenShell, a working container runtime and the setup checks offered by the app |
+| macOS 沙盒 | 在 Mac 上原生执行 | 使用操作系统自带的沙盒；无需容器运行时 |
+| Windows 沙盒 | 在受支持的 Windows 电脑上原生执行 | 需要管理员进行一次性设置，以创建受限本地账户并配置网络规则 |
+| NVIDIA OpenShell | 基于 Linux 容器的执行；在配备 Docker 的受支持 Mac 上也可使用 | OpenShell、一个可正常工作的容器运行时，以及应用提供的设置检查 |
 
-Available choices depend on the machine and build. [Native sandboxing](native-sandbox.md) and [OpenShell setup](openshell.md) explain the differences.
+可用选项取决于机器与构建版本。[原生沙盒](native-sandbox.md)与 [OpenShell 设置](openshell.md)对二者的差异做了说明。
 
-## What is inside and outside
+## 沙盒内外各有什么
 
-Inside the execution boundary are the supported command and file tools, the processes they start and the session folders they can access. Filesystem grants can be read-only or read-write.
+执行边界之内，是受支持的命令与文件工具、它们启动的进程，以及它们可以访问的会话文件夹。文件系统授权可以是只读，也可以是读写。
 
-The agent loop, model connections, approval system and service connectors stay outside that tool sandbox. An email connector can still send through its account if your request, its permissions and the approval rules allow it. Restricting shell networking does not disable every external connection the app can make.
+智能体循环、模型连接、审批系统与各类服务连接器都留在该工具沙盒之外。只要你的请求、连接器的权限以及审批规则允许，邮件连接器依然可以通过其账户发送邮件。限制 shell 网络并不能禁用应用可能发起的每一项外部连接。
 
-## Network and credentials are explicit choices
+## 网络与凭据需要显式选择
 
-Review allowed sites, network mode, toolchains and any shared logins. A network-open sandbox can still restrict files; an allowlist restricts destinations but does not make all allowed traffic harmless.
+请检查允许访问的站点、网络模式、工具链以及任何共享的登录凭据。网络开放的沙盒仍然可以限制文件；允许列表限制的是目的地，但并不会让所有被允许的流量都变得无害。
 
-Model keys and connector tokens are not automatically copied into the sandbox. Credentials you deliberately share for command-line tools are an exception, and a shared folder can itself contain sensitive files. See [Share logins deliberately](native-sandbox.md#share-logins-deliberately).
+模型密钥与连接器 token 不会被自动复制进沙盒。你为命令行工具刻意共享的凭据属于例外，而且共享文件夹本身也可能包含敏感文件。参见[刻意共享登录凭据](native-sandbox.md#刻意共享登录凭据)。
 
-## Verify a new session
+## 验证新会话
 
-After setup, start a fresh conversation and inspect its sandbox indicator. Check the folders and allowed sites. If setup cannot establish the configured boundary, resolve the error rather than silently switching to unrestricted execution.
+设置完成后，开启一个全新的对话并检查它的沙盒指示器。核对文件夹与允许访问的站点。如果设置无法建立所配置的边界，请解决该报错，而不要默默切换到不受限制的执行。
 
-Use [Ask for approval](approvals.md) while verifying the workflow. Sandboxing limits the tool's reach; approval review decides whether the proposed action should happen.
+在验证工作流时使用[请求批准](approvals.md)模式。沙盒限制的是工具的作用范围；审批审查决定的则是拟议操作是否应当执行。

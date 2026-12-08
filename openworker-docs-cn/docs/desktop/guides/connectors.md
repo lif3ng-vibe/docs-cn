@@ -1,38 +1,38 @@
-# Connect your apps and tools
+# 连接你的应用与工具
 
-Let a coworker work with the services you choose, using your accounts and permissions.
+让协作者（coworker）以你的账户与权限，操作你选择的各项服务。
 
-Open **Settings → Connectors** to browse available integrations. A connector supplies tools for a service; connecting an account and enabling it for a conversation are separate choices.
+打开 **设置 → 连接器**（Settings → Connectors）浏览可用的集成。连接器为某项服务提供工具；而连接账户与在对话中启用它是两个相互独立的选择。
 
-## Connect an account
+## 连接账户
 
-Choose the service and follow its setup form. Some integrations offer a browser sign-in; others accept an API key or personal access token. Review the permissions requested by the service before granting access.
+选择服务，并按照它的设置表单操作。部分集成提供浏览器登录；另一些则接受 API 密钥或个人访问令牌（personal access token）。在授予访问权限之前，请先查看该服务申请了哪些权限。
 
-Signing into OpenWorker can make supported account connections easier, but it is not required for local-file work or all manually configured integrations. The available setup method depends on the service.
+登录 OpenWorker 可以让受支持的账户连接更加便捷，但本地文件工作无需登录，手动配置的集成也并非全部需要。可用的设置方式取决于具体服务。
 
-## Enable it for the task
+## 为任务启用服务
 
-In the conversation's **Access** section, check the services enabled for that session. Turning a service off there mutes it for the session; it does not disconnect the account globally.
+在对话的 **访问权限**（Access）部分，查看该会话启用了哪些服务。在此处关闭某个服务，只会让它在当前会话中静默；这并不会在全局断开账户连接。
 
-Start with a read-oriented task:
+先从一个以读取为主的任务开始：
 
 ```text
 Review this week's activity in the GitHub repository I specify and
 draft a short progress update here. Don't post a comment or message.
 ```
 
-Review results before authorizing outward actions such as sending a message, changing an issue or creating a calendar event. Approval mode controls how proposed actions are reviewed; the connected account's own permissions still apply.
+在授权对外操作（例如发送消息、修改 issue 或创建日历事件）之前，请先审查结果。审批模式控制拟议操作如何接受审查；所连接账户自身的权限仍然生效。
 
-## Add tools through MCP
+## 通过 MCP 添加工具
 
-The Connectors settings also support custom MCP servers. Add a remote URL or the supported server JSON, test the connection and review the tools it exposes. Enable only the tools needed for your workflow.
+连接器设置还支持自定义 MCP 服务器。添加远程 URL 或受支持的服务器 JSON，测试连接并查看它暴露了哪些工具。只启用你的工作流所需的工具。
 
-A local MCP server command runs code on its host. Only configure servers from sources you trust, and check where credentials are stored. Tool descriptions and results from a third party are context for the agent, not permission to act outside your request.
+本地 MCP 服务器命令会在其所在主机上运行代码。只配置来自你信任的来源的服务器，并确认凭据的存储位置。来自第三方的工具描述与工具结果是智能体的上下文，而不是在你的请求范围之外行事的许可。
 
-## On another machine
+## 在另一台机器上
 
-Connections are machine-scoped. Check the selected machine at the top of Settings. Some connection types can be enabled or moved from another machine; others require a separate sign-in or are not transferable. Use only the actions offered by that connection's card.
+连接是按机器划分作用域的（machine-scoped）。请在 **设置**（Settings）顶部查看当前选中的机器。部分连接类型可以从另一台机器上启用或迁移过来；另一些则需要单独登录，或者无法转移。只使用该连接卡片上提供的操作。
 
-Removing a local connection does not necessarily revoke a credential at the provider, or remove a copy already deployed to another machine. Review both the machine's connection list and the provider's account settings when revoking access.
+移除本地连接并不一定会在提供商处吊销凭据，也不一定会删除已部署到其他机器的副本。在撤销访问权限时，请同时检查该机器的连接列表和提供商的账户设置。
 
-See [Remote machines](machines.md) and [Privacy and stored data](privacy.md).
+另请参阅[远程机器](machines.md)与[隐私与存储的数据](privacy.md)。

@@ -1,77 +1,77 @@
-# Add a remote machine
+# 添加远程机器
 
-Run agents on a VM or another computer while using the Desktop App as your control surface.
+让智能体（agent）运行在虚拟机（VM）或另一台计算机上，同时以桌面应用（Desktop App）作为你的控制台。
 
-A joined machine runs its own OpenWorker process and stores its conversations and files locally. It connects back to the Desktop App. You can start work there, follow the conversation and answer approvals from your laptop.
+已加入的机器（joined machine）会运行自己的 OpenWorker 进程，并在本地存储它的对话和文件。这台机器会连接回桌面应用。你可以在那里启动工作，再从笔记本电脑上跟进对话、回应审批请求。
 
 <div class="app-screenshot screenshot-machines">
 
-[![Machines lists this computer and joined machines, with their connection status and enrollment controls.](images/machines.jpg)](images/machines.jpg)
+[![机器（Machines）页面列出本机与已加入的机器，以及它们的连接状态和注册控件。](images/machines.jpg)](images/machines.jpg)
 
 </div>
 
-*The captured installation has two offline test machines. A listed machine must be online before you can start or interact with its remote work.*
+*本次截图中的安装带有两台处于离线状态的测试机器。列表中的机器必须先上线，你才能在其上启动远程工作或与之交互。*
 
-## Prepare the machine
+## 准备机器
 
-Use a supported Linux or macOS machine that you control, with disk space, network access and the tools your task needs. On that machine, install the headless OpenWorker program:
+使用一台由你控制的、受支持的 Linux 或 macOS 机器，它应具备足够的磁盘空间、可用的网络访问，以及你的任务所需的工具。在这台机器上安装 OpenWorker 的无界面（headless）程序：
 
 ```sh
 curl -fsSL https://openworker.com/install.sh | sh
 openworker machine status
 ```
 
-The installer chooses the supported package for that system and explains any PATH or prerequisite steps. A VM subscription or cloud account is not created by this command; provision and secure the machine separately.
+安装程序会为该系统选择受支持的软件包，并说明可能需要的 PATH 或其他前置步骤。这条命令不会创建 VM 订阅或云账户；请另行完成机器的开通与安全设置。
 
-## Make the controller reachable
+## 让控制器可达
 
-The remote machine makes an outbound connection to your Desktop App. It still needs a network path to the app's listening address. The app normally uses a loopback address, which another computer cannot reach directly.
+远程机器会向你的桌面应用发起出站连接，但它仍需要一条能到达应用监听地址的网络路径。应用通常使用回环地址（loopback address），而其他计算机无法直接访问回环地址。
 
-In **Settings → Machines → Add a machine…**, follow the reachability instructions. An SSH reverse tunnel or an appropriately configured private VPN/tailnet are supported approaches. Use the actual port shown in the card; don't assume it is always 8765.
+在 **设置 → 机器 → 添加机器…**（Settings → Machines → Add a machine…）中，按照可达性说明操作。受支持的方式包括 SSH 反向隧道，以及配置得当的私有 VPN/tailnet。请使用卡片上显示的实际端口；不要想当然地认为它总是 8765。
 
 <details>
-<summary>Example: an SSH reverse tunnel</summary>
+<summary>示例：一条 SSH 反向隧道</summary>
 
-If the app is using port 8765, run this on your desktop and leave it running:
+如果应用正在使用端口 8765，请在你的桌面机上运行以下命令并让它保持运行：
 
 ```sh
 ssh -N -o ServerAliveInterval=15 -R 8765:localhost:8765 you@your-machine
 ```
 
-On the remote machine, the forwarded controller appears at `127.0.0.1:8765`. Adjust both sides to the port displayed by your app. A tunnel can end when either computer sleeps or reboots; it is not a substitute for persistent connectivity.
+在远程机器上，转发过来的控制器会出现在 `127.0.0.1:8765`。两端请都改成你的应用所显示的端口。任一台计算机休眠或重启时，隧道都可能中断；它不能替代持久的连通性。
 
-For a private VPN, follow the app's opt-in listening instructions and use the private address. Do not expose the controller directly to the public internet merely to make enrollment work.
+对于私有 VPN，请按照应用中的可选监听设置操作，并使用私有地址。不要为了让注册（enrollment）顺利工作而把控制器直接暴露到公共互联网上。
 
 </details>
 
-## Enroll it
+## 注册机器
 
-Opening **Add a machine…** creates a short-lived, one-use enrollment command. Run that command on the intended machine and verify its displayed fingerprint against `openworker machine status` there.
+打开 **添加机器…**（Add a machine…）会生成一条短时效、单次使用的注册命令。在目标机器上运行该命令，并用那台机器上的 `openworker machine status` 核对其显示的指纹。
 
 ```sh
 openworker join http://127.0.0.1:8765/j/<one-time-token> --name=my-machine
 ```
 
-The command above is a shape example; copy the real command from your app. Treat it as a credential while it is valid. Don't put enrollment links in screenshots, source control or bug reports.
+上面的命令只是格式示例；请从你的应用复制真实命令。在它仍然有效期间，请把它当作凭据对待。不要把注册链接放进截图、源码管理或缺陷报告里。
 
-The card can offer **Provision with my model keys**. Leaving this selected copies credentials to the joining machine, encrypted to that machine's identity. Select it only when you trust the machine and want it to hold those credentials. You can configure access later instead.
+卡片上可能会提供 **使用我的模型密钥开通**（Provision with my model keys）选项。保持勾选时，凭据会被复制到正在加入的机器上，并使用该机器的身份进行加密。只有当你信任这台机器、并希望由它持有这些凭据时，才选择该选项。你也可以改为稍后再配置访问权限。
 
-## Give it model and tool access
+## 为它配置模型与工具访问权限
 
-The remote agent uses the remote machine's model providers. Use its **Keys** controls or select that machine in Settings to manage the connections available there. Changing a key on the laptop does not automatically rotate an already deployed copy; check the remote deployment status.
+远程智能体使用远程机器上的模型提供商。使用该机器的 **密钥**（Keys）控件，或在设置中选择那台机器，以管理其上可用的连接。在笔记本电脑上更换密钥并不会自动轮换已部署的副本；请检查远程的部署状态。
 
-Connector transfer is capability-dependent. Some account types need their own sign-in. See [Connect your apps](connectors.md#on-another-machine).
+连接器是否可以转移取决于其自身的能力。某些账户类型需要单独登录。参见[连接你的应用与工具](connectors.md#在另一台机器上)。
 
-## Keep it running
+## 让它持续运行
 
-On a Linux machine, the service command configures the supported user service:
+在 Linux 机器上，service 命令会配置受支持的用户级服务：
 
 ```sh
 openworker machine service install
 ```
 
-Check its instructions for running across logouts. On a systemd machine, user lingering may require an administrator. Keep any SSH tunnel or VPN path available as well.
+请查看其关于在注销后持续运行的说明。在 systemd 机器上，用户驻留（user lingering）可能需要管理员权限。同时请确保任何 SSH 隧道或 VPN 路径保持可用。
 
-An already running remote agent can continue while the Desktop App is closed. Actions waiting for your approval can still pause until you reconnect and respond. New remote requests require a working connection.
+已经在运行的远程智能体可以在桌面应用关闭期间继续运行。等待你审批的操作仍可能暂停，直到你重新连接并作出回应。新的远程请求则需要一条可用的连接。
 
-Next: [Choose where work runs](run-location.md).
+下一步：[选择工作运行的位置](run-location.md)。

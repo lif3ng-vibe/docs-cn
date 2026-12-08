@@ -1,14 +1,14 @@
-# Skills and memory
+# 技能与记忆
 
-Teach a reusable workflow and keep the preferences you want coworkers to remember.
+把可复用的工作流教给协作者（coworker），并保留你希望协作者记住的偏好设置。
 
-Skills, saved memory and conversation history solve different problems. A skill describes **how to do a task**. Memory stores useful persistent preferences. A conversation records **what happened in that task**.
+技能、已保存的记忆与对话历史各自解决的是不同的问题。技能描述的是**如何完成一项任务**。记忆存储有用的持久化偏好设置。对话记录的则是**该任务中发生了什么**。
 
-## Use a skill for repeatable instructions
+## 将技能用于可重复执行的指令
 
-Open **Settings → Skills** to inspect and manage the skills available on the selected machine. A skill can describe a workflow such as preparing a weekly report, reviewing a document or following a team's writing convention.
+打开 **设置 → 技能**（Settings → Skills），查看并管理所选机器上可用的技能。一项技能可以描述某种工作流，例如撰写周报、审查文档，或遵循团队的写作规范。
 
-Use the available create/install controls, or ask the coworker to help draft a skill:
+使用界面中提供的创建/安装控件，或者让协作者帮忙起草一项技能：
 
 ```text
 Help me create a weekly-status skill. Use decisions, progress, risks
@@ -16,22 +16,22 @@ and next steps as the sections. Keep the report under 300 words and
 never send it automatically. Show me the instructions before saving.
 ```
 
-Review the instructions and supporting files before accepting the skill. Installing instructions from a third party can steer an agent with your granted access; use sources you trust.
+在接受技能之前，先审查其指令与配套文件。安装来自第三方的指令，可能会借助你所授予的权限来引导智能体的行为；请使用你信任的来源。
 
-## Keep permissions separate
+## 保持权限分离
 
-A skill does not grant an account, a folder or permission to publish. A writing skill can describe how to send a report, but the actual send still follows the conversation's authorization, tool permissions and approval mode.
+技能本身不会授予任何账号、文件夹或发布权限。一项写作技能可以描述如何发送报告，但实际的发送仍会遵循当前会话的授权、工具权限与审批模式。
 
-The app-building skill is a different workflow for developers using the [Harness SDK](https://openworker.com/docs/sdk/). It is not required to use a Desktop App skill. Developers can install it into this app with `--agent openworker`, which adds it to a project's `.coworker/skills` folder or, with `--global`, to the app's own skills folder; it then appears in **Settings → Skills**.
+应用构建技能（app-building skill）是面向使用 [Harness SDK](https://openworker.com/docs/sdk/) 的开发者的另一套工作流。使用桌面应用（Desktop App）技能并不需要安装它。开发者可以通过 `--agent openworker` 把它安装进本应用：这会将其加入项目的 `.coworker/skills` 文件夹，或者在配合 `--global` 时加入应用自身的技能文件夹；随后它会出现在 **设置 → 技能** 中。
 
-## Review saved memory
+## 查看已保存的记忆
 
-Open **Settings → Memory** to see stored preferences and your persistent instructions. Where enabled, **Remember new things about me** allows useful lasting details from conversations to be saved. Inspect, edit or remove entries that are wrong or no longer wanted.
+打开 **设置 → 记忆**（Settings → Memory），查看已存储的偏好设置和你的持久化指令。在启用了该功能的情况下，**记住关于我的新信息**（Remember new things about me）允许把对话中有用的长期细节保存下来。请检查、编辑或移除错误或不再需要的条目。
 
-Turning new saves off does not necessarily stop existing memories from being used. Remove saved entries too if you don't want them available to future conversations. Existing open conversations can retain earlier context even after a saved entry is changed.
+关闭新记忆的保存并不一定会让已有记忆停止被使用。如果你不想让某些内容可供未来的对话使用，请把已保存的条目也一并删除。即使已保存的条目被修改，已经打开的对话仍可能保留较早的上下文。
 
-Avoid storing credentials or other secrets as memory. A preference can become part of future model context, including context sent to a cloud provider.
+避免把凭据或其他机密内容存为记忆。一项偏好设置可能成为未来模型上下文的一部分，包括发送给云提供商的上下文。
 
-## On a remote machine
+## 在远程机器上
 
-Check the machine selected in Settings. Skills and memory are machine-scoped; don't assume a local edit has synchronized everywhere. Remote management support varies by feature and build. If the settings page directs you to a conversation on that machine, use that route instead of editing the laptop's settings by mistake.
+检查设置中所选的机器。技能和记忆是按机器划分作用域的；不要想当然地认为本地所做的修改已经同步到了所有地方。远程管理支持因功能和构建版本而异。如果设置页面引导你前往那台机器上的某个会话，请改用这条路径，而不是误改笔记本电脑上的设置。

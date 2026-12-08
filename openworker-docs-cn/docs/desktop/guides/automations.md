@@ -1,12 +1,12 @@
-# Schedule recurring work
+# 安排周期性工作
 
-Turn a task you understand into work OpenWorker repeats on a schedule.
+把你已经理解的一项任务，变成 OpenWorker 按计划重复执行的工作。
 
-Open **Automations** in the sidebar. Start with a template or **New automation**, or ask a coworker to propose a recurring task in a conversation. Review the instructions, connections, destination and schedule before saving it.
+在侧边栏打开 **自动化**（Automations）。可以从模板或 **新建自动化**（New automation）开始，也可以在对话中让协作者（coworker）提出一个周期性任务。保存之前，请检查其中的指令、连接、投递目标和定时安排。
 
-## Start with a draft-only workflow
+## 先从仅产出草稿的工作流开始
 
-Try a recurring brief that saves a result in the app before adding outward actions:
+在添加对外动作之前，可以先试用一条会把结果保存在应用内的周期性简报：
 
 ```text
 Every weekday morning, prepare a short summary of the project updates
@@ -14,22 +14,22 @@ available through the connections I enable. Keep the result in the
 app for me to review. Don't post or send it anywhere.
 ```
 
-Confirm the schedule and the actual sources. A task that posts to Slack or updates another service has a different permission scope from one that only prepares a draft.
+请确认定时安排和实际的数据来源。一个会发布到 Slack 或更新其他服务的任务，与一个只准备草稿的任务，所需的权限范围并不相同。
 
-## Review a run
+## 检查一次运行
 
-Each run has a conversation you can open from the automation. Check what it read, what it produced and whether it is waiting for a question or approval. Use **Run now** for an initial test and verify the output before relying on the schedule.
+每次运行都有对应的对话，可以从该自动化条目中打开。检查它读取了什么、产出了什么，以及是否正在等待提问或审批。初次测试可以使用 **立即运行**（Run now），并在依赖定时安排之前先验证输出。
 
-Where a template offers a standing permission for a specific recurring action, read and approve that scope deliberately. Don't assume one manual approval authorizes all future runs.
+当某个模板为特定的周期性动作提供长期有效的权限时，请仔细阅读并审慎批准该权限范围。不要以为手动批准一次，就等于授权了今后的所有运行。
 
-## Keep the host available
+## 确保宿主机器可用
 
-Scheduled work requires the OpenWorker process on the machine hosting it to be running. A sleeping laptop is not an always-on worker. The app offers a **Keep this system awake** preference, and a [joined remote machine](machines.md) can provide a more persistent host when the task is created there.
+定时执行的工作要求承载它的机器上的 OpenWorker 进程保持运行。一台休眠中的笔记本电脑并不是随时在线的 worker。应用提供了 **保持系统唤醒**（Keep this system awake）偏好设置；如果把任务创建在[已接入的远程机器](machines.md)上，那台机器可以作为更持久的宿主。
 
-Check the schedule displayed by the app, especially around travel or time-zone changes. A missed schedule does not imply every missed occurrence will be replayed; inspect the next run and history.
+请留意应用中显示的定时安排，尤其是在出差或跨时区之后。错过一次定时，并不意味着所有错过的执行都会补跑；请检查下一次运行和历史记录。
 
-## Pause and change it
+## 暂停并调整
 
-Pause an automation when its inputs, permissions or intended audience change. Review its saved instructions and delivery target before enabling it again. A successful run last week doesn't prove a changed external service or credential still works today.
+当自动化的输入、权限或目标受众发生变化时，先把它暂停。重新启用之前，检查其保存的指令和投递目标。上周一次成功的运行，并不能证明已经变更的外部服务或凭据今天仍然可用。
 
-For unattended decisions, review [Approvals and Auto-approve](approvals.md#when-you-are-away).
+无人值守时如何决策，请参阅[审批与自动批准](approvals.md#when-you-are-away)。

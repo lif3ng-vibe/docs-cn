@@ -1,39 +1,39 @@
-# Choose where work runs
+# 选择工作在哪里运行
 
-Select the machine before starting a conversation, then use that machine's files and models.
+在开始会话之前先选定机器，然后即可使用该机器上的文件与模型。
 
-After you [join a machine](machines.md), the new-conversation setup row offers a **Runs on** choice. With no joined machines, that choice may be absent: work runs on your computer.
+[加入机器](machines.md)之后，新建会话的设置行会提供 **运行于**（Runs on）选项。如果你还没有加入任何机器，这个选项可能不会出现：此时工作就在你的计算机上运行。
 
-## Start a remote conversation
+## 开始远程会话
 
-1. Choose **New session** and the coworker you want.
-2. Set **Runs on** to the joined machine and check that it is online.
-3. Choose a model available on that machine.
-4. For folder-based work, select or enter a folder on the remote machine.
-5. Check the access and approval mode, then send your request.
+1. 选择 **新建会话**（New session），并挑选你想要的协作者（coworker）。
+2. 把 **运行于** 设为已加入的机器，并确认它处于在线状态。
+3. 选择该机器上可用的模型。
+4. 如果要处理某个文件夹中的工作，请选定或输入远程机器上的一个文件夹。
+5. 检查访问权限与审批模式，然后发送你的请求。
 
-The selected machine belongs to that conversation. Opening a new conversation elsewhere doesn't move an existing session or copy its files.
+选定的机器会归属于那次会话。在别处开启新的对话，并不会移动已有的会话，也不会复制它的文件。
 
-## Keep the three locations straight
+## 分清三个位置
 
-| Item | Which machine matters? |
+| 条目 | 取决于哪台机器？ |
 |---|---|
-| Repository, input files and generated outputs | The machine running the conversation |
-| API keys and connected accounts used by the agent | That machine's configured connections |
-| Local model endpoint | Reachable from the agent's machine; `localhost` means that machine |
-| Voice dictation | The Desktop App device where you record |
-| Tool sandbox | Configured on the machine running those tools |
+| 仓库、输入文件与生成的输出 | 运行该会话的机器 |
+| 智能体使用的 API 密钥与已连接的账户 | 那台机器上配置的连接 |
+| 本地模型端点 | 需可从智能体所在机器访问；`localhost` 指的就是那台机器 |
+| 语音听写 | 你进行录音的那台桌面应用（Desktop App）设备 |
+| 工具沙盒 | 在运行这些工具的机器上配置 |
 
-To use a local file remotely, transfer or clone it there through an authorized workflow first. Selecting a folder on the laptop doesn't automatically mount it into the remote session.
+要在远程使用本地文件，请先通过获得授权的工作流把它传输或克隆过去。在笔记本电脑上选定某个文件夹，并不会自动把它挂载到远程会话中。
 
-## Follow remote work
+## 跟进远程工作
 
-Remote sessions appear in the app with a machine indicator. Open one to read its activity and continue the conversation. The Inbox can surface questions and approval requests from connected machines.
+远程会话在应用中会显示机器标识。打开其中一个即可查看它的活动并继续对话。收件箱（Inbox）可以集中呈现来自已连接机器的问题与审批请求。
 
-When a machine is offline, previously viewed conversations may remain readable as cached history. A cached transcript isn't a live connection: you cannot assume a command finished, a file changed or an approval was delivered until the machine reconnects.
+机器离线时，之前查看过的对话可能仍以缓存历史的形式保持可读。缓存下来的对话记录并不等于实时连接：在机器重新连上之前，你不能假定某条命令已经执行完毕、某个文件已经更改，或某项审批已经送达。
 
-## Decide between local and remote
+## 本地还是远程
 
-Use your computer for quick tasks involving local documents or tools already installed there. Use another machine for a persistent development environment, Linux-specific dependencies or work that should keep running independently of your laptop.
+涉及本地文档或本机已安装工具的快速任务，用你的计算机即可完成。需要持久化的开发环境、Linux 专属依赖，或是应当独立于笔记本电脑持续运行的工作时，则使用另一台机器。
 
-A remote machine is not automatically a restricted environment. Configure [sandboxing](sandbox.md), network access and credentials on it just as deliberately as on your computer.
+远程机器并不会自动成为受限环境。请像在自己的计算机上一样，审慎地在它上面配置[沙盒](sandbox.md)、网络访问与凭据。

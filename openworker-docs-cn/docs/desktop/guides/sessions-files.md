@@ -1,37 +1,37 @@
-# Conversations and files
+# 对话与文件
 
-Keep related work in one conversation and share only the files needed for it.
+把相关的工作放在同一场对话里，只共享完成这项工作所需的文件。
 
-A conversation records messages and tool activity. The files an agent creates are separate deliverables on the machine running that conversation. Reopening a conversation restores its history; it does not make copies of every external file it referenced.
+对话会记录消息与工具活动。智能体创建的文件是独立的交付物（deliverable），存放在运行这场对话的机器上。重新打开一场对话可以恢复它的历史记录，但不会把它引用过的每一个外部文件都复制一份。
 
-## Choose a working folder
+## 选择工作文件夹
 
-For a folder-based coworker, select the project or workspace before starting. For everyday work, the session can have its own working area and access additional folders you share.
+对于基于文件夹的协作者（coworker），请在开始之前先选定项目或工作区。对于日常工作，会话可以拥有自己的工作区域，并访问你分享的其他文件夹。
 
-In **Settings → General → Files**, choose the default location for new conversations' working folders. Existing conversations keep their current folder. Changing this preference does not move old work.
+在 **设置 → 通用 → 文件**（Settings → General → Files）中，可以为新对话的工作文件夹选择默认位置。现有对话会保留当前文件夹，更改这项偏好不会移动旧的工作内容。
 
-## Give access to another folder
+## 授予其他文件夹的访问权限
 
-Open the conversation's **Access** section and choose **Give access to a folder…**. Select the folder and decide whether to enable **Allow writing (read-write)**. Additional folders are read-only unless you explicitly allow writing.
+打开对话的 **访问权限**（Access）部分，选择 **授予文件夹访问权限…**（Give access to a folder…），选定文件夹，并决定是否启用 **允许写入（读写）**（Allow writing (read-write)）。除非你明确允许写入，其他文件夹一律为只读。
 
-Use a small, task-specific folder when possible. Read-only access helps prevent edits through supported file tools; full command isolation depends on your [sandbox configuration](sandbox.md). A folder selection alone is not an operating-system sandbox.
+尽量使用一个小而贴合任务的文件夹。只读访问有助于避免通过受支持的文件工具进行编辑；完整的命令隔离则取决于你的[沙盒配置](sandbox.md)。仅选择一个文件夹并不等于操作系统级的沙盒。
 
-For remote conversations, select a path on the remote machine. Local files don't appear there automatically.
+对于远程对话，请选择远程机器上的一个路径。本地文件不会自动出现在那里。
 
-## Attach context to a message
+## 为消息附加上下文
 
-Use the composer's attachment control for supported images and files. PDF handling depends on the selected model. Some models read PDFs natively; others use the configured text-extraction or page-image fallback. Review any size or page-limit notice before sending.
+使用消息输入框（composer）中的附件控件添加受支持的图片和文件。PDF 的处理方式取决于所选模型：一些模型可以原生读取 PDF，另一些则使用已配置的文本提取或页面图像回退方案。发送之前，请留意任何关于大小或页数限制的提示。
 
-Attaching a document can put its contents into model context. If you use a cloud provider, that context can leave the machine. For a large folder, letting the agent read selected files is often more useful than attaching everything.
+附加文档可能会把其内容放进模型上下文。如果你使用的是云提供商，这些上下文就可能离开这台机器。对于一个很大的文件夹，让智能体读取其中选定的文件，通常比把所有文件都附加进来更有用。
 
-## Find and check deliverables
+## 查找并检查交付物
 
-Ask the coworker to name the destination file and folder. Use the file or preview controls shown in the app, or open the path in Finder or File Explorer. If a preview is unavailable, the saved file can still be inspected in its normal application.
+请协作者说明目标文件与文件夹。使用应用中显示的文件或预览控件，或者在访达（Finder）或文件资源管理器（File Explorer）中打开该路径。如果预览不可用，仍然可以用相应的应用程序查看已保存的文件。
 
-Before sharing an output, check that the file exists, opens correctly and matches your request. For source-sensitive work, ask for filenames or references behind important claims.
+在分享输出之前，请确认文件存在、能够正常打开，并且符合你的要求。对于注重来源的工作，可以要求提供重要结论背后的文件名或出处。
 
-## Continue or start fresh
+## 继续还是重新开始
 
-Use the same conversation for follow-up edits and clarifications. Start a new one for a different task, coworker or machine. When context gets long, compaction can summarize older material; important decisions are worth keeping in an actual project file or brief.
+后续的修改和澄清请继续使用同一场对话。如果是不相关的新任务，或者想换一位协作者或一台机器，请开启新的对话。当上下文变得很长时，压缩（compaction）可以总结较早的内容；重要的决策值得写进实际的项目文件或简报中保存。
 
-For a practical example, [create and refine a meeting brief](first-task.md).
+如需一个实际的示例，请参阅[创建并完善一份会议简报](first-task.md)。
