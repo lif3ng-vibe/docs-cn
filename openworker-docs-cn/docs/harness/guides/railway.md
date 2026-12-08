@@ -1,6 +1,6 @@
-# Deploy your app on Railway
+# 在 Railway 上部署你的应用
 
-Host your frontend and API together, with the harness running beside your Node server.
+把前端与 API 托管在一起，让 harness 运行在你的 Node 服务器旁。
 
 ```text
 Browser → Railway HTTPS → Node server (pages + API)
@@ -9,13 +9,11 @@ Browser → Railway HTTPS → Node server (pages + API)
                               └─ persistent volume → sessions + app records
 ```
 
-Start with one service and one replica. This is application hosting: no separate
-OpenWorker service cluster or OpenShell installation is required for a document
-assistant that uses application-supplied inputs.
+从一个服务、一个副本起步。这属于应用托管：对于由应用提供输入的文档助手来说，无需单独的 OpenWorker 服务集群，也无需安装 OpenShell。
 
-## Build with the skill
+## 使用技能构建
 
-Install the [builder skill](../../../skills/README.md), then ask:
+安装 [builder 技能](../../../skills/README.md)，然后提出如下请求：
 
 ```text
 Use openworker-harness-builder to deploy this web app on Railway. Serve the UI
@@ -24,26 +22,23 @@ sessions on a volume, require authentication for agent endpoints, and test
 streaming and recovery before deployment.
 ```
 
-The skill includes the detailed Railway recipe and Docker assets. It adapts to
-an existing app rather than requiring an OpenWorker repository checkout.
+该技能包含详细的 Railway 配方与 Docker 资产。它会适配你现有的应用，而不要求检出 OpenWorker 仓库。
 
-## Prepare your server
+## 准备你的服务器
 
-- Listen on `0.0.0.0` and `process.env.PORT`.
-- Install the SDK as a production dependency, with optional runtime packages enabled.
-- Keep API keys in Railway runtime variables; never put them in frontend code or the image.
-- Pass an absolute directory on the mounted volume to `Harness.start({ stateDir })`.
-- Persist your own user/document-to-session mapping as well as harness state.
-- Authenticate agent endpoints and authorize each session lookup.
-- Shut down the harness on termination and handle stream cancellation explicitly.
+- 监听 `0.0.0.0` 与 `process.env.PORT`。
+- 将 SDK 安装为生产依赖，并启用可选的运行时软件包。
+- 把 API 密钥放在 Railway 运行时变量中；绝不放入前端代码或镜像。
+- 把挂载卷上的一个绝对目录传给 `Harness.start({ stateDir })`。
+- 同时持久化你自己的用户/文档到会话的映射，以及 harness 状态。
+- 对智能体端点做身份验证，并对每次会话查询做授权。
+- 在终止时关闭 harness，并显式处理流取消。
 
-Use a glibc Linux image, such as Debian Node, with CA certificates and the native
-runtime's OpenSSL dependency. Install the runtime inside that image; do not copy
-your laptop's executable into a Linux deployment.
+使用 glibc Linux 镜像，例如 Debian Node，并包含 CA 证书与原生运行时所需的 OpenSSL 依赖。在该镜像内安装运行时；不要把你笔记本电脑上的可执行文件复制进 Linux 部署。
 
-## Deploy PDF Notes
+## 部署 PDF Notes
 
-From the example directory, verify the application locally first:
+在示例目录中，先在本地验证应用：
 
 ```sh
 npm run setup
@@ -51,40 +46,25 @@ npm test
 npm run web
 ```
 
-Create a Railway service from your application repository. For the monorepo
-example, set its root directory to `harness/examples/quickstart` and use the
-included Dockerfile. Configure:
+从你的应用仓库创建一个 Railway 服务。对于 monorepo 示例，将其根目录设置为 `harness/examples/quickstart`，并使用自带的 Dockerfile。进行如下配置：
 
-| Setting | Value |
+| 设置 | 取值 |
 | --- | --- |
-| Model credentials | `OPENAI_API_KEY`, supplied as a secret |
-| Model | `OPENWORKER_MODEL`, an available Responses model with PDF support |
-| Demo access | `APP_ACCESS_TOKEN`, a private random value |
-| Volume mount | `/state` |
-| Session directory | `OPENWORKER_STATE_DIR=/state` |
-| Networking | Railway supplies `PORT`; the container listens on all interfaces |
+| 模型凭据 | `OPENAI_API_KEY`，以密钥（secret）形式提供 |
+| 模型 | `OPENWORKER_MODEL`，一个支持 PDF 的可用 Responses 模型 |
+| 演示访问 | `APP_ACCESS_TOKEN`，一个私有的随机值 |
+| 卷挂载 | `/state` |
+| 会话目录 | `OPENWORKER_STATE_DIR=/state` |
+| 网络 | Railway 会提供 `PORT`；容器监听所有网络接口 |
 
-Ensure the mounted `/state` is writable by the image's `node` user (UID 1000).
-Use your platform's approved volume-ownership setup and check startup logs; the
-[skill recipe](../../../skills/openworker-harness-builder/references/railway.md)
-discusses Railway-specific volume permissions.
+确保挂载的 `/state` 对镜像中的 `node` 用户（UID 1000）可写。采用你的平台官方认可的卷属主设置方式，并检查启动日志；[技能配方](../../../skills/openworker-harness-builder/references/railway.md)讨论了 Railway 特有的卷权限问题。
 
-Generate a Railway domain and open the UI over HTTPS. Enter the application access
-token in its settings. This demo token is for a single-user instance; a multi-user
-product needs individual login and ownership checks.
+生成一个 Railway 域名，并通过 HTTPS 打开 UI。在其设置中输入应用访问令牌。这个演示令牌仅适用于单用户实例；多用户产品需要独立的登录与属主校验。
 
-The PDF Notes demo keeps document handles in memory, so a restart requires re-upload.
-Its accepted session data persists on the volume. To offer seamless reopening,
-persist the app's handle/session mapping and resume that session.
+PDF Notes 演示把文档句柄保存在内存中，因此重启后需要重新上传。它已接受的会话数据会持久化在卷上。要提供无缝的重新打开体验，请持久化应用的句柄/会话映射并恢复该会话。
 
-## Verify your deployment
+## 验证你的部署
 
-Upload a small PDF, observe streaming before completion, ask a follow-up and test
-cancellation. Check unauthorized requests are rejected. For a product that resumes
-conversations, replace the deployment and confirm the same saved session reference
-can be reopened from persistent storage.
+上传一个小型 PDF，在完成前观察流式输出，追问一个后续问题并测试取消。确认未经授权的请求会被拒绝。对于需要恢复对话的产品，替换部署后确认同一个已保存的会话引用可以从持久化存储中重新打开。
 
-The single-service Railway recipe has been tested live with an earlier published
-SDK. Test the exact current package and your application before launch; that
-qualification does not establish multi-replica or zero-downtime behavior.
-See the [complete deployment recipe](../../../skills/openworker-harness-builder/references/railway.md).
+单服务的 Railway 配方已使用较早发布的 SDK 实测通过。上线前请对当前确切版本的软件包和你的应用进行测试；该验证并不能证明多副本或零停机行为。参见[完整部署配方](../../../skills/openworker-harness-builder/references/railway.md)。

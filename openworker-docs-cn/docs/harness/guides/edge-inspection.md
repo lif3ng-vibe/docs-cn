@@ -1,14 +1,8 @@
-# An inspection app for the edge
+# 面向边缘环境的巡检应用
 
-InspectionBuddy is a complete sample built with the OpenWorker Harness SDK.
-An inspector uploads a part photo, reviews visible findings and suggested checks,
-asks follow-up questions, and records a human decision. Six synthetic part photos
-provide a starting point.
+InspectionBuddy 是一个使用 OpenWorker Harness SDK 构建的完整示例。质检员（inspector）上传零件照片，查看可见的检查发现与建议检查项，提出后续问题，并记录人工判定。六张合成零件照片提供了上手起点。
 
-A factory can keep lightweight interfaces at its inspection stations while a
-site-local server runs the agent sessions and stores inspection records. Operators
-can reopen their work after closing the browser; the UI does not own the agent
-process or provider credential.
+工厂可以在巡检工位保留轻量界面，由站点本地的服务器运行智能体会话并存储巡检记录。操作员关闭浏览器后可以重新打开自己的工作；UI 既不持有智能体进程，也不持有提供商凭据。
 
 ```text
 Inspection workstation               Site-local edge server
@@ -26,52 +20,35 @@ Inspection workstation               Site-local edge server
                                           Vision model provider
 ```
 
-This sample uses cloud vision. The photo and context leave the site for inference;
-edge-hosted orchestration is not offline inference. Model keys stay with trusted
-harness workers. Your app owns user authentication and inspection authorization.
+本示例使用云端视觉模型。照片与上下文会离开厂区送往推理；托管在边缘的编排并不意味着离线推理。模型密钥保存在受信任的 harness worker 上。用户认证与巡检授权由你的应用自己负责。
 
-## Try it without Kubernetes
+## 无需 Kubernetes 即可试用
 
-The same app can use a managed harness process on your computer:
+同一个应用也可以在你的电脑上使用一个托管的 harness 进程：
 
 ```sh
 cd harness/examples/expertbuddy
 npm ci
 cp .env.example .env
-# Edit .env: supply OPENAI_API_KEY and a vision-capable OW_MODEL.
+# 编辑 .env：填入 OPENAI_API_KEY 以及一个支持视觉能力的 OW_MODEL。
 npm start
 ```
 
-Open [localhost:4336](http://127.0.0.1:4336). Local mode uses a tool-free agent,
-immutable image/reference attachments, SQLite sessions and traces, and a local
-photo/record directory. It calls a real model. It does not require Docker,
-OpenShell or a Kubernetes cluster.
+打开 [localhost:4336](http://127.0.0.1:4336)。本地模式使用无工具的智能体、不可变的图片/参考资料附件、SQLite 会话与追踪，以及一个本地的照片/记录目录。它会调用真实模型，不需要 Docker、OpenShell 或 Kubernetes 集群。
 
-The [example README](../../../harness/examples/expertbuddy/README.md) covers the
-workflow, configuration, source map and tests. The directory retains its original
-`expertbuddy` name; the sample app is branded InspectionBuddy.
+[示例 README](../../../harness/examples/expertbuddy/README.md) 涵盖了工作流、配置、源码结构映射与测试。目录保留了原始名称 `expertbuddy`；示例应用以 InspectionBuddy 作为品牌名。
 
-## Move the agent to a service
+## 将智能体迁移到服务
 
-Use the [edge deployment playbook](../../../harness/examples/expertbuddy/deploy/README.md)
-to register the agent and RuntimeProfile, issue an owned operator credential, and
-connect the application to your service over HTTPS. It includes a Kubernetes app
-manifest; installing the OpenWorker service is a separate operator step.
+使用[边缘部署手册](../../../harness/examples/expertbuddy/deploy/README.md)注册智能体与 RuntimeProfile，签发属于你自己的操作员凭据，并让应用通过 HTTPS 连接到你的服务。其中包含一个 Kubernetes 应用清单；安装 OpenWorker 服务是另一个独立的运维步骤。
 
-A [local Docker service](../../../deploy/service/README.md) runs the service roles
-and PostgreSQL in Compose but still needs a reachable OpenShell gateway backed by
-Kubernetes. For a fully cluster-free app test, use the local managed mode above.
-For service/OpenShell qualification, use [private Kubernetes](private-kubernetes.md).
+[本地 Docker 服务](../../../deploy/service/README.md) 在 Compose 中运行各个服务角色与 PostgreSQL，但仍需要一个由 Kubernetes 支撑、可达的 OpenShell 网关。要做完全不依赖集群的应用测试，请使用上文的本地托管模式。要做服务与 OpenShell 的资格验证，请使用[私有 Kubernetes](private-kubernetes.md)。
 
-## What to look for
+## 值得关注的要点
 
-- Photo-grounded findings and image annotations, distinct from the inspector’s final decision.
-- Streamed agent activity and reported input/output tokens across follow-up turns.
-- Saved photos, reports and decisions that survive app restarts.
-- Explicit session recovery rather than automatic replay of uncertain requests.
+- 基于照片的检查发现与图像标注，区别于质检员的最终判定。
+- 跨后续轮次的流式智能体活动，以及上报的输入/输出 token。
+- 保存下来的照片、报告与判定在应用重启后依然保留。
+- 显式的会话恢复，而不是对不确定请求的自动重放。
 
-The sample’s app store has one writer; keep one replica and retain its data volume.
-Add shared storage, organization identity and per-user authorization for production.
-Synthetic images and demo guidelines are not manufacturing acceptance criteria.
-Continue with [attachments](attachments.md) and [observability](observability.md)
-for the SDK capabilities behind this workflow.
+示例的应用存储只有一个写入者；请保持单个副本并保留其数据卷。进入生产环境时，再增加共享存储、组织身份与按用户的授权。合成图片与演示用的检查指南并非制造验收标准。想了解这一工作流背后的 SDK 能力，请继续阅读[附件](attachments.md)与[可观测性](observability.md)。
