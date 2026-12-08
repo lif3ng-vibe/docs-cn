@@ -1,23 +1,18 @@
-# Agent alignment
+# 智能体对齐
 
-An action can be technically permitted and still be unrelated to the user's task.
-OpenWorker separates **what an agent can reach** from **whether an action is
-justified by the user's request**.
+一个动作即使技术上被允许，也可能与用户的任务毫无关系。OpenWorker 将**智能体能触及的范围**与**动作是否由用户请求赋予正当性**区分开来。
 
-For example, a coding agent may be allowed to read a project file. That does not
-mean a request to fix a UI bug authorizes uploading the file to an external service.
+例如，编程智能体可能被允许读取某个项目文件。这并不意味着一个修复 UI 缺陷的请求就授权将该文件上传到外部服务。
 
-## Choose an approval mode
+## 选择审批模式
 
-| Mode | What happens |
+| 模式 | 行为 |
 |---|---|
-| Ask | Required decisions go to a human; responses and session grants are durable. |
-| Auto-approve | A separate reviewer evaluates eligible actions. Uncertainty or reviewer failure pauses for a human. |
-| Bypass | Human approval is skipped. Required access policy, sandbox limits and guardrails still apply. |
+| 询问（Ask） | 需要的决策会交给人工处理；回复与会话授权（grant）是持久的。 |
+| 自动批准（Auto-approve） | 由一个独立的审查者评估符合条件的动作。出现不确定性或审查者失败时会暂停，等待人工处理。 |
+| 绕过（Bypass） | 跳过人工审批。必需的访问策略、沙盒限制与护栏仍然生效。 |
 
-The default is `approvals: { mode: "always" }`: tools require a human decision
-unless a valid session grant covers them. To use a model reviewer, register its
-provider first and select it explicitly:
+默认值为 `approvals: { mode: "always" }`：工具需要人工决策，除非有有效的会话授权覆盖它们。要使用模型审查者，请先注册其提供商，再显式选择它：
 
 <!-- sdk-tabs -->
 ### TypeScript
@@ -46,29 +41,17 @@ let agent = harness.create_agent(Agent::new("support-agent-v1")
 ```
 <!-- /sdk-tabs -->
 
-The application registers the two example tools and supplies its model IDs.
-Automatic review may allow, deny or ask a human. The UI still needs the
-[approval interruption loop](streaming.md#streaming-with-tool-approvals).
-Use `mode: "never"` only when your application intentionally bypasses that review;
-it does not disable hard permissions or guardrails. See [all approval modes](sessions.md#approvals-and-questions).
+应用会注册这两个示例工具并提供自己的模型 ID。自动审查可能允许、拒绝或转为询问人工。UI 仍然需要[审批中断循环](streaming.md#带工具审批的流式输出)。仅当应用有意绕过该审查时才使用 `mode: "never"`；它不会禁用硬性权限或护栏。参见[全部审批模式](sessions.md#审批与提问)。
 
-Configure the reviewer's model separately from the working agent. Keep task context,
-tool effects and source-labelled information available to the review process.
-Tool output, memory and messages from another agent are data, not new human consent.
+审查者的模型要与工作智能体分开配置。让任务上下文、工具效果以及带来源标注的信息对审查过程保持可用。来自其他智能体的工具输出、记忆和消息都只是数据，而不是新的人工同意。
 
-## Keep the layers independent
+## 保持各层相互独立
 
-- **Access policy and OpenShell** constrain resources and execution.
-- **Approval/review** decides whether an action is appropriate for the task.
-- **Guardrails and hooks** apply required application rules to content and actions.
-- **Compliance records** retain the decisions and committed activity for inspection.
+- **访问策略与 OpenShell** 约束资源与执行。
+- **审批/审查** 决定某个动作是否适合该任务。
+- **护栏与钩子**（hook）对内容和动作应用必需的应用规则。
+- **合规记录** 保留决策与已提交的活动，以供检查。
 
-Tool categories describe effects; they are not a safety ranking. Calling a tool
-“read” or “execute” cannot remove another restriction. “Allow always” is scoped to
-the current session and its bindings, and does not disable mandatory checks.
-Auto-skipping a question also does not count as approval.
+工具类别描述的是效果，而不是安全等级。把一个工具称作“读取”或“执行”并不能移除其他限制。“始终允许”的作用范围仅限于当前会话及其绑定，并且不会禁用强制性检查。自动跳过提问同样不计为审批。
 
-These mechanisms help enforce intent; a model reviewer is not a guarantee of perfect
-judgment. Evaluate it against representative tasks and adversarial inputs from your
-application. See [guardrails](guardrails.md) and [sessions](sessions.md) for
-configuration and interruption handling.
+这些机制有助于落实意图，但模型审查者并不能保证判断完美无误。请结合应用中的代表性任务与对抗性输入来评估它。配置与中断处理参见[护栏](guardrails.md)与[会话](sessions.md)。

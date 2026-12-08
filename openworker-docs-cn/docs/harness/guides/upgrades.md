@@ -1,37 +1,23 @@
-# Upgrade stored sessions safely
+# 安全升级已存储的会话
 
-Back up your application state before changing its SDK or native runtime.
+在更换应用的 SDK 或原生运行时之前，先备份应用状态。
 
-Install the runtime selected by the SDK package. For a shared service, deploy
-compatible API and worker builds together. See [release versions](releases.md).
+安装由 SDK 包选定的运行时。对于共享服务，请一并部署相互兼容的 API 与 worker 构建。参见[发布版本](releases.md)。
 
-## SQLite applications
+## SQLite 应用
 
-The attachment-capable runtime upgrades supported schema 7/8 databases to **9**.
-The application state lock prevents concurrent runtimes from opening the same
-state directory. Older binaries refuse schema 9. Keep a pre-upgrade backup if you
-need to restore the previous application; replacing the executable alone is not
-a database downgrade.
+支持附件的运行时可将受支持的 schema 7/8 数据库升级到 **9**。应用状态锁会阻止多个运行时并发打开同一状态目录。旧版二进制文件会拒绝 schema 9。如果你需要恢复到先前的应用，请保留升级前的备份；仅替换可执行文件并不等同于数据库降级。
 
-## PostgreSQL services
+## PostgreSQL 服务
 
-Execution storage uses schema **7**. Stop admission, drain workers and stop old
-API/SDK processes before the explicit migration. Allow execution leases to finish
-or expire; do not delete ownership records to force an upgrade. Use the migration
-command documented for your matching [service build](../../../deploy/service/README.md).
+执行存储使用 schema **7**。在执行显式迁移之前，先停止准入（admission）、排空 worker，并停掉旧的 API/SDK 进程。让执行租约（lease）自然完成或到期；不要通过删除所有权记录来强行升级。请使用针对你的[服务构建](../../../deploy/service/README.md)所记载的迁移命令。
 
-Old workers are fenced from writing the new schema. Do not change a schema marker
-manually to make them start. Restore a reviewed backup for rollback rather than
-rewriting runtime metadata.
+旧 worker 会被隔离（fenced），无法写入新 schema。不要为了让它们启动而手动修改 schema 标记。回滚时应恢复经过审查的备份，而不是改写运行时元数据。
 
-## Recording storage
+## 记录存储
 
-Observability uses its own schema and connection. Run its explicit migration when
-using PostgreSQL recording, even if it shares the same PostgreSQL server as
-execution storage. Follow [recording configuration](observability.md).
+可观测性使用自己独立的 schema 与连接。在使用 PostgreSQL 记录（recording）时，请运行其显式迁移，即使该连接与执行存储共用同一台 PostgreSQL 服务器。具体做法参见[记录配置](observability.md)。
 
-## Check after an upgrade
+## 升级后检查
 
-Resume a saved session, submit a follow-up, check tools/approvals and read any
-stored attachments. Verify recording/export health when enabled. Preserve the
-previous app package and backup until your application checks pass.
+恢复一个已保存的会话、提交一次追问、检查工具与审批，并读取已存储的附件。如果启用了记录/导出功能，请验证其运行状况。在你的应用检查全部通过之前，请保留先前的应用包和备份。

@@ -1,11 +1,8 @@
-# Guardrails, hooks and compliance
+# 护栏、钩子与合规
 
-Apply application-owned checks to user input, assistant text, tool arguments and
-selected tool results. The same engine serves Rust embedded applications, Rust
-managed subprocesses, TypeScript managed subprocesses and service workers.
-Checks remain active in Ask, auto-approve and bypass modes.
+将应用自有的检查应用于用户输入、智能体文本、工具参数以及选定的工具结果。同一引擎同时服务于 Rust 内嵌应用、Rust 托管子进程、TypeScript 托管子进程与服务 worker。在询问（Ask）、自动批准（Auto-approve）与绕过（Bypass）模式下，检查始终保持生效。
 
-## Start with two rules
+## 从两条规则开始
 
 <!-- sdk-tabs -->
 
@@ -61,16 +58,11 @@ let harness = Harness::builder()
 
 <!-- /sdk-tabs -->
 
-Rule names and versions identify installed policy. Session/turn settings add
-checks; they cannot replace an inherited definition or increase its explicit
-regeneration allowance. Tool selectors use registered qualified names or unambiguous installed aliases. MCP names resolve through the registered server, so identically named tools on different servers remain distinct. Regex uses
-Rust syntax, bounded compilation and UTF-8 match offsets. Credit-card detection
-checks candidate length and Luhn; it is not a general financial-data classifier.
+规则名称与版本标识已安装的策略。会话/轮级设置只能叠加检查：它们不能替换继承而来的定义，也不能提高其显式设定的重新生成额度。工具选择器使用已注册的限定名或无歧义的已安装别名。MCP 名称经由已注册的服务器解析，因此不同服务器上同名的工具仍彼此区分。正则使用 Rust 语法、有界编译与 UTF-8 匹配偏移。信用卡检测会校验候选长度并做 Luhn 校验，它并不是通用的金融数据分类器。
 
-## Use a separate model when a pattern is insufficient
+## 模式不够用时使用单独的模型
 
-Register the privacy provider through the existing model-provider API, then refer
-to it independently of the working agent and auto-approver:
+通过现有的模型提供商 API 注册隐私提供商，然后独立于工作智能体与自动批准者来引用它：
 
 ```typescript
 const spokenPii = guard.model({
@@ -85,17 +77,11 @@ const session = await agent.newSession({
 });
 ```
 
-A detector must identify exact source fragments; the harness validates them before
-redaction. Missing credentials, invalid replies and timeouts do not become allows.
-Model checks have separate accounting and bounded output. Their provider identity
-is pinned; refreshing credentials does not silently switch the selected provider.
-Detection quality still depends on the chosen model and rule. Use labelled cases
-from your application to evaluate it.
+检测器必须识别出精确的原文片段；harness 会在脱敏（redaction）之前校验这些片段。缺少凭据、无效回复与超时都不会被当作允许处理。模型检查拥有独立的用量核算与有界输出。其提供商身份是固定的；刷新凭据不会悄悄切换所选的提供商。检测质量仍取决于所选的模型与规则，请使用应用中的已标注样本来评估它。
 
-## Hooks and custom replacements
+## 钩子与自定义替换
 
-Guardrails transform text first. Blocking hooks inspect the resulting candidate
-and return allow/block. They cannot edit a candidate after validation.
+护栏先对文本做变换。阻塞式钩子（hook）检查变换后的候选内容，并返回允许或拦截。它们无法在校验之后编辑候选内容。
 
 ```typescript
 const session = await agent.newSession({
@@ -119,7 +105,7 @@ await session.send(message, {
 });
 ```
 
-Rust callbacks use the same decisions:
+Rust 回调使用相同的决策：
 
 ```rust,ignore
 let reference = HandlerRef { name: "publication-policy".into(), version: "1".into() };
@@ -131,39 +117,28 @@ harness.register_safety_handler(reference.clone(), handler(|context, cancel| asy
 let hook = Hook::new("publication-policy", HookPhase::BeforeTool, reference);
 ```
 
-Available boundaries: `beforeInput`, `beforeModel`, `beforeTool`, `afterTool`,
-`beforeOutput`, and observational `onEvent`. Callbacks execute in application code
-for both embedded and managed SDKs. Managed callbacks use the private control lane,
-not MCP and not the agent's tool catalog. Implement blocking checks as repeatable
-checks: cancellation, reconnect and execution revalidation can invoke them again.
-Treat callback input as sensitive; do not copy it into diagnostics or reason codes.
+可用的边界：`beforeInput`、`beforeModel`、`beforeTool`、`afterTool`、`beforeOutput`，以及仅做观察的 `onEvent`。无论内嵌还是托管 SDK，回调都在应用代码中执行。托管回调走私有控制通道，既不经 MCP，也不在智能体的工具目录之内。请把阻塞式检查实现为可重复执行的检查：取消、重连与执行复核都可能再次调用它们。请将回调输入视为敏感内容，不要把它复制进诊断信息或原因代码。
 
-## What a block means
+## 拦截意味着什么
 
-| Boundary | Result |
+| 边界 | 结果 |
 |---|---|
-| User input | Reject before the working model, canonical history or submission outbox receives the rejected text. |
-| Tool arguments / before-tool hook | No dispatch. The model receives a safe error with `executed: false`. |
-| Tool result / after-tool hook | The action has already happened. Record that fact and withhold/redact its result. Never rerun the action to recover a blocked result. |
-| Assistant text | Buffer protected text. Reject the candidate and use bounded regeneration from accepted history plus safe feedback. |
-| Required check unavailable | Fail closed; active work parks with a safety interruption. Restore the handler/service, then explicitly resume. |
+| 用户输入 | 在工作模型、规范历史或提交发件箱接收到被拒文本之前就将其拒绝。 |
+| 工具参数 / 工具执行前钩子 | 不做分发。模型收到一个带 `executed: false` 的安全错误。 |
+| 工具结果 / 工具执行后钩子 | 动作已经发生。记录这一事实，并扣留或脱敏其结果。绝不要为取回被拦截的结果而重跑该动作。 |
+| 智能体文本 | 缓冲受保护的文本。拒绝该候选，并基于已接受的历史加安全反馈做有界重新生成。 |
+| 必需检查不可用 | 按 fail closed 处理；进行中的工作以安全中断的形式暂停。先恢复处理程序/服务，再显式恢复运行。 |
 
 ```typescript
 await session.resumeSafety();
 const result = await session.resume();
 ```
 
-For a service session, use `session.resumeSafety(runId)` (Rust: `resume_safety`)
-or post a durable `resume_safety` control. This retries checks; it does not grant
-an approval or weaken policy. Pending cancellation takes precedence.
+对于服务会话，请使用 `session.resumeSafety(runId)`（Rust 中为 `resume_safety`），或投递一个持久化的 `resume_safety` 控制。这会重试检查，既不授予审批，也不削弱策略。待处理的取消具有更高优先级。
 
-Rejected model candidates do not enter accepted history, public deltas or full
-content exports. The separate evidence record retains the check/version, phase,
-reason, duration and outcome. It does not retain the rejected content. Guarded
-text is buffered rather than streamed before its verdict. Text checks do not
-implicitly authorize images or other non-text artifacts.
+被拒绝的模型候选不会进入已接受的历史、公开增量或完整内容导出。单独的证据记录会保留检查/版本、阶段、原因、耗时与结果，但不保留被拒绝的内容。受保护的文本在得出裁定之前会被缓冲，而不是流式输出。文本检查不会隐式授权图片或其他非文本产物。
 
-## Observe without taking control
+## 只观察，不接管
 
 ```typescript
 const harness = await Harness.start({
@@ -174,22 +149,15 @@ const harness = await Harness.start({
 });
 ```
 
-Observers receive metadata with stable event IDs. Delivery uses a durable outbox,
-bounded concurrency/deadlines and retries. A crash between callback delivery and
-acknowledgement can repeat an ID; deduplicate external effects. Observer failure
-cannot allow, veto or replay agent actions. SIEM delivery has its own checkpoints
-and health rather than relying on an application observer.
+观察者收到带有稳定事件 ID 的元数据。投递使用持久化发件箱、有界并发/截止时间与重试。若崩溃发生在回调投递与确认之间，同一 ID 可能重复出现；请对外部效果做去重。观察者失败不能允许、否决或重放智能体动作。SIEM 投递拥有自己的检查点与健康状态，不依赖应用侧的观察者。
 
-## Audit policy decisions
+## 审计策略决策
 
-Policy decisions can be recorded and exported independently of performance traces.
-See [compliance capture and SIEM delivery](compliance.md#configure-capture-and-delivery)
-for runnable configuration, retention and access controls.
+策略决策可以独立于性能追踪进行记录与导出。可运行的配置、留存与访问控制参见[合规捕获与 SIEM 投递](compliance.md#配置捕获与交付)。
 
-## Prisma AIRS and other scanners
+## Prisma AIRS 与其他扫描器
 
-The Prisma adapter is experimental. It uses the synchronous scan API; validate
-your tenant, profile and failure handling before enabling it in production.
+Prisma 适配器是实验性的。它使用同步扫描 API；在生产环境启用之前，请先验证你的租户、配置档（profile）与失败处理。
 
 ```typescript
 const harness = await Harness.start({ inheritEnv: ["PRISMA_AIRS_KEY"] });
@@ -204,78 +172,48 @@ const session = await agent.newSession({ hooks: [{
 }] });
 ```
 
-Register through the Rust SDK with `register_security_adapter`; use
-`Harness::builder().inherit_env("PRISMA_AIRS_KEY")` for a managed child. A native
-application can instead supply a secure-store `Credential` resolver to `Scanner`
-and register it as a handler. Only explicitly selected boundary text is sent.
-Broad `beforeModel` payloads are rejected by the external scanner adapter so it
-cannot implicitly upload system instructions, history or private provider state.
+通过 Rust SDK 用 `register_security_adapter` 注册；托管子进程使用 `Harness::builder().inherit_env("PRISMA_AIRS_KEY")`。原生应用也可以改为向 `Scanner` 提供一个安全存储的 `Credential` 解析器，并将其注册为处理程序。只有显式选定的边界文本会被发送。宽泛的 `beforeModel` 载荷会被外部扫描器适配器拒绝，因此它不会隐式上传系统提示词、历史或私有的提供商状态。
 
-The vendor-independent `selectedContext` protocol sends a versioned object with
-`scanId`, `phase`, `text` and optional tool name. A receiver returns `action: allow`
-or `action: block`; unknown/inconclusive responses pause enforcement. Endpoint and
-credential references are operator-owned. Neither agents nor retrieved content
-can change them.
+与厂商无关的 `selectedContext` 协议发送一个带版本号的对象，其中包含 `scanId`、`phase`、`text` 与可选的工具名称。接收方返回 `action: allow` 或 `action: block`；未知或不确定的响应会暂停强制执行。端点与凭据引用由运营者掌控，智能体与检索到的内容都无法更改它们。
 
-## Service configuration and optional packaging
+## 服务配置与可选打包
 
-Standalone services accept operator-owned `safety` and `compliance` configuration.
-API admission checks run before durable submission writes; workers enforce model,
-tool and output boundaries. API nodes need credentials only for input-check models,
-not the working agent. `security_scanners` registers named external adapters on
-API and worker processes. Application-native handlers can be supplied through the
-server library's registry. Required session policy remains durable across owners.
+独立服务接受由运营者掌控的 `safety` 与 `compliance` 配置。API 准入检查在持久化提交写入之前运行；worker 负责强制执行模型、工具与输出边界。API 节点只需要输入检查模型的凭据，不需要工作智能体的凭据。`security_scanners` 在 API 与 worker 进程上注册具名的外部适配器。应用原生的处理程序可通过服务端库的注册表提供。必需的会话策略在不同所有者之间保持持久。
 
-Cargo features:
+Cargo feature：
 
-| Component | Feature | Default |
+| 组件 | Feature | 默认值 |
 |---|---|---|
-| Inline guardrail engine / hooks | `guardrails` | On in runtime/SDK/service reference |
-| Compliance capture/query | `compliance` | On in runtime/SDK/service reference; capture still opt-in |
-| External HTTP security adapters | `security-adapters` | Off |
-| Durable HTTP SIEM exporter | `compliance-export` | Off |
+| 内嵌护栏引擎 / 钩子 | `guardrails` | 在 runtime/SDK/service 参考实现中开启 |
+| 合规捕获/查询 | `compliance` | 在 runtime/SDK/service 参考实现中开启；捕获仍需显式选择加入 |
+| 外部 HTTP 安全适配器 | `security-adapters` | 关闭 |
+| 持久化 HTTP SIEM 导出器 | `compliance-export` | 关闭 |
 
 ```sh
-# Minimal desktop host: required unavailable capabilities are rejected explicitly.
+# 最小桌面宿主：必需却不可用的能力会被显式拒绝。
 cargo build --release -p openworker-sdk --no-default-features
 
-# Host including the optional integrations.
+# 包含可选集成的宿主。
 cargo build --release -p openworker-sdk --features security-adapters,compliance-export
 ```
 
-Runtime switches do not shrink an already compiled binary. A TypeScript app ships
-its selected native host build. Existing coding agents and tool-free guides keep
-their behavior when no checks are configured. Enterprise policy download/pushdown
-is a separate future milestone, not part of this implementation.
+运行时开关不会缩小已编译的二进制文件。TypeScript 应用会随附其选定的原生宿主构建。未配置任何检查时，现有的编程智能体与不使用工具的指南保持原有行为。企业策略下发/推送是另一个未来里程碑，不属于本次实现。
 
-## Upgrade an existing installation
+## 升级现有安装
 
-Follow [storage upgrades](upgrades.md) for current schema versions, backup and
-migration steps. Use matching service/worker builds when changing policy support.
+当前的 schema 版本、备份与迁移步骤参见[存储升级](upgrades.md)。在更改策略支持时，请使用配套的服务/worker 构建。
 
-## Service deployment
+## 服务部署
 
-The reference service accepts operator-owned `safety`, `compliance`,
-`security_scanners` and `compliance_sinks` configuration. Install matching checks
-and versions on API nodes and workers: APIs inspect user input before enqueueing;
-workers revalidate before provider calls and tool execution. Remote REST clients
-cannot upload callback functions. Custom Rust handlers are installed by the trusted
-service host in `Config::safety_handlers`; HTTP scanners use named registrations
-and credential environment references. The local Rust/TypeScript SDKs additionally
-support application callbacks and additive session/turn options through their
-embedded/private-stdio integration.
+参考服务接受由运营者掌控的 `safety`、`compliance`、`security_scanners` 与 `compliance_sinks` 配置。请在 API 节点与 worker 上安装配套的检查与版本：API 在入队前检查用户输入；worker 在调用提供商与执行工具前重新校验。远程 REST 客户端无法上传回调函数。自定义 Rust 处理程序由受信任的服务宿主通过 `Config::safety_handlers` 安装；HTTP 扫描器使用具名注册与凭据环境变量引用。本地 Rust/TypeScript SDK 还通过其内嵌/私有 stdio 集成支持应用回调与增量的会话/轮选项。
 
-Compliance metadata can be pruned by trusted maintenance using
-`Store::prune_compliance()` or `PostgresStore::prune_compliance()` (administrator
-scope). Schedule it through the application's maintenance job. Query expiry does
-not itself delete bytes, and this release does not automatically schedule physical
-pruning. Canonical conversation retention remains a separate application decision.
+合规元数据可由受信任的维护任务通过 `Store::prune_compliance()` 或 `PostgresStore::prune_compliance()`（管理员权限范围）进行修剪。请通过应用的维护作业来调度它。查询过期本身不会删除字节，且本版本不会自动调度物理修剪。规范对话的留存仍是应用层面的独立决策。
 
-## Runtime integrations
+## 运行时集成
 
-A host can include trusted Rust crates that observe agent events or check an operation before it proceeds. The catalog lists the integrations compiled into that host. A custom host calls each crate's registration function at startup. An embedded Rust app supplies that registry to `HarnessBuilder::integration_registry`. A managed host passes it to `openworker_sdk::cli::main_with_integrations`.
+宿主可以包含受信任的 Rust crate，用于观察智能体事件，或在操作继续之前对其进行检查。目录列出编译进该宿主的集成。自定义宿主会在启动时调用每个 crate 的注册函数。内嵌 Rust 应用把该注册表提供给 `HarnessBuilder::integration_registry`；托管宿主则把它传给 `openworker_sdk::cli::main_with_integrations`。
 
-For a host that registers an integration called `tool-check`, an app can configure it once and request it on a session.
+对于注册了名为 `tool-check` 集成的宿主，应用可以一次性配置它，并在会话上请求启用。
 
 ```typescript
 const harness = await Harness.start({
@@ -287,20 +225,20 @@ const agent = harness.createAgent(agentDefinition);
 const session = await agent.newSession({ integrations: { "tool-check": {} } });
 ```
 
-The integration defines its own settings. An observer receives lifecycle metadata such as the session ID, sequence number and tool-call ID. An observer delivery failure leaves the agent free to continue. A blocking check receives the content for its configured boundary. A denial or an unavailable check stops the protected operation.
+集成自行定义其设置。观察者会收到生命周期元数据，例如会话 ID、序列号与工具调用 ID。观察者投递失败不会阻碍智能体继续运行。阻塞式检查会收到其配置边界对应的内容。拒绝或检查不可用都会终止受保护的操作。
 
-On a cluster, the operator configures the integrations included in its API and worker binaries. Use the CLI to see the registered IDs, configured IDs and current policies.
+在集群上，由运营者配置其 API 与 worker 二进制文件中包含的集成。可使用 CLI 查看已注册的 ID、已配置的 ID 与当前策略。
 
 ```sh
 owcluster integrations list
 owcluster integrations policy set tool-check --mode required
 ```
 
-An integration entry is an object. `{}` enables it and inherits its settings. `{ enabled: false }` disables it. Resolve each integration through session, agent, selected provider, harness and cluster default, in that order. Default changes apply to new sessions. A `required` or `forbidden` policy overrides both application preferences at the next affected operation, including after recovery. Lifting the override restores the original session choice. Session snapshots expose the last applied decisions, their sources and policy revisions.
+集成条目是一个对象。`{}` 表示启用并继承其设置；`{ enabled: false }` 表示禁用。每个集成按会话、智能体、所选提供商、harness、集群默认值的顺序解析。默认值的更改只应用于新会话。`required` 或 `forbidden` 策略会在下一个受影响的操作处同时覆盖会话与智能体这两层应用偏好，恢复之后也不例外。解除覆盖即恢复会话原本的选择。会话快照会展示最近应用的决策、其来源与策略修订版本。
 
 ### Palo Alto Networks Prisma AIRS
 
-Hosts built with the `security-adapters` feature register **Prisma AIRS** as `prisma-airs`. Configure the synchronous scan endpoint and the name of your AIRS security profile. Select which operations send content for inspection.
+使用 `security-adapters` feature 构建的宿主会把 **Prisma AIRS** 注册为 `prisma-airs`。请配置同步扫描端点与你的 AIRS 安全配置档名称，并选择哪些操作发送内容以供检查。
 
 ```typescript
 const harness = await Harness.start({
@@ -320,6 +258,6 @@ const agent = harness.createAgent(agentDefinition);
 const session = await agent.newSession({ integrations: { "prisma-airs": {} } });
 ```
 
-`beforeInput` and `beforeOutput` inspect user and assistant text. `beforeTool` inspects the proposed arguments. `afterTool` inspects the result before it returns to the agent. A failed or inconclusive scan stops the protected operation. A tool whose result is blocked may already have executed.
+`beforeInput` 与 `beforeOutput` 检查用户文本与智能体文本。`beforeTool` 检查拟议的参数。`afterTool` 在结果返回给智能体之前检查它。扫描失败或结果不确定都会终止受保护的操作。结果被拦截的工具可能已经执行完毕。
 
-For cluster deployments, supply matching host settings and credentials on the API and workers, then run `owcluster integrations policy set prisma-airs --mode required` to enforce scanning across sessions.
+对于集群部署，请在 API 与 worker 上提供配套的宿主设置与凭据，然后运行 `owcluster integrations policy set prisma-airs --mode required`，以在所有会话中强制执行扫描。
