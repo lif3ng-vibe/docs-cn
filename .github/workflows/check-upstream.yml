@@ -55,6 +55,7 @@ on:
           - ag-ui
           - opensre
           - openui
+          - openworker
           # CHECK_SITE_OPTIONS:END
 
 concurrency:
