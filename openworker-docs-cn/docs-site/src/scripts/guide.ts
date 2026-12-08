@@ -2,9 +2,9 @@
 for(const sample of document.querySelectorAll<HTMLElement>('.code-sample')) {
  const button=sample.querySelector<HTMLButtonElement>('.code-copy')!;
  button.addEventListener('click',async()=>{
-  try { await navigator.clipboard.writeText(sample.querySelector('code')?.textContent??'');button.textContent='Copied'; }
-  catch {button.textContent='Select to copy';}
-  setTimeout(()=>{button.textContent='Copy';},1800);
+  try { await navigator.clipboard.writeText(sample.querySelector('code')?.textContent??'');button.textContent='已复制'; }
+  catch {button.textContent='选中文本以复制';}
+  setTimeout(()=>{button.textContent='复制';},1800);
  });
 }
 const links=[...document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];

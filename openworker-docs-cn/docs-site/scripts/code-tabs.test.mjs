@@ -20,7 +20,7 @@ test('guide tabs retain all code and provide unique linked accessible panels',()
  assert.ok(!result.includes('<!-- sdk-tabs -->'));
  assert.ok(result.includes('data-tab-kind="installer"'));
  assert.ok(result.includes('data-tab-kind="language"'));
- assert.ok(result.includes('aria-label="Coding agent"'));
+ assert.ok(result.includes('aria-label="编程智能体"')) // 汉化适配：tablist aria-label 已译;
 });
 test('malformed language markers stop the build instead of hiding content',()=>{
  for(const source of [

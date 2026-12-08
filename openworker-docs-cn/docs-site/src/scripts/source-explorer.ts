@@ -29,8 +29,8 @@ if(drawer){
   tree.querySelectorAll('[role=treeitem]').forEach(item=>item.setAttribute('aria-selected',String((item as HTMLElement).dataset.path===file.path)));
   try{
    if(editor){const applied=await editor.show(file);if(!applied||token!==selection)return;fallback.hidden=true;host.hidden=false;find.disabled=false;wrap.disabled=false;status.textContent='';}
-   else{content.textContent=file.content;fallback.hidden=false;host.hidden=true;status.textContent='Showing plain source. The code viewer could not load.';}
-  }catch{if(token!==selection)return;content.textContent=file.content;fallback.hidden=false;host.hidden=true;status.textContent='Showing plain source. Syntax highlighting is unavailable.';}
+   else{content.textContent=file.content;fallback.hidden=false;host.hidden=true;status.textContent='正在显示纯文本源码。代码查看器未能加载。';}
+  }catch{if(token!==selection)return;content.textContent=file.content;fallback.hidden=false;host.hidden=true;status.textContent='正在显示纯文本源码。语法高亮不可用。';}
   if(token===selection){copy.disabled=false;host.removeAttribute('aria-busy');}
  }
  function render(focus=false){
@@ -66,21 +66,21 @@ if(drawer){
  drawer.querySelector('[data-source-close]')!.addEventListener('click',()=>drawer.close());
  drawer.addEventListener('close',()=>{request?.abort();epoch++;selection++;editor?.destroy();editor=undefined;host.replaceChildren();});
  drawer.addEventListener('click',event=>{if(event.target===drawer){const rect=drawer.getBoundingClientRect(),mouse=event as MouseEvent;if(mouse.clientX<rect.left||mouse.clientX>rect.right||mouse.clientY<rect.top||mouse.clientY>rect.bottom)drawer.close();}});
- copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(current?.content??'');copy.textContent='Copied';setTimeout(()=>{copy.textContent='Copy';},1500);}catch{status.textContent='Select the code to copy it.';}});
+ copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(current?.content??'');copy.textContent='已复制';setTimeout(()=>{copy.textContent='复制';},1500);}catch{status.textContent='选中文本即可复制。';}});
  find.addEventListener('click',()=>editor?.search());
  wrap.addEventListener('click',()=>{const enabled=wrap.getAttribute('aria-pressed')!=='true';wrap.setAttribute('aria-pressed',String(enabled));editor?.setWrap(enabled);});
  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-example-source]'))button.addEventListener('click',async()=>{
   request?.abort();request=new AbortController();const token=++epoch;
   tree.replaceChildren();breadcrumb.replaceChildren();meta.textContent='';current=undefined;root=undefined;filter.value='';copy.disabled=true;find.disabled=true;wrap.disabled=true;fallback.hidden=true;host.hidden=false;host.replaceChildren();
-  expanded=new Set(['src','desktop','web']);wrap.setAttribute('aria-pressed','true');status.textContent='Loading example…';drawer.showModal();
+  expanded=new Set(['src','desktop','web']);wrap.setAttribute('aria-pressed','true');status.textContent='正在加载示例…';drawer.showModal();
   try{
    const [response,module]=await Promise.all([fetch(button.dataset.exampleSource!,{signal:request.signal}),import('./source-editor').catch(()=>null)]);
-   if(!response.ok)throw Error('Source unavailable');const data:{files:SourceFile[]}=await response.json();
+   if(!response.ok)throw Error('源码不可用');const data:{files:SourceFile[]}=await response.json();
    if(token!==epoch||!drawer.open)return;
    root=sourceTree(data.files);drawer.querySelector<HTMLElement>('[data-source-count]')!.textContent=String(data.files.length);
    if(module)editor=module.createSourceEditor(host);
    const initial=data.files.find(file=>file.path==='src/agent.ts')??data.files[0];
-   if(!initial)throw Error('No source files');focusPath=initial.path;current=initial;render();await select(initial);
-  }catch(error){if(token===epoch&&!(error instanceof DOMException&&error.name==='AbortError'))status.textContent='Unable to load source. The complete example is linked in the guide.';}
+   if(!initial)throw Error('没有源码文件');focusPath=initial.path;current=initial;render();await select(initial);
+  }catch(error){if(token===epoch&&!(error instanceof DOMException&&error.name==='AbortError'))status.textContent='无法加载源码。完整示例已在指南中链接。';}
  });
 }

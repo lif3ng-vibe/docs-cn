@@ -1,46 +1,35 @@
-# Build your product. OpenWorker handles the agents.
+# 构建你的产品，智能体交给 OpenWorker
 
-Build apps that put agents to work on complex tasks.
+构建能让智能体处理复杂任务的应用。
 
-Create an autonomous coding agent, a support agent that investigates and resolves
-issues, or a team that coordinates a workflow across your systems. OpenWorker
-Harness SDK handles model calls, tool execution, delegation and durable sessions
-so you can focus on your product experience.
+你可以创建一个自主编码的智能体、一个能调查并解决问题的支持智能体，或是一个在你的各套系统之间协调工作流的团队。OpenWorker Harness SDK 会处理模型调用、工具执行、委派与持久化会话，让你专注于自己的产品体验。
 
-## Choose a track
+## 选择路线
 
-- **[Build a desktop app](desktop.md).** Start with Code Atlas: select a code directory and stream an explanation. Then add tools and delegation for more capable workflows.
-- **[Build a web app](server.md).** Start with PDF Notes: upload a document and ask follow-up questions. Deploy the frontend and API together on Railway or your container platform.
+- **[构建桌面应用](desktop.md)**。从 Code Atlas 入手：选定一个代码目录，流式查看讲解。随后添加工具与委派，实现更强大的工作流。
+- **[构建 Web 应用](server.md)**。从 PDF Notes 入手：上传一份文档，然后继续追问。把前端与 API 一同部署到 Railway 或你自己的容器平台。
 
-The tutorials deliberately start small. The same SDK supports long-running work,
-multiple agents and remote service deployments as your application grows.
+这些教程刻意从小处着手。随着你的应用不断壮大，同一套 SDK 也能支持长时间运行的任务、多个智能体以及远程服务部署。
 
-## Add the capabilities your product needs
+## 添加产品所需的能力
 
-| Your product needs | Start here |
+| 你的产品需要 | 从这里开始 |
 | --- | --- |
-| Agents that act on your systems | [Application tools and MCP](tools.md) |
-| Work split between agents | [Sub-agents and teams](subagents.md) |
-| Conversations that survive restarts | [Sessions and recovery](sessions.md) |
-| Images, PDFs and text files | [Attachments](attachments.md) |
-| Control over actions and sensitive content | [Approvals](alignment.md) · [Guardrails and hooks](guardrails.md) |
-| Visibility into latency, token usage and failures | [Observability](observability.md) |
+| 能操作你系统的智能体 | [应用工具与 MCP](tools.md) |
+| 在多个智能体之间分工 | [子智能体与团队](subagents.md) |
+| 重启后依然保留的对话 | [会话与恢复](sessions.md) |
+| 图片、PDF 与文本文件 | [附件](attachments.md) |
+| 控制操作与敏感内容 | [审批](alignment.md) · [护栏与钩子（hook）](guardrails.md) |
+| 掌握延迟、token 用量与失败情况 | [可观测性](observability.md) |
 
-Choose cloud or local models. Run the Rust harness in-process in a Rust application,
-or as a managed child process through the TypeScript SDK. A browser talks to your
-application server; credentials stay there.
+可以选择云端模型或本地模型。Rust harness 既可以在 Rust 应用中进程内运行，也可以通过 TypeScript SDK 作为受管理的子进程运行。浏览器只与你的应用服务器通信，凭据始终保存在服务器上。
 
-## Understand the architecture
+## 理解架构
 
-![Your app connects through Rust or TypeScript to the harness, models and tools.](../assets/architecture.svg)
+![你的应用通过 Rust 或 TypeScript 连接到 harness、模型与工具。](../assets/architecture.svg)
 
-Use NVIDIA OpenShell to isolate configured tool execution. The harness coordinates
-the agent outside that sandbox; application callbacks retain your application's
-privileges. See [architecture](architecture.md) for the process and storage boundaries.
+使用 NVIDIA OpenShell 来隔离已配置的工具执行。harness 在该沙盒之外协调智能体；应用回调则保留你应用自身的权限。进程与存储边界详见[架构](architecture.md)。
 
-Start inside your app. Move to a shared service when you need independent worker
-capacity and shared storage. [Deployment options](deployment.md) distinguishes
-application hosting from experimental cluster setup.
+从应用内部起步；当你需要独立的 worker 容量与共享存储时，再迁移到共享服务。[部署选项](deployment.md) 区分了应用托管与实验性的集群搭建。
 
-See [versions and installation](releases.md) for published packages, Rust setup
-and runtime compatibility.
+已发布的包、Rust 环境配置与运行时兼容性，详见[版本与安装](releases.md)。

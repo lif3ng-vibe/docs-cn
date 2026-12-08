@@ -2,6 +2,6 @@
 import StudioDocs from '../layouts/StudioDocs.astro';
 import {docsProduct} from '../../product.mjs';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-const guide={title:'Page not found',subtitle:'<p>This guide may have moved.</p>',headings:[],html:`<p><a href="${base}/">Return to the ${docsProduct().label} overview</a> or search the documentation.</p>`};
+const guide={title:'页面不存在',subtitle:'<p>本页可能已迁移。</p>',headings:[],html:`<p><a href="${base}/">返回 ${docsProduct().label} 概览</a>，或搜索文档。</p>`};
 ---
 <StudioDocs guide={guide} slug="404" notFound/>

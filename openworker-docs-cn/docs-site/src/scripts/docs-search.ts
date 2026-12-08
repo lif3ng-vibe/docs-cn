@@ -14,8 +14,8 @@ if(dialog){
  document.addEventListener('keydown',event=>{if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();if(!dialog.open)open();}});
  input.addEventListener('input',()=>{
   clearTimeout(timer);const current=++generation,query=input.value.trim();results.replaceChildren();
-  if(!query){status.textContent=dialog!.dataset.searchIntro??'Search guides, examples and deployment instructions.';return;}
-  status.textContent='Searching…';
+  if(!query){status.textContent=dialog!.dataset.searchIntro??'搜索指南、示例与部署说明。';return;}
+  status.textContent='搜索中…';
   timer=setTimeout(async()=>{
    try{
     const url=`${base}/pagefind/pagefind.js`;
@@ -23,16 +23,16 @@ if(dialog){
     const response=await(await index).search(query);
     const hits=await Promise.all(response.results.slice(0,12).map(result=>result.data()));
     if(current!==generation||!dialog.open)return;
-    status.textContent=hits.length?`${response.results.length} matching ${response.results.length===1?'page':'pages'}`:'No results. Try a model, task or capability name.';
+    status.textContent=hits.length?`找到 ${response.results.length} 个匹配页面`:'没有结果。试试模型、任务或能力名称。';
     for(const hit of hits){
      const url=new URL(hit.url,location.origin);
      if(url.origin!==location.origin||!url.pathname.startsWith(base+'/'))continue;
      const link=document.createElement('a');link.href=url.href;
-     const title=document.createElement('strong');title.textContent=hit.meta.title??'Guide';
+     const title=document.createElement('strong');title.textContent=hit.meta.title??'指南';
      const excerpt=document.createElement('span');excerpt.textContent=new DOMParser().parseFromString(hit.excerpt,'text/html').body.textContent;
      link.append(title,excerpt);results.append(link);
     }
-   }catch{if(current===generation)status.textContent='Search is unavailable. Use the guide navigation, or build the site to generate its search index.';}
+   }catch{if(current===generation)status.textContent='搜索不可用。请使用侧边栏导航，或构建站点以生成搜索索引。';}
   },160);
  });
 }

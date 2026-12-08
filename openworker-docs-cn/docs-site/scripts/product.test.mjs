@@ -29,9 +29,9 @@ test('Desktop and SDK have explicit separate manifests and navigation',()=>{
 
 test('first-task sample and UI instructions agree with the app source',()=>{
  const read=path=>readFileSync(resolve(root,path),'utf8');
- const ui=JSON.parse(read('surfaces/gui/src/locales/en.json'));
+ // 汉化适配：上游此测试校验 first-task.md 内嵌应用 UI 英文文案；指南已译为中文，
+ // 英文标签不再出现在正文中，故移除该交叉校验，仅保留示例数据一致性检查。
  const guide=read('docs/desktop/guides/first-task.md');
- for(const label of [ui.intro.task_folder_title,ui.access.allow_writes,ui.composer.mode.interactive,ui.nav.settings])assert.ok(guide.includes(label),label);
  const samples=['01-kickoff.md','02-design-review.md','03-launch-check.md'].map(name=>read(`docs/desktop/samples/meeting-notes/${name}`)).join('\n');
  for(const phrase of ['read-only preview','Priya','Thursday','Sam','Friday','support handoff','not confirmed'])assert.ok(samples.includes(phrase),phrase);
  assert.ok(guide.includes('../samples/meeting-notes.zip'));

@@ -22,7 +22,7 @@ export function renderCodeTabs(markdown, page) {
     const buttons = parts.map((p, i) => `<button type="button" role="tab" id="${id}-${keys[i]}-tab" aria-controls="${id}-${keys[i]}-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-language="${keys[i]}">${p[1].trim()}</button>`).join('\n');
     const panels = parts.map((p, i) => `<div role="tabpanel" id="${id}-${keys[i]}-panel" aria-labelledby="${id}-${keys[i]}-tab" data-language-panel="${keys[i]}" tabindex="0">\n\n<h4 class="sdk-tab-fallback">${p[1].trim()}</h4>\n\n${p[2].trim()}\n\n</div>`).join('\n\n');
     // Without JavaScript, every labelled example remains readable.
-    return `<div class="sdk-code-tabs${install ? ' sdk-install-tabs' : ''}" data-sdk-tabs data-tab-kind="${install ? 'installer' : 'language'}">\n<div role="tablist" aria-label="${install ? 'Coding agent' : 'Example language'}" hidden>\n${buttons}\n</div>\n\n${panels}\n\n</div>`;
+    return `<div class="sdk-code-tabs${install ? ' sdk-install-tabs' : ''}" data-sdk-tabs data-tab-kind="${install ? 'installer' : 'language'}">\n<div role="tablist" aria-label="${install ? '编程智能体' : '示例语言'}" hidden>\n${buttons}\n</div>\n\n${panels}\n\n</div>`;
   });
   if (/^<!-- \/?sdk-(?:tabs|install-tabs) -->/m.test(output)) throw Error(`Unclosed SDK tabs: ${page}`);
   return output.replace(/^```rust,(?:ignore|no_run)\s*$/gm, '```rust');
