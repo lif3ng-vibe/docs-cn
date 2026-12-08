@@ -159,6 +159,11 @@ components:
     height: "34px"
     rounded: "{rounded.md}"
     padding: "0 12px"
+  github-button:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.mdn-note}"
+    size: "34px"
+    rounded: "{rounded.md}"
   empty-action:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.mdn-accent}"
@@ -249,7 +254,7 @@ components:
 - **compact**：gap 6px、内边距 10px 14px、站名 0.98rem、描述 0.82rem、元数据上距 4px。
 - **grid**：`repeat(auto-fill, minmax(300px, 1fr))`、gap 12px、行改为块状卡，CTA 静态下移。
 
-**响应式断点 ≤560px**：页边 16px；搜索与设置钮一律 44px 高（MDN 搜索同样回到全宽）；筛选条吸顶（`position: sticky; top: 0`，底色同页面背景），chips 单行横向滚动、隐藏滚动条、chip 拉到 44px 高；行折行，次级链接钮换行到底部（44px 见方）；摘要条紧凑化——隐藏条件 pills 只留「清除全部 + 命中计数」，防止双高条占屏；CTA 隐藏（触屏无 hover，整卡即点击）；hover 变色全部失效；页脚改纵向堆叠。
+**响应式断点 ≤560px**：页边 16px；搜索与页头操作钮（设置、GitHub）一律 44px 高（MDN 搜索同样回到全宽）；筛选条吸顶（`position: sticky; top: 0`，底色同页面背景），chips 单行横向滚动、隐藏滚动条、chip 拉到 44px 高；行折行，次级链接钮换行到底部（44px 见方）；摘要条紧凑化——隐藏条件 pills 只留「清除全部 + 命中计数」，防止双高条占屏；CTA 隐藏（触屏无 hover，整卡即点击）；hover 变色全部失效；页脚改纵向堆叠。
 
 **触屏与弱动效**：`(hover: none)` 下 CTA 常显；`prefers-reduced-motion: reduce` 下全部过渡与平滑滚动关闭。
 
@@ -287,7 +292,7 @@ components:
 ### 搜索框（大搜索）
 - **形态：** 放大镜图标（15px）+ 无框输入 + 右端 kbd 提示，垂直居中于 14px 水平内衬的容器；`focus-within` 边框变主色（0.15s ease-out）。
 - **皮肤形态：** MDN 全宽 52px 高、1.5px 近黑边、6px 角，kbd 提示显示 `/`；GitHub 190×32px、1px 灰边，kbd 提示整体隐藏；Vercel 260×40px、1px `#eaeaea`、8px 角，kbd 提示显示 `⌘K`。
-- **行为：** 全局 `/` 与 `Ctrl/⌘+K` 聚焦搜索（`/` 在输入态不拦截，三种皮肤一致；`⌘K` 是 Vercel 皮肤语汇，但快捷键真实绑定、全皮肤可用）。placeholder：「搜索 N 个文档站…」。设置钮与搜索框同行时严格等高（GitHub 32px / Vercel 40px）。
+- **行为：** 全局 `/` 与 `Ctrl/⌘+K` 聚焦搜索（`/` 在输入态不拦截，三种皮肤一致；`⌘K` 是 Vercel 皮肤语汇，但快捷键真实绑定、全皮肤可用）。placeholder：「搜索 N 个文档站…」。设置钮与右侧 GitHub 图标钮构成页头操作组，与搜索框同行时严格等高（GitHub 32px / Vercel 40px）。
 
 ### Chips（过滤组）
 - **形态：** 皮肤三态——MDN 矩形（32px 高、1.5px 近黑边、4px 角）/ GitHub 胶囊（28px、灰底 1px 边）/ Vercel 下划线文字钮（34px、无边框、透明底 2px 下划线）。
