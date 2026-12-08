@@ -1,38 +1,31 @@
-# Build a web app that answers questions about a PDF
+# 构建一个回答 PDF 问题的 Web 应用
 
-Learn OpenWorker by building **PDF Notes**, a working web app.
-We'll walk through the important SDK calls, from creating an agent to streaming
-its responses and deploying your application. Follow the snippets yourself, or
-use the OpenWorker skill to build it with your coding agent.
+通过构建一个可运行的 Web 应用 **PDF Notes** 来学习 OpenWorker。我们会逐步讲解其中重要的 SDK 调用：从创建智能体，到流式输出响应，再到部署你的应用。你可以亲自跟着代码片段操作，也可以使用 OpenWorker 技能，让你的编程智能体（coding agent）来构建。
 
-## What you'll build
+## 你将构建什么
 
-Upload a PDF, ask questions and stream answers with page references. Follow-up questions stay in the same document session. The complete example includes the UI, input handling and agent integration.
+上传一份 PDF、提出问题，并流式获取带页码引用的答案。后续提问会保持在同一个文档会话中。完整示例包含 UI、输入处理与智能体集成。
 
-![PDF Notes example with test data](images/pdf-notes.jpg)
+![PDF Notes 示例，使用确定性测试数据](images/pdf-notes.jpg)
 
-*Example UI, shown with deterministic test data.*
+*示例 UI，以确定性测试数据展示。*
 
-## The basic flow
+## 基本流程
 
-Start the embedded harness → configure a model → create an agent → start a session → stream a run.
+启动内嵌 harness → 配置模型 → 创建智能体 → 开启会话 → 流式接收运行结果。
 
-| Concept | What it does in your app |
+| 概念 | 它在你的应用里做什么 |
 | --- | --- |
-| Harness | Manages the agent loop, provider connections and session storage. |
-| Agent | Defines instructions, available tools and a default model. |
-| Session | Keeps the conversation for one uploaded document. |
-| Run | Processes a message and produces events plus a final result. |
+| harness | 管理智能体循环、提供商连接和会话存储。 |
+| 智能体 | 定义指令、可用工具和默认模型。 |
+| 会话 | 为一份上传的文档保留对话。 |
+| 运行（Run） | 处理一条消息，产出事件和一个最终结果。 |
 
-Your browser UI calls your application server. TypeScript starts the harness as
-a managed Rust child process in the same container. A Rust server can run it
-in-process. In either case, your application manages the harness lifecycle.
-The app supplies the document, so this example's agent needs no tools.
+你的浏览器 UI 调用你的应用服务器。TypeScript 会在同一个容器内把 harness 作为受管的 Rust 子进程启动。Rust 服务器则可以让它直接运行在进程内。无论哪种方式，都由你的应用管理 harness 的生命周期。文档由应用提供，因此这个示例的智能体不需要任何工具。
 
-## Build with your coding agent
+## 用你的编程智能体构建
 
-Install the shared [OpenWorker app-building skill](../../../skills/README.md),
-then paste this prompt into your coding agent in your app project:
+先安装共享的 [OpenWorker 应用构建技能](../../../skills/README.md)，然后把下面的提示词粘贴到你应用项目中的编程智能体里：
 
 ```text
 Use the openworker-harness-builder skill to build a web app where I can upload a PDF
@@ -40,10 +33,9 @@ and ask questions with page references. Start from PDF Notes, explain the
 agent and session code, and prepare container deployment files.
 ```
 
-<details><summary>Install the skill for this project</summary>
+<details><summary>为本项目安装该技能</summary>
 
-Run one of these commands from your app project to install the latest published
-skill. No OpenWorker repository checkout is required.
+在你的应用项目里运行以下命令之一，即可安装最新发布的技能，无需检出 OpenWorker 仓库。
 
 <!-- sdk-install-tabs -->
 
@@ -67,27 +59,15 @@ npx @openworkerai/openworker-harness-builder --agent openworker --project .
 
 <!-- /sdk-install-tabs -->
 
-For another agent, change `--agent`: use `copilot` for GitHub Copilot, or `cursor`,
-`gemini`, `opencode` or `windsurf`. Those four read the same `.agents/skills` folder as
-Codex, so one copy serves all of them. For an agent that is not listed, pass its skills
-folder with `--dir` instead of `--agent` and `--project`.
+如果使用其他智能体，改一下 `--agent` 即可：GitHub Copilot 用 `copilot`；也可以选 `cursor`、`gemini`、`opencode` 或 `windsurf`。这四个与 Codex 读取同一个 `.agents/skills` 目录，因此一份副本即可供它们共用。对于不在列表中的智能体，请改用 `--dir` 传入其技能目录，而不是 `--agent` 和 `--project`。
 
-Open a new coding-agent session in that project; OpenWorker picks the skill up from your
-next message. The installer copies the same
-skill, SDK snippets and Desktop/Web references into the tool's project skills directory.
-For all your projects on this machine, replace `--project .` with `--global`.
-That installs to your user skills directory. Existing installs prompt before
-replacement; `--replace-existing` skips the prompt. Both save a backup outside the
-active skills directory. Non-interactive updates require the flag.
-See the [skill installation guide](../../../skills/README.md) for availability,
-local candidate installation and invocation details.
+在该项目中重新打开一个编程智能体会话，OpenWorker 会从你的下一条消息起识别这个技能。安装器会把同一份技能、SDK 代码片段和 Desktop/Web 参考资料复制到该工具的项目技能目录中。要让这台机器上的所有项目都能使用，请把 `--project .` 换成 `--global`，它会安装到你的用户级技能目录。已有安装会在替换前提示确认；`--replace-existing` 可跳过提示。两种方式都会在生效的技能目录之外保存一份备份。非交互式更新必须使用该标志。可用性、本地候选版本安装与调用细节请参见[技能安装指南](../../../skills/README.md)。
 
 </details>
 
-Install the SDK in your app with `npm install @openworkerai/harness-sdk`.
-The complete example needs **Node.js 22.12+**; the SDK itself supports Node.js 20+.
+在你的应用中用 `npm install @openworkerai/harness-sdk` 安装 SDK。完整示例需要 **Node.js 22.12+**；SDK 本身支持 Node.js 20+。
 
-<details><summary>Run PDF Notes from the repository</summary>
+<details><summary>从仓库运行 PDF Notes</summary>
 
 ```sh
 cd harness/examples/quickstart
@@ -95,22 +75,17 @@ npm run setup
 npm run web
 ```
 
-Before starting, set `OPENAI_API_KEY` and `OPENWORKER_MODEL` in your terminal.
-Choose an OpenAI Responses model with PDF support. Open `http://127.0.0.1:4352/`.
-npm installs the matching runtime automatically; no helper build is needed.
+开始之前，先在终端中设置 `OPENAI_API_KEY` 和 `OPENWORKER_MODEL`。选择一个支持 PDF 的 OpenAI Responses 模型。然后打开 `http://127.0.0.1:4352/`。npm 会自动安装匹配的运行时，无需构建任何辅助组件。
 
 </details>
 
-The walkthrough below highlights the SDK calls. Use the source drawer for the
-complete application files.
+下面的演练重点展示其中的 SDK 调用。完整的应用文件请通过源码抽屉（source drawer）查看。
 
 <!-- sdk-source: web -->
 
-## Create the document agent
+## 创建文档智能体
 
-The browser calls your application server. The server owns the SDK, credentials
-and Rust harness subprocess. The agent receives an attached PDF, so it needs no
-tools, planning or optional memory capability.
+浏览器调用你的应用服务器。服务器持有 SDK、凭据以及 Rust harness 子进程。智能体收到的是作为附件传入的 PDF，因此不需要工具、规划或可选的记忆能力。
 
 <!-- sdk-tabs -->
 
@@ -138,17 +113,11 @@ let reader = harness.create_agent(Agent::new("pdf-reader-v2")
 
 <!-- /sdk-tabs -->
 
-`startHarness` is the example's small provider-configuration helper; open
-`src/agent.ts` in the source drawer to see it. The complete browser/server app is
-TypeScript. The Rust snippets show the same SDK lifecycle in-process; the repository Rust CLI
-continues to accept application-extracted text.
+`startHarness` 是本示例中的一个简单的提供商配置辅助函数；在源码抽屉中打开 `src/agent.ts` 即可查看。完整的浏览器/服务器应用由 TypeScript 编写。Rust 代码片段展示的是进程内的同一套 SDK 生命周期；仓库中的 Rust CLI 仍继续接受由应用层抽取出的文本。
 
-## Give each PDF its own session
+## 让每个 PDF 拥有自己的会话
 
-The server accepts a PDF upload and associates it with a session. Attach the file
-to the first question; subsequent questions reuse that session. The SDK stores an
-immutable attachment reference for recovery. The model receives the PDF directly
-and must support that format.
+服务器接收 PDF 上传并将其关联到一个会话。把文件附在第一个问题上；后续问题复用同一个会话。SDK 会存储一个不可变的附件引用以便恢复。模型直接接收 PDF 本身，因此必须支持该格式。
 
 <!-- sdk-tabs -->
 
@@ -193,62 +162,37 @@ let result = run.result().await?;
 
 <!-- /sdk-tabs -->
 
-The example UI includes upload, question entry, streamed answers and a stop button.
-The server rejects simultaneous questions for the same document and cancels the
-run when the response connection closes. Model-generated page references should
-still be checked against the document.
+示例 UI 包含上传、问题输入、流式答案和停止按钮。对于同一文档，服务器会拒绝并发的提问，并在响应连接关闭时取消正在进行的运行。模型生成的页码引用仍应对照原文档加以核对。
 
-<details><summary>PDF limits and document ownership</summary>
+<details><summary>PDF 限制与文档所有权</summary>
 
-Native mode accepts a PDF up to 8 MiB. The provider may impose smaller page,
-context or request limits. It receives the original document, including page images;
-this app does not perform OCR or guarantee citation accuracy. Binary PDFs cannot
-be inspected by text-only guardrails. See [attachment limits and privacy](attachments.md).
+原生模式（native mode）接受最大 8 MiB 的 PDF。提供商可能施加更小的页数、上下文或请求限制。模型接收到的是原始文档（包含页面图像）；本应用不做 OCR，也不保证引用准确。二进制 PDF 无法被仅支持文本的护栏检查。参见[附件限制与隐私](attachments.md)。
 
-Set `OPENWORKER_PDF_MODE=text` for a model that only accepts text, including the
-Ollama option. That mode extracts up to 80 pages / 180,000 characters in a bounded
-worker. Scanned documents without extractable text are rejected. This is an
-explicit application choice; the SDK does not silently downgrade a PDF request.
+如果模型只接受文本（包括 Ollama 选项），请设置 `OPENWORKER_PDF_MODE=text`。该模式会在一个有上限约束的 worker 中最多抽取 80 页 / 180,000 个字符。没有可抽取文本的扫描文档会被拒绝。这是应用层面的显式选择；SDK 不会悄悄把 PDF 请求降级处理。
 
-The demo is one user per application instance. An application access token is
-required beyond loopback. Document handles expire from app memory after an hour;
-accepted native PDF bytes remain in durable session storage under its retention
-policy. Reload/restart requires re-upload because this demo does not persist the
-app's document-to-session map. A multi-user product needs login, ownership checks,
-quotas and a persistent mapping. A document ID is not an authorization credential.
+这个演示是每个应用实例仅一个用户。回环地址（loopback）之外访问时需要应用访问令牌。文档句柄会在一小时后从应用内存中过期；已接受的原生 PDF 字节会按其保留策略保留在持久化会话存储中。刷新/重启后需要重新上传，因为本演示不会持久化应用的文档到会话映射。多用户产品需要登录、所有权检查、配额以及一个持久化的映射。文档 ID 不是授权凭据。
 
 </details>
 
-## Deploy the application
+## 部署应用
 
-Deploy one Node service for the frontend and API, with the harness as a managed
-child process. Follow the [Railway guide](railway.md) or build the container below.
-npm selects the Linux runtime during the build. Supply model credentials as runtime secrets and mount writable session
-storage. Use HTTPS at your ingress.
+部署一个同时承载前端与 API 的 Node 服务，harness 作为受管子进程运行。请遵循 [Railway 指南](railway.md)，或按下文构建容器。npm 会在构建期间选择 Linux 运行时。模型凭据请以运行时密钥的形式提供，并挂载可写的会话存储。入口处请使用 HTTPS。
 
 ```sh
-# From harness/examples/quickstart
+# 在 harness/examples/quickstart 目录下执行
 docker build -t pdf-notes .
 docker run --rm -p 8080:8080 --env-file /private/path/pdf-notes.env \
   -v pdf-notes-state:/state pdf-notes
 ```
 
-The env file supplies `APP_ACCESS_TOKEN`, `OPENAI_API_KEY` and `OPENWORKER_MODEL`.
-The example runs on a VM or container service in your cloud. It keeps the harness
-in the application container; it does not require a separate service cluster.
+环境变量文件提供 `APP_ACCESS_TOKEN`、`OPENAI_API_KEY` 和 `OPENWORKER_MODEL`。该示例可运行在你所在云的 VM 或容器服务上。它把 harness 保留在应用容器内；不需要单独的服务集群。
 
-For shared workers, PostgreSQL recovery or independently scaled tool environments,
-see [deployment options](deployment.md) and the
-[service setup](../../../deploy/service/README.md).
+如需共享 worker、PostgreSQL 恢复或独立扩缩容的工具环境，请参见[部署选项](deployment.md)与[服务搭建](../../../deploy/service/README.md)。
 
-## Make it yours
+## 把它变成你自己的
 
-Try an answer outline, clickable page references or a local model. Before sharing
-one deployment among multiple users, add login, document ownership checks and
-retention controls; the reference app deliberately starts with one user per instance.
+可以尝试答案大纲、可点击的页码引用或本地模型。在让多个用户共用同一个部署之前，请加入登录、文档所有权检查与保留策略控制；这个参考应用有意按每个实例一个用户的假设起步。
 
-## Connect to a site-local service
+## 连接到站点本地服务
 
-For a separate edge-server deployment, see [InspectionBuddy](edge-inspection.md).
-It uses `Harness.connect()` for photo assessments, durable follow-ups and token
-usage, with a cluster-free local development mode using `Harness.start()`.
+如需单独的边缘服务器部署，请参见 [InspectionBuddy](edge-inspection.md)。它使用 `Harness.connect()` 来完成照片评估、持久化的后续跟进与 token 用量统计，并提供一种使用 `Harness.start()`、无需集群的本地开发模式。

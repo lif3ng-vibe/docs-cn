@@ -25,6 +25,7 @@ Anthropic、OpenAI、Gemini、DeepSeek、Kimi、MiniMax、Mistral、Ollama、Qwe
 | 英文 | 中文 |
 |---|---|
 | agent | 智能体 |
+| coding agent | 编程智能体 |
 | coworker | 协作者（coworker，Desktop 内的智能体角色；首次出现附原词） |
 | harness | harness（不译，运行时框架名） |
 | tool | 工具 |

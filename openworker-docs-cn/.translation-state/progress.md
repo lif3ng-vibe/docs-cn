@@ -11,7 +11,7 @@
 | 批次 | 内容 | 页数 | 状态 | commit |
 |---|---|---|---|---|
 | B0 | 脚手架（上游拷入 + npm ci + EN 基线双构建通过 + verify-built 双绿 + GLOSSARY） | 47+2 | ✅ | 待填 |
-| B1 | SDK 指南·入门+构建（index/architecture/desktop/server/providers/tools/sessions/subagents/attachments/streaming） | 10 | ⬜ | |
+| B1 | SDK 指南·入门+构建（index/architecture/desktop/server/providers/tools/sessions/subagents/attachments/streaming） | 10 | ✅ | 本批 |
 | B2 | SDK 指南·部署（deployment/railway/edge-inspection/private-kubernetes/aws/gcp/azure） | 7 | ⬜ | |
 | B3 | SDK 指南·安全治理+运维（openshell/guardrails/alignment/compliance/observability/releases/upgrades/reference/troubleshooting） | 9 | ⬜ | |
 | B4 | Desktop 指南·入门+模型语音（index/first-task/how-it-works/models/local-models/voice/coworkers） | 7 | ⬜ | |
@@ -24,15 +24,17 @@
 
 ## 阶段
 
-- 当前阶段：A（翻译中——B1 进行 2/10 已完成，desktop.md/server.md 子代理在跑；B7 布局层已完成）
+- 当前阶段：A（B1 完成 10/10；B2 待开工）
+- 锚点专项：sessions.md 页内锚点已重算；跨页 fragment 已按映射统一 resolver 改写（tools/sessions/index 旧值清零）；StudioDocs「Build with AI」按钮锚点已随标题改（#用你的编程智能体构建）；coding agent 统一译「编程智能体」（desktop/server 分歧已并轨）。dist 现存 fragment 失败仅剩未译页（alignment 等）指向已译锚点——属批次间中途态，B3 翻译时按映射清零，verify-built 终检兜底
 - GLOSSARY：初版已建（B0），终检补充批次待回写
 - 锚点回修：全 docs 仅 sessions.md 一处页内锚点链接（#tool-changes-and-saved-sessions），随 B1 译时重算；锚点映射逐文件落 .anchor-maps/
 - 残留检查：每批跑 residue-check.cjs；终检跑 dist 扫 `**`
 
 ## 已译文件清单
 
-（随批次回填）
+- B1（docs/harness/guides/）：index、architecture、desktop、server、providers、tools、sessions、subagents、attachments、streaming（锚点映射在 .anchor-maps/b1/）
+- B7：StudioDocs.astro、SourceDrawer.astro、404.astro、guide.ts、docs-search.ts、source-explorer.ts、render-guide.mjs、product.mjs、code-tabs.mjs、studio.css/editorial-preview.css 字体、2 个测试适配
 
 ## 下一步
 
-B1 剩余 6 篇（providers/tools/sessions/subagents/attachments/streaming）继续派发；B1 全部完成后跑构建+残留检查并 checkpoint。
+B2：SDK 部署 7 篇（deployment/railway/edge-inspection/private-kubernetes/aws/gcp/azure）派发；B3 的 alignment.md 引用 streaming.md/sessions.md 旧 fragment 届时按映射改写。
