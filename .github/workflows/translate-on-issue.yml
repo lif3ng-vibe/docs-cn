@@ -524,17 +524,16 @@ jobs:
             # 推送走 checkout 预配的 PAT 凭据——GITHUB_TOKEN 推 master 不会触发 deploy-pages
             git push origin "HEAD:master"
             echo "MERGE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
-            if [ "${SYNC_MODE:-false}" = "true" ]; then DONE_LABEL="synced"; else DONE_LABEL="deployed"; fi
+            echo "MERGED=true" >> "$GITHUB_ENV"
             if [ "${SYNC_MODE:-false}" = "true" ]; then
-              gh issue comment "$ISSUE_NUMBER" --body "已自动合并进 master ✅ deploy-pages 部署已触发，几分钟后上线 https://lif3ng-vibe.github.io/docs-cn/${SLUG}/（本次为增量同步，仅变更页受影响）。部署就绪后基线已推进，下次检查该站应转 ✅。"
+              gh issue comment "$ISSUE_NUMBER" --body "已自动合并进 master ✅ deploy-pages 部署已触发，几分钟后上线 https://lif3ng-vibe.github.io/docs-cn/${SLUG}/（本次为增量同步，仅变更页受影响）。部署验证通过后将自动打上 \`synced\` 标签。"
             else
-              gh issue comment "$ISSUE_NUMBER" --body "已自动合并进 master ✅ deploy-pages 部署已触发，几分钟后上线 https://lif3ng-vibe.github.io/docs-cn/${SLUG}/（新站首轮冷同步可能要 20 分钟）。部署就绪后自动进行 docs-compare 对照登记（若 PAT 无 docs-compare 权限则回帖指引后跳过、留本地做）。"
+              gh issue comment "$ISSUE_NUMBER" --body "已自动合并进 master ✅ deploy-pages 部署已触发，几分钟后上线 https://lif3ng-vibe.github.io/docs-cn/${SLUG}/（新站首轮冷同步可能要 20 分钟）。部署验证通过后将自动打上 \`deployed\` 标签，并继续进行 docs-compare 对照登记（若 PAT 无 docs-compare 权限则回帖指引后跳过、留本地做）。"
             fi
             gh issue edit "$ISSUE_NUMBER" --remove-label translate || true
             gh issue edit "$ISSUE_NUMBER" --remove-label sync || true
             gh issue edit "$ISSUE_NUMBER" --remove-label needs-input || true
-            gh issue edit "$ISSUE_NUMBER" --add-label "$DONE_LABEL" || true
-            echo "✅ 自动合并完成"
+            echo "✅ 自动合并完成（等待 deploy-pages 验证上线后再打终态标签）"
           else
             git merge --abort || true
             gh issue comment "$ISSUE_NUMBER" --body "自动合并被冲突挡住 ⛔ 分支与 master 冲突（通常是 sites.json/README 相邻条目）。评论 \`/continue\`，claude 解冲突（规则：双方条目并存 + 重跑 gen-index）后再走合并。"
@@ -602,9 +601,66 @@ jobs:
           echo "CLAUDE_STATUS=done" >> "$GITHUB_ENV"
           echo "compare-only：翻译阶段产物已合并上线，直入对照登记"
 
+      - name: 等部署上线（验证 deploy-pages 与镜像站 200 后打 deployed/synced 标签）
+        if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done' && env.DEPLOY_MODE == 'auto' && (env.MERGED == 'true' || env.COMPARE_ONLY == 'true')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          URL="https://lif3ng-vibe.github.io/docs-cn/${SLUG}/"
+          if [ "${SYNC_MODE:-false}" = "true" ]; then DONE_LABEL="synced"; else DONE_LABEL="deployed"; fi
+          MISS=0
+          if [ "${COMPARE_ONLY:-}" = "true" ]; then
+            echo "compare-only：站点此前已合并上线，跳过 deploy 轮询，直接验证 URL"
+          else
+            echo "等待 deploy-pages 完成（合并提交 ${MERGE_SHA:-unknown}），新站冷同步最长约 20 分钟…"
+            for i in $(seq 1 60); do
+              ROW="$(gh run list -R lif3ng-vibe/docs-cn -w "Deploy to GitHub Pages" -L 6 --json headSha,status,conclusion --jq "[.[] | select(.headSha==\"${MERGE_SHA:-}\")][0] // empty" 2>/dev/null || true)"
+              # 连续 3 次无匹配 run = 合并推送没有产生新部署（分支与 master 已同步，无新内容）→ 直接落 URL 验证
+              if [ -z "$ROW" ]; then
+                MISS=$((MISS + 1))
+                [ "$MISS" -ge 3 ] && { echo "合并提交无对应 deploy run（无新内容需要部署），跳过轮询"; break; }
+              else
+                MISS=0
+              fi
+              ST="$(printf '%s' "$ROW" | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{console.log(JSON.parse(d).status||"")}catch{console.log("")}})')"
+              CC="$(printf '%s' "$ROW" | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{console.log(JSON.parse(d).conclusion||"")}catch{console.log("")}})')"
+              [ -n "$ST" ] || { sleep 30; continue; }
+              if [ "$ST" = "completed" ]; then
+                if [ "$CC" = "success" ]; then break; fi
+                echo "DEPLOY_WAIT_REPORTED=true" >> "$GITHUB_ENV"
+                gh issue comment "$ISSUE_NUMBER" --body "部署未成功 ⛔ hub deploy 失败（conclusion=${CC}），镜像站尚未上线（未打 \`${DONE_LABEL}\` 标签，对照登记已中止）。修复 deploy-pages 并确认上线后，评论 \`/continue\` 或用 \`mode=compare\` 重试登记。"
+                gh issue edit "$ISSUE_NUMBER" --remove-label "$DONE_LABEL" || true
+                gh issue edit "$ISSUE_NUMBER" --add-label blocked || true
+                exit 1
+              fi
+              sleep 30
+            done
+          fi
+          # 上线验证：200（compare-only 最多等 5 分钟，完整模式 10 次）
+          for i in $(seq 1 10); do
+            CODE_HTTP="$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 "$URL" || true)"
+            if [ "$CODE_HTTP" = "200" ]; then
+              echo "✅ 镜像站已上线 $URL"
+              gh issue edit "$ISSUE_NUMBER" --remove-label translate || true
+              gh issue edit "$ISSUE_NUMBER" --remove-label sync || true
+              gh issue edit "$ISSUE_NUMBER" --remove-label needs-input || true
+              gh issue edit "$ISSUE_NUMBER" --remove-label blocked || true
+              gh issue edit "$ISSUE_NUMBER" --remove-label quota-blocked || true
+              gh issue edit "$ISSUE_NUMBER" --add-label "$DONE_LABEL" || true
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "DEPLOY_WAIT_REPORTED=true" >> "$GITHUB_ENV"
+          gh issue comment "$ISSUE_NUMBER" --body "部署未验证上线 ⛔ 镜像站 ${URL} 返回 HTTP ${CODE_HTTP:-无响应}（未打 \`${DONE_LABEL}\` 标签，对照登记已中止）。请检查部署后评论 \`/continue\` 或用 \`mode=compare\` 重试。"
+          gh issue edit "$ISSUE_NUMBER" --remove-label "$DONE_LABEL" || true
+          gh issue edit "$ISSUE_NUMBER" --add-label blocked || true
+          exit 1
+
       - name: compare 登记预检（PAT 是否有 docs-compare 权限）
         id: compare-gate
-        if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done' && env.DEPLOY_MODE == 'auto' && env.SYNC_MODE != 'true'
+        if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done' && env.DEPLOY_MODE == 'auto' && env.SYNC_MODE != 'true' && (env.MERGED == 'true' || env.COMPARE_ONLY == 'true')
         env:
           GH_TOKEN: ${{ secrets.DOCS_CN_PAT }}
         run: |
@@ -618,7 +674,7 @@ jobs:
           fi
 
       - name: compare 跳过回帖（无权限时指引，不影响管线成功）
-        if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done' && env.DEPLOY_MODE == 'auto' && env.COMPARE_ACCESS == 'no'
+        if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done' && env.DEPLOY_MODE == 'auto' && env.COMPARE_ACCESS == 'no' && (env.MERGED == 'true' || env.COMPARE_ONLY == 'true')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -626,51 +682,8 @@ jobs:
           gh issue comment "$ISSUE_NUMBER" --body "对照登记（docs-compare）已跳过：checkout 凭据还没有 docs-compare 仓库权限。要下次起全自动，请编辑那枚 fine-grained PAT，把 **lif3ng-vibe/docs-compare** 加进 Repository access（权限沿用 Contents/Actions/Workflows 统一设置即可）。本站的对照登记请按惯例本地进行。"
           gh issue edit "$ISSUE_NUMBER" --add-label awaiting-review || true
 
-      - name: 等部署上线（锚点表生成依赖镜像站可访问）
-        if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done' && env.DEPLOY_MODE == 'auto' && (env.COMPARE_ACCESS == 'ok' || env.SYNC_MODE == 'true')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          URL="https://lif3ng-vibe.github.io/docs-cn/${SLUG}/"
-          MISS=0
-          if [ "${COMPARE_ONLY:-}" = "true" ]; then
-            echo "compare-only：站点此前已合并上线，跳过 deploy 轮询，直接验证 URL"
-          else
-          echo "等待 deploy-pages 完成（合并提交 ${MERGE_SHA:-unknown}），新站冷同步最长约 20 分钟…"
-          for i in $(seq 1 60); do
-            ROW="$(gh run list -R lif3ng-vibe/docs-cn -w "Deploy to GitHub Pages" -L 6 --json headSha,status,conclusion --jq "[.[] | select(.headSha==\"${MERGE_SHA:-}\")][0]" 2>/dev/null || true)"
-            # 连续 3 次无匹配 run = 合并推送没有产生新部署（分支与 master 已同步，无新内容）→ 直接落 URL 验证
-            if [ -z "$ROW" ]; then
-              MISS=$((MISS + 1))
-              [ "$MISS" -ge 3 ] && { echo "合并提交无对应 deploy run（无新内容需要部署），跳过轮询"; break; }
-            else
-              MISS=0
-            fi
-            ST="$(printf '%s' "$ROW" | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{console.log(JSON.parse(d).status||"")}catch{console.log("")}})')"
-            CC="$(printf '%s' "$ROW" | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{console.log(JSON.parse(d).conclusion||"")}catch{console.log("")}})')"
-            [ -n "$ST" ] || { sleep 30; continue; }
-            if [ "$ST" = "completed" ]; then
-              if [ "$CC" = "success" ]; then break; fi
-              gh issue comment "$ISSUE_NUMBER" --body "对照登记中止 ⛔ hub deploy 未成功（conclusion=${CC}）。锚点表生成依赖镜像站上线——修复部署后评论 \`/continue\` 重试登记。"
-              gh issue edit "$ISSUE_NUMBER" --add-label blocked || true
-              exit 1
-            fi
-            sleep 30
-          done
-          fi
-          # 上线验证：200 + 中文内容（compare-only 最多等 5 分钟，完整模式 10 次）
-          for i in $(seq 1 10); do
-            CODE_HTTP="$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 "$URL" || true)"
-            [ "$CODE_HTTP" = "200" ] && { echo "✅ 镜像站已上线 $URL"; exit 0; }
-            sleep 30
-          done
-          gh issue comment "$ISSUE_NUMBER" --body "对照登记中止 ⛔ 镜像站 ${URL} 未能验证上线（HTTP ${CODE_HTTP:-无响应}）。请检查部署后评论 \`/continue\` 重试登记。"
-          gh issue edit "$ISSUE_NUMBER" --add-label blocked || true
-          exit 1
-
       - name: checkout docs-compare（对照登记工作副本）
-        if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done' && env.DEPLOY_MODE == 'auto' && env.COMPARE_ACCESS == 'ok' && env.SYNC_MODE != 'true'
+        if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done' && env.DEPLOY_MODE == 'auto' && env.COMPARE_ACCESS == 'ok' && env.SYNC_MODE != 'true' && (env.MERGED == 'true' || env.COMPARE_ONLY == 'true')
         uses: actions/checkout@v4
         with:
           repository: lif3ng-vibe/docs-compare
@@ -680,7 +693,7 @@ jobs:
           fetch-depth: 1
 
       - name: 运行对照登记（compare 五处同步 + 锚点表 + 推送 + Release 验证）
-        if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done' && env.DEPLOY_MODE == 'auto' && env.COMPARE_ACCESS == 'ok' && env.SYNC_MODE != 'true'
+        if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done' && env.DEPLOY_MODE == 'auto' && env.COMPARE_ACCESS == 'ok' && env.SYNC_MODE != 'true' && (env.MERGED == 'true' || env.COMPARE_ONLY == 'true')
         env:
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
           ANTHROPIC_AUTH_TOKEN: ${{ secrets.ANTHROPIC_AUTH_TOKEN }}
@@ -740,7 +753,7 @@ jobs:
       - name: 失败回帖（429/静默退出 → quota-blocked；其他 → blocked + /continue 指引）
         # 静默退出 = 退出码 0 但 STATUS 不是契约终态（done / paused:*）：文件缺失（unknown）、空、
         # 以及 claude 自行写的契约外中间态（opensre 实录 STATUS=running 两次假绿零反馈）都算
-        if: always() && env.DOCS_RUN != 'false' && (!startsWith(env.CLAUDE_CODE, '0') || failure() || (env.CLAUDE_STATUS != 'done' && !startsWith(env.CLAUDE_STATUS, 'paused')))
+        if: always() && env.DOCS_RUN != 'false' && env.DEPLOY_WAIT_REPORTED != 'true' && steps.parse.outcome != 'failure' && steps.preflight.outcome != 'failure' && (!startsWith(env.CLAUDE_CODE, '0') || failure() || (env.CLAUDE_STATUS != 'done' && !startsWith(env.CLAUDE_STATUS, 'paused')))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

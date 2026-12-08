@@ -19,8 +19,8 @@ cd docs-site
 npm ci
 # SDK 文档（dist/）
 OW_DOCS_PRODUCT=sdk OW_DOCS_BASE=/docs-cn/openworker/docs/sdk npm run build
-# Desktop 文档（dist-desktop/；顺序执行，public/examples 按产品刷新）
-OW_DOCS_PRODUCT=desktop OW_DOCS_BASE=/docs-cn/openworker/docs/desktop npm run build
+# Desktop 文档（dist-desktop/；顺序执行，public/examples 按产品刷新；desktop:build 同步为 dist-desktop 生成 pagefind 索引）
+OW_DOCS_PRODUCT=desktop OW_DOCS_BASE=/docs-cn/openworker/docs/desktop npm run desktop:build
 ```
 
 校验：`python3 scripts/verify-built.py dist /docs-cn/openworker/docs/sdk sdk`、`python3 scripts/verify-built.py dist-desktop /docs-cn/openworker/docs/desktop desktop`（已加镜像适配：跨产品内链 `/docs-cn/openworker/docs/sdk` 跳过单产品 dist 存在性检查）。

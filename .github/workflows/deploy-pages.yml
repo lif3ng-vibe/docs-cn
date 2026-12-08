@@ -750,7 +750,7 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm run build:packages
           pnpm --filter @openuidev/docs build
-          node docs/scripts/export-stubs.mjs
+          (cd docs && node scripts/export-stubs.mjs)
           mv docs/out ../_site/openui
 
       # openworker 是 andrewyng/openworker 仓库内的 Astro 5 静态站（openworker.com，
@@ -772,7 +772,7 @@ jobs:
           cd openworker-docs-cn/docs-site
           npm ci
           OW_DOCS_PRODUCT=sdk OW_DOCS_BASE=/docs-cn/openworker/docs/sdk npm run build
-          OW_DOCS_PRODUCT=desktop OW_DOCS_BASE=/docs-cn/openworker/docs/desktop npm run build
+          OW_DOCS_PRODUCT=desktop OW_DOCS_BASE=/docs-cn/openworker/docs/desktop npm run desktop:build
           cd ..
           mv docs-site/dist ../_site/openworker/docs/sdk
           mv docs-site/dist-desktop ../_site/openworker/docs/desktop
@@ -833,6 +833,7 @@ jobs:
           echo '| gstack | ${{ steps.dist-gstack.outputs.cache-hit == 'true' }} |'
           echo '| agent-desktop | ${{ steps.dist-agent-desktop.outputs.cache-hit == 'true' }} |'
           echo '| agent-browser | ${{ steps.dist-agent-browser.outputs.cache-hit == 'true' }} |'
+          echo '| openui | ${{ steps.dist-openui.outputs.cache-hit == 'true' }} |'
           echo '| openworker | ${{ steps.dist-openworker.outputs.cache-hit == 'true' }} |'
           } >> "$GITHUB_STEP_SUMMARY"
 

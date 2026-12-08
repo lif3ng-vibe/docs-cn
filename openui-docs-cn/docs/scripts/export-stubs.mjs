@@ -3,15 +3,17 @@
 //   - 跳过含 :path* / (regex) 的动态 source；destination 引用捕获组（含 :）也跳过
 //   - 已存在的真实页面不被桩页覆盖（如 /cookbooks/ 本身有 index 页）
 //   - NEXT_PUBLIC_DEMOS_DISABLED=1 时补 /demo/<slug> 桩页 → /demo-unavailable/<slug>/
-// 用法：node scripts/export-stubs.mjs（在 docs/ 下，next build 之后）
+// 用法：node scripts/export-stubs.mjs（或从 monorepo 根 node docs/scripts/export-stubs.mjs，next build 之后）
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 // 只引纯数据模块，不引 next.config.mjs——后者 import createMDX（fumadocs-mdx），
 // 在构建管线外加载会触发 esbuild 报 source.config.ts external 错。
 import { UPSTREAM_REDIRECTS } from "../lib/cn-redirects.mjs";
 
+const docsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const basePath = (process.env.NEXT_BASE_PATH || "").replace(/\/+$/, "");
-const outDir = "out";
+const outDir = path.join(docsDir, "out");
 const demosOffline = process.env.NEXT_PUBLIC_DEMOS_DISABLED === "1";
 
 const PROXIED_DEMO_SLUGS = [
@@ -86,7 +88,7 @@ if (demosOffline) {
 //   content/docs/<segs>/index.mdx    → out/docs/<segs>.mdx（…/index → 目录页 .mdx）
 //   content/docs/index.mdx           → out/docs.mdx
 //   content/docs/cookbooks|x/…       → out/cookbooks|x/…（cookbooks/demos 独立顶层栏目）
-const CONTENT_DOCS = "content/docs";
+const CONTENT_DOCS = path.join(docsDir, "content/docs");
 const TOP_LEVEL_SECTIONS = new Set(["cookbooks", "demos"]);
 let m = 0;
 function emitMdx(srcAbs, destRel) {
