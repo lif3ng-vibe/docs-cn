@@ -21,9 +21,9 @@ agent 只负责：**head 区 + main 正文 + 页面专属 UI**。
 6. 术语（新增定稿）：Pro/Loop/Slop/Live 保持英文；Team（产品名）→ 团队；Pricing → 定价；Brand → 品牌；
    credits → 额度；personas → 人物画像；journeys → 旅程；pull request → 拉取请求；sign in → 登录；
    critique → 评审；detector → 检测器；harness → 宿主。其余按 TRANSLATION-BRIEF.md 译法表。
-7. **清单外页面不许创建**：侧栏/页脚里的 /docs/pro、/pricing 等 14 个链接保留现状（脚本已加前缀），
-   不翻译、不删除、不改为官方 URL——等 issue #11 用户裁决。
-8. slop 目录磁贴（`.slop-tile`）：名称与 meta 文字照常翻译；href 已由脚本指向官方绝对 URL，不碰。
+7. **~~清单外页面不许创建~~（已解除）**：issue #11 用户已裁决（/reply 按推荐）——/docs/cli|pro|pro-setup|loop|personas|account|teams|reviews|credits、/pro|/team|/loop|/pricing|/terms 与首页均在本轮收录翻译（B8/B9 批），
+   侧栏/页脚里指向它们的链接保持镜像内前缀不动（sync-rewrite 已加前缀，页面将在 B8/B9 落地，中间态 404 属预期，sync-check 白名单已豁免）。
+8. slop 目录磁贴（`.slop-tile`）：名称与 meta 文字照常翻译；href 已由脚本指向官方绝对 URL（裁决 2A），不碰。
 9. consent 横幅、header、footer、docs 侧栏均已注入中文译文——**不要动这些区域**；
    若发现区域里有漏译的英文（不该发生），报告而不是自行改。
 
@@ -37,4 +37,8 @@ agent 只负责：**head 区 + main 正文 + 页面专属 UI**。
 
 B1 资源+模板+工具（本说明所在批）；B2 docs 索引+命令页×10；B3 命令页×11；
 B4 命令页×10；B5 tutorials×4；B6 designing/live-mode/slop/privacy/cases/neo-mirai/brand；
-B7 sitemap 补 brand + 全站校验收官。首页（root）本轮**不动**（不在清单，已随问题提交 issue）。
+B8 docs 新页×9（cli/pro/pro-setup/loop/personas/account/teams/reviews/credits，全为新译无旧版参照）；
+B9 营销新页×5（pro/team/loop/pricing/terms，全为新译）+ 首页（root）；
+B7 sitemap 补 brand + 模板外 6 页刷模板区（gallery/research/changelog/neo-mirai/docs/design-system/docs/image-generation，
+正文一字不动）+ 全站校验收官。
+（裁决记录：issue #11 用户 /reply 按推荐，1A 收录 14 新页+首页 / 2A slop 磁贴指官方 / 3A 模板外 6 页刷模板。）
