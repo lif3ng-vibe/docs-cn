@@ -32,6 +32,10 @@ const API_RE = /\/api\/(?:download|skills|version|commands|patterns|command-sour
 
 function prefixLocal(url) {
   const clean = url.split('#')[0].split('?')[0];
+  // already BASE-prefixed (old CN pages): never double-prefix
+  if (clean === BASE || clean.startsWith(BASE + '/')) return null;
+  // site-root links from the templates ("/", "/#downloads") → mirror root
+  if (clean === '/') return BASE + url;
   const isLocal = LOCAL_PREFIXES.some((p) => clean === p.replace(/\/$/, '') || clean.startsWith(p));
   if (!isLocal || clean.startsWith('/api/')) return null;
   return BASE + url;
@@ -63,6 +67,8 @@ function rewrite(html, fileLabel) {
       if (abs !== url) counts.api++;
       return pre + abs + post;
     }
+    // official-domain font proxy (neo-mirai showcase page) — not mirrored
+    if (pathOnly.startsWith('/gfonts/')) { counts.api++; return pre + OFFICIAL + url + post; }
     if (pathOnly.startsWith('/cdn-cgi/')) return whole; // handled separately
     if (isSlopDetail(pathOnly)) {
       counts.slop++;

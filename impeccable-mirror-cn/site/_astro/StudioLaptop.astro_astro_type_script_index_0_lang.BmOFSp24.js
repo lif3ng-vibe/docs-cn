@@ -1,0 +1,1 @@
+var e=e=>{let t=e.querySelector(`[data-sl-screen]`);t&&t.clientWidth&&e.style.setProperty(`--sl-k`,(t.clientWidth/1440).toFixed(5))},t=new ResizeObserver(t=>t.forEach(t=>e(t.target)));document.querySelectorAll(`[data-sl]`).forEach(n=>{e(n),t.observe(n)});

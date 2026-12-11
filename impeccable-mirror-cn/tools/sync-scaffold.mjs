@@ -78,33 +78,38 @@ function splice(page) {
   const en = readEN(page);
   let out = en;
 
-  // 1. header (element only; inline mobile-toggle script after it handled below)
-  const hS = en.indexOf('<header');
-  const hE = en.indexOf('</header>') + '</header>'.length;
-  if (hS < 0) throw new Error('no header');
-  out = out.slice(0, hS) + carryActive(en.slice(hS, hE), tpl.header, 'header') + out.slice(hE);
+  // FIX (2026-12-11): all region indices are computed on the CURRENT `out` —
+  // earlier splices change lengths, so en-coordinate indices cut at stale
+  // offsets (aside/footer got spliced 185B off, leaving EN fragments and
+  // swallowing the rail <script> open tag). Region needles are specific:
+  // site header/footer, docs aside, consent section — never a bare tag name
+  // (docs pages carry their own <footer class="skills-relationships"> and
+  // <header class="sub-page-header"> inside main; bare '<footer' hit those).
 
-  // 2. consent section (absent on old pages, present in new template)
-  const cS = en.indexOf('<section class="consent"');
-  const cE = en.indexOf('</section>', cS) + '</section>'.length;
-  const consentBlock = tpl.consent;
-  if (cS >= 0) {
-    out = out.slice(0, cS) + consentBlock + out.slice(cE);
-  } else {
-    throw new Error('no consent section in EN page ' + page);
-  }
+  // 1. consent section (absent on old pages, present in new template)
+  const cS = out.indexOf('<section class="consent"');
+  if (cS < 0) throw new Error('no consent section in EN page ' + page);
+  const cE = out.indexOf('</section>', cS) + '</section>'.length;
+  out = out.slice(0, cS) + tpl.consent + out.slice(cE);
 
-  // 3. footer
-  const fS = en.indexOf('<footer');
-  const fE = en.indexOf('</footer>') + '</footer>'.length;
-  out = out.slice(0, fS) + tpl.footer + out.slice(fE);
+  // 2. site header (element only; inline mobile-toggle script after it handled below)
+  const hS = out.indexOf('<header class="site-header"');
+  if (hS < 0) throw new Error('no site header');
+  const hE = out.indexOf('</header>', hS) + '</header>'.length;
+  out = out.slice(0, hS) + carryActive(out.slice(hS, hE), tpl.header, 'header') + out.slice(hE);
 
-  // 4. docs aside (only pages that have one)
-  const aS = en.indexOf('<aside class="skills-sidebar"');
+  // 3. docs aside (only pages that have one)
+  const aS = out.indexOf('<aside class="skills-sidebar"');
   if (aS >= 0) {
-    const aE = en.indexOf('</aside>', aS) + '</aside>'.length;
-    out = out.slice(0, aS) + carryActive(en.slice(aS, aE), tpl.aside, 'aside') + out.slice(aE);
+    const aE = out.indexOf('</aside>', aS) + '</aside>'.length;
+    out = out.slice(0, aS) + carryActive(out.slice(aS, aE), tpl.aside, 'aside') + out.slice(aE);
   }
+
+  // 4. site footer (not the page-level skills-relationships footer)
+  const fS = out.indexOf('<footer class="site-footer"');
+  if (fS < 0) throw new Error('no site footer in EN page ' + page);
+  const fE = out.indexOf('</footer>', fS) + '</footer>'.length;
+  out = out.slice(0, fS) + tpl.footer + out.slice(fE);
 
   // 5. mobile-toggle aria-label literals (inline script right after header)
   const mobileFrom = "open ? 'Close navigation' : 'Open navigation'";
@@ -112,11 +117,25 @@ function splice(page) {
   if (n !== 1) throw new Error(`mobile toggle label: ${n} hits`);
   out = out.replace(mobileFrom, "open ? '关闭导航' : '打开导航'");
 
+  // 5b. skip-link (B1 template gap: skip-link sits before the consent banner,
+  // outside every injected region — translate it here per old-CN precedent)
+  const skips = out.split('>Skip to content<').length - 1;
+  if (skips > 1) throw new Error(`skip-link: ${skips} hits`);
+  if (skips === 1) out = out.replace('>Skip to content<', '>跳到正文<');
+
   // 6. document language (keep any other attributes on the html tag)
   const langRe = /<html([^>]*?)\slang="en"([^>]*)>/i;
   if (!langRe.test(out)) throw new Error('html lang tag not found');
   out = out.replace(langRe, '<html$1 lang="zh-CN"$2>');
 
+  // 7. self-check: spliced regions must be exactly the templates; no EN fragments
+  if (!out.includes('我们可以使用分析 Cookie 吗？')) throw new Error('consent template not intact');
+  if (out.includes('aria-label="Docs navigation"')) throw new Error('EN aside fragment left behind');
+  if (out.split('<aside class="skills-sidebar"').length - 1 !== (readEN(page).includes('<aside class="skills-sidebar"') ? 1 : 0)) throw new Error('aside not spliced cleanly');
+  const rS = out.indexOf('<footer class="site-footer"');
+  const rE = out.indexOf('</footer>', rS) + '</footer>'.length;
+  if (out.slice(rS, rE) !== tpl.footer) throw new Error('footer template not intact');
+  if (out.split('<footer class="site-footer"').length - 1 !== 1) throw new Error('footer duplicated');
   return out;
 }
 

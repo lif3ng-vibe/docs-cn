@@ -1,0 +1,1 @@
+document.querySelectorAll(`[data-pcp-faq] button[aria-controls]`).forEach(e=>{e.addEventListener(`click`,()=>e.setAttribute(`aria-expanded`,String(e.getAttribute(`aria-expanded`)!==`true`)))});

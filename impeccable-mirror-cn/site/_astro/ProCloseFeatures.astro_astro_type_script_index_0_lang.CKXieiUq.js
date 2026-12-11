@@ -1,0 +1,1 @@
+var e=document.querySelectorAll(`.pcf-wash`);if(!(`IntersectionObserver`in window))e.forEach(e=>e.classList.add(`is-near`));else{let t=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&(e.target.classList.add(`is-near`),t.unobserve(e.target))})},{rootMargin:`200% 0px`});e.forEach(e=>t.observe(e))}
