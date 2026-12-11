@@ -18,7 +18,7 @@ docs 侧栏重组并新增 Pro and Team / Loop 分区、新增 cookie 同意横�
 | B2 | docs 索引页 + docs 命令页 1–10（impeccable,init,document,extract,shape,critique,audit,polish,bolder,quieter） | 11 | ✅ | 2a79ff39（前 5 页 checkpoint）+ 本批收尾 commit |
 | 3A | 模板刷新 6 页（gallery,research,changelog,neo-mirai,docs/design-system,docs/image-generation）+ 缺失资源 27 个 | 6 | ✅（提前完成，详见下节） | 5c60f8c7 |
 | B3 | docs 命令页 11–21（distill,harden,onboard,animate,colorize,typeset,layout,delight,overdrive,clarify,adapt） | 11 | ✅ | 本批 commit（B2 收尾与 B4 之间） |
-| B4 | docs 命令页 22–31（optimize,live,generate,context,new-work,improve-design,config,detector,hooks,doctor） | 10 | ⬜ | — |
+| B4 | docs 命令页 22–31（optimize,live,generate,context,new-work,improve-design,config,detector,hooks,doctor） | 10 | ✅ | 本批 commit（B3 与 B5 之间） |
 | B5 | tutorials 索引 + 3 教程页 | 4 | ⬜ | — |
 | B6 | 营销页：designing、live-mode、slop、privacy、cases/neo-mirai + 新增 brand 页 | 6 | ⬜ | — |
 | B8 | 清单外新页收录（裁决 1A）：docs 新页 ×9（cli,pro,pro-setup,loop,personas,account,teams,reviews,credits） | 9 | ⬜ | — |
