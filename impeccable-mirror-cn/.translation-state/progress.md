@@ -15,8 +15,8 @@ docs 侧栏重组并新增 Pro and Team / Loop 分区、新增 cookie 同意横�
 | 批 | 内容 | 页数 | 状态 | commit |
 |---|---|---|---|---|
 | B1 | 资源抓取 + 模板汉化表 + 脚手架/改写工具（试点拼接验证通过，未产出页面译文） | 0 页 | ✅ | b2e70514 |
-| B2 | docs 索引页 + docs 命令页 1–10（impeccable,init,document,extract,shape,critique,audit,polish,bolder,quieter） | 11 | ◐ 5/11（docs,impeccable,init,document,extract 已过三检） | checkpoint 本轮内 |
-| 3A | 模板刷新 6 页（gallery,research,changelog,neo-mirai,docs/design-system,docs/image-generation）+ 缺失资源 27 个 | 6 | ✅（提前完成，详见下节） | 本轮内 |
+| B2 | docs 索引页 + docs 命令页 1–10（impeccable,init,document,extract,shape,critique,audit,polish,bolder,quieter） | 11 | ✅ | 2a79ff39（前 5 页 checkpoint）+ 本批收尾 commit |
+| 3A | 模板刷新 6 页（gallery,research,changelog,neo-mirai,docs/design-system,docs/image-generation）+ 缺失资源 27 个 | 6 | ✅（提前完成，详见下节） | 5c60f8c7 |
 | B3 | docs 命令页 11–21（distill,harden,onboard,animate,colorize,typeset,layout,delight,overdrive,clarify,adapt） | 11 | ⬜ | — |
 | B4 | docs 命令页 22–31（optimize,live,generate,context,new-work,improve-design,config,detector,hooks,doctor） | 10 | ⬜ | — |
 | B5 | tutorials 索引 + 3 教程页 | 4 | ⬜ | — |
