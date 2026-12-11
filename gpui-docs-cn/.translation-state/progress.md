@@ -23,9 +23,9 @@
 
 | 批次 | 内容 | 状态 |
 |---|---|---|
-| B0 | 脚手架 + baseHref 机制 + EN 基线构建 + dist-en 快照 | ✅ 本 commit |
-| B1a | docs：quick-start / installation / troubleshooting | ⬜ |
-| B1b | docs：concepts/ 8 章（overview/entities/contexts/views-elements/focus/actions/async/testing） | ⬜ |
+| B0 | 脚手架 + baseHref 机制 + EN 基线构建 + dist-en 快照 | ✅ 6b73a0fd |
+| B1a | docs：quick-start / installation / troubleshooting | ✅ 本 commit |
+| B1b | docs：concepts/ 8 章（overview/entities/contexts/views-elements/focus/actions/async/testing） | 🔄 overview/entities/contexts 已译，进行中 |
 | B1c | docs：app/accessibility + platforms/ 4 章 + examples + reference/versioning + contributing | ⬜ |
 | B2 | SUMMARY.md + website/src/markdown/*.md + sidebar/*.md + introductionChapter.title + docs-navigation "Examples" | ⬜ |
 | B3 | 落地页/UI 文案全量（Hero/ProjectHome/HowItWorks/导航/页脚/搜索/按钮 aria/lang=zh-CN 等） | ⬜ |
@@ -34,11 +34,16 @@
 
 ## 下一步
 
-B1a：翻译 docs/src/{quick-start,installation,troubleshooting}.md（子代理一回复一文件，注入 GLOSSARY.md，产出锚点映射到 .anchor-maps/B1/）
+B1b 剩余：concepts/{views-elements,focus,actions,async,testing}.md → B1c → B2 → B3 → B4 终检 → 阶段 C 五处同步
 
 ## 已译文件清单
 
-（每批回填）
+- docs/src/quick-start.md（快速上手）✅
+- docs/src/installation.md（安装）✅
+- docs/src/troubleshooting.md（故障排查）✅
+- docs/src/concepts/overview.md（概览）✅
+- docs/src/concepts/entities.md ✅（B1b 提交时回填标题）
+- counter 演示镜像入库：website/public/demos/counter/（gpui.rs 已构建产物，资源相对路径改写 + 去 Cloudflare 统计信标，.gitignore 对应行解除）
 
 ## 锚点状态
 

@@ -193,6 +193,10 @@ export function remarkGpuiDocs() {
             );
             node.url = `${chapterHref(id)}${link[2] ?? ""}`;
           }
+        } else if (SITE_BASE && node.url.startsWith("/") && !node.url.startsWith("//")) {
+          // Site-absolute internal link in imported markdown (e.g. the
+          // community page linking /docs/contributing/).
+          node.url = baseHref(node.url);
         }
       } else if (node.type === "code") {
         node.value = expandRustIncludes(node.value, file.path);

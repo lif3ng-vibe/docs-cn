@@ -1,65 +1,55 @@
 ---
-title: Installation
-description: Set up Rust, add GPUI to your project, and run your first window.
+title: 安装
+description: 配置 Rust，将 GPUI 添加到你的项目，并运行你的第一个窗口。
 ---
 
-# Installation
+# 安装
 
-Install Rust and your OS dependencies, then add GPUI to your project.
+安装 Rust 和操作系统的依赖项，然后将 GPUI 添加到你的项目。
 
-## Requirements {#requirements}
+## 前提条件 {#requirements}
 
-Install [rustup](https://rustup.rs/) if you don't have it, then update to the
-latest stable Rust and make it your default:
+如果尚未安装 rustup，先安装 [rustup](https://rustup.rs/)，然后更新到最新的稳定版 Rust 并设为默认：
 
 ```sh
 rustup update stable
 rustup default stable
 ```
 
-## System dependencies {#system-dependencies}
+## 系统依赖 {#system-dependencies}
 
-- [macOS](./platforms/macos.md#system-dependencies): Install and select Xcode for
-  the Metal shader tools.
-- [Windows](./platforms/windows.md#system-dependencies): Install the MSVC C++
-  build tools and Windows SDK for the Rust MSVC toolchain.
-- [Linux](./platforms/linux.md#system-dependencies): Install the native
-  development packages for your backend and a graphics driver.
+- [macOS](./platforms/macos.md#system-dependencies)：安装并选择 Xcode，以便使用 Metal 着色器工具。
+- [Windows](./platforms/windows.md#system-dependencies)：为 Rust MSVC 工具链安装 MSVC C++ 构建工具和 Windows SDK。
+- [Linux](./platforms/linux.md#system-dependencies)：安装你的后端所需的原生开发包和一款显卡驱动。
 
-## Add the crates {#add-the-crates}
+## 添加 crate {#add-the-crates}
 
-From your project folder, add both crates with the desktop platform features:
+在项目文件夹中，添加这两个 crate，并启用桌面平台 feature：
 
 ```sh
 cargo add gpui gpui_platform --features gpui_platform/font-kit,gpui_platform/wayland,gpui_platform/x11
 ```
 
-Use `gpui_platform::application()` in a standalone app to select the native
-backend for your OS. If you're writing a library that leaves app startup to the
-caller, depend on `gpui` alone for the app, window, and UI APIs.
+在独立应用中使用 `gpui_platform::application()` 来为你的操作系统选择原生后端。如果你编写的库把应用启动交给调用方处理，那么只需依赖 `gpui` 即可获得应用、窗口和 UI API。
 
-To use a local copy of GPUI instead, follow the
-[source checkout instructions](./quick-start.md#from-source).
+如果想改用本地的 GPUI 副本，请按照[源码检出说明](./quick-start.md#from-source)操作。
 
-## `gpui_platform` features {#platform-features}
+## `gpui_platform` 的 feature {#platform-features}
 
-If you target one OS, enable only the features you need:
+如果只面向一个操作系统，只启用所需的 feature：
 
-| OS      | Features                  | Notes                         |
-| ------- | ------------------------- | ----------------------------- |
-| macOS   | `font-kit`                | Required to draw text glyphs. |
-| Windows | None                      | Uses Win32 and DirectWrite.   |
-| Linux   | `wayland`, `x11`, or both | Required for visible windows. |
+| 操作系统 | feature                   | 说明                         |
+| ------- | ------------------------- | ---------------------------- |
+| macOS   | `font-kit`                | 绘制文本字形所必需。         |
+| Windows | 无                        | 使用 Win32 和 DirectWrite。  |
+| Linux   | `wayland`、`x11` 或两者   | 显示窗口所必需。             |
 
-Optional features:
+可选 feature：
 
-- `screen-capture` enables GPUI's screen capture API and the platform
-  implementation where available.
-- `inspector` enables GPUI's element inspector.
-- `test-support` enables GPUI's testing APIs.
+- `screen-capture` 启用 GPUI 的屏幕捕获 API，以及所在平台可用的平台实现。
+- `inspector` 启用 GPUI 的元素检查器。
+- `test-support` 启用 GPUI 的测试 API。
 
-## Verify the installation {#verify-the-installation}
+## 验证安装 {#verify-the-installation}
 
-Use the [Quick Start example](./quick-start.md#write-main) in your project. Run
-`cargo run` from your project folder and check that a window opens and displays
-text.
+在你的项目中使用[快速上手示例](./quick-start.md#write-main)。从项目文件夹运行 `cargo run`，检查窗口是否打开并显示文本。

@@ -13,7 +13,8 @@
 /.astro/
 /dist/
 /demos/counter/target/
-/public/demos/counter/
+# 镜像站不跑 trunk：counter 演示改为直接入库的 gpui.rs 已构建产物（相对路径改写、去统计信标）
+#/public/demos/counter/
 
 # misc
 .DS_Store
