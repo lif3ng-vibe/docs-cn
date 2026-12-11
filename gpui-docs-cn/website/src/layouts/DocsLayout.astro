@@ -35,7 +35,7 @@ const { title, description, source, outline = [] } = Astro.props;
             : "lg:hidden",
         ]}
       >
-        <MobileMenu label="Chapters" until="lg" class="min-w-0">
+        <MobileMenu label="章节" until="lg" class="min-w-0">
           <ChapterList />
         </MobileMenu>
         {
@@ -45,7 +45,7 @@ const { title, description, source, outline = [] } = Astro.props;
                 aria-hidden="true"
                 class="mt-4 h-3 shrink-0 border-l lg:hidden"
               />
-              <MobileMenu label="On this page" until="xl" class="min-w-0">
+              <MobileMenu label="本页内容" until="xl" class="min-w-0">
                 <PageOutline headings={outline} />
               </MobileMenu>
             </>

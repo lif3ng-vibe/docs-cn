@@ -25,8 +25,8 @@
 |---|---|---|
 | B0 | 脚手架 + baseHref 机制 + EN 基线构建 + dist-en 快照 | ✅ 6b73a0fd |
 | B1a | docs：quick-start / installation / troubleshooting | ✅ 本 commit |
-| B1b | docs：concepts/ 8 章（overview/entities/contexts/views-elements/focus/actions/async/testing） | 🔄 overview/entities/contexts 已译，进行中 |
-| B1c | docs：app/accessibility + platforms/ 4 章 + examples + reference/versioning + contributing | ⬜ |
+| B1b | docs：concepts/ 8 章（overview/entities/contexts/views-elements/focus/actions/async/testing） | ✅ 22a10e0b + 本 commit 收尾 |
+| B1c | docs：app/accessibility + platforms/ 4 章 + examples + reference/versioning + contributing | 🔄 accessibility/macos 翻译中 |
 | B2 | SUMMARY.md + website/src/markdown/*.md + sidebar/*.md + introductionChapter.title + docs-navigation "Examples" | ⬜ |
 | B3 | 落地页/UI 文案全量（Hero/ProjectHome/HowItWorks/导航/页脚/搜索/按钮 aria/lang=zh-CN 等） | ⬜ |
 | B4 | 终检：residue-check + dist 字面 `**` 扫描 + 锚点核对 + tests 适配（base+中文）+ README + 术语终检 | ⬜ |
