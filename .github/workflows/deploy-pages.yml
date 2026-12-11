@@ -875,8 +875,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Pages 服务端的文件同步（syncing_files）对 2GB+ 站点会超过 action 默认的 10 分钟
+      # 上限：2026-12-11 gpui 上线连续两次仍在 syncing_files 就被超时取消。放宽到 30 分钟，
+      # 慢但在推进的同步不再被掐断（真卡死时也以此封顶，不无限占 pages 并发组）。
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000
 
   # hub 部署成功后指名触发各分仓构建：sibling 只放通用 CI（无内容），构建时
   # checkout 本仓 @inputs.ref 按分仓定档分站构建。依赖 fine-grained PAT
