@@ -17,7 +17,7 @@ description: 在 Wayland 或 X11 上构建并运行 GPUI 应用。
 
 针对你的发行版运行相应命令，安装原生构建工具、Fontconfig、两种后端所需的库以及 Vulkan 加载器（loader）。GPU 驱动请使用发行版的软件包另行安装。
 
-### Debian 和 Ubuntu（apt）{#apt}
+### Debian 和 Ubuntu（apt） {#apt}
 
 ```sh
 sudo apt update
@@ -25,7 +25,7 @@ sudo apt install build-essential pkg-config libfontconfig-dev \
   libwayland-dev libxkbcommon-dev libxcb1-dev libxkbcommon-x11-dev libvulkan1
 ```
 
-### Fedora（dnf）{#dnf}
+### Fedora（dnf） {#dnf}
 
 ```sh
 sudo dnf install gcc pkgconf-pkg-config fontconfig-devel \
@@ -33,7 +33,7 @@ sudo dnf install gcc pkgconf-pkg-config fontconfig-devel \
   vulkan-loader
 ```
 
-### Arch Linux（pacman）{#pacman}
+### Arch Linux（pacman） {#pacman}
 
 ```sh
 sudo pacman -Syu --needed gcc pkgconf fontconfig \
