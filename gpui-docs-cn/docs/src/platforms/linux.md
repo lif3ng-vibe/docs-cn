@@ -1,29 +1,23 @@
 ---
 title: Linux
-description: Build and run GPUI apps on Wayland or X11.
+description: 在 Wayland 或 X11 上构建并运行 GPUI 应用。
 ---
 
 # Linux
 
-Install your distribution's system packages and enable the GPUI backend for
-your Wayland or X11 desktop.
+安装你的发行版的系统软件包，并为 Wayland 或 X11 桌面启用 GPUI 后端（backend）。
 
-## Supported versions {#supported-versions}
+## 支持的版本 {#supported-versions}
 
-Use the [latest stable Rust](../installation.md#requirements) and a graphics
-driver that provides a compatible Vulkan or OpenGL adapter. GPUI supports
-Wayland and X11 on Linux.
+使用[最新稳定版 Rust](../installation.md#requirements)，以及能提供兼容 Vulkan 或 OpenGL 适配器（adapter）的图形驱动（driver）。GPUI 在 Linux 上支持 Wayland 和 X11。
 
-If you distribute a binary, test it on the oldest systems you plan to support.
-GPUI doesn't document a minimum distribution, kernel, or glibc version.
+如果你要分发二进制文件，请在计划支持的系统中最早期的版本上测试它。GPUI 文档未给出最低的发行版、内核或 glibc 版本。
 
-## System dependencies {#system-dependencies}
+## 系统依赖 {#system-dependencies}
 
-Run the commands for your distribution to install native build tools,
-Fontconfig, libraries for both backends, and the Vulkan loader. Install your
-GPU's driver separately using your distribution's packages.
+针对你的发行版运行相应命令，安装原生构建工具、Fontconfig、两种后端所需的库以及 Vulkan 加载器（loader）。GPU 驱动请使用发行版的软件包另行安装。
 
-### Debian and Ubuntu (apt) {#apt}
+### Debian 和 Ubuntu（apt）{#apt}
 
 ```sh
 sudo apt update
@@ -31,7 +25,7 @@ sudo apt install build-essential pkg-config libfontconfig-dev \
   libwayland-dev libxkbcommon-dev libxcb1-dev libxkbcommon-x11-dev libvulkan1
 ```
 
-### Fedora (dnf) {#dnf}
+### Fedora（dnf）{#dnf}
 
 ```sh
 sudo dnf install gcc pkgconf-pkg-config fontconfig-devel \
@@ -39,37 +33,29 @@ sudo dnf install gcc pkgconf-pkg-config fontconfig-devel \
   vulkan-loader
 ```
 
-### Arch Linux (pacman) {#pacman}
+### Arch Linux（pacman）{#pacman}
 
 ```sh
 sudo pacman -Syu --needed gcc pkgconf fontconfig \
   wayland libxkbcommon libxcb libxkbcommon-x11 vulkan-icd-loader
 ```
 
-## `gpui_platform` features {#gpui-platform-features}
+## `gpui_platform` 的 feature {#gpui-platform-features}
 
-Enable at least one of these `gpui_platform` features in `Cargo.toml` to open a
-window. Neither is enabled by default.
+在 `Cargo.toml` 中至少启用以下 `gpui_platform` feature 之一，才能打开窗口。默认情况下两者都未启用。
 
-- `wayland` connects to a Wayland compositor.
-- `x11` connects to an X server, including XWayland when available.
+- `wayland` 连接到 Wayland 合成器（compositor）。
+- `x11` 连接到 X 服务器，包括可用的 XWayland。
 
-Enable both to support either backend. Each brings in the renderer and text
-system, so you don't need `font-kit` on Linux.
+两个都启用，即可支持任意一种后端。每个 feature 都会引入渲染器（renderer）和文本系统，因此在 Linux 上你不需要 `font-kit`。
 
-## Platform notes {#platform-notes}
+## 平台说明 {#platform-notes}
 
-- Run your app from a graphical session. With both backends enabled, GPUI
-  selects Wayland when `WAYLAND_DISPLAY` is set and nonempty. Otherwise, it
-  selects X11 when `DISPLAY` is set and nonempty. If the selected display is
-  unreachable, GPUI does not retry with the other backend.
-- Use a Wayland compositor that supports `xdg-shell`. Features such as
-  fractional scaling need additional protocols that not all compositors support.
-- For native file dialogs, install `xdg-desktop-portal` and a portal backend with
-  a file chooser for your desktop session. A basic GPUI window doesn't need a
-  portal.
+- 在图形会话中运行你的应用。两个后端都启用时，若 `WAYLAND_DISPLAY` 已设置且非空，GPUI 会选择 Wayland；否则，若 `DISPLAY` 已设置且非空，则选择 X11。如果所选的显示服务不可达，GPUI 不会改用另一个后端重试。
+- 使用支持 `xdg-shell` 的 Wayland 合成器。分数缩放（fractional scaling）等特性需要额外的协议，并非所有合成器都支持。
+- 要使用原生文件对话框，请为你的桌面会话安装 `xdg-desktop-portal` 以及一个带文件选择器的 portal 后端。基本的 GPUI 窗口不需要 portal。
 
-## Troubleshooting {#troubleshooting}
+## 故障排查 {#troubleshooting}
 
-- [No window opens](../troubleshooting.md#no-linux-window)
-- [The linker can't find a Linux library](../troubleshooting.md#linux-link-errors)
+- [窗口无法打开](../troubleshooting.md#no-linux-window)
+- [链接器找不到 Linux 库](../troubleshooting.md#linux-link-errors)
