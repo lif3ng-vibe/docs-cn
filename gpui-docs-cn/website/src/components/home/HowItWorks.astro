@@ -76,8 +76,8 @@ const layoutCss = `.card {
       id="features-title"
       class="text-3xl leading-tight tracking-tight sm:text-[2rem]"
     >
-      If you've used React & Tailwind,{" "}
-      <span class="inline-block max-w-full">GPUI will feel familiar.</span>
+      如果你用过 React 和 Tailwind，
+      <span class="inline-block max-w-full">GPUI 会让你倍感熟悉。</span>
     </h2>
   </ContentWidth>
   <ul
@@ -85,18 +85,17 @@ const layoutCss = `.card {
   >
     <li>
       <ContentWidth class="space-y-2">
-        <Eyebrow>Views</Eyebrow>
-        <h3 class="text-xl">Declarative views, without a Virtual DOM</h3>
+        <Eyebrow>视图</Eyebrow>
+        <h3 class="text-xl">声明式视图，无需 Virtual DOM</h3>
         <p
           class="text-neutral-700 dark:text-neutral-300 [&_code]:rounded-sm [&_code]:bg-neutral-200 [&_code]:px-[0.375em] [&_code]:py-[0.125em] [&_code]:text-[0.875em] [&_code]:box-decoration-clone dark:[&_code]:bg-neutral-800"
         >
-          Like React, views build element trees from state, and event handlers
-          live in the same <code>render</code> method. GPUI rebuilds the tree only
-          when you call <code>cx.notify()</code> and draws it directly on the GPU,
-          without Virtual DOM diffing.
+          与 React 一样，视图根据状态构建元素树，事件处理函数也放在同一个 <code>render</code> 方法里。
+          只有当你调用 <code>cx.notify()</code> 时，GPUI 才会重建这棵树，并直接在 GPU 上绘制，
+          无需 Virtual DOM diff。
         </p>
         <TextLink href={baseHref("/docs/concepts/views-elements/")}
-          >Views and Elements &rarr;</TextLink
+          >视图与元素 &rarr;</TextLink
         >
       </ContentWidth>
       <CodePanel>
@@ -105,14 +104,13 @@ const layoutCss = `.card {
     </li>
     <li>
       <ContentWidth class="space-y-2 pt-6 sm:pt-12">
-        <Eyebrow>Design</Eyebrow>
-        <h3 class="text-xl">Style with methods you already know</h3>
+        <Eyebrow>设计</Eyebrow>
+        <h3 class="text-xl">用你早已熟悉的方法来写样式</h3>
         <p class="text-neutral-700 dark:text-neutral-300">
-          Flexbox layout alongside spacing, colors, borders, and hover states,
-          written as Rust method calls that read like Tailwind classes.
+          Flexbox 布局，外加间距、颜色、边框与悬停状态，全都写成 Rust 方法调用，读起来就像 Tailwind 类名。
         </p>
         <TextLink href={baseHref("/docs/concepts/views-elements/#style-a-div")}
-          >Layout and styling &rarr;</TextLink
+          >布局与样式 &rarr;</TextLink
         >
       </ContentWidth>
       <CodePanel
@@ -124,16 +122,14 @@ const layoutCss = `.card {
     </li>
     <li>
       <ContentWidth class="space-y-2 pt-6 sm:pt-12">
-        <Eyebrow>Platform</Eyebrow>
-        <h3 class="text-xl">Fits right in on every platform</h3>
+        <Eyebrow>平台</Eyebrow>
+        <h3 class="text-xl">在每个平台都无缝融入</h3>
         <p class="text-neutral-700 dark:text-neutral-300">
-          GPUI talks to macOS, Windows, and Linux directly, so windows, menus,
-          shortcuts, file dialogs, the clipboard, and input methods behave the
-          way users expect. Define an action once, then bind it to a shortcut, a
-          menu item, or a button.
+          GPUI 直接与 macOS、Windows 和 Linux 对话，窗口、菜单、快捷键、文件对话框、剪贴板和输入法
+          都符合用户的使用习惯。动作只需定义一次，即可绑定到快捷键、菜单项或按钮上。
         </p>
         <TextLink href={baseHref("/docs/concepts/actions/")}
-          >Actions and Key Bindings &rarr;</TextLink
+          >动作与按键绑定 &rarr;</TextLink
         >
       </ContentWidth>
       <CodePanel>
@@ -142,16 +138,14 @@ const layoutCss = `.card {
     </li>
     <li>
       <ContentWidth class="space-y-2 pt-6 sm:pt-12">
-        <Eyebrow>Accessibility</Eyebrow>
-        <h3 class="text-xl">Speak to screen readers natively</h3>
+        <Eyebrow>无障碍</Eyebrow>
+        <h3 class="text-xl">原生对接读屏器</h3>
         <p class="text-neutral-700 dark:text-neutral-300">
-          Give an element a role, a label, and its state, and GPUI reports it to
-          the operating system through AccessKit. VoiceOver, Narrator, and Orca
-          can announce your controls, and activating one runs the same handler as
-          a click.
+          为元素指定角色、标签和状态，GPUI 就会通过 AccessKit 将其上报给操作系统。
+          VoiceOver、Narrator 和 Orca 都能读出你的控件，激活控件时运行的也是同一段点击处理逻辑。
         </p>
         <TextLink href={baseHref("/docs/app/accessibility/")}
-          >Roles, labels, and actions &rarr;</TextLink
+          >角色、标签与动作 &rarr;</TextLink
         >
       </ContentWidth>
       <CodePanel>

@@ -24,15 +24,15 @@ const hasDemo = existsSync("public/demos/counter/index.html");
     >
       {
         hasDemo ? (
-          <DemoFrame src={demoPath} title="Interactive GPUI counter" />
+          <DemoFrame src={demoPath} title="可交互的 GPUI 计数器" />
         ) : (
           <div class="grid min-h-36 flex-1 place-items-center p-6 text-center text-sm text-neutral-600 dark:text-neutral-400">
             <p>
-              Live preview not built.
+              在线预览未构建。
               {import.meta.env.DEV && (
                 <>
                   {" "}
-                  Run <code>pnpm demo:build</code> and refresh.
+                  运行 <code>pnpm demo:build</code> 后刷新。
                 </>
               )}
             </p>

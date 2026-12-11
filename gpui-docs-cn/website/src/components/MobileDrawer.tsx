@@ -116,7 +116,7 @@ export default function MobileDrawer({
           >
             <Drawer.Title className="sr-only">{label}</Drawer.Title>
             <Drawer.Close
-              aria-label="Close"
+              aria-label="关闭"
               className="grid min-h-6 shrink-0 cursor-pointer touch-none place-items-center"
             >
               <span

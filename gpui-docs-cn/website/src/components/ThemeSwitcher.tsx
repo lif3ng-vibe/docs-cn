@@ -5,9 +5,9 @@ import * as React from "react";
 type Theme = "system" | "light" | "dark";
 
 const themes: { value: Theme; label: string }[] = [
-  { value: "system", label: "System" },
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
+  { value: "system", label: "跟随系统" },
+  { value: "light", label: "浅色" },
+  { value: "dark", label: "深色" },
 ];
 
 function applyTheme(theme: Theme) {
@@ -43,7 +43,7 @@ export default function ThemeSwitcher() {
       }}
     >
       <Select.Trigger
-        aria-label="Color theme"
+        aria-label="配色主题"
         className="inline-flex min-h-7 cursor-pointer items-center gap-1.5 rounded-sm border bg-white/50 px-2 py-0.5 text-xs tracking-tight text-neutral-900 inset-shadow-[0_-2px_0] inset-shadow-black/8 hover:bg-neutral-100 hover:inset-shadow-none dark:bg-neutral-900 dark:text-neutral-100 dark:inset-shadow-black/60 dark:hover:bg-neutral-800"
       >
         <Select.Value />

@@ -5,7 +5,7 @@ import Button from "@/components/Button.astro";
 <Button
   id="docs-search-trigger"
   size="compact"
-  aria-label="Search docs"
+  aria-label="搜索文档"
   aria-haspopup="dialog"
   aria-keyshortcuts="Meta+K Control+K"
   class="cursor-pointer gap-1.5"
@@ -22,7 +22,7 @@ import Button from "@/components/Button.astro";
     <circle cx="10.5" cy="10.5" r="5.75"></circle>
     <path d="m15 15 4 4"></path>
   </svg>
-  <span class="sm:hidden">Search</span>
+  <span class="sm:hidden">搜索</span>
   <kbd
     id="docs-search-shortcut"
     aria-hidden="true"
@@ -36,7 +36,7 @@ import Button from "@/components/Button.astro";
   class="fixed inset-x-0 top-[min(12dvh,6rem)] mx-auto w-[min(38rem,calc(100%-2rem))] max-w-none overflow-hidden rounded-xl border bg-white text-neutral-950 shadow-xl backdrop:bg-black/30 dark:bg-neutral-900 dark:text-neutral-100 dark:backdrop:bg-black/60"
 >
   <div class="flex max-h-[76dvh] flex-col">
-    <h2 id="docs-search-title" class="sr-only">Search GPUI docs</h2>
+    <h2 id="docs-search-title" class="sr-only">搜索 GPUI 文档</h2>
     <div class="flex items-center gap-3 border-b px-4">
       <input
         type="search"
@@ -44,11 +44,11 @@ import Button from "@/components/Button.astro";
         autocomplete="off"
         spellcheck="false"
         role="combobox"
-        aria-label="Search GPUI docs"
+        aria-label="搜索 GPUI 文档"
         aria-autocomplete="list"
         aria-expanded="false"
         aria-controls="docs-search-results"
-        placeholder="Search GPUI docs…"
+        placeholder="搜索 GPUI 文档…"
         class="min-w-0 flex-1 bg-transparent py-2.5 text-base placeholder:text-neutral-600 lg:pointer-fine:text-sm dark:placeholder:text-neutral-400"
       />
       <form method="dialog">
@@ -65,12 +65,12 @@ import Button from "@/components/Button.astro";
         role="status"
         class="px-4 py-3 text-sm text-neutral-600 dark:text-neutral-400"
       >
-        Search chapters, sections, and examples.
+        搜索章节、小节与示例。
       </p>
       <div
         id="docs-search-results"
         role="listbox"
-        aria-label="Search results"
+        aria-label="搜索结果"
         class="divide-y"
         hidden
       >
@@ -228,13 +228,13 @@ import Button from "@/components/Button.astro";
     }
 
     if (!links.length) {
-      resetResults("No matching docs. Try a different term.");
+      resetResults("没有匹配的文档，换个关键词试试。");
       return;
     }
     results.replaceChildren(...links);
     results.hidden = false;
     input.setAttribute("aria-expanded", "true");
-    status.textContent = `${links.length} ${links.length === 1 ? "result" : "results"} shown.`;
+    status.textContent = `${links.length} 条结果`;
     status.classList.add("sr-only");
     select(0);
   }
@@ -256,7 +256,7 @@ import Button from "@/components/Button.astro";
     } catch {
       if (requested === revision && dialog.open) {
         resetResults(
-          "Search is unavailable. For a local preview, run pnpm build to generate the index.",
+          "搜索暂不可用。本地预览请先运行 pnpm build 生成索引。",
         );
       }
     }
@@ -267,7 +267,7 @@ import Button from "@/components/Button.astro";
     const requested = ++revision;
     const query = input.value.trim();
     resetResults(
-      query ? "Searching…" : "Search chapters, sections, and examples.",
+      query ? "搜索中…" : "搜索章节、小节与示例。",
     );
     if (query) timer = setTimeout(() => void search(query, requested), 160);
   });
@@ -315,6 +315,6 @@ import Button from "@/components/Button.astro";
     clearTimeout(timer);
     revision++;
     input.value = "";
-    resetResults("Search chapters, sections, and examples.");
+    resetResults("搜索章节、小节与示例。");
   });
 </script>

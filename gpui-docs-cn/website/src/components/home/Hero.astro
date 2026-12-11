@@ -10,25 +10,24 @@ import Platforms from "./Platforms";
 <section aria-labelledby="hero-title">
   <ContentWidth class="pt-14 pb-12 sm:pt-20 sm:pb-16">
     <p class="text-sm italic text-neutral-600 dark:text-neutral-400">
-      From the creators of <TextLink href="https://zed.dev">Zed</TextLink>
-      {" "}and <TextLink href="https://delta.dev">Delta</TextLink>
+      出自 <TextLink href="https://zed.dev">Zed</TextLink>
+      {" "}和 <TextLink href="https://delta.dev">Delta</TextLink> 之手
     </p>
     <h1
       id="hero-title"
       class="mt-2 mb-4 text-[clamp(2.2rem,4.5vw,3.15rem)] leading-[1.15] tracking-tighter text-balance"
     >
-      Fast, lightweight apps in Rust, rendered on the GPU
+      用 Rust 构建轻快应用，由 GPU 渲染
     </h1>
     <p
       class="mb-5 text-balance leading-relaxed text-neutral-700 dark:text-neutral-300"
     >
-      Software should be fast and never get in the way. We built GPUI with a
-      goal: draw a new frame every 8 milliseconds.
+      软件理应足够快，绝不该拖你后腿。我们打造 GPUI 时定下了一个目标：每 8 毫秒绘制一帧新画面。
     </p>
     <div class="flex flex-wrap gap-3">
-      <Button variant="primary" href={introductionHref}>Get Started</Button>
+      <Button variant="primary" href={introductionHref}>快速上手</Button>
       <Button href="https://github.com/zed-industries/gpui" class="gap-1">
-        View on GitHub <ExternalLinkIcon />
+        在 GitHub 查看 <ExternalLinkIcon />
       </Button>
     </div>
     <Platforms client:idle />

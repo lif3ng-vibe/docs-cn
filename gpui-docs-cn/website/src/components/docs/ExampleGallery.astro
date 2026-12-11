@@ -27,11 +27,11 @@ for (const heading of headings) {
   <div data-example-controls data-pagefind-ignore hidden class="not-prose my-6">
     <div class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,13rem)]">
       <label class="grid gap-1 text-sm">
-        Search examples
+        搜索示例
         <input
           type="search"
           class="min-w-0 rounded border bg-white px-3 py-2 dark:bg-neutral-900"
-          placeholder="Search by name or description"
+          placeholder="按名称或描述搜索"
         />
       </label>
       <ExampleTopicSelect client:load {topics} />
@@ -45,10 +45,10 @@ for (const heading of headings) {
   <slot />
   <div class="not-prose mt-6 flex flex-wrap gap-3 text-sm">
     <TextLink href={examplesDirectory}
-      >See all examples on GitHub <ExternalLinkIcon /></TextLink
+      >在 GitHub 查看全部示例 <ExternalLinkIcon /></TextLink
     >
     <TextLink href={baseHref("/examples/patterns/")}"
-      >Read the GPUI patterns guide &rarr;</TextLink
+      >阅读 GPUI 模式指南 &rarr;</TextLink
     >
   </div>
 </gpui-example-gallery>
@@ -95,7 +95,7 @@ for (const heading of headings) {
         }
         status.textContent = hasMatches
           ? ""
-          : "No examples match. Try a different search or topic.";
+          : "没有匹配的示例，换个搜索词或主题试试。";
       };
 
       search.oninput = update;

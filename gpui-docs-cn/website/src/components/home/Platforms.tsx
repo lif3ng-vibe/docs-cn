@@ -44,12 +44,12 @@ type Platform = (typeof platforms)[number];
 export default function Platforms() {
   return (
     <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
-      <span className="text-neutral-600 dark:text-neutral-400">Runs on</span>
+      <span className="text-neutral-600 dark:text-neutral-400">运行于</span>
       <PreviewCard.Root<Platform>>
         {({ payload }) => (
           <>
             <ul
-              aria-label="Supported platforms"
+              aria-label="支持的平台"
               className="grid grid-cols-2 gap-1.5 min-[23rem]:flex min-[23rem]:flex-wrap"
             >
               {platforms.map((platform) => (

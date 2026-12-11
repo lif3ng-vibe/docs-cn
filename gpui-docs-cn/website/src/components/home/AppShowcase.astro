@@ -10,49 +10,49 @@ const icons = "https://cdn.zed.dev/gpui.rs/built-with-examples";
 const apps = [
   {
     name: "Zed",
-    description: "Multiplayer code editor",
+    description: "多人协作代码编辑器",
     url: "https://zed.dev",
     icon: "zed.png",
   },
   {
     name: "Delta",
-    description: "Code forge on desktop and in the browser",
+    description: "桌面与浏览器中的代码托管平台",
     url: "https://delta.dev",
     icon: "delta.png",
   },
   {
     name: "Cap",
-    description: "Screen recorder and video editor",
+    description: "屏幕录制与视频编辑工具",
     url: "https://cap.so/",
     icon: "cap.png",
   },
   {
     name: "OpenLogi",
-    description: "Logitech mouse customization",
+    description: "罗技鼠标自定义工具",
     url: "https://openlogi.org/",
     icon: "openlogi.png",
   },
   {
     name: "Quiet.md",
-    description: "Markdown notes with whiteboards and database views",
+    description: "支持白板与数据库视图的 Markdown 笔记",
     url: "https://quiet.md/?lang=en",
     icon: "quiet.png",
   },
   {
     name: "Sonora",
-    description: "Native music streaming client",
+    description: "原生音乐流媒体客户端",
     url: "https://sonorahq.org/",
     icon: "sonora.png",
   },
   {
     name: "DBDelve",
-    description: "Multi-engine database client",
+    description: "多引擎数据库客户端",
     url: "https://dbdelve.github.io/",
     icon: "dbdelve.png",
   },
   {
     name: "GitComet",
-    description: "Desktop Git client",
+    description: "桌面 Git 客户端",
     url: "https://gitcomet.dev/",
     icon: "gitcomet.svg",
   },
@@ -70,16 +70,15 @@ const apps = [
       id="apps-title"
       class="text-3xl leading-tight tracking-tight sm:text-[2rem]"
     >
-      Built with GPUI
+      基于 GPUI 构建
     </h2>
     <p class="text-neutral-700 dark:text-neutral-300">
-      From code editors and screen recorders to music players, note-taking apps,
-      and hardware tools.
+      从代码编辑器、录屏工具，到音乐播放器、笔记应用和硬件工具。
     </p>
     <div class="flex flex-wrap gap-4">
-      <TextLink href={gallery}>See All Apps <ExternalLinkIcon /></TextLink>
+      <TextLink href={gallery}>查看全部应用 <ExternalLinkIcon /></TextLink>
       <TextLink href={`${gallery}/blob/main/CONTRIBUTING.md`}>
-        Add Yours <ExternalLinkIcon />
+        收录你的应用 <ExternalLinkIcon />
       </TextLink>
     </div>
   </ContentWidth>
@@ -120,7 +119,7 @@ const apps = [
                 {new URL(url).hostname}
               </p>
             </div>
-            <p class="text-balance">{description}.</p>
+            <p class="text-balance">{description}。</p>
           </a>
         </li>
       ))
