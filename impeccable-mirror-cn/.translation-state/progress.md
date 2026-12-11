@@ -21,7 +21,7 @@ docs 侧栏重组并新增 Pro and Team / Loop 分区、新增 cookie 同意横�
 | B4 | docs 命令页 22–31（optimize,live,generate,context,new-work,improve-design,config,detector,hooks,doctor） | 10 | ✅ | 本批 commit（B3 与 B5 之间） |
 | B5 | tutorials 索引 + 3 教程页 | 4 | ✅ | 本批 commit（B4 与 B6 之间） |
 | B6 | 营销页：designing、live-mode、slop、privacy、cases/neo-mirai + 新增 brand 页 + **faq（B1 批次划分遗漏，本轮补入）** | 7 | ✅ | 本批 commit（B5 与 B8 之间） |
-| B8 | 清单外新页收录（裁决 1A）：docs 新页 ×9（cli,pro,pro-setup,loop,personas,account,teams,reviews,credits） | 9 | ⬜ | — |
+| B8 | 清单外新页收录（裁决 1A）：docs 新页 ×9（cli,pro,pro-setup,loop,personas,account,teams,reviews,credits） | 9 | ✅ | 本批 commit（B6 与 B9 之间） |
 | B9 | 清单外新页收录（裁决 1A）：营销新页 ×5（pro,team,loop,pricing,terms）+ 首页（root） | 6 | ⬜ | — |
 | B7 | 集成收尾：6 个模板外页刷模板区（裁决 3A）、sitemap.xml 补 brand、sync-check 白名单收口、全站校验（residue/link/smoke）、progress 终态 | — | ⬜ | — |
 
