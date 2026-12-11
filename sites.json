@@ -771,5 +771,25 @@
       "updatedAt": "2026-12-04",
       "upstreamSha": "83dc779b6e6f36316b4886a7ba460b687d5ae183"
     }
+  },
+  {
+    "name": "GPUI",
+    "slug": "gpui",
+    "desc": "GPUI 中文文档（非官方翻译）——Zed 与 Delta 缔造者打造的 GPU 加速 Rust UI 框架：快速上手、核心概念（实体与数据流/上下文/视图与元素/焦点/动作与按键绑定/异步/测试）、无障碍与四大平台支持、示例画廊、版本管理与参与贡献全 20 章汉化。",
+    "tags": [
+      "rust",
+      "gui-framework",
+      "learning"
+    ],
+    "orig": "https://gpui.rs/",
+    "repo": "https://github.com/zed-industries/gpui",
+    "meta": {
+      "pages": "文档 20 章 + 社区页/示例模式页 + 落地页与全站 UI 全汉化（counter wasm 演示镜像入库）",
+      "stack": "上游原班 Astro 7 静态站（DOCS_BASE 免 sed + pagefind 中文搜索 + .md 原文端点）",
+      "snap": "2026-12-11（main@96d5a49）",
+      "translatedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "upstreamSha": "96d5a490dcbda44d216a09ef2865414f26aa94d2"
+    }
   }
 ]

@@ -780,6 +780,32 @@ jobs:
           cp -r marketing/desktop ../_site/openworker/desktop
           cp -r marketing/assets ../_site/openworker/assets
 
+      # gpui 是 zed-industries/gpui 仓库内的 Astro 7 静态站（gpui.rs，上游快照
+      # main@96d5a49；website/ 工程 + 仓库根 docs/ mdBook 章节 + crates/gpui/examples
+      # 的 {{#include}} 展开源码，三者在 gpui-docs-cn/ 内保持上游相对布局）。
+      # pnpm 单包；内链前缀由 baseHref 机制免 sed 注入，redirect meta refresh 由
+      # fix-redirect-base.mjs 补前缀（已挂进 build）；counter wasm 演示为入库的
+      # gpui.rs 已构建镜像产物；pagefind 搜索。注意：改 src/lib/*.mjs 后本地重建
+      # 须清 node_modules/.astro（Astro 缓存渲染后的 Markdown，缓存键不含 lib）。
+      - name: Restore gpui-docs-cn dist
+        id: dist-gpui
+        uses: actions/cache@v4
+        with:
+          path: _site/gpui
+          key: dist-gpui-${{ hashFiles('gpui-docs-cn/**', '.github/workflows/deploy-pages.yml') }}
+
+      - name: Build gpui-docs-cn
+        if: steps.dist-gpui.outputs.cache-hit != 'true'
+        working-directory: gpui-docs-cn/website
+        env:
+          DOCS_SITE: https://lif3ng-vibe.github.io
+          DOCS_BASE: /docs-cn/gpui/
+        run: |
+          npm i -g pnpm@10.12.1
+          pnpm install --frozen-lockfile
+          pnpm build
+          mv dist ../../_site/gpui
+
       - name: Assemble Pages artifact
         run: |
           # 入口页由 sites.json 生成（加新站点改 sites.json 即可）；
@@ -835,6 +861,7 @@ jobs:
           echo '| agent-browser | ${{ steps.dist-agent-browser.outputs.cache-hit == 'true' }} |'
           echo '| openui | ${{ steps.dist-openui.outputs.cache-hit == 'true' }} |'
           echo '| openworker | ${{ steps.dist-openworker.outputs.cache-hit == 'true' }} |'
+          echo '| gpui | ${{ steps.dist-gpui.outputs.cache-hit == 'true' }} |'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-pages-artifact@v3

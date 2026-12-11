@@ -49,6 +49,8 @@
 
 | OpenUI | `openui-docs-cn/` | https://www.openui.com | https://github.com/thesysdev/openui（快照 `main@9230764`，docs/ 子包整拷，上游文档站即此包源码：Next.js 16 + Fumadocs 16 pnpm monorepo 静态导出；docs 119 篇 + blog 12 篇 + 营销页/UI ≈125 文件全译，判断键保留英文、推文按第三方引述保留原文；托管 demo 为外部应用，静态站桩页跳转 demo-unavailable；侧栏 separator 等数据驱动文案需与代码硬编码对齐（docs-navigation.ts）；锚点全站回修 ANCHORS OK；非官方中文镜像） | 2026-12-07 |
 
+| GPUI | `gpui-docs-cn/` | https://gpui.rs/ | https://github.com/zed-industries/gpui（快照 `main@96d5a49`，website/ Astro 7 工程 + 仓库根 docs/ mdBook 章节 + crates/gpui/examples 片段源整拷；文档 20 章 + 社区页/示例模式页 + 落地页与全站 UI 全汉化；章节自定义锚点全保留，DOCS_BASE 免 sed + meta refresh 修复脚本，pagefind 中文搜索，.md 原文端点保留，counter wasm 演示为 gpui.rs 已构建镜像产物；非官方中文镜像） | 2026-12-11 |
+
 > OpenUI 子站亦为 pnpm monorepo（docs 子包 = Next.js 16 + Fumadocs 16，上游即 www.openui.com 源码）：`pnpm install → build:packages → docs build`，Next 按 `NEXT_BASE_PATH` 自动加前缀**无需 sed**，canonical/sitemap/llms.txt 由 `NEXT_PUBLIC_SITE_URL` 注入；静态导出后 `export-stubs.mjs` 补 redirects 桩页与 /demo/* 桩页（`NEXT_PUBLIC_DEMOS_DISABLED=1`）；产物在 `docs/out/`（见 CI 的 openui 构建段与其 README）。
 > Nimbus 子站与其他不同：上游是 pnpm monorepo（Astro 7 + 自研框架包），构建走 `pnpm install → 框架包 build → apps/www build`（见 `nimbus-docs-cn/README.md` 与 CI 的 nimbus 构建段）。
 > e2e 子站与其他不同：上游是 Mintlify 站（无本地静态构建可用）——CI 用 MINT_CONFIG 凭据跑 `npx mint export`（云端生成）出纯静态产物，`postprocess-export.mjs` 再对其 HTML 内的根绝对引用加 `/docs-cn/tester-army-e2e/` 前缀（见该子站 README 与 CI 构建段）。
@@ -102,6 +104,7 @@ node scripts/build.cjs all            # 全部子站 + 入口页
 | `multi-agent` | 多智能体协作 | `cli-tool` | 命令行工具 |
 | `skills` | 技能与提示词 | `sdk-api` | SDK 与 API |
 | `memory` | 记忆系统 | `unofficial-en` | 非官方英文文档（自动附加） |
+| `rust` | Rust 开发 | `gui-framework` | GUI 框架 |
 | `testing` | 测试 | | |
 | `deployment` | 部署运维 | | |
 | `docs-engineering` | 文档工程 | | |
@@ -152,6 +155,7 @@ docs-cn/
 ├── agent-desktop-docs-cn/              # agent-desktop 中文文档（geistdocs 2.14 + Next.js 16 静态导出，38 页；pnpm patch 桩 Server Action 与静态搜索）
 ├── agent-browser-docs-cn/              # agent-browser 中文文档（geistdocs 2.7.5 + Next.js 16 静态导出，38 页 + 首页；静态搜索 mandarin tokenizer 补丁）
 ├── openworker-docs-cn/                 # OpenWorker 中文文档（上游 Astro 5 原班构建，SDK 26 + Desktop 21 + 营销 2 页；OW_DOCS_BASE 双产品构建）
+├── gpui-docs-cn/                       # GPUI 中文文档（上游 Astro 7 原班构建，docs/ mdBook 章节 20 篇 + 落地页汉化）
 ├── astryx-docs-cn/                     # Astryx 设计系统中文文档（Meta 开源；Next.js 16 + StyleX pnpm monorepo，469 页；.doc.mjs 数据驱动内容，静态导出 stub 交换）
 ├── herdr-docs-cn/                      # Herdr 官网中文镜像（闭源 Astro 站 HTML 产物镜像汉化，912 页：官方页全译 + 画廊模板汉化；TUI 链接指官方 zh-cn）
 ├── diagram-design-docs-cn/             # Diagram Design 官网中文镜像（闭源手写静态站 HTML 产物镜像汉化，9 页：首页 + 8 示例页全译；资源相对路径零改写）
@@ -250,6 +254,7 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 - App Store Compliance Playbook：https://lif3ng-vibe.github.io/docs-cn/app-store-compliance/
 - AG-UI：https://lif3ng-vibe.github.io/docs-cn/ag-ui/
 - OpenSRE：https://lif3ng-vibe.github.io/docs-cn/opensre/
+- GPUI：https://lif3ng-vibe.github.io/docs-cn/gpui/
 
 > 仓库 Settings → Pages 的 Source 需设为 **GitHub Actions**。
 
