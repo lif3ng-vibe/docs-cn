@@ -8,18 +8,17 @@ interface Props {
 
 const {
   title = "GPUI",
-  description = "A fast, hybrid immediate and retained mode, GPU-accelerated UI framework for Rust from the creators of Zed and Delta.",
+  description = "由 Zed 与 Delta 的缔造者打造的 Rust UI 框架：混合即时/保留模式，GPU 加速。",
 } = Astro.props;
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site)
   .href;
-const socialImageAlt =
-  "GPUI: Fast, lightweight apps in Rust, rendered on the GPU";
+const socialImageAlt = "GPUI：用 Rust 打造轻快的应用，由 GPU 渲染";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <script is:inline>
@@ -64,7 +63,7 @@ const socialImageAlt =
     <a
       href="#main-content"
       class="sr-only z-20 bg-white px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2 dark:bg-neutral-900"
-      >Skip to content</a
+      >跳到正文</a
     >
     <slot />
   </body>

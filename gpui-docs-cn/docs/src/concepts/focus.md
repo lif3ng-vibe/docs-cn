@@ -1,31 +1,19 @@
 ---
-title: Focus
-description: Understand which element receives keyboard input and how to move focus.
+title: 焦点
+description: 了解哪个元素接收键盘输入，以及如何移动焦点。
 ---
 
-# Focus
+# 焦点
 
-Focus is GPUI's way of tracking which part of a window the user is interacting
-with. Each window has at most one focused element, and GPUI uses it to decide
-where platform input is handled: typed text, keystrokes, key bindings, and the
-[actions](./actions.md) they produce all start from the focused element. If
-nothing is focused, they start from the window's root.
+焦点（Focus）是 GPUI 跟踪用户正在与窗口哪一部分交互的方式。每个窗口至多有一个获得焦点的元素（element），GPUI 用它来决定在哪里处理平台输入：输入的文本、按键、按键绑定（key binding），以及由此产生的[动作](./actions.md)，都从获得焦点的元素开始。如果没有元素获得焦点，它们就从窗口的根元素开始。
 
-That's how one key binding can mean different things in different places.
-Pressing Backspace edits the text field you're typing in, not every text field
-in the window, because only one of them has focus.
+正因如此，同一个按键绑定在不同位置可以有不同的含义。按下 Backspace 只会编辑你正在输入的那个文本框，而不是窗口里的每一个文本框，因为同一时刻只有一个文本框拥有焦点。
 
-## Focus handles {#focus-handles}
+## 焦点句柄 {#focus-handles}
 
-A `FocusHandle` describes a point of focus: a stable identity that GPUI uses as
-the reference for focus state. You attach a handle to elements when you render
-them, focus the handle to move focus there, and ask the handle whether it has
-focus. Cloning a `FocusHandle` gives you another reference to the same point of
-focus, so a parent can keep a clone to focus its child.
+焦点句柄（focus handle）由 `FocusHandle` 表示，它描述一个焦点位置：一个稳定的标识，GPUI 用它作为焦点状态的参照。你在渲染元素时把句柄附加到元素上，聚焦句柄即可把焦点移过去，也可以向句柄询问它是否拥有焦点。克隆 `FocusHandle` 会得到指向同一焦点位置的另一个引用，因此父元素可以保留一个克隆，用来聚焦它的子元素。
 
-When you construct a type that needs focus, create a handle with
-`cx.focus_handle()` and store it in a field. The [input example][input] gives
-`TextInput` its own handle:
+构造需要焦点的类型时，用 `cx.focus_handle()` 创建一个句柄并保存在字段里。[input 示例][input]就为 `TextInput` 分配了自己的句柄：
 
 ```rust
 let text_input = cx.new(|cx| TextInput {
@@ -34,71 +22,42 @@ let text_input = cx.new(|cx| TextInput {
 });
 ```
 
-Then attach it while rendering with `.track_focus(&handle)`. Several elements
-can track the same handle. Clicking any of them focuses the handle, but actions
-start from only one of them: the last element in the frame to track it.
+然后在渲染时用 `.track_focus(&handle)` 把它附加到元素上。多个元素可以跟踪同一个句柄。点击其中任何一个都会聚焦该句柄，但动作只从其中一个元素开始：当前帧中最晚跟踪它的那个元素。
 
-Types that own a focus handle can implement the `Focusable` trait, which
-returns that handle. GPUI implements `Focusable` for `Entity<T>` when `T`
-implements it, so other code can call `entity.focus_handle(cx)` without knowing
-the type's fields. Helpers such as `cx.focus_view(&entity, window)` and
-`cx.focus_self(window)` require it:
+拥有焦点句柄的类型可以实现 `Focusable` trait，它会返回该句柄。当 `T` 实现了 `Focusable` 时，GPUI 也会为 `Entity<T>` 实现它，因此其他代码可以直接调用 `entity.focus_handle(cx)`，而无需了解该类型的字段。`cx.focus_view(&entity, window)` 和 `cx.focus_self(window)` 这类辅助方法都要求实现 `Focusable`：
 
 ```rust
 {{#include ../../../crates/gpui/examples/input.rs:677:681}}
 ```
 
-## The focus path {#focus-path}
+## 焦点路径 {#focus-path}
 
-The focus path is the chain of elements from the window's root down to the
-focused element. GPUI uses it for two things:
+焦点路径（focus path）是从窗口根元素一路延伸到获得焦点的元素的元素链。GPUI 用它做两件事：
 
-- **Dispatching actions.** Handlers registered on any element in the path can
-  receive an action, as [Actions and Key Bindings](./actions.md#dispatch-order)
-  describes.
-- **Matching key bindings.** A binding with a key context, such as
-  `Some("Editor")`, only applies when an element in the path sets that context
-  with `.key_context("Editor")`.
+- **分派动作**。注册在路径中任何元素上的处理器都可以接收动作（action），如[动作与按键绑定](./actions.md#dispatch-order)所述。
+- **匹配按键绑定**。带按键上下文（key context）的绑定，例如 `Some("Editor")`，只在路径中有元素用 `.key_context("Editor")` 设置了该上下文时才会生效。
 
-An element that isn't on the focus path, such as a sibling of the focused
-element, doesn't receive actions dispatched from the keyboard. If the focused
-handle isn't attached to any element in the current frame, for example because
-the view stopped rendering it, dispatch starts from the window's root.
+不在焦点路径上的元素，例如获得焦点的元素的兄弟元素，不会接收从键盘分派来的动作。如果获得焦点的句柄没有附加到当前帧的任何元素上，例如视图（view）不再渲染它，分派就会从窗口的根元素开始。
 
-## Move focus {#move-focus}
+## 移动焦点 {#move-focus}
 
-Focus changes when:
+焦点会在以下情况下改变：
 
-- **You focus a handle.** Call `window.focus(&handle, cx)` or
-  `handle.focus(window, cx)`. The input example focuses the text input after it
-  opens the window, so you can type without clicking first.
-- **The user clicks a focusable element.** Clicking an element that tracks a
-  handle focuses that handle. When focusable elements are nested, the innermost
-  one under the pointer takes focus.
-- **You move to the next or previous tab stop.** `window.focus_next(cx)` and
-  `window.focus_prev(cx)` move between handles marked with `.tab_stop(true)`,
-  ordered by `.tab_index(...)`. GPUI doesn't bind Tab for you; call these from
-  your own Tab and Shift-Tab bindings.
-- **You blur.** `window.blur(cx)` leaves the window with no focused element.
+- **你聚焦一个句柄**。调用 `window.focus(&handle, cx)` 或 `handle.focus(window, cx)`。[input 示例][input]在打开窗口后会聚焦文本输入框，因此你无需先点击就能直接输入。
+- **用户点击可聚焦的元素**。点击跟踪了某个句柄的元素会聚焦该句柄。当多个可聚焦元素嵌套时，指针下最内层的那个元素获得焦点。
+- **你移动到下一个或上一个 Tab 停靠点**（tab stop）。`window.focus_next(cx)` 和 `window.focus_prev(cx)` 在标记了 `.tab_stop(true)` 的句柄之间移动，顺序由 `.tab_index(...)` 决定。GPUI 不会替你绑定 Tab；请在你自己的 Tab 和 Shift-Tab 按键绑定中调用这些方法。
+- **你让窗口失焦**。`window.blur(cx)` 会让窗口没有任何获得焦点的元素。
 
-## Check and observe focus {#check-focus}
+## 检查与观察焦点 {#check-focus}
 
-While rendering or painting, ask a handle about focus to style the element:
+在渲染或绘制期间，向句柄询问焦点状态，据此为元素设置样式：
 
-- `handle.is_focused(window)`: this handle's element has focus.
-- `handle.contains_focused(window, cx)`: this element or one of its
-  descendants has focus.
-- `handle.within_focused(window, cx)`: this element is focused or is inside
-  the focused element.
+- `handle.is_focused(window)`：该句柄的元素拥有焦点。
+- `handle.contains_focused(window, cx)`：该元素或它的某个后代元素拥有焦点。
+- `handle.within_focused(window, cx)`：该元素获得焦点，或位于获得焦点的元素内部。
 
-The input example only paints its cursor when `focus_handle.is_focused(window)`
-is true.
+[input 示例][input]只在 `focus_handle.is_focused(window)` 为真时才绘制它的光标。
 
-To react when focus changes, register a listener on an entity's context.
-`cx.on_focus` and `cx.on_blur` fire when that exact handle gains or loses focus.
-`cx.on_focus_in` and `cx.on_focus_out` also fire for its descendants.
-`cx.on_focus_lost` fires when nothing in the window has focus, which lets you
-choose where to restore it. Like other listeners, each returns a
-[`Subscription`](./entities.md#observe-state-changes).
+要在焦点变化时作出响应，请在实体（Entity）的上下文上注册监听器。`cx.on_focus` 和 `cx.on_blur` 在这个句柄本身获得或失去焦点时触发。`cx.on_focus_in` 和 `cx.on_focus_out` 对它的后代元素也会触发。`cx.on_focus_lost` 在窗口中没有任何元素拥有焦点时触发，让你可以自行选择把焦点恢复到哪里。与其他监听器一样，每个方法都返回一个 [`Subscription`](./entities.md#observe-state-changes)。
 
 [input]: https://github.com/zed-industries/gpui/blob/main/crates/gpui/examples/input.rs

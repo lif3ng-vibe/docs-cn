@@ -42,7 +42,7 @@ B1b 剩余：concepts/{views-elements,focus,actions,async,testing}.md → B1c �
 - docs/src/installation.md（安装）✅
 - docs/src/troubleshooting.md（故障排查）✅
 - docs/src/concepts/overview.md（概览）✅
-- docs/src/concepts/entities.md ✅（B1b 提交时回填标题）
+- docs/src/concepts/entities.md（🔄 翻译中）
 - counter 演示镜像入库：website/public/demos/counter/（gpui.rs 已构建产物，资源相对路径改写 + 去 Cloudflare 统计信标，.gitignore 对应行解除）
 
 ## 锚点状态

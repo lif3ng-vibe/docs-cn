@@ -13,7 +13,7 @@ const { title, description, headings, source } = Astro.props;
 const outline = headings.filter(({ depth }) => depth === 2 || depth === 3);
 ---
 
-<DocsLayout title={`${title} — GPUI Docs`} {description} {source} {outline}>
+<DocsLayout title={`${title} — GPUI 文档`} {description} {source} {outline}>
   <main id="main-content" tabindex="-1" class="min-w-0">
     <div
       aria-hidden="true"

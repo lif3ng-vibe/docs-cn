@@ -11,6 +11,9 @@ const chaptersRoot = fileURLToPath(chaptersDirectory);
 const communityPage = fileURLToPath(
   new URL("../markdown/community.md", import.meta.url),
 );
+const examplesPage = fileURLToPath(
+  new URL("../markdown/examples.md", import.meta.url),
+);
 
 const rustIncludePattern =
   /^([ \t]*)\{\{#include ([^\s:]+\.rs):(\d+):(\d+)\}\}[ \t]*$/gm;
@@ -149,7 +152,9 @@ export function remarkGpuiDocs() {
   return (tree, file) => {
     if (
       !file.path ||
-      (!inside(chaptersRoot, file.path) && file.path !== communityPage)
+      (!inside(chaptersRoot, file.path) &&
+        file.path !== communityPage &&
+        file.path !== examplesPage)
     )
       return;
 
