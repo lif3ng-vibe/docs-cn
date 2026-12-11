@@ -1,15 +1,15 @@
-# GPUI basics
+# GPUI 基础 {#gpui-basics}
 
-GPUI is a Rust UI framework that draws its own interface with the GPU, rather than embedding a browser or using platform-native widgets.
-It uses Metal on macOS, DirectX 11 on Windows, and wgpu on Linux; X11 or Wayland handles Linux windowing.
+GPUI 是一个用 GPU 自己绘制界面的 Rust UI 框架，而不是内嵌浏览器，也不是使用平台原生控件。
+它在 macOS 上使用 Metal，在 Windows 上使用 DirectX 11，在 Linux 上使用 wgpu；Linux 的窗口管理由 X11 或 Wayland 处理。
 
-## Views and state
+## 视图与状态 {#views-and-state}
 
-A GPUI app opens a window and gives it a root view.
-A view is a Rust struct managed by GPUI that implements `Render`; its `render` method builds the UI as a tree of elements.
-If you know React, or React-like UI frameworks, the view-and-state model may feel familiar.
+一个 GPUI 应用会打开一个窗口，并为它指定一个根视图（view）。
+视图是由 GPUI 管理的 Rust struct，实现了 `Render`；它的 `render` 方法把 UI 构建成一棵元素（element）树。
+如果你了解 React 或类 React 的 UI 框架，这种视图与状态模型会让你觉得似曾相识。
 
-In the example below, the view displays its count and increments it when clicked:
+在下面的示例中，视图显示自己的计数，并在被点击时将其递增：
 
 ```rust
 impl Render for Counter {
@@ -28,15 +28,15 @@ impl Render for Counter {
 }
 ```
 
-The handler mutates the view's state, then calls `cx.notify()` to request a new render; changing a field alone does not do that.
-Visit the full [counter and testing example](https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/testing.rs) to see the complete app, including keyboard interactions and tests.
+这个处理器先修改视图的状态，然后调用 `cx.notify()` 来请求重新渲染（render）；仅仅修改一个字段并不会触发渲染。
+访问完整的[计数器与测试示例](https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/testing.rs)来查看完整应用，包括键盘交互和测试。
 
-## Layout and styling
+## 布局与样式 {#layout-and-styling}
 
-If you're familiar with Tailwind, GPUI's styling API will feel close to home.
-The syntax is Rust method calls that look similar to how you'd compose CSS utility-classes on HTML elements.
+如果你熟悉 Tailwind，那么 GPUI 的样式 API 会让你倍感亲切。
+它的语法是 Rust 方法调用，看起来与你在 HTML 元素上组合 CSS 工具类的方式十分相似。
 
-For example, these express a centered column with a gap:
+例如，下面这段代码表示一个居中的、带间距的列：
 
 ```rust
 div()
@@ -47,7 +47,7 @@ div()
     .items_center()
 ```
 
-Equivalent to:
+等价于：
 
 ```css
 .stack {
@@ -59,11 +59,11 @@ Equivalent to:
 }
 ```
 
-The method names are analogous, but the available properties and behavior are defined by GPUI.
-There isn't total CSS compatibility yet; GPUI implements the features needed primarily to build either Zed or Delta, plus others driven by the community.
-However, there are enough supported CSS-like features to unlock styling a real-world application like you would on the web.
+这些方法名是类比而来的，但可用的属性和行为都由 GPUI 定义。
+目前还没有完全兼容 CSS；GPUI 实现的特性主要是构建 Zed 或 Delta 所需的那些，另外还有一些由社区驱动加入。
+不过，已支持的类 CSS 特性已经足够多，足以让你像在 Web 上那样为真实应用编写样式。
 
-For example, GPUI provides grid layout:
+例如，GPUI 提供网格布局：
 
 ```rust
 div()
@@ -74,15 +74,15 @@ div()
     .child(content.col_span(3))
 ```
 
-This [grid layout example](https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/grid_layout.rs) uses a five-column grid for a wide layout and switches to a stacked flex layout when its container becomes narrow.
-That switch is written with GPUI's `container_query`, which is naturally inspired by the CSS counterpart.
+这个[网格布局示例](https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/grid_layout.rs)在宽布局下使用五列网格，并在容器变窄时切换为堆叠的 flex 布局。
+这一切换是用 GPUI 的 `container_query` 写成的，它自然地借鉴了 CSS 中的对应机制。
 
-## Events and application logic
+## 事件与应用逻辑 {#events-and-application-logic}
 
-Mouse handlers run Rust code directly, and keyboard shortcuts use GPUI actions.
-There is no browser-to-Rust RPC boundary: a handler can call your application's Rust code.
+鼠标处理器直接运行 Rust 代码，键盘快捷键则使用 GPUI 动作（action）。
+不存在浏览器到 Rust 的 RPC 边界：处理器可以直接调用你应用的 Rust 代码。
 
-A keyboard shortcut uses an action, a handler on the view, and a key binding in app setup:
+一个键盘快捷键涉及一个动作、视图上的一个处理器，以及应用初始化时的一条按键绑定（key binding）：
 
 ```rust
 actions!(counter, [Increment]);
@@ -111,22 +111,22 @@ fn bind_keys(cx: &mut App) {
 }
 ```
 
-`key_context` scopes where the binding applies.
-See the [key dispatch guide](https://github.com/zed-industries/zed/blob/main/crates/gpui/docs/key_dispatch.md) for more details.
-Keep slow work, such as disk or network I/O, off the UI thread.
+`key_context` 限定按键绑定的生效范围。
+更多细节参见[按键分发指南](https://github.com/zed-industries/zed/blob/main/crates/gpui/docs/key_dispatch.md)。
+请把耗时的工作（例如磁盘或网络 I/O）保持在 UI 线程之外。
 
-## Accessibility
+## 无障碍 {#accessibility}
 
-Similar to the web, you are responsible for making custom controls accessible in GPUI.
-GPUI uses AccessKit to expose an accessibility tree; see the [accessibility guide](https://github.com/zed-industries/zed/blob/main/crates/gpui/src/_accessibility.rs).
+与 Web 类似，在 GPUI 中让自定义控件具备无障碍能力是你自己的责任。
+GPUI 使用 AccessKit 来暴露无障碍树；参见[无障碍指南](https://github.com/zed-industries/zed/blob/main/crates/gpui/src/_accessibility.rs)。
 
-## Try it out
+## 动手试试 {#try-it-out}
 
-GPUI gives you the UI framework, not the rest of your app architecture.
-It does not provide a browser DOM or automatically turn its controls into native platform widgets.
+GPUI 提供的是 UI 框架，而不是你应用架构的其余部分。
+它不提供浏览器 DOM，也不会自动把控件变成平台原生控件。
 
-Try building a project dashboard.
-This gives you a chance to practice displaying projects in a scrollable list, filtering them with a text field, and opening or revealing details for each row.
-It brings together input, state, event handling, and list rendering without requiring a large application.
+试着构建一个项目仪表盘。
+这让你有机会练习在可滚动列表中展示项目、用文本输入框过滤它们，以及打开或展示每一行的详情。
+它把输入、状态、事件处理和列表渲染汇聚到一起，又不需要一个庞大的应用。
 
-For runnable starting points, see [hello world](https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/hello_world.rs), [input](https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/input.rs), and the full [GPUI examples directory](https://github.com/zed-industries/zed/tree/main/crates/gpui/examples).
+要找可运行的起点，参见 [hello world](https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/hello_world.rs)、[input](https://github.com/zed-industries/zed/blob/main/crates/gpui/examples/input.rs)，以及完整的 [GPUI 示例目录](https://github.com/zed-industries/zed/tree/main/crates/gpui/examples)。
