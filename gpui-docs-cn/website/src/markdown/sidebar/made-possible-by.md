@@ -1,1 +1,1 @@
-### GPUI is made possible by
+### GPUI 的贡献者

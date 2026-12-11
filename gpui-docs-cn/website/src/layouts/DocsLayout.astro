@@ -60,7 +60,7 @@ const { title, description, source, outline = [] } = Astro.props;
     {
       outline.length > 0 && (
         <aside class="sticky top-0 hidden h-dvh min-w-0 flex-col border-l xl:flex">
-          <Eyebrow class="shrink-0 border-b px-4 py-3">On this page</Eyebrow>
+          <Eyebrow class="shrink-0 border-b px-4 py-3">本页内容</Eyebrow>
           <div class="min-h-0 overflow-y-auto">
             <PageOutline headings={outline} />
           </div>

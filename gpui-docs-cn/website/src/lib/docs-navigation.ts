@@ -18,7 +18,7 @@ const gettingStartedAdditions = sourceGroups
   .flatMap(({ chapters }) => chapters)
   .filter(({ id }) => gettingStartedChapterIds.has(id))
   .map((chapter) =>
-    chapter.id === "examples" ? { ...chapter, title: "Examples" } : chapter,
+    chapter.id === "examples" ? { ...chapter, title: "示例" } : chapter,
   );
 
 export const chapterGroups = sourceGroups
@@ -41,9 +41,9 @@ export const chapterGroups = sourceGroups
   .filter(({ chapters }) => chapters.length > 0);
 
 export const docsGuides = {
-  examples: { href: chapterHref("examples"), label: "Examples" },
-  community: { href: baseHref("/community/"), label: "Community" },
-  apiDocs: { href: "https://docs.rs/gpui", label: "API Docs", external: true },
+  examples: { href: chapterHref("examples"), label: "示例" },
+  community: { href: baseHref("/community/"), label: "社区" },
+  apiDocs: { href: "https://docs.rs/gpui", label: "API 文档", external: true },
 };
 
 export const docsNavigationGroups = chapterGroups.map(

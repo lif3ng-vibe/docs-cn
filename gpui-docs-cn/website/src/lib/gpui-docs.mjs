@@ -18,7 +18,7 @@ const examplesPage = fileURLToPath(
 const rustIncludePattern =
   /^([ \t]*)\{\{#include ([^\s:]+\.rs):(\d+):(\d+)\}\}[ \t]*$/gm;
 
-export const introductionChapter = { id: "quick-start", title: "Introduction" };
+export const introductionChapter = { id: "quick-start", title: "引言" };
 
 export function chapterId(path) {
   return path.replace(/\.md$/, "");

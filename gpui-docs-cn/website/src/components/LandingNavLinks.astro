@@ -9,7 +9,7 @@ interface Props {
 
 const { class: className } = Astro.props;
 const links = [
-  { href: baseHref("/docs/"), label: "Docs" },
+  { href: baseHref("/docs/"), label: "文档" },
   docsGuides.examples,
   docsGuides.community,
 ];
@@ -17,7 +17,7 @@ const linkStyle =
   "rounded px-1.5 py-1 hover:bg-neutral-200 hover:text-blue-500 dark:hover:bg-neutral-800 dark:hover:text-blue-300";
 ---
 
-<nav aria-label="Site" class:list={["flex gap-1 text-sm", className]}>
+<nav aria-label="站点" class:list={["flex gap-1 text-sm", className]}>
   {
     links.map(({ href, label }) => (
       <a href={href} class={linkStyle}>
