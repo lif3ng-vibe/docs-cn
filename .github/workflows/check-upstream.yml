@@ -56,6 +56,7 @@ on:
           - opensre
           - openui
           - openworker
+          - gpui
           # CHECK_SITE_OPTIONS:END
 
 concurrency:
