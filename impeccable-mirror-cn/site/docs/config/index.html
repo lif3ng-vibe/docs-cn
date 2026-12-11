@@ -108,7 +108,7 @@
 <summary>排除整个文件或整条规则</summary>
 <div>
 <p>当整个文件都不在设计评审范围内（例如刻意保留的坏设计测试夹具）时，用文件排除：</p>
-<pre><code>npx impeccable ignores add-file "tests/fixtures/bad-design/&#42;&#42;"</code></pre>
+<pre><code>npx impeccable ignores add-file "tests/fixtures/bad-design/**"</code></pre>
 <p>这会抑制匹配文件上的所有规则，包括未来的规则。要跨整个项目抑制一条规则：</p>
 <pre><code>npx impeccable ignores add-rule side-tab</code></pre>
 <p>对 <code>overused-font</code> 而言，整条规则抑制还需要 <code>--all-values</code>。如果只需要针对某个字体的豁免，优先采用具体的值。</p>

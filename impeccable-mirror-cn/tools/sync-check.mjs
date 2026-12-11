@@ -65,7 +65,10 @@ for (const page of process.argv.slice(2)) {
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
   // neo-mirai: design-showcase page kept English per README known-limitations (old pipeline precedent)
   if (page !== 'neo-mirai' && !/（汉化版）/.test(title)) problems.push('title missing 汉化版 marker: ' + title);
-  if (/\*\*[^*]+\*\*/.test(visible)) problems.push('markdown bold residue');
+  // strip code/pre BEFORE the bold check — glob literals like `a/**` in separate
+  // code blocks otherwise match across intervening prose (false positive)
+  const noCode = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<pre[\s\S]*?<\/pre>/gi, ' ').replace(/<code[\s\S]*?<\/code>/gi, ' ').replace(/<[^>]+>/g, ' ');
+  if (/\*\*[^*]+\*\*/.test(noCode)) problems.push('markdown bold residue');
 
   if (problems.length) {
     fail++;
