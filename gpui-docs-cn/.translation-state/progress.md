@@ -32,13 +32,11 @@
 | B2 | SUMMARY + 社区页 + sidebar 片段 + 导航标签 + patterns 死锚点修复 + 站点示例页 | ✅ b3331353 / a853f042 |
 | B3 | 落地页与全站 UI 19 文件 | ✅ b0fad0a2 |
 | B4 | 终检：tests 镜像化 6/6 绿 + linux.md 锚点空格修复 + Astro 缓存清理流程 + README + GLOSSARY 终检回写 | ✅ 本 commit |
-| C | 五处同步（sites.json/gen-index/deploy-pages.yml/README×3）+ merge origin/master + done | ⬜ → 见阶段 C |
-
-（表内 ⬜ 仅为阶段 C 待办项；阶段 C 完成后由 CI 收尾轮更新为 ✅。）
+| C | 五处同步（sites.json/gen-index/deploy-pages.yml/README×3+标签注册表）+ merge origin/master + done | ✅ e586c95a（merge origin/master：Already up to date，无冲突） |
 
 ## 下一步
 
-阶段 C：sites.json 条目 → gen-index → deploy-pages.yml 构建段 → README 三处 → merge origin/master → STATUS=done → issue 总结回帖。（翻译与本地验证已全部完成，无遗留译务。）
+收官：本任务全部完成。STATUS=done；workflow 按 DEPLOY_MODE=auto 自动合并 master 并部署到 https://lif3ng-vibe.github.io/docs-cn/gpui/ 。后续迭代意见可回帖 `/reply 修改：…` 续跑。
 
 ## 已译文件清单（终态）
 
