@@ -14,7 +14,7 @@ docs 侧栏重组并新增 Pro and Team / Loop 分区、新增 cookie 同意横�
 
 | 批 | 内容 | 页数 | 状态 | commit |
 |---|---|---|---|---|
-| B1 | 资源抓取 + 模板汉化表 + 脚手架/改写工具 + 试点页（docs/polish、faq） | 2 | ⬜ | — |
+| B1 | 资源抓取 + 模板汉化表 + 脚手架/改写工具（试点拼接验证通过，未产出页面译文） | 0 页 | ✅ | b2e70514 |
 | B2 | docs 索引页 + docs 命令页 1–10（impeccable,init,document,extract,shape,critique,audit,polish,bolder,quieter） | 11 | ⬜ | — |
 | B3 | docs 命令页 11–21（distill,harden,onboard,animate,colorize,typeset,layout,delight,overdrive,clarify,adapt） | 11 | ⬜ | — |
 | B4 | docs 命令页 22–31（optimize,live,generate,context,new-work,improve-design,config,detector,hooks,doctor） | 10 | ⬜ | — |
@@ -26,7 +26,11 @@ docs 侧栏重组并新增 Pro and Team / Loop 分区、新增 cookie 同意横�
 
 ## 下一步
 
-（全部批次完成后改写为收官说明）
+**已暂停：needs-input**（issue #11 已回帖提问，等用户 /reply 裁决清单外变更后 RESUME=1 续跑）：
+
+1. 按裁决执行清单外部分（14 新页 + 首页收录与否 / slop 目录链接策略 / 6 个模板外页是否刷模板）
+2. B2–B7 按既定批次推进：docs 索引+命令页 ×31 → tutorials ×4 → 营销页 ×5 + brand 新页 → sitemap 补 brand + 全站校验
+3. 每批 commit+push+回帖；全部完成后 progress 与 git log 对齐 → STATUS=done
 
 ## 清单外事项（issue #11 已提问，等 /reply）
 
