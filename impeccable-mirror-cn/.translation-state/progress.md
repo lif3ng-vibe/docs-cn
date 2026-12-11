@@ -17,7 +17,7 @@ docs 侧栏重组并新增 Pro and Team / Loop 分区、新增 cookie 同意横�
 | B1 | 资源抓取 + 模板汉化表 + 脚手架/改写工具（试点拼接验证通过，未产出页面译文） | 0 页 | ✅ | b2e70514 |
 | B2 | docs 索引页 + docs 命令页 1–10（impeccable,init,document,extract,shape,critique,audit,polish,bolder,quieter） | 11 | ✅ | 2a79ff39（前 5 页 checkpoint）+ 本批收尾 commit |
 | 3A | 模板刷新 6 页（gallery,research,changelog,neo-mirai,docs/design-system,docs/image-generation）+ 缺失资源 27 个 | 6 | ✅（提前完成，详见下节） | 5c60f8c7 |
-| B3 | docs 命令页 11–21（distill,harden,onboard,animate,colorize,typeset,layout,delight,overdrive,clarify,adapt） | 11 | ⬜ | — |
+| B3 | docs 命令页 11–21（distill,harden,onboard,animate,colorize,typeset,layout,delight,overdrive,clarify,adapt） | 11 | ✅ | 本批 commit（B2 收尾与 B4 之间） |
 | B4 | docs 命令页 22–31（optimize,live,generate,context,new-work,improve-design,config,detector,hooks,doctor） | 10 | ⬜ | — |
 | B5 | tutorials 索引 + 3 教程页 | 4 | ⬜ | — |
 | B6 | 营销页：designing、live-mode、slop、privacy、cases/neo-mirai + 新增 brand 页 | 6 | ⬜ | — |
@@ -44,6 +44,7 @@ docs 侧栏重组并新增 Pro and Team / Loop 分区、新增 cookie 同意横�
 - 全站 og:title/og:description/twitter:title/twitter:description 上游已统一更换，定稿：og:title=「AI 智能体交付成果的水准线。」og:description=「Impeccable 就是你用 AI 智能体构建时对交付成果的那条水准线。从第一个想法到合并拉取请求，它始终守住这条线，并且每一轮都做得更好。」（og:image 指向 og-image-v8.jpg，URL 不动）
 - skip-link「跳到正文」已并入 sync-scaffold 工具（52 个未开工 scaffold 已重生成）
 - neo-mirai 页面保持英文（README 已知限制），sync-check 已豁免其标题检查
+- **存量 bug 修复**：site/_data/api/patterns.json（首页客户端渲染数据）中文句内未转义 ASCII 引号导致整份 JSON 非法、首页 patterns 区块 10 月起渲染失败——已修复并验证 JSON.parse 通过；与上游新版比对结构完全一致（6+6 组、条目数相同），内容无需重译。B9 首页批次随批提交
 
 ## 下一步
 
