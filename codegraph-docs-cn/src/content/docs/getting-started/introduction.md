@@ -5,7 +5,7 @@ description: CodeGraph 是什么，以及它为什么能让 AI 编码智能体�
 
 CodeGraph 是一款**本地优先的代码智能工具**。它用 [tree-sitter](https://tree-sitter.github.io/) 解析你的代码库，把每一个符号、边和文件存入本地 SQLite 数据库，并将结果以可查询的**知识图谱**的形式暴露出来——通过[模型上下文协议（MCP）](/reference/mcp-server/)、CLI 和 TypeScript 库三种途径。
 
-它的存在，是为了让 AI 编码智能体——Claude Code、Cursor、Codex CLI、opencode、Hermes Agent、Gemini CLI、Antigravity IDE 和 Kiro——**无需扫描文件就能回答结构性问题**。智能体不必再靠 `grep`、`glob` 和 `Read` 层层展开、重新拼凑代码之间的组织关系，而是直接查询一份预构建的索引，几次调用就能拿到答案。
+它的存在，是为了让 AI 编码智能体——Claude Code、Cursor、Codex CLI、opencode、Hermes Agent、Gemini CLI、Antigravity IDE、Kiro、GitHub Copilot、IBM Bob、Factory Droid、Windsurf、Qwen Code、DeepSeek Harness、Grok Build、Kimi Code、Qoder CLI 和 Pi——**无需扫描文件就能回答结构性问题**。智能体不必再靠 `grep`、`glob` 和 `Read` 层层展开、重新拼凑代码之间的组织关系，而是直接查询一份预构建的索引，几次调用就能拿到答案。
 
 ## 为什么重要
 
@@ -29,6 +29,6 @@ Token 和费用的节省同样真实存在，但那是**随规模显现的红利
 
 ## 100% 本地
 
-任何数据都不会离开你的机器。不需要 API 密钥，不依赖外部服务——只有 `.codegraph/` 里的一个 SQLite 数据库。
+任何数据都不会离开你的机器。不需要 API 密钥，不依赖外部服务——只有 `.codegraph/` 里的一个 SQLite 数据库。而且无论路径以何种方式到达 MCP 服务器，它都绝不会把 `~/.ssh` 这类敏感文件夹当作项目使用（[敏感文件夹](/reference/mcp-server/#敏感文件夹)）。
 
 准备试试？前往[快速开始](/getting-started/quickstart/)。

@@ -24,8 +24,8 @@ description: 最常见 CodeGraph 问题的修复方法。
 
 ## 符号缺失
 
-MCP 服务器会在保存时自动同步（稍等几秒）。必要时可手动运行 `codegraph sync`。检查该文件的语言是否属于[受支持的语言](/reference/languages/)，并且不在被 `.gitignore` 忽略或默认排除的目录里（如 `node_modules`、`dist`）。
+MCP 服务器会在保存时自动同步（稍等几秒）。必要时可手动运行 `codegraph sync`。检查该文件的语言是否属于[受支持的语言](/reference/languages/)，并且不在被 `.gitignore` 忽略或默认排除的目录里（如 `node_modules`、`dist`）。`codegraph status` 会点名符号缺失的已索引文件，并附上该运行什么；`codegraph files --json` 会展示无法解析文件的具体错误。升级之后，旧版本引擎构建的索引可能缺少新引擎才能发现的内容：请运行 `codegraph index`（见[升级之后](/guides/indexing/#升级之后)）。
 
 ## 在 Windows 与 WSL 之间共享同一份检出
 
-不要让两边指向同一个 `.codegraph/`：后台服务器的锁和 SQLite 索引都与写入它们的操作系统绑定，而 SQLite 锁在跨越 WSL2/Windows 文件系统边界时并不可靠。在同一棵目录树里给两边各配一份索引：在其中一侧把 `CODEGRAPH_DIR` 设为一个不同的名字——例如在 Windows 侧设 `CODEGRAPH_DIR=.codegraph-win`，让 WSL 继续使用默认的 `.codegraph`。CodeGraph 在索引和监听时会跳过所有同级的 `.codegraph-*` 目录，两边因此互不干扰。
+不要让两边指向同一个 `.codegraph/`：后台服务器的锁和 SQLite 索引都与写入它们的操作系统绑定，而 SQLite 锁在跨越 WSL2/Windows 文件系统边界时并不可靠（WSL 会把它报成 `disk I/O error`）。对于位于 Windows 盘上的项目（`/mnt/c/…` 路径），WSL 会自动保留自己的一份索引：凡是从 WSL 侧首次构建的索引都放进 `.codegraph-wsl/`，把 `.codegraph/` 留给 Windows。已存在于 `.codegraph/` 的索引留在原地不动——如果那份是 Windows 构建的，请在 WSL 侧设置 `CODEGRAPH_DIR=.codegraph-wsl` 并在该处运行 `codegraph init`，给 WSL 一份自己的索引。只要设置了 `CODEGRAPH_DIR`，无论哪一侧都以它命名的目录为准。CodeGraph 在索引和监听时会跳过所有同级的 `.codegraph-*` 目录，两边因此互不干扰。

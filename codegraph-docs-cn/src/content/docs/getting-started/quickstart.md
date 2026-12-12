@@ -25,7 +25,7 @@ irm https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.ps1 | 
 codegraph install
 ```
 
-自动检测并配置 Claude Code、Cursor、Codex CLI、opencode、Hermes Agent、Gemini CLI、Antigravity IDE 和 Kiro——把 CodeGraph MCP 服务器逐一接入。这一步只负责连接你的智能体，**不会**索引任何代码。（快捷方式：`npx @colbymchenry/codegraph` 一步完成下载并运行安装器。）
+自动检测并配置 Claude Code、Cursor、Codex CLI、opencode、Hermes Agent、Gemini CLI、Antigravity IDE、Kiro、GitHub Copilot（VS Code、Copilot CLI、JetBrains IDE）、IBM Bob、Factory Droid、Windsurf、Qwen Code、DeepSeek Harness、Grok Build、Kimi Code、Qoder CLI 和 Pi——把 CodeGraph MCP 服务器逐一接入。这一步只负责连接你的智能体，**不会**索引任何代码。（快捷方式：`npx @colbymchenry/codegraph` 一步完成下载并运行安装器。）
 
 ## 3. 初始化每个项目
 
