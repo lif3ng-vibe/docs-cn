@@ -272,6 +272,24 @@ jobs:
             echo "全新开工：创建 $BRANCH"
           fi
 
+      - name: 探测站点目录名（历史站可能是 <slug>-cn 形态，如 impeccable-mirror-cn）
+        # 收尾各步一律用 SITE_DIR，禁止再拿 <slug>-docs-cn 硬推导——impeccable-mirror
+        # 实录：claude 在真实目录 impeccable-mirror-cn 干完全部活并推了 STATUS=done，
+        # 收尾读 impeccable-mirror-docs-cn/.translation-state/STATUS 404 → unknown → 误判静默退出转红
+        if: env.DOCS_RUN != 'false'
+        run: |
+          set -euo pipefail
+          if [ -d "${SLUG}-docs-cn" ]; then
+            SITE_DIR="${SLUG}-docs-cn"
+          elif [ -d "${SLUG}-cn" ]; then
+            SITE_DIR="${SLUG}-cn"
+          else
+            # 新站目录尚不存在，按约定命名（claude 阶段 A 会建；产物校验步兜底防跑偏）
+            SITE_DIR="${SLUG}-docs-cn"
+          fi
+          echo "SITE_DIR=$SITE_DIR" >> "$GITHUB_ENV"
+          echo "站点目录：$SITE_DIR"
+
       - name: 升级 impeccable skill 到上游最新（from-md 设计稿依赖；失败回退仓库内版本不阻塞）
         if: env.DOCS_RUN != 'false' && env.COMPARE_ONLY != 'true' && env.SITE_MODE == 'from-md'
         run: |
@@ -382,7 +400,7 @@ jobs:
           你是本仓库（docs-cn hub）的文档站增量同步执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 的「CI 模式」节与目标站点项目内构建配方（README/SKILL），再读仓库根 sync-changes.json（检查脚本已算好的变更清单）。
 
           任务参数：
-          - 站点 slug：${SLUG}（项目目录 ./${SLUG}-docs-cn/；分支 translate/${SLUG} 已就绪）
+          - 站点 slug：${SLUG}（项目目录 ./${SITE_DIR}/；分支 translate/${SLUG} 已就绪）
           - 站点形态：${SYNC_SITE_MODE}（git=源码站 md 增量 / html=产物镜像就地替换）
           - 变更清单 sync-changes.json：added/changed/removed 页面数组 + files 明细 + baseline（from→to）。git 站页级口径 = md/mdx/mdoc（其他文件变更仅参考不译）；removed 页跟随上游删除
           - 范围过滤：${SCOPE:-无——全部变更}
@@ -417,7 +435,7 @@ jobs:
           - 上游 git 仓库：${UPSTREAM_REPO:-无——闭源站}
           - 文档站 URL：${DOCS_URL:-无}
           - 站点形态：${SITE_MODE:-mirror}（mirror=在线文档站镜像/翻译；from-md=上游仅仓库 Markdown——按 publishing-docs-cn「CI 模式协议」的「自建模式（from-md）」节执行：营销页先行翻译 + impeccable 设计稿回帖供选择，用户 /reply 选定后续跑建站）
-          - 站点 slug：${SLUG}（项目目录 ./${SLUG}-docs-cn/ 建在仓库根；Pages 路径 /docs-cn/${SLUG}/）
+          - 站点 slug：${SLUG}（项目目录 ./${SITE_DIR}/ 建在仓库根；Pages 路径 /docs-cn/${SLUG}/）
           - 仓库内文档子目录：${SUBDIR:-无}
           - 范围裁剪：${SCOPE:-全站}
           - 术语补充：${GLOSSARY_NOTES:-无}
@@ -426,11 +444,11 @@ jobs:
 
           上游仓库为空时走「CI 模式协议」的「闭源站模式」：抓站 → HTML 就地翻译 → 静态镜像交付，管线细节与红线以 SKILL 该节为准。
 
-          RESUME=${RESUME}。=1 时先走开工探测：读 ./${SLUG}-docs-cn/.translation-state/progress.md 与 gh issue view ${ISSUE_NUMBER} --comments，git 已提交内容为权威，绝不重译已 commit 批次；issue 线程里用户的回复（/reply 文字）= 对你的指令，逐条落实后再继续；=0 时全新开工。
+          RESUME=${RESUME}。=1 时先走开工探测：读 ./${SITE_DIR}/.translation-state/progress.md 与 gh issue view ${ISSUE_NUMBER} --comments，git 已提交内容为权威，绝不重译已 commit 批次；issue 线程里用户的回复（/reply 文字）= 对你的指令，逐条落实后再继续；=0 时全新开工。
 
           不确定点协议（两种模式都适用）：遇到拿不准的事（站点结构异常、JS 渲染抓不到正文、疑似反爬、规模超限、多方案难取舍）——不许猜：gh issue comment ${ISSUE_NUMBER} 提出具体问题（附证据与候选项）→ gh issue edit ${ISSUE_NUMBER} --add-label needs-input → STATUS 写 paused:needs-input → checkpoint push → 正常退出。用户回复 /reply 或 /continue 后新 run 会带着答复续跑。
 
-          状态契约：./${SLUG}-docs-cn/.translation-state/STATUS 记录本轮结局——阶段 C 完成写 done；暂停等输入写 paused:needs-input；额度耗尽写 paused:quota。每次 checkpoint push 带上最新 STATUS。
+          状态契约：./${SITE_DIR}/.translation-state/STATUS 记录本轮结局——阶段 C 完成写 done；暂停等输入写 paused:needs-input；额度耗尽写 paused:quota。每次 checkpoint push 带上最新 STATUS。
 
           硬性边界（违者本轮作废）：
           - 只允许 push translate/${SLUG} 分支；git 身份已配置好，直接用
@@ -456,7 +474,7 @@ jobs:
       - name: 读取状态契约（done / paused:*）
         if: success() && startsWith(env.CLAUDE_CODE, '0') && env.COMPARE_ONLY != 'true'
         run: |
-          STATUS="$(cat "${SLUG}-docs-cn/.translation-state/STATUS" 2>/dev/null || echo unknown)"
+          STATUS="$(cat "${SITE_DIR}/.translation-state/STATUS" 2>/dev/null || echo unknown)"
           echo "CLAUDE_STATUS=$STATUS" >> "$GITHUB_ENV"
           echo "claude 退出码=$CLAUDE_CODE，STATUS=$STATUS"
 
@@ -470,14 +488,14 @@ jobs:
         if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done'
         run: |
           set -euo pipefail
-          [ -d "${SLUG}-docs-cn" ] || { echo "::error::项目目录 ${SLUG}-docs-cn 不存在"; exit 1; }
+          [ -d "${SITE_DIR}" ] || { echo "::error::项目目录 ${SITE_DIR} 不存在"; exit 1; }
           if [ "${SYNC_MODE:-false}" != "true" ]; then
             SLUG="$SLUG" node -e 'const j=JSON.parse(require("fs").readFileSync("sites.json","utf8"));const a=Array.isArray(j)?j:(j.sites||[]);if(!a.some(x=>x.slug===process.env.SLUG)){console.error("sites.json 未含 "+process.env.SLUG+"（阶段C 未完成）");process.exit(1)}'
           fi
           # progress.md 终态纪律：STATUS=done 时批次表不允许残留未完成标记（ag-ui 首轮实录：表头 done、B6 行 ⬜ 混进合并）
-          if [ -f "${SLUG}-docs-cn/.translation-state/progress.md" ] && grep -q '⬜' "${SLUG}-docs-cn/.translation-state/progress.md"; then
+          if [ -f "${SITE_DIR}/.translation-state/progress.md" ] && grep -q '⬜' "${SITE_DIR}/.translation-state/progress.md"; then
             echo "::error::progress.md 仍有 ⬜ 未完成项但 STATUS=done——收尾必须把批次表/段落与 git log 逐批对齐后再写 done"
-            grep -n '⬜' "${SLUG}-docs-cn/.translation-state/progress.md"
+            grep -n '⬜' "${SITE_DIR}/.translation-state/progress.md"
             exit 1
           fi
           echo "产物校验通过"
@@ -495,8 +513,7 @@ jobs:
             || echo "⚠️ 检查基线写入失败（不阻塞交付，可本地补跑 --post-delivery）"
           node scripts/gen-check-options.cjs
           git add -A -- sites.json .github/workflows/check-upstream.yml .github/ISSUE_TEMPLATE/sync-site.yml
-          for f in "${SLUG}-docs-cn/.translation-state/upstream-manifest.json" \
-                   "${SLUG}-cn/.translation-state/upstream-manifest.json"; do
+          for f in "${SITE_DIR}/.translation-state/upstream-manifest.json"; do
             if [ -f "$f" ]; then git add -A -- "$f"; fi
           done
           if ! git diff --cached --quiet; then
@@ -507,7 +524,7 @@ jobs:
         if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done'
         run: |
           set -euo pipefail
-          git add -A -- "${SLUG}-docs-cn"
+          git add -A -- "${SITE_DIR}"
           if ! git diff --cached --quiet; then
             git commit -m "checkpoint: workflow 收尾兜底（issue #${ISSUE_NUMBER}）"
           fi
@@ -707,9 +724,9 @@ jobs:
         run: |
           set -o pipefail
           PROMPT="$(cat <<EOF
-          你是 docs-compare 对照工具仓库的登记执行器。hub 侧汉化已合并上线（${SLUG}，https://lif3ng-vibe.github.io/docs-cn/${SLUG}/）。当前目录是 docs-compare 工作副本；hub 仓库在上级目录（站点工程在 ../${SLUG}-docs-cn/）；skill 在 ../.claude/skills/publishing-docs-cn/SKILL.md——先读它的「阶段 E：docs-compare 登记 + 锚点表」，严格按该节执行：
+          你是 docs-compare 对照工具仓库的登记执行器。hub 侧汉化已合并上线（${SLUG}，https://lif3ng-vibe.github.io/docs-cn/${SLUG}/）。当前目录是 docs-compare 工作副本；hub 仓库在上级目录（站点工程在 ../${SITE_DIR}/）；skill 在 ../.claude/skills/publishing-docs-cn/SKILL.md——先读它的「阶段 E：docs-compare 登记 + 锚点表」，严格按该节执行：
 
-          1. 五处同步：packages/core/src/defaults.ts RAW 数组、apps/cdp/config/sites.json、apps/tauri/config/sites.json、README 快照+计数、scripts/anchor-map.config.json。站点元信息（name/desc/orig/repo/pages/stack/snap）从 ../${SLUG}-docs-cn/ 的 README 与 hub 的 sites.json 对应条目读取
+          1. 五处同步：packages/core/src/defaults.ts RAW 数组、apps/cdp/config/sites.json、apps/tauri/config/sites.json、README 快照+计数、scripts/anchor-map.config.json。站点元信息（name/desc/orig/repo/pages/stack/snap）从 ../${SITE_DIR}/ 的 README 与 hub 的 sites.json 对应条目读取
           2. anchor-map.config 站点条目按 skill 两模式选页面枚举（origin/sitemap 口径见 skill）；复制成单站临时 config 过滤生成，跑 node scripts/gen-anchor-map.mjs（自动 copyTo 扩展静态目录）
           3. npm install → npm test → npm run build 全绿
           4. git add 相关文件（临时 config 用完删除）→ commit → git push origin main（git 身份已配置好，直接用）
@@ -765,9 +782,11 @@ jobs:
             REASON="后台子代理被 print 模式等待上限截断（退出码 0，STATUS=${CLAUDE_STATUS:-空}）——CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 未生效或 CLI 行为变更"
             NEXT="评论 \`/continue\` 从断点续跑（已完成批次不会重译）；并核对翻译步的 CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS 环境变量是否仍被当前 CLI 版本识别。"
           elif [ -f claude-run.log ] \
-             && grep -Eiq '429|rate.?limit|quota|insufficient|credit|usage limit' claude-run.log; then
+             && grep -Eiq 'API Error:.*(429|529|rate.?limit|overloaded)|rate_limit_error|usage limit (reached|exceeded)|insufficient (credits?|balance|quota|funds)' claude-run.log; then
+            # 只认 API 错误行形态——裸 grep '429' 会误命中 claude 收官汇报里的历史叙述
+            # （impeccable-mirror 实录：小结里一句「上轮死于 429 限额」把正常收官误报成额度耗尽）
             LABEL="quota-blocked"
-            REASON="额度/限流耗尽（上游端点持续 429 或 credit 不足）"
+            REASON="额度/限流耗尽（claude 日志见 API Error 429/限流/credit 不足）"
             NEXT="等额度恢复后在本 issue 评论 \`/continue\`，CI 会从最后一次 checkpoint 断点续跑，已完成批次不会重译。"
           elif [ "${CLAUDE_CODE}" = "0" ] && [ "$CONTRACT_END" = "0" ]; then
             LABEL="quota-blocked"
