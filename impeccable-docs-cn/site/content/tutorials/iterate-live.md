@@ -1,123 +1,105 @@
 ---
 title: 用 Live Mode 迭代 UI
-tagline: "点选元素，生成三个变体，采纳其一。不离开代码的画布式迭代。"
+tagline: "在页面上比较各项改动，保留你想要的版本。"
 order: 2
-description: "用 /impeccable live 在开发服务器里对真实元素做视觉迭代：选取、标注、生成三个变体、采纳想要的那个，并让它写回源码。"
+description: "用 /impeccable live 在运行中的页面上迭代：选取元素、生成多个变体、逐个比较并采纳最合意的那个，让它写回项目源码。"
 ---
 
-## 你将完成什么
+> 大多数智能体使用 `/impeccable`。在 Codex 中则使用 `$impeccable`。
 
-你将在开发服务器上用 `/impeccable live` 迭代一小块 UI（一个 hero、一张卡片、一个区块），最终把三个 AI 生成的变体之一作为真实代码写回源码。你会体验到画布式的选取、标注和三选一轮换流程。
+为你想改进的标题、卡片或区块命名，或直接选取它。在这次走查中，你将描述一处修改，在页面里比较各个备选方案，并把其中一个保留进项目源码。
 
-总耗时：约十分钟。大头花在挑要迭代的对象上。
+截图展示的是虚构读书会页面上的一次真实 Live Mode 会话。示例重新组织了活动卡片，让日期更易扫读，也让预订按钮与活动详情放在一起。内容与视觉风格保持不变。
 
-## 前置条件
+## 开始之前
 
-- 已安装 Impeccable（没有的话先看[新手入门](/docs-cn/impeccable/tutorials/getting-started))）。还没跑过的话，先运行 `/impeccable init`：变体要靠 `PRODUCT.md` 和 `DESIGN.md` 来贴合品牌。
-- 一个跑着 HMR 的开发服务器（Vite、Next.js、SvelteKit、Astro、Nuxt、Bun），或在浏览器里打开的一个静态 HTML 文件。
-- 一个至少有一块你想迭代的 UI 的页面。一张订阅卡片、一个 hero、一档价格，小到能装进脑子里的东西就行。
+你需要安装好 Impeccable，有一个能在你的项目上工作的智能体会话，以及一个在本地运行的网页。Live Mode 支持常见的开发服务器和静态 HTML。如果还没有安装，参见[入门教程](/docs-cn/impeccable/tutorials/getting-started)。
 
-## 第 1 步：启动 Live Mode
+给页面足够的真实内容，以便判断结果。`init` 和 `document` 保存的上下文能帮助智能体保留你的产品与视觉决策。没有这些文件也可以试试 `generate`；它会从当前页面读取视觉风格。
 
-在宿主里运行：
+## 从书面请求开始
+
+如果你已经清楚要改什么，就在智能体对话里直接说明：
+
+```
+/impeccable generate 3 layout variants of the event card. Make the date easier to scan and keep the reservation button with the event details.
+```
+
+Impeccable 会连接到页面，找到这张卡片，并开始生成备选方案。保持智能体会话活跃，然后直接跳到下文的「比较各个变体」。比较与采纳的控件完全相同。
+
+给命令一个方向和一个元素；数量是可选的，默认为三个。更多示例参见 [generate 参考](/docs-cn/impeccable/docs/generate)。想自己选取并标注元素，请按照下文的 Live Mode 步骤操作。
+
+## 1. 启动 Live Mode
+
+在你的智能体对话中运行：
 
 ```
 /impeccable live
 ```
 
-技能会在 8400 端口起一个小的本地辅助服务器，并向你的开发入口文件注入一个加载选择器的 `<script>` 标签。如果项目有严格的 Content Security Policy，首次运行会检测到它，并提出一个一次性的、仅限开发环境的 `script-src` 和 `connect-src` 补丁。接受这个补丁：它由 `NODE_ENV === "development"` 保护，随时可以撤销。
+Impeccable 会连接到项目，并带着工具栏打开页面。使用控件期间，请保持智能体会话活跃。
 
-打开你的开发服务器 URL（不是 8400 端口，那是辅助服务器，不是应用）。你会看到页面底部有一个深色胶囊，**Pick** 处于高亮状态。
+### 首次设置时会发生什么？
 
-## 第 2 步：选取元素
+Impeccable 会识别你的开发服务器所服务的页面，并准备它的 Live Mode 配置。一个本地辅助服务负责把浏览器控件连接到你的智能体。
 
-<div class="docs-viz-step">
-  <div class="docs-viz-picker-row">
-    <div class="docs-viz-picker-target">
-      <span class="docs-viz-picker-pin">1</span>
-      邮件订阅
-      <span class="docs-viz-picker-note">更俏皮一点</span>
-    </div>
-  </div>
-</div>
+有些项目带有会阻止这一连接的内容安全策略（CSP）。如需改动，Impeccable 会先解释，并在修改策略前征求你的同意。具体改动取决于你的框架；某些配置需要手动调整。
 
-点选你想迭代的元素。它周围会出现选择器描边，选中项旁边会弹出一个浅色上下文条，左边是命令芯片，右边是自由文本框。
+请打开你应用的 URL。辅助服务器的地址是另一个服务，不是你正在编辑的页面。
 
-按下 Go 之前，你可以做几件事：
+## 2. 选取要修改的部分
 
-- **点命令芯片**（默认是 `impeccable`，即自由发挥）。选一个具体动作如 `bolder`、`delight`、`layout` 或 `typeset`，把变体约束在一个维度上。
-- **在自由文本框里打字。**"更俏皮一点。""少一点 SaaS 味。""要像杂志发出来的邮件。"
-- **落一个评论针**，点已选元素上的任意位置即可。针的位置有含义：靠近标题的评论说的是标题，不是整个元素。
-- **画一笔**，在元素上拖动即可。闭合圈 = "这部分重要"。箭头 = 方向。叉 = "删掉这个"。技能按形状读笔画，不按像素内容。
+在工具栏中启用选取（Pick），然后点击标题、卡片或区块。高亮会标示选中范围，旁边会出现一个请求输入框。
 
-感觉简报清楚了，就按 **Go**。
+本例中，选中整张活动卡片并输入：
 
-## 第 3 步：在三个变体间切换
+```
+让下一个活动更容易扫读，预订操作也更容易找到。保留全部活动详情、字体和颜色。
+```
 
-<div class="docs-viz-step">
-  <div class="docs-viz-variants">
-    <div class="docs-viz-variant docs-viz-variant--v1">
-      <span class="docs-viz-variant-badge">1 / 3</span>
-      <span class="docs-viz-variant-kicker">No. 04</span>
-      <p class="docs-viz-variant-title">信件，<em>偶尔</em>寄出。</p>
-      <span class="docs-viz-variant-btn">给我寄一期</span>
-    </div>
-    <div class="docs-viz-variant docs-viz-variant--v2 is-active">
-      <span class="docs-viz-variant-badge">2 / 3</span>
-      <span class="docs-viz-variant-kicker">Dispatch</span>
-      <p class="docs-viz-variant-title">设计笔记，<br>每两周<br>周四发。</p>
-      <span class="docs-viz-variant-btn">订阅 →</span>
-    </div>
-    <div class="docs-viz-variant docs-viz-variant--v3">
-      <span class="docs-viz-variant-badge">3 / 3</span>
-      <span class="docs-viz-variant-kicker">Field Notes</span>
-      <p class="docs-viz-variant-title">一封月度信件，写给还在认真读邮件的人。</p>
-      <span class="docs-viz-variant-btn">收下 ✺</span>
-    </div>
-  </div>
-</div>
+选中整张卡片，Impeccable 才能重新安排其内容。区块标签会标明选中的容器。
 
-你会看到一个转圈（"Generating variants..."），几秒之内，三个变体原地热替换进页面。不是预览——是你真实开发服务器上、带着你真实上下文渲染出来的真实 DOM。
+你可以选择 `layout` 或 `bolder` 之类的动作来聚焦工作重点。批注和手绘笔迹可以指向选中范围中的具体位置。一句朴素的请求就足以开始。
 
-用方向键（或上下文条上的前进/后退按钮）在变体间切换。右上角的计数器显示 `1 / 3`、`2 / 3`、`3 / 3`。
+按下标有「生成变体（Generate variants）」的生成箭头。在备选方案准备期间，让智能体保持工作。
 
-这三个变体被设计成**真正不同**，不是同一个想法的三种变奏。自由发挥的变体锚定三种不同的设计原型（大报报头、超大字符海报、目录式规格行，等等）。指定动作的变体则沿动作所指的维度变化：`colorize` 给你三个色相族，`animate` 给你三套动效语汇，`layout` 给你三种结构排布。
+## 3. 比较各个变体
 
-如果两个变体感觉撞了调，那就是技能的"眯眼测试"失败模式。你可以对选择器说"再来一次，三个都太像了"，换一套新的。
+使用上一个和下一个控件在备选方案之间切换。计数器会显示当前查看的是哪一个。
 
-## 第 4 步：采纳其一
+同一个活动，重新组织后：简介在左；日期、时间和预订在右。日期更容易看到，操作也与做决定所需的详情归在一组。
 
-<div class="docs-viz-step" style="text-align:center">
-  <span class="docs-viz-accept-pill">变体 2 已写入源码</span>
-</div>
+在上下文中审视结果：是什么在引导视线、占用了多少空间，以及它是否仍然属于这个页面。变体默认会保留你的设计风格。想要不同的风格时，请明确要求重新设计。
 
-找到喜欢的那个后，在上下文条上点 **Accept**（或按回车）。会发生三件事：
+某些选中范围会提供微调（Tune）控件，用来调节间距或强调程度等特质。它们直接调整当前变体，无需再生成一轮。本例中，你可以调整分组之间的空间和标题字号。
 
-1. 页面上被选中的元素替换为采纳的变体。
-2. 变体写回源码：选择器注入的那个文件；如果 live 在第 1 步检测到生成文件，则写到组件源码。
-3. 如果这次采纳涉及 CSS，相关规则会归并进项目真实的样式表，而不是留在行内。
+如果所有备选方案都不理想，就弃用这一组，换一个更具体的请求再试。
 
-三个都不要（按 Escape），原样保留。不留痕迹，也没有注释掉的残渣。
+## 4. 保留一个并检查
 
-## 第 5 步：停止 Live Mode
+选择采纳（Accept）来保留当前变体。Impeccable 会把结果写入真实源码，并移除临时预览代码。弃用这一组则会恢复原始的选中状态。
 
-迭代完之后，停掉辅助服务器：
+清理、停止 Live Mode 并重新加载页面后的已采纳结果。新的排布得以保留，因为它已经是源码的一部分。
 
-- 在宿主聊天里说 **"stop live mode"**，或
-- 点选择器胶囊上的 **×**，或
-- 关掉浏览器标签页：辅助服务器会在 8 秒后检测到连接断开，干净退出。
+查看源码 diff，并亲手试用受影响的界面。检查窄屏，以及视觉比较没有覆盖到的行为。如果页面由另一个文件生成，请按源码映射提示操作，让改动落到那个原始文件。
 
-停止时也会从开发入口移除 `<script>` 标签，并停掉 8400 端口上的辅助服务器。
+## 5. 结束会话
 
-## 接下来可以试试
+先采纳或弃用当前这一组，然后使用退出控件，或让智能体停止 Live Mode。它会停止辅助服务并移除临时连接。项目配置会保留下来，供下次会话使用。
 
-- 在 `/impeccable polish` 之后对另一个页面跑 `/impeccable live`，把打磨后的版本和另外两个方向做 A/B。
-- 搭配[用视觉覆盖层做评审](/docs-cn/impeccable/tutorials/critique-with-overlay))：先跑 critique、修掉优先问题，再用 live 在 critique 标记的元素上探索新方向。
-- 想要先 shape 后构建的流程（端到端的新功能，而不是单个元素）时，用 `/impeccable craft`。
+如果你是从 `generate` 开始的，Impeccable 会在处理完你的选择后关闭 Live Mode 连接。开发服务器会带着已采纳的结果继续运行。
 
-## 常见问题
+## 试试整页定向
 
-- **选择器始终没出现在页面上。**要么辅助服务器没起来（看终端里的报错），要么 CSP 拦了注入。重跑 `/impeccable live`，让它重新检查 CSP。如果首次运行时你拒绝了补丁，删掉 `.impeccable/live/config.json` 里的 `cspChecked` 一行再重跑。
-- **按 Go 时提示 "element lives in a generated file"**。live 检测到选中的元素在编译产物里，不在源文件里。它会走一条回退路径，让变体仍落到真正的源码。跟着提示走；不要强行采纳进生成文件。
-- **变体不贴品牌。**检查 `PRODUCT.md` 和 `DESIGN.md` 是否在项目根目录。没有它们，live 会偏向通用默认值。先运行 `/impeccable init` 和 `/impeccable document`。
-- **辅助端口被占用。**另一个 live 会话把服务器留在了后台。`/impeccable live stop` 会释放端口。
+要做出超出单个选中范围的修改，可使用工具栏中的 Steer（为整页定向）。输入或说出一个方向，比如「让活动日期在这整个页面上都更容易找到」。智能体会直接处理该请求，而不会先生成一组元素变体。
+
+你也可以直接插入新元素或编辑文字，并应用到源码。[Live Mode 参考](/docs-cn/impeccable/docs/live)对这些选项有详细说明。
+
+## 如果卡住了
+
+- **没有工具栏**：查看智能体的设置消息，确认你打开的是应用 URL。让它检查连接，以及任何阻止连接的策略。
+- **生成停止响应**：保持智能体会话活跃。如果它被中断，先让它恢复 Live Mode 并检查未完成的会话，再重新开始。
+- **结果感觉偏离品牌**：检查请求内容和项目里已记录的上下文。刷新过时的上下文，并点名当前设计中你想保留的部分。
+- **无法定位源码**：听从智能体的解释。不要把改动硬塞进下次构建就会替换掉的生成产物。
+
+想在决定改进什么时获得帮助，可以使用 `critique`；也可以直接向 Impeccable 描述一个新页面。

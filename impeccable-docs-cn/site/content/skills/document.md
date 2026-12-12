@@ -1,12 +1,12 @@
 ---
-tagline: "生成一份符合规范的 DESIGN.md，记录你的视觉系统，让每个 AI 智能体都保持品牌一致。"
+tagline: "记录你的视觉系统，让后续工作有章可循。"
 ---
 
 <div class="docs-viz-hero">
   <div class="docs-viz-file">
     <div class="docs-viz-file-header">
       <span class="docs-viz-file-name">DESIGN.md</span>
-      <span class="docs-viz-file-status">Google Stitch 格式</span>
+      <span class="docs-viz-file-status">DESIGN.md 格式</span>
     </div>
     <div class="docs-viz-designmd-section">
       <div class="docs-viz-designmd-head">
@@ -40,13 +40,27 @@ tagline: "生成一份符合规范的 DESIGN.md，记录你的视觉系统，让
     <div class="docs-viz-designmd-section">
       <div class="docs-viz-designmd-head">
         <span class="docs-viz-designmd-num">04</span>
-        <span class="docs-viz-designmd-title">Elevation</span>
+        <span class="docs-viz-designmd-title">Layout</span>
+      </div>
+      <p class="docs-viz-designmd-note">内容栏上限 72ch；区块间距成比例（4 / 8 / 16 / 32）。</p>
+    </div>
+    <div class="docs-viz-designmd-section">
+      <div class="docs-viz-designmd-head">
+        <span class="docs-viz-designmd-num">05</span>
+        <span class="docs-viz-designmd-title">Elevation &amp; Depth</span>
       </div>
       <p class="docs-viz-designmd-note">默认扁平。阴影只在对状态作出响应时出现。</p>
     </div>
     <div class="docs-viz-designmd-section">
       <div class="docs-viz-designmd-head">
-        <span class="docs-viz-designmd-num">05</span>
+        <span class="docs-viz-designmd-num">06</span>
+        <span class="docs-viz-designmd-title">Shapes</span>
+      </div>
+      <p class="docs-viz-designmd-note">小圆角（4px）用于控件，大圆角（12px）用于卡片，不混用。</p>
+    </div>
+    <div class="docs-viz-designmd-section">
+      <div class="docs-viz-designmd-head">
+        <span class="docs-viz-designmd-num">07</span>
         <span class="docs-viz-designmd-title">Components</span>
       </div>
       <div class="docs-viz-designmd-comps" aria-hidden="true">
@@ -57,7 +71,7 @@ tagline: "生成一份符合规范的 DESIGN.md，记录你的视觉系统，让
     </div>
     <div class="docs-viz-designmd-section">
       <div class="docs-viz-designmd-head">
-        <span class="docs-viz-designmd-num">06</span>
+        <span class="docs-viz-designmd-num">08</span>
         <span class="docs-viz-designmd-title">Do's and Don'ts</span>
       </div>
       <div class="docs-viz-designmd-rules">
@@ -66,29 +80,14 @@ tagline: "生成一份符合规范的 DESIGN.md，记录你的视觉系统，让
       </div>
     </div>
   </div>
-  <p class="docs-viz-caption">六个章节是固定的：顺序固定、名称也固定。同时还会生成 <code>.impeccable/design.json</code>，作为机器可读的 sidecar 文件，供需要结构化设计元数据的工具使用。</p>
+  <p class="docs-viz-caption">正文按固定顺序支持八个小节：Overview、Colors、Typography、Layout、Elevation &amp; Depth、Shapes、Components、Do's and Don'ts。YAML frontmatter 存放令牌值，机器可读的附加元数据生成到 <code>.impeccable/design.json</code>。</p>
 </div>
 
-## 什么时候用
+> 大多数智能体使用 `/impeccable`。在 Codex 中则使用 `$impeccable`。
 
-一旦视觉系统积累到值得记录的程度，就运行 `/impeccable document`：有颜色、有排版，至少有一个按钮和一张卡片。该命令扫描你的代码库，提取找到的令牌与组件模式，并在项目根目录写一份遵循 [Google Stitch DESIGN.md 格式](https://stitch.withgoogle.com/docs/design-md/overview/)的 `DESIGN.md`——六个章节、固定顺序，与所有识别 DESIGN.md 的工具互通。
+当项目有一套想保住的视觉风格时，就用 `document`。Impeccable 会读取现有界面，把它的颜色、字体、布局与组件规则记录到 `DESIGN.md` 中。
 
-在这些时候用它：
-
-- **你刚跑完 `/impeccable init`**，`PRODUCT.md` 已经就位。document 就是与之配套的视觉侧文件。
-- **有命令提醒你去生成**。Live、craft 和 polish 都会读 DESIGN.md。如果文件缺失，技能会建议先跑 document。
-- **设计已经漂移**，旧 DESIGN.md 不再描述当前实际运行的系统。
-- **大型重设计之前**，记录当前状态，作为下一个方向的参照。
-
-对还没有代码的项目（刚跑完 `init`，什么都没建），有一种种子模式：`/impeccable document --seed` 问五个快速的战略问题（颜色策略、字体方向、动效风格、参照对象、反面参照），然后写出一个脚手架。有了代码之后，用扫描模式重跑一次。
-
-## 工作原理
-
-扫描轮按优先级寻找设计资产：CSS 自定义属性、Tailwind 配置、CSS-in-JS 主题、设计令牌文件、组件源码、全局样式表，最后是浏览器可用时从真实渲染输出中取到的计算样式。它能自动提取的都自动提取，然后对需要创意输入的部分提出一组归类的问题：**创意北极星**（Creative North Star，为整个系统起一个具名的隐喻，比如 "The Editorial Sanctuary"）、描述性颜色名、海拔哲学，以及组件性格。
-
-输出的 DESIGN.md 恰好六个章节：Overview、Colors、Typography、Elevation、Components、Do's and Don'ts。章节标题逐字符固定，保证文件能被其他工具解析。同时写出 `.impeccable/design.json` 作为机器可读的 sidecar。它让 Live Mode 和设计感知的检测规则能结构化地访问本项目的实际调色板、字体、圆角、组件片段和叙事。
-
-其他所有命令在调用时都会读取 DESIGN.md。变体、打磨、审计和新功能无需叮嘱就能继承视觉系统。DESIGN.md 与 PRODUCT.md 和 `.impeccable/design.json` 的关系见[设计上下文](/docs-cn/impeccable/docs/context))。
+在设计成型之后、旧记录已经过时之时，或重设计之前（先留档今天的样子）运行它。
 
 ## 试一试
 
@@ -96,19 +95,39 @@ tagline: "生成一份符合规范的 DESIGN.md，记录你的视觉系统，让
 /impeccable document
 ```
 
-在已定义令牌的项目上，这大约花两分钟：扫描找到你的调色板和字体栈，你从 2 到 3 个选项里挑一个北极星，确认描述性颜色名（"Deep Muted Teal-Navy"，而不是 "blue-800"），文件就落在项目根目录。
+如果 `DESIGN.md` 已经存在，Impeccable 会先展示它的内容，并询问你想如何更新，然后才覆盖任何东西。
 
-在全新项目上：
+## 工作原理
+
+- **找到体系**：检视令牌、样式、组件；浏览器可用时也检查渲染后的页面。
+- **解释选择**：确认设计的性格，以及颜色、字体与组件各自承担的角色。
+- **写下记录**：把可复用的值整理成结构化形式，并用易读的文字说明用法。
+- **准备设计面板**：生成 Live Mode 所需的附加元数据与组件预览。
+
+示意摘录：界面里「你的常点订单」区块使用的深绿主按钮，在 `DESIGN.md` 中记为 `colors.action: "#263c32"`——主操作使用深绿色主按钮，次要动作保持低调，键盘操作时按钮的焦点轮廓保持可见。记录把可复用的值与它的用法联系起来。document 捕捉的是既成选择；请审阅一遍，别让一次偶然变成一条规则。
+
+常规扫描会得到两个文件。`DESIGN.md` 承载视觉系统及其设计令牌：颜色、间距等事物的具名取值。`.impeccable/design.json` 补充 Markdown 格式装不下的元数据与组件预览。这个生成文件无需手动编辑。
+
+### DESIGN.md 是什么格式？
+
+该文件遵循 DESIGN.md 格式：YAML frontmatter 存放令牌值，Markdown 正文解释其用法。正文按顺序支持八个小节：Overview、Colors、Typography、Layout、Elevation & Depth、Shapes、Components、Do's and Don'ts（概览、颜色、字体、布局、层级与深度、形状、组件、宜与忌）。无关小节可省略。编辑时保留生成的英文标题，工具才能识别它们。
+
+动效设置、完整组件预览等额外元数据放在 `.impeccable/design.json`；令牌值仍保留在 `DESIGN.md`。
+
+### 还没有视觉体系？先用种子起步。
 
 ```
 /impeccable document --seed
 ```
 
-五个问题，大约五分钟。文件是一个脚手架，带有 `<!-- SEED -->` 注释标记，如实说明自己的身份。等你实现令牌之后，去掉该参数重跑。
+种子（seed）模式帮你在实现之前选定视觉方向。它需要产品上下文和第一个待设计的界面，然后带你走一遍方向工作坊。如果本次会话已经选过方向，它会沿用那个选择。
 
-## 常见陷阱
+结果是一份明确标记为起点的记录，未定的实现细节保持开放。它不会凭空造出一套完整的令牌库，也暂时不生成那个附加元数据文件。等有了代码，再运行一次 `document` 来捕捉真实的体系。
 
-- **跑得太早**。在没有已实现令牌的项目上，种子模式才是正解。不要编造代码撑不起的完整规范。假的 DESIGN.md 比没有 DESIGN.md 更糟。
-- **把 DESIGN.md 只当成人读的文档**。它首先是写给 AI 的。其他所有命令都会读它。这种格式强硬的措辞（"never"、"always"、具名规则）是有意为之。
-- **添加 Layout / Motion / Responsive 顶层章节**。规范只有六个章节，顺序固定、名称固定。把布局或动效内容并入 Overview（哲学级规则）或 Components（逐组件行为）。
-- **悄悄覆盖已有的 DESIGN.md**。document 总是先确认。如果你想推倒重来，先把现有文件改名挪开，或者明确告诉技能允许覆盖。
+已经成型、风格统一的界面应当用常规扫描模式来记录。如果你想换掉它的视觉气质，请明确要求一次重设计。
+
+## 检查结果
+
+把记录与界面对照。颜色和字体对吗？组件规则描述的是有意为之的模式吗？删掉来自一次性页面的规则，修正一切不再反映设计的内容。
+
+如果重复的样式还需要变成共享代码，就用 `extract`。document 负责记录体系；extract 负责整合它的实现。

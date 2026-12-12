@@ -1,64 +1,41 @@
 ---
-tagline: "为项目一次性配好 Impeccable。上下文、Live Mode，以及从哪儿起步。"
+tagline: "给 Impeccable 提供为你的项目做设计所需的上下文。"
 ---
 
 <div class="docs-viz-hero">
   <div class="docs-viz-file">
     <div class="docs-viz-file-header">
       <span class="docs-viz-file-name">PRODUCT.md</span>
-      <span class="docs-viz-file-status">每条命令都会加载</span>
+      <span class="docs-viz-file-status">示例摘录</span>
     </div>
     <div class="docs-viz-file-body">
       <div class="docs-viz-file-row">
-        <span class="docs-viz-file-k">Register</span>
-        <span class="docs-viz-file-v">Product。设计服务于任务。</span>
+        <span class="docs-viz-file-k">用户</span>
+        <span class="docs-viz-file-v">咖啡馆经理，常在两班之间用手机补订物料。</span>
       </div>
       <div class="docs-viz-file-row">
-        <span class="docs-viz-file-k">Users</span>
-        <span class="docs-viz-file-v">值班的 SRE，快速扫读，常常身处暗处。</span>
+        <span class="docs-viz-file-k">目的</span>
+        <span class="docs-viz-file-v">帮他们复购常用订单、调整数量，并看到货时间。</span>
       </div>
       <div class="docs-viz-file-row">
-        <span class="docs-viz-file-k">Brand voice</span>
-        <span class="docs-viz-file-v">冷静、克制，不炒作。</span>
+        <span class="docs-viz-file-k">约束</span>
+        <span class="docs-viz-file-v">到货日期取决于所选供应商。在结账前显示日期。</span>
       </div>
       <div class="docs-viz-file-row">
-        <span class="docs-viz-file-k">Anti-references</span>
-        <span class="docs-viz-file-v">紫色渐变。玻璃拟态。"提升你的生产力"。</span>
+        <span class="docs-viz-file-k">手头证据</span>
+        <span class="docs-viz-file-v">已有的产品照片与供应商时间表。暂无顾客评价。</span>
       </div>
     </div>
-    <div class="docs-viz-file-footer">每条命令在写下第一行代码之前都会读它。</div>
+    <div class="docs-viz-file-footer">此为虚构示例，并非必需的文件模板。</div>
   </div>
-  <p class="docs-viz-caption">一份写好的 PRODUCT.md。只有策略：谁、做什么、为什么。没有颜色、没有字体、没有像素值——那些在 DESIGN.md 里。</p>
+  <p class="docs-viz-caption">具体的上下文会改变设计简报：常用的品项、快速调整数量，以及一个找得到的到货日期。</p>
 </div>
 
-## 什么时候用
+> 大多数智能体使用 `/impeccable`。在 Codex 中则使用 `$impeccable`。
 
-在项目开始时运行一次 `/impeccable init`。没有它，其他每条命令都得靠猜：大路货的 SaaS 语调、保守的默认字体、AI 味的配色。有了它，每条命令生成之前都会先读你的回答。
+初次在项目里配置 Impeccable 时，或重要的产品上下文发生变化时，运行 `init`。它会把产品服务谁、他们要做什么、后续工作必须保留什么，保存到 `PRODUCT.md`。
 
-这些时候用它：
-
-- **刚在新项目里装好 Impeccable**。这是第一件要跑的事。跳过的话，其他命令也会把你往这儿推。
-- **项目的品牌方向变了**。新的定位、新的受众、新的语调。重跑一次 `init`，更新后的上下文就会流经每条命令。
-- **另一条命令说"没找到设计上下文"**就停下了。这就是信号：先跑 init，再继续。
-
-## 工作原理
-
-一次代码库扫描，喂饱 init 写出的一切：
-
-- **`PRODUCT.md`** 是策略文件。存的是受众、产品目的、语调、反面参照、设计原则、无障碍需求，以及品牌/产品路线的选择。回答"谁、做什么、为什么"。
-- **`DESIGN.md`** 是视觉文件。颜色、字体排印、层级高度、组件、该做与不该做。回答"长什么样"。由受委托的 `/impeccable document` 命令撰写，init 在最后会调用它。
-- **Live Mode 配置**。同一次爬取已经摸清了你的框架和入口文件，所以 init 会预配置 `/impeccable live`，让它直接进入变体模式，免去首次设置。
-
-流程先扫描代码库（README、package.json、组件、令牌、品牌资产），然后请你确认一个核心选择：这是品牌界面还是产品界面？
-
-- **品牌**：落地页、营销页、作品集、campaign。印象本身就是产品。
-- **产品**：应用 UI、仪表盘、管理后台、工具。设计帮人完成任务。
-
-文档把这一选择称为**调性（register）**。它决定字体排印、动效、颜色和密度。之后，init 只问它推断不出来的东西：用户、用三个真实的词形容个性、正面与反面参照、无障碍要求。
-
-PRODUCT.md 只放策略。没有颜色、没有字体、没有像素值。那些在 DESIGN.md 里。把两个文件分开是刻意的：视觉系统演进时，策略可以保持稳定。完整的加载顺序和两个文件如何配合，见 [Design Context](/docs-cn/impeccable/docs/context))。
-
-收尾时，它会根据扫描结果推荐最合适的后续命令：新工作用 `craft` 或 `shape`，已有的东西用 `critique` 或 `audit`，视觉迭代用 `live`。不用再猜从哪儿开始。
+缺失或含糊的上下文会导致千篇一律的结果。一份有用的产品记录能帮 Impeccable 为你的用户做决策，包括那些只看代码学不到的细节。
 
 ## 试一试
 
@@ -66,13 +43,27 @@ PRODUCT.md 只放策略。没有颜色、没有字体、没有像素值。那些
 /impeccable init
 ```
 
-预计一段 5 到 8 分钟的访谈。第一个问题通常是品牌/产品选择；其余都很短。Init 会复述它从代码里推断出的东西（"从路由看，这像个产品界面，对吗？"），你只需确认，不用从零开始。
+Impeccable 会先通读项目。你只需填补空缺、确认它的推断；无需提前准备设计简报。
 
-过程中它会主动提出帮你运行 `/impeccable document`。没有特别的理由就答应下来。一份真正的 DESIGN.md，正是变体、打磨和审计保持品牌一致的关键。
+## 工作原理
 
-## 常见陷阱
+- **阅读项目**：先看产品文档、功能、代码和现有素材，然后再提问。
+- **确认要点**：询问受众及其处境、产品的目的，以及任何重要约束。相关问题会放在一起问。
+- **保存上下文**：把达成一致的事实写入 `PRODUCT.md`，并清楚标注未决的决定。
+- **准备下一步**：记录相关的工作流偏好，在适用时配置 Live Mode，并建议一个合适的切入点。
 
-- **为了"先快速试一条命令"而跳过它**。结果会是其他每条命令都在半路访谈你。先跑 init 更快，不是更慢。
-- **给出大路货的回答**。"现代又简洁"没有用。"温暖、机械感、有态度"才有用。要具体。要敢于和保守默认值唱反调。
-- **把 PRODUCT.md 当成不可改动**。文件是你的。如果 init 写进去的东西不太对，就改。每条命令读的都是当前文件。
-- **参照只列形容词**。品牌、产品、印刷品：要点名，不要描述。"Klim Type Foundry 的样张页"，而不是"技术感、干净"。反面参照也要同样具体。
+产品上下文与视觉设计是分开的。init 记录产品需求与既有的品牌承诺，不会挑选新配色，也不写 `DESIGN.md`。要记录已有的视觉体系用 `document`；要开启新的设计工作，描述你想构建的东西即可。
+
+### 除 PRODUCT.md 外，setup 还会改什么？
+
+图像生成可用时，Impeccable 可能会问：新设计工作是先出视觉稿，还是直接写代码。这会设为项目默认值；单次会话里可在设计选择器中切换（视觉稿先行（comp 主导）与直接构建（代码主导）两种方式）。要用视觉稿，请通过你的编程工具或 OpenAI API key [启用图像生成](/docs-cn/impeccable/docs/image-generation)。
+
+对已有的可运行 Web 项目，init 还能顺手准备 Live Mode 的配置。已有配置会保留。原生应用与尚无法运行的项目会跳过这一步。
+
+## 检查结果
+
+读一遍 `PRODUCT.md`。纠正 Impeccable 误解的地方，确保不确定的事实仍标记为未决。把缺失的证据明确写出来，让后续工作知道有哪些可依凭。
+
+如果文件已存在，带着变化重新运行 `init`。它应当只更新这些上下文，而不重开已定的决策。你也可以自己动手编辑该文件。
+
+接着用 `shape` 做规划、用 `critique` 评审现有页面，或用 Live Mode 直观地探索改动。项目文件如何协作见[上下文文件](/docs-cn/impeccable/docs/context)。

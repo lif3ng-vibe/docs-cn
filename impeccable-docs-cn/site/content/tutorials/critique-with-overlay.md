@@ -1,129 +1,92 @@
 ---
 title: 用视觉覆盖层做评审
-tagline: "用 /impeccable critique 加浏览器覆盖层，带着 ground truth 评审运行中的页面。"
+tagline: "找出问题，看清它发生在哪里，再选择要改进什么。"
 order: 3
-description: "跑一次完整设计评审，同时结合 LLM 评估、自动检测器和实时浏览器覆盖层，让你确切看到眼前页面上哪些元素触发了哪些反模式。"
+description: "跑一次设计评审与自动检测的综合评审，再用可视化覆盖层把检测到的问题定位到页面上的具体位置，然后带着优先级提出你要的修改。"
 ---
 
-## 你将完成什么
+> 大多数智能体使用 `/impeccable`。在 Codex 中则使用 `$impeccable`。
 
-你将对浏览器里一个运行中的页面跑一次完整设计评审，每一条被标记的反模式都直接高亮在触发它的元素上。不用截图，不用猜，也不用把一整段发现自己对照回代码。
+一个页面可以通过全部自动化检查，却仍然令人困惑。critique 能帮助解释原因。可视化覆盖层则额外提供一种手段，把检测到的问题定位到页面上的具体位置，比如难以阅读的文本。
 
-总耗时：约十分钟。
+本次走查使用一个结账示例：支付按钮抢在总额之前吸引了注意力，而运费文字又太淡。你将阅读各项发现、选择一种修复方案，并核对结果。
 
-## 前置条件
+## 开始之前
 
-- 项目里已安装 Impeccable（没有的话先看[新手入门](/docs-cn/impeccable/tutorials/getting-started))）。
-- 一个有浏览器自动化可用的宿主（带 Chrome 扩展的 Claude Code，或类似组合）。
-- 一个想评审的页面，本地（`localhost:3000/pricing`）或已部署的都行。
+- 在你的编程工具中[安装 Impeccable](/docs-cn/impeccable/tutorials/getting-started)。
+- **选好一个页面和一个任务。** 提供页面的源码路径，或你的智能体能打开的 URL。说明用户需要完成什么、还有哪些没做完。
+- 要用覆盖层，请使用 Chrome 扩展，或带有支持覆盖层的浏览器工具的智能体。覆盖层不可用时，评审仍然可以解释各项发现。
 
-## 第 1 步：运行 /impeccable critique
+## 1. 发起 critique
 
-在宿主里运行：
-
-```
-/impeccable critique the pricing page at localhost:3000/pricing
-```
-
-技能会并行启动两项相互独立的评估。它们跑在各自的子 agent 里，互不污染。
-
-### LLM 评估做什么
-
-第一项评估读取你的源码；浏览器自动化可用时，还会在新标签页打开运行中的页面。它走一遍 impeccable 技能完整的 DO/DON'T 清单，并按 Nielsen 10 启发式、8 项认知负荷清单，以及你 `PRODUCT.md` 里的品牌契合度给页面打分。
-
-它打开的标签页标题带 `[LLM]` 标记，方便你分清哪个是哪个。
-
-### 自动检测器做什么
-
-第二项评估对页面运行 `npx impeccable detect`。这是确定性的：一条条具体的模式检查，要么触发要么不触发。渐变文字、紫色配色、侧边页签边框、嵌套卡片、行宽问题、低对比度、过小的正文字号，等等。[完整样例库](/docs-cn/impeccable/slop#catalog))列出了每条规则，以及由哪一层（CLI、浏览器，还是仅 LLM 检测）捕捉。
-
-你会拿到一份 JSON 列表，包含每条发现的元素选择器、触发的规则和一句简短描述。
-
-## 第 2 步：打开视觉覆盖层
-
-Impeccable 自带视觉模式，把检测到的每条反模式直接高亮在页面上。下面是它跑在一个故意做得很糟的 synthwave 落地页上的样子：
-
-<div class="tutorial-embed">
-  <div class="tutorial-embed-header">
-    <span class="tutorial-embed-dot red"></span>
-    <span class="tutorial-embed-dot yellow"></span>
-    <span class="tutorial-embed-dot green"></span>
-    <span class="tutorial-embed-title">实时检测覆盖层</span>
-  </div>
-  <iframe src="/docs-cn/impeccable/antipattern-examples/visual-mode-demo.html"" class="tutorial-embed-iframe" loading="lazy" title="Impeccable 视觉覆盖层运行在示例页面上"></iframe>
-</div>
-
-每个被描边的元素都带一个浮动标签，标明触发的规则。悬停描边可看完整发现。这和你在自己页面上看到的完全一样。
-
-打开它有两种方式：
-
-1. **[Chrome 扩展](https://chromewebstore.google.com/detail/impeccable/bdkgmiklpdmaojlpflclinlofgjfpabf)**：任何页面一键启用。点工具栏里的 Impeccable 图标，所有反模式立刻高亮。
-2. **在 `/impeccable critique` 内部**：评估的浏览器环节期间，技能会打开一个带 `[Human]` 标记、检测器处于激活状态的浏览器标签页。你不用额外做任何事。
-
-本教程里最省事的是 Chrome 扩展。装上它，打开你的定价页，点 Impeccable 图标，覆盖层会立刻出现在运行中的页面上。
-
-## 第 3 步：合并两份评估
-
-回到宿主，`/impeccable critique` 已经跑完并产出一份合并报告。它大致长这样：
+在你的智能体对话中运行：
 
 ```
-AI slop verdict: FAIL
-  Detected tells: gradient-text (2), ai-color-palette (1),
-                  nested-cards (1), side-tab (3)
-
-Heuristic scores (avg 2.8/4):
-  Visibility of status: 3 (good)
-  Match between system and real world: 2 (partial)
-  Consistency and standards: 2 (partial)
-  ...
-
-Cognitive load: 3/8 failures (moderate)
-  Visible options at primary decision: 6 (flag)
-  Decision points stacked at top: yes (flag)
-  Progressive disclosure: absent on advanced pricing toggles
-
-What's working:
-  - Clear price hierarchy
-  - Strong headline
-
-Priority issues:
-  1. Hero uses gradient text on the main price
-     Why: AI tell, reduces contrast, hurts scannability
-     Fix: solid ink color at one weight heavier
-  2. Feature comparison table has 4 nested card levels
-     Why: visual noise, unclear hierarchy
-     Fix: flatten to a table with zebra striping
-
-Questions to answer:
-  - Is the free tier a real product or a funnel?
-  - What does a user feel when they land here from an ad vs from search?
+/impeccable critique the checkout page. Customers need to check the full total before paying.
 ```
 
-## 第 4 步：修复发现
+Impeccable 会综合两类证据：
 
-报告会给你一份优先级清单。你可以一条条来，也可以让模型一口气全修，或者介于两者之间。关键是用覆盖层来验证：
+- **设计评审**：页面如何引导用户完成任务、哪些地方显得平庸或不一致、哪些值得留意。
+- **自动化检查**：在源码或渲染后的页面中发现已知模式，并给出位置和解释。
 
-1. 让覆盖层在一个标签页里保持打开。
-2. 在代码里修（或让模型全修）。
-3. 刷新。覆盖层重新扫描，已解决的发现会消失。
+综合报告会给出值得保留的优点、优先问题、可用性得分，以及可能影响这项工作的提问。它还会说明哪些检查运行了、哪些不可用。**critique 不会改动设计。**
 
-这个反馈闭环正是覆盖层的价值所在。你能实时看到修复落地，也绝不会上线一个其实没满足规则的"修复"。
+### critique 为什么使用相互独立的评估？
 
-## 第 5 步：修完后重跑
+设计评审独立于检测器运行，这样各项发现就不会左右最初的判断。当编程工具支持多个独立智能体时，Impeccable 会使用它们，并在需要时请求许可。在单一共享上下文中运行时，报告应指明这一局限。
 
-过完优先级清单后，再跑一次 `/impeccable critique`。目标是 AI slop 判定干净、启发式平均分至少 3.5。认知负荷失败数应低于 2。
+这些评估随后会合并到一起。结论一致可以强化某个发现，但检测器的警告仍要对你的页面说得通。
 
-仍有规则触发的话，要么修掉，要么写一条压制注释说明为什么这条规则在你的上下文里不适用（检测器认一小组选择性退出的 pragma，但请节制使用）。
+## 2. 阅读优先问题
 
-## 接下来可以试试
+先从影响主任务的问题入手。对这个结账示例来说，两条发现可能是这样：
 
-- [用 Live Mode 迭代 critique 的发现](/docs-cn/impeccable/tutorials/iterate-live))。选中 critique 标记的元素，落一条评论，让三个新方向原地热替换，把采纳的那个写回源码。
-- `/impeccable audit the same page` 抓 critique 覆盖不到的实现问题（无障碍、性能、主题化）。
-- critique 报告已经干净、还想做最后一轮精修时，用 `/impeccable polish`。
-- critique 标记了"太挤"或"认知负荷"时，用 `/impeccable distill`。Distill 负责移除不该在那里的东西。
+- **设计评审**：支付按钮出现在总额之前。先展示完整金额再请用户付款，并把它写进按钮文字里。
+- **检测器**：运费文字对比度过低。让这笔费用清晰可读，免得容易被忽略。
 
-## 常见问题
+改前的订单摘要：「立即支付」按钮在最上方，下面才是咖啡 · 2 袋 $40.00、运费 $8.00 与总额 $48.00。按建议修改后：商品、运费与总额依次列出，支付按钮变成「支付 $48.00」放在最后。
 
-- **覆盖层没显示发现，critique 却说有问题**。检测器抓确定性模式，critique 抓判断题。两者互补，并不重复。
-- **LLM 评估和检测器结论不一致**。这很正常。LLM 是主观的，检测器是确定性的。不一致时，两边都看看，自己拍板。
-- **覆盖层把页面布局搞乱了**。少见，但有些 CSS 会和注入的覆盖层样式互相影响。最稳的体验用 [Chrome 扩展](https://chromewebstore.google.com/detail/impeccable/bdkgmiklpdmaojlpflclinlofgjfpabf)，或从 CLI 跑 `npx impeccable detect` 手动应用发现。
+插图形式的结账页与各项发现，数值均为虚构。费用清晰可读，完整总额出现在支付操作之前。这些只是建议的修改，不是真实运行 critique 的记录，也不是可用的结账流程。
+
+检测器能识别出对比度问题。而要识别出页面过早要求付款，则需要对任务和阅读顺序做一次评审。两种发现互不替代。
+
+## 3. 在页面上定位检测到的问题
+
+安装 Chrome 扩展后，打开你的页面，点击 Impeccable 扩展图标，然后选择 Scan page（扫描页面）。如果发现被隐藏了，使用 Show overlays（显示覆盖层）。轮廓和标签会把检测到的模式与页面上的元素对应起来。
+
+如果你的智能体能在 critique 期间创建覆盖层，它的报告会说明去哪里查看。即使智能体能够检查页面，浏览器限制也可能阻止创建。如果它没能创建，就使用报告中的源码位置和各项发现。
+
+### 在一个刻意有缺陷的页面上试试覆盖层
+
+这个现有演示在一个刻意做得过火的落地页上运行浏览器检测器。其中的示例文案与宣传语均属虚构。标签是真实的检测器输出；它们不是一份完整的设计评审。可以在本站的 [/slop](/docs-cn/impeccable/slop) 页面体验同类示例。
+
+## 4. 提出你想要的修改
+
+先回答可能改变解决方案的提问，再向智能体给出一个聚焦的请求。以上文中的结账页为例：
+
+```
+Show the total above the payment button and include that amount in its label. Make the shipping cost readable. Keep the products, prices, and payment behavior unchanged.
+```
+
+你可以用平常的语言描述修复方案。想在多种布局之间比较时，使用 [Live Mode](/docs-cn/impeccable/docs/live)；要做更大幅度的精修，可用 `polish`。
+
+## 5. 检查结果
+
+重新加载页面，再次选择 Scan page。确认检测器的那条具体发现已经解决。然后隐藏覆盖层，亲手做一遍任务：每笔费用都看得清吗？总额能确认吗？支付控件好用吗？窄屏和键盘操作也要检查。
+
+如果你大幅改变了流程或布局，就在同一目标上再次运行 critique。要寻找的是更好的任务完成度和更清晰的决定。发现数量变少或得分变高只是佐证，不是终点。
+
+### 该如何使用得分与已保存的评审？
+
+可用性检查按 0 到 4 打分。不适用的检查会标记为 `n/a`，总分随之调整。要把得分和原因放在一起读；不要把满分不同的总分当成使用了相同检查的结果来比较。
+
+Impeccable 把 critique 报告保存在 `.impeccable/critique/` 下，并能为同一目标展示趋势。如果保存失败，报告应当会说明。模拟用户视角可以提示值得调查的方向，但不能取代与真人一起测试。
+
+## 如果结果令人困惑
+
+- **检测器没有任何发现，但页面仍然感觉不对**：用 critique 的设计推理。任务顺序、产品契合度和个性气质，是模式检查无法完整覆盖的。
+- **某条警告看起来是有意为之**：检查它的影响并说明这个决定。[配置与忽略项](/docs-cn/impeccable/docs/config)介绍了小范围的检测器豁免；隐藏覆盖层只会改变你所看到的。
+- **覆盖层没有出现**：查看扩展的扫描消息或智能体的运行记录。浏览器限制或注入失败都可能阻止它。你仍然可以依据源码位置和书面评审继续工作。
+
+用 `audit` 来调查实现质量，包括无障碍、性能和边界情况。[critique 命令指南](/docs-cn/impeccable/docs/critique)则专门讲评审本身。

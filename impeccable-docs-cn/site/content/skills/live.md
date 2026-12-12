@@ -1,15 +1,14 @@
 ---
-tagline: "在浏览器里迭代 UI。点名元素、丢句评论，拿到三个变体。选一个，写回源码。"
+tagline: "指向你的页面，探索各种变体，留下你喜欢的那个。"
 ---
-
 <div class="docs-live-callout">
   <span class="docs-live-callout-icon" aria-hidden="true">▸</span>
-  <span class="docs-live-callout-text">想看实际效果和动画演示，去 <a href="/docs-cn/impeccable/live-mode"">/live-mode</a>。本页是命令运行时你的 AI 宿主（harness）所读内容的参考。</span>
+  <span class="docs-live-callout-text">想看实际效果和动画演示，去 <a href="/docs-cn/impeccable/live-mode">/live-mode</a>。本页是命令运行时你的 AI 宿主（harness）所读内容的参考。</span>
 </div>
 
 <div class="docs-live-callout">
   <span class="docs-live-callout-icon" aria-hidden="true">▸</span>
-  <span class="docs-live-callout-text"><strong>状态：alpha</strong>。Live Mode 已端到端跑通，可以上手试，但在真实仓库和框架配置上仍需更多测试。不常见的配置难免有毛边，坏了请报给我们。</span>
+  <span class="docs-live-callout-text"><strong>Live Mode 处于 beta 阶段</strong>。可以放心试用，但少见的项目配置可能仍需排障。</span>
 </div>
 
 <div class="docs-viz-hero docs-viz-hero--plain">
@@ -46,41 +45,66 @@ tagline: "在浏览器里迭代 UI。点名元素、丢句评论，拿到三个�
   <p class="docs-viz-caption">Live Mode 进行中：picker 给你选中的元素描边，上下文条显示当前是第几个变体，全局条钉在底部。在这里点 Accept，就会把变体 2 写回源码。</p>
 </div>
 
-## 什么时候用
 
-想用设计工具的方式做视觉迭代、同时产出又必须是生产代码时，用 `/impeccable live`。像 Figma 一样的画布式流程，但省掉了落地成实现的那一圈往返。
+> 大多数智能体使用 `/impeccable`。在 Codex 中则使用 `$impeccable`。
 
-适用场景：
+想在运行中的网站上以可视方式工作时，用 `live`。选中元素、描述改动、在页面里比较备选方案。也可以通过 Steer 给智能体一个整页方向。
 
-- **在真实元素上探索方向**。hero 区块、订阅卡片、定价档位。三个真正不同的思路，并排出现在真实页面和真实上下文里。
-- **打磨一件已经八九不离十的 UI**。你知道哪里不对劲，但说不清楚。选中元素，写一句"再俏皮一点"，或者在那块碍眼的地方划一笔，点 Go。
-- **团队争执不下的两个方向，快速 A/B 一下**。生成变体，一个都不采纳，转身走人。要的本来就是这个对比。
-
-它不适合全新的绿地功能或整页重设计；要建要改，直接找 `/impeccable`。
-
-## 工作原理
-
-一条命令，就会在你运行中的开发服务器上方拉起一个 picker 覆盖层。你点名任意元素，它旁边出现一条小小的上下文条。可以输入自由描述，也可以点选操作 chip（`bolder`、`quieter`、`distill`、`polish`、`typeset`、`colorize`、`layout`、`animate`、`delight`、`overdrive`）。也可以先在元素上丢评论图钉或直接划线，技能会把这些读作意图。
-
-点 Go。三个**生产级变体**生成出来，每一个都锚定在真正不同的设计原型上（不是同一配色的三种变奏），并经你框架的 HMR 热插进页面。用方向键轮换比较。采纳一个，变体写回源码。三个都丢弃，页面保持原样。
-
-它支持 Vite、Next.js（含 monorepo）、SvelteKit、Astro、Nuxt 和纯静态 HTML。如果开发服务器有严格的 Content Security Policy，首次运行设置会检测到，并提供一次性、仅限开发环境的补丁，让 picker 得以加载。视觉决策听 `DESIGN.md` 的，语调听 `PRODUCT.md` 的：两个都有的话，变体不用叮嘱也守住品牌。
+Live Mode 处于 beta 阶段。可以放心试用，但少见的项目配置可能仍需排障。
 
 ## 试一试
+
+在你的智能体聊天里运行：
 
 ```
 /impeccable live
 ```
 
-打开开发服务器地址，选中订阅卡片，点 `delight` chip，点 Go。你会得到三个在个性维度上各不相同的变体（邮票明信片感、字体惊喜版、插画点缀版），而不是同一种处理的三次变奏。
+Impeccable 会带着 Live Mode 控件打开你的站点。首次设置可能需要配置与你项目的连接。在浏览器里操作时，请保持智能体会话处于活动状态。
 
-或者选中一个 hero，输入"更有杂志感、少一点 SaaS 味"，点 Go。三个变体会锚定到不同的编辑风格原型（大报报头、目录式规格行、超大字形海报），而不是同一想法的三种深浅。
+已经清楚要改哪个元素、往哪个方向改？用 `generate` 直接在智能体聊天里发起同样的比较：
 
-用完就停掉 Live Mode：说一声"stop live mode"、关掉标签页，或点 picker 条上的退出按钮。
+```
+/impeccable generate 价格卡片的 3 个大胆变体
+```
 
-## 常见陷阱
+Impeccable 会找到该元素并为你备好备选方案。想边浏览边挑选、标注或引导，用 `live`。
 
-- **在半成品页面上跑**。Live 变体生成需要上下文。如果元素上是占位文案、大路货 Lorem ipsum 或未套样式的默认格式，变体也会照着这个味儿来。先填内容。
-- **指望它做宏观决策**。Live Mode 迭代的是单个被选中的元素。"重做整个定价页"这种事，直接找 `/impeccable`。
-- **无视兜底提示**。如果元素活在生成文件里（编译模板、构建产物），picker 会明说，并提出把采纳结果路由到真正的源文件。别硬把采纳写进生成文件：下次构建就冲掉了。
-- **在意品牌一致性却不带 PRODUCT.md 或 DESIGN.md 就跑**。Live 照样能生成，但变体会偏向大路货默认值。如果结果得像你的产品说的话，先跑 `/impeccable init` 和 `/impeccable document`。
+## 工作原理
+
+- **挑选并描述**：选中想改的部分。写一句请求，选择一个动作（如 `layout` 或 `bolder`），或加上批注与笔迹来表达你的意思。
+- **比较变体**：选择想要的数量，按下 Generate variants 箭头。默认为所选内容生成三个备选，可在页面中逐一循环查看。
+- **调整结果**：利用变体附带的控件微调密度、强调等特质，无需再跑一轮生成。
+- **保留或放弃**：选 Accept 把变体写入源码；放弃整组则恢复原来的选中项。
+
+变体默认保留你的品牌个性。它们可以在层级、布局、密度或配色使用上各有不同，同时看上去仍是同一个产品。想跳出这一个性时，请明确要求重设计。
+
+即使没有 `DESIGN.md`，现有代码也是有用的上下文。用 `document` 记录视觉体系有助于把这些选择明示出来；`init` 则保存其背后的产品上下文。
+
+## 用 Steer 超越单个元素
+
+用 Steer 给出整页方向，例如「让配送信息在这页里更容易找到」。请求可以打字，也可以语音。智能体直接在页面上工作，无需先选中元素，也无需先生成一组变体。
+
+Live Mode 也支持插入新元素、直接编辑文字，然后再应用到源码。分步教程会带你走一遍核心的挑选与比较流程。
+
+### Live Mode 需要什么样的项目？
+
+Live Mode 适用于运行中的开发服务器上的网页或本地静态 HTML。支持常见框架，包括基于 Vite 的应用、Next.js、SvelteKit、Astro 与 Nuxt。它不会附着到原生 iOS 或 Android 界面。
+
+如果内容安全策略（CSP）阻止控件加载，首次设置会说明需要的改动，并在修改前征求你的同意。请打开你应用的 URL，而不是本地辅助服务器的地址。
+
+### 接受一个变体时会发生什么？
+
+Accept 会把选中的版本及其参数选择保留进项目源码。Impeccable 会移除临时预览代码，并把结果融入周边实现。
+
+当页面由其他文件生成时，改动需要落到真正的源文件上。请按源映射提示操作，不要把改动硬塞进构建产物。
+
+像审查智能体的其他改动一样审查结果与源码 diff，尤其是仅凭视觉预览无法确认的行为。
+
+## 结束会话
+
+先 Accept 或放弃当前这组变体，然后用退出控件或让智能体停止 Live Mode。它会停掉辅助进程并清理临时连接。
+
+如果会话被打断，让智能体恢复即可。Live Mode 会保留会话记录，能检查还有什么未完成，而不是把同样的工作重做一遍。
+
+要做新页面或大刀阔斧的重设计，也可以直接向 Impeccable 描述这项工作。
