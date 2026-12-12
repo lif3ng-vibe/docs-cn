@@ -11,9 +11,9 @@
 |---|---|---|---|
 | B1 | getting-started 6 页 + core-concepts 2 页 + troubleshooting | 9 | ✅ |
 | B2 | guides 3 页修订 + guides/viewer 新页全译 + astro.config 侧栏条目 + index.astro 落地页文案 | 5 | ✅ |
-| B3 | reference 4 页（cli.md 重写级） | 4 | ⬜ |
+| B3 | reference 4 页（cli.md 重写级） | 4 | ✅ |
 | 收尾 | 带 base 构建演练 → progress 对齐 → STATUS=done | - | ⬜ |
 
 ## 下一步
 
-B3：reference/cli.md 按 EN 重写级 diff 重建中文（新增 status/implementations/context/cycles/ui 节与「命名符号」「callers 与 impact」「files」小节）；integrations.md 支持列表改为带配置路径的详表；languages.md 补 8 个新语言行；mcp-server.md 增补升级/服务器选项/敏感文件夹节。
+收尾：`DOCS_BASE=/docs-cn/codegraph/ npm run build` 构建演练，验证内链/锚点/侧栏（含新页 viewer），全绿后 STATUS=done。
