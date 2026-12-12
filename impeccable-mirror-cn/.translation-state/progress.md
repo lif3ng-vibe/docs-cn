@@ -62,3 +62,9 @@ docs 侧栏重组并新增 Pro and Team / Loop 分区、新增 cookie 同意横�
 - 14 个新页 + 首页 → B8/B9 收录翻译；slop 磁贴 → 指官方绝对 URL（2A）
 - 模板外 6 页 → B7 刷模板区（3A）
 - 上游 sitemap 滞后不收录 14 新页/brand——镜像 sitemap 跟随上游，仅 B7 补 brand 条目
+
+## 收尾补记（2026-12-12）
+
+- 基线记录：`9d735a32` 把源站检查基线落到仓库（sites.json 该站 translatedAt/updatedAt → 2026-12-12；upstream-manifest.json 刷新为同步后哈希），与 issue #10 gpui 先例（master `47dc2700`）同口径
+- 合并前预检：workflow 报的分支↔master 冲突系浅克隆算不出 merge-base 的假冲突（master `0ef592eb` 已修）；unshallow 后 `git merge origin/master` 干净合入（`c4d14e8a`，仅带回 translate-on-issue.yml 两个 CI 修复 211af77e/0ef592eb），sites.json/README 零冲突，gen-index 复跑零 diff
+- STATUS=done 保持不变；removed 页 = 0（无删除）；等 workflow 自动合并上线
