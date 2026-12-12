@@ -17,7 +17,7 @@ npx @colbymchenry/codegraph
 - 为每个选定的智能体写入 MCP 服务器配置（每个智能体的配置文件见[集成](/reference/integrations/)）。Claude Code、Codex CLI、Gemini CLI、opencode、Factory Droid、Qwen Code、DeepSeek Harness、Grok Build、Kimi Code 和 Pi 还会在各自的指令文件（`CLAUDE.md` / `AGENTS.md` / `GEMINI.md` / `QWEN.md`，Grok Build 则是 `rules/codegraph.md`）中写入一小段由标记围起来的 CodeGraph 区块；其余智能体只写入 MCP 配置。这些内容都可由 `codegraph uninstall` 干净移除。
 - 当 Claude Code 或 Qwen Code 是目标之一时，配置自动放行（auto-allow）权限。
 
-安装器**只负责接通你的智能体——它不会索引你的代码。**安装完成后，请自行运行 `codegraph init` 为每个项目构建图谱（见下面第 3 步）。
+安装器**只负责接通你的智能体——它不会索引你的代码**。安装完成后，请自行运行 `codegraph init` 为每个项目构建图谱（见下面第 3 步）。
 
 ## 非交互式（脚本 / CI）
 
