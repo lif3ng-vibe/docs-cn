@@ -15,17 +15,17 @@ docs 侧栏重组并新增 Pro and Team / Loop 分区、新增 cookie 同意横�
 | 批 | 内容 | 页数 | 状态 | commit |
 |---|---|---|---|---|
 | B1 | 资源抓取 + 模板汉化表 + 脚手架/改写工具（试点拼接验证通过，未产出页面译文） | 0 页 | ✅ | b2e70514 |
-| B2 | docs 索引页 + docs 命令页 1–10（impeccable,init,document,extract,shape,critique,audit,polish,bolder,quieter） | 11 | ✅ | 2a79ff39（前 5 页 checkpoint）+ 本批收尾 commit |
+| B2 | docs 索引页 + docs 命令页 1–10（impeccable,init,document,extract,shape,critique,audit,polish,bolder,quieter） | 11 | ✅ | 2a79ff39（前 5 页 checkpoint）+ 7f4e959e（收尾） |
 | 3A | 模板刷新 6 页（gallery,research,changelog,neo-mirai,docs/design-system,docs/image-generation）+ 缺失资源 27 个 | 6 | ✅（提前完成，详见下节） | 5c60f8c7 |
-| B3 | docs 命令页 11–21（distill,harden,onboard,animate,colorize,typeset,layout,delight,overdrive,clarify,adapt） | 11 | ✅ | 本批 commit（B2 收尾与 B4 之间） |
-| B4 | docs 命令页 22–31（optimize,live,generate,context,new-work,improve-design,config,detector,hooks,doctor） | 10 | ✅ | 本批 commit（B3 与 B5 之间） |
-| B5 | tutorials 索引 + 3 教程页 | 4 | ✅ | 本批 commit（B4 与 B6 之间） |
-| B6 | 营销页：designing、live-mode、slop、privacy、cases/neo-mirai + 新增 brand 页 + **faq（B1 批次划分遗漏，本轮补入）** | 7 | ✅ | 本批 commit（B5 与 B8 之间） |
-| B8 | 清单外新页收录（裁决 1A）：docs 新页 ×9（cli,pro,pro-setup,loop,personas,account,teams,reviews,credits） | 9 | ✅ | 本批 commit（B6 与 B9 之间） |
-| B9 | 清单外新页收录（裁决 1A）：营销新页 ×5（pro,team,loop,pricing,terms）+ 首页（root） | 6 | ✅ | 本批 commit（B8 与 B7 之间） |
-| B7 | 集成收尾：6 个模板外页刷模板区（裁决 3A，提前完成见上节）、sitemap.xml 补 brand、sync-check 白名单收口、全站校验（residue/link/smoke）、progress 终态 | — | ✅ | 模板区部分 `5c60f8c7`；收尾部分本批 commit |
+| B3 | docs 命令页 11–21（distill,harden,onboard,animate,colorize,typeset,layout,delight,overdrive,clarify,adapt） | 11 | ✅ | f3fbf778 |
+| B4 | docs 命令页 22–31（optimize,live,generate,context,new-work,improve-design,config,detector,hooks,doctor） | 10 | ✅ | 9823ffa7 |
+| B5 | tutorials 索引 + 3 教程页 | 4 | ✅ | 767a36a6 |
+| B6 | 营销页：designing、live-mode、slop、privacy、cases/neo-mirai + 新增 brand 页 + **faq（B1 批次划分遗漏，本轮补入）** | 7 | ✅ | dfedc29e |
+| B8 | 清单外新页收录（裁决 1A）：docs 新页 ×9（cli,pro,pro-setup,loop,personas,account,teams,reviews,credits） | 9 | ✅ | c1cadb32 |
+| B9 | 清单外新页收录（裁决 1A）：营销新页 ×5（pro,team,loop,pricing,terms）+ 首页（root） | 6 | ✅ | ff454f79 |
+| B7 | 集成收尾：6 个模板外页刷模板区（裁决 3A，提前完成见上节）、sitemap.xml 补 brand、sync-check 白名单收口、全站校验（residue/link/smoke）、progress 终态 | — | ✅ | 模板区部分 `5c60f8c7`；收尾部分 `583c714b` |
 
-（上表由各批完成后回填 commit 号）
+（上表 commit 号已全部回填，与 git log 逐批对齐）
 
 ## 裁决记录（2026-12-11 用户 /reply 按推荐，issue #11）
 
