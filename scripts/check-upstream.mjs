@@ -97,6 +97,22 @@ async function upstreamHead(repo) {
   return { sha: head.sha, date: head.commit.committer.date };
 }
 
+// 两时点 tree 快照 → path→blobsha 映射。compare API files 上限 300 且按路径字母序截断
+// （impeccable 实录：窗口全被 .agent/.claude 等点前缀 skill 副本目录吃光，skill/ 核心
+// 变更全在窗外，且基线推进会把这些窗口外变更永久吞掉）——改用 git trees API 拿全量
+// 文件清单做快照对比；renamed 在 tree 视角天然拆成 removed+added，classifyCompareFiles
+// 既有语义兼容。tree API 响应超限（>100k 条目）时 truncated=true，保守报 error 不静默出全
+async function treeFileMap(repo, sha) {
+  const c = await ghApi(`repos/${repo}/commits/${sha}`);
+  const t = await ghApi(`repos/${repo}/git/trees/${c.commit.tree.sha}?recursive=1`);
+  if (t.truncated) throw new Error(`tree 超限截断（${sha.slice(0, 7)}，仓库文件数超出 tree API 上限）`);
+  const m = new Map();
+  for (const e of t.tree || []) {
+    if (e.type === 'blob') m.set(e.path, e.sha);
+  }
+  return m;
+}
+
 async function checkGitSite(site) {
   const repo = repoSlug(site);
   if (!repo) return { verdict: 'error', note: `repo 非 GitHub 仓库：${site.repo}` };
@@ -115,14 +131,22 @@ async function checkGitSite(site) {
     };
   }
   if (base === head.sha) return { verdict: 'clean', currentSha: head.sha, added: [], changed: [], removed: [] };
-  let cmp;
+  let oldM, newM;
   try {
-    cmp = await ghApi(`repos/${repo}/compare/${base}...${head.sha}`);
+    [oldM, newM] = [await treeFileMap(repo, base), await treeFileMap(repo, head.sha)];
   } catch (e) {
-    return { verdict: 'error', note: `compare API 失败（基线 ${base.slice(0, 7)}）：${String(e.message).split('\n')[0]}` };
+    return { verdict: 'error', note: `tree 对比失败（基线 ${base.slice(0, 7)}）：${String(e.message).split('\n')[0]}` };
   }
-  const files = (cmp.files || []).map((f) => ({ status: f.status, filename: f.filename, previous_filename: f.previous_filename }));
-  const truncated = files.length >= 300; // compare API files 上限 300
+  const files = [];
+  for (const [p, s] of newM) {
+    const os = oldM.get(p);
+    if (os === undefined) files.push({ status: 'added', filename: p });
+    else if (os !== s) files.push({ status: 'modified', filename: p });
+  }
+  for (const p of oldM.keys()) {
+    if (!newM.has(p)) files.push({ status: 'removed', filename: p });
+  }
+  const truncated = false; // tree 快照对比拿全量，无 compare API 的 300 截断
   const mdCount = files.filter((f) => /\.(md|mdx|mdoc)$/i.test(f.filename)).length;
   const { added, changed, removed } = lib.classifyCompareFiles(files);
   return {
