@@ -271,6 +271,11 @@ jobs:
             echo "RESUME=0" >> "$GITHUB_ENV"
             echo "全新开工：创建 $BRANCH"
           fi
+          # checkout 是 depth=1 浅克隆：RESUME=1 续跑期间 master 前进后，merge 时两侧浅历史
+          # 算不出共同祖先 → "refusing to merge unrelated histories" 假冲突挡住自动合并
+          # （impeccable-mirror 实录，issue #11）。补全 master 历史——claude 阶段 C 并 master
+          # 与收尾自动合并步都依赖它
+          git fetch --unshallow origin master 2>/dev/null || true
 
       - name: 探测站点目录名（历史站可能是 <slug>-cn 形态，如 impeccable-mirror-cn）
         # 收尾各步一律用 SITE_DIR，禁止再拿 <slug>-docs-cn 硬推导——impeccable-mirror
