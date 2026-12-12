@@ -325,7 +325,7 @@
   {
     "name": "Impeccable",
     "slug": "impeccable",
-    "desc": "给 AI 宿主补上设计词汇——1 个技能 24 个命令的完整中文文档：把 AI slop 打磨成可上线的界面（基于上游公开快照重建，内容为 2026-07 版）。",
+    "desc": "给 AI 宿主补上设计词汇——1 个技能 24 个命令的完整中文文档：把 AI slop 打磨成可上线的界面（自建 Astro 工程重建，内容对齐官网 2026-12 新版）。",
     "tags": [
       "skills",
       "frontend-design"
@@ -335,15 +335,15 @@
     "meta": {
       "pages": "53 页",
       "stack": "Astro 7",
-      "snap": "2026-10-25",
-      "translatedAt": "2026-10-26",
+      "snap": "2026-12-12",
+      "translatedAt": "2026-12-12",
       "updatedAt": "2026-10-25"
     }
   },
   {
     "name": "Impeccable（线上镜像）",
     "slug": "impeccable-mirror",
-    "desc": "impeccable.style 线上版全站镜像汉化——与官方站逐页对照（2026-10 快照，文档页/更新日志/命令台全译）。",
+    "desc": "impeccable.style 线上版全站镜像汉化——与官方站逐页对照（2026-12 快照对齐官方 11 月新版，文档页/更新日志/命令台/Pro 产品线全译）。",
     "tags": [
       "skills",
       "frontend-design"
@@ -351,9 +351,9 @@
     "orig": "https://impeccable.style",
     "repo": "https://github.com/pbakaus/impeccable",
     "meta": {
-      "pages": "49 页",
+      "pages": "64 页",
       "stack": "构建产物镜像",
-      "snap": "2026-10-25",
+      "snap": "2026-12-12",
       "translatedAt": "2026-12-12",
       "updatedAt": "2026-12-12"
     },
@@ -432,7 +432,7 @@
     "meta": {
       "pages": "210 页",
       "stack": "Next.js HTML 镜像（flight 同步汉化）",
-      "snap": "2026-10-30",
+      "snap": "2026-12-04",
       "translatedAt": "2026-12-04",
       "updatedAt": "2026-12-04"
     },

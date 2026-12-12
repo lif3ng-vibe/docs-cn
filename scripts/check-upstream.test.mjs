@@ -80,15 +80,16 @@ test('checkHtmlSite：空 sitemap（200 + 0 loc）退化为清单指纹对比，
   assert.equal(r.note, '上游无 sitemap，仅做清单内页指纹对比');
 });
 
-test('applyDeliveryMeta：git 站写三字段', () => {
+test('applyDeliveryMeta：git 站写四字段', () => {
   const site = { slug: 'handy', meta: {} };
   cu.applyDeliveryMeta(site, { sha: 'abcdef1234567890', date: '2026-12-01T10:00:00Z' }, '2026-12-03');
   assert.equal(site.meta.upstreamSha, 'abcdef1234567890');
   assert.equal(site.meta.updatedAt, '2026-12-01');
   assert.equal(site.meta.translatedAt, '2026-12-03');
+  assert.equal(site.meta.snap, '2026-12-01');
 });
 
-test('applyDeliveryMeta：acceptOnly 不写 translatedAt', () => {
+test('applyDeliveryMeta：acceptOnly 不写 translatedAt 与 snap', () => {
   const s = { slug: 'x', meta: {} };
   cu.applyDeliveryMeta(s, { sha: 'abc1234', date: '2026-12-01T00:00:00Z' }, '2026-12-03');
   assert.equal(s.meta.translatedAt, '2026-12-03');
@@ -97,6 +98,7 @@ test('applyDeliveryMeta：acceptOnly 不写 translatedAt', () => {
   assert.equal(s2.meta.upstreamSha, 'abc1234');
   assert.equal(s2.meta.updatedAt, '2026-12-01');
   assert.equal(s2.meta.translatedAt, undefined);
+  assert.equal(s2.meta.snap, undefined);
 });
 
 test('localMirrorPaths：html 目录枚举，忽略 node_modules/.translation-state', () => {

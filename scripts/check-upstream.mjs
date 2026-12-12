@@ -401,11 +401,16 @@ async function main() {
 
 // ---------- post-delivery ----------
 // git 站交付元数据写入（纯函数便于测试）
+// snap=入口页展示的「快照 日」——交付即内容对齐上游 head，必须随之推进；
+// 漏写会导致镜像站快照停在首次交付日期（impeccable-mirror/aihero 实录）
 function applyDeliveryMeta(site, head, today, { markTranslated = true } = {}) {
   if (!site.meta) site.meta = {};
   site.meta.upstreamSha = head.sha;
   site.meta.updatedAt = head.date.slice(0, 10);
-  if (markTranslated) site.meta.translatedAt = today;
+  if (markTranslated) {
+    site.meta.translatedAt = today;
+    site.meta.snap = head.date.slice(0, 10);
+  }
 }
 
 async function postDeliveryMain(sites, slug, { acceptOnly = false } = {}) {
@@ -433,8 +438,14 @@ async function postDeliveryMain(sites, slug, { acceptOnly = false } = {}) {
     mkdirSync(d, { recursive: true });
     writeFileSync(path.join(d, 'upstream-manifest.json'), JSON.stringify(man, null, 2) + '\n');
     s.meta.updatedAt = today;
-    if (!acceptOnly) s.meta.translatedAt = today;
-    console.log(`[post-delivery] ${slug} [html] 清单 ${Object.keys(man.pages).length} 页（${man.failed} 失败） updatedAt=${today} translatedAt=${acceptOnly ? '不写' : today}`);
+    if (!acceptOnly) {
+      s.meta.translatedAt = today;
+      s.meta.snap = today;
+      // pages 仅在纯「N 页」形态时机械刷新为清单页数；富描述文本（含括号注记）留给人工维护
+      const pm = /^(\d+)\s*页$/.exec(s.meta.pages || '');
+      if (pm) s.meta.pages = `${Object.keys(man.pages).length} 页`;
+    }
+    console.log(`[post-delivery] ${slug} [html] 清单 ${Object.keys(man.pages).length} 页（${man.failed} 失败） updatedAt=${today} translatedAt=${acceptOnly ? '不写' : today} snap=${acceptOnly ? '不写' : s.meta.snap} pages=${s.meta.pages || '-'}`);
   }
   writeFileSync('sites.json', JSON.stringify(sites, null, 2) + '\n');
   return 0;
