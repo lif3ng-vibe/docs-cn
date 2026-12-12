@@ -1,174 +1,178 @@
 {
   "origin": "https://impeccable.style",
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-12",
   "pages": {
     "live-mode": {
       "url": "https://impeccable.style/live-mode",
-      "hash": "26dd29ef83e5cecd957f76fa040e57a87083a851310a7006259c5315b6e5b418"
+      "hash": "d661f1f74dfd3845f5c3cbc3097094e8d39e29c8c4028b62d81a35f6b5dfa719"
     },
     "designing": {
       "url": "https://impeccable.style/designing",
-      "hash": "7a3f187ae134de1ecf114746e18df7db4f65988f218ea754d4a067c878dac552"
+      "hash": "f3554579d176490b9161c40c3552e1f433d66943b875789b1fe2b87859019f1d"
+    },
+    "brand": {
+      "url": "https://impeccable.style/brand",
+      "hash": "5813b5009b651a72412f87dc047f76cc115d13a43257e431acdd83e26962a1be"
     },
     "faq": {
       "url": "https://impeccable.style/faq",
-      "hash": "b2f97d690b0dbe1fef4d12ce63ad53f7a7e6f33c81c7fbc23f11f787c139a8a2"
+      "hash": "25f618a4e203816d787d5a668b1ffd04ed100368e9012334fdb037b2e73a0b0a"
     },
     "privacy": {
       "url": "https://impeccable.style/privacy",
-      "hash": "d99c1154c55969bb5d2b5ed4046cc9345c8cb0eb7583158427acf0fdb70ddfeb"
+      "hash": "1dc5747f7630120d8443042b809ddc4999598bd37b572e7a23a0e3ce5d58d62f"
     },
     "docs": {
       "url": "https://impeccable.style/docs",
-      "hash": "cdedd1084cd9ad701069540611d30433a5500acffb2ffe1513a54ff2a5c5a14b"
+      "hash": "dd30433e1050bec11bf4f85ca455a4dbca9be3b894ae579fa13504b2aafa12d8"
     },
     "slop": {
       "url": "https://impeccable.style/slop",
-      "hash": "76f02469d2516d8e19ec1eababcf17b08d5fdb31b0cff0500c4fe82d59800cc9"
+      "hash": "406664a528751cd34eaad88ad0fe3e7cc93faa8b2efa8f89f7525193861cc17d"
     },
     "tutorials": {
       "url": "https://impeccable.style/tutorials",
-      "hash": "aa23f3ebc59f65219fd1188e5be4f80e8c2c2660c95216e9092a2c5f05cbd2f0"
+      "hash": "8dda64425d793a93f85358e58e57af15e266a320e56d5df70730bc9826809fcd"
     },
     "cases/neo-mirai": {
       "url": "https://impeccable.style/cases/neo-mirai",
-      "hash": "2190c4bb5fdce4560a0ce7f44031c38dc5ee2a22085451cc424e2c160bb3fbff"
+      "hash": "119354f843ea57ed2201494c9fa6686f98506da45c7bd3ef2712b99f3cc0bfe4"
     },
     "docs/impeccable": {
       "url": "https://impeccable.style/docs/impeccable",
-      "hash": "e1f3f88c6f33b47de31a29f746cebc7af861f003f1191882780896677c5757fe"
+      "hash": "b71269659a58bf3a74126d9941309f6cfbe4953cc3fc7b52026338ae8c87c3df"
     },
     "docs/init": {
       "url": "https://impeccable.style/docs/init",
-      "hash": "6e5dc45f6c3515e07a0051bf7c2fc008877df564f20d8a8b54d48624ad103a90"
+      "hash": "d949a313a8e592e8cd0121fe39e3cb95ddd80918a048cd98e7702104e2490053"
     },
     "docs/document": {
       "url": "https://impeccable.style/docs/document",
-      "hash": "a4837f58d5bae0d74adeec9df4dcfb45a92b5a2d4dbc27fc7988a3e12819c2e3"
+      "hash": "d482d828ac92538dcca5a4fce81de8e196936f4307d3bc9d601ae026e7c3c1e2"
     },
     "docs/extract": {
       "url": "https://impeccable.style/docs/extract",
-      "hash": "b0eae076529069f738e57167b5c5ab4e8883d434758306194d3f823d0557415c"
+      "hash": "e4b1b7cfae3e8c3086b526318abca6bb3848fcd6dc93d7faf00fc89ebf1bdb18"
     },
     "docs/shape": {
       "url": "https://impeccable.style/docs/shape",
-      "hash": "6debbfcbd74ccb052381433a0a8ac699f46fea1711a71826a7f6bfa0522457c5"
+      "hash": "6d31828309e9d3ac48f137180ae3537a74d270f65e181c1ef572da3ffd5e60a2"
     },
     "docs/critique": {
       "url": "https://impeccable.style/docs/critique",
-      "hash": "9a48c7a750015d871aeeb1197a612983aad05e45d27ee20d45849ea9559868d7"
+      "hash": "673ab290b22fb2c4c613b45bb8c49fd01c93b399c9a3528fc59cd2c01a75fc79"
     },
     "docs/audit": {
       "url": "https://impeccable.style/docs/audit",
-      "hash": "380a21c134e8bd9617210aa6b9acd170c302523938870c000e044ff3a88495ba"
+      "hash": "53518a9284c6d2813346c26eeafd9024ecf0471b735aee2fbe7596d02c4653b7"
     },
     "docs/polish": {
       "url": "https://impeccable.style/docs/polish",
-      "hash": "d4f2a76f2df310375d9b062204fb5fe07094abe8b5e86697a5a0c0fc4c13c307"
+      "hash": "be874a9fd072f99bc8f53fa19ad81f0a459a15192ea958c58a80476cf45950a7"
     },
     "docs/bolder": {
       "url": "https://impeccable.style/docs/bolder",
-      "hash": "72c59097c99e97c0069f70c3d929651e91857d2beadffde2eacfafe31b3e4550"
+      "hash": "9bcb68773bb640ecf893f1e25ccbdcbf8f2b653c8a0e6e33a24a7ccf317707eb"
     },
     "docs/quieter": {
       "url": "https://impeccable.style/docs/quieter",
-      "hash": "da2c73df59c65be2281b5c2d37f281bad95e0fc5be7fe6408403f5a1cd6fcbcc"
+      "hash": "68c86e889bfb9fe13e02a8182ca2d8aee7615fbd49507ea3b75868ead13deec7"
     },
     "docs/distill": {
       "url": "https://impeccable.style/docs/distill",
-      "hash": "b952343163a818c3939eb361e7e2f84b95f2dded044b058c8da8368f6400c863"
+      "hash": "7be25536f4c7bcdf4527d4bf316138241dffa52ef9ac23d789a497e7d6ce0a2a"
     },
     "docs/harden": {
       "url": "https://impeccable.style/docs/harden",
-      "hash": "7f32f5365b1a4d32d332f28881203ade024627c5a85c352e2cbabc5018487e22"
+      "hash": "ab280ed79dd17d4b4c10ce5aefd2c53e73d7045c51dd0e9fb6cf02a79418e1e9"
     },
     "docs/onboard": {
       "url": "https://impeccable.style/docs/onboard",
-      "hash": "08ceef705aefb0d15d730153a5a47a00e90fa96bf668ff4c3ab6b2b58fa81e96"
+      "hash": "846215ec7c3fd874e2f65456e98373a3a1550fe2bead4cd125f0abbc15b93d17"
     },
     "docs/animate": {
       "url": "https://impeccable.style/docs/animate",
-      "hash": "aadcc2236780d73c26967d7e210d2161bf0e0c55fa1db6e0336c26666ef2d2f6"
+      "hash": "c0f10fdfda3185f8ad8545719f1b9b7dc9ad9af391268199225810a1044fea3e"
     },
     "docs/colorize": {
       "url": "https://impeccable.style/docs/colorize",
-      "hash": "bd20bee6ef38abbf6e076a847a56716ee74cbfea8cb4d8a43656dcb5b116f47d"
+      "hash": "ede47839adfde4b838e5432b3039b056a4f7de4ccb843f2c0a7d1ad09a3c4432"
     },
     "docs/typeset": {
       "url": "https://impeccable.style/docs/typeset",
-      "hash": "e6edbf8b677c34a0bc12b07c132e8c61e342ecd838e8de546bc71c559547935d"
+      "hash": "12d04693f91d3c4818c692acecfc89b87d8b5f42cdf7c2cbff3fbe46c57a15f0"
     },
     "docs/layout": {
       "url": "https://impeccable.style/docs/layout",
-      "hash": "766888bfe56b6ba1d798a6588862f72e6793b5a6d5883cf946e441796d4337d4"
+      "hash": "a942fd5881ba5ecaaf3a2fde2c1a0ddc207bcaeea6d0f6459cda4772eb86457b"
     },
     "docs/delight": {
       "url": "https://impeccable.style/docs/delight",
-      "hash": "bf2b793c9dbace191cd7884832a7aa9417dacc709a329a5e9b0ceeb5c8e8b500"
+      "hash": "0be70a18f20417ab2c1d40843af824a97f95329bdb38fcf89e256762f442139e"
     },
     "docs/overdrive": {
       "url": "https://impeccable.style/docs/overdrive",
-      "hash": "240e1b6601b61987648959782247073f6e7fb2ee6287da45967b3452bc814a48"
+      "hash": "5b539fe752810be746acd8f53aacaf7e039db3dcb56b2aaa3ce2527db0af762b"
     },
     "docs/clarify": {
       "url": "https://impeccable.style/docs/clarify",
-      "hash": "feac98a3405d78236a110613ddaf9060bbaea8a8f595fda3ce47d02b11e08826"
+      "hash": "659c9d637510b363ba089f54c3a2140bf60d83be6bcdb46f10a051e191e8f80b"
     },
     "docs/adapt": {
       "url": "https://impeccable.style/docs/adapt",
-      "hash": "42c2c9f29b0d34029fe3cfbe722b1c18795820b7b709f0705e78905137e0ffc7"
+      "hash": "94876aaf8f813849cba87e330e00f3e02c8d62dbd55d575961fc98735e20df1b"
     },
     "docs/optimize": {
       "url": "https://impeccable.style/docs/optimize",
-      "hash": "7b60784923e3921aa52e2aab2679859d5754afda5343570a716cfd3fcbfd3331"
+      "hash": "ed3cb1fb1b92e0654af138eea0aca3c9bde3268dc909ddb6590b233e6bc0a223"
     },
     "docs/live": {
       "url": "https://impeccable.style/docs/live",
-      "hash": "eb027813177dcbd863e2cc731687936127449febb0447a42ce9c7f9c626c0ed0"
+      "hash": "1dbbf80ff6f9d5deaf88a29ef50a088cfeb35f202c44d3299f24d88565a41394"
     },
     "docs/generate": {
       "url": "https://impeccable.style/docs/generate",
-      "hash": "c7e9ef56f66a8c62c37e4377c6c0963e7188fbcaccb4138283c15c91feef6356"
+      "hash": "0fc4fe954aefa4a8f6c519d10ea1b760875c2b2012c39bdc98c8cbd56d959124"
     },
     "docs/context": {
       "url": "https://impeccable.style/docs/context",
-      "hash": "613c58c3224ce6f0182d78401659bab9082fcd4ef6711bd8b02b2fcfa22bb486"
+      "hash": "b73a974fbfc403cd81f2de569d20fbb3d66af4491263b9cc449325ab99d51d9c"
     },
     "docs/new-work": {
       "url": "https://impeccable.style/docs/new-work",
-      "hash": "c87c6111c4ec417cde6dc8fa67dc2c27ade00fa0f84070cbdfcf6a9ba595c886"
+      "hash": "2e75a138f3dd5b9adb40b581f239e43c68f177547390ccb67f0f7bbdeb8931d0"
     },
     "docs/improve-design": {
       "url": "https://impeccable.style/docs/improve-design",
-      "hash": "faa7c8f64233a4f58fbc8250c6cc826034746ebe25f204e29b1f337806fac4ea"
+      "hash": "d8a5e13b3538697fcf5764ee9a0dccd21e4ff2bad883247716da9a6ca04c51de"
     },
     "docs/config": {
       "url": "https://impeccable.style/docs/config",
-      "hash": "ee74ee3763f705d0491f0f91fca62cff6ac72baddf214d7135f331de01736aea"
+      "hash": "d21cc7871c13cd261347a9fdf68dbf911c903f39dc545012ce0beaa0f2210bd4"
     },
     "docs/detector": {
       "url": "https://impeccable.style/docs/detector",
-      "hash": "b2be79a1743a40102610c68f062c5bbe31f3eb1c0577bacc7b4b34c25aeeeeb7"
+      "hash": "510aa39ab2519b9b7c6fea331b682d8149b25a1d3724c425125a329cc5072fbc"
     },
     "docs/hooks": {
       "url": "https://impeccable.style/docs/hooks",
-      "hash": "92433a87ee59909b13c2bd6c6a83d96a557e31ed781b21df5fb9cba88fadbad7"
+      "hash": "ddcbbd68052907042d5b360b1cbb02ab9f54375b2111d493a106fa09150db321"
     },
     "docs/doctor": {
       "url": "https://impeccable.style/docs/doctor",
-      "hash": "88aebea970386a2fa2d7de9a496d2cbdb5c63c2a2488a100073e1c8a4dadcff3"
+      "hash": "2798749f5572945ec30111d6feead253144fcce95282077fbe0e4f06967e2964"
     },
     "tutorials/getting-started": {
       "url": "https://impeccable.style/tutorials/getting-started",
-      "hash": "558cc297423f07c592d8aaa1cc53abbd1677895ad9479b1339c5c81c48be3109"
+      "hash": "11e711603dfc1adaf8235038b30e6201ddc0dfb7706bea0e7bbd12bdc272535c"
     },
     "tutorials/iterate-live": {
       "url": "https://impeccable.style/tutorials/iterate-live",
-      "hash": "6df869ac5d3c84dd8d289c2519c7c818438b7900d8f1de519bc3ee44c7054996"
+      "hash": "00d67ebbc0a7da26fb289f5daae80ce7feee9fa9feea3e1dab01b890253ea787"
     },
     "tutorials/critique-with-overlay": {
       "url": "https://impeccable.style/tutorials/critique-with-overlay",
-      "hash": "77043c44d0b6f55a7fd29a00284ffe55157a18170b561d36212b9c06cb20d36d"
+      "hash": "57b59d96492c3b47a120b6782a4b0c936da35d2d756db10d3de99af8a385e72d"
     }
   },
   "failed": 1
