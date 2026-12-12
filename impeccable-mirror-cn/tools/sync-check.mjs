@@ -20,8 +20,9 @@ const PROJ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(PROJ, 'site');
 const BASE = '/docs-cn/impeccable-mirror';
 
-// unlisted new content pages pending a scope decision on issue #11
-const PENDING = new Set(['/docs/cli', '/docs/pro', '/docs/pro-setup', '/docs/loop', '/docs/personas', '/docs/account', '/docs/teams', '/docs/reviews', '/docs/credits', '/pro', '/team', '/loop', '/pricing', '/terms']);
+// scope decision on issue #11 closed (ruling 1A): all 14 formerly-pending
+// unlisted pages landed in B8/B9 — whitelist emptied; dangling refs now fail
+const PENDING = new Set([]);
 
 let fail = 0;
 function targetPath(url) {

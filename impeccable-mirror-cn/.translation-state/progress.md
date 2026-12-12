@@ -23,7 +23,7 @@ docs 侧栏重组并新增 Pro and Team / Loop 分区、新增 cookie 同意横�
 | B6 | 营销页：designing、live-mode、slop、privacy、cases/neo-mirai + 新增 brand 页 + **faq（B1 批次划分遗漏，本轮补入）** | 7 | ✅ | 本批 commit（B5 与 B8 之间） |
 | B8 | 清单外新页收录（裁决 1A）：docs 新页 ×9（cli,pro,pro-setup,loop,personas,account,teams,reviews,credits） | 9 | ✅ | 本批 commit（B6 与 B9 之间） |
 | B9 | 清单外新页收录（裁决 1A）：营销新页 ×5（pro,team,loop,pricing,terms）+ 首页（root） | 6 | ✅ | 本批 commit（B8 与 B7 之间） |
-| B7 | 集成收尾：6 个模板外页刷模板区（裁决 3A）、sitemap.xml 补 brand、sync-check 白名单收口、全站校验（residue/link/smoke）、progress 终态 | — | ⬜ | — |
+| B7 | 集成收尾：6 个模板外页刷模板区（裁决 3A，提前完成见上节）、sitemap.xml 补 brand、sync-check 白名单收口、全站校验（residue/link/smoke）、progress 终态 | — | ✅ | 模板区部分 `5c60f8c7`；收尾部分本批 commit |
 
 （上表由各批完成后回填 commit 号）
 
@@ -48,9 +48,14 @@ docs 侧栏重组并新增 Pro and Team / Loop 分区、新增 cookie 同意横�
 
 ## 下一步
 
-1. B2 → B3 → B4 → B5 → B6 → B8 → B9 → B7 顺序推进，每批 commit+push+回帖
-2. 全部完成后 progress 与 git log 逐批对齐（不留 ⬜）→ STATUS=done
-3. 基线推进（sites.json/manifest/updatedAt）由 workflow 收尾步自动完成，本轮不动基线字段
+（全部批次已完成——收官说明）
+
+1. B1 → 3A → B2 → B3 → B4 → B5 → B6 → B8 → B9 → B7 全部 ✅，批次表全部回填完毕，每批 commit+push+回帖齐全
+2. 全站校验终态：sync-check 64/64 页 PASS（白名单已收口为空，零死链）；residue-check 残余均为白名单类
+   （consent/footer 模板区、产品名、人名、UI 路径、命令 token，与已验收批次同基线）；本地 serve 冒烟
+   12/12 URL 200，root 出中文，sitemap 含 brand
+3. removed 页：本轮为 0（上游无删除）
+4. 基线推进（sites.json 的 upstreamSha/manifest/updatedAt）由 workflow 收尾步自动完成，本轮未动基线字段
 
 ## 清单外事项（已全部裁决关闭，见上节）
 
