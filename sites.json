@@ -14,7 +14,8 @@
       "stack": "Starlight",
       "snap": "2026-08-18",
       "translatedAt": "2026-08-19",
-      "updatedAt": "2026-08-18"
+      "updatedAt": "2026-08-18",
+      "upstreamSha": "c6aaa20358cd6adcd04b87bdef8e5803ad146f3a"
     }
   },
   {
@@ -31,7 +32,8 @@
       "stack": "Starlight",
       "snap": "2026-08-19",
       "translatedAt": "2026-08-19",
-      "updatedAt": "2026-08-19"
+      "updatedAt": "2026-08-19",
+      "upstreamSha": "7fa23438f47c5d99990f8ffaebc7729fab851cb7"
     }
   },
   {
@@ -49,7 +51,8 @@
       "stack": "Starlight",
       "snap": "2026-08-20",
       "translatedAt": "2026-08-20",
-      "updatedAt": "2026-08-20"
+      "updatedAt": "2026-08-20",
+      "upstreamSha": "0ab1b63a410a03d3627979a109c8695de27af954"
     }
   },
   {
@@ -69,7 +72,8 @@
       "stack": "Starlight",
       "snap": "2026-10-08",
       "translatedAt": "2026-10-08",
-      "updatedAt": "2026-10-08"
+      "updatedAt": "2026-10-08",
+      "upstreamSha": "99613887d38df51bc7292d51fc2dcb4f7b820335"
     }
   },
   {
@@ -84,7 +88,8 @@
       "stack": "Starlight",
       "snap": "2026-10-08",
       "translatedAt": "2026-10-08",
-      "updatedAt": "2026-10-08"
+      "updatedAt": "2026-10-08",
+      "upstreamSha": "99613887d38df51bc7292d51fc2dcb4f7b820335"
     }
   },
   {
@@ -101,7 +106,8 @@
       "stack": "Starlight",
       "snap": "2026-08-20",
       "translatedAt": "2026-08-20",
-      "updatedAt": "2026-08-20"
+      "updatedAt": "2026-08-20",
+      "upstreamSha": "251fec7ec3b08059e4203863024e6123090a54e3"
     }
   },
   {
@@ -120,7 +126,8 @@
       "stack": "Starlight",
       "snap": "2026-08-21",
       "translatedAt": "2026-08-21",
-      "updatedAt": "2026-08-21"
+      "updatedAt": "2026-08-21",
+      "upstreamSha": "77e890740d3e0f34bf6665dea530372e341b6024"
     }
   },
   {
@@ -137,7 +144,8 @@
       "stack": "pnpm monorepo",
       "snap": "2026-09-28",
       "translatedAt": "2026-09-28",
-      "updatedAt": "2026-09-28"
+      "updatedAt": "2026-09-28",
+      "upstreamSha": "020b5989920386ae62813afd7ecfc45f6d6b9061"
     }
   },
   {
@@ -156,7 +164,8 @@
       "stack": "Starlight",
       "snap": "2026-09-30",
       "translatedAt": "2026-09-30",
-      "updatedAt": "2026-09-30"
+      "updatedAt": "2026-09-30",
+      "upstreamSha": "cc2c37dc2fd18a392e307354c10c1324df7e57c8"
     }
   },
   {
@@ -171,7 +180,8 @@
       "stack": "Starlight",
       "snap": "2026-09-30",
       "translatedAt": "2026-09-30",
-      "updatedAt": "2026-09-30"
+      "updatedAt": "2026-09-30",
+      "upstreamSha": "cc2c37dc2fd18a392e307354c10c1324df7e57c8"
     }
   },
   {
@@ -189,7 +199,8 @@
       "stack": "fumadocs + Next.js 16",
       "snap": "2026-09-30",
       "translatedAt": "2026-09-30",
-      "updatedAt": "2026-09-30"
+      "updatedAt": "2026-09-30",
+      "upstreamSha": "069bbcfa08d612e2da3a16f98063acea99930729"
     }
   },
   {
@@ -207,7 +218,8 @@
       "stack": "Astro 5",
       "snap": "2026-10-08",
       "translatedAt": "2026-10-08",
-      "updatedAt": "2026-10-08"
+      "updatedAt": "2026-10-08",
+      "upstreamSha": "30f886278158cad70f6682dcaf7889338bf01444"
     }
   },
   {
@@ -225,7 +237,8 @@
       "stack": "Mintlify 导出",
       "snap": "2026-10-08",
       "translatedAt": "2026-10-08",
-      "updatedAt": "2026-10-08"
+      "updatedAt": "2026-10-08",
+      "upstreamSha": "06bb72653f9c8ff3377db9124b06e0b2af746c30"
     }
   },
   {
@@ -243,7 +256,8 @@
       "stack": "Mintlify",
       "snap": "2026-10-08",
       "translatedAt": "2026-10-08",
-      "updatedAt": "2026-10-08"
+      "updatedAt": "2026-10-08",
+      "upstreamSha": "eccb15e755467a4e0697f168dd0123a6d24b2aca"
     }
   },
   {
@@ -261,7 +275,8 @@
       "stack": "geistdocs + Next.js 16",
       "snap": "2026-10-09",
       "translatedAt": "2026-10-09",
-      "updatedAt": "2026-10-09"
+      "updatedAt": "2026-10-09",
+      "upstreamSha": "1f7e5ad1f5cefbfc6948ade2cfa8454bf44b7bc2"
     },
     "group": "docs-cn-2"
   },
@@ -281,7 +296,8 @@
       "stack": "Mintlify",
       "snap": "2026-10-09",
       "translatedAt": "2026-10-09",
-      "updatedAt": "2026-10-09"
+      "updatedAt": "2026-10-09",
+      "upstreamSha": "42a3497d03ad17e308a2299fa824727894f2c0ec"
     }
   },
   {
@@ -299,7 +315,8 @@
       "stack": "Starlight",
       "snap": "2026-10-25",
       "translatedAt": "2026-10-25",
-      "updatedAt": "2026-10-25"
+      "updatedAt": "2026-10-25",
+      "upstreamSha": "c4688aa8715ea75d6c39fe468361dbbc16c691fa"
     }
   },
   {
@@ -318,7 +335,8 @@
       "stack": "Starlight",
       "snap": "2026-10-25",
       "translatedAt": "2026-10-25",
-      "updatedAt": "2026-10-25"
+      "updatedAt": "2026-10-25",
+      "upstreamSha": "ed7903582b51e908d7bae6d48cdb088f2b32cc27"
     },
     "group": "docs-cn-1"
   },
@@ -376,7 +394,8 @@
       "stack": "Docusaurus 3.8",
       "snap": "2026-10-26",
       "translatedAt": "2026-10-26",
-      "updatedAt": "2026-10-26"
+      "updatedAt": "2026-10-26",
+      "upstreamSha": "a1378414cd700b49ae5efbc92de5d47b6555aaef"
     },
     "group": "docs-cn-2"
   },
@@ -395,7 +414,8 @@
       "stack": "fumadocs + TanStack Start",
       "snap": "main@2026-10-24",
       "translatedAt": "2026-10-27",
-      "updatedAt": "2026-10-24"
+      "updatedAt": "2026-10-24",
+      "upstreamSha": "983ca23e60ca93cf9eac03ccebd345542207e6e3"
     },
     "group": "docs-cn-1"
   },
@@ -455,7 +475,8 @@
       "stack": "Next.js 16 + fumadocs",
       "snap": "2026-10-30",
       "translatedAt": "2026-11-02",
-      "updatedAt": "2026-10-30"
+      "updatedAt": "2026-10-30",
+      "upstreamSha": "96a0a96afc8f7659d62e92e93acc286a15eecb79"
     }
   },
   {
@@ -571,7 +592,8 @@
       "stack": "geistdocs (Next.js 16 静态导出)",
       "snap": "2026-11-05",
       "translatedAt": "2026-11-08",
-      "updatedAt": "2026-11-05"
+      "updatedAt": "2026-11-05",
+      "upstreamSha": "b43ac4f6e892ef608f8851428613c4009f0e84c7"
     }
   },
   {
@@ -590,7 +612,8 @@
       "stack": "geistdocs (Next.js 16 静态导出)",
       "snap": "2026-11-08",
       "translatedAt": "2026-11-09",
-      "updatedAt": "2026-11-08"
+      "updatedAt": "2026-11-08",
+      "upstreamSha": "4b0e9f01fa8d214d39bbfe5391257640634fb9a0"
     }
   },
   {
