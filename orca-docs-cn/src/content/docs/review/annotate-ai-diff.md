@@ -1,19 +1,19 @@
 ---
 title: "标注 AI Diff"
-description: "标注 AI Diff——Orca 文档。"
+description: "在 Orca 的 Diff 查看器中对单行或多行 hunk 留下行内评论，并作为一个带行锚点的批次发给你的 AI 智能体修改。"
 source: "https://www.onorca.dev/docs/review/annotate-ai-diff"
 ---
 
 标注 AI Diff 是 Orca 面向智能体生成代码的行内评审回路。你可以在任何 AI 生成的 hunk 的任意行上留言，然后作为一批一次性发回给智能体修改——不用复制行号，不用来回切换上下文。
 
-*标注 AI Diff——行内评论固定在 diff 行上*
+*标注一个已生成的 diff，并把一批行级备注一次性发回给智能体*
 
 ## 发表评论
 
-1. 把鼠标悬停在 diff 的任意行上，行号槽会出现 **+**。
+1. 把鼠标悬停在 diff 的任意行上，行号槽会出现 **+**。拖过相邻的多行，或按住 `Shift` 扩展选择，即可对多行范围发表评论。Orca 会把范围限制在 hunk 之内，并按所选行区间标注。
 2. 点击它（或光标位于该行时按 `c`）。
 3. 输入你的反馈——支持 markdown 语法。
-4. 按 `Cmd-Enter` 保存，`Esc` 取消。
+4. 按 `Enter` 或 `Cmd/Ctrl-Enter` 保存，`Shift-Enter` 换行，`Esc` 取消。
 
 评论会固定在精确的行上；Orca 会跨编辑追踪它们，diff 位移后评论仍跟随该行。
 

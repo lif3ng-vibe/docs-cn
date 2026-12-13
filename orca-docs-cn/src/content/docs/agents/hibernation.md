@@ -1,10 +1,10 @@
 ---
 title: "智能体休眠"
-description: "让 Orca 暂停闲置的后台智能体终端，并在你重新打开 worktree 时自动恢复。"
+description: "让 Orca 在闲置一定时间后暂停后台智能体终端，并在你回来时自动恢复同一会话。"
 source: "https://www.onorca.dev/docs/agents/hibernation"
 ---
 
-同时开着几十个 worktree 时，闲置的智能体会不断累积——每一个都是一个在内存中托着模型会话的活跃 PTY。智能体休眠让 Orca 在终端完成且长时间无人触碰后悄悄停掉它们，等你下次打开 worktree 时再恢复同一会话。
+同时开着几十个 worktree 时，闲置的智能体会不断累积——每一个都是一个在内存中托着模型会话的活跃 PTY。智能体休眠让 Orca 在终端完成且长时间无人触碰后悄悄停掉它们，等你切回该智能体的标签页时再恢复同一会话。
 
 > **实验性**：智能体休眠默认关闭。在我们继续打磨安全模型期间，可在 **Settings → Experimental → Agent hibernation**（设置 → 实验 → 智能体休眠）中开启。
 
@@ -13,7 +13,7 @@ source: "https://www.onorca.dev/docs/agents/hibernation"
 只有当以下条件**全部**成立时，Orca 才会休眠某个智能体终端：
 
 - 智能体处于 **done**（完成）状态——已完成最后一个回合，且不在等待输入。
-- 该终端不在活动 worktree 中，也不在任何正在渲染前台终端的 worktree 中。
+- 它的终端标签页不在屏幕上可见（活动标签页、显示在另一个分屏组里的标签页，或 Activity 页面上显示的终端）。活动 worktree 里的其他标签页仍可能休眠。
 - 自智能体完成以来没有收到任何按键。
 - 该智能体属于支持[可恢复会话](/agents/session-history)的那一类：Claude、Codex、Gemini、Antigravity、OpenCode、Pi、MiMo Code、Droid、Grok、Devin 或 OMP。
 - 闲置时间至少达到配置的闲置窗口（默认 30 分钟）。
@@ -21,9 +21,9 @@ source: "https://www.onorca.dev/docs/agents/hibernation"
 - 没有尚未了结的[编排](/cli/orchestration) Dispatch（处于 `pending`、`dispatched` 或未知状态）。运行时确认 `completed`、`failed` 或 `circuit_broken` 之后才允许再次休眠。
 - 窗格上没有仍存活的子智能体/队友（只要子项还挂着，单凭提供方报的 "done" 还不够）。
 
-任一检查不通过的终端会保持运行。如果一个 worktree 有多个智能体窗格，它们会作为一个整体一起休眠，绝不会出现只暂停了一半的 worktree。
+任一检查不通过的终端会保持运行。每个智能体窗格都会被单独检查、单独休眠，因此一个已完成的窗格可以休眠，而同一 worktree 里的兄弟窗格或标签页继续运行。
 
-你也可以从侧边栏手动休眠 worktree（存在嵌套子项时还包括 **Sleep with Descendants**，即连同后代一起休眠）。参见 [Worktrees](/model/worktrees)（worktree）。手动休眠会保留**已完成**与**已中断**的可恢复会话，因此重新打开 worktree 时仍可用相同的恢复标志重新启动——不会因为窗格不再"活跃"就抹掉那些会话记录。
+手动休眠则不同：它会一次性停掉整个 worktree。从侧边栏休眠一个 worktree（存在嵌套子项时，使用 **Sleep → With Descendants**，即连同后代一起休眠）。参见 [Worktrees](/model/worktrees)。手动休眠会保留**已完成**与**已中断**的可恢复会话，因此重新打开 worktree 时仍可用相同的恢复标志重新启动——不会因为窗格不再"活跃"就抹掉那些会话记录。
 
 ## 调整闲置窗口
 
@@ -41,7 +41,7 @@ source: "https://www.onorca.dev/docs/agents/hibernation"
 
 ## 恢复
 
-当你打开一个已休眠的 worktree，Orca 会用与[智能体会话历史](/agents/session-history)相同的恢复标志重新启动智能体 CLI——`claude --resume <id>`、`codex resume <id>` 等——对话、工作目录和提供方会话都从中断处继续。无需任何点击；恢复就发生在终端被带回前台的过程中。
+当你切回一个已休眠智能体的标签页时，Orca 会用与[智能体会话历史](/agents/session-history)相同的恢复标志重新启动智能体 CLI——`claude --resume <id>`、`codex resume <id>` 等——对话、工作目录和提供方会话都从中断处继续。无需任何点击；恢复就发生在终端被带回前台的过程中。
 
 恢复还会复用 Orca 首次打开该智能体时捕获的启动命令、参数和私有环境变量。
 

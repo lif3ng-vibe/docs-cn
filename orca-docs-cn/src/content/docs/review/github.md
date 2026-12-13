@@ -1,6 +1,6 @@
 ---
 title: "托管评审、议题与 Actions"
-description: "托管评审、议题与 Actions——Orca 文档。"
+description: "在每个 Orca worktree 内直接评审 GitHub PR、GitLab 合并请求、堆叠 PR、CI 检查、议题与 GitHub Projects。"
 source: "https://www.onorca.dev/docs/review/github"
 ---
 
@@ -20,8 +20,13 @@ Bitbucket Cloud 从同一面板在应用内接入——用 **Email & API token**
 - 你创建或打开托管评审时，Source Control 会在分支上下文行保持当前分支可见，Create PR 操作绝不会替换掉分支标签。
 - 关联的评审会带状态显示在侧边栏，一眼可知分支是仍打开、已合并还是已关闭。
 - 当 Orca 拿到关联 PR / MR 的 URL 时，分支上下文行会显示紧凑的 **Open review page in browser**（在浏览器打开评审页）链接——一次点击即可跳到 GitHub、GitLab、Bitbucket、Azure DevOps 或 Gitea 上的评审，不必打开内置 PR 视图。
+- 从关联评审或议题的溢出菜单中选择 **Open in Orca browser**，即可在当前 worktree 的浏览器标签页中打开其 URL，无需离开终端或任务视图。
 - 对 GitHub PR，可用侧边栏的 PR 操作菜单复制评审链接、关闭评审，或在确认状态变更后重新打开。
+- 对草稿状态的 GitHub PR 和 GitLab 合并请求，可用侧边栏操作 **Mark ready for review**（标记为可评审）或 **Close**（关闭）。GitLab 的该操作会移除其 Draft/WIP 状态；评审仍处于草稿状态时，merge 与 auto-merge 保持不可用。
+- 对关联的 GitLab 合并请求，在 Checks 侧边栏打开评审链接菜单，可 **Unlink MR**（取消关联 MR）或 **Link another MR**（关联另一个 MR）。
+- 在 SSH 工作区中，GitLab 合并请求与议题操作经由工作区主机的 `GITLAB_HOST` 路由，因此写入会到达正确的服务器。
 - GitHub 的检查、评审和评论在 PR 标签页中行内打开；GitLab 的合并请求和议题在同一评审界面打开。
+- 在 GitHub PR 页面，标签页下方的状态条会显示评审状态和可用的下一步操作。Files 工具栏控制文件树、统一或分屏布局、空白字符、自动换行和折叠文件。将文件标记为 **Viewed**（已查看）后，GitHub 确认变更即折叠该文件。**Review** 会在 GitHub 上打开该 PR 的 Files 页面以提交评审。
 - 对 GitLab 流水线，**Checks** 侧面板包含 bridge 和子流水线作业（不止顶层作业）。展开作业会加载该作业的 trace（日志，如果可用）——与 GitHub 检查详情打开的位置相同——因此失败的作业不再是"无行内详情"的死胡同。
 - 在 Checks 面板中，你可以回复评审话题中的任何评论，而不只是根评论。
 - GitHub PR 会话评论和行内评审话题评论带表情选择器，与 GitHub 的八个表情一致（👍 👎 😄 😕 ❤️ 🎉 🚀 👀）。已有的表情微标可点击切换。GitLab 评论保持原样。
@@ -56,7 +61,7 @@ GitHub 将 PR 注册为 **stack** 的一部分时，PR 侧边栏会显示可折�
 
 ## 任务
 
-Orca 在侧边栏 **Tasks**（任务）条目下提供完整的 GitHub Projects 视图——跨仓库浏览项目卡片、按来源仓库筛选、查看草稿 PR 状态，并从任意卡片创建 worktree。
+Orca 在侧边栏 **Tasks**（任务）条目下提供完整的 GitHub Projects 视图——跨仓库浏览项目卡片、按来源仓库筛选、查看草稿 PR 状态，并从任意卡片创建 worktree。Board 视图的项目会渲染成看板，可跨列拖动卡片，拖放会把卡片的状态字段写回项目；table 及其他项目视图保持列表布局。
 
 ## 故障排查
 
