@@ -53,4 +53,10 @@ S2：新增 11 页翻译 + docs.json 导航接线；随后 S3 重建与校验。
 
 ## 下一步
 
-S3：rebuild.sh 全链重建（≥83 页）+ verify-anchors-cn（DOCS_BASE=/docs-cn/ollama）+ bold/残留复跑 + progress 终态 + STATUS=done。
+S3 重建进行中（b3wh53c0l）。
+
+## S3 构建排障实录（2026-12-13）
+
+1. **导出自嵌套**：上轮构建留下的 `dist/` 未清理 → mintlify export 把整个旧 dist 打进 export.zip（157 页 = 新 84 + 旧 73）。修法：rebuild.sh 增加步骤 0 预清理 dist/，解包后剔除混入的非内容文件（dist/scripts/rebuild.sh/package*.json）。
+2. **「概览」sidebar 撞车丢页**：本地 mintlify CLI 4.2.994 导出在 sidebar 标签「概览」×3（integrations/index 的 title=概览 + 新 cloud/teams 的 sidebarTitle=概览）时，确定性丢弃 integrations/index.html（5 轮导出均缺，3/4 关键页）。integrations/index.mdx 不在同步清单不可动 → 改新页 sidebarTitle：cloud.mdx=云端、teams.mdx=团队（与上游 Overview 语义偏差已记录，本地渲染器约束所致）。
+3. 期望重建终态：84 页、4/4 关键页。

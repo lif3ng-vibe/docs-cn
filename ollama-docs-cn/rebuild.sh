@@ -11,12 +11,17 @@ cd "$(dirname "$0")"
 
 OUT=dist-tmp
 BASE=/docs-cn/ollama
+echo "== 0/4 预清理：上轮产物 dist/ 必须在导出前移除，否则 mintlify export 会把整个旧 dist/"
+echo "   打进 export.zip（自嵌套：页数翻倍、路由树被干扰，integrations/index 丢失实录 2026-12-13）"
+rm -rf dist 2>/dev/null || true
 echo "== 1/4 export + 完整性校验（云渲染偶发坏轮；判据=页数+关键页文件存在，水合健康由浏览器冒烟验证）"
 for attempt in 1 2 3; do
   rm -rf "$OUT" 2>/dev/null || true
   mkdir -p "$OUT"
   npx mintlify export --disable-openapi 2>&1 | tail -1
   (cd "$OUT" && unzip -qo ../export.zip -x "export.zip" "Start Docs.bat" "Start Docs.command" "serve.js")
+  # 导出包会混入项目内非内容文件（如上轮残留），解包后剔除，保证页数统计只数新产物
+  rm -rf "$OUT/dist" "$OUT/node_modules" "$OUT/rebuild.sh" "$OUT/scripts" "$OUT/package.json" "$OUT/package-lock.json" "$OUT/.translation-state" 2>/dev/null || true
   rm -f export.zip
   pages=$(find "$OUT" -name index.html | wc -l)
   ok=0
