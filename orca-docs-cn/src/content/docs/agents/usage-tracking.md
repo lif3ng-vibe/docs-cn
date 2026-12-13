@@ -70,4 +70,4 @@ Antigravity 的用量通过 `agy -p /usage` 读取（需要 `agy` 1.1.11 或更�
 
 ## 估算成本（Stats）
 
-Stats 细分中可能为已知模型家族显示**估算成本**（包括 Claude 5 级和 Codex GPT-5.6 的行）。标有 **• inferred pricing**（推断定价）的行使用 Orca 的本地价格表，而非提供方的实时账单。权威的支出数据请以提供方控制台为准。
+Stats 细分中可能为已知模型家族显示**估算成本**，包括 Claude Opus 5.5、Fable 5.1，以及 Codex GPT-5.6 和 GPT-6 的 Astra、Sol、Luna。Orca 使用本地价格表，而非提供方的实时账单。**• inferred pricing**（推断定价）标记 Orca 推断了模型的估算值。标记为 **• excludes unpriced models**（不含未定价模型）的 Codex 成本会把那些模型排除在估算之外；Overview 也会标出总量不完整。权威的支出数据请以提供方控制台为准。

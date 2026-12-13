@@ -15,7 +15,7 @@ source: "https://www.onorca.dev/docs/android-apk"
 ### 下载一直不开始或一直不完成
 
 1. 如果链接在 Discord、GitHub 或其他应用内打开，选择 **Open in browser** / **Open in Chrome**，或把它复制到完整浏览器中。
-2. 重新开始 [Android 下载](/download/started?platform=android) 并等待完成。
+2. 重新开始 [Android 下载](https://orca.dev/download/started?platform=android) 并等待完成。
 
 ### 三星 Galaxy：Auto Blocker
 

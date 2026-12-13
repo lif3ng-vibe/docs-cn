@@ -6,7 +6,7 @@ source: "https://www.onorca.dev/docs/model/agents-sessions"
 
 一个**智能体会话（agent session）**是运行在一个 worktree 的一个终端中的一个 CLI 智能体。Orca 会跟踪其生命周期，让你随时知道哪些会话在工作、哪些在闲置——不必逐个点进标签页检查。
 
-每张 worktree 卡片上的内联智能体状态——工作时黄色，完成时绿色
+*每张 worktree 卡片上的内联智能体状态——工作时黄色，完成时绿色*
 
 ## 状态指示器
 
@@ -23,7 +23,7 @@ source: "https://www.onorca.dev/docs/model/agents-sessions"
 
 ## 智能体仪表盘
 
-打开 **Settings → Experimental → Agent Dashboard**。Orca 会在左侧边栏添加一个 **Agent Dashboard** 入口：一个跨 worktree 的智能体看板（kanban），外加可选的 **Agent Map** 视图。
+Agent Dashboard 是一项不再向新用户提供的实验。如果你之前开启过它，Orca 会在左侧边栏显示一个 **Agent Dashboard** 入口：一个跨 worktree 的智能体看板（kanban）。开关在其开启期间保留在 **Settings → Experimental → Agent Dashboard** 下；一旦关闭，下次打开 Settings 时开关就会消失。
 
 ### 列
 

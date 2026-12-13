@@ -6,7 +6,7 @@ source: "https://www.onorca.dev/docs/first-session"
 
 这是全部文档中最重要的一页。读完时，你将拥有三个智能体，以三种不同思路并行处理同一个任务，并交付一个 PR。
 
-完整走查——分屏窗格中运行三个智能体，每个对应一个 worktree
+*Hero 演练——三个智能体的分屏，每个 worktree 一个*
 
 ## 1. 添加仓库
 
@@ -18,7 +18,7 @@ source: "https://www.onorca.dev/docs/first-session"
 
 点击仓库名旁边的 **+**。输入一个任务名（"fix-login-race" 就很好——留空的话，Orca 会用一种海洋生物的名字命名）。
 
-一键工作区启动器——选择一个智能体，或打开一个空终端。默认项可在 Settings 中自定义。
+*一键工作区启动器——选择一个智能体，或打开一个空终端。默认项可在 Settings 中自定义。*
 
 启动器会预先选中你的**默认智能体**（可在 [Settings → Agents](/settings) 配置）；如果你想从零开始，也可以选择空终端。置顶的 worktree 在侧边栏中更加醒目，让那些你真正常住的 worktree 始终可见。
 
@@ -28,7 +28,7 @@ Orca 会在其托管目录下创建一个真实的 git worktree，检出该分�
 
 ## 3. 选择智能体
 
-在新 worktree 中，终端会带一个**智能体组合框（combobox）**打开。选择 Claude Code、Codex、Cursor CLI 或任何[受支持的智能体](/agents/supported)。Orca 会以正确的工作目录启动该智能体的 CLI，并转发你的订阅凭据。
+在工作区启动器里选择智能体，或打开一个终端并使用其**智能体组合框（combobox）**。选择 Claude Code、Codex、Cursor CLI 或任何[受支持的智能体](/agents/supported)。Orca 会在该 worktree 中以正确的工作目录启动智能体，并转发你的订阅凭据；受支持的智能体还可以使用[聊天界面](/agents/native-chat)。
 
 ## 4. 让三个智能体竞速完成同一任务
 
@@ -40,9 +40,9 @@ Orca 会在其托管目录下创建一个真实的 git worktree，检出该分�
 
 把同一个提示词粘贴到每一个里。三个分支。三份 diff。同一条提示词。让它们干活吧。
 
-## 5. 分屏，以便同时盯着它们
+## 5. 同时盯住三个智能体
 
-把一个 worktree 的标签页拖到窗格的右侧或底部边缘即可分屏。你可以同时观察三个智能体。参见[标签页、窗格与分屏](/model/tabs-panes-splits)。
+每个 worktree 保留自己的窗格布局，切换 worktree 会整体换视图。看侧边栏的[状态指示器](/model/agents-sessions#状态指示器)就知道哪个智能体在工作、完成或在等你，然后从侧边栏或用 `Cmd-J`（macOS）/ `Ctrl-Shift-J`（Windows / Linux）跳过去。在 worktree 内部，把标签页拖到窗格右侧或底部边缘即可分屏，同屏观察多个智能体。参见[标签页、窗格与分屏](/model/tabs-panes-splits)。
 
 ## 6. 选出胜者，审查 diff，交付
 
@@ -50,4 +50,4 @@ Orca 会在其托管目录下创建一个真实的 git worktree，检出该分�
 
 直接在 Orca 中提交与推送——参见[在 Orca 中提交与推送](/review/commit-push)。另外两个 worktree 可以一键删除；它们的分支也随之而去。
 
-> **就是这样** 这套流程——添加 → worktree → 智能体 → 分屏 → diff → 交付——就是 Orca 的全部。文档中的其他每一页，都是对其中某一步的深入展开。
+> **就是这样** 这套流程——添加 → worktree → 智能体 → 观察 → diff → 交付——就是 Orca 的全部。文档中的其他每一页，都是对其中某一步的深入展开。

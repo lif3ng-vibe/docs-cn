@@ -24,8 +24,8 @@ GitHub 给每个**已认证用户**一份按小时共享的预算。**该账号�
 
 | 配额桶 | 覆盖范围 | 典型限额（已认证） |
 | --- | --- | --- |
-| **REST (core)** | 大多数 PR/议题/API 调用（`gh pr view`、检查元数据、许多 REST 端点） | 每小时 5,000 |
-| **GraphQL** | Project/Tasks 与一些更丰富的 PR 查询 | 每小时 5,000 点 |
+| **REST (core)** | `gh api` REST 端点：分支的 PR 查找、检查运行、PR 文件、议题评论、标签 | 每小时 5,000 |
+| **GraphQL** | `gh pr view` / `list` / `checks` / `merge` / `edit`、`gh issue view` / `close` / `reopen` / `edit`、Project/Tasks 查询 | 每小时 5,000 点 |
 | **Search** | 由搜索驱动的列表 | 每分钟 30 |
 
 当主配额桶耗尽时，GitHub 返回 HTTP **403** 及 `API rate limit exceeded` 之类的消息。Orca 把它归类为限流，尽可能保留最后已知的 PR 状态，并在短时间内**停止再派生 `gh` 调用**，避免单个限额演变成一片失败风暴。
@@ -48,11 +48,13 @@ GitHub 给每个**已认证用户**一份按小时共享的预算。**该账号�
 # 探测（不消耗配额；可能比实际情况显得更健康）
 gh api rate_limit --jq '.resources | {core, graphql, search}'
 
-# 真实 REST 调用——PR 刷新依赖的就是它
+# 真实 REST 调用——PR 刷新、检查运行、PR 文件与评论依赖的就是它
 gh api user -i 2>&1 | head -40
+# 真实 GraphQL 调用——PR 详情、PR 列表、合并与议题关闭/重开依赖它
+gh api graphql -f query='{ viewer { login } }'
 ```
 
-如果 `gh api user` 返回 **403**、`API rate limit exceeded` 与 `X-Ratelimit-Remaining: 0`，该账号的 REST 会被封到 `X-Ratelimit-Reset`（Unix 纪元秒）为止。
+如果 `gh api user` 返回 **403**、`API rate limit exceeded` 与 `X-Ratelimit-Remaining: 0`，该账号的 REST 会被封到 `X-Ratelimit-Reset`（Unix 纪元秒）为止。如果 GraphQL 调用报 `API rate limit already exceeded`，耗尽的就是 GraphQL 桶。
 
 ### 通常什么会耗尽配额
 
@@ -154,8 +156,8 @@ GitHub 认证**按主机隔离**。在笔记本上登录不会让远程机器上
 ## 仍然卡住？
 
 1. 在与 Orca 相同的机器/用户下，用 `gh pr view` 或 `gh api user` 在终端复现一次。
-2. 收集日志：**Help → Open Logs**。
-3. 提 issue 时附上分类后的错误文本（不要机密）、脱敏的 `gh auth status` 输出，以及终端里的 `gh` 是否同样失败。
+2. 从 Orca 复制分类后的错误文本与脱敏的 `gh auth status` 输出，并收集 [Orca 的日志](/troubleshooting#日志)。
+3. 提 issue 时附上这些，并说明终端里的 `gh` 是否同样失败。
 
 - [GitHub Issues](https://github.com/stablyai/orca/issues)
 - [Discord](https://discord.gg/fzjDKHxv8Q)
