@@ -1,7 +1,7 @@
 ---
 title: "安装"
 description: "下载并安装 macOS、Windows（x64 与 ARM64）或 Linux 版 Orca，配置自动更新，或选择加入 RC 预发布构建。"
-source: "https://www.onorca.dev/docs/install"
+source: "https://orca.dev/docs/install"
 ---
 
 ## 下载

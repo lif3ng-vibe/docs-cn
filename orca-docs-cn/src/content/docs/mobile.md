@@ -1,7 +1,7 @@
 ---
 title: "移动端伴侣应用"
 description: "将 Orca 移动应用与桌面配对，在手机上监视智能体、疏通 worktree。"
-source: "https://www.onorca.dev/docs/mobile"
+source: "https://orca.dev/docs/mobile"
 ---
 
 Orca 移动伴侣应用是一个 iOS/Android 应用，与桌面端 Orca 配对，为你提供以只读为主的运行中智能体视图——智能体状态、最近的终端回滚缓冲，以及你真正想在手机上用的控制（回复提示、休眠 worktree、查看源代码管理、切换智能体账号）。配对只需一次，桌面端永远是唯一事实来源。

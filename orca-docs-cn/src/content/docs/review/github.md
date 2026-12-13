@@ -1,7 +1,7 @@
 ---
 title: "托管评审、议题与 Actions"
 description: "在每个 Orca worktree 内直接评审 GitHub PR、GitLab 合并请求、堆叠 PR、CI 检查、议题与 GitHub Projects。"
-source: "https://www.onorca.dev/docs/review/github"
+source: "https://orca.dev/docs/review/github"
 ---
 
 托管代码评审是 worktree 的一等能力。Orca 把 worktree 与它们的 PR 或合并请求关联起来，就地呈现评审状态，还能让你不离开应用就分诊议题。

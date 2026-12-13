@@ -1,7 +1,7 @@
 ---
 title: "受支持的智能体"
 description: "探索 Orca 中预先配置的全部编码 CLI 智能体，包括 Claude Code、Codex、Antigravity、Gemini、Grok、DeepSeek Harness、Qoder 和 ZCode。"
-source: "https://www.onorca.dev/docs/agents/supported"
+source: "https://orca.dev/docs/agents/supported"
 ---
 
 Orca 可以配合**任意 CLI 智能体**使用——智能体下拉框本质上只是在终端里启动一个进程。以下智能体已预先配置在内置智能体选择器中，一键即可启动/完成设置；支持更深度集成（钩子、状态、用量追踪、结构化聊天、账号切换）的会在表中注明。

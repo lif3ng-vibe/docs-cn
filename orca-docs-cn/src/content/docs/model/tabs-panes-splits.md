@@ -1,7 +1,7 @@
 ---
 title: "标签页、窗格与分屏"
 description: "拖拽分屏窗格、标签组，以及固定不动的边界。"
-source: "https://www.onorca.dev/docs/model/tabs-panes-splits"
+source: "https://orca.dev/docs/model/tabs-panes-splits"
 ---
 
 Orca 的窗格系统为同时观察多个智能体工作而不丢失上下文而设计。标签页组成窗格；窗格分屏成布局。

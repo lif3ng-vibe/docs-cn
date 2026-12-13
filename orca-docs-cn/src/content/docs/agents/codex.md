@@ -1,7 +1,7 @@
 ---
 title: "在 Orca 中使用 Codex"
 description: "在 Orca 中运行 OpenAI Codex——隔离的多账号热切换、每标签页独立服务器、嵌套 Task 子智能体、限流追踪与 Windows WSL 支持。"
-source: "https://www.onorca.dev/docs/agents/codex"
+source: "https://orca.dev/docs/agents/codex"
 ---
 
 Codex 是 OpenAI 的智能体 CLI。Orca 对 Codex 的集成是全应用最深的一档——用量、热切换与重启全程保持账号身份。

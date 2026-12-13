@@ -1,7 +1,7 @@
 ---
 title: "用量与限流追踪"
 description: "在 Orca 中追踪 Claude、Codex、Gemini、Antigravity、Cursor、OpenCode、DeepSeek 等的实时限流、重置计时器与额度余额。"
-source: "https://www.onorca.dev/docs/agents/usage-tracking"
+source: "https://orca.dev/docs/agents/usage-tracking"
 ---
 
 Orca 追踪 Claude Code、Codex、Muse Code、Gemini、Antigravity、OpenCode / OpenCode Go、Kimi Code、MiniMax、Grok、Cursor、DeepSeek、GitHub Copilot CLI、ZCode 和 GLM Coding Plans 的用量并显示在状态栏，让你在智能体被限流卡住之前就知道距离限额还有多近。

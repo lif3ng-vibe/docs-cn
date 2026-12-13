@@ -1,7 +1,7 @@
 ---
 title: "Monaco 编辑器与自动保存"
 description: "在 Orca 的 Monaco 编辑器中编辑代码：自动保存、冲突检测、保存时格式化、行尾符、行内 git blame、变更视图与 TextMate 语法。"
-source: "https://www.onorca.dev/docs/editing/monaco"
+source: "https://orca.dev/docs/editing/monaco"
 ---
 
 Orca 的代码编辑器是 Monaco——与 VS Code 同款——外加一些 Orca 特有的调整。

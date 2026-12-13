@@ -1,7 +1,7 @@
 ---
 title: "在 Orca 中提交与推送"
 description: "在 Orca 内暂存、提交、带租约强推，用 AI 操作配方生成提交与 PR 详情，检查 Git Graph 并解决冲突。"
-source: "https://www.onorca.dev/docs/review/commit-push"
+source: "https://orca.dev/docs/review/commit-push"
 ---
 
 你可以提交、推送并打开评审，全程不必离开 Orca。提交面板位于 Diff 查看器旁边，为最常见的流程而设计——评审、暂存、提交、推送、继续下一项。

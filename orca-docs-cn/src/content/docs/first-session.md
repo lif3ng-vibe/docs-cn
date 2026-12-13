@@ -1,7 +1,7 @@
 ---
 title: "你的第一个三智能体会话"
 description: "从空应用到三个智能体并行运行，不超过五分钟。"
-source: "https://www.onorca.dev/docs/first-session"
+source: "https://orca.dev/docs/first-session"
 ---
 
 这是全部文档中最重要的一页。读完时，你将拥有三个智能体，以三种不同思路并行处理同一个任务，并交付一个 PR。

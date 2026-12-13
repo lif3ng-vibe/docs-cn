@@ -1,7 +1,7 @@
 ---
 title: "故障排查与常见问题"
 description: "故障排查与常见问题——Orca 文档。"
-source: "https://www.onorca.dev/docs/troubleshooting"
+source: "https://orca.dev/docs/troubleshooting"
 ---
 
 ## 智能体无法启动

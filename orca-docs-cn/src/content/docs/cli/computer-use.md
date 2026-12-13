@@ -1,7 +1,7 @@
 ---
 title: "计算机使用"
 description: "让智能体通过无障碍树、截图与安全的 UI 操作驱动本地桌面应用。"
-source: "https://www.onorca.dev/docs/cli/computer-use"
+source: "https://orca.dev/docs/cli/computer-use"
 ---
 
 `orca computer` CLI 让智能体检查并控制本地桌面应用——列出运行中的应用、读取无障碍树、点击控件、设置值、输入文本、滚动和截图。当任务需要操作操作系统或第三方应用而非终端或内置浏览器时使用它。

@@ -1,7 +1,7 @@
 ---
 title: "在 Orca 中使用 Claude Code"
 description: "在 Orca 中运行 Anthropic 的 Claude Code——自动设置 ~/.claude、实时用量追踪、一键账号热切换与子智能体对话记录导航。"
-source: "https://www.onorca.dev/docs/agents/claude-code"
+source: "https://orca.dev/docs/agents/claude-code"
 ---
 
 Claude Code 是 Anthropic 的智能体 CLI。Orca 将其作为一等终端智能体运行，提供账号感知的会话启动、用量追踪和账号热切换。

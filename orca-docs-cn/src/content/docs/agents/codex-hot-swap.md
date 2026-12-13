@@ -1,7 +1,7 @@
 ---
 title: "热切换 Codex 账号"
 description: "在 Orca 中添加多个 OpenAI Codex 或 Claude Code 账号，一键切换活动登录，无需重新验证，也无需编辑配置文件。"
-source: "https://www.onorca.dev/docs/agents/codex-hot-swap"
+source: "https://orca.dev/docs/agents/codex-hot-swap"
 ---
 
 同时运行多个 Codex 账号来最大化 token 用量是常见做法。Orca 让你把每个账号各添加一次，即可一键热切换活动账号，无需重新登录，也无需编辑配置。同一套流程也适用于 Claude Code 账号。

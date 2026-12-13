@@ -1,7 +1,7 @@
 ---
 title: "HTML、Mermaid、PDF 与图片查看器"
 description: "在 Orca 内直接预览 HTML、Mermaid 图表、PDF、图片、音频、视频、可编辑的 CSV/TSV 表格，以及可交互的 Python Jupyter notebook。"
-source: "https://www.onorca.dev/docs/editing/viewers"
+source: "https://orca.dev/docs/editing/viewers"
 ---
 
 Orca 为大多数仓库里常见的格式内置了查看器。

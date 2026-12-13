@@ -1,7 +1,7 @@
 ---
 title: "标注 AI Diff"
 description: "在 Orca 的 Diff 查看器中对单行或多行 hunk 留下行内评论，并作为一个带行锚点的批次发给你的 AI 智能体修改。"
-source: "https://www.onorca.dev/docs/review/annotate-ai-diff"
+source: "https://orca.dev/docs/review/annotate-ai-diff"
 ---
 
 标注 AI Diff 是 Orca 面向智能体生成代码的行内评审回路。你可以在任何 AI 生成的 hunk 的任意行上留言，然后作为一批一次性发回给智能体修改——不用复制行号，不用来回切换上下文。

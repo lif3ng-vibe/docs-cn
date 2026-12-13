@@ -1,7 +1,7 @@
 ---
 title: "Orca 的运行方式"
 description: "本地桌面、SSH 主机、自托管 Orca 服务器和按需的每工作区 VM——为每个任务选对算力。"
-source: "https://www.onorca.dev/docs/ways-to-run"
+source: "https://orca.dev/docs/ways-to-run"
 ---
 
 Orca 并不锁定在你的笔记本上。每个 worktree 总要运行在某处——你面前的机器上、你已有的一台主机上、一台常开的共享服务器上，或专为那个工作区临时拉起的云 VM 上。
@@ -23,7 +23,7 @@ Orca **不**销售托管 VPS。远程模式使用的机器和云账号始终归�
 
 安装 Orca，打开项目，创建 worktree。智能体、终端和浏览器与 UI 运行在同一台机器上。
 
-![Local Mac 上的侧边栏 worktree——每张卡片是一个 worktree，带有自己的智能体和分支。](/ways-to-run-local-sidebar.png)
+![Local Mac 上的侧边栏 worktree——每张卡片是一个 worktree，带有自己的智能体和分支。](/docs/ways-to-run-local-sidebar.png)
 
 Local Mac 上的侧边栏 worktree——每张卡片是一个 worktree，带有自己的智能体和分支。
 
@@ -33,7 +33,7 @@ Local Mac 上的侧边栏 worktree——每张卡片是一个 worktree，带有�
 
 把 Orca 指向任意 SSH 主机——一台更强悍的 Mac mini、一台 Linux VPS、一台 GPU 主机、一个支持 SSH 的云沙箱。创建 worktree 时，在 **Run on** 下选择那台主机。智能体和 `git worktree` 在远程运行；编辑器、diff 和 UI 留在你的笔记本上。
 
-![Create worktree → Run on——选择 Local 或一个已配置的远程主机（此处：通过 SSH 连接的 openclaw）。](/ways-to-run-run-on.png)
+![Create worktree → Run on——选择 Local 或一个已配置的远程主机（此处：通过 SSH 连接的 openclaw）。](/docs/ways-to-run-run-on.png)
 
 Create worktree → Run on——选择 Local 或一个已配置的远程主机（此处：通过 SSH 连接的 openclaw）。
 
@@ -86,7 +86,7 @@ orca-ide serve --bind <server-tailscale-ip> --pairing-address <server-tailscale-
 
 目前大家接入的提供商包括 Vercel Sandbox、Fly、Modal、普通 SSH 主机和本地 Docker。连接方式为 **Orca server**（配方启动 `orca serve` 并返回配对 URL）或 **SSH**（配方返回连接详情，由 Orca 去拨号）。
 
-![Settings → Experimental → Cloud VM——启用该技能，然后让智能体为仓库配置一个配方。](/ways-to-run-per-workspace-env.png)
+![Settings → Experimental → Cloud VM——启用该技能，然后让智能体为仓库配置一个配方。](/docs/ways-to-run-per-workspace-env.png)
 
 Settings → Experimental → Cloud VM——启用该技能，然后让智能体为仓库配置一个配方。
 

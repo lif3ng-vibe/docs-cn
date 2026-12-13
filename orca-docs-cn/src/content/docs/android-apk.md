@@ -1,7 +1,7 @@
 ---
 title: "Android APK"
 description: "在 Android 上下载并安装 Orca 移动版。"
-source: "https://www.onorca.dev/docs/android-apk"
+source: "https://orca.dev/docs/android-apk"
 ---
 
 ## 安装 Orca 移动版

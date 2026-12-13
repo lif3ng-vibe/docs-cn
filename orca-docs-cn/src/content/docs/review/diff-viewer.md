@@ -1,7 +1,7 @@
 ---
 title: "Diff 查看器"
 description: "在 Orca 的 Diff 查看器中评审 AI 生成的代码，支持合并 diff、图片对比、HTML 预览、空白字符标记以及可折叠的未变更区域。"
-source: "https://www.onorca.dev/docs/review/diff-viewer"
+source: "https://orca.dev/docs/review/diff-viewer"
 ---
 
 Orca 的 Diff 查看器为认真评审 AI 生成的代码而设计——不是扫一眼了事。每个 worktree 都内置了相对其起始引用（start-from ref）的 diff。

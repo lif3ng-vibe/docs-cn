@@ -1,7 +1,7 @@
 ---
 title: "快速打开与跳转面板"
 description: "Cmd-J 跨 worktree、最近记录和标签页的范围跳转。"
-source: "https://www.onorca.dev/docs/model/quick-open"
+source: "https://orca.dev/docs/model/quick-open"
 ---
 
 一旦 worktree 多到一屏放不下，导航就成了瓶颈。Orca 内置两个键盘优先的导航工具。

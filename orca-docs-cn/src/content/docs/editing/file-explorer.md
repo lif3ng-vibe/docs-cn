@@ -1,7 +1,7 @@
 ---
 title: "文件浏览器与外部拖放"
 description: "浏览本地、SSH 和 sparse-checkout worktree，实时追踪文件、按 git 状态着色、拖放上传与快速文件夹搜索。"
-source: "https://www.onorca.dev/docs/editing/file-explorer"
+source: "https://orca.dev/docs/editing/file-explorer"
 ---
 
 文件浏览器位于每个工作区右侧面板的 **Files** 之下。它实时追踪磁盘上的文件——创建、重命名、删除和移动都映射为文件系统操作，因此外部变更（比如来自智能体的）会即时出现。目录列表先排目录再排文件，采用**自然（数字感知）名称排序**——`9`、`99`、`100` 而不是字典序的 `100`、`99`。同一排序也适用于 SSH、远程运行时、Source Control 树节点、文件夹选择器和移动端文件树。

@@ -1,7 +1,7 @@
 ---
 title: "设计模式"
 description: "设计模式——点击页面元素，直接把 DOM、计算样式与截图送进智能体对话。"
-source: "https://www.onorca.dev/docs/browser/design-mode"
+source: "https://orca.dev/docs/browser/design-mode"
 ---
 
 $undefined

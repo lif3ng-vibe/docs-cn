@@ -1,7 +1,7 @@
 ---
 title: "智能体休眠"
 description: "让 Orca 在闲置一定时间后暂停后台智能体终端，并在你回来时自动恢复同一会话。"
-source: "https://www.onorca.dev/docs/agents/hibernation"
+source: "https://orca.dev/docs/agents/hibernation"
 ---
 
 同时开着几十个 worktree 时，闲置的智能体会不断累积——每一个都是一个在内存中托着模型会话的活跃 PTY。智能体休眠让 Orca 在终端完成且长时间无人触碰后悄悄停掉它们，等你切回该智能体的标签页时再恢复同一会话。

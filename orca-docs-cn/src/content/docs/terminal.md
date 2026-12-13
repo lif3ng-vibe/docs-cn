@@ -1,7 +1,7 @@
 ---
 title: "终端"
 description: "终端——基于 xterm.js，为 AI 智能体工作流调校，支持主题导入、OSC 52、原生按键绑定与快速命令。"
-source: "https://www.onorca.dev/docs/terminal"
+source: "https://orca.dev/docs/terminal"
 ---
 
 Orca 的终端与 VS Code 使用的一样，都基于 xterm.js，外加一些为 AI 智能体工作流调校的功能。

@@ -1,7 +1,7 @@
 ---
 title: "通知"
 description: "通知与收件箱——智能体完成提醒、常驻铃铛与自定义提示音。"
-source: "https://www.onorca.dev/docs/notifications"
+source: "https://orca.dev/docs/notifications"
 ---
 
 $undefined

@@ -1,7 +1,7 @@
 ---
 title: "Worktree 检查点"
 description: "Worktree 检查点——用 worktree 评论字段记录进度快照。"
-source: "https://www.onorca.dev/docs/cli/worktree-checkpoints"
+source: "https://orca.dev/docs/cli/worktree-checkpoints"
 ---
 
 $undefined

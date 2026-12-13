@@ -1,7 +1,7 @@
 ---
 title: "富文本 Markdown 编辑器"
 description: "用 Orca 的富文本所见即所得编辑器编辑 Markdown，支持斜杠菜单、GitHub callout、表格、wiki 链接、评审标注与 artifact 分享。"
-source: "https://www.onorca.dev/docs/editing/markdown"
+source: "https://orca.dev/docs/editing/markdown"
 ---
 
 Markdown 文件默认在富文本编辑器中打开——斜杠菜单、工具栏、图片和代码的行内预览、内链自动补全。可在 Settings 中选择你的默认 Markdown 视图，或右键点击视图切换器来设置。随时可用 `Cmd-Shift-M` 切换到原始 Monaco。

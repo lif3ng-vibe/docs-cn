@@ -1,7 +1,7 @@
 ---
 title: "编排"
 description: "用 Run、任务、受监督的工作者、消息与决策门协调多个智能体。"
-source: "https://www.onorca.dev/docs/cli/orchestration"
+source: "https://orca.dev/docs/cli/orchestration"
 ---
 
 编排是 Orca 的结构化多智能体层：**Run**（命名空间 + 协调者收件箱）、任务（Task）、调度（Dispatch）、受监督的工作者（worker）、消息与决策门（decision gate）。

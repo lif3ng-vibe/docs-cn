@@ -1,7 +1,7 @@
 ---
 title: "在 Orca 中使用 Cursor CLI"
 description: "在 Orca worktree 中运行 Cursor CLI——自动检测、实时智能体状态追踪、Chat UI 模型选择与套餐用量监控。"
-source: "https://www.onorca.dev/docs/agents/cursor-cli"
+source: "https://orca.dev/docs/agents/cursor-cli"
 ---
 
 Cursor CLI 是 Cursor 的命令行智能体。Orca 以一等支持运行它——可从下拉框启动、完整的 OSC 状态检测，退出后还有重启微标。

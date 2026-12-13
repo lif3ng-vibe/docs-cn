@@ -1,7 +1,7 @@
 ---
 title: "隐私与遥测"
 description: "打包版 Orca 桌面构建中的可选产品使用遥测：它排除什么，以及如何退出。"
-source: "https://www.onorca.dev/docs/telemetry"
+source: "https://orca.dev/docs/telemetry"
 ---
 
 本页说明打包版 Orca 桌面构建中的可选产品使用遥测（telemetry）、它排除的内容，以及如何退出。账号、移动连接、通知与其他在线功能有各自独立的数据流，在下文与我们的[隐私政策](https://orca.dev/privacy)中分别说明。

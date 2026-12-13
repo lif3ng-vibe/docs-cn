@@ -1,7 +1,7 @@
 ---
 title: "SSH"
 description: "SSH worktree——通过 SSH 在远程机器上运行智能体，编辑器与 Diff 留在本地。"
-source: "https://www.onorca.dev/docs/ssh"
+source: "https://orca.dev/docs/ssh"
 ---
 
 $undefined
