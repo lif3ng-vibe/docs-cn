@@ -7,6 +7,7 @@
 # 全部失败 → 页面渲染 404 插画 / 布局塌陷 / 软导航弹根。所以 export 后必须
 # 健康校验（抽检 data-current-path），不健康自动重试。
 set -e
+set -o pipefail
 cd "$(dirname "$0")"
 
 OUT=dist-tmp
@@ -17,10 +18,13 @@ echo "   dist/ 是入库部署产物（deploy-pages.yml 纯拷贝上线），只
 echo "   顶替并清理备份；若构建失败，旧产物保留在备份名下，mv 回 dist 即可复原。"
 DIST_PREV=""
 if [ -d dist ]; then
-  DIST_PREV="dist.prev-$$"
+  # 备份必须落在项目目录之外：mintlify export 会把项目根下未忽略的目录整个扫进导出
+  # （dist.prev-* 嵌入产物实录 2026-12-13：根页被烘到 50MB、155 页 = 83 真品 + 72 嵌套）
+  DIST_PREV="$(mktemp -d)/dist.prev-$$"
   mv dist "$DIST_PREV"
-  echo "   dist/ -> $DIST_PREV"
+  echo "   dist/ -> $DIST_PREV（项目目录外）"
 fi
+trap '[ -n "$DIST_PREV" ] && [ ! -d dist ] && echo "提示：构建未完成，旧产物备份在 $DIST_PREV（复原：mv 回 ollama-docs-cn/dist）"' EXIT
 echo "== 1/4 export + 完整性校验（云渲染偶发坏轮；判据=页数+关键页文件存在，水合健康由浏览器冒烟验证）"
 for attempt in 1 2 3; do
   rm -rf "$OUT" 2>/dev/null || true
@@ -28,7 +32,7 @@ for attempt in 1 2 3; do
   npx mintlify export --disable-openapi 2>&1 | tail -1
   (cd "$OUT" && unzip -qo ../export.zip -x "export.zip" "Start Docs.bat" "Start Docs.command" "serve.js")
   # 导出包会混入项目内非内容文件（如上轮残留），解包后剔除，保证页数统计只数新产物
-  rm -rf "$OUT/dist" "$OUT/node_modules" "$OUT/rebuild.sh" "$OUT/scripts" "$OUT/package.json" "$OUT/package-lock.json" "$OUT/.translation-state" 2>/dev/null || true
+  rm -rf "$OUT/dist" "$OUT"/dist.prev-* "$OUT/node_modules" "$OUT/rebuild.sh" "$OUT/scripts" "$OUT/theme-src" "$OUT/_mintlify-assets" "$OUT/docs.json" "$OUT/README.md" "$OUT/GLOSSARY.md" "$OUT/api.md" "$OUT/package.json" "$OUT/package-lock.json" "$OUT/.translation-state" 2>/dev/null || true
   # 云渲染偶发把 index 命名的页面嵌套导出为 <dir>/index/index.html（integrations/index 实录）。
   # 归一化：目标位已有 index.html 则删冗余副本，否则上移一层；空壳目录清理
   find "$OUT" -path '*/index/index.html' | while read -r f; do
@@ -42,22 +46,38 @@ for attempt in 1 2 3; do
   for f in quickstart/index.html cli/index.html api/introduction/index.html integrations/index.html; do
     [ -f "$OUT/$f" ] && ok=$((ok+1))
   done
-  if [ "$pages" -ge 72 ] && [ "$ok" -ge 4 ]; then
-    echo "  export 完整（$pages 页，关键页 $ok/4）"
+  # 根页尺寸哨兵：自嵌套污染轮会把页面烘到数十 MB（正常 <2MB），>5MB 判污染轮重试
+  rootsize=$(wc -c < "$OUT/index.html" 2>/dev/null || echo 99999999)
+  if [ "$pages" -ge 72 ] && [ "$ok" -ge 4 ] && [ "$rootsize" -lt 5242880 ]; then
+    echo "  export 完整（$pages 页，关键页 $ok/4，根页 $rootsize 字节）"
     break
   fi
-  echo "  ⚠ export 不完整（$pages 页 / 关键页 $ok/4），重试 $attempt/2"
+  echo "  ⚠ export 不完整或污染（$pages 页 / 关键页 $ok/4 / 根页 $rootsize 字节），重试 $attempt/2"
   [ "$attempt" = 3 ] && { echo "连续 3 轮不完整，保留最后产物供检查，退出"; exit 1; }
 done
 
 echo "== 2/4 inject-theme（theme.css/搜索弹层/图标资产/lang=zh-CN/sitemap/llms.txt）"
-node scripts/inject-theme.mjs "$OUT" | tail -1
+# Windows 实测：AV/索引服务对新写文件偶发瞬态共享冲突（errno -4094 UNKNOWN），
+# 脚本各步幂等（已处理页空转），失败重试即可穿越；连续失败再放弃
+inject_ok=0
+for a in 1 2 3 4 5; do
+  if node scripts/inject-theme.mjs "$OUT" | tail -1; then inject_ok=1; break; fi
+  echo "  ⚠ inject 第 $a/5 次失败（Windows 瞬态文件锁），重试"
+  sleep 2
+done
+[ "$inject_ok" = 1 ] || { echo "inject 连续 5 次失败，退出"; exit 1; }
 
 echo "== 3/4 pagefind（html 已是 zh-CN，自动 zh 索引；force-language 保险）"
 npx pagefind --site "$OUT" --force-language zh 2>&1 | grep -E 'Discovered|Indexed [0-9]+ pages'
 
 echo "== 4/4 prefix-dist（HTML 属性 + flight 修补 + canonical/og）"
-node scripts/prefix-dist.mjs "$OUT" | tail -1
+prefix_ok=0
+for a in 1 2 3 4 5; do
+  if node scripts/prefix-dist.mjs "$OUT" | tail -1; then prefix_ok=1; break; fi
+  echo "  ⚠ prefix 第 $a/5 次失败（Windows 瞬态文件锁），重试"
+  sleep 2
+done
+[ "$prefix_ok" = 1 ] || { echo "prefix 连续 5 次失败，退出"; exit 1; }
 
 rm -rf dist 2>/dev/null || true
 if [ ! -d dist ] && mv "$OUT" dist 2>/dev/null; then

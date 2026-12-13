@@ -14,6 +14,23 @@
 import { readdirSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 
+// Windows 实时杀毒对新写文件逐个追赶扫描，紧随其后的读写偶发瞬态冲突
+// （errno -4094 UNKNOWN / EBUSY / EACCES，实测 2026-12-13 issue #14）——
+// 单文件级短重试穿越；非瞬态错误原样抛出（与 inject-theme.mjs 同款）
+const TRANSIENT = new Set(['UNKNOWN', 'EBUSY', 'EACCES', 'EPERM', 'EMFILE', 'ENOENT']);
+const sleepSync = (ms) => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); };
+function retryIO(label, fn) {
+  for (let a = 1; ; a++) {
+    try {
+      return fn();
+    } catch (e) {
+      if (a >= 8 || !TRANSIENT.has(e.code)) throw e;
+      console.log(`[retry] ${label} 第 ${a}/8 次（${e.code}），1.2s 后重试`);
+      sleepSync(1200);
+    }
+  }
+}
+
 const ROOT = process.cwd();
 const DIST = join(ROOT, process.argv[2] || 'dist');
 const BASE = (process.env.DOCS_BASE || '/docs-cn/ollama').replace(/\/+$/, '');
@@ -177,12 +194,12 @@ function walk(dir) {
     if (e.isDirectory()) walk(p);
     else if (!/\.(html|js)$/.test(e.name)) continue;
     else {
-      const src = readFileSync(p, 'utf8');
+      const src = retryIO(`read ${p}`, () => readFileSync(p, 'utf8'));
       let out = src;
       // 顺序敏感：reRelLinks/reRelAssets 要在 reAttr 之前吃原始相对路径
       if (e.name.endsWith('.html')) out = reLocalUrl(reMintAssets(reFlight(reJs(reRelAssets(reAttr(reRelLinks(reSrcset(src))))))));
       else out = reJs(out);
-      if (out !== src) writeFileSync(p, out);
+      if (out !== src) retryIO(`write ${p}`, () => writeFileSync(p, out));
     }
   }
 }
