@@ -93,7 +93,7 @@ export default defineConfig({
 				{
 					label: 'Bot',
 					items: [
-						{ label: 'Bot 快速上手', slug: 'bots/index' },
+						{ label: 'Bot 快速上手', slug: 'bots' },
 						{ label: 'Bot 使用场景', slug: 'bots/use-cases' },
 						{ label: 'Bot 连接器', slug: 'bots/connectors' },
 						{ label: '导入 Bot', slug: 'bots/import' },
