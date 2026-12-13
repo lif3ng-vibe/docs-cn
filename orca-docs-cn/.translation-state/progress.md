@@ -22,7 +22,7 @@
 | B1 | 新分区 bots/ 全部（index、connectors、import、security、use-cases，含 4 张 webp 图入 public/docs/bots/） | 5 | ✅ 见下 |
 | B2 | agents/ 新页（antigravity、antigravity-accounts、hermes、mcp-servers） | 4 | ✅ 8794ea74 后一提交 |
 | B3 | model/ 新页 3 页 + 杂项新页 3 页（managed-configuration、migrate-from-conductor、wsl-hosts；raw=生成端点不译，7→6） | 6 | ✅ |
-| B4 | 已译 57 页漂移定量：53 页有漂移（4 页零漂移不动；remote-worktrees 仅 emphasis 标记跳过）→ B4a 5 页 + 中漂移 37 页 ✅ + 重漂移 6 页（子代理并行中：remote-servers/mobile/ssh 与 cli/reference/settings/native-chat） | 48 | 进行中 |
+| B4 | 已译 57 页漂移定量：53 页有漂移（4 页零漂移不动；remote-worktrees 仅 emphasis 标记跳过）→ B4a 5 页 + 中漂移 37 页 ✅ + 重漂移 6 页：remote-servers/mobile/ssh/settings ✅，余 cli/reference 与 native-chat（子代理进行中） | 48 | 进行中 |
 | B5 | 工程收尾：sidebar 加 Bot 分区与新页 ✅、域名迁 orca.dev（57 页 frontmatter+README）✅、GLOSSARY 补新术语 ✅、ways-to-run 遗留 404 图修复 ✅、带 base 构建演练+锚点全检 ⬜（等 6 重漂移页完成后） | — | 进行中 |
 
 ## 下一步（RESUME=1，/reply A 已确认）
