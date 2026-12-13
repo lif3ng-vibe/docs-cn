@@ -39,7 +39,7 @@ for attempt in 1 2 3; do
   npx mintlify export --disable-openapi 2>&1 | tail -1
   (cd "$OUT" && unzip -qo ../export.zip -x "export.zip" "Start Docs.bat" "Start Docs.command" "serve.js")
   # 导出包会混入项目内非内容文件（如上轮残留），解包后剔除，保证页数统计只数新产物
-  rm -rf "$OUT/dist" "$OUT"/dist.prev-* "$OUT/node_modules" "$OUT/rebuild.sh" "$OUT/scripts" "$OUT/theme-src" "$OUT/_mintlify-assets" "$OUT/docs.json" "$OUT/README.md" "$OUT/GLOSSARY.md" "$OUT/api.md" "$OUT/package.json" "$OUT/package-lock.json" "$OUT/.translation-state" 2>/dev/null || true
+  rm -rf "$OUT/dist" "$OUT"/dist.prev-* "$OUT/node_modules" "$OUT/rebuild.sh" "$OUT/scripts" "$OUT/theme-src" "$OUT/_mintlify-assets" "$OUT/docs.json" "$OUT/README.md" "$OUT/GLOSSARY.md" "$OUT/api.md" "$OUT/package.json" "$OUT/package-lock.json" "$OUT/.translation-state" "$OUT/tools" "$OUT/.gitignore" "$OUT/development.md" "$OUT/examples.md" "$OUT/template.mdx" 2>/dev/null || true
   # 云渲染偶发把 index 命名的页面嵌套导出为 <dir>/index/index.html（integrations/index 实录）。
   # 归一化：目标位已有 index.html 则删冗余副本，否则上移一层；空壳目录清理
   find "$OUT" -path '*/index/index.html' | while read -r f; do
