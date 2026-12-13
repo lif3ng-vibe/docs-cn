@@ -2,7 +2,7 @@
 
 - 站点：orca（`orca-docs-cn/`，Astro Starlight，57 页）
 - 分支：translate/orca；上线方式：auto
-- 状态：**paused:needs-input**（2026-12-13，口径确认等 /reply）
+- 状态：**running**（2026-12-13，用户 /reply A 确认 B1–B5，执行中）
 
 ## 本轮已完成（RESUME=0 探测阶段）
 
@@ -19,18 +19,26 @@
 
 | 批 | 内容 | 页数 | 状态 |
 |---|---|---|---|
-| B1 | 新分区 bots/ 全部 | 5 | ⬜ |
+| B1 | 新分区 bots/ 全部（index、connectors、import、security、use-cases，含 4 张 webp 图入 public/docs/bots/） | 5 | ✅ 见下 |
 | B2 | agents/ 新页（antigravity、antigravity-accounts、hermes、mcp-servers） | 4 | ⬜ |
 | B3 | model/ 新页 + 杂项新页 | 7 | ⬜ |
 | B4 | 已译 57 页重建 diff → 有实质变更页增量翻译 | 待定量 | ⬜ |
 | B5 | 工程收尾：sidebar 加 bots 分区与新页、source/README 域名改 orca.dev、GLOSSARY 补新术语、带 base 构建演练 | — | ⬜ |
 
-## 下一步（RESUME=1）
+## 下一步（RESUME=1，/reply A 已确认）
 
-1. 读 issue #13 线程回复（=指令，逐条落实；若选 C 则 STATUS=done、不译页）
-2. 按确认的批方案执行；抓取口径：`curl https://orca.dev/docs/<slug>` → 从 Next.js RSC payload 提取正文重建 md（首轮翻译同法），术语沿用 `GLOSSARY.md`
-3. 每批 commit + `git push origin HEAD` + 回帖一行进度；B4 先建 diff 定量清单再译
-4. 全部批次后 progress.md 与 git log 对齐（不留 ⬜）→ STATUS=done；基线推进由 workflow 收尾步负责
+1. ✅ 已读 issue #13 线程：用户 `/reply A`——按线上站增量同步执行 B1–B5
+2. 抓取口径**升级**：上游已把文档站源码开源进仓库 `docs/site/content/docs/*.mdx`（fumadocs，与线上站同源，已用 install 页漂移验证一致）→ 直接用上游 mdx 为翻译源，不再抓 RSC；站点 slug=文件相对路径，1:1 映射
+3. 组件适配口径：`Callout` → `> **标题** 正文`（沿用现有 23 页先例）；`ImagePlaceholder` → `![caption 译文](/docs/<path>)`，静态图下载入 `public/docs/`（CI sed 会补 base）；视频不嵌入（沿用首轮先例）；内链去 `/docs` 前缀（CN 惯例）；跨页锚点用 github-slugger 实算中文标题
+4. 每批 commit + `git push origin HEAD` + 回帖一行进度；B4 先建 diff 定量清单再译（方法：docs/site 首次入库 6aba202d5e=2026-08-30 的 mdx vs 当前 mdx 精确英英 diff，辅以结构指纹兜底 08-19→08-30 窗口）
+5. 全部批次后 progress.md 与 git log 对齐（不留 ⬜）→ STATUS=done；基线推进由 workflow 收尾步负责
+
+## B1 已完成（2026-12-13）
+
+- 新增 `src/content/docs/bots/`：index（Bot 快速上手）、connectors（Bot 连接器）、import（导入 Bot）、security（Bot 安全）、use-cases（Bot 使用场景），共 5 页
+- 图片：public/docs/bots/{needs-you,triggers,use-cases-hero,open-in-orca}.webp（orca.dev 原图，共 276KB）
+- 跨页锚点已实算：index→security#权限；connectors→security#orca-强制什么bot-被如何告知、#密钥；security→connectors#bot-以谁的身份行动；use-cases→index#让它按计划运行、security#orca-强制什么bot-被如何告知、connectors#webhooks
+- 未入：sidebar bots 分区（按批方案归 B5）；`raw` 页确认为上游自动生成的全站 raw markdown 端点（非真实页面），无需翻译，B3 少 1 页
 
 ## 备注
 
