@@ -30,10 +30,10 @@
     "repo": "https://github.com/stablyai/orca",
     "meta": {
       "stack": "Starlight",
-      "snap": "2026-08-19",
-      "translatedAt": "2026-08-19",
-      "updatedAt": "2026-08-19",
-      "upstreamSha": "7fa23438f47c5d99990f8ffaebc7729fab851cb7"
+      "snap": "2026-12-13",
+      "translatedAt": "2026-12-13",
+      "updatedAt": "2026-12-13",
+      "upstreamSha": "8f08ab945d29b53a81daa00ac4e9144989e88853"
     }
   },
   {
