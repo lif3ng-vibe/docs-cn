@@ -11,9 +11,10 @@
 
 | 批 | 内容 | 状态 | commit |
 |---|---|---|---|
-| S1 | changed 页 8 个增量修订 + api.md/development.md 英文 verbatim 同步 + openapi.yaml（ChatStreamEvent 7 字段 + ShowResponse licenses）+ api/show.mdx licenses 行 | ✅ | （S3 收官回填） |
-| S2 | added 页 11 个新译（capabilities/audio + cloud×5 + teams×5）+ docs.json 导航接线 | ✅ | （S3 收官回填） |
-| S3 | rebuild.sh 全链重建 + 带前缀构建演练 + verify-anchors-cn + 残留/粗体检查 + progress.md 终态 + STATUS=done | ⬜ | - |
+| S1 | changed 页 8 个增量修订 + api.md/development.md 英文 verbatim 同步 + openapi.yaml（ChatStreamEvent 7 字段 + ShowResponse licenses）+ api/show.mdx licenses 行 | ✅ | 5be2a343 |
+| S2 | added 页 11 个新译（capabilities/audio + cloud×5 + teams×5）+ docs.json 导航接线 | ✅ | e07ac8f1 |
+| S3a | 构建排障 + rebuild.sh 加固（自嵌套防护/嵌套归一化/安全暂移）+ verify-hydration 判据校准 + 误删 dist/ 恢复 | ✅ | 17b32665 + df40ad3a + 本检查点 |
+| S3b | 健康轮重建 + dist/ 入库（**必须本地环境**，CI 机房系统性坏轮）+ 锚点/残留终检 + progress 终态 + STATUS=done | ⏸ paused:needs-input（等用户本地重建） | - |
 
 ## 清单对账（页级）
 
@@ -51,12 +52,19 @@ S2：新增 11 页翻译 + docs.json 导航接线；随后 S3 重建与校验。
 - 跨页锚点按 dist 实证中文 slug：/capabilities/decision#使用云端模型、/quickstart#在本地运行模型、/faq#如何禁用-ollama-的云端功能（显式英文锚点）、/api/openai-compatibility#v1audiotranscriptions（ASCII 同形）、/teams/members#更改角色、/faq#如何管理-ollama-服务器可排队的最大请求数
 - 校验：docs.json 引用完整性 OK（missing=[]）；check-bold-literal 扫的是 dist（S3 重建后复跑）
 
-## 下一步
+## 下一步（等用户本地重建，/reply 或 /continue 后收官）
 
-S3 重建进行中（b3wh53c0l）。
+1. `git fetch origin && git checkout translate/ollama && git pull`
+2. `cd ollama-docs-cn && bash rebuild.sh`（新 dist 自动顶替入库位；步骤 0 只暂移不删除）
+3. 水合判据：本地起静态服务映射 /docs-cn/ollama → dist 后 `node scripts/verify-hydration.mjs <base>`，判据 mainW≥800 且 h1 中文（判据已按线上健康产物校准，maple 主题 1920 视口无 aside 属正常）
+4. `git add ollama-docs-cn/dist && git commit -m "sync(ollama): S3b 本地健康轮 dist 产物入库" && git push origin translate/ollama`
+5. 之后 /continue 或新 run：锚点终检（verify-anchors-cn，DOCS_BASE=/docs-cn/ollama）+ 粗体残留复跑 + progress 终态 + STATUS=done + 收官回帖
 
-## S3 构建排障实录（2026-12-13）
+## S3a 构建排障实录（2026-12-13，含被证伪的假设）
 
-1. **导出自嵌套**：上轮构建留下的 `dist/` 未清理 → mintlify export 把整个旧 dist 打进 export.zip（157 页 = 新 84 + 旧 73）。修法：rebuild.sh 增加步骤 0 预清理 dist/，解包后剔除混入的非内容文件（dist/scripts/rebuild.sh/package*.json）。
-2. **「概览」sidebar 撞车丢页**：本地 mintlify CLI 4.2.994 导出在 sidebar 标签「概览」×3（integrations/index 的 title=概览 + 新 cloud/teams 的 sidebarTitle=概览）时，确定性丢弃 integrations/index.html（5 轮导出均缺，3/4 关键页）。integrations/index.mdx 不在同步清单不可动 → 改新页 sidebarTitle：cloud.mdx=云端、teams.mdx=团队（与上游 Overview 语义偏差已记录，本地渲染器约束所致）。
-3. 期望重建终态：84 页、4/4 关键页。
+1. **导出自嵌套（已证实，已修）**：工作树里存在 dist/ 时，mintlify export 把整个旧 dist 打进 export.zip（157 页 = 新 84 + 旧 73；11 月原始源码 worktree 导出同样 146 页）。rebuild.sh 修复：导出前 mv 暂移 dist/（**不删除**——dist/ 是入库部署产物，deploy-pages.yml 纯拷贝上线），成功后新产物顶替并清备份；解包后剔除混入的非内容文件。
+2. **integrations/index 嵌套丢失（坏轮形态，非内容问题）**：坏轮轮次里 integrations/index.mdx 被导到 `integrations/index/index.html` 而非 `integrations/index.html`。rebuild.sh 已加归一化（上移一层/删冗余）。11 月原始源码在 CI 机房导出同样塌陷 → 与内容无关。
+3. **「概览」sidebar 撞车假设（已证伪，已回退）**：曾把新页 sidebarTitle 改为 云端/团队 试消除 integrations/index（title=概览）丢失；原始源码对照实验证明丢失系坏轮所致（上游线上 3×Overview 共存正常），sidebarTitle 已恢复上游 Overview 语义（概览）。
+4. **CI 机房系统性坏轮（根因，环境性）**：本轮 9+ 轮导出（含 11 月原始源码对照轮）水合全部塌陷（mainW≈185，aside 缺失）；线上 11 月健康产物同判据 mainW=1616。与 deploy-pages.yml 记载一致（CI 机房实测 6/6 坏轮，本地环境同源码可出健康轮）→ 健康轮必须本地构建，见「下一步」。
+5. **事故与修复**：排障期间的 step-0 `rm -rf dist` 误删了 tracked 入库产物（1156 文件），df40ad3a 已从 master 完整恢复；rebuild.sh 已改为暂移语义防复发。
+6. **verify-hydration 判据校准**：旧判据（aside 存在）对线上健康产物也 fail（maple 主题 1920 视口无 aside），新判据 = mainW≥800 且 h1 中文，坏轮（185）仍被正确拦截。
