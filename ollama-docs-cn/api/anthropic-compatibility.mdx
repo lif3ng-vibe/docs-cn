@@ -31,7 +31,7 @@ curl https://ollama.com/v1/messages \
   }'
 ```
 
-从 `content` 中读取文本块。云端端点要求 `Authorization: Bearer`；不接受仅使用 `x-api-key`。
+从 `content` 中读取文本块。你也可以在 `x-api-key` 请求头中携带 Ollama API 密钥，有效的 `Authorization` 凭据优先。若该请求头缺失或为空、或凭据无效，Ollama 会尝试 `x-api-key`。
 
 兼容的模型支持消息、流式输出和函数调用。工具选择（tool-choice）控制、延迟工具（deferred tools）与托管网页搜索尚未完整支持。
 
@@ -293,7 +293,7 @@ Ollama Launch 与[直连云端配置](/integrations/claude-code#connect-directly
   - [x] 图片 `content`（base64）
   - [x] 内容块数组
   - [x] `tool_use` 块
-  - [x] `tool_result` 块
+  - [x] `tool_result` 块（包括来自客户端工具搜索的 `tool_reference` 块）
   - [x] `thinking` 块
 - [x] `system`（字符串或数组）
 - [x] `stream`
@@ -302,6 +302,7 @@ Ollama Launch 与[直连云端配置](/integrations/claude-code#connect-directly
 - [x] `top_k`
 - [x] `stop_sequences`
 - [x] `tools`
+  - [x] `defer_loading`（延迟工具仅在 `tool_reference` 加载后才会提供给模型）
 - [x] `thinking`
 - [x] `output_config`
   - [x] `effort`（模型自定义名称）
@@ -329,7 +330,7 @@ Ollama Launch 与[直连云端配置](/integrations/claude-code#connect-directly
 - [x] `ping`
 - [x] `error`
 
-使用 `/api/show` 可查询模型支持的思考取值及默认值。`thinking.type: "enabled"` 与 `"disabled"` 作为显式的开/关控制。当模型使用其元数据来解析命名档位时，受支持的 `output_config.effort` 名称会精确生效，不受支持的名称则回退到模型默认值。没有元数据的模型保持现有兼容行为：去除首尾空格并将档位名转为小写，且将 `"xhigh"` 映射为 `"high"`。
+使用 `/api/show` 可查询模型支持的思考取值及默认值。`thinking.type: "enabled"` 与 `"disabled"` 作为显式的开/关控制。无法关闭思考的模型在 `"disabled"` 时会使用其最低受支持档位。当模型使用其元数据来解析命名档位时，受支持的 `output_config.effort` 名称会精确生效，不受支持的名称则回退到模型默认值。没有元数据的模型保持现有兼容行为：去除首尾空格并将档位名转为小写，且将 `"xhigh"` 映射为 `"high"`。
 
 ## 模型
 
@@ -376,7 +377,7 @@ curl http://localhost:11434/v1/messages \
 
 ### 行为差异
 
-- 本地服务器不校验 API 密钥。直接云端推理需要有效的 Bearer 令牌。
+- 本地服务器不校验 API 密钥。直接云端推理需要有效的 Ollama API 密钥。
 - 托管端点会拒绝早于 `2023-06-01` 的 `anthropic-version` 值。请求中请使用 `2023-06-01`。
 - token 计数是基于底层模型分词器的近似值
 

@@ -1,0 +1,48 @@
+# ollama-docs-cn 增量同步进度（issue #14）
+
+- 模式：git 站页级增量同步（sync-changes.json，基线 c1db5f9 → 0befa6ed）
+- 页级口径：md/mdx；本批清单页级变更 24 = changed 13 + added 11，removed 页 0
+- 站点内不译口径（沿用项目 README）：根 README.md、cmd/bench/README.md、llama/compat/README.md（不在站点树）、docs/api.md、docs/development.md（上游内部文档，站点树内保留英文）、examples.md、template.mdx、tools/
+- docs.json：新增页导航接线（属 added 页交付的一部分）
+- openapi.yaml：站点项目已确证为翻译对象（人类可读字段 + gen-endpoint-mdx 端点页源），按既有口径同步增量字段并译新 description
+- 锚点约定：跨页链接用中文 slug（dist 实证）；`/faq#how-do-i-disable-ollama-cloud-features` 为显式英文锚点保留
+
+## 批次表
+
+| 批 | 内容 | 状态 | commit |
+|---|---|---|---|
+| S1 | changed 页 8 个增量修订 + api.md/development.md 英文 verbatim 同步 + openapi.yaml（ChatStreamEvent 7 字段 + ShowResponse licenses）+ api/show.mdx licenses 行 | ✅ | （S3 收官回填） |
+| S2 | added 页 11 个新译（capabilities/audio + cloud×5 + teams×5）+ docs.json 导航接线 | ⬜ | - |
+| S3 | rebuild.sh 全链重建 + 带前缀构建演练 + verify-anchors-cn + 残留/粗体检查 + progress.md 终态 + STATUS=done | ⬜ | - |
+
+## 清单对账（页级）
+
+- changed（站点页）：api/anthropic-compatibility、api/authentication、api/errors、api/openai-compatibility、capabilities/thinking、capabilities/web-search、cloud、faq —— S1
+- changed（站点树内不译，verbatim 同步英文）：api.md、development.md —— S1
+- changed（不在站点树，跳过）：根 README.md、cmd/bench/README.md、llama/compat/README.md
+- changed（非页级，仅参考）：docs.json（S2 接线用）、openapi.yaml（S1 按既有翻译口径同步）
+- added（站点页 11）：capabilities/audio、cloud/api、cloud/faq、cloud/model-lifecycle、cloud/models、cloud/usage、teams、teams/api-keys、teams/members、teams/settings、teams/usage —— S2
+- removed：页级 0（5 个 removed 均为 svg/patch/go 非页级文件，站点树无引用，无需清理）
+
+## 下一步
+
+S2：新增 11 页翻译 + docs.json 导航接线；随后 S3 重建与校验。
+
+## S1 落地明细
+
+- api/anthropic-compatibility.mdx：x-api-key 支持说明、tool_reference/defer_loading 支持项、disabled 思考回退、行为差异措辞（Ollama API 密钥）
+- api/authentication.mdx：x-api-key 兼容说明 + 消息 API 链接
+- api/openai-compatibility.mdx：GPT-OSS "none"→"low"（无法关闭思考）
+- capabilities/thinking.mdx：think=false 最低档位回退说明
+- capabilities/web-search.mdx：身份验证措辞
+- api/errors.mdx：状态码 401/402/403/413/503 + Retry-After/499/队列段；signin_url 与结构化错误对象段；流式补 done:true 与 SSE 段（保留「错误消息」标题供入站锚点）
+- cloud.mdx：按上游重构为概览 + CardGroup 分发页（sidebarTitle 概览）
+- faq.mdx：title/sidebarTitle → 本地常见问题 + description + 云端 FAQ 指引；新增预发布安装、MLX 会话缓存节；MAX_QUEUE 节重写；NUM_PARALLEL 条目重写
+- api/show.mdx：license 弃用说明 + licenses 行
+- openapi.yaml：ChatStreamEvent +7 字段（对齐 generate.mdx 既有措辞）、ShowResponse licenses + deprecated、/api/show example 增 licenses
+- api.md / development.md：上游英文 verbatim 同步（站点树内不译口径）
+- 校验：openapi.yaml 解析 OK；check-bold-literal 扫 73 页 CLEAN
+
+## S2 落地明细
+
+（待 S2 完成后回填）

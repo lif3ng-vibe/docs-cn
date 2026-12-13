@@ -16,7 +16,7 @@ title: "身份验证"
 export OLLAMA_API_KEY="your_api_key"
 ```
 
-请在 `Authorization: Bearer` 请求头中使用该 API 密钥。这也适用于托管的 Anthropic 兼容 `/v1/messages` 端点；仅使用 `x-api-key` 不受支持。
+请在 `Authorization: Bearer` 请求头中使用该 API 密钥。对于托管的 Anthropic 兼容[消息 API](/api/anthropic-compatibility)，你也可以在 `x-api-key` 请求头中携带密钥，有效的 `Authorization` 凭据优先。若该请求头缺失或为空、或凭据无效，Ollama 会尝试 `x-api-key`。
 
 ```shell
 curl https://ollama.com/api/chat \

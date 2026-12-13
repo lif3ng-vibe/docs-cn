@@ -8,10 +8,21 @@ title: "错误"
 
 - `200`：成功
 - `400`：错误请求（Bad Request，缺少参数、JSON 无效等）
+- `401`：未授权（Unauthorized，云端凭据缺失或无效）
+- `402`：需要付费（Payment Required，模型需要付费使用、所需用量额度已耗尽，或支付失败）
+- `403`：禁止访问（Forbidden，云端功能已禁用、账户被停用，或权限不足）
 - `404`：未找到（Not Found，模型不存在等）
-- `429`：请求过多（Too Many Requests，例如超出速率限制）
+- `413`：请求实体过大（Request Entity Too Large，请求或输入超出端点的大小限制）
+- `429`：请求过多（Too Many Requests，请求速率或用量限制超出）
 - `500`：服务器内部错误（Internal Server Error）
 - `502`：网关错误（Bad Gateway，例如无法连接到云端模型）
+- `503`：服务不可用（Service Unavailable，服务器过载或服务暂时不可用）
+
+本地服务器在请求于生成开始前被取消时，也可能返回非标准的 `499` 状态码。
+
+当 `429` 响应带有 `Retry-After` 请求头时，请等待指定的秒数再重试。[云端用量](/api/cloud-usage)与[余额](/api/balance)端点在超出自身请求速率限制时会返回该请求头。
+
+本地服务器在其请求队列已满时会返回 `503`。配置 `OLLAMA_MAX_QUEUE` 的方法参见[常见问题](/faq#如何管理-ollama-服务器可排队的最大请求数)。云端用量与余额查询在暂时不可用时也可能返回 `503`。
 
 ## 错误消息
 
@@ -22,6 +33,12 @@ title: "错误"
   "error": "the model failed to generate a response"
 }
 ```
+
+对于经由本地服务器的云端请求，`401` 响应可能包含 `signin_url`。打开该链接即可登录。API 密钥与其他登录方式参见[身份验证](/api/authentication)。
+
+[OpenAI 兼容](/api/openai-compatibility)与 [Anthropic 兼容](/api/anthropic-compatibility)端点通常返回结构化的错误对象，包含 `error.message`、`error.type` 等字段。例如，Anthropic 兼容错误会区分 `authentication_error`、`permission_error`、`rate_limit_error` 与 `overloaded_error`。
+
+本地云端代理的错误在进入兼容层处理之前发生时，可能返回不带 `error.message` 的 `error` 字符串。例如云端功能被禁用时的 `403`，以及代理无法连接 Ollama 云端时的 `502`。客户端请同时处理这两种格式。
 
 ## 流式输出期间发生的错误
 
@@ -34,3 +51,7 @@ title: "错误"
 {"model":"gemma4","created_at":"2025-10-26T17:21:21.231094Z","response":"can","done":false}
 {"error":"an error was encountered while running the model"}
 ```
+
+流也可能在没有错误对象的情况下结束。对于 `/api/chat` 与 `/api/generate`，未以 `done: true` 结束的流即是不完整的，即使 HTTP 状态为 `200` 也是如此。
+
+OpenAI 兼容与 Anthropic 兼容流使用服务器发送事件（`text/event-stream`）。请使用相应 API 的事件格式处理这些流中的错误。
