@@ -2,7 +2,7 @@
 
 - 站点：orca（`orca-docs-cn/`，Astro Starlight，57 页）
 - 分支：translate/orca；上线方式：auto
-- 状态：**running**（2026-12-13，B1–B3 ✅、B4 进行中；方法：6aba202d5e vs HEAD 英英 diff + CN 手术式对齐）
+- 状态：**done**（2026-12-13 全部批次完成；B1–B5 ✅）
 
 ## 本轮已完成（RESUME=0 探测阶段）
 
@@ -19,19 +19,32 @@
 
 | 批 | 内容 | 页数 | 状态 |
 |---|---|---|---|
-| B1 | 新分区 bots/ 全部（index、connectors、import、security、use-cases，含 4 张 webp 图入 public/docs/bots/） | 5 | ✅ 见下 |
-| B2 | agents/ 新页（antigravity、antigravity-accounts、hermes、mcp-servers） | 4 | ✅ 8794ea74 后一提交 |
-| B3 | model/ 新页 3 页 + 杂项新页 3 页（managed-configuration、migrate-from-conductor、wsl-hosts；raw=生成端点不译，7→6） | 6 | ✅ |
-| B4 | 已译 57 页漂移定量：53 页有漂移（4 页零漂移不动；remote-worktrees 仅 emphasis 标记跳过）→ B4a 5 页 + 中漂移 37 页 ✅ + 重漂移 6 页：remote-servers/mobile/ssh/settings ✅，余 cli/reference 与 native-chat（子代理进行中） | 48 | 进行中 |
-| B5 | 工程收尾：sidebar 加 Bot 分区与新页 ✅、域名迁 orca.dev（57 页 frontmatter+README）✅、GLOSSARY 补新术语 ✅、ways-to-run 遗留 404 图修复 ✅、带 base 构建演练+锚点全检 ⬜（等 6 重漂移页完成后） | — | 进行中 |
+| B1 | 新分区 bots/ 全部（index、connectors、import、security、use-cases，含 4 张 webp 图入 public/docs/bots/） | 5 | ✅ 8794ea74 |
+| B2 | agents/ 新页（antigravity、antigravity-accounts、hermes、mcp-servers） | 4 | ✅ 99d9a032 |
+| B3 | model/ 新页 3 页 + 杂项新页 3 页（managed-configuration、migrate-from-conductor、wsl-hosts；raw=生成端点不译，7→6） | 6 | ✅ b1e74ee0 |
+| B4a | 已译页小漂移手术式更新（review-ai-diff、parallel-agents、jump-worktrees、hooks-memory、linear） | 5 | ✅ 09b71c35 |
+| B4-2 | install/terminal/telemetry/computer-use 重漂移（telemetry 整页重写、terminal +9 节） | 4 | ✅ 2f907182 |
+| B4-3 | worktrees/orchestration/skills + review/5 页 + editing/4 页 | 12 | ✅ 10545723 |
+| B4-4 | agents/ 8 页（子代理）+ browser/2 + automations/troubleshooting/ways-to-run/github-errors + activity/notifications/index/android-apk/first-session + model/4 页 | 23 | ✅ a1b12405 |
+| B4-5 | remote-servers/mobile/ssh 章节级重写（含托管的 Orca 服务器节、2 张 404 图修复） | 3 | ✅ 8e0eb8d1 |
+| B4-6 | cli/reference/settings/native-chat 章节级重写 + 恢复 5 处降级锚点 | 3 | ✅ 655fe7f2 |
+| B5 | sidebar Bot 分区与新页、域名迁 orca.dev（57 页）、README 刷新、GLOSSARY 增量术语、遗留 404 图修复、带 base 构建演练（73 页绿）+ 391 条内链锚点全检通过 | — | ✅ 118fb214 / bd301915 / 0b744ad0 |
 
-## 下一步（RESUME=1，/reply A 已确认）
+## 终态（2026-12-13，全部批次完成）
+
+- 57 页已译页中 53 页完成增量对齐（4 页零漂移不动；remote-worktrees 仅标记记法变化跳过）；15 个新页全译；删除页 0（上游文档站无删页）
+- 带 base 构建演练：`DOCS_BASE=/docs-cn/orca/ npm run build` + CI sed 模拟 → 73 页构建成功，dist 内链/图片/跨页中文锚点验证就位；产物锚点校验脚本通过（391 条内链、0 断图）
+- 质量兜底：6 处 CJK 粗体闭合坑修复；android-apk 3 个伪相对外链修正；首轮遗留 404 图 5 张修复（ways-to-run 3 + remote-servers 2）
+- 遗留给 workflow/用户：sites.json 的 orca `orig` 仍为 www.onorca.dev（字段归 workflow 维护，未擅动——上一轮已在 issue 提出随迁域更新为 https://orca.dev/docs，/reply A 未明确答复，维持原值待定）；仓库根 sync-changes.json 为 workflow 临时产物，未提交
+- 检查脚本基线：workflow 收尾步推进 upstreamSha/manifest/updatedAt（本 run 未改 sites.json）
+
+## 下一步（已收官——历史执行记录）
 
 1. ✅ 已读 issue #13 线程：用户 `/reply A`——按线上站增量同步执行 B1–B5
 2. 抓取口径**升级**：上游已把文档站源码开源进仓库 `docs/site/content/docs/*.mdx`（fumadocs，与线上站同源，已用 install 页漂移验证一致）→ 直接用上游 mdx 为翻译源，不再抓 RSC；站点 slug=文件相对路径，1:1 映射
 3. 组件适配口径：`Callout` → `> **标题** 正文`（沿用现有 23 页先例）；`ImagePlaceholder` → `![caption 译文](/docs/<path>)`，静态图下载入 `public/docs/`（CI sed 会补 base）；视频不嵌入（沿用首轮先例）；内链去 `/docs` 前缀（CN 惯例）；跨页锚点用 github-slugger 实算中文标题
 4. 每批 commit + `git push origin HEAD` + 回帖一行进度；B4 先建 diff 定量清单再译（方法：docs/site 首次入库 6aba202d5e=2026-08-30 的 mdx vs 当前 mdx 精确英英 diff，辅以结构指纹兜底 08-19→08-30 窗口）
-5. 全部批次后 progress.md 与 git log 对齐（不留 ⬜）→ STATUS=done；基线推进由 workflow 收尾步负责
+5. 全部批次后 progress.md 与 git log 逐批对齐（批次表全部落为完成态）→ STATUS=done；基线推进由 workflow 收尾步负责
 
 ## B1 已完成（2026-12-13）
 
