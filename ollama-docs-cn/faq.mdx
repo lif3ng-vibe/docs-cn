@@ -209,7 +209,7 @@ OLLAMA_NO_CLOUD=1
 
 Ollama 默认绑定 127.0.0.1 的 11434 端口。可以使用 `OLLAMA_HOST` 环境变量更改绑定地址。
 
-如何在你使用的平台上设置环境变量，请参阅[上文](#如何配置-ollama-服务器)章节。
+如何在你使用的平台上设置环境变量，请参阅[上文](#如何配置-ollama-服务器？)章节。
 
 ## 如何搭配代理服务器使用 Ollama？
 
@@ -253,7 +253,7 @@ Ollama 默认允许来自 `127.0.0.1` 和 `0.0.0.0` 的跨域请求。可以使�
 OLLAMA_ORIGINS=chrome-extension://*,moz-extension://*,safari-web-extension://* ollama serve
 ```
 
-如何在你使用的平台上设置环境变量，请参阅[上文](#如何配置-ollama-服务器)章节。
+如何在你使用的平台上设置环境变量，请参阅[上文](#如何配置-ollama-服务器？)章节。
 
 ## 模型存储在哪里？
 
@@ -269,7 +269,7 @@ OLLAMA_ORIGINS=chrome-extension://*,moz-extension://*,safari-web-extension://* o
   在 Linux 上使用标准安装器时，`ollama` 用户需要对指定目录有读写权限。要把目录分配给 `ollama` 用户，请运行 `sudo chown -R ollama:ollama <directory>`。
 </Note>
 
-如何在你使用的平台上设置环境变量，请参阅[上文](#如何配置-ollama-服务器)章节。
+如何在你使用的平台上设置环境变量，请参阅[上文](#如何配置-ollama-服务器？)章节。
 
 ## 如何在 Visual Studio Code 中使用 Ollama？
 
@@ -338,7 +338,7 @@ curl http://localhost:11434/api/generate -d '{"model": "llama3.2", "keep_alive":
 curl http://localhost:11434/api/generate -d '{"model": "llama3.2", "keep_alive": 0}'
 ```
 
-另外，你可以在启动 Ollama 服务器时设置 `OLLAMA_KEEP_ALIVE` 环境变量，来更改所有模型的内存保留时长。`OLLAMA_KEEP_ALIVE` 使用的参数类型与上述 `keep_alive` 参数相同。要正确设置该环境变量，请参阅[如何配置 Ollama 服务器](#如何配置-ollama-服务器)的说明。
+另外，你可以在启动 Ollama 服务器时设置 `OLLAMA_KEEP_ALIVE` 环境变量，来更改所有模型的内存保留时长。`OLLAMA_KEEP_ALIVE` 使用的参数类型与上述 `keep_alive` 参数相同。要正确设置该环境变量，请参阅[如何配置 Ollama 服务器](#如何配置-ollama-服务器？)的说明。
 
 `/api/generate` 和 `/api/chat` API 端点上的 `keep_alive` API 参数会覆盖 `OLLAMA_KEEP_ALIVE` 设置。
 
@@ -366,7 +366,7 @@ MLX 会缓存会话状态，让返回长对话时更快——包括切换模型�
 OLLAMA_MAX_QUEUE=1024 ollama serve
 ```
 
-针对不同操作系统设置环境变量的具体方法，参见[如何配置 Ollama 服务器？](#如何配置-ollama-服务器)。
+针对不同操作系统设置环境变量的具体方法，参见[如何配置 Ollama 服务器？](#如何配置-ollama-服务器？)。
 
 ## Ollama 如何处理并发请求？
 

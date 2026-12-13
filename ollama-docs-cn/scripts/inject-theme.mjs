@@ -143,6 +143,8 @@ if (existsSync(fontDir)) {
 
 // 匿名导出不含 _mintlify/export-assets/（fontawesome 图标、google fonts css，
 // 线上由 CDN 供给）——从本地入库副本 _mintlify-assets/ 补齐，防图标 404。
+// 注意：该副本目录严禁放入 fonts.googleapis.com 的 CSS（含 404 错误页缓存）——
+// 渲染器字体打包器会误打包打坏水合，教训见 rebuild.sh 头注（2026-12-13）。
 const mintAssets = join(ROOT, '_mintlify-assets');
 let assetCount = 0;
 if (existsSync(mintAssets)) {

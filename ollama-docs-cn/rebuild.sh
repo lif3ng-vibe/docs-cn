@@ -6,6 +6,13 @@
 # data-current-path="/"（flight 全部失效），水合时客户端按 current-path 匹配
 # 全部失败 → 页面渲染 404 插画 / 布局塌陷 / 软导航弹根。所以 export 后必须
 # 健康校验（抽检 data-current-path），不健康自动重试。
+#
+# 资产缓存教训（2026-12-13 根因，实测定位）：_mintlify-assets/ 下严禁缓存
+# fonts.googleapis.com 的 CSS 副本——fonts.family=system-ui 在 Google Fonts 是 404，
+# 返回的错误页曾被当 CSS 缓存随项目入库；Mintlify 渲染器（12 月起）的字体打包器
+# 会扫描项目内字体资产并误打包该副本，flight 被打坏 → 水合塌陷（mainW 185），
+# 且逐字节确定性复现、跨 CLI 版本（4.2.994/4.3.167）、跨环境（本地/CI）。
+# 该缓存已删除；cloudfront 图标 SVG 副本实测无害保留。
 set -e
 set -o pipefail
 cd "$(dirname "$0")"
