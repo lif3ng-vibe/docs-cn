@@ -1,0 +1,71 @@
+---
+title: "云端模型生命周期"
+description: "查看 Ollama 云端模型即将退役与已退役的列表及推荐替代模型。"
+---
+
+随着新模型发布，Ollama 会不定期弃用并退役较旧的云端模型。依赖已退役模型的工具和应用必须改用其他模型。
+
+模型退役前会通知受影响的用户。云端模型退役不影响本地模型。
+
+## 即将退役
+
+目前没有已排期的云端模型退役。
+
+## 已退役
+
+<AccordionGroup>
+  <Accordion title="2026 年 9 月 25 日">
+    | 模型 | 推荐替代 |
+    | --- | --- |
+    | `qwen3.5:397b` | `glm-5.3` |
+    | `glm-5.1` | `glm-5.2` |
+    | `deepseek-v4-flash:0731` | `deepseek-v4.1-flash` |
+  </Accordion>
+
+  <Accordion title="2026 年 7 月 31 日">
+    | 模型 | 推荐替代 |
+    | --- | --- |
+    | `minimax-m2.5` | `minimax-m2.7` |
+    | `kimi-k2.5` | `kimi-k2.6` |
+  </Accordion>
+
+  <Accordion title="2026 年 7 月 15 日">
+    | 模型 | 推荐替代 |
+    | --- | --- |
+    | `deepseek-v3.1:671b` | `deepseek-v4-flash` |
+    | `deepseek-v3.2` | `deepseek-v4-flash` |
+    | `devstral-2:123b` | `mistral-large-3:675b` |
+    | `devstral-small-2:24b` | |
+    | `ministral-3:14b` | |
+    | `ministral-3:3b` | |
+    | `ministral-3:8b` | |
+    | `gemini-3-flash-preview` | `minimax-m3` |
+    | `gemma3:12b` | `gemma4:31b` |
+    | `gemma3:27b` | `gemma4:31b` |
+    | `gemma3:4b` | `gemma4:31b` |
+    | `glm-4.7` | `glm-5.2` |
+    | `glm-5` | `glm-5.2` |
+    | `minimax-m2.1` | `minimax-m3` |
+    | `qwen3-coder-next` | |
+    | `qwen3-coder:480b` | |
+  </Accordion>
+
+  <Accordion title="2026 年 6 月 30 日">
+    | 模型 | 推荐替代 |
+    | --- | --- |
+    | `rnj-1:8b` | |
+  </Accordion>
+
+  <Accordion title="2026 年 6 月 16 日">
+    | 模型 | 推荐替代 |
+    | --- | --- |
+    | `kimi-k2-thinking` | `kimi-k2.6` |
+    | `kimi-k2:1t` | `kimi-k2.6` |
+    | `minimax-m2` | `minimax-m3` |
+    | `glm-4.6` | |
+    | `qwen3-next:80b` | `qwen3.5` |
+    | `qwen3-vl:235b` | `qwen3.5` |
+    | `qwen3-vl:235b-instruct` | `qwen3.5` |
+    | `cogito-2.1:671b` | `deepseek-v4-flash` |
+  </Accordion>
+</AccordionGroup>

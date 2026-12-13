@@ -1,0 +1,44 @@
+---
+title: "创建 API 密钥"
+description: "创建 API 密钥，并对发往 Ollama 云端 API 的请求进行身份验证。"
+---
+
+创建 API 密钥后，即可通过 `https://ollama.com/api` 直接调用云端模型，无需在本地安装 Ollama。
+
+## 创建密钥
+
+1. 登录 [Ollama](https://ollama.com/signin)。
+2. 打开 [API 密钥](https://ollama.com/settings/keys)页面。
+3. 创建密钥并复制。之后每次请求都会把它作为 bearer 令牌使用。
+
+在 Bash 或 Zsh 中把密钥设为环境变量：
+
+```shell
+export OLLAMA_API_KEY="your_api_key"
+```
+
+不要把 API 密钥放进浏览器端代码或版本控制。
+
+## 发送请求
+
+```shell
+curl https://ollama.com/api/chat \
+  -H "Authorization: Bearer $OLLAMA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemma4:31b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Say hello in one sentence."
+      }
+    ],
+    "stream": false
+  }'
+```
+
+从 `message.content` 读取回答。
+
+对于分类、是非问题与打分，可使用同一个 API 密钥调用 `https://ollama.com/v1/systemone` 上的 System One。示例参见 [System One 云端示例](/capabilities/decision#使用云端模型)。
+
+你也可以使用 [OpenAI](/api/openai-compatibility) 或 [Anthropic](/api/anthropic-compatibility) 客户端，两者各自只支持原 API 的一个子集。端点 schema 与响应字段参见 [API 参考](/api/introduction)。

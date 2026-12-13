@@ -1,0 +1,67 @@
+---
+title: "音频"
+description: "使用支持音频输入的模型将音频文件转录为文本。"
+---
+
+音频模型可以把 WAV 文件中的语音转成文字稿。
+
+## 快速开始
+
+先[安装 Ollama](/quickstart)，然后下载支持音频输入的 Gemma 4 E2B：
+
+```shell
+ollama pull gemma4:e2b
+```
+
+在终端里转录一段录音。把 `./audio.wav` 替换为你的 WAV 文件路径：
+
+```shell
+ollama run gemma4:e2b --think=false ./audio.wav "Transcribe the audio exactly as spoken. Output only the spoken words."
+```
+
+## 通过 API 转录音频
+
+把 WAV 文件上传到 OpenAI 兼容的 `/v1/audio/transcriptions` 端点。下面的示例会从当前目录读取 `audio.wav` 并输出文字稿。
+
+<Tabs>
+  <Tab title="cURL">
+    ```shell
+    curl http://localhost:11434/v1/audio/transcriptions \
+      -F "model=gemma4:e2b" \
+      -F "file=@audio.wav" \
+      -F "response_format=text"
+    ```
+  </Tab>
+  <Tab title="Python">
+    ```python
+    from openai import OpenAI
+
+    client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+
+    with open("audio.wav", "rb") as audio:
+        transcript = client.audio.transcriptions.create(
+            model="gemma4:e2b",
+            file=audio,
+        )
+
+    print(transcript.text)
+    ```
+  </Tab>
+  <Tab title="JavaScript">
+    ```javascript
+    import fs from 'node:fs'
+    import OpenAI from 'openai'
+
+    const openai = new OpenAI({ baseURL: 'http://localhost:11434/v1', apiKey: 'ollama' })
+
+    const transcript = await openai.audio.transcriptions.create({
+      model: 'gemma4:e2b',
+      file: fs.createReadStream('audio.wav'),
+    })
+
+    console.log(transcript.text)
+    ```
+  </Tab>
+</Tabs>
+
+支持的格式、语言选项与流式输出参见 [OpenAI 兼容](/api/openai-compatibility#v1audiotranscriptions)。

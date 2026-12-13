@@ -1,0 +1,50 @@
+---
+title: "云端常见问题"
+sidebarTitle: "云端常见问题"
+description: "关于 Ollama 云端模型、账户、身份验证、隐私与请求的常见问题。"
+---
+
+关于安装、硬件与本地 Ollama 服务器的问题，请参阅[本地常见问题](/faq)。
+
+## Ollama 会把我的提示词与回答传回 ollama.com 吗？
+
+Ollama 实行零数据保留（zero data retention，ZDR）政策。
+
+使用云端模型时，Ollama 只会为提供服务而瞬时处理你的提示词与响应，不会存储或记录这些内容，也绝不用其训练模型。Ollama 会收集基本的账户信息与有限的用量元数据，其中不包含提示词或响应内容。Ollama 不会出售你的数据，你也可以随时删除自己的账户。
+
+
+## API 密钥与我的 Ollama 公钥有什么区别？
+
+**API 密钥**用于验证直接调用 `https://ollama.com/api` 的程序。API 密钥可在 [Ollama 设置](https://ollama.com/settings/keys)中创建与管理。示例参见[创建 API 密钥](/cloud/api)。
+
+**Ollama 公钥**用于向 ollama.com 标识你的本地 Ollama 安装。当你本地登录以运行云端模型、推送模型或拉取私有模型时会用到它。
+
+## 在哪里可以找到我的 Ollama 公钥？
+
+Ollama 公钥是密钥对的公开部分，它让你的本地 Ollama 实例可以与 [ollama.com](https://ollama.com) 通信。
+
+以下操作需要用到它：
+
+- 向 Ollama 推送模型
+- 把私有模型拉取到你的机器
+- 通过本地 Ollama 安装运行 Ollama 云端托管的模型
+
+### 把密钥添加到你的账户
+
+在 macOS 或 Windows 应用中从设置页登录，或在 CLI 登录：
+
+```shell
+ollama signin
+```
+
+你也可以在 [Ollama 密钥](https://ollama.com/settings/keys)页面复制粘贴公钥。
+
+### 在磁盘上找到密钥
+
+| 操作系统 | `id_ed25519.pub` 路径 |
+| --- | --- |
+| macOS | `~/.ollama/id_ed25519.pub` |
+| Linux | `/usr/share/ollama/.ollama/id_ed25519.pub` |
+| Windows | `C:\Users\<username>\.ollama\id_ed25519.pub` |
+
+把 `<username>` 替换为你的 Windows 用户名。

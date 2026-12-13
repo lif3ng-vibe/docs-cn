@@ -12,7 +12,7 @@
 | 批 | 内容 | 状态 | commit |
 |---|---|---|---|
 | S1 | changed 页 8 个增量修订 + api.md/development.md 英文 verbatim 同步 + openapi.yaml（ChatStreamEvent 7 字段 + ShowResponse licenses）+ api/show.mdx licenses 行 | ✅ | （S3 收官回填） |
-| S2 | added 页 11 个新译（capabilities/audio + cloud×5 + teams×5）+ docs.json 导航接线 | ⬜ | - |
+| S2 | added 页 11 个新译（capabilities/audio + cloud×5 + teams×5）+ docs.json 导航接线 | ✅ | （S3 收官回填） |
 | S3 | rebuild.sh 全链重建 + 带前缀构建演练 + verify-anchors-cn + 残留/粗体检查 + progress.md 终态 + STATUS=done | ⬜ | - |
 
 ## 清单对账（页级）
@@ -45,4 +45,12 @@ S2：新增 11 页翻译 + docs.json 导航接线；随后 S3 重建与校验。
 
 ## S2 落地明细
 
-（待 S2 完成后回填）
+- 新译 11 页：capabilities/audio（音频转录）；cloud/api（创建 API 密钥）、cloud/models、cloud/usage、cloud/faq、cloud/model-lifecycle（Accordion 日期已中文化）；teams（概览）、teams/api-keys、teams/members、teams/settings、teams/usage
+- docs.json 导航：快速开始组移除 /cloud；能力组插入 /capabilities/audio；新增「云端」「团队」两个组（位置与上游一致）
+- 术语沿用 GLOSSARY + api/balance、api/cloud-usage 既有口径：credits=额度、included=内含、purchased=已购、balance=余额、plans=套餐、retirement=退役、admin=管理员、revoke=吊销
+- 跨页锚点按 dist 实证中文 slug：/capabilities/decision#使用云端模型、/quickstart#在本地运行模型、/faq#如何禁用-ollama-的云端功能（显式英文锚点）、/api/openai-compatibility#v1audiotranscriptions（ASCII 同形）、/teams/members#更改角色、/faq#如何管理-ollama-服务器可排队的最大请求数
+- 校验：docs.json 引用完整性 OK（missing=[]）；check-bold-literal 扫的是 dist（S3 重建后复跑）
+
+## 下一步
+
+S3：rebuild.sh 全链重建（≥83 页）+ verify-anchors-cn（DOCS_BASE=/docs-cn/ollama）+ bold/残留复跑 + progress 终态 + STATUS=done。

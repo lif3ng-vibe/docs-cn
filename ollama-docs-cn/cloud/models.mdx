@@ -1,0 +1,42 @@
+---
+title: "模型"
+description: "从应用、CLI、本地 API 或官方库运行 Ollama 的云端模型。"
+---
+
+云端模型在 Ollama 的云端运行，同时通过 Ollama 对本地工具与集成保持可用。
+
+## 登录
+
+[下载 Ollama](https://ollama.com/download)，然后打开应用，或在 CLI 登录：
+
+```shell
+ollama signin
+```
+
+可在[云端模型库](https://ollama.com/search?c=cloud)浏览可用模型。
+
+## 运行云端模型
+
+云端模型无需下载。在 CLI 中即可运行：
+
+```shell
+ollama run gemma4:cloud
+```
+
+你也可以打开 Ollama 应用选择云端模型，或连接一个集成。安装设置参见[快速开始](/quickstart)。
+
+## 模型名称
+
+直接向 `ollama.com` 发送请求时，用以下命令列出模型：
+
+```shell
+curl https://ollama.com/api/tags
+```
+
+请使用该列表返回的名称，如 `gemma4:31b`。在 Ollama 应用、CLI、官方库或本地 API 中，则使用 `:cloud` 形态的名称，如 `gemma4:cloud`。
+
+想在不安装 Ollama 的情况下调用模型，请先[创建 API 密钥](/cloud/api)。
+
+## System One
+
+在云端进行分类、是非问题与打分，请使用 [Clef](https://ollama.com/library/clef)。经由已登录的本地 Ollama 服务器时，在 Ollama v0.40.5 及以上版本使用 `clef:cloud`；直接 API 请求则使用 `clef`。云端访问需要付费套餐或已购用量额度。示例参见 [System One 云端示例](/capabilities/decision#使用云端模型)。
