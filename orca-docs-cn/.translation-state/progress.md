@@ -2,7 +2,7 @@
 
 - 站点：orca（`orca-docs-cn/`，Astro Starlight，57 页）
 - 分支：translate/orca；上线方式：auto
-- 状态：**running**（2026-12-13，用户 /reply A 确认 B1–B5，执行中）
+- 状态：**running**（2026-12-13，B1–B3 ✅、B4 进行中；方法：6aba202d5e vs HEAD 英英 diff + CN 手术式对齐）
 
 ## 本轮已完成（RESUME=0 探测阶段）
 
@@ -22,7 +22,7 @@
 | B1 | 新分区 bots/ 全部（index、connectors、import、security、use-cases，含 4 张 webp 图入 public/docs/bots/） | 5 | ✅ 见下 |
 | B2 | agents/ 新页（antigravity、antigravity-accounts、hermes、mcp-servers） | 4 | ✅ 8794ea74 后一提交 |
 | B3 | model/ 新页 3 页 + 杂项新页 3 页（managed-configuration、migrate-from-conductor、wsl-hosts；raw=生成端点不译，7→6） | 6 | ✅ |
-| B4 | 已译 57 页重建 diff → 有实质变更页增量翻译 | 待定量 | ⬜ |
+| B4 | 已译 57 页漂移定量：53 页有漂移（4 页零漂移不动；remote-worktrees 仅 emphasis 标记跳过）→ 分 B4a 小漂移 5 页 / B4b 中漂移 ~28 页 / B4c 重漂移 ~17 页 | 48 | B4a ✅；B4b/B4c 进行中 |
 | B5 | 工程收尾：sidebar 加 bots 分区与新页、source/README 域名改 orca.dev、GLOSSARY 补新术语、带 base 构建演练 | — | ⬜ |
 
 ## 下一步（RESUME=1，/reply A 已确认）

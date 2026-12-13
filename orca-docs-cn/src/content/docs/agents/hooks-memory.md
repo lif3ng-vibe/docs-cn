@@ -20,7 +20,7 @@ Claude 的 `CLAUDE.md` 和 Codex 的 `AGENTS.md`（位于仓库根目录或嵌�
 
 ## 智能体状态钩子
 
-**Settings → Agents → Agent status hooks**（设置 → 智能体 → 智能体状态钩子）控制由 Orca 托管的那些把 working / waiting / done 状态上报到 UI 的钩子。关闭该设置会移除这些托管钩子并不再重装；重新开启则会恢复它们，**无需重启 Orca**（在 Windows 上，WSL 钩子 relay 也遵循同一实时开关）。CLI 等价命令：`orca agent hooks status|on|off --json`。
+**Settings → Agents → Agent status hooks**（设置 → 智能体 → 智能体状态钩子）控制由 Orca 托管的那些把 working / waiting / done 状态上报到 UI 的钩子。关闭该设置会移除这些托管钩子并不再重装；重新开启则会恢复它们，**无需重启 Orca**（在 Windows 上，WSL 钩子 relay 也遵循同一实时开关）。CLI 等价命令：`orca agent hooks status|on|off --json`。Orca 只有在内容变化时才会把 Codex 钩子写进 `~/.codex`，而不是每次启动都写，Codex 因此不再反复弹窗请求批准。
 
 ## 在重启后存活
 
