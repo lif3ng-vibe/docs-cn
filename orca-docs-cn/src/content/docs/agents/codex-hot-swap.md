@@ -10,7 +10,7 @@ source: "https://orca.dev/docs/agents/codex-hot-swap"
 
 ## 添加账号
 
-1. 打开 [Settings → AI Provider Accounts → Codex](/settings)（设置 → AI 提供商账号 → Codex）。
+1. 打开 [Settings → AI Provider Accounts → Codex](/settings#ai-provider-accounts)（设置 → AI 提供商账号 → Codex）。
 2. 点击 **Add Account**（添加账号），并在浏览器中完成 Codex 登录。
 3. 对每个账号重复上述操作。Orca 添加的每个账号都会保留自己的登录上下文，因此添加一个账号绝不会让另一个账号登出。
 
