@@ -1,0 +1,174 @@
+---
+title: 存储消息导致的提示词缓存未命中
+description: 当对话历史从不会保留 JSON 对象键顺序的数据库中加载时，如何修复由此出现的提示词缓存未命中问题。
+---
+
+# Prompt Cache Misses With Stored Messages
+
+## 问题
+
+你的应用会把每一轮（turn）的消息存储到数据库中，并在下一轮把它们加载为对话历史。提示词缓存（prompt cache）在同一轮的各个步骤之间生效，但当上一轮包含工具调用时，下一轮的第一次请求从缓存读取的 token 数会低于你的预期。你可以在 `usage.inputTokenDetails.cacheReadTokens` 中观察到这一点。此过程中不会抛出任何错误。
+
+## 原因
+
+OpenAI 和 Anthropic 等提供商只有在一个请求的开头与之前某个请求完全相同时才会读取提示词缓存。当相同的数据以不同的文本被发送时，缓存会从第一处差异开始全部未命中。
+
+工具调用输入和 JSON 工具结果都是对象，而某些存储并不会保留对象键的顺序：
+
+- Postgres 的 `jsonb` "不会保留对象键的顺序"（[PostgreSQL 文档](https://www.postgresql.org/docs/current/datatype-json.html)）。
+- DynamoDB 的 map 是 "名称-值对的无序集合"（[DynamoDB 文档](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html#HowItWorks.DataTypes.Document.Map)）。
+
+经过这类存储的一次往返（roundtrip）之后，工具调用或工具结果回来时键的顺序可能已经不同。AI SDK 会按你传入的消息所具有的键顺序原样发送它们，因此请求文本发生了变化。例如，在发送给 OpenAI Responses API 的请求中：
+
+```text
+turn 1: "arguments":"{\"query\":\"stackable mugs\",\"limit\":2}"
+turn 2: "arguments":"{\"limit\":2,\"query\":\"stackable mugs\"}"
+```
+
+这些消息作为数据是相等的，这让问题很难被发现：对它们进行比较看不到任何差异，而且大多数追踪（tracing）工具也会把它们显示为相等。
+
+## 解决方案
+
+### 1. 将消息存储在能保留键顺序的类型中
+
+使用按写入时的原样存储 JSON 文本的列类型或属性类型。
+在 Postgres 中，用 `json` 或 `text` 代替 `jsonb`。
+在 DynamoDB 中，把序列化后的消息作为字符串而不是 map 来存储。
+
+这是首选方案，因为模型收到的消息与之前完全相同。
+如果你需要 `jsonb`（例如要对存储的消息建立索引或进行查询），请改用第二种方案。
+
+### 2. 在请求发送前对键排序
+
+如果无法改变消息的存储方式，可以在[语言模型中间件（language model middleware）](/docs/ai-sdk-core/middleware)中对工具调用输入和 JSON 工具结果的键进行排序。这样无论存储的消息具有哪种键顺序，请求文本都保持一致：
+
+```ts filename="sort-tool-json-keys-middleware.ts"
+import type { LanguageModelMiddleware } from 'ai';
+
+function sortKeys<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map(sortKeys) as T;
+  }
+
+  if (value === null || typeof value !== 'object') {
+    return value;
+  }
+
+  return Object.fromEntries(
+    Object.keys(value)
+      .sort()
+      .map(key => [key, sortKeys((value as Record<string, unknown>)[key])]),
+  ) as T;
+}
+
+export function sortToolJsonKeysMiddleware(): LanguageModelMiddleware {
+  return {
+    specificationVersion: 'v4',
+    transformParams: async ({ params }) => ({
+      ...params,
+      prompt: params.prompt.map(message => {
+        if (message.role === 'assistant') {
+          return {
+            ...message,
+            content: message.content.map(part =>
+              part.type === 'tool-call' && typeof part.input === 'object'
+                ? { ...part, input: sortKeys(part.input) }
+                : part,
+            ),
+          };
+        }
+
+        if (message.role === 'tool') {
+          return {
+            ...message,
+            content: message.content.map(part =>
+              part.type === 'tool-result' &&
+              (part.output.type === 'json' || part.output.type === 'error-json')
+                ? {
+                    ...part,
+                    output: {
+                      ...part.output,
+                      value: sortKeys(part.output.value),
+                    },
+                  }
+                : part,
+            ),
+          };
+        }
+
+        return message;
+      }),
+    }),
+  };
+}
+```
+
+用该中间件包装你的模型：
+
+```ts
+import { openai } from '@ai-sdk/openai';
+import { wrapLanguageModel } from 'ai';
+import { sortToolJsonKeysMiddleware } from './sort-tool-json-keys-middleware';
+
+const model = wrapLanguageModel({
+  model: openai('gpt-6-luna'),
+  middleware: sortToolJsonKeysMiddleware(),
+});
+```
+
+<Note type="warning">
+  排序会改变模型在早期工具调用中看到的键顺序，而模型在编写后续工具调用时可能会重复这一顺序。
+  如果某个工具的输入 schema 依赖于键顺序——例如模型应把 `reasoning` 属性写在其他属性之前——请改为调整存储类型。
+  参见 [GitHub issue 中的测量数据](https://github.com/vercel/ai/issues/25698#issuecomment-7360200729)。
+</Note>
+
+在你加入中间件时仍在进行中的对话会错过一次缓存，因为它们更早的请求是以未排序的键发送的。
+
+## 查找提示词发生变化的位置
+
+要确认键顺序是否为原因，请把一轮的最后一次请求与下一轮的第一次请求进行比较。`include` 选项会把每个步骤的请求体保留在结果中：
+
+```ts
+import { generateText, stepCountIs } from 'ai';
+
+const result = await generateText({
+  model,
+  tools,
+  messages,
+  stopWhen: stepCountIs(5),
+  include: { requestBody: true },
+});
+
+// the first and the last request that this turn sent to the provider
+const firstRequestBody = result.steps[0]?.request.body;
+const lastRequestBody = result.steps.at(-1)?.request.body;
+```
+
+把 `lastRequestBody` 保存到下一轮，并与该轮的 `firstRequestBody` 进行比较：
+
+```ts
+// Returns the text around the first character where two request bodies differ.
+function firstDifference(previous: unknown, next: unknown) {
+  const a = JSON.stringify(previous) ?? '';
+  const b = JSON.stringify(next) ?? '';
+
+  let index = 0;
+  while (index < a.length && a[index] === b[index]) {
+    index++;
+  }
+
+  return {
+    previous: a.slice(Math.max(0, index - 40), index + 60),
+    next: b.slice(Math.max(0, index - 40), index + 60),
+  };
+}
+
+console.log(firstDifference(lastRequestBodyOfPreviousTurn, firstRequestBody));
+```
+
+当历史记录完好时，两个请求体最早的不同之处出现在该轮新消息开始的地方。
+当键顺序发生了变化时，它们最早的不同之处会出现在上一轮的某个工具调用或工具结果内部，如上例所示。
+
+## 了解更多
+
+这一行为以及键排序的取舍在 [GitHub issue #25698](https://github.com/vercel/ai/issues/25698) 中有讨论，其中包含一个可运行的复现示例。

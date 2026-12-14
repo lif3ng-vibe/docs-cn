@@ -57,7 +57,7 @@ const result = await generateText({
 const result = await generateText({
   model: __MODEL__,
   instructions:
-    `You help planning travel itineraries. ` +
+    `You help plan travel itineraries. ` +
     `Respond to the users' request with a list ` +
     `of the best stops to make in their destination.`,
   prompt:
@@ -259,6 +259,8 @@ const result = await generateText({
 
 ##### 示例：图像 URL（字符串）
 
+对于不受信任的图像 URL，请先配置[受保护的下载传输（guarded download transport）](#custom-download-function-experimental)，再在你的服务器上下载它们。
+
 ```ts highlight="8-12"
 const result = await generateText({
   model: __MODEL__,
@@ -304,6 +306,8 @@ User messages can include file parts. A file can be one of the following:
 
 You need to specify the MIME type of the file you are sending.
 
+当你的服务器下载远程文件部分（file parts）时，同样适用这些 [URL 下载保护措施](#custom-download-function-experimental)。
+
 ##### Example: PDF file from Buffer
 
 ```ts highlight="12-15"
@@ -311,7 +315,7 @@ import { google } from '@ai-sdk/google';
 import { generateText } from 'ai';
 
 const result = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-hydrogen'),
   messages: [
     {
       role: 'user',
@@ -355,6 +359,13 @@ const result = await generateText({
 
 #### Custom Download Function (Experimental)
 
+<Note type="warning">
+  默认的下载行为只会校验 URL 本身，不会检查主机名解析到何处。当你的服务器在
+  Node.js 上下载由用户、模型或工具提供的 URL 时，请通过
+  `experimental_download: createDownload({fetch})` 传入 `guarded-fetch` 传输
+  （transport）。参见 [URL 安全获取](/docs/advanced/secure-url-fetching#core-file-downloads)。
+</Note>
+
 You can use custom download functions to implement throttling, retries, authentication, caching, and more.
 
 The default download implementation automatically downloads files in parallel when they are not supported by the model.
@@ -368,6 +379,7 @@ const result = await generateText({
     requestedDownloads: Array<{
       url: URL;
       isUrlSupportedByModel: boolean;
+      abortSignal?: AbortSignal;
     }>,
   ): PromiseLike<
     Array<{
@@ -375,7 +387,8 @@ const result = await generateText({
       mediaType: string | undefined;
     } | null>
   > => {
-    // ... download the files and return an array with similar order
+    // Forward each abortSignal to your fetch implementation, and return the
+    // downloaded files in the same order.
   },
   messages: [
     {
@@ -613,7 +626,7 @@ const result = await generateText({
   model: __MODEL__,
   allowSystemInMessages: true,
   messages: [
-    { role: 'system', content: 'You help planning travel itineraries.' },
+    { role: 'system', content: 'You help plan travel itineraries.' },
     {
       role: 'user',
       content:

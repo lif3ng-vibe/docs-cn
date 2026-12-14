@@ -20,8 +20,8 @@
 
 | 批 | 内容 | 页数 | churn≈ | 状态 | commit |
 |---|---|---|---|---|---|
-| S0 | 改名 3 对（文件改名+小 diff）+ 旧 slug 全站引用清理 + legacy-redirects 同步 | 3 | 86 | ✅ | f4d9e09e 之后（见 S1 行回填） |
-| S1 | docs 入门/基础/迁移/排错（含新增 angular、prompt-cache-misses） | 20 | 791 | ⬜ | |
+| S0 | 改名 3 对（文件改名+小 diff）+ 旧 slug 全站引用清理 + legacy-redirects 同步 | 3 | 86 | ✅ | 574be5b6 |
+| S1 | docs 入门/基础/迁移/排错（含新增 angular、prompt-cache-misses） | 20 | 791 | ✅ | （hash 回填于 S2 commit） |
 | S2 | docs ai-sdk-core + harnesses（含新增 tools/compaction/extractions） | 34 | 2625 | ⬜ | |
 | S3 | docs agents/ui/rsc/advanced（含新增 durability/azure-durable-task/chat-platforms/eve） | 26 | 2315 | ⬜ | |
 | S4 | docs API 参考 07-reference（含新增 stream-text-low-memory/stream-speech/extract/create-mcp-tools/2 个 error 页） | 45 | 1959 | ⬜ | |
@@ -283,6 +283,6 @@
 
 ## 下一步
 
-1. 等待 /reply 确认拆批方案与 S9 取舍 → RESUME=1 按 S0→S8（→S9）→S10 顺序执行
-2. 每批：翻译/修订 + 锚点映射 + commit + push + issue 回帖进度
+1. ~~S0~~ ✅ 574be5b6；~~S1~~ ✅（4 个子批：foundations 4 / getting-started 10 / 迁移排错 6；01-overview、04-tools、05-tool-invocation-missing-result 3 页 diff 仅为英文语法修正，中文语义已一致 → 零改动）
+2. 按 S2→S8（→S9）→S10 顺序继续；每批：翻译/修订 + 锚点映射 + commit + push + issue 回帖进度
 3. S10 终检全绿后 STATUS=done；基线推进（upstreamSha/updatedAt）由 workflow 收尾步完成，本进程不改 sites.json

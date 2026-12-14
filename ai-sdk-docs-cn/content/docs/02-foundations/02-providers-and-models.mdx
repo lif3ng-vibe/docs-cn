@@ -9,7 +9,7 @@ OpenAI、Anthropic 等公司（即提供商，provider）通过各自的 API 提
 
 每个提供商通常都有自己独特的模型接入方式，这使得切换提供商变得复杂，并增加了被厂商锁定（vendor lock-in）的风险。
 
-为解决这些挑战，AI SDK Core 通过一套[语言模型规范](https://github.com/vercel/ai/tree/main/packages/provider/src/language-model/v3)提供了与 LLM 交互的标准化方式，抽象掉了提供商之间的差异。这一统一接口让你可以在提供商之间轻松切换，同时对所有提供商使用相同的 API。
+为解决这些挑战，AI SDK Core 通过一套[语言模型规范](https://github.com/vercel/ai/tree/main/packages/provider/src/language-model/v4)提供了与 LLM 交互的标准化方式，抽象掉了提供商之间的差异。这一统一接口让你可以在提供商之间轻松切换，同时对所有提供商使用相同的 API。
 
 以下是 AI SDK 提供商架构概览：
 
@@ -56,7 +56,7 @@ AI SDK 自带大量提供商，可用于接入不同的语言模型：
 - [LM Studio](/providers/openai-compatible-providers/lmstudio)
 - [Heroku](/providers/openai-compatible-providers/heroku)
 
-我们的[语言模型规范](https://github.com/vercel/ai/tree/main/packages/provider/src/language-model/v3)已作为开源包发布，你可以用它创建[自定义提供商](/providers/community-providers/custom-providers)。
+我们的[语言模型规范](https://github.com/vercel/ai/tree/main/packages/provider/src/language-model/v4)已作为开源包发布，你可以用它创建[自定义提供商](/providers/community-providers/custom-providers)。
 
 开源社区创建了以下提供商：
 
@@ -75,6 +75,7 @@ AI SDK 自带大量提供商，可用于接入不同的语言模型：
 - [Letta 提供商](/providers/community-providers/letta)（`@letta-ai/vercel-ai-sdk-provider`）
 - [Hindsight 提供商](/providers/community-providers/hindsight)（`@vectorize-io/hindsight-ai-sdk`）
 - [Supermemory 提供商](/providers/community-providers/supermemory)（`@supermemory/tools`）
+- [Redis Agent Memory 提供商](/providers/community-providers/redis-agent-memory)（`@redis/vercel-ai-sdk`）
 - [Spark 提供商](/providers/community-providers/spark)（`spark-ai-provider`）
 - [AnthropicVertex 提供商](/providers/community-providers/anthropic-vertex-ai)（`anthropic-vertex-ai`）
 - [LangDB 提供商](/providers/community-providers/langdb)（`@langdb/vercel-provider`）
@@ -98,6 +99,8 @@ AI SDK 自带大量提供商，可用于接入不同的语言模型：
 - [Neon AI Gateway 提供商](/providers/community-providers/neon-ai-gateway)（`@neon/ai-sdk-provider`）
 - [Interfaze 提供商](/providers/community-providers/interfaze)（`@interfaze-ai/ai-sdk`）
 - [Telnyx 提供商](/providers/community-providers/telnyx)（`@telnyx/ai-sdk-provider`）
+- [ZeroGPU 提供商](/providers/community-providers/zerogpu)（`@zerogpu/ai-sdk-provider`）
+- [Upstash AgentKit 提供商](/providers/community-providers/upstash-agentkit)（`@upstash/agentkit-ai-sdk`）
 
 ## 自托管模型
 
@@ -115,15 +118,30 @@ AI SDK 自带大量提供商，可用于接入不同的语言模型：
 各个 AI 提供商支持的语言模型及其能力各不相同。
 以下是热门模型的能力：
 
+{/* OpenAI, Anthropic, and Google rows are generated from provider model catalogs by pnpm generate:model-capabilities-docs. */}
+
 | 提供商                                             | 模型                                        | 图像输入    | 对象生成          | 工具使用     | 工具流式输出    |
 | -------------------------------------------------- | ------------------------------------------- | ----------- | ----------------- | ------------ | --------------- |
 | [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-4.7`                                  | <Check />   | <Check />         | <Check />    | <Check />       |
 | [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-4.6`                                  | <Check />   | <Check />         | <Check />    | <Check />       |
 | [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-4.5`                                  | <Check />   | <Check />         | <Check />    | <Check />       |
-| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-4`                                    | <Cross />   | <Check />         | <Check />    | <Check />       |
-| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-3`                                    | <Cross />   | <Check />         | <Check />    | <Check />       |
-| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-3-mini`                               | <Cross />   | <Check />         | <Check />    | <Check />       |
+| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-4.20-reasoning`                       | <Check />   | <Check />         | <Check />    | <Check />       |
+| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-4.20-non-reasoning`                   | <Check />   | <Check />         | <Check />    | <Check />       |
+| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-4-1-fast-reasoning`                   | <Check />   | <Check />         | <Check />    | <Check />       |
+| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-4-1-fast-non-reasoning`               | <Check />   | <Check />         | <Check />    | <Check />       |
+| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-4-1`                                  | <Cross />   | <Check />         | <Check />    | <Check />       |
+| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-4-fast-reasoning`                     | <Check />   | <Check />         | <Check />    | <Check />       |
+| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-4-fast-non-reasoning`                 | <Check />   | <Check />         | <Check />    | <Check />       |
+| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-code-fast-1`                          | <Cross />   | <Check />         | <Check />    | <Check />       |
+| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-4`                                    | <Check />   | <Check />         | <Check />    | <Check />       |
+| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-3`                                    | <Check />   | <Check />         | <Check />    | <Check />       |
+| [xAI Grok](/providers/ai-sdk-providers/xai)        | `grok-3-mini`                               | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-6.3-astra`                             | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-6.2-astra`                             | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-6.2-sol`                               | <Check />   | <Check />         | <Check />    | <Check />       |
 | [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-6-astra`                               | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-6.1-sol`                               | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-6.1-terra`                             | <Check />   | <Check />         | <Check />    | <Check />       |
 | [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-6-luna`                                | <Check />   | <Check />         | <Check />    | <Check />       |
 | [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-6-sol`                                 | <Check />   | <Check />         | <Check />    | <Check />       |
 | [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5.6`                                   | <Check />   | <Check />         | <Check />    | <Check />       |
@@ -139,18 +157,27 @@ AI SDK 自带大量提供商，可用于接入不同的语言模型：
 | [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5.2-pro`                               | <Check />   | <Check />         | <Check />    | <Check />       |
 | [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5.2-chat-latest`                       | <Check />   | <Check />         | <Check />    | <Check />       |
 | [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5.2`                                   | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5.1-codex-mini`                        | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5.1-codex`                             | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5.1-chat-latest`                       | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5.1`                                   | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5-pro`                                 | <Check />   | <Check />         | <Check />    | <Check />       |
 | [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5`                                     | <Check />   | <Check />         | <Check />    | <Check />       |
 | [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5-mini`                                | <Check />   | <Check />         | <Check />    | <Check />       |
 | [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5-nano`                                | <Check />   | <Check />         | <Check />    | <Check />       |
-| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5.1-chat-latest`                       | <Check />   | <Check />         | <Check />    | <Check />       |
-| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5.1-codex-mini`                        | <Check />   | <Check />         | <Check />    | <Check />       |
-| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5.1-codex`                             | <Check />   | <Check />         | <Check />    | <Check />       |
-| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5.1`                                   | <Check />   | <Check />         | <Check />    | <Check />       |
 | [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5-codex`                               | <Check />   | <Check />         | <Check />    | <Check />       |
-| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5-chat-latest`                         | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-5-chat-latest`                         | <Check />   | <Cross />         | <Cross />    | <Cross />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-4.1`                                   | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-4.1-mini`                              | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-4.1-nano`                              | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-4o`                                    | <Check />   | <Check />         | <Check />    | <Check />       |
+| [OpenAI](/providers/ai-sdk-providers/openai)       | `gpt-4o-mini`                               | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-opus-5-5`                           | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-opus-5`                             | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-sonnet-5-5`                         | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-sonnet-5`                           | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-haiku-5-5`                          | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-fable-5-2`                          | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-fable-5-1`                          | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-fable-5`                            | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-opus-4-8`                           | <Check />   | <Check />         | <Check />    | <Check />       |
@@ -158,22 +185,43 @@ AI SDK 自带大量提供商，可用于接入不同的语言模型：
 | [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-opus-4-6`                           | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-sonnet-4-6`                         | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-opus-4-5`                           | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-haiku-4-5`                          | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-sonnet-4-5`                         | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-opus-4-1`                           | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-opus-4-0`                           | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Anthropic](/providers/ai-sdk-providers/anthropic) | `claude-sonnet-4-0`                         | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-nano-banana-3`                      | <Check />   | <Cross />         | <Cross />    | <Cross />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-nano-banana-2.1`                    | <Check />   | <Cross />         | <Cross />    | <Cross />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-4-argon`                            | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-4-carbon`                           | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-4-hydrogen`                         | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-4-neon`                             | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Google](/providers/ai-sdk-providers/google)       | `gemini-3.8-flash`                          | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-3.7-flash`                          | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-3.6-flash`                          | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-3.5-flash`                          | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-3.5-flash-lite`                     | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Google](/providers/ai-sdk-providers/google)       | `gemini-3.1-pro-preview`                    | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-3.1-flash-image-preview`            | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-3.1-flash-lite-preview`             | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Google](/providers/ai-sdk-providers/google)       | `gemini-3-pro-preview`                      | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-3-pro-image-preview`                | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-3-flash-preview`                    | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Google](/providers/ai-sdk-providers/google)       | `gemini-2.5-pro`                            | <Check />   | <Check />         | <Check />    | <Check />       |
 | [Google](/providers/ai-sdk-providers/google)       | `gemini-2.5-flash`                          | <Check />   | <Check />         | <Check />    | <Check />       |
-| [Mistral](/providers/ai-sdk-providers/mistral)     | `pixtral-large-latest`                      | <Check />   | <Check />         | <Check />    | <Check />       |
-| [Mistral](/providers/ai-sdk-providers/mistral)     | `mistral-large-latest`                      | <Cross />   | <Check />         | <Check />    | <Check />       |
-| [Mistral](/providers/ai-sdk-providers/mistral)     | `mistral-medium-latest`                     | <Cross />   | <Check />         | <Check />    | <Check />       |
-| [Mistral](/providers/ai-sdk-providers/mistral)     | `mistral-medium-3`                          | <Cross />   | <Check />         | <Check />    | <Check />       |
-| [Mistral](/providers/ai-sdk-providers/mistral)     | `mistral-medium-2505`                       | <Cross />   | <Check />         | <Check />    | <Check />       |
-| [Mistral](/providers/ai-sdk-providers/mistral)     | `mistral-medium-3.5`                        | <Cross />   | <Check />         | <Check />    | <Check />       |
-| [Mistral](/providers/ai-sdk-providers/mistral)     | `mistral-small-latest`                      | <Cross />   | <Check />         | <Check />    | <Check />       |
-| [Mistral](/providers/ai-sdk-providers/mistral)     | `pixtral-12b-2409`                          | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-2.5-flash-lite`                     | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-2.5-flash-lite-preview-06-17`       | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Google](/providers/ai-sdk-providers/google)       | `gemini-2.0-flash`                          | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Mistral](/providers/ai-sdk-providers/mistral)     | `labs-leanstral-1-5`                        | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Mistral](/providers/ai-sdk-providers/mistral)     | `magistral-medium-latest`                   | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Mistral](/providers/ai-sdk-providers/mistral)     | `magistral-small-latest`                    | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Mistral](/providers/ai-sdk-providers/mistral)     | `ministral-14b-latest`                      | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Mistral](/providers/ai-sdk-providers/mistral)     | `ministral-8b-latest`                       | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Mistral](/providers/ai-sdk-providers/mistral)     | `mistral-large-latest`                      | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Mistral](/providers/ai-sdk-providers/mistral)     | `mistral-medium-latest`                     | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Mistral](/providers/ai-sdk-providers/mistral)     | `mistral-small-latest`                      | <Check />   | <Check />         | <Check />    | <Check />       |
+| [Mistral](/providers/ai-sdk-providers/mistral)     | `voxtral-small-latest`                      | <Cross />   | <Check />         | <Check />    | <Check />       |
+| [Mistral](/providers/ai-sdk-providers/mistral)     | `zai-glm-5-2`                               | <Cross />   | <Check />         | <Check />    | <Check />       |
 | [DeepSeek](/providers/ai-sdk-providers/deepseek)   | `deepseek-v4-flash`                         | <Cross />   | <Check />         | <Check />    | <Check />       |
 | [DeepSeek](/providers/ai-sdk-providers/deepseek)   | `deepseek-v4-pro`                           | <Cross />   | <Check />         | <Check />    | <Check />       |
 | [Cerebras](/providers/ai-sdk-providers/cerebras)   | `gpt-oss-120b`                              | <Cross />   | <Check />         | <Check />    | <Check />       |

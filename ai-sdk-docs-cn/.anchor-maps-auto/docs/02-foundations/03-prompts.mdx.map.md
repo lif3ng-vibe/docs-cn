@@ -17,6 +17,6 @@ Example: Assistant message with text content | Example: Assistant message with t
 Example: Assistant message with text content in array | Example: Assistant message with text content in array | example-assistant-message-with-text-content-in-array
 Example: Assistant message with tool call content | Example: Assistant message with tool call content | example-assistant-message-with-tool-call-content
 Example: Assistant message with file content | Example: Assistant message with file content | example-assistant-message-with-file-content
-Tool messages | Tool messages | tool-messages
+Tool Messages | Tool messages | tool-messages
 Multi-modal Tool Results | Multi-modal Tool Results | multi-modal-tool-results
 System Messages | System Messages | system-messages
