@@ -1,17 +1,61 @@
 ---
 title: OpenAI
-description: 了解如何在 AI SDK 中使用 OpenAI 提供商。
+description: 了解如何通过 AI Gateway 和直连提供商使用 OpenAI。
 ---
 
 # OpenAI 提供商
 
 [OpenAI](https://openai.com/) 提供商为 OpenAI responses、chat 和 completion API 提供语言模型支持，并为 OpenAI embeddings API 提供嵌入（embedding）模型支持。
+你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 OpenAI 模型，或使用 `@ai-sdk/openai` 直接连接。
 
-## 安装
+```ts provider="openai" model="openai/gpt-6-astra"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
 
-OpenAI 提供商通过 `@ai-sdk/openai` 模块提供。你可以使用以下命令安装：
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
 
-<InstallPackages packages="@ai-sdk/openai" />
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。网关（gateway）通过单个 API 密钥即可访问各提供商的模型，并提供用量与成本跟踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+Gateway 特性与提供商选项的支持情况取决于模型以及处理该请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/openai`
+
+如需直接访问 OpenAI，请安装 `ai` 和 `@ai-sdk/openai`：
+
+<InstallPackages packages="ai @ai-sdk/openai" />
+
+在 `OPENAI_API_KEY` 环境变量中设置你的 OpenAI API 凭据：
+
+```bash
+export OPENAI_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/openai` 中的所有 API。对于提供商专属 API 或自定义连接设置，请使用直连提供商。
+
+<Note>
+  以下章节介绍直连的 `@ai-sdk/openai` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与功能可用性
+  可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -51,10 +95,12 @@ const openai = createOpenAI({
   默认的 OpenAI 模型工厂（`openai('model-id')`）使用 Responses API。如果你的自定义 base URL 仅支持 Chat Completions API，请改用 `openai.chat('model-id')` 创建聊天模型，或使用
   [OpenAI 兼容提供商](/providers/openai-compatible-providers)。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
   通过 `Authorization` 请求头发送的 API 密钥。
   默认取 `OPENAI_API_KEY` 环境变量。
+
+  函数会在每次请求前被调用，并且可以返回一个 Promise。可以用它来提供刷新后的凭据；Promise 值每次都会解析为同一个密钥。
 
 - **name** _string_
 
@@ -196,9 +242,10 @@ const result = await generateText({
   推理（reasoning）模型的推理力度。默认为 `medium`。如果你通过 `providerOptions` 设置了 `reasoningEffort` 选项，此模型设置将被忽略。
 
 <Note>
-  支持的推理力度因模型而异。GPT-5.6、GPT-6 Sol 和 GPT-6 Luna
-  支持 `'none'`、`'low'`、`'medium'`、`'high'`、`'xhigh'` 和 `'max'`。GPT-6
-  Astra 和 GPT-6.1 Sol 不支持 `'none'`。
+  支持的推理力度因模型而异。GPT-5.6、GPT-6 Sol、GPT-6 Luna 和
+  GPT-6.1 Terra 支持 `'none'`、`'low'`、`'medium'`、`'high'`、`'xhigh'` 和
+  `'max'`。GPT-6 Astra、GPT-6.1 Sol、GPT-6.2 Astra 和 GPT-6.2 Sol
+  不支持 `'none'`。
 </Note>
 
 <Note type="warning">
@@ -217,10 +264,13 @@ const result = await generateText({
   而 GPT-6 Astra 不支持。
 
 - **reasoningMode** _'standard' | 'pro'_
-  控制 GPT-5.6 在返回最终答案前投入多少模型算力。默认为 `'standard'`。对于质量比延迟和 token 用量更重要的困难任务，可使用 `'pro'`。
+  控制在返回最终答案前投入多少模型算力。对于质量比延迟和 token 用量更重要的困难任务，可使用 `'pro'`。
+  GPT-5、GPT-5 mini/nano、GPT-5.1、GPT-5.2、GPT-5.4、GPT-5.4 mini/nano 和 GPT-5.5 仅接受 `'standard'`。
+  GPT-5.2 Pro 和 GPT-5.4 Pro 仅接受 `'pro'`。GPT-5.6 与 GPT-6 系列模型对两种取值均接受。
 
 - **reasoningContext** _'auto' | 'current_turn' | 'all_turns'_
   控制 GPT-5.6 可以复用哪些可用的推理条目。`'auto'` 使用模型默认行为，`'current_turn'` 排除更早轮次的推理，`'all_turns'` 使兼容的更早推理可用。生效的上下文会通过 `providerMetadata.openai.reasoningContext` 返回。
+  GPT-5、GPT-5 mini/nano、GPT-5.1、GPT-5.2 和 GPT-5.2 Pro 仅接受 `'auto'` 和 `'current_turn'`。
 
 - **reasoningSummary** _'auto' | 'detailed' | null_
   控制模型是否返回其推理过程。设为 `'auto'` 返回精简摘要，`'detailed'` 返回更全面的推理，`null` 则省略推理摘要。当 `reasoningEffort` 设置为 `'none'` 以外的值时，默认为 `'detailed'`；否则不返回推理摘要。启用后，推理摘要在流中以 `'reasoning'` 类型事件出现，在非流式响应中位于 `reasoning` 字段。
@@ -232,7 +282,7 @@ const result = await generateText({
   OpenAI 结构化输出存在若干
   [限制](https://openai.com/index/introducing-structured-outputs-in-the-api)，
   尤其是在[受支持的
-  schema](https://platform.openai.com/docs/guides/structured-outputs/supported-schemas)
+  schema](https://developers.openai.com/api/docs/guides/structured-outputs#supported-schemas)
   方面，因此需要显式开启。例如，可选的 schema 属性不被
   支持。你需要将 Zod 的 `.nullish()` 和 `.optional()` 改为
   `.nullable()`。
@@ -243,13 +293,21 @@ const result = await generateText({
   设为 'priority' 可通过企业（Enterprise）权限获得更快处理（适用于 gpt-4、gpt-5、gpt-5-mini、o3、o4-mini；不支持 gpt-5-nano）。
   'fast' 是 'priority' 层级的较新名称，两者可互换，gpt-5.6 及更早版本的响应
   对二者都报告 `serviceTier: 'priority'`。
-  设为 'ultrafast' 可使用需访问控制的 Ultrafast 处理（仅适用于 gpt-5.6-sol）。
+  设为 'ultrafast' 可在 `gpt-6-astra`、
+  `gpt-6.1-sol`、`gpt-6.2-astra` 和 `gpt-6.2-sol` 上使用需访问控制的 Ultrafast 处理。`gpt-5.6-sol` 不接受此层级。
+  GPT-6.3 Astra 支持 `fast`，不支持 `ultrafast`。
 
   默认为 'auto'。
 
 - **textVerbosity** _'low' | 'medium' | 'high'_
   控制模型响应的详尽程度。值越低响应越简洁，
   值越高响应越详尽。默认为 `'medium'`。
+  GPT-4.1、GPT-4.1 mini/nano、GPT-4o 和 GPT-4o mini 仅接受 `'medium'`。
+
+- **textFormat** _object_
+  在保持 `Output` 解析与校验不变的前提下，覆盖请求级的 `text.format`。可使用 `{ type: 'text' }` 或
+  `{ type: 'json_schema', name, schema, description?, strict? }`。在重放消息级 `textFormatUpdate`
+  控制时，保持此原始格式不变。未设置此选项时，格式照常从 `Output` 推导。
 
 - **include** _Array&lt;string&gt;_
   指定要包含在响应中的附加内容。支持的值：
@@ -266,10 +324,11 @@ const result = await generateText({
   用于手动控制提示词缓存的缓存键。OpenAI 用它为相似请求缓存响应，以优化缓存命中率。
 
 - **promptCacheOptions** _object_
-  为 GPT-5.6 及更高版本的模型配置提示词缓存。`mode` 可为 `'implicit'` 或 `'explicit'`，`ttl` 目前仅支持 `'30m'`。在显式模式下，只有标记了提示词缓存断点的内容块会被缓存。
+  为 GPT-5.6 及更高版本的模型配置提示词缓存。`mode` 可为 `'implicit'` 或 `'explicit'`。`ttl` 设置最小缓存生存期：`'30m'`（默认）或 `'12h'`。12 小时写入按更高费率计费，`usage.raw.input_tokens_details.cache_write_tokens_details` 会将缓存写入拆分为 `ttl_30m_tokens` 和 `ttl_12h_tokens`。将 `prewarm` 设为 `true` 可在不生成输出的情况下把提示词写入缓存。在显式模式下，只有标记了提示词缓存断点的内容块会被缓存。
+  将 `comparisonResponseId` 设为同一组织下一个最近已完成响应的 ID，即可请求[缓存诊断](#缓存诊断)。这只是请求一次对比；它既不会加载先前的对话，也不会改变缓存行为。
 
 - **promptCacheRetention** _'in_memory' | '24h'_
-  GPT-5.6 之前模型的旧版保留策略。设为 `'24h'` 可在受支持模型上启用扩展提示词缓存。对于 GPT-5.6 及更高版本的模型，请改用 `promptCacheOptions.ttl`。
+  旧版提示词缓存保留策略。GPT-5.5 和 GPT-5.6 模型仅接受 `'24h'`；这些模型不支持 `'in_memory'`。GPT-5.6 还支持 `promptCacheOptions.ttl`。对于 GPT-6 模型，请改用 `promptCacheOptions.ttl`。
 
 - **safetyIdentifier** _string_
   一个稳定标识符，用于帮助检测你的应用中可能违反 OpenAI 使用政策的用户。该 ID 应为能唯一标识每个用户的字符串。
@@ -321,6 +380,166 @@ console.log(responseId);
   API 返回的服务层级信息。
 - **reasoningContext** _(可选)_
   GPT-5.6 返回的生效持久化推理上下文（`'current_turn'` 或 `'all_turns'`）。
+- **promptCacheDiagnostics** _(可选)_
+  缓存对比结果。包含 `type`，以及当 OpenAI 有提供时的 `reason`、
+  `cache_missed_tokens` 和 `comparison_reusable_tokens`。内部字段名与
+  API 响应一致。在生成、流式与批处理结果上均可用。
+- **inputTransformations** _(可选)_
+  OpenAI 在生成前更改过的输入条目，例如被丢弃的推理条目。每个条目包含
+  `type`、`action`、`reason`，以及当 OpenAI 有提供时的 `id`。在生成、流式与
+  批处理结果上均可用。
+
+#### 跨轮次保留推理
+
+OpenAI 可能会在对上下文中位于推理条目之前的内容进行编辑后，丢弃这些推理条目。
+这会增加推理 token 用量并降低输出质量。请保留原始的请求设置和历史记录，
+并尽可能以追加方式做出更改：
+
+- 对[推理力度](#对话中途调整推理力度)和[响应格式](#对话中途更改响应格式)使用定位式配置更新。
+- 保持工具定义稳定。使用 `allowedTools` 或 `toolChoice` 来限制调用；
+  `activeTools` 会更改请求的工具定义。要在工具结果之后添加函数工具，请使用
+  [additional tools](#在普通工具结果之后加载工具)。
+- 追加受信任的系统消息时使用 `allowSystemInMessages: true` 来传递更新后的开发者指令，
+  而不是替换先前的指令。推理模型默认会将这些消息映射到 developer 角色。
+- 在首次发送之前，先截断工具结果并缩小图像或文件的尺寸。
+  编辑更早的结果或裁剪历史消息都会改变前缀。
+- 在受支持时优先使用 [OpenAI 压缩](#压缩-1)。使用自定义压缩时，
+  将摘要条目尽量放在上下文的靠后位置，以减少推理损失。
+  配置更新受到下文[压缩限制](#压缩)的约束。
+
+要检查推理是否被丢弃，可以读取
+`providerMetadata.openai.inputTransformations`：
+
+```ts
+const result = await generateText({
+  model: openai.responses('gpt-6.2-astra'),
+  messages,
+});
+
+console.log(result.providerMetadata?.openai?.inputTransformations);
+// [{ id: 'rs_...', type: 'reasoning', action: 'removed', reason: 'prefix_mismatch' }]
+```
+
+每个被移除的推理条目都会与其 `id` 和一个 `reason`（例如
+`prefix_mismatch`、`model_mismatch` 或 `end_user_mismatch`）一起列出。没有移除任何内容时，
+OpenAI 会返回空数组。对于流式调用，请在消费完流之后 await
+`result.providerMetadata`。
+
+参见 [OpenAI 的保留推理指南](https://developers.openai.com/api/docs/guides/preserved-reasoning)。
+
+#### 对话中途更改响应格式
+
+在相应位置追加一条带有 `providerOptions.openai.textFormatUpdate` 的空系统消息，
+即可更改该位置上模型的响应格式。它会发出一个
+`configuration_update` 输入条目，并接受与请求级 `textFormat` 相同的格式形状。在每次调用时都保留原始的请求级 `textFormat`，
+并使用带有当前 schema 的 `Output.object` 来解析和校验响应：
+
+<Note>
+  如果第一轮已经使用了 `Output.object`，请将 `textFormat` 设为
+  第一次调用时的那个初始 JSON schema 格式，并在后续调用中保持不变。
+  对于一个开始时没有 `textFormat` 的既有对话，请精确匹配最初发出的 `text.format`，
+  包括 schema、其规范化形式、名称（默认 `'response'`）、
+  严格性（默认 `true`）以及任何描述。把这样的对话切换为 `{ type: 'text' }`
+  会改变其前缀。下面的示例以纯文本开始，因此其原始
+  格式为 `{ type: 'text' }`。
+</Note>
+
+```ts
+import {
+  openai,
+  type OpenAIResponsesSystemMessageOptions,
+} from '@ai-sdk/openai';
+import { generateText, Output, zodSchema, type ModelMessage } from 'ai';
+import type { JSONValue } from '@ai-sdk/provider';
+import { z } from 'zod/v4';
+
+const model = openai.responses('gpt-6-astra');
+const providerOptions = {
+  openai: { store: false, textFormat: { type: 'text' as const } },
+};
+const messages: ModelMessage[] = [
+  { role: 'user', content: 'Summarize 17 red crates and 26 blue crates.' },
+];
+const first = await generateText({ model, messages, providerOptions });
+const schema = z.object({ totalCrates: z.number().int() });
+
+messages.push(
+  ...first.responseMessages,
+  {
+    role: 'system',
+    content: '',
+    providerOptions: {
+      openai: {
+        textFormatUpdate: {
+          type: 'json_schema',
+          name: 'crate_count',
+          strict: true,
+          schema: (await zodSchema(schema).jsonSchema) as Record<
+            string,
+            JSONValue
+          >,
+        },
+      } satisfies OpenAIResponsesSystemMessageOptions,
+    },
+  },
+  { role: 'user', content: 'How many crates are there altogether?' },
+);
+
+const second = await generateText({
+  model,
+  messages,
+  allowSystemInMessages: true,
+  providerOptions,
+  output: Output.object({ schema }),
+});
+console.log(second.output);
+messages.push(...second.responseMessages);
+```
+
+按原始位置重放所有更早的更新消息。要回到纯文本，
+可追加 `textFormatUpdate: { type: 'text' }` 并在该次调用中省略 `Output.object`。
+对于 schema 之间的切换，追加新的 schema 并使用匹配的
+`Output.object`，同时保持原始 `textFormat` 不变。
+`textFormat` 会覆盖线上格式（wire format），因此它必须与全部更新之后
+的生效格式一致；`Output` 仍会针对自己的 schema 进行校验。
+
+这些控制也可与 `streamText` 和 `previousResponseId` 搭配使用，并共享
+[推理更新限制](#限制)。可以在同一条空系统消息中组合 `textFormatUpdate`
+和 `reasoningEffortUpdate` 来同时更改两项设置；
+连续的配置更新会被拒绝。在显式压缩之后，
+请以期望的格式和力度追加一条新的更新。
+
+使用消息级格式更新时，请省略请求级的 `reasoningEffortUpdate`。
+它会在前面插入一条力度更新，如果输入以格式更新开头，就会产生无效的
+连续配对。请改为在同一条空系统消息中组合这些变更；更早的历史
+永远不会被自动合并或重写。
+
+#### 缓存诊断
+
+将 `providerOptions.openai.promptCacheOptions.comparisonResponseId` 设为某个更早的响应，
+即可将当前请求与之对比：
+
+```ts
+const result = await generateText({
+  model: openai.responses('gpt-6-astra'),
+  messages,
+  providerOptions: {
+    openai: {
+      promptCacheOptions: { comparisonResponseId: previousResponse.id },
+    },
+  },
+});
+console.log(result.providerMetadata?.openai?.promptCacheDiagnostics);
+```
+
+对于流式调用，请在消费完流之后 await `result.providerMetadata`。
+诊断类型包括 `cache_hit`、`cache_miss`、
+`comparison_response_not_found` 和 `unavailable`。诊断是尽力而为的：
+缺失或不可用的诊断不会导致生成失败。`cache_hit`
+表示在该次对比中未检测到未命中；它并不能证明推理被保留，
+也不能证明所有输入 token 都被缓存。请使用
+`result.usage.inputTokenDetails.cacheReadTokens` 来度量报告的缓存复用。
+参见 [OpenAI 的缓存诊断指南](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics)。
 
 #### 对话中途调整推理力度
 
@@ -704,6 +923,12 @@ const result = await generateText({
 
 OpenAI responses API 通过 `openai.tools.webSearch` 工具支持网络搜索。
 
+<Note>
+  `openai.tools.webSearchPreview()` 已弃用。请改用
+  `openai.tools.webSearch()`。现有的 `searchContextSize` 和
+  `userLocation` 选项在两个工具上均受支持。
+</Note>
+
 ```ts
 const result = await generateText({
   model: openai('gpt-6-astra'),
@@ -740,6 +965,8 @@ for (const toolResult of result.toolResults) {
   }
 }
 ```
+
+`result.sources` 和来源流事件会暴露 `web_search_call.action.sources` 中返回的 URL。其中可能包含未被引用的 URL。内联引用则在 `text.citations` 和 `text-end.citations` 上单独提供，包括标题和提供商给出的文本范围。原始批注（annotation）仍保留在文本提供商元数据中。仅含引用的响应，以及没有检索数据的 `web_search_preview` 响应，会保留由引用派生的来源。
 
 网络搜索工具支持以下配置选项：
 
@@ -929,7 +1156,20 @@ const result = await generateText({
 
 代码解释器工具可通过以下方式配置：
 
-- **container**：容器 ID 字符串，或包含 `fileIds` 的对象，用于指定代码解释器可以使用的已上传文件
+- **container**：可以是：
+  - 复用现有容器的容器 ID（`string`），或
+  - 创建并配置新容器的配置 `object`。
+
+- **容器配置对象**
+  - **fileIds** _string[]_ —— 启动时在容器中可用的文件 ID
+  - **memoryLimit** _'1g' | '4g' | '16g' | '64g'_ —— 容器的内存限制
+  - **networkPolicy** —— 出站请求的网络访问策略：
+    - `{ type: 'disabled' }` —— 无出站网络访问
+    - `{ type: 'allowlist', allowedDomains: string[], domainSecrets?: Array<{ domain, name, value }> }`
+      —— 仅允许出站访问指定域名，并可为每个域名附带可选密钥
+
+组织所配置的托管工具设置必须允许所请求的网络策略。
+当组织禁用了网络访问时，allowlist 请求也无法启用网络。
 
 <Note>
   在处理 Code Interpreter 生成的文件时，可以同时从[文本
@@ -940,7 +1180,7 @@ const result = await generateText({
 
 #### MCP 工具
 
-OpenAI responses API 通过 `openai.tools.mcp` 工具支持连接到 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 服务器。这允许模型调用远程 MCP 服务器或服务连接器暴露的工具。
+OpenAI responses API 通过 `openai.tools.mcp` 工具支持连接到 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 服务器。这允许模型调用远程 MCP 服务器、服务连接器或 [Secure MCP 隧道](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels)暴露的工具。
 
 ```ts
 import { openai } from '@ai-sdk/openai';
@@ -959,19 +1199,43 @@ const result = await generateText({
 });
 ```
 
+对于通过 OpenAI Secure MCP 隧道暴露的私有 MCP 服务器，请提供其隧道 ID，而不是服务器 URL 或连接器 ID。先在 OpenAI 中配置该隧道，并对你的 MCP 服务器运行其隧道客户端。SDK 会使用已有的隧道；它不会创建或发现隧道：
+
+```ts
+const result = await generateText({
+  model: openai.responses('gpt-5-mini'),
+  prompt: 'Search the private knowledge base',
+  tools: {
+    mcp: openai.tools.mcp({
+      serverLabel: 'private-knowledge',
+      tunnelId: 'tunnel_0123456789abcdef0123456789abcdef',
+      serverDescription: 'A private knowledge base',
+      allowedTools: { readOnly: true },
+      requireApproval: 'always',
+    }),
+  },
+});
+```
+
+从环境变量读取隧道 ID 时，先检查它已定义再传给 `tunnelId`，后者要求字符串类型。
+
 MCP 工具可通过以下方式配置：
 
 - **serverLabel** _string_（必需）
 
   用于标识 MCP 服务器的标签。工具调用中会使用此标签来区分多个 MCP 服务器。
 
-- **serverUrl** _string_（未提供 `connectorId` 时必需）
+- **serverUrl** _string_（未提供 `connectorId` 和 `tunnelId` 时必需）
 
-  MCP 服务器的 URL。`serverUrl` 与 `connectorId` 必须提供其一。
+  MCP 服务器的 URL。不能与 `tunnelId` 同时使用。
 
-- **connectorId** _string_（未提供 `serverUrl` 时必需）
+- **connectorId** _string_（未提供 `serverUrl` 和 `tunnelId` 时必需）
 
-  服务连接器的标识符。`serverUrl` 与 `connectorId` 必须提供其一。
+  服务连接器的标识符。不能与 `tunnelId` 同时使用。
+
+- **tunnelId** _string_（未提供 `serverUrl` 和 `connectorId` 时必需）
+
+  已配置的 OpenAI Secure MCP 隧道的标识符。不能与 `serverUrl` 或 `connectorId` 同时使用。必须至少提供一种目标；既有的 URL 与连接器配置保持兼容。
 
 - **serverDescription** _string_（可选）
 
@@ -991,7 +1255,7 @@ MCP 工具可通过以下方式配置：
 
 - **authorization** _string_（可选）
 
-  用于向 MCP 服务器或连接器鉴权的 OAuth 访问令牌。
+  用于向 MCP 服务器或连接器（包括经隧道连接的服务器）鉴权的 OAuth 访问令牌。
 
 - **headers** _Record&lt;string, string&gt;_（可选）
 
@@ -1514,6 +1778,189 @@ const result = await generateText({
 
 更多细节请参阅 [OpenAI Tool Search 文档](https://platform.openai.com/docs/guides/tools-tool-search)。
 
+##### 在普通工具结果之后加载工具
+
+当由你自己的搜索函数来发现工具时，把
+`providerOptions.openai.additionalTools` 附加到它的工具结果部件上。Responses
+提供商会保留该普通结果，并在其后立即发出一个 `additional_tools` 条目。
+重放相同的消息会保留该插入位置。
+
+由于消息可能包含重放的、由客户端提供的历史，每个条目只会
+选择一个已在 `tools` 中注册的工具；提供商会发送它从该工具
+派生的定义，包括其描述和输入 schema。未在本次请求中注册的工具的条目
+会被丢弃并给出警告。
+
+```ts
+import {
+  openai,
+  type OpenAIResponsesToolResultOptions,
+  type OpenAIToolOptions,
+} from '@ai-sdk/openai';
+import { generateText, tool, type ModelMessage } from 'ai';
+import { z } from 'zod/v4';
+
+const messages: ModelMessage[] = [
+  { role: 'user', content: 'Find Linear and list my issues.' },
+  {
+    role: 'assistant',
+    content: [
+      {
+        type: 'tool-call',
+        toolCallId: 'search-1',
+        toolName: 'search',
+        input: {},
+      },
+    ],
+  },
+  {
+    role: 'tool',
+    content: [
+      {
+        type: 'tool-result',
+        toolCallId: 'search-1',
+        toolName: 'search',
+        output: {
+          type: 'json',
+          value: { connection: 'linear', connected: true },
+        },
+        providerOptions: {
+          openai: {
+            additionalTools: [
+              {
+                type: 'function',
+                name: 'list_issues',
+                description: 'List Linear issues.',
+                parameters: {
+                  type: 'object',
+                  properties: {},
+                  additionalProperties: false,
+                },
+              },
+            ],
+          } satisfies OpenAIResponsesToolResultOptions,
+        },
+      },
+    ],
+  },
+];
+
+const tools = {
+  search: tool({ inputSchema: z.object({}) }),
+  list_issues: tool({
+    description: 'List Linear issues.',
+    inputSchema: z.object({}),
+    execute: async () => ({ issues: ['Example issue'] }),
+    providerOptions: {
+      openai: { omitFromRequestTools: true } satisfies OpenAIToolOptions,
+    },
+  }),
+};
+
+const result = await generateText({
+  model: openai.responses('gpt-5.4'),
+  tools,
+  messages,
+  providerOptions: { openai: { store: false } },
+});
+
+// Keep the original messages, including the additionalTools option, on replay.
+messages.push(...result.responseMessages);
+messages.push({ role: 'user', content: 'List my issues again.' });
+await generateText({
+  model: openai.responses('gpt-5.4'),
+  tools,
+  messages,
+  providerOptions: { openai: { store: false } },
+});
+```
+
+`additionalTools` 接受 OpenAI 格式的工具定义：
+
+- `type: 'function'`，带 `name`、`parameters`，以及可选的 `description`、`strict`
+  和 `defer_loading`
+- `type: 'custom'`，带 `name`，以及可选的 `description` 和 `format`
+- `type: 'namespace'`，带 `name`、`description`，以及由函数定义组成的非空
+  `tools` 列表
+
+条目只负责选择已注册的工具；条目中的 `description`、`parameters`、
+`strict`、`defer_loading` 和 `format` 不会被发送。提供商会改为
+发送从已注册工具派生的定义：function 和
+namespace 条目使用该工具的描述、输入 schema、`strict` 设置
+和 `deferLoading` 选项，custom 条目使用其 `description` 和 `format`。
+namespace 条目只加载其列出的名称对应的已注册工具。条目
+也可以指定一个已经属于请求工具的工具；此时提供商会
+把该工具的定义在指定位置再次发送。设置了
+`allowedCallers` 的工具无法从历史中加载，因为插入的定义
+无法携带该限制；它们的条目会被丢弃并给出警告。当请求
+设置了 `allowedTools` 时，历史只能加载该集合中的工具，且
+namespace 条目不会被加载。请注册每个以此方式加载的工具，通常
+配合 `omitFromRequestTools: true`，并使其名称与条目保持一致。
+空数组不会发出任何条目。
+
+##### 在对话中的任意位置加载工具
+
+要在工具结果之外的其他位置添加工具，请在该位置添加一条带有
+`providerOptions.openai.additionalTools` 的空系统消息。Responses 提供商
+会在其位置发出一个 `additional_tools` 条目，因此更早的历史和
+顶层工具列表保持不变。这要求 `allowSystemInMessages: true`。
+同样的注册检查也适用：每个条目都必须指向 `tools` 中的一个工具，
+且提供商会发送已注册的定义。
+
+```ts
+import {
+  openai,
+  type OpenAIResponsesSystemMessageOptions,
+} from '@ai-sdk/openai';
+
+messages.push(
+  {
+    role: 'system',
+    content: '',
+    providerOptions: {
+      openai: {
+        additionalTools: [
+          {
+            type: 'function',
+            name: 'get_weather',
+            description: 'Get the weather for a city.',
+            parameters: {
+              type: 'object',
+              properties: { city: { type: 'string' } },
+              required: ['city'],
+              additionalProperties: false,
+            },
+          },
+        ],
+      } satisfies OpenAIResponsesSystemMessageOptions,
+    },
+  },
+  { role: 'user', content: 'What is the weather in Rome?' },
+);
+
+await generateText({
+  model: openai.responses('gpt-5.4'),
+  tools, // includes get_weather with omitFromRequestTools: true and its description
+  messages,
+  allowSystemInMessages: true,
+});
+```
+
+该控制消息的内容必须为空。它可以与
+`reasoningEffortUpdate` 或 `textFormatUpdate` 组合在同一条消息上，此时
+配置更新排在前面。
+
+`omitFromRequestTools: true` 只省略函数的顶层 Responses 工具
+定义。请把该函数保留在 `tools` 中，并且如果使用了 `activeTools`，也要把它包含
+在内：未激活的工具无法执行。对这些函数请使用自动工具选择；OpenAI 无法强制或把不在顶层列表中的工具加入允许清单。
+省略只影响序列化：应通过
+`activeTools` 或通过选择在服务器上注册哪些工具来决定用户可以运行哪些工具，
+而不是把它们排除在请求之外。
+
+`generateText` 和 `streamText` 都支持这种表示。对于流式调用，
+在重放对话时追加 `await result.responseMessages`。此
+支持面向直连的 `@ai-sdk/openai` Responses 请求；该提供商选项
+不保证获得 AI Gateway 支持。
+
 #### 自定义工具
 
 OpenAI Responses API 通过 `openai.tools.customTool` 工具支持
@@ -1632,11 +2079,11 @@ const result = await generateText({
 请改为按你声明的名称命名这些工具。
 
 <Note>
-  有三类工具无法加入允许清单，因为 OpenAI 的 `allowed_tools`
+  有些工具无法加入允许清单，因为 OpenAI 的 `allowed_tools`
   只能看到预加载的工具列表：[工具搜索工具](#工具搜索)、
-  标记了 `deferLoading` 的工具，以及归入命名空间的工具。在 `allowedTools` 中
+  标记了 `deferLoading` 或 `omitFromRequestTools` 的工具，以及归入命名空间的工具。在 `allowedTools` 中
   指定其中之一会将其从允许清单中移除并发出
-  警告；如果这导致没有任何工具，请求会以错误失败，
+  警告；如果这导致一个工具都不剩，请求会以错误失败，
   而不是静默地不发送任何限制。
 </Note>
 
@@ -1750,6 +2197,242 @@ const result = await generateText({
 PDF 文件应通过 `data` 字段传入，
 且 `mediaType` 应设置为 `'application/pdf'`。
 
+#### 视频理解
+
+`gpt-6.3-astra` 在 OpenAI Responses API 中通过 `openai.tools.videoRead` 工具和用户消息中的 `video/*` 文件引用支持视频理解。
+
+Responses API 中的视频理解仅限 `gpt-6.3-astra` 使用。其他模型和 Chat Completions API 会拒绝视频理解请求。
+
+##### 托管视频读取（`execution: 'server'`）
+
+使用 Files API 以 `purpose: 'user_data'` 上传视频，把它的 `providerReference` 作为 `video/*` 文件部件传入，并包含 `openai.tools.videoRead({ execution: 'server' })`。
+对于基于已存储响应的后续提问，把其 ID 作为 `previousResponseId` 传入，并只发送新的问题。
+
+```ts
+import { openai } from '@ai-sdk/openai';
+import { generateText, uploadFile } from 'ai';
+import { readFile } from 'node:fs/promises';
+
+const files = openai.files();
+const uploaded = await uploadFile({
+  api: files,
+  data: await readFile('./data/prudence.mp4'),
+  filename: 'prudence.mp4',
+  mediaType: 'video/mp4',
+  providerOptions: {
+    openai: { purpose: 'user_data' },
+  },
+});
+
+try {
+  const firstTurn = await generateText({
+    model: openai('gpt-6.3-astra'),
+    tools: {
+      video_read: openai.tools.videoRead({ execution: 'server' }),
+    },
+    messages: [
+      {
+        role: 'user',
+        content: [
+          {
+            type: 'file',
+            mediaType: 'video/mp4',
+            data: { type: 'reference', reference: uploaded.providerReference },
+          },
+          {
+            type: 'text',
+            text: 'What happens in this video? Include approximate timestamps.',
+          },
+        ],
+      },
+    ],
+  });
+
+  const followUp = await generateText({
+    model: openai('gpt-6.3-astra'),
+    tools: {
+      video_read: openai.tools.videoRead({ execution: 'server' }),
+    },
+    prompt: 'What is the most notable detail from the second half of the clip?',
+    providerOptions: {
+      openai: { previousResponseId: firstTurn.finalStep.response.id },
+    },
+  });
+
+  console.log(followUp.text);
+} finally {
+  await files.deleteFile?.({
+    file: uploaded.providerReference,
+  });
+}
+```
+
+##### 客户端视频读取（`execution: 'client'`）
+
+当省略 `conversation` 时，客户端视频读取默认使用 `store: false`。
+使用客户端视频读取时请省略 `previousResponseId`，以便 SDK 能在其无状态工具循环中重放调用和结果。
+对于元数据调用，返回时长、帧尺寸、源帧率和音频标志。对于不可用的片段，读取结果可以包含一条简短的、面向用户的说明。
+
+要把视频文件保留在你自己的存储中，在 `openai.tools.videoRead` 上设置 `execution: 'client'`，通过 `data: { type: 'reference', reference: { openai: 'checkout' } }` 传入客户端 `video_id`，并在 `execute` 中同时处理 `metadata` 和 `read` 请求：
+
+```ts
+import { openai } from '@ai-sdk/openai';
+import { generateText, stepCountIs } from 'ai';
+
+const result = await generateText({
+  model: openai('gpt-6.3-astra'),
+  stopWhen: stepCountIs(5),
+  tools: {
+    video_read: openai.tools.videoRead({
+      execution: 'client',
+      execute: async input => {
+        if (input.type === 'metadata') {
+          return {
+            type: 'metadata',
+            output: {
+              durationSeconds: 12,
+              width: 1920,
+              height: 1080,
+              sourceFps: 30,
+              hasAudio: true,
+            },
+          };
+        }
+
+        return {
+          type: 'read',
+          output: {
+            frames: [
+              {
+                timestampSeconds: input.startSeconds ?? 0,
+                imageUrl: 'data:image/jpeg;base64,...',
+              },
+            ],
+          },
+        };
+      },
+    }),
+  },
+  messages: [
+    {
+      role: 'user',
+      content: [
+        {
+          type: 'file',
+          mediaType: 'video/mp4',
+          data: { type: 'reference', reference: { openai: 'checkout' } },
+          providerOptions: { openai: { execution: 'client' } },
+        },
+        { type: 'text', text: 'What happens between 0:01 and 0:03?' },
+      ],
+    },
+  ],
+});
+```
+
+#### 音频理解
+
+`gpt-6.3-astra` 在 OpenAI Responses API 中通过用户消息中的 `audio/*` 文件部件支持直接的音频理解。支持的格式有 `.wav`（`audio/wav`）、`.mp3`（`audio/mpeg`）、`.m4a`（`audio/mp4`）、`.webm`（`audio/webm`）、`.ogg`（`audio/ogg`），以及原始单声道有符号 16 位小端 `.pcm`（`audio/pcm`）。
+
+Responses API 中的音频理解仅限 `gpt-6.3-astra` 使用。不支持远程音频 URL；请提供内联音频字节/base64，或已上传的 Files API 引用（`purpose: 'user_data'`）。
+
+##### 内联与已上传音频
+
+```ts
+import { openai } from '@ai-sdk/openai';
+import { generateText, uploadFile } from 'ai';
+import { readFile } from 'node:fs/promises';
+
+// Inline audio
+const inlineResult = await generateText({
+  model: openai('gpt-6.3-astra'),
+  messages: [
+    {
+      role: 'user',
+      content: [
+        {
+          type: 'file',
+          mediaType: 'audio/mpeg',
+          data: await readFile('./data/galileo.mp3'),
+        },
+        {
+          type: 'text',
+          text: 'Summarize what the speaker says in this recording.',
+        },
+      ],
+    },
+  ],
+});
+
+// Uploaded audio via the Files API
+const files = openai.files();
+const uploaded = await uploadFile({
+  api: files,
+  data: await readFile('./data/galileo.mp3'),
+  filename: 'galileo.mp3',
+  mediaType: 'audio/mpeg',
+  providerOptions: {
+    openai: { purpose: 'user_data' },
+  },
+});
+
+try {
+  const uploadedResult = await generateText({
+    model: openai('gpt-6.3-astra'),
+    messages: [
+      {
+        role: 'user',
+        content: [
+          {
+            type: 'file',
+            mediaType: 'audio/mpeg',
+            data: { type: 'reference', reference: uploaded.providerReference },
+          },
+          { type: 'text', text: 'What key points are mentioned?' },
+        ],
+      },
+    ],
+  });
+  console.log(uploadedResult.text);
+} finally {
+  await files.deleteFile?.({ file: uploaded.providerReference });
+}
+```
+
+##### 原始 PCM 与提示词缓存
+
+对于原始 PCM（`audio/pcm`），请在 `providerOptions.openai.audioFormat` 中提供介于 8,000 到 48,000 Hz 之间的整数 `sampleRate`。要在后续提问之间缓存一段录音，请在请求上设置 `promptCacheOptions: { mode: 'explicit' }`，并在音频部件上设置 `promptCacheBreakpoint: { mode: 'explicit' }`：
+
+```ts
+const pcmResult = await generateText({
+  model: openai('gpt-6.3-astra'),
+  providerOptions: {
+    openai: {
+      promptCacheOptions: { mode: 'explicit' },
+    },
+  },
+  messages: [
+    {
+      role: 'user',
+      content: [
+        {
+          type: 'file',
+          mediaType: 'audio/pcm',
+          data: await readFile('./clip.pcm'),
+          providerOptions: {
+            openai: {
+              audioFormat: { type: 'audio/pcm', sampleRate: 16000 },
+              promptCacheBreakpoint: { mode: 'explicit' },
+            },
+          },
+        },
+        { type: 'text', text: 'What interrupted the speaker?' },
+      ],
+    },
+  ],
+});
+```
+
 #### 结构化输出
 
 OpenAI Responses API 支持结构化输出。你可以将 `generateText` 或 `streamText` 与 [`Output`](/docs/reference/ai-sdk-core/output) 搭配使用来强制结构化输出。
@@ -1774,6 +2457,49 @@ const result = await generateText({
   prompt: 'Generate a lasagna recipe.',
 });
 ```
+
+对于使用 `generateText` 的非流式 JSON 输出，当响应中包含标记为 `phase: 'final_answer'` 的消息时，SDK 只会把最后一条这样的消息解析进 `result.output`。这可以防止解说性内容或重复的最终答案被拼接成无效的 JSON。返回的 `text`、`content`、响应消息和 token 用量仍像之前一样包含完整的响应。
+
+#### 拒答（Refusals）
+
+Responses API 可以用一个 `refusal` 内容部件来回答请求，而不是
+`output_text`。提供商会把拒答说明作为文本呈现，
+并在 `generateText` 和 `streamText` 中都报告
+`content-filter` 结束原因。当同一个响应还包含客户端函数调用时，
+结束原因则改为 `tool-calls`，因此工具仍会被执行；
+拒答文本仍是内容的一部分。
+
+拒答内容部件主要出现在结构化输出（`Output.object` 或
+传给模型的 JSON schema）场景下。使用结构化输出时，拒答意味着
+无法生成对象：`generateText` 会抛出 `NoObjectGeneratedError`，
+拒答文本位于 `error.text`，且 `error.finishReason` 被设为 `'content-filter'`。
+
+```ts
+import { NoObjectGeneratedError, Output, generateText } from 'ai';
+import { openai } from '@ai-sdk/openai';
+import { z } from 'zod';
+
+try {
+  await generateText({
+    model: openai.responses('gpt-4o'),
+    output: Output.object({
+      schema: z.object({ steps: z.array(z.string()) }),
+    }),
+    prompt: '...',
+  });
+} catch (error) {
+  if (NoObjectGeneratedError.isInstance(error)) {
+    // the model's refusal explanation
+    console.log(error.text);
+    // 'content-filter'
+    console.log(error.finishReason);
+  }
+}
+```
+
+不使用结构化输出时，模型仍可能以纯文本形式拒绝。这样的
+响应会作为普通文本到达，结束原因为 `stop`，因此如果需要检测拒绝，
+请在你的应用中检查文本。
 
 #### 文本部件中的类型化 providerMetadata
 
@@ -1834,6 +2560,10 @@ for (const part of result.content) {
         case 'url_citation':
           // url_citation is returned from web_search and provides:
           // properties: type, url, title, start_index and end_index
+          break;
+        case 'file_search':
+          // Retrieved file-search result; provides fileId.
+          // The filename is available as part.filename.
           break;
         case 'file_citation':
           // file_citation is returned from file_search and provides:
@@ -1913,12 +2643,15 @@ for (const part of result.content) {
 }
 ```
 
+当 API 响应中包含文件搜索结果时，每个被检索到的文件都会作为文档来源暴露一次，即使它有多个匹配片段或未被引用。内联文件引用可在 `text.citations` 和 `text-end.citations` 上获取。如果响应省略了文件搜索结果，出于兼容性考虑，文件引用仍会作为文档来源保留。生成的文件路径仍是来源部件，不会被当作引用。
+
 #### 源文档部件中的类型化 providerMetadata
 
 对于源文档部件，当 `part.type === 'source'` 且 `sourceType === 'document'` 时，`providerMetadata` 以 `OpenaiResponsesSourceDocumentProviderMetadata` 的形式提供。
 
 该元数据同样是带必需 `type` 字段的可辨识联合。受支持的类型包括：
 
+- `file_search`（被检索的文件；包含 `fileId`）
 - `file_citation`
 - `container_file_citation`
 - `file_path`
@@ -2150,6 +2883,30 @@ API](https://developers.openai.com/api/docs/guides/batch) 支持异步文本生�
 每个请求指定其 `type` 和 `model`。OpenAI 要求批次中的每个文本
 请求使用相同的模型，模型不一致时会在提交前抛出异常。
 
+#### 提供商选项
+
+批次级选项放在 `providerOptions.openai` 中：
+
+- **inputFileExpiresAfter** _number_
+
+  上传的批次输入文件的生存时间（秒）。OpenAI 接受
+  3600（1 小时）到 2592000（30 天）之间的整数。默认为 48 小时。
+
+- **outputFileExpiresAfter** _number_
+
+  批次输出与错误文件的生存时间（秒），从每个文件
+  创建时起算。OpenAI 接受 3600（1 小时）到
+  2592000（30 天）之间的整数。省略时，适用 OpenAI 的默认文件保留策略。
+
+#### 提供商元数据
+
+批次启动结果包含 `providerMetadata.openai.inputFileId`，以及
+当 OpenAI 有报告时的 `inputFileExpiresAt`。`experimental_getBatchStatus` 结果，以及 `experimental_listBatches` 结果中 `batches` 数组的
+每一项（而非分页本身），在 OpenAI 创建了这些文件之后会包含
+`providerMetadata.openai.outputFileId` 和 `errorFileId`；
+`experimental_startBatch` 结果则不包含。报告的文件 ID 并不代表该文件仍可
+下载：它可能已过期或被删除。
+
 #### Webhooks
 
 <Note>
@@ -2257,7 +3014,9 @@ OpenAI 聊天模型可用的可选提供商选项如下：
   设为 'priority' 可通过企业（Enterprise）权限获得更快处理（适用于 gpt-4、gpt-5、gpt-5-mini、o3、o4-mini；不支持 gpt-5-nano）。
   'fast' 是 'priority' 层级的较新名称，两者可互换，gpt-5.6 及更早版本的响应
   对二者都报告 `serviceTier: 'priority'`。
-  设为 'ultrafast' 可使用需访问控制的 Ultrafast 处理（仅适用于 gpt-5.6-sol）。
+  设为 'ultrafast' 可在 `gpt-6-astra`、
+  `gpt-6.1-sol`、`gpt-6.2-astra` 和 `gpt-6.2-sol` 上使用需访问控制的 Ultrafast 处理。`gpt-5.6-sol` 不接受此层级。
+  GPT-6.3 Astra 支持 `fast`，不支持 `ultrafast`。
 
   默认为 'auto'。
 
@@ -2269,6 +3028,7 @@ OpenAI 聊天模型可用的可选提供商选项如下：
 - **textVerbosity** _'low' | 'medium' | 'high'_
 
   控制模型响应的详尽程度。值越低响应越简洁，值越高响应越详尽。
+  GPT-4.1、GPT-4.1 mini/nano、GPT-4o 和 GPT-4o mini 仅接受 `'medium'`。
 
 - **promptCacheKey** _string_
 
@@ -2280,7 +3040,7 @@ OpenAI 聊天模型可用的可选提供商选项如下：
 
 - **promptCacheRetention** _'in_memory' | '24h'_
 
-  GPT-5.6 之前模型的旧版保留策略。设为 `'24h'` 可在受支持模型上启用扩展提示词缓存。对于 GPT-5.6 及更高版本的模型，请改用 `promptCacheOptions.ttl`。
+  旧版提示词缓存保留策略。GPT-5.5 和 GPT-5.6 模型仅接受 `'24h'`；这些模型不支持 `'in_memory'`。GPT-5.6 还支持 `promptCacheOptions.ttl`。对于 GPT-6 模型，请改用 `promptCacheOptions.ttl`。
 
 - **safetyIdentifier** _string_
 
@@ -2293,6 +3053,48 @@ OpenAI 聊天模型可用的可选提供商选项如下：
 - **forceReasoning** _boolean_
 
   强制将此模型视为推理模型。这适用于"隐身"推理模型（例如通过自定义 baseURL 接入），其模型 ID 不在 SDK 的允许清单中。启用后，SDK 会应用推理模型参数兼容规则，并将 `systemMessageMode` 默认为 `developer`（除非另行覆盖）。
+
+#### 消息名称
+
+Chat Completions 在每条 system、developer、
+user 或 assistant 消息上接受一个可选的参与者名称。在消息上设置 `providerOptions.openai.name`，
+可以帮助模型区分同一角色的不同参与者。尽可能使用化名而不是
+个人身份标识；名称会随消息一起发送给提供商。
+
+```ts
+import { openai, type OpenAIChatMessageProviderOptions } from '@ai-sdk/openai';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: openai.chat('gpt-4.1-mini'),
+  messages: [
+    {
+      role: 'user',
+      content: 'My favorite color is blue.',
+      providerOptions: {
+        openai: { name: 'alice' } satisfies OpenAIChatMessageProviderOptions,
+      },
+    },
+    {
+      role: 'user',
+      content: 'My favorite color is green. What are our favorite colors?',
+      providerOptions: {
+        openai: { name: 'bob' } satisfies OpenAIChatMessageProviderOptions,
+      },
+    },
+  ],
+});
+```
+
+名称也可与 `streamText` 搭配使用。请在消息上进行配置，而不是在
+单个内容部件上或调用级提供商选项中。非字符串值
+会在提供商选项校验时被拒绝。工具消息不支持
+参与者名称：已配置的名称会以 `unsupported` 警告被省略。
+
+此选项适用于通过 `openai.chat()` 使用的 Chat Completions，包括使用 `providerOptions.openai.name` 的 Azure
+聊天模型。默认的 OpenAI Responses
+模型不支持消息名称。名称标识的是对话参与者；
+它与调用级的 `user` 和 `safetyIdentifier` 选项是分开的。
 
 #### 推理
 
@@ -2411,6 +3213,33 @@ console.log(JSON.stringify(result.output, null, 2));
 你需要将 Zod 的 `.nullish()` 和 `.optional()` 改为 `.nullable()`。
 
 </Note>
+
+#### 拒答（Refusals）
+
+拒答主要发生在你请求结构化输出时。当 OpenAI 拒绝
+一个请求时，提供商会把拒答说明作为文本呈现，并在 `generateText` 和
+`streamText` 中报告 `content-filter` 结束原因：
+
+```ts
+const { text, finishReason } = await generateText({
+  model: openai.chat('gpt-4o'),
+  prompt: '...',
+});
+
+if (finishReason === 'content-filter') {
+  // `text` contains the model's refusal explanation
+}
+```
+
+当你请求结构化输出时，拒答意味着无法
+生成对象：`generateText` 会抛出 `NoObjectGeneratedError`，
+拒答文本位于 `error.text`。
+
+当你请求 logprobs 时，`providerMetadata.openai.logprobs` 包含
+所有已发出 token 的对数概率：先是内容 logprobs，随后是
+拒答 logprobs。这对 `generateText` 和 `streamText` 都一样；对于
+`streamText`，所有流式 token 的 logprobs 会在流
+结束时报告。
 
 #### Logprobs
 
@@ -2657,7 +3486,7 @@ OpenAI 为包括 `gpt-4o` 和 `gpt-4o-mini` 在内的受支持模型推出了[�
   需显式开启。
 - 你可以使用响应的 `usage` 通过 `usage.inputTokenDetails.cacheReadTokens` 访问命中缓存的提示词 token 数量。
 - 对于 GPT-5.6 及更高版本的模型，`usage.inputTokenDetails.cacheWriteTokens` 报告写入缓存的 token。
-- 对于 GPT-5.6 及更高版本的模型，`promptCacheOptions.ttl` 设置 30 分钟的最小缓存生存期。更早的模型通常将内存中的前缀保留 5-10 分钟不活跃时间，最长一小时。
+- 对于 GPT-5.6 及更高版本的模型，`promptCacheOptions.ttl` 设置 30 分钟的最小缓存生存期。聊天模型仅支持 `'30m'`。12 小时生存期可用于 [Responses 模型](#responses-模型)。更早的模型通常将内存中的前缀保留 5-10 分钟不活跃时间，最长一小时。
 
 ```ts highlight="9"
 import { openai } from '@ai-sdk/openai';
@@ -2670,6 +3499,8 @@ const { text, usage } = await generateText({
 
 console.log('Cached tokens:', usage.inputTokenDetails.cacheReadTokens);
 ```
+
+如果你从数据库加载对话历史后发现缓存 token 数量下降，请参见[存储消息导致的提示词缓存未命中](/docs/troubleshooting/prompt-cache-misses-with-stored-messages)。
 
 要提高缓存命中率，你可以使用 `promptCacheKey` 选项手动控制缓存：
 
@@ -2690,7 +3521,7 @@ const { text, usage } = await generateText({
 console.log('Cached tokens:', usage.inputTokenDetails.cacheReadTokens);
 ```
 
-GPT-5.6 及更高版本的模型支持在文本、图像和文件内容块上设置显式缓存断点。设置请求级缓存键，并用 `promptCacheBreakpoint` 标记每个可复用前缀的结尾：
+GPT-5.6 及更高版本的模型支持在文本、图像和文件内容块上设置显式缓存断点。设置请求级缓存键，并用 `promptCacheBreakpoint` 标记每个可复用前缀的结尾。对于 Responses 模型，断点可以设置自己的 `ttl`（例如 `{ mode: 'explicit', ttl: '12h' }`）来覆盖请求级的 `promptCacheOptions.ttl`：
 
 ```ts highlight="9-12,20-28"
 import {
@@ -2858,40 +3689,59 @@ OpenAI 补全模型可用的可选提供商选项如下：
 
 ### 模型能力
 
-| 模型                  | 图像输入    | 音频输入    | 对象生成          | 工具使用   |
-| --------------------- | ----------- | ----------- | ----------------- | ---------- |
-| `gpt-6-astra`         | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-6.1-sol`         | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-6-luna`          | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-6-sol`           | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.6`             | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.6-luna`        | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.6-sol`         | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.6-terra`       | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.5`             | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.4-pro`         | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.4`             | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.4-mini`        | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.4-nano`        | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.3-chat-latest` | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.2-pro`         | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.2-chat-latest` | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.2`             | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.1-codex-mini`  | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.1-codex`       | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.1-chat-latest` | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5.1`             | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5-pro`           | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5`               | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5-mini`          | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5-nano`          | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5-codex`         | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-5-chat-latest`   | <Check />   | <Cross />   | <Cross />         | <Cross />  |
-| `gpt-4.1`             | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-4.1-mini`        | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-4.1-nano`        | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-4o`              | <Check />   | <Cross />   | <Check />         | <Check />  |
-| `gpt-4o-mini`         | <Check />   | <Cross />   | <Check />         | <Check />  |
+可以使用 `openaiModelCapabilities(modelId)` 按端点查询模型的能力和
+提供商选项。模型 ID 支持自动补全，且查询
+不需要 API 调用。对于未知的模型 ID 会返回 `undefined`。
+
+```ts
+import { openaiModelCapabilities } from '@ai-sdk/openai';
+
+const model = openaiModelCapabilities('gpt-5.6');
+console.log(model?.endpoints.responses);
+```
+
+{/* model-capabilities:openai-language:start */}
+
+| 模型                  | 图像输入  | 音频输入                          | 视频输入                          | 对象生成  | 工具使用   |
+| --------------------- | --------- | -------------------------------- | -------------------------------- | --------- | ---------- |
+| `gpt-6.3-astra`       | <Check /> | 条件性：仅 Responses API。        | 条件性：仅 Responses API。        | <Check /> | <Check />  |
+| `gpt-6.2-astra`       | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-6.2-sol`         | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-6-astra`         | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-6.1-sol`         | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-6.1-terra`       | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-6-luna`          | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-6-sol`           | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.6`             | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.6-luna`        | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.6-sol`         | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.6-terra`       | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.5`             | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.4-pro`         | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.4`             | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.4-mini`        | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.4-nano`        | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.3-chat-latest` | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.2-pro`         | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.2-chat-latest` | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.2`             | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.1-codex-mini`  | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.1-codex`       | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.1-chat-latest` | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5.1`             | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5-pro`           | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5`               | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5-mini`          | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5-nano`          | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5-codex`         | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-5-chat-latest`   | <Check /> | <Cross />                        | <Cross />                        | <Cross /> | <Cross />  |
+| `gpt-4.1`             | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-4.1-mini`        | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-4.1-nano`        | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-4o`              | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+| `gpt-4o-mini`         | <Check /> | <Cross />                        | <Cross />                        | <Check /> | <Check />  |
+
+{/* model-capabilities:openai-language:end */}
 
 <Note>
   上表列出了热门模型。完整可用模型列表请参阅 [OpenAI
@@ -2899,7 +3749,73 @@ OpenAI 补全模型可用的可选提供商选项如下：
   提供商模型 ID 以字符串形式传入。
 </Note>
 
+#### 请求能力
+
+推理与采样支持取决于所选模型和请求选项。
+条件性单元格描述了参数在何种情况下受支持。每个推理模型
+都会列出它接受的推理力度。"未声明"表示
+该模型不做推理。
+
+{/* model-capabilities:openai-language-request:start */}
+
+| 模型                  | 推理      | 推理力度                                        | Temperature                                      | Top P                                            |
+| --------------------- | --------- | ----------------------------------------------- | ------------------------------------------------ | ------------------------------------------------ |
+| `gpt-6.3-astra`       | <Check /> | `low`、`medium`、`high`、`xhigh`、`max`         | <Cross />                                        | <Cross />                                        |
+| `gpt-6.2-astra`       | <Check /> | `low`、`medium`、`high`、`xhigh`、`max`         | <Cross />                                        | <Cross />                                        |
+| `gpt-6.2-sol`         | <Check /> | `low`、`medium`、`high`、`xhigh`、`max`         | <Cross />                                        | <Cross />                                        |
+| `gpt-6-astra`         | <Check /> | `low`、`medium`、`high`、`xhigh`、`max`         | <Cross />                                        | <Cross />                                        |
+| `gpt-6.1-sol`         | <Check /> | `low`、`medium`、`high`、`xhigh`、`max`         | <Cross />                                        | <Cross />                                        |
+| `gpt-6.1-terra`       | <Check /> | `none`、`low`、`medium`、`high`、`xhigh`、`max` | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-6-luna`          | <Check /> | `none`、`low`、`medium`、`high`、`xhigh`、`max` | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-6-sol`           | <Check /> | `none`、`low`、`medium`、`high`、`xhigh`、`max` | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-5.6`             | <Check /> | `none`、`low`、`medium`、`high`、`xhigh`、`max` | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-5.6-luna`        | <Check /> | `none`、`low`、`medium`、`high`、`xhigh`、`max` | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-5.6-sol`         | <Check /> | `none`、`low`、`medium`、`high`、`xhigh`、`max` | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-5.6-terra`       | <Check /> | `none`、`low`、`medium`、`high`、`xhigh`、`max` | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-5.5`             | <Check /> | `none`、`low`、`medium`、`high`、`xhigh`        | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-5.4-pro`         | <Check /> | `medium`、`high`、`xhigh`                       | <Cross />                                        | <Cross />                                        |
+| `gpt-5.4`             | <Check /> | `none`、`low`、`medium`、`high`、`xhigh`        | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-5.4-mini`        | <Check /> | `none`、`low`、`medium`、`high`、`xhigh`        | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-5.4-nano`        | <Check /> | `none`、`low`、`medium`、`high`、`xhigh`        | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-5.3-chat-latest` | <Check /> | `medium`                                        | <Cross />                                        | <Cross />                                        |
+| `gpt-5.2-pro`         | <Check /> | `medium`、`high`、`xhigh`                       | <Cross />                                        | <Cross />                                        |
+| `gpt-5.2-chat-latest` | <Check /> | `medium`                                        | <Cross />                                        | <Cross />                                        |
+| `gpt-5.2`             | <Check /> | `none`、`low`、`medium`、`high`、`xhigh`        | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-5.1-codex-mini`  | <Check /> | `none`、`low`、`medium`、`high`                 | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-5.1-codex`       | <Check /> | `none`、`low`、`medium`、`high`                 | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-5.1-chat-latest` | <Check /> | `medium`                                        | <Cross />                                        | <Cross />                                        |
+| `gpt-5.1`             | <Check /> | `none`、`low`、`medium`、`high`                 | 条件性：仅当推理力度为 none 时。                  | 条件性：仅当推理力度为 none 时。                  |
+| `gpt-5-pro`           | <Check /> | `high`                                          | <Cross />                                        | <Cross />                                        |
+| `gpt-5`               | <Check /> | `minimal`、`low`、`medium`、`high`              | <Cross />                                        | <Cross />                                        |
+| `gpt-5-mini`          | <Check /> | `minimal`、`low`、`medium`、`high`              | <Cross />                                        | <Cross />                                        |
+| `gpt-5-nano`          | <Check /> | `minimal`、`low`、`medium`、`high`              | <Cross />                                        | <Cross />                                        |
+| `gpt-5-codex`         | <Check /> | `low`、`medium`、`high`                         | <Cross />                                        | <Cross />                                        |
+| `gpt-5-chat-latest`   | <Cross /> | 未声明                                          | <Check />                                        | <Check />                                        |
+| `gpt-4.1`             | <Cross /> | 未声明                                          | <Check />                                        | <Check />                                        |
+| `gpt-4.1-mini`        | <Cross /> | 未声明                                          | <Check />                                        | <Check />                                        |
+| `gpt-4.1-nano`        | <Cross /> | 未声明                                          | <Check />                                        | <Check />                                        |
+| `gpt-4o`              | <Cross /> | 未声明                                          | <Check />                                        | <Check />                                        |
+| `gpt-4o-mini`         | <Cross /> | 未声明                                          | <Check />                                        | <Check />                                        |
+
+{/* model-capabilities:openai-language-request:end */}
+
+GPT-5 Pro、GPT-5.2 Pro 和 GPT-5.4 Pro 使用 Responses API。GPT-5 Pro
+和 GPT-5.4 Pro 不支持 flex 处理。GPT-5.2 Pro 的 flex 处理
+可能受可用容量限制。
+
+对于 GPT-5.1、GPT-5.2、GPT-5.4（包括 mini/nano）、GPT-5.5 和 GPT-5.6
+模型，logprobs 要求推理力度为 `'none'`。GPT-5、GPT-5 mini/nano、
+GPT-5 Pro、GPT-5.2 Pro 和 GPT-5.4 Pro 不支持 logprobs。不受支持的
+logprobs 设置会被移除并给出警告。
+
+目录中出于兼容性考虑保留了已停产的模型 ID。其中包括
+GPT-4.1 nano、GPT-5 chat-latest、GPT-5 Codex、GPT-5.1 chat-latest/Codex/Codex mini、
+GPT-5.2 和 GPT-5.3 chat-latest、GPT-image-1、GPT-image-1 mini、GPT-image-1.5，
+以及 DALL-E 2/3；它们的历史能力条目并不代表 API 可用性。
+
 ## 实时模型
+
+OpenAI Realtime 还通过 `getServerWebSocketConfig({ intent })` 支持受信任的[服务器拥有的连接](/docs/ai-sdk-core/realtime#server-owned-connections)，提供对话与语音转写两种意图（intent），并带有规范化的补全用量。请在连接建立与事件序列化时使用相同的意图。OpenAI Live 保留其仅对话的服务器连接 API 和时长快照。
 
 <Note type="warning">Realtime 是实验性功能。</Note>
 
@@ -2925,9 +3841,9 @@ ID 保持 Realtime 默认。请求失败后提供商会保持所用 API 不变�
 Live 支持**经由应用自有中继并带客户端委托的浏览器 WSS 会话**，
 浏览器运行时使用 `experimental_useRealtime`，并可选
 浏览器直连 WebRTC。智能体与工具执行由你的应用负责；Live
-委托不会调用 `onToolCall`。对于底层服务器适配器，可用 `liveModel.getServerWebSocketConfig()` 获取仅限服务器的连接
+委托不会调用 `onToolCall`。对于底层服务器适配器，可用 `await liveModel.getServerWebSocketConfig()` 获取仅限服务器的连接
 设置，并用
-`liveModel.serializeClientEvent()` 序列化命令。用
+`liveModel.serializeClientEvent()` 序列化命令。使用异步 API 密钥提供方时，连接设置会异步解析。用
 `liveModel.createServerEventParser()` 为每条连接创建一个解析器，把传入的 JSON 交给返回的
 函数。它返回归一化事件数组，并将每个原始事件保留在
 `raw` 中。
@@ -3014,6 +3930,17 @@ SDP 设置期间启动会话，并通过 SDP 协商音频格式。Live 的启动
 提供商编解码器或传输方式。[Realtime 指南](/docs/ai-sdk-core/realtime)介绍的是
 旧版基于 token 的回合制会话。
 
+### 模型能力
+
+{/* model-capabilities:openai-realtime:start */}
+
+| 模型           | 对话   | 传输方式          |
+| -------------- | ------------ | ----------------- |
+| `gpt-live-1`   | 连续   | websocket, webrtc |
+| `gpt-realtime` | 回合制   | websocket         |
+
+{/* model-capabilities:openai-realtime:end */}
+
 ## 嵌入模型
 
 你可以使用 `.embedding()` 工厂方法创建调用 [OpenAI embeddings API](https://platform.openai.com/docs/api-reference/embeddings)
@@ -3056,11 +3983,15 @@ OpenAI 嵌入模型可用的可选提供商选项如下：
 
 ### 模型能力
 
+{/* model-capabilities:openai-embedding:start */}
+
 | 模型                     | 默认维度           | 自定义维度        |
 | ------------------------ | ------------------ | ----------------- |
 | `text-embedding-3-large` | 3072               | <Check />         |
 | `text-embedding-3-small` | 1536               | <Check />         |
 | `text-embedding-ada-002` | 1536               | <Cross />         |
+
+{/* model-capabilities:openai-embedding:end */}
 
 ## 图像模型
 
@@ -3079,6 +4010,14 @@ const model = openai.image('gpt-image-2.5-sunburst');
 ### 图像编辑
 
 OpenAI 的 `gpt-image-*` 模型支持强大的图像编辑能力。通过 `prompt.images` 传入输入图像，即可变换、合并或编辑已有图像。
+
+<Note type="warning">
+  提供商会使用 `createOpenAI` 的 `fetch` 选项，
+  在把远程输入图像和蒙版上传到 OpenAI 之前先下载它们。
+  对于 Node.js 上不受信任的 URL，请在该处传入 `guarded-fetch` 传输。
+  参见 [Secure URL
+  Fetching](/docs/advanced/secure-url-fetching#opt-in-dns-protection-on-nodejs)。
+</Note>
 
 #### 基本图像编辑
 
@@ -3139,6 +4078,31 @@ const { images } = await generateImage({
 });
 ```
 
+#### 内容审核（Moderation）
+
+GPT Image 模型在编辑和生成上都接受 `moderation` 级别。默认值 `auto` 是标准过滤；`low` 应用更宽松的过滤：
+
+```ts
+import { readFileSync } from 'node:fs';
+import { openai, type OpenAIImageModelEditOptions } from '@ai-sdk/openai';
+import { generateImage } from 'ai';
+
+const imageBuffer = readFileSync('./input-image.png');
+
+const { images } = await generateImage({
+  model: openai.image('gpt-image-2.5-flare'),
+  prompt: {
+    text: 'Draw the same scene at dusk',
+    images: [imageBuffer],
+  },
+  providerOptions: {
+    openai: {
+      moderation: 'low',
+    } satisfies OpenAIImageModelEditOptions,
+  },
+});
+```
+
 #### 多图像合并
 
 将多张参考图像合并为单一输出。`gpt-image-*` 模型最多支持 16 张输入图像：
@@ -3166,16 +4130,22 @@ const { images } = await generateImage({
 
 ### 模型能力
 
+{/* model-capabilities:openai-image:start */}
+
 | 模型                     | 尺寸                                   |
 | ------------------------ | -------------------------------------- |
+| `gpt-image-2.6-flare`    | 标准预设与自定义尺寸 |
+| `gpt-image-2.6-sunburst` | 标准预设与自定义尺寸 |
 | `gpt-image-2.5-flare`    | 标准预设与自定义尺寸 |
 | `gpt-image-2.5-sunburst` | 标准预设与自定义尺寸 |
-| `gpt-image-2`            | 1024x1024, 1536x1024, 1024x1536        |
+| `gpt-image-2`            | 标准预设与自定义尺寸 |
 | `gpt-image-1.5`          | 1024x1024, 1536x1024, 1024x1536        |
 | `gpt-image-1-mini`       | 1024x1024, 1536x1024, 1024x1536        |
 | `gpt-image-1`            | 1024x1024, 1536x1024, 1024x1536        |
 | `dall-e-3`               | 1024x1024, 1792x1024, 1024x1792        |
 | `dall-e-2`               | 256x256, 512x512, 1024x1024            |
+
+{/* model-capabilities:openai-image:end */}
 
 快速、通用的图像生成请使用 `gpt-image-2.5-flare`；
 当编辑精度和指令遵循是
@@ -3211,6 +4181,28 @@ const { image } = await generateImage({
   },
 });
 ```
+
+`gpt-image-2.6-flare` 和 `gpt-image-2.6-sunburst` 模型支持以下附加选项：
+
+- **complexity** _'low' | 'medium' | 'high'_ - 模型在图像中投入的细节程度（生成与编辑）。API 默认为 `high`。
+- **outputFormat: 'gif'** _（仅生成）_ - 生成动态 GIF。使用 **frameCount**（2-64，API 默认 9）和 **frameDurationMs**（20-2000，API 默认 200）来控制动画。
+- **markup** _string_ _（仅编辑）_ - 一张透明 PNG（HTTPS URL 或 base64 data URL），叠加在第一张输入图像上，用于标记要更改的区域。受 `gpt-image-2.5-*` 和 `gpt-image-2.6-*` 模型支持。它不能与 `mask` 同时使用；同时提供两者会抛出错误。
+
+```ts
+const { image } = await generateImage({
+  model: openai.image('gpt-image-2.6-flare'),
+  prompt: 'A red panda waving hello, flat illustration',
+  providerOptions: {
+    openai: {
+      outputFormat: 'gif',
+      frameCount: 9,
+      frameDurationMs: 200,
+    } satisfies OpenAIImageModelGenerationOptions,
+  },
+});
+```
+
+所有图像选项还接受 `safetyIdentifier`（最多 128 个字符），以帮助 OpenAI 检测你的最终用户的滥用行为。
 
 关于 `generateImage()` 的更多内容请参见[图像生成](/docs/ai-sdk-core/image-generation)。
 
@@ -3256,26 +4248,54 @@ const result = await transcribe({
 });
 ```
 
-要获取词级时间戳，请指定粒度：
+对于 `gpt-transcribe`，请使用 `languages` 指定期望的语言，使用 `keywords` 指定名称、首字母缩写和领域词汇。这些提示会作为重复的
+`languages[]` 和 `keywords[]` multipart 字段发送：
 
-```ts highlight="8-9"
+```ts
 import { transcribe } from 'ai';
 import { openai, type OpenAITranscriptionModelOptions } from '@ai-sdk/openai';
 
 const result = await transcribe({
-  model: openai.transcription('whisper-1'),
+  model: openai.transcription('gpt-transcribe'),
   audio: new Uint8Array([1, 2, 3, 4]),
   providerOptions: {
     openai: {
-      //timestampGranularities: ['word'],
-      timestampGranularities: ['segment'],
+      languages: ['en', 'fr'],
+      keywords: ['premium plan', 'AC-42'],
+      prompt: 'A customer support call.',
     } satisfies OpenAITranscriptionModelOptions,
   },
 });
-
-// Access word-level timestamps
-console.log(result.segments); // Array of segments with startSecond/endSecond
 ```
+
+在 `gpt-transcribe` 上请使用 `languages` 而不是 `language`；不要同时发送两者。
+API 会校验模型支持和语言代码。这两个选项目前
+适用于 REST 转写；如果把它们提供给 `streamTranscription`，
+提供商会报告不受支持选项的警告。
+
+要同时获取词与分段时间戳，请在支持 `verbose_json` 的
+模型（例如 Whisper）上使用共享设置：
+
+```ts
+import { transcribe } from 'ai';
+import { openai } from '@ai-sdk/openai';
+
+const result = await transcribe({
+  model: openai.transcription('whisper-1'),
+  audio: new Uint8Array([1, 2, 3, 4]),
+  timestampGranularities: ['word', 'segment'],
+});
+
+console.log(result.words);
+console.log(result.segments);
+```
+
+`providerOptions.openai.timestampGranularities` 的优先级高于共享
+设置。两者都未设置时，`verbose_json` 默认使用分段时间。
+`timestamp_granularities` 仅在使用 `verbose_json` 时发送；其他格式会就
+不可用的所请求时间给出警告。`diarized_json` 提供分段时间
+但不提供词时间。既有的分段行为保持不变：
+如果响应包含词但没有分段，`segments` 也会包含这些词。
 
 `gpt-4o-transcribe-diarize` 可以识别录音中的说话人。它默认使用
 `diarized_json` 响应格式和自动分块：
@@ -3296,12 +4316,23 @@ console.log(result.providerMetadata.openai.segments);
 
 - **timestampGranularities** _string[]_
   转写结果中时间戳的粒度。
-  默认为 `['segment']`。
+  当 `responseFormat` 为 `verbose_json` 时默认为 `['segment']`。
   可选值为 `['word']`、`['segment']` 和 `['word', 'segment']`。
   注意：分段（segment）时间戳不会带来额外延迟，但生成词（word）时间戳会产生额外延迟。
 
 - **language** _string_
   输入音频的语言。以 ISO-639-1 格式（如 'en'）提供输入语言可以改善准确率和延迟。
+  对于 `gpt-transcribe` 和 `gpt-live-transcribe` 的流式调用，它会作为单条目的 `languages` 列表发送。
+  可选。
+
+- **languages** _string[]_
+  REST 转写的期望语言，例如 `gpt-transcribe` 的 `['en', 'fr']`。
+  请用它代替 `language`；不要同时发送两者。API 会校验模型支持。
+  可选。
+
+- **keywords** _string[]_
+  REST 转写的词汇提示，例如产品名称、首字母缩写或技术术语。
+  受 `gpt-transcribe` 支持；对其他模型，API 会校验其支持情况。
   可选。
 
 - **prompt** _string_
@@ -3317,14 +4348,14 @@ console.log(result.providerMetadata.openai.segments);
   要包含在转写响应中的附加信息。
 
 - **responseFormat** _'json' | 'verbose_json' | 'diarized_json'_
-  转写响应的格式。`gpt-4o-transcribe-diarize` 默认为 `diarized_json`。
+  转写响应的格式。`whisper-1` 默认为 `verbose_json`，`gpt-4o-transcribe-diarize` 默认为 `diarized_json`。其他模型在未设置此选项时使用服务默认值。
 
 - **chunkingStrategy** _'auto' | object_
   控制音频如何被切分为块。`gpt-4o-transcribe-diarize` 默认为 `'auto'`；提供此选项可覆盖默认值。对象形式配置 OpenAI 服务器端 VAD，包含 `type: 'server_vad'` 以及可选的 `threshold`、`prefixPaddingMs` 和 `silenceDurationMs` 字段。
 
 - **streaming** _object_
-  `gpt-realtime-whisper` 等流式转写模型的选项。
-  与 `experimental_streamTranscribe` 搭配使用。
+  `gpt-live-transcribe` 等流式转写模型的选项。
+  与 `streamTranscription` 搭配使用。
   - **delay** _'minimal' | 'low' | 'medium' | 'high' | 'xhigh'_
     实时转写的延迟/准确率权衡。
 
@@ -3333,35 +4364,39 @@ console.log(result.providerMetadata.openai.segments);
 
 ### 模型能力
 
+{/* model-capabilities:openai-transcription:start */}
+
 | 模型                        | 转写          | 流式      | 时长      | 分段      | 语言      |
 | --------------------------- | ------------- | --------- | --------- | --------- | --------- |
-| `whisper-1`                 | <Check />     | <Cross /> | <Check /> | <Check /> | <Check /> |
-| `gpt-4o-mini-transcribe`    | <Check />     | <Cross /> | <Cross /> | <Cross /> | <Cross /> |
-| `gpt-4o-transcribe`         | <Check />     | <Cross /> | <Cross /> | <Cross /> | <Cross /> |
+| `whisper-1`                 | <Check />     | <Check /> | <Check /> | <Check /> | <Check /> |
+| `gpt-4o-mini-transcribe`    | <Check />     | <Check /> | <Cross /> | <Cross /> | <Cross /> |
+| `gpt-4o-transcribe`         | <Check />     | <Check /> | <Cross /> | <Cross /> | <Cross /> |
 | `gpt-4o-transcribe-diarize` | <Check />     | <Cross /> | <Check /> | <Check /> | <Cross /> |
+| `gpt-transcribe`            | <Check />     | <Check /> | <Check /> | <Cross /> | <Check /> |
+| `gpt-live-transcribe`       | <Cross />     | <Check /> | <Cross /> | <Cross /> | <Cross /> |
 | `gpt-realtime-whisper`      | <Cross />     | <Check /> | <Cross /> | <Cross /> | <Cross /> |
+
+{/* model-capabilities:openai-transcription:end */}
 
 ## 翻译模型
 
-<Note type="warning">语音翻译是实验性功能。</Note>
-
-你可以使用 `.translation()` 工厂方法创建通过 OpenAI Realtime
+你可以使用 `.speechTranslation()` 工厂方法创建通过 OpenAI Realtime
 translations WebSocket 翻译实时语音的模型。翻译
 模型仅支持流式，需与
-[`experimental_streamTranslate`](/docs/reference/ai-sdk-core/stream-translate) 搭配使用。
+[`streamSpeechTranslation`](/docs/reference/ai-sdk-core/stream-speech-translation) 搭配使用。
 
 第一个参数是模型 id，例如 `gpt-realtime-translate`。
 
 ```ts
-const model = openai.translation('gpt-realtime-translate');
+const model = openai.speechTranslation('gpt-realtime-translate');
 ```
 
 ```ts
-import { experimental_streamTranslate as streamTranslate } from 'ai';
+import { streamSpeechTranslation } from 'ai';
 import { openai } from '@ai-sdk/openai';
 
-const result = streamTranslate({
-  model: openai.translation('gpt-realtime-translate'),
+const result = streamSpeechTranslation({
+  model: openai.speechTranslation('gpt-realtime-translate'),
   audio: audioStream, // ReadableStream<Uint8Array | string>
   inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
   targetLanguage: 'es',
@@ -3381,9 +4416,13 @@ OpenAI Realtime 翻译 API 会自动检测源语言
 
 ### 模型能力
 
+{/* model-capabilities:openai-speech-translation:start */}
+
 | 模型                     | 翻译音频          | 翻译文本          | 源转写            |
 | ------------------------ | ---------------- | --------------- | ----------------- |
 | `gpt-realtime-translate` | <Check />        | <Check />       | <Check />         |
+
+{/* model-capabilities:openai-speech-translation:end */}
 
 ## 语音模型
 
@@ -3440,11 +4479,15 @@ const result = await generateSpeech({
 
 ### 模型能力
 
+{/* model-capabilities:openai-speech:start */}
+
 | 模型              | 指令支持     |
 | ----------------- | ------------ |
-| `tts-1`           | <Check />    |
-| `tts-1-hd`        | <Check />    |
+| `tts-1`           | <Cross />    |
+| `tts-1-hd`        | <Cross />    |
 | `gpt-4o-mini-tts` | <Check />    |
+
+{/* model-capabilities:openai-speech:end */}
 
 ## 决策模型
 
@@ -3479,18 +4522,39 @@ Score 是在有序评分表上的概率加权小数位置，从
 原语并返回 P(true)。请在应用代码中应用阈值，例如
 `answers.requestsRefund.probability >= 0.5`。
 
-结构化的状态、指令和判据描述会序列化为 JSON
-文本。Score 层级会收到从零开始的索引标签。非空的 Boolean 判据会
+持有对象或对象数组的 JSON 状态部件，在符合其限额时（32 个容器层级、10,000 个值，以及 256 KiB 紧凑 UTF-8 JSON）会作为原生
+`input_json` 部件发送。更大的 JSON 状态、其他 JSON 状态值、结构化
+指令和判据描述会序列化为 JSON 文本。Score 层级会收到从零开始的索引标签。非空的 Boolean 判据会
 以 `Criteria for true:` 和 `Criteria for false:` 追加到谓词指令中。
 字符串判据原样传递；结构化判据序列化为 JSON 文本。
 
+`state` 中的图像文件部件会作为内联图像发送。在文件
+部件的 `providerOptions.openai` 中把 `imageDetail` 设为 `'low'`、`'high'`、`'auto'` 或 `'original'`，
+即可选择其细节级别：
+
+```ts
+state: [
+  { type: 'text', text: 'Inspect the product in this photo.' },
+  {
+    type: 'file',
+    mediaType: 'image/png',
+    data: productPhoto,
+    providerOptions: { openai: { imageDetail: 'high' } },
+  },
+],
+```
+
 该工厂会遵循 `createOpenAI` 设置，包括自定义 fetch 和 base URL。
 将 `providerOptions.openai.safetyIdentifier` 设为不透明的最终用户标识符，
-用于安全监控（最长 128 个字符）。例如：
+用于安全监控（最长 128 个字符）。将 `providerOptions.openai.promptCacheKey`
+设为一个键，用于在共享 `state` 的请求之间划分提示词缓存复用。例如：
 
 ```ts
 providerOptions: {
-  openai: { safetyIdentifier: 'user-123' } satisfies OpenAIDecisionModelOptions,
+  openai: {
+    safetyIdentifier: 'user-123',
+    promptCacheKey: 'tenant-42',
+  } satisfies OpenAIDecisionModelOptions,
 }
 ```
 
@@ -3510,3 +4574,33 @@ providerOptions: {
 时默认走 Gateway，或走显式配置的带
 `decisionModel` 方法的默认提供商。参见
 [模型别名与注册表](/docs/ai-sdk-core/decisions#模型别名与注册表)。
+
+## 抽取模型
+
+使用 `openai.extractionModel(modelId)` 创建实验性抽取模型（extraction model）。
+它包装一个 OpenAI 语言模型，并利用 Responses API 的结构化输出
+在一次调用中抽取类型化字段。
+
+```ts
+import { openai } from '@ai-sdk/openai';
+import { experimental_extract } from 'ai';
+
+const { answers } = await experimental_extract({
+  model: openai.extractionModel('gpt-6.1-sol'),
+  referenceDate: '2026-11-11',
+  state: 'Invoice INV-2041. Total due $1,250.00 by March 3.',
+  fields: {
+    invoiceNumber: { type: 'text', instructions: 'The invoice number' },
+    total: { type: 'number', instructions: 'Total due', decimals: 2 },
+    dueDate: { type: 'date', instructions: 'Payment due date' },
+  },
+});
+```
+
+该适配器支持所有字段类型，并在状态中某个字段没有值时返回 `null`。
+它不返回 `pNull`、`confidence`、`guess` 或
+`source`，因为由提示驱动的模型无法给出经过校准的估计或精确
+偏移。图像和 PDF 文件会传给语言模型，
+后者必须支持它们。适配器默认请求 `reasoning: 'none'`。不支持
+`'none'` 的模型会使用其最低的推理力度并返回
+兼容性警告。适配器会透传 `providerOptions.openai`。参见[抽取](/docs/ai-sdk-core/extractions)。

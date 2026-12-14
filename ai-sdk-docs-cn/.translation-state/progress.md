@@ -24,8 +24,8 @@
 | S1 | docs 入门/基础/迁移/排错（含新增 angular、prompt-cache-misses） | 20 | 791 | ✅ | 1f89b24c |
 | S2 | docs ai-sdk-core + harnesses（含新增 tools/compaction/extractions） | 34 | 2625 | ✅ | f176c03b |
 | S3 | docs agents/ui/rsc/advanced（含新增 durability/azure-durable-task/chat-platforms/eve） | 26 | 2315 | ✅ | 216e8a97 |
-| S4 | docs API 参考 07-reference（含新增 stream-text-low-memory/stream-speech/extract/create-mcp-tools/2 个 error 页） | 45 | 1959 | ✅ | （hash 回填于 S5 commit） |
-| S5 | providers/01 重写巨头（openai 1316/google 1131/anthropic 739/azure 621 等 10 mod + 新增 meta） | 11 | 7538 | ⬜ | |
+| S4 | docs API 参考 07-reference（含新增 stream-text-low-memory/stream-speech/extract/create-mcp-tools/2 个 error 页） | 45 | 1959 | ✅ | aba62f29 |
+| S5 | providers/01 重写巨头（openai 1316/google 1131/anthropic 739/azure 621 等 10 mod + 新增 meta） | 11 | 7538 | ✅ | （hash 回填于 S6 commit） |
 | S6 | providers/01 其余 43 页（含新增 tencent/inworld/subquadratic/liquid/scaledown/parallel + 缺口补翻 heygen） | 43 | 8594 | ⬜ | |
 | S7 | providers 其余分区（harnesses 11/observability/openai-compat/community/adapters；含缺口补翻 topxai） | 27 | 2447 | ⬜ | |
 | S8 | cookbook 全部（含新增 durable-agent-dts 705 行/redis-agent-memory/webmcp-tools/mcp-events） | 17 | 2516 | ⬜ | |

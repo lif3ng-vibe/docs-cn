@@ -1,17 +1,65 @@
 ---
 title: Anthropic
-description: 了解如何在 AI SDK 中使用 Anthropic 提供商。
+description: 了解如何通过 AI Gateway 和直连提供商使用 Anthropic。
+keywords:
+  - claude
+  - claude sonnet
+  - claude opus
+  - claude haiku
 ---
 
 # Anthropic 提供商
 
 [Anthropic](https://www.anthropic.com/) 提供商为 [Anthropic Messages API](https://docs.anthropic.com/claude/reference/messages_post) 提供语言模型支持。
+你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 Anthropic 模型，或使用 `@ai-sdk/anthropic` 直接连接。
 
-## 安装
+```ts provider="anthropic" model="anthropic/claude-sonnet-5.5"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
 
-Anthropic 提供商通过 `@ai-sdk/anthropic` 模块提供。你可以使用以下命令安装：
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
 
-<InstallPackages packages="@ai-sdk/anthropic" />
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并支持用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署也可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+Gateway 特性与提供商选项的支持情况取决于模型以及服务该请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/anthropic`
+
+如需直接访问 Anthropic，请安装 `ai` 和 `@ai-sdk/anthropic`：
+
+<InstallPackages packages="ai @ai-sdk/anthropic" />
+
+在 `ANTHROPIC_API_KEY` 环境变量中设置你的 Anthropic API 凭据：
+
+```bash
+export ANTHROPIC_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/anthropic` 中的所有 API。若需提供商专属 API 或自定义连接设置，请使用直连提供商。
+
+<Note>
+  以下各节介绍的是直连的 `@ai-sdk/anthropic` 提供商，包括其模型工厂与设置。
+  Gateway 上的模型与功能可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -53,10 +101,11 @@ const anthropic = createAnthropic({
   默认读取 `ANTHROPIC_API_KEY` 环境变量。
   `apiKey` 与 `authToken` 二者提供其一即可。
 
-- **authToken** _string_
+- **authToken** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
   通过 `Authorization: Bearer` 请求头发送的认证令牌。
-  默认读取 `ANTHROPIC_AUTH_TOKEN` 环境变量。
+  传入函数可为每个请求解析一个令牌，包括由外部凭据提供方管理的短期令牌。
+  该设置不会启用 OAuth beta 请求头；如有需要的请求头请显式配置。
   `apiKey` 与 `authToken` 二者提供其一即可。
 
 - **headers** _Record&lt;string,string&gt;_
@@ -69,6 +118,72 @@ const anthropic = createAnthropic({
   默认使用全局 `fetch` 函数。
   你可以将其用作拦截请求的中间件，
   或提供自定义 fetch 实现（例如用于测试）。
+
+### 工作负载身份联合
+
+使用 `authToken` 回调将 Anthropic SDK 的令牌交换与缓存辅助工具接入 AI SDK。
+请先配置你的服务账号和联合规则，参见
+[Anthropic 的工作负载身份联合指南](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)。
+
+以下示例使用 `@anthropic-ai/sdk@0.129.0` 中的凭据辅助工具：
+
+<InstallPackages packages="ai @ai-sdk/anthropic @anthropic-ai/sdk@0.129.0" />
+
+```ts
+import { createAnthropic } from '@ai-sdk/anthropic';
+import { identityTokenFromFile } from '@anthropic-ai/sdk/lib/credentials/identity-token';
+import { oidcFederationProvider } from '@anthropic-ai/sdk/lib/credentials/oidc-federation';
+import { TokenCache } from '@anthropic-ai/sdk/lib/credentials/token-cache';
+import { generateText } from 'ai';
+
+// Create the cache and provider once, then reuse them across requests.
+const tokenCache = new TokenCache(
+  oidcFederationProvider({
+    identityTokenProvider: identityTokenFromFile(
+      '/var/run/secrets/anthropic.com/token',
+    ),
+    federationRuleId: process.env.ANTHROPIC_FEDERATION_RULE_ID!,
+    organizationId: process.env.ANTHROPIC_ORGANIZATION_ID!,
+    serviceAccountId: process.env.ANTHROPIC_SERVICE_ACCOUNT_ID!,
+    // Set this when your rule requires a workspace or to select a specific one.
+    workspaceId: process.env.ANTHROPIC_WORKSPACE_ID,
+    baseURL: 'https://api.anthropic.com',
+    fetch: globalThis.fetch,
+  }),
+);
+
+const anthropic = createAnthropic({
+  authToken: () => tokenCache.getToken(),
+  headers: { 'anthropic-beta': 'oauth-2025-04-20' },
+});
+
+const { text } = await generateText({
+  model: anthropic('claude-opus-5-5'),
+  prompt: 'Explain workload identity federation in one sentence.',
+});
+```
+
+AI SDK 会在每个请求前解析 `authToken`，并将返回的令牌作为 bearer 凭据发送。
+Anthropic SDK 的辅助工具会执行 OIDC 交换、缓存访问令牌，并按需续期。
+
+对于这些联合 OAuth 令牌，请像 Anthropic SDK 那样显式设置
+`oauth-2025-04-20` beta。仅有 bearer 令牌或令牌回调并不意味着启用了
+工作负载身份联合。交换辅助工具会自带其令牌端点请求头。本示例覆盖
+Messages API 推理；它不会为 Files、Skills 或 Batch API 添加 WIF 支持，
+这些 API 有各自独立的 beta 请求头处理。
+
+续期是按需驱动的：在上述辅助工具版本中，当缓存令牌剩余不超过两分钟时，
+`getToken()` 会在后台启动一次交换；剩余不超过 30 秒时则会等待交换完成。
+并发请求会共享进行中的交换。联合通过再交换一个身份令牌来续期访问，
+并不使用刷新令牌（refresh token）。
+
+你的工作负载身份提供方必须提供新鲜的身份令牌。文件辅助工具在每次交换时
+会重新读取文件，但不会轮换其内容。Anthropic 默认拒绝重用带同一 `jti` 的
+断言，因此请为每次交换安排新的断言。令牌生命周期与重放保护参见
+[WIF 参考](https://platform.claude.com/docs/en/manage-claude/wif-reference)。
+
+此设置显式配置凭据；它不会启用 Anthropic 客户端的自动凭据发现，也不会启用
+其在 HTTP 401 时失效重试的行为。请固定辅助工具版本，并在升级时验证集成。
 
 ## 语言模型
 
@@ -128,9 +243,184 @@ for await (const part of result.fullStream) {
 与其他自定义部分一样，该事件会包含在响应内容中并转发到 UI 消息流。
 在向 Anthropic 重放对话历史时它会被忽略。
 
+### 消息线程（Message Threads）
+
+[Anthropic 消息线程](https://platform.claude.com/docs/en/build-with-claude/message-threads)可以降低长对话中的请求上传体积和首 token 时间。第一个请求发送完整对话；后续请求只发送新消息。token 用量、定价和速率限制保持不变。提示词缓存是相互独立的。
+
+```ts
+import { anthropic } from '@ai-sdk/anthropic';
+import { generateText } from 'ai';
+
+const model = anthropic('claude-sonnet-4-6');
+const first = await generateText({
+  model,
+  system: 'Keep replies brief.',
+  prompt: 'Remember that my favorite color is cobalt blue.',
+  providerOptions: { anthropic: { thread: { type: 'create' } } },
+});
+
+if (first.response.id == null) throw new Error('Missing message ID.');
+
+const second = await generateText({
+  model,
+  prompt: 'What is my favorite color?',
+  providerOptions: {
+    anthropic: {
+      thread: { type: 'continue', previousMessageId: first.response.id },
+    },
+  },
+});
+```
+
+提供商会自动添加 `message-threads-2026-08-12` beta 请求头。在续接请求中，
+即使提供了 `system` 和工具定义，提供商也会将其从请求中省略：Anthropic 会
+沿用创建请求中的内容。如果创建请求使用了工具，则必须在续接时向 SDK 提供
+完全相同的工具定义，以便进行工具名称映射、执行、工具选择和工具 beta
+请求头处理；它们不会被再次上传。续接时会忽略所提供的系统指令；当提供的
+系统指令或工具定义被省略时，提供商会发出兼容性警告。要更改指令，请启动
+一个新线程，而不是向续接请求传入新的前置系统消息。
+
+**对话管理是显式的**。提供商不会保留历史、移除先前发送的消息，也不会自动
+重放请求。请在本地保留完整对话副本。在续接时传入整个历史可能导致消息重复
+或 API 错误。对于工具调用，请只携带新的工具结果进行续接。在多步智能体
+（agent）中，使用 `prepareStep` 更新响应 ID 并只选取新消息；仅在智能体上
+设置 `thread: { type: 'create' }` 并不会自动续接其线程。
+
+例如，对于已有的客户端 `weather` 工具：
+
+```ts
+import { ToolLoopAgent, stepCountIs } from 'ai';
+
+const agent = new ToolLoopAgent({
+  model,
+  tools: { weather },
+  stopWhen: stepCountIs(5),
+  prepareStep: ({ steps }) => {
+    const previous = steps.at(-1);
+    if (previous == null) {
+      return { providerOptions: { anthropic: { thread: { type: 'create' } } } };
+    }
+    const previousMessageId = previous.response.id;
+    if (previousMessageId == null) throw new Error('Missing message ID.');
+    return {
+      messages: previous.response.messages.filter(m => m.role === 'tool'),
+      providerOptions: {
+        anthropic: { thread: { type: 'continue', previousMessageId } },
+      },
+    };
+  },
+});
+```
+
+此模式适用于无需审批即可执行的客户端工具循环。由提供商执行的工具续接和
+工具审批流程需要各自的消息选取。此示例中出现关于被保留指令和工具定义的
+兼容性警告属于预期行为。请持久化保存原始输入和每一步的响应消息以便恢复；
+绝不要为了重建历史而重跑已完成的工具。不要在多个步骤间复用静态的续接 ID。
+
+**固定依赖内容的 beta 请求头**。线程的 beta 请求头集合是固定的，但 PDF、
+Files API 引用等功能会依据当前请求中的消息启用相应请求头。例如，创建带
+PDF 的线程时，应在创建请求和每一次续接（包括纯文本续接）上都设置
+`anthropicBeta: ['pdfs-2024-09-25']`。当消息内容启用了未经 `anthropicBeta`
+或请求头显式固定的 beta 时，提供商会发出警告。请预先规划对话将使用的功能；
+如果后续回合需要额外的 beta 请求头，请携带完整历史启动新线程。
+
+线程会在最后一次请求五分钟后过期，也可能更早变为不可用。请检查
+`APICallError.data.error.details.error_code`（需先收窄未知的 `data` 值类型）。
+遇到 `thread_not_found`、`thread_already_continued` 或
+`thread_continue_in_flight` 时，使用 `thread: { type: 'create' }` 一次性重放
+完整对话，包括原始系统提示词和工具。不要把每个 404 都当作线程过期。
+请从较早的重放消息中移除缓存断点，以符合 Anthropic 的四断点上限。
+如果无法存储对话，则不使用 `thread` 直接发送完整历史。
+
+只能从最新的响应 ID 续接，且每个响应 ID 只能续接一次。使用 `streamText`
+时，在使用 `await result.response` 续接之前要先完整消费流。续接前请确认
+`await result.finishReason` 不是 `'interrupted'`。部分到达或被中止的流不得
+视为已完成的回合。如果流中断，恢复是应用自己的责任；不要盲目地把重放内容
+追加到已展示给用户的输出之后。
+
+要更改系统提示词、工具、模型、思考、工具选择、输出格式、上下文管理、
+顶层缓存控制或 beta 请求头，请携带完整历史启动新线程。除此之外，固定字段
+在每次请求上都必须取相同值。需要 MCP 配置和容器 ID 的请求请在每次请求时
+都发送。回退模型响应后，请携带完整历史启动新线程。可通过
+`providerMetadata.anthropic.iterations` 中的 `fallback_message` 条目检测
+这种情况。发生拒绝后（`finishReason === 'content-filter'` 或
+`rawFinishReason === 'refusal'`），请在移除或改写被拒回合后携带完整历史
+启动新线程。
+
+在将保留思考绑定到提示词前缀的模型上，更改系统指令或工具可能使较早的推理
+失效。创建新线程时，请移除较早的推理部分，或设置 `sendReasoning: false`。
+
+提供商层接口接受 `pause_turn` 的空续接提示词，但 `generateText` 和
+`streamText` 目前会拒绝空的 `messages`。请检查
+`rawFinishReason === 'pause_turn'` 来识别这种情况。恢复空回合需要使用
+提供商层的 `doGenerate` 或 `doStream` 接口并保持相同的固定设置；上面的
+智能体示例不会处理暂停的服务端回合。
+
+`@ai-sdk/anthropic` 提供商在原生 Claude API 及兼容的 Anthropic 托管端点上
+支持此 beta。Anthropic 在 AWS 上的 Claude Platform 与 Anthropic 托管的
+Google Cloud 不同于 Amazon Bedrock 和 Vertex AI。直连的
+`@ai-sdk/anthropic-aws` 提供商支持消息线程；使用 SigV4 时，请在整个线程中
+使用同一 IAM 角色或 IAM 用户。
+
+`@ai-sdk/amazon-bedrock/anthropic` 和 `@ai-sdk/google-vertex/anthropic`
+不支持消息线程。
+
+线程不支持 Message Batches、压缩（compaction），除 `keep: 'all'` 的
+`clear_thinking_20251015` 外也不支持上下文编辑。线程不符合零数据保留或
+HIPAA 就绪的要求。其内容在内存中加密，从不写入持久化存储，并在最后一次
+使用后一小时内删除。没有列出、读取或删除线程的 API。平台可用性与全部
+限制请参见 Anthropic 的文档。
+
+### 流式心跳（Streaming heartbeats）
+
+要接收类型化的 Anthropic 心跳事件，请设置
+`providerOptions.anthropic.includePings: true`。该选项默认为 `false`，
+并在本地处理；不会随 Anthropic 请求体发送。
+
+```ts
+const result = streamText({
+  model: anthropic('claude-haiku-4-5'),
+  prompt: 'Explain how rainbows form.',
+  providerOptions: { anthropic: { includePings: true } },
+});
+
+for await (const part of result.stream) {
+  if (part.type === 'ping') console.log('Provider is still connected.');
+}
+```
+
+ping 是瞬态的流事件。它们不包含生成的输出，不会改变用量，不会重置模型
+输出超时，也不会成为响应内容。它们会从文本投影和 UI 消息流中省略。
+无论该选项如何，原始 ping 仍可通过 `include.rawChunks` 获取。Workflow
+持久流（durable streams）会记录包括 ping 在内的流部分，即使 ping 被排除
+在生成内容和 UI 消息之外。该选项适用于 Anthropic Messages 实现（包括
+使用它的封装）；Amazon Bedrock Converse 不会发出类型化的 Anthropic ping。
+
+只有当所有归一化流消费者都支持 `ping` 部分时才启用该选项。特别是，
+Gateway 服务器在向旧版 SDK 客户端转发这些部分前必须协商支持。该选项不会
+为 UI 响应添加传输层保活；应用可以在自己的传输边界发送 SSE 注释。
+
 ### 提供商选项
 
 Anthropic 模型支持以下可选提供商选项：
+
+- `thread` _object_
+
+  可选。使用 `{ type: 'create' }` 创建短时的服务端消息线程，或使用
+  `{ type: 'continue', previousMessageId: string }` 续接线程。
+  所需的 beta 请求头会自动添加。参见[消息线程](#消息线程message-threads)。
+
+- `includePings` _boolean_
+
+  可选。默认为 `false`。在流式传输期间发出类型化的 `ping` 部分，无需启用
+  原始分块。参见[流式心跳](#流式心跳streaming-heartbeats)。
+
+- `midConversationSystemMessages` _boolean_
+
+  可选。默认为 `false`。即使没有更早的系统消息，也会把位于用户或助手消息
+  之后的系统消息保留在 `messages` 中。默认情况下，第一条系统消息无论出现在
+  何处都会成为顶层的 `system` 提示词。只为支持对话中途系统消息的模型启用
+  此选项。参见[对话中途系统控制](#对话中途系统控制)。
 
 - `disableParallelToolUse` _boolean_
 
@@ -157,6 +447,18 @@ Anthropic 模型支持以下可选提供商选项：
 
   可选。更多细节参见[快速模式](#快速模式)一节。
 
+- `serviceTier` _"auto" | "standard_only"_
+
+  可选。选择在可用时使用优先容量（`"auto"`）还是仅使用标准容量
+  （`"standard_only"`），以 `service_tier` 发送。MiniMax 使用其自己的
+  `"standard"` 和 `"priority"` 取值。属于其他已知提供商的档位会被省略，
+  并伴随不支持设置的警告。参见
+  [Anthropic 服务档位](https://platform.claude.com/docs/en/api/service-tiers)。
+
+  当 API 返回所应用的档位时，生成、流式传输和批处理结果都可以通过
+  `providerMetadata.anthropic.serviceTier` 获取。原始的 `usage.service_tier`
+  仍保留在原始用量元数据中。
+
 - `inferenceGeo` _"us" | "global"_
 
   可选。更多细节参见[数据驻留](#数据驻留)一节。
@@ -174,7 +476,9 @@ Anthropic 模型支持以下可选提供商选项：
   决定结构化输出的生成方式。可选。
   - `"outputFormat"`: 使用 `output_format` 参数指定结构化输出格式。
   - `"jsonTool"`: 使用一个特殊的 `"json"` 工具指定结构化输出格式。
-  - `"auto"`: 支持时使用 `"outputFormat"`，否则回退到 `"jsonTool"`（默认）。
+  - `"auto"`: 在模型和 schema 都支持时使用 `"outputFormat"`，否则回退到
+    `"jsonTool"`（默认）。含递归引用、开放对象或超过十个可选属性的 schema
+    会使用 JSON 工具回退，以避免请求被拒或数据丢失。
 
 - `metadata` _object_
 
@@ -230,12 +534,40 @@ const result = streamText({
 });
 ```
 
-对于 `claude-sonnet-5-5`、`claude-opus-5-5` 和 `claude-fable-5-1`，
-默认的 `"auto"` 模式通过 `output_config.format` 使用原生结构化输出。
-这些模型会拒绝强制工具使用，因此 `"jsonTool"` 模式无法与它们配合使用。
-如果你仍请求 `"jsonTool"`，提供商会回退到 `"outputFormat"` 并发出警告。
-同样，`required` 或具名的 `toolChoice` 会被降级为 `auto` 并伴随警告；
-请在提示词中指示模型使用该工具，并核实工具调用确实发生了。
+对于 `claude-sonnet-5-5`、`claude-opus-5-5`、`claude-fable-5-1` 和
+`claude-fable-5-2`，默认的 `"auto"` 模式通过 `output_config.format` 使用
+原生结构化输出。这些模型会拒绝强制工具使用，因此 `"jsonTool"` 模式无法与
+它们配合使用。如果你仍请求 `"jsonTool"`，提供商会回退到 `"outputFormat"`
+并发出警告。当这些模型经由本会默认使用 JSON 工具的提供商提供服务时
+（例如 Amazon Bedrock Anthropic 和 Google Vertex Anthropic 提供商），也会
+发生同样的回退。在这些提供商上，原生结构化输出无法表示的 schema 会保留
+JSON 工具：自引用的 schema、可选属性超过 10 个的 schema，以及带开放对象的
+schema（如 map，即 `additionalProperties` 设为某个 schema 或 `true`）——
+原生结构化输出会把它们返回为 `{}`。同样，`required` 或具名的 `toolChoice`
+会被降级为 `auto` 并伴随警告；请在提示词中指示模型使用该工具，并核实工具
+调用确实发生了。当具名选择回退到 `auto` 时，内联工具新增必须使用所选工具
+的名称。冲突的新增（包括从对话历史重放的定义）会在请求发送之前引发
+`InvalidArgumentError`。
+
+JSON 工具回退会限制可用的应用工具：`toolChoice: 'none'` 只发送内部的
+JSON 响应工具，而具名工具选择只会在 JSON 响应工具之外发送该应用工具。
+回退可能在未调用具名应用工具的情况下产出 JSON 响应；如果你的应用有此要求，
+请核实所选的调用。这些限制同样适用于内联工具定义：具名选择只允许名称与
+所选工具一致的新增，`toolChoice: 'none'` 则拒绝所有内联新增。冲突的定义
+会在请求发送之前引发 `InvalidArgumentError`。初始系统消息上的工具变更仍然
+会被忽略并伴随警告。
+
+当无法强制使用 JSON 工具时（例如手动思考），且模型以文本作答而未调用它，
+将返回其最终答案的文本。工具调用之前的文本仍会被丢弃。
+
+### 采样
+
+`claude-opus-4-7`、`claude-opus-4-8` 和 Claude 5 系列模型不支持可配置的
+`temperature`、`topP` 或 `topK`。SDK 会省略这些设置并发出警告。在自适应
+思考下，固定为 `1` 的温度可能被接受，但并不提供可配置的采样控制。
+
+Claude 4.5 和 4.6 系列模型在思考被禁用时接受采样设置。思考被启用时，
+SDK 会省略采样设置。
 
 ### 推理力度（Effort）
 
@@ -285,7 +617,7 @@ console.log(usage); // token usage
 
 ### 快速模式
 
-Anthropic 为 `claude-opus-4-6` 提供了 [`speed` 选项](https://code.claude.com/docs/en/fast-mode)，可启用更快的推理，输出 token 速度约提升 2.5 倍。
+Anthropic 为 `claude-opus-4-6`、`claude-opus-4-8`、`claude-opus-5`、`claude-opus-5-5` 和 `claude-fable-5-2` 提供了 [`speed` 选项](https://code.claude.com/docs/en/fast-mode)，可启用更快的推理。
 
 ```ts highlight="8-10"
 import { anthropic, AnthropicLanguageModelOptions } from '@ai-sdk/anthropic';
@@ -309,6 +641,8 @@ const { text } = await generateText({
 `claude-opus-4-7` 支持 `taskBudget` 选项，告知模型一个智能体回合可用的总 token 预算。模型会利用这一信息排列工作优先级、提前规划，并随着预算消耗而从容收尾。
 
 任务预算仅供参考——它不会强制执行硬性 token 上限。模型会尽量控制在预算之内，但实际用量可能有所出入。
+
+`claude-opus-4-5`、`claude-opus-4-6`、`claude-sonnet-4-6`、`claude-haiku-4-5` 和 `claude-sonnet-4-5` 会拒绝任务预算。
 
 ```ts highlight="8-13"
 import { anthropic, AnthropicLanguageModelOptions } from '@ai-sdk/anthropic';
@@ -364,6 +698,8 @@ const { text } = await generateText({
 ```
 
 `inferenceGeo` 选项接受 `'us'`（仅美国基础设施）或 `'global'`（默认，任何可用地域）。
+
+`claude-opus-4-5`、`claude-haiku-4-5` 和 `claude-sonnet-4-5` 不支持该选项。
 
 ### 安全分类器与回退
 
@@ -542,8 +878,8 @@ const { text } = await generateText({
 
 ##### 仅自适应思考的模型
 
-`claude-sonnet-5-5`、`claude-opus-5-5`、`claude-fable-5` 和
-`claude-fable-5-1` 始终运行自适应思考。API 会拒绝这些模型的
+`claude-sonnet-5-5`、`claude-opus-5-5`、`claude-fable-5`、
+`claude-fable-5-1` 和 `claude-fable-5-2` 始终运行自适应思考。API 会拒绝这些模型的
 `thinking: { type: 'disabled' }` 和基于预算的
 `thinking: { type: 'enabled' }`。为了让现有代码继续工作，提供商会：
 
@@ -639,8 +975,8 @@ console.log(text);
 
 ##### 思考更新
 
-在 `claude-sonnet-5-5`、`claude-opus-5-5` 或 `claude-fable-5-1` 上使用
-`display: 'updates'`，可以在工具调用之间流式传输思考摘要。这些模型以思考块
+在 `claude-sonnet-5-5`、`claude-opus-5-5`、`claude-fable-5-1` 或
+`claude-fable-5-2` 上使用 `display: 'updates'`，可以在工具调用之间流式传输思考摘要。这些模型以思考块
 而非文本的形式返回工具调用之间的进展笔记，因此在没有该设置时，漫长的
 工具调用回合看起来会毫无动静。提供商会自动添加所需的
 `thinking-display-updates-2026-08-18` beta 请求头：
@@ -668,7 +1004,32 @@ const result = streamText({
 
 ##### 思考块绑定控制
 
-Fable 5.1、Opus 5.5 和 Sonnet 5.5 可以通过丢弃不匹配的思考块来从思考块前缀
+Fable 5.2、Fable 5.1、Opus 5.5 和 Sonnet 5.5 使用保留思考（preserved
+thinking）。来自较早助手回合的每个思考块都绑定到它之前的请求内容：系统
+提示词、工具和较早的消息。如果这些内容在请求之间发生变化，变化之后的
+思考块就会失效。默认情况下，API 随后会以 400 错误拒绝请求（"The block is
+bound to a different conversation"）。只要可能，请保持消息历史只追加，并
+保持系统提示词和工具稳定。
+
+这也适用于单次多步 `generateText` 或 `streamText` 调用内部。当
+`prepareStep` 为后续步骤返回不同的 `system`、`activeTools` 或 `messages`
+时，较早步骤的思考会连同已变化的内容一起发送，下一步就会失败。在回合之间
+编辑或移除较早的消息，或在回合之间更改系统提示词或工具，也会产生同样的
+效果。
+
+UI 消息流也可能改变这些内容。当工具错误被脱敏（`redactToolErrors`，在传入
+`onError` 时默认为 `true`）时，`toUIMessageStream` 会把替换文本发送给客户端
+用于失败的工具调用，而模型在多步调用期间收到的是完整错误文本。当你再用
+`convertToModelMessages` 把这些 UI 消息转换回去时，工具结果便与模型收到的
+不同，其后的思考块随之失效。默认情况下，客户端收到的文本与模型相同。
+可用选项参见[工具错误文本与消息历史](/docs/ai-sdk-ui/chatbot-tool-usage#tool-error-text-and-message-history)。
+
+如果你的应用会改变这些内容，请将 `blockBinding.prefixMismatchBehavior` 设为
+`drop_block`（见下文）。API 随后会丢弃失效的思考块而不是拒绝请求。模型会
+对被丢弃的上下文重新思考，这可能增加输出 token 用量，因此在依赖它之前请先
+在自己的工作负载上测量 token 用量。
+
+Fable 5.2、Fable 5.1、Opus 5.5 和 Sonnet 5.5 可以通过丢弃不匹配的思考块来从思考块前缀
 不匹配中恢复。将 `blockBinding.prefixMismatchBehavior` 设为 `drop_block`，
 或设为 `error` 以拒绝请求。你可以单独提供块绑定以保留模型的默认思考模式，
 也可以将其与自适应思考结合使用。块绑定不可与 `between_tools` 思考一起使用；
@@ -723,12 +1084,22 @@ Anthropic 的 `max_tokens` 上限同时包含思考和最终文本。为了给�
 提供商在设置 `max_tokens` 时会将 `budgetTokens` 加到 `maxOutputTokens` 上。
 对于已知模型，合并后的值会被限制在模型的最大输出 token 上限之内。
 
+使用手动思考（`thinking.type: 'enabled'`）时，`required` 或具名的
+`toolChoice` 会回退到 `auto` 并伴随警告。对于具名工具选择，只会发送所选的
+工具。当顶层 `reasoning` 选项启用手动思考时同样适用，包括结构化输出使用
+内部 JSON 响应工具的情况。此时不再保证会使用工具：请在提示词中指示模型
+使用该工具，并核实工具调用确实发生了。当具名选择回退到 `auto` 时，内联
+工具新增必须使用所选工具的名称。冲突的新增（包括从对话历史重放的定义）
+会在请求发送之前引发 `InvalidArgumentError`。
+
 有关如何将推理集成到聊天机器人中的更多细节，参见
 [AI SDK UI：聊天机器人](/docs/ai-sdk-ui/chatbot#推理)。
 
 ### 上下文管理
 
 Anthropic 的 Context Management 功能让你可以在满足特定条件时自动管理对话上下文，清除工具调用或思考内容。这有助于优化 token 用量并更高效地管理长对话。
+
+`claude-opus-4-5`、`claude-haiku-4-5` 和 `claude-sonnet-4-5` 接受清除工具调用的配置，但会拒绝压缩编辑和 `compaction` 提供商选项。模型能力表单独列出了压缩支持情况。
 
 你可以使用 `contextManagement` 提供商选项配置上下文管理：
 
@@ -1130,6 +1501,8 @@ const result = await generateText({
 
 有关 Anthropic 提示词缓存的更多信息，参见 [Anthropic 的 Cache Control 文档](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching)。
 
+如果从数据库加载对话历史后缓存 token 数量下降，参见[存储消息导致的提示词缓存未命中](/docs/troubleshooting/prompt-cache-misses-with-stored-messages)。
+
 <Note type="warning">
   由于 `UIMessage` 类型（`useChat` 等 AI SDK UI Hook 所使用的类型）不支持
   `providerOptions` 属性，你需要先用 `convertToModelMessages` 转换，再将消息
@@ -1285,9 +1658,9 @@ const computerTool = anthropic.tools.computer_20251124({
 ```
 
 <Note>
-  Claude Sonnet 5.5 和 Opus 5.5（必需）、Opus 5、Sonnet 5、Fable 5、Fable 5.1
-  和 Opus 4.8 请使用 `computerToolset_20260801`。Claude Opus 4.5 到 Opus 4.7
-  （支持 zoom 操作）请使用 `computer_20251124`。Claude Sonnet 4.5、
+  Claude Sonnet 5.5 和 Opus 5.5（必需）、Opus 5、Sonnet 5、Fable 5、Fable 5.1、
+  Fable 5.2 和 Opus 4.8 请使用 `computerToolset_20260801`。Claude Opus 4.5 到
+  Opus 4.7（支持 zoom 操作）请使用 `computer_20251124`。Claude Sonnet 4.5、
   Haiku 4.5、Opus 4.1、Sonnet 4、Opus 4 和 Sonnet 3.7 请使用
   `computer_20250124`。
 </Note>
@@ -1303,7 +1676,13 @@ zoom 默认启用，且 Claude 可以在一个回合中返回多个操作，每�
 API 会将每个操作作为单独的 `tool_use` 块返回，并带有
 `toolset_name: 'computer'`。AI SDK 将每个操作映射到工具集工具，
 并将操作名作为 `action` 传入，因此 `execute` 接收到的输入结构
-与较旧的计算机工具相同：
+与较旧的计算机工具相同。
+
+SDK 会把返回的成员名称保留为 `action`，并在发出工具调用之前拒绝已禁用或
+不可用的成员（包括流式传输期间）。被禁用的成员也会被工具的本地输入 schema
+拒绝。
+
+例如：
 
 ```ts
 const computerTool = anthropic.tools.computerToolset_20260801({
@@ -1391,6 +1770,38 @@ const result = await generateText({
   必须在你组织的 [Console 设置](https://console.anthropic.com/settings/privacy)中
   启用网络搜索。
 </Note>
+
+#### 来源与引用
+
+`result.sources` 和 source 流事件会暴露网络搜索结果。内联引用会以
+`part.citations` 的形式单独附加到生成的文本上，并以 `text-end.citations`
+的形式附加到流式文本上。这一共享的引用表示包含被引用的 URL 或文档及其
+支撑段落。当网络搜索结果不可用时，web 引用也会出于兼容性考虑提供来源
+引用。当原始提示词提供了文档信息时，已索引的文档引用会保留其现有的文档
+来源部分。
+
+原始引用仍可通过 `text.providerMetadata.anthropic.citations` 获取，包括
+流式 `text-end` 事件上。可导入 `AnthropicTextProviderMetadata` 和
+`AnthropicCitation` 进行类型化访问。`AnthropicCitation` 是
+`web_search_result_location`、`search_result_location`、`page_location`、
+`char_location` 和 `content_block_location` 的联合类型。文档的页、字符和
+块位置指的是源文档，而非生成的答案。
+
+```ts
+import type { AnthropicTextProviderMetadata } from '@ai-sdk/anthropic';
+
+for (const part of result.content) {
+  if (part.type === 'text') {
+    console.log(part.citations);
+    const metadata = part.providerMetadata as
+      | AnthropicTextProviderMetadata
+      | undefined;
+    for (const citation of metadata?.anthropic.citations ?? []) {
+      console.log(citation.type, citation.cited_text);
+    }
+  }
+}
+```
 
 #### 配置选项
 
@@ -1551,6 +1962,14 @@ const result = await generateText({
 顾问子推理不支持流式传输。使用 `streamText` 时，执行模型流会在顾问运行
 期间暂停，随后顾问结果以单个工具结果的形式到达，执行模型输出再继续。
 
+#### 用量
+
+顾问 token 与执行模型的 token 总量是分开的。要查看它们，请在已完成的生成
+或流步骤上读取 `providerMetadata.anthropic.iterations` 中类型为
+`advisor_message` 的行。每行都包含顾问模型及其 token 计数。当 Anthropic
+报告按 TTL 统计的非零缓存写入拆分时，该行的 `cacheCreation` 包含
+`ephemeral5mInputTokens` 和 `ephemeral1hInputTokens`。
+
 ### 工具搜索
 
 Anthropic 提供了提供商定义的工具搜索工具，让 Claude 能够通过按需动态发现和加载来使用成百上千个工具。Claude 不会预先将所有工具定义加载到上下文窗口，而是搜索你的工具目录，只加载它需要的工具。
@@ -1663,8 +2082,8 @@ const result = await generateText({
 
 ### 对话中途系统控制
 
-在 `claude-sonnet-5-5`、`claude-opus-5-5` 和 `claude-fable-5-1` 上，
-可以使用空系统消息从下一个用户回合起更改推理力度。包含文本的独立系统
+在 `claude-sonnet-5-5`、`claude-opus-5-5`、`claude-fable-5-1` 和
+`claude-fable-5-2` 上，可以使用空系统消息从下一个用户回合起更改推理力度。包含文本的独立系统
 消息可以通过 `clearAt: 'next_user_message'` 提供回合范围内的提醒：
 其文本在下一个用户消息之前一直生效。提醒应放在用户回合之后、助手回合
 之前，或消息数组的末尾。
@@ -1728,6 +2147,22 @@ const result = await generateText({
 带 `clearAt` 的回合范围消息仅支持文本。请将推理力度更新放在单独的消息中，
 如上例所示。
 
+提示词的第一条系统消息会成为顶层的 `system` 字段，即使它位于其他消息之后。
+要让这类消息保持原位（例如附加到没有初始指令的对话末尾的提醒），请在请求上
+设置 `providerOptions.anthropic.midConversationSystemMessages: true`。
+
+`claude-opus-4-5`、`claude-opus-4-6`、`claude-opus-4-7`、
+`claude-sonnet-4-6`、`claude-haiku-4-5` 和 `claude-sonnet-4-5` 会拒绝
+消息历史内部的系统消息。
+
+请在对话的每个请求上都使用相同的取值。更改它会使消息在顶层 `system` 字段
+和 `messages` 之间移动，导致下一个请求错过提示词缓存，并且较早回合的思考块
+可能无法通过 Anthropic 的
+[前缀检查](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks)。
+
+对话中途系统消息上的 `cacheControl` 提供商选项会标记其文本块。当消息没有
+文本而只携带 `toolChanges` 时，则会改为标记最后一个工具变更。
+
 <Note>
   `clearAt` 只作用于对话中途的系统消息。对于初始系统消息，提供商会忽略
   `clearAt` 以及附着在非空内容上的推理力度并发出警告。若要在初始消息上
@@ -1782,7 +2217,63 @@ const result = await generateText({
 });
 ```
 
-要更改工具的定义，请在一个请求末尾移除旧定义，然后在下一个请求的 `tools` 中携带更新后的定义继续对话。
+#### 按值定义工具
+
+`tool_addition` 也可以通过 `tool` 按值定义工具，其形状与 `tools` 选项中的
+条目相同。工具无需预先在 `tools` 中声明，这让你可以引入对话开始时尚不存在
+的工具，例如在 MCP 服务器连接之后。以已有名称定义工具会从该时刻起替换
+先前的定义，因此这也可以在对话中途更改工具的 schema。所需的
+`inline-tools-2026-09-15` beta 请求头会自动添加。
+
+```ts
+import { anthropic } from '@ai-sdk/anthropic';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: anthropic('claude-opus-4-8'),
+  // required for system messages inside `messages`:
+  allowSystemInMessages: true,
+  messages: [
+    { role: 'user', content: 'What is the weather forecast for Paris?' },
+    {
+      role: 'system',
+      content: '',
+      providerOptions: {
+        anthropic: {
+          toolChanges: [
+            {
+              type: 'tool_addition',
+              tool: {
+                type: 'function',
+                name: 'get_forecast',
+                description: 'Get 5-day forecast',
+                inputSchema: {
+                  type: 'object',
+                  properties: { city: { type: 'string' } },
+                  required: ['city'],
+                },
+              },
+            },
+          ],
+        },
+      },
+    },
+  ],
+});
+```
+
+<Note>
+  按值定义的工具只有模型知晓。它不是 `tools` 选项的一部分，因此
+  `generateText` 等函数无法执行其调用。当你自行处理工具调用时可以使用它，
+  或者把工具声明在 `tools` 中并通过 `toolName` 按引用添加，让 AI SDK 执行它。
+  `inputSchema` 是普通的 JSON Schema 对象。
+</Note>
+
+<Note>
+  计算机使用工具无法在消息中定义。请把它们声明在 `tools` 中，并通过
+  `toolName` 按引用添加。AI SDK 会忽略这类新增并发出警告。
+  `tool_removal` 始终通过 `toolName` 引用工具。
+</Note>
 
 <Note>
   初始系统消息不支持工具变更。AI SDK 会忽略该处的工具变更并发出警告——
@@ -1975,6 +2466,54 @@ const result = await generateText({
 ```
 
 支持的文件类型包括 CSV、Excel、JSON、XML、图像（JPEG、PNG、GIF、WebP）和文本文件。
+
+#### 管理文件
+
+`anthropic.files()` 还能通过其可选的 FilesV4 方法直接支持元数据读取、
+生成文件下载和删除：
+
+```ts
+import { anthropic } from '@ai-sdk/anthropic';
+import { uploadFile } from 'ai';
+
+const files = anthropic.files();
+const { providerReference } = await uploadFile({
+  api: files,
+  data: { type: 'text', text: 'Notes for Claude.' },
+  filename: 'notes.txt',
+});
+
+try {
+  // These optional FilesV4 operations are supported by Anthropic.
+  const metadata = await files.getFileMetadata!({ file: providerReference });
+  console.log(metadata.filename, metadata.mediaType, metadata.byteSize);
+} finally {
+  await files.deleteFile!({ file: providerReference });
+}
+```
+
+对于由代码执行或技能生成的文件，请将其文件 ID 作为 Anthropic 提供商引用
+传入：
+
+```ts
+const generatedFile = { anthropic: 'file_generated_by_code_execution' };
+const metadata = await files.getFileMetadata!({ file: generatedFile });
+if (metadata.providerMetadata?.anthropic?.downloadable === true) {
+  const download = await files.downloadFile!({ file: generatedFile });
+  const bytes = await new Response(download.content).arrayBuffer();
+}
+```
+
+下载会返回 `ReadableStream<Uint8Array>` 以及响应的媒体类型（如果可用）。
+Anthropic 只在 `downloadable` 为 `true` 时允许下载；下载你上传的文件会返回
+API 错误。元数据读取和删除对上传的与生成的文件都可用。返回的标准元数据
+包含 `filename`、`mediaType`、`byteSize`、`createdAt` 和 `expiresAt`
+（可用时）；`providerMetadata.anthropic` 在上传和元数据读取时使用相同的
+camelCase 字段，包括 `downloadable`。
+
+所有操作都接受 `abortSignal` 和每次调用的 `headers`。提供商默认保留其现有的
+Files beta 请求头；每次调用的请求头可以覆盖它。Anthropic 目前的 Files API
+也支持不带该 beta 的请求，此时可能返回额外的元数据（如过期时间）。
 
 #### 错误处理
 
@@ -2231,25 +2770,44 @@ PDF 文件应通过 `data` 字段传入，
 
 ### 模型能力
 
-| 模型                | 图像输入    | 对象生成          | 工具使用   | 计算机使用   | 网络搜索   | 工具搜索   | 压缩       |
-| ------------------- | ----------- | ----------------- | ---------- | ------------ | ---------- | ----------- | ---------- |
-| `claude-opus-5-5`   | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  | <Check />   | <Check />  |
-| `claude-opus-5`     | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  | <Check />   | <Check />  |
-| `claude-sonnet-5-5` | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  | <Check />   | <Check />  |
-| `claude-sonnet-5`   | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  | <Check />   | <Check />  |
-| `claude-haiku-5-5`  | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  | <Check />   | <Check />  |
-| `claude-fable-5-1`  | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  | <Check />   | <Check />  |
-| `claude-fable-5`    | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  | <Check />   | <Check />  |
-| `claude-opus-4-8`   | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  | <Check />   | <Check />  |
-| `claude-opus-4-7`   | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  | <Check />   | <Check />  |
-| `claude-opus-4-6`   | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  | <Check />   | <Check />  |
-| `claude-sonnet-4-6` | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  | <Check />   |            |
-| `claude-opus-4-5`   | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  | <Check />   |            |
-| `claude-haiku-4-5`  | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  |             |            |
-| `claude-sonnet-4-5` | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  | <Check />   |            |
-| `claude-opus-4-1`   | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  |             |            |
-| `claude-opus-4-0`   | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  |             |            |
-| `claude-sonnet-4-0` | <Check />   | <Check />         | <Check />  | <Check />    | <Check />  |             |            |
+使用 `anthropicModelCapabilities(modelId)` 可以查询某个模型针对 Messages API
+的能力与提供商选项。模型 ID 支持自动补全，且查询无需 API 调用。对未知的
+模型 ID 会返回 `undefined`。
+
+```ts
+import { anthropicModelCapabilities } from '@ai-sdk/anthropic';
+
+const model = anthropicModelCapabilities('claude-sonnet-5-5');
+console.log(model?.endpoints.messages);
+```
+
+<Note>
+  `claude-opus-4-0`、`claude-opus-4-1` 和 `claude-sonnet-4-0` 已从此目录中
+  隐藏，因为请求返回了 404。它们的历史能力声明无法重新验证，可能已过时。
+  其内部请求设置为兼容起见予以保留。
+</Note>
+
+{/* model-capabilities:anthropic-language:start */}
+
+| 模型                | 图像输入  | 对象生成  | 工具使用  | 计算机使用                                            | 网络搜索  | 工具搜索  | 压缩       |
+| ------------------- | --------- | --------- | --------- | ----------------------------------------------------- | --------- | --------- | ---------- |
+| `claude-opus-5-5`   | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_toolset_20260801。             | <Check /> | <Check /> | <Check />  |
+| `claude-opus-5`     | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_20251124 或 computer_toolset_20260801。 | <Check /> | <Check /> | <Check />  |
+| `claude-sonnet-5-5` | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_toolset_20260801。             | <Check /> | <Check /> | <Check />  |
+| `claude-sonnet-5`   | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_20251124 或 computer_toolset_20260801。 | <Check /> | <Check /> | <Check />  |
+| `claude-haiku-5-5`  | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_toolset_20260801。             | <Check /> | <Check /> | <Check />  |
+| `claude-fable-5-2`  | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_toolset_20260801。             | <Check /> | <Check /> | <Check />  |
+| `claude-fable-5-1`  | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_20251124 或 computer_toolset_20260801。 | <Check /> | <Check /> | <Check />  |
+| `claude-fable-5`    | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_20251124 或 computer_toolset_20260801。 | <Check /> | <Check /> | <Check />  |
+| `claude-opus-4-8`   | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_20251124 或 computer_toolset_20260801。 | <Check /> | <Check /> | <Check />  |
+| `claude-opus-4-7`   | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_20251124。                     | <Check /> | <Check /> | <Check />  |
+| `claude-opus-4-6`   | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_20251124。                     | <Check /> | <Check /> | <Check />  |
+| `claude-sonnet-4-6` | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_20251124。                     | <Check /> | <Check /> | <Check />  |
+| `claude-opus-4-5`   | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_20250124 或 computer_20251124。 | <Check /> | <Check /> | <Cross />  |
+| `claude-haiku-4-5`  | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_20250124。                     | <Check /> | <Check /> | <Cross />  |
+| `claude-sonnet-4-5` | <Check /> | <Check /> | <Check /> | 条件支持：需要 computer_20250124。                     | <Check /> | <Check /> | <Cross />  |
+
+{/* model-capabilities:anthropic-language:end */}
 
 <Note>
   上表列出了常用模型。完整可用模型列表请参见
@@ -2303,3 +2861,36 @@ Anthropic 的原生输出 schema 不支持数值边界，因此适配器会在�
 直接的字符串 ID 默认使用 Gateway，或使用显式配置的、带有
 `decisionModel` 方法的默认提供商。参见
 [模型别名与注册表](/docs/ai-sdk-core/decisions#模型别名与注册表)。
+
+## 提取模型
+
+使用 `anthropic.extractionModel(modelId)` 创建实验性提取模型。
+它封装一个 Anthropic 语言模型，并利用 Messages API 的结构化输出在单次调用中
+提取类型化字段。
+
+```ts
+import { anthropic } from '@ai-sdk/anthropic';
+import { experimental_extract } from 'ai';
+
+const { answers } = await experimental_extract({
+  model: anthropic.extractionModel('claude-sonnet-5-5'),
+  referenceDate: '2026-11-11',
+  state: 'Invoice INV-2041. Total due $1,250.00 by March 3.',
+  fields: {
+    invoiceNumber: { type: 'text', instructions: 'The invoice number' },
+    total: { type: 'number', instructions: 'Total due', decimals: 2 },
+    dueDate: { type: 'date', instructions: 'Payment due date' },
+  },
+});
+```
+
+该适配器支持所有字段类型，当状态中没有某字段的值时返回 `null`。
+它不返回 `pNull`、`confidence`、`guess` 或 `source`，因为提示式模型无法给出
+经过校准的估计或精确偏移。图像和 PDF 文件会传给语言模型，后者必须支持它们。
+适配器默认请求 `reasoning: 'none'`，并转发 `providerOptions.anthropic`。
+参见 [Extractions](/docs/ai-sdk-core/extractions)。
+
+Anthropic 的结构化输出允许每个 schema 最多 16 个可空属性，因此超过 16 个
+字段的字段映射会拆分为每次最多 16 个字段的并行调用，并将答案合并为一个
+结果。用量在各调用之间求和，响应与提供商元数据来自第一个调用。任何一个
+调用失败都会使提取失败，其余调用会被取消。

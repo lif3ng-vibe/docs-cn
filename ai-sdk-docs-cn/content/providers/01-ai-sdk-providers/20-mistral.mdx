@@ -1,18 +1,63 @@
 ---
 title: Mistral AI
-description: 了解如何使用 Mistral。
+description: 了解如何结合 AI Gateway 与直接提供商使用 Mistral AI。
 ---
 
 # Mistral AI 提供商
 
-[Mistral AI](https://mistral.ai/) 提供商为 Mistral
-API 提供语言模型、嵌入模型、语音模型和语音转写模型支持。
+[Mistral AI](https://mistral.ai/) 提供商支持语言模型、嵌入（embedding）、语音生成、语音转写（transcription）和实时语音智能体。你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 Mistral AI 语言模型，也可以使用 `@ai-sdk/mistral` 直接连接。
 
-## 安装
+<Note>
+  实时语音智能体需要直接使用 `@ai-sdk/mistral` 提供商，无法通过 AI Gateway 使用。
+</Note>
 
-Mistral 提供商包含在 `@ai-sdk/mistral` 模块中，可以通过以下方式安装：
+```ts provider="mistral" model="mistral/mistral-medium-3.5"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
 
-<InstallPackages packages="@ai-sdk/mistral" />
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
+
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+Gateway 的特性与提供商选项支持取决于具体模型以及服务该请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/mistral`
+
+要直接访问 Mistral AI，请安装 `ai` 和 `@ai-sdk/mistral`：
+
+<InstallPackages packages="ai @ai-sdk/mistral" />
+
+在 `MISTRAL_API_KEY` 环境变量中设置你的 Mistral AI API 凭据：
+
+```bash
+export MISTRAL_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/mistral` 中的每一个 API。需要提供商专属 API 或自定义连接设置时，请使用直接提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/mistral` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -40,7 +85,9 @@ const mistral = createMistral({
   为 API 调用使用不同的 URL 前缀，例如使用代理服务器。
   默认前缀为 `https://api.mistral.ai/v1`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  传入一个函数，即可在每次请求前解析凭证，包括密钥轮换的情形。该函数可以返回字符串或 Promise。凭证的缓存与刷新由该函数自行管理。
 
   通过 `Authorization` 请求头发送的 API 密钥。
   默认值为 `MISTRAL_API_KEY` 环境变量。
@@ -56,6 +103,10 @@ const mistral = createMistral({
   你可以将其用作中间件来拦截请求，
   或在测试等场景下提供自定义 fetch 实现。
 
+- **webSocket** _WebSocketConstructor_
+
+  用于实时转写的自定义 WebSocket 实现。请使用支持请求头的实现（如 `ws`）来发送所需的 Authorization 请求头。
+
 ## 语言模型
 
 你可以使用提供商实例创建调用 [Mistral chat API](https://docs.mistral.ai/api/#operation/createChatCompletion) 的模型。
@@ -65,6 +116,10 @@ const mistral = createMistral({
 ```ts
 const model = mistral('mistral-large-latest');
 ```
+
+对于 Chat Completions 模型，可设置 `toolChoice: { type: 'tool', toolName: 'weather' }` 来请求 `tools` 定义中的某个特定函数。提供商会在请求中发送 Mistral 原生的函数选择，并保留全部函数定义。这在 `generateText` 和 `streamText` 中均可用。请使用支持工具调用的模型。
+
+共享 API 请参见[工具选择](/docs/ai-sdk-core/tools-and-tool-calling#tool-choice)。`mistral.conversation()` API 会单独处理工具选择。
 
 Mistral chat 模型还支持[标准调用设置](/docs/ai-sdk-core/settings)之外的额外模型设置。
 你可以将它们作为选项参数传入，并使用 `MistralLanguageModelChatOptions` 获得类型提示：
@@ -240,7 +295,9 @@ console.log('REASONING:', result.reasoningText);
 console.log('ANSWER:', result.text);
 ```
 
-目前，Mistral 仅支持 `'high'` 和 `'none'` 两种推理力度。
+大多数 Mistral 推理模型支持 `'high'` 和 `'none'` 两种推理力度。
+在 Chat API 上，`mistral-large-4` 和 `mistral-large-4-0` 支持 `'low'`、`'medium'` 和 `'high'`，且无法关闭推理。对于这些模型，`reasoning: 'none'` 会映射为 `'low'` 并伴随兼容性警告；`reasoning: 'medium'` 则原样保留。你也可以直接设置 `providerOptions.mistral.reasoningEffort: 'medium'`。
+GLM-5.3 系列模型（`zai-glm-5-3`、`zai-glm-5-3-flash`、`zai-glm-5`、`zai-glm-latest`）支持 `'low'`、`'high'` 和 `'max'`，且无法关闭推理。
 
 ### 示例
 
@@ -425,18 +482,24 @@ console.log(second.sources);
 
 ### 模型能力
 
-| 模型                      | 图像输入    | 工具使用   |
-| ------------------------- | ----------- | ---------- |
-| `labs-leanstral-1-5`      | <Check />   | <Check />  |
-| `magistral-medium-latest` | <Check />   | <Check />  |
-| `magistral-small-latest`  | <Check />   | <Check />  |
-| `ministral-14b-latest`    | <Check />   | <Check />  |
-| `ministral-8b-latest`     | <Check />   | <Check />  |
-| `mistral-large-latest`    | <Check />   | <Check />  |
-| `mistral-medium-latest`   | <Check />   | <Check />  |
-| `mistral-small-latest`    | <Check />   | <Check />  |
-| `voxtral-small-latest`    | <Cross />   | <Check />  |
-| `zai-glm-5-2`             | <Cross />   | <Check />  |
+你可以使用 `@ai-sdk/mistral` 中的 `mistralModelCapabilities(modelId)` 查询某个模型声明的功能与提供商选项，结果按端点分组。
+
+{/* model-capabilities:mistral-language:start */}
+
+| 模型                      | 图像输入                                           | 工具使用   |
+| ------------------------- | -------------------------------------------------- | ---------- |
+| `labs-leanstral-1-5`      | <Check />                                          | <Check />  |
+| `magistral-medium-latest` | <Check />                                          | <Check />  |
+| `magistral-small-latest`  | 条件性：图像请求可被接受，但视觉识别未经审核验证。 | <Check />  |
+| `ministral-14b-latest`    | <Check />                                          | <Check />  |
+| `ministral-8b-latest`     | <Check />                                          | <Check />  |
+| `mistral-large-latest`    | <Check />                                          | <Check />  |
+| `mistral-medium-latest`   | <Check />                                          | <Check />  |
+| `mistral-small-latest`    | 条件性：图像请求可被接受，但视觉识别未经审核验证。 | <Check />  |
+| `voxtral-small-latest`    | <Cross />                                          | <Check />  |
+| `zai-glm-5-2`             | <Cross />                                          | <Check />  |
+
+{/* model-capabilities:mistral-language:end */}
 
 <Note>
   上表列出的是热门模型。完整可用模型列表请参见 [Mistral
@@ -449,7 +512,7 @@ console.log(second.sources);
 [Mistral 音频转写 API](https://docs.mistral.ai/api/endpoint/audio/transcriptions) 的模型：
 
 ```ts
-const model = mistral.transcription('voxtral-mini-latest');
+const model = mistral.transcription('voxtral-mini-transcribe-3-0');
 ```
 
 将 Mistral 语音转写模型与 [`transcribe`](/docs/reference/ai-sdk-core/transcribe) 一起使用：
@@ -460,7 +523,7 @@ import { transcribe } from 'ai';
 import { readFile } from 'node:fs/promises';
 
 const result = await transcribe({
-  model: mistral.transcription('voxtral-mini-latest'),
+  model: mistral.transcription('voxtral-mini-transcribe-3-0'),
   audio: await readFile('audio.mp3'),
 });
 ```
@@ -477,13 +540,14 @@ import { transcribe } from 'ai';
 import { readFile } from 'node:fs/promises';
 
 const result = await transcribe({
-  model: mistral.transcription('voxtral-mini-latest'),
+  model: mistral.transcription('voxtral-mini-transcribe-3-0'),
   audio: await readFile('audio.mp3'),
   providerOptions: {
     mistral: {
       timestampGranularities: ['segment'],
       diarize: true,
-      contextBias: ['Vercel', 'AI_SDK'],
+      returnLanguage: true,
+      contextBias: ['Vercel', 'AI SDK', 'A discussion about TypeScript.'],
     } satisfies MistralTranscriptionModelOptions,
   },
 });
@@ -495,25 +559,25 @@ const result = await transcribe({
 
   音频的语言，例如 `en`。提供它可以提升准确率。
 
+- **returnLanguage** _boolean_
+
+  在 Voxtral 3 中返回检测到的语言。不提供该选项时，响应中通常不包含语言信息。提供 `language` 时不能将其设为 `true`。
+
 - **temperature** _number_
 
   转写的采样温度。
 
 - **timestampGranularities** _Array&lt;'segment' | 'word'&gt;_
 
-  响应中包含的时间戳粒度。Mistral 不支持
-  将该选项与 `language` 组合使用；同时提供两者时 SDK 会抛出
-  `InvalidArgumentError`。
+  响应中包含的时间戳粒度。Voxtral 3 仅支持 `segment`，且允许它与 `language` 组合使用。对于旧版模型 ID `voxtral-mini-2507`、`voxtral-mini-2602` 和 `voxtral-mini-latest`，SDK 会拒绝该组合并抛出 `InvalidArgumentError`。其他模型 ID 允许将该组合发送给 Mistral。模型特定的时间戳与说话人分离要求由 Mistral API 校验。
 
 - **diarize** _boolean_
 
-  是否在转写结果中识别说话人。
+  是否在转写结果中识别说话人。当该选项为 `true` 时，Voxtral 3 在离线转写中要求 `timestampGranularities: ['segment']`。
 
 - **contextBias** _string[]_
 
-  最多 100 个词语或短语，用于引导姓名、技术术语
-  或领域词汇的拼写。各项不能包含逗号或空白字符；
-  多词短语请使用下划线。
+  用于引导姓名、技术术语或领域词汇拼写的词语、短语或录音内容描述。Voxtral 3 接受空格与标点，且没有固定的条目数量上限；各条目会与音频共享上下文窗口。早期模型要求条目不含逗号或空白字符，且最多支持 100 条。
 
 归一化的结果包含转写文本、语言、带时间戳的分段以及
 时长（当 Mistral 返回时）。Mistral 的 token 与提示词音频用量可在
@@ -521,16 +585,89 @@ const result = await transcribe({
 说话人分离得到的说话人 ID 可在
 `result.providerMetadata.mistral.segments` 中获取。
 
+### 实时转写
+
+将 [`streamTranscription`](/docs/reference/ai-sdk-core/stream-transcription) 与 `voxtral-mini-transcribe-realtime-3` 或 `voxtral-mini-transcribe-realtime-3-0` 一起使用。实时模型使用 WebSocket 连接，而不是文件上传端点。
+
+```ts
+import {
+  createMistral,
+  type MistralProviderSettings,
+  type MistralTranscriptionModelOptions,
+} from '@ai-sdk/mistral';
+import { streamTranscription } from 'ai';
+import { WebSocket } from 'ws';
+
+const mistral = createMistral({
+  webSocket: WebSocket as unknown as MistralProviderSettings['webSocket'],
+});
+
+const result = streamTranscription({
+  model: mistral.transcription('voxtral-mini-transcribe-realtime-3'),
+  audio, // ReadableStream<Uint8Array | string> from your audio source
+  inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
+  providerOptions: {
+    mistral: {
+      language: 'en',
+      contextBias: ['Vercel', 'AI SDK'],
+      targetStreamingDelayMs: 480,
+    } satisfies MistralTranscriptionModelOptions,
+  },
+});
+
+for await (const part of result.fullStream) {
+  if (part.type === 'transcript-delta') process.stdout.write(part.delta);
+  if (part.type === 'error') throw part.error;
+}
+
+console.log(await result.text);
+```
+
+音频分块必须包含原始的单声道、有符号 16 位小端 PCM 采样，可以是字节或 base64 字符串。不要发送 WAV 头或压缩音频。将 `inputAudioFormat.rate` 设置为源采样率；默认值为 16000 Hz。提供商会对过大的分块进行拆分，在发送音频前等待会话配置就绪，并在输入流关闭后等待最终转写结果。使用 `abortSignal` 可取消会话。
+
 <Note>
-  音频会上传到 Mistral 进行处理。该集成仅支持批量
-  转写；该模型不暴露 Mistral 的实时转写。
+  Mistral 要求在 WebSocket 连接上携带 Authorization 请求头。原生 WebSocket 实现无法发送该请求头。在服务器端，请将支持请求头的实现（如 `ws`）传给 `createMistral({webSocket})`。自定义 `fetch` 不会拦截 WebSocket 连接。从浏览器中转麦克风音频时，请将 API 密钥保留在你的服务器上。
 </Note>
+
+实时转写接受 `language`、`contextBias` 和 `diarize`，此外还接受：
+
+- **targetStreamingDelayMs** _number_
+
+  一个介于 80 到 1200 之间或为 2400 的整数。取值越低，转写延迟越小；取值越高，模型获得的上下文越多。省略该选项将使用 Mistral 的默认值。
+
+- **speakerReferences** _Record&lt;string, string&gt;_
+
+  带名称的 base64 编码 WAV、MP3、FLAC 或 Opus 参考音频片段。需要 `diarize: true`。Mistral 最多支持 8 个片段，每个片段 3–15 秒。片段名称会成为说话人 ID。该提供商选项仅在实时调用中受支持。
+
+  所有参考片段会一起放入一条 `session.update` 消息发送；SDK 不会将其分块。使用 AI Gateway 时，整个序列化后的起始帧（包括所有提供商选项和 base64 编码的参考音频）必须能容纳在 256 KiB（262,144 字节）之内。base64 会使文件体积增大约三分之一，扣除 JSON 与其他选项的占用后，留给所有原始参考文件的总空间不足 192 KiB。超出帧大小限制可能会关闭连接。请使用较短且经过压缩的参考片段，并把整个帧的大小计算在内；仅凭片段数量与时长限制并不能保证参考音频放得下。
+
+- **turnDetection** _object_
+
+  空对象表示启用默认的轮次检测（turn detection）。可选字段包括 `startThreshold`、`eagerEndThreshold` 和 `endThreshold`（0 到 1 之间的数字），以及 `minSilenceMs` 和 `endTimeoutMs`（非负整数毫秒）。Mistral 会校验各阈值的先后顺序，并拒绝将轮次检测与说话人分离组合使用。
+
+`temperature`、`returnLanguage` 和 `timestampGranularities` 不会在实时调用中发送，并会产生不支持选项的警告。仅限实时调用的选项传入 `transcribe` 时也会产生警告。
+
+当 `diarize: true` 时，传入的分段会变成带有 `part.providerMetadata.mistral.speakerId` 的 `transcript-final` 部分。实时时间戳可能缺失：只有带时间戳的分段会出现在 `result.segments` 中，而所有返回的分段（包括说话人 ID）都会出现在 `result.providerMetadata.mistral.segments` 中。用量在返回时可通过 `result.providerMetadata.mistral.usage` 获取。
+
+设置 `includeRawChunks: true` 可在 `raw` 部分中接收 Mistral 的 `turn.start`、`turn.eager_end`、`turn.resume` 和 `turn.end` 事件。这些并非归一化的转写事件。**`turn.end` 事件可能先于末尾的文本增量出现**；请持续读取直到流结束，以获得最终转写结果。
+
+服务端约束与事件语义请参见 Mistral 的[实时协议](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime)、[说话人分离](https://docs.mistral.ai/studio/audio/speech-to-text/diarize-speakers)和[轮次检测](https://docs.mistral.ai/studio/audio/speech-to-text/turn-detection)文档。
 
 ### 模型能力
 
-| 模型                  | Timestamps | Diarization | Context Bias |
-| --------------------- | ---------- | ----------- | ------------ |
-| `voxtral-mini-latest` | <Check />  | <Check />   | <Check />    |
+下表覆盖离线模型。上文列出的实时模型支持流式转写、说话人分离、上下文偏置和轮次检测；实时时间戳可能缺失。
+
+Voxtral 3 转写模型仅接受分段时间戳；审核拒绝了词语级时间戳。`voxtral-mini-latest` 两者皆可接受，但其上下文偏置条目不得包含逗号或空白字符。
+
+{/* model-capabilities:mistral-transcription:start */}
+
+| 模型                           | Timestamps | Diarization | Context Bias                                   |
+| ------------------------------ | ---------- | ----------- | ----------------------------------------------- |
+| `voxtral-mini-transcribe-3-0`  | <Check />  | <Check />   | <Check />                                       |
+| `voxtral-small-transcribe-3-0` | <Check />  | <Check />   | <Check />                                       |
+| `voxtral-mini-latest`          | <Check />  | <Check />   | 条件性：上下文偏置条目不得包含逗号或空白字符。 |
+
+{/* model-capabilities:mistral-transcription:end */}
 
 ## 语音模型
 
@@ -538,7 +675,7 @@ const result = await transcribe({
 [Mistral 语音 API](https://docs.mistral.ai/api/endpoint/audio/speech) 的模型：
 
 ```ts
-const model = mistral.speech('voxtral-mini-tts-2603');
+const model = mistral.speech('voxtral-mini-tts-3-0');
 ```
 
 将预设或已保存的声音 ID 与 [`generateSpeech`](/docs/reference/ai-sdk-core/generate-speech) 一起使用：
@@ -548,9 +685,9 @@ import { mistral } from '@ai-sdk/mistral';
 import { generateSpeech } from 'ai';
 
 const result = await generateSpeech({
-  model: mistral.speech('voxtral-mini-tts-2603'),
+  model: mistral.speech('voxtral-mini-tts-3-0'),
   text: 'Hello from the AI SDK!',
-  voice: 'en_paul_neutral',
+  voice: 'gb_jane_neutral',
   outputFormat: 'mp3',
 });
 
@@ -560,7 +697,34 @@ const audio = result.audio.uint8Array;
 Mistral 语音模型将 `voice` 映射到 Mistral 的 `voice_id`。它支持
 `mp3`、`wav`、`pcm`、`flac` 和 `opus` 输出格式，默认为 `mp3`。
 `instructions`、`speed` 和 `language` 设置不受支持，
-提供时会产生警告。
+提供时会产生警告。发布时暂不支持 Voxtral 3 的风格指令（style instructions）。要控制情感与语速，请在 `text` 中直接加入 `[emotion=happy]`、`[pace=slow]` 等标签。
+
+Voxtral 3 通过 `providerOptions.mistral` 支持额外的输出控制：
+
+- **expressiveness** _number_
+
+  控制表现力的数值，取值范围为 1 到 5。取值越高，表达越强烈，但会牺牲声音的相似度与稳定性。省略该选项将使用服务默认值。
+
+- **phonemeHints** _Record&lt;string, string[]&gt;_
+
+  将输入中的单词映射到 IPA 音素列表。Mistral 会校验支持的音素集合。参见[自定义发音](https://docs.mistral.ai/studio/audio/text-to-speech/custom-pronunciation)。
+
+```ts
+import { mistral, type MistralSpeechModelOptions } from '@ai-sdk/mistral';
+import { generateSpeech } from 'ai';
+
+const result = await generateSpeech({
+  model: mistral.speech('voxtral-mini-tts-3-0'),
+  text: '[emotion=happy] I like tomato soup.',
+  voice: 'gb_jane_neutral',
+  providerOptions: {
+    mistral: {
+      expressiveness: 1.5,
+      phonemeHints: { tomato: ['t', 'ə', 'm', 'ɑ', 't', 'oʊ'] },
+    } satisfies MistralSpeechModelOptions,
+  },
+});
+```
 
 Mistral 还支持使用 base64 编码的参考音频进行一次性
 声音克隆。通过 `providerOptions.mistral.refAudio` 传入，并使用
@@ -574,7 +738,7 @@ import { generateSpeech } from 'ai';
 const referenceAudio = await readFile('./reference.mp3');
 
 const result = await generateSpeech({
-  model: mistral.speech('voxtral-mini-tts-2603'),
+  model: mistral.speech('voxtral-mini-tts-3-0'),
   text: 'Hello from the AI SDK!',
   providerOptions: {
     mistral: {
@@ -596,9 +760,115 @@ const result = await generateSpeech({
 
 ### 模型能力
 
-| 模型                    | Saved Voices | Reference Audio | Non-Streaming |
-| ----------------------- | ------------ | --------------- | ------------- |
-| `voxtral-mini-tts-2603` | <Check />    | <Check />       | <Check />     |
+`voxtral-mini-tts-2603` 会拒绝 `expressiveness` 和 `phonemeHints` 提供商选项。`voxtral-mini-tts-3-0` 接受这些设置，并要求参考音频时长不超过 30 秒。
+
+{/* model-capabilities:mistral-speech:start */}
+
+| 模型                    | Saved Voices | Reference Audio                    | Non-Streaming |
+| ----------------------- | ------------ | ---------------------------------- | ------------- |
+| `voxtral-mini-tts-3-0`  | <Check />    | 条件性：参考音频时长不得超过 30 秒。 | <Check />     |
+| `voxtral-mini-tts-2603` | <Check />    | <Check />                          | <Check />     |
+
+{/* model-capabilities:mistral-speech:end */}
+
+## 实时语音智能体
+
+实时语音智能体需要直接使用 `@ai-sdk/mistral` 提供商。AI Gateway 目前不支持 Mistral 语音智能体。
+
+`mistral.experimental_realtime()` 会连接到 Mistral 的[托管语音智能体（managed voice agents）](https://docs.mistral.ai/studio/audio/voice-agents/overview)：由 Mistral 负责转写、响应生成、语音生成和打断处理。提供商在内部处理 LiveKit 连接。你的应用使用现有的实时 Hook 发送麦克风音频并播放响应。
+
+<Note type="warning">实时语音智能体为实验性功能。</Note>
+
+安装提供商、React Hook，以及浏览器语音连接所需的可选 `livekit-client` peer 依赖：
+
+<InstallPackages packages="ai @ai-sdk/mistral @ai-sdk/react livekit-client" />
+
+仅创建和关闭会话、或使用其他 Mistral 模型的服务端消费方不需要 `livekit-client`。
+
+请将 `MISTRAL_API_KEY` 保留在你的服务器上。创建一个使用服务器侧配置来开启和关闭会话的路由：
+
+```ts filename="app/api/mistral-realtime/route.ts"
+import { mistral } from '@ai-sdk/mistral';
+
+export async function POST() {
+  const session = await mistral.experimental_realtime.createSession({
+    model: 'mistral-small-latest',
+    sessionConfig: {
+      instructions: 'You are a helpful voice assistant. Respond briefly.',
+      voice: 'voice_447',
+      providerOptions: {
+        mistral: {
+          stt: { model: 'voxtral-mini-transcribe-realtime-3' },
+          tts: { model: 'voxtral-mini-tts-3' },
+        },
+      },
+    },
+  });
+  return Response.json(session, {
+    headers: { 'Cache-Control': 'no-store' },
+  });
+}
+
+export async function DELETE(request: Request) {
+  const sessionId = new URL(request.url).searchParams.get('sessionId');
+  if (sessionId == null || sessionId.trim() === '') {
+    return Response.json({ error: 'sessionId is required' }, { status: 400 });
+  }
+  await mistral.experimental_realtime.closeSession({ sessionId });
+  return new Response(null, { status: 204 });
+}
+```
+
+在生产环境中，请对两个路由都进行身份验证，并在关闭会话前校验会话归属。浏览器只接收会话凭证，绝不会拿到 API 密钥。
+
+在浏览器中使用 `api.provider` 指向同一路由：
+
+```tsx filename="app/mistral-realtime/page.tsx"
+'use client';
+
+import { mistral } from '@ai-sdk/mistral';
+import { experimental_useRealtime as useRealtime } from '@ai-sdk/react';
+import { useState } from 'react';
+
+const model = mistral.experimental_realtime('mistral-small-latest');
+
+export default function VoiceChat() {
+  const [error, setError] = useState('');
+  const realtime = useRealtime({
+    model,
+    api: { provider: '/api/mistral-realtime' },
+    onError: error => setError(error.message),
+  });
+
+  return (
+    <>
+      <button onClick={() => realtime.connect()}>Start conversation</button>
+      <button onClick={() => realtime.close()}>Stop</button>
+      <button onClick={() => realtime.resumePlayback()}>Enable audio</button>
+      <p>{realtime.status}</p>
+      {error && <p role="alert">{error}</p>}
+      {realtime.messages.map(message => (
+        <p key={message.id}>
+          <strong>{message.role}: </strong>
+          {message.parts.map((part, index) =>
+            part.type === 'text' ? <span key={index}>{part.text}</span> : null,
+          )}
+        </p>
+      ))}
+    </>
+  );
+}
+```
+
+`connect()` 会请求麦克风权限并开始播放。请使用 HTTPS 或 localhost。如果浏览器阻止播放，可在用户手势中调用 `resumePlayback()`。等待 `close()` 完成，即可停止麦克风、退出房间并关闭服务端会话。转写文本出现在 `messages` 中；`isCapturing`、`isPlaying` 和 `onError` 用于暴露媒体状态与失败情况。
+
+在服务器上通过 `instructions`、`voice` 和 `providerOptions.mistral` 配置会话。其中 `providerOptions.mistral` 支持 `stt`、`tts`、`turn`、`welcomeMessage`、`agentId` 和 `agentVersion`，其类型由 `Experimental_MistralRealtimeModelOptions` 定义。工厂方法的模型 ID 选择语言模型；STT 与 TTS 模型是独立的设置。`voice` 的优先级高于 `tts.voiceId`。
+
+该集成支持麦克风对话、转写文本、采集与播放控制、客户端工具以及会话清理。在服务器的 `sessionConfig.tools` 中传入工具定义，并按[实时工具调用](/docs/ai-sdk-core/realtime#tool-calling)中的说明使用 `onToolCall` 或 `addToolOutput` 处理调用。会话更新支持 instructions、tools 和 `providerOptions.mistral.turn`。
+
+文本消息以及手动的音频缓冲/响应命令不受支持。音频格式由 LiveKit 协商；请省略 `inputAudioFormat`、`outputAudioFormat` 和归一化的 `turnDetection`。请改为通过 `providerOptions.mistral` 配置轮次行为。`getToken()` 以及该 Hook 的 `api.token`、`api.websocket` 和 `api.session` 路径无法连接到这些托管会话。
+
+完整的麦克风到扬声器示例见 [`examples/ai-e2e-next/app/mistral-realtime`](https://github.com/vercel/ai/tree/main/examples/ai-e2e-next/app/mistral-realtime)。
 
 ## 嵌入模型
 
@@ -658,6 +928,11 @@ Mistral 嵌入模型可用的可选提供商选项如下：
 
 ### 模型能力
 
-| 模型            | Default Dimensions |
-| --------------- | ------------------ |
-| `mistral-embed` | 1024               |
+{/* model-capabilities:mistral-embedding:start */}
+
+| 模型              | Default Dimensions |
+| ----------------- | ------------------ |
+| `mistral-embed`   | 1024               |
+| `codestral-embed` | 1536               |
+
+{/* model-capabilities:mistral-embedding:end */}

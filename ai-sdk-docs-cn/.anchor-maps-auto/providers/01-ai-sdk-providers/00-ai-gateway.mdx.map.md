@@ -10,11 +10,17 @@ Vercel Access Token Authentication for Model Requests | 模型请求的 Vercel �
 OIDC Authentication (Vercel Deployments) | OIDC 身份验证（Vercel 部署） | oidc-身份验证vercel-部署
 How OIDC Authentication Works | OIDC 身份验证的工作原理 | oidc-身份验证的工作原理
 Bring Your Own Key (BYOK) | 自带密钥（BYOK） | 自带密钥byok
+Vercel Token Pass | Vercel Token Pass | vercel-token-pass
 Language Models | 语言模型 | 语言模型
+Image Models | 图像模型 | 图像模型
 Batch | 批处理 | 批处理
 Cancelling a batch | 取消批处理 | 取消批处理
 Reranking Models | 重排序模型 | 重排序模型
+Extraction Models | 提取模型 | 提取模型
+Streaming Speech Models | 流式语音模型 | 流式语音模型
+Streaming Speech in the Browser | 浏览器中的流式语音 | 浏览器中的流式语音
 Realtime Models | 实时模型 | 实时模型
+Live Models | Live 模型 | live-模型
 Provider Options | 提供商选项 | 提供商选项
 Available Models | 可用模型 | 可用模型
 Dynamic Model Discovery | 动态模型发现 | 动态模型发现
@@ -31,7 +37,9 @@ Exa Search | Exa 搜索 | exa-搜索
 Browserbase Search | Browserbase 搜索 | browserbase-搜索
 Browserbase Fetch | Browserbase 抓取 | browserbase-抓取
 Tako Search | Tako 搜索 | tako-搜索
+Tako Contents | Tako Contents | tako-contents
 Parallel Search | Parallel 搜索 | parallel-搜索
+DeepSeek Search and Fetch | DeepSeek 搜索与抓取 | deepseek-搜索与抓取
 Custom Reporting | 自定义用量报告 | 自定义用量报告
 Usage Tracking with User and Tags | 使用 user 与 tags 追踪用量 | 使用-user-与-tags-追踪用量
 Querying Spend Reports | 查询消费报告 | 查询消费报告
@@ -46,3 +54,4 @@ Filtering by Model Capability | 按模型能力过滤 | 按模型能力过滤
 Provider-Specific Options | 提供商专属选项 | 提供商专属选项
 Available Providers | 可用提供商 | 可用提供商
 Model Capabilities | 模型能力 | 模型能力
+Migrating from Other AI Gateways | 从其他 AI 网关迁移 | 从其他-ai-网关迁移
