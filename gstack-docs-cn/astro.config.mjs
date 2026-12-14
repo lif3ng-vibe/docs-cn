@@ -223,11 +223,13 @@ export default defineConfig({
       ],
       sidebar: [
         { label: '首页', slug: 'index' },
+        { label: '全部文档索引', slug: 'all-docs' },
         {
           label: '开始',
           items: [
             { label: '为什么是 gstack', slug: 'why-gstack' },
             { label: '安装细节', slug: 'install' },
+            { label: 'Claude Code 插件', slug: 'claude-plugin' },
             { label: '发布与更新渠道', slug: 'releases' },
             { label: '卸载', slug: 'uninstall' },
             { label: '支持层级', slug: 'support-tiers' },
@@ -237,9 +239,11 @@ export default defineConfig({
           label: '核心指南',
           items: [
             { label: '技能深度指南', slug: 'skills' },
-            { label: '推荐工作流（gstack + Capy）', slug: 'recommended-harness' },
+            { label: '技能路由与技能契约', slug: 'skill-routing-and-contracts' },
+            { label: '推荐工作流（gstack + Capy）', slug: 'crew-recommended-harness' },
             { label: 'gstack + Capy：软件工厂', slug: 'capy' },
-            { label: '运行 Captain 编队', slug: 'captain' },
+            { label: '运行 Captain 编队', slug: 'crew-captain' },
+            { label: '没有 Capy 的并行 agent 工人', slug: 'captain-without-capy' },
           ],
         },
         {
@@ -283,6 +287,9 @@ export default defineConfig({
           label: '参考',
           items: [
             { label: '独立二进制', slug: 'standalone-binaries' },
+            { label: '每技能上下文账单', slug: 'context-bill' },
+            { label: 'PR 回执页脚', slug: 'pr-receipt' },
+            { label: '被删掉的技能', slug: 'cut-skills' },
             { label: '隐私与遥测', slug: 'privacy' },
             { label: '语音输入别名', slug: 'voice-input' },
             { label: 'Memorable 记忆桥接', slug: 'memorable-workflow-memory' },
@@ -290,10 +297,25 @@ export default defineConfig({
           ],
         },
         {
+          label: '每周动态',
+          items: [
+            { label: '关于每周三件变化', slug: 'weekly' },
+            { label: '2026-11-30 当周', slug: 'weekly-2026-11-30' },
+          ],
+        },
+        {
+          label: '评测报告',
+          items: [
+            { label: '预注册：评审面板 vs 朴素读取（GST-3467）', slug: 'evals-ship-panel-plain-reads-prereg' },
+            { label: '结果：评审面板 vs 朴素读取（GST-3467）', slug: 'evals-ship-panel-plain-reads-results' },
+          ],
+        },
+        {
           label: '项目内幕',
           items: [
             { label: '架构', slug: 'architecture' },
             { label: 'Builder 心法', slug: 'ethos' },
+            { label: 'Hero 循环与产品截图', slug: 'hero' },
             { label: '参与贡献', slug: 'contributing' },
           ],
         },

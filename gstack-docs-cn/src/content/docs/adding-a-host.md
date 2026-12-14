@@ -291,7 +291,7 @@ bun test test/host-config.test.ts
 
 ### 6. 更新 docs/hosts.md
 
-把新宿主的行加进 [docs/hosts.md](/hosts/#install-on-another-agent) 的宿主矩阵（层级、安装命令、首次调用、安全技能、外部评审需求、修复），并附上任何逐宿主说明。根 [README.md](/index/) 改为链接 [docs/hosts.md](/hosts/)，不再自带宿主矩阵。
+把新宿主的行加进 [docs/hosts.md](/hosts/#install-on-another-agent) 的宿主矩阵（层级、安装命令、首次调用、安全技能、外部评审需求、修复），并附上任何逐宿主说明。根 [README.md](/) 改为链接 [docs/hosts.md](/hosts/)，不再自带宿主矩阵。
 
 ## 配置字段参考
 

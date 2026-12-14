@@ -196,3 +196,25 @@ gstack 独立 CLI：`gstack-egress`、`gstack-context-bill`、`gstack-model-benc
 - 链接：只译 `[文字]`，`(路径#锚点)` 一字不动。
 - frontmatter title 也要译（description 若有同样）。
 - 术语首现附英文原词：如「门禁（gate）」。
+
+## 增量同步补充（2026-12-14，基线 eaf1701 → 6bcdf07b）
+
+- 命令更名：`/ship` → `/gstack-ship`（全站落地）；`/verify` 已删除、职能并入 `/build-check`；`/investigate` 与 `/cso` 相关章节随上游删除。上表不译名单里的旧命令名按此对照读。
+- 收录面扩张：35 → 49 页（新增 crew-captain、crew-recommended-harness、all-docs、context-bill、cut-skills、pr-receipt、weekly、weekly-2026-11-30、claude-plugin、skill-routing-and-contracts、captain-without-capy、evals 两篇、hero）；docs/captain.md 与 docs/recommended-harness.md 指路化 stub，侧栏直指 crew 真身页。
+
+### 新增术语对照
+
+| 英文 | 中文 | 说明 |
+|---|---|---|
+| context bill | 上下文账单 | gstack-context-bill，每技能 token 计量 |
+| plain read | 朴素读取 | eval 对照组，首现括注 plain read |
+| panel | 评审面板 | /gstack-ship 的评审者组合 |
+| reader | 读取器 | 评审面板成员角色 |
+| bar | 门槛 | eval 通过线 |
+| PR receipt | PR 回执 | "Shipped with gstack" 页脚 |
+| weekly "three things that changed" | 每周三件变化 | docs/weekly 系列 |
+| public-only mode | 仅公网模式 | browse --public-only |
+| skill contract | 技能契约 | SKILL_CONTRACTS |
+| skill routing | 技能路由 | 技能选择机制 |
+| stress-test | 压力测试 | /qa worst-case |
+| flake | 不稳定（测试） | 沿用旧译 |
