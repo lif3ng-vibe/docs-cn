@@ -5,9 +5,13 @@ description: 使用 @ai-sdk/workflow 中的 WorkflowAgent 构建持久、可恢�
 
 # WorkflowAgent
 
-`@ai-sdk/workflow` 中的 `WorkflowAgent` 专为构建**持久、可恢复的智能体**而设计，运行在[工作流](https://vercel.com/docs/workflow)之内。它提供与 [`ToolLoopAgent`](/docs/agents/building-agents) 相同的智能体循环，并新增了自动状态持久化、工具 schema 序列化，以及可在工作流步骤边界间存续的内置工具审批流程。
+`@ai-sdk/workflow` 中的 `WorkflowAgent` 专为构建**持久、可恢复的智能体**而设计，运行在[工作流](https://vercel.com/docs/workflow)之内。它像 [`ToolLoopAgent`](/docs/agents/building-agents) 一样运行工具循环（tool loop），并新增了自动状态持久化、工具 schema 序列化，以及可在工作流步骤边界间存续的工具审批流程。
 
 ## 为什么需要持久化智能体？
+
+持久化执行（durable execution）的概览、恢复保证以及可用的智能体集成，请参见[持久化](/docs/agents/durability)。
+
+要改为在 Azure Durable Task Scheduler 上把现有的 `ToolLoopAgent` 变为持久化，请参见 [Azure Durable Task](/docs/agents/azure-durable-task)。
 
 标准的 `ToolLoopAgent` 完全在内存中运行——一旦进程崩溃，所有进度都会丢失。对于会进行多次工具调用的生产级智能体而言，这会带来以下问题：
 
@@ -32,6 +36,8 @@ description: 使用 @ai-sdk/workflow 中的 WorkflowAgent 构建持久、可恢�
 | **流式输出**            | `streamText` 返回值       | 通过 `writable` 参数写出 `ModelCallStreamPart`   |
 
 如果使用场景较简单、不需要持久化，请使用 `ai` 包中的 [`ToolLoopAgent`](/docs/agents/building-agents)。
+
+这两个类拥有不同的选项、回调与返回结果。在把代码从一个类迁移到另一个之前，请先阅读[与 ToolLoopAgent 的差异](#与-toolloopagent-的差异)。
 
 ## 安装
 
@@ -185,8 +191,11 @@ return createUIMessageStreamResponse({
 });
 ```
 
-该 transform 还会转发 `WorkflowAgent` 在重试时发出的 `reset-step` 事件。
-客户端会在处理重试输出之前，先移除失败的模型调用步骤中不完整的部分。
+一个模型调用步骤可能会运行不止一次。当某次执行没有上报其结果时——例如函数实例在模型调用期间被终止——工作流运行时会再次运行该步骤，而且两次执行可能重叠。
+每次执行都会在输出之前写入一个 `reset-step` 事件，并为其流数据块打上 `attemptId` 标记。
+该 transform 会转发 `reset-step`，因此客户端会移除较早执行的不完整数据块；并且它只转发其中一次执行的数据块：要么是最新的一次，要么是由 `commitAttemptId` 指定的那次——模型步骤返回后，`WorkflowAgent` 会在下一个流数据块上写入这个 `commitAttemptId`。
+工具结果、步骤边界和 `finish` 数据块由下一个运行的步骤写入（通常是接下来的模型步骤），并带有 `writeId`。写入它们的步骤也可能运行不止一次，transform 对每个 `writeId` 只转发一次。
+如果你不经 transform 直接读取原始的 `ModelCallStreamPart` 流，请套用同样的规则。
 
 ## 使用 WorkflowChatTransport 实现可恢复的流式
 
@@ -315,12 +324,28 @@ async function bookFlightStep(input: {
 
 未标记 `'use step'` 的工具仍可使用，但会被当作普通的内存函数运行，没有持久化保障。
 
+### 工具步骤中的对话消息
+
+每个工具都会在其 `execute` 函数的第二个参数中收到作为 `messages` 传入的对话。当 `execute` 是工作流步骤时，其参数会作为步骤输入保存下来，因此每次工具调用都会把整个对话再存一遍。对于长对话或大附件的场景，这几乎占了单次运行所存内容的大部分。
+
+如果你的工具不读取 `messages`，请把 `includeMessagesInToolExecution` 设为 `false`。此时工具会收到空的 `messages` 数组：
+
+```ts
+const agent = new WorkflowAgent({
+  model,
+  tools,
+  includeMessagesInToolExecution: false,
+});
+```
+
+你也可以把该设置传给 `generate()` 或 `stream()`，此时它会覆盖构造函数中的值。默认值为 `true`。`onToolExecutionStart` 这类回调运行在工作流中，始终会收到对话。
+
 ## 工具审批
 
-对 `WorkflowAgent` 而言，人工审批通过在工具定义上设置 `needsApproval` 来配置。
-这是 `WorkflowAgent` 特有的；对于 `generateText`、`streamText` 和
-`ToolLoopAgent`，请改用 `toolApproval`。当工作流工具设置了 `needsApproval`
-时，智能体会暂停并向可写流发出审批请求。工作流随之挂起，直到用户批准或拒绝：
+人工审批既可以配置在工具定义的 `needsApproval` 上，也可以通过智能体的
+`toolApproval` 来配置。`toolApproval` 配置的优先级高于 `needsApproval`。当某个
+工具调用需要用户审批时，智能体会暂停并向可写流发出审批请求。工作流随之挂起，
+直到用户批准或拒绝：
 
 ```ts
 const agent = new WorkflowAgent({
@@ -349,6 +374,26 @@ const agent = new WorkflowAgent({
 ```
 
 由于工作流是持久化的，审批请求可在进程重启后存续——用户数小时后再批准，智能体也能恢复运行。
+
+当审批取决于工具集、调用本身或运行时上下文，或当工具没有设置 `needsApproval` 时，请使用 `toolApproval`。配置中的函数运行在工作流上下文里，位于持久化模型步骤之外：
+
+```ts
+const agent = new WorkflowAgent({
+  model: 'anthropic/claude-sonnet-5.5',
+  tools: {
+    bookFlight: tool({
+      description: 'Book a flight',
+      inputSchema: z.object({ flightId: z.string() }),
+      execute: bookFlightStep,
+    }),
+  },
+  toolApproval: {
+    bookFlight: 'user-approval',
+  },
+});
+```
+
+被配置标记为 `'approved'` 的调用会在同一步骤中运行。被标记为 `'denied'` 的调用则不会运行：模型会收到 `execution-denied` 工具结果，循环继续。这两种决策都不会暂停工作流。`step.content` 会通过一条自动生成的审批请求和一条审批响应来记录这两种决策。有两个细节与 `ToolLoopAgent` 不同：`step.response.messages` 中的工具消息只包含工具结果，而 `ToolLoopAgent` 还会把审批响应部分也加进去；在 `stream()` 中，审批部分在 `step.content` 中跟在工具结果之后，而 `ToolLoopAgent` 把它们放在工具调用旁边。
 
 ### 签名的工具审批
 
@@ -390,8 +435,9 @@ worker 上都配置该环境变量，并且不要把密钥值放入 `runtimeCont
 
 ## 循环控制
 
-与 `ToolLoopAgent` 不同，`WorkflowAgent` 不会应用默认的步骤上限。省略 `stopWhen`
-时，它会一直运行，直到模型停止调用工具或满足其他自然终止条件。
+`stream()` 不会应用默认的步骤上限。省略 `stopWhen` 时，它会一直运行，直到模型
+停止调用工具或满足其他自然终止条件。`generate()` 与 `ToolLoopAgent` 一样，默认
+在 20 个步骤后停止，并在达到该上限时记录同样的警告。
 
 <Note>
   反复调用工具的模型可以进行无限次模型调用。当你需要限制执行时间和成本时，
@@ -409,8 +455,9 @@ const result = await agent.stream({
 });
 ```
 
-省略 `stopWhen` 本身就能让 `WorkflowAgent` 一直运行到完成工具调用为止。你也可以
-用 `isLoopFinished()` 把这一意图显式表达出来：
+对 `stream()` 而言，省略 `stopWhen` 本身就能让智能体一直运行到完成工具调用为止。
+你也可以用 `isLoopFinished()` 把这一意图显式表达出来——它同时会移除 `generate()`
+的 20 步默认上限：
 
 ```ts
 import { isLoopFinished } from 'ai';
@@ -421,7 +468,7 @@ const result = await agent.stream({
 });
 ```
 
-对 `WorkflowAgent` 而言，`isLoopFinished()` 等价于省略 `stopWhen`。请谨慎使用，
+对 `stream()` 而言，`isLoopFinished()` 等价于省略 `stopWhen`。请谨慎使用，
 因为持续调用工具的模型可能无限运行并产生可观成本。参见
 [`isLoopFinished()`](/docs/reference/ai-sdk-core/loop-finished)。
 
@@ -574,7 +621,13 @@ const agent = new WorkflowAgent({
 });
 ```
 
-`prepareCall` 和 `prepareStep` 也可以在 `stream()` 中按调用传入。
+从 `prepareStep` 返回的 `model`、`toolChoice`、`activeTools` 或生成设置只作用于
+当前步骤，这与 `ToolLoopAgent` 一致。后续步骤会重新使用智能体或调用级别的值，
+除非 `prepareStep` 对它们也返回了覆盖值。而返回的 `messages`、`instructions`、
+`runtimeContext` 与 `toolsContext` 会对后续步骤继续生效。
+
+`prepareStep` 也可以在 `generate()` 与 `stream()` 中按调用传入；`prepareCall`
+则只能作为构造函数选项。
 
 ## 生命周期回调
 
@@ -647,6 +700,112 @@ const myAgent = new WorkflowAgent({
 
 export type MyAgentUIMessage = InferWorkflowAgentUIMessage<typeof myAgent>;
 ```
+
+## 与 ToolLoopAgent 的差异
+
+`WorkflowAgent` 和 [`ToolLoopAgent`](/docs/agents/building-agents) 都运行工具循环，但它们是各自独立的实现，拥有各自独立的 API。`WorkflowAgent` 没有实现 [`Agent`](/docs/reference/ai-sdk-core/agent) 接口，因此不能把它传给 `createAgentUIStream`、`createAgentUIStreamResponse` 或 `pipeAgentUIStreamToResponse`。为其中一个类编写的代码，通常需要修改后才能在另一个类上运行。
+
+### 仅 ToolLoopAgent 支持的选项
+
+TypeScript 会在 `WorkflowAgent` 上拒绝这些选项。如果你仍以其他方式传入了它们（例如从 JavaScript 传入），除非表格中另有说明，否则它们会被忽略且不报错。
+
+| ToolLoopAgent 选项                                              | 在 WorkflowAgent 上的表现                                                                                                                                                |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `toolOrder`                                                     | 不支持。工具按 `tools` 对象的顺序发送。                                                                                                                                  |
+| `callOptionsSchema` 与 `options` 调用参数                       | 不支持。请把设置直接传给 `generate()` 或 `stream()`。                                                                                                                    |
+| `experimental_toolCallers`                                      | 不支持。                                                                                                                                                                 |
+| `experimental_steering`                                         | 不支持。要在步骤之间添加消息，请从 `prepareStep` 返回 `messages`。                                                                                                       |
+| `experimental_transform`                                        | 不支持。请在创建响应的地方用 `pipeThrough()` 转换 `run.readable`。                                                                                                       |
+| `onStepError`                                                   | 不支持。请改用 `onError`。                                                                                                                                               |
+| `onLanguageModelCallStart`、`onLanguageModelCallEnd`            | 不支持。                                                                                                                                                                 |
+| 构造函数中的 `include`                                          | 请把 `include` 传给 `generate()`。`stream()` 没有 `include` 选项，也不会在其步骤中记录请求数据。使用 `includeRawChunks` 可接收原始提供商数据块。                         |
+| 构造函数中的 `timeout`                                          | 请把 `timeout` 传给 `generate()` 或 `stream()`。                                                                                                                         |
+| `experimental_telemetry`                                        | 请改用 `telemetry`。                                                                                                                                                     |
+| `experimental_onToolCallStart`、`experimental_onToolCallFinish` | 请改用 `onToolExecutionStart` 与 `onToolExecutionEnd`。                                                                                                                  |
+
+### 形状不同的选项
+
+| 选项                                                                                                                               | ToolLoopAgent                                                | WorkflowAgent                                                                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 生成设置、`instructions`、`toolChoice`、`activeTools`、`stopWhen`、`output`、`telemetry`、`prepareStep`、`repairToolCall`           | 仅构造函数。可用 `prepareCall` 按调用修改。                  | 构造函数，或在 `generate()` 与 `stream()` 中按调用传入。按调用传入的值会覆盖构造函数的值。                                                                                                                  |
+| `abortSignal`                                                                                                                        | 按调用传入。                                                 | 构造函数或按调用传入。                                                                                                                                                                                      |
+| `experimental_sandbox`                                                                                                               | 按调用传入。                                                 | 构造函数或按调用传入。                                                                                                                                                                                      |
+| `timeout`                                                                                                                            | 数字或对象，构造函数或按调用传入。                           | 数字或对象，按调用传入。对象不支持工具超时，`stepMs` 只覆盖模型调用、不含工具执行。参见[截止时间、取消与重放](#deadlines-cancellation-and-replay)。                                                        |
+| `experimental_toolApprovalSecret`                                                                                                    | 密钥本身，为 `string` 或 `Uint8Array`。                      | `{ environmentVariable: string }`，即保存密钥的环境变量名。参见[签名的工具审批](#签名的工具审批)。                                                                                                          |
+| `runtimeContext`、`toolsContext`                                                                                                     | 任意 JavaScript 值。                                         | 可序列化的值。参见[runtimeContext 与 toolsContext](#runtimecontext-与-toolscontext)。                                                                                                                       |
+
+### 默认步骤上限
+
+|                 | `generate()`                                                 | `stream()`                                                   |
+| --------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `ToolLoopAgent` | 20 个步骤。达到上限停止循环时会记录警告。                    | 20 个步骤。达到上限停止循环时会记录警告。                    |
+| `WorkflowAgent` | 20 个步骤。达到上限停止循环时会记录警告。                    | 无上限。                                                     |
+
+### prepareCall
+
+在 `ToolLoopAgent` 中，`prepareCall` 会连同 `prompt` 或 `messages` 以及该调用的带类型 `options` 一起收到各项设置，并且它返回的对象会替换本次调用的设置。而在 `WorkflowAgent` 中：
+
+- 它收到的是 `messages`，没有 `options`。字符串形式的 `prompt` 会先被转换为用户消息。
+- 它返回的字段会合并进调用。你没有返回的字段保留原值，因此不需要 `({ options, ...rest }) => ({ ...rest })` 这种模式。
+- 它不能返回 `tools`。工具在智能体创建时就已固定。
+
+### prepareStep
+
+- `messages` 在参数和返回值中都使用提供商提示词格式（`LanguageModelV4Prompt`），并包含系统消息。`ToolLoopAgent` 使用不带系统消息的 `ModelMessage[]`。
+- 参数中没有 `responseMessages`。可以使用 `initialInstructions`、`instructions` 与 `initialMessages`。
+- 你可以返回 `headers`。它们会合并覆盖本次调用的请求头，并且请求会保留用于标识智能体的 `user-agent` 值。`ToolLoopAgent` 不接受来自 `prepareStep` 的 `headers`。
+
+### 回调
+
+回调的名称相同，但其中大多数收到的事件对象比 `ToolLoopAgent` 中的小：
+
+| 回调                   | WorkflowAgent 中的事件字段                                                                                     |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `onStart`              | `model`、`messages`、`runtimeContext`、`toolsContext`                                                          |
+| `onStepStart`          | `stepNumber`、`model`、`messages`、`steps`、`runtimeContext`、`toolsContext`                                   |
+| `onToolExecutionStart` | `toolCall`、`stepNumber`、`messages`、`toolContext`                                                            |
+| `onToolExecutionEnd`   | `toolCall`、`stepNumber`、`messages`、`toolContext`、`durationMs`、`success`，以及 `output` 或 `error`         |
+| `onStepEnd`            | 步骤结果，与 `ToolLoopAgent` 相同                                                                              |
+| `onEnd`                | `steps`、`messages`、`text`、`finishReason`、`usage`、`totalUsage`、`output`、`runtimeContext`、`toolsContext` |
+
+`ToolLoopAgent` 的事件还带有 `callId`；其 `onToolExecutionEnd` 事件使用 `toolExecutionMs` 与 `toolOutput`，而 `WorkflowAgent` 使用 `durationMs`、`success`、`output` 与 `error`。
+
+这些回调的触发时机也不同：
+
+- 运行失败后，`stream()` 会在 reject 之前调用 `onEnd`。`generate()` 与 `ToolLoopAgent` 在运行失败时不会调用 `onEnd`。
+- `onAbort` 会被 `generate()` 与 `stream()` 调用，其事件只有 `steps`。`ToolLoopAgent` 只在 `stream()` 时调用 `onAbort`，事件带有 `callId`、`reason` 与 `steps`。
+- 被中止的 `stream()` 调用会以已完成的步骤 resolve；被中止的 `generate()` 调用会 reject。
+
+### 返回结果
+
+`generate()` 返回与 `ToolLoopAgent` 相同的结果类型。即使模型把结构化输出与文本分开返回，`generate()` 仍会解析最后一个步骤的文本。
+
+`stream()` 的工作方式与 `ToolLoopAgent` 不同：
+
+- 它在运行结束后 resolve，结果是一个普通对象，包含 `messages`、`steps`、`toolCalls`、`toolResults`、`finishReason`、`totalUsage` 与 `output`；当模型流报告了错误时还有 `error`。它没有 `StreamTextResult` 的那些流和 promise，例如 `textStream`、`fullStream` 或 `text`。流数据块会写进你传入的 `writable`。最终文本请从 `result.steps.at(-1)?.text` 读取。
+- `messages` 包含输入消息加上生成的消息。`ToolLoopAgent` 只返回生成的消息，即 `responseMessages`。
+- `toolCalls` 与 `toolResults` 描述的是最后一个步骤。在 `ToolLoopAgent` 中它们覆盖所有步骤。
+- 除非你设置了 `output` 规范，否则 `output` 为 `undefined`。`ToolLoopAgent` 默认为生成的文本。
+- 如果结构化输出无法解析，`stream()` 调用会 reject。在 `ToolLoopAgent` 中调用会 resolve，只有 `result.output` 会 reject。
+- 如果模型调用抛出异常，`stream()` 调用会以该错误 reject。在 `ToolLoopAgent` 中调用会 resolve，错误通过流和 `onError` 上报。
+- 每个步骤都是普通对象。其 `request` 为空，当提供商未发送 providerMetadata 时其 `providerMetadata` 为 `{}`。`generate()` 的步骤与 `ToolLoopAgent` 一致。
+
+### 工具
+
+- 审批通过工具上的 `needsApproval` 或智能体上的 `toolApproval` 来配置。审批请求 ID 的形式为 `approval-<toolCallId>`。`ToolLoopAgent` 生成的是随机 ID。
+- 对于 `execute` 函数是异步生成器的工具，最后一个 yield 的值就是工具结果，与 `ToolLoopAgent` 一致。`ToolLoopAgent` 还会把更早的值作为初步结果上报；`WorkflowAgent` 不会把它们发到 `writable`。
+- 不支持工具超时（`timeout` 对象中的 `toolMs` 与 `tools`）。
+- `experimental_refineToolInput` 函数在模型步骤返回后于工作流上下文中运行。对于没有自带运行时校验器的工具，`stream()` 写入 `writable` 的 `tool-call` 数据块，以及由提供商执行的工具调用的输入，都会保留未经精炼（refine）的值。
+
+### 请求
+
+请求会在 `user-agent` 请求头中携带 `ai-sdk-agent/workflow`。`ToolLoopAgent` 发送的是 `ai-sdk-agent/tool-loop`。
+
+### 超时
+
+- `stepMs` 限制一次模型调用。在 `ToolLoopAgent` 中它还覆盖该步骤的工具调用。
+- `generate()` 会忽略 `firstChunkMs` 与 `chunkMs`。`ToolLoopAgent` 还会为它们记录警告。
+- 非有限数字的、或大于 2147483647 的超时值会被以 `InvalidArgumentError` 拒绝。负的 `stepMs`、`firstChunkMs` 或 `chunkMs` 同样如此。`ToolLoopAgent` 不校验这些值。
 
 ## 从 `DurableAgent` 迁移
 
@@ -815,7 +974,33 @@ Local tools execute only after approval validation; denied tools produce an exec
 
 #### Deadlines, cancellation, and replay
 
-Inside a workflow, `timeout` sets an absolute deadline for model calls. Each model step checks it before dispatch, before SDK retry attempts, and after the provider returns. The same deadline remains in effect after a tool suspends and resumes. SDK `maxRetries` governs model retries; the durable model step does not add another retry layer. Expiration before dispatch rejects with `TimeoutError`; expiration during SDK retry backoff rejects with `AbortError`. Neither starts a new retry.
+`timeout` 接受毫秒数或对象：
+
+```ts
+const result = await agent.stream({
+  messages,
+  timeout: {
+    totalMs: 5 * 60_000,
+    stepMs: 60_000,
+    firstChunkMs: 15_000,
+    chunkMs: 10_000,
+  },
+});
+```
+
+数字与 `totalMs` 的含义相同。在工作流内，它为模型调用设置一个绝对截止时间。每个模型步骤都会在分发之前、SDK 重试尝试之前以及提供商返回之后检查它。工具挂起再恢复之后，同一个截止时间仍然有效。SDK 的 `maxRetries` 管控模型重试；持久化模型步骤不会为失败的模型调用再叠加一层重试。只有当某次执行没有上报其结果时，工作流运行时才会再次运行该模型步骤，而这会再次调用模型。在分发之前到期会以 `TimeoutError` reject；在 SDK 重试退避期间到期会以 `AbortError` reject。两者都不会开启新的重试。
+
+其余取值只作用于一次模型调用，并会在下一次调用时重新开始：
+
+- `stepMs` 限制整个模型调用：分发、SDK 重试以及读取响应。工具执行不在其内。
+- `firstChunkMs` 限制等待模型调用首个输出的时间，从响应流开始时算起。
+- `chunkMs` 限制两次输出之间的等待时间。
+
+`firstChunkMs` 与 `chunkMs` 仅由 `stream()` 使用。对它们而言只有生成的输出才算数：文件、工具调用，以及非空的文本、推理或工具输入增量。响应元数据、开始与结束标记以及空增量不会启动或重置这些计时器。
+
+当其中某个限制被触及时，模型调用会以 `TimeoutError` 中止，运行会像一次被中止的运行那样结束：`stream()` 以已完成的步骤 resolve，`generate()` 以该错误 reject，且两者都会调用 `onAbort`。这些计时器运行在持久化模型步骤内部。已完成的模型步骤在重放时不会再次计时。
+
+每个取值都必须是不超过 2147483647（约 24.8 天）的有限数字。负的 `timeout` 或 `totalMs` 是一个已经过去的截止时间。其他任何无效值都会在第一次模型调用之前被以 `InvalidArgumentError` 拒绝。
 
 A model deadline does not cancel a tool waiting on a Workflow hook. The run can remain suspended after that deadline. Once the hook resumes, any subsequent model call fails before dispatch if the deadline has expired. To stop the suspended run, use the Workflow runtime's `run.cancel()` API. Cancellation does not undo external side effects that already happened.
 
@@ -861,3 +1046,17 @@ Other options carry over with the same names: `prepareStep`, `onStart`, `onStepS
 - [WorkflowChatTransport API Reference](/docs/reference/ai-sdk-workflow/workflow-chat-transport) for stream reconnection options
 - [Building Agents](/docs/agents/building-agents) for the in-memory `ToolLoopAgent` alternative
 - [Loop Control](/docs/agents/loop-control) for advanced stop conditions
+
+## 工具执行并发
+
+设置 `toolCallConcurrency` 来限制一个步骤内并发执行的本地工具调用数量。当调用必须按模型顺序串行执行时，使用 `1`：
+
+```ts
+const agent = new WorkflowAgent({
+  model,
+  tools,
+  toolCallConcurrency: 1,
+});
+```
+
+该限制同时作用于 `generate()` 与 `stream()`，包括从消息历史恢复的已批准工具调用。它必须是正整数。默认情况下，所有本地调用并发执行；由提供商执行的工具不受影响。你也可以从 `prepareCall` 返回该设置，或把它传给 `generate()` 或 `stream()`。显式的调用选项优先于 `prepareCall`，后者又优先于构造函数默认值。

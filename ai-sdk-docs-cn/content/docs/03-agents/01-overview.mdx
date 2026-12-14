@@ -119,9 +119,17 @@ await runAgentTUI({
 
 了解更多请[探索工作流模式](/docs/agents/workflows)。
 
+## 智能体框架（Agent Frameworks）
+
+本节中的智能体类是你在自己的应用内组装的原语（primitives）。当你想要一个面向持久化、长时间运行智能体的生产级框架——内置渠道（channels）、计划任务（schedules）、审批（approvals）和测试——[eve](https://eve.dev) 是一个基于 AI SDK 构建的开源框架。它使用相同的 `tool()` 形态和模型设置，并能在 Vercel 或自托管环境中持久化地运行智能体。
+
+更多信息请参阅 [eve](/docs/agents/eve)。
+
 ## 下一步
 
 - **[构建智能体](/docs/agents/building-agents)**——使用 ToolLoopAgent 创建智能体的指南
 - **[运行时与工具上下文](/docs/ai-sdk-core/runtime-and-tool-context)**——如何传递共享的智能体状态和每工具上下文
 - **[工作流模式](/docs/agents/workflows)**——使用核心函数为复杂工作流构建的结构化模式
 - **[循环控制](/docs/agents/loop-control)**——通过 stopWhen 和 prepareStep 进行执行控制
+- **[聊天平台](/docs/agents/chat-platforms)**——使用 Chat SDK 在 Slack、Microsoft Teams、Discord 等平台中运行智能体
+- **[eve](/docs/agents/eve)**——构建面向持久化、长时间运行任务的生产级智能体

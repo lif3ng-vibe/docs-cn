@@ -11,6 +11,7 @@ Message Conversion | 消息转换 | 消息转换
 Writable Streams | 可写流 | 可写流
 Resumable Streaming with WorkflowChatTransport | 使用 WorkflowChatTransport 实现可恢复的流式 | 使用-workflowchattransport-实现可恢复的流式
 Tools as Workflow Steps | 工具即工作流步骤 | 工具即工作流步骤
+Conversation Messages in Tool Steps | 工具步骤中的对话消息 | 工具步骤中的对话消息
 Tool Approval | 工具审批 | 工具审批
 Signed Tool Approvals | 签名的工具审批 | 签名的工具审批
 Loop Control | 循环控制 | 循环控制
@@ -22,6 +23,17 @@ prepareCall | prepareCall | preparecall
 prepareStep | prepareStep | preparestep
 Lifecycle Callbacks | 生命周期回调 | 生命周期回调
 Type Inference | 类型推断 | 类型推断
+Differences from ToolLoopAgent | 与 ToolLoopAgent 的差异 | 与-toolloopagent-的差异
+Options that only ToolLoopAgent supports | 仅 ToolLoopAgent 支持的选项 | 仅-toolloopagent-支持的选项
+Options with a different shape | 形状不同的选项 | 形状不同的选项
+Default step limit | 默认步骤上限 | 默认步骤上限
+prepareCall | prepareCall | preparecall
+prepareStep | prepareStep | preparestep
+Callbacks | 回调 | 回调
+Results | 返回结果 | 返回结果
+Tools | 工具 | 工具
+Requests | 请求 | 请求
+Timeouts | 超时 | 超时
 Migrating from `DurableAgent` | 从 `DurableAgent` 迁移 | 从-durableagent-迁移
 Change the import and class name | 修改导入与类名 | 修改导入与类名
 Write `ModelCallStreamPart`, not `UIMessageChunk` | 写入 `ModelCallStreamPart` 而非 `UIMessageChunk` | 写入-modelcallstreampart-而非-uimessagechunk
@@ -35,3 +47,4 @@ Deadlines, cancellation, and replay | Deadlines, cancellation, and replay | dead
 Replace `experimental_context` with `runtimeContext` and `toolsContext` | Replace `experimental_context` with `runtimeContext` and `toolsContext` | replace-experimental_context-with-runtimecontext-and-toolscontext
 Everything else | Everything else | everything-else
 Next Steps | Next Steps | next-steps
+Tool execution concurrency | 工具执行并发 | 工具执行并发

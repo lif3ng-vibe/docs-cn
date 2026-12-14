@@ -11,7 +11,7 @@ description: 在使用 AI SDK 时如何处理缓存
 
 推荐的缓存响应方式是使用[语言模型中间件](/docs/ai-sdk-core/middleware)（language model middleware）和 [`simulateReadableStream`](/docs/reference/ai-sdk-core/simulate-readable-stream) 函数。
 
-语言模型中间件通过拦截并修改对语言模型的调用来增强语言模型的行为。下面看看如何使用语言模型中间件来缓存响应。
+语言模型中间件通过拦截并修改对语言模型的调用来增强语言模型的行为。下面看看如何使用语言模型中间件来缓存响应。在构造缓存键时，除了调用参数之外，还应纳入提供商（provider）和模型 ID（model ID），使缓存的响应在不同模型与提供商之间相互独立。
 
 ```ts filename="ai/middleware.ts"
 import { Redis } from '@upstash/redis';
@@ -29,8 +29,12 @@ const redis = new Redis({
 
 export const cacheMiddleware: LanguageModelV4Middleware = {
   specificationVersion: 'v4',
-  wrapGenerate: async ({ doGenerate, params }) => {
-    const cacheKey = JSON.stringify(params);
+  wrapGenerate: async ({ doGenerate, params, model }) => {
+    const cacheKey = JSON.stringify({
+      provider: model.provider,
+      modelId: model.modelId,
+      params,
+    });
 
     const cached = (await redis.get(cacheKey)) as Awaited<
       ReturnType<LanguageModelV4['doGenerate']>
@@ -54,8 +58,12 @@ export const cacheMiddleware: LanguageModelV4Middleware = {
 
     return result;
   },
-  wrapStream: async ({ doStream, params }) => {
-    const cacheKey = JSON.stringify(params);
+  wrapStream: async ({ doStream, params, model }) => {
+    const cacheKey = JSON.stringify({
+      provider: model.provider,
+      modelId: model.modelId,
+      params,
+    });
 
     // Check if the result is in the cache
     const cached = await redis.get(cacheKey);

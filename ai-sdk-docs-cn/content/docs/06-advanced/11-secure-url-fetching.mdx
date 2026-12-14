@@ -1,23 +1,33 @@
 ---
 title: 安全的 URL 获取
-description: AI SDK 如何保护对模型提供商返回 URL 的服务器端获取，以及如何进一步加固你的部署。
+description: 保护针对用户、模型、工具和外部服务所提供 URL 的服务器端请求。
 ---
 
 # Secure URL Fetching
 
 许多提供商会在**响应体中返回 URL**——待下载的生成图像、音频或视频，或是用于检查任务状态的轮询 URL。AI SDK 会在服务器端获取这些 URL 并把结果返回给你的代码。由于该 URL 来自外部服务，恶意或被入侵的提供商（或任何能够篡改响应的人）都可能把它指向内部地址，例如云元数据端点（`http://169.254.169.254/…`）、私有主机（`http://10.0.0.5/…`）或 `localhost`。
 
-为了防止这种情况，SDK 会在获取每个来自响应的 URL 之前对其进行校验。这一过程在提供商包内部自动完成——你无需进行任何配置。
+为了防止这种情况，SDK 会在获取来自响应的 URL 之前对其进行校验。这些自动检查只检查 URL 本身和字面量 IP 地址；它们不会解析 DNS。
+
+**DNS 保护需要显式启用**（opt-in）。SDK 会使用你配置的 `fetch` 或运行时的全局 `fetch`，包括在 Node.js 上。一个看起来像公网地址的主机名仍可能解析到私有地址，而且默认传输层并不阻止 DNS 重绑定。对于会获取不受信任 URL 的应用，请在 Node.js 上使用 [`guarded-fetch`](#在-nodejs-上可选启用-dns-保护)和/或在网络层限制出站流量。核心 SDK 不依赖 Undici。
 
 对于需要鉴权的任务状态轮询，提供商可以基于配置的 API 端点构造首个 URL。SDK 在初始请求中信任该配置的源（origin），但会手动跟踪并校验离开该源的每一次重定向。MiniMax、Kling AI 和 ByteDance 的视频轮询都使用这条受保护的路径。
+
+## 何时使用受防护的传输层
+
+只要你的服务器会获取由用户、模型、工具或外部服务提供的 URL，就应在 Node.js 上使用 `guarded-fetch`，除非这些目标地址由你的应用控制，或者你的 fetch 实现、网络出站策略已经提供了同等的 SSRF 防护。这包括提示词中的图像和文件 URL、远程聊天附件、工具结果文件、生成媒体的下载，以及用户配置的远程 MCP 服务器。
+
+仅靠鉴权并不能让用户提供的 URL 变得可信。由模型挑选或从文档中提取的 URL 仍然是不受信任的输入。只有当你的应用能够控制请求可以发往何处时，才应信任目标地址。URL 语法检查或在调用 fetch 之前单独做一次 DNS 查询，都无法提供连接时的 DNS 保护。
+
+请在请求的实际下载点配置传输层：提供商的 `fetch` 设置只作用于提供商请求，而[核心文件下载](#核心文件下载)使用独立的钩子。内置的 [MCP 传输](/docs/ai-sdk-core/mcp-tools#保障远程服务器-url-的安全)通过 `transport.fetch` 配置；自定义工具和传输层需要各自的 fetch 配置。直接传给模型提供商的 URL 由该服务自行获取，不在你服务器的传输层控制范围内。
 
 ## SDK 防范的威胁
 
 当 SDK 获取来自提供商响应的 URL 时，它会：
 
-- **拒绝私有、回环和链路本地目标**——包括 IPv4（`10/8`、`172.16/12`、`192.168/16`、`127/8`、`169.254/16`、CGNAT、组播等）及对应的 IPv6 范围，还有 `localhost` 和 `.local`。非 `http(s)` 协议同样会被拒绝。
+- **拒绝私有、回环和链路本地 IP 字面量**——包括 IPv4（`10/8`、`172.16/12`、`192.168/16`、`127/8`、`169.254/16`、CGNAT、组播等）及对应的 IPv6 范围，还有 `localhost`、`.local`、`.localhost` 和 `.internal` 主机名。非 `http(s)` 协议同样会被拒绝。
 - **重新校验每一次重定向跳转**——初始通过校验但随后重定向到内部地址的 URL 会被拦截；重定向永远不会被盲目跟随。
-- **在 Node.js 上于连接时校验 DNS**——每个解析出的地址都会被检查，并且 socket 会被固定到已校验的 DNS 结果上，这样 DNS 重绑定就无法在校验与连接之间引入其他地址。
+- **在服务器端下载中拒绝 HTTPS 降级**——从 HTTPS 到 HTTP 的重定向会在请求不安全目标之前被拦截，即使该目标匹配 `trustedOrigin`。初始 HTTP URL 以及从 HTTP 到 HTTPS 的升级仍然受支持。
 - **剥离有风险的请求头**——代理转发、云元数据和 cookie 相关请求头会在请求发出前被移除。
 - **跨源丢弃凭据**——调用方请求头（`Authorization`、`Cookie` 以及提供商特定的 API 密钥请求头）不会发送到与提供商不同源的主机；跨源重定向会丢弃除 user-agent 之外的所有这些请求头。
 
@@ -48,57 +58,110 @@ const response = await fetchUntrustedUrl({
 
 ## 自托管与本地端点
 
-与**你所配置**的提供商端点同源的 URL（例如指向自托管或 `localhost` 部署的自定义 `baseURL`）可以豁免这些检查——它们指向的正是你告知 SDK 要通信的主机。这也适用于任务状态轮询。任何离开该源的重定向在发送重定向请求之前仍会被校验。
+与**你所配置**的提供商端点同源的 URL（例如指向自托管或 `localhost` 部署的自定义 `baseURL`）可以豁免 SDK 的 URL 检查——它们指向的正是你告知 SDK 要通信的主机。使用 `createGuardedFetch` 时，还要把该源添加到它的 `trustedOrigins` 选项中以放行私有地址。这也适用于任务状态轮询。任何离开该源的重定向在发送重定向请求之前仍会被校验。
 
-## 跨运行时的 DNS 校验
+## 在 Node.js 上可选启用 DNS 保护
 
-在 Node.js 上，默认的带校验下载 fetch 使用 `node:dns` 和一个 `undici` connector 钩子在连接时校验每个解析出的地址。该 connector 严格使用这些结果，从而封堵了主机名解析到私有 IP 和 DNS 重绑定两种绕过方式。
+安装这个可选的传输层：
 
-包装或替换全局 `fetch` 并不会关闭这层保护：Node.js 默认的下载传输与全局 `fetch` 相互独立。
-
-Bun、Deno、Cloudflare Workers 以及框架的边缘（Edge）运行时使用其平台自带的 fetch，即使它们暴露了 Node 兼容的 `process` 对象。
-
-如果你显式注入自定义 `fetch`，则由它负责进行同等的 DNS 校验和连接固定。其他运行时不会暴露 Node 的 DNS/socket 钩子，因此部署在这些运行时上的服务器应将网络出站限制为私有、回环、链路本地和云元数据地址段。
-
-## 加固你的部署
-
-如果你的服务器会获取提供商提供的 URL，并且你想封堵 DNS 层面的缺口，请采用以下方法之一（最好两者都用）：
-
-### 1. 在网络层限制出站流量
-
-禁止你服务器的网络出站流量访问 `169.254.0.0/16`、RFC-1918 地址段和回环地址。这是最可靠的控制手段，且不依赖应用代码。
-
-### 2. 加固注入的 `fetch`
-
-Node.js 默认实现已经做了连接固定。如果你显式注入自定义 `fetch`，请用一个 `undici` `Agent` 支撑它，让其 `connect.lookup` 校验解析出的 IP，并且只允许 socket 连接到安全地址——从而同时封堵主机名解析到私有 IP 和 DNS 重绑定两个时间窗口：
-
-```ts
-import { Agent, fetch as undiciFetch } from 'undici';
-import { lookup } from 'node:dns';
-
-// Your own check that returns true for private/loopback/link-local addresses.
-declare function isUnsafeAddress(ip: string): boolean;
-
-const safeLookup: typeof lookup = (hostname, options, callback) => {
-  lookup(hostname, options as any, (err, address, family) => {
-    if (!err && typeof address === 'string' && isUnsafeAddress(address)) {
-      callback(new Error(`Refusing to connect to ${address}`), '', 0);
-      return;
-    }
-    (callback as any)(err, address, family);
-  });
-};
-
-const safeDispatcher = new Agent({ connect: { lookup: safeLookup } });
-
-const safeFetch: typeof fetch = (input, init) =>
-  undiciFetch(input, { ...init, dispatcher: safeDispatcher }) as any;
+```sh
+npm install guarded-fetch@^0.3.0
 ```
+
+把它传给会获取不受信任 URL 的提供商：
 
 ```ts
 import { createFal } from '@ai-sdk/fal';
+import { createGuardedFetch } from 'guarded-fetch';
+import { generateImage } from 'ai';
 
-const fal = createFal({ fetch: safeFetch });
+const fetch = createGuardedFetch();
+const fal = createFal({ fetch });
+
+try {
+  const result = await generateImage({
+    model: fal.image('fal-ai/flux/schnell'),
+    prompt: 'A blue cat in Kyoto',
+  });
+  console.log(result.images);
+} finally {
+  await fetch.close();
+}
 ```
 
-SDK 的 URL 校验与你自定义 fetch 的连接时固定是互补的——两者都要保留。
+该传输层会在 connector 内部检查 DNS 返回的每一个 IPv4 和 IPv6 地址。如果任一结果落在 SDK 的 URL 校验器会拒绝的地址段内，它就会拒绝该请求。connector 会使用这批经过检查的同一批结果来打开 socket，从而避免在校验与连接之间发生第二次 DNS 解析。它还会校验字面量 IP 形式的 URL，这类 URL 不会触发 DNS 查询。
+
+受防护的 connector 直接通过 DNS 解析 A 和 AAAA 记录。它不使用 `/etc/hosts` 或 DNS 搜索域。显式受信任的源则会改用运行时的常规解析器。
+
+`createGuardedFetch()` 返回一个带有 `close(): Promise<void>` 方法的 fetch 函数。请在多个请求之间复用同一个实例，并在应用关闭时、待所有响应体都被消费或取消之后再关闭它。示例中只执行一次操作后就关闭了它。它使用自己的 Undici fetch 和 agent；全局 fetch 包装器、框架的 fetch 缓存以及全局 dispatcher 配置对它都不生效。
+
+自动重定向被禁用：`redirect: 'follow'`（包括 fetch 的默认值）会被当作 `'error'` 处理。SDK 的下载辅助函数使用 `'manual'` 并校验每一次重定向跳转。直接调用该传输层时，请使用 `fetchUntrustedUrl({ url, fetch })` 来获得 SDK 的重定向处理和请求头清理。仅凭该传输层并不会隔离凭据或限制响应大小。
+
+该包要求 Node.js 20.19 或更高版本。它不适用于浏览器、Bun、Deno、Cloudflare Workers 或框架的边缘（Edge）运行时。请使用你的运行时所支持的传输层，或在这些运行时上实施网络出站限制。
+
+### 受信任的私有端点
+
+连接到已配置的私有提供商时，请显式放行其源：
+
+```ts
+const baseURL = 'http://127.0.0.1:8000';
+const fetch = createGuardedFetch({ trustedOrigins: [baseURL] });
+```
+
+只有完全一致的源（协议、主机名和端口）才会匹配；条目中的路径会被忽略。受信任源上的每个路径都会绕过 URL 目标校验和 DNS 校验。该选项不会放行其他子域名、端口或重定向目标。绝不要从提供商响应、模型输出或用户输入中推导它。仅有提供商的 `baseURL` 并不会配置该传输层的受信任源。
+
+### 核心文件下载
+
+提供商的 `fetch` 选项只作用于该提供商发起的请求。核心文件下载有独立的钩子，它们都接受 `createDownload({ fetch })` 返回的函数：`transcribe` 和 `experimental_generateVideo` 的 `download` 选项，以及 `generateText`、`streamText`、`experimental_decide` 和 `experimental_extract` 的 `experimental_download` 选项。
+
+`experimental_decide` 和 `experimental_extract` 在未提供 `experimental_download` 时，会以 `DownloadError` 拒绝 `state` 中的远程文件 URL。内联字节、base64 内容和 data URL 不需要下载钩子。对于不受信任的 URL，请为 `createDownload({ fetch })` 提供一个会校验 DNS 并把连接固定到已校验地址的传输层，例如 Node.js 上的 `createGuardedFetch()`。模型受防护的 `fetch` 并不能保护核心状态下载。调用 `createDownload()` 而不传自定义 `fetch`，则是显式选择使用运行时的全局 fetch，不提供 DNS 保护。
+
+批量下载请求会包含该调用的 `abortSignal`。`createDownload` 会把它转发给传输层；自定义下载函数也应这样做，以便取消和超时能够停止进行中的下载。
+
+```ts
+import { createOpenAI } from '@ai-sdk/openai';
+import { createGuardedFetch } from 'guarded-fetch';
+import { createDownload, generateText } from 'ai';
+
+const fetch = createGuardedFetch();
+const openai = createOpenAI({ fetch });
+const download = createDownload({ fetch, maxBytes: 20 * 1024 * 1024 });
+
+try {
+  const result = await generateText({
+    model: openai('gpt-4.1'),
+    messages: [
+      {
+        role: 'user',
+        content: [
+          {
+            type: 'file',
+            data: new URL('https://example.com/report.pdf'),
+            mediaType: 'application/pdf',
+          },
+        ],
+      },
+    ],
+    experimental_download: download,
+  });
+  console.log(result.text);
+} finally {
+  await fetch.close();
+}
+```
+
+`experimental_download` 也会处理模型返回的生成文件 URL（例如图像生成响应中的图像 URL），因此同一个钩子同时覆盖提示词下载和生成文件下载。不提供它时，这些下载会使用运行时的全局 fetch。
+
+不要用受防护的传输层替换 `globalThis.fetch`：它会为进程中的所有库拒绝自动重定向和私有地址，包括框架内部的请求。
+
+直接传给模型的 URL 由该服务获取，不受本地传输层控制。自定义工具和其他应用内的 fetch 也需要各自的传输层配置。
+
+### MCP OAuth 发现
+
+MCP OAuth 发现比其他 SDK 请求更严格。在包括 Node.js 在内的服务器运行时上，除非你显式提供一个带连接时 DNS 校验的自定义 fetch——例如通过 [`transport.fetch`](/docs/ai-sdk-core/mcp-tools#保障远程服务器-url-的安全)传入的 `createGuardedFetch()`——否则它会阻止不受信任的授权服务器主机、重定向、token 端点和注册端点。运行时的全局 fetch 无法满足该要求，即使显式传入也不行。已配置的 MCP 服务器源和浏览器窗口发现仍然受支持。没有 DOM 的浏览器 Web Worker 和 Service Worker 在这条严格策略下同样需要显式的自定义 fetch：仅凭 worker 全局对象不足以把它们与服务器端 worker 区分开。直接调用 `fetchWithValidatedEndpoint` 的一方可以通过 `requireDnsValidation: true` 选择启用该策略；其他下载辅助函数保持其现有运行时行为。
+
+## 在网络层限制出站流量
+
+网络出站控制是最广泛的保护手段：它覆盖所有库和运行时发出的请求。请在工作负载的网络边界实施它，例如出站代理、防火墙或容器/网络策略。除非是明确需要的内部服务，否则应在 IPv4 和 IPv6 上都阻止对私有、回环、链路本地和云元数据目标的访问。入站 Web 应用防火墙并不能控制出站请求。
+
+SDK 的 URL 检查和可选的受防护传输层提供了额外的应用层控制。它们无法强制约束你部署中的路由、代理行为，或组织对私有网络的特定定义。

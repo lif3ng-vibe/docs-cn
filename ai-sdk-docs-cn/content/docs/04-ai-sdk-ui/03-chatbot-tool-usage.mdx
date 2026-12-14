@@ -561,6 +561,12 @@ export default function Chat() {
 对于手动审批请求，需要审批的原因可以通过
 `part.approval.requestReason` 获取。它与提供给 `addToolApprovalResponse` 的可选响应
 原因是相互独立的。
+当响应原因随拒绝一起提供时，它会被包含进模型看到的
+`execution-denied` 工具结果中。当它随批准一起提供、且该工具由
+AI SDK 执行时，它会被记录在消息部分上，但 SDK 既不会把它写入
+模型提示词（prompt），也不会修改工具的输入，更不会通过专用的
+执行选项把它暴露出来。如果想从用户那里收集某个工具的输入，请改用
+客户端工具和 `addToolOutput`。
 
 审批请求分块还可以包含带有不透明应用专属元数据的 `approvalDescriptor`。UI 消息处理会在 `approval-requested` 状态下将其暴露为
 `part.approval.descriptor`，并在后续的携带审批的状态（包括 `approval-responded`）中保留它。这让
@@ -785,19 +791,102 @@ export async function POST(req: Request) {
 
 ## 错误
 
-语言模型在调用工具时可能出错。
-默认情况下，出于安全考虑这些错误会被遮蔽，并在 UI 中显示为 "An error occurred"。
+语言模型在调用工具时可能出错，工具在运行过程中也可能失败。
 
-标记为 `providerExecuted: true` 的工具执行错误会绕过这一遮蔽以及
-UI 流的 `onError` 回调。字符串错误原样通过；其他错误
-值则用 `JSON.stringify` 序列化。在把持久化的 UI 消息转换回模型消息时需要
-原始错误数据，例如为了
+默认情况下，对于失败的工具调用，客户端收到的错误文本与模型收到的相同。
+这一规则既适用于工具执行错误，也适用于无效工具调用。UI 消息会在下一次
+请求时回传给模型，因此它们保留着模型推理（reasoning）与回答所依据的文本。
+
+<Note type="warning">
+  失败工具调用的错误文本可能包含来自你服务器的细节，例如主机名或文件路径。
+  模型会收到这段文本，并可能在回答中复述它。要让这些细节远离模型和客户端，
+  请在工具的 `execute` 函数中捕获错误，并抛出一个带有安全消息的错误。
+</Note>
+
+
+```tsx
+const weatherTool = tool({
+  description: 'Get the weather in a location',
+  inputSchema: z.object({ location: z.string() }),
+  execute: async ({ location }) => {
+    try {
+      return await getWeather(location);
+    } catch (error) {
+      console.error(error); // the details stay on the server
+
+      // the model and the client receive this message:
+      throw new Error('The weather service is unavailable.');
+    }
+  },
+});
+```
+
+对于无效工具调用，`execute` 函数不会运行。其错误文本包含模型生成的输入、
+输入 schema 的校验消息，或可用工具的名称。只有
+[`redactToolErrors`](#遮蔽工具错误) 能替换这段文本。
+
+标记为 `providerExecuted: true` 的工具执行错误也会原样发送。
+字符串错误原样通过；其他错误值则用 `JSON.stringify` 序列化。
+在把持久化的 UI 消息转换回模型消息时需要原始错误数据，例如为了
 保留 Anthropic 的工具错误码。Harness 运行时的工具错误也会保留
-其原始消息。无论工具是否由提供商执行，该回调仍会处理无效工具调用与
-流错误。
+其原始消息。
 
-要自定义被遮蔽的错误，请把 `onError` 传给 `toUIMessageStream`。该回调
-不会对发送给客户端的提供商执行工具执行错误进行脱敏。
+### 遮蔽工具错误
+
+要在失败工具调用的错误文本发送给客户端之前替换它，请把 `redactToolErrors`
+设为 `true`。此时文本来自 `onError` 回调，该回调默认返回 "An error occurred."：
+
+
+```tsx
+const result = streamText({
+  // ...
+});
+
+return createUIMessageStreamResponse({
+  stream: toUIMessageStream({
+    stream: result.stream,
+    redactToolErrors: true,
+  }),
+});
+```
+
+如果你传入自己的 `onError`，它也会处理失败的工具调用，除非你把
+`redactToolErrors` 设为 `false`。标记为 `providerExecuted: true` 的
+工具执行错误永远不会被遮蔽。提供商执行的工具的无效工具调用则
+总是使用 `onError`。
+
+遮蔽工具错误会改变消息历史。在启用它之前，请参阅
+[工具错误文本与消息历史](#工具错误文本与消息历史)。
+
+### 工具错误文本与消息历史
+
+在一次[服务端多步调用](#服务端多步调用)期间，模型会收到失败工具调用的
+完整错误文本。当工具错误被遮蔽后，UI 收到的文本会有所不同。此时
+`convertToModelMessages` 在下一次请求中根据存储的 UI 消息创建的工具结果，
+就不再是模型当初收到的那份工具结果。
+
+某些模型会把推理与之前的消息绑定在一起，当这些消息发生变化时会拒绝请求。
+例如，启用了[保留思考](/providers/ai-sdk-providers/anthropic#thinking-binding-controls)
+的 Anthropic 模型会以 400 错误响应，此后携带这些消息的每个请求都会
+以同样的方式失败。当 UI 消息流发送的工具错误文本与模型收到的文本不一致、
+且随后发送来自更后步骤的推理时，AI SDK 会记录一条警告。
+
+如果你要遮蔽工具错误，请使用以下选项之一来避免请求被拒绝：
+
+- 把 `sendReasoning` 设为 `false`，让 UI 消息中不包含需要回传给模型的推理。
+- 对于使用自适应思考（adaptive thinking）的 Anthropic 模型，把
+  `thinking.blockBinding.prefixMismatchBehavior` 设为 `drop_block`。这样
+  API 会丢弃不再匹配的推理，而不是拒绝请求。
+
+采用这两种选项后，模型在后续请求中读到的是被遮蔽后的错误文本，
+而不是工具调用失败时它收到的那份文本。
+
+### 流错误
+
+与工具调用无关的错误（例如对模型提供商的请求失败）永远不会到达模型。
+出于安全考虑，这些错误会被遮蔽，并在 UI 中显示为 "An error occurred."。
+
+要自定义这些错误，请把 `onError` 传给 `toUIMessageStream`：
 
 
 ```tsx
@@ -811,7 +900,8 @@ export function errorHandler(error: unknown) {
   }
 
   if (error instanceof Error) {
-    return error.message;
+    // matches the error text that the model receives for a failed tool call
+    return error.toString();
   }
 
   return JSON.stringify(error);
@@ -830,6 +920,9 @@ return createUIMessageStreamResponse({
   }),
 });
 ```
+
+自定义的 `onError` 同样会处理失败的工具调用，因此这个处理器返回的错误文本与
+模型收到的一致。如果你的 `onError` 只应处理流错误，请设置 `redactToolErrors: false`。
 
 如果你使用的是 `createUIMessageResponse`，可以在调用 `toUIMessageResponse` 时使用 `onError` 函数：
 

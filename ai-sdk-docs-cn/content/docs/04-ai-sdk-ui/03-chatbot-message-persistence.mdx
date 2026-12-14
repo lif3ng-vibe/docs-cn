@@ -388,6 +388,10 @@ export async function saveChat({
 // ... rest of the file
 ```
 
+<Note>
+  如果你使用了提示词缓存（prompt caching），请使用能保持 JSON 对象键顺序的类型来存储消息，例如 Postgres 的 `json` 或 `text` 列。会重排键顺序的类型（如 Postgres 的 `jsonb` 或 DynamoDB 的 map）会改变工具调用与工具结果（tool result）的请求文本，从而导致缓存未命中。参见[已存储消息的提示词缓存未命中](/docs/troubleshooting/prompt-cache-misses-with-stored-messages)。
+</Note>
+
 ## 消息 ID
 
 除了聊天 ID 之外，每条消息都有自己的 ID。

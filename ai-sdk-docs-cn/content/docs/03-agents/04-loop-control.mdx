@@ -12,13 +12,49 @@ description: 通过内置的 stopWhen 与 prepareStep 循环管理控制智能�
 - 某个工具调用需要审批，或
 - 满足了某个停止条件
 
+当模型给出回答时，如果有一条正在等待的[引导消息（steering message）](#引导steering)，循环会再继续一步。[排队消息（queued message）](#排队消息)也是如此，除非该回答被截断。
+
 AI SDK 通过两个参数提供内置的循环控制：`stopWhen` 用于定义停止条件，`prepareStep` 用于在步骤之间修改设置（模型、工具、消息等）。
+
+## 循环为何停止
+
+`stoppedBy` 告诉你是上述哪种情况结束了循环。它出现在 `generateText` 和 `streamText` 的结果、`onEnd` 回调以及最后一个 `finish` 流部分上：
+
+```ts
+import { ToolLoopAgent, isStepCount } from 'ai';
+__PROVIDER_IMPORT__;
+
+const agent = new ToolLoopAgent({
+  model: __MODEL__,
+  tools: {
+    // your tools here
+  },
+  stopWhen: isStepCount(5),
+});
+
+const result = await agent.generate({
+  prompt: 'Analyze this dataset and create a summary report',
+});
+
+if (result.stoppedBy === 'stop-condition') {
+  // the step limit ended the loop before the model finished
+}
+```
+
+- `model`：模型在没有会继续循环的工具调用的情况下结束。`finishReason` 说明其最后一次调用是如何结束的，例如 `stop` 或 `length`。
+- `stop-condition`：满足了某个停止条件，例如 `isStepCount(5)`。
+- `tool-without-execute`：某个工具调用需要来自没有 `execute` 函数的工具的结果。
+- `approval`：某个工具调用需要[审批](/docs/agents/tool-approvals)。
+
+`finishReason` 只描述最后一次模型调用，因此命中 `isStepCount(5)` 的循环仍会报告 `tool-calls`。`stoppedBy` 可以区分这些情况。`WorkflowAgent` 和 `HarnessAgent` 目前还不报告它。
 
 ## 停止条件
 
 `stopWhen` 参数控制在最后一步包含工具结果时何时停止执行。默认情况下，`ToolLoopAgent` 使用 `isStepCount(20)` 在 20 步之后停止。这一默认值是一项安全措施，用于防止可能导致过多 API 调用和成本的失控循环。
 
-`WorkflowAgent` 不应用默认的步数上限。它会一直运行，直到模型停止调用工具或满足其他自然终止条件。当需要限制其模型调用次数时，请配置一个显式条件，例如 `isStepCount(20)`。详见 [WorkflowAgent 循环控制](/docs/agents/workflow-agent#循环控制)。
+如果这一默认上限停止了一个本可以继续的工具循环，SDK 会记录一条警告，并给出配置 `stopWhen` 的指引。请显式设置 `stopWhen` 来选定一个上限，即使你想保留 `isStepCount(20)`。显式的停止条件不会产生这条警告。
+
+`WorkflowAgent.stream()` 不应用默认的步数上限。它会一直运行，直到模型停止调用工具或满足其他自然终止条件。当需要限制其模型调用次数时，请配置一个显式条件，例如 `isStepCount(20)`。`WorkflowAgent.generate()` 默认在 20 步后停止，并记录同样的警告。详见 [WorkflowAgent 循环控制](/docs/agents/workflow-agent#循环控制)。
 
 提供 `stopWhen` 后，智能体会在工具调用之后继续执行，直到满足停止条件。当条件是一个数组时，只要满足其中任一条件，执行就会停止。
 
@@ -393,6 +429,207 @@ const result = await agent.generate({
 ```
 
 与 `runtimeContext` 和 `toolsContext` 不同，从 `prepareStep` 返回的实验性沙箱只作用于该步骤的工具执行。后续步骤会使用顶层的 `experimental_sandbox`，除非它们自己返回了实验性沙箱覆盖值。
+
+## 引导（Steering）
+
+<Note type="warning">引导是一项实验性功能。</Note>
+
+引导会向正在运行的循环添加一条用户消息。当用户在智能体仍在工作时发送更正或后续消息，可以使用它。该消息会在下一步边界处添加，即在当前步骤及其工具调用完成之后，因此正在运行的工具永远不会被中断。
+
+使用 `experimental_createSteering()` 创建引导对象，通过 `experimental_steering` 选项传入它，并在循环运行期间调用 `steer()`：
+
+```ts
+import { experimental_createSteering, isStepCount, streamText } from 'ai';
+
+const steering = experimental_createSteering();
+
+const result = streamText({
+  model: __MODEL__,
+  tools: { weather },
+  stopWhen: isStepCount(10),
+  prompt: 'What is the weather in Paris?',
+  experimental_steering: steering,
+});
+
+// e.g. when the user sends another message while the agent is running:
+const outcome = await steering.steer('I meant Paris, Texas.');
+```
+
+引导在 `generateText` 和 `ToolLoopAgent` 上的工作方式相同，因为你会在调用开始之前创建引导对象：
+
+```ts
+const steering = experimental_createSteering();
+
+const run = agent.generate({
+  prompt: 'What is the weather in Paris?',
+  experimental_steering: steering,
+});
+
+await steering.steer('I meant Paris, Texas.');
+
+const result = await run;
+```
+
+### 引导消息的投递方式
+
+- 消息按发送顺序添加。每条消息都是独立的用户消息。
+- 如果模型给出回答时仍有消息在等待，循环会再继续一步。
+- 停止条件仍然生效。`generateText` 和 `streamText` 默认在一步之后停止，因此要引导它们需设置 `stopWhen`。智能体默认最多运行 20 步。
+- 在循环开始之前发送的消息会被添加到第一步。
+- `prepareStep` 和 `onStepStart` 会把引导消息作为 `messages` 的一部分接收。
+- 一个引导对象只能用于一次调用。每次调用都请使用 `experimental_createSteering()` 创建新的对象。
+- 对于智能体，`ToolLoopAgent` 支持引导。`createAgentUIStream` 在收到带有其他智能体的引导对象时会抛出错误。
+
+<Note type="warning">
+  `messages` 已经在正确的位置包含了引导消息。如果 `prepareStep` 返回的
+  `messages` 覆盖值是由其他字段重建的，例如 `initialMessages` 和
+  `responseMessages`，引导消息会被丢弃，`steer()` 会以
+  `removed-by-prepare-step` 为原因将它们报告为未投递。请基于 `messages`
+  构建覆盖值，或者按顺序把每一步的引导消息加回来。
+</Note>
+
+```ts
+prepareStep: ({ initialMessages, steps, experimental_steeringMessages }) => ({
+  messages: [
+    ...initialMessages,
+    ...steps.flatMap(step => [
+      ...(step.experimental_steeringMessages ?? []),
+      ...step.response.messages,
+    ]),
+    // steering messages for the current step:
+    ...(experimental_steeringMessages ?? []),
+  ],
+}),
+```
+
+### 中断当前模型调用
+
+默认情况下，引导消息会等待当前步骤完成。当模型尚未产生任何输出时，可以传入 `interrupt: true` 提前结束当前模型调用，例如用于"停下，改用另一个文件"这样的更正：
+
+```ts
+steering.steer('Stop, use the other file.', { interrupt: true });
+```
+
+- 当模型调用尚未产生任何文本、推理、工具输入或工具调用时，该调用会被取消，并在同一步骤中带上该消息重新发起。该步骤保留其步骤编号，且不计入停止条件。
+- `generateText` 一次性接收模型调用的输出，因此在它返回之前该调用都可以被取消。即使响应几乎完成也会被丢弃。
+- 当输出已经开始或工具正在运行时，该消息会像其他引导消息一样在下一步边界处添加。正在运行的工具永远不会被中断。停止条件作用于该下一步：在默认的一步设置下，消息不会被投递，`steer()` 会报告原因 `stop-condition`。
+- `prepareStep` 会为新的模型调用再次运行，并在 `experimental_steeringMessages` 中接收该消息。它接收到的 `instructions`、`runtimeContext` 和 `toolsContext` 与其在该步骤的第一次调用相同。
+- `onStepStart` 每个步骤只调用一次，发生在第一次模型调用之前，因此它的 `messages` 不包含中断消息。`onLanguageModelCallStart` 会为新的模型调用再次触发。`onLanguageModelCallEnd` 不会针对被取消的调用触发。
+- `streamText` 会关闭被取消调用的文本和推理部分，并在新输出之前流式传输 `steering-message` 部分。在获得任何内容之前就被关闭的部分，会作为空的文本或推理部分保留在 UI 消息中。
+- 被取消的模型调用仍可能被提供商计费。它不会计入 `usage` 和 `totalUsage`。
+
+<Note type="warning">
+  停止条件和用量不会限制中断。每次中断都会在同一步骤中发起另一次模型调用，
+  因此像 `isStepCount` 这样的停止条件不会把它计入，`totalUsage` 也会略过
+  被取消的调用。如果你的用户可以发送中断消息，请限制单次调用接受的数量，
+  并设置 `timeout`。当某一步被重做时，步骤超时和总超时仍在计时。
+</Note>
+
+### 排队消息
+
+`steer()` 会改变智能体当前正在做的事情。对于应当等到智能体完成当前任务之后再处理的后续消息，请使用 `queue()`：
+
+```ts
+const steering = experimental_createSteering();
+
+const resultPromise = agent.generate({
+  prompt: 'Refactor the auth module.',
+  experimental_steering: steering,
+});
+
+// while the agent is working:
+steering.queue('Then add tests for it.');
+steering.queue('Then update the readme.');
+
+const result = await resultPromise;
+```
+
+排队消息会在模型完成当前任务之后添加，也就是当它给出不带工具调用的最终回答时。随后循环会带着该消息继续，因此智能体会一次一个任务地处理队列：
+
+- 排队消息按排队顺序逐个任务添加。
+- 等待中的引导消息会先被添加。排队消息则等待下一个完成的任务。
+- 在循环开始之前排队的消息会等到模型回答完提示词（prompt）之后。
+- 被截断的响应（结束原因为 `length` 或 `content-filter`）不算完成任务，因此循环会结束，排队消息会被报告为未投递。
+- 停止条件仍然生效，循环未能到达的排队消息会被报告为未投递，因此你可以改为把它作为新消息发送。
+- 排队消息与引导消息一样保存在 `experimental_steeringMessages` 中，并且 `queue()` 以与 `steer()` 相同的结果（outcome）resolve。
+
+### 处理投递结果
+
+`steer()` 以消息的结果（outcome）resolve，且永远不会 reject：
+
+```ts
+const outcome = await steering.steer('I meant Paris, Texas.', {
+  id: messageId,
+});
+
+if (outcome.type === 'delivered') {
+  console.log(`added to step ${outcome.stepNumber}`);
+} else {
+  // the message was not added, e.g. send it as a new message instead:
+  console.log(outcome.reason, outcome.message);
+}
+```
+
+当消息在 `prepareStep` 之后成为发送给模型的消息的一部分时，它就算被投递。当循环在下一步边界之前结束，或者 `prepareStep` 移除了它时，它不会被投递。`prepareStep` 可以复制该消息、把它的文本转换成文本部分，或者给它的部分添加提供商选项，这仍算作已投递。如果 `prepareStep` 改变了消息的文本，则该消息算作被移除，因此请在发送消息之前添加时间戳等细节。`reason` 是以下之一：
+
+- `finished`：循环在消息能够被添加之前就结束了。
+- `removed-by-prepare-step`：`prepareStep` 返回的消息中没有它。
+- `stop-condition`：某个停止条件结束了循环。
+- `waiting-for-tool-results`：循环结束以等待工具结果，例如[工具审批](/docs/agents/tool-approvals)。
+- `aborted`：循环被中止。
+- `error`：循环失败。
+
+在循环结束之后发送的消息不会被投递，其原因就是循环结束时所用的原因，例如中止之后的 `aborted`。
+
+传入 `id` 可以让重试变得安全。用相同的 `id` 再次发送消息会返回第一条消息的结果。
+
+### 保存引导消息
+
+引导消息不是 `responseMessages` 的一部分。每个步骤会在 `experimental_steeringMessages` 中列出被添加到它的引导消息，因此你可以按顺序重建完整对话：
+
+```ts
+const messages = [
+  ...initialMessages,
+  ...result.steps.flatMap(step => [
+    ...(step.experimental_steeringMessages ?? []),
+    ...step.response.messages,
+  ]),
+];
+```
+
+### 在 UI 中显示引导消息
+
+当引导消息或排队消息被添加到运行中时，`streamText` 会流式传输一个 `steering-message` 部分。它出现在接收该消息的步骤的 `start-step` 部分之前：
+
+```ts
+for await (const part of result.fullStream) {
+  if (part.type === 'steering-message') {
+    console.log(part.id, part.message, part.stepNumber);
+  }
+}
+```
+
+`toUIMessageStream()` 会把它发送给客户端，`useChat` 会把它作为该位置上的 `steering-message` 部分添加到助手消息中。像渲染用户消息一样渲染它：
+
+```tsx
+{
+  message.parts.map((part, index) => {
+    switch (part.type) {
+      case 'steering-message':
+        return (
+          <div key={index} className="user-message">
+            {part.parts.map(content =>
+              content.type === 'text' ? content.text : null,
+            )}
+          </div>
+        );
+      // ...
+    }
+  });
+}
+```
+
+`convertToModelMessages` 会把该部分在步骤之间转换回用户消息，因此保存的聊天会按模型看到的顺序保留引导消息。把你 UI 消息的 id 传给 `steer()` 或 `queue()`，即可将该部分与用户发送的消息对应起来。
 
 ## 访问步骤信息
 

@@ -7,6 +7,7 @@ Error State | 错误状态 | 错误状态
 Modify messages | 修改消息 | 修改消息
 Cancellation and regeneration | 取消与重新生成 | 取消与重新生成
 Throttling UI Updates | 节流 UI 更新 | 节流-ui-更新
+Queueing Messages | 消息排队 | 消息排队
 Event Callbacks | 事件回调 | 事件回调
 Request Configuration | 请求配置 | 请求配置
 Custom headers, body, and credentials | 自定义请求头、请求体与凭据 | 自定义请求头请求体与凭据

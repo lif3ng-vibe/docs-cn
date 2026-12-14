@@ -125,16 +125,18 @@ export async function POST(req: Request) {
 
 ### 消息开始部分
 
-表示一条带有元数据的新消息的开始。
+表示一条新消息的开始。它可以选择性地包含 `messageId` 和 `messageMetadata`。
 
 格式：带 JSON 对象的 Server-Sent Event
 
 示例：
 
 ```
-data: {"type":"start","messageId":"..."}
+data: {"type":"start","messageId":"msg_123","messageMetadata":{"createdAt":1760500000000}}
 
 ```
+
+提供时，`messageId` 会在客户端用作助手消息的 ID，`messageMetadata` 则会被添加到 `message.metadata` 中（参见[消息元数据部分](#消息元数据部分)）。
 
 ### 文本部分
 
@@ -323,6 +325,8 @@ data: {"type":"error","errorText":"error message"}
 
 表示工具输入流式传输的开始。
 
+可选的 `inputEncoding` 字段指定如何解释后续的输入增量。省略或设置为 `'json'` 时，UI 会把累积的文本解析为部分 JSON（partial JSON）。设置为 `'text'` 时，UI 直接把累积的文本用作字符串输入。对于代码或 HTML 等原始的自定义工具输入，请使用 `'text'`。该编码还会保留在持久化的 `input-streaming` 工具部分上，以便流式传输能够正确恢复。
+
 格式：带 JSON 对象的 Server-Sent Event
 
 示例：
@@ -418,6 +422,19 @@ data: {"type":"tool-output-denied","toolCallId":"call_fJdQDqnXeGxTmr4E3YPSR7Ar"}
 
 ```
 
+### 引导消息部分
+
+实验性功能。一条通过[引导（Steering）](/docs/agents/loop-control#引导steering)加入本次运行的用户消息。它会在接收到它的那个步骤的 `start-step` 部分之前被发送，`useChat` 会把它作为 `steering-message` 部分添加到助手消息中。
+
+格式：带 JSON 对象的 Server-Sent Event
+
+示例：
+
+```
+data: {"type":"steering-message","id":"steer-1","parts":[{"type":"text","text":"I meant Paris, Texas."}]}
+
+```
+
 ### 步骤开始部分
 
 表示一个步骤开始的部分。
@@ -464,16 +481,38 @@ data: {"type":"reset-step"}
 
 ### 消息完成部分
 
-表示一条消息完成的部分。
+表示一条消息完成的部分。它可以选择性地包含 `finishReason` 和 `messageMetadata`。
 
 格式：带 JSON 对象的 Server-Sent Event
 
 示例：
 
 ```
-data: {"type":"finish"}
+data: {"type":"finish","finishReason":"stop","messageMetadata":{"totalTokens":123}}
 
 ```
+
+`finishReason` 必须是 `stop`、`length`、`content-filter`、`tool-calls`、`interrupted`、`error` 或 `other` 之一。
+
+### 消息元数据部分
+
+为当前消息附加元数据。它可以在流式传输过程中的任意时点发送。
+
+格式：带 JSON 对象的 Server-Sent Event
+
+示例：
+
+```
+data: {"type":"message-metadata","messageMetadata":{"model":"gpt-4o"}}
+
+```
+
+<Note>
+  来自 `start`、`message-metadata` 和 `finish` 部分的元数据会在客户端合并进
+  `message.metadata`，而不是直接替换它。如果你向 `useChat` 传入了
+  `messageMetadataSchema`，合并后的元数据会依据它进行校验。
+  更多细节请参阅[消息元数据](/docs/ai-sdk-ui/message-metadata)。
+</Note>
 
 ### 中止部分
 

@@ -1,0 +1,165 @@
+---
+title: 聊天平台
+description: 使用 Chat SDK 在 Slack、Microsoft Teams、Discord 等聊天平台上运行 AI SDK 智能体。
+---
+
+# Chat Platforms
+
+[Chat SDK](https://chat-sdk.dev) 是一个 TypeScript SDK，用于构建可以运行在 Slack、Microsoft Teams、Google Chat、Discord、Telegram、GitHub、Linear、WhatsApp 等平台上的机器人（bot）。你只需编写一次机器人逻辑，平台适配器（adapter）就会为每个平台处理 webhook 校验、消息解析和原生格式化。
+
+Chat SDK 与 AI SDK 开箱即用：
+
+- `thread.post()` 接受智能体的 `fullStream`，并把回复流式发送到对话中。
+- 来自 `chat/ai` 的 `toAiMessages` 把线程中的消息转换为 AI SDK 的 `ModelMessage[]`。
+- 来自 `chat/ai` 的 `createChatTools` 为智能体提供在对话中读取和操作的工具。
+
+本页介绍如何将一个 [`ToolLoopAgent`](/docs/agents/building-agents) 连接到 Slack。同样的代码适用于 Chat SDK 支持的每个平台。
+
+## 安装
+
+安装 Chat SDK、一个平台适配器和一个状态适配器。状态适配器用于存储线程订阅与锁。本示例使用 Slack 和 Redis：
+
+<InstallPackages packages="ai chat @chat-adapter/slack @chat-adapter/state-redis" />
+
+Slack 适配器会从环境变量读取 `SLACK_BOT_TOKEN` 和 `SLACK_SIGNING_SECRET`，Redis 状态适配器会读取 `REDIS_URL`。Slack 应用清单（manifest）请参见 [Slack 适配器文档](https://chat-sdk.dev/adapters/official/slack)。本页的示例都设置了 `agentView: true`，以匹配使用 Slack Agent 消息体验（`agent_view`）的清单。
+
+## 创建 Bot
+
+创建一个 `Chat` 实例和一个智能体。当有人提及机器人时，订阅该线程并把智能体的回复流式发送进去：
+
+```ts filename="lib/bot.ts"
+import { Chat } from 'chat';
+import { createSlackAdapter } from '@chat-adapter/slack';
+import { createRedisState } from '@chat-adapter/state-redis';
+import { ToolLoopAgent } from 'ai';
+
+export const bot = new Chat({
+  userName: 'mybot',
+  adapters: {
+    slack: createSlackAdapter({ agentView: true }),
+  },
+  state: createRedisState(),
+});
+
+const agent = new ToolLoopAgent({
+  model: 'anthropic/claude-sonnet-5.5',
+  instructions:
+    'You are a helpful assistant in a team chat. Keep replies short.',
+});
+
+bot.onNewMention(async (thread, message) => {
+  await thread.subscribe();
+
+  const result = await agent.stream({
+    prompt: message.text,
+    abortSignal: thread.signal,
+  });
+
+  await thread.post(result.fullStream);
+});
+```
+
+当平台取消这一轮对话时（例如用户点击 Slack 的停止按钮），`thread.signal` 会被中止，因此把它作为 `abortSignal` 传入也能停止生成。
+
+然后把平台的 webhook 路由到机器人：
+
+```ts filename="app/api/webhooks/slack/route.ts"
+import { after } from 'next/server';
+import { bot } from '@/lib/bot';
+
+export async function POST(request: Request): Promise<Response> {
+  return bot.webhooks.slack(request, {
+    waitUntil: task => after(() => task),
+  });
+}
+```
+
+`waitUntil` 让函数在 webhook 响应之后继续运行，这样智能体就能完成回复的流式输出。
+
+### 为什么使用 `fullStream`？
+
+请传入 `fullStream` 而不是 `textStream`。当智能体在文本步骤之间调用工具时，`textStream` 会把各步骤的文本不加分隔地拼接起来。`fullStream` 包含 `finish-step` 事件，Chat SDK 用它来在步骤之间插入段落分隔。
+
+## 使用线程历史
+
+在 `thread.subscribe()` 之后，线程中后续的消息会进入 `onSubscribedMessage`。加载线程历史并用 `toAiMessages` 转换，让智能体获得完整对话：
+
+```ts filename="lib/bot.ts"
+import { toAiMessages } from 'chat/ai';
+
+bot.onSubscribedMessage(async thread => {
+  const { messages } = await bot.history.thread.list(thread.id, {
+    limit: 20,
+  });
+
+  const result = await agent.stream({
+    messages: await toAiMessages(messages),
+    abortSignal: thread.signal,
+  });
+
+  await thread.post(result.fullStream);
+});
+```
+
+`toAiMessages` 会把机器人自己的消息映射为 `assistant`、其余消息映射为 `user`，按从旧到新排序，并包含受支持的附件（例如图像和文本文件）。在多人线程中，传入 `{ includeNames: true }` 可以在每个用户消息前加上发送者的名字。
+
+## 为智能体提供聊天工具
+
+`createChatTools` 返回一组 AI SDK 工具，让智能体能够在聊天中读取和操作：获取消息、查找频道、发帖、添加表情回应（react）等。可以使用预设（preset）把工具限制在智能体需要的范围内：
+
+```ts filename="lib/bot.ts"
+import { ToolLoopAgent } from 'ai';
+import { createChatTools } from 'chat/ai';
+
+const agent = new ToolLoopAgent({
+  model: 'anthropic/claude-sonnet-5.5',
+  instructions:
+    'You are a helpful assistant in a team chat. You can read messages in the current channel.',
+  tools: createChatTools({ chat: bot, preset: 'reader' }),
+  toolApproval: {
+    getUser: {
+      type: 'denied',
+      reason: 'Profile lookups are disabled for this bot',
+    },
+  },
+});
+```
+
+预设包括 `reader`（只读）、`messenger`（读取、发帖、私信和回应）和 `moderator`（全部工具，包括编辑和删除）。
+
+当工具在 Chat SDK 的处理器中运行时，它只能访问当前正在处理的对话。这可以防止模型读取或发布到机器人可访问的其他频道。`scope` 与 `strictScope` 选项请参见[限制智能体可访问的范围](https://chat-sdk.dev/docs/ai/ai-sdk-tools#limiting-what-the-agent-can-reach)。
+
+Chat SDK 默认把写入类工具和 `getUser` 标记为需要审批。智能体上的 `toolApproval` 规则优先于这些默认值，因此当你的机器人没有审批 UI 时，可以自动批准或拒绝调用。上面的示例拒绝了 `getUser` 的资料查询。所有审批选项请参见[工具审批](/docs/agents/tool-approvals)。
+
+## 添加更多平台
+
+注册更多适配器，即可在其他平台上运行相同的处理器：
+
+```ts filename="lib/bot.ts"
+import { Chat } from 'chat';
+import { createSlackAdapter } from '@chat-adapter/slack';
+import { createTeamsAdapter } from '@chat-adapter/teams';
+import { createDiscordAdapter } from '@chat-adapter/discord';
+import { createRedisState } from '@chat-adapter/state-redis';
+
+export const bot = new Chat({
+  userName: 'mybot',
+  adapters: {
+    slack: createSlackAdapter({ agentView: true }),
+    teams: createTeamsAdapter(),
+    discord: createDiscordAdapter(),
+  },
+  state: createRedisState(),
+});
+```
+
+每个适配器都有自己的 webhook 路由，例如 `bot.webhooks.teams`。Chat SDK 会跨平台归一化消息和线程，因此你的处理器和智能体保持不变。
+
+要用同一个机器人服务浏览器聊天，请配合 `useChat` 使用 Chat SDK Web 适配器。参见 [Chat SDK Web 适配器](/docs/ai-sdk-ui/transport#chat-sdk-web-adapter)。
+
+## 下一步
+
+- **[Slackbot 智能体指南](/cookbook/guides/slackbot)**——一步步构建并部署一个带工具的 Slack 智能体
+- **[工具审批](/docs/agents/tool-approvals)**——自动或以人机协作方式批准或拒绝工具调用
+- **[Chat SDK 文档](https://chat-sdk.dev/docs)**——适配器、卡片、模态框、斜杠命令等
+

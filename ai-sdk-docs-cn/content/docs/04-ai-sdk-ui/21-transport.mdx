@@ -96,6 +96,47 @@ const { messages, sendMessage } = useChat({
 });
 ```
 
+## WebSocket Transport
+
+当你希望聊天的每一轮共享一条持久的 WebSocket 连接，而不是为每一轮都发起一个 HTTP 请求时，可以使用 `WebSocketChatTransport`。这对于频繁出现客户端工具结果或其他多步交互的聊天非常有用。
+
+```tsx
+import { useChat } from '@ai-sdk/react';
+import { WebSocketChatTransport } from 'ai';
+import { useMemo } from 'react';
+
+export default function Chat() {
+  const transport = useMemo(
+    () =>
+      new WebSocketChatTransport({
+        url: '/api/chat',
+        params: () => ({ token: getShortLivedToken() }),
+      }),
+    [],
+  );
+
+  const { messages, sendMessage } = useChat({ transport });
+
+  // ... render the chat
+}
+```
+
+该 transport 通过 `requestId` 对请求进行多路复用，校验传入的 `UIMessageChunk` 值，把中止转发到服务器，并在后续轮次中复用已打开的 socket。HTTP 和 HTTPS URL 会自动转换为 WS 和 WSS URL。
+
+创建 transport 的代码拥有它的生命周期。当选项变化或组件被销毁时，React 和 Vue 的聊天 Hook 不会关闭调用方传入的 transport，因为同一个 transport 可能被多个聊天共享。在最后一个使用者消失之后，请调用 `transport.close()`。如果一个由你直接管理的 `Chat` 实例独占该 transport，请调用 `chat.dispose()`；对于共享的 transport，先停止各个聊天，并在所有使用者结束后再关闭 transport。
+
+你的 WebSocket 服务器必须实现 [`WebSocketChatTransport` 协议](/docs/reference/ai-sdk-ui/websocket-chat-transport#wire-protocol)。导出的 `WebSocketChatTransportRequest` 和 `WebSocketChatTransportResponse` 类型可用于为服务器帧标注类型。在处理不可信的客户端帧之前，请使用 `safeValidateWebSocketChatTransportRequest`。
+
+<Note>
+  浏览器的 WebSocket API 无法设置任意的握手请求头。`headers` 选项会包含在每个应用层请求帧之中。请使用安全的 cookie、短时效的查询参数或子协议（subprotocol）来完成握手认证，并在服务器上校验连接来源以及每一帧。
+</Note>
+
+在前一个 UI 消息流结束之后，`sendAutomaticallyWhen` 仍会开启新的聊天轮次。`WebSocketChatTransport` 会为该轮次避免再打开一条 HTTP 连接，但它不会把工具结果发送进正在进行的模型生成中。
+
+如果 socket 在响应过程中关闭，活跃的流会报错。之后的发送会打开一条新连接。该 transport 不会自动重放请求，因为重放一次生成可能会重复模型输出或工具副作用。`reconnectToStream` 会从序列号 0 开始请求对保留响应的完整重放。Chat 会用全新的解析器重建消息，因此重放必须包含所有更早的分块以及原始 `start` 分块中的 `messageId`。这个稳定的消息 ID 让 Chat 能够替换那条不完整的助手消息。在每个响应流内部，重复的序列号会被忽略。
+
+完整选项、协议细节、取消行为以及服务器示例，请参阅 [`WebSocketChatTransport` 参考](/docs/reference/ai-sdk-ui/websocket-chat-transport)。
+
 ## 直接智能体 Transport
 
 当你想绕过 HTTP 直接与[智能体（agent）](/docs/reference/ai-sdk-core/agent)通信时，可以使用 `DirectChatTransport`。该 transport 会在进程内直接调用智能体的 `stream()` 方法。
@@ -194,6 +235,92 @@ export default function Chat() {
 流，请使用非负游标，并遵循 WorkflowAgent 指南中的服务器端转换。
 
 完整的 API 参考请参阅 [`WorkflowChatTransport`](/docs/reference/ai-sdk-workflow/workflow-chat-transport)。服务器端端点的搭建请参阅 [WorkflowAgent 指南](/docs/agents/workflow-agent#使用-workflowchattransport-实现可恢复的流式)。
+
+## Chat SDK Web Adapter
+
+[Chat SDK](https://chat-sdk.dev) 的 Web 适配器（`@chat-adapter/web`）可以让一个 Chat SDK 机器人对外提供 `useChat` 端点。它使用[UI 消息流协议](/docs/ai-sdk-ui/stream-protocol)，因此默认 transport 无需改动即可工作。当同一个机器人还要运行在 Slack、Microsoft Teams、Discord 或其他[聊天平台](/docs/agents/chat-platforms)上，并且你希望为所有平台共用一套处理器时，可以使用它。
+
+<InstallPackages packages="ai @ai-sdk/react chat @chat-adapter/web @chat-adapter/state-redis" />
+
+在服务器端，注册 Web 适配器并用 `onDirectMessage` 处理消息。每个浏览器对话都是一个私信（direct message）线程：
+
+```ts filename="lib/bot.ts"
+import { Chat } from 'chat';
+import { toAiMessages } from 'chat/ai';
+import { createWebAdapter } from '@chat-adapter/web';
+import { createRedisState } from '@chat-adapter/state-redis';
+import { ToolLoopAgent } from 'ai';
+import { getSession } from './session'; // your app's auth
+
+const agent = new ToolLoopAgent({
+  model: 'anthropic/claude-sonnet-5.5',
+  instructions: 'You are a helpful assistant.',
+});
+
+export const bot = new Chat({
+  userName: 'mybot',
+  adapters: {
+    web: createWebAdapter({
+      userName: 'mybot',
+      // Identify the caller from your app's session. Returning null responds with 401.
+      getUser: async () => {
+        const session = await getSession();
+        return session ? { id: session.userId } : null;
+      },
+    }),
+  },
+  state: createRedisState(),
+});
+
+bot.onDirectMessage(async thread => {
+  const { messages } = await bot.history.thread.list(thread.id, {
+    limit: 20,
+  });
+
+  const result = await agent.stream({
+    messages: await toAiMessages(messages),
+    abortSignal: thread.signal,
+  });
+
+  await thread.post(result.fullStream);
+});
+```
+
+```ts filename="app/api/chat/route.ts"
+import { after } from 'next/server';
+import { bot } from '@/lib/bot';
+
+export async function POST(request: Request): Promise<Response> {
+  return bot.webhooks.web(request, {
+    waitUntil: task => after(() => task),
+  });
+}
+```
+
+在客户端，把默认 transport 指向该路由：
+
+```tsx filename="app/page.tsx"
+'use client';
+
+import { useChat } from '@ai-sdk/react';
+import { DefaultChatTransport } from 'ai';
+
+export default function Chat() {
+  const { messages, sendMessage } = useChat({
+    transport: new DefaultChatTransport({ api: '/api/chat' }),
+  });
+
+  // ... render chat UI
+}
+```
+
+需要了解的事项：
+
+- **认证**：浏览器请求没有平台签名，因此 `getUser` 就是安全边界。从应用的会话中解析用户，并返回 `null` 来拒绝请求。
+- **对话历史**：适配器会忽略请求体中的消息历史。它把每个对话的消息存储在状态适配器中，由 `bot.history.thread.list()` 读回。`useChat` 的聊天 `id` 标识该对话。
+- **停止**：适配器会遵循请求的中止信号，因此在 `useChat` 中调用 `stop()` 即可停止处理器的流。
+
+包括 `ag-ui` 协议以及 React、Vue、Svelte 的 `useChat` 封装在内的所有选项，请参阅 [Web 适配器文档](https://chat-sdk.dev/adapters/official/web)。
 
 ## 构建自定义 Transport
 
