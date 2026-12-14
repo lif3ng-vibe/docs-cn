@@ -1,3 +1,4 @@
+## How contributions work | ## 贡献如何运作 | 贡献如何运作
 ## Quick start | ## 快速开始 | 快速开始
 ### First free check (no API key, no browser) | ### 第一个免费检查（无 API key、无浏览器） | 第一个免费检查无-api-key无浏览器
 ## Operational self-improvement | ## 运营自我改进 | 运营自我改进
@@ -37,8 +38,8 @@
 ### Switching prefix mode | ### 切换前缀模式 | 切换前缀模式
 ### Alternative: point your global install at a branch | ### 替代：把全局安装指向一个分支 | 替代把全局安装指向一个分支
 ## Issue triage | ## Issue 分流 | issue-分流
-## Community PR triage (wave process) | ## 社区 PR 分流（波次流程） | 社区-pr-分流波次流程
-## Porting a contributor's PR | ## 移植贡献者的 PR | 移植贡献者的-pr
+## Sending a report or a PR | ## 提交报告或 PR | 提交报告或-pr
+## How a contributor's PR lands | ## 贡献者的 PR 如何落地 | 贡献者的-pr-如何落地
 ## Upgrade migrations | ## 升级迁移 | 升级迁移
 ### When to add a migration | ### 什么时候加迁移 | 什么时候加迁移
 ### How to add one | ### 怎么加 | 怎么加

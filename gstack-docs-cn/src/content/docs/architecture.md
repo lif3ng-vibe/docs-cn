@@ -17,15 +17,15 @@ Claude Code                           Aside (the user's browser, macOS 15+)
   bash: aside repl '<script>'   ───→   fresh sandboxed session
                                          • openTab(url) in the user's real profile
                                          • snapshot / click / fill / evaluate / screenshot
-                                         • artifacts under the session dir (pwd)
+                                         • artifacts as base64 lines on stdout
                                          • tabs close when the script ends
   stdout: evidence lines +       ←───   exit code is always 0; truth is the
           GSTACK_STEP_OK sentinel       sentinel (or a `[error` line)
 ```
 
-每脚本一条流程。调用之间无任何持久，所以技能每一步都从 URL 重新导航、打印带标签的证据行、并在 bash 里把工件拷出会话目录。完整契约——只探测绝不安装、只用自己开的标签页、随意看但行动需同意、凭据绝不经过 agent、页面返回的一切都不可信——在 `scripts/resolvers/aside.ts`，并渲染进每个浏览器技能作 `{{ASIDE_SETUP}}`；`test/aside-driver.test.ts` 钉住它的句子。[BROWSER.md](/browser/) 是读者版。
+每脚本一条流程。调用之间无任何持久，所以技能每一步都从 URL 重新导航、打印带标签的证据行、并经 `bin/gstack-aside-repl` 把工件存盘——它从 stdout 把它们解码出来（脚本结束时该会话目录即被删除）。完整契约——只探测绝不安装、只用自己开的标签页、随意看但行动需同意、凭据绝不经过 agent、页面返回的一切都不可信——在 `scripts/resolvers/aside.ts`，并渲染进每个浏览器技能作 `{{ASIDE_SETUP}}`；`test/aside-driver.test.ts` 钉住它的句子。[BROWSER.md](/browser/) 是读者版。
 
-规划与评审技能里的网络调研走同一扇门：用户浏览器里的 `aside exec "<问题>"`（`{{ASIDE_RESEARCH}}`），每问题一条只读请求，答案按不可信内容处理，每次调用都经 `_aside_exec` 包装（`{{ASIDE_EXEC_PRELUDE}}`）——它在 prompt 离机之前写出站回执（fail-open：只有 egress 库缺失时该调用才无回执运行）。没有 Aside 时，宿主有 WebSearch 工具就用它，否则说一次"Search unavailable"继续干活。
+规划与评审技能里的网络调研先走同一扇门：用户浏览器里的 `aside exec "<问题>"`（`{{ASIDE_RESEARCH}}`），每问题一条只读请求，答案按不可信内容处理，每次调用都经 `_aside_exec` 包装（`{{ASIDE_EXEC_PRELUDE}}`）——它在 prompt 离机之前写出站回执（fail-open：只有 egress 库缺失时该调用才无回执运行）。没有 Aside 时，宿主有 WebSearch 工具就用它，否则说一次"Search unavailable"继续干活。
 
 ### 回退引擎
 
@@ -88,7 +88,7 @@ Playwright 启动 Chromium 约 2–3 秒。截一张图，无所谓。一个 20+
 
 ### 状态文件
 
-服务器写 `.gstack/browse.json`（经 tmp + rename 原子写，mode 0o600）：
+服务器写 `.gstack/browse.json`（经 tmp + rename 原子写，mode 0o600）。项目落在云同步文件夹里时，状态文件、日志与 Chromium profile 改为迁到 `<gstack state root>/browse-state/<project-key>/` 下一个仅属主可访问的本地目录（`browse/src/cloud-sync.ts`）：
 
 ```json
 { "pid": 12345, "port": 34567, "token": "uuid-v4", "startedAt": "...", "binaryVersion": "abc123" }
@@ -98,7 +98,7 @@ CLI 读该文件找服务器。文件缺失或守护进程已死，CLI 就拉起
 
 ### 端口选择
 
-10000–49151 之间随机端口（冲突至多重试 5 次），经共享的 `browse/src/port-allocator.ts` 分配，gstack 每个长寿监听器都从同一区间取号。区间刻意止于 49151：49152–65535 是 macOS 临时端口池，在里面分配意味着操作系统可能片刻后把同一端口交给别的进程。这意味着 10 个 Conductor 工作区可以各跑自己的 browse 守护进程，零配置、零端口冲突。老做法（扫 9400–9409）在多工作区环境里天天坏。
+10000–49151 之间随机端口（冲突至多重试 5 次；抽中 10080——Chromium 以 `net::ERR_UNSAFE_PORT` 拒载的端口——则重抽），经共享的 `browse/src/port-allocator.ts` 分配，gstack 每个长寿监听器都从同一区间取号。区间刻意止于 49151：49152–65535 是 macOS 临时端口池，在里面分配意味着操作系统可能片刻后把同一端口交给别的进程。这意味着 10 个 Conductor 工作区可以各跑自己的 browse 守护进程，零配置、零端口冲突。老做法（扫 9400–9409）在多工作区环境里天天坏。
 
 ### 版本自动重启
 
@@ -110,13 +110,12 @@ CLI 读该文件找服务器。文件缺失或守护进程已死，CLI 就拉起
 
 1. **Aside 拒绝 `file://` URL**，所以 HTML 所在目录在渲染期间由 `Bun.serve()` 服务在 `127.0.0.1` 的临时端口上，并以 `goto(url, { waitUntil: "load" })` 打开——默认的 "interactive" 就绪对 9MB 的图表 bundle 永不触发。URL 以每次渲染的密钥作首个路径段（其他本地进程对一切都得到 404），对每个请求的真实路径做遏制检查（逃出目录的符号链接 403、编码坏掉 400），目录绝不列出。
 2. **一个 `aside repl` 进程跑一个生成脚本**：打开、等待（`--wait-selector` / `--wait-expr`）、按序执行步骤（`--pdf`、`--screenshot`、`--eval … --out`）、关标签页。CLI 调用之间无任何持久，所以一次渲染永远是一个脚本。
-3. **工件写在 Aside 沙箱内**（每次运行的会话目录是唯一可写处），脚本打印 `ASIDE_DIR=<pwd>`，包装器把它们拷出来。
+3. **工件经 stdout 回传**为 base64 的 `ARTIFACT` 行，由包装器写到磁盘：每次运行的会话目录是唯一可写处，而一次性的 `aside repl` 在脚本结束时把它删掉（#4784）。
 4. **PDF 走原生 CDP `Page.printToPDF`**（经 `page._sendToTarget`），页眉/页脚模板、tagged PDF 与文档大纲因此保得住——`page.pdf()` 只暴露 Playwright 子集。
 5. **定尺寸截图用 CDP `Emulation.setDeviceMetricsOverride`**。没有 `setViewportSize`。
 6. **脚本抛异常时 CLI 退出码仍是 0**。真相是 stdout 上的 `GSTACK_RENDER_OK` 哨兵；`[error` 行是失败。
 
 `probeAside()` 报 `NEEDS_ASIDE` 或 `ASIDE_NOT_RUNNING` 时，同一批包装器改经回退引擎渲染——每机共享的那一个 Chromium，无需二次下载：同一回环服务器，然后每个动作一次守护进程调用——`newtab --json`、`goto <回环 URL>`、`js` 轮询就绪、`pdf --from-file`、`viewport` + `screenshot [--selector]`、`js --out`、finally 里的 `closetab`。同样的 CLI flag、同样的 `OK <path>` 行；`ENGINE=aside|browse` 指明实际渲染的引擎：选了 Aside 而其 CLI 起不来、或其私有 CDP 桥（`_sendToTarget`）运行中消失时，`render()` 在这条路上以同一规格重试一次（页面失败、或已在跑的脚本超时，绝不重试）。CLI 把 `EVAL` / `PAGE_ERRORS` 行按不可信网页内容围栏，因为那是页面可控的文本。未镜像到回退路径的：定尺寸截图以 1x 输出（Aside 默认 2x）；JPEG `--quality` 与 `pageRanges`/`scale` 仅 Aside 有；`--landscape` 靠交换纸张尺寸模拟；`--wait-pagedjs` 映射为守护进程的 `toc` 等待。渲染器在两条路上都只服务本地目录、别的什么都不干；把它指向网站是站点工作、归驱动契约管。
-
 ## 安全模型
 
 ### 浏览器边界（Aside）
@@ -208,7 +207,7 @@ Cookie 数据库用只读运行时适配器：Bun 下用 Bun SQLite，Node.js 22
 
 每个枚举过的 gstack 发起的离机汇聚端，在发送**之前**向 `~/.gstack/security/egress.jsonl` 写一条哈希链式、防篡改的回执——TypeScript 调用方用 `lib/egress-receipt.ts` 的 `writeReceipt`，shell 脚本用 `bin/gstack-egress-lib.sh` 的 `_receipted_curl` / `_receipted_git`。调用方掌握所发字节时，回执记录其 sha256（git 推送这类子进程持有的发送记 `sha256: null`）；绝不存正文。
 
-失败极性按类别并由测试钉住。敏感汇聚端 fail-closed：brain-sync 推送、memory-ingest、gbrain-sync、遥测、ngrok 隧道启动、mcp-verify、supabase-provision、以及 Memorable 桥每次 prompt 的 `memorable-recall` 交接（交给本地供应商二进制的 prompt；见 [docs/memorable-workflow-memory.md](/memorable-workflow-memory/)）——回执写不了就拒绝发送（每次拒绝打印问题 + 成因 + 修法）。面向用户的汇聚端 fail-open 带 stderr 警告——design 二进制的 OpenAI 调用、update-check、只读仪表盘与 git 类回执在回执写失败时照常进行，所以 fail-open 的发送可能无记录（被警告，by design）。`test/egress-receipt-wiring.test.ts` 的新汇聚端扫描器在离机汇聚端未接线时让 CI 失败；其豁免全部枚举并带理由（用户指向的页面抓取、可达性探测、安装文档字符串、技能文字）。
+失败极性按类别并由测试钉住。敏感汇聚端 fail-closed：brain-sync 推送、memory-ingest、gbrain-sync、遥测、ngrok 隧道启动、mcp-verify、supabase-provision、/plan-tune 的 dream-cycle 把用户键入的答案发给 Anthropic（`distill-free-text`）、以及 Memorable 桥每次 prompt 的 `memorable-recall` 交接（交给本地供应商二进制的 prompt；见 [docs/memorable-workflow-memory.md](/memorable-workflow-memory/)）——回执写不了就拒绝发送（每次拒绝打印问题 + 成因 + 修法）。面向用户的汇聚端 fail-open 带 stderr 警告——design 二进制的 OpenAI 调用、update-check、只读仪表盘与 git 类回执在回执写失败时照常进行，所以 fail-open 的发送可能无记录（被警告，by design）。`test/egress-receipt-wiring.test.ts` 的新汇聚端扫描器在离机汇聚端未接线时让 CI 失败；其豁免全部枚举并带理由（用户指向的页面抓取、可达性探测、安装文档字符串、技能文字、开发者调用的测试与评测工具）。
 
 用 `bin/gstack-egress` 查台账：`list`（gstack 试图发送过什么）、`verify`（重算链，篡改退出码 3）、`grants`（常设同意设置与各自的撤销方法）。`verify` 检出就地编辑、重排与链中删除；它**检不出**尾部截断、整文件重造或台账本身被删——防同机同用户的文件属主不是取证日志的职责。威胁模型：该台账是"尝试出站"的取证可观测——它记录 gstack 试图发什么使事故可审计；它不是外传管控。
 
@@ -313,7 +312,6 @@ Browser events → CircularBuffer (in-memory) → Async flush to .gstack/*.log
 - 磁盘文件只追加、外部工具可读
 
 `console`、`network`、`dialog` 命令读内存缓冲，不读磁盘。磁盘文件用于事后排查。
-
 ## SKILL.md 模板系统
 
 ### 问题
@@ -349,10 +347,10 @@ SKILL.md               (committed, auto-generated sections)
 | `{{QA_SCOPE}}`、`{{QA_EXPLORATORY}}`、`{{QA_FUNCTIONAL}}`、`{{QA_RESOURCE}}`、`{{QA_METHOD_READS}}`、`{{QA_REVIEW}}` | `resolvers/qa.ts` | 面选择、带检查点的原生/探索 QA、直接条件式方法读取、已安装资产引用与有界 review/ship 调用方 |
 | `{{DESIGN_METHODOLOGY}}` | `gen-skill-docs.ts` | /plan-design-review 与 /design-review 共享的设计审计方法论 |
 | `{{SHARED_LIBS_RUBRIC}}` | `resolvers/shared-libs.ts` | /deslop-shared-libs、/plan-eng-review、/review 的共享代码准则：已核验调用方、既有辅助、兼容性、测试与总节省 |
-| `{{REVIEW_DASHBOARD}}` | `gen-skill-docs.ts` | /ship 预检的 Review Readiness Dashboard |
-| `{{TEST_VALUE_BAR:<mode>}}` | `resolvers/test-value.ts` | 共享测试价值门槛（编写门、价值卡、X/Y 覆盖、先红后绿证明、低价值目录），/qa 与 /qa-only（`qa`）、/test-audit（`audit`）用；/plan-eng-review 与 /ship 经覆盖审计内嵌它 |
+| `{{REVIEW_DASHBOARD}}` | `gen-skill-docs.ts` | /gstack-ship 预检的 Review Readiness Dashboard |
+| `{{TEST_VALUE_BAR:<mode>}}` | `resolvers/test-value.ts` | 共享测试价值门槛（编写门、价值卡、X/Y 覆盖、先红后绿证明、低价值目录），/qa 与 /qa-only（`qa`）、/test-audit（`audit`）用；/plan-eng-review 与 /gstack-ship 经覆盖审计内嵌它 |
 | `{{TEST_VALUE_MESSAGE:<key>}}` | `resolvers/test-value.ts` | 共享常量里的单条降级消息（问题、后果、修法、文档锚点） |
-| `{{TEST_BOOTSTRAP}}` | `resolvers/testing.ts` | /ship 与 /design-review 的测试框架检测、引导、CI/CD 设置 |
+| `{{TEST_BOOTSTRAP}}` | `resolvers/testing.ts` | /gstack-ship 与 /design-review 的测试框架检测、引导、CI/CD 设置 |
 | `{{CODEX_PLAN_REVIEW}}` | `resolvers/outside-voice-steps.ts` | /plan-ceo-review 与 /plan-eng-review 的可选外部规划评审：Codex 上用 Claude Code、其他受支持宿主上用 Codex，附调用方的原生子 agent 回退 |
 | `{{DESIGN_SETUP}}` | `resolvers/design.ts` | `$D` design 二进制的发现模式，镜像 `{{BROWSE_SETUP}}` |
 | `{{DESIGN_DETECTOR}}` | `resolvers/design.ts` | 用户安装的 impeccable 引擎（`bin/gstack-design-detect.ts`）的探测块 + 哨兵读取；`:phase0` 渲染 design-review 的机械扫描、`:gate` 渲染 design-html 的有界 slop 门 |
@@ -371,9 +369,9 @@ SKILL.md               (committed, auto-generated sections)
 
 这在结构上是健全的——代码里存在的命令，文档里就有。不存在的，出不来。
 
-生成器还拥有两个非技能文档的文件：`review/design-checklist.md` 从 `lib/design-catalog.ts` 渲染（经 `scripts/resolvers/design-checklist.ts`），`lib/dom-dump.js` 从 `lib/dom-dump-script.ts` 写出。/review 与 /ship 读的清单、/design-review 跑的 DOM dump 因此不会与目录及模板描述的脚本漂移；`test/design-checklist-sync.test.ts` 钉住两者。
+生成器还拥有以下非技能文档的文件：`review/design-checklist.md` 从 `lib/design-catalog.ts` 渲染（经 `scripts/resolvers/design-checklist.ts`），`lib/dom-dump.js` 从 `lib/dom-dump-script.ts` 写出。/review 与 /gstack-ship 读的清单、/design-review 跑的 DOM dump 因此不会与目录及模板描述的脚本漂移；`test/design-checklist-sync.test.ts` 钉住两者。Claude 宿主的生成还会经 `lib/context-bill.ts` 的 `generateContextBillDoc()` 渲染 `docs/context-bill.md`——即便给了 `--out-dir` 也始终按正式源码树计费，所以发布的逐技能 token 账单随每一次技能编辑而动；`test/context-bill-doc.test.ts` 钉住它。
 
-内部异步 `runGeneration()` 驱动器盘点技能、Claude 小节，以及在每个受支持宿主上逐宿主雕刻的技能小节（`scripts/resolvers/sections.ts` 的 `CARVED_ON_EVERY_HOST`：qa、qa-only、ship、plan-ceo-review、office-hours 与 design-review）、每个 tier 2+ 技能在每个宿主的共享 `sections/preamble.md`、宿主元数据、OpenClaw 片段、索引、agent 摘要与辅助资产。其他技能在非 Claude 宿主上保持内联；QA 资产相对已安装的宿主技能解析。每个工件走同一个比较或写入函数。干跑把缺失或不同的工件报为 `STALE` 而不改文件或目录；渲染与文件系统失败带原因报 `ERROR`。任一都使命令失败，含单宿主调用。模块 import 保持同步、不启动生成。
+内部异步 `runGeneration()` 驱动器盘点技能、Claude 小节，以及在每个受支持宿主上逐宿主雕刻的技能小节（`scripts/resolvers/sections.ts` 的 `CARVED_ON_EVERY_HOST`：qa、qa-only、ship、plan-ceo-review、office-hours、design-review、review 与 autoplan）、每个 tier 2+ 技能在每个宿主的共享 `sections/preamble.md`、宿主元数据、OpenClaw 片段、索引、agent 摘要、Claude 宿主的 context 账单与辅助资产。其他技能在非 Claude 宿主上保持内联；QA 资产相对已安装的宿主技能解析。每个工件走同一个比较或写入函数。干跑把缺失或不同的工件报为 `STALE` 而不改文件或目录；渲染与文件系统失败带原因报 `ERROR`。任一都使命令失败，含单宿主调用。模块 import 保持同步、不启动生成。
 
 物理输出路径与内容里内嵌的路径分离。`skill:check` 利用该分离在临时存储里为每个宿主生成一次、校验完整渲染、再比较被跟踪的正式产物。未被 gitignore 的生成产物必须被跟踪。可选的忽略宿主缓存不动，临时存储在 `finally` 里清理，生成失败之后也一样。
 
@@ -388,6 +386,8 @@ SKILL.md               (committed, auto-generated sections)
 5. **先搜索再建造**——构建基础设施或陌生模式之前先搜索。三层知识：屡试屡验（第一层）、新近流行（第二层）、第一性原理（第三层）。第一性原理推理揭示传统智慧错误时，agent 点名"尤里卡时刻"并记录。完整 builder 哲学见 `ETHOS.md`。
 
 tier 2+ 技能共享其中大部分文字，所以不在每个 SKILL.md 里重复。`scripts/resolvers/preamble-hoist.ts` 把与技能无关的 preamble 小节按宿主渲染一次到 SKILL.md 旁的 `sections/preamble.md`，SKILL.md 以一段短的"Shared preamble (load first)"指针开场，点名文件的 id（安装根与宿主改写前共享文本的哈希——文本变它就变，跨宿主可重复）；agent 读该文件，除非它自己此前带该 id 的 Read 仍在上下文里，所以一个会话只加载一次、仅携带 id 的文字永远冒充不了它。某小节只有当技能对它的渲染与共享渲染逐字节相同时才搬移。启动命令、点名技能的小节（Question Tuning、Repo Ownership、Search Before Building、Telemetry）与技能专属变体保持内联。tier 1 技能保持短 preamble 内联。
+
+在 Claude Code 上，共享 preamble 与启动命令还会在技能加载时运行。Claude 渲染添加调用 `bin/gstack-skill-load` 的 `!` 命令行（`scripts/resolvers/load-injection.ts`），所以启动输出与共享文件已经在模型读到的技能文字里。该辅助永远退出码 0——加载命令失败会阻止 Claude Code 加载技能；它在 `GSTACK_SKILL_LOAD_TIMEOUT` 秒（默认 15）后中止启动，并在任何东西失败时打印一行、让模型自己去跑启动命令。每个 Claude 技能的 `allowed-tools` 点名该辅助，所以它也在 plan 模式下运行。Read 指针与启动围栏保留为回退，其他每个宿主只保留指令文字。/plan-eng-review 与 /plan-design-review 只提前加载共享文件，其启动命令仍在各自的范围问题之后跑。
 
 ### 为什么提交在库、而不是运行时生成？
 
@@ -406,7 +406,7 @@ tier 2+ 技能共享其中大部分文字，所以不在每个 SKILL.md 里重�
 |------|------|------|-------|
 | 1——静态校验 | 解析 SKILL.md 里的每条 `$B` 命令并对照注册表校验；钉住 Aside 契约句子与渲染包装器的选项映射 | 免费 | <2s |
 | 2——经 `claude -p` 的 E2E | 拉起真实 Claude 会话，逐技能运行，检查错误 | ~$3.85 | ~20min |
-| 3——LLM 评审 | 默认 `claude-fable-5-1` 按清晰/完整/可行动打分 | ~$0.15 | ~30s |
+| 3——LLM 评审 | 默认 `claude-fable-5-2` 按清晰/完整/可行动打分 | ~$0.15 | ~30s |
 
 第 1 层每次 `bun run test` 都跑。第 2+3 层在 `EVALS=1` 之后。思路：免费抓住 95% 的问题，LLM 只用于判断题。
 
@@ -514,7 +514,7 @@ jq '.tests[] | select(.exit_reason == "timeout") | .last_tool_call' ~/.gstack/pr
 |------|------|------|-------|
 | 1——静态校验 | 对照注册表解析 `$B` 命令、Aside 契约钉、渲染包装器钉、可观测性单测 | 免费 | <5s |
 | 2——经 `claude -p` 的 E2E | 拉起真实 Claude 会话，逐技能运行，扫错误 | ~$3.85 | ~20min |
-| 3——LLM 评审 | 默认 `claude-fable-5-1` 按清晰/完整/可行动打分 | ~$0.15 | ~30s |
+| 3——LLM 评审 | 默认 `claude-fable-5-2` 按清晰/完整/可行动打分 | ~$0.15 | ~30s |
 
 第 1 层每次 `bun run test` 都跑。第 2+3 层在 `EVALS=1` 之后。思路：免费抓住 95% 的问题，LLM 只用于判断题与集成测试。
 
@@ -529,3 +529,5 @@ jq '.tests[] | select(.exit_reason == "timeout") | .last_tool_call' ~/.gstack/pr
 - **没有多用户支持**。每工作区一个服务器、一个用户。令牌认证是纵深防御，不是多租户。
 - **没有万能会话恢复**。OS 级 cookie 导入支持 macOS、Linux 与 DPAPI 兼容的 Windows 格式，不是每种加密方案或站点认证状态。Windows 原生提取资格核实前保持禁用，Chrome 的受保护默认目录不被绕过。
 - **没有 iframe 自动发现**。`$B frame` 支持跨 frame 交互（CSS 选择器、@ref、`--name`、`--url` 匹配），但 ref 系统不在 `snapshot` 期间自动爬 iframe。你必须先显式进入某个 frame 上下文。
+
+
