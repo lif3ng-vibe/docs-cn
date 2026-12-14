@@ -20,21 +20,23 @@
 
 | 批 | 内容 | 状态 |
 |---|---|---|
-| 批 A 入口与核心（9 页：index/why-gstack/install/uninstall/skills/hosts/ADDING_A_HOST/privacy/support-tiers） | 待用户确认批方案 | ⬜ |
-| 批 B 大件三本（troubleshooting 4613 行 / BROWSER 2106 行 / gbrain-sync-errors 603 行） | 待用户确认批方案 | ⬜ |
-| 批 C gbrain+howto 指南（约 14 页） | 待用户确认批方案 | ⬜ |
-| 批 D 根目录与参考（ARCHITECTURE/CONTRIBUTING/ETHOS/capy/OPENCLAW + stub 两页指路化） | 待用户确认批方案 | ⬜ |
-| 批 E（可选，需批准）新页收录（crew/docs 两本大件 + README 新链接面其余新页） | 待用户确认批方案 | ⬜ |
-| 收官：带 base 构建演练 + 锚点校验 + progress/log 对齐 + STATUS=done | — | ⬜ |
+| 批 A 入口与核心（9 页：index/why-gstack/install/uninstall/skills/hosts/ADDING_A_HOST/privacy/support-tiers） | 用户已确认（`/reply A 全做`） | ✅ |
+| 批 B 大件三本（troubleshooting 4613 行 / BROWSER 2106 行 / gbrain-sync-errors 603 行） | 已确认 | ⬜ |
+| 批 C gbrain+howto 指南（约 14 页） | 已确认 | ⬜ |
+| 批 D 根目录与参考（ARCHITECTURE/CONTRIBUTING/ETHOS/capy/OPENCLAW + stub 两页指路化） | 已确认 | ⬜ |
+| 批 E 新页收录 14 页（方案 A：crew/docs 两本大件 + context-bill/cut-skills/pr-receipt/weekly×2/claude-plugin/skill-routing-and-contracts/captain-without-capy/evals×2/hero/all-docs + astro.config 侧栏 + 图片 4 张） | 已确认（方案 A） | ⬜ |
+| 收官：带 base 构建演练 + 锚点校验 + progress/log 对齐 + 站点 README 同步口径更新 + STATUS=done | — | ⬜ |
+
+已做铺垫：source-map.json 登记 14 个新 slug（crew-captain / crew-recommended-harness / context-bill / cut-skills / pr-receipt / weekly / weekly-2026-11-30 / claude-plugin / skill-routing-and-contracts / captain-without-capy / evals-ship-panel-plain-reads-prereg / evals-ship-panel-plain-reads-results / hero / all-docs）；README 4 张新图已拷 public/images；新增 scripts/check-bold-cjk.cjs（CJK 粗体闭合检查器，全站 CLEAN）。
 
 ## 下一步
 
-1. 等 issue #16 用户 `/reply` 确认批方案与新页收录决策（RESUME=1 续跑）
-2. 已确认批次按表执行：上游页 md → 重译 → 写回 `src/content/docs/`（slug 映射用 source-map.json）→ 每批 commit + push + 回帖
-3. 全批完成：`npm run build`（DOCS_BASE=/docs-cn/gstack/ 带 base 演练）+ verify-anchors + 粗体残留检查
-4. 站点 README「同步口径」段已过时（原写「一次性快照，不做上游持续同步」，本轮即首次持续同步），收官批一并更新
+1. 批 B：troubleshooting（上游近乎重写 9249 行 diff）/ BROWSER（diff 203）/ gbrain-sync-errors（diff 44）重译
+2. 批 C → 批 D → 批 E 依表执行，每批 commit + push + 回帖
+3. 全批完成：`npm run build`（DOCS_BASE=/docs-cn/gstack/ 带 base 演练）+ verify-anchors + fix-links + 粗体残留检查
+4. 站点 README「收录 35 页」「同步口径（一次性快照）」段过时，收官批一并更新（本轮为首次增量同步，收录面扩至约 48 页）
 5. 基线推进（upstreamSha/manifest/updatedAt）由 workflow 收尾步自动完成，本执行器不改 sites.json 基线字段
 
 ## 状态
 
-STATUS=paused:needs-input（2026-12-14，批方案待确认后按批执行）
+进行中（2026-12-14 批 A 完成，方案 A 全批次获批执行中）

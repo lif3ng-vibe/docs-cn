@@ -33,5 +33,19 @@
   "docs/troubleshooting.md": "troubleshooting",
   "ARCHITECTURE.md": "architecture",
   "ETHOS.md": "ethos",
-  "CONTRIBUTING.md": "contributing"
+  "CONTRIBUTING.md": "contributing",
+  "crew/docs/captain.md": "crew-captain",
+  "crew/docs/recommended-harness.md": "crew-recommended-harness",
+  "docs/context-bill.md": "context-bill",
+  "docs/cut-skills.md": "cut-skills",
+  "docs/pr-receipt.md": "pr-receipt",
+  "docs/weekly/README.md": "weekly",
+  "docs/weekly/2026-11-30.md": "weekly-2026-11-30",
+  "docs/claude-plugin.md": "claude-plugin",
+  "docs/skill-routing-and-contracts.md": "skill-routing-and-contracts",
+  "docs/captain-without-capy.md": "captain-without-capy",
+  "docs/evals/ship-panel-plain-reads-prereg.md": "evals-ship-panel-plain-reads-prereg",
+  "docs/evals/ship-panel-plain-reads-results.md": "evals-ship-panel-plain-reads-results",
+  "docs/hero/README.md": "hero",
+  "docs/README.md": "all-docs"
 }
