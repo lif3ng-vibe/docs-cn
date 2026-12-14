@@ -570,10 +570,10 @@
     "meta": {
       "pages": "35 页",
       "stack": "Starlight 自建站（上游无文档站工程；base-links 顶层 rehype 免 sed）",
-      "snap": "main@eaf1701 2026-11-06",
-      "translatedAt": "2026-11-06",
-      "updatedAt": "2026-11-06",
-      "upstreamSha": "eaf1701"
+      "snap": "2026-12-14",
+      "translatedAt": "2026-12-14",
+      "updatedAt": "2026-12-14",
+      "upstreamSha": "17733d9af6ab1573c7a3ce3f0c37c544d60638dc"
     }
   },
   {
