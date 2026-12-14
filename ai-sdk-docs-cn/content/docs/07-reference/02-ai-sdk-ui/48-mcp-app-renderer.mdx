@@ -1,22 +1,18 @@
 ---
-title: experimental_MCPAppRenderer
+title: MCPAppRenderer
 description: 使用 @ai-sdk/react 渲染 MCP Apps 的 API 参考。
 ---
 
-# `experimental_MCPAppRenderer`
+# `MCPAppRenderer`
 
-<Note type="warning">
-  `experimental_MCPAppRenderer` 为实验性功能，未来版本中可能会发生变化。
-</Note>
-
-`experimental_MCPAppRenderer` 为 AI SDK 的工具 UI 片段渲染 MCP App。它会检测工具片段上的 MCP App 元数据，加载应用资源，在沙盒代理 iframe 中渲染应用，并在 iframe 与宿主应用之间桥接 MCP Apps 的 JSON-RPC 消息。
+`MCPAppRenderer` 为 AI SDK 的工具 UI 片段渲染 MCP App。它会检测工具片段上的 MCP App 元数据，加载应用资源，在沙盒代理 iframe 中渲染应用，并在 iframe 与宿主应用之间桥接 MCP Apps 的 JSON-RPC 消息。
 
 对于没有 MCP App 元数据的工具片段，组件会渲染 `fallback`。
 
 ## 导入
 
 <Snippet
-  text={`import { experimental_MCPAppRenderer as MCPAppRenderer } from "@ai-sdk/react"`}
+  text={`import { MCPAppRenderer } from "@ai-sdk/react"`}
   prompt={false}
 />
 
@@ -26,7 +22,7 @@ description: 使用 @ai-sdk/react 渲染 MCP Apps 的 API 参考。
 'use client';
 
 import {
-  experimental_MCPAppRenderer as MCPAppRenderer,
+  MCPAppRenderer,
   type MCPAppBridgeHandlers,
   type MCPAppMetadata,
   type MCPAppResource,
@@ -197,7 +193,7 @@ export function MessagePart({ part }: { part: unknown }) {
 
 ## 桥接处理器
 
-`experimental_MCPAppRenderer` 使用这些处理器响应 iframe 请求。在生产环境中，由服务器支持的处理器应在调用 MCP 服务器之前校验授权与 MCP Apps 工具可见性。
+`MCPAppRenderer` 使用这些处理器响应 iframe 请求。在生产环境中，由服务器支持的处理器应在调用 MCP 服务器之前校验授权与 MCP Apps 工具可见性。
 
 <PropertiesTable
   content={[

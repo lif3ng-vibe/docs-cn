@@ -12,7 +12,7 @@ description: experimental_useRealtime Hook 的 API 参考。
 创建浏览器端的实时（realtime）会话，用于与实时提供商模型进行双向音频与文本对话。
 
 该 Hook 支持基于 token 的提供商 WebSocket、应用自有的 WebSocket
-中继，以及在模型声明支持时的可选 WebRTC。它提供采集与播放的控制，外加基于轮次的文本输入
+中继、可选的 WebRTC，以及在模型声明支持时的提供商自有传输。它提供采集与播放的控制，外加受支持的基于轮次的文本输入
 与工具输出。基于轮次的对话消息使用 `UIMessage[]`；持续的
 转写片段则保留在 `session` 中。
 
@@ -81,8 +81,11 @@ function LiveConversation() {
 }
 ```
 
-当前的持续浏览器运行时支持 JSON/PCM16 WebSocket 中继媒体
-配置。仅凭持续对话语义并不能保证支持所有
+当前的持续浏览器运行时支持 JSON/PCM16 WebSocket 媒体
+配置，可以通过应用中继（`api.websocket`），或者对于声明了
+`client-secret-websocket` 连接的模型，使用短期 token（`api.token`）直连提供商。AI Gateway Live 模型支持 token 流程；参见
+[AI Gateway Live 模型](/providers/ai-sdk-providers/ai-gateway#live-models)。
+仅凭持续对话语义并不能保证支持所有
 编解码器或传输方式。拥有自有音频管线的应用可以使用底层
 提供商来支持其他受支持的编解码器。OpenAI 特有的设置
 位于 `providerOptions.openai` 下并使用 camelCase 字段；提供商会将它们转换为
@@ -182,11 +185,30 @@ WebRTC 通过 SDP 协商音频，因此请省略固定的音频格式以及仅�
 
 ## 生命周期与失败处理
 
+### 提供商自有会话
+
+对于 [Mistral 语音智能体](/providers/ai-sdk-providers/mistral#realtime-voice-agents)，
+请使用 `api: { provider: '/api/mistral-realtime' }`。Mistral 提供商会在内部处理 LiveKit。
+该 Hook 会对该端点调用 `POST` 来创建会话，并调用
+`DELETE ?sessionId=...` 来关闭会话。服务端使用其 API
+密钥调用 `mistral.experimental_realtime.createSession()` 与 `closeSession()`。
+请将模型、语音（voice）、指令（instructions）与允许的设置保留在服务端。
+
+`connect()` 会启动麦克风采集与远端音频播放。Mistral
+转写会填充 `messages`；音频经由提供商的 LiveKit
+传输。请 await `close()` 以完成服务端清理。`disconnect()` 与
+组件卸载会释放本地媒体并启动清理，而不等待其完成。客户端工具
+使用 `onToolCall` 和 `addToolOutput`。文本、手动音频缓冲与响应
+命令不受支持。完整的路由与
+客户端示例请参阅提供商指南。
+
+### 共享生命周期
+
 请将 `status === 'connected'` 作为就绪信号；`connect()` 并不保证
 等待提供商就绪。运行时启动错误会通过
 `onError` 和 `status` 上报；旧有的 resolve 后再上报的行为保持不变。
 
-`close()` 会停止本地采集与提交，然后持续排空事件，直到提供商
+对于持续 Live 会话，`close()` 会停止本地采集与提交，然后持续排空事件，直到提供商
 确认最终用量或关闭截止时间到期。关闭命令发送失败
 时会采用较短的已接受事件排空流程，而不会等待一条未发出命令的
 确认。请读取 `session.finalization`：close promise 兑现本身并不能
@@ -238,9 +260,9 @@ Hook 控制方法在多次渲染与提供商事件之间保持稳定的标识。
     },
     {
       name: 'api',
-      type: '{ token: string } | { websocket: string; protocols?: string[] } | { session: string }',
+      type: '{ token: string } | { websocket: string; protocols?: string[] } | { session: string } | { provider: string }',
       description:
-        '选择一种受支持的连接机制：token setup、WebSocket 中继或 WebRTC SDP 端点。对话语义与连接能力相互独立。',
+        '选择一种受支持的连接机制：token setup、WebSocket 中继、WebRTC SDP 端点或由提供商管理的会话端点。对话语义与连接能力相互独立。',
       properties: [
         {
           type: 'Object',
@@ -258,6 +280,13 @@ Hook 控制方法在多次渲染与提供商事件之间保持稳定的标识。
               isOptional: true,
               description:
                 '应用侧 WebRTC setup 端点。接受 JSON { sdp, sessionConfig } 并返回 JSON { sdp, sessionId }。',
+            },
+            {
+              name: 'provider',
+              type: 'string',
+              isOptional: true,
+              description:
+                '提供商自有传输的应用端点。Mistral 使用 POST 创建会话，并使用带 sessionId 查询参数的 DELETE 关闭会话。',
             },
             {
               name: 'websocket',
@@ -390,19 +419,19 @@ Hook 控制方法在多次渲染与提供商事件之间保持稳定的标识。
       name: 'connect',
       type: '(options?: { stream?: MediaStream; capture?: boolean }) => Promise<void>',
       description:
-        '启动所选的连接。持续浏览器会话默认会获取麦克风音频；capture: false 可选择退出。传入的 Live 流仍归调用方所有。零参数重载仍可作为事件处理函数使用。',
+        '启动所选的连接。持续 Live 与 Mistral 会话默认会获取麦克风音频；capture: false 可选择退出。在这些路径上传入的音轨仍归调用方所有。零参数重载仍可作为事件处理函数使用。',
     },
     {
       name: 'close',
       type: '(options?: { eventId?: string }) => Promise<void>',
       description:
-        '停止采集/提交，并在受支持时等待有界的优雅完结。请检查 session.finalization 以获得确认；不支持确认关闭的模型会立即断开。',
+        '停止采集/提交，并在受支持时等待有界的优雅完结。提供商自有传输会等待会话清理完成。对于 Live，请检查 session.finalization 以确认用量；不支持确认关闭的模型会立即断开。',
     },
     {
       name: 'disconnect',
       type: '() => void',
       description:
-        '立即释放传输与自有媒体。除非已收到终止性提供商事件，否则最新用量会保留为未确认状态。',
+        '立即释放传输与自有媒体。提供商自有传输会启动服务端清理，但不等待其完成。除非已收到终止性提供商事件，否则最新用量会保留为未确认状态。',
     },
     {
       name: 'addToolOutput',

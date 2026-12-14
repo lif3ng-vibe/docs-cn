@@ -6,11 +6,13 @@ Listing Events | 列出事件 | 列出事件
 Parameters | 参数 | 参数
 Returns | 返回值 | 返回值
 Managed Subscriptions | 托管订阅 | 托管订阅
-Adapter Contract | 适配器契约 | 适配器契约
+Using an Adapter Helper | 使用适配器辅助函数 | 使用适配器辅助函数
+Implementing an Adapter Helper | 实现适配器辅助函数 | 实现适配器辅助函数
+Managed Operations Contract | 托管操作契约 | 托管操作契约
 Configuration and Types | 配置与类型 | 配置与类型
 Subscribing to Events | 订阅事件 | 订阅事件
 `client.experimental_events.subscribe(options)` | `client.experimental_events.subscribe(options)` | clientexperimental_eventssubscribeoptions
-Parameters | \u53c2\u6570 | u53c2u6570
+Parameters | 参数 | 参数
 Returns | 返回值 | 返回值
 Refreshing a Subscription | 刷新订阅 | 刷新订阅
 `client.experimental_events.refresh(options)` | `client.experimental_events.refresh(options)` | clientexperimental_eventsrefreshoptions

@@ -101,6 +101,13 @@ console.log(result.text);
         '控制工具发送给提供商的顺序。列表可以是不完整的。未列在 `toolOrder` 中的工具会在已列出的工具之后发送，并按字母顺序排序。工具名称仅限工具集的字符串键。',
     },
     {
+      name: 'toolCallConcurrency',
+      type: 'number',
+      isOptional: true,
+      description:
+        '在一个智能体步骤中，SDK 并发执行工具调用的最大数量。设为 `1` 可按模型生成的顺序依次执行各次调用。必须是正整数。默认情况下，所有工具调用都会并发执行。',
+    },
+    {
       name: 'toolApproval',
       type: 'ToolApprovalConfiguration<TOOLS, RUNTIME_CONTEXT>',
       isOptional: true,
@@ -302,7 +309,7 @@ console.log(result.text);
       type: 'GenerateTextOnStepStartCallback',
       isOptional: true,
       description:
-        '在一个步骤（LLM 调用）开始、尚未调用提供商时调用的回调。每个步骤代表一次单独的 LLM 调用。若在 `generate()` 或 `stream()` 中也指定了该回调，则两个回调都会被调用（构造函数中的先执行）。',
+        '在一个步骤开始、尚未调用提供商时调用的回调。每个步骤包含一次模型生成及其关联的本地工具执行；提供商重试仍发生在同一个步骤内。若在 `generate()` 或 `stream()` 中也指定了该回调，则两个回调都会被调用（构造函数中的先执行）。',
       properties: [
         {
           type: 'GenerateTextStepStartEvent',
@@ -509,6 +516,34 @@ console.log(result.text);
         '在每个智能体步骤（LLM/工具调用）完成后调用的回调。若在 `generate()` 或 `stream()` 中也指定了该回调，则两个回调都会被调用（构造函数中的先执行）。',
     },
     {
+      name: 'onStepError',
+      type: '(event: GenerateTextStepErrorEvent) => Promise<void> | void',
+      isOptional: true,
+      description:
+        "当一个已开始的智能体步骤在产生步骤结果之前失败时调用的回调，例如提供商调用抛出异常或被拒绝（reject），或者模型流在没有输出的情况下结束。此类步骤不会调用 `onStepEnd`。提供商的 `error` 分块不会使步骤失败：该步骤仍会以 `onStepEnd` 和 `finishReason: 'error'` 结束。事件包含失败步骤的 `onStepStart` 事件的全部属性，外加 `error`。在 `generate()` 中，中止与超时也会在此结束该步骤；在 `stream()` 中，它们则改由 `onAbort` 结束步骤。仅在构造函数中可用。",
+    },
+    {
+      name: 'onWarning',
+      type: '(options: { warnings: Warning[]; provider?: string; model?: string }) => void',
+      isOptional: true,
+      description:
+        '接收智能体调用警告的回调，例如不支持的设置、已弃用的提示词部分，或达到默认步数限制。设置该回调后，这些警告不会再发送到全局警告日志器（`AI_SDK_LOG_WARNINGS`）。仅在构造函数中可用。',
+    },
+    {
+      name: 'onError',
+      type: '(event: { error: unknown }) => Promise<void> | void',
+      isOptional: true,
+      description:
+        '发生错误时调用的回调。对 `stream()` 而言，它接收流中的错误；对 `generate()` 而言，它在错误被抛出之前接收该错误。中止与超时不会被上报。未设置时，`stream()` 会将错误记录到控制台。仅在构造函数中可用。',
+    },
+    {
+      name: 'onAbort',
+      type: '(event: GenerateTextAbortEvent) => Promise<void> | void',
+      isOptional: true,
+      description:
+        '当 `stream()` 被中止或超时时调用的回调。会收到中止发生前已完成的步骤以及中止原因。`generate()` 不会调用它：被中止或超时的 `generate()` 调用会以 reject 结束，其步骤以 `onStepError` 结束。仅在构造函数中可用。',
+    },
+    {
       name: 'onStepFinish',
       type: 'GenerateTextOnStepFinishCallback',
       isOptional: true,
@@ -573,7 +608,7 @@ console.log(result.text);
       type: 'DownloadFunction | undefined',
       isOptional: true,
       description:
-        '实验性：自定义下载函数，用于为工具或模型获取文件/URL。默认情况下，如果模型不支持给定媒体类型的 URL，则会下载文件。',
+        '实验性：自定义下载函数，用于为工具或模型获取文件/URL。默认情况下，如果模型不支持给定媒体类型的 URL，则会下载文件。使用 `ai` 中的 `createDownload({ fetch, maxBytes })` 可以在自定义 fetch 传输或大小限制下保持默认行为。对于不可信的 URL，请参阅[安全 URL 获取](/docs/advanced/secure-url-fetching#core-file-downloads)。',
     },
     {
       name: 'maxOutputTokens',
@@ -683,6 +718,12 @@ console.log(result.text);
       description:
         '智能体标识符（如果在构造函数中提供了的话）。',
     },
+    {
+      name: 'settings',
+      type: 'Readonly<ToolLoopAgentSettings>',
+      description:
+        '智能体创建时所用的设置，例如 `model`、`instructions` 与 `stopWhen`。只读。',
+    },
   ]}
 />
 
@@ -722,7 +763,7 @@ const result = await agent.generate({
       type: 'number | { totalMs?: number; stepMs?: number; firstChunkMs?: number; chunkMs?: number }',
       isOptional: true,
       description:
-        '以毫秒为单位的超时。可以指定为数字，也可以指定为包含 totalMs、stepMs、firstChunkMs 和/或 chunkMs 属性的对象。firstChunkMs 与 chunkMs 对 generate() 无效；它们仅在流式模式下生效，由 stream() 强制执行。可与 abortSignal 一起使用。',
+        '以毫秒为单位的超时。可以指定为数字，也可以指定为包含 totalMs、stepMs、firstChunkMs 和/或 chunkMs 属性的对象。stepMs 限制每个完整步骤，包括模型生成、重试与本地工具执行。firstChunkMs 与 chunkMs 对 generate() 无效；它们仅在流式模式下生效，由 stream() 强制执行。可与 abortSignal 一起使用。',
     },
     {
       name: 'experimental_sandbox',
@@ -730,6 +771,13 @@ const result = await agent.generate({
       isOptional: true,
       description:
         '实验性沙箱环境，会透传给 `prepareStep`、工具描述函数与工具执行。工具可以在其描述函数选项和执行选项中访问它。',
+    },
+    {
+      name: 'experimental_steering',
+      type: 'Experimental_Steering',
+      isOptional: true,
+      description:
+        "使用 `experimental_createSteering()` 创建的实验性引导（steering）对象。通过 `steering.steer()` 发送的消息会在下一个步骤边界处——即当前步骤及其工具调用完成之后——作为用户消息加入。向 `steer()` 传入 `{ interrupt: true }` 可以取消一个尚未产生任何输出的模型调用，并在同一步骤中携带该消息重新发起调用。通过 `steering.queue()` 发送的消息会等待模型完成当前任务后加入，每个任务加入一条。等待中的消息会让循环再进行一个步骤，除非满足某个停止条件。`steer()` 与 `queue()` 会以 `{ type: 'delivered', id, message, stepNumber }` 或 `{ type: 'not-delivered', id, message, reason }` resolve。参见[引导](/docs/agents/loop-control#steering)。",
     },
     {
       name: 'options',
@@ -750,7 +798,7 @@ const result = await agent.generate({
       type: 'GenerateTextOnStepStartCallback',
       isOptional: true,
       description:
-        '在一个步骤（LLM 调用）开始、尚未调用提供商时调用的回调。若在构造函数中也指定了该回调，则两个回调都会被调用（构造函数中的先执行）。',
+        '在一个步骤开始、尚未调用提供商时调用的回调。若在构造函数中也指定了该回调，则两个回调都会被调用（构造函数中的先执行）。',
     },
     {
       name: 'onToolExecutionStart',
@@ -838,7 +886,7 @@ for await (const chunk of stream.textStream) {
       type: 'number | { totalMs?: number; stepMs?: number; firstChunkMs?: number; chunkMs?: number }',
       isOptional: true,
       description:
-        '以毫秒为单位的超时。可以指定为数字，也可以指定为包含 totalMs、stepMs、firstChunkMs 和/或 chunkMs 属性的对象。firstChunkMs 限制每个模型调用步骤中等待首个含内容输出的时间。chunkMs 限制后续含内容输出块之间的间隔。可与 abortSignal 一起使用。',
+        '以毫秒为单位的超时。可以指定为数字，也可以指定为包含 totalMs、stepMs、firstChunkMs 和/或 chunkMs 属性的对象。stepMs 限制每个完整步骤，包括模型生成、重试与本地工具执行。firstChunkMs 限制每个模型调用步骤中等待首个含内容输出的时间。chunkMs 从首个有意义的模型输出开始计时，并限制后续有意义模型输出块之间的间隔。两个输出计时器都会在模型响应结束时停止，并在每次重试或后续模型调用时重新计时；它们不包含重试退避与本地工具执行的时间。工具结果（包括初步结果）不会重置它们。由提供商执行的工具仍包含在模型响应之内。可与 abortSignal 一起使用。',
     },
     {
       name: 'experimental_sandbox',
@@ -846,6 +894,13 @@ for await (const chunk of stream.textStream) {
       isOptional: true,
       description:
         '实验性沙箱环境，会透传给 `prepareStep`、工具描述函数与工具执行。工具可以在其描述函数选项和执行选项中访问它。',
+    },
+    {
+      name: 'experimental_steering',
+      type: 'Experimental_Steering',
+      isOptional: true,
+      description:
+        "使用 `experimental_createSteering()` 创建的实验性引导（steering）对象。通过 `steering.steer()` 发送的消息会在下一个步骤边界处——即当前步骤及其工具调用完成之后——作为用户消息加入。向 `steer()` 传入 `{ interrupt: true }` 可以取消一个尚未产生任何输出的模型调用，并在同一步骤中携带该消息重新发起调用。通过 `steering.queue()` 发送的消息会等待模型完成当前任务后加入，每个任务加入一条。等待中的消息会让循环再进行一个步骤，除非满足某个停止条件。`steer()` 与 `queue()` 会以 `{ type: 'delivered', id, message, stepNumber }` 或 `{ type: 'not-delivered', id, message, reason }` resolve。参见[引导](/docs/agents/loop-control#steering)。",
     },
     {
       name: 'options',
@@ -873,7 +928,7 @@ for await (const chunk of stream.textStream) {
       type: 'GenerateTextOnStepStartCallback',
       isOptional: true,
       description:
-        '在一个步骤（LLM 调用）开始、尚未调用提供商时调用的回调。若在构造函数中也指定了该回调，则两个回调都会被调用（构造函数中的先执行）。',
+        '在一个步骤开始、尚未调用提供商时调用的回调。若在构造函数中也指定了该回调，则两个回调都会被调用（构造函数中的先执行）。',
     },
     {
       name: 'onToolExecutionStart',

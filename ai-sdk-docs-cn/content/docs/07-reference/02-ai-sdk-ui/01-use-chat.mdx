@@ -68,6 +68,13 @@ description: useChat Hook 的 API 参考。
               description: '聊天请求的 API 端点。',
             },
             {
+              name: 'resumeStreamIsReplay',
+              type: 'boolean',
+              isOptional: true,
+              description:
+                '默认为 true。在恢复后的首个 start 分块上重置被中断的响应，并根据重放（replay）重建它。对于只发送同一响应剩余分块的端点，请设为 false。',
+            },
+            {
               name: 'credentials',
               type: 'RequestCredentials',
               isOptional: true,
@@ -229,7 +236,7 @@ description: useChat Hook 的 API 参考。
       type: 'string',
       isOptional: true,
       description:
-        '聊天的唯一标识符。如果未提供，将随机生成一个。',
+        '聊天的唯一标识符。如果未提供，将在首次访问时随机生成一个——包括发送消息或恢复流时。',
     },
     {
       name: 'messages',
@@ -271,6 +278,13 @@ description: useChat Hook 的 API 参考。
         '如果提供了该函数，当流结束或添加了工具调用时会调用它，以判断是否应重新提交当前消息。对于常见场景，你可以使用 lastAssistantMessageIsCompleteWithToolCalls 辅助函数。',
     },
     {
+      name: 'experimental_queue',
+      type: 'boolean',
+      isOptional: true,
+      description:
+        '实验性。设为 true 时，在响应进行中、或助手正在等待工具结果或审批期间发送的消息会被加入队列，并在每次响应结束后逐条发送。停止、发生错误或响应被中断会暂停该队列，直到发送下一条消息。编辑消息或重新生成会清空队列。默认为 false。',
+    },
+    {
       name: 'onFinish',
       type: '(options: OnFinishOptions) => void',
       isOptional: true,
@@ -308,7 +322,7 @@ description: useChat Hook 的 API 参考。
             },
             {
               name: 'finishReason',
-              type: "'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other'",
+              type: "'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'interrupted' | 'other'",
               isOptional: true,
               description:
                 '模型完成响应生成的原因。如果模型未提供结束原因则为 undefined。',
@@ -343,7 +357,7 @@ description: useChat Hook 的 API 参考。
       type: 'boolean',
       isOptional: true,
       description:
-        '是否恢复进行中的聊天生成流。默认为 false。',
+        '是否在挂载时以及网络断开连接后页面重新变为可见时，自动恢复进行中的聊天生成流。默认为 false。',
     },
   ]}
 />
@@ -451,6 +465,23 @@ description: useChat Hook 的 API 参考。
       name: 'clearError',
       type: '() => void',
       description: '清除错误状态。',
+    },
+    {
+      name: 'experimental_queuedMessages',
+      type: 'UIMessage[]',
+      description:
+        '实验性。启用 `experimental_queue` 时等待发送的消息，按将要发送的顺序排列。',
+    },
+    {
+      name: 'experimental_removeQueuedMessage',
+      type: '(id: string) => void',
+      description: '实验性。移除一条排队中的消息，使其不再被发送。',
+    },
+    {
+      name: 'experimental_sendQueuedMessageNow',
+      type: '(id: string) => Promise<void>',
+      description:
+        '实验性。停止进行中的响应，并接下来发送具有给定 id 的排队消息。队列的其余部分会在其后发送。',
     },
     {
       name: 'resumeStream',

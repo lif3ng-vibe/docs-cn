@@ -316,6 +316,29 @@ type DataUIPart<DATA_TYPES extends UIDataTypes> = ValueOf<{
 }>;
 ```
 
+### `SteeringMessageUIPart`
+
+<Note>
+  该部分为实验性（experimental），以
+  `Experimental_SteeringMessageUIPart` 名称导出。
+</Note>
+
+在助手消息生成期间，通过[引导（steering）](/docs/agents/loop-control#steering)添加到本次运行中的用户消息。它被放置在接收到它的那个步骤的 `step-start` 部分之前。
+
+```typescript
+type SteeringMessageUIPart = {
+  type: 'steering-message';
+  /**
+   * The id of the steering message.
+   */
+  id: string;
+  /**
+   * The content of the user message.
+   */
+  parts: Array<TextUIPart | FileUIPart>;
+};
+```
+
 ### `StepStartUIPart`
 
 消息中的步骤边界部分。

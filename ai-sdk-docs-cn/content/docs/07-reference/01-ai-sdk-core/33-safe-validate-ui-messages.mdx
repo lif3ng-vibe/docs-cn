@@ -7,6 +7,8 @@ description: safeValidateUIMessages 的 API 参考
 
 `safeValidateUIMessages` 是一个异步函数，其校验 UI 消息的方式与 [`validateUIMessages`](/docs/reference/ai-sdk-core/validate-ui-messages) 相同，但它不抛出异常，而是返回一个带有 `success` 键、以及 `data` 或 `error` 的对象。
 
+结构校验会在消息数组和部分（part）数组中遇到第一个无效元素时停止，并在返回的错误中保留其路径。
+
 ## 基本用法
 
 不使用自定义 schema 的简单校验：

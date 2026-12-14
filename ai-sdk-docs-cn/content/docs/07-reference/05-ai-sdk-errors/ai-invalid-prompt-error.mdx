@@ -9,24 +9,37 @@ description: 了解如何修复 AI_InvalidPromptError
 
 ## 潜在原因
 
-### UI 消息
+### `prompt` 或 `messages` 中的系统消息
 
-你把 `UIMessage[]` 作为 messages 传给了诸如 `streamText` 这样的函数。
-
-你需要先使用 `convertToModelMessages()` 将其转换为 `ModelMessage[]`。
+为降低提示词注入（prompt injection）的风险，AI SDK 函数会拒绝 `prompt` 或 `messages` 字段中的系统消息。
+请改用 `instructions` 选项传递系统指令：
 
 ```typescript
-import { type UIMessage, generateText, convertToModelMessages } from 'ai';
-
-const messages: UIMessage[] = [
-  /* ... */
-];
+import { generateText } from 'ai';
 
 const result = await generateText({
   // ...
-  messages: await convertToModelMessages(messages),
+  instructions: 'You are a helpful assistant.',
+  messages,
 });
 ```
+
+如果系统消息来自可信来源，你可以使用 `allowSystemInMessages: true` 允许它们。
+
+### 空消息
+
+`messages` 数组（或以数组形式给出的 `prompt`）必须至少包含一条消息。
+
+### 提供商特定的提示词要求
+
+某些提供商在提示词无法以其 API 表达时会抛出此错误，例如助手前缀消息不是最后一条消息时，或者某个部分组合了提供商不支持的选项时。
+错误消息会描述未满足的提供商要求。
+
+<Note>
+  AI SDK 函数不会在运行时校验 `ModelMessage` 对象的形状。如果你的消息来自不可信的来源，请在将其传给
+  AI SDK 函数之前先对其进行校验。参见
+  [`ModelMessage`](/docs/reference/ai-sdk-core/model-message)。
+</Note>
 
 ## 属性
 

@@ -5,9 +5,9 @@ description: 了解如何修复 AI SDK 的 ToolChoiceViolationError
 
 # ToolChoiceViolationError
 
-当 `generateText` 的响应不满足强制的工具选择（tool choice）要求时，会发生此错误。它在 `toolChoice` 设置为 `'required'` 但响应中不包含任何结构化工具调用时抛出，或者在被明确选定的工具未被调用时抛出。
+当 `generateText` 或 `streamText` 的响应不满足强制的工具选择（tool choice）要求时，会发生此错误。它在 `toolChoice` 设置为 `'none'` 但响应中包含工具调用时抛出，在 `'required'` 未产生任何结构化工具调用时抛出，或者在被明确选定的工具未被调用时抛出。对于 `streamText`，该错误会在流中发出。在 `'none'` 生效期间返回的工具调用不会被执行。
 
-此错误不会自动把文本或推理内容解释为可执行的工具调用。你可以检查 `content`，自行实现可选的恢复逻辑，包括在执行任何恢复出的调用之前先进行 schema 校验。
+此错误不会自动把文本或推理内容解释为可执行的工具调用。当允许工具调用时，你可以检查 `content`，自行实现可选的恢复逻辑，包括在执行任何恢复出的调用之前先进行 schema 校验。
 
 ## 属性
 
@@ -25,7 +25,10 @@ description: 了解如何修复 AI SDK 的 ToolChoiceViolationError
 ```typescript
 import { ToolChoiceViolationError } from 'ai';
 
-if (ToolChoiceViolationError.isInstance(error)) {
+if (
+  ToolChoiceViolationError.isInstance(error) &&
+  error.toolChoice.type !== 'none'
+) {
   const serializedCall = error.content.find(part => part.type === 'text')?.text;
 
   // Parse and validate serializedCall before treating it as a tool call.

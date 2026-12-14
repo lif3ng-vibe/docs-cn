@@ -27,6 +27,8 @@ for await (const textPart of textStream) {
 
 要查看 `streamText` 的实际用法，请查看[这些示例](#示例)。
 
+对于只需消费一次的输出，可以考虑改用 `streamText` 的[低内存流式传输](/docs/reference/ai-sdk-core/stream-text-low-memory)。它使用相同的执行引擎，只有一个流消费者，并且没有重放缓冲区。普通流式传输避免了文本累积；工具、结构化输出和回调则会保留其契约所要求的内容。
+
 ## 导入
 
 <Snippet text={`import { streamText } from "ai"`} prompt={false} />
@@ -464,14 +466,14 @@ for await (const textPart of textStream) {
       type: 'number',
       isOptional: true,
       description:
-        '最大重试次数。设为 0 可禁用重试。默认值：2。',
+        '最大重试次数。设为 0 可禁用重试。它还会重试响应流在本次尝试产生任何输出之前报告的可重试提供商错误。默认值：2。',
     },
     {
       name: 'streamRetries',
       type: 'number',
       isOptional: true,
       description:
-        '响应流开始后收到的提供商错误事件的最大自动重试次数。重试只会重新运行当前模型步骤，并保留先前已完成的步骤及其工具结果。失败尝试中与工具相关的输出和客户端工具工作会被丢弃；已发出的其他输出无法撤回，但会从恢复后的步骤结果、结构化输出解析、响应消息以及后续模型步骤中排除。最终的请求和响应元数据来自恢复后的尝试。在恢复输出开始之前，未闭合的文本和推理部分会被结束。onStepStart 对逻辑步骤运行一次，onLanguageModelCallStart 对每次尝试运行，onLanguageModelCallEnd 对到达模型调用结束的尝试运行。提供商执行的工具工作无法撤销，可能会重复。设为 0 可禁用自动重试，同时仍允许 onError 请求一次由回调触发的重试。配置了自动重试时，在自动重试用尽后 onError 最多还能再请求一次重试，从而将总恢复调用次数限制在 streamRetries + 1 以内。省略则禁用所有流重试行为，并为现有的 onError 观察者保留增量工具流式传输。默认值：0。',
+        '响应流开始后收到的提供商错误事件的最大自动重试次数。重试只会重新运行当前模型步骤，并保留先前已完成的步骤及其工具结果。失败尝试中与工具相关的输出和客户端工具工作会被丢弃；已发出的其他输出无法撤回，但会从恢复后的步骤结果、结构化输出解析、响应消息以及后续模型步骤中排除。最终的请求和响应元数据来自恢复后的尝试。在恢复输出开始之前，未闭合的文本和推理部分会被结束。每次重试都会以从 2 秒开始的指数退避进行等待，或等待合理的 retry-after-ms 或 retry-after 响应头中指定的延迟。onStepStart 对逻辑步骤运行一次，onLanguageModelCallStart 对每次尝试运行，onLanguageModelCallEnd 对到达模型调用结束的尝试运行。提供商执行的工具工作无法撤销，可能会重复。设为 0 可禁用自动重试，同时仍允许 onError 请求一次由回调触发的重试。配置了自动重试时，在自动重试用尽后 onError 最多还能再请求一次重试，从而将总恢复调用次数限制在 streamRetries + 1 以内。省略则禁用显式的流重试行为，并为现有的 onError 观察者保留增量工具流式传输；在任何输出之前收到的提供商错误仍会通过 `maxRetries` 进行重试。默认值：0。',
     },
     {
       name: 'abortSignal',
@@ -485,7 +487,7 @@ for await (const textPart of textStream) {
       type: 'number | { totalMs?: number; stepMs?: number; firstChunkMs?: number; chunkMs?: number; toolMs?: number; tools?: Partial<Record<`${toolName}Ms`, number>> }',
       isOptional: true,
       description:
-        '以毫秒为单位的超时。可以指定为数字，或指定为包含 totalMs、stepMs、firstChunkMs、chunkMs、toolMs 和/或 tools 属性的对象。totalMs 设置整个调用的总超时。stepMs 设置每个单独步骤（LLM 调用）的超时。firstChunkMs 设置每个步骤内直到第一个包含内容的输出为止的超时；元数据、流开始、空增量、原始块和传输层活动都不满足该超时。chunkMs 设置输出开始后各内容输出块之间的超时；非内容块不会重置它。toolMs 设置所有工具执行的默认超时。tools 使用 {toolName}Ms 模式（例如 weatherMs、slowApiMs）设置按工具的超时覆盖，优先于 toolMs——工具名称会进行类型检查以支持自动补全。如果工具执行超过其超时时间，它会中止并返回 tool-error，让模型可以响应或重试。可与 abortSignal 一起使用。',
+        '以毫秒为单位的超时。可以指定为数字，或指定为包含 totalMs、stepMs、firstChunkMs、chunkMs、toolMs 和/或 tools 属性的对象。totalMs 设置整个调用的总超时。stepMs 设置每个完整步骤的超时，包括模型生成、重试和本地工具执行。firstChunkMs 设置每个步骤内直到第一个包含内容的输出为止的超时；元数据、流开始、空增量、原始块和传输层活动都不满足该超时。chunkMs 从第一个有意义的模型输出开始计时，并限制后续各有意义模型输出块之间的间隔。当模型响应结束时，这两个输出计时器都会停止，并在每次重试或后续模型调用时重新开始计时。本地工具结果（包括初步结果）不会重置它们；本地工具执行不在其范围内。提供商执行的工具仍处于模型响应的范围内。toolMs 设置所有工具执行的默认超时。tools 使用 {toolName}Ms 模式（例如 weatherMs、slowApiMs）设置按工具的超时覆盖，优先于 toolMs——工具名称会进行类型检查以支持自动补全。如果工具执行超过其超时时间，它会中止并返回 tool-error，让模型可以响应或重试。可与 abortSignal 一起使用。',
     },
     {
       name: 'headers',
@@ -621,6 +623,13 @@ for await (const textPart of textStream) {
         '控制工具发送给提供商的顺序。列表可以是部分的。`toolOrder` 中未列出的工具会在已列出的工具之后按字母顺序发送。工具名称仅限工具集的字符串键。',
     },
     {
+      name: 'toolCallConcurrency',
+      type: 'number',
+      isOptional: true,
+      description:
+        'SDK 在一个步骤内并发执行的工具调用的最大数量。设为 `1` 可按模型生成的顺序依次执行调用。必须是正整数。默认情况下，所有工具调用并发执行。',
+    },
+    {
       name: 'toolApproval',
       type: 'ToolApprovalConfiguration<TOOLS, RUNTIME_CONTEXT>',
       isOptional: true,
@@ -699,6 +708,13 @@ for await (const textPart of textStream) {
                       type: 'Array<ModelMessage>',
                       description:
                         '当前步骤将发送给模型的消息。如果 prepareStep 返回消息覆盖，这些消息会延续到后续步骤。',
+                    },
+                    {
+                      name: 'experimental_steeringMessages',
+                      type: 'Array<UserModelMessage> | undefined',
+                      isOptional: true,
+                      description:
+                        '通过 `experimental_steering` 发送并为当前步骤添加到 `messages` 中的用户消息。该步骤未收到引导消息（steering message）时为 undefined。`messages` 已经包含它们。如果你返回的 `messages` 覆盖是基于其他字段重建的，请把它们连同 `steps` 中之前步骤的引导消息一起加回去。',
                     },
                     {
                       name: 'runtimeContext',
@@ -888,11 +904,18 @@ for await (const textPart of textStream) {
         '透传给 `prepareStep`、工具描述函数和工具执行的实验性沙盒环境。工具可以从其描述函数选项和执行选项中访问它。',
     },
     {
-      name: 'experimental_download',
-      type: '(requestedDownloads: Array<{ url: URL; isUrlSupportedByModel: boolean }>) => Promise<Array<null | { data: Uint8Array; mediaType?: string }>>',
+      name: 'experimental_steering',
+      type: 'Experimental_Steering',
       isOptional: true,
       description:
-        '自定义下载函数，用于控制在提示词中出现 URL 时如何获取。默认情况下，如果模型不支持给定媒体类型的 URL，文件会被下载。实验性功能。返回 null 可将 URL 直接传给模型（在支持时），或返回带有 data 和媒体类型的已下载内容。',
+        "使用 `experimental_createSteering()` 创建的实验性引导（steering）对象。通过 `steering.steer()` 发送的消息会在下一个步骤边界（当前步骤及其工具调用完成之后）作为用户消息加入。向 `steer()` 传入 `{ interrupt: true }` 可取消一个尚未产生任何输出的模型调用，并在同一步骤中带上该消息重新发起调用。通过 `steering.queue()` 发送的消息会等待模型完成当前任务，并按每个任务加入一条。等待中的消息会让循环再多进行一个步骤，除非满足了停止条件。`steer()` 和 `queue()` 会以 `{ type: 'delivered', id, message, stepNumber }` 或 `{ type: 'not-delivered', id, message, reason }` 完成。请参阅[引导](/docs/agents/loop-control#steering)。",
+    },
+    {
+      name: 'experimental_download',
+      type: '(requestedDownloads: Array<{ url: URL; isUrlSupportedByModel: boolean; abortSignal?: AbortSignal }>) => Promise<Array<null | { data: Uint8Array; mediaType?: string }>>',
+      isOptional: true,
+      description:
+        '自定义下载函数，用于控制在提示词中出现 URL 时如何获取。默认情况下，如果模型不支持给定媒体类型的 URL，文件会被下载。使用 `ai` 中的 `createDownload({ fetch, maxBytes })` 可以在保留默认行为的同时，改用自定义 fetch 传输（例如 Node.js 上的 `guarded-fetch`）或设置大小限制。实验性功能。返回 null 可将 URL 直接传给模型（在支持时），或返回带有 data 和媒体类型的已下载内容。',
     },
     {
       name: 'include',
@@ -1003,7 +1026,7 @@ for await (const textPart of textStream) {
               name: 'chunk',
               type: 'TextStreamPart<TOOLS>',
               description:
-                '流部分。与 `stream` 是同一个联合类型，包括 `start`、`start-step`、`text-start`、`text-delta`、`text-end`、`reasoning-start`、`reasoning-delta`、`reasoning-end`、`custom`、`source`、`file`、`reasoning-file`、`tool-call`、`tool-input-start`、`tool-input-delta`、`tool-input-end`、`tool-result`、`tool-error`、`tool-output-denied`、`tool-approval-request`、`tool-approval-response`、`finish-step`、`finish`、`abort`、`error` 和 `raw`。',
+                '流部分。与 `stream` 是同一个联合类型，包括 `start`、`steering-message`、`start-step`、`text-start`、`text-delta`、`text-end`、`reasoning-start`、`reasoning-delta`、`reasoning-end`、`custom`、`source`、`file`、`reasoning-file`、`tool-call`、`tool-input-start`、`tool-input-delta`、`tool-input-end`、`tool-result`、`tool-error`、`tool-output-denied`、`tool-approval-request`、`tool-approval-response`、`finish-step`、`finish`、`abort`、`error`、`raw` 和 `ping`。',
               properties: [
                 {
                   type: 'TextStreamPart',
@@ -1112,6 +1135,13 @@ for await (const textPart of textStream) {
                       type: "'tool-input-start'",
                       description:
                         '表示流式工具输入的开始。',
+                    },
+                    {
+                      name: 'inputEncoding',
+                      type: "'json' | 'text'",
+                      isOptional: true,
+                      description:
+                        '后续 tool-input-delta 事件的编码。省略时默认为 json。文本增量包含原始字符串输入，例如 OpenAI 自定义工具的代码或 HTML。',
                     },
                     {
                       name: 'id',
@@ -1389,7 +1419,7 @@ for await (const textPart of textStream) {
             },
             {
               name: 'finishReason',
-              type: '"stop" | "length" | "content-filter" | "tool-calls" | "error" | "other"',
+              type: '"stop" | "length" | "content-filter" | "tool-calls" | "error" | "interrupted" | "other"',
               description:
                 '生成结束的统一结束原因（finish reason）。',
             },
@@ -1706,6 +1736,38 @@ for await (const textPart of textStream) {
       ],
     },
     {
+      name: 'onStepError',
+      type: '(event: GenerateTextStepErrorEvent) => Promise<void> | void',
+      isOptional: true,
+      description:
+        "已开始的步骤在产出步骤结果之前失败时调用的回调，即提供商调用抛出异常或拒绝（reject）时，或模型流在没有输出的情况下结束时。此类步骤不会调用 `onStepEnd`。提供商 `error` 块不会使步骤失败：步骤仍会以 `onStepEnd` 和 `finishReason: 'error'` 结束。中止和超时则改为通过 `onAbort` 结束步骤。",
+      properties: [
+        {
+          type: 'GenerateTextStepErrorEvent',
+          parameters: [
+            {
+              name: '...GenerateTextStepStartEvent',
+              type: 'GenerateTextStepStartEvent',
+              description:
+                '失败的步骤的 `onStepStart` 事件的所有属性，例如 `callId`、`stepNumber`、`steps`、`messages`、`runtimeContext` 和 `toolsContext`。',
+            },
+            {
+              name: 'error',
+              type: 'unknown',
+              description: '结束该步骤的错误。',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'onWarning',
+      type: '(options: { warnings: Warning[]; provider?: string; model?: string }) => void',
+      isOptional: true,
+      description:
+        '接收本次调用的警告的回调，例如不支持的设置或已弃用的提示词部分。设置该回调后，警告将不再发送到全局警告记录器（`AI_SDK_LOG_WARNINGS`）。',
+    },
+    {
       name: 'onStepFinish',
       type: 'GenerateTextOnStepFinishCallback<TOOLS>',
       isOptional: true,
@@ -1724,7 +1786,7 @@ for await (const textPart of textStream) {
           parameters: [
             {
               name: 'finishReason',
-              type: '"stop" | "length" | "content-filter" | "tool-calls" | "error" | "other"',
+              type: '"stop" | "length" | "content-filter" | "tool-calls" | "error" | "interrupted" | "other"',
               description:
                 '生成结束的统一结束原因（finish reason）。',
             },
@@ -1733,6 +1795,12 @@ for await (const textPart of textStream) {
               type: 'string | undefined',
               description:
                 '生成结束的原始原因（来自提供商）。',
+            },
+            {
+              name: 'stoppedBy',
+              type: "'model' | 'stop-condition' | 'tool-without-execute' | 'approval' | undefined",
+              description:
+                '生成停止其工具循环的原因。与描述最后一次模型调用的 `finishReason` 不同，它说明是模型、停止条件、没有 `execute` 函数的工具，还是工具审批结束了循环。请参阅[循环控制](/docs/agents/loop-control#why-the-loop-stopped)。',
             },
             {
               name: 'output',
@@ -2263,7 +2331,7 @@ for await (const textPart of textStream) {
       type: '(event: GenerateTextStepStartEvent) => PromiseLike<void> | void',
       isOptional: true,
       description:
-        '步骤（LLM 调用）开始时、在调用提供商之前调用的回调。回调中抛出的错误会被静默捕获，不会中断生成流程。',
+        '步骤开始时、在调用提供商之前调用的回调。回调中抛出的错误会被静默捕获，不会中断生成流程。',
       properties: [
         {
           type: 'GenerateTextStepStartEvent',
@@ -2648,19 +2716,25 @@ for await (const textPart of textStream) {
       name: 'content',
       type: 'Promise<Array<ContentPart<TOOLS>>>',
       description:
-        '所有步骤中生成的内容。自动消费流。',
+        '所有步骤中生成的内容。文本部分可以包含一个可选的 citations 数组，即支持该文本的引用。自动消费流。',
     },
     {
       name: 'finishReason',
-      type: "PromiseLike<'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other'>",
+      type: "PromiseLike<'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'interrupted' | 'other'>",
       description:
-        '生成结束的原因。自动消费流。',
+        '生成结束的原因。在没有提供商完成信号的情况下干净结束的流可以报告 "interrupted"。部分输出会被保留；仅中断本身不会发出错误。没有产生任何输出也没有 finish 块的流仍会以 NoOutputGeneratedError 拒绝。OpenAI 兼容实现保留其现有的错误行为。自动消费流。',
     },
     {
       name: 'rawFinishReason',
       type: 'PromiseLike<string | undefined>',
       description:
         '生成结束的原始原因（来自提供商）。',
+    },
+    {
+      name: 'stoppedBy',
+      type: "PromiseLike<'model' | 'stop-condition' | 'tool-without-execute' | 'approval' | undefined>",
+      description:
+        '生成停止其工具循环的原因。与描述最后一次模型调用的 `finishReason` 不同，它说明是模型、停止条件、没有 `execute` 函数的工具，还是工具审批结束了循环。请参阅[循环控制](/docs/agents/loop-control#why-the-loop-stopped)。与 `finishReason` 一样，当流被中止时它会拒绝。自动消费流。',
     },
     {
       name: 'usage',
@@ -2957,6 +3031,13 @@ for await (const textPart of textStream) {
           type: 'LanguageModelRequestMetadata',
           parameters: [
             {
+              name: 'url',
+              type: 'string',
+              isOptional: true,
+              description:
+                '提供商报告的 HTTP 源（origin），不包含 URL 凭据、路径、查询或片段。不可用时为未设置。',
+            },
+            {
               name: 'messages',
               type: 'Array<ModelMessage>',
               isOptional: true,
@@ -3143,7 +3224,7 @@ for await (const textPart of textStream) {
             },
             {
               name: 'finishReason',
-              type: "'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other'",
+              type: "'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'interrupted' | 'other'",
               description: '模型完成文本生成的原因。',
             },
             {
@@ -3249,6 +3330,13 @@ for await (const textPart of textStream) {
                   type: 'RequestMetadata',
                   parameters: [
                     {
+                      name: 'url',
+                      type: 'string',
+                      isOptional: true,
+                      description:
+                        '提供商报告的 HTTP 源（origin），不包含 URL 凭据、路径、查询或片段。',
+                    },
+                    {
                       name: 'messages',
                       type: 'Array<ModelMessage>',
                       isOptional: true,
@@ -3328,6 +3416,13 @@ for await (const textPart of textStream) {
               description:
                 '来自提供商的可选元数据。外层键是提供商名称，内层值是元数据。具体细节取决于提供商。',
             },
+            {
+              name: 'experimental_steeringMessages',
+              type: 'Array<UserModelMessage> | undefined',
+              isOptional: true,
+              description:
+                '通过 `experimental_steering` 发送并添加到此步骤输入中的用户消息。该步骤未收到引导消息时为 undefined。',
+            },
           ],
         },
       ],
@@ -3350,6 +3445,27 @@ for await (const textPart of textStream) {
       description:
         '包含所有事件（包括文本增量、工具调用、工具结果和错误）的流。格式良好的流中提供商失败会以 StreamProviderError 实例的形式在错误部分中发出。既可用作 AsyncIterable，也可用作 ReadableStream。只有导致流停止的错误（例如网络错误）才会被抛出。',
       properties: [
+        {
+          type: 'TextStreamPingPart',
+          parameters: [
+            {
+              name: 'type',
+              type: "'ping'",
+              description:
+                '提供商的临时心跳（heartbeat）。它不包含任何生成内容，不会重置模型输出超时，并且在文本流和 UI 消息流中会被省略。提供商可能要求显式启用（opt-in）。',
+            },
+          ],
+        },
+        {
+          type: 'TextStreamTextEndPart',
+          description: '文本块的结束，包括支持该文本块的可选引用（citations）。',
+          parameters: [
+            { name: 'type', type: "'text-end'", description: '事件类型。' },
+            { name: 'id', type: 'string', description: '文本块的 ID。' },
+            { name: 'citations', type: 'Array<Citation>', isOptional: true, description: '支持此文本块的引用。每个引用包含一个 URL 或文档来源、此文本块中可选的 startIndex/endIndex 偏移量，以及来自源内容的可选 citedText 片段。' },
+            { name: 'providerMetadata', type: 'ProviderMetadata', isOptional: true, description: '额外的提供商元数据，包括原始批注（annotation）。' },
+          ],
+        },
         {
           type: 'TextStreamPart',
           description: '来自 ContentPart<TOOLS> 的文本内容部分',
@@ -3604,6 +3720,33 @@ for await (const textPart of textStream) {
           parameters: [
             {
               name: 'type',
+              type: "'steering-message'",
+              description:
+                '实验性。通过 `experimental_steering` 添加到本次运行中的用户消息。它会在接收到该消息的步骤的 `start-step` 部分之前流式发出。',
+            },
+            {
+              name: 'id',
+              type: 'string',
+              description: '引导消息的 id。',
+            },
+            {
+              name: 'message',
+              type: 'UserModelMessage',
+              description: '添加到本次运行中的用户消息。',
+            },
+            {
+              name: 'stepNumber',
+              type: 'number',
+              description:
+                '其模型调用接收到该消息的步骤的编号。',
+            },
+          ],
+        },
+        {
+          type: 'TextStreamPart',
+          parameters: [
+            {
+              name: 'type',
               type: "'start-step'",
               description: '表示流中新步骤的开始。',
             },
@@ -3616,6 +3759,13 @@ for await (const textPart of textStream) {
                 {
                   type: 'LanguageModelRequestMetadata',
                   parameters: [
+                    {
+                      name: 'url',
+                      type: 'string',
+                      isOptional: true,
+                      description:
+                        '提供商报告的 HTTP 源（origin），不包含 URL 凭据、路径、查询或片段。不可用时为未设置。',
+                    },
                     {
                       name: 'messages',
                       type: 'Array<ModelMessage>',
@@ -3841,7 +3991,7 @@ for await (const textPart of textStream) {
             },
             {
               name: 'finishReason',
-              type: "'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other'",
+              type: "'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'interrupted' | 'other'",
               description: '模型完成文本生成的原因。',
             },
             {
@@ -3879,7 +4029,7 @@ for await (const textPart of textStream) {
             },
             {
               name: 'finishReason',
-              type: "'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other'",
+              type: "'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'interrupted' | 'other'",
               description: '模型完成文本生成的原因。',
             },
             {
@@ -3887,6 +4037,12 @@ for await (const textPart of textStream) {
               type: 'string | undefined',
               description:
                 '生成结束的原始原因（来自提供商）。',
+            },
+            {
+              name: 'stoppedBy',
+              type: "'model' | 'stop-condition' | 'tool-without-execute' | 'approval' | undefined",
+              description:
+                '生成停止其工具循环的原因。请参阅[循环控制](/docs/agents/loop-control#why-the-loop-stopped)。',
             },
             {
               name: 'totalUsage',
@@ -4116,7 +4272,7 @@ for await (const textPart of textStream) {
               type: 'boolean',
               isOptional: true,
               description:
-                '将推理部分发送给客户端。默认为 false。',
+                '将推理部分发送给客户端。默认为 true。',
             },
             {
               name: 'sendSources',
@@ -4144,7 +4300,14 @@ for await (const textPart of textStream) {
               type: '(error: unknown) => string',
               isOptional: true,
               description:
-                '处理错误（例如用于记录日志）。返回要包含在数据流中的错误消息。默认为 () => "An error occurred."。标记为 providerExecuted: true 的工具执行错误会绕过此回调：字符串原样透传，其他值会被 JSON 序列化，以便为模型消息往返和 harness 运行时错误消息保留提供商错误数据。流错误和无效工具调用仍会使用此回调。',
+                '处理错误（例如用于记录日志）。返回要包含在数据流中的错误消息。默认为 () => "An error occurred."。处理流错误。当 redactToolErrors 启用时（提供了此回调时默认启用），也会处理失败的工具调用（工具执行错误和无效工具调用）。标记为 providerExecuted: true 的工具执行错误会绕过此回调：字符串原样透传，其他值会被 JSON 序列化，以便为模型消息往返和 harness 运行时错误消息保留提供商错误数据。提供商执行工具的无效工具调用始终使用此回调。',
+            },
+            {
+              name: 'redactToolErrors',
+              type: 'boolean',
+              isOptional: true,
+              description:
+                '用 onError 的结果替换失败的工具调用（工具执行错误和无效工具调用）的错误文本。默认情况下，客户端收到的错误文本与模型相同，因为 UI 消息会在下一次请求时发回给模型，而不同的文本会改变消息历史。提供 onError 时默认为 true，否则为 false。',
             },
             {
               name: 'consumeSseStream',

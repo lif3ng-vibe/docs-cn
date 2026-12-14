@@ -7,6 +7,13 @@ description: pruneMessages 的 API 参考。
 
 `pruneMessages` 函数用于修剪或过滤 `ModelMessage` 对象数组。它可用于精简消息上下文（以节省 token）、移除中间推理内容，或在发送给 LLM 之前裁剪工具调用与空消息。
 
+<Note>
+  OpenAI Responses 模型在其前文上下文被编辑后，可能会丢弃推理项（reasoning
+  item）。因此，修剪较早的历史可能会增加推理工作量。同时请保留承载位置化配置
+  更新的空系统消息；`emptyMessages: 'remove'` 会将其移除。参见
+  [跨轮次保留推理](/providers/ai-sdk-providers/openai#preserving-reasoning-across-turns)。
+</Note>
+
 ```ts filename="app/api/chat/route.ts"
 import {
   createUIMessageStreamResponse,

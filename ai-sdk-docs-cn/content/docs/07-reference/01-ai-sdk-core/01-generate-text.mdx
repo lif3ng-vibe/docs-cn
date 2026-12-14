@@ -477,7 +477,7 @@ console.log(text);
       type: 'number | { totalMs?: number; stepMs?: number; toolMs?: number; tools?: Partial<Record<`${toolName}Ms`, number>> }',
       isOptional: true,
       description:
-        '超时时间（毫秒）。可以指定为数字，或指定为包含 totalMs、stepMs、toolMs 和/或 tools 属性的对象。totalMs 设置整个调用的总超时。stepMs 设置每个步骤（LLM 调用）的超时。toolMs 设置所有工具执行的默认超时。tools 按 {toolName}Ms 模式（例如 weatherMs、slowApiMs）设置各工具的超时覆盖，优先于 toolMs——工具名称会进行类型检查以支持自动补全。如果某个工具超出其超时时间，它会被中止并返回工具错误（tool-error），以便模型做出响应或重试。可与 abortSignal 一起使用。',
+        '超时时间（毫秒）。可以指定为数字，或指定为包含 totalMs、stepMs、toolMs 和/或 tools 属性的对象。totalMs 设置整个调用的总超时。stepMs 设置每个完整步骤的超时，包括模型生成、重试和本地工具执行。toolMs 设置所有工具执行的默认超时。tools 按 {toolName}Ms 模式（例如 weatherMs、slowApiMs）设置各工具的超时覆盖，优先于 toolMs——工具名称会进行类型检查以支持自动补全。如果某个工具超出其超时时间，它会被中止并返回工具错误（tool-error），以便模型做出响应或重试。可与 abortSignal 一起使用。',
     },
     {
       name: 'headers',
@@ -570,6 +570,13 @@ console.log(text);
         '控制工具发送给提供商的顺序。列表可以不完整。未在 `toolOrder` 中列出的工具会在已列出的工具之后按字母顺序发送。工具名称限制为工具集的字符串键。',
     },
     {
+      name: 'toolCallConcurrency',
+      type: 'number',
+      isOptional: true,
+      description:
+        '一个步骤内 SDK 并发执行的工具调用的最大数量。设为 `1` 可按模型生成的顺序依次执行调用。必须是正整数。默认情况下，所有工具调用并发执行。',
+    },
+    {
       name: 'toolApproval',
       type: 'ToolApprovalConfiguration<TOOLS, RUNTIME_CONTEXT>',
       isOptional: true,
@@ -648,6 +655,13 @@ console.log(text);
                       type: 'Array<ModelMessage>',
                       description:
                         '当前步骤将发送给模型的消息。如果 prepareStep 返回消息覆盖，这些消息会延续到后续步骤。',
+                    },
+                    {
+                      name: 'experimental_steeringMessages',
+                      type: 'Array<UserModelMessage> | undefined',
+                      isOptional: true,
+                      description:
+                        '通过 `experimental_steering` 发送并为当前步骤添加到 `messages` 中的用户消息。该步骤未收到引导消息（steering messages）时为 undefined。`messages` 中已经包含它们。如果你返回的 `messages` 覆盖是由其他字段重新构建的，请把它们连同 `steps` 中先前步骤的引导消息一起加回去。',
                     },
                     {
                       name: 'runtimeContext',
@@ -837,11 +851,18 @@ console.log(text);
         '透传给 `prepareStep`、工具描述函数和工具执行的实验性沙箱环境。工具可以从其描述函数选项和执行选项中访问它。',
     },
     {
-      name: 'experimental_download',
-      type: '(requestedDownloads: Array<{ url: URL; isUrlSupportedByModel: boolean }>) => Promise<Array<null | { data: Uint8Array; mediaType?: string }>>',
+      name: 'experimental_steering',
+      type: 'Experimental_Steering',
       isOptional: true,
       description:
-        '自定义下载函数，用于控制提示词中出现 URL 时的获取方式。默认情况下，如果模型不支持给定媒体类型的 URL，则会下载文件。实验性功能。返回 null 可将 URL 直接传给模型（在受支持时），或返回带有 data 与媒体类型的已下载内容。',
+        "使用 `experimental_createSteering()` 创建的实验性引导（steering）对象。通过 `steering.steer()` 发送的消息会在下一个步骤边界（当前步骤及其工具调用完成之后）作为用户消息加入。向 `steer()` 传入 `{ interrupt: true }` 可取消一个尚未产生任何输出的模型调用，并在同一步骤中带上该消息重新发起调用。通过 `steering.queue()` 发送的消息会等待模型完成当前任务，并按每个任务加入一条。等待中的消息会让循环再多进行一个步骤，除非满足了停止条件。`steer()` 和 `queue()` 会以 `{ type: 'delivered', id, message, stepNumber }` 或 `{ type: 'not-delivered', id, message, reason }` 完成。请参阅[引导](/docs/agents/loop-control#steering)。",
+    },
+    {
+      name: 'experimental_download',
+      type: '(requestedDownloads: Array<{ url: URL; isUrlSupportedByModel: boolean; abortSignal?: AbortSignal }>) => Promise<Array<null | { data: Uint8Array; mediaType?: string }>>',
+      isOptional: true,
+      description:
+        '自定义下载函数，用于控制提示词中出现 URL 时的获取方式。默认情况下，如果模型不支持给定媒体类型的 URL，则会下载文件。使用 `ai` 中的 `createDownload({ fetch, maxBytes })` 可以在保留默认行为的同时自定义 fetch 传输（例如 Node.js 上的 `guarded-fetch`）或大小限制。实验性功能。返回 null 可将 URL 直接传给模型（在受支持时），或返回带有 data 与媒体类型的已下载内容。',
     },
     {
       name: 'include',
@@ -1249,11 +1270,16 @@ console.log(text);
       type: '(event: GenerateTextStepStartEvent) => PromiseLike<void> | void',
       isOptional: true,
       description:
-        '在步骤（LLM 调用）开始时、调用提供商之前调用的回调。此回调中抛出的错误会被静默捕获，不会中断生成流程。',
+        '在步骤开始时、调用提供商之前调用的回调。此回调中抛出的错误会被静默捕获，不会中断生成流程。',
       properties: [
         {
           type: 'GenerateTextStepStartEvent',
           parameters: [
+            {
+              name: 'callId',
+              type: 'string',
+              description: '此次生成调用的唯一标识符。',
+            },
             {
               name: 'stepNumber',
               type: 'number',
@@ -1317,38 +1343,10 @@ console.log(text);
                 '此步骤的额外提供商特定选项。',
             },
             {
-              name: 'timeout',
-              type: 'number | { totalMs?: number; stepMs?: number; chunkMs?: number } | undefined',
-              description:
-                '生成的超时配置。可以是数字（毫秒）或包含 totalMs、stepMs、chunkMs 的对象。',
-            },
-            {
-              name: 'headers',
-              type: 'Record<string, string | undefined> | undefined',
-              description: '随请求一起发送的额外 HTTP 请求头。',
-            },
-            {
-              name: 'stopWhen',
-              type: 'StopCondition<TOOLS> | Array<StopCondition<TOOLS>> | undefined',
-              description:
-                '停止生成的条件。条件为数组时，满足任一条件即可停止。',
-            },
-            {
               name: 'output',
               type: 'OUTPUT | undefined',
               description:
                 '结构化输出的输出规范（如果已配置）。',
-            },
-            {
-              name: 'abortSignal',
-              type: 'AbortSignal | undefined',
-              description: '用于取消操作的中止信号。',
-            },
-            {
-              name: 'include',
-              type: '{ requestBody?: boolean; requestMessages?: boolean; responseBody?: boolean } | undefined',
-              description:
-                '控制步骤结果中包含哪些数据的设置。',
             },
             {
               name: 'runtimeContext',
@@ -1726,7 +1724,7 @@ console.log(text);
             },
             {
               name: 'finishReason',
-              type: '"stop" | "length" | "content-filter" | "tool-calls" | "error" | "other"',
+              type: '"stop" | "length" | "content-filter" | "tool-calls" | "error" | "interrupted" | "other"',
               description: '生成结束的统一原因。',
             },
             {
@@ -1908,6 +1906,13 @@ console.log(text);
                   type: 'LanguageModelRequestMetadata',
                   parameters: [
                     {
+                      name: 'url',
+                      type: 'string',
+                      isOptional: true,
+                      description:
+                        '提供商报告的 HTTP 源（origin），不含 URL 凭据、路径、查询或片段。不可用时未设置。',
+                    },
+                    {
                       name: 'messages',
                       type: 'Array<ModelMessage>',
                       isOptional: true,
@@ -1991,6 +1996,38 @@ console.log(text);
       ],
     },
     {
+      name: 'onStepError',
+      type: '(event: GenerateTextStepErrorEvent) => Promise<void> | void',
+      isOptional: true,
+      description:
+        '当已开始的步骤在产生步骤结果之前失败时调用的回调，即提供商调用抛出异常或被拒绝，或者调用被中止或超时时。此类步骤不会调用 `onStepEnd`。对于中止和超时，`error` 是相应的中止或超时错误，或是以其为 `cause` 的提供商错误。',
+      properties: [
+        {
+          type: 'GenerateTextStepErrorEvent',
+          parameters: [
+            {
+              name: '...GenerateTextStepStartEvent',
+              type: 'GenerateTextStepStartEvent',
+              description:
+                '失败步骤的 `onStepStart` 事件的所有属性，例如 `callId`、`stepNumber`、`steps`、`messages`、`runtimeContext` 和 `toolsContext`。',
+            },
+            {
+              name: 'error',
+              type: 'unknown',
+              description: '结束该步骤的错误。',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'onWarning',
+      type: '(options: { warnings: Warning[]; provider?: string; model?: string }) => void',
+      isOptional: true,
+      description:
+        '接收此次调用警告的回调，例如不支持的设置或已弃用的提示词部分。设置该回调后，警告将不再发送给全局警告记录器（`AI_SDK_LOG_WARNINGS`）。',
+    },
+    {
       name: 'onStepFinish',
       type: 'GenerateTextOnStepFinishCallback<TOOLS>',
       isOptional: true,
@@ -2020,7 +2057,7 @@ console.log(text);
             },
             {
               name: 'finishReason',
-              type: '"stop" | "length" | "content-filter" | "tool-calls" | "error" | "other"',
+              type: '"stop" | "length" | "content-filter" | "tool-calls" | "error" | "interrupted" | "other"',
               description: '生成结束的统一原因。',
             },
             {
@@ -2028,6 +2065,12 @@ console.log(text);
               type: 'string | undefined',
               description:
                 '生成结束的原始原因（来自提供商）。',
+            },
+            {
+              name: 'stoppedBy',
+              type: "'model' | 'stop-condition' | 'tool-without-execute' | 'approval' | undefined",
+              description:
+                '生成停止其工具循环的原因。与描述最后一次模型调用的 `finishReason` 不同，它说明是模型、停止条件、没有 `execute` 函数的工具，还是工具审批结束了循环。请参阅[循环控制](/docs/agents/loop-control#why-the-loop-stopped)。',
             },
             {
               name: 'usage',
@@ -2155,7 +2198,8 @@ console.log(text);
             {
               name: 'content',
               type: 'Array<ContentPart<TOOLS>>',
-              description: '所有步骤中生成的内容。',
+              description:
+                '所有步骤中生成的内容。文本部分可以包含一个可选的 citations 数组，即支持该文本的引用；参见生成文本指南中的"来源与引用"（Sources and Citations）。',
             },
             {
               name: 'providerMetadata',
@@ -2338,6 +2382,13 @@ console.log(text);
                   type: 'LanguageModelRequestMetadata',
                   parameters: [
                     {
+                      name: 'url',
+                      type: 'string',
+                      isOptional: true,
+                      description:
+                        '提供商报告的 HTTP 源（origin），不含 URL 凭据、路径、查询或片段。不可用时未设置。',
+                    },
+                    {
                       name: 'messages',
                       type: 'Array<ModelMessage>',
                       isOptional: true,
@@ -2455,7 +2506,8 @@ console.log(text);
     {
       name: 'content',
       type: 'Array<ContentPart<TOOLS>>',
-      description: '所有步骤中生成的内容。',
+      description:
+        '所有步骤中生成的内容。文本部分可以包含一个可选的 citations 数组，即支持该文本的引用；参见生成文本指南中的"来源与引用"（Sources and Citations）。',
     },
     {
       name: 'text',
@@ -2623,7 +2675,7 @@ console.log(text);
     },
     {
       name: 'finishReason',
-      type: "'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other'",
+      type: "'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'interrupted' | 'other'",
       description: '模型完成文本生成的原因。',
     },
     {
@@ -2631,6 +2683,12 @@ console.log(text);
       type: 'string | undefined',
       description:
         '生成结束的原始原因（来自提供商）。',
+    },
+    {
+      name: 'stoppedBy',
+      type: "'model' | 'stop-condition' | 'tool-without-execute' | 'approval' | undefined",
+      description:
+        '生成停止其工具循环的原因。与描述最后一次模型调用的 `finishReason` 不同，它说明是模型、停止条件、没有 `execute` 函数的工具，还是工具审批结束了循环。请参阅[循环控制](/docs/agents/loop-control#why-the-loop-stopped)。`generateText` 和 `ToolLoopAgent` 总是会设置该值。',
     },
     {
       name: 'usage',
@@ -2761,6 +2819,13 @@ console.log(text);
         {
           type: 'LanguageModelRequestMetadata',
           parameters: [
+            {
+              name: 'url',
+              type: 'string',
+              isOptional: true,
+              description:
+                '提供商报告的 HTTP 源（origin），不含 URL 凭据、路径、查询或片段。不可用时未设置。',
+            },
             {
               name: 'messages',
               type: 'Array<ModelMessage>',
@@ -3028,7 +3093,7 @@ console.log(text);
             },
             {
               name: 'finishReason',
-              type: "'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'other'",
+              type: "'stop' | 'length' | 'content-filter' | 'tool-calls' | 'error' | 'interrupted' | 'other'",
               description: '生成结束的原因。',
             },
             {
@@ -3143,6 +3208,13 @@ console.log(text);
                   type: 'LanguageModelRequestMetadata',
                   parameters: [
                     {
+                      name: 'url',
+                      type: 'string',
+                      isOptional: true,
+                      description:
+                        '提供商报告的 HTTP 源（origin），不含 URL 凭据、路径、查询或片段。不可用时未设置。',
+                    },
+                    {
                       name: 'messages',
                       type: 'Array<ModelMessage>',
                       isOptional: true,
@@ -3214,6 +3286,13 @@ console.log(text);
               type: 'ProviderMetadata | undefined',
               description:
                 '额外的提供商特定元数据。它们从提供商透传给 AI SDK，使提供商特定的结果能够完全封装在提供商内部。',
+            },
+            {
+              name: 'experimental_steeringMessages',
+              type: 'Array<UserModelMessage> | undefined',
+              isOptional: true,
+              description:
+                '通过 `experimental_steering` 发送并添加到此步骤输入中的用户消息。该步骤未收到引导消息时为 undefined。',
             },
           ],
         },

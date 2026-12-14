@@ -38,7 +38,15 @@ console.log(transcript);
     {
       name: 'audio',
       type: 'DataContent (string | Uint8Array | ArrayBuffer | Buffer) | URL',
-      description: '用于生成转写文本的音频文件。',
+      description:
+        '用于生成转写文本的音频文件。HTTP(S) URL 会直接发送给原生支持 URL 的模型，除非提供了自定义下载函数；其他模型会在本地下载音频。',
+    },
+    {
+      name: 'timestampGranularities',
+      type: "Array<'word' | 'segment'>",
+      isOptional: true,
+      description:
+        '要请求的词级（word）和分段级（segment）时间戳。由 OpenAI、Azure Speech、Vertex Gemini 和 xAI 适配器支持。显式的提供商选项优先；如果请求的时间戳不可用，这些适配器会发出警告。AI Gateway 会警告它不转发此选项；请改用提供商选项或直接的提供商模型。省略此选项以保留提供商默认值。空数组表示不请求额外的时间戳细节，但不会抑制默认返回的时间戳。',
     },
     {
       name: 'providerOptions',
@@ -76,7 +84,7 @@ console.log(transcript);
       type: '(options: { url: URL; abortSignal?: AbortSignal }) => Promise<{ data: Uint8Array; mediaType: string | undefined }>',
       isOptional: true,
       description:
-        '用于从 URL 获取音频的自定义下载函数。可使用 `ai` 中的 `createDownload()` 创建带自定义大小限制的下载函数，例如 `createDownload({ maxBytes: 50 * 1024 * 1024 })`。默认：内置下载，限制 2 GiB。',
+        '用于从 URL 获取音频的自定义下载函数。提供此选项会强制本地下载，即使模型原生支持 URL。可使用 `ai` 中的 `createDownload()` 创建带自定义大小限制的下载函数（例如 `createDownload({ maxBytes: 50 * 1024 * 1024 })`），或使用 fetch 传输（例如在 Node.js 上对不受信任的 URL 使用 `createDownload({ fetch })` 搭配 `guarded-fetch`）。默认：在支持时进行原生 URL 转写，否则使用内置下载，限制 2 GiB。',
     },
   ]}
 />
@@ -95,6 +103,13 @@ console.log(transcript);
       type: 'Array<{ text: string; startSecond: number; endSecond: number }>',
       description:
         '转写分段数组，每段包含一部分转写文本及其开始和结束时间（秒）。',
+    },
+    {
+      name: 'words',
+      type: 'Array<{ text: string; startSecond: number; endSecond: number }>',
+      isOptional: true,
+      description:
+        '适配器提供时的词级（word-level）时间戳，包括默认返回的时间戳。不可用时为 undefined。既有的 segments 行为保持不变：某些提供商也会把词级时间戳放入 segments。',
     },
     {
       name: 'language',

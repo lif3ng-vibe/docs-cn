@@ -10,12 +10,12 @@ Returns | 返回值 | 返回值
 `stream()` | `stream()` | stream
 Returns | 返回值 | 返回值
 `repairToolCall` in a workflow | `repairToolCall` 在工作流中 | repairtoolcall-在工作流中
-`experimental_transform` in a workflow | `experimental_transform` 在工作流中 | experimental_transform-在工作流中
 Utilities | 工具函数 | 工具函数
 `createModelCallToUIChunkTransform(options?)` | `createModelCallToUIChunkTransform(options?)` | createmodelcalltouichunktransformoptions
-`toUIMessageChunk()` | `toUIMessageChunk()` | touimessagechunk
+`toUIMessageChunk(part, options?)` | `toUIMessageChunk(part, options?)` | touimessagechunkpart-options
 Types | 类型 | 类型
 `ActiveTools` | `ActiveTools` | activetools
+`WorkflowAgentTimeoutConfiguration` | `WorkflowAgentTimeoutConfiguration` | workflowagenttimeoutconfiguration
 `InferWorkflowAgentUIMessage` | `InferWorkflowAgentUIMessage` | inferworkflowagentuimessage
 `InferWorkflowAgentTools` | `InferWorkflowAgentTools` | inferworkflowagenttools
 Examples | 示例 | 示例

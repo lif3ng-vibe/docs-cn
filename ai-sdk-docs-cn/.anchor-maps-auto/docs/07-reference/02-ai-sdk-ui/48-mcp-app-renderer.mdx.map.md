@@ -1,5 +1,5 @@
-experimental_MCPAppRenderer | experimental_MCPAppRenderer | experimental_mcpapprenderer
-`experimental_MCPAppRenderer` | `experimental_MCPAppRenderer` | experimental_mcpapprenderer
+MCPAppRenderer | MCPAppRenderer | mcpapprenderer
+`MCPAppRenderer` | `MCPAppRenderer` | mcpapprenderer
 Import | 导入 | 导入
 Example | 示例 | 示例
 Props | 属性 | 属性

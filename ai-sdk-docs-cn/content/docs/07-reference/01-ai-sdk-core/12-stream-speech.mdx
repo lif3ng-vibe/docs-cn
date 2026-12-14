@@ -1,0 +1,190 @@
+---
+title: experimental_streamSpeech
+description: experimental_streamSpeech 的 API 参考。
+---
+
+# `experimental_streamSpeech()`
+
+<Note type="warning">
+  `experimental_streamSpeech` 为实验性功能。
+</Note>
+
+使用支持流式的语音生成（speech）模型，从文本、或从文本增量（text delta）与文本部分
+（text part）组成的数组或流，流式生成语音音频。
+
+```ts
+import { experimental_streamSpeech as streamSpeech } from 'ai';
+import { elevenLabs } from '@ai-sdk/elevenlabs';
+
+const result = streamSpeech({
+  model: elevenLabs.speech('eleven_flash_v2_5'),
+  text: 'Hello, world!',
+});
+
+for await (const chunk of result.audioStream) {
+  // Uint8Array audio bytes
+}
+```
+
+## 导入
+
+<Snippet
+  text={`import { experimental_streamSpeech as streamSpeech } from "ai"`}
+  prompt={false}
+/>
+
+## API 签名
+
+### 参数
+
+<PropertiesTable
+  content={[
+    {
+      name: 'model',
+      type: 'SpeechModel',
+      description:
+        '要使用的语音模型。该模型必须实现实验性流式语音扩展（`Experimental_StreamingSpeechModelV4`）。',
+    },
+    {
+      name: 'text',
+      type: 'string | Iterable<string | Experimental_SpeechTextPart> | AsyncIterable<string | Experimental_SpeechTextPart> | ReadableStream<string | Experimental_SpeechTextPart>',
+      description:
+        "要转换为语音的文本：一个完整字符串，或是由文本增量（例如 `streamText` 的 `textStream`）和/或文本部分 `{ type: 'text', text, voice?, providerOptions? }` 组成的数组、可迭代对象或流。在支持单个流使用多个音色的提供商上，各部分的 `voice` 用于选择该部分的说话人；仅支持单音色的提供商会在某个部分的 `voice` 与调用时指定的 `voice` 不一致时使流出错。流结束即输入结束。",
+    },
+    {
+      name: 'voice',
+      type: 'string',
+      isOptional: true,
+      description: '用于语音生成的音色。',
+    },
+    {
+      name: 'outputFormat',
+      type: '{ type: string; rate?: number }',
+      isOptional: true,
+      description:
+        "输出音频数据块的格式，例如 `{ type: 'audio/pcm', rate: 24000 }` 或 `{ type: 'audio/mpeg' }`。支持的格式取决于提供商。",
+    },
+    {
+      name: 'instructions',
+      type: 'string',
+      isOptional: true,
+      description: '用于语音生成的指令。',
+    },
+    {
+      name: 'speed',
+      type: 'number',
+      isOptional: true,
+      description: '语音生成的语速。',
+    },
+    {
+      name: 'language',
+      type: 'string',
+      isOptional: true,
+      description:
+        '语音生成使用的语言（ISO 639-1 代码），或 "auto"。具体支持情况因提供商而异。',
+    },
+    {
+      name: 'providerOptions',
+      type: 'Record<string, JSONObject>',
+      isOptional: true,
+      description: '额外的提供商特定选项。',
+    },
+    {
+      name: 'abortSignal',
+      type: 'AbortSignal',
+      isOptional: true,
+      description: '用于取消本次调用的可选中止信号。',
+    },
+    {
+      name: 'headers',
+      type: 'Record<string, string>',
+      isOptional: true,
+      description: '额外的 HTTP/WebSocket 请求头（如果提供商支持）。',
+    },
+    {
+      name: 'includeRawChunks',
+      type: 'boolean',
+      isOptional: true,
+      description:
+        '设为 true 时，提供商会以 `raw` 部分的形式在 `fullStream` 中包含原始提供商数据块。',
+    },
+    {
+      name: 'onError',
+      type: '(event: { error: unknown }) => void | PromiseLike<void>',
+      isOptional: true,
+      description:
+        '对提供商报告的每个 `error` 部分调用。默认为 `console.error`。',
+    },
+  ]}
+/>
+
+### 返回值
+
+<PropertiesTable
+  content={[
+    {
+      name: 'audioStream',
+      type: 'AsyncIterableStream<Uint8Array>',
+      description:
+        '按生成顺序排列的音频字节。与 `fullStream` 共享同一个活跃流：在访问任何结果 Promise 之前，两者中只能访问其中一个，且只能访问一次。`error` 部分会被跳过（它们通过 `onError` 报告）；只有语音流本身失败时该流才会出错。',
+    },
+    {
+      name: 'fullStream',
+      type: 'AsyncIterableStream<Experimental_SpeechStreamPart>',
+      description:
+        '单消费者的实时语音流部分流，包含 `audio`（含 `audio: Uint8Array` 与 `audioFormat`）、`raw` 和 `error` 部分。错误部分不是致命的；流会在其之后继续。',
+    },
+    {
+      name: 'usage',
+      type: 'Promise<{ inputCharacters?: number; inputTokens?: number; outputTokens?: number; raw?: JSONObject }>',
+      description: '本次调用的用量信息（如果已知）。',
+    },
+    {
+      name: 'warnings',
+      type: 'Promise<Warning[]>',
+      description:
+        '本次调用的警告，例如不支持的设置。在提供商发出流开始时完成。',
+    },
+    {
+      name: 'responses',
+      type: 'Promise<Array<SpeechModelResponseMetadata>>',
+      description: '响应元数据（时间戳、模型 ID、响应头、响应体）。',
+    },
+    {
+      name: 'providerMetadata',
+      type: 'Promise<Record<string, JSONObject>>',
+      description: '额外的提供商特定元数据。',
+    },
+  ]}
+/>
+
+<Note>
+  结果 Promise 会随着流的消费逐步完成。如果提前取消流（例如通过 `break` 跳出
+  `for await` 循环）或中止本次调用，待完成的结果 Promise 会立即拒绝，并向提供商发出
+  关闭连接的信号。未被读取的流会在背压（backpressure）下停滞，并使提供商调用保持
+  打开。
+</Note>
+
+## 错误
+
+- 当模型不支持流式语音时，会同步抛出 `UnsupportedFunctionalityError`。
+- 当 `text` 不是字符串、可迭代对象、异步可迭代对象或可读流时，会同步抛出
+  `InvalidArgumentError`。
+- 提供商的 `error` 部分不是致命的。它们会出现在 `fullStream` 中，被 `audioStream`
+  跳过，并传递给 `onError`。
+- 如果流在没有音频的情况下结束，结果会以 `NoSpeechGeneratedError` 拒绝，其 `cause`
+  为最后一个提供商错误部分。
+- 如果流在已有音频之后、完成之前停止，结果会以最后一个提供商错误部分或
+  `StreamProviderError` 拒绝。
+- 如果提供商调用失败（例如身份验证错误），结果会以该错误拒绝；取消或中止则以取消或
+  中止原因拒绝。
+
+## 线上格式（实验性）
+
+基于 WebSocket 的流式语音使用 `@ai-sdk/provider-utils` 中定义的实验性
+speech-stream 信封进行序列化（`experimental_parseSpeechStreamClientFrame`、
+`experimental_serializeSpeechStreamPart`、`experimental_parseSpeechStreamPart`）：
+客户端发送一个 `speech-stream.start` TEXT 帧、以 `speech-stream.text-delta` TEXT 帧
+发送输入文本（每帧携带对应文本部分的 `voice` 与 `providerOptions`），最后发送一个
+`speech-stream.text-done` TEXT 帧；服务端的每个 TEXT 帧都是一个 JSON 序列化的语音流
+部分，音频为 base64 编码。AI Gateway 实现了该信封的服务端。
