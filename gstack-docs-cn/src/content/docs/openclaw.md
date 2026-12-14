@@ -105,7 +105,7 @@ OpenClaw 在生成会话时决定使用哪一层级的 gstack 支持：
 
 ### OpenClaw agent 里的方法论技能
 要在 OpenClaw agent 本体里运行 /office-hours、/plan-ceo-review 或 /retro，
-用原生注册（见[安装](#installation)）：它的 `gstack` 路由技能提供各自的
+用原生注册（见[安装](#安装)）：它的 `gstack` 路由技能提供各自的
 当前版本。
 
 gstack 不再在 ClawHub 上发布技能。如果你从那里装过 2026 年 4 月的
@@ -184,7 +184,7 @@ Claude Code 会话里时，用 ACP；该由 OpenClaw agent 亲自做时，用原
 注册技能都注册为一个短条目，告诉 agent 去读该技能在 `gstack/skills/`
 里的完整 `SKILL.md`——那里是每个技能的普通副本，OpenClaw 分页读取
 （`--skills all` 下在 `.gstack-skills/`）。
-安装、验证与移除：[hosts.md](/hosts/#agent-harnesses)。
+安装、验证与移除：[hosts.md](/hosts/#agent-宿主)。
 OpenClaw 里的 agent 会读 gstack 的技能，却几乎从不运行它们的启动命令，
 所以有一个[启动钩子](/hosts/#start-hook)，对新注册默认开启
 （`gstack-harness register openclaw --no-start-hook` 可关掉；升级保留

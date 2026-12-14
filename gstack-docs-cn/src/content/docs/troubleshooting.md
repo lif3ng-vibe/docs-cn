@@ -2367,7 +2367,7 @@ package@version 风格的带 `@` 文件名不是地址，绝不报告：`@` 之�
 
 ## Agent 宿主（gstack-harness）
 
-`bin/gstack-harness` 把 gstack 的技能注册进 gstack 所安装的 agent 宿主（OpenClaw、Hermes、Dot 或其他；QM 暂不可用），并把它写的每个文件记录到 `$GSTACK_STATE_ROOT/harness/<id>.ledger`。每条错误行以错误码和指向本节的链接结尾。各宿主的安装、校验与卸载步骤见 [docs/hosts.md](/hosts/#agent-harnesses)。
+`bin/gstack-harness` 把 gstack 的技能注册进 gstack 所安装的 agent 宿主（OpenClaw、Hermes、Dot 或其他；QM 暂不可用），并把它写的每个文件记录到 `$GSTACK_STATE_ROOT/harness/<id>.ledger`。每条错误行以错误码和指向本节的链接结尾。各宿主的安装、校验与卸载步骤见 [docs/hosts.md](/hosts/#agent-宿主)。
 
 <a id="harness-unknown-target"></a>
 ### `gstack-harness: unknown harness "<name>"` (HARNESS_UNKNOWN_TARGET)
@@ -3265,13 +3265,13 @@ pull_request 作业。
 
 `gstack-uninstall` 会先检查它准备删除的每个文件夹（各宿主的 gstack 安装、全局与项目级、gstack 生成的 Claude 每技能文件夹，以及 `~/.gstack`），再动手删除。其中一个里面的 git checkout 持有无处可寻的工作，于是卸载以退出码 2 停止，什么都没删。变体 `is a git checkout git cannot read`、`has a status git cannot read`、`has a history git cannot read` 与 `has worktrees git cannot list (gstack-uninstall needs git 2.36 or later)` 表示 git 无法证明该 checkout 可以安全删除；最后一种请把 git 升级到 2.36 或更新。
 
-修法：提交并推送该 checkout 的工作，或把 checkout 挪出 `<folder>`。想让锁定的 worktree 一起走就用 `git worktree unlock <path>` 解锁。然后重跑 `gstack-uninstall`。当前仓库 `.gstack-worktrees/` 下的 checkout 有自己的检查，`--force-worktrees` 可放宽；这一条没有覆盖开关。[docs/uninstall.md](/uninstall/#option-1-run-the-uninstall-script)
+修法：提交并推送该 checkout 的工作，或把 checkout 挪出 `<folder>`。想让锁定的 worktree 一起走就用 `git worktree unlock <path>` 解锁。然后重跑 `gstack-uninstall`。当前仓库 `.gstack-worktrees/` 下的 checkout 有自己的检查，`--force-worktrees` 可放宽；这一条没有覆盖开关。[docs/uninstall.md](/uninstall/#方案-1运行卸载脚本)
 
 ### `gstack-uninstall: refusing to delete <folder>: it holds <path>, which this uninstall keeps`
 
 `<folder>` 是卸载本要删除的文件夹（一个 gstack 安装，或当前仓库的 `.gstack/` 或 `.gstack-worktrees/`），而 `<path>` 是本次运行承诺保留的状态：带 `--keep-state` 时是 `~/.gstack`、你的状态根，或当前仓库的 `.gstack/` 或 `.gstack-worktrees/`；不带时是 `GSTACK_STATE_ROOT`、`GSTACK_HOME`、`GSTACK_STATE_DIR` 或 `CLAUDE_PLUGIN_DATA` 选定的状态根，此时该行以 `(selected by <VAR>)` 结尾。常见原因是在 gstack checkout 自身内部运行 `gstack-uninstall --keep-state`，或状态根被挪进了仓库的 `.gstack/` 或 `.gstack-worktrees/`。
 
-修法：带 `--keep-state` 重跑；在 `<folder>` 之外运行 `gstack-uninstall`（例如 `cd ~ && ~/.claude/skills/gstack/bin/gstack-uninstall --keep-state`）；或先把 `<path>` 挪出 `<folder>`。[docs/uninstall.md](/uninstall/#option-1-run-the-uninstall-script)
+修法：带 `--keep-state` 重跑；在 `<folder>` 之外运行 `gstack-uninstall`（例如 `cd ~ && ~/.claude/skills/gstack/bin/gstack-uninstall --keep-state`）；或先把 `<path>` 挪出 `<folder>`。[docs/uninstall.md](/uninstall/#方案-1运行卸载脚本)
 
 ---
 

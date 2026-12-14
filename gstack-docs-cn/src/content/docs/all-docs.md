@@ -6,7 +6,7 @@ title: "gstack 文档"
 `docs/` 下的每个 Markdown 页面都按读者分组（**使用 gstack**、**运行编队**、
 **维护 gstack**），并按 [Diataxis](/explanation-diataxis-in-gstack/) 类型
 （`tutorial`、`how-to`、`reference`、`explanation`）标注。[README](/) 是简短的
-前门，[skills.md](/skills/#skills-by-tier) 按层级列出每一个技能。
+前门，[skills.md](/skills/#按层级划分的技能) 按层级列出每一个技能。
 
 既有的文件路径保持原位，入站链接与 CLI 故障排查锚点因此永不断。新增顶层
 `docs/*.md` 页面时，往下面对应的读者表里加一行（由 `test/docs-index.test.ts`

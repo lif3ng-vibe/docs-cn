@@ -86,18 +86,18 @@ Capy 线程从 2026-09-15 开始写 gstack 的 PR。2026-10-15 Garry 批准了�
 每条先变成规则，再变成 gstack 本身：
 
 - "yes merge when green"（绿灯就合并）变成了 Captain 的常设合并许可，随后变成
-  [合并列车](/crew-captain/#merge-trains)：一个付费门禁最多覆盖五个 READY PR，
+  [合并列车](/crew-captain/#合并列车)：一个付费门禁最多覆盖五个 READY PR，
   Captain 按槽位在精确的 head 上逐个合并。
 - "失败的测试重跑一次就行，注明它不稳定，然后我们每天应该有一轮不稳定测试
-  修复" 变成了单次重跑规则和[每日不稳定修复](/crew-captain/#the-daily-flaky-pass)
+  修复" 变成了单次重跑规则和[每日不稳定修复](/crew-captain/#每日不稳定修复轮)
   自动化。
 - "每次规划审批，我要前后对比、为什么重要、是什么让我们开始做这件事、以及
   你被迫做的大决定" 变成了 `gstack-owner-brief` 和
-  [三种审批形态](/crew-captain/#approvals-three-shapes)。
+  [三种审批形态](/crew-captain/#审批三种形状)。
 - "另外合并 PR 之前我们真该用 gstack 的 ship 技能" 变成了每个 READY 必须在
   head 携带的 `SHIP_RECEIPT`。
 - "开新线程或接手新功能时，能不能记得用 gstack autoplan 先做规划，再 eli5 给
-  我审批？" 变成了[先规划再建造](/crew-captain/#plan-before-build)。
+  我审批？" 变成了[先规划再建造](/crew-captain/#先规划再建造)。
 - "gstack 才是做事方法的真正持有者，不该是一次性的 Capy 文件"——这就是以上
   一切都放在本仓库、而不是任何人的 Drive 里的原因。
 

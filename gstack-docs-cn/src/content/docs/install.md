@@ -60,11 +60,11 @@ Install gstack from https://github.com/garrytan/gstack
 GSTACK_SKILL_PACKS=design ~/.claude/skills/gstack/setup  # 一次性覆盖，不改已保存配置
 ```
 
-`--pack` 会替换已保存的 `skill_packs` 列表（把你想同时生效的选择加入包都写进去；或者用 `--add-include` 增量添加技能而不丢掉现有包）。两个 flag 对 `--host codex` 和其他受支持宿主同样有效，`bin/gstack-relink` 也会尊重已保存的 `skill_packs` 和 `skill_includes`。重跑 `~/.claude/skills/gstack/setup --pack core` 会丢弃已保存的选择加入包，但保留已保存的单技能 include；再加 `--include ""`（`~/.claude/skills/gstack/setup --pack core --include ""`）可把 include 也清空，恢复纯 Core-10 安装（用户自有的技能不动）。技能说明见 [docs/skills.md](/skills/#default-install-core-10-and-opt-in-packs)。
+`--pack` 会替换已保存的 `skill_packs` 列表（把你想同时生效的选择加入包都写进去；或者用 `--add-include` 增量添加技能而不丢掉现有包）。两个 flag 对 `--host codex` 和其他受支持宿主同样有效，`bin/gstack-relink` 也会尊重已保存的 `skill_packs` 和 `skill_includes`。重跑 `~/.claude/skills/gstack/setup --pack core` 会丢弃已保存的选择加入包，但保留已保存的单技能 include；再加 `--include ""`（`~/.claude/skills/gstack/setup --pack core --include ""`）可把 include 也清空，恢复纯 Core-10 安装（用户自有的技能不动）。技能说明见 [docs/skills.md](/skills/#默认安装core-10与选择加入的包)。
 
 ## 你会拿到哪些更新
 
-新安装跟随 `stable` 渠道，即打标发布（周一和周四、最多每 72 小时一次；重要修复约一天内跟上；绝不超过一周陈旧；外加经过验证的安全与回归修复），而不是每次合并到 main。`./setup` 第一次在某台机器上运行时会把这一点记录下来并打印。clone 本身从 main 的最新提交开始，更新器绝不把检出回退，所以它会在下一个越过它的发布切点上转入发布版（几天之内）。gstack 贡献者的检出（由 `bin/dev-setup` 标记、位于 origin 默认 `main` 之外的分支、或带有本地提交）和 Capy 编队机器（其安装器记录 `main`）改为跟随 `main`；在 stable 成为默认之前装好的安装也继续跟随 `main`。要切换，运行 `~/.claude/skills/gstack/bin/gstack-config set update_channel main`（每次合并）或 `~/.claude/skills/gstack/bin/gstack-config set update_channel stable`（仅发布版）。详见 [docs/releases.md](/releases/#channels)。
+新安装跟随 `stable` 渠道，即打标发布（周一和周四、最多每 72 小时一次；重要修复约一天内跟上；绝不超过一周陈旧；外加经过验证的安全与回归修复），而不是每次合并到 main。`./setup` 第一次在某台机器上运行时会把这一点记录下来并打印。clone 本身从 main 的最新提交开始，更新器绝不把检出回退，所以它会在下一个越过它的发布切点上转入发布版（几天之内）。gstack 贡献者的检出（由 `bin/dev-setup` 标记、位于 origin 默认 `main` 之外的分支、或带有本地提交）和 Capy 编队机器（其安装器记录 `main`）改为跟随 `main`；在 stable 成为默认之前装好的安装也继续跟随 `main`。要切换，运行 `~/.claude/skills/gstack/bin/gstack-config set update_channel main`（每次合并）或 `~/.claude/skills/gstack/bin/gstack-config set update_channel stable`（仅发布版）。详见 [docs/releases.md](/releases/#渠道)。
 
 ## setup 要花多久
 
@@ -82,7 +82,7 @@ GSTACK_SKILL_PACKS=design ~/.claude/skills/gstack/setup  # 一次性覆盖，不
 (cd ~/.claude/skills/gstack && ./setup --team) && ~/.claude/skills/gstack/bin/gstack-team-init required && git add .claude/ CLAUDE.md && git commit -m "require gstack for AI-assisted work"
 ```
 
-你的仓库里没有内嵌（vendored）文件，没有版本漂移，没有手动升级。每个 Claude Code 会话开始时都会做一次快速的自动更新检查（限频为每小时一次，网络故障安全，完全静默）。团队模式默认跟随同一个 `stable` 更新渠道（见[你会拿到哪些更新](#which-updates-you-get)）。
+你的仓库里没有内嵌（vendored）文件，没有版本漂移，没有手动升级。每个 Claude Code 会话开始时都会做一次快速的自动更新检查（限频为每小时一次，网络故障安全，完全静默）。团队模式默认跟随同一个 `stable` 更新渠道（见[你会拿到哪些更新](#你会拿到哪些更新)）。
 
 如果你更想提醒队友而不是拦住他们，把 `required` 换成 `optional`。
 
@@ -116,7 +116,7 @@ Hook 注册只认规范安装：每条 hook 命令都指向稳定的 `~/.claude/
 注册到该宿主自己的技能目录里，并打印它写入的每一个路径。当 `--host` 指定了
 其他宿主或使用 `--local` 时，它绝不这么做。用 `./setup --no-harness-auto`
 或 `GSTACK_HARNESS_AUTO=0` 关闭。各宿主细节、任何其他宿主，以及 QM 为何
-尚不可用：[hosts.md](/hosts/#agent-harnesses)。
+尚不可用：[hosts.md](/hosts/#agent-宿主)。
 
 ## 平台注意事项
 
@@ -149,7 +149,7 @@ Use /browse from gstack for all web browsing. Never use mcp__claude-in-chrome__*
 
 如果旧版安装提示在你的 CLAUDE.md 里留了一行 "Available skills:"，删掉它。
 
-技能不显示、过期安装、Codex 技能描述、前缀模式、禁用技能、Chromium 安装问题：[快速答案](/troubleshooting/#quick-answers)。
+技能不显示、过期安装、Codex 技能描述、前缀模式、禁用技能、Chromium 安装问题：[快速答案](/troubleshooting/#快速答案)。
 
 ## 纯 Markdown 笔记与负责人卡片
 

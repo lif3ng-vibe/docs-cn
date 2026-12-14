@@ -39,7 +39,7 @@ title: "每技能上下文账单"
 
 ## 最重的 10 个整轮
 
-按整轮 token 降序排名：入口文件被调用正文加上所有其余 `sections/**/*.md` 与传递引用到的技能内 `.md` 文件（已去重；见 [方法说明](#methodology)）。
+按整轮 token 降序排名：入口文件被调用正文加上所有其余 `sections/**/*.md` 与传递引用到的技能内 `.md` 文件（已去重；见 [方法说明](#方法说明)）。
 
 | 排名 | 技能 | 技能包 | 被调用正文 | 额外 sections 与引用 | 整轮 |
 |---:|---|---|---:|---:|---:|
@@ -97,13 +97,13 @@ title: "每技能上下文账单"
 | `/deslop-shared-libs` | opt-in | 320 B（~80 tok） | 13.0 KB（~3,161 tok） | 13.0 KB（~3,161 tok） | ~31,610 tok | ~79,025 tok | 待计次运行 |
 | `/modernize` | opt-in | 481 B（~121 tok） | 12.5 KB（~3,074 tok）；+1.4 KB preamble | 12.5 KB（~3,074 tok） | ~30,740 tok | ~76,850 tok | 待计次运行 |
 | `/office-hours` | core | 1.2 KB（~320 tok） | 11.2 KB（~2,760 tok）；+1.4 KB preamble | 128.5 KB（~33,561 tok）；+11 个 sections | ~27,600 tok | ~69,000 tok | 待计次运行 |
-| `/autoplan` | core | 1.6 KB（~401 tok） | 11.2 KB（~2,755 tok）；+1.4 KB preamble | 120.1 KB（~31,353 tok）；+10 个 sections、+1 个引用 | ~27,550 tok | ~68,875 tok | 待计次运行（[gstack-evals#364](https://github.com/garrytan/gstack-evals/pull/364); [注 1](#measured-eval-notes)) |
+| `/autoplan` | core | 1.6 KB（~401 tok） | 11.2 KB（~2,755 tok）；+1.4 KB preamble | 120.1 KB（~31,353 tok）；+10 个 sections、+1 个引用 | ~27,550 tok | ~68,875 tok | 待计次运行（[gstack-evals#364](https://github.com/garrytan/gstack-evals/pull/364); [注 1](#实测评测注记)) |
 | `/qa` | core | 456 B（~114 tok） | 11.2 KB（~2,753 tok）；+1.4 KB preamble | 90.1 KB（~23,326 tok）；+9 个 sections、+4 个引用 | ~27,530 tok | ~68,825 tok | 待计次运行 |
 | `/landing-report` | opt-in | 396 B（~99 tok） | 11.2 KB（~2,744 tok）；+1.4 KB preamble | 11.2 KB（~2,744 tok） | ~27,440 tok | ~68,600 tok | 待计次运行 |
-| `/plan-eng-review` | core | 494 B（~124 tok） | 11.1 KB（~2,738 tok）；+1.4 KB preamble | 126.7 KB（~33,086 tok）；+2 个 sections | ~27,380 tok | ~68,450 tok | 待计次运行（[gstack-evals#364](https://github.com/garrytan/gstack-evals/pull/364); [注 2](#measured-eval-notes)) |
-| `/review` | core | 1.1 KB (~270 tok) | 11.1 KB（~2,738 tok）；+1.4 KB preamble | 234.5 KB（~61,253 tok）；+5 个 sections、+16 个引用 | ~27,380 tok | ~68,450 tok | +33.33pp [+16.67, +50.00] Recall@minP>=0.5（33.33% [10/30] vs 0.00% [0/30]，两遍朴素 Opus none-2x，sign-flip p=0.00199，McNemar p=0.00195），F1 +31.33pp [+16.67, +46.89]（31.33% vs 0.00%，p=0.00097；$2.95 vs $1.17/PR 计量 API 成本，$1.26/PR 台账入账）；对保持原样的 #5002（n=29）：34.48% vs 13.79%（+20.69pp [-3.45, +41.38]，NI p=0.00236），F1 32.41% vs 13.79%（+18.62pp [-1.84, +38.62]，NI p=0.00140），API 成本/PR -19.5%（$2.92 vs $3.63，p=0.00178），$/评分器匹配阻断项 -70.7%（$7.70 vs $26.30），specialists -36.0%（110 vs 172）（[gstack-evals#535 @ fe84a7ba84aa](https://github.com/garrytan/gstack-evals/blob/fe84a7ba84aa23536609fe30ac16c8a4c0ba2889/wiki/board/2026-12-05-review-5088-heldout-confirmation-results/README.md)；[注 3](#measured-eval-notes)） |
+| `/plan-eng-review` | core | 494 B（~124 tok） | 11.1 KB（~2,738 tok）；+1.4 KB preamble | 126.7 KB（~33,086 tok）；+2 个 sections | ~27,380 tok | ~68,450 tok | 待计次运行（[gstack-evals#364](https://github.com/garrytan/gstack-evals/pull/364); [注 2](#实测评测注记)) |
+| `/review` | core | 1.1 KB (~270 tok) | 11.1 KB（~2,738 tok）；+1.4 KB preamble | 234.5 KB（~61,253 tok）；+5 个 sections、+16 个引用 | ~27,380 tok | ~68,450 tok | +33.33pp [+16.67, +50.00] Recall@minP>=0.5（33.33% [10/30] vs 0.00% [0/30]，两遍朴素 Opus none-2x，sign-flip p=0.00199，McNemar p=0.00195），F1 +31.33pp [+16.67, +46.89]（31.33% vs 0.00%，p=0.00097；$2.95 vs $1.17/PR 计量 API 成本，$1.26/PR 台账入账）；对保持原样的 #5002（n=29）：34.48% vs 13.79%（+20.69pp [-3.45, +41.38]，NI p=0.00236），F1 32.41% vs 13.79%（+18.62pp [-1.84, +38.62]，NI p=0.00140），API 成本/PR -19.5%（$2.92 vs $3.63，p=0.00178），$/评分器匹配阻断项 -70.7%（$7.70 vs $26.30），specialists -36.0%（110 vs 172）（[gstack-evals#535 @ fe84a7ba84aa](https://github.com/garrytan/gstack-evals/blob/fe84a7ba84aa23536609fe30ac16c8a4c0ba2889/wiki/board/2026-12-05-review-5088-heldout-confirmation-results/README.md)；[注 3](#实测评测注记)） |
 | `/gstack-ship` （`ship`） | core | 457 B（~115 tok） | 11.1 KB（~2,728 tok）；+1.4 KB preamble | 361.7 KB（~94,793 tok）；+19 个 sections、+1 个引用 | ~27,280 tok | ~68,200 tok | 待计次运行 |
-| `/plan-ceo-review` | core | 1.3 KB（~341 tok） | 11.1 KB（~2,716 tok）；+1.4 KB preamble | 136.6 KB（~35,668 tok）；+2 个 sections | ~27,160 tok | ~67,900 tok | +0.0pp [-7.3, +7.2] (34.3% vs 34.3%); GPT-6.1 Sol +0.0pp [-6.0, +6.0] （[gstack-evals#273](https://github.com/garrytan/gstack-evals/pull/273)；[注 4](#measured-eval-notes)） |
+| `/plan-ceo-review` | core | 1.3 KB（~341 tok） | 11.1 KB（~2,716 tok）；+1.4 KB preamble | 136.6 KB（~35,668 tok）；+2 个 sections | ~27,160 tok | ~67,900 tok | +0.0pp [-7.3, +7.2] (34.3% vs 34.3%); GPT-6.1 Sol +0.0pp [-6.0, +6.0] （[gstack-evals#273](https://github.com/garrytan/gstack-evals/pull/273)；[注 4](#实测评测注记)） |
 | `/runaway-stopper` | opt-in | 423 B（~106 tok） | 11.0 KB（~2,667 tok） | 13.5 KB（~3,334 tok）；+2 个引用 | ~26,670 tok | ~66,675 tok | 待计次运行 |
 | `/diagram` | opt-in | 484 B（~121 tok） | 10.8 KB（~2,628 tok） | 10.8 KB（~2,628 tok） | ~26,280 tok | ~65,700 tok | 待计次运行 |
 | `/benchmark-models` | opt-in | 427 B（~107 tok） | 10.6 KB（~2,576 tok） | 10.6 KB（~2,576 tok） | ~25,760 tok | ~64,400 tok | 待计次运行 |

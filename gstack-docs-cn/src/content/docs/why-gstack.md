@@ -65,7 +65,7 @@ gstack 跑一个冲刺很好用。跑十个才真正有意思。
 
 **个人自动化**。侧边栏 agent 不只服务于开发流程。举个例子："浏览我孩子学校的家长门户，把其他所有家长的名字、电话和照片加进我的 Google 通讯录。"认证有两条路：（1）在有头浏览器里登录一次，会话一直保留；或（2）点侧边栏底栏的 "cookies" 按钮，从你真实的 Chrome 导入 cookie。认证完成后，Claude 就去翻目录、提取数据、创建联系人。
 
-**提示注入防御**。恶意网页会试图劫持你的侧边栏 agent。gstack 自带分层防御：每次读页面都过内容过滤器（数据标记、隐藏元素剥离、ARIA 清洗、URL 黑名单），外加一个 22MB 的 ML 分类器，在本地 sidecar 子进程里于 agent 看到内容之前扫描页面衍生内容，还有一个裁决合并器，要求分类器意见一致才拦截（防止单个模型在 Stack Overflow 式指令页面上误报）。一切都在你的机器上跑，零网络调用。紧急开关：`GSTACK_SECURITY_OFF=1`。完整防御栈见 [ARCHITECTURE.md](/architecture/#prompt-injection-defense-sidebar-agent)。
+**提示注入防御**。恶意网页会试图劫持你的侧边栏 agent。gstack 自带分层防御：每次读页面都过内容过滤器（数据标记、隐藏元素剥离、ARIA 清洗、URL 黑名单），外加一个 22MB 的 ML 分类器，在本地 sidecar 子进程里于 agent 看到内容之前扫描页面衍生内容，还有一个裁决合并器，要求分类器意见一致才拦截（防止单个模型在 Stack Overflow 式指令页面上误报）。一切都在你的机器上跑，零网络调用。紧急开关：`GSTACK_SECURITY_OFF=1`。完整防御栈见 [ARCHITECTURE.md](/architecture/#提示注入防御侧边栏-agent)。
 
 **AI 卡住时的浏览器交接**。撞上验证码、登录墙或 MFA 提示？`$B handoff` 在完全相同的页面上打开一个可见的 Chrome，cookie 和标签页原封不动。你解决问题，告诉 Claude 好了，`$B resume` 从断点继续。连续失败 3 次后 agent 甚至会主动提议这么干。
 

@@ -19,7 +19,7 @@ title: "技能深度指南"
 
 ## 按层级划分的技能
 
-README 只展示核心（Core）与冲刺（Sprint）两个层级。已移除的技能，例如 `/investigate`（2026-11-07 删除，见[下文](#investigate-cut)），不在此列。
+README 只展示核心（Core）与冲刺（Sprint）两个层级。已移除的技能，例如 `/investigate`（2026-11-07 删除，见[下文](#investigate已删除)），不在此列。
 
 | 层级 | 覆盖什么 | 技能 |
 |------|----------------|--------|
@@ -77,7 +77,7 @@ README 只展示核心（Core）与冲刺（Sprint）两个层级。已移除的
 | [`/retro`](#retro) | 未测 | **工程经理** | 团队感知的每周复盘。按人拆解、发布连胜、测试健康趋势、成长机会。 |
 | [`/browse`](#browse) | 未测 | **QA 工程师** | 给 agent 一双眼睛。优先经确定性的 `aside repl` 脚本驱动你的 Aside 浏览器——真实会话、真实点击、真实截图——Aside 不在时回退到 gstack 自带的 Chromium（每条命令约 100ms）。 |
 | [`/setup-browser-cookies`](#setup-browser-cookies) | 未测 | **会话管理器** | 把选定的 cookie 从 Chrome、Chromium、Brave、Edge、仅 Windows 的 Opera 和 Opera GX，或仅 macOS 的 Comet 和 Arc 复制进回退浏览器。选你的画像和域名；登录态单独检查。Aside 上不需要，它已经持有你的会话。 |
-| [`/autoplan`](#autoplan) | 未测 | **评审流水线** | 一条命令，一份完整评审过的计划。交互式会话里，它按每个技能自己的方法跑 CEO → 设计 → DX → 工程评审（工程永远最后，让发布门禁评审最终修订版计划），内置决策原则，只把品味决策呈给你批准。由 `gstack-autoplan` 驱动的运行（Capy 默认）给评审者的是短清单而不是那些方法：精简运行一位评审者，`--full` 每阶段一位（[每次运行加载什么](#what-each-run-loads)）。 |
+| [`/autoplan`](#autoplan) | 未测 | **评审流水线** | 一条命令，一份完整评审过的计划。交互式会话里，它按每个技能自己的方法跑 CEO → 设计 → DX → 工程评审（工程永远最后，让发布门禁评审最终修订版计划），内置决策原则，只把品味决策呈给你批准。由 `gstack-autoplan` 驱动的运行（Capy 默认）给评审者的是短清单而不是那些方法：精简运行一位评审者，`--full` 每阶段一位（[每次运行加载什么](#每次运行加载什么)）。 |
 | [`/plan-devex-review`](https://github.com/garrytan/gstack/blob/main/plan-devex-review/SKILL.md) | 未测 | **DX 评审者** | 计划阶段 DX 评审。TTHW（time-to-hello-world）、魔法时刻、摩擦点、画像轨迹，以及为读它们的 agent 打分的错误消息（[面向 agent 的错误消息](/agent-ready-errors/)）。三种模式：扩张、打磨、分诊。 |
 | [`/devex-review`](https://github.com/garrytan/gstack/blob/main/devex-review/SKILL.md) | 未测 | **DX 评审者（实测）** | 实测开发者体验审计。走真实的上手流程，测 TTHW，抓出文档谎言，并以 agent 遇到报错的方式（无终端、受控、脱敏）经 `gstack-error-capture` 触发 CLI 报错。 |
 | [`/plan-tune`](https://github.com/garrytan/gstack/blob/main/plan-tune/SKILL.md) | 未测 | **问题调校器** | 按问题自调 AskUserQuestion 的灵敏度。把问题标记为永不问、总是问或仅单向问。 |
@@ -104,10 +104,10 @@ README 只展示核心（Core）与冲刺（Sprint）两个层级。已移除的
 | [`/sync-gbrain`](https://github.com/garrytan/gstack/blob/main/sync-gbrain/SKILL.md) | 未测 | **保持大脑最新** | 对照本仓库的代码刷新 gbrain；教 agent 何时用 `gbrain search`/`code-def` 而非 Grep。幂等；可安全重跑。 |
 | | | | |
 | **安全与实用** | | | |
-| [`/careful`](#safety--guardrails) | 安全 | **安全护栏** | 在破坏性命令（rm -rf、DROP TABLE、force-push、git reset --hard）前告警。任意 MEDIUM 告警可覆盖；root/home 递归删除与默认分支强推硬性拒绝。常见构建清理已加白。 |
-| [`/freeze`](#safety--guardrails) | 安全 | **编辑锁** | 把所有文件编辑限制在单一目录。拦下边界外的 Edit、Write 和 NotebookEdit。调试防误伤。 |
-| [`/guard`](#safety--guardrails) | 安全 | **全面防护** | 一条命令合并 /careful + /freeze。生产工作的最大安全。 |
-| [`/unfreeze`](#safety--guardrails) | 安全 | **解锁** | 移除 /freeze 边界，重新允许随处编辑。 |
+| [`/careful`](#安全与护栏) | 安全 | **安全护栏** | 在破坏性命令（rm -rf、DROP TABLE、force-push、git reset --hard）前告警。任意 MEDIUM 告警可覆盖；root/home 递归删除与默认分支强推硬性拒绝。常见构建清理已加白。 |
+| [`/freeze`](#安全与护栏) | 安全 | **编辑锁** | 把所有文件编辑限制在单一目录。拦下边界外的 Edit、Write 和 NotebookEdit。调试防误伤。 |
+| [`/guard`](#安全与护栏) | 安全 | **全面防护** | 一条命令合并 /careful + /freeze。生产工作的最大安全。 |
+| [`/unfreeze`](#安全与护栏) | 安全 | **解锁** | 移除 /freeze 边界，重新允许随处编辑。 |
 | [`/open-gstack-browser`](#open-gstack-browser) | 未测 | **GStack 浏览器** | 有头启动 gstack 自带的浏览器，带侧栏、反爬隐身、自动模型路由、cookie 导入和 Claude Code 集成。回退引擎的可见面孔；开着 Aside 时你在那里看 agent 的标签页。 |
 | [`/setup-deploy`](#setup-deploy) | 未测 | **部署配置器** | `/land-and-deploy` 的一次性配置。检测你的平台、生产 URL 和部署命令。 |
 | [`/gstack-upgrade`](#gstack-upgrade) | 未测 | **自更新器** | 把 gstack 升级到最新版。检测全局还是内嵌安装，两边同步，展示变更内容。 |
@@ -802,7 +802,7 @@ Claude: [Explores 12 pages, fills 3 forms, tests 2 flows]
 
 ### 评审门禁
 
-`/gstack-ship` 在预检时于[评审就绪仪表盘](#review-readiness-dashboard)中展示历史评审就绪状态。缺工程评审会被报告，但不多问一句；它不替代也不豁免当前的上线前评审。第 9 步仍会跑清单、按风险定范围的专家调度（零风险轻量代码带 `brief=light-reliability` 走 `testing-reliability.md`，只有运行时行数大于 0 才加 `reliability.md`；其余成批代码或门禁 diff 一律上测试与安全；外加按范围选的清单，被强制的专家在运行时为 0 时单独调度——见 [review-policy.md](https://github.com/garrytan/gstack/blob/main/docs/review-policy.md#batched-checklists)），以及有界的探索性 QA，沿用其既有的审批与完成门禁。
+`/gstack-ship` 在预检时于[评审就绪仪表盘](#评审就绪仪表盘)中展示历史评审就绪状态。缺工程评审会被报告，但不多问一句；它不替代也不豁免当前的上线前评审。第 9 步仍会跑清单、按风险定范围的专家调度（零风险轻量代码带 `brief=light-reliability` 走 `testing-reliability.md`，只有运行时行数大于 0 才加 `reliability.md`；其余成批代码或门禁 diff 一律上测试与安全；外加按范围选的清单，被强制的专家在运行时为 0 时单独调度——见 [review-policy.md](https://github.com/garrytan/gstack/blob/main/docs/review-policy.md#batched-checklists)），以及有界的探索性 QA，沿用其既有的审批与完成门禁。
 
 大量分支死在有趣的工作做完、只剩无聊的发布工作的时候。人会把那部分拖延下去。AI 不应该。
 
@@ -954,7 +954,7 @@ PR 是否与候选重叠，并披露不可访问的历史或不完整的覆盖�
 
 - **找到技能**。`gstack-skill-bill <name|folder>` 只解析精确名称，并告诉你手里是什么：你自己的目录、gstack 检出模板（编辑 `SKILL.md.tmpl` 后跑 `bun run gen:skill-docs`），或一个已安装的 gstack 技能——后者它绝不编辑，因为 `gstack-upgrade` 会覆盖它。
 - **编辑阶梯**。停在第一个能处理这次改动的台阶：先修工具（更清楚的报错、一个 flag、一个测试）；新会话本来就会的不加；改掉覆盖这个想法的那一行而不是追加；把事实放到能及时触达 agent 的最低层级（description、SKILL.md、`references/`、工具的 `--help`、工具的报错）；写下规则，把故事放进提交信息。
-- **证据**。一个新的技能、步骤、指令、检查或默认值，需要"它在前沿模型上有帮助"的证据，或一个带日期的测量计划（[ETHOS.md: 9. Earn Its Place](/ethos/#9-earn-its-place)）。提交带 `Evidence:` 行，每个 gstack 技能在证据台账 `docs/inventory/evidence.json` 里有一行，[docs/inventory.md](https://github.com/garrytan/gstack/blob/main/docs/inventory.md) 按每次运行的负载给它排序。
+- **证据**。一个新的技能、步骤、指令、检查或默认值，需要"它在前沿模型上有帮助"的证据，或一个带日期的测量计划（[ETHOS.md: 9. Earn Its Place](/ethos/#9-赚得位置earn-its-place)）。提交带 `Evidence:` 行，每个 gstack 技能在证据台账 `docs/inventory/evidence.json` 里有一行，[docs/inventory.md](https://github.com/garrytan/gstack/blob/main/docs/inventory.md) 按每次运行的负载给它排序。
 - **尺寸**。`gstack-skill-bill` 按层级打印字节数和估算 token，在 gstack 检出里还打印技能的评测任务文件（`EVAL TASKS:`）和它的台账行（`EVIDENCE:`）。提交带 `Skill-Size: <before>→<after> bytes`；一个技能比上一次 `Skill-Diet:` 提交超出 10% 以上即 DUE，上下文预算棘轮变红意味着瘦身，不是抬高上限。
 - **漂移**。模板或渲染出的技能调用不存在的 gstack bin 或 flag 时，`test/skill-bin-drift.test.ts` 失败（单技能用 `bun run scripts/skill-bin-drift.ts --skill <name>`）。它的白名单只减不增。
 - **完整瘦身**。先出报告，任何裁剪之前先写评测任务（`test/fixtures/skill-evals/<skill>/tasks.json`），锁住它们（`gstack-evals skill-eval --lock`，然后提交 `tasks.lock.json`；共享评测没有它拒绝付费运行），再裁剪，然后用共享技能评测（`docs/designs/SKILL_EVAL_CONTRACT.md`）证明前 vs 后 vs 无技能。只有"之前通过的任务没有一个在之后失败"，瘦身才能发布。
@@ -1262,7 +1262,7 @@ Claude: > browse resume
 
 浏览器在交接期间保留全部状态，`resume` 之后 agent 拿到你停在哪里的全新快照。一条 browse 命令连续失败 3 次，它会自动建议 `handoff`。
 
-**安全提示**：回退是一个常驻 Chromium 会话——cookie、localStorage 和会话状态在命令间保留。除非你有意为之，不要拿它去碰敏感的生产环境。会话在闲置 30 分钟后自动关闭。完整 `$B` 命令参考：[BROWSER.md](/browser/#the-fallback-engine--complete-reference)。
+**安全提示**：回退是一个常驻 Chromium 会话——cookie、localStorage 和会话状态在命令间保留。除非你有意为之，不要拿它去碰敏感的生产环境。会话在闲置 30 分钟后自动关闭。完整 `$B` 命令参考：[BROWSER.md](/browser/#回退引擎完整参考)。
 
 ---
 
@@ -1297,7 +1297,7 @@ Claude: Imported 12 cookies; sign-in has not been checked.
 
 `--verify-auth` 是显式的，要求在启动前于守护进程环境里私下配置选择器与期望身份。它检查捕获目标上一个确切可见的身份，而不只是 HTTP 200 或 cookie 数量。配置缺失则在变更前失败。`--clear-storage` 是单独的、选择加入的恢复手段，面向 Chromium 目标：它在一个带原生时限的隔离世界里，只清捕获 origin 的 localStorage（该 origin 的标签页共享）和目标标签页的 sessionStorage。其他目标引擎保留导入/登录检查但拒绝重置。它绝不自动执行，也不能与 `--all` 组合。部分导入和未成功的检查保持可见，而不是变成一个假的"就绪"。
 
-macOS 可能弹钥匙串批准；Linux 走其支持的 keyring/回退路径；Windows 能导入 DPAPI 兼容的 cookie，但原生 App-Bound Encryption 提取在合格验证之前保持禁用。关闭 Chrome 绕不过 Chrome 136+ 的默认目录保护。需要且有显示器时，用回退浏览器的有头手动登录，绝不降级 TCP 或复制真实画像。完整 flags、配置与隐私指引：[cookie 导入参考](/browser/#choosing-a-source-and-checking-sign-in)。
+macOS 可能弹钥匙串批准；Linux 走其支持的 keyring/回退路径；Windows 能导入 DPAPI 兼容的 cookie，但原生 App-Bound Encryption 提取在合格验证之前保持禁用。关闭 Chrome 绕不过 Chrome 136+ 的默认目录保护。需要且有显示器时，用回退浏览器的有头手动登录，绝不降级 TCP 或复制真实画像。完整 flags、配置与隐私指引：[cookie 导入参考](/browser/#选择来源浏览器并确认登录)。
 
 ---
 
@@ -1388,7 +1388,7 @@ Claude: 23 learnings for this project (14 high confidence, 6 medium, 3 low)
 
 侧边栏对话就是一个控制浏览器的 Claude 实例。它自动路由到合适的模型：Sonnet 负责导航与操作（点击、跳转、填写、截图），Opus 负责阅读与分析（总结、找 bug、描述）。侧边栏页脚一键导入 Cookie。只要窗口开着浏览器就一直存活……有头模式下没有空闲超时。菜单栏写的是 "GStack Browser" 而不是 "Chrome for Testing"。
 
-侧边栏 agent 自带分层提示注入防御：一个 22MB 的本地 ML 分类器扫描每个页面与工具输出，一个 Haiku 会话检查器对完整对话投票，一个金丝雀令牌捕捉会话外传企图，还有一个裁决合并器要求两个分类器一致才会拦截。顶栏的盾牌图标显示状态（绿/黄/红）。细节见 [ARCHITECTURE.md](/architecture/#prompt-injection-defense-sidebar-agent)。
+侧边栏 agent 自带分层提示注入防御：一个 22MB 的本地 ML 分类器扫描每个页面与工具输出，一个 Haiku 会话检查器对完整对话投票，一个金丝雀令牌捕捉会话外传企图，还有一个裁决合并器要求两个分类器一致才会拦截。顶栏的盾牌图标显示状态（绿/黄/红）。细节见 [ARCHITECTURE.md](/architecture/#提示注入防御侧边栏-agent)。
 
 ```
 You:   /open-gstack-browser
@@ -1439,7 +1439,7 @@ Claude: Detected: Fly.io (fly.toml found)
 
 **评审**（Review）——经 `codex exec` 把当前 diff 连同 gstack 的评审提示词发给 Codex（内建的 `codex review --base` 不收提示词）。Codex 读每个改动文件，按严重度分级发现（P1 危急、P2 高、P3 中），给出 PASS/FAIL 裁决。任何 P1 发现 = FAIL。评审完全独立——Codex 看不到 Claude 的评审。
 
-严重度门禁的 PASS 与[评审新鲜度](#review-readiness-dashboard)是两回事：未解决的记录发现（`findings > findings_fixed`，缺 `findings_fixed` 按 0 计）会让树拿不到 CURRENT，即便门禁通过。这不改变严重度门禁本身。修复后仍需一轮全新、未变更的评审通过，修复过的树才能评 CURRENT。
+严重度门禁的 PASS 与[评审新鲜度](#评审就绪仪表盘)是两回事：未解决的记录发现（`findings > findings_fixed`，缺 `findings_fixed` 按 0 计）会让树拿不到 CURRENT，即便门禁通过。这不改变严重度门禁本身。修复后仍需一轮全新、未变更的评审通过，修复过的树才能评 CURRENT。
 
 **挑战**（Challenge）——对抗模式。Codex 主动尝试攻破你的代码：找边界情况、竞态、安全洞，以及一上负载就会崩的假设。把它当作针对你逻辑的渗透测试。
 

@@ -99,7 +99,7 @@ git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git /tmp/
 自动检测你的 Capy Drive（`~/.capy/drive/user-*/`；组织 Drive 传 `--scope org`，或用 `--drive <path>` 显式指定），把 `capy/skill/gstack/` 安装进 `<drive>/skills/gstack/` 且不覆盖已有的 `preferences.yaml`，写一个幂等的起步 `AGENTS.md` 加载器（默认为安全的合并前询问；用 `--merge-on-green` 可开启自主的绿灯即合并），并运行 `install.sh` 在当前机器上验证 `gstack: ok`。完整工厂指南：[capy/README.md](/capy/) · [crew/docs/recommended-harness.md](/crew-recommended-harness/)。
 
 **`./setup` 会在你机器上改动什么**：
-- **默认链接的技能**：把 Core-10 技能（`/office-hours`、`/autoplan`、`/plan-ceo-review`、`/plan-eng-review`、`/review`、`/qa`、`/gstack-ship`、`/careful`、`/freeze`、`/unfreeze`）外加 `/gstack-upgrade` 链接进 `~/.claude/skills/`，并在 `~/.claude/skills/gstack/` 里编译 gstack 的本地工具。随时用 `~/.claude/skills/gstack/setup --pack <name>` 或 `--pack full` 添加可选技能包（[技能包](/skills/#default-install-core-10-and-opt-in-packs)）。
+- **默认链接的技能**：把 Core-10 技能（`/office-hours`、`/autoplan`、`/plan-ceo-review`、`/plan-eng-review`、`/review`、`/qa`、`/gstack-ship`、`/careful`、`/freeze`、`/unfreeze`）外加 `/gstack-upgrade` 链接进 `~/.claude/skills/`，并在 `~/.claude/skills/gstack/` 里编译 gstack 的本地工具。随时用 `~/.claude/skills/gstack/setup --pack <name>` 或 `--pack full` 添加可选技能包（[技能包](/skills/#默认安装core-10与选择加入的包)）。
 - **轻量占用**：Core-10 目前在会话开始时只加载约 2,180 token 的被动 frontmatter（含 `/gstack-upgrade` 约 2,251 token；与全部 65 个已发布的顶层技能相比，被动开销削减 75%；实时经 CI 核查的表格见 [docs/context-bill.md](/context-bill/)）。
 - **默认注册的 hooks**：非交互地向 `~/.claude/settings.json` 添加两个 hooks——破坏性命令守卫（Bash/PowerShell 上的 `PreToolUse`）和会话时间线清理（`Stop`，失败即放行）——外加终端里针对 `/plan-tune` 三个 AskUserQuestion hooks 的交互提示（非交互开启用 `--plan-tune-hooks`，跳过用 `--no-plan-tune-hooks`；`--team` 还会加一个 `SessionStart` 自动更新 hook）。可选 hooks 默认关闭，除非你主动开启：`--skill-contracts`（`Stop`，契约技能停机时没交出必需产出就拦一次；`gstack-skill-contract check` 也能离线工作）、`--skill-routing`（`UserPromptSubmit`）、`--ceo-review-gate` 与 `--autoplan-gate`。用 `--no-destructive-guard` 或 `--no-timeline-stop-hook` 可关闭任何默认 hook（[hook 参考](/skill-routing-and-contracts/)）。
 
@@ -127,7 +127,7 @@ Use /browse from gstack for all web browsing. Never use mcp__claude-in-chrome__*
 
 到这里就可以停下了。你会知道这适不适合你。
 
-打开可选的 [PR 回执页脚](/pr-receipt/)（`~/.claude/skills/gstack/bin/gstack-config set pr_receipt_footer true`；其他宿主上在你 gstack 检出目录里用 `./bin/gstack-config set pr_receipt_footer true`），得到一行绑定 commit 的检查记录；开启的公开 PR 会计入[每周公开计数](/pr-receipt/#public-count)。
+打开可选的 [PR 回执页脚](/pr-receipt/)（`~/.claude/skills/gstack/bin/gstack-config set pr_receipt_footer true`；其他宿主上在你 gstack 检出目录里用 `./bin/gstack-config set pr_receipt_footer true`），得到一行绑定 commit 的检查记录；开启的公开 PR 会计入[每周公开计数](/pr-receipt/#公开计数)。
 
 <details>
 <summary>真实的 PR 检查记录</summary>
@@ -165,7 +165,7 @@ Use /browse from gstack for all web browsing. Never use mcp__claude-in-chrome__*
 
 计划评审还没有表现出可测量的收益，而目前的测试也没给它们留下多少表现空间（[我们学到了什么](https://github.com/garrytan/gstack-evals#what-we-learned)）。用它们，是为了它们逼你做的那些思考。
 
-设计、浏览器、iOS、记忆、Capy 工厂与维护者技能按层级列在 [docs/skills.md](/skills/#skills-by-tier) 里，每个都有深度解析。
+设计、浏览器、iOS、记忆、Capy 工厂与维护者技能按层级列在 [docs/skills.md](/skills/#按层级划分的技能) 里，每个都有深度解析。
 
 ## 并行编队
 
@@ -182,7 +182,7 @@ Use /browse from gstack for all web browsing. Never use mcp__claude-in-chrome__*
 
 ## 故障排查
 
-跑诊断器：`~/.claude/skills/gstack/bin/gstack-doctor`（其他宿主上，`./setup --status` 会打印它的路径）。它分文不花，并为每个问题打印修法。gstack 的每条消息都在 [docs/troubleshooting.md](/troubleshooting/) 里有解释；更多帮助见 [docs/install.md](/install/#when-something-is-wrong)。
+跑诊断器：`~/.claude/skills/gstack/bin/gstack-doctor`（其他宿主上，`./setup --status` 会打印它的路径）。它分文不花，并为每个问题打印修法。gstack 的每条消息都在 [docs/troubleshooting.md](/troubleshooting/) 里有解释；更多帮助见 [docs/install.md](/install/#出问题时)。
 
 ## 隐私
 

@@ -12,7 +12,7 @@ Grok 及其他）、一份检出如何决定为哪些 agent 渲染、各宿主�
 
 gstack 能跑在比 Claude 更多的 agent 上。裸 `./setup` 只为 Claude Code
 安装（若在 OpenClaw、Hermes 或 Dot 里运行，它还会把 gstack 的技能注册进
-那个宿主：[docs/hosts.md](#agent-harnesses)）。用 `--host <name>` 换一个
+那个宿主：[docs/hosts.md](#agent-宿主)）。用 `--host <name>` 换一个
 agent，或用 `--host auto` 为 setup 在本机检测到的每个 agent 安装：
 
 ```bash
@@ -25,7 +25,7 @@ cd ~/gstack && ./setup --host auto      # 或：./setup --host codex
 刷新它注册过的每一份安装，每个宿主一行，并说明哪些失败了。
 
 层级：**完整**（full）由一次真实工作流运行认证（见
-[认证你的宿主](/adding-a-host/#certify-your-host)）；**实验性**
+[认证你的宿主](/adding-a-host/#认证你的宿主)）；**实验性**
 （experimental）能安装并通过一致性测试，但还没有认证运行；**仅指令**
 （instruction-only）什么都不安装：setup 打印要复制的内容。
 
@@ -84,7 +84,7 @@ unregister` 只删除台账里的文件，绝不穿过符号链接，并把你�
 --refresh-registered`（`/gstack-upgrade` 运行的就是它）刷新每一份注册。
 `gstack-harness status` 会列出它们，并在宿主有自家技能清单时运行之
 （`visible to harness: yes`）。报错见
-[故障排查](/troubleshooting/#agent-harnesses-gstack-harness)。
+[故障排查](/troubleshooting/#agent-宿主gstack-harness)。
 
 **已注册、已列出、被使用**。这是三件独立的事，本页只主张前两件。
 *已注册*：gstack 的文件在宿主的 skills 目录和它的台账里
@@ -220,7 +220,7 @@ agent：
 你的 OpenClaw agent 可以直接在聊天里运行它们，无需 Claude Code 会话。
 它们随原生注册而来：`./setup --host openclaw` 会注册 gstack 的 `gstack`
 路由技能，该技能把它们与其他所有工作流一并列出，并提供每一个的当前版本
-（[安装、验证与移除](#agent-harnesses)）。
+（[安装、验证与移除](#agent-宿主)）。
 
 更早的文档让你去 ClawHub 安装 `gstack-openclaw-office-hours`、
 `gstack-openclaw-ceo-review` 和 `gstack-openclaw-retro`。那些是 2026 年
@@ -336,7 +336,7 @@ Codex 模型后，重新运行 `./setup --host codex` 再生成技能。
 `$claude-code`）保留 Claude 已配置的模型。设置
 `GSTACK_CLAUDE_MODEL=<model>` 或在请求中点名模型即可为该次调用覆盖它，
 包括续开的咨询。抓取、评审模型与基准测试的模型选择见
-[评测默认值与覆盖](/contributing/#testing--evals)。
+[评测默认值与覆盖](/contributing/#测试与评测)。
 
 **Codex 上的子 agent**。Codex 没有 Agent 工具，所以 Codex 技能会用
 Codex 的 `spawn_agent` 启动每个审计与评审子 agent（/gstack-ship 的覆盖、

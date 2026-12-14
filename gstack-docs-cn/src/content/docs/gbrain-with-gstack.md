@@ -7,7 +7,7 @@ title: "在 GStack 中使用 GBrain"
 
 [GBrain](https://github.com/garrytan/gbrain) 是一个为 AI agent 设计的持久化知识库。它存储你的 agent 学到的东西、你做过的决定、哪些做法有效哪些无效，并让 agent 随时按需检索这一切。GStack 给你一条从零到"gbrain 已在运行，我的 agent 能调用它"的单命令路径——无论是本地先试试、与团队共享，还是介于两者之间的任何形态，都有对应方案。
 
-这是完整版指南：覆盖所有场景、所有 flag、所有辅助 bin、所有排障步骤。想要快速了解，请看 [docs 索引的 GBrain 章节](/all-docs/#gbrain--persistent-knowledge-for-your-coding-agent)。错误码与同步专项问题请看 [docs/gbrain-sync.md](/gbrain-sync/)。
+这是完整版指南：覆盖所有场景、所有 flag、所有辅助 bin、所有排障步骤。想要快速了解，请看 [docs 索引的 GBrain 章节](/all-docs/#gbrain你的编码-agent-的持久知识库)。错误码与同步专项问题请看 [docs/gbrain-sync.md](/gbrain-sync/)。
 
 ---
 

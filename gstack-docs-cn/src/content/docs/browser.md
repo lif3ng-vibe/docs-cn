@@ -1675,7 +1675,7 @@ MCP 适合远程服务。对本地浏览器自动化，它带来的是纯开销�
 
 这些是成本、速度与可靠性方面的理由，不是准确性。接入更多 MCP 工具并不会让
 agent 选错工具——在 Claude Code 的工具搜索开启时，到约 300 个工具为止都是
-如此；见[你需要削减 MCP 服务器吗？](/gbrain-with-gstack/#do-you-need-to-cut-back-on-mcp-servers)。
+如此；见[你需要削减 MCP 服务器吗？](/gbrain-with-gstack/#需要削减-mcp-服务器数量吗)。
 
 gstack 把这些全跳过。编译二进制。纯文本进，纯文本出。没有协议。没有 schema。
 没有连接管理。

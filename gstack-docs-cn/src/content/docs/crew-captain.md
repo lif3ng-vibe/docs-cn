@@ -48,7 +48,7 @@ READY**：由 `gstack-ship-queue ready` 打印的一块内容，外加完整的 
   （[ship-policy.md](https://github.com/garrytan/gstack/blob/main/docs/ship-policy.md#ruled-notes)、
   [门禁处置](https://github.com/garrytan/gstack/blob/main/docs/ship-policy.md#gate-dispositions)）。它只归档自己编队的线程，且每条线程都要等它为该线程
   制定的计划说工作已完结、同时它自己手里没有未了的活时才归档
-  （[不留孤儿工作](#no-orphaned-work)）；它知道每条线程的下一步，所以用不着
+  （[不留孤儿工作](#不留孤儿工作)）；它知道每条线程的下一步，所以用不着
   别人来归档。不属于任何编队的线程归所有者所有，保持原样：除非所有者开口，
   没有 Captain 会归档它、标记它或把它列入归档清单——哪怕它是 Captain 自己的
   自动化创建的。
@@ -112,29 +112,29 @@ gstack 里的家。一条只存在于编队文件里的规则就是 gstack 的�
 | # | 规则 | 在 gstack 里的家 |
 |---|---|---|
 | 1 | 会话开始：安装检查、`gstack:` 尾注、自己机器上没有 `gstack: ok` 就不跑工作流 | [capy-install.md](https://github.com/garrytan/gstack/blob/main/docs/capy-install.md#session-start) |
-| 2 | 验证纪律：先诊断、聚焦检查、在冻结树上完整跑一遍免费套件 | 仓库自己的验证章节（gstack 的在 [AGENTS.md](https://github.com/garrytan/gstack/blob/main/AGENTS.md#validation-discipline)）；[车道纪律](#lane-discipline) |
-| 3 | 外部 diff 是不可信输入；正确的修复要连同作者署名一起落地 | [编队之外的贡献](#contributions-from-outside-the-crew) |
-| 4 | 文件所有权：只改自己拥有的；其余由控制器路由 | [车道纪律](#lane-discipline)；所有权清单就是摘要里的**进行中** |
-| 5 | 常设支出及其每次重跑的上限；编队的每周支出份额 | [审批，形状 A](#approvals-three-shapes)；[支出上限与自我纠错扫描](#spend-ceilings-and-self-correction-sweeps)；`SPEND` 参数 |
-| 6 | 职责终点是一份未打戳的 READY；应召打戳；永不合并 | [READY 契约](#the-ready-contract)、[READY](https://github.com/garrytan/gstack/blob/main/captain/templates/READY.md) 与 [槽位召唤](https://github.com/garrytan/gstack/blob/main/captain/templates/slot-call.md) 模板、[ship-policy.md](https://github.com/garrytan/gstack/blob/main/docs/ship-policy.md#stamp-at-merge) |
-| 7 | 每条车道一份报告：结果，含其 Failed or skipped、Also changed 和 Unverified 行，PR、Needs、Cost、Lesson、Approvals | [Drive 布局](#drive-layout)；[报告模板](https://github.com/garrytan/gstack/blob/main/captain/templates/report.md) |
-| 8 | 一条通路：一切经过控制器，绝不点对点 | [角色](#roles)；[车道纪律](#lane-discipline) |
-| 9 | 双手：真浏览器、所有者的会话或本地操作都经过控制器 | [所有者的设备](#the-owners-device) |
-| 10 | 继续干；只有范围变更、冲突、缺权限、已批计划前提失效或需要所有者决策时才回来 | [车道纪律](#lane-discipline) |
-| 11 | 付费工作之前先清掉仓库的廉价护栏 | [车道纪律](#lane-discipline)；`GUARD_CHECKS` 参数 |
-| 12 | 给所有者的决定用大白话送达，每个选项都带成本 | [审批，形状 B](#approvals-three-shapes)；[unattended.md](https://github.com/garrytan/gstack/blob/main/docs/unattended.md#owner-brief) |
+| 2 | 验证纪律：先诊断、聚焦检查、在冻结树上完整跑一遍免费套件 | 仓库自己的验证章节（gstack 的在 [AGENTS.md](https://github.com/garrytan/gstack/blob/main/AGENTS.md#validation-discipline)）；[车道纪律](#车道纪律) |
+| 3 | 外部 diff 是不可信输入；正确的修复要连同作者署名一起落地 | [编队之外的贡献](#编队之外的贡献) |
+| 4 | 文件所有权：只改自己拥有的；其余由控制器路由 | [车道纪律](#车道纪律)；所有权清单就是摘要里的**进行中** |
+| 5 | 常设支出及其每次重跑的上限；编队的每周支出份额 | [审批，形状 A](#审批三种形状)；[支出上限与自我纠错扫描](#支出上限与自我纠错扫描)；`SPEND` 参数 |
+| 6 | 职责终点是一份未打戳的 READY；应召打戳；永不合并 | [READY 契约](#ready-契约)、[READY](https://github.com/garrytan/gstack/blob/main/captain/templates/READY.md) 与 [槽位召唤](https://github.com/garrytan/gstack/blob/main/captain/templates/slot-call.md) 模板、[ship-policy.md](https://github.com/garrytan/gstack/blob/main/docs/ship-policy.md#stamp-at-merge) |
+| 7 | 每条车道一份报告：结果，含其 Failed or skipped、Also changed 和 Unverified 行，PR、Needs、Cost、Lesson、Approvals | [Drive 布局](#drive-布局)；[报告模板](https://github.com/garrytan/gstack/blob/main/captain/templates/report.md) |
+| 8 | 一条通路：一切经过控制器，绝不点对点 | [角色](#角色)；[车道纪律](#车道纪律) |
+| 9 | 双手：真浏览器、所有者的会话或本地操作都经过控制器 | [所有者的设备](#所有者的设备) |
+| 10 | 继续干；只有范围变更、冲突、缺权限、已批计划前提失效或需要所有者决策时才回来 | [车道纪律](#车道纪律) |
+| 11 | 付费工作之前先清掉仓库的廉价护栏 | [车道纪律](#车道纪律)；`GUARD_CHECKS` 参数 |
+| 12 | 给所有者的决定用大白话送达，每个选项都带成本 | [审批，形状 B](#审批三种形状)；[unattended.md](https://github.com/garrytan/gstack/blob/main/docs/unattended.md#owner-brief) |
 | 13 | 预门禁放在小机器上：测试层在远程跑 | [pregate.md](https://github.com/garrytan/gstack/blob/main/docs/pregate.md#remote-gate)；`REMOTE_PREGATE` 参数 |
-| 14 | 绝不把 `BASE` 合进 READY 的 PR；列车在一个临时 worktree 里合并 | [合并列车](#merge-trains)；[ship-policy.md](https://github.com/garrytan/gstack/blob/main/docs/ship-policy.md#run-a-merge-train) |
-| 15 | READY 之前在 `## [Unreleased]` 下写 CHANGELOG 条目；打戳只碰 `STAMP_FILES` | [ship-policy.md](https://github.com/garrytan/gstack/blob/main/docs/ship-policy.md#stamp-at-merge)；[READY 契约](#the-ready-contract) |
-| 16 | 不稳定重跑：一次、同一棵树、记录在案；两次就是真的 | [TESTING_INTERNALS.md](https://github.com/garrytan/gstack/blob/main/docs/TESTING_INTERNALS.md#flaky-reruns)（门禁侧）；[每日不稳定修复轮](#the-daily-flaky-pass)（车道侧与台账） |
+| 14 | 绝不把 `BASE` 合进 READY 的 PR；列车在一个临时 worktree 里合并 | [合并列车](#合并列车)；[ship-policy.md](https://github.com/garrytan/gstack/blob/main/docs/ship-policy.md#run-a-merge-train) |
+| 15 | READY 之前在 `## [Unreleased]` 下写 CHANGELOG 条目；打戳只碰 `STAMP_FILES` | [ship-policy.md](https://github.com/garrytan/gstack/blob/main/docs/ship-policy.md#stamp-at-merge)；[READY 契约](#ready-契约) |
+| 16 | 不稳定重跑：一次、同一棵树、记录在案；两次就是真的 | [TESTING_INTERNALS.md](https://github.com/garrytan/gstack/blob/main/docs/TESTING_INTERNALS.md#flaky-reruns)（门禁侧）；[每日不稳定修复轮](#每日不稳定修复轮)（车道侧与台账） |
 | 17 | 新文件遵循仓库关于入口、隔离与布局的约定 | 仓库自己的 `AGENTS.md`（`REPO_CONVENTIONS` 参数指明章节） |
-| 18 | 外部 PR 是 bug 报告：48 小时内回复，7 天内给出结论；真正的修复在 main 上重写并署名；只有纯文档 PR 经通读后原样合并 | [编队之外的贡献](#contributions-from-outside-the-crew) |
+| 18 | 外部 PR 是 bug 报告：48 小时内回复，7 天内给出结论；真正的修复在 main 上重写并署名；只有纯文档 PR 经通读后原样合并 | [编队之外的贡献](#编队之外的贡献) |
 | 19 | 只涉及 CHANGELOG 的冲突归列车解决，不归车道 | 并入第 14 条：[ship-policy.md](https://github.com/garrytan/gstack/blob/main/docs/ship-policy.md#ship-before-ready)（"打戳提交保留 pin 的回执"） |
-| 20 | 契约变更之前取的 READY 需要一份新回执 | [READY 契约](#the-ready-contract) |
-| 21 | 审批、规划请示与合并请示走三种形状 | [审批](#approvals-three-shapes)；[capy/skill/gstack/captain.md](https://github.com/garrytan/gstack/blob/main/capy/skill/gstack/captain.md) |
-| 22 | 每个 READY 之前跑 /gstack-ship；块里带 `SHIP_RECEIPT`；打戳提交只装工具输出 | [ship-policy.md](https://github.com/garrytan/gstack/blob/main/docs/ship-policy.md#ship-before-ready)；[车道 READY 前的 /gstack-ship 序列](#the-lanes-gstack-ship-sequence-before-ready) |
+| 20 | 契约变更之前取的 READY 需要一份新回执 | [READY 契约](#ready-契约) |
+| 21 | 审批、规划请示与合并请示走三种形状 | [审批](#审批三种形状)；[capy/skill/gstack/captain.md](https://github.com/garrytan/gstack/blob/main/capy/skill/gstack/captain.md) |
+| 22 | 每个 READY 之前跑 /gstack-ship；块里带 `SHIP_RECEIPT`；打戳提交只装工具输出 | [ship-policy.md](https://github.com/garrytan/gstack/blob/main/docs/ship-policy.md#ship-before-ready)；[车道 READY 前的 /gstack-ship 序列](#车道-ready-前的-gstack-ship-序列) |
 | 23 | 评审循环收敛：第 1 轮后冻结范围，之后各轮只看增量，设轮数上限与阻塞底线 | `/gstack-ship` 与 `/review` 技能自带的收敛策略（[skills.md](/skills/#gstack-ship)）；编队用一行点名它，且只设范围旋钮（`REVIEW_SCOPE`） |
-| 24 | 先规划再建造：一次按规模定好的 `/autoplan` 是建造车道的第一个动作；规划请示上行，所有者的话进了运行记录并回报 `APPROVED` 后才开始建造 | [先规划再建造](#plan-before-build)；[简报模板](https://github.com/garrytan/gstack/blob/main/captain/templates/brief.md) |
+| 24 | 先规划再建造：一次按规模定好的 `/autoplan` 是建造车道的第一个动作；规划请示上行，所有者的话进了运行记录并回报 `APPROVED` 后才开始建造 | [先规划再建造](#先规划再建造)；[简报模板](https://github.com/garrytan/gstack/blob/main/captain/templates/brief.md) |
 
 ## 车道纪律
 
@@ -227,7 +227,7 @@ limit while it waits on PRs (GST-1713)"），而 PR 正文把代码、回执和�
   本条覆盖"等待走操作，绝不停轮询唤醒"那条规则
   （[unattended.md](https://github.com/garrytan/gstack/blob/main/docs/unattended.md#report-length)）。
   控制器从不热等待；跑 /gstack-ship 的车道遵循 `ship/DRIVER.md` 里的等待
-  （[车道 READY 前的 /gstack-ship 序列](#the-lanes-gstack-ship-sequence-before-ready)）。
+  （[车道 READY 前的 /gstack-ship 序列](#车道-ready-前的-gstack-ship-序列)）。
 - **批量读取。** 相互独立的读取（文件、grep、PR 与线程状态）放进一个并行
   程序，而不是一次一个调用。每个调用至多返回 4k 字符；长输出（日志、测试
   输出、diff）落到 `~/.capy/work` 下的文件里，车道再用 `grep` 或分页读取
@@ -300,7 +300,7 @@ Captain，Captain 再请那个项目的 Captain 创建并持有这条线程，�
 **先收尾再开工。** 只要一个仓库的队列里还坐着超过 10 个已完工的 PR（绿灯、
 已评审、只等合并），Captain 就不在该仓库启动新的修复线程。它先合并或关闭
 它们，关闭只按已落地、已被取代或已放弃三种口径
-（[不留孤儿工作](#no-orphaned-work)）。严重热修不受此限：安全、数据丢失、
+（[不留孤儿工作](#不留孤儿工作)）。严重热修不受此限：安全、数据丢失、
 main 变红或安装损坏。为什么：等待中的完工 PR 会过期、会冲突，而每条新修复
 线程都往一个没人清的队列里添数。
 
@@ -356,7 +356,7 @@ main 变红或安装损坏。为什么：等待中的完工 PR 会过期、会�
   结论的外部 PR，并逐条重新指派。没有任何东西因为"老了"而被关闭。
 - **关闭只按已落地、已被取代或已放弃。** 编队 PR 的关闭只有三种口径：已
   落地（链接合并提交）、已被取代（链接替代品）、已放弃（引用决定，尝试被
-  搁置时链接记录：[先写下来再搁置](#write-it-up-before-you-shelve-it)）。
+  搁置时链接记录：[先写下来再搁置](#先写下来再搁置)）。
   其他一切都算待抢救：由活跃所有者把它重建到当前 main 上，队列长时排在该
   区域的下一波。"又旧又冲突"是所有者离开后完工工作的常态模样，不是关闭
   它的理由。PR 的年龄按 `createdAt` 算：机器人会碰每条 PR，"最近更新"
@@ -380,14 +380,14 @@ issue 展示编队真正在做什么，所以让它们保持真实：
 - 归档线程之前，把它持有的每个 open issue 转派给后继或 Captain，只关闭
   已完成的；只要还有一个处于工作状态的 issue 挂在线程上，
   `gstack-archive-check thread` 就拒绝归档，并把 Backlog 与 Needs you 的
-  issue 列成备注供你转派（[不留孤儿工作](#no-orphaned-work)）。
+  issue 列成备注供你转派（[不留孤儿工作](#不留孤儿工作)）。
 - 每次唤醒，让你碰过的每个 issue 保持准确：状态、指派人和链接。
 - 没人会去做的未指派 Todo 进 Backlog。
 - 评审或 /gstack-ship 遗留的推迟发现绝不开 issue：它们留在 PR 的发现清单
   或其 `## Deferred findings` 小节里，PR 合并时仍未处理的随之关闭。真有人
   会做的后续工作，开一条 issue 并指名所有者。
 - 每日清扫把 Backlog 之外、指派人已归档的 open issue 转派给活跃所有者
-  （[不留孤儿工作](#no-orphaned-work)），并把无人碰过 2 天、指派人闲置且
+  （[不留孤儿工作](#不留孤儿工作)），并把无人碰过 2 天、指派人闲置且
   没有 open PR 的 issue 关闭、转派或挪进 Backlog。所属线程已归档的 open PR
   也一并重新指派，且绝不因"老了"而关闭。
 - 清扫会跳过指派给人的 issue（比如一件在等所有者的请示），以及一个 Waiting
@@ -414,7 +414,7 @@ issue 展示编队真正在做什么，所以让它们保持真实：
 
 **车道送什么。** 计划与其门禁用项目外的人也能跟上的大白话写：改什么、为何
 是现在、这次变更做什么、花多少钱、车道选哪个，以及带字母编号的请示行列出
-选项（[请示格式](#the-ask-format)）。`gstack-owner-brief render --captain --out <run dir>`
+选项（[请示格式](#请示格式)）。`gstack-owner-brief render --captain --out <run dir>`
 从计划的 `## ELI5`、`## Before → after`、`## Why it matters`、
 `## What caused this work` 和 `## Big decisions` 各节打出这些（同时存进
 `gate.json` 的 `eli5`，这样 `gstack-gate render` 开场就是它们），附成本行
@@ -425,7 +425,7 @@ issue 展示编队真正在做什么，所以让它们保持真实：
 `CAPTAIN_BRIEF_WILL_REOPEN` 退出，车道先改计划，只有真正的产品分叉才传
 `--allow-reopen`。车道把它整份送出，作为 needs-you 报告，此时什么都不建。
 
-**控制器中转什么。** 一条以下文形状 B 发给所有者的请示，选项用[请示格式](#the-ask-format)："do it"（采纳全部推荐，含计划变更、全范围、含后续项）
+**控制器中转什么。** 一条以下文形状 B 发给所有者的请示，选项用[请示格式](#请示格式)："do it"（采纳全部推荐，含计划变更、全范围、含后续项）
 是默认值；点名选项（如 "A2"）则改选该项。按初稿原样执行的计划永远不是
 默认值。
 
@@ -546,7 +546,7 @@ CHANGELOG 片段署名致谢贡献者，`Co-authored-by` 只放在原样保留�
 未被采纳即关闭、四条里采纳不足一条、且最近 90 天没有任何一条被采纳（合并
 或重建）；关闭超额 PR 的备注写明，只要有一条被采纳限额即解除。这套步骤在
 仓库里的正式表述是
-[CONTRIBUTING.md](/contributing/#how-a-contributors-pr-lands)。
+[CONTRIBUTING.md](/contributing/#贡献者的-pr-如何落地)。
 
 为什么：所有者，2026-11："i want us to rewrite / run our own review on all
 bug fixes because i don't trust contributor code!"
@@ -599,7 +599,7 @@ bug fixes because i don't trust contributor code!"
    车道在等待，不是失败。它把 `gstack-base-red wait --pause <file>` 注册为
    后台操作，告诉控制器是哪些用例挂住了它，`BASE_GREEN` 后运行
    `/gstack-ship --resume <record>`；条件回执上不发 READY，带 `gates` 的
-   列车除外（[其他仓库的合并列车](#merge-trains-for-other-repos)）。
+   列车除外（[其他仓库的合并列车](#其他仓库的合并列车)）。
 9. READY：`gstack-ship-queue ready --pr <n> --pregate <pregate.json> --screen|--no-screen`；
    送出打印的块。/gstack-ship 打印出回执后车道就运行这一步，见下。
 10. 槽位召唤之后，打戳提交保留 pin 的回执；用同一份回执重新 READY，不跑
@@ -659,11 +659,11 @@ base、不是草稿、GitHub 未报告冲突、且最新提交上的检查全绿
 **`DRAIN:` 行意味着本轮就清。** 完工 PR 超过 6 条、或有 PR 已等 24 小时
 以上时，count 打印它。先清队再开新活：
 
-1. 落掉每条已有已验证 READY 的 PR（[direct land](#direct-land-merge-direct)）。
+1. 落掉每条已有已验证 READY 的 PR（[direct land](#direct-landmerge-direct)）。
 2. 其余的分流进下面两条车道。
 3. 给每个闲置所有者一行话的下一步：在 head 上跑 /gstack-ship、`ready`、
    合并 main 并解决冲突，或"进第 N 批"。线程已消失的 PR 换新所有者
-   （[不留孤儿工作](#no-orphaned-work)）。
+   （[不留孤儿工作](#不留孤儿工作)）。
 
 **车道 1：低风险 PR 独自落地，用它自己的绿 head。** main 移动时既不重
 merge 也不重测，前提是仓库已通过一次计时的
@@ -706,7 +706,7 @@ PR 在它自己的绿 head 上合并，版本在发布时设定
    issue 时，才带评论移入 Done；已 Done 的跳过；否则保持打开并评论原因。
    报告已关闭、跳过和失败的代码。部分运行之后，用 `tools.issue.read` 对账
    并重跑：已 Done 的代码会被跳过。已落地 PR 的线程在其 PR 全部不再 open
-   之前保持不归档（R91）；届时经[该检查](#no-orphaned-work)归档。
+   之前保持不归档（R91）；届时经[该检查](#不留孤儿工作)归档。
 3. 发布：每次常规 stable 切版之前（周一与周四，14:00 UTC），以及落地一条
    片段带 `important:` 的 PR 的同一轮（READY 写着 `rides the daily cut`；
    [release-cut.md](https://github.com/garrytan/gstack/blob/main/crew/docs/release-cut.md#the-daily-check)），
@@ -931,7 +931,7 @@ autoplan 运行打出它。
 ## 摘要
 
 `DIGEST.md` 在控制器的每一轮重写：**需要你**（只有所有者能做的决定，按
-[请示格式](#the-ask-format)；空着是目标）、**新进展**（落了什么、改了什么，
+[请示格式](#请示格式)；空着是目标）、**新进展**（落了什么、改了什么，
 新的在前）、**进行中**（每条车道、它持有什么、状态、上一份报告的年龄）。
 年龄把停滞变成控制器的下一个动作。控制器归档一条线程时，同一轮就把它从
 **进行中**移除。
@@ -1004,11 +1004,11 @@ gstack 读不到宿主的成本数据，所以上限是一条规则加模板里�
    线程，标记为需要全新上下文重启。缓存读取单列一旁，绝不折算进去，因为
    缓存重的 agent 线程一旦过了线，几乎个个都超 100 倍。这个比率只是起点：
    动手前先拿编队自己一周的线程校准。
-3. 常驻线程在自用 token 到 250M 或满 3 天时轮换，如[车道上下文](#lane-context)
+3. 常驻线程在自用 token 到 250M 或满 3 天时轮换，如[车道上下文](#车道上下文)
    所述；审计列出越过任一条的线程。
 4. 停滞检查：闲置 8 小时以上的每条线程贴一个标签：本应继续（送出下一步）、
    在等人（点名谁、等什么）或有意挂起（点名什么会唤醒它）。持有 open PR
-   的线程绝不被标记待归档（[不留孤儿工作](#no-orphaned-work)）。
+   的线程绝不被标记待归档（[不留孤儿工作](#不留孤儿工作)）。
 
 每周一次，审计加三行把支出和用户所得连起来：自我管道占比（只改了团队自己
 工具的已合并 PR，占全部已合并 PR）、当周交付的每样东西首次使用时所有者的
@@ -1029,7 +1029,7 @@ gstack 读不到宿主的成本数据，所以上限是一条规则加模板里�
 两三个模型家族、只读、互不看见，读编队的工作流规则、CI 配置和记分卡，列出
 损坏、浪费或自相矛盾之处，每次审计不到 $15。控制器对每条头条发现先对照
 来源核实再行动，确定性问题（错路径、过期数字、死链）立刻落地修复，一切
-策略取舍合并成一条带字母的请示交给所有者（[请示格式](#the-ask-format)）。
+策略取舍合并成一条带字母的请示交给所有者（[请示格式](#请示格式)）。
 
 ## 所有者的设备
 
