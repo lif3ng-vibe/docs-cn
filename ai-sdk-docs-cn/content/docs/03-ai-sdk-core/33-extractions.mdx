@@ -72,7 +72,7 @@ async function readInvoiceFile(model: Experimental_ExtractionModel, url: URL) {
 }
 ```
 
-在其他服务器运行时上的安装与传输要求，请参阅[安全 URL 抓取](/docs/advanced/secure-url-fetching#core-file-downloads)。
+在其他服务器运行时上的安装与传输要求，请参阅[安全 URL 抓取](/docs/advanced/secure-url-fetching#核心文件下载)。
 
 ## 字段类型
 
@@ -100,13 +100,13 @@ async function readInvoiceFile(model: Experimental_ExtractionModel, url: URL) {
 | Anthropic | `anthropic.extractionModel('claude-sonnet-5-5')` |
 | Google    | `google.extractionModel('gemini-4-hydrogen')`    |
 
-它们适配结构化的语言模型输出，并在一次提示词中抽取所有字段。Anthropic 在字段超过 16 个时会拆成并行调用发送，参见 [Anthropic 抽取模型](/providers/ai-sdk-providers/anthropic#extraction-models)。它们对缺失值返回 `null`，但不提供 `pNull`、`confidence`、`guess` 或 `source`。在为某个任务选择模型之前，请用你自己标注的示例评判质量。
+它们适配结构化的语言模型输出，并在一次提示词中抽取所有字段。Anthropic 在字段超过 16 个时会拆成并行调用发送，参见 [Anthropic 抽取模型](/providers/ai-sdk-providers/anthropic#提取模型)。它们对缺失值返回 `null`，但不提供 `pNull`、`confidence`、`guess` 或 `source`。在为某个任务选择模型之前，请用你自己标注的示例评判质量。
 
 - 空字符串和空列表会以 `null` 返回。
 - 数字、时长和数字列表项会四舍五入到 `decimals`。
 - 当提供商拒绝请求时，该请求中的字段会被报告为已拒绝，并且 `experimental_extract` 抛出 `Experimental_ExtractionRefusalError`。
 
-[AI Gateway](/providers/ai-sdk-providers/ai-gateway#extraction-models) 既提供 `gateway.extractionModel('scaledown/extract-1')` 这样的抽取模型，也提供 `gateway.extractionModel('openai/gpt-6-luna')` 这样的语言模型。支持的字段类型取决于模型，因此网关会在请求发出之后才报告不支持的字段。
+[AI Gateway](/providers/ai-sdk-providers/ai-gateway#提取模型) 既提供 `gateway.extractionModel('scaledown/extract-1')` 这样的抽取模型，也提供 `gateway.extractionModel('openai/gpt-6-luna')` 这样的语言模型。支持的字段类型取决于模型，因此网关会在请求发出之后才报告不支持的字段。
 
 ## 模型别名与注册表
 
@@ -141,7 +141,7 @@ const { answers } = await experimental_extract({
 
 注册表 ID 使用 `providerId:modelId` 形式。自定义别名优先于回退（fallback）提供商，回退提供商只解析未知的模型 ID。
 
-直接传给 `experimental_extract` 的字符串 ID 会通过默认提供商解析。默认提供商是 [AI Gateway](/providers/ai-sdk-providers/ai-gateway#extraction-models)，除非设置了 `globalThis.AI_SDK_DEFAULT_PROVIDER`，因此 `model: 'scaledown/extract-1'` 无需导入提供商即可使用。配置的默认提供商必须有 `extractionModel` 方法。下面的示例通过自定义提供商把上文注册表中的一个别名暴露出来：
+直接传给 `experimental_extract` 的字符串 ID 会通过默认提供商解析。默认提供商是 [AI Gateway](/providers/ai-sdk-providers/ai-gateway#提取模型)，除非设置了 `globalThis.AI_SDK_DEFAULT_PROVIDER`，因此 `model: 'scaledown/extract-1'` 无需导入提供商即可使用。配置的默认提供商必须有 `extractionModel` 方法。下面的示例通过自定义提供商把上文注册表中的一个别名暴露出来：
 
 ```ts
 globalThis.AI_SDK_DEFAULT_PROVIDER = customProvider({

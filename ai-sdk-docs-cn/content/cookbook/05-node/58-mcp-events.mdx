@@ -290,7 +290,7 @@ export async function watchDocument({
 
 `connectAuthProvider` 为直接的 MCP 请求获取凭据，包括目录发现。`experimental_connectEventsAdapter` 把订阅管理委托给 Connect。两者使用同一个解析后的 `tokenParams` 对象，因此发现与订阅使用同一个已授权账户。
 
-适配器会自动从客户端的传输层获取 MCP URL，你只需指定一次。适配器上显式设置的 `mcpUrl` 选项会覆盖该 URL；Connect 在发送凭据之前仍会校验该端点。设置 `ttlMs: null` 后，Connect 会持续管理续期，直到你显式停止该订阅。生命周期选项、列表和清理状态请参阅[受管订阅参考](/docs/reference/ai-sdk-core/mcp-events#managed-subscriptions)。
+适配器会自动从客户端的传输层获取 MCP URL，你只需指定一次。适配器上显式设置的 `mcpUrl` 选项会覆盖该 URL；Connect 在发送凭据之前仍会校验该端点。设置 `ttlMs: null` 后，Connect 会持续管理续期，直到你显式停止该订阅。生命周期选项、列表和清理状态请参阅[受管订阅参考](/docs/reference/ai-sdk-core/mcp-events#托管订阅)。
 
 在订阅之前，先部署 `/hooks` 接收器。验证 Connect 转发的投递时，请使用 `@vercel/connect/mcp` 中的 `experimental_verifyMcpEvent`，而不是 `experimental_createMCPEventWebhook`——后者配合共享事件存储验证的是直接的 MCP 投递。持久化接收、去重和模型处理仍由你的应用负责。请把返回的订阅 ID 与其被授权的应用绑定关系一起保存；如果投递在绑定保存之前到达，应持久保留它或返回一个可重试的失败，而不是猜测它的接收方。
 
@@ -298,4 +298,4 @@ export async function watchDocument({
 
 - [MCP 事件指南](/docs/ai-sdk-core/mcp-events)
 - [事件存储与 webhook 参考](/docs/reference/ai-sdk-core/mcp-events)
-- [受管适配器参考](/docs/reference/ai-sdk-core/mcp-events#managed-subscriptions)
+- [受管适配器参考](/docs/reference/ai-sdk-core/mcp-events#托管订阅)

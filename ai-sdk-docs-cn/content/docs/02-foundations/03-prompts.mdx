@@ -3,7 +3,7 @@ title: 提示词
 description: 了解 AI SDK 中使用的提示词（prompt）结构。
 ---
 
-# Prompts
+# 提示词
 
 提示词（prompt）是你提供给[大型语言模型（LLM）](/docs/foundations/overview#大语言模型)的指令，用来告诉它要做什么。
 就像向别人问路一样：问题越清晰，得到的指引就越好。
@@ -259,7 +259,7 @@ const result = await generateText({
 
 ##### 示例：图像 URL（字符串）
 
-对于不受信任的图像 URL，请先配置[受保护的下载传输（guarded download transport）](#custom-download-function-experimental)，再在你的服务器上下载它们。
+对于不受信任的图像 URL，请先配置[受保护的下载传输（guarded download transport）](#自定义下载函数实验性)，再在你的服务器上下载它们。
 
 ```ts highlight="8-12"
 const result = await generateText({
@@ -280,35 +280,34 @@ const result = await generateText({
 });
 ```
 
-#### File Parts
+#### 文件部分
 
 <Note type="warning">
-  Only a few providers and models currently support file parts: [Google
-  Generative AI](/providers/ai-sdk-providers/google), [Google Vertex
-  AI](/providers/ai-sdk-providers/google-vertex),
-  [OpenAI](/providers/ai-sdk-providers/openai) (for `wav` and `mp3` audio with
-  `gpt-4o-audio-preview`), [Anthropic](/providers/ai-sdk-providers/anthropic),
-  [OpenAI](/providers/ai-sdk-providers/openai) (for `pdf`).
+  目前只有少数提供商和模型支持文件部分：[Google
+  Generative AI](/providers/ai-sdk-providers/google)、[Google Vertex
+  AI](/providers/ai-sdk-providers/google-vertex)、
+  [OpenAI](/providers/ai-sdk-providers/openai)（配合 `gpt-4o-audio-preview` 支持 `wav` 和 `mp3` 音频）、[Anthropic](/providers/ai-sdk-providers/anthropic)、
+  [OpenAI](/providers/ai-sdk-providers/openai)（支持 `pdf`）。
 </Note>
 
-User messages can include file parts. A file can be one of the following:
+用户消息可以包含文件部分。文件可以是以下形式之一：
 
-- base64-encoded file:
-  - `string` with base-64 encoded content
-  - data URL `string`, e.g. `data:image/png;base64,...`
-- binary data:
+- base64 编码文件：
+  - 包含 base64 编码内容的 `string`
+  - data URL `string`，例如 `data:image/png;base64,...`
+- 二进制数据：
   - `ArrayBuffer`
   - `Uint8Array`
   - `Buffer`
-- URL:
-  - http(s) URL `string`, e.g. `https://example.com/some.pdf`
-  - `URL` object, e.g. `new URL('https://example.com/some.pdf')`
+- URL：
+  - http(s) URL `string`，例如 `https://example.com/some.pdf`
+  - `URL` 对象，例如 `new URL('https://example.com/some.pdf')`
 
-You need to specify the MIME type of the file you are sending.
+你需要指定所发送文件的 MIME 类型。
 
-当你的服务器下载远程文件部分（file parts）时，同样适用这些 [URL 下载保护措施](#custom-download-function-experimental)。
+当你的服务器下载远程文件部分（file parts）时，同样适用这些 [URL 下载保护措施](#自定义下载函数实验性)。
 
-##### Example: PDF file from Buffer
+##### 示例：来自 Buffer 的 PDF 文件
 
 ```ts highlight="12-15"
 import { google } from '@ai-sdk/google';
@@ -333,7 +332,7 @@ const result = await generateText({
 });
 ```
 
-##### Example: mp3 audio file from Buffer
+##### 示例：来自 Buffer 的 mp3 音频文件
 
 ```ts highlight="12-14"
 import { openai } from '@ai-sdk/openai';
@@ -357,20 +356,20 @@ const result = await generateText({
 });
 ```
 
-#### Custom Download Function (Experimental)
+#### 自定义下载函数（实验性）
 
 <Note type="warning">
   默认的下载行为只会校验 URL 本身，不会检查主机名解析到何处。当你的服务器在
   Node.js 上下载由用户、模型或工具提供的 URL 时，请通过
   `experimental_download: createDownload({fetch})` 传入 `guarded-fetch` 传输
-  （transport）。参见 [URL 安全获取](/docs/advanced/secure-url-fetching#core-file-downloads)。
+  （transport）。参见 [URL 安全获取](/docs/advanced/secure-url-fetching#核心文件下载)。
 </Note>
 
-You can use custom download functions to implement throttling, retries, authentication, caching, and more.
+你可以使用自定义下载函数来实现限流、重试、鉴权、缓存等功能。
 
-The default download implementation automatically downloads files in parallel when they are not supported by the model.
+默认的下载实现会在模型不支持某些文件时自动并行下载它们。
 
-Custom download function can be passed via the `experimental_download` property:
+自定义下载函数可以通过 `experimental_download` 属性传入：
 
 ```ts
 const result = await generateText({
@@ -406,17 +405,16 @@ const result = await generateText({
 ```
 
 <Note>
-  The `experimental_download` option is experimental and may change in future
-  releases.
+  `experimental_download` 选项是实验性的，可能在未来的版本中变更。
 </Note>
 
-### Assistant Messages
+### 助手消息
 
-Assistant messages are messages that have a role of `assistant`.
-They are typically previous responses from the assistant
-and can contain text, reasoning, and tool call parts.
+助手消息是 `role` 为 `assistant` 的消息。
+它们通常是助手先前的响应，
+可以包含文本、推理和工具调用部分。
 
-#### Example: Assistant message with text content
+#### 示例：包含文本内容的助手消息
 
 ```ts highlight="5"
 const result = await generateText({
@@ -428,7 +426,7 @@ const result = await generateText({
 });
 ```
 
-#### Example: Assistant message with text content in array
+#### 示例：包含数组形式文本内容的助手消息
 
 ```ts highlight="7"
 const result = await generateText({
@@ -443,7 +441,7 @@ const result = await generateText({
 });
 ```
 
-#### Example: Assistant message with tool call content
+#### 示例：包含工具调用内容的助手消息
 
 ```ts highlight="7-14"
 const result = await generateText({
@@ -465,11 +463,10 @@ const result = await generateText({
 });
 ```
 
-#### Example: Assistant message with file content
+#### 示例：包含文件内容的助手消息
 
 <Note>
-  This content part is for model-generated files. Only a few models support
-  this, and only for file types that they can generate.
+  此内容部分用于模型生成的文件。只有少数模型支持它，且仅限于模型能够生成的文件类型。
 </Note>
 
 ```ts highlight="9-11"
@@ -491,17 +488,16 @@ const result = await generateText({
 });
 ```
 
-### Tool messages
+### 工具消息
 
 <Note>
-  [Tools](/docs/foundations/tools) (also known as function calling) are programs
-  that you can provide an LLM to extend its built-in functionality. This can be
-  anything from calling an external API to calling functions within your UI.
-  Learn more about Tools in [the next section](/docs/foundations/tools).
+  [工具](/docs/foundations/tools)（也称为函数调用）是你可以提供给 LLM 的程序，用于扩展其内置功能。
+  它可以是调用外部 API，也可以是调用你 UI 中的函数等。
+  在[下一节](/docs/foundations/tools)中了解更多关于工具的内容。
 </Note>
 
-For models that support [tool](/docs/foundations/tools) calls, assistant messages can contain tool call parts, and tool messages can contain tool output parts.
-A single assistant message can call multiple tools, and a single tool message can contain multiple tool results.
+对于支持[工具](/docs/foundations/tools)调用的模型，助手消息可以包含工具调用部分，工具消息可以包含工具输出部分。
+一条助手消息可以调用多个工具，一条工具消息可以包含多个工具结果。
 
 ```ts highlight="14-42"
 const result = await generateText({
@@ -557,10 +553,10 @@ const result = await generateText({
 });
 ```
 
-#### Multi-modal Tool Results
+#### 多模态工具结果
 
-Tool results can be multi-part and multi-modal, e.g. a text and an image.
-You can use `output: { type: 'content', value: [...] }` to specify multi-part tool results.
+工具结果可以是多部分且多模态的，例如一段文本和一张图像。
+你可以使用 `output: { type: 'content', value: [...] }` 来指定多部分工具结果。
 
 ```ts highlight="14-27"
 const result = await generateText({
@@ -615,11 +611,11 @@ const result = await generateText({
 });
 ```
 
-### System Messages
+### 系统消息
 
-System messages are messages that are sent to the model before the user messages to guide the assistant's behavior.
-Sending system messages in `messages` requires `allowSystemInMessages: true`.
-You can alternatively use the `instructions` property.
+系统消息是在用户消息之前发送给模型的消息，用于引导助手的行为。
+在 `messages` 中发送系统消息需要设置 `allowSystemInMessages: true`。
+你也可以改用 `instructions` 属性。
 
 ```ts highlight="3,5"
 const result = await generateText({

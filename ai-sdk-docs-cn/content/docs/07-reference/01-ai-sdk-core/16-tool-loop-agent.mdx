@@ -608,7 +608,7 @@ console.log(result.text);
       type: 'DownloadFunction | undefined',
       isOptional: true,
       description:
-        '实验性：自定义下载函数，用于为工具或模型获取文件/URL。默认情况下，如果模型不支持给定媒体类型的 URL，则会下载文件。使用 `ai` 中的 `createDownload({ fetch, maxBytes })` 可以在自定义 fetch 传输或大小限制下保持默认行为。对于不可信的 URL，请参阅[安全 URL 获取](/docs/advanced/secure-url-fetching#core-file-downloads)。',
+        '实验性：自定义下载函数，用于为工具或模型获取文件/URL。默认情况下，如果模型不支持给定媒体类型的 URL，则会下载文件。使用 `ai` 中的 `createDownload({ fetch, maxBytes })` 可以在自定义 fetch 传输或大小限制下保持默认行为。对于不可信的 URL，请参阅[安全 URL 获取](/docs/advanced/secure-url-fetching#核心文件下载)。',
     },
     {
       name: 'maxOutputTokens',
@@ -777,7 +777,7 @@ const result = await agent.generate({
       type: 'Experimental_Steering',
       isOptional: true,
       description:
-        "使用 `experimental_createSteering()` 创建的实验性引导（steering）对象。通过 `steering.steer()` 发送的消息会在下一个步骤边界处——即当前步骤及其工具调用完成之后——作为用户消息加入。向 `steer()` 传入 `{ interrupt: true }` 可以取消一个尚未产生任何输出的模型调用，并在同一步骤中携带该消息重新发起调用。通过 `steering.queue()` 发送的消息会等待模型完成当前任务后加入，每个任务加入一条。等待中的消息会让循环再进行一个步骤，除非满足某个停止条件。`steer()` 与 `queue()` 会以 `{ type: 'delivered', id, message, stepNumber }` 或 `{ type: 'not-delivered', id, message, reason }` resolve。参见[引导](/docs/agents/loop-control#steering)。",
+        "使用 `experimental_createSteering()` 创建的实验性引导（steering）对象。通过 `steering.steer()` 发送的消息会在下一个步骤边界处——即当前步骤及其工具调用完成之后——作为用户消息加入。向 `steer()` 传入 `{ interrupt: true }` 可以取消一个尚未产生任何输出的模型调用，并在同一步骤中携带该消息重新发起调用。通过 `steering.queue()` 发送的消息会等待模型完成当前任务后加入，每个任务加入一条。等待中的消息会让循环再进行一个步骤，除非满足某个停止条件。`steer()` 与 `queue()` 会以 `{ type: 'delivered', id, message, stepNumber }` 或 `{ type: 'not-delivered', id, message, reason }` resolve。参见[引导](/docs/agents/loop-control#引导steering)。",
     },
     {
       name: 'options',
@@ -900,7 +900,7 @@ for await (const chunk of stream.textStream) {
       type: 'Experimental_Steering',
       isOptional: true,
       description:
-        "使用 `experimental_createSteering()` 创建的实验性引导（steering）对象。通过 `steering.steer()` 发送的消息会在下一个步骤边界处——即当前步骤及其工具调用完成之后——作为用户消息加入。向 `steer()` 传入 `{ interrupt: true }` 可以取消一个尚未产生任何输出的模型调用，并在同一步骤中携带该消息重新发起调用。通过 `steering.queue()` 发送的消息会等待模型完成当前任务后加入，每个任务加入一条。等待中的消息会让循环再进行一个步骤，除非满足某个停止条件。`steer()` 与 `queue()` 会以 `{ type: 'delivered', id, message, stepNumber }` 或 `{ type: 'not-delivered', id, message, reason }` resolve。参见[引导](/docs/agents/loop-control#steering)。",
+        "使用 `experimental_createSteering()` 创建的实验性引导（steering）对象。通过 `steering.steer()` 发送的消息会在下一个步骤边界处——即当前步骤及其工具调用完成之后——作为用户消息加入。向 `steer()` 传入 `{ interrupt: true }` 可以取消一个尚未产生任何输出的模型调用，并在同一步骤中携带该消息重新发起调用。通过 `steering.queue()` 发送的消息会等待模型完成当前任务后加入，每个任务加入一条。等待中的消息会让循环再进行一个步骤，除非满足某个停止条件。`steer()` 与 `queue()` 会以 `{ type: 'delivered', id, message, stepNumber }` 或 `{ type: 'not-delivered', id, message, reason }` resolve。参见[引导](/docs/agents/loop-control#引导steering)。",
     },
     {
       name: 'options',

@@ -855,7 +855,7 @@ console.log(text);
       type: 'Experimental_Steering',
       isOptional: true,
       description:
-        "使用 `experimental_createSteering()` 创建的实验性引导（steering）对象。通过 `steering.steer()` 发送的消息会在下一个步骤边界（当前步骤及其工具调用完成之后）作为用户消息加入。向 `steer()` 传入 `{ interrupt: true }` 可取消一个尚未产生任何输出的模型调用，并在同一步骤中带上该消息重新发起调用。通过 `steering.queue()` 发送的消息会等待模型完成当前任务，并按每个任务加入一条。等待中的消息会让循环再多进行一个步骤，除非满足了停止条件。`steer()` 和 `queue()` 会以 `{ type: 'delivered', id, message, stepNumber }` 或 `{ type: 'not-delivered', id, message, reason }` 完成。请参阅[引导](/docs/agents/loop-control#steering)。",
+        "使用 `experimental_createSteering()` 创建的实验性引导（steering）对象。通过 `steering.steer()` 发送的消息会在下一个步骤边界（当前步骤及其工具调用完成之后）作为用户消息加入。向 `steer()` 传入 `{ interrupt: true }` 可取消一个尚未产生任何输出的模型调用，并在同一步骤中带上该消息重新发起调用。通过 `steering.queue()` 发送的消息会等待模型完成当前任务，并按每个任务加入一条。等待中的消息会让循环再多进行一个步骤，除非满足了停止条件。`steer()` 和 `queue()` 会以 `{ type: 'delivered', id, message, stepNumber }` 或 `{ type: 'not-delivered', id, message, reason }` 完成。请参阅[引导](/docs/agents/loop-control#引导steering)。",
     },
     {
       name: 'experimental_download',
@@ -2070,7 +2070,7 @@ console.log(text);
               name: 'stoppedBy',
               type: "'model' | 'stop-condition' | 'tool-without-execute' | 'approval' | undefined",
               description:
-                '生成停止其工具循环的原因。与描述最后一次模型调用的 `finishReason` 不同，它说明是模型、停止条件、没有 `execute` 函数的工具，还是工具审批结束了循环。请参阅[循环控制](/docs/agents/loop-control#why-the-loop-stopped)。',
+                '生成停止其工具循环的原因。与描述最后一次模型调用的 `finishReason` 不同，它说明是模型、停止条件、没有 `execute` 函数的工具，还是工具审批结束了循环。请参阅[循环控制](/docs/agents/loop-control#循环为何停止)。',
             },
             {
               name: 'usage',
@@ -2688,7 +2688,7 @@ console.log(text);
       name: 'stoppedBy',
       type: "'model' | 'stop-condition' | 'tool-without-execute' | 'approval' | undefined",
       description:
-        '生成停止其工具循环的原因。与描述最后一次模型调用的 `finishReason` 不同，它说明是模型、停止条件、没有 `execute` 函数的工具，还是工具审批结束了循环。请参阅[循环控制](/docs/agents/loop-control#why-the-loop-stopped)。`generateText` 和 `ToolLoopAgent` 总是会设置该值。',
+        '生成停止其工具循环的原因。与描述最后一次模型调用的 `finishReason` 不同，它说明是模型、停止条件、没有 `execute` 函数的工具，还是工具审批结束了循环。请参阅[循环控制](/docs/agents/loop-control#循环为何停止)。`generateText` 和 `ToolLoopAgent` 总是会设置该值。',
     },
     {
       name: 'usage',

@@ -29,8 +29,8 @@
 | S6 | providers/01 其余 43 页（含新增 tencent/inworld/subquadratic/liquid/scaledown/parallel + 缺口补翻 heygen） | 43 | 8594 | ✅ | 7eaf08f0 |
 | S7 | providers 其余分区（harnesses 11/observability/openai-compat/community/adapters；含缺口补翻 topxai） | 27 | 2447 | ✅ | f43b93a5 |
 | S8 | cookbook 全部（含新增 durable-agent-dts 705 行/redis-agent-memory/webmcp-tools/mcp-events） | 17 | 2516 | ✅ | 9cfa0b51 |
-| S9 | 基线缝隙补漏 5 页（/reply 确认选项 A 已纳入）：25-settings、05-embed、06-embed-many、02-workflow-chat-transport（mod）+ 51-websocket-chat-transport（新页 393 行） | 5 | ~600 | ⬜ | |
-| S10 | 构建演练（pnpm install + 带 base build）+ 残留/粗体闭合/跨页锚点终检 + GLOSSARY 终检补充 + progress 终态对齐 | — | — | ⬜ | |
+| S9 | 基线缝隙补漏 5 页（/reply 确认选项 A 已纳入）：25-settings、05-embed、06-embed-many、02-workflow-chat-transport（mod）+ 51-websocket-chat-transport（新页 393 行） | 5 | ~600 | ✅ | 80ece08f |
+| S10 | 构建演练（pnpm install + 带 base build）+ 残留/粗体闭合/跨页锚点终检 + GLOSSARY 终检补充 + progress 终态对齐 | — | — | ✅ | 本 commit |
 
 ## S0（3 项，churn≈86 行）
 - renamed→docs/02-getting-started/10-nextjs-pages-router.mdx docs/02-getting-started/03-nextjs-pages-router.mdx
@@ -276,13 +276,15 @@
 - modified cookbook/05-node/80-local-caching-middleware.mdx
 - modified cookbook/05-node/85-repair-json-with-jsonrepair.mdx
 
-## 页数对账
+## 页数对账（终态）
 
-- 官方清单 229 项 = 实际工作 223 页（S1-S8，含 2 页缺口补翻 heygen/topxai）+ 改名对 3（S0，新旧两侧合一计）+ 基线缝隙新页 51-websocket（S9 待确认）+ tools-registry/registry.ts（不随）
-- 本轮如含 S9：实际翻译/修订 228 页 + 机械批 3 页
+- 官方清单 229 项 = 实际工作 223 页（S1-S8，含 2 页缺口补翻 heygen/topxai）+ 改名对 3（S0，新旧两侧合一计）+ tools-registry/registry.ts（不随）
+- S9 缝隙补漏 5 页（4 mod + 51-websocket 新页）→ 全窗口 231 页全部交付
+- 镜像 content mdx 575 个 = 上游 2c6308e 树逐文件对齐（35 新增 + 3 改名 + 193 修改 + 307 未动）
+- S10 终检：带 base 构建通过；18-tools 单引号 JSX 字符串截断修复（构建暴露）；清单内 17 页首轮英文散文残留补译（193 行 + 47 标题 + 映射同步）；清单外 17 页 42 行存量残留按「清单外不动」边界保留待后续（见 issue #15 收官回帖）；GLOSSARY 终检补充批次 10 条
 
-## 下一步
+## 终态说明
 
-1. ~~S0~~ ✅ 574be5b6；~~S1~~ ✅（4 个子批：foundations 4 / getting-started 10 / 迁移排错 6；01-overview、04-tools、05-tool-invocation-missing-result 3 页 diff 仅为英文语法修正，中文语义已一致 → 零改动）
-2. 按 S2→S8（→S9）→S10 顺序继续；每批：翻译/修订 + 锚点映射 + commit + push + issue 回帖进度
-3. S10 终检全绿后 STATUS=done；基线推进（upstreamSha/updatedAt）由 workflow 收尾步完成，本进程不改 sites.json
+- 全部批次 S0-S10 完成（批次表无未勾项）；基线 5028fa4→2c6308e 全窗口闭合，镜像与上游 2c6308e 对齐
+- 基线推进（sites.json upstreamSha/manifest/updatedAt）由 workflow 收尾步自动完成，本进程未改 sites.json
+- 已知上游继承瑕疵：03-openai.mdx「The table above lists popular models.」上游原文即重复，镜像忠实跟随

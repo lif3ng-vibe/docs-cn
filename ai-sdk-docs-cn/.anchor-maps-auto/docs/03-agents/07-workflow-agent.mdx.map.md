@@ -42,9 +42,9 @@ Replace `experimental_output` with `output` | 用 `output` 替换 `experimental_
 WorkflowAgent: Use `needsApproval` for human-in-the-loop tools | WorkflowAgent 中对人机协作工具使用 `needsApproval` | workflowagent-中对人机协作工具使用-needsapproval
 `uiMessages` / `collectUIMessages` is gone | `uiMessages` / `collectUIMessages` 已移除 | uimessages--collectuimessages-已移除
 Non-streaming generation | 非流式生成 | 非流式生成
-Approval round trips without streaming | Approval round trips without streaming | approval-round-trips-without-streaming
-Deadlines, cancellation, and replay | Deadlines, cancellation, and replay | deadlines-cancellation-and-replay
-Replace `experimental_context` with `runtimeContext` and `toolsContext` | Replace `experimental_context` with `runtimeContext` and `toolsContext` | replace-experimental_context-with-runtimecontext-and-toolscontext
-Everything else | Everything else | everything-else
-Next Steps | Next Steps | next-steps
+Approval round trips without streaming | 无流式的审批往返 | 无流式的审批往返
+Deadlines, cancellation, and replay | 截止时间、取消与重放 | 截止时间取消与重放
+Replace `experimental_context` with `runtimeContext` and `toolsContext` | 用 `runtimeContext` 与 `toolsContext` 替换 `experimental_context` | 用-runtimecontext-与-toolscontext-替换-experimental_context
+Everything else | 其余选项 | 其余选项
+Next Steps | 下一步 | 下一步
 Tool execution concurrency | 工具执行并发 | 工具执行并发

@@ -74,7 +74,7 @@ const result = await experimental_decide({
 - `FilePart`：`{ type: 'file', mediaType: string, data: ... }`，遵循 SDK 的文件约定。图像可使用字节、base64 字符串或 URL。也支持带标签的文件数据（tagged file data）。远程 URL 需要 `experimental_download`，并在模型调用前被下载。没有该 hook 时会抛出 `DownloadError`。
 - JSON：`{ type: 'json', value: JSONValue }`。
 
-对于不受信任的文件 URL，请使用 `experimental_download: createDownload({ fetch })`，并搭配一个在建立连接时校验 DNS 的传输实现，例如 Node.js 上的 `guarded-fetch`。模型的 `fetch` 不涵盖 Core 的状态下载。参见[安全 URL 抓取](/docs/advanced/secure-url-fetching#core-file-downloads)。
+对于不受信任的文件 URL，请使用 `experimental_download: createDownload({ fetch })`，并搭配一个在建立连接时校验 DNS 的传输实现，例如 Node.js 上的 `guarded-fetch`。模型的 `fetch` 不涵盖 Core 的状态下载。参见[安全 URL 抓取](/docs/advanced/secure-url-fetching#核心文件下载)。
 
 语言模型决策适配器只接受图像文件。底层模型必须支持该文件数据形态。Gateway 会将图像文件转发给所路由到的决策模型，该模型必须支持图像输入。TypeSafe AI 只接受文本和 JSON 状态。
 
@@ -95,7 +95,7 @@ const result = await experimental_decide({
 | Liquid      | `liquid.decisionModel('d1.2')`                         |
 | SubQ        | `subquadratic.decisionModel('subq-snap-1.2')`          |
 
-TypeSafe AI 的 [Jev](https://vercel.com/i/what-is-jev)、OpenAI 的 [Decisions API](https://developers.openai.com/api/docs/guides/decisions)、[Perplexity 的决策模型](/providers/ai-sdk-providers/perplexity#decision-models)以及 [Google 的 Decisions API](/providers/ai-sdk-providers/google#decision-models) 提供原生的 Choice、Score 与 Boolean 决策。回答以问题 ID 作为键，Choice 与 Score 的回答包含原生概率分布。
+TypeSafe AI 的 [Jev](https://vercel.com/i/what-is-jev)、OpenAI 的 [Decisions API](https://developers.openai.com/api/docs/guides/decisions)、[Perplexity 的决策模型](/providers/ai-sdk-providers/perplexity#决策模型)以及 [Google 的 Decisions API](/providers/ai-sdk-providers/google#决策模型) 提供原生的 Choice、Score 与 Boolean 决策。回答以问题 ID 作为键，Choice 与 Score 的回答包含原生概率分布。
 
 Anthropic 将结构化语言模型输出适配到全部三种类型，在同一次提示词中求值所有问题。其 Boolean 回答包含由提示词引导出的 P(true) 估计值，且 Choice 与 Score 回答不包含概率分布。请选择支持该提供商结构化输出 API 的模型，并在为任务选定模型之前，先基于你自己的带标注样本评估判别质量。
 

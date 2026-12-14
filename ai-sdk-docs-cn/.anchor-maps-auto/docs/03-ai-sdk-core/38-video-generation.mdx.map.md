@@ -1,5 +1,5 @@
 Video Generation | 视频生成 | 视频生成
-Video Generation | Video Generation | video-generation
+Video Generation | 视频生成 | 视频生成
 URL download protection | URL 下载保护 | url-下载保护
 Settings | 设置 | 设置
 Aspect Ratio | 宽高比 | 宽高比
@@ -11,13 +11,13 @@ Generating Multiple Videos | 生成多个视频 | 生成多个视频
 Image-to-Video Generation | 图生视频 | 图生视频
 First and Last Frame | 首帧与尾帧 | 首帧与尾帧
 Reference Inputs | 参考输入 | 参考输入
-Providing a Seed | Providing a Seed | providing-a-seed
-Provider-specific Settings | Provider-specific Settings | provider-specific-settings
-Abort Signals and Timeouts | Abort Signals and Timeouts | abort-signals-and-timeouts
-Polling | Polling | polling
-Webhooks | Webhooks | webhooks
-Custom Headers | Custom Headers | custom-headers
-Warnings | Warnings | warnings
-Additional Provider-specific Metadata | Additional Provider-specific Metadata | additional-provider-specific-metadata
-Error Handling | Error Handling | error-handling
-Video Models | Video Models | video-models
+Providing a Seed | 提供种子值 | 提供种子值
+Provider-specific Settings | 提供商特定设置 | 提供商特定设置
+Abort Signals and Timeouts | 中止信号与超时 | 中止信号与超时
+Polling | 轮询 | 轮询
+Webhooks | Webhook | webhook
+Custom Headers | 自定义请求头 | 自定义请求头
+Warnings | 警告 | 警告
+Additional Provider-specific Metadata | 其他提供商特有元数据 | 其他提供商特有元数据
+Error Handling | 错误处理 | 错误处理
+Video Models | 视频模型 | 视频模型

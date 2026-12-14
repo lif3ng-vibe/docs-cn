@@ -51,7 +51,7 @@ AI SDK 生态提供了与不同执行运行时的集成：
 
 使用 Azure Durable Task 扩展时，原生工具默认作为持久化活动（activity）执行。该扩展提供了独立的检查点机制、重试策略、持久化决策存储和流适配器。包装一个智能体返回的是一个新的持久化智能体；它并不会让对原始实例的调用变得持久化。
 
-Azure 扩展已在 npm 上发布为 `ai-sdk-azure-durable-task`，目前处于公开预览（public preview）阶段。包装现有智能体时，如果存在公开的 `ToolLoopAgent.settings` getter，`attachDurability` 会从中继承受支持的设置。较早的 AI SDK 版本则需要显式传入原始设置。[Azure Durable Task 指南](/cookbook/guides/durable-agent-dts#wrap-an-existing-toolloopagent-instead)展示了这两种情况。
+Azure 扩展已在 npm 上发布为 `ai-sdk-azure-durable-task`，目前处于公开预览（public preview）阶段。包装现有智能体时，如果存在公开的 `ToolLoopAgent.settings` getter，`attachDurability` 会从中继承受支持的设置。较早的 AI SDK 版本则需要显式传入原始设置。[Azure Durable Task 指南](/cookbook/guides/durable-agent-dts#改为包装现有的-toolloopagent)展示了这两种情况。
 
 这些集成并非对所有原生智能体选项或结果形态都是开箱即用的替代品。在选择之前，请比较受支持的设置、部署要求、状态存储与流式行为。
 

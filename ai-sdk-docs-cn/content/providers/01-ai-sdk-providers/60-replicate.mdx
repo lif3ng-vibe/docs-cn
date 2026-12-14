@@ -33,7 +33,7 @@ AI SDK 对模型字符串默认使用 AI Gateway。Gateway 通过单个 API 密�
 export AI_GATEWAY_API_KEY=your_api_key_here
 ```
 
-Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
 配置请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
 
 当前的 [Gateway 提供商列表](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options#available-providers)并未将 Replicate 列为推理提供商。Gateway 标签页调用的模型也可以从 Replicate 获取，但 Gateway 会通过其支持的推理提供商来路由这些请求，不会把请求发送到 Replicate。如需调用 Replicate，请使用直连标签页；不要把 `providerOptions.gateway.order` 设置为不受支持的提供商 slug。

@@ -71,7 +71,7 @@ export const POST = experimental_createMCPEventWebhook({
 
 **识别重复的智能体运行**。如果智能体在 `onEvent` 内部完成，但后续某个操作抛出异常（例如数据库写入），处理器会返回 `503`。随后同一条事件的重投递可能再次运行智能体，产生另一条 `invoke_agent` 追踪。这些 span 不会自动包含 MCP 服务器或事件标识。
 
-在[配置好 OpenTelemetry tracer 提供者](/docs/ai-sdk-core/telemetry#enabling-telemetry)之后，可以在 `onEvent` 内部使用以下模式，把该标识附加到智能体 span 上。其中 `model` 是你配置的语言模型，`subscription` 与 `event` 则是该回调的参数：
+在[配置好 OpenTelemetry tracer 提供者](/docs/ai-sdk-core/telemetry#启用遥测)之后，可以在 `onEvent` 内部使用以下模式，把该标识附加到智能体 span 上。其中 `model` 是你配置的语言模型，`subscription` 与 `event` 则是该回调的参数：
 
 ```ts
 import { OpenTelemetry } from '@ai-sdk/otel';
@@ -108,7 +108,7 @@ const agent = new ToolLoopAgent({
 await agent.generate({ prompt: JSON.stringify(event.data) });
 ```
 
-这样就能识别出重复的运行；但你的应用仍需对处理本身进行去重。有关 `enrichSpan` 的更多信息，参见[自定义 OpenTelemetry span 属性](/docs/ai-sdk-core/telemetry#custom-opentelemetry-span-attributes)。
+这样就能识别出重复的运行；但你的应用仍需对处理本身进行去重。有关 `enrichSpan` 的更多信息，参见[自定义 OpenTelemetry span 属性](/docs/ai-sdk-core/telemetry#自定义-opentelemetry-span-属性)。
 
 两个可选回调用于处理已签名的订阅生命周期消息：
 

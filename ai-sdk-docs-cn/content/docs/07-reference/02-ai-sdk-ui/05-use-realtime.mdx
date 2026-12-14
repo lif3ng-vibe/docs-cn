@@ -84,7 +84,7 @@ function LiveConversation() {
 当前的持续浏览器运行时支持 JSON/PCM16 WebSocket 媒体
 配置，可以通过应用中继（`api.websocket`），或者对于声明了
 `client-secret-websocket` 连接的模型，使用短期 token（`api.token`）直连提供商。AI Gateway Live 模型支持 token 流程；参见
-[AI Gateway Live 模型](/providers/ai-sdk-providers/ai-gateway#live-models)。
+[AI Gateway Live 模型](/providers/ai-sdk-providers/ai-gateway#live-模型)。
 仅凭持续对话语义并不能保证支持所有
 编解码器或传输方式。拥有自有音频管线的应用可以使用底层
 提供商来支持其他受支持的编解码器。OpenAI 特有的设置
@@ -187,7 +187,7 @@ WebRTC 通过 SDP 协商音频，因此请省略固定的音频格式以及仅�
 
 ### 提供商自有会话
 
-对于 [Mistral 语音智能体](/providers/ai-sdk-providers/mistral#realtime-voice-agents)，
+对于 [Mistral 语音智能体](/providers/ai-sdk-providers/mistral#实时语音智能体)，
 请使用 `api: { provider: '/api/mistral-realtime' }`。Mistral 提供商会在内部处理 LiveKit。
 该 Hook 会对该端点调用 `POST` 来创建会话，并调用
 `DELETE ?sessionId=...` 来关闭会话。服务端使用其 API

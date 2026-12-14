@@ -597,7 +597,7 @@ const result = streamSpeech({
 
 ## 实时模型
 
-对于可信的[服务器持有的连接](/docs/ai-sdk-core/realtime#server-owned-connections)，`getServerWebSocketConfig()` 会复用 Gateway 的 HTTP 身份验证、协议、团队和自定义请求头。仅支持会话意图（conversation intent）。identity codec 仅在 Gateway 路由在其事件中包含归一化用量时才透传该用量；连接设置中的凭证仍保留在你的服务器上。
+对于可信的[服务器持有的连接](/docs/ai-sdk-core/realtime#服务器自有连接)，`getServerWebSocketConfig()` 会复用 Gateway 的 HTTP 身份验证、协议、团队和自定义请求头。仅支持会话意图（conversation intent）。identity codec 仅在 Gateway 路由在其事件中包含归一化用量时才透传该用量；连接设置中的凭证仍保留在你的服务器上。
 
 <Note type="warning">
   实时支持为实验性功能，API 可能在补丁版本中变更。

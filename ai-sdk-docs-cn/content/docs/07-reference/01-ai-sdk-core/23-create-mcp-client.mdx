@@ -196,7 +196,7 @@ description: 创建用于连接 MCP 服务器的客户端
                       type: 'FetchFunction',
                       isOptional: true,
                       description:
-                        '内置 HTTP/SSE 传输及其 OAuth 请求使用的可选自定义 fetch 实现，例如针对用户配置的服务器 URL 使用 `guarded-fetch` 传输（参见[保护远程服务器 URL](/docs/ai-sdk-core/mcp-tools#securing-remote-server-urls)）。在服务器运行时（包括 Node.js）上，当授权服务器与 MCP 服务器不同源时，此处的 OAuth 需要一个在连接时进行 DNS 校验的 fetch。对于需要请求级（request-local）fetch 的运行时也很有用。',
+                        '内置 HTTP/SSE 传输及其 OAuth 请求使用的可选自定义 fetch 实现，例如针对用户配置的服务器 URL 使用 `guarded-fetch` 传输（参见[保护远程服务器 URL](/docs/ai-sdk-core/mcp-tools#保障远程服务器-url-的安全)）。在服务器运行时（包括 Node.js）上，当授权服务器与 MCP 服务器不同源时，此处的 OAuth 需要一个在连接时进行 DNS 校验的 fetch。对于需要请求级（request-local）fetch 的运行时也很有用。',
                     },
                   ],
                 },

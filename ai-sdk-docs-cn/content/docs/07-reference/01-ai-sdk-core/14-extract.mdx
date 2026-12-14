@@ -31,7 +31,7 @@ import { experimental_extract } from 'ai';
 | `onStart`               | `(event: Experimental_ExtractStartEvent) => void`                                              | 在抽取操作开始时调用。                                                                                                                         |
 | `onEnd`                 | `(event: Experimental_ExtractEndEvent) => void`                                                | 在抽取操作成功完成时调用。                                                                                                                     |
 
-除非提供 `experimental_download`，否则 state 中的远程文件 URL 会以 `DownloadError` 被拒绝。模型的 `fetch` 选项不适用于这些下载。参见[安全 URL 抓取](/docs/advanced/secure-url-fetching#core-file-downloads)。
+除非提供 `experimental_download`，否则 state 中的远程文件 URL 会以 `DownloadError` 被拒绝。模型的 `fetch` 选项不适用于这些下载。参见[安全 URL 抓取](/docs/advanced/secure-url-fetching#核心文件下载)。
 
 完整的 `onStart` 与 `onEnd` 事件字段参见[生命周期回调](/docs/ai-sdk-core/lifecycle-callbacks#experimental_extract)。
 
@@ -47,7 +47,7 @@ import { experimental_extract } from 'ai';
 | `duration` | `unit`（`seconds`、`minutes`、`hours`、`days`、`weeks`、`months`、`years`）、`integer`、`decimals` |
 | `list`     | 必需 `items`（`text`、`number` 或 `date`）、`integer`、`decimals`                                 |
 
-每个字段都接受可选的 `instructions`，取值可为字符串、JSON 对象或 JSON 数组。参见[字段类型](/docs/ai-sdk-core/extractions#field-types)。
+每个字段都接受可选的 `instructions`，取值可为字符串、JSON 对象或 JSON 数组。参见[字段类型](/docs/ai-sdk-core/extractions#字段类型)。
 
 ## 结果
 

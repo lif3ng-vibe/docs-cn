@@ -32,7 +32,7 @@ console.log(image.base64);
 export AI_GATEWAY_API_KEY=your_api_key_here
 ```
 
-Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
 配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
 
 当前的 [Gateway 提供商列表](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options#available-providers)尚未将 Fal 收录为推理提供商。Gateway 标签页调用的模型 Fal 也提供，但 Gateway 会通过其支持的推理提供商来路由这些请求，而不会把请求发送给 Fal。要调用 Fal 请使用直接连接标签页；不要把 `providerOptions.gateway.order` 设为不支持的提供商 slug。
@@ -105,7 +105,7 @@ const fal = createFal({
 <Note type="warning">
   提供商会使用 `createFal` 的 `fetch` 选项从 Fal 返回的 URL 下载生成的图像。在
   Node.js 上，请在该处传入 `guarded-fetch` 传输以校验 DNS 结果。参见
-  [安全 URL 获取](/docs/advanced/secure-url-fetching#opt-in-dns-protection-on-nodejs)。
+  [安全 URL 获取](/docs/advanced/secure-url-fetching#在-nodejs-上可选启用-dns-保护)。
 </Note>
 
 ### 基本用法

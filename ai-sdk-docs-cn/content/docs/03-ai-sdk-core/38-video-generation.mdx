@@ -3,7 +3,7 @@ title: 视频生成
 description: 了解如何使用 AI SDK 生成视频。
 ---
 
-# Video Generation
+# 视频生成
 
 <Note>
   视频生成是实验性功能。API 可能会在未来版本中变更。
@@ -31,7 +31,7 @@ const uint8Array = video.uint8Array; // Uint8Array video data
 
 ## URL 下载保护
 
-提供商轮询请求使用提供商的 `fetch` 选项；最终视频下载则使用 `download` 选项。对于 Node.js 上的不可信 URL，请为这两处都传入 `guarded-fetch` transport（`download: createDownload({ fetch })`）。参见[安全 URL 获取](/docs/advanced/secure-url-fetching#core-file-downloads)。
+提供商轮询请求使用提供商的 `fetch` 选项；最终视频下载则使用 `download` 选项。对于 Node.js 上的不可信 URL，请为这两处都传入 `guarded-fetch` transport（`download: createDownload({ fetch })`）。参见[安全 URL 获取](/docs/advanced/secure-url-fetching#核心文件下载)。
 
 ## 设置
 
@@ -243,10 +243,10 @@ const { video } = await generateVideo({
 
 提供商会按媒体类型（图像或视频）分发每个参考，并在参考类型不受支持时发出警告（例如，仅接受图像参考的提供商会警告并忽略视频参考）。
 
-### Providing a Seed
+### 提供种子值
 
-You can provide a seed to the `experimental_generateVideo` function to control the output of the video generation process.
-If supported by the model, the same seed will always produce the same video.
+你可以向 `experimental_generateVideo` 函数提供种子值（seed），以控制视频生成过程的输出。
+如果模型支持，相同的种子值将始终生成相同的视频。
 
 ```tsx highlight={"7"}
 import { experimental_generateVideo as generateVideo } from 'ai';
@@ -259,12 +259,11 @@ const { video } = await generateVideo({
 });
 ```
 
-### Provider-specific Settings
+### 提供商特定设置
 
-Video models often have provider- or even model-specific settings.
-You can pass such settings to the `experimental_generateVideo` function
-using the `providerOptions` parameter. The options for the provider
-become request body properties.
+视频模型通常具有提供商甚至模型特有的设置。
+你可以使用 `providerOptions` 参数把这些设置传给
+`experimental_generateVideo` 函数。提供商的选项会成为请求体属性。
 
 ```tsx highlight={"8-10"}
 import { experimental_generateVideo as generateVideo } from 'ai';
@@ -280,11 +279,11 @@ const { video } = await generateVideo({
 });
 ```
 
-### Abort Signals and Timeouts
+### 中止信号与超时
 
-`experimental_generateVideo` accepts an optional `abortSignal` parameter of
-type [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal)
-that you can use to abort the video generation process or set a timeout.
+`experimental_generateVideo` 接受一个可选的 `abortSignal` 参数，其类型为
+[`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal)，
+你可以用它中止视频生成过程或设置超时。
 
 ```ts highlight={"7"}
 import { experimental_generateVideo as generateVideo } from 'ai';
@@ -298,13 +297,12 @@ const { video } = await generateVideo({
 ```
 
 <Note>
-  Video generation typically takes longer than image generation. Consider using
-  longer timeouts (60 seconds or more) depending on the model and video length.
+  视频生成通常比图像生成耗时更长。请根据模型和视频长度考虑使用更长的超时时间（60 秒或更多）。
 </Note>
 
-### Polling
+### 轮询
 
-Video generation is an asynchronous process that can take several minutes to complete. The SDK automatically polls the provider to check if the video is ready. You can configure the polling behavior:
+视频生成是一个异步过程，可能需要几分钟才能完成。SDK 会自动轮询提供商以检查视频是否就绪。你可以配置轮询行为：
 
 ```tsx highlight={"8-11"}
 import { experimental_generateVideo as generateVideo } from 'ai';
@@ -321,15 +319,13 @@ const { video } = await generateVideo({
 });
 ```
 
-For durable workflows that provide their own sleep primitive, pass it as
-`poll.delay`. The custom delay is used for both polling intervals and webhook
-timeouts.
+对于提供自带休眠原语的持久化工作流，请把它作为 `poll.delay` 传入。
+该自定义延迟会同时用于轮询间隔和 webhook 超时。
 
-### Webhooks
+### Webhook
 
-For models with native webhook support, pass a `webhook` factory that returns a
-public URL and a promise that resolves when your application receives the
-webhook request:
+对于原生支持 webhook 的模型，请传入一个 `webhook` 工厂函数，它返回一个
+公开 URL，以及一个在你的应用收到 webhook 请求时 resolve 的 promise：
 
 ```tsx highlight={"8-15"}
 import { fal } from '@ai-sdk/fal';
@@ -349,20 +345,18 @@ const { video } = await generateVideo({
 });
 ```
 
-`createWebhook` is an application-specific helper that registers a webhook
-listener before returning. Its `received` promise must resolve with the request
-`headers` and `body`. The SDK sends `url` to the provider, waits for `received`,
-and then retrieves the completed video.
+`createWebhook` 是一个应用特有的辅助函数，它在返回之前先注册 webhook 监听器。
+它的 `received` promise 必须以请求的 `headers` 和 `body` resolve。SDK 会把 `url`
+发送给提供商，等待 `received`，然后取回已完成的视频。
 
-You can provide `poll` together with `webhook`. For models with native webhook
-support, `poll.timeoutMs` limits how long the SDK waits for the notification.
-If the model does not support webhooks, the SDK falls back to polling with the
-provided interval and timeout.
+你可以同时提供 `poll` 和 `webhook`。对于原生支持 webhook 的模型，`poll.timeoutMs`
+限制 SDK 等待通知的时长。如果模型不支持 webhook，SDK 会回退（fallback）到使用
+所提供间隔和超时的轮询。
 
-### Custom Headers
+### 自定义请求头
 
-`experimental_generateVideo` accepts an optional `headers` parameter of type `Record<string, string>`
-that you can use to add custom headers to the video generation request.
+`experimental_generateVideo` 接受一个可选的 `headers` 参数，类型为 `Record<string, string>`，
+你可以用它为视频生成请求添加自定义请求头。
 
 ```ts highlight={"7"}
 import { experimental_generateVideo as generateVideo } from 'ai';
@@ -375,9 +369,9 @@ const { video } = await generateVideo({
 });
 ```
 
-### Warnings
+### 警告
 
-If the model returns warnings, e.g. for unsupported parameters, they will be available in the `warnings` property of the response.
+如果模型返回警告（例如针对不支持的参数），它们会在响应的 `warnings` 属性中提供。
 
 ```tsx
 const { video, warnings } = await generateVideo({
@@ -386,9 +380,9 @@ const { video, warnings } = await generateVideo({
 });
 ```
 
-### Additional Provider-specific Metadata
+### 其他提供商特有元数据
 
-Some providers expose additional metadata for the result overall or per video.
+部分提供商会针对整个结果或每个视频暴露额外的元数据。
 
 ```tsx
 const prompt = 'A cat walking on a treadmill';
@@ -408,9 +402,9 @@ console.log({
 });
 ```
 
-The outer key of the returned `providerMetadata` is the provider name. The inner values are the metadata. A `videos` key is typically present in the metadata and is an array with the same length as the top level `videos` key.
+返回的 `providerMetadata` 的外层键是提供商名称，内层值即元数据。元数据中通常存在一个 `videos` 键，它是一个数组，长度与顶层的 `videos` 键相同。
 
-When generating multiple videos with `n > 1`, you can also access per-call metadata through the `responses` array:
+当使用 `n > 1` 生成多个视频时，你还可以通过 `responses` 数组访问每次调用的元数据：
 
 ```tsx
 const { videos, responses } = await generateVideo({
@@ -430,19 +424,19 @@ for (const response of responses) {
 }
 ```
 
-### Error Handling
+### 错误处理
 
-When `experimental_generateVideo` cannot generate a valid video, it throws a [`AI_NoVideoGeneratedError`](/docs/reference/ai-sdk-errors/ai-no-video-generated-error).
+当 `experimental_generateVideo` 无法生成有效视频时，它会抛出 [`AI_NoVideoGeneratedError`](/docs/reference/ai-sdk-errors/ai-no-video-generated-error)。
 
-This error occurs when the AI provider fails to generate a video. It can arise due to the following reasons:
+当 AI 提供商未能生成视频时会发生此错误。可能的原因如下：
 
-- The model failed to generate a response
-- The model generated a response that could not be parsed
+- 模型未能生成响应
+- 模型生成的响应无法解析
 
-The error preserves the following information to help you log the issue:
+该错误会保留以下信息，帮助你记录问题：
 
-- `responses`: Metadata about the video model responses, including timestamp, model, and headers.
-- `cause`: The cause of the error. You can use this for more detailed error handling
+- `responses`：关于视频模型响应的元数据，包括时间戳、模型和请求头。
+- `cause`：错误的原因。你可以用它进行更细致的错误处理
 
 ```ts
 import {
@@ -461,7 +455,7 @@ try {
 }
 ```
 
-## Video Models
+## 视频模型
 
 | Provider                                                                        | Model                       | Features                                                                       |
 | ------------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------ |
@@ -482,4 +476,4 @@ try {
 | [xAI](/providers/ai-sdk-providers/xai#视频模型)                             | `grok-imagine-video`        | Text-to-video, image-to-video, editing, extension, R2V                         |
 | [xAI](/providers/ai-sdk-providers/xai#视频模型)                             | `grok-imagine-video-1.5`    | Text-to-video, image-to-video, editing, extension, R2V (with reference audio)  |
 
-Above are a small subset of the video models supported by the AI SDK providers. For more, see the respective provider documentation.
+以上只是 AI SDK 提供商所支持视频模型的一小部分。更多信息请参阅各提供商的文档。

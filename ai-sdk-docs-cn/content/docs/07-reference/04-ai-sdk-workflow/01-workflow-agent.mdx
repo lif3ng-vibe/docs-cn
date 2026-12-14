@@ -9,7 +9,7 @@ description: WorkflowAgent 类的 API 参考。
 
 与 `ai` 包中的 [`ToolLoopAgent`](/docs/reference/ai-sdk-core/tool-loop-agent) 不同，`WorkflowAgent` 旨在经受住进程重启、暂停以等待人工审批，并与 Workflow DevKit 的步骤机制集成。
 
-`WorkflowAgent` 并未实现 `Agent` 接口，其选项、回调与结果都与 `ToolLoopAgent` 不同。完整清单请参阅[与 ToolLoopAgent 的差异](/docs/agents/workflow-agent#differences-from-toolloopagent)。
+`WorkflowAgent` 并未实现 `Agent` 接口，其选项、回调与结果都与 `ToolLoopAgent` 不同。完整清单请参阅[与 ToolLoopAgent 的差异](/docs/agents/workflow-agent#与-toolloopagent-的差异)。
 
 `WorkflowAgent` 支持 `runtimeContext`（共享的智能体状态）和 `toolsContext`（每个工具各自的上下文）。由于这些值可能跨越工作流与步骤边界，请保持它们为可序列化的持久化数据。与 `ToolLoopAgent` 不同，不要在上下文中放置函数、类实例、symbol、数据库客户端或 SDK 客户端；请传递标识符或配置，并在步骤函数内部重建不可序列化的资源。
 
@@ -157,7 +157,7 @@ console.log(result.messages);
       type: 'DownloadFunction',
       isOptional: true,
       description:
-        "用于 URL 的默认自定义下载函数。在工作流中使用时，请为该函数标记 'use step'，并在步骤内部创建所需的 fetch 传输，而不是让其跨越工作流边界传递。每次流式调用的值会覆盖此默认值。不可信的 URL 请参见[安全 URL 抓取](/docs/advanced/secure-url-fetching#core-file-downloads)。",
+        "用于 URL 的默认自定义下载函数。在工作流中使用时，请为该函数标记 'use step'，并在步骤内部创建所需的 fetch 传输，而不是让其跨越工作流边界传递。每次流式调用的值会覆盖此默认值。不可信的 URL 请参见[安全 URL 抓取](/docs/advanced/secure-url-fetching#核心文件下载)。",
     },
     {
       name: 'experimental_sandbox',
@@ -574,7 +574,7 @@ console.log(result.usage);
 - `responseMessages` 包含生成的消息，即使 `prepareStep` 替换了输入历史。
 - `output` 默认为文本，或遵循构造函数/每次调用指定的输出规范。当输出不可用时（例如最终响应为 `tool-calls`），读取它会抛出 `NoOutputGeneratedError`。
 
-在工作流内部，`timeout` 限定模型调用，包括重试与暂停后的派发。它不会取消工具正在等待的 Hook。请使用 Workflow 运行时的 `run.cancel()` 来停止已暂停的运行。参见[截止时间、取消与重放](/docs/agents/workflow-agent#deadlines-cancellation-and-replay)。
+在工作流内部，`timeout` 限定模型调用，包括重试与暂停后的派发。它不会取消工具正在等待的 Hook。请使用 Workflow 运行时的 `run.cancel()` 来停止已暂停的运行。参见[截止时间、取消与重放](/docs/agents/workflow-agent#截止时间取消与重放)。
 
 生成失败会导致 Promise 被 reject。结束回调在完整输出解析之前运行；因此解析失败可能在 `onEnd` 已经运行后才导致 reject。现有的 Workflow 回调形态与准备优先级仍然适用；它们并非都与核心的回调 API 完全相同。
 
@@ -584,7 +584,7 @@ console.log(result.usage);
   模型响应；完整的工具/步骤耗时尚未上报。
 </Note>
 
-审批请求会出现在 `content` 与 `responseMessages` 中，无需 writable。要继续执行，请将 `responseMessages` 追加到原始历史中，并添加一条包含用户 `tool-approval-response` 的工具消息。请保留请求签名与工具调用输入；在续跑时使用相同的 `experimental_toolApprovalSecret` 环境变量引用。本地审批会在执行前校验，而由提供商执行的审批响应会被转发给提供商。参见[无需流式传输的审批往返](/docs/agents/workflow-agent#approval-round-trips-without-streaming)。
+审批请求会出现在 `content` 与 `responseMessages` 中，无需 writable。要继续执行，请将 `responseMessages` 追加到原始历史中，并添加一条包含用户 `tool-approval-response` 的工具消息。请保留请求签名与工具调用输入；在续跑时使用相同的 `experimental_toolApprovalSecret` 环境变量引用。本地审批会在执行前校验，而由提供商执行的审批响应会被转发给提供商。参见[无需流式传输的审批往返](/docs/agents/workflow-agent#无流式的审批往返)。
 
 ### `stream()`
 
@@ -718,7 +718,7 @@ const result = await agent.stream({
       type: 'DownloadFunction',
       isOptional: true,
       description:
-        "用于获取文件/URL 的自定义下载函数。在工作流中使用时，请为该函数标记 'use step'。不可信的 URL 请参见[安全 URL 抓取](/docs/advanced/secure-url-fetching#core-file-downloads)。",
+        "用于获取文件/URL 的自定义下载函数。在工作流中使用时，请为该函数标记 'use step'。不可信的 URL 请参见[安全 URL 抓取](/docs/advanced/secure-url-fetching#核心文件下载)。",
     },
     {
       name: 'experimental_sandbox',
@@ -983,7 +983,7 @@ type WorkflowAgentTimeoutConfiguration =
     };
 ```
 
-`generate()` 与 `stream()` 的 `timeout` 选项。数字表示整个运行的总截止时间（毫秒）。`generate()` 使用 `totalMs` 与 `stepMs`。`stream()` 使用全部四个值。参见[截止时间、取消与重放](/docs/agents/workflow-agent#deadlines-cancellation-and-replay)。
+`generate()` 与 `stream()` 的 `timeout` 选项。数字表示整个运行的总截止时间（毫秒）。`generate()` 使用 `totalMs` 与 `stepMs`。`stream()` 使用全部四个值。参见[截止时间、取消与重放](/docs/agents/workflow-agent#截止时间取消与重放)。
 
 ### `InferWorkflowAgentUIMessage`
 

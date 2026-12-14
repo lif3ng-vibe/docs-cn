@@ -147,7 +147,7 @@ const durationInSeconds = await result.durationInSeconds; // duration in seconds
 Deepgram 的 Nova 和 Flux 模型支持流式转写，分别通过
 `deepgram.transcription('nova-3')` 和
 `deepgram.transcription('flux-general-en')`；音频格式和提供商选项请参阅
-[Deepgram 流式转写文档](/providers/ai-sdk-providers/deepgram#streaming-transcription)。
+[Deepgram 流式转写文档](/providers/ai-sdk-providers/deepgram#流式转写)。
 
 OpenAI 的流式转写使用 `openai.transcription('gpt-realtime-whisper')`。
 Cartesia 的仅流式 Ink 2 转写使用 `cartesia.transcription('ink-2')`。ElevenLabs 的
@@ -262,7 +262,7 @@ try {
 音频下载使用的是 `download` 选项，而不是提供商的 `fetch`。对于
 Node.js 上不受信任的音频 URL，请通过
 `download: createDownload({ fetch })` 传入 `guarded-fetch` 传输。参见[安全 URL
-获取](/docs/advanced/secure-url-fetching#core-file-downloads)。
+获取](/docs/advanced/secure-url-fetching#核心文件下载)。
 
 ### 中止信号与超时
 
@@ -380,8 +380,8 @@ try {
 | [Deepgram](/providers/ai-sdk-providers/deepgram#语音转写模型)               | `nova` (+ variants)          |
 | [Deepgram](/providers/ai-sdk-providers/deepgram#语音转写模型)               | `nova-2` (+ variants)        |
 | [Deepgram](/providers/ai-sdk-providers/deepgram#语音转写模型)               | `nova-3` (+ variants)        |
-| [Deepgram](/providers/ai-sdk-providers/deepgram#flux-streaming-transcription) | `flux-general-en`          |
-| [Deepgram](/providers/ai-sdk-providers/deepgram#flux-streaming-transcription) | `flux-general-multi`       |
+| [Deepgram](/providers/ai-sdk-providers/deepgram#flux-流式转写) | `flux-general-en`          |
+| [Deepgram](/providers/ai-sdk-providers/deepgram#flux-流式转写) | `flux-general-multi`       |
 | [Gladia](/providers/ai-sdk-providers/gladia#语音转写模型)                   | `default`                    |
 | [AssemblyAI](/providers/ai-sdk-providers/assemblyai#语音转写模型)           | `assemblyai-stt-3-7`         |
 | [AssemblyAI](/providers/ai-sdk-providers/assemblyai#语音转写模型)           | `universal-2`                |
@@ -394,8 +394,8 @@ try {
 | [Cartesia](/providers/ai-sdk-providers/cartesia#transcription-models)               | `ink-whisper`                |
 | [Cartesia](/providers/ai-sdk-providers/cartesia#流式语音转写模型)     | `ink-2`                      |
 | [Fish Audio](/providers/ai-sdk-providers/fish-audio#语音转写模型)           | `transcribe-1`               |
-| [Cohere](/providers/ai-sdk-providers/cohere#transcription-models)           | `cohere-transcribe-2.0`      |
-| [Cohere](/providers/ai-sdk-providers/cohere#transcription-models)           | `cohere-transcribe-2.0-nano` |
-| [Inworld](/providers/ai-sdk-providers/inworld#transcription-models)         | `inworld/inworld-stt-1`      |
+| [Cohere](/providers/ai-sdk-providers/cohere#语音转写模型)           | `cohere-transcribe-2.0`      |
+| [Cohere](/providers/ai-sdk-providers/cohere#语音转写模型)           | `cohere-transcribe-2.0-nano` |
+| [Inworld](/providers/ai-sdk-providers/inworld#语音转写模型)         | `inworld/inworld-stt-1`      |
 
 以上只是 AI SDK 提供商所支持语音转写模型的一小部分。更多信息请参阅各提供商的文档。

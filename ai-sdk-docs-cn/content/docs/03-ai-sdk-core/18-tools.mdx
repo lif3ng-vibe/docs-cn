@@ -179,7 +179,7 @@ const result = await generateText({
       type: 'string[]',
       isOptional: true,
       description:
-        '仅从这些域名及其子域名抓取，例如 `['example.com']`。列出 `docs.example.com` 这样的子域名则只允许该子域名。同样适用于重定向。不能与 `blockedDomains` 组合使用。',
+        "仅从这些域名及其子域名抓取，例如 `['example.com']`。列出 `docs.example.com` 这样的子域名则只允许该子域名。同样适用于重定向。不能与 `blockedDomains` 组合使用。",
     },
     {
       name: 'blockedDomains',
@@ -272,6 +272,6 @@ const webFetch = createWebFetchTool({ fetch });
 
 在平台层面限制网络出站，尤其是在其他运行时上。参见[安全 URL 抓取](/docs/advanced/secure-url-fetching)。
 
-抓取到的内容是不可信的，可能包含提示词注入（prompt injection）。当智能体可以访问私有数据时，模型也可能被指示把这些数据发送到另一个站点，例如放在 URL 查询字符串中。可以用 `allowedDomains` 限制抓取、启用 `requireUrlInUserMessage` 让模型只能请求来自用户消息的 URL，或要求[工具执行审批](/docs/ai-sdk-core/tools-and-tool-calling#tool-execution-approval)。
+抓取到的内容是不可信的，可能包含提示词注入（prompt injection）。当智能体可以访问私有数据时，模型也可能被指示把这些数据发送到另一个站点，例如放在 URL 查询字符串中。可以用 `allowedDomains` 限制抓取、启用 `requireUrlInUserMessage` 让模型只能请求来自用户消息的 URL，或要求[工具执行审批](/docs/ai-sdk-core/tools-and-tool-calling#工具执行审批)。
 
 `requireUrlInUserMessage` 只检查模型最初请求的 URL，并忽略来自工具结果的 URL，因此在该模式下模型无法跟随来自搜索结果或已抓取页面的链接。来自用户提供的 URL 的 HTTP 重定向仍会被跟随（需通过 `allowedDomains`、`blockedDomains` 和地址校验）。如果你还想限制重定向目标，请将 `requireUrlInUserMessage` 与 `allowedDomains`（以及在 Node.js 上使用 `guarded-fetch`）组合使用。

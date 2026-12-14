@@ -250,7 +250,7 @@ const result = await decide({
 不设置时，state 中的 URL 会在发送任何请求之前
 抛出 `DownloadError`。对于不受信任的 URL，请使用 `experimental_download: createDownload({ fetch })`
 并在传输层中在建立连接时校验 DNS；参见
-[安全 URL 获取](/docs/advanced/secure-url-fetching#core-file-downloads)。
+[安全 URL 获取](/docs/advanced/secure-url-fetching#核心文件下载)。
 
 单一文本部分会以字符串发送，单一 JSON 部分则以结构化
 JSON 发送。文本与 JSON 部分的其他组合会用换行符连接。

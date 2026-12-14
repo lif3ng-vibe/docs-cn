@@ -74,7 +74,7 @@ const provider = createOpenAICompatible({
   图像编辑的远程输入图像也会使用同一个 fetch 下载。
 
   <Note>
-    当这里传入用于不受信任图像 URL 的 `guarded-fetch` transport 时，位于私有或本地网络（例如自托管服务器的 `http://localhost:11434/v1`）上的 `baseURL` 也会被拒绝，因为该 transport 会检查它发出的每一个请求。请将该来源加入其 `trustedOrigins` 选项。参见[安全 URL 获取](/docs/advanced/secure-url-fetching#trusted-private-endpoints)。
+    当这里传入用于不受信任图像 URL 的 `guarded-fetch` transport 时，位于私有或本地网络（例如自托管服务器的 `http://localhost:11434/v1`）上的 `baseURL` 也会被拒绝，因为该 transport 会检查它发出的每一个请求。请将该来源加入其 `trustedOrigins` 选项。参见[安全 URL 获取](/docs/advanced/secure-url-fetching#受信任的私有端点)。
   </Note>
 
 - **includeUsage** _boolean_

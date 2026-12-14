@@ -31,7 +31,7 @@ console.log(text);
 export AI_GATEWAY_API_KEY=your_api_key_here
 ```
 
-Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。配置请参阅 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参阅[模型目录](https://vercel.com/ai-gateway/models)。
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。配置请参阅 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参阅[模型目录](https://vercel.com/ai-gateway/models)。
 
 网关功能与提供商选项的支持情况取决于模型以及处理请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
 
@@ -169,7 +169,7 @@ console.log(providerMetadata?.xai?.serviceTier);
 
 ## 实时模型
 
-受信任的[服务器自有连接](/docs/ai-sdk-core/realtime#server-owned-connections)会使用 `getServerWebSocketConfig()`，携带解析后的凭证请求头，并把所选模型放入 URL。仅支持对话（conversation）意图。提供商报告的总量、可用模态/缓存计数和语音转写（transcription）时长，在存在时会以规范化用量的形式暴露。
+受信任的[服务器自有连接](/docs/ai-sdk-core/realtime#服务器自有连接)会使用 `getServerWebSocketConfig()`，携带解析后的凭证请求头，并把所选模型放入 URL。仅支持对话（conversation）意图。提供商报告的总量、可用模态/缓存计数和语音转写（transcription）时长，在存在时会以规范化用量的形式暴露。
 
 <Note type="warning">实时（Realtime）是一项实验性功能。</Note>
 

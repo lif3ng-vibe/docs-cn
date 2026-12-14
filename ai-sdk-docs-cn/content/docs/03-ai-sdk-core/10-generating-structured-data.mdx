@@ -3,7 +3,7 @@ title: 生成结构化数据
 description: 学习如何使用 AI SDK 生成结构化数据。
 ---
 
-# Generating Structured Data
+# 生成结构化数据
 
 尽管文本生成很有用，但你的使用场景很可能需要生成结构化数据。
 例如，你可能想从文本中提取信息、对数据进行分类，或者生成合成数据。
@@ -204,12 +204,9 @@ const { output } = await generateText({
 // ]
 ```
 
-`minItems` and `maxItems` must be non-negative integers, and `minItems` cannot
-be greater than `maxItems`. Use the same value for both options to require an
-exact length. The bounds are sent to providers as part of the structured output
-schema when supported, and the AI SDK independently validates the final output.
+`minItems` 和 `maxItems` 必须是非负整数，且 `minItems` 不能大于 `maxItems`。若要求数组长度精确固定，可为两个选项传入相同的值。在提供商支持时，这些界限值会作为结构化输出 schema 的一部分发送给提供商，同时 AI SDK 会独立校验最终输出。
 
-When streaming arrays with `streamText`, you can use `elementStream` to receive each completed element as it is generated:
+在使用 `streamText` 流式生成数组时，你可以使用 `elementStream` 在每个元素生成完成后立即接收它：
 
 ```ts
 import { streamText, Output } from 'ai';
@@ -233,17 +230,15 @@ for await (const hero of elementStream) {
 ```
 
 <Note>
-  Each element emitted by `elementStream` is complete and validated against your
-  element schema. This differs from `partialOutputStream`, which streams the
-  entire partial array including incomplete elements. If the model generates
-  more than `maxItems`, `elementStream` errors before emitting the first excess
-  element. This does not automatically abort provider generation, and the final
-  `output` promise rejects.
+  `elementStream` 发出的每个元素都是完整的，并且会针对你的元素 schema 进行校验。
+  这与 `partialOutputStream` 不同，后者会流式输出整个部分数组，包括未完成的元素。
+  如果模型生成的内容超过 `maxItems`，`elementStream` 会在发出第一个超出限制的元素之前报错。
+  这不会自动中止提供商的生成过程，但最终的 `output` promise 会 reject。
 </Note>
 
 ### `Output.choice()`
 
-Use `Output.choice({ options })` when you expect the model to choose from a specific set of string options, such as for classification or fixed-enum answers.
+当你期望模型从一组特定的字符串选项中进行选择时（例如分类或固定枚举的回答），可以使用 `Output.choice({ options })`。
 
 ```ts
 import { generateText, Output } from 'ai';
@@ -258,13 +253,13 @@ const { output } = await generateText({
 // output will be one of: 'sunny', 'rainy', or 'snowy'
 ```
 
-You can provide any set of string options, and the output will always be a single string value that matches one of the specified options. The AI SDK validates that the result matches one of your options, and will throw if the model returns something invalid.
+你可以提供任意一组字符串选项，输出将始终是一个匹配指定选项之一的字符串值。AI SDK 会校验结果是否匹配你的选项之一，如果模型返回了无效值则会抛出错误。
 
-This is especially useful for making classification-style generations or forcing valid values for API compatibility.
+这尤其适用于生成分类类结果，或为 API 兼容性强制取有效值。
 
 ### `Output.json()`
 
-Use `Output.json()` when you want to generate and parse unstructured JSON values from the model, without enforcing a specific schema. This is useful if you want to capture arbitrary objects, flexible structures, or when you want to rely on the model's natural output rather than rigid validation.
+当你想从模型生成并解析非结构化的 JSON 值、而不强制使用特定 schema 时，可以使用 `Output.json()`。如果你想捕获任意对象或灵活的结构，或者希望依赖模型的自然输出而非严格校验，这会很有用。
 
 ```ts
 import { generateText, Output } from 'ai';
@@ -283,13 +278,13 @@ const { output } = await generateText({
 // }
 ```
 
-With `Output.json`, the AI SDK only checks that the response is valid JSON; it doesn't validate the structure or types of the values. If you need schema validation, use the `.object` or `.array` outputs instead.
+使用 `Output.json` 时，AI SDK 只检查响应是否为有效的 JSON，不会校验值的结构或类型。如果你需要 schema 校验，请改用 `.object` 或 `.array` 输出。
 
-For more advanced validation or different structures, see [the Output API reference](/docs/reference/ai-sdk-core/output).
+如需更高级的校验或不同的结构，请参阅 [Output API 参考](/docs/reference/ai-sdk-core/output)。
 
-## Generating Structured Outputs with Tools
+## 使用工具生成结构化输出
 
-One of the key advantages of using structured output with `generateText` and `streamText` is the ability to combine it with tool calling.
+在 `generateText` 和 `streamText` 中使用结构化输出的一个关键优势，是可以将其与工具调用结合使用。
 
 ```ts
 import { generateText, Output, tool, isStepCount } from 'ai';
@@ -320,14 +315,13 @@ const { output } = await generateText({
 ```
 
 <Note>
-  When using tools with structured output, remember that generating the
-  structured output counts as a step. Configure `stopWhen` to allow enough steps
-  for both tool execution and output generation.
+  在结构化输出中使用工具时，请记住生成结构化输出本身也计为一个步骤。
+  请配置 `stopWhen`，为工具执行和输出生成预留足够的步数。
 </Note>
 
-## Property Descriptions
+## 属性描述
 
-You can add `.describe("...")` to individual schema properties to give the model hints about what each property is for. This helps improve the quality and accuracy of generated structured data:
+你可以为单个 schema 属性添加 `.describe("...")`，向模型提示每个属性的用途。这有助于提高生成的结构化数据的质量和准确性：
 
 ```ts highlight="9,16,19-20"
 import { generateText, Output } from 'ai';
@@ -356,15 +350,15 @@ const { output } = await generateText({
 });
 ```
 
-Property descriptions are particularly useful for:
+属性描述在以下场景中特别有用：
 
-- Clarifying ambiguous property names
-- Specifying expected formats or conventions
-- Providing context for complex nested structures
+- 澄清含义模糊的属性名
+- 指明期望的格式或约定
+- 为复杂的嵌套结构提供上下文
 
-## Output Name and Description
+## 输出名称与描述
 
-You can optionally specify a `name` and `description` for the output. These are used by some providers for additional LLM guidance, e.g. via tool or schema name.
+你可以为输出可选地指定 `name` 和 `description`。部分提供商会利用它们为语言模型提供额外指引，例如通过工具名或 schema 名。
 
 ```ts highlight="8-9"
 import { generateText, Output } from 'ai';
@@ -386,16 +380,16 @@ const { output } = await generateText({
 });
 ```
 
-This works with all output types that support structured generation:
+这适用于所有支持结构化生成的输出类型：
 
 - `Output.object({ name, description, schema })`
 - `Output.array({ name, description, element, minItems, maxItems })`
 - `Output.choice({ name, description, options })`
 - `Output.json({ name, description })`
 
-## Accessing Reasoning
+## 访问推理内容
 
-You can access the reasoning used by the language model to generate the object via the `reasoningText` property on the result. This property contains a string with the model's thought process, if available.
+你可以通过结果上的 `reasoningText` 属性访问语言模型生成对象时所使用的推理内容。如果可用，该属性包含一个描述模型思考过程的字符串。
 
 ```ts
 import { generateText, Output } from 'ai';
@@ -424,29 +418,25 @@ const result = await generateText({
 console.log(result.reasoningText);
 ```
 
-## Error Handling
+## 错误处理
 
-`generateText` can report structured output failures in two ways:
+`generateText` 可以通过两种方式报告结构化输出失败：
 
-- If the model response cannot be parsed or validated against the schema,
-  `generateText` rejects with an
-  [`AI_NoObjectGeneratedError`](/docs/reference/ai-sdk-errors/ai-no-object-generated-error).
-- If `generateText` returns a result without an output, accessing `result.output`
-  throws an
-  [`AI_NoOutputGeneratedError`](/docs/reference/ai-sdk-errors/ai-no-output-generated-error).
-  This can happen when the final step does not finish with a `stop` reason, for
-  example when it finishes with `tool-calls`.
+- 如果模型响应无法解析或无法通过 schema 校验，`generateText` 会以
+  [`AI_NoObjectGeneratedError`](/docs/reference/ai-sdk-errors/ai-no-object-generated-error) reject。
+- 如果 `generateText` 返回的结果中没有输出，访问 `result.output`
+  会抛出
+  [`AI_NoOutputGeneratedError`](/docs/reference/ai-sdk-errors/ai-no-output-generated-error)。
+  当最后一个步骤并非以 `stop` 原因结束（例如以 `tool-calls` 结束）时，就可能出现这种情况。
 
-The `output` property is a getter, so destructuring it also triggers this
-access.
+`output` 属性是一个 getter，因此对它进行解构同样会触发这次访问。
 
-`NoObjectGeneratedError` preserves the following information to help you log
-the issue:
+`NoObjectGeneratedError` 会保留以下信息，帮助你记录问题：
 
-- `text`: The text that was generated by the model. This can be the raw text or the tool call text, depending on the object generation mode.
-- `response`: Metadata about the language model response, including response id, timestamp, and model.
-- `usage`: Request token usage.
-- `cause`: The cause of the error (e.g. a JSON parsing error). You can use this for more detailed error handling.
+- `text`：模型生成的文本。视对象生成模式而定，可能是原始文本，也可能是工具调用文本。
+- `response`：关于语言模型响应的元数据，包括响应 ID、时间戳和模型。
+- `usage`：请求的 token 用量。
+- `cause`：错误的原因（例如 JSON 解析错误）。你可以用它进行更细致的错误处理。
 
 ```ts
 import {
@@ -477,11 +467,11 @@ try {
 }
 ```
 
-## More Examples
+## 更多示例
 
-You can see structured output generation in action using various frameworks in the following examples:
+你可以在以下示例中查看结构化输出生成在各种框架中的实际用法：
 
-### `generateText` with Output
+### 使用 Output 的 `generateText`
 
 <ExampleLinks
   examples={[
@@ -502,7 +492,7 @@ You can see structured output generation in action using various frameworks in t
   ]}
 />
 
-### `streamText` with Output
+### 使用 Output 的 `streamText`
 
 <ExampleLinks
   examples={[

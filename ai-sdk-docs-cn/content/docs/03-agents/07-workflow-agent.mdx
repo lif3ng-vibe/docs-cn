@@ -730,7 +730,7 @@ TypeScript 会在 `WorkflowAgent` 上拒绝这些选项。如果你仍以其他�
 | 生成设置、`instructions`、`toolChoice`、`activeTools`、`stopWhen`、`output`、`telemetry`、`prepareStep`、`repairToolCall`           | 仅构造函数。可用 `prepareCall` 按调用修改。                  | 构造函数，或在 `generate()` 与 `stream()` 中按调用传入。按调用传入的值会覆盖构造函数的值。                                                                                                                  |
 | `abortSignal`                                                                                                                        | 按调用传入。                                                 | 构造函数或按调用传入。                                                                                                                                                                                      |
 | `experimental_sandbox`                                                                                                               | 按调用传入。                                                 | 构造函数或按调用传入。                                                                                                                                                                                      |
-| `timeout`                                                                                                                            | 数字或对象，构造函数或按调用传入。                           | 数字或对象，按调用传入。对象不支持工具超时，`stepMs` 只覆盖模型调用、不含工具执行。参见[截止时间、取消与重放](#deadlines-cancellation-and-replay)。                                                        |
+| `timeout`                                                                                                                            | 数字或对象，构造函数或按调用传入。                           | 数字或对象，按调用传入。对象不支持工具超时，`stepMs` 只覆盖模型调用、不含工具执行。参见[截止时间、取消与重放](#截止时间取消与重放)。                                                        |
 | `experimental_toolApprovalSecret`                                                                                                    | 密钥本身，为 `string` 或 `Uint8Array`。                      | `{ environmentVariable: string }`，即保存密钥的环境变量名。参见[签名的工具审批](#签名的工具审批)。                                                                                                          |
 | `runtimeContext`、`toolsContext`                                                                                                     | 任意 JavaScript 值。                                         | 可序列化的值。参见[runtimeContext 与 toolsContext](#runtimecontext-与-toolscontext)。                                                                                                                       |
 
@@ -941,15 +941,15 @@ export async function summarize(modelId: string, text: string) {
 }
 ```
 
-Generation uses the provider's `doGenerate()` method and the same durable tool loop as streaming. It defaults to a maximum of 20 steps, while `stream()` remains unbounded unless you set `stopWhen`. Generation failures reject; stream model errors retain their existing `result.error` behavior.
+生成使用提供商的 `doGenerate()` 方法，并采用与流式相同的持久化工具循环。它默认最多执行 20 个步骤，而 `stream()` 在未设置 `stopWhen` 时没有上限。生成失败会以错误 reject；流式中的模型错误则保留现有的 `result.error` 行为。
 
-The generated result uses core's final-step text and all-step content, tool results, warnings, and usage semantics. `responseMessages` contains generated messages only. `output` defaults to text and supports constructor or per-call output specifications. End callbacks run before complete-output parsing.
+生成结果沿用核心包（core）的语义：取最后一步的文本，并汇总所有步骤的内容、工具结果、警告与用量。`responseMessages` 只包含生成的消息。`output` 默认为文本，支持构造函数级或按调用的输出规范。结束回调在完整输出解析之前运行。
 
-Use result getters inside the workflow, then return selected serializable fields through `run.returnValue`. Returning the whole result class is not supported. See the [generate reference](/docs/reference/ai-sdk-workflow/workflow-agent#generate) for options and remaining differences.
+请在工作流内使用结果读取器（getter），然后通过 `run.returnValue` 返回所选的可序列化字段。不支持直接返回整个结果类。可选参数与其余差异请参见 [generate 参考](/docs/reference/ai-sdk-workflow/workflow-agent#generate)。
 
-#### Approval round trips without streaming
+#### 无流式的审批往返
 
-Both `generate()` and `stream()` return approval requests even when no writable is provided. For generation, keep `result.responseMessages`, display the requested tool and input to the user, then append their decision to the next call:
+即使没有提供 `writable`，`generate()` 与 `stream()` 也都会返回审批请求。对于生成，请保留 `result.responseMessages`，把所请求的工具与输入展示给用户，再把用户的决定追加到下一次调用中：
 
 ```ts
 const pending = await agent.generate({ messages });
@@ -968,11 +968,11 @@ const resumed = await agent.generate({
 });
 ```
 
-Use the `approvalId` from the returned `tool-approval-request` and the user's `approved` decision. Preserve the request signature and original tool-call input when storing the conversation. Configure `experimental_toolApprovalSecret` with the same environment-variable reference for both invocations. Secrets are resolved inside durable signing and verification steps.
+请使用返回的 `tool-approval-request` 中的 `approvalId`，以及用户的 `approved` 决定。在持久化这段对话时，请保留请求签名与原始的工具调用输入。两次调用都请用同一个环境变量引用来配置 `experimental_toolApprovalSecret`。密钥会在持久化的签名与校验步骤内部解析。
 
-Local tools execute only after approval validation; denied tools produce an execution-denied result. Provider-executed approvals are forwarded to the provider. Tools that wait on Workflow hooks can also suspend and resume during generation.
+本地工具只在审批校验通过后才执行；被拒绝的工具会产生 `execution-denied` 结果。由提供商执行的审批会转发给提供商。等待 Workflow Hook 的工具在生成过程中同样可以挂起并恢复。
 
-#### Deadlines, cancellation, and replay
+#### 截止时间、取消与重放
 
 `timeout` 接受毫秒数或对象：
 
@@ -1002,11 +1002,11 @@ const result = await agent.stream({
 
 每个取值都必须是不超过 2147483647（约 24.8 天）的有限数字。负的 `timeout` 或 `totalMs` 是一个已经过去的截止时间。其他任何无效值都会在第一次模型调用之前被以 `InvalidArgumentError` 拒绝。
 
-A model deadline does not cancel a tool waiting on a Workflow hook. The run can remain suspended after that deadline. Once the hook resumes, any subsequent model call fails before dispatch if the deadline has expired. To stop the suspended run, use the Workflow runtime's `run.cancel()` API. Cancellation does not undo external side effects that already happened.
+模型截止时间不会取消正在等待 Workflow Hook 的工具。在该截止时间过后，运行可能仍保持挂起状态。一旦 Hook 恢复，如果截止时间已过，后续任何模型调用都会在分发之前失败。要停止这个挂起的运行，请使用 Workflow 运行时的 `run.cancel()` API。取消不会撤销已经发生的外部副作用。
 
-Workflow reuses completed durable model and tool steps on replay. Put external side effects inside step functions and use the external service's idempotency mechanism where necessary: completed-step replay does not guarantee exactly-once effects for an interrupted attempt.
+Workflow 在重放时会复用已完成的持久化模型与工具步骤。请把外部副作用放进步骤函数中，并在必要时借助外部服务的幂等机制：对于被中断的某次尝试，已完成步骤的重放并不保证副作用恰好执行一次。
 
-Generated files and result getters are available inside workflow code. Return the data the caller needs, for example:
+生成的文件与结果读取器在工作流代码内可用。请返回调用方所需的数据，例如：
 
 ```ts
 return {
@@ -1020,11 +1020,11 @@ return {
 };
 ```
 
-The generated result class itself is not a supported `run.returnValue` shape. Request and response bodies are omitted unless explicitly enabled with `include`; available response headers, timestamps, IDs and provider metadata are retained. Workflow uses its existing callback shapes and preparation rules, and reports model response timing rather than complete tool/step timing. It does not implement ToolLoopAgent's `callOptionsSchema` abstraction or core's live streaming readers and HTTP response helpers.
+生成结果类本身不是受支持的 `run.returnValue` 形状。除非通过 `include` 显式启用，请求与响应体会被省略；可用的响应请求头、时间戳、ID 与提供商元数据则会保留。Workflow 沿用它既有的回调形状与准备规则，并上报模型响应耗时而非完整的工具/步骤耗时。它不实现 `ToolLoopAgent` 的 `callOptionsSchema` 抽象，也不提供核心包的实时流式读取器与 HTTP 响应辅助方法。
 
-### Replace `experimental_context` with `runtimeContext` and `toolsContext`
+### 用 `runtimeContext` 与 `toolsContext` 替换 `experimental_context`
 
-`WorkflowAgent` no longer accepts `experimental_context`. Split the value into shared agent state (`runtimeContext`) and per-tool state (`toolsContext`); each tool's `execute` then receives only its own validated entry as `context`. See [runtimeContext and toolsContext](#runtimecontext-and-toolscontext) for the full shape.
+`WorkflowAgent` 不再接受 `experimental_context`。请把该值拆分为共享智能体状态（`runtimeContext`）与按工具状态（`toolsContext`）；此后每个工具的 `execute` 只会以 `context` 的形式收到自己的已验证条目。完整形状参见 [runtimeContext 与 toolsContext](#runtimecontext-与-toolscontext)。
 
 ```diff
   const agent = new WorkflowAgent({
@@ -1036,16 +1036,16 @@ The generated result class itself is not a supported `run.returnValue` shape. Re
   });
 ```
 
-### Everything else
+### 其余选项
 
-Other options carry over with the same names: `prepareStep`, `onStart`, `onStepStart`, `onStepEnd`, `onEnd`, `onError`, `toolChoice`, `activeTools`, `timeout`, `repairToolCall`, `experimental_sandbox`, and the usual generation settings (`temperature`, `maxOutputTokens`, `topP`, …). `WorkflowAgent` additionally adds `prepareCall` (runs once before the loop) and the `onToolExecutionStart` / `onToolExecutionEnd` lifecycle callbacks documented above. The deprecated `experimental_onStart` and `experimental_onStepStart` aliases remain available for backwards compatibility.
+其余选项沿用相同名称直接迁移：`prepareStep`、`onStart`、`onStepStart`、`onStepEnd`、`onEnd`、`onError`、`toolChoice`、`activeTools`、`timeout`、`repairToolCall`、`experimental_sandbox`，以及常规的生成设置（`temperature`、`maxOutputTokens`、`topP` 等）。`WorkflowAgent` 额外提供了 `prepareCall`（在循环开始前运行一次）以及上文介绍的 `onToolExecutionStart` / `onToolExecutionEnd` 生命周期回调。已弃用的 `experimental_onStart` 与 `experimental_onStepStart` 别名出于向后兼容考虑仍然可用。
 
-## Next Steps
+## 下一步
 
-- [WorkflowAgent API Reference](/docs/reference/ai-sdk-workflow/workflow-agent) for detailed parameter documentation
-- [WorkflowChatTransport API Reference](/docs/reference/ai-sdk-workflow/workflow-chat-transport) for stream reconnection options
-- [Building Agents](/docs/agents/building-agents) for the in-memory `ToolLoopAgent` alternative
-- [Loop Control](/docs/agents/loop-control) for advanced stop conditions
+- [WorkflowAgent API 参考](/docs/reference/ai-sdk-workflow/workflow-agent)：查看详细的参数文档
+- [WorkflowChatTransport API 参考](/docs/reference/ai-sdk-workflow/workflow-chat-transport)：查看流式重连的相关选项
+- [构建智能体](/docs/agents/building-agents)：了解内存态的 `ToolLoopAgent` 替代方案
+- [循环控制](/docs/agents/loop-control)：了解高级停止条件
 
 ## 工具执行并发
 

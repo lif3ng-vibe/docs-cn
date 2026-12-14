@@ -35,7 +35,7 @@ console.log(text);
 export AI_GATEWAY_API_KEY=your_api_key_here
 ```
 
-Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
 配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
 
 Gateway 的特性与提供商选项支持取决于具体模型以及服务该请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
@@ -119,7 +119,7 @@ const model = mistral('mistral-large-latest');
 
 对于 Chat Completions 模型，可设置 `toolChoice: { type: 'tool', toolName: 'weather' }` 来请求 `tools` 定义中的某个特定函数。提供商会在请求中发送 Mistral 原生的函数选择，并保留全部函数定义。这在 `generateText` 和 `streamText` 中均可用。请使用支持工具调用的模型。
 
-共享 API 请参见[工具选择](/docs/ai-sdk-core/tools-and-tool-calling#tool-choice)。`mistral.conversation()` API 会单独处理工具选择。
+共享 API 请参见[工具选择](/docs/ai-sdk-core/tools-and-tool-calling#工具选择)。`mistral.conversation()` API 会单独处理工具选择。
 
 Mistral chat 模型还支持[标准调用设置](/docs/ai-sdk-core/settings)之外的额外模型设置。
 你可以将它们作为选项参数传入，并使用 `MistralLanguageModelChatOptions` 获得类型提示：
@@ -864,7 +864,7 @@ export default function VoiceChat() {
 
 在服务器上通过 `instructions`、`voice` 和 `providerOptions.mistral` 配置会话。其中 `providerOptions.mistral` 支持 `stt`、`tts`、`turn`、`welcomeMessage`、`agentId` 和 `agentVersion`，其类型由 `Experimental_MistralRealtimeModelOptions` 定义。工厂方法的模型 ID 选择语言模型；STT 与 TTS 模型是独立的设置。`voice` 的优先级高于 `tts.voiceId`。
 
-该集成支持麦克风对话、转写文本、采集与播放控制、客户端工具以及会话清理。在服务器的 `sessionConfig.tools` 中传入工具定义，并按[实时工具调用](/docs/ai-sdk-core/realtime#tool-calling)中的说明使用 `onToolCall` 或 `addToolOutput` 处理调用。会话更新支持 instructions、tools 和 `providerOptions.mistral.turn`。
+该集成支持麦克风对话、转写文本、采集与播放控制、客户端工具以及会话清理。在服务器的 `sessionConfig.tools` 中传入工具定义，并按[实时工具调用](/docs/ai-sdk-core/realtime#工具调用)中的说明使用 `onToolCall` 或 `addToolOutput` 处理调用。会话更新支持 instructions、tools 和 `providerOptions.mistral.turn`。
 
 文本消息以及手动的音频缓冲/响应命令不受支持。音频格式由 LiveKit 协商；请省略 `inputAudioFormat`、`outputAudioFormat` 和归一化的 `turnDetection`。请改为通过 `providerOptions.mistral` 配置轮次行为。`getToken()` 以及该 Hook 的 `api.token`、`api.websocket` 和 `api.session` 路径无法连接到这些托管会话。
 

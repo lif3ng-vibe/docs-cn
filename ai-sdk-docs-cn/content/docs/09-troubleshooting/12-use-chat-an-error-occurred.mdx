@@ -15,7 +15,7 @@ description: 排查 useChat 中 "An error occurred" 错误相关的问题。
 这可以防止敏感信息泄露给客户端。
 
 默认情况下，失败的工具调用不会被遮蔽。除非你设置 `redactToolErrors` 或传入自己的 `onError`，其错误文本会按模型接收到的内容原样发送给客户端。
-参见工具使用指南中的[错误](/docs/ai-sdk-ui/chatbot-tool-usage#errors)。
+参见工具使用指南中的[错误](/docs/ai-sdk-ui/chatbot-tool-usage#错误)。
 
 ## 解决方案
 
@@ -43,7 +43,7 @@ export function errorHandler(error: unknown) {
 自定义的 `onError` 同样会处理失败的工具调用，除非你把 `redactToolErrors` 设置为 `false`。
 该函数返回的错误文本应与模型在工具调用失败时接收到的文本一致。
 如果两者不一致，已存储的消息将不再与模型接收到的内容匹配。
-参见[工具错误文本与消息历史](/docs/ai-sdk-ui/chatbot-tool-usage#tool-error-text-and-message-history)。
+参见[工具错误文本与消息历史](/docs/ai-sdk-ui/chatbot-tool-usage#工具错误文本与消息历史)。
 
 ```tsx
 const result = streamText({

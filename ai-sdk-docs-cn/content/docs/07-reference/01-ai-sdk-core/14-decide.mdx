@@ -32,7 +32,7 @@ import { experimental_decide } from 'ai';
 
 设置 `reasoning: 'provider-default'` 可以使用底层语言模型的默认推理力度，而不是适配器的 `'none'` 默认值。
 
-如果没有提供 `experimental_download`，远程文件 URL 会以 `DownloadError` 被拒绝。模型的 `fetch` 选项不适用于这些下载。参见[安全 URL 获取](/docs/advanced/secure-url-fetching#core-file-downloads)。
+如果没有提供 `experimental_download`，远程文件 URL 会以 `DownloadError` 被拒绝。模型的 `fetch` 选项不适用于这些下载。参见[安全 URL 获取](/docs/advanced/secure-url-fetching#核心文件下载)。
 
 `onStart` 和 `onEnd` 事件的完整字段参见[生命周期回调](/docs/ai-sdk-core/lifecycle-callbacks#experimental_decide)。
 
@@ -50,7 +50,7 @@ import { experimental_decide } from 'ai';
 
 在共享类型中，准则描述可以为 `null`，但提供商可能施加更严格的限制。TypeSafe 和 Perplexity 要求 Score 等级非 null，并接受 1–10 个等级；单个等级会产生分数 `0` 和概率 `1`。其他提供商可能要求至少两个等级。可选的指令也仍受提供商 API 契约的约束。
 
-参见[问题语义](/docs/ai-sdk-core/decisions#question-types)与 [Perplexity 决策示例](/providers/ai-sdk-providers/perplexity#decision-models)。
+参见[问题语义](/docs/ai-sdk-core/decisions#问题类型)与 [Perplexity 决策示例](/providers/ai-sdk-providers/perplexity#决策模型)。
 
 ## 结果
 

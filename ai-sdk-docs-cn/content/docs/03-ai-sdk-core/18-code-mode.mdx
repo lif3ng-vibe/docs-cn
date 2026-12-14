@@ -3,7 +3,7 @@ title: 代码模式
 description: 让模型使用沙箱化的 JavaScript 和 TypeScript 编排 AI SDK 工具。
 ---
 
-# Code Mode
+# 代码模式
 
 代码模式（code mode）让模型编写 JavaScript 或 TypeScript 代码来调用你的
 AI SDK 工具。生成的代码在隔离的 QuickJS 沙箱中运行，并返回可 JSON 序列化的结果。
@@ -220,25 +220,21 @@ const result = await runCodeMode({
 });
 ```
 
-`runCodeMode` returns the value returned by the program. It uses the same
-sandbox and execution limits as the AI SDK tool.
+`runCodeMode` 返回程序所返回的值。它使用与 AI SDK 工具相同的沙箱和执行限制。
 
-## Tool Approval
+## 工具审批
 
-Code mode does not currently integrate with AI SDK tool approval flows. Tool
-calls made by generated code are nested inside the code mode invocation, so
-they cannot pause the generation and surface a tool approval request to your
-application.
+代码模式目前尚未与 AI SDK 的工具审批流程集成。由生成的代码发起的工具调用
+嵌套在代码模式调用之内，因此它们无法暂停生成过程并向你的应用
+发出工具审批请求。
 
-Do not expose tools that rely on user approval to code mode. Keep those tools
-directly callable by the model instead. If a nested tool requires approval,
-the call is rejected rather than executed.
+不要把依赖用户审批的工具暴露给代码模式。请让这些工具保持为可被模型
+直接调用。如果嵌套的工具需要审批，该调用会被拒绝而不是被执行。
 
-## Execution Limits
+## 执行限制
 
-Every invocation has limits for runtime, memory, source size, results, tool
-payloads, console output, and tool calls. Override them with
-`executionPolicy`:
+每次调用都对运行时长、内存、源码大小、结果、工具载荷、控制台输出和工具调用
+设有上限。你可以通过 `executionPolicy` 覆盖它们：
 
 ```ts
 const codeMode = codeModeTool({
@@ -253,22 +249,21 @@ const codeMode = codeModeTool({
 });
 ```
 
-The available limits are:
+可用的限制如下：
 
-- `timeoutMs`: total execution time, including time spent waiting on tools
-- `cpuTimeoutMs`: CPU time spent running sandboxed code, excluding tool waits
-- `memoryLimitBytes`: QuickJS memory
-- `maxStackSizeBytes`: QuickJS stack
-- `maxSourceBytes`: generated source code
-- `maxResultBytes`: returned result
-- `maxConsoleOutputBytes`: combined console output
-- `maxToolInputBytes`: input for each tool call
-- `maxToolOutputBytes`: output from each tool call
-- `maxBridgeRequests`: total tool calls
-- `maxInFlightBridgeRequests`: concurrent tool calls
+- `timeoutMs`：总执行时间，包括等待工具所花的时间
+- `cpuTimeoutMs`：运行沙箱化代码所花的 CPU 时间，不包括工具等待
+- `memoryLimitBytes`：QuickJS 内存
+- `maxStackSizeBytes`：QuickJS 栈
+- `maxSourceBytes`：生成的源码
+- `maxResultBytes`：返回的结果
+- `maxConsoleOutputBytes`：控制台输出的总量
+- `maxToolInputBytes`：每次工具调用的输入
+- `maxToolOutputBytes`：每次工具调用的输出
+- `maxBridgeRequests`：工具调用总数
+- `maxInFlightBridgeRequests`：并发的工具调用数
 
-Use `experimental_setMaxWorkers` to set a process-wide cap on concurrent code
-mode workers:
+使用 `experimental_setMaxWorkers` 为并发的代码模式 worker 设置进程级上限：
 
 ```ts
 import { experimental_setMaxWorkers as setMaxWorkers } from '@ai-sdk/code-mode';
@@ -276,27 +271,24 @@ import { experimental_setMaxWorkers as setMaxWorkers } from '@ai-sdk/code-mode';
 setMaxWorkers(4);
 ```
 
-Without an explicit cap, code mode chooses one based on available memory, up to
-32 workers.
+如果没有显式设置上限，代码模式会根据可用内存自行选择，最多 32 个 worker。
 
-## Isolation and Tool Access
+## 隔离与工具访问
 
-Each invocation receives a fresh QuickJS context. Sandboxed code cannot access:
+每次调用都会获得一个全新的 QuickJS 上下文。沙箱化代码无法访问：
 
-- Node.js globals such as `process`, `require`, or `module`
-- the host file system or module loader
-- `fetch`, WebCrypto, or performance APIs
-- `eval` or dynamic `Function` construction
+- `process`、`require`、`module` 等 Node.js 全局对象
+- 宿主文件系统或模块加载器
+- `fetch`、WebCrypto 或 performance API
+- `eval` 或动态 `Function` 构造
 
-Network or system access must be implemented in a tool and explicitly provided
-to code mode.
+网络或系统访问必须在工具中实现，并显式提供给代码模式。
 
 <Note type="warning">
-  Treat the sandbox as defense in depth. Generated code and tool arguments are
-  untrusted. Tools execute in your host application, outside the QuickJS
-  sandbox, and every capability exposed by a provided tool is available to the
-  generated program. Enforce authorization and validate inputs inside each tool.
+  请把沙箱视为纵深防御的一环。生成的代码和工具参数都是不可信的。
+  工具在你的宿主应用中执行，位于 QuickJS 沙箱之外，所提供工具暴露的
+  每一种能力对生成的程序都可用。请在每个工具内部实施鉴权并校验输入。
 </Note>
 
-Tool input schemas are validated before their `execute` functions run. Abort
-signals and AI SDK tool execution context are forwarded to nested tool calls.
+工具输入 schema 会在其 `execute` 函数运行前进行校验。中止信号和
+AI SDK 工具执行上下文会被转发给嵌套的工具调用。

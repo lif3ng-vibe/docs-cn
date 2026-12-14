@@ -35,7 +35,7 @@ console.log(text);
 export AI_GATEWAY_API_KEY=your_api_key_here
 ```
 
-Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
 配置请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用的 Google 模型请参见[模型目录](https://vercel.com/ai-gateway/models?search=google)。
 
 使用 AI Gateway 时，可以通过 `providerOptions.google` 传入 Google 模型选项。
@@ -590,7 +590,7 @@ const result = await generateText({
   —— 每个请求可以指定一个 YouTube 视频 URL。
 </Note>
 
-关于如何在提示词中使用文件，参见[文件部分](/docs/foundations/prompts#file-parts)。
+关于如何在提示词中使用文件，参见[文件部分](/docs/foundations/prompts#文件部分)。
 
 ### 缓存内容
 
@@ -1423,7 +1423,7 @@ Google 会向 webhook URL 发送一个精简事件。接收并验证该事件后
 
 ## 实时模型（Realtime）
 
-对于受信任的[服务器自有连接](/docs/ai-sdk-core/realtime#server-owned-connections)，`getServerWebSocketConfig()` 会使用不受约束的 Gemini Live 端点，并附带已解析的 API 密钥请求头。每个 socket 只需使用一次 `createServerEventParser()`。完成帧的用量会附加在 `response-done` 上；独立送达的用量则通过带有 `rawType: 'usageMetadata'` 和类型化 `usage` 的 `custom` 事件传递，不会推断其与响应的关联。总量永远不会被用来顶替缺失的模态级计数。
+对于受信任的[服务器自有连接](/docs/ai-sdk-core/realtime#服务器自有连接)，`getServerWebSocketConfig()` 会使用不受约束的 Gemini Live 端点，并附带已解析的 API 密钥请求头。每个 socket 只需使用一次 `createServerEventParser()`。完成帧的用量会附加在 `response-done` 上；独立送达的用量则通过带有 `rawType: 'usageMetadata'` 和类型化 `usage` 的 `custom` 事件传递，不会推断其与响应的关联。总量永远不会被用来顶替缺失的模态级计数。
 
 <Note type="warning">Realtime 是实验性功能。</Note>
 
@@ -2315,7 +2315,7 @@ const { text, toolCalls } = await generateText({
 
 ### 远程 MCP 服务器
 
-`google.tools.mcpServer` 会连接一个远程 MCP（Model Context Protocol）服务器，让模型可以调用其工具。请求头值会同时发送给 Gemini API，并在遥测（telemetry）中脱敏。手工构造（而非通过该工厂构建）的工具定义不会携带提供商的遥测脱敏处理。Google Vertex 的 Interactions 模型使用的工具与 `googleVertex.tools.mcpServer` 相同，参见[远程 MCP 服务器](/providers/ai-sdk-providers/google-vertex#remote-mcp-server)。
+`google.tools.mcpServer` 会连接一个远程 MCP（Model Context Protocol）服务器，让模型可以调用其工具。请求头值会同时发送给 Gemini API，并在遥测（telemetry）中脱敏。手工构造（而非通过该工厂构建）的工具定义不会携带提供商的遥测脱敏处理。Google Vertex 的 Interactions 模型使用的工具与 `googleVertex.tools.mcpServer` 相同，参见[远程 MCP 服务器](/providers/ai-sdk-providers/google-vertex#远程-mcp-服务器)。
 
 ```ts
 import { google } from '@ai-sdk/google';
@@ -3134,7 +3134,7 @@ const result = await generateSpeech({
 的模型。`gemini-3.5-transcribe` 通过
 [`transcribe()`](/docs/reference/ai-sdk-core/transcribe) 转写已录制的音频，
 `gemini-3.5-transcribe-live` 则通过
-[`streamTranscription`](/docs/ai-sdk-core/transcription#streaming-transcription)
+[`streamTranscription`](/docs/ai-sdk-core/transcription#流式转写)
 在 [Live API](https://ai.google.dev/gemini-api/docs/live-api/live-transcribe)
 上转写实时音频。
 

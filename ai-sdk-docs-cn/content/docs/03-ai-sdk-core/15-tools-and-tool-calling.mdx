@@ -568,7 +568,7 @@ const result = await generateText({
 `pruneMessages` 辅助函数提供了一种内置方式来移除选定的消息或消息部分。当你想要一个简单的压缩策略时，可以在 `prepareStep` 中使用它。
 
 <Note>
-  对于 OpenAI Responses 模型，编辑较早的历史可能导致后续的推理（reasoning）被丢弃。裁剪较早的消息或工具结果会改变这段历史。在提供商支持时，优先使用提供商压缩（compaction），并保留带位置的配置更新，包括空的系统消息。参见[跨轮次保留推理](/providers/ai-sdk-providers/openai#preserving-reasoning-across-turns)。
+  对于 OpenAI Responses 模型，编辑较早的历史可能导致后续的推理（reasoning）被丢弃。裁剪较早的消息或工具结果会改变这段历史。在提供商支持时，优先使用提供商压缩（compaction），并保留带位置的配置更新，包括空的系统消息。参见[跨轮次保留推理](/providers/ai-sdk-providers/openai#跨轮次保留推理)。
 </Note>
 
 ```tsx

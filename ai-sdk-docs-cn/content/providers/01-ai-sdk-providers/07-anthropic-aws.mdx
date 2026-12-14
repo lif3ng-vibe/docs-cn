@@ -33,7 +33,7 @@ AI SDK 对模型字符串默认使用 AI Gateway。Gateway 通过单个 API 密�
 export AI_GATEWAY_API_KEY=your_api_key_here
 ```
 
-Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
 配置请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
 
 上例将 `providerOptions.gateway.order` 设置为 `['claudeaws']`。这会先把请求发送到 Claude Platform on AWS；如果 Claude Platform on AWS 不可用或请求失败，则回退到同一模型的其他可用提供商。`order` 设置的是偏好，并不会把回退限制在 Claude Platform on AWS 上。参见[提供商排序](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
@@ -67,7 +67,7 @@ export ANTHROPIC_AWS_WORKSPACE_ID=your_workspace_id
 
 ### 消息线程
 
-直连提供商通过 `providerOptions.anthropic.thread` 支持 [Anthropic 消息线程](/providers/ai-sdk-providers/anthropic#message-threads)。先用 `{ type: 'create' }` 创建，再用 `{ type: 'continue', previousMessageId }` 并只携带新消息来继续。所需的 beta 请求头会自动添加。请在本地保留完整历史以便过期后重放，并保证各请求之间的固定设置与 beta 请求头完全一致。使用 SigV4 时，线程的每个请求都要使用创建它的同一 IAM 角色或 IAM 用户的凭证进行签名。
+直连提供商通过 `providerOptions.anthropic.thread` 支持 [Anthropic 消息线程](/providers/ai-sdk-providers/anthropic#消息线程message-threads)。先用 `{ type: 'create' }` 创建，再用 `{ type: 'continue', previousMessageId }` 并只携带新消息来继续。所需的 beta 请求头会自动添加。请在本地保留完整历史以便过期后重放，并保证各请求之间的固定设置与 beta 请求头完全一致。使用 SigV4 时，线程的每个请求都要使用创建它的同一 IAM 角色或 IAM 用户的凭证进行签名。
 
 ### 前置条件
 

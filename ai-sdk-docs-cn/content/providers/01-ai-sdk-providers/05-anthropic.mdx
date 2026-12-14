@@ -37,7 +37,7 @@ console.log(text);
 export AI_GATEWAY_API_KEY=your_api_key_here
 ```
 
-Vercel 部署也可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+Vercel 部署也可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
 配置参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型参见[模型目录](https://vercel.com/ai-gateway/models)。
 
 Gateway 特性与提供商选项的支持情况取决于模型以及服务该请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
@@ -1022,7 +1022,7 @@ UI 消息流也可能改变这些内容。当工具错误被脱敏（`redactTool
 用于失败的工具调用，而模型在多步调用期间收到的是完整错误文本。当你再用
 `convertToModelMessages` 把这些 UI 消息转换回去时，工具结果便与模型收到的
 不同，其后的思考块随之失效。默认情况下，客户端收到的文本与模型相同。
-可用选项参见[工具错误文本与消息历史](/docs/ai-sdk-ui/chatbot-tool-usage#tool-error-text-and-message-history)。
+可用选项参见[工具错误文本与消息历史](/docs/ai-sdk-ui/chatbot-tool-usage#工具错误文本与消息历史)。
 
 如果你的应用会改变这些内容，请将 `blockBinding.prefixMismatchBehavior` 设为
 `drop_block`（见下文）。API 随后会丢弃失效的思考块而不是拒绝请求。模型会

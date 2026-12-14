@@ -32,7 +32,7 @@ console.log(text);
 export AI_GATEWAY_API_KEY=your_api_key_here
 ```
 
-Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
 配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
 
 示例将 `providerOptions.gateway.order` 设为 `['vertex']`。这会先把请求发送到 Google Vertex AI，如果 Google Vertex AI 不可用或请求失败，再回退（fallback）到同一模型的其他可用提供商。`order` 表示一种偏好设置，并不会把回退限制在 Google Vertex AI 之内。参见[提供商排序](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
@@ -630,7 +630,7 @@ const { text } = await generateText({
 });
 ```
 
-Google 提供商的对应能力请参见[远程 MCP 服务器](/providers/ai-sdk-providers/google#remote-mcp-servers)。
+Google 提供商的对应能力请参见[远程 MCP 服务器](/providers/ai-sdk-providers/google#远程-mcp-服务器)。
 
 #### 函数调用参数流式传输
 
@@ -779,7 +779,7 @@ const { text } = await generateText({
   你可以使用 Google Cloud Storage API 把更大的文件上传到该位置。
 </Note>
 
-在提示词中使用文件的细节请参见[文件部分](/docs/foundations/prompts#file-parts)。
+在提示词中使用文件的细节请参见[文件部分](/docs/foundations/prompts#文件部分)。
 
 对于视频文件部分，可以通过 `providerOptions.googleVertex` 传入 `videoMetadata`，
 以控制剪辑范围与帧率。它同时适用于 Cloud Storage URL 和内联视频数据：
@@ -812,7 +812,7 @@ const videoPart = {
 方式与 Gemini API 相同：将 `maxOutputTokens` 设置为高于单次请求上限
 （最多 1M 减去输入），提供商就会自动续写响应。关于预算、跨请求的用量
 以及使用续传 token（continuation token）恢复响应的细节，请参见
-[长解码](/providers/ai-sdk-providers/google#long-decode)。
+[长解码](/providers/ai-sdk-providers/google#长解码long-decode)。
 
 Vertex AI Interactions API（预览版）不支持长解码。
 
@@ -854,7 +854,7 @@ MIME 类型不支持 GCS 工具结果的直接转发。
   HTTP(S) 工具结果文件使用 `createGoogleVertex` 的 `fetch` 选项下载；
   Vertex API 密钥不会发送给这些主机。对于 Node.js 上的不受信 URL，请在此传入
   一个 `guarded-fetch` 传输实现。直接的 `gs://` 引用则由 Vertex 负责获取。
-  参见[安全 URL 获取](/docs/advanced/secure-url-fetching#opt-in-dns-protection-on-nodejs)。
+  参见[安全 URL 获取](/docs/advanced/secure-url-fetching#在-nodejs-上可选启用-dns-保护)。
 </Note>
 
 ### 缓存内容
@@ -1512,7 +1512,7 @@ const result = await generateSpeech({
 语音转写；Chirp 和 telephony 请使用下文各自的提供商设置。
 
 `gemini-3.5-transcribe-live` 可以通过 Vertex Live API 配合
-[`streamTranscription`](/docs/ai-sdk-core/transcription#streaming-transcription)
+[`streamTranscription`](/docs/ai-sdk-core/transcription#流式转写)
 转写实时音频。它使用 `Authorization` 请求头进行身份验证，而原生 WebSocket
 无法发送请求头，因此请传入支持请求头的实现，例如 `ws` 包：
 

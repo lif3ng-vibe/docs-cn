@@ -12,7 +12,7 @@ description: 了解如何使用 AI SDK 构建实时语音对话。
 关于 OpenAI Live 的连续 JSON/PCM16 WSS 中继运行时以及由应用处理的客户端委托，请参阅
 [`experimental_useRealtime`](/docs/reference/ai-sdk-ui/use-realtime#持续对话)。
 
-关于 Mistral 托管的从麦克风到扬声器的对话，请使用 [`mistral.experimental_realtime()`](/providers/ai-sdk-providers/mistral#realtime-voice-agents) 并配合 `api.provider`。其由提供商持有的 LiveKit 传输层负责处理音频，而会话由你的服务器创建和关闭。
+关于 Mistral 托管的从麦克风到扬声器的对话，请使用 [`mistral.experimental_realtime()`](/providers/ai-sdk-providers/mistral#实时语音智能体) 并配合 `api.provider`。其由提供商持有的 LiveKit 传输层负责处理音频，而会话由你的服务器创建和关闭。
 
 典型流程如下：
 
@@ -22,7 +22,7 @@ description: 了解如何使用 AI SDK 构建实时语音对话。
 1. 模型将音频、文本和工具调用流式传回浏览器。
 1. 工具调用由你的应用通过 `onToolCall` 处理。
 
-对于连续的 **OpenAI Live** 对话，请使用应用自有的 WebSocket 中继，或通过 `api.session` 可选使用 WebRTC。借助 [AI Gateway](/providers/ai-sdk-providers/ai-gateway#live-models)，浏览器也可以使用来自 `api.token` 的 token 直接连接到网关。Live 采用客户端委托：由你的应用处理委托的工作并提交上下文，而不是使用下面的轮次制工具循环。SDP 设置、服务器持有的权限、采集所有权以及优雅关闭，请参阅
+对于连续的 **OpenAI Live** 对话，请使用应用自有的 WebSocket 中继，或通过 `api.session` 可选使用 WebRTC。借助 [AI Gateway](/providers/ai-sdk-providers/ai-gateway#live-模型)，浏览器也可以使用来自 `api.token` 的 token 直接连接到网关。Live 采用客户端委托：由你的应用处理委托的工作并提交上下文，而不是使用下面的轮次制工具循环。SDP 设置、服务器持有的权限、采集所有权以及优雅关闭，请参阅
 [`experimental_useRealtime` 参考](/docs/reference/ai-sdk-ui/use-realtime)。
 
 ## 服务器自有连接
@@ -297,4 +297,4 @@ const gatewayModel = gateway.experimental_realtime('openai/gpt-realtime-2');
 
 `gateway.experimental_realtime.getToken()` 会在你的服务器上铸造短期的网关 client secret。浏览器使用该 token 打开网关 WebSocket；SDK 会替你处理网关特有的 WebSocket 子协议。网关特有的 token 与提供商选项详情，请参阅 [AI Gateway 实时文档](/providers/ai-sdk-providers/ai-gateway#realtime)。
 
-[Mistral 语音智能体（voice agents）](/providers/ai-sdk-providers/mistral#realtime-voice-agents)使用 `mistral.experimental_realtime('mistral-small-latest')` 配合托管的会话端点（`api.provider`）。LiveKit 由 Mistral 提供商在内部处理。
+[Mistral 语音智能体（voice agents）](/providers/ai-sdk-providers/mistral#实时语音智能体)使用 `mistral.experimental_realtime('mistral-small-latest')` 配合托管的会话端点（`api.provider`）。LiveKit 由 Mistral 提供商在内部处理。
