@@ -1,0 +1,350 @@
+---
+title: WebSocketChatTransport
+description: WebSocketChatTransport 类的 API 参考。
+---
+
+# `WebSocketChatTransport`
+
+一种 [`ChatTransport`](/docs/ai-sdk-ui/transport) 实现，通过一条持久的 WebSocket 连接发送聊天请求并接收 `UIMessageChunk` 流。
+
+```tsx
+import { useChat } from '@ai-sdk/react';
+import { WebSocketChatTransport } from 'ai';
+import { useMemo } from 'react';
+
+export default function Chat() {
+  const transport = useMemo(
+    () => new WebSocketChatTransport({ url: '/api/chat' }),
+    [],
+  );
+
+  const { messages, sendMessage, stop } = useChat({ transport });
+
+  // ... render the chat
+}
+```
+
+## 导入
+
+<Snippet text={`import { WebSocketChatTransport } from "ai"`} prompt={false} />
+
+## 构造函数
+
+<PropertiesTable
+  content={[
+    {
+      name: 'url',
+      type: 'string',
+      isRequired: true,
+      description:
+        'WebSocket 端点。相对 URL 会基于浏览器当前地址解析。HTTP 和 HTTPS URL 会转换为 WS 和 WSS。',
+    },
+    {
+      name: 'protocols',
+      type: 'string | string[]',
+      isOptional: true,
+      description: '握手期间发送的 WebSocket 子协议（subprotocol）。',
+    },
+    {
+      name: 'params',
+      type: 'Resolvable<Record<string, string>>',
+      isOptional: true,
+      description:
+        '查询参数，在每次打开新连接时解析并追加。',
+    },
+    {
+      name: 'headers',
+      type: 'Resolvable<Record<string, string> | Headers>',
+      isOptional: true,
+      description:
+        '包含在每个应用层 send 或 resume 帧中的请求头。它们不是 WebSocket 握手请求头。',
+    },
+    {
+      name: 'body',
+      type: 'Resolvable<object>',
+      isOptional: true,
+      description:
+        '附加的应用层数据，会与每条请求的 body 数据合并，并包含在 send 与 resume 帧中。',
+    },
+    {
+      name: 'webSocket',
+      type: 'WebSocketConstructor',
+      isOptional: true,
+      description:
+        '自定义的 WebSocket 构造函数。可用于 Node.js 的 WebSocket 实现或测试环境。默认为 globalThis.WebSocket。',
+    },
+    {
+      name: 'prepareSendMessagesRequest',
+      type: 'PrepareWebSocketChatTransportSendMessagesRequest',
+      isOptional: true,
+      description:
+        '在 send 帧发送之前，转换其中的消息、请求头或 body。',
+    },
+    {
+      name: 'prepareReconnectToStreamRequest',
+      type: 'PrepareWebSocketChatTransportReconnectToStreamRequest',
+      isOptional: true,
+      description:
+        '在 resume 帧发送之前，转换其中的请求头或 body。',
+    },
+  ]}
+/>
+
+通过 `sendMessage`、`regenerate` 或自动工具后续轮次（automatic tool follow-up）传入的 `headers`，会按同名（小写形式）覆盖 transport 级别的请求头。每条请求的 `body` 属性会覆盖 transport 级别的 body 属性。预处理回调接收的是合并后的值；它们返回的值会替换对应合并后的值。
+
+## 方法
+
+### `sendMessages()`
+
+必要时会打开 socket，发送一个 `send` 帧，并返回与该请求相关联的 `ReadableStream<UIMessageChunk>`。多个请求可以共享同一条连接，并依据 `requestId` 进行路由。
+
+### `reconnectToStream()`
+
+发送一个 `resume` 帧。该 promise 按如下方式决议（resolve）：
+
+- 收到 `start`、首个 `chunk` 或 `end` 时，决议为一个可读流。
+- 收到 `no-active` 时，决议为 `null`。
+- 收到 `error`、发生取消或连接失败时，如果尚未返回任何流，则该 promise 会被拒绝（reject）。
+
+服务器一旦确认存在可恢复（resumable）的活跃流，就应立即发送 `start`，然后从序列号 0 开始重放保留的响应。该 transport 会省略 `lastSequence`，因为 Chat 在恢复时会启用一个全新的消息解析器：文本、推理（reasoning）和工具的增量分块都依赖它们前面的分块。请保留并重放原始 UI `start` 分块，并保持其中 `messageId` 稳定，这样 Chat 会替换那条不完整的助手消息，而不是再追加一条新的。在每个响应流内部（包括重放），该 transport 会拒绝出现缺口的序列，并忽略重复的序列号。
+
+### `close()`
+
+关闭当前 socket，并让活跃的流进入错误状态。之后的发送或恢复请求会打开一条新连接。
+
+创建 transport 的代码拥有它的生命周期。React 和 Vue 的 `useChat` 在替换或清理时不会关闭调用方传入的 transport，因为同一个 transport 可能被多个聊天共享。在最后一个使用者消失之后，请调用 `close()`。
+
+如果一个由你直接管理的 `Chat` 实例独占该 transport，请调用 `dispose()`：
+
+```ts
+await chat.dispose();
+```
+
+对于共享的 transport，请先停止或丢弃各个聊天而不要销毁共享的 transport，然后在所有使用者结束后调用 `transport.close()`。
+
+## 线路协议
+
+每一帧都是一个包含 `type` 和关联 `requestId` 的 JSON 对象。
+
+### 客户端到服务器的帧
+
+| 类型     | 用途                                                                                 |
+| -------- | ------------------------------------------------------------------------------------ |
+| `send`   | 开启新的一轮或重新生成的一轮，包含 `id`、`messages`、`trigger`、`messageId`、请求 `headers`、`body` 和 `metadata`。 |
+| `resume` | 为聊天 `id` 请求保留的响应，附带请求 `headers`、`body` 和 `metadata`。省略 `lastSequence` 表示请求完整重放。 |
+| `abort`  | 取消由 `requestId` 标识的操作。                                                       |
+
+可以使用 `WebSocketChatTransportRequest<UI_MESSAGE>`、`WebSocketChatTransportSendRequest`、`WebSocketChatTransportResumeRequest` 和 `WebSocketChatTransportAbortRequest` 为这些帧标注类型。
+
+### 服务器到客户端的帧
+
+| 类型        | 用途                                                             |
+| ----------- | ---------------------------------------------------------------- |
+| `start`     | 确认该恢复请求存在活跃的流。                                     |
+| `chunk`     | 携带单调递增的 `sequence`，并在 `chunk` 中承载一个有效的 `UIMessageChunk`。 |
+| `end`       | 关闭关联的响应流。                                               |
+| `error`     | 以可选的 `errorText` 使关联的流进入错误状态。                    |
+| `no-active` | 将恢复请求决议为 `null`；对于发送请求则会关闭该流。              |
+
+可以使用 `WebSocketChatTransportResponse` 为服务器帧标注类型。
+
+来自未知或已完成请求 ID 的响应会被忽略。格式错误的帧、未知的响应类型以及无效的 UI 消息分块都会被视为协议错误：连接会被关闭，所有活跃的流都会进入错误状态。
+
+在使用不可信客户端帧的字段之前，请先校验每一帧：
+
+```ts
+const validated = await safeValidateWebSocketChatTransportRequest({
+  value: parsed.value,
+});
+
+if (!validated.success) {
+  socket.close(1008, 'Invalid frame');
+  return;
+}
+
+const frame = validated.data;
+```
+
+## 服务器示例
+
+服务器负责身份验证、授权、消息校验、模型执行、可恢复流的存储以及取消。下面的 Node.js 示例骨架转发一个 `streamText` UI 消息流：
+
+```ts
+import { WebSocket, WebSocketServer } from 'ws';
+import {
+  convertToModelMessages,
+  safeValidateWebSocketChatTransportRequest,
+  streamText,
+  toUIMessageStream,
+  validateUIMessages,
+  type UIMessage,
+  type UIMessageChunk,
+  type WebSocketChatTransportResponse,
+} from 'ai';
+import { generateId, safeParseJSON } from '@ai-sdk/provider-utils';
+__PROVIDER_IMPORT__;
+
+const server = new WebSocketServer({ port: 8080 });
+
+type RetainedStream = {
+  abortController: AbortController;
+  chunks: Array<{ sequence: number; chunk: UIMessageChunk }>;
+  subscribers: Map<WebSocket, string>;
+  ended: boolean;
+};
+
+// Scope retained streams to an authenticated user. Use durable storage when
+// reconnects can land in another process.
+const streamsByUser = new Map<string, Map<string, RetainedStream>>();
+
+server.on('connection', (socket, request) => {
+  const userId = authenticateAndValidateOrigin(request);
+  const streams =
+    streamsByUser.get(userId) ?? new Map<string, RetainedStream>();
+  streamsByUser.set(userId, streams);
+
+  socket.on('message', async data => {
+    const parsed = await safeParseJSON({ text: data.toString() });
+    if (!parsed.success) {
+      socket.close(1008, 'Invalid frame');
+      return;
+    }
+
+    const validated =
+      await safeValidateWebSocketChatTransportRequest<UIMessage>({
+        value: parsed.value,
+      });
+    if (!validated.success) {
+      socket.close(1008, 'Invalid frame');
+      return;
+    }
+    const frame = validated.data;
+
+    const send = (response: WebSocketChatTransportResponse) => {
+      socket.send(JSON.stringify(response));
+    };
+
+    if (frame.type === 'abort') {
+      for (const stream of streams.values()) {
+        if (stream.subscribers.get(socket) === frame.requestId) {
+          stream.subscribers.delete(socket);
+          stream.abortController.abort();
+        }
+      }
+      return;
+    }
+
+    if (frame.type === 'resume') {
+      const stream = streams.get(frame.id);
+      if (stream == null) {
+        send({ type: 'no-active', requestId: frame.requestId });
+        return;
+      }
+
+      send({ type: 'start', requestId: frame.requestId });
+      if (!stream.ended) {
+        stream.subscribers.set(socket, frame.requestId);
+      }
+      for (const stored of stream.chunks) {
+        if (stored.sequence > (frame.lastSequence ?? -1)) {
+          send({
+            type: 'chunk',
+            requestId: frame.requestId,
+            ...stored,
+          });
+        }
+      }
+      if (stream.ended) {
+        send({ type: 'end', requestId: frame.requestId });
+      }
+      return;
+    }
+
+    if (streams.get(frame.id)?.ended === false) {
+      send({
+        type: 'error',
+        requestId: frame.requestId,
+        errorText: 'A response is already active for this chat.',
+      });
+      return;
+    }
+
+    const abortController = new AbortController();
+    const stream: RetainedStream = {
+      abortController,
+      chunks: [],
+      subscribers: new Map([[socket, frame.requestId]]),
+      ended: false,
+    };
+    streams.set(frame.id, stream);
+
+    try {
+      const messages = await validateUIMessages({
+        messages: frame.messages,
+      });
+      const result = streamText({
+        model: __MODEL__,
+        messages: await convertToModelMessages(messages),
+        abortSignal: abortController.signal,
+      });
+
+      for await (const chunk of toUIMessageStream({
+        stream: result.stream,
+        originalMessages: messages,
+        generateMessageId: generateId,
+      })) {
+        const stored = { sequence: stream.chunks.length, chunk };
+        stream.chunks.push(stored);
+        for (const [subscriber, requestId] of stream.subscribers) {
+          subscriber.send(
+            JSON.stringify({ type: 'chunk', requestId, ...stored }),
+          );
+        }
+      }
+      stream.ended = true;
+      for (const [subscriber, requestId] of stream.subscribers) {
+        subscriber.send(JSON.stringify({ type: 'end', requestId }));
+      }
+    } catch (error) {
+      // Failed responses cannot resume. Remove the retained entry so a retry
+      // can start a new response and resume requests receive no-active.
+      streams.delete(frame.id);
+      // Log the internal error server-side, but do not expose it to the client.
+      console.error(error);
+      for (const [subscriber, requestId] of stream.subscribers) {
+        subscriber.send(
+          JSON.stringify({
+            type: 'error',
+            requestId,
+            errorText: 'Chat request failed.',
+          }),
+        );
+      }
+    } finally {
+      stream.subscribers.clear();
+    }
+  });
+
+  socket.on('close', () => {
+    for (const stream of streams.values()) {
+      stream.subscribers.delete(socket);
+    }
+  });
+});
+```
+
+为了让重放行为更清晰，这个示例骨架把已完成的分块保存在内存中。生产环境服务器应当让已完成的流过期，并且在重连可能落到另一个进程时，把可恢复状态持久化存储。如果响应的建立或流式传输抛出异常，示例骨架会在报告错误之前把该响应从保留状态中移除。之后的恢复请求会返回 `no-active`，新的发送请求则可以重试这次聊天。
+
+## 身份验证与部署
+
+- 生产环境使用 WSS。
+- 浏览器中的 WebSocket 无法设置任意的握手请求头。请优先使用安全的 cookie、短时效的查询 token 或子协议（subprotocol）。
+- 校验握手来源、对聊天 ID 做授权、校验每一帧和每条 UI 消息、限制帧大小，并对连接做速率限制。
+- 当你的部署可能重启、或把连接移动到另一个进程时，不要依赖进程内存来支持重连。
+- 该 transport 不会自动重放被中断的 `send` 请求，因为重放可能重复模型输出或工具副作用。
+
+`WebSocketChatTransport` 与实验性的 Realtime API 是相互独立的。Realtime transport 实现的是提供商的实时会话；而该 transport 承载的是与提供商无关、由 `useChat` 使用的 AI SDK UI 消息协议。
+
+## 客户端工具后续轮次
+
+当客户端工具输出添加后触发 `sendAutomaticallyWhen` 时，下一轮会复用同一条 WebSocket。这避免了再建立一条 HTTP 连接，但当前 `ChatTransport` 的契约仍然是基于轮次的：工具输出不会被注入仍在进行中的模型生成。

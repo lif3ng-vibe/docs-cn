@@ -28,7 +28,7 @@
 | S5 | providers/01 重写巨头（openai 1316/google 1131/anthropic 739/azure 621 等 10 mod + 新增 meta） | 11 | 7538 | ✅ | d99df76c |
 | S6 | providers/01 其余 43 页（含新增 tencent/inworld/subquadratic/liquid/scaledown/parallel + 缺口补翻 heygen） | 43 | 8594 | ✅ | 7eaf08f0 |
 | S7 | providers 其余分区（harnesses 11/observability/openai-compat/community/adapters；含缺口补翻 topxai） | 27 | 2447 | ✅ | f43b93a5 |
-| S8 | cookbook 全部（含新增 durable-agent-dts 705 行/redis-agent-memory/webmcp-tools/mcp-events） | 17 | 2516 | ✅ | （hash 回填于 S9 commit） |
+| S8 | cookbook 全部（含新增 durable-agent-dts 705 行/redis-agent-memory/webmcp-tools/mcp-events） | 17 | 2516 | ✅ | 9cfa0b51 |
 | S9 | 基线缝隙补漏 5 页（/reply 确认选项 A 已纳入）：25-settings、05-embed、06-embed-many、02-workflow-chat-transport（mod）+ 51-websocket-chat-transport（新页 393 行） | 5 | ~600 | ⬜ | |
 | S10 | 构建演练（pnpm install + 带 base build）+ 残留/粗体闭合/跨页锚点终检 + GLOSSARY 终检补充 + progress 终态对齐 | — | — | ⬜ | |
 
