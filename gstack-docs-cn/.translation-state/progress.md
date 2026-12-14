@@ -21,7 +21,7 @@
 | 批 | 内容 | 状态 |
 |---|---|---|
 | 批 A 入口与核心（9 页：index/why-gstack/install/uninstall/skills/hosts/ADDING_A_HOST/privacy/support-tiers） | 用户已确认（`/reply A 全做`） | ✅ |
-| 批 B 大件三本（troubleshooting 4613 行 / BROWSER 2106 行 / gbrain-sync-errors 603 行） | 已确认 | ⬜ |
+| 批 B 大件三本（troubleshooting 4613 行 / BROWSER 2106 行 / gbrain-sync-errors 603 行） | 已确认 | ✅ troubleshooting 整篇重译（389 个 `<a id>` 锚点行原位保留、外化 381 处）/ BROWSER 补丁式重译（新增「仅公网模式」节）/ gbrain-sync-errors 增量 4 处 |
 | 批 C gbrain+howto 指南（约 14 页） | 已确认 | ⬜ |
 | 批 D 根目录与参考（ARCHITECTURE/CONTRIBUTING/ETHOS/capy/OPENCLAW + stub 两页指路化） | 已确认 | ⬜ |
 | 批 E 新页收录 14 页（方案 A：crew/docs 两本大件 + context-bill/cut-skills/pr-receipt/weekly×2/claude-plugin/skill-routing-and-contracts/captain-without-capy/evals×2/hero/all-docs + astro.config 侧栏 + 图片 4 张） | 已确认（方案 A） | ⬜ |
