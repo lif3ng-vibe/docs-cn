@@ -22,7 +22,7 @@
 |---|---|---|
 | 批 A 入口与核心（9 页：index/why-gstack/install/uninstall/skills/hosts/ADDING_A_HOST/privacy/support-tiers） | 用户已确认（`/reply A 全做`） | ✅ |
 | 批 B 大件三本（troubleshooting 4613 行 / BROWSER 2106 行 / gbrain-sync-errors 603 行） | 已确认 | ✅ troubleshooting 整篇重译（389 个 `<a id>` 锚点行原位保留、外化 381 处）/ BROWSER 补丁式重译（新增「仅公网模式」节）/ gbrain-sync-errors 增量 4 处 |
-| 批 C gbrain+howto 指南（约 14 页） | 已确认 | ⬜ |
+| 批 C gbrain+howto 指南（14 页） | 已确认 | ✅ releases 收缩重写（删旧发布流程章节，外化 crew/docs/release-cut.md 13 处）/ standalone-binaries 重写（+decision-log/decision-search/breaker）/ gbrain-with-gstack +MCP 削减节 / gbrain-sync +秘密脱敏双遍扫描与 --pull 回执 / howto-diagrams +--verify 节 / diataxis +「要不要建专门文档站」节 / 其余小幅（/ship→/gstack-ship、选择加入技能包口径） |
 | 批 D 根目录与参考（ARCHITECTURE/CONTRIBUTING/ETHOS/capy/OPENCLAW + stub 两页指路化） | 已确认 | ⬜ |
 | 批 E 新页收录 14 页（方案 A：crew/docs 两本大件 + context-bill/cut-skills/pr-receipt/weekly×2/claude-plugin/skill-routing-and-contracts/captain-without-capy/evals×2/hero/all-docs + astro.config 侧栏 + 图片 4 张） | 已确认（方案 A） | ⬜ |
 | 收官：带 base 构建演练 + 锚点校验 + progress/log 对齐 + 站点 README 同步口径更新 + STATUS=done | — | ⬜ |

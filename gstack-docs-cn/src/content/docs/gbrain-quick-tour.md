@@ -5,6 +5,8 @@ title: "GBrain 与 gstack：快速导览"
 
 [USING_GBRAIN_WITH_GSTACK.md](/gbrain-with-gstack/) 的精简版——完整版收录了每种场景、旗标、辅助二进制和排障步骤。本页就是 README 从前的那段介绍。
 
+> **前置条件**：`/setup-gbrain` 与 `/sync-gbrain` 位于选择加入的 `gbrain` 包中（默认的 Core-10 安装不含它们）。用 `~/.claude/skills/gstack/setup --add-include setup-gbrain,sync-gbrain` 把它们加进来而不替换已保存的包（或用 `--pack gbrain` 设置你的活跃包列表）。
+
 ```bash
 /setup-gbrain
 ```
@@ -16,9 +18,9 @@ title: "GBrain 与 gstack：快速导览"
 - **PGLite 本地**——零账号、零网络，约 30 秒。大脑只隔离在这台 Mac 上。适合先试水；之后用 `/setup-gbrain --switch` 迁到 Supabase。
 - **远程 gbrain MCP**——你的大脑跑在另一台机器（Tailscale、ngrok、内网 LAN）或队友的服务器上；粘贴 MCP URL 和 bearer token。可选再搭配一个本地 PGLite，在 split-engine 模式下做符号感知的代码搜索。最适合不想本地起库又要跨机器记忆的场景。
 
-初始化之后，技能会提议把 gbrain 注册为 Claude Code 的 MCP 服务器（`claude mcp add gbrain -- gbrain serve`），这样 `gbrain search`、`gbrain put` 等就以一等类型化工具的身份出现——而不是从 bash 里 shell-out 调用。
+初始化之后，技能会提议把 gbrain 注册为 MCP 服务器——Claude Code 与 Codex 装了哪个就注册哪个（在 macOS 与 Linux 上通过 gbrain 自己的 `gbrain setup claude-code --no-hooks` / `gbrain setup codex --no-hooks`），这样 `gbrain search`、`gbrain put` 等就以一等类型化工具的身份出现——而不是从 bash 里 shell-out 调用。
 
-**让大脑保持最新**。在任意仓库运行 `/sync-gbrain`，即可把该仓库的代码重新索引进 gbrain（默认增量，`--full` 全量重建，`--dry-run` 预览）。技能会经 `gbrain sources add` 把当前目录注册为联邦来源，运行 `gbrain sync --strategy code`，并向项目的 CLAUDE.md 写入一段 `## GBrain Search Guidance` 块，让 agent 优先用 `gbrain search`/`code-def`/`code-refs` 而不是 Grep。能力检查一旦失败，该块会被自动移除——不会留下指向未安装工具的过期指引。
+**让大脑保持最新**。在任意仓库运行 `/sync-gbrain`，即可把该仓库的代码重新索引进 gbrain（默认增量，`--full` 全量重建，`--dry-run` 预览）。技能会经 `gbrain sources add` 把当前目录注册为联邦来源，运行 `gbrain sync --strategy code`，并向项目的 CLAUDE.md（以及 Codex 会读取的 AGENTS.md）写入一段 `## GBrain Search Guidance` 块，让 agent 优先用 `gbrain search`/`code-def`/`code-refs` 而不是 Grep。能力检查一旦失败，该块会被自动移除——不会留下指向未安装工具的过期指引。
 
 **逐远端信任策略**。你机器上的每个仓库会被归入三个层级之一：
 

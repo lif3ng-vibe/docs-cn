@@ -13,6 +13,7 @@ title: "如何完成你的第一个生产部署"
 
 ## 前置条件
 
+- 选择加入的 `release` 技能已启用（`/setup-deploy`、`/land-and-deploy` 和 `/canary` 不在默认的 Core-10 安装之内）：运行 `~/.claude/skills/gstack/setup --add-include setup-deploy,land-and-deploy,canary`（或用 `--pack release` 设置生效的包列表）。
 - 应用能用生产环境将运行的命令在本地构建并启动。
 - 代码已在它的 GitHub 仓库里。`/setup-deploy` 与 `/land-and-deploy`
   通过 GitHub CLI 读取仓库，所以 `gh auth status` 应当通过。
@@ -136,7 +137,7 @@ PR、观察部署并检查生产环境。它的首次运行会先带你对整条
 也会保留配置，你可以稍后重跑它或编辑 CLAUDE.md 里的段落来修正 URL。
 
 **应用在宿主地址上正常，在你的域名上不行。**
-检查 DNS 记录（`dig +short <域名>`）与证书（`curl -sI https://<域名>`）。
+检查 DNS 记录（`dig +short <domain>`）与证书（`curl -sI https://<domain>`）。
 新记录在各处生效可能需要一点时间。
 
 **构建在本地成功，在宿主上失败。**
