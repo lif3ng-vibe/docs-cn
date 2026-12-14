@@ -273,10 +273,10 @@
     "meta": {
       "pages": "540 页",
       "stack": "geistdocs + Next.js 16",
-      "snap": "2026-10-09",
-      "translatedAt": "2026-10-09",
-      "updatedAt": "2026-10-09",
-      "upstreamSha": "1f7e5ad1f5cefbfc6948ade2cfa8454bf44b7bc2"
+      "snap": "2026-12-12",
+      "translatedAt": "2026-12-14",
+      "updatedAt": "2026-12-12",
+      "upstreamSha": "2c6308e770ace7cbce9d83e953e123571b5119ba"
     },
     "group": "docs-cn-2"
   },
