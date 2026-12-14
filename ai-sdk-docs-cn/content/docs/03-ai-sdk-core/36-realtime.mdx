@@ -12,6 +12,8 @@ description: 了解如何使用 AI SDK 构建实时语音对话。
 关于 OpenAI Live 的连续 JSON/PCM16 WSS 中继运行时以及由应用处理的客户端委托，请参阅
 [`experimental_useRealtime`](/docs/reference/ai-sdk-ui/use-realtime#持续对话)。
 
+关于 Mistral 托管的从麦克风到扬声器的对话，请使用 [`mistral.experimental_realtime()`](/providers/ai-sdk-providers/mistral#realtime-voice-agents) 并配合 `api.provider`。其由提供商持有的 LiveKit 传输层负责处理音频，而会话由你的服务器创建和关闭。
+
 典型流程如下：
 
 1. 浏览器调用你的设置端点。
@@ -20,8 +22,38 @@ description: 了解如何使用 AI SDK 构建实时语音对话。
 1. 模型将音频、文本和工具调用流式传回浏览器。
 1. 工具调用由你的应用通过 `onToolCall` 处理。
 
-对于连续的 **OpenAI Live** 对话，请使用应用自有的 WebSocket 中继，或通过 `api.session` 可选使用 WebRTC。Live 采用客户端委托：由你的应用处理委托的工作并提交上下文，而不是使用下面的轮次制工具循环。SDP 设置、服务器持有的权限、采集所有权以及优雅关闭，请参阅
+对于连续的 **OpenAI Live** 对话，请使用应用自有的 WebSocket 中继，或通过 `api.session` 可选使用 WebRTC。借助 [AI Gateway](/providers/ai-sdk-providers/ai-gateway#live-models)，浏览器也可以使用来自 `api.token` 的 token 直接连接到网关。Live 采用客户端委托：由你的应用处理委托的工作并提交上下文，而不是使用下面的轮次制工具循环。SDP 设置、服务器持有的权限、采集所有权以及优雅关闭，请参阅
 [`experimental_useRealtime` 参考](/docs/reference/ai-sdk-ui/use-realtime)。
+
+## 服务器自有连接
+
+受信任的服务器可以自己持有 WebSocket，而不是为浏览器铸造 token。检查 `model.capabilities?.connections` 中是否包含 `server-websocket`，并通过 `await model.getServerWebSocketConfig?.({ intent: 'conversation' })` 获取仅限服务器使用的设置。OpenAI Realtime、Google、xAI 和 AI Gateway 都支持这种连接，它与现有的 OpenAI Live 适配器并存。返回的请求头（headers）可能包含长期有效的凭据；请将描述符保存在你的服务器上。套接字的生命周期、授权、缓冲和重连策略由应用自己掌控。
+
+```ts
+import { openai } from '@ai-sdk/openai';
+import { WebSocket } from 'ws';
+
+const model = openai.experimental_realtime('gpt-realtime-2.1', {
+  api: 'realtime',
+});
+const options = { intent: 'conversation' } as const;
+const { url, headers, protocols } =
+  await model.getServerWebSocketConfig(options);
+const socket = new WebSocket(url, protocols, { headers });
+```
+
+当模型提供解析器时，将传入的 JSON 喂给一个新建的 `model.createServerEventParser()`，每条连接使用一个解析器，并在断开连接时丢弃它。无状态的模型可以直接使用 `model.parseServerEvent(raw)`。使用 `await model.serializeClientEvent(event, options)` 序列化发出的规范化事件。在用 `model.buildSessionConfig(config, options)` 构建会话配置时，请使用相同的 `intent`。完整的 Node 示例见
+[`server.ts`](https://github.com/vercel/ai/blob/main/examples/ai-functions/src/realtime/openai/server.ts)。
+
+默认的 intent 是 `conversation`。OpenAI Realtime 还支持 `transcription` intent，它会选择专用的端点和会话结构。当工厂模型是对话模型时，需要显式设置 `inputAudioTranscription.model`；否则工厂模型 ID 会被用于语音转写（transcription）。在转写会话中，instructions、voice、tools 和输出设置都会被拒绝。Google、xAI、AI Gateway 和 OpenAI Live 会拒绝非对话的 intent。Google Live 翻译仍然是会话级提供商选项，而不是连接 intent。
+
+### 用量快照
+
+规范化的补全事件可以携带可选的 `usage`，其中包含总的 `inputTokens` 和 `outputTokens`、可用的文本/音频分桶、缓存输入部分，以及按时长计费的转写所对应的 `seconds`。缓存计数是总输入计数的子集。模态分桶是总计数的子集，因此不要把它们加进总数。未知的计数保持缺失，总数也可能包含其他模态。公开类型是来自 `ai` 的 `Experimental_RealtimeServerConnection`、`Experimental_RealtimeSessionIntent` 和 `Experimental_RealtimeUsage`。
+
+OpenAI Realtime 和 xAI 会在 `response-done` 以及输入转写完成时透出所上报的用量。只有当网关路由在其事件中包含规范化用量时，AI Gateway 才会将其透传。OpenAI Live 在 `session-usage` 和 `session-closed` 上保留其现有的时长快照。
+
+只有当同一个线上帧同时包含 `turnComplete` 和 `usageMetadata` 时，Google 才会把用量附加到 `response-done` 上。否则它会发出一个现有的 `custom` 事件，带有 `rawType: 'usageMetadata'` 和类型化的 `usage`。Google 的总输入计数包含所上报的工具使用提示词计数，总输出计数包含所上报的思考（thinking）计数。这些是提供商快照；它们不会重复补全、暗示与某次响应的关联，也不代表可以累加的增量。较晚的快照可能会修订较早的快照。原始的提供商载荷仍可在 `raw` 中获取。
 
 ## 设置端点
 
@@ -241,7 +273,7 @@ realtime.addToolOutput(toolCallId, {
 
 ## 支持的提供商
 
-暴露了实时 WebSocket API 的提供商均提供实时模型：
+以下提供商支持上述基于 token 的 WebSocket 流程：
 
 ```ts
 import { openai } from '@ai-sdk/openai';
@@ -264,3 +296,5 @@ const gatewayModel = gateway.experimental_realtime('openai/gpt-realtime-2');
 ```
 
 `gateway.experimental_realtime.getToken()` 会在你的服务器上铸造短期的网关 client secret。浏览器使用该 token 打开网关 WebSocket；SDK 会替你处理网关特有的 WebSocket 子协议。网关特有的 token 与提供商选项详情，请参阅 [AI Gateway 实时文档](/providers/ai-sdk-providers/ai-gateway#realtime)。
+
+[Mistral 语音智能体（voice agents）](/providers/ai-sdk-providers/mistral#realtime-voice-agents)使用 `mistral.experimental_realtime('mistral-small-latest')` 配合托管的会话端点（`api.provider`）。LiveKit 由 Mistral 提供商在内部处理。

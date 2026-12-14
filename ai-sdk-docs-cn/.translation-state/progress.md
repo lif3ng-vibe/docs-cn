@@ -21,8 +21,8 @@
 | 批 | 内容 | 页数 | churn≈ | 状态 | commit |
 |---|---|---|---|---|---|
 | S0 | 改名 3 对（文件改名+小 diff）+ 旧 slug 全站引用清理 + legacy-redirects 同步 | 3 | 86 | ✅ | 574be5b6 |
-| S1 | docs 入门/基础/迁移/排错（含新增 angular、prompt-cache-misses） | 20 | 791 | ✅ | （hash 回填于 S2 commit） |
-| S2 | docs ai-sdk-core + harnesses（含新增 tools/compaction/extractions） | 34 | 2625 | ⬜ | |
+| S1 | docs 入门/基础/迁移/排错（含新增 angular、prompt-cache-misses） | 20 | 791 | ✅ | 1f89b24c |
+| S2 | docs ai-sdk-core + harnesses（含新增 tools/compaction/extractions） | 34 | 2625 | ✅ | （hash 回填于 S3 commit） |
 | S3 | docs agents/ui/rsc/advanced（含新增 durability/azure-durable-task/chat-platforms/eve） | 26 | 2315 | ⬜ | |
 | S4 | docs API 参考 07-reference（含新增 stream-text-low-memory/stream-speech/extract/create-mcp-tools/2 个 error 页） | 45 | 1959 | ⬜ | |
 | S5 | providers/01 重写巨头（openai 1316/google 1131/anthropic 739/azure 621 等 10 mod + 新增 meta） | 11 | 7538 | ⬜ | |

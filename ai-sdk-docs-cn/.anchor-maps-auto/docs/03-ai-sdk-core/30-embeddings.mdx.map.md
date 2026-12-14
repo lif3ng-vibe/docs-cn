@@ -5,6 +5,7 @@ Embedding Many Values | 嵌入多个值 | 嵌入多个值
 Embedding Similarity | 嵌入相似度 | 嵌入相似度
 Token Usage | token 用量 | token-用量
 Settings | 设置 | 设置
+Output Dimensions | 输出维度 | 输出维度
 Provider Options | 提供商选项 | 提供商选项
 Parallel Requests | 并行请求 | 并行请求
 Retries | 重试 | 重试

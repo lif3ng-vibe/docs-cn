@@ -24,7 +24,7 @@ const { text, reasoning, reasoningText } = await generateText({
 | 取值                 | 行为                                                     |
 | -------------------- | -------------------------------------------------------- |
 | `'provider-default'` | 使用提供商的默认推理行为（省略该参数时的默认值）         |
-| `'none'`             | 禁用推理                                                 |
+| `'none'`             | 禁用推理（无法禁用时为最低推理档位）                     |
 | `'minimal'`          | 最基本的推理                                             |
 | `'low'`              | 快速、简洁的推理                                         |
 | `'medium'`           | 平衡的推理                                               |
@@ -40,7 +40,7 @@ const { text, reasoning, reasoningText } = await generateText({
 import { streamText } from 'ai';
 
 const result = streamText({
-  model: 'google/gemini-3.8-flash',
+  model: 'google/gemini-4-hydrogen',
   reasoning: 'high',
   prompt: 'Explain the Riemann hypothesis in simple terms.',
 });
@@ -80,9 +80,15 @@ const { text } = await generateText({
 
 `reasoning` 参数获得包括 OpenAI、Anthropic、Google、xAI、Groq、DeepSeek、Moonshot AI、Fireworks、Amazon Bedrock、Mistral、Cohere、Alibaba、Open Responses、OpenAI Compatible 以及 Perplexity 在内的提供商支持。每个提供商都会将该取值转换为其原生的推理 API。
 
-拥有独立原生最高档位的提供商（如受支持的 OpenAI、Anthropic、DeepSeek 和 Moonshot AI 模型）会直接接收 `'max'`。Amazon Bedrock 在其 Anthropic 和 OpenAI effort 映射中保留 `'max'`，而 Amazon Nova 2 会将 `'xhigh'` 和 `'max'` 映射为 `'high'` 并附带兼容性警告。原生最高档位更低的提供商则会将 `'max'` 强制转换为最接近的支持档位，并在适配器支持警告传播时发出兼容性警告。OpenAI 兼容与 Open Responses 端点会直接接收 `'max'`，以便兼容的服务器自行解释该取值。
+### 取值映射方式
 
-一些提供商使用数值型 token 预算而非枚举来控制推理。在这些情况下，`'max'` 默认映射为模型最大输出 token 数的 95%，并受提供商的推理预算最小值与最大值限制。
+当模型不支持所请求的取值时，提供商会使用最接近的支持值，并向下取整。各取值的顺序为 `none` < `minimal` < `low` < `medium` < `high` < `xhigh` < `max`，因此在没有 `xhigh` 档位的模型上，`'xhigh'` 会变为 `'high'`。如果不存在更低的取值，则使用下一个更高的取值。
+
+取整永远不会关闭推理：其他取值永远不会映射为 `'none'`，而在无法禁用推理的模型上，`'none'` 会映射为该模型的最低档位。只要提供商实际发送的取值与所请求的取值不同，就会发出 `compatibility` 警告。在 `providerOptions` 中设置的值会原样发送（参见[优先级规则](#优先级规则)）。
+
+提供商只会对能通过模型 ID 识别出的模型与模型系列进行取值取整，因此已知系列的更新版本会沿用该系列的档位。无法识别的模型 ID（如微调模型或自定义模型），以及 OpenAI 兼容端点和 Open Responses 端点会直接接收该取值，由 API 自行判断是否支持。
+
+对于使用 token 预算的提供商，该取值会映射为模型最大输出 token 数的一个百分比（`'max'` 默认映射为 95%），并受提供商预算上限的约束。
 
 最大程度的推理会显著增加 token 用量、延迟、成本，以及触及请求或输出限制的概率。仅当模型额外的推理深度值得这些权衡时再使用它。
 
@@ -147,7 +153,7 @@ const { text } = await generateText({
 
 ```ts
 const { text } = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-hydrogen'),
   providerOptions: {
     google: {
       thinkingConfig: { thinkingLevel: 'high', includeThoughts: true },
@@ -161,7 +167,7 @@ const { text } = await generateText({
 
 ```ts
 const { text } = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-hydrogen'),
   reasoning: 'high',
   providerOptions: {
     google: { thinkingConfig: { includeThoughts: true } },

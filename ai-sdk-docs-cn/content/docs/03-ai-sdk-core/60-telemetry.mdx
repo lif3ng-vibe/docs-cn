@@ -13,7 +13,7 @@ AI SDK 使用 [OpenTelemetry](https://opentelemetry.io/) 收集遥测数据。Op
 
 ### 步骤 1：注册 OpenTelemetry 集成
 
-OpenTelemetry span 的收集需要 `@ai-sdk/otel` 包。请安装该包，并在应用启动时注册一次集成：
+OpenTelemetry 的收集需要 `@ai-sdk/otel` 包。请安装该包，并在应用启动时注册一次集成：
 
 ```bash
 pnpm install @ai-sdk/otel
@@ -67,13 +67,25 @@ const result = await generateText({
 
 出于隐私、数据传输和性能方面的考虑，禁用输入与输出的记录可能很有用。例如，当输入包含敏感信息时，你可能希望禁用输入记录。
 
-对于 `generateSpeech`，输入遥测包含源文本，输出遥测包含生成音频的字节长度、媒体类型和格式。对于 `transcribe` 和 `experimental_streamTranscribe`，遥测包含输入音频的字节长度、媒体类型以及输出转写文本。原始音频永远不会包含在遥测事件中。当音频流被消费完毕且转写完成后，流式转写会报告最终的字节长度。
+这些设置会在生命周期事件到达遥测集成和 Node.js `ai:telemetry` 订阅者之前过滤内容。当任一记录选项被禁用时，原始的提供商请求体和提供商元数据都会被省略。在这种情况下，原始的追踪 span 结果也会被省略，因为它们可能同时包含输入与输出。追踪 span 错误使用通用的失败消息。文件下载错误始终会在对文件 URL 脱敏后发送，因为该 URL 可能是指向私有文件的签名链接。应用的生命周期回调与返回结果则保留其完整内容。
 
-自定义集成通过 `onStart` 和 `onEnd` 接收稳定的 `generateSpeech` 与 `transcribe` 操作。为了让实验性 API 保持隔离，`experimental_streamTranscribe` 使用 `experimental_onStreamTranscriptionStart` 和 `experimental_onStreamTranscriptionEnd`；这三个操作都通过 `onError` 报告失败。
+OpenAI Code Interpreter 和 shell 域的机密信息，以及 MCP 的授权与请求头值，都会在工具定义和对象请求/响应体到达遥测集成或追踪通道订阅者之前被脱敏，即使在启用记录时也是如此。脱敏使用仅用于遥测的副本；提供商请求和应用结果保留其原始值。这些规则由 OpenAI 提供商提供，因此要使用这层保护，请将 `@ai-sdk/openai` 与 `ai` 一起更新。较旧的提供商版本不提供这些遥测视图。
 
-包装或委托其他集成的集成必须显式转发实验性的流式转写回调。只转发稳定的 `onStart` 和 `onEnd` 回调无法观察到 `experimental_streamTranscribe`。
+对于 `generateSpeech`，输入遥测包含源文本，输出遥测包含生成音频的字节长度、媒体类型和格式。对于 `transcribe` 和 `streamTranscription`，遥测包含输入音频的字节长度、媒体类型以及输出转写文本。原始音频永远不会包含在遥测事件中。当音频流被消费完毕且转写完成后，流式转写会报告最终的字节长度。
+
+自定义集成通过 `onStart` 和 `onEnd` 接收稳定的 `generateSpeech` 与 `transcribe` 操作。流式转写（streaming transcription）通过仍处于实验阶段的 `experimental_onStreamTranscriptionStart` 和 `experimental_onStreamTranscriptionEnd` 回调报告其生命周期；这三个操作都通过 `onError` 报告失败。
+
+包装或委托其他集成的集成必须显式转发实验性的流式转写回调。只转发稳定的 `onStart` 和 `onEnd` 回调无法观察到 `streamTranscription`。
 
 内置的 OpenTelemetry 集成默认以数值形式记录提供商用量（usage），并保留每种上报的计量单位。现代集成使用 `gen_ai.usage.characters`、`gen_ai.usage.seconds`、`gen_ai.usage.input_tokens` 等属性；`LegacyOpenTelemetry` 使用对应的 `ai.usage.*` 属性。提供商原生的用量对象仍可供回调使用，也可以通过启用 `usage: true` 把它作为补充属性 `ai.response.usage` 一并收录。
+
+### 提供商端点
+
+对于已完成的语言模型调用，提供商可以上报已知的 HTTP 请求端点。`OpenTelemetry` 会在 `chat` span 上把其主机记录为 `server.address`，把其端口记录为 `server.port`。这包括默认端口（HTTPS 为 443，HTTP 为 80），并且在输入与输出记录被禁用时依然生效。
+
+OpenAI Chat 会对 `generateText` 和 `streamText` 报告此信息，包括自定义的 `baseURL` 设置。Azure Chat 和 Bedrock Mantle Chat 复用了这一适配器，同样会报告其配置的端点。其他提供商在其上报自己的端点之前，这些属性会保持未设置状态；不会从提供商或模型名称推断任何目的地，包括位于中介背后的未知后端。
+
+模型调用结束事件中可选的 `request.url` 只包含 HTTP 源（origin）。凭据、路径、查询参数和片段会在遥测事件发出之前被移除。OpenTelemetry 属性只包含主机和端口。
 
 ### 选择退出
 
@@ -176,6 +188,24 @@ const result = await generateText({
   `telemetry.includeToolsContext` 只过滤遥测集成（包括 OpenTelemetry 集成）。工具执行、生命周期回调与返回结果仍会收到完整的工具上下文。工具执行上下文与遥测事件上下文的区别请参阅[运行时与工具上下文](/docs/ai-sdk-core/runtime-and-tool-context)。
 </Note>
 
+## 智能体 span 命名
+
+`agentSpanName` 控制根级文本/对象生成 span 的名称。字符串 `'modelId'`（默认）和 `'functionId'` 用于选择命名策略，分别产生 `invoke_agent {modelId}` 或 `invoke_agent {telemetry.functionId}`：
+
+```ts
+registerTelemetry(new OpenTelemetry({ agentSpanName: 'functionId' }));
+// With telemetry: { functionId: 'travel-planner' }, the span is:
+// invoke_agent travel-planner
+```
+
+要使用字面量的自定义名称，可以使用一个返回完整 span 名称的回调：
+
+```ts
+registerTelemetry(new OpenTelemetry({ agentSpanName: () => 'my-custom-span' }));
+```
+
+回调会接收 `{ modelId, functionId }` 以便动态生成名称。如果它返回 `undefined` 或抛出异常，则使用默认名称。`'functionId'` 策略在缺少 `functionId` 时也会回退到 `modelId`。子 span 的名称与属性保持不变。
+
 ## 自定义 Tracer
 
 如果你希望追踪使用 `@opentelemetry/api` 单例所提供的 `TracerProvider` 之外的其他提供者，可以向 `OpenTelemetry` 构造函数传入自定义 `Tracer`：
@@ -191,6 +221,26 @@ registerTelemetry(
   }),
 );
 ```
+
+## 持久化 WorkflowAgent 运行
+
+持久化 `WorkflowAgent` 运行（`@ai-sdk/workflow`）的步骤可能在不同的进程中执行。要把整个运行报告为一棵 `invoke_agent` span 树，请使用与你的 tracer 提供者的 ID 生成器和采样器相同的 `OpenTelemetryIdGenerator` 实例，并将其传给全局注册的 `OpenTelemetry` 集成：
+
+```ts
+import { OpenTelemetry, OpenTelemetryIdGenerator } from '@ai-sdk/otel';
+import { NodeSDK } from '@opentelemetry/sdk-node';
+import { registerTelemetry } from 'ai';
+
+const durable = new OpenTelemetryIdGenerator();
+new NodeSDK({ idGenerator: durable, sampler: durable }).start();
+registerTelemetry(new OpenTelemetry({ durable }));
+```
+
+模型调用会从其持久化步骤中实时报告，因此由提供商调用启动的 span（例如自动埋点的 HTTP span）会嵌套在它们各自的 `chat` span 之下。根 span、步骤 span 和工具 span 会在运行结束或挂起时出现（例如在工具审批时），并使用原始的事件时间戳。根 span 包含该次运行的提示词与最终输出，受 `recordInputs` 和 `recordOutputs` 约束。
+
+运行的第一个模型步骤会捕获活跃的父级 trace，并且只做一次该次运行的采样决策。该上下文会被携带到后续步骤，从而保留 trace ID、采样决策和 trace 状态。默认情况下，该桥接使用启用了根采样的基于父级（parent-based）采样。要使用其他采样器，请通过 `new OpenTelemetryIdGenerator({ sampler: yourSampler })` 传入，并让该桥接继续充当提供商的采样器。无关的 span 使用随机 ID 和已配置的采样器。
+
+请在每个执行工作流步骤的进程中安装这套设置，并以相同的顺序注册集成。如果没有该桥接，`OpenTelemetry` 会保留实时的逐模型操作 trace。其他全局注册的遥测集成会在运行结束或挂起时收到记录下来的运行生命周期。
 
 ## 遥测集成
 
@@ -254,14 +304,21 @@ telemetry: {
 import { tracingChannel } from 'node:diagnostics_channel';
 import {
   AI_SDK_TELEMETRY_TRACING_CHANNEL,
+  type InferTelemetryEvent,
   type TelemetryTracingChannelMessage,
 } from 'ai';
 
 tracingChannel(AI_SDK_TELEMETRY_TRACING_CHANNEL).subscribe({
   start(message) {
-    const telemetryMessage = message as TelemetryTracingChannelMessage;
+    const telemetryMessage = message as TelemetryTracingChannelMessage<
+      InferTelemetryEvent<unknown>
+    >;
 
-    if (telemetryMessage.type === 'onStart') {
+    if (
+      telemetryMessage.type === 'generateText' ||
+      telemetryMessage.type === 'streamText'
+    ) {
+      console.log('AI SDK version:', telemetryMessage.event.aiVersion);
       // Inspect telemetryMessage.event and forward it to your provider.
     }
   },
@@ -321,6 +378,8 @@ export function myIntegration(): Telemetry {
 }
 ```
 
+对于持久化工作流，集成通常会在运行结束后收到记录下来的事件。事件可以包含 `timestamp`（Unix 毫秒时间戳）；请用它作为 span 的开始与结束时间，而不是当前时间。能够在跨进程间重建 trace 的集成可以实现实验性的 `experimental_durable.captureContext(event)` 钩子。它在该运行的第一个模型步骤中、任何模型调用之前运行（当运行在其第一个模型步骤之前就结束时，则在报告步骤中运行），并返回一个可序列化的 `DurableTelemetryContext`。随后，实时的模型开始事件会在 `event.durableContext` 中以 `phase: 'live'` 携带该上下文；记录下来的操作开始事件则以 `phase: 'replay'` 携带它。这类集成应跳过被重放的模型事件，以避免产生重复的 span。返回 `undefined` 则改为选择实时的逐模型操作，且不会向该集成延迟重放。
+
 ### 可用的生命周期方法
 
 <PropertiesTable
@@ -365,6 +424,12 @@ export function myIntegration(): Telemetry {
       description: '在一个步骤（LLM 调用）完成时调用。',
     },
     {
+      name: 'onStepError',
+      type: '(event: GenerateTextStepErrorEvent) => void | PromiseLike<void>',
+      description:
+        '在一个已开始但尚未产生步骤结果的步骤失败时调用。可用它来关闭步骤级的 span。随后该调用会以 `onError` 结束。',
+    },
+    {
       name: 'onEmbedEnd',
       type: '(event: EmbeddingModelCallEndEvent) => void | PromiseLike<void>',
       description: '在单个嵌入模型调用完成时调用。',
@@ -397,6 +462,29 @@ export function myIntegration(): Telemetry {
       description: '在实验性决策操作完成时调用。',
     },
     {
+      name: 'experimental_onExtractStart',
+      type: '(event: Experimental_ExtractStartEvent) => void | PromiseLike<void>',
+      description: '在实验性提取（extraction）操作开始时调用。',
+    },
+    {
+      name: 'experimental_onExtractionModelCallStart',
+      type: '(event: Experimental_ExtractionModelCallStartEvent) => void | PromiseLike<void>',
+      description:
+        '在逻辑上的提取模型调用开始时调用。该调用包含提供商的任何重试。',
+    },
+    {
+      name: 'experimental_onExtractionModelCallEnd',
+      type: '(event: Experimental_ExtractionModelCallEndEvent) => void | PromiseLike<void>',
+      description:
+        '在逻辑上的提取模型调用（含任何重试）完成时调用。',
+    },
+    {
+      name: 'experimental_onExtractEnd',
+      type: '(event: Experimental_ExtractEndEvent) => void | PromiseLike<void>',
+      description:
+        '在实验性提取操作完成时调用。',
+    },
+    {
       name: 'onEnd',
       type: '(event: GenerateTextEndEvent) => void | PromiseLike<void>',
       description:
@@ -417,7 +505,7 @@ export function myIntegration(): Telemetry {
   ]}
 />
 
-实验性决策事件使用上方的四个 `experimental_*` 回调，它们不包含在稳定的 `onStart` 和 `onEnd` 事件联合类型中。
+实验性决策与提取事件使用上方的 `experimental_*` 回调，它们不包含在稳定的 `onStart` 和 `onEnd` 事件联合类型中。
 
 每个方法的事件类型与对应的[生命周期回调](/docs/ai-sdk-core/lifecycle-callbacks)相同。每个事件的完整属性参考请查阅生命周期回调文档。
 
@@ -429,11 +517,29 @@ export function myIntegration(): Telemetry {
 
 `OpenTelemetry` 输出的 span 遵循 [OpenTelemetry GenAI 语义约定](https://opentelemetry.io/docs/specs/semconv/gen-ai/)。默认情况下，属性使用 `gen_ai.*` 前缀。提供商名称会映射为公认的值（如 `openai`、`anthropic`、`gcp.vertex_ai`）。
 
+#### 推理时长指标
+
+对于 `generateText` 和 `streamText`，`OpenTelemetry` 还会按照开发中的 GenAI 语义约定，以秒为单位记录 [`gen_ai.client.inference.duration`](https://github.com/open-telemetry/semantic-conventions-genai/blob/3fe84604a581b3d50dd5b4bd29383b462d2a5018/docs/gen-ai/client-inference.md#metric-gen_aiclientinferenceduration) 直方图。要收集该指标，请配置一个带有指标读取器（metric reader）与导出器（exporter）的全局 OpenTelemetry `MeterProvider`。仅有 `TracerProvider` 并不会导出指标。
+
+每次语言模型调用都会贡献一次观测值，包括失败或被取消的调用。流式调用会记录完整的响应时长。在包含多次模型调用的工作流中，每次调用都会被单独记录；本地工具执行时间不计入。被重试的模型流每次尝试都会贡献各自的观测值，包括在没有 finish chunk 的情况下关闭的失败尝试。
+
+该直方图包含以下属性：
+
+- `gen_ai.operation.name`：`"chat"`
+- `gen_ai.provider.name`：规范化后的提供商名称
+- `gen_ai.request.model`：请求的模型 ID
+- `gen_ai.response.model`：响应的模型 ID（可用时）
+- `error.type`：抛出错误时的错误名称，取消时为 `"AbortError"`，当调用以错误结束原因或未知错误结束时为 `"_OTHER"`
+
+默认的桶边界建议值为 `[0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64, 1.28, 2.56, 5.12, 10.24, 20.48, 40.96, 81.92]` 秒。你的 OpenTelemetry SDK 配置可以覆盖聚合方式与桶边界。
+
+将 `telemetry.isEnabled` 设为 `false` 会禁用某次调用的这些指标。将 `recordInputs` 或 `recordOutputs` 设为 `false` 并不会禁用时长指标。`LegacyOpenTelemetry` 集成不会发出该直方图。
+
 #### generateText / streamText
 
-对于 `generateText` 和 `streamText`，该集成会记录 3 种 span：
+对于 `generateText` 和 `streamText`，该集成会记录 4 种 span：
 
-- **`invoke_agent {modelId}`**（根 span，`INTERNAL`）：覆盖包含所有步骤和工具调用的完整操作。
+- **`invoke_agent {modelId}`**（默认根 span 名称，`INTERNAL`）：覆盖包含所有步骤和工具调用的完整操作。可使用 [`agentSpanName`](#智能体-span-命名) 自定义名称。
 
   初始属性：
   - `gen_ai.operation.name`：`"invoke_agent"`
@@ -459,7 +565,14 @@ export function myIntegration(): Telemetry {
   - `gen_ai.usage.cache_creation.input_tokens`：创建的缓存输入 token
   - `gen_ai.output.messages`：以 [GenAI SemConv 消息格式](#genai-消息格式)表示的输出（启用 `recordOutputs` 时）
 
-- **`chat {modelId}`**（步骤 span，`CLIENT`）：每次 LLM 提供商调用一个 span，嵌套在根 span 之下。
+- **`step {n}`**（步骤 span，`INTERNAL`）：每个步骤一个 span，嵌套在根 span 之下。`n` 是步骤编号，从 1 开始。它包含该步骤的模型调用与工具 span。
+
+  初始属性：
+  - `gen_ai.operation.name`：`"agent_step"`
+
+  `agent_step` 是 AI SDK 自定义的操作名，并非公认的 OpenTelemetry GenAI 操作。它标记的是一个编排步骤，而嵌套的 `chat` span 标记的是模型调用。
+
+- **`chat {modelId}`**（模型调用 span，`CLIENT`）：每次 LLM 提供商调用一个 span，嵌套在步骤 span 之下。
 
   初始属性：
   - `gen_ai.operation.name`：`"chat"`
@@ -491,11 +604,11 @@ export function myIntegration(): Telemetry {
   `generateObject` 和 `streamObject` 已弃用。请改用带有 `output` 属性的 `generateText` 和 `streamText`。
 </Note>
 
-已弃用的对象 API 会输出与 `generateText`/`streamText` 相同的 span 层级，并在根 span 上附加以下属性：
+已弃用的对象 API 会输出与 `generateText`/`streamText` 相同的 span，只是没有 `step {n}` span：`chat {modelId}` span 直接嵌套在根 span 之下。根 span 具有以下附加属性：
 
 - `gen_ai.output.type`：`"json"`
 
-步骤 span 同样包含 `gen_ai.output.type: "json"`，且 `gen_ai.output.messages` 会以文本 part 的形式包含生成的对象。
+`chat {modelId}` span 同样包含 `gen_ai.output.type: "json"`，且 `gen_ai.output.messages` 会以文本 part 的形式包含生成的对象。
 
 #### embed / embedMany
 
@@ -538,7 +651,7 @@ export function myIntegration(): Telemetry {
   - `gen_ai.provider.name`：提供商
   - `gen_ai.request.model`：模型 ID
 
-#### generateSpeech / transcribe / experimental_streamTranscribe
+#### generateSpeech / transcribe / streamTranscription
 
 每次调用都会记录一个名为 `{operationId} {modelId}` 的 `CLIENT` span，其中 `operationId` 为 `ai.generateSpeech`、`ai.transcribe` 或 `ai.streamTranscribe`。
 
@@ -559,6 +672,12 @@ OpenTelemetry 的 `gen_ai.evaluation.result` 事件描述的是对 GenAI 输出�
 
 决策状态、问题与答案也没有适用的 GenAI 语义约定属性。请启用 `experimental_decision` 补充选项，以便以 AI SDK 专属的 `ai.decision.*` 属性记录它们。
 
+#### experimental_extract
+
+对于 `experimental_extract`，该集成会记录两个 `CLIENT` 类型的 span：一个覆盖整个操作的 **`extract {modelId}`** 根 span，以及一个覆盖提取模型工作（含重试）的 **`extract {modelId}`** 子 span。两者都包含提供商与请求的模型，且 `gen_ai.operation.name: "extract"`。token 用量记录在子 span 上。启用提取属性后，答案会记录在两个 span 上，使操作 span 包含其输出。
+
+`extract` 是 AI SDK 自定义的操作名，与 `decide` 类似。提取的状态、字段、参考日期和答案没有适用的 GenAI 语义约定属性。请启用 `experimental_extraction` 补充选项，以便以 AI SDK 专属的 `ai.extraction.*` 属性记录它们。提取的请求头与提供商选项可能包含凭据，因此它们不会被发送给遥测集成或 `ai:telemetry` 订阅者，提取 span 也不会记录请求头。提取状态中的文件 URL 和提供商文件引用会被替换为 `[redacted]`，并且提取 span 不会记录提供商元数据，因为其中可能包含文档内容（如 OCR 文本）。
+
 #### GenAI span 详情
 
 ##### GenAI 消息格式
@@ -574,6 +693,8 @@ OpenTelemetry 的 `gen_ai.evaluation.result` 事件描述的是对 GenAI 输出�
 - `uri`：`{ type: "uri", modality: "image"|"video"|"audio", mime_type: "...", uri: "..." }`（用于基于 URL 的文件）
 
 输出消息还包含一个 `finish_reason` 字段（如 `"stop"`、`"tool_call"`、`"length"`、`"content_filter"`）。
+
+承载 Anthropic 上下文压缩（context-compaction）摘要的文本 part 会保持文本 part 的形态，并带有一个标记：`{ type: "text", content: "...", providerMetadata: { anthropic: { type: "compaction" } } }`。该标记只携带提供商与类型判别字段，因此 trace 的消费者无需暴露签名、缓存控制或其他提供商元数据，就能把摘要与普通的助手回复区分开来。该标记会记录在产生它的输出中，也会出现在后续步骤的输入中。
 
 通过 `instructions`（或已弃用的 `system` 选项）提供的指令会单独记录在 `gen_ai.system_instructions` 中，为由 `{ type: "text", content: "..." }` part 组成的 JSON 数组。通过 `allowSystemInMessages` 作为聊天历史提供的系统消息仍会按其原始位置保留在 `gen_ai.input.messages` 中。
 
@@ -612,10 +733,10 @@ registerTelemetry(
 
 该回调会在每个 span 创建时运行，并接收：
 
-- `spanType`：正在创建的 span 类型（`operation`、`step`、`languageModel`、`tool`、`embedding`、`reranking` 或 `experimental_decision`）。
+- `spanType`：正在创建的 span 类型（`operation`、`step`、`languageModel`、`tool`、`embedding`、`reranking`、`experimental_decision` 或 `experimental_extraction`）。
 - `operationId`：当前调用的 AI SDK 操作 ID，如 `ai.generateText` 或 `ai.streamText`。
 - `callId`：当前 AI SDK 调用的唯一 ID。
-- `runtimeContext`：经遥测过滤后的运行时上下文，适用于文本生成、嵌入、重排序和决策 span。文本生成 span 还会反映 `prepareStep` 带来的更新。
+- `runtimeContext`：经遥测过滤后的运行时上下文，适用于文本生成、嵌入、重排序、决策和提取 span。文本生成 span 还会反映 `prepareStep` 带来的更新。
 
 自定义属性会与 span 上的 AI SDK 属性合并。当自定义属性使用相同的键时，AI SDK 专属属性优先。
 
@@ -656,7 +777,7 @@ registerTelemetry(
 );
 ```
 
-这不会创建额外的 AI SDK 专属 span（如 `ai.generateText`、`ai.generateText.doGenerate` 或 `ai.toolCall`），而只会把选定的补充属性添加到 `OpenTelemetry` 输出的 span 上，例如 `invoke_agent {modelId}`、`step {n}`、`chat {modelId}` 和 `execute_tool {toolName}`。
+这不会创建额外的 AI SDK 专属 span（如 `ai.generateText`、`ai.generateText.doGenerate` 或 `ai.toolCall`），而只会把选定的补充属性添加到 `OpenTelemetry` 输出的 span 上，例如默认的根 span `invoke_agent {modelId}`、`step {n}`、`chat {modelId}` 和 `execute_tool {toolName}`。
 
 所有补充属性默认关闭。请只启用你想收集的数据：
 
@@ -668,6 +789,7 @@ registerTelemetry(
     embedding: true,
     reranking: true,
     experimental_decision: true,
+    experimental_extraction: true,
     runtimeContext: true,
     headers: true,
     toolChoice: true,
@@ -683,6 +805,7 @@ registerTelemetry(
 - `embedding`：嵌入的输入与输出。
 - `reranking`：重排序的输入文档与排序输出。
 - `experimental_decision`：实验性决策的状态、问题与答案。
+- `experimental_extraction`：实验性提取的状态、字段、参考日期与答案。
 - `runtimeContext`：`ai.settings.context.*`。
 - `headers`：`ai.request.headers.*`。
 - `toolChoice`：`ai.prompt.toolChoice`。

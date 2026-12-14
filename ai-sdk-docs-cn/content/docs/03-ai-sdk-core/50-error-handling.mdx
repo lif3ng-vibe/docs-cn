@@ -101,7 +101,7 @@ try {
 
 ## 流式开始后重试提供商错误
 
-`maxRetries` 会重试启动模型调用时发生的失败。若要重试在响应流式开始之后收到的格式良好的提供商错误事件，请设置 `streamRetries`：
+`maxRetries` 会重试启动模型调用时发生的失败。它也会重试响应流在本次尝试产生任何输出之前上报的、可重试的提供商错误，例如在 `response.in_progress` 之后才到达的 OpenAI `server_is_overloaded` 事件。这两类错误共享同一个重试额度与同一套退避计划，因此一次模型调用最多进行 `maxRetries + 1` 次尝试。显式的 `streamRetries` 或 `onError` 重试会开启一个新的额度。若要重试在响应流已开始产生输出之后收到的格式良好的提供商错误事件，请设置 `streamRetries`：
 
 ```ts highlight="7"
 import { streamText } from 'ai';
@@ -124,6 +124,8 @@ for await (const textPart of textStream) {
 
 重试仍属于同一个逻辑步骤。`onStepStart` 在该步骤中只运行一次。`onLanguageModelCallStart` 会在每次提供商调用尝试时运行，而 `onLanguageModelCallEnd` 只会在达成模型调用完成的尝试上运行。
 
+在每次自动的或由回调指示的流式重试之前，`streamText` 会以指数退避（exponential backoff）方式等待（2 秒，然后 4 秒，依此类推）。当提供商发送了合理的 `retry-after-ms` 或 `retry-after` 请求头（小于 60 秒）时，则改用该延迟。中止调用或取消流会结束等待，而不会再次调用提供商。
+
 你也可以在 `onError` 中动态决定。显式设置 `streamRetries` 以启用流恢复；当唯一一次重试只应由回调指示时，可将其设为 `0`：
 
 ```ts highlight="7-12"
@@ -141,7 +143,7 @@ const result = streamText({
 
 回调指示的恢复在每个逻辑步骤中最多只能重试一次。配置了自动重试后，在自动重试额度耗尽之后，`onError` 还可以请求一次额外的重试。这将一个步骤的恢复调用总次数限制在 `streamRetries + 1` 以内。
 
-省略 `streamRetries` 时，所有流式重试行为都会被禁用，而现有的仅用于日志记录的 `onError` 回调仍能保留增量工具流式。除 `{ retry: true }` 之外的 `onError` 返回值都保持原有行为，不会请求恢复。被恢复的提供商错误事件不会作为最终的 `error` 部件发出。
+省略 `streamRetries` 时，显式的流式重试行为会被禁用，而现有的仅用于日志记录的 `onError` 回调仍能保留增量工具流式。`maxRetries` 会继续重试在任何输出之前到达的提供商错误，并且这些重试会先执行：除非 `maxRetries` 为 `0`，否则 `onError` 最多要经过 `maxRetries` 次退避等待之后才会看到此类错误。除 `{ retry: true }` 之外的 `onError` 返回值都保持原有行为，不会请求恢复。被恢复的提供商错误事件不会作为最终的 `error` 部件发出。
 
 <Note type="warning">
   提供商错误发出之前的非工具输出无法撤回。因此，重试的模型步骤可能会向消费端流追加重复或出现分歧的部分文本、推理（reasoning）、文件或来源。在恢复输出开始之前，未完成的文本与推理部件会被结束，这样 UI 消费端就不会让它们停留在流式状态。失败尝试的输出会被排除在恢复后的步骤结果、结构化输出解析、响应消息以及后续模型步骤之外。最终的请求与响应元数据来自恢复后的那次尝试。重试还会增加延迟，并可能产生额外的提供商用量与成本。

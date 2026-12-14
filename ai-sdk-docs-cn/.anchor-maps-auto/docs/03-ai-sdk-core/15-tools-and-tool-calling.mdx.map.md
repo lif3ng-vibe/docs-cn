@@ -15,6 +15,7 @@ Example | 示例 | 示例
 Steps | 步骤 | 步骤
 Example: Extract tool results from all steps | 示例：从所有步骤提取工具结果 | 示例从所有步骤提取工具结果
 `onStepEnd` callback | `onStepEnd` 回调 | onstepend-回调
+Tool call execution concurrency | 工具调用执行并发 | 工具调用执行并发
 Tool execution lifecycle callbacks | 工具执行生命周期回调 | 工具执行生命周期回调
 `prepareStep` callback | `prepareStep` 回调 | preparestep-回调
 Message Modification for Longer Agentic Loops | 为较长的智能体循环修改消息 | 为较长的智能体循环修改消息

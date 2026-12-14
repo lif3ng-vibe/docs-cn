@@ -153,17 +153,13 @@ export async function POST(req: Request) {
 
 ## 使用 React 渲染
 
-在你的 React 聊天界面中，照常渲染普通消息部件，并将工具部件传给 `experimental_MCPAppRenderer`。
-
-<Note type="warning">
-  `experimental_MCPAppRenderer` 为实验性特性，在未来版本中可能变更。
-</Note>
+在你的 React 聊天界面中，照常渲染普通消息部件，并将工具部件传给 `MCPAppRenderer`。
 
 ```tsx filename="app/page.tsx"
 'use client';
 
 import {
-  experimental_MCPAppRenderer as MCPAppRenderer,
+  MCPAppRenderer,
   useChat,
   type MCPAppBridgeHandlers,
   type MCPAppMetadata,
@@ -241,7 +237,7 @@ export default function Chat() {
 }
 ```
 
-对于普通工具，`experimental_MCPAppRenderer` 渲染提供的 `fallback`（未提供时则什么都不渲染）。对于由应用支撑的工具，它会加载资源、创建沙盒桥接、向 iframe 发送工具输入与结果通知，并通过你的 handlers 转发受支持的应用请求。
+对于普通工具，`MCPAppRenderer` 渲染提供的 `fallback`（未提供时则什么都不渲染）。对于由应用支撑的工具，它会加载资源、创建沙盒桥接、向 iframe 发送工具输入与结果通知，并通过你的 handlers 转发受支持的应用请求。
 
 ## 最佳实践
 

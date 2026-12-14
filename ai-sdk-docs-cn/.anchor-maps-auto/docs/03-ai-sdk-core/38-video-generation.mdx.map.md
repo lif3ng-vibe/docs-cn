@@ -1,5 +1,6 @@
 Video Generation | 视频生成 | 视频生成
 Video Generation | Video Generation | video-generation
+URL download protection | URL 下载保护 | url-下载保护
 Settings | 设置 | 设置
 Aspect Ratio | 宽高比 | 宽高比
 Resolution | 分辨率 | 分辨率

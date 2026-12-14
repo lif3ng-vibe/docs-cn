@@ -1,6 +1,8 @@
 ---
 title: 图像生成
 description: 了解如何使用 AI SDK 生成图像。
+keywords:
+  - generate images
 ---
 
 # Image Generation
@@ -281,6 +283,10 @@ try {
 }
 ```
 
+## URL 下载保护
+
+部分图像提供商会返回需要由 SDK 下载的 URL，图像编辑也可能下载 URL 形式的输入。这些下载使用提供商的 `fetch` 选项；在 Node.js 上，可在该选项中传入 `guarded-fetch` transport 来校验 DNS 结果。参见[安全 URL 获取](/docs/advanced/secure-url-fetching#opt-in-dns-protection-on-nodejs)。
+
 ## 图像中间件
 
 你可以使用 `wrapImageModel` 和
@@ -366,6 +372,7 @@ for (const file of result.files) {
 | [Google](/providers/ai-sdk-providers/google#图像模型)                       | `gemini-3-pro-image-preview`                                 | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9                                                                                                                 |
 | [Google](/providers/ai-sdk-providers/google#图像模型)                       | `gemini-3.1-flash-image-preview`                             | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9                                                                                                                 |
 | [Google](/providers/ai-sdk-providers/google#图像模型)                       | `gemini-nano-banana-2.1`                                     | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9, 1:8, 8:1, 1:4, 4:1                                                                                             |
+| [Google](/providers/ai-sdk-providers/google#图像模型)                       | `gemini-nano-banana-3`                                       | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9, 1:8, 8:1, 1:4, 4:1                                                                                             |
 | [Google Vertex](/providers/ai-sdk-providers/google-vertex#图像模型)         | `gemini-2.5-flash-image`                                     | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9                                                                                                                 |
 | [Google Vertex](/providers/ai-sdk-providers/google-vertex#图像模型)         | `gemini-3-pro-image-preview`                                 | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9                                                                                                                 |
 | [Google Vertex](/providers/ai-sdk-providers/google-vertex#图像模型)         | `gemini-3.1-flash-image-preview`                             | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9                                                                                                                 |

@@ -195,6 +195,53 @@ for await (const item of getBatchResults({
 提供商定义的工具（例如网页搜索或代码执行）在该提供商的批处理 API 支持时可以在提供商侧执行。
 它们的工具调用和结果会作为规范化的 `content` 部分返回。批次中可用的工具与模型请参阅提供商文档。
 
+## 结构化输出
+
+`startBatch` 接受一个用于结构化输出（structured output）的 `output` 选项。批次中的每个文本请求都会使用它。其他批次格式（如图像请求）会忽略该选项。
+
+```ts
+import {
+  experimental_getBatchResults as getBatchResults,
+  experimental_startBatch as startBatch,
+  Output,
+} from 'ai';
+import { z } from 'zod';
+
+const output = Output.object({
+  schema: z.object({ translation: z.string() }),
+});
+
+const batch = await startBatch({
+  output,
+  requests: [
+    {
+      id: 'translate-1',
+      type: 'text',
+      model: 'openai/gpt-5-mini',
+      prompt: 'Translate to English: Directeur commercial',
+    },
+  ],
+});
+```
+
+结果是单独获取的，因此 AI SDK 无法在两次调用之间传递输出类型。将相同的 `output` 传给 `getBatchResults`，即可对每个成功的条目进行解析和校验：
+
+```ts
+for await (const item of getBatchResults({ batch, output })) {
+  if (item.type === 'text' && item.status === 'succeeded') {
+    if (item.outputError == null) {
+      console.log(item.id, item.output); // typed from the schema
+    } else {
+      console.error(item.id, item.outputError.message, item.text);
+    }
+  }
+}
+```
+
+解析或校验失败不会导致整个条目失败。相应条目会得到一个 `outputError`，而不是 `output`。这样你只需重新提交响应无效的那些请求。未提供 `output` 时，原始 JSON 可通过 `text` 获取。
+
+由于 `output` 作用于整个批次，所有文本条目都会使用同一份规范进行解析。要使用不同的 schema，请启动单独的批次。
+
 ## 检查批次状态
 
 启动结果包含初始状态。在提供商处理批次期间，使用 `getBatchStatus` 获取最新状态：

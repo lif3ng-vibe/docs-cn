@@ -1,6 +1,11 @@
 ---
 title: 生成文本
 description: 了解如何使用 AI SDK 生成文本。
+keywords:
+  - text generation
+  - generate text
+  - stream text
+  - streaming text
 ---
 
 # 生成与流式输出文本
@@ -281,6 +286,7 @@ When using `streamText`, you can provide an `onChunk` callback that is triggered
 It receives all stream part types from `stream`, including:
 
 - `start`
+- `steering-message`
 - `start-step`
 - `text-start`
 - `text-delta`
@@ -701,8 +707,7 @@ const result = streamText({
 Some providers such as [Perplexity](/providers/ai-sdk-providers/perplexity#来源) and
 [Google](/providers/ai-sdk-providers/google#sources) include sources in the response.
 
-Currently sources are limited to web pages that ground the response.
-You can access them using the `sources` property of the result.
+来源（source）可以引用 URL 或文档。你可以通过结果的 `sources` 属性访问它们。对于 OpenAI Responses 和 Anthropic 网页搜索，来源包含检索到的引用（citation），其数量可能多于模型在回答中实际引用的数量。当 API 返回这些结果时，OpenAI 文件搜索（file search）结果也会作为文档来源暴露。如果检索数据不可用，由引用派生的参考条目仍会作为来源提供，以保持兼容性。
 
 Each `url` source contains the following properties:
 
@@ -715,7 +720,7 @@ When you use `generateText`, you can access the sources using the `sources` prop
 
 ```ts
 const result = await generateText({
-  model: 'google/gemini-3.8-flash',
+  model: 'google/gemini-4-hydrogen',
   tools: {
     google_search: google.tools.googleSearch({}),
   },
@@ -737,7 +742,7 @@ When you use `streamText`, you can access the sources using the `stream` propert
 
 ```tsx
 const result = streamText({
-  model: 'google/gemini-3.8-flash',
+  model: 'google/gemini-4-hydrogen',
   tools: {
     google_search: google.tools.googleSearch({}),
   },
@@ -756,6 +761,44 @@ for await (const part of result.stream) {
 ```
 
 The sources are also available in the `result.sources` promise.
+
+### 引用
+
+OpenAI Responses 和 Anthropic 会在每个 `text` 内容部分上附加一个可选的 `citations` 数组。引用（citation）是支持该段文本的参考条目，独立于完整的检索来源集合。引用用于渲染内联参考；`result.sources` 用于列出检索到的来源。
+
+每个 `Citation`（从 `ai` 导出）包含：
+
+- `source`：URL 或文档来源，包括其标题（如有）。其 ID 标识被引用的资源，不一定与 `result.sources` 中的 ID 匹配。
+- `startIndex` 和 `endIndex`：可选的、由提供商提供的偏移量，位于包含它的生成文本之内；终点为排除（exclusive）。提供商可能使用不同的字符索引约定，SDK 会原样保留这些偏移量。
+- `citedText`：来自来源的可选支撑段落。这是来源文本，而不是生成回答中的偏移量。
+
+要进行内联渲染，请使用包含它的文本部分内的偏移量，并遵循提供商的字符索引约定。JavaScript 的 `slice()` 使用 UTF-16 码元，因此当文本包含 emoji 或其他基本多文种平面之外的字符时，提供商的偏移量可能需要转换。当偏移量缺失或无法可靠解读时，请把参考条目渲染在包含它的文本块旁边，而不要猜测范围。
+
+`citedText` 和提供商特有的文档位置用于标识来源中的支撑证据；它们并不定位生成回答中的论断。请保留来源 URL 中的查询参数和片段（fragment），因为它们可以标识特定版本、页面或段落。多个引用可以在生成文本的不同位置引用同一个来源。
+
+Anthropic 提供的是支撑段落和文档位置，而不是输出文本偏移量。提供商特有的位置详情保留在提供商元数据中。OpenAI 文件搜索引用的 `index` 值保留在提供商元数据中；它们不会被解读为输出文本范围。
+
+```ts
+for (const part of result.content) {
+  if (part.type === 'text') {
+    for (const citation of part.citations ?? []) {
+      console.log(citation.source, citation.startIndex, citation.endIndex);
+    }
+  }
+}
+```
+
+对于 `streamText`，引用可在 `text-end` 事件上获取，并与文本块的 `id` 关联；也可在已完成的 `result.content` 的文本部分上获取。它们还能以 `TextUIPart.citations` 的形式在 `toUIMessageStream` 中保留，包括在来源事件被禁用时。引用回退来源事件可能到达提供商流的末尾，也就是在 SDK 得知是否存在检索数据之后。
+
+```ts
+for await (const part of result.stream) {
+  if (part.type === 'text-end') {
+    console.log(part.id, part.citations);
+  }
+}
+```
+
+OpenAI 原始标注（annotation）和 Anthropic 引用仍保留在文本提供商元数据中。其他提供商可能省略 `citations`；字段被省略并不意味着其来源是完整的检索集合。
 
 ## Examples
 

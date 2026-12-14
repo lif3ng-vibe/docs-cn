@@ -15,6 +15,7 @@ Smoothing streams | Smoothing streams | smoothing-streams
 Custom transformations | Custom transformations | custom-transformations
 Multiple transformations | Multiple transformations | multiple-transformations
 Sources | Sources | sources
+Citations | 引用 | 引用
 Examples | Examples | examples
 `generateText` | `generateText` | generatetext
 `streamText` | `streamText` | streamtext

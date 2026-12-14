@@ -110,7 +110,7 @@ const session = await agent.createSession({
 });
 ```
 
-上下文缺失或无效会在宿主工具执行前导致校验失败。返回给 Harness 运行时的校验错误是刻意泛化的，以免向模型泄露仅宿主可见的上下文值和 schema 细节。
+上下文缺失或无效会在宿主工具执行前导致校验失败。返回给 Harness 运行时的校验错误是刻意泛化的，以免向模型泄露仅宿主可见的上下文值和 schema 细节。流切片与 UI 消息会携带一个具有相同泛化消息的错误。详细的校验错误只会传给宿主回调，例如 `onToolExecutionEnd`。
 
 ## 客户端工具
 
@@ -224,7 +224,27 @@ const agent = new HarnessAgent({
 
 `toolApproval` 接受与 AI SDK 工具审批状态对象相同的状态值：`not-applicable`、`approved`、`user-approval` 和 `denied`。
 
+当宿主工具调用被拒绝时，模型消息和响应消息会收到一个带有拒绝原因（如果提供）的 `execution-denied` 工具结果。在拒绝的情况下，该工具的 `execute` 与 `toModelOutput` 函数不会被调用。
+
 当需要审批时，流会在 `tool-approval-request` 之后暂停。通过发送一条工具审批响应消息来继续同一会话。在 UI 流程中，`useChat` 会在你添加审批结果时自动发送这些消息。在直接智能体代码中，将审批响应作为 `messages` 传给下一次 `stream()` 或 `generate()` 调用。
+
+### 原生工具名称
+
+内置工具调用使用 harness 工具名称，例如 `bash`、`write` 或 `edit`，而其输入遵循底层运行时的 schema。当适配器提供不同的原生名称时，`HarnessAgent` 会把它作为 `providerMetadata[harnessId].nativeToolName` 暴露在流式 `tool-call` 切片以及 `tool-approval-request` 内的 `toolCall` 上。
+
+例如，Claude Code 对 `bash` 的审批请求会包含 `toolCall.providerMetadata['claude-code'].nativeToolName: 'Bash'`。与 Claude Code 原生工具名称协作的审批拦截逻辑无需改动面向 harness 的 `toolName`，也无需解析输入形状，就能读取该字段：
+
+```ts
+for await (const part of result.fullStream) {
+  if (part.type === 'tool-approval-request') {
+    const nativeToolName =
+      part.toolCall.providerMetadata?.['claude-code']?.nativeToolName;
+    console.log(nativeToolName ?? part.toolCall.toolName, part.toolCall.input);
+  }
+}
+```
+
+当适配器未提供原生名称，或该名称与 `toolName` 相同时，此元数据字段会被省略。已有的提供商元数据会保留。
 
 ## 内置审批支持
 

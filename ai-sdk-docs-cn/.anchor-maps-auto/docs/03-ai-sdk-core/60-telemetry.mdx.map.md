@@ -4,11 +4,14 @@ Enabling telemetry | 启用遥测 | 启用遥测
 Step 1: Register the OpenTelemetry integration | 步骤 1：注册 OpenTelemetry 集成 | 步骤-1注册-opentelemetry-集成
 Next.js | Next.js | nextjs
 Step 2: Enabling Telemetry | 步骤 2：启用遥测 | 步骤-2启用遥测
+Provider endpoints | 提供商端点 | 提供商端点
 Opting out | 选择退出 | 选择退出
 Telemetry Metadata | 遥测元数据 | 遥测元数据
 Runtime context telemetry inclusion | 运行时上下文的遥测收录 | 运行时上下文的遥测收录
 Tool context | 工具上下文 | 工具上下文
+Agent span names | 智能体 span 命名 | 智能体-span-命名
 Custom Tracer | 自定义 Tracer | 自定义-tracer
+Durable WorkflowAgent runs | 持久化 WorkflowAgent 运行 | 持久化-workflowagent-运行
 Telemetry Integrations | 遥测集成 | 遥测集成
 Registering integrations globally | 全局注册集成 | 全局注册集成
 Per-call integrations | 单次调用的集成 | 单次调用的集成
@@ -17,12 +20,14 @@ Building a custom integration | 构建自定义集成 | 构建自定义集成
 Available lifecycle methods | 可用的生命周期方法 | 可用的生命周期方法
 Collected Data | 收集的数据 | 收集的数据
 GenAI Semantic Conventions | GenAI 语义约定 | genai-语义约定
+Inference duration metric | 推理时长指标 | 推理时长指标
 generateText / streamText | generateText / streamText | generatetext--streamtext
 Deprecated object APIs (generateObject / streamObject) | 已弃用的对象 API（generateObject / streamObject） | 已弃用的对象-apigenerateobject--streamobject
 embed / embedMany | embed / embedMany | embed--embedmany
 rerank | rerank | rerank
-generateSpeech / transcribe / experimental_streamTranscribe | generateSpeech / transcribe / experimental_streamTranscribe | generatespeech--transcribe--experimental_streamtranscribe
+generateSpeech / transcribe / streamTranscription | generateSpeech / transcribe / streamTranscription | generatespeech--transcribe--streamtranscription
 experimental_decide | experimental_decide | experimental_decide
+experimental_extract | experimental_extract | experimental_extract
 GenAI span details | GenAI span 详情 | genai-span-详情
 Custom OpenTelemetry span attributes | 自定义 OpenTelemetry span 属性 | 自定义-opentelemetry-span-属性
 Supplemental AI SDK attributes on OpenTelemetry spans | OpenTelemetry span 上的补充 AI SDK 属性 | opentelemetry-span-上的补充-ai-sdk-属性
