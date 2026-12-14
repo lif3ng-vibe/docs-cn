@@ -1,42 +1,35 @@
 ---
 title: Next.js Pages Router
-description: 了解如何使用 AI SDK 和 Next.js Pages Router 构建你的第一个智能体。
+description: 在现有的 Next.js Pages Router 应用中添加一个带流式聊天界面的智能体。
 ---
 
-# Next.js Pages Router 快速上手
+# Next.js Pages Router 指南
 
-AI SDK 是一个强大的 TypeScript 库，旨在帮助开发者构建 AI 驱动的应用程序。
+本指南演示如何在现有的 Next.js Pages Router 应用中添加一个带流式聊天用户界面的智能体。
 
-在本快速上手教程中，你将构建一个带流式聊天界面的简单智能体。在此过程中，你将学到在自己的项目中使用 AI SDK 所必需的关键概念与技术。
+<Note>
+  如果是新建应用，我们推荐阅读 [Next.js App Router 快速上手](/docs/getting-started/nextjs-app-router)。
+</Note>
 
 如果你不熟悉[提示词工程（Prompt Engineering）](/docs/advanced/prompt-engineering)和 [HTTP 流式（HTTP Streaming）](/docs/foundations/streaming)的概念，可以先选读这两篇文档。
 
 ## 前置条件
 
-要完成本快速上手教程，你需要：
+要完成本指南，你需要：
 
+- 一个使用 Pages Router 的现有 Next.js 13+ 应用。
 - 本地开发机器上已安装 Node.js 22+ 和 pnpm。
-- 一个 [ Vercel AI Gateway ](https://vercel.com/ai-gateway) API 密钥。
+- 一个 [Vercel AI Gateway](https://vercel.com/ai-gateway) API 密钥。
 
 如果你还没有获取 Vercel AI Gateway API 密钥，可以在 Vercel 网站上[注册](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai&title=Go+to+AI+Gateway)获取。
 
 ## 设置你的应用
 
-首先创建一个新的 Next.js 应用。该命令会创建一个名为 `my-ai-app` 的新目录，并在其中搭建一个基础的 Next.js 应用。
-
-<Note>
-  当提示是否使用 App Router 时，请务必选择 no。如果你在找 Next.js App Router 的快速上手指南，可以[点此](/docs/getting-started/nextjs-app-router)查阅。
-</Note>
-
-<Snippet text="pnpm create next-app@latest my-ai-app" />
-
-进入新创建的目录：
-
-<Snippet text="cd my-ai-app" />
+在你的现有 Next.js Pages Router 应用的根目录打开一个终端。
 
 ### 安装依赖
 
-安装 `ai` 和 `@ai-sdk/react`，即 AI SDK 包与 AI SDK 的 React Hook。AI SDK 的 [ Vercel AI Gateway 提供商 ](/providers/ai-sdk-providers/ai-gateway)随 `ai` 包一同提供。你还将安装 `zod`，一个用于定义工具输入的 schema 校验库。
+安装 `ai` 和 `@ai-sdk/react`，即 AI SDK 包与 AI SDK 的 React Hook。AI SDK 的 [Vercel AI Gateway 提供商](/providers/ai-sdk-providers/ai-gateway)随 `ai` 包一同提供。你还将安装 `zod`，一个用于定义工具输入的 schema 校验库。
 
 <Note>
   本指南使用 Vercel AI Gateway 提供商，以便用一个 API 密钥访问来自不同提供商的数百个模型；你也可以通过安装其包切换到任何其他提供商或模型。查看可用的 [AI SDK 提供商](/providers/ai-sdk-providers)了解更多信息。
@@ -107,7 +100,7 @@ export async function POST(req: Request) {
 
 AI SDK 通过[官方](/providers/ai-sdk-providers)、[OpenAI 兼容](/providers/openai-compatible-providers)和[社区](/providers/community-providers)包支持数十个模型提供商。
 
-本快速上手使用 [Vercel AI Gateway](https://vercel.com/ai-gateway) 提供商，它是默认的[全局提供商](/docs/ai-sdk-core/provider-management#全局提供商配置)。这意味着你可以在模型配置中用一个简单的字符串来访问模型：
+本指南使用 [Vercel AI Gateway](https://vercel.com/ai-gateway) 提供商，它是默认的[全局提供商](/docs/ai-sdk-core/provider-management#全局提供商配置)。这意味着你可以在模型配置中用一个简单的字符串来访问模型：
 
 ```ts
 model: __MODEL__;
@@ -145,7 +138,7 @@ model: openai('gpt-6-astra');
 
 ## 搭建 UI
 
-现在你有了一个可以查询 LLM 的 API 路由，接下来设置前端。AI SDK 的 [ UI ](/docs/ai-sdk-ui) 包将聊天界面的复杂性抽象为一个 Hook，即 [`useChat`](/docs/reference/ai-sdk-ui/use-chat)。
+现在你有了一个可以查询 LLM 的 API 路由，接下来设置前端。AI SDK 的 [UI](/docs/ai-sdk-ui) 包将聊天界面的复杂性抽象为一个 Hook，即 [`useChat`](/docs/reference/ai-sdk-ui/use-chat)。
 
 用以下代码更新你的根页面（`pages/index.tsx`），以显示聊天消息列表并提供用户消息输入框：
 

@@ -1,21 +1,17 @@
 ---
-title: experimental_streamTranscribe
-description: experimental_streamTranscribe 的 API 参考。
+title: streamTranscription
+description: streamTranscription 的 API 参考。
 ---
 
-# `experimental_streamTranscribe()`
-
-<Note type="warning">
-  `experimental_streamTranscribe` 是一个实验性功能。
-</Note>
+# `streamTranscription()`
 
 使用支持流式的语音转写（transcription）模型从实时原始音频流式生成转写文本。
 
 ```ts
-import { experimental_streamTranscribe as streamTranscribe } from 'ai';
+import { streamTranscription } from 'ai';
 import { openai } from '@ai-sdk/openai';
 
-const result = streamTranscribe({
+const result = streamTranscription({
   model: openai.transcription('gpt-realtime-whisper'),
   audio: audioStream, // ReadableStream<Uint8Array | string>
   inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
@@ -32,10 +28,7 @@ console.log(await result.text);
 
 ## 导入
 
-<Snippet
-  text={`import { experimental_streamTranscribe as streamTranscribe } from "ai"`}
-  prompt={false}
-/>
+<Snippet text={`import { streamTranscription } from "ai"`} prompt={false} />
 
 ## API 签名
 
@@ -47,7 +40,7 @@ console.log(await result.text);
       name: 'model',
       type: 'TranscriptionModelV4',
       description:
-        "要使用的语音转写模型。该模型必须支持流式（`doStream`）。字符串模型 ID 会通过全局提供商（默认为 AI Gateway）解析，它为受支持的模型提供流式转写（如 `openai/gpt-realtime-whisper`、`xai/grok-stt`）：`experimental_streamTranscribe({ model: 'openai/gpt-realtime-whisper', ... })`。",
+        "要使用的语音转写模型。该模型必须支持流式（`doStream`）。字符串模型 ID 会通过全局提供商（默认为 AI Gateway）解析，它为受支持的模型提供流式转写（如 `openai/gpt-realtime-whisper`、`xai/grok-stt`）：`streamTranscription({ model: 'openai/gpt-realtime-whisper', ... })`。",
     },
     {
       name: 'audio',

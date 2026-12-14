@@ -1,22 +1,18 @@
 ---
-title: experimental_streamTranslate
-description: experimental_streamTranslate 的 API 参考。
+title: streamSpeechTranslation
+description: streamSpeechTranslation 的 API 参考。
 ---
 
-# `experimental_streamTranslate()`
-
-<Note type="warning">
-  `experimental_streamTranslate` 是一个实验性功能。
-</Note>
+# `streamSpeechTranslation()`
 
 从实时原始音频流式生成语音到语音的翻译。模型会将实时源音频翻译为目标语言的音频和文本。
 
-`experimental_streamTranslate` 构建在语音翻译模型规范（`Experimental_SpeechTranslationModelV4`）之上。该规范的提供商实现单独发布——可用的翻译模型请参阅你的提供商文档。
+`streamSpeechTranslation` 构建在语音翻译模型规范（`Experimental_SpeechTranslationModelV4`）之上。该规范的提供商实现单独发布——可用的翻译模型请参阅你的提供商文档。
 
 ```ts
-import { experimental_streamTranslate as streamTranslate } from 'ai';
+import { streamSpeechTranslation } from 'ai';
 
-const result = streamTranslate({
+const result = streamSpeechTranslation({
   // any provider model instance that implements the experimental
   // speech translation model specification (Experimental_SpeechTranslationModelV4):
   model: translationModel,
@@ -36,10 +32,7 @@ console.log(await result.translationText);
 
 ## 导入
 
-<Snippet
-  text={`import { experimental_streamTranslate as streamTranslate } from "ai"`}
-  prompt={false}
-/>
+<Snippet text={`import { streamSpeechTranslation } from "ai"`} prompt={false} />
 
 ## API 签名
 
@@ -51,7 +44,7 @@ console.log(await result.translationText);
       name: 'model',
       type: 'Experimental_SpeechTranslationModelV4',
       description:
-        '要使用的语音翻译模型。翻译是一种仅支持流式的模态。请传入实现了实验性语音翻译模型规范的提供商模型实例。当全局提供商（默认为 AI Gateway）支持语音翻译模型时，字符串模型 ID 会通过它解析。',
+        '要使用的语音翻译模型。翻译是一种仅支持流式的模态。请传入实现了实验性语音翻译模型规范的提供商模型实例，例如 `openai.speechTranslation("gpt-realtime-translate")`。字符串模型 ID 仅在全局默认提供商（`AI_SDK_DEFAULT_PROVIDER`）实现了 `speechTranslationModel` 时才会通过它解析。AI Gateway 不支持语音翻译模型。',
     },
     {
       name: 'audio',
@@ -118,7 +111,7 @@ console.log(await result.translationText);
   content={[
     {
       name: 'fullStream',
-      type: 'AsyncIterableStream<TranslationStreamPart>',
+      type: 'AsyncIterableStream<SpeechTranslationStreamPart>',
       description:
         '单消费者的实时翻译部分流：`audio`、`output-text-delta`、`output-text-final`、`source-transcript-delta`、`source-transcript-partial`、`source-transcript-final`、`raw` 和 `error`。当同时需要流部分和最终结果时，应在访问任何结果 Promise 之前访问它一次。先访问结果 Promise 会在内部消费该流，导致 `fullStream` 不可用。',
     },

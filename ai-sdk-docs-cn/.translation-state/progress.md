@@ -20,7 +20,7 @@
 
 | 批 | 内容 | 页数 | churn≈ | 状态 | commit |
 |---|---|---|---|---|---|
-| S0 | 改名 3 对（文件改名+小 diff）+ 旧 slug 全站引用清理 + legacy-redirects 同步 | 3 | 86 | ⬜ | |
+| S0 | 改名 3 对（文件改名+小 diff）+ 旧 slug 全站引用清理 + legacy-redirects 同步 | 3 | 86 | ✅ | f4d9e09e 之后（见 S1 行回填） |
 | S1 | docs 入门/基础/迁移/排错（含新增 angular、prompt-cache-misses） | 20 | 791 | ⬜ | |
 | S2 | docs ai-sdk-core + harnesses（含新增 tools/compaction/extractions） | 34 | 2625 | ⬜ | |
 | S3 | docs agents/ui/rsc/advanced（含新增 durability/azure-durable-task/chat-platforms/eve） | 26 | 2315 | ⬜ | |

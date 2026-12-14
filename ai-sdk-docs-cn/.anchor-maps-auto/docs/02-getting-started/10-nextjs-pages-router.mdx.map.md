@@ -1,7 +1,7 @@
 Next.js Pages Router | Next.js Pages Router | nextjs-pages-router
-Next.js Pages Router Quickstart | Next.js Pages Router 快速上手 | nextjs-pages-router-快速上手
+Next.js Pages Router Guide | Next.js Pages Router 指南 | nextjs-pages-router-指南
 Prerequisites | 前置条件 | 前置条件
-Setup Your Application | 设置你的应用 | 设置你的应用
+Set Up Your Application | 设置你的应用 | 设置你的应用
 Install dependencies | 安装依赖 | 安装依赖
 Configure your AI Gateway API key | 配置 AI Gateway API 密钥 | 配置-ai-gateway-api-密钥
 Create a Route Handler | 创建 Route Handler | 创建-route-handler
