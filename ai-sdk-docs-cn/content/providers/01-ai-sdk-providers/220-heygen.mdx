@@ -1,0 +1,378 @@
+---
+title: HeyGen
+description: 了解如何结合 AI Gateway 与直接提供商使用 HeyGen。
+---
+
+# HeyGen Provider
+
+[HeyGen](https://developers.heygen.com/docs/models/heygen-video) 提供商支持 `heygen-video-1`，这是一个视频生成模型，具备文生视频（text-to-video）、图生视频（image-to-video）和参考生视频（reference-to-video）三种模式，生成的片段包含音频。
+它还支持 [HeyGen Decision](#决策模型) 模型，可用于对文本、图像和视频进行分类、检查与打分。
+你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 HeyGen 模型，也可以使用 `@ai-sdk/heygen` 直接连接。
+
+```ts provider="heygen" model="heygen/heygen-video-1"
+import { experimental_generateVideo as generateVideo } from 'ai';
+__PROVIDER_IMPORT__;
+import { writeFile } from 'node:fs/promises';
+
+const { video } = await generateVideo({
+  model: __VIDEO_MODEL__,
+  prompt: 'A paper boat drifting across a calm lake at sunrise.',
+  duration: 5,
+  aspectRatio: '16:9',
+});
+
+await writeFile('video.mp4', video.uint8Array);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+Gateway 的特性与提供商选项支持取决于具体模型以及服务该请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/heygen`
+
+要直接访问 HeyGen，请安装 `ai` 和 `@ai-sdk/heygen`：
+
+<InstallPackages packages="ai @ai-sdk/heygen" />
+
+在 `HEYGEN_API_KEY` 环境变量中设置你的 HeyGen API 凭据：
+
+```bash
+export HEYGEN_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/heygen` 中的每一个 API。需要提供商专属 API 或自定义连接设置时，请使用直接提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/heygen` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
+
+该提供商支持视频生成与决策模型，不包含 HeyGen 的数字人（avatar）、语音、翻译和视频编辑 API。
+
+## 提供商实例
+
+导入默认实例：
+
+```ts
+import { heygen } from '@ai-sdk/heygen';
+```
+
+或创建一个自定义实例：
+
+```ts
+import { createHeyGen } from '@ai-sdk/heygen';
+
+const heygen = createHeyGen({
+  apiKey: process.env.HEYGEN_API_KEY,
+});
+```
+
+以下设置均为可选：
+
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_: 通过 `x-api-key` 请求头发送的密钥。默认取 `HEYGEN_API_KEY` 环境变量。
+
+  传入一个函数即可在每次请求前解析凭据，密钥轮换时同样如此。该函数可以返回字符串，也可以返回 Promise，凭据的缓存与刷新由函数自行管理。
+
+- **baseURL** _string_: API URL 前缀。默认为 `https://api.heygen.com`。
+- **headers** _Record&lt;string, string&gt;_: 附加请求头。
+- **fetch** _typeof fetch_: 自定义 fetch 实现。
+
+## 视频模型
+
+使用 `heygen.video('heygen-video-1')` 或 `heygen.videoModel('heygen-video-1')` 创建模型。
+
+### 文生视频
+
+```ts
+import { heygen } from '@ai-sdk/heygen';
+import { experimental_generateVideo as generateVideo } from 'ai';
+
+const { videos } = await generateVideo({
+  model: heygen.video('heygen-video-1'),
+  prompt:
+    'A paper boat floats down a quiet stream. Static camera, soft morning light, the sound of flowing water. No music.',
+  duration: 5,
+  aspectRatio: '16:9',
+});
+```
+
+### 图生视频
+
+在提示词（prompt）中传入图像，即可将其作为首帧使用。视频会沿用图像的宽高比；此时如果提供了 `aspectRatio`，它会被忽略并产生一条警告。
+
+```ts
+const { videos } = await generateVideo({
+  model: heygen.video('heygen-video-1'),
+  prompt: {
+    text: 'The subject moves slowly. Preserve the composition and natural lighting.',
+    image: 'https://example.com/first-frame.jpg',
+  },
+  duration: 5,
+});
+```
+
+也支持在 `frameImages` 中传入单个 `first_frame`。尾帧条件控制（last-frame conditioning）与多个首帧会被拒绝。
+
+### 参考生视频
+
+使用 `inputReferences` 可以基于图像或视频对新场景施加条件控制。显式的 URL 引用需要附带 `mediaType`，以便提供商选择引用的具体类型。
+
+```ts
+const { videos } = await generateVideo({
+  model: heygen.video('heygen-video-1'),
+  prompt: 'The product in <Picture 1> sits on a desk beside a sunlit window.',
+  inputReferences: [
+    {
+      data: 'https://example.com/product.jpg',
+      mediaType: 'image/jpeg',
+    },
+  ],
+  duration: 5,
+  aspectRatio: '16:9',
+});
+```
+
+引用会按媒体类型分组，组内保持原有顺序。在提示词中通过 `<Picture 1>`、`<Video 1>` 和 `<Audio 1>` 来引用它们。提供商选项中的引用会追加在同类型标准引用之后。
+
+参考生视频至少需要一个图像或视频引用，不支持仅用音频进行条件控制。适配器最多接受 9 个图像引用、3 个视频引用和 3 个音频引用，总计不超过 12 个。参考视频在整个请求中共享 15 秒的输入时长预算；预算内的素材会被完整使用，超出的部分由 HeyGen 分配并裁剪。参见[参考视频规则](https://developers.heygen.com/docs/models/heygen-video#references-and-prompt-labels)。
+
+### 提供商选项
+
+```ts
+import { heygen, type HeyGenVideoModelOptions } from '@ai-sdk/heygen';
+import { experimental_generateVideo as generateVideo } from 'ai';
+
+const { videos } = await generateVideo({
+  model: heygen.video('heygen-video-1'),
+  prompt: 'The product in <Picture 1> rotates slowly on a table. No music.',
+  aspectRatio: '16:9',
+  providerOptions: {
+    heygen: {
+      resolution: '1080p',
+      promptEnhancement: 'disabled',
+      referenceImages: [{ type: 'asset_id', assetId: 'YOUR_ASSET_ID' }],
+    } satisfies HeyGenVideoModelOptions,
+  },
+});
+```
+
+- **mode** _'text_to_video' | 'image_to_video' | 'reference_to_video'_: 省略时由输入自动推断。显式指定的模式必须与所提供的输入匹配，首帧图像不能与引用同时使用。
+- **resolution** _'480p' | '768p' | '1080p' | '2k'_: 输出尺寸档位。默认为 `768p`，优先级高于标准的 `resolution` 选项。
+- **promptEnhancement** _'turbo' | 'quality' | 'ultraquality' | 'disabled'_: HeyGen 的提示词增强设置。API 默认为 `quality`。
+- **image** _HeyGenVideoAsset_: 首帧输入，也可以传入已有的 asset ID。不能与标准图像或 `frameImages` 同时使用。
+- **referenceImages** _HeyGenVideoAsset[]_: 额外的图像引用。
+- **referenceVideos** _HeyGenVideoAsset[]_: 额外的视频引用。
+- **referenceAudio** _HeyGenVideoAsset[]_: 额外的音频引用。
+
+`HeyGenVideoAsset` 支持以下几种表示形式：
+
+```ts
+{ type: 'url', url: 'https://example.com/input.jpg' }
+{ type: 'asset_id', assetId: 'YOUR_ASSET_ID' }
+{ type: 'base64', mediaType: 'image/jpeg', data: 'BASE64_DATA' }
+```
+
+asset ID 必须已存在于 API 密钥所属的工作区中，该提供商不会上传或管理 HeyGen 素材。标准文件输入会以 base64 内联发送：HeyGen 允许每个内联图像最大 5 MB，每个内联视频或音频输入最大 16 MB。URL 输入必须使用 HTTPS，且无需重定向即可直接访问；HeyGen 允许每个图像 URL 最大 16 MB，每个视频或音频 URL 最大 32 MB。
+
+### 分辨率与宽高比
+
+优先使用 `providerOptions.heygen.resolution` 来选择尺寸档位。标准的 `resolution` 选项接受下表中的精确帧尺寸，并在省略 `aspectRatio` 时推断对应的宽高比：
+
+| 宽高比       | `480p`    | `768p`     | `1080p`     | `2k`        |
+| ------------ | --------- | ---------- | ----------- | ----------- |
+| `21:9`       | `960x416` | `1536x672` | —           | —           |
+| `16:9`       | `832x480` | `1344x768` | `1890x1080` | `2688x1536` |
+| `4:3`        | `640x480` | `1024x768` | —           | —           |
+| `1:1`        | `480x480` | `768x768`  | —           | —           |
+| `3:4`        | `480x640` | `768x1024` | —           | —           |
+| `9:16`       | `480x832` | `768x1344` | `1080x1890` | `1536x2688` |
+
+文生视频默认为 `16:9`。参考生视频默认为 `adaptive`，会继承第一个参考图像或视频的形状。在 `1080p` 或 `2k` 档位下，文生视频和参考生视频要求 `16:9` 或 `9:16`。图生视频始终继承首帧的形状，即使提供了标准帧尺寸也如此；此时只使用其尺寸档位。
+
+### 其他限制
+
+- 提示词长度必须在 1 到 32,000 个字符之间。
+- SDK 接受大于 0 的整秒时长并原样转发。HeyGen 目前支持：文生视频与图生视频在 `quality` 或 `turbo` 提示词增强下为 5–30 秒；参考生视频或 `ultraquality`/`disabled` 增强下为 5–15 秒。默认时长为 5。这些限制由 API 强制执行，参见[时长限制](https://developers.heygen.com/docs/models/heygen-video#duration-limits)。
+- 种子（seed）必须是无符号 32 位整数。
+- 每次提供商调用只生成一个视频。
+- 输出为 24 fps 的 MP4，并带生成的音频。不支持的 `fps` 取值和 `generateAudio: false` 会产生警告。
+
+### 异步生成
+
+该提供商实现了 `doStart` 与 `doStatus`。AI SDK 会为 `generateVideo` 编排轮询；原生 webhook 完成通知并未实现，而是使用轮询。
+
+任务提交后，HeyGen 侧的作业会继续运行；中止本地请求不会取消远端生成。返回的视频 URL 带有签名，再次查询同一操作的状态会刷新该 URL。
+
+重试同一提交时，可以通过标准 `headers` 选项传入 `Idempotency-Key`。HeyGen 会将这些键保留 24 小时；并发的重复提交会返回 HTTP 409 错误。
+
+### 提供商元数据
+
+`providerMetadata.heygen.videos` 为每个已完成的视频包含一条记录。当请求多个视频时，AI SDK 会合并这些记录。每条记录包含：
+
+- `videoId`：HeyGen 视频标识符。
+- `mode`：提交给 HeyGen 的生成模式。
+- `resolution`：提交给 HeyGen 的最终尺寸档位，在多次异步状态查询之间保持不变。它与实际输出尺寸是两回事。
+- `duration`、`width`、`height`、`aspectRatio` 与 `seed`：HeyGen 在完成时报告的取值（如果可用）。
+- `timings.inference`：HeyGen 报告的推理耗时（如果可用）。
+
+提交时以及进行中操作的元数据会把 `videoId`、`mode` 和 `resolution` 直接暴露在 `providerMetadata.heygen` 下。失败或取消的操作在 HeyGen 报告时还会暴露 `failureCode`。
+
+当前的 HeyGen 视频端点并未在其生成响应中记录 token 数量或积分消耗，因此提供商只返回报告的时长与尺寸，不估算这些数量。报告的推理耗时会按视频逐个保留。
+
+## 决策模型
+
+将 `heygen.decisionModel()` 与 [`experimental_decide`](/docs/reference/ai-sdk-core/decide) 结合使用，即可调用 [HeyGen Decision API](https://developers.heygen.com/docs/models/heygen-decision)。该 API 处于实验性（experimental）阶段，可能在补丁版本中发生变化。
+
+```ts
+import { heygen } from '@ai-sdk/heygen';
+import { experimental_decide as decide } from 'ai';
+
+const result = await decide({
+  model: heygen.decisionModel('heygen-decision-1'),
+  state:
+    'Video export fails for everyone on our team after today’s update. We have no workaround.',
+  questions: {
+    team: {
+      type: 'choice',
+      instructions: 'Which support team should handle this request?',
+      criteria: {
+        video: 'Video creation, rendering, or export problems',
+        account: 'Sign-in, access, or workspace administration',
+        billing: 'Payments, invoices, or subscription charges',
+      },
+    },
+    blocked: {
+      type: 'boolean',
+      instructions: 'Is the customer unable to work without a workaround?',
+    },
+    impact: {
+      type: 'score',
+      instructions: 'How much does this issue affect the customer’s work?',
+      criteria: ['Cosmetic', 'Slower, with a workaround', 'Blocked'],
+    },
+  },
+});
+
+result.answers.blocked.probability; // P(true), from 0 to 1
+result.answers.team.choice; // 'video' | 'account' | 'billing'
+result.answers.impact.score; // Expected zero-based level, from 0 to 2
+```
+
+可用模型为 `heygen-decision-1` 和 `heygen-decision-1-turbo`。提供商将 SDK 的 `boolean` 问题映射为 HeyGen 原生的 `noul` 类型，并返回 Choice 与 Score 的概率分布，且不做舍入。不支持 Box 类型问题。
+
+### 图像与视频
+
+将图像和视频的 file 部分加入 `state`。提供商把它们作为 HeyGen `assets` 发送，而文本与 JSON 部分则保留在原生 `state` 中。HeyGen 按请求顺序先读取图像，再读取视频，最后读取 state，因此需要在文本中按顺序描述每个输入的角色：
+
+```ts
+import { readFileSync } from 'node:fs';
+
+const result = await decide({
+  model: heygen.decisionModel('heygen-decision-1'),
+  state: [
+    {
+      type: 'text',
+      text: 'The first image is the reference product; the video is the unboxing.',
+    },
+    {
+      type: 'file',
+      mediaType: 'image/png',
+      data: readFileSync('reference.png'),
+    },
+    {
+      type: 'file',
+      mediaType: 'video/mp4',
+      data: readFileSync('unboxing.mp4'),
+    },
+  ],
+  questions: {
+    matches: {
+      type: 'boolean',
+      instructions: 'Does the unboxed product match the reference product?',
+    },
+  },
+});
+```
+
+内联文件数据以 base64 发送。直接调用模型时，HTTPS URL 形式的文件数据会以 URL 的方式传给 HeyGen，而 `{ type: 'reference', reference: { heygen: assetId } }` 这类提供商引用则会作为已上传的 HeyGen 素材发送。`experimental_decide` 会在调用提供商之前先下载 URL 形式的文件 state。
+
+### 置信度、图例与响应元数据
+
+HeyGen 的置信度（confidence）取值与 Score 图例（legend）可在 `providerMetadata.heygen` 中按问题 ID 获取。置信度不同于所选选项的概率。HeyGen 返回的逐答案诊断警告可在 `providerMetadata.heygen.answerWarnings` 获取。
+
+```ts
+const metadata = result.providerMetadata?.heygen;
+console.log(metadata?.confidence); // Choice and Score confidence by question ID
+console.log(metadata?.legend); // Score index-to-description maps by question ID
+console.log(metadata?.answerWarnings); // Diagnostic warnings by question ID
+console.log(metadata?.requestId); // HeyGen request ID for support
+console.log(result.response.id); // HeyGen decision ID
+console.log(result.usage.inputTokens);
+```
+
+### 决策限制
+
+提供商会在发送决策请求之前校验以下限制：
+
+| 输入           | 限制                                                                        |
+| -------------- | --------------------------------------------------------------------------- |
+| Questions      | 1–400；名称非空，且不含冒号、换行符或首尾空白 |
+| Choice options | 1–255                                                                       |
+| Score levels   | 1–10，且全部不为 null                          |
+| Media          | 最多 4 个图像和 1 个视频；仅支持 HTTPS URL                                 |
+
+API 强制执行的文件大小与 token 限制请参见 HeyGen 的[媒体限制](https://developers.heygen.com/docs/models/heygen-decision#media-limits)和[上下文限制](https://developers.heygen.com/docs/models/heygen-decision#context-limits)。HeyGen 决策模型不接受提供商专属选项、`maxOutputTokens` 或 `reasoning`；这些内容会产生不支持的警告，并且不会被发送到 API。
+
+### 决策模型能力
+
+{/* model-capabilities:heygen-decision:start */}
+
+| 模型                      | Boolean   | Choice    | Score     | Box       | 图像输入  | 推理      | 最大输出 token    |
+| ------------------------- | --------- | --------- | --------- | --------- | --------- | --------- | ----------------- |
+| `heygen-decision-1`       | <Check /> | <Check /> | <Check /> | <Cross /> | <Check /> | <Cross /> | <Cross />         |
+| `heygen-decision-1-turbo` | <Check /> | <Check /> | <Check /> | <Cross /> | <Check /> | <Cross /> | <Cross />         |
+
+{/* model-capabilities:heygen-decision:end */}
+
+## 模型能力
+
+可以使用 `@ai-sdk/heygen` 中的 `heygenModelCapabilities(modelId)` 查询某个模型声明的能力与提供商选项，结果按端点分组。
+
+{/* model-capabilities:heygen-video:start */}
+
+| 模型             | 图像输入  | 首帧      | 尾帧      | 参考图像  | 参考视频 | 音频                                                                 | 宽高比                                                  | 分辨率                                                  | 时长      | fps                           | 种子      |
+| ---------------- | --------- | --------- | --------- | --------- | -------- | -------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- | --------- | ----------------------------- | --------- |
+| `heygen-video-1` | <Check /> | <Check /> | <Cross /> | <Check /> | <Check /> | 条件性：始终生成音频，不支持关闭。 | 条件性：在参考生视频模式之外受支持。 | 条件性：在参考生视频模式之外受支持。 | <Check /> | 条件性：固定为 24 fps。 | <Check /> |
+
+{/* model-capabilities:heygen-video:end */}
+
+## 提供商选项参考
+
+以下选项定义由提供商目录自动生成。
+
+{/* model-capabilities:heygen-provider-options:start */}
+
+| 操作    | 选项                | 描述                                                                                        |
+| ------- | ------------------- | ------------------------------------------------------------------------------------------- |
+| video   | `mode`              | 省略时根据所提供的图像和引用推断。                                                          |
+| video   | `resolution`        | 输出尺寸档位。优先级高于标准的 resolution 选项。                                            |
+| video   | `promptEnhancement` | 默认为 quality。使用 disabled 可保留原始提示词。                                            |
+| video   | `image`             | 首帧，也可以是已有的 HeyGen 素材。不能与标准图像同时使用。                                  |
+| video   | `referenceImages`   | 额外引用，追加在同类型的标准 inputReferences 之后。                                         |
+| video   | `referenceVideos`   | referenceVideos                                                                             |
+| video   | `referenceAudio`    | referenceAudio                                                                              |
+
+{/* model-capabilities:heygen-provider-options:end */}

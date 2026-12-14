@@ -1,0 +1,110 @@
+---
+title: Parallel
+description: 了解如何在 AI SDK 中使用 Parallel Decisions。
+---
+
+# Parallel 提供商
+
+[Parallel](https://parallel.ai) 提供商支持以网络为依据的决策（web-grounded decisions）。
+它会从实时网络中检索证据，并基于这份共享的证据回答布尔、选择和评分类问题。
+
+## 安装
+
+安装提供商：
+
+```sh
+pnpm add @ai-sdk/parallel
+```
+
+设置 `PARALLEL_API_KEY` 环境变量，或者创建一个实例：
+
+```ts
+import { createParallel } from '@ai-sdk/parallel';
+
+const parallel = createParallel({ apiKey: 'your-api-key' });
+```
+
+`createParallel` 还接受 `baseURL`（默认为 `https://api.parallel.ai/v1`）、`headers` 和自定义 `fetch` 实现。
+
+## 模型能力
+
+你可以使用 `@ai-sdk/parallel` 中的 `parallelModelCapabilities(modelId)` 查询某个模型声明的能力与提供商选项，按端点分组。
+
+## 决策模型
+
+```ts
+import { parallel } from '@ai-sdk/parallel';
+import { experimental_decide as decide } from 'ai';
+
+const result = await decide({
+  model: parallel.decisionModel('fast'),
+  state: { company: 'Parallel', website: 'https://parallel.ai' },
+  questions: {
+    hasSearch: {
+      type: 'boolean',
+      instructions: 'Does this company offer a web search API?',
+    },
+    availability: {
+      type: 'choice',
+      instructions: 'Is its search API publicly available?',
+      criteria: {
+        available: 'Public documentation establishes availability.',
+        unavailable: 'Public documentation establishes unavailability.',
+        unknown: 'The evidence is insufficient.',
+      },
+    },
+  },
+});
+```
+
+`fast` 是目前唯一有文档记载的模式。模式参数为必填；其他模式字符串会转发给 Parallel 进行校验，因此无需更新 SDK 即可使用新发布的模式。该参数会以 `mode`（而非 `model`）发送给 Parallel。
+Parallel 接受 1–100 个相关联的问题、2–255 个选择项以及 2–10 个评分等级。评分是从零开始计的概率加权平均值，可以是小数。
+布尔值表示对真值的估计概率，而不是对某个答案的置信度。
+不支持文件输入和框选（box）问题。
+
+### 引用与提供商元数据
+
+`result.providerMetadata.parallel` 包含：
+
+- `citations`：来源对象，包含 `url`、可为空/可省略的 `title`，以及 `excerpts`。
+- `decisionId`：提供商的决策标识符。
+- `mode`：执行模式。
+- `confidence`：原生置信度，若提供则按问题 ID 作为键。
+- `legend`：评分等级描述，按问题 ID 作为键。
+
+引用适用于整个请求。Parallel 不提供按答案的来源映射。空的引用与空的摘录数组都会被原样保留。
+该包导出了 `ParallelDecisionProviderMetadata`，可用于带类型的元数据访问。
+
+默认会包含证据摘录。若要在响应中省略它们：
+
+```ts
+providerOptions: {
+  parallel: {
+    includeExcerpts: false,
+  },
+},
+```
+
+这会保留 URL 和可用的标题，但不会改变用于决策的证据。模型适配器会保留 Parallel 的拒答（refusal）答案；`decide` 会应用 AI SDK 的标准拒答处理。
+
+该提供商支持同步决策调用。它没有实现语言生成或流式处理。
+
+### 决策模型能力
+
+{/* model-capabilities:parallel-decision:start */}
+
+| 模型    | 布尔      | 选择      | 评分      | 框选      | 图像输入  | 推理      | 最大输出 token 数 |
+| ------- | --------- | --------- | --------- | --------- | --------- | --------- | ----------------- |
+| `fast`  | <Check /> | <Check /> | <Check /> | <Cross /> | <Cross /> | <Cross /> | <Cross />         |
+
+{/* model-capabilities:parallel-decision:end */}
+
+### 提供商选项目录
+
+{/* model-capabilities:parallel-provider-options:start */}
+
+| 操作     | 选项              | 描述                                                     |
+| -------- | ----------------- | -------------------------------------------------------- |
+| decision | `includeExcerpts` | 在引用中包含证据摘录。默认为 true。                       |
+
+{/* model-capabilities:parallel-provider-options:end */}

@@ -1,6 +1,7 @@
 Moonshot AI | Moonshot AI | moonshot-ai
 Moonshot AI Provider | Moonshot AI 提供商 | moonshot-ai-提供商
-Setup | 安装 | 安装
+Using AI Gateway | 使用 AI Gateway | 使用-ai-gateway
+Using `@ai-sdk/moonshotai` | 使用 `@ai-sdk/moonshotai` | 使用-ai-sdkmoonshotai
 Provider Instance | 提供商实例 | 提供商实例
 Language Models | 语言模型 | 语言模型
 Structured Outputs | 结构化输出 | 结构化输出
@@ -15,3 +16,4 @@ Predicted Outputs | 预测输出 | 预测输出
 Provider Options | 提供商选项 | 提供商选项
 Chat Response Metadata | 聊天响应元数据 | 聊天响应元数据
 Model Capabilities | 模型能力 | 模型能力
+Provider Option Reference | 提供商选项参考 | 提供商选项参考

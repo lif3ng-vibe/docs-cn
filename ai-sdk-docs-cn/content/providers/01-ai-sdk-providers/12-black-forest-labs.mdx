@@ -1,17 +1,60 @@
 ---
 title: Black Forest Labs
-description: 了解如何在 AI SDK 中使用 Black Forest Labs 模型。
+description: 了解如何通过 AI Gateway 或直接提供商使用 Black Forest Labs。
 ---
 
 # Black Forest Labs 提供商
 
-[Black Forest Labs](https://bfl.ai/) 为开发者提供了一个基于 FLUX 模型的生成式媒体平台。该平台提供快速、高质量、上下文感知的图像生成与编辑，并通过 FLUX 3 提供视频生成。
+[Black Forest Labs](https://bfl.ai/) 为开发者提供了一个基于 FLUX 模型的生成式媒体平台。该平台提供快速、高质量、上下文感知的图像生成与编辑，并通过 FLUX 3.1 与 FLUX 3 提供视频生成。
+你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 Black Forest Labs 模型，也可以通过 `@ai-sdk/black-forest-labs` 直接连接。
 
-## 安装
+```ts provider="bfl" model="bfl/flux-2-pro"
+import { generateImage } from 'ai';
+__PROVIDER_IMPORT__;
 
-Black Forest Labs 提供商可通过 `@ai-sdk/black-forest-labs` 模块获取，可以通过以下方式安装：
+const { image } = await generateImage({
+  model: __IMAGE_MODEL__,
+  prompt: 'A sunlit mountain village in watercolor.',
+});
 
-<InstallPackages packages="@ai-sdk/black-forest-labs" />
+console.log(image.base64);
+```
+
+## 使用 AI Gateway
+
+AI SDK 在使用模型字符串时默认采用 AI Gateway。Gateway 通过单一的 API 密钥提供对各提供商模型的访问，并带有用量与成本跟踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+有关配置，请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)；有关可用模型，请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+Gateway 的特性与提供商选项支持情况取决于模型以及处理请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/black-forest-labs`
+
+如需直接访问 Black Forest Labs，请安装 `ai` 和 `@ai-sdk/black-forest-labs`：
+
+<InstallPackages packages="ai @ai-sdk/black-forest-labs" />
+
+在 `BFL_API_KEY` 环境变量中设置你的 Black Forest Labs API 凭证：
+
+```bash
+export BFL_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不开放 `@ai-sdk/black-forest-labs` 中的所有 API。如需使用提供商特有的 API 或自定义连接设置，请使用直接提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/black-forest-labs` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与功能可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -41,7 +84,9 @@ const blackForestLabs = createBlackForestLabs({
 
   为 API 调用使用不同的 URL 前缀，例如使用区域端点。默认前缀为 `https://api.bfl.ai/v1`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  可以传入一个函数，在每次请求前解析凭证，包括密钥轮换时。该函数可以返回字符串或 promise。凭证的缓存与刷新由该函数自行管理。
 
   通过 `x-key` 请求头发送的 API 密钥。默认取 `BFL_API_KEY` 环境变量。
 
@@ -84,21 +129,31 @@ console.log(`Image saved to ${filename}`);
 
 ### 模型能力
 
+使用 `@ai-sdk/black-forest-labs` 中的 `blackForestLabsModelCapabilities(modelId)` 可以按端点分组查询某个模型
+声明的能力和提供商选项。
+
 Black Forest Labs 提供了许多针对不同用例优化的模型。以下是一些热门示例。模型的完整列表见 [Black Forest Labs 模型页](https://bfl.ai/models)。
 
-| 模型                 | 说明                                                                                                                       |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `flux-3-image`       | FLUX 3，支持文生图与编辑，最多可带十张参考图像，并可选开启 web grounding                                                   |
-| `flux-2-pro`         | FLUX.2 [pro]，在同一个端点上完成文生图与基于参考图的编辑                                                                   |
-| `flux-2-max`         | FLUX.2 [max]，FLUX.2 家族中提示词遵从度与细节最高                                                                          |
-| `flux-2-flex`        | FLUX.2 [flex] 暴露 `steps` 和 `guidance`，可在速度与质量之间权衡                                                           |
-| `flux-2-klein-9b`    | FLUX.2 [klein] 9B，开放权重的蒸馏模型                                                                                      |
-| `flux-2-klein-4b`    | FLUX.2 [klein] 4B，最小、最便宜的开放权重 FLUX.2 模型                                                                      |
-| `flux-kontext-pro`   | FLUX.1 Kontext [pro] 可同时接受文本和参考图像作为输入，实现针对性编辑与复杂变换                                            |
-| `flux-kontext-max`   | FLUX.1 Kontext [max]，提示词遵从度与文字排版生成能力更强                                                                   |
-| `flux-pro-1.1-ultra` | 超快速、超高分辨率的图像创作                                                                                               |
-| `flux-pro-1.1`       | 从文本快速生成高质量图像。                                                                                                 |
-| `flux-pro-1.0-fill`  | 局部重绘（inpainting）模型，用新内容填充图像中被蒙版遮盖的区域                                                             |
+{/* model-capabilities:black-forest-labs-image:start */}
+
+| 模型                 | 说明                                                                                                                       | 尺寸                                                             | 图像编辑      | 蒙版输入   | 每次调用最大图像数  |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------- | ---------- | ------------------- |
+| `flux-3.1-image`     | FLUX 3.1 Image，支持文生图与编辑，最多可带十张参考图像，提供 fast 或 quality 模式，最高 4K            | 接受的尺寸或宽高比取决于模型和操作。 | <Check />     | <Cross />  | 1                   |
+| `flux-3-image`       | FLUX 3，支持文生图与编辑，最多可带十张参考图像，并可选开启 web grounding                                                   | 接受的尺寸或宽高比取决于模型和操作。 | <Check />     | <Cross />  | 1                   |
+| `flux-3-image-klein` | FLUX 3 Image Klein，支持快速生成与编辑，开放权重并支持精确的输出尺寸                          | 接受的尺寸或宽高比取决于模型和操作。 | <Check />     | <Cross />  | 1                   |
+| `flux-kontext-pro`   | FLUX.1 Kontext [pro] 可同时接受文本和参考图像作为输入，实现针对性编辑与复杂变换                                            | 接受的尺寸或宽高比取决于模型和操作。 | <Check />     | <Cross />  | 1                   |
+| `flux-kontext-max`   | FLUX.1 Kontext [max]，提示词遵从度与文字排版生成能力更强                                                                   | 接受的尺寸或宽高比取决于模型和操作。 | <Check />     | <Cross />  | 1                   |
+| `flux-pro-1.1-ultra` | 超快速、超高分辨率的图像创作                                                                                               | 接受的尺寸或宽高比取决于模型和操作。 | <Cross />     | <Cross />  | 1                   |
+| `flux-pro-1.1`       | 从文本快速生成高质量图像。                                                                                                 | 接受的尺寸或宽高比取决于模型和操作。 | <Cross />     | <Cross />  | 1                   |
+| `flux-pro-1.0-fill`  | 局部重绘（inpainting）模型，用新内容填充图像中被蒙版遮盖的区域                                                             | 接受的尺寸或宽高比取决于模型和操作。 | <Check />     | <Check />  | 1                   |
+
+{/* model-capabilities:black-forest-labs-image:end */}
+
+未知的图像模型 ID 会使用最新的受支持图像 API，当前为 FLUX 3.1
+Image 的请求格式和选项。已知的较旧家族（`flux-pro-*`、
+`flux-kontext-*`、`flux-1-*` 和 `flux-2-*`）保留旧版格式，
+`flux-3-image-klein` ID 保留 Klein 的格式。最初的 `flux-3-image`
+保留其独有的 grounding 和 version 控制项。
 
 FLUX.1 和 FLUX.2 模型支持从 3:7（纵向）到 7:3（横向）的宽高比。
 FLUX 3 只接受 `21:9`、`2:1`、`16:9`、`3:2`、`7:5`、`4:3`、`5:4`、`1:1`、`4:5`、`3:4`、`5:7`、`2:3`、`9:16`、`1:2` 和 `9:21`。
@@ -112,7 +167,9 @@ FLUX.2 模型与 Kontext 模型一样，通过同一个 `prompt.images` 字段�
 
 ### FLUX 3 图像生成与编辑
 
-`flux-3-image` 模型可以从文本生成图像，并通过同一个端点编辑参考图像。通过 `prompt.images` 传入参考图像，并用 `providerOptions.blackForestLabs.resolution` 选择输出分辨率：
+`flux-3-image` 和 `flux-3-image-klein` 模型可以从文本生成图像，并
+通过各自对应的端点编辑参考图像。通过 `prompt.images` 传入参考图像，并用
+`providerOptions.blackForestLabs.resolution` 选择输出分辨率：
 
 ```ts
 import {
@@ -148,9 +205,80 @@ const { image } = await generateImage({
 });
 ```
 
-FLUX 3 最多接受十张参考图像，可以是 URL 或 base64 编码数据。每张参考图像必须至少 256 × 256 像素，且不超过 16 兆像素。省略 `aspectRatio` 时，端点会根据提示词或第一张参考图像选择比例。默认分辨率为 `1k`，grounding 默认启用。
+两个 FLUX 3 Image 模型都最多接受十张参考图像，可以是 URL 或
+base64 编码数据。对于 `flux-3-image`，每张参考图像必须至少
+256 × 256 像素，且不超过 16 兆像素。
+省略 `aspectRatio` 时，端点会根据提示词或第一张参考图像选择比例。
+文生图默认为 `1k`。Klein 编辑默认采用第一张参考图像的尺寸。Web grounding 仅在
+`flux-3-image` 上可用，且默认启用。
 
-FLUX 3 不接受 `seed`、蒙版、显式的 `width`/`height`，也不接受 `outputFormat`、`steps`、`promptUpsampling` 等旧版图像选项。`size` 仅用于推导受支持的宽高比；不在上述列表中的比例会被省略并伴随警告。请使用 `resolution` 选择像素面积档位。不支持的选项会被省略并伴随警告；蒙版会被拒绝。
+`flux-3-image` 模型不接受 `seed`、蒙版、显式的 `width`/`height`，
+也不接受 `outputFormat`、`steps`、
+`promptUpsampling` 等旧版图像选项。`size`
+仅用于推导受支持的宽高比；不在上述列表中的比例会被省略并伴随警告。请使用 `resolution` 选择像素面积
+档位。不支持的选项会被省略并伴随警告；蒙版会被拒绝。
+
+#### FLUX 3 Image Klein
+
+Klein 使用与 `flux-3-image` 相同的 `resolution`、`aspectRatio` 和 `prompt.images` 输入。
+它还接受 `seed`、`outputFormat`（`'jpeg'` 或 `'png'`）
+和 `steps`（1–16，默认 16）：
+
+```ts
+const { image } = await generateImage({
+  model: blackForestLabs.image('flux-3-image-klein'),
+  prompt: {
+    text: 'Change the sky to sunset while preserving the buildings',
+    images: ['https://example.com/village.png'],
+  },
+  aspectRatio: '16:9',
+  seed: 42,
+  providerOptions: {
+    blackForestLabs: {
+      resolution: '2k',
+      outputFormat: 'png',
+      steps: 16,
+      pollTimeoutMillis: 240000,
+    } satisfies BlackForestLabsImageModelOptions,
+  },
+});
+```
+
+如需精确的尺寸，可以传入 `size`（例如 `'2048x2048'`），或同时设置
+`providerOptions.blackForestLabs.width` 和 `height`。每个维度必须是
+64 到 6256 之间的整数，且乘积不得超过 16,822,272 像素。
+提供商尺寸会覆盖 `size`；精确尺寸会覆盖 `resolution` 和
+`aspectRatio`。Klein 不接受蒙版、`grounding` 或 `version`。
+
+#### FLUX 3.1 Image
+
+`flux-3.1-image` 可以生成和编辑最高 4K 的图像，未知的模型 ID 也使用
+相同的请求格式。将 `mode` 设为 `'fast'` 可进行大批量的生成与
+编辑，或不设置以使用端点默认的 `'quality'` 模式：
+
+```ts
+const { image } = await generateImage({
+  model: blackForestLabs.image('flux-3.1-image'),
+  prompt:
+    'A botanical field notebook with pressed edelweiss and handwritten notes',
+  aspectRatio: '3:2',
+  providerOptions: {
+    blackForestLabs: {
+      mode: 'fast',
+      resolution: '2MP',
+      outputFormat: 'png',
+    } satisfies BlackForestLabsImageModelOptions,
+  },
+});
+```
+
+FLUX 3.1 Image 接受 `'1MP'`、`'2MP'`、`'4MP'`、`'8MP'`、
+`'12MP'`、`'16MP'`、`'1k'`、`'2k'`、`'4k'`、`'hd'`、`'fhd'`、`'qhd'`、`'uhd'`、
+`'match_first_image'` 和 `'auto'`，但不接受 `'768sq'` 或 `'1.5k'`。由 `size` 或 `width`/`height` 指定的精确
+尺寸必须覆盖 250,000 到 16,822,272
+像素，并覆盖 `resolution` 和 `aspectRatio`。它通过 `prompt.images` 最多接受十张
+参考图像。端点会拒绝 `seed` 和
+`steps`，因此它们会被省略并伴随警告。蒙版会被拒绝。
 
 提供商会持续轮询 `Pending`、`Reasoning` 和 `Generating` 状态，直到图像就绪。对于可能超过默认 60 秒轮询超时的请求，请调高 `pollTimeoutMillis`。遇到审核或任务失败时轮询会停止，随后在不发送 API 凭证的情况下下载签名的图像 URL。
 
@@ -275,22 +403,24 @@ const { images } = await generateImage({
 
 Black Forest Labs 图像模型通过 `providerOptions.blackForestLabs` 对象支持灵活的提供商选项。支持的参数取决于所用的模型 ID：
 
-- **resolution** _"768sq" | "1k" | "1.5k" | "2k" | "4k"_ - FLUX 3 输出分辨率档位。默认为 `"1k"`；具体尺寸随宽高比变化。
-- **grounding** _boolean_ - FLUX 3 的 web 与图像搜索 grounding。默认为 `true`。
-- **version** _"latest"_ - FLUX 3 端点版本。目前仅有 `"latest"`。
-- **width** _number_ - 输出宽度（像素，256–1920）。设置后会覆盖从 `size` 推导出的任何宽度。
-- **height** _number_ - 输出高度（像素，256–1920）。设置后会覆盖从 `size` 推导出的任何高度。
+- **resolution** _"768sq" | "1k" | "1.5k" | "2k" | "4k"_ - FLUX 3 Image 输出分辨率档位。生成时默认为 `"1k"`；Klein 编辑默认采用第一张参考图像的尺寸。具体尺寸随宽高比变化。
+  FLUX 3.1 Image 则接受 `"1MP"`、`"2MP"`、`"4MP"`、`"8MP"`、`"12MP"`、`"16MP"`、`"1k"`、`"2k"`、`"4k"`、`"hd"`、`"fhd"`、`"qhd"`、`"uhd"`、`"match_first_image"` 或 `"auto"`（默认值）。
+- **mode** _"fast" | "quality"_ - FLUX 3.1 Image 的速度与质量权衡。默认为 `"quality"`；其他模型不支持。
+- **grounding** _boolean_ - `flux-3-image` 的 web 与图像搜索 grounding。默认为 `true`；Klein 上不可用。
+- **version** _"latest"_ - `flux-3-image` 端点版本。目前仅有 `"latest"`；Klein 上不可用。
+- **width** _number_ - 输出宽度（像素；旧版模型为 256–1920，Klein 和 FLUX 3.1 Image 为 64–6256；`flux-3-image` 不支持）。设置后会覆盖从 `size` 推导出的任何宽度。
+- **height** _number_ - 输出高度（像素；旧版模型为 256–1920，Klein 和 FLUX 3.1 Image 为 64–6256；`flux-3-image` 不支持）。设置后会覆盖从 `size` 推导出的任何高度。
 - **outputFormat** _string_ - 输出图像的目标格式（`"jpeg"` 或 `"png"`）。
-- **steps** _number_ - 推理步数。更高的值可能提升质量，但会增加生成时间。
+- **steps** _number_ - 推理步数。Klein 接受 1–16（默认 16）。更高的值可能提升质量，但会增加生成时间。
 - **guidance** _number_ - 生成的引导系数。更高的值会更贴近提示词。
 - **imagePrompt** _string_ - 用作生成附加视觉上下文的 base64 编码图像。
 - **imagePromptStrength** _number_ - 图像提示词对生成的影响强度（0.0 到 1.0）。
 - **promptUpsampling** _boolean_ - 设为 true 时对提示词执行上采样。
 - **raw** _boolean_ - 启用 raw 模式，获得更自然、更真实的美学效果。
-- **safetyTolerance** _number_ - 输入与输出的审核级别（0 最严格，6 更宽松）。FLUX 3 只接受 0–4，默认为 2。
+- **safetyTolerance** _number_ - 输入与输出的审核级别（0 最严格）。FLUX 3 Image 模型接受 0–7，默认为 2；端点和组织决定获批的最大值。旧版模型接受 0–6。
 - **pollIntervalMillis** _number_ - 轮询尝试之间的间隔（毫秒）（默认 500 毫秒）。
 - **pollTimeoutMillis** _number_ - 轮询超时前的整体超时时间（毫秒）（默认 60 秒）。
-- **webhookUrl** _string_ - 异步完成通知的 URL。必须是有效的 HTTP/HTTPS URL。
+- **webhookUrl** _string_ - 异步完成通知的 URL。必须是有效的 HTTP/HTTPS URL。设置后，Black Forest Labs 会返回不带轮询 URL 的提交响应。webhook 会按配置送达，而 `generateImage` 仍会（在 `pollTimeoutMillis` 限制内）通过按请求 ID 轮询 `get_result` 端点来等待完成。在没有 `polling_url` 的情况下轮询 `get_result` 是一种尽力而为的回退：任务必须在轮询超时之前在该端点上可见。
 - **webhookSecret** _string_ - 用于 webhook 签名验证的密钥，通过 `X-Webhook-Secret` 请求头发送。
 
 <Note>
@@ -339,7 +469,7 @@ const blackForestLabs = createBlackForestLabs({
 
 ## 视频模型
 
-你可以使用 [`experimental_generateVideo`](/docs/reference/ai-sdk-core/generate-video) 函数配合 FLUX 3 视频模型生成视频：
+你可以使用 [`experimental_generateVideo`](/docs/reference/ai-sdk-core/generate-video) 函数配合 FLUX 3.1 与 FLUX 3 视频模型生成视频：
 
 ```ts
 import {
@@ -349,7 +479,7 @@ import {
 import { experimental_generateVideo as generateVideo } from 'ai';
 
 const { video } = await generateVideo({
-  model: blackForestLabs.video('flux-3-video'),
+  model: blackForestLabs.video('flux-3.1-video'),
   prompt: 'A white kitten chases a butterfly across a sunlit garden.',
   aspectRatio: '16:9',
   duration: 8,
@@ -359,25 +489,93 @@ const { video } = await generateVideo({
   },
   providerOptions: {
     blackForestLabs: {
+      mode: 'fast',
       resolution: 'fhd',
     } satisfies BlackForestLabsVideoModelOptions,
   },
 });
 ```
 
-FLUX 3 每次调用生成一段视频。生成是异步的——模型提交一个任务并轮询直到完成，然后将签名的 MP4 URL 交给 AI SDK Core。`generateVideo` 会在解析前下载它，因此 `video` 是一个 `GeneratedFile`。签名 URL 仍可通过 `providerMetadata.blackForestLabs.videos[0].videoUrl` 获取。
+视频模型每次调用生成一段视频。生成是异步的——模型
+提交一个任务并轮询直到完成，然后将签名的 MP4 URL
+交给 AI SDK Core。`generateVideo` 会在解析前下载它，因此 `video` 是一个
+`GeneratedFile`。签名 URL 仍可通过
+`providerMetadata.blackForestLabs.videos[0].videoUrl` 获取。
 
-使用顶层 `poll` 选项可以让 AI SDK Core 编排轮询并设置间隔与超时。FLUX 3 视频 API 目前不暴露 webhook 回调输入，因此顶层 `webhook` 会回退为轮询。
+使用顶层 `poll` 选项可以让 AI SDK Core 编排轮询并设置
+间隔与超时。提供商没有为视频实现 webhook 回调，因此顶层 `webhook` 会回退为轮询。
 
-`duration` 接受 5 到 20 秒的整数。小数值会被四舍五入，超出范围的值会被截断（clamp），两者都会伴随警告。省略它则由 FLUX 3 根据内容确定时长。
+`duration` 接受 5 到 20 秒的整数。小数值会被四舍五入，超出范围的值会被截断（clamp），两者都会伴随警告。省略它则由
+模型根据内容确定时长。
 
-默认会生成音频，因此只有在想关闭音频时才需要设置 `generateAudio`。API 不支持 `fps` 和 `seed`，会以警告形式报告。
+两个模型都会渲染同步音频。FLUX 3 可以用
+`generateAudio: false` 关闭它；FLUX 3.1 总是渲染音频，并会把
+`generateAudio: false` 报告为警告。两个 API 都不支持 `fps` 和 `seed`，会以警告形式报告。
 
 <Note>
   提供商元数据中的 URL 是有时限的。请将返回的 `video` 字节持久化到你自己的存储中。
 </Note>
 
+### FLUX 3.1 Video
+
+`flux-3.1-video` 使用最新的 FLUX 视频 API。提供商不认识的模型 ID 也会使用它，因此后续出现具有相同请求格式的新模型时，无需更新提供商即可使用。
+
+- **速度与质量** — `providerOptions.blackForestLabs.mode` 选择
+  `'quality'`（默认值）以获得最高保真度，或 `'fast'` 以更快
+  获得结果。两种模式都支持所有输入、分辨率和参考类型。
+- **分辨率** — `hd`（默认值）、`fhd`、`qhd` 或 `uhd`。同一档位在不同宽高比下保持相同的
+  像素数量（`fhd` 在 `16:9` 下为 1920 × 1088，在
+  `1:1` 下为 1440 × 1440），因此顶层 `resolution` 会映射到与其像素数量最接近的档位，
+  尺寸不完全匹配时会给出警告。
+- **宽高比** — FLUX 3 的比例之外新增 `9:21`。
+
+任务类型由你传入的输入决定：
+
+- **文生视频**（text-to-video）——只传 `prompt`。
+- **图生视频**（image-to-video）——传入 `image`（或带有
+  `frameType: 'first_frame'` 的 `frameImages` 条目）来设置开场帧。没有收尾
+  帧，因此 `last_frame` 会被丢弃并伴随警告。
+- **参考生视频**（reference-to-video）——在
+  `inputReferences` 中传入 1 到 8 个图像、视频和音频。提示词按每种类型内的顺序
+  引用它们（image 1、video 1、audio 1）。请为每个引用设置 `mediaType` 以确定其
+  类型；没有 `mediaType` 的 URL 会作为图像发送，并伴随警告。视频
+  引用可以通过提示词编辑，或用于迁移其运动。
+
+起始帧不能与引用组合，因此同时传入两者时，引用会被丢弃并
+伴随警告。`keyframes`、`draft` 和 `draftCache` 是
+FLUX 3 的选项，会被报告为不支持。
+
+```ts
+import {
+  blackForestLabs,
+  type BlackForestLabsVideoModelOptions,
+} from '@ai-sdk/black-forest-labs';
+import { experimental_generateVideo as generateVideo } from 'ai';
+import { readFileSync } from 'node:fs';
+
+const { video } = await generateVideo({
+  model: blackForestLabs.video('flux-3.1-video'),
+  prompt:
+    'The cat from image 1 walks into the sunlit lounge from image 2 and ' +
+    'curls up on the sofa. Slow push-in; use audio 1 as the score.',
+  inputReferences: [
+    { data: readFileSync('cat.png'), mediaType: 'image/png' },
+    { data: readFileSync('lounge.png'), mediaType: 'image/png' },
+    { data: readFileSync('score.mp3'), mediaType: 'audio/mpeg' },
+  ],
+  duration: 6,
+  providerOptions: {
+    blackForestLabs: {
+      mode: 'quality',
+    } satisfies BlackForestLabsVideoModelOptions,
+  },
+});
+```
+
 ### 分辨率与宽高比
+
+本节以及接下来的三节介绍的是 `flux-3-video`。`flux-3.1-video`
+请参见上文的 FLUX 3.1 Video。
 
 API 接受命名的分辨率档位 `hd` 或 `fhd`（默认为 `hd`），其中 `fhd` 由视频上采样器完成。确切的帧尺寸取决于宽高比。
 
@@ -481,31 +679,43 @@ const enhanced = await generateVideo({
 
 ### 视频提供商选项
 
-以下可选提供商选项可用于 FLUX 3 视频：
+以下可选提供商选项可用于各个视频模型：
 
-- **resolution** _'hd' | 'fhd'_
+- **mode** _'fast' | 'quality'_
 
-  输出分辨率档位。优先于顶层 `resolution`。
+  FLUX 3.1 视频的速度与质量权衡：`fast` 更快返回，
+  `quality` 提供最高保真度。默认为 `quality`。`flux-3-video`
+  不支持。
 
-- **aspectRatio** _'21:9' | '2:1' | '16:9' | '4:3' | '1:1' | '3:4' | '9:16' | 'auto'_
+- **resolution** _'hd' | 'fhd' | 'qhd' | 'uhd'_
 
-  生成视频的宽高比。优先于顶层 `aspectRatio`，且与后者不同，可以设为 `auto`。
+  输出分辨率档位。`qhd` 和 `uhd` 需要 FLUX 3.1 视频。优先
+  于顶层 `resolution`。
+
+- **aspectRatio** _'21:9' | '2:1' | '16:9' | '4:3' | '1:1' | '3:4' | '9:16' | '9:21' | 'auto'_
+
+  生成视频的宽高比。优先于顶层
+  `aspectRatio`，且与后者不同，可以设为 `auto`。`9:21` 需要 FLUX 3.1
+  视频。
 
 - **keyframes** _Array&lt;string | [number, string]&gt;_
 
-  图生视频的关键帧，用于 `image` 和 `frameImages` 无法表达的情形：超过两张图像，或图像需要固定在特定秒数。优先级高于两者。
+  图生视频的关键帧，用于 `image` 和 `frameImages` 无法表达的情形：超过两张图像，或图像需要固定在特定秒数。优先级高于两者。仅限 `flux-3-video`。
 
 - **safetyTolerance** _number_
 
-  审核严格程度，从 0（最严格）到 4。默认为 2。无论请求如何，色情内容上限为 3、仇恨内容上限为 2，任何携带条件媒体的请求上限为 2。
+  审核严格程度，从 0（最严格）开始。默认为 2。FLUX 3 视频最高接受
+  4。FLUX 3.1 视频在组织获得批准的审核政策下最高接受 6，
+  否则最高接受 4。在 FLUX 3 视频上，无论请求如何，色情内容上限为 3、仇恨内容上限为 2，任何携带条件媒体的请求上限为 2。
 
 - **draft** _boolean_
 
   渲染快速、较低质量的预览而非成品视频。默认为 `false`。
+  仅限 `flux-3-video`；在 FLUX 3.1 视频上请使用 `mode: 'fast'`。
 
 - **draftCache** _string_
 
-  来自先前 `draft` 生成的加密草稿缓存数据包，用于将请求切换到草稿增强模式。
+  来自先前 `draft` 生成的加密草稿缓存数据包，用于将请求切换到草稿增强模式。仅限 `flux-3-video`。
 
 - **version** _string_
 
@@ -513,7 +723,8 @@ const enhanced = await generateVideo({
 
 ### 视频提供商元数据
 
-FLUX 3 视频结果包含 `providerMetadata.blackForestLabs.videos[]`。每个视频对象可能包含以下属性：
+视频结果包含 `providerMetadata.blackForestLabs.videos[]`。每个视频
+对象可能包含以下属性：
 
 - **id** _string_ - Black Forest Labs 生成请求的 ID。
 - **videoUrl** _string_ - 签名的 MP4 URL（与 `video` 相同的 URL）。有时限。
@@ -528,6 +739,58 @@ FLUX 3 视频结果包含 `providerMetadata.blackForestLabs.videos[]`。每个�
 
 ### 视频模型能力
 
-| 模型           | 说明                                                                                                     |
-| -------------- | -------------------------------------------------------------------------------------------------------- |
-| `flux-3-video` | 最高全高清、20 秒，带同步音频。支持文生视频、关键帧和视频续写。                                          |
+{/* model-capabilities:black-forest-labs-video:start */}
+
+| 模型             | 说明                                                                                                                                                  | 图像输入    | 首帧       | 尾帧       | 参考图像         | 参考视频        | 音频                                                                 | 宽高比      | 分辨率     | 时长      | FPS       | 随机种子  |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ---------- | ---------- | ---------------- | --------------- | -------------------------------------------------------------------- | ------------ | ---------- | --------- | --------- | --------- |
+| `flux-3.1-video` | 最高 4K、20 秒，带同步音频，提供 fast 或 quality 模式。支持文生视频、起始帧，以及最多八个图像、视频和音频引用。 | <Check />   | <Check />  | <Cross />  | <Check />        | <Check />       | 条件性：始终生成音频；不支持关闭。 | <Check />    | <Check />  | <Check /> | <Cross /> | <Cross /> |
+| `flux-3-video`   | 最高全高清、20 秒，带同步音频。支持文生视频、关键帧和视频续写。                                                       | <Check />   | <Check />  | <Check />  | <Cross />        | <Check />       | <Check />                                                            | <Check />    | <Check />  | <Check /> | <Cross /> | <Cross /> |
+
+{/* model-capabilities:black-forest-labs-video:end */}
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:black-forest-labs-provider-options:start */}
+
+| 操作      | 选项                  | 描述                                                                                                                                                                                                                                                                                                                                                                                                     |
+| --------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| image     | `resolution`          | resolution                                                                                                                                                                                                                                                                                                                                                                                               |
+| image     | `grounding`           | grounding                                                                                                                                                                                                                                                                                                                                                                                                |
+| image     | `version`             | version                                                                                                                                                                                                                                                                                                                                                                                                  |
+| image     | `mode`                | FLUX 3.1 Image 的速度与质量权衡：`fast` 或 `quality`。默认为 `quality`。                                                                                                                                                                                                                                                                                                                                 |
+| image     | `imagePrompt`         | imagePrompt                                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `imagePromptStrength` | imagePromptStrength                                                                                                                                                                                                                                                                                                                                                                                      |
+| image     | `inputImage`          | inputImage                                                                                                                                                                                                                                                                                                                                                                                               |
+| image     | `inputImage2`         | inputImage2                                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `inputImage3`         | inputImage3                                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `inputImage4`         | inputImage4                                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `inputImage5`         | inputImage5                                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `inputImage6`         | inputImage6                                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `inputImage7`         | inputImage7                                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `inputImage8`         | inputImage8                                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `inputImage9`         | inputImage9                                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `inputImage10`        | inputImage10                                                                                                                                                                                                                                                                                                                                                                                             |
+| image     | `steps`               | steps                                                                                                                                                                                                                                                                                                                                                                                                    |
+| image     | `guidance`            | guidance                                                                                                                                                                                                                                                                                                                                                                                                 |
+| image     | `width`               | width                                                                                                                                                                                                                                                                                                                                                                                                    |
+| image     | `height`              | height                                                                                                                                                                                                                                                                                                                                                                                                   |
+| image     | `outputFormat`        | outputFormat                                                                                                                                                                                                                                                                                                                                                                                             |
+| image     | `promptUpsampling`    | promptUpsampling                                                                                                                                                                                                                                                                                                                                                                                         |
+| image     | `raw`                 | raw                                                                                                                                                                                                                                                                                                                                                                                                      |
+| image     | `safetyTolerance`     | safetyTolerance                                                                                                                                                                                                                                                                                                                                                                                          |
+| image     | `webhookSecret`       | webhookSecret                                                                                                                                                                                                                                                                                                                                                                                            |
+| image     | `webhookUrl`          | webhookUrl                                                                                                                                                                                                                                                                                                                                                                                               |
+| image     | `pollIntervalMillis`  | pollIntervalMillis                                                                                                                                                                                                                                                                                                                                                                                       |
+| image     | `pollTimeoutMillis`   | pollTimeoutMillis                                                                                                                                                                                                                                                                                                                                                                                        |
+| video     | `resolution`          | 输出分辨率档位：`hd` 或 `fhd`，FLUX 3.1 视频还支持 `qhd` 和 `uhd`。优先于顶层 `resolution`——后者以 `{width}x{height}` 表示，必须映射到某个档位。                                                                                                                                                                                        |
+| video     | `aspectRatio`         | 生成视频的宽高比。优先于顶层 `aspectRatio`，且与后者不同，可以设为 `auto`。`9:21` 需要 FLUX 3.1 视频。                                                                                                                                                                                                                                   |
+| video     | `keyframes`           | 图生视频的关键帧，用于顶层 `image` 和 `frameImages` 选项无法表达的情形：超过两张图像，或图像需要固定在特定秒数。优先级高于两者。一张图像作为片段开头，两张分别作为开头和结尾，更多张时其余的均匀分布在两者之间。三张或更多不带时间的纯图像需要显式指定 `duration`。仅限 `flux-3-video`。 |
+| video     | `safetyTolerance`     | 审核严格程度，从 0（最严格）开始。默认为 2。FLUX 3 视频最高接受 4。FLUX 3.1 视频在组织获得批准的审核政策下最高接受 6，否则最高接受 4。在 FLUX 3 视频上，无论请求如何，色情内容上限为 3、仇恨内容上限为 2，任何携带条件媒体的请求上限为 2。                                                 |
+| video     | `draft`               | 渲染快速、较低质量的预览而非成品视频。默认为 `false`。仅限 `flux-3-video`；在 FLUX 3.1 视频上请使用 `mode: 'fast'`。                                                                                                                                                                                                                     |
+| video     | `draftCache`          | 来自先前 `draft` 生成的加密草稿缓存数据包，用于将请求切换到草稿增强模式：数据包会以完整质量复现。仅限 `flux-3-video`。可以是从草稿的 `draftCache` URL 下载的 base64 编码 `.bin`，或该 URL 本身（在其有效期内）。                                                                                                                       |
+| video     | `version`             | 要固定的模型版本。目前仅有 `latest`。                                                                                                                                                                                                                                                                                                                                                                    |
+| video     | `mode`                | FLUX 3.1 视频的速度与质量权衡：`fast` 更快返回，`quality` 提供最高保真度。默认为 `quality`。`flux-3-video` 不支持。                                                                                                                                                                                                                     |
+
+{/* model-capabilities:black-forest-labs-provider-options:end */}

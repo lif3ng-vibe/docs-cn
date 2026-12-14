@@ -1,19 +1,73 @@
 ---
 title: Claude Platform on AWS
-description: 了解如何使用 Claude Platform on AWS 提供商。
+description: 了解如何通过 AI Gateway 和直连提供商使用 Claude Platform on AWS。
 ---
 
 # Claude Platform on AWS 提供商
 
 面向 [AI SDK](/docs) 的 Claude Platform on AWS 提供商让你可以访问托管在 AWS 环境中的 Anthropic Messages API。该技术栈由 Anthropic 运营，因此你能获得与第一方 [Anthropic 提供商](/providers/ai-sdk-providers/anthropic) 相同的 API 面与功能集——包括流式、提示词缓存、工具使用、计算机使用、Agent Skills 以及 `anthropic-beta` 请求头——同时使用 AWS 原生身份验证和 AWS Marketplace 计费。
+模型在 Gateway 目录中时，可以从 [AI Gateway](/providers/ai-sdk-providers/ai-gateway) 开始（推荐），或使用 `@ai-sdk/anthropic-aws` 直接连接到 Claude Platform on AWS。
+
+```ts provider="anthropic-aws" model="anthropic/claude-sonnet-5.5"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
+
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+  __GATEWAY_OPTIONS__,
+});
+
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+AI SDK 对模型字符串默认使用 AI Gateway。Gateway 通过单个 API 密钥提供对跨提供商模型的访问，并附带用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+上例将 `providerOptions.gateway.order` 设置为 `['claudeaws']`。这会先把请求发送到 Claude Platform on AWS；如果 Claude Platform on AWS 不可用或请求失败，则回退到同一模型的其他可用提供商。`order` 设置的是偏好，并不会把回退限制在 Claude Platform on AWS 上。参见[提供商排序](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+下拉列表列出了通过 Gateway 由 Claude Platform on AWS 提供的模型，并附有对应的直连提供商示例。提供商的可用性取决于模型以及你团队的[提供商允许清单](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+Gateway 使用 `claudeaws` 路由来访问 Claude Platform on AWS。如果 `claudeaws` 尚未启用，请在你团队的 Gateway 提供商允许清单中启用它；否则 `order` 会让 Gateway 回退到其他提供商。Gateway 会使用由其管理的凭证对上游请求进行身份验证；你的 AWS 工作区和 AWS Marketplace 计费在使用直连提供商时单独配置。
+
+## 使用 `@ai-sdk/anthropic-aws`
+
+如需直接访问 Claude Platform on AWS，请安装 `ai` 和 `@ai-sdk/anthropic-aws`：
+
+<InstallPackages packages="ai @ai-sdk/anthropic-aws" />
+
+在 `ANTHROPIC_AWS_API_KEY` 环境变量中设置你的 Claude Platform on AWS API 凭据：
+
+```bash
+export ANTHROPIC_AWS_API_KEY=your_api_key_here
+export AWS_REGION=us-west-2
+export ANTHROPIC_AWS_WORKSPACE_ID=your_workspace_id
+```
+
+当你需要 AWS 原生身份验证、AWS Marketplace 计费或访问你的 Claude Platform 工作区时，请使用直连提供商。Gateway 请求不会使用你的工作区配置。
+
+<Note>
+  以下各节介绍直连的 `@ai-sdk/anthropic-aws` 提供商，包括其模型工厂方法和设置。
+  Gateway 的模型与功能可用性可能有所不同。
+</Note>
 
 它在两个重要方面与 [Amazon Bedrock](/providers/ai-sdk-providers/amazon-bedrock) 不同：Claude Platform on AWS 直接使用 Anthropic 的 Messages API（而非 Bedrock 的 `Converse`/`InvokeModel`），并且新功能在第一方 Claude API 上发布的当天即可使用（没有 AWS 集成延迟）。
 
-## 安装
+### 消息线程
 
-Claude Platform on AWS 提供商包含在 `@ai-sdk/anthropic-aws` 模块中，可以通过以下方式安装：
-
-<InstallPackages packages="@ai-sdk/anthropic-aws" />
+直连提供商通过 `providerOptions.anthropic.thread` 支持 [Anthropic 消息线程](/providers/ai-sdk-providers/anthropic#message-threads)。先用 `{ type: 'create' }` 创建，再用 `{ type: 'continue', previousMessageId }` 并只携带新消息来继续。所需的 beta 请求头会自动添加。请在本地保留完整历史以便过期后重放，并保证各请求之间的固定设置与 beta 请求头完全一致。使用 SigV4 时，线程的每个请求都要使用创建它的同一 IAM 角色或 IAM 用户的凭证进行签名。
 
 ### 前置条件
 
@@ -90,13 +144,15 @@ const anthropicAws = createAnthropicAws({
 });
 ```
 
+回调或 promise 会选择 API 密钥身份验证，且必须解析为非空字符串。查找失败不会切换到 SigV4。密钥的缓存与续期由调用方负责。
+
 ### 提供商设置
 
 | 设置                 | 说明                                                                                                                                                            |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `region`             | Claude Platform on AWS 端点所在的 AWS 区域。省略时读取 `AWS_REGION`。必填——没有回退默认值。                                                                       |
 | `workspaceId`        | 此 AWS 账户的 Anthropic workspace ID。每次请求都通过 `anthropic-workspace-id` 请求头发送。省略时读取 `ANTHROPIC_AWS_WORKSPACE_ID`。                                |
-| `apiKey`             | 用于 `x-api-key` 身份验证的 API 密钥。提供时将替代 SigV4 使用。省略时读取 `ANTHROPIC_AWS_API_KEY`。                                                                |
+| `apiKey`             | 用于 `x-api-key` 身份验证的 API 密钥：`string`、`PromiseLike<string>`，或返回其中任一形式的回调。回调会在每次请求前解析。提供时将替代 SigV4 使用。省略时读取 `ANTHROPIC_AWS_API_KEY`。 |
 | `accessKeyId`        | SigV4 使用的 AWS access key ID。读取 `AWS_ACCESS_KEY_ID`。                                                                                                       |
 | `secretAccessKey`    | SigV4 使用的 AWS secret access key。读取 `AWS_SECRET_ACCESS_KEY`。                                                                                               |
 | `sessionToken`       | SigV4 使用的 AWS session token（仅限临时凭证）。读取 `AWS_SESSION_TOKEN`。                                                                                       |
@@ -136,3 +192,62 @@ const { text } = await generateText({
 - `AnthropicFullAccess`——在所有资源上授予 `aws-external-anthropic:*`。
 - `AnthropicInferenceAccess`——在所有工作区上授予读取操作以及 `CreateInference`、`CreateBatchInference`、`CancelBatchInference`、`DeleteBatchInference` 和 `CountTokens`。**这是调用模型的最低要求**。
 - `AnthropicReadOnlyAccess`——在所有工作区上授予 `Get*`、`List*` 和 `CallWithBearerToken`。不足以进行推理。
+
+## 模型能力
+
+可以使用 `@ai-sdk/anthropic-aws` 中的 `anthropicAwsModelCapabilities(modelId)` 按端点分组查询某个模型声明的能力和提供商选项。
+
+{/* model-capabilities:anthropic-aws-language:start */}
+
+| 模型                | 图像输入  | 对象生成  | 工具使用  | 工具流式  | 计算机使用                                                            | 网络搜索  | 工具搜索  | 压缩      |
+| ------------------- | --------- | --------- | --------- | --------- | --------------------------------------------------------------------- | --------- | --------- | --------- |
+| `claude-opus-5-5`   | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_toolset_20260801。                              | <Check /> | <Check /> | <Check /> |
+| `claude-opus-5`     | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_20251124 或 computer_toolset_20260801。         | <Check /> | <Check /> | <Check /> |
+| `claude-sonnet-5-5` | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_toolset_20260801。                              | <Check /> | <Check /> | <Check /> |
+| `claude-sonnet-5`   | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_20251124 或 computer_toolset_20260801。         | <Check /> | <Check /> | <Check /> |
+| `claude-haiku-5-5`  | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_toolset_20260801。                              | <Check /> | <Check /> | <Check /> |
+| `claude-fable-5-2`  | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_toolset_20260801。                              | <Check /> | <Check /> | <Check /> |
+| `claude-fable-5-1`  | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_20251124 或 computer_toolset_20260801。         | <Check /> | <Check /> | <Check /> |
+| `claude-fable-5`    | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_20251124 或 computer_toolset_20260801。         | <Check /> | <Check /> | <Check /> |
+| `claude-opus-4-8`   | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_20251124 或 computer_toolset_20260801。         | <Check /> | <Check /> | <Check /> |
+| `claude-opus-4-7`   | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_20251124。                                      | <Check /> | <Check /> | <Check /> |
+| `claude-opus-4-6`   | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_20251124。                                      | <Check /> | <Check /> | <Check /> |
+| `claude-sonnet-4-6` | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_20251124。                                      | <Check /> | <Check /> | <Check /> |
+| `claude-opus-4-5`   | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_20250124 或 computer_20251124。                 | <Check /> | <Check /> | <Cross /> |
+| `claude-haiku-4-5`  | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_20250124。                                      | <Check /> | <Check /> | <Cross /> |
+| `claude-sonnet-4-5` | <Check /> | <Check /> | <Check /> | <Check /> | 条件性：需要 computer_20250124。                                      | <Check /> | <Check /> | <Cross /> |
+
+{/* model-capabilities:anthropic-aws-language:end */}
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:anthropic-aws-provider-options:start */}
+
+| 操作      | 选项                            | 说明                                       |
+| --------- | ------------------------------- | ------------------------------------------ |
+| language  | `thread`                        | 创建或继续一个短期消息线程。               |
+| language  | `sendReasoning`                 | 是否向模型发送推理内容。                   |
+| language  | `includePings`                  | 在流中包含瞬态 ping 事件。                 |
+| language  | `midConversationSystemMessages` | 保留对话中靠后的系统消息。                 |
+| language  | `structuredOutputMode`          | 结构化输出的生成方式。                     |
+| language  | `thinking`                      | 扩展思考配置。                             |
+| language  | `disableParallelToolUse`        | 每个响应最多使用一个工具。                 |
+| language  | `cacheControl`                  | 提示词缓存控制设置。                       |
+| language  | `metadata`                      | 请求元数据，例如用户 ID。                  |
+| language  | `mcpServers`                    | 请求中要使用的 MCP 服务器。                |
+| language  | `container`                     | 容器与 Agent Skills 配置。                 |
+| language  | `toolStreaming`                 | 工具输入与输出的细粒度流式传输。           |
+| language  | `effort`                        | 花在思考、文本和工具调用上的力度。         |
+| language  | `taskBudget`                    | 智能体（agent）任务的建议性 token 预算。   |
+| language  | `speed`                         | 用于更快输出 token 速度的快速模式。        |
+| language  | `serviceTier`                   | 请求的服务层级。                           |
+| language  | `inferenceGeo`                  | 模型推理的运行位置。                       |
+| language  | `fallbacks`                     | 服务端回退模型。                           |
+| language  | `anthropicBeta`                 | 要启用的额外 beta 功能。                   |
+| language  | `safeguards`                    | 要运行的服务端安全防护。                   |
+| language  | `compaction`                    | 按需对话摘要。                             |
+| language  | `contextManagement`             | 服务端上下文管理。                         |
+
+{/* model-capabilities:anthropic-aws-provider-options:end */}

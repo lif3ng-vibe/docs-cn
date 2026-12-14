@@ -1,0 +1,400 @@
+---
+title: Tencent Cloud
+description: 了解如何在 AI SDK 中使用腾讯云 TokenHub 与 VOD 模型。
+---
+
+# Tencent Cloud Provider
+
+腾讯云（Tencent Cloud）提供商支持两个腾讯云服务：
+
+- [TokenHub](https://www.tencentcloud.com/products/tokenhub)：腾讯的模型平台，通过 OpenAI 兼容 API 提供语言模型（如 Hunyuan），并提供 Kling 视频模型。
+- [点播（Video on Demand，VOD）](https://www.tencentcloud.com/products/vod) AIGC：提供 Seedance（`VS`）、Kling、Hailuo、Vidu 等视频模型。
+
+两个服务使用不同的凭据：TokenHub 使用 API 密钥；VOD 使用腾讯云 API 密钥对（SecretId 与 SecretKey）以及一个 VOD 应用 ID。
+
+## 设置
+
+腾讯云提供商由 `@ai-sdk/tencent` 模块提供，可通过以下方式安装：
+
+<InstallPackages packages="ai @ai-sdk/tencent" />
+
+## 提供商实例
+
+你可以从 `@ai-sdk/tencent` 导入默认提供商实例 `tencent`：
+
+```ts
+import { tencent } from '@ai-sdk/tencent';
+```
+
+如果需要自定义配置，可以从 `@ai-sdk/tencent` 导入 `createTencent`，并按你的设置创建提供商实例：
+
+```ts
+import { createTencent } from '@ai-sdk/tencent';
+
+const tencent = createTencent({
+  apiKey: process.env.TENCENT_TOKENHUB_API_KEY ?? '',
+});
+```
+
+可以使用以下可选设置来自定义腾讯云提供商实例：
+
+- **apiKey** _string_
+
+  TokenHub API 密钥（`sk-...`），供语言模型和 TokenHub Kling 视频模型使用。
+  默认取 `TENCENT_TOKENHUB_API_KEY` 环境变量。
+
+- **baseURL** _string_
+
+  TokenHub 基础 URL。默认为 `https://tokenhub-intl.tencentcloudmaas.com/v1`。
+
+- **secretId** _string_
+
+  腾讯云 API SecretId，供 VOD 视频模型使用。
+  默认取 `TENCENTCLOUD_SECRET_ID` 环境变量。
+
+- **secretKey** _string_
+
+  腾讯云 API SecretKey，供 VOD 视频模型使用。
+  默认取 `TENCENTCLOUD_SECRET_KEY` 环境变量。
+
+- **sessionToken** _string_
+
+  临时腾讯云凭据的会话 token。使用长期密钥对时不需要。
+  默认取 `TENCENTCLOUD_SESSION_TOKEN` 环境变量。
+
+- **subAppId** _number | string_
+
+  VOD 应用 ID（`SubAppId`），供 VOD 视频模型使用。
+  默认取 `TENCENTCLOUD_VOD_SUB_APP_ID` 环境变量。
+
+- **region** _string_
+
+  随 VOD 请求一起发送的腾讯云地域（region）。VOD AIGC 请求不需要地域。
+
+- **vodBaseURL** _string_
+
+  VOD API 基础 URL。默认为 `https://vod.intl.tencentcloudapi.com`。
+
+- **headers** _Record&lt;string,string&gt;_
+
+  请求中包含的自定义请求头。
+
+- **fetch** _(input: RequestInfo, init?: RequestInit) => Promise&lt;Response&gt;_
+
+  自定义 [fetch](https://developer.mozilla.org/en-US/docs/Web/API/fetch) 实现。
+
+## 模型能力
+
+可以使用 `@ai-sdk/tencent` 中的 `tencentModelCapabilities(modelId)` 查询某个模型声明的能力与提供商选项，结果按端点分组。
+
+## 语言模型
+
+可以通过提供商实例创建 TokenHub 语言模型。第一个参数是模型 ID，例如 `hy4`：
+
+```ts
+import { tencent } from '@ai-sdk/tencent';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: tencent('hy4'),
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
+```
+
+TokenHub 语言模型使用 OpenAI 兼容的 chat completions API。`providerOptions.tencent` 下未被 OpenAI 兼容提供商处理的选项（例如 `thinking`）会原样放进请求体发送。
+可用模型参见 [TokenHub 模型列表](https://www.tencentcloud.com/document/product/1300/78934)。
+
+## 视频模型
+
+可以使用 `.video()` 工厂方法创建视频模型：
+
+- TokenHub Kling 模型使用其 TokenHub 模型 ID，例如 `kling-video-v3`。
+- VOD AIGC 模型使用 `vod/<ModelName>/<ModelVersion>`，例如 `vod/VS/2.0` 或 `vod/Kling/3.0`。
+
+```ts
+import { tencent } from '@ai-sdk/tencent';
+import { experimental_generateVideo as generateVideo } from 'ai';
+
+const { videos } = await generateVideo({
+  model: tencent.video('kling-video-v3'),
+  prompt: 'A chicken flying into the sunset in the style of 90s anime.',
+  aspectRatio: '16:9',
+  duration: 5,
+});
+```
+
+视频生成是异步的：提供商提交一个任务，AI SDK 轮询获取结果。
+腾讯视频任务不接受每次请求单独指定的回调 URL。
+
+### TokenHub Kling
+
+TokenHub Kling 模型根据输入选择端点：
+
+- 无图像：文生视频（text-to-video）。
+- 有首帧（`image` 或 `frameImages`），可选附带尾帧：图生视频（image-to-video）。
+- 有参考图像或视频（`inputReferences`）或声音：全能（omni）视频生成。`kling-video-v3-omni` 总是使用 omni 生成；`kling-video-v4` 在存在引用时使用它。
+- `kling-video-motion-control-*` 模型：动作控制（motion control），角色图像来自 `image`（或第一个图像引用），动作来自第一个视频引用。
+
+```ts
+import { tencent, type TencentVideoModelOptions } from '@ai-sdk/tencent';
+import { experimental_generateVideo as generateVideo } from 'ai';
+
+const { videos } = await generateVideo({
+  model: tencent.video('kling-video-motion-control-v3.0'),
+  prompt: {
+    image: 'https://example.com/character.png',
+    text: 'The character waves hello',
+  },
+  inputReferences: [
+    { data: 'https://example.com/motion.mp4', mediaType: 'video/mp4' },
+  ],
+  providerOptions: {
+    tencent: {
+      characterOrientation: 'video',
+    } satisfies TencentVideoModelOptions,
+  },
+});
+```
+
+参考图像和视频会按传入顺序编号，可在提示词中通过 `@image_1`、`@video_1` 等引用。
+
+顶层选项的映射方式如下：
+
+- `resolution` 按较短边映射到 `720p`、`1080p` 和 `4k` 档位。
+- `aspectRatio` 适用于文生视频和 omni 生成。图生视频和动作控制的输出跟随输入媒体。
+- `duration` 适用于除动作控制外的所有模式，动作控制的输出时长跟随动作视频。
+- `generateAudio` 映射为原生音频或无音频。不设置时，`kling-video-v3` 的输出没有声音。对动作控制而言，`false` 会移除动作视频的音频，其他情况则保留原始音频。`kling-video-v3-turbo` 和 `kling-video-v4` 不接受音频设置，且始终包含音频。
+- 不支持 `seed`、`fps` 以及大于 1 的 `n`。
+
+不支持的选项会被忽略并产生警告。
+
+要输出多镜头（multi-shot）结果，请设置 `multiShot: true`，并在提示词中以 `shot <n>, <seconds>, <prompt>;` 的格式描述每个镜头。各镜头时长之和必须等于 `duration`：
+
+```ts
+import { tencent, type TencentVideoModelOptions } from '@ai-sdk/tencent';
+import { experimental_generateVideo as generateVideo } from 'ai';
+
+const { videos } = await generateVideo({
+  model: tencent.video('kling-video-v3'),
+  prompt:
+    'shot 1, 3, a wide shot of a lighthouse at dawn; ' +
+    'shot 2, 3, a close-up of the lighthouse lamp turning;',
+  duration: 6,
+  providerOptions: {
+    tencent: { multiShot: true } satisfies TencentVideoModelOptions,
+  },
+});
+```
+
+### VOD
+
+VOD 模型使用 `CreateAigcVideoTask` API。Seedance 提供 `vod/VS/2.5`、`vod/VS/2.0`、`vod/VS/2.0-fast` 和 `vod/VS/2.0-mini` 几个版本。
+
+输入会映射为 VOD 文件输入：`image` 或首帧作为首帧，尾帧作为尾帧，`inputReferences` 则成为引用，其类别（图像、视频或音频）取决于各自的媒体类型。输入以 URL 或 Base64 数据发送；Base64 输入必须保持在 VOD 请求大小限制之内。
+
+```ts
+import { tencent } from '@ai-sdk/tencent';
+import { experimental_generateVideo as generateVideo } from 'ai';
+
+const { videos } = await generateVideo({
+  model: tencent.video('vod/VS/2.0'),
+  prompt: 'A drone shot over a misty mountain lake at sunrise.',
+  aspectRatio: '16:9',
+  resolution: '1280x720',
+  duration: 5,
+});
+```
+
+顶层选项的映射方式如下：
+
+- `resolution` 按较短边映射到 `480P`、`720P`、`1080P`、`2K` 和 `4K` 档位。
+- `aspectRatio` 还接受 `adaptive`，表示跟随输入图像。
+- `duration` 与 `seed` 原样透传。Seedance 不保证相同种子产生相同的输出。
+- `generateAudio` 映射为 `AudioGeneration`。未设置 `generateAudio` 时，Seedance 会包含音频。
+- 不支持 `fps` 以及大于 1 的 `n`。
+
+包含真实人物的图像可能会被拒绝，除非先在你的腾讯云账号中将其注册为 VOD 素材（`CreateAigcMaterial`）。注册后的素材可通过其 `asset://` URL 经 `assets` 提供商选项传入；`inputReferences` 只接受 `http(s)` URL 和文件数据。
+
+VOD 会在 HTTP 成功响应内部报告 API 错误。提供商将其抛出为 `APICallError`，状态码由腾讯云错误码推导而来。例如 `AuthFailure` 对应 401，`InvalidParameterValue` 对应 400，`RequestLimitExceeded` 对应 429。
+
+### 视频提供商选项
+
+以下选项可通过 `providerOptions.tencent` 使用。不适用于所选模型的选项会被忽略并产生警告。
+
+#### 两个服务通用的选项
+
+- **resolution** _string_
+
+  输出分辨率档位，原样发送。优先于顶层的 `resolution`。
+
+- **watermark** _boolean_
+
+  是否添加可见标识，表明该视频由 AI 生成。
+
+- **referenceVideoType** _'feature' | 'base'_
+
+  参考视频的用法：作为特征参考（默认），或作为待编辑的视频。
+
+#### TokenHub Kling 选项
+
+- **audio** _'native' | 'original' | 'off'_
+
+  音频模式。`original` 保留参考视频的音频。优先于 `generateAudio`。
+
+- **multiShot** _boolean_
+
+  多镜头提示词是否产生多镜头输出（`kling-video-v3` 和 `kling-video-v3-omni`）。
+
+- **characterOrientation** _'image' | 'video'_
+
+  动作控制：角色朝向跟随图像还是动作视频。动作控制模型必须提供。
+
+- **elements** _Array&lt;\{ elementId: string; id?: string \}&gt;_
+
+  通过 TokenHub 元素 API 创建的自定义元素。动作控制需要 `id`。
+
+- **voices** _Array&lt;\{ voiceId: string; id: string \}&gt;_
+
+  Omni 声音，在提示词中以 `@id` 引用。
+
+- **externalTaskId** _string_
+
+  自定义任务 ID，在账号内唯一。
+
+#### VOD 选项
+
+- **negativePrompt** _string_
+
+  模型应避免出现的内容。
+
+- **enhancePrompt** _boolean_
+
+  是否自动优化提示词。
+
+- **inputRegion** _'Oversea' | 'OverseaUSWest' | 'Mainland'_
+
+  输入文件的存储位置。腾讯默认为 `Mainland`。
+
+- **sceneType** _string_
+
+  场景类型，例如 Kling 的 `motion_control`。
+
+- **personGeneration** _'AllowAdult' | 'Disallowed'_
+
+  是否允许生成人物和面孔。
+
+- **inputComplianceCheck** _boolean_ / **outputComplianceCheck** _boolean_
+
+  是否对输入或输出执行合规检查。
+
+- **enhanceSwitch** _boolean_
+
+  是否通过视频增强来提升输出画质。
+
+- **offPeak** _boolean_
+
+  是否以错峰（off-peak）模式运行任务。
+
+- **sessionId** _string_ / **sessionContext** _string_
+
+  去重标识与透传的上下文。
+
+- **tasksPriority** _number_
+
+  任务优先级，范围 -10 到 10。
+
+- **extInfo** _string_
+
+  保留字段，用于模型专属参数，原样发送。例如，`JSON.stringify({ AdditionalParameters: JSON.stringify({ return_last_frame: true }) })` 会让 Seedance 额外把尾帧作为图像返回，并在 `providerMetadata.tencent.lastFrameUrl` 中报告。
+
+- **assets** _Array&lt;\{ url: string; usage?: 'FirstFrame' | 'LastFrame' | 'Reference'; category?: 'Image' | 'Video' | 'Audio' \}&gt;_
+
+  已注册的 VOD 素材，通过其 `asset://` URL 引用。`usage` 默认为 `Reference`，`category` 默认为 `Image`。素材会在其他文件输入之后发送。VOD 只接受一个首帧和一个尾帧，因此当对应帧已设置时，`FirstFrame` 或 `LastFrame` 素材会被忽略并产生警告。
+
+### 提供商元数据
+
+已完成的视频结果包含 `providerMetadata.tencent`，其中有 `taskId`、`videos`（URL、时长，以及 VOD 存储文件时的 `fileId`）和用量：TokenHub Kling 模型为 `usage.totalTokens`；VOD 模型为 `usage.outputSeconds`、`usage.inputSeconds`（参考视频时长）、`usage.totalSeconds` 和 `usage.specificationUsages`（计费的规格，如 `SV2.0_720P`）。VOD 结果还包含解析后的输出 `resolution`（例如 `720P`），以及在请求了尾帧时的 `lastFrameUrl`。
+
+### 语言模型能力
+
+{/* model-capabilities:tencent-language:start */}
+
+| 模型                   | Chat Completions |
+| ---------------------- | ---------------- |
+| `hy4`                  | <Check />        |
+| `hy4-preview`          | <Check />        |
+| `hy3`                  | <Check />        |
+| `hy-mt2-pro`           | <Check />        |
+| `hy-mt2-plus`          | <Check />        |
+| `hy-mt2-lite`          | <Check />        |
+| `deepseek-v4-pro-0813` | <Check />        |
+| `deepseek-v4.1-flash`  | <Check />        |
+| `glm-5.3`              | <Check />        |
+| `glm-5.3-flash`        | <Check />        |
+| `glm-5.2`              | <Check />        |
+| `mimo-v2.6-pro`        | <Check />        |
+| `mimo-v2.6-flash`      | <Check />        |
+| `step-5-preview`       | <Check />        |
+
+{/* model-capabilities:tencent-language:end */}
+
+### 视频模型能力
+
+{/* model-capabilities:tencent-video:start */}
+
+| 模型                              | 文本输入                                                     | 图像输入                                                     | 参考图像                                                     | 参考视频                                                     | 音频生成                                                                          | 种子      |
+| --------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | --------------------------------------------------------------------------------- | --------- |
+| `kling-video-v4`                  | <Check />                                                    | <Check />                                                    | <Check />                                                    | <Check />                                                    | <Cross />                                                                         | <Cross /> |
+| `kling-video-v3`                  | <Check />                                                    | <Check />                                                    | <Cross />                                                    | <Cross />                                                    | <Check />                                                                         | <Cross /> |
+| `kling-video-v3-turbo`            | <Check />                                                    | <Check />                                                    | <Cross />                                                    | <Cross />                                                    | <Cross />                                                                         | <Cross /> |
+| `kling-video-v3-omni`             | <Check />                                                    | <Check />                                                    | <Check />                                                    | <Check />                                                    | <Check />                                                                         | <Cross /> |
+| `kling-video-motion-control-v3.0` | <Check />                                                    | <Check />                                                    | <Check />                                                    | <Check />                                                    | 条件性：保留或移除动作参考视频的原始音频。 | <Cross /> |
+| `kling-video-motion-control-v2.6` | <Check />                                                    | <Check />                                                    | <Check />                                                    | <Check />                                                    | 条件性：保留或移除动作参考视频的原始音频。 | <Cross /> |
+| `vod/VS/2.5`                      | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。                     | <Check /> |
+| `vod/VS/2.0`                      | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。                     | <Check /> |
+| `vod/VS/2.0-fast`                 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。                     | <Check /> |
+| `vod/VS/2.0-mini`                 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。                     | <Check /> |
+| `vod/Kling/3.0`                   | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。                     | <Check /> |
+| `vod/Kling/3.0-Omni`              | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。                     | <Check /> |
+| `vod/Kling/3.0-turbo`             | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。                     | <Check /> |
+| `vod/Kling/2.6`                   | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。                     | <Check /> |
+| `vod/Hailuo/2.3`                  | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。                     | <Check /> |
+| `vod/Vidu/q3-pro`                 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。 | 条件性：取决于所选的 VOD 模型和场景。                     | <Check /> |
+
+{/* model-capabilities:tencent-video:end */}
+
+### 提供商选项目录
+
+{/* model-capabilities:tencent-provider-options:start */}
+
+| 操作      | 选项                    | 描述                                                                                                                                                                                                              |
+| --------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| language  | `user`                  | 由 OpenAI 兼容聊天适配器转发的最终用户标识。                                                                                                                                                                      |
+| language  | `reasoningEffort`       | 推理力度；是否支持取决于所托管的模型。                                                                                                                                                                            |
+| language  | `textVerbosity`         | 文本详尽度；是否支持取决于所托管的模型。                                                                                                                                                                          |
+| language  | `strictJsonSchema`      | 在所托管模型支持时启用严格的响应 schema 校验。                                                                                                                                                                    |
+| video     | `resolution`            | 输出分辨率档位，原样发送。优先于顶层的 `resolution`。TokenHub Kling：`720p`、`1080p`、`4k`。VOD：例如 `720P`、`1080P`、`2K`、`4K`，取决于模型。两个后端均支持。                                            |
+| video     | `audio`                 | TokenHub Kling：音轨模式。`native` 生成音频，`original` 保留参考视频的音频（omni 与动作控制），`off` 关闭音频。优先于顶层的 `generateAudio`。                                                                    |
+| video     | `multiShot`             | TokenHub Kling：多镜头提示词是否产生多镜头输出。`kling-video-v3` 和 `kling-video-v3-omni` 支持。                                                                                                                  |
+| video     | `characterOrientation`  | TokenHub Kling 动作控制：角色朝向跟随图像引用还是动作参考视频。动作控制模型在 API 层面必须提供。                                                                                                                  |
+| video     | `elements`              | TokenHub Kling：通过 TokenHub 元素 API 创建的自定义元素（主体）。`id` 为动作控制模型所必需，并允许提示词引用该元素。                                                                                              |
+| video     | `voices`                | TokenHub Kling omni：要使用的声音，在提示词中以 `@id` 引用。                                                                                                                                                      |
+| video     | `referenceVideoType`    | `inputReferences` 中参考视频的用法。`feature` 作为特征参考，`base` 作为待编辑的视频。默认为 `feature`。TokenHub Kling omni 与 VOD Kling。                                                                          |
+| video     | `watermark`             | 是否添加水印（TokenHub `watermark_info`，VOD `LogoAdd`）。两个后端均支持。                                                                                                                                        |
+| video     | `externalTaskId`        | TokenHub Kling：自定义任务 ID，在账号内唯一。                                                                                                                                                                     |
+| video     | `negativePrompt`        | VOD：描述模型应避免内容的提示词。                                                                                                                                                                                 |
+| video     | `enhancePrompt`         | VOD：是否自动优化提示词。                                                                                                                                                                                         |
+| video     | `inputRegion`           | VOD：输入文件的存储位置。腾讯默认为 `Mainland`。                                                                                                                                                                  |
+| video     | `sceneType`             | VOD：场景类型，例如 Kling 的 `motion_control`、`avatar_i2v` 或 `lip_sync`。                                                                                                                                       |
+| video     | `personGeneration`      | VOD：是否允许生成人物和面孔。                                                                                                                                                                                     |
+| video     | `inputComplianceCheck`  | VOD：是否对输入执行合规检查。                                                                                                                                                                                     |
+| video     | `outputComplianceCheck` | VOD：是否对输出执行合规检查。                                                                                                                                                                                     |
+| video     | `enhanceSwitch`         | VOD：是否通过视频增强提升输出画质。当分辨率超过模型原生渲染能力时，腾讯默认启用增强。                                                                                                                             |
+| video     | `offPeak`               | VOD：是否以错峰模式运行任务。                                                                                                                                                                                     |
+| video     | `sessionId`             | VOD：去重标识。重复使用近三天内用过的标识会导致请求失败。                                                                                                                                                         |
+| video     | `sessionContext`        | VOD：透传给回调的上下文字符串。                                                                                                                                                                                   |
+| video     | `tasksPriority`         | VOD：任务优先级，范围 -10 到 10。                                                                                                                                                                                 |
+| video     | `extInfo`               | VOD：保留字段，用于模型专属参数，原样发送。                                                                                                                                                                       |
+| video     | `assets`                | VOD：通过 `CreateAigcMaterial` 注册的素材，以 `asset://` URL 引用。VOD 要求包含真实人物的图像必须使用素材。在其他文件输入之后发送。                                                                               |
+
+{/* model-capabilities:tencent-provider-options:end */}

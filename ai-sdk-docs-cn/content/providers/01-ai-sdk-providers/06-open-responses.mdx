@@ -1,19 +1,85 @@
 ---
 title: Open Responses
-description: 了解如何在 AI SDK 中使用 Open Responses 提供商。
+description: 了解如何通过 AI Gateway 与直连提供商使用 Open Responses。
 ---
 
 # Open Responses 提供商
 
-[Open Responses](https://www.openresponses.org/) 提供商将 AI SDK Core 连接到实现了 Open Responses 兼容 `POST` 端点的语言模型服务器。Open Responses 是一项基于 OpenAI Responses API 的开放规范。
+[Open Responses](https://www.openresponses.org/) 提供商将 AI SDK Core 连接到实现了 Open Responses 兼容 `POST` 端点的语言模型服务器。Open Responses 是一项基于 OpenAI Responses API 的开放规范。托管模型请从 [AI Gateway](/providers/ai-sdk-providers/ai-gateway) 开始（推荐）。Gateway 还暴露一个 [OpenResponses 兼容端点](https://vercel.com/docs/ai-gateway/sdks-and-apis/openresponses)，可以用 `@ai-sdk/open-responses` 调用。第三方或自托管服务器请使用直连选项卡。
+
+```ts provider="open-responses" model="openai/gpt-6-astra"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
+
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
+
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。网关（Gateway）通过单一 API 密钥提供跨提供商的模型访问，并支持用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。配置请参阅 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参阅[模型目录](https://vercel.com/ai-gateway/models)。
+
+开头的 Gateway 选项卡使用的是 AI SDK 原生的 Gateway 集成。要通过 OpenResponses 协议配合 `@ai-sdk/open-responses` 调用 Gateway，请同时安装两个包：
+
+<InstallPackages packages="ai @ai-sdk/open-responses" />
+
+使用同一个 `AI_GATEWAY_API_KEY`，并传入 Gateway 完整的 `POST` 端点 URL：
+
+```ts
+import { generateText } from 'ai';
+import { createOpenResponses } from '@ai-sdk/open-responses';
+
+const gatewayResponses = createOpenResponses({
+  name: 'gateway',
+  url: 'https://ai-gateway.vercel.sh/v1/responses',
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+});
+
+const { text } = await generateText({
+  model: gatewayResponses('openai/gpt-6-astra'),
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
+
+console.log(text);
+```
+
+这会使用目录中的模型 ID 调用 Gateway 的托管端点。Gateway 不会代理任意的 `OPEN_RESPONSES_URL`，也不会连接到你本地的 LM Studio 服务器。
+
+## 使用 `@ai-sdk/open-responses`
+
+如需直接访问 Open Responses，请安装 `ai` 和 `@ai-sdk/open-responses`：
+
+<InstallPackages packages="ai @ai-sdk/open-responses" />
+
+设置你的 Open Responses 端点 URL：
+
+```bash
+export OPEN_RESPONSES_URL=http://localhost:1234/v1/responses
+```
+
+如果你的端点需要身份验证，还需要设置 `OPEN_RESPONSES_API_KEY`；示例会把它传给 `createOpenResponses`。本地 LM Studio 服务器可以在没有 API 密钥的情况下运行。请把 `your-model-id` 替换为服务器上已加载的模型。
+
+自托管或第三方的 Open Responses 端点请使用直连提供商。Gateway 示例使用的是托管的 OpenAI 模型；直连示例则需要你的端点上可用的模型 ID。
+
+<Note>
+  以下章节介绍直连的 `@ai-sdk/open-responses` 提供商，包括其模型工厂方法与设置。网关侧的模型与功能可用性可能有所不同。
+</Note>
 
 对于实现了该协议的第三方或自托管端点（如 LM Studio），请使用 `@ai-sdk/open-responses`。如果你直接调用 OpenAI，并且需要 OpenAI 特有的提供商选项或内置工具，请改用 [`@ai-sdk/openai` 提供商](/providers/ai-sdk-providers/openai)。
-
-## 安装
-
-Open Responses 提供商包含在 `@ai-sdk/open-responses` 模块中，可以通过以下方式安装：
-
-<InstallPackages packages="@ai-sdk/open-responses" />
 
 ## 提供商实例
 
@@ -40,11 +106,13 @@ const openResponses = createOpenResponses({
 
 你可以使用以下可选设置来自定义 Open Responses 提供商实例：
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
   以 Bearer token 形式随 `Authorization` 请求头发送的 API 密钥。
 
-- **headers** _Record&lt;string,string&gt; | () => Record&lt;string,string&gt;_
+  如果传入函数，它会在每次请求前被调用，并且可以返回 Promise。可用它来提供刷新后的凭证；Promise 值每次都会解析为同一个密钥。
+
+- **headers** _Record&lt;string,string&gt; | PromiseLike&lt;Record&lt;string,string&gt;&gt; | (() =&gt; Record&lt;string,string&gt; | PromiseLike&lt;Record&lt;string,string&gt;&gt;)_
 
   请求中包含的自定义请求头。当请求头需要为每个请求延迟解析时，请传入函数。
 
@@ -396,3 +464,16 @@ const webSearchExtension: Experimental_OpenResponsesBareExtension = {
 - 不支持停止序列、`topK` 和 `seed`，它们会被忽略并伴随警告。
 - 该提供商仅支持语言模型，不提供嵌入（embedding）或图像生成模型。
 - 支持 AI SDK 函数工具和已注册的 Open Responses 扩展。其他提供商特有的工具和选项需要专门的提供商实现。
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:open-responses-provider-options:start */}
+
+| 操作      | 选项               | 说明                                                                                                                                        |
+| --------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| language  | `reasoningEffort`  | 提供商原生的推理力度。该值会原样传递给端点，并且优先于顶层的 `reasoning` 设置。 |
+| language  | `reasoningSummary` | 控制模型的推理摘要输出。有效取值：'concise'、'detailed'、'auto'。                                             |
+
+{/* model-capabilities:open-responses-provider-options:end */}

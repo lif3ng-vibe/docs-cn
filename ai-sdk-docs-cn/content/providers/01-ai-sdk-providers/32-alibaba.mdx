@@ -1,19 +1,62 @@
 ---
 title: Alibaba
-description: 了解如何在 AI SDK 中使用阿里云百炼（Qwen）的模型。
+description: 了解如何通过 AI Gateway 或直接提供商使用 Alibaba。
 ---
 
 # Alibaba 提供商
 
 [Alibaba Cloud Model Studio](https://modelstudio.console.alibabacloud.com/)（阿里云百炼）提供对 Qwen 系列模型的访问，包括高级推理能力。
+你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 Alibaba 模型，也可以通过 `@ai-sdk/alibaba` 直接连接。
+
+```ts provider="alibaba" model="alibaba/qwen3.7-max"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
+
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
+
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+AI SDK 在使用模型字符串时默认采用 AI Gateway。Gateway 通过单一的 API 密钥提供对各提供商模型的访问，并带有用量与成本跟踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+有关配置，请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)；有关可用模型，请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+Gateway 的特性与提供商选项支持情况取决于模型以及处理请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/alibaba`
+
+如需直接访问 Alibaba，请安装 `ai` 和 `@ai-sdk/alibaba`：
+
+<InstallPackages packages="ai @ai-sdk/alibaba" />
+
+在 `ALIBABA_API_KEY` 环境变量中设置你的 Alibaba API 凭证：
+
+```bash
+export ALIBABA_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不开放 `@ai-sdk/alibaba` 中的所有 API。如需使用提供商特有的 API 或自定义连接设置，请使用直接提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/alibaba` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与功能可用性可能有所不同。
+</Note>
 
 API 密钥可以从[控制台](https://modelstudio.console.alibabacloud.com/)获取。
-
-## 安装
-
-Alibaba 提供商包含在 `@ai-sdk/alibaba` 模块中，可以通过以下方式安装：
-
-<InstallPackages packages="@ai-sdk/alibaba" />
 
 ## 提供商实例
 
@@ -52,10 +95,12 @@ const alibaba = createAlibaba({
   原生端点（而非 OpenAI 兼容端点）。
   默认前缀为 `https://dashscope-intl.aliyuncs.com/api/v1`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
   通过 `Authorization` 请求头发送的 API 密钥。默认取
   `ALIBABA_API_KEY` 环境变量。
+
+  函数会在每次请求前被调用，且可以返回一个 promise。可以用它来提供刷新后的凭证；promise 值每次都会解析为同一个密钥。
 
 - **headers** _Record&lt;string,string&gt;_
 
@@ -106,6 +151,23 @@ Alibaba 模型支持以下可选提供商选项：
 
   可生成的推理 token 的最大数量。限制思考内容的长度。
 
+- **reasoningEffort** _'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | 'max'_
+
+  推理力度（reasoning effort）级别，按给定值以 Alibaba 的 `reasoning_effort` 发送。某些模型会拒绝不支持的取值（例如 `glm-5.3` 只接受
+  `low`、`high` 和 `max`），某些模型会将 `reasoningEffort` 与
+  `thinkingBudget` 一起拒绝。`none` 会在可以关闭思考的模型上禁用思考。
+  设置后，它的优先级高于顶层 `reasoning` 选项。
+
+- **promptCacheOptions** _object_
+
+  请求级提示词缓存设置，以 Alibaba 的 `prompt_cache_options` 发送。
+  参见[缓存 TTL 与自动缓存](#cache-ttl-and-automatic-caching)。
+  - **mode** _'implicit' | 'explicit'_：`implicit` 会在输入末尾放置一个自动缓存
+    断点；`explicit` 只在
+    `cacheControl` 断点处缓存。
+  - **ttl** _'5m' | '1h'_：请求中每个断点的缓存生存时间。
+    默认为 `5m`。
+
 - **preserveThinking** _boolean_
 
   为受支持的模型保留之前助手消息中的推理内容。
@@ -143,6 +205,32 @@ console.log('Answer:', text);
 ```
 
 对于仅思考型模型（如 `qwen3-235b-a22b-thinking-2507`），思考模式默认启用。
+
+接受 Alibaba `reasoning_effort` 参数的模型（如 `qwen4-max`）
+可以通过 `reasoningEffort` 指定命名的力度级别，而不是 token 预算：
+
+```ts
+import { alibaba, type AlibabaLanguageModelChatOptions } from '@ai-sdk/alibaba';
+import { generateText } from 'ai';
+
+const { text, reasoning } = await generateText({
+  model: alibaba('qwen4-max'),
+  providerOptions: {
+    alibaba: {
+      reasoningEffort: 'xhigh',
+    } satisfies AlibabaLanguageModelChatOptions,
+  },
+  prompt: 'How many "r"s are in the word "strawberry"?',
+});
+```
+
+顶层 `reasoning` 选项会以 `reasoning_effort` 发送。对于已知力度级别的
+模型，不支持的取值会映射到最接近的受支持取值并给出警告：`glm-5.3` 只接受 `low`、`high` 和 `max`，而 Qwen 3.5
+到 3.7 模型（包括其带日期的快照）会把 `max` 映射为 `xhigh`。忽略 `reasoning_effort` 的较早
+Qwen 模型（如 `qwen-plus` 和
+`qwen-flash`）会改为接收 `enable_thinking` 和 `thinking_budget`。当
+设置了 `enableThinking`、`thinkingBudget` 或 `reasoningEffort` 时，会发送这些提供商
+选项而不是顶层 `reasoning` 选项。
 
 ### 多轮对话中保留思考内容
 
@@ -197,6 +285,38 @@ const second = await generateText({
 - 保留推理内容会增加输入 token 用量和计费。
 - 历史推理内容与可见的助手文本保持独立；它永远不会
   被合并进 `content`。
+
+### 图像与视频输入
+
+多模态 Qwen 模型接受图像和视频文件部分。图像以 Alibaba 的
+`image_url` 内容发送，视频以 `video_url` 内容发送。两者都接受
+公开 URL 或内联数据，内联数据会以 base64 data URL 发送：
+
+```ts
+import { alibaba } from '@ai-sdk/alibaba';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: alibaba('qwen4-max'),
+  messages: [
+    {
+      role: 'user',
+      content: [
+        { type: 'text', text: 'Describe what happens in this video.' },
+        {
+          type: 'file',
+          mediaType: 'video/mp4',
+          data: new URL('https://example.com/clip.mp4'),
+        },
+      ],
+    },
+  ],
+});
+```
+
+其他文件类型（如 PDF）不受支持。视频输入需要
+支持视频的模型；参见 Alibaba 的
+[视觉理解文档](https://www.alibabacloud.com/help/en/model-studio/vision)。
 
 ### 工具调用
 
@@ -288,6 +408,33 @@ const { text, usage } = await generateText({
 
 **注意**：缓存块的最小内容长度为 1,024 个 token。
 
+### 缓存 TTL 与自动缓存
+
+支持 Alibaba 缓存 TTL 的模型（如 `qwen4-max`）默认将显式
+缓存条目保留 5 分钟。可以在 `cacheControl`
+断点上设置 `ttl: '1h'`，或设置 `promptCacheOptions.ttl` 以便为请求中的每个
+断点应用同一个 TTL。`promptCacheOptions.mode: 'implicit'` 会在输入末尾添加一个
+自动断点，因此多轮对话无需手动移动断点：
+
+```ts
+import { alibaba, type AlibabaLanguageModelChatOptions } from '@ai-sdk/alibaba';
+import { generateText } from 'ai';
+
+const { text, usage } = await generateText({
+  model: alibaba('qwen4-max'),
+  providerOptions: {
+    alibaba: {
+      promptCacheOptions: { mode: 'implicit', ttl: '1h' },
+    } satisfies AlibabaLanguageModelChatOptions,
+  },
+  prompt: 'Summarize this document: [... long document ...]',
+});
+```
+
+1 小时缓存写入的定价与 5 分钟写入不同。拆分情况可在
+`usage.raw.prompt_tokens_details.cache_creation`
+（`ephemeral_5m_input_tokens` 和 `ephemeral_1h_input_tokens`）中查看。
+
 ## 嵌入模型
 
 你可以使用 `.embedding()` 工厂方法创建文本嵌入模型。
@@ -363,10 +510,14 @@ Alibaba 嵌入模型支持额外的提供商选项，可通过
 
 ### 嵌入模型能力
 
+{/* model-capabilities:alibaba-embedding:start */}
+
 | 模型                | 默认维度           | 灵活维度                                 | 每次调用最大值      |
 | ------------------- | ------------------ | ---------------------------------------- | ------------------- |
 | `text-embedding-v4` | 1024               | 64, 128, 256, 512, 768, 1024, 1536, 2048 | 10                  |
 | `text-embedding-v3` | 1024               | 512, 768, 1024                           | 10                  |
+
+{/* model-capabilities:alibaba-embedding:end */}
 
 <Note>
   上表列出的是目前有文档记载的 Alibaba 文本嵌入模型。如有需要，你
@@ -542,6 +693,66 @@ const { video } = await generateVideo({
 });
 ```
 
+### HappyWan
+
+`happywan` 和 `happywan-prime`（能力相同但生成更快；
+美国区域为 `happywan-prime-us`）是一体化模型：一个模型 ID 覆盖
+文生视频、从首帧和/或尾帧的图生视频、参考生视频、
+视频编辑和视频续写。片段时长为 2 到 45 秒，分辨率支持 480P、720P
+或 1080P。
+
+将图像、视频和音频作为 `inputReferences` 传入，并在
+提示词中以 `Image 1`、`Video 1`、`Audio 1` 等方式引用它们（每种类型分别
+计数，按引用顺序排列）。引用的类型由其 `mediaType` 决定；对于没有 `mediaType` 的 URL，
+则由文件扩展名决定。视频引用必须是公开 URL；
+图像和音频也可以是内联数据。引用不能与
+`frameImages` 组合使用。
+
+```ts
+import { alibaba } from '@ai-sdk/alibaba';
+import { experimental_generateVideo as generateVideo } from 'ai';
+
+const { video } = await generateVideo({
+  model: alibaba.video('happywan'),
+  prompt: 'The cat from Image 1 sings along to Audio 1.',
+  resolution: '1280x720',
+  duration: 5,
+  inputReferences: [
+    { data: 'https://example.com/cat.png', mediaType: 'image/png' },
+    { data: 'https://example.com/song.mp3', mediaType: 'audio/mpeg' },
+  ],
+});
+```
+
+要编辑或续写视频，请将其作为视频引用传入并设置
+`referenceTaskType`。编辑需要 `ratio: 'adaptive'` 和 `duration: -1`；
+续写需要 `ratio: 'adaptive'`，`duration` 设置追加片段的时长：
+
+```ts
+import { alibaba, type AlibabaVideoModelOptions } from '@ai-sdk/alibaba';
+import { experimental_generateVideo as generateVideo } from 'ai';
+
+const { video } = await generateVideo({
+  model: alibaba.video('happywan'),
+  prompt: 'Turn the whole scene into a watercolor painting.',
+  resolution: '1280x720',
+  duration: -1,
+  inputReferences: [
+    { data: 'https://example.com/clip.mp4', mediaType: 'video/mp4' },
+  ],
+  providerOptions: {
+    alibaba: {
+      referenceTaskType: 'edit',
+      ratio: 'adaptive',
+    } satisfies AlibabaVideoModelOptions,
+  },
+});
+```
+
+设置 `returnLastFrame: true` 可以在
+`providerMetadata.alibaba.lastFrameUrl` 中以 JPEG URL 接收生成视频的最后一帧；设置 `outputFormat: 'mov'` 可得到
+QuickTime 文件（以 `video/quicktime` 媒体类型返回）。
+
 ### 视频提供商选项
 
 以下提供商选项可通过 `providerOptions.alibaba` 传入：
@@ -582,10 +793,26 @@ const { video } = await generateVideo({
   `data:{mime};base64,{data}` URI），以及可选的 `referenceVoice` 音频 URL。
   会覆盖从 `inputReferences` 和 `frameImages` 的自动映射。
 
-- **ratio** `'16:9'` | `'9:16'` | `'1:1'` | `'4:3'` | `'3:4'`
+- **ratio** `'adaptive'` | `'21:9'` | `'16:9'` | `'9:16'` | `'1:1'` | `'4:3'` | `'3:4'`
 
-  宽高比（`wan2.7` 文生视频和参考生视频模型）。
+  宽高比（`wan2.7` 文生视频和参考生视频模型，以及包括 HappyWan 在内的所有 `wan3`
+  生成）。`'adaptive'` 和 `'21:9'` 仅限 `wan3`。
   顶层 `aspectRatio` 选项会自动映射到此参数。
+
+- **referenceTaskType** `'auto'` | `'reference'` | `'edit'` | `'extend'`
+
+  `wan3` 模型（如 HappyWan）的任务类型。`'auto'`（默认值）从媒体推断任务。
+  `'edit'` 修改输入视频，需要 `ratio: 'adaptive'` 和
+  `duration: -1`；`'extend'` 续写输入视频，需要 `ratio: 'adaptive'`。
+
+- **returnLastFrame** _boolean_
+
+  以 JPEG 返回生成视频的最后一帧（`wan3` 模型，如
+  HappyWan）。其 URL 通过 `providerMetadata.alibaba.lastFrameUrl` 返回。默认为 `false`。
+
+- **outputFormat** `'mp4'` | `'mov'`
+
+  `wan3` 模型（如 HappyWan）的输出容器格式。默认为 `'mp4'`。
 
 - **pollIntervalMs** _number_
 
@@ -604,28 +831,43 @@ const { video } = await generateVideo({
 
 #### 文生视频
 
-| 模型                    | 音频  | 分辨率            | 时长     |
-| ----------------------- | ----- | ----------------- | -------- |
-| `wan2.6-t2v`            | 是    | 720P, 1080P       | 2-15s    |
-| `wan2.5-t2v-preview`    | 是    | 480P, 720P, 1080P | 5s, 10s  |
-| `wan2.7-t2v`            | 是    | 720P, 1080P       | 2-15s    |
-| `wan2.7-t2v-2026-06-12` | 是    | 720P, 1080P       | 2-15s    |
+{/* model-capabilities:alibaba-video-t2v:start */}
+
+| 模型                    | 音频     | 分辨率            | 时长     |
+| ----------------------- | -------- | ----------------- | -------- |
+| `wan2.6-t2v`            | 是       | 720P, 1080P       | 2-15s    |
+| `wan2.5-t2v-preview`    | 是       | 480P, 720P, 1080P | 5s, 10s  |
+| `wan2.7-t2v`            | 是       | 720P, 1080P       | 2-15s    |
+| `wan2.7-t2v-2026-06-12` | 是       | 720P, 1080P       | 2-15s    |
+| `happywan`              | 可选     | 480P, 720P, 1080P | 2-45s    |
+| `happywan-prime`        | 可选     | 480P, 720P, 1080P | 2-45s    |
+| `happywan-prime-us`     | 可选     | 480P, 720P, 1080P | 2-45s    |
+
+{/* model-capabilities:alibaba-video-t2v:end */}
 
 #### 图生视频（首帧）
 
+{/* model-capabilities:alibaba-video-i2v:start */}
+
 | 模型               | 音频     | 分辨率      | 时长     |
 | ------------------ | -------- | ----------- | -------- |
-| `wan2.6-i2v-flash` | 可选     | 720P, 1080P | 2-15s    |
 | `wan2.6-i2v`       | 是       | 720P, 1080P | 2-15s    |
+| `wan2.6-i2v-flash` | 可选     | 720P, 1080P | 2-15s    |
+
+{/* model-capabilities:alibaba-video-i2v:end */}
 
 #### 参考生视频
 
+{/* model-capabilities:alibaba-video-r2v:start */}
+
 | 模型                    | 音频     | 分辨率      | 时长                          |
 | ----------------------- | -------- | ----------- | ----------------------------- |
-| `wan2.6-r2v-flash`      | 可选     | 720P, 1080P | 2-10s                         |
 | `wan2.6-r2v`            | 是       | 720P, 1080P | 2-10s                         |
+| `wan2.6-r2v-flash`      | 可选     | 720P, 1080P | 2-10s                         |
 | `wan2.7-r2v`            | 是       | 720P, 1080P | 2-10s（含视频引用）、2-15s    |
 | `wan2.7-r2v-2026-06-12` | 是       | 720P, 1080P | 2-10s（含视频引用）、2-15s    |
+
+{/* model-capabilities:alibaba-video-r2v:end */}
 
 <Note>
   上表列出的是新加坡国际区域可用的模型。
@@ -634,4 +876,70 @@ const { video } = await generateVideo({
 
 ## 模型能力
 
+使用 `@ai-sdk/alibaba` 中的 `alibabaModelCapabilities(modelId)` 可以按端点分组查询某个模型
+声明的能力和提供商选项。
+
 完整的可用模型列表请参见 [Alibaba Cloud Model Studio 文档](https://www.alibabacloud.com/help/en/model-studio/models)。如有需要，你也可以将任何可用的提供商模型 ID 以字符串形式传入。
+
+## 语言模型能力
+
+{/* model-capabilities:alibaba-language:start */}
+
+{/* model-capabilities:alibaba-language:end */}
+
+## 视频能力参考
+
+{/* model-capabilities:alibaba-video-all:start */}
+
+| 模型                    | 文本输入   | 图像输入    | 首帧       | 尾帧       | 参考图像         | 参考视频        | 音频      | 宽高比       | 分辨率     | 时长      | FPS       | 随机种子  |
+| ----------------------- | ---------- | ----------- | ---------- | ---------- | ---------------- | --------------- | --------- | ------------ | ---------- | --------- | --------- | --------- |
+| `wan2.6-t2v`            | <Check />  | <Cross />   | <Cross />  | <Cross />  | <Cross />        | <Cross />       | <Check /> | <Cross />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+| `wan2.5-t2v-preview`    | <Check />  | <Cross />   | <Cross />  | <Cross />  | <Cross />        | <Cross />       | <Check /> | <Cross />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+| `wan2.7-t2v`            | <Check />  | <Cross />   | <Cross />  | <Cross />  | <Cross />        | <Cross />       | <Check /> | <Check />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+| `wan2.7-t2v-2026-06-12` | <Check />  | <Cross />   | <Cross />  | <Cross />  | <Cross />        | <Cross />       | <Check /> | <Check />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+| `wan2.6-i2v`            | <Check />  | <Check />   | <Check />  | <Cross />  | <Cross />        | <Cross />       | <Check /> | <Cross />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+| `wan2.6-i2v-flash`      | <Check />  | <Check />   | <Check />  | <Cross />  | <Cross />        | <Cross />       | <Check /> | <Cross />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+| `wan2.6-r2v`            | <Check />  | <Cross />   | <Cross />  | <Cross />  | <Check />        | <Check />       | <Check /> | <Cross />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+| `wan2.6-r2v-flash`      | <Check />  | <Cross />   | <Cross />  | <Cross />  | <Check />        | <Check />       | <Check /> | <Cross />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+| `wan2.7-r2v`            | <Check />  | <Cross />   | <Check />  | <Cross />  | <Check />        | <Check />       | <Check /> | <Check />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+| `wan2.7-r2v-2026-06-12` | <Check />  | <Cross />   | <Check />  | <Cross />  | <Check />        | <Check />       | <Check /> | <Check />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+| `wan3.0-video`          | <Check />  | <Check />   | <Check />  | <Check />  | <Check />        | <Check />       | <Check /> | <Check />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+| `happywan`              | <Check />  | <Check />   | <Check />  | <Check />  | <Check />        | <Check />       | <Check /> | <Check />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+| `happywan-prime`        | <Check />  | <Check />   | <Check />  | <Check />  | <Check />        | <Check />       | <Check /> | <Check />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+| `happywan-prime-us`     | <Check />  | <Check />   | <Check />  | <Check />  | <Check />        | <Check />       | <Check /> | <Check />    | <Check />  | <Check /> | <Cross /> | <Check /> |
+
+{/* model-capabilities:alibaba-video-all:end */}
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:alibaba-provider-options:start */}
+
+| 操作      | 选项                 | 描述                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| --------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| language  | `enableThinking`     | 为受支持的模型启用思考/推理模式。启用后，模型会在响应之前生成推理内容。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| language  | `thinkingBudget`     | 可生成的推理 token 的最大数量。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| language  | `reasoningEffort`    | 推理力度级别，按给定值以 `reasoning_effort` 发送：`none`、`minimal`、`low`、`medium`、`high`、`xhigh` 或 `max`。某些模型会拒绝不支持的取值，某些模型会将它与 `thinkingBudget` 一起拒绝。`none` 会在可以关闭思考的模型上禁用思考。                                                                                                                                                                                                                                                                                                                                                  |
+| language  | `promptCacheOptions` | 请求级提示词缓存设置，以 `prompt_cache_options` 发送。`mode: implicit` 会在输入末尾放置一个自动缓存断点；`mode: explicit` 只在 `cacheControl` 断点处缓存。`ttl`（`5m` 或 `1h`，默认 `5m`）作用于请求中的每个断点。                                                                                                                                                                                                                                                                                                                                                                |
+| language  | `preserveThinking`   | 是否保留之前助手消息中的推理内容。启用后，历史推理内容会以 `reasoning_content` 单独发送，并且 Alibaba 接收到 `preserve_thinking: true`。对于支持保留思考的模型，默认为 `true`；设为 `false` 可选择退出。                                                                                                                                                                                                                                                                                                                                                                           |
+| language  | `parallelToolCalls`  | 是否在工具使用期间启用并行函数调用。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| embedding | `textType`           | 在非对称检索任务中区分查询文本与文档文本。默认为 `document`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| embedding | `dimension`          | 输出嵌入向量的维度。默认为 1024。`text-embedding-v4` 还支持 1536 和 2048 维。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| embedding | `outputType`         | 输出向量类型。默认为 `dense`。AI SDK 嵌入接口要求稠密的数字数组，因此不支持仅稀疏的输出。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| video     | `negativePrompt`     | 负向提示词，用于指定要避免的内容（最多 500 个字符）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| video     | `audioUrl`           | 用于音视频同步的音频文件 URL（WAV/MP3，3-30 秒，最大 15MB）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| video     | `promptExtend`       | 启用提示词扩展/改写以获得更好的生成效果。默认为 true。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| video     | `shotType`           | 镜头类型：'single' 为单镜头，'multi' 为多镜头叙事（wan2.6 及更早模型；wan2.7 模型在提示词中描述镜头结构）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| video     | `watermark`          | 是否为生成的视频添加水印。默认为 false。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| video     | `audio`              | 启用音频生成（wan2.6 的 I2V/R2V 和 wan3 模型；wan2.7 模型总是生成音频）。wan3 上默认为 true。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| video     | `referenceUrls`      | 参考生视频模式（wan2.6 模型）的参考 URL。图像（0-5）和/或视频（0-3）的 URL 数组，总计最多 5 个。在提示词中使用角色标识符（character1、character2）来引用它们。                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| video     | `media`              | 显式媒体数组（wan2.7 和 wan3 模型）。覆盖从 `inputReferences` 和 `frameImages` 的自动映射。在提示词中使用 `Image 1`、`Video 1` 等来引用媒体项（图像、视频和音频分别计数，按数组顺序排列）。`reference_audio`、`file` 和 `link` 仅限 wan3。`file` 和 `link` 没有顶层调用选项，因此只能在这里传入；音频引用也可以通过带 `audio/*` 媒体类型的 `inputReferences` 传入。wan3 还会拒绝将 `reference_*`/`file`/`link` 与 `first_frame`/`last_frame` 混用。 |
+| video     | `ratio`              | 宽高比（wan2.7 文生视频和参考生视频模型，以及所有 wan3 生成）。`adaptive` 和 `21:9` 仅限 wan3，`adaptive` 是其默认值。                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| video     | `referenceTaskType`  | wan3 模型（如 HappyWan）的任务类型。`auto`（默认值）从媒体推断任务。`edit` 修改输入视频，需要 `ratio: 'adaptive'` 和 `duration: -1`。`extend` 续写输入视频，需要 `ratio: 'adaptive'`。文生视频和图生视频请求必须使用 `auto`。                                                                                                                                                                                                                                                                                      |
+| video     | `returnLastFrame`    | 以 JPEG 返回生成视频的最后一帧（wan3 模型，如 HappyWan）。其 URL 通过 `providerMetadata.alibaba.lastFrameUrl` 返回。默认为 false。                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| video     | `outputFormat`       | wan3 模型（如 HappyWan）的输出容器格式。默认为 `mp4`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| video     | `pollIntervalMs`     | 轮询间隔（毫秒）。默认为 5000（5 秒）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| video     | `pollTimeoutMs`      | 视频生成的最大等待时间（毫秒）。默认为 600000（10 分钟）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+
+{/* model-capabilities:alibaba-provider-options:end */}

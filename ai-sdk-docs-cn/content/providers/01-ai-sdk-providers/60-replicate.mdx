@@ -1,18 +1,61 @@
 ---
 title: Replicate
-description: 了解如何在 AI SDK 中使用 Replicate 的模型。
+description: 了解如何通过 AI Gateway 和直连提供商使用 Replicate。
 ---
 
 # Replicate 提供商
 
 [Replicate](https://replicate.com/) 是一个运行开源 AI 模型的平台。
 它是运行图像生成模型的热门选择。
+对于下方展示的共享模型，请使用 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（由 Gateway 支持的提供商提供服务），或使用 `@ai-sdk/replicate` 将请求直接发送到 Replicate。Gateway 目前不会将请求路由到 Replicate。
 
-## 安装
+```ts provider="replicate" model="bfl/flux-2-pro"
+import { generateImage } from 'ai';
+__PROVIDER_IMPORT__;
 
-Replicate 提供商包含在 `@ai-sdk/replicate` 模块中，可以通过以下方式安装：
+const { image } = await generateImage({
+  model: __IMAGE_MODEL__,
+  prompt: 'A sunlit mountain village in watercolor.',
+});
 
-<InstallPackages packages="@ai-sdk/replicate" />
+console.log(image.base64);
+```
+
+## 使用 AI Gateway
+
+AI SDK 对模型字符串默认使用 AI Gateway。Gateway 通过单个 API 密钥提供对跨提供商模型的访问，并附带用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+当前的 [Gateway 提供商列表](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options#available-providers)并未将 Replicate 列为推理提供商。Gateway 标签页调用的模型也可以从 Replicate 获取，但 Gateway 会通过其支持的推理提供商来路由这些请求，不会把请求发送到 Replicate。如需调用 Replicate，请使用直连标签页；不要把 `providerOptions.gateway.order` 设置为不受支持的提供商 slug。
+
+## 使用 `@ai-sdk/replicate`
+
+如需直接访问 Replicate，请安装 `ai` 和 `@ai-sdk/replicate`：
+
+<InstallPackages packages="ai @ai-sdk/replicate" />
+
+在 `REPLICATE_API_TOKEN` 环境变量中设置你的 Replicate API 凭据：
+
+```bash
+export REPLICATE_API_TOKEN=your_api_key_here
+```
+
+使用 `@ai-sdk/replicate` 可以通过你的 Replicate 账户进行身份验证，并直接调用其平台 API。上文的 Gateway 方式则改用受支持的推理提供商。
+
+<Note>
+  以下各节介绍直连的 `@ai-sdk/replicate` 提供商，包括其模型工厂方法和设置。
+  Gateway 的模型与功能可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -40,7 +83,9 @@ const replicate = createReplicate({
   为 API 调用使用不同的 URL 前缀，例如使用代理服务器。
   默认前缀为 `https://api.replicate.com/v1`。
 
-- **apiToken** _string_
+- **apiToken** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  传入一个函数以在每次请求前解析凭据，包括密钥轮换时。该函数可以返回字符串或 promise。凭据的缓存与刷新由该函数自行管理。
 
   通过 `Authorization` 请求头发送的 API token。默认取
   `REPLICATE_API_TOKEN` 环境变量。
@@ -52,6 +97,10 @@ const replicate = createReplicate({
 - **fetch** _(input: RequestInfo, init?: RequestInit) => Promise&lt;Response&gt;_
 
   自定义 [fetch](https://developer.mozilla.org/en-US/docs/Web/API/fetch) 实现。
+
+## 模型能力
+
+可以使用 `@ai-sdk/replicate` 中的 `replicateModelCapabilities(modelId)` 按端点分组查询某个模型声明的能力和提供商选项。
 
 ## 图像模型
 
@@ -266,3 +315,69 @@ const { images } = await generateImage({
 - **strength** _number (0-1)_ - img2img 的变换强度。值越低，保留的原图内容越多。
 
 更多细节请参见 [Replicate 模型页面](https://replicate.com/explore)。
+
+### 取消
+
+预测（prediction）在达到终态之前，会在 Replicate 上持续运行并持续计费。当图像生成调用在其预测已创建之后被放弃时，提供商将停止等待，并尽力向 `POST /predictions/{prediction_id}/cancel` 发送取消请求：
+
+- 调用在轮询期间通过 `abortSignal` 中止，或
+- 轮询因达到 `maxPollAttempts` 而放弃。
+
+取消仅适用于提供商轮询结果期间，也就是创建请求返回之后。在最初的创建请求期间不会尝试取消，因为此时还没有预测 ID。取消 URL 基于配置的 `baseURL` 构建（绝不基于预测响应），并且该请求只携带提供商配置的请求头。它不会被重试，不会收到中止信号，失败也会被忽略，因此绝不会取代中止或超时错误。
+
+## 图像模型能力
+
+{/* model-capabilities:replicate-image:start */}
+
+| 模型                              | 尺寸                                       | 图像编辑   | 遮罩输入   | 单次调用最大图像数 |
+| --------------------------------- | ------------------------------------------ | ---------- | ---------- | ------------------ |
+| `black-forest-labs/flux-fill-pro` | 可接受的尺寸或宽高比取决于模型和操作。     | <Check />  | <Check />  | 1                  |
+| `black-forest-labs/flux-fill-dev` | 可接受的尺寸或宽高比取决于模型和操作。     | <Check />  | <Check />  | 1                  |
+| `black-forest-labs/flux-2-pro`    | 可接受的尺寸或宽高比取决于模型和操作。     | <Check />  | <Cross />  | 8                  |
+| `black-forest-labs/flux-2-dev`    | 可接受的尺寸或宽高比取决于模型和操作。     | <Check />  | <Cross />  | 8                  |
+
+{/* model-capabilities:replicate-image:end */}
+
+## 视频模型能力
+
+{/* model-capabilities:replicate-video:start */}
+
+| 模型                                                                                                   | 图像输入                   | 首帧       | 末帧       | 参考图像   | 参考视频   | 音频       | 宽高比                     | 分辨率                     | 时长                       | FPS                        | 种子                       |
+| ------------------------------------------------------------------------------------------------------ | -------------------------- | ---------- | ---------- | ---------- | ---------- | ---------- | -------------------------- | -------------------------- | -------------------------- | -------------------------- | -------------------------- |
+| `minimax/video-01`                                                                                     | 条件性：由所选模型支持。   | <Cross />  | <Cross />  | <Cross />  | <Cross />  | <Cross />  | 条件性：由所选模型支持。   | 条件性：由所选模型支持。   | 条件性：由所选模型支持。   | 条件性：由所选模型支持。   | 条件性：由所选模型支持。   |
+| `minimax/video-01:6c1e4171-288a-4ca2-a738-894f0e87699d`                                                | 条件性：由所选模型支持。   | <Cross />  | <Cross />  | <Cross />  | <Cross />  | <Cross />  | 条件性：由所选模型支持。   | 条件性：由所选模型支持。   | 条件性：由所选模型支持。   | 条件性：由所选模型支持。   | 条件性：由所选模型支持。   |
+| `stability-ai/stable-video-diffusion:3f0457e4619daac51203dedb472816fd4af51f3149fa7a9e0b5ffcf1b8172438` | 条件性：由所选模型支持。   | <Cross />  | <Cross />  | <Cross />  | <Cross />  | <Cross />  | 条件性：由所选模型支持。   | 条件性：由所选模型支持。   | 条件性：由所选模型支持。   | 条件性：由所选模型支持。   | 条件性：由所选模型支持。   |
+
+{/* model-capabilities:replicate-video:end */}
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:replicate-provider-options:start */}
+
+| 操作      | 选项                   | 说明                                                                                                                                                                                                                                                                |
+| --------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| image     | `maxWaitTimeInSeconds` | 同步模式下等待预测完成的最长时间（秒）。默认情况下，Replicate 使用 60 秒超时的同步模式。- 未指定时：使用默认的 60 秒同步等待（`prefer: wait`）- 设为正数时：使用该时长（`prefer: wait=N`）                                                                           |
+| image     | `pollIntervalMillis`   | 预测未在同步等待时长内完成时，轮询尝试之间的间隔（毫秒）。默认为 500 毫秒。                                                                                                                                                                                          |
+| image     | `maxPollAttempts`      | 放弃前的最大轮询次数。默认为 240 次。                                                                                                                                                                                                                                |
+| image     | `guidance_scale`       | 免分类器引导（classifier-free guidance）的引导强度。值越高，输出与提示词越贴合。                                                                                                                                                                                     |
+| image     | `num_inference_steps`  | 去噪步数。步数越多 = 质量越高但速度越慢。                                                                                                                                                                                                                            |
+| image     | `negative_prompt`      | 用于指导生成中要避免什么的负向提示词。                                                                                                                                                                                                                               |
+| image     | `output_format`        | 输出图像格式。                                                                                                                                                                                                                                                       |
+| image     | `output_quality`       | 输出图像质量（1-100）。仅适用于 jpg 和 webp。                                                                                                                                                                                                                        |
+| image     | `strength`             | img2img 的变换强度（0-1）。值越低，保留的原图内容越多。                                                                                                                                                                                                              |
+| video     | `pollIntervalMs`       | pollIntervalMs                                                                                                                                                                                                                                                       |
+| video     | `pollTimeoutMs`        | pollTimeoutMs                                                                                                                                                                                                                                                        |
+| video     | `maxWaitTimeInSeconds` | 同步模式下等待预测完成的最长时间（秒）。默认情况下，Replicate 使用 60 秒超时的同步模式。- 未指定时：使用默认的 60 秒同步等待（`prefer: wait`）- 设为正数时：使用该时长（`prefer: wait=N`）                                                                           |
+| video     | `guidance_scale`       | 免分类器引导（classifier-free guidance）的引导强度。值越高，输出与提示词越贴合。                                                                                                                                                                                     |
+| video     | `num_inference_steps`  | 去噪步数。步数越多 = 质量越高但速度越慢。                                                                                                                                                                                                                            |
+| video     | `motion_bucket_id`     | motion_bucket_id                                                                                                                                                                                                                                                     |
+| video     | `cond_aug`             | cond_aug                                                                                                                                                                                                                                                             |
+| video     | `decoding_t`           | decoding_t                                                                                                                                                                                                                                                           |
+| video     | `video_length`         | video_length                                                                                                                                                                                                                                                         |
+| video     | `sizing_strategy`      | sizing_strategy                                                                                                                                                                                                                                                      |
+| video     | `frames_per_second`    | frames_per_second                                                                                                                                                                                                                                                    |
+| video     | `prompt_optimizer`     | prompt_optimizer                                                                                                                                                                                                                                                     |
+
+{/* model-capabilities:replicate-provider-options:end */}

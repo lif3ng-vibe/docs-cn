@@ -1,19 +1,62 @@
 ---
 title: DeepSeek
-description: 了解如何在 AI SDK 中使用 DeepSeek 的模型。
+description: 了解如何通过 AI Gateway 和直连提供商使用 DeepSeek。
 ---
 
 # DeepSeek 提供商
 
 [DeepSeek](https://www.deepseek.com) 提供商通过 DeepSeek API 提供对强大语言模型的访问。
+你也可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 DeepSeek 模型，或通过 `@ai-sdk/deepseek` 直接连接。
+
+```ts provider="deepseek" model="deepseek/deepseek-v4-flash"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
+
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
+
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+AI SDK 对模型字符串默认使用 AI Gateway。Gateway 通过单个 API 密钥提供对跨提供商模型的访问，并附带用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+Gateway 特性与提供商选项的支持情况取决于模型以及处理请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/deepseek`
+
+如需直接访问 DeepSeek，请安装 `ai` 和 `@ai-sdk/deepseek`：
+
+<InstallPackages packages="ai @ai-sdk/deepseek" />
+
+在 `DEEPSEEK_API_KEY` 环境变量中设置你的 DeepSeek API 凭据：
+
+```bash
+export DEEPSEEK_API_KEY=your_api_key_here
+```
+
+AI Gateway 并未暴露 `@ai-sdk/deepseek` 中的所有 API。若需提供商专属 API 或自定义连接设置，请使用直连提供商。
+
+<Note>
+  以下各节介绍直连的 `@ai-sdk/deepseek` 提供商，包括其模型工厂方法和设置。
+  Gateway 的模型与功能可用性可能有所不同。
+</Note>
 
 API 密钥可以从 [DeepSeek 平台](https://platform.deepseek.com/api_keys)获取。
-
-## 安装
-
-DeepSeek 提供商包含在 `@ai-sdk/deepseek` 模块中，可以通过以下方式安装：
-
-<InstallPackages packages="@ai-sdk/deepseek" />
 
 ## 提供商实例
 
@@ -40,10 +83,12 @@ const deepSeek = createDeepSeek({
   为 API 调用使用不同的 URL 前缀。
   默认前缀为 `https://api.deepseek.com`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
   通过 `Authorization` 请求头发送的 API 密钥。默认取
   `DEEPSEEK_API_KEY` 环境变量。
+
+  函数会在每次请求前被调用，并可以返回一个 promise。可以用它来提供刷新后的凭据；promise 值每次都会解析为同一个密钥。
 
 - **headers** _Record&lt;string,string&gt;_
 
@@ -105,9 +150,7 @@ DeepSeek 模型支持以下可选提供商选项：
 
 - `reasoningEffort` _'low' | 'high' | 'max'_
 
-  可选。控制 DeepSeek V4 推理模型的思考力度。使用顶层 `reasoning` 设置时，
-  `minimal` 会以 `low` 发送，`medium` 会以 `high` 发送，`xhigh` 会以 `max`
-  发送，`max` 则直接发送。每当请求值被映射时都会返回兼容性警告。
+  可选。控制 DeepSeek V4 推理模型的思考力度。
 
 为了向后兼容，运行时提供的旧版提供商选项也会被映射到文档定义的取值：
 `thinking.type: 'adaptive'` 变为 `'enabled'`，`reasoningEffort: 'medium'`
@@ -476,7 +519,102 @@ DeepSeek 文件上传支持 JPEG（`.jpg` 和 `.jpeg`）、PNG、GIF 和 WebP
 `application/octet-stream`），会回退使用受支持的文件名
 扩展名。即使声明媒体类型或文件名表明是受支持的图像格式，可识别的非图像内容也会被拒绝。
 
+## Responses API
+
+你可以通过 `.responses()` 工厂方法使用 DeepSeek 的 [Responses API](https://api-docs.deepseek.com/guides/responses_api)。它支持 `deepseek-flash` 和 `deepseek-v4-pro`、JSON schema 结构化输出、`toolChoice` 模式，以及 DeepSeek 的服务端网络搜索。
+
+```ts
+import { deepSeek } from '@ai-sdk/deepseek';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: deepSeek.responses('deepseek-v4-pro'),
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
+```
+
+Responses API 是无状态的。提供商会在每次请求中发送完整的对话历史，包括推理内容和之前的网络搜索调用。
+
+Responses 模型支持以下可选提供商选项：
+
+- `thinking` _object_
+
+  可选。将 `type` 设置为 `'disabled'` 可关闭思考模式（以 `reasoning.effort: 'none'` 发送）。
+
+- `reasoningEffort` _'low' | 'high' | 'max'_
+
+  可选。在思考模式启用时控制思考力度。顶层 `reasoning` 设置也会被映射到这些取值。
+
+- `topLogprobs` _number_
+
+  可选。在每个 token 位置于 `providerMetadata.deepseek.logprobs` 中返回指定数量的最可能 token。接受 `0` 到 `20` 的取值。
+
+- `userId` _string_
+
+  可选。一个不透明的终端用户标识符，以 `user` 发送。该值必须匹配 `^[a-zA-Z0-9_-]+$`，且最多包含 512 个字符。
+
+```ts
+import {
+  deepSeek,
+  type DeepSeekLanguageModelResponsesOptions,
+} from '@ai-sdk/deepseek';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: deepSeek.responses('deepseek-v4-pro'),
+  prompt: 'How many "r"s are in the word "strawberry"?',
+  providerOptions: {
+    deepseek: {
+      reasoningEffort: 'high',
+    } satisfies DeepSeekLanguageModelResponsesOptions,
+  },
+});
+```
+
+Responses API 不支持 `stopSequences`、`frequencyPenalty`、`presencePenalty`、`topK`、`seed` 以及严格函数工具。提供商会将其省略并返回不支持警告。
+
+在思考模式启用时（这是默认状态），DeepSeek 会拒绝 `toolChoice: 'required'` 和强制工具选择。如需使用它们，请将 `thinking.type` 设置为 `'disabled'`。`'auto'` 和 `'none'` 在两种模式下均可使用。
+
+### 网络搜索
+
+DeepSeek 可以在生成响应的同时在服务端搜索网页并读取页面。将 `webSearch` 工具添加到 `deepseek-v4-pro` Responses 模型。DeepSeek 会在 `deepseek-flash` 上忽略该工具。
+
+```ts
+import { deepSeek } from '@ai-sdk/deepseek';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: deepSeek.responses('deepseek-v4-pro'),
+  prompt: 'What is the official Python website?',
+  tools: {
+    web_search: deepSeek.tools.webSearch(),
+  },
+});
+
+console.log(result.text);
+console.log(result.providerMetadata?.deepseek?.serverToolUse);
+// { toolSearch: 1, toolFetch: 0 }
+```
+
+每次服务端搜索都会作为一次由提供商执行的 `web_search` 工具调用和工具结果返回。原始的 DeepSeek `web_search_call` 条目会保留在工具调用的提供商元数据中，因此会在后续轮次中回传，DeepSeek 从而可以恢复其搜索结果。
+
+DeepSeek 按操作对成功的搜索和页面读取计费。计数通过 `providerMetadata.deepseek.serverToolUse`（`toolSearch` 与 `toolFetch`）以及 `usage.raw.server_tool_use` 返回。费率请参见 [DeepSeek 定价](https://api-docs.deepseek.com/quick_start/pricing)。
+
+### Responses 提供商元数据
+
+Responses 模型会在 `providerMetadata.deepseek` 中返回以下字段：
+
+- `responseId`：DeepSeek 响应 ID
+- `serverToolUse`：成功的服务端网络搜索（`toolSearch`）和页面读取（`toolFetch`），仅在发生时返回
+- `logprobs`：token 对数概率，在设置 `topLogprobs` 时返回
+
+推理部分会在 `providerMetadata.deepseek.itemId` 中包含 DeepSeek 推理条目 ID。
+
 ## 模型能力
+
+可以使用 `@ai-sdk/deepseek` 中的 `deepSeekModelCapabilities(modelId)` 按端点分组查询某个模型声明的能力和提供商选项。
+
+{/* model-capabilities:deepseek-language:start */}
 
 | 模型                           | 文本生成        | 对象生成          | 图像输入    | 工具使用   | 工具流式       |
 | ------------------------------ | --------------- | ----------------- | ----------- | ---------- | -------------- |
@@ -484,6 +622,8 @@ DeepSeek 文件上传支持 JPEG（`.jpg` 和 `.jpeg`）、PNG、GIF 和 WebP
 | `deepseek-v4-flash`            | <Check />       | <Check />         | <Cross />   | <Check />  | <Check />      |
 | `deepseek-v4-pro`              | <Check />       | <Check />         | <Cross />   | <Check />  | <Check />      |
 | `deepseek-v4-flash-vision-exp` | <Check />       | <Check />         | <Check />   | <Check />  | <Check />      |
+
+{/* model-capabilities:deepseek-language:end */}
 
 <Note>
   完整的可用模型列表请参见 [DeepSeek

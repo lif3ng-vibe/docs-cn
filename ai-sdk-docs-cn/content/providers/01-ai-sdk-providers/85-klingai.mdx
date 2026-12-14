@@ -1,17 +1,65 @@
 ---
 title: Kling AI
-description: 了解如何在 AI SDK 中使用 Kling AI 提供商。
+description: 了解如何结合 AI Gateway 与直接提供商使用 Kling AI。
 ---
 
 # Kling AI 提供商
 
 [Kling AI](https://klingai.com/) 提供商支持 Kling AI 的视频生成模型，包括文生视频、图生视频、运动控制与多镜头视频生成。
+你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 Kling AI 模型，也可以使用 `@ai-sdk/klingai` 直接连接。
 
-## 安装
+```ts provider="klingai" model="klingai/kling-v3.0-t2v"
+import { experimental_generateVideo as generateVideo } from 'ai';
+__PROVIDER_IMPORT__;
+import { writeFile } from 'node:fs/promises';
 
-Kling AI 提供商可通过 `@ai-sdk/klingai` 模块获取，可以通过以下方式安装：
+const { video } = await generateVideo({
+  model: __VIDEO_MODEL__,
+  prompt: 'A paper boat drifting across a calm lake at sunrise.',
+  duration: 5,
+  aspectRatio: '16:9',
+});
 
-<InstallPackages packages="@ai-sdk/klingai" />
+await writeFile('video.mp4', video.uint8Array);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+Gateway 的特性与提供商选项支持取决于具体模型以及服务该请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/klingai`
+
+要直接访问 Kling AI，请安装 `ai` 和 `@ai-sdk/klingai`：
+
+<InstallPackages packages="ai @ai-sdk/klingai" />
+
+设置你的 Kling AI API 密钥：
+
+```bash
+export KLINGAI_API_KEY=your_api_key_here
+```
+
+旧版的访问密钥/私有密钥身份验证在[提供商实例](#provider-instance)中有说明。
+
+AI Gateway 并不暴露 `@ai-sdk/klingai` 中的每一个 API。需要提供商专属 API 或自定义连接设置时，请使用直接提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/klingai` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -33,7 +81,9 @@ const klingai = createKlingAI({
 
 你可以使用以下可选设置来自定义 Kling AI 提供商实例：
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  传入一个函数，在每个请求之前解析凭据，包括密钥轮换时。该函数可以返回字符串，也可以返回 promise。凭据的缓存与刷新由该函数自行管理。
 
   Kling AI API 密钥。默认取 `KLINGAI_API_KEY` 环境变量。可在 [Kling AI 开发者控制台](https://kling.ai/dev/api-key)中创建。
 
@@ -63,13 +113,20 @@ Kling AI 支持两种身份验证方案：
 
 - **API 密钥**（推荐）。以 bearer token 形式发送的单个密钥。在 [Kling AI 开发者控制台](https://kling.ai/dev/api-key)中创建，设置为 `KLINGAI_API_KEY`，或通过 `apiKey` 设置传入。
 - **访问密钥 / 私有密钥**（旧版）。提供商用于为每个请求签署短时效 JWT 的密钥对。设置 `KLINGAI_ACCESS_KEY` 与 `KLINGAI_SECRET_KEY`，或传入 `accessKey` 与 `secretKey` 设置。
+  仅支持旧版 Kling v1–v3 视频模型；Kling 4.0+ 视频模型（`kling-4.0`、`kling-4.0-flash`）与 Kling Image 4.0（`kling-image-4.0`）需要 API 密钥（`apiKey` 或 `KLINGAI_API_KEY`）。
 
 凭据按以下顺序解析，显式设置优先于环境变量：
 
 1. `apiKey` 设置
-2. `accessKey` 与 `secretKey` 设置
+2. `accessKey` 与 `secretKey` 设置（对 Kling 4.0+ 视频与图像模型跳过此项）
 3. `KLINGAI_API_KEY` 环境变量
-4. `KLINGAI_ACCESS_KEY` 与 `KLINGAI_SECRET_KEY` 环境变量
+4. `KLINGAI_ACCESS_KEY` 与 `KLINGAI_SECRET_KEY` 环境变量（对 Kling 4.0+ 视频与图像模型跳过此项）
+
+这意味着，一个同时配置了 `accessKey` / `secretKey` 并在环境中设置 `KLINGAI_API_KEY` 的单一提供商实例，可以用 AK/SK 服务旧版 v1–v3 模型，用 API 密钥服务 Kling 4.0+ 模型。
+
+## 模型能力
+
+可以使用 `@ai-sdk/klingai` 中的 `klingaiModelCapabilities(modelId)` 查询某个模型所声明的能力与提供商选项，按端点分组。
 
 ## 视频模型
 
@@ -81,6 +138,27 @@ Kling AI 支持两种身份验证方案：
 <Note>
   并非所有选项都被所有模型版本与模式组合支持。各模型的兼容性详情参见 [KlingAI 能力地图](https://app.klingai.com/global/dev/document-api/apiReference/model/skillsMap)。
 </Note>
+
+### 统一视频生成（Kling 4.0+）
+
+Kling 4.0（`kling-4.0`）与 Kling 4.0 Flash（`kling-4.0-flash`）会根据所提供的输入，在文生视频、图生视频与 Omni 多参考端点之间自动路由（包括顶层 `aspectRatio: 'adaptive'`——它会路由到 Omni，并让模型从提示词或媒体中推断宽高比）：
+
+```ts
+import { klingai } from '@ai-sdk/klingai';
+import { experimental_generateVideo as generateVideo } from 'ai';
+
+const { video } = await generateVideo({
+  model: klingai.video('kling-4.0'),
+  prompt: 'A quiet rainstorm over a neon-lit alley at dusk.',
+  aspectRatio: 'adaptive',
+  duration: 5,
+  providerOptions: {
+    klingai: {
+      resolution: '1080p',
+    },
+  },
+});
+```
 
 ### 文生视频
 
@@ -327,38 +405,148 @@ KlingAI 会发送进度通知（`task_status: 'submitted'` 或 `'processing'`）
 
 ### 视频模型能力
 
+#### Kling 4.0
+
+{/* model-capabilities:klingai-v4:start */}
+
+| 模型              | 说明                                                                                    | 图像输入   | 首帧      | 尾帧      | 参考图像   | 参考视频   | 音频                                 | 宽高比     | 分辨率               | 时长      | FPS       | 随机种子  |
+| ----------------- | --------------------------------------------------------------------------------------- | ---------- | --------- | --------- | ---------- | ---------- | ------------------------------------ | ---------- | -------------------- | --------- | --------- | --------- |
+| `kling-4.0`       | Kling 4.0 统一文生视频、多关键帧图生视频与 Omni 多参考视频（720p/1080p/4K，3-30 秒，原生音频） | <Check />  | <Check /> | <Check /> | <Check />  | <Check />  | 条件性：始终原生生成音频；不支持关闭。 | <Check />  | <Check />            | <Check /> | <Cross /> | <Cross /> |
+| `kling-4.0-flash` | Kling 4.0 Flash 快速文生视频、首帧图生视频与 Omni 多参考视频（720p，3-20 秒，原生音频）  | <Check />  | <Check /> | <Cross /> | <Check />  | <Check />  | 条件性：始终原生生成音频；不支持关闭。 | <Check />  | 条件性：仅 720p。     | <Check /> | <Cross /> | <Cross /> |
+
+{/* model-capabilities:klingai-v4:end */}
+
 #### 文生视频
 
-| 模型                    | 说明                                                  |
-| ----------------------- | ----------------------------------------------------- |
-| `kling-v3.0-t2v`        | 最新 v3.0，多镜头、声音控制、音频（3-15 秒）          |
-| `kling-v2.6-t2v`        | V2.6，pro 模式支持音频                                |
-| `kling-v2.5-turbo-t2v`  | 为速度优化，支持 std 与 pro                           |
-| `kling-v2.1-master-t2v` | 高质量生成，仅 pro                                    |
-| `kling-v2-master-t2v`   | 大师级质量生成                                        |
-| `kling-v1.6-t2v`        | V1.6 生成，支持 std 与 pro                            |
-| `kling-v1-t2v`          | 初代 V1 模型，支持镜头控制（std）                     |
+{/* model-capabilities:klingai-t2v:start */}
+
+| 模型                    | 说明                                                  | 图像输入   | 首帧      | 尾帧      | 参考图像   | 参考视频   | 音频                                 | 宽高比     | 分辨率     | 时长      | FPS       | 随机种子  |
+| ----------------------- | ----------------------------------------------------- | ---------- | --------- | --------- | ---------- | ---------- | ------------------------------------ | ---------- | ---------- | --------- | --------- | --------- |
+| `kling-v1-t2v`          | 初代 V1 模型，支持镜头控制（std）                     | <Cross />  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | <Check />  | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v1.6-t2v`        | V1.6 生成，支持 std 与 pro                            | <Cross />  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | <Check />  | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v2-master-t2v`   | 大师级质量生成                                        | <Cross />  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | <Check />  | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v2.1-master-t2v` | 高质量生成，仅 pro                                    | <Cross />  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | <Check />  | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v2.5-turbo-t2v`  | 为速度优化，支持 std 与 pro                           | <Cross />  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | <Check />  | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v2.6-t2v`        | V2.6，pro 模式支持音频                                | <Cross />  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | <Check />  | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v3.0-t2v`        | 最新 v3.0，多镜头、声音控制、音频（3-15 秒）          | <Cross />  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | <Check />  | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+
+{/* model-capabilities:klingai-t2v:end */}
 
 #### 图生视频
 
-| 模型                    | 说明                                                          |
-| ----------------------- | ------------------------------------------------------------- |
-| `kling-v3.0-i2v`        | 最新 v3.0，多镜头、元素/声音控制、音频（3-15 秒）             |
-| `kling-v2.6-i2v`        | V2.6，pro 模式支持音频与尾帧                                  |
-| `kling-v2.5-turbo-i2v`  | 为速度优化，pro 模式支持尾帧                                  |
-| `kling-v2.1-master-i2v` | 高质量生成，仅 pro                                            |
-| `kling-v2.1-i2v`        | V2.1 生成，pro 模式支持尾帧                                   |
-| `kling-v2-master-i2v`   | 大师级质量生成                                                |
-| `kling-v1.6-i2v`        | V1.6 生成，pro 模式支持尾帧                                   |
-| `kling-v1.5-i2v`        | V1.5 生成，pro 模式支持尾帧与运动笔刷                         |
-| `kling-v1-i2v`          | 初代 V1 模型，std/pro 模式支持尾帧与运动笔刷                  |
+{/* model-capabilities:klingai-i2v:start */}
+
+| 模型                    | 说明                                                          | 图像输入   | 首帧      | 尾帧                                             | 参考图像   | 参考视频   | 音频                                    | 宽高比                                         | 分辨率     | 时长      | FPS       | 随机种子  |
+| ----------------------- | ------------------------------------------------------------- | ---------- | --------- | ------------------------------------------------ | ---------- | ---------- | --------------------------------------- | ---------------------------------------------- | ---------- | --------- | --------- | --------- |
+| `kling-v1-i2v`          | 初代 V1 模型，std/pro 模式支持尾帧与运动笔刷                  | <Check />  | <Check /> | 条件性：需要支持尾帧的模型与 API 模式。           | <Check />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | 条件性：支持多图生视频请求。                    | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v1.5-i2v`        | V1.5 生成，pro 模式支持尾帧与运动笔刷                         | <Check />  | <Check /> | 条件性：需要支持尾帧的模型与 API 模式。           | <Check />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | 条件性：支持多图生视频请求。                    | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v1.6-i2v`        | V1.6 生成，pro 模式支持尾帧                                   | <Check />  | <Check /> | 条件性：需要支持尾帧的模型与 API 模式。           | <Check />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | 条件性：支持多图生视频请求。                    | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v2-master-i2v`   | 大师级质量生成                                                | <Check />  | <Check /> | 条件性：需要支持尾帧的模型与 API 模式。           | <Check />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | 条件性：支持多图生视频请求。                    | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v2.1-i2v`        | V2.1 生成，pro 模式支持尾帧                                   | <Check />  | <Check /> | 条件性：需要支持尾帧的模型与 API 模式。           | <Check />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | 条件性：支持多图生视频请求。                    | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v2.1-master-i2v` | 高质量生成，仅 pro                                            | <Check />  | <Check /> | 条件性：需要支持尾帧的模型与 API 模式。           | <Check />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | 条件性：支持多图生视频请求。                    | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v2.5-turbo-i2v`  | 为速度优化，pro 模式支持尾帧                                  | <Check />  | <Check /> | 条件性：需要支持尾帧的模型与 API 模式。           | <Check />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | 条件性：支持多图生视频请求。                    | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v2.6-i2v`        | V2.6，pro 模式支持音频与尾帧                                  | <Check />  | <Check /> | 条件性：需要支持尾帧的模型与 API 模式。           | <Check />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | 条件性：支持多图生视频请求。                    | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+| `kling-v3.0-i2v`        | 最新 v3.0，多镜头、元素/声音控制、音频（3-15 秒）             | <Check />  | <Check /> | 条件性：需要支持尾帧的模型与 API 模式。           | <Check />  | <Cross />  | 条件性：需要支持声音的模型与 API 模式。 | 条件性：支持多图生视频请求。                    | <Cross />  | <Check /> | <Cross /> | <Cross /> |
+
+{/* model-capabilities:klingai-i2v:end */}
 
 #### 运动控制
 
-| 模型                        | 说明                                                         |
-| --------------------------- | ------------------------------------------------------------ |
-| `kling-v3.0-motion-control` | 最新 v3.0，通过元素绑定增强面部一致性                        |
-| `kling-v2.6-motion-control` | 将参考视频中的动作迁移到角色图像                             |
+{/* model-capabilities:klingai-motion-control:start */}
+
+| 模型                        | 说明                                                         | 图像输入   | 首帧      | 尾帧      | 参考图像   | 参考视频   | 音频      | 宽高比     | 分辨率     | 时长      | FPS       | 随机种子  |
+| --------------------------- | ------------------------------------------------------------ | ---------- | --------- | --------- | ---------- | ---------- | --------- | ---------- | ---------- | --------- | --------- | --------- |
+| `kling-v2.6-motion-control` | 将参考视频中的动作迁移到角色图像                             | <Check />  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | <Cross /> | <Cross />  | <Cross />  | <Cross /> | <Cross /> | <Cross /> |
+| `kling-v3.0-motion-control` | 最新 v3.0，通过元素绑定增强面部一致性                        | <Check />  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | <Cross /> | <Cross />  | <Cross />  | <Cross /> | <Cross /> | <Cross /> |
+
+{/* model-capabilities:klingai-motion-control:end */}
+
+## 图像模型
+
+你可以使用 `.image()` 工厂方法创建调用 Kling AI 图像生成 API 的模型。Kling Image 4.0（以及 Kling 4.0 与 Kling 4.0 Flash 视频模型）需要 API 密钥（`apiKey` 或 `KLINGAI_API_KEY`）；4.0 端点不支持旧版的 `accessKey` / `secretKey` 身份验证。
+
+- 在 `single` 模式下，`n` 每次调用生成 1–9 张独立图像（`maxImagesPerCall` 为 `9`）。在 `series` 模式（`resultType: 'series'`）下，`seriesAmount` 可以在单次调用中请求 2–10 张相互协调的图像（或 `'auto'`）。
+- 对 Kling 4.0 图像与视频模型，顶层 `aspectRatio: '7:3'` 会映射为 `'21:9'`。
+
+```ts
+import { generateImage } from 'ai';
+import { klingai } from '@ai-sdk/klingai';
+
+const { image } = await generateImage({
+  model: klingai.image('kling-image-4.0'),
+  prompt: 'A sunlit botanical greenhouse in cinematic detail',
+  aspectRatio: '16:9',
+  providerOptions: {
+    klingai: {
+      resolution: '2k',
+    },
+  },
+});
+```
+
+### 图像模型能力
+
+{/* model-capabilities:klingai-image:start */}
+
+| 模型              | 图像编辑   | 蒙版输入   | 尺寸                                                                                                     | 单次调用最大图像数   |
+| ----------------- | ---------- | ---------- | -------------------------------------------------------------------------------------------------------- | -------------------- |
+| `kling-image-4.0` | <Check />  | <Cross />  | 2K、4K 与 8K 分辨率档位，宽高比可为 16:9、9:16、1:1、4:3、3:4、3:2、2:3、21:9 或 auto。                    | 9                    |
+
+{/* model-capabilities:klingai-image:end */}
+
+<Note>
+  如有需要，你也可以以字符串形式传入任意可用的提供商模型 ID。
+</Note>
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:klingai-provider-options:start */}
+
+| 操作      | 选项                   | 描述                                                                                                                                                                                                                                                                                                     |
+| --------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| image     | `resolution`           | 输出图像分辨率档位（`'2k'`、`'4k'` 或 `'8k'`）。默认为 `'2k'`。                                                                                                                                                                                                                                           |
+| image     | `aspectRatio`          | 生成图像的宽高比。覆盖顶层 `aspectRatio` 选项，并额外支持 `'auto'`。                                                                                                                                                                                                                                      |
+| image     | `resultType`           | 输出生成模式：`'single'` 表示由 `n` 控制的独立图像（1-9 张），`'series'` 表示由 `seriesAmount` 控制的协调系列。                                                                                                                                                                                            |
+| image     | `seriesAmount`         | `'series'` 模式下要生成的图像数量（整数 2-10 或 `'auto'`）。仅在 `resultType` 为 `'series'` 时生效。                                                                                                                                                                                                       |
+| image     | `elements`             | 与参考图像一同包含的多图参考元素，在提示词中通过 `@id` 引用。图像与元素的总数不得超过 10。                                                                                                                                                                                                                |
+| image     | `fileIds`              | 按索引对应顶层 `files` 数组的自定义参考 ID，用于在提示词中通过 `@id` 引用图像。默认为 `'image_1'`、`'image_2'` 等。                                                                                                                                                                                        |
+| image     | `watermarkEnabled`     | 是否同时生成带水印的结果。                                                                                                                                                                                                                                                                                |
+| image     | `externalTaskId`       | 用户自定义的外部任务 ID。                                                                                                                                                                                                                                                                                 |
+| image     | `callbackUrl`          | 用于异步任务状态通知的回调 URL。                                                                                                                                                                                                                                                                          |
+| image     | `pollIntervalMs`       | 检查任务状态的轮询间隔（毫秒）。默认：2000（2 秒）。                                                                                                                                                                                                                                                      |
+| image     | `pollTimeoutMs`        | 等待图像生成的最长时间（毫秒）。默认：300000（5 分钟）。                                                                                                                                                                                                                                                  |
+| video     | `mode`                 | 视频生成模式（Kling v1-v3）。- `'std'`：标准模式——高性价比。- `'pro'`：专业模式——质量更高但生成时间更长。                                                                                                                                                                                                  |
+| video     | `pollIntervalMs`       | 检查任务状态的轮询间隔（毫秒）。默认：5000（5 秒）。                                                                                                                                                                                                                                                      |
+| video     | `pollTimeoutMs`        | 等待视频生成的最长时间（毫秒）。默认：600000（10 分钟）。                                                                                                                                                                                                                                                 |
+| video     | `negativePrompt`       | 用于指定需要避免内容的反向文本提示词（Kling v1-v3）。不能超过 2500 字符。                                                                                                                                                                                                                                 |
+| video     | `sound`                | 生成视频时是否同时生成声音（Kling v2.6-v3.0）。需要 `mode: 'pro'`。                                                                                                                                                                                                                                       |
+| video     | `cfgScale`             | 视频生成的自由度（Kling v1.x）。数值越高，模型的自由度越低，与用户提示词的相关性越强。取值范围：[0, 1]。                                                                                                                                                                                                  |
+| video     | `cameraControl`        | 镜头运动控制（Kling v1-v3）。未指定时，模型会根据输入文本/图像智能匹配。                                                                                                                                                                                                                                  |
+| video     | `imageTail`            | 用于 I2V 首帧+尾帧控制的尾帧图像。支持图像 URL 或原始 base64 编码图像数据。大多数旧版模型需要 `mode: 'pro'`。                                                                                                                                                                                              |
+| video     | `staticMask`           | 用于 I2V 运动笔刷的静态笔刷蒙版图像（Kling v1-v3）。支持图像 URL 或原始 base64 编码图像数据。                                                                                                                                                                                                              |
+| video     | `dynamicMasks`         | 用于 I2V 运动笔刷的动态笔刷配置（Kling v1-v3）。最多 6 组，每组包含一个蒙版与运动轨迹。                                                                                                                                                                                                                    |
+| video     | `multiShot`            | 启用多镜头视频生成（Kling v3.0）。为 true 时，视频会被拆分为最多 6 个分镜镜头，各自拥有提示词与时长。multiShot 为 true 且 shotType 为 'customize' 时需要 multiPrompt。multiShot 为 true 时，API 会忽略主 prompt 参数。                                                                                       |
+| video     | `shotType`             | 多镜头视频生成的分镜方式（Kling v3.0）。multiShot 为 true 时必填。- `'customize'`：通过 multiPrompt 自定义镜头。- `'intelligence'`：模型根据主提示词自动分段。                                                                                                                                              |
+| video     | `multiPrompt`          | 多镜头视频生成中每个镜头的详情（Kling v3.0）。multiShot 为 true 且 shotType 为 'customize' 时必填。最多 6 个镜头。每个镜头包含 index、prompt（最多 512 字符）与以秒为单位的 duration。各镜头时长之和必须等于总时长。                                                                                        |
+| video     | `elementList`          | 用于元素控制的参考元素（Kling v3.0）。支持视频角色元素与多图元素。                                                                                                                                                                                                                                        |
+| video     | `voiceList`            | 用于声音控制的音色参考（Kling v3.0）。最多 2 个音色参考。在提示词中通过 `<<<voice_1>>>` 模板语法引用。                                                                                                                                                                                                      |
+| video     | `watermarkEnabled`     | 是否同时生成带水印的结果。                                                                                                                                                                                                                                                                                |
+| video     | `videoUrl`             | 用于运动控制的参考视频 URL（Kling v2.6-v3.0）。支持 .mp4/.mov，最大 100MB，边长 340px-3850px，时长 3-30 秒。                                                                                                                                                                                                |
+| video     | `characterOrientation` | 运动控制中生成视频内角色的朝向（Kling v2.6-v3.0）。- `'image'`：与图像中人物的朝向一致。- `'video'`：与视频中人物的朝向一致。                                                                                                                                                                              |
+| video     | `keepOriginalSound`    | 运动控制中是否保留参考视频的原声（Kling v2.6-v3.0）。默认：`'yes'`。                                                                                                                                                                                                                                       |
+| video     | `resolution`           | Kling 4.0+ 模型的输出视频分辨率档位（`'720p'`、`'1080p'` 或 `'4k'`）。覆盖顶层 `resolution`。                                                                                                                                                                                                            |
+| video     | `aspectRatio`          | Kling 4.0+ 模型生成视频的宽高比（`'21:9'`、`'16:9'`、`'9:16'`、`'1:1'`、`'4:3'`、`'3:4'` 或 `'adaptive'`）。覆盖顶层 `aspectRatio`。                                                                                                                                                                      |
+| video     | `audio`                | Kling 4.0+ Omni 视频生成的音频处理模式（`'native'` 或 `'original'`）。默认为 `'native'`。                                                                                                                                                                                                                |
+| video     | `endpoint`             | Kling 4.0+ 视频模型的显式端点选择（`'text-to-video'`、`'image-to-video'` 或 `'omni-video'`）。省略时根据输入自动选择。                                                                                                                                                                                    |
+| video     | `referenceVideoType`   | Kling 4.0+ 模型中通过 `inputReferences` 传入的视频文件的角色（`'feature'` 对应 `feature_video`，`'base'` 对应 `base_video`）。默认为 `'feature'`。                                                                                                                                                        |
+| video     | `contents`             | Kling 4.0+ 图生视频与 Omni 请求的显式结构化 `contents` 数组（支持 `middle_frame`、自定义 `@id` 名称与混合媒体）。覆盖顶层媒体输入。                                                                                                                                                                        |
+| video     | `elements`             | Kling 4.0+ Omni 视频生成的参考元素，在提示词中通过 `@id` 引用。                                                                                                                                                                                                                                          |
+| video     | `callbackUrl`          | 用于异步 Kling 4.0+ 视频任务状态通知的回调 URL。两者同时提供时覆盖顶层 `webhookUrl`。                                                                                                                                                                                                                      |
+| video     | `externalTaskId`       | Kling 4.0+ 视频任务的用户自定义外部任务 ID。                                                                                                                                                                                                                                                              |
+
+{/* model-capabilities:klingai-provider-options:end */}
 
 <Note>
   如有需要，你也可以以字符串形式传入任意可用的提供商模型 ID。

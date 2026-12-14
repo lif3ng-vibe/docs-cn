@@ -1,6 +1,7 @@
 Fireworks | Fireworks | fireworks
 Fireworks Provider | Fireworks 提供商 | fireworks-提供商
-Setup | 安装 | 安装
+Using AI Gateway | 使用 AI Gateway | 使用-ai-gateway
+Using `@ai-sdk/fireworks` | 使用 `@ai-sdk/fireworks` | 使用-ai-sdkfireworks
 Provider Instance | 提供商实例 | 提供商实例
 Language Models | 语言模型 | 语言模型
 Reasoning Models | 推理模型 | 推理模型
@@ -19,3 +20,4 @@ Basic Image Editing | 基本图像编辑 | 基本图像编辑
 Style Transfer | 风格迁移 | 风格迁移
 Model Capabilities | 模型能力 | 模型能力
 Stability AI Models | Stability AI 模型 | stability-ai-模型
+Provider Option Reference | 提供商选项参考 | 提供商选项参考

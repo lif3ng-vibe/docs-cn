@@ -1,0 +1,238 @@
+---
+title: Liquid
+description: 了解如何通过 AI Gateway 与直接提供商使用 Liquid 决策模型。
+---
+
+# Liquid Provider
+
+[Liquid](https://www.liquid.ai) 提供商支持 Liquid 托管的[决策模型](https://docs.liquid.ai/lfm/models/decision-models)，这些模型可在单次调用中对文本、图像和音频中的对象进行分类、核查、评分和定位，并给出经校准的概率。
+你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 Liquid 模型，也可以使用 `@ai-sdk/liquid` 直接连接。
+
+```ts provider="liquid" model="liquid/d1.2"
+import { experimental_decide } from 'ai';
+__PROVIDER_IMPORT__;
+
+const result = await experimental_decide({
+  model: __DECISION_MODEL__,
+  state: 'I was charged twice. Please refund the duplicate.',
+  questions: {
+    requestsRefund: {
+      type: 'boolean',
+      instructions: 'Is the customer requesting money back?',
+    },
+  },
+});
+
+console.log(result.answers.requestsRefund.probability);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+Gateway 的特性与提供商选项支持取决于具体模型以及服务该请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/liquid`
+
+要直接访问 Liquid，请安装 `ai` 和 `@ai-sdk/liquid`：
+
+<InstallPackages packages="ai @ai-sdk/liquid" />
+
+在 [Liquid Console](https://console.liquid.ai) 中创建 API 密钥，并将其设置到 `LIQUID_API_KEY` 环境变量中：
+
+```bash
+export LIQUID_API_KEY=your_api_key_here
+```
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/liquid` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
+
+该提供商支持 Liquid 的决策模型，不包含 Liquid 兼容 OpenAI 的 chat completions API。
+
+## 提供商实例
+
+导入默认实例：
+
+```ts
+import { liquid } from '@ai-sdk/liquid';
+```
+
+或者创建一个自定义实例：
+
+```ts
+import { createLiquid } from '@ai-sdk/liquid';
+
+const liquid = createLiquid({
+  apiKey: process.env.LIQUID_API_KEY,
+});
+```
+
+以下设置均为可选：
+
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_: 作为 Bearer Token 随 `Authorization` 请求头发送的密钥。默认取 `LIQUID_API_KEY` 环境变量。
+
+  可以传入一个函数，在每次请求前解析凭据，包括密钥轮换的情况。该函数可以返回字符串或 Promise。凭据的缓存与刷新由该函数自行管理。
+
+- **baseURL** _string_: API 的 URL 前缀。默认值为 `https://api.liquid.ai`。
+- **headers** _Record&lt;string, string&gt;_: 额外的请求头。
+- **fetch** _typeof fetch_: 自定义 fetch 实现。
+
+## 模型能力
+
+可以使用 `@ai-sdk/liquid` 中的 `liquidModelCapabilities(modelId)` 查询某个模型声明的能力和提供商选项，按端点分组。
+
+## 决策模型
+
+将 `liquid.decisionModel()` 与 [`experimental_decide`](/docs/reference/ai-sdk-core/decide) 结合使用，即可调用 Liquid 的 [Decisions API](https://docs.liquid.ai/api/reference/decision-models/make-decisions)。
+该 API 处于实验性阶段，可能在补丁版本中发生变化。
+
+```ts
+import { liquid } from '@ai-sdk/liquid';
+import { experimental_decide as decide } from 'ai';
+
+const result = await decide({
+  model: liquid.decisionModel('d1.2'),
+  state:
+    'Our production API is returning 500 errors on every request. All customers are affected.',
+  questions: {
+    team: {
+      type: 'choice',
+      instructions: 'Which team should handle this ticket?',
+      criteria: {
+        billing: 'Charges, invoices, refunds, or payment methods',
+        engineering: 'Bugs, outages, and technical malfunctions',
+        account: 'Sign-in, permissions, or plan changes',
+      },
+    },
+    outage: {
+      type: 'boolean',
+      instructions: 'Is the customer reporting a service outage?',
+    },
+    urgency: {
+      type: 'score',
+      instructions: 'How urgent is this ticket?',
+      criteria: [
+        'Can wait',
+        'Handle today',
+        'Time-sensitive',
+        'Blocking revenue',
+      ],
+    },
+  },
+});
+
+result.answers.outage.probability; // P(true), from 0 to 1
+result.answers.team.choice; // 'billing' | 'engineering' | 'account'
+result.answers.urgency.score; // Expected zero-based level, from 0 to 3
+```
+
+当前可用 `d1.2` 和 `d1.2-ultra` 两个模型。`d1.2-ultra` 能力更强，适合更难的决策。提供商会把 SDK 的 `boolean` 问题映射为 Liquid 原生的 `noul` 类型，并原样返回 Choice 和 Score 的概率分布，不做四舍五入。每个问题都必须提供 `instructions`。
+
+### 图像与音频
+
+在 `state` 中加入图像和音频文件部分即可。提供商会把它们以 base64 data URL 的形式放进 Liquid 顶层的 `images` 和 `audio` 数组，而文本和 JSON 部分则保留在原生 `state` 中。Liquid 会在读取 state 之前先读取图像和音频，且各自按请求顺序处理，因此你需要在文本中按顺序说明每个输入的角色。只包含文件的 `state` 会以 `null` 发送。
+
+```ts
+import { readFileSync } from 'node:fs';
+
+const result = await decide({
+  model: liquid.decisionModel('d1.2'),
+  state: [
+    { type: 'text', text: 'A voice message left on the support line.' },
+    {
+      type: 'file',
+      mediaType: 'audio/mpeg',
+      data: readFileSync('voicemail.mp3'),
+    },
+  ],
+  questions: {
+    refund: {
+      type: 'boolean',
+      instructions: 'Does the caller ask for a refund?',
+    },
+  },
+});
+```
+
+图像必须是 JPEG、PNG 或 WebP 格式；音频必须是 WAV、MP3（`audio/mpeg`）、FLAC 或 OGG 格式。Liquid 不接受远程 URL，因此请以内联方式传入文件数据；当配置了 `experimental_download` 时，`experimental_decide` 会在调用提供商之前先下载 URL 形式的文件 state。
+
+单个文本部分会以字符串形式发送，单个 JSON 部分则会以结构化 JSON 发送。文本与 JSON 部分的其他组合会用换行符拼接。
+
+### Box 问题
+
+Box 问题用于在图片中定位一个对象，要求 state 中恰好包含一张图像。边框（box）的各条边以图像高度（`top`、`bottom`）和宽度（`left`、`right`）的比例表示，从图像左上角起算。
+
+```ts
+const result = await decide({
+  model: liquid.decisionModel('d1.2'),
+  state: [
+    {
+      type: 'file',
+      mediaType: 'image/png',
+      data: readFileSync('form.png'),
+    },
+  ],
+  questions: {
+    signature: { type: 'box', instructions: 'The signature.' },
+  },
+});
+
+result.answers.signature.box; // { top, bottom, left, right }
+```
+
+当 Liquid 未找到对象（其 `found` 概率低于 0.5）时，不会返回边框。提供商会把这种情况映射为拒绝（refusal），因此 `experimental_decide` 会抛出携带问题 ID 的 `Experimental_DecisionRefusalError`。`found` 概率可在 `providerMetadata.liquid.found` 中获取。
+
+### 置信度、图例与响应元数据
+
+Liquid 的置信度数值和 Score 图例可以在 `providerMetadata.liquid` 中获取，以问题 ID 为键。置信度不同于所选选项的概率。
+
+```ts
+const metadata = result.providerMetadata?.liquid;
+console.log(metadata?.confidence); // Choice, Score, and Box confidence by question ID
+console.log(metadata?.legend); // Score index-to-description maps by question ID
+console.log(metadata?.found); // Box found probabilities by question ID
+console.log(metadata?.cost); // Cost in USD, when Liquid reports it
+console.log(result.usage.inputTokens);
+```
+
+Liquid 只对输入 token 计费，`usage.outputTokens` 为 `0`。
+
+### 决策限制
+
+提供商会先校验以下限制，再发送决策请求：
+
+| 输入           | 限制                                |
+| -------------- | ---------------------------------- |
+| 问题           | 1–128，每个问题都需要 `instructions` |
+| Choice 选项    | 2–255                               |
+| Score 档位     | 2–10，全部非空                      |
+| 媒体           | 最多 8 张图像和 8 段音频             |
+| Box 问题       | state 中恰好包含一张图像             |
+
+API 强制要求的请求大小、图像 patch 和音频时长限制，请参见 Liquid 的[图像要求](https://docs.liquid.ai/lfm/models/d1#image-requirements)和[音频要求](https://docs.liquid.ai/lfm/models/d1#audio-requirements)。Liquid 决策模型不接受提供商专属选项、`maxOutputTokens` 和 `reasoning`；传入这些内容只会产生不支持的警告，且不会被发送到 API。
+
+### 决策模型能力
+
+{/* model-capabilities:liquid-decision:start */}
+
+| 模型        | 布尔      | Choice    | Score     | Box       | 图像输入  | 推理      | 最大输出 token 数 |
+| ----------- | --------- | --------- | --------- | --------- | --------- | --------- | ----------------- |
+| `d1.2`      | <Check /> | <Check /> | <Check /> | <Check /> | <Check /> | <Cross /> | <Cross />         |
+| `d1.2-ultra` | <Check /> | <Check /> | <Check /> | <Check /> | <Check /> | <Cross /> | <Cross />         |
+
+{/* model-capabilities:liquid-decision:end */}
+
+两个模型还都接受音频输入。

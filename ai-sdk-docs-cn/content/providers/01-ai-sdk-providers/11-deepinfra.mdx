@@ -1,17 +1,63 @@
 ---
 title: DeepInfra
-description: 了解如何在 AI SDK 中使用 DeepInfra 的模型。
+description: 了解如何通过 AI Gateway 与直接提供商使用 DeepInfra。
 ---
 
 # DeepInfra 提供商
 
 [DeepInfra](https://deepinfra.com) 提供商通过 DeepInfra API 提供对最先进模型的支持，包括 Llama 3、Mixtral、Qwen 以及许多其他热门开源模型。
+要使用其目录中的模型，推荐从 [AI Gateway](/providers/ai-sdk-providers/ai-gateway) 开始，或者使用 `@ai-sdk/deepinfra` 直接连接 DeepInfra。
 
-## 安装
+```ts provider="deepinfra" model="meta/llama-4-scout"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
 
-DeepInfra 提供商可通过 `@ai-sdk/deepinfra` 模块获取，可以通过以下方式安装：
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+  __GATEWAY_OPTIONS__,
+});
 
-<InstallPackages packages="@ai-sdk/deepinfra" />
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+上例将 `providerOptions.gateway.order` 设为 `['deepinfra']`。这会先把请求发送给 DeepInfra；如果 DeepInfra 不可用或请求失败，则回退（fallback）到提供同一模型的其他可用提供商。`order` 只表示偏好，不会把回退限制在 DeepInfra 上。参见[提供商排序](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+下拉列表列出了通过 Gateway 由 DeepInfra 服务的模型，并附有对应的直接提供商示例。提供商的可用性取决于具体模型以及你团队的[提供商允许列表（Provider Allowlist）](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+## 使用 `@ai-sdk/deepinfra`
+
+要直接访问 DeepInfra，请安装 `ai` 和 `@ai-sdk/deepinfra`：
+
+<InstallPackages packages="ai @ai-sdk/deepinfra" />
+
+在 `DEEPINFRA_API_KEY` 环境变量中设置你的 DeepInfra API 凭据：
+
+```bash
+export DEEPINFRA_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/deepinfra` 中的每一个 API。需要提供商专属 API 或自定义连接设置时，请使用直接提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/deepinfra` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -39,9 +85,11 @@ const deepInfra = createDeepInfra({
 
   注意：语言模型和嵌入使用 `{baseURL}/openai` 下的 OpenAI 兼容端点，而图像模型使用 `{baseURL}/inference`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
   通过 `Authorization` 请求头发送的 API 密钥。默认取 `DEEPINFRA_API_KEY` 环境变量。
+
+  函数会在每次请求前被调用，且可以返回一个 Promise。可用它提供刷新后的凭证；Promise 值每次都会解析为同一个密钥。
 
 - **headers** _Record&lt;string,string&gt;_
 
@@ -69,32 +117,38 @@ DeepInfra 语言模型也可以在 `streamText` 函数中使用（参见 [AI SDK
 
 ## 模型能力
 
+你可以使用 `@ai-sdk/deepinfra` 中的 `deepInfraModelCapabilities(modelId)` 按端点查询模型声明的能力与提供商选项，按端点分组。
+
+{/* model-capabilities:deepinfra-language:start */}
+
 | 模型                                                | 图像输入    | 对象生成          | 工具使用   | 工具流式       |
 | --------------------------------------------------- | ----------- | ----------------- | ---------- | -------------- |
-| `meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8` | <Check />   | <Cross />         | <Cross />  | <Cross />      |
-| `meta-llama/Llama-4-Scout-17B-16E-Instruct`         | <Check />   | <Cross />         | <Cross />  | <Cross />      |
+| `deepseek-ai/DeepSeek-V3`                           | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `deepseek-ai/DeepSeek-R1`                           | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `deepseek-ai/DeepSeek-R1-Distill-Llama-70B`         | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `deepseek-ai/DeepSeek-R1-Turbo`                     | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `google/codegemma-7b-it`                            | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `google/gemma-2-9b-it`                              | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `meta-llama/Llama-3.2-11B-Vision-Instruct`          | <Check />   | <Check />         | <Cross />  | <Cross />      |
+| `meta-llama/Llama-3.2-90B-Vision-Instruct`          | <Check />   | <Check />         | <Cross />  | <Cross />      |
 | `meta-llama/Llama-3.3-70B-Instruct-Turbo`           | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `meta-llama/Llama-3.3-70B-Instruct`                 | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8` | <Check />   | <Cross />         | <Cross />  | <Cross />      |
+| `meta-llama/Llama-4-Scout-17B-16E-Instruct`         | <Check />   | <Cross />         | <Cross />  | <Cross />      |
 | `meta-llama/Meta-Llama-3.1-405B-Instruct`           | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo`      | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `meta-llama/Meta-Llama-3.1-70B-Instruct`            | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo`       | <Cross />   | <Check />         | <Check />  | <Cross />      |
 | `meta-llama/Meta-Llama-3.1-8B-Instruct`             | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `meta-llama/Llama-3.2-11B-Vision-Instruct`          | <Check />   | <Check />         | <Cross />  | <Cross />      |
-| `meta-llama/Llama-3.2-90B-Vision-Instruct`          | <Check />   | <Check />         | <Cross />  | <Cross />      |
+| `microsoft/WizardLM-2-8x22B`                        | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `mistralai/Mixtral-8x7B-Instruct-v0.1`              | <Cross />   | <Check />         | <Check />  | <Cross />      |
-| `deepseek-ai/DeepSeek-V3`                           | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `deepseek-ai/DeepSeek-R1`                           | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `deepseek-ai/DeepSeek-R1-Distill-Llama-70B`         | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `deepseek-ai/DeepSeek-R1-Turbo`                     | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `nvidia/Llama-3.1-Nemotron-70B-Instruct`            | <Cross />   | <Check />         | <Check />  | <Cross />      |
 | `Qwen/Qwen2-7B-Instruct`                            | <Cross />   | <Check />         | <Cross />  | <Cross />      |
 | `Qwen/Qwen2.5-72B-Instruct`                         | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `Qwen/Qwen2.5-Coder-32B-Instruct`                   | <Cross />   | <Check />         | <Cross />  | <Cross />      |
 | `Qwen/QwQ-32B-Preview`                              | <Cross />   | <Check />         | <Cross />  | <Cross />      |
-| `google/codegemma-7b-it`                            | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `google/gemma-2-9b-it`                              | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `microsoft/WizardLM-2-8x22B`                        | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+
+{/* model-capabilities:deepinfra-language:end */}
 
 <Note>
   上表列出了热门模型。可用模型的完整列表请参见 [DeepInfra 文档](https://deepinfra.com)。如有需要，你也可以将任何可用的提供商模型 ID 以字符串形式传入。
@@ -181,6 +235,14 @@ const { image } = await generateImage({
 
 DeepInfra 通过 `Qwen/Qwen-Image-Edit` 等模型支持图像编辑。通过 `prompt.images` 传入输入图像，即可对现有图像进行变换或编辑。
 
+<Note type="warning">
+  提供商会使用 `createDeepInfra` 的 `fetch` 选项，
+  在把远程输入图像和蒙版上传到 DeepInfra 之前先下载它们。
+  对于 Node.js 上不受信任的 URL，请在该处传入 `guarded-fetch` 传输。
+  参见 [Secure URL
+  Fetching](/docs/advanced/secure-url-fetching#opt-in-dns-protection-on-nodejs)。
+</Note>
+
 #### 基本图像编辑
 
 使用文本提示词变换现有图像：
@@ -248,17 +310,22 @@ const { images } = await generateImage({
 - 宽和高在 256 到 1440 像素之间
 - 默认尺寸为 1024x1024
 
-| 模型                                   | 尺寸规格                 | 说明                                                     |
-| -------------------------------------- | ------------------------ | -------------------------------------------------------- |
-| `stabilityai/sd3.5`                    | Aspect Ratio             | 高级质量基础模型，8B 参数                                |
-| `black-forest-labs/FLUX-1.1-pro`       | Size                     | 最新最先进模型，提示词遵从度出色                         |
-| `black-forest-labs/FLUX-1-schnell`     | Size                     | 1-4 步快速生成                                           |
-| `black-forest-labs/FLUX-1-dev`         | Size                     | 针对人体结构准确性优化                                   |
-| `black-forest-labs/FLUX-pro`           | Size                     | Flux 旗舰模型                                            |
-| `black-forest-labs/FLUX.1-Kontext-dev` | Size                     | 图像编辑与变换模型                                       |
-| `black-forest-labs/FLUX.1-Kontext-pro` | Size                     | 专业的图像编辑与变换                                     |
-| `stabilityai/sd3.5-medium`             | Aspect Ratio             | 均衡的 2.5B 参数模型                                     |
-| `stabilityai/sdxl-turbo`               | Aspect Ratio             | 针对快速生成优化                                         |
+{/* model-capabilities:deepinfra-image:start */}
+
+| 模型                                   | 尺寸规格     | 说明                             | 图像编辑  | 蒙版输入  | 每次调用最大图像数 |
+| -------------------------------------- | ------------ | -------------------------------- | --------- | --------- | ------------------ |
+| `stabilityai/sd3.5`                    | Aspect Ratio | 高级质量基础模型，8B 参数        | <Check /> | <Check /> | 1                  |
+| `black-forest-labs/FLUX-1.1-pro`       | Size         | 最新最先进模型，提示词遵从度出色 | <Check /> | <Check /> | 1                  |
+| `black-forest-labs/FLUX-1-schnell`     | Size         | 1-4 步快速生成                   | <Check /> | <Check /> | 1                  |
+| `black-forest-labs/FLUX-1-dev`         | Size         | 针对人体结构准确性优化           | <Check /> | <Check /> | 1                  |
+| `black-forest-labs/FLUX-pro`           | Size         | Flux 旗舰模型                    | <Check /> | <Check /> | 1                  |
+| `black-forest-labs/FLUX.1-Kontext-dev` | Size         | 图像编辑与变换模型               | <Check /> | <Check /> | 1                  |
+| `black-forest-labs/FLUX.1-Kontext-pro` | Size         | 专业的图像编辑与变换             | <Check /> | <Check /> | 1                  |
+| `stabilityai/sd3.5-medium`             | Aspect Ratio | 均衡的 2.5B 参数模型             | <Check /> | <Check /> | 1                  |
+| `stabilityai/sdxl-turbo`               | Aspect Ratio | 针对快速生成优化                 | <Check /> | <Check /> | 1                  |
+| `Qwen/Qwen-Image-Edit`                 | 未声明       | 未声明                           | <Check /> | <Check /> | 1                  |
+
+{/* model-capabilities:deepinfra-image:end */}
 
 更多详情与定价信息，请参见 [DeepInfra 文生图模型页](https://deepinfra.com/models/text-to-image)。
 
@@ -277,6 +344,8 @@ const { embedding } = await embed({
 ```
 
 ### 模型能力
+
+{/* model-capabilities:deepinfra-embedding:start */}
 
 | 模型                                                  | 维度       | 最大 token |
 | ----------------------------------------------------- | ---------- | ---------- |
@@ -297,6 +366,36 @@ const { embedding } = await embed({
 | `thenlper/gte-base`                                   | 768        | 512        |
 | `thenlper/gte-large`                                  | 1024       | 512        |
 
+{/* model-capabilities:deepinfra-embedding:end */}
+
 <Note>
   可用嵌入模型的完整列表，请参见 [DeepInfra 嵌入页](https://deepinfra.com/models/embeddings)。
 </Note>
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:deepinfra-provider-options:start */}
+
+| 操作      | 选项                  | 描述                                                                                                                                                                                          |
+| --------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| embedding | `dimensions`          | 生成的输出嵌入应有的维度数。仅在 text-embedding-3 及之后的模型上支持。                                                                                                                        |
+| embedding | `user`                | 代表你最终用户的唯一标识符，可帮助提供商监控和检测滥用行为。                                                                                                                                  |
+| language  | `user`                | 代表你最终用户的唯一标识符，可帮助提供商监控和检测滥用行为。                                                                                                                                  |
+| language  | `reasoningEffort`     | 推理模型的推理力度。默认为 `medium`。设为 `null` 会发送 `"reasoning_effort": null`，适用于那些对显式 `null` 与省略字段区别对待的提供商。                                                        |
+| language  | `textVerbosity`       | 控制生成文本的详尽程度。默认为 `medium`。                                                                                                                                                     |
+| language  | `strictJsonSchema`    | 是否使用严格的 JSON schema 校验。为 true 时，模型会使用受限解码来保证符合 schema。仅当提供商支持结构化输出且提供了 schema 时才会使用。                                                          |
+| language  | `echo`                | 除补全之外，还回显提示词。                                                                                                                                                                    |
+| language  | `logitBias`           | 调整指定 token 出现在补全中的可能性。接受一个 JSON 对象，将 token（以其在 GPT 分词器中的 token ID 指定）映射到 -100 到 100 之间的关联偏置值。                                                  |
+| language  | `suffix`              | 紧跟在插入文本补全之后的后缀。                                                                                                                                                                |
+| image     | `negative_prompt`     | negative_prompt                                                                                                                                                                               |
+| image     | `num_inference_steps` | num_inference_steps                                                                                                                                                                           |
+| image     | `guidance_scale`      | guidance_scale                                                                                                                                                                                |
+| image     | `guidance`            | guidance                                                                                                                                                                                      |
+| image     | `response_format`     | response_format                                                                                                                                                                               |
+| image     | `quality`             | quality                                                                                                                                                                                       |
+| image     | `style`               | style                                                                                                                                                                                         |
+| image     | `user`                | user                                                                                                                                                                                          |
+
+{/* model-capabilities:deepinfra-provider-options:end */}

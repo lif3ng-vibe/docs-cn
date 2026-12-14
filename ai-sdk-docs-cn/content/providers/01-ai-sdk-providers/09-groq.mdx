@@ -1,17 +1,63 @@
 ---
 title: Groq
-description: 了解如何使用 Groq。
+description: 了解如何通过 AI Gateway 与直接提供商使用 Groq。
 ---
 
 # Groq 提供商
 
 [Groq](https://groq.com/) 提供商为 Groq API 提供语言模型支持。
+要使用其目录中的模型，推荐从 [AI Gateway](/providers/ai-sdk-providers/ai-gateway) 开始，或者使用 `@ai-sdk/groq` 直接连接 Groq。
 
-## 安装
+```ts provider="groq" model="openai/gpt-oss-120b"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
 
-Groq 提供商可通过 `@ai-sdk/groq` 模块获取，可以通过以下方式安装：
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+  __GATEWAY_OPTIONS__,
+});
 
-<InstallPackages packages="@ai-sdk/groq" />
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+上例将 `providerOptions.gateway.order` 设为 `['groq']`。这会先把请求发送给 Groq；如果 Groq 不可用或请求失败，则回退（fallback）到提供同一模型的其他可用提供商。`order` 只表示偏好，不会把回退限制在 Groq 上。参见[提供商排序](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+下拉列表列出了通过 Gateway 由 Groq 服务的模型，并附有对应的直接提供商示例。提供商的可用性取决于具体模型以及你团队的[提供商允许列表（Provider Allowlist）](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+## 使用 `@ai-sdk/groq`
+
+要直接访问 Groq，请安装 `ai` 和 `@ai-sdk/groq`：
+
+<InstallPackages packages="ai @ai-sdk/groq" />
+
+在 `GROQ_API_KEY` 环境变量中设置你的 Groq API 凭据：
+
+```bash
+export GROQ_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/groq` 中的每一个 API。需要提供商专属 API 或自定义连接设置时，请使用直接提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/groq` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -37,9 +83,11 @@ const groq = createGroq({
 
   为 API 调用使用不同的 URL 前缀，例如使用代理服务器。默认前缀为 `https://api.groq.com/openai/v1`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
   通过 `Authorization` 请求头发送的 API 密钥。默认取 `GROQ_API_KEY` 环境变量。
+
+  函数会在每次请求前被调用，且可以返回一个 Promise。可用它提供刷新后的凭证；Promise 值每次都会解析为同一个密钥。
 
 - **headers** _Record&lt;string,string&gt;_
 
@@ -267,28 +315,34 @@ const { text } = await generateText({
 
 ## 模型能力
 
-| 模型                                            | 图像输入    | 对象生成          | 工具使用   | 工具流式       |
-| ----------------------------------------------- | ----------- | ----------------- | ---------- | -------------- |
-| `gemma2-9b-it`                                  | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `llama-3.1-8b-instant`                          | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `llama-3.3-70b-versatile`                       | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `meta-llama/llama-guard-4-12b`                  | <Check />   | <Check />         | <Cross />  | <Cross />      |
-| `deepseek-r1-distill-llama-70b`                 | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `meta-llama/llama-4-maverick-17b-128e-instruct` | <Check />   | <Check />         | <Check />  | <Check />      |
-| `meta-llama/llama-4-scout-17b-16e-instruct`     | <Check />   | <Check />         | <Check />  | <Check />      |
-| `meta-llama/llama-prompt-guard-2-22m`           | <Cross />   | <Check />         | <Cross />  | <Cross />      |
-| `meta-llama/llama-prompt-guard-2-86m`           | <Cross />   | <Check />         | <Cross />  | <Cross />      |
-| `moonshotai/kimi-k2-instruct-0905`              | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `qwen/qwen3.6-27b`                              | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `llama-guard-3-8b`                              | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `llama3-70b-8192`                               | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `llama3-8b-8192`                                | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `mixtral-8x7b-32768`                            | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `qwen-qwq-32b`                                  | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `qwen-2.5-32b`                                  | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `deepseek-r1-distill-qwen-32b`                  | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `openai/gpt-oss-20b`                            | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `openai/gpt-oss-120b`                           | <Cross />   | <Check />         | <Check />  | <Check />      |
+你可以使用 `@ai-sdk/groq` 中的 `groqModelCapabilities(modelId)` 按端点查询模型声明的能力与提供商选项，按端点分组。
+
+{/* model-capabilities:groq-language:start */}
+
+| 模型                                            | 图像输入  | 对象生成  | 工具使用  | 工具流式  | 浏览器搜索 |
+| ----------------------------------------------- | --------- | --------- | --------- | --------- | ---------- |
+| `gemma2-9b-it`                                  | <Cross /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `llama-3.1-8b-instant`                          | <Cross /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `llama-3.3-70b-versatile`                       | <Cross /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `meta-llama/llama-guard-4-12b`                  | <Check /> | <Check /> | <Cross /> | <Cross /> | <Cross />  |
+| `deepseek-r1-distill-llama-70b`                 | <Cross /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `meta-llama/llama-4-maverick-17b-128e-instruct` | <Check /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `meta-llama/llama-4-scout-17b-16e-instruct`     | <Check /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `meta-llama/llama-prompt-guard-2-22m`           | <Cross /> | <Check /> | <Cross /> | <Cross /> | <Cross />  |
+| `meta-llama/llama-prompt-guard-2-86m`           | <Cross /> | <Check /> | <Cross /> | <Cross /> | <Cross />  |
+| `moonshotai/kimi-k2-instruct-0905`              | <Cross /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `qwen/qwen3.6-27b`                              | <Cross /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `llama-guard-3-8b`                              | <Cross /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `llama3-70b-8192`                               | <Cross /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `llama3-8b-8192`                                | <Cross /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `mixtral-8x7b-32768`                            | <Cross /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `qwen-qwq-32b`                                  | <Cross /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `qwen-2.5-32b`                                  | <Cross /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `deepseek-r1-distill-qwen-32b`                  | <Cross /> | <Check /> | <Check /> | <Check /> | <Cross />  |
+| `openai/gpt-oss-20b`                            | <Cross /> | <Check /> | <Check /> | <Check /> | <Check />  |
+| `openai/gpt-oss-120b`                           | <Cross /> | <Check /> | <Check /> | <Check /> | <Check />  |
+
+{/* model-capabilities:groq-language:end */}
 
 <Note>
   上表列出了最常用的模型。可用模型的完整列表请参见 [Groq 文档](https://console.groq.com/docs/models)。如有需要，你也可以将任何可用的提供商模型 ID 以字符串形式传入。
@@ -300,13 +354,13 @@ Groq 提供了一种浏览器搜索工具，具备交互式网页浏览能力。
 
 ### 支持的模型
 
-浏览器搜索仅适用于以下特定模型：
+浏览器搜索适用于 Groq 的 GPT-OSS 模型，例如：
 
 - `openai/gpt-oss-20b`
 - `openai/gpt-oss-120b`
 
 <Note type="warning">
-  浏览器搜索只能配合上面列出的受支持模型使用。与其他模型一起使用会生成警告，且该工具会被忽略。
+  已知不支持浏览器搜索的模型 ID（例如 Llama、Qwen 和 Kimi 模型）会生成警告，且该工具会被忽略。未知的模型 ID 会连同该工具一起转发，由 Groq API 决定是否支持。
 </Note>
 
 ### 基本用法
@@ -361,13 +415,13 @@ for await (const delta of result.stream) {
 ### 最佳实践
 
 - 使用 `toolChoice: 'required'` 确保浏览器搜索被激活
-- 仅支持 `openai/gpt-oss-20b` 和 `openai/gpt-oss-120b` 模型
+- 使用支持浏览器搜索的模型，例如 `openai/gpt-oss-20b` 或 `openai/gpt-oss-120b`
 - 该工具自动工作——无需配置参数
 - 服务器端执行意味着不需要额外的 API 密钥或设置
 
 ### 模型验证
 
-提供商会自动验证模型兼容性：
+对于已知不支持浏览器搜索的模型 ID，提供商会忽略该工具：
 
 ```ts
 // ✅ Supported - will work
@@ -381,7 +435,7 @@ const result = await generateText({
   model: groq('llama-3.1-8b-instant'),
   tools: { browser_search: groq.tools.browserSearch({}) },
 });
-// Warning: "Browser search is only supported on models: openai/gpt-oss-20b, openai/gpt-oss-120b"
+// Warning: "Browser search is not supported on model llama-3.1-8b-instant."
 ```
 
 <Note>
@@ -414,6 +468,23 @@ const result = await transcribe({
 });
 ```
 
+对于托管在 HTTP(S) URL 上的音频，可以传入一个 `URL`，让 Groq 直接获取音频：
+
+```ts
+import { transcribe } from 'ai';
+import { groq } from '@ai-sdk/groq';
+
+const result = await transcribe({
+  model: groq.transcription('whisper-large-v3-turbo'),
+  audio: new URL('https://example.com/large-audio.mp3'),
+});
+```
+
+SDK 会发送 Groq 的 `url` 参数，而不会在本地下载或上传音频。
+这可以避开附件大小限制；Groq 对音频总体大小和时长的限制仍然适用。
+该 URL 必须是 Groq 可以访问的。如果 Groq 拒绝重定向，SDK 会回退到其安全的本地下载与文件上传方式，此时附件限制仍然生效。请求头（headers）配置的是 Groq API 请求，不会发送给音频主机。
+如果你提供了自定义 `download` 函数，SDK 会使用该函数下载音频，然后上传得到的字节。
+
 以下提供商选项可用：
 
 - **timestampGranularities** _string[]_
@@ -443,7 +514,11 @@ const result = await transcribe({
 
 ### 模型能力
 
-| 模型                     | 语音转写   | 时长      | 分段      | 语言      |
-| ------------------------ | ------------- | --------- | --------- | --------- |
-| `whisper-large-v3`       | <Check />     | <Check /> | <Check /> | <Check /> |
-| `whisper-large-v3-turbo` | <Check />     | <Check /> | <Check /> | <Check /> |
+{/* model-capabilities:groq-transcription:start */}
+
+| 模型                     | 语音转写   | 流式      | 时长                                                         | 分段                                                         | 语言                                                         |
+| ------------------------ | ------------- | --------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `whisper-large-v3`       | <Check />     | <Cross /> | 条件性：当 responseFormat 为 'verbose_json' 时返回。 | 条件性：当 responseFormat 为 'verbose_json' 时返回。 | 条件性：当 responseFormat 为 'verbose_json' 时返回。 |
+| `whisper-large-v3-turbo` | <Check />     | <Cross /> | 条件性：当 responseFormat 为 'verbose_json' 时返回。 | 条件性：当 responseFormat 为 'verbose_json' 时返回。 | 条件性：当 responseFormat 为 'verbose_json' 时返回。 |
+
+{/* model-capabilities:groq-transcription:end */}

@@ -1,17 +1,58 @@
 ---
 title: Hume
-description: 了解如何在 AI SDK 中使用 Hume 提供商。
+description: 了解如何配置 Hume 提供商并查看 AI Gateway 可用性。
 ---
 
 # Hume 提供商
 
 [Hume](https://hume.ai/) 提供商为 Hume 文本转语音（TTS）API 提供支持。
+Hume 模型目前无法通过 [AI Gateway](https://vercel.com/ai-gateway/models) 使用，因此开篇示例直接使用 `@ai-sdk/hume`。支持的替代方式请参见下文的[使用 AI Gateway](#使用-ai-gateway)。
 
-## 安装
+```ts
+import { generateSpeech } from 'ai';
+import { hume } from '@ai-sdk/hume';
+import { writeFile } from 'node:fs/promises';
 
-Hume 提供商包含在 `@ai-sdk/hume` 模块中，可以通过以下方式安装：
+const { audio } = await generateSpeech({
+  model: hume.speech(),
+  text: 'Hello, world!',
+  outputFormat: 'mp3',
+});
 
-<InstallPackages packages="@ai-sdk/hume" />
+await writeFile('speech.mp3', audio.uint8Array);
+```
+
+## 使用 AI Gateway
+
+当前的 [AI Gateway 模型目录](https://vercel.com/ai-gateway/models)尚未列出 Hume 模型。请使用 `@ai-sdk/hume` 调用本页介绍的 API。要通过 Gateway 使用其他语音模型，请安装 `ai` 并配置 Gateway API 密钥：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+受支持的模型与 API 请参见 [Gateway 文档](/providers/ai-sdk-providers/ai-gateway)。
+
+## 使用 `@ai-sdk/hume`
+
+要直接访问 Hume，请安装 `ai` 和 `@ai-sdk/hume`：
+
+<InstallPackages packages="ai @ai-sdk/hume" />
+
+在 `HUME_API_KEY` 环境变量中设置你的 Hume API 凭据：
+
+```bash
+export HUME_API_KEY=your_api_key_here
+```
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/hume` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -34,7 +75,9 @@ const hume = createHume({
 
 你可以使用以下可选设置来定制 Hume 提供商实例：
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  传入同步或异步回调，在每次请求前解析密钥。由该回调负责凭证的缓存与刷新。
 
   通过 `X-Hume-Api-Key` 请求头发送的 API 密钥。
   默认值为 `HUME_API_KEY` 环境变量。
@@ -139,6 +182,22 @@ const result = await generateSpeech({
 
 ### 模型能力
 
+使用 `@ai-sdk/hume` 中的 `humeModelCapabilities(modelId)`，可以按端点分组查询某个模型声明的模型能力与提供商选项。
+
+{/* model-capabilities:hume-speech:start */}
+
 | 模型      | Instructions | Speed     | Output Formats |
 | --------- | ------------ | --------- | -------------- |
 | `default` | <Check />    | <Check /> | mp3, pcm, wav  |
+
+{/* model-capabilities:hume-speech:end */}
+
+### 提供商选项目录
+
+{/* model-capabilities:hume-provider-options:start */}
+
+| 操作    | 选项      | 描述                                                                                 |
+| ------- | --------- | ------------------------------------------------------------------------------------- |
+| speech  | `context` | 语音合成请求的上下文。可以是用于检索先前生成结果的 generationId，也可以是要合成的话语列表。 |
+
+{/* model-capabilities:hume-provider-options:end */}

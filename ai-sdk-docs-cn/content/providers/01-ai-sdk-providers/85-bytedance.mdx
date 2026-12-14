@@ -1,17 +1,60 @@
 ---
 title: ByteDance
-description: 了解如何在 AI SDK 中使用 ByteDance Seedance 视频模型与 Seedream 图像模型。
+description: 了解如何通过 AI Gateway 与直接提供商使用 ByteDance。
 ---
 
 # ByteDance 提供商
 
 [ByteDance](https://www.bytedance.com/) 提供商通过 [BytePlus ModelArk](https://docs.byteplus.com/en/docs/ModelArk/) 平台支持 Seedance 系列视频生成模型与 Seedream 系列图像生成模型。Seedance 提供高质量的文生视频与图生视频能力，包括音视频同步、首尾帧控制与多参考图生成（参见[视频生成 API](https://docs.byteplus.com/en/docs/ModelArk/Video_Generation_API)）。Seedream 提供文生图与图生图能力，包括多图融合与批量图像生成（参见[图像生成 API](https://docs.byteplus.com/en/docs/ModelArk/1824690)）。
+你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 ByteDance 模型，或使用 `@ai-sdk/bytedance` 直接连接。
 
-## 安装
+```ts provider="bytedance" model="bytedance/seedream-5.0-pro"
+import { generateImage } from 'ai';
+__PROVIDER_IMPORT__;
 
-ByteDance 提供商可通过 `@ai-sdk/bytedance` 模块获取，可以通过以下方式安装：
+const { image } = await generateImage({
+  model: __IMAGE_MODEL__,
+  prompt: 'A sunlit mountain village in watercolor.',
+});
 
-<InstallPackages packages="@ai-sdk/bytedance" />
+console.log(image.base64);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+网关功能与提供商选项的支持情况取决于模型以及处理请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/bytedance`
+
+要直接访问 ByteDance，请安装 `ai` 和 `@ai-sdk/bytedance`：
+
+<InstallPackages packages="ai @ai-sdk/bytedance" />
+
+在 `ARK_API_KEY` 环境变量中设置你的 ByteDance API 凭据：
+
+```bash
+export ARK_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/bytedance` 中的每一个 API。需要提供商专属 API 或自定义连接设置时，请使用直接提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/bytedance` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -41,7 +84,9 @@ const byteDance = createByteDance({
 
   为 API 调用使用不同的 URL 前缀，例如使用代理服务器。默认前缀为 `https://ark.ap-southeast.bytepluses.com/api/v3`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  可以传入一个函数，在每次请求前解析凭证，包括密钥轮换时。该函数可以返回字符串或 Promise。凭证的缓存与刷新由该函数自行管理。
 
   通过 `Authorization` 请求头发送的 API 密钥。默认取 `ARK_API_KEY` 环境变量。你可以在 BytePlus 控制台中[获取 API 密钥](https://console.byteplus.com/ark/apiKey)。
 
@@ -52,6 +97,10 @@ const byteDance = createByteDance({
 - **fetch** _(input: RequestInfo, init?: RequestInit) => Promise&lt;Response&gt;_
 
   自定义 [fetch](https://developer.mozilla.org/en-US/docs/Web/API/fetch) 实现。可以用它作为中间件拦截请求，或为测试等场景提供自定义 fetch 实现。
+
+## 模型能力
+
+你可以使用 `@ai-sdk/bytedance` 中的 `byteDanceModelCapabilities(modelId)` 按端点查询模型声明的能力与提供商选项，按端点分组。
 
 ## 图像模型
 
@@ -165,12 +214,17 @@ const { image } = await generateImage({
 
 ### 图像模型能力
 
-| 模型              | 模型 ID                                                  | 能力                                                                                                                                  |
-| ----------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Seedream 5.0 Pro  | `dola-seedream-5-0-pro-260628`                           | 文生图、单图/多图生图、交互式编辑（标记）。尺寸：1K、2K。格式：png、jpeg。最多 10 个参考图。                                           |
-| Seedream 5.0 Lite | `seedream-5-0-260128`（别名 `seedream-5-0-lite-260128`） | 文生图、单图/多图生图、批量生成。尺寸：2K、3K、4K。格式：png、jpeg。最多 14 个参考图。                                                |
-| Seedream 4.5      | `seedream-4-5-251128`                                    | 文生图、单图/多图生图、批量生成。尺寸：2K、4K。格式：jpeg。最多 14 个参考图。                                                         |
-| Seedream 4.0      | `seedream-4-0-250828`                                    | 文生图、单图/多图生图、批量生成、快速提示词模式。尺寸：1K、2K、4K。格式：jpeg。最多 14 个参考图。                                      |
+{/* model-capabilities:bytedance-image:start */}
+
+| 模型                           | 名称              | 能力                                                                                              | 图像编辑  | 蒙版输入  | 每次调用最大图像数 |
+| ------------------------------ | ----------------- | ------------------------------------------------------------------------------------------------- | --------- | --------- | ------------------ |
+| `dola-seedream-5-0-pro-260628` | Seedream 5.0 Pro  | 文生图、单图/多图生图、交互式编辑（标记）。尺寸：1K、2K。格式：png、jpeg。最多 10 个参考图。      | <Check /> | <Cross /> | 1                  |
+| `seedream-5-0-260128`          | Seedream 5.0 Lite | 文生图、单图/多图生图、批量生成。尺寸：2K、3K、4K。格式：png、jpeg。最多 14 个参考图。            | <Check /> | <Cross /> | 1                  |
+| `seedream-5-0-lite-260128`     | Seedream 5.0 Lite | 文生图、单图/多图生图、批量生成。尺寸：2K、3K、4K。格式：png、jpeg。最多 14 个参考图。            | <Check /> | <Cross /> | 1                  |
+| `seedream-4-5-251128`          | Seedream 4.5      | 文生图、单图/多图生图、批量生成。尺寸：2K、4K。格式：jpeg。最多 14 个参考图。                     | <Check /> | <Cross /> | 1                  |
+| `seedream-4-0-250828`          | Seedream 4.0      | 文生图、单图/多图生图、批量生成、快速提示词模式。尺寸：1K、2K、4K。格式：jpeg。最多 14 个参考图。 | <Check /> | <Cross /> | 1                  |
+
+{/* model-capabilities:bytedance-image:end */}
 
 <Note>
   如有需要，你也可以传入任意模型或端点 id 字符串，例如此处尚未列出的未来模型。AI SDK 集成目前不支持流式图像输出。
@@ -435,15 +489,19 @@ const { video } = await generateVideo({
 
 ### 视频模型能力
 
-| 模型                    | 模型 ID                             | 能力                                                                                                                                            |
-| ----------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Seedance 2.0            | `dreamina-seedance-2-0-260128`      | 文生视频、图生视频、参考视频（最多 3 个）、参考音频（最多 3 个）、音视频同步。时长：4-15 秒。分辨率：480p、720p。                                |
-| Seedance 2.0 Fast       | `dreamina-seedance-2-0-fast-260128` | 文生视频、图生视频、参考视频（最多 3 个）、参考音频（最多 3 个）、音视频同步。为速度优化。时长：4-15 秒。分辨率：480p、720p。                    |
-| Seedance 1.5 Pro        | `seedance-1-5-pro-251215`           | 文生视频、图生视频（首帧）、图生视频（首帧+尾帧）、音视频同步、草稿模式。时长：4-12 秒。分辨率：480p、720p、1080p。                              |
-| Seedance 1.0 Pro        | `seedance-1-0-pro-250528`           | 文生视频、图生视频（首帧）、图生视频（首帧+尾帧）。时长：2-12 秒。分辨率：480p、720p、1080p。                                                    |
-| Seedance 1.0 Pro Fast   | `seedance-1-0-pro-fast-251015`      | 文生视频、图生视频（首帧）。为速度与成本优化。时长：2-12 秒。                                                                                    |
-| Seedance 1.0 Lite (T2V) | `seedance-1-0-lite-t2v-250428`      | 仅文生视频。时长：2-12 秒。分辨率：480p、720p、1080p。                                                                                          |
-| Seedance 1.0 Lite (I2V) | `seedance-1-0-lite-i2v-250428`      | 图生视频（首帧）、图生视频（首帧+尾帧）、多参考图（1-4 张）。时长：2-12 秒。分辨率：480p、720p。                                                |
+{/* model-capabilities:bytedance-video:start */}
+
+| 模型                                | 名称                    | 能力                                                                                                                          | 图像输入                               | 首帧                                   | 尾帧                               | 参考图像                         | 参考视频                    | 音频                                   | 宽高比    | 分辨率    | 时长      | FPS       | 随机种子  |
+| ----------------------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | -------------------------------------- | ---------------------------------- | -------------------------------- | --------------------------- | -------------------------------------- | --------- | --------- | --------- | --------- | --------- |
+| `dreamina-seedance-2-0-fast-260128` | Seedance 2.0 Fast       | 文生视频、图生视频、参考视频（最多 3 个）、参考音频（最多 3 个）、音视频同步。为速度优化。时长：4-15 秒。分辨率：480p、720p。 | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持首帧和尾帧的模型。 | 条件性：需要支持参考图像的模型。 | 条件性：需要 Seedance 2.0。 | 条件性：需要支持音频的 Seedance 模型。 | <Check /> | <Check /> | <Check /> | <Cross /> | <Check /> |
+| `dreamina-seedance-2-0-260128`      | Seedance 2.0            | 文生视频、图生视频、参考视频（最多 3 个）、参考音频（最多 3 个）、音视频同步。时长：4-15 秒。分辨率：480p、720p。             | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持首帧和尾帧的模型。 | 条件性：需要支持参考图像的模型。 | 条件性：需要 Seedance 2.0。 | 条件性：需要支持音频的 Seedance 模型。 | <Check /> | <Check /> | <Check /> | <Cross /> | <Check /> |
+| `seedance-1-5-pro-251215`           | Seedance 1.5 Pro        | 文生视频、图生视频（首帧）、图生视频（首帧+尾帧）、音视频同步、草稿模式。时长：4-12 秒。分辨率：480p、720p、1080p。           | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持首帧和尾帧的模型。 | 条件性：需要支持参考图像的模型。 | 条件性：需要 Seedance 2.0。 | 条件性：需要支持音频的 Seedance 模型。 | <Check /> | <Check /> | <Check /> | <Cross /> | <Check /> |
+| `seedance-1-0-pro-250528`           | Seedance 1.0 Pro        | 文生视频、图生视频（首帧）、图生视频（首帧+尾帧）。时长：2-12 秒。分辨率：480p、720p、1080p。                                 | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持首帧和尾帧的模型。 | 条件性：需要支持参考图像的模型。 | 条件性：需要 Seedance 2.0。 | 条件性：需要支持音频的 Seedance 模型。 | <Check /> | <Check /> | <Check /> | <Cross /> | <Check /> |
+| `seedance-1-0-pro-fast-251015`      | Seedance 1.0 Pro Fast   | 文生视频、图生视频（首帧）。为速度与成本优化。时长：2-12 秒。                                                                 | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持首帧和尾帧的模型。 | 条件性：需要支持参考图像的模型。 | 条件性：需要 Seedance 2.0。 | 条件性：需要支持音频的 Seedance 模型。 | <Check /> | <Check /> | <Check /> | <Cross /> | <Check /> |
+| `seedance-1-0-lite-t2v-250428`      | Seedance 1.0 Lite (T2V) | 仅文生视频。时长：2-12 秒。分辨率：480p、720p、1080p。                                                                        | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持首帧和尾帧的模型。 | 条件性：需要支持参考图像的模型。 | 条件性：需要 Seedance 2.0。 | 条件性：需要支持音频的 Seedance 模型。 | <Check /> | <Check /> | <Check /> | <Cross /> | <Check /> |
+| `seedance-1-0-lite-i2v-250428`      | Seedance 1.0 Lite (I2V) | 图生视频（首帧）、图生视频（首帧+尾帧）、多参考图（1-4 张）。时长：2-12 秒。分辨率：480p、720p。                              | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持图像的 Seedance 模型。 | 条件性：需要支持首帧和尾帧的模型。 | 条件性：需要支持参考图像的模型。 | 条件性：需要 Seedance 2.0。 | 条件性：需要支持音频的 Seedance 模型。 | <Check /> | <Check /> | <Check /> | <Cross /> | <Check /> |
+
+{/* model-capabilities:bytedance-video:end */}
 
 支持的宽高比：`16:9`、`4:3`、`1:1`、`3:4`、`9:16`、`21:9`、`adaptive`（仅图生视频）。
 
@@ -452,3 +510,32 @@ const { video } = await generateVideo({
 <Note>
   如有需要，你也可以传入任意模型 ID 字符串，例如此处尚未列出的未来模型。
 </Note>
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:bytedance-provider-options:start */}
+
+| 操作  | 选项                        | 描述                                                                                                                                                                                          |
+| ----- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| image | `watermark`                 | 是否在输出图像右下角添加"AI 生成"水印。                                                                                                                                                        |
+| image | `outputFormat`              | 生成的图像文件格式。`seedream-5-0` 和 `dola-seedream-5-0-pro` 支持此选项；`seedream-4-5` / `seedream-4-0` 始终返回 `jpeg`。                                                                    |
+| image | `size`                      | 分辨率级别（如 `1K`、`2K`、`3K`、`4K`），可作为通过顶层 `size` 参数传递像素尺寸的替代方案。设置后将覆盖顶层 `size`。可用级别因模型而异。                                                        |
+| image | `sequentialImageGeneration` | 设为 `'auto'` 可批量生成一组相关图像（如分镜或品牌视觉素材）。默认为 `'disabled'`（单张图像）。                                                                                                |
+| image | `maxImages`                 | `sequentialImageGeneration` 为 `'auto'` 时可生成的最大图像数量。输入参考图像数与生成图像数之和不得超过模型上限。                                                                                |
+| image | `optimizePromptMode`        | 提示词优化模式。`seedream-4-0` 同时支持 `'standard'` 与 `'fast'`；其他模型仅支持 `'standard'`。                                                                                                |
+| video | `watermark`                 | watermark                                                                                                                                                                                     |
+| video | `generateAudio`             | generateAudio                                                                                                                                                                                 |
+| video | `cameraFixed`               | cameraFixed                                                                                                                                                                                   |
+| video | `returnLastFrame`           | returnLastFrame                                                                                                                                                                               |
+| video | `serviceTier`               | serviceTier                                                                                                                                                                                   |
+| video | `draft`                     | draft                                                                                                                                                                                         |
+| video | `lastFrameImage`            | lastFrameImage                                                                                                                                                                                |
+| video | `referenceImages`           | referenceImages                                                                                                                                                                               |
+| video | `referenceVideos`           | referenceVideos                                                                                                                                                                               |
+| video | `referenceAudio`            | referenceAudio                                                                                                                                                                                |
+| video | `pollIntervalMs`            | pollIntervalMs                                                                                                                                                                                |
+| video | `pollTimeoutMs`             | pollTimeoutMs                                                                                                                                                                                 |
+
+{/* model-capabilities:bytedance-provider-options:end */}

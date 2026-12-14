@@ -1,17 +1,57 @@
 ---
 title: xAI Grok
-description: 了解如何使用 xAI Grok 和 Imagine。
+description: 了解如何通过 AI Gateway 与直连提供商使用 xAI。
 ---
 
 # xAI Grok 提供商
 
-[xAI Grok](https://x.ai) 提供商为 [xAI API](https://x.ai/api) 提供语言模型支持。
+[xAI Grok](https://x.ai) 提供商为 [xAI API](https://x.ai/api) 提供语言模型支持。你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 xAI 模型，或使用 `@ai-sdk/xai` 直接连接。
 
-## 安装
+```ts provider="xai" model="spacexai/grok-4.7"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
 
-xAI Grok 提供商通过 `@ai-sdk/xai` 模块提供。你可以使用以下命令安装：
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
 
-<InstallPackages packages="@ai-sdk/xai" />
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。网关（Gateway）通过单一 API 密钥提供跨提供商的模型访问，并支持用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。配置请参阅 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参阅[模型目录](https://vercel.com/ai-gateway/models)。
+
+网关功能与提供商选项的支持情况取决于模型以及处理请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/xai`
+
+如需直接访问 xAI，请安装 `ai` 和 `@ai-sdk/xai`：
+
+<InstallPackages packages="ai @ai-sdk/xai" />
+
+在 `XAI_API_KEY` 环境变量中设置你的 xAI API 凭证：
+
+```bash
+export XAI_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/xai` 中的所有 API。若需提供商特有的 API 或自定义连接设置，请使用直连提供商。
+
+<Note>
+  以下章节介绍直连的 `@ai-sdk/xai` 提供商，包括其模型工厂方法与设置。网关侧的模型与功能可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -37,9 +77,11 @@ const xai = createXai({
 
   用于 API 调用的其他 URL 前缀，例如使用代理服务器。默认前缀为 `https://api.x.ai/v1`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
   通过 `Authorization` 请求头发送的 API 密钥。默认读取 `XAI_API_KEY` 环境变量。
+
+  函数会在每次请求前被调用，且可以返回一个 Promise。可用它提供刷新后的凭证；Promise 值每次都会解析为同一个密钥。
 
 - **headers** _Record&lt;string,string&gt;_
 
@@ -96,10 +138,10 @@ AI SDK 选项接受以下取值，但每个 xAI 模型仅支持其中的子集�
 - `'low'` — 使用少量推理 token，但仍然快速。适合一般智能体场景和工具调用。
 - `'medium'` — 更多思考，适合对延迟不太敏感的应用，例如复杂数据分析和长上下文推理。
 - `'high'` — 使用更多推理 token 进行更深入的思考。适合极具挑战性的问题、复杂数学、多步逻辑和竞赛级任务。
-- `'xhigh'` — 为最具挑战性的任务使用最多的推理 token。该级别仅 `grok-4.6` 支持。
+- `'xhigh'` — 最高的可配置推理力度。能力审计（capability audit）观测到 `grok-4.5`、`grok-4.6`、`grok-4.7`、Grok 4 fast 变体、`grok-4`、`grok-3` 和 `grok-3-mini` 均接受该取值。
 
 <Note>
-  支持情况与默认值因模型而异。`grok-4.3` 支持 `'none'`、`'low'`、`'medium'` 和 `'high'`。`grok-4.5` 支持 `'low'`、`'medium'` 和 `'high'`，默认为 `'high'`，且无法禁用推理。`grok-4.6` 支持 `'low'`、`'medium'`、`'high'` 和 `'xhigh'`，默认为 `'high'`。`grok-4.20-reasoning` 和 `grok-4.20-non-reasoning` 变体不接受此选项。对于 `grok-4.20-multi-agent`，`'low'`、`'medium'` 和 `'high'` 控制的是智能体数量而非推理深度。当前细节请参阅 xAI 的[推理文档](https://docs.x.ai/developers/model-capabilities/text/reasoning)和 [Grok 4.6 模型页面](https://docs.x.ai/developers/models/grok-4.6)。
+  支持情况与默认值因模型而异。`grok-4.3` 支持 `'none'`、`'low'`、`'medium'` 和 `'high'`。`grok-4.5`、`grok-4.6` 和 `grok-4.7` 接受 `'low'`、`'medium'`、`'high'` 和 `'xhigh'`，并拒绝 `'none'`。fast 非推理模型（`grok-4-fast-non-reasoning` 和 `grok-4-1-fast-non-reasoning`）只有在显式指定 `'low'`、`'medium'`、`'high'` 或 `'xhigh'` 推理力度时才会返回推理内容。`grok-4.20-reasoning` 和 `grok-4.20-non-reasoning` 变体不接受此选项。对于 `grok-4.20-multi-agent`，`'low'`、`'medium'` 和 `'high'` 控制的是智能体数量而非推理深度。当前细节请参阅 xAI 的[推理文档](https://docs.x.ai/developers/model-capabilities/text/reasoning)和 [Grok 4.6 模型页面](https://docs.x.ai/developers/models/grok-4.6)。SDK 会把可移植的推理设置映射为模型目录中声明的力度，包括上述经过审计的可配置模型的 `'xhigh'`。
 </Note>
 
 ### 优先级处理
@@ -126,6 +168,8 @@ console.log(providerMetadata?.xai?.serviceTier);
 优先级请求按更高的每 token 费率计费，且 xAI 仅在响应确认处于优先级层时才按该费率收费——因此请从 `providerMetadata.xai.serviceTier` 读回实际应用的层级，而不是假定你发出的请求就是你得到的层级。省略该选项等价于 `'default'`。参见 xAI 的[优先级处理文档](https://docs.x.ai/developers/advanced-api-usage/priority-processing)。
 
 ## 实时模型
+
+受信任的[服务器自有连接](/docs/ai-sdk-core/realtime#server-owned-connections)会使用 `getServerWebSocketConfig()`，携带解析后的凭证请求头，并把所选模型放入 URL。仅支持对话（conversation）意图。提供商报告的总量、可用模态/缓存计数和语音转写（transcription）时长，在存在时会以规范化用量的形式暴露。
 
 <Note type="warning">实时（Realtime）是一项实验性功能。</Note>
 
@@ -249,6 +293,8 @@ console.log(text);
 console.log('Citations:', sources);
 ```
 
+每条引用（citation）都会作为一个 `source` 返回。使用 `streamText` 时，每条引用会在被添加时作为 `source` 流部分（stream part）发出一次。
+
 #### 网络搜索参数
 
 - **allowedDomains** _string[]_
@@ -286,6 +332,8 @@ const { text, sources } = await generateText({
   },
 });
 ```
+
+X 搜索工具调用的 `input` 包含 xAI 原样发送的搜索参数，例如 `query`、`limit` 和 `mode`。这些字段及其类型并非固定。
 
 #### X 搜索参数
 
@@ -413,6 +461,8 @@ const { text } = await generateText({
   },
 });
 ```
+
+MCP 服务器工具调用的 `input` 包含模型传给 MCP 工具的参数，例如 `{ city: 'San Francisco' }`。具体字段取决于所调用的 MCP 工具。
 
 #### MCP 服务器参数
 
@@ -546,11 +596,11 @@ const result = await generateText({
 
 - **logprobs** _boolean_
 
-  返回输出 token 的对数概率。`grok-4.20` 及更新的模型会静默忽略此项。
+  请求输出 token 的对数概率。能力审计在 Responses API 输出中（包括较旧的模型）未观测到任何 token 概率，因此目录支持状态为 `unknown`。
 
 - **topLogprobs** _number_
 
-  每个 token 位置返回的最可能 token 数量（0-8）。设置后会自动启用 `logprobs`。`grok-4.20` 及更新的模型会静默忽略此项。
+  每个 token 位置请求的最可能 token 数量（0-8）。设置后会自动启用 `logprobs`。审计未观测到该设置产生 token 概率，因此目录支持状态为 `unknown`。
 
 - **minP** _number_
 
@@ -612,20 +662,28 @@ xAI 提供商通过[批处理 API](https://docs.x.ai/developers/advanced-api-usa
 
 ## 模型能力
 
-| 模型                          | 图像输入    | 对象生成          | 工具使用   | 工具流式传输   | 推理      |
-| ----------------------------- | ----------- | ----------------- | ---------- | -------------- | --------- |
-| `grok-4.6`                    | <Check />   | <Check />         | <Check />  | <Check />      | <Check /> |
-| `grok-4.5`                    | <Check />   | <Check />         | <Check />  | <Check />      | <Check /> |
-| `grok-4.20-reasoning`         | <Check />   | <Check />         | <Check />  | <Check />      | <Check /> |
-| `grok-4.20-non-reasoning`     | <Check />   | <Check />         | <Check />  | <Check />      | <Cross /> |
-| `grok-4-1-fast-reasoning`     | <Check />   | <Check />         | <Check />  | <Check />      | <Check /> |
-| `grok-4-1-fast-non-reasoning` | <Check />   | <Check />         | <Check />  | <Check />      | <Cross /> |
-| `grok-4-1`                    | <Cross />   | <Check />         | <Check />  | <Check />      | <Cross /> |
-| `grok-4-fast-reasoning`       | <Check />   | <Check />         | <Check />  | <Check />      | <Check /> |
-| `grok-4-fast-non-reasoning`   | <Check />   | <Check />         | <Check />  | <Check />      | <Cross /> |
-| `grok-code-fast-1`            | <Cross />   | <Check />         | <Check />  | <Check />      | <Check /> |
-| `grok-3`                      | <Cross />   | <Check />         | <Check />  | <Check />      | <Cross /> |
-| `grok-3-mini`                 | <Cross />   | <Check />         | <Check />  | <Check />      | <Check /> |
+你可以使用 `@ai-sdk/xai` 中的 `xaiModelCapabilities(modelId)` 按端点查询模型声明的能力与提供商选项。
+
+{/* model-capabilities:xai-language:start */}
+
+| 模型                          | 图像输入    | 对象生成          | 工具使用   | 工具流式传输   | 推理                                                   |
+| ----------------------------- | ----------- | ----------------- | ---------- | -------------- | ------------------------------------------------------ |
+| `grok-4.7`                    | <Check />   | <Check />         | <Check />  | <Check />      | <Check />                                              |
+| `grok-4.6`                    | <Check />   | <Check />         | <Check />  | <Check />      | <Check />                                              |
+| `grok-4.5`                    | <Check />   | <Check />         | <Check />  | <Check />      | <Check />                                              |
+| `grok-4.20-reasoning`         | <Check />   | <Check />         | <Check />  | <Check />      | <Check />                                              |
+| `grok-4.20-non-reasoning`     | <Check />   | <Check />         | <Check />  | <Check />      | <Cross />                                              |
+| `grok-4-1-fast-reasoning`     | <Check />   | <Check />         | <Check />  | <Check />      | <Check />                                              |
+| `grok-4-1-fast-non-reasoning` | <Check />   | <Check />         | <Check />  | <Check />      | 条件性：需要显式指定 low、medium、high 或 xhigh 推理力度；默认禁用。 |
+| `grok-4-1`                    | <Cross />   | <Check />         | <Check />  | <Check />      | <Check />                                              |
+| `grok-4-fast-reasoning`       | <Check />   | <Check />         | <Check />  | <Check />      | <Check />                                              |
+| `grok-4-fast-non-reasoning`   | <Check />   | <Check />         | <Check />  | <Check />      | 条件性：需要显式指定 low、medium、high 或 xhigh 推理力度；默认禁用。 |
+| `grok-code-fast-1`            | <Cross />   | <Check />         | <Check />  | <Check />      | <Check />                                              |
+| `grok-4`                      | <Check />   | <Check />         | <Check />  | <Check />      | <Check />                                              |
+| `grok-3`                      | <Check />   | <Check />         | <Check />  | <Check />      | <Check />                                              |
+| `grok-3-mini`                 | <Check />   | <Check />         | <Check />  | <Check />      | <Check />                                              |
+
+{/* model-capabilities:xai-language:end */}
 
 <Note>
   上表仅列出热门模型。可用模型的完整列表请参阅 [xAI 文档](https://docs.x.ai/docs#models)。如有需要，你也可以将任何可用的提供商模型 ID 作为字符串传入。
@@ -751,9 +809,13 @@ const { traceId, duration, audioTimestamps } = result.providerMetadata.xai;
 
 ### 模型能力
 
+{/* model-capabilities:xai-speech:start */}
+
 | 模型      | 语言      | 语速      | 输出格式                    |
 | --------- | --------- | --------- | -------------------------- |
 | `default` | <Check /> | <Check /> | mp3, wav, pcm, mulaw, alaw |
+
+{/* model-capabilities:xai-speech:end */}
 
 ## 语音转写模型
 
@@ -775,6 +837,8 @@ const result = await transcribe({
   audio: await readFile('meeting.mp3'),
 });
 ```
+
+xAI 返回的词级时间信息会通过可选的 `result.words` 数组暴露，即使未设置任何时间选项也是如此。为保持兼容，`result.segments` 仍会包含同样的词级时间信息。共享的 `timestampGranularities: ['word']` 选项无需额外的 xAI 控制项。xAI 不提供单独的字幕分段，请求 `'segment'` 时会给出警告。
 
 ### 提供商选项
 
@@ -841,7 +905,7 @@ const result = await transcribe({
 
 - **streaming** _object_
 
-  通过 WebSocket 进行流式语音转文本的选项。与 `experimental_streamTranscribe` 一起使用。
+  通过 WebSocket 进行流式语音转文本的选项。与 `streamTranscription` 一起使用。
   - **interimResults** _boolean_
 
     在语音处理过程中输出部分转写结果。
@@ -860,13 +924,17 @@ const result = await transcribe({
 
 ### 模型能力
 
+{/* model-capabilities:xai-transcription:start */}
+
 | 模型                        | 请求/响应        | 流式      | 词级时间戳      | 说话人分离  | 多声道       |
 | --------------------------- | ---------------- | --------- | --------------- | ----------- | ------------ |
 | `default`                   | <Check />        | <Check /> | <Check />       | <Check />   | <Check />    |
 | `grok-voice-transcribe-2.0` | <Check />        | <Check /> | <Check />       | <Check />   | <Check />    |
 
+{/* model-capabilities:xai-transcription:end */}
+
 <Note>
-  词级时间戳、说话人分离结果和分段仅在请求/响应路径（`transcribe`）上返回。流式转写（`experimental_streamTranscribe`）会输出带话语级时间信息的部分与最终转写文本，但不提供逐词时间戳、说话人标签或分段。
+  词级时间戳、说话人分离结果和分段仅在请求/响应路径（`transcribe`）上返回。流式转写（`streamTranscription`）会输出带话语级时间信息的部分与最终转写文本，但不提供逐词时间戳、说话人标签或分段。
 </Note>
 
 ## 图像模型
@@ -984,14 +1052,97 @@ const { images } = await generateImage({
 
 - **quality** _'low' | 'medium' | 'high' | 'auto'_
 
-  图像质量级别。仅 `grok-imagine-image-2.0` 支持，接受 `low`、`medium` 和 `auto`。省略时默认为 `auto`：生成时使用 `low`，编辑时使用 `medium`，并按实际提供的质量计费。`high` 未被 xAI 文档记载，但仍被旧模型接受，为向后兼容而保留。
+  `grok-imagine-image-2.0` 接受 `low`、`medium` 和 `auto`，并拒绝 `high`。省略时默认为 `auto`：生成时使用 `low`，编辑时使用 `medium`，并按实际提供的质量计费。较旧的 `grok-imagine-image` 和 `grok-imagine-image-pro` 接受 `low`、`medium` 和 `high`，并拒绝 `auto`。该审计只验证了参数是否被接受，未评估视觉质量差异。
+
+- **output_format** _string_
+
+  请求某种图像编码。在默认分辨率下，审计验证了 `jpeg` 会返回 JPEG 输出，但在所有三个图像模型上，`png` 同样返回了 JPEG。单独探测的 `2k` 分辨率则返回 PNG。不要仅依赖该选项来保证 PNG 输出。
+
+- **responseFormat** _'url' | 'b64_json'_
+
+  xAI 返回生成图像时使用的格式。默认为 `b64_json`。设为 `url` 时，xAI 会为每张图像返回一个临时托管 URL。图像仍会被下载，因此 `image.base64` 和 `image.uint8Array` 照常可用，该 URL 则在提供商元数据中提供。批量图像请求始终使用 `b64_json`。
+
+- **storageOptions** _object_
+
+  将每张生成的图像存储到 xAI Files API。生成和编辑均可用，且与 `responseFormat` 无关。设置 `filename`，以及可选的 `expiresAfter`（秒，1 小时到 30 天；省略则永久保留文件）和 `publicUrl`（`true`，或 `{ expiresAfter }`，以秒计，1 小时到 30 天且不超过文件自身的 `expiresAfter`）。已存储文件的详情和存储错误会在提供商元数据中按图像返回。批量图像请求不支持。
+
+### 图像 URL
+
+将 `responseFormat` 设为 `url`，即可在 `providerMetadata.xai.images` 中获取每张生成图像的 xAI 托管 URL：
+
+```ts
+import { xai, type XaiImageModelOptions } from '@ai-sdk/xai';
+import { generateImage } from 'ai';
+
+const { image, providerMetadata } = await generateImage({
+  model: xai.image('grok-imagine-image'),
+  prompt: 'A futuristic cityscape at sunset',
+  providerOptions: {
+    xai: {
+      responseFormat: 'url',
+    } satisfies XaiImageModelOptions,
+  },
+});
+
+const imageUrl = providerMetadata.xai.images[0].url;
+```
+
+<Note>
+  这些 URL 是临时的。如果需要保留图像，请下载它，或使用 `image.uint8Array`。
+</Note>
+
+### 在 xAI Files 中存储图像
+
+设置 `storageOptions`，将每张生成的图像在 [xAI Files API](https://docs.x.ai/developers/model-capabilities/imagine/files/outputs) 中保留一份副本，并可选地附带公开 URL：
+
+```ts
+import { xai, type XaiImageModelOptions } from '@ai-sdk/xai';
+import { generateImage } from 'ai';
+
+const { image, providerMetadata } = await generateImage({
+  model: xai.image('grok-imagine-image'),
+  prompt: 'A futuristic cityscape at sunset',
+  providerOptions: {
+    xai: {
+      storageOptions: {
+        filename: 'cityscape.jpg',
+        expiresAfter: 86400, // 24 hours
+        publicUrl: true,
+      },
+    } satisfies XaiImageModelOptions,
+  },
+});
+
+const { fileOutput, storageError } = providerMetadata.xai.images[0];
+console.log(fileOutput?.fileId, fileOutput?.publicUrl, storageError);
+```
+
+图像会照常返回。如果 xAI 无法存储它，调用仍会成功，并由 `storageError` 说明原因。如果只是公开 URL 未能创建，则会设置 `fileOutput.publicUrlError`，文件仍会被存储。
+
+<Note>
+  对于 Zero Data Retention（零数据保留）团队，xAI 不会存储输出，因此 `storageOptions` 和 `responseFormat: 'url'` 对它们不可用。
+</Note>
+
+### 图像提供商元数据
+
+`providerMetadata.xai.images` 中每张生成的图像对应一个条目。每个条目可能包含：
+
+- **revisedPrompt** _string_ - xAI 改写原始提示词时实际使用的提示词。
+- **url** _string_ - 临时 xAI 托管 URL（当 xAI 有返回时，即 `responseFormat: 'url'`）。
+- **fileOutput** _object_ - 当设置了 `storageOptions` 且存储成功时的已存储文件：`fileId`、`filename`，以及在存在时的 `expiresAt`（Unix 秒）、`publicUrl`、`publicUrlExpiresAt`（Unix 秒）和 `publicUrlError`。
+- **storageError** _string_ - 当设置了 `storageOptions` 却无法存储图像时的原因说明。
 
 ### 图像模型能力
 
+{/* model-capabilities:xai-image:start */}
+
 | 模型                     | 分辨率             | 宽高比                                                                                                                     | 图像编辑     |
+| ------------------------ | ------------------ | -------------------------------------------------------------------------------------------------------------------------- | ------------- |
 | `grok-imagine-image-2.0` | `1k`, `1.5k`, `2k` | `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`, `2:1`, `1:2`, `19.5:9`, `9:19.5`, `20:9`, `9:20`, `21:9`, `5:2`, `auto` | <Check />     |
-| `grok-imagine-image-pro` | `1k`, `1.5k`, `2k` | `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`, `2:1`, `1:2`, `19.5:9`, `9:19.5`, `20:9`, `9:20`, `auto`                | <Check />     |
-| `grok-imagine-image`     | `1k`               | `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`, `2:1`, `1:2`, `19.5:9`, `9:19.5`, `20:9`, `9:20`, `auto`                | <Check />     |
+| `grok-imagine-image-pro` | `1k`, `1.5k`, `2k` | `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`, `2:1`, `1:2`, `19.5:9`, `9:19.5`, `20:9`, `9:20`, `21:9`, `5:2`, `auto` | <Check />     |
+| `grok-imagine-image`     | `1k`, `2k`         | `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`, `2:1`, `1:2`, `19.5:9`, `9:19.5`, `20:9`, `9:20`, `21:9`, `5:2`, `auto` | <Check />     |
+
+{/* model-capabilities:xai-image:end */}
 
 `grok-imagine-image-2.0` 是 xAI 最新的图像模型。
 
@@ -1309,6 +1460,31 @@ const { video } = await generateVideo({
 - **resolution** _'480p' | '720p' | '1080p'_
 
   视频分辨率。使用 SDK 的标准 `resolution` 参数时，`1920x1080` 映射为 `1080p`，`1280x720` 映射为 `720p`，`854x480` 映射为 `480p`。使用该提供商选项可直接传入原生格式。`1080p` 需要 `grok-imagine-video-1.5` 模型，且仅适用于文生视频和图生视频；参考图生视频上限为 `720p`（`1080p` 请求会被降级并给出警告）。
+
+- **output** _object_
+
+  将完成的视频直接交付给调用方管理的存储。生成、编辑和扩展均支持。将 **output.uploadUrl** 设置为一个签名的 HTTPS PUT URL，例如 S3/GCS 预签名 URL 或 Azure Blob SAS URL。该 URL 必须允许 `Content-Type: video/mp4`；Azure Blob 主机还会收到 `x-ms-blob-type: BlockBlob`。请在签名过期前预留足够的生成与上传时间。包含 userinfo 或片段（fragment）的 URL 会在请求开始前被拒绝。
+
+  上传由 xAI 执行；SDK 会继续轮询直至完成，且不会下载目标内容，即使 xAI 同时返回了视频 URL。结果为 `uploadedVideos: 1` 和 `videos: []`。在仅有上传的结果中访问 `result.video` 会抛出 `NoVideoGeneratedError`；请改用 `result.uploadedVideos`。不使用 `output` 时，既有的可下载视频行为保持不变。
+
+  `storageOptions` 会独立地在 xAI Files 中持久化一份副本。同时提供这两个请求字段时，两者都会被转发。Files 元数据和错误仍可通过 `providerMetadata.xai.fileOutput` 和 `storageError` 获取，且在上传模式下不会下载 Files URL。
+
+  请将签名 URL 视为凭证。直连 xAI 提供商只在其操作引用中持久化一个上传交付标志，并对上传请求失败进行脱敏。请避免记录提供商选项、自定义 fetch 请求或原始提供商诊断信息。"完成"是指 xAI 报告操作已完成，并不代表对存储持久性的独立验证。在依赖目标对象之前，请先确认它确实存在。
+
+```ts
+const result = await generateVideo({
+  model: xai.video('grok-imagine-video-1.5'),
+  prompt: 'A blue ball rolls across a white surface.',
+  providerOptions: {
+    xai: {
+      output: { uploadUrl: signedPutUrl },
+      // For editing, also set mode: 'edit-video' and videoUrl: sourceVideoUrl.
+    } satisfies XaiVideoModelOptions,
+  },
+});
+
+console.log('Videos delivered by xAI:', result.uploadedVideos);
+```
 
 - **user** _string_
 

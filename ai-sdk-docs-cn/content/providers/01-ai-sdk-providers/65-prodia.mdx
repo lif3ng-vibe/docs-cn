@@ -1,17 +1,57 @@
 ---
 title: Prodia
-description: 了解如何在 AI SDK 中使用 Prodia 的模型。
+description: 了解如何通过 AI Gateway 与直连提供商使用 Prodia。
 ---
 
 # Prodia 提供商
 
-[Prodia](https://prodia.com/) 是一个面向生成式 AI 的快速推理平台，基于 FLUX 和 Stable Diffusion 模型提供高速图像生成。
+[Prodia](https://prodia.com/) 是一个面向生成式 AI 的快速推理平台，基于 FLUX 和 Stable Diffusion 模型提供高速图像生成。你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 Prodia 模型，或使用 `@ai-sdk/prodia` 直接连接。
 
-## 安装
+```ts provider="prodia" model="prodia/flux-fast-schnell"
+import { generateImage } from 'ai';
+__PROVIDER_IMPORT__;
 
-Prodia 提供商包含在 `@ai-sdk/prodia` 模块中，可以通过以下方式安装：
+const { image } = await generateImage({
+  model: __IMAGE_MODEL__,
+  prompt: 'A sunlit mountain village in watercolor.',
+});
 
-<InstallPackages packages="@ai-sdk/prodia" />
+console.log(image.base64);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。网关（Gateway）通过单一 API 密钥提供跨提供商的模型访问，并支持用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。配置请参阅 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参阅[模型目录](https://vercel.com/ai-gateway/models)。
+
+网关功能与提供商选项的支持情况取决于模型以及处理请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/prodia`
+
+如需直接访问 Prodia，请安装 `ai` 和 `@ai-sdk/prodia`：
+
+<InstallPackages packages="ai @ai-sdk/prodia" />
+
+在 `PRODIA_TOKEN` 环境变量中设置你的 Prodia API 凭证：
+
+```bash
+export PRODIA_TOKEN=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/prodia` 中的所有 API。若需提供商特有的 API 或自定义连接设置，请使用直连提供商。
+
+<Note>
+  以下章节介绍直连的 `@ai-sdk/prodia` 提供商，包括其模型工厂方法与设置。网关侧的模型与功能可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -42,7 +82,9 @@ const prodia = createProdia({
   为 API 调用使用不同的 URL 前缀。
   默认前缀为 `https://inference.prodia.com/v2`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  可以传入一个函数，在每次请求前解析凭证，包括密钥轮换的情形。该函数可以返回字符串或 Promise。凭证的缓存与刷新由该函数自行管理。
 
   以 Bearer token 形式通过 `Authorization` 请求头发送的 API 密钥。
   默认取 `PRODIA_TOKEN` 环境变量。
@@ -81,12 +123,18 @@ console.log(`Image saved to ${filename}`);
 
 ### 模型能力
 
+可以使用 `@ai-sdk/prodia` 中的 `prodiaModelCapabilities(modelId)` 按端点分组查询某个模型声明的能力和提供商选项。
+
 Prodia 为多种图像生成模型提供快速推理。以下是受支持的模型类型：
 
-| 模型                                     | 描述                              |
-| ---------------------------------------- | ---------------------------------------------------- |
-| `inference.flux-fast.schnell.txt2img.v2` | 用于文生图的快速 FLUX Schnell 模型 |
-| `inference.flux.schnell.txt2img.v2`      | 用于文生图的 FLUX Schnell 模型      |
+{/* model-capabilities:prodia-image:start */}
+
+| 模型                                     | 描述                              | 尺寸                                                                     | 图像编辑    | 蒙版输入   | 单次调用最大图像数  |
+| ---------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------- | ---------- | ------------------- |
+| `inference.flux-fast.schnell.txt2img.v2` | 用于文生图的快速 FLUX Schnell 模型 | 输出宽度和高度（像素），通过 size 或 providerOptions.prodia 配置。 | <Cross />     | <Cross />  | 1                   |
+| `inference.flux.schnell.txt2img.v2`      | 用于文生图的 FLUX Schnell 模型      | 输出宽度和高度（像素），通过 size 或 providerOptions.prodia 配置。 | <Cross />     | <Cross />  | 1                   |
+
+{/* model-capabilities:prodia-image:end */}
 
 <Note>
   Prodia 还支持其他模型 ID。完整的可用
@@ -181,3 +229,43 @@ console.log('Job ID:', metadata?.jobId);
 console.log('Seed:', metadata?.seed);
 console.log('Elapsed:', metadata?.elapsed);
 ```
+
+## 语言模型能力
+
+{/* model-capabilities:prodia-language:start */}
+
+| 模型                               | 图像输入   | 对象生成          | 工具使用   | 工具流式传输   | 文本生成        | 图像生成         |
+| ---------------------------------- | ----------- | ----------------- | ---------- | -------------- | --------------- | ---------------- |
+| `inference.nano-banana.img2img.v2` | <Check />   | <Cross />         | <Cross />  | <Cross />      | <Cross />       | <Check />        |
+
+{/* model-capabilities:prodia-language:end */}
+
+## 视频模型能力
+
+{/* model-capabilities:prodia-video:start */}
+
+| 模型                                   | 图像输入   | 首帧       | 尾帧       | 参考图像         | 参考视频         | 音频       | 宽高比       | 分辨率                                                                           | 时长      | FPS       | 随机种子  |
+| -------------------------------------- | ----------- | ----------- | ---------- | ---------------- | --------------- | --------- | ------------ | ------------------------------------------------------------------ | --------- | --------- | --------- |
+| `inference.wan2-2.lightning.txt2vid.v0` | <Cross />   | <Cross />   | <Cross />  | <Cross />        | <Cross />       | <Cross /> | <Cross />    | 条件性：通过 providerOptions.prodia.resolution 配置。 | <Cross /> | <Cross /> | <Check /> |
+| `inference.wan2-2.lightning.img2vid.v0` | <Check />   | <Cross />   | <Cross />  | <Cross />        | <Cross />       | <Cross /> | <Cross />    | 条件性：通过 providerOptions.prodia.resolution 配置。 | <Cross /> | <Cross /> | <Check /> |
+
+{/* model-capabilities:prodia-video:end */}
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:prodia-provider-options:start */}
+
+| 操作      | 选项          | 说明                                                                         |
+| --------- | ------------- | ---------------------------------------------------------------------------- |
+| image     | `steps`       | 要执行的计算迭代次数。次数越多通常质量越高。 |
+| image     | `width`       | 输出图像的宽度（像素）。                                         |
+| image     | `height`      | 输出图像的高度（像素）。                                        |
+| image     | `stylePreset` | 为输出图像应用视觉主题。                                   |
+| image     | `loras`       | 使用 LoRa 模型增强输出。                                        |
+| image     | `progressive` | 使用 JPEG 输出时，返回渐进式 JPEG。                           |
+| language  | `aspectRatio` | 输出图像的宽高比。                                           |
+| video     | `resolution`  | 视频分辨率（如 "480p"、"720p"）。                                      |
+
+{/* model-capabilities:prodia-provider-options:end */}

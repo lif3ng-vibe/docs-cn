@@ -1,17 +1,60 @@
 ---
 title: Fal
-description: 了解如何在 AI SDK 中使用 Fal AI 模型。
+description: 了解如何结合 AI Gateway 与直接提供商使用 Fal。
 ---
 
 # Fal 提供商
 
 [Fal AI](https://fal.ai/) 为开发者提供了一个具备极速推理能力的生成式媒体平台。其平台针对扩散模型的运行做了性能优化，速度最高可达替代方案的 4 倍。
+你可以使用 [AI Gateway](/providers/ai-sdk-providers/ai-gateway) 调用下方展示的共享模型（由 Gateway 支持的提供商提供服务），也可以使用 `@ai-sdk/fal` 直接向 Fal 发送请求。Gateway 目前不会将请求路由到 Fal。
 
-## 安装
+```ts provider="fal" model="bfl/flux-pro-1.1"
+import { generateImage } from 'ai';
+__PROVIDER_IMPORT__;
 
-Fal 提供商可通过 `@ai-sdk/fal` 模块获取，可以通过以下方式安装：
+const { image } = await generateImage({
+  model: __IMAGE_MODEL__,
+  prompt: 'A sunlit mountain village in watercolor.',
+});
 
-<InstallPackages packages="@ai-sdk/fal" />
+console.log(image.base64);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+当前的 [Gateway 提供商列表](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options#available-providers)尚未将 Fal 收录为推理提供商。Gateway 标签页调用的模型 Fal 也提供，但 Gateway 会通过其支持的推理提供商来路由这些请求，而不会把请求发送给 Fal。要调用 Fal 请使用直接连接标签页；不要把 `providerOptions.gateway.order` 设为不支持的提供商 slug。
+
+## 使用 `@ai-sdk/fal`
+
+要直接访问 Fal，请安装 `ai` 和 `@ai-sdk/fal`：
+
+<InstallPackages packages="ai @ai-sdk/fal" />
+
+在 `FAL_API_KEY` 环境变量中设置你的 Fal API 凭据：
+
+```bash
+export FAL_API_KEY=your_api_key_here
+```
+
+`@ai-sdk/fal` 会使用你的 Fal 账号进行身份验证，并直接调用其平台 API。上方的 Gateway 替代方式则使用受支持的推理提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/fal` 提供商，包括其模型工厂和设置。
+  Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -41,7 +84,9 @@ const fal = createFal({
 
   为 API 调用使用不同的 URL 前缀，例如使用代理服务器。默认前缀为 `https://fal.run`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  传入一个函数，在每个请求之前解析凭据，包括密钥轮换时。该函数可以返回字符串，也可以返回 promise。凭据的缓存与刷新由该函数自行管理。
 
   通过 `Authorization` 请求头发送的 API 密钥。默认取 `FAL_API_KEY` 环境变量，回退到 `FAL_KEY`。
 
@@ -56,6 +101,12 @@ const fal = createFal({
 ## 图像模型
 
 你可以使用 `.image()` 工厂方法创建 Fal 图像模型。有关使用 AI SDK 进行图像生成的更多信息，参见 [generateImage()](/docs/reference/ai-sdk-core/generate-image)。
+
+<Note type="warning">
+  提供商会使用 `createFal` 的 `fetch` 选项从 Fal 返回的 URL 下载生成的图像。在
+  Node.js 上，请在该处传入 `guarded-fetch` 传输以校验 DNS 结果。参见
+  [安全 URL 获取](/docs/advanced/secure-url-fetching#opt-in-dns-protection-on-nodejs)。
+</Note>
 
 ### 基本用法
 
@@ -87,20 +138,35 @@ providerMetadata.fal.images[0].contentType; // string, mime type of the image
 
 ### 模型能力
 
+可以使用 `@ai-sdk/fal` 中的 `falModelCapabilities(modelId)` 查询某个模型所声明的能力与提供商选项，按端点分组。
+
 Fal 提供了许多针对不同用例优化的模型。以下是一些热门示例。模型的完整列表见 [Fal AI 搜索页](https://fal.ai/explore/search)。
 
-| 模型                                           | 说明                                                                                                                              |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `fal-ai/flux/dev`                              | FLUX.1 [dev] 模型，用于高质量图像生成                                                                                             |
-| `fal-ai/flux-pro/kontext`                      | FLUX.1 Kontext [pro] 可同时接受文本和参考图像作为输入，实现针对性编辑与复杂变换                                                   |
-| `fal-ai/flux-pro/kontext/max`                  | FLUX.1 Kontext [max]，提示词遵从度与文字排版生成能力更强                                                                          |
-| `fal-ai/flux-lora`                             | 支持 LoRA 的超快 FLUX.1 端点                                                                                                      |
-| `fal-ai/ideogram/character`                    | 在多张图像间生成一致的角色外观，保持面部特征、身体比例和独特气质                                                                  |
-| `fal-ai/qwen-image`                            | Qwen-Image 基础模型，在复杂文字渲染与精准图像编辑方面有显著进步                                                                   |
-| `fal-ai/omnigen-v2`                            | 统一的图像生成模型，支持图像编辑、个性化图像生成、虚拟试衣、多人生成等                                                             |
-| `fal-ai/bytedance/dreamina/v3.1/text-to-image` | Dreamina 在美学表现、精准多样的风格和丰富细节上有所改进，呈现出色的画面效果                                                       |
-| `fal-ai/recraft/v3/text-to-image`              | 图像生成领域的 SOTA，具备矢量艺术与品牌风格能力                                                                                   |
-| `fal-ai/wan/v2.2-a14b/text-to-image`           | 高分辨率、照片级的写实图像，细节精细                                                                                              |
+{/* model-capabilities:fal-image:start */}
+
+| 模型                                           | 说明                                                                                                                        | 尺寸                                                             | 图像编辑    | 蒙版输入    | 单次调用最大图像数   |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------- | ----------- | -------------------- |
+| `bria/text-to-image/3.2`                       | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Cross />   | <Cross />   | 1                    |
+| `fal-ai/bria/text-to-image/base`               | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Cross />   | <Cross />   | 1                    |
+| `fal-ai/bria/text-to-image/fast`               | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Cross />   | <Cross />   | 1                    |
+| `fal-ai/bria/text-to-image/hd`                 | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Cross />   | <Cross />   | 1                    |
+| `fal-ai/bytedance/dreamina/v3.1/text-to-image` | Dreamina 在美学表现、精准多样的风格和丰富细节上有所改进，呈现出色的画面效果                                                  | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Cross />   | <Cross />   | 1                    |
+| `fal-ai/flux-general/image-to-image`           | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Check />   | <Cross />   | 1                    |
+| `fal-ai/flux-general/inpainting`               | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Check />   | <Check />   | 1                    |
+| `fal-ai/flux-kontext-lora/text-to-image`       | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Cross />   | <Cross />   | 1                    |
+| `fal-ai/flux-lora/image-to-image`              | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Check />   | <Cross />   | 1                    |
+| `fal-ai/flux-lora/inpainting`                  | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Check />   | <Check />   | 1                    |
+| `fal-ai/flux-pro/kontext`                      | FLUX.1 Kontext [pro] 可同时接受文本和参考图像作为输入，实现针对性编辑与复杂变换                                              | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Check />   | <Cross />   | 1                    |
+| `fal-ai/flux-pro/kontext/max`                  | FLUX.1 Kontext [max]，提示词遵从度与文字排版生成能力更强                                                                    | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Check />   | <Cross />   | 1                    |
+| `fal-ai/flux/dev/image-to-image`               | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Check />   | <Cross />   | 1                    |
+| `fal-ai/flux/krea/image-to-image`              | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Check />   | <Cross />   | 1                    |
+| `fal-ai/recraft/v3/text-to-image`              | 图像生成领域的 SOTA，具备矢量艺术与品牌风格能力                                                                             | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Cross />   | <Cross />   | 1                    |
+| `fal-ai/recraft/v3/image-to-image`             | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Check />   | <Cross />   | 1                    |
+| `fal-ai/wan/v2.2-5b/text-to-image`             | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Cross />   | <Cross />   | 1                    |
+| `fal-ai/wan/v2.2-a14b/text-to-image`           | 高分辨率、照片级的写实图像，细节精细                                                                                        | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Cross />   | <Cross />   | 1                    |
+| `fal-ai/flux-2/edit`                           | 未声明                                                                                                                      | 接受的尺寸或宽高比取决于具体模型与操作。                          | <Check />   | <Cross />   | 1                    |
+
+{/* model-capabilities:fal-image:end */}
 
 Fal 模型支持以下宽高比：
 
@@ -242,10 +308,14 @@ const result = await transcribe({
 
 ### 模型能力
 
-| 模型      | 语音转写   | 时长      | 分段      | 语言      |
-| --------- | ------------- | --------- | --------- | --------- |
-| `whisper` | <Check />     | <Check /> | <Check /> | <Check /> |
-| `wizper`  | <Check />     | <Check /> | <Check /> | <Check /> |
+{/* model-capabilities:fal-transcription:start */}
+
+| 模型      | 语音转写    | 流式      | 时长      | 分段      | 语言      |
+| --------- | ----------- | --------- | --------- | --------- | --------- |
+| `whisper` | <Check />   | <Cross /> | <Check /> | <Check /> | <Check /> |
+| `wizper`  | <Check />   | <Cross /> | <Check /> | <Check /> | <Check /> |
+
+{/* model-capabilities:fal-transcription:end */}
 
 ## 语音模型
 
@@ -265,15 +335,19 @@ const result = await generateSpeech({
 
 ### 模型能力
 
-| 模型                                      | 说明                                                                                                                                                                  |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fal-ai/minimax/voice-clone`              | 从示例音频克隆音色，并根据文本提示词生成语音                                                                                                                          |
-| `fal-ai/minimax/voice-design`             | 根据文字描述设计个性化音色，并根据文本提示词生成语音                                                                                                                  |
-| `fal-ai/dia-tts/voice-clone`              | 从示例音频克隆对话音色，并根据文本提示词生成对话                                                                                                                      |
-| `fal-ai/minimax/speech-02-hd`             | 根据文本提示词和不同音色生成语音                                                                                                                                      |
-| `fal-ai/minimax/speech-02-turbo`          | 根据文本提示词和不同音色快速生成语音                                                                                                                                  |
-| `fal-ai/dia-tts`                          | 直接从文本生成逼真对话，并通过音频条件控制情感。能产出笑声、清嗓等自然的非语言声音                                                                                    |
-| `resemble-ai/chatterboxhd/text-to-speech` | 使用 Resemble AI 的 Chatterbox 生成富有表现力的自然语音。具备独特的情感控制、从短音频即时克隆音色以及内置水印功能                                                     |
+{/* model-capabilities:fal-speech:start */}
+
+| 模型                                      | 说明                                                                                                                                                                  | 指令        |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `fal-ai/minimax/voice-clone`              | 从示例音频克隆音色，并根据文本提示词生成语音                                                                                                                          | <Cross />   |
+| `fal-ai/minimax/voice-design`             | 根据文字描述设计个性化音色，并根据文本提示词生成语音                                                                                                                  | <Cross />   |
+| `fal-ai/dia-tts/voice-clone`              | 从示例音频克隆对话音色，并根据文本提示词生成对话                                                                                                                      | <Cross />   |
+| `fal-ai/minimax/speech-02-hd`             | 根据文本提示词和不同音色生成语音                                                                                                                                      | <Cross />   |
+| `fal-ai/minimax/speech-02-turbo`          | 根据文本提示词和不同音色快速生成语音                                                                                                                                  | <Cross />   |
+| `fal-ai/dia-tts`                          | 直接从文本生成逼真对话，并通过音频条件控制情感。能产出笑声、清嗓等自然的非语言声音                                                                                    | <Cross />   |
+| `resemble-ai/chatterboxhd/text-to-speech` | 使用 Resemble AI 的 Chatterbox 生成富有表现力的自然语音。具备独特的情感控制、从短音频即时克隆音色以及内置水印功能                                                      | <Cross />   |
+
+{/* model-capabilities:fal-speech:end */}
 
 ### 提供商选项
 
@@ -297,3 +371,63 @@ const result = await generateSpeech({
   针对特定词语的自定义发音词典。
 
 模型特有的参数（如 `audio_url`、`prompt`、`preview_text`、`ref_audio_url`、`ref_text`）可以直接放在 `providerOptions.fal` 下，并会被转发给 Fal API。
+
+## 视频模型能力
+
+{/* model-capabilities:fal-video:start */}
+
+| 模型                 | 图像输入                                     | 首帧      | 尾帧      | 参考图像   | 参考视频   | 音频      | 宽高比                                         | 分辨率                                             | 时长                                           | FPS       | 随机种子                                                 |
+| -------------------- | -------------------------------------------- | --------- | --------- | ---------- | ---------- | --------- | ---------------------------------------------- | -------------------------------------------------- | ---------------------------------------------- | --------- | -------------------------------------------------------- |
+| `luma-dream-machine` | 条件性：由所选模型端点支持。                  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | <Cross /> | 条件性：由所选模型端点支持。                    | 条件性：通过 providerOptions.fal.resolution 配置。 | 条件性：由所选模型端点支持。                    | <Cross /> | 条件性：由所选模型端点支持。                              |
+| `luma-ray-2`         | 条件性：由所选模型端点支持。                  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | <Cross /> | 条件性：由所选模型端点支持。                    | 条件性：通过 providerOptions.fal.resolution 配置。 | 条件性：由所选模型端点支持。                    | <Cross /> | 条件性：由所选模型端点支持。                              |
+| `luma-ray-2-flash`   | 条件性：由所选模型端点支持。                  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | <Cross /> | 条件性：由所选模型端点支持。                    | 条件性：通过 providerOptions.fal.resolution 配置。 | 条件性：由所选模型端点支持。                    | <Cross /> | 条件性：由所选模型端点支持。                              |
+| `minimax-video`      | 条件性：由所选模型端点支持。                  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | <Cross /> | 条件性：由所选模型端点支持。                    | 条件性：通过 providerOptions.fal.resolution 配置。 | 条件性：由所选模型端点支持。                    | <Cross /> | 条件性：由所选模型端点支持。                              |
+| `minimax-video-01`   | 条件性：由所选模型端点支持。                  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | <Cross /> | 条件性：由所选模型端点支持。                    | 条件性：通过 providerOptions.fal.resolution 配置。 | 条件性：由所选模型端点支持。                    | <Cross /> | 条件性：由所选模型端点支持。                              |
+| `hunyuan-video`      | 条件性：由所选模型端点支持。                  | <Cross /> | <Cross /> | <Cross />  | <Cross />  | <Cross /> | 条件性：由所选模型端点支持。                    | 条件性：通过 providerOptions.fal.resolution 配置。 | 条件性：由所选模型端点支持。                    | <Cross /> | 条件性：由所选模型端点支持。                              |
+
+{/* model-capabilities:fal-video:end */}
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:fal-provider-options:start */}
+
+| 操作          | 选项                    | 描述                                                                                                                                                                                                                           |
+| ------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| image         | `imageUrl`              | imageUrl                                                                                                                                                                                                                       |
+| image         | `maskUrl`               | maskUrl                                                                                                                                                                                                                        |
+| image         | `guidanceScale`         | guidanceScale                                                                                                                                                                                                                  |
+| image         | `numInferenceSteps`     | numInferenceSteps                                                                                                                                                                                                              |
+| image         | `enableSafetyChecker`   | enableSafetyChecker                                                                                                                                                                                                            |
+| image         | `outputFormat`          | outputFormat                                                                                                                                                                                                                   |
+| image         | `syncMode`              | syncMode                                                                                                                                                                                                                       |
+| image         | `strength`              | strength                                                                                                                                                                                                                       |
+| image         | `acceleration`          | acceleration                                                                                                                                                                                                                   |
+| image         | `safetyTolerance`       | safetyTolerance                                                                                                                                                                                                                |
+| image         | `useMultipleImages`     | 设为 true 时，将多张输入图像转换为 `image_urls` 数组，而不是 `image_url` 字符串。                                                                                                                                                |
+| image         | `image_url`             | image_url                                                                                                                                                                                                                      |
+| image         | `mask_url`              | mask_url                                                                                                                                                                                                                       |
+| image         | `guidance_scale`        | guidance_scale                                                                                                                                                                                                                 |
+| image         | `num_inference_steps`   | num_inference_steps                                                                                                                                                                                                            |
+| image         | `enable_safety_checker` | enable_safety_checker                                                                                                                                                                                                          |
+| image         | `output_format`         | output_format                                                                                                                                                                                                                  |
+| image         | `sync_mode`             | sync_mode                                                                                                                                                                                                                      |
+| image         | `safety_tolerance`      | safety_tolerance                                                                                                                                                                                                               |
+| speech        | `voice_setting`         | voice_setting                                                                                                                                                                                                                  |
+| speech        | `audio_setting`         | audio_setting                                                                                                                                                                                                                  |
+| speech        | `language_boost`        | language_boost                                                                                                                                                                                                                 |
+| speech        | `pronunciation_dict`    | pronunciation_dict                                                                                                                                                                                                             |
+| transcription | `language`              | 音频文件的语言。设为 null 时将自动检测语言。默认为 null。如果任务选择 translate，则无论选择了何种语言，音频都会被翻译为英语。                                                                                                    |
+| transcription | `diarize`               | 是否对音频文件做说话人分离。默认为 true。                                                                                                                                                                                       |
+| transcription | `chunkLevel`            | 返回的分块级别。segment 或 word。默认值："segment"                                                                                                                                                                              |
+| transcription | `version`               | 要使用的模型版本。所有模型都是 Whisper large 变体。默认值："3"                                                                                                                                                                  |
+| transcription | `batchSize`             | 默认值：64                                                                                                                                                                                                                     |
+| transcription | `numSpeakers`           | 音频文件中的说话人数量。默认为 null。未提供时将自动检测。                                                                                                                                                                       |
+| video         | `loop`                  | loop                                                                                                                                                                                                                           |
+| video         | `motionStrength`        | motionStrength                                                                                                                                                                                                                 |
+| video         | `resolution`            | resolution                                                                                                                                                                                                                     |
+| video         | `negativePrompt`        | negativePrompt                                                                                                                                                                                                                 |
+| video         | `promptOptimizer`       | promptOptimizer                                                                                                                                                                                                                |
+
+{/* model-capabilities:fal-provider-options:end */}

@@ -1,6 +1,6 @@
 ---
 title: MiniMax
-description: 了解如何在 AI SDK 中使用 MiniMax 的模型。
+description: 了解如何结合 AI Gateway 与直接提供商使用 MiniMax。
 ---
 
 # MiniMax 提供商
@@ -8,14 +8,57 @@ description: 了解如何在 AI SDK 中使用 MiniMax 的模型。
 [MiniMax](https://www.minimax.io) 提供商通过 MiniMax API 提供对 MiniMax-M
 系列语言模型的访问，包括具备
 推理能力的模型，以及基于 MiniMax-H 系列的视频生成。
+你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 MiniMax 模型，也可以使用 `@ai-sdk/minimax` 直接连接。
+
+```ts provider="minimax" model="minimax/minimax-m3"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
+
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
+
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-authentication-vercel-deployments)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+Gateway 的特性与提供商选项支持取决于具体模型以及服务该请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/minimax`
+
+要直接访问 MiniMax，请安装 `ai` 和 `@ai-sdk/minimax`：
+
+<InstallPackages packages="ai @ai-sdk/minimax" />
+
+在 `MINIMAX_API_KEY` 环境变量中设置你的 MiniMax API 凭据：
+
+```bash
+export MINIMAX_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/minimax` 中的每一个 API。需要提供商专属 API 或自定义连接设置时，请使用直接提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/minimax` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 API 密钥可以从 [MiniMax 平台](https://platform.minimax.io)获取。
-
-## 安装
-
-MiniMax 提供商包含在 `@ai-sdk/minimax` 模块中，可以通过以下方式安装：
-
-<InstallPackages packages="@ai-sdk/minimax" />
 
 ## 提供商实例
 
@@ -44,18 +87,26 @@ const minimax = createMiniMax({
   `https://api.minimax.io/anthropic/v1`——而不是 OpenAI 兼容的
   `https://api.minimax.io/v1`。
 
+- **imageBaseURL** _string_
+
+  为图像生成与编辑使用不同的 URL 前缀。默认为
+  `https://api.minimax.io/v1`，与语言模型的 `baseURL` 相互独立。
+
 - **videoBaseURL** _string_
 
   为视频生成 API 调用使用不同的 URL 前缀。视频 API 使用
   MiniMax V2 原生端点（而非 Anthropic 兼容端点）。
   默认前缀为 `https://api.minimax.io`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
   MiniMax API 的 API 密钥。默认取 `MINIMAX_API_KEY` 环境
   变量。语言模型通过 `x-api-key` 请求头发送（即
   Anthropic 兼容协议）；视频模型则以
   `Authorization: Bearer` 形式发送。
+
+  函数会在每次请求前被调用，并可以返回一个 promise。可用它来提供刷新后的凭据；
+  promise 值每次都会解析为同一个密钥。
 
 - **headers** _Record&lt;string,string&gt;_
 
@@ -90,6 +141,130 @@ const model = minimax.languageModel('minimax-m3');
 MiniMax 语言模型也可以用于 `streamText` 函数
 （参见 [AI SDK Core](/docs/ai-sdk-core)）。
 
+### 采样参数
+
+对于 MiniMax M3.1 及更晚的模型 ID，`temperature` 接受 `0` 到 `2` 之间的值，`topP` 接受
+`0` 到 `1` 之间的值。当自适应思考被显式启用或使用顶层 `reasoning` 设置时，二者都会被转发。
+省略它们则以 MiniMax 的默认值为准。
+
+```ts
+const { text } = await generateText({
+  model: minimax('minimax-m3.1-flash'),
+  temperature: 1.5,
+  topP: 0.9,
+  reasoning: 'low',
+  maxOutputTokens: 16384,
+  prompt: 'Invent three names for a café on the moon.',
+});
+```
+
+### 提示词缓存
+
+对于 MiniMax M3.1 及更晚的模型 ID，可以使用 `providerOptions.minimax.cacheControl` 标记稳定文本。
+提供商会将其作为 `cache_control` 转发到对应的 API 内容块上。你也可以在系统消息上设置它，
+或在用户消息上设置以标记其最后一个内容块。
+
+```ts
+import { minimax, type MiniMaxCacheControlOptions } from '@ai-sdk/minimax';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: minimax('minimax-m3.1-flash'),
+  reasoning: 'low',
+  maxOutputTokens: 16384,
+  messages: [
+    {
+      role: 'user',
+      content: [
+        {
+          type: 'text',
+          text: 'Long reference material reused across requests...',
+          providerOptions: {
+            minimax: {
+              cacheControl: { type: 'ephemeral' },
+            } satisfies MiniMaxCacheControlOptions,
+          },
+        },
+        { type: 'text', text: 'Summarize the reference material.' },
+      ],
+    },
+  ],
+});
+
+console.log(result.usage.inputTokenDetails.cacheReadTokens);
+console.log(result.usage.inputTokenDetails.cacheWriteTokens);
+```
+
+保持稳定前缀不变，并把变化的问题放在它后面。缓存标记并不保证命中；
+请检查缓存读取 token 用量来确认缓存内容是否被复用。该选项不指定缓存的生命周期。
+
+现有的 `providerOptions.anthropic.cacheControl` 设置仍然有效。
+当两个命名空间在同一内容块上都指定了缓存控制时，`minimax` 优先。
+
+### 图像与视频输入
+
+MiniMax M3.1 及更晚的模型 ID 支持在用户消息中接受图像和视频，`generateText` 与
+`streamText` 均可。可传入文件字节、base64 数据或公开的 HTTP(S) URL。URL 会被直接发送给 MiniMax。
+
+```ts
+import { minimax, type MiniMaxVideoPartOptions } from '@ai-sdk/minimax';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: minimax('minimax-m3.1-flash'),
+  maxOutputTokens: 16384,
+  messages: [
+    {
+      role: 'user',
+      content: [
+        { type: 'text', text: 'Summarize this video.' },
+        {
+          type: 'file',
+          mediaType: 'video/mp4',
+          data: new URL('https://example.com/video.mp4'),
+          providerOptions: {
+            minimax: { fps: 1 } satisfies MiniMaxVideoPartOptions,
+          },
+        },
+      ],
+    },
+  ],
+});
+```
+
+在 `providerOptions.minimax` 下为每个文件部分设置媒体选项：
+
+- **视频 `fps`** _number_：帧采样率，取值范围为 `0.2` 到 `5`。省略时使用
+  服务器默认值。推荐的起始值为 `1`。
+- **图像 `detail`** _'low' | 'default' | 'high'_：图像处理细节。更高的
+  细节可能消耗更多 token。该选项请使用 `MiniMaxImagePartOptions`。
+
+例如，图像部分可以在 `mediaType: 'image/png'` 下指定
+`providerOptions: { minimax: { detail: 'high' } }`。
+
+对于已经上传到 MiniMax 的视频，请传入提供商引用：
+
+```ts
+const videoPart = {
+  type: 'file' as const,
+  mediaType: 'video/mp4',
+  data: {
+    type: 'reference' as const,
+    reference: { minimax: 'your-uploaded-file-id' },
+  },
+  providerOptions: { minimax: { fps: 1 } },
+};
+```
+
+该引用会变成 `mm_file://your-uploaded-file-id`。已经以 `mm_file://` 开头的引用也会被接受。
+请使用引用对象，而不要把 `mm_file://` 字符串当作文件数据传入。上传通过
+MiniMax Files API 单独管理；该提供商不会自动上传文件。
+
+MiniMax 官方支持 JPEG、PNG、GIF 和 WebP 图像（最大 10 MB），以及 MP4、AVI、
+MOV 和 MKV 视频（内联或 URL 输入最大 50 MB）。已上传的视频最大可达
+512 MB。请求体上限为 64 MB（含 base64 开销）。不支持音频输入。详情参见
+[MiniMax API 文档](https://platform.minimax.io/docs/api-reference/text-anthropic-api)。
+
 ### 推理
 
 MiniMax-M 模型可以在给出最终响应之前生成中间推理内容（"思考"）。你可以通过提供商选项控制这一行为。推理
@@ -115,9 +290,71 @@ console.log(text);
 
 有关如何将推理集成到你的聊天机器人中的更多细节，请参见 [AI SDK UI：聊天机器人](/docs/ai-sdk-ui/chatbot#推理)。
 
+#### 推理力度（Effort）
+
+MiniMax M3.1 Flash 总是会推理。使用 `effort` 来控制推理深度：
+
+```ts
+import { minimax, type MiniMaxLanguageModelOptions } from '@ai-sdk/minimax';
+import { generateText } from 'ai';
+
+const { text, reasoningText } = await generateText({
+  model: minimax('minimax-m3.1-flash'),
+  maxOutputTokens: 16384,
+  providerOptions: {
+    minimax: {
+      effort: 'low',
+    } satisfies MiniMaxLanguageModelOptions,
+  },
+  prompt:
+    'What is the smallest positive integer divisible by every integer from 1 to 10?',
+});
+
+console.log(reasoningText);
+console.log(text);
+```
+
+输出 token 预算同时包含推理和最终回答。更高的推理力度级别可能需要更大的预算。
+
+对于 MiniMax M3.1 及更晚的模型 ID，你也可以使用顶层 `reasoning` 设置：
+
+```ts
+const { text } = await generateText({
+  model: minimax('minimax-m3.1-flash'),
+  reasoning: 'high',
+  maxOutputTokens: 16384,
+  prompt:
+    'What is the smallest positive integer divisible by every integer from 1 to 10?',
+});
+```
+
+`'low'`、`'medium'`、`'high'`、`'xhigh'` 和 `'max'` 这些级别直接映射到
+MiniMax 的推理力度级别。`'minimal'` 会伴随一条兼容性警告映射到 `'low'`。
+对于 M3.1 及更晚的模型 ID，`'none'` 也会伴随一条兼容性警告映射到 `'low'`。
+省略 `reasoning` 或将其设置为 `'provider-default'` 时，服务器默认值保持不变。
+显式的 `providerOptions.minimax.effort` 优先于 `reasoning`。
+
 ### 提供商选项
 
 MiniMax 语言模型支持以下可选提供商选项：
+
+- **effort** _'low' | 'medium' | 'high' | 'xhigh' | 'max'_
+
+  控制 MiniMax M3.1 及更晚模型 ID 的推理深度。更高的级别可能消耗更多
+  推理 token 并增加延迟。映射到 MiniMax API 中的 `output_config.effort`。
+  省略时，服务器使用其默认值（M3.1 Flash 为 `'max'`）。
+
+- **serviceTier** _'standard' | 'priority'_
+
+  请求准入层级，以 `service_tier` 发送。priority 准入按标准价格的
+  1.5 倍计费。省略该选项则使用 API 的默认层级。
+  仅 Anthropic 支持的层级取值会被丢弃，并伴随一条不支持设置的警告。
+  参见 [MiniMax Messages](https://platform.minimax.io/docs/api-reference/messages-create#body-service-tier)。
+
+  当 API 返回其应用的层级时，如果提供了 `providerOptions.minimax`，它会以
+  `providerMetadata.minimax.serviceTier` 暴露。规范的
+  `providerMetadata.anthropic.serviceTier` 也包含返回的层级，
+  即使未提供任何 MiniMax 选项也是如此。响应中被省略的层级不会从请求的层级推断得出。
 
 - **thinking** _object_
 
@@ -131,8 +368,80 @@ MiniMax 语言模型支持以下可选提供商选项：
 
   <Note>
     思考控制仅在 `minimax-m3` 上受支持。M2.x 模型总是
-    会思考，因此 `'disabled'` 对它们没有效果。
+    会思考，因此 `'disabled'` 对它们没有效果。`MiniMax-M3.1-Flash` 总是
+    会思考，若发送 `'disabled'` 则会返回错误。
   </Note>
+
+## 图像模型
+
+将 `minimax.image()` 或 `minimax.imageModel()` 与 `generateImage` 结合使用：
+
+```ts
+import { minimax, type MiniMaxImageModelOptions } from '@ai-sdk/minimax';
+import { generateImage } from 'ai';
+
+const { image, usage, providerMetadata } = await generateImage({
+  model: minimax.image('MiniMax-H3-Image'),
+  prompt: 'A salamander at dusk in a forest pond surrounded by fireflies.',
+  aspectRatio: '16:9',
+  maxRetries: 0,
+  abortSignal: AbortSignal.timeout(600_000),
+  providerOptions: {
+    minimax: {
+      area: '2K',
+      outputFormat: 'png',
+    } satisfies MiniMaxImageModelOptions,
+  },
+});
+```
+
+`MiniMax-H3-Image-Highspeed` 支持相同的选项。两个模型每次请求最多接受
+10 张图像。输出尺寸范围为 655,360 到 20,000,000 像素，宽高比范围为 1:3 到 3:1。
+可以用 `size: '1024x1024'` 设置精确尺寸，或选择一个 `area` 层级，
+也可以选择与 `aspectRatio` 组合。像素尺寸不要与 `aspectRatio` 或 `area` 同时使用。
+
+MiniMax 请求最长可能耗时 600 秒，且不是幂等的。设置
+`maxRetries: 0` 以避免超时或服务器错误后发生重复生成。
+被中止的请求仍可能在服务器端完成。
+
+### 图像编辑
+
+在提示词中传入 1–16 张参考图像。不支持图像蒙版。
+
+```ts
+import { readFile } from 'node:fs/promises';
+import { minimax } from '@ai-sdk/minimax';
+import { generateImage } from 'ai';
+
+const { image } = await generateImage({
+  model: minimax.image('MiniMax-H3-Image'),
+  prompt: {
+    text: 'Turn the cat into a dog, keeping the original style.',
+    images: [await readFile('cat.png')],
+  },
+  size: '1024x1024',
+  maxRetries: 0,
+  abortSignal: AbortSignal.timeout(600_000),
+});
+```
+
+### 图像提供商选项
+
+- **area**：`'1K' | '2K' | '4K'` —— 省略 `size` 时的目标输出面积；
+  默认为 `'4K'`。
+- **disablePromptEnhanced**：`boolean` —— 为文生图禁用提示词增强。设为 `true` 时，
+  需要显式的像素尺寸或宽高比。
+  编辑始终应用提示词增强。
+- **outputFormat**：`'jpeg' | 'jpg' | 'png' | 'webp'` —— 默认为 `'jpeg'`。
+- **outputCompression**：`number` —— JPEG/WebP 质量，取值 0 到 100。
+
+`usage` 包含汇总的输入、输出和总 token 数。原始的
+文本/图像 token 明细以及成功图像数量会保留在
+`providerMetadata.minimax.images` 下第一张成功图像的 `usage` 字段中。
+请求用量在每个 API 调用中只存储一次，以避免批次被重复计数。
+当 MiniMax 提供时，每张成功图像还包含 `size`、`revisedPrompt`、`outputFormat`
+和 `requestId`。部分图像失败会
+以警告形式报告，同时保留成功图像和请求用量。
 
 ## 视频模型
 
@@ -355,8 +664,13 @@ MiniMax 视频结果包含 `providerMetadata.minimax`：
 
 ## 模型能力
 
+使用 `@ai-sdk/minimax` 中的 `minimaxModelCapabilities(modelId)` 可以按端点分组查询某个模型声明的能力和提供商选项。
+
+{/* model-capabilities:minimax-language:start */}
+
 | 模型                     | 图像输入    | 对象生成          | 工具使用   | 工具流式       |
 | ------------------------ | ----------- | ----------------- | ---------- | -------------- |
+| `minimax-m3.1-flash`     | <Check />   | <Check />         | <Check />  | <Check />      |
 | `minimax-m3`             | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `minimax-m2.7`           | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `minimax-m2.7-highspeed` | <Cross />   | <Check />         | <Check />  | <Check />      |
@@ -366,6 +680,43 @@ MiniMax 视频结果包含 `providerMetadata.minimax`：
 | `minimax-m2.1-highspeed` | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `minimax-m2`             | <Cross />   | <Check />         | <Check />  | <Check />      |
 
+{/* model-capabilities:minimax-language:end */}
+
 <Note>
   完整的可用模型列表请参见 [MiniMax 文档](https://platform.minimax.io/docs)。如有需要，你也可以将任何可用的提供商模型 ID 以字符串形式传入。
 </Note>
+
+## 视频模型能力
+
+{/* model-capabilities:minimax-video:start */}
+
+| 模型             | 图像输入    | 首帧       | 尾帧                       | 参考图像       | 参考视频       | 音频      | 宽高比                                 | 分辨率    | 时长      | FPS       | 随机种子  |
+| ---------------- | ----------- | ---------- | -------------------------------------------- | ---------------- | --------------- | --------- | ------------------------------------------ | ---------- | --------- | --------- | --------- |
+| `MiniMax-H3`     | <Check />   | <Check />   | 条件性：还需同时提供首帧。 | <Check />        | <Check />       | <Cross /> | 条件性：未提供任何帧图像。 | <Check />  | <Check /> | <Cross /> | <Cross /> |
+| `MiniMax-H3-Max` | <Check />   | <Check />   | 条件性：还需同时提供首帧。 | <Cross />        | <Cross />       | <Cross /> | 条件性：未提供任何帧图像。 | <Check />  | <Check /> | <Cross /> | <Cross /> |
+
+{/* model-capabilities:minimax-video:end */}
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:minimax-provider-options:start */}
+
+| 操作      | 选项                    | 描述                                                                                                                                                             |
+| --------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| image     | `area`                  | 输出面积：1K、2K 或 4K。在没有像素尺寸时使用。                                                                                                                   |
+| image     | `disablePromptEnhanced` | 为文生图请求禁用提示词增强。                                                                                                                  |
+| image     | `outputCompression`     | JPEG 或 WebP 压缩质量，取值 0 到 100。                                                                                                                        |
+| image     | `outputFormat`          | 输出格式：JPEG、PNG 或 WebP。                                                                                                                                      |
+| language  | `effort`                | MiniMax M3.1 及更晚模型的推理力度。更高的级别可能消耗更多推理 token 并增加延迟。默认使用服务器的设置。                 |
+| language  | `serviceTier`           | 请求准入层级（`standard` 或 `priority`），以 `service_tier` 发送。priority 准入按标准价格的 1.5 倍计费。省略以使用 API 的默认层级。 |
+| language  | `thinking`              | 思考（thinking）                                                                                                                                                                |
+| video     | `resolution`            | 输出分辨率。                                                                                                                                                      |
+| video     | `ratio`                 | 生成视频的宽高比。覆盖顶层 `aspectRatio`。                                                                                             |
+| video     | `referenceAudioUrls`    | 参考生视频的参考音频 URL。                                                                                                                 |
+| video     | `aigcWatermark`         | 是否在输出中嵌入 AIGC 水印。默认为 `false`。                                                                                                  |
+| video     | `pollIntervalMs`        | 任务状态轮询之间的间隔（毫秒）。默认：10000。                                                                                                     |
+| video     | `pollTimeoutMs`         | 超时前轮询的最长时间（毫秒）。默认：600000。                                                                                                |
+
+{/* model-capabilities:minimax-provider-options:end */}

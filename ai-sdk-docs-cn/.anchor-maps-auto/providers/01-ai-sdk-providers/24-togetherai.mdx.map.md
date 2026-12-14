@@ -1,6 +1,7 @@
 Together.ai | Together.ai | togetherai
 Together.ai Provider | Together.ai 提供商 | togetherai-提供商
-Setup | 安装 | 安装
+Using AI Gateway | 使用 AI Gateway | 使用-ai-gateway
+Using `@ai-sdk/togetherai` | 使用 `@ai-sdk/togetherai` | 使用-ai-sdktogetherai
 Provider Instance | 提供商实例 | 提供商实例
 Language Models | 语言模型 | 语言模型
 Reasoning Models | 推理模型 | 推理模型
@@ -16,3 +17,4 @@ Embedding Models | 嵌入模型 | 嵌入模型
 Model Capabilities | 模型能力 | 模型能力
 Reranking Models | 重排序模型 | 重排序模型
 Model Capabilities | 模型能力 | 模型能力
+Provider Option Reference | 提供商选项参考 | 提供商选项参考
