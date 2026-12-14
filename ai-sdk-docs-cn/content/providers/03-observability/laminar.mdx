@@ -348,24 +348,32 @@ const result = await observe(
 
 在 Laminar 中，元数据设置在 trace 层级。元数据由键值对组成，可用于过滤追踪数据。
 
+每次调用的上下文放在 `runtimeContext` 中。只有当你通过 `telemetry.includeRuntimeContext` 显式选择加入时，AI SDK 才会把 `runtimeContext` 键发送给遥测（telemetry），因此请把想要在 Laminar 中看到的每个键都列在那里。
+
 ```javascript
 const { text } = await generateText({
   model: openai('gpt-6-luna'),
   prompt: `Write a poem about Laminar flow.`,
+  runtimeContext: {
+    'my-key': 'my-value',
+    'another-key': 'another-value',
+  },
   telemetry: {
-    metadata: {
-      'my-key': 'my-value',
-      'another-key': 'another-value',
+    includeRuntimeContext: {
+      'my-key': true,
+      'another-key': true,
     },
   },
 });
 ```
 
-它会被转换为 Laminar 的 [metadata](https://laminar.sh/docs/tracing/structure/metadata) 并存储在 trace 中。
+被选择加入的键会转换为 Laminar 的 [metadata](https://laminar.sh/docs/tracing/structure/metadata) 并存储在 trace 中。未列入 `includeRuntimeContext` 的键会留在你的应用内，永远不会到达 Laminar。
+
+<Note>读取 `runtimeContext` 需要 `@lmnr-ai/lmnr` 0.8.49 或更高版本。</Note>
 
 ### 标签
 
-保留元数据键之一是 `tags`，可用于为 span 添加[标签](https://laminar.sh/docs/tracing/structure/tags)。
+保留的 `runtimeContext` 键之一是 `tags`，可用于为 span 添加[标签](https://laminar.sh/docs/tracing/structure/tags)。它必须是字符串数组。
 
 标签随后可用于在 Laminar 中过滤追踪数据。
 
@@ -373,9 +381,12 @@ const { text } = await generateText({
 const { text } = await generateText({
   model: openai('gpt-6-luna'),
   prompt: `Write a poem about Laminar flow.`,
+  runtimeContext: {
+    tags: ['fallback-model', 'api-handler'],
+  },
   telemetry: {
-    metadata: {
-      tags: ['fallback-model', 'api-handler'],
+    includeRuntimeContext: {
+      tags: true,
     },
   },
 });
@@ -383,16 +394,20 @@ const { text } = await generateText({
 
 ### Session ID 与 User ID
 
-Laminar 中的 trace 可以归组到[会话](https://laminar.sh/docs/tracing/structure/sessions)，也可以按[用户 ID](https://laminar.sh/docs/tracing/structure/user-id) 归组。这些同样是保留元数据键。
+Laminar 中的 trace 可以归组到[会话](https://laminar.sh/docs/tracing/structure/sessions)，也可以按[用户 ID](https://laminar.sh/docs/tracing/structure/user-id) 归组。这些同样是保留的 `runtimeContext` 键。
 
 ```javascript
 const { text } = await generateText({
   model: openai('gpt-6-luna'),
   prompt: `Write a poem about Laminar flow.`,
+  runtimeContext: {
+    sessionId: 'session-123',
+    userId: 'user-123',
+  },
   telemetry: {
-    metadata: {
-      sessionId: 'session-123',
-      userId: 'user-123',
+    includeRuntimeContext: {
+      sessionId: true,
+      userId: true,
     },
   },
 });

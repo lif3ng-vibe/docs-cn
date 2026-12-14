@@ -98,8 +98,10 @@ const harness = createGitHubCopilot({
 - `port`：覆盖 ACP 桥接端口。
 - `portEndpoint`：当沙箱会话无法直接暴露端口时，ACP 桥接所用的宿主端点。
 - `startupTimeoutMs`：等待 ACP 桥接启动的最长时间。
+- `hostDisconnectTimeoutMs`：当宿主断开连接且在此毫秒数内没有宿主重新连接时，中止运行中的回合。挂起的回合不会被中止。未设置时，宿主断开连接后回合仍会在沙箱中继续运行——即使宿主进程已经彻底消失——直到回合完成或沙箱停止。
+- `keepAliveMs`：WebSocket ping 间隔（毫秒），默认为 `20_000`。用于让静默的桥接连接保持存活。两次 ping 未得到响应后，套接字会被终止，并转由配置的重连策略接管。设为 `0` 可禁用。不支持 ping 的套接字不受影响。
 - `reconnect`：已建立的桥接 WebSocket 连接断开后的重连时机。`maxElapsedMs` 控制总的重试窗口（包括连接建立与退避延迟），默认为 30 秒；`initialDelayMs` 默认为 50 毫秒，`maxDelayMs` 默认为 2 秒。这些重试采用指数退避，与 `startupTimeoutMs` 相互独立。当沙箱、桥接进程或桥接端点永久不可用时，重试无法恢复。
-- `mintBridgeToken`：同步函数，接收沙箱 id 并返回 ACP 桥接身份验证 token。默认情况下，适配器会生成一个随机的 32 字节 token。自定义实现必须返回具备足够保密性的 token。
+- `mintBridgeToken`：已弃用且会被忽略。传入它会记录一条警告。适配器会为每个桥接生成密钥对，只把公钥传入沙箱，并将私钥保存在宿主侧的恢复状态中。
 
 `reasoningEffort` 对所启动的 GitHub Copilot 服务器是固定的，并应用于它创建的每个会话。
 
@@ -169,14 +171,15 @@ const sandboxSession = await createVercelNetworkSandboxSession({
 
 当 GitHub Copilot 发送权限请求时，共享 ACP harness 会应用所配置的 Harness `permissionMode`。`allow-reads` 会批准读取操作，`allow-edits` 还会批准文件修改，`allow-all` 则批准每个请求。在 `allow-edits` 下，shell 执行仍需要审批。
 
+在 `allow-reads` 与 `allow-edits` 下，只有当声明的所有位置都能解析到会话工作目录之内时，原生文件操作才会被自动批准。位于外部、缺失或无法解析位置的操作需要宿主审批。系统会检查符号链接目标，包括新文件对应的既有父目录。当任务需要文件系统隔离时，请使用独立的沙箱。
+
 ## 已知限制
 
+- GitHub Copilot CLI 不支持禁用项目级配置。因此 harness 无法妥善隔离工作目录中的内容。请不要将 GitHub Copilot harness 用于你不信任的工作目录内容。
 - ACP v1 不为每个原生工具事件暴露稳定的编程名称。适配器使用标准的 title、kind 与 schema 匹配，未匹配的工具保持动态。
 - ACP v1 不暴露模型步骤边界或按步骤的用量。当 GitHub Copilot 未提供总量时，适配器会推断边界并报告未知的按步骤用量。
 - ACP v1 没有可移植的手动压缩（compaction）或回合中途转向（steering）API。
 - ACP v1 没有可移植的内置工具过滤 API。支持过滤宿主工具，但过滤 GitHub Copilot 内置工具会抛出不支持能力（unsupported-capability）错误。
-- GitHub Copilot 目前不支持内置工具审批请求。在此适配器中请使用
-  `permissionMode: 'allow-all'`。由宿主执行的 AI SDK 工具审批仍然可用。
 - GitHub Copilot ACP 不暴露结构化输出的元数据映射，因此不支持基于 schema 的结构化输出。
 - GitHub Copilot ACP 不暴露任何提问工具，因此不支持 `askUserQuestions`。
 - GitHub Copilot CLI 不会通过 ACP 为任何模型呈现推理内容。`reasoningEffort` 控制的是推理深度而非可见性：输出推理摘要所需的参数，永远不会通过 ACP 的 `session/new` 与

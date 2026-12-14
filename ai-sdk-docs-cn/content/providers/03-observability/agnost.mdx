@@ -1,0 +1,85 @@
+---
+title: Agnost AI
+description: 使用 Agnost AI 监控生产环境中的 AI SDK 对话
+---
+
+# Agnost AI Observability
+
+[Agnost AI](https://agnost.ai) 用于监控生产环境中的 AI 智能体（agent）。它读取 AI SDK 发出的 OpenTelemetry span，并把它们归组为对话与用户。随后，它会按照你用平实英文编写的规则评判每个已结束的对话，标注用户意图与情感，并可以通过 Slack 或电子邮件发出警报。配合 AI SDK，它可以捕获：
+
+- 每个 `generateText`、`streamText` 与工具调用 span，包含模型、token 用量与延迟
+- 对话按会话 ID 归组、用户按用户 ID 归组，均来自调用的运行时上下文（runtime context）
+- 每个对话的用户消息与助手消息，由 span 重建而来
+
+## 安装
+
+Agnost AI 接受 OTLP/HTTP 追踪数据。注册 AI SDK 的 OpenTelemetry 集成，并把 OTLP 导出器指向 Agnost AI。
+
+安装依赖：
+
+<InstallPackages packages="ai @ai-sdk/otel @opentelemetry/sdk-node @opentelemetry/exporter-trace-otlp-proto" />
+
+登录 [app.agnost.ai](https://app.agnost.ai)，从 **Settings → Organization** 复制你的组织 ID。在你的环境中设置它：
+
+```bash filename=".env"
+AGNOST_ORG_ID="..."
+```
+
+在 Next.js 中，使用 `instrumentation.ts` 中的 `register` Hook，让这套设置只在 Node.js 运行时中加载：
+
+```ts filename="instrumentation.ts"
+export async function register() {
+  if (process.env.NEXT_RUNTIME === 'nodejs') {
+    await import('./instrumentation.node');
+  }
+}
+```
+
+在 `instrumentation.ts` 旁边创建 `instrumentation.node.ts`，以便在启动时启动 OpenTelemetry SDK 并注册一次遥测（telemetry）。把 Node.js 导入放在这个单独的文件中，可以防止它们被打包进 Edge bundle：
+
+```ts filename="instrumentation.node.ts"
+import { NodeSDK } from '@opentelemetry/sdk-node';
+import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-proto';
+import { registerTelemetry } from 'ai';
+import { OpenTelemetry } from '@ai-sdk/otel';
+
+const sdk = new NodeSDK({
+  traceExporter: new OTLPTraceExporter({
+    url: 'https://otel.agnost.ai/v1/traces',
+    headers: { 'X-Agnost-Org-ID': process.env.AGNOST_ORG_ID! },
+  }),
+});
+sdk.start();
+
+registerTelemetry(new OpenTelemetry({ runtimeContext: true }));
+```
+
+通过运行时上下文传入用户 ID 与会话 ID，并在遥测中允许它们。Agnost AI 使用 `sessionId` 把调用归组为对话，并使用 `userId` 把对话按用户归组：
+
+```ts
+import { generateText } from 'ai';
+import { openai } from '@ai-sdk/openai';
+
+const { text } = await generateText({
+  model: openai('gpt-6-astra'),
+  prompt: 'Did my refund go through?',
+  runtimeContext: {
+    userId: 'user-42',
+    sessionId: 'conversation-123',
+  },
+  telemetry: {
+    isEnabled: true,
+    functionId: 'support-reply',
+    includeRuntimeContext: { userId: true, sessionId: true },
+  },
+});
+```
+
+除非某个字段被列在 `includeRuntimeContext` 中，否则 AI SDK 不会把运行时上下文纳入遥测。请不要把密钥或敏感请求数据放进该列表。
+
+如果你的应用已经在运行 OpenTelemetry SDK，请不要创建第二个 SDK，而是在现有的 `spanProcessors` 中添加来自 `@opentelemetry/sdk-trace` 的 `new BatchSpanProcessor({ exporter })`（使用同一个导出器）。
+
+## 资源
+
+- [Agnost AI Vercel AI SDK 指南](https://docs.agnost.ai/vercel-ai)
+- [Agnost AI 文档](https://docs.agnost.ai)

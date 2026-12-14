@@ -18,6 +18,9 @@ description: 在 AI SDK 中使用 OpenAI 兼容提供商。
 - [Heroku](/providers/openai-compatible-providers/heroku)
 - [Clarifai](/providers/openai-compatible-providers/clarifai)
 - [NEAR AI Cloud](/providers/openai-compatible-providers/nearai)
+- [TopxAI](/providers/openai-compatible-providers/topxai)
+- [Synthorai](/providers/openai-compatible-providers/synthorai)
+- [Meta (Muse)](/providers/openai-compatible-providers/meta)
 
 对所有这些提供商而言，通用设置与提供商实例的创建方式都是相同的。
 
@@ -48,9 +51,11 @@ const provider = createOpenAICompatible({
 
   设置 API 调用的 URL 前缀。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
   用于请求鉴权的 API key。如果指定，会在请求头中添加一个值为 `Bearer <apiKey>` 的 `Authorization` 请求头。该请求头会在 `headers` 选项中可能指定的任何请求头之前添加。
+
+  函数会在每次请求前被调用，并且可以返回一个 promise。可以用它来提供刷新后的凭据；promise 值每次都会解析为同一个 key。
 
 - **headers** _Record&lt;string,string&gt;_
 
@@ -66,6 +71,11 @@ const provider = createOpenAICompatible({
   默认使用全局 `fetch` 函数。
   你可以将其用作拦截请求的中间件（middleware），
   或为测试等场景提供自定义 fetch 实现。
+  图像编辑的远程输入图像也会使用同一个 fetch 下载。
+
+  <Note>
+    当这里传入用于不受信任图像 URL 的 `guarded-fetch` transport 时，位于私有或本地网络（例如自托管服务器的 `http://localhost:11434/v1`）上的 `baseURL` 也会被拒绝，因为该 transport 会检查它发出的每一个请求。请将该来源加入其 `trustedOrigins` 选项。参见[安全 URL 获取](/docs/advanced/secure-url-fetching#trusted-private-endpoints)。
+  </Note>
 
 - **includeUsage** _boolean_
 
@@ -132,6 +142,23 @@ const provider = createOpenAICompatible({
 
 仅当提供商接受 `tool` 角色消息的内容数组时才启用 `supportsMultiPartToolContent`。默认行为会将多部分工具结果字符串化，以保持与 OpenAI Chat Completions API 的兼容性。
 
+### 拒答（Refusals）
+
+一些 OpenAI 兼容提供商（包括 OpenAI 本身）在模型拒绝某个请求时，可能返回 `refusal` 而不是内容。在 `generateText` 和 `streamText` 中，拒答（refusal）说明都会以文本形式呈现。当收到非空拒答且提供商报告 `stop` 结束原因时，结束原因会变为 `content-filter`：
+
+```ts
+const { text, finishReason } = await generateText({
+  model: provider('model-id'),
+  prompt: '...',
+});
+
+if (finishReason === 'content-filter') {
+  // `text` contains the model's refusal explanation
+}
+```
+
+当响应同时包含内容与拒答时，会先发出内容文本，随后是拒答文本。
+
 ### 示例
 
 你可以使用 `generateText` 函数，用提供商的语言模型生成文本：
@@ -151,6 +178,45 @@ const { text } = await generateText({
   prompt: 'Write a vegetarian lasagna recipe for 4 people.',
 });
 ```
+
+### 上传文件引用
+
+对于接受通过 `file_id` 上传文件的提供商，请把已上传文件的 ID 作为提供商引用传入。引用键必须与提供商配置的 `name` 一致，包括其中的连字符：
+
+```ts
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
+import { generateText } from 'ai';
+
+const provider = createOpenAICompatible({
+  name: 'my-provider',
+  apiKey: process.env.PROVIDER_API_KEY,
+  baseURL: 'https://api.provider.com/v1',
+});
+
+const { text } = await generateText({
+  model: provider('model-id'),
+  messages: [
+    {
+      role: 'user',
+      content: [
+        { type: 'text', text: 'Summarize this document.' },
+        {
+          type: 'file',
+          mediaType: 'application/pdf',
+          data: {
+            type: 'reference',
+            reference: { 'my-provider': 'file-abc123' },
+          },
+        },
+      ],
+    },
+  ],
+});
+```
+
+文件部分会以 `{ type: 'file', file: { file_id: 'file-abc123' } }` 的形式发送。文件引用同样适用于流式传输以及受支持的多部分工具结果。内联 PDF 数据仍会以 base64 data URL 的形式发送。
+
+在引用文件之前，请先使用目标提供商的 Files API 上传该文件。OpenAI Compatible 提供商自身不会上传文件。文件引用支持情况与接受的文件类型取决于目标提供商与模型。
 
 ### 视频输入
 
@@ -292,6 +358,8 @@ const provider = createOpenAICompatible({
 ```ts
 const model = provider.imageModel('model-id');
 ```
+
+图像生成与图像编辑响应可以包含 base64 数据（`b64_json`）、图像 URL（`url`），或两者的混合。提供商会自动下载基于 URL 的图像，以便 `image.base64` 与 `image.uint8Array` 始终可用。当图像同时包含这两个字段时，base64 数据优先。
 
 ### 基本图像生成
 
@@ -676,3 +744,28 @@ console.log(providerMetadata.myProvider.customMetrics);
 ```
 
 这让你在访问提供商特定信息的同时，仍能保持跨不同提供商的一致接口。
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:openai-compatible-provider-options:start */}
+
+| 操作      | 选项                 | 说明                                                                                                                                                       |
+| --------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| language  | `user`               | 代表你终端用户的唯一标识符，可帮助提供商监控和检测滥用行为。                                                                                               |
+| language  | `reasoningEffort`    | 推理（reasoning）模型的推理力度。默认为 `medium`。对于将显式 `null` 与省略字段区别对待的提供商，可设置为 `null` 以发送 `"reasoning_effort": null`。         |
+| language  | `textVerbosity`      | 控制生成文本的详细程度。默认为 `medium`。                                                                                                                  |
+| language  | `strictJsonSchema`   | 是否使用严格的 JSON schema 校验。为 true 时，模型使用受约束解码来保证符合 schema。仅在提供商支持结构化输出且提供了 schema 时使用。                          |
+| language  | `echo`               | 除补全内容外，还回显提示词。                                                                                                                               |
+| language  | `logitBias`          | 修改指定 token 出现在补全中的可能性。接受一个 JSON 对象，将 token（由 GPT tokenizer 中的 token ID 指定）映射到 -100 到 100 之间的关联偏置值。              |
+| language  | `suffix`             | 紧跟在插入文本补全之后的后缀。                                                                                                                             |
+| embedding | `dimensions`         | 生成的输出嵌入应具有的维度数量。仅 text-embedding-3 及之后的模型支持。                                                                                     |
+| embedding | `user`               | 代表你终端用户的唯一标识符，可帮助提供商监控和检测滥用行为。                                                                                               |
+| image     | `size`               | 生成图像的尺寸。支持的取值取决于提供商与模型。                                                                                                             |
+| image     | `quality`            | 生成图像的质量。支持的取值取决于提供商与模型。                                                                                                             |
+| image     | `output_format`      | 生成图像的文件格式。支持的取值取决于提供商与模型。                                                                                                         |
+| image     | `output_compression` | JPEG 与 WebP 图像的压缩级别。                                                                                                                              |
+| image     | `background`         | 生成图像的背景行为。支持的取值取决于提供商与模型。                                                                                                         |
+
+{/* model-capabilities:openai-compatible-provider-options:end */}

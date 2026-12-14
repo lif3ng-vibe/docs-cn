@@ -285,6 +285,7 @@ interface LanguageModelV4ToolResultPart {
    - `response-metadata`：模型信息与响应头
    - `finish`：最终事件，携带用量统计与完成原因
    - `error`：可在任意时点出现的错误事件
+   - `ping`：可选的瞬时心跳（heartbeat）事件，不携带任何生成内容或用量；在提供商启用它之前，SDK 的消费方必须先支持此流部分
 
 2. **内容事件**：
    - 所有内容类型（`text`、`file`、`reasoning`、`source`、`tool-call`）直接流式传输

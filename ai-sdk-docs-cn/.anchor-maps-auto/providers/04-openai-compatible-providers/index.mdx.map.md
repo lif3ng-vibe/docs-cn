@@ -4,7 +4,9 @@ Setup | 设置 | 设置
 Provider Instance | 提供商实例 | 提供商实例
 Language Models | 语言模型 | 语言模型
 Supported Capabilities | 支持的能力 | 支持的能力
+Refusals | 拒答（Refusals） | 拒答refusals
 Example | 示例 | 示例
+Uploaded File References | 上传文件引用 | 上传文件引用
 Video Inputs | 视频输入 | 视频输入
 Including model ids for auto-completion | 提供模型 ID 以支持自动补全 | 提供模型-id-以支持自动补全
 Custom query parameters | 自定义查询参数 | 自定义查询参数
@@ -23,3 +25,4 @@ Completion Model Options | 补全模型选项 | 补全模型选项
 Chat Model Options | 聊天模型选项 | 聊天模型选项
 Provider-specific options | 提供商特定选项 | 提供商特定选项
 Custom Metadata Extraction | 自定义元数据提取 | 自定义元数据提取
+Provider Option Reference | 提供商选项参考 | 提供商选项参考

@@ -81,12 +81,35 @@ const harness = createPi({
 - `cacheRetention`：模型请求的默认提示词缓存保留时长（`none`、`short` 或 `long`）。对 Anthropic 模型，`long` 使用 1 小时缓存而非默认的 5 分钟。
 - `credentials`：由应用持有的 Pi 凭据存储。它取代基于文件的 `auth.json` 存储，并支持持久化的数据库凭据。
 - `extensionFactories`：在宿主 Node.js 进程中运行的受信任内联 Pi 扩展工厂。
-- `fileToolPathPolicy`：Pi 原生文件工具可读取的额外沙箱根目录，以及必须拒绝的根目录。参见[文件工具路径](#文件工具路径)。
-- `mcpServers`：以服务器名为键的 MCP 服务器定义。
-- `mcpSettings`：服务于 `mcpServers` 的 MCP 适配器的设置，在包默认值之上生效。`toolPrefix`（`mcp`、`server`、`short` 或 `none`）设置 MCP 工具名的前缀方式，默认为 `mcp`；只有带 `mcp` 前缀的工具调用才会作为提供商执行的动态工具上报，并附带解析后的 JSON 结果。`outputGuard` 默认为 `true`；此时适配器会截断超过 50 KiB 或 2000 行的工具结果，并将完整文本写入宿主临时目录（Pi 的沙箱文件工具无法读取）。设为 `false` 可完整返回结果。
+- `fileToolPathPolicy`：Pi 原生文件工具可读取或写入的额外沙箱根目录，以及必须拒绝的根目录。参见[文件工具路径](#文件工具路径)。
+- `mcpServers`：以服务器名为键的 MCP 服务器，由 Pi 的原生 MCP 支持提供服务。每个条目都是 Pi 的 MCP 服务器配置，可以是 stdio（`command`、`args`、`env`、`cwd`）或 streamable HTTP（`url`、`headers`）。工具命名为 `mcp__<server>__<tool>`，名称中的 `-` 会被替换为 `_`。`exposure` 默认为 `direct`，即向模型声明服务器的工具；设为 `deferred` 时，模型会先通过 Pi 的 `tool_search` 工具查找它们。不支持 Pi 的 `codemode` 暴露方式。使用了它的条目、或被 Pi 拒绝的条目会导致会话启动失败。Pi 会截断超过 20 KB 的文本结果，并将完整文本写入宿主临时目录。harness 没有登录流程，因此需要身份验证的 HTTP 服务器必须携带 `Authorization` 请求头或 `auth.provider`。
+- `mcpSettings`：已弃用。Pi 的原生 MCP 没有工具前缀或输出守卫设置，因此 `toolPrefix` 不为 `mcp`、或设置 `outputGuard: false` 都会导致会话启动失败。
 - `providers`：针对自定义模型的显式 Pi 提供商配置。
 - `reattachInProcess`：挂起的回合是否可以在当前进程中复用其存活的 Pi 会话。默认为 `true`。
+- `resources`：沙箱中由 Pi 列给模型的技能。参见[项目资源](#项目资源)。
 - `thinkingLevel`：Pi 思考级别（`off`、`minimal`、`low`、`medium`、`high`、`xhigh` 或 `max`）。
+
+## 项目资源
+
+Pi 不会在宿主或沙箱中发现 `AGENTS.md`、`CLAUDE.md` 或项目技能。请把项目上下文放在 `instructions` 中，并通过 `resources` 列出沙箱中已存在的技能：
+
+```ts
+const harness = createPi({
+  resources: {
+    skills: [
+      {
+        name: 'brand-voice',
+        description: 'Rules for writing in the brand voice.',
+        filePath: '/vercel/sandbox/skills/brand-voice/SKILL.md',
+      },
+    ],
+  },
+});
+```
+
+- `skills`：按名称与描述列给模型的技能。`filePath` 处的文件必须已存在于沙箱中，因为模型会用 `read` 工具读取它。Pi 的只读文件工具可以读取该技能的目录。
+
+传递给 `HarnessAgent` 的技能会在每个回合写入沙箱，无需在此处登记条目。
 
 ## 文件工具路径
 
@@ -95,14 +118,18 @@ const harness = createPi({
 ```ts
 const harness = createPi({
   fileToolPathPolicy: {
-    readableRoots: ['/home/vercel-sandbox', '/tmp'],
+    readableRoots: ['/home/vercel-sandbox'],
+    writableRoots: ['/tmp', '/mnt/artifacts'],
     deniedRoots: ['/home/vercel-sandbox/.credentials'],
   },
 });
 ```
 
 - `readableRoots`：除默认之外 `read`、`ls`、`find` 与 `grep` 可以访问的绝对沙箱目录。它们不会因此变为可写。
-- `deniedRoots`：所有原生文件工具都会拒绝的绝对沙箱目录，即使位于工作区或可读根目录内也是如此。请求路径与拒绝根目录都在沙箱内解析，因此指向或来自拒绝根目录的符号链接都会被拒绝。拒绝根目录在 Pi 会话启动时解析；如果某个被拒绝的符号链接更改了目标，请启动新会话。`find` 与 `grep` 在搜索父目录时会跳过拒绝根目录。`grep` 按目录名跳过它们，因此也会跳过所搜索目录下同名的其他目录。
+- `writableRoots`：除工作区之外 `write` 与 `edit` 可以访问的绝对沙箱目录。可写根目录同时也是可读的。
+- `deniedRoots`：所有原生文件工具都会拒绝的绝对沙箱目录，即使位于工作区或可读根目录内也是如此。请求路径与拒绝根目录都在沙箱内解析，因此指向或来自拒绝根目录的符号链接都会被拒绝。配置的根目录会在每次文件操作时重新解析；在第一个原生文件工具运行之前捕获的规范化拒绝根目录仍会被拒绝。`find` 与 `grep` 会剪除精确匹配的拒绝路径，不跟随目录符号链接，`ls` 则会隐藏被直接拒绝的条目。同名的其他目录仍然可以访问。
+
+每个配置的根目录都必须是绝对的沙箱路径。拒绝根目录的优先级高于工作区、harness 技能目录以及允许的根目录。工作区之外的写入不会发出工作区 `file-change` 事件。
 
 设置存在时，工具路径中开头的 `~` 会展开为沙箱主目录。
 
@@ -124,9 +151,32 @@ const harness = createPi({
 });
 ```
 
+每个工厂还会收到它所运行于其中的 harness 会话作为第二个参数：
+
+- `sandboxSession`：会话的沙箱，仅限于 harness 工具可以使用的操作。
+- `sessionWorkDir`：会话工作的沙箱目录。
+- `instructions()`：当前回合的指令。指令随每个回合一起到达，因此请在回合运行期间调用它，而不是在工厂运行时调用。
+
+```ts
+const harness = createPi({
+  extensionFactories: [
+    (pi, session) => {
+      pi.on('agent_start', async () => {
+        const { stdout } = await session.sandboxSession.run({
+          command: `git -C ${session.sessionWorkDir} status --short`,
+        });
+        console.log(session.instructions(), stdout);
+      });
+    },
+  ],
+});
+```
+
+只接收 Pi API 的工厂保持不变，继续正常工作。
+
 回合之间的常规资源刷新会复用活跃的扩展运行时，不会重新初始化工厂。如果底层 Pi 会话被重建，工厂会为新的 Pi 运行时再次初始化。
 
-扩展工厂在宿主 Node.js 进程中执行，可访问宿主环境，因此只传入你信任的工厂。该设置只启用你显式提供的工厂。文件系统扩展发现仍保持禁用，包括用户、项目与基于设置的扩展。主题与提示词模板也保持禁用。
+扩展工厂在宿主 Node.js 进程中执行，可访问宿主环境，因此只传入你信任的工厂。该设置只启用你显式提供的工厂。文件系统扩展发现仍保持禁用，包括用户、项目与基于设置的扩展。主题与提示词模板也保持禁用。宿主没有沙箱工作区的副本，因此扩展会通过它收到的 `sandboxSession` 读取项目文件。
 
 ## 会话重挂载
 
@@ -141,6 +191,53 @@ const harness = createPi({
 ```
 
 传入的已完成 `resume-session` 状态始终优先于进程中较旧的存活挂起回合。
+
+生命周期状态携带 Pi 会话本身，即其头部及其后的条目。会话的任何内容都不会存储在沙箱中，因此恢复会话不会读取沙箱文件。以旧格式记录的状态会恢复为全新会话。
+
+## 会话存储
+
+生命周期状态保存整个会话，包括来自工具结果的图像字节，因此它会随每个回合增长。为了让它保持小巧，可以传入一个 `sessionStorage`，把会话保存在别处的只追加（append-only）日志中，例如对象存储、数据库表或流。harness 会把每条新的 Pi 会话条目追加到日志中，生命周期状态只保存 `leafId`，即会话结束于的那条条目的 id。恢复会话会读取日志并从该条目继续。每条条目的 `data` 是一个 Pi 会话条目（JSON 值）；harness 在读取时会校验每条条目。
+
+```ts
+import { createPi, type PiSessionStorage } from '@ai-sdk/harness-pi';
+
+const storage: PiSessionStorage = {
+  append: async ({ sessionId, entry }) => {
+    await db
+      .insert(piSessionEntries)
+      .values({ sessionId, ...entry })
+      .onConflictDoNothing();
+  },
+  read: async ({ sessionId }) =>
+    db
+      .select()
+      .from(piSessionEntries)
+      .where(eq(piSessionEntries.sessionId, sessionId))
+      .orderBy(piSessionEntries.position),
+};
+
+const harness = createPi({ sessionStorage: storage });
+```
+
+条目永远不会被更改或删除。Pi 会话是树：每条条目都指向它之前的那条条目，即它的 `parentEntryId`。重新生成的回合、崩溃后重试的工作流步骤、或从同一状态恢复的第二个回合，都会追加一个新分支，而每个生命周期状态的 `leafId` 会选中它自己的分支，其余分支则被排除在外。
+
+每条条目还带有 `version`，即写入它时所用的 Pi 会话版本，`read` 会随条目的其余部分一起返回它，因此 harness 可以迁移由较旧 Pi 写入的条目。日志中已存在其 `entryId` 的条目是一次重试的追加，因此示例将 `(sessionId, entryId)` 设为唯一并忽略冲突。`read` 可以返回日志中的每条条目，如上所示。若要读取更少的内容，可以只返回通向 `leafId` 的那些条目：`entryId` 为 `leafId` 的条目，然后是它的 `parentEntryId`，依此类推，按它们被追加的顺序。数据库可以在一次查询中跟随这条链，例如递归公用表表达式（recursive common table expression）。
+
+一个回合通常会添加多条条目。harness 会逐条追加它们，除非存储还实现了可选的 `appendMany`，它会在一次调用中收到一个回合的条目：
+
+```ts
+const storage: PiSessionStorage = {
+  // append 与 read 同上
+  appendMany: async ({ sessionId, entries }) => {
+    await db
+      .insert(piSessionEntries)
+      .values(entries.map(entry => ({ sessionId, ...entry })))
+      .onConflictDoNothing();
+  },
+};
+```
+
+等待宿主输入的工具批次会保留在生命周期状态中。没有会话存储时记录的状态仍然可以恢复，其条目会在下一次停止时追加。当 `createPi` 没有 `sessionStorage` 时，带有 `leafId` 的状态无法恢复。
 
 ## 身份验证
 
@@ -242,9 +339,13 @@ const sandboxSession = await createVercelNetworkSandboxSession({
 
 当 `permissionMode` 为 `allow-reads` 或 `allow-edits` 时，Pi 支持内置工具审批请求。
 
+在 `allow-edits` 下，触及会话工作目录中 `.agents/skills` 或 `.pi` 的 `write` 与 `edit` 调用仍需要宿主审批。这些路径保存着可以在后续会话中改变智能体行为的配置与技能。路径在以下情况匹配：它本身是受保护路径、位于某个受保护路径之内，或者是某个受保护路径的父级。符号链接会双向解析：通过指向受保护路径的别名进行的写入会匹配，对受保护目录内符号链接目标的写入同样会匹配。只要存在受保护路径，对硬链接文件的写入也需要审批。无法解析的路径需要审批。
+
 ## 已知限制
 
 Pi 不支持结构化输出。向 `HarnessAgent` 提供 `output` 会导致该回合抛出 `HarnessCapabilityUnsupportedError`。
+
+Pi 不支持在图像部分之后带有文本部分的用户消息；所有文本都必须出现在第一张图像之前。
 
 ## 相关内容
 
