@@ -1,0 +1,620 @@
+---
+title: 使用 Azure Durable Task Scheduler 构建持久化智能体
+description: 在 Durable Task 上运行 AI SDK 智能体，加入人工审批，并在刷新后重新连接 Next.js 聊天。
+tags: ['agents', 'durability', 'tools', 'azure']
+---
+
+# Build a Durable Agent with Azure Durable Task Scheduler
+
+在本指南中，你将使用 `ai-sdk-azure-durable-task` 构建一个客服支持智能体（agent）。它的模型步骤与工具执行都运行在 Durable Task worker 上。一个 Next.js 聊天应用负责提交任务、展示审批请求，并在页面刷新后重新连接。
+
+该示例**仅签发演示额度凭据**（demo credit receipt）。不会有任何资金流动。执行模型与其他实现方式请参阅[持久化](/docs/agents/durability)。[Azure Durable Task 参考](/docs/agents/azure-durable-task)涵盖了编写风格、工具策略、限制以及该包的全部入口点，其中的[内存版快速上手](/docs/agents/azure-durable-task#quick-start)不需要 Docker，也不需要提供商凭据。
+
+## 前置条件
+
+- Node.js 22.15 或更高版本、npm 和 Docker。
+- 一个启用了 TypeScript 并配置了 `@/*` 导入别名的 Next.js App Router 应用。
+- 一个 OpenAI API 密钥，以 `OPENAI_API_KEY` 的形式提供给 worker。
+- 来自 npm 的该扩展公开预览版。
+
+该扩展声明支持 AI SDK 6 和 7，peer 依赖范围为 `>=6.0.303 <8.0.0`。本示例使用 SDK 6；请让 React 包与提供商包保持在兼容的大版本上。
+
+```bash
+npm install ai@6 @ai-sdk/react@3 @ai-sdk/openai@3 zod pg@8 redis@5 server-only \
+  ai-sdk-azure-durable-task \
+  @microsoft/durabletask-js @microsoft/durabletask-js-azuremanaged
+npm install --save-dev tsx typescript @types/node @types/pg
+```
+
+该扩展目前处于公开预览阶段，版本为 `1.0.1`。`1.x` 的版本号并不意味着它已经正式发布（GA）。
+
+## 1. 启动本地服务
+
+最基本的 DTS 模拟器（Emulator）启动命令是：
+
+```bash
+docker run -d -p 8080:8080 -p 8082:8082 mcr.microsoft.com/dts/dts-emulator:latest
+```
+
+在本教程中，**请改用下面这组命令**，不要把两组命令一起使用。它会启用名为 `vercel-ai` 的任务中心（task hub），并将无需认证的模拟器绑定到回环地址：
+
+```bash
+docker run --name dts-ai -d -e DTS_USE_DYNAMIC_TASK_HUBS=true \
+  -p 127.0.0.1:8080:8080 -p 127.0.0.1:8082:8082 \
+  mcr.microsoft.com/dts/dts-emulator:latest
+docker run --name dts-ai-postgres -d \
+  -e POSTGRES_PASSWORD=local-demo-only -e POSTGRES_DB=durable_ai \
+  -p 127.0.0.1:5432:5432 postgres:17
+docker run --name dts-ai-redis -d -p 127.0.0.1:6379:6379 redis:7
+```
+
+在 **[http://localhost:8082](http://localhost:8082)** 打开 DTS 控制台。调度器端点为 `http://localhost:8080`。
+
+PostgreSQL 存储对话历史与待决审批；Redis 存储 worker 与 Web 应用共享的 UI 流事件。如果这里使用进程本地的存储，跨这两个进程的恢复将会失效。
+
+请为**两个**进程都提供以下环境变量：
+
+```text
+DTS_ENDPOINT=http://localhost:8080
+DTS_TASKHUB=vercel-ai
+DATABASE_URL=postgresql://postgres:local-demo-only@localhost:5432/durable_ai
+REDIS_URL=redis://localhost:6379
+```
+
+上面的密码仅用于隔离的本地演示。生产环境的连接配置请交给你的密钥管理服务。worker 还需要 `OPENAI_API_KEY`；不要通过 `NEXT_PUBLIC_` 变量暴露它。Next.js 会加载自己的环境配置，但独立的 `tsx` worker 需要由它的 shell 或进程管理器提供这些变量。
+
+## 2. 配置共享状态
+
+创建一个两个进程都可以导入的模块。其中不包含任何模型或 worker 代码。
+
+```ts filename="lib/durable-state.ts"
+import pg from 'pg';
+import { createClient } from 'redis';
+import {
+  PostgresHistoryStore,
+  PostgresDecisionStore,
+} from 'ai-sdk-azure-durable-task/stores/postgres';
+import { RedisStreamBroker } from 'ai-sdk-azure-durable-task/streaming/redis';
+
+export const agentName = 'cookbook_support';
+export const endpoint = process.env.DTS_ENDPOINT ?? 'http://localhost:8080';
+export const taskhub = process.env.DTS_TASKHUB ?? 'vercel-ai';
+
+export async function openState() {
+  const scope = { namespace: 'durable-agent-cookbook', tenantId: 'local-demo' };
+  const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL! });
+  const redis = createClient({ url: process.env.REDIS_URL! });
+  pool.on('error', error => console.error('PostgreSQL error', error.message));
+  redis.on('error', error => console.error('Redis error', error.message));
+  const historyStore = new PostgresHistoryStore({
+    ...scope,
+    pool,
+  });
+  const decisionStore = new PostgresDecisionStore({
+    ...scope,
+    pool,
+  });
+  const broker = new RedisStreamBroker({
+    ...scope,
+    client: redis,
+    maxLength: 10_000,
+  });
+  async function close() {
+    await Promise.allSettled([
+      pool.end(),
+      redis.isOpen ? redis.quit() : Promise.resolve(),
+    ]);
+  }
+  try {
+    await redis.connect();
+    await Promise.all([
+      historyStore.initialize(),
+      decisionStore.initialize(),
+      broker.probe(),
+    ]);
+    return { historyStore, decisionStore, broker, close };
+  } catch (error) {
+    await close();
+    throw error;
+  }
+}
+```
+
+连接池与 Redis 连接由应用自己持有。适配器的 `close()` 方法不会关闭这些调用方拥有的连接；只有在停止这些连接的使用者之后，才调用返回的 `close()`。
+
+## 3. 定义智能体并启动 worker
+
+持久化工具会在 `options.durable.idempotencyKey` 中收到一个稳定的效果键（effect key）。下面的 `toolApproval` 规则要求在签发演示凭据之前先经过审批。这个审批闸门最多可以停驻七天。
+
+```ts filename="worker.mts"
+import { openai } from '@ai-sdk/openai';
+import { z } from 'zod';
+import {
+  DurableTaskAgent,
+  durableTool,
+  ToolExecution,
+  ToolPolicy,
+} from 'ai-sdk-azure-durable-task';
+import { createWorker } from 'ai-sdk-azure-durable-task/worker';
+import { agentName, endpoint, taskhub, openState } from './lib/durable-state';
+
+const state = await openState();
+const settings = {
+  model: openai('gpt-4.1-mini'),
+  instructions:
+    'Help with demo credits. Call credit when asked, then summarize the result.',
+  tools: {
+    credit: durableTool({
+      description:
+        'Issue a demo credit receipt after human approval. No money moves.',
+      inputSchema: z.object({ amount: z.number().positive().max(500) }),
+      policy: new ToolPolicy({ execution: ToolExecution.DURABLE }),
+      execute: async ({ amount }, options) => ({
+        amount,
+        receiptId: `demo-${options.durable.idempotencyKey}`,
+      }),
+    }),
+  },
+};
+const agent = new DurableTaskAgent({
+  name: agentName,
+  ...settings,
+  historyStore: state.historyStore,
+  decisionStore: state.decisionStore,
+  streamPublisher: state.broker,
+  toolApproval: { credit: 'user-approval' },
+  approvalTimeoutMs: 7 * 24 * 60 * 60 * 1000,
+});
+const service = createWorker({
+  endpoint,
+  taskhub,
+  credential: null,
+  register: worker => {
+    agent.register(worker);
+  },
+});
+await service.start();
+
+let stopping = false;
+async function shutdown() {
+  if (stopping) return;
+  stopping = true;
+  try {
+    await service.stop();
+  } finally {
+    await state.close();
+  }
+}
+process.once('SIGINT', () => {
+  void shutdown();
+});
+process.once('SIGTERM', () => {
+  void shutdown();
+});
+```
+
+在另一个终端中，使用 worker 所需的环境运行 `npx tsx worker.mts`。`.mts` 扩展名可以在不改动 Next.js 应用 package 配置的情况下启用 ES 模块和顶层 `await`。使用聊天应用期间，请让它保持运行。
+
+### 改为包装现有的 ToolLoopAgent
+
+如果你已经有了一个智能体，可以把上面的 `new DurableTaskAgent(...)` 定义替换为：
+
+```ts
+import { ToolLoopAgent } from 'ai';
+import { attachDurability } from 'ai-sdk-azure-durable-task';
+
+const nativeAgent = new ToolLoopAgent(settings);
+const agent = attachDurability(nativeAgent, {
+  name: agentName,
+  ...settings,
+  historyStore: state.historyStore,
+  decisionStore: state.decisionStore,
+  streamPublisher: state.broker,
+  toolApproval: { credit: 'user-approval' },
+  approvalTimeoutMs: 7 * 24 * 60 * 60 * 1000,
+});
+```
+
+对于没有公开 `ToolLoopAgent.settings` getter 的 AI SDK 版本（包括此处使用的 SDK 6 版本），请像上面那样显式保留 `...settings`。包装器只读取公开的 tools，不会检视私有的模型或指令字段。
+
+[AI SDK PR #25757](https://github.com/vercel/ai/pull/25757) 添加了公开的只读 `ToolLoopAgent.settings` getter。在包含该 getter 的 `ai` 版本中，`attachDurability` 会自动继承受支持的设置，包括 `model`、`instructions` 以及生命周期 Hook。此时你可以省略上面示例中的 `...settings`，只保留 `name` 以及持久化存储、流式和审批相关选项。显式传入的选项会覆盖继承来的设置。当不需要其他持久化选项时，简写 `attachDurability(nativeAgent, { name: agentName })` 就足够了。不要假设旧版本中也存在该 getter。
+
+请在 worker 上注册返回的持久化智能体。直接调用 `nativeAgent.generate()` 或 `nativeAgent.stream()` 依然可以运行，但不会经过这层持久化机制。
+
+## 4. 创建路由侧客户端
+
+<Note>
+  Next.js 路由只是轻量的**纯 Node.js 客户端，绝不是 Edge**。编排、模型步骤和工具都由一个独立的、长期存活的 Node.js worker 执行。不要在 Route Handler 中启动 worker，也不要依赖响应返回之后的后台 Promise。只有 `/transport` 入口点才属于浏览器。
+</Note>
+
+以下路由**仅适用于单用户的 localhost 教程**。请使用 `npm run dev -- --hostname 127.0.0.1` 启动 Next.js；不要把这些路由公开暴露。部署之前，请为每个相关路由添加身份认证、CSRF 防护、按租户划分的运行归属校验以及审批人授权。
+
+```ts filename="lib/durable-client.ts"
+import 'server-only';
+import { DurableTaskAzureManagedClientBuilder } from '@microsoft/durabletask-js-azuremanaged';
+import { createDurableClient } from 'ai-sdk-azure-durable-task/client';
+import { agentName, endpoint, taskhub, openState } from './durable-state';
+
+async function connect() {
+  const state = await openState();
+  const sdk = new DurableTaskAzureManagedClientBuilder()
+    .endpoint(endpoint, taskhub, null)
+    .build();
+  const client = createDurableClient(sdk, {
+    name: agentName,
+    historyStore: state.historyStore,
+    decisionStore: state.decisionStore,
+    streamSubscriber: state.broker,
+  });
+  return { client, sdk, ...state };
+}
+let connection: ReturnType<typeof connect> | undefined;
+export function getDurableClient() {
+  return (connection ??= connect().catch(error => {
+    connection = undefined;
+    throw error;
+  }));
+}
+```
+
+请在多个请求之间保持该连接打开。长期存活的 Web 宿主关闭时，先停止 `sdk`，并在所有读取者结束后调用返回的 `close()`。
+
+请保持智能体名称、版本、命名空间与存储配置和 worker 一致。客户端不会导入智能体或提供商。
+
+### 提交一轮对话
+
+传输层会发送一个提示词（prompt）、一个 thread ID 和一个 `idempotency-key` 请求头。每个 thread 使用一个会话编排（orchestration），每次提交使用一个稳定的 turn ID。凭据会把重试绑定到同一次提交的内容上。
+
+本教程只接受文本；对于文件和其他多模态输入，请自行添加经过校验的 UI 消息转换。
+
+```ts filename="app/api/runs/route.ts"
+import { createHash } from 'node:crypto';
+import { z } from 'zod';
+import { bindRunReceipt } from 'ai-sdk-azure-durable-task/client';
+import { getDurableClient } from '@/lib/durable-client';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+const hash = (value: string) =>
+  createHash('sha256').update(value).digest('hex');
+
+export async function POST(request: Request) {
+  const { prompt, threadId } = z
+    .object({
+      prompt: z.string().min(1).max(16_000),
+      threadId: z.string().min(1).max(200),
+    })
+    .parse(await request.json());
+  const key = request.headers.get('idempotency-key');
+  if (!key || key.length > 200) {
+    return Response.json(
+      { error: 'A stable idempotency-key is required' },
+      { status: 400 },
+    );
+  }
+  const instanceId = `support-${hash(threadId)}`;
+  const turnId = hash(key);
+  const { client, historyStore } = await getDurableClient();
+  await bindRunReceipt(historyStore, `${instanceId}:${turnId}`, prompt);
+  const handle = await client.runSession(prompt, {
+    instanceId,
+    threadId,
+    turnId,
+    reuseExisting: true,
+  });
+  return Response.json(
+    {
+      instanceId: handle.instanceId,
+      turnId: handle.turnId,
+    },
+    { status: 202 },
+  );
+}
+```
+
+### 重连流
+
+传输层从这个端点读取原生的 AI SDK SSE。读取者超时或断开连接并不会取消持久化会话。
+
+```ts filename="app/api/runs/[id]/stream/route.ts"
+import { getDurableClient } from '@/lib/durable-client';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+export const maxDuration = 300;
+
+export async function GET(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const { id } = await params;
+  const query = new URL(request.url).searchParams;
+  const cursor = Number(query.get('cursor') ?? '0');
+  if (!Number.isSafeInteger(cursor) || cursor < 0) {
+    return Response.json({ error: 'Invalid cursor' }, { status: 400 });
+  }
+  const { client } = await getDurableClient();
+  return client
+    .reconnect(id, {
+      turnId: query.get('turnId') ?? undefined,
+    })
+    .toUIMessageStreamResponse({
+      cursor,
+      signal: request.signal,
+      readerTimeoutSeconds: 240,
+      resolvedApprovalToken: query.get('resolvedApprovalToken') ?? undefined,
+      resolvedApprovalTokens: query.get('resolvedApprovalTokens')?.split(','),
+    });
+}
+```
+
+### 接受审批
+
+请针对界面上确切展示的那个闸门提交 token。不要仅凭一个 run ID 就允许审批某个操作。
+
+```ts filename="app/api/runs/[id]/decisions/route.ts"
+import { z } from 'zod';
+import { getDurableClient } from '@/lib/durable-client';
+
+export const runtime = 'nodejs';
+const decision = z
+  .object({
+    approvalToken: z.string().min(1).max(64),
+    approved: z.boolean(),
+    reason: z.string().max(2000).optional(),
+  })
+  .strict();
+
+export async function POST(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const { id } = await params;
+  const input = decision.parse(await request.json());
+  await (await getDurableClient()).client.approvePending(id, input);
+  return Response.json({ accepted: true }, { status: 202 });
+}
+```
+
+传输层也可以查询运行状态。请暴露持久化的待决审批，让应用能够在审批之前展示完整的输入内容。
+
+```ts filename="app/api/runs/[id]/route.ts"
+import { getDurableClient } from '@/lib/durable-client';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const { id } = await params;
+  const { client, sdk } = await getDurableClient();
+  if (!(await sdk.getOrchestrationState(id, false))) {
+    return Response.json({ error: 'Run not found' }, { status: 404 });
+  }
+  const handle = client.reconnect(id);
+  return Response.json(
+    {
+      instanceId: id,
+      status: await handle.customStatus(),
+      pendingDecision: await handle.pendingDecision(),
+    },
+    { headers: { 'cache-control': 'private, no-store' } },
+  );
+}
+```
+
+## 5. 连接 useChat 并持久化重连状态
+
+请同时持久化**消息与完整的传输层游标（cursor）**。下面的组件会在挂载 `useChat` 之前先加载浏览器缓存，保持稳定的消息 ID，并使用 `resume: true` 重连现有运行，而不是调度一次全新的运行。
+
+```tsx filename="app/page.tsx"
+'use client';
+
+import { useEffect, useState, type FormEvent } from 'react';
+import { useChat } from '@ai-sdk/react';
+import {
+  isToolUIPart,
+  lastAssistantMessageIsCompleteWithApprovalResponses,
+  type UIMessage,
+} from 'ai';
+import {
+  DurableChatTransport,
+  type DurableUiCursor,
+} from 'ai-sdk-azure-durable-task/transport';
+
+type Cache = { id: string; messages: UIMessage[] };
+const cacheKey = 'durable-support-chat';
+
+export default function Page() {
+  const [cache, setCache] = useState<Cache | null>(null);
+  useEffect(() => {
+    const saved = sessionStorage.getItem(cacheKey);
+    setCache(
+      saved ? JSON.parse(saved) : { id: crypto.randomUUID(), messages: [] },
+    );
+  }, []);
+  return cache ? <Chat cache={cache} /> : <p>Loading chat…</p>;
+}
+
+function Chat({ cache }: { cache: Cache }) {
+  const [input, setInput] = useState('');
+  const [responding, setResponding] = useState(false);
+  const [actionError, setActionError] = useState<string>();
+  const [transport] = useState(
+    () =>
+      new DurableChatTransport({
+        api: '/api/runs',
+        storage: {
+          get: id => {
+            const saved = sessionStorage.getItem(`durable-cursor:${id}`);
+            return saved ? (JSON.parse(saved) as DurableUiCursor) : undefined;
+          },
+          set: (id, cursor) =>
+            sessionStorage.setItem(
+              `durable-cursor:${id}`,
+              JSON.stringify(cursor),
+            ),
+        },
+      }),
+  );
+  const chat = useChat({
+    id: cache.id,
+    messages: cache.messages,
+    transport,
+    resume: true,
+    sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
+  });
+  const { messages, status, error, sendMessage } = chat;
+  useEffect(() => {
+    sessionStorage.setItem(
+      cacheKey,
+      JSON.stringify({ id: cache.id, messages }),
+    );
+  }, [cache.id, messages]);
+  const waiting = messages.some(message =>
+    message.parts.some(
+      part => isToolUIPart(part) && part.state === 'approval-requested',
+    ),
+  );
+  const busy = status === 'submitted' || status === 'streaming';
+
+  async function approve(id: string, approved: boolean) {
+    setResponding(true);
+    setActionError(undefined);
+    try {
+      await chat.stop();
+      await chat.addToolApprovalResponse({ id, approved });
+    } catch (error) {
+      setActionError(
+        error instanceof Error ? error.message : 'Approval failed',
+      );
+    } finally {
+      setResponding(false);
+    }
+  }
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!input.trim() || busy || waiting || responding) return;
+    const text = input.trim();
+    setInput('');
+    setActionError(undefined);
+    try {
+      await sendMessage({ text });
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : 'Message failed');
+    }
+  }
+  return (
+    <main>
+      <h1>Durable support agent</h1>
+      {messages.map(message => (
+        <article key={message.id}>
+          <strong>{message.role}</strong>
+          {message.parts.map((part, index) => {
+            if (part.type === 'text') return <p key={index}>{part.text}</p>;
+            if (!isToolUIPart(part)) return null;
+            return (
+              <div key={part.toolCallId}>
+                <pre>{JSON.stringify(part.input, null, 2)}</pre>
+                {part.state === 'approval-requested' && (
+                  <>
+                    <button
+                      disabled={responding}
+                      onClick={() => void approve(part.approval.id, true)}
+                    >
+                      Approve
+                    </button>
+                    <button
+                      disabled={responding}
+                      onClick={() => void approve(part.approval.id, false)}
+                    >
+                      Deny
+                    </button>
+                  </>
+                )}
+                {part.state === 'output-available' && (
+                  <pre>{JSON.stringify(part.output, null, 2)}</pre>
+                )}
+                {part.state === 'output-denied' && (
+                  <p>Tool execution denied.</p>
+                )}
+                {part.state === 'output-error' && <p>{part.errorText}</p>}
+              </div>
+            );
+          })}
+        </article>
+      ))}
+      {(actionError || error) && (
+        <p role="alert">{actionError ?? error?.message}</p>
+      )}
+      <form onSubmit={submit}>
+        <input
+          aria-label="Message"
+          value={input}
+          onChange={event => setInput(event.target.value)}
+        />
+        <button disabled={busy || waiting || responding || !input.trim()}>
+          Send
+        </button>
+      </form>
+    </main>
+  );
+}
+```
+
+在发送审批之前先停止聊天读取者，可以避免与一条在闸门处尚未关闭完毕的 SSE 连接产生竞态。这并不会停止持久化运行。传输层会提交该决定并重连同一个运行。
+
+`sessionStorage` 在同一标签页内刷新后仍然存在，但关闭标签页就会丢失。对于生产应用，请把对话消息持久化到服务端，将所有缓存键限定在当前登录用户与租户范围内，并在登出时清除它们。如果不存在消息缓存，则把流游标重置为零，并从保留的事件中重建。
+
+## 6. 试用中断与恢复
+
+1. 启动 DTS、PostgreSQL、Redis、worker 和 Next.js。
+2. 输入：“为我签发 150 的演示额度。”
+3. 等待审批按钮出现，并在 DTS 控制台中查看停驻的运行。
+4. 用 Ctrl+C 停止 worker，然后刷新浏览器。待决的闸门依然保留。
+5. 用相同配置重新运行 `npx tsx worker.mts`。
+6. 批准界面上展示的操作。智能体会返回演示凭据和总结。
+7. 再发送一条消息。它会加入同一个持久化对话。
+
+该扩展采用**已提交步骤流式**（committed-step streaming）：模型检查点提交之后才发布模型输出，而不是在每个提供商 token 到达时立即发布。刷新会重放保留的 UI 事件，并不会重新运行已提交的模型步骤。
+
+## 至少一次执行
+
+持久化活动（activity）的执行是**至少一次**的。worker 可能在完成一次外部变更之后、记录成功之前崩溃。恢复时可能会再次执行该活动，即使那次变更已经发生。
+
+对于真实的额度 API，请用幂等的变更操作替换演示凭据：
+
+```ts
+const credit = durableTool({
+  inputSchema: z.object({ amount: z.number().positive().max(500) }),
+  policy: new ToolPolicy({ execution: ToolExecution.DURABLE }),
+  execute: async ({ amount }, options) => {
+    const response = await fetch(process.env.CREDIT_API_URL!, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'idempotency-key': options.durable.idempotencyKey,
+      },
+      body: JSON.stringify({ amount }),
+    });
+    if (!response.ok) throw new Error(`Credit API failed: ${response.status}`);
+    return response.json();
+  },
+});
+```
+
+用这个工具替换 `tools.credit`，并保留审批规则。下游服务必须以该键为依据对操作做原子去重，并在重复请求时返回原始结果。仅发送一个请求头并不构成 exactly-once 保证。在接入真实的资金操作之前，请先配置身份认证以及由服务端掌控的客户范围。
+
+每个工具的效果键与提交时的 `idempotency-key` 是不同的，后者用于对一轮对话调度的去重。审批只是授权某个操作，并不会让它的效果恰好只发生一次。
+
+## 迁移到生产环境
+
+- 使用 [Azure Managed Durable Task Scheduler](https://learn.microsoft.com/azure/azure-functions/durable/durable-task-scheduler/durable-task-scheduler) 而不是模拟器。请预配任务中心，并在客户端与 worker 两端配置其端点和 Azure 凭据。`credential: null` 仅适用于模拟器。
+- 将 worker 作为受监督、长期存活的 Node.js 服务运行，具备优雅关闭和调度器连接能力。Web 路由始终是 Node.js 客户端，绝不是 Edge worker。
+- 使用共享、持久的 PostgreSQL 和 Redis，并配置 TLS、租户隔离、备份，以及能够覆盖审批与重连时间窗口的保留策略。本地 Docker 命令并不会配置持久卷或生产级安全。
+- 为提交、状态查询、流式和审批决定添加经过认证的归属校验；审批操作要求审批人权限。对无效输入、过期的流游标（HTTP 410）、失效的审批 token 以及凭据冲突要做显式处理，而不是盲目重试变更操作。
+- 为仍在进行中的运行保留兼容的 worker 版本。配置会话限制与保留策略；对话关闭时调用会话句柄的 `finish()`，避免它无限期保持打开状态。
+
+请关注[该扩展的代码仓库](https://github.com/vercel-labs/ai-sdk-azure-durable-task)，以获取后续发布的 API 文档与部署指南。
