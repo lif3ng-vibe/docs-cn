@@ -9,7 +9,7 @@
 
 | 批次 | 内容 | 状态 | commit |
 |---|---|---|---|
-| D1 | 读源站（43 页中文 Starlight 站，代码块/表格密度高）+ impeccable Read mode 口径 + 三方向单文件 mockup（首页 hero + 文档页，全部用源站真实中文内容渲染）+ Playwright 全页截图 | ✅ | 66ca117f |
+| D1 | 读源站（43 页中文 Starlight 站，代码块/表格密度高）+ impeccable Read mode 口径 + 三方向单文件 mockup（首页 hero + 文档页，全部用源站真实中文内容渲染）+ Playwright 全页截图 | ✅ | 7dd4192e |
 | D2 | 回帖三方向 + 内嵌截图，等用户 /reply 选定 A/B/C（needs-input） | ⬜ | — |
 | D3 | 按选定方向建站：`./gstack-site-docs-cn/` Starlight 标准变体，内容复用源站中文 md（不重译），主题层定制 | ⬜ | — |
 | D4 | 阶段 B：本地带 base 构建演练（DOCS_BASE=/docs-cn/gstack-site/） | ⬜ | — |
