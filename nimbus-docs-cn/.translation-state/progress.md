@@ -39,8 +39,8 @@ A 类 removed 19 篇：docs 根 7 页（get-started/index/installation/philosoph
 |---|---|---|---|
 | 0 快照推进（机械，不翻译） | 非 md 全量推进至 `516fe1ae` + B 类 md 原样落盘 + removed 全部删除（含 A 类 19 篇与引用清理）+ `pnpm install --frozen-lockfile` 两段构建冒烟 | — | ✅ 5f9708c1 |
 | 1 改·核心文档 | docs 17 篇（旧译文复用，4 篇大改重译） | 17 | ✅ 0ecf8c7b |
-| 2 改·组件 | components 29 篇（多为新增段增量翻译） | 29 | ✅（批次 3 commit 回填 sha） |
-| 3 增·新一级分区 | reference 6 + api-reference 13（含 openapi 7）+ content-sources 3 + publish 6 + deploy 4 | 32 | ⬜ |
+| 2 改·组件 | components 29 篇（多为新增段增量翻译） | 29 | ✅ 0e8125fa |
+| 3 增·新一级分区 | reference 6 + api-reference 13（含 openapi 7）+ content-sources 3 + publish 6 + deploy 4 | 32 | ✅（批次 4 commit 回填 sha） |
 | 4 增·docs 其余分区 | style-guide 10 + ai 6 + styling 6 + docs 根 5（quickstart/why-nimbus/migrate/glossary/community-recipes）+ writing 2 + navigation 2 + partials 1 | 32 | ⬜ |
 | 5 增·blog+组件 + 终检 | blog 4 + components 4 + 残留扫描 + CJK 粗体闭合 + 带 base 构建演练 + progress 收官 → STATUS=done | 8 | ⬜ |
 
@@ -77,3 +77,11 @@ A 类 removed 19 篇：docs 根 7 页（get-started/index/installation/philosoph
 - props frontmatter 增量：pagination +3 props（required 移除）、card +href、aside +icon、link-card/steps 描述增补、code 删 raw/lineNumbers props 与「行号」节
 - 示例更新：pagination（/reference/configuration、/quickstart、keys={false}）、breadcrumbs（/api-reference 层级）、toc（Installation/Preview 示例）、card（链接型节）、package-managers（exec 节）
 - 残留扫描 0 可疑；死链清零
+
+## 批次 3 实录（2026-12-16）
+
+- 32 篇全新翻译完成（两个子代理并行：reference+api-reference 19 篇 / content-sources+publish+deploy 13 篇），标题结构与上游一一配对（锚点表生成器 0 错位）
+- 三个锚点约定标题落位：reference/configuration「链接与尾斜杠」「自定义生成的 Markdown」、openapi/setup「用配方安装」；package-api 约定（「URL」「在你的页面上显示 API 侧边栏」）由批次 4 代理执行中
+- 工具化锚点回修：github-slugger 校验器 + en→zh 映射改写器（/tmp 临时工具，不入库）；本轮修复 44 条跨页英文锚点 → 中文 slug（含批次 1 遗留的 cli.mdx→linting#检查链接）
+- 生成式锚点表 78 份落盘 .anchor-maps/b6-sync-generated/（批次 1-3 全部文件）
+- 残留扫描：32 篇剥离代码后 CJK 全覆盖（两篇 index 落地页为短链表页，符合预期）

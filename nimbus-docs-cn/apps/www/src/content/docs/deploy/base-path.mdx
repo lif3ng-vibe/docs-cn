@@ -1,19 +1,19 @@
 ---
-title: Serve under a path
-description: Publish your site under a path such as example.com/docs/, beside another site on the same domain.
+title: 在路径之下服务
+description: 把站点发布在 example.com/docs/ 这样的路径之下，与同一域名上的另一个站点并存。
 aiGenerated: true
 sidebar:
   order: 4
   label: Under a path
 ---
 
-Set Astro's `base` to publish the site under a path. Every page, Markdown version and `llms.txt` moves under it.
+设置 Astro 的 `base`，即可把站点发布在一个路径之下。每个页面、Markdown 版本和 `llms.txt` 都会移到它之下。
 
-## Steps
+## 步骤
 
 <Steps>
-  <Step title="Set the base">
-    In `astro.config.ts`:
+  <Step title="设置 base">
+    在 `astro.config.ts` 里：
 
     ```ts title="astro.config.ts" {2}
     export default defineConfig({
@@ -22,21 +22,21 @@ Set Astro's `base` to publish the site under a path. Every page, Markdown versio
     });
     ```
   </Step>
-  <Step title="Decide who owns the domain's discovery files">
-    Agent discovery files live at the domain root, not under `/docs`. If another site owns the domain, set `agents: { discovery: false }` in the Nimbus config. Otherwise, see [Under a base path](/ai/agent-discovery#under-a-base-path) for where they go.
+  <Step title="决定谁来掌控域名的发现文件">
+    智能体发现文件位于域名根路径，而不是 `/docs` 之下。如果域名归另一个站点所有，请在 Nimbus 配置里设置 `agents: { discovery: false }`。否则，参见[在 base 路径之下](/ai/agent-discovery#under-a-base-path)了解它们的去处。
   </Step>
-  <Step title="Build and deploy">
+  <Step title="构建并部署">
     <PackageManagers pkg="build" type="run" />
 
-    With the Cloudflare adapter and static output, deploy with `wrangler deploy --assets ./dist/client`.
+    使用 Cloudflare 适配器与静态输出时，用 `wrangler deploy --assets ./dist/client` 部署。
   </Step>
 </Steps>
 
-## Verify
+## 验证
 
-Open `https://example.com/docs/` and `https://example.com/docs/llms.txt`. Both load, and links in `llms.txt` start with `/docs/`.
+打开 `https://example.com/docs/` 和 `https://example.com/docs/llms.txt`。两者都能加载，且 `llms.txt` 里的链接都以 `/docs/` 开头。
 
-## Next steps
+## 后续步骤
 
-- [Partial builds](/publish/partial-builds#under-a-base): serve several Nimbus builds under one hostname.
-- [Redirects](/navigation/redirects#host-level-redirects): host rules for a site under a base.
+- [局部构建](/publish/partial-builds#在-base-之下)：在同一个主机名之下服务多个 Nimbus 构建。
+- [重定向](/navigation/redirects#主机级重定向)：位于 base 之下的站点所需的主机规则。

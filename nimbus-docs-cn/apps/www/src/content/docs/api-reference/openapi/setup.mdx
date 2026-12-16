@@ -1,56 +1,56 @@
 ---
-title: Set up an OpenAPI reference
-description: Generate reference pages from an OpenAPI 3.x document in your repository, with one recipe.
+title: 搭建 OpenAPI 参考
+description: 用一条配方，从仓库中的 OpenAPI 3.x 文档生成参考页面。
 aiGenerated: true
 sidebar:
   order: 1
   label: Setup
 ---
 
-Nimbus currently supports OpenAPI 3.x. Nimbus turns a local OpenAPI document into a content collection that powers reference pages, navigation, alternate Markdown versions, search entries, `llms.txt` indexes, and stable links from prose documentation.
+Nimbus 目前支持 OpenAPI 3.x。Nimbus 把本地 OpenAPI 文档变成一个内容集合，为参考页面、导航、Markdown 替代版本、搜索条目、`llms.txt` 索引以及来自正文文档的稳定链接提供数据。
 
-The OpenAPI document remains the source of truth. You do not create one MDX file per operation or schema.
+OpenAPI 文档仍是单一事实来源。你不需要为每个操作或 schema 单独创建 MDX 文件。
 
-To see a finished reference, open the [weather demo](https://demo.nimbus-docs.com/api/): a Nimbus site with a 105-endpoint API in three versions, rendered on request on Cloudflare Workers.
+想看一份完成态的参考，打开[天气演示](https://demo.nimbus-docs.com/api/)：一个 Nimbus 站点，带三个版本的 105 端点 API，在 Cloudflare Workers 上按请求渲染。
 
-## Start a new site with it
+## 用它新建站点
 
-The scaffolder can set the reference up for you: `--api` adds it beside the docs, at `/api`, and `--template api` makes it the whole site, at `/`. Pass your spec with `--api ./openapi.yaml`, or leave it out for a sample. See [Scaffolder options](/reference/scaffolder-options/).
+脚手架可以替你把参考搭好：`--api` 把它加在 docs 旁，位于 `/api`；`--template api` 让它成为整站，位于 `/`。用 `--api ./openapi.yaml` 传入规范，省略则用示例。参见[脚手架选项](/reference/scaffolder-options/)。
 
 ```sh
 npm create @cloudflare/nimbus-docs@latest -- my-docs --api ./openapi.yaml
 npm create @cloudflare/nimbus-docs@latest -- my-docs --template api
 ```
 
-## Install with the recipe
+## 用配方安装
 
-Start with an OpenAPI 3.x document stored in your repository. If you have a Swagger 2.0 document, [convert it first](#convert-a-swagger-20-document). `src/api/openapi.yaml` is the usual location, but Nimbus accepts any project-relative local path, a file in another git repository declared as a [content source](/content-sources/git#api-specs-from-a-source) (`spec: { source: "sdk", path: "openapi.json" }`), or an inline document object. Remote specification URLs are not supported.
+从存放在仓库里的 OpenAPI 3.x 文档开始。如果手头是 Swagger 2.0 文档，[先转换它](#convert-a-swagger-20-document)。`src/api/openapi.yaml` 是常见位置，但 Nimbus 也接受任何项目相对的本地路径、声明为[内容来源](/content-sources/git#来自来源的-api-规范)的另一 git 仓库中的文件（`spec: { source: "sdk", path: "openapi.json" }`），或内联的文档对象。不支持远程规范 URL。
 
-Run the API reference recipe from the project root inside your coding agent:
+在编码智能体中、于项目根目录运行 API 参考配方：
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add api-reference" />
 
-Inside a coding agent, Nimbus hands the recipe straight to it. From a regular shell or a script, add `--print` and pass the output to your agent. Without `--print`, a shell gets only instructions for piping it, on standard error, and no files change.
+在编码智能体内，Nimbus 会把配方直接交给它。在普通 shell 或脚本中，加 `--print` 并把输出交给你的智能体。不带 `--print` 时，shell 只会在标准错误上收到管道使用的说明，且不改动任何文件。
 
-The recipe reviews its plan with you before changing files.
+配方在改动文件前会先与你确认计划。
 
-The recipe tells the agent to inspect your project, ask for the specification path and collection name, and then:
+配方让智能体先检查你的项目，询问规范路径与集合名，然后：
 
-1. Installs the editable API layout and its parser dependencies.
-2. Declares the specification in the Nimbus config in `astro.config.ts`.
-3. Registers a loader-backed Astro content collection with one line.
-4. Adds the HTML catch-all route. The starter's shared Markdown route serves each page's Markdown version.
-5. Connects the collection to search, alternate Markdown versions, and `llms.txt` indexes.
+1. 安装可编辑的 API 布局及其解析器依赖。
+2. 在 `astro.config.ts` 的 Nimbus 配置中声明规范。
+3. 用一行代码注册一个由加载器支撑的 Astro 内容集合。
+4. 添加 HTML catch-all 路由。起步模板的共享 Markdown 路由服务每个页面的 Markdown 版本。
+5. 把该集合接入搜索、Markdown 替代版本与 `llms.txt` 索引。
 
-## Convert a Swagger 2.0 document
+## 转换 Swagger 2.0 文档
 
-Nimbus reads OpenAPI 3.x only. A Swagger 2.0 document fails the build with `Swagger 2.0 isn't supported. Convert it to OpenAPI 3.x first.`, followed by the document's path.
+Nimbus 只读 OpenAPI 3.x。Swagger 2.0 文档会让构建失败，报 `Swagger 2.0 isn't supported. Convert it to OpenAPI 3.x first.`，后跟该文档的路径。
 
-Keep the Swagger document as your source, and generate a separate OpenAPI 3.x document from it with [swagger2openapi](https://github.com/Mermade/oas-kit/tree/main/packages/swagger2openapi):
+把 Swagger 文档保留为来源，用 [swagger2openapi](https://github.com/Mermade/oas-kit/tree/main/packages/swagger2openapi) 从它生成一份单独的 OpenAPI 3.x 文档：
 
 <PackageManagers pkg="swagger2openapi@7.0.8" dev />
 
-Run the conversion before Astro in your `dev` and `build` scripts, so the generated document always matches its source:
+在 `dev` 与 `build` 脚本中把转换放在 Astro 之前运行，让生成的文档始终与来源一致：
 
 ```json title="package.json"
 {
@@ -61,29 +61,29 @@ Run the conversion before Astro in your `dev` and `build` scripts, so the genera
 }
 ```
 
-Point the `api` entry's `spec` at the generated document, `./src/api/openapi.yaml`. The converter turns `host`, `basePath`, and `schemes` into `servers`, moves body and form parameters into request bodies, and converts security definitions. The development server watches the generated document, not the Swagger source, so restart `dev` after editing the source.
+把 `api` 条目的 `spec` 指向生成的文档 `./src/api/openapi.yaml`。转换器把 `host`、`basePath` 与 `schemes` 转为 `servers`，把 body 与 form 参数移入请求体，并转换安全定义。开发服务器监视的是生成的文档而非 Swagger 来源，所以编辑来源后要重启 `dev`。
 
-## How the pieces fit
+## 各部分如何配合
 
 
-| File | Responsibility |
+| 文件 | 职责 |
 | --- | --- |
-| `src/api/openapi.yaml` | The API contract and documentation source. |
-| `astro.config.ts` | Declares the specification, versions, routes, and rendering policy in the Nimbus config. |
-| `src/content.config.ts` | Registers the generated entries as an Astro content collection. |
-| `src/pages/api/[...slug].astro` | Renders API HTML through the user-owned API layout, including the [API home](/api-reference/large-apis#the-api-home)'s later parts. |
-| `src/pages/[...slug]/index.md.ts` | The starter's shared Markdown route. Serves an alternate Markdown version of every API page. |
-| `src/components/ui/api-*/` | Owns the reference's appearance and interaction design. |
+| `src/api/openapi.yaml` | API 契约与文档来源。 |
+| `astro.config.ts` | 在 Nimbus 配置中声明规范、版本、路由与渲染策略。 |
+| `src/content.config.ts` | 把生成的条目注册为 Astro 内容集合。 |
+| `src/pages/api/[...slug].astro` | 经由用户自有的 API 布局渲染 API HTML，包括 [API 首页](/api-reference/large-apis#api-首页)的后续部分。 |
+| `src/pages/[...slug]/index.md.ts` | 起步模板的共享 Markdown 路由。服务每个 API 页面的 Markdown 替代版本。 |
+| `src/components/ui/api-*/` | 掌管参考的外观与交互设计。 |
 
-### Why the specification is not in `src/content`
+### 规范为何不在 `src/content` 中
 
-`src/content/docs/` contains authored MDX entries. An OpenAPI document is an input to a loader: Nimbus projects it into many operation, tag, and webhook entries in the registered `api` collection, plus schema entries when [schema pages](/api-reference/openapi/routes#schema-pages) are on.
+`src/content/docs/` 放的是手写的 MDX 条目。OpenAPI 文档是加载器的输入：Nimbus 把它投影为已注册 `api` 集合中的许多操作、标签与 webhook 条目，开启 [schema 页面](/api-reference/openapi/routes#schema-页面)时还包括 schema 条目。
 
-Keeping the source under `src/api/` makes that distinction visible. The path is only a convention; `src/content/api/openapi.yaml` also works if the configured `spec` points there.
+把来源放在 `src/api/` 下能让这一区别一目了然。路径只是约定；只要配置的 `spec` 指向那里，`src/content/api/openapi.yaml` 同样可行。
 
-## Configuration generated by the recipe
+## 配方生成的配置
 
-The recipe declares the specification once, as an `api` entry in the Nimbus config:
+配方把规范声明一次，即 Nimbus 配置中的一个 `api` 条目：
 
 ```ts title="astro.config.ts"
 import { defineConfig } from "astro/config";
@@ -107,9 +107,9 @@ export default defineConfig({
 });
 ```
 
-The reference is served where its route file is: `src/pages/api/[...slug].astro` serves `api` at `/api`, and `src/pages/reference/api/[...slug].astro` at `/reference/api`, with versions, `openapi.json` and the API catalog under it. See [Collection URLs](/writing/collections#collection-urls).
+参考在其路由文件所在之处服务：`src/pages/api/[...slug].astro` 在 `/api` 服务 `api`，`src/pages/reference/api/[...slug].astro` 在 `/reference/api` 服务，版本、`openapi.json` 与 API 目录都在其下。参见[集合 URL](/writing/collections#collection-urls)。
 
-The recipe then registers a loader-backed collection under the same key, preserving existing collections and custom schema fields:
+随后配方在同一键名下注册由加载器支撑的集合，保留既有集合与自定义 schema 字段：
 
 ```ts title="src/content.config.ts"
 import { defineCollection } from "astro:content";
@@ -126,33 +126,33 @@ export const collections = {
 };
 ```
 
-`apiCollection()` reads the `api` entry whose `collection` matches its key, so the specification is declared only once. The key tells Astro which loader turns that entry into content entries, and lets Nimbus find the collection during configuration and build validation.
+`apiCollection()` 读取 `collection` 与其键名匹配的 `api` 条目，因此规范只声明一次。键名告诉 Astro 用哪个加载器把该条目变成内容条目，也让 Nimbus 在配置与构建校验时找到该集合。
 
-To mount several specifications, add one `api` entry and one `apiCollection()` line for each. The build fails if a collection key has no `api` entry, or an `api` entry has no matching `apiCollection()` under its key. The error names both files. `nimbus-docs check` reports the same mismatches without a build.
+要挂载多个规范，为每个规范添加一条 `api` 条目和一行 `apiCollection()`。集合键没有对应 `api` 条目、或 `api` 条目在其键名下没有匹配的 `apiCollection()` 时，构建会失败。错误会点名两个文件。`nimbus-docs check` 不经构建也能报告同样的不匹配。
 
-In `astro dev`, editing a spec file re-indexes its pages. Editing the `api` entries restarts the dev server and re-indexes the reference, without a manual restart.
+在 `astro dev` 中，编辑规范文件会重新索引其页面。编辑 `api` 条目则会让开发服务器重启并重新索引参考，无需手动重启。
 
-## Verify the reference
+## 验证参考
 
-Run a production build after adding or changing a specification:
+添加或修改规范后运行一次生产构建：
 
 ```sh
 pnpm build
 ```
 
-Confirm that:
+确认以下几点：
 
-1. The build reports the number of indexed API pages.
-2. The reference's home and one operation page render: `/api`, or `/` in a site that is only the reference.
-3. The same operation's `/index.md` route returns Markdown.
-4. The reference's `llms.txt` lists its pages: `/api/llms.txt`, or `/llms.txt` at the root.
-5. `/nimbus-api/coordinates.json` lists the collection, and the file it names contains a known operation ID.
-6. In a site with docs, a prose `api.ref:` link resolves to the expected route.
+1. 构建报告已索引的 API 页面数量。
+2. 参考的首页与一个操作页面能渲染：`/api`，或在仅含参考的站点中为 `/`。
+3. 同一操作的 `/index.md` 路由返回 Markdown。
+4. 参考的 `llms.txt` 列出其页面：`/api/llms.txt`，或在根部的 `/llms.txt`。
+5. `/nimbus-api/coordinates.json` 列出该集合，且其指名的文件包含一个已知的 operation ID。
+6. 在带 docs 的站点中，正文的 `api.ref:` 链接解析到预期路由。
 
-For request rendering, test the production Worker locally with Wrangler rather than relying only on Astro's development server.
+按请求渲染时，请用 Wrangler 在本地测试生产 Worker，而不是只依赖 Astro 的开发服务器。
 
-## Next steps
+## 后续步骤
 
-- [Routes and coordinates](/api-reference/openapi/routes): choose the URLs your pages get.
-- [Cite API pages](/api-reference/citations): link to operations from your guides.
-- [Code samples](/api-reference/openapi/code-samples): control the samples on each operation.
+- [路由与坐标](/api-reference/openapi/routes)：选择页面获得的 URL。
+- [引用 API 页面](/api-reference/citations)：从指南链接到操作。
+- [代码示例](/api-reference/openapi/code-samples)：控制每个操作上的示例。

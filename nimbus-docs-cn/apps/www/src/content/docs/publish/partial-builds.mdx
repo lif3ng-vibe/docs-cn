@@ -1,71 +1,71 @@
 ---
-title: Partial builds
-description: Build one collection, or a set, and deploy each slice on its own under one hostname.
+title: 局部构建
+description: 构建一个集合或一组集合，把每个切片在同一个主机名下独立部署。
 aiGenerated: true
 sidebar:
   order: 3
   label: Partial builds
 ---
 
-A site with several products or a large API reference rebuilds everything for every change. A partial build takes one collection, or a set, and builds only that: its pages, its agent files, its search index. Each slice is a static site of its own; your host routes each slice's path prefix to it, so visitors see one hostname.
+拥有多个产品或大型 API 参考的站点，每次改动都要重建所有东西。局部构建只取一个集合（或一组集合）并只构建它：它的页面、它的智能体文件、它的搜索索引。每个切片都是各自的静态站点；你的托管平台把每个切片的路径前缀路由到它，访客看到的仍是同一个主机名。
 
-The unit is a collection: a product's guides, an API reference, or any part you keep separate. Set the collections up first as you would without slices, as a [new collection](/writing/collections) or an [API reference](/api-reference/openapi/setup).
+单位是集合：一个产品的指南、一个 API 参考，或任何你想分开维护的部分。先像没有切片时那样把集合建好，即一个[新集合](/writing/collections)或一个 [API 参考](/api-reference/openapi/setup)。
 
-## Build a slice
+## 构建一个切片
 
-Set `NIMBUS_BUILD_ONLY` to a collection name, or several separated by commas, and build:
+把 `NIMBUS_BUILD_ONLY` 设为一个集合名，或用逗号分隔的多个名字，然后构建：
 
 ```sh
 NIMBUS_BUILD_ONLY=sdk pnpm build
 NIMBUS_BUILD_ONLY=docs,api pnpm build
 ```
 
-Every other page collection is empty in that build: Astro never compiles, renders or indexes its pages, and build time and memory scale with the slice. The build says what it holds:
+在那次构建中，其他所有页面集合都是空的：Astro 不会编译、渲染或索引它们的页面，构建时间与内存随切片伸缩。构建会说明它包含什么：
 
 ```text
 [@cloudflare/nimbus-docs] building only sdk (NIMBUS_BUILD_ONLY); docs, api are empty in this build.
 ```
 
-Only `astro build` honours the variable. `astro dev`, `astro sync` and `nimbus-docs check` use the whole site and say so once, so a job-level variable doesn't change what the other steps of a CI job do.
+只有 `astro build` 会理会这个变量。`astro dev`、`astro sync` 和 `nimbus-docs check` 使用整个站点，并说明一次，因此作业级变量不会改变 CI 作业中其他步骤的行为。
 
-A build fails when:
+以下情况会让构建失败：
 
-- a name isn't one of the site's page collections. Page collections are known after content sync, so a mistyped name costs one sync before failing;
-- the docs version collections (`docs` and every `docs-<version>`) are split across slices. They build together.
+- 名字不是站点的页面集合之一。页面集合在内容同步之后才可知，因此打错一个名字会先付出一次同步的代价再失败；
+- docs 版本集合（`docs` 与每个 `docs-<version>`）被拆进了不同切片。它们必须一起构建。
 
-## What a slice writes
+## 切片写什么
 
-The slice that holds `docs` is the **root slice**: it writes where a whole-site build does, and serves the homepage, `robots.txt`, `llms.txt`, `.well-known` and the rest of the origin root.
+包含 `docs` 的切片是**根切片**：它写到与整站构建相同的位置，并服务首页、`robots.txt`、`llms.txt`、`.well-known` 以及源站根路径的其余内容。
 
-Any other slice writes its site-wide files under its prefix, where its own deployment serves them, and drops the root files the root slice serves:
+任何其他切片把它的全站文件写在自己的前缀之下，由它自己的部署来服务，并去掉由根切片服务的根文件：
 
-| Under the slice's prefix (`/sdk/…`) | Dropped from the output | At the asset root |
+| 切片前缀之下（`/sdk/…`） | 从输出中去掉 | 位于资产根 |
 |---|---|---|
-| `sitemap-index.xml`, `sitemap-0.xml`, `sitemap.xml` | `/`, `/robots.txt`, `/og.png`, `/nimbus-api/coordinates.json` | `_headers`, with rules for the slice's files only |
-| `pagefind/` | `/llms.txt`, `/llms-full.txt`, `/index.md` | `404.html` |
-| `llms-full.txt`, one per collection in the slice | `/.well-known/` | `_redirects`, when the site emits one; both files for hosts that read them |
-| `_nimbus/shiki.css`, `_astro/` (bundled CSS and JS) | another collection's `openapi.json` and nav lists | |
+| `sitemap-index.xml`、`sitemap-0.xml`、`sitemap.xml` | `/`、`/robots.txt`、`/og.png`、`/nimbus-api/coordinates.json` | `_headers`，仅包含针对切片文件的规则 |
+| `pagefind/` | `/llms.txt`、`/llms-full.txt`、`/index.md` | `404.html` |
+| `llms-full.txt`，切片中每个集合一份 | `/.well-known/` | `_redirects`，当站点会生成时；两种文件供读取它们的托管平台使用 |
+| `_nimbus/shiki.css`、`_astro/`（打包的 CSS 与 JS） | 其他集合的 `openapi.json` 与导航列表 | |
 
-A slice of several collections keeps these under the first collection's prefix. OG images keep their path: `/og/sdk/…` for a page under `/sdk/`, and `/og/sdk.png` for the collection's index page, so the slice takes those too (below).
+由多个集合组成的切片把这些文件放在第一个集合的前缀之下。OG 图片保持其路径：`/sdk/` 之下的页面是 `/og/sdk/…`，集合的索引页是 `/og/sdk.png`，因此切片也会带走这些（见下文）。
 
-The root slice's `llms.txt` links every collection's `llms.txt`, including the slices it didn't build, so agents find them all. A collection it didn't build is named from its collection name (`Sdk` for `sdk`) or its API label.
+根切片的 `llms.txt` 会链接每个集合的 `llms.txt`，包括它没有构建的切片，因此智能体能找到所有内容。它没有构建的集合，其名称来自集合名（`sdk` 对应 `Sdk`）或其 API 标签。
 
-Its sitemap index lists only its own files; `robots.txt` announces the other slices' sitemaps (below).
+它的 sitemap 索引只列出自己的文件；`robots.txt` 会宣告其他切片的 sitemap（见下文）。
 
-## Deploy each slice
+## 部署每个切片
 
-Deploy every slice's `dist/` as its own site, then route by path prefix on the hostname. Everything else goes to the root slice, the most specific prefix wins, and slices deploy in any order. Each slice needs four paths:
+把每个切片的 `dist/` 作为独立站点部署，然后按主机名上的路径前缀路由。其余一切交给根切片，最具体的前缀获胜，切片可以以任意顺序部署。每个切片需要四条路径：
 
-- the prefix itself, `/sdk`, so the slashless form doesn't reach the root slice;
-- everything under it, `/sdk/*`;
-- its pages' OG images, `/og/sdk/*`;
-- its index page's OG image, `/og/sdk.png`.
+- 前缀本身 `/sdk`，这样不带斜杠的形式不会落到根切片；
+- 其下的一切 `/sdk/*`；
+- 其页面的 OG 图片 `/og/sdk/*`；
+- 其索引页的 OG 图片 `/og/sdk.png`。
 
-A slice's pages load their CSS, JS, stylesheet and search bundle from under their own prefix, so a slice never depends on another slice's deploy being current. Files in `public/` (the favicon, fonts, root-path images) keep their root paths and come from the root slice, so a change there deploys the root slice.
+切片的页面从自己的前缀之下加载 CSS、JS、样式表与搜索 bundle，因此一个切片从不依赖另一个切片的部署是否最新。`public/` 里的文件（favicon、字体、根路径图片）保持根路径并来自根切片，因此那里的一处改动部署的是根切片。
 
-Give every collection to exactly one slice: two deployments that both hold `api` would answer the same URLs. Any host that routes by prefix works. Three ways:
+把每个集合恰好交给一个切片：两个都包含 `api` 的部署会应答相同的 URL。任何按前缀路由的托管平台都可以。三种方式：
 
-**Cloudflare**, one Worker per slice with zone routes (`workers.dev` hostnames take no routes):
+**Cloudflare**，每个切片一个 Worker，配合区域路由（`workers.dev` 主机名不能配置路由）：
 
 ```jsonc title="wrangler.sdk.jsonc (the sdk slice)"
 {
@@ -81,9 +81,9 @@ Give every collection to exactly one slice: two deployments that both hold `api`
 }
 ```
 
-The root slice's `wrangler.jsonc` keeps `"pattern": "docs.example.com/*"`. Then `NIMBUS_BUILD_ONLY=sdk pnpm build && npx wrangler deploy --config wrangler.sdk.jsonc`.
+根切片的 `wrangler.jsonc` 保留 `"pattern": "docs.example.com/*"`。然后运行 `NIMBUS_BUILD_ONLY=sdk pnpm build && npx wrangler deploy --config wrangler.sdk.jsonc`。
 
-**A reverse proxy** in front of one static origin per slice:
+**反向代理**，每个切片一个静态源站，代理置于其前：
 
 ```nginx
 location = /sdk      { proxy_pass https://sdk.internal; }
@@ -93,23 +93,23 @@ location = /og/sdk.png { proxy_pass https://sdk.internal; }
 location /                { proxy_pass https://docs-root.internal; }
 ```
 
-**A static host with rewrites**, such as Netlify or Vercel: deploy each slice as its own site and add rewrites on the root site to the slice's deployment, for example `/sdk/* https://sdk.example.app/sdk/:splat 200` in `_redirects`, or the equivalent `rewrites` entries in `vercel.json`, for the four paths.
+**支持重写的静态托管平台**，例如 Netlify 或 Vercel：把每个切片作为独立站点部署，并在根站点上添加指向切片部署的重写，针对上述四条路径，例如 `_redirects` 里的 `/sdk/* https://sdk.example.app/sdk/:splat 200`，或 `vercel.json` 里等价的 `rewrites` 条目。
 
-Each slice's `_headers` and `_redirects` cover that slice's files; hosts that don't read those files need the same rules in their own configuration, as for a whole-site build ([Docs for agents](/ai/docs-for-agents#agent-discovery)).
+每个切片的 `_headers` 与 `_redirects` 只覆盖该切片的文件；不读取这些文件的托管平台需要在自己的配置里写同样的规则，与整站构建时一样（[面向智能体的文档](/ai/docs-for-agents#智能体发现)）。
 
-### Under a base
+### 在 base 之下
 
-With `base: "/docs"` in `astro.config`, a slice writes the same files, and every URL it serves and advertises is under the base. Each slice's prefix becomes `<base><prefix>`:
+在 `astro.config` 里设置 `base: "/docs"` 后，切片写出同样的文件，而它服务与宣告的每个 URL 都在 base 之下。每个切片的前缀变成 `<base><prefix>`：
 
-| | At the origin root | Under `base: "/docs"` |
+| | 位于源站根 | 在 `base: "/docs"` 之下 |
 |---|---|---|
-| The slice's routes | `/sdk`, `/sdk/*`, `/og/sdk/*`, `/og/sdk.png` | `/docs/sdk`, `/docs/sdk/*`, `/docs/og/sdk/*`, `/docs/og/sdk.png` |
-| The root slice's routes | `/*` | `/docs`, `/docs/*` |
-| The slice's sitemap | `/sdk/sitemap-index.xml` | `/docs/sdk/sitemap-index.xml` |
+| 切片的路由 | `/sdk`、`/sdk/*`、`/og/sdk/*`、`/og/sdk.png` | `/docs/sdk`、`/docs/sdk/*`、`/docs/og/sdk/*`、`/docs/og/sdk.png` |
+| 根切片的路由 | `/*` | `/docs`、`/docs/*` |
+| 切片的 sitemap | `/sdk/sitemap-index.xml` | `/docs/sdk/sitemap-index.xml` |
 
-Deploy each slice the way the whole site deploys under the base: its origin serves the output under `/docs`, and the router passes the path through unchanged. Astro leaves the base out of `dist/`, so a slice's pages are at `dist/sdk/…` and are served at `/docs/sdk/…`.
+按整站在 base 之下部署的方式部署每个切片：它的源站在 `/docs` 之下服务输出，路由器把路径原样传递。Astro 不会把 base 放进 `dist/`，因此切片的页面位于 `dist/sdk/…`，而在 `/docs/sdk/…` 处被服务。
 
-**Cloudflare:** add `@astrojs/cloudflare` (`~14.3.0`, or `~14.4.0` on Astro 7.4 and later, with `wrangler` `^4.127.1`) and keep `output: "static"`. The adapter nests the output under the base (`dist/client/docs/…`) and keeps `_headers` and `_redirects` at `dist/client`, where Workers reads them; `404.html` stays under the base, where Workers' `404-page` handling still finds it. Install it by hand: `nimbus-docs add adapter-cloudflare` also switches the site to `output: "server"`.
+**Cloudflare：** 添加 `@astrojs/cloudflare`（`~14.3.0`；Astro 7.4 及以上为 `~14.4.0`，并搭配 `wrangler` `^4.127.1`），并保持 `output: "static"`。适配器把输出嵌套在 base 之下（`dist/client/docs/…`），并把 `_headers` 与 `_redirects` 留在 `dist/client`，Workers 在那里读取它们；`404.html` 保持在 base 之下，Workers 的 `404-page` 处理仍能找到它。请手动安装：`nimbus-docs add adapter-cloudflare` 还会把站点切换成 `output: "server"`。
 
 ```js title="astro.config.mjs"
 import cloudflare from "@astrojs/cloudflare";
@@ -136,17 +136,17 @@ export default defineConfig({
 }
 ```
 
-The root slice's file has the same `assets` block and the routes `example.com/docs` and `example.com/docs/*`.
+根切片的文件拥有同样的 `assets` 块，路由为 `example.com/docs` 与 `example.com/docs/*`。
 
-The adapter also copies the root slice's [discovery files](/ai/agent-discovery) to the origin root. If the origin root is yours, add `example.com/.well-known/*` to its routes; otherwise serve them from the site that owns it.
+适配器还会把根切片的[发现文件](/ai/agent-discovery)复制到源站根路径。如果源站根归你所有，把 `example.com/.well-known/*` 加进它的路由；否则由拥有它的站点来服务这些文件。
 
-Deploy every slice, the root one too, with `npx wrangler deploy --config wrangler.jsonc`. Without `--config`, wrangler uses the adapter's generated configuration instead of yours.
+用 `npx wrangler deploy --config wrangler.jsonc` 部署每个切片，根切片也一样。不带 `--config` 时，wrangler 会使用适配器生成的配置，而不是你的配置。
 
-**A reverse proxy:** the same `location` blocks with `/docs` in front (`location /docs/sdk/ { proxy_pass https://sdk.internal; }`). `proxy_pass` without a path passes the request path through, base included, so each origin serves its slice under `/docs`.
+**反向代理：** 同样的 `location` 块，前面加上 `/docs`（`location /docs/sdk/ { proxy_pass https://sdk.internal; }`）。不带路径的 `proxy_pass` 会原样传递请求路径，包括 base，因此每个源站在 `/docs` 之下服务自己的切片。
 
-**A static host with rewrites:** publish each slice with its output under `/docs` (move the contents of `dist/` into `dist/docs/` before publishing), and rewrite `/docs/sdk/*` to `https://sdk.example.app/docs/sdk/:splat`.
+**支持重写的静态托管平台：** 发布每个切片时把其输出放在 `/docs` 之下（发布前把 `dist/` 的内容移进 `dist/docs/`），并把 `/docs/sdk/*` 重写到 `https://sdk.example.app/docs/sdk/:splat`。
 
-To check slices locally, serve each output under the base (with the adapter, `npx serve dist/client` already does), and match each slice in `compose.mjs` under the base. OG images are under the base too (`/docs/og/sdk/…`), so the base goes in front of `/og` as well, not only in front of the prefix:
+要在本地检查切片，把每个输出放在 base 之下服务（使用适配器时，`npx serve dist/client` 已经如此），并在 `compose.mjs` 里按 base 之下的形式匹配每个切片。OG 图片也在 base 之下（`/docs/og/sdk/…`），因此 base 也要加在 `/og` 前面，而不只是加在前缀前面：
 
 ```js title="scripts/compose.mjs"
 const base = "/docs";
@@ -160,20 +160,20 @@ const slice = slices.find(
 );
 ```
 
-### Announce every sitemap
+### 宣告所有 sitemap
 
-`robots.txt` is yours (`src/pages/robots.txt.ts`), and search engines read sitemaps from it. Add one `Sitemap:` line per slice:
+`robots.txt` 归你所有（`src/pages/robots.txt.ts`），搜索引擎会从它读取 sitemap。为每个切片加一行 `Sitemap:`：
 
 ```ts title="src/pages/robots.txt.ts"
 `Sitemap: ${new URL(withBase("/sitemap-index.xml", import.meta.env.BASE_URL), config.site).href}`,
 `Sitemap: ${new URL(withBase("/sdk/sitemap-index.xml", import.meta.env.BASE_URL), config.site).href}`,
 ```
 
-Search engines read `robots.txt` only at the origin root. Under a base, the site's own file is served at `/docs/robots.txt`, so add the `Sitemap:` lines to the origin's `robots.txt`, or submit each slice's sitemap to the search engines directly.
+搜索引擎只在源站根路径读取 `robots.txt`。在有 base 时，站点自己的文件在 `/docs/robots.txt` 处服务，因此请把 `Sitemap:` 各行加到源站的 `robots.txt` 里，或直接把每个切片的 sitemap 提交给搜索引擎。
 
-### Check a slice before it's live
+### 上线前检查切片
 
-A slice's own deployment serves its own pages, so check them on that deployment's preview URL. The composition, links from one slice into another, needs the routing in front: a staging hostname with the same prefixes, or locally, one static server per slice's `dist/` and a small router in front that applies the rule:
+切片自己的部署服务它自己的页面，因此在该部署的预览 URL 上检查它们。组合——从一个切片链接到另一个切片——则需要路由置于其前：一个具有相同前缀的预发布主机名；或在本地，每个切片的 `dist/` 一个静态服务器，前面加一个小型路由器来应用这条规则：
 
 ```js title="scripts/compose.mjs"
 // node scripts/compose.mjs  →  http://localhost:8788, with each slice's
@@ -200,11 +200,11 @@ createServer((req, res) => {
 }).listen(8788);
 ```
 
-## Search across slices
+## 跨切片搜索
 
-Each slice builds its own Pagefind index. The search client loads its slice's bundle and merges the other slices' bundles into it, so one search box still covers the site. The merge is paid on the first search: about 127 KB for a 40-page slice, growing with each slice's size.
+每个切片构建自己的 Pagefind 索引。搜索客户端加载它所在切片的 bundle，并把其他切片的 bundle 合并进来，因此一个搜索框仍然覆盖整个站点。合并的成本在首次搜索时支付：40 页的切片约 127 KB，并随每个切片的大小增长。
 
-The starter's provider does this. A custom provider reads the same configuration from `virtual:nimbus/config`:
+起步模板的 provider 已经这样做。自定义 provider 从 `virtual:nimbus/config` 读取同样的配置：
 
 ```ts
 import { searchIndex } from "virtual:nimbus/config";
@@ -213,24 +213,24 @@ searchIndex.bundle; // "/sdk/pagefind/" in the sdk slice, "/pagefind/" otherwise
 searchIndex.merge; // the other slices' bundles, [] in a whole-site build
 ```
 
-Both are served URLs: under `base: "/docs"`, the bundle is `/docs/sdk/pagefind/`. Fetch them as they are, and set Pagefind's `baseUrl` to the base with one trailing slash (`/docs/`).
+两者都是可供访问的 URL：在 `base: "/docs"` 之下，bundle 是 `/docs/sdk/pagefind/`。按原样请求它们，并把 Pagefind 的 `baseUrl` 设为带一个尾斜杠的 base（`/docs/`）。
 
-A slice of several collections writes one bundle; the other collections' bundle URLs answer 404 and the client skips them.
+由多个集合组成的切片只写一个 bundle；其他集合的 bundle URL 会返回 404，客户端会跳过它们。
 
-## Links between slices
+## 切片之间的链接
 
-A slice build knows only its own routes. It keeps the other slices' routes from the previous build's `.nimbus/routes.json`, so `nimbus-docs lint` still checks links into them, as warnings. Without a previous build, those links are skipped with one notice. A whole-site build restores the full check.
+切片构建只知道自己的路由。它会从上一次构建的 `.nimbus/routes.json` 里保留其他切片的路由，因此 `nimbus-docs lint` 仍会检查指向它们的链接，只是作为警告。没有上一次构建时，这些链接会随一条提示被跳过。整站构建会恢复完整检查。
 
-In CI, cache `.nimbus/routes.json` from the whole-site build of the base branch and restore it before a slice build; [Build only changed slices](/publish/changed-slices) shows the workflow.
+在 CI 中，缓存 base 分支整站构建产生的 `.nimbus/routes.json`，并在切片构建之前恢复它；[只构建有改动的切片](/publish/changed-slices)展示了这一工作流。
 
-## Build only what a pull request touched
+## 只构建 pull request 触及的部分
 
-To build and preview only the slices a pull request changed, see [Build only changed slices](/publish/changed-slices).
+要只构建并预览某个 pull request 改动的切片，参见[只构建有改动的切片](/publish/changed-slices)。
 
-## Limits
+## 限制
 
-- Request rendering holds only the slice: a slice's server renders its own collections' pages on request and nothing else. Nimbus has no cache layer to invalidate.
-- The site's WebMCP search uses the root slice's bundle.
-- Cross-slice version pickers aren't supported: the docs version collections build together.
-- A slice can't span part of a collection.
-- A slice fetches only the content sources its collections and `api` entries read, and every source when `src/content.config.ts` sets one in a way the build can't read: see [Build without a source](/content-sources/git#build-without-a-source).
+- 按请求渲染只覆盖切片自己：切片的服务器按请求渲染它自己集合的页面，此外一概不渲染。Nimbus 没有需要失效的缓存层。
+- 站点的 WebMCP 搜索使用根切片的 bundle。
+- 不支持跨切片的版本切换器：docs 版本集合必须一起构建。
+- 一个切片不能横跨一个集合的一部分。
+- 切片只拉取其集合与 `api` 条目读取的内容来源；当 `src/content.config.ts` 以构建无法读取的方式设置某个来源时，则会拉取所有来源：参见[没有来源时的构建](/content-sources/git#没有来源时的构建)。

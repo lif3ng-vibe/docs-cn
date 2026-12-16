@@ -1,12 +1,12 @@
 ---
-title: Large APIs
-description: Keep API pages small and builds fast for big specs and many versions.
+title: 大型 API
+description: 让大规范与多版本下的 API 页面保持精小、构建保持迅速。
 aiGenerated: true
 sidebar:
   order: 3
 ---
 
-By default, every API page includes the whole navigation tree. For a large API, that tree can be most of each page's size. Set `sidebar` on the `api` entry to include less:
+默认情况下，每个 API 页面都包含完整的导航树。对大型 API 来说，这棵树可能占每个页面体积的大头。在 `api` 条目上设置 `sidebar` 来少包含一些：
 
 ```ts title="astro.config.ts"
 api: [
@@ -18,20 +18,20 @@ api: [
 ],
 ```
 
-| Value | What each page includes | A collapsed group |
+| 取值 | 每个页面包含 | 折叠的分组 |
 | --- | --- | --- |
-| `"full"` (default) | The whole tree. | Opens in place. |
-| `"on-demand"` | Top-level items, plus the current page's branch. | Opens in place, loading its rows the first time. |
+| `"full"`（默认） | 完整树。 | 原地展开。 |
+| `"on-demand"` | 顶层条目，加上当前页面的分支。 | 原地展开，首次展开时加载其行。 |
 
-With `"on-demand"`, the current page's ancestors are open and show all their children, so its neighbors are one click away. Schema pages show top-level items only. A webhook page opens the Webhooks group at the end of the sidebar. The setting applies to every version of a family.
+用 `"on-demand"` 时，当前页面的祖先分组处于展开状态并显示全部子项，因此相邻页面一键可达。schema 页面只显示顶层条目。webhook 页面会展开侧边栏末尾的 Webhooks 分组。该设置作用于一个系列的每个版本。
 
-When a reader opens a collapsed group, the sidebar fetches the group's page and copies its rows from there. A group without a page, such as an `x-tagGroups` category, uses the API overview.
+读者展开折叠分组时，侧边栏会抓取该分组的页面并从中复制其行。没有页面的分组——例如 `x-tagGroups` 的分类——则使用 API 概览。
 
-Fetching starts on hover or focus, so rows usually appear as the group opens. If they can't load, the group link goes to its page instead.
+悬停或聚焦即开始抓取，所以行通常在分组展开时就已出现。若加载不了，分组链接会改为跳到其页面。
 
-Without JavaScript, a collapsed group's label still links to its page. Categories from `x-tagGroups` have no page to link to, so they open only on pages inside them; the API overview's body links every section.
+没有 JavaScript 时，折叠分组的标签仍链接到其页面。`x-tagGroups` 的分类没有可链接的页面，因此只在位于其内部的页面上展开；API 概览的正文会链接每个分节。
 
-Every page still carries every top-level item, so an API with hundreds of flat tags stays heavy. Group its tags under a tag's `parent` or with `x-tagGroups`, which Nimbus reads in any OpenAPI version. A tag's `x-displayName` sets the label readers see, while its `name` keeps deciding its coordinate and route:
+每个页面仍携带全部顶层条目，所以有几百个平铺标签的 API 依然很大。把标签归组：用标签的 `parent`，或用 `x-tagGroups`——Nimbus 在任何 OpenAPI 版本中都会读取它。标签的 `x-displayName` 设定读者看到的标签文字，而其 `name` 仍决定坐标与路由：
 
 ```yaml title="openapi.yaml"
 tags:
@@ -42,29 +42,29 @@ tags:
     parent: workers
 ```
 
-In every mode, the sidebar keeps the reader's open groups and scroll position from page to page for the session, on desktop and mobile. Loaded rows show on the next page before it paints. A new deployment starts fresh, so old rows never show after it.
+在每种模式下，侧边栏都会在会话期间跨页面保留读者展开的分组与滚动位置，桌面与移动端皆然。已加载的行会在下一页绘制前显示。新部署会从头开始，因此旧行绝不会再出现。
 
-The API rail renders the same markup as the docs sidebar: groups are native `<details>`/`<summary>` rows styled by position (`[data-nb-api-nav] li > a`, `details > summary`, `details > ul`) in `src/styles/globals.css`, a group's page lists as its first "Overview" child, and each page renders one tree that the mobile drawer borrows while open. See [Restyle sidebar rows](/navigation/sidebar#restyle-sidebar-rows).
+API 栏位渲染的标记与 docs 侧边栏相同：分组是原生的 `<details>`/`<summary>` 行，按位置在 `src/styles/globals.css` 中加样式（`[data-nb-api-nav] li > a`、`details > summary`、`details > ul`），分组页面列为它的第一个「Overview」子项，每页渲染一棵树，移动端抽屉打开时借用它。参见[重设侧边栏行样式](/navigation/sidebar#重新为侧边栏行设置样式)。
 
-Set `sidebar` on the `api` entry in the Nimbus config. A site that passes its entry to `apiCollection({ … })` still takes the mode from the config, and the build warns if the two disagree.
+在 Nimbus 配置的 `api` 条目上设置 `sidebar`。把条目传给 `apiCollection({ … })` 的站点仍从配置取模式，两者不一致时构建会警告。
 
-Every group page lists its operations and its subsections, and the [API home](#the-api-home) lists every operation, so all pages stay reachable in every mode.
+每个分组页面列出其操作与子分节，[API 首页](#the-api-home)则列出全部操作，因此所有页面在任何模式下都可达。
 
-`"on-demand"` needs the `api-layout` and `api-sidebar` components from your installed release; the build names outdated files. `ApiSidebarPanel` is what puts the sidebar on a page: it mounts the loader that opens groups, and a layout of your own can render it anywhere, directly or through a component of yours. The build checks only the starter's `ApiLayout.astro` for its shape from before on-demand sidebars; a layout you rewrote is yours, loader included. These components use the 0.19 starter's styles, so a site scaffolded before 0.19.0 adopts the redesigned starter first; `nimbus-docs migrate` lists its steps.
+`"on-demand"` 需要来自你所安装版本的 `api-layout` 与 `api-sidebar` 组件；文件过旧时构建会点名。`ApiSidebarPanel` 负责把侧边栏放上页面：它挂载打开分组的加载器，你自己的布局可以直接或经由你的组件把它渲染到任意位置。构建只检查起步模板的 `ApiLayout.astro` 是否还是按需侧边栏之前的形状；你重写过的布局归你所有，加载器也包括在内。这些组件使用 0.19 起步模板的样式，因此 0.19.0 之前脚手架生成的站点要先采用重新设计的起步模板；`nimbus-docs migrate` 会列出步骤。
 
-## The API home
+## API 首页
 
-The API home lists every operation and webhook of the version, the way a section page lists its pages. Each `x-tagGroups` group is a heading, in the spec's order. Each section shows its title and description, then its operations: name first, method and path beneath.
+API 首页按分节页列其页面的方式，列出该版本的每个操作与 webhook。每个 `x-tagGroups` 分组是一个标题，按规范中的顺序。每个分节先显示标题与描述，然后是其操作：名称在上，方法与路径在下。
 
-Sections in no group come next, then untagged operations, then webhooks. The filter at the top searches every endpoint: Enter opens the first match, Escape clears it.
+不在任何分组中的分节随后列出，再后是未打标签的操作，最后是 webhook。顶部的筛选框搜索每个端点：Enter 打开第一个匹配项，Escape 清空。
 
-A large spec loads in parts. The page holds the first `API_HOME_CHUNK_SIZE` endpoints, 150 by default, set in `src/components/ui/api-layout/home.ts`. Sections stay whole where they fit.
+大规范分部分加载。页面持有前 `API_HOME_CHUNK_SIZE` 个端点，默认 150，在 `src/components/ui/api-layout/home.ts` 中设置。放得下的分节保持完整。
 
-Each later part is its own page, fetched as the reader nears the end; without JavaScript, the list ends in a link to the next part. The filter loads the version's page list on first focus, so it finds unloaded ones too, and shows up to 200 matches. Find-in-page only searches loaded parts.
+后续每个部分都是独立页面，在读者接近末尾时抓取；没有 JavaScript 时，列表以指向下一部分的链接收尾。筛选框在首次聚焦时加载该版本的页面清单，因此也能找到未加载的部分，最多显示 200 个匹配。页内查找只搜索已加载的部分。
 
-The API route serves the later parts at `/api/index/2/`, `/api/index/3/` and so on, under the version's URL for a versioned API. They render like the API's other pages, built or on request, and are `noindex` and left out of the sitemap and search. The route passes `API_HOME_CHUNK_SIZE` as `homeChunkSize` to both `getApiStaticPaths`, which makes one page per part, and `getApiRoute`, which reads it on a route rendered on request; a built route fails the build if the two differ. Without it, the home lists every endpoint on one page. `getApiRoute` returns the result as `home`: the part a page shows, and the link to every part.
+API 路由在 `/api/index/2/`、`/api/index/3/` 等地址提供后续部分，版本化 API 则位于其版本 URL 之下。它们的渲染方式与 API 的其他页面相同（构建或按请求），并标记 `noindex`，不进 sitemap 与搜索。路由把 `API_HOME_CHUNK_SIZE` 作为 `homeChunkSize` 传给 `getApiStaticPaths`（每部分生成一页）与 `getApiRoute`（按请求渲染的路由读取它）；构建路由下两者不一致会让构建失败。不设置时，首页把所有端点列在一页上。`getApiRoute` 以 `home` 返回结果：页面展示的部分，以及指向每个部分的链接。
 
-To build your own page from the whole reference, read a version's root page with `getApiRoot` from `@cloudflare/nimbus-docs/runtime`; leave out `version` for the default. Its `index` holds every operation and webhook exactly once, each with its `method`, `path` and link. `apiIndexRows(index)` flattens it, and `chunkApiIndex(index, { size })` splits it the way the home does.
+想基于整份参考构建你自己的页面，用 `@cloudflare/nimbus-docs/runtime` 的 `getApiRoot` 读取某版本的根页面；默认版本省略 `version`。其 `index` 中每个操作与 webhook 恰好出现一次，各带 `method`、`path` 与链接。`apiIndexRows(index)` 把它拍平，`chunkApiIndex(index, { size })` 按首页的方式切分。
 
 ```astro title="src/pages/endpoints.astro"
 ---
@@ -81,9 +81,9 @@ const rows = root ? apiIndexRows(root.index) : [];
 </ul>
 ```
 
-## Render on request
+## 按请求渲染
 
-API HTML is prerendered by default. To render only the API collection on request, add this policy to the Nimbus config:
+API HTML 默认预渲染。只想让 API 集合按请求渲染，请在 Nimbus 配置中加入这条策略：
 
 ```ts title="astro.config.ts"
 rendering: {
@@ -94,17 +94,17 @@ rendering: {
 },
 ```
 
-Then run the Cloudflare adapter installer. It keeps an existing rendering policy. Without one, it sets `rendering: { default: "request" }`, which renders every collection on request.
+然后运行 Cloudflare 适配器安装器。已有渲染策略时会保留。没有时会设置 `rendering: { default: "request" }`，即所有集合都按请求渲染。
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add adapter-cloudflare" />
 
-The installer also updates the API route file to render on request, dropping the `getStaticPaths` Astro would ignore. After changing `rendering` yourself, run `nimbus-docs check --fix`; see [Choose build or request rendering](/reference/rendering).
+安装器还会更新 API 路由文件以按请求渲染，删掉 Astro 会忽略的 `getStaticPaths`。自己改了 `rendering` 之后，运行 `nimbus-docs check --fix`；见[选择构建或请求渲染](/reference/rendering)。
 
-The recipe's API catch-all uses Nimbus runtime helpers to resolve either mode. Alternate Markdown versions and `llms.txt` indexes follow the rendering policy too: the indexes serve content prepared at build time, and a request-rendered API page makes its Markdown when asked for, from the same prepared page data as its HTML. Coordinate data, search records, and sitemaps stay build output, and requests read prepared content entries rather than parsing the OpenAPI document.
+配方的 API catch-all 使用 Nimbus 运行时辅助函数，两种模式都能解析。Markdown 替代版本与 `llms.txt` 索引同样跟随渲染策略：索引服务构建期准备好的内容，按请求渲染的 API 页面在被请求时生成 Markdown，用的与其 HTML 是同一份准备好的页面数据。坐标数据、搜索记录与 sitemap 仍是构建产物，请求读取准备好的内容条目而不是解析 OpenAPI 文档。
 
-## Many versions
+## 多版本
 
-A request-rendered API bundles its page data into the server. That suits most APIs. For a very large spec, or one that keeps many versions, set `bundle: false` on its entry so the server bundle stays small however many versions you add:
+按请求渲染的 API 会把页面数据打包进服务器。这适合大多数 API。对非常大的规范，或保留许多版本的规范，在其条目上设 `bundle: false`，这样无论加多少版本，服务器包都保持小巧：
 
 ```ts title="astro.config.ts"
 api: [
@@ -119,13 +119,13 @@ rendering: {
 },
 ```
 
-Nimbus then writes each page's data as static assets beside the site, and shares unchanged pages between versions. Each request reads one version's index and the requested page. The build suggests `bundle: false` when an API's bundled page data passes 16 MiB.
+Nimbus 随后把每个页面的数据写成站点旁的静态资产，并在版本间共享未变化的页面。每个请求读取一个版本的索引与所请求的页面。当某个 API 打包的页面数据超过 16 MiB 时，构建会建议 `bundle: false`。
 
-Each build also ships the previous build's page files, so a server still on the old release during a rollout keeps working. On Cloudflare, each Worker version already keeps its own files.
+每次构建还会带上一次构建的页面文件，这样发布期间仍在旧版本上运行的服务器能继续工作。在 Cloudflare 上，每个 Worker 版本本就保留自己的文件。
 
-Nimbus prepares these pages itself, so the API needs no `apiCollection()` in `src/content.config.ts` and no `src/live.config.ts`; a site that already has them keeps working.
+这些页面由 Nimbus 自己准备，因此该 API 在 `src/content.config.ts` 中不需要 `apiCollection()`，也不需要 `src/live.config.ts`；已有的站点照常工作。
 
-To wrap how pages are read, register the `apiPages` live collection in `src/live.config.ts`, and Nimbus reads pages through it:
+想包装页面的读取方式，在 `src/live.config.ts` 中注册 `apiPages` 实时集合，Nimbus 便通过它读取页面：
 
 ```ts title="src/live.config.ts"
 import { defineLiveCollection } from "astro:content";
@@ -136,23 +136,23 @@ export const collections = {
 };
 ```
 
-When Astro's route cache is enabled, each page is cached with the tags `nimbus-api:<collection>` and `nimbus-api:<collection>@<version>`, with or without the live collection.
+启用 Astro 的路由缓存时，无论是否使用实时集合，每个页面都以 `nimbus-api:<collection>` 与 `nimbus-api:<collection>@<version>` 标签缓存。
 
-`bundle: false` needs the collection rendered on request, with the Cloudflare or Node adapter; otherwise the build says what to change.
+`bundle: false` 要求该集合按请求渲染，并使用 Cloudflare 或 Node 适配器；否则构建会说明要改什么。
 
-It also narrows discovery for that API. Search, `llms.txt`, `llms-full.txt`, the sitemap and Markdown versions cover only the default version. Older versions stay readable as HTML with `noindex`, still publish their spec, and stay in the API catalog.
+它还会收窄该 API 的可发现面。搜索、`llms.txt`、`llms-full.txt`、sitemap 与 Markdown 版本只覆盖默认版本。较旧版本仍以 HTML 可读并带 `noindex`，仍发布其规范，并留在 API 目录中。
 
-With `bundle: false`, Nimbus reuses the versions you didn't change, and the highlighted code samples of the ones you did. In CI:
+用 `bundle: false` 时，Nimbus 会复用你未改动的版本，以及你改动过的版本中已高亮的代码示例。在 CI 中：
 
-- Restore the whole `.nimbus/cache/page-assets/` directory before the build.
-- Save it after a successful production deploy, not after previews, so "previous" means the live release.
-- Key the cache by project, with a fallback key so adding a version keeps earlier entries.
+- 在构建前恢复整个 `.nimbus/cache/page-assets/` 目录。
+- 在成功的生产部署之后再保存它，而不是预览之后，这样「上一次」指的就是线上版本。
+- 缓存键按项目区分，并留一个兜底键，这样新增版本也能保留早先的条目。
 
-Nimbus checks the cache and rebuilds anything missing or damaged, so keep your specs in the repository. Upgrading Nimbus can rebuild every version once. When a version is rebuilt, the "Prepared API pages" line says why: the spec, the routes, the samples, Nimbus or an installed package changed, or nothing was cached yet. `astro build --verbose` adds the preparation, bake and staging timings.
+Nimbus 会检查缓存并重建任何缺失或损坏的内容，所以请把规范放在仓库里。升级 Nimbus 可能把每个版本都重建一次。某版本被重建时，「Prepared API pages」一行会说明原因：规范、路由、示例、Nimbus 或已安装的包发生了变化，或还没有任何缓存。`astro build --verbose` 会附加准备、bake 与 staging 的耗时。
 
-API pages show the sidebar filter; press `/` to focus it.
+API 页面提供侧边栏筛选；按 `/` 聚焦它。
 
-- **`sidebar: "full"`** filters the sidebar in place, by title and HTTP method.
-- **`sidebar: "on-demand"`** loads a small list of the version's pages on first use, then matches titles, methods and paths.
+- **`sidebar: "full"`** 在侧边栏内按标题与 HTTP 方法即时筛选。
+- **`sidebar: "on-demand"`** 首次使用时加载该版本页面的小型清单，然后匹配标题、方法与路径。
 
-Results stay in the version you're reading. A tab left open across a deploy keeps filtering, as long as CI restores `.nimbus/cache/page-assets/` as above, for bundled APIs too.
+结果停留在你正在读的版本里。跨部署保持打开的标签页可以继续筛选，只要 CI 按上文恢复 `.nimbus/cache/page-assets/`，打包型 API 亦然。

@@ -1,41 +1,41 @@
 ---
-title: Try it
-description: Let readers send requests from API reference pages and see the response.
+title: 试一试（Try it）
+description: 让读者从 API 参考页面发送请求并查看响应。
 aiGenerated: true
 sidebar:
   order: 4
 ---
 
-Try it puts a button in each operation's code rail, between the request sample and the response example. It opens a panel with the request as the sample sends it. The reader adds their key, sends, and sees the status, timing, headers and body.
+Try it 在每个操作的代码栏里放一个按钮，位于请求示例与响应示例之间。它打开一个面板，其中的请求按示例发送的方式构建。读者填入自己的密钥，发送，然后看到状态、耗时、头部与响应体。
 
-Every page of an API route that renders `ApiTryIt` links the panel's stylesheet, about 6 KB compressed; operations with `tryIt` on also carry the button. The panel's script and the operation's request plan load on the first click.
+渲染 `ApiTryIt` 的 API 路由的每个页面都会链接面板的样式表，压缩后约 6 KB；开启了 `tryIt` 的操作还带有按钮。面板的脚本与操作的请求计划在首次点击时加载。
 
-## Turn it on
+## 开启它
 
-Ask your coding agent to run the recipe:
+让编码智能体运行配方：
 
 ```sh
 npx @cloudflare/nimbus-docs add try-it
 ```
 
-It installs the `api-try-it` component, adds it to each API route, sets `tryIt` on the APIs you choose, and asks one question per API: does it answer browser (CORS) requests from your docs?
+它会安装 `api-try-it` 组件，将其加进每条 API 路由，为你选中的 API 设置 `tryIt`，并对每个 API 问一个问题：它是否响应来自你文档的浏览器（CORS）请求？
 
-By hand, add the component yourself:
+手动操作则自己添加组件：
 
 ```sh
 npx @cloudflare/nimbus-docs add api-try-it
 ```
 
-A site created before 0.20.0 also needs the layout's `try-it` slot. If you haven't edited `ApiLayout.astro` and `ApiCodeRail.astro`, replace them:
+0.20.0 之前创建的站点还需要布局中的 `try-it` 插槽。如果你没有改过 `ApiLayout.astro` 与 `ApiCodeRail.astro`，直接替换它们：
 
 ```sh
 npx @cloudflare/nimbus-docs add api-layout --overwrite
 npx @cloudflare/nimbus-docs add api-code-rail --overwrite
 ```
 
-If you have, `npx @cloudflare/nimbus-docs add try-it --print` lists the edit to make.
+如果改过，`npx @cloudflare/nimbus-docs add try-it --print` 会列出需要做的修改。
 
-Then set `tryIt` on the `api` entry:
+然后在 `api` 条目上设置 `tryIt`：
 
 ```ts title="astro.config.ts"
 api: [
@@ -47,7 +47,7 @@ api: [
 ],
 ```
 
-And render the panel inside `ApiLayout` in the API route, keeping the props the route already passes:
+并在 API 路由的 `ApiLayout` 内渲染面板，保留该路由已在传递的 props：
 
 ```astro title="src/pages/api/[...slug].astro"
 ---
@@ -58,87 +58,87 @@ import { ApiTryIt } from "@/components/ui/api-try-it";
 </ApiLayout>
 ```
 
-Without `tryIt`, pages are unchanged. Operations marked `x-nimbus-try-it: false`, and webhooks, get no button.
+不设 `tryIt` 时页面保持不变。标记了 `x-nimbus-try-it: false` 的操作与 webhook 不会有按钮。
 
-## How requests travel
+## 请求如何走
 
-Requests go one of two ways:
+请求走以下两条路之一：
 
-- **Via this docs site**: through a proxy route Nimbus adds at `/_nimbus/try`. It works whether or not the API allows browser calls. Requests go this way wherever the proxy runs.
-- **Direct from the browser**: the browser sends the request itself. The API must answer CORS requests from your docs origin, or the browser blocks the response. Requests go this way on a static site, and for APIs with `proxy: false`.
+- **经由本文档站点**：通过 Nimbus 在 `/_nimbus/try` 添加的代理路由。无论 API 是否允许浏览器调用都能工作。只要代理在运行，请求就走这条路。
+- **从浏览器直连**：浏览器自己发送请求。API 必须响应来自你文档源的 CORS 请求，否则浏览器会拦截响应。静态站点上的请求走这条路，`proxy: false` 的 API 也是。
 
-The panel says which, in the Authorization card, before anyone enters a key.
+在 Authorization 卡片里，面板会在任何人输入密钥之前说明走哪条路。
 
-The proxy runs on every adapter that serves on-request routes: Cloudflare, Node, Netlify and Vercel. A static site has no proxy. Setting `proxy: true` explicitly on a static site fails the build.
+代理运行在每个支持按请求路由的适配器上：Cloudflare、Node、Netlify 与 Vercel。静态站点没有代理。在静态站点上显式设置 `proxy: true` 会让构建失败。
 
-Nothing switches on its own. If a direct request fails at the network level and the proxy runs, the panel offers "Send via this site" and says the first request may already have reached the API.
+没有任何自动切换。如果直连请求在网络层失败且代理在运行，面板会提供「经由本站发送」，并提示第一个请求可能已经到达了 API。
 
-### Which to use
+### 如何选择
 
-If your API answers CORS requests from your docs, set `proxy: false`. Readers' keys then never pass through your site.
+如果你的 API 响应来自文档的 CORS 请求，就设 `proxy: false`。这样读者的密钥永远不会经过你的站点。
 
-Direct has limits the proxy doesn't. The browser hides where a redirect points, and it can't send cookie parameters or cookie API keys. Operations that need them are sent via this site only.
+直连有代理没有的限制。浏览器会隐藏重定向指向哪里，而且无法发送 cookie 参数或 cookie 形式的 API 密钥。需要它们的操作只能经由本站发送。
 
-## What the proxy does
+## 代理做什么
 
-The proxy relays the request the browser built. It sends it only to the API's own servers: the servers the spec declares (operation, path and document level, with each server variable's declared values) and any `extraOrigins` you list. Readers can't add destinations.
+代理转发浏览器构建的请求，且只发给 API 自己的服务器：规范声明的服务器（操作、路径与文档层级，含每个 server 变量声明的取值）以及你列出的 `extraOrigins`。读者无法添加目的地。
 
-Local and private addresses are left out of that list, with a build warning. That covers `localhost`, single-label names such as `http://api:3000`, `.local` and `.internal` names, and loopback, private and link-local IPs. A spec's dev server is often one of them. To relay one anyway, for example in a staging build, list it in `extraOrigins`.
+本地与私有地址不在该名单中，构建时会给出警告。这涵盖 `localhost`、`http://api:3000` 这类单标签名称、`.local` 与 `.internal` 名称，以及环回、私有与链路本地 IP。规范的开发服务器往往就是其中之一。确实要转发的话——例如在预发构建中——把它列进 `extraOrigins`。
 
-Relative servers, including the default `/`, are your docs site's own origin. The browser sends those requests itself, never through the proxy.
+相对服务器（包括默认的 `/`）是你文档站点自己的源。这些请求由浏览器直接发送，绝不经过代理。
 
-> Anyone who can reach the route can send requests to any path on an allowed origin, within the checks below. That includes every hostname a wildcard in `extraOrigins` matches. Nimbus reads addresses as written and doesn't look up DNS: a public hostname that resolves to an internal address is still relayed. List only destinations you trust, or set `proxy: false`.
+> 能访问该路由的人，都可以在下列检查范围内向允许源上的任意路径发送请求。这包括 `extraOrigins` 中通配符匹配的每个主机名。Nimbus 按书写形式读取地址，不做 DNS 查询：解析到内部地址的公共主机名仍会被转发。只列出你信任的目的地，或者设 `proxy: false`。
 
-Its fixed checks:
+它的固定检查：
 
-| Check | What it means |
+| 检查 | 含义 |
 | --- | --- |
-| `POST` with a `Nimbus-Try: 1` header only | Another site's page can't call it without a preflight, and the route never answers one. |
-| Same origin | An `Origin` or `Sec-Fetch-Site` from another site is refused. Non-browser callers can still reach it. |
-| Allowed origins | The target's scheme, host and port must match a spec server or an `extraOrigins` entry. Local and private addresses match only through `extraOrigins`. |
-| No ambient headers | The docs request's cookies, `Authorization`, `cf-*` and `x-forwarded-*` headers are never forwarded. Only the request's own headers go. |
-| No caller headers | A request that sets `X-Real-IP`, `True-Client-IP`, `Forwarded`, `X-Forwarded-*` or `CF-Connecting-IP` is refused, so nobody can pose as another address to the API. An operation that documents such a header can still be sent directly. |
-| No connection headers | `Host`, `Content-Length`, `Transfer-Encoding`, `Connection`, `Upgrade`, `TE`, `Expect` and `Proxy-*` are refused. |
-| Redirects | Never followed. The panel shows `Location` instead. |
-| Inert answers | The response comes back as a download-only byte stream, with `set-cookie` removed. The panel shows it as text. |
-| 16 at once | At most 16 requests in flight per instance; past that, the reader is asked to wait. |
+| 仅接受带 `Nimbus-Try: 1` 头的 `POST` | 其他站点的页面不经预检无法调用它，而该路由从不响应预检。 |
+| 同源 | 来自其他站点的 `Origin` 或 `Sec-Fetch-Site` 会被拒绝。非浏览器调用者仍能触达它。 |
+| 允许的源 | 目标的 scheme、host 与端口必须匹配某个规范服务器或 `extraOrigins` 条目。本地与私有地址只能通过 `extraOrigins` 匹配。 |
+| 无环境头 | 文档请求的 cookies、`Authorization`、`cf-*` 与 `x-forwarded-*` 头绝不转发，只发送请求自身的头。 |
+| 无调用者头 | 设置了 `X-Real-IP`、`True-Client-IP`、`Forwarded`、`X-Forwarded-*` 或 `CF-Connecting-IP` 的请求会被拒绝，因此没人能向 API 冒充其他地址。文档中写了这类头的操作仍可直接发送。 |
+| 无连接头 | `Host`、`Content-Length`、`Transfer-Encoding`、`Connection`、`Upgrade`、`TE`、`Expect` 与 `Proxy-*` 会被拒绝。 |
+| 重定向 | 绝不跟随。面板改为显示 `Location`。 |
+| 惰性应答 | 响应以仅可下载的字节流形式返回，并移除 `set-cookie`。面板将其按文本显示。 |
+| 同时 16 个 | 每个实例最多 16 个在途请求；超过后请读者稍候。 |
 
-Nothing is logged: no requests, values or bodies.
+不做任何日志记录：不记请求、值或响应体。
 
-### Rate limits
+### 速率限制
 
-Nimbus doesn't rate-limit readers. Add a deployment-wide rule for `/_nimbus/try` in your platform's WAF or rate-limiting settings, or your reverse proxy. The 16-request cap is per instance, not per reader.
+Nimbus 不对读者做速率限制。请在平台的 WAF 或限流设置、或你的反向代理中为 `/_nimbus/try` 添加全部署范围的规则。16 个请求的上限按实例计，不按读者计。
 
-### Host limits
+### 主机限制
 
-Your host's own limits apply before Nimbus sees a request, and Nimbus's settings can't raise them. Vercel caps request bodies at 4.5 MB. Netlify caps binary bodies at about 4.5 MB, functions at 60 seconds and streamed responses at 20 MB.
+主机自身的限制在 Nimbus 看到请求之前就生效，Nimbus 的设置无法抬高它们。Vercel 将请求体限制在 4.5 MB。Netlify 将二进制请求体限制在约 4.5 MB，函数限时 60 秒，流式响应上限 20 MB。
 
-On Cloudflare, Stop and closing the panel cancel the API request only when Workers pass the route the request's abort signal. Add `enable_request_signal` to `compatibility_flags` in `wrangler.jsonc`, or use a compatibility date of 2026-11-17 or later. The build warns until then.
+在 Cloudflare 上，只有当 Workers 把请求的 abort 信号传给路由时，Stop 与关闭面板才能取消 API 请求。在 `wrangler.jsonc` 的 `compatibility_flags` 中加入 `enable_request_signal`，或使用 2026-11-17 及以后的 compatibility date。在此之前构建会给出警告。
 
-## What is sent and stored
+## 发送与存储了什么
 
-Before anything is entered, the panel says where the key goes: through your site to the API, or from the browser to the API.
+在输入任何内容之前，面板会说明密钥的去向：经由你的站点到 API，或从浏览器直达 API。
 
-- Keys stay in memory, per API and per server. Changing server empties the key field, or returns it to your `testKey`.
-- "Remember in this tab" keeps them in `sessionStorage`, only once the reader ticks it. Clear removes them.
-- Keys never appear in your docs' URLs or the console. Live code samples and copied code show placeholders instead.
-- An API key sent in the query string travels in the API's URL. The panel says so.
-- Form values are kept per operation for the tab, never keys or files.
+- 密钥留在内存中，按 API 且按服务器区分。切换服务器会清空密钥输入框，或把它恢复为你的 `testKey`。
+- 「在此标签页记住」只有读者勾选后才会把密钥存进 `sessionStorage`。清除即删除。
+- 密钥从不出现在文档的 URL 或控制台里。实时代码示例与复制的代码显示的是占位符。
+- 在查询串中发送的 API 密钥会随 API 的 URL 传输。面板会说明这一点。
+- 表单值按操作在该标签页内保留；密钥与文件从不保留。
 
-## Settings
+## 设置
 
-`tryIt: true` uses the defaults. An object loosens them, each by name:
+`tryIt: true` 使用默认值。传对象可放宽它们，每项按名称：
 
-| Setting | Default | Loosened |
+| 设置 | 默认 | 放宽后 |
 | --- | --- | --- |
-| `servers` | `"spec"`: the spec's servers. | `"editable"`: the reader can enter another origin. Direct sends to any origin; the proxy only to an allowed one. The spec server's path always stays. |
-| `credentials` | `"omit"`: direct requests carry no browser cookies. | `"include"`: for an API on the docs' own site that uses a session cookie. Direct becomes the default delivery mode. The proxy never carries browser cookies. |
-| `testKey` | None: the reader enters a key before sending. | A public test key that the API key and bearer token fields start with, so the first Send works. It is published with each operation's request plan, so never use a secret. It fills the field for every server the spec lists. Clear empties the field. |
-| `limits.timeout` | 30 seconds for the whole exchange. | Up to your platform's limits. |
-| `limits.responseBytes` | 2,000,000. Longer bodies are cut and marked. | Up to your platform's limits. |
-| `limits.uploadBytes` | 4,000,000. Bigger bodies are refused before sending. | Up to your platform's limits. |
-| `proxy` | On wherever on-request routes run. | `false` turns it off. |
-| `proxy.extraOrigins` | None. | Origins beyond the spec's servers, such as an upload host. One leading wildcard label is allowed (`https://*.api.example.com` matches `eu.api.example.com`, never `api.example.com`). A bare `*` fails the build. |
+| `servers` | `"spec"`：规范中的服务器。 | `"editable"`：读者可输入其他源。直连可发往任意源；代理只发往允许的源。规范服务器的路径始终保留。 |
+| `credentials` | `"omit"`：直连请求不携带浏览器 cookies。 | `"include"`：适用于使用会话 cookie、且位于文档站点自身的 API。直连成为默认送达方式。代理绝不携带浏览器 cookies。 |
+| `testKey` | 无：读者发送前需输入密钥。 | 一个公开的测试密钥，API 密钥与 bearer 令牌输入框以其开头，让第一次发送即可成功。它会随每个操作的请求计划一起发布，所以绝不要用真实密钥。它为规范列出的每台服务器填充输入框。Clear 会清空输入框。 |
+| `limits.timeout` | 整个交互 30 秒。 | 上限到你的平台限制。 |
+| `limits.responseBytes` | 2,000,000。更长的响应体会被截断并标记。 | 上限到你的平台限制。 |
+| `limits.uploadBytes` | 4,000,000。更大的请求体在发送前被拒绝。 | 上限到你的平台限制。 |
+| `proxy` | 在所有能运行按请求路由的地方开启。 | `false` 关闭它。 |
+| `proxy.extraOrigins` | 无。 | 规范服务器之外的源，例如上传主机。允许一个前导通配符标签（`https://*.api.example.com` 匹配 `eu.api.example.com`，绝不匹配 `api.example.com`）。裸 `*` 会让构建失败。 |
 
 ```ts title="astro.config.ts"
 tryIt: {
@@ -148,29 +148,29 @@ tryIt: {
 },
 ```
 
-The panel is your code. Its props:
+面板是你的代码。它的 props：
 
-| Prop | Default | |
+| prop | 默认 |  |
 | --- | --- | --- |
-| `remember` | `"tab"` | The most readers are offered: `"tab"`, `"device"` ("Remember on this device", `localStorage`) or `"none"`. |
-| `confirmWrites` | `false` | Ask before sending anything but `GET`, `HEAD` and `OPTIONS`. |
-| `server` | The spec's first | The server picked first, by index or by the start of its URL. |
+| `remember` | `"tab"` | 提供给最多读者的选项：`"tab"`、`"device"`（「在此设备上记住」，`localStorage`）或 `"none"`。 |
+| `confirmWrites` | `false` | 发送 `GET`、`HEAD` 与 `OPTIONS` 之外的任何请求前先确认。 |
+| `server` | 规范的第一个 | 首选的服务器，按索引或 URL 开头选取。 |
 
-⌘↵ or Ctrl+↵ sends, as Send does. Enter in a field never sends. With `confirmWrites`, a write asks first, from the keyboard too.
+⌘↵ 或 Ctrl+↵ 发送，与 Send 按钮相同。输入框内按 Enter 绝不发送。开启 `confirmWrites` 后，写操作（包括键盘触发）会先询问。
 
-## What can be sent
+## 能发送什么
 
-| Part | Supported | Refused, with the reason shown |
+| 部分 | 支持 | 拒绝（并显示原因） |
 | --- | --- | --- |
-| Methods | All but `TRACE` and `CONNECT` | `TRACE`, `CONNECT` |
-| Servers | `http` and `https`, after server variables. Relative servers resolve against your docs origin, and the browser sends to them directly. | Any other scheme |
-| Parameters | Path, query, header and cookie; every style OpenAPI defines (`matrix`, `label`, `simple`, `form`, `spaceDelimited`, `pipeDelimited`, `deepObject`) with `explode` and `allowReserved`; JSON `content` parameters | Combinations OpenAPI leaves undefined, such as `deepObject` without `explode`, and non-JSON `content` parameters |
-| Cookies | Cookie parameters and cookie API keys, via this site, as one `Cookie` header | Direct, and an API on the docs' own origin |
-| Bodies | JSON, URL-encoded forms, `multipart/form-data` with files, and any other media type as text or a file. A JSON object body can be edited as JSON or as fields, one per property | A body on `GET` or `HEAD` |
-| Auth | API keys in a header, query or cookie; HTTP bearer and basic; OAuth 2 and OpenID Connect as a pasted token | Mutual TLS, other HTTP schemes, two schemes that need the same header, and an API key in `Content-Type` on a request with a body |
+| 方法 | 除 `TRACE` 与 `CONNECT` 外全部 | `TRACE`、`CONNECT` |
+| 服务器 | `http` 与 `https`，先代入 server 变量。相对服务器按你的文档源解析，由浏览器直接发送。 | 任何其他 scheme |
+| 参数 | 路径、查询、头部与 cookie；OpenAPI 定义的全部样式（`matrix`、`label`、`simple`、`form`、`spaceDelimited`、`pipeDelimited`、`deepObject`），支持 `explode` 与 `allowReserved`；JSON `content` 参数 | OpenAPI 未定义的组合，例如不带 `explode` 的 `deepObject`，以及非 JSON 的 `content` 参数 |
+| Cookies | cookie 参数与 cookie 形式的 API 密钥，经由本站，合并为一个 `Cookie` 头 | 直连，以及位于文档自身源的 API |
+| 请求体 | JSON、URL 编码表单、带文件的 `multipart/form-data`，以及按文本或文件处理的任何其他媒体类型。JSON 对象请求体可按 JSON 或按字段编辑，每个属性一个字段 | `GET` 或 `HEAD` 上的请求体 |
+| 认证 | 头部、查询或 cookie 中的 API 密钥；HTTP bearer 与 basic；以粘贴令牌形式使用的 OAuth 2 与 OpenID Connect | 双向 TLS、其他 HTTP scheme、需要同一个头的两种 scheme，以及带请求体的请求中位于 `Content-Type` 的 API 密钥 |
 
-Header parameters named `Accept`, `Content-Type` or `Authorization` are ignored, as OpenAPI requires. The panel checks required fields, enums, numbers, booleans and JSON before sending. Ranges and formats such as `email` and `date-time` are advice only: the API decides.
+名为 `Accept`、`Content-Type` 或 `Authorization` 的头部参数会被忽略，这是 OpenAPI 的要求。发送前面板会检查必填字段、枚举、数字、布尔值与 JSON。`email`、`date-time` 这类范围与格式提示仅供参考：由 API 决定。
 
-## Build your own panel
+## 构建你自己的面板
 
-The mechanism is in `@cloudflare/nimbus-docs/client`, for a panel of your own: `loadRequestPlan`, `serializeRequest`, `validateValues`, `renderSample` and `sendRequest`. `sendRequest` never throws; it returns the response or a typed failure, with any partial output.
+机制在 `@cloudflare/nimbus-docs/client` 中，供你构建自己的面板：`loadRequestPlan`、`serializeRequest`、`validateValues`、`renderSample` 与 `sendRequest`。`sendRequest` 绝不抛异常；它返回响应或带类型的失败结果，并附带任何部分输出。

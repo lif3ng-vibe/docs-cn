@@ -1,55 +1,55 @@
 ---
-title: Cite API pages
-description: Link to an API operation from your guides by its coordinate, so the link survives URL changes.
+title: 引用 API 页面
+description: 用坐标从指南链接到 API 操作，让链接经受住 URL 变化。
 aiGenerated: true
 sidebar:
   order: 1
   label: Citations
 ---
 
-A coordinate names an API item independently of its URL, such as an operation's `operationId`. [Routes and coordinates](/api-reference/openapi/routes) lists the coordinate of every OpenAPI item.
+坐标独立于 URL 命名 API 条目，例如操作的 `operationId`。[路由与坐标](/api-reference/openapi/routes)列出每个 OpenAPI 条目的坐标。
 
-## Link from prose by coordinate
+## 从正文按坐标链接
 
-Use an `api.ref:` destination in Markdown or MDX under `src/content`:
+在 `src/content` 下的 Markdown 或 MDX 中使用 `api.ref:` 目的地：
 
 ```md
 See how to [retrieve an event](api.ref:api:retrieveEvent).
 ```
 
-Nimbus resolves the citation during the build:
+Nimbus 在构建期间解析引用：
 
-- `api` identifies the API collection.
-- `retrieveEvent` identifies the operation independently of its route.
-- A citation without a version targets the API family's default version.
-- An unknown coordinate in a known collection fails the authored-content build and may suggest a close match.
-- An unknown collection is warned and rewritten to `#`; verify collection names against `/nimbus-api/coordinates.json` so dead citations do not ship.
+- `api` 标识 API 集合。
+- `retrieveEvent` 独立于路由标识该操作。
+- 不带版本的引用指向该 API 系列的默认版本。
+- 已知集合中的未知坐标会让创作内容构建失败，并可能建议相近的匹配。
+- 未知集合会被警告并重写为 `#`；请对照 `/nimbus-api/coordinates.json` 核对集合名，避免死引用发布出去。
 
-Pin a historical version only when the prose specifically discusses it:
+只有正文专门讨论某个历史版本时才固定它：
 
 ```md
 Review the [v1 operation](api.ref:api@v1:retrieveEvent).
 ```
 
-A built site publishes its coordinates at `/nimbus-api/coordinates.json`. An API with `publishCoordinates: false` is left out, so other sites can't cite it; this site's own citations to it still resolve.
+构建后的站点在 `/nimbus-api/coordinates.json` 发布其坐标。设了 `publishCoordinates: false` 的 API 不会列入，其他站点便无法引用它；本站自己指向它的引用仍可解析。
 
-That file is a small index. For each API in `api` it lists the versions, and for each version:
+该文件是一个小型索引。它为 `api` 中的每个 API 列出版本，并为每个版本列出：
 
-- `file`: the version's coordinates, in a file beside the index, such as `coordinates/api/v2.json`;
-- `hash`: the hash of that file's bytes;
-- `path` and `query`: where the version's pages are served today.
+- `file`：该版本的坐标文件，位于索引旁，例如 `coordinates/api/v2.json`；
+- `hash`：该文件字节的哈希；
+- `path` 与 `query`：该版本的页面如今在哪里服务。
 
-A version's file lists each page's slug, its own coordinate, and the coordinates on it. It holds no URLs, so it doesn't change when another version becomes the default. A page's URL is the version's `path`, a slash and the slug, then the `query`.
+版本的文件列出每个页面的 slug、其自身的坐标以及页面上的坐标。它不含 URL，因此其他版本成为默认版本时它也不会变。页面的 URL 是版本的 `path`、一个斜杠与 slug，再加 `query`。
 
-Nimbus serves the index on every site, prerendered, with `Cache-Control: public, max-age=3600`, and writes each version's file beside it. An API registered only through `apiCollection({ spec })` isn't listed. A site without `api` serves `{"version":3,"collections":{}}`.
+Nimbus 在每个站点上预渲染并提供该索引，附 `Cache-Control: public, max-age=3600`，并把每个版本的文件写在索引旁。仅通过 `apiCollection({ spec })` 注册的 API 不会列出。没有 `api` 的站点提供 `{"version":3,"collections":{}}`。
 
-The build also writes the same index and files to `.nimbus/coordinates/`.
+构建还会把同样的索引与文件写到 `.nimbus/coordinates/`。
 
-A file of your own at `src/pages/nimbus-api/coordinates.json.ts`, a page at that route, a redirect from it or `public/nimbus-api/coordinates.json` serves the path instead. Sites created before Nimbus served it have that file: an unmodified copy can be deleted, and `nimbus-docs check` says when yours is one.
+如果你自己在 `src/pages/nimbus-api/coordinates.json.ts` 放了文件、在该路由上有页面、有从它出发的重定向，或存在 `public/nimbus-api/coordinates.json`，该路径就改由它们提供。在 Nimbus 开始提供它之前创建的站点带有这个文件：未改动过的副本可以删除，`nimbus-docs check` 会指出你的副本是否属于此类。
 
-## Cite an API hosted elsewhere
+## 引用托管在别处的 API
 
-A documentation site can cite a reference published by another Nimbus site without mounting or republishing it:
+文档站可以引用另一个 Nimbus 站点发布的参考，无需挂载或重新发布：
 
 ```ts
 apiReferences: [
@@ -61,9 +61,9 @@ apiReferences: [
 ],
 ```
 
-`collection` must match the collection key the remote index lists. `origin` is the absolute prefix prepended to the remote site's paths. Include the deployment base when the remote reference is hosted below one, for example `https://api.example.com/docs`.
+`collection` 必须与远程索引列出的集合键一致。`origin` 是加在远程站点路径前面的绝对前缀。远程参考部署在某个 base 之下时，要把部署 base 包含进来，例如 `https://api.example.com/docs`。
 
-Nimbus reads the remote index, then the file of the remote's default version. To cite another version, list it:
+Nimbus 读取远程索引，然后读取远程默认版本的文件。要引用其他版本，把它列出来：
 
 ```ts
 apiReferences: [
@@ -76,21 +76,21 @@ apiReferences: [
 ],
 ```
 
-A citation to a version that isn't listed fails the build. A version the remote doesn't publish fails it too, and the message lists the ones it does.
+引用未列出的版本会让构建失败。远程未发布的版本同样如此，消息会列出它发布的版本。
 
-The remote collection then uses the same prose syntax: `api.ref:api:retrieveEvent`. Remote references provide citation targets only; they do not add the remote pages to local search or agent outputs.
+此后远程集合使用同样的正文语法：`api.ref:api:retrieveEvent`。远程引用只提供引用目标；不会把远程页面加入本地搜索或智能体输出。
 
-Remote paths have no trailing slash. With `origin`, citations use them as they are, so a remote site that serves `/api/retrieve-event/` may redirect or 404 the link. Without `origin`, paths take this site's trailing-slash shape, which is right only when both sites match.
+远程路径不带尾斜杠。设置 `origin` 时，引用按原样使用它们，因此服务 `/api/retrieve-event/` 的远程站点可能重定向这个链接或返回 404。不设 `origin` 时，路径采用本站的尾斜杠形态，只有两站形态一致时才正确。
 
-Check a citation against the remote site before relying on it.
+在依赖引用之前，先对照远程站点核查。
 
-Nimbus fetches an HTTPS index and the files it cites during the build. If any of them is unavailable or malformed, the build warns and that API's citations link to `#`.
+Nimbus 在构建期间抓取 HTTPS 索引及其引用的文件。任何一个不可用或格式不对，构建都会警告，且该 API 的引用链接到 `#`。
 
-The remote site and this one must be on Nimbus releases that share the format. An index in an older format is refused, with the same warning.
+远程站点与本站必须使用共享同一格式的 Nimbus 版本。旧格式的索引会被拒绝，并给出同样的警告。
 
-### Build from a copy you control
+### 从你掌控的副本构建
 
-A remote API changes without this site changing. When it removes an operation this site cites, this site's next build fails. To choose when that happens, commit a copy and point at it:
+远程 API 会在本站不改动的情况下变化。当它移除了本站引用的操作时，本站的下次构建会失败。想自己决定这件事何时发生，就提交一份副本并指向它：
 
 ```ts
 apiReferences: [
@@ -98,6 +98,6 @@ apiReferences: [
 ],
 ```
 
-Copy the remote site's `.nimbus/coordinates/` folder: `coordinates.json` and the `coordinates/` folder beside it. Nimbus reads each cited version's file from beside the index. Update the copy in a pull request, and the build shows which citations the new copy breaks.
+复制远程站点的 `.nimbus/coordinates/` 文件夹：`coordinates.json` 及其旁边的 `coordinates/` 文件夹。Nimbus 从索引旁读取每个被引用版本的文件。在 pull request 中更新副本，构建会显示新副本破坏了哪些引用。
 
-A local index or file that can't be read, or that isn't valid, fails the build.
+无法读取或格式非法的本地索引或文件会让构建失败。

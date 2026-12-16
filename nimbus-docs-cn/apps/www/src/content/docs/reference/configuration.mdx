@@ -1,13 +1,13 @@
 ---
-title: Nimbus config
-description: Every option defineConfig and the Nimbus integration accept.
+title: Nimbus 配置
+description: defineConfig 与 Nimbus 集成接受的全部选项。
 aiGenerated: true
 sidebar:
   order: 1
   label: Nimbus config
 ---
 
-Nimbus is configured in `astro.config.ts`. `defineConfig` from `@cloudflare/nimbus-docs`, imported as `defineNimbusConfig` so it doesn't clash with Astro's own `defineConfig`, types the site config; the `nimbus()` integration takes that config plus build-time options.
+Nimbus 在 `astro.config.ts` 中配置。来自 `@cloudflare/nimbus-docs` 的 `defineConfig`（导入为 `defineNimbusConfig`，以免与 Astro 自己的 `defineConfig` 冲突）为站点配置提供类型；`nimbus()` 集成则接收这份配置以及构建期选项。
 
 ```ts title="astro.config.ts"
 import { defineConfig } from "astro/config";
@@ -29,117 +29,117 @@ export default defineConfig({
 });
 ```
 
-## Site config
+## 站点配置
 
-| Field                            | Type              | Notes                                                                         |
+| 字段                             | 类型              | 说明                                                                          |
 | -------------------------------- | ----------------- | ----------------------------------------------------------------------------- |
-| `site`                           | string            | **Required.** Canonical site URL. Bridged to Astro's `site`.                  |
-| `title`                          | string            | **Required.** Site title and metadata fallback.                               |
-| `description`                    | string            | Default meta description.                                                     |
-| `locale`                         | string            | Document language (e.g. `"en"`).                                              |
-| `homeLabel`                      | string            | Label for the "Home" breadcrumb.                                              |
-| `github`                         | string \| null    | Repo URL for the header link; `null` hides it.                                |
-| `editPattern`                    | string \| null    | Edit-link pattern; `{path}` is the page path.                                 |
-| `socialImage` / `socialImageAlt` | string            | OG fallback image and alt. See [Metadata and SEO](/publish/metadata-and-seo).      |
-| `head`                           | array             | Site-wide `<head>` elements.                                                  |
-| `sidebar`                        | object            | Rail config — see [Sidebar](/navigation/sidebar).                             |
-| `features`                       | object            | `sidebar` / `tableOfContents` kill switches. See [Layouts](/styling/layouts). |
-| `search`                         | object \| `false` | Search backend. See [Search](/navigation/search).                             |
-| `versions`                       | object            | Versioning manifest — each version is its own content collection.             |
-| `rendering`                      | object            | Build or request rendering policy for canonical content collection routes.    |
-| `agents`                         | object            | Agent services and discovery. `agents.mcp` serves a remote MCP server; `agents.discovery: false` leaves origin-root discovery to another site. |
-| `sources`                        | object            | Git repositories collections and API specs read. See [Content from other sources](/content-sources/git). |
-| `api` | array | API references generated from specs, one entry each. See [OpenAPI options](/api-reference/openapi/options). |
-| `apiReferences` | array | API references on other Nimbus sites that this site cites. See [Cite API pages](/api-reference/citations#cite-an-api-hosted-elsewhere). |
+| `site`                           | string            | **必填。** 站点的 canonical URL。桥接到 Astro 的 `site`。                     |
+| `title`                          | string            | **必填。** 站点标题与元数据兜底值。                                           |
+| `description`                    | string            | 默认的 meta description。                                                     |
+| `locale`                         | string            | 文档语言（例如 `"en"`）。                                                     |
+| `homeLabel`                      | string            | 「首页」面包屑的标签。                                                        |
+| `github`                         | string \| null    | 头部链接指向的仓库 URL；`null` 隐藏该链接。                                   |
+| `editPattern`                    | string \| null    | 编辑链接模式；`{path}` 为页面路径。                                           |
+| `socialImage` / `socialImageAlt` | string            | OG 兜底图片与替代文本。参见[元数据与 SEO](/publish/metadata-and-seo)。        |
+| `head`                           | array             | 站点级 `<head>` 元素。                                                        |
+| `sidebar`                        | object            | 栏位配置——参见[侧边栏](/navigation/sidebar)。                                 |
+| `features`                       | object            | `sidebar` / `tableOfContents` 开关。参见[布局](/styling/layouts)。            |
+| `search`                         | object \| `false` | 搜索后端。参见[搜索](/navigation/search)。                                    |
+| `versions`                       | object            | 版本化清单——每个版本都是独立的内容集合。                                      |
+| `rendering`                      | object            | canonical 内容集合路由的构建或按请求渲染策略。                                |
+| `agents`                         | object            | 面向智能体的服务与发现。`agents.mcp` 提供远程 MCP 服务器；`agents.discovery: false` 把源根发现留给另一个站点。 |
+| `sources`                        | object            | git 仓库集合与 API 规范读取的来源。参见[来自其他来源的内容](/content-sources/git)。 |
+| `api` | array | 由规范生成的 API 参考，每个条目一份。参见[OpenAPI 选项](/api-reference/openapi/options)。 |
+| `apiReferences` | array | 本站引用的其他 Nimbus 站点上的 API 参考。参见[引用 API 页面](/api-reference/citations#引用托管在别处的-api)。 |
 
-### Content sources
+### 内容来源
 
-`sources` declares git repositories by name; `docsCollection({ source, base })` and `api[].spec: { source, path }` read them.
+`sources` 按名称声明 git 仓库；`docsCollection({ source, base })` 与 `api[].spec: { source, path }` 读取它们。
 
-| Key | Type | Notes |
+| 键 | 类型 | 说明 |
 | --- | --- | --- |
-| `repo` | string | **Required.** An `https` or `ssh` URL, or a local path. A URL with a token or password is refused; give credentials to git. |
-| `ref` | string | **Required.** A 40-character commit, or a branch or tag name. |
-| `path` | string | Folder to check out, relative to the repository root. Default `""`, the whole repository. |
-| `editPattern` | string | Edit links for the source's pages: `{path}` is repository-relative, `{ref}` the configured ref. |
+| `repo` | string | **必填。** `https` 或 `ssh` URL，或本地路径。带令牌或密码的 URL 会被拒绝；凭据请交给 git。 |
+| `ref` | string | **必填。** 40 字符的 commit，或分支、标签名。 |
+| `path` | string | 要检出的文件夹，相对于仓库根。默认 `""`，即整个仓库。 |
+| `editPattern` | string | 该来源页面的编辑链接：`{path}` 为仓库相对路径，`{ref}` 为所配置的 ref。 |
 
-A source with `url` instead is one file, which `api[].spec: { source }` reads ([Specs from a URL, and transforms](/api-reference/openapi/spec-sources)):
+改用 `url` 的来源则是单个文件，由 `api[].spec: { source }` 读取（[来自 URL 的规范与转换](/api-reference/openapi/spec-sources)）：
 
-| Key | Type | Notes |
+| 键 | 类型 | 说明 |
 | --- | --- | --- |
-| `url` | string | **Required.** An `https` URL, or `http` for `localhost`. A URL with a user or password is refused. |
-| `integrity` | string | The file's `sha256-<base64>` digest. With it, the file is fetched once and checked; without it, each build revalidates it. |
+| `url` | string | **必填。** `https` URL；`localhost` 可用 `http`。带用户名或密码的 URL 会被拒绝。 |
+| `integrity` | string | 该文件的 `sha256-<base64>` 摘要。提供后，文件只抓取一次并校验；不提供时，每次构建都会重新验证。 |
 
-`nimbus-docs check` reports `nimbus/source-floating-ref` for a branch or tag `ref` or a `url` without `integrity`, and `nimbus/source-unreferenced` for a source nothing reads, both as warnings. `NIMBUS_SOURCES_RESOLVE_TIMEOUT` and `NIMBUS_SOURCES_FETCH_TIMEOUT` set the resolve and fetch timeouts in seconds (defaults 30 and 600).
+对分支或标签形式的 `ref`、或未带 `integrity` 的 `url`，`nimbus-docs check` 会报告 `nimbus/source-floating-ref`；对没有任何东西读取的来源，会报告 `nimbus/source-unreferenced`，二者均为警告。`NIMBUS_SOURCES_RESOLVE_TIMEOUT` 与 `NIMBUS_SOURCES_FETCH_TIMEOUT` 分别以秒为单位设置解析与抓取超时（默认 30 和 600）。
 
-### Rendering policy
+### 渲染策略
 
-`rendering` controls the routes Nimbus manages: the catch-all routes for docs, API references, and other registered collections, and the Markdown and `llms.txt` routes that serve them. Other files under `src/pages/` keep their own rendering.
+`rendering` 控制 Nimbus 管理的路由：docs、API 参考与其他已注册集合的 catch-all 路由，以及为它们提供服务的 Markdown 与 `llms.txt` 路由。`src/pages/` 下的其他文件保持各自的渲染方式。
 
-| Mode | Behavior | Deployment requirement |
+| 模式 | 行为 | 部署要求 |
 | --- | --- | --- |
-| `"build"` | Prerenders the route during `astro build`. This is the default. | Any static or server deployment. |
-| `"request"` | Renders the route when a visitor requests it. | Astro server output with an adapter. Generated API request rendering currently requires Cloudflare. |
+| `"build"` | 在 `astro build` 期间预渲染路由。这是默认值。 | 任何静态或服务器部署。 |
+| `"request"` | 在访客请求时渲染路由。 | 带适配器的 Astro server 输出。API 的请求渲染目前要求 Cloudflare。 |
 
-`"build"` is what Astro calls prerendered, and `"request"` what it calls on-demand rendered. Every other route, such as a 404 page, Open Graph images or `robots.txt`, keeps its own `prerender` export.
+`"build"` 即 Astro 所称的预渲染（prerendered），`"request"` 即其按需渲染（on-demand rendered）。其余路由——例如 404 页面、Open Graph 图片或 `robots.txt`——各自保留自己的 `prerender` 导出。
 
-Without `rendering`, Nimbus builds every route it manages ahead of time, every page collection's included. Once `rendering` is set, `default` covers docs, version and API collections, and each other page collection needs its own entry in `rendering.collections` (see below).
+不设置 `rendering` 时，Nimbus 会提前构建它管理的每条路由，所有页面集合概莫能外。一旦设置了 `rendering`，`default` 覆盖 docs、版本与 API 集合，其余每个页面集合都需要在 `rendering.collections` 中单独列出（见下文）。
 
-| Field | Type | Default | Description |
+| 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `rendering.default` | `"build"` \| `"request"` | `"build"` | Mode for `docs`, version collections, API collections, and the site-wide `llms.txt` and `llms-full.txt`. Each collection's Markdown and section `llms.txt` routes follow that collection's mode. |
-| `rendering.collections` | `Record<string, "build" \| "request">` | — | Mode by Astro collection name, not by URL or version. Every name must be a registered collection with its own catch-all route, and once `rendering` is set, every other page collection with its own catch-all route, such as a `blog`, must be listed. |
+| `rendering.default` | `"build"` \| `"request"` | `"build"` | `docs`、版本集合、API 集合以及站点级 `llms.txt` 与 `llms-full.txt` 的模式。每个集合的 Markdown 与分节 `llms.txt` 路由跟随该集合的模式。 |
+| `rendering.collections` | `Record<string, "build" \| "request">` | — | 按 Astro 集合名（而非 URL 或版本）指定模式。每个名称都必须是拥有自己 catch-all 路由的已注册集合；而且一旦设置了 `rendering`，其余每个拥有 catch-all 路由的页面集合（例如 `blog`）都必须列出。 |
 
-To set up a server and choose modes, see [Choose build or request rendering](/reference/rendering).
+服务器搭建与模式选择见[选择构建或请求渲染](/reference/rendering)。
 
-### Agents
+### 智能体
 
-`agents` turns on services the site runs for agents, and controls the discovery files it publishes for them:
+`agents` 开启站点为智能体运行的服务，并控制为其发布的发现文件：
 
-| Key | Type | Notes |
+| 键 | 类型 | 说明 |
 | --- | --- | --- |
-| `mcp` | boolean | Serve a remote MCP server at `/mcp` with `list_pages` and `get_page`. Needs a server adapter and the `@modelcontextprotocol/server` package. Default `false`. |
-| `discovery` | boolean | `false` publishes no origin-root discovery files (`/.well-known/ard.json`, `ai-catalog.json`, `api-catalog`) or homepage links to them, for a site on a domain another site owns. See [Shared domains](/ai/docs-for-agents#shared-domains). Default `true`. |
+| `mcp` | boolean | 在 `/mcp` 提供远程 MCP 服务器，含 `list_pages` 与 `get_page`。需要服务器适配器与 `@modelcontextprotocol/server` 包。默认 `false`。 |
+| `discovery` | boolean | `false` 时不发布源根发现文件（`/.well-known/ard.json`、`ai-catalog.json`、`api-catalog`），也不在首页链接它们，适用于域名归另一站点所有的场景。参见[共享域名](/ai/docs-for-agents#共享域名)。默认 `true`。 |
 
 ```ts
 agents: { mcp: true },
 ```
 
-See [Remote MCP server](/ai/remote-mcp) for what it serves and how clients connect.
+它提供什么、客户端如何连接，见[远程 MCP 服务器](/ai/remote-mcp)。
 
-## Links and trailing slashes
+## 链接与尾斜杠
 
-Nimbus reads Astro's [`trailingSlash`](https://docs.astro.build/en/reference/configuration-reference/#trailingslash) and [`build.format`](https://docs.astro.build/en/reference/configuration-reference/#buildformat), and gives every URL it generates the shape Astro serves, from sidebar links to the sitemap.
+Nimbus 读取 Astro 的 [`trailingSlash`](https://docs.astro.build/en/reference/configuration-reference/#trailingslash) 与 [`build.format`](https://docs.astro.build/en/reference/configuration-reference/#buildformat)，让它生成的每一个 URL——从侧边栏链接到 sitemap——都符合 Astro 实际服务的形态。
 
-With the defaults, page URLs end in a slash, such as `/guides/`. With `trailingSlash: "never"`, or `build.format: "file"`, they don't.
+默认情况下，页面 URL 以斜杠结尾，例如 `/guides/`。设为 `trailingSlash: "never"` 或 `build.format: "file"` 后则不带。
 
-Links you write keep the path you wrote; Nimbus only adds Astro's `base`, so leave the base out. Write them in the shape your site serves, such as `[Guides](/guides/)` with the defaults.
+你手写的链接保持原样；Nimbus 只会补上 Astro 的 `base`，所以不要把 base 写进去。按站点服务的形态书写即可，例如默认配置下写作 `[Guides](/guides/)`。
 
-With `trailingSlash: "always"` or `"never"`, the other shape gets a 404 in `astro dev`, and often a redirect or 404 in production. `nimbus/internal-link` doesn't check trailing slashes.
+设为 `trailingSlash: "always"` 或 `"never"` 时，另一种形态在 `astro dev` 中会得到 404，在生产环境中通常得到重定向或 404。`nimbus/internal-link` 不检查尾斜杠。
 
-On Cloudflare, a static site with `trailingSlash: "always"` and `build.format: "file"` writes `guides.html` but links `/guides/`, and Cloudflare redirects `/guides/` to `/guides` by default. The build and `nimbus-docs check` warn about it; set `"assets": { "html_handling": "force-trailing-slash" }` in `wrangler.jsonc` to serve `/guides/` directly.
+在 Cloudflare 上，设为 `trailingSlash: "always"` 与 `build.format: "file"` 的静态站点会写出 `guides.html` 却链接 `/guides/`，而 Cloudflare 默认把 `/guides/` 重定向到 `/guides`。构建与 `nimbus-docs check` 会对此发出警告；在 `wrangler.jsonc` 中设置 `"assets": { "html_handling": "force-trailing-slash" }` 即可直接服务 `/guides/`。
 
-## Integration options
+## 集成选项
 
-The second argument to `nimbus()` controls build behavior:
+`nimbus()` 的第二个参数控制构建行为：
 
-| Option               | Default                 | Notes                                                                                                                                                                                                                                                  |
+| 选项                 | 默认值                  | 说明                                                                                                                                                                                                                                                   |
 | -------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `validateMdx`        | `true`                  | PascalCase tag validation. `false` to skip; object to override paths. See [Markdown and MDX](/writing/markdown-and-mdx).                                                                                                                               |
-| `admonitions`        | `true`                  | Native Sätteri MDX directives → `<Aside>`; object adds `typeAliases`, `contentDirs`, and `skip`. Set `false` when using an incompatible custom processor.                                                                                                                                        |
-| `markdown`           | Sätteri processor       | Configure authored Markdown processing and generated Markdown customization. `markdown.features` turns on Sätteri syntax, such as `{ headingAttributes: true }` for `{#id}` heading ids or `{ math: true }`. See [Markdown and MDX](/writing/markdown-and-mdx#heading-ids-and-math). |
-| `markdown.processor` | Sätteri | A custom Astro Markdown processor. The options below, except `componentMap` and `partialResolver`, are ignored with one. |
-| `markdown.features` | — | Sätteri syntax features, such as `{ headingAttributes: true }` or `{ math: true }`. Every Nimbus pass reads Markdown with them. |
-| `markdown.mdastPlugins` | `[]` | Sätteri mdast plugins, run in order. |
-| `markdown.hastPlugins` | `[]` | Sätteri hast plugins, run in order after Shiki. See [Package API](/styling/package-api#markdown-plugins) for ready-made ones. |
-| `markdown.componentMap` | — | How your own MDX components appear in generated Markdown. See [Customize generated Markdown](#customize-generated-markdown). |
-| `markdown.partialResolver` | — | Maps static `<Render>` attributes to partial IDs in generated Markdown. |
-| `sitemap`            | enabled when `site` set | `false` to disable.                                                                                                                                                                                                                                    |
-| `mdx`                | —                       | Options forwarded to Astro's MDX integration. Their behavior remains processor-owned.                                                                                                                                                                                                        |
-| `icons`              | `true`                  | Built-in icon system. `true` auto-detects `@iconify-json/*` packages (Phosphor, Material Icons, etc.) and local `src/icons/*.svg`. `false` to disable. Object for explicit config (`iconDir`, `include`, `svgoOptions`). See [Icon](/components/icon). |
-| `rules`              | `off` (opt-in)          | Authoring-lint severities — each rule is off until you enable it. See [Linting](/writing/linting).                                                                                                                                                     |
-| `redirectsFile`      | —                       | A redirects file in `_redirects` syntax that your deployment reads under another name. Link checking follows it. See [Linting](/writing/linting). |
-| `collections`        | —                       | Per-collection lint overrides.                                                                                                                                                                                                                         |
+| `validateMdx`        | `true`                  | PascalCase 标签校验。设 `false` 跳过；传对象可覆盖路径。参见 [Markdown 与 MDX](/writing/markdown-and-mdx)。                                                                                                                                             |
+| `admonitions`        | `true`                  | 原生 Sätteri MDX 指令 → `<Aside>`；传对象可附加 `typeAliases`、`contentDirs` 与 `skip`。使用不兼容的自定义 processor 时设 `false`。                                                                                                                     |
+| `markdown`           | Sätteri processor       | 配置手写 Markdown 的处理与生成 Markdown 的自定义。`markdown.features` 开启 Sätteri 语法，例如 `{ headingAttributes: true }` 提供 `{#id}` 标题 id，或 `{ math: true }`。参见 [Markdown 与 MDX](/writing/markdown-and-mdx#标题-id-与数学公式)。          |
+| `markdown.processor` | Sätteri | 自定义 Astro Markdown processor。设置后，下列选项中除 `componentMap` 与 `partialResolver` 外均被忽略。 |
+| `markdown.features` | — | Sätteri 语法特性，例如 `{ headingAttributes: true }` 或 `{ math: true }`。Nimbus 的每个 pass 都以它们读取 Markdown。 |
+| `markdown.mdastPlugins` | `[]` | Sätteri mdast 插件，按顺序运行。 |
+| `markdown.hastPlugins` | `[]` | Sätteri hast 插件，在 Shiki 之后按顺序运行。现成插件见[包 API](/styling/package-api#markdown-plugins)。 |
+| `markdown.componentMap` | — | 你自己的 MDX 组件在生成 Markdown 中的呈现方式。参见[自定义生成的 Markdown](#customize-generated-markdown)。 |
+| `markdown.partialResolver` | — | 在生成 Markdown 中把静态 `<Render>` 属性映射到局部片段 ID。 |
+| `sitemap`            | 设置 `site` 后启用      | 设 `false` 禁用。                                                                                                                                                                                                                                      |
+| `mdx`                | —                       | 透传给 Astro MDX 集成的选项。其行为仍由 processor 决定。                                                                                                                                                                                               |
+| `icons`              | `true`                  | 内建图标系统。`true` 自动探测 `@iconify-json/*` 包（Phosphor、Material Icons 等）与本地 `src/icons/*.svg`。`false` 禁用。对象用于显式配置（`iconDir`、`include`、`svgoOptions`）。参见 [Icon](/components/icon)。 |
+| `rules`              | `off`（opt-in）         | 创作 lint 的严重级别——每条规则默认关闭，直到你启用。参见 [Linting](/writing/linting)。                                                                                                                                                                |
+| `redirectsFile`      | —                       | 以 `_redirects` 语法书写、但部署平台以其他名字读取的重定向文件。链接检查会遵循它。参见 [Linting](/writing/linting)。 |
+| `collections`        | —                       | 按集合的 lint 覆盖。                                                                                                                                                                                                                                   |
 
 ```ts
 nimbus(config, {
@@ -148,9 +148,9 @@ nimbus(config, {
 });
 ```
 
-### Customize generated Markdown
+### 自定义生成的 Markdown
 
-Use `markdown.componentMap` to define how project-specific MDX components appear in generated Markdown. Use `markdown.partialResolver` when `<Render>` attributes map to a custom partial ID:
+用 `markdown.componentMap` 定义项目专属 MDX 组件在生成 Markdown 中的呈现方式。当 `<Render>` 属性映射到自定义局部片段 ID 时，使用 `markdown.partialResolver`：
 
 ```ts title="astro.config.ts"
 nimbus(config, {
@@ -170,8 +170,8 @@ nimbus(config, {
 });
 ```
 
-`<ProductName>Acme</ProductName>` becomes `Acme` in clean Markdown. Nimbus normalizes static authored `href` values before a transform runs, so validate and render those values directly. The transform also receives the active `base` for destinations it constructs itself.
+`<ProductName>Acme</ProductName>` 在干净的 Markdown 中变成 `Acme`。Nimbus 会在 transform 运行前先规范化手写的静态 `href` 值，所以可以直接校验并渲染这些值。transform 自己构造的目标地址也会拿到生效中的 `base`。
 
-Each transform requires a non-empty `revision`. Increment it whenever its output changes so Nimbus invalidates the generated Markdown cache.
+每个 transform 都要求非空的 `revision`。只要其输出发生变化就递增它，Nimbus 便会使生成 Markdown 的缓存失效。
 
-Request-rendered HTML consumes prepared entries and headings. Generating alternate Markdown/MDX versions, `llms.txt` indexes, `llms-full.txt`, reusable-snippet expansion, and syntax highlighting remains build-time work. Their endpoints can prerender or serve those payloads on request. Run a production build after changing these options; development mode does not validate the final Worker bundle.
+按请求渲染的 HTML 会消费准备好的条目与标题。生成 Markdown/MDX 替代版本、`llms.txt` 索引、`llms-full.txt`、可复用片段展开与语法高亮仍是构建期工作。相应端点可以预渲染，也可以按请求服务这些负载。修改这些选项后请运行一次生产构建；开发模式不校验最终的 Worker bundle。

@@ -1,16 +1,16 @@
 ---
-title: Metadata and SEO
-description: Titles, descriptions, Open Graph images, sitemaps, and per-page head control.
+title: 元数据与 SEO
+description: 标题、描述、Open Graph 图片、sitemap，以及逐页的 head 控制。
 aiGenerated: true
 sidebar:
   order: 2
 ---
 
-Nimbus handles the metadata baseline automatically and gives you per-page and site-wide control where you need it.
+Nimbus 会自动处理好元数据基线，并在你需要的地方提供逐页与全站的控制。
 
-## Titles and descriptions
+## 标题与描述
 
-`title` and `description` frontmatter populate `<title>` and `<meta name="description">`, and feed the search snippet and `llms.txt` indexes. Site-wide fallbacks come from the Nimbus config:
+frontmatter 的 `title` 与 `description` 填充 `<title>` 和 `<meta name="description">`，并供搜索摘要与 `llms.txt` 索引使用。全站的回退值来自 Nimbus 配置：
 
 ```ts title="astro.config.ts"
 const nimbusConfig = defineNimbusConfig({
@@ -20,9 +20,9 @@ const nimbusConfig = defineNimbusConfig({
 });
 ```
 
-## Open Graph images
+## Open Graph 图片
 
-Set a site-wide fallback card and alt text, then override per page:
+设置一个全站回退卡片与替代文本（alt），再按页面覆盖：
 
 ```ts title="astro.config.ts"
 const nimbusConfig = defineNimbusConfig({
@@ -39,39 +39,39 @@ socialImage: /og/pricing.png
 ---
 ```
 
-Nimbus also ships an OG image route, so pages without an explicit image get a generated card: the site's logo, the page's section and its title. See [Customize OG cards](/ai/override-markdown#customize-og-cards).
+Nimbus 还提供一个 OG 图片路由，因此没有显式图片的页面会得到一张生成的卡片：站点 logo、页面所属栏目及其标题。参见[自定义 OG 卡片](/ai/override-markdown#自定义-og-卡片)。
 
-A docs page uses its frontmatter `socialImage`, or else its generated card, `/og/<page>.png`.
+文档页面使用其 frontmatter 的 `socialImage`，否则使用它生成的卡片 `/og/<page>.png`。
 
-Other pages, such as the 404 page and hand-written routes, use the first that exists: `config.socialImage`, `public/opengraph.png` or `public/logo.png`, then the generated `/og.png` card.
+其他页面（例如 404 页面和手写路由）使用第一个存在的：`config.socialImage`、`public/opengraph.png` 或 `public/logo.png`，然后是生成的 `/og.png` 卡片。
 
-Image paths are logical paths without Astro's deployment base. For a site deployed at `/docs`, keep `socialImage: "/og.png"`; Nimbus produces `/docs/og.png`. Absolute and protocol-relative image URLs are preserved.
+图片路径是不含 Astro 部署 base 的逻辑路径。对于部署在 `/docs` 的站点，保持 `socialImage: "/og.png"` 即可；Nimbus 会产出 `/docs/og.png`。绝对与协议相对的图片 URL 会原样保留。
 
-### Image sizes
+### 图片尺寸
 
-`og:image:width` and `og:image:height` are written only when the size is known, so a link preview is never cropped to the wrong shape:
+只有在尺寸已知时才会写入 `og:image:width` 和 `og:image:height`，因此链接预览绝不会被裁成错误的形状：
 
-- Generated cards (`/og.png` and `/og/<page>.png`) are 1200 × 630.
-- `config.socialImage`, the auto-detected `public/opengraph.png` or `public/logo.png`, and every image under `public/og/` are measured at build time.
-- Any other image, such as a remote URL or a per-page file elsewhere in `public/`, gets no size tags. Pass the size where you know it, as `socialImageSize` on `NimbusHead` or on the starter's `BaseLayout`:
+- 生成的卡片（`/og.png` 与 `/og/<page>.png`）为 1200 × 630。
+- `config.socialImage`、自动探测的 `public/opengraph.png` 或 `public/logo.png`，以及 `public/og/` 下的每一张图片都会在构建时测量尺寸。
+- 任何其他图片，例如远程 URL 或 `public/` 其他位置的逐页文件，不会带尺寸标签。在你知道尺寸的地方传入它，即 `NimbusHead` 或起步的 `BaseLayout` 上的 `socialImageSize`：
 
 ```astro
 <NimbusHead title={title} socialImage="/diagrams/cover.png" socialImageSize={{ width: 1600, height: 900 }} />
 ```
 
-A route that sets a page's image can describe it with `socialImageAlt`, which wins over the config's.
+设置页面图片的路由可以用 `socialImageAlt` 描述它，它的优先级高于配置中的值。
 
-## Page language
+## 页面语言
 
-Every page announces `config.locale` (`"en"` by default). A page in another language says so with `locale`, a BCP 47 tag, on the starter's `DocsLayout` or `BaseLayout`:
+每个页面都声明 `config.locale`（默认 `"en"`）。其他语言的页面在起步的 `DocsLayout` 或 `BaseLayout` 上用 `locale`（一个 BCP 47 标签）说明自己的语言：
 
 ```astro
 <BaseLayout title="Démarrage" locale="fr" socialImageAlt="Carte : Démarrage" />
 ```
 
-The page's `<html lang>`, JSON-LD `inLanguage` and `og:locale` follow it. `og:locale` takes Open Graph's form, the language and its region (`fr_FR`); pass the region in the tag for another (`ar-SA`). A right-to-left language, in `locale` or in `config.locale`, also sets `dir="rtl"`.
+页面的 `<html lang>`、JSON-LD 的 `inLanguage` 和 `og:locale` 都跟随它。`og:locale` 采用 Open Graph 的形式，即语言与其区域（`fr_FR`）；若是其他区域（`ar-SA`），请在标签里传入区域。`locale` 或 `config.locale` 中的从右到左语言还会设置 `dir="rtl"`。
 
-`NimbusHead` takes `locale` too, but it can't change the `<html>` element around it. A layout of your own sets that from the same value:
+`NimbusHead` 也接受 `locale`，但它无法改动包围它的 `<html>` 元素。你自己的布局可用同一个值来设置它：
 
 ```astro
 ---
@@ -81,23 +81,23 @@ const { lang, dir } = await getPageLanguage(Astro.props.locale);
 <html lang={lang} dir={dir}>
 ```
 
-Search indexes a prerendered page under its `<html lang>`, so it's searched with other pages in that language. A request-rendered page is still indexed under `config.locale`.
+搜索在预渲染页面的 `<html lang>` 之下为其建立索引，因此它会与该语言的其他页面一起被搜索。按请求渲染的页面仍以 `config.locale` 建立索引。
 
-## Sitemap and robots
+## Sitemap 与 robots
 
-When `site` is set, the sitemap integration and `/robots.txt` are wired automatically. Disable the sitemap with `sitemap: false` in the integration options.
+设置了 `site` 后，sitemap 集成与 `/robots.txt` 会自动接线。在集成选项里用 `sitemap: false` 可禁用 sitemap。
 
-The sitemap is written as `sitemap-index.xml` plus `sitemap-0.xml`, and `/sitemap.xml` is a copy of the index for tools that only try that name. A site that serves its own `/sitemap.xml`, as a file in `public/`, a `sitemap.xml` route, or a dynamic `[name].xml` route at the root, keeps it.
+sitemap 写为 `sitemap-index.xml` 加 `sitemap-0.xml`，而 `/sitemap.xml` 是索引的一个副本，供只尝试这个名字的工具使用。自己提供 `/sitemap.xml` 的站点——作为 `public/` 里的文件、一个 `sitemap.xml` 路由，或根目录下的动态 `[name].xml` 路由——会保留它。
 
-A docs page's `<lastmod>` is its frontmatter `lastUpdated`, or else the date of the last commit to its file, matching its "Last updated" line. Pages with no content file, such as API pages, have none.
+文档页面的 `<lastmod>` 是其 frontmatter 的 `lastUpdated`，否则是对其文件最后一次 commit 的日期，与页面上"最后更新"一行一致。没有内容文件的页面（例如 API 页面）则没有它。
 
-A `serialize` option in `sitemap` runs afterwards, so it can change or drop the value.
+`sitemap` 中的 `serialize` 选项在其后运行，因此可以修改或丢弃该值。
 
-Git dates need the repository's history. On a shallow clone, which most CI systems make by default, the build says so once and leaves out every git date: the sitemap's `lastmod` and the "Last updated" line on pages. Fetch the full history to restore them, with `fetch-depth: 0` in GitHub Actions or `git fetch --unshallow`.
+git 日期需要仓库的历史。在浅克隆（多数 CI 系统默认如此）上，构建会说明一次，并省略所有 git 日期：sitemap 的 `lastmod` 和页面上的"最后更新"一行。拉取完整历史即可恢复它们，在 GitHub Actions 中用 `fetch-depth: 0`，或使用 `git fetch --unshallow`。
 
-## Per-page and site-wide head
+## 逐页与全站的 head
 
-Add elements to `<head>` site-wide via `config.head`, or per page via frontmatter — the two are merged:
+通过 `config.head` 全站向 `<head>` 添加元素，或通过 frontmatter 逐页添加——两者会合并：
 
 ```yaml
 ---
@@ -110,10 +110,10 @@ head:
 ---
 ```
 
-Valid tags: `meta`, `link`, `script`, `style`, `title`, `noscript`, `base`. To exclude a page from crawlers without hand-writing the tag, use `noindex: true`.
+有效的标签：`meta`、`link`、`script`、`style`、`title`、`noscript`、`base`。要不让爬虫收录某个页面而无需手写该标签，可使用 `noindex: true`。
 
 ## Canonical URLs
 
-On versioned sites, Nimbus emits `<link rel="canonical">` pointing older versions at the current one, plus `<link rel="alternate">` between siblings — driven by `previousSlug`.
+在多版本站点上，Nimbus 会输出 `<link rel="canonical">`，让旧版本指向当前版本，并在同级之间输出 `<link rel="alternate">`——由 `previousSlug` 驱动。
 
-To point a page's canonical somewhere else, add a canonical link to its `head`, as in the example above. It replaces the one Nimbus emits, and `og:url` and the structured data follow it. An absolute URL is used as written; a site path, written without `base`, is resolved against `site` the way `socialImage` is.
+要把某个页面的 canonical 指向别处，在它的 `head` 里加一条 canonical 链接，如上例所示。它会取代 Nimbus 输出的那条，`og:url` 与结构化数据也跟随它。绝对 URL 按原样使用；不带 `base` 写出的站点路径，会按 `socialImage` 的方式对照 `site` 解析。

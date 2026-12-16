@@ -1,22 +1,22 @@
 ---
-title: Build only changed slices
-description: Build and preview only the slices a pull request touched, and deploy every slice from main.
+title: 只构建有改动的切片
+description: 只构建并预览某个 pull request 触及的切片，每个切片都从 main 部署。
 aiGenerated: true
 sidebar:
   order: 3.5
   label: Changed slices
 ---
 
-On a large site split into [partial builds](/publish/partial-builds), a pull request that changes one slice doesn't need to rebuild the rest. A script maps changed paths to slices, and a workflow builds each one.
+在拆分为[局部构建](/publish/partial-builds)的大型站点上，改动某一个切片的 pull request 无需重建其余部分。一个脚本把改动的路径映射到切片，一个工作流逐个构建它们。
 
-## Prerequisites
+## 前提条件
 
-- A site already split into slices, deployed under one hostname: see [Partial builds](/publish/partial-builds)
+- 站点已拆分为切片，并部署在同一个主机名之下：参见[局部构建](/publish/partial-builds)
 - GitHub Actions
 
-## Map changed paths to slices
+## 把改动的路径映射到切片
 
-Keep the map of slices in one place:
+把切片的映射放在一处：
 
 ```js title="scripts/pick-slice.mjs"
 // Reads changed paths on stdin (git diff --name-only --no-renames, so a
@@ -141,9 +141,9 @@ jobs:
           key: routes-${{ github.sha }}
 ```
 
-A pull request that touches only `src/content/sdk/` builds and previews the `sdk` slice; one that touches a component builds every slice. A push to `main` deploys every slice and saves the whole site's routes for the next pull request.
+只触及 `src/content/sdk/` 的 pull request 会构建并预览 `sdk` 切片；触及某个组件的 pull request 会构建所有切片。推送到 `main` 会部署每个切片，并为下一个 pull request 保存整站的路由。
 
-## Next steps
+## 后续步骤
 
-- [Partial builds](/publish/partial-builds): what a slice writes, and searching and linking across slices.
-- [Metadata and SEO](/publish/metadata-and-seo): one sitemap for the whole site.
+- [局部构建](/publish/partial-builds)：切片写什么，以及跨切片的搜索与链接。
+- [元数据与 SEO](/publish/metadata-and-seo)：整站一份 sitemap。

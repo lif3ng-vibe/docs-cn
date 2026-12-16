@@ -1,60 +1,60 @@
 ---
-title: Deploy to Cloudflare
-description: Publish your site to Cloudflare Workers with one command, static or with a server.
+title: 部署到 Cloudflare
+description: 用一条命令把站点发布到 Cloudflare Workers，静态或带服务器。
 aiGenerated: true
 sidebar:
   order: 1
   label: Cloudflare
 ---
 
-The scaffolder sets every new site up for Cloudflare: a `wrangler.jsonc` that serves the built `dist/` folder with Workers Static Assets, and a `deploy` script. A static site needs no Astro adapter.
+脚手架会把每个新站点都配置成面向 Cloudflare：一份 `wrangler.jsonc`，用 Workers Static Assets 服务构建出的 `dist/` 文件夹，外加一个 `deploy` 脚本。静态站点不需要 Astro 适配器。
 
-## Prerequisites
+## 前提条件
 
-- A site created with the [Quickstart](/quickstart), without `--deploy other`
-- A Cloudflare account
+- 用[快速上手](/quickstart)创建的站点，且未使用 `--deploy other`
+- 一个 Cloudflare 账户
 
-## Steps
+## 步骤
 
 <Steps>
-  <Step title="Set the site address">
-    In `astro.config.ts`, set `site` in the Nimbus config to the address readers will use. `nimbus-docs check` warns while it's still the placeholder.
+  <Step title="设置站点地址">
+    在 `astro.config.ts` 里，把 Nimbus 配置中的 `site` 设为读者将使用的地址。在它还是占位符时，`nimbus-docs check` 会发出警告。
   </Step>
-  <Step title="Deploy">
+  <Step title="部署">
     <PackageManagers pkg="deploy" type="run" />
 
-    `predeploy` runs `astro check` and `astro build` first. The first run opens a browser to sign in to Cloudflare.
+    `predeploy` 会先运行 `astro check` 和 `astro build`。第一次运行会打开浏览器登录 Cloudflare。
   </Step>
 </Steps>
 
-## Verify
+## 验证
 
-Wrangler prints the site's address when it finishes:
+Wrangler 完成时会打印站点的地址：
 
 ```text
 Deployed my-docs triggers (<n> sec)
   https://my-docs.<your-subdomain>.workers.dev
 ```
 
-Open it: your site, as it ran locally. To check the production build before deploying, run `npm run preview:cf`, which serves it with `wrangler dev` as Cloudflare will.
+打开它：这就是你的站点，与它在本地运行时一样。要在部署前检查生产构建，可运行 `npm run preview:cf`，它会用 `wrangler dev` 按 Cloudflare 的方式服务构建产物。
 
-## Use your own domain
+## 使用自己的域名
 
-In the Cloudflare dashboard, add a custom domain to the Worker. Then set `site` to that domain and deploy again.
+在 Cloudflare 控制台里，为这个 Worker 添加一个自定义域名。然后把 `site` 设为该域名并再次部署。
 
-## With a server
+## 带服务器
 
-[Request rendering](/reference/rendering), the [remote MCP server](/ai/remote-mcp) and [Markdown at page URLs](/ai/markdown-negotiation) need a server. Add the Cloudflare adapter:
+[按请求渲染](/reference/rendering)、[远程 MCP 服务器](/ai/remote-mcp)与[页面 URL 上的 Markdown](/ai/markdown-negotiation) 需要服务器。添加 Cloudflare 适配器：
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add adapter-cloudflare" />
 
-The scripts stay the same: `deploy` builds and publishes the Worker. To start a new site with a server, pass `--adapter cloudflare` to the scaffolder.
+脚本保持不变：`deploy` 会构建并发布 Worker。要以带服务器的方式创建新站点，请在脚手架命令中传入 `--adapter cloudflare`。
 
-## Deploy from CI
+## 从 CI 部署
 
-The "Last updated" line and the sitemap's dates come from git history, and most CI systems clone only the latest commit. Set `fetch-depth: 0` on the checkout step in GitHub Actions, or run `git fetch --unshallow`, before the build.
+"最后更新"一行与 sitemap 的日期来自 git 历史，而多数 CI 系统只克隆最新一次 commit。在构建之前，在 GitHub Actions 的 checkout 步骤上设置 `fetch-depth: 0`，或运行 `git fetch --unshallow`。
 
-## Next steps
+## 后续步骤
 
-- [Serve under a path](/deploy/base-path): publish at `example.com/docs/`.
-- [Metadata and SEO](/publish/metadata-and-seo): titles, share cards and sitemaps.
+- [在路径之下服务](/deploy/base-path)：发布在 `example.com/docs/` 之类路径下。
+- [元数据与 SEO](/publish/metadata-and-seo)：标题、分享卡片与 sitemap。

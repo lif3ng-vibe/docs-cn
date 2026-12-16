@@ -265,7 +265,7 @@ pnpm nimbus-docs check
 
 未能运行的检查以 `notes` 的形式挂在对应作用域下，而不是作为发现列出，并附跳过原因。在终端里，带 notes 的作用域显示为 `◐ ok, partly checked`。
 
-`check` 只有在此前的 `astro build` 留下了 `.nimbus/routes.json` 时才检查链接；没有它，链接检查是一条 note 而非错误。想让 CI 以链接为门槛，先跑 `astro build` 再跑 `nimbus-docs lint`；参见[检查链接](/writing/linting#check-links)。
+`check` 只有在此前的 `astro build` 留下了 `.nimbus/routes.json` 时才检查链接；没有它，链接检查是一条 note 而非错误。想让 CI 以链接为门槛，先跑 `astro build` 再跑 `nimbus-docs lint`；参见[检查链接](/writing/linting#检查链接)。
 
 ## `nimbus-docs lint`
 

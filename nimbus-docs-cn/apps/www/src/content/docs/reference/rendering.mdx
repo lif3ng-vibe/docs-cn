@@ -1,6 +1,6 @@
 ---
-title: Choose build or request rendering
-description: Prerender each collection at build time or render it when a reader asks for it, set per collection in one rendering policy.
+title: 选择构建或请求渲染
+description: 在构建期为每个内容集合预渲染，或在读者请求时再渲染；用一个渲染策略按集合设置。
 aiGenerated: true
 sidebar:
   order: 4
@@ -9,33 +9,33 @@ sidebar:
 
 import PackageManagers from "@/components/ui/package-managers/PackageManagers.astro";
 
-Every collection's pages are prerendered at build time unless you say otherwise. The rendering policy in the Nimbus config switches a collection to render on request instead, which needs a server.
+除非另行说明，每个集合的页面都在构建期预渲染。Nimbus 配置中的渲染策略可以把某个集合切换为按请求渲染，这需要一台服务器。
 
-## Pick a mode
+## 选择模式
 
-| Mode | Pages are rendered | Choose it when |
+| 模式 | 页面何时渲染 | 适用场景 |
 | --- | --- | --- |
-| `"build"` (default) | Once, during `astro build` | The site is static, or builds are fast enough |
-| `"request"` | When a reader requests them | Builds are slow, or you want [Markdown at page URLs](/ai/markdown-negotiation) or a [remote MCP server](/ai/remote-mcp) |
+| `"build"`（默认） | 一次，在 `astro build` 期间 | 站点是静态的，或构建速度够快 |
+| `"request"` | 读者请求时 | 构建很慢，或想要[页面 URL 上的 Markdown](/ai/markdown-negotiation) 或[远程 MCP 服务器](/ai/remote-mcp) |
 
-The policy covers the routes Nimbus serves collections from, and the Markdown and `llms.txt` routes that serve them. Your own files under `src/pages/` keep their own `prerender` setting.
+该策略覆盖 Nimbus 为集合提供服务的路由，以及服务它们的 Markdown 与 `llms.txt` 路由。你在 `src/pages/` 下的自有文件保留各自的 `prerender` 设置。
 
-## Prerequisites
+## 前提条件
 
-- A host with an Astro server adapter: Cloudflare, Netlify, Node or Vercel
+- 一台有 Astro server 适配器的主机：Cloudflare、Netlify、Node 或 Vercel
 
-## Steps
+## 步骤
 
 <Steps>
-  <Step title="Add a server adapter">
-    From the project root, install the adapter for your host:
+  <Step title="添加服务器适配器">
+    在项目根目录安装你主机对应的适配器：
 
     <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add adapter-cloudflare" />
 
-    Other hosts use `adapter-netlify`, `adapter-node` or `adapter-vercel`. The installer sets `output: "server"` and wires the adapter. On Cloudflare, it also adds `rendering: { default: "request" }` if the config has no policy yet.
+    其他主机使用 `adapter-netlify`、`adapter-node` 或 `adapter-vercel`。安装器会设置 `output: "server"` 并接好适配器。在 Cloudflare 上，如果配置里还没有策略，它还会补上 `rendering: { default: "request" }`。
   </Step>
-  <Step title="Set the policy">
-    In `astro.config.ts`, set `rendering` in the Nimbus config. `default` applies to the docs, their versions and API references; `collections` sets a mode by collection name:
+  <Step title="设置策略">
+    在 `astro.config.ts` 的 Nimbus 配置中设置 `rendering`。`default` 作用于 docs、其版本与 API 参考；`collections` 按集合名设置模式：
 
     ```ts title="astro.config.ts"
     const nimbusConfig = defineNimbusConfig({
@@ -49,20 +49,20 @@ The policy covers the routes Nimbus serves collections from, and the Markdown an
     });
     ```
 
-    To keep the site prerendered except for one collection, flip it: `default: "build"` with that collection set to `"request"`.
+    想让整站保持预渲染、只留一个集合例外，反过来设即可：`default: "build"`，并把该集合设为 `"request"`。
   </Step>
-  <Step title="Build the site">
+  <Step title="构建站点">
     ```sh
     npm run build
     ```
 
-    Nimbus renders each route in the mode the policy sets, and warns when a route file says otherwise. Run `nimbus-docs check --fix` to update the files: it sets each route's `prerender` line, keeps `getStaticPaths` on built routes only, and names the collection in a collection route's page helper, such as `getCollectionPage(Astro, "sdk")`. `add adapter-*` and the scaffolder update them for you.
+    Nimbus 按策略设定的模式渲染每条路由，当路由文件与策略相左时会发出警告。运行 `nimbus-docs check --fix` 来更新文件：它会写好每条路由的 `prerender` 行，只在构建路由上保留 `getStaticPaths`，并在集合路由的页面辅助函数中标注集合名，例如 `getCollectionPage(Astro, "sdk")`。`add adapter-*` 与脚手架会替你更新这些。
   </Step>
 </Steps>
 
-## Verify
+## 验证
 
-A request-rendered page has no HTML file in the build output. For a page at `/guide/`:
+按请求渲染的页面在构建产物中没有 HTML 文件。对 `/guide/` 上的页面：
 
 ```sh
 ls dist/client/guide/index.html
@@ -72,21 +72,21 @@ ls dist/client/guide/index.html
 ls: dist/client/guide/index.html: No such file or directory
 ```
 
-If the file is there, the page's collection is still set to `"build"`: check the collection name in `rendering.collections`. Then deploy and load the page to confirm the server renders it.
+如果文件还在，说明该页面的集合仍设为 `"build"`：检查 `rendering.collections` 中的集合名。然后部署并加载页面，确认服务器渲染了它。
 
-## What stays build output
+## 仍属构建产物的内容
 
-Request rendering changes when a page is made, not what's discoverable. The sitemap and the search index are still prepared during the build, so search and agents see every page. A docs page's Markdown version is prepared during the build too. An API reference that renders on request makes each page's Markdown when it is asked for, from the same page data as its HTML, with the same bytes a build-rendered site would have written; nothing of it is deployed as a file. The agent documents follow their routes' mode: a request-rendered `llms.txt` or section index is made from the build's page list when asked, and a request-rendered `llms-full.txt` is an index of per-section parts, each assembled on its first request. The build records every page's Markdown size (exact for a body it rendered, an estimate for one made on request), so a section over the 25 MiB part limit answers with an index of its sub-sections without rendering a page; a part that proves bigger while assembling still stops at the limit.
+按请求渲染改变的只是页面的生成时机，而不是可发现的内容。sitemap 与搜索索引仍在构建期准备好，所以搜索与智能体能看到每个页面。docs 页面的 Markdown 版本同样在构建期准备。按请求渲染的 API 参考则在页面被请求时生成其 Markdown，用的是与其 HTML 相同的页面数据，字节也与构建渲染的站点会写出的完全一致；它不会以文件形式部署。智能体文档跟随各自路由的模式：按请求渲染的 `llms.txt` 或分节索引在被请求时从构建的页面清单生成，按请求渲染的 `llms-full.txt` 则是各分节部分的索引，每个部分在其首次被请求时组装。构建会记录每个页面的 Markdown 大小（渲染过的正文是精确值，按请求生成的则是估算值），因此超过 25 MiB 部分上限的分节会直接以子分节索引应答，而不渲染页面；组装时确实超出上限的部分，也仍会在上限处停止。
 
-## Rules the build enforces
+## 构建强制执行的规则
 
-- Every name in `rendering.collections` must be a registered collection with its own catch-all route. An unknown name fails the build.
-- `default` covers `docs`, version collections, API collections, and the site-wide `llms.txt` and `llms-full.txt`; each collection's Markdown and section `llms.txt` routes follow that collection's mode. Without `rendering`, every route Nimbus manages is built ahead of time, whatever its `prerender` line says. Once `rendering` is set, any other page collection with its own catch-all route, such as a `blog`, must be listed in `collections`.
-- A built route with a dynamic segment, such as `[...slug].astro`, must export `getStaticPaths`. Astro can't build it otherwise, so the build fails and names the file.
-- Generated API references render on request only on Cloudflare, except one with [`bundle: false`](/api-reference/large-apis#many-versions), which also works on Node. On other adapters, keep API collections set to `"build"`. See [Large APIs](/api-reference/large-apis#render-on-request) for large APIs and many versions.
+- `rendering.collections` 中的每个名称都必须是拥有自己 catch-all 路由的已注册集合。未知名称会让构建失败。
+- `default` 覆盖 `docs`、版本集合、API 集合以及站点级 `llms.txt` 与 `llms-full.txt`；每个集合的 Markdown 与分节 `llms.txt` 路由跟随该集合的模式。不设置 `rendering` 时，无论 `prerender` 行写什么，Nimbus 管理的每条路由都提前构建。一旦设置了 `rendering`，其余每个拥有 catch-all 路由的页面集合（例如 `blog`）都必须列在 `collections` 中。
+- 带动态段（如 `[...slug].astro`）的构建路由必须导出 `getStaticPaths`。否则 Astro 无法构建它，构建会失败并点名该文件。
+- 生成的 API 参考只有在 Cloudflare 上才能按请求渲染，唯一例外是带 [`bundle: false`](/api-reference/large-apis#多版本) 的参考，它在 Node 上也可用。在其他适配器上，让 API 集合保持 `"build"`。大型 API 与多版本见[大型 API](/api-reference/large-apis#按请求渲染)。
 
-## Next steps
+## 后续步骤
 
-- [Deploy to Cloudflare](/deploy/cloudflare) or [other hosts](/deploy/other-hosts): ship the server.
-- [Serve Markdown at page URLs](/ai/markdown-negotiation): a feature request rendering unlocks.
-- [Configuration](/reference/configuration#rendering-policy): every `rendering` field.
+- [部署到 Cloudflare](/deploy/cloudflare) 或[其他主机](/deploy/other-hosts)：交付服务器。
+- [在页面 URL 提供 Markdown](/ai/markdown-negotiation)：请求渲染解锁的一项特性。
+- [配置](/reference/configuration#渲染策略)：`rendering` 的每个字段。

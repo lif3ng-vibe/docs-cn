@@ -1,34 +1,34 @@
 ---
-title: Troubleshooting
-description: Fixes for the common failures in Nimbus, by the message you'll see.
+title: 排障
+description: 按你会看到的消息，逐条给出 Nimbus 常见故障的解决办法。
 aiGenerated: true
 sidebar:
   order: 5
 ---
 
-Each entry starts with the message as Nimbus or your tools print it. Search this page for a phrase from your error.
+每一条都以 Nimbus 或你的工具打印出来的消息开头。在本页搜索你的错误信息中的一个短语。
 
-## GitHub rate-limited the template download (HTTP 403)
+## GitHub 对模板下载限流（HTTP 403）
 
 ```text
 GitHub rate-limited the template download (HTTP 403).
 ```
 
-The scaffolder, `nimbus-docs outdated` and `diff` download starter files from GitHub, which allows 60 anonymous requests an hour from one address. Shared networks and CI hit that quickly. Set `GIGET_AUTH` to a GitHub token for the run:
+脚手架、`nimbus-docs outdated` 和 `diff` 会从 GitHub 下载起步文件，GitHub 允许同一地址每小时 60 次匿名请求。共享网络与 CI 很快就会触顶。把 `GIGET_AUTH` 设为一个 GitHub token 供本次运行使用：
 
 ```sh
 GIGET_AUTH=<your-github-token> npm create @cloudflare/nimbus-docs@latest
 ```
 
-The token needs no scopes. To work without the network, pass `--template-dir <path>` with a local copy of the templates.
+该 token 不需要任何 scope。要在无网络环境下工作，可传入 `--template-dir <path>` 并附上模板的本地副本。
 
-## Unknown frontmatter key "…"
+## 未知 frontmatter 键 "…"
 
 ```text
 lastVerified: Unknown frontmatter key "lastVerified".
 ```
 
-A page's frontmatter has a key the docs schema doesn't know. Either remove it, or declare it in `src/content.config.ts` with `schemaFields`:
+某个页面的 frontmatter 里有一个 docs schema 不认识的键。要么删掉它，要么在 `src/content.config.ts` 里用 `schemaFields` 声明它：
 
 ```ts title="src/content.config.ts"
 docs: defineCollection(
@@ -38,46 +38,46 @@ docs: defineCollection(
 ),
 ```
 
-Pages created from the `content-*` registry recipes can include `lastVerified`; declare it as above, or delete the line. [Frontmatter](/reference/frontmatter) lists every key the schema already knows.
+从 `content-*` 注册表配方创建的页面可以包含 `lastVerified`；按上面那样声明它，或删掉这一行。[Frontmatter](/reference/frontmatter) 列出了 schema 已经认识的每个键。
 
-## Unknown MDX component tag
+## 未知 MDX 组件标签
 
 ```text
 [nimbus-docs] Unknown MDX component tag:
   src/content/docs/guide.mdx:12:1  <Callout />  →  Register it in src/components.ts, or add an explicit `import` at the top of this file.
 ```
 
-MDX only renders a component it knows about. Add it to `src/components.ts` to use it on every page, or import it at the top of the page. A component from the registry needs installing first, with `nimbus-docs add <slug>`; see [Add components and features](/styling/add-components).
+MDX 只渲染它认识的组件。把它加进 `src/components.ts` 即可在每个页面使用，或在页面顶部导入它。来自注册表的组件需要先用 `nimbus-docs add <slug>` 安装；参见[添加组件与特性](/styling/add-components)。
 
-## Search could not load
+## 搜索无法加载
 
 ```text
 Search could not load. Check your connection and reload the page. If it persists, ask the site owner to rebuild and deploy the search index.
 ```
 
-The search index is written at the end of the production build, into `dist/pagefind/`. If it's missing from the deployed site, check that the build finished and that the whole of `dist/` was uploaded. In `astro dev`, search says "Search is available after a production build."; run the build and `astro preview` to try it. See [Search](/navigation/search).
+搜索索引写在生产构建的最后，位于 `dist/pagefind/`。如果部署后的站点缺少它，请确认构建已完成，并且 `dist/` 的全部内容都已上传。在 `astro dev` 中，搜索会提示"搜索将在生产构建后可用。"；运行构建再用 `astro preview` 试一次。参见[搜索](/navigation/search)。
 
-## A page 404s with or without a trailing slash
+## 页面无论带不带尾斜杠都 404
 
-With `trailingSlash: "always"` or `"never"` in `astro.config.ts`, `astro dev` answers only the matching form of each URL, and links Nimbus generates use that form. A hand-written link in the other form 404s in dev, and on some hosts in production. Match the setting, or leave `trailingSlash` at its default. [Links and trailing slashes](/reference/configuration#links-and-trailing-slashes) covers each setting.
+在 `astro.config.ts` 里设置 `trailingSlash: "always"` 或 `"never"` 后，`astro dev` 只会应答每个 URL 匹配的形式，Nimbus 生成的链接也使用该形式。以另一种形式手写的链接在开发环境中 404，在某些托管平台的生产环境中也一样。让链接与设置保持一致，或把 `trailingSlash` 留在默认值。[链接与尾斜杠](/reference/configuration#链接与尾斜杠)逐项说明了各个设置。
 
-## This is a shallow clone, so pages get no git dates
+## 这是浅克隆，页面拿不到 git 日期
 
 ```text
 this is a shallow clone, so pages get no git dates (sitemap lastmod, "Last updated"). Run git fetch --unshallow, or set fetch-depth: 0 in CI, to restore them.
 ```
 
-The "Last updated" line and the sitemap's dates come from git history, and CI usually clones only the latest commit. Set `fetch-depth: 0` on the checkout step, or run `git fetch --unshallow` before the build.
+"最后更新"一行与 sitemap 的日期来自 git 历史，而 CI 通常只克隆最新一次 commit。在 checkout 步骤上设置 `fetch-depth: 0`，或在构建前运行 `git fetch --unshallow`。
 
-## Ignored build scripts: esbuild, sharp
+## 构建脚本被忽略：esbuild、sharp
 
-pnpm 10 asks before running a dependency's install scripts. The scaffolder's `pnpm-workspace.yaml` already declines them for esbuild and sharp, and for workerd on Cloudflare, because each ships a working prebuilt binary. The warning is safe to ignore, and approving them with `pnpm approve-builds` is also fine.
+pnpm 10 在运行依赖的安装脚本前会先询问。脚手架的 `pnpm-workspace.yaml` 已经为 esbuild 和 sharp（Cloudflare 上还有 workerd）拒绝了它们，因为每个都自带可用的预构建二进制。该警告可以放心忽略，用 `pnpm approve-builds` 批准它们也没问题。
 
-## Still stuck?
+## 仍然卡住？
 
-Ask in [GitHub Discussions](https://github.com/cloudflare/nimbus/discussions), or [open an issue](https://github.com/cloudflare/nimbus/issues) if it looks like a bug. Include:
+到 [GitHub Discussions](https://github.com/cloudflare/nimbus/discussions) 提问，如果看起来像个 bug，也可以[提交 issue](https://github.com/cloudflare/nimbus/issues)。请附上：
 
-- the versions of `@cloudflare/nimbus-docs` and `astro` from your lockfile, and of Node (`node --version`),
-- the full error, copied as text,
-- the command you ran, and your package manager,
-- what you expected to happen.
+- lockfile 里 `@cloudflare/nimbus-docs` 与 `astro` 的版本，以及 Node 的版本（`node --version`）；
+- 完整错误，以文本形式复制；
+- 你运行的命令，以及你用的包管理器；
+- 你预期发生什么。

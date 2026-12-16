@@ -1,17 +1,17 @@
 ---
-title: Specs from a URL, and transforms
-description: Read a spec published at a URL, such as a release asset, and prepare it in code before Nimbus renders it.
+title: 来自 URL 的规范与转换
+description: 读取发布在 URL 上的规范（例如 release 资产），并在 Nimbus 渲染前用代码准备好它。
 aiGenerated: true
 sidebar:
   order: 4.5
   label: URLs and transforms
 ---
 
-A spec doesn't have to live in the site's repository. Declare it as a URL source, and an `api` entry reads it like a local file. To change the spec before Nimbus reads it, give the entry a transform.
+规范不必放在站点仓库里。把它声明为 URL 来源，`api` 条目就能像本地文件一样读取它。想在 Nimbus 读取之前修改规范，就给条目一个转换。
 
-## Read a spec from a URL
+## 从 URL 读取规范
 
-Declare the file in `sources` with `url`, and read it with `{ source }`:
+在 `sources` 中用 `url` 声明该文件，再用 `{ source }` 读取：
 
 ```ts title="astro.config.ts"
 sources: {
@@ -20,9 +20,9 @@ sources: {
 api: [{ collection: "api", spec: { source: "acme" } }],
 ```
 
-The build saves the file under `.nimbus/sources/acme/`. Without `integrity`, the source floats: each build sends one request with the saved file's `ETag` or `Last-Modified`, and downloads the file only when it changed. `nimbus-docs check` reports a floating source as `nimbus/source-floating-ref`.
+构建把文件存到 `.nimbus/sources/acme/` 下。没有 `integrity` 时来源是浮动的：每次构建带上已存文件的 `ETag` 或 `Last-Modified` 发一个请求，文件有变才下载。`nimbus-docs check` 把浮动来源报告为 `nimbus/source-floating-ref`。
 
-Set `integrity` to pin the file. The build then fetches it once and reuses it with no request, and a file that doesn't match fails the build:
+设 `integrity` 固定文件。此后构建只抓取一次，复用时不再发请求；不匹配的文件会让构建失败：
 
 ```ts title="astro.config.ts"
 acme: {
@@ -31,20 +31,20 @@ acme: {
 },
 ```
 
-`integrity` is the file's SHA-256 in the Subresource Integrity format. To get it, run `openssl dgst -sha256 -binary openapi.json | openssl base64 -A` and prefix `sha256-`.
+`integrity` 是该文件按 Subresource Integrity 格式表示的 SHA-256。获取方式：运行 `openssl dgst -sha256 -binary openapi.json | openssl base64 -A`，再加 `sha256-` 前缀。
 
-## When the URL can't be reached
+## URL 无法访问时
 
-- **A server error, a network failure, a 408 or a 429:** a floating source builds from the file it last saved, with a warning. A build fails only when no file was saved yet.
-- **Any other 4xx answer, such as a 404:** the build fails, even with a saved file, since the URL is wrong.
-- **`astro dev` and `astro sync`:** they fetch the same way as a build.
-- **`astro preview`:** it makes no request and reads the saved file.
+- **服务器错误、网络故障、408 或 429：**浮动来源用上次保存的文件继续构建，并给出警告。只有从未保存过文件时构建才失败。
+- **其他任何 4xx 响应（例如 404）：**构建失败，即使已有保存的文件——因为 URL 本身错了。
+- **`astro dev` 与 `astro sync`：**以与构建相同的方式抓取。
+- **`astro preview`：**不发请求，读取保存的文件。
 
-The URL must use `https`, or `http` for `localhost`, and so must every redirect it gives, up to 10. A URL with a user or password is refused, and build messages leave out its query string.
+URL 必须用 `https`，`localhost` 可用 `http`；它给出的每个重定向也一样，最多 10 跳。带用户名或密码的 URL 会被拒绝，构建消息中省略其查询串。
 
-## Transform a spec
+## 转换规范
 
-A transform gets the parsed spec and returns the one Nimbus renders. Set it per `api` entry in the integration's options:
+转换拿到解析后的规范，返回 Nimbus 要渲染的那一份。在集成选项中按 `api` 条目设置：
 
 ```ts title="astro.config.ts"
 nimbus(config, {
@@ -56,10 +56,10 @@ nimbus(config, {
 }),
 ```
 
-The key is the entry's `collection`. The transform runs in Node at every build, dev start and `astro sync`, once for each spec. For a [version family](/api-reference/versions), it runs once per version, and its second argument says which: `{ collection, version }`, where `version` is the configured id, or `null` for an entry without `versions`.
+键是条目的 `collection`。转换在 Node 中于每次构建、dev 启动与 `astro sync` 时运行，每个规范一次。对[版本系列](/api-reference/versions)，每个版本运行一次，其第二个参数指明是哪个：`{ collection, version }`，其中 `version` 是配置的 id；不带 `versions` 的条目则为 `null`。
 
-Each run transforms the spec as written: the local file, the inline object, or the file the source saved. It never receives an earlier run's result. Nimbus writes the result to `.nimbus/api-specs/` and reads that file.
+每次运行转换的都是书写形态的规范：本地文件、内联对象，或来源保存的文件。它绝不会收到上一次运行的结果。Nimbus 把结果写到 `.nimbus/api-specs/` 并读取该文件。
 
-The transform never runs on request, so a large dependency it imports, such as a WebAssembly parser, stays out of the server bundle. `astro preview` doesn't run it either: it reads the result of the last successful build, and fails if the last build failed or there wasn't one.
+转换绝不在请求时运行，因此它导入的大型依赖（例如 WebAssembly 解析器）不会进入服务器包。`astro preview` 也不运行它：它读取上一次成功构建的结果，上次构建失败或根本没有构建时会失败。
 
-A transformed spec should be self-contained. A `$ref` to another file resolves against `.nimbus/api-specs/`, not the original file.
+转换后的规范应自包含。指向其他文件的 `$ref` 以 `.nimbus/api-specs/` 为基准解析，而非原始文件。

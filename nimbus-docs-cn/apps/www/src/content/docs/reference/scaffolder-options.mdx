@@ -1,60 +1,60 @@
 ---
-title: Scaffolder options
-description: Every prompt and flag of create-nimbus-docs, and what it writes.
+title: 脚手架选项
+description: create-nimbus-docs 的全部交互提示与标志位，以及它写入的内容。
 audience: human
 sidebar:
   order: 5
 ---
 import { FileTree } from "@/components/ui/file-tree";
 
-`create-nimbus-docs` sets up a project with layouts, components, content schemas, search, a sitemap, share cards, and a Markdown version of every page. For a guided first run, follow the [Quickstart](/quickstart); this page lists every option.
+`create-nimbus-docs` 会搭好一个项目，包含布局、组件、内容 schema、搜索、sitemap、分享卡片，以及每个页面的 Markdown 版本。首次使用想要引导式流程，请照着[快速上手](/quickstart)做；本页列出全部选项。
 
-## Requirements
+## 环境要求
 
-- **Node** 22.23.4 or later
-- **A package manager** — npm, pnpm, yarn, or bun
-- **Git** — for last-updated dates, which come from commit history
+- **Node** 22.23.4 或更高版本
+- **一个包管理器**——npm、pnpm、yarn 或 bun
+- **Git**——用于「最后更新」日期，日期来自提交历史
 
-## Scaffold
+## 脚手架生成
 
 <PackageManagers type="create" pkg="@cloudflare/nimbus-docs@latest" />
 
-The scaffolder asks:
+脚手架会依次询问：
 
 <Steps>
-  <Step title="Directory">
-    Where to create the project; press Enter for `my-docs`. Pass it as the first argument, such as `my-docs`, or `.` for the current folder. The folder must be new, empty, or hold only `.git`, such as a freshly cloned repository.
+  <Step title="目录">
+    在哪里创建项目；按 Enter 使用 `my-docs`。也可以作为第一个参数传入，例如 `my-docs`，或用 `.` 表示当前文件夹。该文件夹必须是新建、为空，或只含 `.git`——例如刚克隆的仓库。
   </Step>
-  <Step title="What the site includes">
-    **Docs**, hand-written pages (the default); **Docs and an API reference**, with the docs at `/` and the reference, generated from an OpenAPI spec, at `/api`; or **API reference**, a site that is only the reference, at `/`. Flags: `--api` adds the reference, `--template api` makes it the whole site.
+  <Step title="站点包含什么">
+    **Docs**，手写页面（默认）；**Docs + API 参考**，docs 位于 `/`，由 OpenAPI 规范生成的参考位于 `/api`；或 **API 参考**，整个站点只有参考，位于 `/`。标志位：`--api` 添加参考，`--template api` 让参考成为整站。
   </Step>
-  <Step title="OpenAPI spec">
-    Asked when the site has an API reference: the path to your OpenAPI 3.x spec (`.yaml`, `.yml` or `.json`), or Enter for a sample to replace later. Flag: `--api <path>`.
+  <Step title="OpenAPI 规范">
+    站点带 API 参考时才会询问：你的 OpenAPI 3.x 规范路径（`.yaml`、`.yml` 或 `.json`），或按 Enter 先用示例、之后再替换。标志位：`--api <path>`。
   </Step>
-  <Step title="Starter content">
-    **Getting started guide + example pages**, or **Empty**, just the shell for your own content. A site that is only an API reference skips it and refuses the flag. Flag: `--content starter|empty`.
+  <Step title="起步内容">
+    **入门指南 + 示例页面**，或 **Empty**（空），只留外壳、装你自己的内容。仅有 API 参考的站点会跳过这一步并拒绝该标志位。标志位：`--content starter|empty`。
   </Step>
-  <Step title="Package manager">
-    npm, pnpm, yarn, or bun; the default is the one that runs the scaffolder. It installs dependencies with your choice unless you pass `--skip-install`. Flag: `--package-manager <pm>`.
+  <Step title="包管理器">
+    npm、pnpm、yarn 或 bun；默认是运行脚手架的那个。除非传入 `--skip-install`，它会用你选的包管理器安装依赖。标志位：`--package-manager <pm>`。
   </Step>
   <Step title="Git">
-    Whether to initialize a repository and make a first commit. Inside an existing repository it does neither. Flag: `--git` or `--no-git`.
+    是否初始化仓库并做首次提交。在已有仓库内两者都不做。标志位：`--git` 或 `--no-git`。
   </Step>
-  <Step title="Output mode">
-    **Static** prerenders every content collection route and deploys anywhere. **Server** renders docs pages on request. You can override individual collections later. Flag: `--deploy` chooses static, `--adapter` chooses server.
+  <Step title="输出模式">
+    **Static** 预渲染每个内容集合路由，可部署到任何地方。**Server** 按请求渲染 docs 页面。之后你可以逐个集合覆盖。标志位：`--deploy` 选静态，`--adapter` 选服务器。
   </Step>
-  <Step title="Deploy target or adapter">
-    Static output asks for a deploy target: Cloudflare or another static host (flag: `--deploy cloudflare|other`). Server output offers Cloudflare; the `--adapter` flag also accepts `vercel`, `netlify`, and `node`.
+  <Step title="部署目标或适配器">
+    静态输出会询问部署目标：Cloudflare 或其他静态主机（标志位：`--deploy cloudflare|other`）。服务器输出提供 Cloudflare；`--adapter` 标志位也接受 `vercel`、`netlify` 与 `node`。
   </Step>
 </Steps>
 
-Pass `--yes` to accept every default, or `--help` to list every flag.
+传 `--yes` 接受全部默认值，或 `--help` 列出全部标志位。
 
-Without a terminal, such as in CI or an agent, pass `--yes` or a flag for every question; otherwise the scaffolder exits and lists the flags it still needs. Unknown or conflicting flags stop it before it writes anything.
+在没有终端的环境——例如 CI 或智能体中——请为每个问题传 `--yes` 或对应标志位；否则脚手架会退出，并列出它还需要的标志位。未知或冲突的标志位会让它在写入任何东西之前停下。
 
-If installing dependencies fails, the scaffolder keeps the project, prints the commands that finish the setup, and exits with status 1. To scaffold from a local folder instead of downloading the template, such as when working on templates offline, pass `--template-dir <path>`.
+依赖安装失败时，脚手架会保留项目，打印完成安装所需的命令，并以状态码 1 退出。想从本地文件夹脚手架生成而非下载模板——例如离线开发模板时——传 `--template-dir <path>`。
 
-With npm, put `--` before the arguments, or npm keeps the flags for itself:
+用 npm 时，参数前要加 `--`，否则 npm 会把标志位留给自己：
 
 ```sh
 npm create @cloudflare/nimbus-docs@latest -- my-docs --yes
@@ -62,11 +62,11 @@ npm create @cloudflare/nimbus-docs@latest -- my-docs --api ./openapi.yaml   # do
 npm create @cloudflare/nimbus-docs@latest -- my-docs --template api         # only an API reference
 ```
 
-Put the directory before `--api`: a value after the flag is read as the spec.
+目录要放在 `--api` 之前：标志位后面的值会被当作规范路径。
 
 
-## What lands in your repo
+## 写入你仓库的东西
 
-See [Project structure](/project-structure) for every file the scaffolder writes and what each one is for.
+脚手架写入的每个文件及其用途，见[项目结构](/project-structure)。
 
-To run, build and publish the site, see the [Quickstart](/quickstart) and [Deployment](/deploy/cloudflare).
+运行、构建与发布站点，见[快速上手](/quickstart)与[部署](/deploy/cloudflare)。

@@ -1,13 +1,13 @@
 ---
-title: API versions
-description: Serve several versions of an API from one family, with a version picker that keeps readers on the same page.
+title: API 版本
+description: 从一个系列服务同一 API 的多个版本，版本切换器让读者停留在同一页面上。
 aiGenerated: true
 sidebar:
   order: 2
   label: Versions
 ---
 
-API versions live inside the `api` entry. This is separate from the top-level `versions` option used for authored prose documentation. An entry accepts either `spec` for one version or `versions` for a family, not both. This example uses the default operation-ID routes; route policies are set independently on each version:
+API 版本位于 `api` 条目内部。它与用于手写文档的顶层 `versions` 选项是两回事。一个条目要么接受单版本的 `spec`，要么接受系列形式的 `versions`，不能兼得。本例使用默认的 operation-ID 路由；路由策略在每个版本上独立设置：
 
 ```ts title="astro.config.ts"
 api: [
@@ -32,19 +32,19 @@ api: [
 ],
 ```
 
-The version marked `default: true` owns `/api`; other versions mount below their version, such as `/api/v1`. If none is marked, the first version is the default. A deprecated version renders its status in the reference UI.
+标记 `default: true` 的版本拥有 `/api`；其他版本挂载在自己的版本路径下，例如 `/api/v1`。都没有标记时，第一个版本是默认版本。被弃用的版本会在参考 UI 中渲染其状态。
 
-The version picker sits in the header beside search on every API page, at every width; the recipe's route passes it to `Header`'s `actions` slot. It keeps readers on the same page when they switch versions. Nimbus links pages across versions in this order:
+版本切换器位于每个 API 页面头部搜索框旁，在任何宽度下都在；配方的路由把它传给 `Header` 的 `actions` 插槽。切换版本时它让读者停留在同一页面上。Nimbus 按以下顺序跨版本链接页面：
 
-1. **Same coordinate.** Pages that share a coordinate, such as the same `operationId`, are the same page. This link always wins.
-2. **Same method and path.** When an `operationId` changed, an operation links to the one with the same method and path, if that match is unique. A whole-segment parameter may be renamed, so `/zones/{zone_id}` matches `/zones/{id}`. Links chain, so v1 can reach v3 through v2.
-3. **No match.** An ambiguous or conflicting match links nothing, and the picker opens the other version's landing page.
+1. **同坐标。**共享坐标的页面——例如相同的 `operationId`——是同一页面。这条链接总是优先。
+2. **同方法与路径。**当 `operationId` 变了，操作会链接到方法与路径相同的那个，前提是该匹配唯一。整段参数可以改名，所以 `/zones/{zone_id}` 匹配 `/zones/{id}`。链接可以链起来，v1 借道 v2 也能到达 v3。
+3. **无匹配。**含糊或冲突的匹配不产生链接，版本切换器则打开另一版本的落地页。
 
-Route policies belong to each version in a version family. This makes URL decisions explicit when two specifications use different base paths or need different overrides.
+路由策略归属于版本系列中的每个版本。当两个规范使用不同的 base 路径或需要不同覆盖时，这让 URL 决策显式化。
 
-### Versions in the query
+### 查询中的版本
 
-A request-rendered family can keep one path per operation and select the version with a query parameter instead of a path prefix. Query mode needs `versions` and request rendering for the family, since a static file is the same whatever the query says:
+按请求渲染的系列可以让每个操作保持一条路径，改用查询参数选择版本，而不是路径前缀。查询模式要求该系列有 `versions` 且按请求渲染，因为静态文件不管查询说什么都一样：
 
 ```ts title="astro.config.ts"
 rendering: { default: "request" },
@@ -62,21 +62,21 @@ api: [
 ],
 ```
 
-Every version serves from the family's own path: `/api/pets/` is the default version, and `/api/pets/?version=v1` is `v1`. An unknown id returns the 404 page, and an empty `version` selects the default. There are no `/api/v1/` paths in this mode.
+每个版本都从系列自身的路径服务：`/api/pets/` 是默认版本，`/api/pets/?version=v1` 是 `v1`。未知 id 返回 404 页面，空的 `version` 选择默认版本。此模式下没有 `/api/v1/` 这样的路径。
 
-An operation keeps its path across versions while its slug does. A renamed operation has a different path in each version, and the version picker links them.
+slug 不变时，操作在各版本间保持同一路径。改名的操作在每个版本中路径不同，版本切换器会把它们链接起来。
 
-Inside a non-default version, every generated link carries its `version` query, so readers stay in the version they chose.
+在非默认版本内部，每个生成的链接都带上它的 `version` 查询参数，读者因此停留在所选版本中。
 
-To use another parameter name, set it with `versionUrl: { in: "query", param: "api-version" }` (any lowercase name). Avoid `lang`: the starter's code samples use it for the selected language.
+想用别的参数名，用 `versionUrl: { in: "query", param: "api-version" }` 设置（任意小写名称）。避开 `lang`：起步模板的代码示例用它表示所选语言。
 
-The sitemap, Markdown versions, `llms.txt` and `llms-full.txt` describe only the default version, at the plain URLs.
+sitemap、Markdown 版本、`llms.txt` 与 `llms-full.txt` 只描述默认版本，使用不带查询的 URL。
 
-- **Catalog.** The API catalog lists each visible version, a non-default one at its query URL with its spec at `/api/v1/openapi.json`. The homepage `Link` header lists only the default.
-- **Search engines.** Non-default pages are `noindex`, with the default page as canonical when one exists.
-- **Markdown.** Only the default version has Markdown. A `.md` URL serves the default version whatever its `version` says, or returns 404 with `bundle: false`.
-- **Hidden versions** are reached only by their query, but `hidden` isn't access control: `/nimbus-api/coordinates.json` lists them, and their spec is published unless `publishSpec: false`.
+- **目录。**API 目录列出每个可见版本，非默认版本列在其查询 URL 上，规范则发布在 `/api/v1/openapi.json`。首页的 `Link` 头只列默认版本。
+- **搜索引擎。**非默认页面为 `noindex`，存在对应页面时以默认页面为 canonical。
+- **Markdown。**只有默认版本有 Markdown。`.md` URL 无论 `version` 写什么都服务默认版本，或在使用 `bundle: false` 时返回 404。
+- **隐藏版本**只能通过其查询访问，但 `hidden` 不是访问控制：`/nimbus-api/coordinates.json` 仍会列出它们，且除非设 `publishSpec: false`，其规范也会发布。
 
-If a cache sits in front of the site, its cache key must keep the version parameter and vary on `Accept`, or readers get another version's page or the wrong format.
+如果站点前有缓存，其缓存键必须保留版本参数并按 `Accept` 区分，否则读者会拿到别的版本的页面或错误的格式。
 
-Without `versionUrl`, versions sit in the path (`{ in: "path" }`, the default). In both modes, a version id uses lowercase letters, digits, dots, and dashes, and starts and ends with a letter or digit (`2026-11-30.air`).
+不设 `versionUrl` 时，版本位于路径中（`{ in: "path" }`，默认值）。两种模式下，版本 id 使用小写字母、数字、点与短横线，并以字母或数字开头和结尾（`2026-11-30.air`）。
