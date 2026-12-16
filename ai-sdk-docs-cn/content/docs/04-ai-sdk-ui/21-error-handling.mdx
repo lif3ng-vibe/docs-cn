@@ -51,6 +51,52 @@ globalThis.AI_SDK_LOG_WARNINGS = ({ warnings, provider, model }) => {
 };
 ```
 
+如果你的应用在同一个运行时中加载了多个 AI SDK 版本，它们会共享同一个
+`globalThis.AI_SDK_LOG_WARNINGS`。每个版本都会以自己的参数和警告类型调用该日志器。
+合并后的全局类型声明可以避免 TypeScript 声明冲突，但并不会在运行时转换这些参数。
+因此，只为某一个版本声明类型的处理器，在被另一个版本调用时可能会出错。
+
+请从每个可能调用该日志器的已安装版本导入 `LogWarningsFunction`，并接受各版本参数
+类型的联合类型。例如，AI SDK 7 安装为 `ai`、AI SDK 6 以包别名 `ai-v6`
+（`npm:ai@6`）安装时：
+
+```ts
+import type { LogWarningsFunction as LogWarningsFunctionV7 } from 'ai';
+import type { LogWarningsFunction as LogWarningsFunctionV6 } from 'ai-v6';
+
+type LoggerOptions =
+  | Parameters<LogWarningsFunctionV7>[0]
+  | Parameters<LogWarningsFunctionV6>[0];
+
+const logger = ({ warnings, provider, model }: LoggerOptions) => {
+  for (const warning of warnings) {
+    console.warn('AI SDK Warning:', warning, { provider, model });
+  }
+};
+
+globalThis.AI_SDK_LOG_WARNINGS = logger;
+```
+
+在访问特定版本的字段之前，请先检查参数结构和警告类型。如果还安装了 AI SDK 5，
+则需要包含它的 `Experimental_LogWarningsFunction` 参数类型，并使用 `Array.isArray`
+处理其警告数组，再访问 AI SDK 6 和 7 所使用的选项对象。
+
+#### 单次调用的警告处理器
+
+你可以向 `generateText`、`streamText` 或 `ToolLoopAgent` 传入 `onWarning`，来处理单次调用的警告，例如把它们显示在终端 UI 中，而不是写入 stderr。设置了 `onWarning` 之后，该次调用的警告不会再发送给全局警告日志器。
+
+```ts
+const result = streamText({
+  model: __MODEL__,
+  prompt: 'Hello, world!',
+  onWarning: ({ warnings, provider, model }) => {
+    // Show the warnings in your UI
+  },
+});
+```
+
+`onWarning` 会接收每个步骤的警告，包括提示词（prompt）层面的弃用警告，例如旧式的 `image` 内容部分。这些警告与 `step.warnings`、`result.warnings` 以及 `start-step` 流部分中的警告相同。
+
 ### 弃用警告
 
 默认日志器在每个已加载的 SDK 实例中对每个弃用代码只发出一次。
@@ -58,15 +104,17 @@ globalThis.AI_SDK_LOG_WARNINGS = ({ warnings, provider, model }) => {
 `AISDK_DEP_*` 代码，可通过 `process.on('warning', handler)` 以 `warning.code` 获取。
 浏览器/边缘环境的控制台消息则以方括号附带该代码。
 
-| 代码                                     | 已弃用用法 / 替代方案                                                       |
-| ---------------------------------------- | -------------------------------------------------------------------------- |
-| `AISDK_DEP_GENERATE_OBJECT`              | 改用带 `output` 的 `generateText`，而不是 `generateObject`。                |
-| `AISDK_DEP_STREAM_OBJECT`                | 改用带 `output` 的 `streamText`，而不是 `streamObject`。                    |
-| `AISDK_DEP_EXPERIMENTAL_GENERATE_SPEECH` | 使用 `generateSpeech` 而不是 `experimental_generateSpeech`。                |
-| `AISDK_DEP_EXPERIMENTAL_TRANSCRIBE`      | 使用 `transcribe` 而不是 `experimental_transcribe`。                        |
-| `AISDK_DEP_TOOL_RESULT_*`                | 对带标签的 `data` 使用 `file`，而不是旧式工具结果内容类型。                 |
-| `AISDK_DEP_UI_MESSAGE_RAW_INPUT`         | 在 UI 工具部分中使用 `input` 而不是 `rawInput`。                            |
-| `AISDK_DEP_IMAGE_CONTENT_PART`           | 对图像 `mediaType` 使用 `file`，而不是 `image` 消息部分。                   |
+| 代码                                       | 已弃用用法 / 替代方案                                                       |
+| ------------------------------------------ | -------------------------------------------------------------------------- |
+| `AISDK_DEP_GENERATE_OBJECT`                | 改用带 `output` 的 `generateText`，而不是 `generateObject`。                |
+| `AISDK_DEP_STREAM_OBJECT`                  | 改用带 `output` 的 `streamText`，而不是 `streamObject`。                    |
+| `AISDK_DEP_EXPERIMENTAL_GENERATE_SPEECH`   | 使用 `generateSpeech` 而不是 `experimental_generateSpeech`。                |
+| `AISDK_DEP_EXPERIMENTAL_TRANSCRIBE`        | 使用 `transcribe` 而不是 `experimental_transcribe`。                        |
+| `AISDK_DEP_EXPERIMENTAL_STREAM_TRANSCRIBE` | 使用 `streamTranscription` 而不是 `experimental_streamTranscribe`。         |
+| `AISDK_DEP_EXPERIMENTAL_STREAM_TRANSLATE`  | 使用 `streamSpeechTranslation` 而不是 `experimental_streamTranslate`。      |
+| `AISDK_DEP_TOOL_RESULT_*`                  | 对带标签的 `data` 使用 `file`，而不是旧式工具结果内容类型。                 |
+| `AISDK_DEP_UI_MESSAGE_RAW_INPUT`           | 在 UI 工具部分中使用 `input` 而不是 `rawInput`。                            |
+| `AISDK_DEP_IMAGE_CONTENT_PART`             | 对图像 `mediaType` 使用 `file`，而不是 `image` 消息部分。                   |
 
 使用 `--throw-deprecation` 运行 Node.js 可在出现弃用用法时直接失败，
 使用 `--no-deprecation` 可抑制弃用警告，或使用 `--trace-deprecation` 获取堆栈

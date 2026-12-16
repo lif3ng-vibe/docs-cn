@@ -291,11 +291,13 @@ UI 消息转换函数会自动保留它。
 
 从此历史重建的工具审批在执行前会重新校验：工具输入会对照工具的 schema 进行检查，审批策略也会重新评估。然而，如果没有额外的保护，客户端可以为符合 schema 的输入伪造一个看似有效的审批，从而绕过人机协同（human-in-the-loop）环节。
 
+在重新校验期间，`toolCall.toolMetadata` 和 `toolCall.dynamic` 来自当前服务器端的工具定义。已弃用的 `toolCall.title` 字段也会从该定义中恢复。即使客户端提供了带有有效签名的已批准响应，服务器端策略的拒绝也会阻止执行。
+
 如果你的工具会执行敏感操作（修改数据、花钱、调用外部 API、访问私有资源），请使用 `experimental_toolApprovalSecret` 将审批以密码学方式绑定到签发它的服务器。
 
 ### 使用 experimental_toolApprovalSecret 签名审批
 
-提供密钥后，服务器会在签发时对每个审批请求进行 HMAC 签名，并在审批被重放时校验签名。伪造或被篡改的审批会在工具执行之前被拒绝。可在 `ToolLoopAgent` 上配置密钥（或直接传给 `generateText` 或 `streamText`）。
+提供密钥后，服务器会在签发时对审批请求进行 HMAC 签名（自动拒绝的除外），并在审批被重放时校验签名。伪造或被篡改的审批会在工具执行之前被拒绝。可在 `ToolLoopAgent` 上配置密钥（或直接传给 `generateText` 或 `streamText`）。
 
 ```ts highlight="6"
 const agent = new ToolLoopAgent({
@@ -329,6 +331,7 @@ const result = await agent.generate({
 **配置后的行为**：
 
 - 没有有效签名的审批请求会被拒绝（fail-closed，默认拒绝）
+- 被审批策略自动拒绝的工具调用，其审批请求不会被签名，因此客户端无法把被拒绝的工具调用当作已批准的请求发回
 - 未配置密钥：审批行为与之前一致（向后兼容）
 - 密钥永远不会发送给客户端，也不会包含在流中
 
@@ -343,5 +346,6 @@ const result = await agent.generate({
 
 - 在 `ToolLoopAgent`、`generateText` 和 `streamText` 中使用 `toolApproval`。
 - 使用 [基于策略的工具审批](/docs/agents/policy-tool-approvals)（`@ai-sdk/policy-opa`）以代码形式编写审批规则。
-- `needsApproval` 只能与 [`WorkflowAgent`](/docs/agents/workflow-agent) 一起使用，在该场景中审批会挂起并恢复持久化的工作流执行。
+- [`WorkflowAgent`](/docs/agents/workflow-agent) 同时支持 `toolApproval` 和 `needsApproval`。审批会挂起并恢复持久化的工作流执行。
 - 子智能体（subagent）工具不能使用 `toolApproval`；参见 [子智能体](/docs/agents/subagents#子智能体不支持工具审批)。
+- Chat SDK 的 `createChatTools` 会把它的写入工具和 `getUser` 标记为需要审批。`toolApproval` 规则可以覆盖这些默认值；参见 [聊天平台](/docs/agents/chat-platforms#为智能体提供聊天工具)。

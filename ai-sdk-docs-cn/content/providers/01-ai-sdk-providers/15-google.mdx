@@ -1,17 +1,67 @@
 ---
 title: Google
-description: 了解如何使用 Google 提供商。
+description: 了解如何通过 AI Gateway 和直连的 Google 提供商使用 Google 模型。
+keywords:
+  - gemini
+  - gemini flash
+  - gemini pro
 ---
 
 # Google 提供商
 
-[Google](https://ai.google.dev) 提供商为 [Google](https://ai.google.dev/api/rest) API 提供语言模型和嵌入（embedding）模型支持。
+你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 [Google](https://ai.google.dev) 模型，或使用 `@ai-sdk/google` 直接连接 [Google API](https://ai.google.dev/api/rest)。
 
-## 安装
+```ts provider="google" model="google/gemini-4-argon" highlight="5"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
 
-Google 提供商通过 `@ai-sdk/google` 模块提供。你可以使用以下命令安装：
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
 
-<InstallPackages packages="@ai-sdk/google" />
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。网关（gateway）通过单个 API 密钥即可访问 Google 及其他提供商的模型，并提供用量与成本跟踪。安装 `ai` 包：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
+配置请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用的 Google 模型请参见[模型目录](https://vercel.com/ai-gateway/models?search=google)。
+
+使用 AI Gateway 时，可以通过 `providerOptions.google` 传入 Google 模型选项。
+支持情况取决于模型以及处理该请求的提供商；参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/google`
+
+如需直接访问 Google API，请安装 `ai` 和 `@ai-sdk/google`：
+
+<InstallPackages packages="ai @ai-sdk/google" />
+
+在 `GOOGLE_GENERATIVE_AI_API_KEY` 环境变量中设置你的 [Google API 密钥](https://aistudio.google.com/apikey)：
+
+```bash
+export GOOGLE_GENERATIVE_AI_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/google` 中的所有 API。
+对于 Google 专属 API（例如 [`google.interactions(...)`](#interactions-api)），
+或需要通过 [`createGoogle`](#提供商实例) 自定义 Google 连接时，请使用直连提供商。
+
+<Note>
+  以下章节介绍直连的 `@ai-sdk/google` 提供商，
+  包括其模型工厂、工具和设置。Gateway 的模型与功能可用性
+  可能与直连提供商有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -47,7 +97,9 @@ const google = createGoogle({
   为 API 调用使用不同的 URL 前缀，例如使用代理服务器。
   默认前缀为 `https://generativelanguage.googleapis.com/v1beta`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  可以传入一个函数，在每次请求前解析凭据（包括密钥轮换时）。该函数可以返回字符串或 Promise。凭据的缓存与刷新由该函数自行管理。
 
   通过 `x-goog-api-key` 请求头发送的 API 密钥。
   默认取 `GOOGLE_GENERATIVE_AI_API_KEY` 环境变量。
@@ -76,11 +128,11 @@ const google = createGoogle({
 ## 语言模型
 
 你可以使用提供商实例创建调用 [Google Generative AI API](https://ai.google.dev/api/rest) 的模型。
-第一个参数是模型 id，例如 `gemini-3.8-flash`。
+第一个参数是模型 id，例如 `gemini-4-argon`。
 这些模型支持工具调用，部分模型具备多模态能力。
 
 ```ts
-const model = google('gemini-3.8-flash');
+const model = google('gemini-4-argon');
 ```
 
 你可以使用 `generateText` 函数通过 Google 语言模型生成文本：
@@ -90,7 +142,7 @@ import { google } from '@ai-sdk/google';
 import { generateText } from 'ai';
 
 const { text } = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-argon'),
   prompt: 'Write a vegetarian lasagna recipe for 4 people.',
 });
 ```
@@ -114,7 +166,7 @@ Google 还支持一些不属于[标准调用设置](/docs/ai-sdk-core/settings)�
 ```ts
 import { google, type GoogleLanguageModelOptions } from '@ai-sdk/google';
 
-const model = google('gemini-3.8-flash');
+const model = google('gemini-4-argon');
 
 await generateText({
   model,
@@ -160,6 +212,11 @@ await generateText({
     - `HARM_CATEGORY_HARASSMENT`
     - `HARM_CATEGORY_SEXUALLY_EXPLICIT`
     - `HARM_CATEGORY_CIVIC_INTEGRITY`
+    - `HARM_CATEGORY_JAILBREAK`
+    - `HARM_CATEGORY_IMAGE_HATE`（仅 Vertex AI）
+    - `HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT`（仅 Vertex AI）
+    - `HARM_CATEGORY_IMAGE_HARASSMENT`（仅 Vertex AI）
+    - `HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT`（仅 Vertex AI）
 
   - **threshold** _string_
 
@@ -172,14 +229,14 @@ await generateText({
     - `OFF`
 
 - **responseModalities** _string[]_
-  响应使用的模态。支持以下模态：`TEXT`、`IMAGE`。未定义或为空时，模型默认只返回文本。
+  响应使用的模态。有效取值为 `TEXT`、`IMAGE` 和 `AUDIO`，但是否支持取决于模型。未定义或为空时，模型默认只返回文本。
 
-- **thinkingConfig** _\{ thinkingLevel?: 'minimal' | 'low' | 'medium' | 'high'; thinkingBudget?: number; includeThoughts?: boolean \}_
+- **thinkingConfig** _\{ thinkingLevel?: 'minimal' | 'low' | 'medium' | 'high' | 'xhigh'; thinkingBudget?: number; includeThoughts?: boolean \}_
 
   可选。模型思考过程的配置。仅特定 [Google 模型](https://ai.google.dev/gemini-api/docs/thinking)支持。
-  - **thinkingLevel** _'minimal' | 'low' | 'medium' | 'high'_
+  - **thinkingLevel** _'minimal' | 'low' | 'medium' | 'high' | 'xhigh'_
 
-    可选。控制 Gemini 3 及更高版本模型的思考深度。Gemini 3.1 Pro 支持 'low'、'medium' 和 'high'，Gemini 3 Pro 支持 'low' 和 'high'，Gemini 3 Flash 则支持全部四档：'minimal'、'low'、'medium' 和 'high'。
+    可选。控制 Gemini 3 及更高版本模型的思考深度。Gemini 3.1 Pro 支持 'low'、'medium' 和 'high'，Gemini 3 Pro 支持 'low' 和 'high'，Gemini 3 Flash 则支持全部四档：'minimal'、'low'、'medium' 和 'high'。Gemini 4 Hydrogen 和 Gemini 4 Neon 支持 'low'、'medium'、'high' 和 'xhigh'。其中 'xhigh' 档仅由 Hydrogen 和 Neon 支持。
 
   - **thinkingBudget** _number_
 
@@ -251,6 +308,10 @@ await generateText({
   [Priority inference](https://ai.google.dev/gemini-api/docs/priority-inference)
   与 [Flex inference](https://ai.google.dev/gemini-api/docs/flex-inference)。
 
+- **continuationToken** _string_
+
+  可选。恢复一个因 `maxOutputTokens` 预算用尽而停止的响应（Gemini 4 长解码（long decode））。请将它与原始请求以及更高的 `maxOutputTokens` 一起发送。参见[长解码（Long decode）](#长解码long-decode)。
+
 - **threshold** _string_
 
   可选。可独立于 `safetySettings` 使用的独立阈值设置。
@@ -268,7 +329,7 @@ Gemini 2.5 以及 Gemini 3 及更高版本的系列模型使用内部"思考过�
 import { google, GoogleLanguageModelOptions } from '@ai-sdk/google';
 import { generateText } from 'ai';
 
-const model = google('gemini-3.8-flash');
+const model = google('gemini-4-argon');
 
 const { text, reasoning } = await generateText({
   model: model,
@@ -287,6 +348,16 @@ console.log(text);
 
 console.log(reasoning); // Reasoning summary
 ```
+
+对于 `gemini-4-hydrogen`，使用
+`reasoning: 'xhigh'` 或 `thinkingConfig: { thinkingLevel: 'xhigh' }` 以获得最大推理深度。未设置思考档位时，Hydrogen 默认为 `high`。
+自 2026 年 11 月 11 日的更新起，`xhigh` 对应之前的 `high`，
+`high` 对应之前的 `medium`，`medium` 则位于 `low` 与新的
+`high` 之间。`low` 档保持不变。请对在该更新之前调优过的提示词重新运行，
+检查其推理质量。
+
+`gemini-4-neon` 同样支持 `reasoning: 'xhigh'` 和
+`thinkingConfig: { thinkingLevel: 'xhigh' }`。
 
 #### Gemini 2.5 模型
 
@@ -316,6 +387,129 @@ console.log(text);
 console.log(reasoning); // Reasoning summary
 ```
 
+### 长解码（Long decode）
+
+像 `gemini-4-argon` 这样的 Gemini 4 模型可以突破单次请求的限制，持续思考和输出，上限是共享的 1M token 上下文窗口（输入、思考和输出 token 合计）。适用于高难度数学、科学、证明，以及长编码或智能体（agentic）任务。
+
+- 单次请求在不流式传输时最多生成 32,768 个 token，流式传输（`streamText`）时最多 65,536 个 token。思考 token 也计入该上限。
+- `maxOutputTokens` 是**跨请求的累计预算**，而不是目标长度。当某个请求达到单请求上限而预算仍有剩余时，提供商会自动携带一个 continuation token 重发同一请求，并把结果合并为一个响应。将 `maxOutputTokens` 设置在单请求上限之上（最高为 1M 减去输入 token）即可启用此行为。如果不设置，调用会在一次请求后结束。
+- 更低的 `maxOutputTokens` 并不会让模型少思考，它只会提前结束响应（可能在给出任何答案之前），而 token 仍会照常计费。请使用 `thinkingConfig.thinkingLevel` 控制模型的思考量。这些模型不支持 `thinkingBudget`。
+- 复杂请求可能运行数分钟。请确保你的 HTTP 客户端允许至少 15 到 20 分钟的读取超时。
+
+**跨请求的接地**（grounding）。当响应被自动续接时，
+`providerMetadata.google.groundingMetadataPerRequest` 会按顺序包含来自
+每个请求的接地元数据。如果某个请求没有返回接地元数据，对应条目为
+`null`。即使最终请求没有返回搜索结果，这样也能保留更早的搜索结果，
+并让引用索引保持在各自原始请求的范围内。既有 `groundingMetadata` 字段的
+行为保持不变；检查被续接的响应时请使用按请求划分的数组。
+
+**跨请求的用量**。每个续接请求都会把提示词加上此前生成的全部输出
+作为输入重发，因此其提示词 token 数包含在它之前生成的所有内容。
+`usage` 是所有请求的总和，与 Google 的计费口径一致（重发的 token 通过隐式
+缓存以折扣价计费）。不要把累加后的输入 token 用于上下文窗口检查或压缩（compaction）：
+它们可能比真实上下文大好几倍。当一个响应跨越多个请求时，
+`providerMetadata.google.initialPromptTokenCount` 保存第一个请求的
+提示词 token 数（google-genai SDK 以
+`initial_prompt_token_count` 暴露同一值）：
+
+```ts
+const result = await generateText({
+  model: google('gemini-4-argon'),
+  prompt,
+  maxOutputTokens: 500_000,
+});
+
+// Billing: summed across all requests
+console.log(result.usage.inputTokens.total);
+
+// Context window: the first request's prompt plus the generated output
+const promptTokens =
+  result.finalStep.providerMetadata?.google?.initialPromptTokenCount ??
+  result.usage.inputTokens.total;
+const contextTokens = promptTokens + (result.usage.outputTokens.total ?? 0);
+```
+
+**预算用尽后的续传**。当累计生成的 token 达到 `maxOutputTokens` 时，
+结束原因为 `length`，提供商会在
+`result.providerMetadata.google.continuationToken` 上返回一个
+continuation token。要继续，请**原样重发原始请求**（相同的提示词、工具和
+设置；不要把部分输出作为消息追加），并将该 token 作为
+`providerOptions.google.continuationToken` 传入，同时把
+`maxOutputTokens` **调高**。以相同的 `maxOutputTokens` 重发会失败，
+因为预算已经用尽。每个响应只包含新生成的内容。
+
+```ts
+import { google } from '@ai-sdk/google';
+import { generateText } from 'ai';
+
+const prompt = 'Prove that sqrt(2) is irrational, in detail.';
+
+const result = await generateText({
+  model: google('gemini-4-argon'),
+  prompt,
+  maxOutputTokens: 128_000,
+});
+
+const continuationToken =
+  result.finalStep.providerMetadata?.google?.continuationToken;
+
+if (result.finishReason === 'length' && typeof continuationToken === 'string') {
+  // The budget was used up. Raise it to keep going.
+  const continued = await generateText({
+    model: google('gemini-4-argon'),
+    prompt,
+    maxOutputTokens: 256_000,
+    providerOptions: { google: { continuationToken } },
+  });
+
+  console.log(result.text + continued.text);
+}
+```
+
+需要注意的事项：
+
+- **流被中途丢弃**。流式部分到达即转发，不会在服务器的检查点之间缓冲，
+  因此请求中途断开的流不会被自动续传。请从头重试请求。
+- **提供商元数据按调用划分**。如果你存储对话历史，
+  请只在最后一次调用结束后，把所有调用的内容合并为一个模型消息。
+  保持思考签名（thought signatures）不变，包括空的尾部文本部分上的签名。
+- **零数据保留**（Zero Data Retention）。续传在 `store: false` 下也能工作，
+  因为状态以加密形式随 token 携带。
+
+#### 通过 Interactions API 进行长解码
+
+通过 [Interactions API](#interactions-api) 使用长解码时，AI SDK 目前要求
+`background: true`。服务端会自行运行每个请求，因此不需要客户端续传，
+`usage` 也涵盖所有请求。请把显式的 `maxOutputTokens` 设置为 65,536 以上，
+并保持 `store` 开启（默认值）。提供商会轮询该交互
+（或对其进行流式传输，连接断开时重连），直到它完成。
+
+```ts
+import { google } from '@ai-sdk/google';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: google.interactions('gemini-4-argon'),
+  prompt: 'Prove that sqrt(2) is irrational, in detail.',
+  maxOutputTokens: 500_000,
+  providerOptions: {
+    google: {
+      background: true,
+      pollingTimeoutMs: 60 * 60 * 1000, // default: 30 minutes
+    },
+  },
+});
+```
+
+AI SDK 尚不支持前台的客户端续传。
+如果不设置 `maxOutputTokens`，非流式调用（`generateText`）
+默认为 32,768 个 token，流式调用（`streamText`）默认为 65,536 个 token。
+达到上限的交互会以 `length` 结束。Vertex AI 的 Interactions API
+不支持长解码。
+
+token 预算同时包含思考和输出 token。若要为非流式调用保留之前
+64K 的预算，请显式设置 `maxOutputTokens: 65_536`。
+
 ### 文件输入
 
 Google 提供商支持文件输入，例如 PDF 文件。
@@ -325,7 +519,7 @@ import { google } from '@ai-sdk/google';
 import { generateText } from 'ai';
 
 const result = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-argon'),
   messages: [
     {
       role: 'user',
@@ -345,26 +539,42 @@ const result = await generateText({
 });
 ```
 
-你也可以直接使用 YouTube URL：
+你也可以直接使用 YouTube URL。可以通过视频文件部分的
+`providerOptions.google` 传入 `videoMetadata`，以裁剪片段或控制帧率。
+内联视频数据和已上传的文件引用同样支持这些元数据。
+元数据支持以下可选字段：
+
+- `startOffset`（string）：开始时间，以秒为单位的时长格式，例如 `'60s'` 或 `'3.5s'`。
+- `endOffset`（string）：结束时间，格式与上面相同。
+- `fps`（number）：每秒帧数，取值范围 `(0, 24]`。默认为 `1`。
 
 ```ts
 import { google } from '@ai-sdk/google';
 import { generateText } from 'ai';
 
 const result = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-argon'),
   messages: [
     {
       role: 'user',
       content: [
         {
           type: 'text',
-          text: 'Summarize this video',
+          text: 'Summarize this part of the video',
         },
         {
           type: 'file',
           data: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
           mediaType: 'video/mp4',
+          providerOptions: {
+            google: {
+              videoMetadata: {
+                startOffset: '60s',
+                endOffset: '600s',
+                fps: 1,
+              },
+            },
+          },
         },
       ],
     },
@@ -380,7 +590,7 @@ const result = await generateText({
   —— 每个请求可以指定一个 YouTube 视频 URL。
 </Note>
 
-关于如何在提示词中使用文件，参见[文件部分](/docs/foundations/prompts#file-parts)。
+关于如何在提示词中使用文件，参见[文件部分](/docs/foundations/prompts#文件部分)。
 
 ### 缓存内容
 
@@ -388,7 +598,7 @@ Google 同时支持显式缓存和隐式缓存，帮助降低重复内容的成�
 
 #### 隐式缓存
 
-Gemini 模型会自动提供缓存成本节省，无需创建显式缓存。当你发送的请求与之前的请求共享相同前缀时，缓存内容可获得 75% 的 token 折扣。
+Gemini 模型会自动提供缓存成本节省，无需创建显式缓存。当你发送的请求与之前的请求共享相同前缀时，缓存的输入 token 可以获得折扣定价。
 
 要通过隐式缓存最大化缓存命中：
 
@@ -407,13 +617,13 @@ const baseContext =
   'You are a cooking assistant with expertise in Italian cuisine. Here are 1000 lasagna recipes for reference...';
 
 const { text: veggieLasagna } = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-argon'),
   prompt: `${baseContext}\n\nWrite a vegetarian lasagna recipe for 4 people.`,
 });
 
 // Second request with same prefix - eligible for cache hit
 const { text: meatLasagna, providerMetadata } = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-argon'),
   prompt: `${baseContext}\n\nWrite a meat lasagna recipe for 12 people.`,
 });
 
@@ -441,7 +651,7 @@ console.log('Cached tokens:', providerMetadata.google);
 
 #### 显式缓存
 
-如需保证成本节省，Gemini 2.5 和 3 系列模型仍可使用显式缓存。参见[模型页面](https://ai.google.dev/gemini-api/docs/models)确认所用模型是否支持缓存：
+如需保证成本节省，Gemini 2.5 和 3 系列模型仍可使用显式缓存。Gemini 4 Argon 仅支持隐式缓存，因此本示例使用 `gemini-3.8-flash`。参见[模型页面](https://ai.google.dev/gemini-api/docs/models)确认所用模型是否支持缓存：
 
 ```ts
 import { google, type GoogleLanguageModelOptions } from '@ai-sdk/google';
@@ -452,7 +662,7 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
 });
 
-const model = 'gemini-3.8-flash';
+const model = 'gemini-4-hydrogen';
 
 // Create a cache with the content you want to reuse
 const cache = await ai.caches.create({
@@ -501,7 +711,7 @@ import { googleTools } from '@ai-sdk/google/internal';
 import { generateText } from 'ai';
 
 const { text, toolCalls, toolResults } = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-argon'),
   tools: { code_execution: google.tools.codeExecution({}) },
   prompt: 'Use python to calculate the 20th fibonacci number.',
 });
@@ -520,7 +730,7 @@ import { GoogleProviderMetadata } from '@ai-sdk/google';
 import { generateText } from 'ai';
 
 const { text, sources, providerMetadata } = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-argon'),
   tools: {
     google_search: google.tools.googleSearch({}),
   },
@@ -627,7 +837,7 @@ const vertex = createGoogleVertex({
 });
 
 const { text, sources, providerMetadata } = await generateText({
-  model: vertex('gemini-3.8-flash'),
+  model: vertex('gemini-4-argon'),
   tools: {
     enterprise_web_search: vertex.tools.enterpriseWebSearch({}),
   },
@@ -650,7 +860,7 @@ import { google } from '@ai-sdk/google';
 import { generateText } from 'ai';
 
 const { text, sources, providerMetadata } = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-argon'),
   tools: {
     file_search: google.tools.fileSearch({
       fileSearchStoreNames: [
@@ -680,9 +890,9 @@ import { google } from '@ai-sdk/google';
 import { generateText } from 'ai';
 
 const { text, sources, providerMetadata } = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-argon'),
   prompt: `Based on the document: https://ai.google.dev/gemini-api/docs/url-context.
-          Answer this question: How many links we can consume in one request?`,
+          Answer this question: How many links can we consume in one request?`,
   tools: {
     url_context: google.tools.urlContext({}),
   },
@@ -695,11 +905,11 @@ const urlContextMetadata = metadata?.urlContextMetadata;
 
 URL 上下文元数据包含关于模型如何使用 URL 上下文生成响应的详细信息。可用字段如下：
 
-- **`urlMetadata`** (`{ retrievedUrl: string; urlRetrievalStatus: string; }[] | null`)
+- **`urlMetadata`** (`{ retrievedUrl: string; urlRetrievalStatus?: string | null; }[] | null`)
   - URL 上下文元数据数组
   - 每个对象包括：
     - **`retrievedUrl`**：上下文的 URL
-    - **`urlRetrievalStatus`**：URL 检索的状态
+    - **`urlRetrievalStatus`**：URL 检索的状态（可选）
 
 响应示例：
 
@@ -758,7 +968,7 @@ import { google } from '@ai-sdk/google';
 import { generateText } from 'ai';
 
 const { text, sources, providerMetadata } = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-argon'),
   prompt: `Based on this context: https://ai-sdk.dev/providers/ai-sdk-providers/google, tell me how to use Gemini with AI SDK.
     Also, provide the latest news about AI SDK V5.`,
   tools: {
@@ -783,7 +993,7 @@ import { GoogleProviderMetadata } from '@ai-sdk/google';
 import { generateText } from 'ai';
 
 const { text, sources, providerMetadata } = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-argon'),
   tools: {
     google_maps: google.tools.googleMaps({}),
   },
@@ -847,7 +1057,7 @@ const vertex = createGoogleVertex({
 });
 
 const { text, sources, providerMetadata } = await generateText({
-  model: vertex('gemini-3.8-flash'),
+  model: vertex('gemini-4-argon'),
   tools: {
     vertex_rag_store: vertex.tools.vertexRagStore({
       ragCorpus:
@@ -955,6 +1165,79 @@ for (const file of result.files) {
   `generateImage()` 函数一起使用。详见 [Gemini 图像模型](#gemini-图像模型)。
 </Note>
 
+#### 图像选项
+
+在支持它们的模型（例如 `gemini-nano-banana-3`）上，`imageConfig` 还接受：
+
+- **background**：`'AUTO' | 'TRANSPARENT' | 'OPAQUE'`。`TRANSPARENT` 返回 RGBA PNG；要求输出为 PNG。
+- **task**：`'UPSCALE' | 'SVG_LAYERING'`。`UPSCALE` 在不改变内容的前提下把输入图像放大到 `imageSize`（只发送图像，不要附文本提示词）。`SVG_LAYERING` 返回分层 SVG（`image/svg+xml`）以及一张展平的 PNG 预览图。
+- **imageSize**：在上述尺寸之外新增 `'8K'`。
+
+```ts
+import { google, type GoogleLanguageModelOptions } from '@ai-sdk/google';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: google('gemini-nano-banana-3'),
+  prompt: 'A brass steampunk compass game icon with crisp silhouette edges.',
+  providerOptions: {
+    google: {
+      responseModalities: ['TEXT', 'IMAGE'],
+      imageConfig: { background: 'TRANSPARENT', imageSize: '2K' },
+    } satisfies GoogleLanguageModelOptions,
+  },
+});
+```
+
+要把编辑限制在蒙版范围内，请将待编辑图像与一张同尺寸的二值 PNG 蒙版作为文件部分发送，并用 `imageMetadata` 标记它们。只有蒙版的白色像素会被修改。
+
+```ts
+import {
+  google,
+  type GoogleFilePartOptions,
+  type GoogleLanguageModelOptions,
+} from '@ai-sdk/google';
+import { generateText } from 'ai';
+import { readFileSync } from 'node:fs';
+
+const result = await generateText({
+  model: google('gemini-nano-banana-3'),
+  messages: [
+    {
+      role: 'user',
+      content: [
+        {
+          type: 'file',
+          data: readFileSync('lounge.png'),
+          mediaType: 'image/png',
+          providerOptions: {
+            google: {
+              imageMetadata: { referenceType: 'BASE_IMAGE' },
+            } satisfies GoogleFilePartOptions,
+          },
+        },
+        {
+          type: 'file',
+          data: readFileSync('lounge-mask.png'),
+          mediaType: 'image/png',
+          providerOptions: {
+            google: {
+              imageMetadata: { referenceType: 'MASK' },
+            } satisfies GoogleFilePartOptions,
+          },
+        },
+        { type: 'text', text: 'Add a pink flamingo floating in the pool.' },
+      ],
+    },
+  ],
+  providerOptions: {
+    google: {
+      responseModalities: ['TEXT', 'IMAGE'],
+    } satisfies GoogleLanguageModelOptions,
+  },
+});
+```
+
 ### 安全评级
 
 安全评级（safety ratings）可以反映模型响应的安全性。
@@ -1019,7 +1302,7 @@ Google Generative AI API 支持 JSON Schema 的一个子集。Google 指出，
 
 ```ts highlight="3,8"
 const { output } = await generateText({
-  model: google('gemini-3.8-flash'),
+  model: google('gemini-4-argon'),
   providerOptions: {
     google: {
       structuredOutputs: false,
@@ -1051,25 +1334,36 @@ const { output } = await generateText({
 
 ### 模型能力
 
-| 模型                                  | 图像输入    | 对象生成          | 工具使用   | 工具流式传输   | Google 搜索  | URL 上下文  |
-| ------------------------------------- | ----------- | ----------------- | ---------- | -------------- | ------------- | ----------- |
-| `gemini-nano-banana-2.1`              | <Check />   | <Cross />         | <Cross />  | <Cross />      | <Check />     | <Cross />   |
-| `gemini-3.8-flash`                    | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-3.7-flash`                    | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-3.6-flash`                    | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-3.5-flash`                    | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-3.5-flash-lite`               | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-3.1-pro-preview`              | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-3.1-flash-image-preview`      | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-3.1-flash-lite-preview`       | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-3-pro-preview`                | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-3-pro-image-preview`          | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-3-flash-preview`              | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-2.5-pro`                      | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-2.5-flash`                    | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-2.5-flash-lite`               | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-2.5-flash-lite-preview-06-17` | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
-| `gemini-2.0-flash`                    | <Check />   | <Check />         | <Check />  | <Check />      | <Check />     | <Check />   |
+使用 `@ai-sdk/google` 中的 `googleModelCapabilities(modelId)` 可以查询某个模型声明的
+能力与提供商选项，按端点分组。
+
+目录中未声明的能力细节会被省略。
+
+{/* model-capabilities:google-language:start */}
+
+| 模型                             | 图像输入    | 对象生成   | 工具使用  | 工具流式传输 | Google 搜索 | URL 上下文 |
+| -------------------------------- | ----------- | ---------- | --------- | ------------ | ----------- | ---------- |
+| `gemini-nano-banana-3`           | <Check />   | <Cross />  | <Cross /> | <Cross />    | <Check />   | <Cross />  |
+| `gemini-nano-banana-2.1`         | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Cross />  |
+| `gemini-4-argon`                 | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-4-carbon`                | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-4-hydrogen`              | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-4-neon`                  | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-3.8-flash`               | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-3.7-flash`               | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-3.6-flash`               | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-3.5-flash`               | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-3.5-flash-lite`          | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-3.1-pro-preview`         | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-3.1-flash-image-preview` | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Cross />  |
+| `gemini-3.1-flash-lite-preview`  | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-3-pro-image-preview`     | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Cross />  |
+| `gemini-3-flash-preview`         | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-2.5-pro`                 | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-2.5-flash`               | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+| `gemini-2.5-flash-lite`          | <Check />   | <Check />  | <Check /> | <Check />    | <Check />   | <Check />  |
+
+{/* model-capabilities:google-language:end */}
 
 <Note>
   上表列出了热门模型。完整可用模型列表请参见 [Google Generative AI
@@ -1099,7 +1393,7 @@ API 即可获得完整工作流，包括轮询、持久化和结果处理。
 import { google } from '@ai-sdk/google';
 import { experimental_startBatch as startBatch } from 'ai';
 
-const model = 'gemini-3.8-flash';
+const model = 'gemini-4-argon';
 
 const batch = await startBatch({
   provider: google,
@@ -1128,6 +1422,8 @@ Google 会向 webhook URL 发送一个精简事件。接收并验证该事件后
 当序列化后的批处理创建请求体小于 20 MB 时，提供商以内联方式发送请求。达到 20 MB 或更大时，会通过 Gemini Files API 上传一个 JSONL 输入文件。
 
 ## 实时模型（Realtime）
+
+对于受信任的[服务器自有连接](/docs/ai-sdk-core/realtime#服务器自有连接)，`getServerWebSocketConfig()` 会使用不受约束的 Gemini Live 端点，并附带已解析的 API 密钥请求头。每个 socket 只需使用一次 `createServerEventParser()`。完成帧的用量会附加在 `response-done` 上；独立送达的用量则通过带有 `rawType: 'usageMetadata'` 和类型化 `usage` 的 `custom` 事件传递，不会推断其与响应的关联。总量永远不会被用来顶替缺失的模态级计数。
 
 <Note type="warning">Realtime 是实验性功能。</Note>
 
@@ -1252,26 +1548,24 @@ const token = await google.experimental_realtime.getToken({
 
 ## 翻译模型
 
-<Note type="warning">语音翻译是实验性功能。</Note>
-
 对于服务端流式翻译，你可以使用
-`.translation()` 工厂方法创建调用
+`.speechTranslation()` 工厂方法创建调用
 [Gemini Live API](https://ai.google.dev/gemini-api/docs/live) 的模型。翻译模型仅支持流式，且需与
-[`experimental_streamTranslate`](/docs/reference/ai-sdk-core/stream-translate)
+[`streamSpeechTranslation`](/docs/reference/ai-sdk-core/stream-speech-translation)
 一起使用。
 
 第一个参数是模型 id，例如 `gemini-3.5-live-translate-preview`。
 
 ```ts
-const model = google.translation('gemini-3.5-live-translate-preview');
+const model = google.speechTranslation('gemini-3.5-live-translate-preview');
 ```
 
 ```ts
-import { experimental_streamTranslate as streamTranslate } from 'ai';
+import { streamSpeechTranslation } from 'ai';
 import { google } from '@ai-sdk/google';
 
-const result = streamTranslate({
-  model: google.translation('gemini-3.5-live-translate-preview'),
+const result = streamSpeechTranslation({
+  model: google.speechTranslation('gemini-3.5-live-translate-preview'),
   audio: audioStream, // ReadableStream<Uint8Array | string>
   inputAudioFormat: { type: 'audio/pcm', rate: 16000 },
   targetLanguage: 'es',
@@ -1314,13 +1608,13 @@ import { google } from '@ai-sdk/google';
 import { generateText } from 'ai';
 
 const { text } = await generateText({
-  model: google.interactions('gemini-3.8-flash'),
+  model: google.interactions('gemini-4-argon'),
   prompt: 'Hello, how are you?',
 });
 ```
 
 `google.interactions(...)` 接受模型 ID 字符串（例如
-`'gemini-3.8-flash'`、`'gemini-3.1-pro-preview'`）、用于使用
+`'gemini-4-argon'`、`'gemini-3.1-pro-preview'`）、用于使用
 Gemini [智能体预设](#智能体预设agent-presets)的 `{ agent: <name> }`，或用于调用
 你在 Google 侧创建的[托管智能体](#托管智能体managed-agents)的 `{ managedAgent: <name> }`。
 返回的模型可以像其他任何 AI SDK 语言模型一样
@@ -1333,6 +1627,30 @@ Gemini [智能体预设](#智能体预设agent-presets)的 `{ agent: <name> }`�
   —— 它们面向不同的
   请求体和 SSE 事件词汇。
 </Note>
+
+### 推理（Reasoning）
+
+使用顶层 `reasoning` 选项配合 `generateText` 或 `streamText`，
+控制支持思考档位的 Interactions 模型的思考深度：
+
+```ts
+import { google } from '@ai-sdk/google';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: google.interactions('gemini-4-hydrogen'),
+  reasoning: 'xhigh',
+  prompt: 'What is AGI?',
+});
+```
+
+提供商会使用模型支持的档位，把 `reasoning` 映射到
+`generation_config.thinking_level`。`xhigh` 仅受 Gemini 4 Hydrogen 和 Gemini 4 Neon 支持。
+不支持的档位会回退（fallback）到受支持的档位并发出兼容性警告；
+`none` 映射到最低的受支持档位。不支持思考档位的模型和智能体调用
+会发出警告并省略该设置。省略 `reasoning` 或将其设为
+`'provider-default'` 会保留 API 默认值。
+显式的 `providerOptions.google.thinkingLevel` 优先级更高。
 
 ### 提供商选项
 
@@ -1348,7 +1666,7 @@ import {
 import { generateText } from 'ai';
 
 await generateText({
-  model: google.interactions('gemini-3.8-flash'),
+  model: google.interactions('gemini-4-argon'),
   prompt: 'What color is the sky in one word?',
   providerOptions: {
     google: {
@@ -1359,6 +1677,12 @@ await generateText({
 ```
 
 以下提供商选项可用（均为可选）：
+
+- **labels** _Record&lt;string, string&gt;_
+
+  随 Interactions 请求顶层 `labels` 字段发送的用户自定义元数据。例如，设置 `{ safety_identifier: 'opaque_user_123' }` 可以附加一个不透明的终端用户标识。其他标签保持原样不变。
+  Vertex AI 的 Interactions 模型也会从 `providerOptions.google` 读取标签，
+  而不是 `providerOptions.googleVertex` 或 `providerOptions.vertex`。
 
 - **previousInteractionId** _string_
 
@@ -1389,10 +1713,13 @@ await generateText({
   每个智能体的配置。目前支持 `{ type: 'dynamic' }` 和
   `{ type: 'deep-research', thinkingSummaries?, visualization?, collaborativePlanning? }`。
 
-- **thinkingLevel** _'minimal' | 'low' | 'medium' | 'high'_
+- **thinkingLevel** _'minimal' | 'low' | 'medium' | 'high' | 'xhigh'_
 
   控制支持思考的模型的推理深度。映射到
   Interactions 请求的 `thinking_level`。
+  设置时会覆盖顶层的 `reasoning` 选项。
+  `xhigh` 档仅受 Gemini 4 Hydrogen 和 Gemini 4 Neon 支持，
+  表示请求该模型的最大推理深度。
 
 - **thinkingSummaries** _'auto' | 'none'_
 
@@ -1524,7 +1851,7 @@ import {
 import { generateText } from 'ai';
 
 const turn1 = await generateText({
-  model: google.interactions('gemini-3.8-flash'),
+  model: google.interactions('gemini-4-argon'),
   prompt: 'What are the three largest cities in Spain?',
 });
 
@@ -1533,7 +1860,7 @@ const interactionId = turn1.providerMetadata?.google?.interactionId as
   | undefined;
 
 const turn2 = await generateText({
-  model: google.interactions('gemini-3.8-flash'),
+  model: google.interactions('gemini-4-argon'),
   prompt: 'What is the most famous landmark in the second one?',
   providerOptions: {
     google: {
@@ -1558,7 +1885,7 @@ const messages: Array<ModelMessage> = [
 ];
 
 const turn1 = await generateText({
-  model: google.interactions('gemini-3.8-flash'),
+  model: google.interactions('gemini-4-argon'),
   messages,
   providerOptions: {
     google: { store: false } satisfies GoogleLanguageModelInteractionsOptions,
@@ -1572,7 +1899,7 @@ messages.push({
 });
 
 const turn2 = await generateText({
-  model: google.interactions('gemini-3.8-flash'),
+  model: google.interactions('gemini-4-argon'),
   messages,
   providerOptions: {
     google: { store: false } satisfies GoogleLanguageModelInteractionsOptions,
@@ -1580,9 +1907,269 @@ const turn2 = await generateText({
 });
 ```
 
+### 对话中途的系统指令
+
+[Interactions API](https://ai.google.dev/gemini-api/docs/mid-conversation-instructions)
+支持在 `gemini-4-carbon`、`gemini-4-neon` 和 `gemini-4-hydrogen` 模型交互中
+添加指令，而不改变已缓存的前缀。
+将一条受信任的系统消息直接放在用户消息之前：
+
+```ts
+import { google } from '@ai-sdk/google';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: google.interactions('gemini-4-hydrogen'),
+  instructions: 'Answer briefly.',
+  allowSystemInMessages: true,
+  messages: [
+    { role: 'user', content: 'Say hello.' },
+    { role: 'assistant', content: 'Hello!' },
+    { role: 'system', content: 'From now on, answer only in Spanish.' },
+    { role: 'user', content: 'Say hello again.' },
+  ],
+});
+```
+
+后续的系统消息会成为 `system_input` 步骤；基线 `instructions` 保持独立。使用 `previousInteractionId` 且只发送新的一轮时，请用 `providerOptions: { google: { systemInput: true } }` 标记系统消息。这些消息选项的类型为 `GoogleInteractionsSystemMessageOptions`。
+
+要更新函数工具，可在同一消息的 Google 提供商选项中设置
+`addedTools: ['escalate']` 和
+`removedTools: ['refund']`。保持所有被引用的函数在 SDK 中
+处于已注册且可用状态。对新引入的工具设置
+`providerOptions.google.omitFromRequestTools: true`
+（用 `GoogleInteractionsToolOptions` 进行类型标注），
+并在后续请求中保持原有的顶层工具列表不变。使用自动工具选择；Google 的
+`tool_choice` 只控制原始工具，而 `toolChoice: 'none'` 会拒绝更新。
+
+更新需要文本或工具变更，且其后要有一条非空的用户消息；
+连续的更新会被合并。此预览功能仅限 `v1beta` 模型
+交互，且只支持函数工具更新。
+
+### 文件切片（File slicing）
+
+Gemini 可以只加载提示词所需的文件部分。文件切片
+支持 PDF、Word（`.docx`、`.dotx`、`.doc`）、PowerPoint（`.pptx`、`.ppt`）、
+Excel（`.xlsx`、`.xls`）、OpenDocument（`.odt`、`.odp`、`.ods`）、音频和
+视频。你可以选择页码、电子表格单元格或时间范围，并选择
+Gemini 接收哪些内容层。Google 会在服务器上对文件切片，
+且只对所选切片的 token 计数和计费。
+
+文件切片适用于 Gemini 3 和 Gemini 4 模型，例如
+`gemini-4-hydrogen`。更旧的模型（如 Gemini 2.5）会忽略这些选项并
+处理整个文件。
+
+在每个文件部分的 `providerOptions.google` 下传入
+`GoogleInteractionsFileOptions`。例如，要查看第 3 至第 7 页：
+
+```ts
+import { google, type GoogleInteractionsFileOptions } from '@ai-sdk/google';
+import { generateText } from 'ai';
+import { readFileSync } from 'node:fs';
+
+const result = await generateText({
+  model: google.interactions('gemini-4-hydrogen'),
+  messages: [
+    {
+      role: 'user',
+      content: [
+        {
+          type: 'file',
+          data: readFileSync('quarterly-report.pdf'),
+          mediaType: 'application/pdf',
+          providerOptions: {
+            google: {
+              resolution: 'high',
+              processing: {
+                type: 'static',
+                pageOptions: {
+                  startPage: 3,
+                  endPage: 7,
+                  contentLayers: ['page_image', 'page_text'],
+                },
+              },
+            } satisfies GoogleInteractionsFileOptions,
+          },
+        },
+        {
+          type: 'text',
+          text: 'Summarize the revenue chart and footnotes on these pages.',
+        },
+      ],
+    },
+  ],
+});
+```
+
+文件部分接受内联字节、base64 数据、已上传的 Files API URL，以及
+`uploadFile` 返回的提供商引用。Office 文件请使用完整的媒体类型，例如
+Word 使用
+`application/vnd.openxmlformats-officedocument.wordprocessingml.document`，
+Excel 使用
+`application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`。
+
+Google 的文件限制适用于整个文件，即使你只选择了切片：
+每个文件 50 MB，每个 PDF 1,000 页，每个 Office 或
+OpenDocument 文件 2,000 页或幻灯片，每个工作表 50,000 个单元格。详情参见 Google 的
+[文档处理指南](https://ai.google.dev/gemini-api/docs/document-processing#technical-details)。
+
+Interactions 选项如下：
+
+- **resolution**：`'low' | 'medium' | 'high'`。为该文件覆盖
+  调用级的 `mediaResolution`。页面图像每页大约使用
+  280、560 或 1,120 个 token，默认为 `'medium'`。
+- **processing**：`'agentic'`、`'static'`，或一个静态配置对象。
+  静态选择对象要求 `type: 'static'`。
+- **processing.pageOptions**：`startPage`、`endPage` 和 `contentLayers`
+  （`'page_text'`、`'page_image'`，或两者）。页码从 1 开始且
+  包含边界。`startPage` 默认为第一页，`endPage` 默认为最后一
+  页。Office 页码遵循文档的渲染版式；
+  PowerPoint 页对应幻灯片。将 Office 页面渲染为图像
+  比提取文本更耗时。建议先用文本，再在需要时渲染选定
+  页面。
+- **processing.spreadsheetOptions**：`sheetIndex`（工作簿中的序号，从 1 开始）、
+  `visibleCells`（A1 单元格或区域，例如 `'B5'` 或 `'A1:C5'`），以及 `contentLayers`
+  （`'data'`、`'formulas'`、`'visual'`）。省略 `sheetIndex` 则包含每个
+  工作表。每个文件部分提供一个选项对象。要读取部分工作表但非全部，
+  请以不同的 `sheetIndex` 重复该文件部分。视觉层
+  会渲染选定的 `visibleCells` 区域，包括图表和格式。
+  不支持仅行的区域（例如 `'1:10'`）。
+- **processing.startOffset / endOffset**：音频/视频的偏移量，单位为秒。
+  提供商会把数字转换为 API 时长字符串；例如，
+  `startOffset: 60` 会变成 `start_offset: '60s'`。
+- **processing.fps**：视频采样率，大于 0 且不超过 24。
+- **processing.contentLayers**：视频层（`'frames'`、`'audio'`、
+  `'transcript'`）。
+
+例如，Excel 选择可以使用：
+
+```ts
+const spreadsheetOptions = {
+  processing: {
+    type: 'static',
+    spreadsheetOptions: {
+      sheetIndex: 3,
+      visibleCells: 'A1:C5',
+      contentLayers: ['data', 'formulas'],
+    },
+  },
+} satisfies GoogleInteractionsFileOptions;
+```
+
+#### 默认文件选择
+
+没有切片选项时，PDF 会以图像和文本包含所有页面。Gemini 4
+模型以页面图像接收 Word、PowerPoint 和 OpenDocument 文档。
+Gemini 3 模型以提取的文本接收 DOCX、DOTX、ODT 和 PPTX 文件，
+以页面图像接收 DOC、PPT 和 ODP 文件。指定文档处理选项
+但不指定内容层时，默认为页面图像。为保持较低的 token 用量，可先以文本方式粗读
+大文档，再在视觉细节重要时渲染选定的页面。
+
+没有切片选项的电子表格会包含所有工作表。Gemini 4 模型
+会收到数据、公式和工作表名称，而 Gemini 3 模型只收到
+XLSX 和 XLS 文件的值。指定电子表格选项时，默认为
+所有工作表、所有单元格，以及数据加公式。`visibleCells` 接受单个
+单元格或 A1 区域，同时也会裁剪视觉层。页码和工作表序号
+从 1 开始；页码边界是包含式的。超出文档的结束页会被收敛，
+而超出文档的起始页会产生空选择。超出
+工作簿的工作表序号会被拒绝。视频默认以每秒一帧的方式
+取帧和音频。
+
+#### GenerateContent 切片选项
+
+对于 `google('gemini-4-hydrogen')`，请改为
+在文件部分传入 `GoogleFilePartOptions`。GenerateContent 使用
+元数据对象和全大写的内容层名称：
+
+| 文件选择       | GenerateContent 选项  | 字段                                                                                                      |
+| -------------- | --------------------- | --------------------------------------------------------------------------------------------------------- |
+| 文档页面       | `documentMetadata`    | `startPage`, `endPage`, `contentLayers: ['PAGE_TEXT', 'PAGE_IMAGE']`                                      |
+| 电子表格单元格 | `spreadsheetMetadata` | `sheetIndex`, `visibleCells`, `contentLayers: ['DATA', 'FORMULAS', 'VISUAL']`                             |
+| 音频片段       | `audioMetadata`       | `startOffset`, `endOffset`（时长字符串）                                                                  |
+| 视频片段       | `videoMetadata`       | `startOffset`, `endOffset`（时长字符串）、`fps`、`contentLayers: ['FRAMES', 'AUDIO', 'TRANSCRIPT']`       |
+
+在同一个文件选项对象上设置 `mediaResolution: { level: 'MEDIA_RESOLUTION_HIGH' }`
+可控制文档、电子表格或视频的渲染。文件
+部分接受 `MEDIA_RESOLUTION_LOW`、`MEDIA_RESOLUTION_MEDIUM` 和
+`MEDIA_RESOLUTION_HIGH`；文档不支持超高分辨率。
+
+```ts
+import { type GoogleFilePartOptions } from '@ai-sdk/google';
+
+const googleFileOptions = {
+  documentMetadata: {
+    startPage: 3,
+    endPage: 7,
+    contentLayers: ['PAGE_TEXT'],
+  },
+} satisfies GoogleFilePartOptions;
+```
+
+将 `googleFileOptions` 用作文件部分的 `providerOptions.google`。这些
+选项在使用 `streamText` 时同样适用。
+
+GenerateContent 切片选项要求 `v1beta` API，Google 提供商
+默认使用 `v1beta`。自定义的 `v1` base URL 会拒绝它们。
+
+#### 从工具返回文件选择
+
+在工具的 `toModelOutput`
+内容中的单个文件部分上使用切片选项，让模型自行决定加载哪些页面、单元格或片段。Gemini
+还会收到文件的页数和工作表名称，因此可以在后续步骤中请求
+其他范围。提供商会把 GenerateContent 选择
+放在 `functionResponse.parts` 内发送。
+
+对于 Interactions，提供商会把每个工具结果作为顶层
+`function_result` 输入块发送，文件位于 `function_result.result` 内。
+这样能保持每个文件与其工具调用及其切片选项的关联。
+
+对于 Interactions，工具可以返回：
+
+```ts
+import { google, type GoogleInteractionsFileOptions } from '@ai-sdk/google';
+import { generateText, isStepCount, tool } from 'ai';
+import { readFileSync } from 'node:fs';
+import { z } from 'zod/v4';
+
+const result = await generateText({
+  model: google.interactions('gemini-4-hydrogen'),
+  prompt: 'Use viewFile to inspect pages 3 through 7 and summarize them.',
+  stopWhen: isStepCount(5),
+  tools: {
+    viewFile: tool({
+      description: 'Read an inclusive page range of the quarterly report.',
+      inputSchema: z.object({
+        startPage: z.number().int().positive(),
+        endPage: z.number().int().positive(),
+      }),
+      execute: async input => input,
+      toModelOutput: ({ output }) => ({
+        type: 'content',
+        value: [
+          {
+            type: 'file',
+            data: { type: 'data', data: readFileSync('quarterly-report.pdf') },
+            mediaType: 'application/pdf',
+            providerOptions: {
+              google: {
+                processing: { type: 'static', pageOptions: output },
+              } satisfies GoogleInteractionsFileOptions,
+            },
+          },
+        ],
+      }),
+    }),
+  },
+});
+```
+
+使用 GenerateContent 时，请在返回文件的
+Google 选项中使用 `documentMetadata: output`，并用 `google(...)` 选择模型。上传的文件
+引用可以在多次工具调用之间复用，避免每次都发送文件字节。
+
 ### 智能体式视频理解
 
-Gemini 3.7 Flash、3.6 Flash 和 3.5 Flash Lite 通过 Interactions API 支持智能体式视频
+Gemini 4 Argon、3.7 Flash、3.6 Flash 和 3.5 Flash Lite 通过 Interactions API 支持智能体式视频
 理解。模型不再以固定帧率采样整个
 视频，而是动态地在时间线上导航，
 加载提示词所需的转写、帧或音频。
@@ -1595,7 +2182,7 @@ import { google, type GoogleInteractionsVideoOptions } from '@ai-sdk/google';
 import { generateText } from 'ai';
 
 const result = await generateText({
-  model: google.interactions('gemini-3.8-flash'),
+  model: google.interactions('gemini-4-argon'),
   messages: [
     {
       role: 'user',
@@ -1682,8 +2269,8 @@ Interactions API 自带内置工具目录。`google.tools.*` 下的提供商定�
 | `google.tools.urlContext`             | `url_context`          | 抓取提示词中引用的 URL。                   |
 | `google.tools.fileSearch`             | `file_search`          | 从 File Search 存储中检索。                |
 | `google.tools.googleMaps`             | `google_maps`          | 面向附近地点查询的地图接地。               |
+| `google.tools.mcpServer`              | `mcp_server`           | 远程 MCP 服务器透传。                      |
 | _提供商工具_ `google.computer_use`    | `computer_use`         | 计算机使用（浏览器环境）。                 |
-| _提供商工具_ `google.mcp_server`      | `mcp_server`           | 远程 MCP 服务器透传。                      |
 | _提供商工具_ `google.retrieval`       | `retrieval`            | Vertex AI Search 检索。                    |
 
 使用 AI SDK `tool(...)`
@@ -1695,7 +2282,7 @@ import { google } from '@ai-sdk/google';
 import { generateText } from 'ai';
 
 const { text, sources } = await generateText({
-  model: google.interactions('gemini-3.8-flash'),
+  model: google.interactions('gemini-4-argon'),
   tools: {
     google_search: google.tools.googleSearch({}),
   },
@@ -1719,9 +2306,31 @@ const weatherTool = tool({
 });
 
 const { text, toolCalls } = await generateText({
-  model: google.interactions('gemini-3.8-flash'),
+  model: google.interactions('gemini-4-argon'),
   tools: { getWeather: weatherTool },
   stopWhen: isStepCount(5),
+  prompt: 'What is the weather in San Francisco right now?',
+});
+```
+
+### 远程 MCP 服务器
+
+`google.tools.mcpServer` 会连接一个远程 MCP（Model Context Protocol）服务器，让模型可以调用其工具。请求头值会同时发送给 Gemini API，并在遥测（telemetry）中脱敏。手工构造（而非通过该工厂构建）的工具定义不会携带提供商的遥测脱敏处理。Google Vertex 的 Interactions 模型使用的工具与 `googleVertex.tools.mcpServer` 相同，参见[远程 MCP 服务器](/providers/ai-sdk-providers/google-vertex#远程-mcp-服务器)。
+
+```ts
+import { google } from '@ai-sdk/google';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: google.interactions('gemini-4-argon'),
+  tools: {
+    mcp_server: google.tools.mcpServer({
+      name: 'local-mcp',
+      url: 'https://example.com/mcp',
+      headers: { Authorization: `Bearer ${process.env.MCP_TOKEN}` },
+      allowedTools: ['getWeather'],
+    }),
+  },
   prompt: 'What is the weather in San Francisco right now?',
 });
 ```
@@ -1850,6 +2459,123 @@ const turn2 = await generateText({
       previousInteractionId: interactionId,
     } satisfies GoogleLanguageModelInteractionsOptions,
   },
+});
+```
+
+#### 透明背景
+
+在支持它的模型（例如 `gemini-nano-banana-3`）上，可以在图像条目上设置 `background`：
+`'transparent'` 返回 RGBA PNG，`'opaque'` 强制使用不透明背景，
+`'auto'`（默认值）则让模型根据提示词和输入图像自行决定。透明背景要求 PNG 输出，
+因此请保持 `mimeType` 未设置，或将其设为 `'image/png'`。在这些模型上，
+图像条目还接受 `imageSize: '8K'`。
+
+```ts
+import {
+  google,
+  type GoogleLanguageModelInteractionsOptions,
+} from '@ai-sdk/google';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: google.interactions('gemini-nano-banana-3'),
+  prompt: 'A brass steampunk compass game icon with crisp silhouette edges.',
+  providerOptions: {
+    google: {
+      responseFormat: [
+        { type: 'image', background: 'transparent', imageSize: '2K' },
+      ],
+    } satisfies GoogleLanguageModelInteractionsOptions,
+  },
+});
+```
+
+#### 放大与分层 SVG
+
+`imageTask` 用于选择图像任务，会作为
+`generation_config.image_config.task` 发送：
+
+- **upscale**：在不改变内容的前提下，把每张输入图像放大到图像条目的 `imageSize`
+  （`'2K'`、`'4K'` 或 `'8K'`），每张输入图像对应一张输出图像。
+  只发送图像，不要附文本提示词，也不要设置 `aspectRatio`。
+- **svg_layering**：返回一个自包含的分层 SVG（`image/svg+xml`），
+  后接一张展平的 PNG 预览图，两者都在 `result.files` 中。
+  它只支持单轮，且不支持工具。
+
+```ts
+import {
+  google,
+  type GoogleLanguageModelInteractionsOptions,
+} from '@ai-sdk/google';
+import { generateText } from 'ai';
+import { readFileSync } from 'node:fs';
+
+const result = await generateText({
+  model: google.interactions('gemini-nano-banana-3'),
+  messages: [
+    {
+      role: 'user',
+      content: [
+        {
+          type: 'file',
+          data: readFileSync('cat.png'),
+          mediaType: 'image/png',
+        },
+      ],
+    },
+  ],
+  providerOptions: {
+    google: {
+      imageTask: 'upscale',
+      responseFormat: [{ type: 'image', imageSize: '4K' }],
+    } satisfies GoogleLanguageModelInteractionsOptions,
+  },
+});
+```
+
+#### 蒙版约束的编辑
+
+将待编辑图像与一张同尺寸的二值 PNG 蒙版作为文件部分发送，
+并在 `GoogleInteractionsFileOptions` 中用 `referenceType` 标记它们：
+待编辑图像用 `'base_image'`，蒙版用 `'mask'`。只有蒙版的白色
+像素会被修改。`referenceType` 只适用于图像部分；在其他
+部分上会被忽略并发出警告。
+
+```ts
+import { google, type GoogleInteractionsFileOptions } from '@ai-sdk/google';
+import { generateText } from 'ai';
+import { readFileSync } from 'node:fs';
+
+const result = await generateText({
+  model: google.interactions('gemini-nano-banana-3'),
+  messages: [
+    {
+      role: 'user',
+      content: [
+        {
+          type: 'file',
+          data: readFileSync('lounge.png'),
+          mediaType: 'image/png',
+          providerOptions: {
+            google: {
+              referenceType: 'base_image',
+            } satisfies GoogleInteractionsFileOptions,
+          },
+        },
+        {
+          type: 'file',
+          data: readFileSync('lounge-mask.png'),
+          mediaType: 'image/png',
+          providerOptions: {
+            google: {
+              referenceType: 'mask',
+            } satisfies GoogleInteractionsFileOptions,
+          },
+        },
+        { type: 'text', text: 'Add a pink flamingo floating in the pool.' },
+      ],
+    },
+  ],
 });
 ```
 
@@ -2018,7 +2744,7 @@ import { google } from '@ai-sdk/google';
 import { streamText } from 'ai';
 
 const result = streamText({
-  model: google.interactions('gemini-3.8-flash'),
+  model: google.interactions('gemini-4-argon'),
   prompt: 'Hello, how are you?',
 });
 
@@ -2238,6 +2964,7 @@ console.log(result.providerMetadata?.google?.groundingMetadata);
 | `gemini-3-pro-image-preview`     | <Check />        | <Check />     | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9                     |
 | `gemini-3.1-flash-image-preview` | <Check />        | <Check />     | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9                     |
 | `gemini-nano-banana-2.1`         | <Check />        | <Check />     | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9, 1:8, 8:1, 1:4, 4:1 |
+| `gemini-nano-banana-3`           | <Check />        | <Check />     | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9, 1:8, 8:1, 1:4, 4:1 |
 
 <Note>
   `gemini-3-pro-image-preview` 支持更多特性，包括最多 14 张
@@ -2280,6 +3007,11 @@ const result = await generateSpeech({
 提供商原样透传这些字节。较旧的模型返回原始 PCM，
 由提供商包装进 WAV 容器。将 `result.audio.uint8Array`
 直接写入磁盘即可，无需再添加 WAV 头。
+
+将 `language` 设置为受支持的 BCP-47 语言代码，例如 `en-US` 或 `de-DE`。
+无论是单说话人还是多说话人请求，提供商都会把显式指定的代码原样
+转发为 `speechConfig.languageCode`。省略 `language` 或将其设为 `'auto'`
+可让 Gemini 从输入文本中自动检测语言。
 
 Gemini 3.8 支持以下 `outputFormat` 取值：
 
@@ -2381,9 +3113,8 @@ const result = await generateSpeech({
 配合 `multiSpeakerVoiceConfig` 且不传 `turns`。
 
 <Note>
-  Gemini TTS 模型不支持 `speed` 或 `language` 选项；传入
-  它们会在 `result.warnings` 中添加一条警告。语言会从输入文本
-  自动检测。
+  Gemini TTS 模型不支持 `speed` 选项；传入它会在
+  `result.warnings` 中添加一条警告。
 </Note>
 
 ### 模型能力
@@ -2396,23 +3127,137 @@ const result = await generateSpeech({
 | `gemini-3.8-flash-tts`         | <Check />     | <Check />              |
 | `gemini-3.8-flash-lite-tts`    | <Check />     | <Check />              |
 
+## 语音转写模型
+
+你可以使用 `.transcription()` 工厂方法创建调用
+[Gemini 语音转写 API](https://ai.google.dev/gemini-api/docs/transcribe)
+的模型。`gemini-3.5-transcribe` 通过
+[`transcribe()`](/docs/reference/ai-sdk-core/transcribe) 转写已录制的音频，
+`gemini-3.5-transcribe-live` 则通过
+[`streamTranscription`](/docs/ai-sdk-core/transcription#流式转写)
+在 [Live API](https://ai.google.dev/gemini-api/docs/live-api/live-transcribe)
+上转写实时音频。
+
+```ts
+import { google } from '@ai-sdk/google';
+import { transcribe } from 'ai';
+import { readFile } from 'node:fs/promises';
+
+const result = await transcribe({
+  model: google.transcription('gemini-3.5-transcribe'),
+  audio: await readFile('audio.mp3'),
+});
+```
+
+以下提供商选项可在 `providerOptions.google` 下使用：
+
+- **languageCodes** _string[]_
+
+  提示音频中可能语言的 BCP-47 语言代码。默认为
+  自动语言检测。
+
+- **customVocabulary** _string[]_
+
+  使识别偏向特定术语的短语。
+
+- **wordTimestamp** _boolean_
+
+  启用词级时间戳。
+
+- **diarization** _boolean_
+
+  启用说话人分离（diarization）。
+
+- **mode** _'VERBATIM' | 'SMART'_
+
+  `VERBATIM`（默认）返回逐字转写稿，包括填充词
+  和口误起头。`SMART` 会移除不流畅之处、应用行内
+  自我更正，并格式化列表、数字和日期。
+
+- **streaming** _object_
+
+  `gemini-3.5-transcribe-live` 实时转写的选项。
+  - **automaticActivityDetection** _object_
+    - **disabled** _boolean_
+
+      禁用服务端语音活动检测，这样整段音频流
+      会被转写为单轮。参见[按住说话（Push-to-talk）](#按住说话push-to-talk)。
+
+### 实时语音转写
+
+```ts
+import { google } from '@ai-sdk/google';
+import { streamTranscription } from 'ai';
+
+const result = streamTranscription({
+  model: google.transcription('gemini-3.5-transcribe-live'),
+  audio: audioStream, // ReadableStream<Uint8Array | string>
+  inputAudioFormat: { type: 'audio/pcm', rate: 16000 },
+});
+
+for await (const part of result.fullStream) {
+  if (part.type === 'transcript-final') {
+    console.log(part.text);
+  }
+}
+
+console.log(await result.text);
+```
+
+输入块包含原始的 16kHz 16 位小端单声道 PCM。字符串包含
+base64 编码的音频。Live API 使用 WebSocket URL 中的 API 密钥
+进行身份验证，因此原生 WebSocket 可以直接工作；请把 API 密钥
+保存在服务端。
+
+默认情况下，服务端语音活动检测会在停顿处把音频切分为片段，
+每段在音频仍在流式传输时作为一个 `transcript-final` 部分发出。
+关闭音频输入后，会在结果结束前转写剩余的语音。如果音频在最后
+一段之后以静音结束，Live API 不会再发送消息，
+结果会在 3 秒宽限期后结束。
+
+### 按住说话（Push-to-talk）
+
+当语音的开始和结束已知时（例如按住说话按钮被按住期间），请禁用自动活动检测。这样整段音频流
+会被转写为单轮：停顿不会将其切分，而且只要音频输入关闭，
+转写就会立即定稿，而与结尾的静音无关。
+
+```ts highlight="5-9"
+const result = streamTranscription({
+  model: google.transcription('gemini-3.5-transcribe-live'),
+  audio: audioStream,
+  inputAudioFormat: { type: 'audio/pcm', rate: 16000 },
+  providerOptions: {
+    google: {
+      streaming: { automaticActivityDetection: { disabled: true } },
+    },
+  },
+});
+```
+
+音频流式传输期间 `transcript-partial` 部分仍会到达，但整段流
+只有一个 `transcript-final` 部分。
+
 ## 决策模型
 
 使用 `google.decisionModel(modelId)` 创建实验性的决策模型。
-它使用 Gemini 结构化输出回答 Choice、Score 和 Boolean 类型的问题。请选择支持结构化输出的模型，
-例如 `gemini-3.5-flash-lite`。
+它会直接调用 Gemini Decisions API 回答 Choice、Score 和 Boolean 类型的问题。
+该端点要求 `v1beta`，且在 Vertex AI 上不可用。
 
 ```ts
 import { google } from '@ai-sdk/google';
 import { experimental_decide } from 'ai';
 
 const { answers } = await experimental_decide({
-  model: google.decisionModel('gemini-3.5-flash-lite'),
+  model: google.decisionModel('gemini-decision-1'),
   state: 'I was charged twice.',
   questions: {
     requestsRefund: {
       type: 'boolean',
       instructions: 'Is the customer requesting money back?',
+      criteria: {
+        true: 'The customer wants a charge refunded.',
+        false: 'The customer only wants information.',
+      },
     },
     department: {
       type: 'choice',
@@ -2420,28 +3265,65 @@ const { answers } = await experimental_decide({
       criteria: { billing: 'Charges and refunds', support: 'Other requests' },
     },
   },
-  providerOptions: {
-    google: { thinkingConfig: { thinkingLevel: 'minimal' } },
-  },
 });
 ```
 
-该工厂会遵循 `createGoogle` 的设置并转发 `providerOptions.google`，
-包括思考配置。思考控制取决于所选模型；
-请使用该模型支持的选项。现有的 Gemini 实现会将
-答案 schema 作为 `generationConfig.responseJsonSchema` 发送。
+Choice 和 Score 答案包含原生的概率分布。Score 是从零开始的有序评分标准（rubric）上按概率加权的位置。Boolean 问题映射到 Google 的 `noul` 类型，答案以 `probability` 暴露其经过校准的 P(true)。在 EAP 期间，该概率介于 `0.01` 和 `0.99` 之间。
+请在应用代码中应用阈值，
+例如 `answers.requestsRefund.probability >= 0.5`。
 
-Choice 标签会原样返回，Score 是有序评分标准内的有限小数位置。适配器会在解析后校验答案的完整性，
-并拒绝被安全拦截、被截断或无效的输出。它会保留用量
-（包括推理 token）、警告、响应数据和提供商元数据。
+置信度（confidence）值位于 `result.providerMetadata.google.confidence`，
+按问题 ID 作为键。Score 的图例位于
+`result.providerMetadata.google.legend`。
+token 用量包含输入 token，输出 token 为零；模态细节
+保留在 `result.providerMetadata.google.usage` 中。被安全拦截的请求
+会产生拒绝（refusal），`experimental_decide` 会将其呈现为
+`Experimental_DecisionRefusalError`。
 
-Choice 和 Score 答案不包含概率分布。Boolean
-答案包含由提示引出的 P(true) 估计值，会校验其为有限值且位于
-`[0, 1]` 区间内。这些估计值不保证经过校准。请在应用代码中应用阈值，
-例如 `answers.requestsRefund.probability >= 0.5`。参见 [Decisions](/docs/ai-sdk-core/decisions)。
+State 可以包含文本、JSON、图像、音频、视频和 PDF。结构化 state、
+`instructions` 和 `criteria` 描述会序列化为文本。每个问题都需要 `instructions`。Choice 问题需要 2–255 个选项；Score 问题
+需要 2–255 个非空的档位描述。问题 ID 只能包含 1–64 个 ASCII
+字母、数字、下划线或连字符。Choice 选项 ID 只能包含 1–128
+个字符，且不能有前导或尾随空白。Google 会按字母顺序对 Choice ID 排序，
+并在概率完全相同时按该顺序打破平局。
+
+该工厂会遵循 `createGoogle` 的设置，包括 API 密钥、base URL、
+请求头和自定义 fetch 实现。诸如
+`maxOutputTokens`、`reasoning` 和 `providerOptions.google.thinkingConfig` 之类的
+生成选项不受支持，会产生警告。Decisions 不使用结构化输出，
+也不会回退到 `generateContent`。已弃用的 `evaluationModel` 工厂和
+`doEvaluate` 方法仍是原生实现的别名。
 
 决策模型也可以通过 `customProvider` 别名或
 `createProviderRegistry().decisionModel('provider:model')` 访问。直接的字符串 ID
 默认使用 Gateway，或使用显式配置的、带有
 `decisionModel` 方法的默认提供商。参见
 [模型别名与注册表](/docs/ai-sdk-core/decisions#模型别名与注册表)。
+
+## 抽取模型
+
+使用 `google.extractionModel(modelId)` 创建实验性的抽取（extraction）模型。
+它包装一个 Google 语言模型，利用 Gemini API 的结构化输出
+在单次调用中抽取带类型的字段。
+
+```ts
+import { google } from '@ai-sdk/google';
+import { experimental_extract } from 'ai';
+
+const { answers } = await experimental_extract({
+  model: google.extractionModel('gemini-4-hydrogen'),
+  referenceDate: '2026-11-11',
+  state: 'Invoice INV-2041. Total due $1,250.00 by March 3.',
+  fields: {
+    invoiceNumber: { type: 'text', instructions: 'The invoice number' },
+    total: { type: 'number', instructions: 'Total due', decimals: 2 },
+    dueDate: { type: 'date', instructions: 'Payment due date' },
+  },
+});
+```
+
+适配器支持所有字段类型，并在 state 中没有某个字段的值时返回 `null`。它不会返回 `pNull`、`confidence`、`guess` 或
+`source`，因为提示驱动的模型无法给出经过校准的估计或精确的
+偏移量。图像和 PDF 文件会传给语言模型，该模型必须
+支持它们。适配器默认请求 `reasoning: 'none'`，并转发
+`providerOptions.google`。参见[抽取](/docs/ai-sdk-core/extractions)。

@@ -11,3 +11,16 @@ description: 了解如何使用 AI SDK 适配器。
 
 - [LangChain](/providers/adapters/langchain)
 - [LlamaIndex](/providers/adapters/llamaindex)
+
+## 社区适配器
+
+以下适配器由社区构建和维护：
+
+- [Mastra](https://mastra.ai/integrations/agentic-ui/ai-sdk-ui) - `@mastra/ai-sdk` 包以 AI SDK UI 消息流的格式流式传输 [Mastra](https://mastra.ai/) 智能体、工作流与智能体网络，因此可以配合 `useChat` 及其他 AI SDK UI Hook 使用。
+- [assistant-ui](https://www.assistant-ui.com/docs/runtimes/ai-sdk/v7) - `@assistant-ui/ai-sdk` 包将 AI SDK 聊天连接到 [assistant-ui](https://www.assistant-ui.com/) 聊天组件，支持前端工具、附件与多步智能体。
+- [ai-effect](https://ai-effect.fdarian.com/) - 将 `generateText`、`streamText`、`tool`、`ToolLoopAgent` 等 AI SDK 函数包装为返回 [Effect](https://effect.website/) 值的形式，提供类型化错误、基于 Effect 的回调、UI 消息流与追踪（tracing）。
+- [ai-sdk-azure-durable-task](/docs/agents/azure-durable-task) - 通过 `DurableChatTransport` 将 `useChat` 连接到 Azure Durable Task Scheduler 上持久的 `ToolLoopAgent` 执行，支持持久化的审批与可恢复的流。worker 与客户端的配置请参阅 [Next.js cookbook](/cookbook/guides/durable-agent-dts)。
+
+<Note>
+  你有一个将 AI SDK 与其他库集成的开源适配器？欢迎[提交 pull request](https://github.com/vercel/ai/pulls)，把它加入这个列表。
+</Note>

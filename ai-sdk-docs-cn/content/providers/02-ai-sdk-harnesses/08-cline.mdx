@@ -160,6 +160,14 @@ const sandboxSession = await createVercelNetworkSandboxSession({
 Cline 支持在 `permissionMode` 为 `allow-reads` 或 `allow-edits` 时的内置工具审批请求、通过
 `activeTools`/`inactiveTools` 进行的原生内置工具过滤，以及由宿主执行的 AI SDK 工具审批。
 
+在 `allow-edits` 模式下，会话工作目录中触及 `.agents/skills`、`.cline` 或
+`.clinerules` 的 `write` 与 `edit` 调用仍然需要宿主审批。这些路径保存着可能影响后续
+会话中智能体行为的规则、配置与技能。当一个路径本身是受保护路径、位于某个受保护路径
+之内，或是某个受保护路径的父目录时，即视为命中。符号链接（symlink）会双向解析：通过
+指向受保护路径的别名（alias）进行的写入会命中，对受保护目录内符号链接目标进行的写入
+同样命中。只要受保护路径存在，对硬链接（hard link）文件的写入也需要审批。该检查在
+每次写入时会额外运行一条沙箱命令。无法解析的路径一律需要审批。
+
 ## 技能
 
 Harness 提供的技能（skill）会写入沙箱 HOME
@@ -169,8 +177,10 @@ Harness 提供的技能（skill）会写入沙箱 HOME
 ## 会话生命周期
 
 对话状态保存在宿主进程运行时中。在 `detach`/`stop` 时，
-适配器会把对话历史持久化到沙箱工作区
-（会话工作目录下的 `.cline-harness/history.json`），因此调用方重新挂载沙箱后，未来的进程可以恢复该会话。由于运行时驻留在宿主上，被挂起的回合会基于持久化的历史以重跑续传（rerun-continue）的方式恢复，而不是无损地重新附着（与
+适配器会把对话历史持久化到
+`$HOME/.ai-sdk-harness/.agent-runs/<encoded-sessionId>/cline/history.json`，其中
+`$HOME` 属于沙箱。该文件位于 `sessionWorkDir` 之外，调用方重新挂载沙箱并提供已保存的
+生命周期状态后，未来的进程即可恢复该会话。由于运行时驻留在宿主上，被挂起的回合会基于持久化的历史以重跑续传（rerun-continue）的方式恢复，而不是无损地重新附着（与
 [Pi 适配器](/providers/ai-sdk-harnesses/pi)的取舍相同）。
 
 独立 Cline 运行时不支持手动压缩（`doCompact`），会抛出 `HarnessCapabilityUnsupportedError`。

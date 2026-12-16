@@ -59,6 +59,13 @@ for await (const item of getBatchResults({ provider: anthropic, batch })) {
         '批处理中各请求提供的客户端定义工具。用于校验和规范化返回的工具调用；execute 函数绝不会被调用。',
     },
     {
+      name: 'output',
+      type: 'Output',
+      isOptional: true,
+      description:
+        '批处理中各请求提供的输出（output）规范。设置后，每个成功条目的文本都会被解析并校验。条目要么有 `output`，要么有 `outputError`；解析失败不会使条目失败。',
+    },
+    {
       name: 'providerOptions',
       type: 'ProviderOptions',
       isOptional: true,

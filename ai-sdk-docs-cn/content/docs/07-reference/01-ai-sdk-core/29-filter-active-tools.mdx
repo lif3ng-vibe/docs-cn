@@ -5,8 +5,6 @@ description: 将工具集过滤为当前活跃的工具（API 参考）
 
 # `filterActiveTools()`
 
-<Note type="warning">`filterActiveTools` 是一个实验性特性。</Note>
-
 `filterActiveTools` 会将工具集过滤为仅包含 `activeTools` 中列出的字符串工具名。
 如果 `activeTools` 为 `undefined`，则返回原始工具集。
 如果 `tools` 为 `undefined`，则返回 `undefined`。
@@ -14,7 +12,7 @@ description: 将工具集过滤为当前活跃的工具（API 参考）
 `filterActiveTools` 可用于限制在某个特定步骤中发送给模型的工具。
 
 ```ts
-import { experimental_filterActiveTools as filterActiveTools, tool } from 'ai';
+import { filterActiveTools, tool } from 'ai';
 import { z } from 'zod';
 
 const tools = {
@@ -38,10 +36,7 @@ const filteredTools = filterActiveTools({
 
 ## 导入
 
-<Snippet
-  text={`import { experimental_filterActiveTools as filterActiveTools } from "ai"`}
-  prompt={false}
-/>
+<Snippet text={`import { filterActiveTools } from "ai"`} prompt={false} />
 
 ## API 签名
 

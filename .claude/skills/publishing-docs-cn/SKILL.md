@@ -25,7 +25,7 @@ description: Use when the user asks to 汉化并部署 a documentation site, 收
 
 ## CI 模式协议
 
-env 注入参数：`UPSTREAM_REPO`（上游 git 仓库，**可空=闭源站镜像汉化**）、`DOCS_URL`、`SITE_MODE`（`mirror`=在线文档站镜像/翻译，缺省；`from-md`=上游仅仓库 Markdown，走「自建模式」节）、`SLUG`（可空，workflow 从仓库名/域名自动推导）、`SUBDIR`（monorepo 子目录，可空）、`SCOPE`（范围裁剪，可空）、`GLOSSARY_NOTES`（可空）、`DEPLOY_MODE`（auto=自动合 master 上线 / review=建 PR 等人工，缺省 auto）、`ISSUE_NUMBER`、`RESUME`（1=续跑，0=全新）。
+env 注入参数：`UPSTREAM_REPO`（上游 git 仓库，**可空=闭源站镜像汉化**）、`DOCS_URL`、`SITE_MODE`（`mirror`=在线文档站镜像/翻译，缺省；`from-md`=上游仅仓库 Markdown，走「自建模式」节；`design`=已译 Markdown 站出设计稿自建并行站，走「设计稿模式」节）、`SLUG`（可空，workflow 从仓库名/域名自动推导；design 模式为派生的 `<源站 slug>-site`）、`SOURCE_SLUG`/`SOURCE_DIR`（仅 design：源站 slug 与其中文站目录）、`DESIGN_NOTES`（仅 design：设计倾向补充，可空）、`SUBDIR`（monorepo 子目录，可空）、`SCOPE`（范围裁剪，可空）、`GLOSSARY_NOTES`（可空）、`DEPLOY_MODE`（auto=自动合 master 上线 / review=建 PR 等人工，缺省 auto）、`ISSUE_NUMBER`、`RESUME`（1=续跑，0=全新）。
 
 ### 状态契约（STATUS 文件）
 
@@ -82,6 +82,16 @@ push 一律用 checkout 预配的 origin 凭据（`DOCS_CN_PAT`，fine-grained P
 5. **设计回帖 + paused**：**先 checkpoint push**（截图随分支提交，用户看不到未推送的图）再回帖：三方向各一段（理念/字体/配色/布局要点，注明技术栈与可实现性）+ `<img src="https://raw.githubusercontent.com/<owner>/<repo>/translate/$SLUG/<path>" width="480">` 内嵌（或 `<details>` 折叠大图）+ 指引「回复 `/reply 选 A/B/C`（可带修改意见）」→ needs-input label → STATUS=`paused:needs-input` → 正常退出
 6. **确认后续跑**（新 run，RESUME=1）：线程里 `/reply 选 X` = 指令。按选定方向建站：md 全量翻译入站（阶段 A 常规 + 锚点映射）→ 主题层按选定设计定制（Starlight 控制在 theme CSS 变量/字体/首页布局与 config，**不 fork 框架**，改动量以 mockup 可还原为准）→ 阶段 B/C 照旧 → done
 7. **compare 登记**：自建站上游无线上站可配对，锚点表按 gstack 先例（CI 上线后本地生成），登记步回帖说明留待本地即可，不算死局
+
+### 设计稿模式（design：已译 Markdown 站出设计稿，自建并行站）
+
+面向 hub 里**已翻译完成、上游只有仓库 Markdown 没有文档站**、当前以默认 Starlight 自建的那批站（sites.json `meta.upstreamDocs=md`，见 design-site 表单下拉）。与自建模式的区别：**译文已在 `./${SOURCE_DIR}/`，不翻译、不 clone 上游**，只补设计。并行站 slug 为派生的 `${SLUG}`（`<源站 slug>-site`），目录/分支/sites.json/部署路径全由它派生，因此整条翻译管线零改动复用。首轮 run 内先做 1-2 再 paused 等设计确认：
+
+1. **读源站**：遍历 `./${SOURCE_DIR}/` 的中文内容与目录结构（页面数/层级/代码块与表格密度/图片），作为 mockup 的真实素材；该目录全程只读
+2. **impeccable 设计稿（2-3 个方向）**：口径同自建模式第 4 步（Read mode、单文件 HTML mockup 含首页 hero + 文档页、**用源站真实中文内容**渲染、Playwright 截图存 `./${SLUG}-docs-cn/.translation-state/design-drafts/`）；`DESIGN_NOTES` 有值时作为方向约束。**先 checkpoint push 再回帖**（三方向各一段 + raw 内嵌截图 + 指引 `/reply 选 A/B/C`）→ needs-input label → STATUS=`paused:needs-input` → 正常退出
+3. **确认后续跑**（RESUME=1，`/reply 选 X` = 指令）：在 `./${SLUG}-docs-cn/` 按 Starlight 标准变体建站——**内容直接复用源站中文 md**（原样搬运，不重译、不改写；站内链接改写为本站路径，**页面路径与源站保持一致**便于两站对照）→ 主题层按选定设计定制（theme CSS 变量/字体/首页布局与 config，**不 fork 框架**）→ 阶段 B 带 base 构建演练 → 阶段 C 五处同步（sites.json 条目 `name` 带「设计版」、`desc` 注明与源站并行对照、`orig`/`repo`/`tags` 沿用源站条目；deploy-pages.yml 加构建段）→ done
+4. **compare 登记跳过**：并行站是试用期变体，workflow 在 design 模式下不进对照登记步；用户决定保留后另行登记（`workflow_dispatch mode=compare`）
+5. **源站不动是红线**：任何改动落到 `./${SOURCE_DIR}/` 即违约——并行期间两站同时部署供对照，是否只保留设计版由用户在 issue 里另行决定（届时另开 sync/手动清理，不在本模式范围）
 
 ### 收尾
 

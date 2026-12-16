@@ -1,7 +1,9 @@
 ByteDance | ByteDance | bytedance
 ByteDance Provider | ByteDance 提供商 | bytedance-提供商
-Setup | 安装 | 安装
+Using AI Gateway | 使用 AI Gateway | 使用-ai-gateway
+Using `@ai-sdk/bytedance` | 使用 `@ai-sdk/bytedance` | 使用-ai-sdkbytedance
 Provider Instance | 提供商实例 | 提供商实例
+Model Capabilities | 模型能力 | 模型能力
 Image Models | 图像模型 | 图像模型
 Text-to-Image | 文生图 | 文生图
 Image Editing | 图像编辑 | 图像编辑
@@ -22,3 +24,4 @@ Image Input Options | 图像输入选项 | 图像输入选项
 Media Reference Options | 媒体参考选项 | 媒体参考选项
 Polling Options | 轮询选项 | 轮询选项
 Video Model Capabilities | 视频模型能力 | 视频模型能力
+Provider Option Reference | 提供商选项参考 | 提供商选项参考

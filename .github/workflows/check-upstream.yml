@@ -45,6 +45,7 @@ on:
           - handy
           - worktrunk
           - gstack
+          - gstack-site
           - agent-desktop
           - agent-browser
           - astryx

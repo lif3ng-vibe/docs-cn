@@ -258,6 +258,75 @@ MongoDB 记忆可与任何 AI SDK 模型和嵌入提供商配合使用，除 Mon
 
 **何时使用记忆提供商**：当你想要记忆能力、又不想自行搭建任何存储基础设施时，这些提供商非常合适。代价是提供商掌控记忆行为，你对存了什么内容、如何检索的能见度较低。你还会引入对外部服务的依赖。
 
+### Redis Agent Memory
+
+[Redis Agent Memory](https://redis.io/agent-memory/) 是一个托管记忆层，将会话历史与长期记忆结合在一起。[`@redis/vercel-ai-sdk`](https://www.npmjs.com/package/@redis/vercel-ai-sdk) 包会包装一个你已配置好的模型，在每次调用之前恢复用户会话并召回相关长期记忆，并在对话结束后加以记录。模型本身不需要记忆工具。对于应当自行管理记忆的智能体（agent），它也暴露了记忆工具。
+
+```bash
+pnpm add @redis/vercel-ai-sdk
+```
+
+```ts
+import { anthropic } from '@ai-sdk/anthropic';
+import { createRedisAgentMemory } from '@redis/vercel-ai-sdk';
+import { ToolLoopAgent } from 'ai';
+
+// Create the memory factory once at module/server level
+const memory = createRedisAgentMemory({
+  serverUrl: process.env.AGENT_MEMORY_URL,
+  storeId: process.env.AGENT_MEMORY_STORE_ID,
+  apiKey: process.env.AGENT_MEMORY_API_KEY,
+  model: anthropic('claude-sonnet-4-5'),
+});
+
+// Create a new memory model for each request, scoped to a user and session
+const agent = new ToolLoopAgent({
+  model: memory.model({
+    scope: { userId: 'user-123', sessionId: 'session-456' },
+    assistantId: 'assistant',
+  }),
+});
+
+const result = await agent.generate({
+  prompt: 'Remember that my favorite editor is Neovim',
+});
+```
+
+召回的记忆与恢复的历史会作为有界的、不受信任的上下文注入，同时用户消息和每个产生文本的步骤都会被记录。如果你的应用已经自行管理对话历史、只需要长期召回能力，可以设置 `historyMode: 'application'`。
+
+若要让模型自行管理记忆，改为将 `memory.tools({ scope })` 作为 `tools` 传入即可。这会为模型提供 `search_memories`、`create_memories` 等操作。
+
+该包要求 AI SDK 7。它接受已配置的模型对象，而不是模型名称字符串。写入是尽力而为（best effort）的，因此请使用与已认证用户绑定的抗碰撞会话 ID，并对同一会话的请求进行串行化处理。
+
+完整的安装与配置请参阅 [Redis Agent Memory 提供商文档](/providers/community-providers/redis-agent-memory)。
+
+### Upstash AgentKit
+
+[Upstash AgentKit](https://upstash.com/docs/redis/sdks/agentkit/ai-sdk) 将长期记忆存储在 Upstash Redis 中。[`@upstash/agentkit-ai-sdk`](https://www.npmjs.com/package/@upstash/agentkit-ai-sdk) 包提供 `recall_memory` 与 `save_memory` 工具，由模型决定保存什么内容、何时查询。召回基于 Upstash Redis Search 运行，因此你不需要单独的向量数据库。
+
+```bash
+pnpm add @upstash/agentkit-ai-sdk
+```
+
+```ts
+__PROVIDER_IMPORT__;
+import { createMemoryTools } from '@upstash/agentkit-ai-sdk';
+import { ToolLoopAgent } from 'ai';
+
+const agent = new ToolLoopAgent({
+  model: __MODEL__,
+  tools: createMemoryTools({ userId: 'user-123' }),
+});
+
+const result = await agent.generate({
+  prompt: 'Remember that my favorite editor is Neovim',
+});
+```
+
+这些工具默认从环境变量读取 `UPSTASH_REDIS_REST_URL` 和 `UPSTASH_REDIS_REST_TOKEN`。`userId` 是唯一的租户边界，因此应取自你已认证的会话。在多用户应用中，请在请求处理器内调用 `createMemoryTools`，确保每个请求使用正确的用户。该包要求 AI SDK 7，可与任何 AI SDK 提供商配合使用。
+
+完整的安装与配置请参阅 [Upstash AgentKit 提供商文档](/providers/community-providers/upstash-agentkit)。其中还涵盖聊天历史、面向 RAG 的搜索工具、速率限制和工具缓存。
+
 ## 自定义工具
 
 从头构建自己的记忆工具是最灵活的方式。你可以完全控制存储格式、接口和检索逻辑。这需要最多的前期投入，但让你完全掌控记忆的工作方式，没有提供商锁定，也没有外部依赖。

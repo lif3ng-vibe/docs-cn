@@ -8,4 +8,5 @@ Structured Output | 结构化输出 | 结构化输出
 Authentication | 身份验证 | 身份验证
 Sandbox | 沙箱 | 沙箱
 Built-in Tools | 内置工具 | 内置工具
+Built-in Tool Filtering | 内置工具过滤 | 内置工具过滤
 Related | 相关内容 | 相关内容

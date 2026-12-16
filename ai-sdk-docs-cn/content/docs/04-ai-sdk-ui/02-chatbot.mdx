@@ -354,6 +354,65 @@ React 和 Vue 应用可以使用 `throttle` 选项对响应式消息更新进行
   </Tab>
 </Tabs>
 
+### 消息排队
+
+<Note>消息排队是实验性（experimental）功能。</Note>
+
+默认情况下，在响应进行期间输入框会被禁用。通过 `experimental_queue`，用户可以继续输入：在响应进行期间发送的消息会先在 `experimental_queuedMessages` 中等待，并在每次响应结束后逐条发送。
+
+
+```tsx filename="page.tsx"
+const {
+  messages,
+  experimental_queuedMessages,
+  sendMessage,
+  experimental_removeQueuedMessage,
+  experimental_sendQueuedMessageNow,
+} = useChat({
+  experimental_queue: true,
+});
+
+return (
+  <>
+    {/* messages */}
+
+    {experimental_queuedMessages.map(message => (
+      <div key={message.id}>
+        {message.parts.map(part => (part.type === 'text' ? part.text : ''))}
+        <button onClick={() => experimental_sendQueuedMessageNow(message.id)}>
+          Send now
+        </button>
+        <button onClick={() => experimental_removeQueuedMessage(message.id)}>
+          Remove
+        </button>
+      </div>
+    ))}
+
+    <form
+      onSubmit={e => {
+        e.preventDefault();
+        sendMessage({ text: input });
+        setInput('');
+      }}
+    >
+      {/* the input stays enabled while a response is in progress */}
+      <input value={input} onChange={e => setInput(e.target.value)} />
+    </form>
+  </>
+);
+```
+
+- 排队的消息按其发送的顺序依次发出，新消息绝不会插队。
+- 当助手在等待用户时（例如等待需要审批的工具调用或客户端工具结果），队列同样会等待，并在结果添加后继续。`sendAutomaticallyWhen` 触发的自动后续消息会优先发送。
+- 已答复的审批总是会在下一条排队消息之前到达模型。如果没有设置 `sendAutomaticallyWhen`，它会在发送下一条消息时一并发出。
+- 停止、发生错误或响应被中断都会使队列暂停；当发送下一条消息或调用 `experimental_sendQueuedMessageNow` 时，队列会恢复。
+- 编辑消息或重新生成会停止正在进行的响应并清空队列，因为排队消息是在将被变更的那段对话之后发送的。
+- 要编辑某条排队消息，请先移除它，再发送新文本；新消息会被添加到队列末尾。
+- `sendMessage` 在消息进入队列后即告完成（resolve）。可以使用 `experimental_queuedMessages` 查看它所处的位置。
+- 队列保存在聊天的内存中，因此不会被保存，重新加载后会丢失。
+
+如果你想把消息加入到正在进行的响应中，而不是等待它完成，可以在服务端使用[引导（steering）](/docs/agents/loop-control#引导steering)。
+
 ## 事件回调
 
 `useChat` 提供可选的事件回调，可用于处理聊天机器人生命周期的不同阶段：
@@ -770,10 +829,12 @@ export default function Chat() {
 
 ### 错误消息
 
-出于安全考虑，错误消息默认是被遮蔽的。
+出于安全考虑，流错误（stream error）的错误消息默认是被遮蔽的。
 默认错误消息为 "An error occurred."
 
-标记为 `providerExecuted: true` 的工具执行错误是个例外。它们会绕过 UI 流的 `onError` 回调：字符串原样转发，其他错误值则用 `JSON.stringify` 序列化。这样可以在聊天历史被转换回模型消息时保留提供商的错误码，也同样适用于来自 harness 运行时的错误消息。流错误与无效工具调用仍然使用 `onError`，即使对提供商执行的工具也是如此。不要依赖该回调在错误到达客户端之前脱敏提供商执行的工具执行错误。
+失败的工具调用是个例外。客户端会收到与模型相同的错误文本，因为 UI 消息会在下一次请求时回传给模型。关于如何避免细节进入这段文本，以及如何用 `redactToolErrors` 遮蔽它，请参阅工具使用指南中的[错误](/docs/ai-sdk-ui/chatbot-tool-usage#错误)。
+
+标记为 `providerExecuted: true` 的工具执行错误总是会绕过 UI 流的 `onError` 回调：字符串原样转发，其他错误值则用 `JSON.stringify` 序列化。这样可以在聊天历史被转换回模型消息时保留提供商的错误码，也同样适用于来自 harness 运行时的错误消息。不要依赖该回调在错误到达客户端之前脱敏提供商执行的工具执行错误。
 
 你可以通过提供 `onError` 函数来转发错误消息或发送自己的错误消息：
 
@@ -809,7 +870,7 @@ export async function POST(req: Request) {
         }
 
         if (error instanceof Error) {
-          return error.message;
+          return error.toString();
         }
 
         return JSON.stringify(error);
@@ -818,6 +879,8 @@ export async function POST(req: Request) {
   });
 }
 ```
+
+自定义的 `onError` 同样会处理失败的工具调用，除非你把 `redactToolErrors` 设为 `false`。这个函数返回的错误文本与模型在工具调用失败时收到的一致。如果两者不同，存储的消息将不再与模型收到的内容匹配。请参阅[工具错误文本与消息历史](/docs/ai-sdk-ui/chatbot-tool-usage#工具错误文本与消息历史)。
 
 ### 用量信息
 
@@ -1134,7 +1197,7 @@ messages.map(message => (
 
 <Note>
   目前，只有 `image/*` 和 `text/*` 内容类型会被自动转换为[多模态内容
-  部分](/docs/foundations/prompts#file-parts)。其他内容类型需要手动处理。
+  部分](/docs/foundations/prompts#文件部分)。其他内容类型需要手动处理。
 </Note>
 
 
@@ -1220,6 +1283,10 @@ export default function Page() {
 ### 文件对象
 
 你也可以将文件作为对象随消息一起发送。这对于发送预先上传的文件或 data URL 很有用。
+
+<Note type="warning">
+  从客户端接收的附件 URL 属于不可信输入，即使它们来自已通过身份验证的用户。如果服务器在 Node.js 上下载这些 URL，请在 `streamText` 上通过 `experimental_download: createDownload({fetch})` 传入一个 `guarded-fetch` transport。请参阅[安全 URL 获取](/docs/advanced/secure-url-fetching#核心文件下载)。
+</Note>
 
 
 ```tsx filename="app/page.tsx"

@@ -1,17 +1,57 @@
 ---
 title: Deepgram
-description: 了解如何在 AI SDK 中使用 Deepgram 提供商。
+description: 了解如何设置 Deepgram 提供商并检查 AI Gateway 可用性。
 ---
 
 # Deepgram 提供商
 
-[Deepgram](https://deepgram.com/) 提供商为 Deepgram 语音转写与语音生成 API 提供语言模型支持。
+[Deepgram](https://deepgram.com/) 提供商为 Deepgram 语音转写与语音生成 API 提供语言模型支持。Deepgram 模型目前无法通过 [AI Gateway](https://vercel.com/ai-gateway/models) 使用，因此开篇示例直接使用 `@ai-sdk/deepgram`。支持的替代方案请参见下文的[使用 AI Gateway](#使用-ai-gateway)。
 
-## 安装
+```ts
+import { generateSpeech } from 'ai';
+import { deepgram } from '@ai-sdk/deepgram';
+import { writeFile } from 'node:fs/promises';
 
-Deepgram 提供商包含在 `@ai-sdk/deepgram` 模块中，可以通过以下方式安装：
+const { audio } = await generateSpeech({
+  model: deepgram.speech('aura-2'),
+  text: 'Hello, world!',
+  outputFormat: 'mp3',
+  voice: 'thalia',
+  language: 'en',
+});
 
-<InstallPackages packages="@ai-sdk/deepgram" />
+await writeFile('speech.mp3', audio.uint8Array);
+```
+
+## 使用 AI Gateway
+
+当前的 [AI Gateway 模型目录](https://vercel.com/ai-gateway/models)尚未收录 Deepgram 模型。本页介绍的 API 请使用 `@ai-sdk/deepgram`。要通过 Gateway 使用其他语音模型，请安装 `ai` 并配置 Gateway API key：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API key](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署也可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。支持的模型与 API 请参见 [Gateway 文档](/providers/ai-sdk-providers/ai-gateway)。
+
+## 使用 `@ai-sdk/deepgram`
+
+要直接访问 Deepgram，请安装 `ai` 和 `@ai-sdk/deepgram`：
+
+<InstallPackages packages="ai @ai-sdk/deepgram" />
+
+在 `DEEPGRAM_API_KEY` 环境变量中设置你的 Deepgram API 凭证：
+
+```bash
+export DEEPGRAM_API_KEY=your_api_key_here
+```
+
+<Note>
+  以下各节介绍直接的 `@ai-sdk/deepgram` 提供商，包括其模型工厂和设置。Gateway 侧的模型与功能可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -34,7 +74,9 @@ const deepgram = createDeepgram({
 
 你可以使用以下可选设置来自定义 Deepgram 提供商实例：
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  传入同步或异步回调，在每个请求之前解析密钥。回调负责凭证的缓存与刷新。
 
   通过 `Authorization` 请求头发送的 API 密钥。默认取 `DEEPGRAM_API_KEY` 环境变量。
 
@@ -46,11 +88,15 @@ const deepgram = createDeepgram({
 
   自定义 [fetch](https://developer.mozilla.org/en-US/docs/Web/API/fetch) 实现。默认使用全局 `fetch` 函数。可以把它当作中间件拦截请求，或用于测试等场景提供自定义 fetch 实现。
 
+- **webSocket** _WebSocketConstructor_
+
+  用于流式转写和流式语音的自定义 WebSocket 实现。默认为全局 `WebSocket`。如果在握手期间需要转发自定义 HTTP 请求头，请使用支持请求头的实现（例如 `ws`）。
+
 ## 语音模型
 
 你可以使用 `.speech()` 工厂方法创建调用 [Deepgram 文本转语音 API](https://developers.deepgram.com/docs/text-to-speech) 的模型。
 
-第一个参数是音色家族 ID：`aura-2`（当前一代）或 `aura`（Aura-1）。音色和语言通过 `generateSpeech` 的 `voice` 和 `language` 选项选择——提供商会把上游 Deepgram 模型 ID 组合为 `<family>-<voice>-<language>`（语言默认为 `en`）：
+第一个参数是音色家族 ID：`flux`（[Flux TTS](#flux-tts)）、`aura-2` 或 `aura`（Aura-1）。音色和语言通过 `generateSpeech` 的 `voice` 和 `language` 选项选择——提供商会把上游 Deepgram 模型 ID 组合为 `<family>-<voice>-<language>`（语言默认为 `en`）：
 
 ```ts
 import { generateSpeech } from 'ai';
@@ -105,26 +151,29 @@ const result = await generateSpeech({
 
   输出音频的采样率（Hz）。
   支持的值取决于编码：`8000`、`16000`、`24000`、`32000`、`48000`。
+  Flux TTS 还为 `linear16` 支持 `44100`。
   可选。
 
 - **bitRate** _number | string_
 
   音频的比特率（bit/s）。
-  `mp3`：`32000` 或 `48000`。
+  `mp3`：`32000` 或 `48000`（Flux TTS：`8000`、`16000`、`24000`、`32000`、`40000` 或 `48000`）。
   `opus`：`4000` 到 `650000`。
   `aac`：`4000` 到 `192000`。
   可选。
 
+- **expressivity** _number_
+
+  仅限 Flux TTS（beta）。表达风格从 `-2`（平静）到 `2`（活泼）；默认为 `0`，即该音色调校的默认风格。对 Aura 模型会被忽略并伴随警告。
+  可选。
+
 - **callback** _string_
 
-  Deepgram 将携带音频发起回调请求的 URL。
-  可选。
+  不支持。Deepgram 会异步处理带回调 URL 的请求，并返回 JSON 确认（`{ "request_id": "..." }`）而非音频，因此 `generateSpeech` 会以 `InvalidArgumentError` 拒绝该选项。需要异步回调交付时，请直接调用 Deepgram REST API。
 
 - **callbackMethod** _enum_
 
-  回调请求使用的 HTTP 方法。
-  允许的值：`'POST'`、`'PUT'`。
-  可选。
+  不支持。仅与 `callback` 搭配使用，而 `generateSpeech` 会拒绝 `callback`。允许的值：`'POST'`、`'PUT'`。该选项被忽略并伴随 `unsupported` 警告。
 
 - **mipOptOut** _boolean_
 
@@ -138,16 +187,87 @@ const result = await generateSpeech({
 
 语音结果会在 `providerMetadata.deepgram` 中包含 Deepgram 响应详情：`modelName`（解析出的上游模型）、`modelUuid`、`additionalModelUuids`、`charCount`（计费字符数）、`breaksApplied`、`pronunciationsApplied`、`pronunciationWarnings`（如存在）和 `requestId`。
 
-`generateSpeech` 的 `speed` 选项会透传给 Deepgram 的 `speed` 参数。Deepgram 接受 0.7–1.5 范围内的语速，超出范围的值会返回 400 错误；并非所有语言都支持语速调节。不支持 `instructions`，会被忽略并伴随警告。
+`generateSpeech` 的 `speed` 选项会透传给 Deepgram 的 `speed` 参数。Aura 接受 0.7–1.5 范围内的语速，Flux TTS 接受 0.5–1.5 范围内、以 0.05 为增量的语速；其他值 Deepgram 会返回 400 错误，且并非所有语言都支持语速调节。不支持 `instructions`，会被忽略并伴随警告。
+
+### Flux TTS
+
+[Flux TTS](https://developers.deepgram.com/docs/flux-tts/overview) 是 Deepgram 面向语音智能体的文本转语音家族。使用 `flux` 家族 ID 搭配 [Flux 音色](https://developers.deepgram.com/docs/flux-tts/voices)；`language` 选项选择音色的语言（英语及其他 41 种语言）：
+
+```ts
+import { generateSpeech } from 'ai';
+import { deepgram, type DeepgramSpeechModelOptions } from '@ai-sdk/deepgram';
+
+const english = await generateSpeech({
+  model: deepgram.speech('flux'),
+  voice: 'haley',
+  text: 'Hello, world!',
+  providerOptions: {
+    deepgram: { expressivity: 1 } satisfies DeepgramSpeechModelOptions,
+  },
+});
+
+const spanish = await generateSpeech({
+  model: deepgram.speech('flux'),
+  voice: 'carmen',
+  language: 'es',
+  text: '¡Hola, mundo!',
+});
+```
+
+Flux 音色由 Deepgram 的 `/v2/speak` 端点提供服务，Aura 音色由 `/v1/speak` 提供服务；提供商会根据模型 ID 选择端点。完整的 Flux 模型 ID（如 `deepgram.speech('flux-haley-en')`）同样可以直接传入。
+
+### 流式语音
+
+将 `experimental_streamSpeech` 与 Flux TTS 搭配使用，可以在文本到达时（例如来自 `streamText`）通过 Deepgram 的 [`/v2/speak` WebSocket API](https://developers.deepgram.com/reference/text-to-speech/speak-flux) 合成语音：
+
+```ts
+import { deepgram } from '@ai-sdk/deepgram';
+import { experimental_streamSpeech as streamSpeech } from 'ai';
+
+const result = streamSpeech({
+  model: deepgram.speech('flux'),
+  voice: 'haley',
+  text: textStream, // e.g. streamText(...).textStream
+  outputFormat: { type: 'audio/pcm', rate: 24000 },
+});
+
+for await (const chunk of result.audioStream) {
+  // raw 16-bit little-endian PCM
+}
+
+console.log(await result.usage);
+```
+
+该套接字只发出原始音频：`audio/pcm`（16 位小端，`8000`、`16000`、`24000`、`32000`、`44100` 或 `48000` Hz；默认 `24000`）、`audio/pcmu` 或 `audio/pcma`（`8000` 或 `16000` Hz；默认 `8000`）。文本部分会在到达时逐个转发，且可以在任意位置切分；文本结束即结束本轮。`speed`、`expressivity`、`mipOptOut` 和 `tag` 均适用，而仅批量可用的 `encoding`、`container`、`sampleRate` 和 `bitRate` 选项会被忽略并伴随警告。一个流只使用单一音色。`result.usage` 报告 Deepgram 的计费字符数。在文本输入空闲期间，以及文本结束后最后一段音频合成期间，连接会保持存活。
+
+Aura 模型通过 Deepgram 的 [`/v1/speak` WebSocket API](https://developers.deepgram.com/reference/text-to-speech/speak-streaming) 进行流式合成，调用方式相同：
+
+```ts
+const result = streamSpeech({
+  model: deepgram.speech('aura-2'),
+  voice: 'thalia',
+  text: textStream,
+  outputFormat: { type: 'audio/pcm', rate: 24000 },
+});
+```
+
+模型 ID 的组合方式与 `generateSpeech` 相同，由家族、`voice` 和 `language` 组成（`aura-2` 搭配 `voice: 'thalia'` 得到 `aura-2-thalia-en`），完整的音色 ID（如 `aura-2-helena-en` 或 Aura-1 的 `aura-asteria-en`）也可以直接传入。其他模型 ID 会在建立连接之前抛出错误。Aura 套接字发出 `audio/pcm`（16 位小端，`8000`、`16000`、`24000`、`32000` 或 `48000` Hz；默认 `24000`）、`audio/pcmu` 或 `audio/pcma`（`8000` 或 `16000` Hz；默认 `8000`）。文本部分在到达时发送，Deepgram 会在文本结束前开始朗读完整的句子；文本结束会冲刷剩余部分。
+
+`mipOptOut` 和 `tag` 会通过连接 URL 发送；Deepgram 的[标签指南](https://developers.deepgram.com/docs/tts-tagging)涵盖了流式 API，多个标签会以重复的 `tag` 参数发送。`speed` 也会发送：Deepgram 文档记载它适用于 Aura-2 音色的英语和西班牙语，范围为 `0.7` 到 `1.5`（[音色控制](https://developers.deepgram.com/docs/tts-voice-controls)），并由 Deepgram 自行校验取值。`expressivity` 是 Flux 选项，会被忽略并伴随警告。流式传输期间 Deepgram 的警告会以非致命的 `error` 部分报告，而来自 Deepgram 的 `Error` 消息会使流失败。
+
+Deepgram 为 Aura 套接字记录了以下[限制](https://developers.deepgram.com/docs/streaming-text-to-speech#limits)：每个文本负载 2,000 字符，每分钟发送到套接字 2,400 字符，每 60 秒 20 条 `Flush` 消息（提供商每个流发送一条），以及每连接 60 分钟。提供商会在文本到达时发送，不进行节流。Deepgram 在该套接字上不报告字符数，因此 `result.usage` 是所发送文本的字符数（Unicode 码点）。
 
 ### 模型能力
 
+可以使用 `@ai-sdk/deepgram` 中的 `deepgramModelCapabilities(modelId)` 查询模型声明的能力和提供商选项，按端点分组。
+
 | 家族     | 音色（通过 `voice` 选项选择）                                               |
 | -------- | --------------------------------------------------------------------------- |
+| `flux`   | 英语及 41 种其他语言的 Flux TTS 音色                                        |
 | `aura-2` | 英语 41 个、西班牙语 17 个、荷兰语 9 个、德语 7 个、意大利语 10 个、日语 5 个、法语 2 个 |
 | `aura`   | 英语 12 个（Aura-1）                                                        |
 
-所有音色名称与口音请参见[完整音色列表](https://developers.deepgram.com/docs/tts-models)。
+所有音色名称与口音请参见 [Flux TTS 音色列表](https://developers.deepgram.com/docs/flux-tts/voices)和 [Aura 音色列表](https://developers.deepgram.com/docs/tts-models)。
 
 ## 语音转写模型
 
@@ -217,7 +337,7 @@ const result = await transcribe({
 
 - **detectEntities** _boolean_
 
-  是否检测转写结果中的实体。
+  是否检测转写结果中的实体。在预录和实时（Nova）转写中以 `detect_entities` 发送；Flux 没有实体检测，会忽略该选项并伴随警告。
   可选。
 
 - **redact** _string | array of strings_
@@ -266,22 +386,268 @@ const result = await transcribe({
   是否分析转写结果中的情感。
   可选。
 
-- **keyterm** _string_
+- **keyterm** _string | array of strings_
 
-  需要提升识别准确率的关键词。
+  需要提升识别准确率的关键词。Deepgram 仅在 Nova-3 和 Flux 上支持关键词，在其他模型上会拒绝。数组的每一项都会作为单独的 `keyterm` 参数发送，空项或仅含空白的项会被跳过；单个字符串就是一个词条，按原样发送。不要把多个词条拼进一个字符串：Deepgram 会把逗号分隔的值视为一个字面词条。该选项会在预录和实时 `/v1/listen` 请求以及 Flux 上发送。
   可选。
 
 - **replace** _string_
 
-  用于替换被遮蔽内容的字符串。
+  以 `find:replacement` 的形式查找并替换转写结果中的词条。参见[查找与替换](https://developers.deepgram.com/docs/find-and-replace)。
   可选。
+
+- **mipOptOut** _boolean_
+
+  让请求退出 Deepgram 模型改进计划（Model Improvement Program）。在预录、实时（Nova）和 Flux 转写中以 `mip_opt_out` 发送；未设置时省略。
+  可选。
+
+- **redactUsage** _boolean_
+
+  在 Deepgram 的用量记录中以 `[REDACTED]` 代替用户提供的文本参数（如 `keyterm`、`replace` 和 `search`）。它不改变转写结果或响应。在预录、实时（Nova）和 Flux 转写中以 `redact_usage` 发送；未设置时省略。参见 [Redact usage](https://developers.deepgram.com/docs/redact-usage)。
+  可选。
+
+### 提供商元数据
+
+当你开启 `summarize`、`topics`、`intents`、`sentiment`、`detectEntities`、`diarize` 或 `utterances` 时，结果的 `providerMetadata.deepgram` 会包含 Deepgram 为每项功能返回的内容。只有当 Deepgram 返回了对应功能时，相应的键才会出现；如果没有任何功能被返回，则 `providerMetadata.deepgram` 缺失（结果的 `providerMetadata` 本身始终是一个对象）。该类型导出为 `DeepgramTranscriptionProviderMetadata`。
+
+```ts
+import { transcribe } from 'ai';
+import {
+  deepgram,
+  type DeepgramTranscriptionModelOptions,
+  type DeepgramTranscriptionProviderMetadata,
+} from '@ai-sdk/deepgram';
+import { readFile } from 'fs/promises';
+
+const result = await transcribe({
+  model: deepgram.transcription('nova-3'),
+  audio: await readFile('audio.mp3'),
+  providerOptions: {
+    deepgram: {
+      summarize: 'v2',
+      topics: true,
+      diarize: true,
+    } satisfies DeepgramTranscriptionModelOptions,
+  },
+});
+
+const metadata = (
+  result.providerMetadata as DeepgramTranscriptionProviderMetadata | undefined
+)?.deepgram;
+
+// These hold recognized speech, so keep them out of logs.
+const summary = metadata?.summary?.short; // the summary text
+const topics = metadata?.topics?.segments; // topic segments, each with its text
+const speakerLabels = metadata?.speakerLabels; // one entry per diarized word
+
+console.log(metadata?.usage?.summary?.inputTokens); // token counts only
+```
+
+- **summary** _object_：`short`（摘要文本）和 `result`（Deepgram 的状态，`success` 或 `failure`）。两者都可能缺失。
+- **topics** _object_：`segments`，每段包含 `text`、`startWord`、`endWord` 和 `topics`（`topic`、`confidenceScore`）。
+- **intents** _object_：`segments`，每段包含 `text`、`startWord`、`endWord` 和 `intents`（`intent`、`confidenceScore`）。
+- **sentiments** _object_：`segments`，每段包含 `text`、`startWord`、`endWord`、`sentiment` 和 `sentimentScore`，以及 `average`（`sentiment`、`sentimentScore`）。
+- **entities** _array_：每项包含 `channelIndex`、`label`、`value`、`confidence`、`startWord` 和 `endWord`，以及（当 Deepgram 返回时）`rawValue`（格式化前实际说出的实体）。`startWord` 和 `endWord` 索引该通道的词。
+- **speakerLabels** _array_：Deepgram 为其分配了说话人的每个词对应一项，包含 `channelIndex`、`text`、`startSecond`、`endSecond`、`speaker` 和 `speakerConfidence`。
+- **utterances** _array_：每项包含 `channelIndex`、`text`、`startSecond`、`endSecond`、`speaker` 和 `confidence`。
+- **usage** _object_：Deepgram 为每项音频智能功能（`summary`、`topics`、`intents`、`sentiment`）报告的用量，每项包含 `modelUuid`、`inputTokens` 和 `outputTokens`。token 数按 Deepgram 报告的原样透传；Deepgram 未报告为非负整数的数量会被省略。摘要的键是 `summary`，而其选项和警告中的功能名是 `summarize`。每个数量都是独立报告的，因此请逐项检查数量，而不是检查功能的键是否存在。
+
+每个功能都独立读取：如果 Deepgram 以意外的形状返回某个功能，该键会被省略，转写结果仍会正常返回。在列表中（实体、说话人标签、话语，以及主题、意图和情感的 segments），每一项都独立读取：格式错误的项会被剔除，其余项保留。空列表保持为空；当列表有条目但没有一项格式正确时，该键会被省略。有三种结果看起来相同，但原因不同：
+
+- 当一个通道返回空列表、另一个通道只返回了无法读取的实体时，`entities` 为 `[]`。
+- `speakerLabels` 永远不会是空数组：无论是没有任何词带有说话人，还是这些词没有一个可读，该键都会缺失。
+- 当 Deepgram 未返回任何分段，以及分段均不可读但 `average` 可读时，`sentiments.segments` 都为 `[]`。
+
+即使某功能的输出缺失，其 `usage` 条目仍会保留。
+
+当 Deepgram 接受某功能但未运行它（例如对不支持语言的音频开启 `topics`），它会在响应中报告这一点，结果的 `warnings` 会包含一条 `unsupported` 警告，其 `feature` 是该选项（例如 `providerOptions.deepgram.topics`），其 `details` 是 Deepgram 的消息（如果它发送了）。Deepgram 报告的其他警告会以 `other` 警告出现。
 
 ### 模型能力
 
-| 模型                                                                                               | 语音转写   | 时长      | 分段      | 语言      |
-| -------------------------------------------------------------------------------------------------- | ------------- | --------- | --------- | --------- |
-| `nova-3` (+ [variants](https://developers.deepgram.com/docs/models-languages-overview#nova-3))     | <Check />     | <Check /> | <Check /> | <Cross /> |
-| `nova-2` (+ [variants](https://developers.deepgram.com/docs/models-languages-overview#nova-2))     | <Check />     | <Check /> | <Check /> | <Cross /> |
-| `nova` (+ [variants](https://developers.deepgram.com/docs/models-languages-overview#nova))         | <Check />     | <Check /> | <Check /> | <Cross /> |
-| `enhanced` (+ [variants](https://developers.deepgram.com/docs/models-languages-overview#enhanced)) | <Check />     | <Check /> | <Check /> | <Cross /> |
-| `base` (+ [variants](https://developers.deepgram.com/docs/models-languages-overview#base))         | <Check />     | <Check /> | <Check /> | <Cross /> |
+{/* model-capabilities:deepgram-transcription:start */}
+
+| 模型                      | 语音转写   | 流式      | 时长                                                                          | 分段      | 语言                                                                                                       |
+| ------------------------- | ------------- | --------- | ----------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------- |
+| `base`                    | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `base-general`            | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `base-meeting`            | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `base-phonecall`          | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `base-finance`            | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `base-conversationalai`   | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `base-voicemail`          | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `base-video`              | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `enhanced`                | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `enhanced-general`        | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `enhanced-meeting`        | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `enhanced-phonecall`      | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `enhanced-finance`        | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `flux-general-en`         | <Cross />     | <Check /> | 条件性：根据已发送的音频计算；Flux 不报告时长。 | <Check /> | <Check />                                                                                                  |
+| `flux-general-multi`      | <Cross />     | <Check /> | 条件性：根据已发送的音频计算；Flux 不报告时长。 | <Check /> | 条件性：检测到语言时返回。                                                         |
+| `nova`                    | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-general`            | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-phonecall`          | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-medical`            | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-2`                  | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-2-general`          | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-2-meeting`          | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-2-phonecall`        | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-2-finance`          | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-2-conversationalai` | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-2-voicemail`        | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-2-video`            | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-2-medical`          | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-2-drivethru`        | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-2-automotive`       | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-2-atc`              | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-3`                  | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-3-general`          | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+| `nova-3-medical`          | <Check />     | <Check /> | <Check />                                                                     | <Check /> | 条件性：启用自动语言检测且 API 提供 detected_language 时返回。 |
+
+{/* model-capabilities:deepgram-transcription:end */}
+
+Flux 模型（`flux-general-en` 和 `flux-general-multi`）仅支持流式；参见 [Flux 流式转写](#flux-流式转写)。
+
+## 流式转写
+
+将 `streamTranscription` 与 Nova 模型搭配使用，通过 Deepgram 的 [`/v1/listen` WebSocket API](https://developers.deepgram.com/reference/speech-to-text/listen-streaming) 转写实况音频：
+
+```ts
+import { deepgram } from '@ai-sdk/deepgram';
+import { streamTranscription } from 'ai';
+
+const result = streamTranscription({
+  model: deepgram.transcription('nova-3'),
+  audio: audioStream, // ReadableStream<Uint8Array | string>
+  inputAudioFormat: { type: 'audio/pcm', rate: 16000 },
+  providerOptions: {
+    deepgram: {
+      language: 'en',
+      streaming: { interimResults: true, endpointing: 300 },
+    },
+  },
+});
+
+for await (const part of result.fullStream) {
+  if (part.type === 'transcript-partial' || part.type === 'transcript-final') {
+    console.log(part.type, part.text);
+  }
+}
+
+console.log(await result.text);
+console.log(await result.segments);
+console.log(await result.durationInSeconds);
+```
+
+输入块包含原始 16 位小端 PCM（`audio/pcm`）、G.711 μ-law（`audio/pcmu`）或 G.711 A-law（`audio/pcma`）。将 `rate` 设置为实际采样率。字符串包含 base64 编码的音频。关闭音频输入会在结果结束前冲刷剩余的转写。空闲的输入连接会发送保活消息，取消会关闭套接字并取消音频源。
+
+使用 Deepgram API key 时，提供商通过 WebSocket 子协议进行身份验证，因此原生 WebSocket 无需自定义请求头即可工作。请将长期有效的 API key 保存在服务器上。Flux 模型使用基于回合的 `/v2/listen` 协议；参见 [Flux 流式转写](#flux-流式转写)。
+
+要使用短效令牌进行身份验证，请使用 Bearer 方案：
+
+```ts
+const deepgram = createDeepgram({
+  apiKey: temporaryToken,
+  headers: { authorization: `Bearer ${temporaryToken}` },
+});
+```
+
+实时转写支持 `language`、`smartFormat`、`punctuate`、`diarize`、`fillerWords`、`detectEntities`（Base 模型不支持）、`redact`、`replace`、`search`、`keyterm`（仅 Nova-3 和 Flux）、`mipOptOut` 和 `redactUsage`。仅批量可用的设置会产生警告。可选的 `providerOptions.deepgram.streaming` 对象接受：
+
+- **interimResults** _boolean_：发出可修订的部分转写（默认 `false`）。
+- **endpointing** _number | false_：终结一段话语之前的静音时长（毫秒）；`false` 禁用端点检测。
+- **channels** _number_：交错音频通道的数量（默认 `1`）。
+- **multichannel** _boolean_：独立转写每个通道。
+- **vadEvents** _boolean_：启用 `includeRawChunks` 时包含语音开始事件。
+- **utteranceEndMs** _number_：话语结束事件之前的静音时长（毫秒）；至少为 `1000`，与 `interimResults` 搭配使用。
+
+最终转写部分包含通道索引和计时。聚合的文本和分段会按时间顺序合并所有通道；需要每个分段的通道索引时请消费 `fullStream`。词级计时出现在 `result.segments` 中，Deepgram 报告的时长出现在 `result.durationInSeconds` 中。原生用量（`{ seconds: duration }`）会转发给 `experimental_onStreamTranscriptionEnd` 遥测回调。`providerMetadata.deepgram.speechFinal` 标志指示话语边界。在 Nova 实时转写中，开启 `diarize` 时，每个最终转写部分的 `providerMetadata.deepgram` 还会携带其词的 `speakerLabels`；`detectEntities` 为 `true` 时，还会携带 Deepgram 为该分段返回的 `entities`，形状如[提供商元数据](#提供商元数据)所述。Nova 部分的 `providerMetadata` 类型导出为 `DeepgramStreamingTranscriptionProviderMetadata`。启用 `includeRawChunks` 可获得完整的提供商事件，包括请求 ID 和话语结束事件。
+
+### Flux 流式转写
+
+[Flux](https://developers.deepgram.com/docs/flux/quickstart) 模型（`flux-general-en` 和多语言的 `flux-general-multi`）是面向对话的、仅支持流式的模型，带有内置的回合结束检测，由 Deepgram 的 [`/v2/listen` WebSocket API](https://developers.deepgram.com/reference/speech-to-text/listen-flux) 提供服务：
+
+```ts
+import { deepgram } from '@ai-sdk/deepgram';
+import { streamTranscription } from 'ai';
+
+const result = streamTranscription({
+  model: deepgram.transcription('flux-general-multi'),
+  audio: audioStream, // ReadableStream<Uint8Array | string>
+  inputAudioFormat: { type: 'audio/pcm', rate: 16000 },
+  providerOptions: {
+    deepgram: {
+      streaming: { languageHints: ['en', 'es'], eotThreshold: 0.7 },
+    },
+  },
+});
+
+for await (const part of result.fullStream) {
+  if (part.type === 'transcript-final') {
+    console.log(part.text, part.providerMetadata?.deepgram);
+  }
+}
+```
+
+每个 Flux 回合事件都会成为携带当前回合转写内容的转写部分：`EndOfTurn` 事件对应 `transcript-final` 部分，所有其他事件（`StartOfTurn`、`Update`、`EagerEndOfTurn`、`TurnResumed`）对应 `transcript-partial` 部分。`providerMetadata.deepgram` 包含 `event`、`turnIndex`、`endOfTurnConfidence`、回合结束的 `trigger`，以及检测到的 `languages`（Flux Multilingual）。关闭音频输入不会结束活跃回合，因此其最新转写会在结果结束前作为最终部分发出。Deepgram 建议以 80ms 的块发送音频。
+
+Deepgram 会关闭 60 秒未收到音频的 Flux 连接。当音频输入暂停时（例如麦克风被静音），提供商会每 30 秒发送一个静音采样以保持连接。
+
+Flux 支持 `keyterm`、`redact`（`numbers`、`aggressive_numbers`）、`mipOptOut` 和 `redactUsage` 选项，以及以下 `providerOptions.deepgram.streaming` 选项：
+
+- **eotThreshold** _number_：结束一个回合所需的置信度，`0.5` 到 `1`（默认 `0.7`）。
+- **eagerEotThreshold** _number_：触发早期 `EagerEndOfTurn` 事件所需的置信度，`0.3` 到 `0.9`；启用 `EagerEndOfTurn` 和 `TurnResumed` 事件。
+- **eotTimeoutMs** _number_：强制结束回合的静音时长（毫秒），`500` 到 `60000`（默认 `5000`）。
+- **languageHints** _string[]_：为 `flux-general-multi` 提供偏向的语言代码；没有提示时会自动检测语言。单个 `language` 选项会作为一个提示使用。
+
+上述 Nova 流式选项在 Flux 模型上会被忽略并伴随警告，Flux 选项在 Nova 模型上亦然。Flux 总是添加标点并转写填充词，因此 `punctuate: false` 和 `fillerWords: false` 也会产生警告。Flux 不报告音频时长或用量，因此 `result.durationInSeconds` 是已发送音频的时长。Flux 模型不能与 `transcribe` 一起使用。
+
+### 语音模型能力
+
+{/* model-capabilities:deepgram-speech:start */}
+
+| 模型    | 指令（instructions） |
+| -------- | ------------ |
+| `aura`   | <Cross />    |
+| `aura-2` | <Cross />    |
+| `flux`   | <Cross />    |
+
+{/* model-capabilities:deepgram-speech:end */}
+
+### 提供商选项目录
+
+{/* model-capabilities:deepgram-provider-options:start */}
+
+| 操作          | 选项             | 描述                                                                                                                                                                                  |
+| ------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| speech        | `bitRate`        | 音频的比特率（bit/s）。可以是数字或预定义的枚举值。                                                                                                           |
+| speech        | `container`      | 输出音频的容器格式（mp3、wav 等）。                                                                                                                                      |
+| speech        | `encoding`       | 音频输出的编码类型（linear16、mulaw、alaw 等）。                                                                                                                            |
+| speech        | `sampleRate`     | 输出音频的采样率（Hz）（8000、16000、24000、44100、48000）。                                                                                                                   |
+| speech        | `callback`       | Deepgram 异步交付音频的目标 URL。Deepgram 会以 JSON 确认而非音频响应回调请求，因此 `generateSpeech` 会拒绝该选项。      |
+| speech        | `callbackMethod` | 发起回调请求所用的 HTTP 方法（POST 或 PUT）。                                                                                                                        |
+| speech        | `expressivity`   | 仅限 Flux TTS（beta）：表达风格从 -2（平静）到 2（活泼）。                                                                                                                      |
+| speech        | `mipOptOut`      | 让请求退出 Deepgram 模型改进计划。                                                                                                                               |
+| speech        | `tag`            | 为请求打标签，以便在用量报告中识别。                                                                                                                |
+| transcription | `language`       | 转写使用的语言。未指定时 Deepgram 默认为英语。使用 `detectLanguage: true` 启用自动语言检测。                                        |
+| transcription | `detectLanguage` | 是否启用自动语言检测。为 true 时，Deepgram 会检测音频的语言。                                                                                   |
+| transcription | `smartFormat`    | 是否使用智能格式化，即格式化书面形式的数字、日期、时间等。                                                                                                       |
+| transcription | `punctuate`      | 是否为转写结果添加标点。                                                                                                                                                |
+| transcription | `paragraphs`     | 是否将转写结果格式化为段落。                                                                                                                                            |
+| transcription | `summarize`      | 是否为转写结果生成摘要。使用 'v2' 表示最新版本，false 表示禁用。                                                                                        |
+| transcription | `topics`         | 是否识别转写结果中的主题。                                                                                                                                                |
+| transcription | `intents`        | 是否识别转写结果中的意图。                                                                                                                                               |
+| transcription | `sentiment`      | 是否分析转写结果中的情感。                                                                                                                                              |
+| transcription | `detectEntities` | 是否检测转写结果中的命名实体并打标签。                                                                                                                                  |
+| transcription | `redact`         | 指定要从转写结果中遮蔽的词条或模式。可以是字符串或字符串数组。                                                                                                |
+| transcription | `replace`        | 以 `find:replacement` 的形式查找并替换转写结果中的词条。                                                                                                                             |
+| transcription | `search`         | 要在转写结果中查找的词条或短语。                                                                                                                                               |
+| transcription | `keyterm`        | 需要提升识别准确率的关键词。列表的每一项都作为单独的 `keyterm` 参数发送；单个字符串是一个词条。                                                                   |
+| transcription | `diarize`        | 是否识别音频中的不同说话人。                                                                                                                                         |
+| transcription | `utterances`     | 是否将转写结果切分为话语。                                                                                                                                           |
+| transcription | `uttSplit`       | 触发新话语的最小静音时长（秒）。                                                                                                                         |
+| transcription | `fillerWords`    | 是否在转写结果中包含填充词（um、uh 等）。                                                                                                                            |
+| transcription | `mipOptOut`      | 让请求退出 Deepgram 模型改进计划。                                                                                                                               |
+| transcription | `redactUsage`    | 在 Deepgram 的用量记录中以 `[REDACTED]` 代替用户提供的文本参数（如 `keyterm`、`replace` 和 `search`）。不改变转写结果或响应。 |
+| transcription | `streaming`      | 通过 /v1/listen（Nova）和 /v2/listen（Flux）WebSocket 进行实时转写的选项。                                                                                                  |
+
+{/* model-capabilities:deepgram-provider-options:end */}

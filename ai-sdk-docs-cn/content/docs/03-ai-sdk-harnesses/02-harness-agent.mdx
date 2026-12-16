@@ -99,6 +99,36 @@ try {
 }
 ```
 
+### 图像输入
+
+对于支持图像的 harness 适配器，你可以在最新的用户消息中以文件部分（file part）的形式包含图像。将 `mediaType` 设置为该图像的 MIME 类型：
+
+```ts
+import { readFileSync } from 'node:fs';
+
+const result = await agent.generate({
+  session,
+  messages: [
+    {
+      role: 'user',
+      content: [
+        {
+          type: 'text',
+          text: 'Describe the image in one sentence.',
+        },
+        {
+          type: 'file',
+          mediaType: 'image/png',
+          data: readFileSync('image.png'),
+        },
+      ],
+    },
+  ],
+});
+```
+
+关于图像输入支持，请参阅[适配器能力表](/docs/ai-sdk-harnesses/harness-adapters#适配器能力)。
+
 ## 生命周期回调
 
 在 `HarnessAgent` 上配置生命周期回调，以观察智能体调用、模型步骤和工具执行：
@@ -353,6 +383,8 @@ const session = await agent.createSession(
 
 `HarnessAgent` 在把恢复状态交给运行时之前，会校验它确实由同一个 harness 适配器产生。如果恢复状态包含未完成的回合，请先调用 `continueStream()` 或 `continueGenerate()`，再发送新的提示词。Vercel 的恢复函数既能重新附加在 `detach()` 之后仍在运行的沙箱，也能重新附加已停止但带有可恢复快照的沙箱。在 `sandboxSession.destroy()` 将其删除之后，该 ID 便无法再被恢复。
 
+请把恢复状态当作机密对待。对于沙箱桥接适配器，它包含用于授权重新连接到运行中桥接的私钥。请像凭据一样将其存储在服务器上，切勿将其发送到浏览器或其他客户端。
+
 ## 继续被暂停的回合
 
 对于必须跨进程边界交接活跃回合的高级工作流，请暂停该回合并持久化其续传状态：
@@ -410,7 +442,7 @@ if (session.hasUnfinishedTurn()) {
 }
 ```
 
-`stopWhen` 没有默认值。省略时，`HarnessAgent` 会持续运行，直到回合自然结束或因等待宿主输入而暂停，从而保留没有步骤控制的智能体的行为。可以传入单个谓词或数组；匹配任一谓词即结束当前结果切片。被停止的回合可通过 `createSession({ continueFrom })` 配合 `continueStream()` 或 `continueGenerate()` 恢复。
+`stopWhen` 没有默认值。省略时，`HarnessAgent` 会持续运行，直到回合自然结束或因等待宿主输入而暂停，从而保留没有步骤控制的智能体的行为。可以传入单个谓词或数组；匹配任一谓词即结束当前结果切片。被停止的回合可通过 `createSession({ continueFrom, sandboxSession })` 配合 `continueStream()` 或 `continueGenerate()` 恢复。
 
 ## 准备沙箱
 
@@ -449,6 +481,38 @@ const agent = new HarnessAgent({
 ```
 
 `workDir` 是可选的。提供时，它必须相对于沙箱的默认工作目录，并会被用作会话工作目录。设为 `'.'` 表示直接使用沙箱的默认工作目录本身。省略时，常规会话使用默认的 `<harnessId>-<sessionId>` 目录，而 `onBootstrap` 收到的是沙箱的默认工作目录。
+
+当 harness 声明了沙箱引导配置（bootstrap recipe）时——Claude Code 和 Codex 就是如此——`createSession()` 会在 harness 启动之前运行会话的沙箱设置：当其标记缺失时运行 `onBootstrap`，创建会话工作目录，并调用 `onSession`。对于其他任何 harness（例如 Pi），设置会在 harness 或宿主工具对沙箱执行的第一个文件、exec 或 spawn 操作时运行。因此，回合从未触及沙箱的会话不会发出任何设置调用。如果设置失败，触发它的操作会拒绝，下一个操作会再次运行设置。没有 `defaultWorkingDirectory` 的沙箱会话仍会在 `createSession()` 中响应一次 `pwd`，因为会话工作目录正是从它派生的。当沙箱来自 `sandbox` 提供商设置而不是 `sandboxSession` 时，提供商会在创建新沙箱时运行 `onBootstrap`，而这发生在 `createSession()` 中。
+
+## 首次使用时启动沙箱
+
+延迟设置并不会延迟沙箱本身：传给 `createSession()` 的会话已经存在。要同时延迟沙箱，请改为传入 `defaultWorkingDirectory` 和一个 `createSandboxSession` 函数。对于没有沙箱引导配置的 harness（例如 Pi），`createSession()` 会直接返回而不调用 `createSandboxSession`，第一个文件、exec 或 spawn 操作才会调用它，因此只聊天的回合永远不会启动沙箱。对于其他任何 harness，`createSession()` 会立即调用它。
+
+```ts
+import { HarnessAgent } from '@ai-sdk/harness/agent';
+import { pi } from '@ai-sdk/harness-pi';
+import { createVercelNetworkSandboxSessionFromNativeSandbox } from '@ai-sdk/sandbox-vercel';
+import { Sandbox } from '@vercel/sandbox';
+
+const agent = new HarnessAgent({ harness: pi });
+
+const session = await agent.createSession({
+  sessionId: chatId,
+  resumeFrom: resumeState,
+  sandboxSession: {
+    defaultWorkingDirectory: '/vercel/sandbox',
+    createSandboxSession: async () =>
+      createVercelNetworkSandboxSessionFromNativeSandbox(
+        await Sandbox.getOrCreate({
+          name: `chat-${chatId}`,
+          runtime: 'node24',
+        }),
+      ),
+  },
+});
+```
+
+harness 在沙箱存在之前就需要工作目录，因此 `defaultWorkingDirectory` 必须与沙箱报告的目录一致。由于沙箱是按名称查找的，同一个调用既适用于第一回合，也适用于之后的每一回合。失败的 `createSandboxSession` 或设置会在下一个操作时重试。沙箱生命周期由你负责，就像传给 `createSession()` 的任何会话一样。
 
 ## 准备可复用沙箱
 
@@ -491,6 +555,21 @@ const sandboxSession = await createVercelNetworkSandboxSession({
 ```
 
 派生的模板会在其缓存键中包含源快照 ID，因此相同源与模板的重复调用会复用准备好的快照。在依赖缓存模板时，请固定易变的 Git 修订版、镜像标签和源 URL。`sandboxId` 命名的是活跃沙箱，而不是它的可复用模板。现有的原生 `name` 选项仍然命名活跃沙箱；如果两者都提供，其值必须一致。
+
+设置 `templateName` 来选择可复用模板的名称，例如让生产与预览部署使用不同的模板，或按名称前缀列出你的模板：
+
+```ts
+const template = await agent.getSandboxTemplate();
+
+const sandboxSession = await createVercelNetworkSandboxSession({
+  runtime: 'node24',
+  ports: [4000],
+  template,
+  templateName: `my-app-${process.env.VERCEL_ENV}-${template?.identity}`,
+});
+```
+
+`templateName` 会替换派生的名称，而派生名称会随模板标识、沙箱来源以及使模板失效的 SDK 升级而变化。在你的名称下已存在的模板会被原样复用，因此当其中任何一项变化时，请更改名称。上面的示例已覆盖标识变化。如果来源可能变化，请在名称中加入能够标识它的内容。没有模板时，`templateName` 不起作用。
 
 ## 设置
 

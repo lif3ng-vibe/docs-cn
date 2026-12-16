@@ -1,0 +1,218 @@
+---
+title: 压缩
+description: 在 AI SDK Core、ToolLoopAgent 或自定义智能体循环中压缩长对话的可组合消息辅助函数。
+---
+
+# Compaction
+
+长时间运行的对话和多步工具循环会超出模型上下文限制。AI SDK Core 没有把你锁死在某个单一的庞大压缩（compaction）算法上，而是提供了一组围绕 `ModelMessage[]` 的小型、可组合、类型安全的辅助函数，它们既能干净地用在 `prepareStep` 中（适用于 `generateText`、`streamText` 和 `ToolLoopAgent`），也能用在工具循环之外的自定义智能体 harness 中。
+
+每个消息辅助函数都对 `M extends ModelMessage` 泛型，因此附加到你所存消息上的自定义字段无需类型转换即可保留。
+
+## 追踪请求 token 用量
+
+`tokenUsage()` 汇总跨请求和步骤的、由提供商实际上报的输入与输出 token 消耗——不做启发式估算：
+
+- `usage.onStepEnd` 可直接接入 `generateText`、`streamText` 或 `ToolLoopAgent`。
+- `usage.record(res.usage, meta?)` 记录任意模型调用的用量（包括独立的压缩/摘要调用，或 `ToolLoopAgent` 之外的自定义循环）。
+- `usage.last` 暴露最近一次请求的实际用量（例如用 `usage.last?.inputTokens` 来决定何时压缩）。
+- `usage.records` 和 `usage.totals` 暴露单请求与累计消耗（包括缓存读写和推理 token）。
+- `usage.toJSON()` 和 `tokenUsage({ snapshot })` 把记录的用量持久化，以便跨轮次或持久会话保存。
+
+```ts
+import { ToolLoopAgent, tokenUsage } from 'ai';
+
+const usage = tokenUsage();
+
+const agent = new ToolLoopAgent({
+  model: __MODEL__,
+  tools,
+  onStepEnd: usage.onStepEnd,
+  prepareStep: ({ messages }) => {
+    if ((usage.last?.inputTokens ?? 0) < 100_000) return;
+    // Compact `messages` once actual provider input tokens cross your threshold...
+  },
+});
+```
+
+## 摘要消息
+
+多轮压缩流程需要识别历史中已有的摘要消息并原地合并，而不是堆叠多个摘要，也不是跟踪脆弱的、基于索引的附属检查点（sidecar checkpoint）。
+
+- `createSummaryMessage(content)` 创建一条带有 `summary: true` 标记的 `user` 消息。
+- `markSummaryMessage(message)` 在任意 `ModelMessage` 上设置 `summary: true`（保留自定义字段和 `providerOptions`，例如提示词缓存控制）。`summary` 永远不会发送给模型提供商。
+- `isSummaryMessage(message)` 检查消息是否带有 `summary: true`。
+- `extractSummary(messages)` 返回 `{ summary, summaryIndex, messages }`，把最近一次标记的摘要与其余消息分开。
+
+```ts
+import { createSummaryMessage, extractSummary, generateText } from 'ai';
+
+const { summary: previousSummary, messages: conversation } =
+  extractSummary(history);
+
+const { text } = await generateText({
+  model: __MODEL__,
+  instructions: 'Update the conversation summary concisely.',
+  messages: [
+    ...(previousSummary ? [previousSummary] : []),
+    ...conversation,
+    { role: 'user', content: 'Produce the updated summary.' },
+  ],
+});
+
+const nextSummary = createSummaryMessage(text);
+```
+
+## 沿交换边界切分历史
+
+直接使用 `messages.slice(-n)` 切片，可能会把助手的 `tool-call` 与它的 `tool-result`（或 `tool-approval-request` / `tool-approval-response`）从中间切断，从而导致提供商 API 报错。
+
+- `groupMessageExchanges(messages)` 无损地把消息分组成原子的交换单元（exchange）（`'system'`、`'custom'`、`'user'`、`'assistant'`、`'tool-exchange'`）。
+- `splitMessages(options)` 沿原子交换单元边界把 `messages` 划分为 `{ system, custom, older, recent }`，划分依据可以是末尾保留的交换单元数量（`keepRecentExchanges`），也可以是 token 预算（`maxRecentTokens` + 调用方提供的 `countTokens` 函数）。
+  - 开头的 `system` 消息和开头仅含 `custom` 的助手消息（`custom`，例如 OpenAI 或 Anthropic 原生压缩条目）会保留在各自的前缀中，因此文本摘要永远不会被排到它们前面。
+  - `keepCurrentTurn`（默认 `true`）会把活跃的用户回合完整保留在 `recent` 中。
+
+```ts
+import { splitMessages } from 'ai';
+
+const { system, custom, older, recent } = splitMessages({
+  messages,
+  keepRecentExchanges: 4,
+  keepCurrentTurn: true,
+});
+```
+
+## 转换工具结果
+
+`pruneMessages` 会删除整个工具调用和结果，而 `mapToolResults` 让你可以在保持工具交换单元完整的前提下，缩短、遮蔽（redact）过大的 `tool-result` 输出，或将其替换为外部存储引用。
+
+- 返回 `undefined`（或不返回任何值）会保持该部分原样，并保留原始消息对象引用。
+- `exchangesFromEnd` 对最近的工具结果交换单元为 `0`，前一个为 `1`，依此类推。
+- `role` 用于区分客户端 `'tool'` 结果与由提供商执行的 `'assistant'` 工具结果。
+
+```ts
+import { mapToolResults } from 'ai';
+
+const trimmed = mapToolResults(messages, ({ output, exchangesFromEnd }) => {
+  if (
+    exchangesFromEnd > 2 &&
+    output.type === 'text' &&
+    output.value.length > 2_000
+  ) {
+    return {
+      type: 'text',
+      value: `${output.value.slice(0, 2_000)}\n...[truncated]`,
+    };
+  }
+});
+```
+
+## 校验重写后的历史
+
+每当用户代码或自定义压缩策略重写 `ModelMessage[]` 时，细微的 bug（孤立的工具结果、被丢掉的待处理工具调用、空消息）往往只能等到请求时才以难以定位的 HTTP 400 报错暴露出来。
+
+`validateModelMessages` 会同步检查以下内容：
+
+- 消息与内容部分（content part）的 schema，以及空消息 / 空的重写结果
+- `tool-call` / `tool-result` 配对、工具名一致性以及重复项
+- `tool-approval-request` / `tool-approval-response` 配对
+- 重写前后待处理客户端工具调用的保留情况（`previousMessages`）
+
+```ts
+import { validateModelMessages } from 'ai';
+
+const checked = validateModelMessages({
+  messages: compacted,
+  previousMessages: messages,
+});
+
+if (!checked.valid) {
+  throw new Error(
+    checked.issues.map(issue => `[${issue.code}] ${issue.message}`).join('\n'),
+  );
+}
+```
+
+## 综合运用
+
+这五个原语都能干净地组合在 `prepareStep` 内——或用在 `ToolLoopAgent` 之外的任何自定义智能体循环中：
+
+```ts
+import {
+  ToolLoopAgent,
+  createSummaryMessage,
+  extractSummary,
+  generateText,
+  mapToolResults,
+  splitMessages,
+  tokenUsage,
+  validateModelMessages,
+} from 'ai';
+
+const usage = tokenUsage();
+
+const agent = new ToolLoopAgent({
+  model: __MODEL__,
+  tools,
+  onStepEnd: usage.onStepEnd,
+  prepareStep: async ({ messages }) => {
+    const trimmed = mapToolResults(messages, ({ output, exchangesFromEnd }) => {
+      if (
+        exchangesFromEnd > 2 &&
+        output.type === 'text' &&
+        output.value.length > 2_000
+      ) {
+        return {
+          type: 'text',
+          value: `${output.value.slice(0, 2_000)}\n...[truncated]`,
+        };
+      }
+    });
+
+    if ((usage.last?.inputTokens ?? 0) < 100_000) {
+      return { messages: trimmed };
+    }
+
+    const { system, custom, older, recent } = splitMessages({
+      messages: trimmed,
+      keepRecentExchanges: 4,
+      keepCurrentTurn: true,
+    });
+    if (older.length === 0) return { messages: trimmed };
+
+    const { summary: previousSummary, messages: toSummarize } =
+      extractSummary(older);
+    const summaryResult = await generateText({
+      model: __SUMMARY_MODEL__,
+      instructions: 'Summarize the conversation concisely.',
+      messages: [
+        ...(previousSummary ? [previousSummary] : []),
+        ...toSummarize,
+        { role: 'user', content: 'Update the conversation summary.' },
+      ],
+    });
+    usage.record(summaryResult.usage, { label: 'compaction' });
+
+    const next = [
+      ...system,
+      ...custom,
+      createSummaryMessage(summaryResult.text),
+      ...recent,
+    ];
+    const checked = validateModelMessages({
+      messages: next,
+      previousMessages: messages,
+    });
+    if (!checked.valid) {
+      throw new Error(checked.issues.map(i => i.message).join('; '));
+    }
+
+    return { messages: checked.messages };
+  },
+});
+```
+
+## 提示词缓存与 OpenAI `store: true`
+
+- **提示词缓存**：`tools` 与 `system`/`instructions` 在压缩过程中保持缓存温热（保持 `toolOrder` 稳定）。用摘要替换 `older` 会让消息前缀失效一次，并把 `[summary, ...recent]` 确立为后续步骤的新缓存前缀。为了避免每一步都破坏缓存，建议在工具结果刚到达时就修剪过大的结果（`exchangesFromEnd === 0`），或只在越过压缩阈值时修剪。
+- **OpenAI Responses**（`store: true`）：客户端执行的工具调用和结果会内联发送（而不是以 `item_reference` 形式），因此 `mapToolResults` 能与 `store: true` 干净地配合。保留下来的 `recent` 助手消息会保留其 `itemId` 引用，且 `splitMessages` 会把开头的 `custom` OpenAI 压缩条目保留在任何文本摘要之前。如果你用 `previousResponseId` 或 `conversation` 串联请求，在切换到客户端压缩的历史时请去掉 `previousResponseId`（或改用 OpenAI 的服务端压缩）。

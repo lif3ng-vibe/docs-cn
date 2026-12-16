@@ -57,7 +57,7 @@ Diataxis（文档框架，由 Daniele Procida 创立，最初在 Divio，现已�
 
 ## 权衡
 
-**Diataxis 增加了读者必须学习的词汇**。没听说过"参考 vs 解释"的用户起初可能觉得这些标签奇怪。缓解在于：Diataxis 标签见过一次就能自明，而且这些标签从不出现在文档本身里——它们出现在覆盖图和 PR 描述里，看到它们的是评审者，不是最终用户。
+**Diataxis 增加了读者必须学习的词汇**。没听说过"参考 vs 解释"的用户起初可能觉得这些标签奇怪。缓解在于：Diataxis 标签见过一次就能自明——它们出现在覆盖图、PR 描述，以及 [`docs/README.md`](/all-docs/) 里平实英文描述旁的一个单词标签列中，而不是强迫读者按分类法去翻文件夹。
 
 **四个文件取代一个**。一个小技能也许只有一份混合四种模式的 `docs/SKILL.md` 文件，Diataxis 把它拆成四份。缓解在于：AI 生成让四文件结构的成本低廉，象限之间的交叉链接是机械性的（每份参考文档链向它的操作指南，每份操作指南链向它的参考，依此类推），而可审计性的收益可观——`/document-release` 能自动为覆盖打分。
 
@@ -73,8 +73,30 @@ Diataxis（文档框架，由 Daniele Procida 创立，最初在 Divio，现已�
 
 **完全不要文档框架，全凭感觉**。这是大多数项目的现状。它无声地失败——用户直接走开而不是提 issue，反馈回路是断的。Diataxis 在用户抱怨之前就给出结构化信号。
 
+## gstack 应该建一个专门的 Diataxis 文档站吗？
+
+**暂不——索引式 Markdown 先留在 GitHub；只有当 GitHub 导航被实测证明是新用户的瓶颈时，才重新评估这件事。**
+
+`docs/` 的核心导航问题是扁平的可发现性，而不是渲染。在 commit `3b9730d` 时，`docs/` 有 77 个顶层 Markdown 页面，旁边只有一份不完整的 28 行 `docs/README.md`（外加 `docs/designs/`、`docs/evals/`、`docs/spikes/` 里的 62 个页面），用户指南、crew 操作与贡献者内部文档混在同一个目录里，且没有完整性检查。把文件挪进 Diataxis 或维护者子目录，会破坏一张庞大的入站引用网和打印在 CLI 输出里的锚点。按 commit `3b9730d` 的 `git grep -l -F 'docs/<file>'` 测量，`docs/troubleshooting.md` 出现在 174 个文件里（其中 114 个文件在 600 个 `##`–`####` 标题上匹配 `docs/troubleshooting.md#`），`docs/ship-policy.md` 出现在 158 个文件，`docs/TESTING_INTERNALS.md` 80 个，`docs/state-root.md` 80 个，`docs/review-policy.md` 79 个，`docs/pregate.md` 73 个，这还没算仓库外的外链。通过 [`docs/README.md`](/all-docs/) 就地索引每一页——且每个 PR 都由 `test/docs-index.test.ts` 强制校验——在不破坏任何一条路径的前提下解决了可发现性。
+
+一个托管的静态文档站（比如 Starlight、VitePress、MkDocs 或 Docusaurus）确实能改进三件事：为未登录 GitHub 的访客提供跨页全文搜索；一个按读者与 Diataxis 象限分组的常驻侧边栏；以及更干净的移动端阅读，外加 `docs/troubleshooting.md`、`docs/skills.md` 这类长参考文档的上一页/下一页链接。
+
+但就当下而言，持续成本大于这些收益：
+
+- **两类读者读这些文件的方式不同**。人类读者来 GitHub 是为了检视并安装 gstack，而编码 agent 直接从本地检出（`~/.claude/skills/gstack/docs/`）读取原始 `.md` 文件。静态站生成器鼓励 frontmatter、MDX 组件和框架专属指令，这会同时降低对 agent 与 GitHub 浏览者的纯 Markdown 可读性。
+- **重复的规范 URL**。每一行 CLI 报错、每个技能模板和每个 PR 指向的都是仓库相对路径（`docs/troubleshooting.md#...`）。搭一个托管站，要么强迫两套 URL 方案保持同步，要么任由托管站漂离工具实际打印的路径。
+- **新增公开的构建与托管面**。文档站带来一整棵框架依赖树、构建 workflow、部署凭据、自定义域名维护，以及又一个可能挂掉或阻塞文档 PR 的 CI 面。
+- **先要外壳、后补内容**。今天 `docs/` 只有一篇专门的教程（`tutorial-document-generate.md`），与数十篇参考和操作指南页面并存。站点外壳不会替你写出缺失的教程；它只会让这种失衡更显眼，还平添维护开销。
+
+**什么会翻转这个决定**。一旦下列任一条件成立，就构建一个极简静态站——具体说，是一个原样渲染 `docs/*.md`、零 MDX 锁定、导航派生自 `docs/README.md` 或一份轻量 manifest、并保留全部现有仓库路径的站点：
+
+1. 在 `docs/README.md` 已经链接进门面 `README.md` 之后，新用户仍反复报告难以找到或搜索文档。
+2. 面向用户的教程与多步骤指南多到一定程度，使得顺序式上一页/下一页导航与版本化文档（`stable` vs `main`）能切实改善上手流程。
+3. gstack 推出更广泛的公开 web 阵地，文档、安装说明与发布说明理应归入同一个域名。
+
 ## 相关页面
 
+- **按读者分组的文档索引（按 Diataxis 类型列出全部页面）**：[`docs/README.md`](/all-docs/)
 - **实现这一方案的技能参考文档**：[`document-generate/SKILL.md`](https://github.com/garrytan/gstack/blob/main/document-generate/SKILL.md)
 - **使用这套分类法的审计技能参考文档**：[`document-release/SKILL.md`](https://github.com/garrytan/gstack/blob/main/document-release/SKILL.md)
 - **使用 `/document-generate` 的教程**：[`tutorial-document-generate.md`](/tutorial-document-generate/)

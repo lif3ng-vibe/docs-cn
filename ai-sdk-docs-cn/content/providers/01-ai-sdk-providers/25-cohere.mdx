@@ -1,17 +1,59 @@
 ---
 title: Cohere
-description: 了解如何在 AI SDK 中使用 Cohere 提供商。
+description: 了解如何结合 AI Gateway 与直接提供商使用 Cohere。
 ---
 
 # Cohere 提供商
 
-[Cohere](https://cohere.com/) 提供商为 Cohere chat API 提供语言模型和嵌入模型支持。
+[Cohere](https://cohere.com/) 提供商为 Cohere API 提供语言模型、嵌入模型、重排序模型和语音转写模型支持。你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 Cohere 模型，也可以使用 `@ai-sdk/cohere` 直接连接。
 
-## 安装
+```ts provider="cohere" model="cohere/command-a"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
 
-Cohere 提供商包含在 `@ai-sdk/cohere` 模块中，可以通过以下方式安装：
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
 
-<InstallPackages packages="@ai-sdk/cohere" />
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+Gateway 的特性与提供商选项支持取决于具体模型以及服务该请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/cohere`
+
+要直接访问 Cohere，请安装 `ai` 和 `@ai-sdk/cohere`：
+
+<InstallPackages packages="ai @ai-sdk/cohere" />
+
+在 `COHERE_API_KEY` 环境变量中设置你的 Cohere API 凭据：
+
+```bash
+export COHERE_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/cohere` 中的每一个 API。需要提供商专属 API 或自定义连接设置时，请使用直接提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/cohere` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -39,7 +81,10 @@ const cohere = createCohere({
   为 API 调用使用不同的 URL 前缀，例如使用代理服务器。
   默认前缀为 `https://api.cohere.com/v2`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  可以传入一个函数，在每次请求前解析凭据，包括密钥轮换的情况。
+  该函数可以返回字符串或 Promise。凭据的缓存与刷新由该函数自行管理。
 
   通过 `Authorization` 请求头发送的 API 密钥。
   默认值为 `COHERE_API_KEY` 环境变量。
@@ -90,21 +135,28 @@ Cohere 语言模型也可以用于 `streamText` 函数，
 
 ### 模型能力
 
+可以使用 `@ai-sdk/cohere` 中的 `cohereModelCapabilities(modelId)` 查询某个模型声明的能力和提供商选项，按端点分组。
+
+{/* model-capabilities:cohere-language:start */}
+
 | 模型                          | 图像输入    | 对象生成          | 工具使用   | 工具流式       |
 | ----------------------------- | ----------- | ----------------- | ---------- | -------------- |
+| `command-a-plus-05-2026`      | <Check />   | <Check />         | <Check />  | <Check />      |
 | `command-a-03-2025`           | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `command-a-reasoning-08-2025` | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `command-a-vision-07-2025`    | <Check />   | <Check />         | <Check />  | <Check />      |
+| `command-a-vision-07-2025`    | <Check />   | <Check />         | <Cross />  | <Cross />      |
+| `command-a-translate-08-2025` | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `command-r7b-12-2024`         | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `command-r-plus-04-2024`      | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `command-r-plus`              | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `command-r7b-arabic-02-2025`  | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `command-r-plus-08-2024`      | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `command-r-08-2024`           | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `command-r-03-2024`           | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `command-r`                   | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `command`                     | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `command-nightly`             | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `command-light`               | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `command-light-nightly`       | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `command-nightly`             | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `north-mini-code-1.0`         | <Cross />   | <Cross />         | <Check />  | <Check />      |
+| `north-small-translate-1.0`   | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `c4ai-aya-expanse-32b`        | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `c4ai-aya-vision-32b`         | <Check />   | <Cross />         | <Cross />  | <Cross />      |
+
+{/* model-capabilities:cohere-language:end */}
 
 <Note>
   上表列出的是热门模型。完整可用模型列表请参见 [Cohere
@@ -113,7 +165,7 @@ Cohere 语言模型也可以用于 `streamText` 函数，
 
 #### 图像输入
 
-`command-a-vision-07-2025` 等具备视觉能力的 Cohere 模型接受图像输入作为消息内容的一部分。你可以以原始字节、base64 编码字符串或 URL 的形式传入图像：
+`command-a-plus-05-2026` 和 `command-a-vision-07-2025` 等具备视觉能力的 Cohere 模型接受图像输入作为消息内容的一部分。你可以以原始字节、base64 编码字符串或 URL 的形式传入图像：
 
 ```ts
 import { cohere } from '@ai-sdk/cohere';
@@ -169,7 +221,7 @@ const { text } = await generateText({
 
 #### 推理
 
-Cohere 通过 `command-a-reasoning-08-2025` 模型引入了推理能力。详情见 https://docs.cohere.com/docs/reasoning。
+诸如 `command-a-plus-05-2026`、`command-a-reasoning-08-2025` 和 `north-mini-code-1.0` 之类的 Cohere 模型支持推理。详情见 https://docs.cohere.com/docs/reasoning。
 
 ```ts
 import { cohere, type CohereLanguageModelChatOptions } from '@ai-sdk/cohere';
@@ -197,6 +249,155 @@ async function main() {
 
 main().catch(console.error);
 ```
+
+#### 来源
+
+你可以把文本文件作为文件部分（file part）加入提示词，让 Cohere 的响应以文档为依据（grounding）。当模型引用其中某个文档时，提供商会把被引用的文本片段作为来源（source）返回。
+
+使用 `generateText` 时，被引用的文档可在 `result.sources` 中获取：
+
+```ts
+import { cohere } from '@ai-sdk/cohere';
+import { generateText } from 'ai';
+import { readFileSync } from 'node:fs';
+
+const model = cohere('command-a-03-2025');
+
+const { text, sources } = await generateText({
+  model,
+  messages: [
+    {
+      role: 'user',
+      content: [
+        { type: 'text', text: 'What is the capital of Zephyria?' },
+        {
+          type: 'file',
+          mediaType: 'text/plain',
+          filename: 'zephyria.txt',
+          data: readFileSync('./data/zephyria.txt'),
+        },
+      ],
+    },
+  ],
+});
+
+console.log(sources);
+```
+
+使用 `streamText` 时，同样的引用会以 `source` 流部分的形式发出：
+
+```ts
+import { streamText } from 'ai';
+
+const result = streamText({
+  model,
+  messages: [
+    // same messages as above
+  ],
+});
+
+for await (const part of result.fullStream) {
+  if (part.type === 'source') {
+    console.log(part.sourceType); // 'document'
+    console.log(part.title);
+    console.log(part.providerMetadata?.cohere);
+  }
+}
+```
+
+每个来源都带有 `sourceType: 'document'`、文档标题（Cohere 未返回时为 `'Document'`），以及 `providerMetadata.cohere` 中的引用细节：
+
+- `start` / `end` _number_ - 被引用文本在响应中的字符偏移量。
+- `text` _string_ - 被引用的文本。
+- `sources` _array_ - Cohere 的原始来源，包含每个文档的 `id`、`text` 和 `title`。
+- `citationType` _string_ - Cohere 的引用类型，例如 `'TEXT_CONTENT'`。
+
+Cohere 省略的键不会出现在 `providerMetadata.cohere` 中。只引用工具输出的引用没有可引用的文档，因此不会作为来源发出。
+
+#### 计费单元
+
+Cohere 不会对它自己加入提示词的 token 计费，因此一次调用的计费单元可能低于其 token 用量。计费单元在 `providerMetadata.cohere.billedUnits` 中返回，与常规 token 用量并列：
+
+```ts
+import {
+  cohere,
+  type CohereLanguageModelChatProviderMetadata,
+} from '@ai-sdk/cohere';
+import { generateText } from 'ai';
+
+const { usage, providerMetadata } = await generateText({
+  model: cohere('command-a-03-2025'),
+  prompt: 'Write a haiku about the ocean.',
+});
+
+const { billedUnits } =
+  (providerMetadata as CohereLanguageModelChatProviderMetadata | undefined)
+    ?.cohere ?? {};
+
+console.log(usage.inputTokens); // tokens the model processed
+console.log(billedUnits?.inputTokens); // input tokens Cohere bills
+```
+
+`billedUnits` 可以包含 `inputTokens`、`outputTokens`、`searchUnits` 和 `classifications`。Cohere 省略的键不会出现。使用 `streamText` 时，计费单元会在 `finish` 部分以及最终的 `providerMetadata` 中返回。
+
+#### 提供商选项
+
+Cohere 语言模型支持额外的提供商选项，可通过 `providerOptions.cohere` 传入：
+
+```ts highlight="8-11"
+import { cohere, type CohereLanguageModelChatOptions } from '@ai-sdk/cohere';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: cohere('command-r-08-2024'),
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+  providerOptions: {
+    cohere: {
+      safetyMode: 'STRICT',
+      priority: 1,
+    } satisfies CohereLanguageModelChatOptions,
+  },
+});
+```
+
+可用的提供商选项如下：
+
+- **thinking** _object_
+
+  推理配置。参见[推理](#推理)。
+
+- **safetyMode** _'CONTEXTUAL' | 'STRICT' | 'OFF'_
+
+  Cohere 插入提示词的[安全指令](https://docs.cohere.com/docs/safety-modes)。
+  `CONTEXTUAL` 为默认值。`STRICT` 回避所有敏感话题。`OFF` 省略安全指令，
+  自 Command R7B 之后发布的大多数模型都会拒绝它。
+  只要发送了工具或文档，Cohere 都会使用 `CONTEXTUAL`。
+
+- **citationOptions** _object_
+
+  针对模型为[文档](#来源)生成的引用的选项。
+  - **mode** _'ENABLED' | 'DISABLED' | 'FAST' | 'ACCURATE' | 'OFF'_
+
+    `DISABLED` 关闭引用，因此不会返回任何来源。`FAST` 和 `ACCURATE`
+    分别对应在响应过程中内联生成的引用和在响应之后生成的引用。
+    模型接受哪些模式取决于具体模型。
+
+- **strictTools** _boolean_
+
+  强制工具调用严格遵循工具定义。只能在传入工具时使用。
+
+- **logprobs** _boolean_
+
+  返回生成 token 的对数概率。它们以
+  `finalStep.providerMetadata.cohere.logprobs` 的形式返回，
+  是一个列表，每个文本块对应一个条目。每个条目包含该文本块的
+  `text`、其 `token_ids`，以及这些 token 的 `logprobs`。
+
+- **priority** _number_
+
+  请求的优先级，取值范围为 `0` 到 `999`。系统高负载时，数字越小越早被处理。默认值为 `0`。
+
+并非每个模型都接受所有选项。`cohereModelCapabilities(modelId)` 会报告每个选项的支持情况。
 
 ## 嵌入模型
 
@@ -268,13 +469,14 @@ const { embedding } = await embed({
   传给 `cosineSimilarity`。压缩格式可能影响检索质量，
   紧凑存储也需要数据库端有相应的表示形式。
 
-- **inputType** _'search_document' | 'search_query' | 'classification' | 'clustering'_
+- **inputType** _'search_document' | 'search_query' | 'classification' | 'clustering' | 'image'_
 
   指定传给模型的输入类型。默认值为 `search_query`。
   - `search_document`：用于存入向量数据库、面向搜索用例的嵌入。
   - `search_query`：用于对向量数据库发起搜索查询以找到相关文档的查询嵌入。
   - `classification`：用于经过文本分类器的嵌入。
   - `clustering`：用于经过聚类算法的嵌入。
+  - `image`：用于图像嵌入。Embed v3.0 模型处理图像时必须使用它。
 
 - **outputDimension** _256 | 512 | 768 | 1024 | 1536 | 2048_
 
@@ -291,27 +493,97 @@ const { embedding } = await embed({
   - `START`：从输入开头丢弃，直到剩余输入恰好等于该模型的最大输入 token 长度。
   - `END`：从输入末尾丢弃，直到剩余输入恰好等于该模型的最大输入 token 长度。
 
+- **content** _array_
+
+  按嵌入值传入的内容部分数组，用于嵌入图像以及文本与图像混合输入。参见[图像嵌入](#图像嵌入)。
+
+### 图像嵌入
+
+Embed v3.0 及更新版本的模型可以嵌入图像。请通过 `content` 提供商选项传入图像。
+它每个值对应一个条目：条目的各部分会追加在同一索引处值的文本之后发送。
+
+```ts highlight="13-22"
+import { cohere, type CohereEmbeddingModelOptions } from '@ai-sdk/cohere';
+import { embed } from 'ai';
+import { readFile } from 'fs/promises';
+
+const image = await readFile('cat.png');
+
+const { embedding } = await embed({
+  model: cohere.embedding('embed-v4.0'),
+  value: 'A drawing of a cat',
+  providerOptions: {
+    cohere: {
+      inputType: 'search_document',
+      content: [
+        [
+          {
+            type: 'image_url',
+            image_url: {
+              url: `data:image/png;base64,${image.toString('base64')}`,
+            },
+          },
+        ],
+      ],
+    } satisfies CohereEmbeddingModelOptions,
+  },
+});
+```
+
+使用空字符串作为 value 即可只嵌入图像而不带文本。
+使用 `embedMany` 时，`content` 数组的长度必须与 `values` 一致。纯文本的值使用 `null`：
+
+```ts
+import { cohere, type CohereEmbeddingModelOptions } from '@ai-sdk/cohere';
+import { embedMany } from 'ai';
+
+const imageDataUri = 'data:image/png;base64,...';
+
+const { embeddings } = await embedMany({
+  model: cohere.embedding('embed-v4.0'),
+  values: ['', 'rainy afternoon in the city'],
+  providerOptions: {
+    cohere: {
+      content: [
+        [{ type: 'image_url', image_url: { url: imageDataUri } }], // image only, pairs with values[0]
+        null, // text only, pairs with values[1]
+      ],
+    } satisfies CohereEmbeddingModelOptions,
+  },
+});
+```
+
+每个部分要么是 `{ type: 'image_url', image_url: { url } }`，要么是 `{ type: 'text', text }`。
+图像必须是 `image/jpeg`、`image/png`、`image/webp` 或 `image/gif` 格式的 base64 data URI。Cohere 会拒绝其他 URL。
+
+<Note>
+  Embed v3.0 模型每次调用只接受一张图像，且不带文本，并要求
+  `inputType: 'image'`。Embed v4.0 及更新版本的模型可接受多张图像，
+  并在同一输入中同时接受文本与图像。
+</Note>
+
 ### 模型能力
 
-| 模型                            | Embedding Dimensions                      |
-| ------------------------------- | ----------------------------------------- |
-| `embed-v5.0-pro`                | 256, 512, 768, 1024, 1536, 2048 (default) |
-| `embed-v5.0-fast`               | 256, 512, 768, 1024, 1536, 2048 (default) |
-| `embed-v4.0`                    | 256, 512, 1024, 1536 (default)            |
-| `embed-english-v3.0`            | 1024                                      |
-| `embed-multilingual-v3.0`       | 1024                                      |
-| `embed-english-light-v3.0`      | 384                                       |
-| `embed-multilingual-light-v3.0` | 384                                       |
-| `embed-english-v2.0`            | 4096                                      |
-| `embed-english-light-v2.0`      | 1024                                      |
-| `embed-multilingual-v2.0`       | 768                                       |
+{/* model-capabilities:cohere-embedding:start */}
+
+| 模型                            | 默认维度 | 支持的维度                      | 自定义维度 | 图像输入                                                                    |
+| ------------------------------- | ------------------ | ------------------------------- | ----------------- | --------------------------------------------------------------------------- |
+| `embed-v5.0-pro`                | 2048               | 256, 512, 768, 1024, 1536, 2048 | <Check />         | <Check />                                                                   |
+| `embed-v5.0-fast`               | 2048               | 256, 512, 768, 1024, 1536, 2048 | <Check />         | <Check />                                                                   |
+| `embed-v4.0`                    | 1536               | 256, 512, 1024, 1536            | <Check />         | <Check />                                                                   |
+| `embed-english-v3.0`            | 1024               | 1024                            | <Cross />         | 有条件：每次调用一张图像，不带文本，且使用 inputType: 'image'。             |
+| `embed-multilingual-v3.0`       | 1024               | 1024                            | <Cross />         | 有条件：每次调用一张图像，不带文本，且使用 inputType: 'image'。             |
+| `embed-english-light-v3.0`      | 384                | 384                             | <Cross />         | 有条件：每次调用一张图像，不带文本，且使用 inputType: 'image'。             |
+| `embed-multilingual-light-v3.0` | 384                | 384                             | <Cross />         | 有条件：每次调用一张图像，不带文本，且使用 inputType: 'image'。             |
+
+{/* model-capabilities:cohere-embedding:end */}
 
 ## 重排序模型
 
 你可以使用 `.reranking()` 工厂方法创建调用 [Cohere rerank API](https://docs.cohere.com/v2/reference/rerank) 的模型。
 
 ```ts
-const model = cohere.reranking('rerank-v4.0-pro');
+const model = cohere.reranking('rerank-v5.0-pro');
 ```
 
 你可以使用 Cohere 重排序模型和 `rerank` 函数对文档重排序：
@@ -327,7 +599,7 @@ const documents = [
 ];
 
 const { ranking } = await rerank({
-  model: cohere.reranking('rerank-v4.0-pro'),
+  model: cohere.reranking('rerank-v5.0-pro'),
   documents,
   query: 'talk about rain',
   topN: 2,
@@ -347,7 +619,7 @@ import { cohere, type CohereRerankingModelOptions } from '@ai-sdk/cohere';
 import { rerank } from 'ai';
 
 const { ranking } = await rerank({
-  model: cohere.reranking('rerank-v4.0-pro'),
+  model: cohere.reranking('rerank-v5.0-pro'),
   documents: ['sunny day at the beach', 'rainy afternoon in the city'],
   query: 'talk about rain',
   providerOptions: {
@@ -369,12 +641,190 @@ const { ranking } = await rerank({
 
   请求的优先级。默认值为 `0`。
 
+- **relevantSpans** _object_
+
+  返回每个文档中与查询最相关的片段。参见[相关片段](#相关片段)。
+  - **threshold** _number_
+
+    只返回相关度得分高于阈值的片段。默认值为 `0.1`。
+
+  - **maxSpans** _number_
+
+    每个文档的最大片段数。未设置时返回所有相关片段。
+
+### 相关片段
+
+Rerank 5 模型可以返回每个文档中与查询最相关的段落。设置 `relevantSpans`
+提供商选项即可请求它们。使用空对象表示默认设置。
+片段在 `providerMetadata.cohere.relevantSpans` 中按排名顺序返回：
+
+```ts
+import {
+  cohere,
+  type CohereRerankingModelOptions,
+  type CohereRerankingProviderMetadata,
+} from '@ai-sdk/cohere';
+import { rerank } from 'ai';
+
+const documents = [
+  'Carson City is the capital city of the American state of Nevada.',
+  'Washington, D.C. is the capital of the United States. It is a federal district.',
+];
+
+const { providerMetadata } = await rerank({
+  model: cohere.reranking('rerank-v5.0-pro'),
+  documents,
+  query: 'What is the capital of the United States?',
+  providerOptions: {
+    cohere: {
+      relevantSpans: { threshold: 0.1, maxSpans: 3 },
+    } satisfies CohereRerankingModelOptions,
+  },
+});
+
+const { relevantSpans } = (providerMetadata as CohereRerankingProviderMetadata)
+  .cohere;
+
+for (const { index, spans } of relevantSpans) {
+  const characters = Array.from(documents[index]);
+
+  for (const { start, end, score } of spans) {
+    console.log(score, characters.slice(start, end).join(''));
+  }
+}
+```
+
+每个条目包含文档在原始列表中的 `index` 及其 `spans`（按相关度从高到低排序）。
+当模型在文档中未找到相关片段时，`spans` 为空。
+
+<Note>
+  `start` 和 `end` 按 Unicode 码点（code point）计数，而不是按 UTF-16 代码单元。
+  切片前请先使用 `Array.from(document)`，如上例所示。对于对象形式的文档，
+  这些位置指的是发送给 Cohere 的 JSON 字符串。
+</Note>
+
 ### 模型能力
 
-| 模型                       |
-| -------------------------- |
-| `rerank-v4.0-pro`          |
-| `rerank-v4.0-fast`         |
-| `rerank-v3.5`              |
-| `rerank-english-v3.0`      |
-| `rerank-multilingual-v3.0` |
+{/* model-capabilities:cohere-reranking:start */}
+
+| 模型                       | 文本文档 | 对象文档                                                                         | Top N     | 相关片段       |
+| -------------------------- | -------------- | -------------------------------------------------------------------------------- | --------- | -------------- |
+| `rerank-v5.0-pro`          | <Check />      | 有条件：对象会被转换为 JSON 字符串，并伴随兼容性警告。                           | <Check /> | <Check />      |
+| `rerank-v5.0-fast`         | <Check />      | 有条件：对象会被转换为 JSON 字符串，并伴随兼容性警告。                           | <Check /> | <Check />      |
+| `rerank-v4.0-pro`          | <Check />      | 有条件：对象会被转换为 JSON 字符串，并伴随兼容性警告。                           | <Check /> | <Cross />      |
+| `rerank-v4.0-fast`         | <Check />      | 有条件：对象会被转换为 JSON 字符串，并伴随兼容性警告。                           | <Check /> | <Cross />      |
+| `rerank-v3.5`              | <Check />      | 有条件：对象会被转换为 JSON 字符串，并伴随兼容性警告。                           | <Check /> | <Cross />      |
+| `rerank-english-v3.0`      | <Check />      | 有条件：对象会被转换为 JSON 字符串，并伴随兼容性警告。                           | <Check /> | <Cross />      |
+| `rerank-multilingual-v3.0` | <Check />      | 有条件：对象会被转换为 JSON 字符串，并伴随兼容性警告。                           | <Check /> | <Cross />      |
+
+{/* model-capabilities:cohere-reranking:end */}
+
+## 语音转写模型
+
+你可以使用 `.transcription()` 工厂方法创建调用
+[Cohere 音频转写 API](https://docs.cohere.com/reference/create-audio-transcription) 的模型。
+
+```ts
+const model = cohere.transcription('cohere-transcribe-2.0');
+```
+
+你可以将 Cohere 语音转写模型与 [`transcribe`](/docs/reference/ai-sdk-core/transcribe) 函数一起使用：
+
+```ts
+import { cohere } from '@ai-sdk/cohere';
+import { transcribe } from 'ai';
+import { readFile } from 'fs/promises';
+
+const result = await transcribe({
+  model: cohere.transcription('cohere-transcribe-2.0'),
+  audio: await readFile('audio.mp3'),
+});
+
+console.log(result.text);
+console.log(result.durationInSeconds);
+```
+
+Cohere 接受最大 25MB 的 FLAC、MP3、MPEG、MPGA、OGG 和 WAV 文件。
+
+### 词级时间戳
+
+当你请求 `word` 时间戳粒度时，Cohere Transcribe 2 模型会返回每个词的开始与结束时间：
+
+```ts highlight="8"
+import { cohere } from '@ai-sdk/cohere';
+import { transcribe } from 'ai';
+import { readFile } from 'fs/promises';
+
+const result = await transcribe({
+  model: cohere.transcription('cohere-transcribe-2.0'),
+  audio: await readFile('audio.mp3'),
+  timestampGranularities: ['word'],
+});
+
+console.log(result.words);
+// [
+//   { text: 'Galileo', startSecond: 0.16, endSecond: 0.72 },
+//   { text: 'was', startSecond: 0.72, endSecond: 0.88 },
+//   ...
+// ]
+```
+
+Cohere 不提供分段时间戳：`segments` 始终为空，请求 `segment` 粒度会返回警告。
+不支持词级时间戳的模型在请求 `word` 粒度时会返回警告。
+
+### 提供商选项
+
+Cohere 语音转写模型支持额外的提供商选项，可通过 `providerOptions.cohere` 传入：
+
+```ts highlight="9-12"
+import { cohere, type CohereTranscriptionModelOptions } from '@ai-sdk/cohere';
+import { transcribe } from 'ai';
+import { readFile } from 'fs/promises';
+
+const result = await transcribe({
+  model: cohere.transcription('cohere-transcribe-2.0'),
+  audio: await readFile('audio.mp3'),
+  providerOptions: {
+    cohere: {
+      language: 'en',
+      transcriptMode: 'clean',
+    } satisfies CohereTranscriptionModelOptions,
+  },
+});
+```
+
+可用的提供商选项如下：
+
+- **language** _string_
+
+  音频的语言，采用 ISO-639-1 格式（例如 `en`），或使用 `auto` 让模型自动检测。
+  Cohere 对每个请求都要求提供语言。Cohere Transcribe 2 模型默认为 `auto`。
+  `cohere-transcribe-03-2026` 和 `cohere-transcribe-arabic-07-2026` 不会检测语言：
+  对这两个模型省略该选项时，SDK 会抛出 `InvalidArgumentError`。
+
+- **temperature** _number_
+
+  采样温度，取值范围为 0 到 1。
+
+- **transcriptMode** _'verbatim' | 'clean'_
+
+  `verbatim` 保留口述原文。`clean` 会去除填充词、重复等不流畅之处。
+  只有 Cohere Transcribe 2 模型支持 `clean`。默认值为 `verbatim`。
+
+<Note>
+  Cohere 不会报告模型检测到的语言。`result.language` 为 `undefined`，
+  除非你向 Cohere Transcribe 2 模型请求了某个语言代码，此时它会返回该代码。
+</Note>
+
+### 模型能力
+
+{/* model-capabilities:cohere-transcription:start */}
+
+| 模型                               | 时长      | 词级时间戳     | 语言检测   | 干净转写文本 |
+| ---------------------------------- | --------- | --------------- | ------------------ | ----------------- |
+| `cohere-transcribe-2.0`            | <Check /> | <Check />       | <Check />          | <Check />         |
+| `cohere-transcribe-2.0-nano`       | <Check /> | <Check />       | <Check />          | <Check />         |
+| `cohere-transcribe-03-2026`        | <Cross /> | <Cross />       | <Cross />          | <Cross />         |
+| `cohere-transcribe-arabic-07-2026` | <Cross /> | <Cross />       | <Cross />          | <Cross />         |
+
+{/* model-capabilities:cohere-transcription:end */}

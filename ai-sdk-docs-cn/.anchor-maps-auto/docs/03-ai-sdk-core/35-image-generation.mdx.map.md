@@ -12,6 +12,7 @@ Warnings | 警告 | 警告
 Provider metadata | 提供商元数据 | 提供商元数据
 Underlying calls | 底层调用 | 底层调用
 Error Handling | 错误处理 | 错误处理
+URL download protection | URL 下载保护 | url-下载保护
 Image Middleware | 图像中间件 | 图像中间件
 Generating Images with Language Models | 使用语言模型生成图像 | 使用语言模型生成图像
 Image Models | 图像模型 | 图像模型

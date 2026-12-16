@@ -1,17 +1,63 @@
 ---
 title: Together.ai
-description: 了解如何在 AI SDK 中使用 Together.ai 的模型。
+description: 了解如何通过 AI Gateway 与直接提供商使用 Together.ai。
 ---
 
 # Together.ai 提供商
 
 [Together.ai](https://together.ai) 提供商通过 [Together.ai API](https://docs.together.ai/reference) 提供对 200 多个开源模型的支持。
+要使用其目录中的模型，推荐从 [AI Gateway](/providers/ai-sdk-providers/ai-gateway) 开始，或者使用 `@ai-sdk/togetherai` 直接连接 Together.ai。
 
-## 安装
+```ts provider="togetherai" model="deepseek/deepseek-v4-flash-0731"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
 
-Together.ai 提供商包含在 `@ai-sdk/togetherai` 模块中，可以通过以下方式安装：
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+  __GATEWAY_OPTIONS__,
+});
 
-<InstallPackages packages="@ai-sdk/togetherai" />
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+上例将 `providerOptions.gateway.order` 设为 `['togetherai']`。这会先把请求发送给 Together.ai；如果 Together.ai 不可用或请求失败，则回退（fallback）到提供同一模型的其他可用提供商。`order` 只表示偏好，不会把回退限制在 Together.ai 上。参见[提供商排序](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+下拉列表列出了通过 Gateway 由 Together.ai 服务的模型，并附有对应的直接提供商示例。提供商的可用性取决于具体模型以及你团队的[提供商允许列表（Provider Allowlist）](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+## 使用 `@ai-sdk/togetherai`
+
+要直接访问 Together.ai，请安装 `ai` 和 `@ai-sdk/togetherai`：
+
+<InstallPackages packages="ai @ai-sdk/togetherai" />
+
+在 `TOGETHER_API_KEY` 环境变量中设置你的 Together.ai API 凭据：
+
+```bash
+export TOGETHER_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/togetherai` 中的每一个 API。需要提供商专属 API 或自定义连接设置时，请使用直接提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/togetherai` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -39,10 +85,12 @@ const togetherai = createTogetherAI({
   为 API 调用使用不同的 URL 前缀，例如使用代理服务器。
   默认前缀为 `https://api.together.xyz/v1`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
   通过 `Authorization` 请求头发送的 API 密钥。默认值为
   `TOGETHER_API_KEY` 环境变量。
+
+  函数会在每次请求前被调用，且可以返回一个 Promise。可用它提供刷新后的凭证；Promise 值每次都会解析为同一个密钥。
 
 - **headers** _Record&lt;string,string&gt;_
 
@@ -101,6 +149,10 @@ Together.ai 提供商还通过 `togetherai.completionModel()` 支持[补全模�
 
 ## 模型能力
 
+你可以使用 `@ai-sdk/togetherai` 中的 `togetheraiModelCapabilities(modelId)` 按端点查询模型声明的能力与提供商选项，按端点分组。
+
+{/* model-capabilities:togetherai-language:start */}
+
 | 模型                                                | 图像输入    | 对象生成          | 工具使用   | 工具流式       |
 | --------------------------------------------------- | ----------- | ----------------- | ---------- | -------------- |
 | `moonshotai/Kimi-K2.5`                              | <Check />   | <Check />         | <Check />  | <Check />      |
@@ -111,6 +163,8 @@ Together.ai 提供商还通过 `togetherai.completionModel()` 支持[补全模�
 | `openai/gpt-oss-120b`                               | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `openai/gpt-oss-20b`                                | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8` | <Check />   | <Check />         | <Check />  | <Check />      |
+
+{/* model-capabilities:togetherai-language:end */}
 
 <Note>
   上表列出的是热门模型。完整可用模型列表请参见 [Together.ai
@@ -233,6 +287,8 @@ const { images } = await generateImage({
 
 #### 支持图像编辑的模型
 
+{/* model-capabilities:togetherai-image-editing:start */}
+
 | 模型                                   | 描述                                                    |
 | -------------------------------------- | ------------------------------------------------------- |
 | `black-forest-labs/FLUX.1-kontext-pro` | 生产级质量，速度均衡                                    |
@@ -240,6 +296,8 @@ const { images } = await generateImage({
 | `black-forest-labs/FLUX.1-kontext-dev` | 开发与实验                                              |
 | `black-forest-labs/FLUX.2-pro`         | 高保真单图编辑                                          |
 | `black-forest-labs/FLUX.2-flex`        | 步数与引导可调的单图编辑                                |
+
+{/* model-capabilities:togetherai-image-editing:end */}
 
 `supportsFileInputs` 对这些模型报告 `true`，`supportsMaskInputs`
 报告 `false`。提供商会把第一个标准化图像输入作为
@@ -252,21 +310,29 @@ const { images } = await generateImage({
 
 Together.ai 图像模型支持多种图像尺寸，因模型而异。常见尺寸包括 512x512、768x768 和 1024x1024，部分模型最高支持 1792x1792。默认尺寸为 1024x1024。
 
-| 可用模型                                   |
-| ------------------------------------------ |
-| `stabilityai/stable-diffusion-xl-base-1.0` |
-| `black-forest-labs/FLUX.1-dev`             |
-| `black-forest-labs/FLUX.1-dev-lora`        |
-| `black-forest-labs/FLUX.1-schnell`         |
-| `black-forest-labs/FLUX.1-canny`           |
-| `black-forest-labs/FLUX.1-depth`           |
-| `black-forest-labs/FLUX.1-redux`           |
-| `black-forest-labs/FLUX.1.1-pro`           |
-| `black-forest-labs/FLUX.1-pro`             |
-| `black-forest-labs/FLUX.1-schnell-Free`    |
-| `black-forest-labs/FLUX.1-kontext-pro`     |
-| `black-forest-labs/FLUX.1-kontext-max`     |
-| `black-forest-labs/FLUX.1-kontext-dev`     |
+{/* model-capabilities:togetherai-image:start */}
+
+| 模型                                       | 尺寸                                       | 图像编辑  | 蒙版输入  | 每次调用最大图像数 |
+| ------------------------------------------ | ------------------------------------------ | --------- | --------- | ------------------ |
+| `stabilityai/stable-diffusion-xl-base-1.0` | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Cross /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.1-dev`             | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Cross /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.1-dev-lora`        | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Cross /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.1-schnell`         | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Cross /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.1-canny`           | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Check /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.1-depth`           | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Check /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.1-redux`           | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Check /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.1.1-pro`           | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Cross /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.1-pro`             | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Cross /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.1-schnell-Free`    | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Cross /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.1-kontext-pro`     | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Check /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.1-kontext-max`     | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Check /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.1-kontext-dev`     | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Check /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.2-pro`             | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Check /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.2-flex`            | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Check /> | <Cross /> | 1                  |
+| `black-forest-labs/FLUX.2-dev`             | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Cross /> | <Cross /> | 1                  |
+| `google/gemini-3-pro-image`                | 显式指定宽和高；接受的尺寸取决于具体模型。 | <Cross /> | <Cross /> | 1                  |
+
+{/* model-capabilities:togetherai-image:end */}
 
 <Note>
   完整的可用图像模型及其能力列表请参见 [Together.ai 模型
@@ -290,11 +356,15 @@ const { embedding } = await embed({
 
 ### 模型能力
 
+{/* model-capabilities:togetherai-embedding:start */}
+
 | 模型                                      | Dimensions | Max Tokens |
 | ----------------------------------------- | ---------- | ---------- |
 | `BAAI/bge-large-en-v1.5`                  | 1024       | 512        |
 | `Alibaba-NLP/gte-modernbert-base`         | 768        | 8192       |
 | `intfloat/multilingual-e5-large-instruct` | 1024       | 514        |
+
+{/* model-capabilities:togetherai-embedding:end */}
 
 <Note>
   完整的可用嵌入模型列表请参见 [Together.ai 模型
@@ -372,6 +442,36 @@ const { ranking } = await rerank({
 
 ### 模型能力
 
-| 模型                                  |
-| ------------------------------------- |
-| `mixedbread-ai/Mxbai-Rerank-Large-V2` |
+{/* model-capabilities:togetherai-reranking:start */}
+
+| 模型                                  | 文本文档   | 对象文档   | Top N     |
+| ------------------------------------- | ---------- | ---------- | --------- |
+| `Salesforce/Llama-Rank-v1`            | <Check />  | <Check />  | <Check /> |
+| `mixedbread-ai/Mxbai-Rerank-Large-V2` | <Check />  | <Check />  | <Check /> |
+
+{/* model-capabilities:togetherai-reranking:end */}
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:togetherai-provider-options:start */}
+
+| 操作      | 选项                     | 描述                                                                                                                                                                                          |
+| --------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| embedding | `dimensions`             | 生成的输出嵌入应有的维度数。仅在 text-embedding-3 及之后的模型上支持。                                                                                                                        |
+| embedding | `user`                   | 代表你最终用户的唯一标识符，可帮助提供商监控和检测滥用行为。                                                                                                                                  |
+| language  | `user`                   | 代表你最终用户的唯一标识符，可帮助提供商监控和检测滥用行为。                                                                                                                                  |
+| language  | `reasoningEffort`        | 推理模型的推理力度。默认为 `medium`。设为 `null` 会发送 `"reasoning_effort": null`，适用于那些对显式 `null` 与省略字段区别对待的提供商。                                                        |
+| language  | `textVerbosity`          | 控制生成文本的详尽程度。默认为 `medium`。                                                                                                                                                     |
+| language  | `strictJsonSchema`       | 是否使用严格的 JSON schema 校验。为 true 时，模型会使用受限解码来保证符合 schema。仅当提供商支持结构化输出且提供了 schema 时才会使用。                                                          |
+| language  | `echo`                   | 除补全之外，还回显提示词。                                                                                                                                                                    |
+| language  | `logitBias`              | 调整指定 token 出现在补全中的可能性。接受一个 JSON 对象，将 token（以其在 GPT 分词器中的 token ID 指定）映射到 -100 到 100 之间的关联偏置值。                                                  |
+| language  | `suffix`                 | 紧跟在插入文本补全之后的后缀。                                                                                                                                                                |
+| image     | `steps`                  | 生成步数。更高的取值可以提升质量。                                                                                                                                                            |
+| image     | `guidance`               | 图像生成的引导强度。                                                                                                                                                                          |
+| image     | `negative_prompt`        | 用于引导规避内容的负向提示词。                                                                                                                                                                |
+| image     | `disable_safety_checker` | 禁用图像生成的安全检查器。为 true 时，API 不会拒绝被标记为潜在 NSFW 的图像。Flux Schnell Free 和 Flux Pro 模型不可用。                                                                          |
+| reranking | `rankFields`             | 要按其排序的 JSON 对象文档中的键列表。默认使用所有提供的键进行排序。                                                                                                                          |
+
+{/* model-capabilities:togetherai-provider-options:end */}

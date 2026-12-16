@@ -584,7 +584,7 @@ export const generateChartConfig = async (
     const { output: config } = await generateText({
       model: 'openai/gpt-6-astra',
       instructions: 'You are a data visualization expert.',
-      prompt: `Given the following data from a SQL query result, generate the chart config that best visualises the data and answers the users query.
+      prompt: `Given the following data from a SQL query result, generate the chart config that best visualizes the data and answers the user's query.
       For multiple groups use multi-lines.
 
       Here is an example complete config:

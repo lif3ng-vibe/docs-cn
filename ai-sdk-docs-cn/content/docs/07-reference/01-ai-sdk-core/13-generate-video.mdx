@@ -161,7 +161,7 @@ console.log(videos);
       type: '(options: { url: URL; abortSignal?: AbortSignal }) => Promise<{ data: Uint8Array; mediaType: string | undefined }>',
       isOptional: true,
       description:
-        '用于从 URL 获取视频的自定义下载函数。可使用 `ai` 中的 `createDownload()` 创建带自定义大小限制的下载函数，例如 `createDownload({ maxBytes: 50 * 1024 * 1024 })`。默认：内置下载，限制 2 GiB。',
+        '用于从 URL 获取视频的自定义下载函数。可使用 `ai` 中的 `createDownload()` 创建带自定义大小限制的下载函数（例如 `createDownload({ maxBytes: 50 * 1024 * 1024 })`），或使用 fetch 传输（例如在 Node.js 上对不受信任的 URL 使用 `createDownload({ fetch })` 搭配 `guarded-fetch`）。默认：内置下载，限制 2 GiB。',
     },
     {
       name: 'poll',
@@ -213,7 +213,8 @@ console.log(videos);
     {
       name: 'video',
       type: 'GeneratedFile',
-      description: '生成的第一个视频。',
+      description:
+        'SDK 能获取到的第一个视频。对于仅上传（upload-only）的结果，访问此属性会抛出 NoVideoGeneratedError；请改用 uploadedVideos。',
       properties: [
         {
           type: 'GeneratedFile',
@@ -263,6 +264,12 @@ console.log(videos);
           ],
         },
       ],
+    },
+    {
+      name: 'uploadedVideos',
+      type: 'number',
+      description:
+        '由提供商直接交付到调用方管理的存储中的视频数量。这些视频不会被下载，也不包含在 videos 中。',
     },
     {
       name: 'warnings',

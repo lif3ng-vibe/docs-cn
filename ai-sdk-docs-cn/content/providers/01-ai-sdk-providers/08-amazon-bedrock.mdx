@@ -1,17 +1,64 @@
 ---
 title: Amazon Bedrock
-description: 了解如何使用 Amazon Bedrock 提供商。
+description: 了解如何通过 AI Gateway 与直接提供商使用 Amazon Bedrock。
 ---
 
 # Amazon Bedrock 提供商
 
 [AI SDK](/docs) 的 Amazon Bedrock 提供商为 [Amazon Bedrock](https://aws.amazon.com/bedrock) API 提供语言模型支持。
+要使用其目录中的模型，推荐从 [AI Gateway](/providers/ai-sdk-providers/ai-gateway) 开始，或者使用 `@ai-sdk/amazon-bedrock` 直接连接 Amazon Bedrock。
 
-## 安装
+```ts provider="amazon" model="amazon/nova-pro"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
 
-Bedrock 提供商包含在 `@ai-sdk/amazon-bedrock` 模块中。你可以使用以下命令安装：
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+  __GATEWAY_OPTIONS__,
+});
 
-<InstallPackages packages="@ai-sdk/amazon-bedrock" />
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+上例将 `providerOptions.gateway.order` 设为 `['bedrock']`。这会先把请求发送给 Amazon Bedrock；如果 Amazon Bedrock 不可用或请求失败，则回退（fallback）到提供同一模型的其他可用提供商。`order` 只表示偏好，不会把回退限制在 Amazon Bedrock 上。参见[提供商排序](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+下拉列表列出了通过 Gateway 由 Amazon Bedrock 服务的模型，并附有对应的直接提供商示例。提供商的可用性取决于具体模型以及你团队的[提供商允许列表（Provider Allowlist）](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+## 使用 `@ai-sdk/amazon-bedrock`
+
+要直接访问 Amazon Bedrock，请安装 `ai` 和 `@ai-sdk/amazon-bedrock`：
+
+<InstallPackages packages="ai @ai-sdk/amazon-bedrock" />
+
+在 `AWS_BEARER_TOKEN_BEDROCK` 环境变量中设置你的 Amazon Bedrock API 凭据：
+
+```bash
+export AWS_BEARER_TOKEN_BEDROCK=your_api_key_here
+export AWS_REGION=us-east-1
+```
+
+需要进行 AWS 身份验证、使用账户专属的推理配置文件（inference profile）或 Bedrock 专属 API 时，请使用直接提供商。Gateway 与 Bedrock 使用不同的模型 ID。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/amazon-bedrock` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 ### 前置条件
 
@@ -156,7 +203,9 @@ const amazonBedrock = createAmazonBedrock({
   可选。用于 API 调用的 AWS 凭证提供程序链。
   默认使用指定的凭证。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  可以传入一个回调，在每次请求前解析 API 密钥。回调可以返回字符串或 Promise；token 的缓存与更新由调用方自行管理。回调或 Promise 会选择 API 密钥验证方式，且必须解析为非空字符串；查找失败不会切换验证方式。
 
   可选。用于 Bearer token 身份验证请求的 API 密钥。
   提供后将替代 AWS SigV4 验证。
@@ -231,6 +280,10 @@ Amazon Bedrock 语言模型也可以在 `streamText` 函数中使用
 - `"outputFormat"`：使用 Bedrock 原生的 `output_config.format` 参数。
 - `"jsonTool"`：使用一个特殊的 `json` 工具并强制工具选择。
 - `"auto"`：支持时使用原生结构化输出，否则回退到 JSON 工具。这是默认值。
+
+在 `"auto"` 模式下，受支持的 Claude 5 模型会对兼容的 schema 使用原生输出。递归引用、开放对象（open object），以及可选属性超过十个的 schema 会回退到 JSON 工具，对拒绝强制工具调用的模型则回退为 JSON 指令。
+
+JSON 工具回退会限制可用的应用工具：`toolChoice: 'none'` 只发送内部的 JSON 响应工具；具名工具选择（named tool choice）则只发送该应用工具与 JSON 响应工具。回退可能在未调用具名应用工具的情况下生成 JSON 响应；如果你的应用依赖该调用，请校验最终选中的调用。
 
 在 `"auto"` 模式下，Claude Sonnet 4.6 和 Claude Haiku 4.5 会使用 JSON 工具
 回退，因为原生结构化输出在不同工作负载和 Bedrock 账户间可能不稳定。如果原生结构化输出
@@ -617,8 +670,9 @@ Amazon Bedrock 支持模型创建方专属的推理（reasoning）特性：
 
 - Anthropic（例如 `claude-sonnet-4-5-20250929`）：通过 `reasoningConfig` 提供商选项启用，并以 token 为单位指定思考预算（最小值：`1024`，最大值：`64000`）。
 - Amazon（例如 `us.amazon.nova-2-lite-v1:0`）：通过 `reasoningConfig` 提供商选项启用，并指定最大推理力度级别（`'low' | 'medium' | 'high'`）。
+- Amazon Ergo（例如 `global.amazon.ergo-1.0`）：始终进行推理。可通过顶层 `reasoning` 参数，或 `reasoningConfig` 提供商选项中的 `maxReasoningEffort` 设置力度（`'low' | 'medium' | 'high' | 'xhigh' | 'max'`）。参见 [Amazon Ergo](#amazon-ergo)。
 
-你也可以使用顶层的 `reasoning` 参数。对于 Amazon Nova 2，`'xhigh'` 和 `'max'` 会被映射为 `'high'` 并伴随一条兼容性警告。Anthropic 和 OpenAI 的力度映射则保留 `'max'`。
+你也可以使用顶层的 `reasoning` 参数。
 
 Bedrock 会将部分的 `providerOptions.amazonBedrock.reasoningConfig` 与
 可移植推理设置合并，保留显式给定的值，并为模型的推理 API 推导出缺失字段。
@@ -628,10 +682,12 @@ Bedrock 会将部分的 `providerOptions.amazonBedrock.reasoningConfig` 与
 同样会保留可移植推理。
 
 基于力度的 Anthropic 模型可以将可移植力度与显式的思考配置结合使用。禁用类型会阻止
-力度/预算的推导；即便提供了启用的类型或预算，可移植的 `reasoning: 'none'` 也会在
-Anthropic 模型上禁用思考。省略可移植推理或使用 `'provider-default'` 时，提供商配置
-保持不变。旧版 `bedrock` 提供商选项键遵循相同的规则。优先级细节请参阅
+力度/预算的推导；即便提供了启用的类型或预算，可移植的 `reasoning: 'none'` 也会请求在
+Anthropic 模型上禁用思考。省略可移植推理或使用 `'provider-default'` 时，则使用提供商
+配置。旧版 `bedrock` 提供商选项键遵循相同的规则。优先级细节请参阅
 [推理指南](/docs/ai-sdk-core/reasoning#优先级规则)。
+
+`reasoning: 'none'` 和 `reasoningConfig: { type: 'disabled' }` 都会为支持该字段的 Anthropic 模型显式发送 `thinking: { type: 'disabled' }`。对于 Claude 3.5 及更早的模型，提供商会省略 `thinking`，因为这些模型不支持该字段。要求必须进行思考的模型会在支持时使用 `between_tools`，否则使用自适应思考。对于自适应回退，可移植的 `reasoning: 'none'` 会依次采用显式的 `maxReasoningEffort`、原始的 `output_config.effort`，两者都未提供时默认使用低力度。不支持的禁用设置会产生警告。如果模型在 `xhigh` 或 `max` 力度下拒绝禁用思考或 `between_tools` 思考，提供商会把力度降为 `high` 并发出警告。
 
 ```ts
 import {
@@ -672,6 +728,42 @@ console.log(amazonResult.text); // text response
 对于 Anthropic 模型，Bedrock 的 `maxTokens` 上限同时包含思考和最终文本。
 因此提供商在设置 `maxTokens` 时会把 `budgetTokens` 加到 `maxOutputTokens` 上。
 省略 `maxOutputTokens` 时，提供商会在默认值 `4096` 的基础上加上 `budgetTokens`。
+
+### Amazon Ergo
+
+[Amazon Ergo](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html)
+通过推理配置文件 ID 调用：`us.amazon.ergo-1.0` 或
+`global.amazon.ergo-1.0`。该模型始终进行推理，因此 `reasoning: 'none'` 和
+`reasoning: 'minimal'` 会以低力度发送并伴随一条警告。
+
+Bedrock 返回的 Amazon Ergo 推理内容是加密的。要获得可读的摘要，
+请通过 `additionalModelRequestFields` 请求一份：
+
+```ts
+import {
+  amazonBedrock,
+  type AmazonBedrockLanguageModelChatOptions,
+} from '@ai-sdk/amazon-bedrock';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: amazonBedrock('global.amazon.ergo-1.0'),
+  prompt: 'How many people will live in the world in 2040?',
+  reasoning: 'medium',
+  providerOptions: {
+    amazonBedrock: {
+      additionalModelRequestFields: { reasoning: { summary: 'auto' } },
+    } satisfies AmazonBedrockLanguageModelChatOptions,
+  },
+});
+
+console.log(result.reasoningText); // reasoning summary
+console.log(result.text); // text response
+```
+
+Amazon Ergo 只接受文本输入。它在 Converse API 上会拒绝 `temperature`、`topP` 和
+`stopSequences` 设置，因此提供商会移除它们并返回一条警告。推理会占用输出上限的一部分：设置
+`maxOutputTokens` 时，AWS 建议至少取 `8192`。
 
 关于如何将推理集成到你的聊天机器人中，请参阅
 [AI SDK UI：聊天机器人](/docs/ai-sdk-ui/chatbot#推理)了解更多细节。
@@ -897,67 +989,73 @@ const computerTool = amazonBedrock.tools.computer_20241022({
 
 ### 模型能力
 
+{/* model-capabilities:amazon-bedrock-language:start */}
+
 | 模型                                           | 图像输入    | 对象生成          | 工具使用   | 工具流式传输   |
 | ---------------------------------------------- | ----------- | ----------------- | ---------- | -------------- |
 | `amazon.titan-tg1-large`                       | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `amazon.titan-text-express-v1`                 | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `amazon.titan-text-lite-v1`                    | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `us.amazon.nova-premier-v1:0`                  | <Check />   | <Check />         | <Check />  | <Check />      |
-| `us.amazon.nova-pro-v1:0`                      | <Check />   | <Check />         | <Check />  | <Check />      |
-| `us.amazon.nova-lite-v1:0`                     | <Check />   | <Check />         | <Check />  | <Check />      |
-| `us.amazon.nova-micro-v1:0`                    | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `anthropic.claude-haiku-4-5-20251001-v1:0`     | <Check />   | <Check />         | <Check />  | <Check />      |
-| `anthropic.claude-sonnet-4-20250514-v1:0`      | <Check />   | <Check />         | <Check />  | <Check />      |
-| `anthropic.claude-sonnet-4-5-20250929-v1:0`    | <Check />   | <Check />         | <Check />  | <Check />      |
-| `anthropic.claude-opus-4-20250514-v1:0`        | <Check />   | <Check />         | <Check />  | <Check />      |
-| `anthropic.claude-opus-4-1-20250805-v1:0`      | <Check />   | <Check />         | <Check />  | <Check />      |
-| `anthropic.claude-3-5-sonnet-20241022-v2:0`    | <Check />   | <Check />         | <Check />  | <Check />      |
-| `anthropic.claude-3-5-sonnet-20240620-v1:0`    | <Check />   | <Check />         | <Check />  | <Check />      |
-| `anthropic.claude-3-opus-20240229-v1:0`        | <Check />   | <Check />         | <Check />  | <Check />      |
-| `anthropic.claude-3-sonnet-20240229-v1:0`      | <Check />   | <Check />         | <Check />  | <Check />      |
-| `anthropic.claude-3-haiku-20240307-v1:0`       | <Check />   | <Check />         | <Check />  | <Check />      |
-| `us.anthropic.claude-sonnet-4-20250514-v1:0`   | <Check />   | <Check />         | <Check />  | <Check />      |
-| `us.anthropic.claude-sonnet-4-5-20250929-v1:0` | <Check />   | <Check />         | <Check />  | <Check />      |
-| `us.anthropic.claude-opus-4-20250514-v1:0`     | <Check />   | <Check />         | <Check />  | <Check />      |
-| `us.anthropic.claude-opus-4-1-20250805-v1:0`   | <Check />   | <Check />         | <Check />  | <Check />      |
-| `us.anthropic.claude-3-5-sonnet-20241022-v2:0` | <Check />   | <Check />         | <Check />  | <Check />      |
-| `us.anthropic.claude-3-5-sonnet-20240620-v1:0` | <Check />   | <Check />         | <Check />  | <Check />      |
-| `us.anthropic.claude-3-sonnet-20240229-v1:0`   | <Check />   | <Check />         | <Check />  | <Check />      |
-| `us.anthropic.claude-3-opus-20240229-v1:0`     | <Check />   | <Check />         | <Check />  | <Check />      |
-| `us.anthropic.claude-3-haiku-20240307-v1:0`    | <Check />   | <Check />         | <Check />  | <Check />      |
 | `anthropic.claude-v2`                          | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `anthropic.claude-v2:1`                        | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `anthropic.claude-instant-v1`                  | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `anthropic.claude-haiku-4-5-20251001-v1:0`     | <Check />   | <Check />         | <Check />  | <Check />      |
+| `anthropic.claude-sonnet-4-5-20250929-v1:0`    | <Check />   | <Check />         | <Check />  | <Check />      |
+| `anthropic.claude-sonnet-4-20250514-v1:0`      | <Check />   | <Check />         | <Check />  | <Check />      |
+| `anthropic.claude-opus-4-20250514-v1:0`        | <Check />   | <Check />         | <Check />  | <Check />      |
+| `anthropic.claude-opus-4-1-20250805-v1:0`      | <Check />   | <Check />         | <Check />  | <Check />      |
+| `anthropic.claude-3-5-sonnet-20240620-v1:0`    | <Check />   | <Check />         | <Check />  | <Check />      |
+| `anthropic.claude-3-5-sonnet-20241022-v2:0`    | <Check />   | <Check />         | <Check />  | <Check />      |
+| `anthropic.claude-3-sonnet-20240229-v1:0`      | <Check />   | <Check />         | <Check />  | <Check />      |
+| `anthropic.claude-3-haiku-20240307-v1:0`       | <Check />   | <Check />         | <Check />  | <Check />      |
+| `anthropic.claude-3-opus-20240229-v1:0`        | <Check />   | <Check />         | <Check />  | <Check />      |
 | `cohere.command-text-v14`                      | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `cohere.command-light-text-v14`                | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `cohere.command-r-v1:0`                        | <Cross />   | <Cross />         | <Check />  | <Cross />      |
 | `cohere.command-r-plus-v1:0`                   | <Cross />   | <Cross />         | <Check />  | <Cross />      |
-| `us.deepseek.r1-v1:0`                          | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `meta.llama3-8b-instruct-v1:0`                 | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `meta.llama3-70b-instruct-v1:0`                | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `meta.llama3-1-8b-instruct-v1:0`               | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `meta.llama3-1-70b-instruct-v1:0`              | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `meta.llama3-8b-instruct-v1:0`                 | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `meta.llama3-1-405b-instruct-v1:0`             | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `meta.llama3-1-70b-instruct-v1:0`              | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `meta.llama3-1-8b-instruct-v1:0`               | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `meta.llama3-2-11b-instruct-v1:0`              | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `meta.llama3-2-1b-instruct-v1:0`               | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `meta.llama3-2-3b-instruct-v1:0`               | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `meta.llama3-2-11b-instruct-v1:0`              | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `meta.llama3-2-90b-instruct-v1:0`              | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `us.meta.llama3-2-1b-instruct-v1:0`            | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `us.meta.llama3-2-3b-instruct-v1:0`            | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `us.meta.llama3-2-11b-instruct-v1:0`           | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `us.meta.llama3-2-90b-instruct-v1:0`           | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `us.meta.llama3-1-8b-instruct-v1:0`            | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `us.meta.llama3-1-70b-instruct-v1:0`           | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `us.meta.llama3-3-70b-instruct-v1:0`           | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `us.meta.llama4-scout-17b-instruct-v1:0`       | <Cross />   | <Check />         | <Check />  | <Check />      |
-| `us.meta.llama4-maverick-17b-instruct-v1:0`    | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `mistral.mistral-7b-instruct-v0:2`             | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `mistral.mixtral-8x7b-instruct-v0:1`           | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `mistral.mistral-large-2402-v1:0`              | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
 | `mistral.mistral-small-2402-v1:0`              | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
-| `us.mistral.pixtral-large-2502-v1:0`           | <Check />   | <Check />         | <Check />  | <Check />      |
 | `openai.gpt-oss-120b-1:0`                      | <Cross />   | <Check />         | <Check />  | <Check />      |
 | `openai.gpt-oss-20b-1:0`                       | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `amazon.titan-text-lite-v1`                    | <Cross />   | <Cross />         | <Cross />  | <Cross />      |
+| `us.amazon.nova-premier-v1:0`                  | <Check />   | <Check />         | <Check />  | <Check />      |
+| `us.amazon.nova-pro-v1:0`                      | <Check />   | <Check />         | <Check />  | <Check />      |
+| `us.amazon.nova-micro-v1:0`                    | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `us.amazon.nova-lite-v1:0`                     | <Check />   | <Check />         | <Check />  | <Check />      |
+| `us.anthropic.claude-3-sonnet-20240229-v1:0`   | <Check />   | <Check />         | <Check />  | <Check />      |
+| `us.anthropic.claude-3-opus-20240229-v1:0`     | <Check />   | <Check />         | <Check />  | <Check />      |
+| `us.anthropic.claude-3-haiku-20240307-v1:0`    | <Check />   | <Check />         | <Check />  | <Check />      |
+| `us.anthropic.claude-3-5-sonnet-20240620-v1:0` | <Check />   | <Check />         | <Check />  | <Check />      |
+| `us.anthropic.claude-3-5-sonnet-20241022-v2:0` | <Check />   | <Check />         | <Check />  | <Check />      |
+| `us.anthropic.claude-sonnet-4-5-20250929-v1:0` | <Check />   | <Check />         | <Check />  | <Check />      |
+| `us.anthropic.claude-sonnet-4-20250514-v1:0`   | <Check />   | <Check />         | <Check />  | <Check />      |
+| `us.anthropic.claude-opus-4-20250514-v1:0`     | <Check />   | <Check />         | <Check />  | <Check />      |
+| `us.anthropic.claude-opus-4-1-20250805-v1:0`   | <Check />   | <Check />         | <Check />  | <Check />      |
+| `us.meta.llama3-2-11b-instruct-v1:0`           | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `us.meta.llama3-2-3b-instruct-v1:0`            | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `us.meta.llama3-2-90b-instruct-v1:0`           | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `us.meta.llama3-2-1b-instruct-v1:0`            | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `us.meta.llama3-1-8b-instruct-v1:0`            | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `us.meta.llama3-1-70b-instruct-v1:0`           | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `us.meta.llama3-3-70b-instruct-v1:0`           | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `us.deepseek.r1-v1:0`                          | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `us.mistral.pixtral-large-2502-v1:0`           | <Check />   | <Check />         | <Check />  | <Check />      |
+| `us.meta.llama4-scout-17b-instruct-v1:0`       | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `us.meta.llama4-maverick-17b-instruct-v1:0`    | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `us.amazon.ergo-1.0`                           | <Cross />   | <Check />         | <Check />  | <Check />      |
+| `global.amazon.ergo-1.0`                       | <Cross />   | <Check />         | <Check />  | <Check />      |
+
+{/* model-capabilities:amazon-bedrock-language:end */}
 
 <Note>
   上表列出了常用模型。可用模型的完整列表请参阅
@@ -1098,6 +1196,8 @@ const { embeddings } = await embedMany({
 
 ### 模型能力
 
+{/* model-capabilities:amazon-bedrock-embedding:start */}
+
 | 模型                           | 默认维度           | 自定义维度        |
 | ------------------------------ | ------------------ | ----------------- |
 | `amazon.titan-embed-text-v1`   | 1536               | <Cross />         |
@@ -1105,6 +1205,9 @@ const { embeddings } = await embedMany({
 | `amazon.nova-embed-text-v2:0`  | 1024               | <Check />         |
 | `cohere.embed-english-v3`      | 1024               | <Cross />         |
 | `cohere.embed-multilingual-v3` | 1024               | <Cross />         |
+| `cohere.embed-v4:0`            | 1536               | <Check />         |
+
+{/* model-capabilities:amazon-bedrock-embedding:end */}
 
 ## 重排序模型
 
@@ -1171,10 +1274,14 @@ const { ranking } = await rerank({
 
 ### 模型能力
 
-| 模型                   |
-| ---------------------- |
-| `amazon.rerank-v1:0`   |
-| `cohere.rerank-v3-5:0` |
+{/* model-capabilities:amazon-bedrock-reranking:start */}
+
+| 模型                   | 文本文档   | 对象文档   | Top N     |
+| ---------------------- | -------------- | ---------------- | --------- |
+| `amazon.rerank-v1:0`   | <Check />      | <Check />        | <Check /> |
+| `cohere.rerank-v3-5:0` | <Check />      | <Check />        | <Check /> |
+
+{/* model-capabilities:amazon-bedrock-reranking:end */}
 
 ## 图像模型
 
@@ -1437,9 +1544,13 @@ Amazon Nova Canvas 模型支持自定义尺寸，约束如下：
 更多信息请参阅[图像生成访问与
 使用](https://docs.aws.amazon.com/nova/latest/userguide/image-gen-access.html)。
 
-| 模型                      | 尺寸                                                                                                  |
-| ------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `amazon.nova-canvas-v1:0` | 自定义尺寸：每边 320-4096px（必须能被 16 整除），宽高比 1:4 到 4:1，最大 4.2M 像素 |
+{/* model-capabilities:amazon-bedrock-image:start */}
+
+| 模型                      | 尺寸                                                                                 | 图像编辑   | 蒙版输入   | 每次调用最大图像数 |
+| ------------------------- | ------------------------------------------------------------------------------------ | ---------- | ---------- | ------------------- |
+| `amazon.nova-canvas-v1:0` | 每边 320–4096 像素，且能被 16 整除；宽高比 1:4 到 4:1；总像素数少于 4,194,304。 | <Check />  | <Check />  | 5                   |
+
+{/* model-capabilities:amazon-bedrock-image:end */}
 
 ## 响应头
 
@@ -1549,7 +1660,9 @@ const bedrockAnthropic = createBedrockAnthropic({
 
   可选。用于临时凭证。当**两个**访问密钥都以字符串形式设置时，如需要请在此传入 token；此时不会使用环境变量中的 `AWS_SESSION_TOKEN`。如果任一密钥来自环境变量，省略 `sessionToken` 则允许使用 `AWS_SESSION_TOKEN`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  可以传入一个回调，在每次请求前解析 API 密钥。回调可以返回字符串或 Promise；token 的缓存与更新由调用方自行管理。回调或 Promise 会选择 API 密钥验证方式，且必须解析为非空字符串；查找失败不会切换验证方式。
 
   用于 Bearer token 身份验证请求的 API 密钥。
   提供后将替代 AWS SigV4 验证。
@@ -1747,6 +1860,7 @@ const result = await generateText({
 
 Anthropic 在 Bedrock 上为 Claude 3.7 和 Claude 4 模型提供推理支持，包括：
 
+- `us.anthropic.claude-fable-5-2`
 - `us.anthropic.claude-fable-5-1`
 - `us.anthropic.claude-sonnet-5-5`
 - `us.anthropic.claude-sonnet-5`
@@ -1791,9 +1905,12 @@ Anthropic 的 `max_tokens` 上限同时包含思考和最终文本。为了给�
 
 ### 模型能力
 
+{/* model-capabilities:amazon-bedrock-anthropic:start */}
+
 | 模型                                           | 图像输入    | 对象生成          | 工具使用   | 计算机使用   | 推理      |
 | ---------------------------------------------- | ----------- | ----------------- | ---------- | ------------ | --------- |
 | `us.anthropic.claude-fable-5-1`                | <Check />   | <Check />         | <Check />  | <Check />    | <Check /> |
+| `us.anthropic.claude-fable-5-2`                | <Check />   | <Check />         | <Check />  | <Check />    | <Check /> |
 | `us.anthropic.claude-sonnet-5-5`               | <Check />   | <Check />         | <Check />  | <Check />    | <Check /> |
 | `us.anthropic.claude-sonnet-5`                 | <Check />   | <Check />         | <Check />  | <Check />    | <Check /> |
 | `us.anthropic.claude-haiku-5-5`                | <Check />   | <Check />         | <Check />  | <Check />    | <Check /> |
@@ -1808,6 +1925,8 @@ Anthropic 的 `max_tokens` 上限同时包含思考和最终文本。为了给�
 | `us.anthropic.claude-opus-4-1-20250805-v1:0`   | <Check />   | <Check />         | <Check />  | <Check />    | <Check /> |
 | `us.anthropic.claude-haiku-4-5-20251001-v1:0`  | <Check />   | <Check />         | <Check />  | <Check />    | <Check /> |
 | `us.anthropic.claude-3-5-sonnet-20241022-v2:0` | <Check />   | <Check />         | <Check />  | <Cross />    | <Cross /> |
+
+{/* model-capabilities:amazon-bedrock-anthropic:end */}
 
 <Note>
   Bedrock Anthropic 提供商使用原生 InvokeModel API，支持
@@ -1865,7 +1984,9 @@ const bedrockMantle = createBedrockMantle({
   可选。用于 API 调用的 AWS 会话 token。
   默认使用 `AWS_SESSION_TOKEN` 环境变量。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  可以传入一个回调，在每次请求前解析 API 密钥。回调可以返回字符串或 Promise；token 的缓存与更新由调用方自行管理。回调或 Promise 会选择 API 密钥验证方式，且必须解析为非空字符串；查找失败不会切换验证方式。
 
   用于 Bearer token 身份验证请求的 API 密钥。
   提供后将替代 AWS SigV4 验证。
@@ -1961,12 +2082,16 @@ const { text } = await generateText({
 
 ### 模型能力
 
+{/* model-capabilities:amazon-bedrock-mantle:start */}
+
 | 模型                            | Chat Completions | Responses API |
 | ------------------------------- | ---------------- | ------------- |
 | `openai.gpt-oss-20b`            | <Check />        | <Check />     |
 | `openai.gpt-oss-120b`           | <Check />        | <Check />     |
 | `openai.gpt-oss-safeguard-20b`  | <Check />        | <Cross />     |
 | `openai.gpt-oss-safeguard-120b` | <Check />        | <Cross />     |
+
+{/* model-capabilities:amazon-bedrock-mantle:end */}
 
 <Note>
   Bedrock Mantle 提供商使用与 OpenAI 兼容的 API 格式。通过 Mantle 端点可用的
@@ -1984,3 +2109,37 @@ Amazon Bedrock 提供商在 2.x 版本中被重写，移除了对
 `accessKeyId`、`secretAccessKey` 和 `sessionToken` 设置。
 
 静态 IAM 用户密钥不需要 `sessionToken`。
+
+## 提供商选项参考
+
+以下选项定义由提供商目录生成。
+
+{/* model-capabilities:amazon-bedrock-provider-options:start */}
+
+| 操作      | 选项                           | 说明                                                                    |
+| --------- | ------------------------------ | ----------------------------------------------------------------------- |
+| language  | `structuredOutputMode`         | 选择原生结构化输出或 JSON 工具。                                        |
+| language  | `additionalModelRequestFields` | 额外的模型专属推理字段。                                                |
+| language  | `reasoningConfig`              | 思考模式、预算、力度与展示。                                            |
+| language  | `anthropicBeta`                | 要启用的 Anthropic beta 特性。                                          |
+| language  | `serviceTier`                  | 请求的服务层级。                                                        |
+| language  | `requestMetadata`              | 调用日志与成本归因元数据。                                              |
+| embedding | `dimensions`                   | Titan v2 输出维度。                                                     |
+| embedding | `normalize`                    | 归一化 Titan v2 嵌入。                                                  |
+| embedding | `embeddingDimension`           | Nova 输出维度。                                                         |
+| embedding | `embeddingPurpose`             | Nova 嵌入用途。                                                         |
+| embedding | `inputType`                    | Cohere 嵌入输入类型。                                                   |
+| embedding | `truncate`                     | Cohere 或 Nova 的截断模式。                                             |
+| embedding | `outputDimension`              | Cohere v4 输出维度。                                                    |
+| image     | `quality`                      | 图像质量。                                                              |
+| image     | `negativeText`                 | 要避开的内容。                                                          |
+| image     | `cfgScale`                     | 提示词遵循度比例。                                                      |
+| image     | `style`                        | 图像生成风格。                                                          |
+| image     | `taskType`                     | 生成、变体、局部重绘、外扩绘制或背景移除。                              |
+| image     | `maskPrompt`                   | 描述蒙版区域的文本。                                                    |
+| image     | `outPaintingMode`              | 外扩绘制模式。                                                          |
+| image     | `similarityStrength`           | 与参考图像的相似度。                                                    |
+| reranking | `nextToken`                    | 分页 token。                                                            |
+| reranking | `additionalModelRequestFields` | 额外的模型专属重排序字段。                                              |
+
+{/* model-capabilities:amazon-bedrock-provider-options:end */}

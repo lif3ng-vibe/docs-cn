@@ -52,7 +52,8 @@
       "snap": "2026-08-20",
       "translatedAt": "2026-08-20",
       "updatedAt": "2026-08-20",
-      "upstreamSha": "0ab1b63a410a03d3627979a109c8695de27af954"
+      "upstreamSha": "0ab1b63a410a03d3627979a109c8695de27af954",
+      "upstreamDocs": "md"
     }
   },
   {
@@ -73,7 +74,8 @@
       "snap": "2026-10-08",
       "translatedAt": "2026-10-08",
       "updatedAt": "2026-10-08",
-      "upstreamSha": "99613887d38df51bc7292d51fc2dcb4f7b820335"
+      "upstreamSha": "99613887d38df51bc7292d51fc2dcb4f7b820335",
+      "upstreamDocs": "md"
     }
   },
   {
@@ -107,7 +109,8 @@
       "snap": "2026-08-20",
       "translatedAt": "2026-08-20",
       "updatedAt": "2026-08-20",
-      "upstreamSha": "251fec7ec3b08059e4203863024e6123090a54e3"
+      "upstreamSha": "251fec7ec3b08059e4203863024e6123090a54e3",
+      "upstreamDocs": "md"
     }
   },
   {
@@ -127,7 +130,8 @@
       "snap": "2026-08-21",
       "translatedAt": "2026-08-21",
       "updatedAt": "2026-08-21",
-      "upstreamSha": "77e890740d3e0f34bf6665dea530372e341b6024"
+      "upstreamSha": "77e890740d3e0f34bf6665dea530372e341b6024",
+      "upstreamDocs": "md"
     }
   },
   {
@@ -165,7 +169,8 @@
       "snap": "2026-09-30",
       "translatedAt": "2026-09-30",
       "updatedAt": "2026-09-30",
-      "upstreamSha": "cc2c37dc2fd18a392e307354c10c1324df7e57c8"
+      "upstreamSha": "cc2c37dc2fd18a392e307354c10c1324df7e57c8",
+      "upstreamDocs": "md"
     }
   },
   {
@@ -273,10 +278,10 @@
     "meta": {
       "pages": "540 页",
       "stack": "geistdocs + Next.js 16",
-      "snap": "2026-10-09",
-      "translatedAt": "2026-10-09",
-      "updatedAt": "2026-10-09",
-      "upstreamSha": "1f7e5ad1f5cefbfc6948ade2cfa8454bf44b7bc2"
+      "snap": "2026-12-12",
+      "translatedAt": "2026-12-14",
+      "updatedAt": "2026-12-12",
+      "upstreamSha": "2c6308e770ace7cbce9d83e953e123571b5119ba"
     },
     "group": "docs-cn-2"
   },
@@ -570,10 +575,32 @@
     "meta": {
       "pages": "35 页",
       "stack": "Starlight 自建站（上游无文档站工程；base-links 顶层 rehype 免 sed）",
-      "snap": "main@eaf1701 2026-11-06",
-      "translatedAt": "2026-11-06",
-      "updatedAt": "2026-11-06",
-      "upstreamSha": "eaf1701"
+      "snap": "2026-12-14",
+      "translatedAt": "2026-12-14",
+      "updatedAt": "2026-12-14",
+      "upstreamSha": "17733d9af6ab1573c7a3ce3f0c37c544d60638dc",
+      "upstreamDocs": "md"
+    }
+  },
+  {
+    "name": "gstack · 设计版",
+    "slug": "gstack-site",
+    "desc": "gstack 中文文档 · 设计版（非官方翻译）——与默认版 gstack 并行部署对照的设计变体站（issue #17 三方向比稿、用户选定方向 A「工程操作手册」）：内容与 /docs-cn/gstack/ 完全一致（49 页中文 Starlight 站字节级复用、不重译，页面路径两站一致），呈现按 impeccable Read mode 定制——冷调工程纸白 + 墨黑 + 信号橙，Archivo/JetBrains Mono，§ 编号节首 opener、墨条表头规格表、全边框注意框、右页边注栏、手册式首页 hero。试用期并行站，是否只保留设计版由用户另行决定。",
+    "tags": [
+      "ai-agent",
+      "skills",
+      "cli-tool"
+    ],
+    "orig": "https://github.com/garrytan/gstack",
+    "repo": "https://github.com/garrytan/gstack",
+    "meta": {
+      "pages": "49 页",
+      "stack": "Starlight 0.42 自建设计版（主题层 CSS 变量/字体/首页覆写；base-links 顶层 rehype 免 sed）",
+      "snap": "2026-12-16",
+      "translatedAt": "2026-12-16",
+      "updatedAt": "2026-12-16",
+      "upstreamSha": "6bcda130f10340fa84911fddfbcbe4474f95b8df",
+      "upstreamDocs": "md"
     }
   },
   {

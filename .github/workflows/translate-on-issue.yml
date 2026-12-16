@@ -5,6 +5,8 @@ name: Translate docs site (issue 触发)
 # PR 后的迭代修改指令）。上游仓库可空——闭源站走「抓站→HTML 就地翻译→静态
 # 镜像」模式（见 publishing-docs-cn「CI 模式」的闭源站节）。产出 = PR（阶段
 # A+B+C），人工 review 合并 master 后由既有 deploy-pages.yml 上线。
+# design label（design-site 表单）= 设计稿模式：已译 Markdown 站不重译，impeccable
+# 出设计稿回帖，/reply 选定后以派生 slug <slug>-site 自建并行站（跳过对照登记）。
 #
 # 防护与约定：
 # - 门禁：触发者必须对仓库有写权限（防外部 issue / 评论烧 token）
@@ -36,12 +38,13 @@ on:
         required: false
         type: string
       mode:
-        description: 'run=完整翻译管线；sync=已收录站点增量同步（需 sync-site 表单 issue）；compare=仅对照登记；probe=仅测 PAT 对 docs-compare 访问'
+        description: 'run=完整翻译管线；sync=已收录站点增量同步（需 sync-site 表单 issue）；design=已译 Markdown 站出设计稿并自建并行站（需 design-site 表单 issue）；compare=仅对照登记；probe=仅测 PAT 对 docs-compare 访问'
         type: choice
         default: 'run'
         options:
           - run
           - sync
+          - design
           - compare
           - probe
 
@@ -76,6 +79,7 @@ jobs:
           MODE="${{ inputs.mode }}"
           [ -n "$MODE" ] || MODE=run
           SYNC_MODE=false
+          DESIGN_MODE=false
           # probe：只测 PAT 对 docs-compare 的访问（不进任何翻译/登记逻辑）
           if [ "$MODE" = "probe" ]; then
             if GH_TOKEN="${{ secrets.DOCS_CN_PAT }}" gh api repos/lif3ng-vibe/docs-compare --jq .full_name >/tmp/probe.out 2>&1; then
@@ -95,12 +99,13 @@ jobs:
           fi
           case "$EVENT" in
             issues)
-              if [ "$LABEL" != "translate" ] && [ "$LABEL" != "sync" ]; then
-                echo "label=[$LABEL] 非 translate/sync，跳过"
+              if [ "$LABEL" != "translate" ] && [ "$LABEL" != "sync" ] && [ "$LABEL" != "design" ]; then
+                echo "label=[$LABEL] 非 translate/sync/design，跳过"
                 SKIP=1
               else
                 ISSUE_NUMBER="${{ github.event.issue.number }}"
                 [ "$LABEL" = "sync" ] && SYNC_MODE=true || SYNC_MODE=false
+                [ "$LABEL" = "design" ] && DESIGN_MODE=true || DESIGN_MODE=false
               fi
               ;;
             issue_comment)
@@ -111,7 +116,9 @@ jobs:
                 /continue|*"C:/Program Files/Git/continue"|/reply*|*"C:/Program Files/Git/reply"*) \
                   ISSUE_NUMBER="${{ github.event.issue.number }}"
                   SYNC_LABELED="$(gh issue view "$ISSUE_NUMBER" --json labels --jq '[.labels[].name] | index("sync") != null' 2>/dev/null || echo false)"
-                  [ "$SYNC_LABELED" = "true" ] && SYNC_MODE=true || SYNC_MODE=false ;;
+                  DESIGN_LABELED="$(gh issue view "$ISSUE_NUMBER" --json labels --jq '[.labels[].name] | index("design") != null' 2>/dev/null || echo false)"
+                  [ "$SYNC_LABELED" = "true" ] && SYNC_MODE=true || SYNC_MODE=false
+                  [ "$DESIGN_LABELED" = "true" ] && DESIGN_MODE=true || DESIGN_MODE=false ;;
                 *) echo "非 /continue、/reply 评论，跳过"
                    SKIP=1 ;;
               esac
@@ -119,6 +126,7 @@ jobs:
             workflow_dispatch)
               ISSUE_NUMBER="$DISPATCH_ISSUE"
               [ "$MODE" = "sync" ] && SYNC_MODE=true || SYNC_MODE=false
+              [ "$MODE" = "design" ] && DESIGN_MODE=true || DESIGN_MODE=false
               ;;
             *)
               echo "未知事件 $EVENT，跳过"
@@ -146,6 +154,7 @@ jobs:
           esac
           echo "ISSUE_NUMBER=$ISSUE_NUMBER" >> "$GITHUB_ENV"
           echo "SYNC_MODE=$SYNC_MODE" >> "$GITHUB_ENV"
+          echo "DESIGN_MODE=$DESIGN_MODE" >> "$GITHUB_ENV"
           echo "DOCS_RUN=true" >> "$GITHUB_ENV"
 
       - name: checkout hub（PAT 持久凭据，供 checkpoint push）
@@ -165,8 +174,13 @@ jobs:
           set -euo pipefail
           gh issue view "$ISSUE_NUMBER" --json title --jq .title
           gh issue view "$ISSUE_NUMBER" --json body --jq .body > issue-body.md
-          if [ "$SYNC_MODE" != "true" ]; then
+          if [ "$SYNC_MODE" != "true" ] && [ "$DESIGN_MODE" != "true" ]; then
             node scripts/ci-parse-translate-issue.mjs issue-body.md >> "$GITHUB_ENV" 2>parse-err.log
+            exit 0
+          fi
+          if [ "$DESIGN_MODE" = "true" ]; then
+            # ---- design 分支：解析 → slug 须在设计稿名单 → 派生并行站 slug <slug>-site ----
+            node scripts/ci-parse-design-issue.mjs issue-body.md >> "$GITHUB_ENV" 2>parse-err.log
             exit 0
           fi
           # ---- sync 分支：解析 → slug 校验 → 重算变更 → verdict 分流 ----
@@ -238,7 +252,7 @@ jobs:
             cat parse-err.log
             echo '```'
             echo
-            echo "修正方式：编辑本 issue 正文把对应字段改对，然后重新触发（\`gh workflow run translate-on-issue.yml -f issue=${ISSUE_NUMBER}\`，或移除 translate label 再重新打上）。常见问题：仓库与文档站两个 URL 填反（github/gitlab/gitee/bitbucket 已支持自动对调）、站点形态=仅仓库 Markdown 但没填上游 git 仓库、slug 含非法字符。"
+            echo "修正方式：编辑本 issue 正文把对应字段改对，然后重新触发（\`gh workflow run translate-on-issue.yml -f issue=${ISSUE_NUMBER}\`，或移除对应的 translate/sync/design label 再重新打上）。常见问题：仓库与文档站两个 URL 填反（github/gitlab/gitee/bitbucket 已支持自动对调）、站点形态=仅仓库 Markdown 但没填上游 git 仓库、slug 含非法字符、设计稿单选了不在名单里的站。"
           } > parse-err-post.md
           gh issue comment "$ISSUE_NUMBER" -R "$REPO" --body-file parse-err-post.md
           gh issue edit "$ISSUE_NUMBER" -R "$REPO" --add-label blocked || true
@@ -295,8 +309,8 @@ jobs:
           echo "SITE_DIR=$SITE_DIR" >> "$GITHUB_ENV"
           echo "站点目录：$SITE_DIR"
 
-      - name: 升级 impeccable skill 到上游最新（from-md 设计稿依赖；失败回退仓库内版本不阻塞）
-        if: env.DOCS_RUN != 'false' && env.COMPARE_ONLY != 'true' && env.SITE_MODE == 'from-md'
+      - name: 升级 impeccable skill 到上游最新（from-md / design 设计稿依赖；失败回退仓库内版本不阻塞）
+        if: env.DOCS_RUN != 'false' && env.COMPARE_ONLY != 'true' && (env.SITE_MODE == 'from-md' || env.SITE_MODE == 'design')
         run: |
           set -euo pipefail
           if git clone --depth 1 https://github.com/pbakaus/impeccable /tmp/impeccable-latest 2>/tmp/impeccable-clone.log; then
@@ -395,6 +409,8 @@ jobs:
           SCOPE: ${{ env.SCOPE }}
           GLOSSARY_NOTES: ${{ env.GLOSSARY_NOTES }}
           SYNC_SITE_MODE: ${{ env.SYNC_SITE_MODE }}
+          DESIGN_NOTES: ${{ env.DESIGN_NOTES }}
+          SOURCE_DIR: ${{ env.SOURCE_DIR }}
           OVER_THRESHOLD: ${{ env.OVER_THRESHOLD }}
           ISSUE_NUMBER: ${{ env.ISSUE_NUMBER }}
           RESUME: ${{ env.RESUME }}
@@ -430,6 +446,36 @@ jobs:
           - push 一律用 origin 预配凭据（禁止拼带 token 的 URL 推 git）
           - dist 与 node_modules 不进 git
           - RESUME=${RESUME}：=1 时先读 progress.md 与 issue 评论，已 commit 批次绝不重做；=0 全新开工
+          EOF
+          )"
+          elif [ "${DESIGN_MODE:-false}" = "true" ]; then
+          PROMPT="$(cat <<EOF
+          你是本仓库（docs-cn hub）的设计稿模式执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md，按其「CI 模式协议」的「设计稿模式（design）」节执行。不要创建 PR，不要 push master，不要动 docs-compare；PR 由 workflow 创建。
+
+          任务参数（来自 issue 表单，workflow 已解析）：
+          - 源站 slug：${SOURCE_SLUG}（现有中文站目录 ./${SOURCE_DIR}/，译文已完整——**不翻译、不 clone 上游、该目录一个字节不动**）
+          - 并行站 slug：${SLUG}（新目录 ./${SITE_DIR}/ 建在仓库根；Pages 路径 /docs-cn/${SLUG}/；与现有站并行部署对照）
+          - 设计倾向补充：${DESIGN_NOTES:-无}
+          - 上线方式：${DEPLOY_MODE}（auto=workflow 在 STATUS=done 后自动合并 master 并部署；review=建 PR 等人工）
+          - 任务 issue：#${ISSUE_NUMBER}
+
+          RESUME=${RESUME}。=0 全新开工：读 ./${SOURCE_DIR}/ 的中文内容与目录结构 → 读 .github/skills/impeccable/SKILL.md（workflow 已把它升级到上游最新并随分支提交；文档站按其 Read mode 口径；「设计倾向补充」有值时作为方向约束）出 2-3 个设计方向，每个方向 = 单文件 HTML mockup（文档站首页 hero + 文档页：侧边栏/正文/代码块/表格，**用源站真实中文内容**渲染），Playwright 截图（npx playwright screenshot --viewport-size=1280,800 <file> <out.png>，首次 npx playwright install chromium --with-deps）存 ./${SITE_DIR}/.translation-state/design-drafts/design-{a,b,c}.png → **先 checkpoint push**（未推送的图用户看不到）再回帖：三方向各一段（理念/字体/配色/布局要点，注明可实现性）+ <img src="https://raw.githubusercontent.com/<owner>/<repo>/translate/${SLUG}/<路径>" width="480"> 内嵌（或 <details> 折叠大图）+ 指引「回复 /reply 选 A/B/C（可带修改意见）」→ gh issue edit ${ISSUE_NUMBER} --add-label needs-input → STATUS 写 paused:needs-input → 正常退出。
+          =1 续跑：先走开工探测（读 ./${SITE_DIR}/.translation-state/progress.md 与 gh issue view ${ISSUE_NUMBER} --comments），git 已提交内容为权威；线程里用户的「/reply 选 X」= 指令。按选定方向在 ./${SITE_DIR}/ 自建 web 端：内容直接复用源站中文 markdown（**不重译**；站内链接改写为本站路径，页面路径与源站保持一致便于对照），默认 Astro Starlight，主题层按选定设计定制（控制在 theme CSS 变量/字体/首页布局与 config，**不 fork 框架**，改动量以 mockup 可还原为准）→ 阶段 B 带 base 构建演练 → 阶段 C 五处同步入 hub（sites.json 条目 name 带「设计版」、desc 注明与源站并行对照、orig/repo/tags 沿用源站条目；deploy-pages.yml 加构建段）→ progress.md 与 git log 逐批对齐 → STATUS 写 done。**现有 ./${SOURCE_DIR}/ 全程不动。**
+
+          对照登记：本模式跳过（试用并行站不进 docs-compare，待决定保留后另行登记），你不需要做任何 compare 相关动作。
+
+          不确定点协议：遇到拿不准的事（源站结构异常、设计方向与内容形态冲突、多方案难取舍）——不许猜：gh issue comment ${ISSUE_NUMBER} 提出具体问题（附证据与候选项）→ gh issue edit ${ISSUE_NUMBER} --add-label needs-input → STATUS 写 paused:needs-input → checkpoint push → 正常退出。用户回复 /reply 或 /continue 后新 run 会带着答复续跑。
+
+          状态契约：./${SITE_DIR}/.translation-state/STATUS 记录本轮结局——阶段 C 完成写 done；暂停等输入（含等设计确认）写 paused:needs-input；额度耗尽写 paused:quota。每次 checkpoint push 带上最新 STATUS。
+
+          硬性边界（违者本轮作废）：
+          - 只允许 push translate/${SLUG} 分支；git 身份已配置好，直接用
+          - push 一律用 origin 预配凭据（DOCS_CN_PAT，含 workflows 写权限），禁止用 GH_TOKEN 拼带 token 的 URL 推 git——App token 有 contents 但 GitHub 硬性禁止它推 workflow 文件
+          - 每批 commit 后立即 git push origin HEAD，并 gh issue comment ${ISSUE_NUMBER} 回帖一行进度
+          - progress.md 随批提交；dist 与 node_modules 不进 git
+          - 持续 429 / 额度耗尽：按 429 协议回帖（已完成/剩余/如何 /continue）+ 打 quota-blocked label + STATUS 写 paused:quota 后正常退出；功能死局（要改需求才能继续）用 blocked label
+          - 阶段 C 五处同步提交后、最终 push 前：git fetch origin master 并 git merge --no-edit origin/master 把最新 master 并进分支（冲突规则：sites.json 双方条目并存并重跑 node scripts/gen-index.cjs、README 双方段落并存），再最终 push → STATUS 写 done → 回帖一行总结即结束
+          - 写 STATUS=done 前必须把 progress.md 与 git log 逐批对齐：批次表不留 ⬜（逐行 ✅ + commit 号）、「下一步」改收官说明——workflow 会机械检查，残留 ⬜ 直接判失败
           EOF
           )"
           else
@@ -682,7 +728,8 @@ jobs:
 
       - name: compare 登记预检（PAT 是否有 docs-compare 权限）
         id: compare-gate
-        if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done' && env.DEPLOY_MODE == 'auto' && env.SYNC_MODE != 'true' && (env.MERGED == 'true' || env.COMPARE_ONLY == 'true')
+        # 设计稿模式的并行站是试用期变体，不进 docs-compare（避免与源站条目重复；决定保留后另行登记）
+        if: success() && startsWith(env.CLAUDE_CODE, '0') && env.CLAUDE_STATUS == 'done' && env.DEPLOY_MODE == 'auto' && env.SYNC_MODE != 'true' && env.SITE_MODE != 'design' && (env.MERGED == 'true' || env.COMPARE_ONLY == 'true')
         env:
           GH_TOKEN: ${{ secrets.DOCS_CN_PAT }}
         run: |

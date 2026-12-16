@@ -1,6 +1,7 @@
 Azure OpenAI | Azure OpenAI | azure-openai
 Azure OpenAI Provider | Azure OpenAI 提供商 | azure-openai-提供商
-Setup | 安装 | 安装
+Using AI Gateway | 使用 AI Gateway | 使用-ai-gateway
+Using `@ai-sdk/azure` | 使用 `@ai-sdk/azure` | 使用-aisdkazure
 Provider Instance | 提供商实例 | 提供商实例
 Language Models | 语言模型 | 语言模型
 Reasoning Models | 推理模型 | 推理模型
@@ -14,6 +15,15 @@ Web Search Tool | 网络搜索工具 | 网络搜索工具
 File Search Tool | 文件搜索工具 | 文件搜索工具
 Image Generation Tool | 图像生成工具 | 图像生成工具
 Code Interpreter Tool | 代码解释器工具 | 代码解释器工具
+Custom Tool | 自定义工具 | 自定义工具
+Apply Patch Tool | 应用补丁工具 | 应用补丁工具
+Shell Tool | Shell 工具 | shell-工具
+Local Execution (default) | 本地执行（默认） | 本地执行默认
+Hosted Container (auto) | 托管容器（auto） | 托管容器auto
+Existing Container Reference | 引用现有容器 | 引用现有容器
+Execute Callback | execute 回调 | execute-回调
+Skills | Skills | skills
+Tool Search Tool | 工具搜索工具 | 工具搜索工具
 PDF support | PDF 支持 | pdf-支持
 Typed providerMetadata in Text Parts | 文本部件中的类型化 providerMetadata | 文本部件中的类型化-providermetadata
 Typed providerMetadata in Reasoning Parts | 推理部件中的类型化 providerMetadata | 推理部件中的类型化-providermetadata
@@ -33,3 +43,4 @@ Speech Models | 语音模型 | 语音模型
 Example | 示例 | 示例
 Model Capabilities | 模型能力 | 模型能力
 MAI-Voice | MAI-Voice | mai-voice
+Provider Option Reference | 提供商选项参考 | 提供商选项参考

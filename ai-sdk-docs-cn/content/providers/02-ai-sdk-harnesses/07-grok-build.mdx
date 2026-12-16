@@ -91,8 +91,10 @@ const harness = createGrokBuild({
 - `mcpServers`：以服务器名为键的 MCP 服务器定义。
 - `port`：覆盖 ACP 桥接端口。
 - `startupTimeoutMs`：等待 ACP 桥接启动的最长时间。
+- `hostDisconnectTimeoutMs`：当宿主断开连接且在此毫秒数内没有宿主重新连接时，中止运行中的回合。挂起的回合不会被中止。未设置时，宿主断开连接后回合仍会在沙箱中继续运行——即使宿主进程已经彻底消失——直到回合完成或沙箱停止。
+- `keepAliveMs`：WebSocket ping 间隔（毫秒），默认为 `20_000`。用于让静默的桥接连接保持存活。两次 ping 未得到响应后，套接字会被终止，并转由配置的重连策略接管。设为 `0` 可禁用。不支持 ping 的套接字不受影响。
 - `reconnect`：已建立的桥接 WebSocket 连接断开后的重连时机。`maxElapsedMs` 控制总的重试窗口（包括连接建立与退避延迟），默认为 30 秒；`initialDelayMs` 默认为 50 毫秒，`maxDelayMs` 默认为 2 秒。这些重试采用指数退避，与 `startupTimeoutMs` 相互独立。当沙箱、桥接进程或桥接端点永久不可用时，重试无法恢复。
-- `mintBridgeToken`：同步函数，接收沙箱 id 并返回 ACP 桥接身份验证 token。默认情况下，适配器会生成一个随机的 32 字节 token。自定义实现必须返回具备足够保密性的 token。
+- `mintBridgeToken`：已弃用且会被忽略。传入它会记录一条警告。适配器会为每个桥接生成密钥对，只把公钥传入沙箱，并将私钥保存在宿主侧的恢复状态中。
 
 适配器会锁定 Grok Build CLI 与 ACP 启动命令。这些实现细节无法通过 `createGrokBuild()` 覆盖。
 
@@ -163,16 +165,16 @@ const sandboxSession = await createVercelNetworkSandboxSession({
 其他 Grok Build 工具仍以其原生名称可用，包括
 `read_file`、`list_dir`、`todo_write`、`spawn_subagent`、`monitor`、工作流与调度工具，以及图像生成工具。
 
-Grok Build 并未通过 ACP 会话模式对外声明其权限行为。当 Grok 发送 ACP 权限请求时，ACP harness 会按工具类别应用所配置的 Harness `permissionMode`。对于安全的内置操作，Grok 可能在内部自行处理而不发送权限请求。
+Grok Build 并未通过 ACP 会话模式对外声明其权限行为。当 Grok 发送 ACP 权限请求时，ACP harness 会按工具类别应用所配置的 Harness `permissionMode`。在 `allow-reads` 与 `allow-edits` 下，只有当声明的所有位置都能解析到会话工作目录之内时，文件操作才会被自动批准。该目录之外的读取需要用户审批；`allow-all` 则会自动批准。
 
 ## 已知限制
 
+- Grok Build 1.0.49 会在原生读取权限请求中省略 `locations`，即使工具更新中包含该字段。在 `allow-reads` 与 `allow-edits` 下，这类读取即使位于工作目录之内也需要用户审批，因为 ACP 无法核验其位置。`allow-all` 仍会自动批准它们。
+- Grok Build 不支持从项目级配置与钩子（hooks）中单独开关是否发现项目级技能与 `AGENTS.md` 文件。由于适配器出于安全原因禁用了项目级配置与钩子的读取，这意味着 Grok Build 不会原生发现项目级技能与 `AGENTS.md` 指令。
 - ACP v1 不暴露模型步骤边界或按步骤的用量。当 Grok 未提供总量时，适配器会推断边界并报告未知的按步骤用量。
 - ACP v1 没有可移植的手动压缩（compaction）或回合中途转向（steering）API。
 - ACP v1 没有可移植的内置工具过滤 API。支持过滤宿主工具，但过滤 Grok 内置工具会抛出不支持能力（unsupported-capability）错误。
-- Grok Build 目前不支持内置工具审批请求。在此适配器中请使用
-  `permissionMode: 'allow-all'`。由宿主执行的 AI SDK 工具审批仍然可用。
-- 宿主工具目录发生变化时，Grok Build 需要刷新其 ACP MCP 工具列表。如果实现保留了过期工具，该回合会显式失败。
+- 宿主工具目录发生变化时，Grok Build 需要刷新其 ACP MCP 工具列表。如果智能体保留了过期工具，该回合会显式失败。
 - 自定义 `headers` 不受原生支持，只能通过沙箱外部的请求变换来应用。因此当提供的是不具备该能力的沙箱时，自定义 `headers` 无法传入，会被忽略。
 
 ## 相关内容

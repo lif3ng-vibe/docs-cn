@@ -1,6 +1,9 @@
 ---
 title: Model Context Protocol (MCP)
 description: 了解如何连接到模型上下文协议（MCP）服务器，并在 AI SDK Core 中使用其工具。
+keywords:
+  - mcp
+  - model context protocol
 ---
 
 # Model Context Protocol (MCP)
@@ -26,6 +29,34 @@ AI SDK 支持连接到 [Model Context Protocol (MCP)](https://modelcontextprotoc
 
 AI SDK 的 MCP 客户端同时支持旧版基于初始化（initialize）协商的协议版本，以及无状态的 MCP `2026-07-28` 协议版本。内置的 stdio 传输会先用 `server/discover` 探测，若为旧版服务器则自动回退（fallback）到旧版 `initialize` 握手。自定义传输可通过 `supportsProtocolVersionDiscovery: true` 选择加入此协商。
 
+已识别的现代协议错误（包括 `-32022`，即不支持的协议版本）不会触发自动回退到 `initialize`。如果你确定某个端点需要旧版初始化，可以在 `createMCPClient` 上设置 `protocolVersionDiscovery: false`，跳过探测并直接以旧版握手开始。随后，服务器可以在其 `initialize` 响应中协商一个较旧的受支持版本。
+
+### 保障远程服务器 URL 的安全
+
+当应用接受来自用户或外部配置的 MCP 服务器 URL 时，在 Node.js 上请使用 `guarded-fetch`，除非这些目的地由你的应用控制，或者你的 fetch 实现 / 网络出口策略已经提供了同等的 SSRF 防护。仅有身份验证并不能让用户提供的 URL 变得可信。拒绝重定向也无法阻止主机名解析到私有地址。
+
+请把这套受保护的传输配置通过内置 HTTP 或 SSE 传输的 `transport.fetch` 传入。内置传输在 OAuth 元数据和令牌请求中也会使用该 fetch 实现。在服务器运行时上，当授权服务器与 MCP 服务器不同源时，OAuth [需要这样一套传输](#oauth-授权服务器验证)：
+
+```ts
+import { createGuardedFetch } from 'guarded-fetch';
+import { createMCPClient } from '@ai-sdk/mcp';
+
+const fetch = createGuardedFetch();
+const mcpClient = await createMCPClient({
+  transport: {
+    type: 'http',
+    url: 'https://mcp.example.com/mcp',
+    fetch,
+    redirect: 'error',
+  },
+});
+
+// Reuse the client and transport. At application shutdown, close the MCP
+// client first, then await fetch.close() after all requests have finished.
+```
+
+只把凭据发送给经过批准的服务器目的地。使用 OAuth 时，请继续[验证发现的授权服务器 URL](#oauth-授权服务器验证)；受保护的传输检查的是网络目的地，而不是哪些服务可以接收你的凭据。官方 SDK 传输和自定义传输需要在各自的 fetch 配置中提供同等保护。运行时要求、私有端点配置与网络出口控制请参阅[安全 URL 获取](/docs/advanced/secure-url-fetching)。
+
 ### HTTP 传输（推荐）
 
 对于生产部署，我们建议使用 HTTP 传输。你可以直接在客户端上进行配置：
@@ -44,8 +75,8 @@ const mcpClient = await createMCPClient({
     // optional: provide an OAuth client provider for automatic authorization
     authProvider: myOAuthClientProvider,
 
-    // optional: allow redirect responses (default is 'error' to prevent SSRF)
-    redirect: 'follow',
+    // Reject redirects; DNS protection requires a guarded fetch or egress policy.
+    redirect: 'error',
   },
 });
 ```
@@ -122,8 +153,8 @@ const mcpClient = await createMCPClient({
     // optional: provide an OAuth client provider for automatic authorization
     authProvider: myOAuthClientProvider,
 
-    // optional: allow redirect responses (default is 'error' to prevent SSRF)
-    redirect: 'follow',
+    // Reject redirects; DNS protection requires a guarded fetch or egress policy.
+    redirect: 'error',
   },
 });
 ```
@@ -140,7 +171,7 @@ Stdio 传输可以从 MCP SDK 或 AI SDK 中导入：
 import { createMCPClient } from '@ai-sdk/mcp';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 // Or use the AI SDK's stdio transport:
-// import { Experimental_StdioMCPTransport as StdioClientTransport } from '@ai-sdk/mcp/mcp-stdio';
+// import { StdioMCPTransport as StdioClientTransport } from '@ai-sdk/mcp/mcp-stdio';
 
 const mcpClient = await createMCPClient({
   transport: new StdioClientTransport({
@@ -154,12 +185,53 @@ const mcpClient = await createMCPClient({
 
 如果标准传输无法满足特定需求，你也可以通过实现 `MCPTransport` 接口来自带传输实现。
 
+### WebMCP 传输
+
+`Experimental_WebMCPTransport`（在下文中别名化为 `WebMCPTransport`）把注册到浏览器 [`document.modelContext`](https://webmachinelearning.github.io/webmcp/) 中的工具适配到现有的 MCP 客户端：
+
+```ts
+import {
+  createMCPClient,
+  Experimental_WebMCPTransport as WebMCPTransport,
+} from '@ai-sdk/mcp';
+
+// Run in a browser with WebMCP enabled, after checking API availability.
+const client = await createMCPClient({
+  transport: new WebMCPTransport({ modelContext: document.modelContext }),
+});
+
+const tools = await client.tools();
+```
+
+必需的 `modelContext` 提供 WebMCP 的 `getTools` 和 `executeTool` 方法。可选的 `fromOrigins: string[]` 构造选项会发现由其他 frame 来源暴露的工具，且受浏览器权限约束。该包导出结构化的 `Experimental_WebMCPModelContext` 和 `Experimental_WebMCPTool` 类型；请使用 `webmcp-types` 之类的浏览器 API 类型声明来声明 `document.modelContext`。
+
+请使用 `listTools` 或 `tools` 返回的工具名称：跨 frame 重复的名称会获得稳定的别名，例如 `getCart_2`。结果包含文本 `content` 和解析后的 `structuredContent`。WebMCP 的 `OperationError` 失败会变成带有 `isError: true` 的工具结果；其他失败则拒绝该请求。
+
+WebMCP 是一个实验性的浏览器 API，而不是 HTTP MCP 端点。工具发现与执行都发生在页面里。要把模型推理保留在你的后端，请把工具定义发送到你的 API 路由，然后在 [`useChat.onToolCall`](/docs/ai-sdk-ui/chatbot-tool-usage) 中执行返回的调用，并用 `addToolOutput` 返回结果。在后端，[`createMCPTools`](/docs/reference/ai-sdk-core/create-mcp-tools) 会校验这些定义并把它们转换为面向模型的、不带 `execute` 函数的工具：
+
+```ts
+import { createMCPTools } from '@ai-sdk/mcp';
+
+const { messages, tools: definitions } = await request.json();
+const tools = createMCPTools(definitions);
+```
+
+把 `tools` 传给 `streamText` 和 `convertToModelMessages(messages, { tools })`，这样返回的 MCP 结果会被转换为模型内容。[购物车示例](https://github.com/vercel/ai/tree/main/examples/ai-e2e-next/app/chat/webmcp)用实时页面状态演示了这一流程。要构建它，请参阅 [WebMCP 购物车菜谱](/cookbook/next/webmcp-tools)。
+
+工具列表是快照。当页面可用工具发生变化时请重新列出工具，并在消费组件或浏览器连接被销毁时关闭客户端。取消会被转发给工具执行。关闭客户端会中止尚未完成的调用，但不会注销页面的工具。
+
 <Note>
   `createMCPClient` 函数返回的是一个轻量级客户端，专用于工具转换场景。它目前不支持完整 MCP 客户端的所有功能，例如自动会话持久化、可恢复流以及接收通知。
 
-使用 AI SDK 的 MCP HTTP 或 SSE 传输时，可以通过提供 `authProvider` 来支持 OAuth 授权。
+使用 AI SDK 的 MCP HTTP 或 SSE 传输时，可以通过提供 `authProvider` 来支持 OAuth 授权。在服务器运行时（包括 Node.js）上，当授权服务器与 MCP 服务器不同源时，还应传入一个带有连接时 DNS 校验的 `fetch`，例如 `guarded-fetch`。请参阅[保障远程服务器 URL 的安全](#保障远程服务器-url-的安全)。
 
 </Note>
+
+### OAuth 资源绑定
+
+MCP 客户端会在授权、授权码交换和令牌刷新请求中包含 OAuth `resource` 参数。当受保护资源元数据中包含已验证的资源时，它会使用该资源。如果元数据不可用，它则使用配置的 MCP 服务器 URL（去掉其片段部分）。
+
+要自定义资源的校验与选择，请实现 `OAuthClientProvider.validateResourceURL`。返回一个 `URL` 以选择资源，或抛出异常以拒绝。返回 `undefined` 则使用规范的 MCP 服务器 URL；它并不会省略 `resource` 参数。
 
 ### 共享 OAuth 凭据存储
 
@@ -176,11 +248,27 @@ invalidateCredentials(
 
 当 `scope === 'tokens'` 且带有 context 时，只有在存储的访问令牌和刷新令牌仍与 `context.tokens` 匹配时才删除该凭据。比较和删除必须是原子操作，可使用条件数据库操作或事务。如果已不再匹配，则将较新的令牌保留在存储中。SDK 会重试授权并重新读取存储的令牌。
 
-在使缺少授权服务器固定（pin）的已存储令牌失效时，SDK 也会提供该 context。其他失效场景可以省略 context。
+在使缺少授权服务器固定（pin）的已存储令牌失效时，SDK 也会提供该 context。在 SDK 保存新的客户端注册或授权服务器固定之前，必须先清除这些令牌。如果失效钩子缺失，或刷新令牌仍留在存储中，授权会以错误停止；此时应清除已存储的令牌并重新开始授权。其他失效场景可以省略 context。
 
 如果授权码（authorization code）交换返回 `invalid_grant`，SDK 会直接传播该错误，不会使已存储的凭据失效，也不会重试被拒绝的授权码。被拒绝的授权码并不意味着现有的访问令牌或刷新令牌已失效。
 
 ### OAuth 授权服务器验证
+
+预注册的机密客户端（confidential client）必须在开始 OAuth 之前绑定到其授权服务器。请把 `clientInformation()` 返回的凭据中的 `issuer` 设置为注册该客户端的服务器的签发方（issuer）：
+
+```typescript
+clientInformation() {
+  return {
+    client_id: process.env.OAUTH_CLIENT_ID!,
+    client_secret: process.env.OAUTH_CLIENT_SECRET!,
+    issuer: 'https://accounts.example.com',
+  };
+}
+```
+
+该签发方必须与发现的签发方完全匹配。在重定向或发送凭据之前，SDK 会拒绝不匹配的情况，即使已存储的授权流程固定（pin）指向的是被发现的服务器。动态客户端注册会自动附加这一绑定。
+
+凭据、已存储令牌或 `authorizationServerInformation()` 上已有的完整授权服务器绑定同样受支持。如果没有绑定，预注册的客户端密钥或自定义的 `addClientAuthentication` 处理器会被拒绝，即使 `validateAuthorizationServerURL` 接受了所选的服务器。批准某个服务器并不能证明凭据属于它。不要从 MCP 服务器的元数据推导凭据签发方；应根据客户端的注册信息来配置它。
 
 在服务器端应用中使用 MCP OAuth 时，MCP 服务器可以声明要使用的 OAuth 授权服务器。如果你连接的 MCP 服务器不在你的控制范围内，请在 `authProvider` 上实现 `validateAuthorizationServerURL`，只允许你信任的授权服务器来源（origin）：
 
@@ -205,7 +293,9 @@ const myOAuthClientProvider = {
 };
 ```
 
-此钩子会在 SDK 获取授权服务器元数据之前调用，因此被拒绝的 URL 不会被请求。该方法是可选的，除非你实现它，否则不会改变现有的 OAuth 流程。
+此钩子会在 SDK 获取授权服务器元数据之前调用，因此被拒绝的 URL 不会被请求。该钩子是一个可选的附加限制；它不能取代机密客户端所需的凭据绑定。
+
+在服务器运行时（包括 Node.js）上，除非你提供一个带有连接时地址校验和 DNS 固定的自定义 `fetch`，否则 OAuth 发现会阻止不受信任的授权服务器 URL、重定向、令牌端点和注册端点。没有它时，请求会以 `DownloadError` 失败。在 Node.js 上，请按[保障远程服务器 URL 的安全](#保障远程服务器-url-的安全)所示，通过 `transport.fetch` 传入 `createGuardedFetch()`。直接调用 `auth` 时，请把同一个传输配置作为 `fetchFn` 传入。显式传入全局 `fetch` 并不能豁免这一要求。已配置的 MCP 服务器源仍然受支持，包括本地端点；由响应提供的授权服务器主机不会被自动信任。浏览器窗口发现仍然受支持。没有 DOM 的浏览器 Web Worker 和 Service Worker 同样遵循严格的自定义 fetch 要求；仅凭 worker 全局对象无法证明该运行时是浏览器而不是服务器 worker。
 
 ### OAuth 回调签发方验证
 
@@ -359,6 +449,8 @@ const tools = await mcpClient.tools();
 ```
 
 这种方式实现起来更简单，并且会自动与服务器变更保持同步。不过，你在开发阶段将无法获得 TypeScript 类型安全，而且服务器上的所有工具都会被加载。
+
+`tools()` 会自动跟随工具列表的分页，最多 100 页，并拒绝重复出现的分页游标。如果服务器提供更多页，请用 `listTools({ params: { cursor } })` 手动分页，并把收集到的定义传给 `toolsFromDefinitions()`。
 
 ### 工具批注与审批
 
@@ -552,16 +644,12 @@ const completion = await mcpClient.complete({
 
 ## 使用 MCP 提示词
 
-<Note type="warning">
-  MCP Prompts 是实验性功能，未来可能变更。
-</Note>
-
 根据 MCP 规范，提示词是由用户控制的模板，由服务器暴露给客户端，客户端可带可选参数列出并获取它们。
 
 ### 列出提示词
 
 ```typescript
-const prompts = await mcpClient.experimental_listPrompts();
+const prompts = await mcpClient.listPrompts();
 ```
 
 ### 获取提示词
@@ -569,7 +657,7 @@ const prompts = await mcpClient.experimental_listPrompts();
 获取提示词消息，可选地传入服务器定义的参数：
 
 ```typescript
-const prompt = await mcpClient.experimental_getPrompt({
+const prompt = await mcpClient.getPrompt({
   name: 'code_review',
   arguments: { code: 'function add(a, b) { return a + b; }' },
 });
@@ -625,6 +713,8 @@ mcpClient.onElicitationRequest(ElicitationRequestSchema, async request => {
 ```
 
 ### 引导响应动作
+
+在 MCP `2026-07-28` 连接上，同一个处理器会处理嵌入在工具、提示词和资源读取的 `input_required` 结果中的表单引导请求。客户端会携带处理器的答案和服务端未变化的 `requestState` 重试原始请求，直到收到最终结果为止，重试上限为 10 次。仅状态类的重试会延迟 250 毫秒。每一轮都遵循 `timeout`（包括等待处理器所花费的时间），而 `maxTotalTimeout` 则约束整个交换过程。缺少处理器或不支持的输入请求会拒绝该操作。较旧的连接继续使用 `elicitation/create` 服务器请求。
 
 你的处理器必须返回一个带有 `action` 字段的对象，取值可以为：
 

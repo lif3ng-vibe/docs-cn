@@ -269,6 +269,16 @@ export async function POST(request: Request) {
 }
 ```
 
+如果你使用 Next.js，请用 `withWorkflow()` 包装你的配置，以便 Workflow SDK 转换 `'use workflow'` 与 `'use step'` 模块。其他框架有各自的 Workflow SDK 配置方式。
+
+```js filename='next.config.js'
+import { withWorkflow } from 'workflow/next';
+
+const nextConfig = {};
+
+export default withWorkflow(nextConfig);
+```
+
 工作流状态中的 `sessionId` 标识 harness 会话。步骤由它派生出 `sandboxId`；否则，你必须单独持久化 `sandboxSession.id`，才能在各步骤之间重新挂接。请将 `agent.ts`、`time-slice-step.ts`、`workflow.ts` 与路由分别放在独立模块中，使工作流包不会包含重度依赖 Node 的智能体、沙箱或框架依赖。
 
 `destroyOnFinish` 会销毁 harness 会话，但绝不会销毁传入的沙箱。当后续步骤不再需要重新挂接时，调用方可以对网络会话显式调用 `sandboxSession.destroy()`。切勿在后续步骤需要恢复的时间切片边界处销毁它。
@@ -276,6 +286,8 @@ export async function POST(request: Request) {
 ## 恢复持久化
 
 在当前工作流运行期间，Workflow 会自动持久化每个步骤返回的 `HarnessWorkflowState`（包括 `continueFrom`）。若要在多次独立的用户回合工作流运行之间延续原生 harness 会话，请按 `sessionId` 持久化不透明的 `resumeFrom` 状态。
+
+对于沙箱桥接类适配器，`resumeFrom` 与 `continueFrom` 包含用于授权重新连接到运行中桥接的私钥。Workflow 会将此密钥与步骤状态一起存储，因此请将你的 Workflow 存储以及任何用于恢复的存储视为敏感数据。
 
 对于语义智能体步骤和时间切片，存储实现是相同的。本示例使用 Workflow 步骤，因为文件系统访问必须留在工作流函数之外。在生产环境中，请使用持久化存储而非本地文件。
 

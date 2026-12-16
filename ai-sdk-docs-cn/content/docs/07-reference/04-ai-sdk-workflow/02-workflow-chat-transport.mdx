@@ -59,7 +59,7 @@ export default function Chat() {
       type: 'number',
       isOptional: true,
       description:
-        '重连尝试期间允许的最大连续错误次数，超过后放弃。默认值：3。',
+        '重连尝试期间允许的最大连续错误次数，超过后放弃。未收到任何 UI 消息块就结束的流也计入错误。默认值：3。',
     },
     {
       name: 'initialStartIndex',
@@ -199,7 +199,7 @@ const stream = await transport.reconnectToStream({
 2. **流式**：读取 SSE 响应，并在块到达时进行计数。
 3. **检测中断**：如果流在没有 `finish` 事件的情况下关闭（例如函数超时、网络错误），传输层即可判定响应不完整。
 4. **重连**：通过 GET 请求 `{api}/{runId}/stream?startIndex={chunkIndex}`，从最后收到的块继续。
-5. **重试**：如果重连的流再次中断，最多重试 `maxConsecutiveErrors` 次。
+5. **重试**：如果重连的流再次中断，则从更新后的块索引处继续恢复。未收到任何 UI 消息块就结束的流会计入 `maxConsecutiveErrors`，流解析错误也同样计入。成功解析且收到块的流会重置连续错误计数。
 6. **完成**：一旦收到 `finish` 事件，调用 `onChatEnd` 并关闭流。
 
 ### 负数起始索引

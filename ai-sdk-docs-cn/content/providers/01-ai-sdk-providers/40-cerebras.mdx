@@ -1,19 +1,65 @@
 ---
 title: Cerebras
-description: 了解如何在 AI SDK 中使用 Cerebras 的模型。
+description: 了解如何通过 AI Gateway 与直接提供商使用 Cerebras。
 ---
 
 # Cerebras 提供商
 
 [Cerebras](https://cerebras.ai) 提供商通过 Cerebras API 提供对强大语言模型的访问，包括由晶圆级引擎（Wafer-Scale Engine）和 CS-3 系统驱动的高速推理能力。
+对于其目录中的模型，推荐从 [AI Gateway](/providers/ai-sdk-providers/ai-gateway) 开始，或使用 `@ai-sdk/cerebras` 直接连接 Cerebras。
+
+```ts provider="cerebras" model="openai/gpt-oss-120b"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
+
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+  __GATEWAY_OPTIONS__,
+});
+
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。Gateway 通过单一 API 密钥即可访问跨提供商的模型，并提供用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
+配置细节请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+上例将 `providerOptions.gateway.order` 设为 `['cerebras']`。这会先把请求发送给 Cerebras；如果 Cerebras 不可用或请求失败，则回退（fallback）到提供同一模型的其他可用提供商。`order` 只表示偏好，不会把回退限制在 Cerebras 上。参见[提供商排序](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+下拉列表列出了通过 Gateway 由 Cerebras 服务的模型，并附有对应的直接提供商示例。提供商的可用性取决于具体模型以及你团队的[提供商允许列表（Provider Allowlist）](https://vercel.com/docs/ai-gateway/models-and-providers/provider-filtering-and-ordering)。
+
+## 使用 `@ai-sdk/cerebras`
+
+要直接访问 Cerebras，请安装 `ai` 和 `@ai-sdk/cerebras`：
+
+<InstallPackages packages="ai @ai-sdk/cerebras" />
+
+在 `CEREBRAS_API_KEY` 环境变量中设置你的 Cerebras API 凭据：
+
+```bash
+export CEREBRAS_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/cerebras` 中的每一个 API。需要提供商专属 API 或自定义连接设置时，请使用直接提供商。
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/cerebras` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 API 密钥可以从 [Cerebras 平台](https://cloud.cerebras.ai)获取。
-
-## 安装
-
-Cerebras 提供商包含在 `@ai-sdk/cerebras` 模块中，可以通过以下方式安装：
-
-<InstallPackages packages="@ai-sdk/cerebras" />
 
 ## 提供商实例
 
@@ -40,10 +86,12 @@ const cerebras = createCerebras({
   为 API 调用使用不同的 URL 前缀。
   默认前缀为 `https://api.cerebras.ai/v1`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
   通过 `Authorization` 请求头发送的 API 密钥。默认取
   `CEREBRAS_API_KEY` 环境变量。
+
+  函数会在每次请求前被调用，且可以返回一个 Promise。可用它提供刷新后的凭证；Promise 值每次都会解析为同一个密钥。
 
 - **headers** _Record&lt;string,string&gt;_
 
@@ -136,7 +184,15 @@ Cerebras 语言模型支持以下可选提供商选项：
 
 - **serviceTier** _'auto' | 'default' | 'flex' | 'priority'_
 
-  控制请求优先级。可用性取决于你的账户和端点。
+  在通过 Cerebras 私有预览启用了服务分层（service tiers）的专用端点上控制请求优先级。开发者层（Developer Tier）的共享推理（Shared Inference）不提供服务分层。`default` 使用标准优先级，`flex` 使用最低优先级，`auto` 从标准优先级开始、并在需要时回退到 `flex`，`priority` 则请求已配置的最高优先级。
+
+  参见 [Cerebras 服务分层文档](https://inference-docs.cerebras.ai/capabilities/service-tiers)。
+
+  当 API 返回 `service_tier` 时，实际生效的分层会体现在 `result.providerMetadata.cerebras.serviceTier`（或等待后的流元数据）上。例如，`auto` 请求可能返回 `flex`，而 `priority` 请求可能返回 `auto`。当响应字段缺失或为 `null` 时，该元数据字段会被省略；它绝不会从所请求的分层推断得出。
+
+- **queueThreshold** _number_
+
+  在受支持的端点上，`flex`/`auto` 请求可接受的最大排队时间，以整数毫秒表示。如果预计排队时间超过该阈值，请求将被拒绝而不是进入队列。该值会作为 `queue_threshold` 请求头发送，并优先于同名的自定义请求头。有效范围为 `50`–`20000`（含两端）。
 
 - **reasoningEffort** _'none' | 'low' | 'medium' | 'high'_
 
@@ -186,7 +242,13 @@ const result = await generateText({
 
 ## 模型能力
 
+使用 `@ai-sdk/cerebras` 中的 `cerebrasModelCapabilities(modelId)`，可以按端点分组查询某个模型声明的模型能力与提供商选项。
+
+{/* model-capabilities:cerebras-language:start */}
+
 | 模型           | 图像输入    | 对象生成          | 工具使用   | 工具流式       | 推理      |
 | -------------- | ----------- | ----------------- | ---------- | -------------- | --------- |
 | `gpt-oss-120b` | <Cross />   | <Check />         | <Check />  | <Check />      | <Check /> |
 | `gemma-4-31b`  | <Check />   | <Check />         | <Check />  | <Check />      | <Check /> |
+
+{/* model-capabilities:cerebras-language:end */}

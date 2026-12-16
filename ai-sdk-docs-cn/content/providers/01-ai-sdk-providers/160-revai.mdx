@@ -1,17 +1,59 @@
 ---
 title: Rev.ai
-description: 了解如何在 AI SDK 中使用 Rev.ai 提供商。
+description: 了解如何安装 Rev.ai 提供商并检查 AI Gateway 的可用性。
 ---
 
 # Rev.ai 提供商
 
 [Rev.ai](https://www.rev.ai/) 提供商为 Rev.ai 语音转写 API 提供语音转写模型支持。
+Rev.ai 模型目前无法通过 [AI Gateway](https://vercel.com/ai-gateway/models) 使用，因此开篇示例直接使用 `@ai-sdk/revai`。支持的替代方式请参见下文的[使用 AI Gateway](#使用-ai-gateway)。
 
-## 安装
+```ts
+import { transcribe } from 'ai';
+import { revai } from '@ai-sdk/revai';
+import { readFile } from 'node:fs/promises';
 
-Rev.ai 提供商包含在 `@ai-sdk/revai` 模块中，可以通过以下方式安装：
+const { text } = await transcribe({
+  model: revai.transcription('machine'),
+  audio: await readFile('audio.mp3'),
+});
 
-<InstallPackages packages="@ai-sdk/revai" />
+console.log(text);
+```
+
+该示例转写项目中的 `audio.mp3` 文件。
+
+## 使用 AI Gateway
+
+当前的 [AI Gateway 模型目录](https://vercel.com/ai-gateway/models)未列出 Rev.ai 模型。本页中的 API 请使用 `@ai-sdk/revai`。要通过 Gateway 使用其他语音转写模型，请安装 `ai` 并配置 Gateway API 密钥：
+
+<InstallPackages packages="ai" />
+
+在环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
+支持的模型与 API 请参见 [Gateway 文档](/providers/ai-sdk-providers/ai-gateway)。
+
+## 使用 `@ai-sdk/revai`
+
+要直接访问 Rev.ai，请安装 `ai` 和 `@ai-sdk/revai`：
+
+<InstallPackages packages="ai @ai-sdk/revai" />
+
+在 `REVAI_API_KEY` 环境变量中设置你的 Rev.ai API 凭据：
+
+```bash
+export REVAI_API_KEY=your_api_key_here
+```
+
+<Note>
+  以下章节介绍的是直接使用的 `@ai-sdk/revai` 提供商，
+  包括其模型工厂和设置。Gateway 的模型与特性可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -34,7 +76,9 @@ const revai = createRevai({
 
 你可以使用以下可选设置来定制 Rev.ai 提供商实例：
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  可以传入同步或异步回调，在每次请求前解析密钥。缓存与刷新凭证由该回调负责。
 
   通过 `Authorization` 请求头发送的 API 密钥。
   默认值为 `REVAI_API_KEY` 环境变量。
@@ -199,8 +243,47 @@ const result = await transcribe({
 
 ### 模型能力
 
-| 模型       | 语音转写  | 时长      | 分段      | 语言      |
-| ---------- | --------- | --------- | --------- | --------- |
-| `machine`  | <Check /> | <Check /> | <Check /> | <Check /> |
-| `low_cost` | <Check /> | <Check /> | <Check /> | <Check /> |
-| `fusion`   | <Check /> | <Check /> | <Check /> | <Check /> |
+可以使用 `@ai-sdk/revai` 中的 `revaiModelCapabilities(modelId)` 按端点分组查询某个模型声明的能力和提供商选项。
+
+{/* model-capabilities:revai-transcription:start */}
+
+| 模型       | 语音转写  | 流式      | 时长      | 分段      | 语言      |
+| ---------- | --------- | --------- | --------- | --------- | --------- |
+| `machine`  | <Check /> | <Cross /> | <Check /> | <Check /> | <Check /> |
+| `low_cost` | <Check /> | <Cross /> | <Check /> | <Check /> | <Check /> |
+| `fusion`   | <Check /> | <Cross /> | <Check /> | <Check /> | <Check /> |
+
+{/* model-capabilities:revai-transcription:end */}
+
+### 提供商选项目录
+
+{/* model-capabilities:revai-provider-options:start */}
+
+| 操作          | 选项                       | 说明                                                                     |
+| ------------- | -------------------------- | ------------------------------------------------------------------------ |
+| transcription | `metadata`                 | 可选的元数据字符串，用于关联该转写任务。      |
+| transcription | `notification_config`      | 任务完成时 webhook 通知的配置。          |
+| transcription | `delete_after_seconds`     | 多少秒后该任务将被自动删除。   |
+| transcription | `verbatim`                 | 是否在转写结果中包含填充词与口误起头（false start）。 |
+| transcription | `rush`                     | 是否为该任务加速处理。                   |
+| transcription | `test_mode`                | 是否以测试模式运行该任务。                                   |
+| transcription | `segments_to_transcribe`   | 要转写的音频片段。                          |
+| transcription | `speaker_names`            | 要分配给转写结果中说话人的名称。                      |
+| transcription | `skip_diarization`         | 是否跳过说话人分离（speaker diarization）。                                   |
+| transcription | `skip_postprocessing`      | 是否跳过后处理步骤。                                   |
+| transcription | `skip_punctuation`         | 是否跳过为转写结果添加标点。               |
+| transcription | `remove_disfluencies`      | 是否从转写结果中移除不流畅词（如 um、uh 等）。  |
+| transcription | `remove_atmospherics`      | 是否从转写结果中移除环境音。           |
+| transcription | `filter_profanity`         | 是否过滤转写结果中的脏话。                    |
+| transcription | `speaker_channels_count`   | 音频中的说话人声道数量。                               |
+| transcription | `speakers_count`           | 音频中预期的说话人数量。                              |
+| transcription | `diarization_type`         | 要使用的说话人分离类型。                                            |
+| transcription | `custom_vocabulary_id`     | 转写时使用的自定义词表 ID。                |
+| transcription | `custom_vocabularies`      | 转写时使用的自定义词表。                      |
+| transcription | `strict_custom_vocabulary` | 是否严格强制使用自定义词表。                         |
+| transcription | `summarization_config`     | 生成转写摘要的配置。           |
+| transcription | `translation_config`       | 翻译转写结果的配置。                       |
+| transcription | `language`                 | 音频内容的语言。                                         |
+| transcription | `forced_alignment`         | 是否执行强制对齐（forced alignment）。                                   |
+
+{/* model-capabilities:revai-provider-options:end */}

@@ -1,0 +1,380 @@
+---
+title: Azure Durable Task
+description: 使用 ai-sdk-azure-durable-task 为 AI SDK 智能体添加持久化执行、审批与可恢复流式。
+---
+
+# Azure Durable Task
+
+[`ai-sdk-azure-durable-task`](https://github.com/vercel-labs/ai-sdk-azure-durable-task)
+借助 Azure Durable Task Scheduler 为 AI SDK 智能体（agent）添加持久化执行（durable
+execution）。你可以包装现有的 [`ToolLoopAgent`](/docs/agents/building-agents)，也可以直接构造
+`DurableTaskAgent`。worker 会对模型步骤与工具活动进行检查点记录（checkpoint），因此在重启之后，
+已完成的工作可以被复用。
+
+执行模型以及与 [WorkflowAgent](/docs/agents/workflow-agent) 的对比，请参见[持久化](/docs/agents/durability)。完整的
+应用示例请参阅 [Next.js Cookbook](/cookbook/guides/durable-agent-dts)。
+
+<Note>
+  本扩展处于公开预览（public preview）阶段。持久化活动至少执行一次（at-least-once），
+  而非恰好执行一次（exactly-once）。请确保外部变更具有幂等性。
+</Note>
+
+## 安装
+
+请使用 Node.js 22.15 或更高版本。该扩展支持 AI SDK 6 与 7
+（`ai >=6.0.303 <8.0.0`）。
+
+```bash
+npm install ai-sdk-azure-durable-task ai @microsoft/durabletask-js @microsoft/durabletask-js-azuremanaged
+```
+
+你选择的模型提供商（provider）需要单独安装。使用 Zod 的示例还需要
+`zod`。PostgreSQL 与 Redis 适配器接受应用自有的客户端，而不是替你安装数据库驱动。
+
+## 快速上手
+
+这个内存内（in-memory）harness 使用的是脚本化模型，因此**无需 Docker、Azure
+账户或 API 密钥**。把它保存为 `hello.mts` 并运行 `npx tsx hello.mts`。
+
+```ts filename="hello.mts"
+import { ToolLoopAgent } from 'ai';
+import { attachDurability } from 'ai-sdk-azure-durable-task';
+import * as testing from 'ai-sdk-azure-durable-task/testing';
+const settings = { model: testing.scriptedModel(() => testing.text('Hello!')) };
+const nativeAgent = new ToolLoopAgent(settings);
+const agent = attachDurability(nativeAgent, { name: 'hello', ...settings });
+const harness = testing.createInMemoryHarness();
+agent.register(harness.worker);
+await harness.worker.start();
+try {
+  const result = await agent.client(harness.client).run('Hello');
+  console.log(result.text);
+} finally {
+  await harness.close();
+}
+```
+
+该 harness 在单个进程中演练编排（orchestration）与活动执行。进程退出后它不会保留
+状态；要测试跨进程的恢复，请使用模拟器或托管调度器。
+
+## 两种编写方式
+
+### 包装现有的 ToolLoopAgent
+
+使用 `attachDurability(agent, options)` 来复用智能体已有的工具与受支持的设置：
+
+```ts
+const agent = attachDurability(nativeAgent, {
+  name: 'support',
+  ...settings,
+});
+```
+
+当某个 AI SDK 7+ 版本暴露出公开的 `ToolLoopAgent.settings` getter 后，包装器可以
+继承受支持的 `model`、`instructions` 与生命周期回调：
+
+```ts
+const agent = attachDurability(nativeAgent, { name: 'support' });
+```
+
+[settings-getter 提案](https://github.com/vercel/ai/pull/25757)仍未落地；不要假定
+每个 SDK 7 版本都包含它。对于更早的版本——包括没有该 getter 的 SDK 6——请像快速
+上手那样保留 `...settings`。显式选项会覆盖继承值。持久化存储与流式仍然需要各自
+的配置。
+
+包装器返回的是一个新的持久化智能体。调用 `nativeAgent.generate()` 或
+`nativeAgent.stream()` 仍然执行的是原始的非持久化循环。
+
+### 构造 DurableTaskAgent
+
+不需要包装现有智能体时，可以直接使用该扩展：
+
+```ts
+import { DurableTaskAgent } from 'ai-sdk-azure-durable-task';
+
+const agent = new DurableTaskAgent({
+  name: 'support',
+  ...settings,
+});
+```
+
+两种方式都使用 `agent.register(worker)` 与 `agent.client(sdkClient)`。用
+`client.run(prompt)` 等待结果，用 `client.start(prompt)` 获取运行句柄（run
+handle），或用 `client.runSession(prompt, { threadId })` 进行多轮会话。原生选项与
+结果形状并非全部可以互换；迁移前请查阅
+[支持矩阵](https://github.com/vercel-labs/ai-sdk-azure-durable-task/blob/main/docs/support-matrix.md)。
+
+## 工具持久性与策略
+
+原生 AI SDK 工具默认作为持久化活动执行。`durableTool` 会在熟悉的工具定义之上添加
+`ToolPolicy` 与执行元数据：
+
+```ts
+import { z } from 'zod';
+import {
+  durableTool,
+  RetryPolicy,
+  ToolExecution,
+  ToolPolicy,
+} from 'ai-sdk-azure-durable-task';
+
+const receipt = durableTool({
+  description: 'Create a demo receipt. No money moves.',
+  inputSchema: z.object({ amount: z.number().positive() }),
+  policy: new ToolPolicy({
+    execution: ToolExecution.DURABLE,
+    retryPolicy: new RetryPolicy({
+      maxNumberOfAttempts: 3,
+      firstRetryIntervalInMilliseconds: 1000,
+      backoffCoefficient: 2,
+    }),
+    timeoutMs: 30_000,
+  }),
+  execute: async ({ amount }, options) => ({
+    amount,
+    receiptId: `demo-${options.durable.idempotencyKey}`,
+  }),
+});
+```
+
+构造持久化智能体时，把它加入 `tools: { receipt }`。
+
+| 执行策略                | 行为                                                       | 适合的工作                                 |
+| ----------------------- | ---------------------------------------------------------- | ------------------------------------------ |
+| `ToolExecution.DURABLE` | 带可选重试与超时的检查点活动                               | 网络 I/O、数据库访问与外部变更             |
+| `ToolExecution.LOCAL`   | 默认内联在编排代码中，并在重放（replay）期间重新运行       | 小型、确定性、无副作用的数据变换           |
+
+`LOCAL` 工具无法配置持久化重试或超时。不要把网络请求、时钟读取、随机值或其他
+非确定性操作放进编排器内联工具中。超时不会回滚外部变更。
+
+`options.durable.idempotencyKey` 对逻辑工具调用而言是确定性的，并在其重试期间保持
+稳定。把它传给下游服务，由后者以原子方式对变更去重并返回原始结果。它不是用于对
+回合（turn）提交去重的请求键。
+
+### 并行工具调用
+
+智能体会把来自同一模型步骤的持久化工具调用扇出（fan-out），并在继续之前汇合它们
+的结果。对于自定义编排，请使用 Durable Task 的扇出/汇合（fan-out/fan-in）原语：
+
+```ts
+import {
+  whenAll,
+  type OrchestrationContext,
+  type Task,
+} from '@microsoft/durabletask-js';
+
+async function* parallelLookups(
+  ctx: OrchestrationContext,
+): AsyncGenerator<Task<unknown>, unknown, unknown> {
+  const tasks = [
+    ctx.callActivity('lookup', 'first'),
+    ctx.callActivity('lookup', 'second'),
+  ];
+  return yield whenAll(tasks);
+}
+```
+
+启动 worker 之前，先注册 `lookup` 活动与 `parallelLookups` 编排器。在 JavaScript
+SDK 中，这里应使用导入的 `whenAll(tasks)`，而不是 `ctx.whenAll(tasks)`。不要在
+编排代码中用作用于未做检查点 I/O 的 `Promise.all` 来替代持久化任务。
+
+## 人机协作工具审批
+
+配置智能体级别的 `toolApproval` 规则，或工具的 `needsApproval` 布尔值/谓词。例如，
+扩展上面的收据智能体：
+
+```ts
+import {
+  DurableTaskAgent,
+  InMemoryDecisionStore,
+} from 'ai-sdk-azure-durable-task';
+
+const agent = new DurableTaskAgent({
+  name: 'reviewed_receipts',
+  ...settings,
+  tools: { receipt },
+  toolApproval: { receipt: 'user-approval' },
+  decisionStore: new InMemoryDecisionStore(),
+  approvalTimeoutMs: 7 * 24 * 60 * 60 * 1000,
+});
+```
+
+未定义智能体规则时，会回退到工具的 `needsApproval` 规则。运行时会持久化该门控并
+等待持久化外部事件；它不会让 HTTP 请求一直保持打开。审批超时会返回一个错误的
+工具结果，而不会执行受保护的工具。
+
+启动运行之后，检测门控并获取完整决策：
+
+```ts
+const handle = await client.start('Create a demo receipt for 150');
+const outcome = await handle.waitForApprovalOrCompletion();
+if ('toolCallId' in outcome) {
+  const decision = await handle.pendingDecision();
+  // Display decision.input to an authorized reviewer.
+}
+```
+
+在验证审批人身份、确认归属关系并核对所展示的确切操作之后，用
+`handle.approvePending({ approvalToken, approved, reason })` 提交其选择。将
+`approved` 设为 `false` 即表示拒绝。对后续的每个门控重复此流程。
+
+<Note>
+  `approveToolCall(toolCallId, approved, options)` 是已弃用的 handle API，没有原子
+  决策回执。旧版的拒绝辅助方法是 `handle.deny`，而不是 `denyToolCall`。两者都会
+  投递外部事件，但新的应用路由应使用需要 token 的 `approvePending`，并配合共享
+  决策存储。
+</Note>
+
+`InMemoryDecisionStore` 仅适用于同进程示例。若需要 worker/客户端分离，以及能在
+重启后存续的决策，请使用 `PostgresDecisionStore`。审批 token 不等于授权。
+[Cookbook](/cookbook/guides/durable-agent-dts#接受审批) 展示了决策路由；
+在部署之前，请加上应用自身的身份验证与审批人检查。
+
+## Worker 与客户端分离
+
+把编排、模型调用与工具放到一个独立的、长期运行的 Node.js worker 中运行。Node.js
+Web 路由只使用 `/client`。不要在请求处理器中启动 worker，也不要依赖响应之后的
+后台 promise。worker 与路由侧客户端都不兼容 Edge。
+
+### 本地 DTS 模拟器
+
+在本地启动调度器与仪表盘：
+
+```bash
+docker run --name dts-ai -d -e DTS_USE_DYNAMIC_TASK_HUBS=true \
+  -p 127.0.0.1:8080:8080 -p 127.0.0.1:8082:8082 \
+  mcr.microsoft.com/dts/dts-emulator:latest
+```
+
+调度器位于 `http://localhost:8080`；仪表盘位于 `http://localhost:8082`。任一编写
+方式的智能体都可以注册：
+
+```ts filename="worker.mts"
+import { createWorker } from 'ai-sdk-azure-durable-task/worker';
+import { agent } from './agent';
+
+const service = createWorker({
+  endpoint: 'http://localhost:8080',
+  taskhub: 'vercel-ai',
+  credential: null,
+  register: worker => {
+    agent.register(worker);
+  },
+});
+await service.start();
+```
+
+请从你的智能体模块导出 `agent`。关闭时用 `service.stop()` 停止服务，然后关闭
+应用自有的数据库与 Redis 连接。
+
+在另一个 Node.js 进程中，创建客户端时无需导入那个智能体：
+
+```ts filename="client.mts"
+import { DurableTaskAzureManagedClientBuilder } from '@microsoft/durabletask-js-azuremanaged';
+import { createDurableClient } from 'ai-sdk-azure-durable-task/client';
+
+const sdk = new DurableTaskAzureManagedClientBuilder()
+  .endpoint('http://localhost:8080', 'vercel-ai', null)
+  .build();
+const client = createDurableClient(sdk, { name: 'support' });
+try {
+  console.log((await client.run('Hello')).text);
+} finally {
+  await sdk.stop();
+}
+```
+
+两侧请使用相同的智能体名称与版本。启用这些特性时，请共享历史、决策存储、命名
+空间、租户范围与流配置；内存内存储无法桥接两个进程。
+
+### Azure 托管 Durable Task Scheduler
+
+安装 `@azure/identity`，预配（provision）一个任务中心（task hub），并为该身份
+分配所需的调度器权限。在两个主机上都设置预配的端点与 hub 名称。在
+`createWorker({ credential })` 与
+`DurableTaskAzureManagedClientBuilder.endpoint(endpoint, taskhub, credential)` 中，
+都把 `null` 替换为来自 `@azure/identity` 的 `new DefaultAzureCredential()`。模拟器
+未经认证的 `null` 凭据仅供本地使用。
+
+## 状态、限制与流式
+
+### 对话历史与 claim-check 卸载
+
+使用 `PostgresHistoryStore({ pool, namespace, tenantId })` 在 worker 与 Web 主机
+之间共享历史。应用需要自行提供一个兼容 `pg.Pool` 的连接池。本地历史请使用
+`SqliteHistoryStore(filename)`；它基于 Node.js 的 `node:sqlite`，既不是跨主机
+存储，也不是决策存储。
+
+有了历史存储之后，超过 `toolOutputOffloadThresholdBytes`（默认 **32,768 字节**，
+约 32 KB）的工具结果会被卸载（offload）进不可变的历史快照。调度器载荷携带的
+是 claim-check 引用而非完整结果；模型仍然会收到水合（hydrate）后的输出。这不会
+缩小模型的上下文窗口。
+
+### Generation 轮替
+
+`Limits` 约束执行并控制 `continueAsNew` 轮替（rollover）：
+
+```ts
+import { DurableTaskAgent, Limits } from 'ai-sdk-azure-durable-task';
+
+const agent = new DurableTaskAgent({
+  name: 'bounded_support',
+  ...settings,
+  historyStore,
+  toolOutputOffloadThresholdBytes: 32_768,
+  limits: new Limits({
+    maxSteps: 100,
+    maxGenerationBytes: 512_000,
+    maxTurnsPerGeneration: 20,
+  }),
+});
+```
+
+默认的 generation 阈值为 **512,000 字节**（512 KB）与 **20 个回合**。轮替会把
+对话指针、未读事件和全局计数器带入新的调度器 generation；它不会重置业务步骤
+预算。`stepsPerGeneration` 是可选启用项。`maxSteps` 默认返回已完成的历史；如需
+硬性失败，请使用 `throwOnMaxSteps: true`。自定义的外围编排必须自行管理轮替。
+
+### 可恢复的 useChat 流式
+
+把 `RedisStreamBroker({ client, namespace, tenantId })` 配置为 worker 的
+`streamPublisher` 与客户端的 `streamSubscriber`。请提供一个已连接的 Redis 客户端，
+并为预期的重连窗口保留事件。
+
+在浏览器中，把来自 `/transport` 的 `DurableChatTransport` 传给
+[`useChat`](/docs/ai-sdk-ui/chatbot) 并设置 `resume: true`。请把对话 ID、带稳定
+ID 的消息以及完整的 transport 游标作为一个整体持久化。刷新或断开阅读端不会取消
+持久化运行。
+
+这里的流式是**已提交步骤的流式**（committed-step streaming）：worker 在检查点
+提交之后才发布模型输出，而不是在提交之前逐 token 发布。恢复时读取的是保留的
+事件，而不是重复已提交的模型调用。处理过期游标时，应恢复权威状态，而不要假定
+可以无限重放。
+
+[Next.js Cookbook](/cookbook/guides/durable-agent-dts) 包含共享的 PostgreSQL 与
+Redis 初始化、worker 生命周期、Node.js 路由、审批 UI、浏览器持久化，以及一个
+中断/恢复演练。
+
+## 子路径导出
+
+它们是同一个包的八个入口点，不是相互独立的安装。
+
+| 导入                                        | 用途                                                                   | 运行时                             |
+| ------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------- |
+| `ai-sdk-azure-durable-task`                 | 智能体、工具、策略、限制与编排辅助                                     | Node.js                            |
+| `ai-sdk-azure-durable-task/client`          | 无需 worker 代码的 `createDurableClient`、运行句柄与决策               | Node.js 路由与控制台客户端         |
+| `ai-sdk-azure-durable-task/worker`          | `createWorker`、注册与生命周期                                         | 长期运行的 Node.js 服务            |
+| `ai-sdk-azure-durable-task/transport`       | 供 `useChat` 使用的 `DurableChatTransport`                             | 浏览器                             |
+| `ai-sdk-azure-durable-task/stores/postgres` | `PostgresHistoryStore` 与 `PostgresDecisionStore`                      | Node.js；连接池由调用方提供        |
+| `ai-sdk-azure-durable-task/stores/sqlite`   | `SqliteHistoryStore`                                                   | 支持 `node:sqlite` 的 Node.js      |
+| `ai-sdk-azure-durable-task/streaming/redis` | `RedisStreamBroker`                                                    | Node.js；客户端由调用方提供        |
+| `ai-sdk-azure-durable-task/testing`         | 内存内 harness 与脚本化模型                                            | Node.js 测试                       |
+
+只有 `/transport` 应进入浏览器 bundle。
+
+## 下一步
+
+- [构建持久化的 Next.js 智能体](/cookbook/guides/durable-agent-dts)
+- [理解持久化与恢复](/docs/agents/durability)
+- [扩展开发者指南](https://github.com/vercel-labs/ai-sdk-azure-durable-task/blob/main/docs/user-guide.md)
+- [部署与运维](https://github.com/vercel-labs/ai-sdk-azure-durable-task/blob/main/docs/operations.md)

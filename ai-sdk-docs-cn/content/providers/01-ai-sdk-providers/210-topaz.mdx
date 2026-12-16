@@ -1,19 +1,66 @@
 ---
 title: Topaz Labs
-description: 了解如何在 AI SDK 中使用 Topaz Labs 提供商。
+description: 了解如何通过 AI Gateway 和直连提供商使用 Topaz Labs。
 ---
 
 # Topaz Labs 提供商
 
 [Topaz Labs](https://www.topazlabs.com/) 提供商为 Topaz Labs 的图像与视频增强模型提供支持。
+你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 Topaz Labs 模型，或通过 `@ai-sdk/topaz` 直接连接。
+
+```ts provider="topaz" model="topaz/wonder-3.5"
+import { generateImage } from 'ai';
+__PROVIDER_IMPORT__;
+import { readFile } from 'node:fs/promises';
+
+const { image } = await generateImage({
+  model: __IMAGE_MODEL__,
+  prompt: { images: [await readFile('input.png')] },
+  size: '4096x4096',
+});
+
+console.log(image.base64);
+```
+
+上例读取一张现有的 `input.png` 图像进行增强。
+
+## 使用 AI Gateway
+
+AI SDK 对模型字符串默认使用 AI Gateway。Gateway 通过单个 API 密钥提供对跨提供商模型的访问，并附带用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。
+配置请参见 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参见[模型目录](https://vercel.com/ai-gateway/models)。
+
+Gateway 特性与提供商选项的支持情况取决于模型以及处理请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/topaz`
+
+如需直接访问 Topaz Labs，请安装 `ai` 和 `@ai-sdk/topaz`：
+
+<InstallPackages packages="ai @ai-sdk/topaz" />
+
+在 `TOPAZ_API_KEY` 环境变量中设置你的 Topaz Labs API 凭据：
+
+```bash
+export TOPAZ_API_KEY=your_api_key_here
+```
+
+Topaz 增强你提供的媒体。上例需要一个 `input.png` 文件；这些模型不会根据文本提示词生成图像。
+
+<Note>
+  以下各节介绍直连的 `@ai-sdk/topaz` 提供商，包括其模型工厂方法和设置。
+  Gateway 的模型与功能可用性可能有所不同。
+</Note>
 
 Topaz 模型**增强你提供的媒体**。它们对现有图像或视频进行放大、降噪、锐化和修复。它们不会根据文本提示词生成媒体，因此输入文件是请求的必要部分，文本提示词会被忽略。
-
-## 安装
-
-Topaz Labs 提供商包含在 `@ai-sdk/topaz` 模块中，可以通过以下方式安装：
-
-<InstallPackages packages="@ai-sdk/topaz" />
 
 ## 提供商实例
 
@@ -35,7 +82,9 @@ const topaz = createTopaz({
 
 你可以使用以下可选设置来定制 Topaz Labs 提供商实例：
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  传入一个函数以在每次请求前解析凭据，包括密钥轮换时。该函数可以返回字符串或 promise。凭据的缓存与刷新由该函数自行管理。
 
   作为 `X-API-Key` 请求头发送的 API 密钥。
   默认值为 `TOPAZ_API_KEY` 环境变量。
@@ -72,6 +121,8 @@ const { images } = await generateImage({
 要增强的图像（JPEG、PNG 或 TIFF）通过提示词的 `images` 传入。Topaz 图像 API 是异步的：提供商会提交任务、轮询直到完成，然后下载结果，因此 `generateImage` 会以增强后的图像完成解析。
 
 ### 模型能力
+
+可以使用 `@ai-sdk/topaz` 中的 `topazModelCapabilities(modelId)` 按端点分组查询某个模型声明的能力和提供商选项。
 
 | 模型         | Topaz 模型   | 描述                                     |
 | ------------ | ------------ | ---------------------------------------- |
@@ -257,3 +308,73 @@ Topaz 以 `[下限, 上限]` 的点数区间估算视频请求的成本，并按
 - **expiresAt** _number_：下载 URL 的过期时间，自 Unix 纪元起的毫秒数。
 
 失败的请求会在错误消息和 `providerMetadata.topaz.errorCode` 中报告 Topaz 的 `errorCode`（例如当 Topaz 读取视频后的估算与第一次估算不一致时的 `CREDIT_DIFFERENCE`，此时它会退还点数）。
+
+### 图像模型能力
+
+{/* model-capabilities:topaz-image:start */}
+
+| 模型         | 图像输入   | 遮罩输入   |
+| ------------ | ---------- | ---------- |
+| `wonder-3.5` | <Check />  | <Cross />  |
+
+{/* model-capabilities:topaz-image:end */}
+
+### 视频模型能力
+
+{/* model-capabilities:topaz-video:start */}
+
+| 模型                    | 视频输入   | 文本输入   | 音频生成   | 分辨率     | FPS       |
+| ----------------------- | ---------- | ---------- | ---------- | ---------- | --------- |
+| `proteus`               | <Check />  | <Cross />  | <Cross />  | <Check />  | <Check /> |
+| `starlight-precise-2.6` | <Check />  | <Cross />  | <Cross />  | <Check />  | <Check /> |
+
+{/* model-capabilities:topaz-video:end */}
+
+### 提供商选项目录
+
+{/* model-capabilities:topaz-provider-options:start */}
+
+| 操作      | 选项                         | 说明                                                                                    |
+| --------- | ---------------------------- | ---------------------------------------------------------------------------------------- |
+| image     | `enhancementStrength`        | 模型增强图像的激进程度。默认值为 `high`。                                                |
+| image     | `grain`                      | 是否为输出添加颗粒。默认值为 `false`。                                                   |
+| image     | `grainDensity`               | 颗粒强度，0.0 到 1.0。默认值为 0.5。                                                     |
+| image     | `grainModel`                 | 颗粒模型。默认值为 `silver`。                                                            |
+| image     | `grainSize`                  | 颗粒尺寸，1 到 5。默认值为 1。                                                           |
+| image     | `grainStrength`              | 颗粒效果强度，0.0 到 1.0。默认值为 0.5。                                                 |
+| image     | `inputWidth`                 | 输入图像的宽度（像素）。省略时 Topaz 会根据上传内容推断。                                |
+| image     | `inputHeight`                | 输入图像的高度（像素）。省略时 Topaz 会根据上传内容推断。                                |
+| image     | `outputWidth`                | 输出图像的宽度（像素），1 到 32000。优先级高于由 `size` 调用选项推导出的宽度。           |
+| image     | `outputHeight`               | 输出图像的高度（像素），1 到 32000。优先级高于由 `size` 调用选项推导出的高度。           |
+| image     | `outputFormat`               | 输出图像格式。默认为 Topaz API 的默认值。                                                |
+| image     | `cropToFill`                 | 是否裁剪输出以填满请求的尺寸。默认值为 `false`。                                         |
+| image     | `webhookUrl`                 | 接收任务状态 webhook 的 URL。                                                            |
+| image     | `pollIntervalMillis`         | 轮询 Topaz 状态端点的频率（毫秒）。默认值为 2000。                                       |
+| image     | `pollTimeoutMillis`          | 等待任务完成的最长时间（毫秒），超过即失败。默认值为 600000（10 分钟）。                 |
+| video     | `source`                     | 输入视频元数据与容器设置。                                                               |
+| video     | `output`                     | 输出尺寸、编码、容器、帧率和音频转移设置。                                               |
+| video     | `additionalFilters`          | 随模型自身滤镜一起发送的额外 `filters[]` 条目，例如帧插值滤镜。每个条目必须包含 `model` 键。 |
+| video     | `filter`                     | 本包尚未建模的滤镜设置的逃生通道（escape hatch）。会合并进模型的滤镜条目，并优先于下方的类型化选项。 |
+| video     | `videoType`                  | Proteus：输入帧的编码方式。                                                              |
+| video     | `auto`                       | Proteus：参数估计模式。                                                                  |
+| video     | `fieldOrder`                 | Proteus：隔行输入的场序。                                                                |
+| video     | `focusFixLevel`              | Proteus：对焦修复强度。                                                                  |
+| video     | `compression`                | Proteus：压缩伪影去除，-1 到 1。                                                         |
+| video     | `details`                    | Proteus：细节恢复，-1 到 1。                                                             |
+| video     | `prenoise`                   | Proteus：预处理降噪，0 到 0.1。                                                          |
+| video     | `noise`                      | Proteus：降噪，-1 到 1。                                                                 |
+| video     | `halo`                       | Proteus：光晕抑制，-1 到 1。                                                             |
+| video     | `preblur`                    | Proteus：预处理模糊，-1 到 1。                                                           |
+| video     | `blur`                       | Proteus：锐化，-1 到 1。                                                                 |
+| video     | `grain`                      | Proteus：颗粒数量，0 到 0.1。                                                            |
+| video     | `grainSigma`                 | Proteus：颗粒 sigma，0 到 1。                                                            |
+| video     | `grainSize`                  | Proteus：颗粒尺寸，0 到 5。                                                              |
+| video     | `grainType`                  | Proteus：颗粒模型。                                                                      |
+| video     | `recoverOriginalDetailValue` | Proteus：原始细节恢复，0 到 1。                                                          |
+| video     | `sharpness`                  | Starlight：应用于输出的锐化，1.0 到 5.0。默认值为 5.0。                                  |
+| video     | `videoBitDepth`              | Starlight：输出位深。                                                                    |
+| video     | `videoCodec`                 | Starlight：输出视频编解码器。                                                            |
+| video     | `videoProfile`               | Starlight：输出色度子采样 profile。                                                      |
+| video     | `watermark`                  | Starlight：是否为输出添加水印。默认值为 `false`。                                        |
+
+{/* model-capabilities:topaz-provider-options:end */}

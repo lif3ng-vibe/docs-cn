@@ -281,7 +281,7 @@ for (const part of result.content) {
       type: 'tool-approval-response',
       approvalId: part.approvalId,
       approved: true, // or false to deny
-      reason: 'User confirmed the command', // Optional context for the model
+      reason: 'User confirmed the command', // Optional, see below
     };
     approvals.push(response);
   }
@@ -292,6 +292,15 @@ messages.push({ role: 'tool', content: approvals });
 ```
 
 然后携带更新后的消息再次调用 `generateText` 或 `streamText`。若批准，工具会执行；若拒绝，模型会收到拒绝信息并作出相应回应。
+
+可选的 `reason` 会根据决定的不同而以不同方式处理：
+
+- **拒绝时**：该 reason 会包含在 `execution-denied` 工具结果中，模型因此能看到工具调用为何没有执行。
+- **批准时**（由 AI SDK 执行的工具）：该 reason 会保留在你消息中的审批响应里（例如用于在 UI 中渲染或作为审计日志）。SDK 不会把它放入模型提示词，不会修改工具的输入，也不会通过专门的执行选项把它暴露出来。模型只会看到工具结果。在手动进行的 `generateText` 和 `streamText` 续跑中，审批响应会通过 `options.messages` 提供给工具的 `execute` 函数。
+
+<Note>
+  审批的 `reason` 不是向已批准工具传递数据的通道。如果你需要来自用户的输入（例如对某个问题的回答或一个修正后的值），请使用不带 `execute` 函数的工具，并改为从客户端提供其结果。参见[聊天机器人工具使用](/docs/ai-sdk-ui/chatbot-tool-usage)。
+</Note>
 
 当工具应当直接执行、且输出中不包含任何审批元数据时，使用 `'not-applicable'`、从审批函数返回 `undefined`，或者省略 `toolApproval`。只有当你希望结果中包含一条 `isAutomatic: true` 的自动 `tool-approval-request` 及其后的 `tool-approval-response`，以便在不再次打扰用户的情况下检查或渲染该决定时，才使用 `'approved'`、`'denied'` 或它们的对象形式。
 
@@ -346,7 +355,7 @@ const result = await generateText({
 
 AI SDK 提供了几个内置的停止条件：
 
-- `isStepCount(count)` — 在达到指定步数后停止（默认：`isStepCount(20)`）
+- `isStepCount(count)` — 在达到指定步数后停止（默认：对 `generateText` 和 `streamText` 为 `isStepCount(1)`）
 - `hasToolCall(...toolNames)` — 当任一指定工具被调用时停止
 - `isLoopFinished()` — 永不触发，让循环一直运行直到自然结束
 
@@ -356,7 +365,7 @@ AI SDK 提供了几个内置的停止条件：
   只有当最后一个步骤包含工具结果时，`stopWhen` 条件才会被求值。
 </Note>
 
-默认情况下，使用 `generateText` 或 `streamText` 只会触发一次生成。对于许多用例来说这已经足够，因为你可以依靠模型的训练数据来生成响应。然而，一旦提供了工具，模型就多了一种选择：既可以生成普通的文本响应，也可以生成工具调用。如果模型生成了工具调用，它的这次生成即告完成，该步骤也随之结束。
+默认情况下，使用 `generateText` 或 `streamText` 只会触发一次生成。对于许多用例来说这已经足够，因为你可以依靠模型的训练数据来生成响应。然而，一旦提供了工具，模型就多了一种选择：既可以生成普通的文本响应，也可以生成工具调用。一个步骤包含一次模型生成以及该生成所请求的所有本地工具的执行。如果模型生成了工具调用，模型生成会先结束；该步骤会在其本地工具执行完成之后结束。
 
 你可能希望模型在工具执行完成后再生成一段文本，以便结合用户的问题总结工具结果。很多情况下，你还可能希望模型在一次响应中使用多个工具。这正是多步调用的用武之地。
 
@@ -449,6 +458,25 @@ const result = await generateText({
 });
 ```
 
+### 工具调用执行并发
+
+默认情况下，当模型在一个步骤中生成多个工具调用时，`generateText`、`streamText` 和 `ToolLoopAgent` 会并发执行这些调用。将 `toolCallConcurrency` 设置为一个正整数，可以限制同时运行的、由 SDK 执行的工具调用数量。
+
+当后续调用需要观察先前调用的副作用时，请使用 `toolCallConcurrency: 1`。SDK 会按模型生成这些调用的顺序依次启动它们：
+
+```ts highlight="5"
+const result = await generateText({
+  model: __MODEL__,
+  tools,
+  prompt: 'Update the file, then read it.',
+  toolCallConcurrency: 1,
+});
+```
+
+该选项控制的是由 SDK 在本地执行的工具调用。它不会改变模型可以生成多少个工具调用，也不会调度由提供商执行的工具或客户端工具。诸如 `parallelToolCalls` 之类的提供商选项控制的则是模型生成。
+
+当中止操作发生时，活跃的工具会收到中止信号，排队中的工具调用则不会启动。流式工具会一直占用其并发槽位，直到产出最终输出或发生错误。
+
 ### 工具执行生命周期回调
 
 你可以使用 `onToolExecutionStart` 和 `onToolExecutionEnd` 来观察工具的执行。这两个回调分别在每次工具的 `execute` 函数执行前后立即调用，让你可以了解工具执行的耗时、输入、输出和错误：
@@ -538,6 +566,10 @@ const result = await generateText({
 需要原始输入消息时使用 `initialMessages`，需要模型迄今为止离散的助手/工具响应消息时使用 `responseMessages`。
 
 `pruneMessages` 辅助函数提供了一种内置方式来移除选定的消息或消息部分。当你想要一个简单的压缩策略时，可以在 `prepareStep` 中使用它。
+
+<Note>
+  对于 OpenAI Responses 模型，编辑较早的历史可能导致后续的推理（reasoning）被丢弃。裁剪较早的消息或工具结果会改变这段历史。在提供商支持时，优先使用提供商压缩（compaction），并保留带位置的配置更新，包括空的系统消息。参见[跨轮次保留推理](/providers/ai-sdk-providers/openai#跨轮次保留推理)。
+</Note>
 
 ```tsx
 import { generateText, pruneMessages, type ModelMessage } from 'ai';
@@ -719,6 +751,8 @@ tool({
 - `required`：模型必须调用一个工具，但可以选择调用哪个工具。
 - `none`：模型不得调用工具
 - `{ type: 'tool', toolName: string（有类型） }`：模型必须调用指定的工具
+
+当 `toolChoice` 为 `'none'` 时，即使模型返回了工具调用，SDK 也会阻止本地工具执行。这类响应会产生 [`ToolChoiceViolationError`](/docs/reference/ai-sdk-errors/ai-tool-choice-violation-error)。在 `streamText` 中，工具部分不会进入流，因此客户端工具也不会被调用。被拒绝的工具调用会跳过工具调用修复与输入细化。
 
 ```ts highlight="19"
 import { z } from 'zod';
@@ -1283,6 +1317,10 @@ const { text } = await generateText({
 对于 Google Generative AI，请使用 base64 内联数据的文件部分（`{ type: 'file', mediaType, data: { type: 'data', data } }`），或在 URL 风格的文件部分中使用 base64 `data:` URL（`{ type: 'file', mediaType, data: { type: 'url', url: new URL('data:...') } }`）。不支持工具结果 URL 部分中的远程 HTTP(S) URL。
 
 [Google Vertex 提供商](/providers/ai-sdk-providers/google-vertex#工具结果文件)还支持对 Gemini 3 及更高模型直接使用 `gs://` 工具结果文件引用（需使用受支持的图像和文档 MIME 类型）。它会下载 HTTP(S) 工具结果 URL，并将其内容作为内联数据发送。
+
+<Note type="warning">
+  工具返回的文件 URL 属于不受信任的输入。当提供商在 Node.js 上下载这些 URL 时，若要校验 DNS 结果，请将一个 `guarded-fetch` 传输实现作为提供商的 `fetch` 选项传入。参见[安全 URL 抓取](/docs/advanced/secure-url-fetching)。
+</Note>
 
 要把多模态工具结果（例如截图）发回给模型，需要将其转换为特定格式。
 

@@ -7,7 +7,7 @@
 ### gstack-lite (Medium tier) | ### gstack-lite（中等层级） | gstack-lite中等层级
 ### gstack-full (Full tier) | ### gstack-full（完整层级） | gstack-full完整层级
 ### gstack-plan (Plan tier) | ### gstack-plan（规划层级） | gstack-plan规划层级
-### Native methodology skills | ### 原生方法论技能 | 原生方法论技能
+### Methodology skills in the OpenClaw agent | ### OpenClaw agent 里的方法论技能 | openclaw-agent-里的方法论技能
 ## Spawned session detection | ## 被生成会话的检测 | 被生成会话的检测
 ### Explicit override: GSTACK_SESSION_KIND | ### 显式覆盖：GSTACK_SESSION_KIND | 显式覆盖gstack_session_kind
 ## Installation | ## 安装 | 安装

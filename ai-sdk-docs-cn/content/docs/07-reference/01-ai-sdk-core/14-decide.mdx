@@ -9,7 +9,7 @@ description: 使用决策模型针对共享状态判定类型化问题的答案�
 import { experimental_decide } from 'ai';
 ```
 
-针对同一个状态判定一组非空的 `choice`、`score` 和 `boolean` 问题的答案。示例与语义参见[决策](/docs/ai-sdk-core/decisions)。
+针对同一个状态判定一组非空的 `choice`、`score`、`boolean` 和 `box` 问题的答案。示例与语义参见[决策](/docs/ai-sdk-core/decisions)。
 
 ## 参数
 
@@ -18,8 +18,11 @@ import { experimental_decide } from 'ai';
 | `model`           | `Experimental_DecisionModel`                     | 必填：实验性 v4 模型实例，或由 Gateway 或显式配置的具备决策能力的默认提供商解析的字符串 ID。  |
 | `state`           | `Experimental_DecisionState`                     | 必填：字符串、JSON 对象，或由文本、文件和 JSON 部分组成的有序数组。                           |
 | `questions`       | `Record<string, Experimental_DecisionQuestion>`  | 必填：非空的问题映射。                                                                        |
+| `maxOutputTokens` | `number` | 可选的最大输出 token 数，须为不小于 1 的整数。 |
+| `reasoning` | `'provider-default' \| 'none' \| 'minimal' \| 'low' \| 'medium' \| 'high' \| 'xhigh' \| 'max'` | 可选的推理（reasoning）力度。语言模型适配器默认为 `'none'`。原生决策提供商会返回不受支持设置的警告。 |
 | `maxRetries`      | `number`                                         | 非负整数；默认为 2。                                                                          |
 | `abortSignal`     | `AbortSignal`                                    | 取消决策请求。                                                                                |
+| `experimental_download` | `Experimental_DownloadFunction` | state 中包含远程文件 URL 时必填。对于不可信的 URL，请搭配具备 DNS 保护的传输使用 `createDownload({ fetch })`。 |
 | `headers`         | `Record<string, string>`                         | 额外的 HTTP 请求头。                                                                          |
 | `providerOptions` | `ProviderOptions`                                | 提供商特定选项。                                                                              |
 | `telemetry`       | `TelemetryOptions`                               | 遥测配置，包括每次调用的集成、输入/输出记录和函数 ID。                                        |
@@ -27,7 +30,27 @@ import { experimental_decide } from 'ai';
 | `onStart`         | `(event: Experimental_DecideStartEvent) => void` | 决策操作开始时调用。                                                                          |
 | `onEnd`           | `(event: Experimental_DecideEndEvent) => void`   | 决策操作成功完成时调用。                                                                      |
 
+设置 `reasoning: 'provider-default'` 可以使用底层语言模型的默认推理力度，而不是适配器的 `'none'` 默认值。
+
+如果没有提供 `experimental_download`，远程文件 URL 会以 `DownloadError` 被拒绝。模型的 `fetch` 选项不适用于这些下载。参见[安全 URL 获取](/docs/advanced/secure-url-fetching#核心文件下载)。
+
 `onStart` 和 `onEnd` 事件的完整字段参见[生命周期回调](/docs/ai-sdk-core/lifecycle-callbacks#experimental_decide)。
+
+## 问题
+
+每个问题都有一个 `type`，并可以按下文所述包含 `instructions`（指令）与 `criteria`（准则）。
+指令和准则描述可以接受字符串、JSON 对象或 JSON 数组。
+
+| 类型      | 指令                    | 准则                                                                                                                           |
+| --------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `choice`  | 可选；可以为 `null`     | 必填：由选项名称到描述组成的非空映射                                                                                           |
+| `score`   | 可选；可以为 `null`     | 必填：非空的等级（level）数组，从零开始索引                                                                                     |
+| `boolean` | 可选；可以为 `null`     | 可选对象或 `null`，带有 `true` 和/或 `false` 描述；缺少指令时至少一个必须非 null                                                |
+| `box`     | 可选；可以为 `null`     | 无                                                                                                                             |
+
+在共享类型中，准则描述可以为 `null`，但提供商可能施加更严格的限制。TypeSafe 和 Perplexity 要求 Score 等级非 null，并接受 1–10 个等级；单个等级会产生分数 `0` 和概率 `1`。其他提供商可能要求至少两个等级。可选的指令也仍受提供商 API 契约的约束。
+
+参见[问题语义](/docs/ai-sdk-core/decisions#问题类型)与 [Perplexity 决策示例](/providers/ai-sdk-providers/perplexity#决策模型)。
 
 ## 结果
 

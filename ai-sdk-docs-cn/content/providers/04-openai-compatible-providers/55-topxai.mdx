@@ -1,0 +1,117 @@
+---
+title: TopxAI
+description: 在 AI SDK 中使用 TopxAI 的 OpenAI 兼容 API。
+---
+
+# TopxAI Provider
+
+[TopxAI](https://ai.topxea.com/) 是一个 API 网关，通过 OpenAI 兼容 API 提供对多家 AI 提供商模型的访问能力。你可以通过 `@ai-sdk/openai-compatible` 模块，在 AI SDK 中使用它的 Chat Completions 端点。
+
+## 设置
+
+安装 OpenAI Compatible 提供商：
+
+<InstallPackages packages="@ai-sdk/openai-compatible" />
+
+创建一个 [TopxAI API 密钥](https://ai.topxea.com/keys)，选择一条包含你想使用模型的路由（route），并将密钥设置为服务端环境变量：
+
+```bash
+export TOPXAI_API_KEY=your-api-key
+```
+
+详情请参阅 [TopxAI API 密钥指南](https://ai.topxea.com/docs/create-an-api-key-and-choose-a-route)。
+
+## 提供商实例
+
+使用 `createOpenAICompatible` 创建一个 TopxAI 提供商实例：
+
+```ts
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
+
+const topxai = createOpenAICompatible({
+  name: 'topxai',
+  apiKey: process.env.TOPXAI_API_KEY,
+  baseURL: 'https://ai.topxea.com/v1',
+  includeUsage: true,
+});
+```
+
+`apiKey` 设置会把密钥作为 Bearer 令牌放入 `Authorization` 请求头发送。`includeUsage: true` 则会在流式响应中请求用量（usage）信息。
+
+## 语言模型
+
+向提供商实例传入一个 TopxAI 模型 ID 即可创建语言模型（language model）：
+
+```ts
+const model = topxai('kimi-k3');
+```
+
+### 示例
+
+使用 `generateText` 通过该模型生成文本：
+
+```ts
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
+import { generateText } from 'ai';
+
+const topxai = createOpenAICompatible({
+  name: 'topxai',
+  apiKey: process.env.TOPXAI_API_KEY,
+  baseURL: 'https://ai.topxea.com/v1',
+  includeUsage: true,
+});
+
+const { text } = await generateText({
+  model: topxai('kimi-k3'),
+  prompt: 'Explain what an API gateway does in one sentence.',
+});
+
+console.log(text);
+```
+
+你也可以在 `streamText` 中使用 TopxAI 语言模型。
+
+## 支持的模型与能力
+
+TopxAI 通过其 OpenAI 兼容的 Chat Completions 端点暴露以下文本模型 ID：
+
+| Provider  | Model IDs                                                  |
+| --------- | ---------------------------------------------------------- |
+| Anthropic | `claude-fable-5-1`, `claude-opus-5-5`, `claude-sonnet-5-5` |
+| OpenAI    | `gpt-6-astra`, `gpt-6.1-sol`                               |
+| xAI       | `grok-4.7`                                                 |
+| Zhipu AI  | `GLM-5.3-Abliterated`                                      |
+| Moonshot  | `kimi-k3`                                                  |
+| DeepSeek  | `deepseek-flash`, `deepseek-v4-pro`                        |
+
+可用模型以及某个密钥启用的路由都可能发生变化。要获取当前的模型 ID，请使用需要鉴权的 [`GET /v1/models`](https://ai.topxea.com/v1/models) 端点，或查看 [TopxAI 模型与定价目录](https://ai.topxea.com/pricing)。
+
+TopxAI 目录中的 `jev-1.14.0` 模型使用独立的 System One 端点，无法通过本 Chat Completions 集成使用。
+
+支持的能力取决于所选模型，包括：
+
+- 文本生成与流式输出；
+- 工具调用，包括通过 `stopWhen` 进行的多步工具使用；
+- 推理内容与推理 token 用量（适用于 `deepseek-flash` 等推理模型）；
+- 支持 JSON Schema 的模型的结构化输出。
+
+要发送 JSON Schema 结构化输出请求，请启用 `supportsStructuredOutputs`：
+
+```ts
+const topxai = createOpenAICompatible({
+  name: 'topxai',
+  apiKey: process.env.TOPXAI_API_KEY,
+  baseURL: 'https://ai.topxea.com/v1',
+  supportsStructuredOutputs: true,
+});
+```
+
+本指南覆盖的是 TopxAI 的 OpenAI 兼容 Chat Completions 端点。TopxAI 的文档还介绍了如何在其 Responses 和 Messages API 上使用 AI SDK 的 OpenAI 与 Anthropic 提供商。
+
+## 相关资源
+
+- [TopxAI AI SDK 指南](https://ai.topxea.com/docs/use-topxai-with-vercel-ai-sdk)
+- [TopxAI API 参考](https://ai.topxea.com/docs/api-reference)
+- [TopxAI API 密钥指南](https://ai.topxea.com/docs/create-an-api-key-and-choose-a-route)
+- [TopxAI 模型与定价目录](https://ai.topxea.com/pricing)
+- [AI SDK OpenAI Compatible 提供商](/providers/openai-compatible-providers)

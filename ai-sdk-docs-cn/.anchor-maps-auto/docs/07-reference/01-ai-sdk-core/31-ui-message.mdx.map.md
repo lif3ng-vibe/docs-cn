@@ -13,4 +13,5 @@ Creating Your Own UIMessage Type | 创建你自己的 UIMessage 类型 | 创建�
 `SourceDocumentUIPart` | `SourceDocumentUIPart` | sourcedocumentuipart
 `FileUIPart` | `FileUIPart` | fileuipart
 `DataUIPart` | `DataUIPart` | datauipart
+`SteeringMessageUIPart` | `SteeringMessageUIPart` | steeringmessageuipart
 `StepStartUIPart` | `StepStartUIPart` | stepstartuipart

@@ -1,0 +1,158 @@
+---
+title: Redis Agent Memory
+description: 了解如何在 AI SDK 中使用 Redis Agent Memory。
+---
+
+# Redis Agent Memory
+
+[Redis Agent Memory](https://redis.io/agent-memory/) 是一个托管记忆层（managed memory layer），为智能体（agent）提供跨对话的短期会话记忆和持久化的长期记忆。
+由 Redis 维护的 [`@redis/vercel-ai-sdk`](https://www.npmjs.com/package/@redis/vercel-ai-sdk) 包通过两种方式将其接入 AI SDK：
+
+- **自动记忆模型**（automatic-memory model）：包装一个你已配置好的模型。每次调用前，它会恢复会话并召回用户的长期记忆，调用后再记录本次对话。该模型本身不带任何记忆工具。
+- **记忆工具**（memory tools）：一套标准的 AI SDK `ToolSet`，让模型能够搜索、保存、更新和删除记忆，并读写会话历史。
+
+该包仅用于服务端，且仅支持 ESM。它要求 AI SDK 7 以及 Node.js 22 或更高版本。
+
+## 设置
+
+```bash
+pnpm add @redis/vercel-ai-sdk
+```
+
+在 [Redis Cloud](https://cloud.redis.io/#/agent-memory) 中开通一个存储（store），并在你的服务器上设置以下变量：
+
+```bash
+AGENT_MEMORY_URL=https://...
+AGENT_MEMORY_STORE_ID=your-store-id
+AGENT_MEMORY_API_KEY=your-api-key
+```
+
+`AGENT_MEMORY_URL`（即 `serverUrl` 选项）为必填项。请使用 Redis Cloud 中为你的存储显示的端点。
+
+## 提供商实例
+
+工厂函数只需创建一次。它持有连接和一个可选的默认模型。下面两种方式使用的都是同一个工厂。
+
+```ts
+import { anthropic } from '@ai-sdk/anthropic';
+import { createRedisAgentMemory } from '@redis/vercel-ai-sdk';
+
+const memory = createRedisAgentMemory({
+  serverUrl: process.env.AGENT_MEMORY_URL,
+  storeId: process.env.AGENT_MEMORY_STORE_ID,
+  apiKey: process.env.AGENT_MEMORY_API_KEY,
+  model: anthropic('claude-sonnet-4-5'),
+});
+```
+
+默认的 `model` 是可选的，并且必须是一个已配置的模型实例，而不是模型名称字符串。你也可以改为在每次 `memory.model()` 调用时传入 `model`。
+
+## 自动记忆模型
+
+在每个请求内调用 `memory.model()`。返回结果的作用域限定为一个用户和一个会话。
+
+```ts
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: memory.model({
+    scope: { userId: 'user-123', sessionId: 'conversation-456' },
+    assistantId: 'assistant',
+  }),
+  prompt: 'Remember that my favorite editor is Neovim.',
+});
+```
+
+默认情况下（`historyMode: 'iris'`），包装器会：
+
+1. 恢复作用域内的会话历史，并召回用户的长期记忆。
+2. 在推理前注入一个有边界限制的上下文块，并标注为过时且不可信。
+3. 记录当前的用户消息，以及每个成功产出文本的模型步骤。
+
+只有文本会被恢复和记录。图像、推理（reasoning）内容、工具参数与结果以及系统消息都不会包含在内。
+Redis Agent Memory 可能会异步地从已记录的事件中提取长期记忆。
+
+它与 `streamText` 以及 `ToolLoopAgent` 的配合方式相同：
+
+```ts
+import { ToolLoopAgent, isStepCount } from 'ai';
+
+const agent = new ToolLoopAgent({
+  model: memory.model({
+    scope: { userId, sessionId },
+    assistantId: 'assistant',
+  }),
+  stopWhen: isStepCount(8),
+});
+```
+
+请为每个应用请求都创建一个新的 `memory.model()`，并且只在该请求的步骤和重试中复用它。不要把它传给长期存活的单例智能体。
+
+### 自行管理历史
+
+如果你的应用已经自行存储对话，可以保留长期记忆召回，同时跳过恢复和记录：
+
+```ts
+const model = memory.model({
+  scope: { userId, sessionId },
+  historyMode: 'application',
+  recording: false,
+});
+```
+
+### 诊断与溯源
+
+记忆故障绝不会替换掉成功的模型响应。你可以通过可选的、不包含内容的 `onDiagnostic` 回调来观察这些故障。
+设置 `includeMemoryProvenance: true` 后，可以在 `providerMetadata.redisAgentMemory.memories` 中获得提示词（prompt）所含记忆的 ID。
+
+```ts
+const model = memory.model({
+  scope: { userId, sessionId },
+  assistantId: 'assistant',
+  includeMemoryProvenance: true,
+  onDiagnostic: event => console.log(event.operation, event.outcome),
+});
+```
+
+## 记忆工具
+
+当你希望由模型自己决定记住什么时，可以使用这些工具。
+
+```ts
+import { generateText, isStepCount } from 'ai';
+import { instructions } from '@redis/vercel-ai-sdk';
+
+const { text } = await generateText({
+  model: 'anthropic/claude-sonnet-5.5',
+  system: instructions,
+  prompt: 'What do you remember about my editor preferences?',
+  tools: memory.tools({ scope: { userId, sessionId } }),
+  stopWhen: isStepCount(5),
+});
+```
+
+工具映射中包含 `search_memories`、`create_memories`、`update_memory`、`upsert_memory`、`get_session_memory`、`add_session_event` 等工具。以下工具组默认处于关闭状态：
+
+- 删除工具（`allowDeletes`）。
+- 命名空间与路由工具（`namespaceTools`）。
+- `put_namespace_routing`（`routingPolicyWrites`，需同时启用 `namespaceTools`），它会替换整个存储范围的路由策略。
+- 文档摄取工具（`ingestionTools`）。
+- Summary View 工具（`summaryViewTools`）。
+
+如果不想依赖模型来记录对话，可以将 `tools.createSessionEventHook()` 与 `onStart` 和 `onEnd` 搭配使用。该 Hook 需要提供一个 `onError` 回调，并且 `userId` 和 `sessionId` 必须在工具作用域中固定下来。参见[工具指南](https://github.com/redis/vercel-ai-sdk/blob/main/TOOLS.md)。
+
+不要在同一次交互中把模型的自动记录与会话写入工具或记录 Hook 混用，否则会产生重复事件。
+
+## 最佳实践
+
+- **作用域取自已认证的状态**：从你应用的认证信息中派生 `userId`、`sessionId` 和 `namespaceId`。工厂作用域是受信任的配置，而不是鉴权检查。
+- **会话 ID**：使用你自己数据库中与用户绑定的、抗碰撞的 ID，并对同一会话的请求做串行化处理。自动记忆模型在追加内容时不携带幂等键（idempotency key），存储端也不会按键去重会话事件。
+- **参与者 ID**（actor ID）：`assistantId` 和每个 `actorId` 接受 1 到 64 个字母、数字以及 `_+=.@-`，但 `.` 和 `..` 除外。该包在发出请求前会拒绝任何其他形式的 ID。
+- **尽力而为**（best effort）：写入并不保证恰好一次。超时的写入可能实际上已经提交成功。
+- **把记忆当作数据**：检索到的文本是作为不可信的参考资料注入的，而不是作为指令。
+
+## 参考链接
+
+- [Package README](https://github.com/redis/vercel-ai-sdk#readme)
+- [Redis Agent Memory](https://redis.io/agent-memory/)
+- [Tools guide](https://github.com/redis/vercel-ai-sdk/blob/main/TOOLS.md)

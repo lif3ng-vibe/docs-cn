@@ -83,6 +83,25 @@ console.log(usage); // { tokens: 10 }
 
 ## 设置
 
+### 输出维度
+
+`embed` 和 `embedMany` 都接受可选的 `dimensions` 参数，用于请求输出向量的尺寸。该参数必须是正整数。省略时，模型的现有行为保持不变。对于 `embedMany`，同一个值会被转发给每一个批次。
+
+```ts
+import { openai } from '@ai-sdk/openai';
+import { embed } from 'ai';
+
+const { embedding } = await embed({
+  model: openai.embedding('text-embedding-3-small'),
+  value: 'sunny day at the beach',
+  dimensions: 512,
+});
+```
+
+提供商会将 `dimensions` 映射到其原生的输出维度设置。在 `providerOptions` 中显式设置的维度优先于 `dimensions`。其他提供商选项可以与该顶层设置组合使用。
+
+支持情况与允许的维度取值取决于具体模型。SDK 会将请求的尺寸原样转发给提供商 API，不会对返回的嵌入做截断或缩放。AI Gateway 会转发 `dimensions` 与 `providerOptions`，交由所选提供商解析。
+
 ### 提供商选项
 
 可以使用 `providerOptions` 配置嵌入模型设置，以传递提供商特有的参数：
@@ -229,8 +248,5 @@ const embeddingModelWithDefaults = wrapEmbeddingModel({
 | [Cohere](/providers/ai-sdk-providers/cohere#嵌入模型)                 | `embed-multilingual-v3.0`       | 1024                 | <Cross />  |
 | [Cohere](/providers/ai-sdk-providers/cohere#嵌入模型)                 | `embed-english-light-v3.0`      | 384                  | <Cross />  |
 | [Cohere](/providers/ai-sdk-providers/cohere#嵌入模型)                 | `embed-multilingual-light-v3.0` | 384                  | <Cross />  |
-| [Cohere](/providers/ai-sdk-providers/cohere#嵌入模型)                 | `embed-english-v2.0`            | 4096                 | <Cross />  |
-| [Cohere](/providers/ai-sdk-providers/cohere#嵌入模型)                 | `embed-english-light-v2.0`      | 1024                 | <Cross />  |
-| [Cohere](/providers/ai-sdk-providers/cohere#嵌入模型)                 | `embed-multilingual-v2.0`       | 768                  | <Cross />  |
 | [Amazon Bedrock](/providers/ai-sdk-providers/amazon-bedrock#嵌入模型) | `amazon.titan-embed-text-v1`    | 1536                 | <Cross />  |
 | [Amazon Bedrock](/providers/ai-sdk-providers/amazon-bedrock#嵌入模型) | `amazon.titan-embed-text-v2:0`  | 1024                 | <Cross />  |

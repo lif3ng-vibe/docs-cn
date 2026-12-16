@@ -20,7 +20,7 @@ OpenClaw 的 ACP 运行时原生生成（spawn）Claude Code 会话，gstack 提
        │                                        │
        ├── Native skills (conversational)       ├── Generates native skills
        │   office-hours, ceo-review,            │   via gen-skill-docs pipeline
-       │   investigate, retro                   │
+       │   retro                                │
        │                                        ├── Generates gstack-lite
        ├── sessions_spawn(runtime: "acp")       │   (planning discipline)
        │       │                                │
@@ -47,7 +47,7 @@ OpenClaw 在生成会话时决定使用哪一层级的 gstack 支持：
 
 - 能否用不到 10 行代码完成？ -> **简单**
 - 涉及多个文件但做法显而易见？ -> **中等**
-- 用户点名的具体技能（/cso、/review、/qa）？ -> **重度**
+- 用户点名的具体技能（/review、/qa）？ -> **重度**
 - 是功能、项目或目标（而不是任务）？ -> **完整**
 - 用户想先为 Claude Code 做规划、暂不实现？ -> **规划**
 
@@ -89,7 +89,7 @@ OpenClaw 在生成会话时决定使用哪一层级的 gstack 支持：
 1. 读 CLAUDE.md，理解项目
 2. 运行 /autoplan（CEO + 工程 + 设计评审）
 3. 实现获批的计划
-4. 运行 /ship 创建 PR
+4. 运行 /gstack-ship 创建 PR
 5. 带 PR URL 和决定汇报回来
 
 ### gstack-plan（规划层级）
@@ -103,16 +103,14 @@ OpenClaw 在生成会话时决定使用哪一层级的 gstack 支持：
 或 AGENTS.md 里配置的任何东西）。等用户准备好动工时，生成一个
 引用已存计划的完整层级会话。
 
-### 原生方法论技能
-发布到 ClawHub，用 `clawhub install` 安装：
-- `gstack-openclaw-office-hours` —— 产品拷问（6 个逼问式问题）
-- `gstack-openclaw-ceo-review` —— 战略挑战（10 节评审、4 种模式）
-- `gstack-openclaw-investigate` —— 运维排障（4 阶段方法论）
-- `gstack-openclaw-retro` —— 运维复盘（每周回顾）
+### OpenClaw agent 里的方法论技能
+要在 OpenClaw agent 本体里运行 /office-hours、/plan-ceo-review 或 /retro，
+用原生注册（见[安装](#安装)）：它的 `gstack` 路由技能提供各自的
+当前版本。
 
-源码在 gstack 仓库的 `openclaw/skills/`。这些是为 OpenClaw 对话场景
-手工打磨的 gstack 方法论改写版，不带任何 gstack 基础设施（没有浏览器、
-没有遥测、没有 Preamble）。
+gstack 不再在 ClawHub 上发布技能。如果你从那里装过 2026 年 4 月的
+`gstack-openclaw-office-hours`、`gstack-openclaw-ceo-review` 或
+`gstack-openclaw-retro`，把它们删掉。
 
 ## 被生成会话的检测
 
@@ -121,7 +119,7 @@ OpenClaw 在生成会话时决定使用哪一层级的 gstack 支持：
 - 跳过交互式提问（自动选择推荐项；破坏性或不可逆选项绝不自动选——
   保守的那个选项胜出，并记录进完成报告）
 - 在发射时抑制交互式上手流程指令块（更新检查、遥测提示、功能发现、
-  路由注入、小贴士），让一次性提示为下一个人类会话完整保留
+  小贴士），让一次性提示为下一个人类会话完整保留
 - 抑制 Conductor 的散文信号（`CONDUCTOR_SESSION: true`）——Conductor
   工作区里被生成的会话会自动选择，而不是对着空气渲染散文
 - 聚焦任务完成与文字汇报
@@ -144,7 +142,7 @@ OpenClaw 在生成会话时决定使用哪一层级的 gstack 支持：
 GSTACK_SESSION_KIND=spawned "$_SS" --skill "document-release" ...
 ```
 
-gstack 自己也这么用：`/ship` 第 14.5 步在最终提交、验证与发布之前，
+gstack 自己也这么用：`/gstack-ship` 第 14.5 步在最终提交、验证与发布之前，
 以此前缀派发 `/document-release` 子代理。它的发布专属作用域会覆盖通用的
 被生成自动选择：有风险或不确定的文档变更作为阻塞项返回给父会话，
 不提问也不自动批准。范围刻意收窄：只认 `spawned` 和 `unattended`
@@ -161,8 +159,7 @@ PreToolUse/PostToolUse hook——hook 文本里为这种拓扑带了一句被生
 设置 `GSTACK_SESSION_KIND=spawned`，悄悄把它的确认门禁翻成自动选择。
 当 env 覆盖驱动分类时，Preamble 会发出一行响亮的
 `SPAWNED_OVERRIDE: env` 状态行，让会话记录显示这个会话为什么算被
-生成——审计不可信仓库里的 `.claude/settings.json` env 块（/cso 覆盖
-这一点）。
+生成——审计不可信仓库里的 `.claude/settings.json` env 块。
 
 ## 安装
 
@@ -170,28 +167,28 @@ OpenClaw 用户：对你的 OpenClaw agent 说 "install gstack for openclaw."
 
 agent 应该：
 1. 把 gstack-lite CLAUDE.md 装进它的编码会话模板
-2. 安装 4 个原生方法论技能
+2. 用 `./setup --host openclaw`（见下文）注册 gstack 的原生技能
 3. 在 AGENTS.md 里加分发路由
 4. 用一次测试生成来验证
 
 **原生技能或 ACP。** `./setup --host openclaw`（或在 OpenClaw 会话里
-运行的 `./setup`）把 gstack 的技能给 OpenClaw 自己的 agent：五个任务
-技能（review、investigate、qa、ship、plan-eng-review）直接列出，其余
-技能归入一个 `gstack` 路由技能，位于 `$OPENCLAW_STATE_DIR/skills`，
-以 OpenClaw 的工具名渲染并指向已安装的 gstack，由 agent 自己运行
-gstack 的工作流与辅助工具。工作应该发生在带完整安装（hooks、Claude
-工具名）的 Claude Code 会话里时，用 ACP；该由 OpenClaw agent 亲自做时，
-用原生技能。两者可以同时安装。OpenClaw 要么完整提供已注册技能的
+运行的 `./setup`）把 gstack 的技能给 OpenClaw 自己的 agent：四个任务
+技能（review、qa、ship、plan-eng-review）直接列出，其余技能归入一个
+`gstack` 路由技能，位于 `$OPENCLAW_STATE_DIR/skills`，以 OpenClaw 的
+工具名渲染并指向已安装的 gstack，由 agent 自己运行 gstack 的工作流与
+辅助工具。工作应该发生在带完整安装（hooks、Claude 工具名）的
+Claude Code 会话里时，用 ACP；该由 OpenClaw agent 亲自做时，用原生
+技能。两者可以同时安装。OpenClaw 要么完整提供已注册技能的
 `SKILL.md`，要么拒绝；在不知道模型上下文窗口时上限 32,768 字节
-（有 100K-200K-token 窗口时为 32,000 字符），所以超过 32,000 字节的
-技能（五个中的 review、investigate、ship 和 plan-eng-review）注册为一个
-短条目，告诉 agent 去读该技能在 `gstack/skills/` 里的完整 `SKILL.md`——
-那里是每个技能的普通副本，OpenClaw 分页读取（`--skills all` 下在
-`.gstack-skills/`）。
+（有 100K-200K-token 窗口时为 32,000 字符），所以任何超过 32,000 字节的
+注册技能都注册为一个短条目，告诉 agent 去读该技能在 `gstack/skills/`
+里的完整 `SKILL.md`——那里是每个技能的普通副本，OpenClaw 分页读取
+（`--skills all` 下在 `.gstack-skills/`）。
 安装、验证与移除：[hosts.md](/hosts/#agent-宿主)。
 OpenClaw 里的 agent 会读 gstack 的技能，却几乎从不运行它们的启动命令，
-所以有一个可选的[启动钩子](/hosts/#start-hook)：`gstack-harness register
-openclaw --start-hook` 会添加一个 `gstack-start` 插件，在每个用户回合
+所以有一个[启动钩子](/hosts/#start-hook)，对新注册默认开启
+（`gstack-harness register openclaw --no-start-hook` 可关掉；升级保留
+已有的关闭状态）：它添加一个 `gstack-start` 插件，在每个用户回合
 放一行提示，并通过 `openclaw config set` 授予它 OpenClaw 的
 `before_prompt_build` 所要求的会话访问权。
 

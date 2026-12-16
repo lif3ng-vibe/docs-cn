@@ -1,21 +1,63 @@
 ---
 title: Perplexity
-description: 了解如何在 AI SDK 中使用 Perplexity 的 Agent API。
+description: 了解如何通过 AI Gateway 与直连提供商使用 Perplexity。
 ---
 
 # Perplexity 提供商
 
 [Perplexity](https://www.perplexity.ai) 提供商提供对
 [Agent API](https://docs.perplexity.ai/docs/agent-api/quickstart) 的访问。Agent API
-可以跨模型路由、搜索网络、调用工具，并返回带引用的答案。
+可以跨模型路由、搜索网络、调用工具，并返回带引用的答案。该提供商还支持用于分类、评分和布尔判断的嵌入（embedding）与实验性决策模型。
+
+你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 Perplexity 模型，或使用 `@ai-sdk/perplexity` 直接连接。
+
+```ts provider="perplexity" model="perplexity/sonar"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
+
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
+
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。网关（Gateway）通过单一 API 密钥提供跨提供商的模型访问，并支持用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。配置请参阅 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参阅[模型目录](https://vercel.com/ai-gateway/models)。
+
+网关功能与提供商选项的支持情况取决于模型以及处理请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/perplexity`
+
+如需直接访问 Perplexity，请安装 `ai` 和 `@ai-sdk/perplexity`：
+
+<InstallPackages packages="ai @ai-sdk/perplexity" />
+
+在 `PERPLEXITY_API_KEY` 环境变量中设置你的 Perplexity API 凭证：
+
+```bash
+export PERPLEXITY_API_KEY=your_api_key_here
+```
+
+AI Gateway 提供 Sonar 模型。Perplexity Agent API 预设、原生工具和模型路由请使用直连提供商，相关内容见下文。
+
+<Note>
+  以下章节介绍直连的 `@ai-sdk/perplexity` 提供商，包括其模型工厂方法与设置。网关侧的模型与功能可用性可能有所不同。
+</Note>
 
 API 密钥可以从 [Perplexity 平台](https://docs.perplexity.ai)获取。
-
-## 安装
-
-Perplexity 提供商包含在 `@ai-sdk/perplexity` 模块中，可以通过以下方式安装：
-
-<InstallPackages packages="@ai-sdk/perplexity" />
 
 ## 提供商实例
 
@@ -42,10 +84,12 @@ const perplexity = createPerplexity({
   为 API 调用使用不同的 URL 前缀。
   默认前缀为 `https://api.perplexity.ai`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
 
   通过 `Authorization` 请求头发送的 API 密钥。默认取
   `PERPLEXITY_API_KEY` 环境变量。
+
+  函数会在每次请求前被调用，且可以返回一个 Promise。可用它提供刷新后的凭证；Promise 值每次都会解析为同一个密钥。
 
 - **headers** _Record&lt;string,string&gt;_
 
@@ -139,6 +183,8 @@ const { text, sources } = await generateText({
 保持启用的预配置工具；`tools` 选项可以添加显式
 工具，或在使用直接模型 ID 时提供工具。
 
+将顶层 `toolChoice` 选项设为 `'none'` 可禁用所有工具。这会从请求中省略 AI SDK 函数工具和原生工具（包括 MCP 与 connector 配置），并设置 `max_tool_calls: 0` 以禁用预设工具。该设置会覆盖 `providerOptions.perplexity.max_tool_calls`。
+
 搜索和抓取结果会以 AI SDK 来源的形式暴露。其他原生工具痕迹，
 包括 finance、sandbox 和 MCP 结果，可在 `response.body`
 和原始流分块（`include: { rawChunks: true }`）中获取。它们不会以
@@ -195,6 +241,7 @@ console.log(result.providerMetadata);
 //   perplexity: {
 //     usage: { citationTokens: null, numSearchQueries: 1 },
 //     images: null,
+//     searchQueries: ['latest quantum computing developments'],
 //     cost: { totalCost: 0.006, currency: 'USD', ... },
 //     toolCalls: { search_web: { invocation: 1 } },
 //   },
@@ -261,6 +308,7 @@ console.log(result.providerMetadata);
 
 - `usage`：`citationTokens`（Agent API 响应中始终为 `null`）以及
   搜索查询次数
+- `searchQueries`：Perplexity 执行的网络搜索查询，按顺序排列且已去重；未执行网络搜索时为 `null`
 - `cost`：Perplexity 返回的 token、工具和总成本
 - `toolCalls`：按原生工具分组的调用次数
 - `images`：始终为 `null`；Agent API 不返回 Sonar 图像结果
@@ -411,12 +459,195 @@ const { embedding } = await embed({
 
 ### 嵌入模型能力
 
+{/* model-capabilities:perplexity-embedding:start */}
+
 | 模型                 | 维度       | 每次调用最大值      |
 | -------------------- | ---------- | ------------------- |
 | `pplx-embed-v1-0.6b` | 1024       | 512                 |
 | `pplx-embed-v1-4b`   | 2560       | 512                 |
 
+{/* model-capabilities:perplexity-embedding:end */}
+
+## 决策模型
+
+使用 `perplexity.decisionModel()` 配合 [`experimental_decide`](/docs/reference/ai-sdk-core/decide) 调用 [Perplexity Decisions API](https://docs.perplexity.ai/docs/decisions/quickstart)。该 API 为实验性功能，可能在补丁版本中变更。
+
+```ts
+import { perplexity } from '@ai-sdk/perplexity';
+import { experimental_decide as decide } from 'ai';
+
+const result = await decide({
+  model: perplexity.decisionModel('pplx-decider-latest'),
+  state: { review: 'Great sound, but the battery stopped charging.' },
+  questions: {
+    defect: {
+      type: 'boolean',
+      instructions: 'Does the review report a product defect?',
+    },
+    sentiment: {
+      type: 'choice',
+      instructions: 'What is the overall sentiment?',
+      criteria: {
+        positive: 'Mostly satisfied',
+        mixed: 'Praise and complaints',
+        negative: 'Mostly dissatisfied',
+      },
+    },
+    severity: {
+      type: 'score',
+      instructions: 'How severe is the problem?',
+      criteria: ['Cosmetic', 'Inconvenient', 'Product unusable'],
+    },
+  },
+});
+
+result.answers.defect.probability; // P(true), from 0 to 1
+result.answers.sentiment.choice; // 'positive' | 'mixed' | 'negative'
+result.answers.sentiment.probabilities;
+result.answers.severity.score; // Expected zero-based level, from 0 to 2
+result.answers.severity.probabilities;
+```
+
+提供商会把 SDK 的 `boolean` 问题映射为 Perplexity 原生的 `noul` 类型，并把返回的 `noul` 值映射为 `probability`。Choice 和 Score 答案会原样包含 API 的概率分布，不做舍入或归一化。不支持 Box 题。
+
+### 图像与结构化状态
+
+使用有序的 text、JSON 和 file 部分把图像与其他证据组合起来。支持 PNG、JPEG 和 WebP 图像，共享状态中最多 8 张图像。Core 会先下载文件 URL，然后由提供商把图像字节转换为 base64 数据 URL：
+
+```ts
+const result = await decide({
+  model: perplexity.decisionModel('pplx-decider-latest'),
+  state: [
+    { type: 'text', text: 'Inspect the product for damage.' },
+    { type: 'json', value: { product: 'glass vase' } },
+    {
+      type: 'file',
+      mediaType: 'image/png',
+      data: new URL('https://example.com/product.png'),
+    },
+  ],
+  questions: {
+    damaged: { type: 'boolean', instructions: 'Is the vase damaged?' },
+  },
+});
+```
+
+你也可以使用 Perplexity 原生的图像形状，在 JSON 对象中保留图像的位置。此类图像必须已经是 base64 数据 URL；SDK 不会下载嵌入在 JSON 内部的 URL。假设 `imageBase64` 中是一个 base64 编码的 PNG：
+
+```ts
+const state = {
+  product: 'glass vase',
+  evidence: {
+    photo: {
+      type: 'image_url',
+      image_url: { url: `data:image/png;base64,${imageBase64}` },
+    },
+  },
+};
+```
+
+把该对象作为 `state` 传给 `decide`。若要改为发送 JSON 数组，请在 state 部分数组中用 `{ type: 'json', value: records }` 包裹。直接作为 `state` 传入的数组会被解释为 SDK 部分。
+
+### 置信度、图例与响应元数据
+
+Perplexity 单独提供的置信度值和 Score 图例可在 `providerMetadata.perplexity` 中按问题 ID 获取。置信度与所选选项的概率不同。图例会保留原始评分标准条目，包括结构化描述。
+
+使用第一个示例的结果：
+
+```ts
+const metadata = result.providerMetadata?.perplexity;
+console.log(metadata?.confidence); // Choice and Score confidence by question ID
+console.log(metadata?.legend); // Score index-to-description maps by question ID
+console.log(result.usage.inputTokens);
+console.log(result.usage.outputTokens);
+console.log(result.response.id); // x-request-id, when returned
+console.log(result.response.modelId); // Model returned by the API
+```
+
+### 决策限制与选项
+
+提供商在发送决策请求前会校验以下限制：
+
+| 输入                   | 限制                          |
+| ---------------------- | ----------------------------- |
+| 问题                   | 1–128 个，名称不能为空        |
+| Choice 选项            | 1–255 个                      |
+| Score 等级             | 1–10 个，全部非空             |
+| 共享状态中的图像       | 最多 8 张；PNG、JPEG 或 WebP  |
+
+API 强制执行的请求体、token 和图像大小限制请参见 Perplexity 的[请求限制](https://docs.perplexity.ai/docs/decisions/quickstart#request-limits)。SDK 不会缩放图像。
+
+决策模型在 `providerOptions.perplexity` 下接受以下选项：
+
+- `mode`：设为 `'web_grounding'` 可在回答前搜索网络。接地的请求最多支持 100 个问题。
+- `maxStaleness`：非负整数，指定所抓取页面的最大时长（秒）。它适用于带网络接地的仅 URL 状态；不会过滤搜索结果。省略则使用存储页面且不限时长。
+
+其他 Perplexity 特有选项会产生不支持选项的警告，并且不会发送给 API。取消、请求头和重试请使用 `decide` 上的标准 `abortSignal`、`headers` 和 `maxRetries` 选项。
+
+### 网络接地
+
+```ts
+import {
+  perplexity,
+  type PerplexityDecisionModelOptions,
+} from '@ai-sdk/perplexity';
+import { experimental_decide as decide } from 'ai';
+
+const result = await decide({
+  model: perplexity.decisionModel('pplx-decider-latest'),
+  state: 'https://en.wikipedia.org/wiki/James_Webb_Space_Telescope',
+  questions: {
+    launched: {
+      type: 'boolean',
+      instructions: 'Did Webb launch in December 2021?',
+    },
+  },
+  providerOptions: {
+    perplexity: {
+      mode: 'web_grounding',
+      maxStaleness: 86400,
+    } satisfies PerplexityDecisionModelOptions,
+  },
+});
+
+console.log(result.answers);
+console.log(result.providerMetadata?.perplexity.searchResults);
+console.log(result.providerMetadata?.perplexity.fetchedResults);
+console.log(result.providerMetadata?.perplexity.toolCalls);
+```
+
+当 API 返回时，接地元数据可在 `providerMetadata.perplexity` 下获取：
+
+- `searchResults`：搜索证据，含 `title`、`url`、`snippet`，以及可选的 `date` 和 `last_updated` 字段。
+- `fetchedResults`：抓取页面的证据，含 `title`、`url` 和 `snippet`。
+- `toolCalls`：按工具名称（如 `search_web` 和 `fetch_url`）分组的调用次数，每项带一个 `invocation` 计数。计数与证据结果的数量无关。
+
+响应头可在 `result.response.headers` 上获取。发生 HTTP 错误时，`APICallError.responseHeaders` 会保留响应头，包括（在存在时）`x-perplexity-search-queries` 和 `x-perplexity-fetched-urls`，即使错误响应体中没有用量信息。已断开的请求可能没有响应头；计数缺失并不能证明没有搜索完成。
+
+搜索、页面抓取和失败行为请参见 Perplexity 的[网络接地文档](https://docs.perplexity.ai/docs/decisions/quickstart#web-grounding)。
+
+### 决策模型能力
+
+{/* model-capabilities:perplexity-decision:start */}
+
+| 模型                                   | 布尔      | Choice    | Score     | Box       | 图像输入    | 推理      | 最大输出 token     |
+| -------------------------------------- | --------- | --------- | --------- | --------- | ----------- | --------- | ----------------- |
+| `pplx-decider-v1.2`                    | <Check /> | <Check /> | <Check /> | <Cross /> | <Check />   | <Cross /> | <Cross />         |
+| `pplx-decider-flash-v1.2`              | <Check /> | <Check /> | <Check /> | <Cross /> | <Check />   | <Cross /> | <Cross />         |
+| `pplx-decider-latest`                  | <Check /> | <Check /> | <Check /> | <Cross /> | <Check />   | <Cross /> | <Cross />         |
+| `pplx-decider-flash-latest`            | <Check /> | <Check /> | <Check /> | <Cross /> | <Check />   | <Cross /> | <Cross />         |
+| `perplexity/pplx-decider-latest`       | <Check /> | <Check /> | <Check /> | <Cross /> | <Check />   | <Cross /> | <Cross />         |
+| `perplexity/pplx-decider-flash-latest` | <Check /> | <Check /> | <Check /> | <Cross /> | <Check />   | <Cross /> | <Cross />         |
+| `pplx-decider-v1.1-27b`                | <Check /> | <Check /> | <Check /> | <Cross /> | <Check />   | <Cross /> | <Cross />         |
+| `pplx-decider-v1-27b`                  | <Check /> | <Check /> | <Check /> | <Cross /> | <Check />   | <Cross /> | <Cross />         |
+
+{/* model-capabilities:perplexity-decision:end */}
+
 ## 模型能力
+
+你可以使用 `@ai-sdk/perplexity` 中的 `perplexityModelCapabilities(modelId)` 按端点查询模型声明的能力与提供商选项。
+
+{/* model-capabilities:perplexity-language:start */}
 
 | 模型     | 图像输入    | 对象生成          | 工具使用   | 工具流式       |
 | -------- | ----------- | ----------------- | ---------- | -------------- |
@@ -425,6 +656,8 @@ const { embedding } = await embed({
 | `medium` | <Check />   | <Check />         | <Check />  | <Check />      |
 | `high`   | <Check />   | <Check />         | <Check />  | <Check />      |
 | `xhigh`  | <Check />   | <Check />         | <Check />  | <Check />      |
+
+{/* model-capabilities:perplexity-language:end */}
 
 <Note>
   详细的 API 文档和最新更新请参见 [Perplexity 文档](https://docs.perplexity.ai)。

@@ -1,0 +1,47 @@
+---
+title: createMCPTools
+description: 无需连接即可将 MCP 工具定义转换为 AI SDK 工具。
+---
+
+# `createMCPTools()`
+
+将 MCP 工具定义数组转换为不带 `execute` 函数的 AI SDK 动态工具（dynamic tool）。适用于模型运行在你的后端、而工具在别处执行的场景，例如在浏览器中借助 [`Experimental_WebMCPTransport`](/docs/ai-sdk-core/mcp-tools#webmcp-传输) 执行。
+
+```ts
+import { createMCPTools } from '@ai-sdk/mcp';
+import { convertToModelMessages, streamText } from 'ai';
+
+// In your API route, after applying application-specific request policies:
+const { messages, tools: definitions } = await request.json();
+const tools = createMCPTools(definitions);
+
+const result = streamText({
+  model,
+  messages: await convertToModelMessages(messages, { tools }),
+  tools,
+});
+```
+
+浏览器端通过 `const { tools } = await client.listTools()` 获取这些定义，并在聊天请求中发送该数组。返回的工具调用由 `useChat.onToolCall` 处理，结果通过 `addToolOutput` 提交。该辅助函数不会连接到浏览器，也不会创建 MCP 客户端。
+
+## 参数
+
+- **`definitions: unknown`**（必需）：格式与 `listTools().tools` 一致的数组。每一项都必须包含 `name` 和 `inputSchema`，并可包含 `description`、`title`、`annotations`、`_meta` 等 MCP 字段。反序列化后的请求数据可直接传入。
+
+## 返回值
+
+返回一个记录（record），把工具名映射到 AI SDK 动态工具。该辅助函数会：
+
+- 校验 MCP 定义结构，并拒绝重复的工具名。
+- 使用与 `client.tools()` 相同的自动 schema 转换来转换输入 schema，包括将 `properties` 默认设为 `{}`、设置 `additionalProperties: false`。
+- 保留标题、标准 MCP 批注（annotation）、MCP App 元数据以及 `_meta`。
+- 添加 `toModelOutput`，把返回的 MCP 文本与图像内容转换为模型内容。将 `{ tools }` 传给 `convertToModelMessages`，即可在聊天历史中对浏览器工具结果应用该转换。
+- 不设置 `execute`，由应用负责转发调用并返回结果。
+
+与自动 schema 模式下的 `client.tools()` 一样，已声明的 MCP 输出 schema 不会用于校验结果。
+
+## 错误
+
+当定义格式有误或工具名重复时，会抛出 `MCPClientError`。API 路由可以捕获它并返回 HTTP 400。该校验只检查 MCP 定义结构；它不会建立信任、执行应用侧限制，也不会完整校验 JSON Schema 文档。请对请求自行应用身份验证与工具策略。
+
+若要在与模型相同的运行时中通过 MCP 连接执行工具，请改用 [`client.tools()`](/docs/reference/ai-sdk-core/create-mcp-client)。

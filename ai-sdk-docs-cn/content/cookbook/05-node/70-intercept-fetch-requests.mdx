@@ -18,6 +18,10 @@ tags: ['node']
 - 缓存响应
 - 使用自定义 HTTP 客户端
 
+## 保留 URL 下载防护
+
+用于记录请求日志、添加鉴权或重试失败的 fetch 包装器并不能提供 SSRF 防护。如果在 Node.js 上使用被包装的 fetch 下载不受信任的 URL，请改为包装 `guarded-fetch` transport 而不是全局 fetch，并保留请求的中止信号（abort signal）与重定向模式。参见[安全 URL 抓取](/docs/advanced/secure-url-fetching)。
+
 ## 示例
 
 ```ts file='index.ts' highlight="5-13"

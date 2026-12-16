@@ -1,17 +1,56 @@
 ---
 title: ElevenLabs
-description: 了解如何在 AI SDK 中使用 ElevenLabs 提供商。
+description: 了解如何设置 ElevenLabs 提供商并检查 AI Gateway 可用性。
 ---
 
 # ElevenLabs 提供商
 
-[ElevenLabs](https://elevenlabs.io/) 提供商为 ElevenLabs 的语音转写（transcription）与语音生成 API 提供支持。
+[ElevenLabs](https://elevenlabs.io/) 提供商为 ElevenLabs 的语音转写（transcription）与语音生成 API 提供支持。ElevenLabs 模型目前无法通过 [AI Gateway](https://vercel.com/ai-gateway/models) 使用，因此开篇示例直接使用 `@ai-sdk/elevenlabs`。支持的替代方案请参见下文的[使用 AI Gateway](#使用-ai-gateway)。
 
-## 安装
+```ts
+import { generateSpeech } from 'ai';
+import { elevenLabs } from '@ai-sdk/elevenlabs';
+import { writeFile } from 'node:fs/promises';
 
-ElevenLabs 提供商可通过 `@ai-sdk/elevenlabs` 模块获取，可以通过以下方式安装：
+const { audio } = await generateSpeech({
+  model: elevenLabs.speech('eleven_multilingual_v2'),
+  text: 'Hello, world!',
+  outputFormat: 'mp3',
+  voice: '21m00Tcm4TlvDq8ikWAM',
+});
 
-<InstallPackages packages="@ai-sdk/elevenlabs" />
+await writeFile('speech.mp3', audio.uint8Array);
+```
+
+## 使用 AI Gateway
+
+当前的 [AI Gateway 模型目录](https://vercel.com/ai-gateway/models)尚未收录 ElevenLabs 模型。本页介绍的 API 请使用 `@ai-sdk/elevenlabs`。要通过 Gateway 使用其他语音模型，请安装 `ai` 并配置 Gateway API key：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API key](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署也可以使用 [OIDC 身份验证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。支持的模型与 API 请参见 [Gateway 文档](/providers/ai-sdk-providers/ai-gateway)。
+
+## 使用 `@ai-sdk/elevenlabs`
+
+要直接访问 ElevenLabs，请安装 `ai` 和 `@ai-sdk/elevenlabs`：
+
+<InstallPackages packages="ai @ai-sdk/elevenlabs" />
+
+在 `ELEVENLABS_API_KEY` 环境变量中设置你的 ElevenLabs API 凭证：
+
+```bash
+export ELEVENLABS_API_KEY=your_api_key_here
+```
+
+<Note>
+  以下各节介绍的是直接使用的 `@ai-sdk/elevenlabs` 提供商，包括其模型工厂方法和配置项。Gateway 的模型与功能可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -34,7 +73,9 @@ const elevenLabs = createElevenLabs({
 
 你可以使用以下可选设置来自定义 ElevenLabs 提供商实例：
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  可以传入同步或异步回调，在每次请求前解析密钥。回调自身负责凭据的缓存与刷新。
 
   通过 `xi-api-key` 请求头发送的 API 密钥。默认取 `ELEVENLABS_API_KEY` 环境变量。
 
@@ -97,6 +138,10 @@ const result = await generateSpeech({
 });
 ```
 
+- **withTimestamps** _boolean_
+
+  在生成的音频之外，一并返回语音的字符对齐或音乐歌词的词级时间戳。默认值为 `false`。时间戳可在 `result.providerMetadata.elevenlabs` 中获取。
+
 - **languageCode** _string or null_  
   可选。用于为模型强制指定语言的代码（ISO 639-1）。目前仅 Turbo v2.5 和 Flash v2.5 支持语言强制。对其他模型，提供语言代码会导致错误。
 
@@ -148,18 +193,233 @@ const result = await generateSpeech({
 - **enableLogging** _boolean_  
   可选。是否为此 API 调用启用请求日志。默认取账号级设置。
 
+### 语音时间戳
+
+设置 `withTimestamps` 即可同时获得原始文本与规范化文本的字符级对齐：
+
+```ts
+import { elevenLabs } from '@ai-sdk/elevenlabs';
+import { generateSpeech } from 'ai';
+
+const result = await generateSpeech({
+  model: elevenLabs.speech('eleven_v4'),
+  text: 'Hello from ElevenLabs!',
+  voice: 'JBFqnCBsd6RMkjVDRZzb',
+  providerOptions: {
+    elevenlabs: { withTimestamps: true },
+  },
+});
+
+console.log(result.providerMetadata?.elevenlabs);
+```
+
+音频仍可在 `result.audio` 中获取。提供商元数据包含：
+
+- `alignment`：原始文本的 `characters`、`characterStartTimesSeconds` 和 `characterEndTimesSeconds` 数组。
+- `normalizedAlignment`：规范化文本（例如口语读出的数字和日期）所对应的相同字段。
+- `voiceSegments`：对于 Text to Dialogue 响应，每个分段对应的 `voiceId`、`startTimeSeconds`、`endTimeSeconds`、`characterStartIndex`、`characterEndIndex`（不含末端）和 `dialogueInputIndex`。
+
+时间单位为秒。对齐与语音分段仅在 ElevenLabs 提供时才包含；空数组会原样保留。
+
+对于多音色对话，可将 `withTimestamps` 与 `inputs` 组合使用。返回的 `voiceSegments` 会把每个分段与其音色和输入索引关联起来。该选项适用于 `generateSpeech`；音效会忽略它并产生警告。
+
+`eleven_v4` 无论是否带时间戳，都会自动使用 Text to Dialogue API，并以包含 `text` 和 `voice` 的单个输入发送。`voiceSettings.stability` 和 `voiceSettings.similarityBoost` 会映射到对话设置。`speed`、`voiceSettings.style`、`voiceSettings.useSpeakerBoost` 和 `applyLanguageTextNormalization` 选项在该路由上不受支持，会产生警告。`previousText` 和 `nextText` 分别映射为 `previous_text` 和 `future_text`；对话 API 将两者限制在 100 个字符以内。
+
+其他语音模型在启用该选项时会使用 Text to Speech API 及其 `/with-timestamps` 变体，包括 `eleven_multilingual_v2`、`eleven_v3`、`eleven_flash_v2_5` 和 `eleven_flash_v2`。
+
 ### 模型能力
 
-| 模型                     | 说明         |
-| ------------------------ | ------------ |
-| `eleven_v3`              | <Check />    |
-| `eleven_multilingual_v2` | <Check />    |
-| `eleven_flash_v2_5`      | <Check />    |
-| `eleven_flash_v2`        | <Check />    |
-| `eleven_turbo_v2_5`      | <Check />    |
-| `eleven_turbo_v2`        | <Check />    |
-| `eleven_monolingual_v1`  | <Check />    |
-| `eleven_multilingual_v1` | <Check />    |
+使用 `@ai-sdk/elevenlabs` 中的 `elevenLabsModelCapabilities(modelId)`，可以按端点分组查询某个模型声明的能力和提供商选项。
+
+{/* model-capabilities:elevenlabs-speech:start */}
+
+| 模型                       | 语音      | 流式语音                                                   | 说明      |
+| -------------------------- | --------- | ---------------------------------------------------------- | --------- |
+| `eleven_v4`                | <Check /> | 条件性：需要 providerOptions.elevenlabs.dialogue。          | <Cross /> |
+| `eleven_v4_turbo`          | <Check /> | 条件性：需要 providerOptions.elevenlabs.dialogue。          | <Cross /> |
+| `eleven_v3`                | <Check /> | 条件性：需要 providerOptions.elevenlabs.dialogue。          | <Cross /> |
+| `eleven_v3_conversational` | <Check /> | 条件性：需要 providerOptions.elevenlabs.dialogue。          | <Cross /> |
+| `eleven_multilingual_v2`   | <Check /> | <Check />                                                  | <Cross /> |
+| `eleven_flash_v2_5`        | <Check /> | <Check />                                                  | <Cross /> |
+| `eleven_flash_v2`          | <Check /> | <Check />                                                  | <Cross /> |
+| `eleven_turbo_v2_5`        | <Check /> | <Check />                                                  | <Cross /> |
+| `eleven_turbo_v2`          | <Check /> | <Check />                                                  | <Cross /> |
+| `eleven_monolingual_v1`    | <Check /> | <Cross />                                                  | <Cross /> |
+| `eleven_multilingual_v1`   | <Check /> | <Cross />                                                  | <Cross /> |
+| `music_v2_5`               | <Check /> | <Cross />                                                  | <Cross /> |
+| `music_v2`                 | <Check /> | <Cross />                                                  | <Cross /> |
+| `music_v1`                 | <Check /> | <Cross />                                                  | <Cross /> |
+| `eleven_text_to_sound_v2`  | <Check /> | <Cross />                                                  | <Cross /> |
+| `eleven_text_to_sound_v3`  | <Check /> | <Cross />                                                  | <Cross /> |
+
+{/* model-capabilities:elevenlabs-speech:end */}
+
+ElevenLabs 语音模型不支持 `instructions`；该选项会被忽略并产生警告。
+
+语音模型会在 `providerMetadata.elevenlabs.outputFormat` 中报告它所请求的 ElevenLabs `output_format`。
+
+### 对话
+
+设置 `providerOptions.elevenlabs.inputs`，即可使用 [Text-to-Dialogue API](https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert) 和 `eleven_v3` 或 `eleven_v4` 模型生成多说话人对话。每个输入将一行文本与朗读它的音色配对。输入会取代 `text` 和 `voice`：请传入空的 `text`；非空的 `text` 或 `voice` 会被忽略并产生警告。
+
+```ts
+const result = await generateSpeech({
+  model: elevenLabs.speech('eleven_v3'),
+  text: '',
+  providerOptions: {
+    elevenlabs: {
+      inputs: [
+        { text: '[giggling] Knock knock', voiceId: alice },
+        { text: '[curious] Who is there?', voiceId: bob },
+      ],
+      voiceSettings: { stability: 0.5, similarityBoost: 0.75 },
+    } satisfies ElevenLabsSpeechModelOptions,
+  },
+});
+```
+
+`voiceSettings.stability` 和 `voiceSettings.similarityBoost` 会映射到对话的 `settings`；`nextText` 会作为 `future_text` 发送。`speed`、`voiceSettings.style`、`voiceSettings.useSpeakerBoost` 和 `applyLanguageTextNormalization` 会被忽略并产生警告。
+
+### 音乐
+
+`music_*` 模型使用 [Music API](https://elevenlabs.io/docs/api-reference/music/compose) 创作音乐。`text` 是音乐提示词；`voice`、`speed`、`language` 以及文本转语音选项会被忽略并产生警告。Music API 需要付费的 ElevenLabs 方案。
+
+```ts
+const result = await generateSpeech({
+  model: elevenLabs.speech('music_v2_5'),
+  text: 'An upbeat synthwave intro with driving bass',
+  providerOptions: {
+    elevenlabs: {
+      musicLengthMs: 10000,
+      forceInstrumental: true,
+    } satisfies ElevenLabsSpeechModelOptions,
+  },
+});
+```
+
+- **musicLengthMs** _integer_  
+  可选。歌曲长度（毫秒），取值介于 3000 和 600000 之间。省略时，模型会根据提示词自行选择长度。
+
+- **forceInstrumental** _boolean_  
+  可选。保证生成纯器乐歌曲。
+
+- **compositionPlan** _object_  
+  可选。原生的 ElevenLabs `composition_plan`（snake_case），经校验后代替提示词发送：`music_v1` 使用 `sections`，`music_v2` 及更高版本使用 `chunks`（generation 与音频参考 chunk）。它不能与 `musicLengthMs` 或 `forceInstrumental` 组合使用。`seed` 仅在提供创作方案时才被接受。
+
+当长度已知时（来自 `musicLengthMs` 或方案的 sections 或 chunks），会在 `providerMetadata.elevenlabs.requestedDurationMs` 中报告。
+
+#### 歌词时间戳
+
+对音乐模型将 `providerOptions.elevenlabs.withTimestamps` 设为 `true`，即可在音频之外返回歌词时间信息。这会使用 detailed music 端点，并保留正常的 `result.audio` 输出。
+
+`result.providerMetadata.elevenlabs.wordTimestamps` 包含由 `{ word, startMs, endMs }` 对象组成的数组。与语音对齐不同，这里的时间单位是毫秒。空数组会原样保留；提供商未提供歌词时间信息时，该字段会被省略。文本提示词和创作方案均受支持。
+
+### 音效
+
+`eleven_text_to_sound_*` 模型使用 [Sound Effects API](https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert) 生成音效。`text` 描述声音；`voice`、`speed`、`language`、`seed` 以及文本转语音选项会被忽略并产生警告。
+
+```ts
+const result = await generateSpeech({
+  model: elevenLabs.speech('eleven_text_to_sound_v2'),
+  text: 'Glass shattering on a concrete floor',
+  providerOptions: {
+    elevenlabs: {
+      durationSeconds: 2,
+      promptInfluence: 0.5,
+    } satisfies ElevenLabsSpeechModelOptions,
+  },
+});
+```
+
+- **durationSeconds** _number_  
+  可选。声音的时长，介于 0.5 到 30 秒之间。省略时，模型会根据提示词自行选择时长。
+
+- **promptInfluence** _number_  
+  可选。声音对提示词的贴合程度，取值 0 到 1。默认值为 0.3。
+
+- **loop** _boolean_  
+  可选。创建可平滑循环的声音。
+
+音乐和音效模型不支持流式；`experimental_streamSpeech` 会抛出 `UnsupportedFunctionalityError`。流式语音会忽略 `inputs`、音乐和音效选项并产生警告。
+
+## 流式语音模型
+
+<Note type="warning">流式语音是一项实验性功能。</Note>
+
+`experimental_streamSpeech` 使用 ElevenLabs 的文本转语音 WebSocket（`stream-input`）。文本增量会在到达时立即转发，因此你可以把 LLM 的文本流直接接入语音合成，音频块会在生成时流式传回。
+
+```ts
+import { elevenLabs } from '@ai-sdk/elevenlabs';
+import { experimental_streamSpeech as streamSpeech, streamText } from 'ai';
+
+const { textStream } = streamText({
+  model: 'openai/gpt-5.4-nano',
+  prompt: 'In three sentences, explain why the sky is blue.',
+});
+
+const result = streamSpeech({
+  model: elevenLabs.speech('eleven_flash_v2_5'),
+  text: textStream, // a string, or an array or stream of strings and/or text parts
+  voice: '21m00Tcm4TlvDq8ikWAM',
+  outputFormat: { type: 'audio/pcm', rate: 24000 },
+  providerOptions: {
+    elevenlabs: {
+      streaming: {
+        chunkLengthSchedule: [50, 120, 160],
+        syncAlignment: true,
+      },
+    },
+  },
+});
+
+for await (const part of result.fullStream) {
+  if (part.type === 'audio') {
+    // part.audio: Uint8Array, part.audioFormat: { type: 'audio/pcm', rate: 24000 }
+  }
+}
+
+console.log(await result.usage); // { inputCharacters: ... }
+```
+
+API key 会随 WebSocket 的第一条消息发送，因此原生 `WebSocket` 在所有运行时中都可用。请在服务器上运行流式语音：在浏览器代码中，API key 会暴露给客户端。
+
+`outputFormat` 会映射为 ElevenLabs 的 `output_format`：`audio/mpeg`（44.1 kHz，或 22.05 kHz）、`audio/pcm`（8、16、22.05、24（默认）、44.1 或 48 kHz）、`audio/pcmu` 和 `audio/pcma`（8 kHz），以及 `audio/opus` 或 `audio/ogg`（48 kHz Opus，以 Ogg 容器交付并报告为 `audio/ogg`）。其他格式会被拒绝。将 `providerOptions.elevenlabs.streaming.outputFormat` 设为原生 ElevenLabs 格式（例如 `mp3_44100_192`）可以直接指定格式。两者都未设置时，音频为 `mp3_44100_128`。
+
+文本转语音 WebSocket 每个流只能使用一个音色。某个文本部件的 `voice` 与调用时的 `voice` 不同会使流出错；多个音色请使用对话（见下文）。
+
+在词中间结束的文本增量（LLM 流中很常见）会先被扣留，直到出现下一个空白字符才发送，文本流结束时剩余内容会被冲刷。CJK 句读标点也视为边界，且扣留的文本在累计 100 个字符后无论如何都会发送。当文本流空闲时，提供商会发送 keepalive 消息，使连接存活时间超过服务器的默认不活动超时（例如推理模型思考期间）。设置 `inactivityTimeout` 会关闭 keepalive，此时你设置的超时才会生效。
+
+`usage.inputCharacters` 是为合成发送的 Unicode 码点数量。当服务器返回时，音频部件会在 `providerMetadata.elevenlabs` 中携带 ElevenLabs 的 `alignment` 和 `normalizedAlignment` 数据。
+
+`streaming` 提供商选项与 WebSocket 设置一一对应：`autoMode`、`chunkLengthSchedule`、`enableSsmlParsing`、`inactivityTimeout`（秒，最大 180）、`outputFormat` 和 `syncAlignment`。`generateSpeech` 会忽略它们并产生警告。`voiceSettings`、`pronunciationDictionaryLocators`、`seed`、`applyTextNormalization`、`languageCode` 和 `enableLogging` 与 `generateSpeech` 一样生效。`previousText`、`nextText`、`previousRequestIds`、`nextRequestIds` 和 `applyLanguageTextNormalization` 不支持通过 WebSocket 使用，会产生警告。
+
+哪些模型支持流式请参见上文的语音模型能力表。`eleven_v3` 和 `eleven_v4` 模型系列不由文本转语音 WebSocket 提供服务；请以对话方式（见下文）对它们进行流式处理。
+
+### 流式对话
+
+设置 `providerOptions.elevenlabs.dialogue`，即可通过 Text-to-Dialogue WebSocket 使用 `eleven_v3` 或 `eleven_v4` 模型流式生成多说话人对话。先在 `dialogue.voices` 中列出音色（socket 需要预先知道它们），然后用 `voice` 为每个文本部件指定说话人。没有 `voice` 的部件会使用调用时的 `voice`，否则使用第一个对话音色；未列出的音色会使流出错。音色变化会开启新的回合。要用相同音色开启新回合，请在该部件上设置 `providerOptions: { elevenlabs: { newTurn: true } }`。
+
+```ts
+const result = streamSpeech({
+  model: elevenLabs.speech('eleven_v4'),
+  // An array, or a stream of parts arriving from an LLM.
+  text: [
+    {
+      type: 'text',
+      text: 'Did you hear we can stream dialogue now? ',
+      voice: alice,
+    },
+    { type: 'text', text: 'Over one socket? That is neat.', voice: bob },
+  ],
+  providerOptions: {
+    elevenlabs: {
+      dialogue: { voices: [alice, bob], voiceSettings: { stability: 0.5 } },
+    },
+  },
+});
+```
+
+文本会在每个说话人的文本内部按词边界扣留，并在说话人切换时冲刷。Text-to-Dialogue 会忽略 `speed`、顶层 `voiceSettings`（请使用 `dialogue.voiceSettings.stability`），以及 `autoMode`、`chunkLengthSchedule`、`enableSsmlParsing` 和 `inactivityTimeout` 流式选项；每一项都会产生警告。`eleven_v4` 模型会增量接收文本。`eleven_v3` 模型每个对话会话只接受一条消息，因此提供商会先读完整个文本流再发送。`eleven_v3_conversational` 只支持单个音色。Text-to-Dialogue 有固定的不活动超时，因此文本流空闲时始终会发送 keepalive。当服务器返回时，音频部件会在 `providerMetadata.elevenlabs` 中携带 `alignment`（camelCase）和 `isFinalAudioForTurn`；没有音频的回合边界会作为一个只携带 `isFinalAudioForTurn` 的空音频部件到达。
 
 ## 语音转写模型
 
@@ -217,33 +477,68 @@ const result = await transcribe({
 
   输入音频的格式。默认为 `'other'`。允许的值：`'pcm_s16le_16'`、`'other'`。使用 `'pcm_s16le_16'` 时，输入音频必须是 16kHz 采样率的 16 位 PCM、单声道（mono）且小端字节序。延迟将低于传入编码波形的方式。
 
+- **sourceUrl** _string_
+
+  供 ElevenLabs 拉取并转写的文件 HTTPS URL，用于替代上传 `audio` 字节。适合大文件场景：ElevenLabs 会自行下载文件，因此请传入空的 `audio` 输入。设置 `sourceUrl` 时，任何 `audio` 输入都会被忽略。
+
+### 从 URL 转写
+
+`transcribe()` 会下载以 `audio` 传入的 `URL` 并上传其字节。如果想让 ElevenLabs 自行拉取文件，请把 URL 作为 `sourceUrl` 传入：
+
+```ts
+const result = await transcribe({
+  model: elevenLabs.transcription('scribe_v2'),
+  audio: new Uint8Array(),
+  providerOptions: {
+    elevenlabs: {
+      sourceUrl: 'https://example.com/meeting.mp3',
+    } satisfies ElevenLabsTranscriptionModelOptions,
+  },
+});
+```
+
+### 语音转写时间戳
+
+Scribe 批量转写会在 `result.segments` 中以 `startSecond` 和 `endSecond` 返回词级时间信息。默认就会请求词级时间戳。还需要字符级时间信息时，可使用 `timestampsGranularity: 'character'`：
+
+```ts
+providerOptions: {
+  elevenlabs: { timestampsGranularity: 'character' },
+},
+```
+
+`result.providerMetadata.elevenlabs.words` 会保留每个 token 原生的 `start`、`end`、`type`、`speaker_id` 和可选的 `characters` 数组。每个字符都有 `text`、`start` 和 `end`；这些时间单位为秒。对于实时 Scribe，请设置 `streaming.includeTimestamps: true`，并在流结束后从 `await result.segments` 读取带时间戳的词分段。
+
 ### 模型能力
 
-| 模型                     | 语音转写      | 时长      | 分段      | 语言      |
-| ------------------------ | ------------- | --------- | --------- | --------- |
-| `scribe_v1`              | <Check />     | <Check /> | <Check /> | <Check /> |
-| `scribe_v1_experimental` | <Check />     | <Check /> | <Check /> | <Check /> |
-| `scribe_v2`              | <Check />     | <Check /> | <Check /> | <Check /> |
+{/* model-capabilities:elevenlabs-transcription:start */}
+
+| 模型                     | 语音转写      | 流式      | 时长      | 分段      | 语言      |
+| ------------------------ | ------------- | --------- | --------- | --------- | --------- |
+| `scribe_v1`              | <Check />     | <Cross /> | <Check /> | <Check /> | <Check /> |
+| `scribe_v1_experimental` | <Check />     | <Cross /> | <Check /> | <Check /> | <Check /> |
+| `scribe_v2`              | <Check />     | <Cross /> | <Check /> | <Check /> | <Check /> |
+| `scribe_v2_realtime`     | <Cross />     | <Check /> | <Check /> | <Check /> | <Check /> |
+
+{/* model-capabilities:elevenlabs-transcription:end */}
 
 ## 流式语音转写模型
 
-<Note type="warning">流式语音转写是一项实验性功能。</Note>
-
-Scribe v2 Realtime 通过 `experimental_streamTranscribe` 支持实时转写。接受 8、16、22.05、24、44.1 或 48 kHz 的原始 PCM 音频，或 8 kHz mu-law 音频。
+Scribe v2 Realtime 通过 `streamTranscription` 支持实时转写。接受 8、16、22.05、24、44.1 或 48 kHz 的原始 PCM 音频，或 8 kHz mu-law 音频。
 
 ```ts
 import {
   createElevenLabs,
   type ElevenLabsProviderSettings,
 } from '@ai-sdk/elevenlabs';
-import { experimental_streamTranscribe as streamTranscribe } from 'ai';
+import { streamTranscription } from 'ai';
 import { WebSocket } from 'ws';
 
 const elevenLabs = createElevenLabs({
   webSocket: WebSocket as unknown as ElevenLabsProviderSettings['webSocket'],
 });
 
-const result = streamTranscribe({
+const result = streamTranscription({
   model: elevenLabs.transcription('scribe_v2_realtime'),
   audio,
   inputAudioFormat: { type: 'audio/pcm', rate: 16000 },
@@ -279,6 +574,48 @@ ElevenLabs 在携带时间戳的提交事件中返回检测到的语言。启用
 
 ### 模型能力
 
-| 模型                 | 流式语音转写        | 时间戳              | 语言检测            |
-| -------------------- | ------------------- | ------------------- | ------------------- |
-| `scribe_v2_realtime` | <Check size={18} /> | <Check size={18} /> | <Check size={18} /> |
+{/* model-capabilities:elevenlabs-streaming-transcription:start */}
+
+| 模型                 | 流式语音转写 | 时间戳    | 语言检测  |
+| -------------------- | ------------ | --------- | --------- |
+| `scribe_v2_realtime` | <Check />    | <Check /> | <Check /> |
+
+{/* model-capabilities:elevenlabs-streaming-transcription:end */}
+
+### 提供商选项目录
+
+{/* model-capabilities:elevenlabs-provider-options:start */}
+
+| 操作          | 选项                              | 描述                              |
+| ------------- | --------------------------------- | --------------------------------- |
+| speech        | `withTimestamps`                  | 返回语音的字符对齐或音乐的歌词词级时间戳。 |
+| speech        | `languageCode`                    | 语言代码。                        |
+| speech        | `voiceSettings`                   | 声音设置。                        |
+| speech        | `pronunciationDictionaryLocators` | 发音词典定位器。                  |
+| speech        | `seed`                            | 随机种子。                        |
+| speech        | `previousText`                    | 前置文本。                        |
+| speech        | `nextText`                        | 后续文本。                        |
+| speech        | `previousRequestIds`              | 前置请求 ID。                     |
+| speech        | `nextRequestIds`                  | 后续请求 ID。                     |
+| speech        | `applyTextNormalization`          | 应用文本规范化。                  |
+| speech        | `applyLanguageTextNormalization`  | 应用语言文本规范化。              |
+| speech        | `enableLogging`                   | 启用日志。                        |
+| speech        | `streaming`                       | WebSocket 语音设置；非流式生成不使用。 |
+| speech        | `dialogue`                        | 流式文本转对话的声音设置。        |
+| speech        | `inputs`                          | 非流式文本转对话的文本与音色对。  |
+| speech        | `musicLengthMs`                   | 音乐长度（毫秒）。                |
+| speech        | `forceInstrumental`               | 强制纯器乐。                      |
+| speech        | `compositionPlan`                 | 原生音乐创作方案；取代文本提示词。 |
+| speech        | `durationSeconds`                 | 时长（秒）。                      |
+| speech        | `promptInfluence`                 | 提示词影响度。                    |
+| speech        | `loop`                            | 循环。                            |
+| transcription | `languageCode`                    | 转写的语言提示。                  |
+| transcription | `tagAudioEvents`                  | 在批量转写结果中包含音频事件标签。 |
+| transcription | `numSpeakers`                     | 批量转写的预期说话人数。          |
+| transcription | `timestampsGranularity`           | 批量转写的时间戳精度。            |
+| transcription | `diarize`                         | 在批量转写结果中区分说话人。      |
+| transcription | `fileFormat`                      | 批量转写的输入音频格式。          |
+| transcription | `sourceUrl`                       | 批量模式下转写远程音频源。        |
+| transcription | `streaming`                       | Scribe 实时转写设置。             |
+
+{/* model-capabilities:elevenlabs-provider-options:end */}

@@ -81,8 +81,10 @@ const harness = createCursor({
 - `mcpServers`：以服务器名为键的 MCP 服务器定义。
 - `port`：覆盖 ACP 桥接端口。
 - `startupTimeoutMs`：等待 ACP 桥接启动的最长时间。
+- `hostDisconnectTimeoutMs`：当宿主断开连接且在此毫秒数内没有宿主重新连接时，中止正在运行的回合。被挂起的回合不会被中止。未设置时，宿主断开连接后回合仍会在沙箱中继续运行——即使宿主进程已永久消失——直到该回合结束或沙箱停止。
+- `keepAliveMs`：WebSocket ping 间隔（毫秒），默认 `20_000`。用于让静默的桥接连接保持存活。在两次 ping 未获应答后，套接字会被终止，并转由所配置的重连策略接管。设为 `0` 可禁用。不支持 ping 的套接字不做任何改动。
 - `reconnect`：已建立的桥接 WebSocket 连接断开后的重连时机。`maxElapsedMs` 控制总的重试窗口（包括连接建立与退避延迟），默认为 30 秒；`initialDelayMs` 默认为 50 毫秒，`maxDelayMs` 默认为 2 秒。这些重试采用指数退避，与 `startupTimeoutMs` 相互独立。当沙箱、桥接进程或桥接端点永久不可用时，重试无法恢复。
-- `mintBridgeToken`：同步函数，接收沙箱 id 并返回 ACP 桥接身份验证 token。默认情况下，适配器会生成一个随机的 32 字节 token。自定义实现必须返回具备足够保密性的 token。
+- `mintBridgeToken`：已弃用并被忽略。传入它会记录一条警告。适配器会为每个桥接生成一对密钥（key pair），只把公钥传入沙箱，私钥则保存在宿主侧的恢复（resume）状态中。
 
 适配器会固定安装命令与 ACP 启动命令。这些实现细节无法通过 `createCursor()` 覆盖。
 

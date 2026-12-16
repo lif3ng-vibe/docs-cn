@@ -9,5 +9,6 @@ Authentication | 身份验证 | 身份验证
 Sandbox | 沙箱 | 沙箱
 Skills | 技能 | 技能
 Built-in Tools | 内置工具 | 内置工具
+Built-in Tool Approvals | 内置工具审批 | 内置工具审批
 Known Limitations | 已知限制 | 已知限制
 Related | 相关内容 | 相关内容

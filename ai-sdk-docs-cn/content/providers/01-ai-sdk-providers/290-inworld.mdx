@@ -1,0 +1,371 @@
+---
+title: Inworld
+description: 了解如何结合 AI SDK 使用 Inworld 的语音合成（text-to-speech）与语音转写（speech-to-text）API。
+---
+
+# Inworld Provider
+
+[Inworld](https://inworld.ai/) 提供商通过 Inworld API 支持语音合成（text-to-speech）模型（`inworld-tts-2` 和 `inworld-tts-2-flash`）与语音转写（speech-to-text）模型（`inworld/inworld-stt-1`）。
+
+## 安装
+
+Inworld 提供商包含在 `@ai-sdk/inworld` 模块中，可以通过以下方式安装：
+
+<InstallPackages packages="ai @ai-sdk/inworld" />
+
+在 [Inworld Portal](https://platform.inworld.ai/api-keys) 中创建 API 密钥，并将 Base64 凭据设置到 `INWORLD_API_KEY` 环境变量中：
+
+```bash
+export INWORLD_API_KEY=your_base64_api_key_here
+```
+
+<Note>
+  Inworld Portal 的 API 密钥本身就是已经 Base64 编码过的凭据。将
+  `INWORLD_API_KEY` 设置为复制到的值即可，不要带 `Basic ` 前缀，
+  也不要再次编码。
+</Note>
+
+## 提供商实例
+
+你可以从 `@ai-sdk/inworld` 导入默认提供商实例 `inworld`：
+
+```ts
+import { inworld } from '@ai-sdk/inworld';
+```
+
+如果需要自定义配置，可以从 `@ai-sdk/inworld` 导入 `createInworld`，并使用你的设置创建提供商实例：
+
+```ts
+import { createInworld } from '@ai-sdk/inworld';
+
+const inworld = createInworld({
+  // custom settings, e.g.
+  fetch: customFetch,
+});
+```
+
+你可以使用以下可选设置来定制 Inworld 提供商实例：
+
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  以 `Authorization: Basic <apiKey>` 形式原样发送的 Base64 API 凭据。
+  默认取 `INWORLD_API_KEY` 环境变量。可以传入同步或异步回调，在每次请求前解析凭据；
+  回调自行负责凭据的缓存与刷新。
+
+- **baseURL** _string_
+
+  API 调用的基础 URL。
+  默认为 `https://api.inworld.ai`。
+
+- **headers** _Record&lt;string, string&gt;_
+
+  请求中包含的自定义请求头。
+
+- **fetch** _(input: RequestInfo, init?: RequestInit) =&gt; Promise&lt;Response&gt;_
+
+  自定义 [fetch](https://developer.mozilla.org/en-US/docs/Web/API/fetch) 实现。
+  默认为全局 `fetch` 函数。
+  可以将其用作拦截请求的中间件，或为测试等场景提供自定义 fetch 实现。
+
+## 语音模型
+
+你可以使用 `.speech()` 或 `.speechModel()` 工厂方法创建调用 [Inworld 语音合成 API](https://docs.inworld.ai/api-reference/ttsAPI/texttospeech/synthesize-speech) 的模型。
+
+```ts
+import { inworld } from '@ai-sdk/inworld';
+import { generateSpeech } from 'ai';
+import { writeFile } from 'node:fs/promises';
+
+const { audio } = await generateSpeech({
+  model: inworld.speech('inworld-tts-2'),
+  text: 'Hello from Inworld!',
+  voice: 'Ashley',
+});
+
+await writeFile('speech.mp3', audio.uint8Array);
+```
+
+每个语音请求都必须将 `voice` 设置为 Inworld 语音 ID（例如 `Ashley` 或 `Dennis`；参见 [Inworld 语音列表](https://docs.inworld.ai/api-reference/voiceAPI/voiceservice/list-voices)）。不带 `voice` 调用 `generateSpeech` 会抛出 `InvalidArgumentError`。
+
+```ts
+const { audio } = await generateSpeech({
+  model: inworld.speech('inworld-tts-2'),
+  text: '[say excitedly] Welcome to Inworld!',
+  voice: 'Ashley',
+  language: 'en-US',
+  outputFormat: 'opus',
+  speed: 1.1,
+});
+```
+
+### 输出格式
+
+Inworld 支持以下 `outputFormat` 取值：
+
+| `outputFormat`  | Inworld `audioEncoding` | 说明                            |
+| --------------- | ----------------------- | ----------------------------------------------- |
+| `mp3`（默认）   | `MP3`                   | 压缩的 MP3 音频                            |
+| `wav`           | `WAV`                   | 带 WAV 头的 16 位有符号小端 PCM |
+| `pcm`           | `PCM`                   | 不带头部的 16 位有符号小端 PCM      |
+| `opus`、`ogg`   | `OGG_OPUS`              | Ogg 容器中的 Opus 音频                     |
+| `flac`          | `FLAC`                  | 无损 FLAC 音频                             |
+| `mulaw`         | `MULAW`                 | 8 位压扩 μ-law PCM                       |
+| `alaw`          | `ALAW`                  | 8 位压扩 A-law PCM                       |
+
+任何其他 `outputFormat` 取值都会产生 `unsupported` 警告并回退到 `MP3`。
+
+### 语言与引导
+
+- **language**：传入 BCP-47 语言标签（例如 `en-US`、`fr-FR` 或 `ja-JP`）。省略 `language` 或传入 `'auto'` 可让 Inworld 自动从输入文本中检测语言。
+- **speed**：映射到 `audioConfig.speakingRate`（支持范围 `0.5` 到 `1.5`，默认 `1.0`）。
+- **instructions**：Inworld 没有暴露单独的 `instructions` API 字段。传入 `instructions` 会产生 `unsupported` 警告，且不会改变 `text`。在 `inworld-tts-2` 上，请使用方括号把引导（steering）指令内联写在 `text` 中，例如 `[whispering]`。
+
+### 提供商选项
+
+在 `providerOptions.inworld` 下可以使用以下提供商选项：
+
+- **sampleRate** _number_
+
+  合成采样率，单位为 Hz（`8000` 到 `48000`）。映射到 `audioConfig.sampleRateHertz`。
+  可选。
+
+- **bitRate** _number_
+
+  压缩音频格式（`MP3`、`OGG_OPUS`）的比特率，单位为比特每秒。API 侧默认为 `128000`。映射到 `audioConfig.bitRate`。
+  可选。
+
+- **deliveryMode** _'STABLE' | 'BALANCED' | 'CREATIVE'_
+
+  控制输出的多样化程度。仅 `inworld-tts-2` 支持。在 `inworld-tts-2-flash` 上设置 `deliveryMode` 会发出 `unsupported` 警告并省略该字段。
+  可选。
+
+- **temperature** _number_
+
+  采样温度，取值介于 `0` 和 `2` 之间（默认 `1.0`）。在 `inworld-tts-2` 上会被忽略——该模型应改用 `deliveryMode`；在 `inworld-tts-2` 上设置 `temperature` 会发出 `unsupported` 警告并省略该字段。
+  可选。
+
+- **timestampType** _'WORD' | 'CHARACTER'_
+
+  控制 `providerMetadata.inworld.timestampInfo` 中返回的时间戳对齐元数据。
+  可选。
+
+- **applyTextNormalization** _'ON' | 'OFF'_
+
+  控制合成前对数字、日期、时间和缩写进行自动展开与标准化。
+  可选。
+
+- **enhanceGeneration** _boolean_
+
+  设为 `true` 时，对合成音频应用降噪，以减少背景噪声和伪影。
+  可选。
+
+- **synthesisContext** _object_
+
+  提供更早的会话轮次和可选的引导推理：
+  - **previousRequests** _Array&lt;\{ text: string \}&gt;_：按顺序排列的之前合成轮次（最多 5 个请求，合计最多 2,000 个字符）。
+  - **reasoning** _'REASONING_ON'_：在 `inworld-tts-2` 上启用引导推理；应用的指令会在 `providerMetadata.inworld.reasoningInstruction` 中返回。
+  - **reasoningContext** _string_：用于推理的场景或角色说明（最多 600 个字符）。
+
+  `reasoning` 和 `reasoningContext` 仅 `inworld-tts-2` 支持。在 `inworld-tts-2-flash` 上设置它们会发出 `unsupported` 警告并省略这些字段；`previousRequests` 仍会发送。
+  可选。
+
+- **enableCustomPronunciation** _boolean_
+
+  应用保存在 Inworld Portal 中的工作区自定义发音。需要 `inworld-tts-2` 和匹配的 `language`。不要与 `pronunciationDictionarySettings` 组合使用。在 `inworld-tts-2-flash` 上设置它会发出 `unsupported` 警告并省略该字段。
+  可选。
+
+- **pronunciationDictionarySettings** _\{ dictionaries: Array&lt;\{ dictionary: string \}&gt; \}_
+
+  按优先级顺序选择 1–3 个已保存的发音词典，使用完整资源名（`workspaces/{workspace_id}/pronunciationDictionaries/{dictionary_id}`）。需要 `inworld-tts-2` 和显式的 `language`。不要与 `enableCustomPronunciation` 组合使用。在 `inworld-tts-2-flash` 上设置它会发出 `unsupported` 警告并省略该字段。
+  可选。
+
+- **lipsyncConfig** _\{ visemeSet?: 'OPENXR' \}_
+
+  请求在 `providerMetadata.inworld.timestampInfo.lipsyncAlignment` 中返回用于口型同步（lip-sync）的视素（viseme）时间信息。传入空对象（`{}`）会以默认的 `OPENXR` 视素集合启用口型同步。
+  可选。
+
+```ts
+import { inworld, type InworldSpeechModelOptions } from '@ai-sdk/inworld';
+import { generateSpeech } from 'ai';
+
+const result = await generateSpeech({
+  model: inworld.speech('inworld-tts-2'),
+  text: 'Hello, world!',
+  voice: 'Ashley',
+  language: 'en-US',
+  providerOptions: {
+    inworld: {
+      deliveryMode: 'CREATIVE',
+      timestampType: 'WORD',
+      applyTextNormalization: 'ON',
+      lipsyncConfig: { visemeSet: 'OPENXR' },
+    } satisfies InworldSpeechModelOptions,
+  },
+});
+
+console.log(result.providerMetadata?.inworld);
+```
+
+### 用量与提供商元数据
+
+当 Inworld 报告时，`usage.processedCharactersCount` 会在模型结果上以 `usage.characters` 暴露，并在 `providerMetadata.inworld.processedCharactersCount` 中提供。`providerMetadata.inworld` 还包括 `timestampInfo`（词、字符和口型同步对齐信息），以及存在时的 `reasoningInstruction`。Inworld 报告的模型 ID（`usage.modelId`）会作为 `response.modelId` 返回。
+
+### 模型能力
+
+使用 `@ai-sdk/inworld` 中的 `inworldModelCapabilities(modelId)`，可以按端点分组查询某个模型声明的能力和提供商选项。
+
+{/* model-capabilities:inworld-speech:start */}
+
+| 模型                  | 交付模式   | 温度       | 引导       | 推理       | 自定义发音 | 指令      |
+| --------------------- | ------------- | ----------- | --------- | --------- | -------------------- | ------------ |
+| `inworld-tts-2`       | <Check />     | <Cross />   | <Check /> | <Check /> | <Check />            | <Cross />    |
+| `inworld-tts-2-flash` | <Cross />     | <Check />   | <Cross /> | <Cross /> | <Cross />            | <Cross />    |
+
+{/* model-capabilities:inworld-speech:end */}
+
+<Note>
+  本包支持非流式的 `POST /tts/v1/voice` 端点（每次请求最多
+  2,000 个 UTF-16 代码单元）。多句脚本、HTTP 流式、
+  WebSocket 流式以及异步/批量合成目前均不包含在内。
+</Note>
+
+<Note>
+  没有可朗读内容的输入文本（例如只有标点、空白或
+  单个引导标签）不会产生音频。
+</Note>
+
+## 语音转写模型
+
+你可以使用 `.transcription()` 或 `.transcriptionModel()` 工厂方法创建调用 [Inworld 语音转写 API](https://docs.inworld.ai/api-reference/sttAPI/speechtotext/transcribe) 的模型。
+
+```ts
+import { inworld } from '@ai-sdk/inworld';
+import { transcribe } from 'ai';
+import { readFile } from 'node:fs/promises';
+
+const result = await transcribe({
+  model: inworld.transcription('inworld/inworld-stt-1'),
+  audio: await readFile('audio.mp3'),
+});
+```
+
+省略模型 ID 时，`inworld.transcription()` 默认为 `'inworld/inworld-stt-1'`。
+
+### 音频编码
+
+同步转写端点要求容器格式（`WAV`、`MP3`、`OGG`、`FLAC`、`M4A` 或 `WebM`）；不接受不带头部的原始 PCM，必须为其加上 WAV 头。默认情况下，提供商发送 `audioEncoding: 'AUTO_DETECT'`，由 Inworld 根据文件头检测格式。你可以通过 `providerOptions.inworld.audioEncoding` 显式覆盖（例如对 WAV 文件使用 `'LINEAR16'`）。
+
+### 提供商选项
+
+在 `providerOptions.inworld` 下可以使用以下提供商选项：
+
+- **audioEncoding** _'AUTO_DETECT' | 'LINEAR16' | 'MP3' | 'OGG_OPUS' | 'FLAC' | 'MP4' | 'MXF' | 'WEBM'_
+
+  覆盖发送给 Inworld 的 `transcribeConfig.audioEncoding` 值。
+  可选。
+
+- **language** _string_
+
+  ISO 639-1 或 BCP-47 格式的语言提示（例如 `'en'`、`'en-US'`、`'ja'`）。会为受支持语言的识别提供偏向，并约束输出的文字脚本。
+  可选。
+
+- **sampleRate** _number_
+
+  音频的采样率，单位为 Hz（`sampleRateHertz`）。对于从文件头读取采样率的容器格式，此项可选。
+  可选。
+
+- **numberOfChannels** _number_
+
+  音频声道数。对于从文件头读取声道数的容器格式，此项可选。
+  可选。
+
+- **prompts** _string[]_
+
+  用于轻微偏置识别结果的自定义词汇（姓名、行话、缩写）（每次请求最多 100 个提示词）。
+  可选。
+
+- **includeWordTimestamps** _boolean_
+
+  是否在响应中包含逐词时间信息。本提供商默认为 `true`，以便填充 `result.segments`；设为 `false` 可禁用。
+  可选。
+
+- **voiceProfile** _object_
+
+  说话人声音画像（voice profile）检测配置（`voiceProfileConfig`）：
+  - **enableVoiceProfile** _boolean_：启用声音画像检测。
+  - **topN** _number_：每个类别最多返回的标签数（默认 `10`）。
+  - **allowedLabels** _object_：每个类别的标签允许列表（`age`、`gender`、`emotion`、`vocalStyle`、`accent`）。
+
+  可选。
+
+```ts
+import {
+  inworld,
+  type InworldTranscriptionModelOptions,
+} from '@ai-sdk/inworld';
+import { transcribe } from 'ai';
+import { readFile } from 'node:fs/promises';
+
+const result = await transcribe({
+  model: inworld.transcription('inworld/inworld-stt-1'),
+  audio: await readFile('audio.mp3'),
+  providerOptions: {
+    inworld: {
+      language: 'en',
+      prompts: ['Inworld'],
+      voiceProfile: {
+        enableVoiceProfile: true,
+        topN: 5,
+      },
+    } satisfies InworldTranscriptionModelOptions,
+  },
+});
+
+console.log(result.text);
+console.log(result.segments);
+console.log(result.providerMetadata?.inworld);
+```
+
+### 结果与提供商元数据
+
+- `result.segments` 由 `transcription.wordTimestamps` 填充（从毫秒转换为秒）。
+- `result.language` 为 `undefined`，因为 Inworld STT API 不返回检测到的语言代码。
+- 当 API 返回用量元数据时，`result.durationInSeconds`（以及模型结果上的 `usage.seconds`）由 `usage.transcribedAudioMs` 填充。
+- 请求时 `result.providerMetadata.inworld` 会包含 `voiceProfile`。Inworld 报告的模型 ID（`usage.modelId`）会作为 `response.modelId` 返回。
+
+### 模型能力
+
+{/* model-capabilities:inworld-transcription:start */}
+
+| 模型                    | 语音转写  | 流式      | 时长      | 分段                                                        | 语言      |
+| ----------------------- | ------------- | --------- | --------- | ----------------------------------------------------------------------- | --------- |
+| `inworld/inworld-stt-1` | <Check />     | <Cross /> | <Check /> | 条件性：当 includeWordTimestamps 为 true（默认值）时返回。 | <Cross /> |
+
+{/* model-capabilities:inworld-transcription:end */}
+
+## 提供商选项目录
+
+{/* model-capabilities:inworld-provider-options:start */}
+
+| 操作          | 选项                              | 描述                                                                                                                                                                                                                                                          |
+| ------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| speech        | `sampleRate`                      | 合成采样率，单位为 Hz（8000 到 48000）。映射到 `audioConfig.sampleRateHertz`。                                                                                                                                                                         |
+| speech        | `bitRate`                         | 压缩音频格式（`MP3`、`OGG_OPUS`）的比特率，单位为比特每秒。API 侧默认为 128000。映射到 `audioConfig.bitRate`。                                                                                                                  |
+| speech        | `deliveryMode`                    | 控制输出的多样化程度（`STABLE`、`BALANCED` 或 `CREATIVE`）。仅 `inworld-tts-2` 支持；其他模型会忽略。                                                                                                                          |
+| speech        | `temperature`                     | 采样温度，取值介于 0 和 2 之间（默认 1.0）。在 `inworld-tts-2` 上被忽略（应改用 `deliveryMode`）。                                                                                                                                                  |
+| speech        | `timestampType`                   | 控制随音频返回的时间戳对齐元数据（`WORD` 或 `CHARACTER`）。                                                                                                                                                                        |
+| speech        | `applyTextNormalization`          | 控制针对数字、日期、时间和缩写的自动文本标准化（`ON` 或 `OFF`）。                                                                                                                                                           |
+| speech        | `enhanceGeneration`               | 对合成音频应用降噪，以减少背景噪声和伪影。                                                                                                                                                                          |
+| speech        | `synthesisContext`                | 会话中更早请求的上下文（`previousRequests`）以及可选的引导推理（`inworld-tts-2` 上的 `reasoning`、`reasoningContext`）。                                                                                                       |
+| speech        | `enableCustomPronunciation`       | 应用保存在 Inworld Portal 中的工作区自定义发音。需要 `inworld-tts-2` 和匹配的 `language`。不要与 `pronunciationDictionarySettings` 组合使用。                                                                               |
+| speech        | `pronunciationDictionarySettings` | 按优先级顺序、以资源名选择已保存的发音词典。需要 `inworld-tts-2` 和显式的 `language`。不要与 `enableCustomPronunciation` 组合使用。                                                                            |
+| speech        | `lipsyncConfig`                   | 请求在 `timestampInfo.lipsyncAlignment` 中返回用于口型同步的视素时间信息。传入空对象会以默认的 `OPENXR` 视素集合启用口型同步。                                                                                                       |
+| transcription | `audioEncoding`                   | 在 `transcribeConfig.audioEncoding` 中发送的音频编码（`AUTO_DETECT`、`LINEAR16`、`MP3`、`OGG_OPUS`、`FLAC`、`MP4`、`MXF` 或 `WEBM`）。默认为 `AUTO_DETECT`。同步端点要求容器格式（WAV、MP3、OGG、FLAC、M4A 或 WebM）。 |
+| transcription | `language`                        | ISO 639-1 或 BCP-47 格式的语言提示（例如 `en`、`en-US`）。会为受支持语言的识别提供偏向，并约束输出的文字脚本。                                                                                                                |
+| transcription | `sampleRate`                      | 音频的采样率，单位为 Hz（`sampleRateHertz`）。对于从文件头读取采样率的容器格式，此项可选。                                                                                                                        |
+| transcription | `numberOfChannels`                | 音频声道数。对于从文件头读取声道数的容器格式，此项可选。                                                                                                                                                                                                                |
+| transcription | `prompts`                         | 用于轻微偏置识别结果的自定义词汇（姓名、行话、缩写）（每次请求最多 100 个提示词）。                                                                                                                                               |
+| transcription | `includeWordTimestamps`           | 是否在响应中包含逐词时间信息。本提供商默认为 `true`，以便填充 `result.segments`；设为 `false` 可禁用。                                                                                        |
+| transcription | `voiceProfile`                    | 声音画像检测设置（`enableVoiceProfile`、`topN`、`allowedLabels`）。映射到 `transcribeConfig.voiceProfileConfig`。                                                                                                                            |
+
+{/* model-capabilities:inworld-provider-options:end */}

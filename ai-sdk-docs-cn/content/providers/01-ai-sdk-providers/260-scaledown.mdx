@@ -1,0 +1,159 @@
+---
+title: ScaleDown
+description: 了解如何在 AI SDK 中使用 ScaleDown 的 Decisions 与 Extract API。
+---
+
+# ScaleDown Provider
+
+[ScaleDown](https://scaledown.ai) 提供商通过其
+[Decisions API](https://docs.scaledown.ai/api-reference/decisions)，使用 ScaleDown
+的分类模型回答选择（choice）、布尔值（boolean）与评分类（score）问题，并通过其
+[Extract API](https://docs.scaledown.ai/api-reference/extract)
+抽取文本字段与列表。
+
+## 安装
+
+安装提供商：
+
+```sh
+pnpm add @ai-sdk/scaledown
+```
+
+设置 `SCALEDOWN_API_KEY` 环境变量，或配置一个实例：
+
+```ts
+import { createScaleDown } from '@ai-sdk/scaledown';
+
+const scaledown = createScaleDown({ apiKey: 'your-api-key' });
+```
+
+`createScaleDown` 还接受 `baseURL`（默认为 `https://api.scaledown.xyz`）、
+`headers` 以及自定义 `fetch` 实现。身份验证使用 `x-api-key`。
+
+## 模型能力
+
+可以使用 `@ai-sdk/scaledown` 中的 `scaleDownModelCapabilities(modelId)` 查询某个模型
+所声明的操作。本地目录中没有的能力详情会被省略。
+
+## 决策模型
+
+```ts
+import { scaledown } from '@ai-sdk/scaledown';
+import { experimental_decide } from 'ai';
+
+const result = await experimental_decide({
+  model: scaledown.decisionModel('classify-1'),
+  state: 'The export button crashes in Safari. It works in Chrome.',
+  questions: {
+    category: {
+      type: 'choice',
+      criteria: {
+        bug: 'Broken functionality',
+        feedback: 'Product suggestions',
+      },
+    },
+    hasWorkaround: {
+      type: 'boolean',
+      instructions: 'Can the user work around this issue?',
+    },
+    severity: {
+      type: 'score',
+      instructions: 'How severe is the reported issue?',
+      criteria: ['Cosmetic', 'Degraded, with a workaround', 'Blocking'],
+    },
+  },
+});
+
+console.log(result.answers);
+console.log(result.usage);
+```
+
+提供商会向 `POST /v1/scaledown` 发送一个请求。ScaleDown 会针对共享 state
+评估每个问题，并聚合这些调用的 token 用量。
+
+| 模型        | Choice    | 布尔值     | Score     | Box       | 图像/PDF 输入   |
+| ----------- | --------- | --------- | --------- | --------- | --------------- |
+| `classify`   | <Check /> | <Check /> | <Check /> | <Cross /> | <Check />       |
+| `classify-1` | <Check /> | <Check /> | <Check /> | <Cross /> | <Check />       |
+
+`classify` 会选择最新版本；`classify-1` 固定使用版本 1。其他模型 ID
+会转发给 ScaleDown 进行校验。
+
+- Choice 类问题会选出其中一个选项，并返回其完整的概率分布。
+  选项描述为 null 时会使用选项名称。
+- 布尔值问题会映射到 ScaleDown 的 `noul` 原语，并返回 `P(true)`。
+  布尔问题的 criteria 会包含在原生问题的 instructions 中。
+- Score 类问题需要 2–10 个非空且有序的等级。分数是从零开始、
+  按概率加权的平均值，可以是小数。
+
+文本部分会以换行符连接。JSON state 以及结构化的 instructions 或
+criteria 会被序列化为文本，保留 ScaleDown 否则会忽略的字段。state
+还可以包含一个 JPEG、PNG、TIFF 或 PDF 文件部分；提供商会将其作为
+base64 编码的文档与文本一同发送。
+
+Decisions API 不支持 `reasoning`、`maxOutputTokens` 或提供商选项；
+提供它们会产生警告。
+
+### 提供商元数据
+
+`result.providerMetadata.scaledown` 包含以问题 ID 为键的 `confidence` 与
+`legend` 映射，以及 ScaleDown 提供时的总请求 `cost`（美元）。该包导出了
+`ScaleDownDecisionProviderMetadata` 以便进行类型化访问。
+
+### Classify 与 Decisions
+
+ScaleDown 的 [/classify 与 Decisions API](https://docs.scaledown.ai/api-reference/classify-overview)
+使用同一个评分模型，但请求与响应的结构不同。
+`/classify` 接受带评分规则（rubric）的标签；Decisions 接受类型化的问题，
+并针对每个问题返回一个答案。本提供商实现的是 Decisions 端点。
+Classify 特有的批处理、多标签设置与自由格式推理可通过 ScaleDown
+独立的 `/classify` API 使用。
+
+## 抽取模型
+
+将 `experimental_extract` 与 `scaledown.extractionModel` 配合使用：
+
+```ts
+import { scaledown } from '@ai-sdk/scaledown';
+import { experimental_extract } from 'ai';
+
+const result = await experimental_extract({
+  model: scaledown.extractionModel('extract-1'),
+  state: 'Invoice INV-2041 from Acme Corp. Contacts: Ana, Bo.',
+  fields: {
+    invoiceNumber: { type: 'text', instructions: 'The invoice number' },
+    vendor: { type: 'text', instructions: 'Company that issued the invoice' },
+    contacts: { type: 'list', items: 'text', instructions: 'Contact names' },
+  },
+  providerOptions: { scaledown: { threshold: 0.5 } },
+});
+
+console.log(result.answers);
+console.log(result.usage);
+```
+
+提供商会使用字段的 JSON schema 调用 `POST /v1/chat/completions`。
+`extract` 会选择最新模型；`extract-1` 固定使用版本 1。两者都支持文本
+与文本列表字段，并接受与决策模型相同的文本、JSON 和单文档输入。
+
+对于仅包含文档的输入，提供商会自动提供 ScaleDown 所要求的
+非空用户消息。
+
+- 文本字段返回置信度最高的逐字匹配项；未找到时返回 `null`。
+- 文本列表按来源顺序返回最多 30 个不重复的匹配项；未找到时返回
+  `null`。在可用时，每一项都会保留其置信度与来源。
+- 文本来源会把 ScaleDown 的字节偏移量转换为原始 state 部分中的
+  UTF-16 偏移量。JSON 部分没有来源位置。当文档匹配项的位置可以确定时，
+  会引用该文件；OCR 文本可在
+  `result.providerMetadata.scaledown.ocrText` 中获取。
+
+ScaleDown 抽取的是文本片段（span），而不是对值进行规范化。数字、日期、时间、
+日期时间、时长以及数字或日期列表均不受支持，会抛出错误。要逐字获取金额
+或日期，请使用文本字段。
+
+可选的 `providerOptions.scaledown.threshold` 将最小置信度设置为
+0 到 1（默认为 0）。该包为此设置导出了
+`Experimental_ScaleDownExtractionModelOptions`。
+`referenceDate`、`reasoning` 与 `maxOutputTokens` 均不受支持，会产生
+警告。ScaleDown 不会返回 `pNull` 或猜测值；提供商会将其保持为
+未设置状态。

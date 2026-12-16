@@ -1,17 +1,57 @@
 ---
 title: QuiverAI
-description: 了解如何在 AI SDK 中使用 QuiverAI 的模型。
+description: 了解如何通过 AI Gateway 与直连提供商使用 QuiverAI。
 ---
 
 # QuiverAI 提供商
 
-[QuiverAI](https://quiver.ai/) 提供 Arrow 语言模型，能够理解并创建 SVG 文档，此外还提供原生的 SVG 生成、矢量化、编辑与动画端点。AI SDK 提供商通过 `generateText` 和 `streamText` 暴露 Arrow 2，并通过 `generateImage` 暴露图像操作。
+[QuiverAI](https://quiver.ai/) 提供 Arrow 语言模型，能够理解并创建 SVG 文档，此外还提供原生的 SVG 生成、矢量化、编辑与动画端点。AI SDK 提供商通过 `generateText` 和 `streamText` 暴露 Arrow 2，并通过 `generateImage` 暴露图像操作。你可以通过 [AI Gateway](/providers/ai-sdk-providers/ai-gateway)（推荐）使用 QuiverAI 模型，或使用 `@ai-sdk/quiverai` 直接连接。
 
-## 安装
+```ts provider="quiverai" model="quiverai/arrow-2"
+import { generateText } from 'ai';
+__PROVIDER_IMPORT__;
 
-QuiverAI 提供商包含在 `@ai-sdk/quiverai` 模块中，可以通过以下方式安装：
+const { text } = await generateText({
+  model: __MODEL__,
+  prompt: 'Write a vegetarian lasagna recipe for 4 people.',
+});
 
-<InstallPackages packages="@ai-sdk/quiverai" />
+console.log(text);
+```
+
+## 使用 AI Gateway
+
+对于模型字符串，AI SDK 默认使用 AI Gateway。网关（Gateway）通过单一 API 密钥提供跨提供商的模型访问，并支持用量与成本追踪。安装 `ai`：
+
+<InstallPackages packages="ai" />
+
+在你的环境中设置 [AI Gateway API 密钥](https://vercel.com/docs/ai-gateway/getting-started)：
+
+```bash
+export AI_GATEWAY_API_KEY=your_api_key_here
+```
+
+Vercel 部署还可以使用 [OIDC 认证](/providers/ai-sdk-providers/ai-gateway#oidc-身份验证vercel-部署)。配置请参阅 [AI Gateway 提供商文档](/providers/ai-sdk-providers/ai-gateway)，可用模型请参阅[模型目录](https://vercel.com/ai-gateway/models)。
+
+网关功能与提供商选项的支持情况取决于模型以及处理请求的提供商。参见 [Gateway 提供商选项](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)。
+
+## 使用 `@ai-sdk/quiverai`
+
+如需直接访问 QuiverAI，请安装 `ai` 和 `@ai-sdk/quiverai`：
+
+<InstallPackages packages="ai @ai-sdk/quiverai" />
+
+在 `QUIVERAI_API_KEY` 环境变量中设置你的 QuiverAI API 凭证：
+
+```bash
+export QUIVERAI_API_KEY=your_api_key_here
+```
+
+AI Gateway 并不暴露 `@ai-sdk/quiverai` 中的所有 API。若需提供商特有的 API 或自定义连接设置，请使用直连提供商。
+
+<Note>
+  以下章节介绍直连的 `@ai-sdk/quiverai` 提供商，包括其模型工厂方法与设置。网关侧的模型与功能可用性可能有所不同。
+</Note>
 
 ## 提供商实例
 
@@ -42,7 +82,9 @@ const quiverai = createQuiverAI({
   为 API 调用使用不同的 URL 前缀，例如使用代理服务器。
   默认前缀为 `https://api.quiver.ai/v1`。它也会从环境变量中读取 `QUIVERAI_BASE_URL`。
 
-- **apiKey** _string_
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_
+
+  可以传入一个函数，在每次请求前解析凭证，包括密钥轮换的情形。该函数可以返回字符串或 Promise。凭证的缓存与刷新由该函数自行管理。
 
   以 `Bearer` token 的形式通过 `Authorization` 请求头发送的 API 密钥。
   默认值为 `QUIVERAI_API_KEY` 环境变量。
@@ -193,6 +235,8 @@ console.log(`Saved SVG to ${filename}`);
 QuiverAI 返回 SVG 文档。生成的 SVG 字节可通过 `result.image.uint8Array` 获取（生成多张时为 `result.images`）。
 
 ### 模型能力
+
+可以使用 `@ai-sdk/quiverai` 中的 `quiveraiModelCapabilities(modelId)` 按端点分组查询某个模型声明的能力和提供商选项。
 
 QuiverAI 支持以下 Arrow 模型：
 
@@ -437,3 +481,53 @@ console.log(timing?.loopPeriodMs, timing?.openingAnimationMs);
 Arrow 2 模型在 `result.usage` 中返回实测的 token 计数。固定点数（fixed-credit）模型可能返回为零的兼容性 token 计数；当 API 提供时，其点数消耗可在 `result.providerMetadata?.quiverai?.credits` 中查看。
 
 模型可用性与支持的操作取决于你的组织和 API 密钥权限。有关当前的能力与计费，请查阅 QuiverAI 的[模型目录](https://docs.quiver.ai/developers/models)。
+
+### 语言模型能力
+
+{/* model-capabilities:quiverai-language:start */}
+
+| 模型            | 对象生成   | 工具使用   | 工具流式传输 | 推理       |
+| --------------- | ---------- | ---------- | ------------ | ---------- |
+| `arrow-2`       | <Cross />  | <Check />  | <Check />    | <Check />  |
+| `arrow-2-telos` | <Cross />  | <Check />  | <Check />    | <Check />  |
+
+{/* model-capabilities:quiverai-language:end */}
+
+### 图像模型能力
+
+{/* model-capabilities:quiverai-image:start */}
+
+| 模型            | 图像输入   | 蒙版输入   | 动画       | SVG 编辑                                                                              |
+| --------------- | ---------- | ---------- | ---------- | -------------------------------------------------------------------------------------- |
+| `arrow-2`       | <Check />  | <Cross />  | <Check />  | 条件性：要求 API 密钥的模型清单中包含 svg_edit 操作。                                   |
+| `arrow-2-telos` | <Check />  | <Cross />  | <Check />  | 条件性：要求 API 密钥的模型清单中包含 svg_edit 操作。                                   |
+| `arrow-1`       | <Check />  | <Cross />  | <Cross />  | <Cross />                                                                              |
+| `arrow-1.1`     | <Check />  | <Cross />  | <Cross />  | <Cross />                                                                              |
+| `arrow-1.1-max` | <Check />  | <Cross />  | <Cross />  | <Cross />                                                                              |
+
+{/* model-capabilities:quiverai-image:end */}
+
+### 提供商选项目录
+
+{/* model-capabilities:quiverai-provider-options:start */}
+
+| 操作      | 选项                          | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| --------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| language  | `reasoningEffort`             | 控制模型使用的推理量。                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| language  | `reasoningSummary`            | 请求模型的安全推理摘要。                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| image     | `operation`                   | 要执行的操作。默认为 `generate`。- `generate`：文本转 SVG 生成。需要 `prompt`。- `vectorize`：将输入的栅格图像转换为 SVG。需要在 `prompt.images` / `files` 中提供一张图像。- `animate`：为输入的 SVG 制作动画。需要在 `prompt.images` / `files` 中提供一个 SVG；文本提示词可选。- `edit`：编辑 `prompt.images` 中的单个 SVG，并使用 `prompt.text` 作为必填指令。 |
+| image     | `instructions`                | 面向基于提示词生成的额外风格指引。                                                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `reasoningEffort`             | 应用于生成或矢量化的推理力度。                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| image     | `referenceImages`             | SVG 编辑的可选参考图像。可使用 `prepareQuiverAIImageReference` 转换二进制输入。                                                                                                                                                                                                                                                                                                                                                                  |
+| image     | `maxReviewSteps`              | 编辑复查与重做的最大步数（0-5）。                                                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `attributes`                  | 生成或矢量化时请求的 SVG 根属性。                                                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `temperature`                 | 采样温度（0-2）。                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `topP`                        | 核采样（nucleus sampling）的 top-p 值（0-1）。                                                                                                                                                                                                                                                                                                                                                                                                  |
+| image     | `presencePenalty`             | 出现惩罚（presence penalty），范围为 -2 到 2。                                                                                                                                                                                                                                                                                                                                                                                                  |
+| image     | `maxOutputTokens`             | 输出 token 的最大数量（Arrow 2 模型为 1 - 65536）。其他模型 id 保留旧版上限 131072。                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `orchestratorMaxOutputTokens` | 用于 SVG 编辑的提供商编排器（orchestrator）token 预算（1-65536）。                                                                                                                                                                                                                                                                                                                                                                              |
+| image     | `shallowMaxOutputTokens`      | 用于 SVG 编辑的提供商浅层编辑 token 预算（1-65536）。                                                                                                                                                                                                                                                                                                                                                                                            |
+| image     | `autoCrop`                    | 矢量化前是否自动裁剪输入图像。仅在 `operation` 为 `vectorize` 时使用。                                                                                                                                                                                                                                                                                                                                                                          |
+| image     | `targetSize`                  | 矢量化时的目标画布尺寸（像素），范围 128 - 4096。仅在 `operation` 为 `vectorize` 时使用。                                                                                                                                                                                                                                                                                                                                                        |
+
+{/* model-capabilities:quiverai-provider-options:end */}

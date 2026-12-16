@@ -13,7 +13,7 @@ MCP 事件允许服务器在发生变更时通知你的应用，例如文档中�
 
 ## 选择由谁管理订阅
 
-当后端负责管理订阅、webhook 投递与续订时，使用 `experimental_events: { adapter }`。该适配器提供受管的手柄，无需 AI SDK 事件存储。参见[受管订阅](/docs/reference/ai-sdk-core/mcp-events#托管订阅)。
+当后端负责管理订阅、webhook 投递与续订时，使用 `experimental_events: { adapter }`。提供一个适配器，其 `createAdapter({ transport })` 接收 MCP 传输类型与 URL（自定义传输则仅接收类型），并返回绑定的受管监听操作。无需 AI SDK 事件存储。后端 SDK 辅助函数可以直接返回此适配器，因此调用方无需内联编写 `createAdapter` 包装。参见[受管订阅](/docs/reference/ai-sdk-core/mcp-events#托管订阅)。
 
 当你的应用直接注册 MCP webhook、持久化其签名密钥并安排续订时，使用 `experimental_events: { store }`。下文的流程描述的就是这种直连模式。事件目录发现在两种模式下均可工作，且无需任何上述配置。
 
@@ -69,6 +69,47 @@ export const POST = experimental_createMCPEventWebhook({
 
 该辅助函数会自动验证签名并回显挑战。它在不暴露密钥的情况下调用 `onEvent`，处理成功后返回 `204`。处理失败则返回 `503`，以便服务器重试。在你的应用中，`onEvent` 应只在处理完成或已持久接受事件后才被 resolve。
 
+**识别重复的智能体运行**。如果智能体在 `onEvent` 内部完成，但后续某个操作抛出异常（例如数据库写入），处理器会返回 `503`。随后同一条事件的重投递可能再次运行智能体，产生另一条 `invoke_agent` 追踪。这些 span 不会自动包含 MCP 服务器或事件标识。
+
+在[配置好 OpenTelemetry tracer 提供者](/docs/ai-sdk-core/telemetry#启用遥测)之后，可以在 `onEvent` 内部使用以下模式，把该标识附加到智能体 span 上。其中 `model` 是你配置的语言模型，`subscription` 与 `event` 则是该回调的参数：
+
+```ts
+import { OpenTelemetry } from '@ai-sdk/otel';
+import { ToolLoopAgent } from 'ai';
+
+const agent = new ToolLoopAgent({
+  model,
+  runtimeContext: {
+    mcpServer: 'comments-server', // Identify the server this handler receives from.
+    eventName: event.name,
+    subscriptionId: subscription.id,
+    eventId: event.eventId,
+  },
+  telemetry: {
+    includeRuntimeContext: {
+      mcpServer: true,
+      eventName: true,
+      subscriptionId: true,
+      eventId: true,
+    },
+    integrations: new OpenTelemetry({
+      enrichSpan: ({ runtimeContext }) => ({
+        'app.mcp.server': runtimeContext?.mcpServer as string | undefined,
+        'app.mcp.event_name': runtimeContext?.eventName as string | undefined,
+        'app.mcp.subscription_id': runtimeContext?.subscriptionId as
+          | string
+          | undefined,
+        'app.mcp.event_id': runtimeContext?.eventId as string | undefined,
+      }),
+    }),
+  },
+});
+
+await agent.generate({ prompt: JSON.stringify(event.data) });
+```
+
+这样就能识别出重复的运行；但你的应用仍需对处理本身进行去重。有关 `enrichSpan` 的更多信息，参见[自定义 OpenTelemetry span 属性](/docs/ai-sdk-core/telemetry#自定义-opentelemetry-span-属性)。
+
 两个可选回调用于处理已签名的订阅生命周期消息：
 
 - `onGap({ subscription, messageId, gap })`：某些事件已无法重放。此时应协调应用状态或通知智能体（agent）。回调成功后，辅助函数会保存 `gap.cursor` 并记录 `truncated: true`；订阅保持活跃，事件投递继续。
@@ -108,9 +149,11 @@ try {
 }
 ```
 
-在发送订阅请求之前，SDK 会生成并保存 `delivery.secret`。它会向回调 URL 追加一个 `mcp_event_subscription` 查询参数，以便 webhook 即使在验证尚未完成时也能找到该密钥。请保留此参数，并将原始请求体传给处理器。
+在事件目录发现之后、发送 `events/subscribe` 之前，SDK 会生成并保存 `delivery.secret`。它会向回调 URL 追加一个 `mcp_event_subscription` 查询参数，以便 webhook 即使在验证尚未完成时也能找到该密钥。请保留此参数，并将原始请求体传给处理器。
 
 ## 可运行示例
+
+有关接收事件并选择订阅后端的逐步演练，参见 [MCP 事件菜谱](/cookbook/node/mcp-events)。
 
 [本地示例](https://github.com/vercel/ai/tree/main/examples/mcp/src/events) 使用 `@modelcontextprotocol/server` 发出一条评论，并用 AI SDK 完成订阅、验证与接收。它不需要任何模型 API 密钥。本地 HTTP 回调需要设置 `delivery.allowInsecureLocalhost: true`；生产环境回调使用 HTTPS。
 

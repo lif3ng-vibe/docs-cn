@@ -1,0 +1,385 @@
+---
+title: Meta
+description: 通过 Meta Model API 在 AI SDK 中使用 Meta Muse 模型。
+---
+
+# Meta Provider
+
+[Meta](https://dev.meta.ai) 提供商通过 Meta Model API 的 [Responses API](https://dev.meta.ai/docs/protocols/responses) 提供 Muse 语言模型，并通过其 [images API](https://dev.meta.ai/docs/image-generation) 提供 Muse Image。
+
+## 安装
+
+Meta 提供商包含在 `@ai-sdk/meta` 模块中，可以通过以下方式安装：
+
+<InstallPackages packages="ai @ai-sdk/meta" />
+
+按照 [Meta 快速上手](https://dev.meta.ai/docs/quickstart)创建 API 密钥，并将其设置到 `META_API_KEY` 环境变量中：
+
+```bash
+export META_API_KEY=your_api_key_here
+```
+
+<Note>
+  Meta 官方文档将密钥存放在 `MODEL_API_KEY` 中，提供商不会读取该变量。请设置 `META_API_KEY`，或通过 `apiKey` 配置项传入密钥。
+</Note>
+
+## 提供商实例
+
+导入默认实例：
+
+```ts
+import { meta } from '@ai-sdk/meta';
+```
+
+或者创建一个自定义实例：
+
+```ts
+import { createMeta } from '@ai-sdk/meta';
+
+const meta = createMeta({
+  apiKey: process.env.META_API_KEY,
+});
+```
+
+以下设置为可选配置：
+
+- **apiKey** _string | PromiseLike&lt;string&gt; | (() =&gt; string | PromiseLike&lt;string&gt;)_：作为 Bearer token 随 `Authorization` 请求头发送的密钥。默认取 `META_API_KEY` 环境变量。
+
+  可以传入一个函数，在每次请求前解析凭据，包括密钥轮换的场景。该函数可以返回字符串或 Promise，凭据的缓存与刷新由该函数自行管理。
+
+- **baseURL** _string_：API URL 前缀。默认值为 `https://api.meta.ai/v1`。
+- **headers** _Record&lt;string, string&gt;_：额外的请求头。
+- **fetch** _typeof fetch_：自定义 fetch 实现。
+
+## 模型能力
+
+使用 `@ai-sdk/meta` 中的 `metaModelCapabilities(modelId)`，可以按端点分组查询某个模型声明的能力和提供商选项。
+
+## 语言模型
+
+使用提供商实例，或者 `meta.responses()`、`meta.languageModel()` 创建 Muse 模型：
+
+```ts
+import { meta } from '@ai-sdk/meta';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: meta('muse-spark-1.3'),
+  prompt: 'Explain why the sky is blue in two sentences.',
+});
+```
+
+语言模型使用 Meta 的 Responses API——这是 Meta 唯一能在多轮之间保留推理（reasoning）的端点。它们接受文本、图像和 PDF 输入，并支持流式输出、工具调用和结构化输出。图像和 PDF 可以以数据或 URL 的形式传入。
+
+Meta 的 Responses API 沿用了 OpenAI Responses API 的设计。该提供商构建在 `@ai-sdk/openai` 的 Responses API 模型之上，并在 Meta 与其存在差异的地方对请求做了适配，具体见以下各节。
+
+### 推理
+
+Muse Wonder、Muse Spark 和 Muse Ember 在回答前总会先进行推理。通过顶层 `reasoning` 选项设置推理力度（effort）：
+
+```ts
+import { meta } from '@ai-sdk/meta';
+import { generateText } from 'ai';
+
+const { text, finalStep } = await generateText({
+  model: meta('muse-spark-1.3'),
+  prompt: 'How many prime numbers are there between 100 and 200?',
+  reasoning: 'high',
+});
+
+console.log(finalStep.reasoningText);
+```
+
+Meta 接受 `minimal`、`low`、`medium`、`high`、`xhigh` 和 `max`。省略 `reasoning` 时，Muse Wonder 和 Muse Ember 使用 `max`，Muse Spark 使用 `high`。
+
+- **none**：推理无法关闭，因此 `none` 会以 `minimal` 发送，并附带兼容性警告。
+- **max**：对于不支持 `max` 的模型，`reasoning: 'max'` 会以 `xhigh` 发送，并附带兼容性警告。[能力表](#语言模型能力)列出了每个模型支持的推理力度。
+
+原始推理内容不会返回。推理文本来自推理摘要（reasoning summary），提供商默认以 `detailed` 级别请求摘要。Meta 并不会为每次响应都返回摘要。推理 token 计入 `usage.outputTokens`，并在 `usage.outputTokenDetails.reasoningTokens` 中报告。`maxOutputTokens` 会同时限制推理与回答的 token。
+
+若要仅为 Meta 单独设置推理力度或摘要级别，请使用提供商选项：
+
+```ts
+import { meta, type MetaLanguageModelResponsesOptions } from '@ai-sdk/meta';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: meta('muse-spark-1.3'),
+  prompt: 'How many prime numbers are there between 100 and 200?',
+  providerOptions: {
+    meta: {
+      reasoningEffort: 'max',
+      reasoningSummary: 'auto',
+    } satisfies MetaLanguageModelResponsesOptions,
+  },
+});
+```
+
+### 多轮对话
+
+Meta 建议以加密推理（encrypted reasoning）的形式在多轮之间携带推理内容，而不在其服务器上存储响应。提供商遵循了这一建议：
+
+- 请求会设置 `store: false` 并请求加密推理。
+- 加密推理在推理部件（reasoning part）中返回，位于 `providerMetadata.meta.reasoningEncryptedContent` 之下。
+- 当响应消息（`responseMessages`）在后续轮次中被传回时，提供商会把推理内容交还给 Meta，使模型保留此前的推理。这同样适用于工具调用循环的各个步骤之间。
+
+如果想让 Meta 来管理历史记录，可以使用 `previousResponseId` 从某个已存储的响应继续。此时响应会被存储，因为提供商的 `store` 默认值只在没有 `previousResponseId` 时生效：
+
+```ts
+import { meta, type MetaLanguageModelResponsesOptions } from '@ai-sdk/meta';
+import { generateText } from 'ai';
+
+const first = await generateText({
+  model: meta('muse-spark-1.3'),
+  prompt: 'What is the capital of France?',
+  providerOptions: {
+    meta: { store: true } satisfies MetaLanguageModelResponsesOptions,
+  },
+});
+
+const second = await generateText({
+  model: meta('muse-spark-1.3'),
+  prompt: 'What is the population of that city?',
+  providerOptions: {
+    meta: {
+      previousResponseId: first.finalStep.providerMetadata?.meta
+        ?.responseId as string,
+    } satisfies MetaLanguageModelResponsesOptions,
+  },
+});
+```
+
+带 `previousResponseId` 的请求不会返回加密推理，因为 Meta 不支持两者同时使用。将 `store` 设为 `false` 时也是如此——此时会从已存储的响应继续，但不存储新的响应。
+
+<Note type="warning">
+  不要把 `store: true` 与你自己传回的响应消息组合使用。此时提供商会通过条目 ID（item ID）引用此前的助手文本和推理，而 Meta API 无法解析这些引用，模型因此看不到它们。这种情况下提供商会发出警告。请保持 `store` 的默认值，或者只发送新消息并配合 `previousResponseId` 使用。
+</Note>
+
+### 消息阶段
+
+Meta 会用 `phase` 标记助手文本。模型在调用工具之前写下的文本带有 `commentary` 阶段，而没有阶段的文本就是最终回答。当模型先前的叙述看起来像最终回答时，它可能会提前结束本轮，因此 Meta 要求把阶段传回。
+
+提供商在 `providerMetadata.meta.phase` 下返回该阶段，并随响应消息一起传回。同一条消息中位于工具调用之前的助手文本，如果没有阶段（例如对话来自其他提供商时），会以 `commentary` 发送。若要自行设置阶段，请使用文本部件的提供商选项：
+
+```ts
+const messages = [
+  {
+    role: 'assistant',
+    content: [
+      {
+        type: 'text',
+        text: 'Let me check the weather first.',
+        providerOptions: { meta: { phase: 'commentary' } },
+      },
+      // ...
+    ],
+  },
+];
+```
+
+### 提供商选项
+
+以下选项可在 `providerOptions.meta` 下使用，其类型为 `MetaLanguageModelResponsesOptions`。
+
+- **reasoningEffort** _string_：推理力度。优先于顶层 `reasoning` 选项。`none` 会以 `minimal` 发送，其他值按原样发送。
+- **reasoningSummary** _string_：推理摘要级别：`auto`、`concise` 或 `detailed`。默认值为 `detailed`。设为 `null` 可请求不返回摘要。
+- **store** _boolean_：Meta 是否存储该响应。默认值为 `false`，除非设置了 `previousResponseId`。参见[多轮对话](#多轮对话)。
+- **include** _Array&lt;'reasoning.encrypted_content'&gt;_：响应中额外包含的输出。`reasoning.encrypted_content` 会返回已存储响应（`store: true`）的加密推理。`store: false` 的请求会自动包含它。Meta 拒绝它与 `previousResponseId` 同时使用。
+- **previousResponseId** _string_：要继续的已存储响应的 ID。
+- **instructions** _string_：请求的开发者级指令。
+- **maxToolCalls** _number_：内置工具调用的最大数量。
+- **metadata** _Record&lt;string, string&gt;_：随响应一起存储的元数据。
+- **parallelToolCalls** _boolean_：模型是否可以在一轮中调用多个工具。
+- **promptCacheKey** _string_：将相似请求分组以提升缓存命中率。
+- **promptCacheRetention** _'in_memory' | '24h'_：提示词缓存的保留策略。
+- **safetyIdentifier** _string_：终端用户的稳定标识符，帮助 Meta 检测滥用行为。
+- **strictJsonSchema** _boolean_：是否对结构化输出和工具使用严格的 JSON schema 校验。默认值为 `true`。
+- **systemMessageMode** _'system' | 'developer' | 'remove'_：系统消息使用的角色。默认值为 `developer`。
+
+### 网络搜索
+
+推理模型可以通过 `meta.tools.webSearch` 工具，把回答建立在网络搜索结果之上：
+
+```ts
+import { meta } from '@ai-sdk/meta';
+import { generateText } from 'ai';
+
+const result = await generateText({
+  model: meta('muse-spark-1.3'),
+  prompt: 'What happened in San Francisco last week?',
+  tools: {
+    web_search: meta.tools.webSearch({
+      // optional configuration:
+      searchContextSize: 'medium',
+      userLocation: {
+        type: 'approximate',
+        city: 'San Francisco',
+        region: 'California',
+      },
+    }),
+  },
+});
+
+const sources = result.sources;
+```
+
+### 安全标识符
+
+Meta 建议为请求背后的终端用户提供稳定标识符，部分账号则必须有该标识符。没有标识符的请求会失败，并返回消息 `This request requires an end-user identifier`。语言模型请设置 `safetyIdentifier`，[图像模型](#图像模型选项)请设置 `user`：
+
+```ts
+import { meta, type MetaLanguageModelResponsesOptions } from '@ai-sdk/meta';
+import { generateText } from 'ai';
+
+const { text } = await generateText({
+  model: meta('muse-spark-1.3'),
+  prompt: 'Explain why the sky is blue in two sentences.',
+  providerOptions: {
+    meta: {
+      safetyIdentifier: 'user-1234', // for example a hash of your user ID
+    } satisfies MetaLanguageModelResponsesOptions,
+  },
+});
+```
+
+### 限制
+
+- **temperature** 和 **topP**：会被省略并给出不支持的警告。Meta 针对默认值对其模型做了调优。
+- **图像和 PDF URL**：Meta 会自行下载 URL，并遵循其来源站点的 `robots.txt`。当 Meta 无法下载某个 URL 时，请直接传入文件数据。
+- **音频和视频输入**：提供商不支持。
+
+### 从 `@ai-sdk/openai` 迁移
+
+Meta 模型也可以通过 `@ai-sdk/openai` 配合自定义 base URL 使用。把这类应用迁移到 `@ai-sdk/meta` 时：
+
+- 未设置 `providerOptions.meta` 时，`providerOptions.openai` 下的选项仍然生效。`forceReasoning` 不再需要。
+- 提供商元数据在 `providerMetadata.meta` 下返回。
+- 由 Meta 产生、且先前响应在 `providerMetadata.openai` 下返回的加密推理，仍会被传回给 Meta。来自其他提供商的推理会被跳过并给出警告。
+- 先前响应在 `providerMetadata.openai` 下返回的助手文本 `phase`，仍会被传回给 Meta。
+- 消息部件在 `providerOptions.openai` 下的其他选项（例如条目 ID 和工具调用的 `namespace`）不再使用。请在 `providerOptions.meta` 下设置它们。
+
+### 语言模型能力
+
+{/* model-capabilities:meta-language:start */}
+
+| 模型               | 图像输入  | 对象生成   | 工具使用   | 工具流式   | 推理      | 推理力度                               |
+| ------------------ | --------- | ---------- | ---------- | ---------- | --------- | -------------------------------------- |
+| `muse-wonder-1.0`  | <Check /> | <Check />  | <Check />  | <Check />  | <Check /> | minimal, low, medium, high, xhigh, max |
+| `muse-spark-1.3` | <Check />   | <Check />         | <Check />  | <Check />      | <Check /> | minimal, low, medium, high, xhigh, max |
+| `muse-spark-1.3-contributor` | <Check />   | <Check />         | <Check />  | <Check />      | <Check /> | minimal, low, medium, high, xhigh, max |
+| `muse-spark-1.2`             | <Check />   | <Check />         | <Check />  | <Check />      | <Check /> | minimal, low, medium, high, xhigh      |
+| `muse-spark-1.2-contributor` | <Check />   | <Check />         | <Check />  | <Check />      | <Check /> | minimal, low, medium, high, xhigh      |
+| `muse-spark-1.1`             | <Check />   | <Check />         | <Check />  | <Check />      | <Check /> | minimal, low, medium, high, xhigh      |
+| `muse-ember-1.1`             | <Check />   | <Check />         | <Check />  | <Check />      | <Check /> | minimal, low, medium, high, xhigh, max |
+| `muse-ember-1.0`             | <Check />   | <Check />         | <Check />  | <Check />      | <Check /> | minimal, low, medium, high, xhigh, max |
+
+{/* model-capabilities:meta-language:end */}
+
+## 图像模型
+
+使用 `meta.image()` 或 `meta.imageModel()` 创建 Muse Image 模型：
+
+```ts
+import { meta } from '@ai-sdk/meta';
+import { generateImage } from 'ai';
+
+const { image } = await generateImage({
+  model: meta.image('muse-image-1.0'),
+  prompt: 'A watercolor painting of a red fox in a snowy pine forest',
+  size: '1792x1024',
+});
+```
+
+`size` 设置图像的宽高比。Meta 会以其自身的分辨率生成图像，因此图像的实际尺寸可能与请求的 size 不同。Meta 生成的尺寸和文件类型会在 `providerMetadata.meta.images` 中以 `size` 和 `outputFormat` 返回。不支持 `aspectRatio` 和 `seed`。
+
+### 图像编辑
+
+通过 `prompt.images` 传入输入图像，即可编辑一张图像或合并多张图像：
+
+```ts
+import { meta } from '@ai-sdk/meta';
+import { generateImage } from 'ai';
+import { readFileSync } from 'node:fs';
+
+const { images } = await generateImage({
+  model: meta.image('muse-image-1.0'),
+  prompt: {
+    text: 'Add a small red wool hat on the head of the fox',
+    images: [readFileSync('./fox.png')],
+  },
+});
+```
+
+不支持蒙版（mask）。蒙版不会发送给 Meta，并且提供商会警告此次编辑将应用于整张图像。
+
+### 图像模型选项
+
+以下选项可在 `providerOptions.meta` 下使用，其类型为 `MetaImageModelOptions`。
+
+```ts
+import { meta, type MetaImageModelOptions } from '@ai-sdk/meta';
+import { generateImage } from 'ai';
+
+const { image } = await generateImage({
+  model: meta.image('muse-image-1.0'),
+  prompt: 'An infographic of the tallest mountains on each continent',
+  providerOptions: {
+    meta: {
+      outputFormat: 'png',
+      reasoningStrength: 'low',
+      toolEnablement: { enableWebSearch: false },
+    } satisfies MetaImageModelOptions,
+  },
+});
+```
+
+- **outputFormat** _'png' | 'jpeg' | 'webp'_：图像的文件类型。默认值为 `webp`。
+- **reasoningStrength** _'low' | 'high'_：模型对图像的打磨程度。`low` 在单次处理后就返回。默认值为 `high`。
+- **toolEnablement** _object_：Muse Image 可以在渲染前查找参考资料和事实信息。默认所有工具都可用，将某个工具设为 `false` 即可关闭：
+  - **enableImageSearch** _boolean_：在网络上搜索视觉参考。
+  - **enableWebSearch** _boolean_：在网络上搜索事实信息。
+  - **enableShell** _boolean_：运行代码来构建版式和图表。
+- **temperature** _number_：规划步骤的采样温度，取值介于 0 和 2 之间。它不会改变图像本身的采样方式。
+- **moderation** _'auto' | 'low'_：内容审核级别。仅受启用了该功能的模型支持。
+- **user** _string_：终端用户的稳定标识符，帮助 Meta 检测滥用行为。
+
+### 图像模型能力
+
+{/* model-capabilities:meta-image:start */}
+
+| 模型             | 尺寸                                                                       | 图像编辑   | 蒙版输入   | 每次调用最大图像数 |
+| ---------------- | -------------------------------------------------------------------------- | ---------- | ---------- | ------------------- |
+| `muse-image-1.0` | 设置宽高比的 `WxH` 字符串。输出分辨率是固定的。 | <Check />  | <Cross />  | 10                  |
+
+{/* model-capabilities:meta-image:end */}
+
+## 提供商选项参考
+
+以下选项定义由提供商目录自动生成。
+
+{/* model-capabilities:meta-provider-options:start */}
+
+| 操作      | 选项                   | 描述                                                                             |
+| --------- | ---------------------- | ------------------------------------------------------------------------------- |
+| language  | `include`              | 响应中额外包含的输出，例如已存储响应的加密推理。                                 |
+| language  | `instructions`         | 请求的开发者级指令。                                                             |
+| language  | `maxToolCalls`         | 内置工具调用的最大数量。                                                         |
+| language  | `metadata`             | 随响应一起存储的元数据。                                                         |
+| language  | `parallelToolCalls`    | 允许在单轮中进行多次工具调用。                                                   |
+| language  | `previousResponseId`   | 要继续的先前响应 ID。                                                           |
+| language  | `promptCacheKey`       | 将相似请求分组以提升缓存命中率。                                                 |
+| language  | `promptCacheRetention` | 提示词缓存的保留策略。                                                           |
+| language  | `reasoningEffort`      | 推理力度。推理无法禁用；`none` 会以 `minimal` 发送。                             |
+| language  | `reasoningSummary`     | 推理摘要级别。默认值为 `detailed`。                                              |
+| language  | `safetyIdentifier`     | 用于滥用检测的稳定终端用户标识符。                                               |
+| language  | `store`                | 存储响应以便后续取用。默认值为 `false`。                                         |
+| language  | `strictJsonSchema`     | 使用严格的 JSON schema 校验。                                                    |
+| language  | `systemMessageMode`    | 系统消息使用的角色。                                                             |
+| image     | `outputFormat`         | 生成图像的文件类型。                                                             |
+| image     | `reasoningStrength`    | 图像生成器对输出的打磨程度。                                                     |
+| image     | `moderation`           | 内容审核级别。                                                                   |
+| image     | `temperature`          | 规划步骤的采样温度。                                                             |
+| image     | `user`                 | 用于滥用检测的终端用户标识符。                                                   |
+| image     | `toolEnablement`       | 图像生成器在渲染前可以使用的工具。                                               |
+
+{/* model-capabilities:meta-provider-options:end */}

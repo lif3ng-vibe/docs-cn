@@ -6,7 +6,8 @@
 ### Path 2b: Supabase, create manually | ### 路径 2b：Supabase，手动创建 | 路径-2bsupabase手动创建
 ### Path 3: PGLite local | ### 路径 3：PGLite 本地 | 路径-3pglite-本地
 ### Path 4: Remote gbrain MCP (split-engine) | ### 路径 4：远程 gbrain MCP（双引擎拆分） | 路径-4远程-gbrain-mcp双引擎拆分
-## MCP registration for Claude Code | ## 为 Claude Code 注册 MCP | 为-claude-code-注册-mcp
+## MCP registration for Claude Code and Codex | ## 为 Claude Code 与 Codex 注册 MCP | 为-claude-code-与-codex-注册-mcp
+### Do you need to cut back on MCP servers? | ### 需要削减 MCP 服务器数量吗？ | 需要削减-mcp-服务器数量吗
 ## Per-remote trust policy (the triad) | ## 按远端的信任策略（三元组） | 按远端的信任策略三元组
 ## Keeping the brain current with `/sync-gbrain` | ## 用 `/sync-gbrain` 保持 brain 时新 | 用-sync-gbrain-保持-brain-时新
 ## Switching engines later | ## 之后切换引擎 | 之后切换引擎

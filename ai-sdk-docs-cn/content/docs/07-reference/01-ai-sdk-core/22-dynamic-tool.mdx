@@ -224,7 +224,7 @@ const result = await generateText({
     switch (part.type) {
       case 'dynamic-tool':
         return (
-          <div>
+          <div key={part.toolCallId}>
             <h4>Tool: {part.toolName}</h4>
             <pre>{JSON.stringify(part.input, null, 2)}</pre>
           </div>

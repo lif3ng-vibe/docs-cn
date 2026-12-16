@@ -91,6 +91,20 @@ export function Chat({
 
 启用 `resume` 后，`useChat` Hook 会在挂载时向 `/api/chat/[id]/stream` 发起 `GET` 请求，以检查并恢复任何活跃流。
 
+该 Hook 还会在页面从后台重新变为可见时重新连接（例如切换浏览器标签页之后，或从移动应用返回时）。此行为仅在流因网络断开而被中断时发生。正常运行的流和其他错误不会被触碰。
+
+`DefaultChatTransport` 默认把恢复的流视为完整重放（full replay），下方基于 `resumable-stream` 的配置返回的正是这种流。在收到第一个 `start` 块时，客户端会重置被中断的响应，并从重放内容重建它。这可以避免网络断开后出现重复的文本、推理和步骤部分。
+
+如果你的恢复端点只发送剩余的块，请设置 `resumeStreamIsReplay: false`。这样即使续传包含带有相同消息 ID 的 `start` 块，被中断的响应也会被保留：
+
+```ts
+const transport = new DefaultChatTransport({
+  resumeStreamIsReplay: false,
+});
+```
+
+当续传省略 `start` 块时，无论采用哪种设置，客户端都会保留其被中断的流式状态。继续进行中的文本或推理部分需要同一个聊天实例；页面重新加载不会保留该流式状态，因此在页面重新加载场景请使用完整重放。
+
 默认传输会把聊天 ID 作为单个路径段进行 URL 编码。等于
 `.` 或 `..` 的 ID 会被 `InvalidArgumentError` 拒绝，因为 URL 解析器
 会将它们解释为路径穿越段。
@@ -218,7 +232,7 @@ export async function GET(
 
 1. **流创建**：当你发送新消息时，POST 处理器使用 `streamText` 生成响应。`consumeSseStream` 回调创建一个带唯一 ID 的可恢复流，并通过 `resumable-stream` 包将其存入 Redis
 2. **流跟踪**：你的持久化层把 `activeStreamId` 保存到聊天数据中
-3. **客户端重连**：当客户端重连（页面重新加载）时，`resume` 选项触发对 `/api/chat/[id]/stream` 的 GET 请求
+3. **客户端重连**：当客户端重连（页面重新加载，或网络断开后回到转入后台的页面）时，`resume` 选项触发对 `/api/chat/[id]/stream` 的 GET 请求
 4. **流恢复**：GET 处理器检查 `activeStreamId` 并使用 `resumeExistingStream` 重连。若不存在活跃流，则返回 204（无内容）响应
 5. **完成清理**：当流结束时，`onEnd` 回调将 `activeStreamId` 置为 `null` 以清除它
 

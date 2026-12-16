@@ -380,6 +380,7 @@ export const yourLogMiddleware: LanguageModelV4Middleware = {
 ### 缓存
 
 此示例展示如何为语言模型调用生成的文本构建一个简单的缓存。
+缓存键包含提供商、模型 ID 和调用参数，因此响应只会在同一模型与同一请求下复用。
 
 ```ts
 import type { LanguageModelV4Middleware } from '@ai-sdk/provider';
@@ -389,8 +390,12 @@ const cache = new Map<string, any>();
 export const yourCacheMiddleware: LanguageModelV4Middleware = {
   specificationVersion: 'v4',
 
-  wrapGenerate: async ({ doGenerate, params }) => {
-    const cacheKey = JSON.stringify(params);
+  wrapGenerate: async ({ doGenerate, params, model }) => {
+    const cacheKey = JSON.stringify({
+      provider: model.provider,
+      modelId: model.modelId,
+      params,
+    });
 
     if (cache.has(cacheKey)) {
       return cache.get(cacheKey);

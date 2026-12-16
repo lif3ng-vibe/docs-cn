@@ -1,0 +1,30 @@
+---
+title: AI_ExtractionUnsupportedFieldTypeError
+description: 识别提取（extraction）模型不支持的字段类型。
+---
+
+# AI_ExtractionUnsupportedFieldTypeError
+
+此实验性（experimental）错误用于标识类型不被提取模型支持的字段。它以 `Experimental_ExtractionUnsupportedFieldTypeError` 的名称从 `ai` 与 `@ai-sdk/provider` 导出。
+
+当字段类型不在模型的 `supportedFieldTypes` 中时，`experimental_extract` 会在发出任何提供商请求之前抛出此错误。AI Gateway 提取模型各自支持的字段类型因模型而异，因此它们会在请求之后、网关拒绝该字段时抛出此错误。
+
+## 属性
+
+- `fieldId`：不受支持字段的 ID。
+- `fieldType`：所请求的字段类型。
+- `provider`：提取模型的提供商。
+- `modelId`：提取模型 ID。
+- `message`：对不受支持字段与模型的描述。提供商可以提供自定义消息。
+
+## 排查此错误
+
+使用基于标记的 `isInstance` 检查，它可跨包副本工作：
+
+```typescript
+import { Experimental_ExtractionUnsupportedFieldTypeError as ExtractionUnsupportedFieldTypeError } from 'ai';
+
+if (ExtractionUnsupportedFieldTypeError.isInstance(error)) {
+  console.log(error.fieldId, error.fieldType, error.modelId);
+}
+```

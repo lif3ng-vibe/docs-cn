@@ -92,8 +92,10 @@ const harness = createCodex({
 - `webSearch`：允许实时网络搜索。
 - `port`：覆盖桥接端口。
 - `startupTimeoutMs`：等待桥接启动的最长时间。
+- `hostDisconnectTimeoutMs`：当宿主断开连接且在此毫秒数内没有宿主重新连接时，中止运行中的回合。挂起的回合不会被中止。未设置时，宿主断开连接后回合仍会在沙箱中继续运行——即使宿主进程已经彻底消失——直到回合完成或沙箱停止。
+- `keepAliveMs`：WebSocket ping 间隔（毫秒），默认为 `20_000`。用于让静默的桥接连接保持存活。两次 ping 未得到响应后，套接字会被终止，并转由配置的重连策略接管。设为 `0` 可禁用。不支持 ping 的套接字不受影响。
 - `reconnect`：已建立的桥接 WebSocket 连接断开后的重连时机。`maxElapsedMs` 控制总重试窗口（包括建立连接与退避延迟），默认为 30 秒。`initialDelayMs` 默认为 50 毫秒，`maxDelayMs` 默认为 2 秒。这些重试采用指数退避，与 `startupTimeoutMs` 相互独立。当沙箱、桥接进程或桥接端点永久不可用时，重试无法恢复。
-- `mintBridgeToken`：同步函数，接收沙箱 id 并返回桥接身份验证令牌。默认情况下，适配器会生成随机的 32 字节令牌。自定义实现必须返回足够保密的令牌。
+- `mintBridgeToken`：已弃用且会被忽略。传入它会记录一条警告。适配器会为每个桥接生成密钥对，只把公钥传入沙箱，并将私钥保存在宿主侧的恢复状态中。
 
 ## 内置工具过滤
 
@@ -102,9 +104,15 @@ Codex 针对 `bash`、`webSearch`、`apply_patch` 与 `view_image` 支持 `activ
 ```ts
 const agent = new HarnessAgent({
   harness: createCodex(),
-  sandbox: createVercelSandbox({ runtime: 'node24', ports: [4000] }),
   inactiveTools: ['apply_patch'],
 });
+
+const sandboxSession = await createVercelNetworkSandboxSession({
+  runtime: 'node24',
+  ports: [4000],
+  template: await agent.getSandboxTemplate(),
+});
+const session = await agent.createSession({ sandboxSession });
 ```
 
 ## 结构化输出
@@ -180,6 +188,8 @@ Codex 文件变更也可能以动态 `fileChange` 工具部件的形式出现，
 Codex 目前不支持内置工具审批请求。此适配器请使用 `permissionMode: 'allow-all'`。宿主执行的 AI SDK 工具审批仍然有效。
 
 当 app-server 必须冷恢复（cold-resume）某个线程时，Codex 不会为 `apply_patch` 与 `view_image` 提供原始事件，因此这些工具调用及其结果无法在该恢复的线程上呈现。
+
+Codex app-server 无法禁用加载仓库自带的配置（例如 `.codex/config.toml`）。仓库钩子在执行前仍需逐个单独授信，因此这是一个可接受的限制。
 
 ## 相关内容
 

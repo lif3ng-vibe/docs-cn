@@ -44,6 +44,13 @@ const { embeddings } = await embedMany({
       description: '要生成嵌入的值。',
     },
     {
+      name: 'dimensions',
+      type: 'number',
+      isOptional: true,
+      description:
+        '请求的输出嵌入维度。必须为正整数。该值会透传给模型；需要提供商（provider）实现提供支持。提供商映射将另行陆续添加。在您的提供商支持该设置之前，请使用 providerOptions。',
+    },
+    {
       name: 'maxRetries',
       type: 'number',
       isOptional: true,
@@ -168,6 +175,12 @@ const { embeddings } = await embedMany({
               name: 'value',
               type: 'string | Array<string>',
               description: '正在生成嵌入的值（embedMany 为字符串数组）。',
+            },
+            {
+              name: 'dimensions',
+              type: 'number',
+              isOptional: true,
+              description: '请求的输出嵌入维度（若已指定）。',
             },
             {
               name: 'maxRetries',

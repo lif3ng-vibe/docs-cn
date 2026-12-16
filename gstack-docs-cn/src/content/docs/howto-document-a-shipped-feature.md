@@ -3,15 +3,15 @@ title: "如何在功能发布前为其撰写文档"
 ---
 
 
-这是合并前的文档工作流：功能已经实现，你要审计文档覆盖情况并补齐缺口。`/ship` 在发布前本来就会运行相应的文档审计；可在已提交的功能分支上单独运行 `/document-release` 重新审视，再用 `/document-generate` 补齐缺失的页面。
+这是合并前的文档工作流：功能已经实现，你要审计文档覆盖情况并补齐缺口。`/gstack-ship` 在发布前本来就会运行相应的文档审计；可在已提交的功能分支上单独运行 `/document-release` 重新审视，再用 `/document-generate` 补齐缺失的页面。
 
 ## 前置条件
 
-- 已安装 gstack（`./setup` 已完成；用 `which gstack` 验证，或在 Claude Code 中输入 `/` 并看到技能列表）
+- 已安装 gstack，并启用单独的 `/document-release`（`release` 包）与 `/document-generate`（`dev-tools` 包）（`/gstack-ship` 在默认 Core-10 安装之内，这两个则是选择加入的）：运行 `~/.claude/skills/gstack/setup --add-include document-release,document-generate`（或者用 `--pack release,dev-tools` 设置你的激活包列表）
 - 已检出已提交的功能分支，尚未合并
 - 可选：已有 GitHub 或 GitLab PR 时，单独运行的 `/document-release` 可把覆盖图（coverage map）写入 PR 描述
 
-审计不需要 PR。`/ship` 会在创建或更新 PR 之前运行审计；没有 PR 时单独调用则跳过 PR 描述的更新。
+审计不需要 PR。`/gstack-ship` 会在创建或更新 PR 之前运行审计；没有 PR 时单独调用则跳过 PR 描述的更新。
 
 ## 步骤
 
@@ -81,7 +81,7 @@ Coverage map:
 3. `docs/` 下每个生成的文档文件都能正常打开，并与同级页面互链（参考 → 操作指南 → 教程 → 解释）。
 4. 运行 `grep -rE '\]\([^)]*\.md\)' docs/`，确认没有链接指向不存在的文件。
 
-这些检查完成文档这一环节，所有延后的缺口都有记录。它们不能替代 `/ship` 的代码评审、测试或最终验证。
+这些检查完成文档这一环节，所有延后的缺口都有记录。它们不能替代 `/gstack-ship` 的代码评审、测试或最终验证。
 
 ## 故障排查
 
@@ -95,7 +95,7 @@ Coverage map:
 教程应在 3 步以内到达可运行的结果。重新运行该技能并要求压缩，或者手工编辑。第 8 步的质量自查能抓住其中一部分，但不是全部。
 
 **想为功能写文档，但还没有 PR。**
-在已提交的功能分支上单独运行 `/document-release`；它可以在没有 PR 的情况下审计，并跳过 PR 描述的更新。或者运行 `/ship`，它会在发布前纳入这次审计。
+在已提交的功能分支上单独运行 `/document-release`；它可以在没有 PR 的情况下审计，并跳过 PR 描述的更新。或者运行 `/gstack-ship`，它会在发布前纳入这次审计。
 
 **生成的参考文档里出现了凭空捏造的 API 签名。**
 请提一个 bug。该技能的第 1 步考古本应通读实现文件而不只看签名，正是为了防止这种情况。请附上生成的文本和实际代码，以便我们追溯考古环节为何漏掉了它。
