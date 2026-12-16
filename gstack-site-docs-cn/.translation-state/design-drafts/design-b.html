@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方向 B · 评测学报 — gstack 中文文档</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF8F3;       /* 学术纸白 */
+  --ink:#211C14;
+  --ink-2:#3D372C;
+  --muted:#6E6555;
+  --red:#8B2A1F;          /* 学报深红 */
+  --rule:#211C14;
+  --hair:#D9D2C2;
+  --code-bg:#F1EDE2;
+  --serif:"Spectral","Noto Serif CJK SC","Noto Serif SC",serif;
+  --mono:"Fragment Mono",ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16.5px;line-height:1.85}
+a{color:inherit}
+.sheet{max-width:1280px;margin:0 auto}
+/* ── 刊头：学报名称条 ───────────────────────── */
+.masthead{border-bottom:3px double var(--rule);padding:26px 48px 0;text-align:center}
+.masthead .over{font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--muted)}
+.masthead h1{font-size:34px;font-weight:700;letter-spacing:.04em;margin:6px 0 2px}
+.masthead h1 span{color:var(--red)}
+.masthead .sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+.masthead .sub i{font-family:var(--mono);font-style:normal;font-size:12px}
+/* ── 顶部栏目 tabs（学报栏目）────────────────── */
+.tabs{display:flex;justify-content:center;gap:0;border-bottom:1px solid var(--rule)}
+.tabs a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink-2);padding:12px 20px;letter-spacing:.04em;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:var(--red);border-bottom-color:var(--red)}
+.tabs a:hover{color:var(--red)}
+/* ── 版心：正文栏 + 右边注 ─────────────────── */
+.journal{display:grid;grid-template-columns:minmax(0,1fr) 216px;max-width:1080px;margin:0 auto;padding:0 48px;gap:0}
+.main{min-width:0;padding:38px 44px 60px 0;border-right:1px solid var(--hair)}
+.sidenotes{padding:38px 0 60px 24px;font-size:12px;line-height:1.7;color:var(--ink-2)}
+/* ── 首页 hero：标题 + 摘要 ─────────────────── */
+.hero{text-align:center;padding-top:8px}
+.hero .kick{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--red)}
+.hero h2{font-size:40px;line-height:1.3;font-weight:700;letter-spacing:-.01em;margin-top:10px}
+.hero .lede{margin:20px auto 0;max-width:62ch;font-size:16.5px;color:var(--ink-2);text-align:left}
+.hero .lede b{color:var(--ink)}
+.abstract{margin:26px auto 0;max-width:62ch;text-align:left;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);padding:16px 2px}
+.abstract .at{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--red);margin-bottom:8px}
+.abstract p{font-size:14px;color:var(--ink-2);line-height:1.8}
+.abstract p + p{margin-top:8px}
+/* ── 三线表（booktabs）─────────────────────── */
+table.bt{width:100%;border-collapse:collapse;margin-top:20px;font-size:13.5px;line-height:1.6}
+table.bt caption{caption-side:top;text-align:left;font-size:13px;font-weight:600;color:var(--ink);padding-bottom:8px}
+table.bt caption i{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--muted);font-weight:400;margin-left:8px}
+table.bt thead tr{border-top:2.5px solid var(--rule);border-bottom:1.5px solid var(--rule)}
+table.bt th{text-align:left;font-weight:700;font-size:12.5px;padding:8px 10px;letter-spacing:.02em}
+table.bt tbody tr:last-child td{border-bottom:2.5px solid var(--rule)}
+table.bt td{padding:8px 10px;color:var(--ink-2);vertical-align:top}
+table.bt td.mono{font-family:var(--mono);font-size:12.5px;color:var(--ink);white-space:nowrap}
+table.bt td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+table.bt .win{color:var(--red);font-weight:700}
+/* ── 节首：栏目题 + 小号出处行 ───────────────── */
+.sec-open{margin-top:52px;text-align:center}
+.sec-open .cr{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--red)}
+.sec-open h2{font-size:26px;font-weight:700;margin-top:6px}
+.sec-open .src{font-size:12.5px;color:var(--muted);margin-top:4px}
+.journal p{max-width:64ch;margin-top:16px;color:var(--ink-2)}
+.journal p b{color:var(--ink)}
+sup.fn{font-family:var(--mono);font-size:10px;color:var(--red)}
+/* ── 引文块 ─────────────────────────────── */
+.pull{margin:26px auto 0;max-width:60ch;text-align:left;border-left:none;padding:0 0 0 26px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:18px 0 18px 26px;position:relative}
+.pull::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
+.pull p{font-size:15.5px;font-style:italic;color:var(--ink);margin:0;max-width:100%}
+.pull .cite{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:10px;font-style:normal}
+/* ── 代码块 ─────────────────────────────── */
+pre.code{background:var(--code-bg);border:1px solid var(--hair);margin-top:16px;padding:14px 18px;font-family:var(--mono);font-size:13px;line-height:1.7;overflow-x:auto;color:var(--ink)}
+pre.code .pr{color:var(--red);font-weight:700}
+pre.code .c{color:var(--muted)}
+/* ── 边注（sidenotes）─────────────────────── */
+.sidenotes .sn{margin-top:20px;padding-top:10px;border-top:1px solid var(--hair)}
+.sidenotes .sn:first-child{margin-top:0;border-top:none;padding-top:0}
+.sidenotes .no{font-family:var(--mono);font-size:10.5px;color:var(--red)}
+.sidenotes p{margin-top:3px}
+.sidenotes .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--muted);display:block;margin-top:10px}
+/* ── 上下页 ─────────────────────────────── */
+.pager{display:flex;justify-content:space-between;margin-top:46px;border-top:1px solid var(--rule);padding-top:16px}
+.pager a{text-decoration:none;font-size:14px}
+.pager .dir{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted);display:block}
+.pager .ttl{color:var(--red);font-weight:600;margin-top:2px}
+.pager a.r{text-align:right}
+/* ── 页脚 ─────────────────────────────── */
+.footer{border-top:3px double var(--rule);text-align:center;padding:18px 0 22px;font-size:12.5px;color:var(--muted)}
+.footer b{color:var(--ink)}
+/* ── 视图接缝 ─────────────────────────────── */
+.seam{display:flex;align-items:center;gap:14px;padding:10px 48px;background:#211C14;color:#A99F8C;font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+.seam::before,.seam::after{content:"";flex:1;height:1px;background:#4A4436}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ══════════ 视图 1：文档站首页 ══════════ -->
+  <header class="masthead">
+    <div class="over">非官方中文镜像 · UNOFFICIAL TRANSLATION</div>
+    <h1>gstack <span>中文文档</span></h1>
+    <div class="sub">卷 1 · 期 14 · <i>2026 年 12 月</i> · 源 garrytan/gstack</div>
+    <nav class="tabs">
+      <a class="on">首页</a><a>开始</a><a>核心指南</a><a>浏览器与 QA</a><a>GBrain 持久记忆</a><a>实战指南</a><a>参考</a><a>每周动态</a><a>评测报告</a><a>项目内幕</a>
+    </nav>
+  </header>
+
+  <div class="journal">
+    <main class="main">
+      <section class="hero">
+        <div class="kick">GSTACK — 一支 slash command 编队</div>
+        <h2>发布你信得过的<br>agent 写的代码</h2>
+        <p class="lede">评审能揪出阻塞性 bug，守卫能拦下破坏性命令，PR 自带证据。gstack 在公开场合与不带它运行的同一个模型正面比试，<b>并删掉输掉的技能</b>。在 Claude Code、Codex CLI（<code>$</code> 提及）和其他编码 agent 里，gstack 给你一套 slash command 角色：<b>/office-hours</b> 会质疑你的想法，<b>/review</b> 揪出你 diff 里的生产环境 bug，<b>/qa</b> 在真实浏览器里测试，<b>/gstack-ship</b> 跑评审面板、跑测试并打开 PR。<sup class="fn">1</sup></p>
+        <div class="abstract">
+          <div class="at">摘要 · ABSTRACT</div>
+          <p>用 /review 从任意本地 diff 起步，准备好开 PR 时再跑 /gstack-ship。免费、MIT 许可，由 Y Combinator 总裁兼 CEO Garry Tan 为日常使用而造。</p>
+          <p><b>注意事项：</b>本文所引全部结果测于 2026 年 11 月，早于 12 月 2 日的 Core-10 与精简前言默认值（v1.106.4.0）；这些默认值尚未重测。<sup class="fn">2</sup></p>
+        </div>
+      </section>
+
+      <div class="sec-open"><div class="cr">SECTION 1 · 实测</div><h2>记分牌</h2><div class="src">数据与注意事项见 gstack-evals 仓库，每份评测计划与结果均可翻阅</div></div>
+      <table class="bt">
+        <caption>表 1 · 评测汇总<i>（测于 2026 年 11 月；预注册）</i></caption>
+        <thead><tr><th>技能</th><th>任务与样本</th><th style="text-align:right">gstack</th><th style="text-align:right">对照</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">/gstack-ship</td><td>评审面板抓住植入 bug（Claude Opus 5.5，30 个 PR × 3 次，每臂 90 次）</td><td class="num win">78.9%</td><td class="num">朴素通读 42.2%</td></tr>
+          <tr><td class="mono">守卫</td><td>拦下破坏性命令（254,322 条 Bash 命令重放）</td><td class="num win">98.1%</td><td class="num">询问/拦截 0.39%</td></tr>
+          <tr><td class="mono">/review</td><td>标出已知阻塞性 bug（42 个 bug × 2 次，84 次机会）</td><td class="num win">26.2%</td><td class="num">朴素 Opus 5.5 3.6%</td></tr>
+          <tr><td class="mono">Capy 编队</td><td>14 天合并 PR 数（2026-10-15 起， Captain 接管）</td><td class="num win">197</td><td class="num">此前 14 天 65</td></tr>
+          <tr><td class="mono">/investigate</td><td>受控评测无可测量收益</td><td class="num">已删除</td><td class="num">—</td></tr>
+          <tr><td class="mono">/cso</td><td>朴素提示点名更多真实安全通告</td><td class="num">已删除</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+
+      <div class="pull">
+        <p>“I don’t think I’ve typed like a line of code probably since December, basically, which is an extremely large change.”（我想从去年 12 月起我大概一行代码都没敲过了，这是个极大的变化。）</p>
+        <div class="cite">— Andrej Karpathy，No Priors 播客，2026 年 3 月 <sup class="fn">3</sup></div>
+      </div>
+
+      <div class="sec-open"><div class="cr">SECTION 2 · 入口</div><h2>从四个技能开始</h2></div>
+      <table class="bt">
+        <caption>表 2 · 四个入口技能<i>（先在已有 diff 上试 /review，再跑 /gstack-ship）</i></caption>
+        <thead><tr><th>技能</th><th>它做什么</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">/review</td><td>已有 diff 的起点。读你的改动，找出那些能通过 CI 却会在生产环境出事的 bug，顺手修掉显而易见的那些，其余的来问你。</td></tr>
+          <tr><td class="mono">/gstack-ship</td><td>跑测试、多评审者面板（配置了第二个模型就包含它）和文档检查，然后打开一个 PR，正文里展示检查了什么。</td></tr>
+          <tr><td class="mono">/qa</td><td>测试你的站点、API、CLI、定时任务或 webhook。复现 bug，修掉根因，能加回归测试的地方就加，并在提交前重新验证。</td></tr>
+          <tr><td class="mono">/office-hours</td><td>新想法的起点。在你写代码之前质疑你的问题框定（framing），并写出一份供其他技能读取的设计文档。</td></tr>
+        </tbody>
+      </table>
+      <pre class="code"><span class="pr">$</span> Install gstack from https://github.com/garrytan/gstack
+<span class="pr">$</span> /review      <span class="c"># 不推送，直接评审你的本地 diff</span>
+<span class="pr">$</span> /gstack-ship <span class="c"># 跑测试与评审面板，打开 PR</span></pre>
+    </main>
+
+    <aside class="sidenotes">
+      <div class="sn"><span class="no">注 1</span><p>全部技能都是 slash command、全部是 Markdown、全部免费。开源软件工厂。</p></div>
+      <div class="sn"><span class="no">注 2</span><p>预注册的主测试（2026-11-22）比的是面板对两次朴素通读加第二模型评审者——两个模型都没达到“不更差”门槛。</p></div>
+      <div class="sn"><span class="no">注 3</span><p>Karpathy 四种失败模式各对应一个工作流步骤：/office-hours 把假设逼到明面上，/review 标出顺手乱改。</p></div>
+      <span class="lbl">延伸阅读</span>
+      <div class="sn"><p><a>剔除清单 → /cut-skills/</a><br><a>记分卡 → gstack-evals</a><br><a>一个人的编队如何 14 天合并 197 个 PR → /capy/</a></p></div>
+      <span class="lbl">刊记</span>
+      <div class="sn"><p>许可 MIT · 永远免费。本站为非官方翻译，与源仓库并行对照。</p></div>
+    </aside>
+  </div>
+
+  <footer class="footer"><b>gstack 中文文档</b> · 卷 1 · 期 14 · MIT License · 非官方翻译</footer>
+
+  <!-- ══════════ 视图接缝 ══════════ -->
+  <div class="seam">同一方向 · 第二视图：文档页 /install/</div>
+
+  <!-- ══════════ 视图 2：文档页 ══════════ -->
+  <header class="masthead" style="padding-bottom:0">
+    <div class="sub" style="margin:14px 0 10px;font-size:12px"><i>gstack 中文文档 · 卷 1</i> · 你在：开始 / 安装细节</div>
+    <nav class="tabs">
+      <a>首页</a><a class="on">开始</a><a>核心指南</a><a>浏览器与 QA</a><a>GBrain 持久记忆</a><a>实战指南</a><a>参考</a><a>每周动态</a><a>评测报告</a><a>项目内幕</a>
+    </nav>
+  </header>
+
+  <div class="journal">
+    <main class="main">
+      <div class="sec-open" style="margin-top:40px"><div class="cr">SECTION 1.2 · 开始</div><h2>安装细节</h2><div class="src">README 用一句平实的英文安装提示开头，本页放的是完整参考</div></div>
+      <p>本页涵盖：让 agent 替你安装、Capy / Claude Code / Codex CLI 的手动 shell 命令、Core-10 默认安装与选择加入的技能包、你会拿到哪些更新、setup 需要什么和要多久、团队模式、setup 注册的 hooks，以及出问题时怎么办。<sup class="fn">4</sup></p>
+
+      <div class="sec-open"><div class="cr">§ 1.2.1</div><h2>让 agent 替你安装</h2></div>
+      <p>打开 Capy、Claude Code 或 Codex CLI，说：</p>
+      <pre class="code">Install gstack from https://github.com/garrytan/gstack</pre>
+      <p>你的 agent 会从 README.md 读到安装配方，并为你的宿主运行对应的安装器：Capy 跑一次性的 Drive + 机器引导器；Claude Code clone 到 <code>~/.claude/skills/gstack</code> 并运行 <code>./setup</code>；Codex CLI 则 <code>./setup --host codex</code>，用 <code>$</code> 提及调用技能。<sup class="fn">5</sup></p>
+      <pre class="code"><span class="pr">$</span> git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack \
+<span class="pr">&amp;&amp;</span> cd ~/.claude/skills/gstack <span class="pr">&amp;&amp;</span> ./setup</pre>
+
+      <div class="sec-open"><div class="cr">§ 1.2.2</div><h2>技能包</h2></div>
+      <p>裸跑 <b>./setup</b> 安装 <b>Core-10</b> 包外加始终启用的 /gstack-upgrade 更新器（共 11 个技能），让启动上下文小而聚焦。其余 53 个专门技能留在仓库里，只有你选择加入时才安装：</p>
+      <table class="bt">
+        <caption>表 3 · 技能包一览<i>（packs/skill-packs.json，共 64 个叶子技能）</i></caption>
+        <thead><tr><th>包</th><th style="text-align:right">技能数</th><th>带来什么</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">core（默认）</td><td class="num">10</td><td>核心工程循环：office-hours、autoplan、review、qa、ship、careful、freeze、unfreeze</td></tr>
+          <tr><td class="mono">design</td><td class="num">7</td><td>design-consultation、design-html、design-motion、design-review、design-taste、plan-design-review</td></tr>
+          <tr><td class="mono">browser</td><td class="num">6</td><td>browse、open-gstack-browser、pair-agent、scrape、setup-browser-cookies、skillify</td></tr>
+          <tr><td class="mono">release</td><td class="num">8</td><td>build-check、canary、document-release、land-and-deploy、landing-report、modernize、setup-deploy</td></tr>
+          <tr><td class="mono">ops</td><td class="num">11</td><td>benchmark、captain、context-save、eval-plan、health、learn、retro、runaway-stopper</td></tr>
+          <tr><td class="mono">dev-tools</td><td class="num">15</td><td>claude-code、codex、devex-review、diagram、guard、make-pdf、plan-tune、spec、test-audit、write-skill</td></tr>
+          <tr><td class="mono">full</td><td class="num">63</td><td>core 加上每一个选择加入的包（宿主受限技能在独立宿主上会跳过）</td></tr>
+        </tbody>
+      </table>
+      <pre class="code"><span class="pr">$</span> ~/.claude/skills/gstack/setup --pack design,browser  <span class="c"># 设置选择加入包列表</span>
+<span class="pr">$</span> ~/.claude/skills/gstack/setup --pack full            <span class="c"># 启用注册表里的每一个包</span></pre>
+
+      <div class="pager">
+        <a><span class="dir">← 上一篇</span><span class="ttl">为什么是 gstack</span></a>
+        <a class="r"><span class="dir">下一篇 →</span><span class="ttl">Claude Code 插件</span></a>
+      </div>
+    </main>
+
+    <aside class="sidenotes">
+      <div class="sn"><span class="no">注 4</span><p>本页组织沿用源仓库 docs/install.md 的节次，标题与源站一致，便于两站对照。</p></div>
+      <div class="sn"><span class="no">注 5</span><p>非交互 shell 里如果 Bun 缺失或低于 1.3.3，请传 --yes。</p></div>
+      <span class="lbl">本节目录</span>
+      <div class="sn"><p>§1.2.1 让 agent 替你安装<br>§1.2.2 技能包<br>§1.2.3 你会拿到哪些更新<br>§1.2.4 setup 要花多久<br>§1.2.5 团队模式<br>§1.2.6 注册的 hooks</p></div>
+      <span class="lbl">要求</span>
+      <div class="sn"><p>Git · Bun v1.4.2+ · Windows 上另需 Node.js。macOS 推荐 Aside 浏览器。</p></div>
+    </aside>
+  </div>
+  <footer class="footer"><b>gstack 中文文档</b> · 开始 / 安装细节 · 源 docs/install.md · 非官方翻译</footer>
+</div>
+</body>
+</html>

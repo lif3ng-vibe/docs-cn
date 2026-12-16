@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方向 A · 工程操作手册 — gstack 中文文档</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F4F4;        /* 冷调工程纸白 */
+  --panel:#FFFFFF;
+  --ink:#191C1B;
+  --ink-2:#3C4543;
+  --muted:#57615E;
+  --line:#C9D1CF;
+  --rule:#191C1B;
+  --accent:#C24A0C;        /* 信号橙（大字号使用，白字可承载） */
+  --accent-deep:#9A3A08;
+  --code-bg:#E7ECEB;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --sans:"Archivo","Noto Sans CJK SC","Noto Sans SC",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75}
+a{color:inherit}
+.sheet{max-width:1280px;margin:0 auto}
+/* ── 手册报头：封面条 ───────────────────────── */
+.masthead{border-top:6px solid var(--rule);border-bottom:2px solid var(--rule);background:var(--panel)}
+.masthead-in{display:flex;align-items:stretch;gap:0}
+.brand{display:flex;align-items:center;gap:14px;padding:18px 28px;border-right:1px solid var(--line)}
+.brand-mark{width:34px;height:34px;background:var(--rule);display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;letter-spacing:.5px}
+.brand-name{font-weight:800;font-size:20px;letter-spacing:-.01em}
+.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.14em;margin-top:1px}
+.doc-meta{margin-left:auto;display:flex;align-items:center;padding:0 28px;border-left:1px solid var(--line);gap:26px}
+.doc-meta div{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);letter-spacing:.02em}
+.doc-meta b{display:block;color:var(--muted);font-weight:500;font-size:10px;letter-spacing:.16em;margin-bottom:3px}
+.doc-meta .ver{color:var(--accent-deep);font-weight:700}
+.crumb-nav{display:flex;gap:0;border-bottom:1px solid var(--line);background:var(--panel)}
+.crumb-nav a{font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;padding:11px 18px;border-right:1px solid var(--line);letter-spacing:.02em}
+.crumb-nav a.on{background:var(--rule);color:#fff}
+.crumb-nav a:hover{color:var(--accent-deep)}
+/* ── 三栏手册版心：目录 | 正文 | 页边注 ─────────── */
+.manual{display:grid;grid-template-columns:232px minmax(0,1fr) 196px;gap:0;align-items:start}
+.rail{border-right:1px solid var(--line);padding:26px 0 40px;position:sticky;top:0;max-height:100vh;overflow:auto;background:var(--paper)}
+.rail-cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--muted);padding:0 24px 10px}
+.rail-group{padding:10px 24px 2px;font-weight:700;font-size:12.5px;color:var(--ink);display:flex;gap:8px;align-items:baseline}
+.rail-group .no{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:700}
+.rail a{display:block;text-decoration:none;font-size:13px;color:var(--ink-2);padding:4.5px 24px 4.5px 44px;line-height:1.45}
+.rail a:hover{color:var(--accent-deep)}
+.rail a.cur{background:var(--panel);box-shadow:inset 3px 0 0 var(--accent);color:var(--ink);font-weight:700}
+.body-col{padding:34px 40px 56px;min-width:0}
+.margin-col{border-left:1px solid var(--line);padding:34px 20px 56px;background:var(--panel);font-size:12px;line-height:1.6;color:var(--ink-2)}
+/* ── 首页 hero ─────────────────────────────── */
+.hero{grid-column:1/-1;display:grid;grid-template-columns:232px minmax(0,1fr) 196px;align-items:stretch}
+.hero-main{border-right:1px solid var(--line);padding:40px 40px 30px}
+.hero h1{font-size:44px;line-height:1.22;font-weight:800;letter-spacing:-.02em;max-width:20ch}
+.hero h1 em{font-style:normal;color:var(--accent-deep)}
+.hero .lede{margin-top:18px;font-size:17px;line-height:1.8;color:var(--ink-2);max-width:62ch}
+.hero .lede b{color:var(--ink)}
+.hero-cta{margin-top:26px;display:flex;gap:14px;align-items:center}
+.btn{font-family:var(--mono);font-size:13.5px;font-weight:700;text-decoration:none;padding:12px 20px;background:var(--rule);color:#fff;display:inline-flex;gap:10px;align-items:center}
+.btn .p{color:var(--accent);font-weight:500}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--rule)}
+.hero-side{padding:40px 20px 30px}
+.hero-side .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--muted)}
+.hero-side .big{font-size:30px;font-weight:800;color:var(--accent-deep);letter-spacing:-.01em;margin-top:4px}
+.hero-side .cap{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.hero-side + hr{border:none;border-top:1px solid var(--line)}
+.stat-stack{margin-top:22px;display:grid;gap:14px}
+.stat{border-top:2px solid var(--rule);padding-top:8px}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--ink)}
+.stat .n i{font-style:normal;color:var(--accent-deep)}
+.stat p{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+/* ── 节首 opener：§编号 + 双规线 ─────────────── */
+.sec-open{display:flex;align-items:baseline;gap:16px;border-top:3px solid var(--rule);padding-top:14px;margin-top:46px}
+.sec-open .no{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--accent-deep)}
+.sec-open h2{font-size:23px;font-weight:800;letter-spacing:-.01em}
+.sec-open .xref{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.body-col p{max-width:68ch;margin-top:14px;color:var(--ink-2)}
+.body-col p b{color:var(--ink)}
+/* ── 规格表：手册性能表 ─────────────────────── */
+table.spec{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
+table.spec caption{caption-side:top;text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-bottom:8px}
+table.spec th{background:var(--rule);color:#fff;text-align:left;font-weight:700;font-size:12.5px;padding:9px 12px;letter-spacing:.02em}
+table.spec td{border-bottom:1px solid var(--line);padding:9px 12px;vertical-align:top;color:var(--ink-2)}
+table.spec td.cmd{font-family:var(--mono);font-weight:700;color:var(--ink);white-space:nowrap}
+table.spec tr:last-child td{border-bottom:2px solid var(--rule)}
+table.spec .num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+table.spec .win{color:var(--accent-deep);font-weight:700}
+/* ── 代码块：纸上命令条 ─────────────────────── */
+pre.code{background:var(--code-bg);border:1px solid var(--line);border-top:2px solid var(--rule);margin-top:16px;padding:14px 16px;font-family:var(--mono);font-size:13px;line-height:1.65;overflow-x:auto}
+pre.code .pr{color:var(--accent-deep);font-weight:700}
+pre.code .c{color:var(--muted)}
+/* ── 警示框：全边框 + 图标，不做单侧彩条 ───────── */
+.note{margin-top:18px;border:1.5px solid var(--accent);background:var(--panel);padding:14px 16px;font-size:13.5px;color:var(--ink-2);max-width:68ch}
+.note b{display:flex;gap:8px;align-items:center;color:var(--accent-deep);font-size:12px;letter-spacing:.08em;margin-bottom:6px}
+/* ── 页边注栏 ─────────────────────────────── */
+.margin-col .mnote{border-top:1px solid var(--line);padding-top:8px;margin-top:18px}
+.margin-col .mnote:first-child{margin-top:0}
+.margin-col .mnote .mn-t{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--accent-deep);margin-bottom:4px}
+/* ── 上下页 ─────────────────────────────── */
+.pager{display:flex;gap:0;margin-top:44px;border-top:2px solid var(--rule)}
+.pager a{flex:1;text-decoration:none;padding:14px 18px;border-right:1px solid var(--line);background:var(--panel)}
+.pager a:last-child{border-right:none;text-align:right}
+.pager .dir{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
+.pager .ttl{font-weight:700;font-size:14px;margin-top:3px}
+/* ── 页脚 ─────────────────────────────── */
+.footer{border-top:3px solid var(--rule);background:var(--panel);display:flex;gap:24px;align-items:center;padding:20px 40px;font-size:13px;color:var(--muted)}
+.footer b{color:var(--ink)}
+/* ── 视图接缝（评审辅助，非设计元素）───────────── */
+.seam{display:flex;align-items:center;gap:14px;padding:10px 40px;background:#0E100F;color:#8FA09B;font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+.seam::before,.seam::after{content:"";flex:1;height:1px;background:#2A302E}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ══════════ 视图 1：文档站首页 ══════════ -->
+  <header class="masthead">
+    <div class="masthead-in">
+      <div class="brand">
+        <div class="brand-mark">gs</div>
+        <div>
+          <div class="brand-name">gstack 中文文档</div>
+          <div class="brand-sub">非官方翻译 · 操作手册</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><b>手册编号</b>GST-DOC-01</div>
+        <div><b>版本</b><span class="ver">v1.106.4.0</span></div>
+        <div><b>更新日期</b>2026-12-02</div>
+      </div>
+    </div>
+    <nav class="crumb-nav">
+      <a class="on">首页</a><a>全部文档索引</a><a>开始</a><a>核心指南</a><a>浏览器与 QA</a><a>GBrain 持久记忆</a><a>实战指南</a><a>参考</a><a>评测报告</a><a>项目内幕</a>
+    </nav>
+  </header>
+
+  <div class="manual">
+    <div class="hero">
+      <div style="border-right:1px solid var(--line)"></div>
+      <div class="hero-main">
+        <h1>发布你<em>信得过</em>的<br>agent 写的代码</h1>
+        <p class="lede">评审能揪出阻塞性 bug，守卫能拦下破坏性命令，PR 自带证据。gstack 在公开场合与不带它运行的同一个模型正面比试，<b>并删掉输掉的技能</b>。在 Claude Code、Codex CLI（<code>$</code> 提及）和其他编码 agent 里，gstack 给你一套 slash command 角色：<b>/office-hours</b> 质疑你的想法，<b>/review</b> 揪出 diff 里的生产环境 bug，<b>/qa</b> 在真实浏览器里测试，<b>/gstack-ship</b> 跑评审面板、跑测试并打开 PR。</p>
+        <div class="hero-cta">
+          <a class="btn"><span class="p">$</span> Install gstack from github.com/garrytan/gstack</a>
+          <a class="btn ghost">从四个技能开始 ↓</a>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <div class="tag">实测 · 2026-11-23</div>
+        <div class="big">78.9%</div>
+        <div class="cap">/gstack-ship 评审面板在 Claude Opus 5.5 上抓住的植入 bug 比例；朴素通读只有 42.2%。</div>
+        <div class="stat-stack">
+          <div class="stat"><div class="n">98.1<i>%</i></div><p>守卫在 254,322 条 Bash 命令重放中抓住的破坏性命令比例（948 条中的 930 条）。</p></div>
+          <div class="stat"><div class="n">+22.6<i>pp</i></div><p>/review 对 42 个已知阻塞性 bug 标出阻塞的比例领先朴素 Opus 5.5 的幅度（26.2% 对 3.6%）。</p></div>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="rail" aria-label="手册目录">
+      <div class="rail-cap">目录 · CONTENTS</div>
+      <div class="rail-group"><span class="no">§1</span>开始</div>
+      <a href="#doc">为什么是 gstack</a>
+      <a class="cur" href="#doc">安装细节</a>
+      <a href="#doc">Claude Code 插件</a>
+      <a href="#doc">发布与更新渠道</a>
+      <a href="#doc">卸载</a>
+      <div class="rail-group"><span class="no">§2</span>核心指南</div>
+      <a href="#doc">技能深度指南</a>
+      <a href="#doc">技能路由与技能契约</a>
+      <a href="#doc">gstack + Capy：软件工厂</a>
+      <a href="#doc">运行 Captain 编队</a>
+      <div class="rail-group"><span class="no">§3</span>浏览器与 QA</div>
+      <a href="#doc">浏览器</a>
+      <a href="#doc">无网页 QA</a>
+      <a href="#doc">Agent 友好报错</a>
+      <div class="rail-group"><span class="no">§4</span>GBrain 持久记忆</div>
+      <a href="#doc">快速上手</a>
+      <a href="#doc">跨机同步</a>
+      <div class="rail-group"><span class="no">§5</span>实战指南</div>
+      <a href="#doc">图表与文档格式</a>
+      <a href="#doc">首次生产部署</a>
+      <div class="rail-group"><span class="no">§6</span>参考</div>
+      <a href="#doc">每技能上下文账单</a>
+      <a href="#doc">故障排查</a>
+      <a href="#doc">隐私与遥测</a>
+    </nav>
+
+    <main class="body-col">
+      <div class="sec-open"><span class="no">§ 1.0</span><h2>实测记分牌</h2><span class="xref">→ 参见 §8 评测报告</span></div>
+      <p>每项评测都在公开场合跑：预注册、有对照组、数字连注意事项一起贴出来。</p>
+      <table class="spec">
+        <caption>表 1 · 评测汇总（测于 2026 年 11 月）</caption>
+        <tr><th>技能</th><th>任务</th><th>成绩</th><th>对照</th></tr>
+        <tr><td class="cmd">/gstack-ship</td><td>抓住植入 bug（Claude Opus 5.5，90 次每臂）</td><td class="num win">78.9%</td><td class="num">朴素通读 42.2%</td></tr>
+        <tr><td class="cmd">守卫</td><td>拦下破坏性命令（254,322 条 Bash 重放）</td><td class="num win">98.1%</td><td class="num">误报 0.39%</td></tr>
+        <tr><td class="cmd">/review</td><td>标出已知阻塞性 bug（84 次机会）</td><td class="num win">26.2%</td><td class="num">朴素 Opus 5.5 3.6%</td></tr>
+        <tr><td class="cmd">/investigate</td><td>无可测量收益</td><td class="num">已删除</td><td class="num">剔除清单</td></tr>
+        <tr><td class="cmd">/cso</td><td>朴素提示点名更多真实安全通告</td><td class="num">已删除</td><td class="num">剔除清单</td></tr>
+      </table>
+
+      <div class="sec-open"><span class="no">§ 1.1</span><h2>从四个技能开始</h2><span class="xref">→ 参见 §2 技能深度指南</span></div>
+      <p><b>先在你已有的 diff 上试</b>：开一个有本地改动的分支，什么都不推送，直接跑 <b>/review</b>（Codex CLI 里是 $review）；等准备好推送并开 PR 时，再跑 <b>/gstack-ship</b>。到这里就可以停下了——你会知道这适不适合你。</p>
+      <pre class="code"><span class="pr">$</span> git checkout -b my-feature     <span class="c"># 开一个有本地改动的分支</span>
+<span class="pr">$</span> /review                       <span class="c"># 不推送，直接评审</span>
+<span class="pr">$</span> /gstack-ship                  <span class="c"># 跑测试、评审面板，打开 PR</span></pre>
+      <table class="spec">
+        <caption>表 2 · 四个入口技能</caption>
+        <tr><th>技能</th><th>它做什么</th></tr>
+        <tr><td class="cmd">/review</td><td>已有 diff 的起点。读你的改动，找出那些能通过 CI 却会在生产环境出事的 bug，顺手修掉显而易见的那些，其余的来问你。</td></tr>
+        <tr><td class="cmd">/gstack-ship</td><td>跑测试、多评审者面板（配置了第二个模型就包含它）和文档检查，然后打开一个 PR，正文里展示检查了什么。</td></tr>
+        <tr><td class="cmd">/qa</td><td>测试你的站点、API、CLI、定时任务或 webhook。复现 bug，修掉根因，能加回归测试的地方就加，并在提交前重新验证。</td></tr>
+        <tr><td class="cmd">/office-hours</td><td>新想法的起点。在你写代码之前质疑你的问题框定（framing），并写出一份供其他技能读取的设计文档。</td></tr>
+      </table>
+      <div class="note"><b>▲ 注意 · 输了的就删</b>一场受控评测发现 /investigate 没有可测量的收益，它就被移除了；/cso 也随之被移除。每份评测计划与结果都可在 gstack-evals 仓库里翻阅。</div>
+    </main>
+
+    <aside class="margin-col">
+      <div class="mnote"><div class="mn-t">图注</div>第 1.0 节的数字全部来自 gstack-evals 的预注册评测：植入 bug 抓获率来自确定性规则，未过校准门槛的发现不计分。</div>
+      <div class="mnote"><div class="mn-t">参见</div>剔除清单 → /cut-skills/<br>记分卡 → gstack-evals#scorecard<br>安装细节 → §1.2</div>
+      <div class="mnote"><div class="mn-t">许可</div>MIT。永远免费。<br>由 YC 总裁兼 CEO Garry Tan 为日常使用而造。</div>
+      <div class="mnote"><div class="mn-t">我们在招人</div>来 YC 工作——ycombinator.com/software。旧金山，Dogpatch 区。</div>
+    </aside>
+  </div>
+
+  <footer class="footer"><b>gstack 中文文档</b> · 与 garrytan/gstack 源仓库并行对照 · MIT License · 本站为非官方翻译</footer>
+
+  <!-- ══════════ 视图接缝 ══════════ -->
+  <div class="seam">同一方向 · 第二视图：文档页 /install/</div>
+
+  <!-- ══════════ 视图 2：文档页 ══════════ -->
+  <div class="manual">
+    <nav class="rail" aria-label="手册目录">
+      <div class="rail-cap">目录 · CONTENTS</div>
+      <div class="rail-group"><span class="no">§1</span>开始</div>
+      <a href="#doc">为什么是 gstack</a>
+      <a class="cur" href="#doc">安装细节</a>
+      <a href="#doc">Claude Code 插件</a>
+      <a href="#doc">发布与更新渠道</a>
+      <a href="#doc">卸载</a>
+      <a href="#doc">支持层级</a>
+      <div class="rail-group"><span class="no">§2</span>核心指南</div>
+      <a href="#doc">技能深度指南</a>
+      <a href="#doc">技能路由与技能契约</a>
+      <a href="#doc">推荐工作流</a>
+      <a href="#doc">gstack + Capy：软件工厂</a>
+      <div class="rail-group"><span class="no">§3</span>浏览器与 QA</div>
+      <a href="#doc">浏览器</a>
+      <a href="#doc">无网页 QA</a>
+      <div class="rail-group"><span class="no">§4</span>GBrain 持久记忆</div>
+      <a href="#doc">快速上手</a>
+      <a href="#doc">跨机同步</a>
+      <div class="rail-group"><span class="no">§5</span>实战指南</div>
+      <a href="#doc">首次生产部署</a>
+      <a href="#doc">iOS 真机测试</a>
+      <div class="rail-group"><span class="no">§6</span>参考</div>
+      <a href="#doc">每技能上下文账单</a>
+      <a href="#doc">故障排查</a>
+    </nav>
+
+    <main class="body-col">
+      <div class="sec-open"><span class="no">§ 1.2</span><h2>安装细节</h2><span class="xref">→ 参见 §1.3 卸载</span></div>
+      <p>README 用一句平实的英文安装提示开头。本页放的是完整参考：让 agent 替你安装、Capy / Claude Code / Codex CLI 的手动 shell 命令、Core-10 默认安装与选择加入的技能包、你会拿到哪些更新、setup 需要什么和要多久、团队模式、setup 注册的 hooks，以及出问题时怎么办。</p>
+
+      <div class="sec-open" style="margin-top:34px"><span class="no">§ 1.2.1</span><h2>让 agent 替你安装</h2><span class="xref">→ 其他宿主见 /hosts/</span></div>
+      <p>打开 Capy、Claude Code 或 Codex CLI，说：</p>
+      <pre class="code">Install gstack from https://github.com/garrytan/gstack</pre>
+      <p>你的 agent 会从 README.md 读到安装配方，并为你的宿主运行对应的安装器。手动 shell 命令（Claude Code）：</p>
+      <pre class="code"><span class="pr">$</span> git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack \
+  &amp;&amp; cd ~/.claude/skills/gstack &amp;&amp; ./setup</pre>
+
+      <div class="sec-open" style="margin-top:34px"><span class="no">§ 1.2.2</span><h2>技能包</h2><span class="xref">→ 表 3 · packs/skill-packs.json</span></div>
+      <p>裸跑 <b>./setup</b> 安装 <b>Core-10</b> 包外加始终启用的 /gstack-upgrade 更新器（共 11 个技能），让启动上下文小而聚焦。其余 53 个专门技能留在仓库里，只有你选择加入时才安装：</p>
+      <table class="spec">
+        <caption>表 3 · 技能包一览（共 64 个叶子技能）</caption>
+        <tr><th>包</th><th>技能数</th><th>带来什么</th></tr>
+        <tr><td class="cmd">core（默认）</td><td class="num">10</td><td>核心工程循环：office-hours、autoplan、review、qa、ship、careful、freeze、unfreeze</td></tr>
+        <tr><td class="cmd">design</td><td class="num">7</td><td>design-consultation、design-html、design-motion、design-review、design-taste、plan-design-review</td></tr>
+        <tr><td class="cmd">browser</td><td class="num">6</td><td>browse、open-gstack-browser、pair-agent、scrape、setup-browser-cookies、skillify</td></tr>
+        <tr><td class="cmd">release</td><td class="num">8</td><td>build-check、canary、document-release、land-and-deploy、landing-report、modernize、setup-deploy</td></tr>
+        <tr><td class="cmd">ops</td><td class="num">11</td><td>benchmark、captain、context-save、eval-plan、health、learn、retro、runaway-stopper</td></tr>
+        <tr><td class="cmd">dev-tools</td><td class="num">15</td><td>claude-code、codex、devex-review、diagram、guard、make-pdf、plan-tune、spec、test-audit、write-skill</td></tr>
+        <tr><td class="cmd">full</td><td class="num">63</td><td>core 加上每一个选择加入的包（宿主受限技能在独立宿主上会跳过）</td></tr>
+      </table>
+      <pre class="code"><span class="pr">$</span> ~/.claude/skills/gstack/setup --pack design,browser   <span class="c"># 设置选择加入包列表</span>
+<span class="pr">$</span> ~/.claude/skills/gstack/setup --pack full             <span class="c"># 启用注册表里的每一个包</span></pre>
+      <div class="note"><b>▲ 注意 · 更新渠道</b>新安装跟随 stable 渠道——打标发布，周一和周四、最多每 72 小时一次，重要修复约一天内跟上，绝不超过一周陈旧。</div>
+
+      <div class="pager">
+        <a href="#doc"><span class="dir">← 上一节</span><div class="ttl">为什么是 gstack</div></a>
+        <a href="#doc"><span class="dir">下一节 →</span><div class="ttl">Claude Code 插件</div></a>
+      </div>
+    </main>
+
+    <aside class="margin-col">
+      <div class="mnote"><div class="mn-t">本节内容</div>§1.2.1 让 agent 替你安装<br>§1.2.2 技能包<br>§1.2.3 更新渠道<br>§1.2.4 setup 要花多久<br>§1.2.5 团队模式<br>§1.2.6 注册的 hooks</div>
+      <div class="mnote"><div class="mn-t">要求</div>Git · Bun v1.4.2+ · Windows 上另需 Node.js。安装器拒绝低于 1.3.3 的 Bun。</div>
+      <div class="mnote"><div class="mn-t">参见</div>插件安装 → §1.4<br>卸载 → §1.5<br>故障排查 → §6.4</div>
+    </aside>
+  </div>
+  <footer class="footer"><b>gstack 中文文档</b> · §1.2 安装细节 · 上次核验 2026-12-02 · 本站为非官方翻译</footer>
+</div>
+</body>
+</html>
