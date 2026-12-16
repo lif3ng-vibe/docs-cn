@@ -2330,7 +2330,7 @@ if(lv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let on=false,tm=
   const tick=()=>{const r=lv.lastElementChild;r.classList.remove('in');lv.prepend(r);void r.offsetWidth;r.classList.add('in');};
   new IntersectionObserver(e=>{on=e[0].isIntersecting;clearInterval(tm);if(on)tm=setInterval(tick,2400);}).observe(lv);}
 </script>
-<script src="/ci-block.js" defer></script>
+<script src="/docs-cn/context-mode/ci-block.js" defer></script>
 <dialog class="cm-dlg" id="cm-signup" aria-labelledby="cm-signup-h" aria-describedby="cm-signup-v">
 <div class="cm-dlg-in">
 <span class="cm-grab" aria-hidden="true"></span>
@@ -2345,8 +2345,8 @@ if(lv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let on=false,tm=
 <a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
 </div>
 </dialog>
-<script src="/attribution.js" defer></script>
-<script src="/onboard.js" defer></script>
-<script src="/site.js" defer></script>
+<script src="/docs-cn/context-mode/attribution.js" defer></script>
+<script src="/docs-cn/context-mode/onboard.js" defer></script>
+<script src="/docs-cn/context-mode/site.js" defer></script>
 </body>
 </html>

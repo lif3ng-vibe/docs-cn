@@ -33,6 +33,13 @@ const problems = [];
 for (const full of htmls) {
   const rel = path.relative(ROOT, full);
   let html = fs.readFileSync(full, 'utf8');
+  // 先收 script 外链 src（strip 会把整个 <script> 元素删掉，src 会漏查）
+  for (const m of html.matchAll(/<script[^>]*\bsrc="([^"]*)"/g)) {
+    const v = m[1];
+    if (/^(https?:|\/\/|data:)/.test(v) || !v.startsWith('/')) continue;
+    if (!v.startsWith(BASE)) { problems.push(`${rel}: 未加前缀的 script src ${v}`); continue; }
+    if (!resolve(v.slice(BASE.length))) problems.push(`${rel}: script 资源缺失 ${v}`);
+  }
   html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
   // 收集本页全部 id
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));

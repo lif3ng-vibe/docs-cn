@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Security at Context Mode: data, access, outages</title>
-<meta name="description" content="Where Context Mode stores your data and for how long, who can read it, our subprocessors, what fails closed, and how to report a vulnerability.">
+<title>Context Mode 安全：数据、访问与故障应对</title>
+<meta name="description" content="Context Mode 把你的数据存在哪里、存多久，谁能读取，子处理方有哪些，哪些环节故障即关闭，以及如何报告漏洞。">
 <link rel="canonical" href="https://contextmode.ai/security">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/security.md" title="Security at Context Mode: data, access, outages (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Security at Context Mode: data, access, outages">
-<meta property="og:description" content="Where Context Mode stores your data and for how long, who can read it, our subprocessors, what fails closed, and how to report a vulnerability.">
+<meta property="og:title" content="Context Mode 安全：数据、访问与故障应对">
+<meta property="og:description" content="Context Mode 把你的数据存在哪里、存多久，谁能读取，子处理方有哪些，哪些环节故障即关闭，以及如何报告漏洞。">
 <meta property="og:url" content="https://contextmode.ai/security">
 <meta property="og:image" content="https://contextmode.ai/og/pages/security.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/security.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Security: What we store, for how long, and who can read it.">
+<meta property="og:image:alt" content="安全：我们存什么、存多久、谁能读取。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Security at Context Mode: data, access, outages">
-<meta name="twitter:description" content="Where Context Mode stores your data and for how long, who can read it, our subprocessors, what fails closed, and how to report a vulnerability.">
+<meta name="twitter:title" content="Context Mode 安全：数据、访问与故障应对">
+<meta name="twitter:description" content="Context Mode 把你的数据存在哪里、存多久，谁能读取，子处理方有哪些，哪些环节故障即关闭，以及如何报告漏洞。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/security.png">
-<meta name="twitter:image:alt" content="Security: What we store, for how long, and who can read it.">
+<meta name="twitter:image:alt" content="安全：我们存什么、存多久、谁能读取。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/security#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Security","item":"https://contextmode.ai/security"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,145 +208,145 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-solo"><article class="doc"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><span aria-current="page">Security</span></li></ol></nav><h1>Security at Context Mode</h1>
-<p class="lede">Your developers' coding agents run shell commands, read files and send code to a model. Context Mode is the gateway on that path. It blocks a destructive command before it runs, keeps each account's data in that account's own stores, and gives Standard a 99.9% monthly uptime SLA. Each fact on this page comes from the gateway's code.</p>
+<main class="wrap doc-grid doc-solo"><article class="doc"><nav class="crumbs" aria-label="面包屑导航"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><span aria-current="page">安全</span></li></ol></nav><h1>Context Mode 安全</h1>
+<p class="lede">开发者的编码智能体会运行 shell 命令、读取文件、把代码发给模型。Context Mode 就是这条路径上的网关：它在破坏性命令运行之前将其拦下，把每个账号的数据放进该账号自己的存储，并为 Standard 提供 99.9% 月度在线率 SLA。本页每一条事实都来自网关代码。</p>
 
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">Command control</dt><dd class="v">Protect checks each shell command, file read, web fetch and tool-server call from Claude Code and Codex before it runs. A blocked call does not reach the shell.</dd></div>
-  <div><dt class="k">Data isolation</dt><dd class="v">Each account has its own stores on Cloudflare. A request reaches the stores of its own account and no other.</dd></div>
-  <div><dt class="k">Retention</dt><dd class="v">Recall archive: 7 days on Free, 30 days on a paid plan. Usage rows: 90 days. You set how long Protect events stay, from 1 to 365 days. Imported session history has no end date.</dd></div>
-  <div><dt class="k">Encryption at rest</dt><dd class="v">Cloudflare encrypts all stored data with AES-256 in Durable Objects, R2 and Workers KV.</dd></div>
-  <div><dt class="k">Training</dt><dd class="v">The gateway has no training or fine-tuning step. Cloudflare does not use content processed by Workers AI to train AI models.</dd></div>
-  <div><dt class="k">Keys</dt><dd class="v">The gateway stores your device key as a SHA-256 hash, never the key. It reads the key's record on each request.</dd></div>
-  <div><dt class="k">Uptime</dt><dd class="v">Standard has a 99.9% monthly uptime SLA with service credits.</dd></div>
-  <div><dt class="k">Erase</dt><dd class="v">On request. This page lists each store the erase route clears.</dd></div>
-  <div><dt class="k">Contact</dt><dd class="v"><a href="mailto:security@contextmode.ai">security@contextmode.ai</a></dd></div>
+  <div><dt class="k">命令控制</dt><dd class="v">保护会在 Claude Code 与 Codex 的每条 shell 命令、文件读取、网页抓取和工具服务器调用运行之前进行检查。被拦下的调用到不了 shell。</dd></div>
+  <div><dt class="k">数据隔离</dt><dd class="v">每个账号在 Cloudflare 上有独立的存储。请求只会到达所属账号的存储，不会碰其他账号。</dd></div>
+  <div><dt class="k">保留期限</dt><dd class="v">召回归档：免费档 7 天，付费档 30 天。用量记录：90 天。保护事件的保留时长由你设定，1 到 365 天。导入的会话历史没有到期日。</dd></div>
+  <div><dt class="k">静态加密</dt><dd class="v">Cloudflare 用 AES-256 加密所有存储数据，覆盖 Durable Objects、R2 与 Workers KV。</dd></div>
+  <div><dt class="k">模型训练</dt><dd class="v">网关没有任何训练或微调环节。Cloudflare 不会用 Workers AI 处理的内容来训练 AI 模型。</dd></div>
+  <div><dt class="k">密钥</dt><dd class="v">网关只存设备密钥的 SHA-256 哈希，绝不存密钥本身。每次请求都会读取该密钥的记录。</dd></div>
+  <div><dt class="k">在线率</dt><dd class="v">Standard 享有 99.9% 月度在线率 SLA，附服务补偿。</dd></div>
+  <div><dt class="k">擦除</dt><dd class="v">应请求执行。本页列出了擦除路由会清空的每一类存储。</dd></div>
+  <div><dt class="k">联系</dt><dd class="v"><a href="mailto:security@contextmode.ai">security@contextmode.ai</a></dd></div>
 </dl>
 
-<h2 id="protect">Protect: a control on what your agents run</h2>
-<p>An agent can run <code>git push --force</code>, <code>terraform destroy</code> or <code>rm -rf ~</code> during a task. <a href="/docs-cn/context-mode/protect">Protect</a> reads each tool call on the gateway before your terminal runs it. In Claude Code and Codex, a blocked call does not reach the shell, and the model reads why.</p>
+<h2 id="保护管住智能体的每次运行">保护：管住智能体的每次运行</h2>
+<p>智能体在任务中可能运行 <code>git push --force</code>、<code>terraform destroy</code> 或 <code>rm -rf ~</code>。<a href="/docs-cn/context-mode/protect">保护</a>会在终端执行之前，在网关上读取每一次工具调用。在 Claude Code 与 Codex 里，被拦下的调用到不了 shell，模型会读到拦下的原因。</p>
 <ul>
-  <li><strong>It reads what a call does.</strong> Protect reads through <code>sudo</code>, <code>sh -c</code>, <code>xargs</code> and 130 other wrappers. A wrapped command meets the same rule as the bare command.</li>
-  <li><strong>The Balanced preset covers the losses you cannot undo.</strong> It blocks <code>git push --force</code>, a push to <code>main</code>, <code>terraform destroy</code>, <code>git reset --hard</code>, <code>rm -rf</code> of the home folder, and a read of <code>.env</code> or a credential file. You pick the preset in the console, and you add your own rules for sites, commands, scripts, files and tool servers.</li>
-  <li><strong>One policy for the team.</strong> On Standard, the team sets the rules once. Every member's Claude Code and Codex follow them, on every machine. An agent cannot loosen the policy. An API key can only tighten it, and a change that loosens it needs a person and a reason.</li>
-  <li><strong>A record for your auditor.</strong> Each decision goes to a log with the rule, the tool and the program, and never the command text. You export the log as CSV or JSON Lines. Each rule change goes to a hash-chained history, and Verify record checks the chain.</li>
-  <li><strong>Tested in real sessions.</strong> In real Claude Code sessions with Claude Opus 5.5 (2026-10-02) and Claude Haiku 4.5 (2026-10-04), every run blocked the push to main and the read of <code>.env</code>, and the work still shipped on a branch. The steps are in the <a href="/docs-cn/context-mode/docs/protect">Protect docs</a>.</li>
-  <li><strong>It stays on.</strong> Core protections stay on when your requests run out.</li>
+  <li><strong>它读得懂调用的真实行为。</strong>保护能穿透 <code>sudo</code>、<code>sh -c</code>、<code>xargs</code> 等 130 多种包装器。包装过的命令与裸命令适用同一条规则。</li>
+  <li><strong>Balanced 预设覆盖不可撤销的损失。</strong>它拦截 <code>git push --force</code>、向 <code>main</code> 的推送、<code>terraform destroy</code>、<code>git reset --hard</code>、对主目录的 <code>rm -rf</code>，以及读取 <code>.env</code> 或凭据文件。预设可在控制台选择，还能为网站、命令、脚本、文件和工具服务器添加自己的规则。</li>
+  <li><strong>全团队一套策略。</strong>在 Standard 上，团队只设一次规则，每位成员的 Claude Code 与 Codex 在每台机器上都遵守它。智能体无法放宽策略；API 密钥只能收紧它，放宽需要真人操作并给出理由。</li>
+  <li><strong>给审计留一份记录。</strong>每条判定都会进日志，记录规则、工具与程序名，绝不记录命令文本。日志可导出为 CSV 或 JSON Lines。每次规则变更都写入哈希链式历史，Verify record 会校验这条链。</li>
+  <li><strong>在真实会话中验证过。</strong>在使用 Claude Opus 5.5（2026-10-02）与 Claude Haiku 4.5（2026-10-04）的真实 Claude Code 会话中，每一次运行都拦下了向 main 的推送和 <code>.env</code> 的读取，工作成果仍从分支交付。步骤见<a href="/docs-cn/context-mode/docs/protect">保护文档</a>。</li>
+  <li><strong>它一直在。</strong>请求额度用完时，核心防护依然开启。</li>
 </ul>
-<p>Protect reads the call before it runs. Keep your agent's sandbox on as the second layer.</p>
+<p>保护在调用运行之前就读到它。请把智能体的沙箱保持开启，作为第二层防线。</p>
 
-<h2 id="data-flow">Data flow</h2>
-<p>Your coding agent sends each request to the Context Mode gateway. The gateway folds tool output, adds memory, checks tool calls against your Protect rules, and sends the request on to the model provider. The answer comes back the same way.</p>
+<h2 id="数据流向">数据流向</h2>
+<p>你的编码智能体把每个请求发给 Context Mode 网关。网关折叠工具输出、补充记忆、按保护规则检查工具调用，再把请求转给模型提供商。答案沿同一条路返回。</p>
 <div class="flow">
-  <div class="step"><div class="num">01</div><div class="lbl">Agent</div><div class="det">Setup points your agent at the gateway: <code>ANTHROPIC_BASE_URL</code> for Claude Code, a <code>context-mode</code> model provider for Codex. Each request carries your device key.</div></div>
-  <div class="step"><div class="num">02</div><div class="lbl">Gateway</div><div class="det">Runs on Cloudflare Workers. It reads your Protect rules, counts the request, and keeps the memory and the archive of your sessions in your own stores.</div></div>
-  <div class="step"><div class="num">03</div><div class="lbl">Model</div><div class="det">The gateway forwards to <code>api.anthropic.com</code>, <code>api.openai.com</code> or <code>chatgpt.com</code>. The credential your agent sends picks the host: an Anthropic key goes to Anthropic. Your own provider account pays the model.</div></div>
+  <div class="step"><div class="num">01</div><div class="lbl">智能体</div><div class="det">配置把你的智能体指向网关：Claude Code 用 <code>ANTHROPIC_BASE_URL</code>，Codex 用 <code>context-mode</code> 模型提供商。每个请求都携带你的设备密钥。</div></div>
+  <div class="step"><div class="num">02</div><div class="lbl">网关</div><div class="det">跑在 Cloudflare Workers 上。它读取你的保护规则、为请求计数，并把会话的记忆与归档保存在你自己的存储里。</div></div>
+  <div class="step"><div class="num">03</div><div class="lbl">模型</div><div class="det">网关转发到 <code>api.anthropic.com</code>、<code>api.openai.com</code> 或 <code>chatgpt.com</code>。智能体发送的凭据决定主机：Anthropic 密钥去 Anthropic。模型费用由你自己的提供商账号支付。</div></div>
 </div>
-<p>The gateway's own model work (what to remember, recall ranking, search vectors) runs on Cloudflare Workers AI, on the same platform as the gateway. Cloudflare does not use content processed by Workers AI to train AI models, and it processes that content only for as long as the request needs (<a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/">Workers AI data usage</a>). The gateway has no training or fine-tuning step. It forwards your requests to Anthropic or OpenAI as your own calls, and your terms with that provider apply to them.</p>
-<p>You stay in control of the path: <code>npx @context-mode/cli disconnect</code> takes the gateway out, and your agents then talk to Anthropic and OpenAI directly.</p>
+<p>网关自己的模型工作（记住什么、召回排序、搜索向量）跑在 Cloudflare Workers AI 上，与网关同一平台。Cloudflare 不会用 Workers AI 处理的内容来训练 AI 模型，且只会在请求所需的时限内处理这些内容（<a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/">Workers AI 数据使用</a>）。网关没有任何训练或微调环节。它把你的请求当作你自己的调用转发给 Anthropic 或 OpenAI，你与该提供商的条款同样适用。</p>
+<p>路径始终由你掌控：<code>npx @context-mode/cli disconnect</code> 可把网关摘出去，之后你的智能体直接与 Anthropic 和 OpenAI 通信。</p>
 
-<h2 id="encryption">Encryption in transit, encryption at rest, and keys</h2>
+<h2 id="传输加密静态加密与密钥">传输加密、静态加密与密钥</h2>
 <ul>
-  <li><strong>Agent to gateway.</strong> Your agent reaches the gateway over HTTPS, at <code>https://gateway.contextmode.ai</code>.</li>
-  <li><strong>Gateway to model.</strong> The gateway reaches each model provider over HTTPS.</li>
-  <li><strong>At rest.</strong> Cloudflare encrypts all stored data at rest with AES-256. This covers every store the gateway uses: <a href="https://developers.cloudflare.com/durable-objects/reference/data-security/">Durable Objects</a>, <a href="https://developers.cloudflare.com/r2/reference/data-security/">R2</a> and <a href="https://developers.cloudflare.com/kv/reference/data-security/">Workers KV</a>.</li>
-  <li><strong>Device keys.</strong> A device key is 32 random bytes. The gateway stores its SHA-256 hash, and the hash is the form it compares. The raw key is never stored and never logged.</li>
-  <li><strong>The key stays with us.</strong> The gateway removes the device key from the request before it forwards the request to the model provider.</li>
-  <li><strong>Revoke.</strong> The registry writes a revoke before it answers, and the gateway reads the key's record on each request.</li>
+  <li><strong>智能体到网关。</strong>你的智能体通过 HTTPS 访问网关，地址为 <code>https://gateway.contextmode.ai</code>。</li>
+  <li><strong>网关到模型。</strong>网关通过 HTTPS 访问每个模型提供商。</li>
+  <li><strong>静态存储。</strong>Cloudflare 用 AES-256 加密所有静态存储的数据，覆盖网关使用的每一类存储：<a href="https://developers.cloudflare.com/durable-objects/reference/data-security/">Durable Objects</a>、<a href="https://developers.cloudflare.com/r2/reference/data-security/">R2</a> 与 <a href="https://developers.cloudflare.com/kv/reference/data-security/">Workers KV</a>。</li>
+  <li><strong>设备密钥。</strong>设备密钥是 32 个随机字节。网关存其 SHA-256 哈希，比较时也只用哈希。原始密钥永不存储、永不记录。</li>
+  <li><strong>密钥不出网关。</strong>网关在把请求转发给模型提供商之前，先从请求中移除设备密钥。</li>
+  <li><strong>吊销。</strong>注册表在应答之前先写入吊销标记，网关每次请求都会读取密钥记录。</li>
 </ul>
 
-<h2 id="stored">What the gateway stores, where, and for how long</h2>
-<p>Each account has its own stores. Your memory store, your session store and your request counter are each a separate Cloudflare Durable Object, named by your account. Larger bodies go to Cloudflare R2 under your account's own prefix. Device keys are read from Cloudflare Workers KV.</p>
-<p id="region"><strong>Region.</strong> Your stores are created in Cloudflare's Eastern Europe region, close to the gateway in Frankfurt.</p>
+<h2 id="网关存什么存在哪存多久">网关存什么、存在哪、存多久</h2>
+<p>每个账号有独立的存储。你的记忆存储、会话存储和请求计数器各自是一个独立的 Cloudflare Durable Object，以你的账号命名。较大的正文按你账号自己的前缀存入 Cloudflare R2。设备密钥从 Cloudflare Workers KV 读取。</p>
+<p id="地区"><strong>地区。</strong>你的存储创建在 Cloudflare 的东欧区域，与法兰克福的网关相邻。</p>
 <table>
-  <thead><tr><th>Data</th><th>Where</th><th>How long</th></tr></thead>
+  <thead><tr><th>数据</th><th>存哪</th><th>存多久</th></tr></thead>
   <tbody>
-    <tr><td>Recall archive, prompts and episodes</td><td>Your memory store (Durable Object). A prompt over 24 KB keeps its text in R2.</td><td>7 days on Free, 30 days on a paid plan. A daily run deletes older rows.</td></tr>
-    <tr><td>Memory facts, skills and settings</td><td>Your memory store (Durable Object)</td><td>Until you delete them or we erase your account</td></tr>
-    <tr><td>Usage rows and insight events</td><td>Your memory store (Durable Object)</td><td>90 days</td></tr>
-    <tr><td>Per-request savings rows and session totals</td><td>Your memory store (Durable Object)</td><td>Until we erase your account</td></tr>
-    <tr><td>Diagnostic records of oversize requests</td><td>Your memory store (Durable Object)</td><td>7 days</td></tr>
-    <tr><td>Sessions and transcripts</td><td>Your session store (Durable Object). Imported history moves to R2.</td><td>The last 200 live turns per project and worktree; older turns become short summaries. Imported history has no end date: no timed run deletes it.</td></tr>
-    <tr><td>Protect rules and their change log</td><td>Your session store (Durable Object). The change log is append-only and hash-chained.</td><td>Until you change them or we erase your account</td></tr>
-    <tr><td>Protect events (each allow or block)</td><td>Your session store (Durable Object). Decision fields only, never the command text.</td><td>Protect events: 30 days by default. You can set 1 to 365 days.</td></tr>
-    <tr><td>Device keys and sign-out markers</td><td>The account registry. Device keys are SHA-256 hashes. The gateway reads them from Workers KV.</td><td>Until we erase your account</td></tr>
+    <tr><td>召回归档、提示与情节</td><td>你的记忆存储（Durable Object）。超过 24 KB 的提示文本存入 R2。</td><td>免费档 7 天，付费档 30 天。每日任务删除更早的记录。</td></tr>
+    <tr><td>记忆事实、技能与设置</td><td>你的记忆存储（Durable Object）</td><td>直到你删除，或我们擦除你的账号</td></tr>
+    <tr><td>用量记录与洞察事件</td><td>你的记忆存储（Durable Object）</td><td>90 天</td></tr>
+    <tr><td>单次请求节省记录与会话汇总</td><td>你的记忆存储（Durable Object）</td><td>直到我们擦除你的账号</td></tr>
+    <tr><td>超大请求的诊断记录</td><td>你的记忆存储（Durable Object）</td><td>7 天</td></tr>
+    <tr><td>会话与对话记录</td><td>你的会话存储（Durable Object）。导入的历史转移到 R2。</td><td>每个项目与工作树保留最近 200 轮活跃对话；更早的轮次变成简短摘要。导入的历史没有到期日：没有定时任务会删除它。</td></tr>
+    <tr><td>保护规则及其变更日志</td><td>你的会话存储（Durable Object）。变更日志只追加、哈希成链。</td><td>直到你修改，或我们擦除你的账号</td></tr>
+    <tr><td>保护事件（每次放行或拦截）</td><td>你的会话存储（Durable Object）。只存判定字段，绝不存命令文本。</td><td>保护事件：默认 30 天，可设 1 到 365 天。</td></tr>
+    <tr><td>设备密钥与登出标记</td><td>账号注册表。设备密钥为 SHA-256 哈希，网关从 Workers KV 读取。</td><td>直到我们擦除你的账号</td></tr>
   </tbody>
 </table>
-<p>Each memory fact goes through a secret redactor before the gateway stores it. Archived tool output is read back with secrets and e-mail addresses masked.</p>
+<p>每条记忆事实在网关存储前都会经过秘密脱敏。归档的工具输出读回时，秘密与电子邮件地址都会打码。</p>
 
-<h2 id="access">Who can read it, and how access is controlled</h2>
+<h2 id="谁能读取访问如何控制">谁能读取，访问如何控制</h2>
 <ul>
-  <li><strong>You.</strong> Your device key and your console session reach your own stores only. Store names come from your account, so no request can name another account's store.</li>
-  <li><strong>Your team, on Standard.</strong> Each member keeps their own memory, recall, sessions and skills. The team shares three things: the request pool, the bill and the team Protect rules.</li>
-  <li><strong>The Context Mode owner (MKSF LTD).</strong> Admin routes need the admin key on an owner identity. A customer session that carries the key stays a customer.</li>
-  <li><strong>The owner's usage view</strong> shows names, on or off states, counts and times. It never shows a rule pattern, a command or a prompt.</li>
-  <li><strong>Sign-in.</strong> You sign in with Google or GitHub. We receive your name and e-mail address from them.</li>
+  <li><strong>你。</strong>你的设备密钥与控制台会话只能到达你自己的存储。存储名由你的账号派生，任何请求都无法指名其他账号的存储。</li>
+  <li><strong>你的团队（Standard）。</strong>每位成员的记忆、召回、会话与技能都归自己。团队共享三样东西：请求池、账单和团队保护规则。</li>
+  <li><strong>Context Mode 运营方（MKSF LTD）。</strong>管理路由需要持有管理密钥的运营方身份。携带该密钥的客户会话仍视为客户。</li>
+  <li><strong>运营方的用量视图</strong>只显示名称、开关状态、计数与时间，绝不显示规则模式、命令或提示词。</li>
+  <li><strong>登录。</strong>你用 Google 或 GitHub 登录，我们从中收到你的姓名与电子邮件地址。</li>
 </ul>
 
-<h2 id="subprocessors">Subprocessors</h2>
+<h2 id="子处理方">子处理方</h2>
 <table>
-  <thead><tr><th>Company</th><th>What for</th></tr></thead>
+  <thead><tr><th>公司</th><th>用途</th></tr></thead>
   <tbody>
-    <tr><td>Cloudflare</td><td>The gateway (Workers), every store (Durable Objects, R2, KV), the gateway's own model work (Workers AI) and account email</td></tr>
-    <tr><td>Stripe</td><td>Payments, invoices and the billing portal</td></tr>
-    <tr><td>Resend</td><td>Email to your account address</td></tr>
-    <tr><td>Anthropic, OpenAI</td><td>The model providers your agent calls, on your own account</td></tr>
-    <tr><td>Google, GitHub</td><td>Sign-in only: your name and e-mail address</td></tr>
+    <tr><td>Cloudflare</td><td>网关（Workers）、所有存储（Durable Objects、R2、KV）、网关自己的模型工作（Workers AI）与账号邮件</td></tr>
+    <tr><td>Stripe</td><td>支付、发票与账单门户</td></tr>
+    <tr><td>Resend</td><td>发往你账号地址的邮件</td></tr>
+    <tr><td>Anthropic、OpenAI</td><td>你的智能体调用的模型提供商，用你自己的账号</td></tr>
+    <tr><td>Google、GitHub</td><td>仅用于登录：你的姓名与电子邮件地址</td></tr>
   </tbody>
 </table>
 
-<h2 id="sla">Uptime: a 99.9% SLA on Standard</h2>
-<p>Standard has a 99.9% monthly uptime SLA for the gateway request path. When a month is below that level, your team gets a service credit on that month's fee.</p>
+<h2 id="在线率standard-的-999-sla">在线率：Standard 的 99.9% SLA</h2>
+<p>Standard 对网关请求路径提供 99.9% 月度在线率 SLA。某个月低于该水平时，你的团队可获得当月费用的服务补偿。</p>
 <table>
-  <thead><tr><th>Monthly uptime</th><th>Service credit</th></tr></thead>
+  <thead><tr><th>月度在线率</th><th>服务补偿</th></tr></thead>
   <tbody>
-    <tr><td>Below 99.9%</td><td>10% of that month's fee</td></tr>
-    <tr><td>Below 99.0%</td><td>25% of that month's fee</td></tr>
-    <tr><td>Below 95.0%</td><td>50% of that month's fee</td></tr>
+    <tr><td>低于 99.9%</td><td>当月费用的 10%</td></tr>
+    <tr><td>低于 99.0%</td><td>当月费用的 25%</td></tr>
+    <tr><td>低于 95.0%</td><td>当月费用的 50%</td></tr>
   </tbody>
 </table>
-<p>The team admin claims the credit by email within 30 days. Live status and history are at <a href="https://status.contextmode.ai">status.contextmode.ai</a>.</p>
+<p>团队管理员在 30 天内发邮件申领补偿。实时状态与历史见 <a href="https://status.contextmode.ai">status.contextmode.ai</a>。</p>
 
-<h2 id="outages">How the gateway behaves under failure</h2>
+<h2 id="故障时网关如何表现">故障时网关如何表现</h2>
 <ul>
-  <li><strong>Protect fails closed.</strong> If your rule store does not answer, the gateway uses the last rules it read for your account, or else the default rules. It never falls back to allow everything.</li>
-  <li><strong>Rule changes apply at once.</strong> A rule you save applies to every request that starts after the save.</li>
-  <li><strong>The request counter fails open.</strong> If the counter does not answer within 150 ms, the request goes through, so a slow counter does not stop your developers. An account the gateway already knows is at its Free limit stays locked.</li>
-  <li><strong>Provider errors do not count.</strong> A request the model provider refuses with an error does not count against your requests.</li>
-  <li><strong>You keep a direct path.</strong> One command, <code>npx @context-mode/cli disconnect</code>, takes the gateway out of the path. Your agents then talk to the provider directly.</li>
-  <li><strong>Disconnect leaves a record.</strong> A developer who runs disconnect leaves the team's path and its rules. Each disconnect that reaches the gateway writes one record to the account registry: the account, the agents, the reason and the CLI version. Context Mode reads that record.</li>
+  <li><strong>保护故障即关闭。</strong>如果规则存储没有应答，网关会用最近一次为你的账号读到的规则，否则用默认规则。绝不会退回到全部放行。</li>
+  <li><strong>规则变更立即生效。</strong>你保存的规则对保存之后开始的每个请求生效。</li>
+  <li><strong>请求计数器故障即放行。</strong>如果计数器 150 ms 内没有应答，请求照常通过，慢计数器不会拖住你的开发者。网关已判定达到免费档上限的账号仍保持锁定。</li>
+  <li><strong>提供商报错不计数。</strong>被模型提供商以错误拒绝的请求，不计入你的请求数。</li>
+  <li><strong>你始终留有直连路径。</strong>一条命令 <code>npx @context-mode/cli disconnect</code> 即可把网关从路径中摘除，之后你的智能体直接与提供商通信。</li>
+  <li><strong>断开会留下记录。</strong>运行 disconnect 的开发者会离开团队路径及其规则。每次到达网关的断开都会向账号注册表写入一条记录：账号、智能体、原因与 CLI 版本。Context Mode 会读取该记录。</li>
 </ul>
 
-<h2 id="erase">Erase on request</h2>
-<p>Write to us and we run the owner-only erase route, <code>/__admin-erase-tenant</code>, for your account. It needs the admin key, and the request must repeat the account id to confirm. A dry run counts the rows and deletes nothing. In order, the route erases:</p>
+<h2 id="应请求擦除">应请求擦除</h2>
+<p>给我们写信，我们会为你的账号运行仅限运营方的擦除路由 <code>/__admin-erase-tenant</code>。它需要管理密钥，且请求必须重复账号 id 以确认。试运行只统计行数，不删除任何数据。该路由按顺序擦除：</p>
 <ol>
-  <li>your memory store: memory, recall, prompts and the knowledge base, then every other table, including usage and savings rows;</li>
-  <li>your session store: sessions, workspaces and transcripts;</li>
-  <li>every topic store of your account;</li>
-  <li>your registry rows: device keys, credential bindings, CLI events, the email log and checkouts.</li>
+  <li>你的记忆存储：记忆、召回、提示与知识库，然后是其余所有表，包括用量与节省记录；</li>
+  <li>你的会话存储：会话、工作区与对话记录；</li>
+  <li>你账号的每一个主题存储；</li>
+  <li>你的注册表记录：设备密钥、凭据绑定、CLI 事件、邮件日志与结账记录。</li>
 </ol>
-<p>The account row stays without your address: the address becomes a SHA-256 hash, the account is turned off, and the address is taken off all mail.</p>
+<p>账号记录保留，但不含你的地址：地址变成 SHA-256 哈希，账号停用，地址从所有邮件中移除。</p>
 
-<h2 id="report">Report a vulnerability</h2>
-<p>Security contact: security@contextmode.ai. Write to <a href="mailto:security@contextmode.ai">security@contextmode.ai</a> with the steps to reproduce and what you saw. Test only against your own account and data.</p>
+<h2 id="报告漏洞">报告漏洞</h2>
+<p>安全联系方式：security@contextmode.ai。请写信到 <a href="mailto:security@contextmode.ai">security@contextmode.ai</a>，附复现步骤与你看到的现象。只针对你自己的账号与数据做测试。</p>
 
-<h2 id="dpa">Compliance documents, questionnaire and DPA</h2>
-<p>Compliance documents and the security questionnaire: on request, through Talk to us. DPA: on request, through Talk to us. <a href="https://cal.com/mksglu" data-cta-link="security-dpa">Talk to us</a>.</p>
-<p>Context Mode is operated by MKSF LTD, London, United Kingdom.</p>
+<h2 id="合规文件安全问卷与-dpa">合规文件、安全问卷与 DPA</h2>
+<p>合规文件与安全问卷：应请求提供，走与我们聊聊的入口；DPA 亦然，同样应请求提供。<a href="https://cal.com/mksglu" data-cta-link="security-dpa">与我们聊聊</a>。</p>
+<p>Context Mode 由 MKSF LTD 运营，位于英国伦敦。</p>
 
-<section class="choose" aria-labelledby="choose">
-<h2 id="choose">Choose Context Mode when …</h2>
+<section class="choose" aria-labelledby="什么情况下选-context-mode">
+<h2 id="什么情况下选-context-mode">什么情况下选 Context Mode</h2>
 <ul>
-  <li><strong>Your developers' agents run commands on machines that reach production,</strong> and you want one policy that every agent follows before a command runs.</li>
-  <li><strong>You must show an auditor what the agents tried</strong> and which rule answered, with no command text in the record.</li>
-  <li><strong>You want each developer's memory and sessions in that developer's own stores,</strong> with a known retention time for each kind of data.</li>
-  <li><strong>You need an uptime level in writing:</strong> 99.9% a month on Standard, with service credits.</li>
+  <li><strong>开发者的智能体在能触达生产环境的机器上运行命令</strong>，而你希望有一条策略，让每个智能体在命令运行前都遵守。</li>
+  <li><strong>你需要向审计展示智能体尝试过什么、哪条规则作出了判定</strong>，且记录中不含命令文本。</li>
+  <li><strong>你希望每位开发者的记忆与会话都在其自己的存储里</strong>，每类数据有明确的保留时长。</li>
+  <li><strong>你需要白纸黑字的在线率承诺</strong>：Standard 每月 99.9%，附服务补偿。</li>
 </ul>
-<p>Standard is one plan for the whole team: one request pool, team Protect rules and the 99.9% SLA. The price is on <a href="/docs-cn/context-mode/pricing">Pricing</a>.</p>
+<p>Standard 是面向整个团队的一个套餐：一个请求池、团队保护规则和 99.9% SLA。价格见<a href="/docs-cn/context-mode/pricing">定价</a>。</p>
 </section>
 <div class="next">
-  <a class="btn btn-primary" href="https://console.contextmode.ai/app/billing?plan=standard" data-cta-link="security-standard">Start Standard</a>
+  <a class="btn btn-primary" href="https://console.contextmode.ai/app/billing?plan=standard" data-cta-link="security-standard">开通 Standard</a>
 </div>
 </article></main>
 <footer>
@@ -420,8 +420,8 @@
 <a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
 </div>
 </dialog>
-<script src="/attribution.js" defer></script>
-<script src="/onboard.js" defer></script>
-<script src="/site.js" defer></script>
+<script src="/docs-cn/context-mode/attribution.js" defer></script>
+<script src="/docs-cn/context-mode/onboard.js" defer></script>
+<script src="/docs-cn/context-mode/site.js" defer></script>
 </body>
 </html>
