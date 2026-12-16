@@ -10,7 +10,8 @@ body:
         - 下拉只列这类站；译文已在 hub 里，CI **不重译**，直接用现有中文内容出设计稿
         - CI 用 impeccable 出 2-3 个文档站设计方向（首页 hero + 文档页，用站内真实内容渲染），Playwright 截图回帖内嵌
         - 看完回复 `/reply 选 A/B/C`（可带修改意见）确认后，CI 按选定方向自建 web 端
-        - **与现有站并行**：新站建在独立目录 `<slug>-docs-cn-site/`，现有 `<slug>-docs-cn/` 不动；两者同时部署可对照。满意后再决定是否只保留带设计的目录（届时另开 issue 或手动清理）
+        - **与现有站并行**：并行站 slug 为 `<slug>-site`，建在独立目录 `<slug>-site-docs-cn/`，部署到 `/docs-cn/<slug>-site/`；现有 `<slug>-docs-cn/` 全程不动，两站同时在线可逐页对照（页面路径一致）
+        - 并行站是试用期变体，**不进 docs-compare 对照登记**；满意后决定是否只保留设计版（届时另开 issue 改名/清理，并补做对照登记）
         - CI 遇到不确定的点会回帖并打 `needs-input` label——**回复 `/reply <你的答复>`（或 `/continue`）即继续执行**，进度不丢
         - 额度耗尽回帖 quota-blocked，额度恢复后 `/continue` 断点续跑
   - type: dropdown
