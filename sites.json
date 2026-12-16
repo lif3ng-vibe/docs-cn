@@ -841,5 +841,25 @@
       "updatedAt": "2026-12-11",
       "upstreamSha": "96d5a490dcbda44d216a09ef2865414f26aa94d2"
     }
+  },
+  {
+    "name": "Context Mode",
+    "slug": "context-mode",
+    "desc": "Context Mode 官网中文镜像（非官方翻译）——编码智能体与模型平台之间的控制面：Gateway 托管网关折叠工具输出、执行保护规则、跨会话记忆/召回/技能；Engine 免费插件在本机沙箱跑于十一个编码智能体；136 页全量汉化（含博客 29 篇与基准证据页）。",
+    "tags": [
+      "ai-agent",
+      "cli-tool",
+      "memory"
+    ],
+    "orig": "https://contextmode.ai/",
+    "repo": "https://github.com/mksglu/context-mode",
+    "meta": {
+      "pages": "136 页（sitemap 122 + evidence/benchmarks 附属 14；每页 .md 副本与 llms.txt 随站镜像保留英文）",
+      "stack": "闭源服务端渲染静态站 → HTML 产物镜像汉化（无框架无构建，CI 纯拷贝）",
+      "snap": "2026-12-16",
+      "translatedAt": "2026-12-16",
+      "updatedAt": "2026-12-16"
+    },
+    "check": "html"
   }
 ]

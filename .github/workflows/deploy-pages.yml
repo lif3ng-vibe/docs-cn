@@ -188,6 +188,15 @@ jobs:
           mkdir -p _site
           cp -r app-store-compliance-docs-cn/site _site/app-store-compliance
 
+      # context-mode 是闭源服务端渲染静态站（contextmode.ai，无框架无构建；上游公开仓库
+      # mksglu/context-mode 为免费 Engine 插件，非网站源码）。
+      # HTML 产物镜像汉化：产物入库（site/ 资源与内链已带 /docs-cn/context-mode 前缀，
+      # herdr 口径），CI 纯拷贝零构建（同 herdr/diagram-design 先例）。
+      - name: Deploy context-mode-docs-cn from repo
+        run: |
+          mkdir -p _site
+          cp -r context-mode-docs-cn/site _site/context-mode
+
       # ag-ui 是 Mintlify 站（docs.ag-ui.com，源 ag-ui-protocol/ag-ui 仓库 docs/ 目录整拷）。
       # 匿名 npx mintlify export 出静态站（同 claude-mem/pi 先例，mintlify@4.2.992 同版），
       # prefix-dist.mjs 加 /docs-cn/ag-ui 前缀（含水合 assetPrefix 修补 + 删 air-gap 启动器）。
