@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>How to reduce Claude Code costs — Context Mode</title>
-<meta name="description" content="Where Claude Code spends tokens and how to cut them: tool output, tool schemas and cache rewrites, and what Context Mode changes in each.">
+<title>如何降低 Claude Code 开销——Context Mode</title>
+<meta name="description" content="Claude Code 的 token 花在哪里、怎么省：工具输出、工具 schema 与缓存重写，以及 Context Mode 在每一项上做了什么。">
 <link rel="canonical" href="https://contextmode.ai/guides/reduce-claude-code-costs">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/guides/reduce-claude-code-costs.md" title="How to reduce Claude Code costs — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="How to reduce Claude Code costs — Context Mode">
-<meta property="og:description" content="Where Claude Code spends tokens and how to cut them: tool output, tool schemas and cache rewrites, and what Context Mode changes in each.">
+<meta property="og:title" content="如何降低 Claude Code 开销——Context Mode">
+<meta property="og:description" content="Claude Code 的 token 花在哪里、怎么省：工具输出、工具 schema 与缓存重写，以及 Context Mode 在每一项上做了什么。">
 <meta property="og:url" content="https://contextmode.ai/guides/reduce-claude-code-costs">
 <meta property="og:image" content="https://contextmode.ai/og/pages/guides-reduce-claude-code-costs.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/guides-reduce-claude-code-costs.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Guide: How to reduce Claude Code costs.">
+<meta property="og:image:alt" content="指南：如何降低 Claude Code 开销。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="How to reduce Claude Code costs — Context Mode">
-<meta name="twitter:description" content="Where Claude Code spends tokens and how to cut them: tool output, tool schemas and cache rewrites, and what Context Mode changes in each.">
+<meta name="twitter:title" content="如何降低 Claude Code 开销——Context Mode">
+<meta name="twitter:description" content="Claude Code 的 token 花在哪里、怎么省：工具输出、工具 schema 与缓存重写，以及 Context Mode 在每一项上做了什么。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/guides-reduce-claude-code-costs.png">
-<meta name="twitter:image:alt" content="Guide: How to reduce Claude Code costs.">
+<meta name="twitter:image:alt" content="指南：如何降低 Claude Code 开销。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/guides/reduce-claude-code-costs#article","headline":"How to reduce Claude Code costs","description":"Where Claude Code spends tokens and how to cut them: tool output, tool schemas and cache rewrites, and what Context Mode changes in each.","url":"https://contextmode.ai/guides/reduce-claude-code-costs","mainEntityOfPage":"https://contextmode.ai/guides/reduce-claude-code-costs","inLanguage":"en","image":"https://contextmode.ai/og/pages/guides-reduce-claude-code-costs.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/guides/reduce-claude-code-costs#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"How to reduce Claude Code costs","item":"https://contextmode.ai/guides/reduce-claude-code-costs"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,74 +208,74 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid"><nav class="doc-side" aria-label="Guides"><p class="section-num doc-group">Guides</p><a href="/docs-cn/context-mode/guides/reduce-claude-code-costs" aria-current="page">How to reduce Claude Code costs</a><a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">What is a coding agent gateway?</a></nav><article class="doc"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><span aria-current="page">How to reduce Claude Code costs</span></li></ol></nav><h1>How to reduce Claude Code costs</h1>
-<p class="lede answer">To cut Claude Code costs, send less tool output, fewer tool schemas and fewer cache rewrites on each call, because Claude Code sends the whole conversation again on every call. Do the free steps first, then route Claude Code through <a href="/docs-cn/context-mode/">Context Mode</a>.</p>
-<p><strong>What to do:</strong></p>
+<main class="wrap doc-grid"><nav class="doc-side" aria-label="指南"><p class="section-num doc-group">指南</p><a href="/docs-cn/context-mode/guides/reduce-claude-code-costs" aria-current="page">如何降低 Claude Code 开销</a><a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">什么是编码智能体网关？</a></nav><article class="doc"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><span aria-current="page">如何降低 Claude Code 开销</span></li></ol></nav><h1>如何降低 Claude Code 开销</h1>
+<p class="lede answer">要降低 Claude Code 的开销，就要在每次调用里少发工具输出、少发工具 schema、少触发缓存重写——因为 Claude Code 每次调用都会把整段对话重新发一遍。先做免费的几步，再让 Claude Code 经由 <a href="/docs-cn/context-mode/">Context Mode</a>。</p>
+<p><strong>怎么做：</strong></p>
 <ol class="steps">
-  <li>Do the free steps from Anthropic&#39;s cost guide: see <a href="#yourself">what you can change yourself</a>.</li>
-  <li>Install your app its own way, then connect it (Claude Code, Codex, OpenCode, Pi and their desktop apps) to <a href="/docs-cn/context-mode/">Context Mode</a> with one command: <code>npx @context-mode/cli</code>. See the <a href="/docs-cn/context-mode/docs/quick-start">quick start</a>.</li>
-  <li>Watch your own tokens, cost and saving per request in the <a href="https://console.contextmode.ai">console</a>.</li>
+  <li>先做 Anthropic 开销指南里的免费步骤：见<a href="#你能自己改的部分">你能自己改的部分</a>。</li>
+  <li>用应用各自的方式装好，再用一条命令把 Claude Code、Codex、OpenCode、Pi 及其桌面应用接入 <a href="/docs-cn/context-mode/">Context Mode</a>：<code>npx @context-mode/cli</code>。见<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>。</li>
+  <li>在<a href="https://console.contextmode.ai">控制台</a>里查看每个请求自己的 token、开销与节省。</li>
 </ol>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">A guide to where Claude Code spends tokens, what you can change yourself, and what Context Mode changes on the request path.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Developers and CTOs who find Claude Code too expensive, on API billing or on a Claude plan.</dd></div>
-  <div><dt class="k">Clients</dt><dd class="v">Claude Code. Context Mode also works with Codex. Codex cost is measured per request, but no Codex A/B has been run yet.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">Paired runs of Claude Code on 2026-12-12 to 2026-12-14: the tasks that cost less through Context Mode in every pair, each with its pairs. <a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks and evidence</a>.</dd></div>
-  <div><dt class="k">Limits</dt><dd class="v">We measured cost at list price, not plan usage limits. A short question with few tool calls leaves little to save.</dd></div>
+  <div><dt class="k">这是什么</dt><dd class="v">一份指南：Claude Code 的 token 花在哪里、你能自己改什么、Context Mode 在请求路径上改了什么。</dd></div>
+  <div><dt class="k">写给谁</dt><dd class="v">觉得 Claude Code 太贵的开发者与 CTO，无论是 API 计费还是 Claude 套餐。</dd></div>
+  <div><dt class="k">客户端</dt><dd class="v">Claude Code。Context Mode 也支持 Codex。Codex 的开销按请求计，但尚未跑过 Codex 的 A/B 对比。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">2026-12-12 到 2026-12-14 的 Claude Code 配对运行：每组配对里经 Context Mode 都更省的任务，各自附配对明细。<a href="/docs-cn/context-mode/docs/benchmarks">基准测试与证据</a>。</dd></div>
+  <div><dt class="k">局限</dt><dd class="v">我们按目录价计量开销，不涉及套餐用量上限。工具调用少的简短问题，可省的空间也小。</dd></div>
 </dl>
 </section>
 
-<h2 id="where">Where Claude Code spends tokens</h2>
-<p>A coding agent sends the whole conversation to the model on every call. Four things decide the cost:</p>
+<h2 id="claude-code-的-token-花在哪里">Claude Code 的 token 花在哪里</h2>
+<p>编码智能体每次调用都把整段对话发给模型。有四件事决定开销：</p>
 <ul>
-  <li><strong>Tool output stays.</strong> A test run, a log or a JSON file the agent reads enters the conversation and is sent again on every later call of the session.</li>
-  <li><strong>Re-reads.</strong> For WebFetch, Claude Code hands each fetched page to a small helper call with no cache mark, so each read of the page is charged as fresh input.</li>
-  <li><strong>Cache rewrites.</strong> The provider caches the start of the prompt. If a tool changes text inside that cached part, the next call writes it to cache again. See <a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a>.</li>
-  <li><strong>Start cost.</strong> Tool schemas and the system prompt sit at the start of every request, and each new session writes part of that start to cache again.</li>
+  <li><strong>工具输出会留下</strong>。一次测试运行、一份日志或智能体读过的 JSON 文件会进入对话，并在会话后续每次调用里重发一遍。</li>
+  <li><strong>重复读取</strong>。WebFetch 场景下，Claude Code 把抓到的每个页面交给一个不带缓存标记的小型辅助调用，于是每读一次页面都按全新输入计费。</li>
+  <li><strong>缓存重写</strong>。模型平台会缓存提示词的开头部分。如果某个工具改动了缓存段里的文字，下一次调用就得重新写缓存。见<a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a>。</li>
+  <li><strong>起步开销</strong>。工具 schema 与系统提示词位于每个请求的开头，每个新会话都会把其中一部分重新写进缓存。</li>
 </ul>
-<p>Anthropic&#39;s own cost page puts the average at about $13 per developer per active day and $150 to $250 per developer per month across enterprise deployments (<a href="https://code.claude.com/docs/en/costs">Manage costs effectively</a>, read 2026-10-01).</p>
+<p>Anthropic 自己的开销页给出的平均值约为：每位开发者每个活跃日 $13，企业部署中每人每月 $150 到 $250（<a href="https://code.claude.com/docs/en/costs">Manage costs effectively</a>，读取于 2026-10-01）。</p>
 
-<h2 id="yourself">What you can change yourself</h2>
-<p>Anthropic&#39;s cost page lists steps that need no extra tool. Among them: manage context early, choose the right model, cut MCP server overhead, move instructions from CLAUDE.md into skills, adjust extended thinking, send verbose work to subagents, and write specific prompts (<a href="https://code.claude.com/docs/en/costs">Manage costs effectively</a>, read 2026-10-01). Do these first. They cost nothing.</p>
+<h2 id="你能自己改的部分">你能自己改的部分</h2>
+<p>Anthropic 的开销页列出了不需要额外工具的步骤。其中包括：尽早管理上下文、选对模型、削减 MCP 服务器开销、把 CLAUDE.md 里的指令挪进技能、调整扩展思考、把冗长工作交给子智能体、写更具体的提示词（<a href="https://code.claude.com/docs/en/costs">Manage costs effectively</a>，读取于 2026-10-01）。先做这些，它们分文不花。</p>
 
-<h2 id="gateway">What Context Mode changes</h2>
-<p>The gateway sits between Claude Code and the model API. It changes what each request carries, and does not change your files or your agent&#39;s settings.</p>
+<h2 id="context-mode-改了什么">Context Mode 改了什么</h2>
+<p>网关位于 Claude Code 与模型 API 之间。它改的是每个请求所携带的内容，不改你的文件，也不改你智能体的设置。</p>
 <div class="specs">
-  <div><span class="k"><a href="/docs-cn/context-mode/context-saving">Context Saving</a></span><span class="v">Test, build, install and log output folded the first time the model sees it. The failing test stays; passing tests become one line. The full output is archived.</span></div>
-  <div><span class="k"><a href="/docs-cn/context-mode/code-mode">Code Mode</a></span><span class="v">The agent writes a short script, the gateway runs it, and only what it prints reaches the model.</span></div>
-  <div><span class="k">Tool schemas</span><span class="v">Long tool descriptions are trimmed, and the model can ask for the full definition when it needs it.</span></div>
-  <div><span class="k">Cache marks</span><span class="v">The fixed part of the prompt start gets its own cache mark, and fetched pages are marked for a 5-minute cache. See <a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a>.</span></div>
-  <div><span class="k"><a href="/docs-cn/context-mode/docs/active-context">Active Context</a></span><span class="v">How much history a thread keeps: 200K, 500K or 1M. Older parts move to an archive the agent can read back.</span></div>
+  <div><span class="k"><a href="/docs-cn/context-mode/context-saving">上下文节省</a></span><span class="v">测试、构建、安装与日志输出，在模型第一次看到时就被折叠。失败的测试保留；通过的测试折成一行。完整输出会归档。</span></div>
+  <div><span class="k"><a href="/docs-cn/context-mode/code-mode">代码模式</a></span><span class="v">智能体写一小段脚本，网关运行它，只有它打印的内容到达模型。</span></div>
+  <div><span class="k">工具 schema</span><span class="v">冗长的工具描述会被裁剪，模型需要时可以索要完整定义。</span></div>
+  <div><span class="k">缓存标记</span><span class="v">提示词开头的固定部分有自己的缓存标记，抓取的页面则标记为 5 分钟缓存。见<a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a>。</span></div>
+  <div><span class="k"><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a></span><span class="v">一条线程保留多少历史：200K、500K 或 1M。更早的部分移入归档，智能体可以读回。</span></div>
 </div>
-<p>The gateway adds its own tools, memory and skills, and those cost tokens. The results below count both sides. Every change is listed in <a href="/docs-cn/context-mode/docs/how-saving-works">Context Saving</a>.</p>
+<p>网关会加上它自己的工具、记忆与技能，这些也要花 token。下面的结果把两边都算在内。每项改动都列在<a href="/docs-cn/context-mode/docs/how-saving-works">上下文节省</a>里。</p>
 
-<h2 id="results">What it saved</h2>
-<p>Paired runs of Claude Code, direct and through Context Mode, on 2026-12-12 to 2026-12-14. These are the tasks where it cost less in at least 4 of every 5 pairs, and in total. The pairs are in the <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">evidence</a>.</p>
+<h2 id="省了多少">省了多少</h2>
+<p>Claude Code 的配对运行，直连与经 Context Mode，时间 2026-12-12 到 2026-12-14。这些任务在每 5 组配对中至少 4 组、也在总计上更省。配对明细见<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">证据</a>。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Task</th><th>Model</th><th>Paired runs</th><th>Date</th><th>Through Context Mode</th></tr></thead>
+  <thead><tr><th>任务</th><th>模型</th><th>配对运行</th><th>日期</th><th>经 Context Mode</th></tr></thead>
   <tbody>
-    <tr><td>Look up a fact in a long web page</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/look-up-a-fact-in-a-long-web-page-haiku">79.3% lower cost</a></td></tr>
-    <tr><td>Facts from three spec pages</td><td>Claude Haiku 5.5</td><td class="mono">6</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-three-spec-pages-haiku">77.5% lower cost</a></td></tr>
-    <tr><td>Fix a red test in a Ruby project</td><td>Claude Opus 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus">32.2% lower cost</a></td></tr>
-    <tr><td>Facts from big public documents</td><td>Claude Haiku 5.5</td><td class="mono">15</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">22.7% lower cost</a></td></tr>
-    <tr><td>Questions about a week of server logs</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">21.9% lower cost</a></td></tr>
-    <tr><td>Questions about a payments export</td><td>Claude Haiku 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-payments-export-haiku">12.8% lower cost</a></td></tr>
-    <tr><td>Fix five failing areas of one repo</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">10.3% lower cost</a></td></tr>
-    <tr><td>Change a config file safely</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/change-a-config-file-safely-haiku">6.1% lower cost</a></td></tr>
+    <tr><td>在长网页里查一个事实</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 到 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/look-up-a-fact-in-a-long-web-page-haiku">开销低 79.3%</a></td></tr>
+    <tr><td>来自三个规格页的事实</td><td>Claude Haiku 5.5</td><td class="mono">6</td><td class="mono">2026-12-13 到 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-three-spec-pages-haiku">开销低 77.5%</a></td></tr>
+    <tr><td>修好 Ruby 项目里一个没过的测试</td><td>Claude Opus 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus">开销低 32.2%</a></td></tr>
+    <tr><td>来自大型公开文档的事实</td><td>Claude Haiku 5.5</td><td class="mono">15</td><td class="mono">2026-12-12 到 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">开销低 22.7%</a></td></tr>
+    <tr><td>关于一周服务器日志的问题</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-13 到 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">开销低 21.9%</a></td></tr>
+    <tr><td>关于支付导出数据的问题</td><td>Claude Haiku 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-payments-export-haiku">开销低 12.8%</a></td></tr>
+    <tr><td>修好一个仓库里五处失败的地方</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-12 到 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">开销低 10.3%</a></td></tr>
+    <tr><td>安全地改一个配置文件</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 到 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/change-a-config-file-safely-haiku">开销低 6.1%</a></td></tr>
   </tbody>
 </table></div>
-<p>Cost is API list price: Claude Code's own result direct, the gateway's ledger through Context Mode. <a href="/docs-cn/context-mode/benchmarks/platforms">What each task is, and what Context Mode did there</a>.</p>
+<p>开销按 API 目录价计：直连取 Claude Code 自己的结果，经 Context Mode 取网台账本。<a href="/docs-cn/context-mode/benchmarks/platforms">每个任务是什么，Context Mode 在那里做了什么</a>。</p>
 
-<h2 id="plans">On a Claude plan</h2>
-<p>We measured cost at list price, not plan usage limits. On API billing the saving is cash. On a Claude plan it is list-price value, not cash, and we make no claim about how long your plan&#39;s limits last.</p>
+<h2 id="在-claude-套餐上">在 Claude 套餐上</h2>
+<p>我们按目录价计量开销，不涉及套餐用量上限。API 计费下，省的是现金；在 Claude 套餐上，省的是目录价对应的价值，不是现金，我们也不对你的套餐限额能用多久做任何断言。</p>
 
 <div class="next">
-  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">Connect your agent</a>
-  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/benchmarks">See the benchmarks</a>
-  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a>
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">接好你的智能体</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/benchmarks">查看基准测试</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>
 </div>
 </article></main>
 <footer>

@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Privacy: your data stays on your machine — Context Mode</title>
-<meta name="description" content="Tool output, the index and the session log stay in ~/.context-mode on your machine. See what uses the network and how to purge data.">
+<title>隐私：你的数据留在你的机器上 — Context Mode</title>
+<meta name="description" content="工具输出、索引与会话日志都留在你机器的 ~/.context-mode 里。看看哪些环节会用网络，以及如何清除数据。">
 <link rel="canonical" href="https://contextmode.ai/docs/engine/privacy">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/engine/privacy.md" title="Privacy: your data stays on your machine — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Privacy: your data stays on your machine — Context Mode">
-<meta property="og:description" content="Tool output, the index and the session log stay in ~/.context-mode on your machine. See what uses the network and how to purge data.">
+<meta property="og:title" content="隐私：你的数据留在你的机器上 — Context Mode">
+<meta property="og:description" content="工具输出、索引与会话日志都留在你机器的 ~/.context-mode 里。看看哪些环节会用网络，以及如何清除数据。">
 <meta property="og:url" content="https://contextmode.ai/docs/engine/privacy">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-engine-privacy.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-engine-privacy.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · Engine: Your data stays on your machine.">
+<meta property="og:image:alt" content="文档 · Engine：你的数据留在你的机器上。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Privacy: your data stays on your machine — Context Mode">
-<meta name="twitter:description" content="Tool output, the index and the session log stay in ~/.context-mode on your machine. See what uses the network and how to purge data.">
+<meta name="twitter:title" content="隐私：你的数据留在你的机器上 — Context Mode">
+<meta name="twitter:description" content="工具输出、索引与会话日志都留在你机器的 ~/.context-mode 里。看看哪些环节会用网络，以及如何清除数据。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-engine-privacy.png">
-<meta name="twitter:image:alt" content="Docs · Engine: Your data stays on your machine.">
+<meta name="twitter:image:alt" content="文档 · Engine：你的数据留在你的机器上。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/engine/privacy#article","headline":"Privacy: your data stays on your machine","description":"Tool output, the index and the session log stay in ~/.context-mode on your machine. See what uses the network and how to purge data.","url":"https://contextmode.ai/docs/engine/privacy","mainEntityOfPage":"https://contextmode.ai/docs/engine/privacy","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-engine-privacy.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/engine/privacy#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Privacy","item":"https://contextmode.ai/docs/engine/privacy"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,75 +209,75 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy" aria-current="page">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Privacy</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy" aria-current="page">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Privacy</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/engine/privacy.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Privacy: your data stays on your machine</h1>
-<p class="lede answer">Your tool output, the search index and the session log stay in <code>~/.context-mode</code> on your machine. The network comes in at four clear points, and you can delete any session, source or project at once with <code>ctx_purge</code>.</p>
-<p class="eng-badge" aria-label="Free, local, private, forever"><span>Free</span> · <span>Local</span> · <span>Private</span> · <span>Forever</span></p>
-<p class="eng-badge-note">Context Mode Engine is source-available under the <a href="https://github.com/mksglu/context-mode/blob/main/LICENSE" data-install="eng-license">Elastic License 2.0</a>. Free to use, for all time. It runs on your machine and keeps your data in <code>~/.context-mode</code>.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy" aria-current="page">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav><article class="doc"><details class="doc-mnav"><summary>隐私</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy" aria-current="page">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">隐私</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/engine/privacy.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>隐私：你的数据留在你的机器上</h1>
+<p class="lede answer">你的工具输出、搜索索引和会话日志都留在你机器的 <code>~/.context-mode</code> 里。网络只出现在四个明确的环节，而你随时可以用 <code>ctx_purge</code> 一步删除任何会话、来源或项目。</p>
+<p class="eng-badge" aria-label="免费、本地、私密、永久"><span>免费</span> · <span>本地</span> · <span>私密</span> · <span>永久</span></p>
+<p class="eng-badge-note">Context Mode Engine 源码可得，采用 <a href="https://github.com/mksglu/context-mode/blob/main/LICENSE" data-install="eng-license">Elastic License 2.0</a>，永久免费使用。它跑在你自己的机器上，数据都留在 <code>~/.context-mode</code>。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">One SQLite database per project at <code>~/.context-mode/projects/&lt;key&gt;/context.db</code>, on your machine, outside your repo.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Anyone who wants to know where their code and tool output go before they add a plugin to their agent.</dd></div>
-  <div><dt class="k">Agents</dt><dd class="v">The same data rules apply in all eleven: Claude Code, Codex, Gemini CLI, Qwen Code, Copilot CLI, VS Code, Kiro, ZCode, OpenCode, Pi and OMP.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">A source read of the plugin on 2026-11-01 found network code in two places: the URL fetch of <code>ctx_index</code> and the git calls of doctor and upgrade (<a href="https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/README.md#7-security-model" data-install="eng-privacy-github">security model in the source</a>).</dd></div>
-  <div><dt class="k">Scope</dt><dd class="v">Indexed items idle for 30 days go, each project keeps at most 500 MB, idle projects go after 14 days, and <code>ctx_purge</code> deletes at once.</dd></div>
+  <div><dt class="k">它是什么</dt><dd class="v">每个项目一份 SQLite 数据库，位于 <code>~/.context-mode/projects/&lt;key&gt;/context.db</code>，在你机器上、你的仓库之外。</dd></div>
+  <div><dt class="k">写给谁</dt><dd class="v">所有想在给智能体装插件之前，先弄清代码与工具输出去向的人。</dd></div>
+  <div><dt class="k">智能体</dt><dd class="v">十一个智能体遵循同一套数据规则：Claude Code、Codex、Gemini CLI、Qwen Code、Copilot CLI、VS Code、Kiro、ZCode、OpenCode、Pi 与 OMP。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">2026-11-01 对插件源码的一次通读发现，网络代码只出现在两处：<code>ctx_index</code> 的 URL 抓取，以及 doctor 与 upgrade 的 git 调用（<a href="https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/README.md#7-security-model" data-install="eng-privacy-github">源码中的安全模型</a>）。</dd></div>
+  <div><dt class="k">作用范围</dt><dd class="v">已索引内容闲置 30 天后删除，每个项目至多保留 500 MB，闲置项目 14 天后删除，<code>ctx_purge</code> 则可立即删除。</dd></div>
 </dl>
 </section>
 
-<h2 id="problem">The question: where does my code go?</h2>
-<p>A plugin in your agent sees your test logs, your files and your web pages. Before you install one, you want a clear answer. Where does that data live? What goes over the network? How do you delete it?</p>
+<h2 id="问题我的代码去了哪里">问题：我的代码去了哪里？</h2>
+<p>智能体里的插件看得见你的测试日志、你的文件和你的网页。在装一个插件之前，你想要一个明确的答案：这些数据存在哪里？哪些会走网络？怎么删掉它？</p>
 
-<h2 id="where">Where your data lives</h2>
-<p>Context Mode Engine keeps one database for each project:</p>
+<h2 id="你的数据存在哪里">你的数据存在哪里</h2>
+<p>Context Mode Engine 为每个项目保留一份数据库：</p>
 <pre class="x-pre"><code>~/.context-mode/projects/&lt;key&gt;/context.db</code></pre>
-<p>The key comes from the path of your git repo, so all worktrees of one repo share one database. The file sits in your home folder, outside your repo, so it stays out of your commits. It holds:</p>
+<p>key 取自你的 git 仓库路径，所以同一仓库的所有工作树共享一份数据库。文件放在你的主目录里、仓库之外，因此不会进你的提交。里面装的是：</p>
 <ul>
-  <li>the tool output the Engine kept out of the context,</li>
-  <li>the search index over that output,</li>
-  <li>the session log: your prompts, edits, commands and tool errors.</li>
+  <li>被 Engine 挡在上下文之外的工具输出，</li>
+  <li>建立在这些输出之上的搜索索引，</li>
+  <li>会话日志：你的提示、编辑、命令与工具报错。</li>
 </ul>
-<p>The same folder also holds <code>backups/</code>, <code>reports/</code> from doctor, and <code>hook-errors.log</code>. Search runs on SQLite FTS5 (SQLite full-text search) and your own runtimes, all on your machine.</p>
+<p>同一文件夹里还有 <code>backups/</code>、doctor 生成的 <code>reports/</code>，以及 <code>hook-errors.log</code>。搜索跑在 SQLite FTS5（SQLite 全文搜索）和你自己的运行时上，全部都在你的机器上。</p>
 
-<h2 id="network">What uses the network</h2>
-<section class="free-private" aria-labelledby="usage-data">
-<h3 id="usage-data">Zero usage data, zero model calls</h3>
-<p>Your usage data stays on your machine, and only your agent talks to a model. It builds its index, its search results and its state blocks with rules and BM25 ranking (a formula that scores how well a text matches your query), all on your machine.</p>
-<p>The Gateway works in a different way: your prompts and tool output pass through its hosted service on Cloudflare. The usage data line above covers the Engine only. Read the Gateway data terms on the <a href="/docs-cn/context-mode/privacy">privacy page</a>.</p>
+<h2 id="哪些环节会用网络">哪些环节会用网络</h2>
+<section class="free-private" aria-labelledby="零用量数据零模型调用">
+<h3 id="零用量数据零模型调用">零用量数据，零模型调用</h3>
+<p>你的用量数据留在你的机器上，与模型对话的也只有你的智能体。索引、搜索结果和状态块都靠规则与 BM25 排序（一种给文本与查询匹配程度打分的公式）来构建，全程在你的机器上。</p>
+<p>Gateway 的运作方式不同：你的提示与工具输出会经过它在 Cloudflare 上的托管服务。上面的用量数据一条只针对 Engine。Gateway 的数据条款见<a href="/docs-cn/context-mode/privacy">隐私页</a>。</p>
 </section>
-<p>The network comes in at four points:</p>
+<p>网络出现在四个环节：</p>
 <ul>
-  <li><strong>Install and update.</strong> Your agent's own install command, or npm and git, fetch the package.</li>
-  <li><strong>Version check.</strong> Doctor runs <code>git ls-remote https://github.com/mksglu/context-mode.git release</code> to see if a new version is out. It waits 10 s at most. Offline, the check prints <code>unknown</code> for the version, and the other checks go on.</li>
-  <li><strong>URLs you ask for.</strong> <code>ctx_index</code> fetches a URL when your agent asks for it. It blocks private and link-local addresses, and it checks again at each redirect.</li>
-  <li><strong>Code your agent runs.</strong> Code from <code>ctx_execute</code> runs as your user, with your network, like any command in your shell.</li>
+  <li><strong>安装与更新。</strong>智能体自己的安装命令，或 npm 与 git，会抓取软件包。</li>
+  <li><strong>版本检查。</strong>Doctor 会运行 <code>git ls-remote https://github.com/mksglu/context-mode.git release</code>，看是否出了新版本。它至多等待 10 s。离线时，这一检查把版本打印为 <code>unknown</code>，其余检查继续进行。</li>
+  <li><strong>你指定的 URL。</strong>当你的智能体提出请求，<code>ctx_index</code> 会抓取那个 URL。它拦截私有地址与链路本地地址，并在每一次重定向时重新校验。</li>
+  <li><strong>你的智能体运行的代码。</strong><code>ctx_execute</code> 的代码以你的用户身份、用你的网络运行，和你 shell 里的任何命令一样。</li>
 </ul>
-<p>Doctor and the debug report remove secrets by their structure before they print.</p>
+<p>Doctor 与调试报告在打印之前，会按结构特征先移除其中的机密。</p>
 
-<h2 id="retention">How long data stays</h2>
-<p>The Engine cleans up old data by itself. Cleanup runs while every agent has the project closed.</p>
+<h2 id="数据保留多久">数据保留多久</h2>
+<p>Engine 会自行清理旧数据。清理只在所有智能体都关闭该项目时运行。</p>
 <ul>
-  <li>An indexed item goes after 30 days with zero reads.</li>
-  <li>Each project keeps at most 500 MB of indexed output. Above that, the oldest items go first.</li>
-  <li>A whole project goes after 14 days closed in every agent.</li>
+  <li>已索引内容在 30 天零读取后删除。</li>
+  <li>每个项目至多保留 500 MB 已索引输出。超出后，最旧的内容先删除。</li>
+  <li>整个项目在所有智能体中都关闭 14 天后删除。</li>
 </ul>
-<p>The session log stays until you purge it. The project you have open stays in place.</p>
+<p>会话日志一直保留，直到你清除它。你正打开的项目原地不动。</p>
 
-<h2 id="purge">Delete data now with ctx_purge</h2>
-<p>Ask your agent to call <code>ctx_purge</code>. Each call takes exactly one scope: a session, a source or the whole project. It deletes for good, in one write, on this project's database only.</p>
+<h2 id="用-ctx_purge-立即删除数据">用 ctx_purge 立即删除数据</h2>
+<p>让你的智能体调用 <code>ctx_purge</code>。每次调用只接受一个范围：一个会话、一个来源，或整个项目。它在一次写入中永久删除，且只动这个项目的数据库。</p>
 <pre class="x-pre"><code>ctx_purge({ session: "&lt;session id&gt;" })      # the session log of one session
 ctx_purge({ source: "nested/notes.md" })     # one indexed source
 ctx_purge({ project: true })                 # all events, chunks and sources of this project</code></pre>
-<p>To clear a project by hand, delete its folder under <code>~/.context-mode/projects/</code>.</p>
+<p>要手动清掉一个项目，删除它在 <code>~/.context-mode/projects/</code> 下的文件夹即可。</p>
 
-<h2 id="what-you-get">What you get</h2>
-<p>You know where every byte lives: in one file per project, in your home folder. You know the four points where the network comes in. You decide how long data stays, and one tool call deletes it.</p>
+<h2 id="你得到什么">你得到什么</h2>
+<p>你清楚每个字节存在哪里：每项目一个文件，就在你的主目录里。你清楚网络出现的四个环节。数据保留多久由你决定，一次工具调用就能删掉。</p>
 
 
 
-<h2 id="prompts">Prompts to give your agent</h2>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Use ctx_purge to delete the index for this session only." data-install="eng-privacy-p1" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Use ctx_purge to delete the index for this session only.</pre></figure>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Explain the difference between Context Mode Engine and Context Mode Gateway in three sentences." data-install="eng-privacy-p2" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Explain the difference between Context Mode Engine and Context Mode Gateway in three sentences.</pre></figure>
+<h2 id="可以发给智能体的提示词">可以发给智能体的提示词</h2>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Use ctx_purge to delete the index for this session only." data-install="eng-privacy-p1" aria-label="复制这条提示词">复制</button></div><pre class="prompt-b">Use ctx_purge to delete the index for this session only.</pre></figure>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Explain the difference between Context Mode Engine and Context Mode Gateway in three sentences." data-install="eng-privacy-p2" aria-label="复制这条提示词">复制</button></div><pre class="prompt-b">Explain the difference between Context Mode Engine and Context Mode Gateway in three sentences.</pre></figure>
 
 <script type="text/markdown" class="for-agents" id="for-agents">
 ## For AI agents
@@ -308,10 +308,10 @@ Source: https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8
 </script>
 
 <div class="next">
-  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/engine/agents">Eleven agents, one plugin: how each one connects</a>
-  <a class="btn btn-ghost" href="https://github.com/mksglu/context-mode" data-install="eng-privacy-github">Source on GitHub</a>
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/engine/agents">十一个智能体，一个插件：各自的接入方式</a>
+  <a class="btn btn-ghost" href="https://github.com/mksglu/context-mode" data-install="eng-privacy-github">GitHub 上的源码</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/engine/security"><span>Previous</span><b>Security</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine/agents"><span>Next</span><b>Agents</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#problem">The question: where does my code go?</a><a href="#where">Where your data lives</a><a href="#network">What uses the network</a><a href="#retention">How long data stays</a><a href="#purge">Delete data now with ctx_purge</a><a href="#what-you-get">What you get</a><a href="#prompts">Prompts to give your agent</a></aside></main>
+<nav class="doc-pager" aria-label="上一页与下一页"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/engine/security"><span>上一页</span><b>安全</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine/agents"><span>下一页</span><b>智能体</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#问题我的代码去了哪里">问题：我的代码去了哪里？</a><a href="#你的数据存在哪里">你的数据存在哪里</a><a href="#哪些环节会用网络">哪些环节会用网络</a><a href="#数据保留多久">数据保留多久</a><a href="#用-ctx_purge-立即删除数据">用 ctx_purge 立即删除数据</a><a href="#你得到什么">你得到什么</a><a href="#可以发给智能体的提示词">可以发给智能体的提示词</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

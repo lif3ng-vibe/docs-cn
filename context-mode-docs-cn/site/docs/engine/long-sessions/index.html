@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Long sessions and compaction: keep your place — Context Mode</title>
-<meta name="description" content="When the agent compacts, Context Mode Engine hands it a 2.0 KB state block from the session log, and ctx_resume brings back any row.">
+<title>长会话与压缩：进度不丢 — Context Mode</title>
+<meta name="description" content="智能体压缩时，Context Mode Engine 会从会话日志递给它一个 2.0 KB 的状态块，ctx_resume 则能取回任何一行。">
 <link rel="canonical" href="https://contextmode.ai/docs/engine/long-sessions">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/engine/long-sessions.md" title="Long sessions and compaction: keep your place — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Long sessions and compaction: keep your place — Context Mode">
-<meta property="og:description" content="When the agent compacts, Context Mode Engine hands it a 2.0 KB state block from the session log, and ctx_resume brings back any row.">
+<meta property="og:title" content="长会话与压缩：进度不丢 — Context Mode">
+<meta property="og:description" content="智能体压缩时，Context Mode Engine 会从会话日志递给它一个 2.0 KB 的状态块，ctx_resume 则能取回任何一行。">
 <meta property="og:url" content="https://contextmode.ai/docs/engine/long-sessions">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-engine-long-sessions.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-engine-long-sessions.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · Engine: Keep your place after compaction.">
+<meta property="og:image:alt" content="文档 · Engine：压缩之后进度不丢。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Long sessions and compaction: keep your place — Context Mode">
-<meta name="twitter:description" content="When the agent compacts, Context Mode Engine hands it a 2.0 KB state block from the session log, and ctx_resume brings back any row.">
+<meta name="twitter:title" content="长会话与压缩：进度不丢 — Context Mode">
+<meta name="twitter:description" content="智能体压缩时，Context Mode Engine 会从会话日志递给它一个 2.0 KB 的状态块，ctx_resume 则能取回任何一行。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-engine-long-sessions.png">
-<meta name="twitter:image:alt" content="Docs · Engine: Keep your place after compaction.">
+<meta name="twitter:image:alt" content="文档 · Engine：压缩之后进度不丢。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/engine/long-sessions#article","headline":"Long sessions and compaction: keep your place","description":"When the agent compacts, Context Mode Engine hands it a 2.0 KB state block from the session log, and ctx_resume brings back any row.","url":"https://contextmode.ai/docs/engine/long-sessions","mainEntityOfPage":"https://contextmode.ai/docs/engine/long-sessions","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-engine-long-sessions.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/engine/long-sessions#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Long sessions","item":"https://contextmode.ai/docs/engine/long-sessions"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,65 +209,65 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions" aria-current="page">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Long sessions</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions" aria-current="page">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Long sessions</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/engine/long-sessions.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Long sessions and compaction: keep your place</h1>
-<p class="lede answer">Compaction is the step where your agent shrinks the conversation to a short summary when its context window is full. After compaction, your agent asks what you were doing. Context Mode Engine keeps a session log on your machine and hands the agent a short state block on the next turn. The agent picks up the task, and <code>ctx_resume</code> reads any full row from the log by its <code>seq</code>, the row number that each step gets in the log.</p>
-<p class="eng-badge" aria-label="Free, local, private, forever"><span>Free</span> · <span>Local</span> · <span>Private</span> · <span>Forever</span></p>
-<p class="eng-badge-note">Context Mode Engine is source-available under the <a href="https://github.com/mksglu/context-mode/blob/main/LICENSE" data-install="eng-license">Elastic License 2.0</a>. Free to use, for all time. It runs on your machine and keeps your data in <code>~/.context-mode</code>.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions" aria-current="page">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav><article class="doc"><details class="doc-mnav"><summary>长会话</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions" aria-current="page">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">长会话</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/engine/long-sessions.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>长会话与压缩：进度不丢</h1>
+<p class="lede answer">压缩是智能体在上下文窗口装满时，把整段对话缩成一段短摘要的那一步。压缩之后，你的智能体会问你刚才在做什么。Context Mode Engine 在你的机器上保留一份会话日志，并在下一轮递给智能体一小块状态块。智能体接着干活；<code>ctx_resume</code> 则能按 <code>seq</code>（日志里每一步拿到的行号）取回日志中任何一整行。</p>
+<p class="eng-badge" aria-label="免费、本地、私密、永久"><span>免费</span> · <span>本地</span> · <span>私密</span> · <span>永久</span></p>
+<p class="eng-badge-note">Context Mode Engine 源码可得，采用 <a href="https://github.com/mksglu/context-mode/blob/main/LICENSE" data-install="eng-license">Elastic License 2.0</a>，永久免费使用。它跑在你自己的机器上，数据都留在 <code>~/.context-mode</code>。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">A session log in <code>context.db</code>, a state block of at most 2,048 B after compaction, and the <code>ctx_resume</code> tool.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Anyone who runs long sessions in a coding agent and wants the agent to keep its place after compaction.</dd></div>
-  <div><dt class="k">Agents</dt><dd class="v">State block and recall block: Claude Code, Codex, Gemini CLI, Qwen Code, Copilot CLI, VS Code and ZCode. State block only: Pi, OMP and OpenCode. Kiro: the agent calls <code>ctx_resume</code> to read the state block.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">A 2.0 KB state block from a 432.5 KB session. The session is synthetic: 40 tool outputs made with a fixed seed. Median of 5 runs in the 2026-10-31 benchmark (<a href="/docs-cn/context-mode/benchmarks/engine/2026-10-31.md">raw file</a>).</dd></div>
-  <div><dt class="k">Scope</dt><dd class="v">The log holds prompts, edits, commands, tool errors, index calls, cost and decisions for each project on your machine.</dd></div>
+  <div><dt class="k">它是什么</dt><dd class="v">一份存在 <code>context.db</code> 里的会话日志，压缩后至多 2,048 B 的状态块，外加 <code>ctx_resume</code> 工具。</dd></div>
+  <div><dt class="k">写给谁</dt><dd class="v">在编码智能体里跑长会话、希望智能体压缩之后仍接得上进度的人。</dd></div>
+  <div><dt class="k">智能体</dt><dd class="v">状态块与召回块：Claude Code、Codex、Gemini CLI、Qwen Code、Copilot CLI、VS Code 与 ZCode。仅状态块：Pi、OMP 与 OpenCode。Kiro：由智能体调用 <code>ctx_resume</code> 读取状态块。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">432.5 KB 的会话，压成 2.0 KB 的状态块。会话为合成数据：以固定种子生成的 40 条工具输出。2026-10-31 基准测试，5 次运行取中位数（<a href="/docs-cn/context-mode/benchmarks/engine/2026-10-31.md">原始数据</a>）。</dd></div>
+  <div><dt class="k">作用范围</dt><dd class="v">日志按你机器上的每个项目，记录提示、编辑、命令、工具报错、索引调用、开销与决定。</dd></div>
 </dl>
 </section>
 
-<h2 id="problem">The problem: the agent starts over</h2>
-<p>A long session fills the context window. The agent then compacts: it swaps the old turns for a short summary and starts a fresh context. The next answer reads "What were we working on?" You explain the task again, and the agent reads the same files again.</p>
+<h2 id="问题智能体从头再来">问题：智能体从头再来</h2>
+<p>长会话把上下文窗口填满。于是智能体开始压缩：把旧轮次换成一段短摘要，重开一个全新上下文。下一句回答变成"我们刚才在做什么？"你把任务再讲一遍，智能体把同样的文件再读一遍。</p>
 
-<h2 id="session-log">What the Engine does: it keeps a session log</h2>
-<p>The hooks write each step of the session to <code>context.db</code> on your machine, one row per step. Each row has a number, called <code>seq</code>. The log holds:</p>
+<h2 id="engine-做什么它保留一份会话日志">Engine 做什么：它保留一份会话日志</h2>
+<p>钩子把会话的每一步写进你机器上的 <code>context.db</code>，一步一行。每行都有一个编号，叫 <code>seq</code>。日志记下：</p>
 <ul>
-  <li>each prompt you type,</li>
-  <li>each file the agent edits,</li>
-  <li>each command it runs,</li>
-  <li>each tool error, index call, cost row and decision.</li>
+  <li>你输入的每条提示，</li>
+  <li>智能体编辑的每个文件，</li>
+  <li>它运行的每条命令，</li>
+  <li>每条工具报错、索引调用、开销记录与决定。</li>
 </ul>
-<p>The Engine builds this log with rules and BM25 ranking (a formula that scores how well a text matches your words). It makes zero model calls.</p>
+<p>Engine 用规则和 BM25 排序（一种给文本与你的用词匹配程度打分的公式）来构建这份日志，全程零模型调用。</p>
 
-<h2 id="state-block">At compaction: a state block of at most 2,048 B</h2>
-<p>When the agent compacts, the Engine builds a state block from the log. The block is at most 2,048 B. It draws on the rows that tell the story: your prompts, the edits, the commands and the tool errors. Every line stays whole. A long line becomes a <code>ctx_resume(seq)</code> pointer to the full row.</p>
-<p>The agent gets the block on the next turn. Claude Code, Codex, Qwen Code and ZCode give it at SessionStart. Gemini CLI, Copilot CLI and VS Code give it with the next prompt. Pi, OMP and OpenCode give it from inside the agent process. The table on <a href="/docs-cn/context-mode/docs/engine/agents">Eleven agents, one plugin</a> shows the events for each host.</p>
-<p>In the 2026-10-31 benchmark, a long session of 40 tool outputs made a 432.5 KB transcript. <code>ctx_resume</code> gave it back as a 2.0 KB state block. That is the median of 5 runs on seeded test outputs, measured in bytes (<a href="/docs-cn/context-mode/benchmarks/engine/2026-10-31.md">raw file</a>, <a href="https://github.com/mksglu/context-mode/blob/0841fda68b133523f783c61dc3910c023a8e73a6/bench/results/2026-10-31-darwin-arm64.md" data-install="eng-long-sessions-github">source on GitHub</a>).</p>
+<h2 id="压缩时至多-2048-b-的状态块">压缩时：至多 2,048 B 的状态块</h2>
+<p>智能体压缩时，Engine 从日志里拼出一个状态块，至多 2,048 B。它取的是那些讲清来龙去脉的行：你的提示、编辑、命令和工具报错。每一行都保持完整；太长的行变成一个指向完整行的 <code>ctx_resume(seq)</code> 指针。</p>
+<p>智能体在下一轮拿到这个块。Claude Code、Codex、Qwen Code 与 ZCode 在 SessionStart 时给出；Gemini CLI、Copilot CLI 与 VS Code 随下一条提示给出；Pi、OMP 与 OpenCode 从智能体进程内部给出。<a href="/docs-cn/context-mode/docs/engine/agents">十一个智能体，一个插件</a>中的表格列出了每个宿主的对应事件。</p>
+<p>在 2026-10-31 基准测试里，一段含 40 条工具输出的长会话生成了 432.5 KB 的记录；<code>ctx_resume</code> 把它收成 2.0 KB 的状态块。这是在种子化测试输出上 5 次运行的中位数，按字节计（<a href="/docs-cn/context-mode/benchmarks/engine/2026-10-31.md">原始数据</a>，<a href="https://github.com/mksglu/context-mode/blob/0841fda68b133523f783c61dc3910c023a8e73a6/bench/results/2026-10-31-darwin-arm64.md" data-install="eng-long-sessions-github">GitHub 上的源码</a>）。</p>
 
-<h2 id="resume">Bring back any row with ctx_resume</h2>
-<p>Ask the agent to call <code>ctx_resume</code>. Called on its own, it returns the state block. With a <code>seq</code>, it returns that one row in full, for example the whole output of an earlier <code>npm test</code>.</p>
+<h2 id="用-ctx_resume-取回任何一行">用 ctx_resume 取回任何一行</h2>
+<p>让智能体调用 <code>ctx_resume</code>。不带参数调用时，它返回状态块；带上 <code>seq</code> 时，它完整返回那一行，比如某次早先 <code>npm test</code> 的全部输出。</p>
 <pre class="x-pre"><code>ctx_resume()            # the state block, at most 2,048 B
 ctx_resume({ seq: 3 })  # row 3 of the session log, in full</code></pre>
 
-<h2 id="recall-block">On each prompt: a recall block</h2>
-<p>In seven agents, the Engine also reads each new prompt and searches the log for rows that match it. It adds those rows to the prompt as a recall block of at most 2,048 B, always as whole rows. The same rows always give the same bytes. The seven agents are Claude Code, Codex, Gemini CLI, Qwen Code, Copilot CLI, VS Code and ZCode.</p>
+<h2 id="每条提示一个召回块">每条提示：一个召回块</h2>
+<p>在七个智能体里，Engine 还会读每条新提示，并在日志中搜索与之匹配的行，把这些行以至多 2,048 B 的召回块附到提示上，且始终是整行。同样的行永远给出同样的字节。这七个智能体是 Claude Code、Codex、Gemini CLI、Qwen Code、Copilot CLI、VS Code 与 ZCode。</p>
 
-<h2 id="what-you-get">What you get</h2>
-<p>After compaction, the agent reads a short state block and goes on with the task. You skip the second explanation. The full log stays on your machine, and <code>ctx_resume</code> brings back any row when the agent needs the detail.</p>
+<h2 id="你得到什么">你得到什么</h2>
+<p>压缩之后，智能体读一小块状态块就接着干任务。你不用再解释第二遍。完整日志留在你的机器上，智能体需要细节时，<code>ctx_resume</code> 随时取回任何一行。</p>
 
-<div class="eng-sess" data-eng-demo="session"><ol class="eng-sess-t"><li data-kind="prompt">Prompt: fix the login test</li><li data-kind="edit">Edit: src/auth.ts</li><li data-kind="command">Command: npm test</li><li data-kind="error">Tool error: timeout in login.spec.ts</li><li data-kind="edit">Edit: src/auth.ts</li><li data-kind="command">Command: npm test</li><li data-kind="decision">Decision: keep the session cookie</li><li data-kind="compact" class="eng-sess-c">Compaction: the agent starts a fresh context</li><li data-kind="state">State block: 2.0 KB from a 432.5 KB session, given on the next turn</li><li data-kind="resume">ctx_resume with seq 3: the full row 3, the first npm test</li></ol><pre class="x-pre eng-sess-state">&lt;context_mode_state session="s-4f2a" upto="7"&gt;
+<div class="eng-sess" data-eng-demo="session"><ol class="eng-sess-t"><li data-kind="prompt">提示：修复登录测试</li><li data-kind="edit">编辑：src/auth.ts</li><li data-kind="command">命令：npm test</li><li data-kind="error">工具报错：timeout in login.spec.ts</li><li data-kind="edit">编辑：src/auth.ts</li><li data-kind="command">命令：npm test</li><li data-kind="decision">决定：保留会话 cookie</li><li data-kind="compact" class="eng-sess-c">压缩：智能体重开全新上下文</li><li data-kind="state">状态块：432.5 KB 的会话收成 2.0 KB，下一轮给出</li><li data-kind="resume">ctx_resume 序号 3：完整的第 3 行，即第一次 npm test</li></ol><pre class="x-pre eng-sess-state">&lt;context_mode_state session="s-4f2a" upto="7"&gt;
 now: fix the login test
 error #4 Bash: timeout in login.spec.ts
 edited src/auth.ts x2
 decided #7: keep the session cookie
 more: ctx_search(queries:["login.spec.ts"], scope:"session")
-&lt;/context_mode_state&gt;</pre><p class="x-note">The block above is a short sample. The 2.0 KB and 432.5 KB sizes come from the 2026-10-31 bench, row E (<a href="/docs-cn/context-mode/benchmarks/engine/2026-10-31.md">raw file</a>).</p></div>
+&lt;/context_mode_state&gt;</pre><p class="x-note">上面的块是简短示例。2.0 KB 与 432.5 KB 两个数字出自 2026-10-31 基准测试的 E 行（<a href="/docs-cn/context-mode/benchmarks/engine/2026-10-31.md">原始数据</a>）。</p></div>
 
 
 
-<h2 id="prompts">Prompts to give your agent</h2>
-<p>Paste one into your agent. Each prompt shows in full.</p>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Call ctx_resume and tell me where we left off." data-install="eng-long-sessions-p9" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Call ctx_resume and tell me where we left off.</pre></figure>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Search the earlier test output with ctx_search for &quot;timeout&quot; and show the top hit." data-install="eng-long-sessions-p8" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Search the earlier test output with ctx_search for "timeout" and show the top hit.</pre></figure>
+<h2 id="可以发给智能体的提示词">可以发给智能体的提示词</h2>
+<p>粘一条进你的智能体。每条提示词都完整可见。</p>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Call ctx_resume and tell me where we left off." data-install="eng-long-sessions-p9" aria-label="复制这条提示词">复制</button></div><pre class="prompt-b">Call ctx_resume and tell me where we left off.</pre></figure>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Search the earlier test output with ctx_search for &quot;timeout&quot; and show the top hit." data-install="eng-long-sessions-p8" aria-label="复制这条提示词">复制</button></div><pre class="prompt-b">Search the earlier test output with ctx_search for "timeout" and show the top hit.</pre></figure>
 
 <script type="text/markdown" class="for-agents" id="for-agents">
 ## For AI agents
@@ -298,10 +298,10 @@ Source: https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8
 </script>
 
 <div class="next">
-  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/engine/security">Security: your agent permissions stay in charge</a>
-  <a class="btn btn-ghost" href="https://github.com/mksglu/context-mode" data-install="eng-long-sessions-github">Source on GitHub</a>
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/engine/security">安全：你的智能体权限始终说了算</a>
+  <a class="btn btn-ghost" href="https://github.com/mksglu/context-mode" data-install="eng-long-sessions-github">GitHub 上的源码</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/engine/search"><span>Previous</span><b>Search and index</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine/security"><span>Next</span><b>Security</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#problem">The problem: the agent starts over</a><a href="#session-log">What the Engine does: it keeps a session log</a><a href="#state-block">At compaction: a state block of at most 2,048 B</a><a href="#resume">Bring back any row with ctx_resume</a><a href="#recall-block">On each prompt: a recall block</a><a href="#what-you-get">What you get</a><a href="#prompts">Prompts to give your agent</a></aside></main>
+<nav class="doc-pager" aria-label="上一页与下一页"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/engine/search"><span>上一页</span><b>搜索与索引</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine/security"><span>下一页</span><b>安全</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#问题智能体从头再来">问题：智能体从头再来</a><a href="#engine-做什么它保留一份会话日志">Engine 做什么：它保留一份会话日志</a><a href="#压缩时至多-2048-b-的状态块">压缩时：至多 2,048 B 的状态块</a><a href="#用-ctx_resume-取回任何一行">用 ctx_resume 取回任何一行</a><a href="#每条提示一个召回块">每条提示：一个召回块</a><a href="#你得到什么">你得到什么</a><a href="#可以发给智能体的提示词">可以发给智能体的提示词</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

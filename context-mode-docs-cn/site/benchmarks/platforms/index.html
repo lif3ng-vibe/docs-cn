@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Claude Code benchmarks: paired runs, with evidence — Context Mode</title>
-<meta name="description" content="The tasks where Claude Code cost less through Context Mode in most paired runs, 2026-12-12 to 2026-12-14. What each task is, and every pair.">
+<title>Claude Code 基准测试：配对运行，附证据——Context Mode</title>
+<meta name="description" content="多数配对运行里 Claude Code 经 Context Mode 更省的那些任务，2026-12-12 到 2026-12-14，含每个任务的说明与全部配对。">
 <link rel="canonical" href="https://contextmode.ai/benchmarks/platforms">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/benchmarks/platforms.md" title="Claude Code benchmarks: paired runs, with evidence — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Claude Code benchmarks: paired runs, with evidence — Context Mode">
-<meta property="og:description" content="The tasks where Claude Code cost less through Context Mode in most paired runs, 2026-12-12 to 2026-12-14. What each task is, and every pair.">
+<meta property="og:title" content="Claude Code 基准测试：配对运行，附证据——Context Mode">
+<meta property="og:description" content="多数配对运行里 Claude Code 经 Context Mode 更省的那些任务，2026-12-12 到 2026-12-14，含每个任务的说明与全部配对。">
 <meta property="og:url" content="https://contextmode.ai/benchmarks/platforms">
 <meta property="og:image" content="https://contextmode.ai/og/pages/benchmarks-platforms.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/benchmarks-platforms.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Benchmarks: Claude Code benchmarks.">
+<meta property="og:image:alt" content="基准测试：Claude Code 基准数据。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Claude Code benchmarks: paired runs, with evidence — Context Mode">
-<meta name="twitter:description" content="The tasks where Claude Code cost less through Context Mode in most paired runs, 2026-12-12 to 2026-12-14. What each task is, and every pair.">
+<meta name="twitter:title" content="Claude Code 基准测试：配对运行，附证据——Context Mode">
+<meta name="twitter:description" content="多数配对运行里 Claude Code 经 Context Mode 更省的那些任务，2026-12-12 到 2026-12-14，含每个任务的说明与全部配对。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/benchmarks-platforms.png">
-<meta name="twitter:image:alt" content="Benchmarks: Claude Code benchmarks.">
+<meta name="twitter:image:alt" content="基准测试：Claude Code 基准数据。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/benchmarks/platforms#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Benchmarks","item":"https://contextmode.ai/docs/benchmarks"},{"@type":"ListItem","position":3,"name":"Claude Code","item":"https://contextmode.ai/benchmarks/platforms"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,67 +208,67 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-solo"><article class="doc"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a></li><li><span aria-current="page">Claude Code</span></li></ol></nav><h1>Claude Code benchmarks</h1>
+<main class="wrap doc-grid doc-solo"><article class="doc"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a></li><li><span aria-current="page">Claude Code</span></li></ol></nav><h1>Claude Code 基准测试</h1>
 
-<p class="lede">The tasks where Claude Code cost less through Context Mode in at least 4 of every 5 paired runs, and in total, 2026-12-12 to 2026-12-14. Each pair ran the same task twice with Claude Code 2.1.331: direct to the Anthropic API, and through Context Mode, on one API key. Each row links its evidence: the pairs, the dollars and the method.</p>
+<p class="lede">这些任务里，Claude Code 经 Context Mode 在每 5 次配对运行中至少 4 次、也在总计上更省，时间为 2026-12-12 到 2026-12-14。每一对都用 Claude Code 2.1.331 把同一任务跑两遍：直连 Anthropic API，以及经 Context Mode，用的是同一个 API 密钥。每一行都链接到它的证据：配对、金额与方法。</p>
 
-<h2 id="claude-code">Claude Code <small>Claude Haiku 5.5 and Claude Opus 5.5</small></h2>
+<h2 id="claude-code">Claude Code <small>Claude Haiku 5.5 与 Claude Opus 5.5</small></h2>
 <div class="xb-chart">
-  <div class="xb-legend"><span><i class="d"></i>Direct</span><span><i class="c"></i>Through Context Mode</span><span class="xb-legend-r">Cost per task</span></div>
+  <div class="xb-legend"><span><i class="d"></i>直连</span><span><i class="c"></i>经 Context Mode</span><span class="xb-legend-r">每个任务的开销</span></div>
   <ul>
         <li class="xb-grp">Claude Code · Claude Haiku 5.5</li>
           <li class="xb-row">
-            <span class="xb-name">Look up a fact in a long web page<small>Context Mode ran the scripts in its sandbox. Claude Code made no tool call of its own.</small><small>cheaper in 8 of 10 paired runs, 2026-12-12 to 2026-12-14</small></span>
-            <span class="xb-bar" role="img" aria-label="Look up a fact in a long web page: 79.3% lower through Context Mode"><i style="width:20.7%"></i></span>
-            <span class="xb-pct">79.3% lower</span>
-            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/look-up-a-fact-in-a-long-web-page-haiku" title="Evidence">10 pairs ↗</a>
+            <span class="xb-name">在长网页里查一个事实<small>Context Mode 在自己的沙箱里跑脚本。Claude Code 自己没有发起任何工具调用。</small><small>10 次配对运行中 8 次更省，2026-12-12 到 2026-12-14</small></span>
+            <span class="xb-bar" role="img" aria-label="在长网页里查一个事实：经 Context Mode 低 79.3%"><i style="width:20.7%"></i></span>
+            <span class="xb-pct">低 79.3%</span>
+            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/look-up-a-fact-in-a-long-web-page-haiku" title="证据">10 组配对 ↗</a>
           </li>
           <li class="xb-row">
-            <span class="xb-name">Facts from three spec pages<small>Context Mode fetched the pages on its side. Claude Code made no tool call of its own.</small><small>6 paired runs, 2026-12-13 to 2026-12-14</small></span>
-            <span class="xb-bar" role="img" aria-label="Facts from three spec pages: 77.5% lower through Context Mode"><i style="width:22.5%"></i></span>
-            <span class="xb-pct">77.5% lower</span>
-            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-three-spec-pages-haiku" title="Evidence">6 pairs ↗</a>
+            <span class="xb-name">来自三个规格页的事实<small>Context Mode 在自己这一侧抓取页面。Claude Code 自己没有发起任何工具调用。</small><small>6 次配对运行，2026-12-13 到 2026-12-14</small></span>
+            <span class="xb-bar" role="img" aria-label="来自三个规格页的事实：经 Context Mode 低 77.5%"><i style="width:22.5%"></i></span>
+            <span class="xb-pct">低 77.5%</span>
+            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-three-spec-pages-haiku" title="证据">6 组配对 ↗</a>
           </li>
           <li class="xb-row">
-            <span class="xb-name">Facts from big public documents<small>Context Mode ran the scripts in its sandbox. Claude Code made no tool call of its own.</small><small>15 paired runs, 2026-12-12 to 2026-12-14</small></span>
-            <span class="xb-bar" role="img" aria-label="Facts from big public documents: 22.7% lower through Context Mode"><i style="width:77.3%"></i></span>
-            <span class="xb-pct">22.7% lower</span>
-            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku" title="Evidence">15 pairs ↗</a>
+            <span class="xb-name">来自大型公开文档的事实<small>Context Mode 在自己的沙箱里跑脚本。Claude Code 自己没有发起任何工具调用。</small><small>15 次配对运行，2026-12-12 到 2026-12-14</small></span>
+            <span class="xb-bar" role="img" aria-label="来自大型公开文档的事实：经 Context Mode 低 22.7%"><i style="width:77.3%"></i></span>
+            <span class="xb-pct">低 22.7%</span>
+            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku" title="证据">15 组配对 ↗</a>
           </li>
           <li class="xb-row">
-            <span class="xb-name">Questions about a week of server logs<small>Fewer tool round trips: Claude Code made fewer tool calls.</small><small>cheaper in 8 of 9 paired runs, 2026-12-13 to 2026-12-14</small></span>
-            <span class="xb-bar" role="img" aria-label="Questions about a week of server logs: 21.9% lower through Context Mode"><i style="width:78.1%"></i></span>
-            <span class="xb-pct">21.9% lower</span>
-            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku" title="Evidence">9 pairs ↗</a>
+            <span class="xb-name">关于一周服务器日志的问题<small>工具往返更少：Claude Code 发起的工具调用更少。</small><small>9 次配对运行中 8 次更省，2026-12-13 到 2026-12-14</small></span>
+            <span class="xb-bar" role="img" aria-label="关于一周服务器日志的问题：经 Context Mode 低 21.9%"><i style="width:78.1%"></i></span>
+            <span class="xb-pct">低 21.9%</span>
+            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku" title="证据">9 组配对 ↗</a>
           </li>
           <li class="xb-row">
-            <span class="xb-name">Questions about a payments export<small>Fewer tool round trips: Claude Code made fewer tool calls.</small><small>2 paired runs, 2026-12-13</small></span>
-            <span class="xb-bar" role="img" aria-label="Questions about a payments export: 12.8% lower through Context Mode"><i style="width:87.2%"></i></span>
-            <span class="xb-pct">12.8% lower</span>
-            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-payments-export-haiku" title="Evidence">2 pairs ↗</a>
+            <span class="xb-name">关于支付导出数据的问题<small>工具往返更少：Claude Code 发起的工具调用更少。</small><small>2 次配对运行，2026-12-13</small></span>
+            <span class="xb-bar" role="img" aria-label="关于支付导出数据的问题：经 Context Mode 低 12.8%"><i style="width:87.2%"></i></span>
+            <span class="xb-pct">低 12.8%</span>
+            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-payments-export-haiku" title="证据">2 组配对 ↗</a>
           </li>
           <li class="xb-row">
-            <span class="xb-name">Fix five failing areas of one repo<small>Fewer tool round trips: Claude Code made fewer tool calls.</small><small>cheaper in 8 of 9 paired runs, 2026-12-12 to 2026-12-14</small></span>
-            <span class="xb-bar" role="img" aria-label="Fix five failing areas of one repo: 10.3% lower through Context Mode"><i style="width:89.7%"></i></span>
-            <span class="xb-pct">10.3% lower</span>
-            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku" title="Evidence">9 pairs ↗</a>
+            <span class="xb-name">修好一个仓库里五处失败的地方<small>工具往返更少：Claude Code 发起的工具调用更少。</small><small>9 次配对运行中 8 次更省，2026-12-12 到 2026-12-14</small></span>
+            <span class="xb-bar" role="img" aria-label="修好一个仓库里五处失败的地方：经 Context Mode 低 10.3%"><i style="width:89.7%"></i></span>
+            <span class="xb-pct">低 10.3%</span>
+            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku" title="证据">9 组配对 ↗</a>
           </li>
           <li class="xb-row">
-            <span class="xb-name">Change a config file safely<small>Fewer tool round trips: Claude Code made fewer tool calls and read less tool output.</small><small>cheaper in 9 of 10 paired runs, 2026-12-12 to 2026-12-14</small></span>
-            <span class="xb-bar" role="img" aria-label="Change a config file safely: 6.1% lower through Context Mode"><i style="width:93.9%"></i></span>
-            <span class="xb-pct">6.1% lower</span>
-            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/change-a-config-file-safely-haiku" title="Evidence">10 pairs ↗</a>
+            <span class="xb-name">安全地改一个配置文件<small>工具往返更少：Claude Code 发起的工具调用更少，读到的工具输出也更少。</small><small>10 次配对运行中 9 次更省，2026-12-12 到 2026-12-14</small></span>
+            <span class="xb-bar" role="img" aria-label="安全地改一个配置文件：经 Context Mode 低 6.1%"><i style="width:93.9%"></i></span>
+            <span class="xb-pct">低 6.1%</span>
+            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/change-a-config-file-safely-haiku" title="证据">10 组配对 ↗</a>
           </li>
         <li class="xb-grp">Claude Code · Claude Opus 5.5</li>
           <li class="xb-row">
-            <span class="xb-name">Fix a red test in a Ruby project<small>Fewer tool round trips: Claude Code made fewer tool calls and read less tool output.</small><small>2 paired runs, 2026-12-13</small></span>
-            <span class="xb-bar" role="img" aria-label="Fix a red test in a Ruby project: 32.2% lower through Context Mode"><i style="width:67.8%"></i></span>
-            <span class="xb-pct">32.2% lower</span>
-            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus" title="Evidence">2 pairs ↗</a>
+            <span class="xb-name">修好 Ruby 项目里一个没过的测试<small>工具往返更少：Claude Code 发起的工具调用更少，读到的工具输出也更少。</small><small>2 次配对运行，2026-12-13</small></span>
+            <span class="xb-bar" role="img" aria-label="修好 Ruby 项目里一个没过的测试：经 Context Mode 低 32.2%"><i style="width:67.8%"></i></span>
+            <span class="xb-pct">低 32.2%</span>
+            <a class="xb-won" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus" title="证据">2 组配对 ↗</a>
           </li>
   </ul>
 </div>
-<p class="hm-note">How we picked these rows, and every task we ran, cheaper or not: <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">the evidence →</a></p>
+<p class="hm-note">这些行怎么选的，以及我们跑过的每个任务——省不省都算：<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">全部证据 →</a></p>
 
 </article></main>
 <footer>

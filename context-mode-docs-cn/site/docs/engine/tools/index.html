@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>The nine ctx tools: a reference — Context Mode</title>
-<meta name="description" content="Reference for the nine ctx tools: ctx_execute, ctx_batch, ctx_index, ctx_search, ctx_resume, ctx_stats, ctx_doctor, ctx_upgrade, ctx_purge.">
+<title>九个 ctx_ 工具参考 — Context Mode</title>
+<meta name="description" content="九个 ctx_ 工具的参考：ctx_execute、ctx_batch、ctx_index、ctx_search、ctx_resume、ctx_stats、ctx_doctor、ctx_upgrade、ctx_purge 的字段、返回与示例。">
 <link rel="canonical" href="https://contextmode.ai/docs/engine/tools">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/engine/tools.md" title="The nine ctx tools: a reference — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="The nine ctx tools: a reference — Context Mode">
-<meta property="og:description" content="Reference for the nine ctx tools: ctx_execute, ctx_batch, ctx_index, ctx_search, ctx_resume, ctx_stats, ctx_doctor, ctx_upgrade, ctx_purge.">
+<meta property="og:title" content="九个 ctx_ 工具参考 — Context Mode">
+<meta property="og:description" content="九个 ctx_ 工具的参考：ctx_execute、ctx_batch、ctx_index、ctx_search、ctx_resume、ctx_stats、ctx_doctor、ctx_upgrade、ctx_purge 的字段、返回与示例。">
 <meta property="og:url" content="https://contextmode.ai/docs/engine/tools">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-engine-tools.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-engine-tools.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · Engine: The nine ctx tools.">
+<meta property="og:image:alt" content="文档 · Engine：九个 ctx_ 工具。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="The nine ctx tools: a reference — Context Mode">
-<meta name="twitter:description" content="Reference for the nine ctx tools: ctx_execute, ctx_batch, ctx_index, ctx_search, ctx_resume, ctx_stats, ctx_doctor, ctx_upgrade, ctx_purge.">
+<meta name="twitter:title" content="九个 ctx_ 工具参考 — Context Mode">
+<meta name="twitter:description" content="九个 ctx_ 工具的参考：ctx_execute、ctx_batch、ctx_index、ctx_search、ctx_resume、ctx_stats、ctx_doctor、ctx_upgrade、ctx_purge 的字段、返回与示例。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-engine-tools.png">
-<meta name="twitter:image:alt" content="Docs · Engine: The nine ctx tools.">
+<meta name="twitter:image:alt" content="文档 · Engine：九个 ctx_ 工具。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/engine/tools#article","headline":"The nine ctx tools: a reference","description":"Reference for the nine ctx tools: ctx_execute, ctx_batch, ctx_index, ctx_search, ctx_resume, ctx_stats, ctx_doctor, ctx_upgrade, ctx_purge.","url":"https://contextmode.ai/docs/engine/tools","mainEntityOfPage":"https://contextmode.ai/docs/engine/tools","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-engine-tools.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/engine/tools#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"The nine tools","item":"https://contextmode.ai/docs/engine/tools"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,53 +209,53 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools" aria-current="page">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>The nine tools</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools" aria-current="page">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">The nine tools</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/engine/tools.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>The nine ctx tools: a reference</h1>
-<p class="lede answer">Your agent sees nine ctx tools and has to pick one for each job. This page names each tool, the fields it takes, what it sends back and one example call. Pick by the job: run code, index content, search it, pick up a session, or check the install.</p>
-<p class="eng-badge" aria-label="Free, local, private, forever"><span>Free</span> · <span>Local</span> · <span>Private</span> · <span>Forever</span></p>
-<p class="eng-badge-note">Context Mode Engine is source-available under the <a href="https://github.com/mksglu/context-mode/blob/main/LICENSE" data-install="eng-license">Elastic License 2.0</a>. Free to use, for all time. It runs on your machine and keeps your data in <code>~/.context-mode</code>.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools" aria-current="page">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav><article class="doc"><details class="doc-mnav"><summary>九个工具</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools" aria-current="page">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">九个工具</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/engine/tools.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>九个 ctx_ 工具参考</h1>
+<p class="lede answer">你的智能体看得见九个 ctx_ 工具，每个任务都得挑一个。本页逐一列出每个工具的名称、接受哪些字段、返回什么，并各给一次示例调用。按任务挑：跑代码、存内容、搜索、续接会话，或检查安装。</p>
+<p class="eng-badge" aria-label="免费、本地、私密、永久"><span>免费</span> · <span>本地</span> · <span>私密</span> · <span>永久</span></p>
+<p class="eng-badge-note">Context Mode Engine 源码可得，采用 <a href="https://github.com/mksglu/context-mode/blob/main/LICENSE" data-install="eng-license">Elastic License 2.0</a>，永久免费使用。它跑在你自己的机器上，数据都留在 <code>~/.context-mode</code>。</p>
 
-<section class="eng-start" aria-labelledby="start-here">
-<h2 id="start-here">Start here</h2>
-<p>Most users need three tools:</p>
+<section class="eng-start" aria-labelledby="从这里开始">
+<h2 id="从这里开始">从这里开始</h2>
+<p>大多数用户只需要三个工具：</p>
 <ul>
-  <li><a href="#ctx_execute"><code>ctx_execute</code></a>: runs code or a command. Only what it prints reaches the model.</li>
-  <li><a href="#ctx_search"><code>ctx_search</code></a>: finds stored output again.</li>
-  <li><a href="#ctx_stats"><code>ctx_stats</code></a>: shows the bytes kept out of context.</li>
+  <li><a href="#ctx_execute"><code>ctx_execute</code></a>：运行代码或命令，只有它打印的内容到达模型。</li>
+  <li><a href="#ctx_search"><code>ctx_search</code></a>：把存下的输出重新找回来。</li>
+  <li><a href="#ctx_stats"><code>ctx_stats</code></a>：展示省出了上下文的字节数。</li>
 </ul>
 </section>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">The nine MCP tools of Context Mode Engine, in a fixed order: <code>ctx_execute</code>, <code>ctx_batch</code>, <code>ctx_index</code>, <code>ctx_search</code>, <code>ctx_resume</code>, <code>ctx_stats</code>, <code>ctx_doctor</code>, <code>ctx_upgrade</code>, <code>ctx_purge</code>.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Anyone who wants to know which tool their agent calls, and why.</dd></div>
-  <div><dt class="k">Agents</dt><dd class="v">Claude Code, Codex, Gemini CLI, Qwen Code, Copilot CLI, VS Code, Kiro, ZCode, OpenCode, Pi and OMP.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">Savings per tool output are on the <a href="/docs-cn/context-mode/docs/engine/benchmarks">benchmarks page</a>, from the plugin benchmark of 2026-11-01 (<a href="/docs-cn/context-mode/benchmarks/engine/2026-11-01-usecases.md">raw file</a>). This page lists the fixed caps from the plugin source.</dd></div>
-  <div><dt class="k">Scope</dt><dd class="v">Each tool accepts only the fields listed. Any other field gets the <code>UNKNOWN_FIELD</code> error.</dd></div>
+  <div><dt class="k">它是什么</dt><dd class="v">Context Mode Engine 的九个 MCP 工具，顺序固定：<code>ctx_execute</code>、<code>ctx_batch</code>、<code>ctx_index</code>、<code>ctx_search</code>、<code>ctx_resume</code>、<code>ctx_stats</code>、<code>ctx_doctor</code>、<code>ctx_upgrade</code>、<code>ctx_purge</code>。</dd></div>
+  <div><dt class="k">写给谁</dt><dd class="v">想知道自己的智能体调了哪个工具、为什么调的每一个人。</dd></div>
+  <div><dt class="k">智能体</dt><dd class="v">Claude Code、Codex、Gemini CLI、Qwen Code、Copilot CLI、VS Code、Kiro、ZCode、OpenCode、Pi 与 OMP。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">每个工具输出的节省幅度见<a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试页</a>，数据出自 2026-11-01 插件基准测试（<a href="/docs-cn/context-mode/benchmarks/engine/2026-11-01-usecases.md">原始数据</a>）。本页列出的是插件源码中的固定上限。</dd></div>
+  <div><dt class="k">作用范围</dt><dd class="v">每个工具只接受列出的字段，多出的字段会得到 <code>UNKNOWN_FIELD</code> 报错。</dd></div>
 </dl>
 </section>
 
-<h2 id="problem">Nine tools, one choice per job</h2>
-<p>Your agent has its own tools for files, shells and the web. Context Mode Engine adds nine more. You want the agent to pick the right one, and you want to read a call and know what it does.</p>
+<h2 id="九个工具每个任务选一个">九个工具，每个任务选一个</h2>
+<p>你的智能体有自己的文件、shell 与网络工具，Context Mode Engine 再添九个。你要它挑对那一个，也要自己读懂一次调用、知道它做了什么。</p>
 
-<h2 id="what-you-do">Pick the tool by the job</h2>
+<h2 id="按任务挑工具">按任务挑工具</h2>
 <ul>
-  <li>Find one fact in big output: <code>ctx_execute</code>.</li>
-  <li>Run several commands and ask questions about all their output: <code>ctx_batch</code>.</li>
-  <li>Store docs, a folder or a web page to search later: <code>ctx_index</code>.</li>
-  <li>Find stored output again: <code>ctx_search</code>.</li>
-  <li>Pick up the thread after compaction: <code>ctx_resume</code>.</li>
-  <li>See the bytes kept out of context: <code>ctx_stats</code>.</li>
-  <li>Check the install: <code>ctx_doctor</code>.</li>
-  <li>Update or remove the plugin: <code>ctx_upgrade</code>.</li>
-  <li>Delete stored data: <code>ctx_purge</code>.</li>
+  <li>在大输出里找一条事实：<code>ctx_execute</code>。</li>
+  <li>跑几条命令，再就它们的全部输出提问：<code>ctx_batch</code>。</li>
+  <li>把文档、文件夹或网页存起来供日后搜索：<code>ctx_index</code>。</li>
+  <li>把存下的输出重新找回：<code>ctx_search</code>。</li>
+  <li>压缩之后把话头接上：<code>ctx_resume</code>。</li>
+  <li>看看省出了多少上下文字节：<code>ctx_stats</code>。</li>
+  <li>检查安装：<code>ctx_doctor</code>。</li>
+  <li>更新或移除插件：<code>ctx_upgrade</code>。</li>
+  <li>删除存下的数据：<code>ctx_purge</code>。</li>
 </ul>
-<p>Each tool accepts only the fields listed below. A field with <code>?</code> is optional. The source for every field is the <a href="https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/docs/tools.md" data-install="eng-tools-github">tools reference in the plugin repo</a>.</p>
+<p>每个工具只接受下列字段，带 <code>?</code> 的字段可选。每个字段的出处是<a href="https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/docs/tools.md" data-install="eng-tools-github">插件仓库里的工具参考</a>。</p>
 
-<h2 id="code-mode">Code Mode: why ctx_execute comes first</h2>
-<p>Most jobs start with <code>ctx_execute</code>. That is Code Mode: the agent writes code that reads the data, and the chat gets the result. Pick a job to compare.</p>
-<div class="doc-demo"><p class="doc-demo-h">Try it</p><style>.tic-term .term-b{font-size:11.5px;line-height:1.55;max-height:420px;overflow:auto;white-space:pre;overflow-wrap:normal}.tic-term .tic-r{color:#a1a1aa}.tic-term .tic-t{color:#fafafa;font-weight:600}.tic-term .tic-b{color:#86efac}</style><div class="tic-demo" data-tic-demo="jobs"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk51" id="pk51-0" checked aria-label="JSON API, 5,000 records"><input class="x-tab-in" type="radio" name="pk51" id="pk51-1" aria-label="Server log, 1,999 lines"><input class="x-tab-in" type="radio" name="pk51" id="pk51-2" aria-label="Web page, top 10 stories"><input class="x-tab-in" type="radio" name="pk51" id="pk51-3" aria-label="Git log, 300 commits"><div class="x-pick-h"><span>Pick a job</span><div class="x-pick-opts grid" style="--n:2"><label for="pk51-0">JSON API, 5,000 records</label><label for="pk51-1">Server log, 1,999 lines</label><label for="pk51-2">Web page, top 10 stories</label><label for="pk51-3">Git log, 300 commits</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">Fetch https://jsonplaceholder.typicode.com/photos. Which photo has the longest title (give its id and title), and how many photos have a title that contains the word "est"?</p><div class="x-sz"><div><span>Read it</span><i style="--w:100%"></i><b>1,039,898 B, about 259,975 tokens</b></div><div><span>Write code</span><i class="o" style="--w:1%"></i><b>393 B, about 98 tokens</b></div></div><div class="term tic-term"><div class="term-h" data-t="Claude Code 2.1.312"><span class="term-d" aria-hidden="true"></span></div><pre class="term-b"><code><span class="tic-t">⏺ context-mode - ctx_execute (MCP)(</span>language: &quot;javascript&quot;,
+<h2 id="代码模式为什么-ctx_execute-打头阵">代码模式：为什么 ctx_execute 打头阵</h2>
+<p>大多数任务都从 <code>ctx_execute</code> 开始。这就是代码模式：智能体写代码去读数据，对话只拿结果。选一个任务对比看看。</p>
+<div class="doc-demo"><p class="doc-demo-h">试一试</p><style>.tic-term .term-b{font-size:11.5px;line-height:1.55;max-height:420px;overflow:auto;white-space:pre;overflow-wrap:normal}.tic-term .tic-r{color:#a1a1aa}.tic-term .tic-t{color:#fafafa;font-weight:600}.tic-term .tic-b{color:#86efac}</style><div class="tic-demo" data-tic-demo="jobs"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk51" id="pk51-0" checked aria-label="JSON API，5,000 条记录"><input class="x-tab-in" type="radio" name="pk51" id="pk51-1" aria-label="服务器日志，1,999 行"><input class="x-tab-in" type="radio" name="pk51" id="pk51-2" aria-label="网页，前 10 条新闻"><input class="x-tab-in" type="radio" name="pk51" id="pk51-3" aria-label="Git 日志，300 次提交"><div class="x-pick-h"><span>选一个任务</span><div class="x-pick-opts grid" style="--n:2"><label for="pk51-0">JSON API，5,000 条记录</label><label for="pk51-1">服务器日志，1,999 行</label><label for="pk51-2">网页，前 10 条新闻</label><label for="pk51-3">Git 日志，300 次提交</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">抓取 https://jsonplaceholder.typicode.com/photos。哪张照片的标题最长（给出它的 id 和标题）？多少张照片的标题含有 "est" 这个词？</p><div class="x-sz"><div><span>直接读</span><i style="--w:100%"></i><b>1,039,898 B，约 259,975 token</b></div><div><span>写代码</span><i class="o" style="--w:1%"></i><b>393 B，约 98 token</b></div></div><div class="term tic-term"><div class="term-h" data-t="Claude Code 2.1.312"><span class="term-d" aria-hidden="true"></span></div><pre class="term-b"><code><span class="tic-t">⏺ context-mode - ctx_execute (MCP)(</span>language: &quot;javascript&quot;,
 code: &quot;const res = await fetch(&quot;https://jsonplaceholder.typicode.com/photos&quot;);
 if (!res.ok) throw new Error(&quot;HTTP &quot; + res.status);
 const photos = await res.json();
@@ -289,8 +289,8 @@ console.log(JSON.stringify({ wholeWordEst: wholeWord, substringEst: photos.filte
 intent: &quot;count titles with \&quot;est\&quot; as a whole word vs substring&quot;)
 <span class="tic-r">  ⎿  exit 0 · 40 B
      {&quot;wholeWordEst&quot;:597,&quot;substringEst&quot;:892}</span>
-<span class="tic-b">     40 B produced, 54 B returned</span></code></pre></div><p class="x-note">99.96% of the bytes stay out of the chat. One live run on 2026-11-02: Claude Code 2.1.312, claude-haiku-5-5, Context Mode 2.0.0-next.26. Produced: what the code printed in the sandbox. Returned: what the agent read. <a href="/docs-cn/context-mode/benchmarks/data/code-mode-calls-2026-11-03.json">Data and the stream it copies</a></p></div>
-<div class="x-pick-p"><p class="x-lead">Here is a Linux syslog sample: https://raw.githubusercontent.com/logpai/loghub/master/Linux/Linux_2k.log. How many authentication failures does it contain, and which 3 remote hosts caused the most?</p><div class="x-sz"><div><span>Read it</span><i style="--w:100%"></i><b>216,485 B, about 54,121 tokens</b></div><div><span>Write code</span><i class="o" style="--w:1%"></i><b>566 B, about 142 tokens</b></div></div><div class="term tic-term"><div class="term-h" data-t="Claude Code 2.1.312"><span class="term-d" aria-hidden="true"></span></div><pre class="term-b"><code><span class="tic-t">⏺ context-mode - ctx_execute (MCP)(</span>language: &quot;shell&quot;,
+<span class="tic-b">     40 B produced, 54 B returned</span></code></pre></div><p class="x-note">99.96% 的字节留在对话之外。2026-11-02 的一次真实运行：Claude Code 2.1.312、claude-haiku-5-5、Context Mode 2.0.0-next.26。产出：代码在沙箱里打印的内容。返回：智能体读到的内容。<a href="/docs-cn/context-mode/benchmarks/data/code-mode-calls-2026-11-03.json">数据与它复现的运行流</a></p></div>
+<div class="x-pick-p"><p class="x-lead">这是一份 Linux syslog 样本：https://raw.githubusercontent.com/logpai/loghub/master/Linux/Linux_2k.log。它含有多少次认证失败？哪 3 台远程主机贡献最多？</p><div class="x-sz"><div><span>直接读</span><i style="--w:100%"></i><b>216,485 B，约 54,121 token</b></div><div><span>写代码</span><i class="o" style="--w:1%"></i><b>566 B，约 142 token</b></div></div><div class="term tic-term"><div class="term-h" data-t="Claude Code 2.1.312"><span class="term-d" aria-hidden="true"></span></div><pre class="term-b"><code><span class="tic-t">⏺ context-mode - ctx_execute (MCP)(</span>language: &quot;shell&quot;,
 code: &quot;d=$(mktemp -d) &amp;&amp; cd \&quot;$d\&quot; &amp;&amp; curl -sSfL -o Linux_2k.log https://raw.githubusercontent.com/…
 intent: &quot;authentication failure counts and top rhost values&quot;)
 <span class="tic-r">  ⎿  exit 0 · 273 B
@@ -319,8 +319,8 @@ code: &quot;d=$(mktemp -d) &amp;&amp; cd \&quot;$d\&quot; &amp;&amp; curl -sSfL 
        20 rhost=60.30.224.116
        15 rhost=195.129.24.210
        14 rhost=218.188.2.4</span>
-<span class="tic-b">     168 B produced, 168 B returned</span></code></pre></div><p class="x-note">99.7% of the bytes stay out of the chat. One live run on 2026-11-02: Claude Code 2.1.312, claude-haiku-5-5, Context Mode 2.0.0-next.26. Produced: what the code printed in the sandbox. Returned: what the agent read. <a href="/docs-cn/context-mode/benchmarks/data/code-mode-calls-2026-11-03.json">Data and the stream it copies</a></p></div>
-<div class="x-pick-p"><p class="x-lead">What are the top 10 stories on the Hacker News front page right now? Give title, points and domain for each.</p><div class="x-sz"><div><span>Read it</span><i style="--w:100%"></i><b>35,087 B, about 8,772 tokens</b></div><div><span>Write code</span><i class="o" style="--w:4.28%"></i><b>1,501 B, about 375 tokens</b></div></div><div class="term tic-term"><div class="term-h" data-t="Claude Code 2.1.312"><span class="term-d" aria-hidden="true"></span></div><pre class="term-b"><code><span class="tic-t">⏺ context-mode - ctx_execute (MCP)(</span>language: &quot;python&quot;,
+<span class="tic-b">     168 B produced, 168 B returned</span></code></pre></div><p class="x-note">99.7% 的字节留在对话之外。2026-11-02 的一次真实运行：Claude Code 2.1.312、claude-haiku-5-5、Context Mode 2.0.0-next.26。产出：代码在沙箱里打印的内容。返回：智能体读到的内容。<a href="/docs-cn/context-mode/benchmarks/data/code-mode-calls-2026-11-03.json">数据与它复现的运行流</a></p></div>
+<div class="x-pick-p"><p class="x-lead">现在 Hacker News 首页的前 10 条新闻是什么？给出每条的标题、分数与域名。</p><div class="x-sz"><div><span>直接读</span><i style="--w:100%"></i><b>35,087 B，约 8,772 token</b></div><div><span>写代码</span><i class="o" style="--w:4.28%"></i><b>1,501 B，约 375 token</b></div></div><div class="term tic-term"><div class="term-h" data-t="Claude Code 2.1.312"><span class="term-d" aria-hidden="true"></span></div><pre class="term-b"><code><span class="tic-t">⏺ context-mode - ctx_execute (MCP)(</span>language: &quot;python&quot;,
 code: &quot;import subprocess, re, html
 out = subprocess.run([&quot;curl&quot;,&quot;-sL&quot;,&quot;--max-time&quot;,&quot;30&quot;,&quot;https://news.ycombinator.com/&quot;],capture_outpu…
 rows = re.findall(r'&lt;tr class=&quot;athing[^&quot;]*&quot; id=&quot;(\d+)&quot;&gt;.*?&lt;span class=&quot;titleline&quot;&gt;&lt;a href=&quot;([^&quot;]+)&quot;…
@@ -339,8 +339,8 @@ print(&quot;rows found:&quot;, len(rows))&quot;)
      9. Trigger.dev customer environment variables exposed | points: 73 | domain: trigger.dev
      10. Nibnib: Image compression with extreme decompression speed | points: 135 | domain: github.com/r…
      rows found: 28</span>
-<span class="tic-b">     1,064 B produced, 1,064 B returned</span></code></pre></div><p class="x-note">95.7% of the bytes stay out of the chat. One live run on 2026-11-02: Claude Code 2.1.312, claude-haiku-5-5, Context Mode 2.0.0-next.26. Produced: what the code printed in the sandbox. Returned: what the agent read. <a href="/docs-cn/context-mode/benchmarks/data/code-mode-calls-2026-11-03.json">Data and the stream it copies</a></p></div>
-<div class="x-pick-p"><p class="x-lead">Which of the last 300 vitejs/vite commits fix the server, and which are v8.3 releases?</p><div class="x-sz"><div><span>Read it</span><i style="--w:100%"></i><b>318,426 B, about 79,607 tokens</b></div><div><span>Write code</span><i class="o" style="--w:3.67%"></i><b>11,688 B, about 2,922 tokens</b></div></div><div class="term tic-term"><div class="term-h" data-t="Node MCP client (batch-call.mjs) v26.8.1"><span class="term-d" aria-hidden="true"></span></div><pre class="term-b"><code><span class="tic-t">⏺ context-mode - ctx_batch (MCP)(</span>commands: [&quot;git shortlog -sn -300 HEAD&quot;,&quot;git log --stat --format='commit %h %an: %s' -300&quot;],
+<span class="tic-b">     1,064 B produced, 1,064 B returned</span></code></pre></div><p class="x-note">95.7% 的字节留在对话之外。2026-11-02 的一次真实运行：Claude Code 2.1.312、claude-haiku-5-5、Context Mode 2.0.0-next.26。产出：代码在沙箱里打印的内容。返回：智能体读到的内容。<a href="/docs-cn/context-mode/benchmarks/data/code-mode-calls-2026-11-03.json">数据与它复现的运行流</a></p></div>
+<div class="x-pick-p"><p class="x-lead">vitejs/vite 最近 300 次提交里，哪些修的是 server，哪些属于 v8.3 发布？</p><div class="x-sz"><div><span>直接读</span><i style="--w:100%"></i><b>318,426 B，约 79,607 token</b></div><div><span>写代码</span><i class="o" style="--w:3.67%"></i><b>11,688 B，约 2,922 token</b></div></div><div class="term tic-term"><div class="term-h" data-t="Node MCP client (batch-call.mjs) v26.8.1"><span class="term-d" aria-hidden="true"></span></div><pre class="term-b"><code><span class="tic-t">⏺ context-mode - ctx_batch (MCP)(</span>commands: [&quot;git shortlog -sn -300 HEAD&quot;,&quot;git log --stat --format='commit %h %an: %s' -300&quot;],
 queries: [&quot;fix(server)&quot;,&quot;release: v8.3&quot;])
 <span class="tic-r">  ⎿  ## fix(server)
       docs/guide/troubleshooting.md | 14 ++++++++++++++
@@ -355,94 +355,94 @@ queries: [&quot;fix(server)&quot;,&quot;release: v8.3&quot;])
       2 files changed, 9 insertions(+), 1 deletion(-)
      commit c3e06f9 翠: fix(server): store ids to `safeModulePaths` rather than URLs (#23656)
      … +174 lines</span>
-<span class="tic-b">     318,426 B produced, 11,688 B returned</span></code></pre></div><p class="x-note">96.3% of the bytes stay out of the chat. One live run on 2026-11-03: Node MCP client (batch-call.mjs) v26.8.1 over MCP, drawn as Claude Code prints an MCP call, Context Mode 2.0.0-next.34. Produced: what the code printed in the sandbox. Returned: what the agent read. <a href="/docs-cn/context-mode/benchmarks/data/code-mode-calls-2026-11-03.json">Data and the stream it copies</a></p></div>
-</div></div><p class="x-note">Read it: the whole output goes into the chat. Write code: the output stays in the sandbox, and the chat gets the answer.</p></div></div>
+<span class="tic-b">     318,426 B produced, 11,688 B returned</span></code></pre></div><p class="x-note">96.3% 的字节留在对话之外。2026-11-03 的一次真实运行：经 MCP 通信的 Node MCP 客户端（batch-call.mjs）v26.8.1，按 Claude Code 打印 MCP 调用的样式绘制，Context Mode 2.0.0-next.34。产出：代码在沙箱里打印的内容。返回：智能体读到的内容。<a href="/docs-cn/context-mode/benchmarks/data/code-mode-calls-2026-11-03.json">数据与它复现的运行流</a></p></div>
+</div></div><p class="x-note">直接读：完整输出全部进入对话。写代码：输出留在沙箱，对话只拿到答案。</p></div></div>
 
-<h2 id="reference">The tools</h2>
+<h2 id="工具一览">工具一览</h2>
 
 <h3 id="ctx_execute">ctx_execute</h3>
-<p>Runs code or a shell command in your project folder. Only what the code prints comes back to the model.</p>
+<p>在你的项目文件夹里运行代码或 shell 命令，只有代码打印的内容回到模型。</p>
 <ul>
-  <li><strong>Inputs</strong>: <code>language</code>, <code>code</code>, <code>file?</code>, <code>intent?</code>, <code>timeoutMs?</code>, <code>background?</code>, <code>summary?</code>. The language is <code>shell</code>, <code>powershell</code>, <code>javascript</code>, <code>typescript</code>, <code>python</code>, or the name of any runtime on your PATH.</li>
-  <li><strong>Reply</strong>: what the code prints, at most 16,384 B. Bigger output gives a preview of at most 4,096 B, the full output goes to the index, and the reply ends with a <code>ctx_search</code> call. With <code>intent</code>, the matching parts come back. With <code>file</code>, the code reads the path from <code>CTX_FILE</code>. The default and maximum timeout is 600,000 ms. With <code>background</code> set to true, the call starts the process and returns its process id.</li>
+  <li><strong>输入</strong>：<code>language</code>、<code>code</code>、<code>file?</code>、<code>intent?</code>、<code>timeoutMs?</code>、<code>background?</code>、<code>summary?</code>。language 可以是 <code>shell</code>、<code>powershell</code>、<code>javascript</code>、<code>typescript</code>、<code>python</code>，或者你 PATH 上任何运行时的名字。</li>
+  <li><strong>返回</strong>：代码打印的内容，至多 16,384 B。更大的输出给至多 4,096 B 的预览，完整输出进索引，回复末尾附一次 <code>ctx_search</code> 调用。带 <code>intent</code> 时，返回匹配的部分。带 <code>file</code> 时，代码从 <code>CTX_FILE</code> 读路径。默认与最大超时都是 600,000 ms。<code>background</code> 设为 true 时，这次调用启动进程并返回其进程 id。</li>
 </ul>
 <pre class="x-pre"><code>ctx_execute({language:"shell",code:"git log --oneline -5"})</code></pre>
-<p>More on the <a href="/docs-cn/context-mode/docs/engine/sandbox">sandbox page</a>.</p>
+<p>详见<a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱页</a>。</p>
 
 <h3 id="ctx_batch">ctx_batch</h3>
-<p>Runs several shell commands, indexes their output, and answers several search queries over it, in one call. The commands run one at a time, in the order you give.</p>
+<p>一次调用里跑几条 shell 命令，把它们的输出建入索引，再就全部输出回答几条搜索查询。命令按你给的顺序逐条执行。</p>
 <ul>
-  <li><strong>Inputs</strong>: <code>commands[]</code>, <code>queries[]</code>. Both are required.</li>
-  <li><strong>Reply</strong>: the matching parts of the output and a one-line footer.</li>
+  <li><strong>输入</strong>：<code>commands[]</code>、<code>queries[]</code>，两者都必填。</li>
+  <li><strong>返回</strong>：输出中匹配的部分，外加一行脚注。</li>
 </ul>
 <pre class="x-pre"><code>ctx_batch({commands:["git log --oneline -5"],queries:["recent changes"]})</code></pre>
 
 <h3 id="ctx_index">ctx_index</h3>
-<p>Stores content in the project index so the agent searches it later and reads it only once. It takes a file, a folder (it follows each <code>.gitignore</code>), a text, or a URL, which it fetches and turns into Markdown.</p>
+<p>把内容存进项目索引，智能体之后可以搜索，不必反复读取。它接受文件、文件夹（遵循每一层 <code>.gitignore</code>）、一段文本，或一个 URL——URL 会被抓取并转成 Markdown。</p>
 <ul>
-  <li><strong>Inputs</strong>: <code>path?</code>, <code>content?</code>, <code>url?</code>, <code>source?</code>. Give one of <code>path</code>, <code>content</code> or <code>url</code>.</li>
-  <li><strong>Reply</strong>: the source label and the count of stored chunks. A path label uses forward slashes on every OS, for example <code>nested/notes.md</code>.</li>
+  <li><strong>输入</strong>：<code>path?</code>、<code>content?</code>、<code>url?</code>、<code>source?</code>。在 <code>path</code>、<code>content</code>、<code>url</code> 里给一个。</li>
+  <li><strong>返回</strong>：来源标签与存入的分块数。路径标签在任何系统上都用正斜杠，例如 <code>nested/notes.md</code>。</li>
 </ul>
 <pre class="x-pre"><code>ctx_index({path:"docs/api.md"})</code></pre>
 
 <h3 id="ctx_search">ctx_search</h3>
-<p>Searches what <code>ctx_index</code> stored and earlier sandbox output in this project. Pass several queries in one call.</p>
+<p>搜索 <code>ctx_index</code> 存下的内容以及本项目早前的沙箱输出。一次调用可以带几条查询。</p>
 <ul>
-  <li><strong>Inputs</strong>: <code>queries[]</code>, <code>scope?</code> (<code>session</code>, <code>worktree</code> or <code>project</code>; the default is <code>worktree</code>), <code>source?</code>, <code>offset?</code>, <code>sort?</code> (<code>relevance</code> or <code>timeline</code>), <code>after?</code>.</li>
-  <li><strong>Reply</strong>: 5 hits per reply, each with its source. A <code>More:</code> line gives the next page with <code>offset</code>. Set <code>sort</code> to <code>timeline</code> for oldest-first order, paged with <code>after</code>. Set <code>source</code> to <code>decision</code> to search the rows where you answered a question.</li>
+  <li><strong>输入</strong>：<code>queries[]</code>、<code>scope?</code>（<code>session</code>、<code>worktree</code> 或 <code>project</code>，默认 <code>worktree</code>）、<code>source?</code>、<code>offset?</code>、<code>sort?</code>（<code>relevance</code> 或 <code>timeline</code>）、<code>after?</code>。</li>
+  <li><strong>返回</strong>：每次 5 条命中，各带来源。<code>More:</code> 行配合 <code>offset</code> 翻到下一页。把 <code>sort</code> 设为 <code>timeline</code> 即最旧在前，用 <code>after</code> 分页。把 <code>source</code> 设为 <code>decision</code>，搜到的就是你答复过问题的那些行。</li>
 </ul>
 <pre class="x-pre"><code>ctx_search({queries:["auth middleware"]})</code></pre>
-<p>More on the <a href="/docs-cn/context-mode/docs/engine/search">search page</a>.</p>
+<p>详见<a href="/docs-cn/context-mode/docs/engine/search">搜索页</a>。</p>
 
 <h3 id="ctx_resume">ctx_resume</h3>
-<p>Gives the agent its place back after compaction or a resumed session, before it repeats earlier work.</p>
+<p>在压缩或续接会话之后，把"读到哪了"还给智能体，免得它重做早前的事。</p>
 <ul>
-  <li><strong>Inputs</strong>: <code>session?</code>, <code>seq?</code>.</li>
-  <li><strong>Reply</strong>: the state block, at most 2,048 B: the last task and request, changed files, open errors and search terms. A large row shows as a pointer line with a number. Call again with that number as <code>seq</code> to read the full row.</li>
+  <li><strong>输入</strong>：<code>session?</code>、<code>seq?</code>。</li>
+  <li><strong>返回</strong>：状态块，至多 2,048 B：最近的任务与请求、改动过的文件、未解决的报错和搜索词。大段记录显示为一行带编号的指引，再以该编号作 <code>seq</code> 调用一次即可读全。</li>
 </ul>
 <pre class="x-pre"><code>ctx_resume({})</code></pre>
-<p>More on the <a href="/docs-cn/context-mode/docs/engine/long-sessions">long sessions page</a>.</p>
+<p>详见<a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话页</a>。</p>
 
 <h3 id="ctx_stats">ctx_stats</h3>
-<p>Shows how many bytes stayed out of the context, per session, per project and for all time.</p>
+<p>展示省出了多少上下文字节：按会话、按项目与累计。</p>
 <ul>
-  <li><strong>Inputs</strong>: an empty object.</li>
-  <li><strong>Reply</strong>: a Markdown table, per agent. The agent shows it to you as it is.</li>
+  <li><strong>输入</strong>：空对象。</li>
+  <li><strong>返回</strong>：一张按智能体分列的 Markdown 表。智能体会原样拿给你看。</li>
 </ul>
 <pre class="x-pre"><code>ctx_stats({})</code></pre>
 
 <h3 id="ctx_doctor">ctx_doctor</h3>
-<p>Checks the install from D1 to D11: version, Node and <code>node:sqlite</code>, host config and hooks, MCP, project, database, index, hook timing and the shell. It only reads.</p>
+<p>从 D1 检查到 D11：版本、Node 与 <code>node:sqlite</code>、宿主配置与钩子、MCP、项目、数据库、索引、钩子耗时和 shell。它只读不写。</p>
 <ul>
-  <li><strong>Inputs</strong>: an empty object.</li>
-  <li><strong>Reply</strong>: a table with one row per check. Each row shows PASS or names the command that fixes it. A report over 4,096 B goes to the index whole, under the source <code>ctx_doctor:report</code>, and the reply points to it with a <code>ctx_search</code> call.</li>
+  <li><strong>输入</strong>：空对象。</li>
+  <li><strong>返回</strong>：一张表，每项检查一行。每行显示 PASS，或写明修复用的命令。超过 4,096 B 的报告整个进入索引，来源标为 <code>ctx_doctor:report</code>，回复里用一次 <code>ctx_search</code> 调用指过去。</li>
 </ul>
 <pre class="x-pre"><code>ctx_doctor({})</code></pre>
-<p>More on the <a href="/docs-cn/context-mode/docs/engine/doctor">doctor page</a>.</p>
+<p>详见<a href="/docs-cn/context-mode/docs/engine/doctor">Doctor 页</a>。</p>
 
 <h3 id="ctx_upgrade">ctx_upgrade</h3>
-<p>Updates the plugin for this agent, or removes it. It rewrites only the entries of Context Mode Engine in the host config, and keeps your own entries and settings, for example hook timeouts.</p>
+<p>为这个智能体更新插件，或把它移除。它只改写宿主配置里 Context Mode Engine 自己的条目，你自己的条目与设置——比如钩子超时——原样保留。</p>
 <ul>
-  <li><strong>Inputs</strong>: <code>mode?</code> (<code>upgrade</code> or <code>uninstall</code>), <code>confirmDelete?</code>.</li>
-  <li><strong>Reply</strong>: a table of what changed, and whether the agent needs a restart.</li>
+  <li><strong>输入</strong>：<code>mode?</code>（<code>upgrade</code> 或 <code>uninstall</code>）、<code>confirmDelete?</code>。</li>
+  <li><strong>返回</strong>：一张改动清单，并说明智能体是否需要重启。</li>
 </ul>
 <pre class="x-pre"><code>ctx_upgrade({})</code></pre>
 
 <h3 id="ctx_purge">ctx_purge</h3>
-<p>Deletes stored data for good: one session, one indexed source, or everything for this project. It works on this project's <code>context.db</code> only, in one write.</p>
+<p>彻底删除存下的数据：一条会话、一个已索引来源，或这个项目的全部。只作用于本项目的 <code>context.db</code>，一次写入完成。</p>
 <ul>
-  <li><strong>Inputs</strong>: <code>session?</code>, <code>source?</code>, <code>project?</code>. Give exactly one.</li>
-  <li><strong>Reply</strong>: a short line that names what it deleted.</li>
+  <li><strong>输入</strong>：<code>session?</code>、<code>source?</code>、<code>project?</code>，三选一，且只给一个。</li>
+  <li><strong>返回</strong>：一行短句，写明删了什么。</li>
 </ul>
 <pre class="x-pre"><code>ctx_purge({source:"old-docs"})</code></pre>
-<p>More on the <a href="/docs-cn/context-mode/docs/engine/privacy">privacy page</a>.</p>
+<p>详见<a href="/docs-cn/context-mode/docs/engine/privacy">隐私页</a>。</p>
 
-<h2 id="result">What you get</h2>
-<p>You read any ctx call in your agent's log and know what it does. Your agent picks the tool that keeps the most output on your machine, and the model reads a short reply.</p>
+<h2 id="你得到什么">你得到什么</h2>
+<p>你读智能体日志里的任何一次 ctx 调用，都能知道它做了什么。你的智能体挑的是把最多输出留在你机器上的那个工具，模型读到的只是一句简短回复。</p>
 
-<h2 id="prompts">Prompts to give your agent</h2>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Use ctx_execute to count the TODO lines in src and print only the total." data-install="eng-tools-p1" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Use ctx_execute to count the TODO lines in src and print only the total.</pre></figure>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Search the earlier test output with ctx_search for &quot;timeout&quot; and show the top hit." data-install="eng-tools-p2" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Search the earlier test output with ctx_search for "timeout" and show the top hit.</pre></figure>
+<h2 id="可以发给智能体的提示词">可以发给智能体的提示词</h2>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Use ctx_execute to count the TODO lines in src and print only the total." data-install="eng-tools-p1" aria-label="复制这条提示词">复制</button></div><pre class="prompt-b">Use ctx_execute to count the TODO lines in src and print only the total.</pre></figure>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Search the earlier test output with ctx_search for &quot;timeout&quot; and show the top hit." data-install="eng-tools-p2" aria-label="复制这条提示词">复制</button></div><pre class="prompt-b">Search the earlier test output with ctx_search for "timeout" and show the top hit.</pre></figure>
 
 <script type="text/markdown" class="for-agents" id="for-agents">
 ## For AI agents
@@ -473,10 +473,10 @@ Source: https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8
 </script>
 
 <div class="next">
-  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/engine/doctor">Check and repair your setup with doctor</a>
-  <a class="btn btn-ghost" href="https://github.com/mksglu/context-mode" data-install="eng-tools-github">Source on GitHub</a>
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/engine/doctor">用 Doctor 检查并修好你的安装</a>
+  <a class="btn btn-ghost" href="https://github.com/mksglu/context-mode" data-install="eng-tools-github">GitHub 上的源码</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/engine/agents"><span>Previous</span><b>Agents</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine/doctor"><span>Next</span><b>Doctor</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#start-here">Start here</a><a href="#key-facts">Key facts</a><a href="#problem">Nine tools, one choice per job</a><a href="#what-you-do">Pick the tool by the job</a><a href="#code-mode">Code Mode: why ctx_execute comes first</a><a href="#reference">The tools</a><a href="#result">What you get</a><a href="#prompts">Prompts to give your agent</a></aside></main>
+<nav class="doc-pager" aria-label="上一页与下一页"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/engine/agents"><span>上一页</span><b>智能体</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine/doctor"><span>下一页</span><b>Doctor</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#从这里开始">从这里开始</a><a href="#关键事实">关键事实</a><a href="#九个工具每个任务选一个">九个工具，每个任务选一个</a><a href="#按任务挑工具">按任务挑工具</a><a href="#代码模式为什么-ctx_execute-打头阵">代码模式：为什么 ctx_execute 打头阵</a><a href="#工具一览">工具一览</a><a href="#你得到什么">你得到什么</a><a href="#可以发给智能体的提示词">可以发给智能体的提示词</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

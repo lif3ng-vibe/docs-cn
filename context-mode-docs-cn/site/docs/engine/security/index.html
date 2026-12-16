@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Security: your agent permissions stay in charge — Context Mode</title>
-<meta name="description" content="Code from ctx_execute runs as you, in your project, behind your agent's own permissions. Hooks read your deny rules first.">
+<title>安全：智能体权限始终说了算 — Context Mode</title>
+<meta name="description" content="ctx_execute 的代码以你的身份、在你的项目里运行，仍受智能体自身权限约束；钩子会先读你的拒绝规则。">
 <link rel="canonical" href="https://contextmode.ai/docs/engine/security">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/engine/security.md" title="Security: your agent permissions stay in charge — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Security: your agent permissions stay in charge — Context Mode">
-<meta property="og:description" content="Code from ctx_execute runs as you, in your project, behind your agent's own permissions. Hooks read your deny rules first.">
+<meta property="og:title" content="安全：智能体权限始终说了算 — Context Mode">
+<meta property="og:description" content="ctx_execute 的代码以你的身份、在你的项目里运行，仍受智能体自身权限约束；钩子会先读你的拒绝规则。">
 <meta property="og:url" content="https://contextmode.ai/docs/engine/security">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-engine-security.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-engine-security.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · Engine: Your agent permissions stay in charge.">
+<meta property="og:image:alt" content="文档 · Engine：智能体权限始终说了算">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Security: your agent permissions stay in charge — Context Mode">
-<meta name="twitter:description" content="Code from ctx_execute runs as you, in your project, behind your agent's own permissions. Hooks read your deny rules first.">
+<meta name="twitter:title" content="安全：智能体权限始终说了算 — Context Mode">
+<meta name="twitter:description" content="ctx_execute 的代码以你的身份、在你的项目里运行，仍受智能体自身权限约束；钩子会先读你的拒绝规则。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-engine-security.png">
-<meta name="twitter:image:alt" content="Docs · Engine: Your agent permissions stay in charge.">
+<meta name="twitter:image:alt" content="文档 · Engine：智能体权限始终说了算">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/engine/security#article","headline":"Security: your agent permissions stay in charge","description":"Code from ctx_execute runs as you, in your project, behind your agent's own permissions. Hooks read your deny rules first.","url":"https://contextmode.ai/docs/engine/security","mainEntityOfPage":"https://contextmode.ai/docs/engine/security","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-engine-security.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/engine/security#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Security","item":"https://contextmode.ai/docs/engine/security"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,67 +209,67 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security" aria-current="page">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Security</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security" aria-current="page">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Security</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/engine/security.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Security: your agent permissions stay in charge</h1>
-<p class="lede answer">Short answer: code from <code>ctx_execute</code> runs as you, with the same access you have, and your agent still asks you before each call. It runs in your project, the Context Mode hooks read your deny rules first, and only what the code prints reaches the model.</p>
-<p class="eng-badge" aria-label="Free, local, private, forever"><span>Free</span> · <span>Local</span> · <span>Private</span> · <span>Forever</span></p>
-<p class="eng-badge-note">Context Mode Engine is source-available under the <a href="https://github.com/mksglu/context-mode/blob/main/LICENSE" data-install="eng-license">Elastic License 2.0</a>. Free to use, for all time. It runs on your machine and keeps your data in <code>~/.context-mode</code>.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security" aria-current="page">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav><article class="doc"><details class="doc-mnav"><summary>安全</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security" aria-current="page">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">安全</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/engine/security.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>安全：智能体权限始终说了算</h1>
+<p class="lede answer">简短回答：<code>ctx_execute</code> 的代码以你的身份运行，访问权限与你本人相同，你的智能体在每次调用之前也照样先征求你的同意。代码跑在你的项目里，Context Mode 的钩子先读你的拒绝规则，模型只能读到代码打印的内容。</p>
+<p class="eng-badge" aria-label="免费、本地、私密、永久"><span>免费</span> · <span>本地</span> · <span>私密</span> · <span>永久</span></p>
+<p class="eng-badge-note">Context Mode Engine 源码可得，采用 <a href="https://github.com/mksglu/context-mode/blob/main/LICENSE" data-install="eng-license">Elastic License 2.0</a>，永久免费使用。它跑在你自己的机器上，数据都留在 <code>~/.context-mode</code>。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">The way Context Mode Engine runs code: as you, in your project folder, after your agent's own permission check and your deny rules.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Anyone who wants to know who runs the code, what it can reach, and which files setup touches.</dd></div>
-  <div><dt class="k">Agents</dt><dd class="v">All eleven agents keep their own permission prompts. On Claude Code, the PreToolUse hook (the hook that runs before a tool call) also reads the deny rules in your settings files.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">Setup ran twice on seven agents on 2026-10-23, and the second run changed zero files, per the test table in the install guide (<a href="https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/docs/install/README.md#verified" data-install="eng-security-github">install guide</a>).</dd></div>
-  <div><dt class="k">Scope</dt><dd class="v">Code runs as a process on your machine, with your files and your network. The URL check covers <code>ctx_index</code>.</dd></div>
+  <div><dt class="k">它是什么</dt><dd class="v">Context Mode Engine 运行代码的方式：在你的项目文件夹里、以你的身份运行，先过智能体自身的权限检查，再过你的拒绝规则。</dd></div>
+  <div><dt class="k">适合谁</dt><dd class="v">所有想知道代码由谁运行、能访问什么、setup 会动哪些文件的人。</dd></div>
+  <div><dt class="k">智能体</dt><dd class="v">十一个智能体全都保留各自的权限确认。在 Claude Code 上，PreToolUse 钩子（在工具调用之前运行的钩子）还会读取你设置文件里的拒绝规则。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">2026-10-23 在七个智能体上各运行两次 setup，第二次运行没有改动任何文件，见安装指南中的测试表格（<a href="https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/docs/install/README.md#verified" data-install="eng-security-github">安装指南</a>）。</dd></div>
+  <div><dt class="k">适用范围</dt><dd class="v">代码以进程的形式跑在你的机器上，用的是你的文件和你的网络。URL 检查覆盖 <code>ctx_index</code>。</dd></div>
 </dl>
 </section>
 
-<h2 id="problem">The question: who runs the code?</h2>
-<p>Context Mode Engine asks your agent to run small scripts with <code>ctx_execute</code>. A fair question follows: what can that code do, and who decides? The answer is short. You decide, with the same permissions you use today.</p>
+<h2 id="问题代码由谁运行">问题：代码由谁运行？</h2>
+<p>Context Mode Engine 让你的智能体用 <code>ctx_execute</code> 运行一些小脚本。随之而来的疑问也很合理：这些代码能做什么，由谁来决定？答案很短：由你决定，用的就是你今天已经在用的那套权限。</p>
 
-<h2 id="permissions">Your agent asks first, as before</h2>
-<p>Each <code>ctx_execute</code> call is a normal tool call. Your agent shows it to you and asks, as it does for any other tool. Your allow list, your deny list and your agent's own sandbox stay in force. Keep your agent's permission prompts on.</p>
+<h2 id="和以前一样智能体先问你">和以前一样，智能体先问你</h2>
+<p>每一次 <code>ctx_execute</code> 调用都是一次普通的工具调用。你的智能体会把它展示给你并征求同意，和对待任何其他工具一样。你的允许列表、拒绝列表和智能体自带的沙箱都继续生效。请保持智能体的权限确认开启。</p>
 
-<h2 id="deny-rules">The hook reads your deny rules first</h2>
-<p>On Claude Code, the PreToolUse hook reads your deny rules before any rule of its own. It reads these files, in this order:</p>
+<h2 id="钩子先读你的拒绝规则">钩子先读你的拒绝规则</h2>
+<p>在 Claude Code 上，PreToolUse 钩子会先读你的拒绝规则，再读自己的任何规则。它按以下顺序读取这些文件：</p>
 <ul>
-  <li><code>.claude/settings.local.json</code> in your project,</li>
-  <li><code>.claude/settings.json</code> in your project,</li>
-  <li><code>settings.json</code> in your user Claude folder.</li>
+  <li>项目里的 <code>.claude/settings.local.json</code>，</li>
+  <li>项目里的 <code>.claude/settings.json</code>，</li>
+  <li>用户 Claude 文件夹里的 <code>settings.json</code>。</li>
 </ul>
-<p>It applies the rules to Bash and Read calls. A deny rule you write for Claude Code also stops the same command when it comes through Context Mode.</p>
+<p>这些规则会应用到 Bash 和 Read 调用上。你为 Claude Code 写下的拒绝规则，同样能拦下经由 Context Mode 到来的同一命令。</p>
 <pre class="x-pre"><code>{
   "permissions": {
     "deny": ["Bash(git push:*)", "Read(./.env)"]
   }
 }</code></pre>
-<p>Set <code>CONTEXT_MODE_REQUIRE_SECURITY=1</code> for a strict mode. By default, a settings file with bad JSON gives a warning, and the hook goes on. With this variable set, the hook denies each tool call until you fix the file.</p>
+<p>设置 <code>CONTEXT_MODE_REQUIRE_SECURITY=1</code> 可以启用严格模式。默认情况下，设置文件里的 JSON 有误时只会给出警告，钩子继续工作；设置这个变量后，在你修好文件之前，钩子会拒绝每一次工具调用。</p>
 
-<h2 id="runs-as-you">The code runs as you, in your project</h2>
-<p>Context Mode starts the code as a process on your machine, as your user. It starts in your project folder. The code reads your files and uses your network, as any command you type does.</p>
+<h2 id="代码以你的身份在你的项目里运行">代码以你的身份、在你的项目里运行</h2>
+<p>Context Mode 在你的机器上以进程的方式启动这段代码，用的就是你的用户身份，起点是你的项目文件夹。代码会读你的文件、用你的网络，和你亲手敲的任何命令一样。</p>
 <ul>
-  <li>Context Mode passes the command as a list of arguments, and skips the shell.</li>
-  <li>It removes preload variables from the environment: <code>NODE_OPTIONS</code>, <code>BUN_OPTIONS</code>, <code>DENO_OPTIONS</code> and similar names. Other variables, such as your API keys, pass to the code.</li>
-  <li>It writes the script to a temp folder outside your project and deletes it after the run.</li>
-  <li>At the timeout, or when you stop it, it ends the whole process tree.</li>
+  <li>Context Mode 以参数列表的形式传递命令，不经过 shell。</li>
+  <li>它会从环境变量中移除 preload 类变量：<code>NODE_OPTIONS</code>、<code>BUN_OPTIONS</code>、<code>DENO_OPTIONS</code> 等同名变量。其余变量（比如你的 API 密钥）会照常传给代码。</li>
+  <li>脚本写入你项目之外的一个临时文件夹，运行结束后删除。</li>
+  <li>超时或你手动停止时，它会结束整棵进程树。</li>
 </ul>
-<p>Here "sandbox" means the place where the output stays, out of the context. The model reads only what the code prints.</p>
+<p>这里的“沙箱”指的是输出停留的地方，也就是上下文之外。模型只读代码打印的内容。</p>
 
-<h2 id="url-fetch">URL fetch reaches public addresses only</h2>
-<p>When your agent asks <code>ctx_index</code> to fetch a URL, Context Mode checks the address first. It blocks private and link-local addresses, such as <code>127.0.0.1</code>, <code>10.0.0.0/8</code>, <code>192.168.0.0/16</code> and <code>169.254.0.0/16</code>. It checks each address a host name points to, connects to the address it checked, and checks again at each redirect, for at most 5 hops. This check covers <code>ctx_index</code>. Code in <code>ctx_execute</code> uses your network as you do.</p>
+<h2 id="url-抓取只到达公共地址">URL 抓取只到达公共地址</h2>
+<p>当你的智能体让 <code>ctx_index</code> 抓取某个 URL 时，Context Mode 会先检查地址。它会拦截私有地址和链路本地地址，比如 <code>127.0.0.1</code>、<code>10.0.0.0/8</code>、<code>192.168.0.0/16</code> 和 <code>169.254.0.0/16</code>。它会检查主机名指向的每一个地址，只连到检查过的那个地址，并在每一次重定向时重新检查，最多 5 跳。这项检查覆盖 <code>ctx_index</code>；<code>ctx_execute</code> 里的代码则和你一样使用你的网络。</p>
 
-<h2 id="setup">Setup backs up what it touches</h2>
-<p>The setup command backs up every file it touches under <code>~/.context-mode/backups</code>. It writes only the files in its plan. It rolls back an agent whose check ends with an error. It keeps <code>CLAUDE.md</code>, <code>AGENTS.md</code> and your other instruction files as they are. Doctor and the debug report remove secrets by their structure before they print.</p>
+<h2 id="setup会备份它碰过的每一个文件">setup 会备份它碰过的每一个文件</h2>
+<p>setup 命令会把它碰过的每个文件备份到 <code>~/.context-mode/backups</code>。它只写入计划内的文件。某个智能体的检查以报错收场时，它会为这个智能体回滚。<code>CLAUDE.md</code>、<code>AGENTS.md</code> 和你的其他指令文件保持原样。Doctor 和调试报告会在打印之前按结构抹去密钥。</p>
 
-<h2 id="what-you-get">What you get</h2>
-<p>You stay in charge. Your agent asks you before each call, your deny rules apply first, and the code runs as you, in your project. Context Mode adds one thing: the output stays on your machine, and the model reads a short reply.</p>
+<h2 id="你得到什么">你得到什么</h2>
+<p>主动权始终在你手里。你的智能体在每次调用之前都会问你，你的拒绝规则优先生效，代码以你的身份、在你的项目里运行。Context Mode 只加了一件事：输出留在你的机器上，模型读到的是一句简短回复。</p>
 
 
 
-<h2 id="prompts">Prompts to give your agent</h2>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Add a deny rule for `git push` to my agent settings, then show me that the PreToolUse hook reads it." data-install="eng-security-p1" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Add a deny rule for `git push` to my agent settings, then show me that the PreToolUse hook reads it.</pre></figure>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Explain the difference between Context Mode Engine and Context Mode Gateway in three sentences." data-install="eng-security-p2" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Explain the difference between Context Mode Engine and Context Mode Gateway in three sentences.</pre></figure>
+<h2 id="可以发给智能体的提示词">可以发给智能体的提示词</h2>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Add a deny rule for `git push` to my agent settings, then show me that the PreToolUse hook reads it." data-install="eng-security-p1" aria-label="复制这条提示词">复制</button></div><pre class="prompt-b">Add a deny rule for `git push` to my agent settings, then show me that the PreToolUse hook reads it.</pre></figure>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Explain the difference between Context Mode Engine and Context Mode Gateway in three sentences." data-install="eng-security-p2" aria-label="复制这条提示词">复制</button></div><pre class="prompt-b">Explain the difference between Context Mode Engine and Context Mode Gateway in three sentences.</pre></figure>
 
 <script type="text/markdown" class="for-agents" id="for-agents">
 ## For AI agents
@@ -300,10 +300,10 @@ Source: https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8
 </script>
 
 <div class="next">
-  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/engine/privacy">Privacy: your data stays on your machine</a>
-  <a class="btn btn-ghost" href="https://github.com/mksglu/context-mode" data-install="eng-security-github">Source on GitHub</a>
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/engine/privacy">隐私：你的数据留在你的机器上</a>
+  <a class="btn btn-ghost" href="https://github.com/mksglu/context-mode" data-install="eng-security-github">GitHub 上的源码</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/engine/long-sessions"><span>Previous</span><b>Long sessions</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine/privacy"><span>Next</span><b>Privacy</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#problem">The question: who runs the code?</a><a href="#permissions">Your agent asks first, as before</a><a href="#deny-rules">The hook reads your deny rules first</a><a href="#runs-as-you">The code runs as you, in your project</a><a href="#url-fetch">URL fetch reaches public addresses only</a><a href="#setup">Setup backs up what it touches</a><a href="#what-you-get">What you get</a><a href="#prompts">Prompts to give your agent</a></aside></main>
+<nav class="doc-pager" aria-label="上一页与下一页"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/engine/long-sessions"><span>上一页</span><b>长会话</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine/privacy"><span>下一页</span><b>隐私</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#问题代码由谁运行">问题：代码由谁运行？</a><a href="#和以前一样智能体先问你">和以前一样，智能体先问你</a><a href="#钩子先读你的拒绝规则">钩子先读你的拒绝规则</a><a href="#代码以你的身份在你的项目里运行">代码以你的身份、在你的项目里运行</a><a href="#url-抓取只到达公共地址">URL 抓取只到达公共地址</a><a href="#setup会备份它碰过的每一个文件">setup 会备份它碰过的每一个文件</a><a href="#你得到什么">你得到什么</a><a href="#可以发给智能体的提示词">可以发给智能体的提示词</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

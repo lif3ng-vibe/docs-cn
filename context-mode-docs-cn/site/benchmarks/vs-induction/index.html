@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Context Mode vs Induction on tau3-banking</title>
-<meta name="description" content="tau3-banking agent cost: Context Mode cuts 39%, Induction publishes 37%. Charts, the 95% range, the plan written first, raw files and a rerun.">
+<title>tau3-banking 上的 Context Mode 与 Induction 对比</title>
+<meta name="description" content="tau3-banking 智能体开销：Context Mode 降 39%，Induction 公布 37%，附图表、95% 区间、先写好的计划、原始文件与复跑。">
 <link rel="canonical" href="https://contextmode.ai/benchmarks/vs-induction">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/benchmarks/vs-induction.md" title="Context Mode vs Induction on tau3-banking (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Context Mode vs Induction on tau3-banking">
-<meta property="og:description" content="tau3-banking agent cost: Context Mode cuts 39%, Induction publishes 37%. Charts, the 95% range, the plan written first, raw files and a rerun.">
+<meta property="og:title" content="tau3-banking 上的 Context Mode 与 Induction 对比">
+<meta property="og:description" content="tau3-banking 智能体开销：Context Mode 降 39%，Induction 公布 37%，附图表、95% 区间、先写好的计划、原始文件与复跑。">
 <meta property="og:url" content="https://contextmode.ai/benchmarks/vs-induction">
 <meta property="og:image" content="https://contextmode.ai/og/pages/benchmarks-vs-induction.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/benchmarks-vs-induction.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Benchmarks: 39% lower agent cost on tau3-banking, with the raw files.">
+<meta property="og:image:alt" content="基准测试：tau3-banking 智能体开销降低 39%，附原始文件。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Context Mode vs Induction on tau3-banking">
-<meta name="twitter:description" content="tau3-banking agent cost: Context Mode cuts 39%, Induction publishes 37%. Charts, the 95% range, the plan written first, raw files and a rerun.">
+<meta name="twitter:title" content="tau3-banking 上的 Context Mode 与 Induction 对比">
+<meta name="twitter:description" content="tau3-banking 智能体开销：Context Mode 降 39%，Induction 公布 37%，附图表、95% 区间、先写好的计划、原始文件与复跑。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/benchmarks-vs-induction.png">
-<meta name="twitter:image:alt" content="Benchmarks: 39% lower agent cost on tau3-banking, with the raw files.">
+<meta name="twitter:image:alt" content="基准测试：tau3-banking 智能体开销降低 39%，附原始文件。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/benchmarks/vs-induction#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Benchmarks","item":"https://contextmode.ai/docs/benchmarks"},{"@type":"ListItem","position":3,"name":"vs Induction","item":"https://contextmode.ai/benchmarks/vs-induction"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,69 +209,69 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-solo"><article class="doc"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a></li><li><span aria-current="page">vs Induction</span></li></ol></nav><h1>Default effort: Context Mode &minus;39%, Induction &minus;37%</h1>
-<p class="lede answer">On tau3-banking, Context Mode cut agent cost by 39.3% (95% range 27.1% to 49.5%) at its default effort. Induction publishes &minus;37% at medium effort. The pass rate did not drop in a significant way: 36 against 33 of 170 pairs.</p>
-<p class="vi-models">The models differ: Induction used gpt-5.6-sol, we used Claude Haiku 5.5. Only the medium row is near our setting. Read the sets side by side, not as one test.</p>
+<main class="wrap doc-grid doc-solo"><article class="doc"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a></li><li><span aria-current="page">对比 Induction</span></li></ol></nav><h1>默认推理力度：Context Mode &minus;39%，Induction &minus;37%</h1>
+<p class="lede answer">在 tau3-banking 上，Context Mode 以默认推理力度把智能体开销降了 39.3%（95% 区间 27.1% 到 49.5%）。Induction 在 medium 推理力度下公布 &minus;37%。通过率没有明显下滑：170 组配对中为 36 对 33。</p>
+<p class="vi-models">两者模型不同：Induction 用 gpt-5.6-sol，我们用 Claude Haiku 5.5。只有 medium 那一行与我们的设定接近。请把两组数据并列着看，别当成同一场测试。</p>
 
-<h2 id="cost">Cost change</h2>
+<h2 id="开销变化">开销变化</h2>
 <figure class="vi-chart" data-vi="cost">
-  <div class="vi-panel" data-panel="pct"><h3 class="vi-group">Same tier: default effort</h3>
-  <svg class="vi-svg" viewBox="0 0 420 140" role="img" aria-labelledby="vi-pct-s-t vi-pct-s-d"><title id="vi-pct-s-t">Default effort, cost change</title><desc id="vi-pct-s-d">Bars show the cut in agent cost. Context Mode Haiku 5.5, default effort: &minus;39.3%, 95% range &minus;49.5 to &minus;27.1. Induction gpt-5.6-sol, medium: &minus;37%.</desc><line class="vi-grid" x1="4" y1="6" x2="4" y2="118"/><text class="vi-tick" x="4" y="134" text-anchor="start">0</text><line class="vi-grid" x1="84" y1="6" x2="84" y2="118"/><text class="vi-tick" x="84" y="134" text-anchor="middle">&minus;20%</text><line class="vi-grid" x1="164" y1="6" x2="164" y2="118"/><text class="vi-tick" x="164" y="134" text-anchor="middle">&minus;40%</text><line class="vi-grid" x1="244" y1="6" x2="244" y2="118"/><text class="vi-tick" x="244" y="134" text-anchor="middle">&minus;60%</text><text class="vi-name" x="4" y="20"><tspan class="vi-who vi-us">Context Mode</tspan> Haiku 5.5, default effort <tspan class="vi-sub">&middot; 95% range &minus;49.5 to &minus;27.1</tspan></text><rect class="vi-bar vi-b-us" x="4" y="28" width="157.2" height="22" rx="3"/><g class="vi-whisk"><line x1="112.4" y1="39" x2="202" y2="39"/><line x1="112.4" y1="33" x2="112.4" y2="45"/><line x1="202" y1="33" x2="202" y2="45"/></g><text class="vi-val vi-us" x="210" y="43">&minus;39.3%</text><text class="vi-name" x="4" y="74"><tspan class="vi-who">Induction</tspan> gpt-5.6-sol, medium</text><rect class="vi-bar vi-b-them" x="4" y="82" width="148" height="22" rx="3"/><text class="vi-val" x="160" y="97">&minus;37%</text></svg>
-  <h3 class="vi-group">Higher reasoning effort (Induction only)</h3>
-  <svg class="vi-svg" viewBox="0 0 420 140" role="img" aria-labelledby="vi-pct-h-t vi-pct-h-d"><title id="vi-pct-h-t">Higher reasoning effort, Induction only, cost change</title><desc id="vi-pct-h-d">Bars show the cut in agent cost. Induction gpt-5.6-sol, xhigh: &minus;60%. Induction gpt-5.6-sol, max: &minus;67%.</desc><line class="vi-grid" x1="4" y1="6" x2="4" y2="118"/><text class="vi-tick" x="4" y="134" text-anchor="start">0</text><line class="vi-grid" x1="84" y1="6" x2="84" y2="118"/><text class="vi-tick" x="84" y="134" text-anchor="middle">&minus;20%</text><line class="vi-grid" x1="164" y1="6" x2="164" y2="118"/><text class="vi-tick" x="164" y="134" text-anchor="middle">&minus;40%</text><line class="vi-grid" x1="244" y1="6" x2="244" y2="118"/><text class="vi-tick" x="244" y="134" text-anchor="middle">&minus;60%</text><text class="vi-name" x="4" y="20"><tspan class="vi-who">Induction</tspan> gpt-5.6-sol, xhigh</text><rect class="vi-bar vi-b-them" x="4" y="28" width="240" height="22" rx="3"/><text class="vi-val" x="252" y="43">&minus;60%</text><text class="vi-name" x="4" y="74"><tspan class="vi-who">Induction</tspan> gpt-5.6-sol, max</text><rect class="vi-bar vi-b-them" x="4" y="82" width="268" height="22" rx="3"/><text class="vi-val" x="280" y="97">&minus;67%</text></svg></div>
-  <p class="vi-more">These higher-effort runs spend 2 to 4 times more per run ($130 direct at xhigh, $225 direct at max, against $59 at medium). The saving grows with the size of what is re-sent. We run the same model, Haiku 5.5, at higher reasoning effort next.</p>
-  <figcaption>Context Mode on Haiku 5.5, default effort: &minus;39.3%, 95% range &minus;49.5 to &minus;27.1, 170 task pairs. Induction on gpt-5.6-sol: &minus;37% (medium), &minus;60% (xhigh), &minus;67% (max). Induction gives no range, so its bars have no whisker. Induction figures: <a href="https://www.induction.ai/docs/benchmarks/tau3">source</a>, read 2026-11-01.</figcaption>
+  <div class="vi-panel" data-panel="pct"><h3 class="vi-group">同档：默认推理力度</h3>
+  <svg class="vi-svg" viewBox="0 0 420 140" role="img" aria-labelledby="vi-pct-s-t vi-pct-s-d"><title id="vi-pct-s-t">默认推理力度，开销变化</title><desc id="vi-pct-s-d">条形展示智能体开销的降幅。Context Mode Haiku 5.5，默认推理力度：&minus;39.3%，95% 区间 &minus;49.5 到 &minus;27.1。Induction gpt-5.6-sol，medium：&minus;37%。</desc><line class="vi-grid" x1="4" y1="6" x2="4" y2="118"/><text class="vi-tick" x="4" y="134" text-anchor="start">0</text><line class="vi-grid" x1="84" y1="6" x2="84" y2="118"/><text class="vi-tick" x="84" y="134" text-anchor="middle">&minus;20%</text><line class="vi-grid" x1="164" y1="6" x2="164" y2="118"/><text class="vi-tick" x="164" y="134" text-anchor="middle">&minus;40%</text><line class="vi-grid" x1="244" y1="6" x2="244" y2="118"/><text class="vi-tick" x="244" y="134" text-anchor="middle">&minus;60%</text><text class="vi-name" x="4" y="20"><tspan class="vi-who vi-us">Context Mode</tspan> Haiku 5.5，默认推理力度 <tspan class="vi-sub">&middot; 95% 区间 &minus;49.5 到 &minus;27.1</tspan></text><rect class="vi-bar vi-b-us" x="4" y="28" width="157.2" height="22" rx="3"/><g class="vi-whisk"><line x1="112.4" y1="39" x2="202" y2="39"/><line x1="112.4" y1="33" x2="112.4" y2="45"/><line x1="202" y1="33" x2="202" y2="45"/></g><text class="vi-val vi-us" x="210" y="43">&minus;39.3%</text><text class="vi-name" x="4" y="74"><tspan class="vi-who">Induction</tspan> gpt-5.6-sol，medium</text><rect class="vi-bar vi-b-them" x="4" y="82" width="148" height="22" rx="3"/><text class="vi-val" x="160" y="97">&minus;37%</text></svg>
+  <h3 class="vi-group">更高推理力度（仅 Induction）</h3>
+  <svg class="vi-svg" viewBox="0 0 420 140" role="img" aria-labelledby="vi-pct-h-t vi-pct-h-d"><title id="vi-pct-h-t">更高推理力度，仅 Induction，开销变化</title><desc id="vi-pct-h-d">条形展示智能体开销的降幅。Induction gpt-5.6-sol，xhigh：&minus;60%。Induction gpt-5.6-sol，max：&minus;67%。</desc><line class="vi-grid" x1="4" y1="6" x2="4" y2="118"/><text class="vi-tick" x="4" y="134" text-anchor="start">0</text><line class="vi-grid" x1="84" y1="6" x2="84" y2="118"/><text class="vi-tick" x="84" y="134" text-anchor="middle">&minus;20%</text><line class="vi-grid" x1="164" y1="6" x2="164" y2="118"/><text class="vi-tick" x="164" y="134" text-anchor="middle">&minus;40%</text><line class="vi-grid" x1="244" y1="6" x2="244" y2="118"/><text class="vi-tick" x="244" y="134" text-anchor="middle">&minus;60%</text><text class="vi-name" x="4" y="20"><tspan class="vi-who">Induction</tspan> gpt-5.6-sol，xhigh</text><rect class="vi-bar vi-b-them" x="4" y="28" width="240" height="22" rx="3"/><text class="vi-val" x="252" y="43">&minus;60%</text><text class="vi-name" x="4" y="74"><tspan class="vi-who">Induction</tspan> gpt-5.6-sol，max</text><rect class="vi-bar vi-b-them" x="4" y="82" width="268" height="22" rx="3"/><text class="vi-val" x="280" y="97">&minus;67%</text></svg></div>
+  <p class="vi-more">这些更高力度的运行，单次要花 2 到 4 倍的钱（xhigh 直连 $130，max 直连 $225，medium 则为 $59）。重发的内容越大，节省越多。接下来我们用同一个模型 Haiku 5.5，以更高推理力度再跑一轮。</p>
+  <figcaption>Context Mode 用 Haiku 5.5，默认推理力度：&minus;39.3%，95% 区间 &minus;49.5 到 &minus;27.1，170 组任务配对。Induction 用 gpt-5.6-sol：&minus;37%（medium）、&minus;60%（xhigh）、&minus;67%（max）。Induction 未给出区间，因此其条形不带误差线。Induction 数据：<a href="https://www.induction.ai/docs/benchmarks/tau3">来源</a>，读取于 2026-11-01。</figcaption>
 </figure>
 
-<h2 id="pass">Pass rate</h2>
+<h2 id="通过率">通过率</h2>
 <figure class="vi-chart" data-vi="pass">
-  <svg class="vi-svg" viewBox="0 0 420 278" role="img" aria-labelledby="vi-c2-t vi-c2-d"><title id="vi-c2-t">Pass rate, direct and with the proxy</title><desc id="vi-c2-d">Share of tasks passed. Context Mode: 21.2% direct, 19.4% with the proxy. Induction: 28.6% to 31.3% at medium, 40.0% to 39.7% at xhigh, 43.8% to 47.1% at max.</desc><line class="vi-grid" x1="4" y1="6" x2="4" y2="256"/><text class="vi-tick" x="4" y="272" text-anchor="start">0%</text><line class="vi-grid" x1="97.3" y1="6" x2="97.3" y2="256"/><text class="vi-tick" x="97.3" y="272" text-anchor="middle">20%</text><line class="vi-grid" x1="190.7" y1="6" x2="190.7" y2="256"/><text class="vi-tick" x="190.7" y="272" text-anchor="middle">40%</text><line class="vi-grid" x1="284" y1="6" x2="284" y2="256"/><text class="vi-tick" x="284" y="272" text-anchor="middle">60%</text><text class="vi-name" x="4" y="20"><tspan class="vi-who vi-us">Context Mode</tspan> Haiku 5.5</text><rect class="vi-bar vi-b-direct" x="4" y="26" width="98.9" height="13" rx="3"/><text class="vi-val" x="110.9" y="37">21.2% direct</text><rect class="vi-bar vi-b-us" x="4" y="43" width="90.5" height="13" rx="3"/><text class="vi-val vi-us" x="102.5" y="54">19.4% with the proxy</text><text class="vi-name" x="4" y="82"><tspan class="vi-who">Induction</tspan> gpt-5.6-sol, medium</text><rect class="vi-bar vi-b-direct" x="4" y="88" width="133.5" height="13" rx="3"/><text class="vi-val" x="145.5" y="99">28.6% direct</text><rect class="vi-bar vi-b-them" x="4" y="105" width="146.1" height="13" rx="3"/><text class="vi-val" x="158.1" y="116">31.3% with the proxy</text><text class="vi-name" x="4" y="144"><tspan class="vi-who">Induction</tspan> gpt-5.6-sol, xhigh</text><rect class="vi-bar vi-b-direct" x="4" y="150" width="186.7" height="13" rx="3"/><text class="vi-val" x="198.7" y="161">40.0% direct</text><rect class="vi-bar vi-b-them" x="4" y="167" width="185.3" height="13" rx="3"/><text class="vi-val" x="197.3" y="178">39.7% with the proxy</text><text class="vi-name" x="4" y="206"><tspan class="vi-who">Induction</tspan> gpt-5.6-sol, max</text><rect class="vi-bar vi-b-direct" x="4" y="212" width="204.4" height="13" rx="3"/><text class="vi-val" x="216.4" y="223">43.8% direct</text><rect class="vi-bar vi-b-them" x="4" y="229" width="219.8" height="13" rx="3"/><text class="vi-val" x="231.8" y="240">47.1% with the proxy</text></svg>
-  <figcaption>Context Mode: 21.2% direct (36 of 170), 19.4% through Context Mode (33 of 170). The difference is &minus;1.6 points (95% range &minus;6.8 to +3.7). Induction: 28.6% to 31.3% at medium, 40.0% to 39.7% at xhigh, 43.8% to 47.1% at max.</figcaption>
+  <svg class="vi-svg" viewBox="0 0 420 278" role="img" aria-labelledby="vi-c2-t vi-c2-d"><title id="vi-c2-t">通过率：直连与经代理</title><desc id="vi-c2-d">任务通过的比例。Context Mode：直连 21.2%，经代理 19.4%。Induction：medium 下 28.6% 到 31.3%，xhigh 下 40.0% 到 39.7%，max 下 43.8% 到 47.1%。</desc><line class="vi-grid" x1="4" y1="6" x2="4" y2="256"/><text class="vi-tick" x="4" y="272" text-anchor="start">0%</text><line class="vi-grid" x1="97.3" y1="6" x2="97.3" y2="256"/><text class="vi-tick" x="97.3" y="272" text-anchor="middle">20%</text><line class="vi-grid" x1="190.7" y1="6" x2="190.7" y2="256"/><text class="vi-tick" x="190.7" y="272" text-anchor="middle">40%</text><line class="vi-grid" x1="284" y1="6" x2="284" y2="256"/><text class="vi-tick" x="284" y="272" text-anchor="middle">60%</text><text class="vi-name" x="4" y="20"><tspan class="vi-who vi-us">Context Mode</tspan> Haiku 5.5</text><rect class="vi-bar vi-b-direct" x="4" y="26" width="98.9" height="13" rx="3"/><text class="vi-val" x="110.9" y="37">直连 21.2%</text><rect class="vi-bar vi-b-us" x="4" y="43" width="90.5" height="13" rx="3"/><text class="vi-val vi-us" x="102.5" y="54">经代理 19.4%</text><text class="vi-name" x="4" y="82"><tspan class="vi-who">Induction</tspan> gpt-5.6-sol，medium</text><rect class="vi-bar vi-b-direct" x="4" y="88" width="133.5" height="13" rx="3"/><text class="vi-val" x="145.5" y="99">直连 28.6%</text><rect class="vi-bar vi-b-them" x="4" y="105" width="146.1" height="13" rx="3"/><text class="vi-val" x="158.1" y="116">经代理 31.3%</text><text class="vi-name" x="4" y="144"><tspan class="vi-who">Induction</tspan> gpt-5.6-sol，xhigh</text><rect class="vi-bar vi-b-direct" x="4" y="150" width="186.7" height="13" rx="3"/><text class="vi-val" x="198.7" y="161">直连 40.0%</text><rect class="vi-bar vi-b-them" x="4" y="167" width="185.3" height="13" rx="3"/><text class="vi-val" x="197.3" y="178">经代理 39.7%</text><text class="vi-name" x="4" y="206"><tspan class="vi-who">Induction</tspan> gpt-5.6-sol，max</text><rect class="vi-bar vi-b-direct" x="4" y="212" width="204.4" height="13" rx="3"/><text class="vi-val" x="216.4" y="223">直连 43.8%</text><rect class="vi-bar vi-b-them" x="4" y="229" width="219.8" height="13" rx="3"/><text class="vi-val" x="231.8" y="240">经代理 47.1%</text></svg>
+  <figcaption>Context Mode：直连 21.2%（170 中 36），经 Context Mode 19.4%（170 中 33）。差值为 &minus;1.6 个百分点（95% 区间 &minus;6.8 到 +3.7）。Induction：medium 下 28.6% 到 31.3%，xhigh 下 40.0% 到 39.7%，max 下 43.8% 到 47.1%。</figcaption>
 </figure>
 
-<h2 id="compare">Side by side</h2>
+<h2 id="并列对比">并列对比</h2>
 <div class="tablewrap"><table class="bench vi-table">
-  <thead><tr><th></th><th>Model</th><th>Tasks</th><th>Trials</th><th>Cost change (95% range)</th><th>Pass rate</th><th>Raw data public</th><th>Plan written first</th><th>Rerun</th></tr></thead>
+  <thead><tr><th></th><th>模型</th><th>任务</th><th>试验</th><th>开销变化（95% 区间）</th><th>通过率</th><th>原始数据公开</th><th>先写好计划</th><th>复跑</th></tr></thead>
   <tbody>
-    <tr><td><strong>Context Mode</strong></td><td>Haiku 5.5</td><td>96</td><td>2 seeds, 170 pairs</td><td>&minus;39.3% (&minus;49.5 to &minus;27.1)</td><td>21.2% to 19.4%</td><td>Yes: <a href="https://github.com/contextmode/ci-agent-bench/releases/tag/tau3-confirm-1101">release</a></td><td>Yes: <a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/PLAN.md">plan</a></td><td><a href="#rerun">Steps below</a></td></tr>
-    <tr><td><strong>Induction</strong></td><td>gpt-5.6-sol</td><td>97</td><td>Not stated</td><td>&minus;37% (medium), &minus;60% (xhigh), &minus;67% (max); no range</td><td>28.6% to 31.3%, 40.0% to 39.7%, 43.8% to 47.1%</td><td>No</td><td>No</td><td>None listed</td></tr>
+    <tr><td><strong>Context Mode</strong></td><td>Haiku 5.5</td><td>96</td><td>2 个种子，170 组配对</td><td>&minus;39.3%（&minus;49.5 到 &minus;27.1）</td><td>21.2% 到 19.4%</td><td>有：<a href="https://github.com/contextmode/ci-agent-bench/releases/tag/tau3-confirm-1101">发布</a></td><td>有：<a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/PLAN.md">计划</a></td><td><a href="#复跑">步骤见下</a></td></tr>
+    <tr><td><strong>Induction</strong></td><td>gpt-5.6-sol</td><td>97</td><td>未说明</td><td>&minus;37%（medium）、&minus;60%（xhigh）、&minus;67%（max）；无区间</td><td>28.6% 到 31.3%，40.0% 到 39.7%，43.8% 到 47.1%</td><td>无</td><td>无</td><td>未列出</td></tr>
   </tbody>
 </table></div>
-<p class="note">Induction's figures are from <a href="https://www.induction.ai/docs/benchmarks/tau3">its tau3 page</a> and <a href="https://www.induction.ai/docs/benchmarks">method page</a>, read 2026-11-01. The columns for Induction say what those pages show.</p>
+<p class="note">Induction 的数据来自<a href="https://www.induction.ai/docs/benchmarks/tau3">其 tau3 页面</a>和<a href="https://www.induction.ai/docs/benchmarks">方法页</a>，读取于 2026-11-01。Induction 各列内容即这些页面所写明的信息。</p>
 
-<h2 id="notes">Read the numbers with these notes</h2>
+<h2 id="读这些数字时请注意">读这些数字时请注意</h2>
 <ul>
-  <li>The upper end of our 95% range (&minus;27.1%) is above Induction's &minus;37%, so the ranges overlap.</li>
-  <li>The gateway's own meter reads 3.0% to 3.3% higher than the client sum. On that meter the change is &minus;37.4%.</li>
-  <li>Most of the saving comes from fewer calls above 100k prompt tokens, which Anthropic prices higher. At one flat price for every call the change is &minus;9.7%.</li>
-  <li>Seed 301 direct stopped at 74 of 96 tasks (spend cap).</li>
+  <li>我们 95% 区间的上端（&minus;27.1%）要高于 Induction 的 &minus;37%，所以两个区间有重叠。</li>
+  <li>网关自己的计量读数比客户端加总高 3.0% 到 3.3%。按这一口径，变化为 &minus;37.4%。</li>
+  <li>节省的大头来自超过 100k 提示词 token 的调用变少了，而 Anthropic 对这类调用定价更高。如果每次调用都按统一单价计，变化为 &minus;9.7%。</li>
+  <li>种子 301 的直连运行在 96 个任务中的第 74 个停下（开销上限）。</li>
 </ul>
-<p>Agent cost: the tokens Anthropic returned on each agent call, at list price. The user simulator is counted apart.</p>
+<p>智能体开销：Anthropic 在每次智能体调用上返回的 token，按目录价计。用户模拟器单独另行计算。</p>
 
-<h2 id="proof">Proof</h2>
+<h2 id="实证">实证</h2>
 <div class="specs">
-  <div><span class="k">Plan commit</span><span class="v"><span class="mono">0442a3a1</span>, pushed 2026-11-01 12:42:42 UTC. <a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/PLAN.md">Read the plan</a>.</span></div>
-  <div><span class="k">First paid call</span><span class="v">2026-11-01 12:45:48 UTC, three minutes after the push.</span></div>
-  <div><span class="k">Results</span><span class="v"><a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/RESULTS.md">RESULTS.md</a>, commit <span class="mono">1a547af6</span>. Data file: <a href="/docs-cn/context-mode/benchmarks/data/tau3-confirm-1101.json">JSON</a>.</span></div>
-  <div><span class="k">Harness</span><span class="v"><a href="https://github.com/sierra-research/tau2-bench">tau2-bench</a>, commit <a href="https://github.com/sierra-research/tau2-bench/commit/122e2432b82d740e8f313f46f0a071729c404f39"><span class="mono">122e2432</span></a>, domain banking_knowledge, bm25 retrieval.</span></div>
-  <div><span class="k">Raw files</span><span class="v"><a href="https://github.com/contextmode/ci-agent-bench/releases/tag/tau3-confirm-1101">Release tau3-confirm-1101</a>. Checksums: <a href="https://github.com/contextmode/ci-agent-bench/releases/download/tau3-confirm-1101/SHA256SUMS.txt">SHA256SUMS.txt</a>.</span></div>
+  <div><span class="k">计划提交</span><span class="v"><span class="mono">0442a3a1</span>，推送于 2026-11-01 12:42:42 UTC。<a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/PLAN.md">阅读计划</a>。</span></div>
+  <div><span class="k">首次付费调用</span><span class="v">2026-11-01 12:45:48 UTC，推送三分钟后。</span></div>
+  <div><span class="k">结果</span><span class="v"><a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/RESULTS.md">RESULTS.md</a>，commit <span class="mono">1a547af6</span>。数据文件：<a href="/docs-cn/context-mode/benchmarks/data/tau3-confirm-1101.json">JSON</a>。</span></div>
+  <div><span class="k">测试框架</span><span class="v"><a href="https://github.com/sierra-research/tau2-bench">tau2-bench</a>，commit <a href="https://github.com/sierra-research/tau2-bench/commit/122e2432b82d740e8f313f46f0a071729c404f39"><span class="mono">122e2432</span></a>，domain banking_knowledge，bm25 检索。</span></div>
+  <div><span class="k">原始文件</span><span class="v"><a href="https://github.com/contextmode/ci-agent-bench/releases/tag/tau3-confirm-1101">Release tau3-confirm-1101</a>。校验和：<a href="https://github.com/contextmode/ci-agent-bench/releases/download/tau3-confirm-1101/SHA256SUMS.txt">SHA256SUMS.txt</a>。</span></div>
 </div>
 <div class="tablewrap"><table class="bench vi-sums">
-  <thead><tr><th>File</th><th>Size</th><th>sha256</th></tr></thead>
+  <thead><tr><th>文件</th><th>大小</th><th>sha256</th></tr></thead>
   <tbody><tr><td><a href="https://github.com/contextmode/ci-agent-bench/releases/download/tau3-confirm-1101/direct-s300.json.gz">direct-s300.json.gz</a></td><td>10.1 MB</td><td class="mono">17cb530a11fb91a60670c381491c137386e7dd38e1aadeb994f4a2f96fc495f1</td></tr><tr><td><a href="https://github.com/contextmode/ci-agent-bench/releases/download/tau3-confirm-1101/direct-s301.json.gz">direct-s301.json.gz</a></td><td>7.2 MB</td><td class="mono">36e543c16f864f308a147f1c86293b96596b9da27e564ece447863cb69e5febf</td></tr><tr><td><a href="https://github.com/contextmode/ci-agent-bench/releases/download/tau3-confirm-1101/gateway-s300.json.gz">gateway-s300.json.gz</a></td><td>11.0 MB</td><td class="mono">b4c9a7d6663f09d1d450c898faa60bf2dbab53f97382f30ad6c53b9da0da8c36</td></tr><tr><td><a href="https://github.com/contextmode/ci-agent-bench/releases/download/tau3-confirm-1101/gateway-s301.json.gz">gateway-s301.json.gz</a></td><td>11.2 MB</td><td class="mono">c2e4fe8eaa742c0e5f98b6c03d32222aadffacd7d238c051c542368e150bc3c2</td></tr></tbody>
 </table></div>
 
-<h2 id="rerun">Run it again</h2>
-<p>Download the raw files, check them against the checksums, and recompute the result with the analysis script that was in the plan commit. It uses a fixed random seed, so you get the same numbers.</p>
-<div class="term"><div class="term-h" data-t="Terminal"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="mkdir -p raw &amp;&amp; gh release download tau3-confirm-1101 --repo contextmode/ci-agent-bench --dir raw&#10;shasum -a 256 -c raw/SHA256SUMS.txt&#10;gunzip raw/*.json.gz&#10;curl -fsSLO https://contextmode.ai/benchmarks/tau3/confirm-1101/analyze.py -O https://contextmode.ai/benchmarks/tau3/confirm-1101/summarize.py&#10;python3 analyze.py --d300 raw/direct-s300.json --g300 raw/gateway-s300.json --g301 raw/gateway-s301.json --d301 raw/direct-s301.json" data-install="vs-induction-rerun" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">mkdir -p raw &amp;&amp; gh release download tau3-confirm-1101 --repo contextmode/ci-agent-bench --dir raw</span>
+<h2 id="复跑">复跑</h2>
+<p>下载原始文件，对照校验和逐一检查，再用计划提交里的那份分析脚本重算结果。脚本用的是固定随机种子，所以你会得到相同的数字。</p>
+<div class="term"><div class="term-h" data-t="Terminal"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="mkdir -p raw &amp;&amp; gh release download tau3-confirm-1101 --repo contextmode/ci-agent-bench --dir raw&#10;shasum -a 256 -c raw/SHA256SUMS.txt&#10;gunzip raw/*.json.gz&#10;curl -fsSLO https://contextmode.ai/benchmarks/tau3/confirm-1101/analyze.py -O https://contextmode.ai/benchmarks/tau3/confirm-1101/summarize.py&#10;python3 analyze.py --d300 raw/direct-s300.json --g300 raw/gateway-s300.json --g301 raw/gateway-s301.json --d301 raw/direct-s301.json" data-install="vs-induction-rerun" aria-label="复制命令">复制</button></div><pre class="term-b"><code><span class="term-l">mkdir -p raw &amp;&amp; gh release download tau3-confirm-1101 --repo contextmode/ci-agent-bench --dir raw</span>
 <span class="term-l">shasum -a 256 -c raw/SHA256SUMS.txt</span>
 <span class="term-l">gunzip raw/*.json.gz</span>
 <span class="term-l">curl -fsSLO https://contextmode.ai/benchmarks/tau3/confirm-1101/analyze.py -O https://contextmode.ai/benchmarks/tau3/confirm-1101/summarize.py</span>
 <span class="term-l">python3 analyze.py --d300 raw/direct-s300.json --g300 raw/gateway-s300.json --g301 raw/gateway-s301.json --d301 raw/direct-s301.json</span></code></pre></div>
 
 <div class="next">
-  <a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="vs-induction-end" data-slug="vs-induction">Get started free</a>
-  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/benchmarks" data-cta-link="vs-induction-benchmarks">All benchmarks</a>
+  <a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="vs-induction-end" data-slug="vs-induction">免费开始</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/benchmarks" data-cta-link="vs-induction-benchmarks">全部基准测试</a>
 </div>
 </article></main>
 <footer>

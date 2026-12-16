@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Context Mode and Azure AI Gateway: what each one does</title>
-<meta name="description" content="Azure AI Gateway routes and limits model calls across providers. Context Mode works in the coding agent session. The facts side by side, with sources.">
+<title>Context Mode 与 Azure AI Gateway：各自做什么</title>
+<meta name="description" content="Azure AI Gateway 负责跨提供商路由并限制模型调用，Context Mode 则在编码智能体会话里起作用。事实并排对比，均附来源。">
 <link rel="canonical" href="https://contextmode.ai/compare/azure-ai-gateway">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/compare/azure-ai-gateway.md" title="Context Mode and Azure AI Gateway: what each one does (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Context Mode and Azure AI Gateway: what each one does">
-<meta property="og:description" content="Azure AI Gateway routes and limits model calls across providers. Context Mode works in the coding agent session. The facts side by side, with sources.">
+<meta property="og:title" content="Context Mode 与 Azure AI Gateway：各自做什么">
+<meta property="og:description" content="Azure AI Gateway 负责跨提供商路由并限制模型调用，Context Mode 则在编码智能体会话里起作用。事实并排对比，均附来源。">
 <meta property="og:url" content="https://contextmode.ai/compare/azure-ai-gateway">
 <meta property="og:image" content="https://contextmode.ai/og/pages/compare-azure-ai-gateway.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/compare-azure-ai-gateway.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Compare: Context Mode and Azure AI Gateway. Different jobs.">
+<meta property="og:image:alt" content="对比：Context Mode 与 Azure AI Gateway，各司其职">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Context Mode and Azure AI Gateway: what each one does">
-<meta name="twitter:description" content="Azure AI Gateway routes and limits model calls across providers. Context Mode works in the coding agent session. The facts side by side, with sources.">
+<meta name="twitter:title" content="Context Mode 与 Azure AI Gateway：各自做什么">
+<meta name="twitter:description" content="Azure AI Gateway 负责跨提供商路由并限制模型调用，Context Mode 则在编码智能体会话里起作用。事实并排对比，均附来源。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/compare-azure-ai-gateway.png">
-<meta name="twitter:image:alt" content="Compare: Context Mode and Azure AI Gateway. Different jobs.">
+<meta name="twitter:image:alt" content="对比：Context Mode 与 Azure AI Gateway，各司其职">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/compare/azure-ai-gateway#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Azure AI Gateway","item":"https://contextmode.ai/compare/azure-ai-gateway"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,80 +208,80 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-solo"><article class="doc"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><span aria-current="page">Azure AI Gateway</span></li></ol></nav><h1>Context Mode and Azure AI Gateway</h1>
-<p class="lede answer">Your developers' coding agents fill their context with raw tool output, forget the project between sessions, and can run a command such as <code>git push --force</code>. Context Mode works on these three problems inside the coding agent's session. Azure AI Gateway governs the model and tool calls of your apps and agents. Context Mode Standard is $500 a month for the whole team, with a 99.9% uptime SLA.</p>
-<p>Our test numbers on this page are from the published <a href="/docs-cn/context-mode/docs/benchmarks">benchmarks</a>. Every fact about Azure AI Gateway comes from a Microsoft page in <a href="#sources">Sources</a>. Retrieved 2026-11-24.</p>
+<main class="wrap doc-grid doc-solo"><article class="doc"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><span aria-current="page">Azure AI Gateway</span></li></ol></nav><h1>Context Mode 与 Azure AI Gateway</h1>
+<p class="lede answer">开发者的编码智能体会把原始工具输出灌进上下文，跨会话就忘掉项目，还可能跑出 <code>git push --force</code> 这样的命令。Context Mode 在编码智能体的会话里解决这三个问题。Azure AI Gateway 管控你的应用与智能体的模型调用和工具调用。Context Mode Standard 全团队每月 $500，附 99.9% 在线率 SLA。</p>
+<p>本页的测试数字来自已发布的<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>。关于 Azure AI Gateway 的每一条事实都出自<a href="#资料来源">资料来源</a>中的 Microsoft 页面。资料取回于 2026-11-24。</p>
 
-<h2 id="context-mode">What Context Mode does in the session</h2>
-<p>Context Mode is the control plane between coding agents and models. It is on the request path of Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. Each test below ran the same agent two ways: connected direct to the model, and through Context Mode.</p>
+<h2 id="context-mode-在会话里做什么">Context Mode 在会话里做什么</h2>
+<p>Context Mode 是编码智能体与模型之间的控制面。它在 Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi 的请求路径上。下面的每项测试都让同一个智能体跑两种方式：直连模型，与经由 Context Mode。</p>
 <ul>
-  <li><b>Less context spent.</b> Context Saving folds long tool output before the model reads it. Errors stay in full, and the rest goes to an archive the agent can search. In paired runs of Claude Code, Facts from big public documents cost <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">22.7% less</a> (Claude Code, Claude Haiku 5.5, 15 paired runs, 2026-12-12 to 2026-12-14). See the <a href="/docs-cn/context-mode/docs/benchmarks">benchmarks</a> and <a href="/docs-cn/context-mode/context-saving">Context Saving</a>.</li>
-  <li><b>An agent that remembers.</b> Each developer has a private memory and a private archive of past sessions. Memory gives the agent the current facts of the project in every connected app, on any machine. In a long session on a 200K window, the agent gave the exact answer to 9 of 10 questions about early details, against 4 of 10 direct, and the session never compacted (<a href="/docs-cn/context-mode/docs/recall#200k-窗口上的长会话claude-opus-552026-10-04成本低-376精确作答-10-问中-9-问">the test</a>). See <a href="/docs-cn/context-mode/memory">Memory</a> and <a href="/docs-cn/context-mode/recall">Recall</a>.</li>
-  <li><b>Risky commands blocked before they run.</b> The team sets its Protect rules once. Protect checks each tool call before the terminal runs it, and it reads through <code>sudo</code>, <code>sh -c</code> and about 130 other wrappers. In Claude Code and Codex, a blocked command such as <code>git push --force</code>, <code>terraform destroy</code> or <code>rm -rf ~</code> never runs, and the model is told why. A member's agent cannot loosen a team rule. See <a href="/docs-cn/context-mode/protect">Protect</a>.</li>
-  <li><b>Skills on every machine.</b> Import skills from a GitHub repo once. The skill that matches the message loads in any agent, with no files to sync. See <a href="/docs-cn/context-mode/skills">Skills</a>.</li>
-  <li><b>One plan, with an SLA.</b> Standard is $500 a month for the whole team: any number of members and 10,000,000 requests in one pool. It has a 99.9% monthly uptime SLA on the gateway request path, with service credits: 10% of the month's fee below 99.9%, 25% below 99.0% and 50% below 95.0%. The admin claims a credit by email within 30 days. Extra requests stay off until the admin sets a monthly budget from $50 to $5,000, and then they are $0.75 per 1,000. In a 30-day month, the pool is 333,333 requests a day. For a team of 15 developers, that is 22,222 requests a day for each developer. The Free plan has 10,000 requests a month.</li>
+  <li><b>上下文花得更少。</b>上下文节省在模型读取之前折叠长工具输出。报错完整保留，其余进入智能体可检索的归档。在与 Claude Code 的配对运行中，从大型公开文档取事实<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">少花 22.7%</a>（Claude Code、Claude Haiku 5.5，15 组配对运行，2026-12-12 至 2026-12-14）。见<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>与<a href="/docs-cn/context-mode/context-saving">上下文节省</a>。</li>
+  <li><b>记得住项目的智能体。</b>每位开发者都有私密记忆与过去会话的私密归档。记忆让智能体在每个已接入的应用、任何机器上都拿到项目的当前事实。在 200K 窗口的一条长会话里，智能体对关于前段细节的问题 10 问 9 中精确作答，直连只有 10 问 4 中，而且会话从未压缩（<a href="/docs-cn/context-mode/docs/recall#200k-窗口上的长会话claude-opus-552026-10-04成本低-376精确作答-10-问中-9-问">该测试</a>）。见<a href="/docs-cn/context-mode/memory">记忆</a>与<a href="/docs-cn/context-mode/recall">召回</a>。</li>
+  <li><b>风险命令在运行前被拦下。</b>团队把保护规则设置一次。保护在终端运行每个工具调用之前先行检查，能看穿 <code>sudo</code>、<code>sh -c</code> 等约 130 种包装。在 Claude Code 与 Codex 上，被拦的命令（如 <code>git push --force</code>、<code>terraform destroy</code>、<code>rm -rf ~</code>）根本不会运行，模型还会被告知原因。成员的智能体无法放松团队规则。见<a href="/docs-cn/context-mode/protect">保护</a>。</li>
+  <li><b>每台机器上都有技能。</b>从 GitHub 仓库导入技能一次。与消息匹配的技能会在任意智能体里加载，无需同步任何文件。见<a href="/docs-cn/context-mode/skills">技能</a>。</li>
+  <li><b>一份套餐，附一份 SLA。</b>Standard 全团队每月 $500：成员人数不限，10,000,000 次请求共用一个池。网关请求路径上有 99.9% 月度在线率 SLA，并附服务补偿：低于 99.9% 按当月费用补偿 10%，低于 99.0% 补偿 25%，低于 95.0% 补偿 50%。管理员在 30 天内发邮件申领即可。超额请求默认关闭，直到管理员设定每月 $50 到 $5,000 的预算，之后每 1,000 次 $0.75。按 30 天的月份算，池子是每天 333,333 次请求；15 名开发者的团队，即每人每天 22,222 次。免费档每月 10,000 次请求。</li>
 </ul>
-<p>Your coding agents keep their own Anthropic or OpenAI account. Context Mode sits between the agent and that account.</p>
+<p>你的编码智能体保留自己的 Anthropic 或 OpenAI 账号。Context Mode 位于智能体与该账号之间。</p>
 
-<h2 id="facts">Side by side</h2>
-<p>Microsoft made Azure AI Gateway generally available on 2026-11-17. Its facts below are from <a href="https://techcommunity.microsoft.com/blog/IntegrationsonAzureBlog/azure-ai-gateway-is-now-generally-available-ship-faster-stay-in-control/4572644">that announcement</a> and from <a href="https://learn.microsoft.com/en-us/azure/ai-gateway/overview">Microsoft Learn</a>. Ours are on <a href="/docs-cn/context-mode/pricing">Pricing</a> and in the <a href="/docs-cn/context-mode/docs/benchmarks">benchmarks</a>.</p>
+<h2 id="并排对比">并排对比</h2>
+<p>Microsoft 于 2026-11-17 宣布 Azure AI Gateway 正式发布。下面关于它的事实出自<a href="https://techcommunity.microsoft.com/blog/IntegrationsonAzureBlog/azure-ai-gateway-is-now-generally-available-ship-faster-stay-in-control/4572644">该公告</a>与 <a href="https://learn.microsoft.com/en-us/azure/ai-gateway/overview">Microsoft Learn</a>。我们自己的数字见<a href="/docs-cn/context-mode/pricing">定价</a>与<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>。</p>
 <div class="tablewrap"><table class="plain cmp">
   <thead><tr><th></th><th class="us">Context Mode Standard</th><th>Azure AI Gateway</th></tr></thead>
   <tbody>
-    <tr><td>Built for</td><td class="us">Teams whose developers run coding agents every day</td><td>Platform teams that govern the models and tools of AI apps and agents</td></tr>
-    <tr><td>Where it acts</td><td class="us">Inside each coding agent session, on the request path between the agent and the model</td><td>At the gateway endpoints that apps and agents call for models and MCP tools</td></tr>
-    <tr><td>Context and spend</td><td class="us">Folds long tool output before the model reads it, and runs data work as code so only the answer reaches the model. In paired Claude Code runs, Facts from big public documents cost <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">22.7% less</a> (Claude Code, Claude Haiku 5.5, 15 paired runs, 2026-12-12 to 2026-12-14).</td><td>Token and request limits for each caller. Cost limits stop new requests when the estimated spend reaches a budget.</td></tr>
-    <tr><td>For each developer</td><td class="us">Private memory and recall, and skills on every machine</td><td>A catalog of approved models and tools to find, test and connect</td></tr>
-    <tr><td>Risky actions</td><td class="us">Protect blocks a shell command such as <code>git push --force</code> before it runs, in Claude Code and Codex, with one set of rules for the team</td><td>Curates and blocks MCP tools at the gateway. Azure AI Content Safety screens prompts and responses.</td></tr>
-    <tr><td>Records</td><td class="us">The console shows what each request saved. The Protect log shows what agents tried and which rule answered.</td><td>The caller, the target, the tokens and the outcome of each model and tool call, exported over OpenTelemetry</td></tr>
-    <tr><td>Coding agents</td><td class="us">On the request path of Claude Code, Codex, OpenCode, Pi and their desktop apps</td><td>A plugin for GitHub Copilot CLI, Claude Code, Cursor and Gemini CLI finds approved models and tools and connects your app</td></tr>
-    <tr><td>Model providers</td><td class="us">Anthropic and OpenAI. The gateway forwards to <code>api.anthropic.com</code>, <code>api.openai.com</code> and <code>chatgpt.com</code>.</td><td>Microsoft Foundry, Azure OpenAI, OpenAI, Anthropic, Amazon Bedrock, Google Vertex AI or any OpenAI-compatible endpoint</td></tr>
-    <tr><td>Uptime</td><td class="us">99.9% monthly uptime SLA, with service credits</td><td>A fully managed Azure service that scales with traffic, in 17 Azure regions</td></tr>
-    <tr><td>Price</td><td class="us">$500 a month for the whole team</td><td>$500 a month for each gateway, charged by the hour. Paid billing starts 2027-01-01.</td></tr>
-    <tr><td>Included requests</td><td class="us">10,000,000 a month, one pool for the whole team</td><td>10,000,000 a month for each gateway</td></tr>
-    <tr><td>Extra requests</td><td class="us">Off until the admin sets a budget, then $0.75 per 1,000. In a 30-day month the pool is 333,333 requests a day: 22,222 a day for each developer in a team of 15.</td><td>$20 per 1,000,000 requests</td></tr>
-    <tr><td>Free tier</td><td class="us">Free plan: 10,000 requests a month</td><td>10,000 requests a month</td></tr>
+    <tr><td>为谁而建</td><td class="us">开发者天天在用编码智能体的团队</td><td>管控 AI 应用与智能体所用模型和工具的平台团队</td></tr>
+    <tr><td>在哪里起作用</td><td class="us">每条编码智能体会话之内，在智能体与模型之间的请求路径上</td><td>在应用与智能体为获取模型和 MCP 工具而调用的网关端点上</td></tr>
+    <tr><td>上下文与开销</td><td class="us">在模型读取之前折叠长工具输出，并把数据工作交给代码去跑，只有答案到达模型。在与 Claude Code 的配对运行中，从大型公开文档取事实<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">少花 22.7%</a>（Claude Code、Claude Haiku 5.5，15 组配对运行，2026-12-12 至 2026-12-14）。</td><td>为每个调用方设 token 与请求限制。开销限制会在预估开销触及预算时拦下新请求。</td></tr>
+    <tr><td>对每位开发者</td><td class="us">私密的记忆与召回，技能在每台机器上都在</td><td>一个经核准的模型与工具目录，可查找、测试并接入</td></tr>
+    <tr><td>风险动作</td><td class="us">保护在运行之前拦下 <code>git push --force</code> 这类 shell 命令，覆盖 Claude Code 与 Codex，全团队同一套规则</td><td>在网关上甄别并拦下 MCP 工具。Azure AI Content Safety 审查提示与响应。</td></tr>
+    <tr><td>记录</td><td class="us">控制台显示每个请求省下了什么。保护日志显示智能体试过什么、哪条规则应答。</td><td>每次模型与工具调用的调用方、目标、token 与结果，经 OpenTelemetry 导出</td></tr>
+    <tr><td>编码智能体</td><td class="us">在 Claude Code、Codex、OpenCode、Pi 及其桌面应用的请求路径上</td><td>一个面向 GitHub Copilot CLI、Claude Code、Cursor 与 Gemini CLI 的插件，查找经核准的模型与工具并接好你的应用</td></tr>
+    <tr><td>模型提供商</td><td class="us">Anthropic 与 OpenAI。网关转发到 <code>api.anthropic.com</code>、<code>api.openai.com</code> 与 <code>chatgpt.com</code>。</td><td>Microsoft Foundry、Azure OpenAI、OpenAI、Anthropic、Amazon Bedrock、Google Vertex AI，或任何 OpenAI 兼容端点</td></tr>
+    <tr><td>在线率</td><td class="us">99.9% 月度在线率 SLA，附服务补偿</td><td>全托管的 Azure 服务，随流量伸缩，覆盖 17 个 Azure 区域</td></tr>
+    <tr><td>价格</td><td class="us">全团队每月 $500</td><td>每个网关每月 $500，按小时计费。付费计费自 2027-01-01 起。</td></tr>
+    <tr><td>包含的请求数</td><td class="us">每月 10,000,000 次，全团队一个池</td><td>每个网关每月 10,000,000 次</td></tr>
+    <tr><td>超出部分</td><td class="us">默认关闭，直到管理员设定预算，之后每 1,000 次 $0.75。按 30 天的月份算，池子是每天 333,333 次：15 名开发者的团队每人每天 22,222 次。</td><td>每 1,000,000 次请求 $20</td></tr>
+    <tr><td>免费档</td><td class="us">免费档：每月 10,000 次请求</td><td>每月 10,000 次请求</td></tr>
   </tbody>
 </table></div>
 
-<h2 id="azure">What Azure AI Gateway does</h2>
-<p>Azure AI Gateway is a managed gateway for AI traffic: requests to AI models and to Model Context Protocol (MCP) servers (<a href="https://learn.microsoft.com/en-us/azure/ai-gateway/overview">overview</a>). Apps and agents call the gateway. A platform team manages the connections, the access, the policies and the records in one place (<a href="https://learn.microsoft.com/en-us/azure/ai-gateway/concepts">concepts</a>). It is a separate product from Azure API Management, in the same family (<a href="https://learn.microsoft.com/azure/ai-gateway/compare-api-management-service">Microsoft's comparison</a>).</p>
+<h2 id="azure-ai-gateway-做什么">Azure AI Gateway 做什么</h2>
+<p>Azure AI Gateway 是一个面向 AI 流量的托管网关：处理发往 AI 模型与 Model Context Protocol（MCP）服务器的请求（<a href="https://learn.microsoft.com/en-us/azure/ai-gateway/overview">概览</a>）。应用与智能体调用网关。平台团队在一个地方管理连接、访问、策略与记录（<a href="https://learn.microsoft.com/en-us/azure/ai-gateway/concepts">核心概念</a>）。它与 Azure API Management 同属一个家族，但彼此是独立产品（<a href="https://learn.microsoft.com/azure/ai-gateway/compare-api-management-service">Microsoft 的对比</a>）。</p>
 <ul>
-  <li><b>Routing.</b> One gateway in front of Microsoft Foundry, Azure OpenAI, OpenAI, Anthropic, Amazon Bedrock, Google Vertex AI or any OpenAI-compatible endpoint. It routes by priority, weight or your own conditions, with failover.</li>
-  <li><b>Limits.</b> Token and request limits for each caller, and cost limits that stop new requests when the estimated spend reaches a budget.</li>
-  <li><b>Safety and tools.</b> Azure AI Content Safety screens prompts and responses. The gateway brings MCP servers, OpenAPI specs and connectors behind one endpoint, and the platform team curates and blocks tools there.</li>
-  <li><b>Records.</b> It records the caller, the target, the tokens and the outcome of each model and tool call, and exports them over OpenTelemetry.</li>
-  <li><b>Coding agents.</b> A plugin for GitHub Copilot CLI, Claude Code, Cursor and Gemini CLI finds approved models and tools and connects your app (<a href="https://learn.microsoft.com/en-us/azure/ai-gateway/migrate-api-management">Microsoft Learn</a>).</li>
-  <li><b>Price.</b> 10,000 requests a month are free. Above that, a gateway is $500 a month with 10,000,000 requests, then $20 per 1,000,000 requests.</li>
+  <li><b>路由。</b>一个网关挡在 Microsoft Foundry、Azure OpenAI、OpenAI、Anthropic、Amazon Bedrock、Google Vertex AI 或任何 OpenAI 兼容端点之前。按优先级、权重或自定义条件路由，并支持故障转移。</li>
+  <li><b>限制。</b>为每个调用方设 token 与请求限制，开销限制会在预估开销触及预算时拦下新请求。</li>
+  <li><b>安全与工具。</b>Azure AI Content Safety 审查提示与响应。网关把 MCP 服务器、OpenAPI 规范与连接器收进同一个端点之后，平台团队在此甄别并拦下工具。</li>
+  <li><b>记录。</b>记录每次模型与工具调用的调用方、目标、token 与结果，并经 OpenTelemetry 导出。</li>
+  <li><b>编码智能体。</b>一个面向 GitHub Copilot CLI、Claude Code、Cursor 与 Gemini CLI 的插件，查找经核准的模型与工具并接好你的应用（<a href="https://learn.microsoft.com/en-us/azure/ai-gateway/migrate-api-management">Microsoft Learn</a>）。</li>
+  <li><b>价格。</b>每月 10,000 次请求免费。超出之后，一个网关每月 $500、含 10,000,000 次请求，再超出每 1,000,000 次请求 $20。</li>
 </ul>
 
-<h2 id="choose">Which one to choose</h2>
+<h2 id="怎么选">怎么选</h2>
 <ul>
-  <li><b>Choose Context Mode</b> when your developers write code with coding agents every day, and you want sessions that spend less context, agents that remember the project, and one set of command rules that every member's agent follows. You get one bill, one pool of requests and a 99.9% uptime SLA.</li>
-  <li><b>Use Azure AI Gateway</b> when a platform team needs one point of control for the model and MCP traffic of many apps and agents: routing across providers, limits, content safety and records.</li>
+  <li><b>选 Context Mode</b>：当你的开发者天天用编码智能体写代码，你想要更省上下文的会话、记得住项目的智能体，以及每位成员的智能体都遵守的一套命令规则。你得到一张账单、一个请求池和 99.9% 在线率 SLA。</li>
+  <li><b>用 Azure AI Gateway</b>：当平台团队需要一个控制点，管住众多应用与智能体的模型和 MCP 流量：跨提供商路由、限制、内容安全与记录。</li>
 </ul>
-<p>Keep Azure AI Gateway for your applications. Connect your coding agents to Context Mode.</p>
-<p>Compliance documents and the security questionnaire: on request, through <a href="https://cal.com/mksglu" data-cta-link="compare-azure-talk">Talk to us</a>. See also <a href="/docs-cn/context-mode/security">how we handle your data</a>.</p>
-<p>The next step: start Standard in the console and invite your team. <code>npx @context-mode/cli</code> signs each developer in and connects their agents.</p>
+<p>Azure AI Gateway 留给你的应用，编码智能体则接上 Context Mode。</p>
+<p>合规文件与安全问卷：可按需索取，通过<a href="https://cal.com/mksglu" data-cta-link="compare-azure-talk">与我们聊聊</a>。另见<a href="/docs-cn/context-mode/security">我们如何处理你的数据</a>。</p>
+<p>下一步：在控制台开通 Standard 并邀请你的团队。<code>npx @context-mode/cli</code> 为每位开发者登录并接好他们的智能体。</p>
 
-<h2 id="sources">Sources</h2>
-<p>Retrieved 2026-11-24. Each line names the page and what we took from it.</p>
+<h2 id="资料来源">资料来源</h2>
+<p>资料取回于 2026-11-24。每行列出页面与我们所取的内容。</p>
 <ul>
-  <li><a href="https://techcommunity.microsoft.com/blog/IntegrationsonAzureBlog/azure-ai-gateway-is-now-generally-available-ship-faster-stay-in-control/4572644">Azure AI Gateway is now generally available</a>. The general availability date, the price, the free requests, the day paid billing starts, the regions and the feature list.</li>
-  <li><a href="https://techcommunity.microsoft.com/blog/integrationsonazureblog/whats-new-in-azure-api-management-at-microsoft-ignite-2026/4574194">What's new in Azure API Management at Microsoft Ignite 2026</a>. The launch in the Microsoft Ignite 2026 summary.</li>
-  <li><a href="https://learn.microsoft.com/en-us/azure/ai-gateway/overview">What is AI Gateway?</a>. A managed gateway for AI traffic: requests to AI models and to Model Context Protocol (MCP) servers.</li>
-  <li><a href="https://learn.microsoft.com/en-us/azure/ai-gateway/concepts">AI Gateway concepts</a>. Apps and agents call gateway endpoints. Platform teams manage the connections, access, policies and records.</li>
-  <li><a href="https://learn.microsoft.com/en-us/azure/ai-gateway/migrate-api-management">Move AI workloads to AI Gateway</a>. How to move AI APIs from Azure API Management, and the coding agents the plugin runs in.</li>
-  <li><a href="https://learn.microsoft.com/en-us/azure/ai-gateway/region-availability">Region availability and scalability</a>. The regions where you can create a gateway. Scaling is automatic.</li>
-  <li><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/model-router-ai-gateway">Use model router with AI Gateway</a>. Model router from Microsoft Foundry ranks the models behind one alias for each request.</li>
-  <li><a href="https://learn.microsoft.com/azure/ai-gateway/compare-api-management-service">AI Gateway and Azure API Management service</a>. AI Gateway and Azure API Management are two products in one family, with different scopes.</li>
-  <li><a href="https://azure.microsoft.com/en-us/pricing/details/api-management/">Azure API Management pricing</a>. The price page of the product family. On the day we read it, its AI Gateway tier section said that pricing details are coming soon.</li>
+  <li><a href="https://techcommunity.microsoft.com/blog/IntegrationsonAzureBlog/azure-ai-gateway-is-now-generally-available-ship-faster-stay-in-control/4572644">Azure AI Gateway 正式发布</a>。正式发布日期、价格、免费请求数、付费计费起始日、区域与功能清单。</li>
+  <li><a href="https://techcommunity.microsoft.com/blog/integrationsonazureblog/whats-new-in-azure-api-management-at-microsoft-ignite-2026/4574194">Microsoft Ignite 2026 上 Azure API Management 的新特性</a>。见于 Microsoft Ignite 2026 汇总中的发布信息。</li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/ai-gateway/overview">什么是 AI Gateway？</a>面向 AI 流量的托管网关：处理发往 AI 模型与 Model Context Protocol（MCP）服务器的请求。</li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/ai-gateway/concepts">AI Gateway 核心概念</a>。应用与智能体调用网关端点。平台团队管理连接、访问、策略与记录。</li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/ai-gateway/migrate-api-management">把 AI 工作负载迁到 AI Gateway</a>。如何从 Azure API Management 迁出 AI API，以及插件运行在哪些编码智能体里。</li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/ai-gateway/region-availability">区域可用性与伸缩</a>。可创建网关的区域。伸缩自动完成。</li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/model-router-ai-gateway">在 AI Gateway 中使用模型路由器</a>。来自 Microsoft Foundry 的模型路由器为每个请求在同一个别名之后排定模型。</li>
+  <li><a href="https://learn.microsoft.com/azure/ai-gateway/compare-api-management-service">AI Gateway 与 Azure API Management 服务</a>。两者同属一个家族、定位不同的两款产品。</li>
+  <li><a href="https://azure.microsoft.com/en-us/pricing/details/api-management/">Azure API Management 定价</a>。该产品家族的定价页。我们取阅当天，其 AI Gateway 档位一节写着定价细节即将公布。</li>
 </ul>
-<p>If a fact here is out of date, tell us and we fix it.</p>
+<p>如果这里哪条事实过时了，告诉我们，我们会修正。</p>
 
 <div class="next">
-  <a class="btn btn-primary" href="https://console.contextmode.ai/app/billing?plan=standard" data-cta-link="compare-azure-standard">Start Standard</a>
-  <a class="btn btn-ghost" href="/docs-cn/context-mode/pricing">See pricing</a>
+  <a class="btn btn-primary" href="https://console.contextmode.ai/app/billing?plan=standard" data-cta-link="compare-azure-standard">开通 Standard</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/pricing">查看定价</a>
 </div>
 </article></main>
 <footer>

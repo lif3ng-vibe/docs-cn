@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>What is a coding agent gateway? — Context Mode</title>
-<meta name="description" content="A coding agent gateway sits between your coding agent and the model API. It changes what the model reads and checks tool calls, not just routes them.">
+<title>什么是编码智能体网关？——Context Mode</title>
+<meta name="description" content="编码智能体网关位于你的编码智能体与模型 API 之间：它改变模型读到的内容、检查工具调用，而不只是转发和记录。">
 <link rel="canonical" href="https://contextmode.ai/guides/what-is-a-coding-agent-gateway">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway.md" title="What is a coding agent gateway? — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="What is a coding agent gateway? — Context Mode">
-<meta property="og:description" content="A coding agent gateway sits between your coding agent and the model API. It changes what the model reads and checks tool calls, not just routes them.">
+<meta property="og:title" content="什么是编码智能体网关？——Context Mode">
+<meta property="og:description" content="编码智能体网关位于你的编码智能体与模型 API 之间：它改变模型读到的内容、检查工具调用，而不只是转发和记录。">
 <meta property="og:url" content="https://contextmode.ai/guides/what-is-a-coding-agent-gateway">
 <meta property="og:image" content="https://contextmode.ai/og/pages/guides-what-is-a-coding-agent-gateway.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/guides-what-is-a-coding-agent-gateway.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Guide: What is a coding agent gateway?">
+<meta property="og:image:alt" content="指南：什么是编码智能体网关？">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="What is a coding agent gateway? — Context Mode">
-<meta name="twitter:description" content="A coding agent gateway sits between your coding agent and the model API. It changes what the model reads and checks tool calls, not just routes them.">
+<meta name="twitter:title" content="什么是编码智能体网关？——Context Mode">
+<meta name="twitter:description" content="编码智能体网关位于你的编码智能体与模型 API 之间：它改变模型读到的内容、检查工具调用，而不只是转发和记录。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/guides-what-is-a-coding-agent-gateway.png">
-<meta name="twitter:image:alt" content="Guide: What is a coding agent gateway?">
+<meta name="twitter:image:alt" content="指南：什么是编码智能体网关？">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/guides/what-is-a-coding-agent-gateway#article","headline":"What is a coding agent gateway?","description":"A coding agent gateway sits between your coding agent and the model API. It changes what the model reads and checks tool calls, not just routes them.","url":"https://contextmode.ai/guides/what-is-a-coding-agent-gateway","mainEntityOfPage":"https://contextmode.ai/guides/what-is-a-coding-agent-gateway","inLanguage":"en","image":"https://contextmode.ai/og/pages/guides-what-is-a-coding-agent-gateway.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/guides/what-is-a-coding-agent-gateway#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"What is a coding agent gateway?","item":"https://contextmode.ai/guides/what-is-a-coding-agent-gateway"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,57 +208,57 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid"><nav class="doc-side" aria-label="Guides"><p class="section-num doc-group">Guides</p><a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">How to reduce Claude Code costs</a><a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway" aria-current="page">What is a coding agent gateway?</a></nav><article class="doc"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><span aria-current="page">What is a coding agent gateway?</span></li></ol></nav><h1>What is a coding agent gateway?</h1>
-<p class="lede answer">A coding agent gateway is a service between your coding agent, such as Claude Code, Codex, OpenCode or Pi, and the model API that shortens tool output and checks tool calls, not only routes and logs them. You use one by pointing your agent&#39;s base URL at it, and <a href="/docs-cn/context-mode/">Context Mode</a> is one for Claude Code, Codex, OpenCode, Pi and their desktop apps.</p>
-<p><strong>What to do:</strong></p>
+<main class="wrap doc-grid"><nav class="doc-side" aria-label="指南"><p class="section-num doc-group">指南</p><a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a><a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway" aria-current="page">什么是编码智能体网关？</a></nav><article class="doc"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><span aria-current="page">什么是编码智能体网关？</span></li></ol></nav><h1>什么是编码智能体网关？</h1>
+<p class="lede answer">编码智能体网关是一项服务，位于你的编码智能体（如 Claude Code、Codex、OpenCode 或 Pi）与模型 API 之间：它缩短工具输出、检查工具调用，而不只是转发和记录。用它只需把智能体的 base URL 指向它，而 <a href="/docs-cn/context-mode/">Context Mode</a> 就是面向 Claude Code、Codex、OpenCode、Pi 及其桌面应用的一个。</p>
+<p><strong>怎么做：</strong></p>
 <ol class="steps">
-  <li>Check that you need one: see <a href="#when">when you need one</a>.</li>
-  <li>Install your app its own way, then connect it (Claude Code, Codex, OpenCode, Pi and their desktop apps) to <a href="/docs-cn/context-mode/">Context Mode</a> with one command: <code>npx @context-mode/cli</code>. See the <a href="/docs-cn/context-mode/docs/quick-start">quick start</a>.</li>
-  <li>Watch your own tokens, cost and saving per request in the <a href="https://console.contextmode.ai">console</a>.</li>
+  <li>先确认你是否需要一个：见<a href="#什么时候需要一个">什么时候需要一个</a>。</li>
+  <li>用应用各自的方式装好，再用一条命令把 Claude Code、Codex、OpenCode、Pi 及其桌面应用接入 <a href="/docs-cn/context-mode/">Context Mode</a>：<code>npx @context-mode/cli</code>。见<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>。</li>
+  <li>在<a href="https://console.contextmode.ai">控制台</a>里查看每个请求自己的 token、开销与节省。</li>
 </ol>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">A proxy set as the agent&#39;s base URL. Context Mode is one: it folds tool output the first time the model sees it, checks tool calls against your rules, and shows what every request cost.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">CTOs, platform engineers and developers who run coding agents such as Claude Code, Codex, OpenCode or Pi and want to change what the agent sends and runs, not only where it is routed.</dd></div>
-  <div><dt class="k">Clients</dt><dd class="v">Context Mode: Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi, with Anthropic and OpenAI models paid by your own account.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">Paired runs of Claude Code on 2026-12-12 to 2026-12-14: the tasks that cost less through Context Mode in every pair, each with its pairs. <a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks and evidence</a>.</dd></div>
-  <div><dt class="k">Limits</dt><dd class="v">Every prompt passes the gateway. Context Mode is hosted only, routes to Anthropic and OpenAI only, and has no SSO or team roles yet.</dd></div>
+  <div><dt class="k">这是什么</dt><dd class="v">一个设为智能体 base URL 的代理。Context Mode 就是其中之一：它在模型第一次看到工具输出时就将其折叠，按你的规则检查工具调用，并显示每个请求花了多少。</dd></div>
+  <div><dt class="k">写给谁</dt><dd class="v">运行 Claude Code、Codex、OpenCode 或 Pi 这类编码智能体，并且想改变智能体发送与运行的内容——而不只是路由去向——的 CTO、平台工程师与开发者。</dd></div>
+  <div><dt class="k">客户端</dt><dd class="v">Context Mode：Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi，使用 Anthropic 与 OpenAI 模型，费用由你自己的账户支付。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">2026-12-12 到 2026-12-14 的 Claude Code 配对运行：每组配对里经 Context Mode 都更省的任务，各自附配对明细。<a href="/docs-cn/context-mode/docs/benchmarks">基准测试与证据</a>。</dd></div>
+  <div><dt class="k">局限</dt><dd class="v">每条提示都会经过网关。Context Mode 仅提供托管版，只路由到 Anthropic 与 OpenAI，暂无 SSO 与团队角色。</dd></div>
 </dl>
 </section>
 
-<h2 id="how">How an agent reaches a gateway</h2>
-<p>Claude Code reads its base URL from <code>ANTHROPIC_BASE_URL</code>. Anthropic documents routing Claude Code through a gateway your organization runs, and says a gateway gives one place for credentials, usage tracking, cost controls, audit logging and provider switching (<a href="https://code.claude.com/docs/en/llm-gateway">Other LLM gateways</a>, read 2026-10-01). Codex takes a custom model provider in <code>~/.codex/config.toml</code>. The <a href="/docs-cn/context-mode/docs/quick-start">Context Mode CLI</a> writes both, with a backup of each file.</p>
+<h2 id="智能体怎么接到网关">智能体怎么接到网关</h2>
+<p>Claude Code 从 <code>ANTHROPIC_BASE_URL</code> 读取 base URL。Anthropic 的文档写了如何把 Claude Code 路由到你组织自建的网关，并说网关能把凭据、用量跟踪、成本控制、审计日志与切换供应商集中在一处（<a href="https://code.claude.com/docs/en/llm-gateway">Other LLM gateways</a>，读取于 2026-10-01）。Codex 在 <code>~/.codex/config.toml</code> 里配置自定义模型供应商。<a href="/docs-cn/context-mode/docs/quick-start">Context Mode CLI</a> 会把两者都写好，并各留一份备份。</p>
 
-<h2 id="difference">What a coding agent gateway adds</h2>
-<p>A coding agent spends most of its tokens on tool output and tool schemas, and its risk is in the tool calls it asks the client to run. A gateway that only routes and logs leaves all three as they are. The table puts Context Mode next to the general gateway Anthropic&#39;s page describes.</p>
+<h2 id="编码智能体网关多做了什么">编码智能体网关多做了什么</h2>
+<p>编码智能体的 token 大多花在工具输出与工具 schema 上，而它的风险在于要求客户端运行的那些工具调用。只做路由和记录的网关对这三者都原样放过。下表把 Context Mode 与 Anthropic 页面所描述的通用网关放在一起。</p>
 <div class="tablewrap"><table class="plain">
-  <thead><tr><th>Question</th><th class="us">Context Mode</th><th>General LLM gateway, as Anthropic describes it</th></tr></thead>
+  <thead><tr><th>问题</th><th class="us">Context Mode</th><th>通用 LLM 网关（Anthropic 页面的描述）</th></tr></thead>
   <tbody>
-    <tr><td>Where it sits</td><td class="us">Between your coding agent and the model API</td><td>Between Claude Code and your provider</td></tr>
-    <tr><td>Credentials</td><td class="us">Your own Claude or OpenAI credential, forwarded with each request</td><td>The provider key stays on the gateway; developers hold gateway credentials</td></tr>
-    <tr><td>Tool output</td><td class="us">Folded the first time it passes, full output archived</td><td>Not on Anthropic&#39;s list</td></tr>
-    <tr><td>Tool calls</td><td class="us"><a href="/docs-cn/context-mode/protect">Protect</a> checks each call before the client runs it (enforced on Claude Code and Codex)</td><td>Not on Anthropic&#39;s list</td></tr>
-    <tr><td>Usage and cost</td><td class="us">Tokens, cost and saving per request, by session, project and agent</td><td>Usage by developer or team, budgets and rate limits</td></tr>
-    <tr><td>Model providers</td><td class="us">Anthropic and OpenAI</td><td>Provider switching in the gateway&#39;s configuration</td></tr>
-    <tr><td>Who runs it</td><td class="us">Hosted by us</td><td>Your organization</td></tr>
+    <tr><td>位置</td><td class="us">在你的编码智能体与模型 API 之间</td><td>在 Claude Code 与你的供应商之间</td></tr>
+    <tr><td>凭据</td><td class="us">你自己的 Claude 或 OpenAI 凭据，随每个请求转发</td><td>供应商密钥留在网关上；开发者持有的是网关凭据</td></tr>
+    <tr><td>工具输出</td><td class="us">第一次经过时就折叠，完整输出归档</td><td>不在 Anthropic 的清单上</td></tr>
+    <tr><td>工具调用</td><td class="us"><a href="/docs-cn/context-mode/protect">保护</a>在客户端运行前检查每次调用（在 Claude Code 与 Codex 上强制执行）</td><td>不在 Anthropic 的清单上</td></tr>
+    <tr><td>用量与开销</td><td class="us">每个请求的 token、开销与节省，可按会话、项目与智能体拆分</td><td>按开发者或团队的用量、预算与速率限制</td></tr>
+    <tr><td>模型供应商</td><td class="us">Anthropic 和 OpenAI</td><td>在网关配置里切换供应商</td></tr>
+    <tr><td>谁来运营</td><td class="us">我们托管</td><td>你的组织</td></tr>
   </tbody>
 </table></div>
-<p>For named gateways, token optimizers and agent firewalls, with sources, see the <a href="/docs-cn/context-mode/docs/landscape#llm-网关">landscape</a>.</p>
+<p>具体的网关产品、token 优化器与智能体防火墙，附来源，见<a href="/docs-cn/context-mode/docs/landscape#llm-网关">生态格局</a>。</p>
 
-<h2 id="when">When you need one</h2>
+<h2 id="什么时候需要一个">什么时候需要一个</h2>
 <ul>
-  <li><strong>Cost.</strong> Your agents run tests, read logs and large files, or start subagents, and you want that output paid for once. See <a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">How to reduce Claude Code costs</a>.</li>
-  <li><strong>One policy.</strong> You run Claude Code and Codex and want one set of tool-call rules for both. See <a href="/docs-cn/context-mode/docs/quick-start#codex">Codex in the quick start</a>.</li>
-  <li><strong>One memory and history.</strong> You want facts, skills, search and session resume to follow you across machines and clients.</li>
+  <li><strong>开销</strong>。你的智能体跑测试、读日志和大文件，或启动子智能体，而你想让这些输出只付一次钱。见<a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a>。</li>
+  <li><strong>一套策略</strong>。你同时用 Claude Code 和 Codex，想要一套对两者都生效的工具调用规则。见<a href="/docs-cn/context-mode/docs/quick-start#codex">快速开始中的 Codex</a>。</li>
+  <li><strong>一份记忆与历史</strong>。你想让事实、技能、搜索与会话续接跟着你走，跨机器、跨客户端都在。</li>
 </ul>
-<p>You may not need one if you run a single agent for short questions with little tool output. There is little to save, and the client&#39;s own permission rules and sandbox may be enough.</p>
+<p>如果你只用一个智能体处理工具输出很少的简短问题，可能不需要网关：可省的很少，客户端自带的权限规则与沙箱也许就够了。</p>
 
 <div class="next">
-  <a class="btn btn-primary" href="/docs-cn/context-mode/docs">What Context Mode is</a>
-  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/landscape">Landscape</a>
-  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/quick-start">Quick start</a>
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs">Context Mode 是什么</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/landscape">生态格局</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
 </div>
 </article></main>
 <footer>

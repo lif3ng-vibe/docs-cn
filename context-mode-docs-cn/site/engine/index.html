@@ -357,7 +357,7 @@ queries: [&quot;fix(server)&quot;,&quot;release: v8.3&quot;])
      … +174 lines</span>
 <span class="tic-b">     318,426 B produced, 11,688 B returned</span></code></pre></div><p class="x-note">96.3% 的字节没有进入对话。2026-11-03 的一次真实运行：Node MCP client (batch-call.mjs) v26.8.1 经 MCP 调用，按 Claude Code 打印 MCP 调用的样式绘制，Context Mode 2.0.0-next.34。Produced 指代码在沙箱里打印的内容，Returned 指智能体读到的内容。<a href="/docs-cn/context-mode/benchmarks/data/code-mode-calls-2026-11-03.json">数据与其复制的输出流</a></p></div>
 </div></div><p class="x-note">直接读：整个输出都进对话。写代码：输出留在沙箱，对话只拿到答案。</p></div>
-    <p><a href="/docs-cn/context-mode/docs/engine/sandbox#code-mode" data-cta-link="engine-tic-docs">沙箱如何运行这段代码 →</a></p>
+    <p><a href="/docs-cn/context-mode/docs/engine/sandbox#代码模式看它跑四个任务" data-cta-link="engine-tic-docs">沙箱如何运行这段代码 →</a></p>
   </div>
 </section>
 
@@ -437,7 +437,7 @@ queries: [&quot;fix(server)&quot;,&quot;release: v8.3&quot;])
     <figure class="prompt"><div class="term-h"><span class="prompt-t">搜一份大日志</span><button class="x-copy term-c" type="button" data-copy="Here is a Linux syslog sample: https://raw.githubusercontent.com/logpai/loghub/master/Linux/Linux_2k.log. How many authentication failures does it contain, and which 3 remote hosts caused the most?" data-install="engine-try-large-log" aria-label="复制提示词">复制</button></div><pre class="prompt-b">Here is a Linux syslog sample: https://raw.githubusercontent.com/logpai/loghub/master/Linux/Linux_2k.log. How many authentication failures does it contain, and which 3 remote hosts caused the most?</pre></figure><p class="try-r">结果：原始数据 216,485 B，模型读取 566 B，节省 99.7%。智能体使用了 ctx 工具。</p>
     <figure class="prompt"><div class="term-h"><span class="prompt-t">读一个网页</span><button class="x-copy term-c" type="button" data-copy="What are the top 10 stories on the Hacker News front page right now? Give title, points and domain for each." data-install="engine-try-web-page" aria-label="复制提示词">复制</button></div><pre class="prompt-b">What are the top 10 stories on the Hacker News front page right now? Give title, points and domain for each.</pre></figure><p class="try-r">结果：原始数据 35,087 B，模型读取 1,501 B，节省 95.7%。智能体使用了 ctx 工具。</p>
     <p>想在你自己的会话里看节省，就在智能体里输入 <code>/ctx-stats</code>。</p>
-    <p><a href="/docs-cn/context-mode/docs/engine/first-session#try-it">再来看四条提示与结果 →</a></p>
+    <p><a href="/docs-cn/context-mode/docs/engine/first-session#试一试八个请求">再来看四条提示与结果 →</a></p>
   </div>
 </section>
 

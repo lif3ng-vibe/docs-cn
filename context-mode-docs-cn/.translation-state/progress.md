@@ -20,8 +20,8 @@
 | B0 | 基建 + 抓站 + 前缀改写 + 模板层回填 | 136 | ✅ | （本提交；实际页数 136 = sitemap 122 + evidence/benchmarks 附属页 14） |
 | B1 | 首页 + 产品页（/, context-saving, code-mode, protect, memory, recall, instructions, active-context, skills, search, engine, session-resume, try, pricing） | 14 | ✅ | （下批回填） |
 | B2 | docs 顶层（docs, quick-start, cli, ci, plans-and-limits, how-saving-works, protect, memory, recall, skills, search, session-resume, active-context, instructions, benchmarks, landscape, prompt-caching） | 17 | ✅ | （下批回填） |
-| B3 | docs/engine/*（engine 及 14 子页） | 15 | ⬜ | — |
-| B4 | guides×2 + open-source×2 + brand/about/contact/privacy/security/partners×6 + compare×2 + benchmarks×2 | 14 | ⬜ | — |
+| B3 | docs/engine/*（engine 及 14 子页） | 15 | ✅ | （下批回填） |
+| B4 | guides×2 + open-source×2 + brand/about/contact/privacy/security/partners×6 + compare×2 + benchmarks×2 | 14 | 🔄 4/14（guides×2 + compare×2 + benchmarks/vs-induction + benchmarks/platforms） | （下批回填） |
 | B5 | solutions（索引 + 13 子页） | 14 | ⬜ | — |
 | B6 | use-cases（索引 + 18 子页） | 19 | ⬜ | — |
 | B7 | blog（索引 + 28 篇） | 29 | ⬜ | — |

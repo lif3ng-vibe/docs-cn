@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Search and indexing: find any output again — Context Mode</title>
-<meta name="description" content="Every output goes into a per-project SQLite FTS5 index. ctx_search finds it again with BM25 ranking across words and file names.">
+<title>搜索与索引：找回任何一次输出 — Context Mode</title>
+<meta name="description" content="每份输出都存入按项目划分的 SQLite FTS5 索引，ctx_search 以 BM25 排序同时匹配词与文件名，帮你把它找回来。">
 <link rel="canonical" href="https://contextmode.ai/docs/engine/search">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/engine/search.md" title="Search and indexing: find any output again — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Search and indexing: find any output again — Context Mode">
-<meta property="og:description" content="Every output goes into a per-project SQLite FTS5 index. ctx_search finds it again with BM25 ranking across words and file names.">
+<meta property="og:title" content="搜索与索引：找回任何一次输出 — Context Mode">
+<meta property="og:description" content="每份输出都存入按项目划分的 SQLite FTS5 索引，ctx_search 以 BM25 排序同时匹配词与文件名，帮你把它找回来。">
 <meta property="og:url" content="https://contextmode.ai/docs/engine/search">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-engine-search.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-engine-search.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · Engine: Find any output again.">
+<meta property="og:image:alt" content="文档 · Engine：找回任何一次输出。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Search and indexing: find any output again — Context Mode">
-<meta name="twitter:description" content="Every output goes into a per-project SQLite FTS5 index. ctx_search finds it again with BM25 ranking across words and file names.">
+<meta name="twitter:title" content="搜索与索引：找回任何一次输出 — Context Mode">
+<meta name="twitter:description" content="每份输出都存入按项目划分的 SQLite FTS5 索引，ctx_search 以 BM25 排序同时匹配词与文件名，帮你把它找回来。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-engine-search.png">
-<meta name="twitter:image:alt" content="Docs · Engine: Find any output again.">
+<meta name="twitter:image:alt" content="文档 · Engine：找回任何一次输出。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/engine/search#article","headline":"Search and indexing: find any output again","description":"Every output goes into a per-project SQLite FTS5 index. ctx_search finds it again with BM25 ranking across words and file names.","url":"https://contextmode.ai/docs/engine/search","mainEntityOfPage":"https://contextmode.ai/docs/engine/search","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-engine-search.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/engine/search#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Search and index","item":"https://contextmode.ai/docs/engine/search"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,68 +209,68 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search" aria-current="page">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Search and index</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search" aria-current="page">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Search and index</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/engine/search.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Search and indexing: find any output again</h1>
-<p class="lede answer">Context Mode Engine puts every large output, file, folder and web page you index into one SQLite FTS5 database (SQLite full-text search) per project, on your machine. When you need that test log or that doc page again, the agent calls <code>ctx_search</code> and gets the five best matching parts back in 1.7 ms median.</p>
-<p class="eng-badge" aria-label="Free, local, private, forever"><span>Free</span> · <span>Local</span> · <span>Private</span> · <span>Forever</span></p>
-<p class="eng-badge-note">Context Mode Engine is source-available under the <a href="https://github.com/mksglu/context-mode/blob/main/LICENSE" data-install="eng-license">Elastic License 2.0</a>. Free to use, for all time. It runs on your machine and keeps your data in <code>~/.context-mode</code>.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search" aria-current="page">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav><article class="doc"><details class="doc-mnav"><summary>搜索与索引</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search" aria-current="page">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">搜索与索引</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/engine/search.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>搜索与索引：找回任何一次输出</h1>
+<p class="lede answer">Context Mode Engine 把你索引的每一份大输出、文件、文件夹和网页，都存进你机器上按项目划分的 SQLite FTS5 数据库（SQLite 全文搜索）。当你再次需要那份测试日志或那页文档时，智能体调用 <code>ctx_search</code>，中位数 1.7 ms 就能拿回最匹配的 5 段内容。</p>
+<p class="eng-badge" aria-label="免费、本地、私密、永久"><span>免费</span> · <span>本地</span> · <span>私密</span> · <span>永久</span></p>
+<p class="eng-badge-note">Context Mode Engine 源码可得，采用 <a href="https://github.com/mksglu/context-mode/blob/main/LICENSE" data-install="eng-license">Elastic License 2.0</a>，永久免费使用。它跑在你自己的机器上，数据都留在 <code>~/.context-mode</code>。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">Two tools of the free plugin: <code>ctx_index</code> stores a file, a folder, a text or a URL, and <code>ctx_search</code> finds the matching parts again.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Anyone whose agent needs an answer from output it saw earlier in the session, or from docs it reads again and again.</dd></div>
-  <div><dt class="k">Agents</dt><dd class="v">All eleven agents that run the plugin. The list is on <a href="/docs-cn/context-mode/docs/engine/agents">Agents</a>.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v"><code>ctx_search</code> answers in 1.7 ms median (range 1.6-2.0 ms), 5 runs of 20 queries over 8 indexed files; <code>ctx_index</code> stores 155 ms per MB of real files (<a href="https://github.com/mksglu/context-mode/blob/0841fda68b133523f783c61dc3910c023a8e73a6/bench/results/2026-10-31-darwin-arm64.md" data-install="eng-search-github">benchmark, 2026-10-31</a>).</dd></div>
-  <div><dt class="k">Scope</dt><dd class="v">One database per project in <code>~/.context-mode/projects/</code>. Search covers this session, this worktree (the default) or the whole project.</dd></div>
+  <div><dt class="k">它是什么</dt><dd class="v">免费插件的两个工具：<code>ctx_index</code> 存入一个文件、一个文件夹、一段文本或一个 URL，<code>ctx_search</code> 再把匹配的内容找回来。</dd></div>
+  <div><dt class="k">写给谁</dt><dd class="v">所有需要智能体从本会话早前看过的输出、或反复阅读的文档里找出答案的人。</dd></div>
+  <div><dt class="k">智能体</dt><dd class="v">运行该插件的全部十一个智能体，名单见<a href="/docs-cn/context-mode/docs/engine/agents">智能体</a>一页。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v"><code>ctx_search</code> 的中位应答时间为 1.7 ms（范围 1.6-2.0 ms），测法是对 8 个已索引文件跑 5 轮、每轮 20 条查询；<code>ctx_index</code> 存入真实文件每 MB 155 ms（<a href="https://github.com/mksglu/context-mode/blob/0841fda68b133523f783c61dc3910c023a8e73a6/bench/results/2026-10-31-darwin-arm64.md" data-install="eng-search-github">基准测试，2026-10-31</a>）。</dd></div>
+  <div><dt class="k">作用范围</dt><dd class="v">每个项目在 <code>~/.context-mode/projects/</code> 下一份数据库。搜索范围可以是本次会话、本工作树（默认），或整个项目。</dd></div>
 </dl>
 </section>
 
-<h2 id="problem">The answer was in that log ten minutes ago</h2>
-<p>Your agent ran the tests, read a long log and moved on. Now you ask about one error in that log. The agent runs the tests again or reads the whole file again. That costs time and fills the context window with the same bytes twice.</p>
-<p>Context Mode Engine keeps that output for you. The agent asks a short question and reads back only the part that answers it.</p>
+<h2 id="答案就在十分钟前的那份日志里">答案就在十分钟前的那份日志里</h2>
+<p>你的智能体跑完测试、读了一份长日志，然后继续往下走。现在你问起那份日志里的一个报错，智能体只能重跑测试，或把整个文件再读一遍。这既费时间，又把同样的字节往上下文窗口里塞了两遍。</p>
+<p>Context Mode Engine 替你把那份输出留存下来。智能体问一个简短的问题，只读回答它的那一段。</p>
 
-<h2 id="what-goes-in">What goes into the index</h2>
-<p>The index fills in two ways.</p>
+<h2 id="什么会进入索引">什么会进入索引</h2>
+<p>索引通过两种方式填充。</p>
 <ul>
-  <li><strong>By itself.</strong> When a command prints more than the reply holds, the Engine stores the whole output and the reply ends with a <code>ctx_search</code> call the agent can run. On agents with a replace channel, a large tool output goes in the same way.</li>
-  <li><strong>When you ask.</strong> <code>ctx_index</code> stores a file, a folder, a text or a URL. In a folder it follows each nested <code>.gitignore</code>. A URL comes back as Markdown. Each path label uses forward slashes on every OS, such as <code>docs/api.md</code>.</li>
+  <li><strong>自动进行。</strong>当一条命令打印的内容超过回复所能容纳的量，Engine 会把完整输出存起来，回复末尾附上一个智能体可以运行的 <code>ctx_search</code> 调用。在带有替换通道的智能体上，大块工具输出也以同样方式进入索引。</li>
+  <li><strong>由你指定。</strong><code>ctx_index</code> 存入一个文件、一个文件夹、一段文本或一个 URL。索引文件夹时会遵循每一层嵌套的 <code>.gitignore</code>。URL 会以 Markdown 取回。路径标签在任何操作系统上都用正斜杠，例如 <code>docs/api.md</code>。</li>
 </ul>
-<p>The Engine cuts each item into chunks of at most 4,096 B. A Markdown chunk stays inside one heading section and carries its heading path as its title. A code block that fits in one chunk stays whole.</p>
-<p>All of it goes into <code>~/.context-mode/projects/&lt;projectKey&gt;/context.db</code>, one file per project, outside your repo. <code>ctx_index</code> stores 155 ms per MB, median of 5 runs over 3 real files of 0.6 MB (<a href="https://github.com/mksglu/context-mode/blob/0841fda68b133523f783c61dc3910c023a8e73a6/bench/results/2026-10-31-darwin-arm64.md" data-install="eng-search-github">raw results, line 120</a>).</p>
+<p>Engine 把每条内容切成至多 4,096 B 的块。Markdown 块不会跨出所在的标题小节，并把自己的标题路径作为块名。能装进一个块的代码块保持完整。</p>
+<p>所有内容都进入 <code>~/.context-mode/projects/&lt;projectKey&gt;/context.db</code>，每项目一个文件，放在你的仓库之外。<code>ctx_index</code> 存入速度为每 MB 155 ms，取 5 次运行的中位数，对象是 3 个 0.6 MB 的真实文件（<a href="https://github.com/mksglu/context-mode/blob/0841fda68b133523f783c61dc3910c023a8e73a6/bench/results/2026-10-31-darwin-arm64.md" data-install="eng-search-github">原始结果，第 120 行</a>）。</p>
 
-<h2 id="ranking">What ctx_search gives back</h2>
-<p>One search matches words and names at the same time, so <code>timeout</code> also finds "timed out" and <code>authMid</code> finds <code>src/authMiddleware.ts</code>, and the agent gets back the best matching parts, each with its source label.</p>
+<h2 id="ctx_search-返回什么">ctx_search 返回什么</h2>
+<p>一次搜索同时匹配词与名字，所以 <code>timeout</code> 也能找到 “timed out”，<code>authMid</code> 也能找到 <code>src/authMiddleware.ts</code>；智能体拿回最匹配的片段，每段都带有来源标签。</p>
 <ol>
-  <li>Hits from the current session come first, then the rest by score.</li>
-  <li>When a word matches zero rows, it tries a spelling fix from the words in the index.</li>
-  <li>It returns 5 hits per reply. Each snippet is at most 800 B, or a whole code block of at most 2,048 B. A <code>More:</code> line gives the call for the next page.</li>
+  <li>来自当前会话的命中排在最前，其余按得分排列。</li>
+  <li>当某个词一行都匹配不上，它会基于索引里的词尝试拼写纠正。</li>
+  <li>每次回复返回 5 条命中。每段摘录至多 800 B，或一整段至多 2,048 B 的代码块。<code>More:</code> 一行给出翻下一页的调用。</li>
 </ol>
-<p>A search takes 1.7 ms median (range 1.6-2.0 ms), 5 runs of 20 queries over 8 indexed files (<a href="https://github.com/mksglu/context-mode/blob/0841fda68b133523f783c61dc3910c023a8e73a6/bench/results/2026-10-31-darwin-arm64.md" data-install="eng-search-github">raw results, line 119</a>).</p>
-<p>Each hit line names its source and chunk number. Here is the shape of a reply, with example labels:</p>
+<p>一次搜索的中位耗时为 1.7 ms（范围 1.6-2.0 ms），测法是对 8 个已索引文件跑 5 轮、每轮 20 条查询（<a href="https://github.com/mksglu/context-mode/blob/0841fda68b133523f783c61dc3910c023a8e73a6/bench/results/2026-10-31-darwin-arm64.md" data-install="eng-search-github">原始结果，第 119 行</a>）。</p>
+<p>每条命中都标明来源与块编号。下面是一条回复的形态，标签为示例：</p>
 <pre><code>Query "timeout":
 test-output #4: Error in api/retry.test.ts: request timeout after 5000 ms ...
 docs/api.md #12: ## Retries  Each call waits 5,000 ms, then ...
 More: ctx_search({queries:["timeout"], offset:5})</code></pre>
 
-<h2 id="scopes">Pick a scope</h2>
+<h2 id="选一个范围">选一个范围</h2>
 <div class="tablewrap"><table>
-<thead><tr><th>Scope</th><th>What it searches</th></tr></thead>
+<thead><tr><th>范围</th><th>搜索什么</th></tr></thead>
 <tbody>
-<tr><td><code>session</code></td><td>This session only</td></tr>
-<tr><td><code>worktree</code></td><td>This worktree, all sessions (the default)</td></tr>
-<tr><td><code>project</code></td><td>Every worktree of this project</td></tr>
+<tr><td><code>session</code></td><td>仅本次会话</td></tr>
+<tr><td><code>worktree</code></td><td>本工作树的全部会话（默认）</td></tr>
+<tr><td><code>project</code></td><td>该项目的每个工作树</td></tr>
 </tbody>
 </table></div>
-<p>Other inputs: <code>source</code> picks one item by its label, <code>sort:"timeline"</code> lists hits oldest first, and <code>source:"decision"</code> searches only the rows where you answered a question.</p>
+<p>其他参数：<code>source</code> 按标签取某一条内容，<code>sort:"timeline"</code> 把命中按从旧到新排列，<code>source:"decision"</code> 只搜你回答过问题的那些行。</p>
 
-<h2 id="what-you-get">What you get</h2>
-<p>The agent finds an earlier answer with one short call and reads a few hundred bytes in place of the whole log. Your index stays on your disk. The Engine deletes an item after 30 days with zero reads, keeps each project at 500 MB or less, and <code>ctx_purge</code> deletes a session, a source or a whole project when you ask.</p>
+<h2 id="你得到什么">你得到什么</h2>
+<p>智能体用一次简短调用找回先前的答案，读几百字节，而不是整份日志。索引留在你自己的磁盘上。Engine 会删除 30 天内零读取的内容，把每个项目控制在 500 MB 以内；你需要时，<code>ctx_purge</code> 可以删除一个会话、一个来源或整个项目。</p>
 
 
-<h2 id="prompts">Prompts to give your agent</h2>
-<p>Paste one into your agent. Each prompt shows in full.</p>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Index the docs folder with ctx_index, then answer my next questions with ctx_search." data-install="eng-search-p7" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Index the docs folder with ctx_index, then answer my next questions with ctx_search.</pre></figure>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Search the earlier test output with ctx_search for &quot;timeout&quot; and show the top hit." data-install="eng-search-p8" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Search the earlier test output with ctx_search for "timeout" and show the top hit.</pre></figure>
+<h2 id="可以发给智能体的提示词">可以发给智能体的提示词</h2>
+<p>把其中一条粘贴给你的智能体。每条提示词均完整呈现。</p>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Index the docs folder with ctx_index, then answer my next questions with ctx_search." data-install="eng-search-p7" aria-label="复制这条提示词">复制</button></div><pre class="prompt-b">Index the docs folder with ctx_index, then answer my next questions with ctx_search.</pre></figure>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Search the earlier test output with ctx_search for &quot;timeout&quot; and show the top hit." data-install="eng-search-p8" aria-label="复制这条提示词">复制</button></div><pre class="prompt-b">Search the earlier test output with ctx_search for "timeout" and show the top hit.</pre></figure>
 
 <script type="text/markdown" class="for-agents" id="for-agents">
 ## For AI agents
@@ -301,10 +301,10 @@ Source: https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8
 </script>
 
 <div class="next">
-  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions and compaction</a>
-  <a class="btn btn-ghost" href="https://github.com/mksglu/context-mode" data-install="eng-search-github">Source on GitHub</a>
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/engine/long-sessions">长会话与压缩：进度不丢</a>
+  <a class="btn btn-ghost" href="https://github.com/mksglu/context-mode" data-install="eng-search-github">GitHub 上的源码</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/engine/sandbox"><span>Previous</span><b>Sandbox</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine/long-sessions"><span>Next</span><b>Long sessions</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#problem">The answer was in that log ten minutes ago</a><a href="#what-goes-in">What goes into the index</a><a href="#ranking">What ctx_search gives back</a><a href="#scopes">Pick a scope</a><a href="#what-you-get">What you get</a><a href="#prompts">Prompts to give your agent</a></aside></main>
+<nav class="doc-pager" aria-label="上一页与下一页"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/engine/sandbox"><span>上一页</span><b>沙箱</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine/long-sessions"><span>下一页</span><b>长会话</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#答案就在十分钟前的那份日志里">答案就在十分钟前的那份日志里</a><a href="#什么会进入索引">什么会进入索引</a><a href="#ctx_search-返回什么">ctx_search 返回什么</a><a href="#选一个范围">选一个范围</a><a href="#你得到什么">你得到什么</a><a href="#可以发给智能体的提示词">可以发给智能体的提示词</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

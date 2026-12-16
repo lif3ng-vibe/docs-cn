@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Check and repair your setup with doctor — Context Mode</title>
-<meta name="description" content="context-mode doctor checks every agent, step by step, and prints the command that fixes each check. setup repairs what it finds.">
+<title>用 Doctor 检查并修好你的安装 — Context Mode</title>
+<meta name="description" content="context-mode doctor 逐项检查机器上的每个智能体，并打印修好每一项检查的命令，setup 负责修复它发现的问题。">
 <link rel="canonical" href="https://contextmode.ai/docs/engine/doctor">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/engine/doctor.md" title="Check and repair your setup with doctor — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Check and repair your setup with doctor — Context Mode">
-<meta property="og:description" content="context-mode doctor checks every agent, step by step, and prints the command that fixes each check. setup repairs what it finds.">
+<meta property="og:title" content="用 Doctor 检查并修好你的安装 — Context Mode">
+<meta property="og:description" content="context-mode doctor 逐项检查机器上的每个智能体，并打印修好每一项检查的命令，setup 负责修复它发现的问题。">
 <meta property="og:url" content="https://contextmode.ai/docs/engine/doctor">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-engine-doctor.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-engine-doctor.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · Engine: Check and repair with doctor.">
+<meta property="og:image:alt" content="文档 · Engine：用 Doctor 检查并修复。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Check and repair your setup with doctor — Context Mode">
-<meta name="twitter:description" content="context-mode doctor checks every agent, step by step, and prints the command that fixes each check. setup repairs what it finds.">
+<meta name="twitter:title" content="用 Doctor 检查并修好你的安装 — Context Mode">
+<meta name="twitter:description" content="context-mode doctor 逐项检查机器上的每个智能体，并打印修好每一项检查的命令，setup 负责修复它发现的问题。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-engine-doctor.png">
-<meta name="twitter:image:alt" content="Docs · Engine: Check and repair with doctor.">
+<meta name="twitter:image:alt" content="文档 · Engine：用 Doctor 检查并修复。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/engine/doctor#article","headline":"Check and repair your setup with doctor","description":"context-mode doctor checks every agent, step by step, and prints the command that fixes each check. setup repairs what it finds.","url":"https://contextmode.ai/docs/engine/doctor","mainEntityOfPage":"https://contextmode.ai/docs/engine/doctor","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-engine-doctor.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/engine/doctor#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Doctor","item":"https://contextmode.ai/docs/engine/doctor"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,119 +209,119 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor" aria-current="page">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Doctor</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor" aria-current="page">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Doctor</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/engine/doctor.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Check and repair your setup with doctor</h1>
-<p class="lede answer">When the hooks seem quiet, run one command: <code>context-mode doctor</code>. It checks every agent on your machine, step by step, from D1 to D11. Each check shows PASS when it is ready, or prints the command that fixes it. <code>context-mode setup</code> then repairs what doctor finds.</p>
-<p class="eng-badge" aria-label="Free, local, private, forever"><span>Free</span> · <span>Local</span> · <span>Private</span> · <span>Forever</span></p>
-<p class="eng-badge-note">Context Mode Engine is source-available under the <a href="https://github.com/mksglu/context-mode/blob/main/LICENSE" data-install="eng-license">Elastic License 2.0</a>. Free to use, for all time. It runs on your machine and keeps your data in <code>~/.context-mode</code>.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor" aria-current="page">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav><article class="doc"><details class="doc-mnav"><summary>Doctor</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor" aria-current="page">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">Doctor</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/engine/doctor.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>用 Doctor 检查并修好你的安装</h1>
+<p class="lede answer">钩子好像没动静的时候，跑一条命令就好：<code>context-mode doctor</code>。它会从 D1 到 D11 逐项检查你机器上的每个智能体。每项检查就绪时显示 PASS，否则打印修好它的命令。接着用 <code>context-mode setup</code> 修复 doctor 发现的问题。</p>
+<p class="eng-badge" aria-label="免费、本地、私密、永久"><span>免费</span> · <span>本地</span> · <span>私密</span> · <span>永久</span></p>
+<p class="eng-badge-note">Context Mode Engine 源码可得，采用 <a href="https://github.com/mksglu/context-mode/blob/main/LICENSE" data-install="eng-license">Elastic License 2.0</a>，永久免费使用。它跑在你自己的机器上，数据都留在 <code>~/.context-mode</code>。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">A step-by-step check of your Context Mode Engine install, D1 to D11, plus <code>context-mode setup</code> to repair it.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Anyone whose hooks seem quiet, and anyone who wants proof that the install works.</dd></div>
-  <div><dt class="k">Agents</dt><dd class="v">Claude Code, Codex, Gemini CLI, Qwen Code, Pi, OMP, OpenCode, Copilot CLI, Kiro, VS Code and ZCode.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">On 2026-10-23 the plugin team ran setup, a second setup, doctor and remove on Claude Code, Codex, Copilot CLI, Gemini CLI, OpenCode, Pi and Qwen Code, each in a clean temporary home folder on macOS (<a href="https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/docs/install/README.md#verified" data-install="eng-doctor-verified">verified steps</a>).</dd></div>
-  <div><dt class="k">Scope</dt><dd class="v">Doctor reads your setup and heals only a damaged <code>context.db</code>. Setup writes only the files in its plan and backs each one up first.</dd></div>
+  <div><dt class="k">它是什么</dt><dd class="v">对 Context Mode Engine 安装的逐项检查，从 D1 到 D11，外加负责修复的 <code>context-mode setup</code>。</dd></div>
+  <div><dt class="k">写给谁</dt><dd class="v">所有觉得钩子没动静的人，以及想亲眼确认安装确实可用的人。</dd></div>
+  <div><dt class="k">智能体</dt><dd class="v">Claude Code、Codex、Gemini CLI、Qwen Code、Pi、OMP、OpenCode、Copilot CLI、Kiro、VS Code 与 ZCode。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">2026-10-23，插件团队在 Claude Code、Codex、Copilot CLI、Gemini CLI、OpenCode、Pi 与 Qwen Code 上各跑了一遍 setup、二次 setup、doctor 和 remove，全部在 macOS 的干净临时主目录里进行（<a href="https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/docs/install/README.md#verified" data-install="eng-doctor-verified">已验证步骤</a>）。</dd></div>
+  <div><dt class="k">作用范围</dt><dd class="v">Doctor 只读你的安装，且只会修复损坏的 <code>context.db</code>。Setup 只写入计划内的文件，并且每个都先备份。</dd></div>
 </dl>
 </section>
 
-<h2 id="problem">The hooks seem quiet</h2>
-<p>You run your tests and the whole log lands in the chat. Or the agent reads a big page in full. You expected a short reply from the sandbox. Now you want to know which part to look at: Node, the config, the hooks or the database.</p>
-<p>Doctor answers that in one run. It checks each part in a fixed order and names the fix for each one.</p>
+<h2 id="钩子好像没动静">钩子好像没动静</h2>
+<p>你跑测试，整份日志却进了对话。或者智能体把一大页内容从头读到尾。你本来期待沙箱给一句简短回复。这时你想知道该查哪里：Node、配置、钩子，还是数据库。</p>
+<p>Doctor 一次运行就能给出答案。它按固定顺序检查每个部分，并指出每一项的修法。</p>
 
-<h2 id="run">Step 1: run doctor</h2>
-<p>Inside your agent, run <code>/ctx-doctor</code>. Your agent can also call the <code>ctx_doctor</code> tool. In Pi, or in any terminal, run:</p>
-<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode doctor" data-install="eng-doctor-run" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode doctor</span></code></pre></div>
-<p>The terminal command comes with the npm package. If you installed with your agent's own command (see <a href="/docs-cn/context-mode/docs/engine/install">Install Context Mode Engine in your agent</a>), get the terminal command once with npm:</p>
-<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="npm i -g context-mode" data-install="eng-cli" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">npm i -g context-mode</span></code></pre></div>
+<h2 id="第-1-步运行-doctor">第 1 步：运行 doctor</h2>
+<p>在智能体里运行 <code>/ctx-doctor</code>。智能体也可以调用 <code>ctx_doctor</code> 工具。在 Pi 里，或在任意终端，运行：</p>
+<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode doctor" data-install="eng-doctor-run" aria-label="复制这条命令">复制</button></div><pre class="term-b"><code><span class="term-l">context-mode doctor</span></code></pre></div>
+<p>终端命令随 npm 包一起安装。如果你是用智能体自己的命令装的（见<a href="/docs-cn/context-mode/docs/engine/install">在你的智能体中安装 Context Mode Engine</a>），先用 npm 装一次终端命令：</p>
+<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="npm i -g context-mode" data-install="eng-cli" aria-label="复制这条命令">复制</button></div><pre class="term-b"><code><span class="term-l">npm i -g context-mode</span></code></pre></div>
 
-<p>To check one agent, add <code>--agents &lt;id&gt;</code>, for example <code>context-mode doctor --agents codex</code>.</p>
+<p>只想检查某一个智能体时，加上 <code>--agents &lt;id&gt;</code>，比如 <code>context-mode doctor --agents codex</code>。</p>
 
-<h2 id="checks">Step 2: read the checks, D1 to D11</h2>
-<p>Doctor runs D1 to D11 in order for each agent (D5b runs right after D5). Each check shows PASS, or names what to fix and the command for it. The checks fall into four groups:</p>
+<h2 id="第-2-步读懂各项检查d1-到-d11">第 2 步：读懂各项检查，D1 到 D11</h2>
+<p>Doctor 对每个智能体按顺序运行 D1 到 D11（D5b 紧跟在 D5 之后）。每项检查要么显示 PASS，要么指出要修什么、用哪条命令。这些检查分为四组：</p>
 <ol class="doctor-groups">
-  <li><strong>Version, Node and shell (D1, D2, D11).</strong>
+  <li><strong>版本、Node 与 shell（D1、D2、D11）。</strong>
     <ul>
-      <li>D1: your build is older than the newest release. Fix: <code>run ctx_upgrade</code>. D1 uses <code>git ls-remote</code> with a 10 s time cap; offline it reports <code>UNKNOWN</code> and the other checks go on.</li>
-      <li>D2: Node is older than 24.15.0, or <code>node:sqlite</code> fails to load. Fix: <code>install Node 24.15.0 or later</code>.</li>
-      <li>D11: the shell needs a fix (<code>sh</code> on macOS and Linux, Git Bash on Windows). Fix: <code>install Git for Windows</code>.</li>
+      <li>D1：你的构建比最新发布旧。修法：<code>run ctx_upgrade</code>。D1 用 <code>git ls-remote</code> 查询，限时 10 秒；离线时报告 <code>UNKNOWN</code>，其余检查照常继续。</li>
+      <li>D2：Node 版本低于 24.15.0，或 <code>node:sqlite</code> 加载失败。修法：<code>install Node 24.15.0 or later</code>。</li>
+      <li>D11：shell 需要处理（macOS 与 Linux 用 <code>sh</code>，Windows 用 Git Bash）。修法：<code>install Git for Windows</code>。</li>
     </ul></li>
-  <li><strong>Your agent's config (D3, D4, D5b, D10).</strong>
+  <li><strong>你智能体的配置（D3、D4、D5b、D10）。</strong>
     <ul>
-      <li>D3: the MCP entry, a hook entry or the hook timeout needs a fix. Fix: <code>run ctx_upgrade</code>.</li>
-      <li>D4: older context-mode entries stay in the config. Fix: <code>run ctx_upgrade</code>.</li>
-      <li>D5b: Claude Code hooks and VS Code <code>chat.useClaudeHooks</code> both fire for one repo. Fix: turn off one of the two.</li>
-      <li>D10: the hooks run in a mode that needs a change. Fix: the command named in the row.</li>
+      <li>D3：MCP 条目、钩子条目或钩子超时需要处理。修法：<code>run ctx_upgrade</code>。</li>
+      <li>D4：配置里残留着旧版 context-mode 条目。修法：<code>run ctx_upgrade</code>。</li>
+      <li>D5b：对同一个仓库，Claude Code 钩子和 VS Code 的 <code>chat.useClaudeHooks</code> 同时触发。修法：关掉其中一套。</li>
+      <li>D10：钩子运行在需要调整的模式上。修法：该行给出的命令。</li>
     </ul></li>
-  <li><strong>Hooks, MCP and project folder (D5, D6, D7).</strong>
+  <li><strong>钩子、MCP 与项目文件夹（D5、D6、D7）。</strong>
     <ul>
-      <li>D5: a real hook call returns a reply in the wrong shape, or too slowly. Fix: <code>run ctx_upgrade</code>.</li>
-      <li>D6: the MCP handshake between your agent and the server fails. Fix: the command named in the row.</li>
-      <li>D7: the Engine sees a different project folder from the one your agent runs in. Fix: <code>restart the agent in the correct directory</code>.</li>
+      <li>D5：一次真实钩子调用返回的回复格式不对，或太慢。修法：<code>run ctx_upgrade</code>。</li>
+      <li>D6：智能体与服务器之间的 MCP 握手失败。修法：该行给出的命令。</li>
+      <li>D7：Engine 看到的项目文件夹和智能体实际运行的不一致。修法：<code>restart the agent in the correct directory</code>。</li>
     </ul></li>
-  <li><strong>Your local data (D8, D9).</strong>
+  <li><strong>你的本地数据（D8、D9）。</strong>
     <ul>
-      <li>D8: the schema or the integrity of <code>context.db</code> needs a fix. Fix: <code>run ctx_upgrade</code>, or doctor heals the file on the next run and keeps the old data as <code>context.db.&lt;ts&gt;.bak</code>.</li>
-      <li>D9: the index sources and chunks need a fix. Fix: the command named in the row.</li>
+      <li>D8：<code>context.db</code> 的 schema 或完整性需要处理。修法：<code>run ctx_upgrade</code>，或等 doctor 在下一次运行时修复该文件，旧数据会保留为 <code>context.db.&lt;ts&gt;.bak</code>。</li>
+      <li>D9：索引的来源与分块需要处理。修法：该行给出的命令。</li>
     </ul></li>
 </ol>
-<p>Source: the check order and texts in <a href="https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/src/core/contracts/constants.ts" data-install="eng-doctor-github">constants.ts</a>. Codex asks you to trust its hooks; <code>context-mode setup --agents codex</code> marks them trusted.</p>
-<p>Here is a sample report where every check is ready. Run it to see the rows tick in order, the way the real command prints them:</p>
-<div class="eng-doc" data-eng-demo="doctor"><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode doctor" data-install="eng-doctor-cmd" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode doctor</span></code></pre></div><ol class="eng-doc-l"><li data-check="D1"><span class="eng-ok">PASS</span> D1 version: the newest release</li><li data-check="D2"><span class="eng-ok">PASS</span> D2 node: 24.15.0 or later</li><li data-check="D3"><span class="eng-ok">PASS</span> D3 host config: MCP entry and hooks set</li><li data-check="D4"><span class="eng-ok">PASS</span> D4 old entries: clean</li><li data-check="D5"><span class="eng-ok">PASS</span> D5 hook round trip: reply in your agent's shape</li><li data-check="D5b"><span class="eng-ok">PASS</span> D5b double-fire: one hook set active</li><li data-check="D6"><span class="eng-ok">PASS</span> D6 MCP: handshake ready</li><li data-check="D7"><span class="eng-ok">PASS</span> D7 project and worktree: same folder as your agent</li><li data-check="D8"><span class="eng-ok">PASS</span> D8 context.db: schema and integrity good</li><li data-check="D9"><span class="eng-ok">PASS</span> D9 index: sources and chunks counted</li><li data-check="D10"><span class="eng-ok">PASS</span> D10 enforcement mode: mode shown</li><li data-check="D11"><span class="eng-ok">PASS</span> D11 shell: sh found</li></ol></div>
-<p>Each other row names the command that fixes it. Run that command, then run doctor again. In a terminal, doctor asks one question for an agent that needs a fix: fix now.</p>
+<p>来源：<a href="https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/src/core/contracts/constants.ts" data-install="eng-doctor-github">constants.ts</a> 中的检查顺序与文案。Codex 会要求你信任它的钩子；<code>context-mode setup --agents codex</code> 会把它们标记为已信任。</p>
+<p>下面是一份全部就绪的示例报告。跑一遍它，就能像真实命令那样看着各项依次打勾：</p>
+<div class="eng-doc" data-eng-demo="doctor"><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode doctor" data-install="eng-doctor-cmd" aria-label="复制这条命令">复制</button></div><pre class="term-b"><code><span class="term-l">context-mode doctor</span></code></pre></div><ol class="eng-doc-l"><li data-check="D1"><span class="eng-ok">PASS</span> D1 version: the newest release</li><li data-check="D2"><span class="eng-ok">PASS</span> D2 node: 24.15.0 or later</li><li data-check="D3"><span class="eng-ok">PASS</span> D3 host config: MCP entry and hooks set</li><li data-check="D4"><span class="eng-ok">PASS</span> D4 old entries: clean</li><li data-check="D5"><span class="eng-ok">PASS</span> D5 hook round trip: reply in your agent's shape</li><li data-check="D5b"><span class="eng-ok">PASS</span> D5b double-fire: one hook set active</li><li data-check="D6"><span class="eng-ok">PASS</span> D6 MCP: handshake ready</li><li data-check="D7"><span class="eng-ok">PASS</span> D7 project and worktree: same folder as your agent</li><li data-check="D8"><span class="eng-ok">PASS</span> D8 context.db: schema and integrity good</li><li data-check="D9"><span class="eng-ok">PASS</span> D9 index: sources and chunks counted</li><li data-check="D10"><span class="eng-ok">PASS</span> D10 enforcement mode: mode shown</li><li data-check="D11"><span class="eng-ok">PASS</span> D11 shell: sh found</li></ol></div>
+<p>其余每一行都会给出修好它的命令。先跑这条命令，再重跑 doctor。在终端里，对需要处理的智能体，doctor 只问一个问题：现在修吗？</p>
 
-<h2 id="repair">Step 3: repair with setup</h2>
-<p><code>context-mode setup</code> is the repair path for every agent. It works in five steps:</p>
+<h2 id="第-3-步用-setup-修复">第 3 步：用 setup 修复</h2>
+<p><code>context-mode setup</code> 是所有智能体的修复通道。它分五步工作：</p>
 <ol>
-  <li>It finds each agent: its command on your <code>PATH</code> or its config folder.</li>
-  <li>It shows the plan: the exact command or file change for each agent.</li>
-  <li>It asks once, then applies the plan.</li>
-  <li>It checks each agent: the config entry, old entries, an MCP handshake and one hook call.</li>
-  <li>It rolls back an agent whose check needs a fix, and prints a <code>gh issue create</code> command with a report file.</li>
+  <li>找到每个智能体：靠 <code>PATH</code> 上的命令，或靠它的配置文件夹。</li>
+  <li>展示计划：对每个智能体要执行的确切命令或文件改动。</li>
+  <li>询问一次，然后应用计划。</li>
+  <li>检查每个智能体：配置条目、旧条目、一次 MCP 握手和一次钩子调用。</li>
+  <li>回滚检查未通过的智能体，并打印一条带报告文件的 <code>gh issue create</code> 命令。</li>
 </ol>
-<p>Setup backs up every file it touches under <code>~/.context-mode/backups</code>. It leaves <code>CLAUDE.md</code>, <code>AGENTS.md</code> and your other instruction files as they are. Run it again at any time: a second run keeps every file as it is.</p>
-<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup" data-install="eng-doctor-setup" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup</span></code></pre></div>
+<p>Setup 会把它碰过的每个文件都备份到 <code>~/.context-mode/backups</code> 之下。<code>CLAUDE.md</code>、<code>AGENTS.md</code> 和你的其他指令文件原样不动。随时可以再跑一遍：第二次运行不会改动任何文件。</p>
+<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup" data-install="eng-doctor-setup" aria-label="复制这条命令">复制</button></div><pre class="term-b"><code><span class="term-l">context-mode setup</span></code></pre></div>
 
-<h3 id="options">Setup options</h3>
-<p>Prints every agent it supports and whether it finds each one. Read-only.</p>
-<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --list" data-install="eng-doctor-opt1" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --list</span></code></pre></div>
-<p>Shows the plan and stops there.</p>
-<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --dry-run" data-install="eng-doctor-opt2" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --dry-run</span></code></pre></div>
-<p>Sets up only the agents you name.</p>
-<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --agents codex" data-install="eng-doctor-opt3" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --agents codex</span></code></pre></div>
-<p>Prints the manual step for one agent, with your paths filled in. Read-only.</p>
-<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --print codex" data-install="eng-doctor-opt4" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --print codex</span></code></pre></div>
-<p>Skips the question; sets up only these agents. Use <code>--yes</code> in scripts and automated jobs.</p>
-<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --yes --agents codex,claude-code" data-install="eng-doctor-opt5" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --yes --agents codex,claude-code</span></code></pre></div>
-<p>Prints JSON only on stdout, for scripts.</p>
-<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --json" data-install="eng-doctor-opt6" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --json</span></code></pre></div>
-<p>Repairs each agent's entries. <code>context-mode upgrade</code> runs it after the npm install.</p>
-<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --repair" data-install="eng-doctor-opt7" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --repair</span></code></pre></div>
-<p>Puts each touched file back and reports what it restored.</p>
-<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --remove" data-install="eng-doctor-opt8" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --remove</span></code></pre></div>
+<h3 id="setup-选项">Setup 选项</h3>
+<p>打印它支持的每个智能体，以及各自是否被找到。只读。</p>
+<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --list" data-install="eng-doctor-opt1" aria-label="复制这条命令">复制</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --list</span></code></pre></div>
+<p>只展示计划，到此为止。</p>
+<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --dry-run" data-install="eng-doctor-opt2" aria-label="复制这条命令">复制</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --dry-run</span></code></pre></div>
+<p>只安装你点名的那些智能体。</p>
+<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --agents codex" data-install="eng-doctor-opt3" aria-label="复制这条命令">复制</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --agents codex</span></code></pre></div>
+<p>打印一个智能体的手动步骤，你的路径已填好。只读。</p>
+<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --print codex" data-install="eng-doctor-opt4" aria-label="复制这条命令">复制</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --print codex</span></code></pre></div>
+<p>跳过提问，只安装这些智能体。脚本和自动化任务里请用 <code>--yes</code>。</p>
+<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --yes --agents codex,claude-code" data-install="eng-doctor-opt5" aria-label="复制这条命令">复制</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --yes --agents codex,claude-code</span></code></pre></div>
+<p>只在 stdout 打印 JSON，供脚本使用。</p>
+<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --json" data-install="eng-doctor-opt6" aria-label="复制这条命令">复制</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --json</span></code></pre></div>
+<p>修复每个智能体的条目。<code>context-mode upgrade</code> 会在 npm 安装之后运行它。</p>
+<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --repair" data-install="eng-doctor-opt7" aria-label="复制这条命令">复制</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --repair</span></code></pre></div>
+<p>把每个被改动的文件放回原处，并报告恢复了什么。</p>
+<div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --remove" data-install="eng-doctor-opt8" aria-label="复制这条命令">复制</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --remove</span></code></pre></div>
 
-<h3 id="exit-codes">Exit codes</h3>
+<h3 id="退出码">退出码</h3>
 <ul>
-  <li><code>0</code>: every check and step passed.</li>
-  <li><code>1</code>: a check or a step needs a fix.</li>
-  <li><code>2</code>: a usage error, or setup needs an answer while it runs in a script or an automated job. Add <code>--yes</code>.</li>
-  <li><code>130</code>: you pressed Ctrl-C.</li>
+  <li><code>0</code>：所有检查和步骤都通过。</li>
+  <li><code>1</code>：有一项检查或一步需要处理。</li>
+  <li><code>2</code>：用法错误，或 setup 在脚本、自动化任务里运行时需要回答。请加 <code>--yes</code>。</li>
+  <li><code>130</code>：你按下了 Ctrl-C。</li>
 </ul>
 
-<h2 id="help">Step 4: ask for help with the report</h2>
-<p>When a row still asks for a fix after you run its command, bring the report. Doctor removes secrets from it before it prints. A row that needs a fix also prints a <code>gh issue create</code> command, and the report file is under <code>~/.context-mode/reports/</code>.</p>
+<h2 id="第-4-步带着报告求助">第 4 步：带着报告求助</h2>
+<p>如果某一行在你跑完它的命令之后仍然要求处理，就把报告带上。Doctor 会在打印之前移除报告里的机密信息。需要处理的那一行还会打印一条 <code>gh issue create</code> 命令，报告文件就在 <code>~/.context-mode/reports/</code> 之下。</p>
 <ul>
-  <li>Post the full <code>/ctx-doctor</code> report on <a href="https://discord.gg/DCN9jUgN5v" data-install="eng-doctor-discord">Discord</a>.</li>
-  <li>Or open the <a href="https://github.com/mksglu/context-mode/issues/new?template=bug_report.yml" data-install="eng-doctor-bug">bug form</a> and paste the report.</li>
+  <li>把完整的 <code>/ctx-doctor</code> 报告发到 <a href="https://discord.gg/DCN9jUgN5v" data-install="eng-doctor-discord">Discord</a>。</li>
+  <li>或者打开<a href="https://github.com/mksglu/context-mode/issues/new?template=bug_report.yml" data-install="eng-doctor-bug">bug 表单</a>，把报告贴进去。</li>
 </ul>
 
-<h2 id="result">What you get</h2>
-<p>You see each part of your setup in one list, with PASS or the exact command to run. Setup repairs the rest, backs up what it touches and lets you roll it back. Doctor runs on your machine; its one network call is the D1 version check.</p>
-<p>Next, rerun the Engine benchmark on your machine.</p>
+<h2 id="你得到什么">你得到什么</h2>
+<p>你的安装被列成一张清单，每项要么是 PASS，要么是要跑的确切命令。Setup 修复其余部分，备份它碰过的文件，并允许你回滚。Doctor 跑在你自己的机器上；唯一的网络调用是 D1 的版本检查。</p>
+<p>接下来，在你的机器上重跑一次 Engine 基准测试。</p>
 
-<h2 id="prompts">Prompts to give your agent</h2>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Run `context-mode doctor` and tell me which checks show PASS. For each other check, run the command it prints." data-install="eng-doctor-p1" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Run `context-mode doctor` and tell me which checks show PASS. For each other check, run the command it prints.</pre></figure>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Install Context Mode Engine for this agent. Use the agent's own install command from https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/docs/install/README.md, then run `context-mode doctor` and show me the result." data-install="eng-doctor-p2" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Install Context Mode Engine for this agent. Use the agent's own install command from https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/docs/install/README.md, then run `context-mode doctor` and show me the result.</pre></figure>
+<h2 id="可以发给智能体的提示词">可以发给智能体的提示词</h2>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Run `context-mode doctor` and tell me which checks show PASS. For each other check, run the command it prints." data-install="eng-doctor-p1" aria-label="复制这条提示词">复制</button></div><pre class="prompt-b">Run `context-mode doctor` and tell me which checks show PASS. For each other check, run the command it prints.</pre></figure>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Install Context Mode Engine for this agent. Use the agent's own install command from https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/docs/install/README.md, then run `context-mode doctor` and show me the result." data-install="eng-doctor-p2" aria-label="复制这条提示词">复制</button></div><pre class="prompt-b">Install Context Mode Engine for this agent. Use the agent's own install command from https://github.com/mksglu/context-mode/blob/16a4bcc5170528db5bcf9924ceaac05e28db8588/docs/install/README.md, then run `context-mode doctor` and show me the result.</pre></figure>
 
 <script type="text/markdown" class="for-agents" id="for-agents">
 ## For AI agents
@@ -351,8 +351,8 @@ Engine numbers count bytes per tool output, median of 5 runs. Gateway numbers co
 Source: https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8885a960a0c15/docs/install/README.md
 </script>
 
-<div class="next"><a class="btn btn-primary" href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks you can rerun on your machine</a><a class="btn btn-ghost" href="https://github.com/mksglu/context-mode" data-install="eng-doctor-github">Source on GitHub</a></div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/engine/tools"><span>Previous</span><b>The nine tools</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine/benchmarks"><span>Next</span><b>Benchmarks</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#problem">The hooks seem quiet</a><a href="#run">Step 1: run doctor</a><a href="#checks">Step 2: read the checks, D1 to D11</a><a href="#repair">Step 3: repair with setup</a><a href="#help">Step 4: ask for help with the report</a><a href="#result">What you get</a><a href="#prompts">Prompts to give your agent</a></aside></main>
+<div class="next"><a class="btn btn-primary" href="/docs-cn/context-mode/docs/engine/benchmarks">可以在你机器上重跑的基准测试</a><a class="btn btn-ghost" href="https://github.com/mksglu/context-mode" data-install="eng-doctor-github">GitHub 上的源码</a></div>
+<nav class="doc-pager" aria-label="上一页与下一页"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/engine/tools"><span>上一页</span><b>九个工具</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine/benchmarks"><span>下一页</span><b>基准测试</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#钩子好像没动静">钩子好像没动静</a><a href="#第-1-步运行-doctor">第 1 步：运行 doctor</a><a href="#第-2-步读懂各项检查d1-到-d11">第 2 步：读懂各项检查，D1 到 D11</a><a href="#第-3-步用-setup-修复">第 3 步：用 setup 修复</a><a href="#第-4-步带着报告求助">第 4 步：带着报告求助</a><a href="#你得到什么">你得到什么</a><a href="#可以发给智能体的提示词">可以发给智能体的提示词</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

@@ -394,7 +394,7 @@
 <div class="x-pick-p"><p class="x-lead">一个 Ruby 项目，测试运行很长，其中一个红测试。智能体找出 bug，让整轮测试通过。</p><div class="x-sz"><div><span>直连</span><i style="--w:100%"></i><b>100%</b></div><div><span>Context Mode</span><i class="o" style="--w:67.8%"></i><b>低 32.2%</b></div></div><a class="x-res" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus"><span>修复 Ruby 项目中的一个红测试 · Claude Code，Claude Opus 5.5</span><em>低 32.2%</em><small>2 次配对运行，2026-12-13</small></a></div>
 </div></div></div>
 <h2 id="代码模式">代码模式详解</h2>
-<p>代码模式给模型两个工具。<p>免费插件在你的机器上遵循同一原则：沙箱运行脚本，会话只拿到脚本打印的内容。<a href="/docs-cn/context-mode/docs/engine/sandbox#code-mode" data-cta-link="hsw-tic-plugin">在四个任务上看它如何工作 →</a></p>
+<p>代码模式给模型两个工具。<p>免费插件在你的机器上遵循同一原则：沙箱运行脚本，会话只拿到脚本打印的内容。<a href="/docs-cn/context-mode/docs/engine/sandbox#代码模式看它跑四个任务" data-cta-link="hsw-tic-plugin">在四个任务上看它如何工作 →</a></p>
  模型写一段小程序，程序去读数据，只有程序返回的内容进入会话。</p>
 <div class="specs">
   <div><span class="k">context-mode-run-code</span><span class="v">在 Cloudflare Worker isolate 里运行的 JavaScript，由网关执行。你的智能体看不到这个调用，因此它的权限规则与钩子并不约束它。出口走允许列表，Protect 开启时程序访问的每个主机都会对照你的 <a href="/docs-cn/context-mode/docs/protect">Protect</a> 规则检查。适用于公开网页与 API。</span></div>

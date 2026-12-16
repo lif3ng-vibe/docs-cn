@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Context Mode and LiteLLM: hosted, or a gateway you run</title>
-<meta name="description" content="Context Mode is hosted and acts during the coding agent's run. The LiteLLM proxy and Lens run on your servers. What each does, and when to choose each.">
+<title>Context Mode 与 LiteLLM：托管，还是自己运行的网关</title>
+<meta name="description" content="Context Mode 托管，并在编码智能体运行期间生效；LiteLLM proxy 与 Lens 跑在你们自己的服务器上。看看各自做什么，又该在何时选谁。">
 <link rel="canonical" href="https://contextmode.ai/compare/litellm">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/compare/litellm.md" title="Context Mode and LiteLLM: hosted, or a gateway you run (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Context Mode and LiteLLM: hosted, or a gateway you run">
-<meta property="og:description" content="Context Mode is hosted and acts during the coding agent's run. The LiteLLM proxy and Lens run on your servers. What each does, and when to choose each.">
+<meta property="og:title" content="Context Mode 与 LiteLLM：托管，还是自己运行的网关">
+<meta property="og:description" content="Context Mode 托管，并在编码智能体运行期间生效；LiteLLM proxy 与 Lens 跑在你们自己的服务器上。看看各自做什么，又该在何时选谁。">
 <meta property="og:url" content="https://contextmode.ai/compare/litellm">
 <meta property="og:image" content="https://contextmode.ai/og/pages/compare-litellm.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/compare-litellm.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Compare: Context Mode and LiteLLM: hosted, or a gateway you run.">
+<meta property="og:image:alt" content="对比：Context Mode 与 LiteLLM：托管，还是自己运行的网关">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Context Mode and LiteLLM: hosted, or a gateway you run">
-<meta name="twitter:description" content="Context Mode is hosted and acts during the coding agent's run. The LiteLLM proxy and Lens run on your servers. What each does, and when to choose each.">
+<meta name="twitter:title" content="Context Mode 与 LiteLLM：托管，还是自己运行的网关">
+<meta name="twitter:description" content="Context Mode 托管，并在编码智能体运行期间生效；LiteLLM proxy 与 Lens 跑在你们自己的服务器上。看看各自做什么，又该在何时选谁。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/compare-litellm.png">
-<meta name="twitter:image:alt" content="Compare: Context Mode and LiteLLM: hosted, or a gateway you run.">
+<meta name="twitter:image:alt" content="对比：Context Mode 与 LiteLLM：托管，还是自己运行的网关">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/compare/litellm#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Context Mode and LiteLLM","item":"https://contextmode.ai/compare/litellm"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,65 +208,65 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-solo"><article class="doc"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><span aria-current="page">Context Mode and LiteLLM</span></li></ol></nav><h1>Context Mode and LiteLLM: a hosted control plane, or a gateway you run</h1>
-<p class="lede answer">Your developers' coding agents fill the context with raw tool output, forget your conventions between sessions, and can run <code>git push --force</code>. <a href="/docs-cn/context-mode/">Context Mode</a> handles the three during the run, and your team has nothing to operate: we host it, and one command connects each developer. The LiteLLM proxy is an open-source model gateway that your team hosts. LiteLLM Lens is trace analysis that your team hosts, and it reads a session after each turn.</p>
-<p>This page shows what Context Mode does in the session, puts the three products side by side, and says when each one is the right choice. Every LiteLLM fact links the LiteLLM page it comes from.</p>
+<main class="wrap doc-grid doc-solo"><article class="doc"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><span aria-current="page">Context Mode 与 LiteLLM</span></li></ol></nav><h1>Context Mode 与 LiteLLM：托管的控制面，还是你自己运行的网关</h1>
+<p class="lede answer">开发者的编码智能体会把原始工具输出灌进上下文，跨会话就忘掉你们的约定，还可能跑出 <code>git push --force</code>。<a href="/docs-cn/context-mode/">Context Mode</a> 在运行期间把这三件事都处理掉，团队无需运维任何东西：由我们托管，每位开发者一条命令即可接入。LiteLLM proxy 是一个开源模型网关，由你的团队自己托管。LiteLLM Lens 是追踪分析工具，同样由你的团队托管，它在每一轮对话之后读取会话。</p>
+<p>本页展示 Context Mode 在会话里做了什么，把三个产品放在一起对比，并说明各自适合什么场景。每一条关于 LiteLLM 的事实都附上它出自的 LiteLLM 页面链接。</p>
 
-<h2 id="during">What Context Mode does during the run</h2>
+<h2 id="context-mode-在运行期间做什么">Context Mode 在运行期间做什么</h2>
 <ul>
-  <li><strong>Less raw output, lower cost.</strong> <a href="/docs-cn/context-mode/context-saving">Context Saving</a> folds long tool output before the model reads it, and the full output stays in an archive the agent can search. In paired runs of Claude Code, Questions about a week of server logs cost <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">21.9% less</a> through Context Mode (Claude Code, Claude Haiku 5.5, cheaper in 8 of 9 paired runs, 2026-12-13 to 2026-12-14).</li>
-  <li><strong>The agent remembers.</strong> <a href="/docs-cn/context-mode/memory">Memory</a> gives each developer's agents the current project facts in every session, on every machine. <a href="/docs-cn/context-mode/recall">Recall</a> keeps older work word for word. In the same 30 steps on a 200K window, the agent answered 9 of 10 questions on early details exactly through Context Mode, and 4 of 10 direct. The direct session compacted 3 times. The Context Mode session compacted 0 times.</li>
-  <li><strong>One set of command rules for the team.</strong> The admin sets the <a href="/docs-cn/context-mode/protect">Protect</a> rules once, and they apply to every member. Protect checks each tool call before the client runs it, on Claude Code and Codex, and blocks a command such as <code>git push --force</code> or <code>terraform destroy</code>.</li>
+  <li><strong>原始输出更少，开销更低。</strong><a href="/docs-cn/context-mode/context-saving">上下文节省</a>在模型读取之前折叠长工具输出，完整输出则留在智能体可检索的归档里。在与 Claude Code 的配对运行中，围绕一周服务器日志的提问经由 Context Mode <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">少花 21.9%</a>（Claude Code、Claude Haiku 5.5，9 组配对运行中 8 组更省，2026-12-13 至 2026-12-14）。</li>
+  <li><strong>智能体记得住。</strong><a href="/docs-cn/context-mode/memory">记忆</a>让每位开发者的智能体在每条会话、每台机器上都拿到项目的当前事实。<a href="/docs-cn/context-mode/recall">召回</a>逐字保留较早的工作内容。同样在 200K 窗口上跑 30 步，经由 Context Mode，智能体答对关于前段细节的问题 10 问 9 中，直连只答对 10 问 4 中。直连会话压缩了 3 次，Context Mode 会话压缩了 0 次。</li>
+  <li><strong>全团队一套命令规则。</strong>管理员把<a href="/docs-cn/context-mode/protect">保护</a>规则设置一次，就对每位成员生效。保护在客户端运行每个工具调用之前先行检查（覆盖 Claude Code 与 Codex），拦下 <code>git push --force</code>、<code>terraform destroy</code> 这类命令。</li>
 </ul>
-<p>The numbers are from paired runs of one agent, Claude Code, direct to the model and through Context Mode. The method and every pair are in the <a href="/docs-cn/context-mode/docs/benchmarks">benchmarks</a>.</p>
-<p>Your coding agents keep their own Anthropic or OpenAI account. Context Mode sits between the agent and that account.</p>
+<p>这些数字来自对同一个智能体（Claude Code）的配对运行：直连模型与经由 Context Mode 各跑一遍。方法与每一组配对数据都在<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>里。</p>
+<p>你的编码智能体保留自己的 Anthropic 或 OpenAI 账号。Context Mode 位于智能体与该账号之间。</p>
 
-<h2 id="table">Side by side</h2>
+<h2 id="并排对比">并排对比</h2>
 <div class="tablewrap"><table class="plain">
   <thead><tr><th></th><th class="us">Context Mode</th><th>LiteLLM proxy</th><th>LiteLLM Lens</th></tr></thead>
   <tbody>
-    <tr><td>What it is</td><td class="us">A hosted control plane for coding agents, between the agent and the model API</td><td>A self-hosted server with one OpenAI-compatible endpoint for 100+ LLM providers. It adds virtual keys, budgets, rate limits, spend tracking, fallbacks and guardrails (<a href="https://docs.litellm.ai/docs/simple_proxy">LiteLLM AI Gateway</a>)</td><td>A tool on your infrastructure that uses AI agents to analyze agent traces and find recurring problems (<a href="https://docs.litellm.ai/docs/proxy/lens">LiteLLM Lens</a>, <a href="https://github.com/BerriAI/lens">BerriAI/lens</a>)</td></tr>
-    <tr><td>What your team operates</td><td class="us">Nothing. We host it. One command, <code>npx @context-mode/cli</code>, signs a developer in and connects the agents.</td><td>A server and a PostgreSQL database (<a href="https://docs.litellm.ai/docs/proxy/docker_quick_start">quickstart</a>), or Helm on Kubernetes, or Terraform on AWS and GCP. The deploy guides cover capacity, network design and production operations (<a href="https://docs.litellm.ai/docs/proxy/deploy">deploy</a>). For a gateway hosted by LiteLLM, you talk to sales or book an onboarding call (<a href="https://docs.litellm.ai/llms.txt">docs index</a>)</td><td>Lens and ClickHouse, from one Docker Compose file (<a href="https://docs.litellm.ai/docs/proxy/lens/deployment/local">local deployment</a>). For a team: a server, Kubernetes or the LiteLLM dashboard (<a href="https://docs.litellm.ai/docs/proxy/lens">LiteLLM Lens</a>)</td></tr>
-    <tr><td>When it acts</td><td class="us">During the run. It keeps raw output out of the context, recalls memory, and checks each command before it runs.</td><td>During the run. Every request flows through the gateway your team hosts (<a href="https://docs.litellm.ai/docs/proxy/client_setup/overview">client setup</a>)</td><td>After each turn, and later. The plugin sends the transcript to Lens after each turn (<a href="https://docs.litellm.ai/docs/proxy/lens/coding-agents">coding agents</a>). An investigation runs when you start it, or on a schedule (<a href="https://docs.litellm.ai/docs/proxy/lens/investigations">investigations</a>)</td></tr>
-    <tr><td>Tool output in the context</td><td class="us">Built in. Long tool output is folded before the model reads it, and the full output is archived.</td><td>Headroom compresses tool outputs before they reach the model. It runs as a sidecar service alongside LiteLLM, from v1.92.0 (<a href="https://docs.litellm.ai/docs/proxy/headroom">Headroom</a>)</td><td>The plugin reads the transcript. The model login and the model endpoint stay unchanged (<a href="https://docs.litellm.ai/docs/proxy/lens/coding-agents">coding agents</a>)</td></tr>
-    <tr><td>Memory between sessions</td><td class="us">Built in. Memory and Recall for each developer, in every session and on every machine.</td><td>A memory API that stores user preferences and feedback for each user and team, with PostgreSQL connected (<a href="https://docs.litellm.ai/docs/proxy/memory">memory</a>)</td><td>Traces stay in your own ClickHouse (<a href="https://github.com/BerriAI/lens">BerriAI/lens</a>)</td></tr>
-    <tr><td>Blocks a command before it runs</td><td class="us">Yes. <a href="/docs-cn/context-mode/protect">Protect</a> checks each tool call before the client runs it, on Claude Code and Codex. It reads the call as a shell command, through wrappers such as <code>sudo</code>, <code>sh -c</code>, <code>xargs</code> and <code>ssh</code>. The team sets the rules once.</td><td>The Tool Permission Guardrail allows or denies tool calls with rules on the tool name, the tool type and argument patterns, in the gateway your team configures (<a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">tool permission</a>)</td><td>The plugin reads the transcript after each turn (<a href="https://docs.litellm.ai/docs/proxy/lens/coding-agents">coding agents</a>)</td></tr>
-    <tr><td>Coding agents</td><td class="us">Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi</td><td>Setup guides for Claude Code, Codex, OpenCode and other clients (<a href="https://docs.litellm.ai/docs/proxy/client_setup/overview">client setup</a>)</td><td>Plugins for Claude Code and Codex, on macOS and Linux (<a href="https://docs.litellm.ai/docs/proxy/lens/coding-agents">coding agents</a>). The repository also names OpenCode (<a href="https://github.com/BerriAI/lens">BerriAI/lens</a>)</td></tr>
-    <tr><td>Uptime</td><td class="us">Standard has a 99.9% monthly uptime SLA, with service credits.</td><td>Your team runs the server, with guides for production readiness, upgrades and health checks (<a href="https://docs.litellm.ai/docs/proxy/deploy">deploy</a>). Enterprise adds support SLAs (<a href="https://docs.litellm.ai/docs/enterprise">LiteLLM Enterprise</a>)</td><td>Your team runs Lens and ClickHouse (<a href="https://docs.litellm.ai/docs/proxy/lens/deployment/local">local deployment</a>)</td></tr>
-    <tr><td>Price</td><td class="us">Free: 10,000 requests a month. Standard: $500 a month for the whole team, with 10,000,000 requests, the hosting and the SLA. We add no fee on tokens. See <a href="/docs-cn/context-mode/pricing">pricing</a>.</td><td>Open source under the MIT license, with no markup on model spend (<a href="https://docs.litellm.ai/llms.txt">docs index</a>, <a href="https://github.com/BerriAI/litellm/blob/main/LICENSE">LICENSE</a>). Enterprise is a license key, and its price depends on the size of the deployment (<a href="https://docs.litellm.ai/docs/enterprise">LiteLLM Enterprise</a>)</td><td>Open source under the MIT license (<a href="https://github.com/BerriAI/lens/blob/main/LICENSE">LICENSE</a>). You choose the analysis model and a monthly spending limit for each investigation, and provider charges apply (<a href="https://docs.litellm.ai/docs/proxy/lens/investigations">investigations</a>)</td></tr>
+    <tr><td>它是什么</td><td class="us">面向编码智能体的托管控制面，位于智能体与模型 API 之间</td><td>一个自托管服务器，用统一的 OpenAI 兼容端点接入 100 多家 LLM 提供商，并提供虚拟密钥、预算、速率限制、开销追踪、回退与防护栏（<a href="https://docs.litellm.ai/docs/simple_proxy">LiteLLM AI Gateway</a>）</td><td>跑在你自己基础设施上的工具，用 AI 智能体分析智能体追踪记录，找出反复出现的问题（<a href="https://docs.litellm.ai/docs/proxy/lens">LiteLLM Lens</a>、<a href="https://github.com/BerriAI/lens">BerriAI/lens</a>）</td></tr>
+    <tr><td>你们团队要运维什么</td><td class="us">什么都不用。由我们托管。一条命令 <code>npx @context-mode/cli</code> 就能为开发者登录并接好智能体。</td><td>一台服务器加一个 PostgreSQL 数据库（<a href="https://docs.litellm.ai/docs/proxy/docker_quick_start">快速上手</a>），或 Kubernetes 上的 Helm，或 AWS 与 GCP 上的 Terraform。部署指南涵盖容量、网络设计与生产运维（<a href="https://docs.litellm.ai/docs/proxy/deploy">部署</a>）。要用 LiteLLM 托管的网关，则需联系销售或预约上手演示（<a href="https://docs.litellm.ai/llms.txt">文档索引</a>）</td><td>Lens 与 ClickHouse，来自一个 Docker Compose 文件（<a href="https://docs.litellm.ai/docs/proxy/lens/deployment/local">本地部署</a>）。团队使用时：一台服务器、Kubernetes 或 LiteLLM 控制台（<a href="https://docs.litellm.ai/docs/proxy/lens">LiteLLM Lens</a>）</td></tr>
+    <tr><td>何时生效</td><td class="us">运行期间。它把原始输出挡在上下文之外，取回记忆，并在每条命令运行之前检查。</td><td>运行期间。每个请求都经过你们团队托管的网关（<a href="https://docs.litellm.ai/docs/proxy/client_setup/overview">客户端配置</a>）</td><td>每轮之后，以及更晚。插件在每轮之后把对话记录发给 Lens（<a href="https://docs.litellm.ai/docs/proxy/lens/coding-agents">编码智能体</a>）。调查由你手动启动，或按计划运行（<a href="https://docs.litellm.ai/docs/proxy/lens/investigations">调查</a>）</td></tr>
+    <tr><td>上下文里的工具输出</td><td class="us">内置。长工具输出在模型读取之前先行折叠，完整输出进归档。</td><td>Headroom 在工具输出到达模型之前先行压缩。它以 sidecar 服务的形式与 LiteLLM 并排运行，自 v1.92.0 起可用（<a href="https://docs.litellm.ai/docs/proxy/headroom">Headroom</a>）</td><td>插件读取对话记录。模型登录与模型端点保持不变（<a href="https://docs.litellm.ai/docs/proxy/lens/coding-agents">编码智能体</a>）</td></tr>
+    <tr><td>会话之间的记忆</td><td class="us">内置。每位开发者都有记忆与召回，在每条会话、每台机器上都在。</td><td>一个记忆 API，为每个用户与团队存储偏好和反馈，需连接 PostgreSQL（<a href="https://docs.litellm.ai/docs/proxy/memory">记忆</a>）</td><td>追踪记录留在你们自己的 ClickHouse 里（<a href="https://github.com/BerriAI/lens">BerriAI/lens</a>）</td></tr>
+    <tr><td>在命令运行之前拦下</td><td class="us">是。<a href="/docs-cn/context-mode/protect">保护</a>在客户端运行每个工具调用之前先行检查（覆盖 Claude Code 与 Codex）。它能看穿 <code>sudo</code>、<code>sh -c</code>、<code>xargs</code>、<code>ssh</code> 这类包装，按 shell 命令来读调用。规则由团队设置一次。</td><td>Tool Permission Guardrail 依据工具名、工具类型与参数模式的规则放行或拒绝工具调用，规则配置在你们团队自己的网关里（<a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">工具权限</a>）</td><td>插件在每轮之后读取对话记录（<a href="https://docs.litellm.ai/docs/proxy/lens/coding-agents">编码智能体</a>）</td></tr>
+    <tr><td>编码智能体</td><td class="us">Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi</td><td>提供 Claude Code、Codex、OpenCode 及其他客户端的配置指南（<a href="https://docs.litellm.ai/docs/proxy/client_setup/overview">客户端配置</a>）</td><td>Claude Code 与 Codex 的插件，支持 macOS 与 Linux（<a href="https://docs.litellm.ai/docs/proxy/lens/coding-agents">编码智能体</a>）。仓库也提到 OpenCode（<a href="https://github.com/BerriAI/lens">BerriAI/lens</a>）</td></tr>
+    <tr><td>在线率</td><td class="us">Standard 提供 99.9% 月度在线率 SLA，并附服务补偿。</td><td>服务器由你们团队运行，有生产就绪、升级与健康检查指南（<a href="https://docs.litellm.ai/docs/proxy/deploy">部署</a>）。Enterprise 另有支持 SLA（<a href="https://docs.litellm.ai/docs/enterprise">LiteLLM Enterprise</a>）</td><td>Lens 与 ClickHouse 由你们团队运行（<a href="https://docs.litellm.ai/docs/proxy/lens/deployment/local">本地部署</a>）</td></tr>
+    <tr><td>价格</td><td class="us">免费档：每月 10,000 次请求。Standard：全团队每月 $500，含 10,000,000 次请求、托管与 SLA。token 不加价。见<a href="/docs-cn/context-mode/pricing">定价</a>。</td><td>MIT 许可下的开源软件，模型开销不加成（<a href="https://docs.litellm.ai/llms.txt">文档索引</a>、<a href="https://github.com/BerriAI/litellm/blob/main/LICENSE">LICENSE</a>）。Enterprise 是一枚许可证密钥，价格取决于部署规模（<a href="https://docs.litellm.ai/docs/enterprise">LiteLLM Enterprise</a>）</td><td>MIT 许可下的开源软件（<a href="https://github.com/BerriAI/lens/blob/main/LICENSE">LICENSE</a>）。分析模型与每项调查的月度开销上限由你选定，提供商费用另计（<a href="https://docs.litellm.ai/docs/proxy/lens/investigations">调查</a>）</td></tr>
   </tbody>
 </table></div>
 
-<h2 id="choose">Choose Context Mode when</h2>
+<h2 id="什么时候选-context-mode">什么时候选 Context Mode</h2>
 <ul>
-  <li><strong>You want nothing to operate.</strong> Your team runs no server, no database and no upgrade. <code>npx @context-mode/cli</code> signs a developer in and connects the agents. See the <a href="/docs-cn/context-mode/docs/quick-start">quick start</a>.</li>
-  <li><strong>You want the help during the run.</strong> In the same session, the agent reads less raw output, keeps its early details, and gets a refusal for a blocked command. Protect checks the command before it runs.</li>
-  <li><strong>You want one set of command rules for every developer.</strong> The admin sets the team Protect rules once. They apply to each member's Claude Code and Codex, on every machine.</li>
-  <li><strong>You want one price and an SLA.</strong> Standard is $500 a month for any number of members, with 10,000,000 requests in one pool. The SLA is 99.9% monthly uptime. The service credit is 10% of the month's fee below 99.9%, 25% below 99.0% and 50% below 95.0%. The admin claims it by email within 30 days.</li>
+  <li><strong>你们不想运维任何东西。</strong>团队不用跑服务器、不用管数据库、不用做升级。<code>npx @context-mode/cli</code> 为开发者登录并接好智能体。见<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>。</li>
+  <li><strong>你们要的是运行中的帮助。</strong>同一条会话里，智能体读的原始输出更少，前段细节不丢，被拦的命令会直接收到拒绝。保护在命令运行之前检查。</li>
+  <li><strong>你们要每位开发者共用一套命令规则。</strong>管理员把团队保护规则设置一次，就对每位成员的 Claude Code 与 Codex 生效，在任何机器上都一样。</li>
+  <li><strong>你们要一口价和一份 SLA。</strong>Standard 每月 $500，成员人数不限，10,000,000 次请求共用一个池。SLA 为 99.9% 月度在线率。低于 99.9% 按当月费用补偿 10%，低于 99.0% 补偿 25%，低于 95.0% 补偿 50%。管理员在 30 天内发邮件申领即可。</li>
 </ul>
 
-<h2 id="litellm">Use LiteLLM for</h2>
+<h2 id="什么时候用-litellm">什么时候用 LiteLLM</h2>
 <ul>
-  <li><strong>LiteLLM proxy.</strong> One endpoint on your own infrastructure for 100+ model providers, for your applications, with virtual keys, budgets and rate limits (<a href="https://docs.litellm.ai/docs/simple_proxy">LiteLLM AI Gateway</a>).</li>
-  <li><strong>LiteLLM Lens.</strong> A review of agent traces after the run: recurring problems with the traces behind them, and tests of candidate models on your traffic (<a href="https://docs.litellm.ai/docs/proxy/lens">LiteLLM Lens</a>, <a href="https://docs.litellm.ai/docs/proxy/lens/model-optimizations">model optimizations</a>).</li>
+  <li><strong>LiteLLM proxy。</strong>在你自己的基础设施上，用一个端点接入 100 多家模型提供商，服务于你的应用，并提供虚拟密钥、预算与速率限制（<a href="https://docs.litellm.ai/docs/simple_proxy">LiteLLM AI Gateway</a>）。</li>
+  <li><strong>LiteLLM Lens。</strong>运行结束之后复盘智能体追踪：反复出现的问题及其背后的追踪记录，并用你的真实流量测试候选模型（<a href="https://docs.litellm.ai/docs/proxy/lens">LiteLLM Lens</a>、<a href="https://docs.litellm.ai/docs/proxy/lens/model-optimizations">模型优化</a>）。</li>
 </ul>
-<p>Keep the LiteLLM proxy for your applications. Connect your coding agents to Context Mode.</p>
+<p>LiteLLM proxy 留给你的应用，编码智能体则接上 Context Mode。</p>
 
-<h2 id="sources">Sources</h2>
-<p>Each LiteLLM fact on this page comes from one of these pages. Our own numbers come from our <a href="/docs-cn/context-mode/docs/benchmarks">benchmarks</a> and our <a href="/docs-cn/context-mode/pricing">pricing</a>.</p>
+<h2 id="资料来源">资料来源</h2>
+<p>本页每一条关于 LiteLLM 的事实都出自下列页面之一。我们自己的数字来自<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>与<a href="/docs-cn/context-mode/pricing">定价</a>。</p>
 <ul>
-  <li>LiteLLM proxy: <a href="https://docs.litellm.ai/docs/simple_proxy">LiteLLM AI Gateway</a>, <a href="https://docs.litellm.ai/docs/proxy/docker_quick_start">quickstart</a>, <a href="https://docs.litellm.ai/docs/proxy/deploy">deploy</a>, <a href="https://docs.litellm.ai/docs/proxy/client_setup/overview">client setup</a>, <a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">tool permission guardrail</a>, <a href="https://docs.litellm.ai/docs/proxy/headroom">Headroom</a>, <a href="https://docs.litellm.ai/docs/proxy/memory">memory</a>, <a href="https://docs.litellm.ai/docs/enterprise">LiteLLM Enterprise</a>, <a href="https://docs.litellm.ai/llms.txt">docs index</a></li>
-  <li>LiteLLM Lens: <a href="https://docs.litellm.ai/docs/proxy/lens">LiteLLM Lens</a>, <a href="https://docs.litellm.ai/docs/proxy/lens/deployment/local">local deployment</a>, <a href="https://docs.litellm.ai/docs/proxy/lens/coding-agents">coding agents</a>, <a href="https://docs.litellm.ai/docs/proxy/lens/investigations">investigations</a>, <a href="https://docs.litellm.ai/docs/proxy/lens/model-optimizations">model optimizations</a></li>
-  <li>Repositories: <a href="https://github.com/BerriAI/litellm">BerriAI/litellm</a> and its <a href="https://github.com/BerriAI/litellm/blob/main/LICENSE">LICENSE</a>, <a href="https://github.com/BerriAI/lens">BerriAI/lens</a> and its <a href="https://github.com/BerriAI/lens/blob/main/LICENSE">LICENSE</a></li>
+  <li>LiteLLM proxy：<a href="https://docs.litellm.ai/docs/simple_proxy">LiteLLM AI Gateway</a>、<a href="https://docs.litellm.ai/docs/proxy/docker_quick_start">快速上手</a>、<a href="https://docs.litellm.ai/docs/proxy/deploy">部署</a>、<a href="https://docs.litellm.ai/docs/proxy/client_setup/overview">客户端配置</a>、<a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">工具权限防护栏</a>、<a href="https://docs.litellm.ai/docs/proxy/headroom">Headroom</a>、<a href="https://docs.litellm.ai/docs/proxy/memory">记忆</a>、<a href="https://docs.litellm.ai/docs/enterprise">LiteLLM Enterprise</a>、<a href="https://docs.litellm.ai/llms.txt">文档索引</a></li>
+  <li>LiteLLM Lens：<a href="https://docs.litellm.ai/docs/proxy/lens">LiteLLM Lens</a>、<a href="https://docs.litellm.ai/docs/proxy/lens/deployment/local">本地部署</a>、<a href="https://docs.litellm.ai/docs/proxy/lens/coding-agents">编码智能体</a>、<a href="https://docs.litellm.ai/docs/proxy/lens/investigations">调查</a>、<a href="https://docs.litellm.ai/docs/proxy/lens/model-optimizations">模型优化</a></li>
+  <li>仓库：<a href="https://github.com/BerriAI/litellm">BerriAI/litellm</a> 及其 <a href="https://github.com/BerriAI/litellm/blob/main/LICENSE">LICENSE</a>，<a href="https://github.com/BerriAI/lens">BerriAI/lens</a> 及其 <a href="https://github.com/BerriAI/lens/blob/main/LICENSE">LICENSE</a></li>
 </ul>
-<p>Retrieved 2026-11-25.</p>
+<p>页面取回于 2026-11-25。</p>
 
-<h2 id="next">Next step</h2>
-<p>Start Standard and invite your developers. Each developer connects with one command. See <a href="/docs-cn/context-mode/security">how we handle your data</a>. Compliance documents and the security questionnaire: on request, through <a href="https://cal.com/mksglu" data-cta-link="compare-litellm-contract">Talk to us</a>.</p>
+<h2 id="下一步">下一步</h2>
+<p>开通 Standard 并邀请你的开发者，每人一条命令即可接入。了解<a href="/docs-cn/context-mode/security">我们如何处理你的数据</a>。合规文件与安全问卷：可按需索取，通过<a href="https://cal.com/mksglu" data-cta-link="compare-litellm-contract">与我们聊聊</a>。</p>
 
 <div class="next">
-  <a class="btn btn-primary" href="https://console.contextmode.ai/app/billing?plan=standard" data-cta-link="compare-litellm-standard">Start Standard</a>
-  <a class="btn btn-ghost" href="https://console.contextmode.ai/login" data-cta="compare-litellm-free">Start free</a>
+  <a class="btn btn-primary" href="https://console.contextmode.ai/app/billing?plan=standard" data-cta-link="compare-litellm-standard">开通 Standard</a>
+  <a class="btn btn-ghost" href="https://console.contextmode.ai/login" data-cta="compare-litellm-free">免费开始</a>
 </div>
 </article></main>
 <footer>
