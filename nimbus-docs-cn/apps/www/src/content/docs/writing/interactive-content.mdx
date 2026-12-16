@@ -1,9 +1,10 @@
 ---
-title: 交互式内容
+title: 图示与交互内容
 description: 在一个接管繁琐生命周期的无头（headless）React 包装器之上，编写定制的交互式图示。
 aiGenerated: true
 sidebar:
-  order: 6
+  order: 5
+  label: 图示
 ---
 import { Tabs, TabItem } from "@/components/ui/tabs";
 import { PrimitivesDiagram } from "@/components/react/diagram-showcase/PrimitivesDiagram";
@@ -57,7 +58,7 @@ import { PingPongDemo } from "@/components/react/diagram-showcase/PingPongDemo";
 
 操作栏、标签组和播放/暂停控件都是**归你所有的视觉外壳**。它们通过注册表按需安装到 `src/components/react/diagram/`：
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="add diagram" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add diagram" />
 
 随意编辑、重塑样式或替换它们——hook 依然照常工作。从不编写交互卡片的站点不必付出任何代价：`react` 和 `react-dom` 是可选的对等依赖（peer dependencies），只有在你 import `nimbus-docs/react` 时才会加载。
 

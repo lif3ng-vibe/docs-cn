@@ -1,17 +1,18 @@
 ---
 title: 注册表
-description: nimbus-docs add 从这里找到可安装的组件、工具函数和特性。
+description: nimbus-docs add 从这里找到可安装的组件、工具函数、特性和内容来源。
 sidebar:
-  order: 3
+  order: 0.5
 ---
 
-注册表（registry）是 `nimbus-docs add` 读取的来源。条目共三类——组件和工具函数以文件形式复制；特性把一份配方交接给编码智能体。
+注册表（registry）是 `nimbus-docs add` 读取的来源。条目共四类：组件和工具函数以文件形式复制；特性和内容来源把一份指南交接给编码智能体。
 
-## 三种类型
+## 四种类型
 
 - **`registry:ui`**——UI 组件。复制到 `src/components/ui/<slug>/`。例如 Badge、Card、Steps。
 - **`registry:lib`**——独立工具函数。复制到指定路径。例如 `cn` → `src/lib/cn.ts`。
 - **`registry:feature`**——交接给智能体的配方。什么都不复制；CLI 打印出 Markdown，由智能体阅读、按你的项目调整后应用。例如 404-page。
+- **`registry:source`**——内容来源，用 `nimbus-docs add source <name>` 添加。它是给智能体的一份指南，由智能体把来源所需的代码写进你的站点。例如 `github`、`notion`。
 
 ## 条目的构成
 
@@ -24,7 +25,7 @@ badge: {
 },
 ```
 
-- **`type`**——`registry:ui`、`registry:lib` 或 `registry:feature`。
+- **`type`**——`registry:ui`、`registry:lib`、`registry:feature` 或 `registry:source`。
 - **`registryDependencies`**——CLI 必须先安装的其他 slug。会递归遍历。
 - **`dependencies`**——写入 `package.json` 的 npm 包。
 
@@ -55,7 +56,21 @@ accordion
 - `component-showcase`——`/components` 组件网格和每个组件的详情页，展示你的 UI。
 - `new-collection`——一条非版本用途的内容树：博客、API 或术语表。
 - `api-reference`——把 OpenAPI 规范挂载为自动生成的参考页，附带备用 Markdown 版本，由自有的 `api-layout` / `api-sidebar` / `api-field-row` / `api-code-rail` 组件负责样式。
+- `try-it`——让读者从 API 参考页直接或经站点代理发送请求，由自有的 `api-try-it` 面板承载。
 - `new-version`——端到端接入一个新文档版本，附带切换器。
+- `migrate`——把既有文档站迁到一个全新的 Nimbus 站点，保留所有 URL：页面、frontmatter、导航、组件、片段、OpenAPI 参考和重定向，并附一份未迁内容的报告。
+
+其他人维护的配方见[社区配方展示](/community-recipes/showcase)。
+
+## 内容来源
+
+来源（source）从 `src/content` 之外的地方构建站点的一部分。添加命令：`npx @cloudflare/nimbus-docs add source <name|url>`：
+
+- `git`（别名 `github`、`gitlab`、`bitbucket`）——来自另一个 git 仓库的页面，构建时检出。
+- `notion`——来自 Notion 数据库的页面；智能体按指南写出 `src/loaders/notion.ts`。
+- URL——为其他任意提供商编写 loader 的指南，从其文档出发。
+
+参见[来自其他来源的内容](/content-sources/git)。
 
 ## 内容配方
 

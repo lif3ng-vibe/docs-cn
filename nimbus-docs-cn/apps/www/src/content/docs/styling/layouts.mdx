@@ -3,7 +3,7 @@ title: 布局
 description: Nimbus 提供的页面外壳，以及如何按页面或全站关闭各个栏位。
 aiGenerated: true
 sidebar:
-  order: 2
+  order: 4
 ---
 
 布局是 `src/layouts/` 下归你所有的 `.astro` 文件。由脚手架工具（scaffolder）写入，之后由你自由编辑。
@@ -12,9 +12,25 @@ sidebar:
 
 - **`BaseLayout`**——最外层外壳：`<html>`、`<head>`、主题初始化、字体预加载、元数据。所有内容都在它里面渲染。
 - **`DocsLayout`**——文档页形态：侧边栏、内容栏、目录（TOC）、面包屑、上一页/下一页。内容页的默认布局。
-- **`ShowcaseLayout`**——组件展示页形态，供 `/components` 集合使用。
 
 这些文件归你所有，想去掉某块界面元素，直接从布局中删掉即可——把 `<Pagination />` 从 `DocsLayout` 中移除，它就在全站消失了。
+
+### 用在你自己的页面上
+
+`src/pages/` 下的页面只需一个标题就能使用 `DocsLayout`。它会得到页头与内容栏；侧边栏、目录、面包屑和上一页/下一页在你传入之前都不存在：
+
+```astro title="src/pages/status.astro"
+---
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import { getSidebar } from "@cloudflare/nimbus-docs/runtime";
+---
+
+<DocsLayout title="Status" sidebar={await getSidebar("/status")}>
+  <p>All systems normal.</p>
+</DocsLayout>
+```
+
+传 `sidebar` 即获得文档侧边栏——用 `getSidebar` 加上不带站点 base 的页面路径；或者用你自己的内容填充 `sidebar` 插槽，比如 [API 侧边栏](/styling/package-api/#在你的页面上显示-api-侧边栏)。
 
 ## 页面级开关
 
@@ -42,8 +58,8 @@ mode: custom
 Nimbus 配置中的 `features` 块可以在全站范围关闭某个栏位。合并逻辑为 AND——只有全站开关与页面级字段都允许时，栏位才会渲染：
 
 ```ts title="astro.config.ts"
-nimbus({
-  /* … */
+const nimbusConfig = defineNimbusConfig({
+  // …
   features: {
     sidebar: true,
     tableOfContents: false,   // no TOC on any page
@@ -52,3 +68,36 @@ nimbus({
 ```
 
 页面级无法通过选择加入来覆盖全站的 `false`：全站关闭的栏位会一直关闭。
+
+## 键盘快捷键
+
+所有快捷键集中在一个文件里：`src/lib/shortcuts.ts`。在那里改键，或把它设为 `false` 来连同提示一起移除：
+
+```ts title="src/lib/shortcuts.ts"
+export const shortcuts = {
+  search: "Mod+K", // ⌘K on macOS, Ctrl K elsewhere
+  filterSidebar: "/",
+  previousPage: "[",
+  nextPage: "]",
+} satisfies Shortcuts;
+```
+
+键可以是单个字符（如 `"/"` 或 `"?"`），也可以是组合键（如 `"Mod+K"` 或 `"Shift+Alt+P"`）。读者在输入框里打字时任何键都不会触发——组合键除外。
+
+单个键（不带 Ctrl、⌘ 或 Alt）之所以能在页面任意位置生效，前提是读者随时能关掉它们——这是无障碍指南的要求。搜索对话框里的"单键快捷键"开关就是做这个的；搜索关闭时该开关在页头。
+
+没有这个开关的页面会把 `[` 和 `]` 限定在上一页/下一页栏（获得焦点时），并让 `/` 不绑定任何动作。对话框打开时单键同样会等待。
+
+想添加自己的快捷键，先在 `src/lib/shortcuts.ts` 里命名，再用 `@cloudflare/nimbus-docs/client` 的 `onShortcut` 绑定。把它的提示标记为 `data-nb-shortcut-hint`、控件标记为 `data-nb-shortcut-for`，然后调用 `syncShortcutHints`：提示会按读者平台惯用的写法显示按键，并与其他单键一起随开关隐藏。
+
+```ts title="src/components/help.client.ts"
+import { mount, onShortcut, syncShortcutHints } from "@cloudflare/nimbus-docs/client";
+import { shortcuts } from "@/lib/shortcuts";
+
+// <button data-help data-nb-shortcut-for="?">Help <kbd data-nb-shortcut-hint="?">?</kbd></button>
+mount("[data-help]", (button) => {
+  syncShortcutHints(button);
+  return onShortcut(shortcuts.help, () => button.click());
+});
+```
+

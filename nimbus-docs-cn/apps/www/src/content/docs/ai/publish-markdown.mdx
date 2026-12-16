@@ -1,21 +1,61 @@
 ---
-title: Markdown 与 llms.txt 端点
-description: 添加 Markdown/MDX 替代版本、llms.txt 索引与 llms-full.txt。
+title: Markdown 与 llms.txt
+description: 每一页的 Markdown 版本、每个站点都会发布的 llms.txt 索引与 llms-full.txt，以及它们背后的路由。
 aiGenerated: true
 sidebar:
-  order: 2
+  order: 1
 ---
 
-添加五个端点，分别提供 Markdown/MDX 替代版本、站点级与栏目级 `llms.txt` 索引以及 `llms-full.txt`。前提是 `astro.config.ts` 中已接入 Nimbus 集成。
+每个 Nimbus 站点都会为智能体和其他工具发布一份自身的纯文本副本。新建站点已经自带这些路由。
 
-## 1. 添加页面替代版本
+## 每个站点都会发布什么
+
+| 路径 | 它是什么 |
+| --- | --- |
+| `/<slug>/index.md` | 页面的干净 Markdown 版本，组件已转为文本。链接指向它的 `.mdx` 源码。 |
+| `/<slug>/index.mdx` | 页面的撰写源码，含 import、JSX 与指令。API 页面不发布此版本。 |
+| `/llms.txt` | 当前文档的索引：顶级页面，以及指向每个栏目索引的链接。 |
+| `/<section>/llms.txt` | 每个顶级分组与集合的索引，以及其下每个文件夹的索引，从父级链接可达。API 操作会像侧边栏那样列在其资源或标签的索引里；docs 文件夹照旧算作栏目。 |
+| `/llms-full.txt` | 全部当前页面汇成的一份 Markdown 文档。超过 25 MiB 时，它会变成一个索引，指向每个栏目各自的 `llms-full.txt`。 |
+| `/<version>/llms.txt` | 每个旧文档版本的索引；站点索引不包含它们。 |
+
+Markdown 版本里的链接是绝对地址（`/writing/openapi` 变为 `https://docs.example.com/writing/openapi`），这样智能体把文件带到站点之外阅读时链接依然有效。`/llms.txt` 会以 `> ` 引用站点的 `description` 作为摘要，各栏目的 `llms.txt` 则引用其索引页面的 `description`。
+
+在带版本的站点上，每个 Markdown 版本的 frontmatter 都有 `version:` 键，智能体由此可以固定某个版本。每个页面的 head 还带有 JSON-LD 结构化数据。`draft: true` 或 `noindex: true` 的页面不会进入索引；完整规则参见[面向智能体的文档](/ai/docs-for-agents#页面如何被索引)。
+
+## 添加自己的 frontmatter 字段
+
+每页的 Markdown 版本带有 `title`、`description`、`image`，以及（如果该页面有）`version`。想添加其他字段，先在 `schemaFields` 里声明，再在 `markdownFields` 里点名：
+
+```ts title="src/content.config.ts"
+changelog: defineCollection(
+  docsCollection({
+    base: "changelog",
+    schemaFields: {
+      date: z.coerce.date(),
+      tags: z.array(z.string()).default([]),
+    },
+    markdownFields: ["date", "tags"],
+  }),
+),
+```
+
+这些字段沿用 Nimbus 自己的键名，按你列出的顺序写入 `index.md` 和 `index.mdx`。取值可以是字符串、数字、布尔值、日期或它们的数组；页面留空的字段不会写出。
+
+UTC 午夜的日期写成 `2026-07-02`，其余时间以带 `Z` 的完整形式写出。写日期要么不带时间，要么带偏移量（`2026-07-02T09:30:00+02:00`）：不带偏移量的时间会按构建机器的时区解读。
+
+## 在旧站点上补加这些路由
+
+在这些路由发布之前创建的站点，需要补加五个端点。前提是 `astro.config.ts` 中已接入 Nimbus 集成。
+
+
+### 1. 添加页面替代版本
 
 创建干净的 Markdown 版本：
 
 ```ts title="src/pages/[...slug]/index.md.ts"
 import { markdownRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
 
-export const prerender = true;
 export const { GET, getStaticPaths } = markdownRoute();
 ```
 
@@ -24,52 +64,64 @@ export const { GET, getStaticPaths } = markdownRoute();
 ```ts title="src/pages/[...slug]/index.mdx.ts"
 import { markdownSourceRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
 
-export const prerender = true;
 export const { GET, getStaticPaths } = markdownSourceRoute();
 ```
 
-这两个路由服务所有集合，包括文档版本、位于 `/blog` 的博客和 API 参考。API 页面有 `.md` 版本但没有 `.mdx` 源码。隐藏版本中的页面两者皆无。以后新增的集合不需要新建路由文件。想自定义部分或全部页面的输出，参见[覆盖默认行为](/ai/override-markdown)。
+这两个路由服务所有集合，包括文档版本、位于 `/blog` 的博客和 API 参考。API 页面有 `.md` 版本但没有 `.mdx` 源码。隐藏版本中的页面两者皆无。以后新增的集合不需要新建路由文件。想自定义部分或全部页面的输出，参见[覆盖生成的 Markdown](/ai/override-markdown)。
 
-两个路由都必须保持预渲染。任何一个改为按请求渲染，构建都会失败。
+静态站点上这些路由会提前构建。配置了[`渲染策略`](/reference/rendering)时，页面的 Markdown 自动跟随其集合的渲染模式：按请求渲染的集合由这几条路由按请求提供 Markdown 与 MDX 版本，预渲染的集合保持静态文件。改动策略后运行 `nimbus-docs check --fix`，把每条路由的模式写回文件。
 
-## 2. 添加站点索引
+### 2. 添加站点索引
 
 创建全站发现索引：
 
 ```ts title="src/pages/llms.txt.ts"
 import { llmsRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
 
-export const prerender = true;
 export const { GET } = llmsRoute();
 ```
 
-## 3. 添加 llms-full.txt
+### 3. 添加 llms-full.txt
 
 创建包含全部可发现文档的文件：
 
 ```ts title="src/pages/llms-full.txt.ts"
 import { llmsFullRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
 
-export const prerender = true;
 export const { GET } = llmsFullRoute();
 ```
 
-## 4. 添加栏目索引
+这个文件是可选的。没有它，Nimbus 不会构建 `llms-full.txt`，`llms.txt` 也不会链接它。
 
-为 `/writing/llms.txt` 这类路径创建路由：
+当文档会超过 25 MiB（Cloudflare 的单文件上限）时，`/llms-full.txt` 会变成一个索引，指向每个栏目各自的 `llms-full.txt`（如 `/reference/llms-full.txt`）。这些文件由 Nimbus 在这条路由旁边自带的另一条路由提供，你无需添加任何东西。包装这条路由的 `GET` 不会改变栏目文件。
 
-```ts title="src/pages/[section]/llms.txt.ts"
+- 未超限的栏目完整容纳自己的页面，与 `llms-full.txt` 相同。索引中会给出它的大小。
+- 超限的栏目自身变成索引：链接各子文件夹的文件（再次拆分处标记 "split further"），并链接它自己每个页面的 Markdown。没有子文件夹却超限的文件夹，就是一份指向其页面链接的列表，标记 "links to its pages"。
+- 站点顶层的页面由 `/llms-full.txt` 链接，而不是被并进其中。
+
+构建日志会列出它写了哪些文件。在 Cloudflare 上（适配器或 `wrangler` 文件），构建会对任何超过 25 MiB 的智能体文件发出警告——包括单个页面的 Markdown——因为那个文件会部署失败。服务器构建还会暂存 `_nimbus/agent-endpoint-assets/manifest.json`（全部智能体文件的清单），并在请求时读取它而不是打包进 Worker；如果这个文件本身会超限，构建直接失败。
+
+### 4. 添加栏目索引
+
+为 `/writing/llms.txt`、`/reference/functions/llms.txt` 这类路径创建路由：
+
+```ts title="src/pages/[...section]/llms.txt.ts"
 import { llmsSectionRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
 
-export const prerender = true;
 export const { GET, getStaticPaths } = llmsSectionRoute();
 ```
 
+每个栏目索引先列出自己文件夹里的页面，再在 "Sections" 下链接每个子文件夹的 `llms.txt`，让智能体一层一层下探。只含一个 `index.mdx` 的文件夹算作父级的一个页面。
+
+栏目的命名依次取其索引页面的 `sidebar.group.label`、标题、文件夹名。
+
 遇到未知栏目时，各 `GET` 返回 `404`。若按请求渲染，索引读取失败时会返回不带细节的 `500`，并记录错误日志。想改变路由的输出，参见[覆盖默认行为](/ai/override-markdown#覆盖-llmstxt-索引)。
 
-`llms.txt` 端点请保持预渲染，除非你刻意要让它们按请求渲染。`agent-endpoints` 辅助函数两种模式都支持，且要求已接入 Nimbus Astro 集成。凡是没有任何预渲染路由生成的 Markdown 版本或 `llms.txt` 索引，构建都会发出警告并指出负责该输出的路由；对刻意按请求渲染的路由，忽略该警告即可。
+`llms.txt` 端点同样跟随渲染策略：站点索引与 `llms-full.txt` 用 `rendering.default`，栏目索引用其集合的模式。
 
-## 验证
+预渲染集合的 Markdown 或 `llms.txt` 缺少路由时，构建会发出警告，并指出应添加的路由。
+
+### 验证
 
 运行生产构建，然后启动 Astro 的生产预览：
 
@@ -78,17 +130,37 @@ pnpm build
 pnpm preview
 ```
 
-另开一个终端，把 `get-started` 和 `writing` 换成项目中实际存在的路由。如果 Astro 配置了部署 base，给每个路径加上该前缀：
+另开一个终端，把 `guides/install` 和 `writing` 换成项目中实际存在的路由。如果 Astro 配置了部署 base，给每个路径加上该前缀：
 
 ```sh
-curl --fail http://localhost:4321/get-started/index.md
-curl --fail http://localhost:4321/get-started/index.mdx
+curl --fail http://localhost:4321/guides/install/index.md
+curl --fail http://localhost:4321/guides/install/index.mdx
 curl --fail http://localhost:4321/llms.txt
 curl --fail http://localhost:4321/llms-full.txt
 curl --fail http://localhost:4321/writing/llms.txt
 ```
 
-每条命令都必须成功返回内容。出现 `404` 说明对应的路由文件缺失。如果构建报告某个集合未准备就绪，按[其他集合](/writing/pages-and-routing#other-collections)所述，用 `withNimbusMarkdown()` 包装其 Markdown 加载器。如果某个栏目索引不存在，确认该栏目拥有可发现的页面，并且出现在 `/llms.txt` 中。
+每条命令都应以成功状态返回内容。出现 `404` 说明路由文件缺失，或该集合不是页面集合；用 [`withNimbusMarkdown()`](/writing/collections#添加一个集合)包装自定义加载器。
+
+如果某个栏目索引缺失，确认该栏目拥有可发现的页面，并且出现在 `/llms.txt` 中。
+
+## 按需裁剪要发布的输出
+
+这些路由文件决定站点为智能体发布什么。每一种输出面只在你自己的路由服务它的地方存在；没有路由的输出面，Nimbus 不会为其生成、链接或协商任何东西：
+
+| 删除 | 随之停止的输出 |
+|---|---|
+| `src/pages/[...slug]/index.md.ts` | 页面 Markdown：不再构建 `index.md` 文件，`llms.txt` 直接链接页面本身，页面不再带 `<link rel="alternate" type="text/markdown">`，页面 URL 收到 `Accept: text/markdown` 时返回其 HTML。宿主如何处理这个头是宿主自己的事。 |
+| `src/pages/[...slug]/index.mdx.ts` | `.mdx` 源码版本，以及每页 Markdown 末尾的 `Source:` 行。 |
+| `src/pages/llms.txt.ts` | 站点索引，以及每页 Markdown 顶部的 "Documentation Index" 注记。 |
+| `src/pages/[...section]/llms.txt.ts` | 各栏目索引。 |
+| `src/pages/llms-full.txt.ts` | 全量文档。 |
+
+只服务站点一部分的 Markdown 路由（如 `src/pages/changelog/[...slug]/index.md.ts`）只为它匹配的页面发布 Markdown，其余页面什么都没有。配置 `agents: { mcp: true }` 时，MCP 服务器无论路由是否发布都会读取每页的 Markdown；此时 `get_page` 不再返回 `markdownUrl`，而是用 `offset` 分页返回长内容。
+
+路由只在 Nimbus 记录的形态下才算数：端点的最后一段必须是静态文件名，即 `[...slug]/index.md.ts`，而不是 `[...slug].md.ts`。路由文件若以其他形态调用这些工厂函数，将发布不出任何东西，而 Astro 可能仍把请求提前发给它。构建与 `nimbus-docs check` 会点名这样的文件（`nimbus/agent-route-shape`）以及应把调用移去的目标文件。处于这种形态的预渲染 Markdown 或源码路由会让构建直接报错。
+
+构建日志会说明各路由服务哪些输出面、Markdown 路由覆盖了多少页面（`Page Markdown: served for 12 of 340 pages`）；`nimbus-docs check` 以 `nimbus/agent-surfaces` 报告这些输出面。
 
 ## 直接渲染
 
@@ -97,5 +169,6 @@ curl --fail http://localhost:4321/writing/llms.txt
 ## 后续步骤
 
 - [了解面向智能体的文档](/ai/docs-for-agents)
-- [自定义生成的 Markdown](/configuration#customize-generated-markdown)
-- [配置自定义内容加载器](/writing/pages-and-routing#other-collections)
+- [覆盖生成的 Markdown](/ai/override-markdown)
+- [自定义生成的 Markdown](/reference/configuration#customize-generated-markdown)
+- [配置自定义内容加载器](/writing/collections#添加一个集合)

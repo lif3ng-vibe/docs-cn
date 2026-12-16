@@ -8,22 +8,6 @@ sidebar:
 
 内容用 Markdown（`.md`）或 MDX（`.mdx`）编写。MDX 让你把组件直接写进正文——卡片、标签页、步骤、Aside，以及你自己构建的任何组件。
 
-## 部署 base 下的链接
-
-站内链接写成不带 Astro 部署 base 的逻辑根路径。如果站点以 `base: "/docs"` 部署，应写作 `[Installation](/installation)`，而不是 `[Installation](/docs/installation)`。Nimbus 会在构建时补上 `/docs`。
-
-这条规则适用于 Markdown 链接、引用式链接定义（reference definitions）、原生 `<a href>` 属性，以及组件里静态的 `href` 字符串。相对链接、外部 URL、片段、查询串、代码与动态 JSX 表达式一律保持原样。
-
-如果链接是在组件或路由代码里计算出来的，请从 `@cloudflare/nimbus-docs/runtime` import `withBase` 并应用一次：
-
-```ts
-import { withBase } from "@cloudflare/nimbus-docs/runtime";
-
-const href = withBase("/installation", import.meta.env.BASE_URL);
-```
-
-不要把已经带 base 的路径传给 `withBase`；在 `/docs` base 下，`withBase("/docs/installation", "/docs")` 会（有意地）产出 `/docs/docs/installation`。
-
 ## 组件注册表
 
 列在 `src/components.ts` 里的组件，在每个 MDX 文件中都**无需 import** 即可使用：
@@ -114,9 +98,7 @@ This fenced example stays code.
 <Aside title="Use <T>">Body content.</Aside>
 ```
 
-Aside 组件无需任何更新。
-
-Sätteri 解析指令及其内容；Nimbus 把可识别的指令节点映射到 Aside。正文缩进不会被改写。代码示例、frontmatter、表达式和 JSX 属性依然受保护。既有的"起始行带正文"写法为兼容起见仍会保留。
+Sätteri 解析指令及其内容；Nimbus 把可识别的指令节点映射到 Aside。正文缩进不会被改写。代码示例、frontmatter、表达式和 JSX 属性依然受保护。
 
 嵌套与围栏闭合遵循 Sätteri 的原生语法。嵌套提示块时，外层使用更长的围栏：
 
@@ -130,9 +112,50 @@ Inner content.
 ::::
 ```
 
-未知的指令默认保持字面原样。如果你的 Sätteri 处理器显式启用了原生指令，无法识别的节点仍然可供你自己的 AST 插件处理。包含独立回车符（CR）的文件同样保持字面原样，因为已安装的原生指令解析器对这类行尾的处理不稳定；LF 和 CRLF 均受支持。
+未知的指令默认保持字面原样。如果你的 Sätteri 处理器显式启用了原生指令，无法识别的节点仍然可供你自己的 AST 插件处理。含独立回车符（CR）的文件同样保持字面原样；请使用 LF 或 CRLF 行尾。
 
 该功能依赖 Nimbus 原生的 Sätteri MDX 管线。兼容的显式 Sätteri 处理器同样受支持。若使用 unified 或其他自定义处理器，请设置 `admonitions: false`，并继续沿用该处理器的提示块实现。`.md` 文件、raw import 以及 `admonitions.contentDirs` 之外的文件不受影响。需要按文件跳过时，使用 `admonitions.skip`。
+
+## 标题 id 与数学公式
+
+用 `markdown.features` 开启额外的 Markdown 语法。新建站点默认开启标题 id。要用数学公式，添加 `math()` 插件并设 `math: true`：
+
+```ts title="astro.config.ts"
+import { math, tableScroll } from "@cloudflare/nimbus-docs/markdown";
+
+nimbus(config, {
+  markdown: {
+    hastPlugins: [tableScroll(), math()],
+    features: { headingAttributes: true, math: true },
+  },
+});
+```
+
+开启 `headingAttributes` 后，`## Install the CLI {#install}` 会得到 id `install`，这样指向 `#install` 的链接在标题文字变化后仍然有效。
+
+以其他 `{…}` 文本结尾的标题（如 `## GET /accounts/{account_id}`）也会被当成属性解析；如果你的标题常这样结尾，请保持该功能关闭。
+
+页面、生成的 Markdown、可复用片段和 `nimbus-docs lint` 都以同一套特性读取 Markdown。
+
+### 数学公式
+
+启用 `features.math` 与 `math()` 插件后，可以用 TeX 写公式。公式默认关闭，因此不使用它的站点上，正文里的 `$` 永远不会被误读：
+
+```md
+The energy is $E = mc^2$.
+
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+```
+
+` ```math ` 围栏与 `$$` 等效。公式在构建期间排版为 MathML——当前所有浏览器都能原生渲染，页面无需加载数学相关的 JavaScript。每个公式都会在页面中携带其 TeX 源码供工具使用，页面的 Markdown 版本则为智能体保留 `$…$` 源码。
+
+- **价格与 shell 变量。** 单个 `$` 就会开启行内公式，所以"costs $5 and $10"或正文里的 `$HOME` 可能变成公式。如果你的文档里有这类内容，使用 `math: { singleDollarTextMath: false }`，行内公式写作 `$$x^2$$`。
+- **宏。** 用 `math({ macros: { "\\R": "\\mathbb{R}" } })` 给所有公式提供同一组快捷命令。
+- **公式编号。** `\begin{equation}` 给公式编号，`\label{eq:name}` 配合 `\eqref{eq:name}` 引用它。
+- **错误处理。** 无法排版的公式会以源码形式显示并加以标记，构建会带文件与行号发出警告。
+- **自带渲染器。** 移除 `math()`。此时公式以 `<code class="language-math">` 元素进入页面，带 `math-inline` 或 `math-display`。如果你改为在自己的插件或处理器里调用 `math()`，请在布局中加一行 `import "@cloudflare/nimbus-docs/styles/math.css"`，公式才能获得字体与间距。
 
 ## 扩展 Markdown
 
@@ -145,3 +168,49 @@ nimbus(config, {
   markdown: { hastPlugins: [externalLinks()] },
 });
 ```
+
+用同一入口的 `HastPluginDefinition` 为自己的插件标注类型：
+
+```ts
+import type { HastPluginDefinition } from "@cloudflare/nimbus-docs/markdown";
+
+export function mermaidFence(): HastPluginDefinition {
+  // …
+}
+```
+
+传给 `mdx()` 的 remark 和 rehype 插件会静默失效，因为 Nimbus 用 Sätteri 而不是 unified 解析 Markdown。请改用 `markdown.mdastPlugins` 和 `markdown.hastPlugins`。
+
+如果有无法替换的 unified 插件，可以把 `markdown.processor` 设为一个 unified 处理器，并关闭依赖 Sätteri 的功能（如提示块）。
+
+## 部署 base 下的链接
+
+站内链接写成不带 Astro 部署 base 的逻辑根路径。如果站点以 `base: "/docs"` 部署，应写作 `[Install](/guides/install)`，而不是 `[Install](/docs/guides/install)`。Nimbus 会在构建时补上 `/docs`。
+
+这条规则适用于 Markdown 链接、引用式链接定义（reference definitions）、原生 `<a href>` 属性，以及组件里静态的 `href` 字符串。相对链接、外部 URL、片段、查询串、代码与动态 JSX 表达式一律保持原样。
+
+如果链接是在组件或路由代码里计算出来的，请从 `@cloudflare/nimbus-docs/runtime` import `withBase` 并应用一次：
+
+```ts
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
+
+const href = withBase("/quickstart", import.meta.env.BASE_URL);
+```
+
+不要把已经带 base 的路径传给 `withBase`；在 `/docs` base 下，`withBase("/docs/guides/install", "/docs")` 会（有意地）产出 `/docs/docs/guides/install`。
+
+## 部署 base 下的图片
+
+优先使用相对图片路径（`./architecture.png`）或 `src/assets` 里的文件。Astro 会优化它们，而且在任何 base 下都能正常工作。
+
+`public/` 里的文件在 base 之下被服务，图片遵循的是 Astro 的规则而非上面的链接规则：Nimbus 会给引用式定义（reference definitions）补 base，但不会给行内图片补。在 `base: "/docs"` 与 `public/architecture.png` 的条件下：
+
+```md
+![Architecture](/docs/architecture.png)
+
+![Architecture][arch]
+
+[arch]: /architecture.png
+```
+
+行内图片和 `<img src>` 要写上 base，引用式定义则不要写。`nimbus-docs lint` 会以 `nimbus/image-ref` 报告这两种错误；当文件确实在 `public/` 里时，`nimbus-docs lint --fix` 能修复行内图片与引用式定义。

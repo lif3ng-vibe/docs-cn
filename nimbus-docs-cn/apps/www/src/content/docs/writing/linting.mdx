@@ -1,9 +1,10 @@
 ---
-title: Lint 检查
-description: 用 nimbus-docs lint 捕捉内容质量问题——输出面向人类，JSON 面向智能体，还支持自动修复。
+title: 文档 lint 检查
+description: 用 nimbus-docs lint 捕捉内容错误——输出面向人类，JSON 面向智能体，还支持自动修复。
 aiGenerated: true
 sidebar:
   order: 7
+  label: Lint 检查
 ---
 
 内容质量滑坡的文档站会拖累它自己的产品。Nimbus 对待内容质量的方式，就像代码 linter 对待源代码——一组按需运行的规则。
@@ -16,18 +17,14 @@ sidebar:
 
 ## 运行
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="dlx" args="lint" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="lint" />
 
-标志（flag）——与 `lint` 搭配使用：
+它会遍历 `src/content/`，运行你启用的每条内容规则，只要有任何 `error` 级别的发现残留，就以非零码退出。它的标志（如 `--fix` 与 `--format=json`）见 [CLI](/cli#nimbus-docs-lint)。
 
-| 标志 | 作用 |
-|---|---|
-| `--format=json` | 智能体可读的诊断输出 |
-| `--rule=nimbus/single-h1` | 只运行一条规则 |
-| `--fix` | 就地应用自动修复 |
-| `--quiet` | 只报错误 |
+Lint 读取 `.mdx` 文件，并会说明有多少 `.md` 页面因此未覆盖。它也会读取从其他文件夹加载的集合，例如[内容来源](/content-sources/git)：
 
-它会遍历 `src/content/`，运行你启用的每条内容规则，只要有任何 `error` 级别的发现残留，就以非零码退出。
+- 来源中的问题会按它在来源仓库里的路径报告，如 `sdk: docs/guides/intro.mdx:12`。`--fix` 不会改动来源。
+- 磁盘上没有文件的集合（如一个 Notion 数据库）会被点名"未检查"。
 
 ## 配置严重级别
 
@@ -47,6 +44,70 @@ nimbus(config, {
 
 集合级的 `rules` 与顶层配置做浅合并。内容规则**默认全部关闭**——完全省略 `rules` 则一条都不运行；需要按条启用。
 
+## 检查链接
+
+`nimbus/internal-link` 报告那些无法到达站点实际服务 URL 的内部链接。核对依据是 `.nimbus/routes.json`——`astro build` 在构建结束时写出。该文件列出构建产出的每个页面和其他文件，如 `/llms.txt`、feed、`.md` 替代版本，以及来自 `public/` 的文件。按请求渲染的页面也在其中。
+
+先跑 `astro build` 再跑 `nimbus-docs lint`。如果 `.nimbus/routes.json` 缺失、无效或来自其他 Nimbus 版本，lint 会对它报一个错误并以 `1` 退出——无论该规则配置的严重级别是什么。
+
+每次构建开始时都会删除上一个文件，所以 lint 绝不会信任失败构建之后的残留。若文件删不掉或改不动，构建会一直失败，直到你修好它的权限。
+
+链接写成不带 Astro `base` 的形式。页面渲染时 Nimbus 会补上 base，所以在 `base: "/docs"` 下，链接 `[Guide](/guide)` 前往 `/docs/guide`。写成 `[Guide](/docs/guide)` 会渲染为 `/docs/docs/guide`，lint 会报告它并给出应使用的路径。规则 `ignore` 选项里的模式同样不带 base 地书写。
+
+图片是例外：base 之下的行内图片要写上 base，漏写的会被 `nimbus/image-ref` 报告。参见[部署 base 下的图片](/writing/markdown-and-mdx/#部署-base-下的图片)。它的 `ignore` 模式照旧不带 base 地书写，与链接一致。
+
+由在 Nimbus 之后才完成的集成写出的文件不在清单里。把它们加进 `ignore`。
+
+### 重定向
+
+经过正常工作的重定向的链接算通过。Lint 会跟随重定向，只有当重定向最终落到不存在的页面、形成循环或超过 20 跳时才判为断链。临时重定向（`302`、`303`、`307`）同样会被跟随。
+
+Lint 按你的平台的方式匹配重定向。项目里有 `netlify.toml` 时用 Netlify 的规则，否则用 Cloudflare 的：
+
+| | Cloudflare | Netlify |
+|---|---|---|
+| 不带状态码的行 | `302` | `301` |
+| 尾斜杠 | 属于来源的一部分：`/old` 不匹配 `/old/` 的规则。lint 会说明哪种写法能匹配。 | 忽略：`/old` 与 `/old/` 匹配同一规则。 |
+| 来源处存在同名文件 | 重定向仍然生效。 | 只有带 `!` 强制的规则生效。 |
+
+两者之上，查询串都会透传给未自带查询串的目标，且 `/guide /guide/ 301` 是一条重定向而非循环。
+
+Nimbus 从构建的 `_redirects` 文件和 Astro 的 `redirects` 配置读取重定向，无需任何设置。如果你的部署从别的名字的文件读取重定向（比如由某个 Worker 加载），把 Nimbus 指向它。文件使用 `_redirects` 语法：
+
+```ts title="astro.config.ts"
+nimbus(config, { redirectsFile: "public/__redirects" });
+```
+
+想找出经过永久重定向（`301`、`308`）的链接，启用 `nimbus/redirected-link`。它会逐个报告，并给出应改用的 URL（不带 `base` 书写）。目标在 `base` 之外时，会建议一个基于你 `site` 的完整 URL。它借用 `nimbus/internal-link` 的 `ignore` 判断目标是否有效；无效时保持沉默。
+
+### 由另一套系统服务的路径
+
+你域名上的某些路径可能不是由这次构建服务的，比如单独部署的 API 参考。构建看不见它们，把它们加进 `ignore`：
+
+```ts title="astro.config.ts"
+rules: {
+  "nimbus/internal-link": ["error", { ignore: ["/api/**"] }],
+},
+```
+
+Lint 不检查这些路径下的链接。想在那儿找死链，用链接检查工具检查你已部署的站点。
+
+### 让 CI 以链接为门槛
+
+在同一个 job 里跑构建与 lint：
+
+```sh
+astro build
+nimbus-docs lint
+```
+
+想在单独的 job 里 lint，把构建 job 的整个 `.nimbus/` 目录作为 artifact 传过去。Lint 还需要 `.nimbus/lint.json`——里面是你的 `rules`。
+
+
+`nimbus-docs check` 不做构建。早前的构建留下 `.nimbus/routes.json` 时它也会据此检查链接；文件缺失时它跳过该规则并留下一条 note，而不是失败。想让 CI 以链接为门槛，先跑 `astro build` 再跑 `lint`。
+
 ## 文件内禁用
 
-用 `nimbusDisableRules` frontmatter 或行内注释即可对单个文件关闭规则——无需任何配置。上面编写的严重级别会落盘为 `.nimbus/lint.json`，因此独立 CLI 与集成读取的是同一份配置。
+用 `nimbusDisableRules` frontmatter 或行内注释即可对单个文件关闭规则——无需任何配置。
+
+`astro build` 和 `astro dev` 会把你的严重级别写入 `.nimbus/lint.json`，CLI 从中读取。没有它时，`nimbus-docs lint` 以 `1` 退出并要求先构建；`--rule` 仍会运行它点名的规则。

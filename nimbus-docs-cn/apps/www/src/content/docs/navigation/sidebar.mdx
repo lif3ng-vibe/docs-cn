@@ -8,25 +8,25 @@ sidebar:
 
 Nimbus 会根据你的内容构建一棵带类型的侧边栏树。可以从文件系统起步，用配置接管结构，或者对最终树进行转换，实现依赖应用数据或当前路由的导航。
 
-## 从文件系统生成
+## 排序与标注页面
 
-侧边栏默认从 `src/content/docs/` 生成。只有需要覆盖这一结构时，才在 `astro.config.ts` 中设置 `sidebar.items`。在页面 frontmatter（例如 `src/content/docs/get-started.mdx`）中使用 `sidebar.order` 控制排序；未设置时条目按字母序排列。
+侧边栏默认从 `src/content/docs/` 生成。只有需要覆盖这一结构时，才在 `astro.config.ts` 中设置 `sidebar.items`。在页面 frontmatter（例如 `src/content/docs/guides/install.mdx`）中使用 `sidebar.order` 控制排序；未设置时条目按字母序排列。
 
-```yaml title="src/content/docs/get-started.mdx"
+```yaml title="src/content/docs/guides/install.mdx"
 ---
-title: Get started
+title: Install the CLI
 sidebar:
   order: 1
-  label: Quickstart
+  label: Install
   badge:
     text: New
     variant: tip
 ---
 ```
 
-frontmatter 还可以隐藏条目、自定义目录分组、重定向链接或收起某个栏目。参见[页面级控制](#页面级控制)。
+frontmatter 还可以隐藏条目、自定义目录分组、重定向链接或收起某个栏目。参见[隐藏或更改单个页面的条目](#隐藏或更改单个页面的条目)。
 
-## 定义结构
+## 手工编排侧边栏
 
 当你不希望由文件系统决定整条侧边栏时，在 `astro.config.ts` 中使用 `sidebar.items`。配置项可以嵌套，也可以把手动链接与生成内容混排：
 
@@ -44,7 +44,7 @@ sidebar: {
     },
     {
       label: "API",
-      autogenerate: { collection: "api", prefix: "/reference" },
+      autogenerate: { collection: "api" },
       icon: "ph:code",
     },
     {
@@ -65,30 +65,64 @@ sidebar: {
 | `"slug"` | 链接主集合中的一页。 |
 | `{ label, link }` | 添加一条带文字的内部或外部链接。 |
 | `{ autogenerate: { directory } }` | 从某个内容目录生成一个分组。 |
-| `{ autogenerate: { collection, prefix? } }` | 挂载另一个已注册的集合，可选用自定义 URL 前缀。 |
+| `{ autogenerate: { collection, prefix? } }` | 挂载另一个已注册的集合，链接指向它实际被服务的位置（[集合 URL](/writing/collections#集合-url)）。`prefix` 用于由你自己的路由（而非 Nimbus 路由助手）服务的集合，为其设置 URL；若是后者，URL 由路由决定，`prefix` 已弃用。 |
 | `{ label, items }` | 构建可递归的手动分组。分组支持 `collapsed`、`badge` 和 `icon`。 |
 | `{ segment, landing }` | 让手动分组拥有一个 URL 段，同时把它的标签和面包屑指向一个真实存在的落地页。 |
 
 数组位置决定手动条目的顺序。Nimbus 不会对配置或转换后的数组重新排序。
 
-## 限定大型侧边栏的范围
+## 让集合出现在某个文件夹里
 
-大型站点可以逐步收窄侧边栏：
+一个集合若被服务在某个 docs 文件夹的 URL 之内，它就会出现在该文件夹里。以 `src/content/docs/integrations/connectors/` 和一个路由在 `src/pages/integrations/connectors/dbt/[...slug].astro` 的 `dbt` 集合为例（参见[集合 URL](/writing/collections#集合-url)）：dbt 会成为 Connectors 内部的一个分组，以 `/integrations/connectors/dbt/` 作为落地页。
+
+面包屑与上一页/下一页链接都会跟随，因为它们读取侧边栏。被侧边栏遗漏的页面，会拿到其 URL 之上最深层分组的面包屑。
+
+无论文件夹是默认生成还是经 `autogenerate` 生成的，这一机制都生效；但它绝不会出现在手工分组的自身条目之中。
+
+如果中间的文件夹不存在，集合会放进已存在的最深层文件夹。一个只包含自身 `index` 页面的文件夹会变成容纳它的分组，并沿用该页面的标签。
+
+集合自己的 `index` 页面控制这个分组，与文件夹的 `index` 控制目录分组一样。设置它的标签与位置：
+
+```yaml title="src/content/dbt/index.mdx"
+---
+title: dbt
+sidebar:
+  order: 2              # 它在文件夹各页面中的位置；带 order 的页面排在前，
+                        # 没有 order 的分组取其最小子项的 order
+  group:
+    label: dbt Core     # 分组标签；缺省用标题
+---
+```
+
+没有 `index` 页面时，分组就是一个以 URL 末段命名的标题（`Dbt`）。用 `sidebar.hideChildren: true` 只显示落地页链接；用 `sidebar.hidden: true` 把整个集合（连同被服务在它内部的其他集合）从侧边栏移除。
+
+想自己安排位置，就在 `sidebar.items` 里点名它；此后它只出现在那里：
+
+- **`{ autogenerate: { collection: "dbt" }, label: "dbt" }`** 把它的页面显示为一个分组并附落地页。不给 `label` 时，它的页面直接并入外围分组，落地页不带链接。
+- **`{ label: "dbt", link: "/integrations/connectors/dbt/" }`**，或手工分组的 `landing`，只显示它的落地页。
+
+不会被安排位置的：
+
+- 只有一层路径深度的集合（如 `/blog`），它的父级是站点根；
+- API 集合，它有自己的导航；
+- 出现在其他 docs 版本页面上的内容；
+- 集合的别名路由（只认它实际被服务的 URL）。
+
+在 `astro dev` 中，被安排位置的集合若其页面位于 `src/content` 之下，改动会在刷新时生效。从别处或内容来源加载的集合，导航变动需要重启后才可见。
+
+## 只显示当前栏目
+
+栏目一多，列出全部内容的侧栏就会溢出。设置 `scope: "section"`，每页的侧栏只显示它自己的顶级分组：
 
 ```ts title="astro.config.ts"
 sidebar: {
   scope: "section",
-  isolate: { boundaries: ["learning-paths/*", "reference/*"] },
-  defaultCollapsed: true,
 }
 ```
 
-- `scope: "full"` 是默认值，在每一页渲染完整树。
-- `scope: "section"` 只渲染当前激活的顶级分组。请搭配栏目标签页或其他跨栏目导航界面使用。
-- 当路由匹配某个路径段 glob 时，`isolate.boundaries` 会重新向下展开。`*` 匹配一个路径段；未匹配的路由保持不变。
-- `defaultCollapsed` 默认收起各分组。当前分组仍会展开，且分组显式设置的 `collapsed` 值优先。
+栏目是列出了另一个集合的顶级分组，写法为 `autogenerate: { collection: "api" }`。按 `directory` 或 `items` 组织的、主 docs 集合自身页面的分组不算栏目。
 
-基于同一份结构树构建栏目标签页：
+有两个或更多栏目时，起步模板的页头会把它们显示为标签页：宽屏上在顶栏里，手机上独占一行。它用 `getSidebarSections()` 从同一棵树构建，你自己写的页头也可以这样做：
 
 ```astro
 ---
@@ -100,7 +134,34 @@ const sections = await getSidebarSections(currentSlug, {
 ---
 ```
 
-## 控制分组落地页
+`scope: "full"` 是默认值，在每一页渲染完整树。
+
+## 给深层文件夹专属的侧栏
+
+当某个栏目自身很大——比如一个按产品分文件夹的 reference——可以把侧栏再向下收窄一层。把应获得专属侧栏的文件夹列为路径段 glob，`*` 匹配一个路径段：
+
+```ts title="astro.config.ts"
+sidebar: {
+  scope: "section",
+  isolate: { boundaries: ["reference/*"] },
+}
+```
+
+从此 `/reference/cli/` 下的页面只显示 `reference/cli` 分组。边界之外的页面保持栏目侧栏。侧栏以该分组的落地页开头；在 `indexDisplay: "overview-leaf"` 下，它像一个标记为 overview 的叶子那样显示。
+
+## 让分组默认收起，用到再展开
+
+分组默认收起时，长侧栏更容易扫读。设置 `defaultCollapsed: true`：
+
+```ts title="astro.config.ts"
+sidebar: {
+  defaultCollapsed: true,
+}
+```
+
+当前页面所在的分组仍会展开。在 `sidebar.items` 里显式设置了 `collapsed: false` 的分组保持展开——这样"从这里开始"之类的分组可以在其余分组收起时保持可见。
+
+## 选择分组落地页的呈现方式
 
 目录下的 `index.mdx` 就是该分组的落地页。在 `astro.config.ts` 中配置这些落地页在全站如何呈现：
 
@@ -119,7 +180,7 @@ sidebar: {
 | `sidebar.group.hideIndex: true` | 页面照常构建，但分组标题不再可交互。 |
 | `sidebar.hideChildren: true` | 把整个目录收拢为指向其落地页的单个链接。 |
 
-## 转换最终树
+## 按页面改写侧边栏
 
 配置定义结构树。`getSidebar()` 还接受同步或异步的 `transform` 回调，用于生成动态计算的导航。它在 scope 与 isolate 处理之后运行，早于 `indexDisplay` 重塑落地页。
 
@@ -173,7 +234,7 @@ transform 可以拉取数据、插入或删除节点、改写嵌套分组、附�
 
 transform 只影响当前页面的侧边栏。面包屑和 `getSidebarSections()` 仍使用结构树。
 
-## 页面级控制
+## 隐藏或更改单个页面的条目
 
 局部调整请使用 frontmatter：
 
@@ -189,6 +250,21 @@ transform 只影响当前页面的侧边栏。面包屑和 `getSidebarSections()
 | `sidebar.group.icon` | 为目录分组添加 `astro-icon` 图标。 |
 | `sidebar.group.hideIndex` | 阻止目录分组标题链接到其索引页。 |
 | `sidebar.hideChildren` 或 `hideChildren` | 把目录收拢为指向其落地页的链接。 |
-| `external_link` | 把侧边栏指向的目标改写为另一个内部路径或外部 URL。 |
+| `external_link` | 把条目指向另一个内部路径或绝对 URL。页面仍在自己的路径上构建，绝对 URL 会在新标签页打开。 |
 
-在 `astro.config.ts` 中设置 `features.sidebar: false` 可全站禁用侧边栏。完整的字段结构与徽章变体参见 [Frontmatter](/writing/frontmatter)。
+在 `astro.config.ts` 中设置 `features.sidebar: false` 可全站禁用侧边栏。完整的字段结构与徽章变体参见 [Frontmatter](/reference/frontmatter)。
+
+## 重新为侧边栏行设置样式
+
+侧边栏分组是原生 `<details>`/`<summary>` 元素：展开收起不需要 JavaScript，收起分组里的链接仍留在 HTML 中，便于页内查找和爬虫读取；收起的列表带 `display: none`，大树也能保持轻快。带落地页的分组会把它列为分组的第一个子项，标记为 "Overview"——summary 行只有标签文字。
+
+侧边栏行不带任何 class 或 data 属性，因此上千页面的侧边栏依然轻量。`src/styles/globals.css` 里的 "Sidebar rows" 一节按行在侧边栏中的位置为它们设置样式（`[data-nb-sidebar]`，API 参考则用 `[data-nb-api-nav]`）。编辑这些规则即可重塑每一行的样式。它们位于 Tailwind 的 `components` 层，所以行上的 Tailwind 工具类仍能覆盖它们：
+
+| 选择器 | 元素 |
+|---|---|
+| `[data-nb-sidebar] li > a` | 叶子行：`<a href>Label</a>`。当前页面带 `aria-current="page"`。 |
+| `[data-nb-sidebar] details > summary` | 分组的行。插入符是它的 `::after` 遮罩，随 `details[open]` 旋转；激活路径带 `data-nb-active`。 |
+| `[data-nb-sidebar] details > ul` | 分组的子项列表。 |
+| `i[data-m]` | API 操作的方法徽标；`data-m` 是小写的方法名。 |
+
+每个页面只渲染一棵侧边栏树：移动端抽屉在打开时借用侧栏的树、关闭时归还，因此展开的分组、筛选与滚动位置在断点切换后保持不变。

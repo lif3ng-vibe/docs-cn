@@ -37,8 +37,8 @@ A 类 removed 19 篇：docs 根 7 页（get-started/index/installation/philosoph
 
 | 批次 | 内容 | 页数 | 状态 |
 |---|---|---|---|
-| 0 快照推进（机械，不翻译） | 非 md 全量推进至 `516fe1ae` + B 类 md 原样落盘 + removed 全部删除（含 A 类 19 篇与引用清理）+ `pnpm install --frozen-lockfile` 两段构建冒烟 | — | ✅（批次 1 commit 回填 sha） |
-| 1 改·核心文档 | docs 17 篇（旧译文复用，4 篇大改重译） | 17 | ⬜ |
+| 0 快照推进（机械，不翻译） | 非 md 全量推进至 `516fe1ae` + B 类 md 原样落盘 + removed 全部删除（含 A 类 19 篇与引用清理）+ `pnpm install --frozen-lockfile` 两段构建冒烟 | — | ✅ 5f9708c1 |
+| 1 改·核心文档 | docs 17 篇（旧译文复用，4 篇大改重译） | 17 | ✅（批次 2 commit 回填 sha） |
 | 2 改·组件 | components 29 篇（多为新增段增量翻译） | 29 | ⬜ |
 | 3 增·新一级分区 | reference 6 + api-reference 13（含 openapi 7）+ content-sources 3 + publish 6 + deploy 4 | 32 | ⬜ |
 | 4 增·docs 其余分区 | style-guide 10 + ai 6 + styling 6 + docs 根 5（quickstart/why-nimbus/migrate/glossary/community-recipes）+ writing 2 + navigation 2 + partials 1 | 32 | ⬜ |
@@ -61,3 +61,12 @@ A 类 removed 19 篇：docs 根 7 页（get-started/index/installation/philosoph
 ## 下一步
 
 用户 `/reply` 确认 Q1/Q2（或「按推荐执行」）→ 新 run RESUME=1 → 批次 0 快照推进起步。已 commit 批次绝不重做。
+
+## 批次 1 实录（2026-12-16）
+
+- docs 17 篇增量更新完成：4 篇大改整体重写（cli/sidebar/publish-markdown/markdown-and-mdx/override-markdown/docs-for-agents——其中 docs-for-agents 新增 6 节），11 篇小幅增量（新增段翻译+旧文保留）
+- 顺带修复首轮缺陷：cli.mdx 旧译文漏译了整个 `nimbus-docs check` 节，本次已补全
+- 锚点映射同步更新（新增章节：Check links、Heading ids and math、Agent discovery、Restyle sidebar rows、键盘快捷键 等）
+- 跨文件锚点约定（后续批次翻译时必须兑现）：/writing/collections#添加一个集合、#集合-url；/reference/configuration#链接与尾斜杠（及#自定义生成的-markdown 待定）；/styling/package-api#url、#在你的页面上显示-api-侧边栏；/styling/add-components（添加组件）
+- dlx→exec 机械替换随上游完成（remote-mcp.mdx 的 dlx 为上游有意使用，批次 3 译时保留）
+- 残留扫描：剥 frontmatter/代码/组件标签后 17 篇 CJK 全覆盖，0 可疑
