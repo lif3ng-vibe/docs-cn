@@ -1,0 +1,44 @@
+# progress — contextmode.ai 镜像汉化（issue #18）
+
+任务：SITE_MODE=mirror 闭源镜像管线（herdr 先例）。UPSTREAM_REPO（mksglu/context-mode）为 Engine 插件仓库，不含网站源码——网站是独立商业站，纯抓站镜像。
+源站：https://contextmode.ai/ · 服务端渲染手写静态站（无框架，正文直接在 HTML）· 122 页（sitemap 实测）· ≤150 预算内，SCOPE=全站。
+目标：`site/` 静态镜像（资源带 `/docs-cn/context-mode` 前缀，herdr 口径），CI 纯拷贝零构建。
+
+## 阶段
+
+- [x] 探边：sitemap 122 页；正文 SSR 直接在 HTML（无 JS 渲染红线）；nav(19.7KB)/footer(2.3KB)/signup-dialog(2.4KB) 全站字节一致 → 模板层一次翻译批量回填
+- [x] 基建：tools/download.mjs（抓站）/ rewrite.mjs（前缀改写）/ serve.cjs（本地伺服）/ residue-check-html.cjs（残留扫描）
+- [ ] 模板层（chrome）：nav + footer + dialog 一次翻译，apply-chrome.mjs 批量回填 122 页
+- [ ] 批次翻译（每批：子代理就地译 `<main>` + head meta → 残留扫描 → commit+push+回帖）
+- [ ] 阶段 B：本地 serve 冒烟（/docs-cn/context-mode/ 子路径）+ 全站残留/泄漏终检
+- [ ] 阶段 C：五处同步（sites.json + gen-index + deploy-pages.yml + README×3）→ merge master → STATUS=done
+
+## 批次表
+
+| 批次 | 范围 | 页数 | 状态 | commit |
+|---|---|---|---|---|
+| B0 | 基建 + 抓站 + 前缀改写 + 模板层回填 | 136 | ✅ | （本提交；实际页数 136 = sitemap 122 + evidence/benchmarks 附属页 14） |
+| B1 | 首页 + 产品页（/, context-saving, code-mode, protect, memory, recall, instructions, active-context, skills, search, engine, session-resume, try, pricing） | 14 | ⬜ | — |
+| B2 | docs 顶层（docs, quick-start, cli, ci, plans-and-limits, how-saving-works, protect, memory, recall, skills, search, session-resume, active-context, instructions, benchmarks, landscape, prompt-caching） | 17 | ⬜ | — |
+| B3 | docs/engine/*（engine 及 14 子页） | 15 | ⬜ | — |
+| B4 | guides×2 + open-source×2 + brand/about/contact/privacy/security/partners×6 + compare×2 + benchmarks×2 | 14 | ⬜ | — |
+| B5 | solutions（索引 + 13 子页） | 14 | ⬜ | — |
+| B6 | use-cases（索引 + 18 子页） | 19 | ⬜ | — |
+| B7 | blog（索引 + 28 篇） | 29 | ⬜ | — |
+| C | 阶段 B 验证 + 阶段 C 五处同步 + 收官 | — | ⬜ | — |
+
+## 已译文件清单
+
+（随批回填）
+
+## GLOSSARY 状态
+
+已建：GLOSSARY.md（产品名/特性名/核心术语/UI 文案逐字定稿表）。模板层回填后，子代理仅需译 `<main>` + head meta，注入 GLOSSARY 约束术语与 UI 词。
+
+## 锚点状态
+
+HTML 镜像无 md 锚点重算问题；站内 `#锚点` 为页面内 id 引用，标题翻译会破坏页内目录（doc-toc）跳转——**子代理译文必须同步更新同页内 `href="#..."` 引用与对应 `id="..."`**（以每页实际 id 为准，译后用构建外脚本抽查 toc 链接与 id 的匹配）。
+
+## 下一步
+
+B1 起逐批翻译 `<main>` + head meta（GLOSSARY 注入，≤2 并发，每批残留扫描 + commit + push + 回帖）。

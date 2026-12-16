@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="is-agentic-site-type" content="content">
+<title>workerd vs OpenOrange + Rivet, rerun on dedicated VMs</title>
+<meta name="description" content="celld is discontinued, so self-hosted Durable Objects is now workerd or OpenOrange with Rivet. The same gateway on dedicated VMs with the same storage.">
+<link rel="canonical" href="https://contextmode.ai/blog/workerd-vs-openorange-rivet-on-dedicated-vms">
+<link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/workerd-vs-openorange-rivet-on-dedicated-vms.md" title="workerd vs OpenOrange + Rivet, rerun on dedicated VMs (Markdown)">
+<link rel="describedby" href="/docs-cn/context-mode/llms.txt">
+<link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Context Mode">
+<meta property="og:title" content="workerd vs OpenOrange + Rivet, rerun on dedicated VMs">
+<meta property="og:description" content="celld is discontinued, so self-hosted Durable Objects is now workerd or OpenOrange with Rivet. The same gateway on dedicated VMs with the same storage.">
+<meta property="og:url" content="https://contextmode.ai/blog/workerd-vs-openorange-rivet-on-dedicated-vms">
+<meta property="og:image" content="https://contextmode.ai/og/pages/blog-workerd-vs-openorange-rivet-on-dedicated-vms.png">
+<meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-workerd-vs-openorange-rivet-on-dedicated-vms.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering · Self-hosting: workerd vs OpenOrange + Rivet, on dedicated VMs.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-12">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@contextmode">
+<meta name="twitter:title" content="workerd vs OpenOrange + Rivet, rerun on dedicated VMs">
+<meta name="twitter:description" content="celld is discontinued, so self-hosted Durable Objects is now workerd or OpenOrange with Rivet. The same gateway on dedicated VMs with the same storage.">
+<meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-workerd-vs-openorange-rivet-on-dedicated-vms.png">
+<meta name="twitter:image:alt" content="Engineering · Self-hosting: workerd vs OpenOrange + Rivet, on dedicated VMs.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/workerd-vs-openorange-rivet-on-dedicated-vms#article","headline":"workerd vs OpenOrange + Rivet, rerun on dedicated VMs","description":"celld is discontinued, so self-hosted Durable Objects is now workerd or OpenOrange with Rivet. The same gateway on dedicated VMs with the same storage.","url":"https://contextmode.ai/blog/workerd-vs-openorange-rivet-on-dedicated-vms","mainEntityOfPage":"https://contextmode.ai/blog/workerd-vs-openorange-rivet-on-dedicated-vms","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-workerd-vs-openorange-rivet-on-dedicated-vms.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-12-12"}]}</script>
+<link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
+<link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/docs-cn/context-mode/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/docs-cn/context-mode/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/docs-cn/context-mode/site.webmanifest">
+<meta name="theme-color" content="#1a56db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/brand.css?v=4c5430e4dd62a1ad">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/docs.css?v=4c5430e4dd62a1ad">
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+    <div class="topnav-menu">
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">产品 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu products-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">节省</div>
+            <a href="/docs-cn/context-mode/context-saving" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h6M3 12h3"/></svg></span><span><div class="dropdown-item-title">上下文节省</div><div class="dropdown-item-desc">工具输出在模型读取之前先行折叠</div></span></a>
+            <a href="/docs-cn/context-mode/code-mode" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">代码模式</div><div class="dropdown-item-desc">由脚本读取数据，只有答案回到上下文</div></span></a>
+            <a href="/docs-cn/context-mode/active-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M9 3v10"/></svg></span><span><div class="dropdown-item-title">活动上下文</div><div class="dropdown-item-desc">每条线程 200K、500K 或 1M 历史</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">记忆</div>
+            <a href="/docs-cn/context-mode/recall" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v5l3 2"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">召回</div><div class="dropdown-item-desc">保留每一步的长会话</div></span></a>
+            <a href="/docs-cn/context-mode/memory" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span><span><div class="dropdown-item-title">记忆</div><div class="dropdown-item-desc">智能体学到的事实，以双时钟保管</div></span></a>
+            <a href="/docs-cn/context-mode/skills" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z"/></svg></span><span><div class="dropdown-item-title">技能</div><div class="dropdown-item-desc">合适的技能，在任务需要时加载</div></span></a>
+            <a href="/docs-cn/context-mode/search" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><span><div class="dropdown-item-title">搜索</div><div class="dropdown-item-desc">每条提示、命令与输出，皆可检索</div></span></a>
+            <a href="/docs-cn/context-mode/session-resume" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="8" height="6" rx="1"/><rect x="6.5" y="7" width="8" height="6" rx="1"/></svg></span><span><div class="dropdown-item-title">会话续接</div><div class="dropdown-item-desc">从停下的地方继续，换一台机器也行</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">控制</div>
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">保护</div><div class="dropdown-item-desc">约束智能体可读、可运行、可访问的规则</div></span></a>
+            <a href="/docs-cn/context-mode/instructions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><span><div class="dropdown-item-title">指令</div><div class="dropdown-item-desc">一次写定的常设指令</div></span></a>
+          </div>
+          <div class="pm-col pm-side">
+            <a href="/docs-cn/context-mode/" class="dropdown-item pm-product"><span><div class="dropdown-item-title">Context Mode Gateway</div><div class="dropdown-item-desc">编码智能体与模型<span class="badge-mini">平台</span>之间的统一端点</div></span></a>
+            <div class="dropdown-label">更多产品</div>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">Context Mode Engine</div><div class="dropdown-item-desc">免费插件：在你机器上的沙箱与索引，支持十一个编码智能体</div></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">解决方案 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu solutions-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">按目标</div>
+            <a href="/docs-cn/context-mode/solutions/cut-agent-spend" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5"/></svg></span><span><div class="dropdown-item-title">削减智能体开销</div><div class="dropdown-item-desc">一次会话的 token 去向</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/secure-coding-agents" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg></span><span><div class="dropdown-item-title">智能体防护栏</div><div class="dropdown-item-desc">在风险调用运行之前将其拦下的规则</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/long-sessions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4.5V8l2.5 1.5"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">长会话</div><div class="dropdown-item-desc">一整天装进一条会话</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/shared-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="3.5"/><circle cx="10.5" cy="8" r="3.5"/></svg></span><span><div class="dropdown-item-title">共享上下文</div><div class="dropdown-item-desc">你自己的记忆，在每条会话、每台机器上都在</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/team-standards" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/><path d="M11 11.5l1.2 1.2L14.5 10"/></svg></span><span><div class="dropdown-item-title">团队规范</div><div class="dropdown-item-desc">团队保护规则。技能仍归各开发者自有</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/agent-visibility" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></span><span><div class="dropdown-item-title">智能体可见性</div><div class="dropdown-item-desc">智能体运行了什么、拦下了什么、花了多少</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/ci" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5l3 3.5-3 3.5M8 12h5"/></svg></span><span><div class="dropdown-item-title">无头 CI</div><div class="dropdown-item-desc">你的智能体进 CI，只要两行环境变量</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">按团队</div>
+            <a href="/docs-cn/context-mode/solutions/developers" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">开发者</div><div class="dropdown-item-desc">记得你项目的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/startups" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5l4-5 3 3 4-7"/><path d="M10.5 4.5h3v3"/></svg></span><span><div class="dropdown-item-title">创业团队</div><div class="dropdown-item-desc">一张账单，一套策略</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/platform-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3"/></svg></span><span><div class="dropdown-item-title">平台团队</div><div class="dropdown-item-desc">每台机器一条命令，用脚本核验</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/security-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></span><span><div class="dropdown-item-title">安全团队</div><div class="dropdown-item-desc">网关上的一条智能体策略，附审计日志</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/engineering-leaders" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg></span><span><div class="dropdown-item-title">工程负责人</div><div class="dropdown-item-desc">看见并掌控全团队的智能体开销</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/enterprise" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="10" height="11.5" rx="1"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 14v-2.5h2V14"/></svg></span><span><div class="dropdown-item-title">大型团队</div><div class="dropdown-item-desc">Standard 之上的年度合约</div></span></a>
+          </div>
+          <div class="sm-feat">
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">团队版保护</div><div class="dropdown-item-desc">每个智能体同一套策略</div></span></a>
+            <span class="sm-links"><a href="/docs-cn/context-mode/use-cases" class="sm-all">浏览 18 个用例 <span aria-hidden="true">→</span></a><a href="/docs-cn/context-mode/solutions" class="sm-all">全部解决方案 <span aria-hidden="true">→</span></a></span>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">资源 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu resources-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">学习</div>
+            <a href="/docs-cn/context-mode/docs/quick-start" class="dropdown-item"><span><div class="dropdown-item-title">快速开始</div><div class="dropdown-item-desc">一条命令接好你的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/docs/cli" class="dropdown-item"><span><div class="dropdown-item-title">CLI</div><div class="dropdown-item-desc">每条命令及其写入内容</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases" class="dropdown-item"><span><div class="dropdown-item-title">用例</div><div class="dropdown-item-desc">每页一个智能体问题，附解法</div></span></a>
+            <a href="/docs-cn/context-mode/blog" class="dropdown-item"><span><div class="dropdown-item-title">博客</div><div class="dropdown-item-desc">Context Mode 如何构建，改了什么</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">实证</div>
+            <a href="/docs-cn/context-mode/docs/benchmarks" class="dropdown-item"><span><div class="dropdown-item-title">基准测试</div><div class="dropdown-item-desc">与 Claude Code 直连的配对运行对比</div></span></a>
+            <a href="/docs-cn/context-mode/docs/how-saving-works" class="dropdown-item"><span><div class="dropdown-item-title">节省原理</div><div class="dropdown-item-desc">token 去了哪里，Context Mode 折叠了什么</div></span></a>
+            <a href="/docs-cn/context-mode/docs/landscape" class="dropdown-item"><span><div class="dropdown-item-title">生态格局</div><div class="dropdown-item-desc">网关与智能体防火墙格局中的 Context Mode</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">社区</div>
+            <a href="https://github.com/mksglu/context-mode" class="dropdown-item"><span><div class="dropdown-item-title">GitHub</div><div class="dropdown-item-desc">Context Mode Engine、issue 与发布</div></span></a>
+            <a href="mailto:sales@context-mode.com" class="dropdown-item"><span><div class="dropdown-item-title">联系销售</div><div class="dropdown-item-desc">sales@context-mode.com</div></span></a>
+            <a href="/docs-cn/context-mode/partners" class="dropdown-item"><span><div class="dropdown-item-title">合作伙伴计划</div><div class="dropdown-item-desc">向团队销售 Context Mode，按单分成</div></span></a>
+            <a href="/docs-cn/context-mode/llms.txt" class="dropdown-item"><span><div class="dropdown-item-title">llms.txt</div><div class="dropdown-item-desc">每页皆有 Markdown 版，供 AI 智能体使用</div></span></a>
+            <a href="https://status.contextmode.ai" class="dropdown-item"><span><div class="dropdown-item-title">状态</div><div class="dropdown-item-desc">每个组件的实时在线率</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">开源</div>
+            <a href="/docs-cn/context-mode/open-source/resources" class="dropdown-item"><span><div class="dropdown-item-title">免费插件资源</div><div class="dropdown-item-desc">指南、数据、源码与 Discord</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases#open-source" class="dropdown-item"><span><div class="dropdown-item-title">免费插件用例</div><div class="dropdown-item-desc">测试日志、issue 分诊、文档调研</div></span></a>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">免费插件</div><div class="dropdown-item-desc">跑在你的智能体里、你的机器上</div></span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/docs-cn/context-mode/engine" class="topnav-item">开源</a>
+      <a href="/docs-cn/context-mode/docs" class="topnav-item">文档</a>
+      <a href="/docs-cn/context-mode/pricing" class="topnav-item">定价</a>
+    </div>
+    <div class="topnav-cta">
+      <a href="https://console.contextmode.ai/app" class="btn btn-ghost">登录</a>
+      <a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="nav">免费开始</a>
+    </div>
+    <details class="topnav-mob">
+      <summary aria-label="菜单"><svg class="i-menu" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="i-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></summary>
+      <div class="topnav-mob-panel">
+        <div class="mob-cta"><a href="https://console.contextmode.ai/app">登录</a><a class="pri" href="https://console.contextmode.ai/login" data-cta="nav-mobile">免费开始</a></div>
+        <details class="mob-acc">
+          <summary>产品 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">节省</p>
+          <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+          <a href="/docs-cn/context-mode/code-mode">代码模式</a>
+          <a href="/docs-cn/context-mode/active-context">活动上下文</a>
+          <p class="mob-h">记忆</p>
+          <a href="/docs-cn/context-mode/recall">召回</a>
+          <a href="/docs-cn/context-mode/memory">记忆</a>
+          <a href="/docs-cn/context-mode/skills">技能</a>
+          <a href="/docs-cn/context-mode/search">搜索</a>
+          <a href="/docs-cn/context-mode/session-resume">会话续接</a>
+          <p class="mob-h">控制</p>
+          <a href="/docs-cn/context-mode/protect">保护</a>
+          <a href="/docs-cn/context-mode/instructions">指令</a>
+          <p class="mob-h">产品</p>
+          <a href="/docs-cn/context-mode/">Context Mode</a>
+          <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>
+        </details>
+        <details class="mob-acc">
+          <summary>解决方案 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">按目标</p>
+          <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a>
+          <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a>
+          <a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a>
+          <a href="/docs-cn/context-mode/solutions/shared-context">共享上下文</a>
+          <a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a>
+          <a href="/docs-cn/context-mode/solutions/agent-visibility">智能体可见性</a>
+          <a href="/docs-cn/context-mode/solutions/ci">无头 CI</a>
+          <p class="mob-h">按团队</p>
+          <a href="/docs-cn/context-mode/solutions/developers">开发者</a>
+          <a href="/docs-cn/context-mode/solutions/startups">创业团队</a>
+          <a href="/docs-cn/context-mode/solutions/platform-teams">平台团队</a>
+          <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a>
+          <a href="/docs-cn/context-mode/solutions/engineering-leaders">工程负责人</a>
+          <a href="/docs-cn/context-mode/solutions/enterprise">大型团队</a>
+          <a href="/docs-cn/context-mode/use-cases">浏览 18 个用例</a>
+          <a href="/docs-cn/context-mode/solutions">全部解决方案</a>
+        </details>
+        <details class="mob-acc">
+          <summary>资源 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+          <a href="/docs-cn/context-mode/docs/cli">CLI</a>
+          <a href="/docs-cn/context-mode/use-cases">用例</a>
+          <a href="/docs-cn/context-mode/blog">博客</a>
+          <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+          <a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>
+          <a href="/docs-cn/context-mode/docs/landscape">生态格局</a>
+          <a href="https://github.com/mksglu/context-mode">GitHub</a>
+          <a href="mailto:sales@context-mode.com">联系销售</a>
+          <a href="/docs-cn/context-mode/partners">合作伙伴计划</a>
+          <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+          <a href="https://status.contextmode.ai">状态</a>
+        </details>
+        <a href="/docs-cn/context-mode/engine">开源</a>
+        <a href="/docs-cn/context-mode/docs">文档</a>
+        <a href="/docs-cn/context-mode/pricing">定价</a>
+      </div>
+    </details>
+  </div>
+</nav>
+<main class="wrap blog-main"><article class="doc blog"><h1>workerd vs OpenOrange + Rivet, rerun on dedicated VMs</h1>
+<p class="blog-meta"><time datetime="2026-12-12">December 12, 2026</time><span class="blog-tag">Engineering</span><span>10 min read</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
+<p class="lede answer">On 10 December 2026 the celld source was removed from its repository, and the README now points to workerd. Self-hosted Durable Objects is now a two-way choice: workerd, or OpenOrange with the Rivet Engine. We ran both again on dedicated cloud VMs, with the same gateway, the same storage and the same test scripts. On a RAM disk, workerd 1.20261210.1 was faster on every latency, throughput, scale and recovery measure we took: read median 1.27 ms against 8.64 ms, write median 6.68 ms against 17.75 ms, 1,356 requests a second against 462.5. It created 1,000 tenants in 16.1 s, and OpenOrange 1.0.9 took 173.2 s and 180.6 s. A <code>kill -9</code> cost workerd 0.007 s of outage and OpenOrange 31.4 s. Neither lost a write it had acknowledged. We still ship workerd. OpenOrange improved a lot once we fixed our storage, and this post says how much.</p>
+
+<h2 id="short">The short version</h2>
+<ul>
+  <li><strong>Why a new post:</strong> celld is discontinued, two runtimes shipped new releases, and we moved from a shared test box to dedicated VMs. This post is separate from the <a href="/docs-cn/context-mode/blog/four-ways-to-self-host-durable-objects">4 December post</a> and its 8 December update.</li>
+  <li><strong>Storage problem:</strong> the VM root disk takes 10 to 22 ms per synced write. Our local box takes about 0.14 ms. On that disk both runtimes broke. We moved both onto an identical 20 GB RAM disk (<code>tmpfs</code>) for the numbers below.</li>
+  <li><strong>OpenOrange gained the most from the fix:</strong> RustFS <code>503</code> lock timeouts went from 8,688 to 0, engine exits from 21 to 0, rolling restart errors from 14.98% to 0.002%, and 1,000-tenant scale from 929 and 905 of 1,000 to 1,000 of 1,000 twice.</li>
+  <li><strong>Speed:</strong> workerd is ahead on every speed and recovery row of the side-by-side table.</li>
+  <li><strong>Safety:</strong> no acknowledged write was lost in the <code>kill -9</code> test on either runtime.</li>
+  <li><strong>Open problem:</strong> with the Rivet team's reference config, OpenOrange still created only 299, 27 and 861 of 1,000 new tenants. The nodes missed the 1 s readiness check under the burst.</li>
+</ul>
+
+<h2 id="changed">What changed since 8 December</h2>
+<p><strong>celld is discontinued.</strong> On 10 December the <a href="https://github.com/denoland/celld/commit/b94635d4aaef98a1f12ccf403229bff8eb71936c">celld repository</a> got a commit titled "Remove celld source; point to workerd". It deletes the Rust source and the examples and rewrites the README. We tested celld 0.6.3 on 4 and 8 December. There is nothing newer to test, so it is out of this comparison.</p>
+<p><strong>New releases.</strong> We tested the newest stable version of each runtime:</p>
+<ul>
+  <li>workerd 1.20261210.1 (it reports "workerd 2026-12-10", V8 16.0.141.12).</li>
+  <li>OpenOrange 1.0.9. The package still bundles <code>rivetkit</code> 3.1.3-rc.1.</li>
+  <li>Rivet Engine 3.1.3.</li>
+</ul>
+<p>On 8 December we ran OpenOrange 1.0.9-rc.2 with Engine 3.1.3-rc.1, and workerd 1.20261207.1.</p>
+<p><strong>Dedicated VMs.</strong> The 8 December runs shared a busy box with other jobs. This time each run got its own Celesto <code>xl</code> VM.</p>
+<p><strong>Table 1.</strong> The test VMs.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Item</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>CPU</td><td>AMD EPYC-Milan, 8 vCPU, 1 thread per core, KVM</td></tr>
+    <tr><td>Memory</td><td>about 29 GiB</td></tr>
+    <tr><td>OS</td><td>Ubuntu 24.04, kernel 7.3.0</td></tr>
+    <tr><td>Software</td><td>Node.js 24.16.0, RustFS 1.0.7 (the S3-compatible store), HAProxy 3.0.32 for OpenOrange</td></tr>
+    <tr><td>Gateway</td><td>the same release and the same air-gapped network layout as 8 December</td></tr>
+    <tr><td>Date</td><td>12 December 2026</td></tr>
+  </tbody>
+</table></div>
+<p>The 8 December box was an 8 vCPU Intel machine. The two machines are not the same, so do not compare absolute numbers across the two days.</p>
+
+<h2 id="method">How we measured, and what went wrong first</h2>
+<p>We copied the 8 December harness without changes: the same scripts for raw latency, throughput, tenant scale, <code>kill -9</code> and rolling restart. OpenOrange ran with 3 engines and 2 nodes. workerd ran as a 2-node cluster. Both used one RustFS store.</p>
+<p><strong>The root disk is slow.</strong> Our first runs put everything on the VM root disk. A <code>dd</code> test with synced writes gave 180 to 380 kB/s, which is 10 to 22 ms per synced write. Our local box takes about 0.14 ms. RustFS answered with <code>503 namespace_lock_timeout</code> on both runtimes.</p>
+<ul>
+  <li><strong>workerd on the root disk:</strong> nodes left the cluster because their lease could not be renewed in time. 1,435 of 2,000 writes returned an error in the loaded write test. Scale reached 14 of 1,000.</li>
+  <li><strong>OpenOrange on the root disk:</strong> RustFS logged 8,688 of those <code>503</code> responses. The Rivet engines lost their lease and exited 21 times in total (8, 6 and 7 on the three engines). A rolling restart had 14.98% errors.</li>
+</ul>
+<p>We do not count the root disk runs as a comparison. A production host with a real disk would not have this problem, and we should not blame either runtime for a slow VM disk.</p>
+<p><strong>Open files.</strong> The VM default limit is 1,024. OpenOrange did not start with it, and workerd stopped with "Too many open files" and <code>SQLITE_CANTOPEN</code>. Our local box uses 524,288, so both final runs use <code>ulimit -n 524288</code>.</p>
+<p><strong>The fix we used for both.</strong> We mounted a 20 GB RAM disk at <code>/mnt/cmram</code> (<code>tmpfs</code>) and put the RustFS volume and the runtime state on it. The workerd node state and the Rivet engine log directories moved there too, and so did the OpenOrange node release directories. Logs stayed on the root disk. We used the same mount and the same limit for both runtimes. This matches the fast storage of the 8 December box.</p>
+<p>A RAM disk is not durable. It makes the test fair, but it is not how you would deploy. The <code>kill -9</code> check still means something, because RustFS keeps running when we kill the runtime. The OpenOrange run used at most 6,981 MB of the 20 GB.</p>
+
+<h2 id="ramdisk">What the RAM disk did for OpenOrange</h2>
+<p>OpenOrange gets full credit here. Once storage stopped being the bottleneck, every sign of the lock problem went away.</p>
+<p><strong>Table 2.</strong> OpenOrange 1.0.9 + Rivet Engine 3.1.3, same VM type, root disk against RAM disk.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Measure</th><th>Root disk</th><th>RAM disk</th></tr></thead>
+  <tbody>
+    <tr><td>RustFS 503 namespace_lock_timeout</td><td>8,688</td><td>0</td></tr>
+    <tr><td>Engine exits (3 engines, our config)</td><td>21</td><td>0</td></tr>
+    <tr><td>Engine lease expired or fenced lines</td><td>62</td><td>0</td></tr>
+    <tr><td>DO write, raw, c=2, p50 / p95 / p99 (ms)</td><td>25.64 / 168.16 / 2,807.03</td><td>17.75 / 34.08 / 44.87</td></tr>
+    <tr><td>DO read, raw, c=2, p50 / p99 (ms)</td><td>9.77 / 24.39</td><td>8.64 / 23.54</td></tr>
+    <tr><td>Throughput, c=10, 30 s (requests per second)</td><td>421.2</td><td>462.5</td></tr>
+    <tr><td>1,000 new tenants, our config</td><td>929 of 1,000 in 265.5 s, rerun 905 of 1,000 in 310.6 s</td><td>1,000 of 1,000 in 173.2 s, rerun 1,000 of 1,000 in 180.6 s</td></tr>
+    <tr><td>Rolling restart errors</td><td>17,929 of 119,684 (14.98%)</td><td>2 of 124,870 (0.002%)</td></tr>
+    <tr><td>kill -9 outage</td><td>30.0 s</td><td>31.4 s</td></tr>
+  </tbody>
+</table></div>
+<p>On 8 December the same scale test created 133 of 1,000. The rolling restart fix from 8 December (the readiness route) holds up: the two errors we saw were both 502 responses. The write p99 fell from 2.8 s to 45 ms.</p>
+<p>Two things got worse on the RAM disk. Idle node memory was 1,700 and 1,744 MB, against 987 and 842 MB on the root disk. We do not know why: RSS does not normally count <code>tmpfs</code> pages. Cold start was slower too: 63.5 s until the first DO read, against 53.1 s on the root disk (all nodes ready after 63.5 s against 36.5 s). The two cold-start measurements ran at different load (7.2 and 16.9), so treat them as rough.</p>
+
+<h2 id="side-by-side">Side by side: same storage, same limits</h2>
+<p>This is the comparison that matters. Both runtimes ran on a 20 GB RAM disk with <code>ulimit -n 524288</code>, each on its own VM of the same type.</p>
+<p><strong>Table 3.</strong> workerd 1.20261210.1 against OpenOrange 1.0.9 + Rivet Engine 3.1.3, Celesto <code>xl</code>, RAM disk.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Measure</th><th>workerd 1.20261210.1</th><th>OpenOrange 1.0.9 + Rivet 3.1.3</th></tr></thead>
+  <tbody>
+    <tr><td>DO read, raw, c=2, n=3,000: p50 / p95 / p99 / mean (ms)</td><td><strong>1.27 / 1.76 / 5.30 / 1.42</strong></td><td>8.64 / 11.89 / 23.54 / 9.36</td></tr>
+    <tr><td>DO write, raw, c=2, n=3,000: p50 / p95 / p99 / mean (ms)</td><td><strong>6.68 / 11.77 / 17.71 / 6.64</strong></td><td>17.75 / 34.08 / 44.87 / 19.18</td></tr>
+    <tr><td>Throughput, c=10, 30 s</td><td><strong>1,356 req/s</strong> (40,689 requests, 0 errors)</td><td>462.5 req/s (13,875 requests, 0 errors)</td></tr>
+    <tr><td>Loaded, c=20: DO read p50 / DO write p50 (ms)</td><td><strong>13.4 / 46.0</strong></td><td>36.0 / 90.6</td></tr>
+    <tr><td>200 new tenants</td><td>200 of 200 in 2.7 s</td><td>200 of 200 in 9.0 s (second try 9.5 s)</td></tr>
+    <tr><td>400 new tenants</td><td>400 of 400 in 5.1 s</td><td>400 of 400 in 20.3 s (second try 18.9 s)</td></tr>
+    <tr><td>1,000 new tenants, our config</td><td><strong>1,000 of 1,000 in 16.1 s</strong></td><td>1,000 of 1,000 in 173.2 s, rerun 1,000 of 1,000 in 180.6 s</td></tr>
+    <tr><td>1,000 new tenants, Rivet team reference config</td><td>not run</td><td>299, 27 and 861 of 1,000 (three attempts)</td></tr>
+    <tr><td>kill -9 outage</td><td><strong>0.007 s</strong> (7 errors)</td><td>31.4 s (28 errors)</td></tr>
+    <tr><td>Acknowledged writes lost after kill -9</td><td>0 (1,083 acknowledged)</td><td>0 (96 acknowledged)</td></tr>
+    <tr><td>Rolling restart errors</td><td><strong>0 of 206,636 (0%)</strong></td><td>2 of 124,870 (0.002%)</td></tr>
+    <tr><td>Rolling restart, time to healthy</td><td><strong>node 1: 8.0 s, node 2: 7.3 s</strong></td><td>node 1: 47.0 s, node 2: 89.6 s</td></tr>
+    <tr><td>workerd issue 8275 repro</td><td>7 of 7 steps pass, 0 "capture lost" lines</td><td>not applicable</td></tr>
+  </tbody>
+</table></div>
+<p>In round numbers: workerd's read median is about 7 times lower, its write median about 2.7 times lower, and its throughput about 2.9 times higher. It creates 1,000 tenants about 11 times faster.</p>
+<p><strong>The Rivet team's reference config.</strong> We also ran their setup (HAProxy with a 1 s check on <code>/cdn-cgi/orange/ready</code>, engine disk caps removed). It is still bad at 1,000 tenants, and worse on the RAM disk than on the root disk (823, 814 and 603 of 1,000 there). Nearly all failures are HAProxy <code>503</code> "No server is available". The log shows both nodes failing the 1 s readiness check again and again ("Layer7 timeout") while 1,000 new tenants arrive at once. This is not a storage problem: there were 0 RustFS <code>503</code> responses and 0 engine lease losses in this run. The node logs also hold about 55,000 SQLite error lines per node (duplicate column, no such table). We have not found out why. Scale at 200 and 400 tenants was fine in this config (200 of 200, and 400 of 400 in 20.3 s).</p>
+<p><strong>kill -9.</strong> On workerd only 7 requests got an error, and the first error came 163 ms after the kill. OpenOrange takes about 31 s to recover. The writer made 124 attempts, 96 were acknowledged, 28 got an error, and all 96 were found after the restart. The workerd writer made 1,090 attempts, 1,083 were acknowledged, and all were found.</p>
+<p><strong>Memory.</strong> OpenOrange peaked at 4,778 MB for the engines, 3,778 MB for the nodes and 908 MB for RustFS. We leave memory out of the side-by-side table, because the two runs did not sample it the same way.</p>
+
+<h2 id="ship">Which one we ship</h2>
+<p>We still ship workerd for the self-hosted Private AI Gateway.</p>
+<ul>
+  <li><strong>Speed and recovery.</strong> With the same storage, workerd is faster on every latency, throughput, scale and recovery measure we took. After a crash or a restart it is back in seconds, not in 30 to 90 s.</li>
+  <li><strong>Fewer moving parts.</strong> workerd ran as 2 nodes and one store. OpenOrange needed 3 engines, 2 nodes, a store and a load balancer, and its reference config still fails readiness checks under a burst of new tenants.</li>
+  <li><strong>No open correctness issue in our tests.</strong> The issue 8275 repro passes 7 of 7.</li>
+</ul>
+<p>OpenOrange and Rivet got a lot better in a week. Their rolling restart is clean on good storage, and 1,000-tenant scale now works in our config. If your team already runs Rivet, this is a workable path now, as long as you give the engines fast storage and test the readiness check at your own burst size.</p>
+<p>Two warnings for either choice. First, both runtimes broke on a slow disk. workerd lost nodes and returned errors on 1,435 of 2,000 writes on the VM root disk. Buy storage with fast synced writes. Second, we measured workerd's cluster mode on one build. It is still experimental. <a href="https://github.com/cloudflare/workerd/issues/8275">Issue 8275</a>, the large transaction bug from our first post, is now closed on GitHub, and it passes in our repro.</p>
+
+<h2 id="limits">Limits of this study</h2>
+<ul>
+  <li><strong>RAM disk.</strong> Latency, scale and restart numbers are not disk-bound. A real disk will be slower. We have not measured either runtime on a fast production disk.</li>
+  <li><strong>Two VMs, not one.</strong> workerd and OpenOrange ran on different VMs of the same type. We did not swap them.</li>
+  <li><strong>Single passes.</strong> The workerd run is one pass. OpenOrange scale has two or three attempts, and every attempt is listed. The <code>kill -9</code> and rolling restart rows are single trials.</li>
+  <li><strong>Different load balancers.</strong> The workerd run uses our client-side balancer. The OpenOrange run uses HAProxy for the engines and a client-side balancer for nodes, as on 8 December.</li>
+  <li><strong>Different hardware than 8 December.</strong> AMD on dedicated VMs against Intel on a shared box. Do not compare absolute latency across the two days.</li>
+  <li><strong>Our own harness.</strong> We publish the data and the scripts so others can find mistakes.</li>
+</ul>
+<p><strong>What we did not measure.</strong> OpenOrange rolling restart and <code>kill -9</code> on a real disk after the fix. Cold start for workerd. Several machines with a replicated store.</p>
+
+<h2 id="repro">Reproduce it</h2>
+<p>The files behind every table are in the same folder as the earlier self-hosting data:</p>
+<ul>
+  <li>workerd on the RAM disk: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-raw-dec12.jsonl.gz">raw latency samples</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-results-dec12.jsonl">loaded runs, scale, kill and rolling restart</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-resources-dec12.jsonl">process samples</a> and the <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-8275-repro-dec12.jsonl">issue 8275 repro</a>.</li>
+  <li>workerd on the root disk: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-rootdisk-results-dec12.jsonl">results</a>.</li>
+  <li>OpenOrange on the RAM disk: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-raw-dec12.jsonl.gz">raw latency samples</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-results-dec12.jsonl">loaded runs, scale, kill, rolling restart and cold start</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-reference-setup-scale-dec12.jsonl">reference config scale</a> and <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-resources-dec12.jsonl">memory samples</a>.</li>
+  <li>OpenOrange on the root disk: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-rootdisk-raw-dec12.jsonl.gz">raw latency samples</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-rootdisk-results-dec12.jsonl">results</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-rootdisk-reference-setup-scale-dec12.jsonl">reference config scale</a> and <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-rootdisk-resources-dec12.jsonl">memory samples</a>.</li>
+  <li>The VM: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/machine-dec12.txt">machine.txt</a>. The OpenOrange VM scripts: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/p7-setup.sh.txt">setup</a> (RAM disk mount, open file limit, fresh random keys), <a href="/docs-cn/context-mode/benchmarks/selfhost/data/p7-go.sh.txt">the full run</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/p7-startup.sh.txt">cold start</a> and <a href="/docs-cn/context-mode/benchmarks/selfhost/data/p7-stop.sh.txt">stop</a>.</li>
+</ul>
+<p>Thank you to the workerd and Rivet teams. If you see something wrong in our setup or our numbers, tell us and we will fix the post and credit you.</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="workerd-vs-openorange-rivet-on-dedicated-vms">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+</article></main>
+<footer>
+  <div class="wrap x-foot-grid">
+    <div class="x-foot-brand">
+      <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+      <p>编码智能体与模型之间的控制面。</p>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">产品</p>
+      <a href="/docs-cn/context-mode/">Context Mode</a>
+      <a href="/docs-cn/context-mode/engine">Engine</a>
+      <a href="/docs-cn/context-mode/open-source/stats">开源数据</a>
+      <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+      <a href="/docs-cn/context-mode/recall">召回</a>
+      <a href="/docs-cn/context-mode/protect">保护</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">资源</p>
+      <a href="/docs-cn/context-mode/docs">文档</a>
+      <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+      <a href="/docs-cn/context-mode/docs/ci">无头 CI</a>
+      <a href="/docs-cn/context-mode/pricing">定价</a>
+      <a href="/docs-cn/context-mode/blog">博客</a>
+      <a href="https://status.contextmode.ai">状态</a>
+      <a href="/docs-cn/context-mode/brand">品牌</a>
+      <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+    </div>
+    <div class="x-foot-col footer-bench">
+      <p class="x-foot-h">基准测试</p>
+      <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+      <a href="/docs-cn/context-mode/benchmarks/vs-induction">对比 Induction</a>
+      <a href="/docs-cn/context-mode/try">试用</a>
+      <a href="https://github.com/contextmode/ci-agent-bench/generate">复现</a>
+    </div>
+    <div class="x-foot-col footer-guides">
+      <p class="x-foot-h">指南</p>
+      <a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a>
+      <a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">什么是编码智能体网关？</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">公司</p>
+      <a href="/docs-cn/context-mode/about">关于</a>
+      <a href="/docs-cn/context-mode/contact">联系</a>
+      <a href="/docs-cn/context-mode/privacy">隐私</a>
+      <a href="/docs-cn/context-mode/security">安全</a>
+      <a href="/docs-cn/context-mode/partners">合作伙伴</a>
+      <a href="https://console.contextmode.ai/app">控制台</a>
+      <a href="https://github.com/mksglu/context-mode">GitHub</a>
+      <a href="mailto:sales@context-mode.com">联系销售</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="x-foot-base">
+    <span>© 2026 MKSF LTD <a class="x-foot-status" href="https://status.contextmode.ai"><i></i><span>状态</span></a></span>
+    <span class="footer-addr">MKSF LTD · Suite 8805 5 Brayford Square · London E1 0SG · United Kingdom</span>
+  </div></div>
+</footer>
+
+
+<dialog class="cm-dlg" id="cm-signup" aria-labelledby="cm-signup-h" aria-describedby="cm-signup-v">
+<div class="cm-dlg-in">
+<span class="cm-grab" aria-hidden="true"></span>
+<button class="cm-x" type="button" data-close aria-label="关闭"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+<h2 id="cm-signup-h">免费开始</h2>
+<p class="cm-val" id="cm-signup-v">Context Mode Gateway：你的编码智能体记得你的项目，你也看得见它花了多少。Context Mode Engine 从终端即可安装。</p>
+<div class="cm-prov">
+<a class="btn btn-primary" data-provider="github" href="https://console.contextmode.ai/gh-start"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>使用 GitHub 继续</a>
+<a class="btn btn-ghost" data-provider="google" href="https://console.contextmode.ai/g-start"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 009 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 013.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 000 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 00.96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>使用 Google 继续</a>
+</div>
+<p class="cm-fine">免费开始：10,000 次请求，全功能，无需信用卡。登录后，控制台会给你一条接入编码智能体的命令。</p>
+<a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
+</div>
+</dialog>
+<script src="/attribution.js" defer></script>
+<script src="/onboard.js" defer></script>
+<script src="/site.js" defer></script>
+</body>
+</html>

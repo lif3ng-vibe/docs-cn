@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="is-agentic-site-type" content="content">
+<title>One night with Cloudflare's on-demand Workers profiling</title>
+<meta name="description" content="We profiled our live Worker and single Durable Objects with Cloudflare's new profiler, and overload errors fell from 29 in 30 minutes to 0.">
+<link rel="canonical" href="https://contextmode.ai/blog/cloudflare-on-demand-profiling">
+<link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/cloudflare-on-demand-profiling.md" title="One night with Cloudflare's on-demand Workers profiling (Markdown)">
+<link rel="describedby" href="/docs-cn/context-mode/llms.txt">
+<link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Context Mode">
+<meta property="og:title" content="One night with Cloudflare's on-demand Workers profiling">
+<meta property="og:description" content="We profiled our live Worker and single Durable Objects with Cloudflare's new profiler, and overload errors fell from 29 in 30 minutes to 0.">
+<meta property="og:url" content="https://contextmode.ai/blog/cloudflare-on-demand-profiling">
+<meta property="og:image" content="https://contextmode.ai/og/pages/blog-cloudflare-on-demand-profiling.png">
+<meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-cloudflare-on-demand-profiling.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering · Cloudflare: One night with Cloudflare's on-demand profiler.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-10-10">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@contextmode">
+<meta name="twitter:title" content="One night with Cloudflare's on-demand Workers profiling">
+<meta name="twitter:description" content="We profiled our live Worker and single Durable Objects with Cloudflare's new profiler, and overload errors fell from 29 in 30 minutes to 0.">
+<meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-cloudflare-on-demand-profiling.png">
+<meta name="twitter:image:alt" content="Engineering · Cloudflare: One night with Cloudflare's on-demand profiler.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/cloudflare-on-demand-profiling#article","headline":"One night with Cloudflare's on-demand Workers profiling","description":"We profiled our live Worker and single Durable Objects with Cloudflare's new profiler, and overload errors fell from 29 in 30 minutes to 0.","url":"https://contextmode.ai/blog/cloudflare-on-demand-profiling","mainEntityOfPage":"https://contextmode.ai/blog/cloudflare-on-demand-profiling","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-cloudflare-on-demand-profiling.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-10"}]}</script>
+<link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
+<link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/docs-cn/context-mode/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/docs-cn/context-mode/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/docs-cn/context-mode/site.webmanifest">
+<meta name="theme-color" content="#1a56db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/brand.css?v=4c5430e4dd62a1ad">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/docs.css?v=4c5430e4dd62a1ad">
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+    <div class="topnav-menu">
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">产品 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu products-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">节省</div>
+            <a href="/docs-cn/context-mode/context-saving" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h6M3 12h3"/></svg></span><span><div class="dropdown-item-title">上下文节省</div><div class="dropdown-item-desc">工具输出在模型读取之前先行折叠</div></span></a>
+            <a href="/docs-cn/context-mode/code-mode" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">代码模式</div><div class="dropdown-item-desc">由脚本读取数据，只有答案回到上下文</div></span></a>
+            <a href="/docs-cn/context-mode/active-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M9 3v10"/></svg></span><span><div class="dropdown-item-title">活动上下文</div><div class="dropdown-item-desc">每条线程 200K、500K 或 1M 历史</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">记忆</div>
+            <a href="/docs-cn/context-mode/recall" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v5l3 2"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">召回</div><div class="dropdown-item-desc">保留每一步的长会话</div></span></a>
+            <a href="/docs-cn/context-mode/memory" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span><span><div class="dropdown-item-title">记忆</div><div class="dropdown-item-desc">智能体学到的事实，以双时钟保管</div></span></a>
+            <a href="/docs-cn/context-mode/skills" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z"/></svg></span><span><div class="dropdown-item-title">技能</div><div class="dropdown-item-desc">合适的技能，在任务需要时加载</div></span></a>
+            <a href="/docs-cn/context-mode/search" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><span><div class="dropdown-item-title">搜索</div><div class="dropdown-item-desc">每条提示、命令与输出，皆可检索</div></span></a>
+            <a href="/docs-cn/context-mode/session-resume" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="8" height="6" rx="1"/><rect x="6.5" y="7" width="8" height="6" rx="1"/></svg></span><span><div class="dropdown-item-title">会话续接</div><div class="dropdown-item-desc">从停下的地方继续，换一台机器也行</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">控制</div>
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">保护</div><div class="dropdown-item-desc">约束智能体可读、可运行、可访问的规则</div></span></a>
+            <a href="/docs-cn/context-mode/instructions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><span><div class="dropdown-item-title">指令</div><div class="dropdown-item-desc">一次写定的常设指令</div></span></a>
+          </div>
+          <div class="pm-col pm-side">
+            <a href="/docs-cn/context-mode/" class="dropdown-item pm-product"><span><div class="dropdown-item-title">Context Mode Gateway</div><div class="dropdown-item-desc">编码智能体与模型<span class="badge-mini">平台</span>之间的统一端点</div></span></a>
+            <div class="dropdown-label">更多产品</div>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">Context Mode Engine</div><div class="dropdown-item-desc">免费插件：在你机器上的沙箱与索引，支持十一个编码智能体</div></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">解决方案 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu solutions-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">按目标</div>
+            <a href="/docs-cn/context-mode/solutions/cut-agent-spend" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5"/></svg></span><span><div class="dropdown-item-title">削减智能体开销</div><div class="dropdown-item-desc">一次会话的 token 去向</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/secure-coding-agents" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg></span><span><div class="dropdown-item-title">智能体防护栏</div><div class="dropdown-item-desc">在风险调用运行之前将其拦下的规则</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/long-sessions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4.5V8l2.5 1.5"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">长会话</div><div class="dropdown-item-desc">一整天装进一条会话</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/shared-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="3.5"/><circle cx="10.5" cy="8" r="3.5"/></svg></span><span><div class="dropdown-item-title">共享上下文</div><div class="dropdown-item-desc">你自己的记忆，在每条会话、每台机器上都在</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/team-standards" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/><path d="M11 11.5l1.2 1.2L14.5 10"/></svg></span><span><div class="dropdown-item-title">团队规范</div><div class="dropdown-item-desc">团队保护规则。技能仍归各开发者自有</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/agent-visibility" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></span><span><div class="dropdown-item-title">智能体可见性</div><div class="dropdown-item-desc">智能体运行了什么、拦下了什么、花了多少</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/ci" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5l3 3.5-3 3.5M8 12h5"/></svg></span><span><div class="dropdown-item-title">无头 CI</div><div class="dropdown-item-desc">你的智能体进 CI，只要两行环境变量</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">按团队</div>
+            <a href="/docs-cn/context-mode/solutions/developers" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">开发者</div><div class="dropdown-item-desc">记得你项目的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/startups" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5l4-5 3 3 4-7"/><path d="M10.5 4.5h3v3"/></svg></span><span><div class="dropdown-item-title">创业团队</div><div class="dropdown-item-desc">一张账单，一套策略</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/platform-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3"/></svg></span><span><div class="dropdown-item-title">平台团队</div><div class="dropdown-item-desc">每台机器一条命令，用脚本核验</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/security-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></span><span><div class="dropdown-item-title">安全团队</div><div class="dropdown-item-desc">网关上的一条智能体策略，附审计日志</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/engineering-leaders" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg></span><span><div class="dropdown-item-title">工程负责人</div><div class="dropdown-item-desc">看见并掌控全团队的智能体开销</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/enterprise" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="10" height="11.5" rx="1"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 14v-2.5h2V14"/></svg></span><span><div class="dropdown-item-title">大型团队</div><div class="dropdown-item-desc">Standard 之上的年度合约</div></span></a>
+          </div>
+          <div class="sm-feat">
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">团队版保护</div><div class="dropdown-item-desc">每个智能体同一套策略</div></span></a>
+            <span class="sm-links"><a href="/docs-cn/context-mode/use-cases" class="sm-all">浏览 18 个用例 <span aria-hidden="true">→</span></a><a href="/docs-cn/context-mode/solutions" class="sm-all">全部解决方案 <span aria-hidden="true">→</span></a></span>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">资源 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu resources-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">学习</div>
+            <a href="/docs-cn/context-mode/docs/quick-start" class="dropdown-item"><span><div class="dropdown-item-title">快速开始</div><div class="dropdown-item-desc">一条命令接好你的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/docs/cli" class="dropdown-item"><span><div class="dropdown-item-title">CLI</div><div class="dropdown-item-desc">每条命令及其写入内容</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases" class="dropdown-item"><span><div class="dropdown-item-title">用例</div><div class="dropdown-item-desc">每页一个智能体问题，附解法</div></span></a>
+            <a href="/docs-cn/context-mode/blog" class="dropdown-item"><span><div class="dropdown-item-title">博客</div><div class="dropdown-item-desc">Context Mode 如何构建，改了什么</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">实证</div>
+            <a href="/docs-cn/context-mode/docs/benchmarks" class="dropdown-item"><span><div class="dropdown-item-title">基准测试</div><div class="dropdown-item-desc">与 Claude Code 直连的配对运行对比</div></span></a>
+            <a href="/docs-cn/context-mode/docs/how-saving-works" class="dropdown-item"><span><div class="dropdown-item-title">节省原理</div><div class="dropdown-item-desc">token 去了哪里，Context Mode 折叠了什么</div></span></a>
+            <a href="/docs-cn/context-mode/docs/landscape" class="dropdown-item"><span><div class="dropdown-item-title">生态格局</div><div class="dropdown-item-desc">网关与智能体防火墙格局中的 Context Mode</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">社区</div>
+            <a href="https://github.com/mksglu/context-mode" class="dropdown-item"><span><div class="dropdown-item-title">GitHub</div><div class="dropdown-item-desc">Context Mode Engine、issue 与发布</div></span></a>
+            <a href="mailto:sales@context-mode.com" class="dropdown-item"><span><div class="dropdown-item-title">联系销售</div><div class="dropdown-item-desc">sales@context-mode.com</div></span></a>
+            <a href="/docs-cn/context-mode/partners" class="dropdown-item"><span><div class="dropdown-item-title">合作伙伴计划</div><div class="dropdown-item-desc">向团队销售 Context Mode，按单分成</div></span></a>
+            <a href="/docs-cn/context-mode/llms.txt" class="dropdown-item"><span><div class="dropdown-item-title">llms.txt</div><div class="dropdown-item-desc">每页皆有 Markdown 版，供 AI 智能体使用</div></span></a>
+            <a href="https://status.contextmode.ai" class="dropdown-item"><span><div class="dropdown-item-title">状态</div><div class="dropdown-item-desc">每个组件的实时在线率</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">开源</div>
+            <a href="/docs-cn/context-mode/open-source/resources" class="dropdown-item"><span><div class="dropdown-item-title">免费插件资源</div><div class="dropdown-item-desc">指南、数据、源码与 Discord</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases#open-source" class="dropdown-item"><span><div class="dropdown-item-title">免费插件用例</div><div class="dropdown-item-desc">测试日志、issue 分诊、文档调研</div></span></a>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">免费插件</div><div class="dropdown-item-desc">跑在你的智能体里、你的机器上</div></span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/docs-cn/context-mode/engine" class="topnav-item">开源</a>
+      <a href="/docs-cn/context-mode/docs" class="topnav-item">文档</a>
+      <a href="/docs-cn/context-mode/pricing" class="topnav-item">定价</a>
+    </div>
+    <div class="topnav-cta">
+      <a href="https://console.contextmode.ai/app" class="btn btn-ghost">登录</a>
+      <a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="nav">免费开始</a>
+    </div>
+    <details class="topnav-mob">
+      <summary aria-label="菜单"><svg class="i-menu" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="i-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></summary>
+      <div class="topnav-mob-panel">
+        <div class="mob-cta"><a href="https://console.contextmode.ai/app">登录</a><a class="pri" href="https://console.contextmode.ai/login" data-cta="nav-mobile">免费开始</a></div>
+        <details class="mob-acc">
+          <summary>产品 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">节省</p>
+          <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+          <a href="/docs-cn/context-mode/code-mode">代码模式</a>
+          <a href="/docs-cn/context-mode/active-context">活动上下文</a>
+          <p class="mob-h">记忆</p>
+          <a href="/docs-cn/context-mode/recall">召回</a>
+          <a href="/docs-cn/context-mode/memory">记忆</a>
+          <a href="/docs-cn/context-mode/skills">技能</a>
+          <a href="/docs-cn/context-mode/search">搜索</a>
+          <a href="/docs-cn/context-mode/session-resume">会话续接</a>
+          <p class="mob-h">控制</p>
+          <a href="/docs-cn/context-mode/protect">保护</a>
+          <a href="/docs-cn/context-mode/instructions">指令</a>
+          <p class="mob-h">产品</p>
+          <a href="/docs-cn/context-mode/">Context Mode</a>
+          <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>
+        </details>
+        <details class="mob-acc">
+          <summary>解决方案 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">按目标</p>
+          <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a>
+          <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a>
+          <a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a>
+          <a href="/docs-cn/context-mode/solutions/shared-context">共享上下文</a>
+          <a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a>
+          <a href="/docs-cn/context-mode/solutions/agent-visibility">智能体可见性</a>
+          <a href="/docs-cn/context-mode/solutions/ci">无头 CI</a>
+          <p class="mob-h">按团队</p>
+          <a href="/docs-cn/context-mode/solutions/developers">开发者</a>
+          <a href="/docs-cn/context-mode/solutions/startups">创业团队</a>
+          <a href="/docs-cn/context-mode/solutions/platform-teams">平台团队</a>
+          <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a>
+          <a href="/docs-cn/context-mode/solutions/engineering-leaders">工程负责人</a>
+          <a href="/docs-cn/context-mode/solutions/enterprise">大型团队</a>
+          <a href="/docs-cn/context-mode/use-cases">浏览 18 个用例</a>
+          <a href="/docs-cn/context-mode/solutions">全部解决方案</a>
+        </details>
+        <details class="mob-acc">
+          <summary>资源 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+          <a href="/docs-cn/context-mode/docs/cli">CLI</a>
+          <a href="/docs-cn/context-mode/use-cases">用例</a>
+          <a href="/docs-cn/context-mode/blog">博客</a>
+          <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+          <a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>
+          <a href="/docs-cn/context-mode/docs/landscape">生态格局</a>
+          <a href="https://github.com/mksglu/context-mode">GitHub</a>
+          <a href="mailto:sales@context-mode.com">联系销售</a>
+          <a href="/docs-cn/context-mode/partners">合作伙伴计划</a>
+          <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+          <a href="https://status.contextmode.ai">状态</a>
+        </details>
+        <a href="/docs-cn/context-mode/engine">开源</a>
+        <a href="/docs-cn/context-mode/docs">文档</a>
+        <a href="/docs-cn/context-mode/pricing">定价</a>
+      </div>
+    </details>
+  </div>
+</nav>
+<main class="wrap blog-main"><article class="doc blog"><h1>One night with Cloudflare's on-demand Workers profiling</h1>
+<p class="blog-meta"><time datetime="2026-10-10">October 10, 2026</time><span class="blog-tag">Engineering</span><span>7 min read</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
+<p class="lede answer">Every request your coding agent sends through Context Mode passes a Cloudflare Worker and a few Durable Objects. For weeks, our busiest tenant store sometimes answered "Durable Object is overloaded", and requests waited in its queue for seconds. Logs could not tell us why. Then Cloudflare shipped <a href="https://blog.cloudflare.com/workers-on-demand-profiling/">on-demand profiling for deployed Workers</a>. We profiled the live gateway and single Durable Objects, and in one night we fixed what the profiles showed: overload errors went from 29 in 30 minutes to 0.</p>
+
+<h2 id="short">The short version</h2>
+<ul>
+  <li>Profile the one Durable Object that queues, not the whole Worker. That is where we found our causes.</li>
+  <li>Turn on source maps before you need them. Minified frames tell you nothing.</li>
+  <li>Look for code that is correct but runs too often. Our tests were green the whole time.</li>
+  <li>On the busiest store, queue p90 fell from 975 to 2,235&nbsp;ms to 261 to 908&nbsp;ms.</li>
+  <li>We made mistakes too, including two load tests against production. They are below.</li>
+</ul>
+
+<h2 id="feature">What the feature does</h2>
+<p>You ask Cloudflare to profile one deployed Worker version for a few seconds, and you get a standard pprof file back. You can profile the whole Worker, or one Durable Object instance by its namespace id and actor id:</p>
+<pre><code># CPU or heap profile of the whole Worker, 10 to 30 s.
+cf workers versions profile &lt;version-id&gt; --worker-id &lt;worker&gt; --duration-ms 25000 --profile-type cpu &gt; gw.pb
+
+# One Durable Object instance: namespace id plus the actor id (hex of idFromName).
+cf workers versions profile &lt;version-id&gt; --worker-id &lt;worker&gt; \
+  --namespace-id &lt;ns-id&gt; --actor-id &lt;actor-id&gt; --duration-ms 25000 --profile-type cpu &gt; store.pb</code></pre>
+<p>Two things made it useful for us:</p>
+<ul>
+  <li><strong>Source maps.</strong> Our bundle is minified. With <code>upload_source_maps</code> on, frames come back as real files and lines (<code>ledger-store.ts:212</code>), not <code>index.js:160914</code>.</li>
+  <li><strong>Per-object profiles.</strong> A Durable Object is a single-threaded actor. When one instance is slow, every request to it waits. Profiling that one instance is what found our causes.</li>
+</ul>
+<p>We read the files with a 100-line Python script, with no Go toolchain. It sums samples by function and by "stack contains", and caps each sample (see the pitfalls).</p>
+
+<h2 id="method">The order that worked</h2>
+<ol>
+  <li><strong>Count the errors first.</strong> Group error events by message, Worker and minute in Workers Observability. This tells you which Worker and which minutes to profile.</li>
+  <li><strong>Find the slow object.</strong> Our admin endpoint reports queue time, rows read and hold time per route for each Durable Object. The busiest tenant store stood out: p90 queue 975 to 2,235&nbsp;ms, max 5,233&nbsp;ms.</li>
+  <li><strong>Profile that object</strong> several times during real traffic, 20 to 25&nbsp;s each, about a minute apart.</li>
+  <li><strong>Read each function's share of busy CPU</strong>, not raw time.</li>
+  <li><strong>Fix, deploy, profile again</strong>, and compare the same numbers.</li>
+</ol>
+
+<h2 id="found">What the profiles showed</h2>
+<h3>The store: correct code that ran on every request</h3>
+<div class="tablewrap"><table>
+  <thead><tr><th>Function</th><th>Share of busy CPU</th><th>What it was doing</th></tr></thead>
+  <tbody>
+    <tr><td>Schema setup</td><td class="mono">10 to 25%</td><td>About 65 CREATE and ALTER statements on every request to two routes. Each ALTER threw "duplicate column" and was caught.</td></tr>
+    <tr><td>Background sweep</td><td class="mono">12 to 20%</td><td>Listed a whole index in one call, with rows as large as 256&nbsp;KB.</td></tr>
+    <tr><td>Garbage collector</td><td class="mono">3 to 44%</td><td>Mostly right after the sweep and large reads.</td></tr>
+    <tr><td>The real work</td><td class="mono">12 to 16%</td><td>The part that should be there.</td></tr>
+  </tbody>
+</table></div>
+<p>None of this showed in logs. The schema setup was correct. It ran on every request instead of once.</p>
+
+<h3>The meter: parsing state the route never used</h3>
+<p><code>fetch</code> was 69% of busy CPU. Its first line read and parsed a per-call ring of as much as 100&nbsp;KB on every request, even on routes that never use it.</p>
+
+<h3>The console: whole tables per call</h3>
+<p>Our row counters showed console routes that read whole tables: 78,732 rows for the sessions list, 78,638 for daily ops, 41,197 for one chart.</p>
+
+<h3>The gateway: small strings, lots of garbage</h3>
+<p>In the stateless Worker, the garbage collector took 66 to 78% of busy CPU. The largest JavaScript items: measuring the byte length of the request JSON (15.3%) and hashing it (4.7%), both by building many small strings.</p>
+
+<h2 id="fixed">What we fixed</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>Fix</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><td>Schema statements run once per object instance, with a retry if they throw</td><td>10 to 25% of store CPU to 0 to 1.5%</td></tr>
+    <tr><td>The sweep reads pages of 32 keys, one full pass per hour</td><td>12 to 20% to 0 to 3.9%</td></tr>
+    <tr><td>The meter reads its ring only on the routes that use it</td><td>No ring read on other routes</td></tr>
+    <tr><td>Daily ops reads the per-day counters we already keep</td><td>78,638 rows to one day plus at most 30 counter rows</td></tr>
+    <tr><td>Byte length and hash read the JSON value directly</td><td>About 20% of gateway CPU on that path removed; forwarded bytes identical</td></tr>
+    <tr><td>Non-urgent calls skip a store for 30&nbsp;s after it answers "overloaded"</td><td>Less pile-up on a busy store</td></tr>
+    <tr><td>A per-isolate cache limited only by count got a 4&nbsp;MB byte limit</td><td>Removes a path to about 100&nbsp;MB in a 128&nbsp;MB isolate</td></tr>
+    <tr><td>Background object calls catch, count and log their errors</td><td>An overload no longer shows as an unhandled exception</td></tr>
+  </tbody>
+</table></div>
+<p>Each fix has a test that fails on the old code. We checked that the bytes we forward did not change, and ran a real agent session through the gateway before and after each deploy.</p>
+
+<figure class="bl-fig" aria-label="Busiest store, queue p90: 975 to 2,235 ms before, 261 to 908 ms after">
+  <div class="bl-bars">
+    <div class="bl-bar"><b>Queue p90, before</b><span class="t"><i style="--w:100%"></i></span><em>975 to 2,235 ms</em></div>
+    <div class="bl-bar now"><b>Queue p90, after</b><span class="t"><i style="--w:40.6%"></i></span><em>261 to 908 ms</em></div>
+  </div>
+  <figcaption>Busiest tenant store. Bars show the top of each range.</figcaption>
+</figure>
+
+<div class="tablewrap"><table>
+  <thead><tr><th>Busiest store</th><th>Before</th><th>After</th></tr></thead>
+  <tbody>
+    <tr><td>Schema setup, share of busy CPU</td><td class="mono">10 to 25%</td><td class="mono">0 to 1.5%</td></tr>
+    <tr><td>Sweep, share</td><td class="mono">12 to 20%</td><td class="mono">0 to 3.9%</td></tr>
+    <tr><td>Garbage collector, share</td><td class="mono">3 to 44%</td><td class="mono">4 to 19%</td></tr>
+    <tr><td>Queue p90</td><td class="mono">975 to 2,235 ms</td><td class="mono">261 to 908 ms</td></tr>
+    <tr><td>Queue max</td><td class="mono">5,233 ms</td><td class="mono">341 to 3,328 ms</td></tr>
+    <tr><td>"Durable Object is overloaded" errors</td><td class="mono">29 in 30 min</td><td class="mono">0 in the hours after</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="pitfalls">Pitfalls we hit</h2>
+<ol>
+  <li><strong>"latest" is not what is running.</strong> It is the newest upload, often a preview with no traffic, and you get "No recent executions were found". Pass the deployed version id.</li>
+  <li><strong>Space captures about 60&nbsp;s apart.</strong> Back-to-back captures got <code>429 Too Many Requests</code>.</li>
+  <li><strong>Cap each CPU sample.</strong> A sample carries the time since the previous one, so the first sample after an I/O wait carries the whole wait. Uncapped, a 13&nbsp;s idle gap looks like a hot function. We cap at 5&nbsp;ms and report the removed time apart.</li>
+  <li><strong>A quiet object has no isolate.</strong> "no loaded isolate" means it was idle. Profile during real traffic.</li>
+  <li><strong>Heap captures of the stateless Worker were often empty.</strong> Two of about ten tries returned samples. CPU captures were reliable.</li>
+  <li><strong>A heap profile shows what is alive, not what one request makes.</strong> One capture blamed a CSS helper and the UI router for half the heap. Both are built once per isolate and kept. The profile was right; our reading was wrong. Count constructions before you fix what a heap profile shows.</li>
+  <li><strong>A profile can hold string data.</strong> Keep raw files out of git and share only function names and lines.</li>
+  <li><strong>A capture that is 95 to 100% garbage collector</strong> tells you there is heap pressure, not where. Pair it with a heap capture.</li>
+</ol>
+
+<h2 id="wrong">What we did wrong</h2>
+<ul>
+  <li><strong>We load-tested production.</strong> To prove a memory fix, we sent 20&nbsp;MB bodies from 15 to 30 test tenants at the live gateway. It reproduced the crash: 2 "exceeded memory limit" errors in the first run, 76 in one minute in the second. A killed isolate fails every request it holds, real users' requests too. We stopped and moved all load proof to local probes. We should have started there.</li>
+  <li><strong>We shipped a fix that was not enough.</strong> The first memory fix bounded a cache, and the crash came back. We should have counted every whole copy of a large body before the first fix.</li>
+  <li><strong>The profile found what our tests did not.</strong> The schema bug had a passing test, because the test checked correctness, not cost.</li>
+</ul>
+
+<h2 id="wishlist">What could be better</h2>
+<p>Our wish list for Cloudflare, from one night of use:</p>
+<ul>
+  <li>Reliable heap profiles for stateless Workers. CPU without heap leaves memory kills hard to explain.</li>
+  <li>Request size and route on "exceeded memory limit" events. Today we match them by minute.</li>
+  <li>A per-object view in the dashboard: which Durable Object instance queued, and for how long.</li>
+  <li>Profiling started by an error, for example the next 10&nbsp;s after an overload, to catch the moment itself.</li>
+</ul>
+
+<h2 id="takeaways">Takeaways</h2>
+<ol>
+  <li>Turn on source maps before you need them.</li>
+  <li>Profile the one Durable Object that queues, not the whole Worker.</li>
+  <li>Look for correct code that runs too often: schema setup, full scans, parsing state the route does not use.</li>
+  <li>Garbage collector share is a symptom. Find the allocations.</li>
+  <li>Prove load and memory fixes locally. Production profiling is for finding causes, not for stress.</li>
+</ol>
+<p>More from the same request path: <a href="/docs-cn/context-mode/blog/durable-objects-in-production">Durable Objects in production: 14 lessons from Slipstream</a>. Live uptime for every component is on the <a href="https://status.contextmode.ai">status page</a>. To put your own agent on this path, start with the <a href="/docs-cn/context-mode/docs/quick-start">quick start</a>.</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="cloudflare-on-demand-profiling">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+</article></main>
+<footer>
+  <div class="wrap x-foot-grid">
+    <div class="x-foot-brand">
+      <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+      <p>编码智能体与模型之间的控制面。</p>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">产品</p>
+      <a href="/docs-cn/context-mode/">Context Mode</a>
+      <a href="/docs-cn/context-mode/engine">Engine</a>
+      <a href="/docs-cn/context-mode/open-source/stats">开源数据</a>
+      <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+      <a href="/docs-cn/context-mode/recall">召回</a>
+      <a href="/docs-cn/context-mode/protect">保护</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">资源</p>
+      <a href="/docs-cn/context-mode/docs">文档</a>
+      <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+      <a href="/docs-cn/context-mode/docs/ci">无头 CI</a>
+      <a href="/docs-cn/context-mode/pricing">定价</a>
+      <a href="/docs-cn/context-mode/blog">博客</a>
+      <a href="https://status.contextmode.ai">状态</a>
+      <a href="/docs-cn/context-mode/brand">品牌</a>
+      <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+    </div>
+    <div class="x-foot-col footer-bench">
+      <p class="x-foot-h">基准测试</p>
+      <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+      <a href="/docs-cn/context-mode/benchmarks/vs-induction">对比 Induction</a>
+      <a href="/docs-cn/context-mode/try">试用</a>
+      <a href="https://github.com/contextmode/ci-agent-bench/generate">复现</a>
+    </div>
+    <div class="x-foot-col footer-guides">
+      <p class="x-foot-h">指南</p>
+      <a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a>
+      <a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">什么是编码智能体网关？</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">公司</p>
+      <a href="/docs-cn/context-mode/about">关于</a>
+      <a href="/docs-cn/context-mode/contact">联系</a>
+      <a href="/docs-cn/context-mode/privacy">隐私</a>
+      <a href="/docs-cn/context-mode/security">安全</a>
+      <a href="/docs-cn/context-mode/partners">合作伙伴</a>
+      <a href="https://console.contextmode.ai/app">控制台</a>
+      <a href="https://github.com/mksglu/context-mode">GitHub</a>
+      <a href="mailto:sales@context-mode.com">联系销售</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="x-foot-base">
+    <span>© 2026 MKSF LTD <a class="x-foot-status" href="https://status.contextmode.ai"><i></i><span>状态</span></a></span>
+    <span class="footer-addr">MKSF LTD · Suite 8805 5 Brayford Square · London E1 0SG · United Kingdom</span>
+  </div></div>
+</footer>
+
+
+<dialog class="cm-dlg" id="cm-signup" aria-labelledby="cm-signup-h" aria-describedby="cm-signup-v">
+<div class="cm-dlg-in">
+<span class="cm-grab" aria-hidden="true"></span>
+<button class="cm-x" type="button" data-close aria-label="关闭"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+<h2 id="cm-signup-h">免费开始</h2>
+<p class="cm-val" id="cm-signup-v">Context Mode Gateway：你的编码智能体记得你的项目，你也看得见它花了多少。Context Mode Engine 从终端即可安装。</p>
+<div class="cm-prov">
+<a class="btn btn-primary" data-provider="github" href="https://console.contextmode.ai/gh-start"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>使用 GitHub 继续</a>
+<a class="btn btn-ghost" data-provider="google" href="https://console.contextmode.ai/g-start"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 009 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 013.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 000 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 00.96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>使用 Google 继续</a>
+</div>
+<p class="cm-fine">免费开始：10,000 次请求，全功能，无需信用卡。登录后，控制台会给你一条接入编码智能体的命令。</p>
+<a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
+</div>
+</dialog>
+<script src="/attribution.js" defer></script>
+<script src="/onboard.js" defer></script>
+<script src="/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{"step": "warmup", "at": "12:35:32", "load1": 4.06, "mem_avail_mb": 4064}
+{"step": "bench", "at": "12:35:38", "load1": 4.45, "mem_avail_mb": 3650}
+{"step": "bench", "label": "orange", "scenario": "version", "n": 50, "conc": 2, "p50": 1.6, "p95": 4.7, "p99": 29.1, "rps": 627, "errors": 0}
+{"step": "bench", "label": "orange", "scenario": "version", "n": 2000, "conc": 10, "p50": 3, "p95": 7.6, "p99": 13.6, "rps": 2636, "errors": 0}
+{"step": "bench", "label": "orange", "scenario": "auth401", "n": 2000, "conc": 10, "p50": 2.1, "p95": 6, "p99": 15.5, "rps": 3792, "errors": 0}
+{"step": "bench", "label": "orange", "scenario": "do_read", "n": 2000, "conc": 20, "p50": 36, "p95": 56.1, "p99": 62.4, "rps": 545, "errors": 0}
+{"step": "bench", "label": "orange", "scenario": "do_write", "n": 2000, "conc": 20, "p50": 128.3, "p95": 204.3, "p99": 248, "rps": 151, "errors": 0}
+{"step": "throughput", "at": "12:35:56", "load1": 4.51, "mem_avail_mb": 2833}
+{"step": "throughput_c10", "secs": 30, "requests": 13845, "errors": 0, "err_kinds": {}, "p50": 16.1, "p95": 52.6, "p99": 74.7, "max_ms": 282, "lb_retries": 0, "versions_seen": {"orange-p5": 60}}
+{"step": "scale200", "at": "12:36:26", "load1": 5.87, "mem_avail_mb": 2455}
+{"step": "scale200", "secs": 61.3, "C": 16, "N": 200, "ports": ["9917", "9927"], "ok": 151, "ex": {"500 Internal Server Error": 49}}
+{"step": "scale400", "at": "12:39:33", "load1": 11.16, "mem_avail_mb": 2374}
+{"step": "scale400", "secs": 1.1, "C": 16, "N": 400, "ports": ["9917", "9927"], "ok": 0, "ex": {"500 Internal Server Error": 400}}
+{"step": "scale1000", "at": "12:39:34", "load1": 11.16, "mem_avail_mb": 2270}
+{"step": "scale1000", "secs": 2.3, "C": 16, "N": 1000, "ports": ["9917", "9927"], "ok": 0, "ex": {"500 Internal Server Error": 1000}}
+{"step": "warmup", "at": "12:41:42", "load1": 3.4, "mem_avail_mb": 3099}
+{"step": "bench", "at": "12:41:59", "load1": 3.08, "mem_avail_mb": 3063}
+{"step": "bench", "label": "orange", "scenario": "version", "n": 50, "conc": 2, "p50": 0.8, "p95": 3.3, "p99": 27.4, "rps": 948, "errors": 0}
+{"step": "bench", "label": "orange", "scenario": "version", "n": 2000, "conc": 10, "p50": 2.7, "p95": 8.2, "p99": 15.6, "rps": 2559, "errors": 0}
+{"step": "bench", "label": "orange", "scenario": "auth401", "n": 2000, "conc": 10, "p50": 1.8, "p95": 4.5, "p99": 10.6, "rps": 4611, "errors": 0}
+{"step": "bench", "label": "orange", "scenario": "do_read", "n": 2000, "conc": 20, "p50": 29.9, "p95": 63.7, "p99": 108.1, "rps": 596, "errors": 0}
+{"step": "bench", "label": "orange", "scenario": "do_write", "n": 2000, "conc": 20, "p50": 102.5, "p95": 432.4, "p99": 640.5, "rps": 130, "errors": 0}
+{"step": "throughput", "at": "12:42:19", "load1": 3.88, "mem_avail_mb": 2744}
+{"step": "throughput_c10", "secs": 30, "requests": 13911, "errors": 0, "err_kinds": {}, "p50": 17.1, "p95": 47.2, "p99": 69, "max_ms": 437, "lb_retries": 0, "versions_seen": {"orange-p5": 60}}
+{"step": "scale200", "at": "12:42:49", "load1": 4.06, "mem_avail_mb": 2692}
+{"step": "scale200", "secs": 13.8, "C": 16, "N": 200, "ports": ["9917", "9927"], "ok": 200, "ex": {}}
+{"step": "scale400", "at": "12:43:03", "load1": 3.97, "mem_avail_mb": 1805}
+{"step": "scale400", "secs": 226.3, "C": 16, "N": 400, "ports": ["9917", "9927"], "ok": 383, "ex": {"502 {\"code\":\"request_outcome_unknown\",\"group\":\"guard\",\"message\":\"The actor received the request but stopped or disconnected before answering, so it may have run; it": 16, "500 Internal Server Error": 1}}
+{"step": "scale1000", "at": "12:52:54", "load1": 11.95, "mem_avail_mb": 4313}
+{"step": "scale1000", "secs": 392.0, "C": 16, "N": 1000, "ports": ["9917", "9927"], "ok": 969, "ex": {"502 {\"code\":\"request_outcome_unknown\",\"group\":\"guard\",\"message\":\"The actor received the request but stopped or disconnected before answering, so it may have run; it": 20, "500 Internal Server Error": 9, "net TypeError: fetch failed": 2}}
+{"step": "kill9", "secs": 60, "kill_at_s": 15, "attempted": 337, "acked": 267, "errors": 70, "outage_ms": 34920, "first_err_after_kill_ms": 46, "acked_lost": 0}
+{"step": "rolling_run1", "note": "lbload 150s ended before node2 restart", "lb": {"secs": 150, "requests": 111947, "errors": 16462, "err_kinds": {"500": 16462}, "p50": 6, "p95": 40.8, "p99": 90.8, "max_ms": 2420, "lb_retries": 5024, "versions_seen": {"orange-p5": 279}}, "rr": "n1 169.9s (graceful TERM took ~145s to exit), n2 33.8s (unloaded)"}
+{"step": "rolling", "lb": {"secs": 330, "requests": 283726, "errors": 40494, "err_kinds": {"500": 30626, "502": 1, "TypeError": 9867}, "p50": 5.7, "p95": 35.3, "p99": 57.3, "max_ms": 2162, "lb_retries": 13141, "versions_seen": {"orange-p5": 595}}, "rr": "n1 307.1s (graceful TERM drain), n2 43.1s", "health": "/__version (orange has no readiness route)"}

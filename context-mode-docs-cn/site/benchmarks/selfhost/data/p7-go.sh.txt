@@ -1,0 +1,34 @@
+#!/bin/bash
+# p7t full run on Celesto xl, tmpfs: rustfs + buckets + orange-up (go1), then go2 identical to the disk run (perf,kill9,rolling; raw; scale attempt 2; startup; Rivet team reference config scale 200/400/1000 x3).
+ulimit -Hn 524288; ulimit -n 524288
+R=/workspace/selfhost-research; cd $R; P=p6/progress.log
+log(){ echo "$(date +%T) p7 $*" >> $P; }
+c503(){ grep -c namespace_lock_timeout $R/p6/logs/rustfs.log 2>/dev/null; }
+setsid -f bash p7/mon.sh; log "go start (tmpfs /mnt/cmram, ulimit -n $(ulimit -n))"
+setsid -f p3/airgap/inns.sh bash -c "echo \$\$ > $R/state/p6/rustfs.pid; exec $R/p4/run-rustfs.sh > $R/p6/logs/rustfs.log 2>&1"
+for i in $(seq 1 60); do c=$(ip netns exec cmair curl -s -o /dev/null -w '%{http_code}' -m 2 http://127.0.0.1:9310/); [ "$c" != 000 ] && break; sleep 1; done; log "rustfs http $c"
+for b in cm-cold rivet-p6 rivet-p6s; do p3/airgap/inns.sh node $R/p6/rfs.mjs mb $b >> $P 2>&1; done
+for b in rivet-p6 rivet-p6s; do p3/airgap/inns.sh node $R/p6/rfs.mjs ver $b >> $P 2>&1; done
+bash p6/orange-up.sh; log "go1 done; rustfs 503 so far: $(c503)"
+log "go2 start"
+P1=9917 PS=9917,9927 SAMPLES="'engine-cli-linux-x64-musl/rivet-engine' 'oo-cli/node_modules' 'rustfs server'" \
+HEALTH_TPL='http://{host}:{port}/cdn-cgi/orange/ready' KILL_PIDFILE=$R/state/p6/orange1.pid KILL_TREE=1 RR_PIDTPL="$R/state/p6/orange{n}.pid" RR_SECS=330 STEPS=perf,kill9,rolling \
+  bash p6/run-target.sh orange > p6/logs/run-orange.out 2>&1
+log "run-target done; rustfs 503 so far: $(c503)"
+p6/run-raw.sh orange 9917
+HEALTH_TPL='http://{host}:{port}/cdn-cgi/orange/ready' SKIP=bench,throughput p6/perf.sh orange 9917 9917,9927 'engine-cli-linux-x64-musl/rivet-engine' 'oo-cli/node_modules' 'rustfs server' > p6/logs/perf-orange-scale2.log 2>&1
+log "orange scale attempt 2: $(grep '"ok"' p6/results/orange.jsonl | tail -3 | python3 -c "import sys,json;print([(j['N'],j['ok'],j['secs']) for j in map(json.loads,sys.stdin)])")"
+bash p7/startup.sh; log "startup: $(grep -E 'cold_start|node_rss_idle' p6/results/orange.jsonl | tr '\n' ' ')"
+grep -h 'lease expired\|fenced' p6/logs/rivet*.log | wc -l > /root/p7/p6cfg-fence-count.txt
+log "p6 config: rustfs 503 so far: $(c503); fence lines $(cat /root/p7/p6cfg-fence-count.txt); engine rc=1 exits $(grep -c 'exited rc=1' p6/logs/rivet1.log)/$(grep -c 'exited rc=1' p6/logs/rivet2.log)/$(grep -c 'exited rc=1' p6/logs/rivet3.log)"
+bash p7/stop.sh p6 >> $P 2>&1; log "p6-config stack stopped"
+sed -i 's/^export RIVET__STORAGE__LOG_SHARD__MAX_DISK_BYTES=.*$/# p7: disk caps removed (as in the Celesto disk run), pure reference engine.json/' p6/sx/rivet-engine.sh
+bash p6/sx/up.sh
+NS="200 400 1000" bash p6/sx/scale.sh ref-haproxy 8080
+NS="1000" bash p6/sx/scale.sh ref-haproxy-2 8080
+NS="1000" bash p6/sx/scale.sh ref-haproxy-3 8080
+grep -h 'lease expired\|fenced' p6/logs/sx-rivet*.log | wc -l > /root/p7/sx-fence-count.txt
+log "sx: rustfs 503 total: $(c503); fence lines $(cat /root/p7/sx-fence-count.txt); engine rc=1 exits $(grep -c 'exited rc=1' p6/logs/sx-rivet1.log)/$(grep -c 'exited rc=1' p6/logs/sx-rivet2.log)/$(grep -c 'exited rc=1' p6/logs/sx-rivet3.log)"
+bash p7/stop.sh p6s >> $P 2>&1; log "sx stack stopped"
+kill -9 $(cat state/p6/rustfs.pid) 2>/dev/null; pkill -9 -f 'rustfs server'; pkill -f p7/mon.sh; log "rustfs + monitor stopped"
+bash p7/collect.sh; log "go DONE"

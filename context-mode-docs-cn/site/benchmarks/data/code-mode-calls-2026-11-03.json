@@ -1,0 +1,156 @@
+{
+  "date": "2026-11-03",
+  "what": "Code Mode demo: the ctx_execute and ctx_batch calls an agent made, with their parameters and results, copied word for word from the plugin evidence.",
+  "source": {
+    "repo": "https://github.com/mksglu/context-mode",
+    "branch": "main",
+    "commit": "e2a3d6d850ba0d3203cb16a9da6db4294cb61473",
+    "builder": "scripts/publish-tic-calls.mjs"
+  },
+  "bytes": "produced_bytes: what the commands or script printed in the sandbox. returned_bytes: the result text the agent got. raw_bytes: the source data, measured outside the run. ctx_bytes: all tool results of the run that reached the chat.",
+  "jobs": [
+    {
+      "id": "04-api-json",
+      "label": "JSON API, 5,000 records",
+      "question": "Fetch https://jsonplaceholder.typicode.com/photos. Which photo has the longest title (give its id and title), and how many photos have a title that contains the word \"est\"?",
+      "raw_bytes": 1039898,
+      "raw_source": "jsonplaceholder /photos JSON, 5000 records",
+      "ctx_bytes": 393,
+      "agent": "Claude Code",
+      "agent_version": "2.1.312",
+      "model": "claude-haiku-5-5",
+      "version": "2.0.0-next.26",
+      "date": "2026-11-02",
+      "source": "https://raw.githubusercontent.com/mksglu/context-mode/main/bench/evidence/try-it-2026-11-02/04-api-json.json",
+      "calls": [
+        {
+          "tool": "ctx_execute",
+          "input": {
+            "language": "javascript",
+            "code": "const res = await fetch(\"https://jsonplaceholder.typicode.com/photos\");\nif (!res.ok) throw new Error(\"HTTP \" + res.status);\nconst photos = await res.json();\nlet longest = null;\nfor (const p of photos) {\n  if (!longest || p.title.length > longest.title.length) longest = p;\n}\nconst withEst = photos.filter(p => p.title.includes(\"est\")).length;\nconst ties = photos.filter(p => p.title.length === longest.title.length).map(p => p.id);\nconsole.log(JSON.stringify({ total: photos.length, longest: { id: longest.id, title: longest.title, length: longest.title.length }, longestTieIds: ties, titlesContainingEst: withEst }, null, 2));",
+            "intent": "longest photo title and count of titles containing \"est\""
+          },
+          "result": "exit 0 · 239 B\n{\n  \"total\": 5000,\n  \"longest\": {\n    \"id\": 653,\n    \"title\": \"temporibus commodi et fugit doloremque reprehenderit exercitationem necessitatibus aut\",\n    \"length\": 86\n  },\n  \"longestTieIds\": [\n    653\n  ],\n  \"titlesContainingEst\": 892\n}",
+          "produced_bytes": 239,
+          "returned_bytes": 254
+        },
+        {
+          "tool": "ctx_execute",
+          "input": {
+            "language": "javascript",
+            "code": "const photos = await (await fetch(\"https://jsonplaceholder.typicode.com/photos\")).json();\nconst wholeWord = photos.filter(p => /\\best\\b/.test(p.title)).length;\nconsole.log(JSON.stringify({ wholeWordEst: wholeWord, substringEst: photos.filter(p => p.title.includes(\"est\")).length }));",
+            "intent": "count titles with \"est\" as a whole word vs substring"
+          },
+          "result": "exit 0 · 40 B\n{\"wholeWordEst\":597,\"substringEst\":892}",
+          "produced_bytes": 40,
+          "returned_bytes": 54
+        }
+      ]
+    },
+    {
+      "id": "06-large-log",
+      "label": "Server log, 1,999 lines",
+      "question": "Here is a Linux syslog sample: https://raw.githubusercontent.com/logpai/loghub/master/Linux/Linux_2k.log. How many authentication failures does it contain, and which 3 remote hosts caused the most?",
+      "raw_bytes": 216485,
+      "raw_source": "Linux_2k.log, 1999 lines",
+      "ctx_bytes": 566,
+      "agent": "Claude Code",
+      "agent_version": "2.1.312",
+      "model": "claude-haiku-5-5",
+      "version": "2.0.0-next.26",
+      "date": "2026-11-02",
+      "source": "https://raw.githubusercontent.com/mksglu/context-mode/main/bench/evidence/try-it-2026-11-02/06-large-log.json",
+      "calls": [
+        {
+          "tool": "ctx_execute",
+          "input": {
+            "language": "shell",
+            "code": "d=$(mktemp -d) && cd \"$d\" && curl -sSfL -o Linux_2k.log https://raw.githubusercontent.com/logpai/loghub/master/Linux/Linux_2k.log && echo \"lines: $(wc -l < Linux_2k.log)\" && echo \"auth failure lines: $(grep -c 'authentication failure' Linux_2k.log)\" && echo \"--- failure lines with non-empty rhost, top 3 ---\" && grep 'authentication failure' Linux_2k.log | grep -o 'rhost=[^ ]*' | grep -v '^rhost=$' | sort | uniq -c | sort -rn | head -3 && echo \"--- distinct rhosts among failures ---\" && grep 'authentication failure' Linux_2k.log | grep -o 'rhost=[^ ]*' | sort -u | wc -l && echo \"--- failure lines with empty rhost ---\" && grep 'authentication failure' Linux_2k.log | grep -c 'rhost= ' ",
+            "intent": "authentication failure counts and top rhost values"
+          },
+          "result": "exit 0 · 273 B\nlines:     1999\nauth failure lines: 490\n--- failure lines with non-empty rhost, top 3 ---\n  80 rhost=150.183.249.110\n  23 rhost=n219076184117.netvigator.com\n  23 rhost=207.243.167.114\n--- distinct rhosts among failures ---\n      48\n--- failure lines with empty rhost ---\n1",
+          "produced_bytes": 273,
+          "returned_bytes": 288
+        },
+        {
+          "tool": "ctx_execute",
+          "input": {
+            "language": "shell",
+            "code": "cd \"$(ls -td /tmp/tmp.* 2>/dev/null | head -1)\" 2>/dev/null || cd \"$TMPDIR\"; f=$(ls -t */Linux_2k.log 2>/dev/null | head -1); grep 'authentication failure' \"$f\" | grep -o 'rhost=[^ ]*' | sort | uniq -c | sort -rn | head -6"
+          },
+          "result": "exit 0 · 0 B\n",
+          "produced_bytes": 0,
+          "returned_bytes": 14
+        },
+        {
+          "tool": "ctx_execute",
+          "input": {
+            "language": "shell",
+            "code": "d=$(mktemp -d) && cd \"$d\" && curl -sSfL -o Linux_2k.log https://raw.githubusercontent.com/logpai/loghub/master/Linux/Linux_2k.log && grep 'authentication failure' Linux_2k.log | grep -o 'rhost=[^ ]*' | sort | uniq -c | sort -rn | head -6"
+          },
+          "result": "  80 rhost=150.183.249.110\n  23 rhost=n219076184117.netvigator.com\n  23 rhost=207.243.167.114\n  20 rhost=60.30.224.116\n  15 rhost=195.129.24.210\n  14 rhost=218.188.2.4\n",
+          "produced_bytes": 168,
+          "returned_bytes": 168
+        }
+      ]
+    },
+    {
+      "id": "07-web-page",
+      "label": "Web page, top 10 stories",
+      "question": "What are the top 10 stories on the Hacker News front page right now? Give title, points and domain for each.",
+      "raw_bytes": 35087,
+      "raw_source": "news.ycombinator.com HTML",
+      "ctx_bytes": 1501,
+      "agent": "Claude Code",
+      "agent_version": "2.1.312",
+      "model": "claude-haiku-5-5",
+      "version": "2.0.0-next.26",
+      "date": "2026-11-02",
+      "source": "https://raw.githubusercontent.com/mksglu/context-mode/main/bench/evidence/try-it-2026-11-02/07-web-page.json",
+      "calls": [
+        {
+          "tool": "ctx_execute",
+          "input": {
+            "language": "python",
+            "code": "import subprocess, re, html\nout = subprocess.run([\"curl\",\"-sL\",\"--max-time\",\"30\",\"https://news.ycombinator.com/\"],capture_output=True,text=True).stdout\nrows = re.findall(r'<tr class=\"athing[^\"]*\" id=\"(\\d+)\">.*?<span class=\"titleline\"><a href=\"([^\"]+)\">(.*?)</a>(?:\\s*<span class=\"sitebit comhead\">\\s*\\(<a href=\"[^\"]*\"><span class=\"sitestr\">(.*?)</span></a>\\)</span>)?', out, re.S)\nscores = dict(re.findall(r'<span class=\"score\" id=\"score_(\\d+)\"[^>]*>(\\d+) points?</span>', out))\nfor i,(id_,href,title,dom) in enumerate(rows[:10],1):\n    print(f\"{i}. {html.unescape(re.sub('<[^>]+>','',title))} | points: {scores.get(id_,'?')} | domain: {dom or 'none (HN internal)'}\")\nprint(\"rows found:\", len(rows))"
+          },
+          "result": "1. Show HN: Wikihack – HackerTube, but for Wikipedia articles mentioned on HN | points: 93 | domain: wikihack.netlify.app\n2. Show HN: HackerBooks – HackerTube, but for books mentioned on HN | points: 1305 | domain: hackerbooks.org\n3. Postgres 19 is late because so many more bugs are being found now | points: 348 | domain: rhaas.blogspot.com\n4. F/OSS Comics #13: BSD Unix, Part 3 – The Beginning of BSD Unix | points: 100 | domain: fosscomics.com\n5. HackerTube: YouTube built from videos recommended by HN | points: 2512 | domain: karpathy.bearblog.dev\n6. Ask HN: Which TV do you recommend for privacy? | points: 329 | domain: none (HN internal)\n7. Mystery of 60-Second Fluctuations in Power Grids Solved | points: 103 | domain: fz-juelich.de\n8. Bones may release proteins that slow aging and extend life span | points: 51 | domain: science.org\n9. Trigger.dev customer environment variables exposed | points: 73 | domain: trigger.dev\n10. Nibnib: Image compression with extreme decompression speed | points: 135 | domain: github.com/raphlinus\nrows found: 28\n",
+          "produced_bytes": 1064,
+          "returned_bytes": 1064
+        }
+      ]
+    },
+    {
+      "id": "ctx-batch-vite",
+      "label": "Git log, 300 commits",
+      "question": "Which of the last 300 vitejs/vite commits fix the server, and which are v8.3 releases?",
+      "raw_bytes": 318426,
+      "raw_source": "output of the two commands on vitejs/vite at b3cb057",
+      "ctx_bytes": 11688,
+      "agent": "Node MCP client (batch-call.mjs)",
+      "agent_version": "v26.8.1",
+      "model": null,
+      "version": "2.0.0-next.34",
+      "date": "2026-11-03",
+      "source": "https://raw.githubusercontent.com/mksglu/context-mode/main/bench/evidence/ctx-batch-2026-11-03/ctx-batch-vite.json",
+      "calls": [
+        {
+          "tool": "ctx_batch",
+          "input": {
+            "commands": [
+              "git shortlog -sn -300 HEAD",
+              "git log --stat --format='commit %h %an: %s' -300"
+            ],
+            "queries": [
+              "fix(server)",
+              "release: v8.3"
+            ]
+          },
+          "result": "## fix(server)\n docs/guide/troubleshooting.md | 14 ++++++++++++++\n 1 file changed, 14 insertions(+)\ncommit 6894f5c kingmaker: fix(server): handle file watcher errors without crashing (#23503)\n packages/vite/CHANGELOG.md | 32 ++++++++++++++++++++++++++++++++\n packages/vite/package.json |  2 +-\n 2 files changed, 33 insertions(+), 1 deletion(-)\ncommit b28db28 owenn: fix(server): match static aliases on path boundaries (#23643)\n packages/vite/CHANGELOG.md | 8 ++++++++\n packages/vite/package.json | 2 +-\n 2 files changed, 9 insertions(+), 1 deletion(-)\ncommit c3e06f9 翠: fix(server): store ids to `safeModulePaths` rather than URLs (#23656)\n packages/vite/src/node/__tests__/config.spec.ts | 25 +++++++++++++++++++++++++\n packages/vite/src/node/utils.ts                 |  9 ++++-----\n 2 files changed, 29 insertions(+), 5 deletions(-)\ncommit 6f831f9 翠: fix(server): avoid reinitializing watcher when adding file after server close (#23572)\n packages/vite/src/node/plugins/forwardConsole.ts   | 93 +++++++++++++++++++++-\n .../__test__/forward-console.spec.ts               | 21 +++--\n 2 files changed, 101 insertions(+), 13 deletions(-)\ncommit c2c9ef4 Mochammad Fadhlan Al-Ghiffari: fix(server): handle socket errors on upgrade requests not taken by the HMR server (#23728)\n packages/vite/src/node/__tests__/utils.spec.ts     | 24 ++++++++++++++++++++++\n .../vite/src/node/plugins/importAnalysisBuild.ts   |  6 +++---\n packages/vite/src/node/ssr/ssrTransform.ts         | 24 ++++++++++++++--------\n 3 files changed, 42 insertions(+), 12 deletions(-)\ncommit 5a3a010 Tiancheng Xu: fix(server): release previous environments after initialization (#23499)\n package.json                                       |   2 +-\n packages/vite/package.json                         |   2 +-\n packages/vite/src/node/__tests__/build.spec.ts     |   2 +-\n .../modulePreloadPolyfill.spec.ts.snap             |   3 +-\n playground/js-sourcemap/package.json               |   2 +-\n playground/package.json                            |   2 +-\n pnpm-lock.yaml                                     | 369 ++++++++++++++++-----\n 7 files changed, 286 insertions(+), 96 deletions(-)\ncommit 1b6ed05 btea: fix(server): preserve `$` patterns in static alias replacements (#23703)\n playground/assets/__tests__/assets.spec.ts         | 175 ++++++++++++---------\n .../encoded-base/assets-encoded-base.spec.ts       |  29 ++--\n .../relative-base/assets-relative-base.spec.ts     |  29 ++--\n .../runtime-base/assets-runtime-base.spec.ts       | 105 ++++++++-----\n .../__tests__/url-base/assets-url-base.spec.ts     |  29 ++--\n playground/test-utils.ts                           |  22 +++\n playground/vitestSetup.ts                          |  12 +-\n vitest.config.e2e.ts                               |  15 +-\n 8 files changed, 277 insertions(+), 139 deletions(-)\ncommit 3dfde87 btea: fix(server): only strip base when path matches a full segment (#23641)\n packages/vite/src/node/__tests__/dev.spec.ts     | 29 ++++++++++++++++++++++++\n packages/vite/src/node/plugins/importAnalysis.ts |  9 +++-----\n playground/fs-serve/__tests__/fs-serve.spec.ts   | 10 +++++++-\n playground/fs-serve/root/safeModulePathPlugin.ts | 24 ++++++++++++++++++++\n playground/fs-serve/root/src/index.html          | 13 +++++++++++\n playground/fs-serve/root/vite.config-base.js     |  7 +++++-\n playground/fs-serve/root/vite.config-deny.js     |  3 ++-\n playground/fs-serve/root/vite.config.js          |  7 +++++-\n 8 files changed, 92 insertions(+), 10 deletions(-)\ncommit ba8b7ab 翠: fix(server): check `fs.serve` for `?vite-wasm-instance` (#23655)\n## release: v8.3\n playground/json/__tests__/csr/json-csr.spec.ts | 22 ++++++++++++++++------\n 1 file changed, 16 insertions(+), 6 deletions(-)\ncommit 981f07f github-actions[bot]: release: v8.3.5 (#23856)\n .../vite/src/node/server/__tests__/watcher.spec.ts | 33 +++++++++++++++++++++-\n packages/vite/src/node/utils.ts                    |  2 +-\n 2 files changed, 33 insertions(+), 2 deletions(-)\ncommit fea5b21 github-actions[bot]: release: v8.3.3 (#23657)\n .../vite/src/node/plugins/importAnalysisBuild.ts   | 77 +++++++++++-----------\n .../js-sourcemap/__tests__/js-sourcemap.spec.ts    |  4 +-\n 2 files changed, 42 insertions(+), 39 deletions(-)\ncommit 5bce8ca github-actions[bot]: release: v8.3.0-beta.1 (#23449)\n .../server/middlewares/__tests__/indexHtml.spec.ts | 22 +++++++++++++++++-\n .../vite/src/node/server/middlewares/indexHtml.ts  | 16 ++++++++++---\n playground/html/__tests__/html.spec.ts             | 26 ++++++++++++++++++++++\n playground/html/protocol-relative.html             |  8 +++++++\n 4 files changed, 68 insertions(+), 4 deletions(-)\ncommit 1003321 github-actions[bot]: release: v8.3.2 (#23623)\n .../src/shared/__tests__/forwardConsole.spec.ts    |  39 ++++-\n .../src/shared/__tests__/pretty-format.spec.ts     |  27 ++++\n packages/vite/src/shared/forwardConsole.ts         |  59 +++-----\n packages/vite/src/shared/pretty-format.ts          | 157 +++++++++++++++++++++\n .../__test__/forward-console.spec.ts               |   2 +-\n 5 files changed, 243 insertions(+), 41 deletions(-)\ncommit 39ddf7c github-actions[bot]: release: v8.3.1 (#23573)\n packages/vite/src/node/server/middlewares/base.ts |  2 +-\n playground/base/__tests__/base.spec.ts            | 35 +++++++++++++++++++++++\n playground/base/foobar/a.js                       |  1 +\n playground/base/index.html                        |  9 ++++++\n playground/base/package.json                      | 12 ++++++++\n playground/base/vite.config.ts                    |  7 +++++\n 6 files changed, 65 insertions(+), 1 deletion(-)\ncommit b6c20f6 github-actions[bot]: release: v8.3.4 (#23702)\n packages/vite/src/client/bundledDevClient.ts       |   8 ++\n packages/vite/src/node/server/bundledDev.ts        |  30 +++++-\n .../src/node/server/middlewares/memoryFiles.ts     |   1 -\n .../node/server/middlewares/triggerLazyBundling.ts |   1 -\n .../__tests__/lazy-compilation.spec.ts             | 114 +++++++++++++++++++++\n playground/lazy-compilation/index.html             |  18 ++++\n playground/lazy-compilation/main.js                |  21 ++++\n playground/lazy-compilation/package.json           |  12 +++\n playground/lazy-compilation/page-a.js              |   3 +\n playground/lazy-compilation/page-b.js              |   3 +\n playground/lazy-compilation/page-c.js              |   3 +\n playground/lazy-compilation/shared.js              |   1 +\n playground/lazy-compilation/vite.config.ts         |   9 ++\n pnpm-lock.yaml                                     |   2 +\n 14 files changed, 219 insertions(+), 7 deletions(-)\ncommit 1c46db5 github-actions[bot]: release: v8.3.0-beta.0 (#23416)\n packages/create-vite/CHANGELOG.md                     | 6 ++++++\n packages/create-vite/package.json                     | 2 +-\n packages/create-vite/template-lit-ts/package.json     | 2 +-\n packages/create-vite/template-lit/package.json        | 2 +-\n packages/create-vite/template-preact-ts/package.json  | 2 +-\n packages/create-vite/template-preact/package.json     | 2 +-\n packages/create-vite/template-qwik-ts/package.json    | 2 +-\n packages/create-vite/template-qwik/package.json       | 2 +-\n packages/create-vite/template-react-ts/package.json   | 2 +-\n packages/create-vite/template-react/package.json      | 2 +-\n packages/create-vite/template-solid-ts/package.json   | 2 +-\n packages/create-vite/template-solid/package.json      | 2 +-\n packages/create-vite/template-svelte-ts/package.json  | 2 +-\n packages/create-vite/template-svelte/package.json     | 2 +-\n packages/create-vite/template-vanilla-ts/package.json | 2 +-\n packages/create-vite/template-vanilla/package.json    | 2 +-\n packages/create-vite/template-vue-ts/package.json     | 2 +-\n packages/create-vite/template-vue/package.json        | 2 +-\n 18 files changed, 23 insertions(+), 17 deletions(-)\ncommit 434e8e9 github-actions[bot]: release: v8.3.0 (#23464)\n playground/test-utils.ts | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\ncommit de1111a sapphi-red: release: v8.2.2\n packages/create-vite/src/index.ts | 8 ++++----\n 1 file changed, 4 insertions(+), 4 deletions(-)\ncommit 2c81dc7 github-actions[bot]: release: create-vite@9.3.0 (#23832)\n packages/plugin-legacy/CHANGELOG.md |   9 ++-\n packages/vite/CHANGELOG.md          | 144 +++++++++++++++++-------------------\n 2 files changed, 73 insertions(+), 80 deletions(-)\ncommit 1aec41b github-actions[bot]: release: create-vite@9.2.1 (#23465)\n docs/guide/api-hmr.md        | 2 +-\n docs/guide/api-javascript.md | 2 +-\n docs/guide/api-plugin.md     | 4 ++--\n 3 files changed, 4 insertions(+), 4 deletions(-)\ncommit c32e784 github-actions[bot]: release: create-vite@9.2.0 (#23344)\n .../node/__tests__/plugins/forwardConsole.spec.ts  | 67 ++++++++++++++++++++++\n packages/vite/src/node/plugins/forwardConsole.ts   | 30 +++++++---\n 2 files changed, 90 insertions(+), 7 deletions(-)\ncommit cce559a github-actions[bot]: release: create-vite@9.3.3 (#23916)\n packages/vite/src/node/__tests__/build.spec.ts     | 68 ++++++++++++++++++++++\n .../dynamic-import-query-fragment/css-entry.js     |  1 +\n .../dynamic-import-query-fragment/entry.js         |  1 +\n .../dynamic-import-query-fragment/lazy.css         |  3 +\n .../fixtures/dynamic-import-query-fragment/lazy.js |  3 +\n .../vite/src/node/plugins/importAnalysisBuild.ts   |  5 +-\n 6 files changed, 79 insertions(+), 2 deletions(-)\ncommit 52261e6 github-actions[bot]: release: create-vite@9.3.2 (#23911)\n packages/vite/src/client/bundledDevHmrClient.ts |  50 ++++++++---\n playground/hmr/__tests__/hmr.spec.ts            | 106 ++++++++++++++++++++++--\n playground/hmr/hmr.ts                           |   2 +\n playground/hmr/index.html                       |   4 +\n playground/hmr/orphan-no-boundary/display.js    |   1 +\n playground/hmr/orphan-no-boundary/index.js      |  21 +++++\n playground/hmr/orphan-no-boundary/local.js      |   1 +\n playground/hmr/orphan-no-boundary/re-export.js  |   7 ++\n playground/hmr/orphan-reimport/display.js       |   1 +\n playground/hmr/orphan-reimport/index.js         |  22 +++++\n playground/hmr/orphan-reimport/re-export.js     |   1 +\n 11 files changed, 198 insertions(+), 18 deletions(-)\ncommit c76991f github-actions[bot]: release: create-vite@9.3.1 (#23842)\n .github/workflows/prepare-release.yml |  85 +++++++++++++++++++++++++++\n .github/workflows/publish.yml         |  85 ++++++++++++++++++++++++---\n .github/workflows/release-tag.yml     |  52 -----------------\n CONTRIBUTING.md                       |  39 ++++++++-----\n package.json                          |   3 +-\n pnpm-lock.yaml                        | 104 ++++++++++++++++++----------------\n pnpm-workspace.yaml                   |   1 +\n scripts/detect-release.ts             |  19 +++++++\n scripts/extract-changelog.ts          |   9 +++\n scripts/prepare-release.ts            |  50 ++++++++++++++++\n scripts/release.ts                    |  21 -------\n scripts/releaseUtils.ts               |  49 +---------------\n scripts/tsconfig.json                 |   1 +\n 13 files changed, 323 insertions(+), 195 deletions(-)\ncommit 6bacc95 Ngo Quoc Viet: fix(config): close bundles when generation fails (#23256)\n .github/workflows/ci.yml                  | 40 ++++++++++---------------------\n .github/workflows/copilot-setup-steps.yml | 14 ++++-------\n .github/workflows/prepare-release.yml     | 13 +++-------\n .github/workflows/preview-release.yml     | 16 ++++---------\n .github/workflows/publish.yml             | 30 ++++++-----------------\n 5 files changed, 32 insertions(+), 81 deletions(-)\ncommit e64a587 Hiroshi Ogawa: fix: limit size of object and array printing via `forwardConsole` (#23565)\nmore: ctx_search({queries:[...], source:\"ctx_batch:0\"})",
+          "produced_bytes": 318426,
+          "returned_bytes": 11688
+        }
+      ]
+    }
+  ]
+}

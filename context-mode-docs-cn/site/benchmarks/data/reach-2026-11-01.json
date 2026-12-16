@@ -1,0 +1,11 @@
+{
+ "figures": [
+  {"id": "github_stars", "product": "Context Mode Engine", "query": "GET https://api.github.com/repos/mksglu/context-mode, field stargazers_count", "source": "GitHub REST API", "value": 33206},
+  {"id": "github_forks", "product": "Context Mode Engine", "query": "GET https://api.github.com/repos/mksglu/context-mode, field forks_count", "source": "GitHub REST API", "value": 2292},
+  {"caveat": "npm downloads count every install, update and CI run.", "id": "npm_downloads", "product": "Context Mode Engine", "query": "GET https://api.npmjs.org/downloads/point/2026-02-23:2026-11-01/context-mode, field downloads", "source": "npm downloads API", "value": 683261}
+ ],
+ "live": "The site reads the same two APIs at build time and through /api/reach.json (cached for 6 hours). This file is the dated fallback when an API does not answer.",
+ "note": "These figures measure the free plugin (Context Mode Engine). They are separate from Gateway usage.",
+ "read_at": "2026-11-01",
+ "title": "Context Mode Engine reach, read 2026-11-01"
+}

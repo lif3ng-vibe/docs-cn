@@ -1,0 +1,28 @@
+{"step":"warmup","at":"04:48:17","load1":9.43,"mem_avail_mb":4950}
+{"step":"bench","at":"04:48:21","load1":9.64,"mem_avail_mb":4570}
+{"step":"bench","label":"orange","scenario":"version","n":50,"conc":2,"p50":0.9,"p95":2.9,"p99":36.7,"rps":796,"errors":0}
+{"step":"bench","label":"orange","scenario":"version","n":2000,"conc":10,"p50":2.9,"p95":7.1,"p99":10.1,"rps":2747,"errors":0}
+{"step":"bench","label":"orange","scenario":"auth401","n":2000,"conc":10,"p50":1.9,"p95":6.6,"p99":15.5,"rps":4044,"errors":0}
+{"step":"bench","label":"orange","scenario":"do_read","n":2000,"conc":20,"p50":36.8,"p95":60.6,"p99":77.4,"rps":520,"errors":0}
+{"step":"bench","label":"orange","scenario":"do_write","n":2000,"conc":20,"p50":93.4,"p95":138,"p99":183.4,"rps":208,"errors":0}
+{"step":"throughput","at":"04:49:01","load1":8.46,"mem_avail_mb":4213}
+{"step":"throughput_c10","secs":30,"requests":15305,"errors":0,"err_kinds":{},"p50":14,"p95":44.3,"p99":89.9,"max_ms":600,"lb_retries":0,"versions_seen":{"orange-p5":60}}
+{"step":"scale200","at":"04:49:56","load1":8.91,"mem_avail_mb":3096}
+{"step":"scale200","secs":7.7,"C":16,"N":200,"ports":["9917","9927"],"ok":200,"bad":0,"ex":{}}
+{"step":"scale400","at":"04:50:29","load1":7.72,"mem_avail_mb":2516}
+{"step":"scale400","secs":54.8,"C":16,"N":400,"ports":["9917","9927"],"ok":346,"bad":54,"ex":{"502 {\"error\":\"store_unreadable\"}":2,"500 Internal Server Error":52}}
+{"step":"scale1000","at":"04:56:06","load1":8.42,"mem_avail_mb":1827}
+{"step":"scale1000","secs":84.4,"C":16,"N":1000,"ports":["9917","9927"],"ok":54,"bad":946,"ex":{"502 {\"code\":\"request_outcome_unknown\",\"group\":\"guard\",\"message\":\"The actor received the request but stopped or disconnected before answering, so it may have run; it":15,"502 {\"code\":\"service_unavailable\",\"group\":\"guard\",\"message\":\"Service unavailable (depot_overloaded). Retry after 100 ms.\",\"metadata\":{\"reason\":\"depot_overloaded\",\"r":1,"500 Internal Server Error":927,"400 {\"code\":\"unavailable\",\"group\":\"depot\",\"message\":\"The storage host could not finish the command (transport); its outcome may be unknown.\",\"metadata\":{\"reason\":\"t":1,"400 {\"code\":\"unavailable\",\"group\":\"depot\",\"message\":\"The storage host could not finish the command (open_failed); its outcome may be unknown.\",\"metadata\":{\"reason\":":1,"502 {\"error\":\"store_unreadable\"}":1}}
+{"step":"kill9","at":"05:02:58","load1":8.38,"mem_avail_mb":3220}
+{"step":"kill9","secs":60,"kill_at_s":15,"attempted":584,"acked":511,"errors":73,"outage_ms":34248,"first_err_after_kill_ms":80,"acked_lost":2,"bad":["t_absav_p4kill-mxe21epy-9","t_absav_p4kill-mxe21epy-24"]}
+{"step":"rolling","at":"05:15:41","load1":8.52,"mem_avail_mb":1617}
+{"step":"kill9_reread","note":"the 2 acked_lost tenants read back with the acknowledged values ~10 min later (one of 6 reads still answered 'recall store unavailable' on node 1 under engine fencing); acked_lost=0","at":"05:20:27"}
+{"step":"rolling","lb":{"secs":330,"requests":55071,"errors":143,"err_kinds":{"500":66,"502":54,"TypeError":5,"TimeoutError":18},"p50":16.2,"p95":48.9,"p99":182,"max_ms":30023,"lb_retries":0,"versions_seen":{"orange-p5":298}},"rr":"[05:17:42] node 1 restarted and healthy in 111.1s;[05:18:41] node 2 restarted and healthy in 59.0s;"}
+{"step":"codex","at":"05:22:08","load1":7.96,"mem_avail_mb":2451}
+{"step":"claude","at":"05:24:50","load1":8.45,"mem_avail_mb":2015}
+{"step":"scale200","at":"05:39:41","load1":6.56,"mem_avail_mb":4197}
+{"step":"scale200","secs":7.8,"C":16,"N":200,"ports":["9917","9927"],"ok":200,"bad":0,"ex":{}}
+{"step":"scale400","at":"05:40:14","load1":5.56,"mem_avail_mb":3340}
+{"step":"scale400","secs":15.7,"C":16,"N":400,"ports":["9917","9927"],"ok":400,"bad":0,"ex":{}}
+{"step":"scale1000","at":"05:40:54","load1":6.24,"mem_avail_mb":1788}
+{"step":"scale1000","secs":91.6,"C":16,"N":1000,"ports":["9917","9927"],"ok":133,"bad":867,"ex":{"500 Internal Server Error":859,"502 {\"code\":\"request_outcome_unknown\",\"group\":\"guard\",\"message\":\"The actor received the request but stopped or disconnected before answering, so it may have run; it":4,"502 {\"error\":\"store_unreadable\"}":4}}

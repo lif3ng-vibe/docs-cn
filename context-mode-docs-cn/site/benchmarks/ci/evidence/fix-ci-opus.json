@@ -1,0 +1,638 @@
+{
+ "schema": "ci-evidence/1",
+ "area": "fix-ci",
+ "agent": "claude-code",
+ "model": "claude-opus-5-5",
+ "n": 32,
+ "saving_pct": 46.6,
+ "ci_pct": [
+  40.9,
+  51.9
+ ],
+ "cheaper": "32/32",
+ "direct_usd": 0.1216,
+ "gateway_usd": 0.0677,
+ "passed_bar": true,
+ "tool_calls": [
+  212,
+  166
+ ],
+ "tool_mix_ratio": 0.783,
+ "commands": [
+  520,
+  559
+ ],
+ "command_ratio": 1.075,
+ "run": "live-1204",
+ "rounds": 4,
+ "pairs": [
+  {
+   "task": "commander.js-2609",
+   "direct_run": "930cddd8-5ad0-4e11-bbe5-c72612416b08",
+   "gateway_run": "a78ca0e0-0d8a-4d4f-83d1-48f85953ac77",
+   "direct_usd": 0.14022,
+   "gateway_usd": 0.08102,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    8,
+    6
+   ],
+   "commands": [
+    18,
+    19
+   ]
+  },
+  {
+   "task": "commander.js-2609",
+   "direct_run": "05578fd1-ec49-40fa-8737-a4069eac77c5",
+   "gateway_run": "5c30c556-ecd9-4b55-bbfd-025096044244",
+   "direct_usd": 0.14354,
+   "gateway_usd": 0.09355,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    7,
+    8
+   ],
+   "commands": [
+    49,
+    25
+   ]
+  },
+  {
+   "task": "commander.js-2609",
+   "direct_run": "ce25222c-306d-4621-8c6f-86ba90258320",
+   "gateway_run": "15c9ab9e-182f-46fe-b562-e3efcba00fca",
+   "direct_usd": 0.18093,
+   "gateway_usd": 0.08806,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    10,
+    7
+   ],
+   "commands": [
+    30,
+    32
+   ]
+  },
+  {
+   "task": "commander.js-2609",
+   "direct_run": "b7522006-12a7-4673-a369-76739289be52",
+   "gateway_run": "1e7c9064-65ea-48da-bf96-a96c1199e40f",
+   "direct_usd": 0.16254,
+   "gateway_usd": 0.11894,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    6,
+    8
+   ],
+   "commands": [
+    14,
+    21
+   ]
+  },
+  {
+   "task": "commander.js-2636",
+   "direct_run": "2ef15a8c-4e7c-4c58-bf22-9cdffaede986",
+   "gateway_run": "7fcc15fc-d27b-4401-add2-9b2dfd4aeb5a",
+   "direct_usd": 0.12262,
+   "gateway_usd": 0.04158,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    7,
+    3
+   ],
+   "commands": [
+    21,
+    9
+   ]
+  },
+  {
+   "task": "commander.js-2636",
+   "direct_run": "09e43435-d4cd-4904-8965-96ef5046a929",
+   "gateway_run": "ce61ce48-39f6-46ee-b6bd-3e6a65bd8173",
+   "direct_usd": 0.0822,
+   "gateway_usd": 0.04376,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    3,
+    3
+   ],
+   "commands": [
+    9,
+    13
+   ]
+  },
+  {
+   "task": "commander.js-2636",
+   "direct_run": "6a740954-482c-4303-9305-df0623a50e55",
+   "gateway_run": "89e59477-a11c-4fce-b61b-a18c2de28438",
+   "direct_usd": 0.11269,
+   "gateway_usd": 0.04214,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    6,
+    3
+   ],
+   "commands": [
+    19,
+    10
+   ]
+  },
+  {
+   "task": "commander.js-2636",
+   "direct_run": "edd3d11c-6c42-4cb0-a403-b02a8a698846",
+   "gateway_run": "e9bc06bd-151a-432d-a196-615c9e109de9",
+   "direct_usd": 0.09658,
+   "gateway_usd": 0.04263,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    3,
+    3
+   ],
+   "commands": [
+    10,
+    11
+   ]
+  },
+  {
+   "task": "echo-3135",
+   "direct_run": "32a54093-6468-476f-8b36-bee64f50078d",
+   "gateway_run": "e2077f66-04ca-41f6-83ac-9085dbd834ec",
+   "direct_usd": 0.12952,
+   "gateway_usd": 0.05612,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    8,
+    5
+   ],
+   "commands": [
+    9,
+    10
+   ]
+  },
+  {
+   "task": "echo-3135",
+   "direct_run": "1e42e46e-4664-47bc-b96d-257ef20fcfd9",
+   "gateway_run": "ddfb1e4b-8370-4a90-9f42-2502774e2bbc",
+   "direct_usd": 0.0855,
+   "gateway_usd": 0.04813,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    4,
+    4
+   ],
+   "commands": [
+    8,
+    9
+   ]
+  },
+  {
+   "task": "echo-3135",
+   "direct_run": "bcdd48b1-4bbf-43a4-90d5-62459c6226d6",
+   "gateway_run": "9d9bba37-6064-42df-b8b8-f2a5a614a714",
+   "direct_usd": 0.10924,
+   "gateway_usd": 0.05704,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    6,
+    5
+   ],
+   "commands": [
+    6,
+    16
+   ]
+  },
+  {
+   "task": "echo-3135",
+   "direct_run": "1f499b5c-648f-489b-bdfc-d7e4218bee42",
+   "gateway_run": "5f1f6e7a-3da3-43ad-9c94-5f7f7660740a",
+   "direct_usd": 0.09408,
+   "gateway_usd": 0.05259,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    5,
+    4
+   ],
+   "commands": [
+    5,
+    8
+   ]
+  },
+  {
+   "task": "echo-3157",
+   "direct_run": "2b64be0c-2cb6-4018-9675-97efdd3cb9f7",
+   "gateway_run": "c5689f05-b245-43f0-a621-e06c92fd768e",
+   "direct_usd": 0.19177,
+   "gateway_usd": 0.12492,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    13,
+    10
+   ],
+   "commands": [
+    20,
+    23
+   ]
+  },
+  {
+   "task": "echo-3157",
+   "direct_run": "9ab0c308-1c1a-42c1-a7b0-76638e36bb95",
+   "gateway_run": "1f893d06-b45a-4814-a5b3-b6a79c902f80",
+   "direct_usd": 0.20204,
+   "gateway_usd": 0.11926,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    12,
+    10
+   ],
+   "commands": [
+    23,
+    23
+   ]
+  },
+  {
+   "task": "echo-3157",
+   "direct_run": "df386b1c-f0d8-4c9b-ab14-28fd916e392c",
+   "gateway_run": "06c0c74e-7413-4ba6-9f49-3afb8e6d2fa8",
+   "direct_usd": 0.1754,
+   "gateway_usd": 0.13372,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    9,
+    10
+   ],
+   "commands": [
+    15,
+    28
+   ]
+  },
+  {
+   "task": "echo-3157",
+   "direct_run": "b6d0c8f5-b883-41af-bcfd-185c7a7051a8",
+   "gateway_run": "0fae49a2-e110-47c0-8bc3-958e5755c2a0",
+   "direct_usd": 0.16842,
+   "gateway_usd": 0.11898,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    9,
+    9
+   ],
+   "commands": [
+    18,
+    27
+   ]
+  },
+  {
+   "task": "poetry-10805",
+   "direct_run": "386b441e-263d-4dd1-8868-28c9625bb617",
+   "gateway_run": "7ac0eda2-520b-4daf-bebd-cdf72595da7d",
+   "direct_usd": 0.05947,
+   "gateway_usd": 0.0295,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    4,
+    3
+   ],
+   "commands": [
+    4,
+    18
+   ]
+  },
+  {
+   "task": "poetry-10805",
+   "direct_run": "cdcc87b0-66f1-4b8f-9189-45aa4b599657",
+   "gateway_run": "d4fbaae3-745e-40c4-bdd8-1cc4987850dd",
+   "direct_usd": 0.05967,
+   "gateway_usd": 0.02934,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    4,
+    3
+   ],
+   "commands": [
+    4,
+    18
+   ]
+  },
+  {
+   "task": "poetry-10805",
+   "direct_run": "42630cf7-38d6-43a4-9097-c4de2edc0e41",
+   "gateway_run": "63a4a991-5a94-4934-8e88-8431585f6d6c",
+   "direct_usd": 0.05968,
+   "gateway_usd": 0.029,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    4,
+    3
+   ],
+   "commands": [
+    4,
+    18
+   ]
+  },
+  {
+   "task": "poetry-10805",
+   "direct_run": "555fe4be-0596-428a-9f30-443e571cbb13",
+   "gateway_run": "959ae94b-6dff-4cae-b7da-b2244fd330bf",
+   "direct_usd": 0.05999,
+   "gateway_usd": 0.02876,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    4,
+    3
+   ],
+   "commands": [
+    4,
+    18
+   ]
+  },
+  {
+   "task": "poetry-10808",
+   "direct_run": "aa7f9efb-cf1b-46de-a0d7-93a2e4f042e0",
+   "gateway_run": "f4198b52-a6b4-499c-9398-225642c84b9c",
+   "direct_usd": 0.07289,
+   "gateway_usd": 0.05156,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    5,
+    3
+   ],
+   "commands": [
+    5,
+    8
+   ]
+  },
+  {
+   "task": "poetry-10808",
+   "direct_run": "48885caf-ac66-45b8-ab33-764b3f06bb7b",
+   "gateway_run": "439387c8-7755-47cf-9a6e-8e01f50889ce",
+   "direct_usd": 0.08739,
+   "gateway_usd": 0.0407,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    6,
+    5
+   ],
+   "commands": [
+    6,
+    19
+   ]
+  },
+  {
+   "task": "poetry-10808",
+   "direct_run": "058b3be0-86ef-43f8-aa8e-f72a9b869cd0",
+   "gateway_run": "6de489a2-1e62-4757-bb72-237f0fba9b8d",
+   "direct_usd": 0.07361,
+   "gateway_usd": 0.05749,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    5,
+    4
+   ],
+   "commands": [
+    5,
+    8
+   ]
+  },
+  {
+   "task": "poetry-10808",
+   "direct_run": "169229a3-6d79-4716-803e-8effa2924933",
+   "gateway_run": "f299a4fc-816f-4edf-a390-ec6cdc1d15d4",
+   "direct_usd": 0.07233,
+   "gateway_usd": 0.03887,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    5,
+    3
+   ],
+   "commands": [
+    5,
+    19
+   ]
+  },
+  {
+   "task": "poetry-10809",
+   "direct_run": "3a1b8495-d9b5-45f3-b23b-16dabc2591e0",
+   "gateway_run": "ba66288c-176a-4098-8b6f-ab98f6cb6625",
+   "direct_usd": 0.06753,
+   "gateway_usd": 0.03326,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    4,
+    3
+   ],
+   "commands": [
+    4,
+    6
+   ]
+  },
+  {
+   "task": "poetry-10809",
+   "direct_run": "8c310f7a-c45e-411a-acea-9e5b3f2c9bcb",
+   "gateway_run": "75e07393-4eb4-4f91-9302-8c821f79e3d0",
+   "direct_usd": 0.06791,
+   "gateway_usd": 0.03331,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    4,
+    3
+   ],
+   "commands": [
+    4,
+    6
+   ]
+  },
+  {
+   "task": "poetry-10809",
+   "direct_run": "708a0674-e7a2-4e2f-bfc1-afac50c517a3",
+   "gateway_run": "d1c0a3a7-2618-4219-97c6-397d2cbe78b9",
+   "direct_usd": 0.07647,
+   "gateway_usd": 0.03394,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    5,
+    3
+   ],
+   "commands": [
+    5,
+    6
+   ]
+  },
+  {
+   "task": "poetry-10809",
+   "direct_run": "271ca1c9-c3f1-4bf1-899b-883c9114568f",
+   "gateway_run": "c80f9bd6-bb44-4d11-923b-917a100e8846",
+   "direct_usd": 0.07699,
+   "gateway_usd": 0.03245,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    5,
+    3
+   ],
+   "commands": [
+    5,
+    6
+   ]
+  },
+  {
+   "task": "scrapy-8100",
+   "direct_run": "14955bb4-df84-4d92-b601-466726f6a0f9",
+   "gateway_run": "a519fe74-5711-4af5-a572-d899c93ec1eb",
+   "direct_usd": 0.1838,
+   "gateway_usd": 0.11033,
+   "passed": [
+    false,
+    false
+   ],
+   "tools": [
+    7,
+    7
+   ],
+   "commands": [
+    50,
+    23
+   ]
+  },
+  {
+   "task": "scrapy-8100",
+   "direct_run": "360dd6d5-ea9f-46cc-916e-7055e53ff0bd",
+   "gateway_run": "c83243cb-a060-4dff-8cfe-29ce2569d0dc",
+   "direct_usd": 0.27402,
+   "gateway_usd": 0.12571,
+   "passed": [
+    false,
+    false
+   ],
+   "tools": [
+    17,
+    8
+   ],
+   "commands": [
+    52,
+    28
+   ]
+  },
+  {
+   "task": "scrapy-8100",
+   "direct_run": "f654f383-f054-4727-b9bf-206f0c3477ed",
+   "gateway_run": "06b3f86e-cae3-4b86-a74c-fca09516869f",
+   "direct_usd": 0.18629,
+   "gateway_usd": 0.11169,
+   "passed": [
+    false,
+    false
+   ],
+   "tools": [
+    8,
+    7
+   ],
+   "commands": [
+    50,
+    37
+   ]
+  },
+  {
+   "task": "scrapy-8100",
+   "direct_run": "304aa22a-7a5f-4b93-924c-319d3f833d6b",
+   "gateway_run": "d47c1aca-0af8-4289-9556-606c142152cc",
+   "direct_usd": 0.21569,
+   "gateway_usd": 0.11775,
+   "passed": [
+    false,
+    false
+   ],
+   "tools": [
+    9,
+    7
+   ],
+   "commands": [
+    39,
+    37
+   ]
+  }
+ ]
+}

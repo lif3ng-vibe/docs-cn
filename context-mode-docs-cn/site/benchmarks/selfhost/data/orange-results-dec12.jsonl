@@ -1,0 +1,28 @@
+{"step":"warmup","at":"17:24:00","load1":0.98,"mem_avail_mb":28384}
+{"step":"bench","at":"17:24:05","load1":1.86,"mem_avail_mb":27700}
+{"step":"bench","label":"orange","scenario":"version","n":50,"conc":2,"p50":1.2,"p95":4.6,"p99":45.9,"rps":593,"errors":0}
+{"step":"bench","label":"orange","scenario":"version","n":2000,"conc":10,"p50":2.9,"p95":7.3,"p99":11.1,"rps":2608,"errors":0}
+{"step":"bench","label":"orange","scenario":"auth401","n":2000,"conc":10,"p50":2.5,"p95":7.3,"p99":16.4,"rps":3146,"errors":0}
+{"step":"bench","label":"orange","scenario":"do_read","n":2000,"conc":20,"p50":36,"p95":52.7,"p99":59.6,"rps":572,"errors":0}
+{"step":"bench","label":"orange","scenario":"do_write","n":2000,"conc":20,"p50":90.6,"p95":132.5,"p99":221.2,"rps":214,"errors":0}
+{"step":"throughput","at":"17:24:44","load1":1.88,"mem_avail_mb":27932}
+{"step":"throughput_c10","secs":30,"requests":13875,"errors":0,"err_kinds":{},"p50":14.2,"p95":53.5,"p99":108.3,"max_ms":596,"lb_retries":0,"versions_seen":{"orange-p5":58}}
+{"step":"scale200","at":"17:25:40","load1":2.15,"mem_avail_mb":27198}
+{"step":"scale200","secs":9.0,"C":16,"N":200,"ports":["9917","9927"],"ok":200,"bad":0,"ex":{}}
+{"step":"scale400","at":"17:26:14","load1":4.57,"mem_avail_mb":26226}
+{"step":"scale400","secs":20.3,"C":16,"N":400,"ports":["9917","9927"],"ok":400,"bad":0,"ex":{}}
+{"step":"scale1000","at":"17:26:59","load1":8.67,"mem_avail_mb":23758}
+{"step":"scale1000","secs":173.2,"C":16,"N":1000,"ports":["9917","9927"],"ok":1000,"bad":0,"ex":{}}
+{"step":"kill9","at":"17:30:22","load1":10.60,"mem_avail_mb":19607}
+{"step":"kill9","secs":60,"kill_at_s":15,"attempted":124,"acked":96,"errors":28,"outage_ms":31385,"first_err_after_kill_ms":128,"acked_lost":0,"bad":[]}
+{"step":"rolling","at":"17:32:10","load1":6.07,"mem_avail_mb":21281}
+{"step":"rolling","lb":{"secs":330,"requests":124870,"errors":2,"err_kinds":{"502":2},"p50":19.8,"p95":49.6,"p99":182.9,"max_ms":4412,"lb_retries":0,"versions_seen":{"orange-p5":516}},"rr":"[17:33:07] node 1 restarted and healthy in 47.0s;[17:34:36] node 2 restarted and healthy in 89.6s;"}
+{"step":"scale200","at":"17:40:27","load1":1.85,"mem_avail_mb":20924}
+{"step":"scale200","secs":9.5,"C":16,"N":200,"ports":["9917","9927"],"ok":200,"bad":0,"ex":{}}
+{"step":"scale400","at":"17:41:02","load1":1.97,"mem_avail_mb":20527}
+{"step":"scale400","secs":18.9,"C":16,"N":400,"ports":["9917","9927"],"ok":400,"bad":0,"ex":{}}
+{"step":"scale1000","at":"17:41:46","load1":5.45,"mem_avail_mb":18995}
+{"step":"scale1000","secs":180.6,"C":16,"N":1000,"ports":["9917","9927"],"ok":1000,"bad":0,"ex":{}}
+{"step":"cold_start","first_do_read_s":63.5,"all_ready_s":63.5,"load1":7.20}
+{"step": "node_rss_idle", "node": 1, "rss_mb": 1700}
+{"step": "node_rss_idle", "node": 2, "rss_mb": 1744}

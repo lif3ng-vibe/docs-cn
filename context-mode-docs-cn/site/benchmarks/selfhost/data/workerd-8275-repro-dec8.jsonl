@@ -1,0 +1,14 @@
+{"tag":"old","version":"workerd 2026-12-02","step":"1. 40 MB in one transaction","resp":{"ok":true,"n":5120}}
+{"tag":"old","version":"workerd 2026-12-02","step":"2. two single-row inserts","resp":{"ok":true,"n":5122}}
+{"tag":"old","version":"workerd 2026-12-02","step":"3. 40 MB in one transaction again","resp":{"ok":false,"error":"internal error; reference = gqu4e1cd2bhb30qo3dgpagl7"}}
+{"tag":"old","version":"workerd 2026-12-02","step":"4. 40 MB a third time","resp":{"ok":false,"error":"internal error; reference = uhrt0r3mhjjm0up9fgg5lebb"}}
+{"tag":"old","version":"workerd 2026-12-02","step":"2 MB in one request (256 rows), object b, call 1","resp":{"ok":true,"n":256}}
+{"tag":"old","version":"workerd 2026-12-02","step":"2 MB in one request (256 rows), object b, call 2","resp":{"ok":true,"n":512}}
+{"tag":"old","version":"workerd 2026-12-02","step":"2 MB in one request (256 rows), object b, call 3","resp":{"ok":true,"n":768}}
+{"tag":"new","version":"workerd 2026-12-07","step":"1. 40 MB in one transaction","resp":{"ok":true,"n":5120}}
+{"tag":"new","version":"workerd 2026-12-07","step":"2. two single-row inserts","resp":{"ok":true,"n":5122}}
+{"tag":"new","version":"workerd 2026-12-07","step":"3. 40 MB in one transaction again","resp":{"ok":true,"n":10242}}
+{"tag":"new","version":"workerd 2026-12-07","step":"4. 40 MB a third time","resp":{"ok":true,"n":15362}}
+{"tag":"new","version":"workerd 2026-12-07","step":"2 MB in one request (256 rows), object b, call 1","resp":{"ok":true,"n":256}}
+{"tag":"new","version":"workerd 2026-12-07","step":"2 MB in one request (256 rows), object b, call 2","resp":{"ok":true,"n":512}}
+{"tag":"new","version":"workerd 2026-12-07","step":"2 MB in one request (256 rows), object b, call 3","resp":{"ok":true,"n":768}}

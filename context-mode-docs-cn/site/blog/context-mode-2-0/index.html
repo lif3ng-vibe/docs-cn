@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="is-agentic-site-type" content="content">
+<title>Context Mode 2.0: what we rebuilt and what we learned</title>
+<meta name="description" content="Context Mode 2.0: a free local plugin for 10 coding agents. 351 issues and PRs read in full, 124 bugs turned into tests, 8 lessons, and how to install it.">
+<link rel="canonical" href="https://contextmode.ai/blog/context-mode-2-0">
+<link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/context-mode-2-0.md" title="Context Mode 2.0: what we rebuilt and what we learned (Markdown)">
+<link rel="describedby" href="/docs-cn/context-mode/llms.txt">
+<link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Context Mode">
+<meta property="og:title" content="Context Mode 2.0: what we rebuilt and what we learned">
+<meta property="og:description" content="Context Mode 2.0: a free local plugin for 10 coding agents. 351 issues and PRs read in full, 124 bugs turned into tests, 8 lessons, and how to install it.">
+<meta property="og:url" content="https://contextmode.ai/blog/context-mode-2-0">
+<meta property="og:image" content="https://contextmode.ai/og/pages/blog-context-mode-2-0.png">
+<meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-context-mode-2-0.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Release: Context Mode 2.0: rebuilt from 357 issues and PRs.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-02">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@contextmode">
+<meta name="twitter:title" content="Context Mode 2.0: what we rebuilt and what we learned">
+<meta name="twitter:description" content="Context Mode 2.0: a free local plugin for 10 coding agents. 351 issues and PRs read in full, 124 bugs turned into tests, 8 lessons, and how to install it.">
+<meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-context-mode-2-0.png">
+<meta name="twitter:image:alt" content="Release: Context Mode 2.0: rebuilt from 357 issues and PRs.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/context-mode-2-0#article","headline":"Context Mode 2.0: what we rebuilt and what we learned","description":"Context Mode 2.0: a free local plugin for 10 coding agents. 351 issues and PRs read in full, 124 bugs turned into tests, 8 lessons, and how to install it.","url":"https://contextmode.ai/blog/context-mode-2-0","mainEntityOfPage":"https://contextmode.ai/blog/context-mode-2-0","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-context-mode-2-0.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-11-02"}]}</script>
+<link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
+<link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/docs-cn/context-mode/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/docs-cn/context-mode/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/docs-cn/context-mode/site.webmanifest">
+<meta name="theme-color" content="#1a56db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/brand.css?v=4c5430e4dd62a1ad">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/docs.css?v=4c5430e4dd62a1ad">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/kit.css?v=4c5430e4dd62a1ad">
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+    <div class="topnav-menu">
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">产品 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu products-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">节省</div>
+            <a href="/docs-cn/context-mode/context-saving" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h6M3 12h3"/></svg></span><span><div class="dropdown-item-title">上下文节省</div><div class="dropdown-item-desc">工具输出在模型读取之前先行折叠</div></span></a>
+            <a href="/docs-cn/context-mode/code-mode" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">代码模式</div><div class="dropdown-item-desc">由脚本读取数据，只有答案回到上下文</div></span></a>
+            <a href="/docs-cn/context-mode/active-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M9 3v10"/></svg></span><span><div class="dropdown-item-title">活动上下文</div><div class="dropdown-item-desc">每条线程 200K、500K 或 1M 历史</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">记忆</div>
+            <a href="/docs-cn/context-mode/recall" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v5l3 2"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">召回</div><div class="dropdown-item-desc">保留每一步的长会话</div></span></a>
+            <a href="/docs-cn/context-mode/memory" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span><span><div class="dropdown-item-title">记忆</div><div class="dropdown-item-desc">智能体学到的事实，以双时钟保管</div></span></a>
+            <a href="/docs-cn/context-mode/skills" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z"/></svg></span><span><div class="dropdown-item-title">技能</div><div class="dropdown-item-desc">合适的技能，在任务需要时加载</div></span></a>
+            <a href="/docs-cn/context-mode/search" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><span><div class="dropdown-item-title">搜索</div><div class="dropdown-item-desc">每条提示、命令与输出，皆可检索</div></span></a>
+            <a href="/docs-cn/context-mode/session-resume" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="8" height="6" rx="1"/><rect x="6.5" y="7" width="8" height="6" rx="1"/></svg></span><span><div class="dropdown-item-title">会话续接</div><div class="dropdown-item-desc">从停下的地方继续，换一台机器也行</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">控制</div>
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">保护</div><div class="dropdown-item-desc">约束智能体可读、可运行、可访问的规则</div></span></a>
+            <a href="/docs-cn/context-mode/instructions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><span><div class="dropdown-item-title">指令</div><div class="dropdown-item-desc">一次写定的常设指令</div></span></a>
+          </div>
+          <div class="pm-col pm-side">
+            <a href="/docs-cn/context-mode/" class="dropdown-item pm-product"><span><div class="dropdown-item-title">Context Mode Gateway</div><div class="dropdown-item-desc">编码智能体与模型<span class="badge-mini">平台</span>之间的统一端点</div></span></a>
+            <div class="dropdown-label">更多产品</div>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">Context Mode Engine</div><div class="dropdown-item-desc">免费插件：在你机器上的沙箱与索引，支持十一个编码智能体</div></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">解决方案 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu solutions-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">按目标</div>
+            <a href="/docs-cn/context-mode/solutions/cut-agent-spend" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5"/></svg></span><span><div class="dropdown-item-title">削减智能体开销</div><div class="dropdown-item-desc">一次会话的 token 去向</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/secure-coding-agents" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg></span><span><div class="dropdown-item-title">智能体防护栏</div><div class="dropdown-item-desc">在风险调用运行之前将其拦下的规则</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/long-sessions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4.5V8l2.5 1.5"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">长会话</div><div class="dropdown-item-desc">一整天装进一条会话</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/shared-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="3.5"/><circle cx="10.5" cy="8" r="3.5"/></svg></span><span><div class="dropdown-item-title">共享上下文</div><div class="dropdown-item-desc">你自己的记忆，在每条会话、每台机器上都在</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/team-standards" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/><path d="M11 11.5l1.2 1.2L14.5 10"/></svg></span><span><div class="dropdown-item-title">团队规范</div><div class="dropdown-item-desc">团队保护规则。技能仍归各开发者自有</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/agent-visibility" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></span><span><div class="dropdown-item-title">智能体可见性</div><div class="dropdown-item-desc">智能体运行了什么、拦下了什么、花了多少</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/ci" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5l3 3.5-3 3.5M8 12h5"/></svg></span><span><div class="dropdown-item-title">无头 CI</div><div class="dropdown-item-desc">你的智能体进 CI，只要两行环境变量</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">按团队</div>
+            <a href="/docs-cn/context-mode/solutions/developers" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">开发者</div><div class="dropdown-item-desc">记得你项目的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/startups" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5l4-5 3 3 4-7"/><path d="M10.5 4.5h3v3"/></svg></span><span><div class="dropdown-item-title">创业团队</div><div class="dropdown-item-desc">一张账单，一套策略</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/platform-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3"/></svg></span><span><div class="dropdown-item-title">平台团队</div><div class="dropdown-item-desc">每台机器一条命令，用脚本核验</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/security-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></span><span><div class="dropdown-item-title">安全团队</div><div class="dropdown-item-desc">网关上的一条智能体策略，附审计日志</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/engineering-leaders" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg></span><span><div class="dropdown-item-title">工程负责人</div><div class="dropdown-item-desc">看见并掌控全团队的智能体开销</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/enterprise" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="10" height="11.5" rx="1"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 14v-2.5h2V14"/></svg></span><span><div class="dropdown-item-title">大型团队</div><div class="dropdown-item-desc">Standard 之上的年度合约</div></span></a>
+          </div>
+          <div class="sm-feat">
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">团队版保护</div><div class="dropdown-item-desc">每个智能体同一套策略</div></span></a>
+            <span class="sm-links"><a href="/docs-cn/context-mode/use-cases" class="sm-all">浏览 18 个用例 <span aria-hidden="true">→</span></a><a href="/docs-cn/context-mode/solutions" class="sm-all">全部解决方案 <span aria-hidden="true">→</span></a></span>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">资源 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu resources-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">学习</div>
+            <a href="/docs-cn/context-mode/docs/quick-start" class="dropdown-item"><span><div class="dropdown-item-title">快速开始</div><div class="dropdown-item-desc">一条命令接好你的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/docs/cli" class="dropdown-item"><span><div class="dropdown-item-title">CLI</div><div class="dropdown-item-desc">每条命令及其写入内容</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases" class="dropdown-item"><span><div class="dropdown-item-title">用例</div><div class="dropdown-item-desc">每页一个智能体问题，附解法</div></span></a>
+            <a href="/docs-cn/context-mode/blog" class="dropdown-item"><span><div class="dropdown-item-title">博客</div><div class="dropdown-item-desc">Context Mode 如何构建，改了什么</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">实证</div>
+            <a href="/docs-cn/context-mode/docs/benchmarks" class="dropdown-item"><span><div class="dropdown-item-title">基准测试</div><div class="dropdown-item-desc">与 Claude Code 直连的配对运行对比</div></span></a>
+            <a href="/docs-cn/context-mode/docs/how-saving-works" class="dropdown-item"><span><div class="dropdown-item-title">节省原理</div><div class="dropdown-item-desc">token 去了哪里，Context Mode 折叠了什么</div></span></a>
+            <a href="/docs-cn/context-mode/docs/landscape" class="dropdown-item"><span><div class="dropdown-item-title">生态格局</div><div class="dropdown-item-desc">网关与智能体防火墙格局中的 Context Mode</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">社区</div>
+            <a href="https://github.com/mksglu/context-mode" class="dropdown-item"><span><div class="dropdown-item-title">GitHub</div><div class="dropdown-item-desc">Context Mode Engine、issue 与发布</div></span></a>
+            <a href="mailto:sales@context-mode.com" class="dropdown-item"><span><div class="dropdown-item-title">联系销售</div><div class="dropdown-item-desc">sales@context-mode.com</div></span></a>
+            <a href="/docs-cn/context-mode/partners" class="dropdown-item"><span><div class="dropdown-item-title">合作伙伴计划</div><div class="dropdown-item-desc">向团队销售 Context Mode，按单分成</div></span></a>
+            <a href="/docs-cn/context-mode/llms.txt" class="dropdown-item"><span><div class="dropdown-item-title">llms.txt</div><div class="dropdown-item-desc">每页皆有 Markdown 版，供 AI 智能体使用</div></span></a>
+            <a href="https://status.contextmode.ai" class="dropdown-item"><span><div class="dropdown-item-title">状态</div><div class="dropdown-item-desc">每个组件的实时在线率</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">开源</div>
+            <a href="/docs-cn/context-mode/open-source/resources" class="dropdown-item"><span><div class="dropdown-item-title">免费插件资源</div><div class="dropdown-item-desc">指南、数据、源码与 Discord</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases#open-source" class="dropdown-item"><span><div class="dropdown-item-title">免费插件用例</div><div class="dropdown-item-desc">测试日志、issue 分诊、文档调研</div></span></a>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">免费插件</div><div class="dropdown-item-desc">跑在你的智能体里、你的机器上</div></span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/docs-cn/context-mode/engine" class="topnav-item">开源</a>
+      <a href="/docs-cn/context-mode/docs" class="topnav-item">文档</a>
+      <a href="/docs-cn/context-mode/pricing" class="topnav-item">定价</a>
+    </div>
+    <div class="topnav-cta">
+      <a href="https://console.contextmode.ai/app" class="btn btn-ghost">登录</a>
+      <a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="nav">免费开始</a>
+    </div>
+    <details class="topnav-mob">
+      <summary aria-label="菜单"><svg class="i-menu" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="i-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></summary>
+      <div class="topnav-mob-panel">
+        <div class="mob-cta"><a href="https://console.contextmode.ai/app">登录</a><a class="pri" href="https://console.contextmode.ai/login" data-cta="nav-mobile">免费开始</a></div>
+        <details class="mob-acc">
+          <summary>产品 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">节省</p>
+          <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+          <a href="/docs-cn/context-mode/code-mode">代码模式</a>
+          <a href="/docs-cn/context-mode/active-context">活动上下文</a>
+          <p class="mob-h">记忆</p>
+          <a href="/docs-cn/context-mode/recall">召回</a>
+          <a href="/docs-cn/context-mode/memory">记忆</a>
+          <a href="/docs-cn/context-mode/skills">技能</a>
+          <a href="/docs-cn/context-mode/search">搜索</a>
+          <a href="/docs-cn/context-mode/session-resume">会话续接</a>
+          <p class="mob-h">控制</p>
+          <a href="/docs-cn/context-mode/protect">保护</a>
+          <a href="/docs-cn/context-mode/instructions">指令</a>
+          <p class="mob-h">产品</p>
+          <a href="/docs-cn/context-mode/">Context Mode</a>
+          <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>
+        </details>
+        <details class="mob-acc">
+          <summary>解决方案 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">按目标</p>
+          <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a>
+          <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a>
+          <a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a>
+          <a href="/docs-cn/context-mode/solutions/shared-context">共享上下文</a>
+          <a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a>
+          <a href="/docs-cn/context-mode/solutions/agent-visibility">智能体可见性</a>
+          <a href="/docs-cn/context-mode/solutions/ci">无头 CI</a>
+          <p class="mob-h">按团队</p>
+          <a href="/docs-cn/context-mode/solutions/developers">开发者</a>
+          <a href="/docs-cn/context-mode/solutions/startups">创业团队</a>
+          <a href="/docs-cn/context-mode/solutions/platform-teams">平台团队</a>
+          <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a>
+          <a href="/docs-cn/context-mode/solutions/engineering-leaders">工程负责人</a>
+          <a href="/docs-cn/context-mode/solutions/enterprise">大型团队</a>
+          <a href="/docs-cn/context-mode/use-cases">浏览 18 个用例</a>
+          <a href="/docs-cn/context-mode/solutions">全部解决方案</a>
+        </details>
+        <details class="mob-acc">
+          <summary>资源 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+          <a href="/docs-cn/context-mode/docs/cli">CLI</a>
+          <a href="/docs-cn/context-mode/use-cases">用例</a>
+          <a href="/docs-cn/context-mode/blog">博客</a>
+          <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+          <a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>
+          <a href="/docs-cn/context-mode/docs/landscape">生态格局</a>
+          <a href="https://github.com/mksglu/context-mode">GitHub</a>
+          <a href="mailto:sales@context-mode.com">联系销售</a>
+          <a href="/docs-cn/context-mode/partners">合作伙伴计划</a>
+          <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+          <a href="https://status.contextmode.ai">状态</a>
+        </details>
+        <a href="/docs-cn/context-mode/engine">开源</a>
+        <a href="/docs-cn/context-mode/docs">文档</a>
+        <a href="/docs-cn/context-mode/pricing">定价</a>
+      </div>
+    </details>
+  </div>
+</nav>
+<main class="wrap blog-main"><article class="doc blog"><h1>Context Mode 2.0: what we rebuilt and what we learned</h1>
+<p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">Release</span><span>8 min read</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
+<p class="lede answer">Context Mode 2.0 is here. Context Mode is a free plugin for coding agents, with its source open on GitHub. It runs on your machine, keeps raw tool output in a local index, and gives your agent the part it asks for. It sends zero telemetry, works offline after install, and runs in 11 agents: Claude Code, Codex, Gemini CLI, Qwen Code, Pi, OMP, OpenCode, Copilot CLI, Kiro, VS Code and ZCode. OMP joined in 2.2.0.</p>
+<p>2.0 is the default npm release. Use the steps in <a href="#start">Start now</a>.</p>
+
+<h2 id="short">TL;DR</h2>
+<ul>
+  <li>We took the 357 open issues and PRs, read 351 in full, and wrote one outcome for each row. 124 real bugs became tests.</li>
+  <li>Each agent installs Context Mode with its own command: its marketplace, its extensions or its package manager.</li>
+  <li>Hooks, MCP and skills run in all 11 agents. OMP joined in 2.2.0. CI checks all 11 on Linux, macOS and Windows.</li>
+  <li>2,071 tests in 34 files. A median saving of 99.4% on the 36 bench rows with 10 KB or more of raw output.</li>
+</ul>
+
+<h2 id="what">What Context Mode does</h2>
+<p>A coding agent reads tool output into its context window: a test log, a git history, a large JSON reply. Context Mode takes that output in a hook, runs it in a local sandbox and indexes it in SQLite. Your agent gets a short answer and searches the rest when it needs it. Every index lives in <code>~/.context-mode</code>, one <code>context.db</code> per project. It is free at home and at work, under the Elastic License 2.0.</p>
+
+<h2 id="why">Why we rebuilt it</h2>
+<p>The 1.x line grew fast. From the first commit on 2026-02-23, people opened 590 issues and 659 PRs. We closed 416 of those issues and merged 258 PRs (our snapshot of 2026-10-14). Each fix made sense on its own day. Together they left us with fallback chains, heal scripts that ran npm on your machine, hooks that did heavy work, and one test file per fix.</p>
+<p>On 2026-10-13 we started 2.0 from one written plan: one path per agent, light hooks, each agent's own install, and a test first for every real bug. The plan is public: <a href="https://github.com/mksglu/context-mode/blob/d873866d92ec9a1db0c48ecda123a27f5b0debac/docs/architecture/PRD.md" data-install="blog-20-prd">PRD.md</a> and <a href="https://github.com/mksglu/context-mode/tree/d873866d92ec9a1db0c48ecda123a27f5b0debac/docs/architecture/adr" data-install="blog-20-adrs">23 decision records</a>.</p>
+
+<h2 id="numbers">The numbers</h2>
+<ul>
+  <li><strong>357 open issues and PRs</strong> at the start: 174 issues and 183 PRs. We read 351 in full, merged the duplicates, and wrote one outcome for each of the 328 rows that remained: 159 closed by design, 111 covered by a test, 55 closed with a written reason, 2 merged, 1 waiting for a check (<a href="https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/ISSUE-OUTCOMES-r4.md" data-install="blog-20-outcomes">the outcome table</a>).</li>
+  <li><strong>124 real bugs</strong> from the 1.x line became contract tests, and we rebuilt 33 more PRs as tests.</li>
+  <li><strong>2,081 commits and 27 pre-releases</strong>, from 2.0.0-next.1 on 2026-10-27 to 2.0.0-next.27 on 2026-11-02.</li>
+  <li><strong>2,071 tests in 34 files</strong>, grouped by decision record. <a href="https://github.com/mksglu/context-mode/actions/runs/41429664114" data-install="blog-20-ci">CI is green</a> on Linux, macOS and Windows.</li>
+  <li><strong>147 recorded changes</strong> from the plan, each with its file and its test (<a href="https://github.com/mksglu/context-mode/blob/d873866d92ec9a1db0c48ecda123a27f5b0debac/docs/architecture/DEVIATIONS.md" data-install="blog-20-deviations">DEVIATIONS.md</a>).</li>
+  <li><strong>2 tester reports</strong>, 3 faults each, 6 fixes. Each reply names the cause, the commit and the step to rerun.</li>
+  <li><strong>99.4% median saving</strong> on the 36 bench rows with 10 KB or more of raw output, each row the median of 5 runs (<a href="https://github.com/mksglu/context-mode/blob/d873866d92ec9a1db0c48ecda123a27f5b0debac/bench/results/2026-11-01-darwin-arm64.md" data-install="blog-20-bench">bench results</a>).</li>
+  <li><strong>8 of 8 try-it prompts</strong> gave an answer that matched the source data, with savings from 95.7% to 99.96%. One API reply of 1,039,898 B reached the agent as 393 B (<a href="https://github.com/mksglu/context-mode/blob/d873866d92ec9a1db0c48ecda123a27f5b0debac/bench/evidence/try-it-2026-11-02/README.md" data-install="blog-20-tryit">try-it evidence</a>).</li>
+</ul>
+<p>All of this rests on the 1.x line and the people who used it: 33K GitHub stars and 683K npm downloads.</p>
+
+<h2 id="learned">What we learned</h2>
+<p>Eight lessons. Each one has what we saw in the 1.x line, what we decided, what changed, and the file that shows it.</p>
+
+<h3 id="light-hooks">1. A hook stays light</h3>
+<p>In the 1.x line, hooks opened the database, started child processes and called the network. One report measured 55 to 70 ms of CPU per Bash call. We decided that a hook reads the event and returns a decision, and the database, the network and child processes stay in the server. The design target for an idle server is 0% CPU. A hook now adds 7.5 ms to 12.3 ms per tool call over a bare node start, and every hook entry has a timeout. Source: <a href="https://github.com/mksglu/context-mode/blob/d873866d92ec9a1db0c48ecda123a27f5b0debac/docs/architecture/PRD.md#2-principles" data-install="blog-20-l1">PRD principles P4 and P5</a>.</p>
+
+<h3 id="native-install">2. Each agent installs with its own command</h3>
+<p>The 1.x line installed packages at run time and ran heal scripts on your machine. On Windows, npm retried in a loop. We decided to bundle every dependency (ADR-0002) and to use each agent's own install (ADR-0023). Claude Code and Codex now install from their plugin marketplace, Gemini CLI and Qwen Code from their extensions, Pi and OpenCode from their own package command, and the other four with npm and one setup step. Setup saves your old config first and puts it back if a step ends early. Source: <a href="https://github.com/mksglu/context-mode/blob/d873866d92ec9a1db0c48ecda123a27f5b0debac/docs/architecture/adr/ADR-0023-native-install.md" data-install="blog-20-l2">ADR-0023</a>.</p>
+
+<h3 id="one-path">3. One path per agent</h3>
+<p>Fallback chains and platform probes in the 1.x line sometimes wrote data to the wrong store. We decided on one path, and the same code on every agent: agents differ in transport alone. Each project now has one <code>context.db</code> under <code>~/.context-mode</code>. Source: <a href="https://github.com/mksglu/context-mode/blob/d873866d92ec9a1db0c48ecda123a27f5b0debac/docs/architecture/adr/0002-single-db-git-distribution.md" data-install="blog-20-l3">ADR-0002</a>.</p>
+
+<h3 id="whole-output">4. Keep the whole output</h3>
+<p>The 1.x line cut long output to its head and tail, or to the last 30 lines of a build. The answer often sat in the middle. We decided to index the whole output and return the part the agent asks for. <code>ctx_search</code> finds the rest. Source: <a href="https://github.com/mksglu/context-mode/blob/d873866d92ec9a1db0c48ecda123a27f5b0debac/docs/architecture/NO-LOSSY-CUT.md" data-install="blog-20-l4">NO-LOSSY-CUT.md</a> and ADR-0008.</p>
+
+<h3 id="hooks-everywhere">5. Hooks in every agent</h3>
+<p>Some agents in the 1.x line had MCP alone. The model ran raw commands, and the output filled its context. We decided that every agent gets hooks and skills (ADR-0020). All 11 agents now get hooks, MCP and skills. Real agent binaries ran the hooks for 8 agents, and we checked VS Code and Kiro at hook setup. CI runs setup, doctor, a hook and an MCP handshake for all 11 agents on Linux, macOS and Windows. Source: <a href="https://github.com/mksglu/context-mode/blob/d873866d92ec9a1db0c48ecda123a27f5b0debac/docs/architecture/release/HOOKS-FIRE.md" data-install="blog-20-l5">HOOKS-FIRE.md</a>.</p>
+
+<h3 id="test-first">6. Test first, grouped by decision</h3>
+<p>The 1.x line had 210 test files, most of them one per fix. We decided that every real bug gets a golden-path test before its code (ADR-0017), and that tests live in one file per decision record (ADR-0024). 2.0 has 34 test files, and they run in parallel. Source: <a href="https://github.com/mksglu/context-mode/blob/d873866d92ec9a1db0c48ecda123a27f5b0debac/docs/architecture/adr/0024-test-layout-by-adr.md" data-install="blog-20-l6">ADR-0024</a>.</p>
+
+<h3 id="windows">7. Windows gets the same care</h3>
+<p>On Windows, the 1.x line had a bare <code>npx</code> in configs, PowerShell hooks and path labels with backslashes. We decided on an absolute node path in every config, Git Bash for shell tools, and one path label form on every OS. Schema version 6 renames old labels in place. CI now runs on Windows, and a Windows tester's 3 reports were fixed in 2.0.0-next.24. Source: <a href="https://github.com/mksglu/context-mode/blob/d873866d92ec9a1db0c48ecda123a27f5b0debac/docs/architecture/release/windows-retest-2026-11-01-reply.md" data-install="blog-20-l7">the reply to the Windows tester</a>.</p>
+
+<h3 id="doctor">8. The doctor checks what the agent sees</h3>
+<p>In a 2.0 test build, a tester saw the trust check pass while Codex had yet to trust the hooks. We decided on one resolver for the Codex home, and the check now passes when Codex itself lists every plugin hook as trusted. The fix shipped in 2.0.0-next.25. Source: <a href="https://github.com/mksglu/context-mode/blob/d873866d92ec9a1db0c48ecda123a27f5b0debac/docs/architecture/release/candidate-baaa3149-retest-reply.md" data-install="blog-20-l8">the reply to the tester</a>.</p>
+
+<h2 id="better">What got better for you</h2>
+<ul>
+  <li><strong>Install the way your agent installs everything else.</strong> Your agent's own command, and one check after it.</li>
+  <li><strong>Hooks in all 11 agents.</strong> Large output goes to the index from the first tool call.</li>
+  <li><strong>A doctor with one row per check.</strong> <code>ctx_doctor</code> reads your setup and prints the command that fixes each row that needs work.</li>
+  <li><strong>Fast search.</strong> <code>ctx_search</code> answers in 1.62 ms at the median over 20 queries, and <code>ctx_index</code> takes 150 ms per MB.</li>
+  <li><strong>Long sessions.</strong> After the agent compacts, Context Mode builds a block of at most 2,048 bytes from this session's journal: your last request, open errors and changed files. It picks whole items by rules, with zero model calls. A large item becomes a pointer the agent can open.</li>
+  <li><strong>Private by design.</strong> Zero telemetry, and a CI test keeps the short list of network calls fixed. Read more on <a href="/docs-cn/context-mode/docs/engine/privacy?utm_source=blog&amp;utm_medium=social&amp;utm_campaign=launch-2-0" data-cta-link="blog-20-privacy" data-install="blog-20-privacy">plugin privacy</a>.</li>
+</ul>
+
+<h2 id="gateway">Context Mode Gateway</h2>
+<p>The plugin works on tool output, on your machine, per project, and it is complete on its own. Context Mode Gateway is a separate hosted service with its own account and subscription. It applies the same idea to the whole conversation, on every request, across all your agents. It adds Recall, Memory, Skills, Search and Session resume. With the Gateway on, your requests pass through its server on the way to the model, and it keeps a searchable record of your sessions. Install the plugin first, and connect the Gateway when you want the same memory across tools. <a href="/docs-cn/context-mode/?utm_source=blog&amp;utm_medium=social&amp;utm_campaign=launch-2-0" data-cta-link="blog-20-gateway" data-install="blog-20-gateway">See the Gateway</a> and <a href="/docs-cn/context-mode/privacy?utm_source=blog&amp;utm_medium=social&amp;utm_campaign=launch-2-0" data-cta-link="blog-20-gw-privacy" data-install="blog-20-gw-privacy">its privacy page</a>.</p>
+
+<h2 id="next">What comes next</h2>
+<ul>
+  <li>2.0 moved to the main branch, and the stable release 2.0.0 made 2.x the npm <code>latest</code>. Each release from main now reaches every agent through its own update command.</li>
+  <li>Open design questions stay on the list, such as PowerShell hooks on Windows, a retrieval mode for OpenCode, and a token budget for tool descriptions.</li>
+  <li>Requests for new agents are open.</li>
+</ul>
+
+<h2 id="start">Start now</h2>
+<p>Pick your agent. Each one installs Context Mode with its own command. Then run the check.</p>
+<div class="epk" data-epk><nav class="epk-nav" aria-label="Pick your agent"><div class="epk-g"><span class="epk-gh">Plugin</span><div class="epk-tabs"><a class="epk-tab" href="#agent-claude-code" data-agent="claude-code">Claude Code</a><a class="epk-tab" href="#agent-codex" data-agent="codex">Codex</a><a class="epk-tab" href="#agent-gemini" data-agent="gemini">Gemini CLI</a><a class="epk-tab" href="#agent-qwen" data-agent="qwen">Qwen Code</a></div></div><div class="epk-g"><span class="epk-gh">Plugin inside the agent</span><div class="epk-tabs"><a class="epk-tab" href="#agent-pi" data-agent="pi">Pi</a><a class="epk-tab" href="#agent-opencode" data-agent="opencode">OpenCode</a><a class="epk-tab" href="#agent-omp" data-agent="omp">OMP</a></div></div><div class="epk-g"><span class="epk-gh">npm and setup</span><div class="epk-tabs"><a class="epk-tab" href="#agent-copilot-cli" data-agent="copilot-cli">Copilot CLI</a><a class="epk-tab" href="#agent-kiro" data-agent="kiro">Kiro</a><a class="epk-tab" href="#agent-vscode" data-agent="vscode">VS Code</a><a class="epk-tab" href="#agent-zcode" data-agent="zcode">ZCode</a></div></div></nav><section class="epk-p" id="agent-claude-code" aria-label="Claude Code"><h3>Claude Code</h3><p class="epk-k">Plugin. Context Mode installs with the agent's own plugin command.</p><p class="epk-s">Install</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="claude plugin marketplace add mksglu/context-mode&#10;claude plugin install context-mode@context-mode" data-install="eng-install-claude-code" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">claude plugin marketplace add mksglu/context-mode</span>
+<span class="term-l">claude plugin install context-mode@context-mode</span></code></pre></div><p class="epk-s">Check</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="/ctx-doctor" data-install="eng-check-claude-code" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">/ctx-doctor</span></code></pre></div><details class="epk-more"><summary>Update and remove</summary><p class="epk-s">Update</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="claude plugin update context-mode@context-mode" data-install="eng-update-claude-code" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">claude plugin update context-mode@context-mode</span></code></pre></div><p class="epk-s">Remove</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --remove --agents claude-code" data-install="eng-remove-claude-code" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --remove --agents claude-code</span></code></pre></div></details><p class="epk-ok">The hook check passed on 2026-10-26 with Claude Code 2.1.309. <a href="https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8885a960a0c15/docs/install/README.md">Source: the install guide</a></p></section><section class="epk-p" id="agent-codex" aria-label="Codex"><h3>Codex</h3><p class="epk-k">Plugin. Context Mode installs with the agent's own plugin command.</p><p class="epk-s">Install</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="codex plugin marketplace add mksglu/context-mode&#10;codex plugin add context-mode@context-mode" data-install="eng-install-codex" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">codex plugin marketplace add mksglu/context-mode</span>
+<span class="term-l">codex plugin add context-mode@context-mode</span></code></pre></div><p class="epk-s">Next, trust the hooks</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="npm i -g context-mode&#10;context-mode setup --agents codex" data-install="eng-trust-codex" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">npm i -g context-mode</span>
+<span class="term-l">context-mode setup --agents codex</span></code></pre></div><p class="epk-s">Check</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="/ctx-doctor" data-install="eng-check-codex" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">/ctx-doctor</span></code></pre></div><details class="epk-more"><summary>Update and remove</summary><p class="epk-s">Update</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="codex plugin marketplace upgrade context-mode" data-install="eng-update-codex" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">codex plugin marketplace upgrade context-mode</span></code></pre></div><p class="epk-s">Remove</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --remove --agents codex" data-install="eng-remove-codex" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --remove --agents codex</span></code></pre></div></details><p class="epk-ok">The hook check passed on 2026-10-26 with Codex 0.164.0. <a href="https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8885a960a0c15/docs/install/README.md">Source: the install guide</a></p></section><section class="epk-p" id="agent-gemini" aria-label="Gemini CLI"><h3>Gemini CLI</h3><p class="epk-k">Plugin. Context Mode installs with the agent's own plugin command.</p><p class="epk-s">Install</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="gemini extensions install https://github.com/mksglu/context-mode" data-install="eng-install-gemini" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">gemini extensions install https://github.com/mksglu/context-mode</span></code></pre></div><p class="epk-s">Check</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="/ctx-doctor" data-install="eng-check-gemini" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">/ctx-doctor</span></code></pre></div><details class="epk-more"><summary>Update and remove</summary><p class="epk-s">Update</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="gemini extensions update context-mode" data-install="eng-update-gemini" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">gemini extensions update context-mode</span></code></pre></div><p class="epk-s">Remove</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --remove --agents gemini&#10;gemini extensions uninstall context-mode" data-install="eng-remove-gemini" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --remove --agents gemini</span>
+<span class="term-l">gemini extensions uninstall context-mode</span></code></pre></div></details><p class="epk-ok">The hook check passed on 2026-10-26 with Gemini CLI 0.65.0. <a href="https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8885a960a0c15/docs/install/README.md">Source: the install guide</a></p></section><section class="epk-p" id="agent-qwen" aria-label="Qwen Code"><h3>Qwen Code</h3><p class="epk-k">Plugin. Context Mode installs with the agent's own plugin command.</p><p class="epk-s">Install</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="qwen extensions install https://github.com/mksglu/context-mode:context-mode" data-install="eng-install-qwen" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">qwen extensions install https://github.com/mksglu/context-mode:context-mode</span></code></pre></div><p class="epk-s">Check</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="/ctx-doctor" data-install="eng-check-qwen" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">/ctx-doctor</span></code></pre></div><details class="epk-more"><summary>Update and remove</summary><p class="epk-s">Update</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="qwen extensions update context-mode" data-install="eng-update-qwen" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">qwen extensions update context-mode</span></code></pre></div><p class="epk-s">Remove</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --remove --agents qwen&#10;qwen extensions uninstall context-mode" data-install="eng-remove-qwen" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --remove --agents qwen</span>
+<span class="term-l">qwen extensions uninstall context-mode</span></code></pre></div></details><p class="epk-ok">The hook check passed on 2026-10-26 with Qwen Code 0.26.1. <a href="https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8885a960a0c15/docs/install/README.md">Source: the install guide</a></p></section><section class="epk-p" id="agent-pi" aria-label="Pi"><h3>Pi</h3><p class="epk-k">Plugin inside the agent. The agent loads Context Mode as a plugin in its own process. Its tools come from that plugin.</p><p class="epk-s">Install</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="pi install npm:context-mode" data-install="eng-install-pi" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">pi install npm:context-mode</span></code></pre></div><p class="epk-s">Check</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="pi list" data-install="eng-check-pi" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">pi list</span></code></pre></div><details class="epk-more"><summary>Update and remove</summary><p class="epk-s">Update</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="pi update --extensions" data-install="eng-update-pi" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">pi update --extensions</span></code></pre></div><p class="epk-s">Remove</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="pi remove npm:context-mode" data-install="eng-remove-pi" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">pi remove npm:context-mode</span></code></pre></div></details><p class="epk-ok">The hook check passed on 2026-10-26 with Pi 0.73.1. <a href="https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8885a960a0c15/docs/install/README.md">Source: the install guide</a></p></section><section class="epk-p" id="agent-opencode" aria-label="OpenCode"><h3>OpenCode</h3><p class="epk-k">Plugin inside the agent. The agent loads Context Mode as a plugin in its own process. Its tools come from that plugin.</p><p class="epk-s">Install</p><div class="term"><div class="term-h" data-t="Current OpenCode"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="opencode plugin add context-mode" data-install="eng-install-opencode" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">opencode plugin add context-mode</span></code></pre></div><div class="term"><div class="term-h" data-t="OpenCode 1.19"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="opencode plugin context-mode --global" data-install="eng-install-opencode" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">opencode plugin context-mode --global</span></code></pre></div><p class="epk-s">Check</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="/ctx-doctor" data-install="eng-check-opencode" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">/ctx-doctor</span></code></pre></div><details class="epk-more"><summary>Update and remove</summary><p class="epk-s">Update</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="opencode plugin update" data-install="eng-update-opencode" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">opencode plugin update</span></code></pre></div><p class="epk-s">Remove</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="opencode plugin remove context-mode&#10;context-mode setup --remove --agents opencode" data-install="eng-remove-opencode" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">opencode plugin remove context-mode</span>
+<span class="term-l">context-mode setup --remove --agents opencode</span></code></pre></div></details><p class="epk-ok">The hook check passed on 2026-10-26. Install and hooks are checked. The plugin's tool name gets its check in a live OpenCode session next. <a href="https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8885a960a0c15/docs/install/README.md">Source: the install guide</a></p></section><section class="epk-p" id="agent-omp" aria-label="OMP"><h3>OMP</h3><p class="epk-k">Plugin inside the agent. The agent loads Context Mode as a plugin in its own process. Its tools come from that plugin.</p><p class="epk-s">Install</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="omp plugin install context-mode" data-install="eng-install-omp" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">omp plugin install context-mode</span></code></pre></div><p class="epk-s">Check</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="omp plugin list" data-install="eng-check-omp" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">omp plugin list</span></code></pre></div><details class="epk-more"><summary>Update and remove</summary><p class="epk-s">Update</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="omp plugin upgrade context-mode" data-install="eng-update-omp" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">omp plugin upgrade context-mode</span></code></pre></div><p class="epk-s">Remove</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="omp plugin uninstall context-mode" data-install="eng-remove-omp" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">omp plugin uninstall context-mode</span></code></pre></div></details><p class="epk-ok">The hook check passed on 2026-11-13 with OMP 18.20.0. <a href="https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8885a960a0c15/docs/install/README.md">Source: the install guide</a></p></section><section class="epk-p" id="agent-copilot-cli" aria-label="Copilot CLI"><h3>Copilot CLI</h3><p class="epk-k">npm and setup. Install Context Mode with npm. Then setup adds its hooks to the agent.</p><p class="epk-s">Install</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="npm i -g context-mode&#10;context-mode setup --agents copilot-cli" data-install="eng-install-copilot-cli" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">npm i -g context-mode</span>
+<span class="term-l">context-mode setup --agents copilot-cli</span></code></pre></div><p class="epk-s">Check</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="/ctx-doctor" data-install="eng-check-copilot-cli" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">/ctx-doctor</span></code></pre></div><details class="epk-more"><summary>Update and remove</summary><p class="epk-s">Update</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode upgrade" data-install="eng-update-copilot-cli" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode upgrade</span></code></pre></div><p class="epk-s">Remove</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --remove --agents copilot-cli" data-install="eng-remove-copilot-cli" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --remove --agents copilot-cli</span></code></pre></div></details><p class="epk-ok">The hook check passed on 2026-10-26 with Copilot CLI 1.0.103. <a href="https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8885a960a0c15/docs/install/README.md">Source: the install guide</a></p></section><section class="epk-p" id="agent-kiro" aria-label="Kiro"><h3>Kiro</h3><p class="epk-k">npm and setup. Install Context Mode with npm. Then setup adds its hooks to the agent.</p><p class="epk-s">Install</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="npm i -g context-mode&#10;context-mode setup --agents kiro" data-install="eng-install-kiro" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">npm i -g context-mode</span>
+<span class="term-l">context-mode setup --agents kiro</span></code></pre></div><p class="epk-s">Check</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="/ctx-doctor" data-install="eng-check-kiro" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">/ctx-doctor</span></code></pre></div><details class="epk-more"><summary>Update and remove</summary><p class="epk-s">Update</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode upgrade" data-install="eng-update-kiro" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode upgrade</span></code></pre></div><p class="epk-s">Remove</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --remove --agents kiro" data-install="eng-remove-kiro" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --remove --agents kiro</span></code></pre></div></details><p class="epk-ok">Checked at hook setup on 2026-10-26. A live run in the host app comes next. <a href="https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8885a960a0c15/docs/install/README.md">Source: the install guide</a></p></section><section class="epk-p" id="agent-vscode" aria-label="VS Code"><h3>VS Code</h3><p class="epk-k">npm and setup. Install Context Mode with npm. Then setup adds its hooks to the agent.</p><p class="epk-s">Install</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="npm i -g context-mode&#10;context-mode setup --agents vscode" data-install="eng-install-vscode" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">npm i -g context-mode</span>
+<span class="term-l">context-mode setup --agents vscode</span></code></pre></div><p class="epk-s">Check</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="/ctx-doctor" data-install="eng-check-vscode" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">/ctx-doctor</span></code></pre></div><details class="epk-more"><summary>Update and remove</summary><p class="epk-s">Update</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode upgrade" data-install="eng-update-vscode" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode upgrade</span></code></pre></div><p class="epk-s">Remove</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --remove --agents vscode" data-install="eng-remove-vscode" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --remove --agents vscode</span></code></pre></div></details><p class="epk-ok">Checked at hook setup on 2026-10-26. A live run in the host app comes next. <a href="https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8885a960a0c15/docs/install/README.md">Source: the install guide</a></p></section><section class="epk-p" id="agent-zcode" aria-label="ZCode"><h3>ZCode</h3><p class="epk-k">npm and setup. Install Context Mode with npm. Then setup adds its hooks to the agent.</p><p class="epk-s">Install</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="npm i -g context-mode&#10;context-mode setup --agents zcode" data-install="eng-install-zcode" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">npm i -g context-mode</span>
+<span class="term-l">context-mode setup --agents zcode</span></code></pre></div><p class="epk-s">Check</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="/ctx-doctor" data-install="eng-check-zcode" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">/ctx-doctor</span></code></pre></div><details class="epk-more"><summary>Update and remove</summary><p class="epk-s">Update</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode upgrade" data-install="eng-update-zcode" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode upgrade</span></code></pre></div><p class="epk-s">Remove</p><div class="term"><div class="term-h"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="context-mode setup --remove --agents zcode" data-install="eng-remove-zcode" aria-label="Copy the command">Copy</button></div><pre class="term-b"><code><span class="term-l">context-mode setup --remove --agents zcode</span></code></pre></div></details><p class="epk-ok">The hook check passed on 2026-10-26. <a href="https://github.com/mksglu/context-mode/blob/1e5094693e8a2e44e3c18262dda8885a960a0c15/docs/install/README.md">Source: the install guide</a></p></section></div>
+<p>Full steps for each agent: <a href="/docs-cn/context-mode/docs/engine/install?utm_source=blog&amp;utm_medium=social&amp;utm_campaign=launch-2-0" data-cta-link="blog-20-install" data-install="blog-20-install">the install guide</a>. The source is on <a href="https://github.com/mksglu/context-mode" data-cta-link="blog-20-github" data-install="blog-20-github">GitHub</a>.</p>
+
+<h2 id="thanks">Thank you</h2>
+<p>Thank you to the two testers who reran every step and wrote up each fault they found. Thank you to the 100+ people with code in the 1.x line, and to everyone who opened one of its 590 issues and 659 PRs. Each of the 357 open ones got a written outcome, and 124 became tests.</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="context-mode-2-0">Open the Gateway console</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+</article></main>
+<footer>
+  <div class="wrap x-foot-grid">
+    <div class="x-foot-brand">
+      <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+      <p>编码智能体与模型之间的控制面。</p>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">产品</p>
+      <a href="/docs-cn/context-mode/">Context Mode</a>
+      <a href="/docs-cn/context-mode/engine">Engine</a>
+      <a href="/docs-cn/context-mode/open-source/stats">开源数据</a>
+      <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+      <a href="/docs-cn/context-mode/recall">召回</a>
+      <a href="/docs-cn/context-mode/protect">保护</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">资源</p>
+      <a href="/docs-cn/context-mode/docs">文档</a>
+      <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+      <a href="/docs-cn/context-mode/docs/ci">无头 CI</a>
+      <a href="/docs-cn/context-mode/pricing">定价</a>
+      <a href="/docs-cn/context-mode/blog">博客</a>
+      <a href="https://status.contextmode.ai">状态</a>
+      <a href="/docs-cn/context-mode/brand">品牌</a>
+      <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+    </div>
+    <div class="x-foot-col footer-bench">
+      <p class="x-foot-h">基准测试</p>
+      <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+      <a href="/docs-cn/context-mode/benchmarks/vs-induction">对比 Induction</a>
+      <a href="/docs-cn/context-mode/try">试用</a>
+      <a href="https://github.com/contextmode/ci-agent-bench/generate">复现</a>
+    </div>
+    <div class="x-foot-col footer-guides">
+      <p class="x-foot-h">指南</p>
+      <a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a>
+      <a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">什么是编码智能体网关？</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">公司</p>
+      <a href="/docs-cn/context-mode/about">关于</a>
+      <a href="/docs-cn/context-mode/contact">联系</a>
+      <a href="/docs-cn/context-mode/privacy">隐私</a>
+      <a href="/docs-cn/context-mode/security">安全</a>
+      <a href="/docs-cn/context-mode/partners">合作伙伴</a>
+      <a href="https://console.contextmode.ai/app">控制台</a>
+      <a href="https://github.com/mksglu/context-mode">GitHub</a>
+      <a href="mailto:sales@context-mode.com">联系销售</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="x-foot-base">
+    <span>© 2026 MKSF LTD <a class="x-foot-status" href="https://status.contextmode.ai"><i></i><span>状态</span></a></span>
+    <span class="footer-addr">MKSF LTD · Suite 8805 5 Brayford Square · London E1 0SG · United Kingdom</span>
+  </div></div>
+</footer>
+
+
+<dialog class="cm-dlg" id="cm-signup" aria-labelledby="cm-signup-h" aria-describedby="cm-signup-v">
+<div class="cm-dlg-in">
+<span class="cm-grab" aria-hidden="true"></span>
+<button class="cm-x" type="button" data-close aria-label="关闭"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+<h2 id="cm-signup-h">免费开始</h2>
+<p class="cm-val" id="cm-signup-v">Context Mode Gateway：你的编码智能体记得你的项目，你也看得见它花了多少。Context Mode Engine 从终端即可安装。</p>
+<div class="cm-prov">
+<a class="btn btn-primary" data-provider="github" href="https://console.contextmode.ai/gh-start"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>使用 GitHub 继续</a>
+<a class="btn btn-ghost" data-provider="google" href="https://console.contextmode.ai/g-start"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 009 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 013.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 000 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 00.96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>使用 Google 继续</a>
+</div>
+<p class="cm-fine">免费开始：10,000 次请求，全功能，无需信用卡。登录后，控制台会给你一条接入编码智能体的命令。</p>
+<a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
+</div>
+</dialog>
+<script src="/attribution.js" defer></script>
+<script src="/onboard.js" defer></script>
+<script src="/site.js" defer></script>
+</body>
+</html>

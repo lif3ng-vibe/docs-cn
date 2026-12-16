@@ -1,0 +1,11 @@
+// p6/r8275 — repro of cloudflare/workerd#8275 (issue body): a transaction big enough to spill SQLite's page cache.
+import { DurableObject } from "cloudflare:workers";
+export class Blocks extends DurableObject {
+  constructor(ctx, env) { super(ctx, env); ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS blocks (id INTEGER PRIMARY KEY, data BLOB)"); }
+  big(rows) { const sql = this.ctx.storage.sql; this.ctx.storage.transactionSync(() => { for (let i = 0; i < rows; i++) sql.exec("INSERT INTO blocks (data) VALUES (?)", new Uint8Array(8192)); }); return sql.exec("SELECT count(*) AS n FROM blocks").one().n; }
+  small() { const sql = this.ctx.storage.sql; sql.exec("INSERT INTO blocks (data) VALUES (?)", new Uint8Array(16)); sql.exec("INSERT INTO blocks (data) VALUES (?)", new Uint8Array(16)); return sql.exec("SELECT count(*) AS n FROM blocks").one().n; }
+}
+export default { async fetch(req, env) {
+  const u = new URL(req.url); const stub = env.BLOCKS.get(env.BLOCKS.idFromName(u.searchParams.get("o") || "a"));
+  try { const n = u.pathname === "/small" ? await stub.small() : await stub.big(Number(u.searchParams.get("rows") || 5120)); return Response.json({ ok: true, n }); }
+  catch (e) { return Response.json({ ok: false, error: String(e && e.message || e) }, { status: 500 }); } } };

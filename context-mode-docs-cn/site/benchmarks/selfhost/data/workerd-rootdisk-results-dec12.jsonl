@@ -1,0 +1,18 @@
+{"step":"warmup","at":"15:23:53","load1":0.78,"mem_avail_mb":29271}
+{"step":"bench","at":"15:24:23","load1":2.27,"mem_avail_mb":29103}
+{"step":"bench","label":"workerd","scenario":"version","n":50,"conc":2,"p50":1.4,"p95":6.9,"p99":41.8,"rps":598,"errors":0}
+{"step":"bench","label":"workerd","scenario":"version","n":2000,"conc":10,"p50":1.8,"p95":5.2,"p99":8.2,"rps":3994,"errors":0}
+{"step":"bench","label":"workerd","scenario":"auth401","n":2000,"conc":10,"p50":2.8,"p95":7,"p99":12.4,"rps":2948,"errors":0}
+{"step":"bench","label":"workerd","scenario":"do_read","n":2000,"conc":20,"p50":16.2,"p95":37.9,"p99":50.4,"rps":1056,"errors":0}
+{"step":"bench","label":"workerd","scenario":"do_write","n":2000,"conc":20,"p50":7.3,"p95":1456.3,"p99":6573.4,"rps":68,"errors":1435}
+{"step":"throughput","at":"15:25:21","load1":5.38,"mem_avail_mb":29079}
+{"step":"throughput_c10","secs":30,"requests":22874,"errors":0,"err_kinds":{},"p50":5,"p95":16.7,"p99":48.8,"max_ms":12455,"lb_retries":0,"versions_seen":{"2026.12.04-air2":53}}
+{"step":"scale200","at":"15:26:16","load1":4.14,"mem_avail_mb":28541}
+{"step":"scale200","secs":77.9,"C":16,"N":200,"ports":["18801","18802"],"ok":200,"bad":0,"ex":{}}
+{"step":"scale400","at":"15:27:59","load1":7.24,"mem_avail_mb":28492}
+{"step":"scale400","secs":265.6,"C":16,"N":400,"ports":["18801","18802"],"ok":231,"bad":169,"ex":{"net TypeError: fetch failed":169}}
+{"step":"scale1000","at":"15:32:55","load1":10.65,"mem_avail_mb":29024}
+{"step":"scale1000","secs":29.6,"C":16,"N":1000,"ports":["18801","18802"],"ok":14,"bad":986,"ex":{"net TypeError: fetch failed":986}}
+{"step":"kill9","at":"15:33:50","load1":8.52,"mem_avail_mb":29082}
+{"step":"rolling","at":"15:34:32","load1":7.99,"mem_avail_mb":29066}
+{"step":"rolling","lb":{"secs":150,"requests":603,"errors":582,"err_kinds":{"TypeError":581,"TimeoutError":1},"p50":3.3,"p95":12019.5,"p99":22811.9,"max_ms":30000,"lb_retries":0,"versions_seen":{"2026.12.04-air2":108}},"rr":"[15:35:52] node 1 restarted and healthy in 70.1s;[15:36:07] node 2 restarted and healthy in 15.3s;"}

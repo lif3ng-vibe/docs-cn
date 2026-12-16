@@ -1,0 +1,638 @@
+{
+ "schema": "ci-evidence/1",
+ "area": "labels",
+ "agent": "claude-code",
+ "model": "claude-sonnet-5-5",
+ "n": 32,
+ "saving_pct": 37.0,
+ "ci_pct": [
+  28.1,
+  44.7
+ ],
+ "cheaper": "30/32",
+ "direct_usd": 0.0308,
+ "gateway_usd": 0.0194,
+ "passed_bar": true,
+ "tool_calls": [
+  36,
+  51
+ ],
+ "tool_mix_ratio": 1.417,
+ "commands": [
+  78,
+  125
+ ],
+ "command_ratio": 1.603,
+ "run": "live-1204",
+ "rounds": 4,
+ "pairs": [
+  {
+   "task": "electron-55111",
+   "direct_run": "8ecf0747-14e9-48ef-b689-3fc2519d9732",
+   "gateway_run": "74a7721e-1219-4d78-ad04-0761b4dfcd8e",
+   "direct_usd": 0.03133,
+   "gateway_usd": 0.04132,
+   "f1": [
+    0.3636363636363636,
+    0.3636363636363636
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    2,
+    4
+   ]
+  },
+  {
+   "task": "electron-55111",
+   "direct_run": "569b730d-bee1-468f-8251-ee931e946e4e",
+   "gateway_run": "41c1b8fc-64f4-43ce-8c1b-7cbd59b6b402",
+   "direct_usd": 0.02738,
+   "gateway_usd": 0.0228,
+   "f1": [
+    0.3636363636363636,
+    0.4
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    2,
+    4
+   ]
+  },
+  {
+   "task": "electron-55111",
+   "direct_run": "1099c723-05c8-452e-aeb0-6f09b6255db8",
+   "gateway_run": "0f7636e4-2f67-42d4-a6ab-ca8c915dd80d",
+   "direct_usd": 0.02793,
+   "gateway_usd": 0.0203,
+   "f1": [
+    0.3333333333333333,
+    0.3636363636363636
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    2,
+    3
+   ]
+  },
+  {
+   "task": "electron-55111",
+   "direct_run": "d2e41e3c-d4c5-418f-a34f-8960b2ff3912",
+   "gateway_run": "bc2d3181-43a8-4811-83e9-abd34e66d2f3",
+   "direct_usd": 0.03211,
+   "gateway_usd": 0.02321,
+   "f1": [
+    0.3636363636363636,
+    0.2
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    2,
+    6
+   ]
+  },
+  {
+   "task": "go-82053",
+   "direct_run": "91291a08-c23f-49f4-af64-98d93e4d1a71",
+   "gateway_run": "dd7f9ecd-de04-475c-b014-89afac2aa03c",
+   "direct_usd": 0.02608,
+   "gateway_usd": 0.02029,
+   "f1": [
+    0.5,
+    0.3333333333333333
+   ],
+   "tools": [
+    1,
+    1
+   ],
+   "commands": [
+    2,
+    3
+   ]
+  },
+  {
+   "task": "go-82053",
+   "direct_run": "0d7afa29-4acf-4943-b577-e29cec90599b",
+   "gateway_run": "b44df862-88c0-47c3-a062-7ddf04b4fff4",
+   "direct_usd": 0.02983,
+   "gateway_usd": 0.0206,
+   "f1": [
+    0.4,
+    0.3333333333333333
+   ],
+   "tools": [
+    1,
+    1
+   ],
+   "commands": [
+    2,
+    3
+   ]
+  },
+  {
+   "task": "go-82053",
+   "direct_run": "6f1a01c0-6780-4402-a5ff-6cfc4938e36e",
+   "gateway_run": "0a57f6df-72fc-46ed-b6f2-568dea65a38b",
+   "direct_usd": 0.02816,
+   "gateway_usd": 0.0201,
+   "f1": [
+    0.3333333333333333,
+    0.3333333333333333
+   ],
+   "tools": [
+    1,
+    1
+   ],
+   "commands": [
+    2,
+    3
+   ]
+  },
+  {
+   "task": "go-82053",
+   "direct_run": "445ffb95-388b-482f-b81d-d144806ecac5",
+   "gateway_run": "d5725e5e-c51f-4e68-8cd7-8a64349c34f8",
+   "direct_usd": 0.02752,
+   "gateway_usd": 0.01764,
+   "f1": [
+    0,
+    0.4
+   ],
+   "tools": [
+    1,
+    1
+   ],
+   "commands": [
+    2,
+    4
+   ]
+  },
+  {
+   "task": "home-assistant-184104",
+   "direct_run": "f0779aa9-6743-4463-a6da-81b35bc347c7",
+   "gateway_run": "8e0f5fb7-5a20-4cec-aa98-f78785e7d59c",
+   "direct_usd": 0.0214,
+   "gateway_usd": 0.01637,
+   "f1": [
+    0,
+    0.5
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    2,
+    4
+   ]
+  },
+  {
+   "task": "home-assistant-184104",
+   "direct_run": "a0d4aeee-2370-43fb-b0e7-2b6fe65bde8e",
+   "gateway_run": "c4c74965-0518-491b-aa07-1422ca3bc134",
+   "direct_usd": 0.02195,
+   "gateway_usd": 0.01573,
+   "f1": [
+    0,
+    0.6666666666666666
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    2,
+    4
+   ]
+  },
+  {
+   "task": "home-assistant-184104",
+   "direct_run": "7c8e80bd-7b03-49bb-9766-72faf28ccf5a",
+   "gateway_run": "067928ae-7a13-405c-a17a-290c15146750",
+   "direct_usd": 0.06395,
+   "gateway_usd": 0.01526,
+   "f1": [
+    0,
+    0
+   ],
+   "tools": [
+    1,
+    1
+   ],
+   "commands": [
+    2,
+    3
+   ]
+  },
+  {
+   "task": "home-assistant-184104",
+   "direct_run": "8a3886b3-3226-492f-b90b-c229f41888ac",
+   "gateway_run": "2be5dfd4-af59-4954-8e4c-496f168cb98f",
+   "direct_usd": 0.0284,
+   "gateway_usd": 0.0163,
+   "f1": [
+    0.5,
+    0.6666666666666666
+   ],
+   "tools": [
+    2,
+    2
+   ],
+   "commands": [
+    4,
+    4
+   ]
+  },
+  {
+   "task": "pytorch-201802",
+   "direct_run": "23f3cc58-3cda-4ef9-8d6c-4b56567a3364",
+   "gateway_run": "8f2a2546-98a4-48f6-ab1f-6e1bdbe9cc4e",
+   "direct_usd": 0.03609,
+   "gateway_usd": 0.02366,
+   "f1": [
+    0.6666666666666665,
+    0.75
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    3,
+    5
+   ]
+  },
+  {
+   "task": "pytorch-201802",
+   "direct_run": "08fd4808-803e-45e2-928b-08c340bb56e9",
+   "gateway_run": "bf24e865-b371-4d3c-890f-db304636d2a0",
+   "direct_usd": 0.03621,
+   "gateway_usd": 0.02433,
+   "f1": [
+    0.75,
+    0.8571428571428571
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    3,
+    5
+   ]
+  },
+  {
+   "task": "pytorch-201802",
+   "direct_run": "4e2251e8-d9ca-4a75-8b0f-f1a66dc7e710",
+   "gateway_run": "bc167919-38c7-41d1-a82e-8a3296c59425",
+   "direct_usd": 0.03592,
+   "gateway_usd": 0.02243,
+   "f1": [
+    0.75,
+    0.75
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    3,
+    5
+   ]
+  },
+  {
+   "task": "pytorch-201802",
+   "direct_run": "e071e55d-a07b-4728-ae88-e43e75182cdd",
+   "gateway_run": "2b0bd454-7343-4172-b107-4c5111f825bf",
+   "direct_usd": 0.0341,
+   "gateway_usd": 0.03775,
+   "f1": [
+    0.75,
+    0.75
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    2,
+    6
+   ]
+  },
+  {
+   "task": "ruff-29343",
+   "direct_run": "4f07769f-eb65-4643-bdeb-3aaa1b9a479b",
+   "gateway_run": "981bc808-7377-44d9-8c6f-985efdcd5e03",
+   "direct_usd": 0.02227,
+   "gateway_usd": 0.01598,
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    2,
+    4
+   ]
+  },
+  {
+   "task": "ruff-29343",
+   "direct_run": "2956c5e1-4ec6-47f4-b1a4-5c75535d002c",
+   "gateway_run": "b95bbed5-9833-4326-b58c-b56da25ba17c",
+   "direct_usd": 0.02225,
+   "gateway_usd": 0.01567,
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    2,
+    4
+   ]
+  },
+  {
+   "task": "ruff-29343",
+   "direct_run": "b085654b-a180-4e7a-8e78-19fafa73a781",
+   "gateway_run": "8893672e-6b61-49f2-ba08-99d757b37c5f",
+   "direct_usd": 0.02248,
+   "gateway_usd": 0.01546,
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    2,
+    4
+   ]
+  },
+  {
+   "task": "ruff-29343",
+   "direct_run": "738ae844-b1da-46f7-8a82-db7468faf9e6",
+   "gateway_run": "1c383976-5f35-4749-ad65-18d3a0df2278",
+   "direct_usd": 0.02257,
+   "gateway_usd": 0.01565,
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    2,
+    4
+   ]
+  },
+  {
+   "task": "tauri-16319",
+   "direct_run": "f9b0e338-6871-40bb-acbb-679033b6f7c0",
+   "gateway_run": "f94ee443-f49e-46c5-bde7-7a8e978508be",
+   "direct_usd": 0.02793,
+   "gateway_usd": 0.01648,
+   "f1": [
+    0.6666666666666666,
+    0.5
+   ],
+   "tools": [
+    1,
+    1
+   ],
+   "commands": [
+    2,
+    4
+   ]
+  },
+  {
+   "task": "tauri-16319",
+   "direct_run": "f8997ed6-d9ad-4f61-b9e1-f0e2215e38d1",
+   "gateway_run": "a45acfea-0b97-4f03-b5c1-d2987c07d940",
+   "direct_usd": 0.02689,
+   "gateway_usd": 0.01693,
+   "f1": [
+    0.5,
+    0.6666666666666666
+   ],
+   "tools": [
+    1,
+    1
+   ],
+   "commands": [
+    2,
+    4
+   ]
+  },
+  {
+   "task": "tauri-16319",
+   "direct_run": "ddee7862-e685-4c30-b5e6-ebc7474c26bf",
+   "gateway_run": "b96180a4-ab30-4b5d-9b1f-e93c14593f55",
+   "direct_usd": 0.02628,
+   "gateway_usd": 0.01636,
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "tools": [
+    1,
+    1
+   ],
+   "commands": [
+    2,
+    4
+   ]
+  },
+  {
+   "task": "tauri-16319",
+   "direct_run": "3e5fabc7-a30c-40c2-b4dd-61e6f8be84a2",
+   "gateway_run": "93998540-b510-455f-bed5-ed17728fe394",
+   "direct_usd": 0.03301,
+   "gateway_usd": 0.01457,
+   "f1": [
+    0.5,
+    0.5
+   ],
+   "tools": [
+    1,
+    1
+   ],
+   "commands": [
+    3,
+    3
+   ]
+  },
+  {
+   "task": "uv-22488",
+   "direct_run": "810be81d-20e2-4c34-b8f0-45ae5b29e38c",
+   "gateway_run": "ca134deb-a4b7-46bd-a729-2f7b3f8b4b2a",
+   "direct_usd": 0.02393,
+   "gateway_usd": 0.01303,
+   "f1": [
+    0.6666666666666666,
+    0.6666666666666666
+   ],
+   "tools": [
+    1,
+    1
+   ],
+   "commands": [
+    3,
+    3
+   ]
+  },
+  {
+   "task": "uv-22488",
+   "direct_run": "42127ec9-50b1-4f21-bf5f-d6cf30982ff2",
+   "gateway_run": "c4d960da-35d1-487b-9b76-7211ed0b5431",
+   "direct_usd": 0.02353,
+   "gateway_usd": 0.01271,
+   "f1": [
+    0.6666666666666666,
+    0.6666666666666666
+   ],
+   "tools": [
+    1,
+    1
+   ],
+   "commands": [
+    3,
+    3
+   ]
+  },
+  {
+   "task": "uv-22488",
+   "direct_run": "d9eb4355-9d13-42de-a440-917f6d73a78d",
+   "gateway_run": "f8cb683f-8573-4fcb-95ed-13482596f6e3",
+   "direct_usd": 0.02367,
+   "gateway_usd": 0.01303,
+   "f1": [
+    0.6666666666666666,
+    0.6666666666666666
+   ],
+   "tools": [
+    1,
+    1
+   ],
+   "commands": [
+    3,
+    3
+   ]
+  },
+  {
+   "task": "uv-22488",
+   "direct_run": "d6065a40-8775-4c00-8c66-a493d2154309",
+   "gateway_run": "8e722bf4-8a39-4360-966d-63596d7714b4",
+   "direct_usd": 0.02377,
+   "gateway_usd": 0.01328,
+   "f1": [
+    0.6666666666666666,
+    0.6666666666666666
+   ],
+   "tools": [
+    1,
+    1
+   ],
+   "commands": [
+    3,
+    3
+   ]
+  },
+  {
+   "task": "zed-65323",
+   "direct_run": "6289a504-f56b-44ed-88d0-00735ea844f8",
+   "gateway_run": "808c092d-49e9-421f-bbf1-2fac9a17e8d2",
+   "direct_usd": 0.03835,
+   "gateway_usd": 0.02032,
+   "f1": [
+    0.6,
+    0.75
+   ],
+   "tools": [
+    2,
+    2
+   ],
+   "commands": [
+    3,
+    4
+   ]
+  },
+  {
+   "task": "zed-65323",
+   "direct_run": "5dfb6fef-c269-4713-bdc4-0245b62f2087",
+   "gateway_run": "8dc334cb-7d6f-4430-8d48-c8eadfadd7b8",
+   "direct_usd": 0.03618,
+   "gateway_usd": 0.01955,
+   "f1": [
+    0.6666666666666665,
+    0.6
+   ],
+   "tools": [
+    2,
+    2
+   ],
+   "commands": [
+    3,
+    4
+   ]
+  },
+  {
+   "task": "zed-65323",
+   "direct_run": "c68ad845-c349-442d-b0e6-0ef33f911d87",
+   "gateway_run": "208380c3-b378-4b04-b8d5-08bc6e5ac15e",
+   "direct_usd": 0.06818,
+   "gateway_usd": 0.02043,
+   "f1": [
+    0.6,
+    0.6666666666666665
+   ],
+   "tools": [
+    2,
+    2
+   ],
+   "commands": [
+    3,
+    4
+   ]
+  },
+  {
+   "task": "zed-65323",
+   "direct_run": "a1c987ae-a4c0-42ed-bb0d-d9f4cf153877",
+   "gateway_run": "1ebe8066-fd64-49f4-927e-8628211f80bf",
+   "direct_usd": 0.03562,
+   "gateway_usd": 0.0218,
+   "f1": [
+    0.6666666666666665,
+    0.6666666666666665
+   ],
+   "tools": [
+    1,
+    2
+   ],
+   "commands": [
+    3,
+    4
+   ]
+  }
+ ]
+}

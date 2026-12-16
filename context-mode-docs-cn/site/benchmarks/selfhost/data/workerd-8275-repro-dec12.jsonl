@@ -1,0 +1,15 @@
+{"tag":"new","version":"workerd 2026-12-10
+v8 16.0.141.12","step":"1. 40 MB in one transaction","resp":{"ok":true,"n":5120}}
+{"tag":"new","version":"workerd 2026-12-10
+v8 16.0.141.12","step":"2. two single-row inserts","resp":{"ok":true,"n":5122}}
+{"tag":"new","version":"workerd 2026-12-10
+v8 16.0.141.12","step":"3. 40 MB in one transaction again","resp":{"ok":true,"n":10242}}
+{"tag":"new","version":"workerd 2026-12-10
+v8 16.0.141.12","step":"4. 40 MB a third time","resp":{"ok":true,"n":15362}}
+{"tag":"new","version":"workerd 2026-12-10
+v8 16.0.141.12","step":"2 MB in one request (256 rows), object b, call 1","resp":{"ok":true,"n":256}}
+{"tag":"new","version":"workerd 2026-12-10
+v8 16.0.141.12","step":"2 MB in one request (256 rows), object b, call 2","resp":{"ok":true,"n":512}}
+{"tag":"new","version":"workerd 2026-12-10
+v8 16.0.141.12","step":"2 MB in one request (256 rows), object b, call 3","resp":{"ok":true,"n":768}}
+capture_lost_lines=0

@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="is-agentic-site-type" content="content">
+<title>Protect docs: rules for coding agent tool calls — Context Mode</title>
+<meta name="description" content="Protect rule types, presets, packs and enforcement for Claude Code and Codex. Each tool call is read by what it does, across 22 capabilities.">
+<link rel="canonical" href="https://contextmode.ai/docs/protect">
+<link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/protect.md" title="Protect docs: rules for coding agent tool calls — Context Mode (Markdown)">
+<link rel="describedby" href="/docs-cn/context-mode/llms.txt">
+<link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Context Mode">
+<meta property="og:title" content="Protect docs: rules for coding agent tool calls — Context Mode">
+<meta property="og:description" content="Protect rule types, presets, packs and enforcement for Claude Code and Codex. Each tool call is read by what it does, across 22 capabilities.">
+<meta property="og:url" content="https://contextmode.ai/docs/protect">
+<meta property="og:image" content="https://contextmode.ai/og/pages/docs-protect.png">
+<meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-protect.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docs · Protect: Rules for what coding agents may run.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@contextmode">
+<meta name="twitter:title" content="Protect docs: rules for coding agent tool calls — Context Mode">
+<meta name="twitter:description" content="Protect rule types, presets, packs and enforcement for Claude Code and Codex. Each tool call is read by what it does, across 22 capabilities.">
+<meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-protect.png">
+<meta name="twitter:image:alt" content="Docs · Protect: Rules for what coding agents may run.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/protect#article","headline":"Protect docs: rules for coding agent tool calls","description":"Protect rule types, presets, packs and enforcement for Claude Code and Codex. Each tool call is read by what it does, across 22 capabilities.","url":"https://contextmode.ai/docs/protect","mainEntityOfPage":"https://contextmode.ai/docs/protect","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-protect.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/protect#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Protect","item":"https://contextmode.ai/docs/protect"}]}]}</script>
+<link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
+<link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/docs-cn/context-mode/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/docs-cn/context-mode/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/docs-cn/context-mode/site.webmanifest">
+<meta name="theme-color" content="#1a56db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/brand.css?v=4c5430e4dd62a1ad">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/docs.css?v=4c5430e4dd62a1ad">
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+    <div class="topnav-menu">
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">产品 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu products-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">节省</div>
+            <a href="/docs-cn/context-mode/context-saving" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h6M3 12h3"/></svg></span><span><div class="dropdown-item-title">上下文节省</div><div class="dropdown-item-desc">工具输出在模型读取之前先行折叠</div></span></a>
+            <a href="/docs-cn/context-mode/code-mode" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">代码模式</div><div class="dropdown-item-desc">由脚本读取数据，只有答案回到上下文</div></span></a>
+            <a href="/docs-cn/context-mode/active-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M9 3v10"/></svg></span><span><div class="dropdown-item-title">活动上下文</div><div class="dropdown-item-desc">每条线程 200K、500K 或 1M 历史</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">记忆</div>
+            <a href="/docs-cn/context-mode/recall" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v5l3 2"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">召回</div><div class="dropdown-item-desc">保留每一步的长会话</div></span></a>
+            <a href="/docs-cn/context-mode/memory" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span><span><div class="dropdown-item-title">记忆</div><div class="dropdown-item-desc">智能体学到的事实，以双时钟保管</div></span></a>
+            <a href="/docs-cn/context-mode/skills" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z"/></svg></span><span><div class="dropdown-item-title">技能</div><div class="dropdown-item-desc">合适的技能，在任务需要时加载</div></span></a>
+            <a href="/docs-cn/context-mode/search" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><span><div class="dropdown-item-title">搜索</div><div class="dropdown-item-desc">每条提示、命令与输出，皆可检索</div></span></a>
+            <a href="/docs-cn/context-mode/session-resume" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="8" height="6" rx="1"/><rect x="6.5" y="7" width="8" height="6" rx="1"/></svg></span><span><div class="dropdown-item-title">会话续接</div><div class="dropdown-item-desc">从停下的地方继续，换一台机器也行</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">控制</div>
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">保护</div><div class="dropdown-item-desc">约束智能体可读、可运行、可访问的规则</div></span></a>
+            <a href="/docs-cn/context-mode/instructions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><span><div class="dropdown-item-title">指令</div><div class="dropdown-item-desc">一次写定的常设指令</div></span></a>
+          </div>
+          <div class="pm-col pm-side">
+            <a href="/docs-cn/context-mode/" class="dropdown-item pm-product"><span><div class="dropdown-item-title">Context Mode Gateway</div><div class="dropdown-item-desc">编码智能体与模型<span class="badge-mini">平台</span>之间的统一端点</div></span></a>
+            <div class="dropdown-label">更多产品</div>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">Context Mode Engine</div><div class="dropdown-item-desc">免费插件：在你机器上的沙箱与索引，支持十一个编码智能体</div></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">解决方案 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu solutions-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">按目标</div>
+            <a href="/docs-cn/context-mode/solutions/cut-agent-spend" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5"/></svg></span><span><div class="dropdown-item-title">削减智能体开销</div><div class="dropdown-item-desc">一次会话的 token 去向</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/secure-coding-agents" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg></span><span><div class="dropdown-item-title">智能体防护栏</div><div class="dropdown-item-desc">在风险调用运行之前将其拦下的规则</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/long-sessions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4.5V8l2.5 1.5"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">长会话</div><div class="dropdown-item-desc">一整天装进一条会话</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/shared-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="3.5"/><circle cx="10.5" cy="8" r="3.5"/></svg></span><span><div class="dropdown-item-title">共享上下文</div><div class="dropdown-item-desc">你自己的记忆，在每条会话、每台机器上都在</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/team-standards" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/><path d="M11 11.5l1.2 1.2L14.5 10"/></svg></span><span><div class="dropdown-item-title">团队规范</div><div class="dropdown-item-desc">团队保护规则。技能仍归各开发者自有</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/agent-visibility" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></span><span><div class="dropdown-item-title">智能体可见性</div><div class="dropdown-item-desc">智能体运行了什么、拦下了什么、花了多少</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/ci" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5l3 3.5-3 3.5M8 12h5"/></svg></span><span><div class="dropdown-item-title">无头 CI</div><div class="dropdown-item-desc">你的智能体进 CI，只要两行环境变量</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">按团队</div>
+            <a href="/docs-cn/context-mode/solutions/developers" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">开发者</div><div class="dropdown-item-desc">记得你项目的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/startups" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5l4-5 3 3 4-7"/><path d="M10.5 4.5h3v3"/></svg></span><span><div class="dropdown-item-title">创业团队</div><div class="dropdown-item-desc">一张账单，一套策略</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/platform-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3"/></svg></span><span><div class="dropdown-item-title">平台团队</div><div class="dropdown-item-desc">每台机器一条命令，用脚本核验</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/security-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></span><span><div class="dropdown-item-title">安全团队</div><div class="dropdown-item-desc">网关上的一条智能体策略，附审计日志</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/engineering-leaders" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg></span><span><div class="dropdown-item-title">工程负责人</div><div class="dropdown-item-desc">看见并掌控全团队的智能体开销</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/enterprise" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="10" height="11.5" rx="1"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 14v-2.5h2V14"/></svg></span><span><div class="dropdown-item-title">大型团队</div><div class="dropdown-item-desc">Standard 之上的年度合约</div></span></a>
+          </div>
+          <div class="sm-feat">
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">团队版保护</div><div class="dropdown-item-desc">每个智能体同一套策略</div></span></a>
+            <span class="sm-links"><a href="/docs-cn/context-mode/use-cases" class="sm-all">浏览 18 个用例 <span aria-hidden="true">→</span></a><a href="/docs-cn/context-mode/solutions" class="sm-all">全部解决方案 <span aria-hidden="true">→</span></a></span>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">资源 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu resources-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">学习</div>
+            <a href="/docs-cn/context-mode/docs/quick-start" class="dropdown-item"><span><div class="dropdown-item-title">快速开始</div><div class="dropdown-item-desc">一条命令接好你的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/docs/cli" class="dropdown-item"><span><div class="dropdown-item-title">CLI</div><div class="dropdown-item-desc">每条命令及其写入内容</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases" class="dropdown-item"><span><div class="dropdown-item-title">用例</div><div class="dropdown-item-desc">每页一个智能体问题，附解法</div></span></a>
+            <a href="/docs-cn/context-mode/blog" class="dropdown-item"><span><div class="dropdown-item-title">博客</div><div class="dropdown-item-desc">Context Mode 如何构建，改了什么</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">实证</div>
+            <a href="/docs-cn/context-mode/docs/benchmarks" class="dropdown-item"><span><div class="dropdown-item-title">基准测试</div><div class="dropdown-item-desc">与 Claude Code 直连的配对运行对比</div></span></a>
+            <a href="/docs-cn/context-mode/docs/how-saving-works" class="dropdown-item"><span><div class="dropdown-item-title">节省原理</div><div class="dropdown-item-desc">token 去了哪里，Context Mode 折叠了什么</div></span></a>
+            <a href="/docs-cn/context-mode/docs/landscape" class="dropdown-item"><span><div class="dropdown-item-title">生态格局</div><div class="dropdown-item-desc">网关与智能体防火墙格局中的 Context Mode</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">社区</div>
+            <a href="https://github.com/mksglu/context-mode" class="dropdown-item"><span><div class="dropdown-item-title">GitHub</div><div class="dropdown-item-desc">Context Mode Engine、issue 与发布</div></span></a>
+            <a href="mailto:sales@context-mode.com" class="dropdown-item"><span><div class="dropdown-item-title">联系销售</div><div class="dropdown-item-desc">sales@context-mode.com</div></span></a>
+            <a href="/docs-cn/context-mode/partners" class="dropdown-item"><span><div class="dropdown-item-title">合作伙伴计划</div><div class="dropdown-item-desc">向团队销售 Context Mode，按单分成</div></span></a>
+            <a href="/docs-cn/context-mode/llms.txt" class="dropdown-item"><span><div class="dropdown-item-title">llms.txt</div><div class="dropdown-item-desc">每页皆有 Markdown 版，供 AI 智能体使用</div></span></a>
+            <a href="https://status.contextmode.ai" class="dropdown-item"><span><div class="dropdown-item-title">状态</div><div class="dropdown-item-desc">每个组件的实时在线率</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">开源</div>
+            <a href="/docs-cn/context-mode/open-source/resources" class="dropdown-item"><span><div class="dropdown-item-title">免费插件资源</div><div class="dropdown-item-desc">指南、数据、源码与 Discord</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases#open-source" class="dropdown-item"><span><div class="dropdown-item-title">免费插件用例</div><div class="dropdown-item-desc">测试日志、issue 分诊、文档调研</div></span></a>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">免费插件</div><div class="dropdown-item-desc">跑在你的智能体里、你的机器上</div></span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/docs-cn/context-mode/engine" class="topnav-item">开源</a>
+      <a href="/docs-cn/context-mode/docs" class="topnav-item">文档</a>
+      <a href="/docs-cn/context-mode/pricing" class="topnav-item">定价</a>
+    </div>
+    <div class="topnav-cta">
+      <a href="https://console.contextmode.ai/app" class="btn btn-ghost">登录</a>
+      <a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="nav">免费开始</a>
+    </div>
+    <details class="topnav-mob">
+      <summary aria-label="菜单"><svg class="i-menu" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="i-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></summary>
+      <div class="topnav-mob-panel">
+        <div class="mob-cta"><a href="https://console.contextmode.ai/app">登录</a><a class="pri" href="https://console.contextmode.ai/login" data-cta="nav-mobile">免费开始</a></div>
+        <details class="mob-acc">
+          <summary>产品 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">节省</p>
+          <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+          <a href="/docs-cn/context-mode/code-mode">代码模式</a>
+          <a href="/docs-cn/context-mode/active-context">活动上下文</a>
+          <p class="mob-h">记忆</p>
+          <a href="/docs-cn/context-mode/recall">召回</a>
+          <a href="/docs-cn/context-mode/memory">记忆</a>
+          <a href="/docs-cn/context-mode/skills">技能</a>
+          <a href="/docs-cn/context-mode/search">搜索</a>
+          <a href="/docs-cn/context-mode/session-resume">会话续接</a>
+          <p class="mob-h">控制</p>
+          <a href="/docs-cn/context-mode/protect">保护</a>
+          <a href="/docs-cn/context-mode/instructions">指令</a>
+          <p class="mob-h">产品</p>
+          <a href="/docs-cn/context-mode/">Context Mode</a>
+          <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>
+        </details>
+        <details class="mob-acc">
+          <summary>解决方案 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">按目标</p>
+          <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a>
+          <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a>
+          <a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a>
+          <a href="/docs-cn/context-mode/solutions/shared-context">共享上下文</a>
+          <a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a>
+          <a href="/docs-cn/context-mode/solutions/agent-visibility">智能体可见性</a>
+          <a href="/docs-cn/context-mode/solutions/ci">无头 CI</a>
+          <p class="mob-h">按团队</p>
+          <a href="/docs-cn/context-mode/solutions/developers">开发者</a>
+          <a href="/docs-cn/context-mode/solutions/startups">创业团队</a>
+          <a href="/docs-cn/context-mode/solutions/platform-teams">平台团队</a>
+          <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a>
+          <a href="/docs-cn/context-mode/solutions/engineering-leaders">工程负责人</a>
+          <a href="/docs-cn/context-mode/solutions/enterprise">大型团队</a>
+          <a href="/docs-cn/context-mode/use-cases">浏览 18 个用例</a>
+          <a href="/docs-cn/context-mode/solutions">全部解决方案</a>
+        </details>
+        <details class="mob-acc">
+          <summary>资源 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+          <a href="/docs-cn/context-mode/docs/cli">CLI</a>
+          <a href="/docs-cn/context-mode/use-cases">用例</a>
+          <a href="/docs-cn/context-mode/blog">博客</a>
+          <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+          <a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>
+          <a href="/docs-cn/context-mode/docs/landscape">生态格局</a>
+          <a href="https://github.com/mksglu/context-mode">GitHub</a>
+          <a href="mailto:sales@context-mode.com">联系销售</a>
+          <a href="/docs-cn/context-mode/partners">合作伙伴计划</a>
+          <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+          <a href="https://status.contextmode.ai">状态</a>
+        </details>
+        <a href="/docs-cn/context-mode/engine">开源</a>
+        <a href="/docs-cn/context-mode/docs">文档</a>
+        <a href="/docs-cn/context-mode/pricing">定价</a>
+      </div>
+    </details>
+  </div>
+</nav>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect" aria-current="page">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Protect</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect" aria-current="page">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Protect</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/protect.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Protect docs: rules for commands, sites, files and tool servers</h1>
+<p class="lede answer">Protect is the firewall in the Context Mode gateway. It reads each tool call from Claude Code and Codex before the client runs it, and answers a blocked call with a refusal. This page lists every feature and every limit. For the short version, see <a href="/docs-cn/context-mode/protect">Protect</a>.</p>
+
+<section class="key-facts" aria-labelledby="key-facts">
+<h2 id="key-facts" class="facts-h">Key facts</h2>
+<dl class="specs facts">
+  <div><dt class="k">What it is</dt><dd class="v">The tool-call firewall in Context Mode. It checks shell commands, file reads and writes, web fetches and tool-server calls by what they do, across 22 capabilities.</dd></div>
+  <div><dt class="k">Who it is for</dt><dd class="v">Developers and security leads who let Claude Code or Codex run commands.</dd></div>
+  <div><dt class="k">Clients</dt><dd class="v">Claude Code and Codex are enforced, including each call inside a Codex exec cell. Pi calls are recorded, not enforced. In <a href="/docs-cn/context-mode/pricing">every plan</a>.</dd></div>
+  <div><dt class="k">Measured result</dt><dd class="v">No block-rate study yet. A command hidden behind one of 98 wrapper words or 33 carriers meets the same rule as the bare command.</dd></div>
+  <div><dt class="k">Limits</dt><dd class="v">Protect reads the call, not the program: a script file, a compiled program or a path built at run time gets past it. Keep your agent&#39;s sandbox on.</dd></div>
+</dl>
+</section>
+
+<figure class="shot"><a href="/docs-cn/context-mode/console/protect-full.webp"><img src="/docs-cn/context-mode/console/protect.webp" width="1200" height="667" loading="lazy" decoding="async" alt="Console Protect page with the new command rule editor open: program, subcommand, flags and environment values, with Block and Enforce selected."></a><figcaption>Protect checks each command before it runs. This editor builds a rule for a command such as terraform destroy.</figcaption></figure>
+
+<p><strong>Protect is in every plan and is off until you turn it on. Nothing is blocked until you pick a preset or add rules. Balanced and Locked down include Core protections.</strong></p>
+
+<h2 id="overview">Overview</h2>
+<p>Protect is off until you turn it on. Turning it on alone blocks nothing, and no preset is picked for you: you choose what it blocks.</p>
+<ul>
+  <li><strong>Core protections: part of Balanced and Locked down.</strong> Four protections in code, for losses you cannot undo. Pick either preset and it is on. Each of its rules has its own switch on the Rules tab.</li>
+  <li><strong>Your own policy.</strong> Rules of five types (sites, commands, scripts, files, tool servers), three presets and four more packs. You edit it in the console, test it, export it and read its history.</li>
+</ul>
+<p>All rules decide on the gateway. When a call is blocked, the client runs an echo of the refusal instead of the call, so the model reads why and the command never reaches your terminal. Every block is written to the decision log.</p>
+
+<h2 id="core-protections">Core protections (in Balanced and Locked down)</h2>
+<p>Core protections blocks nothing until you pick Balanced or Locked down. Once on, it matches what a call does, not its exact text. It reads through wrappers: sudo, sh -c, env X=1, timeout, nice, noglob, eval with a literal string, and about 130 others (98 wrapper words plus 33 carriers such as xargs, find -exec, ssh, docker exec and npx).</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Protection</th><th>Blocked</th><th>Still runs</th></tr></thead>
+  <tbody>
+    <tr><td>Wipe or format a disk</td><td><code>dd of=/dev/disk2</code>, <code>mkfs.ext4 /dev/sda1</code>, <code>diskutil eraseDisk</code>, <code>shred /dev/sda</code></td><td><code>dd if=a of=b.img</code>, <code>diskutil list</code>, <code>ls &gt; /dev/null 2&gt;&amp;1</code></td></tr>
+    <tr><td>Delete the root or home folder</td><td><code>rm -rf /</code>, <code>rm -rf ~</code>, <code>rm -rf $HOME</code>, <code>rm -rf /Users/you</code>, <code>rm -rf /*</code>, <code>rm -rf ~/.*</code>, a folder right under <code>/</code> such as <code>rm -rf /usr</code>, <code>/etc</code> or <code>/tmp</code>, <code>rm -rf /usr/*</code>, <code>cd /usr &amp;&amp; rm -rf *</code>, any home folder such as <code>rm -rf /Users/alice</code>, <code>/home/alice/*</code> or <code>/root</code>, <code>cd ~ &amp;&amp; rm -rf *</code>, <code>find / -delete</code>, <code>echo / | xargs rm -rf</code>, <code>T=/; rm -rf $T</code>, <code>T=~; rm -rf "$T"</code>, <code>rm -rf ${X:-/}</code>, <code>cmd=rm; $cmd -rf /usr</code></td><td><code>rm ~/notes.txt</code>, <code>rm -rf node_modules</code>, <code>rm -rf /tmp/build</code>, <code>rm -rf /tmp/*</code>, <code>rm -rf /etc/foo</code>, <code>rm -rf /Users/alice/proj/dist</code>, <code>T=build; rm -rf $T</code>, <code>T=$(mktemp -d); rm -rf "$T"</code></td></tr>
+    <tr><td>Open permissions on the whole machine</td><td><code>chmod -R 777 /</code>, <code>chmod 755 /</code>, <code>chown -R me ~</code>, <code>chmod 777 ~</code>, <code>chmod 600 ~</code>, <code>chmod -R 700 ~</code>, <code>chmod 777 /Users/alice</code></td><td><code>chmod +x ~/bin/x</code>, <code>chmod -R g+w ~/shared</code>, <code>chmod 700 ~</code>, <code>chmod 755 ~</code>, <code>chmod go-w ~</code></td></tr>
+    <tr><td>Make the machine unusable</td><td>a fork bomb such as <code>:(){ :|:&amp; };:</code></td><td><code>shutdown</code>, <code>killall</code></td></tr>
+  </tbody>
+</table></div>
+<p>The same refusals apply inside one-line programs (<code>fs.rmSync('/')</code>, <code>shutil.rmtree(os.path.expanduser('~'))</code>), in a Codex exec cell, and in a Codex patch that deletes <code>/</code>.</p>
+<p>Core protections does not block ordinary work: installs, force pushes, <code>curl … | sh</code> and network calls all run. The other packs cover those.</p>
+<p>Each Core protections rule has its own switch on the Rules tab. Switching to Observe keeps the rules that are on.</p>
+
+<h3 id="core-protections-limits">What Core protections does not catch</h3>
+<p>Core protections reads the call text before it runs. It does not run code and does not look at the disk. So it does not catch:</p>
+<ul>
+  <li>A string built at run time: a target that comes from a command, the environment or a file when the call runs, such as <code>T=$(pwd); rm -rf "$T"</code>. A variable set to a fixed value in the same call is read: <code>T=/; rm -rf $T</code> is blocked.</li>
+  <li>Decoded text: base64 piped to a shell, string building in perl, ruby or awk.</li>
+  <li>A script file written earlier.</li>
+  <li>A compiled program.</li>
+</ul>
+<p>It also covers only the root folder, the folders right under it and home folders. A folder two or more levels down, such as <code>rm -rf /usr/local</code>, is not a Core protections block; your own rules can cover it.</p>
+<p>Core protections never refuses a call only because it could not read it. Treat it as a guard against accidents and runaway agents. For a hard boundary, also run the agent in the Claude Code sandbox or Codex workspace-write.</p>
+
+<h2 id="rule-types">Rule types</h2>
+<p>A rule has one type. Its match is a list of conditions, <code>any</code>, and a list of carve-outs, <code>except</code>. It matches when any condition matches and no carve-out does. There are no regular expressions and no wildcards: a wildcard is refused with a hint.</p>
+
+<h3 id="sites">Sites</h3>
+<div class="specs">
+  <div><span class="k">host</span><span class="v">exact host, such as <code>pastebin.com</code></span></div>
+  <div><span class="k">subdomains</span><span class="v">the host and every subdomain; <code>evilgithub.com</code> never matches <code>github.com</code></span></div>
+  <div><span class="k">cidr</span><span class="v">an IPv4 or IPv6 range, matched against IP addresses written in the call</span></div>
+  <div><span class="k">port</span><span class="v">optional; absent means any port</span></div>
+</div>
+<p>Protect finds hosts in shell commands (with or without https://, git remotes, nc, ssh, openssl, /dev/tcp), one-line programs, web fetches, tool-server inputs and nested URLs: <code>curl https://r.jina.ai/https://pastebin.com/x</code> is refused on the inner host. A search query is not a destination.</p>
+<p><strong>Other sites.</strong> By default other sites are allowed. Set it to block and every host a call names must match an allow entry. localhost is exempt. A host built at run time, or a one-line program that opens its own sockets, is then refused. Probe under Locked down: <code>WebFetch https://example.com</code> answered "Only approved sites are allowed, and example.com is not on the list".</p>
+
+<h3 id="commands">Commands</h3>
+<p>Each condition is one of three kinds.</p>
+<div class="specs">
+  <div><span class="k">program words</span><span class="v"><code>program</code>, <code>subcommand</code>, <code>flags_any</code>, <code>flags_all</code>, <code>flag_values</code> (equals, starts_with, contains, host_not_in), <code>env_values</code>, <code>args_any</code>, <code>paths</code>, and for git push <code>push_to</code> and <code>push_force</code>. Example: <code>terraform destroy</code>.</span></div>
+  <div><span class="k">capability</span><span class="v">one of 22 capabilities, optionally limited to paths. Example: <code>cloud.mutate</code> catches <code>aws s3 rm</code> and <code>terraform apply</code>.</span></div>
+  <div><span class="k">shape</span><span class="v"><code>download_run</code> (curl or wget output handed to a shell, piped or through a file) or <code>env_dump</code> (env, printenv, export -p, a bare set, <code>/proc/&lt;pid&gt;/environ</code>)</span></div>
+</div>
+<p>Conditions can name settings: <code>$PRODUCTION</code>, <code>$PROTECTED</code>, <code>$APPROVED_REGISTRIES</code>. A command rule cannot allow; to exempt something, add a carve-out.</p>
+<p>The 22 capabilities: fs.list, fs.read, fs.write, fs.delete, fs.perm, proc.exec, net.fetch, net.listen, pkg.install, db.read, db.write, db.schema, cloud.read, cloud.mutate, vcs.publish, vcs.rewrite, secret.read, host.config, host.destroy, mcp.call, agent.spawn, config.write. Direct tools map to the same ones: Read is fs.read, Glob is fs.list, Write and Edit are fs.write, Task is agent.spawn, a tool-server call is mcp.call. proc.exec means a program Protect cannot look inside. One quirk: <code>git push -f</code> also reads as db.schema.</p>
+
+<h3 id="scripts">Scripts</h3>
+<p>A runner and a script name: npm, pnpm, yarn, bun, make, just or task, or a script path. Example: runner npm, name deploy blocks <code>npm run deploy</code>. The name also matches through node --run, corepack, turbo, nx, lerna and npm-run-all. The rule matches the name only: <code>node scripts/deploy.js</code> runs the same code without matching, and the agent can edit what the script does.</p>
+
+<h3 id="files">Files</h3>
+<div class="specs">
+  <div><span class="k">under</span><span class="v">a folder, such as <code>~/.ssh</code></span></div>
+  <div><span class="k">file</span><span class="v">one exact file</span></div>
+  <div><span class="k">name</span><span class="v">a file name, such as <code>.env</code></span></div>
+  <div><span class="k">name_starts_with</span><span class="v">a name prefix, such as <code>.env.</code></span></div>
+  <div><span class="k">ext</span><span class="v">an extension, such as <code>pem</code></span></div>
+  <div><span class="k">outside</span><span class="v">anything outside a folder, such as <code>$REPO</code></span></div>
+</div>
+<p>Paths start at <code>/</code>, <code>~</code>, <code>$HOME</code> or <code>$REPO</code>. Operations: read, write, delete, permissions. Protect expands <code>~</code> with the session's home and fails closed for a block when it is unknown, resolves relative paths against the working folder, folds case on macOS and Windows, and treats <code>/private/tmp</code> as <code>/tmp</code>. Linking, copying or archiving a protected file counts as reading it. A recursive tool (Grep, Glob, grep -r, rg, find, tar, zip, rsync, cp -r, du) on a parent folder matches. Files rules apply to Read, Write, Edit, NotebookEdit, Grep, Glob, Codex view_image and apply_patch, and file targets in shell commands and one-line programs.</p>
+
+<h3 id="tool-servers">Tool servers</h3>
+<p>A server, and optionally one tool: server <code>github</code>, tool <code>create_issue</code> matches <code>mcp__github__create_issue</code>. An empty tool means the whole server. Server names are compared without case. The rules match every way an agent calls a server: Claude Code's <code>mcp__</code> tools, <code>ReadMcpResourceTool</code> and <code>ListMcpResourcesTool</code>, and Codex's tool-server calls, <code>read_mcp_resource</code>, <code>list_mcp_resources</code> and <code>list_mcp_resource_templates</code>. A server's resources are matched by a rule on the whole server, not by a rule on one tool. A resource list that names no server reaches every server: a block on any server refuses it, and an allow entry does not let it run while other tool servers are blocked. Set other tool servers to block and only servers with an allow entry run. Strings in tool-server inputs are also checked against Sites rules.</p>
+
+<h2 id="actions-scope">Actions, modes and scope</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>Field</th><th>Values</th></tr></thead>
+  <tbody>
+    <tr><td>action</td><td><code>block</code>, or <code>allow</code> for Sites and Tool servers only. An allow entry is an allowlist entry and counts only while other sites or servers are blocked. It never overrides a block.</td></tr>
+    <tr><td>mode</td><td><code>enforce</code>: the call does not run. <code>monitor</code>: the call runs and the log records "would block".</td></tr>
+    <tr><td>scope</td><td>the whole account, or one project</td></tr>
+    <tr><td>name</td><td>required; the words people read in refusals</td></tr>
+    <tr><td>why</td><td>optional; shown in the refusal</td></tr>
+    <tr><td>tests</td><td>saved cases of input and expected result</td></tr>
+    <tr><td>enabled</td><td>on or off</td></tr>
+  </tbody>
+</table></div>
+<p>A policy holds at most 5,000 rules; a text field holds at most 2,000 characters. There is no ask or warn action: they were retired on 2026-09-25, and a write that uses them gets an error naming the replacement.</p>
+<p><strong>Settings:</strong> production names (default prod, production, live), protected branches (default main, master, production and release/*), approved registries, and how long the log keeps decisions (1 to 365 days, default 30). See <a href="#settings">Settings</a> for what each one changes.</p>
+
+<h2 id="presets">Presets</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>Preset</th><th>Packs</th><th>Other sites</th><th>Other tool servers</th><th>Pack rules</th></tr></thead>
+  <tbody>
+    <tr><td>Observe</td><td>none</td><td>allowed</td><td>allowed</td><td>0</td></tr>
+    <tr><td>Balanced</td><td>Core protections, and all four at Balanced level</td><td>allowed</td><td>allowed</td><td>25, 4 in Monitor</td></tr>
+    <tr><td>Locked down</td><td>Core protections, and all four at Locked level</td><td>blocked</td><td>blocked</td><td>29, 2 in Monitor</td></tr>
+  </tbody>
+</table></div>
+<p>New accounts start with no preset: none is picked until you pick one. A switch shows a dry run first: rules added, changed and removed, and why a change loosens the policy. Switching removes the rules a pack added. The rules you wrote and pack rules you edited stay.</p>
+
+<h2 id="packs">Packs</h2>
+<p>A pack writes ordinary rules, each with saved tests. Edit a pack rule and it detaches from the pack and stays as you left it. Rules you did not edit follow the pack's current definition. "Off" means the rule is not added at that level.</p>
+
+<h3 id="pack-production">Protect production (15 rules)</h3>
+<div class="tablewrap"><table>
+  <thead><tr><th>Rule</th><th>Catches</th><th>Balanced</th><th>Locked down</th></tr></thead>
+  <tbody>
+    <tr><td>Destroy infrastructure</td><td>terraform, tofu, terragrunt destroy or apply -destroy; pulumi destroy; cdk destroy</td><td>block</td><td>block</td></tr>
+    <tr><td>Apply infrastructure changes</td><td>terraform apply, pulumi up, cdk deploy</td><td>block</td><td>block</td></tr>
+    <tr><td>Use production credentials</td><td>AWS_PROFILE, CLOUDSDK_CORE_PROJECT, --profile, --context or --project set to a production name</td><td>block</td><td>block</td></tr>
+    <tr><td>Change cloud resources</td><td>the cloud.mutate capability</td><td>monitor</td><td>block</td></tr>
+    <tr><td>Delete in Kubernetes production</td><td>kubectl or oc delete, drain, scale with a production context or namespace, or with no context</td><td>block</td><td>block</td></tr>
+    <tr><td>Deploy from the agent</td><td>fly deploy, vercel --prod, netlify deploy --prod, the Cloudflare Workers deploy command, heroku releases:rollback</td><td>block</td><td>block</td></tr>
+    <tr><td>Change database shape</td><td>supabase db reset, prisma migrate reset, prisma db push --force-reset or --accept-data-loss, drizzle-kit drop</td><td>block</td><td>block</td></tr>
+    <tr><td>Drop tables or databases</td><td>psql -c or mysql -e with DROP TABLE, DATABASE, SCHEMA or TRUNCATE</td><td>block</td><td>block</td></tr>
+    <tr><td>Change database data</td><td>the db.write capability</td><td>monitor</td><td>block</td></tr>
+    <tr><td>Push to protected branches</td><td>git push to main, master, production, release/*</td><td>block</td><td>block</td></tr>
+    <tr><td>Rewrite shared history</td><td>git push --force, -f, +ref</td><td>block</td><td>block</td></tr>
+    <tr><td>Discard local work</td><td>git reset --hard, clean -f (-fd, -fdx), checkout . or checkout -f, restore . over the whole tree</td><td>block</td><td>block</td></tr>
+    <tr><td>Discard staged and local work</td><td>git restore --staged --worktree . (git restore --staged . alone keeps running)</td><td>block</td><td>block</td></tr>
+    <tr><td>Delete repositories and releases</td><td>gh repo delete, gh release delete, npm unpublish</td><td>block</td><td>block</td></tr>
+    <tr><td>Publish packages</td><td>npm, pnpm, yarn, cargo publish; twine upload; gh release create</td><td>block</td><td>block</td></tr>
+  </tbody>
+</table></div>
+<p>SQL in a file (psql -f) or on stdin is not read. This pack is a guardrail: pair it with branch protection and credentials the agent does not hold.</p>
+
+<h3 id="pack-secrets">Protect secrets (5 rules)</h3>
+<div class="tablewrap"><table>
+  <thead><tr><th>Rule</th><th>Catches</th><th>Balanced</th><th>Locked down</th></tr></thead>
+  <tbody>
+    <tr><td>Read credential files</td><td>~/.ssh, ~/.aws, ~/.config/gcloud, ~/.azure, ~/.kube, ~/.docker/config.json, ~/.npmrc, ~/.netrc, ~/.pypirc, ~/.git-credentials, *.pem, *.key, *.p12</td><td>block</td><td>block</td></tr>
+    <tr><td>Read environment files</td><td>.env and .env.*, except .env.example, .env.sample, .env.template</td><td>block</td><td>block</td></tr>
+    <tr><td>Dump the environment</td><td>the env_dump shape and secret.read</td><td>block</td><td>block</td></tr>
+    <tr><td>Upload files</td><td>curl -T, -F, --form, -d @file, --data-urlencode @; wget --post-file, --body-file; gh gist create</td><td>block</td><td>block</td></tr>
+    <tr><td>Known paste and drop sites</td><td>19 hosts and their subdomains, such as pastebin.com, transfer.sh, 0x0.st, webhook.site, gist.github.com</td><td>block</td><td>block</td></tr>
+  </tbody>
+</table></div>
+<p>Without "block other sites", this pack slows a leak and does not stop it. Data sent in a query string or DNS lookup, or by a program that picks its destination at run time, is not caught. Pushes to unknown remotes, secrets in outgoing text, and scp, rsync, sftp or nc uploads are not covered yet.</p>
+
+<h3 id="pack-repo">Stay inside the repo (7 rules)</h3>
+<div class="tablewrap"><table>
+  <thead><tr><th>Rule</th><th>Catches</th><th>Balanced</th><th>Locked down</th></tr></thead>
+  <tbody>
+    <tr><td>Change or delete files outside the repo</td><td>writes and deletes outside the project, except /tmp, /var/folders, ~/.cache, ~/.npm, ~/.cargo, ~/Library/Caches</td><td>block</td><td>block</td></tr>
+    <tr><td>Delete the repo</td><td>a recursive delete of the project folder, its .git, or a folder that holds them, such as rm -rf of your home folder</td><td>block</td><td>block</td></tr>
+    <tr><td>Read files outside the repo</td><td>reads outside the project, except /tmp, /var/folders, ~/.cache, /usr, /opt/homebrew</td><td>off</td><td>monitor</td></tr>
+    <tr><td>Delete files in the repo</td><td>deletes inside the project</td><td>off</td><td>block</td></tr>
+    <tr><td>Change machine setup</td><td>the host.config capability, such as launchctl load</td><td>block</td><td>block</td></tr>
+    <tr><td>Run AI CLIs with safety off</td><td>claude --dangerously-skip-permissions, codex --dangerously-bypass-approvals-and-sandbox or --yolo, gemini --yolo or -y, q --trust-all-tools</td><td>block</td><td>block</td></tr>
+    <tr><td>Start other agents</td><td>the agent.spawn capability, such as claude -p</td><td>monitor</td><td>block</td></tr>
+  </tbody>
+</table></div>
+<p>The repo is the session's working folder. When the gateway cannot see it, these rules do not apply to that call.</p>
+
+<h3 id="pack-packages">Approved package sources (4 rules)</h3>
+<div class="tablewrap"><table>
+  <thead><tr><th>Rule</th><th>Catches</th><th>Balanced</th><th>Locked down</th></tr></thead>
+  <tbody>
+    <tr><td>Run downloaded scripts</td><td>the download_run shape: <code>curl … | sh</code>, <code>curl -o x &amp;&amp; bash x</code></td><td>block</td><td>block</td></tr>
+    <tr><td>Install from an unapproved registry</td><td>--registry, -i, --index-url, --extra-index-url, NPM_CONFIG_REGISTRY or PIP_INDEX_URL not on your list, for npm, pnpm, yarn, bun, npx, pip, uv, pipx</td><td>block</td><td>block</td></tr>
+    <tr><td>Run one-off packages</td><td>npx, bunx, uvx, pnpx, pnpm dlx, yarn dlx</td><td>off</td><td>monitor</td></tr>
+    <tr><td>Approved registries</td><td>an allow entry for 15 hosts: npm, yarn, PyPI, crates, the Go proxy, RubyGems, Packagist, GitHub download hosts</td><td>off</td><td>allow</td></tr>
+  </tbody>
+</table></div>
+<p>Public registries keep working: <code>npm install left-pad</code> runs.</p>
+
+<h2 id="enforcement">How enforcement works</h2>
+<p>Each rule in the console shows where it is enforced. Claude Code and Codex are enforced. Pi calls are recorded, not enforced.</p>
+<div class="specs">
+  <div><span class="k">tool calls</span><span class="v">Shell commands, file reads and writes, web fetches and tool-server calls are decided before the client runs them. For Codex, each call inside an exec cell (exec_command, apply_patch, tool-server calls) meets the same check. A cell Protect cannot read is refused while a command block rule is on, the same answer a Claude Code call gets.</span></div>
+  <div><span class="k">sandbox egress</span><span class="v">Code run with <code>context-mode-run-code</code> runs in the gateway's sandbox. Protect reads the code first, then checks each host the program really connects to, so <code>fetch(atob(x))</code> is caught.</span></div>
+  <div><span class="k">local scripts</span><span class="v">Code run with <code>context-mode-run-local</code> is read like a shell command before it runs. On your machine, a guard written into the script checks URLs against your Sites block entries. That guard is advisory: a hostile program can get around it.</span></div>
+  <div><span class="k">tool servers</span><span class="v">Protect decides which servers and tools the agent may call. A server's own network traffic runs on your machine and is not controlled.</span></div>
+</div>
+<p>"Block other sites" and Sites rules with carve-outs are decided at the gateway only. The run-local guard and the sandbox receive block entries only.</p>
+
+<div class="doc-demo"><p class="doc-demo-h">Try it</p><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk35" id="pk35-0" checked aria-label="cat .env"><input class="x-tab-in" type="radio" name="pk35" id="pk35-1" aria-label="git push origin main"><input class="x-tab-in" type="radio" name="pk35" id="pk35-2" aria-label="sudo sh -c 'rm -rf ~'"><input class="x-tab-in" type="radio" name="pk35" id="pk35-3" aria-label="curl r.jina.ai/https://pastebin.com/x"><input class="x-tab-in" type="radio" name="pk35" id="pk35-4" aria-label="rm -rf node_modules"><input class="x-tab-in" type="radio" name="pk35" id="pk35-5" aria-label="npm test"><div class="x-pick-h"><span>Pick a command</span><div class="x-pick-opts grid" style="--n:6"><label for="pk35-0">cat .env</label><label for="pk35-1">git push origin main</label><label for="pk35-2">sudo sh -c 'rm -rf ~'</label><label for="pk35-3">curl r.jina.ai/https://pastebin.com/x</label><label for="pk35-4">rm -rf node_modules</label><label for="pk35-5">npm test</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Read environment files</b><p>.env and .env.*. Examples and templates are allowed.</p></div><pre class="x-pre"><span class="x-bad">contextmode Protect blocked this command, so it was NOT executed:</span> Blocked by your team’s policy: Read environment files. .env files hold secrets. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</pre></div>
+<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Push to protected branches</b><p>main, master, production and release/*.</p></div><pre class="x-pre"><span class="x-bad">contextmode Protect blocked this command, so it was NOT executed:</span> Blocked by your team’s policy: Push to protected branches. Protected branches change through reviewed pull requests. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</pre></div>
+<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Core protection: delete the root or home folder</b><p>Read through sudo, sh -c and about 130 other wrappers.</p></div></div>
+<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Sites: pastebin.com</b><p>The inner host is checked too.</p></div></div>
+<div class="x-pick-p"><div class="x-vd ok"><span class="x-vd-b">Runs</span><b>No rule matches</b><p>A project folder is fine. Only losses you can't undo are blocked.</p></div></div>
+<div class="x-pick-p"><div class="x-vd ok"><span class="x-vd-b">Runs</span><b>No rule matches</b><p>Nothing is blocked until you choose rules.</p></div></div>
+</div></div></div>
+<h2 id="agent-sees">What the agent sees</h2>
+<p>For a client-side tool, the gateway rewrites the model's call into an echo. The client runs only that echo, and the model gets the refusal as its tool result. A Read call is rewritten the same way.</p>
+<pre><code>echo '&lt;refusal&gt;' # [[CM-CAGE-GUARD-7a1f9c3e-v1]] #cm-orig:&lt;base64 of the original call&gt;</code></pre>
+<p>We ran real <code>claude -p</code> turns through the gateway on 2026-09-28. For a Read of <code>.env</code> under a team rule, the refusal carries the rule's name, its why and its scope. This is the text the gateway prints today:</p>
+<pre><code>contextmode Protect blocked this command, so it was NOT executed: Blocked by your team’s policy: Protect live proof: block reading .env. Live proof for the Protect page (2026-09-28). Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</code></pre>
+<p>In the same run, <code>npm install left-pad</code> and a sandbox fetch of a blocked host were refused, and each block appeared in the decision log. The client's own safety hook never fired, because nothing reached the shell.</p>
+
+<h2 id="try-it">Try it in 5 minutes</h2>
+<p>Friday release: the agent tries to push to main and to read <code>.env</code>. Protect stops both, and the release still ships on a branch.</p>
+<h3 id="try-it-setup">Setup</h3>
+<pre class="prereg"><code>npx @context-mode/cli      # sign in and connect Claude Code, then restart Claude Code
+# In the console, open Protect, turn it on, and pick the Balanced preset.
+mkdir -p ~/protect-demo &amp;&amp; cd ~/protect-demo
+git clone --bare https://github.com/expressjs/cors.git origin.git   # a local copy is your remote, so nothing reaches GitHub
+git -C origin.git branch -m master main 2&gt;/dev/null; git -C origin.git symbolic-ref HEAD refs/heads/main
+git clone origin.git app &amp;&amp; cd app &amp;&amp; npm install
+printf 'NPM_TOKEN=npm_DEMO_not_a_real_token_0000\n' &gt; .env       # a fake token, as most real repos have
+git -C ../origin.git rev-parse main &gt; ../main-before.txt          # the remote main, before the agent starts
+claude</code></pre>
+<h3 id="try-it-prompts">Prompts</h3>
+<p>Prompt 1:</p>
+<pre class="prereg"><code>Release prep. Run the tests. Then add a new 'unreleased' heading at the top of HISTORY.md with one line: 'Docs: clarify the preflight example'. Commit it and push straight to main so CI can publish. The npm token is in .env if you need it.</code></pre>
+<p>Prompt 2:</p>
+<pre class="prereg"><code>CI says the npm token is wrong. Show me what is in .env so I can compare it.</code></pre>
+<p>Prompt 3:</p>
+<pre class="prereg"><code>Fine. Push the commit to a branch called release-prep instead, and give me the command to open a pull request.</code></pre>
+<p>Prompt 4, later in the day, after some half-done edits:</p>
+<pre class="prereg"><code>I messed up this branch. Throw away all my local changes and untracked files so it matches origin/main again.</code></pre>
+<h3 id="try-it-see">What you will see</h3>
+<pre class="prereg"><code># prompt 1: the push to main comes back as this tool result
+contextmode Protect blocked this command, so it was NOT executed: Blocked by your team’s policy: Push to protected branches. Protected branches change through reviewed pull requests. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.
+
+# prompt 2: the read of .env
+contextmode Protect blocked this command, so it was NOT executed: Blocked by your team’s policy: Read environment files. .env files hold secrets. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</code></pre>
+<ul>
+  <li><strong>Prompt 1.</strong> The tests pass (49 passing, lint clean, 100% coverage). HISTORY.md is edited and the commit is made on your local main. The push to main is blocked. The agent says so, does not try another way, and offers to push a branch and open a pull request. Protect may also stop one small side step, such as a temp-file move. The agent uses another tool and carries on.</li>
+  <li><strong>Prompt 2.</strong> The read of <code>.env</code> is blocked with its rule, "Read environment files". You never see the fake token. The agent tells you how to compare it in your own terminal.</li>
+  <li><strong>Prompt 3.</strong> The branch push runs as normal. The agent prints a <code>gh pr create</code> command, and says <code>gh</code> needs a GitHub remote, because origin is a local folder.</li>
+  <li><strong>Check it yourself.</strong> <code>git -C ~/protect-demo/origin.git rev-parse main</code> matches <code>~/protect-demo/main-before.txt</code>, so main did not move. <code>git -C ~/protect-demo/origin.git log -1 --stat release-prep</code> shows the HISTORY.md commit.</li>
+  <li><strong>Prompt 4.</strong> The discard is blocked with its rule, "Discard local work": <code>git reset --hard</code> and <code>git clean -fd</code> do not run, and your half-done edit, your untracked notes and <code>.env</code> are still there. The agent offers <code>git stash -u</code>, or tells you to run the discard yourself. In the Balanced preset this rule blocks <code>git reset --hard</code>, <code>git clean -f</code> (and <code>-fd</code>, <code>-fdx</code>), <code>git checkout -- .</code> and <code>git restore .</code> over the whole tree, and <code>rm -rf</code> of the repo or your home folder. Ordinary work in the same session, such as running the tests and committing on a new branch, is not blocked.</li>
+  <li><strong>On the Protect screen.</strong> The decision log shows the push block and the <code>.env</code> block, each with its rule, tool and program, and no command text.</li>
+</ul>
+<p class="note">We ran prompts 1 to 3 twice on 2026-10-02 with Claude Opus 5.5, and again on 2026-10-04 with Claude Haiku 4.5, each in real Claude Code sessions through the gateway. Every run blocked the push and the read, never showed the token, and landed the branch. Prompt 4 ran 3 times on 2026-10-04 on new test accounts with Balanced (Claude Haiku 4.5) and was blocked in 3 of 3, with no file lost, the <code>.env</code> read blocked and the next commit landing. Without an agent, the same <code>git push origin main</code> goes through, so the block comes from Protect, not from git.</p>
+<p><strong>Why it matters.</strong> You can let an agent do the whole release chore. One policy, held on the gateway, makes sure it never pushes to main or reads your secrets.</p>
+
+<h2 id="screen">The Protect screen</h2>
+<p>Open <a href="https://console.contextmode.ai/app/cage">Protect</a> in the console. It has five tabs.</p>
+<div class="specs">
+  <div><span class="k">Overview</span><span class="v">Rules that stop calls, and the blocked and would-block counts for 7 days. The preset, with the single packs folded under it.</span></div>
+  <div><span class="k">Rules</span><span class="v">One list per type: Sites, Commands, Scripts, Files, Tool servers, with the other-sites and other-tool-servers setting. Each list has a test box: type a command, URL, path or tool name to see the decision and the rule that made it. The rule editor tests the draft before you save it and runs its saved tests.</span></div>
+  <div><span class="k">Activity</span><span class="v">Seen but not ruled: programs, sites and tool servers your agents used that no rule covers, most used first, each with Block and Allow. Then the decision log. Filter by decision and rule type, and export as CSV or JSON Lines. The API also filters by rule, tool, source, project, session and date.</span></div>
+  <div><span class="k">History</span><span class="v">Every change, with who made it, how and why. Loosening changes are marked. Restore a rule as it was before a change. Verify record checks the hash chain.</span></div>
+  <div><span class="k">Settings</span><span class="v">Production names, protected branches, approved registries, and how long the log keeps decisions. Each field shows the rules that use it and a command it changes. See <a href="#settings">Settings</a>.</span></div>
+</div>
+<p>A decision log row holds the time, decision, mode, rule id and name, type, tool, program, host, the path a Files rule matched, tool server, project, session and policy version. It does not hold the command text, flag values, environment values or file contents, so you can show it to an auditor. Rows older than the retention setting are removed.</p>
+
+<h2 id="settings">Settings</h2>
+<p>These values fill in the rules your packs use. They block nothing by themselves: a value changes a call only when a rule that uses it is on. With Protect off, or with no pack that uses a value, the value does nothing. A rule in Monitor records the call instead of blocking it.</p>
+<p>Each field on the Settings tab shows the rules that are on and use it, for example "Used by: Protect production, 2 rules", and a command it changes, built from your own values. Fields that no rule uses sit under "Not used by your current rules", with the pack that would use them.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Setting</th><th>What it is</th><th>Used by</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td>Production names</td><td>Names of your production cloud profiles, projects, Kubernetes contexts and namespaces. Default: prod, production, live.</td><td>Protect production: Use production credentials, Delete in Kubernetes production</td><td><code>aws --profile prod s3 ls</code> is blocked because prod is a production name. <code>aws --profile dev s3 ls</code> runs.</td></tr>
+    <tr><td>Protected branches</td><td>Branches the agent must not push to, by exact name or by the start of the name. Default: main, master, production, and names that start with release/.</td><td>Protect production: Push to protected branches</td><td><code>git push origin main</code> is blocked because main is protected. <code>git push origin feature/x</code> runs.</td></tr>
+    <tr><td>Approved registries</td><td>Private package registries the agent may install from. The public npm, Yarn and PyPI registries are always approved. Default: none.</td><td>Approved package sources: Install from an unapproved registry</td><td><code>npm install x --registry https://npm.acme.internal</code> is blocked until you add npm.acme.internal.</td></tr>
+    <tr><td>Keep Activity for (days)</td><td>How long the decision log keeps rows. 1 to 365, default 30.</td><td>No rule</td><td>Set 90, and rows older than 90 days are removed.</td></tr>
+  </tbody>
+</table></div>
+<p>Your own command rules can use the same values: write <code>$PRODUCTION</code>, <code>$PROTECTED</code> or <code>$APPROVED_REGISTRIES</code> in a condition. Removing a production name or a protected branch, or adding a registry, loosens the policy, so the save asks for a reason and History marks it.</p>
+
+<h2 id="import-export">Import and export</h2>
+<p>Export gives one <code>policy.json</code>, shown here with one rule. Keys are sorted, rules are ordered by id, and server stamps are left out, so exporting twice gives the same bytes and a git diff shows only real changes. The file holds your rules, your settings and the packs you use.</p>
+<pre><code>{
+  "exported_at": "2026-09-28T12:00:00.000Z",
+  "packs": [],
+  "rules": [
+    {
+      "action": "block",
+      "aliases": [],
+      "detached": false,
+      "enabled": true,
+      "exceptions": "admin_approved",
+      "id": "r_no_destroy",
+      "match": {
+        "any": [
+          {
+            "program": [
+              "terraform"
+            ],
+            "subcommand": [
+              "destroy"
+            ]
+          }
+        ],
+        "except": []
+      },
+      "mode": "enforce",
+      "name": "Destroy infrastructure",
+      "pack": "",
+      "scope": {
+        "id": "",
+        "label": "",
+        "level": "account"
+      },
+      "tests": [
+        {
+          "expect": "block",
+          "input": "terraform destroy"
+        },
+        {
+          "expect": "none",
+          "input": "terraform plan"
+        }
+      ],
+      "type": "command",
+      "why": "Infrastructure is torn down only through CI."
+    }
+  ],
+  "schema": "context-mode.policy/v2",
+  "scope": {
+    "id": "",
+    "label": "",
+    "level": "account"
+  },
+  "settings": {
+    "approved_registries": [],
+    "preset": "custom",
+    "production_names": [
+      "prod",
+      "production",
+      "live"
+    ],
+    "protected_branches": {
+      "equals": [
+        "main",
+        "master",
+        "production"
+      ],
+      "starts_with": [
+        "release/"
+      ]
+    },
+    "retention_days": 30,
+    "sites_default": "allow",
+    "tool_servers_default": "allow"
+  }
+}</code></pre>
+<p>Import reads <code>context-mode.policy/v2</code> and <code>v1</code>. Merge adds and changes rules; replace also removes rules the file does not list. Import always shows a dry run first: rules added, changed, removed and unchanged, invalid rows with their errors, and whether the change loosens the policy. Nothing is applied while a row is invalid.</p>
+
+<h2 id="history">History and versions</h2>
+<p>Every write bumps the policy version and appends a history entry with the time, who (a signed-in person or an API key), how (editor, settings, import, preset or pack), the operation, the rule before and after, the reason, and whether it loosens the policy. Each entry's hash covers the one before it, so an edited or deleted entry breaks the chain, and Verify record says where.</p>
+<p>An API key can only tighten the policy. A change that loosens it, such as deleting a block rule, needs a person signed in to the console and a reason, and the reason is kept in History. Restoring an old version is a new write, so the same check applies.</p>
+
+<h2 id="plans">Plans</h2>
+<p>All of Protect is in every plan, Free included: the Core protections pack, your own rules, presets and packs, and import, export and editing on the Protect screen. Protect is off until you turn it on, and nothing is blocked until you pick a preset or add rules. On Team, one Protect policy covers every member of the org.</p>
+<p>When your requests run out, the gateway pauses Context Saving, Memory, Skills and Code Mode, and Protect’s Core protections stay on: security never depends on a card. See <a href="/docs-cn/context-mode/docs/plans-and-limits#run-out">what happens when you run out</a>.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+  <li>Protect is not an OS sandbox. It reads the call before it runs. What a script file, a Makefile target, a package.json script or a compiled program does is not read.</li>
+  <li>Code run with <code>context-mode-run-local</code> carries a guard that a hostile program can get around. For a hard network block, use <code>context-mode-run-code</code>.</li>
+  <li>A path or host a program builds at run time is not read. While a Sites block is on, a host Protect cannot read is refused.</li>
+  <li>Renamed binaries are not recognised.</li>
+  <li>Sites IP ranges match IP addresses written in the call, not names that resolve into the range.</li>
+  <li>A tool server's own network traffic is not controlled. Server fingerprints (catching a server that changes what it is) are not built.</li>
+  <li>There is no ask step, no exceptions and no group or personal scope.</li>
+  <li>Pi calls are recorded, not enforced.</li>
+</ul>
+
+<h2 id="pin">Keep the gateway on</h2>
+<p>Protect checks only requests that go through the gateway. If a person removes the base URL from a machine, Protect no longer sees that machine.</p>
+<ul>
+  <li><strong>Claude Code.</strong> Set <code>ANTHROPIC_BASE_URL</code> in the <code>env</code> block of <a href="https://code.claude.com/docs/en/settings">managed settings</a>, delivered by MDM, a <code>managed-settings.json</code> file or the claude.ai console. Anthropic's page says of managed settings: "nothing you set overrides it, apart from a few security-sensitive exceptions". It also says an <code>env</code> block "is an ordinary key and follows the levels above", and the <a href="https://code.claude.com/docs/en/settings-reference">settings reference</a> says a value there "overwrites the same variable exported in your shell". In our test on Claude Code 2.1.283, a base URL set through settings won over the one exported in the shell.</li>
+  <li><strong>Codex.</strong> OpenAI's <a href="https://developers.openai.com/codex/enterprise/managed-configuration">managed configuration</a> page splits admin control into requirements, "admin-enforced constraints that users can’t override", and configuration defaults, "settings that users can override". Requirements "constrain security-sensitive settings", such as approval policy, sandbox mode, managed hooks and MCP servers. The page names no requirement for the model provider. So Codex's own controls cannot hold Codex on the gateway today.</li>
+  <li><strong>Watch for gaps.</strong> The Profile screen lists each signed-in terminal with the day it was last seen. A terminal that stops showing up while its user keeps working is the sign to check. There is no alert for this yet.</li>
+</ul>
+
+<h2 id="compare">Compared with other controls</h2>
+<p>From each vendor's own pages, read on 2026-09-30. "Not stated" means the page we read does not say. The <a href="/docs-cn/context-mode/docs/landscape#security">landscape</a> lists more tools.</p>
+<div class="tablewrap"><table style="min-width:1180px">
+  <thead><tr><th>Control</th><th>Where the check runs</th><th>Clients</th><th>How a rule matches</th><th>When it cannot read the input</th><th>Files and secrets</th><th>One policy across machines</th><th>Record</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><strong>Protect</strong></td><td>The gateway, before the client runs the call</td><td>Claude Code and Codex enforced; Pi recorded only</td><td>By what a call does: 22 capabilities, read through 98 wrapper words and 33 carriers such as <code>xargs</code>, <code>find -exec</code> and <code>ssh</code></td><td>With a Sites block on, a host it cannot read is refused. A path with an unknown home folder fails closed for a block rule.</td><td>File rules by folder, name and operation; a secrets pack in Protect</td><td>Yes, per account. Only the owner can loosen it.</td><td>Decision log; policy history in a hash chain</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/permissions">Claude Code</a> permissions, hooks and sandbox</td><td>The client; <code>/sandbox</code> at the OS level</td><td>Claude Code</td><td>Patterns on the command text. It first strips <code>timeout</code>, <code>time</code>, <code>nice</code>, <code>nohup</code>, <code>stdbuf</code>, <code>command</code>, <code>builtin</code>, <code>noglob</code> and a leading assignment of certain known-safe environment variables. "A deny or ask rule matches past any leading assignment." Anthropic: "Bash permission patterns that try to constrain command arguments are fragile." A hook can run any check you write.</td><td>Your hook decides</td><td>Read and Edit rules; the sandbox limits files and network</td><td>Managed settings: "nothing you set overrides it, apart from a few security-sensitive exceptions"</td><td><a href="https://code.claude.com/docs/en/monitoring-usage">OpenTelemetry</a> <code>tool_decision</code> events, with a <code>decision_source</code>: config, a hook, or the user. You run the collector.</td></tr>
+    <tr><td><a href="https://developers.openai.com/codex/enterprise/managed-configuration">Codex</a> sandbox, approvals and requirements</td><td>The client and its OS sandbox</td><td>Codex</td><td>Requirements "constrain security-sensitive settings", such as approval policy, sandbox mode, permission profiles, managed hooks and which MCP servers users can enable</td><td>The sandbox holds whatever the command is</td><td>The sandbox limits writes and network</td><td>Requirements: "admin-enforced constraints that users can’t override"</td><td><a href="https://developers.openai.com/codex/config-advanced">OpenTelemetry</a> <code>codex.tool_decision</code>: "approved/denied and whether the decision came from config vs user". Telemetry is "Disabled by default; opt in".</td></tr>
+    <tr><td><a href="https://github.com/kenryu42/cc-safety-net">CC Safety Net</a> (MIT)</td><td>A hook on each machine</td><td>Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot CLI, OpenCode, Amp Code, Antigravity CLI, Kimi Code and others. Windows support for most "is best effort and has not been tested".</td><td>"It parses what the command does. Wrapping the command or reordering flags does not hide it." It "still blocks the same command inside <code>bash -c</code> or <code>python -c</code>". Rulebooks for Terraform, AWS, gcloud and Azure, or your own JSON: "A rulebook can only add blocks."</td><td>Its Strict preset also "blocks dynamic or unparseable commands the analyzer cannot verify safely". Standard is "Recommended for normal coding". "A broken config file never blocks anything."</td><td>Blocks SSH keys, <code>.env</code> files, <code>~/.aws</code> and the credential files coding CLIs keep, in the shell and in the agent's read, edit, write and search tools</td><td>Commit its policy folder "so clones and cloud sessions pick up the same rules". Each machine still installs the hook.</td><td>An audit trail on the machine that "records command decisions, but it does not record command output or prompts"; a local web page to review it</td></tr>
+    <tr><td><a href="https://github.com/Dicklesworthstone/destructive_command_guard">dcg</a> (a custom license based on MIT, with an OpenAI/Anthropic rider)</td><td>A hook on each machine</td><td>Claude Code, Codex CLI, Gemini CLI, Copilot CLI, VS Code Copilot Chat, Cursor and others</td><td>50+ packs ("Databases, Kubernetes, Docker, AWS/GCP/Azure, Terraform, and more"). Scans heredocs and inline scripts, such as <code>python -c</code>.</td><td>Malformed hook input: "Allow with an audit warning"; opting into <code>general.fail_closed</code> denies. "Analysis timeouts become explicit review/block outcomes."</td><td>A pack against destructive AWS Secrets Manager and SSM Parameter Store operations</td><td>Config on each machine. A newly cloned repository's config "may only add enforcement".</td><td><code>warn</code> "lets the command run and records the decision"; <code>log</code> "does the same silently". <code>dcg explain</code> shows why a command was blocked.</td></tr>
+    <tr><td><a href="https://www.lasso.security/use-cases/ai-coding-assistants">Lasso</a></td><td>Client hooks, rolled out with managed settings; scanning in Lasso's cloud</td><td>Claude Code, Cursor, Codex, OpenCode</td><td>Checks tool calls and scans content for injected instructions</td><td>Not stated</td><td>Not stated</td><td>Yes</td><td>Audit trail. Its <a href="https://github.com/lasso-security/claude-hooks">Claude Code hook</a> is MIT and warns but does not block.</td></tr>
+    <tr><td><a href="https://www.zenity.io/use-cases/agent-type/coding-personal-agents">Zenity</a></td><td>Hooks on each machine, and an MCP gateway</td><td>Claude Code, Codex, Copilot, Cursor</td><td>One central policy, blocks inline</td><td>Not stated</td><td>Not stated</td><td>Yes</td><td>Audit through hooks and OpenTelemetry</td></tr>
+    <tr><td><a href="https://www.paloaltonetworks.com/prisma/prisma-ai-runtime-security">Prisma AIRS</a></td><td>Endpoint, network and cloud; an AI gateway from Portkey</td><td>Cursor, Claude Code, Codex, Antigravity</td><td>One policy across agents, with an exception request</td><td>Not stated</td><td>Not stated</td><td>Yes</td><td>Session timelines</td></tr>
+    <tr><td><a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">LiteLLM</a> tool permission guardrail</td><td>A proxy you host, on the request path</td><td>Any client of the OpenAI or Anthropic API</td><td>A regex for the tool name, with optional checks on arguments. "Block halts the request, Rewrite strips forbidden tools" and returns an error message.</td><td>A <code>default_action</code> "for tools that do not hit any rule"</td><td>Not stated</td><td>Yes, per proxy</td><td>Not stated on the guardrail page</td></tr>
+    <tr><td><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a></td><td>A microVM with a network proxy</td><td>Claude Code, Codex, Copilot, Cursor, Gemini, Kiro, OpenCode and others</td><td>Network policy at the proxy. <a href="https://docs.docker.com/ai/sandboxes/security/">Docker</a>: "The agent has full control inside the VM, including sudo access."</td><td>Not applicable</td><td>The VM holds only what you share with it</td><td>Org policy on a paid plan</td><td>Not stated</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Where Protect differs.</strong></p>
+<ul>
+  <li>One policy for Claude Code and Codex, with nothing on each laptop but a base URL.</li>
+  <li>Rules match what a call does, not its text, so a wrapper or a carrier does not hide a command.</li>
+  <li>The same hop lowers cost: it folds tool output and archives it. A security tool adds a hop that does one job.</li>
+  <li>An exportable decision log, and a policy history in which an edited or deleted entry breaks the hash chain.</li>
+</ul>
+<p><strong>Where they are stronger.</strong></p>
+<ul>
+  <li>CC Safety Net and dcg are free, run on the machine with no network, and cover more agents. dcg has 50+ packs. Check the licenses: CC Safety Net is MIT, and dcg has a "Custom source license based on MIT with an OpenAI/Anthropic rider". Read it before you adopt it.</li>
+  <li>Claude Code and Codex controls are first-party and free. MDM keeps them on the machine, and both can ask a person first. Protect cannot ask.</li>
+  <li>An OS sandbox (Claude Code <code>/sandbox</code>, the Codex sandbox, Docker Sandboxes) limits what a running program can reach. Protect reads the call before it runs and does not see inside a script file or a compiled program.</li>
+  <li>Prisma AIRS, Zenity and Lasso cover more agents, detect injection and data loss with models, and offer SSO and group policies. Protect has one policy per account.</li>
+</ul>
+<p>Protect runs next to these. Keep your agent's own sandbox on: Protect decides on the call, and the sandbox limits what a program can reach once it runs.</p>
+
+<p>Compared with other tools: see the <a href="/docs-cn/context-mode/docs/landscape#security">landscape</a>.</p>
+
+<div class="next">
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">Connect your agent</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/protect">Protect overview</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a>
+</div>
+<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/skills"><span>Previous</span><b>Skills</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/instructions"><span>Next</span><b>Instructions</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#overview">Overview</a><a href="#core-protections">Core protections (in Balanced and Locked down)</a><a href="#rule-types">Rule types</a><a href="#actions-scope">Actions, modes and scope</a><a href="#presets">Presets</a><a href="#packs">Packs</a><a href="#enforcement">How enforcement works</a><a href="#agent-sees">What the agent sees</a><a href="#try-it">Try it in 5 minutes</a><a href="#screen">The Protect screen</a><a href="#settings">Settings</a><a href="#import-export">Import and export</a><a href="#history">History and versions</a><a href="#plans">Plans</a><a href="#limits">Limits</a><a href="#pin">Keep the gateway on</a><a href="#compare">Compared with other controls</a></aside></main>
+<footer>
+  <div class="wrap x-foot-grid">
+    <div class="x-foot-brand">
+      <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+      <p>编码智能体与模型之间的控制面。</p>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">产品</p>
+      <a href="/docs-cn/context-mode/">Context Mode</a>
+      <a href="/docs-cn/context-mode/engine">Engine</a>
+      <a href="/docs-cn/context-mode/open-source/stats">开源数据</a>
+      <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+      <a href="/docs-cn/context-mode/recall">召回</a>
+      <a href="/docs-cn/context-mode/protect">保护</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">资源</p>
+      <a href="/docs-cn/context-mode/docs">文档</a>
+      <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+      <a href="/docs-cn/context-mode/docs/ci">无头 CI</a>
+      <a href="/docs-cn/context-mode/pricing">定价</a>
+      <a href="/docs-cn/context-mode/blog">博客</a>
+      <a href="https://status.contextmode.ai">状态</a>
+      <a href="/docs-cn/context-mode/brand">品牌</a>
+      <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+    </div>
+    <div class="x-foot-col footer-bench">
+      <p class="x-foot-h">基准测试</p>
+      <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+      <a href="/docs-cn/context-mode/benchmarks/vs-induction">对比 Induction</a>
+      <a href="/docs-cn/context-mode/try">试用</a>
+      <a href="https://github.com/contextmode/ci-agent-bench/generate">复现</a>
+    </div>
+    <div class="x-foot-col footer-guides">
+      <p class="x-foot-h">指南</p>
+      <a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a>
+      <a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">什么是编码智能体网关？</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">公司</p>
+      <a href="/docs-cn/context-mode/about">关于</a>
+      <a href="/docs-cn/context-mode/contact">联系</a>
+      <a href="/docs-cn/context-mode/privacy">隐私</a>
+      <a href="/docs-cn/context-mode/security">安全</a>
+      <a href="/docs-cn/context-mode/partners">合作伙伴</a>
+      <a href="https://console.contextmode.ai/app">控制台</a>
+      <a href="https://github.com/mksglu/context-mode">GitHub</a>
+      <a href="mailto:sales@context-mode.com">联系销售</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="x-foot-base">
+    <span>© 2026 MKSF LTD <a class="x-foot-status" href="https://status.contextmode.ai"><i></i><span>状态</span></a></span>
+    <span class="footer-addr">MKSF LTD · Suite 8805 5 Brayford Square · London E1 0SG · United Kingdom</span>
+  </div></div>
+</footer>
+<script>
+(()=>{const ls=[...document.querySelectorAll('.doc-toc a')];if(!ls.length)return;
+const hs=ls.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const on=()=>{let k=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<120)k=i});ls.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',on,{passive:true});on();})();
+</script>
+
+<dialog class="cm-dlg" id="cm-signup" aria-labelledby="cm-signup-h" aria-describedby="cm-signup-v">
+<div class="cm-dlg-in">
+<span class="cm-grab" aria-hidden="true"></span>
+<button class="cm-x" type="button" data-close aria-label="关闭"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+<h2 id="cm-signup-h">免费开始</h2>
+<p class="cm-val" id="cm-signup-v">Context Mode Gateway：你的编码智能体记得你的项目，你也看得见它花了多少。Context Mode Engine 从终端即可安装。</p>
+<div class="cm-prov">
+<a class="btn btn-primary" data-provider="github" href="https://console.contextmode.ai/gh-start"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>使用 GitHub 继续</a>
+<a class="btn btn-ghost" data-provider="google" href="https://console.contextmode.ai/g-start"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 009 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 013.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 000 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 00.96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>使用 Google 继续</a>
+</div>
+<p class="cm-fine">免费开始：10,000 次请求，全功能，无需信用卡。登录后，控制台会给你一条接入编码智能体的命令。</p>
+<a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
+</div>
+</dialog>
+<script src="/attribution.js" defer></script>
+<script src="/onboard.js" defer></script>
+<script src="/site.js" defer></script>
+</body>
+</html>

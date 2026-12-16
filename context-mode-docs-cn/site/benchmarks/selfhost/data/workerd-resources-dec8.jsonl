@@ -1,0 +1,167 @@
+{"t": 1796690490, "rss_mb": {"rustfs server": 421, "cluster-addr 10.77.0.2": 276}, "cpu_pct": {}, "load1": 5.1, "mem_avail_mb": 4466}
+{"t": 1796690492, "rss_mb": {"rustfs server": 421, "cluster-addr 10.77.0.2": 276}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 0}, "load1": 5.5, "mem_avail_mb": 4505}
+{"t": 1796690494, "rss_mb": {"rustfs server": 420, "cluster-addr 10.77.0.2": 276}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 0}, "load1": 5.5, "mem_avail_mb": 4609}
+{"t": 1796690496, "rss_mb": {"rustfs server": 423, "cluster-addr 10.77.0.2": 276}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 1}, "load1": 5.78, "mem_avail_mb": 4503}
+{"t": 1796690498, "rss_mb": {"rustfs server": 424, "cluster-addr 10.77.0.2": 276}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 0}, "load1": 5.78, "mem_avail_mb": 4403}
+{"t": 1796690500, "rss_mb": {"rustfs server": 424, "cluster-addr 10.77.0.2": 276}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 0}, "load1": 5.78, "mem_avail_mb": 4388}
+{"t": 1796690502, "rss_mb": {"rustfs server": 426, "cluster-addr 10.77.0.2": 276}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 1}, "load1": 6.28, "mem_avail_mb": 4127}
+{"t": 1796690504, "rss_mb": {"rustfs server": 426, "cluster-addr 10.77.0.2": 276}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 0}, "load1": 6.28, "mem_avail_mb": 4099}
+{"t": 1796690506, "rss_mb": {"rustfs server": 426, "cluster-addr 10.77.0.2": 276}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 0}, "load1": 6.33, "mem_avail_mb": 3761}
+{"t": 1796690508, "rss_mb": {"rustfs server": 426, "cluster-addr 10.77.0.2": 276}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 0}, "load1": 6.33, "mem_avail_mb": 3551}
+{"t": 1796690510, "rss_mb": {"rustfs server": 426, "cluster-addr 10.77.0.2": 276}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 0}, "load1": 6.33, "mem_avail_mb": 3496}
+{"t": 1796690512, "rss_mb": {"rustfs server": 426, "cluster-addr 10.77.0.2": 276}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 1}, "load1": 6.07, "mem_avail_mb": 3743}
+{"t": 1796690514, "rss_mb": {"rustfs server": 426, "cluster-addr 10.77.0.2": 275}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 0}, "load1": 6.07, "mem_avail_mb": 4324}
+{"t": 1796690516, "rss_mb": {"rustfs server": 431, "cluster-addr 10.77.0.2": 392}, "cpu_pct": {"rustfs server": 25, "cluster-addr 10.77.0.2": 27}, "load1": 5.82, "mem_avail_mb": 4347}
+{"t": 1796690518, "rss_mb": {"rustfs server": 458, "cluster-addr 10.77.0.2": 514}, "cpu_pct": {"rustfs server": 56, "cluster-addr 10.77.0.2": 59}, "load1": 5.82, "mem_avail_mb": 3946}
+{"t": 1796690520, "rss_mb": {"rustfs server": 453, "cluster-addr 10.77.0.2": 560}, "cpu_pct": {"rustfs server": 8, "cluster-addr 10.77.0.2": 72}, "load1": 5.92, "mem_avail_mb": 3805}
+{"t": 1796690522, "rss_mb": {"rustfs server": 439, "cluster-addr 10.77.0.2": 625}, "cpu_pct": {"rustfs server": 62, "cluster-addr 10.77.0.2": 90}, "load1": 5.92, "mem_avail_mb": 3554}
+{"t": 1796690524, "rss_mb": {"rustfs server": 452, "cluster-addr 10.77.0.2": 649}, "cpu_pct": {"rustfs server": 98, "cluster-addr 10.77.0.2": 82}, "load1": 5.92, "mem_avail_mb": 3548}
+{"t": 1796690526, "rss_mb": {"rustfs server": 511, "cluster-addr 10.77.0.2": 667}, "cpu_pct": {"rustfs server": 179, "cluster-addr 10.77.0.2": 58}, "load1": 6.96, "mem_avail_mb": 3509}
+{"t": 1796690528, "rss_mb": {"rustfs server": 521, "cluster-addr 10.77.0.2": 669}, "cpu_pct": {"rustfs server": 54, "cluster-addr 10.77.0.2": 35}, "load1": 6.96, "mem_avail_mb": 3835}
+{"t": 1796690530, "rss_mb": {"rustfs server": 509, "cluster-addr 10.77.0.2": 669}, "cpu_pct": {"rustfs server": 21, "cluster-addr 10.77.0.2": 1}, "load1": 6.57, "mem_avail_mb": 3583}
+{"t": 1796690532, "rss_mb": {"rustfs server": 508, "cluster-addr 10.77.0.2": 669}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 0}, "load1": 6.57, "mem_avail_mb": 3527}
+{"t": 1796690534, "rss_mb": {"rustfs server": 508, "cluster-addr 10.77.0.2": 669}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 0}, "load1": 6.57, "mem_avail_mb": 3230}
+{"t": 1796690536, "rss_mb": {"rustfs server": 509, "cluster-addr 10.77.0.2": 669}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 1}, "load1": 6.12, "mem_avail_mb": 3276}
+{"t": 1796690538, "rss_mb": {"rustfs server": 509, "cluster-addr 10.77.0.2": 663}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 5}, "load1": 6.12, "mem_avail_mb": 3375}
+{"t": 1796690540, "rss_mb": {"rustfs server": 509, "cluster-addr 10.77.0.2": 663}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 0}, "load1": 5.87, "mem_avail_mb": 3505}
+{"t": 1796690542, "rss_mb": {"rustfs server": 507, "cluster-addr 10.77.0.2": 663}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 0}, "load1": 5.87, "mem_avail_mb": 3433}
+{"t": 1796690544, "rss_mb": {"rustfs server": 508, "cluster-addr 10.77.0.2": 664}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 1}, "load1": 5.87, "mem_avail_mb": 3555}
+{"t": 1796690546, "rss_mb": {"rustfs server": 508, "cluster-addr 10.77.0.2": 664}, "cpu_pct": {"rustfs server": 0, "cluster-addr 10.77.0.2": 0}, "load1": 5.56, "mem_avail_mb": 3370}
+{"t": 1796690548, "rss_mb": {"rustfs server": 507, "cluster-addr 10.77.0.2": 664}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 0}, "load1": 5.56, "mem_avail_mb": 3379}
+{"t": 1796690550, "rss_mb": {"rustfs server": 507, "cluster-addr 10.77.0.2": 664}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 0}, "load1": 5.19, "mem_avail_mb": 3339}
+{"t": 1796690552, "rss_mb": {"rustfs server": 505, "cluster-addr 10.77.0.2": 661}, "cpu_pct": {"rustfs server": 5, "cluster-addr 10.77.0.2": 16}, "load1": 5.19, "mem_avail_mb": 3341}
+{"t": 1796690554, "rss_mb": {"rustfs server": 502, "cluster-addr 10.77.0.2": 675}, "cpu_pct": {"rustfs server": 9, "cluster-addr 10.77.0.2": 146}, "load1": 5.19, "mem_avail_mb": 3318}
+{"t": 1796690556, "rss_mb": {"rustfs server": 501, "cluster-addr 10.77.0.2": 680}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 145}, "load1": 4.94, "mem_avail_mb": 3277}
+{"t": 1796690558, "rss_mb": {"rustfs server": 501, "cluster-addr 10.77.0.2": 708}, "cpu_pct": {"rustfs server": 4, "cluster-addr 10.77.0.2": 142}, "load1": 4.94, "mem_avail_mb": 3324}
+{"t": 1796690560, "rss_mb": {"rustfs server": 500, "cluster-addr 10.77.0.2": 742}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 141}, "load1": 4.86, "mem_avail_mb": 3150}
+{"t": 1796690562, "rss_mb": {"rustfs server": 500, "cluster-addr 10.77.0.2": 785}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 143}, "load1": 4.86, "mem_avail_mb": 3178}
+{"t": 1796690564, "rss_mb": {"rustfs server": 500, "cluster-addr 10.77.0.2": 798}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 149}, "load1": 4.86, "mem_avail_mb": 3107}
+{"t": 1796690566, "rss_mb": {"rustfs server": 500, "cluster-addr 10.77.0.2": 813}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 143}, "load1": 4.79, "mem_avail_mb": 3296}
+{"t": 1796690568, "rss_mb": {"rustfs server": 498, "cluster-addr 10.77.0.2": 839}, "cpu_pct": {"rustfs server": 4, "cluster-addr 10.77.0.2": 139}, "load1": 4.79, "mem_avail_mb": 3114}
+{"t": 1796690570, "rss_mb": {"rustfs server": 497, "cluster-addr 10.77.0.2": 860}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 139}, "load1": 4.89, "mem_avail_mb": 3072}
+{"t": 1796690572, "rss_mb": {"rustfs server": 497, "cluster-addr 10.77.0.2": 872}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 143}, "load1": 4.89, "mem_avail_mb": 3137}
+{"t": 1796690574, "rss_mb": {"rustfs server": 496, "cluster-addr 10.77.0.2": 882}, "cpu_pct": {"rustfs server": 6, "cluster-addr 10.77.0.2": 143}, "load1": 4.89, "mem_avail_mb": 3069}
+{"t": 1796690576, "rss_mb": {"rustfs server": 492, "cluster-addr 10.77.0.2": 890}, "cpu_pct": {"rustfs server": 8, "cluster-addr 10.77.0.2": 128}, "load1": 4.74, "mem_avail_mb": 3134}
+{"t": 1796690578, "rss_mb": {"rustfs server": 488, "cluster-addr 10.77.0.2": 899}, "cpu_pct": {"rustfs server": 8, "cluster-addr 10.77.0.2": 131}, "load1": 4.74, "mem_avail_mb": 3067}
+{"t": 1796690580, "rss_mb": {"rustfs server": 491, "cluster-addr 10.77.0.2": 931}, "cpu_pct": {"rustfs server": 14, "cluster-addr 10.77.0.2": 146}, "load1": 5.32, "mem_avail_mb": 3031}
+{"t": 1796690582, "rss_mb": {"rustfs server": 491, "cluster-addr 10.77.0.2": 933}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 91}, "load1": 5.32, "mem_avail_mb": 3048}
+{"t": 1796690584, "rss_mb": {"rustfs server": 488, "cluster-addr 10.77.0.2": 933}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 0}, "load1": 5.32, "mem_avail_mb": 3151}
+{"t": 1796690586, "rss_mb": {"rustfs server": 484, "cluster-addr 10.77.0.2": 968}, "cpu_pct": {"rustfs server": 26, "cluster-addr 10.77.0.2": 35}, "load1": 5.13, "mem_avail_mb": 3113}
+{"t": 1796690588, "rss_mb": {"rustfs server": 488, "cluster-addr 10.77.0.2": 998}, "cpu_pct": {"rustfs server": 44, "cluster-addr 10.77.0.2": 29}, "load1": 5.13, "mem_avail_mb": 3129}
+{"t": 1796690590, "rss_mb": {"rustfs server": 500, "cluster-addr 10.77.0.2": 1001}, "cpu_pct": {"rustfs server": 37, "cluster-addr 10.77.0.2": 10}, "load1": 4.8, "mem_avail_mb": 3218}
+{"t": 1796690592, "rss_mb": {"rustfs server": 500, "cluster-addr 10.77.0.2": 1001}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 0}, "load1": 4.8, "mem_avail_mb": 3151}
+{"t": 1796690594, "rss_mb": {"rustfs server": 496, "cluster-addr 10.77.0.2": 1001}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 0}, "load1": 4.8, "mem_avail_mb": 3086}
+{"t": 1796690596, "rss_mb": {"rustfs server": 497, "cluster-addr 10.77.0.2": 1001}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 0}, "load1": 4.74, "mem_avail_mb": 3090}
+{"t": 1796690598, "rss_mb": {"rustfs server": 496, "cluster-addr 10.77.0.2": 1001}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 3}, "load1": 4.74, "mem_avail_mb": 3034}
+{"t": 1796690601, "rss_mb": {"rustfs server": 496, "cluster-addr 10.77.0.2": 997}, "cpu_pct": {"rustfs server": 4, "cluster-addr 10.77.0.2": 3}, "load1": 4.6, "mem_avail_mb": 3005}
+{"t": 1796690603, "rss_mb": {"rustfs server": 496, "cluster-addr 10.77.0.2": 997}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 1}, "load1": 4.6, "mem_avail_mb": 2975}
+{"t": 1796690605, "rss_mb": {"rustfs server": 496, "cluster-addr 10.77.0.2": 997}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 0}, "load1": 4.6, "mem_avail_mb": 3001}
+{"t": 1796690607, "rss_mb": {"rustfs server": 496, "cluster-addr 10.77.0.2": 997}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 0}, "load1": 4.39, "mem_avail_mb": 2960}
+{"t": 1796690609, "rss_mb": {"rustfs server": 478, "cluster-addr 10.77.0.2": 1147}, "cpu_pct": {"rustfs server": 79, "cluster-addr 10.77.0.2": 90}, "load1": 4.39, "mem_avail_mb": 2905}
+{"t": 1796690611, "rss_mb": {"rustfs server": 490, "cluster-addr 10.77.0.2": 1374}, "cpu_pct": {"rustfs server": 122, "cluster-addr 10.77.0.2": 127}, "load1": 4.44, "mem_avail_mb": 2682}
+{"t": 1796690613, "rss_mb": {"rustfs server": 487, "cluster-addr 10.77.0.2": 1384}, "cpu_pct": {"rustfs server": 53, "cluster-addr 10.77.0.2": 21}, "load1": 4.44, "mem_avail_mb": 2729}
+{"t": 1796690615, "rss_mb": {"rustfs server": 489, "cluster-addr 10.77.0.2": 1385}, "cpu_pct": {"rustfs server": 8, "cluster-addr 10.77.0.2": 2}, "load1": 4.44, "mem_avail_mb": 2677}
+{"t": 1796690617, "rss_mb": {"rustfs server": 488, "cluster-addr 10.77.0.2": 1385}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 0}, "load1": 4.16, "mem_avail_mb": 2611}
+{"t": 1796690619, "rss_mb": {"rustfs server": 488, "cluster-addr 10.77.0.2": 1386}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 9}, "load1": 4.16, "mem_avail_mb": 2651}
+{"t": 1796690621, "rss_mb": {"rustfs server": 488, "cluster-addr 10.77.0.2": 1386}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 12}, "load1": 3.91, "mem_avail_mb": 2599}
+{"t": 1796690623, "rss_mb": {"rustfs server": 488, "cluster-addr 10.77.0.2": 1379}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 2}, "load1": 3.91, "mem_avail_mb": 2647}
+{"t": 1796690625, "rss_mb": {"rustfs server": 488, "cluster-addr 10.77.0.2": 1374}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 1}, "load1": 3.91, "mem_avail_mb": 2595}
+{"t": 1796690627, "rss_mb": {"rustfs server": 487, "cluster-addr 10.77.0.2": 1374}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 0}, "load1": 3.68, "mem_avail_mb": 2594}
+{"t": 1796690629, "rss_mb": {"rustfs server": 487, "cluster-addr 10.77.0.2": 1374}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 1}, "load1": 3.68, "mem_avail_mb": 2649}
+{"t": 1796690631, "rss_mb": {"rustfs server": 487, "cluster-addr 10.77.0.2": 1374}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 0}, "load1": 3.54, "mem_avail_mb": 2592}
+{"t": 1796690633, "rss_mb": {"rustfs server": 487, "cluster-addr 10.77.0.2": 1374}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 0}, "load1": 3.54, "mem_avail_mb": 2577}
+{"t": 1796690635, "rss_mb": {"rustfs server": 487, "cluster-addr 10.77.0.2": 1374}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 1}, "load1": 3.54, "mem_avail_mb": 2625}
+{"t": 1796690637, "rss_mb": {"rustfs server": 479, "cluster-addr 10.77.0.2": 1399}, "cpu_pct": {"rustfs server": 39, "cluster-addr 10.77.0.2": 48}, "load1": 3.58, "mem_avail_mb": 2502}
+{"t": 1796690639, "rss_mb": {"rustfs server": 475, "cluster-addr 10.77.0.2": 1480}, "cpu_pct": {"rustfs server": 129, "cluster-addr 10.77.0.2": 126}, "load1": 3.58, "mem_avail_mb": 2464}
+{"t": 1796690641, "rss_mb": {"rustfs server": 477, "cluster-addr 10.77.0.2": 1621}, "cpu_pct": {"rustfs server": 144, "cluster-addr 10.77.0.2": 134}, "load1": 4.57, "mem_avail_mb": 2340}
+{"t": 1796690643, "rss_mb": {"rustfs server": 477, "cluster-addr 10.77.0.2": 1788}, "cpu_pct": {"rustfs server": 131, "cluster-addr 10.77.0.2": 124}, "load1": 4.57, "mem_avail_mb": 2213}
+{"t": 1796690645, "rss_mb": {"rustfs server": 478, "cluster-addr 10.77.0.2": 1845}, "cpu_pct": {"rustfs server": 61, "cluster-addr 10.77.0.2": 43}, "load1": 4.57, "mem_avail_mb": 2179}
+{"t": 1796690647, "rss_mb": {"rustfs server": 473, "cluster-addr 10.77.0.2": 1857}, "cpu_pct": {"rustfs server": 20, "cluster-addr 10.77.0.2": 22}, "load1": 4.37, "mem_avail_mb": 2042}
+{"t": 1796690649, "rss_mb": {"rustfs server": 469, "cluster-addr 10.77.0.2": 1854}, "cpu_pct": {"rustfs server": 10, "cluster-addr 10.77.0.2": 33}, "load1": 4.37, "mem_avail_mb": 1999}
+{"t": 1796690651, "rss_mb": {"rustfs server": 468, "cluster-addr 10.77.0.2": 1853}, "cpu_pct": {"rustfs server": 12, "cluster-addr 10.77.0.2": 15}, "load1": 4.66, "mem_avail_mb": 2247}
+{"t": 1796690653, "rss_mb": {"rustfs server": 471, "cluster-addr 10.77.0.2": 1843}, "cpu_pct": {"rustfs server": 4, "cluster-addr 10.77.0.2": 11}, "load1": 4.66, "mem_avail_mb": 2049}
+{"t": 1796690655, "rss_mb": {"rustfs server": 471, "cluster-addr 10.77.0.2": 1838}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 5}, "load1": 4.66, "mem_avail_mb": 1997}
+{"t": 1796690657, "rss_mb": {"rustfs server": 470, "cluster-addr 10.77.0.2": 1838}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 2}, "load1": 4.37, "mem_avail_mb": 1986}
+{"t": 1796690659, "rss_mb": {"rustfs server": 470, "cluster-addr 10.77.0.2": 1835}, "cpu_pct": {"rustfs server": 2, "cluster-addr 10.77.0.2": 5}, "load1": 4.37, "mem_avail_mb": 2067}
+{"t": 1796690661, "rss_mb": {"rustfs server": 471, "cluster-addr 10.77.0.2": 1833}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 1}, "load1": 4.18, "mem_avail_mb": 1968}
+{"t": 1796690663, "rss_mb": {"rustfs server": 471, "cluster-addr 10.77.0.2": 1833}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 0}, "load1": 4.18, "mem_avail_mb": 1964}
+{"t": 1796690665, "rss_mb": {"rustfs server": 463, "cluster-addr 10.77.0.2": 1832}, "cpu_pct": {"rustfs server": 3, "cluster-addr 10.77.0.2": 1}, "load1": 4.18, "mem_avail_mb": 1940}
+{"t": 1796690667, "rss_mb": {"rustfs server": 464, "cluster-addr 10.77.0.2": 1832}, "cpu_pct": {"rustfs server": 1, "cluster-addr 10.77.0.2": 0}, "load1": 4.08, "mem_avail_mb": 1909}
+{"t": 1796690669, "rss_mb": {"rustfs server": 460, "cluster-addr 10.77.0.2": 1801}, "cpu_pct": {"rustfs server": 28, "cluster-addr 10.77.0.2": 70}, "load1": 4.08, "mem_avail_mb": 2027}
+{"t": 1796690671, "rss_mb": {"rustfs server": 462, "cluster-addr 10.77.0.2": 1841}, "cpu_pct": {"rustfs server": 111, "cluster-addr 10.77.0.2": 131}, "load1": 4.64, "mem_avail_mb": 1853}
+{"t": 1796690673, "rss_mb": {"rustfs server": 465, "cluster-addr 10.77.0.2": 1908}, "cpu_pct": {"rustfs server": 119, "cluster-addr 10.77.0.2": 120}, "load1": 4.64, "mem_avail_mb": 1839}
+{"t": 1796690675, "rss_mb": {"rustfs server": 457, "cluster-addr 10.77.0.2": 1987}, "cpu_pct": {"rustfs server": 124, "cluster-addr 10.77.0.2": 112}, "load1": 4.64, "mem_avail_mb": 1728}
+{"t": 1796690677, "rss_mb": {"rustfs server": 468, "cluster-addr 10.77.0.2": 2114}, "cpu_pct": {"rustfs server": 120, "cluster-addr 10.77.0.2": 87}, "load1": 5.95, "mem_avail_mb": 1712}
+{"t": 1796690679, "rss_mb": {"rustfs server": 461, "cluster-addr 10.77.0.2": 2224}, "cpu_pct": {"rustfs server": 104, "cluster-addr 10.77.0.2": 96}, "load1": 5.95, "mem_avail_mb": 1596}
+{"t": 1796690681, "rss_mb": {"rustfs server": 446, "cluster-addr 10.77.0.2": 2206}, "cpu_pct": {"rustfs server": 91, "cluster-addr 10.77.0.2": 88}, "load1": 6.11, "mem_avail_mb": 1503}
+{"t": 1796690683, "rss_mb": {"rustfs server": 447, "cluster-addr 10.77.0.2": 2254}, "cpu_pct": {"rustfs server": 96, "cluster-addr 10.77.0.2": 64}, "load1": 6.11, "mem_avail_mb": 1485}
+{"t": 1796690685, "rss_mb": {"rustfs server": 467, "cluster-addr 10.77.0.2": 2213}, "cpu_pct": {"rustfs server": 118, "cluster-addr 10.77.0.2": 60}, "load1": 6.11, "mem_avail_mb": 1471}
+{"t": 1796690687, "rss_mb": {"rustfs server": 470, "cluster-addr 10.77.0.2": 2208}, "cpu_pct": {"rustfs server": 76, "cluster-addr 10.77.0.2": 60}, "load1": 7.06, "mem_avail_mb": 1332}
+{"t": 1796690689, "rss_mb": {"rustfs server": 449, "cluster-addr 10.77.0.2": 2209}, "cpu_pct": {"rustfs server": 123, "cluster-addr 10.77.0.2": 42}, "load1": 7.06, "mem_avail_mb": 1355}
+{"t": 1796690691, "rss_mb": {"rustfs server": 468, "cluster-addr 10.77.0.2": 2220}, "cpu_pct": {"rustfs server": 121, "cluster-addr 10.77.0.2": 49}, "load1": 7.94, "mem_avail_mb": 1438}
+{"t": 1796690693, "rss_mb": {"rustfs server": 446, "cluster-addr 10.77.0.2": 2205}, "cpu_pct": {"rustfs server": 83, "cluster-addr 10.77.0.2": 85}, "load1": 7.94, "mem_avail_mb": 1437}
+{"t": 1796690695, "rss_mb": {"rustfs server": 458, "cluster-addr 10.77.0.2": 2200}, "cpu_pct": {"rustfs server": 119, "cluster-addr 10.77.0.2": 70}, "load1": 7.94, "mem_avail_mb": 1439}
+{"t": 1796690697, "rss_mb": {"rustfs server": 472, "cluster-addr 10.77.0.2": 2220}, "cpu_pct": {"rustfs server": 128, "cluster-addr 10.77.0.2": 56}, "load1": 8.66, "mem_avail_mb": 1462}
+{"t": 1796690699, "rss_mb": {"rustfs server": 447, "cluster-addr 10.77.0.2": 2243}, "cpu_pct": {"rustfs server": 79, "cluster-addr 10.77.0.2": 96}, "load1": 8.66, "mem_avail_mb": 1458}
+{"t": 1796690701, "rss_mb": {"rustfs server": 442, "cluster-addr 10.77.0.2": 2207}, "cpu_pct": {"rustfs server": 130, "cluster-addr 10.77.0.2": 77}, "load1": 8.93, "mem_avail_mb": 1320}
+{"t": 1796690703, "rss_mb": {"rustfs server": 445, "cluster-addr 10.77.0.2": 2215}, "cpu_pct": {"rustfs server": 133, "cluster-addr 10.77.0.2": 57}, "load1": 8.93, "mem_avail_mb": 1388}
+{"t": 1796690705, "rss_mb": {"rustfs server": 486, "cluster-addr 10.77.0.2": 2224}, "cpu_pct": {"rustfs server": 164, "cluster-addr 10.77.0.2": 55}, "load1": 10.46, "mem_avail_mb": 1422}
+{"t": 1796690707, "rss_mb": {"rustfs server": 445, "cluster-addr 10.77.0.2": 2209}, "cpu_pct": {"rustfs server": 114, "cluster-addr 10.77.0.2": 70}, "load1": 10.46, "mem_avail_mb": 1364}
+{"t": 1796690709, "rss_mb": {"rustfs server": 443, "cluster-addr 10.77.0.2": 2205}, "cpu_pct": {"rustfs server": 136, "cluster-addr 10.77.0.2": 54}, "load1": 10.46, "mem_avail_mb": 1365}
+{"t": 1796693603, "rss_mb": {"cluster-addr 10.77.0.2": 613}, "cpu_pct": {}, "load1": 3.52, "mem_avail_mb": 5562}
+{"t": 1796693605, "rss_mb": {"cluster-addr 10.77.0.2": 614}, "cpu_pct": {"cluster-addr 10.77.0.2": 0}, "load1": 3.4, "mem_avail_mb": 5605}
+{"t": 1796693607, "rss_mb": {"cluster-addr 10.77.0.2": 614}, "cpu_pct": {"cluster-addr 10.77.0.2": 0}, "load1": 3.4, "mem_avail_mb": 7516}
+{"t": 1796693609, "rss_mb": {"cluster-addr 10.77.0.2": 612}, "cpu_pct": {"cluster-addr 10.77.0.2": 3}, "load1": 3.53, "mem_avail_mb": 6409}
+{"t": 1796693611, "rss_mb": {"cluster-addr 10.77.0.2": 606}, "cpu_pct": {"cluster-addr 10.77.0.2": 0}, "load1": 3.53, "mem_avail_mb": 5842}
+{"t": 1796693613, "rss_mb": {"cluster-addr 10.77.0.2": 602}, "cpu_pct": {"cluster-addr 10.77.0.2": 1}, "load1": 3.57, "mem_avail_mb": 5641}
+{"t": 1796693615, "rss_mb": {"cluster-addr 10.77.0.2": 602}, "cpu_pct": {"cluster-addr 10.77.0.2": 2}, "load1": 3.57, "mem_avail_mb": 6409}
+{"t": 1796693617, "rss_mb": {"cluster-addr 10.77.0.2": 596}, "cpu_pct": {"cluster-addr 10.77.0.2": 10}, "load1": 3.57, "mem_avail_mb": 7271}
+{"t": 1796693619, "rss_mb": {"cluster-addr 10.77.0.2": 596}, "cpu_pct": {"cluster-addr 10.77.0.2": 6}, "load1": 4.08, "mem_avail_mb": 6090}
+{"t": 1796693621, "rss_mb": {"cluster-addr 10.77.0.2": 595}, "cpu_pct": {"cluster-addr 10.77.0.2": 4}, "load1": 4.08, "mem_avail_mb": 5810}
+{"t": 1796693623, "rss_mb": {"cluster-addr 10.77.0.2": 594}, "cpu_pct": {"cluster-addr 10.77.0.2": 1}, "load1": 3.92, "mem_avail_mb": 5333}
+{"t": 1796693625, "rss_mb": {"cluster-addr 10.77.0.2": 594}, "cpu_pct": {"cluster-addr 10.77.0.2": 0}, "load1": 3.92, "mem_avail_mb": 7016}
+{"t": 1796693627, "rss_mb": {"cluster-addr 10.77.0.2": 581}, "cpu_pct": {"cluster-addr 10.77.0.2": 2}, "load1": 3.92, "mem_avail_mb": 5556}
+{"t": 1796693629, "rss_mb": {"cluster-addr 10.77.0.2": 623}, "cpu_pct": {"cluster-addr 10.77.0.2": 51}, "load1": 4.8, "mem_avail_mb": 5183}
+{"t": 1796693631, "rss_mb": {"cluster-addr 10.77.0.2": 829}, "cpu_pct": {"cluster-addr 10.77.0.2": 106}, "load1": 4.8, "mem_avail_mb": 4582}
+{"t": 1796693633, "rss_mb": {"cluster-addr 10.77.0.2": 960}, "cpu_pct": {"cluster-addr 10.77.0.2": 73}, "load1": 4.82, "mem_avail_mb": 4445}
+{"t": 1796693635, "rss_mb": {"cluster-addr 10.77.0.2": 960}, "cpu_pct": {"cluster-addr 10.77.0.2": 0}, "load1": 4.82, "mem_avail_mb": 4296}
+{"t": 1796693637, "rss_mb": {"cluster-addr 10.77.0.2": 960}, "cpu_pct": {"cluster-addr 10.77.0.2": 0}, "load1": 4.82, "mem_avail_mb": 4192}
+{"t": 1796693639, "rss_mb": {"cluster-addr 10.77.0.2": 961}, "cpu_pct": {"cluster-addr 10.77.0.2": 5}, "load1": 4.59, "mem_avail_mb": 4283}
+{"t": 1796693641, "rss_mb": {"cluster-addr 10.77.0.2": 962}, "cpu_pct": {"cluster-addr 10.77.0.2": 11}, "load1": 4.59, "mem_avail_mb": 5232}
+{"t": 1796693643, "rss_mb": {"cluster-addr 10.77.0.2": 954}, "cpu_pct": {"cluster-addr 10.77.0.2": 6}, "load1": 4.63, "mem_avail_mb": 4633}
+{"t": 1796693645, "rss_mb": {"cluster-addr 10.77.0.2": 952}, "cpu_pct": {"cluster-addr 10.77.0.2": 0}, "load1": 4.63, "mem_avail_mb": 5591}
+{"t": 1796693647, "rss_mb": {"cluster-addr 10.77.0.2": 952}, "cpu_pct": {"cluster-addr 10.77.0.2": 0}, "load1": 4.63, "mem_avail_mb": 4606}
+{"t": 1796693649, "rss_mb": {"cluster-addr 10.77.0.2": 952}, "cpu_pct": {"cluster-addr 10.77.0.2": 0}, "load1": 4.42, "mem_avail_mb": 4341}
+{"t": 1796693651, "rss_mb": {"cluster-addr 10.77.0.2": 951}, "cpu_pct": {"cluster-addr 10.77.0.2": 1}, "load1": 4.42, "mem_avail_mb": 4447}
+{"t": 1796693653, "rss_mb": {"cluster-addr 10.77.0.2": 951}, "cpu_pct": {"cluster-addr 10.77.0.2": 0}, "load1": 4.14, "mem_avail_mb": 4268}
+{"t": 1796693655, "rss_mb": {"cluster-addr 10.77.0.2": 951}, "cpu_pct": {"cluster-addr 10.77.0.2": 0}, "load1": 4.14, "mem_avail_mb": 4243}
+{"t": 1796693657, "rss_mb": {"cluster-addr 10.77.0.2": 951}, "cpu_pct": {"cluster-addr 10.77.0.2": 1}, "load1": 4.14, "mem_avail_mb": 4082}
+{"t": 1796693659, "rss_mb": {"cluster-addr 10.77.0.2": 1020}, "cpu_pct": {"cluster-addr 10.77.0.2": 100}, "load1": 4.61, "mem_avail_mb": 4246}
+{"t": 1796693661, "rss_mb": {"cluster-addr 10.77.0.2": 1160}, "cpu_pct": {"cluster-addr 10.77.0.2": 138}, "load1": 4.61, "mem_avail_mb": 4252}
+{"t": 1796693663, "rss_mb": {"cluster-addr 10.77.0.2": 1370}, "cpu_pct": {"cluster-addr 10.77.0.2": 115}, "load1": 4.88, "mem_avail_mb": 3962}
+{"t": 1796693665, "rss_mb": {"cluster-addr 10.77.0.2": 1517}, "cpu_pct": {"cluster-addr 10.77.0.2": 81}, "load1": 4.88, "mem_avail_mb": 3653}
+{"t": 1796693667, "rss_mb": {"cluster-addr 10.77.0.2": 1519}, "cpu_pct": {"cluster-addr 10.77.0.2": 3}, "load1": 4.88, "mem_avail_mb": 3968}
+{"t": 1796693669, "rss_mb": {"cluster-addr 10.77.0.2": 1519}, "cpu_pct": {"cluster-addr 10.77.0.2": 10}, "load1": 4.57, "mem_avail_mb": 4296}
+{"t": 1796693671, "rss_mb": {"cluster-addr 10.77.0.2": 1520}, "cpu_pct": {"cluster-addr 10.77.0.2": 14}, "load1": 4.57, "mem_avail_mb": 3954}
+{"t": 1796693673, "rss_mb": {"cluster-addr 10.77.0.2": 1521}, "cpu_pct": {"cluster-addr 10.77.0.2": 12}, "load1": 4.37, "mem_avail_mb": 4377}
+{"t": 1796693675, "rss_mb": {"cluster-addr 10.77.0.2": 1521}, "cpu_pct": {"cluster-addr 10.77.0.2": 6}, "load1": 4.37, "mem_avail_mb": 4026}
+{"t": 1796693677, "rss_mb": {"cluster-addr 10.77.0.2": 1511}, "cpu_pct": {"cluster-addr 10.77.0.2": 1}, "load1": 4.37, "mem_avail_mb": 3922}
+{"t": 1796693679, "rss_mb": {"cluster-addr 10.77.0.2": 1511}, "cpu_pct": {"cluster-addr 10.77.0.2": 1}, "load1": 4.18, "mem_avail_mb": 3948}
+{"t": 1796693681, "rss_mb": {"cluster-addr 10.77.0.2": 1508}, "cpu_pct": {"cluster-addr 10.77.0.2": 0}, "load1": 4.18, "mem_avail_mb": 4147}
+{"t": 1796693683, "rss_mb": {"cluster-addr 10.77.0.2": 1508}, "cpu_pct": {"cluster-addr 10.77.0.2": 1}, "load1": 4.24, "mem_avail_mb": 4080}
+{"t": 1796693685, "rss_mb": {"cluster-addr 10.77.0.2": 1508}, "cpu_pct": {"cluster-addr 10.77.0.2": 0}, "load1": 4.24, "mem_avail_mb": 3921}
+{"t": 1796693687, "rss_mb": {"cluster-addr 10.77.0.2": 1511}, "cpu_pct": {"cluster-addr 10.77.0.2": 1}, "load1": 4.24, "mem_avail_mb": 4017}
+{"t": 1796693689, "rss_mb": {"cluster-addr 10.77.0.2": 1506}, "cpu_pct": {"cluster-addr 10.77.0.2": 35}, "load1": 3.9, "mem_avail_mb": 3997}
+{"t": 1796693691, "rss_mb": {"cluster-addr 10.77.0.2": 1559}, "cpu_pct": {"cluster-addr 10.77.0.2": 126}, "load1": 3.9, "mem_avail_mb": 3903}
+{"t": 1796693693, "rss_mb": {"cluster-addr 10.77.0.2": 1643}, "cpu_pct": {"cluster-addr 10.77.0.2": 128}, "load1": 4.95, "mem_avail_mb": 4194}
+{"t": 1796693695, "rss_mb": {"cluster-addr 10.77.0.2": 1804}, "cpu_pct": {"cluster-addr 10.77.0.2": 120}, "load1": 4.95, "mem_avail_mb": 5848}
+{"t": 1796693697, "rss_mb": {"cluster-addr 10.77.0.2": 1972}, "cpu_pct": {"cluster-addr 10.77.0.2": 100}, "load1": 4.95, "mem_avail_mb": 4411}
+{"t": 1796693699, "rss_mb": {"cluster-addr 10.77.0.2": 2178}, "cpu_pct": {"cluster-addr 10.77.0.2": 113}, "load1": 4.79, "mem_avail_mb": 4310}
+{"t": 1796693701, "rss_mb": {"cluster-addr 10.77.0.2": 2350}, "cpu_pct": {"cluster-addr 10.77.0.2": 147}, "load1": 4.79, "mem_avail_mb": 3565}
+{"t": 1796693703, "rss_mb": {"cluster-addr 10.77.0.2": 2409}, "cpu_pct": {"cluster-addr 10.77.0.2": 124}, "load1": 4.89, "mem_avail_mb": 4111}
+{"t": 1796693705, "rss_mb": {"cluster-addr 10.77.0.2": 2463}, "cpu_pct": {"cluster-addr 10.77.0.2": 114}, "load1": 4.89, "mem_avail_mb": 3834}
+{"t": 1796693707, "rss_mb": {"cluster-addr 10.77.0.2": 2541}, "cpu_pct": {"cluster-addr 10.77.0.2": 118}, "load1": 4.89, "mem_avail_mb": 3532}
+{"t": 1796693709, "rss_mb": {"cluster-addr 10.77.0.2": 2596}, "cpu_pct": {"cluster-addr 10.77.0.2": 103}, "load1": 4.9, "mem_avail_mb": 3294}
+{"t": 1796693711, "rss_mb": {"cluster-addr 10.77.0.2": 2655}, "cpu_pct": {"cluster-addr 10.77.0.2": 101}, "load1": 4.9, "mem_avail_mb": 2885}
+{"t": 1796693713, "rss_mb": {"cluster-addr 10.77.0.2": 2734}, "cpu_pct": {"cluster-addr 10.77.0.2": 105}, "load1": 6.67, "mem_avail_mb": 2940}
+{"t": 1796693715, "rss_mb": {"cluster-addr 10.77.0.2": 2798}, "cpu_pct": {"cluster-addr 10.77.0.2": 112}, "load1": 6.67, "mem_avail_mb": 2749}

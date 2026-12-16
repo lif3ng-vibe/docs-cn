@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="is-agentic-site-type" content="content">
+<title>Context Mode compared with other coding agent tools</title>
+<meta name="description" content="Context Mode next to built-in agent features, token optimizers, LLM gateways, agent firewalls and memory tools: what each does, with sources.">
+<link rel="canonical" href="https://contextmode.ai/docs/landscape">
+<link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/landscape.md" title="Context Mode compared with other coding agent tools (Markdown)">
+<link rel="describedby" href="/docs-cn/context-mode/llms.txt">
+<link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Context Mode">
+<meta property="og:title" content="Context Mode compared with other coding agent tools">
+<meta property="og:description" content="Context Mode next to built-in agent features, token optimizers, LLM gateways, agent firewalls and memory tools: what each does, with sources.">
+<meta property="og:url" content="https://contextmode.ai/docs/landscape">
+<meta property="og:image" content="https://contextmode.ai/og/pages/docs-landscape.png">
+<meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-landscape.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docs · Landscape: Where Context Mode fits.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@contextmode">
+<meta name="twitter:title" content="Context Mode compared with other coding agent tools">
+<meta name="twitter:description" content="Context Mode next to built-in agent features, token optimizers, LLM gateways, agent firewalls and memory tools: what each does, with sources.">
+<meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-landscape.png">
+<meta name="twitter:image:alt" content="Docs · Landscape: Where Context Mode fits.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/landscape#article","headline":"Context Mode compared with other coding agent tools","description":"Context Mode next to built-in agent features, token optimizers, LLM gateways, agent firewalls and memory tools: what each does, with sources.","url":"https://contextmode.ai/docs/landscape","mainEntityOfPage":"https://contextmode.ai/docs/landscape","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-landscape.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/landscape#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Landscape","item":"https://contextmode.ai/docs/landscape"}]}]}</script>
+<link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
+<link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/docs-cn/context-mode/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/docs-cn/context-mode/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/docs-cn/context-mode/site.webmanifest">
+<meta name="theme-color" content="#1a56db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/brand.css?v=4c5430e4dd62a1ad">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/docs.css?v=4c5430e4dd62a1ad">
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+    <div class="topnav-menu">
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">产品 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu products-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">节省</div>
+            <a href="/docs-cn/context-mode/context-saving" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h6M3 12h3"/></svg></span><span><div class="dropdown-item-title">上下文节省</div><div class="dropdown-item-desc">工具输出在模型读取之前先行折叠</div></span></a>
+            <a href="/docs-cn/context-mode/code-mode" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">代码模式</div><div class="dropdown-item-desc">由脚本读取数据，只有答案回到上下文</div></span></a>
+            <a href="/docs-cn/context-mode/active-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M9 3v10"/></svg></span><span><div class="dropdown-item-title">活动上下文</div><div class="dropdown-item-desc">每条线程 200K、500K 或 1M 历史</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">记忆</div>
+            <a href="/docs-cn/context-mode/recall" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v5l3 2"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">召回</div><div class="dropdown-item-desc">保留每一步的长会话</div></span></a>
+            <a href="/docs-cn/context-mode/memory" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span><span><div class="dropdown-item-title">记忆</div><div class="dropdown-item-desc">智能体学到的事实，以双时钟保管</div></span></a>
+            <a href="/docs-cn/context-mode/skills" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z"/></svg></span><span><div class="dropdown-item-title">技能</div><div class="dropdown-item-desc">合适的技能，在任务需要时加载</div></span></a>
+            <a href="/docs-cn/context-mode/search" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><span><div class="dropdown-item-title">搜索</div><div class="dropdown-item-desc">每条提示、命令与输出，皆可检索</div></span></a>
+            <a href="/docs-cn/context-mode/session-resume" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="8" height="6" rx="1"/><rect x="6.5" y="7" width="8" height="6" rx="1"/></svg></span><span><div class="dropdown-item-title">会话续接</div><div class="dropdown-item-desc">从停下的地方继续，换一台机器也行</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">控制</div>
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">保护</div><div class="dropdown-item-desc">约束智能体可读、可运行、可访问的规则</div></span></a>
+            <a href="/docs-cn/context-mode/instructions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><span><div class="dropdown-item-title">指令</div><div class="dropdown-item-desc">一次写定的常设指令</div></span></a>
+          </div>
+          <div class="pm-col pm-side">
+            <a href="/docs-cn/context-mode/" class="dropdown-item pm-product"><span><div class="dropdown-item-title">Context Mode Gateway</div><div class="dropdown-item-desc">编码智能体与模型<span class="badge-mini">平台</span>之间的统一端点</div></span></a>
+            <div class="dropdown-label">更多产品</div>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">Context Mode Engine</div><div class="dropdown-item-desc">免费插件：在你机器上的沙箱与索引，支持十一个编码智能体</div></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">解决方案 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu solutions-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">按目标</div>
+            <a href="/docs-cn/context-mode/solutions/cut-agent-spend" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5"/></svg></span><span><div class="dropdown-item-title">削减智能体开销</div><div class="dropdown-item-desc">一次会话的 token 去向</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/secure-coding-agents" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg></span><span><div class="dropdown-item-title">智能体防护栏</div><div class="dropdown-item-desc">在风险调用运行之前将其拦下的规则</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/long-sessions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4.5V8l2.5 1.5"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">长会话</div><div class="dropdown-item-desc">一整天装进一条会话</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/shared-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="3.5"/><circle cx="10.5" cy="8" r="3.5"/></svg></span><span><div class="dropdown-item-title">共享上下文</div><div class="dropdown-item-desc">你自己的记忆，在每条会话、每台机器上都在</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/team-standards" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/><path d="M11 11.5l1.2 1.2L14.5 10"/></svg></span><span><div class="dropdown-item-title">团队规范</div><div class="dropdown-item-desc">团队保护规则。技能仍归各开发者自有</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/agent-visibility" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></span><span><div class="dropdown-item-title">智能体可见性</div><div class="dropdown-item-desc">智能体运行了什么、拦下了什么、花了多少</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/ci" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5l3 3.5-3 3.5M8 12h5"/></svg></span><span><div class="dropdown-item-title">无头 CI</div><div class="dropdown-item-desc">你的智能体进 CI，只要两行环境变量</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">按团队</div>
+            <a href="/docs-cn/context-mode/solutions/developers" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">开发者</div><div class="dropdown-item-desc">记得你项目的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/startups" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5l4-5 3 3 4-7"/><path d="M10.5 4.5h3v3"/></svg></span><span><div class="dropdown-item-title">创业团队</div><div class="dropdown-item-desc">一张账单，一套策略</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/platform-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3"/></svg></span><span><div class="dropdown-item-title">平台团队</div><div class="dropdown-item-desc">每台机器一条命令，用脚本核验</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/security-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></span><span><div class="dropdown-item-title">安全团队</div><div class="dropdown-item-desc">网关上的一条智能体策略，附审计日志</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/engineering-leaders" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg></span><span><div class="dropdown-item-title">工程负责人</div><div class="dropdown-item-desc">看见并掌控全团队的智能体开销</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/enterprise" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="10" height="11.5" rx="1"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 14v-2.5h2V14"/></svg></span><span><div class="dropdown-item-title">大型团队</div><div class="dropdown-item-desc">Standard 之上的年度合约</div></span></a>
+          </div>
+          <div class="sm-feat">
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">团队版保护</div><div class="dropdown-item-desc">每个智能体同一套策略</div></span></a>
+            <span class="sm-links"><a href="/docs-cn/context-mode/use-cases" class="sm-all">浏览 18 个用例 <span aria-hidden="true">→</span></a><a href="/docs-cn/context-mode/solutions" class="sm-all">全部解决方案 <span aria-hidden="true">→</span></a></span>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">资源 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu resources-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">学习</div>
+            <a href="/docs-cn/context-mode/docs/quick-start" class="dropdown-item"><span><div class="dropdown-item-title">快速开始</div><div class="dropdown-item-desc">一条命令接好你的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/docs/cli" class="dropdown-item"><span><div class="dropdown-item-title">CLI</div><div class="dropdown-item-desc">每条命令及其写入内容</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases" class="dropdown-item"><span><div class="dropdown-item-title">用例</div><div class="dropdown-item-desc">每页一个智能体问题，附解法</div></span></a>
+            <a href="/docs-cn/context-mode/blog" class="dropdown-item"><span><div class="dropdown-item-title">博客</div><div class="dropdown-item-desc">Context Mode 如何构建，改了什么</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">实证</div>
+            <a href="/docs-cn/context-mode/docs/benchmarks" class="dropdown-item"><span><div class="dropdown-item-title">基准测试</div><div class="dropdown-item-desc">与 Claude Code 直连的配对运行对比</div></span></a>
+            <a href="/docs-cn/context-mode/docs/how-saving-works" class="dropdown-item"><span><div class="dropdown-item-title">节省原理</div><div class="dropdown-item-desc">token 去了哪里，Context Mode 折叠了什么</div></span></a>
+            <a href="/docs-cn/context-mode/docs/landscape" class="dropdown-item"><span><div class="dropdown-item-title">生态格局</div><div class="dropdown-item-desc">网关与智能体防火墙格局中的 Context Mode</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">社区</div>
+            <a href="https://github.com/mksglu/context-mode" class="dropdown-item"><span><div class="dropdown-item-title">GitHub</div><div class="dropdown-item-desc">Context Mode Engine、issue 与发布</div></span></a>
+            <a href="mailto:sales@context-mode.com" class="dropdown-item"><span><div class="dropdown-item-title">联系销售</div><div class="dropdown-item-desc">sales@context-mode.com</div></span></a>
+            <a href="/docs-cn/context-mode/partners" class="dropdown-item"><span><div class="dropdown-item-title">合作伙伴计划</div><div class="dropdown-item-desc">向团队销售 Context Mode，按单分成</div></span></a>
+            <a href="/docs-cn/context-mode/llms.txt" class="dropdown-item"><span><div class="dropdown-item-title">llms.txt</div><div class="dropdown-item-desc">每页皆有 Markdown 版，供 AI 智能体使用</div></span></a>
+            <a href="https://status.contextmode.ai" class="dropdown-item"><span><div class="dropdown-item-title">状态</div><div class="dropdown-item-desc">每个组件的实时在线率</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">开源</div>
+            <a href="/docs-cn/context-mode/open-source/resources" class="dropdown-item"><span><div class="dropdown-item-title">免费插件资源</div><div class="dropdown-item-desc">指南、数据、源码与 Discord</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases#open-source" class="dropdown-item"><span><div class="dropdown-item-title">免费插件用例</div><div class="dropdown-item-desc">测试日志、issue 分诊、文档调研</div></span></a>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">免费插件</div><div class="dropdown-item-desc">跑在你的智能体里、你的机器上</div></span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/docs-cn/context-mode/engine" class="topnav-item">开源</a>
+      <a href="/docs-cn/context-mode/docs" class="topnav-item">文档</a>
+      <a href="/docs-cn/context-mode/pricing" class="topnav-item">定价</a>
+    </div>
+    <div class="topnav-cta">
+      <a href="https://console.contextmode.ai/app" class="btn btn-ghost">登录</a>
+      <a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="nav">免费开始</a>
+    </div>
+    <details class="topnav-mob">
+      <summary aria-label="菜单"><svg class="i-menu" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="i-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></summary>
+      <div class="topnav-mob-panel">
+        <div class="mob-cta"><a href="https://console.contextmode.ai/app">登录</a><a class="pri" href="https://console.contextmode.ai/login" data-cta="nav-mobile">免费开始</a></div>
+        <details class="mob-acc">
+          <summary>产品 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">节省</p>
+          <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+          <a href="/docs-cn/context-mode/code-mode">代码模式</a>
+          <a href="/docs-cn/context-mode/active-context">活动上下文</a>
+          <p class="mob-h">记忆</p>
+          <a href="/docs-cn/context-mode/recall">召回</a>
+          <a href="/docs-cn/context-mode/memory">记忆</a>
+          <a href="/docs-cn/context-mode/skills">技能</a>
+          <a href="/docs-cn/context-mode/search">搜索</a>
+          <a href="/docs-cn/context-mode/session-resume">会话续接</a>
+          <p class="mob-h">控制</p>
+          <a href="/docs-cn/context-mode/protect">保护</a>
+          <a href="/docs-cn/context-mode/instructions">指令</a>
+          <p class="mob-h">产品</p>
+          <a href="/docs-cn/context-mode/">Context Mode</a>
+          <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>
+        </details>
+        <details class="mob-acc">
+          <summary>解决方案 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">按目标</p>
+          <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a>
+          <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a>
+          <a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a>
+          <a href="/docs-cn/context-mode/solutions/shared-context">共享上下文</a>
+          <a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a>
+          <a href="/docs-cn/context-mode/solutions/agent-visibility">智能体可见性</a>
+          <a href="/docs-cn/context-mode/solutions/ci">无头 CI</a>
+          <p class="mob-h">按团队</p>
+          <a href="/docs-cn/context-mode/solutions/developers">开发者</a>
+          <a href="/docs-cn/context-mode/solutions/startups">创业团队</a>
+          <a href="/docs-cn/context-mode/solutions/platform-teams">平台团队</a>
+          <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a>
+          <a href="/docs-cn/context-mode/solutions/engineering-leaders">工程负责人</a>
+          <a href="/docs-cn/context-mode/solutions/enterprise">大型团队</a>
+          <a href="/docs-cn/context-mode/use-cases">浏览 18 个用例</a>
+          <a href="/docs-cn/context-mode/solutions">全部解决方案</a>
+        </details>
+        <details class="mob-acc">
+          <summary>资源 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+          <a href="/docs-cn/context-mode/docs/cli">CLI</a>
+          <a href="/docs-cn/context-mode/use-cases">用例</a>
+          <a href="/docs-cn/context-mode/blog">博客</a>
+          <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+          <a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>
+          <a href="/docs-cn/context-mode/docs/landscape">生态格局</a>
+          <a href="https://github.com/mksglu/context-mode">GitHub</a>
+          <a href="mailto:sales@context-mode.com">联系销售</a>
+          <a href="/docs-cn/context-mode/partners">合作伙伴计划</a>
+          <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+          <a href="https://status.contextmode.ai">状态</a>
+        </details>
+        <a href="/docs-cn/context-mode/engine">开源</a>
+        <a href="/docs-cn/context-mode/docs">文档</a>
+        <a href="/docs-cn/context-mode/pricing">定价</a>
+      </div>
+    </details>
+  </div>
+</nav>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape" aria-current="page">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Landscape</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape" aria-current="page">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Landscape</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/landscape.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Context Mode vs LLM gateways, token optimizers and agent firewalls</h1>
+<p class="lede answer">Choose Context Mode when you run Claude Code, Codex, OpenCode, Pi and their desktop apps and want lower cost and one memory for all of them, with one tool-call policy on Claude Code and Codex. Choose a general LLM gateway when you need many model providers, self-hosting or SSO, which we do not ship yet.</p>
+<p>Context Mode sits on the request path of Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. This page puts it next to 97 table entries in ten groups (one vendor can fill more than one row), with Context Mode in the first row of every table: what each tool does, where it runs, and where we win. We read the sources on 2026-09-29 and 2026-09-30; the list at the end dates each one. "Not documented" means we did not find it on the pages we read.</p>
+
+<section class="key-facts" aria-labelledby="key-facts">
+<h2 id="key-facts" class="facts-h">Key facts</h2>
+<dl class="specs facts">
+  <div><dt class="k">What it is</dt><dd class="v">A dated comparison of Context Mode with LLM gateways, token optimizers, agent firewalls, sandboxes, memory layers, observability tools, native client features and skills.</dd></div>
+  <div><dt class="k">Who it is for</dt><dd class="v">CTOs and engineers choosing tools for Claude Code, Codex, OpenCode, Pi and their desktop apps.</dd></div>
+  <div><dt class="k">Clients</dt><dd class="v">Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. Anthropic and OpenAI models, paid by your own Claude or OpenAI account. OpenCode and Pi need your own API key.</dd></div>
+  <div><dt class="k">Measured result</dt><dd class="v">For the gateway as a whole, see <a href="/docs-cn/context-mode/benchmarks/platforms">Benchmarks</a>.</dd></div>
+  <div><dt class="k">Limits</dt><dd class="v">Sources were read on 2026-09-29 and 2026-09-30, and tools change. &quot;Not documented&quot; means we did not find it on the pages we read.</dd></div>
+</dl>
+</section>
+
+
+<section class="choose" id="why">
+<h2>Choose Context Mode when …</h2>
+<ul>
+  <li><b>You run more than one coding agent and want one set of controls for all of them.</b> One memory store, one archive and one skill catalog reach every connected app on every machine, and one Protect policy blocks calls on Claude Code and Codex. Setup is one config change per agent, which the Context Mode CLI writes; nothing keeps running on the laptop. We checked 28 gateway mechanisms against Codex, most with a Codex wire test. Open: part of the Codex saving is not counted yet. See <a href="/docs-cn/context-mode/docs/quick-start">Quick start</a>.</li>
+  <li><b>You want a saving you can check.</b> Paired runs of Claude Code show the tasks that cost less through Context Mode in every pair, each with its pairs: for example Facts from three spec pages, <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-three-spec-pages-haiku">77.5% lower cost</a> (Claude Code, Claude Haiku 5.5, 6 paired runs, 2026-12-13 to 2026-12-14). Every task we ran is on <a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a>. That is cash on API billing; on a Claude or ChatGPT plan it is list-price value, not cash.</li>
+  <li><b>You want one tool-call policy on every machine, with no hook to install.</b> <a href="/docs-cn/context-mode/docs/protect">Protect</a> checks each call before it runs, on the gateway, for Claude Code and Codex on every machine pointed at it. It reads a call by what it does: 22 capabilities, through 98 wrapper words and 33 carriers such as <code>sudo</code>, <code>sh -c</code>, <code>xargs</code> and <code>ssh</code>. Every block goes to one log you export as CSV or JSON Lines. <a href="https://github.com/kenryu42/cc-safety-net">CC Safety Net</a> and <a href="https://github.com/Dicklesworthstone/destructive_command_guard">dcg</a> also parse what a command does, with a hook and a log on each machine.</li>
+  <li><b>You want memory that drops stale facts.</b> A changed fact closes the old row and keeps it as history. In a controlled test on 24 facts with the gateway's own code, 0 of 24 memory blocks held an old value, against 23 of 24 for an append-only store, and the store answered 38 of 38 "what was true then" questions. See <a href="/docs-cn/context-mode/docs/memory#evaluation">Memory</a>.</li>
+  <li><b>You want your own model account to keep paying, with no fee on tokens.</b> Your Claude or OpenAI account pays the model, and we add no fee on tokens. OpenRouter lists a 5.5% platform fee on its Standard plan, and Requesty bills "what your application spends, plus 5%" (<a href="https://openrouter.ai/pricing">OpenRouter pricing</a>, <a href="https://www.requesty.ai/pricing">Requesty pricing</a>, read 2026-09-30).</li>
+</ul>
+<p><b>Choose another tool when</b> you need many model providers, your own cloud, SSO and team roles, or nothing leaving the machine. Each group below names which one, and <a href="#limits">Limits today</a> lists ours.</p>
+</section>
+
+<h2 id="summary">Summary</h2>
+<p>The nine Gateway features, against the seven tools this page names most. Each cell comes from the group tables below and their sources. "Not documented" means we did not find it on the pages we read.</p>
+<p id="plans"><b>Which plan has what.</b> Every plan has every feature: Context Saving, Code Mode, Search, Session resume, Active Context, Instructions, Live (each request as it happens, in the console), Analytics (tokens, cost and saving over time), Protect, Memory and Skills. Free gives 10,000 requests every month, with no card; at the limit, requests stop until the 1st. Standard gives a whole team 10,000,000 requests a month in one pool, with any number of members and team Protect rules. At its limit, requests stop until your billing month resets, or the admin turns on extra requests within a budget. See <a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a>.</p>
+<div class="tablewrap"><table class="plain cmp" style="min-width:1180px">
+  <thead><tr><th>Feature</th><th class="us">Context Mode</th><th>Claude Code</th><th>Codex</th><th>Cursor</th><th>Headroom</th><th>RTK</th><th>LiteLLM</th><th>Portkey</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/docs-cn/context-mode/docs/how-saving-works">Context Saving</a></td><td class="us">Folds tool output once, on the request path; the raw output is archived</td><td>Prompt caching, auto-compaction, a cap on MCP output</td><td>Automatic compaction, a limit on tool output tokens</td><td>Not documented</td><td>Compresses tool output, logs and history on your machine; keeps the originals</td><td>Filters output of 100+ shell commands on each machine; saves the full output when a command fails</td><td>Not documented</td><td>Caching</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/code-mode">Code Mode</a></td><td class="us">The agent's script runs in a Worker isolate; what it prints reaches the model</td><td>Not in the client; Anthropic's programmatic tool calling is for apps you build</td><td>The <a href="https://learn.chatgpt.com/docs/config-file/config-reference">unified <code>exec</code> tool</a> runs commands on your machine; code mode is off by default</td><td>Not documented</td><td>Not documented</td><td>Not documented</td><td>Not documented</td><td>Not documented</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/protect">Protect</a></td><td class="us">Checks each call before it runs, by what it does; an exportable log</td><td>Permissions, hooks, managed settings; can ask a person</td><td>Sandbox, approvals, requirements.toml; can ask a person</td><td>Run modes and a sandbox</td><td>Not documented</td><td>RTK Pro: org-wide policies that block dangerous commands</td><td>Allows or denies tool calls by name and argument values</td><td>MCP guardrails on tool-call arguments; request guardrails check the last message</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/memory">Memory</a></td><td class="us">One store for every connected app, on every machine; old facts closed, not deleted</td><td>CLAUDE.md and auto memory, on one machine</td><td>Memories, on one machine, off by default</td><td>Not documented</td><td>One store across agents, on one machine</td><td>Not documented</td><td>Not documented</td><td>Not documented</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/skills">Skills</a></td><td class="us">One catalog on the gateway; at most one skill a turn, named in the reply</td><td>SKILL.md on disk; managed settings deploy them</td><td>Skills folders and an admin folder</td><td>Rules; team rules can be required</td><td>Not documented</td><td>RTK Pro shared skills</td><td>A Claude Code plugin marketplace</td><td>Syncs team skills to SKILL.md files</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/search">Search</a></td><td class="us">Prompts, commands and archived tool output, for the agent</td><td>Not documented</td><td>Not documented</td><td>Not documented</td><td>Fetches originals back on demand</td><td>Not documented</td><td>Request logs for people</td><td>Logs for people</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a></td><td class="us">One command rebuilds a session in Claude Code or Codex, on any machine</td><td><code>--resume</code> from the local file; <code>--teleport</code> for web sessions</td><td><code>codex resume</code> from the local file</td><td>Not documented</td><td>Not documented</td><td>Not documented</td><td>Not documented</td><td>Not documented</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/active-context">Active Context</a></td><td class="us">Keeps each thread under your limit; moved turns are archived</td><td>Auto-compaction; the local session file keeps the full transcript, and the client gives the model no search over it</td><td>Automatic compaction</td><td>Not documented</td><td>Compresses history</td><td>Not documented</td><td>Falls back to a model with a larger window</td><td>Not documented</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/instructions">Instructions</a></td><td class="us">One set of instructions for every connected app</td><td>Output styles</td><td>A line in AGENTS.md can ask for a style</td><td>A rule can ask for a style</td><td>Also trims output tokens</td><td>Not documented</td><td>Not documented</td><td>Not documented</td></tr>
+    <tr><td>Clients</td><td class="us">Claude Code, Codex, OpenCode, Pi and their desktop apps; Protect blocks on Claude Code and Codex</td><td>Claude Code</td><td>Codex</td><td>Cursor</td><td>Claude Code, Codex, Cursor, Copilot and others</td><td>Claude Code, Codex and others; 18 tools per its README</td><td>Any client of the OpenAI or Anthropic API format</td><td>Claude Code, Codex</td></tr>
+    <tr><td>Runs where</td><td class="us">A hosted gateway; one config change per agent, which the CLI writes</td><td>Your machine</td><td>Your machine</td><td>Your machine</td><td>Your machine</td><td>Your machine; RTK Pro also in your cloud</td><td>Your own infrastructure</td><td>Hosted, or its open-source gateway</td></tr>
+    <tr><td>Price, read 2026-09-30</td><td class="us">Free to start, 10,000 requests every month with no card; then Standard for teams, or a contract. <a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a>. Your account pays the model</td><td>Part of <a href="https://claude.com/pricing">Claude Pro</a>, $20 a month when paid monthly</td><td>Could not fetch (HTTP 403)</td><td><a href="https://cursor.com/pricing">Individual</a> $20 a month; Teams $40 per user a month</td><td>Apache 2.0; team option: could not fetch</td><td>Apache 2.0; <a href="https://pro.rtk-ai.app/pricing">RTK Pro</a>: Dev $6 a month for 1 seat, Teams from $100 a month; 7-day free trial</td><td>MIT core; <a href="https://www.litellm.ai/enterprise">Enterprise</a>: talk to sales</td><td><a href="https://portkey.ai/pricing">Developer</a> free; Production $49 a month, plus $9 per extra 100k requests</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="products">Two products</h2>
+<ul>
+  <li><b>Context Mode</b>, the main product, leads every table on this page.</li>
+  <li><b>Context Mode Engine</b>, our free plugin, sits among the <a href="#local">local optimizers</a>.</li>
+</ul>
+
+<h2 id="context-mode">Context Mode in the same terms</h2>
+<div class="specs">
+  <div><span class="k">runs where</span><span class="v">A hosted gateway on the request path, at gateway.context-mode.com, on Cloudflare. Setup edits one config file per agent: the base URL, and for Claude Code <code>ENABLE_TOOL_SEARCH=true</code>, which keeps its tool search on behind a gateway. Nothing keeps running on the machine.</span></div>
+  <div><span class="k">agents</span><span class="v">Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. Claude Code and Codex are checked against each other on 28 gateway mechanisms. Protect blocks calls on Claude Code and Codex and records Pi calls without blocking them.</span></div>
+  <div><span class="k">license and price</span><span class="v">Commercial and hosted. Free to start, then Pro, Team or Enterprise; see <a href="#plans">which plan has what</a>. Your Claude or OpenAI account pays the model; we add no fee on tokens. Protect is off until you turn it on.</span></div>
+  <div><span class="k">changes the request</span><span class="v">Yes. It folds tool output, trims tool schemas, adds memory, skills and your <a href="/docs-cn/context-mode/docs/instructions">instructions</a>, keeps each thread under your <a href="/docs-cn/context-mode/docs/active-context">Active Context</a> limit, and checks each tool call against <a href="/docs-cn/context-mode/docs/protect">Protect</a>.</span></div>
+  <div><span class="k">records</span><span class="v">Tokens, cost and saving for each request; on Codex, part of the saving is not counted yet. Every Protect block, and a policy history where each entry's hash covers the one before it.</span></div>
+  <div><span class="k">archive</span><span class="v">Tool output the gateway shortens, and old turns it moves out, are kept first. The agent reads them back byte for byte, images aside, except secrets and e-mail addresses, which are masked before storage.</span></div>
+  <div><span class="k">your prompts</span><span class="v">Every prompt passes the gateway. Secrets and e-mail addresses are masked before the archive, and the Protect decision log holds no command text.</span></div>
+  <div><span class="k">does not</span><span class="v">Run your code in an OS sandbox. Run in your own cloud. Route to providers beyond Anthropic and OpenAI. Offer SSO, team roles or group scope in Protect yet. Ask a person before a call runs.</span></div>
+</div>
+
+<h2 id="map">Market map</h2>
+<p>Rows are groups of tools; the first row is Context Mode. Columns are Context Mode features. The Context Mode column says how we answer each group. Each other cell names tools in that group that do some of that job. "None found" means we found no tool in the group that documents it.</p>
+<div class="tablewrap"><table class="plain">
+  <thead><tr><th>Group</th><th class="us">Context Mode</th><th>Context Saving</th><th>Code Mode</th><th>Protect</th><th>Memory</th><th>Skills</th><th>Search</th><th>Session resume</th><th>Active Context</th><th>Instructions</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs">Context Mode</a></td><td class="us">All nine features on one hop</td><td>Folds tool output once; the raw output is archived</td><td>Scripts run in a Worker isolate; what they print returns</td><td>22 capabilities, 98 wrapper words and 33 carriers, checked before the call runs</td><td>One store per account; old facts closed</td><td>One catalog; at most one skill a turn, named in the reply</td><td>Prompts, commands and archived tool output</td><td>One command, Claude Code or Codex, any machine</td><td>Keeps each thread under your limit; moved turns archived</td><td>One set of instructions for every connected app</td></tr>
+    <tr><td><a href="#gateways">LLM gateways</a></td><td class="us">Folds, checks, remembers and measures on one hop, for Claude Code, Codex, OpenCode, Pi and their desktop apps, with no fee on tokens; Protect blocks on Claude Code and Codex</td><td>OpenRouter context compression, Kong prompt compressor (both shorten the prompt)</td><td>None found</td><td>LiteLLM tool permission guardrail; Portkey MCP and request guardrails; Cloudflare and Kong guardrails on message text</td><td>None found</td><td>LiteLLM plugin marketplace, Portkey skill sync</td><td>Request logs for people: Helicone, LiteLLM, Vercel, Bifrost</td><td>None found</td><td>LiteLLM falls back to a larger window; OpenRouter context compression</td><td>None found</td></tr>
+    <tr><td><a href="#optimizers">Token and context optimizers</a></td><td class="us">Folds on the request path for every machine, and archives the raw output</td><td>RTK, Headroom, Caveman, Compresr, LLMLingua; our free Context Mode Engine</td><td>Context Mode Engine</td><td>RTK Pro command policies</td><td>Headroom cross-agent memory</td><td>RTK Pro shared skills</td><td>Headroom fetches originals back; Context Mode Engine searches its store</td><td>Context Mode Engine restores a snapshot after a resume</td><td>Compresr summarizes history ahead of compaction</td><td>Caveman short replies, Headroom verbosity steering</td></tr>
+    <tr><td><a href="#web">Web and docs retrieval</a></td><td class="us">A 5-minute cache mark on each WebFetch page; no search or crawl</td><td>Firecrawl, Exa, Tavily, Jina Reader and Context7 return shorter page or docs text</td><td>None found</td><td>None found</td><td>None found</td><td>Context7 installs a skill</td><td>None found</td><td>None found</td><td>None found</td><td>None found</td></tr>
+    <tr><td><a href="#security">Agent security and MCP gateways</a></td><td class="us">Protect checks each call before it runs, by what it does</td><td>None found</td><td>None found</td><td>CC Safety Net, dcg, Zenity, Lasso, Knostic, Prisma AIRS, Operant, MintMCP, Obot, Docker MCP Gateway</td><td>None found</td><td>Snyk Agent Scan and Cisco mcp-scanner scan skills</td><td>None found</td><td>None found</td><td>None found</td><td>None found</td></tr>
+    <tr><td><a href="#sandboxes">Sandboxes and code execution</a></td><td class="us">Code Mode runs scripts in a Worker isolate; Protect checks the hosts they call</td><td>None found</td><td>Cloudflare's Code Mode, for agents you build; E2B, Daytona, Modal and Docker Sandboxes run code</td><td>Claude Code /sandbox, Codex sandbox, Cursor sandbox, Docker Sandboxes</td><td>None found</td><td>None found</td><td>None found</td><td>None found</td><td>None found</td><td>None found</td></tr>
+    <tr><td><a href="#memory">Memory layers</a></td><td class="us">One store for every connected app; old facts closed, not deleted</td><td>None found</td><td>None found</td><td>None found</td><td>mem0, Zep and Graphiti, supermemory, claude-mem, Basic Memory, Letta Code, Cognee, Headroom</td><td>Letta Code</td><td>claude-mem, Basic Memory</td><td>None found</td><td>None found</td><td>None found</td></tr>
+    <tr><td><a href="#sessions">Session history and resume</a></td><td class="us">One copy on the gateway; resume in Claude Code or Codex; search the archive</td><td>None found</td><td>None found</td><td>None found</td><td>None found</td><td>SpecStory Lore turns history into skills</td><td>SpecStory Cloud, Entire, cass, Claude Code History Viewer</td><td>Entire, SpecStory, cass</td><td>None found</td><td>None found</td></tr>
+    <tr><td><a href="#observability">Observability and team analytics</a></td><td class="us">Tokens, cost and saving per request, read from the whole request</td><td>Datadog finds waste and suggests a fix</td><td>None found</td><td>None found</td><td>None found</td><td>None found</td><td>Traces for people: Langfuse, LangSmith, Phoenix, Braintrust</td><td>None found</td><td>None found</td><td>None found</td></tr>
+    <tr><td><a href="#native">Native client features</a></td><td class="us">One set of features across every connected app and every machine</td><td>Claude Code and Codex compaction, Claude Code tool search, Anthropic context editing, prompt caching</td><td>Anthropic programmatic tool calling, Codex <code>exec</code></td><td>Claude Code permissions and hooks, Codex approvals and requirements.toml, Cursor run modes</td><td>Claude Code auto memory, Codex memories, Anthropic memory tool</td><td>Claude Code and Codex skills</td><td>None found</td><td><code>claude --resume</code>, <code>codex resume</code>, <code>--teleport</code> from Claude Code on the web</td><td>Claude Code and Codex auto-compaction, Anthropic compaction and context editing</td><td>Claude Code output styles</td></tr>
+    <tr><td><a href="#skills">Skills and rules</a></td><td class="us">One catalog on the gateway; at most one skill a turn, named in the reply</td><td>None found</td><td>None found</td><td>Rules files ask; Cursor can make team rules required</td><td>CLAUDE.md, AGENTS.md</td><td>Agent Skills, skills.sh, anthropics/skills, Cursor, Cline, Roo and Continue rules</td><td>None found</td><td>None found</td><td>None found</td><td>A line in CLAUDE.md or AGENTS.md can ask for a style</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="questions">Four questions for each tool</h2>
+<ul>
+  <li><b>Where does it run?</b> In the client, on your machine, on the request path between the agent and the model, or in a vendor cloud that reads data after the fact.</li>
+  <li><b>Does it enforce or ask?</b> A rules file is text the model reads, and the model can still do something else. A check that runs before the tool call cannot be skipped by the model.</li>
+  <li><b>Which agents?</b> Claude Code, Codex, Cursor and others.</li>
+  <li><b>Does it change the request, or only record it?</b></li>
+</ul>
+
+<section class="cat" id="gateways">
+<h2>LLM gateways</h2>
+<p>A gateway sits between the agent and the model provider. Most route requests to many providers, set budgets and keep logs.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Tool</th><th>Runs where</th><th>Agents named</th><th>License</th><th>What it does</th><th>What it does not do</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs"><b>Context Mode</b></a></td><td>Hosted on Cloudflare; one config change per agent</td><td>Claude Code, Codex, OpenCode, Pi and their desktop apps; Protect blocks on Claude Code and Codex</td><td>Commercial; free to start, then Standard for teams, or a contract. Your Claude or OpenAI account pays the model, with no fee on tokens</td><td>Folds tool output once and archives the raw output, trims tool schemas, keeps each thread within your Active Context, checks each tool call with Protect, adds memory, skills and your instructions. Paired Claude Code runs with their pairs on <a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a>.</td><td>Routes to Anthropic and OpenAI, not to other providers. Hosted only. No SSO or team roles yet.</td></tr>
+    <tr><td><a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">LiteLLM</a></td><td>Self-hosted proxy: Docker, Kubernetes, AWS or GCP</td><td>Claude Code, Codex CLI, Claude Desktop, any client of the OpenAI or Anthropic API format</td><td>MIT core; its <code>enterprise</code> folder is under a commercial license</td><td>Routes to 100+ providers. Virtual keys, budgets and logs. A tool permission guardrail allows or denies tool calls by name and checks argument values; with <code>on_disallowed_action</code>, Block halts the request and Rewrite strips the forbidden tools and returns an error message inside the response. An MCP gateway and a Claude Code plugin marketplace. Falls back to a model with a larger window when the context is full.</td><td>Folding tool output, memory and session resume are not documented.</td></tr>
+    <tr><td><a href="https://portkey.ai/docs/product/guardrails">Portkey</a>, now Prisma AIRS AI Gateway</td><td>Hosted; its open-source gateway also runs on Node, Docker, Workers or Kubernetes</td><td>Claude Code, Codex</td><td>Gateway MIT; platform commercial. Palo Alto Networks bought Portkey in May 2026.</td><td>1,600+ models, budgets, fallbacks, caching, RBAC, an MCP gateway. MCP guardrails check tool-call arguments and results; a Request Parameters Check allows or blocks the tools a request offers. Syncs team skills to SKILL.md files.</td><td>Its guardrails on the model request check the last message. Checks on built-in shell tool calls, folding, memory and resume are not documented.</td></tr>
+    <tr><td><a href="https://docs.helicone.ai/integrations/anthropic/claude-code">Helicone</a></td><td>Cloud, or self-hosted with Docker or Helm</td><td>Claude Code</td><td>Apache 2.0. Mintlify bought Helicone. <a href="https://www.helicone.ai/blog/joining-mintlify">Its post</a> of Mar 3, 2026 says its services stay live in maintenance mode, and security updates, new models, and bug and performance fixes all keep shipping.</td><td>Request logs, cost, sessions, caching, rate limits, prompts.</td><td>Its sessions group requests for viewing; they do not resume. Its Claude Code setup gets no new features. Tool-call policy is not documented.</td></tr>
+    <tr><td><a href="https://openrouter.ai/docs/features/message-transforms">OpenRouter</a></td><td>Cloud</td><td>Claude Code (a setup guide)</td><td>Commercial</td><td>Failover between providers, org budgets, analytics. Its context-compression plugin removes or cuts messages from the middle of the prompt until it fits the window; it is on by default for endpoints with 8k (8,192 tokens) of context or less.</td><td>Tool-call policy, an archive of what it drops, and memory are not documented.</td></tr>
+    <tr><td><a href="https://developers.cloudflare.com/ai-gateway/">Cloudflare AI Gateway</a></td><td>Cloudflare's network</td><td>Claude Code, through Anthropic, Bedrock or Vertex</td><td>Commercial, on all plans</td><td>Analytics, logs, cache, rate limits, retries and fallbacks, BYOK. Guardrails check prompts and responses for unsafe content, then flag or block.</td><td>Checks on tool calls and folding are not documented.</td></tr>
+    <tr><td><a href="https://developer.konghq.com/ai-gateway/">Kong AI Gateway</a></td><td>Konnect control plane; data plane self-hosted or on Kubernetes</td><td>Claude Code, Codex CLI, Qwen Code</td><td>Commercial</td><td>Routing, semantic cache, token rate limits, prompt guard, PII redaction, MCP and A2A. A prompt compressor, on the Enterprise tier, uses LLMLingua 2 and drops text.</td><td>Memory, resume and tool-call rules that read shell commands are not documented.</td></tr>
+    <tr><td><a href="https://vercel.com/docs/ai-gateway/coding-agents">Vercel AI Gateway</a></td><td>Vercel's cloud</td><td>About 30 agents through one setup command; Claude Code and Codex have their own endpoints</td><td>Commercial; no markup on token prices</td><td>Routing, fallbacks, budgets, request logs, BYOK. Works with a Claude subscription.</td><td>Folding, tool-call policy, memory and resume across machines are not documented.</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/claude-apps-gateway">Claude apps gateway</a></td><td>Your own cloud: Kubernetes, Cloud Run, ECS</td><td>Claude Code and Claude Desktop</td><td>First-party (Anthropic); built into the <code>claude</code> binary</td><td>SSO by identity-provider group, model allowlists, managed settings for each group (permission rules, hooks, an egress allowlist), spend limits, OpenTelemetry, audit events, failover across Bedrock, Vertex, Foundry and the Anthropic API.</td><td>No Codex. Its policy runs in the client through managed settings. Rewriting requests is not documented.</td></tr>
+    <tr><td><a href="https://docs.getbifrost.ai/cli-agents/overview">Bifrost</a></td><td>Local or self-hosted. Its Edge version, in alpha, runs on each company machine.</td><td>Claude Code, Codex CLI, Gemini CLI, Cursor, Copilot and others</td><td>Apache 2.0, plus an enterprise edition</td><td>23+ providers, virtual keys, budgets, semantic cache, an MCP gateway, guardrails, audit logs.</td><td>Tool-call policy and folding are not documented.</td></tr>
+    <tr><td><a href="https://github.com/agentgateway/agentgateway">agentgateway</a></td><td>Standalone or on Kubernetes</td><td>Client guides for Claude Code, Claude Desktop, Codex, Cursor, Copilot and others</td><td>Apache 2.0 (Linux Foundation)</td><td>A proxy for LLM, MCP and A2A traffic, with RBAC and a CEL policy engine.</td><td>Folding, memory and shell-command policy are not documented.</td></tr>
+    <tr><td><a href="https://github.com/musistudio/claude-code-router">claude-code-router</a></td><td>Your machine</td><td>Claude Code, Codex, Grok CLI, Kimi CLI, OpenCode and others</td><td>MIT</td><td>Sends each agent to the models and providers you pick, with fallbacks and request logs.</td><td>Compression, tool-call policy and team policy are not documented.</td></tr>
+    <tr><td><a href="https://docs.requesty.ai/">Requesty</a></td><td>Cloud, with EU routing</td><td>Claude Code (a setup guide)</td><td>A hosted service; license not documented</td><td>Routing, fallbacks, load balancing, caching, spend limits, guardrails, SSO, RBAC and an MCP gateway.</td><td>Folding, memory and shell-command policy are not documented.</td></tr>
+    <tr><td><a href="https://www.truefoundry.com/ai-gateway">TrueFoundry AI Gateway</a></td><td>Your VPC, on-prem, air-gapped or across clouds</td><td>Not documented on the page we read</td><td>Commercial</td><td>1,600+ models, policy control, real-time monitoring and failover, SSO, RBAC and audit logs, plus an MCP gateway, an agent gateway and an agent skills registry.</td><td>Coding-agent setup, folding and shell-command policy are not documented on the page we read.</td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities">Azure API Management AI gateway</a></td><td>Azure</td><td>Not documented on the page we read</td><td>Commercial</td><td>Token limits and quotas per API consumer, semantic caching, content safety checks, remote MCP servers and A2A APIs.</td><td>Folding and tool-call policy are not documented.</td></tr>
+    <tr><td><a href="https://aigateway.envoyproxy.io/">Agent Router</a>, formerly Envoy AI Gateway</td><td>Self-hosted on Envoy, or as a service hosted by Tetrate</td><td>Any OpenAI-compatible client</td><td><a href="https://github.com/envoyproxy/ai-gateway">Apache 2.0</a> (Agentic AI Foundation)</td><td>One API for models and one router for MCP tools, with credentials, limits and failover.</td><td>Folding, memory and tool-call policy are not documented.</td></tr>
+  </tbody>
+</table></div>
+<p class="note">Left out: <a href="https://github.com/tensorzero/tensorzero">TensorZero</a>, whose repository was archived on 2026-06-12, and Martian and Unify, which now sell other products.</p>
+<h3 id="gateways-differs">Where Context Mode differs</h3>
+<ul>
+  <li><b>It changes what the request carries.</b> Most of these gateways route, cache and log; OpenRouter and Kong can shorten a prompt to fit. Context Mode folds tool output the first time the model sees it and sends it the same way on later turns, so the prompt cache keeps reading it. It trims tool schemas and archives the raw output. See <a href="/docs-cn/context-mode/docs/how-saving-works">Context Saving</a>.</li>
+  <li><b>Tool calls are read as shell commands.</b> LiteLLM's tool permission guardrail matches tool names and argument values, and Portkey's MCP guardrails check the arguments of MCP tool calls. Protect reads a shell command through about 130 wrappers and carriers, such as <code>sudo</code>, <code>sh -c</code>, <code>xargs</code> and <code>ssh</code>. See <a href="/docs-cn/context-mode/docs/protect">Protect</a>.</li>
+  <li><b>One set of features for every connected app.</b> Many gateways route both Claude Code and Codex. Context Mode applies folding, memory, skills, Instructions and Active Context to all 7 apps it connects, and Protect to Claude Code and Codex.</li>
+  <li><b>A saving you can check.</b> In paired runs of Claude Code, Questions about a week of server logs cost <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">21.9% less</a> than Claude Code going direct (Claude Code, Claude Haiku 5.5, cheaper in 8 of 9 paired runs, 2026-12-13 to 2026-12-14). See <a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a>.</li>
+  <li><b>No fee on tokens.</b> Your own account pays the model. OpenRouter lists a 5.5% platform fee on Standard and 8% on Business, Requesty bills spend "plus 5%", and Cloudflare adds 5% to credits bought through Unified Billing (pricing pages, read 2026-09-30).</li>
+</ul>
+<h3 id="gateways-stronger">When to pick another tool</h3>
+<p>Choose LiteLLM, Portkey, OpenRouter or the Claude apps gateway instead when you need many model providers, your own cloud, or SSO and roles today.</p>
+</section>
+
+<section class="cat" id="optimizers">
+<h2>Token and context optimizers</h2>
+<p>These tools cut what the agent reads. Most run on each developer's machine.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Tool</th><th>Runs where</th><th>Agents named</th><th>License</th><th>What it does</th><th>What it does not do</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/how-saving-works"><b>Context Mode</b></a></td><td>The request path, for every machine pointed at the gateway</td><td>Claude Code, Codex, OpenCode, Pi and their desktop apps</td><td>Commercial; in every plan</td><td>Folds tool output the first time it passes, so the cache keeps reading it, and archives the raw output. The agent reads it back byte for byte, images aside, with secrets and e-mail addresses masked. Paired Claude Code runs with every feature on, each task with its pairs: <a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a>.</td><td>Run with no network.</td></tr>
+    <tr><td><a href="https://github.com/rtk-ai/rtk">RTK</a></td><td>A binary and an agent hook on each machine</td><td>Claude Code, Codex, Cursor, Gemini CLI, Windsurf, Cline and others; its README says it supports 18 AI coding tools</td><td>Apache 2.0</td><td>Rewrites shell commands to <code>rtk</code> versions that filter, group and cut output, for 100+ commands. <code>rtk gain</code> shows estimated savings.</td><td>Works on shell output. Its README says token counts are estimates. Saves the full output to a local SQLite store when a command fails or is cut; the agent reads it with <code>rtk recall</code>. Output from successful runs is kept only if you turn that on.</td></tr>
+    <tr><td><a href="https://pro.rtk-ai.app/">RTK Pro</a></td><td>A SaaS tenant, your own cloud (Helm) or on-prem</td><td>"Every agent in your organization"; no list</td><td>Commercial; <a href="https://pro.rtk-ai.app/pricing">Dev $6 a month for 1 seat</a>, Teams from $100 a month for 5 seats, Business from $750 a month for 50 seats, Enterprise custom; a 7-day free trial on Dev and Teams</td><td>Secret rewriting, token views by team and project, org-wide policies that block dangerous commands, shared skills, sandboxes.</td><td>A full-output archive and measured savings are not documented.</td></tr>
+    <tr><td><a href="https://github.com/headroomlabs-ai/headroom">Headroom</a></td><td>Your machine, as a library, a local proxy or an MCP server; a paid option for teams</td><td>Claude Code, Codex, Cursor, Copilot, Cline, Aider, Goose and others</td><td>Apache 2.0</td><td>Compresses tool output, logs, files and history. Keeps the originals on your machine and fetches them on demand. Leaves the cached prefix unchanged and compresses only new bytes. Also trims output tokens and keeps a memory store shared across agents. Its README reports 21 to 57% fewer tokens on four scenarios built from MCP output, and 90% on repeated JSON and log lines.</td><td>Tool-call policy and memory shared across machines are not documented. Its savings are token counts, not paired cost runs at list price.</td></tr>
+    <tr><td><a href="https://github.com/JuliusBrussee/caveman">Caveman</a></td><td>Your machine: a skill, a local proxy, middleware</td><td>30+ agents, among them Claude Code, Codex, Cursor and Gemini</td><td>Skill and CLI MIT; proxy BSL 1.1</td><td>Makes the agent answer in short text. The proxy shrinks what the agent reads.</td><td>Its README says no reviewed API benchmark is published yet.</td></tr>
+    <tr><td><a href="https://github.com/Compresr-ai/Context-Gateway">Compresr Context Gateway</a></td><td>A local proxy</td><td>Claude Code, Cursor, OpenClaw</td><td>Apache 2.0</td><td>Builds the history summary in the background, so compaction is instant.</td><td>Measured savings, policy and recovery of dropped text are not documented.</td></tr>
+    <tr><td><a href="https://github.com/microsoft/LLMLingua">LLMLingua</a></td><td>A library in your code</td><td>None directly; works with LangChain and LlamaIndex</td><td>MIT (Microsoft)</td><td>Compresses prompts by dropping tokens the model can do without.</td><td>A coding-agent setup is not documented. The text it drops is gone.</td></tr>
+    <tr><td><a href="https://www.augmentcode.com/context-engine">Augment Context Engine</a></td><td>An MCP server, local or hosted</td><td>Claude Code, Codex, Cursor, Gemini CLI, Copilot and others</td><td>Commercial</td><td>Code search by meaning across repos, history and docs, so the agent reads less. Reports 32% fewer tokens on its own benchmark.</td><td>Does not change the rest of the request. Its figure is a benchmark comparison, not a paired cost run.</td></tr>
+    <tr><td><a href="https://github.com/zilliztech/claude-context">Claude Context</a></td><td>An MCP server, with Milvus or Zilliz Cloud and an embedding API</td><td>Claude Code, Codex CLI and other MCP clients</td><td>MIT</td><td>Code search by meaning. Its README reports about 40% fewer tokens for equal retrieval quality.</td><td>Needs a vector database and an embedding key. Retrieval only.</td></tr>
+    <tr><td><a href="https://github.com/oraios/serena">Serena</a></td><td>An MCP server on your machine, using language servers</td><td>Any MCP client</td><td>Open source; a paid JetBrains plugin</td><td>Finds and edits code by symbol instead of reading whole files.</td><td>A measured cost figure is not documented.</td></tr>
+    <tr><td><a href="https://github.com/yamadashy/repomix">Repomix</a></td><td>A CLI, a website or an MCP server</td><td>Any LLM</td><td>Open source</td><td>Packs a repository into one file for a model, with an optional compressed form and token counts per file.</td><td>Works on repository input only; tool output and history are out of scope.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="optimizers-differs">Where Context Mode differs</h3>
+<ul>
+  <li><b>On the request path.</b> Every request through the gateway is folded, from any connected app, on any machine that points at it. Nothing keeps running on the machine.</li>
+  <li><b>Folded once, so the cache holds.</b> A result is folded the first time it passes. Anthropic's docs say that clearing old tool results later costs <a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">cache writes</a>. Headroom also leaves the cached prefix unchanged.</li>
+  <li><b>Folded output is archived.</b> The raw output goes to your archive before it is shortened, and each cut says what was dropped. The agent reads it back byte for byte, images aside, with secrets and e-mail addresses masked, from any machine. Headroom and RTK also keep originals, on the machine that made them.</li>
+  <li><b>Measured in dollars.</b> Paired runs of Claude Code, priced in dollars, each task with its pairs: for example Fix five failing areas of one repo, <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">10.3% lower cost</a> (Claude Code, Claude Haiku 5.5, cheaper in 8 of 9 paired runs, 2026-12-12 to 2026-12-14). Headroom and Augment publish token counts. See <a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a>.</li>
+</ul>
+<h3 id="optimizers-stronger">When to pick another tool</h3>
+<p>Choose RTK or Headroom instead when nothing may leave the machine or you use agents beyond the 7 apps Context Mode connects; one person on one machine can start with our free <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>.</p>
+<h3 id="local">Context Mode Engine among local optimizers</h3>
+<div class="specs">
+  <div><span class="k">runs where</span><span class="v">Your machine: an MCP server plus hooks in the client. Tools without hooks use a routing file such as AGENTS.md.</span></div>
+  <div><span class="k">agents</span><span class="v">18 AI coding tools, among them Claude Code, Cursor, Copilot, Codex and Gemini CLI.</span></div>
+  <div><span class="k">license</span><span class="v">Free, source-available under the Elastic License 2.0. No account. <span data-reach="stars">39K</span> GitHub stars.</span></div>
+  <div><span class="k">what it does</span><span class="v">Runs large tool output in a sandbox, indexes it in a local SQLite FTS5 store the agent searches, lets the agent write a short script so only its output enters the context, and restores a snapshot after compaction or a resume.</span></div>
+  <div><span class="k">does not</span><span class="v">Enforce one policy across machines or keep one store across machines. The gateway keeps one store for every connected app and enforces one policy on Claude Code and Codex.</span></div>
+</div>
+<p>RTK and Headroom are its closest neighbours. RTK rewrites shell commands; Headroom compresses through a local proxy. Context Mode Engine works through MCP tools and hooks, and keeps the full output in a store the agent can search. See <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>.</p>
+</section>
+
+<section class="cat" id="web">
+<h2>Web and docs retrieval</h2>
+<p>These tools hand the agent shorter text for a web page or a library's docs, so it reads less.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Tool</th><th>Runs where</th><th>Agents named</th><th>License</th><th>What it does</th><th>What it does not do</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/how-saving-works#page-cache"><b>Context Mode</b></a></td><td>The request path</td><td>Claude Code</td><td>Commercial</td><td>Marks each Claude Code WebFetch page for a 5-minute cache, so the next read of that page within 5 minutes is a cache read. The first read costs 1.25 times a fresh read.</td><td>Search or crawl the web. Use these tools with it.</td></tr>
+    <tr><td><a href="https://github.com/firecrawl/firecrawl">Firecrawl</a></td><td>A hosted API, or self-hosted</td><td>Claude Code, Antigravity, OpenCode and MCP clients</td><td>AGPL-3.0; the cloud has more features</td><td>Search, scrape and crawl, returned as clean Markdown or structured data.</td><td>Changing the rest of the request and tool-call policy are out of scope.</td></tr>
+    <tr><td><a href="https://github.com/exa-labs/exa-mcp-server">Exa</a></td><td>A hosted search API and MCP server</td><td>Codex, Claude (a plugin) and MCP clients</td><td>MCP server MIT; the API is commercial</td><td>Web search with highlights, summaries and page crawling.</td><td>Changing the rest of the request is out of scope.</td></tr>
+    <tr><td><a href="https://github.com/tavily-ai/tavily-mcp">Tavily</a></td><td>A hosted API and MCP server, remote or local</td><td>Claude Code, Cline and MCP clients</td><td>MCP server MIT; the API needs a key</td><td>Search, extract, map and crawl tools.</td><td>Changing the rest of the request is out of scope.</td></tr>
+    <tr><td><a href="https://github.com/jina-ai/reader">Jina Reader</a></td><td>A hosted API: a URL prefix</td><td>Any agent that can fetch a URL</td><td>Apache 2.0</td><td>Turns a URL into LLM-friendly text, and a query into search results.</td><td>Changing the rest of the request is out of scope.</td></tr>
+    <tr><td><a href="https://github.com/upstash/context7">Context7</a></td><td>A hosted service, through a CLI with a skill or an MCP server</td><td>Cursor, Claude Code and other coding agents</td><td>Client MIT; its API, parser and crawler are private</td><td>Up-to-date library docs, fetched when the agent needs them.</td><td>Covers library docs only.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="web-differs">Where Context Mode differs</h3>
+<ul>
+  <li><b>It does not search or crawl.</b> Use these tools with it. The gateway gives each Claude Code WebFetch page a 5-minute cache mark. See <a href="/docs-cn/context-mode/docs/how-saving-works#page-cache">the page cache</a>.</li>
+</ul>
+<h3 id="web-stronger">When to pick another tool</h3>
+<p>Choose Firecrawl, Exa, Tavily, Jina Reader or Context7 when the agent must search, crawl or read library docs; they work next to the gateway.</p>
+</section>
+
+<section class="cat" id="security">
+<h2>Agent security and MCP gateways</h2>
+<p>These tools decide what a coding agent may run, reach or read. Some hook into the client, some proxy MCP traffic, and some scan before use.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Tool</th><th>Runs where</th><th>Agents named</th><th>License</th><th>What it does</th><th>What it does not do</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/protect"><b>Context Mode Protect</b></a></td><td>The gateway, before Claude Code or Codex runs the call</td><td>Claude Code and Codex, one policy; Pi calls recorded only</td><td>Commercial; in every plan</td><td>Reads each call by what it does: 22 capabilities, through 98 wrapper words and 33 carriers. Monitor mode. An API key can only tighten the policy. Log export as CSV or JSON Lines; a hash-chained policy history.</td><td>Ask a person first. SSO or group scope. See inside a script file or a compiled program; keep your sandbox on.</td></tr>
+    <tr><td><a href="https://github.com/kenryu42/cc-safety-net">CC Safety Net</a></td><td>A hook on each machine</td><td>Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot CLI, OpenCode and others</td><td>MIT</td><td>Parses what a command does, so a wrapper or reordered flags do not hide it. Blocks SSH keys, <code>.env</code> files and the credential files coding CLIs keep. Rulebooks for Terraform, AWS, gcloud and Azure.</td><td>Each machine installs the hook; the policy is shared through git. Its audit trail stays on the machine.</td></tr>
+    <tr><td><a href="https://github.com/Dicklesworthstone/destructive_command_guard">dcg</a></td><td>A hook on each machine</td><td>Claude Code, Codex CLI, Gemini CLI, Copilot CLI, Cursor and others</td><td>A custom license based on MIT, with an OpenAI/Anthropic rider</td><td>50+ packs for databases, Kubernetes, Docker, clouds and Terraform. Scans heredocs and inline scripts. An <code>ask</code> rule where the hook protocol supports it.</td><td>Config lives on each machine. Malformed hook input is allowed with an audit warning unless you opt into fail-closed.</td></tr>
+    <tr><td><a href="https://www.zenity.io/use-cases/agent-type/coding-personal-agents">Zenity</a></td><td>Hooks on each machine, and an MCP gateway</td><td>Claude Code, Codex, Copilot, Cursor</td><td>Commercial</td><td>Blocks inline, one central policy, audit through hooks and OpenTelemetry.</td><td>Changing requests or cost is not documented.</td></tr>
+    <tr><td><a href="https://www.lasso.security/use-cases/ai-coding-assistants">Lasso</a></td><td>Client hooks, rolled out with managed settings; scanning in Lasso's cloud</td><td>Claude Code, Cursor, Codex, OpenCode</td><td>Commercial; its <a href="https://github.com/lasso-security/claude-hooks">Claude Code hook</a> is MIT</td><td>Scans content for injected instructions, checks tool calls before they run, flags or blocks, keeps an audit trail.</td><td>Its open-source hook warns but does not block. Changing requests or cost is not documented.</td></tr>
+    <tr><td><a href="https://www.knostic.ai/ai-coding-security-solution-kirin">Knostic Kirin</a></td><td>An IDE extension</td><td>Copilot, Cursor, Claude Code, Windsurf</td><td>Commercial</td><td>Blocks risky parts and unsafe actions, with a central audit.</td><td>Codex is not named.</td></tr>
+    <tr><td><a href="https://www.paloaltonetworks.com/prisma/prisma-ai-runtime-security">Prisma AIRS</a> (Palo Alto Networks)</td><td>Endpoint, network and cloud; an inline AI gateway from Portkey</td><td>Cursor, Claude Code, Codex, Antigravity</td><td>Commercial</td><td>One policy across agents, blocks with an exception request, session timelines. The gateway covers LLM, MCP and A2A traffic.</td><td>Context savings and an archive are not documented.</td></tr>
+    <tr><td><a href="https://www.sentinelone.com/press/sentinelone-to-acquire-prompt-security/">Prompt Security</a> (SentinelOne)</td><td>A commercial platform with an MCP gateway</td><td>Names ChatGPT, Gemini and Claude</td><td>Commercial</td><td>Visibility, blocks prompt injection and data leaks. Its MCP gateway covers 13,000+ known MCP servers.</td><td>Checks on coding-agent tool calls are not documented in the release.</td></tr>
+    <tr><td><a href="https://docs.lakera.ai/docs/quickstart">Lakera Guard</a> (Check Point)</td><td>A screening API</td><td>Any app</td><td>Commercial</td><td>Screens prompts and outputs for injection, personal data and bad links.</td><td>Checks on coding-agent tool calls are not documented.</td></tr>
+    <tr><td><a href="https://operant.ai">Operant AI</a></td><td>An MCP gateway and endpoint agent</td><td>Claude Code, Cursor</td><td>Commercial</td><td>Allows, blocks or redacts in real time.</td><td>Codex is not named.</td></tr>
+    <tr><td><a href="https://mintmcp.com">MintMCP</a></td><td>A hosted MCP gateway and agent monitor</td><td>Claude Code, Cursor, ChatGPT</td><td>Commercial</td><td>RBAC, audit, scanning for personal data and secrets.</td><td>Covers MCP and tool calls only.</td></tr>
+    <tr><td><a href="https://github.com/obot-platform/obot">Obot</a></td><td>An MCP gateway, self-hosted or cloud</td><td>Claude, Cursor, VS Code</td><td>MIT</td><td>RBAC, audit of tool calls and LLM requests, finds MCP servers nobody approved.</td><td>Shell commands are out of scope.</td></tr>
+    <tr><td><a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/">Docker MCP Gateway</a></td><td>Local containers</td><td>VS Code, Cursor, Claude Desktop, Claude Code</td><td>MIT</td><td>Runs each MCP server in its own container and manages its credentials and OAuth.</td><td>Covers MCP traffic only; shell commands and model requests are out of scope.</td></tr>
+    <tr><td><a href="https://github.com/snyk/agent-scan">Snyk Agent Scan</a></td><td>A local CLI; needs a Snyk token</td><td>Claude Code, Codex, Cursor, VS Code, Copilot, Gemini CLI and more</td><td>Apache 2.0</td><td>Scores MCP servers and skills for prompt injection, destructive tools and malware.</td><td>Scans only; it does not block at run time.</td></tr>
+    <tr><td><a href="https://github.com/cisco-ai-defense/mcp-scanner">Cisco mcp-scanner</a></td><td>A local CLI, an API or a gateway</td><td>Reads the configs of Cursor, Claude, VS Code and Windsurf</td><td>Apache 2.0</td><td>Scans MCP servers with YARA rules, an LLM and an API.</td><td>Scans only.</td></tr>
+    <tr><td><a href="https://github.com/invariantlabs-ai/invariant-gateway">Invariant Gateway</a></td><td>A proxy, hosted or self-hosted</td><td>Frameworks such as Swarm, Autogen, OpenHands and SWE-agent</td><td>Apache 2.0</td><td>Traces, and guardrails that block or log.</td><td>Claude Code and Codex are not named. Last change on GitHub: 2025-11-06.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="security-differs">Where Context Mode differs</h3>
+<ul>
+  <li><b>The check is on the request path.</b> Once you turn Protect on, it decides before Claude Code or Codex runs a call. A blocked command never runs; the terminal runs only an echo that carries the refusal. On each machine it depends on one config change, which the CLI writes. A machine without it is outside Protect: its calls never reach the gateway.</li>
+  <li><b>One policy for both clients, with no install.</b> The same rules cover Claude Code and Codex on every machine pointed at the gateway. CC Safety Net and dcg read commands well too, with a hook on each machine and a log on each machine.</li>
+  <li><b>The same hop saves and records.</b> The hop that checks the call also folds the output, archives it and measures the saving.</li>
+  <li><b>An audit trail you can check.</b> Every block goes to a decision log you can export. Each policy change records who, how and why, and an edited or deleted entry breaks the hash chain.</li>
+</ul>
+<h3 id="security-stronger">When to pick another tool</h3>
+<p>Choose CC Safety Net or dcg instead when you want a free check on one machine with no network, and Prisma AIRS, Zenity or Lasso when you need SSO, group policies or models that detect injection.</p>
+</section>
+
+<section class="cat" id="sandboxes">
+<h2>Sandboxes and code execution</h2>
+<p>A sandbox limits what a program can reach once it runs: files, network, the rest of the machine. Code execution for agents runs code the model writes, so only the result enters the context.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Tool</th><th>Runs where</th><th>Agents named</th><th>License</th><th>What it does</th><th>What it does not do</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/code-mode"><b>Context Mode Code Mode and Protect</b></a></td><td>Cloudflare Worker isolates for the agent's scripts; the gateway for Protect</td><td>Claude Code, Codex, OpenCode, Pi and their desktop apps, with no code change; Protect blocks on Claude Code and Codex</td><td>Commercial</td><td>The agent writes a short script; it runs in a Worker isolate, and what it prints reaches the model. With Protect on, every host the script calls is checked.</td><td>Isolate your machine. Run long jobs or other languages: scripts are short JavaScript, and local files go through your agent's shell.</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/sandboxing">Claude Code /sandbox</a></td><td>Your machine: Seatbelt on macOS, bubblewrap and seccomp on Linux</td><td>Claude Code; its <a href="https://github.com/anthropics/sandbox-runtime">runtime</a> can wrap any process</td><td>Runtime Apache 2.0</td><td>File and network limits through a local proxy with a domain allowlist. Admins can require it.</td><td>Anthropic's page says it is "not a complete isolation boundary". Without its dependencies it runs commands outside the sandbox unless an admin turns that off.</td></tr>
+    <tr><td><a href="https://developers.openai.com/codex/concepts/sandboxing.md">Codex sandbox</a></td><td>Your machine: Seatbelt, bubblewrap and seccomp, a Windows sandbox</td><td>Codex</td><td>Apache 2.0</td><td>Network off by default. Admins lock sandbox modes, approval policies and domain rules in requirements.toml.</td><td>Its settings do not limit web search, browser tools, MCP connections or model API calls.</td></tr>
+    <tr><td><a href="https://cursor.com/docs/agent/security/run-modes">Cursor sandbox and run modes</a></td><td>Your machine: Seatbelt on macOS, Landlock and seccomp on Linux</td><td>Cursor</td><td>Commercial</td><td>Auto-review, allowlist and run-everything modes, network rules in <code>sandbox.json</code>, admin overrides from the dashboard.</td><td>Cursor says its auto-review classifier "can make mistakes". Cursor only.</td></tr>
+    <tr><td><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a></td><td>A microVM, local or in the cloud</td><td>Claude Code, Codex, Copilot, Cursor, Gemini, Kiro, OpenCode and others</td><td>Commercial; org policy is on a paid plan</td><td>Isolates the agent in a microVM. A host proxy applies network policy and injects credentials.</td><td>Docker's page says "the agent has full control inside the VM". Single tool calls are not read.</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/devcontainer">Claude Code dev container</a></td><td>Docker, local or Codespaces</td><td>Claude Code</td><td>A reference setup in an open-source repo</td><td>An isolated environment with a reference firewall script.</td><td>With permission prompts skipped, Anthropic says it does not stop a malicious project from sending out what the container can read.</td></tr>
+    <tr><td><a href="https://github.com/e2b-dev/E2B">E2B</a></td><td>Cloud Linux VMs, or self-hosted with Terraform</td><td>Any agent, through its SDK</td><td>Apache 2.0</td><td>Starts a VM on demand to run agent code.</td><td>Policy on the tool calls of an agent on a laptop is not documented.</td></tr>
+    <tr><td><a href="https://www.daytona.io/docs/en/">Daytona</a></td><td>Cloud</td><td>Any agent, through its SDK</td><td>AGPL-3.0 (LICENSE at v0.190.0); core development private since June 2026</td><td>Sandboxes with their own kernel, file system and network stack.</td><td>Policy on the tool calls of an agent on a laptop is not documented.</td></tr>
+    <tr><td><a href="https://modal.com/docs/guide/sandboxes">Modal Sandboxes</a></td><td>Modal's cloud, on gVisor</td><td>Any agent, through its SDK</td><td>Commercial</td><td>Runs code with the network blocked or limited to CIDR ranges or domains.</td><td>A sandbox lives 5 minutes by default and 24 hours at most. No tool-call policy.</td></tr>
+    <tr><td><a href="https://blog.cloudflare.com/code-mode/">Cloudflare's Code Mode</a></td><td>Cloudflare Workers: the model's code runs in a sandbox cut off from the Internet, reaching only the MCP servers it is given</td><td>Agents you build with the Cloudflare Agents SDK</td><td>Part of the Agents SDK</td><td>Turns MCP tools into a TypeScript API. The model writes code against it, and only what the code logs with <code>console.log</code> goes back to the agent. Published 2025-09-26.</td><td>For agents you build. Setup for Claude Code or Codex is not documented in the post.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="sandboxes-differs">Where Context Mode differs</h3>
+<ul>
+  <li><b>Code Mode for the agents you already use.</b> The agent writes a short script, the gateway runs it in a Cloudflare Worker isolate, and only what it prints reaches the model. Cloudflare's Code Mode uses the same pattern for agents you build with the Agents SDK. The gateway gives the pattern to Claude Code with no code change. Codex has its own <code>exec</code>, which runs a JavaScript program on your machine; through the gateway, the script runs off the machine in a Worker isolate. When Protect is on, every host the script calls is checked against it. See <a href="/docs-cn/context-mode/code-mode">Code Mode</a>.</li>
+  <li><b>Protect decides before the call runs.</b> A sandbox limits a program once it runs. Protect stops the call from being run, and the block is in the decision log.</li>
+  <li><b>One policy for two clients.</b> The client sandboxes are set up per client and per machine.</li>
+</ul>
+<h3 id="sandboxes-stronger">When to pick another tool</h3>
+<p>Keep your Claude Code, Codex or Cursor sandbox on in every case, and choose E2B, Daytona, Modal or Docker Sandboxes when a job needs a full Linux machine: a sandbox limits a program once it runs, and Protect reads the call before it runs.</p>
+</section>
+
+<section class="cat" id="memory">
+<h2>Memory layers</h2>
+<p>These tools carry what an agent learned into later sessions. Some write files on your machine, some are APIs you call from your own code.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Tool</th><th>Runs where</th><th>Agents named</th><th>License</th><th>What it does</th><th>What it does not do</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/memory"><b>Context Mode Memory</b></a></td><td>The gateway: one store per account, nothing on each machine</td><td>Claude Code, Codex, OpenCode, Pi and their desktop apps</td><td>Commercial; in every plan</td><td>Picks facts from turns and tools, and adds them when a conversation starts or after compaction. A changed fact closes the old row. In a controlled test on 24 facts: 0 of 24 blocks held an old value, against 23 of 24 for an append-only store; 38 of 38 "what was true then" answers.</td><td>A single "as of" query yet. Team memory apart from personal memory.</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/memory">Claude Code memory</a></td><td>Local files: CLAUDE.md you write, and auto memory notes under <code>~/.claude/projects</code> with a MEMORY.md index loaded each session</td><td>Claude Code</td><td>Part of the client</td><td>Instructions you write, plus notes Claude writes as it works.</td><td>Stays on one machine. Codex does not read the auto memory notes.</td></tr>
+    <tr><td><a href="https://developers.openai.com/codex/memories">Codex memories</a></td><td>Local files under <code>~/.codex/memories/</code></td><td>Codex</td><td>Part of the client</td><td>Summaries and entries from earlier chats. Off by default.</td><td>OpenAI's page says to keep required team guidance in AGENTS.md and treat memories as a recall layer. Stays on one machine.</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Anthropic memory tool</a></td><td>Your application: Claude asks for file operations under <code>/memories</code>, and your code runs them against storage you pick</td><td>Apps built on the Claude API</td><td>Part of the API</td><td>A building block for your own agent's memory.</td><td>You write and host the storage. Not a feature of Claude Code or Codex.</td></tr>
+    <tr><td><a href="https://github.com/mem0ai/mem0">mem0</a> and <a href="https://mem0.ai/openmemory">OpenMemory</a></td><td>A library, a self-hosted server, or mem0's cloud</td><td>OpenMemory: Cursor, VS Code, Claude and MCP clients</td><td>Apache 2.0; cloud is commercial</td><td>Captures coding preferences and patterns as you work and adds the ones that match the current project.</td><td>Tool-call policy and output folding are not documented.</td></tr>
+    <tr><td><a href="https://github.com/getzep/graphiti">Graphiti</a> and Zep</td><td>Graphiti in your own graph database; Zep as a managed service</td><td>Any MCP client, through its MCP server</td><td>Graphiti Apache 2.0; Zep commercial</td><td>A graph of facts over time. A changed fact is marked invalid, not deleted.</td><td>Needs an LLM and a graph database. A coding-agent plugin is not documented.</td></tr>
+    <tr><td><a href="https://supermemory.ai/docs/integrations/claude-code">supermemory</a></td><td>Cloud, or self-hosted</td><td>Claude Code, Codex, Cursor, OpenCode and others, by plugin or MCP</td><td><a href="https://github.com/supermemoryai/supermemory">MIT</a></td><td>Hooks save conversations and important tool use. Extracts facts, handles changes and contradictions, and keeps team memory apart from personal memory.</td><td>Tool-call policy and output folding are not documented.</td></tr>
+    <tr><td><a href="https://github.com/thedotmack/claude-mem">claude-mem</a></td><td>Hooks and a local worker with SQLite and Chroma; a hosted tier</td><td>Built for Claude Code; installers for OpenCode, Antigravity and others</td><td>Apache 2.0</td><td>Saves observations from each session, compresses them, and searches them through MCP tools.</td><td>Tool-call policy and output folding are not documented.</td></tr>
+    <tr><td><a href="https://github.com/basicmachines-co/basic-memory">Basic Memory</a></td><td>Markdown files and a local SQLite index; a hosted version</td><td>Claude, Codex, Cursor, ChatGPT and MCP clients</td><td>AGPL 3.0</td><td>Notes you and the agent both read and write, with search and links between them.</td><td>Tool-call policy and output folding are not documented.</td></tr>
+    <tr><td><a href="https://docs.letta.com/letta-code/memory">Letta Code</a></td><td>Its own agent: a CLI, a desktop app, the browser</td><td>Letta Code agents</td><td>Apache 2.0</td><td>A git-backed memory file system. Agents rewrite their own memory and skills over time.</td><td>A separate agent, not a layer for Claude Code or Codex.</td></tr>
+    <tr><td><a href="https://github.com/topoteretes/cognee">Cognee</a></td><td>Local, self-hosted, or Cognee Cloud</td><td>Claude Code and Codex, through plugins; MCP clients</td><td>Apache 2.0; the cloud is commercial</td><td>Turns documents, code and conversations into a knowledge graph the agent searches. Runs locally on small models with no API key.</td><td>Tool-call policy and output folding are not documented.</td></tr>
+    <tr><td><a href="https://github.com/headroomlabs-ai/headroom">Headroom</a> memory</td><td>Your machine, as part of Headroom</td><td>Claude, Codex, Gemini and Grok</td><td>Apache 2.0</td><td>One shared memory store across agents, with automatic dedup. <code>headroom learn</code> writes corrections into CLAUDE.md or AGENTS.md.</td><td>A store shared across machines is not documented.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="memory-differs">Where Context Mode differs</h3>
+<ul>
+  <li><b>Added on the request path.</b> No plugin, hook or MCP server on each machine. The gateway adds memory when a conversation starts or after compaction.</li>
+  <li><b>One store per account, on every machine.</b> Every connected app shares it. Headroom also shares one store across agents, on the machine that runs it.</li>
+  <li><b>Old facts are closed, not deleted.</b> A replaced fact stays as history. Graphiti does this too.</li>
+  <li><b>Measured against the alternatives.</b> In a controlled test on 24 facts with the gateway's own code, closing old rows kept old values out of 24 of 24 memory blocks, where an append-only store let them into 23; an overwriting store could not answer 38 "what was true then" questions. <a href="/docs-cn/context-mode/docs/memory#evaluation">Memory</a> gives the live check, cost included.</li>
+</ul>
+<h3 id="memory-stronger">When to pick another tool</h3>
+<p>Choose Claude Code memory or Codex memories instead when you use one client on one machine, and Graphiti, mem0 or supermemory when you need self-hosting, team memory or an API for your own apps.</p>
+</section>
+
+<section class="cat" id="observability">
+<h2>Observability and team analytics</h2>
+<p>These tools record what coding agents do. Tracing tools record it through hooks or OpenTelemetry. Engineering analytics join it to git and tickets.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Tool</th><th>Runs where</th><th>Agents named</th><th>License</th><th>What it does</th><th>What it does not do</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/how-saving-works"><b>Context Mode</b></a></td><td>The request path; one record for every app</td><td>Claude Code, Codex, OpenCode, Pi and their desktop apps</td><td>Commercial; Analytics is in every plan</td><td>Tokens, cost and saving for each request, read from the whole request: system prompt, tool schemas, CLAUDE.md, skills and tool output. Every Protect block.</td><td>Evals, datasets or prompt management. Read git or tickets. On Codex, part of the saving is not counted yet.</td></tr>
+    <tr><td><a href="https://langfuse.com/coding-agents">Langfuse</a></td><td>Cloud or self-hosted. Hooks or OpenTelemetry on each machine, or behind an LLM gateway.</td><td>Claude Code, Codex, Copilot, Cursor, Kiro, OpenCode, Augment Code, VS Code</td><td>MIT, except its <code>ee</code> folders. Now part of ClickHouse.</td><td>Traces, evals, prompt management, cost per person or repo.</td><td>Hook tracing does not change requests. Its guide says to treat it "as telemetry, not enforcement", and that its hooks cannot read what CLAUDE.md, skills or auto-loaded context added to the prompt.</td></tr>
+    <tr><td><a href="https://docs.langchain.com/langsmith/trace-claude-code">LangSmith</a></td><td>Cloud, hybrid or self-hosted. A Claude Code plugin on each machine.</td><td>Claude Code</td><td>Commercial</td><td>Traces of messages, tool calls, compaction and subagents. Redacts secrets on your machine before upload. Evals.</td><td>System prompts are not traced. Does not change requests.</td></tr>
+    <tr><td><a href="https://arize.com/docs/phoenix/integrations/coding-agents/claude-code">Arize Phoenix</a></td><td>Self-hosted or cloud. A Claude Code plugin with hooks; OpenTelemetry.</td><td>Claude Code, Claude Agent SDK</td><td>Elastic License 2.0</td><td>Traces, evals, datasets, experiments, a prompt playground.</td><td>Does not proxy requests.</td></tr>
+    <tr><td><a href="https://www.braintrust.dev/docs/integrations/sdk-integrations/claude-code">Braintrust</a></td><td>Cloud, or hybrid with your own data plane. A gateway in public preview.</td><td>Claude Code</td><td>Commercial; its proxy code is open source</td><td>Logs, evals, playgrounds. The gateway caches, logs and fails over.</td><td>Changing tool output or checking tool calls is not documented.</td></tr>
+    <tr><td><a href="https://docs.datadoghq.com/ai_agents_console/">Datadog Agent Console</a></td><td>Datadog's cloud, from Claude Code's OpenTelemetry or the Anthropic usage integration</td><td>Claude Code, Cursor, GitHub Copilot</td><td>Commercial; in Preview</td><td>Spend, sessions, time to merge. Finds problems such as retry loops and reading the same file again, each with a monthly cost and a suggested fix.</td><td>Blocking or changing agent requests is not documented.</td></tr>
+    <tr><td><a href="https://jellyfish.co/platform/ai-impact/">Jellyfish AI Impact</a></td><td>SaaS</td><td>Copilot, Cursor, Claude Code, Amazon Q, Gemini Code Assist, Windsurf, CodeRabbit, Devin, Jules</td><td>Commercial</td><td>Adoption, spend and delivery for each tool and team, from git and planning tools.</td><td>Request content is not among its documented sources.</td></tr>
+    <tr><td><a href="https://linearb.helpdocs.io/article/p4lfzfnu0w-ai-tools-integrations">LinearB</a></td><td>SaaS</td><td>Copilot, Cursor, Claude Code, Amazon Q Developer, Amazon Kiro</td><td>Commercial</td><td>Adoption, acceptance and tokens, next to cycle time and change failure rate.</td><td>Request content is not among its documented sources.</td></tr>
+    <tr><td><a href="https://getdx.com/ai-measurement/">DX</a></td><td>SaaS</td><td>Claude Code, Cursor, GitHub Copilot</td><td>Commercial</td><td>A framework for use, impact and cost. Share of AI code by commit, PR and repo. Unused licenses.</td><td>Request content is not among its documented sources.</td></tr>
+    <tr><td><a href="https://www.swarmia.com/product/ai-impact/">Swarmia</a></td><td>SaaS</td><td>Claude Code, GitHub Copilot, Cursor, Codex, CodeRabbit</td><td>Commercial</td><td>Cost for each PR and initiative, cycle time, review agents.</td><td>Self-hosting is not documented.</td></tr>
+    <tr><td><a href="https://www.faros.ai/">Faros AI</a></td><td>SaaS</td><td>Not documented on its public pages</td><td>Commercial</td><td>Links AI coding spend to shipped work, and covers model routing and governance.</td><td>Its docs need a login; details are not documented publicly.</td></tr>
+    <tr><td><a href="https://github.com/ccusage/ccusage">ccusage</a></td><td>A CLI on your machine, reading local session files</td><td>Claude Code, Codex, OpenCode, Amp, Droid and others</td><td>MIT</td><td>Daily, monthly and per-session token use and cost from local data.</td><td>Reads one machine. Does not change requests.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="observability-differs">Where Context Mode differs</h3>
+<ul>
+  <li><b>It sees the whole request.</b> The gateway reads what the model reads: system prompt, tool schemas, CLAUDE.md, skills and tool output. Langfuse's guide says its hooks cannot read what CLAUDE.md, skills or auto-loaded context added.</li>
+  <li><b>It changes the request, then records the change.</b> Tracers and dashboards record. Datadog finds waste and suggests a fix. Context Mode removes some of that waste on the request path and shows tokens, cost and saving for each request.</li>
+  <li><b>One record for every app.</b> Requests from all 7 connected apps go to the same account.</li>
+</ul>
+<h3 id="observability-stronger">When to pick another tool</h3>
+<p>Choose Langfuse, LangSmith, Phoenix or Braintrust instead when you need evals and prompt management, and Jellyfish, LinearB, DX, Swarmia or Faros AI when you want AI use joined to git and tickets.</p>
+</section>
+
+<section class="cat" id="native">
+<h2>Native client features</h2>
+<p>Claude Code, Codex and Cursor ship their own tools for context, safety, memory and resume. They are free, first-party and improve with each release.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Tool</th><th>Runs where</th><th>Agents</th><th>License</th><th>What it does</th><th>What it does not do</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs"><b>Context Mode</b></a></td><td>The gateway, outside the client</td><td>Claude Code, Codex, OpenCode, Pi and their desktop apps; Claude Code and Codex checked on 28 gateway mechanisms</td><td>Commercial; every plan has every feature</td><td>One archive, memory store, skill catalog, Instructions and Active Context for every connected app, and one Protect policy for Claude Code and Codex, on every machine.</td><td>Ask a person before a call runs. Work without a third party on the request path.</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/costs">Claude Code</a></td><td>The client, on your machine</td><td>Claude Code</td><td>Commercial</td><td>Prompt caching, auto-compaction, <a href="https://code.claude.com/docs/en/mcp">MCP tool search</a>, a cap on MCP output, <a href="https://code.claude.com/docs/en/permissions">permissions and hooks</a>, managed settings, <code>--resume</code> and <code>--continue</code>, skills, <a href="https://code.claude.com/docs/en/analytics">analytics</a>.</td><td>The local session file keeps the full transcript; the client gives the model no search over it. Local sessions and memory stay on one machine; sessions run in Claude Code on the web can move to the terminal with <a href="https://code.claude.com/docs/en/claude-code-on-the-web"><code>--teleport</code></a>. Claude Code only.</td></tr>
+    <tr><td><a href="https://learn.chatgpt.com/docs/config-file/config-reference">Codex</a></td><td>The client, on your machine</td><td>Codex</td><td>Apache 2.0</td><td><a href="https://developers.openai.com/codex/cli/slash-commands.md">Compaction and <code>resume</code></a>, automatic compaction, a limit on tool output tokens, memories, sandbox and approvals, admin policy in requirements.toml, skills, the <a href="https://learn.chatgpt.com/docs/config-file/config-reference">unified <code>exec</code> tool</a> that runs commands, and a code mode that is off by default.</td><td>The local session file keeps the history; searching it from the model is not documented. Codex only.</td></tr>
+    <tr><td><a href="https://cursor.com/docs/agent/security/run-modes">Cursor</a></td><td>The editor, on your machine</td><td>Cursor</td><td>Commercial</td><td>Run modes and a sandbox, <a href="https://cursor.com/docs/context/rules">rules</a> with required team rules, <a href="https://cursor.com/docs/account/teams/analytics">team analytics</a> and an Admin API.</td><td>Cursor only.</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">Anthropic context management</a></td><td>The Claude API</td><td>Apps built on the API</td><td>Part of the API</td><td>Server-side compaction, clearing old tool results and thinking, a memory tool.</td><td>For people who build their own agent. Anthropic's docs say clearing tool results costs cache writes.</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling">Anthropic tool search and programmatic tool calling</a></td><td>The Claude API</td><td>Apps built on the API; Claude Code uses tool search</td><td>Part of the API</td><td>Tools load only when needed. Code runs in a container, so intermediate results stay out of the context.</td><td>The app builder has to wire them in.</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching</a> (Anthropic, <a href="https://developers.openai.com/api/docs/guides/prompt-caching">OpenAI</a>)</td><td>The provider</td><td>All clients</td><td>Part of the API</td><td>Prices repeated input far lower than new input.</td><td>Does not shrink what a request carries.</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/output-styles">Claude Code output styles</a></td><td>The client: Markdown files for the user, the project or managed settings</td><td>Claude Code</td><td>Part of the client</td><td>Changes how Claude Code responds. Built-in styles: Default, Proactive, Concise, Explanatory and Learning, or your own.</td><td>Claude Code only.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="native-differs">Where Context Mode differs</h3>
+<ul>
+  <li><b>Across clients and machines.</b> One archive, one memory store, one skill catalog, one set of instructions and one Active Context for every connected app, and one Protect policy for Claude Code and Codex, on every machine.</li>
+  <li><b>Folded output is archived.</b> Tool output the gateway folds, and old turns it moves out under <a href="/docs-cn/context-mode/docs/active-context">Active Context</a>, are archived and can be read back byte for byte, images aside, except secrets and e-mail addresses, which are masked before storage. The gateway keeps each thread under the client's own compaction point.</li>
+  <li><b>Protect runs outside the client.</b> On each machine it depends on one config change, which the CLI writes. A machine without it is outside Protect.</li>
+  <li><b>Code Mode off the machine.</b> Anthropic's programmatic tool calling needs an app you build. The gateway gives the pattern to Claude Code. Codex's own <a href="https://learn.chatgpt.com/docs/config-file/config-reference"><code>exec</code> tool</a> runs on your machine; for Codex, the gateway runs the script off the machine in a Worker isolate.</li>
+  <li><b>One set of instructions for every connected app.</b> Claude Code output styles cover Claude Code. You set <a href="/docs-cn/context-mode/docs/instructions">Instructions</a> once and they reach all 7 apps.</li>
+</ul>
+<h3 id="native-stronger">When to pick another tool</h3>
+<p>Choose the built-in features alone when you use one client, want no third party on the request path, or need an ask step before a call runs.</p>
+</section>
+
+<section class="cat" id="sessions">
+<h2>Session history and resume</h2>
+<p>These tools keep what an agent did in a session, so you can search it or pick it up again.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Tool</th><th>Runs where</th><th>Agents named</th><th>License</th><th>What it does</th><th>What it does not do</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/session-resume"><b>Context Mode</b></a></td><td>The gateway keeps one copy of each conversation</td><td>Claude Code and Codex</td><td>Commercial</td><td>One command rebuilds a conversation as a native Claude Code or Codex session on any machine. <a href="/docs-cn/context-mode/docs/search">Search</a> finds prompts, commands and archived tool output.</td><td>Bring back every tool output: resume returns message text, tool names and a summary. Share sessions with a team.</td></tr>
+    <tr><td><a href="https://github.com/specstoryai/getspecstory">SpecStory</a></td><td>Your machine, saving to <code>.specstory/history/</code>; SpecStory Cloud with a login</td><td>Claude Code, Codex CLI, Cursor, Copilot, Gemini CLI, Antigravity, OpenCode and others</td><td>CLI open source (Apache 2.0 repository); the cloud is commercial</td><td>Saves every session locally. With SpecStory Cloud it searches and shares sessions, and resumes them across agents, computers and team members. The cloud also has analytics.</td><td>Changing requests and tool-call policy are not documented.</td></tr>
+    <tr><td><a href="https://github.com/entireio/cli">Entire</a></td><td>A CLI and git hooks; checkpoints are git refs in your repository</td><td>Claude Code, Codex, Cursor, Antigravity, Pi and more</td><td>MIT</td><td>Saves each agent session with the commit it made. <code>entire session resume</code> picks up a stopped session by branch, and checkpoints can be searched.</td><td>Changing requests and tool-call policy are not documented.</td></tr>
+    <tr><td><a href="https://github.com/Dicklesworthstone/coding_agent_session_search">cass</a></td><td>A TUI and CLI on your machine; syncs other machines over SSH</td><td>Codex, Claude Code, Gemini CLI, Cursor, OpenCode, Aider and many more</td><td>MIT with an OpenAI and Anthropic rider</td><td>One index over local session history from many agents, with resume commands.</td><td>Changing requests is not documented.</td></tr>
+    <tr><td><a href="https://github.com/jhlee0409/claude-code-history-viewer">Claude Code History Viewer</a></td><td>A desktop app or a headless server, offline</td><td>Claude Code, Codex CLI, Gemini CLI, Cursor, Cline, OpenCode and others</td><td>MIT</td><td>Browses, searches and analyzes local conversation history.</td><td>Reads history; resume and request changes are not documented.</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/claude-code-on-the-web">Claude Code on the web</a></td><td>Anthropic's cloud</td><td>Claude Code</td><td>Commercial; on Pro, Max and Team plans, and some Enterprise seats</td><td>Runs sessions in the cloud and moves them to and from the terminal with <code>--cloud</code> and <code>--teleport</code>.</td><td>Claude Code only.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="sessions-differs">Where Context Mode differs</h3>
+<ul>
+  <li><b>One copy, resume in Claude Code or Codex.</b> The gateway keeps one copy of each conversation that goes through it. One command rebuilds it as a native Claude Code or Codex session on any machine. See <a href="/docs-cn/context-mode/docs/session-resume">Session resume</a>.</li>
+  <li><b>Search covers the archive.</b> <a href="/docs-cn/context-mode/docs/search">Search</a> finds prompts, commands and archived tool output, and the agent reads that output back byte for byte, images aside, except secrets and e-mail addresses, which are masked before storage.</li>
+  <li><b>Nothing to sync.</b> The copy is made on the request path, so no local folder, git ref or SSH sync is needed.</li>
+</ul>
+<h3 id="sessions-stronger">When to pick another tool</h3>
+<p>Choose built-in resume, SpecStory, Entire or cass instead when you need every tool output of a session back, sessions tied to commits, or agents beyond Claude Code and Codex.</p>
+</section>
+
+<section class="cat" id="skills">
+<h2>Skills and rules</h2>
+<p>Two different things get called rules. A rules file is text the model reads. A permission is a check that runs before the tool call. The model can ignore text. It cannot skip a check.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Tool</th><th>Where it lives</th><th>Agents</th><th>License</th><th>Enforced or advisory</th><th>Team-wide</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><a href="/docs-cn/context-mode/docs/skills"><b>Context Mode Skills</b></a></td><td>The gateway; imported from any GitHub repository with SKILL.md files</td><td>Claude Code, Codex, OpenCode, Pi and their desktop apps</td><td>Commercial; in every plan</td><td>The gateway picks at most one skill a turn, after a second check, and names it in the reply. Policy is enforced by Protect, not by a rules file.</td><td>One catalog per account, on every machine. No team roles yet.</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/skills">Claude Code skills</a> and <a href="https://code.claude.com/docs/en/plugins/org">plugins</a></td><td>SKILL.md on the local disk: personal, project, plugin, or the managed settings folder</td><td>Claude Code</td><td>Part of the client</td><td>Guidance. The model loads a skill when its description fits.</td><td>Yes. Managed settings deploy skills and require or restrict plugin marketplaces.</td></tr>
+    <tr><td><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex AGENTS.md</a> and <a href="https://learn.chatgpt.com/docs/build-skills">skills</a></td><td>AGENTS.md in <code>~/.codex</code> and each folder from the git root down; skills in <code>.agents/skills</code> and <code>/etc/codex/skills</code></td><td>Codex</td><td>Part of the client</td><td>AGENTS.md files are joined into the prompt, 32 KiB by default.</td><td>An admin skills folder, and plugins for rollout across an org.</td></tr>
+    <tr><td><a href="https://cursor.com/docs/context/rules">Cursor rules</a></td><td><code>.cursor/rules</code> in git, user rules, team rules in the dashboard, AGENTS.md</td><td>Cursor</td><td>Commercial</td><td>Guidance the model reads.</td><td>Team rules can be required for every member.</td></tr>
+    <tr><td><a href="https://docs.cline.bot/features/cline-rules">Cline rules</a></td><td><code>.clinerules</code> and a global folder; also reads <code>.cursorrules</code>, <code>.windsurfrules</code> and AGENTS.md</td><td>Cline in VS Code, JetBrains, a CLI and a desktop app</td><td>Apache 2.0</td><td>Guidance.</td><td>Not documented.</td></tr>
+    <tr><td><a href="https://roocodeinc.github.io/Roo-Code/features/custom-instructions">Roo Code rules</a></td><td><code>.roo/rules</code>, rules for each mode, AGENTS.md</td><td>Roo Code</td><td>Apache 2.0; repository archived on 2026-05-15</td><td>Guidance.</td><td>Not documented.</td></tr>
+    <tr><td><a href="https://docs.continue.dev/customize/deep-dives/rules">Continue rules</a></td><td><code>.continue/rules</code></td><td>Continue</td><td>Apache 2.0; repository no longer actively maintained</td><td>Guidance, added to the system message.</td><td>Not documented.</td></tr>
+    <tr><td><a href="https://agentskills.io">Agent Skills</a></td><td>An open format for skill folders, first developed by Anthropic</td><td>Claude Code, Codex, Gemini CLI, OpenCode and others</td><td>Open standard</td><td>Not applicable.</td><td>Not applicable.</td></tr>
+    <tr><td><a href="https://skills.sh">skills.sh</a></td><td>A directory by Vercel; installs with <code>npx skills add</code></td><td>Claude Code, Cursor, Copilot, Cline, Gemini and others</td><td>Not documented</td><td>Not applicable.</td><td>Not applicable.</td></tr>
+    <tr><td><a href="https://github.com/anthropics/skills">anthropics/skills</a></td><td>A GitHub repository that is also a Claude Code plugin marketplace</td><td>Claude Code</td><td>Apache 2.0; its document skills are source-available</td><td>Not applicable.</td><td>Not applicable.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="skills-differs">Where Context Mode differs</h3>
+<ul>
+  <li><b>Skills live on the gateway, not on disk.</b> One catalog reaches every connected app on every machine that goes through the gateway. You import from any GitHub repository that holds SKILL.md files. See <a href="/docs-cn/context-mode/docs/skills">Skills</a>.</li>
+  <li><b>The gateway picks the skill.</b> It compares your message with each skill's name and description, runs a second check, loads at most one skill a turn, and names it in the reply. In Claude Code and Codex, the model decides from the descriptions.</li>
+  <li><b>Policy is a check, not a rules file.</b> Protect decides on the gateway before Claude Code or Codex runs a call. A line in AGENTS.md or CLAUDE.md is text the model may not follow.</li>
+  <li><b>The cost is stated.</b> The skill list was about 760 tokens in our benchmark accounts. <a href="/docs-cn/context-mode/docs/skills">Skills</a> has the details.</li>
+</ul>
+<h3 id="skills-stronger">When to pick another tool</h3>
+<p>Choose Claude Code managed settings, plugin marketplaces or the Codex admin skills folder instead when you must roll skills out to a whole org today.</p>
+</section>
+
+<h2 id="limits">Limits today</h2>
+<ul>
+  <li><b>Two clients enforced.</b> Protect blocks calls on Claude Code and Codex. It records Pi calls and does not block them.</li>
+  <li><b>Two providers.</b> Anthropic and OpenAI.</li>
+  <li><b>OpenCode and Pi need your own API key.</b> OpenCode uses an Anthropic API key. Pi uses an Anthropic or OpenAI API key; it does not send a Claude subscription through the gateway.</li>
+  <li><b>Hosted on Cloudflare, one account.</b> No on-premises build; on Enterprise, the gateway can run in your own Cloudflare account. No SSO, SCIM or team roles yet; one Protect policy per account.</li>
+  <li><b>Every prompt passes the gateway.</b> Secrets and e-mail addresses are masked before the archive, and the Protect decision log holds no command text.</li>
+  <li><b>Data retention.</b> Stored prompts have no automatic expiry yet, and the console has no delete or export button. Ask us and we delete your account's data; you can export your Protect policy.</li>
+  <li><b>Protect reads the call, not the program.</b> A script file, a compiled program or a payload decoded at run time gets past it. Keep your agent's sandbox on.</li>
+  <li><b>Codex gaps.</b> Part of the saving on Codex is not counted yet. Our paired cost runs are on Claude Code.</li>
+  <li><b>Tool search needs one setting.</b> Behind a gateway, Claude Code turns tool search off unless <code>ENABLE_TOOL_SEARCH=true</code> is set (<a href="https://code.claude.com/docs/en/mcp">Claude Code MCP docs</a>). The Context Mode CLI sets it.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<p>Read on 2026-09-29, except the lists marked 2026-09-30, which we read or read again on that day.</p>
+<ul>
+  <li>Pricing pages, read 2026-09-30: <a href="https://claude.com/pricing">Claude</a>, <a href="https://cursor.com/pricing">Cursor</a>, <a href="https://portkey.ai/pricing">Portkey</a>, <a href="https://www.litellm.ai/enterprise">LiteLLM Enterprise</a>, <a href="https://openrouter.ai/pricing">OpenRouter</a>, <a href="https://www.requesty.ai/pricing">Requesty</a>, <a href="https://developers.cloudflare.com/ai-gateway/reference/pricing/">Cloudflare AI Gateway</a>, <a href="https://www.helicone.ai/pricing">Helicone</a>, <a href="https://konghq.com/pricing">Kong</a>, <a href="https://www.truefoundry.com/pricing">TrueFoundry</a>, <a href="https://mem0.ai/pricing">mem0</a>, <a href="https://supermemory.ai/pricing">supermemory</a>, <a href="https://www.getzep.com/pricing">Zep</a>, <a href="https://www.letta.com/pricing">Letta</a>, <a href="https://langfuse.com/pricing">Langfuse</a>, <a href="https://www.langchain.com/pricing">LangSmith</a>, <a href="https://www.braintrust.dev/pricing">Braintrust</a>, <a href="https://www.swarmia.com/pricing/">Swarmia</a>, <a href="https://linearb.io/pricing">LinearB</a>, <a href="https://snyk.io/plans/">Snyk</a>, <a href="https://www.docker.com/pricing/">Docker</a>. The ChatGPT, Headroom, RTK Pro, Lasso, Zenity, Prompt Security and Lakera pricing pages were not public or could not be fetched.</li>
+  <li>Read again on 2026-09-30: <a href="https://github.com/rtk-ai/rtk">RTK README</a> (18 AI coding tools, <code>rtk recall</code>), <a href="https://pro.rtk-ai.app/pricing">RTK Pro pricing</a> (Dev $6 a month; 7-day trial), <a href="https://www.helicone.ai/blog/joining-mintlify">Helicone joins Mintlify</a>, <a href="https://learn.chatgpt.com/docs/config-file/config-reference">Codex config reference</a> (unified <code>exec</code> tool, code mode)</li>
+  <li>Command guards, read 2026-09-30: <a href="https://github.com/kenryu42/cc-safety-net">CC Safety Net</a>, <a href="https://github.com/Dicklesworthstone/destructive_command_guard">dcg</a></li>
+  <li>Read on 2026-09-30: <a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">LiteLLM tool permission</a>, <a href="https://portkey.ai/docs/product/mcp-gateway/guardrails">Portkey MCP guardrails</a>, <a href="https://portkey.ai/docs/product/guardrails/list-of-guardrail-checks">Portkey guardrail checks</a>, <a href="https://agentgateway.dev/docs/standalone/latest/integrations/llm/clients/claude-code/">agentgateway clients</a>, <a href="https://openrouter.ai/docs/features/message-transforms">OpenRouter context compression</a>, <a href="https://docs.requesty.ai/">Requesty</a>, <a href="https://www.truefoundry.com/ai-gateway">TrueFoundry AI Gateway</a>, <a href="https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities">Azure API Management AI gateway</a>, <a href="https://aigateway.envoyproxy.io/">Agent Router</a>, <a href="https://github.com/envoyproxy/ai-gateway">Agent Router on GitHub</a>, <a href="https://github.com/headroomlabs-ai/headroom">Headroom</a>, <a href="https://github.com/firecrawl/firecrawl">Firecrawl</a>, <a href="https://github.com/exa-labs/exa-mcp-server">Exa MCP</a>, <a href="https://github.com/tavily-ai/tavily-mcp">Tavily MCP</a>, <a href="https://github.com/jina-ai/reader">Jina Reader</a>, <a href="https://github.com/upstash/context7">Context7</a>, <a href="https://blog.cloudflare.com/code-mode/">Cloudflare's Code Mode</a>, <a href="https://github.com/daytonaio/daytona">Daytona on GitHub</a>, <a href="https://github.com/topoteretes/cognee">Cognee</a>, <a href="https://github.com/specstoryai/getspecstory">SpecStory</a>, <a href="https://docs.specstory.com/integrations/claude-code">SpecStory docs</a>, <a href="https://github.com/entireio/cli">Entire CLI</a>, <a href="https://entire.io/blog/hello-entire-world/">Entire launch post</a>, <a href="https://github.com/Dicklesworthstone/coding_agent_session_search">cass</a>, <a href="https://github.com/jhlee0409/claude-code-history-viewer">Claude Code History Viewer</a>, <a href="https://github.com/ccusage/ccusage">ccusage</a>, <a href="https://langfuse.com/blog/joining-clickhouse">Langfuse joins ClickHouse</a>, <a href="https://langfuse.com/resources/engineering/coding-agent-tracing">Langfuse coding agent tracing</a>, <a href="https://code.claude.com/docs/en/mcp">Claude Code MCP</a>, <a href="https://code.claude.com/docs/en/claude-code-on-the-web">Claude Code on the web</a>, <a href="https://code.claude.com/docs/en/output-styles">Claude Code output styles</a>, <a href="https://code.claude.com/docs/en/claude-apps-gateway">Claude apps gateway</a>, and our own page <a href="/docs-cn/context-mode/context-saving">Context Mode Engine</a></li>
+  <li>LLM gateways: <a href="https://github.com/BerriAI/litellm">LiteLLM on GitHub</a>, <a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">LiteLLM tool permission</a>, <a href="https://docs.litellm.ai/docs/tutorials/claude_code_plugin_marketplace">LiteLLM plugin marketplace</a>, <a href="https://docs.litellm.ai/docs/proxy/reliability">LiteLLM fallbacks</a>, <a href="https://portkey.ai/docs/integrations/libraries/claude-code">Portkey Claude Code</a>, <a href="https://portkey.ai/docs/integrations/libraries/codex">Portkey Codex</a>, <a href="https://portkey.ai/docs/product/guardrails">Portkey guardrails</a>, <a href="https://github.com/Portkey-AI/gateway">Portkey gateway on GitHub</a>, <a href="https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-portkey-to-secure-ai-agents">Palo Alto Networks and Portkey</a>, <a href="https://github.com/Helicone/helicone">Helicone on GitHub</a>, <a href="https://www.helicone.ai/blog/joining-mintlify">Helicone joins Mintlify</a>, <a href="https://docs.helicone.ai/integrations/anthropic/claude-code">Helicone Claude Code</a>, <a href="https://docs.helicone.ai/features/sessions">Helicone sessions</a>, <a href="https://openrouter.ai/docs/guides/guides/claude-code-integration">OpenRouter Claude Code</a>, <a href="https://openrouter.ai/docs/features/message-transforms">OpenRouter transforms</a>, <a href="https://developers.cloudflare.com/ai-gateway/">Cloudflare AI Gateway</a>, <a href="https://developers.cloudflare.com/ai-gateway/features/guardrails/">Cloudflare guardrails</a>, <a href="https://developer.konghq.com/ai-gateway/">Kong AI Gateway</a>, <a href="https://developer.konghq.com/ai-gateway/ai-clis/">Kong AI CLIs</a>, <a href="https://developer.konghq.com/plugins/ai-prompt-compressor/">Kong prompt compressor</a>, <a href="https://vercel.com/docs/ai-gateway">Vercel AI Gateway</a>, <a href="https://vercel.com/docs/ai-gateway/coding-agents">Vercel coding agents</a>, <a href="https://code.claude.com/docs/en/claude-apps-gateway">Claude apps gateway</a>, <a href="https://code.claude.com/docs/en/llm-gateway">Claude Code LLM gateway</a>, <a href="https://github.com/maximhq/bifrost">Bifrost on GitHub</a>, <a href="https://docs.getbifrost.ai/cli-agents/overview">Bifrost CLI agents</a>, <a href="https://docs.getbifrost.ai/edge/overview">Bifrost Edge</a>, <a href="https://github.com/agentgateway/agentgateway">agentgateway</a>, <a href="https://github.com/musistudio/claude-code-router">claude-code-router</a>, <a href="https://github.com/tensorzero/tensorzero">TensorZero</a></li>
+  <li>Token and context optimizers: <a href="https://github.com/rtk-ai/rtk">RTK</a>, <a href="https://www.rtk-ai.app/">RTK site</a>, <a href="https://pro.rtk-ai.app/">RTK Pro</a>, <a href="https://github.com/headroomlabs-ai/headroom">Headroom</a>, <a href="https://github.com/JuliusBrussee/caveman">Caveman</a>, <a href="https://github.com/Compresr-ai/Context-Gateway">Compresr Context Gateway</a>, <a href="https://github.com/microsoft/LLMLingua">LLMLingua</a>, <a href="https://www.augmentcode.com/context-engine">Augment Context Engine</a>, <a href="https://docs.augmentcode.com/context-services/mcp/overview">Augment MCP</a>, <a href="https://github.com/zilliztech/claude-context">Claude Context</a>, <a href="https://github.com/oraios/serena">Serena</a>, <a href="https://github.com/yamadashy/repomix">Repomix</a></li>
+  <li>Agent security and MCP gateways: <a href="https://www.zenity.io/use-cases/agent-type/coding-personal-agents">Zenity</a>, <a href="https://www.lasso.security/use-cases/ai-coding-assistants">Lasso</a>, <a href="https://github.com/lasso-security/claude-hooks">Lasso claude-hooks</a>, <a href="https://github.com/lasso-security/mcp-gateway">Lasso mcp-gateway</a>, <a href="https://www.knostic.ai/ai-coding-security-solution-kirin">Knostic Kirin</a>, <a href="https://www.paloaltonetworks.com/prisma/prisma-ai-runtime-security">Prisma AIRS</a>, <a href="https://www.sentinelone.com/press/sentinelone-to-acquire-prompt-security/">SentinelOne and Prompt Security</a>, <a href="https://docs.lakera.ai/docs/quickstart">Lakera Guard</a>, <a href="https://operant.ai">Operant AI</a>, <a href="https://mintmcp.com">MintMCP</a>, <a href="https://obot.ai">Obot</a>, <a href="https://github.com/obot-platform/obot">Obot on GitHub</a>, <a href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/">Docker MCP Gateway</a>, <a href="https://github.com/docker/mcp-gateway">Docker MCP Gateway on GitHub</a>, <a href="https://github.com/snyk/agent-scan">Snyk Agent Scan</a>, <a href="https://github.com/cisco-ai-defense/mcp-scanner">Cisco mcp-scanner</a>, <a href="https://github.com/cisco-ai-defense/defenseclaw">Cisco DefenseClaw</a>, <a href="https://github.com/invariantlabs-ai/invariant-gateway">Invariant Gateway</a></li>
+  <li>Sandboxes: <a href="https://code.claude.com/docs/en/sandboxing">Claude Code sandboxing</a>, <a href="https://github.com/anthropics/sandbox-runtime">sandbox-runtime</a>, <a href="https://code.claude.com/docs/en/devcontainer">Claude Code dev container</a>, <a href="https://developers.openai.com/codex/concepts/sandboxing.md">Codex sandboxing</a>, <a href="https://learn.chatgpt.com/docs/sandboxing">Codex sandboxing (ChatGPT docs)</a>, <a href="https://cursor.com/docs/agent/security/run-modes">Cursor run modes</a>, <a href="https://cursor.com/docs/agent/security">Cursor security</a>, <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a>, <a href="https://docs.docker.com/ai/sandboxes/security/">Docker Sandboxes security</a>, <a href="https://github.com/e2b-dev/E2B">E2B</a>, <a href="https://www.daytona.io/docs/en/">Daytona</a>, <a href="https://github.com/daytonaio/daytona">Daytona on GitHub</a>, <a href="https://modal.com/docs/guide/sandboxes">Modal Sandboxes</a>, <a href="https://modal.com/docs/guide/sandbox-networking">Modal networking</a></li>
+  <li>Memory layers: <a href="https://code.claude.com/docs/en/memory">Claude Code memory</a>, <a href="https://developers.openai.com/codex/memories">Codex memories</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Anthropic memory tool</a>, <a href="https://github.com/mem0ai/mem0">mem0</a>, <a href="https://mem0.ai/openmemory">OpenMemory</a>, <a href="https://github.com/getzep/graphiti">Graphiti</a>, <a href="https://supermemory.ai/docs/integrations/claude-code">supermemory Claude Code</a>, <a href="https://github.com/supermemoryai/supermemory">supermemory on GitHub</a>, <a href="https://github.com/thedotmack/claude-mem">claude-mem</a>, <a href="https://github.com/basicmachines-co/basic-memory">Basic Memory</a>, <a href="https://docs.letta.com/letta-code/memory">Letta Code memory</a>, <a href="https://github.com/letta-ai/letta-code">Letta Code on GitHub</a></li>
+  <li>Observability and team analytics: <a href="https://langfuse.com/docs">Langfuse docs</a>, <a href="https://github.com/langfuse/langfuse">Langfuse on GitHub</a>, <a href="https://langfuse.com/integrations/other/claude-code">Langfuse Claude Code</a>, <a href="https://langfuse.com/coding-agents">Langfuse coding agents</a>, <a href="https://langfuse.com/resources/engineering/coding-agent-tracing">Langfuse coding agent tracing</a>, <a href="https://docs.langchain.com/langsmith/trace-claude-code">LangSmith Claude Code</a>, <a href="https://github.com/Arize-ai/phoenix">Phoenix on GitHub</a>, <a href="https://arize.com/docs/phoenix/integrations/coding-agents/claude-code">Phoenix Claude Code</a>, <a href="https://www.braintrust.dev/docs/integrations/sdk-integrations/claude-code">Braintrust Claude Code</a>, <a href="https://www.braintrust.dev/docs/deploy/gateway">Braintrust Gateway</a>, <a href="https://docs.datadoghq.com/ai_agents_console/">Datadog Agent Console</a>, <a href="https://docs.datadoghq.com/llm_observability/">Datadog LLM Observability</a>, <a href="https://jellyfish.co/platform/ai-impact/">Jellyfish</a>, <a href="https://linearb.helpdocs.io/article/p4lfzfnu0w-ai-tools-integrations">LinearB</a>, <a href="https://getdx.com/ai-measurement/">DX</a>, <a href="https://www.swarmia.com/product/ai-impact/">Swarmia</a>, <a href="https://www.faros.ai/">Faros AI</a></li>
+  <li>Native client features: <a href="https://code.claude.com/docs/en/costs">Claude Code costs</a>, <a href="https://code.claude.com/docs/en/mcp">Claude Code MCP</a>, <a href="https://code.claude.com/docs/en/permissions">Claude Code permissions</a>, <a href="https://code.claude.com/docs/en/hooks">Claude Code hooks</a>, <a href="https://code.claude.com/docs/en/common-workflows.md">Claude Code workflows</a>, <a href="https://code.claude.com/docs/en/analytics">Claude Code analytics</a>, <a href="https://code.claude.com/docs/en/monitoring-usage">Claude Code OpenTelemetry</a>, <a href="https://developers.openai.com/codex/config-reference">Codex config reference</a>, <a href="https://developers.openai.com/codex/cli/slash-commands.md">Codex slash commands</a>, <a href="https://cursor.com/docs/account/teams/analytics">Cursor analytics</a>, <a href="https://cursor.com/docs/account/teams/admin-api">Cursor Admin API</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">Anthropic context editing</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/compaction">Anthropic compaction</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool">Anthropic tool search</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling">Anthropic programmatic tool calling</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Anthropic prompt caching</a>, <a href="https://developers.openai.com/api/docs/guides/prompt-caching">OpenAI prompt caching</a></li>
+  <li>Skills and rules: <a href="https://code.claude.com/docs/en/skills">Claude Code skills</a>, <a href="https://code.claude.com/docs/en/plugin-marketplaces">Claude Code marketplaces</a>, <a href="https://code.claude.com/docs/en/plugins/org">Claude Code plugins for an org</a>, <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex AGENTS.md</a>, <a href="https://learn.chatgpt.com/docs/build-skills">Codex skills</a>, <a href="https://cursor.com/docs/context/rules">Cursor rules</a>, <a href="https://docs.cline.bot/features/cline-rules">Cline rules</a>, <a href="https://roocodeinc.github.io/Roo-Code/features/custom-instructions">Roo Code rules</a>, <a href="https://github.com/RooCodeInc/Roo-Code">Roo Code on GitHub</a>, <a href="https://docs.continue.dev/customize/deep-dives/rules">Continue rules</a>, <a href="https://github.com/continuedev/continue">Continue on GitHub</a>, <a href="https://agentskills.io">Agent Skills</a>, <a href="https://skills.sh">skills.sh</a>, <a href="https://github.com/anthropics/skills">anthropics/skills</a></li>
+</ul>
+<p>Something here out of date? Tell us and we fix it.</p>
+
+<div class="next">
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">Connect your agent</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs">What it is</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/benchmarks">See the benchmarks</a>
+</div>
+<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/benchmarks"><span>Previous</span><b>Benchmarks</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/engine"><span>Next</span><b>Why the Engine</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#summary">Summary</a><a href="#products">Two products</a><a href="#context-mode">Context Mode in the same terms</a><a href="#map">Market map</a><a href="#questions">Four questions for each tool</a><a href="#limits">Limits today</a><a href="#sources">Sources</a></aside></main>
+<footer>
+  <div class="wrap x-foot-grid">
+    <div class="x-foot-brand">
+      <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+      <p>编码智能体与模型之间的控制面。</p>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">产品</p>
+      <a href="/docs-cn/context-mode/">Context Mode</a>
+      <a href="/docs-cn/context-mode/engine">Engine</a>
+      <a href="/docs-cn/context-mode/open-source/stats">开源数据</a>
+      <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+      <a href="/docs-cn/context-mode/recall">召回</a>
+      <a href="/docs-cn/context-mode/protect">保护</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">资源</p>
+      <a href="/docs-cn/context-mode/docs">文档</a>
+      <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+      <a href="/docs-cn/context-mode/docs/ci">无头 CI</a>
+      <a href="/docs-cn/context-mode/pricing">定价</a>
+      <a href="/docs-cn/context-mode/blog">博客</a>
+      <a href="https://status.contextmode.ai">状态</a>
+      <a href="/docs-cn/context-mode/brand">品牌</a>
+      <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+    </div>
+    <div class="x-foot-col footer-bench">
+      <p class="x-foot-h">基准测试</p>
+      <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+      <a href="/docs-cn/context-mode/benchmarks/vs-induction">对比 Induction</a>
+      <a href="/docs-cn/context-mode/try">试用</a>
+      <a href="https://github.com/contextmode/ci-agent-bench/generate">复现</a>
+    </div>
+    <div class="x-foot-col footer-guides">
+      <p class="x-foot-h">指南</p>
+      <a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a>
+      <a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">什么是编码智能体网关？</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">公司</p>
+      <a href="/docs-cn/context-mode/about">关于</a>
+      <a href="/docs-cn/context-mode/contact">联系</a>
+      <a href="/docs-cn/context-mode/privacy">隐私</a>
+      <a href="/docs-cn/context-mode/security">安全</a>
+      <a href="/docs-cn/context-mode/partners">合作伙伴</a>
+      <a href="https://console.contextmode.ai/app">控制台</a>
+      <a href="https://github.com/mksglu/context-mode">GitHub</a>
+      <a href="mailto:sales@context-mode.com">联系销售</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="x-foot-base">
+    <span>© 2026 MKSF LTD <a class="x-foot-status" href="https://status.contextmode.ai"><i></i><span>状态</span></a></span>
+    <span class="footer-addr">MKSF LTD · Suite 8805 5 Brayford Square · London E1 0SG · United Kingdom</span>
+  </div></div>
+</footer>
+<script>
+(()=>{const ls=[...document.querySelectorAll('.doc-toc a')];if(!ls.length)return;
+const hs=ls.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const on=()=>{let k=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<120)k=i});ls.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',on,{passive:true});on();})();
+</script>
+
+<dialog class="cm-dlg" id="cm-signup" aria-labelledby="cm-signup-h" aria-describedby="cm-signup-v">
+<div class="cm-dlg-in">
+<span class="cm-grab" aria-hidden="true"></span>
+<button class="cm-x" type="button" data-close aria-label="关闭"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+<h2 id="cm-signup-h">免费开始</h2>
+<p class="cm-val" id="cm-signup-v">Context Mode Gateway：你的编码智能体记得你的项目，你也看得见它花了多少。Context Mode Engine 从终端即可安装。</p>
+<div class="cm-prov">
+<a class="btn btn-primary" data-provider="github" href="https://console.contextmode.ai/gh-start"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>使用 GitHub 继续</a>
+<a class="btn btn-ghost" data-provider="google" href="https://console.contextmode.ai/g-start"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 009 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 013.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 000 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 00.96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>使用 Google 继续</a>
+</div>
+<p class="cm-fine">免费开始：10,000 次请求，全功能，无需信用卡。登录后，控制台会给你一条接入编码智能体的命令。</p>
+<a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
+</div>
+</dialog>
+<script src="/attribution.js" defer></script>
+<script src="/onboard.js" defer></script>
+<script src="/site.js" defer></script>
+</body>
+</html>

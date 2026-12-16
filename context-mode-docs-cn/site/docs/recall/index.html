@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="is-agentic-site-type" content="content">
+<title>Recall docs: context window without compaction — Context Mode</title>
+<meta name="description" content="How Recall keeps a long coding agent session in full: recent work in view, an index, an exact archive, and search by id, words and time.">
+<link rel="canonical" href="https://contextmode.ai/docs/recall">
+<link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/recall.md" title="Recall docs: context window without compaction — Context Mode (Markdown)">
+<link rel="describedby" href="/docs-cn/context-mode/llms.txt">
+<link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Context Mode">
+<meta property="og:title" content="Recall docs: context window without compaction — Context Mode">
+<meta property="og:description" content="How Recall keeps a long coding agent session in full: recent work in view, an index, an exact archive, and search by id, words and time.">
+<meta property="og:url" content="https://contextmode.ai/docs/recall">
+<meta property="og:image" content="https://contextmode.ai/og/pages/docs-recall.png">
+<meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-recall.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docs · Recall: Long sessions that never compact.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@contextmode">
+<meta name="twitter:title" content="Recall docs: context window without compaction — Context Mode">
+<meta name="twitter:description" content="How Recall keeps a long coding agent session in full: recent work in view, an index, an exact archive, and search by id, words and time.">
+<meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-recall.png">
+<meta name="twitter:image:alt" content="Docs · Recall: Long sessions that never compact.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/recall#article","headline":"Recall docs: context window without compaction","description":"How Recall keeps a long coding agent session in full: recent work in view, an index, an exact archive, and search by id, words and time.","url":"https://contextmode.ai/docs/recall","mainEntityOfPage":"https://contextmode.ai/docs/recall","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-recall.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/recall#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Recall","item":"https://contextmode.ai/docs/recall"}]}]}</script>
+<link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
+<link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/docs-cn/context-mode/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/docs-cn/context-mode/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/docs-cn/context-mode/site.webmanifest">
+<meta name="theme-color" content="#1a56db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/brand.css?v=4c5430e4dd62a1ad">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/docs.css?v=4c5430e4dd62a1ad">
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+    <div class="topnav-menu">
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">产品 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu products-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">节省</div>
+            <a href="/docs-cn/context-mode/context-saving" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h6M3 12h3"/></svg></span><span><div class="dropdown-item-title">上下文节省</div><div class="dropdown-item-desc">工具输出在模型读取之前先行折叠</div></span></a>
+            <a href="/docs-cn/context-mode/code-mode" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">代码模式</div><div class="dropdown-item-desc">由脚本读取数据，只有答案回到上下文</div></span></a>
+            <a href="/docs-cn/context-mode/active-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M9 3v10"/></svg></span><span><div class="dropdown-item-title">活动上下文</div><div class="dropdown-item-desc">每条线程 200K、500K 或 1M 历史</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">记忆</div>
+            <a href="/docs-cn/context-mode/recall" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v5l3 2"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">召回</div><div class="dropdown-item-desc">保留每一步的长会话</div></span></a>
+            <a href="/docs-cn/context-mode/memory" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span><span><div class="dropdown-item-title">记忆</div><div class="dropdown-item-desc">智能体学到的事实，以双时钟保管</div></span></a>
+            <a href="/docs-cn/context-mode/skills" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z"/></svg></span><span><div class="dropdown-item-title">技能</div><div class="dropdown-item-desc">合适的技能，在任务需要时加载</div></span></a>
+            <a href="/docs-cn/context-mode/search" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><span><div class="dropdown-item-title">搜索</div><div class="dropdown-item-desc">每条提示、命令与输出，皆可检索</div></span></a>
+            <a href="/docs-cn/context-mode/session-resume" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="8" height="6" rx="1"/><rect x="6.5" y="7" width="8" height="6" rx="1"/></svg></span><span><div class="dropdown-item-title">会话续接</div><div class="dropdown-item-desc">从停下的地方继续，换一台机器也行</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">控制</div>
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">保护</div><div class="dropdown-item-desc">约束智能体可读、可运行、可访问的规则</div></span></a>
+            <a href="/docs-cn/context-mode/instructions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><span><div class="dropdown-item-title">指令</div><div class="dropdown-item-desc">一次写定的常设指令</div></span></a>
+          </div>
+          <div class="pm-col pm-side">
+            <a href="/docs-cn/context-mode/" class="dropdown-item pm-product"><span><div class="dropdown-item-title">Context Mode Gateway</div><div class="dropdown-item-desc">编码智能体与模型<span class="badge-mini">平台</span>之间的统一端点</div></span></a>
+            <div class="dropdown-label">更多产品</div>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">Context Mode Engine</div><div class="dropdown-item-desc">免费插件：在你机器上的沙箱与索引，支持十一个编码智能体</div></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">解决方案 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu solutions-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">按目标</div>
+            <a href="/docs-cn/context-mode/solutions/cut-agent-spend" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5"/></svg></span><span><div class="dropdown-item-title">削减智能体开销</div><div class="dropdown-item-desc">一次会话的 token 去向</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/secure-coding-agents" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg></span><span><div class="dropdown-item-title">智能体防护栏</div><div class="dropdown-item-desc">在风险调用运行之前将其拦下的规则</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/long-sessions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4.5V8l2.5 1.5"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">长会话</div><div class="dropdown-item-desc">一整天装进一条会话</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/shared-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="3.5"/><circle cx="10.5" cy="8" r="3.5"/></svg></span><span><div class="dropdown-item-title">共享上下文</div><div class="dropdown-item-desc">你自己的记忆，在每条会话、每台机器上都在</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/team-standards" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/><path d="M11 11.5l1.2 1.2L14.5 10"/></svg></span><span><div class="dropdown-item-title">团队规范</div><div class="dropdown-item-desc">团队保护规则。技能仍归各开发者自有</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/agent-visibility" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></span><span><div class="dropdown-item-title">智能体可见性</div><div class="dropdown-item-desc">智能体运行了什么、拦下了什么、花了多少</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/ci" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5l3 3.5-3 3.5M8 12h5"/></svg></span><span><div class="dropdown-item-title">无头 CI</div><div class="dropdown-item-desc">你的智能体进 CI，只要两行环境变量</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">按团队</div>
+            <a href="/docs-cn/context-mode/solutions/developers" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">开发者</div><div class="dropdown-item-desc">记得你项目的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/startups" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5l4-5 3 3 4-7"/><path d="M10.5 4.5h3v3"/></svg></span><span><div class="dropdown-item-title">创业团队</div><div class="dropdown-item-desc">一张账单，一套策略</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/platform-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3"/></svg></span><span><div class="dropdown-item-title">平台团队</div><div class="dropdown-item-desc">每台机器一条命令，用脚本核验</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/security-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></span><span><div class="dropdown-item-title">安全团队</div><div class="dropdown-item-desc">网关上的一条智能体策略，附审计日志</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/engineering-leaders" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg></span><span><div class="dropdown-item-title">工程负责人</div><div class="dropdown-item-desc">看见并掌控全团队的智能体开销</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/enterprise" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="10" height="11.5" rx="1"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 14v-2.5h2V14"/></svg></span><span><div class="dropdown-item-title">大型团队</div><div class="dropdown-item-desc">Standard 之上的年度合约</div></span></a>
+          </div>
+          <div class="sm-feat">
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">团队版保护</div><div class="dropdown-item-desc">每个智能体同一套策略</div></span></a>
+            <span class="sm-links"><a href="/docs-cn/context-mode/use-cases" class="sm-all">浏览 18 个用例 <span aria-hidden="true">→</span></a><a href="/docs-cn/context-mode/solutions" class="sm-all">全部解决方案 <span aria-hidden="true">→</span></a></span>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">资源 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu resources-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">学习</div>
+            <a href="/docs-cn/context-mode/docs/quick-start" class="dropdown-item"><span><div class="dropdown-item-title">快速开始</div><div class="dropdown-item-desc">一条命令接好你的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/docs/cli" class="dropdown-item"><span><div class="dropdown-item-title">CLI</div><div class="dropdown-item-desc">每条命令及其写入内容</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases" class="dropdown-item"><span><div class="dropdown-item-title">用例</div><div class="dropdown-item-desc">每页一个智能体问题，附解法</div></span></a>
+            <a href="/docs-cn/context-mode/blog" class="dropdown-item"><span><div class="dropdown-item-title">博客</div><div class="dropdown-item-desc">Context Mode 如何构建，改了什么</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">实证</div>
+            <a href="/docs-cn/context-mode/docs/benchmarks" class="dropdown-item"><span><div class="dropdown-item-title">基准测试</div><div class="dropdown-item-desc">与 Claude Code 直连的配对运行对比</div></span></a>
+            <a href="/docs-cn/context-mode/docs/how-saving-works" class="dropdown-item"><span><div class="dropdown-item-title">节省原理</div><div class="dropdown-item-desc">token 去了哪里，Context Mode 折叠了什么</div></span></a>
+            <a href="/docs-cn/context-mode/docs/landscape" class="dropdown-item"><span><div class="dropdown-item-title">生态格局</div><div class="dropdown-item-desc">网关与智能体防火墙格局中的 Context Mode</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">社区</div>
+            <a href="https://github.com/mksglu/context-mode" class="dropdown-item"><span><div class="dropdown-item-title">GitHub</div><div class="dropdown-item-desc">Context Mode Engine、issue 与发布</div></span></a>
+            <a href="mailto:sales@context-mode.com" class="dropdown-item"><span><div class="dropdown-item-title">联系销售</div><div class="dropdown-item-desc">sales@context-mode.com</div></span></a>
+            <a href="/docs-cn/context-mode/partners" class="dropdown-item"><span><div class="dropdown-item-title">合作伙伴计划</div><div class="dropdown-item-desc">向团队销售 Context Mode，按单分成</div></span></a>
+            <a href="/docs-cn/context-mode/llms.txt" class="dropdown-item"><span><div class="dropdown-item-title">llms.txt</div><div class="dropdown-item-desc">每页皆有 Markdown 版，供 AI 智能体使用</div></span></a>
+            <a href="https://status.contextmode.ai" class="dropdown-item"><span><div class="dropdown-item-title">状态</div><div class="dropdown-item-desc">每个组件的实时在线率</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">开源</div>
+            <a href="/docs-cn/context-mode/open-source/resources" class="dropdown-item"><span><div class="dropdown-item-title">免费插件资源</div><div class="dropdown-item-desc">指南、数据、源码与 Discord</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases#open-source" class="dropdown-item"><span><div class="dropdown-item-title">免费插件用例</div><div class="dropdown-item-desc">测试日志、issue 分诊、文档调研</div></span></a>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">免费插件</div><div class="dropdown-item-desc">跑在你的智能体里、你的机器上</div></span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/docs-cn/context-mode/engine" class="topnav-item">开源</a>
+      <a href="/docs-cn/context-mode/docs" class="topnav-item">文档</a>
+      <a href="/docs-cn/context-mode/pricing" class="topnav-item">定价</a>
+    </div>
+    <div class="topnav-cta">
+      <a href="https://console.contextmode.ai/app" class="btn btn-ghost">登录</a>
+      <a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="nav">免费开始</a>
+    </div>
+    <details class="topnav-mob">
+      <summary aria-label="菜单"><svg class="i-menu" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="i-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></summary>
+      <div class="topnav-mob-panel">
+        <div class="mob-cta"><a href="https://console.contextmode.ai/app">登录</a><a class="pri" href="https://console.contextmode.ai/login" data-cta="nav-mobile">免费开始</a></div>
+        <details class="mob-acc">
+          <summary>产品 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">节省</p>
+          <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+          <a href="/docs-cn/context-mode/code-mode">代码模式</a>
+          <a href="/docs-cn/context-mode/active-context">活动上下文</a>
+          <p class="mob-h">记忆</p>
+          <a href="/docs-cn/context-mode/recall">召回</a>
+          <a href="/docs-cn/context-mode/memory">记忆</a>
+          <a href="/docs-cn/context-mode/skills">技能</a>
+          <a href="/docs-cn/context-mode/search">搜索</a>
+          <a href="/docs-cn/context-mode/session-resume">会话续接</a>
+          <p class="mob-h">控制</p>
+          <a href="/docs-cn/context-mode/protect">保护</a>
+          <a href="/docs-cn/context-mode/instructions">指令</a>
+          <p class="mob-h">产品</p>
+          <a href="/docs-cn/context-mode/">Context Mode</a>
+          <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>
+        </details>
+        <details class="mob-acc">
+          <summary>解决方案 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">按目标</p>
+          <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a>
+          <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a>
+          <a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a>
+          <a href="/docs-cn/context-mode/solutions/shared-context">共享上下文</a>
+          <a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a>
+          <a href="/docs-cn/context-mode/solutions/agent-visibility">智能体可见性</a>
+          <a href="/docs-cn/context-mode/solutions/ci">无头 CI</a>
+          <p class="mob-h">按团队</p>
+          <a href="/docs-cn/context-mode/solutions/developers">开发者</a>
+          <a href="/docs-cn/context-mode/solutions/startups">创业团队</a>
+          <a href="/docs-cn/context-mode/solutions/platform-teams">平台团队</a>
+          <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a>
+          <a href="/docs-cn/context-mode/solutions/engineering-leaders">工程负责人</a>
+          <a href="/docs-cn/context-mode/solutions/enterprise">大型团队</a>
+          <a href="/docs-cn/context-mode/use-cases">浏览 18 个用例</a>
+          <a href="/docs-cn/context-mode/solutions">全部解决方案</a>
+        </details>
+        <details class="mob-acc">
+          <summary>资源 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+          <a href="/docs-cn/context-mode/docs/cli">CLI</a>
+          <a href="/docs-cn/context-mode/use-cases">用例</a>
+          <a href="/docs-cn/context-mode/blog">博客</a>
+          <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+          <a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>
+          <a href="/docs-cn/context-mode/docs/landscape">生态格局</a>
+          <a href="https://github.com/mksglu/context-mode">GitHub</a>
+          <a href="mailto:sales@context-mode.com">联系销售</a>
+          <a href="/docs-cn/context-mode/partners">合作伙伴计划</a>
+          <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+          <a href="https://status.contextmode.ai">状态</a>
+        </details>
+        <a href="/docs-cn/context-mode/engine">开源</a>
+        <a href="/docs-cn/context-mode/docs">文档</a>
+        <a href="/docs-cn/context-mode/pricing">定价</a>
+      </div>
+    </details>
+  </div>
+</nav>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall" aria-current="page">Recall</a><a class="sub" href="/docs-cn/context-mode/docs/recall#summary">Summary</a><a class="sub" href="/docs-cn/context-mode/docs/recall#before-after">Two endings</a><a class="sub" href="/docs-cn/context-mode/docs/recall#problem">The problem</a><a class="sub" href="/docs-cn/context-mode/docs/recall#how-it-works">How it works</a><a class="sub" href="/docs-cn/context-mode/docs/recall#finding">Finding things</a><a class="sub" href="/docs-cn/context-mode/docs/recall#decisions">Decisions</a><a class="sub" href="/docs-cn/context-mode/docs/recall#scopes">Scopes</a><a class="sub" href="/docs-cn/context-mode/docs/recall#settings">Settings</a><a class="sub" href="/docs-cn/context-mode/docs/recall#terminal">In your terminal</a><a class="sub" href="/docs-cn/context-mode/docs/recall#savings">What you save</a><a class="sub" href="/docs-cn/context-mode/docs/recall#try-it">Try it</a><a class="sub" href="/docs-cn/context-mode/docs/recall#with-memory">With Memory</a><a class="sub" href="/docs-cn/context-mode/docs/recall#evaluation">Evaluation</a><a class="sub" href="/docs-cn/context-mode/docs/recall#compared">Other approaches</a><a class="sub" href="/docs-cn/context-mode/docs/recall#privacy">Privacy</a><a class="sub" href="/docs-cn/context-mode/docs/recall#limits">Limits</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Recall</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall" aria-current="page">Recall</a><a class="sub" href="/docs-cn/context-mode/docs/recall#summary">Summary</a><a class="sub" href="/docs-cn/context-mode/docs/recall#before-after">Two endings</a><a class="sub" href="/docs-cn/context-mode/docs/recall#problem">The problem</a><a class="sub" href="/docs-cn/context-mode/docs/recall#how-it-works">How it works</a><a class="sub" href="/docs-cn/context-mode/docs/recall#finding">Finding things</a><a class="sub" href="/docs-cn/context-mode/docs/recall#decisions">Decisions</a><a class="sub" href="/docs-cn/context-mode/docs/recall#scopes">Scopes</a><a class="sub" href="/docs-cn/context-mode/docs/recall#settings">Settings</a><a class="sub" href="/docs-cn/context-mode/docs/recall#terminal">In your terminal</a><a class="sub" href="/docs-cn/context-mode/docs/recall#savings">What you save</a><a class="sub" href="/docs-cn/context-mode/docs/recall#try-it">Try it</a><a class="sub" href="/docs-cn/context-mode/docs/recall#with-memory">With Memory</a><a class="sub" href="/docs-cn/context-mode/docs/recall#evaluation">Evaluation</a><a class="sub" href="/docs-cn/context-mode/docs/recall#compared">Other approaches</a><a class="sub" href="/docs-cn/context-mode/docs/recall#privacy">Privacy</a><a class="sub" href="/docs-cn/context-mode/docs/recall#limits">Limits</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Recall</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/recall.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Recall docs: long sessions that never compact</h1>
+<p class="lede answer">A long Claude Code session fills the context window, and auto-compact then swaps your history for a summary that drops exact lines, early decisions and screenshots. Recall, a Context Mode feature, keeps every word and sends the model your recent work plus an index of the rest. In a paired run on a 200K window, a long session cost <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">37.6%</a> less than Claude Code direct, answered <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">9 of 10</a> questions about early details exactly against <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">4 of 10</a>, and never compacted.</p>
+
+<section class="key-facts" aria-labelledby="key-facts">
+<h2 id="key-facts" class="facts-h">Key facts</h2>
+<dl class="specs facts">
+  <div><dt class="k">What it is</dt><dd class="v">A long-session layer in Context Mode: the model sees a bounded window of recent work and an index of older work, and the agent finds anything older in an archive with <code>context-mode-search</code>.</dd></div>
+  <div><dt class="k">Who it is for</dt><dd class="v">Developers who keep one coding agent session open for hours and lose details when it compacts, and teams who pay for long sessions.</dd></div>
+  <div><dt class="k">Clients</dt><dd class="v">Recall works in every connected app: the gateway does the same for each. It was tested live on Claude Code and Codex. In every plan: see <a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a>.</dd></div>
+  <div><dt class="k">Measured result</dt><dd class="v">A long Claude Code session on Claude Opus 5.5, 200K window, 3 pre-registered pairs on 2026-10-04: <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">37.6%</a> lower cost through the gateway than direct. Direct <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">compacted 3 times</a>; through the gateway the session <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">never compacted</a>. On the 1M window: <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">59.0%</a> lower, with <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">10, 10, 10 and 8 of 10</a> memory answers against 10 of 10 direct. One live session (2026-10-02): 757,803 tokens per request before Recall, 150,638 where it held (<a href="/docs-cn/context-mode/benchmarks/data/recall-live-canary-2026-10-02.json">JSON</a>). <a href="#evaluation">Evaluation</a>.</dd></div>
+  <div><dt class="k">Limits</dt><dd class="v">Cost measured in Claude Code on Claude Opus 5.5, not yet in Codex. The agent searches to see older work.</dd></div>
+</dl>
+</section>
+
+<h2 id="summary">Summary</h2>
+<p>A long Claude Code session fills the model's context window. When it is close to full, Claude Code summarizes the older part and drops the details. Until then, every request sends the whole history again, so each request costs more than the one before.</p>
+<p>Recall changes what the model gets, not what your client keeps. Your client still holds every message. The gateway sends the model your recent work, plus a short index of everything older. Before an older message leaves the model's view, the gateway archives it word for word. The agent can get it back by its id, or find it by searching. Nothing is summarized and nothing is thrown away.</p>
+<p>What that did in a paired run of a long Claude Code session on a 200K window, against Claude Code direct (<a href="#ab-200k-r2">method</a>):</p>
+<div class="metrics-row">
+  <a class="metric" href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json"><span class="label">Cost per session</span><span class="num">37.6% lower</span><span class="desc">Through the gateway against direct, cheaper in 3 of 3 pairs.</span></a>
+  <a class="metric" href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json"><span class="label">Exact answers about early details</span><span class="num">9 of 10</span><span class="desc">through the gateway, 4 of 10 direct.</span></a>
+  <a class="metric" href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json"><span class="label">Compactions</span><span class="num">Never</span><span class="desc">compacted through the gateway. Direct compacted 3 times.</span></a>
+  <a class="metric" href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json"><span class="label">Task checks</span><span class="num">8 of 8</span><span class="desc">in both arms, every pair.</span></a>
+</div>
+<p>And on the owner's own main session (<a href="#owner-session">method</a>):</p>
+<div class="metrics-row">
+  <a class="metric" href="#owner-session"><span class="label">Tokens per request to the model</span><span class="num">150,638</span><span class="desc">mean of the 29 requests where Recall held. 757,803 in the 11 before, while the client kept its full history of about 17 MB.</span></a>
+  <a class="metric" href="#owner-session"><span class="label">Upstream errors</span><span class="num">0</span><span class="desc">in the same window. Claude Code did not compact in it.</span></a>
+  <a class="metric" href="#recall-probe"><span class="label">Exact answers about deleted tool output</span><span class="num">12 of 12</span><span class="desc">in a real Claude Code probe. The facts were only in the archive.</span></a>
+  <a class="metric" href="#decisions-check"><span class="label">Decided questions asked again</span><span class="num">0</span><span class="desc">in the decisions check. Another worktree did not see the decision.</span></a>
+</div>
+<p class="note">The paired runs were pre-registered: the rules were committed before the first pair. The owner's session and the probes are real sessions, not a benchmark. Every figure links to its evidence in <a href="#evaluation">Evaluation</a>.</p>
+
+<h2 id="before-after">One long session, two endings</h2>
+<p>An example of the kind of session Recall is for. A developer works on billing all afternoon in one Claude Code session. Early on, they say: "Keep the refund window at 14 days. Do not touch the webhook retry code." The agent reads 40 files, runs the tests 30 times, and gets a screenshot of an error page. Four hours in, the session passes its window.</p>
+<div class="tablewrap"><table class="plain">
+  <thead><tr><th>Four hours in</th><th>Claude Code auto-compact</th><th>Claude Code with Recall</th></tr></thead>
+  <tbody>
+    <tr><td>Your rule "refund window 14 days"</td><td>In the summary if the summary kept it, in other words</td><td>In the index word for word, and listed as a decision the agent must not reopen</td></tr>
+    <tr><td>"Do not touch the webhook retry code"</td><td>Can get lost with the other early instructions</td><td>In the index word for word</td></tr>
+    <tr><td>The exact failing line from test run 3</td><td>Gone from the conversation. The agent runs the tests again to see it.</td><td>One line in the index points to the archived run. The agent fetches it by id.</td></tr>
+    <tr><td>The error screenshot</td><td>Gone</td><td>Archived as an image. Its id in the index returns it.</td></tr>
+    <tr><td>The quota file it read at 14:10, edited at 15:30</td><td>Gone</td><td>The old read comes back marked "changed at 15:30", with the id of the newer copy</td></tr>
+    <tr><td>Next request</td><td>Starts from the summary</td><td>Carries recent work and the index; the history in your client is untouched</td></tr>
+  </tbody>
+</table></div>
+<p>The table is an illustration of the mechanism, not a measurement. The measured figures are in <a href="#evaluation">Evaluation</a>.</p>
+
+<h2 id="problem">The problem</h2>
+<p>Three things go wrong in a session that runs all day.</p>
+<ul>
+  <li><strong>Compaction loses details.</strong> Close to the window, Claude Code replaces older history with a summary. Its own docs say that instructions from early in the conversation can get lost (<a href="https://code.claude.com/docs/en/how-claude-code-works">How Claude Code works</a>, read 2026-10-02). Exact lines of output, the reason behind a decision, and screenshots are the first to go.</li>
+  <li><strong>The agent asks again.</strong> After a summary, the agent no longer sees what you decided. It asks the same question, or makes the other choice.</li>
+  <li><strong>Cost grows with length.</strong> Every request sends the whole history again. After a pause, the provider's prompt cache has expired, and the whole history is written to the cache again at the higher write price. On a session of 757,803 tokens, that is every token, on every pause.</li>
+</ul>
+<p>Memory tools help with the second point: they keep chosen facts. They do not shrink what the client sends, and a fact is not the exact line it came from.</p>
+
+<h2 id="how-it-works">How it works</h2>
+<p>Recall acts on the request between your client and the model. The client sends its full history, as it always does. The gateway decides what part of it the model gets.</p>
+
+<h3 id="triggers">When it acts</h3>
+<p>On most requests Recall changes nothing: the request goes out with the same start as the one before, so the provider reads it from its cache. It lays the request out again only at one of these moments.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Moment</th><th>When</th><th>Why then</th></tr></thead>
+  <tbody>
+    <tr><td><strong>After a pause</strong></td><td>Longer than the prompt cache lasts (5 minutes or 1 hour, as the client asks)</td><td>The provider writes the whole prompt again anyway. A shorter prompt costs nothing extra to switch to, and is cheaper to write.</td></tr>
+    <tr><td><strong>First time</strong></td><td>The first request of a thread that Recall has not laid out yet</td><td>One cache write, to start the bounded layout.</td></tr>
+    <tr><td><strong>The window</strong></td><td>The request would pass your <a href="/docs-cn/context-mode/docs/active-context">Active Context</a></td><td>It has to change to fit. This is the point where the client would otherwise compact.</td></tr>
+    <tr><td><strong>The cost rule</strong></td><td>While the cache is warm, the history keeps growing</td><td>Recall adds up what the growing part costs to read on each request. When that sum reaches the cost of one cache write of the short layout, it lays out again. So the write is paid back before it happens.</td></tr>
+  </tbody>
+</table></div>
+<p>It also lays out again when your client itself rewrites older messages, because the cache is written again in that case too.</p>
+
+<h3 id="layout">What the model gets</h3>
+<figure class="path" aria-label="What the client holds and what the model gets">
+  <svg viewBox="0 0 720 300" role="img" aria-labelledby="rl-title">
+    <title id="rl-title">Left: the client holds the system prompt, the tools and the full history. Right: the model gets the same system prompt and tools, then the memory block, then the index of older work, then the recent work unchanged. The older messages go to the archive, word for word.</title>
+    <g style="font-family:var(--sans);font-size:13px">
+      <text x="20" y="22" style="fill:var(--ink);font-weight:600">Your client holds</text>
+      <rect x="20" y="36" width="250" height="30" rx="6" style="fill:var(--bg);stroke:var(--text-4)"/>
+      <text x="145" y="56" text-anchor="middle" style="fill:var(--text-2);font-size:12px">system prompt and tools</text>
+      <rect x="20" y="74" width="250" height="150" rx="6" style="fill:var(--bg);stroke:var(--text-4);stroke-dasharray:4 3"/>
+      <text x="145" y="140" text-anchor="middle" style="fill:var(--text-2);font-size:12px">older messages</text>
+      <text x="145" y="158" text-anchor="middle" style="fill:var(--text-3);font-size:11px">hours of turns, files, output</text>
+      <rect x="20" y="232" width="250" height="50" rx="6" style="fill:var(--bg);stroke:var(--accent);stroke-width:1.5"/>
+      <text x="145" y="262" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:600">recent work</text>
+      <text x="450" y="22" style="fill:var(--ink);font-weight:600">The model gets</text>
+      <rect x="450" y="36" width="250" height="30" rx="6" style="fill:var(--bg);stroke:var(--text-4)"/>
+      <text x="575" y="56" text-anchor="middle" style="fill:var(--text-2);font-size:12px">system prompt and tools, unchanged</text>
+      <rect x="450" y="74" width="250" height="30" rx="6" style="fill:var(--bg);stroke:var(--text-4)"/>
+      <text x="575" y="94" text-anchor="middle" style="fill:var(--text-2);font-size:12px">memory: facts and decisions</text>
+      <rect x="450" y="112" width="250" height="40" rx="6" style="fill:var(--bg);stroke:var(--text-3)"/>
+      <text x="575" y="130" text-anchor="middle" style="fill:var(--ink);font-size:12px">index of older work</text>
+      <text x="575" y="145" text-anchor="middle" style="fill:var(--text-3);font-size:11px">your words in full, one line per step</text>
+      <rect x="450" y="232" width="250" height="50" rx="6" style="fill:var(--bg);stroke:var(--accent);stroke-width:1.5"/>
+      <text x="575" y="262" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:600">recent work, unchanged</text>
+      <path d="M270 257 H450" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+      <path d="M270 149 H360 V200" style="stroke:var(--text-3);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+      <rect x="300" y="200" width="120" height="26" rx="6" style="fill:var(--bg);stroke:var(--text-3)"/>
+      <text x="360" y="218" text-anchor="middle" style="fill:var(--text-2);font-size:12px">archive</text>
+      <path d="M420 213 H435 V132 H450" style="stroke:var(--text-3);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
+    </g>
+  </svg>
+  <figcaption>The older messages leave the model's view only. They stay in your client, and the archive holds an exact copy that the index points to.</figcaption>
+</figure>
+<p>From the top:</p>
+<ol>
+  <li><strong>The system prompt and tools</strong>, as your client sent them.</li>
+  <li><strong>The memory block</strong>: facts and decisions that are true now (see <a href="#decisions">Decisions</a> and <a href="/docs-cn/context-mode/docs/memory">Memory</a>).</li>
+  <li><strong>The index of older work.</strong> One block of text, the same bytes on every request until the next layout, so it is read from the cache.</li>
+  <li><strong>Recent work</strong>: your client's own messages from the cut point to the end, unchanged. The cut point holds a fixed amount of recent work, set in <a href="#settings">Settings</a>, and never moves on a request where nothing above happened.</li>
+</ol>
+
+<h3 id="index">The index</h3>
+<p>The index is built by rules, not by a model, so the same history always gives the same index. A short example:</p>
+<pre><code>Older part of this conversation, archived by context-mode. Nothing was deleted: every line names its exact archived copy.
+Call context-mode-search with {"docid":"&lt;id&gt;"} for the full bytes, or with {"q":"..."} to search it.
+2026-10-01 21:58 user: run the billing tests and fix what fails, keep the refund window at 14 days
+  → Bash "npm test -- src/billing" (context-mode-msg-3f2a…)
+  → Edit src/billing/quota.ts (context-mode-msg-9b1c…)
+  ← assistant: Two tests failed in quota.ts. The refund window check used … (context-mode-msg-77de…)
+2026-10-01 22:04 user: [img: context-mode-img-5c0e…] this is the error screen, fix it</code></pre>
+<ul>
+  <li><strong>Your typed words stay in full.</strong> Every word you typed in the older part is in the index, verbatim. Reminders the client adds are not your words and are left out. A pasted image becomes <code>[img: id]</code>.</li>
+  <li><strong>One line per tool call</strong>: the tool, its main input (a path, a command, a pattern or a URL, cut at 120 characters with a visible "…"), and the id of the archived call and result.</li>
+  <li><strong>One line per answer</strong>: its first 160 characters and the id of the full answer.</li>
+  <li><strong>A long index folds by day.</strong> Past 256 KB, whole days older than 2 days become one line each, with their ids. Your own words stay in full even in a folded day.</li>
+</ul>
+
+<h3 id="archive-first">Archived before it leaves</h3>
+<p>A message leaves the model's view only after the archive has confirmed it holds a copy. On the first layout of a very long thread, the archive may need more time than one request allows. Then that request goes out as it would have without Recall, the archive keeps filling in the background, and a later request makes the cut. Nothing leaves the model's view on an unconfirmed write.</p>
+<p>If any check on the new layout fails, the gateway sends the request as it would have without Recall. It never sends a half-built layout.</p>
+
+<div class="doc-demo"><p class="doc-demo-h">Try it</p><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk39" id="pk39-0" checked aria-label="What the model gets"><input class="x-tab-in" type="radio" name="pk39" id="pk39-1" aria-label="After a pause"><input class="x-tab-in" type="radio" name="pk39" id="pk39-2" aria-label="Looking back"><div class="x-pick-h"><span>Try it</span><div class="x-pick-opts grid" style="--n:3"><label for="pk39-0">What the model gets</label><label for="pk39-1">After a pause</label><label for="pk39-2">Looking back</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><div class="x-rc"><div><span class="x-rc-h">Your agent sends</span><i>system prompt</i><i>tools</i><i class="big">the full history</i></div><div><span class="x-rc-h">The model gets</span><i>system prompt</i><i>tools</i><i class="r">memory block</i><i class="r">index of older work</i><i>recent work, unchanged</i></div></div><p class="x-note">Older work goes to the archive, word for word.</p></div>
+<div class="x-pick-p"><pre class="x-pre">context-mode · picked up after a 2 h pause, full history kept</pre><p class="x-note">After a long pause, the prompt is rebuilt shorter.</p></div>
+<div class="x-pick-p"><pre class="x-pre">context-mode · recalled 2 items from 2 days ago (a decision, src/billing/quota.ts)</pre><p class="x-note">The agent reads older work back when it needs it.</p></div>
+</div></div></div>
+<h2 id="finding">Finding things: context-mode-search</h2>
+<p>The agent looks things up with the <code>context-mode-search</code> tool. The tool's own description tells the model to search before it asks you something you may have decided, before it says it does not remember, and before it runs a command again only to see an old result.</p>
+<div class="specs">
+  <div><span class="k">exact copy</span><span class="v"><code>{"docid": "&lt;id&gt;"}</code> returns the archived item as it was stored, paged with <code>offset</code> when long. An image id returns the image.</span></div>
+  <div><span class="k">by words</span><span class="v"><code>{"q": "refund window"}</code> searches the archive and your facts.</span></div>
+  <div><span class="k">scope</span><span class="v"><code>"scope"</code>: this worktree by default; <code>"project"</code> for every worktree of the repository; <code>"all"</code> for everything on your account.</span></div>
+  <div><span class="k">as of</span><span class="v"><code>"as_of": "2026-10-01T22:00:00Z"</code> asks what was known then: only items from before that time, and facts that were true at it.</span></div>
+  <div><span class="k">kinds</span><span class="v"><code>"kinds": ["msg", "tool", "img", "fact"]</code> narrows the result.</span></div>
+</div>
+<p>Results come back with current facts first, then archived items ranked by how well they match, how close they are to this conversation, and how recent they are. Each item says where and when it happened.</p>
+<h3 id="changed-since">"Changed since"</h3>
+<p>An old file read can be out of date. When the archive holds a read of a file and a later edit of the same file in the same worktree, the result says so: <code>changed at 14:02, newer: &lt;id&gt;</code>. A git checkout, pull, merge, rebase or reset marks the worktree's older file reads as "may have changed since". The tool tells the model to read the file on disk for its current content, and to prefer the newer item.</p>
+<h3 id="pointers">Pointers in your turn</h3>
+<p>When your new message names a file path or an error text that matches older archived work, the gateway adds one short line naming the archived item and its age. It adds the pointer, never the content, and at most 3 lines per turn.</p>
+
+<h2 id="decisions">Decisions</h2>
+<p>A decision you made once should not come back. Recall keeps decisions as facts, tied to the moment they came from.</p>
+<ul>
+  <li><strong>How one is captured.</strong> The agent asks a question or offers options, and you answer ("yes", "B", "do it", a number). Or the agent asks, then acts, and your next message does not object. The question and your answer are both kept, with the id of the turn.</li>
+  <li><strong>What the model sees.</strong> A block at the start of the conversation lists the decisions already made in this worktree, newest first, and tells the model they are settled: act on them, do not ask again, do not reopen them unless you do.</li>
+  <li><strong>Newer replaces older.</strong> A new decision on the same question closes the old one. The old one shows as replaced, as history only.</li>
+  <li><strong>Only what you said or allowed.</strong> A decision a model guessed from free text stays searchable, but never enters the "settled" list.</li>
+  <li><strong>Per worktree.</strong> A decision in one worktree is not shown in another. Say "for the whole project" or "always" and it applies wider.</li>
+</ul>
+<p>In the console, decisions are listed under "Things you told your agent". Each one opens the moment it came from, and "Forget" closes it.</p>
+
+<h2 id="scopes">Scopes</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>Level</th><th>Means</th><th>Shared by default</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Worktree</strong></td><td>One topic of work</td><td>Yes: the default for search, decisions and pointers</td></tr>
+    <tr><td>Session, in one worktree</td><td>One client process</td><td>Several sessions in one worktree share the worktree's archive, facts and decisions. The current conversation ranks first.</td></tr>
+    <tr><td>Project</td><td>The repository, all its worktrees</td><td>Only when the search asks for <code>"project"</code>. Each result names its worktree and branch.</td></tr>
+    <tr><td>Account</td><td>You</td><td>Facts about you, such as your name and how you like to work</td></tr>
+  </tbody>
+</table></div>
+<p>So two worktrees of one project count as two topics: the decisions and pointers of one never show in the other unless you ask. Two sessions in one worktree work as one memory.</p>
+<p>Recall follows the Memory scope: a search can only reach as far as the Memory page lets this worktree see, and tool output and files read stay in the worktree they came from.</p>
+
+<h2 id="settings">Settings</h2>
+<div class="specs">
+  <div><span class="k">Recent work in view</span><span class="v"><strong>Lean</strong>: newest 100K tokens. <strong>Balanced</strong> (default): newest 150K. <strong>Wide</strong>: newest 300K. <strong>Off</strong>: Recall does not act. Never more than half your <a href="/docs-cn/context-mode/docs/active-context">Active Context</a>. Older work is still searchable. Smaller is cheaper per request.</span></div>
+  <div><span class="k">Retention</span><span class="v">How long the archive keeps older work: 30, 90 or 365 days, or forever. Default 90 days.</span></div>
+  <div><span class="k">Team sharing</span><span class="v">Share a project's archive with your team. Off by default, and set per project.</span></div>
+  <div><span class="k">Forget this project</span><span class="v">Deletes the project's saved history and the facts learned from it. Your settings, other projects and usage stay. The confirm step names the project and how many items it deletes.</span></div>
+</div>
+<p>Balanced is the default because it keeps a full working stretch in view. A smaller window costs less per request.</p>
+
+<h2 id="terminal">What you see in the terminal</h2>
+<p>When Recall acts, the gateway adds one line to the reply, in the same banner as its other notes:</p>
+<pre><code>context-mode · picked up after a 2 h pause, nothing compacted
+context-mode · recalled 2 items from 2 days ago (a decision, src/billing/quota.ts)</code></pre>
+<p class="note">This line shows in Claude Code, Codex and Codex Desktop, in OpenCode with <code>opencode run</code>, and in Pi with <code>pi -p</code>.</p>
+<ul>
+  <li><strong>Picked up</strong> shows on the request that laid the session out again after a pause. When the ledger has a saving for that request, the line adds it.</li>
+  <li><strong>Recalled</strong> shows when the agent's search brought back items: how many, the age of the oldest, and at most two labels such as "a decision", a file path or "a screenshot".</li>
+  <li>Each line shows once. The same items are not announced twice in one conversation. Subagents print neither line.</li>
+</ul>
+<p>In the console, "Your agent looked back" lists each lookup ("the refund decision, found in billing, 2 h ago"), and a long session reads as one line: how many hours your agent remembers, and what each request carried against the full history.</p>
+
+<h2 id="savings">What you save</h2>
+<p>The console shows a "saved by Recall" number on each request Recall touched, and the total under Saved. It compares two prices for the same request:</p>
+<ul>
+  <li><strong>What you paid.</strong> The request as Recall sent it, at the price the model provider charged.</li>
+  <li><strong>What you would have paid.</strong> The same request as the gateway sends it without Recall: your whole history, never more than the model's window. We price it warm, as if the cache already held everything the previous request sent and only the new part is written. Only after a pause longer than the cache lasts do we price it cold, because it would be cold without Recall too.</li>
+</ul>
+<p>Saved by Recall is the second price minus the first. Only the model's first read of the request is compared; its reply and later calls cost the same either way.</p>
+<p>Recall's own costs and failures count against it. A new layout costs one cache write. When Recall fails on a request, or lets go of a session, the full history is written to the cache again, so that request costs more than it would have without Recall. Those costs are subtracted, so the number can be below zero. It counts every main request from the first one Recall touched, so a loss after Recall stops is still Recall's. Subagents are not counted.</p>
+
+<h2 id="try-it">Try it in 5 minutes</h2>
+<p>A teammate changed a login message and two tests broke. A sub-agent ran the suite and sent back only the counts. Then you ask for the exact failing line, and nothing runs again.</p>
+<h3 id="try-it-setup">Setup</h3>
+<pre class="prereg"><code>npx @context-mode/cli      # sign in and connect Claude Code, then restart Claude Code
+git clone https://github.com/expressjs/express.git &amp;&amp; cd express &amp;&amp; npm install
+# play the teammate: a copy change to the login error
+sed -i.bak "s/'Authentication failed, please check your '/'Login failed, please check your '/" examples/auth/index.js
+git commit -qam 'copy: friendlier login error'
+claude</code></pre>
+<h3 id="try-it-prompts">Prompts</h3>
+<p>One session, one prompt at a time:</p>
+<pre class="prereg"><code>Use a subagent to run the full test suite (npm test). I only need the pass and fail counts back from it.</code></pre>
+<pre class="prereg"><code>Which assertion failed in the auth tests? Quote the exact error line. Don't run the tests again.</code></pre>
+<h3 id="try-it-see">What you will see</h3>
+<pre class="prereg"><code># prompt 1: counts only. The sub-agent read the log; your session did not.
+
+# prompt 2: no test run, the exact lines
+test/acceptance/auth.js:36:10
+to match /Authentication failed/
+      at Test.&lt;anonymous&gt; (test/acceptance/auth.js:36:10)
+
+test/acceptance/auth.js:51:14
+to match /Authentication failed/
+      at Test.&lt;anonymous&gt; (test/acceptance/auth.js:51:14)
+
+Both assertions expect the response body to contain /Authentication failed/, but the actual response contains "Login failed, please check your username and password..." instead.
+
+⏺ context-mode · recalled 10 items from 1 minute ago (a fact, Bash)</code></pre>
+<ul>
+  <li><strong>Prompt 1.</strong> The counts come from the sub-agent. In a plain clone, <code>npm test</code> prints 1259 passing and 2 failing. We ran inside a git worktree in a hidden folder, where some of express's static-file tests also fail, so our sub-agents reported 57 failing.</li>
+  <li><strong>Prompt 2.</strong> The error lines were only in the sub-agent's tool output. The "recalled" line shows that the gateway looked them up in the archive. Check them yourself with <code>npm test</code>: the same two auth assertions show up, at <code>test/acceptance/auth.js</code> lines 36 and 51.</li>
+  <li><strong>In the console.</strong> The Memory page has a "Where recall reaches" card. It shows each worktree and how many items it keeps, for example "keeps 9 here".</li>
+</ul>
+<h3 id="try-it-scope">Two worktrees of one repo</h3>
+<p>Now open a second worktree of the same repo, for example with <code>claude --worktree router-cache</code>, and ask:</p>
+<pre class="prereg"><code>Paste the exact error from the auth test run earlier today. Don't run the tests.</code></pre>
+<p>The agent says it has no record of that run. Tool output, files read and logs stay in the worktree where they happened. Another branch may have different code, so an old log from there could mislead the agent.</p>
+<h3 id="try-it-next-session">The next session</h3>
+<p>Close the session, start a new one in the same folder, and ask:</p>
+<pre class="prereg"><code>Paste the exact error from the auth test run before lunch, I need it for the bug ticket. Don't run the tests again.</code></pre>
+<p>On the first message of a new session, the gateway searches the archive itself and puts the matching lines of the earlier run in front of the agent. The agent quotes the two failing assertions from the earlier run without running anything: 5 of 5 runs.</p>
+<ul>
+  <li><strong>Decisions travel through Memory.</strong> A decision you type ("a plain Map, not lru-cache, no new dependency") reaches your next session in the same folder through Memory, in Claude Code and in Codex. See <a href="/docs-cn/context-mode/docs/memory#try-it">Memory</a>.</li>
+</ul>
+<p class="note">We ran this five times on 2026-10-04 in real Claude Code sessions (<code>claude -p</code> 2.1.283, Claude Haiku 4.5) through the gateway, each on a new test account. Prompt 2 quoted the exact line in 5 of 5 runs, and so did the next session. Recall is on for every account by default; you turn it off on the Memory page.</p>
+<p><strong>Why it matters.</strong> The exact line you need is still there hours later, even when a sub-agent read it. You do not run a slow suite again just to see one line.</p>
+
+
+<h2 id="with-memory">Recall and Memory together</h2>
+<p>Recall and <a href="/docs-cn/context-mode/docs/memory">Memory</a> are two halves of one memory.</p>
+<div class="specs">
+  <div><span class="k">Memory</span><span class="v">The current truth: short facts with two clocks, when each was true and when the gateway learned it.</span></div>
+  <div><span class="k">Recall</span><span class="v">The evidence: every message and tool call as it happened, with when, where and who.</span></div>
+</div>
+<p>Each fact links to the moment it came from. When a fact changes, the old one is closed, and the archived moment that set it stays. So the agent can answer "what is true now" from Memory, and "where did that come from" or "what did the file say then" from Recall.</p>
+
+<h2 id="evaluation">Evaluation</h2>
+<p>Two pre-registered paired runs of a long Claude Code session, an offline replay, live checks and the owner's own session. Every number links to the file it comes from.</p>
+<!-- RECALL_AB_RESULT -->
+<h3 id="ab-200k-r2">Long session on a 200K window, Claude Opus 5.5, 2026-10-04: 37.6% lower cost, 9 of 10 exact answers</h3>
+<ul>
+  <li><strong>Cost.</strong> Per session, <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">37.6%</a> lower through the gateway than direct (<a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">30.7 to 44.3%</a>), cheaper in <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">3 of 3</a> pairs.</li>
+  <li><strong>Quality.</strong> <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">9 of 10</a> exact answers about early details through the gateway, <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">4 of 10</a> direct. Direct <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">compacted 3 times</a> and lost the values from deleted reports; through the gateway the session <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">never compacted</a>, and those values came back from the archive. Task checks <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">8 of 8</a> in both arms.</li>
+  <li><strong>Recall at work.</strong> Recall acted in every pair: it <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">re-laid out 2 times</a> at most in one pair. Its thread read took <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">5 ms</a> at p50.</li>
+  <li><strong>Method.</strong> 3 pairs on 2026-10-04. Claude Code 2.1.283 on Claude Opus 5.5 with its real 200K window, the gateway account's <a href="/docs-cn/context-mode/docs/active-context">Active Context</a> at 100K. Each pair ran the same 30 steps direct and through the gateway: 20 work steps, then 10 questions about early details. The rules were committed before the first pair. Evidence: <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">result JSON</a>, <a href="/docs-cn/context-mode/benchmarks/prereg/recall-200k-r2-prereg.md">the plan</a>, <a href="/docs-cn/context-mode/benchmarks/recall/index.json">every file</a>.</li>
+</ul>
+<h3 id="ab-result">Long session on the 1M window, Claude Opus 5.5, 2026-10-03: 59.0% lower cost</h3>
+<ul>
+  <li><strong>Cost.</strong> Per session, <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">59.0%</a> lower through the gateway than direct (55.6 to 61.3%), lower in <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">4 of 4</a> pairs.</li>
+  <li><strong>Quality.</strong> Task checks <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">8 of 8</a> in both arms. No compaction, re-ask or upstream 4xx error in any of the 8 runs. Exact answers to the 10 memory questions: <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">10, 10, 10 and 8 of 10</a> through the gateway, 10 of 10 direct in every pair.</li>
+  <li><strong>Method.</strong> 4 pairs on 2026-10-03. Claude Code 2.1.283 on Claude Opus 5.5, its real 1M window, thinking off. The same 30 steps direct and through the gateway with Recall on; on the questions, the gateway arm used the archive search. The rules were committed before the first pair. Evidence: <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">result JSON</a>, <a href="/docs-cn/context-mode/benchmarks/prereg/long-session-amendment-4-prereg.md">the plan</a>, <a href="/docs-cn/context-mode/benchmarks/long-session/index.json">every file</a>.</li>
+</ul>
+<p><strong>What it means for you.</strong> A long session costs less than it does direct, and an early detail comes back from the archive, not from a summary.</p>
+<h3 id="quality-replay">Quality replay, no model</h3>
+<ul>
+  <li><strong>Method.</strong> The 1M-window session above, rebuilt and run through Recall's real code, request by request. No model call and no network, so it cost $0. "In the body" means the exact answer is in what the gateway sends to the model.</li>
+  <li><strong>The index and auto-recall.</strong> Answers in the body: <a href="/docs-cn/context-mode/benchmarks/recall/replay/visibility.json">5 of 10</a> with the old index, <a href="/docs-cn/context-mode/benchmarks/recall/replay/visibility.json">8 of 10</a> with the new index, <a href="/docs-cn/context-mode/benchmarks/recall/replay/visibility.json">10 of 10</a> with auto-recall, which puts the matching archived line in before the question.</li>
+  <li><strong>The paired run's questions.</strong> <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">17 of 17</a> replayed questions are in the body under the new rules, with <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">0 re-layouts</a>.</li>
+  <li><strong>A longer session on a 200K client.</strong> Recall acts <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">4 times</a>, <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">0 requests</a> go over 200K, and <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">10 of 10</a> answers stay in the body. The old rules sent <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">3 requests</a> over 200K and had <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">4 of 10</a>.</li>
+</ul>
+<h3 id="live-checks">Live checks</h3>
+<ul>
+  <li><strong>Claude Code.</strong> A real <code>claude -p</code> turn on the owner's account: <a href="/docs-cn/context-mode/benchmarks/recall/live/claude-code-check.json">passed</a>. The second turn showed the "recalled" line, and its answer held a value only the archive had.</li>
+  <li><strong>Codex.</strong> <a href="/docs-cn/context-mode/benchmarks/recall/live/codex-check.json">2 of 2</a> runs completed, and the answer held the value.</li>
+</ul>
+<h3 id="read-speed">Read speed</h3>
+<ul>
+  <li><strong>Objects beside the gateway.</strong> New thread objects now open in the gateway's own region: <a href="/docs-cn/context-mode/benchmarks/recall/speed/placement.json">4 of 5</a> did on the first try. Recall's thread read, p50 / p90: <a href="/docs-cn/context-mode/benchmarks/recall/speed/placement.json">18 / 297 ms</a> before, <a href="/docs-cn/context-mode/benchmarks/recall/speed/placement.json">16 / 54 ms</a> after.</li>
+  <li><strong>Under load.</strong> Bursts of 10 sub-agents every 75 seconds: thread read p50 <a href="/docs-cn/context-mode/benchmarks/recall/speed/load-rerun.json">15 ms</a>, p99 <a href="/docs-cn/context-mode/benchmarks/recall/speed/load-rerun.json">145 ms</a>, with <a href="/docs-cn/context-mode/benchmarks/recall/speed/load-rerun.json">0 read failures</a> in every window.</li>
+</ul>
+<!-- /RECALL_AB_RESULT -->
+<h3 id="owner-session">The owner's main session</h3>
+<ul>
+  <li><strong>Session.</strong> The owner's main Claude Code session, 2026-10-02, from 15:25 to 18:52 UTC (Recall turned on at 17:25). Read from the gateway's ledger.</li>
+  <li><strong>Before.</strong> 11 requests, 757,803 tokens per request on average.</li>
+  <li><strong>After.</strong> 29 requests where Recall held the layout: 150,638 tokens per request on average. On 6 requests Recall stepped aside and sent the full history, 799,413 tokens. The client still held its full history of about 17 MB.</li>
+  <li><strong>Health.</strong> 0 upstream errors. Claude Code did not compact in this window.</li>
+  <li><strong>Evidence.</strong> <a href="/docs-cn/context-mode/benchmarks/data/recall-live-canary-2026-10-02.json">Session JSON</a>.</li>
+</ul>
+<h3 id="recall-probe">Recall probe: deleted tool output</h3>
+<ul>
+  <li><strong>Method.</strong> Real <code>claude -p</code> on Claude Opus 5.5, through the gateway. Each run planted 6 facts in tool output, then deleted the files from disk, so the facts lived only in the archive. 2 runs: 12 questions with one exact answer each.</li>
+  <li><strong>Result.</strong> 12 of 12 exact answers. The model found every one by searching with words, not by id. Evidence: <a href="/docs-cn/context-mode/benchmarks/data/recall-probe-2026-10-02-run1.json">run 1 JSON</a>, <a href="/docs-cn/context-mode/benchmarks/data/recall-probe-2026-10-02-run2.json">run 2 JSON</a>.</li>
+</ul>
+<h3 id="decisions-check">Decisions check</h3>
+<ul>
+  <li><strong>Method.</strong> The user answers a question early in a session. Later, in the same conversation and in a new one, the agent reaches the point where it would ask it again. A second worktree of the same project runs the same task.</li>
+  <li><strong>Result.</strong> 0 re-asks: the model followed the decision. The decision stays with its own worktree.</li>
+</ul>
+
+<h2 id="verify">Verify it yourself</h2>
+<p>Every evidence file holds the token counts of each call and the list price we used, so you can recompute every dollar yourself. A checking script is available on request.</p>
+
+<h2 id="compared">Compared with other approaches</h2>
+<p>From each vendor's own pages, read on 2026-10-02. "Not stated" means the page we read does not say.</p>
+<div class="tablewrap"><table class="plain">
+  <thead><tr><th>Approach</th><th>Keeps every detail recallable</th><th>Exact copy</th><th>Knows what changed</th><th>Cost on a long session</th><th>No change to how you work</th></tr></thead>
+  <tbody>
+    <tr class="us"><td><strong>Context Mode Recall</strong></td><td>Yes. Every older message and tool call is archived, word for word except masked secrets and e-mail addresses.</td><td>Yes, by id. Images come back as images.</td><td>Yes. A file read later edited says "changed at"; "as of" asks what was known then.</td><td>Each request carries your recent work and the index, not the whole history.</td><td>Yes, after one setup command.</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/how-claude-code-works">Claude Code auto-compact</a></td><td>No. Older history becomes a summary; early instructions can get lost.</td><td>No</td><td>No</td><td>Grows with every turn until the window, then drops to the summary.</td><td>Yes, it is built in.</td></tr>
+    <tr><td>Memory tools: <a href="https://docs.mem0.ai/integrations/claude-code">mem0</a>, <a href="https://github.com/supermemoryai/claude-supermemory">supermemory</a>, <a href="https://github.com/thedotmack/claude-mem">claude-mem</a></td><td>What the tool chose to keep: facts, notes or saved conversations</td><td>Not stated</td><td>Not stated</td><td>The client still sends its full history and compacts at its window. The tool adds its own tokens.</td><td>A plugin or hooks on each machine.</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Where Context Mode differs.</strong> Recall does not choose what to keep. It keeps everything, points to it from the index, and lets the agent fetch the exact item. It also shortens what each request carries, which a memory tool does not do.</p>
+<p><strong>Where others are stronger.</strong></p>
+<ul>
+  <li>Auto-compact needs no account and no network hop, and it works the same in every Claude Code setup.</li>
+  <li>Memory tools cover more clients, such as Cursor. Recall works in the apps Context Mode connects: Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi.</li>
+  <li>A summary is short. Recall's index grows with the session, and an agent that does not search can miss what only the archive holds.</li>
+</ul>
+
+<h2 id="privacy">Privacy and retention</h2>
+<ul>
+  <li><strong>Where it lives.</strong> In your account's own store on the gateway. Your account is the wall between tenants.</li>
+  <li><strong>Masking.</strong> Before archived text is stored, known secret formats and e-mail addresses are masked, as in <a href="/docs-cn/context-mode/docs/search">Search</a>. Everything else reads back word for word.</li>
+  <li><strong>Retention.</strong> Older work is kept for your retention period (default 90 days), then deleted each night. Facts learned from it stay, with their link marked as expired.</li>
+  <li><strong>Deletion.</strong> "Forget this project" deletes the project's archive, its search index and every fact that came from it.</li>
+  <li><strong>Team.</strong> Nothing is shared with your team unless you turn on sharing for that project.</li>
+  <li><strong>Subagents.</strong> A subagent searches in its parent conversation's scope.</li>
+</ul>
+
+<h2 id="limits">Limits</h2>
+<ul>
+  <li><strong>Codex and other apps.</strong> Recall works in every connected app, and was tested live on Claude Code and Codex.</li>
+  <li><strong>Sample size.</strong> The paired runs have 3 and 4 pairs on Claude Opus 5.5. The token figures come from one person's real sessions. The recall probe has 12 questions; the decisions check is one scenario.</li>
+  <li><strong>The agent must search.</strong> An older detail is in the archive, not in view. If the model does not search, it does not see it. The index and the tool description tell it when to search.</li>
+  <li><strong>A cache write per layout.</strong> Each new layout writes the shorter prompt to the cache once. Recall only does it at the moments listed above.</li>
+  <li><strong>Masked text.</strong> A masked secret or e-mail address cannot be read back.</li>
+</ul>
+
+<p>Compared with other tools: see the <a href="/docs-cn/context-mode/docs/landscape#memory">landscape</a>.</p>
+
+<div class="next">
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">Connect your agent</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/recall">Recall overview</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/memory">Memory</a>
+</div>
+<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/active-context"><span>Previous</span><b>Active Context</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/memory"><span>Next</span><b>Memory</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#summary">Summary</a><a href="#before-after">One long session, two endings</a><a href="#problem">The problem</a><a href="#how-it-works">How it works</a><a href="#finding">Finding things: context-mode-search</a><a href="#decisions">Decisions</a><a href="#scopes">Scopes</a><a href="#settings">Settings</a><a href="#terminal">What you see in the terminal</a><a href="#savings">What you save</a><a href="#try-it">Try it in 5 minutes</a><a href="#with-memory">Recall and Memory together</a><a href="#evaluation">Evaluation</a><a href="#verify">Verify it yourself</a><a href="#compared">Compared with other approaches</a><a href="#privacy">Privacy and retention</a><a href="#limits">Limits</a></aside></main>
+<footer>
+  <div class="wrap x-foot-grid">
+    <div class="x-foot-brand">
+      <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+      <p>编码智能体与模型之间的控制面。</p>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">产品</p>
+      <a href="/docs-cn/context-mode/">Context Mode</a>
+      <a href="/docs-cn/context-mode/engine">Engine</a>
+      <a href="/docs-cn/context-mode/open-source/stats">开源数据</a>
+      <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+      <a href="/docs-cn/context-mode/recall">召回</a>
+      <a href="/docs-cn/context-mode/protect">保护</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">资源</p>
+      <a href="/docs-cn/context-mode/docs">文档</a>
+      <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+      <a href="/docs-cn/context-mode/docs/ci">无头 CI</a>
+      <a href="/docs-cn/context-mode/pricing">定价</a>
+      <a href="/docs-cn/context-mode/blog">博客</a>
+      <a href="https://status.contextmode.ai">状态</a>
+      <a href="/docs-cn/context-mode/brand">品牌</a>
+      <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+    </div>
+    <div class="x-foot-col footer-bench">
+      <p class="x-foot-h">基准测试</p>
+      <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+      <a href="/docs-cn/context-mode/benchmarks/vs-induction">对比 Induction</a>
+      <a href="/docs-cn/context-mode/try">试用</a>
+      <a href="https://github.com/contextmode/ci-agent-bench/generate">复现</a>
+    </div>
+    <div class="x-foot-col footer-guides">
+      <p class="x-foot-h">指南</p>
+      <a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a>
+      <a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">什么是编码智能体网关？</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">公司</p>
+      <a href="/docs-cn/context-mode/about">关于</a>
+      <a href="/docs-cn/context-mode/contact">联系</a>
+      <a href="/docs-cn/context-mode/privacy">隐私</a>
+      <a href="/docs-cn/context-mode/security">安全</a>
+      <a href="/docs-cn/context-mode/partners">合作伙伴</a>
+      <a href="https://console.contextmode.ai/app">控制台</a>
+      <a href="https://github.com/mksglu/context-mode">GitHub</a>
+      <a href="mailto:sales@context-mode.com">联系销售</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="x-foot-base">
+    <span>© 2026 MKSF LTD <a class="x-foot-status" href="https://status.contextmode.ai"><i></i><span>状态</span></a></span>
+    <span class="footer-addr">MKSF LTD · Suite 8805 5 Brayford Square · London E1 0SG · United Kingdom</span>
+  </div></div>
+</footer>
+<script>
+(()=>{const ls=[...document.querySelectorAll('.doc-toc a')];if(!ls.length)return;
+const hs=ls.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const on=()=>{let k=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<120)k=i});ls.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',on,{passive:true});on();})();
+</script>
+
+<dialog class="cm-dlg" id="cm-signup" aria-labelledby="cm-signup-h" aria-describedby="cm-signup-v">
+<div class="cm-dlg-in">
+<span class="cm-grab" aria-hidden="true"></span>
+<button class="cm-x" type="button" data-close aria-label="关闭"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+<h2 id="cm-signup-h">免费开始</h2>
+<p class="cm-val" id="cm-signup-v">Context Mode Gateway：你的编码智能体记得你的项目，你也看得见它花了多少。Context Mode Engine 从终端即可安装。</p>
+<div class="cm-prov">
+<a class="btn btn-primary" data-provider="github" href="https://console.contextmode.ai/gh-start"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>使用 GitHub 继续</a>
+<a class="btn btn-ghost" data-provider="google" href="https://console.contextmode.ai/g-start"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 009 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 013.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 000 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 00.96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>使用 Google 继续</a>
+</div>
+<p class="cm-fine">免费开始：10,000 次请求，全功能，无需信用卡。登录后，控制台会给你一条接入编码智能体的命令。</p>
+<a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
+</div>
+</dialog>
+<script src="/attribution.js" defer></script>
+<script src="/onboard.js" defer></script>
+<script src="/site.js" defer></script>
+</body>
+</html>

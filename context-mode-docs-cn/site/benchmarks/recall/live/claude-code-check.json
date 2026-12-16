@@ -1,0 +1,39 @@
+{
+ "at": "2026-10-03T20:14:26.812Z",
+ "cap_usd_per_turn": 1,
+ "cost_check": {
+  "calls": {"model": [], "models": []},
+  "calls_from": "none",
+  "coverage": {"calls": 0, "of": 3, "sum_complete": false},
+  "usd": null,
+  "usd_client": 0.0461161,
+  "usd_client_from": "turn1.cost_usd + turn2.cost_usd",
+  "usd_reason": "The gateway ledger figure was not saved for this check.",
+  "usd_recomputed": null,
+  "usd_recomputed_reason": "check_no_tokens"
+ },
+ "gw": "the deployed gateway",
+ "legend": {"col.cr": "cache read tokens", "col.cw1h": "cache write tokens, 1 hour lifetime", "col.cw5": "cache write tokens, 5 minute lifetime", "col.in": "input tokens not read from or written to the cache", "col.missing": "a token column left out of a block is all zeros; model indexes into models", "col.out": "output tokens; null = not saved per call", "from.none": "no per-call tokens were saved", "why.check_no_tokens": "This check saved no token counts, so its dollars cannot be recomputed. It is not an A/B."},
+ "model": "claude-haiku-4-5",
+ "ops": {
+  "error_statuses": [],
+  "exits": {"ok": 3},
+  "requests": 3
+ },
+ "pass": true,
+ "prices": {
+  "aliases": {"claude-haiku-4-5-20251001": "claude-haiku-4-5"},
+  "as_of": "2026-09-29",
+  "models": {
+   "claude-haiku-4-5": {"cr": 0.1, "cw1h": 2, "cw5": 1.25, "in": 1, "out": 5},
+   "claude-opus-5-5": {"cr": 0.2, "cw1h": 8, "cw5": 5, "in": 4, "out": 20}
+  },
+  "source_url": "https://www.anthropic.com/pricing",
+  "unit": "USD per million tokens"
+ },
+ "schema": "context-mode.benchmark-evidence/2",
+ "session": "d565f733-f140-4d12-b058-1e9b86750ee9",
+ "tenant": "withheld (disposable test tenant)",
+ "turn1": {"api_error": false, "cost_usd": 0.0216239, "error_kind": "success", "exit": 0, "gen_done": true},
+ "turn2": {"answer_has_marker": true, "api_error": false, "banner_context_mode": true, "banner_recalled": true, "cost_usd": 0.024492200000000002, "error_kind": "success", "exit": 0}
+}

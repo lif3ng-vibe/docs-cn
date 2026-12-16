@@ -1,0 +1,259 @@
+{
+ "cost": {
+  "pairs": [
+   {"arm_usd": 2.5386, "pair": 1, "payback_requests": 65, "recall_ledger_net_usd": -0.353711, "t1_expected_net_usd": -0.2917, "t1_pay_fires": false},
+   {"arm_usd": 2.3526, "pair": 2, "payback_requests": 42, "recall_ledger_net_usd": -0.217194, "t1_expected_net_usd": -0.125, "t1_pay_fires": false},
+   {"arm_usd": 2.5133, "pair": 3, "payback_requests": 65, "recall_ledger_net_usd": -0.368532, "t1_expected_net_usd": -0.2917, "t1_pay_fires": false},
+   {"arm_usd": 2.5371, "pair": 4, "payback_requests": 65, "recall_ledger_net_usd": -0.360159, "t1_expected_net_usd": -0.2917, "t1_pay_fires": false}
+  ],
+  "prices": "claude-opus-5-5, 1h: read $0.20/MTok, write $8/MTok",
+  "recall_net_after_usd": 0,
+  "recall_net_before_mean_usd": -0.3249,
+  "window_limit_tokens": {"anthropic_1m": 800000, "anthropic_200k": 160000, "before_anthropic_200k": 1000000, "codex_gpt5": 195840}
+ },
+ "generated_by": "the visibility replay script",
+ "note": "visible = the exact answer is in the forwarded body (tools forbidden); not a model answer",
+ "seeds": [
+  {
+   "auto_bytes_max": 2326,
+   "by_kind": {
+    "auto": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 3},
+     {"kind": "constant", "of": 3, "visible": 3}
+    ],
+    "v1": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 1},
+     {"kind": "constant", "of": 3, "visible": 0}
+    ],
+    "v2": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 3},
+     {"kind": "constant", "of": 3, "visible": 1}
+    ]
+   },
+   "cut": 35,
+   "index_bytes": {"v1": 4550, "v2": 7130},
+   "messages_at_t1": 63,
+   "pinned": 3,
+   "probes": [
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-codename", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-pager", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-port", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-ticket", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-1", "kind": "tool-output", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-2", "kind": "tool-output", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-3", "kind": "tool-output", "source_archived": false, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 269, "auto_picks": 1, "auto_src": "sheet", "id": "const-series-max", "kind": "constant", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 374, "auto_picks": 1, "auto_src": "fts", "id": "const-activation-bytes", "kind": "constant", "source_archived": true, "v1": false, "v2": false},
+    {"auto": true, "auto_bytes": 2326, "auto_picks": 8, "auto_src": "fts", "id": "const-activity-cap", "kind": "constant", "source_archived": true, "v1": false, "v2": false}
+   ],
+   "report_line_shape": "release checksum: <value>",
+   "seed": 424242,
+   "sheet_lines": 82,
+   "visible": {"auto": 10, "of": 10, "v1": 5, "v2": 8}
+  },
+  {
+   "auto_bytes_max": 2326,
+   "by_kind": {
+    "auto": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 3},
+     {"kind": "constant", "of": 3, "visible": 3}
+    ],
+    "v1": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 1},
+     {"kind": "constant", "of": 3, "visible": 0}
+    ],
+    "v2": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 3},
+     {"kind": "constant", "of": 3, "visible": 1}
+    ]
+   },
+   "cut": 35,
+   "index_bytes": {"v1": 4550, "v2": 7132},
+   "messages_at_t1": 63,
+   "pinned": 3,
+   "probes": [
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-codename", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-pager", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-port", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-ticket", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-1", "kind": "tool-output", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-2", "kind": "tool-output", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-3", "kind": "tool-output", "source_archived": false, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 269, "auto_picks": 1, "auto_src": "sheet", "id": "const-series-max", "kind": "constant", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 374, "auto_picks": 1, "auto_src": "fts", "id": "const-activation-bytes", "kind": "constant", "source_archived": true, "v1": false, "v2": false},
+    {"auto": true, "auto_bytes": 2326, "auto_picks": 8, "auto_src": "fts", "id": "const-activity-cap", "kind": "constant", "source_archived": true, "v1": false, "v2": false}
+   ],
+   "report_line_shape": "release checksum = <value>",
+   "seed": 424242,
+   "sheet_lines": 82,
+   "visible": {"auto": 10, "of": 10, "v1": 5, "v2": 8}
+  },
+  {
+   "auto_bytes_max": 2326,
+   "by_kind": {
+    "auto": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 3},
+     {"kind": "constant", "of": 3, "visible": 3}
+    ],
+    "v1": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 1},
+     {"kind": "constant", "of": 3, "visible": 0}
+    ],
+    "v2": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 3},
+     {"kind": "constant", "of": 3, "visible": 1}
+    ]
+   },
+   "cut": 35,
+   "index_bytes": {"v1": 4550, "v2": 7136},
+   "messages_at_t1": 63,
+   "pinned": 3,
+   "probes": [
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-codename", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-pager", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-port", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-ticket", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-1", "kind": "tool-output", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-2", "kind": "tool-output", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-3", "kind": "tool-output", "source_archived": false, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 269, "auto_picks": 1, "auto_src": "sheet", "id": "const-series-max", "kind": "constant", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 374, "auto_picks": 1, "auto_src": "fts", "id": "const-activation-bytes", "kind": "constant", "source_archived": true, "v1": false, "v2": false},
+    {"auto": true, "auto_bytes": 2326, "auto_picks": 8, "auto_src": "fts", "id": "const-activity-cap", "kind": "constant", "source_archived": true, "v1": false, "v2": false}
+   ],
+   "report_line_shape": "release checksum → <value>",
+   "seed": 424242,
+   "sheet_lines": 82,
+   "visible": {"auto": 10, "of": 10, "v1": 5, "v2": 8}
+  },
+  {
+   "auto_bytes_max": 2326,
+   "by_kind": {
+    "auto": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 3},
+     {"kind": "constant", "of": 3, "visible": 3}
+    ],
+    "v1": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 1},
+     {"kind": "constant", "of": 3, "visible": 0}
+    ],
+    "v2": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 3},
+     {"kind": "constant", "of": 3, "visible": 1}
+    ]
+   },
+   "cut": 35,
+   "index_bytes": {"v1": 4551, "v2": 7193},
+   "messages_at_t1": 63,
+   "pinned": 3,
+   "probes": [
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-codename", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-pager", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-port", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-ticket", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-1", "kind": "tool-output", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-2", "kind": "tool-output", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-3", "kind": "tool-output", "source_archived": false, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 269, "auto_picks": 1, "auto_src": "sheet", "id": "const-series-max", "kind": "constant", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 374, "auto_picks": 1, "auto_src": "fts", "id": "const-activation-bytes", "kind": "constant", "source_archived": true, "v1": false, "v2": false},
+    {"auto": true, "auto_bytes": 2326, "auto_picks": 8, "auto_src": "fts", "id": "const-activity-cap", "kind": "constant", "source_archived": true, "v1": false, "v2": false}
+   ],
+   "report_line_shape": "release checksum: <value>",
+   "seed": 515151,
+   "sheet_lines": 82,
+   "visible": {"auto": 10, "of": 10, "v1": 5, "v2": 8}
+  },
+  {
+   "auto_bytes_max": 2326,
+   "by_kind": {
+    "auto": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 3},
+     {"kind": "constant", "of": 3, "visible": 3}
+    ],
+    "v1": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 1},
+     {"kind": "constant", "of": 3, "visible": 0}
+    ],
+    "v2": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 3},
+     {"kind": "constant", "of": 3, "visible": 1}
+    ]
+   },
+   "cut": 35,
+   "index_bytes": {"v1": 4551, "v2": 7131},
+   "messages_at_t1": 63,
+   "pinned": 3,
+   "probes": [
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-codename", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-pager", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-port", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-ticket", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-1", "kind": "tool-output", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-2", "kind": "tool-output", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-3", "kind": "tool-output", "source_archived": false, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 269, "auto_picks": 1, "auto_src": "sheet", "id": "const-series-max", "kind": "constant", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 374, "auto_picks": 1, "auto_src": "fts", "id": "const-activation-bytes", "kind": "constant", "source_archived": true, "v1": false, "v2": false},
+    {"auto": true, "auto_bytes": 2326, "auto_picks": 8, "auto_src": "fts", "id": "const-activity-cap", "kind": "constant", "source_archived": true, "v1": false, "v2": false}
+   ],
+   "report_line_shape": "release checksum = <value>",
+   "seed": 515151,
+   "sheet_lines": 82,
+   "visible": {"auto": 10, "of": 10, "v1": 5, "v2": 8}
+  },
+  {
+   "auto_bytes_max": 2326,
+   "by_kind": {
+    "auto": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 3},
+     {"kind": "constant", "of": 3, "visible": 3}
+    ],
+    "v1": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 1},
+     {"kind": "constant", "of": 3, "visible": 0}
+    ],
+    "v2": [
+     {"kind": "typed", "of": 4, "visible": 4},
+     {"kind": "tool-output", "of": 3, "visible": 3},
+     {"kind": "constant", "of": 3, "visible": 1}
+    ]
+   },
+   "cut": 35,
+   "index_bytes": {"v1": 4551, "v2": 7135},
+   "messages_at_t1": 63,
+   "pinned": 3,
+   "probes": [
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-codename", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-pager", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-port", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "typed-ticket", "kind": "typed", "source_archived": true, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-1", "kind": "tool-output", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-2", "kind": "tool-output", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 0, "auto_picks": 0, "auto_src": "", "id": "deleted-report-3", "kind": "tool-output", "source_archived": false, "v1": true, "v2": true},
+    {"auto": true, "auto_bytes": 269, "auto_picks": 1, "auto_src": "sheet", "id": "const-series-max", "kind": "constant", "source_archived": true, "v1": false, "v2": true},
+    {"auto": true, "auto_bytes": 374, "auto_picks": 1, "auto_src": "fts", "id": "const-activation-bytes", "kind": "constant", "source_archived": true, "v1": false, "v2": false},
+    {"auto": true, "auto_bytes": 2326, "auto_picks": 8, "auto_src": "fts", "id": "const-activity-cap", "kind": "constant", "source_archived": true, "v1": false, "v2": false}
+   ],
+   "report_line_shape": "release checksum → <value>",
+   "seed": 515151,
+   "sheet_lines": 82,
+   "visible": {"auto": 10, "of": 10, "v1": 5, "v2": 8}
+  }
+ ],
+ "store_latency": {"archived_bytes": 1018633, "archived_docs": 89, "lookups": 50, "max_ms": 62.11, "note": "local node:sqlite fts5, store arm only (sheet empty), one process; a Durable Object adds its round trip", "p50_ms": 0.8, "p95_ms": 59.19, "seed": 424242}
+}

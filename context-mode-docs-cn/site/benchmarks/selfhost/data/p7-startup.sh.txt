@@ -1,0 +1,24 @@
+#!/bin/bash
+# p7/startup.sh — node cold start with engines up: stop both OpenOrange nodes, start them again, time to ready + first DO read, then idle RSS ~20 s after ready.
+R=/workspace/selfhost-research; cd $R; S=state/p6
+for n in 1 2; do touch $S/ostop$n; kill -TERM $(cat $S/orange$n.pid) 2>/dev/null; done
+for i in $(seq 1 120); do a=0; for n in 1 2; do kill -0 $(cat $S/osup$n.pid) 2>/dev/null && a=1; done; [ $a = 0 ] && break; sleep 1; done
+pkill -9 -f 'oo-cli/node_modules'; rm -f $S/ostop1 $S/ostop2; sleep 3
+for n in 1 2; do setsid -f p3/airgap/inns.sh $R/p6/orange-sup.sh $n > /dev/null 2>&1; done
+bash p6/coldmeasure.sh orange 9917 http://10.77.0.2:9917/cdn-cgi/orange/ready http://10.77.0.2:9927/cdn-cgi/orange/ready
+sleep 20
+for n in 1 2; do python3 - $(cat $S/orange$n.pid) $n >> p6/results/orange.jsonl <<'PY'
+import os,sys,json
+root,node=int(sys.argv[1]),int(sys.argv[2]); kids={}
+for d in os.listdir('/proc'):
+    if d.isdigit():
+        try: pp=int(open(f'/proc/{d}/stat').read().rsplit(')',1)[1].split()[1]); kids.setdefault(pp,[]).append(int(d))
+        except Exception: pass
+tot=0; st=[root]
+while st:
+    p=st.pop(); st+=kids.get(p,[])
+    try: tot+=int(open(f'/proc/{p}/statm').read().split()[1])*4096
+    except Exception: pass
+print(json.dumps({"step":"node_rss_idle","node":node,"rss_mb":round(tot/2**20)}))
+PY
+done

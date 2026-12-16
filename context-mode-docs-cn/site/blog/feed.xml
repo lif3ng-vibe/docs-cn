@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Context Mode blog</title>
+  <subtitle>How Context Mode is built, what changed, and what we measured.</subtitle>
+  <link href="https://contextmode.ai/blog"/>
+  <link rel="self" href="https://contextmode.ai/blog/feed.xml"/>
+  <id>https://contextmode.ai/blog</id>
+  <updated>2026-12-12T00:00:00Z</updated>
+  <author><name>Context Mode</name><uri>https://contextmode.ai</uri></author>
+  <entry>
+    <title>workerd vs OpenOrange + Rivet, rerun on dedicated VMs</title>
+    <link href="https://contextmode.ai/blog/workerd-vs-openorange-rivet-on-dedicated-vms"/>
+    <id>https://contextmode.ai/blog/workerd-vs-openorange-rivet-on-dedicated-vms</id>
+    <published>2026-12-12T00:00:00Z</published>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary>workerd 1.20261210.1 against OpenOrange 1.0.9 with Rivet Engine 3.1.3 on dedicated Celesto xl VMs. The slow disk we hit, the RAM disk we gave both runtimes, and side-by-side latency, throughput, 1,000-tenant scale, kill -9 and rolling restart results.</summary>
+  </entry>
+  <entry>
+    <title>Self-hosting Durable Objects: celld, workerd, Rivet, Cloudflare</title>
+    <link href="https://contextmode.ai/blog/four-ways-to-self-host-durable-objects"/>
+    <id>https://contextmode.ai/blog/four-ways-to-self-host-durable-objects</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>We ran one gateway on four platforms and measured quality, latency, throughput, scale, crashes, restarts, memory and air gap on a shared test machine. Updated December 8 with a rerun on the newest versions: the workerd #8275 fix and the Rivet restart fixes, measured. Tables with sample sizes and 95% ranges, the machine specs, the limits of the study, and a question for the celld, workerd and Rivet teams.</summary>
+  </entry>
+  <entry>
+    <title>Your Mac can skip post-quantum SSH. Check it in one command.</title>
+    <link href="https://contextmode.ai/blog/post-quantum-ssh-on-your-mac"/>
+    <id>https://contextmode.ai/blog/post-quantum-ssh-on-your-mac</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>The 2 December post-quantum guidance, why macOS 26 skips post-quantum SSH key exchange, the check and the one-line fix in ~/.ssh/config, and our test that shows the line fails on OpenSSH older than 9.9.</summary>
+  </entry>
+  <entry>
+    <title>Context Mode 2.0: what we rebuilt and what we learned</title>
+    <link href="https://contextmode.ai/blog/context-mode-2-0"/>
+    <id>https://contextmode.ai/blog/context-mode-2-0</id>
+    <published>2026-11-02T00:00:00Z</published>
+    <updated>2026-11-02T00:00:00Z</updated>
+    <summary>Context Mode 2.0 is a free plugin that runs on your machine in 10 coding agents. What changed from the 1.x line and why, the numbers with their sources, eight lessons, and how to install it with your agent&apos;s own command.</summary>
+  </entry>
+  <entry>
+    <title>One gateway for 7 coding agents: Pi, OpenCode, T3 Code</title>
+    <link href="https://contextmode.ai/blog/seven-coding-agents-one-gateway"/>
+    <id>https://contextmode.ai/blog/seven-coding-agents-one-gateway</id>
+    <published>2026-10-28T00:00:00Z</published>
+    <updated>2026-10-28T00:00:00Z</updated>
+    <summary>Context Mode now connects 7 apps: Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. Install each app its makers&apos; way, then run npx @context-mode/cli. One console, one memory store, plain per-app limits.</summary>
+  </entry>
+  <entry>
+    <title>Claude Desktop with Context Mode: memory, skills, saving</title>
+    <link href="https://contextmode.ai/blog/claude-desktop-context-mode"/>
+    <id>https://contextmode.ai/blog/claude-desktop-context-mode</id>
+    <published>2026-10-28T00:00:00Z</published>
+    <updated>2026-10-28T00:00:00Z</updated>
+    <summary>Claude Desktop has a third-party inference mode. Turn it on, run npx @context-mode/cli setup --agent claude-desktop, quit with Cmd+Q, and every request gets Saving, Memory, Skills, Instructions and Recall. What works and how to undo it.</summary>
+  </entry>
+  <entry>
+    <title>Codex Desktop (ChatGPT app) now runs with Context Mode</title>
+    <link href="https://contextmode.ai/blog/codex-desktop-context-mode"/>
+    <id>https://contextmode.ai/blog/codex-desktop-context-mode</id>
+    <published>2026-10-28T00:00:00Z</published>
+    <updated>2026-10-28T00:00:00Z</updated>
+    <summary>Codex Desktop, the Codex inside the ChatGPT app, reads ~/.codex/config.toml. One command writes it once for the app and the CLI, with a backup first and only its own lines changed. What you get and how to undo it.</summary>
+  </entry>
+  <entry>
+    <title>Pi coding agent with Context Mode: memory, skills, saving</title>
+    <link href="https://contextmode.ai/blog/pi-coding-agent-context-mode"/>
+    <id>https://contextmode.ai/blog/pi-coding-agent-context-mode</id>
+    <published>2026-10-28T00:00:00Z</published>
+    <updated>2026-10-28T00:00:00Z</updated>
+    <summary>Install Pi its own way, run one command, and every Pi request gets Saving, Memory, Skills, Instructions and Recall. What setup writes in models.json and which logins work.</summary>
+  </entry>
+  <entry>
+    <title>Connect OpenCode to Context Mode in one command</title>
+    <link href="https://contextmode.ai/blog/opencode-context-mode"/>
+    <id>https://contextmode.ai/blog/opencode-context-mode</id>
+    <published>2026-10-29T00:00:00Z</published>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <summary>OpenCode now runs through Context Mode. Install OpenCode its own way, add your Anthropic API key, run npx @context-mode/cli setup --agent opencode. What it changes, what you get, and the limits.</summary>
+  </entry>
+  <entry>
+    <title>T3 Code now runs through Context Mode</title>
+    <link href="https://contextmode.ai/blog/t3-code-context-mode"/>
+    <id>https://contextmode.ai/blog/t3-code-context-mode</id>
+    <published>2026-10-28T00:00:00Z</published>
+    <updated>2026-10-28T00:00:00Z</updated>
+    <summary>How to connect T3 Code to Context Mode. T3 Code runs the Claude Code and Codex you already have. Install T3 Code its own way, then run npx @context-mode/cli setup --agent t3code: both configs are set once each. What you get and what setup changes.</summary>
+  </entry>
+  <entry>
+    <title>How Context Mode cuts the cost of AI agents in CI</title>
+    <link href="https://contextmode.ai/blog/how-context-mode-cuts-ci-agent-cost"/>
+    <id>https://contextmode.ai/blog/how-context-mode-cuts-ci-agent-cost</id>
+    <published>2026-11-02T00:00:00Z</published>
+    <updated>2026-11-02T00:00:00Z</updated>
+    <summary>A CI agent repeats the same job and re-sends the same prompt. The five levers that cut that cost, what no proxy can change, and the paired results with their 95% ranges.</summary>
+  </entry>
+  <entry>
+    <title>Where the money goes in a CI agent run</title>
+    <link href="https://contextmode.ai/blog/where-the-money-goes-in-a-ci-agent-run"/>
+    <id>https://contextmode.ai/blog/where-the-money-goes-in-a-ci-agent-run</id>
+    <published>2026-11-02T00:00:00Z</published>
+    <updated>2026-11-02T00:00:00Z</updated>
+    <summary>A direct CI run split by cause, the list prices behind it, and the cache write and read rule that decides whether removing tokens saves money.</summary>
+  </entry>
+  <entry>
+    <title>What we learned measuring AI agents in CI</title>
+    <link href="https://contextmode.ai/blog/what-we-learned-measuring-ai-agents-in-ci"/>
+    <id>https://contextmode.ai/blog/what-we-learned-measuring-ai-agents-in-ci</id>
+    <published>2026-11-02T00:00:00Z</published>
+    <updated>2026-11-02T00:00:00Z</updated>
+    <summary>How we measure CI agent cost, what went wrong, and the rules we run by now. Each rule links the file that shows it.</summary>
+  </entry>
+  <entry>
+    <title>tau3-banking: -39% agent cost, measured in the open</title>
+    <link href="https://contextmode.ai/blog/tau3-banking-39-percent-agent-cost"/>
+    <id>https://contextmode.ai/blog/tau3-banking-39-percent-agent-cost</id>
+    <published>2026-11-02T00:00:00Z</published>
+    <updated>2026-11-02T00:00:00Z</updated>
+    <summary>The tau3-banking result, how it was run, what is public, and how to rerun the analysis. Side by side with Induction&apos;s published numbers.</summary>
+  </entry>
+  <entry>
+    <title>Headless CI: what we learned about cost per run</title>
+    <link href="https://contextmode.ai/blog/coding-agent-in-ci-context-mode"/>
+    <id>https://contextmode.ai/blog/coding-agent-in-ci-context-mode</id>
+    <published>2026-11-01T00:00:00Z</published>
+    <updated>2026-11-01T00:00:00Z</updated>
+    <summary>A coding agent in CI sends the same long prompt on every pull request. What we measured through the gateway, what we learned about CI cost, how it saves, and the two commands that turn it on, with the proof and a way to repeat it.</summary>
+  </entry>
+  <entry>
+    <title>Worker exceeded memory limit: 18 days on Cloudflare Workers</title>
+    <link href="https://contextmode.ai/blog/workers-memory-limit"/>
+    <id>https://contextmode.ai/blog/workers-memory-limit</id>
+    <published>2026-10-23T00:00:00Z</published>
+    <updated>2026-10-23T00:00:00Z</updated>
+    <summary>Your coding agent showed &quot;API Error&quot; because a Cloudflare Worker isolate ran out of memory. The causes (a 64-character slice that kept 25 MB alive, an unbounded queue, garbage made faster than GC frees it), the move to Rust and Wasm, our mistakes, and a checklist.</summary>
+  </entry>
+  <entry>
+    <title>One night with Cloudflare&apos;s on-demand Workers profiling</title>
+    <link href="https://contextmode.ai/blog/cloudflare-on-demand-profiling"/>
+    <id>https://contextmode.ai/blog/cloudflare-on-demand-profiling</id>
+    <published>2026-10-10T00:00:00Z</published>
+    <updated>2026-10-10T00:00:00Z</updated>
+    <summary>Logs could not explain why our busiest Durable Object queued for seconds. Cloudflare&apos;s on-demand profiling could. What the profiles showed, what we fixed in one night, the pitfalls, our mistakes, and our wish list.</summary>
+  </entry>
+  <entry>
+    <title>Wrong skills, noisy memory, false resumes: the fixes behind them</title>
+    <link href="https://contextmode.ai/blog/why-we-moved-decisions-to-clef"/>
+    <id>https://contextmode.ai/blog/why-we-moved-decisions-to-clef</id>
+    <published>2026-10-09T00:00:00Z</published>
+    <updated>2026-10-09T00:00:00Z</updated>
+    <summary>Your agent loaded the wrong skill, got facts it did not need, or replayed yesterday&apos;s session after a &quot;hi&quot;. We moved those choices to Cloudflare&apos;s Clef decision models, measured each move, and shipped three of four.</summary>
+  </entry>
+  <entry>
+    <title>The right skill on the right turn, or none at all</title>
+    <link href="https://contextmode.ai/blog/the-right-skill-at-the-right-time"/>
+    <id>https://contextmode.ai/blog/the-right-skill-at-the-right-time</id>
+    <published>2026-10-09T00:00:00Z</published>
+    <updated>2026-10-09T00:00:00Z</updated>
+    <summary>Skills only help if the right one loads on the right turn and stays out when you are chatting. How Context Mode now makes that choice and what improved (4 of 10 to 10 of 10 on a small sample, p95 from 4,728 ms to 612 ms).</summary>
+  </entry>
+  <entry>
+    <title>Agent memory that knows when a fact changed</title>
+    <link href="https://contextmode.ai/blog/memory-with-two-clocks"/>
+    <id>https://contextmode.ai/blog/memory-with-two-clocks</id>
+    <published>2026-10-09T00:00:00Z</published>
+    <updated>2026-10-09T00:00:00Z</updated>
+    <summary>Your agent forgets what you said yesterday, or remembers the old answer. Context Mode memory closes facts that changed, keeps them in the right worktree, and sends back fewer, more relevant facts: 41 tokens instead of 262 in an offline eval.</summary>
+  </entry>
+  <entry>
+    <title>All-day agent sessions without compaction: how Recall works</title>
+    <link href="https://contextmode.ai/blog/recall-all-day-sessions-without-compaction"/>
+    <id>https://contextmode.ai/blog/recall-all-day-sessions-without-compaction</id>
+    <published>2026-10-09T00:00:00Z</published>
+    <updated>2026-10-09T00:00:00Z</updated>
+    <summary>A long agent session either compacts and forgets your morning, or resends the whole history on every request. Recall keeps every word in an exact archive: in a pre-registered A/B it never compacted and answered 9 of 10 early-detail questions against 4 of 10.</summary>
+  </entry>
+  <entry>
+    <title>Your agent pays for the same test log on every call</title>
+    <link href="https://contextmode.ai/blog/where-your-agent-tokens-go"/>
+    <id>https://contextmode.ai/blog/where-your-agent-tokens-go</id>
+    <published>2026-10-09T00:00:00Z</published>
+    <updated>2026-10-09T00:00:00Z</updated>
+    <summary>A test log your agent read once is paid for again on every later call. Context Mode folds it on first sight and keeps every byte in your archive. Measured Claude Code figures are on Benchmarks, each with its pairs.</summary>
+  </entry>
+  <entry>
+    <title>Why 39% fewer tokens cost us 149.6% more, and what we changed</title>
+    <link href="https://contextmode.ai/blog/token-optimization-beyond-caching"/>
+    <id>https://contextmode.ai/blog/token-optimization-beyond-caching</id>
+    <published>2026-10-09T00:00:00Z</published>
+    <updated>2026-10-09T00:00:00Z</updated>
+    <summary>Cutting tokens can raise your agent bill when it breaks the prompt cache. Here is how Context Mode trims tool schemas, holds the cached prefix still, and counts price tiers and Codex cost, with the numbers.</summary>
+  </entry>
+  <entry>
+    <title>Rules your coding agent cannot rename its way around</title>
+    <link href="https://contextmode.ai/blog/protect-rules-for-coding-agents"/>
+    <id>https://contextmode.ai/blog/protect-rules-for-coding-agents</id>
+    <published>2026-10-09T00:00:00Z</published>
+    <updated>2026-10-09T00:00:00Z</updated>
+    <summary>Guarding a coding agent by tool name misses argv shells, hidden substitutions and new agents&apos; tools. Protect now reads a shell by the shape of its input, and an API key can no longer loosen your rules: 126 of 126 production checks pass.</summary>
+  </entry>
+  <entry>
+    <title>How we prove Context Mode does not break your coding agent</title>
+    <link href="https://contextmode.ai/blog/how-we-test-a-gateway-for-two-coding-agents"/>
+    <id>https://contextmode.ai/blog/how-we-test-a-gateway-for-two-coding-agents</id>
+    <published>2026-10-09T00:00:00Z</published>
+    <updated>2026-10-09T00:00:00Z</updated>
+    <summary>Anything between your agent and the model must not break a turn or turn off a feature you pay for. Here is how we test Context Mode with both real clients, every account state, and every new model.</summary>
+  </entry>
+  <entry>
+    <title>What happens when your plan runs out: your agent keeps working</title>
+    <link href="https://contextmode.ai/blog/what-happens-when-your-plan-runs-out"/>
+    <id>https://contextmode.ai/blog/what-happens-when-your-plan-runs-out</id>
+    <published>2026-10-09T00:00:00Z</published>
+    <updated>2026-10-09T00:00:00Z</updated>
+    <summary>A quota should never break your agent in the middle of a task. When Context Mode pauses, your agent runs as plain Claude Code or Codex, with a heads-up first and a one-click way back.</summary>
+  </entry>
+  <entry>
+    <title>Durable Objects in production: 14 lessons from Slipstream</title>
+    <link href="https://contextmode.ai/blog/durable-objects-in-production"/>
+    <id>https://contextmode.ai/blog/durable-objects-in-production</id>
+    <published>2026-10-08T00:00:00Z</published>
+    <updated>2026-10-08T00:00:00Z</updated>
+    <summary>Measured lessons from rebuilding our request path on Cloudflare Workers and Durable Objects: placement, location hints, wake time and script size, the six-call limit, an RPC trap that cost us 2.5 hours, and partial indexes.</summary>
+  </entry>
+  <entry>
+    <title>Slipstream: a shorter path from your agent to the model</title>
+    <link href="https://contextmode.ai/blog/slipstream"/>
+    <id>https://contextmode.ai/blog/slipstream</id>
+    <published>2026-10-08T00:00:00Z</published>
+    <updated>2026-10-08T00:00:00Z</updated>
+    <summary>The memory stores moved to their own Worker, a request makes at most two store calls before the model call, and memory and skills are picked by newer models. What we measured, and what went wrong during the rollout.</summary>
+  </entry>
+</feed>

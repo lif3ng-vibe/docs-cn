@@ -1,0 +1,619 @@
+{
+ "schema": "ci-evidence/1",
+ "area": "fix-mention",
+ "agent": "claude-code",
+ "model": "claude-sonnet-5-5",
+ "n": 31,
+ "saving_pct": 48.2,
+ "ci_pct": [
+  43.1,
+  52.9
+ ],
+ "cheaper": "31/31",
+ "direct_usd": 0.1029,
+ "gateway_usd": 0.0547,
+ "passed_bar": true,
+ "tool_calls": [
+  304,
+  172
+ ],
+ "tool_mix_ratio": 0.566,
+ "commands": [
+  1366,
+  1412
+ ],
+ "command_ratio": 1.034,
+ "run": "live-1204",
+ "rounds": 4,
+ "pairs": [
+  {
+   "task": "echo-2994",
+   "direct_run": "a4dc0395-bba5-4bf4-9de8-83a926e24a59",
+   "gateway_run": "1048a552-5419-4172-b1be-da8f2b219c73",
+   "direct_usd": 0.07022,
+   "gateway_usd": 0.03363,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    6,
+    4
+   ],
+   "commands": [
+    35,
+    33
+   ]
+  },
+  {
+   "task": "echo-2994",
+   "direct_run": "bc1de132-1f62-4f18-bbf6-96d9708b5bf7",
+   "gateway_run": "1a2629ba-ced9-4212-a2c5-e3f8c619394f",
+   "direct_usd": 0.08297,
+   "gateway_usd": 0.0319,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    9,
+    3
+   ],
+   "commands": [
+    41,
+    36
+   ]
+  },
+  {
+   "task": "echo-2994",
+   "direct_run": "22a9a2f1-a46c-4532-b570-3d0b3ab08b2f",
+   "gateway_run": "3a2c76a7-b361-4b86-b728-cfb6bbe58f88",
+   "direct_usd": 0.09972,
+   "gateway_usd": 0.03001,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    12,
+    2
+   ],
+   "commands": [
+    18,
+    32
+   ]
+  },
+  {
+   "task": "echo-2994",
+   "direct_run": "4dcc3129-c230-4d91-b8dd-d00b4de0c690",
+   "gateway_run": "cd4197b6-4e74-4b8a-bdfa-ffa659799b1c",
+   "direct_usd": 0.07896,
+   "gateway_usd": 0.04518,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    6,
+    4
+   ],
+   "commands": [
+    67,
+    33
+   ]
+  },
+  {
+   "task": "echo-3113",
+   "direct_run": "0e788026-b7dc-4083-bea5-ce5a8f0e2fc3",
+   "gateway_run": "839d3d6a-d452-414a-9796-52a84c4ac8e8",
+   "direct_usd": 0.1671,
+   "gateway_usd": 0.1444,
+   "passed": [
+    true,
+    false
+   ],
+   "tools": [
+    9,
+    7
+   ],
+   "commands": [
+    141,
+    115
+   ]
+  },
+  {
+   "task": "echo-3113",
+   "direct_run": "1ed88b42-933c-4669-8404-e76ee5f1b3a6",
+   "gateway_run": "ec96dd6f-9fc4-47da-b119-6f0bce599c1d",
+   "direct_usd": 0.16745,
+   "gateway_usd": 0.1199,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    13,
+    9
+   ],
+   "commands": [
+    88,
+    112
+   ]
+  },
+  {
+   "task": "echo-3113",
+   "direct_run": "a7441d02-9796-4901-919e-3f6dfd921043",
+   "gateway_run": "105c77c4-070b-4c35-a1ab-8624452c1d54",
+   "direct_usd": 0.21126,
+   "gateway_usd": 0.09965,
+   "passed": [
+    true,
+    false
+   ],
+   "tools": [
+    16,
+    10
+   ],
+   "commands": [
+    129,
+    75
+   ]
+  },
+  {
+   "task": "echo-3113",
+   "direct_run": "699de2d6-2a6e-4242-a398-f2b0ceac7d59",
+   "gateway_run": "774ea751-f370-4abe-bff5-17ef2712980f",
+   "direct_usd": 0.3125,
+   "gateway_usd": 0.11162,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    23,
+    10
+   ],
+   "commands": [
+    130,
+    84
+   ]
+  },
+  {
+   "task": "mocha-6391",
+   "direct_run": "294099a9-aa57-48d9-a509-f7fb2b37504f",
+   "gateway_run": "78fe81c7-d515-4529-917a-a1a4867bcde7",
+   "direct_usd": 0.10352,
+   "gateway_usd": 0.06219,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    11,
+    8
+   ],
+   "commands": [
+    19,
+    37
+   ]
+  },
+  {
+   "task": "mocha-6391",
+   "direct_run": "fa793a3a-1599-45be-9913-4dda1d67c2b8",
+   "gateway_run": "9b43bb46-eb2c-47a8-835a-4ab867632d30",
+   "direct_usd": 0.09961,
+   "gateway_usd": 0.07373,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    10,
+    11
+   ],
+   "commands": [
+    19,
+    53
+   ]
+  },
+  {
+   "task": "mocha-6391",
+   "direct_run": "ef7881bb-c4f8-4492-96b6-e2407b514e55",
+   "gateway_run": "3cc78a76-0a9f-4349-9378-fce2b7d0baf5",
+   "direct_usd": 0.11164,
+   "gateway_usd": 0.06346,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    10,
+    9
+   ],
+   "commands": [
+    21,
+    50
+   ]
+  },
+  {
+   "task": "mocha-6391",
+   "direct_run": "52696a88-2f86-4c42-9368-75e1e493232a",
+   "gateway_run": "db64eef6-d6cc-4d6c-9ba5-15c5f0e4b363",
+   "direct_usd": 0.12524,
+   "gateway_usd": 0.05696,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    13,
+    6
+   ],
+   "commands": [
+    21,
+    25
+   ]
+  },
+  {
+   "task": "poetry-10784",
+   "direct_run": "ffcc1183-cb93-40a9-87d7-3c4be5730f4e",
+   "gateway_run": "2fabf583-6c8e-412e-b7f1-d4ed2f01ac4d",
+   "direct_usd": 0.04957,
+   "gateway_usd": 0.03131,
+   "passed": [
+    false,
+    true
+   ],
+   "tools": [
+    6,
+    4
+   ],
+   "commands": [
+    10,
+    15
+   ]
+  },
+  {
+   "task": "poetry-10784",
+   "direct_run": "5bfcd1df-47e2-4679-b8f3-c3877d950d18",
+   "gateway_run": "afbfd702-5e2a-4357-8763-7690977e2136",
+   "direct_usd": 0.08497,
+   "gateway_usd": 0.02371,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    12,
+    2
+   ],
+   "commands": [
+    17,
+    7
+   ]
+  },
+  {
+   "task": "poetry-10784",
+   "direct_run": "c1348345-ead2-4edb-89fb-51b0fafa15d6",
+   "gateway_run": "5c3ab775-cf1f-4447-9b64-5a259e1566a5",
+   "direct_usd": 0.05465,
+   "gateway_usd": 0.02474,
+   "passed": [
+    false,
+    true
+   ],
+   "tools": [
+    6,
+    2
+   ],
+   "commands": [
+    10,
+    7
+   ]
+  },
+  {
+   "task": "poetry-10784",
+   "direct_run": "fad7e0ca-f4ca-4cb0-8b3b-abffb9295110",
+   "gateway_run": "ec95727c-9f87-473b-ad61-7285a604fca5",
+   "direct_usd": 0.07644,
+   "gateway_usd": 0.02983,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    10,
+    4
+   ],
+   "commands": [
+    15,
+    14
+   ]
+  },
+  {
+   "task": "pydantic-13363",
+   "direct_run": "a7887674-c063-4b60-801f-4a8063c3270d",
+   "gateway_run": "8ef22f99-9885-45a0-b30e-7c39f01f67d4",
+   "direct_usd": 0.07081,
+   "gateway_usd": 0.04702,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    6,
+    5
+   ],
+   "commands": [
+    40,
+    52
+   ]
+  },
+  {
+   "task": "pydantic-13363",
+   "direct_run": "ab23eb9d-2431-4043-9cba-7aeaf396b0d5",
+   "gateway_run": "ea96bb5d-dff3-4479-844f-524ed179f692",
+   "direct_usd": 0.08242,
+   "gateway_usd": 0.05176,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    7,
+    6
+   ],
+   "commands": [
+    55,
+    53
+   ]
+  },
+  {
+   "task": "pydantic-13363",
+   "direct_run": "bb2ad4bd-e5b7-4ca8-8fd4-78251acbac68",
+   "gateway_run": "556ce56c-9887-4826-aff8-a9b46573152e",
+   "direct_usd": 0.08191,
+   "gateway_usd": 0.05206,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    8,
+    6
+   ],
+   "commands": [
+    43,
+    51
+   ]
+  },
+  {
+   "task": "pydantic-13452",
+   "direct_run": "2fe18d2b-2df5-459e-abdd-7a1920c589bf",
+   "gateway_run": "886efd79-6c1c-432e-97d0-5567e47cbbd1",
+   "direct_usd": 0.04914,
+   "gateway_usd": 0.02646,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    5,
+    3
+   ],
+   "commands": [
+    14,
+    24
+   ]
+  },
+  {
+   "task": "pydantic-13452",
+   "direct_run": "1dac6b0b-f8b0-4a90-bf0a-d9dff1151ff2",
+   "gateway_run": "6d137e65-1861-4c61-8f86-a6f2699553c8",
+   "direct_usd": 0.05063,
+   "gateway_usd": 0.02058,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    5,
+    1
+   ],
+   "commands": [
+    14,
+    20
+   ]
+  },
+  {
+   "task": "pydantic-13452",
+   "direct_run": "fbea4529-bda9-43ce-9521-ddea60d9b817",
+   "gateway_run": "a6f09747-53d2-4d03-a829-52dc845caeec",
+   "direct_usd": 0.0528,
+   "gateway_usd": 0.02763,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    5,
+    3
+   ],
+   "commands": [
+    20,
+    24
+   ]
+  },
+  {
+   "task": "pydantic-13452",
+   "direct_run": "9a4cfdac-9f83-4d90-b89d-bf9b662222ad",
+   "gateway_run": "04682dbc-004a-49ba-ac96-a96f7d61b7eb",
+   "direct_usd": 0.05044,
+   "gateway_usd": 0.02647,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    5,
+    3
+   ],
+   "commands": [
+    32,
+    24
+   ]
+  },
+  {
+   "task": "pydantic-13632",
+   "direct_run": "01507b67-ef76-49d6-8092-a83d145b195c",
+   "gateway_run": "da33cf74-ca28-4763-9210-7fcc6637201c",
+   "direct_usd": 0.05341,
+   "gateway_usd": 0.0302,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    6,
+    5
+   ],
+   "commands": [
+    29,
+    39
+   ]
+  },
+  {
+   "task": "pydantic-13632",
+   "direct_run": "ef5899ed-818d-40cc-b4d0-649bb814a4a2",
+   "gateway_run": "eb09239f-ac3e-4421-ac40-cff4b880b049",
+   "direct_usd": 0.07284,
+   "gateway_usd": 0.03642,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    11,
+    6
+   ],
+   "commands": [
+    34,
+    40
+   ]
+  },
+  {
+   "task": "pydantic-13632",
+   "direct_run": "ca772e2e-831e-486b-a3c0-af02555219d8",
+   "gateway_run": "e082e72a-8962-48d9-a5d2-e9d7ff65ce42",
+   "direct_usd": 0.07924,
+   "gateway_usd": 0.0452,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    6,
+    6
+   ],
+   "commands": [
+    39,
+    37
+   ]
+  },
+  {
+   "task": "pydantic-13632",
+   "direct_run": "766bdbde-d28f-411c-b582-4d7a72a9d93a",
+   "gateway_run": "71c1b3c0-15fe-4846-be1b-1af5b27045b5",
+   "direct_usd": 0.04855,
+   "gateway_usd": 0.0277,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    5,
+    4
+   ],
+   "commands": [
+    34,
+    39
+   ]
+  },
+  {
+   "task": "scrapy-8257",
+   "direct_run": "36e35550-462a-4cc9-9333-035805bb83b7",
+   "gateway_run": "b861cabd-3be0-4ccf-9ffb-db719871752e",
+   "direct_usd": 0.13221,
+   "gateway_usd": 0.09155,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    11,
+    7
+   ],
+   "commands": [
+    78,
+    61
+   ]
+  },
+  {
+   "task": "scrapy-8257",
+   "direct_run": "cc20abff-0aac-45cd-aecf-1782152df8b2",
+   "gateway_run": "e4fde07a-4be5-41d9-b7c3-fef36bde2c46",
+   "direct_usd": 0.17014,
+   "gateway_usd": 0.08059,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    19,
+    7
+   ],
+   "commands": [
+    46,
+    96
+   ]
+  },
+  {
+   "task": "scrapy-8257",
+   "direct_run": "07c918af-1d09-4a2a-91f5-5c8c85239a7f",
+   "gateway_run": "046c20e2-c4f2-44c2-8449-628d5c1d5c64",
+   "direct_usd": 0.15145,
+   "gateway_usd": 0.07785,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    16,
+    7
+   ],
+   "commands": [
+    67,
+    63
+   ]
+  },
+  {
+   "task": "scrapy-8257",
+   "direct_run": "166839b3-0229-4b00-9fb8-9df5da8c2734",
+   "gateway_run": "92e01fc9-c7fa-49f5-ae2c-622d0e5f81ac",
+   "direct_usd": 0.14668,
+   "gateway_usd": 0.0707,
+   "passed": [
+    true,
+    true
+   ],
+   "tools": [
+    17,
+    8
+   ],
+   "commands": [
+    40,
+    61
+   ]
+  }
+ ]
+}

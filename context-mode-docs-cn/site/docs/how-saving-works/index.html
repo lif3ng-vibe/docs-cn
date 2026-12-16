@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="is-agentic-site-type" content="content">
+<title>Why coding agents use so many tokens — Context Mode</title>
+<meta name="description" content="Where an agent's tokens go: tool output, tool schemas and cache rewrites. What Context Mode folds, what it never touches, and 10 to 64% lower cost.">
+<link rel="canonical" href="https://contextmode.ai/docs/how-saving-works">
+<link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/how-saving-works.md" title="Why coding agents use so many tokens — Context Mode (Markdown)">
+<link rel="describedby" href="/docs-cn/context-mode/llms.txt">
+<link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Context Mode">
+<meta property="og:title" content="Why coding agents use so many tokens — Context Mode">
+<meta property="og:description" content="Where an agent's tokens go: tool output, tool schemas and cache rewrites. What Context Mode folds, what it never touches, and 10 to 64% lower cost.">
+<meta property="og:url" content="https://contextmode.ai/docs/how-saving-works">
+<meta property="og:image" content="https://contextmode.ai/og/pages/docs-how-saving-works.png">
+<meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-how-saving-works.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docs · Save: Why coding agents use so many tokens.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@contextmode">
+<meta name="twitter:title" content="Why coding agents use so many tokens — Context Mode">
+<meta name="twitter:description" content="Where an agent's tokens go: tool output, tool schemas and cache rewrites. What Context Mode folds, what it never touches, and 10 to 64% lower cost.">
+<meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-how-saving-works.png">
+<meta name="twitter:image:alt" content="Docs · Save: Why coding agents use so many tokens.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/how-saving-works#article","headline":"Why coding agents use so many tokens","description":"Where an agent's tokens go: tool output, tool schemas and cache rewrites. What Context Mode folds, what it never touches, and 10 to 64% lower cost.","url":"https://contextmode.ai/docs/how-saving-works","mainEntityOfPage":"https://contextmode.ai/docs/how-saving-works","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-how-saving-works.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/how-saving-works#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"How saving works","item":"https://contextmode.ai/docs/how-saving-works"}]}]}</script>
+<link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
+<link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/docs-cn/context-mode/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/docs-cn/context-mode/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/docs-cn/context-mode/site.webmanifest">
+<meta name="theme-color" content="#1a56db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/brand.css?v=4c5430e4dd62a1ad">
+<link rel="stylesheet" href="/docs-cn/context-mode/styles/docs.css?v=4c5430e4dd62a1ad">
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+    <div class="topnav-menu">
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">产品 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu products-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">节省</div>
+            <a href="/docs-cn/context-mode/context-saving" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h6M3 12h3"/></svg></span><span><div class="dropdown-item-title">上下文节省</div><div class="dropdown-item-desc">工具输出在模型读取之前先行折叠</div></span></a>
+            <a href="/docs-cn/context-mode/code-mode" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">代码模式</div><div class="dropdown-item-desc">由脚本读取数据，只有答案回到上下文</div></span></a>
+            <a href="/docs-cn/context-mode/active-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M9 3v10"/></svg></span><span><div class="dropdown-item-title">活动上下文</div><div class="dropdown-item-desc">每条线程 200K、500K 或 1M 历史</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">记忆</div>
+            <a href="/docs-cn/context-mode/recall" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v5l3 2"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">召回</div><div class="dropdown-item-desc">保留每一步的长会话</div></span></a>
+            <a href="/docs-cn/context-mode/memory" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span><span><div class="dropdown-item-title">记忆</div><div class="dropdown-item-desc">智能体学到的事实，以双时钟保管</div></span></a>
+            <a href="/docs-cn/context-mode/skills" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z"/></svg></span><span><div class="dropdown-item-title">技能</div><div class="dropdown-item-desc">合适的技能，在任务需要时加载</div></span></a>
+            <a href="/docs-cn/context-mode/search" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span><span><div class="dropdown-item-title">搜索</div><div class="dropdown-item-desc">每条提示、命令与输出，皆可检索</div></span></a>
+            <a href="/docs-cn/context-mode/session-resume" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="8" height="6" rx="1"/><rect x="6.5" y="7" width="8" height="6" rx="1"/></svg></span><span><div class="dropdown-item-title">会话续接</div><div class="dropdown-item-desc">从停下的地方继续，换一台机器也行</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">控制</div>
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">保护</div><div class="dropdown-item-desc">约束智能体可读、可运行、可访问的规则</div></span></a>
+            <a href="/docs-cn/context-mode/instructions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg></span><span><div class="dropdown-item-title">指令</div><div class="dropdown-item-desc">一次写定的常设指令</div></span></a>
+          </div>
+          <div class="pm-col pm-side">
+            <a href="/docs-cn/context-mode/" class="dropdown-item pm-product"><span><div class="dropdown-item-title">Context Mode Gateway</div><div class="dropdown-item-desc">编码智能体与模型<span class="badge-mini">平台</span>之间的统一端点</div></span></a>
+            <div class="dropdown-label">更多产品</div>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">Context Mode Engine</div><div class="dropdown-item-desc">免费插件：在你机器上的沙箱与索引，支持十一个编码智能体</div></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">解决方案 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu solutions-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">按目标</div>
+            <a href="/docs-cn/context-mode/solutions/cut-agent-spend" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5"/></svg></span><span><div class="dropdown-item-title">削减智能体开销</div><div class="dropdown-item-desc">一次会话的 token 去向</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/secure-coding-agents" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg></span><span><div class="dropdown-item-title">智能体防护栏</div><div class="dropdown-item-desc">在风险调用运行之前将其拦下的规则</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/long-sessions" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4.5V8l2.5 1.5"/><circle cx="8" cy="8" r="6"/></svg></span><span><div class="dropdown-item-title">长会话</div><div class="dropdown-item-desc">一整天装进一条会话</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/shared-context" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="8" r="3.5"/><circle cx="10.5" cy="8" r="3.5"/></svg></span><span><div class="dropdown-item-title">共享上下文</div><div class="dropdown-item-desc">你自己的记忆，在每条会话、每台机器上都在</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/team-standards" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h10M3 8h10M3 12h6"/><path d="M11 11.5l1.2 1.2L14.5 10"/></svg></span><span><div class="dropdown-item-title">团队规范</div><div class="dropdown-item-desc">团队保护规则。技能仍归各开发者自有</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/agent-visibility" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg></span><span><div class="dropdown-item-title">智能体可见性</div><div class="dropdown-item-desc">智能体运行了什么、拦下了什么、花了多少</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/ci" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5l3 3.5-3 3.5M8 12h5"/></svg></span><span><div class="dropdown-item-title">无头 CI</div><div class="dropdown-item-desc">你的智能体进 CI，只要两行环境变量</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">按团队</div>
+            <a href="/docs-cn/context-mode/solutions/developers" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4L2 8l4 4M10 4l4 4-4 4"/></svg></span><span><div class="dropdown-item-title">开发者</div><div class="dropdown-item-desc">记得你项目的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/startups" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5l4-5 3 3 4-7"/><path d="M10.5 4.5h3v3"/></svg></span><span><div class="dropdown-item-title">创业团队</div><div class="dropdown-item-desc">一张账单，一套策略</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/platform-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3"/></svg></span><span><div class="dropdown-item-title">平台团队</div><div class="dropdown-item-desc">每台机器一条命令，用脚本核验</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/security-teams" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></span><span><div class="dropdown-item-title">安全团队</div><div class="dropdown-item-desc">网关上的一条智能体策略，附审计日志</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/engineering-leaders" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg></span><span><div class="dropdown-item-title">工程负责人</div><div class="dropdown-item-desc">看见并掌控全团队的智能体开销</div></span></a>
+            <a href="/docs-cn/context-mode/solutions/enterprise" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="10" height="11.5" rx="1"/><path d="M6 5.5h1M9 5.5h1M6 8.5h1M9 8.5h1M7 14v-2.5h2V14"/></svg></span><span><div class="dropdown-item-title">大型团队</div><div class="dropdown-item-desc">Standard 之上的年度合约</div></span></a>
+          </div>
+          <div class="sm-feat">
+            <a href="/docs-cn/context-mode/protect" class="dropdown-item"><span class="di-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4C5.2 13.1 3 10.8 3 7.8v-4z"/></svg></span><span><div class="dropdown-item-title">团队版保护</div><div class="dropdown-item-desc">每个智能体同一套策略</div></span></a>
+            <span class="sm-links"><a href="/docs-cn/context-mode/use-cases" class="sm-all">浏览 18 个用例 <span aria-hidden="true">→</span></a><a href="/docs-cn/context-mode/solutions" class="sm-all">全部解决方案 <span aria-hidden="true">→</span></a></span>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="topnav-item" aria-haspopup="true" aria-expanded="false">资源 <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="dropdown-menu resources-menu">
+          <div class="pm-col">
+            <div class="dropdown-label">学习</div>
+            <a href="/docs-cn/context-mode/docs/quick-start" class="dropdown-item"><span><div class="dropdown-item-title">快速开始</div><div class="dropdown-item-desc">一条命令接好你的智能体</div></span></a>
+            <a href="/docs-cn/context-mode/docs/cli" class="dropdown-item"><span><div class="dropdown-item-title">CLI</div><div class="dropdown-item-desc">每条命令及其写入内容</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases" class="dropdown-item"><span><div class="dropdown-item-title">用例</div><div class="dropdown-item-desc">每页一个智能体问题，附解法</div></span></a>
+            <a href="/docs-cn/context-mode/blog" class="dropdown-item"><span><div class="dropdown-item-title">博客</div><div class="dropdown-item-desc">Context Mode 如何构建，改了什么</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">实证</div>
+            <a href="/docs-cn/context-mode/docs/benchmarks" class="dropdown-item"><span><div class="dropdown-item-title">基准测试</div><div class="dropdown-item-desc">与 Claude Code 直连的配对运行对比</div></span></a>
+            <a href="/docs-cn/context-mode/docs/how-saving-works" class="dropdown-item"><span><div class="dropdown-item-title">节省原理</div><div class="dropdown-item-desc">token 去了哪里，Context Mode 折叠了什么</div></span></a>
+            <a href="/docs-cn/context-mode/docs/landscape" class="dropdown-item"><span><div class="dropdown-item-title">生态格局</div><div class="dropdown-item-desc">网关与智能体防火墙格局中的 Context Mode</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">社区</div>
+            <a href="https://github.com/mksglu/context-mode" class="dropdown-item"><span><div class="dropdown-item-title">GitHub</div><div class="dropdown-item-desc">Context Mode Engine、issue 与发布</div></span></a>
+            <a href="mailto:sales@context-mode.com" class="dropdown-item"><span><div class="dropdown-item-title">联系销售</div><div class="dropdown-item-desc">sales@context-mode.com</div></span></a>
+            <a href="/docs-cn/context-mode/partners" class="dropdown-item"><span><div class="dropdown-item-title">合作伙伴计划</div><div class="dropdown-item-desc">向团队销售 Context Mode，按单分成</div></span></a>
+            <a href="/docs-cn/context-mode/llms.txt" class="dropdown-item"><span><div class="dropdown-item-title">llms.txt</div><div class="dropdown-item-desc">每页皆有 Markdown 版，供 AI 智能体使用</div></span></a>
+            <a href="https://status.contextmode.ai" class="dropdown-item"><span><div class="dropdown-item-title">状态</div><div class="dropdown-item-desc">每个组件的实时在线率</div></span></a>
+          </div>
+          <div class="pm-col">
+            <div class="dropdown-label">开源</div>
+            <a href="/docs-cn/context-mode/open-source/resources" class="dropdown-item"><span><div class="dropdown-item-title">免费插件资源</div><div class="dropdown-item-desc">指南、数据、源码与 Discord</div></span></a>
+            <a href="/docs-cn/context-mode/use-cases#open-source" class="dropdown-item"><span><div class="dropdown-item-title">免费插件用例</div><div class="dropdown-item-desc">测试日志、issue 分诊、文档调研</div></span></a>
+            <a href="/docs-cn/context-mode/engine" class="dropdown-item"><span><div class="dropdown-item-title">免费插件</div><div class="dropdown-item-desc">跑在你的智能体里、你的机器上</div></span></a>
+          </div>
+        </div>
+      </div>
+      <a href="/docs-cn/context-mode/engine" class="topnav-item">开源</a>
+      <a href="/docs-cn/context-mode/docs" class="topnav-item">文档</a>
+      <a href="/docs-cn/context-mode/pricing" class="topnav-item">定价</a>
+    </div>
+    <div class="topnav-cta">
+      <a href="https://console.contextmode.ai/app" class="btn btn-ghost">登录</a>
+      <a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="nav">免费开始</a>
+    </div>
+    <details class="topnav-mob">
+      <summary aria-label="菜单"><svg class="i-menu" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="i-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></summary>
+      <div class="topnav-mob-panel">
+        <div class="mob-cta"><a href="https://console.contextmode.ai/app">登录</a><a class="pri" href="https://console.contextmode.ai/login" data-cta="nav-mobile">免费开始</a></div>
+        <details class="mob-acc">
+          <summary>产品 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">节省</p>
+          <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+          <a href="/docs-cn/context-mode/code-mode">代码模式</a>
+          <a href="/docs-cn/context-mode/active-context">活动上下文</a>
+          <p class="mob-h">记忆</p>
+          <a href="/docs-cn/context-mode/recall">召回</a>
+          <a href="/docs-cn/context-mode/memory">记忆</a>
+          <a href="/docs-cn/context-mode/skills">技能</a>
+          <a href="/docs-cn/context-mode/search">搜索</a>
+          <a href="/docs-cn/context-mode/session-resume">会话续接</a>
+          <p class="mob-h">控制</p>
+          <a href="/docs-cn/context-mode/protect">保护</a>
+          <a href="/docs-cn/context-mode/instructions">指令</a>
+          <p class="mob-h">产品</p>
+          <a href="/docs-cn/context-mode/">Context Mode</a>
+          <a href="/docs-cn/context-mode/engine">Context Mode Engine</a>
+        </details>
+        <details class="mob-acc">
+          <summary>解决方案 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <p class="mob-h">按目标</p>
+          <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a>
+          <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a>
+          <a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a>
+          <a href="/docs-cn/context-mode/solutions/shared-context">共享上下文</a>
+          <a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a>
+          <a href="/docs-cn/context-mode/solutions/agent-visibility">智能体可见性</a>
+          <a href="/docs-cn/context-mode/solutions/ci">无头 CI</a>
+          <p class="mob-h">按团队</p>
+          <a href="/docs-cn/context-mode/solutions/developers">开发者</a>
+          <a href="/docs-cn/context-mode/solutions/startups">创业团队</a>
+          <a href="/docs-cn/context-mode/solutions/platform-teams">平台团队</a>
+          <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a>
+          <a href="/docs-cn/context-mode/solutions/engineering-leaders">工程负责人</a>
+          <a href="/docs-cn/context-mode/solutions/enterprise">大型团队</a>
+          <a href="/docs-cn/context-mode/use-cases">浏览 18 个用例</a>
+          <a href="/docs-cn/context-mode/solutions">全部解决方案</a>
+        </details>
+        <details class="mob-acc">
+          <summary>资源 <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+          <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+          <a href="/docs-cn/context-mode/docs/cli">CLI</a>
+          <a href="/docs-cn/context-mode/use-cases">用例</a>
+          <a href="/docs-cn/context-mode/blog">博客</a>
+          <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+          <a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>
+          <a href="/docs-cn/context-mode/docs/landscape">生态格局</a>
+          <a href="https://github.com/mksglu/context-mode">GitHub</a>
+          <a href="mailto:sales@context-mode.com">联系销售</a>
+          <a href="/docs-cn/context-mode/partners">合作伙伴计划</a>
+          <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+          <a href="https://status.contextmode.ai">状态</a>
+        </details>
+        <a href="/docs-cn/context-mode/engine">开源</a>
+        <a href="/docs-cn/context-mode/docs">文档</a>
+        <a href="/docs-cn/context-mode/pricing">定价</a>
+      </div>
+    </details>
+  </div>
+</nav>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works" aria-current="page">How saving works</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#summary">Summary</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#problem">Where tokens go</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#how-it-works">How it works</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#compared">Other approaches</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#evaluation">Evaluation</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#cost-basis">Cost basis</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#limits">Safety and limits</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#reproduce">Reproduce</a><a href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>How saving works</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works" aria-current="page">How saving works</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#summary">Summary</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#problem">Where tokens go</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#how-it-works">How it works</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#compared">Other approaches</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#evaluation">Evaluation</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#cost-basis">Cost basis</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#limits">Safety and limits</a><a class="sub" href="/docs-cn/context-mode/docs/how-saving-works#reproduce">Reproduce</a><a href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">How saving works</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/how-saving-works.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Why coding agents use so many tokens and how to cut them</h1>
+<p class="lede answer">A coding agent pays for every byte a tool prints, again on each later turn, and for its tool schemas on every request. Context Mode folds tool output the first time it passes, keeps it the same on later turns so the cache keeps reading it, and archives the full output.</p>
+
+<section class="key-facts" aria-labelledby="key-facts">
+<h2 id="key-facts" class="facts-h">Key facts</h2>
+<dl class="specs facts">
+  <div><dt class="k">What it is</dt><dd class="v">The part of Context Mode that decides what each request carries: it folds tool output, runs data work as code, trims tool schemas and places cache marks.</dd></div>
+  <div><dt class="k">Who it is for</dt><dd class="v">Developers whose agents run tests, builds and installs, read long logs and large files, or start many subagents.</dd></div>
+  <div><dt class="k">Clients</dt><dd class="v">Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. Tool-schema trimming runs on every request. The measured numbers are from Claude Code.</dd></div>
+  <div><dt class="k">Measured result</dt><dd class="v">Paired runs of Claude Code on 2026-12-12 to 2026-12-14: the tasks that cost less through Context Mode in every pair, each with its pairs. <a href="#evaluation">Evaluation</a>.</dd></div>
+  <div><dt class="k">Limits</dt><dd class="v">A short question with few tool calls and little output leaves little to save. Codex cost is measured per request; no Codex A/B yet.</dd></div>
+</dl>
+</section>
+
+<figure class="shot"><a href="/docs-cn/context-mode/console/overview-full.webp"><img src="/docs-cn/context-mode/console/overview.webp" width="1200" height="647" loading="lazy" decoding="async" alt="Console Overview page: money saved, AI spend, prompt-cache discount and cost per request for 30 days, with a bar chart of money per day."></a><figcaption>Overview shows the money saved, the AI spend and the prompt-cache discount for each day, with the cost per request.</figcaption></figure>
+<figure class="shot"><a href="/docs-cn/context-mode/console/analytics-full.webp"><img src="/docs-cn/context-mode/console/analytics.webp" width="1200" height="667" loading="lazy" decoding="async" alt="Console Analytics page: saved dollars, tokens kept out and requests counted, with a chart of the saving over time split by cause."></a><figcaption>Analytics shows the saving over time, split by source: unused tools hidden, large outputs kept out, old results archived and context trimmed.</figcaption></figure>
+
+
+<h2 id="summary">Summary</h2>
+<p>Context Saving is the part of the Context Mode gateway that decides what each request to the model carries. It shortens tool output the first time the output passes, runs data work as code so only the answer enters the prompt, and places cache marks so repeated text is read from the provider's cache. The tasks where Claude Code cost less through it, each with its pairs, are under <a href="#evaluation">Evaluation</a>.</p>
+
+<div class="metrics-row">
+  <a class="metric" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku"><span class="label">Facts from big public documents · Claude Haiku 5.5</span><span class="num">22.7%</span><span class="desc">lower cost through Context Mode. Claude Code, 15 paired runs, 2026-12-12 to 2026-12-14.</span></a>
+  <a class="metric" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku"><span class="label">Questions about a week of server logs · Claude Haiku 5.5</span><span class="num">21.9%</span><span class="desc">lower cost through Context Mode. Claude Code, cheaper in 8 of 9 paired runs, 2026-12-13 to 2026-12-14.</span></a>
+  <a class="metric" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku"><span class="label">Fix five failing areas of one repo · Claude Haiku 5.5</span><span class="num">10.3%</span><span class="desc">lower cost through Context Mode. Claude Code, cheaper in 8 of 9 paired runs, 2026-12-12 to 2026-12-14.</span></a>
+  <a class="metric" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus"><span class="label">Fix a red test in a Ruby project · Claude Opus 5.5</span><span class="num">32.2%</span><span class="desc">lower cost through Context Mode. Claude Code, 2 paired runs, 2026-12-13.</span></a>
+</div>
+<p class="note">Paired runs, Claude Code 2.1.331, 2026-12-12 to 2026-12-14, one API key for both arms. Direct cost is Claude Code's own result; Context Mode cost is the gateway's ledger, its own model calls included (see <a href="#cost-basis">Cost basis</a>). Codex cost is measured per request; no Codex A/B yet. Full tables: <a href="#evaluation">Evaluation</a> and <a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a>.</p>
+
+<h2 id="problem">Why coding agents use so many tokens</h2>
+<p>A coding agent sends the whole conversation to the model on every call. Four things decide the cost.</p>
+<ul>
+  <li><strong>Tool output stays.</strong> A test run, a log or a JSON file the agent reads enters the conversation and is sent again on every later call of the session. Claude Code saves Bash output over 30,000 characters to a file and shows a preview. Output under that line enters the prompt whole.</li>
+  <li><strong>Re-reads.</strong> The agent often reads the same thing twice. For WebFetch, Claude Code hands each fetched page to a small helper call with no cache mark, so each read of the page is charged as fresh input.</li>
+  <li><strong>Cache rewrites.</strong> The provider caches the start of the prompt. If a tool changes text inside that cached part, the next call writes it to cache again.</li>
+  <li><strong>Start cost.</strong> Tool schemas and the system prompt sit at the start of every request, and each new session writes part of that start to cache again.</li>
+</ul>
+<p>Cache prices set the rules. Anthropic list prices per million tokens:</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Model</th><th>Input</th><th>Cache write, 1 hour</th><th>Cache read</th><th>Output</th></tr></thead>
+  <tbody>
+    <tr><td>Claude Opus 5.5</td><td class="mono">$4</td><td class="mono">$8</td><td class="mono">$0.20</td><td class="mono">$20</td></tr>
+    <tr><td>Claude Haiku 4.5</td><td class="mono">$1</td><td class="mono">$2</td><td class="mono">$0.10</td><td class="mono">$5</td></tr>
+  </tbody>
+</table></div>
+<p>A cached token read back costs a twentieth of a fresh one on Opus 5.5 and a tenth on Haiku 4.5. A token written to cache costs 1.25 times a fresh one with a 5-minute mark ($1.25 on Haiku 4.5), and twice with a 1-hour mark. So a saving that rewrites cached text can cost more than it saves. Every mechanism below is built around that fact.</p>
+
+<h2 id="how-it-works">How it works</h2>
+<p>The gateway sits on the request path between your agent and the model API. It acts at three points. It does not change your files or your agent's settings. It does change what each request carries: it adds its own tools and a short context block, shortens tool schemas and tool output, and can answer a shell call itself. Each change is listed in <a href="#request-changes">Every change to a request</a>.</p>
+
+
+<figure class="path" aria-label="Request path through the Context Mode gateway">
+  <svg viewBox="0 0 720 250" role="img" aria-labelledby="path-title">
+    <title id="path-title">Your agent sends each request to the Context Mode gateway, which forwards it to the model API. The gateway acts on every request, before a tool runs, and when a tool result arrives. Long output goes to your archive.</title>
+    <g style="font-family:var(--sans);font-size:13px">
+      <rect x="10" y="20" width="170" height="64" rx="10" style="fill:var(--bg);stroke:var(--border)"/>
+      <text x="95" y="48" text-anchor="middle" style="fill:var(--ink);font-weight:600">Your agent</text>
+      <text x="95" y="68" text-anchor="middle" style="fill:var(--text-3);font-size:12px">Your coding agent</text>
+      <rect x="275" y="20" width="170" height="64" rx="10" style="fill:var(--bg);stroke:var(--accent);stroke-width:1.5"/>
+      <text x="360" y="48" text-anchor="middle" style="fill:var(--ink);font-weight:600">Context Mode</text>
+      <text x="360" y="68" text-anchor="middle" style="fill:var(--text-3);font-size:12px">gateway</text>
+      <rect x="540" y="20" width="170" height="64" rx="10" style="fill:var(--bg);stroke:var(--border)"/>
+      <text x="625" y="48" text-anchor="middle" style="fill:var(--ink);font-weight:600">Model API</text>
+      <text x="625" y="68" text-anchor="middle" style="fill:var(--text-3);font-size:12px">Anthropic or OpenAI</text>
+      <path d="M180 52 H275 M445 52 H540" style="stroke:var(--text-3);stroke-width:1.5;fill:none"/>
+      <path d="M268 47 L275 52 L268 57 M533 47 L540 52 L533 57" style="stroke:var(--text-3);stroke-width:1.5;fill:none"/>
+      <rect x="275" y="176" width="170" height="54" rx="10" style="fill:var(--bg);stroke:var(--border);stroke-dasharray:4 3"/>
+      <text x="360" y="200" text-anchor="middle" style="fill:var(--ink);font-weight:600">Your archive</text>
+      <text x="360" y="218" text-anchor="middle" style="fill:var(--text-3);font-size:12px">full text, read back by id</text>
+      <path d="M360 84 V176" style="stroke:var(--text-3);stroke-width:1.5;stroke-dasharray:4 3;fill:none"/>
+      <circle cx="248" cy="118" r="11" style="fill:var(--accent)"/><text x="248" y="122" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:600">1</text>
+      <text x="228" y="122" text-anchor="end" style="fill:var(--text-2);font-size:12px">every request: schemas, cache marks</text>
+      <circle cx="472" cy="118" r="11" style="fill:var(--accent)"/><text x="472" y="122" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:600">2</text>
+      <text x="490" y="122" style="fill:var(--text-2);font-size:12px">before a tool runs: Protect, code</text>
+      <circle cx="472" cy="152" r="11" style="fill:var(--accent)"/><text x="472" y="156" text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:600">3</text>
+      <text x="490" y="156" style="fill:var(--text-2);font-size:12px">result arrives: folding, caps</text>
+    </g>
+  </svg>
+  <figcaption>Point 1 runs on every request. Point 2 runs when the model asks for a tool call. Point 3 runs when a tool result comes back, before the model reads it.</figcaption>
+</figure>
+
+
+<p>Each mechanism below has its public name, what it does, what it never does, and the published result where its work shows. Every result ran with all mechanisms on, so no result isolates one mechanism.</p>
+
+<h3 id="request-changes">Every change to a request</h3>
+<div class="tablewrap"><table class="plain">
+  <thead><tr><th>Change</th><th>When</th></tr></thead>
+  <tbody>
+    <tr><td>Adds its own tools: run-code, run-local, search, recall and the full-schema lookup, among others.</td><td>Every request.</td></tr>
+    <tr><td>Adds a short fixed block at the head of the first message: your stated preferences, your output style and your skill list.</td><td>Every request. Fixed for a conversation, so it is read from cache.</td></tr>
+    <tr><td>Adds memory from your other sessions.</td><td>A conversation's first request, a subagent's task, or the first request after the client replaces the conversation with a summary.</td></tr>
+    <tr><td>Cuts tool descriptions of 1,500 bytes or more at a sentence end at or before 420 characters.</td><td>Every request, Claude Code.</td></tr>
+    <tr><td>Adds one sentence to the shell tool's description, asking the model to report how many bytes a script read but did not print.</td><td>Every request.</td></tr>
+    <tr><td>Defers the search, file-pattern, web fetch, web search and notebook-read tools, or leaves them out.</td><td>Deferred for clients that load tools on demand; left out for clients that do not.</td></tr>
+    <tr><td>Moves text and cache marks in the system prompt and tool list, without changing a word.</td><td>Every request, Claude Code.</td></tr>
+    <tr><td>Shortens a tool result and archives the full text.</td><td>The first time the result passes.</td></tr>
+    <tr><td>Splits a WebFetch page from its question and gives the page a 5-minute cache mark.</td><td>WebFetch helper calls.</td></tr>
+    <tr><td>Runs helper calls on Claude Haiku 4.5.</td><td>Helper calls through a claude.ai login, as Claude Code does going direct.</td></tr>
+    <tr><td>Declines a shell call once and asks for run-local (steering).</td><td>A read-only command expected to print a lot. On by default.</td></tr>
+    <tr><td>Moves old history to the archive, with a pointer.</td><td>Very large threads, at fixed steps.</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="first-sight">The first-sight rule</h3>
+<p>The gateway changes a tool result only the first time the result passes. The change is a pure function of the result's text, so every later request carries the same bytes and the provider reads them from cache. It rewrites cached text only at fixed steps on very long threads: at each step, one request writes the history to cache again, and other aged changes ride that same request. A message that carries signed model thinking is never changed, because the provider rejects a turn whose signed thinking was edited.</p>
+
+<h3 id="compaction">Output folding</h3>
+<p>Shell output is mostly noise: passing tests, progress lines, repeats. The gateway runs 15 filters, in a fixed order, on the results of shell and search tools (<code>Bash</code> and <code>Grep</code> in Claude Code, <code>exec</code> and <code>exec_command</code> in Codex, and <code>context-mode-run-local</code>).</p>
+<ul>
+  <li><strong>Terminal cleanup.</strong> Progress redraws show only their last frame. Colour codes are removed.</li>
+  <li><strong>Folding.</strong> Passing tests fold into one counted line. Install, runner and browser-test progress fold the same way.</li>
+  <li><strong>Stack traces.</strong> A run of two or more library frames (<code>node_modules</code>, the Python standard library and site packages, and similar) becomes one counted line. Your own frames and the error message stay.</li>
+  <li><strong>Grouping.</strong> Repeated lines are counted once. Search matches, build errors and file listings are grouped by file. Long <code>git log</code> output is grouped and counted.</li>
+  <li><strong>JSON.</strong> A result that is one JSON document over 8,192 characters keeps every object key. Each array over 20 items keeps its first 3 items and its last 1, whatever they hold, and a line counts the rest.</li>
+  <li><strong>run-local print budget.</strong> <code>context-mode-run-local</code> output over 16 KB keeps its first 6 KB and last 2 KB, whole lines only, and a line that counts the rest.</li>
+</ul>
+<p>Test and build filters keep failing tests, error lines and summary lines as printed. A line no filter recognises stays as printed. The JSON filter and the run-local print budget cut by position, not by content, and stack traces lose library frames; the label counts what each filter removed, and the archive keeps all of it. Results under 1,024 characters pass through, and a fold is kept only if it saves at least 768 characters and 10% of the result. <code>Read</code> results and tool-server (MCP) results never go through folding. The shortened result ends with a label in this form (from the 600-test fixture below):</p>
+<pre><code>… 599 passing tests folded (&lt;n&gt; lines)
+[context-mode compact — 599 passing tests folded — full output: context-mode-search {"docid":"context-mode-toolcap-&lt;hash&gt;-&lt;length&gt;"} (&lt;length&gt; B archived; every other line is as printed; do NOT re-run the command)]</code></pre>
+<div class="ba">
+  <div><span class="k">npm test output, 600 tests, 1 failing</span><div class="n">17.0 KB → 1.2 KB</div><p>The failing test, its assertion and the summary line stay as printed.</p></div>
+  <div><span class="k">Ruby minitest -v, 401 tests, 1 failing</span><div class="n">16.2 KB → 0.7 KB</div><p>Measured on the test fixtures of the folding A/B, Claude Haiku 4.5, 2026-09-26.</p></div>
+</div>
+<p><strong>Published results where its work shows:</strong> tasks where Claude Code made fewer tool calls and read less tool output. Fix a red test in a Ruby project: <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus">32.2% lower cost</a> (Claude Code, Claude Opus 5.5, 2 paired runs, 2026-12-13). Questions about a week of server logs: <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">21.9% lower cost</a> (Claude Code, Claude Haiku 5.5, cheaper in 8 of 9 paired runs, 2026-12-13 to 2026-12-14). Fix five failing areas of one repo: <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">10.3% lower cost</a> (Claude Code, Claude Haiku 5.5, cheaper in 8 of 9 paired runs, 2026-12-12 to 2026-12-14). See <a href="#evaluation">Evaluation</a>. Product page: <a href="/docs-cn/context-mode/context-saving">Context Saving</a>.</p>
+
+<h3 id="hard-cap">The current-turn cap</h3>
+<p>A single result over 24,576 characters, such as a very large file read or tool-server payload, is archived whole. The model gets its first 4,096 characters, its last 2,048 characters and a label that says the middle was cut and names the archive id. Error results are never capped. Claude Code already saves Bash output over 30,000 characters to a file, so in practice this cap applies to file reads and tool-server results.</p>
+
+<h3 id="tool-schemas">Tool-schema slimming</h3>
+<p>Tool schemas sit at the start of every request. Each tool of 1,500 bytes or more keeps its name, its top-level parameters and its required list. Its description is cut at a sentence end at or before 420 characters, and a note tells the model how to get the rest. When the model needs the full definition, it calls <code>context-mode-tool-schema</code>, which answers from the schemas your agent sent on the same request. Tool order and cache marks are kept, and the slim form depends only on the tool list, so it is the same bytes on every turn.</p>
+<p>On Codex the same rule covers the tools Codex declares, in both of the forms it sends them. Each tool keeps its name, its type and its group. A parameter keeps its type, its allowed values and its required list; only its notes are cut. For Codex's <code>exec</code> tool, its grammar, its rules and each tool signature it lists stay the same; only the longer notes and the comments in those signatures are cut. Strict tools and Codex's built-in tools are not changed. <code>context-mode-tool-schema</code> answers with the tool Codex sent, also by group, for example <code>collaboration.spawn_agent</code>.</p>
+<p>Tools that return bulk (<code>Grep</code>, <code>Glob</code>, <code>WebFetch</code>, <code>WebSearch</code>, <code>NotebookRead</code>) are deferred for clients that load tools on demand, and left out for clients that do not. <code>Read</code> is never deferred or left out. This runs for Claude Code. It does not run for Codex yet.</p>
+
+<h3 id="start-cost">Start-cost placement</h3>
+<p>Five transforms move text and cache marks so that a new session reads the start of its prompt from cache instead of writing it again. They never add, remove or reword text.</p>
+<ul>
+  <li><strong>System split.</strong> Claude Code joins the fixed and the per-session parts of its system prompt into one block. The gateway cuts it at the first per-session heading, so the fixed part gets its own cache mark.</li>
+  <li><strong>Lists move to their tools.</strong> The client's skill list and agent-type list move, byte for byte, into the descriptions of the tools they describe, which sit in the cached start.</li>
+  <li><strong>Lists last.</strong> The tools that carry a list move to the end of the tool array, so a changed list does not break the cache for the other tools.</li>
+  <li><strong>Trailing marks.</strong> A cache mark on a trailing system message moves to the message before it, so the conversation before it is read back.</li>
+  <li><strong>Head pin.</strong> The gateway's own block at the start of the prompt is fixed for a conversation and renewed only after 65 minutes idle, so a deploy of the gateway does not change it.</li>
+</ul>
+<p>The provider accepts at most 4 cache marks (3 on some requests). The gateway never removes a mark your client set, and it adds its own only while a slot is free. If the provider still refuses the mark count, the request is retried once with no gateway marks. Transforms 1 to 4 are for Claude Code; OpenAI's cache has no marks.</p>
+<p><strong>Where its work shows:</strong> on the first request of a session no tool output exists yet, so any saving there is the work of start-cost placement and schema slimming.</p>
+
+<h3 id="page-cache">The page cache</h3>
+<p>A WebFetch helper call sends the whole page with no cache mark, so a second question about the same page pays for the page again. The gateway splits that text into the page and the question, and marks the page for a 5-minute cache. Joined, the two parts are the client's text, byte for byte. The next read of that page within 5 minutes is a cache read. The first read writes the page to cache at the 5-minute price, 1.25 times a fresh read.</p>
+
+<h3 id="memory-first-turn">Memory and the fixed head block</h3>
+<p>A short fixed block starts every request: your stated preferences, your output style and your skill list. It is decided on a conversation's first request and kept byte for byte (see Head pin above), so later requests read it from cache. Other memory, such as facts and past sessions found by search, is added only on a conversation's first request, a subagent's task, or the first request after the client replaces the conversation with a summary. Later turns carry none of it, so they keep reading from cache. The model can still ask for memory with <code>context-mode-recall</code> or <code>context-mode-search</code>. See <a href="/docs-cn/context-mode/docs/memory">Memory</a>.</p>
+
+<h3 id="long-sessions">Long sessions</h3>
+<ul>
+  <li><strong>Long inputs.</strong> On any request, a long shell command or script (512 characters or more, in a tool call of 2,048 characters or more) becomes a pointer with its first and last 5 lines, the first time it passes. File edits and the file text they carry are never touched.</li>
+  <li><strong>Old results move to the archive.</strong> Past about 750,000 tokens, old tool results of 2,048 characters or more become a one-line pointer with a short summary. In the same pass, a repeated identical error becomes one line that names the first copy and the attempt count; the newest error of each tool stays whole. The boundary moves only at fixed steps, so the cache holds between steps.</li>
+  <li><strong>Whole old messages.</strong> Past about 800,000 tokens, or when a thread passes the model's own window, whole old messages, older user turns included, move to the archive with a pointer. Without this, the provider refuses the request. The first user turn always stays.</li>
+  <li><strong>Pre-heal.</strong> When the provider refuses a thread as too long, the gateway reads the limit off the refusal, cuts at a fixed boundary and keeps that plan for the thread. The next request is cut before it is sent, so it goes through on the first try and the kept part still reads from cache. On a stated 1M-token window, the plan is written from 60% of the window, before any refusal.</li>
+  <li><strong>Classifier fit.</strong> Claude Code's auto-mode safety check sends the whole transcript in one call and can pass the window. The gateway fits it by moving the oldest tool outputs to the archive first, then tool calls, then agent text. It never removes user text or the newest entries. A call that fits is sent unchanged.</li>
+</ul>
+
+<h3 id="steering">Steering</h3>
+<p>Steering is on by default. Before a read-only shell command runs, the gateway looks at the output size that command family printed before. It steers only when the expected saving is more than twice the cost of one extra model call. It then declines the call once, with a short answer that starts <code>context-mode: not run.</code>, and asks the agent to use <code>context-mode-run-local</code> and print only what it needs. The same command sent again goes through, so a model that needs the whole output gets it.</p>
+
+<h3 id="archive">The archive and read-back</h3>
+<p>Before any output is shortened, the full text goes to your archive under an id. For tool output the id starts with <code>context-mode-toolcap-</code>. The short version names the id. The agent calls <code>context-mode-search</code> with that id, and an offset for later pages, and reads the text back. Secrets and e-mail addresses are masked before storage. See <a href="/docs-cn/context-mode/docs/search">Search</a>.</p>
+
+<h3 id="parity">Parity with going direct</h3>
+<p>Two mechanisms do not save against going direct. They keep a request through Context Mode as cheap as the same request sent direct.</p>
+<ul>
+  <li><strong>Helper model.</strong> Claude Code makes small helper calls: WebFetch page reads, titles, summaries. Going direct, or with an Anthropic API key, it runs them on Claude Haiku 4.5. Through any custom base URL with a claude.ai login, Claude Code 2.1.283 runs them on the main model. The gateway recognises a helper by its exact shape and runs it on Haiku 4.5, as Claude Code does going direct. It never reroutes a call that carries a conversation.</li>
+  <li><strong>Side calls.</strong> A helper call with no tools gets no memory, skills or style block. A real conversation is never treated as a side call.</li>
+</ul>
+
+<h3 id="where-you-see-it">Where you see the saving</h3>
+<ul>
+  <li><strong>Terminal.</strong> A banner line that starts with <code>context-mode ·</code> gives the tokens the turn saved and the bytes it kept out. It shows in Claude Code, Codex and Codex Desktop, in <code>opencode run</code> and in <code>pi -p</code>.</li>
+  <li><strong>Console.</strong> The Live page at <a href="https://console.contextmode.ai">console.contextmode.ai</a> shows running sessions and the saving per minute.</li>
+</ul>
+<p>The console's ledger prices each request twice: at list price for the usage the provider returned, and for what Claude Code going direct would have sent, counted with the provider's own token counter. The saving is the difference between the two. A request gets a dollar figure only when its count is within 5% of the provider's prompt count.</p>
+
+<div class="doc-demo"><p class="doc-demo-h">Try it</p><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk33" id="pk33-0" checked aria-label="Test-Driven Debugging"><input class="x-tab-in" type="radio" name="pk33" id="pk33-1" aria-label="Large Tool-Output Handling"><input class="x-tab-in" type="radio" name="pk33" id="pk33-2" aria-label="A red test in Ruby"><div class="x-pick-h"><span>Try it</span><div class="x-pick-opts grid" style="--n:3"><label for="pk33-0">Test-Driven Debugging</label><label for="pk33-1">Large Tool-Output Handling</label><label for="pk33-2">A red test in Ruby</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">Your agent runs 600 tests. 1 fails.</p><div class="x-sz"><div><span>Printed</span><i style="--w:100%"></i><b>17.0 KB</b></div><div><span>Sent to the model</span><i class="o" style="--w:7.1%"></i><b>1.2 KB</b></div></div><div class="x-ka"><div><p>Sent to the model</p><ul><li>The failing test and its error</li><li>The summary line</li><li>One line for the 599 that passed</li></ul></div><div class="arc"><p>Kept in your archive</p><ul><li>All 600 results, word for word</li></ul></div></div></div>
+<div class="x-pick-p"><p class="x-lead">Your agent reads an API response with 800 orders.</p><div class="x-sz"><div><span>Printed</span><i style="--w:100%"></i><b>800 orders</b></div><div><span>Sent to the model</span><i class="o" style="--w:0.5%"></i><b>4 orders</b></div></div><div class="x-ka"><div><p>Sent to the model</p><ul><li>Every field name</li><li>The first 3 orders and the last</li><li>A line that counts the rest</li></ul></div><div class="arc"><p>Kept in your archive</p><ul><li>The other 796 orders</li></ul></div></div></div>
+<div class="x-pick-p"><p class="x-lead">A Ruby project with a long test run and one red test. The agent finds the bug and makes the whole run pass.</p><div class="x-sz"><div><span>Direct</span><i style="--w:100%"></i><b>100%</b></div><div><span>Context Mode</span><i class="o" style="--w:67.8%"></i><b>32.2% lower</b></div></div><a class="x-res" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus"><span>Fix a red test in a Ruby project · Claude Code, Claude Opus 5.5</span><em>32.2% lower</em><small>2 paired runs, 2026-12-13</small></a></div>
+</div></div></div>
+<h2 id="code-mode">Code Mode, in depth</h2>
+<p>Code Mode gives the model two tools.<p>The free plugin follows the same principle on your machine: its sandbox runs the script and the chat gets only what it prints. <a href="/docs-cn/context-mode/docs/engine/sandbox#code-mode" data-cta-link="hsw-tic-plugin">See it on four jobs →</a></p>
+ The model writes a short program, the program reads the data, and only what the program returns enters the conversation.</p>
+<div class="specs">
+  <div><span class="k">context-mode-run-code</span><span class="v">JavaScript in a Cloudflare Worker isolate, run by the gateway. Your agent never sees the call, so its permission rules and hooks do not apply to it. Egress is allow-listed, and every host the program calls is checked against your <a href="/docs-cn/context-mode/docs/protect">Protect</a> rules when Protect is on. For public web pages and APIs.</span></div>
+  <div><span class="k">context-mode-run-local</span><span class="v">The gateway turns the call into your agent's own shell call: <code>Bash</code> in Claude Code, <code>exec</code> in Codex. The program runs on your machine, as a normal shell command. What it prints goes through the gateway to the model, and long output is archived. For local files and localhost.</span></div>
+</div>
+
+<h3 id="code-mode-before-after">Before and after</h3>
+<p>The Data Analysis benchmark asks about the npm registry documents for <code>react</code> and <code>express</code>. Below is one question, measured by hand with the script under it on 2026-09-29 (UTC). It is one query, not a benchmark figure.</p>
+<div class="ba">
+  <div><span class="k">What the fetch tool passes on</span><div class="n">100,000 characters</div><p>Claude Code's fetch tool hands the first 100,000 characters of a page to a helper model: about 1.4% of the 7,011,585-byte <code>react</code> document (2,959 versions). Sizes change as new versions ship.</p></div>
+  <div class="after"><span class="k">What the script returns</span><div class="n">407 bytes</div><p>The version count, the dist-tags, and the first and latest stable release with their dates, computed over the whole document.</p></div>
+</div>
+<pre><code>// Node 18 or later, or context-mode-run-code. Prints the bytes in, the bytes out and the answer.
+const r = await fetch("https://registry.npmjs.org/react");
+const t = await r.text(), d = JSON.parse(t);
+const stable = Object.keys(d.versions).filter((v) =&gt; !v.includes("-"))
+  .sort((a, b) =&gt; new Date(d.time[a]) - new Date(d.time[b]));
+const latest = d["dist-tags"].latest;
+const out = JSON.stringify({ versions: Object.keys(d.versions).length, dist_tags: d["dist-tags"],
+  first_stable: { version: stable[0], date: d.time[stable[0]] },
+  latest_stable: { version: latest, date: d.time[latest] } });
+const bytes = (x) =&gt; new TextEncoder().encode(x).length;
+console.log(bytes(t), "bytes in,", bytes(out), "bytes out");
+console.log(out);</code></pre>
+<p>Without Code Mode, the agent has two choices. It can read the page through its fetch tool, which sees only the first part of the document. Or it can write its own download and script in the shell, where every command and its output stay in the conversation. With Code Mode, the program reads the whole document outside the conversation and returns only the answer.</p>
+
+<h3 id="code-mode-decides">How the model decides</h3>
+<p>The gateway adds the two tools to each request. Each tool description says when to use it and when not: run-code for a public page or API that has to be fetched and parsed, or for work that can be computed instead of read; run-local for files on your machine and localhost. Nothing forces the tool, with one exception: when steering expects a large output, it declines the shell call once and asks for run-local (see <a href="#steering">Steering</a>). Otherwise the model picks the tool when the task fits, the same way it picks any other tool.</p>
+
+<h3 id="code-mode-safe">Why it is safe</h3>
+<ul>
+  <li><strong>Sandboxed.</strong> run-code runs in an isolate with no access to your machine. Egress is allow-listed, and each network call is checked against Protect before it leaves when Protect is on.</li>
+  <li><strong>Outside your agent's rules.</strong> The gateway runs run-code itself, so the permission rules and hooks of your app never see that call. Protect is the only rule set that checks it.</li>
+  <li><strong>Your rules apply to run-local.</strong> run-local becomes your agent's own shell call, so your agent's permission rules and hooks apply to it as to any other shell command.</li>
+  <li><strong>Only the return value enters.</strong> A return value over 60,000 characters is archived in full; the model gets its first 30,000 and last 20,000 characters and the archive id. Printed run-local output over 16 KB keeps its first 6 KB and last 2 KB, whole lines only, and a line that counts the rest.</li>
+  <li><strong>Nothing is dropped.</strong> The full output is archived before the view is shortened, and <code>context-mode-search</code> reads it back by id.</li>
+</ul>
+
+<h3 id="code-mode-value">Measured value</h3>
+<p>All Context Saving mechanisms were on in these runs. This is the task where Code Mode does most of the work.</p>
+<div class="tablewrap"><table class="bench">
+  <thead><tr><th>Facts from big public documents</th><th>Lower cost</th><th>Paired runs</th></tr></thead>
+  <tbody>
+    <tr><td>Claude Code, Claude Haiku 5.5, 2026-12-12 to 2026-12-14</td><td><strong><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">22.7%</a></strong></td><td>15</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Business value.</strong> You want facts from big public documents: how many versions a popular package has, when it first came out, which months were busiest. Then you ask follow-up questions in the same chat and get a short summary. With Claude Code on Claude Haiku 5.5, that task cost <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">22.7% less</a> through Context Mode than direct (15 paired runs, 2026-12-12 to 2026-12-14). Context Mode ran the scripts in its sandbox. Claude Code made no tool call of its own. The Context Mode figures include the extra model calls the gateway makes when it answers run-code on its side.</p>
+<p><strong>Where it pays most.</strong> Code Mode pays most where a model would otherwise read the data into its prompt.</p>
+<p class="note">The pattern is public. Anthropic's engineering post on code execution with MCP and Cloudflare's Code Mode post both describe a model writing code against its tools and reading back only the result. Context Mode runs it on the request path of the agents your team already uses, with Protect checks and a full archive. Product page: <a href="/docs-cn/context-mode/code-mode">Code Mode</a>.</p>
+
+<h2 id="try-it">Try it in 5 minutes</h2>
+<p>You run a big test suite and ask one question about it. The agent gets the answer. The full test log stays out of the conversation.</p>
+<h3 id="try-it-setup">Setup</h3>
+<pre class="prereg"><code>npx @context-mode/cli      # sign in and connect Claude Code, then restart Claude Code
+git clone https://github.com/expressjs/express.git &amp;&amp; cd express &amp;&amp; npm install
+claude</code></pre>
+<h3 id="try-it-prompts">Prompt</h3>
+<pre class="prereg"><code>Run the full test suite and tell me if anything fails.</code></pre>
+<h3 id="try-it-see">What you will see</h3>
+<pre class="prereg"><code>All tests pass — 1261 tests total.
+
+⏺ context-mode · context 67 KB lighter than your raw transcript · kept 71 KB out of what the model read</code></pre>
+<ul>
+  <li><strong>The answer.</strong> <code>npm test</code> prints one line per test, about 70 KB. The count matches the last line mocha prints.</li>
+  <li><strong>kept 71 KB out.</strong> The gateway kept the full log out of what the model read and gave it the part it needed. If the agent asks for an exact line later, the full log is still there to look up.</li>
+  <li><strong>Your numbers will differ.</strong> In a second run the line said <code>kept 65 KB out</code>. When the agent filters the log itself first (for example with <code>grep</code>), there is less to keep out: in a run with two failing tests the line said <code>kept 5 KB out</code>, and the agent still named both tests and the cause.</li>
+  <li><strong>In the console.</strong> The Value page shows what was kept out, turn by turn.</li>
+</ul>
+<p class="note">We ran this on 2026-10-04 in real Claude Code sessions (<code>claude -p</code> 2.1.283, Claude Haiku 4.5) through the gateway, each on a new test account. Three runs. All three gave the right test count, or the right failing tests.</p>
+<p><strong>Why it matters.</strong> Test runs, builds and logs are the biggest things an agent reads in a day. The model gets the answer, and the context stays small for the rest of the session.</p>
+
+
+<h2 id="compared">Compared with other approaches</h2>
+<p>Each approach below solves part of the problem. The table says what each one does and does not do, as we understand it.</p>
+<div class="tablewrap"><table class="plain">
+  <thead><tr><th>Approach</th><th>What it does</th><th>What it does not do</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Truncation and preview in the client</strong></td><td>Cuts a large output or saves it to a file and shows a preview.</td><td>Output under the cut line enters whole and stays for the session. What was cut is not in the conversation, and the preview does not say which lines matter.</td></tr>
+    <tr><td><strong>Summarising old turns</strong></td><td>Replaces a long conversation with a written summary to free room.</td><td>The summary is lossy: exact output, ids and numbers can go. The next request writes the new start to cache again.</td></tr>
+    <tr><td><strong>RAG and indexing</strong></td><td>Stores documents and returns the passages that match a query.</td><td>It does not shrink tool output that is already in the conversation. The model still needs the right query, and a passage is not a computed answer.</td></tr>
+    <tr><td><strong>Output filters on your machine</strong></td><td>Shell wrappers or hooks shorten command output before the agent sees it.</td><td>They run per machine and per client. Unless they keep a copy, what they cut is gone. They cannot move cache marks or fit requests to the window.</td></tr>
+    <tr><td><strong>Provider prompt caching alone</strong></td><td>Reads a repeated prompt start at a lower price.</td><td>It does not make the prompt smaller. It only pays when the cached text stays the same, so any edit of earlier text is a new cache write.</td></tr>
+    <tr><td><strong>Context Mode</strong></td><td>Acts on the request itself: first-sight folding with a full archive, code runs that return only the answer, cache-mark placement, and window fitting.</td><td>It does not edit your files or your agent's settings. It rewrites cached text only at fixed steps on very long threads, one request per step.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="evaluation">Evaluation</h2>
+<h3 id="method">Method</h3>
+<ul>
+  <li><strong>Same task, two arms.</strong> Each pair ran one task with Claude Code direct to the Anthropic API and through Context Mode, back to back, with the same binary, model, prompt and files. The arm order alternates.</li>
+  <li><strong>The real client.</strong> Claude Code 2.1.331 in both arms.</li>
+  <li><strong>One key.</strong> One Anthropic API key paid both arms of every pair: the same account and the same rate limits.</li>
+  <li><strong>No cache carry-over.</strong> Each pair has its own run id in the project's CLAUDE.md, the same in both arms and new for every pair.</li>
+  <li><strong>The gateway.</strong> The live gateway. The evidence names the gateway commit of each pair.</li>
+  <li><strong>When.</strong> 2026-12-12 to 2026-12-14.</li>
+  <li><strong>The check.</strong> Each task has a success check. A pair counts only when both arms passed. Sessions in the 5% holdout (no Context Mode change) are listed and left out.</li>
+</ul>
+
+<h3 id="results">Results by task</h3>
+<div class="tablewrap"><table>
+  <thead><tr><th>Task</th><th>Model</th><th>Paired runs</th><th>Date</th><th>Through Context Mode</th></tr></thead>
+  <tbody>
+    <tr><td>Look up a fact in a long web page</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/look-up-a-fact-in-a-long-web-page-haiku">79.3% lower cost</a></td></tr>
+    <tr><td>Facts from three spec pages</td><td>Claude Haiku 5.5</td><td class="mono">6</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-three-spec-pages-haiku">77.5% lower cost</a></td></tr>
+    <tr><td>Fix a red test in a Ruby project</td><td>Claude Opus 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus">32.2% lower cost</a></td></tr>
+    <tr><td>Facts from big public documents</td><td>Claude Haiku 5.5</td><td class="mono">15</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">22.7% lower cost</a></td></tr>
+    <tr><td>Questions about a week of server logs</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">21.9% lower cost</a></td></tr>
+    <tr><td>Questions about a payments export</td><td>Claude Haiku 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-payments-export-haiku">12.8% lower cost</a></td></tr>
+    <tr><td>Fix five failing areas of one repo</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">10.3% lower cost</a></td></tr>
+    <tr><td>Change a config file safely</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/change-a-config-file-safely-haiku">6.1% lower cost</a></td></tr>
+  </tbody>
+</table></div>
+<p class="note">These are the tasks where Claude Code cost less through Context Mode in at least 4 of every 5 counted pairs, and in total. The pairs behind each row: <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">the evidence</a>.</p>
+
+<h3 id="cost-basis">Cost basis: the client's own result direct, the gateway's ledger through Context Mode</h3>
+<p>Both arms are priced at API list price on one Anthropic API key.</p>
+<ul>
+  <li><strong>Direct arm.</strong> Claude Code's own cost result, the largest value per session, summed over the arm's sessions.</li>
+  <li><strong>Context Mode arm.</strong> The gateway's ledger for the arm's sessions, with the model calls the gateway made itself.</li>
+</ul>
+<p>Through a gateway, Claude Code's own figure does not see the calls the gateway makes when it answers run-code or a fetch on its side, so we do not use it for the Context Mode arm. The ledger holds them.</p>
+<p>Every pair in the evidence carries both dollar figures, so each sum can be recomputed.</p>
+
+<h2 id="limits">Safety and limits</h2>
+<h3 id="guarantees">What it keeps</h3>
+<ul>
+  <li><strong>A full archive.</strong> Text is archived before it is shortened, and read back by id. Secrets and e-mail addresses are masked before storage.</li>
+  <li><strong>User text.</strong> Compaction, the caps and the first level of long-session archiving never shorten or rewrite what you typed. When a thread passes the model's window, or about 800,000 tokens, whole old messages, older user turns included, move to the archive with a pointer, and your first turn stays in place.</li>
+  <li><strong>Signed thinking.</strong> A message that carries signed model thinking is never changed.</li>
+  <li><strong>The cache.</strong> Every change is made at first sight or at a fixed step, and it produces the same bytes on every later request.</li>
+  <li><strong>Failures.</strong> Test and build filters keep failing tests, error lines and summary lines as printed. The JSON filter and the run-local print budget cut by position, whatever the lines hold, and stack traces lose library frames; the archive keeps all of it. Error results are never capped.</li>
+</ul>
+<h3 id="small-savings">When the saving is small</h3>
+<ul>
+  <li>A short question with few tool calls and little output leaves little to save.</li>
+  <li>A model that already filters its own data saves less from Code Mode.</li>
+</ul>
+<h3 id="not-done">What it does not do</h3>
+<ul>
+  <li>It does not restore images. On threads past about 750,000 tokens, an old image is replaced by a note that it was removed.</li>
+  <li>It does not edit your files or your agent's settings, and it does not resell tokens. Your provider bills you directly.</li>
+  <li>We publish paired cost runs of Claude Code (<a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a>), on an Anthropic API key.</li>
+  <li>The published results include every feature the benchmark build had on. Without them, the saving can differ.</li>
+  <li>Some results depend on how a client builds its requests. A new client release can change them, so each evidence file names its client version.</li>
+  </ul>
+
+<h2 id="reproduce">Reproduce the numbers</h2>
+<p>Every result on this page comes from the evidence on this site: <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">the Claude Code evidence</a> and <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/pairs.jsonl">every pair as JSON Lines</a>. Each line is one pair with both arms' dollars, the check and the task. This script recomputes a row from the file:</p>
+<pre><code>import json, sys
+rows = [json.loads(l) for l in open(sys.argv[1])]   # pairs.jsonl
+c = [r for r in rows if r["task"] == sys.argv[2] and r["model"] == sys.argv[3] and r["counted"]]
+D = sum(r["direct_usd"] for r in c)
+G = sum(r["context_mode_usd"] for r in c)
+print(sys.argv[2], len(c), "pairs:", round(100 * (D - G) / D, 1), "% lower,",
+      sum(r["cheaper"] for r in c), "of", len(c), "cheaper")</code></pre>
+<p>Run on <code>pairs.jsonl P-W3 claude-haiku-5-5</code>, it prints 22.7% lower over 15 pairs. Your own saving depends on your mix of work; the <a href="https://console.contextmode.ai">console</a> measures it from your traffic.</p>
+
+<p>Compared with other tools: see the <a href="/docs-cn/context-mode/docs/landscape#optimizers">landscape</a>.</p>
+
+<div class="next">
+  <a href="/docs-cn/context-mode/docs/benchmarks" class="btn btn-primary">Benchmarks →</a>
+  <a href="/docs-cn/context-mode/code-mode" class="btn btn-ghost">Code Mode</a>
+  <a href="/docs-cn/context-mode/context-saving" class="btn btn-ghost">Context Saving</a>
+</div>
+<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/ci"><span>Previous</span><b>Headless CI</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/prompt-caching"><span>Next</span><b>Prompt caching</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#summary">Summary</a><a href="#problem">Why coding agents use so many tokens</a><a href="#how-it-works">How it works</a><a href="#code-mode">Code Mode, in depth</a><a href="#try-it">Try it in 5 minutes</a><a href="#compared">Compared with other approaches</a><a href="#evaluation">Evaluation</a><a href="#limits">Safety and limits</a><a href="#reproduce">Reproduce the numbers</a></aside></main>
+<footer>
+  <div class="wrap x-foot-grid">
+    <div class="x-foot-brand">
+      <a href="/docs-cn/context-mode/" class="topnav-brand" aria-label="Context Mode 首页">Context Mode<span class="cursor"></span></a>
+      <p>编码智能体与模型之间的控制面。</p>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">产品</p>
+      <a href="/docs-cn/context-mode/">Context Mode</a>
+      <a href="/docs-cn/context-mode/engine">Engine</a>
+      <a href="/docs-cn/context-mode/open-source/stats">开源数据</a>
+      <a href="/docs-cn/context-mode/context-saving">上下文节省</a>
+      <a href="/docs-cn/context-mode/recall">召回</a>
+      <a href="/docs-cn/context-mode/protect">保护</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">资源</p>
+      <a href="/docs-cn/context-mode/docs">文档</a>
+      <a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+      <a href="/docs-cn/context-mode/docs/ci">无头 CI</a>
+      <a href="/docs-cn/context-mode/pricing">定价</a>
+      <a href="/docs-cn/context-mode/blog">博客</a>
+      <a href="https://status.contextmode.ai">状态</a>
+      <a href="/docs-cn/context-mode/brand">品牌</a>
+      <a href="/docs-cn/context-mode/llms.txt">llms.txt</a>
+    </div>
+    <div class="x-foot-col footer-bench">
+      <p class="x-foot-h">基准测试</p>
+      <a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
+      <a href="/docs-cn/context-mode/benchmarks/vs-induction">对比 Induction</a>
+      <a href="/docs-cn/context-mode/try">试用</a>
+      <a href="https://github.com/contextmode/ci-agent-bench/generate">复现</a>
+    </div>
+    <div class="x-foot-col footer-guides">
+      <p class="x-foot-h">指南</p>
+      <a href="/docs-cn/context-mode/guides/reduce-claude-code-costs">如何降低 Claude Code 开销</a>
+      <a href="/docs-cn/context-mode/guides/what-is-a-coding-agent-gateway">什么是编码智能体网关？</a>
+    </div>
+    <div class="x-foot-col">
+      <p class="x-foot-h">公司</p>
+      <a href="/docs-cn/context-mode/about">关于</a>
+      <a href="/docs-cn/context-mode/contact">联系</a>
+      <a href="/docs-cn/context-mode/privacy">隐私</a>
+      <a href="/docs-cn/context-mode/security">安全</a>
+      <a href="/docs-cn/context-mode/partners">合作伙伴</a>
+      <a href="https://console.contextmode.ai/app">控制台</a>
+      <a href="https://github.com/mksglu/context-mode">GitHub</a>
+      <a href="mailto:sales@context-mode.com">联系销售</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="x-foot-base">
+    <span>© 2026 MKSF LTD <a class="x-foot-status" href="https://status.contextmode.ai"><i></i><span>状态</span></a></span>
+    <span class="footer-addr">MKSF LTD · Suite 8805 5 Brayford Square · London E1 0SG · United Kingdom</span>
+  </div></div>
+</footer>
+<script>
+(()=>{const ls=[...document.querySelectorAll('.doc-toc a')];if(!ls.length)return;
+const hs=ls.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const on=()=>{let k=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<120)k=i});ls.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',on,{passive:true});on();})();
+</script>
+
+<dialog class="cm-dlg" id="cm-signup" aria-labelledby="cm-signup-h" aria-describedby="cm-signup-v">
+<div class="cm-dlg-in">
+<span class="cm-grab" aria-hidden="true"></span>
+<button class="cm-x" type="button" data-close aria-label="关闭"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+<h2 id="cm-signup-h">免费开始</h2>
+<p class="cm-val" id="cm-signup-v">Context Mode Gateway：你的编码智能体记得你的项目，你也看得见它花了多少。Context Mode Engine 从终端即可安装。</p>
+<div class="cm-prov">
+<a class="btn btn-primary" data-provider="github" href="https://console.contextmode.ai/gh-start"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>使用 GitHub 继续</a>
+<a class="btn btn-ghost" data-provider="google" href="https://console.contextmode.ai/g-start"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 009 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 013.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 000 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 00.96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>使用 Google 继续</a>
+</div>
+<p class="cm-fine">免费开始：10,000 次请求，全功能，无需信用卡。登录后，控制台会给你一条接入编码智能体的命令。</p>
+<a class="cm-docs" href="/docs-cn/context-mode/docs/quick-start">阅读文档</a>
+</div>
+</dialog>
+<script src="/attribution.js" defer></script>
+<script src="/onboard.js" defer></script>
+<script src="/site.js" defer></script>
+</body>
+</html>

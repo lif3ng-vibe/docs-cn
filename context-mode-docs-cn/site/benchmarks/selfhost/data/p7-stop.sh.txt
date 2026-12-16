@@ -1,0 +1,8 @@
+#!/bin/bash
+# p7/stop.sh p6|p6s — stop one OpenOrange+Rivet stack (supervisors first so nothing restarts). RustFS stays up.
+R=/workspace/selfhost-research; S=$R/state/$1
+for n in 1 2 3; do touch $S/rstop$n; done; touch $S/ostop1 $S/ostop2
+for f in $S/osup*.pid $S/rsup*.pid $S/orange*.pid $S/rivet*.pid $S/haproxy.pid; do [ -f $f ] || continue; p=$(cat $f); kill -9 $p 2>/dev/null && echo "SIGKILL $f $p"; done
+sleep 1; pkill -9 -f 'oo-cli/node_modules' ; pkill -9 -f 'engine-cli-linux-x64-musl/rivet-engine'; pkill -9 -f "haproxy -f $R/p6" ; true
+rm -f $S/rstop* $S/ostop*
+echo "stopped $1"

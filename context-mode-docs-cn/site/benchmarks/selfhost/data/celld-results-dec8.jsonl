@@ -1,0 +1,48 @@
+{"step":"warmup","at":"02:39:15","load1":8.54,"mem_avail_mb":2476}
+{"step":"bench","at":"02:39:19","load1":8.90,"mem_avail_mb":1991}
+{"step":"bench","label":"celld","scenario":"version","n":50,"conc":2,"p50":1.4,"p95":3.5,"p99":38.6,"rps":655,"errors":0}
+{"step":"bench","label":"celld","scenario":"version","n":2000,"conc":10,"p50":2.7,"p95":6.6,"p99":9.4,"rps":3193,"errors":0}
+{"step":"bench","label":"celld","scenario":"auth401","n":2000,"conc":10,"p50":1.4,"p95":3.4,"p99":6.6,"rps":5862,"errors":0}
+{"step":"bench","label":"celld","scenario":"do_read","n":2000,"conc":20,"p50":6.6,"p95":12.5,"p99":16.4,"rps":2796,"errors":0}
+{"step":"bench","label":"celld","scenario":"do_write","n":2000,"conc":20,"p50":34.9,"p95":196.3,"p99":428.7,"rps":299,"errors":0}
+{"step":"throughput","at":"02:39:28","load1":9.07,"mem_avail_mb":1764}
+{"step":"throughput_c10","secs":30,"requests":7599,"errors":0,"err_kinds":{},"p50":6.8,"p95":119.6,"p99":496.2,"max_ms":13917,"lb_retries":0,"versions_seen":{"2026.12.04-c6":72}}
+{"step":"scale200","at":"02:40:39","load1":11.67,"mem_avail_mb":2209}
+{"step":"scale200","secs":33.4,"C":16,"N":200,"ports":["9877","9887"],"ok":143,"bad":57,"ex":{"net TypeError: fetch failed":57}}
+{"step":"scale400","at":"02:41:47","load1":12.15,"mem_avail_mb":2146}
+{"step":"scale400","secs":182.7,"C":16,"N":400,"ports":["9877","9887"],"ok":0,"bad":400,"ex":{"net TypeError: fetch failed":400}}
+{"step":"note","note":"scale200/400 above ran at box load 12-60 with n2 self-fencing; perf stopped and scale rerun below with sustained calm gate"}
+{"step":"scale200","at":"02:48:11","load1":7.74,"mem_avail_mb":3200}
+{"step":"scale200","secs":5.5,"C":16,"N":200,"ports":["9877","9887"],"ok":200,"bad":0,"ex":{}}
+{"step":"scale400","at":"02:48:42","load1":6.11,"mem_avail_mb":1706}
+{"step":"scale400","secs":63.4,"C":16,"N":400,"ports":["9877","9887"],"ok":61,"bad":339,"ex":{"500 Worker failed: rejected: Error: route failed: CapacityExhausted":2,"500 Worker failed: rejected: Error: route failed: ResolveFailed":3,"net TypeError: fetch failed":334}}
+{"step":"scale1000","at":"02:57:20","load1":8.17,"mem_avail_mb":4317}
+{"step":"scale1000","secs":129.7,"C":16,"N":1000,"ports":["9877","9887"],"ok":690,"bad":310,"ex":{"500 Worker failed: rejected: Error: route failed: CapacityExhausted":19,"net TypeError: fetch failed":291}}
+{"step":"kill9","at":"03:04:35","load1":8.01,"mem_avail_mb":3762}
+{"step":"kill9","secs":60,"kill_at_s":15,"attempted":374,"acked":325,"errors":49,"outage_ms":63552,"first_err_after_kill_ms":96,"acked_lost":3,"bad":["t_absav_p4kill-mxdxt60n-5","t_absav_p4kill-mxdxt60n-1","t_absav_p4kill-mxdxt60n-3"]}
+{"step":"rolling","at":"03:17:02","load1":3.89,"mem_avail_mb":2061}
+{"step":"kill9_reread","note":"the 3 acked_lost tenants read back correctly on both nodes ~5 min later (the readback ran while the killed node was still recovering: n1 ready after 596.6 s incl. one self-fence rc=3); acked_lost=0","at":"03:20:39"}
+{"step":"rolling","lb":{"secs":150,"requests":7098,"errors":23,"err_kinds":{"500":10,"TimeoutError":13},"p50":2,"p95":9.5,"p99":14181.5,"max_ms":30003,"lb_retries":0,"versions_seen":{"2026.12.04-c6":173,"undefined":1}},"rr":"[03:20:43] node 1 restarted and healthy in 211.0s;[03:20:51] node 2 restarted and healthy in 7.9s;"}
+{"step":"codex","at":"03:21:18","load1":5.89,"mem_avail_mb":2565}
+{"step":"claude","at":"03:24:27","load1":4.22,"mem_avail_mb":2604}
+{"step":"rolling","at":"03:35:12","load1":1.20,"mem_avail_mb":2242}
+{"step":"rolling","lb":{"secs":150,"requests":248261,"errors":389,"err_kinds":{"502":1,"503":388},"p50":3.6,"p95":10.3,"p99":24.5,"max_ms":3987,"lb_retries":0,"versions_seen":{"2026.12.04-c6":199,"undefined":1}},"rr":"[03:35:53] node 1 restarted and healthy in 30.7s;[03:37:01] node 2 restarted and healthy in 67.9s;"}
+{"step":"cold_start","first_do_read_s":0.5,"all_ready_s":0.5,"load1":8.89}
+{"step":"note","note":"second pass after orange (05:5x): bench, throughput and scale again in a calm window, same fleet"}
+{"step":"warmup","at":"05:49:00","load1":4.11,"mem_avail_mb":3557}
+{"step":"bench","at":"05:49:03","load1":4.50,"mem_avail_mb":3142}
+{"step":"bench","label":"celld","scenario":"version","n":50,"conc":2,"p50":1.4,"p95":4.7,"p99":35.3,"rps":684,"errors":0}
+{"step":"bench","label":"celld","scenario":"version","n":2000,"conc":10,"p50":2.3,"p95":4.6,"p99":6.2,"rps":4038,"errors":0}
+{"step":"bench","label":"celld","scenario":"auth401","n":2000,"conc":10,"p50":1.1,"p95":2.4,"p99":5.5,"rps":7359,"errors":0}
+{"step":"bench","label":"celld","scenario":"do_read","n":2000,"conc":20,"p50":7.5,"p95":15.7,"p99":52.5,"rps":2202,"errors":0}
+{"step":"bench","label":"celld","scenario":"do_write","n":2000,"conc":20,"p50":17.7,"p95":27,"p99":31.1,"rps":1132,"errors":0}
+{"step":"throughput","at":"05:49:32","load1":4.29,"mem_avail_mb":2151}
+{"step":"throughput_c10","secs":30,"requests":5102,"errors":5,"err_kinds":{"TypeError":5},"p50":6.1,"p95":17.7,"p99":40.4,"max_ms":26366,"lb_retries":0,"versions_seen":{"2026.12.04-c6":8}}
+{"step":"scale200","at":"05:51:17","load1":9.44,"mem_avail_mb":4241}
+{"step":"scale200","secs":5.9,"C":16,"N":200,"ports":["9877","9887"],"ok":200,"bad":0,"ex":{}}
+{"step":"scale400","at":"05:51:48","load1":7.46,"mem_avail_mb":2207}
+{"step":"scale400","secs":103.8,"C":16,"N":400,"ports":["9877","9887"],"ok":338,"bad":62,"ex":{"500 Worker failed: rejected: Error: route failed: ResolveFailed":1,"500 Worker failed: rejected: Error: route failed: RuntimeFailed":1,"net TypeError: fetch failed":55,"500 Worker failed: rejected: Error: route failed: CapacityExhausted":5}}
+{"step":"scale1000","at":"05:54:42","load1":11.08,"mem_avail_mb":1467}
+{"step":"scale1000","secs":25.1,"C":16,"N":1000,"ports":["9877","9887"],"ok":0,"bad":1000,"ex":{"net TypeError: fetch failed":1000}}
+{"step":"throughput","at":"05:59:20","load1":3.97,"mem_avail_mb":5093}
+{"step":"throughput_c10","secs":30,"requests":51852,"errors":0,"err_kinds":{},"p50":4.5,"p95":11.1,"p99":16.7,"max_ms":1028,"lb_retries":0,"versions_seen":{"2026.12.04-c6":58}}
