@@ -596,10 +596,10 @@
     "meta": {
       "pages": "49 页",
       "stack": "Starlight 0.42 自建设计版（主题层 CSS 变量/字体/首页覆写；base-links 顶层 rehype 免 sed）",
-      "snap": "2026-12-14",
-      "translatedAt": "2026-12-14",
+      "snap": "2026-12-16",
+      "translatedAt": "2026-12-16",
       "updatedAt": "2026-12-16",
-      "upstreamSha": "17733d9af6ab1573c7a3ce3f0c37c544d60638dc",
+      "upstreamSha": "6bcda130f10340fa84911fddfbcbe4474f95b8df",
       "upstreamDocs": "md"
     }
   },
