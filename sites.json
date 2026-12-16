@@ -52,7 +52,8 @@
       "snap": "2026-08-20",
       "translatedAt": "2026-08-20",
       "updatedAt": "2026-08-20",
-      "upstreamSha": "0ab1b63a410a03d3627979a109c8695de27af954"
+      "upstreamSha": "0ab1b63a410a03d3627979a109c8695de27af954",
+      "upstreamDocs": "md"
     }
   },
   {
@@ -73,7 +74,8 @@
       "snap": "2026-10-08",
       "translatedAt": "2026-10-08",
       "updatedAt": "2026-10-08",
-      "upstreamSha": "99613887d38df51bc7292d51fc2dcb4f7b820335"
+      "upstreamSha": "99613887d38df51bc7292d51fc2dcb4f7b820335",
+      "upstreamDocs": "md"
     }
   },
   {
@@ -107,7 +109,8 @@
       "snap": "2026-08-20",
       "translatedAt": "2026-08-20",
       "updatedAt": "2026-08-20",
-      "upstreamSha": "251fec7ec3b08059e4203863024e6123090a54e3"
+      "upstreamSha": "251fec7ec3b08059e4203863024e6123090a54e3",
+      "upstreamDocs": "md"
     }
   },
   {
@@ -127,7 +130,8 @@
       "snap": "2026-08-21",
       "translatedAt": "2026-08-21",
       "updatedAt": "2026-08-21",
-      "upstreamSha": "77e890740d3e0f34bf6665dea530372e341b6024"
+      "upstreamSha": "77e890740d3e0f34bf6665dea530372e341b6024",
+      "upstreamDocs": "md"
     }
   },
   {
@@ -165,7 +169,8 @@
       "snap": "2026-09-30",
       "translatedAt": "2026-09-30",
       "updatedAt": "2026-09-30",
-      "upstreamSha": "cc2c37dc2fd18a392e307354c10c1324df7e57c8"
+      "upstreamSha": "cc2c37dc2fd18a392e307354c10c1324df7e57c8",
+      "upstreamDocs": "md"
     }
   },
   {
@@ -573,7 +578,8 @@
       "snap": "2026-12-14",
       "translatedAt": "2026-12-14",
       "updatedAt": "2026-12-14",
-      "upstreamSha": "17733d9af6ab1573c7a3ce3f0c37c544d60638dc"
+      "upstreamSha": "17733d9af6ab1573c7a3ce3f0c37c544d60638dc",
+      "upstreamDocs": "md"
     }
   },
   {
