@@ -15,7 +15,8 @@
 | S2 | added 页 11 个新译（capabilities/audio + cloud×5 + teams×5）+ docs.json 导航接线 | ✅ | e07ac8f1 |
 | S3a | 构建排障 + rebuild.sh 加固（自嵌套防护/嵌套归一化/安全暂移）+ verify-hydration 判据校准 + 误删 dist/ 恢复 | ✅ | 17b32665 + df40ad3a + d1c5808f |
 | S3b | 用户本地 runbook 执行 + 管线三处加固（0af03b51）+ dist-tmp 摘除跟踪（50d94c02）+ CI 预检 | ✅ | 0af03b51 + 50d94c02 + bff6d753 |
-| S4 | 备选2 执行：CI 重试 6 轮全塌（字节一致）→ 对照实验 + 12 探针二分定位根因 → 毒源删除 → 健康轮重建 + dist 入库 + 锚点回修 4 处 + 终检全绿 + 收官 | ✅ | 见本轮 commit |
+| S4 | 备选2 执行：CI 重试 6 轮全塌（字节一致）→ 对照实验 + 12 探针二分定位根因 → 毒源删除 → 健康轮重建 + dist 入库 + 锚点回修 4 处 + 终检全绿 + 收官 | ✅ | 01238998 + 90fc22bd |
+| S5 | D 方案（用户 /reply 指令）：子路径交互死四层根因定位与修复（TURBOPACK 竞态/基址死锁/basePath 全链/交互 shim）+ flight 提取管线 + 交互判据体系（verify-interactions）+ dist 重修入库 + 5 页判据抽样全绿 | ✅ | cba357a7 |
 
 ## 清单对账（页级）
 
@@ -28,7 +29,37 @@
 
 ## 下一步（终态）
 
-全部批次完成，STATUS=done。S1（源码修订）/ S2（新增页）/ S3（产物链）/ S4（根因修复+健康轮产物）全部入库；上线部署走 deploy-pages.yml 纯拷贝 dist。基线推进（upstreamSha/manifest/updatedAt）由 workflow 收尾步自动完成。
+全部批次完成，STATUS=done。S1（源码修订）/ S2（新增页）/ S3（产物链）/ S4（坏轮根因+健康轮产物）/ S5（子路径交互死修复+交互判据）全部入库；上线部署走 deploy-pages.yml 纯拷贝 dist。基线推进（upstreamSha/manifest/updatedAt）由 workflow 收尾步自动完成。
+
+## S5 落地明细（D 方案终稿，2026-12-16）
+
+用户 /reply D 方案指令：基于 8d9cd99c 并行攻「子路径交互死」。起点状态：dist 为 S4 健康壳（子路径伺服下客户端永不启动，flight 不消费），管线脚本已含当时已知的 reBootstrapBase/JS chunk 前缀化（从未落到 committed dist）。
+
+### 四层根因（逐层定位、全部修复，证据链见 prefix-dist.mjs 各函数注释）
+
+1. **async 脚本执行顺序竞态**：turbopack 运行时安装卫语句 `if(!Array.isArray(globalThis.TURBOPACK))return;` 在运行时 chunk 先于业务 chunk 执行时（全局还是 undefined）静默放弃安装，后续 chunk 把模块载荷 push 进无人消费的数组 → 全链静默死。修复=卫语句无条件建数组（运行时尾部本带积压排空 `B.forEach(N)`）+ HTML head 注入 TURBOPACK 数组引导（顺序无关防御层）。
+2. **运行时路径基址死锁（子路径真死因）**：`let t="/_next/"` 烘焙基址支撑三件事——注册剥前缀存 rel 键、依赖键 T(rel) 构造、chunk URL 动态拼接。入口声明走 R.Runtime(=0) 分支早退不加载，5 个依赖 Promise 只能等各 chunk 注册同键 resolve；根路径下 strip 命中键一致 → 完成；子路径下 src 带前缀 strip 不命中 → 注册键畸形化 ≠ 入口键 → Promise.all 永久挂起 → 入口模块 494553（appBootstrap→hydrate）永不执行。实测：42 请求全 200、零 404、零报错、react-dom 未初始化。修复=基址改 `"/docs-cn/ollama/_next/"`（7 个运行时变体全改），三处键全部自洽。
+3. **Mintlify 客户端 basePath 全链为空**：客户端用自家 basePath（构建期烘入，导出恒 ""）重算链接与导航——React props href 无前缀（reactHref:"/"，SSR DOM 属性的前缀只留在表层），点击走 React onClick 用无前缀 href。修复（prefix-dist reMintlifyBasePath，12 处）：navigate 模块变量 d + setter 兜底、context 默认值 basePath:""、解构默认值 basePath:X=""、env 访问层 .env.NEXT_PUBLIC_BASE_PATH 兜底。
+4. **路由器内部 URL 空间无前缀**：alias 根路径对照实验实证客户端逻辑本身健康（replaceState "/"、fetch "/cloud?_rsc=…" 全根相对、SPA 软导航成功）；子路径下这些 URL 落根 + RSC fetch 拿到 HTML → Next 回退 MPA 整页跳转。修复（双层）：
+   - **交互 shim**（prefix-dist 注入每页 HTML head）：包裹 history.pushState/replaceState 与 fetch（string/Request/URL 三形态，RSC 头保留），根相对路径一律前缀化；`?_rsc=` 请求改道同名 .rsc 并回填 `text/x-component`；MutationObserver 兜底客户端渲染的无前缀 src/href。
+   - **flight 提取**（scripts/extract-flight.mjs，rebuild.sh 步骤 5/5）：83 页 HTML 的 `__next_f.push([1,"…"])` 段解转义拼接落成 83 个 .rsc（12 月渲染器不再生成 Next 经典 .txt RSC 文件，flight 只内嵌 HTML；无 .rsc 则 SPA 判据必失败）。
+
+### 新工具
+
+- scripts/verify-interactions.mjs：整站交互判据（用户指定口径）——①布局（沿用 verify-hydration）②Tab aria-selected 点击切换（按 tablist 分组断言；无 Tabs 页记 SKIP）③侧栏软导航（URL 变化 + **timeOrigin 不变** + h1 更新）。
+- scripts/serve-dist.mjs：/docs-cn/ollama 子路径伺服器（GitHub Pages 同形态，前缀外 404）；--alias 根路径别名模式（对照实验用）。
+- scripts/extract-flight.mjs：flight 提取（见上）。
+- verify-anchors-cn.mjs：修默认 STRIP 前缀陷阱（原默认 /docs-cn/claude-mem 导致跨页链接全部误判「目标页不存在」，实测 2026-12-16）。
+
+### 判据结果（全绿）
+
+- verify-interactions 5/5 页 ALL PASS（quickstart/cloud/faq/integrations/api/errors）：布局 PASS、Tab PASS/SKIP、软导航 timeOriginDelta=0ms 真 SPA
+- 深度套件：多跳 SPA（quickstart→cloud→…，h1/URL 正确、sameDoc=true）、popstate 回退 sameDoc=true、软导航后资产 404=0（DOM 观察器生效）、深页直载 /cloud/api/ h1=创建 API 密钥 ✓
+- verify-hydration exit=0（mainW=1616）；粗体字面 83 页 CLEAN；锚点未命中 5 处与 S4 基线逐条一致（净新增 0，checker 前缀陷阱修复后复测）
+
+### dist 变更面
+
+83 页 HTML（shim 注入 ×1 + var b 前缀）+ ~30 个 JS chunk（四层补丁）+ 83 个新 .rsc 文件；源 mdx/docs.json 零改动（本批纯产物层+管线层）。
 
 ## S1 落地明细
 
