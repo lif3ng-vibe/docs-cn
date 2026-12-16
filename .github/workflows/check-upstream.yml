@@ -58,6 +58,7 @@ on:
           - openui
           - openworker
           - gpui
+          - context-mode
           # CHECK_SITE_OPTIONS:END
 
 concurrency:

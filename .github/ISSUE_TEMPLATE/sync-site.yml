@@ -58,6 +58,7 @@ body:
         - openui
         - openworker
         - gpui
+        - context-mode
         # SYNC_SITE_OPTIONS:END
     validations:
       required: true
