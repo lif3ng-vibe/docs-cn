@@ -36,6 +36,7 @@
 | Handy | `handy-docs-cn/` | https://handy.computer/docs | https://github.com/cjpais/handy.computer（快照 `main@6e48765b`；13 篇文档+落地页等 18 页全量，Astro 5.8 原班构建；下载引导统一指官方下载页，非官方中文镜像） | 2026-11-02 |
 | Worktrunk | `worktrunk-docs-cn/` | https://worktrunk.dev/ | https://github.com/max-sixty/worktrunk（快照 `main@5bdb832`，docs/ 工程整拷；15 篇文档 18 页全量，Astro 7.4 + Starlight 0.42 原班构建，base-links 插件免 sed，演示 GIF 自 worktrunk-assets 抓取，非官方中文镜像） | 2026-11-04 |
 | gstack | `gstack-docs-cn/` | https://github.com/garrytan/gstack（上游无 web 文档站） | https://github.com/garrytan/gstack（快照 `main@eaf1701`，README 链接面 35 页自建 Starlight 0.42 站；base-links 挂 Astro 顶层 markdown rehype 免 sed；非官方中文翻译） | 2026-11-06 |
+| gstack · 设计版 | `gstack-site-docs-cn/` | https://github.com/garrytan/gstack（上游无 web 文档站） | https://github.com/garrytan/gstack（与 gstack 默认版**并行对照**的设计版并行站，issue #17 选定方向 A「工程操作手册」：49 页中文内容字节级复用 `gstack-docs-cn/` 不重译，Starlight 0.42 主题层 CSS 变量/字体/首页覆写；base-links 免 sed；试用期并行站，保留与否另行决定） | 2026-12-16 |
 | agent-desktop | `agent-desktop-docs-cn/` | https://agent-browser.dev/desktop | https://github.com/vercel-labs/agent-desktop（快照 `main@b43ac4f6`，apps/docs 工程整拷，geistdocs 2.14 + Next.js 16 静态导出原班构建，38 页全量；pnpm patch 桩 Server Action 与静态搜索，pnpm monorepo 免 sed；非官方中文镜像） | 2026-11-08 |
 | agent-browser | `agent-browser-docs-cn/` | https://agent-browser.dev | https://github.com/vercel-labs/agent-browser（快照 `main@4b0e9f01`，docs 工程整拷，geistdocs 2.7.5 + Next.js 16 静态导出原班构建，38 页 + 首页全量；pnpm patch 静态搜索 mandarin tokenizer，免 sed；非官方中文镜像） | 2026-11-08 |
 | OpenWorker | `openworker-docs-cn/` | https://openworker.com | https://github.com/andrewyng/openworker（快照 `main@83dc779`，docs-site Astro 5 工程整拷；SDK 26 篇 + Desktop 21 篇全量，OW_DOCS_BASE 双产品构建免 sed；营销首页与 Desktop 产品页为闭源静态 HTML 就地翻译镜像；非官方中文镜像） | 2026-12-08 |
@@ -152,6 +153,7 @@ docs-cn/
 ├── handy-docs-cn/                      # Handy 中文文档（Astro 5.8 + React + Tailwind 4 原班构建，18 页；下载引导指官方）
 ├── worktrunk-docs-cn/                  # Worktrunk 中文文档（Astro 7.4 + Starlight 0.42 原班构建，18 页；base-links 插件免 sed）
 ├── gstack-docs-cn/                     # gstack 中文文档（自建 Starlight 0.42 站，35 页；base-links 挂顶层 markdown rehype 免 sed）
+├── gstack-site-docs-cn/                # gstack 中文文档 · 设计版（并行对照站，issue #17 方向 A「工程操作手册」；49 页内容复用 gstack-docs-cn，主题层 Starlight 0.42 CSS 变量/字体/首页覆写；base-links 免 sed）
 ├── agent-desktop-docs-cn/              # agent-desktop 中文文档（geistdocs 2.14 + Next.js 16 静态导出，38 页；pnpm patch 桩 Server Action 与静态搜索）
 ├── agent-browser-docs-cn/              # agent-browser 中文文档（geistdocs 2.7.5 + Next.js 16 静态导出，38 页 + 首页；静态搜索 mandarin tokenizer 补丁）
 ├── openworker-docs-cn/                 # OpenWorker 中文文档（上游 Astro 5 原班构建，SDK 26 + Desktop 21 + 营销 2 页；OW_DOCS_BASE 双产品构建）
@@ -243,6 +245,7 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 - Handy：https://lif3ng-vibe.github.io/docs-cn/handy/
 - Worktrunk：https://lif3ng-vibe.github.io/docs-cn/worktrunk/
 - gstack：https://lif3ng-vibe.github.io/docs-cn/gstack/
+- gstack · 设计版：https://lif3ng-vibe.github.io/docs-cn/gstack-site/（与 /docs-cn/gstack/ 并行对照）
 - agent-desktop：https://lif3ng-vibe.github.io/docs-cn/agent-desktop/
 - agent-browser：https://lif3ng-vibe.github.io/docs-cn/agent-browser/
 - OpenWorker：https://lif3ng-vibe.github.io/docs-cn/openworker/

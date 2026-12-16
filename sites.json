@@ -583,6 +583,27 @@
     }
   },
   {
+    "name": "gstack · 设计版",
+    "slug": "gstack-site",
+    "desc": "gstack 中文文档 · 设计版（非官方翻译）——与默认版 gstack 并行部署对照的设计变体站（issue #17 三方向比稿、用户选定方向 A「工程操作手册」）：内容与 /docs-cn/gstack/ 完全一致（49 页中文 Starlight 站字节级复用、不重译，页面路径两站一致），呈现按 impeccable Read mode 定制——冷调工程纸白 + 墨黑 + 信号橙，Archivo/JetBrains Mono，§ 编号节首 opener、墨条表头规格表、全边框注意框、右页边注栏、手册式首页 hero。试用期并行站，是否只保留设计版由用户另行决定。",
+    "tags": [
+      "ai-agent",
+      "skills",
+      "cli-tool"
+    ],
+    "orig": "https://github.com/garrytan/gstack",
+    "repo": "https://github.com/garrytan/gstack",
+    "meta": {
+      "pages": "49 页",
+      "stack": "Starlight 0.42 自建设计版（主题层 CSS 变量/字体/首页覆写；base-links 顶层 rehype 免 sed）",
+      "snap": "2026-12-14",
+      "translatedAt": "2026-12-14",
+      "updatedAt": "2026-12-16",
+      "upstreamSha": "17733d9af6ab1573c7a3ce3f0c37c544d60638dc",
+      "upstreamDocs": "md"
+    }
+  },
+  {
     "name": "agent-desktop",
     "slug": "agent-desktop",
     "desc": "agent-desktop 中文文档（非官方翻译）——Vercel 开源的桌面自动化 CLI 与 C 库：让 AI 智能体读取 macOS/Windows/Linux 原生应用的无障碍树，以快照—下钻—操作—验证循环安全地操作桌面 UI，支持引用追踪、骨架视图、批量、追踪记录与 FFI 嵌入。",

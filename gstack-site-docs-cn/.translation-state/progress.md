@@ -11,9 +11,9 @@
 |---|---|---|---|
 | D1 | 读源站（49 页中文 Starlight 站，代码块/表格密度高）+ impeccable Read mode 口径 + 三方向单文件 mockup（首页 hero + 文档页，全部用源站真实中文内容渲染）+ Playwright 全页截图 | ✅ | 7dd4192e |
 | D2 | 回帖三方向 + 内嵌截图；用户回复 `/reply 选 A`（工程操作手册） | ✅ | —（回帖无产物） |
-| D3 | 按方向 A 建站：Starlight 0.42 标准变体；49 页内容**字节级复制**源站（零改动），plugins 原样复用；主题层 = custom.css（token→Starlight CSS 变量）+ `src/overrides/PageTitle.astro`（首页 hero）；Playwright 截图核对（hero/文档页/表格/代码条/移动端）后修正：hero 判定改用 `entry.id`（0.42 无 route.slug）、EC 空帧头隐藏、品牌小注尺寸、`:has` 排除首页双重 opener | ✅ | （本批） |
-| D4 | 阶段 B：本地带 base 构建演练（DOCS_BASE=/docs-cn/gstack-site/） | ⬜ | — |
-| D5 | 阶段 C：五处同步入 hub（sites.json 条目 name 带「设计版」、deploy-pages.yml 构建段、README 三处、gen-index） | ⬜ | — |
+| D3 | 按方向 A 建站：Starlight 0.42 标准变体；49 页内容**字节级复制**源站（零改动），plugins 原样复用；主题层 = custom.css（token→Starlight CSS 变量）+ `src/overrides/PageTitle.astro`（首页 hero）；Playwright 截图核对（hero/文档页/表格/代码条/移动端）后修正：hero 判定改用 `entry.id`（0.42 无 route.slug）、EC 空帧头隐藏、品牌小注尺寸、`:has` 排除首页双重 opener | ✅ | 79705f77 |
+| D4 | 阶段 B：本地带 base 构建演练（DOCS_BASE=/docs-cn/gstack-site/）——50 页构建绿；dist 校验：内链/`_astro`/图片全部带 `/docs-cn/gstack-site/` 前缀、无根路径残留、canonical/sitemap 正确、mermaid vendor 前缀正确；base 版 preview 200 + 截图冒烟通过 | ✅ | （本批） |
+| D5 | 阶段 C：五处同步入 hub——sites.json 新条目（name「gstack · 设计版」、desc 注明与 /docs-cn/gstack/ 并行对照、orig/repo/tags/meta 沿用源站、pages 49 页）、`node scripts/gen-index.cjs`（38 站）、deploy-pages.yml 加 cache+build 段（同 gstack 标准变体，免 sed）、README 三处（收录表/结构树/访问地址） | ✅ | （本批） |
 | D6 | merge origin/master（冲突规则照 SKILL 收尾节）→ 最终 push → STATUS=done | ⬜ | — |
 
 ## D3 主题层实现备忘（后续迭代参考）
