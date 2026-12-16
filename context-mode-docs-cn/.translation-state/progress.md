@@ -34,7 +34,7 @@ B1（14 页全译，含 title/desc/og/twitter/aria/alt；lang=zh-CN、og:locale=
 - site/{context-saving,code-mode,active-context,skills,memory,recall,search,session-resume,protect,instructions,engine,try,pricing}/index.html
 
 待办备注：
-- try 页运行时注入文案在 site/try.js（"All tasks"/"What runs"/"Your saving on this job" 与 option data-text）→ B1.5 单独处理
+- ✅ B1.5 try 页运行时文案：site/try/try.js 17 处 + option data-text 3 处已汉化（node --check 通过；任务标识/URL/错误消息原文保留）
 - 全站术语统一：存档→归档（index/search 已改）；system prompt=系统提示词、tool server=工具服务器（GLOSSARY 高频技术词表）
 
 ## GLOSSARY 状态
