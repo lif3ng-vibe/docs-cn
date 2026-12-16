@@ -40,6 +40,7 @@ function check(full) {
     .replace(/<pre[\s\S]*?<\/pre>/gi, '')
     .replace(/<code[\s\S]*?<\/code>/gi, '')
     .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<link\b[^>]*>/gi, '')
     .replace(/<(path|rect|circle|ellipse|polyline|polygon|line)\b[^>]*>/gi, '');
   // 文本节点
   const texts = html.split(/<[^>]+>/).map(s => s.trim()).filter(Boolean);
@@ -62,5 +63,5 @@ function check(full) {
   }
 }
 console.log(`scanned ${files} html files`);
-if (out.length) { console.log(out.slice(0, 80).join('\n')); console.log(`\n${out.length} residue hits`); process.exit(1); }
+if (out.length) { console.log(out.join('\n')); console.log(`\n${out.length} residue hits`); process.exit(1); }
 console.log('CLEAN');

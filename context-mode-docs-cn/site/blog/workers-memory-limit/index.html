@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Worker exceeded memory limit: 18 days on Cloudflare Workers</title>
-<meta name="description" content="Agent sessions sent 36 MB per turn and killed 128 MB Worker isolates. The causes, the move to Rust and Wasm, and killed requests from 35.2 an hour to 0.">
+<title>Worker exceeded memory limit：Cloudflare Workers 上的 18 天修复记</title>
+<meta name="description" content="智能体会话每轮发送 36 MB，压垮 128 MB 的 Worker 隔离实例。原因、迁往 Rust 与 Wasm，以及被杀请求从每小时 35.2 降到 0。">
 <link rel="canonical" href="https://contextmode.ai/blog/workers-memory-limit">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/workers-memory-limit.md" title="Worker exceeded memory limit: 18 days on Cloudflare Workers (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Worker exceeded memory limit: 18 days on Cloudflare Workers">
-<meta property="og:description" content="Agent sessions sent 36 MB per turn and killed 128 MB Worker isolates. The causes, the move to Rust and Wasm, and killed requests from 35.2 an hour to 0.">
+<meta property="og:title" content="Worker exceeded memory limit：Cloudflare Workers 上的 18 天修复记">
+<meta property="og:description" content="智能体会话每轮发送 36 MB，压垮 128 MB 的 Worker 隔离实例。原因、迁往 Rust 与 Wasm，以及被杀请求从每小时 35.2 降到 0。">
 <meta property="og:url" content="https://contextmode.ai/blog/workers-memory-limit">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-workers-memory-limit.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-workers-memory-limit.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Engineering · Cloudflare Workers: Worker exceeded memory limit: 18 days of fixing it.">
+<meta property="og:image:alt" content="工程 · Cloudflare Workers：Worker exceeded memory limit，18 天修复记。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-23">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Worker exceeded memory limit: 18 days on Cloudflare Workers">
-<meta name="twitter:description" content="Agent sessions sent 36 MB per turn and killed 128 MB Worker isolates. The causes, the move to Rust and Wasm, and killed requests from 35.2 an hour to 0.">
+<meta name="twitter:title" content="Worker exceeded memory limit：Cloudflare Workers 上的 18 天修复记">
+<meta name="twitter:description" content="智能体会话每轮发送 36 MB，压垮 128 MB 的 Worker 隔离实例。原因、迁往 Rust 与 Wasm，以及被杀请求从每小时 35.2 降到 0。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-workers-memory-limit.png">
-<meta name="twitter:image:alt" content="Engineering · Cloudflare Workers: Worker exceeded memory limit: 18 days of fixing it.">
+<meta name="twitter:image:alt" content="工程 · Cloudflare Workers：Worker exceeded memory limit，18 天修复记。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/workers-memory-limit#article","headline":"Worker exceeded memory limit: 18 days on Cloudflare Workers","description":"Agent sessions sent 36 MB per turn and killed 128 MB Worker isolates. The causes, the move to Rust and Wasm, and killed requests from 35.2 an hour to 0.","url":"https://contextmode.ai/blog/workers-memory-limit","mainEntityOfPage":"https://contextmode.ai/blog/workers-memory-limit","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-workers-memory-limit.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-23"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,23 +209,23 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>"Worker exceeded memory limit": 18 days of fixing it on Cloudflare Workers</h1>
-<p class="blog-meta"><time datetime="2026-10-23">October 23, 2026</time><span class="blog-tag">Engineering</span><span>8 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">Your coding agent shows "API Error", and you did nothing wrong. For 18 days, that is what some Context Mode users saw. Our gateway runs on Cloudflare Workers, and long agent sessions send 20 to 36&nbsp;MB on every turn. When one of those requests pushed an isolate past 128&nbsp;MB, Cloudflare killed the isolate, and took every request on it with it. Here is what caused it, what did not work, what we moved to Rust, and the checklist we would give anyone with heavy request bodies on Workers. Killed requests went from 35.2 per hour to 0.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>“Worker exceeded memory limit”：在 Cloudflare Workers 上修了 18 天</h1>
+<p class="blog-meta"><time datetime="2026-10-23">October 23, 2026</time><span class="blog-tag">工程</span><span>阅读约 8 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">你的编码智能体报出“API Error”，而你什么都没做错。有 18 天时间，一些 Context Mode 用户看到的就是这个。我们的网关跑在 Cloudflare Workers 上，长的智能体会话每一轮要发送 20 到 36&nbsp;MB。当其中一个请求把隔离实例推过 128&nbsp;MB，Cloudflare 就杀掉这个隔离实例，连同它上面的每个请求一起带走。下面是病因、无效的尝试、我们搬去 Rust 的部分，以及给所有在 Workers 上扛大请求体的人的清单。被杀请求从每小时 35.2 降到了 0。</p>
 
-<h2 id="short">The short version</h2>
+<h2 id="简短版本">简短版本</h2>
 <ul>
-  <li>An isolate does not die of what it holds. It dies of what it allocates faster than the garbage collector can free it.</li>
-  <li>A 64-character <code>slice</code> of a 25&nbsp;MB string keeps all 25&nbsp;MB alive. We kept 128 of them per isolate.</li>
-  <li>The hot path that reads request bodies now runs in Rust and Wasm: 55 to 58% less CPU, 52 to 77% less memory in our test.</li>
-  <li>Twice we called it fixed after one quiet hour. It was not. Decide on 3 hours or more of daytime traffic.</li>
+  <li>隔离实例不是死于它持有什么，而是死于它的分配速度——快到垃圾回收器来不及释放。</li>
+  <li>25&nbsp;MB 字符串上一个 64 字符的 <code>slice</code> 会让整个 25&nbsp;MB 都活着。我们在每个隔离实例里存了 128 个这样的切片。</li>
+  <li>读取请求体的热路径现在跑在 Rust 和 Wasm 里：CPU 少 55% 到 58%，在我们的测试里内存少 52% 到 77%。</li>
+  <li>有两次，我们在一个小时的平静之后宣布修好了。并没有。判断要基于 3 小时以上的白天流量。</li>
 </ul>
 
-<h2 id="problem">The problem</h2>
-<p>A coding agent sends the whole conversation on every turn. A long session reaches 2,000 to 7,000 messages and 20 to 36&nbsp;MB per request. Every request on one isolate shares the same 128&nbsp;MB. So one big request can kill every small request next to it. On 22 October, one isolate death took 64 requests with it.</p>
+<h2 id="问题所在">问题所在</h2>
+<p>编码智能体每一轮都会发送整段对话。一个长会话能达到 2,000 到 7,000 条消息、每条请求 20 到 36&nbsp;MB。同一隔离实例上的每个请求共享同一份 128&nbsp;MB。于是一个大请求可以杀死它旁边的所有小请求。October 22 当天，一次隔离实例死亡带走了 64 个请求。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Day (UTC)</th><th>Killed requests</th><th>Isolate deaths</th></tr></thead>
+  <thead><tr><th>日期（UTC）</th><th>被杀请求数</th><th>隔离实例死亡数</th></tr></thead>
   <tbody>
     <tr><td>October 17</td><td class="mono">212</td><td class="mono">43</td></tr>
     <tr><td>October 18</td><td class="mono">148</td><td class="mono">43</td></tr>
@@ -236,127 +236,127 @@
     <tr><td>October 23, to 09:40</td><td class="mono">3</td><td class="mono">1</td></tr>
   </tbody>
 </table></div>
-<p>We count two numbers. A death is one isolate killed. A killed request is every request that was on it. One number hides the other.</p>
+<p>我们统计两个数字。一次死亡是一个隔离实例被杀；一个被杀请求是当时落在它上面的每一个请求。一个数字会遮住另一个。</p>
 
-<h2 id="see">See it in one isolate</h2>
-<style>.x-mm{display:grid;gap:8px;margin:4px 0 2px}.x-mm div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:12.5px;color:var(--text-3)}.x-mm .t{position:relative;height:12px;border-radius:3px;background:var(--bg-code)}.x-mm .t i{position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:3px;background:#a1a1aa;transform-origin:left;animation:x-grow .6s ease-out both}.x-mm .t i.ok{background:#10b981}.x-mm .t i.no{background:#ef4444}.x-mm .t:after{content:'';position:absolute;top:-4px;bottom:-4px;left:80%;border-left:2px dashed #ef4444}.x-mm b{font:500 12px/1 var(--mono);color:var(--ink);text-align:right}.x-pick p.x-mm-k{font-size:11.5px;line-height:1.4;color:var(--text-4);margin:6px 0 10px}@media(max-width:560px){.x-mm div{grid-template-columns:minmax(0,1fr) 64px}.x-mm div .t{grid-column:1/-1;grid-row:2}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk121" id="pk121-0" checked aria-label="One 36 MB turn"><input class="x-tab-in" type="radio" name="pk121" id="pk121-1" aria-label="A 64-char tail"><input class="x-tab-in" type="radio" name="pk121" id="pk121-2" aria-label="No queue bound"><input class="x-tab-in" type="radio" name="pk121" id="pk121-3" aria-label="Rust and Wasm"><div class="x-pick-h"><span>Pick a case</span><div class="x-pick-opts"><label for="pk121-0">One 36 MB turn</label><label for="pk121-1">A 64-char tail</label><label for="pk121-2">No queue bound</label><label for="pk121-3">Rust and Wasm</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">A long session sends 36 MB. The heap that stays is small. What it makes on the way is not.</p><div class="x-mm"><div><span>Live heap after GC</span><span class="t"><i style="--w:23.8%"></i></span><b>38 MB</b></div><div><span>Decode the body to text</span><span class="t"><i class="no" style="--w:90.0%"></i></span><b>144 MB</b></div><div><span>Count its bytes</span><span class="t"><i style="--w:63.1%"></i></span><b>101 MB</b></div><div><span>One toLowerCase</span><span class="t"><i style="--w:31.9%"></i></span><b>51 MB</b></div></div><p class="x-mm-k">Drawn to scale. The red line is the 128 MB limit of one isolate.</p><p class="x-note">Every request on the isolate shares the same 128 MB. GC cannot free garbage as fast as this turn makes it, so the isolate dies, and every request on it fails.</p></div>
-<div class="x-pick-p"><p class="x-lead">We kept the last 64 characters of each body in a map.</p><pre class="x-pre"><span class="x-bad">// a view: keeps the whole body alive</span>
+<h2 id="在一个隔离实例里看个明白">在一个隔离实例里看个明白</h2>
+<style>.x-mm{display:grid;gap:8px;margin:4px 0 2px}.x-mm div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:12.5px;color:var(--text-3)}.x-mm .t{position:relative;height:12px;border-radius:3px;background:var(--bg-code)}.x-mm .t i{position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:3px;background:#a1a1aa;transform-origin:left;animation:x-grow .6s ease-out both}.x-mm .t i.ok{background:#10b981}.x-mm .t i.no{background:#ef4444}.x-mm .t:after{content:'';position:absolute;top:-4px;bottom:-4px;left:80%;border-left:2px dashed #ef4444}.x-mm b{font:500 12px/1 var(--mono);color:var(--ink);text-align:right}.x-pick p.x-mm-k{font-size:11.5px;line-height:1.4;color:var(--text-4);margin:6px 0 10px}@media(max-width:560px){.x-mm div{grid-template-columns:minmax(0,1fr) 64px}.x-mm div .t{grid-column:1/-1;grid-row:2}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk121" id="pk121-0" checked aria-label="一次 36 MB 的轮次"><input class="x-tab-in" type="radio" name="pk121" id="pk121-1" aria-label="一个 64 字符的尾巴"><input class="x-tab-in" type="radio" name="pk121" id="pk121-2" aria-label="队列没有上限"><input class="x-tab-in" type="radio" name="pk121" id="pk121-3" aria-label="Rust 与 Wasm"><div class="x-pick-h"><span>选一个场景</span><div class="x-pick-opts"><label for="pk121-0">一次 36 MB 的轮次</label><label for="pk121-1">一个 64 字符的尾巴</label><label for="pk121-2">队列没有上限</label><label for="pk121-3">Rust 与 Wasm</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">一个长会话发送 36 MB。留下的堆不大，这一路顺手造出来的才大。</p><div class="x-mm"><div><span>GC 后的存活堆</span><span class="t"><i style="--w:23.8%"></i></span><b>38 MB</b></div><div><span>把请求体解码成文本</span><span class="t"><i class="no" style="--w:90.0%"></i></span><b>144 MB</b></div><div><span>统计它的字节数</span><span class="t"><i style="--w:63.1%"></i></span><b>101 MB</b></div><div><span>一次 toLowerCase</span><span class="t"><i style="--w:31.9%"></i></span><b>51 MB</b></div></div><p class="x-mm-k">按比例绘制。红线是一个隔离实例的 128 MB 上限。</p><p class="x-note">隔离实例上的每个请求共享同一份 128 MB。这一轮制造垃圾的速度比 GC 释放的速度快，于是隔离实例死亡，它上面的每个请求都失败。</p></div>
+<div class="x-pick-p"><p class="x-lead">我们把每个请求体的最后 64 个字符存进了一个 map。</p><pre class="x-pre"><span class="x-bad">// a view: keeps the whole body alive</span>
 tail = raw.slice(N - 64, N)
 
 <span class="x-mut">// a new string: the body can go</span>
-tail = copy(raw, N - 64, N)</pre><div class="x-mm"><div><span>Kept after 80 chats, slice</span><span class="t"><i class="no" style="--w:35.6%"></i></span><b>57 MB</b></div><div><span>Kept after 80 chats, copy</span><span class="t"><i class="ok" style="--w:1.5%"></i></span><b>2.4 MB</b></div><div><span>Peak, slice</span><span class="t"><i style="--w:61.3%"></i></span><b>98 MB</b></div><div><span>Peak, copy</span><span class="t"><i class="ok" style="--w:22.5%"></i></span><b>36 MB</b></div></div><p class="x-mm-k">Drawn to scale. The red line is the 128 MB limit of one isolate.</p><p class="x-note">128 entries per isolate. Normal 1 MB requests then killed isolates.</p></div>
-<div class="x-pick-p"><p class="x-lead">Big bodies wait for a memory budget. A timer let them in anyway.</p><div class="x-mm"><div><span>24.9 MB body</span><span class="t"><i style="--w:15.6%"></i></span><b>24.9 MB</b></div><div><span>24.9 MB body</span><span class="t"><i style="--w:15.6%"></i></span><b>24.9 MB</b></div><div><span>9.0 MB body</span><span class="t"><i style="--w:5.6%"></i></span><b>9 MB</b></div><div><span>7.2 MB body</span><span class="t"><i style="--w:4.5%"></i></span><b>7.2 MB</b></div><div><span>Held at death, bodies only</span><span class="t"><i class="no" style="--w:41.3%"></i></span><b>66 MB</b></div></div><p class="x-mm-k">Drawn to scale. The red line is the 128 MB limit of one isolate.</p><p class="x-note">One isolate died holding all four. Without a bound, one death took 64 waiting requests. Now: no timer admits over the budget, at most 4 large bodies wait, the rest get a 408 the client retries.</p></div>
-<div class="x-pick-p"><p class="x-lead">The same 35.5 MiB body, 4 requests at once.</p><div class="x-mm"><div><span>JavaScript, heap</span><span class="t"><i class="no" style="--w:69.6%"></i></span><b>111.4 MB</b></div><div><span>Rust and Wasm, heap and Wasm</span><span class="t"><i class="ok" style="--w:15.8%"></i></span><b>25.3 MB</b></div></div><p class="x-mm-k">Drawn to scale. The red line is the 128 MB limit of one isolate.</p><pre class="x-pre">CPU per request  471.0 → 211.0 ms <span class="x-mut">−55.2%</span>
-Wasm memory      2.9 MB, 10 bodies</pre><p class="x-note">The body never goes into Wasm whole. It passes through one 1 MiB buffer, in slices.</p></div>
+tail = copy(raw, N - 64, N)</pre><div class="x-mm"><div><span>80 次对话后仍存留，slice</span><span class="t"><i class="no" style="--w:35.6%"></i></span><b>57 MB</b></div><div><span>80 次对话后仍存留，copy</span><span class="t"><i class="ok" style="--w:1.5%"></i></span><b>2.4 MB</b></div><div><span>峰值，slice</span><span class="t"><i style="--w:61.3%"></i></span><b>98 MB</b></div><div><span>峰值，copy</span><span class="t"><i class="ok" style="--w:22.5%"></i></span><b>36 MB</b></div></div><p class="x-mm-k">按比例绘制。红线是一个隔离实例的 128 MB 上限。</p><p class="x-note">每个隔离实例 128 条。此后连正常的 1 MB 请求都能杀死隔离实例。</p></div>
+<div class="x-pick-p"><p class="x-lead">大请求体排队等一份内存预算。一个定时器却把它们放了进来。</p><div class="x-mm"><div><span>24.9 MB 请求体</span><span class="t"><i style="--w:15.6%"></i></span><b>24.9 MB</b></div><div><span>24.9 MB 请求体</span><span class="t"><i style="--w:15.6%"></i></span><b>24.9 MB</b></div><div><span>9.0 MB 请求体</span><span class="t"><i style="--w:5.6%"></i></span><b>9 MB</b></div><div><span>7.2 MB 请求体</span><span class="t"><i style="--w:4.5%"></i></span><b>7.2 MB</b></div><div><span>死亡时仍持有，仅请求体</span><span class="t"><i class="no" style="--w:41.3%"></i></span><b>66 MB</b></div></div><p class="x-mm-k">按比例绘制。红线是一个隔离实例的 128 MB 上限。</p><p class="x-note">一个隔离实例死亡时四个全攥在手里。没有上限时，一次死亡带走 64 个排队的请求。现在：定时器不再放行超预算的请求，最多 4 个大请求体等待，其余拿到一个客户端会重试的 408。</p></div>
+<div class="x-pick-p"><p class="x-lead">同一个 35.5 MiB 请求体，4 个请求并发。</p><div class="x-mm"><div><span>JavaScript，堆</span><span class="t"><i class="no" style="--w:69.6%"></i></span><b>111.4 MB</b></div><div><span>Rust 与 Wasm，堆加 Wasm</span><span class="t"><i class="ok" style="--w:15.8%"></i></span><b>25.3 MB</b></div></div><p class="x-mm-k">按比例绘制。红线是一个隔离实例的 128 MB 上限。</p><pre class="x-pre">CPU per request  471.0 → 211.0 ms <span class="x-mut">−55.2%</span>
+Wasm memory      2.9 MB, 10 bodies</pre><p class="x-note">请求体从不整个进入 Wasm。它经过一个 1 MiB 缓冲，分片通过。</p></div>
 </div></div>
 
-<h2 id="platform">Six platform facts that decided everything</h2>
+<h2 id="六条决定一切的平台事实">六条决定一切的平台事实</h2>
 <ol>
-  <li><strong>128&nbsp;MB per isolate, shared</strong> by every request on it.</li>
-  <li><strong>Garbage counts until GC runs.</strong> On a 36&nbsp;MB request, the live heap after a forced GC was about 38&nbsp;MB. But the turn allocated about 144&nbsp;MB to decode the body to text, 101&nbsp;MB to count bytes and 51&nbsp;MB in one <code>toLowerCase</code>.</li>
-  <li><strong>A V8 slice keeps its parent alive.</strong> <code>raw.slice(N-64, N)</code> is a 64-character view of the whole string.</li>
-  <li><strong>Wasm memory never shrinks.</strong> Once an instance grows, it keeps that memory for the life of the isolate. Copy a 30&nbsp;MB body into it once, and you lose 30&nbsp;MB for good.</li>
-  <li><strong>Isolate memory is not shared.</strong> A map or cache in one isolate is empty in the next. The Cache API is per data center and outlives isolates.</li>
-  <li><strong><code>waitUntil</code> keeps its inputs alive.</strong> After the answer, background writes still held 26.7&nbsp;MB on a 36&nbsp;MB turn. It was gone 300 to 500&nbsp;ms later: queued work, not a leak.</li>
+  <li><strong>每个隔离实例 128&nbsp;MB，由其上的所有请求共享</strong>。</li>
+  <li><strong>垃圾要到 GC 运行才不再计数</strong>。在一个 36&nbsp;MB 请求上，强制 GC 之后的存活堆约为 38&nbsp;MB。但这一轮为了把请求体解码成文本分配了约 144&nbsp;MB，统计字节用了约 101&nbsp;MB，还有一次 <code>toLowerCase</code> 用掉 51&nbsp;MB。</li>
+  <li><strong>V8 的 slice 会让母字符串一直活着</strong>。<code>raw.slice(N-64, N)</code> 只是整个字符串的一个 64 字符视图。</li>
+  <li><strong>Wasm 内存只增不减</strong>。实例一旦增长，这份内存会留到隔离实例生命的尽头。把一个 30&nbsp;MB 请求体拷进去一次，你就永远丢了 30&nbsp;MB。</li>
+  <li><strong>隔离实例之间的内存不共享</strong>。一个隔离实例里的 map 或缓存，到下一个实例就是空的。Cache API 按数据中心隔离，寿命比隔离实例长。</li>
+  <li><strong><code>waitUntil</code> 会让它引用的东西一直活着</strong>。答案返回之后，后台写入在一个 36&nbsp;MB 轮次上仍握着 26.7&nbsp;MB。300 到 500&nbsp;ms 后就没了：是排队的工作，不是泄漏。</li>
 </ol>
-<p>Two more limits came from outside. The model provider takes at most 32&nbsp;MB per request, so the gateway must read the body to cut it. And Workers run on V8, so Bun is not an option. The only native-speed path inside a Worker is Wasm.</p>
+<p>另有两个来自外部的限制。模型提供商每条请求最多收 32&nbsp;MB，所以网关必须读取请求体才能裁剪它。而 Workers 跑在 V8 上，Bun 不在选项之内。Worker 里唯一原生速度的路径是 Wasm。</p>
 
-<h2 id="tried">What did not work</h2>
+<h2 id="无效的尝试">无效的尝试</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>We tried</th><th>Why it did not work</th></tr></thead>
+  <thead><tr><th>我们试过</th><th>为什么没用</th></tr></thead>
   <tbody>
-    <tr><td>Move the console UI to its own Worker</td><td>Not needed. The UI was 3.95&nbsp;MiB of heap; a lazy import saved 3.78&nbsp;MiB. The deaths came from bodies, not code size.</td></tr>
-    <tr><td>Lazy decode in the JSON scanner</td><td>Every consumer decoded each element anyway. The cost moved; it did not go away.</td></tr>
-    <tr><td>A hand-written JSON writer</td><td>Worse: peak +8.6&nbsp;MB, CPU +21%.</td></tr>
-    <tr><td>Roll back to the last version</td><td>The old version also died, 7.2 times per hour at afternoon load. The cause was older than the new commits.</td></tr>
-    <tr><td>An unbounded wait queue</td><td>Deaths got bigger. One death took every queued request: 64 at once.</td></tr>
-    <tr><td>SHA-256 inside Wasm</td><td>It ate the gain: only 12 to 16% less CPU. Native SHA-256 in JavaScript fixed it.</td></tr>
+    <tr><td>把控制台 UI 拆到独立的 Worker</td><td>用不上。UI 占 3.95&nbsp;MiB 堆；改成懒加载省下 3.78&nbsp;MiB。死亡来自请求体，不是代码体积。</td></tr>
+    <tr><td>在 JSON 扫描器里做惰性解码</td><td>每个消费方反正都要把元素解码一遍。成本只是挪了位置，没有消失。</td></tr>
+    <tr><td>手写一个 JSON 写出器</td><td>更糟：峰值 +8.6&nbsp;MB，CPU +21%。</td></tr>
+    <tr><td>回滚到上一个版本</td><td>旧版本同样会死，下午负载下每小时 7.2 次。病根比新提交更早。</td></tr>
+    <tr><td>无上限的等待队列</td><td>死亡规模反而更大。一次死亡带走所有排队的请求：一次 64 个。</td></tr>
+    <tr><td>把 SHA-256 放进 Wasm</td><td>它吃掉了收益：CPU 只省 12% 到 16%。JavaScript 里的原生 SHA-256 解决了问题。</td></tr>
   </tbody>
 </table></div>
 
-<h2 id="causes">The causes we found and fixed</h2>
-<p>Local numbers come from a heap probe with bodies shaped like real traffic. Every fix went straight to production.</p>
+<h2 id="我们找到并修掉的原因">我们找到并修掉的原因</h2>
+<p>本地的数字来自一次堆探查，请求体按真实流量的形状构造。每个修复都直接上了生产。</p>
 
-<h3>1. The archive wrote the whole conversation again on every turn</h3>
-<p>"This message is already stored" lived only in isolate memory. A new isolate archived all 7,700 messages again. Now a record per conversation sits in the Cache API, written only after the store confirms. On a 24&nbsp;MB conversation in a new isolate: CPU 2.7&nbsp;s to 0.74&nbsp;s, peak 92 to 51&nbsp;MB, lookups 7,746 to 16.</p>
+<h3>1. 归档每一轮都把整段对话重写一遍</h3>
+<p>“This message is already stored”的判断只活在隔离实例内存里。新起的隔离实例会把全部 7,700 条消息重新归档一遍。现在每段对话在 Cache API 里有一条记录，只有存储确认之后才写入。在一个新隔离实例里处理 24&nbsp;MB 对话：CPU 从 2.7&nbsp;s 降到 0.74&nbsp;s，峰值从 92 降到 51&nbsp;MB，查询从 7,746 次降到 16 次。</p>
 
-<h3>2. A tokenizer built every word one character at a time</h3>
-<p><code>cur += fold(c)</code> for each character. One 36&nbsp;MB turn allocated 1,473&nbsp;MB in the archive write. Slicing runs of characters that need no change cut it to 141&nbsp;MB.</p>
+<h3>2. 分词器一个字符一个字符地攒词</h3>
+<p>每个字符都执行 <code>cur += fold(c)</code>。一个 36&nbsp;MB 轮次仅在归档写入里就分配了 1,473&nbsp;MB。把无需变更的连续字符整段切片，把它砍到了 141&nbsp;MB。</p>
 
-<h3>3. A timer let bodies in over the budget</h3>
-<p>Big bodies wait for a memory budget. But after a timeout (2&nbsp;s to 240&nbsp;s), a waiting body got in anyway. One isolate died holding two 24.9&nbsp;MB bodies and two more of 9.0 and 7.2&nbsp;MB. Now no timer admits over the budget.</p>
+<h3>3. 一个定时器把超预算的请求体放了进来</h3>
+<p>大请求体排队等待内存预算。但超时之后（2&nbsp;s 到 240&nbsp;s），等待中的请求体还是被放了进来。一个隔离实例死亡时手里攥着两个 24.9&nbsp;MB 请求体，外加 9.0 和 7.2&nbsp;MB 的各一个。现在没有任何定时器能放行超预算的请求。</p>
 
-<h3>4. The queue had no bound</h3>
-<p>After fix 3, waiting bodies stayed on one isolate for hours, and one death took them all. Now an isolate holds at most 4 waiting large bodies. The rest get a 408 with <code>retry-after</code> and <code>x-should-retry: true</code>. We first used 503, but agent clients treat some overload answers as a reason to switch models. We checked the real client code and tested that it retries the 408.</p>
+<h3>4. 队列没有上限</h3>
+<p>修复 3 之后，等待的请求体会在同一个隔离实例上一滞留就是几个小时，一次死亡就把它们全带走。现在一个隔离实例最多持有 4 个等待中的大请求体，其余拿到带 <code>retry-after</code> 和 <code>x-should-retry: true</code> 的 408。我们最初用的是 503，但智能体客户端会把某些过载应答当成切换模型的理由。我们查了真实的客户端代码，并测试确认它会重试 408。</p>
 
-<h3>5. A 64-character tail kept the whole body alive</h3>
-<p>We stored the last 64 characters of each body in a map, with <code>slice</code>. V8 kept each full body alive, 128 per isolate. Normal 1&nbsp;MB requests then killed isolates. The fix is to copy the tail into a new string. Over 80 conversations in a row: retained memory 57 to 2.4&nbsp;MB, peak 98 to 36&nbsp;MB.</p>
+<h3>5. 64 个字符的尾巴让整个请求体活着</h3>
+<p>我们用 <code>slice</code> 把每个请求体的最后 64 个字符存进一个 map。V8 于是让每个完整请求体都活着，每个隔离实例 128 份。此后连正常的 1&nbsp;MB 请求都能杀死隔离实例。修法是把尾巴拷贝成一个新字符串。连续 80 段对话：存留内存从 57 降到 2.4&nbsp;MB，峰值从 98 降到 36&nbsp;MB。</p>
 
-<h3>6. Large bodies were parsed whole</h3>
-<p>Bodies over 12&nbsp;MiB are now read item by item from the Rust scanner, never as one <code>JSON.parse</code>. Peak for a 30&nbsp;MiB body: 95 to 32&nbsp;MB.</p>
+<h3>6. 大请求体被整个解析</h3>
+<p>超过 12&nbsp;MiB 的请求体现在由 Rust 扫描器逐项读出，绝不再用一次 <code>JSON.parse</code> 解决。30&nbsp;MiB 请求体的峰值：从 95 降到 32&nbsp;MB。</p>
 
-<h2 id="rust">The move to Rust and Wasm</h2>
-<p>The rule: everything that does memory or CPU work on a request body moves to Rust. JavaScript keeps only I/O: the Worker entry, bindings, <code>fetch</code>, storage calls and <code>waitUntil</code>. We built a prototype first, on workerd with a 35.5&nbsp;MiB body, 3 runs:</p>
+<h2 id="迁往-rust-与-wasm">迁往 Rust 与 Wasm</h2>
+<p>规则是：凡是围绕请求体做内存或 CPU 功夫的部分，一律搬到 Rust。JavaScript 只留 I/O：Worker 入口、绑定、<code>fetch</code>、存储调用和 <code>waitUntil</code>。我们先做了原型，在 workerd 上用 35.5&nbsp;MiB 请求体跑了 3 轮：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th></th><th>JavaScript</th><th>Rust and Wasm</th><th>Change</th></tr></thead>
+  <thead><tr><th></th><th>JavaScript</th><th>Rust 与 Wasm</th><th>变化</th></tr></thead>
   <tbody>
-    <tr><td>CPU per request, 2 at once</td><td class="mono">486.7 ms</td><td class="mono">205.0 ms</td><td class="mono">−57.9%</td></tr>
-    <tr><td>CPU per request, 4 at once</td><td class="mono">471.0 ms</td><td class="mono">211.0 ms</td><td class="mono">−55.2%</td></tr>
-    <tr><td>Heap and Wasm, 2 at once</td><td class="mono">49.7 MB</td><td class="mono">23.9 MB</td><td class="mono">−51.8%</td></tr>
-    <tr><td>Heap and Wasm, 4 at once</td><td class="mono">111.4 MB</td><td class="mono">25.3 MB</td><td class="mono">−77.3%</td></tr>
+    <tr><td>每请求 CPU，2 并发</td><td class="mono">486.7 ms</td><td class="mono">205.0 ms</td><td class="mono">−57.9%</td></tr>
+    <tr><td>每请求 CPU，4 并发</td><td class="mono">471.0 ms</td><td class="mono">211.0 ms</td><td class="mono">−55.2%</td></tr>
+    <tr><td>堆加 Wasm，2 并发</td><td class="mono">49.7 MB</td><td class="mono">23.9 MB</td><td class="mono">−51.8%</td></tr>
+    <tr><td>堆加 Wasm，4 并发</td><td class="mono">111.4 MB</td><td class="mono">25.3 MB</td><td class="mono">−77.3%</td></tr>
   </tbody>
 </table></div>
-<p>Forwarded bytes and archive ids matched in 51 of 51 requests. Wasm memory stayed at 2.9&nbsp;MB over 10 bodies in a row. Rust now does the JSON scan, the stream cut, hashes, archive records, length counts and the secret check, with one shared Wasm instance per isolate. Workers Builds compiles it from source; we commit no binary.</p>
+<p>51 条请求里 51 条的转发字节与归档 id 完全一致。连续 10 个请求体，Wasm 内存稳定在 2.9&nbsp;MB。Rust 现在负责 JSON 扫描、流式裁剪、哈希、归档记录、长度统计和密钥检查，每个隔离实例共享一个 Wasm 实例。Workers Builds 从源码编译；我们不提交二进制。</p>
 <ul>
-  <li><strong>Never copy the body into Wasm.</strong> Feed it through one fixed 1&nbsp;MiB buffer, in slices.</li>
-  <li><strong>Keep SHA-256 native</strong> in JavaScript.</li>
-  <li><strong>Test every Rust part against the JavaScript output</strong>: forwarded bytes, archive ids and stored rows, on CJK text, images, thinking blocks and bodies from 1 to 36&nbsp;MB.</li>
+  <li><strong>绝不把请求体整个拷进 Wasm</strong>。让它经过一个固定的 1&nbsp;MiB 缓冲，分片通过。</li>
+  <li><strong>SHA-256 保持原生</strong>，留在 JavaScript 里。</li>
+  <li><strong>每个 Rust 部件都对照 JavaScript 输出做测试</strong>：转发字节、归档 id 和落库行，覆盖 CJK 文本、图片、thinking 块以及 1 到 36&nbsp;MB 的请求体。</li>
 </ul>
-<p>Some JavaScript stays, and we say where: <code>JSON.parse</code> on bodies of 1 to 12&nbsp;MiB, and one parse per message in Recall. Moving them means the passes must edit bytes, not objects.</p>
+<p>一部分 JavaScript 留了下来，位置也说清楚：1 到 12&nbsp;MiB 请求体上的 <code>JSON.parse</code>，以及 Recall 里每条消息一次的解析。要挪走它们，这些处理就得直接改字节，而不是改对象。</p>
 
-<h2 id="results">Live results</h2>
-<figure class="bl-fig" aria-label="Killed requests per hour: 35.2 before, 3.4 after the bounded queue, 0 from 05:31 to 09:31 UTC after the tail copy and the Rust secret gate">
+<h2 id="线上结果">线上结果</h2>
+<figure class="bl-fig" aria-label="每小时被杀请求：之前 35.2，有界队列之后 3.4，尾巴拷贝与 Rust 密钥检查上线后，05:31 到 09:31 UTC 之间为 0">
   <div class="bl-bars">
-    <div class="bl-bar"><b>Before</b><span class="t"><i style="--w:100%"></i></span><em>35.2</em></div>
-    <div class="bl-bar"><b>Bounded queue, 408 retry</b><span class="t"><i style="--w:9.7%"></i></span><em>3.4</em></div>
-    <div class="bl-bar now"><b>Tail copy, Rust secret gate</b><span class="t"><i style="--w:0%"></i></span><em>0</em></div>
+    <div class="bl-bar"><b>之前</b><span class="t"><i style="--w:100%"></i></span><em>35.2</em></div>
+    <div class="bl-bar"><b>有界队列，408 重试</b><span class="t"><i style="--w:9.7%"></i></span><em>3.4</em></div>
+    <div class="bl-bar now"><b>尾巴拷贝，Rust 密钥检查</b><span class="t"><i style="--w:0%"></i></span><em>0</em></div>
   </div>
-  <figcaption>Killed requests per hour, from Workers Observability. The last bar is October 23, 05:31 to 09:31 UTC.</figcaption>
+  <figcaption>每小时被杀请求数，来自 Workers Observability。最后一根是 October 23 的 05:31 到 09:31 UTC。</figcaption>
 </figure>
 <div class="tablewrap"><table>
-  <thead><tr><th>Window (UTC)</th><th>Killed per hour</th><th>Deaths per hour</th><th>CPU p99</th><th>CPU max</th></tr></thead>
+  <thead><tr><th>时间窗（UTC）</th><th>每小时被杀</th><th>每小时死亡</th><th>CPU p99</th><th>CPU max</th></tr></thead>
   <tbody>
-    <tr><td>Oct 22, 17:19 to 21:19, before</td><td class="mono">35.2</td><td class="mono">4.0</td><td class="mono">977 ms</td><td class="mono">11,314 ms</td></tr>
-    <tr><td>Oct 22, 21:20 to 23:07, bounded queue</td><td class="mono">3.4</td><td class="mono">1.1</td><td class="mono">456 ms</td><td class="mono">1,570 ms</td></tr>
+    <tr><td>Oct 22, 17:19 to 21:19，之前</td><td class="mono">35.2</td><td class="mono">4.0</td><td class="mono">977 ms</td><td class="mono">11,314 ms</td></tr>
+    <tr><td>Oct 22, 21:20 to 23:07，有界队列</td><td class="mono">3.4</td><td class="mono">1.1</td><td class="mono">456 ms</td><td class="mono">1,570 ms</td></tr>
     <tr><td>Oct 23, 03:27 to 08:50</td><td class="mono">0.6</td><td class="mono">0.2</td><td class="mono">590 ms</td><td class="mono">1,415 ms</td></tr>
     <tr><td>Oct 23, 05:31 to 09:31</td><td class="mono">0</td><td class="mono">0</td><td class="mono">574 ms</td><td class="mono">1,041 ms</td></tr>
   </tbody>
 </table></div>
-<p>Night has less traffic than day, so compare windows at the same time of day. One death at 04:32 (one request) we could not reproduce yet.</p>
+<p>夜里流量比白天小，所以要拿同一时段的窗口来比。04:32 的一次死亡（一个请求）我们还没能复现。</p>
 
-<h2 id="wrong">What we got wrong</h2>
+<h2 id="我们错在哪">我们错在哪</h2>
 <ul>
-  <li><strong>We judged fixes by the first hour.</strong> Twice we saw zero deaths for 20 to 47 minutes and called it fixed. One of those versions then died 40 times in 3.6 hours.</li>
-  <li><strong>Our heap tests never ran the Rust code.</strong> The test bundle swapped the Wasm module for a stub, so "heap test passed" measured the JavaScript fallback. Now the tests load the module production loads.</li>
-  <li><strong>Our probe hid the shared cache.</strong> It gave each isolate a new Cache API. In production the cache is shared per data center.</li>
-  <li><strong>We blamed the newest commits.</strong> Numbers per tenant showed one client's requests caused most deaths on both versions.</li>
-  <li><strong>A push did not always start a build.</strong> Now we check that a build exists for the exact commit, and start one if it does not.</li>
+  <li><strong>我们用第一个小时来判断修复</strong>。两次看到 20 到 47 分钟零死亡就宣布修好。其中一个版本随后在 3.6 小时里死了 40 次。</li>
+  <li><strong>堆测试从没跑过 Rust 代码</strong>。测试包把 Wasm 模块换成了桩，于是“heap test passed”量到的是 JavaScript 回退路径。现在测试加载的就是生产加载的那个模块。</li>
+  <li><strong>探查环境掩盖了共享缓存</strong>。它给每个隔离实例都发一个新的 Cache API。生产里缓存是按数据中心共享的。</li>
+  <li><strong>我们怪了最新的提交</strong>。按租户拆的数字显示，两个版本上大多数死亡都来自同一个客户端的请求。</li>
+  <li><strong>一次 push 不一定触发构建</strong>。现在我们会核对那个确切的 commit 有没有构建，没有就补一个。</li>
 </ul>
 
-<h2 id="checklist">A checklist for heavy request bodies on Workers</h2>
+<h2 id="workers-上大请求体的排查清单">Workers 上大请求体的排查清单</h2>
 <ol>
-  <li>Count isolate deaths and killed requests, per version.</li>
-  <li>Watch allocation, not only retained heap. Profile a body shaped like your real traffic.</li>
-  <li>Never keep a <code>slice</code> of a big string in a long-lived map. Copy it.</li>
-  <li>Keep "already done" records in the Cache API, written after the store confirms. Isolate memory is gone on the next isolate.</li>
-  <li>Admit big bodies against a byte budget. Never let a timer admit over it. Bound the queue, and answer the rest with a status your clients really retry.</li>
-  <li>Do not parse a 20&nbsp;MB JSON body into objects if you can scan bytes.</li>
-  <li>In Wasm: one reusable buffer, never the whole body, hashes native in JavaScript, and a test against the old output for every part.</li>
-  <li>Make your heap tests load the same module production loads.</li>
-  <li>Decide on 3 hours or more of daytime traffic, not the first quiet hour.</li>
+  <li>按版本统计隔离实例死亡数和被杀请求数。</li>
+  <li>盯着分配，别只看存留堆。用贴近真实流量形状的请求体做剖析。</li>
+  <li>永远不要把大字符串的 <code>slice</code> 存进长命 map。要拷贝一份。</li>
+  <li>把“已经做过”的记录放进 Cache API，等存储确认之后再写。隔离实例的内存到下一个实例就没了。</li>
+  <li>按字节预算放行大请求体。绝不让定时器越过预算放行。给队列设上限，其余请求用一个客户端真的会重试的状态码来应答。</li>
+  <li>能扫描字节，就别把 20&nbsp;MB 的 JSON 请求体解析成对象。</li>
+  <li>在 Wasm 里：一个可复用的缓冲，永不整个请求体，哈希走 JavaScript 原生路径，每个部件都对照旧输出做测试。</li>
+  <li>让堆测试加载与生产相同的模块。</li>
+  <li>用 3 小时以上的白天流量做判断，别信第一个安静的钟头。</li>
 </ol>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="workers-memory-limit">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="workers-memory-limit">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

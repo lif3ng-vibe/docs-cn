@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>workerd vs OpenOrange + Rivet, rerun on dedicated VMs</title>
-<meta name="description" content="celld is discontinued, so self-hosted Durable Objects is now workerd or OpenOrange with Rivet. The same gateway on dedicated VMs with the same storage.">
+<title>workerd 对阵 OpenOrange + Rivet：专用虚拟机上的重测</title>
+<meta name="description" content="celld 已停止维护，自托管 Durable Objects 现在是 workerd 或 OpenOrange 加 Rivet 的二选一。同一个网关、同样的存储，跑在专用虚拟机上。">
 <link rel="canonical" href="https://contextmode.ai/blog/workerd-vs-openorange-rivet-on-dedicated-vms">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/workerd-vs-openorange-rivet-on-dedicated-vms.md" title="workerd vs OpenOrange + Rivet, rerun on dedicated VMs (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="workerd vs OpenOrange + Rivet, rerun on dedicated VMs">
-<meta property="og:description" content="celld is discontinued, so self-hosted Durable Objects is now workerd or OpenOrange with Rivet. The same gateway on dedicated VMs with the same storage.">
+<meta property="og:title" content="workerd 对阵 OpenOrange + Rivet：专用虚拟机上的重测">
+<meta property="og:description" content="celld 已停止维护，自托管 Durable Objects 现在是 workerd 或 OpenOrange 加 Rivet 的二选一。同一个网关、同样的存储，跑在专用虚拟机上。">
 <meta property="og:url" content="https://contextmode.ai/blog/workerd-vs-openorange-rivet-on-dedicated-vms">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-workerd-vs-openorange-rivet-on-dedicated-vms.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-workerd-vs-openorange-rivet-on-dedicated-vms.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Engineering · Self-hosting: workerd vs OpenOrange + Rivet, on dedicated VMs.">
+<meta property="og:image:alt" content="工程 · 自托管：workerd 对阵 OpenOrange + Rivet，跑在专用虚拟机上。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-12">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="workerd vs OpenOrange + Rivet, rerun on dedicated VMs">
-<meta name="twitter:description" content="celld is discontinued, so self-hosted Durable Objects is now workerd or OpenOrange with Rivet. The same gateway on dedicated VMs with the same storage.">
+<meta name="twitter:title" content="workerd 对阵 OpenOrange + Rivet：专用虚拟机上的重测">
+<meta name="twitter:description" content="celld 已停止维护，自托管 Durable Objects 现在是 workerd 或 OpenOrange 加 Rivet 的二选一。同一个网关、同样的存储，跑在专用虚拟机上。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-workerd-vs-openorange-rivet-on-dedicated-vms.png">
-<meta name="twitter:image:alt" content="Engineering · Self-hosting: workerd vs OpenOrange + Rivet, on dedicated VMs.">
+<meta name="twitter:image:alt" content="工程 · 自托管：workerd 对阵 OpenOrange + Rivet，跑在专用虚拟机上。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/workerd-vs-openorange-rivet-on-dedicated-vms#article","headline":"workerd vs OpenOrange + Rivet, rerun on dedicated VMs","description":"celld is discontinued, so self-hosted Durable Objects is now workerd or OpenOrange with Rivet. The same gateway on dedicated VMs with the same storage.","url":"https://contextmode.ai/blog/workerd-vs-openorange-rivet-on-dedicated-vms","mainEntityOfPage":"https://contextmode.ai/blog/workerd-vs-openorange-rivet-on-dedicated-vms","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-workerd-vs-openorange-rivet-on-dedicated-vms.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-12-12"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,135 +209,135 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>workerd vs OpenOrange + Rivet, rerun on dedicated VMs</h1>
-<p class="blog-meta"><time datetime="2026-12-12">December 12, 2026</time><span class="blog-tag">Engineering</span><span>10 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">On 10 December 2026 the celld source was removed from its repository, and the README now points to workerd. Self-hosted Durable Objects is now a two-way choice: workerd, or OpenOrange with the Rivet Engine. We ran both again on dedicated cloud VMs, with the same gateway, the same storage and the same test scripts. On a RAM disk, workerd 1.20261210.1 was faster on every latency, throughput, scale and recovery measure we took: read median 1.27 ms against 8.64 ms, write median 6.68 ms against 17.75 ms, 1,356 requests a second against 462.5. It created 1,000 tenants in 16.1 s, and OpenOrange 1.0.9 took 173.2 s and 180.6 s. A <code>kill -9</code> cost workerd 0.007 s of outage and OpenOrange 31.4 s. Neither lost a write it had acknowledged. We still ship workerd. OpenOrange improved a lot once we fixed our storage, and this post says how much.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>workerd 对阵 OpenOrange + Rivet：专用虚拟机上的重测</h1>
+<p class="blog-meta"><time datetime="2026-12-12">December 12, 2026</time><span class="blog-tag">工程</span><span>阅读约 10 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">2026 年 12 月 10 日，celld 的源码从它的仓库里被移除，README 现在指向 workerd。自托管 Durable Objects 从此只剩两个选项：workerd，或者 OpenOrange 加 Rivet Engine。我们在专用云虚拟机上把两者又跑了一遍：同一个网关、同样的存储、同一套测试脚本。在 RAM 盘上，workerd 1.20261210.1 在我们测的每一项延迟、吞吐、扩容与恢复指标上都更快：读中位数 1.27 ms 对 8.64 ms，写中位数 6.68 ms 对 17.75 ms，每秒 1,356 个请求对 462.5。它用 16.1 s 建好 1,000 个租户，OpenOrange 1.0.9 则花了 173.2 s 和 180.6 s。一次 <code>kill -9</code> 让 workerd 中断 0.007 s，让 OpenOrange 中断 31.4 s。两者都没有丢掉任何一条已确认的写入。我们仍然出货 workerd。而在修好我们的存储之后，OpenOrange 进步很大——本文就讲进步了多少。</p>
 
-<h2 id="short">The short version</h2>
+<h2 id="简短结论">简短结论</h2>
 <ul>
-  <li><strong>Why a new post:</strong> celld is discontinued, two runtimes shipped new releases, and we moved from a shared test box to dedicated VMs. This post is separate from the <a href="/docs-cn/context-mode/blog/four-ways-to-self-host-durable-objects">4 December post</a> and its 8 December update.</li>
-  <li><strong>Storage problem:</strong> the VM root disk takes 10 to 22 ms per synced write. Our local box takes about 0.14 ms. On that disk both runtimes broke. We moved both onto an identical 20 GB RAM disk (<code>tmpfs</code>) for the numbers below.</li>
-  <li><strong>OpenOrange gained the most from the fix:</strong> RustFS <code>503</code> lock timeouts went from 8,688 to 0, engine exits from 21 to 0, rolling restart errors from 14.98% to 0.002%, and 1,000-tenant scale from 929 and 905 of 1,000 to 1,000 of 1,000 twice.</li>
-  <li><strong>Speed:</strong> workerd is ahead on every speed and recovery row of the side-by-side table.</li>
-  <li><strong>Safety:</strong> no acknowledged write was lost in the <code>kill -9</code> test on either runtime.</li>
-  <li><strong>Open problem:</strong> with the Rivet team's reference config, OpenOrange still created only 299, 27 and 861 of 1,000 new tenants. The nodes missed the 1 s readiness check under the burst.</li>
+  <li><strong>为什么再写一篇：</strong>celld 已停止维护，两个运行时都发了新版本，我们也从一台共用的测试机搬到了专用虚拟机。本文独立于 12 月 4 日的<a href="/docs-cn/context-mode/blog/four-ways-to-self-host-durable-objects">那篇文章</a>及其 12 月 8 日的更新。</li>
+  <li><strong>存储问题：</strong>虚拟机的根盘每笔同步写入要 10 到 22 ms。我们本地的机器只要约 0.14 ms。在这块盘上两个运行时都崩了。为了得到下面的数字，我们把两者都搬到完全相同的 20 GB RAM 盘（<code>tmpfs</code>）上。</li>
+  <li><strong>修复之后 OpenOrange 受益最大：</strong>RustFS <code>503</code> 锁超时从 8,688 降到 0，引擎退出从 21 次降到 0 次，滚动重启错误率从 14.98% 降到 0.002%，1,000 租户扩容从两次的 929/1,000 和 905/1,000 变成两次都是 1,000/1,000。</li>
+  <li><strong>速度：</strong>并排对比表的每一行速度与恢复指标，workerd 都领先。</li>
+  <li><strong>安全性：</strong><code>kill -9</code> 测试里，两个运行时都没有丢掉任何一条已确认的写入。</li>
+  <li><strong>仍未解决的问题：</strong>用 Rivet 团队的参考配置，OpenOrange 在 1,000 个新租户里只建成 299、27 和 861 个。突发负载下，节点没能通过 1 s 就绪检查。</li>
 </ul>
 
-<h2 id="changed">What changed since 8 December</h2>
-<p><strong>celld is discontinued.</strong> On 10 December the <a href="https://github.com/denoland/celld/commit/b94635d4aaef98a1f12ccf403229bff8eb71936c">celld repository</a> got a commit titled "Remove celld source; point to workerd". It deletes the Rust source and the examples and rewrites the README. We tested celld 0.6.3 on 4 and 8 December. There is nothing newer to test, so it is out of this comparison.</p>
-<p><strong>New releases.</strong> We tested the newest stable version of each runtime:</p>
+<h2 id="12-月-8-日之后变了什么">12 月 8 日之后变了什么</h2>
+<p><strong>celld 停止维护。</strong>12 月 10 日，<a href="https://github.com/denoland/celld/commit/b94635d4aaef98a1f12ccf403229bff8eb71936c">celld 仓库</a>收到一个标题为 “Remove celld source; point to workerd” 的提交：删掉 Rust 源码和示例，重写 README。我们在 12 月 4 日和 8 日测过 celld 0.6.3，再没有更新的版本可测，所以它退出了这轮对比。</p>
+<p><strong>新版本。</strong>我们测了每个运行时最新的稳定版：</p>
 <ul>
-  <li>workerd 1.20261210.1 (it reports "workerd 2026-12-10", V8 16.0.141.12).</li>
-  <li>OpenOrange 1.0.9. The package still bundles <code>rivetkit</code> 3.1.3-rc.1.</li>
-  <li>Rivet Engine 3.1.3.</li>
+  <li>workerd 1.20261210.1（自报 “workerd 2026-12-10”，V8 16.0.141.12）。</li>
+  <li>OpenOrange 1.0.9。软件包仍然捆绑 <code>rivetkit</code> 3.1.3-rc.1。</li>
+  <li>Rivet Engine 3.1.3。</li>
 </ul>
-<p>On 8 December we ran OpenOrange 1.0.9-rc.2 with Engine 3.1.3-rc.1, and workerd 1.20261207.1.</p>
-<p><strong>Dedicated VMs.</strong> The 8 December runs shared a busy box with other jobs. This time each run got its own Celesto <code>xl</code> VM.</p>
-<p><strong>Table 1.</strong> The test VMs.</p>
+<p>12 月 8 日那轮跑的是 OpenOrange 1.0.9-rc.2 加 Engine 3.1.3-rc.1，以及 workerd 1.20261207.1。</p>
+<p><strong>专用虚拟机。</strong>12 月 8 日那轮和其他任务共用一台繁忙的机器，这次每一轮测试都有自己专属的 Celesto <code>xl</code> 虚拟机。</p>
+<p><strong>表 1</strong>：测试用的虚拟机。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Item</th><th>Value</th></tr></thead>
+  <thead><tr><th>项目</th><th>取值</th></tr></thead>
   <tbody>
-    <tr><td>CPU</td><td>AMD EPYC-Milan, 8 vCPU, 1 thread per core, KVM</td></tr>
-    <tr><td>Memory</td><td>about 29 GiB</td></tr>
-    <tr><td>OS</td><td>Ubuntu 24.04, kernel 7.3.0</td></tr>
-    <tr><td>Software</td><td>Node.js 24.16.0, RustFS 1.0.7 (the S3-compatible store), HAProxy 3.0.32 for OpenOrange</td></tr>
-    <tr><td>Gateway</td><td>the same release and the same air-gapped network layout as 8 December</td></tr>
-    <tr><td>Date</td><td>12 December 2026</td></tr>
+    <tr><td>CPU</td><td>AMD EPYC-Milan，8 vCPU，每核 1 线程，KVM</td></tr>
+    <tr><td>内存</td><td>约 29 GiB</td></tr>
+    <tr><td>操作系统</td><td>Ubuntu 24.04，内核 7.3.0</td></tr>
+    <tr><td>软件</td><td>Node.js 24.16.0，RustFS 1.0.7（S3 兼容存储），OpenOrange 用 HAProxy 3.0.32</td></tr>
+    <tr><td>网关</td><td>与 12 月 8 日相同的版本、相同的气隙网络布局</td></tr>
+    <tr><td>日期</td><td>2026 年 12 月 12 日</td></tr>
   </tbody>
 </table></div>
-<p>The 8 December box was an 8 vCPU Intel machine. The two machines are not the same, so do not compare absolute numbers across the two days.</p>
+<p>12 月 8 日那台是 8 vCPU 的 Intel 机器。两台机器并不相同，所以不要把两天的绝对数字放在一起比。</p>
 
-<h2 id="method">How we measured, and what went wrong first</h2>
-<p>We copied the 8 December harness without changes: the same scripts for raw latency, throughput, tenant scale, <code>kill -9</code> and rolling restart. OpenOrange ran with 3 engines and 2 nodes. workerd ran as a 2-node cluster. Both used one RustFS store.</p>
-<p><strong>The root disk is slow.</strong> Our first runs put everything on the VM root disk. A <code>dd</code> test with synced writes gave 180 to 380 kB/s, which is 10 to 22 ms per synced write. Our local box takes about 0.14 ms. RustFS answered with <code>503 namespace_lock_timeout</code> on both runtimes.</p>
+<h2 id="我们怎么测的一开始又哪里出了问题">我们怎么测的，一开始又哪里出了问题</h2>
+<p>我们原样沿用了 12 月 8 日的测试框架：裸延迟、吞吐、租户扩容、<code>kill -9</code> 和滚动重启，用的都是同一批脚本。OpenOrange 跑 3 个引擎加 2 个节点，workerd 跑 2 节点集群，两者共用一个 RustFS 存储。</p>
+<p><strong>根盘太慢。</strong>第一轮我们把所有东西都放在虚拟机根盘上。一次带同步写入的 <code>dd</code> 测试只有 180 到 380 kB/s，折合每笔同步写入 10 到 22 ms。我们本地的机器只要约 0.14 ms。两个运行时上，RustFS 都以 <code>503 namespace_lock_timeout</code> 回应。</p>
 <ul>
-  <li><strong>workerd on the root disk:</strong> nodes left the cluster because their lease could not be renewed in time. 1,435 of 2,000 writes returned an error in the loaded write test. Scale reached 14 of 1,000.</li>
-  <li><strong>OpenOrange on the root disk:</strong> RustFS logged 8,688 of those <code>503</code> responses. The Rivet engines lost their lease and exited 21 times in total (8, 6 and 7 on the three engines). A rolling restart had 14.98% errors.</li>
+  <li><strong>根盘上的 workerd：</strong>节点因为租约无法及时续期而陆续退出集群。负载写入测试里，2,000 笔写入有 1,435 笔报错。扩容只到 1,000 个里的 14 个。</li>
+  <li><strong>根盘上的 OpenOrange：</strong>RustFS 记下了 8,688 条这样的 <code>503</code> 响应。Rivet 引擎丢失租约，总共退出 21 次（三个引擎分别是 8、6、7 次）。滚动重启的错误率为 14.98%。</li>
 </ul>
-<p>We do not count the root disk runs as a comparison. A production host with a real disk would not have this problem, and we should not blame either runtime for a slow VM disk.</p>
-<p><strong>Open files.</strong> The VM default limit is 1,024. OpenOrange did not start with it, and workerd stopped with "Too many open files" and <code>SQLITE_CANTOPEN</code>. Our local box uses 524,288, so both final runs use <code>ulimit -n 524288</code>.</p>
-<p><strong>The fix we used for both.</strong> We mounted a 20 GB RAM disk at <code>/mnt/cmram</code> (<code>tmpfs</code>) and put the RustFS volume and the runtime state on it. The workerd node state and the Rivet engine log directories moved there too, and so did the OpenOrange node release directories. Logs stayed on the root disk. We used the same mount and the same limit for both runtimes. This matches the fast storage of the 8 December box.</p>
-<p>A RAM disk is not durable. It makes the test fair, but it is not how you would deploy. The <code>kill -9</code> check still means something, because RustFS keeps running when we kill the runtime. The OpenOrange run used at most 6,981 MB of the 20 GB.</p>
+<p>根盘这轮不计入对比。装着真实磁盘的生产主机不会有这个问题，也不该因为一块慢的虚拟机盘去责怪任何一个运行时。</p>
+<p><strong>打开文件数。</strong>虚拟机默认上限是 1,024。OpenOrange 用这个值起不来，workerd 则以 “Too many open files” 和 <code>SQLITE_CANTOPEN</code> 停下。我们本地机器用的是 524,288，所以两轮最终测试都用 <code>ulimit -n 524288</code>。</p>
+<p><strong>两者共同的修法。</strong>我们在 <code>/mnt/cmram</code> 挂了一块 20 GB RAM 盘（<code>tmpfs</code>），把 RustFS 卷和运行时状态都放上去。workerd 的节点状态和 Rivet 引擎的日志目录也搬了过去，OpenOrange 节点的发布目录同样如此。日志仍留在根盘。两个运行时用同一个挂载点、同一个上限。这相当于复刻了 12 月 8 日那台机器的快存储。</p>
+<p>RAM 盘并不持久。它让测试变得公平，但你实际部署不会这么干。<code>kill -9</code> 检查仍有意义，因为杀掉运行时之后 RustFS 还在跑。OpenOrange 那轮最多用到 20 GB 里的 6,981 MB。</p>
 
-<h2 id="ramdisk">What the RAM disk did for OpenOrange</h2>
-<p>OpenOrange gets full credit here. Once storage stopped being the bottleneck, every sign of the lock problem went away.</p>
-<p><strong>Table 2.</strong> OpenOrange 1.0.9 + Rivet Engine 3.1.3, same VM type, root disk against RAM disk.</p>
+<h2 id="ram-盘给-oporange-带来了什么">RAM 盘给 OpenOrange 带来了什么</h2>
+<p>这一节全算 OpenOrange 的进步。存储不再是瓶颈之后，锁问题的所有症状都消失了。</p>
+<p><strong>表 2</strong>：OpenOrange 1.0.9 + Rivet Engine 3.1.3，同类型虚拟机，根盘对 RAM 盘。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Measure</th><th>Root disk</th><th>RAM disk</th></tr></thead>
+  <thead><tr><th>指标</th><th>根盘</th><th>RAM 盘</th></tr></thead>
   <tbody>
     <tr><td>RustFS 503 namespace_lock_timeout</td><td>8,688</td><td>0</td></tr>
-    <tr><td>Engine exits (3 engines, our config)</td><td>21</td><td>0</td></tr>
-    <tr><td>Engine lease expired or fenced lines</td><td>62</td><td>0</td></tr>
-    <tr><td>DO write, raw, c=2, p50 / p95 / p99 (ms)</td><td>25.64 / 168.16 / 2,807.03</td><td>17.75 / 34.08 / 44.87</td></tr>
-    <tr><td>DO read, raw, c=2, p50 / p99 (ms)</td><td>9.77 / 24.39</td><td>8.64 / 23.54</td></tr>
-    <tr><td>Throughput, c=10, 30 s (requests per second)</td><td>421.2</td><td>462.5</td></tr>
-    <tr><td>1,000 new tenants, our config</td><td>929 of 1,000 in 265.5 s, rerun 905 of 1,000 in 310.6 s</td><td>1,000 of 1,000 in 173.2 s, rerun 1,000 of 1,000 in 180.6 s</td></tr>
-    <tr><td>Rolling restart errors</td><td>17,929 of 119,684 (14.98%)</td><td>2 of 124,870 (0.002%)</td></tr>
-    <tr><td>kill -9 outage</td><td>30.0 s</td><td>31.4 s</td></tr>
+    <tr><td>引擎退出（3 个引擎，我们的配置）</td><td>21</td><td>0</td></tr>
+    <tr><td>引擎租约过期或被隔离的日志行</td><td>62</td><td>0</td></tr>
+    <tr><td>DO 写入，raw，c=2，p50 / p95 / p99（ms）</td><td>25.64 / 168.16 / 2,807.03</td><td>17.75 / 34.08 / 44.87</td></tr>
+    <tr><td>DO 读取，raw，c=2，p50 / p99（ms）</td><td>9.77 / 24.39</td><td>8.64 / 23.54</td></tr>
+    <tr><td>吞吐，c=10，30 s（每秒请求数）</td><td>421.2</td><td>462.5</td></tr>
+    <tr><td>1,000 个新租户，我们的配置</td><td>265.5 s 内 929/1,000，重跑 310.6 s 内 905/1,000</td><td>173.2 s 内 1,000/1,000，重跑 180.6 s 内 1,000/1,000</td></tr>
+    <tr><td>滚动重启错误</td><td>119,684 中 17,929（14.98%）</td><td>124,870 中 2（0.002%）</td></tr>
+    <tr><td>kill -9 中断时长</td><td>30.0 s</td><td>31.4 s</td></tr>
   </tbody>
 </table></div>
-<p>On 8 December the same scale test created 133 of 1,000. The rolling restart fix from 8 December (the readiness route) holds up: the two errors we saw were both 502 responses. The write p99 fell from 2.8 s to 45 ms.</p>
-<p>Two things got worse on the RAM disk. Idle node memory was 1,700 and 1,744 MB, against 987 and 842 MB on the root disk. We do not know why: RSS does not normally count <code>tmpfs</code> pages. Cold start was slower too: 63.5 s until the first DO read, against 53.1 s on the root disk (all nodes ready after 63.5 s against 36.5 s). The two cold-start measurements ran at different load (7.2 and 16.9), so treat them as rough.</p>
+<p>12 月 8 日同一扩容测试只建成 133/1,000。12 月 8 日那个滚动重启修复（就绪路由）站住了：我们看到的两个错误都是 502 响应。写入 p99 从 2.8 s 降到 45 ms。</p>
+<p>RAM 盘上有两件事变差了。空闲节点内存是 1,700 和 1,744 MB，而根盘上是 987 和 842 MB。原因不明：RSS 通常不计 <code>tmpfs</code> 的页。冷启动也更慢：到第一次 DO 读取要 63.5 s，根盘上是 53.1 s（全部节点就绪分别为 63.5 s 与 36.5 s）。两次冷启动测量负载不同（7.2 和 16.9），只能当作粗略数字。</p>
 
-<h2 id="side-by-side">Side by side: same storage, same limits</h2>
-<p>This is the comparison that matters. Both runtimes ran on a 20 GB RAM disk with <code>ulimit -n 524288</code>, each on its own VM of the same type.</p>
-<p><strong>Table 3.</strong> workerd 1.20261210.1 against OpenOrange 1.0.9 + Rivet Engine 3.1.3, Celesto <code>xl</code>, RAM disk.</p>
+<h2 id="同场对比同样的存储同样的上限">同场对比：同样的存储，同样的上限</h2>
+<p>这才是真正要紧的对比。两个运行时都跑在 20 GB RAM 盘上，配 <code>ulimit -n 524288</code>，各自占一台同类型虚拟机。</p>
+<p><strong>表 3</strong>：workerd 1.20261210.1 对 OpenOrange 1.0.9 + Rivet Engine 3.1.3，Celesto <code>xl</code>，RAM 盘。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Measure</th><th>workerd 1.20261210.1</th><th>OpenOrange 1.0.9 + Rivet 3.1.3</th></tr></thead>
+  <thead><tr><th>指标</th><th>workerd 1.20261210.1</th><th>OpenOrange 1.0.9 + Rivet 3.1.3</th></tr></thead>
   <tbody>
-    <tr><td>DO read, raw, c=2, n=3,000: p50 / p95 / p99 / mean (ms)</td><td><strong>1.27 / 1.76 / 5.30 / 1.42</strong></td><td>8.64 / 11.89 / 23.54 / 9.36</td></tr>
-    <tr><td>DO write, raw, c=2, n=3,000: p50 / p95 / p99 / mean (ms)</td><td><strong>6.68 / 11.77 / 17.71 / 6.64</strong></td><td>17.75 / 34.08 / 44.87 / 19.18</td></tr>
-    <tr><td>Throughput, c=10, 30 s</td><td><strong>1,356 req/s</strong> (40,689 requests, 0 errors)</td><td>462.5 req/s (13,875 requests, 0 errors)</td></tr>
-    <tr><td>Loaded, c=20: DO read p50 / DO write p50 (ms)</td><td><strong>13.4 / 46.0</strong></td><td>36.0 / 90.6</td></tr>
-    <tr><td>200 new tenants</td><td>200 of 200 in 2.7 s</td><td>200 of 200 in 9.0 s (second try 9.5 s)</td></tr>
-    <tr><td>400 new tenants</td><td>400 of 400 in 5.1 s</td><td>400 of 400 in 20.3 s (second try 18.9 s)</td></tr>
-    <tr><td>1,000 new tenants, our config</td><td><strong>1,000 of 1,000 in 16.1 s</strong></td><td>1,000 of 1,000 in 173.2 s, rerun 1,000 of 1,000 in 180.6 s</td></tr>
-    <tr><td>1,000 new tenants, Rivet team reference config</td><td>not run</td><td>299, 27 and 861 of 1,000 (three attempts)</td></tr>
-    <tr><td>kill -9 outage</td><td><strong>0.007 s</strong> (7 errors)</td><td>31.4 s (28 errors)</td></tr>
-    <tr><td>Acknowledged writes lost after kill -9</td><td>0 (1,083 acknowledged)</td><td>0 (96 acknowledged)</td></tr>
-    <tr><td>Rolling restart errors</td><td><strong>0 of 206,636 (0%)</strong></td><td>2 of 124,870 (0.002%)</td></tr>
-    <tr><td>Rolling restart, time to healthy</td><td><strong>node 1: 8.0 s, node 2: 7.3 s</strong></td><td>node 1: 47.0 s, node 2: 89.6 s</td></tr>
-    <tr><td>workerd issue 8275 repro</td><td>7 of 7 steps pass, 0 "capture lost" lines</td><td>not applicable</td></tr>
+    <tr><td>DO 读取，raw，c=2，n=3,000：p50 / p95 / p99 / 均值（ms）</td><td><strong>1.27 / 1.76 / 5.30 / 1.42</strong></td><td>8.64 / 11.89 / 23.54 / 9.36</td></tr>
+    <tr><td>DO 写入，raw，c=2，n=3,000：p50 / p95 / p99 / 均值（ms）</td><td><strong>6.68 / 11.77 / 17.71 / 6.64</strong></td><td>17.75 / 34.08 / 44.87 / 19.18</td></tr>
+    <tr><td>吞吐，c=10，30 s</td><td><strong>1,356 req/s</strong>（40,689 个请求，0 错误）</td><td>462.5 req/s（13,875 个请求，0 错误）</td></tr>
+    <tr><td>负载下，c=20：DO 读 p50 / DO 写 p50（ms）</td><td><strong>13.4 / 46.0</strong></td><td>36.0 / 90.6</td></tr>
+    <tr><td>200 个新租户</td><td>2.7 s 内 200/200</td><td>9.0 s 内 200/200（第二次 9.5 s）</td></tr>
+    <tr><td>400 个新租户</td><td>5.1 s 内 400/400</td><td>20.3 s 内 400/400（第二次 18.9 s）</td></tr>
+    <tr><td>1,000 个新租户，我们的配置</td><td><strong>16.1 s 内 1,000/1,000</strong></td><td>173.2 s 内 1,000/1,000，重跑 180.6 s 内 1,000/1,000</td></tr>
+    <tr><td>1,000 个新租户，Rivet 团队参考配置</td><td>未测</td><td>1,000 中 299、27、861（三次尝试）</td></tr>
+    <tr><td>kill -9 中断时长</td><td><strong>0.007 s</strong>（7 个错误）</td><td>31.4 s（28 个错误）</td></tr>
+    <tr><td>kill -9 之后丢失的已确认写入</td><td>0（已确认 1,083）</td><td>0（已确认 96）</td></tr>
+    <tr><td>滚动重启错误</td><td><strong>206,636 中 0（0%）</strong></td><td>124,870 中 2（0.002%）</td></tr>
+    <tr><td>滚动重启，恢复到健康状态用时</td><td><strong>节点 1：8.0 s，节点 2：7.3 s</strong></td><td>节点 1：47.0 s，节点 2：89.6 s</td></tr>
+    <tr><td>workerd issue 8275 复现</td><td>7 步全过，0 行 “capture lost”</td><td>不适用</td></tr>
   </tbody>
 </table></div>
-<p>In round numbers: workerd's read median is about 7 times lower, its write median about 2.7 times lower, and its throughput about 2.9 times higher. It creates 1,000 tenants about 11 times faster.</p>
-<p><strong>The Rivet team's reference config.</strong> We also ran their setup (HAProxy with a 1 s check on <code>/cdn-cgi/orange/ready</code>, engine disk caps removed). It is still bad at 1,000 tenants, and worse on the RAM disk than on the root disk (823, 814 and 603 of 1,000 there). Nearly all failures are HAProxy <code>503</code> "No server is available". The log shows both nodes failing the 1 s readiness check again and again ("Layer7 timeout") while 1,000 new tenants arrive at once. This is not a storage problem: there were 0 RustFS <code>503</code> responses and 0 engine lease losses in this run. The node logs also hold about 55,000 SQLite error lines per node (duplicate column, no such table). We have not found out why. Scale at 200 and 400 tenants was fine in this config (200 of 200, and 400 of 400 in 20.3 s).</p>
-<p><strong>kill -9.</strong> On workerd only 7 requests got an error, and the first error came 163 ms after the kill. OpenOrange takes about 31 s to recover. The writer made 124 attempts, 96 were acknowledged, 28 got an error, and all 96 were found after the restart. The workerd writer made 1,090 attempts, 1,083 were acknowledged, and all were found.</p>
-<p><strong>Memory.</strong> OpenOrange peaked at 4,778 MB for the engines, 3,778 MB for the nodes and 908 MB for RustFS. We leave memory out of the side-by-side table, because the two runs did not sample it the same way.</p>
+<p>取整说：workerd 的读中位数大约低 7 倍，写中位数大约低 2.7 倍，吞吐大约高 2.9 倍；建 1,000 个租户大约快 11 倍。</p>
+<p><strong>Rivet 团队的参考配置。</strong>我们也照搬了他们的 setup（HAProxy 对 <code>/cdn-cgi/orange/ready</code> 做 1 s 检查，去掉引擎磁盘限额）。1,000 租户时它依然很难看，而且在 RAM 盘上比在根盘上更差（那里是 1,000 中 823、814、603）。几乎所有失败都是 HAProxy 的 <code>503</code> “No server is available”。日志显示，在 1,000 个新租户同时涌入时，两个节点反复过不了 1 s 就绪检查（“Layer7 timeout”）。这不是存储问题：这一轮里 RustFS <code>503</code> 响应为 0，引擎租约丢失也为 0。节点日志里还有每个节点约 55,000 行 SQLite 报错（duplicate column、no such table），我们还没查明原因。这套配置在 200 和 400 租户时没问题（200/200，以及 20.3 s 内 400/400）。</p>
+<p><strong>kill -9。</strong>workerd 只有 7 个请求出错，第一个错误出现在 kill 之后 163 ms。OpenOrange 要约 31 s 才恢复过来。写入方共尝试 124 次，96 次被确认，28 次报错，重启后 96 条全部找到。workerd 的写入方尝试 1,090 次，1,083 次被确认，全部找到。</p>
+<p><strong>内存。</strong>OpenOrange 峰值：引擎 4,778 MB，节点 3,778 MB，RustFS 908 MB。我们没把内存放进并排对比表，因为两轮的采样方式不一样。</p>
 
-<h2 id="ship">Which one we ship</h2>
-<p>We still ship workerd for the self-hosted Private AI Gateway.</p>
+<h2 id="我们最终出货谁">我们最终出货谁</h2>
+<p>自托管的 Private AI Gateway，我们仍然出货 workerd。</p>
 <ul>
-  <li><strong>Speed and recovery.</strong> With the same storage, workerd is faster on every latency, throughput, scale and recovery measure we took. After a crash or a restart it is back in seconds, not in 30 to 90 s.</li>
-  <li><strong>Fewer moving parts.</strong> workerd ran as 2 nodes and one store. OpenOrange needed 3 engines, 2 nodes, a store and a load balancer, and its reference config still fails readiness checks under a burst of new tenants.</li>
-  <li><strong>No open correctness issue in our tests.</strong> The issue 8275 repro passes 7 of 7.</li>
+  <li><strong>速度与恢复。</strong>同样的存储下，我们测的每一项延迟、吞吐、扩容与恢复指标 workerd 都更快。崩溃或重启之后，它几秒内就回来，而不是 30 到 90 s。</li>
+  <li><strong>活动部件更少。</strong>workerd 只要 2 个节点加一个存储。OpenOrange 需要 3 个引擎、2 个节点、一个存储加一个负载均衡器，而且它的参考配置在新租户突发时依然过不了就绪检查。</li>
+  <li><strong>我们的测试里没有未解决的正确性问题。</strong>issue 8275 复现 7 步全过。</li>
 </ul>
-<p>OpenOrange and Rivet got a lot better in a week. Their rolling restart is clean on good storage, and 1,000-tenant scale now works in our config. If your team already runs Rivet, this is a workable path now, as long as you give the engines fast storage and test the readiness check at your own burst size.</p>
-<p>Two warnings for either choice. First, both runtimes broke on a slow disk. workerd lost nodes and returned errors on 1,435 of 2,000 writes on the VM root disk. Buy storage with fast synced writes. Second, we measured workerd's cluster mode on one build. It is still experimental. <a href="https://github.com/cloudflare/workerd/issues/8275">Issue 8275</a>, the large transaction bug from our first post, is now closed on GitHub, and it passes in our repro.</p>
+<p>OpenOrange 和 Rivet 在一周里进步很大。好存储上它们的滚动重启很干净，1,000 租户扩容在我们的配置下也跑通了。如果你的团队已经在跑 Rivet，现在这是一条可行的路——只要给引擎配上快存储，并按你自己的突发规模测一测就绪检查。</p>
+<p>无论选哪个，都有两句提醒。第一，两个运行时都曾在慢盘上崩掉：workerd 在虚拟机根盘上丢了节点，2,000 笔写入报错 1,435 笔。买存储时认准同步写入要快的。第二，workerd 的集群模式我们只测了一个构建版本，它仍是实验特性。<a href="https://github.com/cloudflare/workerd/issues/8275">Issue 8275</a>——第一篇文章里那个大事务 bug——如今已在 GitHub 上关闭，在我们的复现里也通过了。</p>
 
-<h2 id="limits">Limits of this study</h2>
+<h2 id="本次测试的局限">本次测试的局限</h2>
 <ul>
-  <li><strong>RAM disk.</strong> Latency, scale and restart numbers are not disk-bound. A real disk will be slower. We have not measured either runtime on a fast production disk.</li>
-  <li><strong>Two VMs, not one.</strong> workerd and OpenOrange ran on different VMs of the same type. We did not swap them.</li>
-  <li><strong>Single passes.</strong> The workerd run is one pass. OpenOrange scale has two or three attempts, and every attempt is listed. The <code>kill -9</code> and rolling restart rows are single trials.</li>
-  <li><strong>Different load balancers.</strong> The workerd run uses our client-side balancer. The OpenOrange run uses HAProxy for the engines and a client-side balancer for nodes, as on 8 December.</li>
-  <li><strong>Different hardware than 8 December.</strong> AMD on dedicated VMs against Intel on a shared box. Do not compare absolute latency across the two days.</li>
-  <li><strong>Our own harness.</strong> We publish the data and the scripts so others can find mistakes.</li>
+  <li><strong>RAM 盘。</strong>延迟、扩容与重启的数字不受磁盘限制。真实磁盘会更慢。我们没在快生产盘上测过任何一个运行时。</li>
+  <li><strong>两台虚拟机，不是一台。</strong>workerd 和 OpenOrange 跑在同类型的不同虚拟机上，没有互换重跑。</li>
+  <li><strong>单次运行。</strong>workerd 那轮只跑了一遍。OpenOrange 的扩容有两到三次尝试，每一次都列了出来。<code>kill -9</code> 与滚动重启各行都是单次试验。</li>
+  <li><strong>负载均衡器不同。</strong>workerd 那轮用的是我们的客户端侧均衡器。OpenOrange 那轮引擎走 HAProxy、节点走客户端侧均衡器，与 12 月 8 日一致。</li>
+  <li><strong>硬件与 12 月 8 日不同。</strong>专用虚拟机上的 AMD 对共享机器上的 Intel。不要把两天的绝对延迟放在一起比。</li>
+  <li><strong>自研测试框架。</strong>我们公开全部数据和脚本，欢迎别人来找错。</li>
 </ul>
-<p><strong>What we did not measure.</strong> OpenOrange rolling restart and <code>kill -9</code> on a real disk after the fix. Cold start for workerd. Several machines with a replicated store.</p>
+<p><strong>我们没测的。</strong>修复之后 OpenOrange 在真实磁盘上的滚动重启和 <code>kill -9</code>；workerd 的冷启动；多台机器配副本存储。</p>
 
-<h2 id="repro">Reproduce it</h2>
-<p>The files behind every table are in the same folder as the earlier self-hosting data:</p>
+<h2 id="复现">复现</h2>
+<p>每张表背后的文件都在早前自托管数据的同一文件夹里：</p>
 <ul>
-  <li>workerd on the RAM disk: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-raw-dec12.jsonl.gz">raw latency samples</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-results-dec12.jsonl">loaded runs, scale, kill and rolling restart</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-resources-dec12.jsonl">process samples</a> and the <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-8275-repro-dec12.jsonl">issue 8275 repro</a>.</li>
-  <li>workerd on the root disk: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-rootdisk-results-dec12.jsonl">results</a>.</li>
-  <li>OpenOrange on the RAM disk: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-raw-dec12.jsonl.gz">raw latency samples</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-results-dec12.jsonl">loaded runs, scale, kill, rolling restart and cold start</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-reference-setup-scale-dec12.jsonl">reference config scale</a> and <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-resources-dec12.jsonl">memory samples</a>.</li>
-  <li>OpenOrange on the root disk: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-rootdisk-raw-dec12.jsonl.gz">raw latency samples</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-rootdisk-results-dec12.jsonl">results</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-rootdisk-reference-setup-scale-dec12.jsonl">reference config scale</a> and <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-rootdisk-resources-dec12.jsonl">memory samples</a>.</li>
-  <li>The VM: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/machine-dec12.txt">machine.txt</a>. The OpenOrange VM scripts: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/p7-setup.sh.txt">setup</a> (RAM disk mount, open file limit, fresh random keys), <a href="/docs-cn/context-mode/benchmarks/selfhost/data/p7-go.sh.txt">the full run</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/p7-startup.sh.txt">cold start</a> and <a href="/docs-cn/context-mode/benchmarks/selfhost/data/p7-stop.sh.txt">stop</a>.</li>
+  <li>RAM 盘上的 workerd：<a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-raw-dec12.jsonl.gz">裸延迟样本</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-results-dec12.jsonl">负载运行、扩容、kill 与滚动重启</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-resources-dec12.jsonl">进程采样</a>，以及 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-8275-repro-dec12.jsonl">issue 8275 复现</a>。</li>
+  <li>根盘上的 workerd：<a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-rootdisk-results-dec12.jsonl">结果</a>。</li>
+  <li>RAM 盘上的 OpenOrange：<a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-raw-dec12.jsonl.gz">裸延迟样本</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-results-dec12.jsonl">负载运行、扩容、kill、滚动重启与冷启动</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-reference-setup-scale-dec12.jsonl">参考配置扩容</a>，以及 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-resources-dec12.jsonl">内存采样</a>。</li>
+  <li>根盘上的 OpenOrange：<a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-rootdisk-raw-dec12.jsonl.gz">裸延迟样本</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-rootdisk-results-dec12.jsonl">结果</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-rootdisk-reference-setup-scale-dec12.jsonl">参考配置扩容</a>，以及 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-rootdisk-resources-dec12.jsonl">内存采样</a>。</li>
+  <li>虚拟机本身：<a href="/docs-cn/context-mode/benchmarks/selfhost/data/machine-dec12.txt">machine.txt</a>。OpenOrange 虚拟机脚本：<a href="/docs-cn/context-mode/benchmarks/selfhost/data/p7-setup.sh.txt">setup</a>（RAM 盘挂载、打开文件上限、全新随机密钥）、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/p7-go.sh.txt">完整运行</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/p7-startup.sh.txt">冷启动</a>和<a href="/docs-cn/context-mode/benchmarks/selfhost/data/p7-stop.sh.txt">停止</a>。</li>
 </ul>
-<p>Thank you to the workerd and Rivet teams. If you see something wrong in our setup or our numbers, tell us and we will fix the post and credit you.</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="workerd-vs-openorange-rivet-on-dedicated-vms">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<p>感谢 workerd 和 Rivet 团队。如果你发现我们的 setup 或数字有问题，请告诉我们，我们会修正文章并致谢你。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="workerd-vs-openorange-rivet-on-dedicated-vms">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

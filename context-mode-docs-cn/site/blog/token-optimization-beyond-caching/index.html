@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Why 39% fewer tokens cost us 149.6% more, and what we changed</title>
-<meta name="description" content="We cut prompt tokens 39% and cost rose 149.6%: on Opus 5.5 a cache write costs 40 times a read. How we trim tool schemas and keep the prefix still.">
+<title>为什么 token 少了 39%，开销却贵了 149.6%——以及我们改了什么 — Context Mode</title>
+<meta name="description" content="我们把提示词 token 砍掉 39%，开销却涨了 149.6%：在 Opus 5.5 上一次缓存写入是读取的 40 倍。讲讲我们如何瘦身工具 schema、让前缀纹丝不动。">
 <link rel="canonical" href="https://contextmode.ai/blog/token-optimization-beyond-caching">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/token-optimization-beyond-caching.md" title="Why 39% fewer tokens cost us 149.6% more, and what we changed (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Why 39% fewer tokens cost us 149.6% more, and what we changed">
-<meta property="og:description" content="We cut prompt tokens 39% and cost rose 149.6%: on Opus 5.5 a cache write costs 40 times a read. How we trim tool schemas and keep the prefix still.">
+<meta property="og:title" content="为什么 token 少了 39%，开销却贵了 149.6%——以及我们改了什么 — Context Mode">
+<meta property="og:description" content="我们把提示词 token 砍掉 39%，开销却涨了 149.6%：在 Opus 5.5 上一次缓存写入是读取的 40 倍。讲讲我们如何瘦身工具 schema、让前缀纹丝不动。">
 <meta property="og:url" content="https://contextmode.ai/blog/token-optimization-beyond-caching">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-token-optimization-beyond-caching.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-token-optimization-beyond-caching.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Saving: 39% fewer tokens, 149.6% higher cost. The cache decides.">
+<meta property="og:image:alt" content="节省：token 少 39%，开销高 149.6%，决定权在缓存。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-09">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Why 39% fewer tokens cost us 149.6% more, and what we changed">
-<meta name="twitter:description" content="We cut prompt tokens 39% and cost rose 149.6%: on Opus 5.5 a cache write costs 40 times a read. How we trim tool schemas and keep the prefix still.">
+<meta name="twitter:title" content="为什么 token 少了 39%，开销却贵了 149.6%——以及我们改了什么 — Context Mode">
+<meta name="twitter:description" content="我们把提示词 token 砍掉 39%，开销却涨了 149.6%：在 Opus 5.5 上一次缓存写入是读取的 40 倍。讲讲我们如何瘦身工具 schema、让前缀纹丝不动。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-token-optimization-beyond-caching.png">
-<meta name="twitter:image:alt" content="Saving: 39% fewer tokens, 149.6% higher cost. The cache decides.">
+<meta name="twitter:image:alt" content="节省：token 少 39%，开销高 149.6%，决定权在缓存。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/token-optimization-beyond-caching#article","headline":"Why 39% fewer tokens cost us 149.6% more, and what we changed","description":"We cut prompt tokens 39% and cost rose 149.6%: on Opus 5.5 a cache write costs 40 times a read. How we trim tool schemas and keep the prefix still.","url":"https://contextmode.ai/blog/token-optimization-beyond-caching","mainEntityOfPage":"https://contextmode.ai/blog/token-optimization-beyond-caching","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-token-optimization-beyond-caching.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-09"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,113 +209,113 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>Why 39% fewer tokens cost us 149.6% more, and what we changed</h1>
-<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Saving</span><span>6 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">If you run a coding agent all day, you have likely tried to cut its token count and watched the bill stay the same, or go up. We did too. Prompt caching already makes most of each request cheap. The next saving comes from keeping the cached part of the request still, trimming what sits in it, and pricing each request the way the provider prices it. Here is what Context Mode does for each and what we measured.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>为什么 token 少了 39%，开销却贵了 149.6%——以及我们改了什么</h1>
+<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">节省</span><span>阅读约 6 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">如果你整天开着编码智能体，多半试过给它砍 token，然后眼睁睁看着账单纹丝不动，甚至不降反升。我们也一样。提示词缓存已经让每条请求的大头变得便宜，下一笔节省要靠三件事：让请求中被缓存的部分保持不动、瘦身藏在里面的内容、按提供方的计价方式给每条请求记账。下面是 Context Mode 在每一项上做的事，以及我们量到的数字。</p>
 
-<h2 id="short">The short version</h2>
+<h2 id="简短版本">简短版本</h2>
 <ul>
-  <li>Fewer tokens is not a smaller bill. On Claude Opus 5.5 a cache write costs 40 times a cache read, so a change that breaks the cache can cost more than it saves.</li>
-  <li>Context Mode trims long tool descriptions but keeps every tool, and the trim gives the same bytes on every turn. In one recording, a warm turn cost 42.5% less.</li>
-  <li>The biggest leak in our own data was the cached prefix changing when it did not need to. The biggest cause was ours, and the fix is on by default.</li>
-  <li>On Claude Haiku 5.5, a request above 100,000 prompt tokens pays 5 times for every token. Context Mode now books that tier drop as its own saving.</li>
-  <li>Codex now gets the same tool trim, and its cost is measured per request.</li>
+  <li>token 更少不等于账单更小。Claude Opus 5.5 上一次缓存写入是读取的 40 倍，所以破坏缓存的改动可能花的比省的多。</li>
+  <li>Context Mode 瘦身过长的工具描述，但保留每个工具，且瘦身结果每一轮都是同样的字节。在一份录制里，热轮次的开销低了 42.5%。</li>
+  <li>我们自己数据里最大的漏洞，是缓存前缀在不必变的时候变了。最大的原因出在我们自己身上，修复已默认开启。</li>
+  <li>Claude Haiku 5.5 上，提示词超过 100,000 token 的请求，每个 token 都按 5 倍计费。Context Mode 现在把这一档下调单独记为一项节省。</li>
+  <li>Codex 现在也享受同样的工具瘦身，其开销按请求逐条计量。</li>
 </ul>
 
-<h2 id="problem">The problem: the bill does not follow the token count</h2>
-<p>A coding agent sends the whole conversation on every call. Prompt caching makes most of that cheap. On Claude Opus 5.5 the list price per million tokens is:</p>
+<h2 id="问题所在账单不跟着-token-数走">问题所在：账单不跟着 token 数走</h2>
+<p>编码智能体每次调用都发送整段对话，提示词缓存让其中大头变便宜。Claude Opus 5.5 每百万 token 的牌价是：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Token type</th><th>Price per million tokens</th></tr></thead>
+  <thead><tr><th>Token 类型</th><th>每百万 token 牌价</th></tr></thead>
   <tbody>
-    <tr><td>Fresh input</td><td class="mono">$4</td></tr>
-    <tr><td>1-hour cache write</td><td class="mono">$8</td></tr>
-    <tr><td>Cache read</td><td class="mono">$0.20</td></tr>
+    <tr><td>新鲜输入</td><td class="mono">$4</td></tr>
+    <tr><td>1 小时缓存写入</td><td class="mono">$8</td></tr>
+    <tr><td>缓存读取</td><td class="mono">$0.20</td></tr>
   </tbody>
 </table></div>
-<p>A read costs a twentieth of a fresh token. A write costs forty times a read. That ratio decides whether a change saves money: if it makes the provider write the prefix again, it has to remove a lot of read tokens to pay that write back. In our August 2026 benchmark grid on Claude Haiku 4.5 (write $2.00, read $0.10, so 20:1), cache writes were 45 to 94% of each cell's cost.</p>
+<p>读一次的价钱是新鲜 token 的二十分之一，写一次是读一次的四十倍。这个比值决定一项改动省不省钱：如果它让提供方重写前缀，就得砍掉大量读取 token 才能填平那次写入。在我们 2026 年 8 月于 Claude Haiku 4.5 上的基准矩阵里（写入 $2.00、读取 $0.10，即 20:1），缓存写入占每个格子开销的 45% 到 94%。</p>
 
-<h2 id="tool-search">How we learned it: tool search</h2>
-<p>On 2026-10-01 we tested tool search: send none of the 60 MCP tool definitions up front, and let the model search for the ones it needs. Prompt tokens per session fell 39%, from 176,196 to 107,495. Every task still passed, 12 of 12 in both arms.</p>
-<p>Cost rose 149.6% over 12 paired runs on Opus 5.5.</p>
-<figure class="bl-fig" aria-label="Mean cost per run on Opus 5.5: about twice as high with tool search on">
+<h2 id="我们如何学到这一课工具搜索">我们如何学到这一课：工具搜索</h2>
+<p>2026-10-01 我们测试了工具搜索：60 个 MCP 工具定义一个都不预先发送，让模型按需搜索。每条会话的提示词 token 降了 39%，从 176,196 到 107,495。任务全部通过，两条臂都是 12 里 12。</p>
+<p>但开销在 Opus 5.5 上的 12 组配对运行里涨了 149.6%。</p>
+<figure class="bl-fig" aria-label="Opus 5.5 上单次运行平均开销：开启工具搜索后约翻倍">
   <div class="bl-bars">
-    <div class="bl-bar"><b>Tool search off</b><span class="t"><i style="--w:49.5%"></i></span><em>1x</em></div>
-    <div class="bl-bar now"><b>Tool search on, 39% fewer tokens</b><span class="t"><i style="--w:100%"></i></span><em>2x</em></div>
+    <div class="bl-bar"><b>工具搜索关闭</b><span class="t"><i style="--w:49.5%"></i></span><em>1x</em></div>
+    <div class="bl-bar now"><b>工具搜索开启，token 少 39%</b><span class="t"><i style="--w:100%"></i></span><em>2x</em></div>
   </div>
-  <figcaption>Mean cost per run, 12 paired runs on Opus 5.5, 60 MCP tools. The bars compare the two means. The paired estimate is +149.6% (95% interval +104.1 to +195.1%).</figcaption>
+  <figcaption>Opus 5.5 上 12 组配对运行、60 个 MCP 工具的单次运行平均开销。柱子比较的是两个均值，配对估计值为 +149.6%（95% 区间 +104.1 到 +195.1%）。</figcaption>
 </figure>
-<p>The 60 definitions had been cheap cache reads. Taking them out caused new cache writes and uncached input. We did not ship it. Everything below cuts tokens without breaking the cache.</p>
+<p>那 60 个定义原本是便宜的缓存读取，把它们抽走换来了新的缓存写入和未命中缓存的输入。所以我们没有上线它。下面的一切都在砍 token 的同时保住缓存。</p>
 
-<h2 id="trim">Fix 1: trim tool schemas, keep every tool</h2>
-<p>Tool schemas sit at the head of every request. In one recording, Claude Code sent a 29-tool manifest of 103,253 bytes.</p>
-<p>Context Mode does not remove tools. Each tool of 1,500 bytes or more keeps its name, its top-level parameters and its required list. Its description is cut at a sentence end at or before 420 characters, with a note that tells the model to call <code>context-mode-tool-schema</code> for the rest. The slim form depends only on the tool list, so it is the same bytes on every turn.</p>
-<p>We measured it with a recording proxy in front of a real <code>claude -p</code> on a Haiku model, 7 turns:</p>
+<h2 id="解法一瘦身工具-schema-保留每个工具">解法一：瘦身工具 schema，保留每个工具</h2>
+<p>工具 schema 蹲在每条请求的头上。在一份录制里，Claude Code 发出的 29 个工具清单有 103,253 字节。</p>
+<p>Context Mode 不删工具。每个 1,500 字节及以上的工具保留名称、顶层参数和必填列表，描述则在 420 字符以内的某个句尾截断，并附一句提示，让模型调用 <code>context-mode-tool-schema</code> 取回其余部分。瘦身后的形态只取决于工具列表本身，所以每一轮都是同样的字节。</p>
+<p>测量办法是：在真实的 <code>claude -p</code>（Haiku 模型）前面架一个录制代理，跑 7 轮：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th></th><th>Full manifest</th><th>Slim manifest</th></tr></thead>
+  <thead><tr><th></th><th>完整清单</th><th>瘦身清单</th></tr></thead>
   <tbody>
-    <tr><td>Manifest size</td><td class="mono">103,253 B</td><td class="mono">27,436 B</td></tr>
-    <tr><td>Prompt tokens, warm turn</td><td class="mono">40,682</td><td class="mono">20,748</td></tr>
-    <tr><td>Cost per warm turn</td><td class="mono">100%</td><td class="mono">-42.5%</td></tr>
-    <tr><td>The turn the manifest changes</td><td></td><td class="mono">8.9 times a full-manifest warm turn</td></tr>
+    <tr><td>清单大小</td><td class="mono">103,253 B</td><td class="mono">27,436 B</td></tr>
+    <tr><td>热轮次提示词 token</td><td class="mono">40,682</td><td class="mono">20,748</td></tr>
+    <tr><td>热轮次开销</td><td class="mono">100%</td><td class="mono">-42.5%</td></tr>
+    <tr><td>清单变化的那一轮</td><td></td><td class="mono">完整清单热轮次的 8.9 倍</td></tr>
   </tbody>
 </table></div>
-<p>Look at the last row. The turn where the manifest changes costs 8.9 times a full-manifest warm turn, because the provider writes 20,143 tokens to cache again. That one turn takes about 20 warm turns to pay back. A trim that changed its output from turn to turn would never pay back. That is why the trim must give the same bytes every time.</p>
-<p>The same study tried the other way first: removing 26 tools instead of trimming them made that turn 4.7 times more expensive.</p>
+<p>看最后一行。清单变化的那一轮，开销是完整清单热轮次的 8.9 倍，因为提供方又把 20,143 token 写进了缓存。这一轮要靠大约 20 个热轮次才能填平。若瘦身的输出一轮一个样，就永远填不平。这就是瘦身必须每次给出同样字节的原因。</p>
+<p>同一项研究先试过另一条路：直接删掉 26 个工具而不是瘦身，那一轮的开销贵了 4.7 倍。</p>
 
-<h3 id="codex-trim">Now on Codex too</h3>
-<p>Codex 0.156.1 declares its tools in a different shape, and until now Context Mode did not trim them. It does now. The Codex trim cuts descriptions only:</p>
+<h3 id="codex-也用上了">Codex 也用上了</h3>
+<p>Codex 0.156.1 声明工具的形状不同，此前 Context Mode 不对它瘦身，现在可以了。Codex 的瘦身只裁描述：</p>
 <ul>
-  <li><code>exec</code> keeps its grammar, its rules and every nested tool signature, and goes from 14,650 to 10,273 bytes.</li>
-  <li><code>spawn_agent</code> keeps every parameter and goes from 2,726 to 1,131 bytes.</li>
-  <li>Strict tools and Codex's built-in tools pass through unchanged.</li>
+  <li><code>exec</code> 保留它的文法、规则和每个嵌套工具签名，从 14,650 字节降到 10,273 字节。</li>
+  <li><code>spawn_agent</code> 保留每个参数，从 2,726 字节降到 1,131 字节。</li>
+  <li>严格模式的工具与 Codex 内置工具原样通过。</li>
 </ul>
-<p>On one captured gpt-6-astra request, with two live requests, input fell from 15,347 to 14,083 tokens: 1,264 fewer per request. In a live check, real <code>codex exec</code> turns that each had to call a tool passed 5 of 5 on gpt-6-astra and 3 of 3 on gpt-5.5.</p>
-<p>Keep the size in proportion. After the first request, those 1,264 tokens are cache reads, so the dollar effect per turn is small. Context Mode also adds its own tokens to a Codex request: on 2026-09-25 we measured 1,799 more input tokens on one forwarded request, with memory and skills off. That was a different capture, so do not subtract one number from the other.</p>
+<p>在一份捕获的 gpt-6-astra 请求上，配合两次线上请求，输入从 15,347 token 降到 14,083 token：每条请求少 1,264 个。在线上核查里，每轮都必须调用一次工具的真实 <code>codex exec</code> 轮次，在 gpt-6-astra 上 5 里过 5，在 gpt-5.5 上 3 里过 3。</p>
+<p>要看清这个数字的量级。第一条请求之后，那 1,264 个 token 就是缓存读取，摊到每轮的金额影响很小。Context Mode 自己也会往 Codex 请求里加 token：2026-09-25 我们量到一次转发请求多了 1,799 个输入 token（记忆与技能均关闭）。那是另一次捕获，两个数字不能相减。</p>
 
-<h2 id="prefix">Fix 2: hold the prefix still</h2>
-<p>In our own data, this mattered most.</p>
-<p>In the 7 days to 2026-10-01, 50.4% of one heavy session's main-agent spend was cold cache writes: requests that wrote their prompt to cache again. Almost every request used the 1-hour cache, yet 54 of the 65 cold writes came less than an hour after the previous request. The cache did not expire. Something changed the prefix.</p>
-<p>So we found the cause of every cold write that came before the cache could expire, across three tenants, from 2026-09-22 to 2026-10-02: 198 cold writes. These are the causes we can name, plus the unknown ones:</p>
+<h2 id="解法二按住前缀不动">解法二：按住前缀不动</h2>
+<p>在我们自己的数据里，这件事影响最大。</p>
+<p>截至 2026-10-01 的 7 天里，一条重度会话的主智能体开销有 50.4% 是冷缓存写入：也就是把提示词重新写进缓存的请求。几乎所有请求都在用 1 小时缓存，但 65 次冷写入里有 54 次距上一条请求不到一小时。缓存没有过期，是有什么东西动了前缀。</p>
+<p>于是我们在三个租户、2026-09-22 至 2026-10-02 的范围内，为每一次赶在缓存过期之前出现的冷写入找原因：共 198 次。下面是我们能点名的原因，外加不明原因：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Cause</th><th>Cold writes</th></tr></thead>
+  <thead><tr><th>原因</th><th>冷写入</th></tr></thead>
   <tbody>
-    <tr><td>Context Mode moved the point where it cuts old messages</td><td class="mono">90</td></tr>
-    <tr><td>The client changed model or cache TTL (for example <code>/model</code>)</td><td class="mono">18</td></tr>
-    <tr><td>Unknown, all before the fix</td><td class="mono">44</td></tr>
+    <tr><td>Context Mode 移动了裁掉旧消息的切点</td><td class="mono">90</td></tr>
+    <tr><td>客户端更换模型或缓存 TTL（例如 <code>/model</code>）</td><td class="mono">18</td></tr>
+    <tr><td>原因不明，全部发生在修复之前</td><td class="mono">44</td></tr>
   </tbody>
 </table></div>
-<p>The largest cause was ours. When a long thread nears the context window, Context Mode cuts old messages to keep it under the limit, and that cut point kept moving. The fix holds the cut in place and moves it only in planned steps:</p>
+<p>最大的原因是我们自己。长线程逼近上下文窗口时，Context Mode 会裁掉旧消息以守住上限，而那个切点一直在漂。修复把切点按住，只在预设的步进里移动：</p>
 <ul>
-  <li>Before the fix: 89 such breaks over 9,119 main requests.</li>
-  <li>After the fix: 1 break over 209 main requests, and that one was a planned step. The sample is small.</li>
+  <li>修复前：9,119 条主请求里发生 89 次这样的断裂。</li>
+  <li>修复后：209 条主请求里只有 1 次，且那一次是预设步进。样本还很小。</li>
 </ul>
-<p>The fix has been on by default since 2026-10-03. The rule we took from it: every change Context Mode makes to a request is a pure function of its input, made once, and the same bytes after.</p>
+<p>这项修复自 2026-10-03 起默认开启。我们从中带走的规则是：Context Mode 对请求做的每一处改动，都必须是输入的纯函数，一次做成，此后字节不变。</p>
 
-<h2 id="tiers">Fix 3: count the price tier (Claude Haiku 5.5)</h2>
-<p>Claude Haiku 5.5 prices a whole request at one of two tiers. At or below 100,000 prompt tokens: $0.10 input, $0.50 output, $0.01 cache read, $0.20 1-hour cache write. Above that, every rate is 5 times higher. The prompt length counts all input tokens, cache reads and writes included.</p>
-<p>So a request of 100,001 tokens pays 5 times for every token, the first 100,000 too. If Context Saving shortens a request from above the line to below it, the lower tier is a saving on top of the tokens removed.</p>
-<p>What shipped on 2026-10-09: the ledger prices each call at its own tier and books the tier drop as its own row, "Lower price tier". In a unit test, a request folded from 150,003 to 60,003 tokens is priced at the low tier, and the tier drop alone is 4 times the bill. That is a test case, not a live measurement.</p>
-<p>What did not ship: Context Mode does not aim at the line. It does not fold more because a request is near 100,000 tokens. We have no Haiku 5.5 runs through it yet.</p>
+<h2 id="解法三把价格档算进去claude-haiku-55">解法三：把价格档算进去（Claude Haiku 5.5）</h2>
+<p>Claude Haiku 5.5 给整条请求按两档之一计价。提示词在 100,000 token 及以下：输入 $0.10、输出 $0.50、缓存读取 $0.01、1 小时缓存写入 $0.20。超过这条线，所有单价翻 5 倍。提示词长度把全部输入 token 都算在内，缓存读取与写入也不例外。</p>
+<p>所以一条 100,001 token 的请求，每个 token 都按 5 倍付费，前 100,000 个也不例外。如果上下文节省把一条请求从线上压到线下，降档本身就是一笔节省，叠加在被砍掉的 token 之上。</p>
+<p>2026-10-09 上线的是：账本按每次调用各自的档位计价，并把降档单独记成一行“Lower price tier”。在单元测试里，一条从 150,003 折叠到 60,003 token 的请求按低档计价，光是降档一项就是账单的 4 倍。这是测试用例，不是线上实测。</p>
+<p>没有上线的：Context Mode 不瞄准那条线。它不会因为一条请求贴近 100,000 token 就多折叠一些。目前还没有 Haiku 5.5 的真实运行穿过它。</p>
 
-<h2 id="codex-cost">Fix 4: count Codex cost per request</h2>
-<p>You cannot cut what you do not count. Codex cost is now measured per request:</p>
+<h2 id="解法四逐请求计量-codex-开销">解法四：逐请求计量 Codex 开销</h2>
+<p>不计量的东西砍不动。Codex 开销现在按请求逐条计量：</p>
 <ul>
-  <li><strong>Reasoning tokens.</strong> OpenAI bills reasoning inside output tokens. The usage row now keeps reasoning tokens apart. Cost does not change: reasoning is priced once, inside output.</li>
-  <li><strong>ChatGPT login.</strong> A ChatGPT plan does not pay per token. Context Mode prices those tokens at the API list price, and the Savings page labels them as equivalent API cost.</li>
-  <li><strong>One dated price table</strong>, read from OpenAI's pricing page on 2026-10-09. A model with no listed price (gpt-5.5, gpt-5.3) is marked unknown and left out of totals, not priced as a similar model.</li>
-  <li><strong>A lower bound for the saving.</strong> Removed pieces that can be counted exactly are priced. Changes to the request head are not, because OpenAI does not publish how it renders tools and instructions.</li>
+  <li><strong>推理 token。</strong>OpenAI 把推理算在输出 token 里计费。用量行现在把推理 token 单列。开销不变：推理只在输出里计一次价。</li>
+  <li><strong>ChatGPT 登录。</strong>ChatGPT 套餐不按 token 付费。Context Mode 按 API 牌价给这些 token 计价，并在节省页上把它们标注为等价 API 开销。</li>
+  <li><strong>一张带日期的价格表</strong>，2026-10-09 从 OpenAI 定价页读取。没有列价的模型（gpt-5.5、gpt-5.3）标记为未知并排除在合计之外，而不是拿近似模型的价钱来算。</li>
+  <li><strong>给节省定一个下界。</strong>能被精确计数的被移除部分才计价。请求头部的改动不计价，因为 OpenAI 没有公布它如何渲染工具与指令。</li>
 </ul>
 
-<h2 id="try">How to try it</h2>
-<p>Context Mode sits between your coding agent and the model. It works with Claude Code, Codex, OpenCode, Pi and their desktop apps. Your own Anthropic or OpenAI account pays the model.</p>
+<h2 id="怎么试">怎么试</h2>
+<p>Context Mode 坐在你的编码智能体与模型之间，支持 Claude Code、Codex、OpenCode、Pi 及其桌面应用。模型费用走你自己的 Anthropic 或 OpenAI 账户。</p>
 <ul>
-  <li>Set it up: <a href="/docs-cn/context-mode/docs/quick-start">Quick start</a>.</li>
-  <li>See how the trims and the ledger work: <a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a> and <a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a>.</li>
-  <li>The feature behind these savings: <a href="/docs-cn/context-mode/context-saving">Context Saving</a>.</li>
-  <li>What each plan includes: <a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a> or <a href="/docs-cn/context-mode/pricing">Pricing</a>.</li>
+  <li>安装配置：<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>。</li>
+  <li>了解瘦身与账本如何工作：<a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>与<a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a>。</li>
+  <li>这些节省背后的功能：<a href="/docs-cn/context-mode/context-saving">上下文节省</a>。</li>
+  <li>各套餐包含什么：<a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a>或<a href="/docs-cn/context-mode/pricing">定价</a>。</li>
 </ul>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="token-optimization-beyond-caching">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="token-optimization-beyond-caching">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

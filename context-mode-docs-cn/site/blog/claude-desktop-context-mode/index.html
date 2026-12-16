@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Claude Desktop with Context Mode: memory, skills, saving</title>
-<meta name="description" content="Connect Claude Desktop to Context Mode: turn on third-party inference, run one npx command, quit with Cmd+Q. Saving, Memory and Skills on every request.">
+<title>Claude Desktop 接入 Context Mode：记忆、技能、节省</title>
+<meta name="description" content="把 Claude Desktop 接上 Context Mode：打开第三方推理设置，跑一条 npx 命令，Cmd+Q 退出。节省、记忆、技能，每个请求都生效。">
 <link rel="canonical" href="https://contextmode.ai/blog/claude-desktop-context-mode">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/claude-desktop-context-mode.md" title="Claude Desktop with Context Mode: memory, skills, saving (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Claude Desktop with Context Mode: memory, skills, saving">
-<meta property="og:description" content="Connect Claude Desktop to Context Mode: turn on third-party inference, run one npx command, quit with Cmd+Q. Saving, Memory and Skills on every request.">
+<meta property="og:title" content="Claude Desktop 接入 Context Mode：记忆、技能、节省">
+<meta property="og:description" content="把 Claude Desktop 接上 Context Mode：打开第三方推理设置，跑一条 npx 命令，Cmd+Q 退出。节省、记忆、技能，每个请求都生效。">
 <meta property="og:url" content="https://contextmode.ai/blog/claude-desktop-context-mode">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-claude-desktop-context-mode.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-claude-desktop-context-mode.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Launch · Claude Desktop: Claude Desktop now runs with Context Mode.">
+<meta property="og:image:alt" content="上线 · Claude Desktop：Claude Desktop 现在能经由 Context Mode 运行。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-28">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Claude Desktop with Context Mode: memory, skills, saving">
-<meta name="twitter:description" content="Connect Claude Desktop to Context Mode: turn on third-party inference, run one npx command, quit with Cmd+Q. Saving, Memory and Skills on every request.">
+<meta name="twitter:title" content="Claude Desktop 接入 Context Mode：记忆、技能、节省">
+<meta name="twitter:description" content="把 Claude Desktop 接上 Context Mode：打开第三方推理设置，跑一条 npx 命令，Cmd+Q 退出。节省、记忆、技能，每个请求都生效。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-claude-desktop-context-mode.png">
-<meta name="twitter:image:alt" content="Launch · Claude Desktop: Claude Desktop now runs with Context Mode.">
+<meta name="twitter:image:alt" content="上线 · Claude Desktop：Claude Desktop 现在能经由 Context Mode 运行。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/claude-desktop-context-mode#article","headline":"Claude Desktop with Context Mode: memory, skills, saving","description":"Connect Claude Desktop to Context Mode: turn on third-party inference, run one npx command, quit with Cmd+Q. Saving, Memory and Skills on every request.","url":"https://contextmode.ai/blog/claude-desktop-context-mode","mainEntityOfPage":"https://contextmode.ai/blog/claude-desktop-context-mode","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-claude-desktop-context-mode.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-28"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,34 +209,34 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>Claude Desktop now runs with Context Mode: saving, memory and skills in the app you use</h1>
-<p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">Launch</span><span>6 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">Thanks to the Claude Desktop team at Anthropic for a third-party inference setting that lets you choose where the app sends its requests, and thanks to the Context Mode community. Starting today, Claude Desktop connects to Context Mode with one command. You keep the app and your model. On a Mac, sign in to Claude Code first: the app uses that login. Every request then gets Saving, Memory, Skills, Instructions and Recall, and the console shows these turns as Claude Desktop. Turn on the app's own setting first, then run the Context Mode command.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>Claude Desktop 现在能经由 Context Mode 运行：你常用的那个应用，多了节省、记忆和技能</h1>
+<p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">上线</span><span>阅读约 6 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">感谢 Anthropic 的 Claude Desktop 团队做了第三方推理设置，让你能选这个应用把请求发到哪里；也感谢 Context Mode 社区。从今天起，Claude Desktop 一条命令就能接上 Context Mode。应用和你的模型都不变。在 Mac 上请先登录 Claude Code：应用用的就是那份登录。此后每个请求都有节省、记忆、技能、指令和召回，控制台把这些轮次显示为 Claude Desktop。先打开应用自带的设置，再跑 Context Mode 的命令。</p>
 
 <h2 id="short">TL;DR</h2>
 <ul>
-  <li><strong>The native way first:</strong> in Claude Desktop, Help → Troubleshooting → Enable Developer Mode, then Developer → Configure Third-Party Inference… (<a href="https://claude.com/docs/third-party/claude-desktop/in-app-configuration">Anthropic's docs</a>).</li>
-  <li><strong>The shortcut:</strong> <code>npx @context-mode/cli setup --agent claude-desktop</code>. It writes an entry named <code>contextmode</code> in that same window and switches the app to third-party mode.</li>
-  <li><strong>Quit with Cmd+Q</strong> and open the app again. Closing the window is not enough.</li>
-  <li><strong>Check it:</strong> <code>npx @context-mode/cli doctor</code>, then ask Claude anything. Your request shows on the console.</li>
-  <li><strong>Undo:</strong> <code>npx @context-mode/cli disconnect --agent claude-desktop</code>.</li>
-  <li><strong>macOS:</strong> these steps are for a Mac. On Windows and Linux, setup stops and says what it needs.</li>
-  <li><strong>Limits:</strong> Session resume does not apply.</li>
+  <li><strong>先走原生路子：</strong>在 Claude Desktop 里，Help → Troubleshooting → Enable Developer Mode，然后 Developer → Configure Third-Party Inference…（<a href="https://claude.com/docs/third-party/claude-desktop/in-app-configuration">Anthropic 的文档</a>）。</li>
+  <li><strong>捷径：</strong><code>npx @context-mode/cli setup --agent claude-desktop</code>。它会在同一个窗口里写入名为 <code>contextmode</code> 的条目，并把应用切到第三方模式。</li>
+  <li><strong>用 Cmd+Q 退出</strong>再重新打开应用。只关窗口是不够的。</li>
+  <li><strong>核验：</strong><code>npx @context-mode/cli doctor</code>，然后随便问 Claude 点什么。你的请求会出现在控制台上。</li>
+  <li><strong>撤销：</strong><code>npx @context-mode/cli disconnect --agent claude-desktop</code>。</li>
+  <li><strong>macOS：</strong>以上步骤针对 Mac。Windows 和 Linux 上，setup 会停下来并说明它需要什么。</li>
+  <li><strong>限制：</strong>会话续接不适用。</li>
 </ul>
-<p><a href="https://console.contextmode.ai/login" data-cta="blog-claude-desktop-top" data-slug="claude-desktop-context-mode">Open the Console</a> to get your workspace, then follow the steps below.</p>
+<p><a href="https://console.contextmode.ai/login" data-cta="blog-claude-desktop-top" data-slug="claude-desktop-context-mode">打开控制台</a>拿到你的工作区，然后照下面的步骤做。</p>
 
-<h2 id="connect">How to connect Claude Desktop to Context Mode</h2>
-<p>This post answers one question: how do you connect Claude Desktop to Context Mode? Pick a step to see the exact command and what it prints. These steps are for macOS.</p>
-<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="cd-step" id="cd-step-0" checked aria-label="Native way"><input class="x-tab-in" type="radio" name="cd-step" id="cd-step-1" aria-label="Sign in"><input class="x-tab-in" type="radio" name="cd-step" id="cd-step-2" aria-label="Setup"><input class="x-tab-in" type="radio" name="cd-step" id="cd-step-3" aria-label="Restart"><input class="x-tab-in" type="radio" name="cd-step" id="cd-step-4" aria-label="Check"><div class="x-pick-h"><span>Step</span><div class="x-pick-opts"><label for="cd-step-0">Native way</label><label for="cd-step-1">Sign in</label><label for="cd-step-2">Setup</label><label for="cd-step-3">Restart</label><label for="cd-step-4">Check</label></div></div><div class="x-pick-out">
+<h2 id="怎么把-claude-desktop-接上-context-mode">怎么把 Claude Desktop 接上 Context Mode</h2>
+<p>这篇文章只回答一个问题：怎么把 Claude Desktop 接上 Context Mode？点一个步骤，看确切的命令和它的输出。以下步骤针对 macOS。</p>
+<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="cd-step" id="cd-step-0" checked aria-label="原生设置"><input class="x-tab-in" type="radio" name="cd-step" id="cd-step-1" aria-label="登录"><input class="x-tab-in" type="radio" name="cd-step" id="cd-step-2" aria-label="setup"><input class="x-tab-in" type="radio" name="cd-step" id="cd-step-3" aria-label="重启"><input class="x-tab-in" type="radio" name="cd-step" id="cd-step-4" aria-label="检查"><div class="x-pick-h"><span>步骤</span><div class="x-pick-opts"><label for="cd-step-0">原生设置</label><label for="cd-step-1">登录</label><label for="cd-step-2">setup</label><label for="cd-step-3">重启</label><label for="cd-step-4">检查</label></div></div><div class="x-pick-out">
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut"># Get the app: claude.com/download
 # Then, in Claude Desktop:</span>
 Help → Troubleshooting → Enable Developer Mode
 Developer → Configure Third-Party Inference…
-  → Connection → Apply Changes</pre><p class="x-note">Download the app from <a href="https://claude.com/download">claude.com/download</a>. Then use Anthropic's own window, from <a href="https://claude.com/docs/third-party/claude-desktop/in-app-configuration">the in-app configuration docs</a>. The shortcut fills in this same window for you.</p></div>
+  → Connection → Apply Changes</pre><p class="x-note">应用从 <a href="https://claude.com/download">claude.com/download</a> 下载。然后使用 Anthropic 自己的窗口，见<a href="https://claude.com/docs/third-party/claude-desktop/in-app-configuration">应用内配置文档</a>。下面这条捷径会替你填好同一个窗口。</p></div>
 <div class="x-pick-p"><pre class="x-pre">$ npx @context-mode/cli login
 <span class="x-mut"># opens the browser: sign in once
-# then it offers the app picker</span></pre><p class="x-note">Sign-in gives this terminal a device key. If you pick Claude Desktop in the picker, it runs the same setup as the next step. You need only one of the two.</p></div>
+# then it offers the app picker</span></pre><p class="x-note">登录会给这个终端一台设备密钥。如果你在选择器里挑了 Claude Desktop，它会执行与下一步相同的 setup。两者二选一即可。</p></div>
 <div class="x-pick-p"><pre class="x-pre">$ npx @context-mode/cli setup --agent claude-desktop
 Claude Desktop (third-party gateway mode): <span class="x-mut">~/Library/Application Support/Claude-3p/configLibrary/&lt;id&gt;.json</span>
   set inferenceProvider
@@ -250,117 +250,117 @@ Claude Desktop (third-party gateway mode): <span class="x-mut">~/Library/Applica
   set deploymentMode = 3p in <span class="x-mut">…/Claude-3p/claude_desktop_config.json</span>
   helper <span class="x-mut">~/.context-mode/claude-desktop-cred.sh</span> (prints your Claude Code login token from the keychain)
 Done. Quit Claude Desktop fully (Cmd+Q) and open it again: it reads this configuration at launch.
-See or change them in the app: Help → Troubleshooting → Enable Developer Mode, then Developer → Configure Third-Party Inference….</pre><p class="x-note">It names every key it sets and never prints a key or token. Add <code>--dry-run</code> to see the list with nothing written.</p></div>
+See or change them in the app: Help → Troubleshooting → Enable Developer Mode, then Developer → Configure Third-Party Inference….</pre><p class="x-note">它逐个报出要设置的键，从不打印密钥或 token。加 <code>--dry-run</code> 可以只看列表、什么都不写。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut"># not the red button: quit the app</span>
 Cmd+Q
-<span class="x-mut"># then open Claude Desktop again</span></pre><p class="x-note">Claude Desktop reads this configuration at launch. A closed window keeps the old route.</p></div>
+<span class="x-mut"># then open Claude Desktop again</span></pre><p class="x-note">Claude Desktop 在启动时才读这份配置。只关窗口，路由还是旧的。</p></div>
 <div class="x-pick-p"><pre class="x-pre">$ npx @context-mode/cli doctor
 Gateway: https://gateway.contextmode.ai
 Console: https://console.contextmode.ai
 Reachable    ok
 Device key   ok
-Claude Desktop ok <span class="x-mut">(…/configLibrary/&lt;id&gt;.json)</span></pre><p class="x-note">Then ask Claude anything in the Code tab. Your request shows on the console within a minute, named Claude Desktop.</p></div>
+Claude Desktop ok <span class="x-mut">(…/configLibrary/&lt;id&gt;.json)</span></pre><p class="x-note">然后在 Code 标签页里随便问 Claude 点什么。一分钟内，你的请求就会以 Claude Desktop 的名义出现在控制台上。</p></div>
 </div></div>
 
-<h3 id="native">1. Turn on the app's own setting</h3>
-<p>Claude Desktop has a built-in window for a third-party gateway. This is Anthropic's own way, and it is where you can see and change the entry later:</p>
+<h3 id="1-打开应用自带的设置">1. 打开应用自带的设置</h3>
+<p>Claude Desktop 内置了一个第三方网关窗口。这是 Anthropic 自己的路子，以后想查看或改动这条配置，也是在这里：</p>
 <ol>
-  <li>Help → Troubleshooting → Enable Developer Mode.</li>
-  <li>Developer → Configure Third-Party Inference… → Connection → Apply Changes.</li>
+  <li>Help → Troubleshooting → Enable Developer Mode。</li>
+  <li>Developer → Configure Third-Party Inference… → Connection → Apply Changes。</li>
 </ol>
-<p>The full steps are in <a href="https://claude.com/docs/third-party/claude-desktop/in-app-configuration">Anthropic's in-app configuration docs</a>.</p>
+<p>完整步骤见 <a href="https://claude.com/docs/third-party/claude-desktop/in-app-configuration">Anthropic 的应用内配置文档</a>。</p>
 
-<h3 id="setup">2. Run the Context Mode command</h3>
+<h3 id="2-跑-context-mode-的命令">2. 跑 Context Mode 的命令</h3>
 <pre><code>npx @context-mode/cli setup --agent claude-desktop</code></pre>
-<p>It needs Node 20.12 or later. If this terminal is not signed in yet, run <code>npx @context-mode/cli login</code> first. It signs you in and stores a device key (<code>cmdk_…</code>) in <code>~/.context-mode/credentials.json</code> with mode 0600.</p>
-<p>Setup then writes the same entry you would make by hand, named <code>contextmode</code>, applies it, and switches the app to third-party mode. After the write it names the keys it set and the window where you can check them: Developer → Configure Third-Party Inference….</p>
+<p>它需要 Node 20.12 或更高版本。如果这个终端还没登录，先跑 <code>npx @context-mode/cli login</code>：它会让你登录，并把设备密钥（<code>cmdk_…</code>）以 0600 权限存进 <code>~/.context-mode/credentials.json</code>。</p>
+<p>然后 setup 会写入手工也会写的那条同名 <code>contextmode</code> 配置，应用它，并把应用切到第三方模式。写完它会报出设置了哪些键、在哪个窗口可以核对：Developer → Configure Third-Party Inference…。</p>
 <ul>
-  <li>It is for macOS. On Windows and Linux it writes nothing and says what it needs.</li>
-  <li>It never writes or prints an API key. On a Mac, the entry reads the Claude login that Claude Code keeps in your keychain, so sign in to Claude Code first.</li>
-  <li>It keeps a record of what it did, so <code>disconnect</code> undoes exactly that. An entry you had applied before comes back.</li>
-  <li>It writes nothing if a config file does not parse.</li>
-  <li>Run it again with nothing to change, and it writes nothing.</li>
-  <li><code>--dry-run</code> shows the changes and writes nothing. <code>--check</code> writes nothing and tells you if the app is set up.</li>
+  <li>它只支持 macOS。Windows 和 Linux 上它什么都不写，只说明它需要什么。</li>
+  <li>它从不写入或打印 API key。在 Mac 上，这条配置读的是 Claude Code 存在钥匙串里的 Claude 登录，所以请先登录 Claude Code。</li>
+  <li>它会记下自己做过什么，所以 <code>disconnect</code> 能精确撤销。之前应用过的旧条目会回来。</li>
+  <li>某个配置文件解析不了时，它什么都不写。</li>
+  <li>没有可改的东西时重跑一遍，它什么都不写。</li>
+  <li><code>--dry-run</code> 展示改动但不写入。<code>--check</code> 不写入，只告诉你应用是否已配好。</li>
 </ul>
-<p>The gateway removes the device key before a request goes to Anthropic.</p>
+<p>请求发往 Anthropic 之前，网关会先摘掉设备密钥。</p>
 
-<h3 id="restart">3. Quit with Cmd+Q and open it again</h3>
-<p>Claude Desktop reads this configuration only at launch. Close the window, and the app keeps running on the old route. Quit it fully with Cmd+Q, then open it again. On Windows or Linux, quit the app fully, not only the window.</p>
+<h3 id="3-用-cmdq-退出再重新打开">3. 用 Cmd+Q 退出，再重新打开</h3>
+<p>Claude Desktop 只在启动时读这份配置。只关窗口，应用还会沿旧路由继续跑。用 Cmd+Q 彻底退出，再重新打开。Windows 和 Linux 上同样要彻底退出应用，而不是只关窗口。</p>
 
-<h3 id="check">4. Check it worked</h3>
+<h3 id="4-核验">4. 核验</h3>
 <pre><code>npx @context-mode/cli status     # who is signed in, and each agent's setup
 npx @context-mode/cli doctor     # check the config, the gateway and the device key</code></pre>
-<p>Then ask Claude anything. Your request shows on the <a href="https://console.contextmode.ai">console</a> within a minute, named Claude Desktop.</p>
+<p>然后随便问 Claude 点什么。一分钟内，你的请求就会以 Claude Desktop 的名义出现在<a href="https://console.contextmode.ai">控制台</a>上。</p>
 
-<h2 id="gateway">Does Claude Desktop work with a gateway?</h2>
-<p>Yes. Claude Desktop has a third-party inference mode, and Anthropic documents it. In that mode the app sends its model requests to the address you set. Context Mode sits there, between the app and Anthropic. Its Code and Cowork tabs send the same requests as Claude Code, so they get the same features.</p>
+<h2 id="claude-desktop-能配网关吗">Claude Desktop 能配网关吗？</h2>
+<p>能。Claude Desktop 有第三方推理模式，Anthropic 也写进了文档。这个模式下，应用把模型请求发往你设置的地址。Context Mode 就坐在那里，在应用和 Anthropic 之间。它的 Code 和 Cowork 标签页发出的请求与 Claude Code 相同，所以能得到相同的功能。</p>
 
-<h2 id="get">What you get in Claude Desktop</h2>
-<p>Pick a feature to see one example in Claude Desktop. Each one works on every request the app sends through the gateway.</p>
-<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="cd-feat" id="cd-feat-0" checked aria-label="Saving"><input class="x-tab-in" type="radio" name="cd-feat" id="cd-feat-1" aria-label="Memory"><input class="x-tab-in" type="radio" name="cd-feat" id="cd-feat-2" aria-label="Skills"><input class="x-tab-in" type="radio" name="cd-feat" id="cd-feat-3" aria-label="Instructions"><input class="x-tab-in" type="radio" name="cd-feat" id="cd-feat-4" aria-label="Recall"><input class="x-tab-in" type="radio" name="cd-feat" id="cd-feat-5" aria-label="Protect"><div class="x-pick-h"><span>Feature</span><div class="x-pick-opts"><label for="cd-feat-0">Saving</label><label for="cd-feat-1">Memory</label><label for="cd-feat-2">Skills</label><label for="cd-feat-3">Instructions</label><label for="cd-feat-4">Recall</label><label for="cd-feat-5">Protect</label></div></div><div class="x-pick-out">
+<h2 id="claude-desktop-里你能得到什么">Claude Desktop 里你能得到什么</h2>
+<p>挑一个功能，看它在 Claude Desktop 里的例子。每一项都对应用经由网关发出的每个请求生效。</p>
+<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="cd-feat" id="cd-feat-0" checked aria-label="节省"><input class="x-tab-in" type="radio" name="cd-feat" id="cd-feat-1" aria-label="记忆"><input class="x-tab-in" type="radio" name="cd-feat" id="cd-feat-2" aria-label="技能"><input class="x-tab-in" type="radio" name="cd-feat" id="cd-feat-3" aria-label="指令"><input class="x-tab-in" type="radio" name="cd-feat" id="cd-feat-4" aria-label="召回"><input class="x-tab-in" type="radio" name="cd-feat" id="cd-feat-5" aria-label="保护"><div class="x-pick-h"><span>功能</span><div class="x-pick-opts"><label for="cd-feat-0">节省</label><label for="cd-feat-1">记忆</label><label for="cd-feat-2">技能</label><label for="cd-feat-3">指令</label><label for="cd-feat-4">召回</label><label for="cd-feat-5">保护</label></div></div><div class="x-pick-out">
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">You, in the Code tab:</span>
 "run the tests and fix what fails"
 <span class="x-mut"># the full test log goes to your archive
-# the model reads the failing test, not every line</span></pre><p class="x-note">Large tool output (logs, fetched pages, big files) stays out of the model's context. Works on every request; measured on Claude Code.</p></div>
+# the model reads the failing test, not every line</span></pre><p class="x-note">大的工具输出（日志、抓取的网页、大文件）不会进入模型上下文。每个请求都生效；实测基于 Claude Code。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">Monday, in the Code tab:</span>
 "We deploy to Render now, not Hetzner."
 <span class="x-mut">Thursday, a new conversation:</span>
 "Where do we deploy?"
-<b>Render. It was Hetzner before.</b></pre><p class="x-note">Rules, decisions and preferences come back in later sessions, so you do not repeat yourself. Code and Cowork turns are stored as Claude Code turns.</p></div>
+<b>Render. It was Hetzner before.</b></pre><p class="x-note">规则、决定和偏好在之后的会话里还会回来，你不用重复自己。Code 和 Cowork 的轮次按 Claude Code 轮次存储。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">You, in Claude Desktop:</span>
 "write the release notes for this sprint"
-<span class="x-mut"># your imported release-notes skill loads for this turn</span></pre><p class="x-note">Import skills once, for example from GitHub. They run from the gateway, so there is nothing to install on each machine.</p></div>
+<span class="x-mut"># your imported release-notes skill loads for this turn</span></pre><p class="x-note">技能导入一次即可，比如从 GitHub 导入。它们从网关侧运行，每台机器都不用装。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">// Console: Settings → Instructions</span>
 Keep answers short. No wall of text.
-Never touch code or technical terms.</pre><p class="x-note">Write your rules once. Every Claude Desktop request carries them, on every machine. What you ask in the message comes first.</p></div>
+Never touch code or technical terms.</pre><p class="x-note">规则在控制台里写一次。Claude Desktop 的每个请求都带上它们，在任何机器上。你在消息里当面说的优先。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">You, late in a long session:</span>
 "what did we decide about the quota check this morning?"
-<span class="x-mut"># the agent reads the decision back from the archive</span></pre><p class="x-note">Long history is archived, not lost. The agent asks for older work back when it needs it. Works on every request; measured on Claude Code.</p></div>
+<span class="x-mut"># the agent reads the decision back from the archive</span></pre><p class="x-note">长历史进档案而不是丢失。智能体需要时会回去读早前的工作。每个请求都生效；实测基于 Claude Code。</p></div>
 <div class="x-pick-p"><pre class="x-pre">$ git push origin main
-<span class="x-mut"># Claude Code, Codex: <span class="x-bad">blocked</span> by your rule</span></pre><p class="x-note">Protect is enforced on Claude Code and Codex.</p></div>
+<span class="x-mut"># Claude Code, Codex: <span class="x-bad">blocked</span> by your rule</span></pre><p class="x-note">Protect 在 Claude Code 和 Codex 上强制执行。</p></div>
 </div></div>
 <div class="tablewrap"><table>
-  <thead><tr><th>Feature</th><th>In Claude Desktop</th></tr></thead>
+  <thead><tr><th>功能</th><th>在 Claude Desktop 里</th></tr></thead>
   <tbody>
-    <tr><td><a href="/docs-cn/context-mode/docs/how-saving-works">Saving</a></td><td>Yes, every request</td></tr>
-    <tr><td><a href="/docs-cn/context-mode/docs/memory">Memory</a></td><td>Yes, stored as Claude Code turns</td></tr>
-    <tr><td><a href="/docs-cn/context-mode/docs/skills">Skills</a></td><td>Yes, every request</td></tr>
-    <tr><td><a href="/docs-cn/context-mode/docs/instructions">Instructions</a></td><td>Yes, every request</td></tr>
-    <tr><td><a href="/docs-cn/context-mode/docs/recall">Recall</a> and <a href="/docs-cn/context-mode/docs/search">Search</a></td><td>Yes, every request</td></tr>
-    <tr><td><a href="/docs-cn/context-mode/docs/active-context">Active Context</a></td><td>Yes, every request</td></tr>
-    <tr><td>Code Mode</td><td>Yes, every request</td></tr>
-    <tr><td><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a></td><td>No</td></tr>
-    <tr><td>Console name</td><td>Claude Desktop</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/how-saving-works">节省</a></td><td>是，每个请求</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/memory">记忆</a></td><td>是，按 Claude Code 轮次存储</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/skills">技能</a></td><td>是，每个请求</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/instructions">指令</a></td><td>是，每个请求</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/recall">召回</a>与<a href="/docs-cn/context-mode/docs/search">搜索</a></td><td>是，每个请求</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a></td><td>是，每个请求</td></tr>
+    <tr><td>代码模式</td><td>是，每个请求</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a></td><td>否</td></tr>
+    <tr><td>控制台名称</td><td>Claude Desktop</td></tr>
   </tbody>
 </table></div>
 
-<h2 id="memory">Memory for Claude Desktop</h2>
-<p>Each new conversation in Claude Desktop starts fresh. With Context Mode, what you told it last week comes back: "we deploy to Render", "use pnpm", "no default exports". The Code and Cowork tabs are Claude Code on the wire, so Memory stores their turns as Claude Code turns. When a value changes, the old one is closed, not deleted. Read <a href="/docs-cn/context-mode/docs/memory">how Memory works</a>.</p>
+<h2 id="claude-desktop-的记忆">Claude Desktop 的记忆</h2>
+<p>Claude Desktop 里每开一个新会话都是白纸。接上 Context Mode 之后，你上周说过的话会回来：“我们部署到 Render 了”“用 pnpm”“别用默认导出”。Code 和 Cowork 标签页在线路上就是 Claude Code，所以记忆会把它们的轮次按 Claude Code 轮次存储。一个值变了，旧值是关闭而不是删除。读一读<a href="/docs-cn/context-mode/docs/memory">记忆的工作原理</a>。</p>
 
-<h2 id="skills">Skills and Instructions for Claude Desktop</h2>
-<p>Import a skill once, for example from GitHub. When a request fits it, its instructions load on their own, in Claude Desktop and in your other connected apps. Instructions are the rules you write yourself in the console: write them once and every request carries them. Read about <a href="/docs-cn/context-mode/docs/skills">Skills</a> and <a href="/docs-cn/context-mode/docs/instructions">Instructions</a>.</p>
+<h2 id="claude-desktop-的技能与指令">Claude Desktop 的技能与指令</h2>
+<p>技能导入一次即可，比如从 GitHub 导入。当某个请求用得上它，它的指令会自行加载，在 Claude Desktop 和你其他已接入的应用里都一样。指令是你在控制台亲手写的规则：写一次，每个请求都带上。读一读<a href="/docs-cn/context-mode/docs/skills">技能</a>与<a href="/docs-cn/context-mode/docs/instructions">指令</a>。</p>
 
-<h2 id="tips">Tips</h2>
+<h2 id="小贴士">小贴士</h2>
 <ul>
-  <li><strong>After setup, quit with Cmd+Q, not only close the window.</strong> The app reads its configuration at launch.</li>
-  <li><strong>The Code and Cowork tabs</strong> send the same requests as Claude Code.</li>
-  <li><strong>Session resume</strong> does not apply to Claude Desktop.</li>
+  <li><strong>setup 之后用 Cmd+Q 退出，别只关窗口。</strong>应用在启动时读自己的配置。</li>
+  <li><strong>Code 和 Cowork 标签页</strong>发出的请求与 Claude Code 相同。</li>
+  <li><strong>会话续接</strong>不适用于 Claude Desktop。</li>
 </ul>
 
-<h2 id="undo">How to undo it</h2>
+<h2 id="怎么撤销">怎么撤销</h2>
 <pre><code>npx @context-mode/cli disconnect --agent claude-desktop</code></pre>
-<p>It removes the <code>contextmode</code> entry, applies the entry you had before, and puts the app back on its own sign-in. Quit with Cmd+Q and open it again.</p>
+<p>它会移除 <code>contextmode</code> 条目、应用回你之前的条目，让应用回到自己的登录。用 Cmd+Q 退出后再重新打开。</p>
 
-<h2 id="start">Start now</h2>
-<p>Turn on the app's setting, run one command, quit with Cmd+Q. <a href="https://console.contextmode.ai/login" data-cta="blog-claude-desktop-start" data-slug="claude-desktop-context-mode">Open the Console</a> to see your workspace.</p>
+<h2 id="现在就开始">现在就开始</h2>
+<p>打开应用的设置，跑一条命令，Cmd+Q 退出。<a href="https://console.contextmode.ai/login" data-cta="blog-claude-desktop-start" data-slug="claude-desktop-context-mode">打开控制台</a>看看你的工作区。</p>
 <pre><code>npx @context-mode/cli setup --agent claude-desktop</code></pre>
 <ul>
-  <li>Console: <a href="https://console.contextmode.ai">console.contextmode.ai</a> (<a href="https://console.contextmode.ai/login" data-cta="blog-claude-desktop-end" data-slug="claude-desktop-context-mode">start free</a>)</li>
-  <li>CLI: <code>npx @context-mode/cli</code></li>
-  <li>Docs: <a href="/docs-cn/context-mode/docs/quick-start">Quick start</a> and <a href="/docs-cn/context-mode/docs/cli">the CLI</a></li>
+  <li>控制台：<a href="https://console.contextmode.ai">console.contextmode.ai</a>（<a href="https://console.contextmode.ai/login" data-cta="blog-claude-desktop-end" data-slug="claude-desktop-context-mode">免费开始</a>）</li>
+  <li>CLI：<code>npx @context-mode/cli</code></li>
+  <li>文档：<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>与 <a href="/docs-cn/context-mode/docs/cli">CLI</a></li>
 </ul>
-<p>One command and one picker connect Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi: <a href="/docs-cn/context-mode/blog/seven-coding-agents-one-gateway">see all of them</a>. Each has its own post, with its makers' install first: <a href="/docs-cn/context-mode/blog/codex-desktop-context-mode">the ChatGPT desktop app</a>, <a href="/docs-cn/context-mode/blog/pi-coding-agent-context-mode">Pi</a> and <a href="/docs-cn/context-mode/blog/t3-code-context-mode">T3 Code</a>. Context Mode is under the Elastic License 2.0 (ELv2).</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="claude-desktop-context-mode">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<p>一条命令加一个选择器，就能接上 Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 和 Pi：<a href="/docs-cn/context-mode/blog/seven-coding-agents-one-gateway">看全部七个</a>。每个都有一篇自己的文章，优先介绍它官方的安装方式：<a href="/docs-cn/context-mode/blog/codex-desktop-context-mode">ChatGPT 桌面应用</a>、<a href="/docs-cn/context-mode/blog/pi-coding-agent-context-mode">Pi</a> 和 <a href="/docs-cn/context-mode/blog/t3-code-context-mode">T3 Code</a>。Context Mode 采用 Elastic License 2.0（ELv2）。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="claude-desktop-context-mode">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

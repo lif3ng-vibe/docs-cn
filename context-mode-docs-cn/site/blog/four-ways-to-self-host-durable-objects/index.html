@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Self-hosting Durable Objects: celld, workerd, Rivet, Cloudflare</title>
-<meta name="description" content="The same gateway on celld, a workerd cluster, Rivet with OpenOrange and Cloudflare, rerun on Dec 8 on new versions. Same quality, different speed.">
+<title>自托管 Durable Objects：celld、workerd、Rivet、Cloudflare</title>
+<meta name="description" content="同一个网关跑在 celld、workerd 集群、Rivet 加 OpenOrange 和 Cloudflare 上，12 月 8 日用新版本重跑一遍。质量不相上下，速度各有高低。">
 <link rel="canonical" href="https://contextmode.ai/blog/four-ways-to-self-host-durable-objects">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/four-ways-to-self-host-durable-objects.md" title="Self-hosting Durable Objects: celld, workerd, Rivet, Cloudflare (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Self-hosting Durable Objects: celld, workerd, Rivet, Cloudflare">
-<meta property="og:description" content="The same gateway on celld, a workerd cluster, Rivet with OpenOrange and Cloudflare, rerun on Dec 8 on new versions. Same quality, different speed.">
+<meta property="og:title" content="自托管 Durable Objects：celld、workerd、Rivet、Cloudflare">
+<meta property="og:description" content="同一个网关跑在 celld、workerd 集群、Rivet 加 OpenOrange 和 Cloudflare 上，12 月 8 日用新版本重跑一遍。质量不相上下，速度各有高低。">
 <meta property="og:url" content="https://contextmode.ai/blog/four-ways-to-self-host-durable-objects">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-four-ways-to-self-host-durable-objects.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-four-ways-to-self-host-durable-objects.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Engineering · Self-hosting: Self-hosting Durable Objects: four ways, measured.">
+<meta property="og:image:alt" content="工程 · 自托管：自托管 Durable Objects 的四种方式，全部实测。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-04">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Self-hosting Durable Objects: celld, workerd, Rivet, Cloudflare">
-<meta name="twitter:description" content="The same gateway on celld, a workerd cluster, Rivet with OpenOrange and Cloudflare, rerun on Dec 8 on new versions. Same quality, different speed.">
+<meta name="twitter:title" content="自托管 Durable Objects：celld、workerd、Rivet、Cloudflare">
+<meta name="twitter:description" content="同一个网关跑在 celld、workerd 集群、Rivet 加 OpenOrange 和 Cloudflare 上，12 月 8 日用新版本重跑一遍。质量不相上下，速度各有高低。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-four-ways-to-self-host-durable-objects.png">
-<meta name="twitter:image:alt" content="Engineering · Self-hosting: Self-hosting Durable Objects: four ways, measured.">
+<meta name="twitter:image:alt" content="工程 · 自托管：自托管 Durable Objects 的四种方式，全部实测。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/four-ways-to-self-host-durable-objects#article","headline":"Self-hosting Durable Objects: celld, workerd, Rivet, Cloudflare","description":"The same gateway on celld, a workerd cluster, Rivet with OpenOrange and Cloudflare, rerun on Dec 8 on new versions. Same quality, different speed.","url":"https://contextmode.ai/blog/four-ways-to-self-host-durable-objects","mainEntityOfPage":"https://contextmode.ai/blog/four-ways-to-self-host-durable-objects","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-four-ways-to-self-host-durable-objects.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-12-04"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,191 +209,191 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>Self-hosting Durable Objects: celld, workerd, Rivet, Cloudflare</h1>
-<p class="blog-meta"><time datetime="2026-12-04">December 4, 2026</time><span class="blog-tag">Engineering</span><span>28 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="x-note"><a href="#update-dec-2026">Updated 2026-12-08: after this post, workerd and Rivet shipped fixes. We reran all three on their newest versions. Read the update first.</a></p>
-<p class="lede answer">We ran the same Context Mode gateway on four platforms: celld, a workerd cluster, Rivet with OpenOrange, and our live Cloudflare deployment. Quality is the same on all four: Claude passed 13 of 13 counted sessions on celld and workerd, 13 of 14 on Rivet and 14 of 14 on Cloudflare. Speed and operations are not the same. On a calm test machine, celld wrote fastest (5.59 ms median) and moved 2,197 requests a second. workerd read fastest (1.55 ms) but lost about half of new tenants under load. Rivet survived crashes best (35 s outage) but was 3 to 5 times slower. We cannot yet say which to pick. At the end we ask the celld, workerd and Rivet teams which one we should go with, and where we are wrong.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>自托管 Durable Objects：celld、workerd、Rivet、Cloudflare</h1>
+<p class="blog-meta"><time datetime="2026-12-04">December 4, 2026</time><span class="blog-tag">工程</span><span>阅读约 28 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="x-note"><a href="#2026-年-12-月更新各团队都发了修复于是我们又跑了一遍">2026-12-08 更新：本文发布后，workerd 和 Rivet 都推出了修复。我们把三个系统在各自最新版本上重跑了一遍，请先读更新部分。</a></p>
+<p class="lede answer">我们把同一个 Context Mode 网关跑在四个平台上：celld、workerd 集群、Rivet 加 OpenOrange，以及我们的 Cloudflare 生产部署。四者质量没有差别：在计入的会话里，Claude 在 celld 和 workerd 上通过 13/13，在 Rivet 上 13/14，在 Cloudflare 上 14/14。但速度和运维并不一样。在空闲的测试机上，celld 写入最快（中位数 5.59 ms），每秒吞吐 2,197 个请求；workerd 读取最快（1.55 ms），但负载下会丢掉约一半新租户；Rivet 抗崩溃最好（故障仅 35 秒），却慢了 3 到 5 倍。我们还无法告诉你该选哪个。文末我们向 celld、workerd 和 Rivet 团队请教：我们该选谁，我们又错在哪里。</p>
 
-<h2 id="update-dec-2026">Update, Dec 2026: the teams shipped fixes, so we ran it again</h2>
-<p>Thank you to the workerd team and the Rivet team. Both read the first version of this post and shipped fixes for the problems we found, within days. The Rivet team also published a reference setup and their own rerun. So we ran the whole test again, on the newest version of each system. The original results from December 4 stay below, unchanged, as history.</p>
-<p><strong>Timeline</strong></p>
+<h2 id="2026-年-12-月更新各团队都发了修复于是我们又跑了一遍">2026 年 12 月更新：各团队都发了修复，于是我们又跑了一遍</h2>
+<p>感谢 workerd 团队和 Rivet 团队。两家都读了本文的第一版，并在几天之内针对我们发现的问题推出了修复。Rivet 团队还公布了一套参考配置和他们自己的重跑结果。于是我们把整套测试在每 个系统的最新版本上重新跑了一遍。12 月 4 日的原始结果原样保留在下方，作为历史记录。</p>
+<p><strong>时间线</strong></p>
 <ul>
-  <li><strong>December 4:</strong> we published the first benchmark. celld 0.6.3, workerd 1.20261202.1, Rivet Engine 3.1.2 with OpenOrange 1.0.8.</li>
-  <li><strong>December 7, workerd:</strong> release 1.20261207.1 includes commit 8ecd6d36, the fix for <a href="https://github.com/cloudflare/workerd/issues/8275">#8275</a>, the large transaction bug we hit. The issue is still open on GitHub.</li>
-  <li><strong>December 5 to 8, Rivet:</strong> OpenOrange 1.0.9-rc.1 on December 5, then 1.0.9-rc.2 with Engine 3.1.3-rc.1 on December 7. Together they add a readiness route for safe restarts, send Worker fetch through the HTTPS proxy, and make Durable Objects faster. On December 8 the Rivet team also published <a href="https://github.com/eersnington/context-mode-self-host">a reference setup</a> for running our gateway, with their own numbers.</li>
-  <li><strong>celld:</strong> no new release since 0.6.3 in October, so we ran 0.6.3 again.</li>
-  <li><strong>December 8:</strong> we reran every test with the same gateway build, the same scripts and the same machine. The results are below.</li>
+  <li><strong>12 月 4 日：</strong>我们发布第一版基准测试。celld 0.6.3、workerd 1.20261202.1、Rivet Engine 3.1.2 加 OpenOrange 1.0.8。</li>
+  <li><strong>12 月 7 日，workerd：</strong>release 1.20261207.1 包含 commit 8ecd6d36，即 <a href="https://github.com/cloudflare/workerd/issues/8275">#8275</a> 的修复，也就是我们撞上的那个大事务 bug。该 issue 在 GitHub 上尚未关闭。</li>
+  <li><strong>12 月 5 日至 8 日，Rivet：</strong>12 月 5 日发布 OpenOrange 1.0.9-rc.1，12 月 7 日发布 1.0.9-rc.2 加 Engine 3.1.3-rc.1。两者合计新增了用于安全重启的 readiness 路由、让 Worker fetch 走 HTTPS 代理，并加快了 Durable Objects。12 月 8 日，Rivet 团队还公布了运行我们网关的<a href="https://github.com/eersnington/context-mode-self-host">一套参考配置</a>，附他们自己的数据。</li>
+  <li><strong>celld：</strong>自 10 月的 0.6.3 之后没有新版本，所以仍旧跑 0.6.3。</li>
+  <li><strong>12 月 8 日：</strong>我们用同一个网关构建、同一套脚本和同一台机器重跑了全部测试。结果如下。</li>
 </ul>
-<p><strong>Our setup next to the Rivet team's reference setup.</strong> We copied their setup where we could. Where we did not, this table says why.</p>
+<p><strong>我们的配置对照 Rivet 团队的参考配置。</strong>能照搬的我们都照搬了；没照搬的地方，表里写了原因。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Part</th><th>Rivet team reference</th><th>Our December 8 run</th></tr></thead>
+  <thead><tr><th>部分</th><th>Rivet 团队参考配置</th><th>我们 12 月 8 日的跑法</th></tr></thead>
   <tbody>
-    <tr><td>Engines and store</td><td>3 engines, Engine 3.1.3-rc.1, versioned bucket in RustFS 1.0.7</td><td>Same</td></tr>
-    <tr><td>Nodes</td><td>2 nodes running <code>orange serve</code>, OpenOrange 1.0.9-rc.2</td><td>Same</td></tr>
-    <tr><td>Engine load balancer</td><td>haproxy, <code>GET /ready</code> every second</td><td>Same haproxy settings</td></tr>
-    <tr><td>Pool</td><td>created before the nodes start</td><td>Same</td></tr>
-    <tr><td>Node lost threshold</td><td>10 s in their AGENTS.md; their engine file keeps the default, 40 s</td><td>10 s, as their AGENTS.md says</td></tr>
-    <tr><td>App load balancer</td><td>haproxy with <code>/cdn-cgi/orange/ready</code>, retries only when a request could not be sent</td><td>Our test client sends requests straight to both nodes, the same way for all three systems. The restart test checks the same ready route.</td></tr>
-    <tr><td>Engine disk limits</td><td>none</td><td>1 GiB log shard, 256 MiB disk cache. The engine keeps 10% of the disk free and our shared disk was 90% full, so it would not start without limits.</td></tr>
-    <tr><td>How it runs</td><td>Docker Compose, Node.js 22</td><td>plain processes in an air-gapped network, Node.js 24, the same way as the other two systems</td></tr>
-    <tr><td>App</td><td>a small example Worker</td><td>the real Context Mode gateway</td></tr>
-    <tr><td>Machine</td><td>a dedicated 8 vCPU VM, nothing else running</td><td>our shared 8 vCPU machine, with other jobs running</td></tr>
+    <tr><td>引擎与存储</td><td>3 个引擎，Engine 3.1.3-rc.1，RustFS 1.0.7 中的 versioned bucket</td><td>相同</td></tr>
+    <tr><td>节点</td><td>2 个节点运行 <code>orange serve</code>，OpenOrange 1.0.9-rc.2</td><td>相同</td></tr>
+    <tr><td>引擎负载均衡</td><td>haproxy，每秒一次 <code>GET /ready</code></td><td>相同的 haproxy 配置</td></tr>
+    <tr><td>Pool</td><td>在节点启动之前创建</td><td>相同</td></tr>
+    <tr><td>节点失联阈值</td><td>他们的 AGENTS.md 写的是 10 秒；其引擎文件保留默认值 40 秒</td><td>10 秒，遵照他们的 AGENTS.md</td></tr>
+    <tr><td>应用负载均衡</td><td>haproxy 检查 <code>/cdn-cgi/orange/ready</code>，只在请求没能发出时重试</td><td>我们的测试客户端直连两个节点，三个系统一律如此。重启测试检查同一条 ready 路由。</td></tr>
+    <tr><td>引擎磁盘限额</td><td>无</td><td>1 GiB 日志分片、256 MiB 磁盘缓存。引擎要求磁盘保留 10% 空闲，而我们的共享磁盘已用 90%，不设限额就起不来。</td></tr>
+    <tr><td>运行方式</td><td>Docker Compose，Node.js 22</td><td>气隙网络里的裸进程，Node.js 24，与另外两个系统一致</td></tr>
+    <tr><td>应用</td><td>一个小的示例 Worker</td><td>真实的 Context Mode 网关</td></tr>
+    <tr><td>机器</td><td>专用的 8 vCPU VM，无其他负载</td><td>我们共享的 8 vCPU 机器，上面跑着别的任务</td></tr>
   </tbody>
 </table></div>
-<p>Every test step now waits until the shared machine has been calm for 30 s. Where the machine got busy during a step, we ran a second attempt, and we show every attempt. We removed our own 2-line egress patch for OpenOrange.</p>
-<p><strong>Table U1.</strong> December 4 compared with December 8. Latency is from a calm machine, 3,000 requests per cell. Other rows are the best attempt.</p>
+<p>现在每个测试步骤都要等共享机器空闲满 30 秒。哪一步中途机器忙起来了，我们就重跑一次，并且把每次尝试都展示出来。我们移除了自己给 OpenOrange 打的 2 行 egress 补丁。</p>
+<p><strong>表 U1。</strong>12 月 4 日与 12 月 8 日对比。延迟来自空闲机器，每格 3,000 个请求；其余各行取最好的一次尝试。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Measure (Dec 4 to Dec 8)</th><th>celld 0.6.3</th><th>workerd 1.20261207.1</th><th>OpenOrange 1.0.9-rc.2 + Engine 3.1.3-rc.1</th></tr></thead>
+  <thead><tr><th>指标（12 月 4 日 → 12 月 8 日）</th><th>celld 0.6.3</th><th>workerd 1.20261207.1</th><th>OpenOrange 1.0.9-rc.2 + Engine 3.1.3-rc.1</th></tr></thead>
   <tbody>
-    <tr><td>DO read, median ms</td><td>2.15 to 1.92</td><td>1.55 to 1.47</td><td>7.15 to 6.25</td></tr>
-    <tr><td>DO write, median ms</td><td>5.59 to 5.21</td><td>9.54 to 8.86</td><td>18.57 to 12.50</td></tr>
-    <tr><td>Throughput, 10 clients, 30 s, requests per second</td><td>2,197 to 1,728 (3 runs: 253, 170, 1,728)</td><td>1,458 to 1,525</td><td>462 to 510</td></tr>
-    <tr><td>1,000 new tenants created in parallel</td><td>depends on host load (0% to 69% in 2 runs)</td><td>48.5% to 100% (1,000 of 1,000)</td><td>96.9% to 13.3% in our setup, 85.0% with the reference setup (see below)</td></tr>
-    <tr><td>Acknowledged writes lost after kill -9</td><td>0 to 0</td><td>0 to 0</td><td>0 to 0</td></tr>
-    <tr><td>Outage after kill -9, seconds</td><td>74.3 to 63.6</td><td>62.9 to 1.1</td><td>34.9 to 34.2</td></tr>
-    <tr><td>Errors during a rolling restart</td><td>0% to 0.16% (389 of 248,261)</td><td>0% to 0% (0 of 240,870)</td><td>14.3% to 0.26% (143 of 55,071)</td></tr>
-    
-    <tr><td>Claude sessions passed (not void)</td><td>13 of 13 to 13 of 14</td><td>13 of 13 to 13 of 14</td><td>13 of 14 to 14 of 14</td></tr>
+    <tr><td>DO 读，中位数 ms</td><td>2.15 → 1.92</td><td>1.55 → 1.47</td><td>7.15 → 6.25</td></tr>
+    <tr><td>DO 写，中位数 ms</td><td>5.59 → 5.21</td><td>9.54 → 8.86</td><td>18.57 → 12.50</td></tr>
+    <tr><td>吞吐，10 客户端、30 秒，请求/秒</td><td>2,197 → 1,728（3 次：253、170、1,728）</td><td>1,458 → 1,525</td><td>462 → 510</td></tr>
+    <tr><td>并行创建 1,000 个新租户</td><td>取决于主机负载（2 次分别为 0% 和 69%）</td><td>48.5% → 100%（1,000/1,000）</td><td>我们的配置下 96.9% → 13.3%，参考配置下 85.0%（见下文）</td></tr>
+    <tr><td>kill -9 之后丢失的已确认写入</td><td>0 → 0</td><td>0 → 0</td><td>0 → 0</td></tr>
+    <tr><td>kill -9 之后的中断时长，秒</td><td>74.3 → 63.6</td><td>62.9 → 1.1</td><td>34.9 → 34.2</td></tr>
+    <tr><td>滚动重启期间的错误率</td><td>0% → 0.16%（248,261 中 389）</td><td>0% → 0%（240,870 中 0）</td><td>14.3% → 0.26%（55,071 中 143）</td></tr>
+
+    <tr><td>Claude 会话通过（不含作废）</td><td>13/13 → 13/14</td><td>13/13 → 13/14</td><td>13/14 → 14/14</td></tr>
   </tbody>
 </table></div>
-<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig8-dec8-old-vs-new.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig8-dec8-old-vs-new.webp" width="1950" height="546" loading="lazy" decoding="async" alt="Three charts comparing December 4 with December 8: throughput per system, share of new tenants created at 200, 400 and 1000, and rolling restart error rate, which drops from 14.27% to 0.26% for Rivet/OpenOrange"></a><figcaption>Figure U1. December 4 (grey or dotted) and December 8. Scale shows the best attempt per size.</figcaption></figure>
-<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig7-dec8-latency-cdf.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig7-dec8-latency-cdf.webp" width="1950" height="546" loading="lazy" decoding="async" alt="Latency distributions on a log scale for version, DO read and DO write; solid December 8 lines sit at or left of the dotted December 4 lines, with the largest move for OpenOrange writes"></a><figcaption>Figure U2. Latency on a calm machine, 2 clients, 3 x 1,000 requests per system and test. Solid is December 8, dotted is December 4.</figcaption></figure>
-<p><strong>What we found</strong></p>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig8-dec8-old-vs-new.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig8-dec8-old-vs-new.webp" width="1950" height="546" loading="lazy" decoding="async" alt="三张图对比 12 月 4 日与 12 月 8 日：各系统吞吐、200/400/1000 规模下新租户创建占比，以及滚动重启错误率——Rivet/OpenOrange 从 14.27% 降到 0.26%"></a><figcaption>图 U1。12 月 4 日（灰色或虚线）与 12 月 8 日。规模一行显示每个量级下最好的一次尝试。</figcaption></figure>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig7-dec8-latency-cdf.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig7-dec8-latency-cdf.webp" width="1950" height="546" loading="lazy" decoding="async" alt="对数坐标下的延迟分布，覆盖 version、DO 读和 DO 写；12 月 8 日的实线位于 12 月 4 日虚线之上或左侧，OpenOrange 写入的位移最大"></a><figcaption>图 U2。空闲机器上的延迟，2 个客户端，每个系统和测试 3 x 1,000 个请求。实线为 12 月 8 日，虚线为 12 月 4 日。</figcaption></figure>
+<p><strong>我们的发现</strong></p>
 <ul>
-  <li><strong>workerd #8275 is fixed in 1.20261207.1.</strong> We ran the issue's own test: 40 MB in one transaction, two small inserts, then 40 MB again. On 1.20261202.1 the second big transaction returned "internal error" and the log said "capture lost" 4 times. On 1.20261207.1 every step worked and the log had no "capture lost" line. Through the gateway, workerd created 1,000 of 1,000 new tenants in 26.5 s, and no "capture lost" line appeared in any run. Its first scale attempt reached 332 of 1,000, because both nodes left the cluster during a load spike on the shared machine (lease renewal timed out), a different problem. After kill -9 the outage went from 63 s to 1.1 s.</li>
-  <li><strong>Rivet / OpenOrange restarts are fixed.</strong> With the readiness route, errors during a rolling restart went from 14.3% to 0.26%. Writes got faster: the median went from 18.6 ms to 12.5 ms.</li>
-  <li><strong>Our egress patch is no longer needed.</strong> Stock OpenOrange 1.0.9-rc.2 sent all 60 model calls of the Claude run through the egress proxy, and Claude passed 14 of 14. A packet capture of everything leaving the air-gapped network showed 62 connection attempts, all to the egress proxy. The only other packets were 26 reverse DNS lookups for the network's own private addresses at node restarts, which the firewall dropped.</li>
-  <li><strong>OpenOrange scale was worse on our machine.</strong> At 1,000 new tenants it created 54, then 133 (December 4: 969). In both attempts the engines fenced themselves because lease renewals waited on the object store while the machine load rose to about 50.</li>
-  <li><strong>We checked whether our setup explains it.</strong> We ran the scale test again with the Rivet team's engine settings (40 s node lost threshold) and their haproxy file in front of the nodes. Only the disk limits stayed, because the engine would not start without them. It created 200 of 200 in 7.6 s, 400 of 400 in 16.8 s, then 371 and 850 of 1,000. The engines fenced themselves the same way. So the node lost threshold and the load balancer do not explain it. What is left is the shared machine (load rose to 33, about 3 GB of free memory), the disk limits, the single RustFS store on the same busy disk, and the bigger gateway app. On a dedicated VM with their example Worker, the Rivet team measured 1,000 of 1,000 in 34.5 s. We think that is the fairer picture of a calm machine. We could not reproduce it on ours.</li>
-  <li><strong>celld is the same release.</strong> Its calm-machine latency matches December 4 within 10%. Its loaded results moved with the machine load: throughput of 253, 170 and 1,728 requests per second in three runs, and one node shut itself down several times to stay safe. It lost no acknowledged write.</li>
-  <li><strong>Quality is the same.</strong> On Claude each passed 13 or 14 of 14; the misses are one session of the hardest task on celld and on workerd.</li>
+  <li><strong>workerd #8275 在 1.20261207.1 中已修复。</strong>我们跑了 issue 自带的测试：一个事务写入 40 MB，再来两个小插入，然后再来一次 40 MB。在 1.20261202.1 上，第二个大事务返回 “internal error”，日志里出现了 4 次 “capture lost”；在 1.20261207.1 上每一步都正常，日志里再无 “capture lost”。经由网关，workerd 在 26.5 秒内创建了 1,000/1,000 个新租户，任何一次运行都没有再出现 “capture lost”。它第一次规模尝试只到 332/1,000，原因是共享机器的一次负载尖峰让两个节点都退出了集群（租约续期超时）——那是另一个问题。kill -9 之后的中断时长从 63 秒降到 1.1 秒。</li>
+  <li><strong>Rivet / OpenOrange 的重启问题已修复。</strong>有了 readiness 路由，滚动重启期间的错误率从 14.3% 降到 0.26%。写入也变快了：中位数从 18.6 ms 降到 12.5 ms。</li>
+  <li><strong>我们的 egress 补丁不再需要。</strong>原版 OpenOrange 1.0.9-rc.2 把 Claude 运行中的全部 60 次模型调用都送进了 egress 代理，Claude 通过了 14/14。对气隙网络出向流量的抓包显示共 62 次连接尝试，全部指向 egress 代理；仅有的其他数据包是节点重启时对网络自身私有地址的 26 次反向 DNS 查询，都被防火墙丢弃了。</li>
+  <li><strong>OpenOrange 的规模表现在我们机器上更差了。</strong>1,000 个新租户只创建了 54 个，再试 133 个（12 月 4 日：969）。两次尝试里引擎都自我隔离了，因为租约续期在等对象存储，而机器负载升到了 50 左右。</li>
+  <li><strong>我们核查过是不是我们的配置造成的。</strong>我们改用 Rivet 团队的引擎设置（40 秒节点失联阈值）和他们放在节点前面的 haproxy 文件重跑了规模测试，只保留了磁盘限额——因为没有它引擎起不来。结果 7.6 秒创建了 200/200，16.8 秒创建 400/400，随后 1,000 个里只成 371 和 850 个。引擎还是同样地自我隔离。所以节点失联阈值和负载均衡解释不了它。剩下的嫌疑是共享机器（负载升到 33，空闲内存约 3 GB）、磁盘限额、跟繁忙磁盘挤在一起的单个 RustFS 存储，以及更大的网关应用。在带他们示例 Worker 的专用 VM 上，Rivet 团队测到了 34.5 秒创建 1,000/1,000。我们认为那才是空闲机器的公平画像，只是我们在自己的机器上复现不出来。</li>
+  <li><strong>celld 还是同一个版本。</strong>空闲机器上的延迟与 12 月 4 日相差不到 10%。它的带载结果跟着机器负载走：三次运行的吞吐分别为 253、170 和 1,728 请求/秒，其中一个节点多次自我关停以求安全。它没有丢任何已确认的写入。</li>
+  <li><strong>质量依旧没差别。</strong>Claude 各家通过 13 或 14/14；未通过的是 celld 和 workerd 上最难任务的那一个会话。</li>
 </ul>
-<p><strong>Where this leaves us.</strong> On December 4 we could not say which to pick. Today workerd is the only system that passed every scale, crash and restart test, in at least one attempt, on our machine. OpenOrange fixed restarts and egress. Its scale result needs a calm, dedicated machine before we judge it, and the Rivet team's own run on one is a good sign. celld has not had a new release since 0.6.3. Our question at the end still stands, and we will update this post again if you show us where we are wrong.</p>
-<p>The new data is in the same folder: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/raw-dec8.jsonl.gz">raw-dec8.jsonl.gz</a>, loaded runs for <a href="/docs-cn/context-mode/benchmarks/selfhost/data/celld-results-dec8.jsonl">celld</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-results-dec8.jsonl">workerd</a> and <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-results-dec8.jsonl">OpenOrange</a>, memory samples for <a href="/docs-cn/context-mode/benchmarks/selfhost/data/celld-resources-dec8.jsonl">celld</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-resources-dec8.jsonl">workerd</a> and <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-resources-dec8.jsonl">OpenOrange</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/quality-sessions-dec8.jsonl">quality sessions</a>, and the <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-8275-repro-dec8.jsonl">#8275 test results</a> with its <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-8275-repro-index.js.txt">Worker</a>. <a href="/docs-cn/context-mode/benchmarks/selfhost/data/tables.md">tables.md</a> now has tables T9 to T15 for this rerun. The scale run with the reference setup is in <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-reference-setup-scale-dec8.jsonl">orange-reference-setup-scale-dec8.jsonl</a>.</p>
-<p>Below is the original post from December 4.</p>
+<p><strong>这一轮过后我们的立场。</strong>12 月 4 日我们还说不出该选谁。今天，workerd 是我们机器上唯一在至少一次尝试中通过全部规模、崩溃与重启测试的系统。OpenOrange 修好了重启和 egress，它的规模结果在下结论之前需要一台空闲的专用机器，而 Rivet 团队在那样的机器上自己跑出的结果是好兆头。celld 自 0.6.3 之后没有新版本。文末的提问依然有效，如果你能指出我们错在哪里，我们会再更新本文。</p>
+<p>新数据在同一个文件夹里：<a href="/docs-cn/context-mode/benchmarks/selfhost/data/raw-dec8.jsonl.gz">raw-dec8.jsonl.gz</a>；<a href="/docs-cn/context-mode/benchmarks/selfhost/data/celld-results-dec8.jsonl">celld</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-results-dec8.jsonl">workerd</a> 和 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-results-dec8.jsonl">OpenOrange</a> 的带载运行；<a href="/docs-cn/context-mode/benchmarks/selfhost/data/celld-resources-dec8.jsonl">celld</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-resources-dec8.jsonl">workerd</a> 和 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-resources-dec8.jsonl">OpenOrange</a> 的内存采样；<a href="/docs-cn/context-mode/benchmarks/selfhost/data/quality-sessions-dec8.jsonl">质量会话</a>；以及 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-8275-repro-dec8.jsonl">#8275 测试结果</a>和对应的 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-8275-repro-index.js.txt">Worker</a>。<a href="/docs-cn/context-mode/benchmarks/selfhost/data/tables.md">tables.md</a> 新增了这次重跑的 T9 到 T15 表。参考配置下的规模运行在 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-reference-setup-scale-dec8.jsonl">orange-reference-setup-scale-dec8.jsonl</a>。</p>
+<p>下面是 12 月 4 日的原文。</p>
 
-<h2 id="short">The short version</h2>
+<h2 id="简短版">简短版</h2>
 <ul>
-  <li><strong>Why we ran this:</strong> some customers need the gateway on their own hardware, even air-gapped. Cloudflare cannot do that. Three open-source runtimes say they can run Workers and Durable Objects (DOs) elsewhere.</li>
-  <li><strong>Quality:</strong> no difference we can measure. On Claude, celld and workerd passed 13 of 13, Rivet 13 of 14 and Cloudflare 14 of 14.</li>
-  <li><strong>Speed:</strong> celld is best for writes and throughput. workerd is best for reads. Rivet is the slowest, by 3 to 5 times.</li>
-  <li><strong>Safety:</strong> no system lost a write it had acknowledged when we killed a node with SIGKILL.</li>
-  <li><strong>Problems:</strong> workerd has an open bug (#8275) that fails about half of new tenants under parallel load (48.5% created at 1,000 tenants, 95% range 45.4 to 51.6). Rivet / OpenOrange had no readiness signal, so a rolling restart had 14.3% errors (40,494 of 283,726, 95% range 14.1 to 14.4). celld's project had no public commits for about six weeks at test time.</li>
-  <li><strong>The test machine was shared and overloaded.</strong> We say how, and what it changes, below.</li>
-</ul>
-
-<h2 id="quality">Quality: the same on all four</h2>
-<p>Each system ran the same 7 coding tasks, 2 sessions per task, through the gateway (arm G) and straight to the model (arm D). Read this as "equal", not as a ranking.</p>
-<p><strong>Table 1.</strong> Quality on the same 7 tasks, 2 sessions per task.</p>
-<div class="tablewrap"><table>
-  <thead><tr><th>Quality (same 7 tasks, 2 sessions each)</th><th>celld</th><th>workerd cluster</th><th>Rivet / OpenOrange</th><th>Cloudflare (live)</th></tr></thead>
-  <tbody>
-    
-    <tr><td>Claude: sessions passed (not void)</td><td>13 of 13</td><td>13 of 13</td><td>13 of 14</td><td>14 of 14</td></tr>
-    
-  </tbody>
-</table></div>
-<p>Claude on Rivet / OpenOrange did not finish one session of the hardest task. Before we fixed an egress problem (see Air gap), two earlier Claude runs on OpenOrange were void because the gateway could not reach the model. They are not counted, and we say so here. Cloudflare runs a newer build than the self-hosted three, so its numbers match in spirit, not bit for bit.</p>
-
-
-<h2 id="performance">Performance at a glance</h2>
-<p>The self-hosted numbers come from a calm window on the test machine (load 1.3 to 4.0). We took raw samples: 3 runs of 1,000 requests each, 2 clients at once, 50 warm-up requests thrown away. The throughput, scale and crash rows are single runs. The Cloudflare numbers are from our box over the internet, at a low rate, 200 requests each, and are not directly comparable. Section "Cloudflare" explains the gap.</p>
-<p><strong>Table 2.</strong> Speed, scale, safety and restarts. Bold is the best self-hosted value in the row.</p>
-<div class="tablewrap"><table>
-  <thead><tr><th>Performance</th><th>celld</th><th>workerd cluster</th><th>Rivet / OpenOrange</th><th>Cloudflare (live)</th></tr></thead>
-  <tbody>
-    <tr><td>DO read, median ms (calm box, n=3,000)</td><td>2.15</td><td><strong>1.55</strong></td><td>7.15</td><td>137 from our box, 23 on the server (n=200)</td></tr>
-    <tr><td>DO read, p99 ms</td><td>9.4</td><td>6.5</td><td>22.2</td><td>723 client, 559 server</td></tr>
-    <tr><td>DO write, median ms (calm box, n=3,000)</td><td><strong>5.59</strong></td><td>9.54</td><td>18.57</td><td>200 from our box, 81 on the server (n=200)</td></tr>
-    <tr><td>DO write, p99 ms</td><td>23.9</td><td>50.6</td><td>54.7</td><td>904 client, 581 server</td></tr>
-    <tr><td>Throughput, 10 clients, 30 s, requests per second</td><td><strong>2,197</strong></td><td>1,458</td><td>462</td><td>not measured (production)</td></tr>
-    <tr><td>1,000 new tenants created in parallel</td><td>see below: depends on host load</td><td>48.5% (95% range 45.4 to 51.6)</td><td>96.9% (95.6 to 97.8)</td><td>not measured (production)</td></tr>
-    <tr><td>Acknowledged writes lost after kill -9</td><td>0 of 552</td><td>0 of 15</td><td>0 of 267</td><td>n/a</td></tr>
-    <tr><td>Errors during a rolling restart</td><td>0 of 155,463</td><td>0 of 92,546</td><td>40,494 of 283,726 (14.3%)</td><td>n/a</td></tr>
-  </tbody>
-</table></div>
-<p>On the scale row: celld created all 200 tenants, but at 400 and 1,000 the machine was under heavy load (load 11 to 71, under 1.4 GB free) and celld's nodes shut themselves down to stay safe. An earlier run on a calm machine created 400 of 400 and 984 of 1,000. We do not know which number a quiet production host would give, so we show both and do not rank celld on scale.</p>
-
-<h2 id="systems">The four systems</h2>
-<p>A Durable Object is a small, single-threaded object with its own SQLite database, found by name. The gateway uses 8 kinds of them: tenant settings, a usage ledger, a full-text index, recall threads and more. It also uses KV, cron, static assets and Dynamic Workers for a code-execution feature. All three self-hosted runs used the same gateway build (<code>51e8f823c</code>), compiled with a self-host profile that swaps Cloudflare-only services (Analytics Engine, Workers AI, email) for portable ones.</p>
-<p><strong>Table 3.</strong> The four systems.</p>
-<div class="tablewrap"><table>
-  <thead><tr><th></th><th>celld</th><th>workerd cluster</th><th>Rivet Engine + OpenOrange</th><th>Cloudflare Workers (live)</th></tr></thead>
-  <tbody>
-    <tr><td>Maker, licence</td><td>Deno Land, Apache-2.0</td><td>Cloudflare, Apache-2.0</td><td>Rivet, Apache-2.0</td><td>Cloudflare, managed service</td></tr>
-    <tr><td>Version tested</td><td>celld 0.6.3 (released 22 Oct 2026)</td><td>workerd 2026-12-02, experimental cluster mode</td><td>Rivet Engine 3.1.2, OpenOrange 1.0.8</td><td>production build of 4 Dec 2026</td></tr>
-    <tr><td>Runs Workers code on</td><td>V8 isolates in one Rust daemon per node</td><td>V8 isolates (the Workers runtime itself)</td><td>Node.js 22 process that implements the Workers API</td><td>V8 isolates on Cloudflare's edge</td></tr>
-    <tr><td>Durable Object storage</td><td>one SQLite per object (a cell), changes shipped to an S3 bucket, ownership by a lease written to the bucket</td><td>local SQLite per object, write-ahead log captured and acknowledged after the bucket holds it</td><td>one SQLite per object (a Rivet Actor), placement and routing by the engine, data on S3</td><td>managed by Cloudflare</td></tr>
-    <tr><td>Processes we ran</td><td>2 nodes + store</td><td>2 nodes + store</td><td>3 engines + 2 nodes + store</td><td>none</td></tr>
-  </tbody>
-</table></div>
-
-<h2 id="method">How we measured</h2>
-<h3 id="rules">Fairness rules</h3>
-<ul>
-  <li>Same gateway build, same S3-compatible store (RustFS 1.0.7, one node), same network namespace, same egress proxy, same load balancer (health-gated, one retry on a connection error, 502 or 503).</li>
-  <li>One system at a time. Each step waited for host load below 12 to 20, and logged load and free memory when it started.</li>
-  <li>The live Cloudflare gateway got measurement traffic only: at most 2 requests at once, test tenants only, no deploys, no config changes.</li>
-  <li>Every agent client used a non-default base URL on every target, so the same client behaviors were off everywhere (Claude Code tool search and global cache scope).</li>
-  <li>All tenants are synthetic test tenants. No customer tenant was touched.</li>
-</ul>
-<h3 id="workloads">Workloads</h3>
-<p><strong>Table 4.</strong> The workloads we ran.</p>
-<div class="tablewrap"><table>
-  <thead><tr><th>Workload</th><th>What it tests</th><th>Size</th><th>Clients</th></tr></thead>
-  <tbody>
-    <tr><td>version</td><td>HTTP path and Worker, no storage</td><td>3 x 1,000 (calm), 2,000 (loaded)</td><td>2 (calm), 10 (loaded)</td></tr>
-    <tr><td>do_read</td><td>read of one tenant's usage object</td><td>same</td><td>2 (calm), 20 (loaded)</td></tr>
-    <tr><td>do_write</td><td>write of one tenant's settings object (a SQLite commit)</td><td>same</td><td>2 (calm), 20 (loaded)</td></tr>
-    <tr><td>throughput</td><td>50/50 read and write mix through the load balancer, closed loop</td><td>30 s</td><td>10</td></tr>
-    <tr><td>scale</td><td>create N fresh tenants at once; each creates several SQLite objects</td><td>N = 200, 400, 1,000</td><td>16</td></tr>
-    <tr><td>kill -9</td><td>a writer makes a fresh tenant per write for 60 s; SIGKILL one of two nodes at 15 s; read back every acknowledged write</td><td>90 to 600 writes</td><td>8</td></tr>
-    <tr><td>rolling restart</td><td>restart each node in turn under the throughput load</td><td>100 to 330 s</td><td>10</td></tr>
-    <tr><td>quality</td><td>7 published coding tasks, 2 sessions each, Claude (Haiku), gateway vs direct</td><td>14 G sessions per system and suite</td><td>1 to 2</td></tr>
-  </tbody>
-</table></div>
-<h3 id="stats">Statistics</h3>
-<ul>
-  <li>Latency is measured at the client with <code>performance.now()</code> around <code>fetch()</code>, including the body.</li>
-  <li>Percentiles use the lower nearest-rank rule. Confidence ranges are 95% percentile bootstrap (2,000 resamples for latency, fixed seed). Success and error rates use Wilson 95% ranges.</li>
-  
-  <li>The loaded runs kept only the harness percentiles, not every sample, so they have no confidence ranges. The calm re-run kept every sample.</li>
-</ul>
-<h3 id="tuning">How each system was set up</h3>
-<p><strong>celld:</strong> 2 nodes under a restart-always supervisor, memory cap 1,536 MB, lease 30 s. One patch: celld has no <code>ctx.exports</code>, so we wrapped the Dynamic Worker egress binding in a try/catch (2 lines).</p>
-<p><strong>workerd cluster:</strong> 2 instances in experimental cluster mode, stop timeout 8 s, restart-always supervisor. The cluster bucket must exist before start. No code patches.</p>
-<p><strong>Rivet / OpenOrange:</strong> tuned from Rivet's public production checklist, after an untuned first try in an earlier round. Engine moved to 3.1.2 GA, from 1 to 3 engines each with its own log directory and advertise address, a versioned bucket, the admin token from a secret, telemetry off, balancing left at default, 2 OpenOrange nodes with a node version set, and restart-always supervisors on engines and nodes. Two workarounds: secrets are read only from <code>.dev.vars</code>, and OpenOrange's worker <code>fetch()</code> ignores <code>HTTPS_PROXY</code>, so we patched 2 lines (details in Air gap). OpenOrange has no readiness route, so the load balancer checked <code>/__version</code>.</p>
-<p><strong>Cloudflare:</strong> the production Worker with Smart Placement. Our requests entered at the Ashburn (IAD) edge and the response header said the Worker ran in Frankfurt.</p>
-
-<h2 id="machine">The test machine</h2>
-<p>These specs come from the machine itself (<code>lscpu</code>, <code>/proc/meminfo</code>, <code>lsblk</code>, <code>uname</code>). The raw output is in the <a href="/docs-cn/context-mode/benchmarks/selfhost/data/machine.txt">data files</a>.</p>
-<p><strong>Table 5.</strong> The test machine.</p>
-<div class="tablewrap"><table>
-  <thead><tr><th>Item</th><th>Value</th></tr></thead>
-  <tbody>
-    <tr><td>Type</td><td>KVM virtual machine. The agent runs in a container inside it (<code>systemd-detect-virt</code> says container-other).</td></tr>
-    <tr><td>CPU</td><td>8 vCPU, Intel Xeon (family 6, model 207), 1 thread per core, 1 socket, L2 16 MiB, L3 320 MiB</td></tr>
-    <tr><td>Memory</td><td>16,386,416 kB (about 15.6 GiB), no swap, virtio memory balloon</td></tr>
-    <tr><td>Disks</td><td>3 virtio block devices of 128 GB. Test data on one of them (125 GB, 69% to 85% full). I/O scheduler mq-deadline. The hypervisor does not say if the media is SSD or HDD.</td></tr>
-    <tr><td>Kernel, OS</td><td>Linux 6.12.113, x86_64, Debian GNU/Linux 13 (trixie)</td></tr>
-    <tr><td>Tools</td><td>Node.js 22.23.4, Bun 1.4.4, Python 3.13.5, rustc 1.85.1, tcpdump 4.99.5, numpy 2.5.5, matplotlib 3.11.2</td></tr>
-    <tr><td>Runtimes</td><td>celld 0.6.3, workerd 2026-12-02, Rivet Engine 3.1.2, OpenOrange 1.0.8, RustFS 1.0.7 (the S3-compatible store for all three)</td></tr>
-    <tr><td>Network</td><td>all gateway processes in one Linux network namespace; the only way out is an egress proxy that allows two model hosts; no DNS inside</td></tr>
-  </tbody>
-</table></div>
-<p><strong>It was shared and oversubscribed.</strong> Other automated agents ran builds and tests on it while we measured. The one-minute load average ranged from 0.2 to about 207 on 8 vCPUs. Free memory often fell under 1.5 to 2 GB. The kernel logged memory-balloon exhaustion, and the out-of-memory killer fired twice on unrelated processes. This has three effects:</p>
-<ul>
-  <li>Tail latency and throughput from the loaded runs are pessimistic and noisy.</li>
-  <li>Some failures came from host memory and disk stalls, not only from the runtimes. All three self-hosted systems shut themselves down safely when they could not renew a storage lease in time, and all recovered under a supervisor.</li>
-  <li>That is why we re-ran latency on a calm window with raw samples, and print the load next to every loaded number.</li>
+  <li><strong>为什么要做这个测试：</strong>有的客户需要把网关放在自己的硬件上，哪怕是气隙环境。Cloudflare 做不到这一点。三个开源运行时声称可以在别处运行 Workers 和 Durable Objects（DO）。</li>
+  <li><strong>质量：</strong>在我们能测的范围内没有差别。Claude 上，celld 和 workerd 通过 13/13，Rivet 13/14，Cloudflare 14/14。</li>
+  <li><strong>速度：</strong>celld 写入和吞吐最好；workerd 读取最好；Rivet 最慢，慢 3 到 5 倍。</li>
+  <li><strong>安全：</strong>用 SIGKILL 杀掉一个节点时，没有任何系统丢失已确认的写入。</li>
+  <li><strong>问题：</strong>workerd 有一个未关闭的 bug（#8275），并行负载下约一半新租户会创建失败（1,000 租户时创建 48.5%，95% 区间 45.4 到 51.6）。Rivet / OpenOrange 没有 readiness 信号，滚动重启出现 14.3% 的错误（283,726 中 40,494，95% 区间 14.1 到 14.4）。celld 项目在测试时已约六周没有公开提交。</li>
+  <li><strong>测试机是共享且超载的。</strong>具体情况及其影响见下文。</li>
 </ul>
 
-<h2 id="latency">Latency on a calm host</h2>
-<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig1-latency-cdf.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig1-latency-cdf.webp" width="1950" height="546" loading="lazy" decoding="async" alt="Three charts of latency distributions on a log scale for version, DO read and DO write; workerd is fastest on reads, celld on writes, OpenOrange slowest"></a><figcaption>Figure 2. Latency CDFs, 3 x 1,000 requests per system and scenario, 2 clients, host load 1.3 to 4.0.</figcaption></figure>
-<p><strong>Table 6.</strong> Latency on the calm window. It has n, mean with standard deviation, and the median, p95 and p99 with 95% ranges. Times are in milliseconds.</p>
+<h2 id="质量四者皆同">质量：四者皆同</h2>
+<p>每个系统跑同样的 7 个编码任务、每个任务 2 个会话，一边走网关（G 组），一边直连模型（D 组）。请把它读作“打平”，而不是排名。</p>
+<p><strong>表 1。</strong>同样 7 个任务、每任务 2 个会话下的质量。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>System</th><th>Scenario</th><th>n</th><th>errors</th><th>mean ± sd</th><th>p50 [95% CI]</th><th>p95 [95% CI]</th><th>p99 [95% CI]</th><th>rps per rep (mean ± sd, n=3)</th><th>load1</th></tr></thead>
+  <thead><tr><th>质量（同样 7 个任务，各 2 个会话）</th><th>celld</th><th>workerd 集群</th><th>Rivet / OpenOrange</th><th>Cloudflare（线上）</th></tr></thead>
+  <tbody>
+
+    <tr><td>Claude：通过会话数（不含作废）</td><td>13/13</td><td>13/13</td><td>13/14</td><td>14/14</td></tr>
+
+  </tbody>
+</table></div>
+<p>Claude 在 Rivet / OpenOrange 上有一个最难任务的会话没跑完。在修掉一个 egress 问题之前（见“气隙”一节），OpenOrange 上更早的两次 Claude 运行因网关连不上模型而作废；它们没有计入，特此说明。Cloudflare 跑的构建比三个自托管系统新，所以它的数字只在大方向上一致，并非逐位相同。</p>
+
+
+<h2 id="性能一览">性能一览</h2>
+<p>自托管的数字来自测试机上的一段空闲窗口（负载 1.3 到 4.0）。我们采集原始样本：每轮 1,000 个请求、共 3 轮，2 个并发客户端，丢弃 50 个预热请求。吞吐、规模和崩溃各行都是单次运行。Cloudflare 的数字来自我们从自己机器经公网发起的低速率请求，各 200 个，不能直接对比。“Cloudflare”一节解释了这层差异。</p>
+<p><strong>表 2。</strong>速度、规模、安全与重启。加粗为该行自托管中的最佳值。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>性能</th><th>celld</th><th>workerd 集群</th><th>Rivet / OpenOrange</th><th>Cloudflare（线上）</th></tr></thead>
+  <tbody>
+    <tr><td>DO 读，中位数 ms（空闲机器，n=3,000）</td><td>2.15</td><td><strong>1.55</strong></td><td>7.15</td><td>我们这边 137，服务端 23（n=200）</td></tr>
+    <tr><td>DO 读，p99 ms</td><td>9.4</td><td>6.5</td><td>22.2</td><td>客户端 723，服务端 559</td></tr>
+    <tr><td>DO 写，中位数 ms（空闲机器，n=3,000）</td><td><strong>5.59</strong></td><td>9.54</td><td>18.57</td><td>我们这边 200，服务端 81（n=200）</td></tr>
+    <tr><td>DO 写，p99 ms</td><td>23.9</td><td>50.6</td><td>54.7</td><td>客户端 904，服务端 581</td></tr>
+    <tr><td>吞吐，10 客户端、30 秒，请求/秒</td><td><strong>2,197</strong></td><td>1,458</td><td>462</td><td>未测（生产环境）</td></tr>
+    <tr><td>并行创建 1,000 个新租户</td><td>见下文：取决于主机负载</td><td>48.5%（95% 区间 45.4 到 51.6）</td><td>96.9%（95.6 到 97.8）</td><td>未测（生产环境）</td></tr>
+    <tr><td>kill -9 之后丢失的已确认写入</td><td>552 中 0</td><td>15 中 0</td><td>267 中 0</td><td>n/a</td></tr>
+    <tr><td>滚动重启期间的错误率</td><td>155,463 中 0</td><td>92,546 中 0</td><td>283,726 中 40,494（14.3%）</td><td>n/a</td></tr>
+  </tbody>
+</table></div>
+<p>关于规模一行：celld 创建了全部 200 个租户，但在 400 和 1,000 档时机器负载很重（负载 11 到 71，空闲内存不足 1.4 GB），celld 的节点为了自保而关停。更早在空闲机器上的一次运行创建了 400/400 和 984/1,000。我们不知道一台安静的生产主机会给出哪个数字，所以两个都摆出来，也不给 celld 的规模表现排名。</p>
+
+<h2 id="四个系统">四个系统</h2>
+<p>Durable Object 是一个单线程的小对象，带自己的 SQLite 数据库，按名字寻址。网关用了其中 8 类：租户设置、用量账本、全文索引、召回线程等等。它还用了 KV、cron、静态资源和 Dynamic Workers 来支撑一个代码执行功能。三个自托管系统用的都是同一个网关构建（<code>51e8f823c</code>），以自托管配置编译，把 Cloudflare 独占的服务（Analytics Engine、Workers AI、邮件）换成了可移植的实现。</p>
+<p><strong>表 3。</strong>四个系统。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th></th><th>celld</th><th>workerd 集群</th><th>Rivet Engine + OpenOrange</th><th>Cloudflare Workers（线上）</th></tr></thead>
+  <tbody>
+    <tr><td>出品方、许可证</td><td>Deno Land，Apache-2.0</td><td>Cloudflare，Apache-2.0</td><td>Rivet，Apache-2.0</td><td>Cloudflare，托管服务</td></tr>
+    <tr><td>测试版本</td><td>celld 0.6.3（2026-10-22 发布）</td><td>workerd 2026-12-02，实验性集群模式</td><td>Rivet Engine 3.1.2，OpenOrange 1.0.8</td><td>2026-12-04 的生产构建</td></tr>
+    <tr><td>Workers 代码运行在</td><td>每个节点一个 Rust 守护进程内的 V8 isolate</td><td>V8 isolate（Workers 运行时本身）</td><td>实现了 Workers API 的 Node.js 22 进程</td><td>Cloudflare 边缘上的 V8 isolate</td></tr>
+    <tr><td>Durable Object 存储</td><td>每个对象一个 SQLite（一个 cell），变更送到 S3 bucket，所有权由写进 bucket 的租约决定</td><td>每个对象一个本地 SQLite，预写日志在 bucket 落盘并确认后提交</td><td>每个对象一个 SQLite（一个 Rivet Actor），放置与路由由引擎负责，数据在 S3</td><td>由 Cloudflare 托管</td></tr>
+    <tr><td>我们跑的进程</td><td>2 个节点 + 存储</td><td>2 个节点 + 存储</td><td>3 个引擎 + 2 个节点 + 存储</td><td>无</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="我们怎么测的">我们怎么测的</h2>
+<h3 id="公平性规则">公平性规则</h3>
+<ul>
+  <li>同一网关构建、同一个 S3 兼容存储（RustFS 1.0.7，单节点）、同一网络命名空间、同一 egress 代理、同一负载均衡（按健康状态门控，连接错误、502 或 503 时重试一次）。</li>
+  <li>一次只测一个系统。每一步都等主机负载降到 12 到 20 以下才开跑，并在开始时记录负载与空闲内存。</li>
+  <li>线上 Cloudflare 网关只接收测量流量：并发至多 2 个请求、只用测试租户、不部署、不改配置。</li>
+  <li>每个智能体客户端在每个目标上都用非默认 base URL，因此各处的客户端行为都被同样关掉（Claude Code 的工具搜索与全局缓存作用域）。</li>
+  <li>所有租户都是合成的测试租户。没有碰任何客户租户。</li>
+</ul>
+<h3 id="工作负载">工作负载</h3>
+<p><strong>表 4。</strong>我们跑的负载。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>负载</th><th>测什么</th><th>规模</th><th>客户端</th></tr></thead>
+  <tbody>
+    <tr><td>version</td><td>HTTP 路径与 Worker，不碰存储</td><td>3 x 1,000（空闲）、2,000（带载）</td><td>2（空闲）、10（带载）</td></tr>
+    <tr><td>do_read</td><td>读一个租户的用量对象</td><td>同上</td><td>2（空闲）、20（带载）</td></tr>
+    <tr><td>do_write</td><td>写一个租户的设置对象（一次 SQLite 提交）</td><td>同上</td><td>2（空闲）、20（带载）</td></tr>
+    <tr><td>throughput</td><td>经负载均衡的读写各半混合，闭环压测</td><td>30 秒</td><td>10</td></tr>
+    <tr><td>scale</td><td>一次性创建 N 个全新租户，每个会创建若干 SQLite 对象</td><td>N = 200、400、1,000</td><td>16</td></tr>
+    <tr><td>kill -9</td><td>一个写方在 60 秒内每次写入都创建一个新租户；第 15 秒对两个节点之一发 SIGKILL；回读每一条已确认写入</td><td>90 到 600 次写入</td><td>8</td></tr>
+    <tr><td>rolling restart</td><td>在吞吐负载下依次重启每个节点</td><td>100 到 330 秒</td><td>10</td></tr>
+    <tr><td>quality</td><td>7 个公开编码任务、各 2 个会话，Claude（Haiku），网关对比直连</td><td>每个系统每套 14 个 G 组会话</td><td>1 到 2</td></tr>
+  </tbody>
+</table></div>
+<h3 id="统计方法">统计方法</h3>
+<ul>
+  <li>延迟在客户端测量，用 <code>performance.now()</code> 包住 <code>fetch()</code>，含响应体。</li>
+  <li>百分位用较低最近秩规则。置信区间为 95% 分位 bootstrap（延迟用 2,000 次重采样，固定种子）。成功率与错误率用 Wilson 95% 区间。</li>
+
+  <li>带载运行只保留了测试框架的百分位而非每个样本，因此没有置信区间。空闲复跑保留了每个样本。</li>
+</ul>
+<h3 id="各系统的搭建方式">各系统的搭建方式</h3>
+<p><strong>celld：</strong>2 个节点，挂在 restart-always 守护进程下，内存上限 1,536 MB，租约 30 秒。打了一个补丁：celld 没有 <code>ctx.exports</code>，所以我们把 Dynamic Worker 的 egress 绑定包进了 try/catch（2 行）。</p>
+<p><strong>workerd 集群：</strong>2 个实例，实验性集群模式，停止超时 8 秒，restart-always 守护进程。集群 bucket 必须在启动前就存在。没有改代码。</p>
+<p><strong>Rivet / OpenOrange：</strong>按 Rivet 公开的生产检查清单调优（前一轮未调优的首次尝试之后）。Engine 升到 3.1.2 GA，引擎从 1 个增到 3 个，各自有独立的日志目录和 advertise 地址；使用 versioned bucket；admin token 来自 secret；关闭遥测；负载均衡保持默认；2 个 OpenOrange 节点并设定节点版本；引擎与节点都挂 restart-always 守护进程。两个绕行方案：secrets 只能从 <code>.dev.vars</code> 读；OpenOrange 的 worker <code>fetch()</code> 忽略 <code>HTTPS_PROXY</code>，所以我们补了 2 行（细节见“气隙”）。OpenOrange 没有 readiness 路由，负载均衡改查 <code>/__version</code>。</p>
+<p><strong>Cloudflare：</strong>带 Smart Placement 的生产 Worker。我们的请求从 Ashburn（IAD）边缘进入，响应头显示 Worker 跑在法兰克福。</p>
+
+<h2 id="测试机">测试机</h2>
+<p>这些规格来自机器本身（<code>lscpu</code>、<code>/proc/meminfo</code>、<code>lsblk</code>、<code>uname</code>）。原始输出在<a href="/docs-cn/context-mode/benchmarks/selfhost/data/machine.txt">数据文件</a>里。</p>
+<p><strong>表 5。</strong>测试机。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>项目</th><th>取值</th></tr></thead>
+  <tbody>
+    <tr><td>类型</td><td>KVM 虚拟机。智能体跑在它里面的一个容器里（<code>systemd-detect-virt</code> 显示 container-other）。</td></tr>
+    <tr><td>CPU</td><td>8 vCPU，Intel Xeon（family 6、model 207），每核 1 线程，1 路，L2 16 MiB，L3 320 MiB</td></tr>
+    <tr><td>内存</td><td>16,386,416 kB（约 15.6 GiB），无 swap，virtio 内存气球</td></tr>
+    <tr><td>磁盘</td><td>3 块 128 GB 的 virtio 块设备。测试数据在其中一块上（125 GB，占用 69% 到 85%）。I/O 调度器为 mq-deadline。宿主未说明介质是 SSD 还是 HDD。</td></tr>
+    <tr><td>内核、系统</td><td>Linux 6.12.113，x86_64，Debian GNU/Linux 13（trixie）</td></tr>
+    <tr><td>工具</td><td>Node.js 22.23.4、Bun 1.4.4、Python 3.13.5、rustc 1.85.1、tcpdump 4.99.5、numpy 2.5.5、matplotlib 3.11.2</td></tr>
+    <tr><td>运行时</td><td>celld 0.6.3、workerd 2026-12-02、Rivet Engine 3.1.2、OpenOrange 1.0.8、RustFS 1.0.7（三者共用的 S3 兼容存储）</td></tr>
+    <tr><td>网络</td><td>所有网关进程处在同一个 Linux 网络命名空间；唯一出口是一个只放行两个模型主机的 egress 代理；内部无 DNS</td></tr>
+  </tbody>
+</table></div>
+<p><strong>它是共享且超售的。</strong>我们测量期间，其他自动化智能体在这台机器上跑构建和测试。8 个 vCPU 上的一分钟平均负载在 0.2 到约 207 之间波动，空闲内存经常跌破 1.5 到 2 GB。内核记录过内存气球耗尽，OOM killer 还对无关进程开过两次枪。这带来三个影响：</p>
+<ul>
+  <li>带载运行给出的尾延迟和吞吐是悲观且嘈杂的。</li>
+  <li>一些失败来自主机内存和磁盘卡顿，而不仅是运行时本身。三个自托管系统在没能及时续上存储租约时都安全地自我关停，也都在守护进程下恢复了。</li>
+  <li>所以我们在一段空闲窗口上用原始样本重测了延迟，并在每个带载数字旁边印出当时的负载。</li>
+</ul>
+
+<h2 id="空闲主机上的延迟">空闲主机上的延迟</h2>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig1-latency-cdf.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig1-latency-cdf.webp" width="1950" height="546" loading="lazy" decoding="async" alt="对数坐标下的延迟分布三联图，覆盖 version、DO 读与 DO 写；读取最快的是 workerd，写入最快的是 celld，最慢的是 OpenOrange"></a><figcaption>图 2。延迟 CDF，每个系统和场景 3 x 1,000 个请求，2 个客户端，主机负载 1.3 到 4.0。</figcaption></figure>
+<p><strong>表 6。</strong>空闲窗口上的延迟。含 n、均值与标准差，以及带 95% 区间的中位数、p95 和 p99。单位为毫秒。</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>系统</th><th>场景</th><th>n</th><th>错误</th><th>均值 ± 标准差</th><th>p50 [95% CI]</th><th>p95 [95% CI]</th><th>p99 [95% CI]</th><th>每轮 rps（均值 ± 标准差，n=3）</th><th>load1</th></tr></thead>
   <tbody>
     <tr><td>celld</td><td>version</td><td class="mono">3000</td><td class="mono">0</td><td>1.21 +/- 0.45</td><td class="mono">1.11 [1.1, 1.1]</td><td class="mono">1.71 [1.7, 1.8]</td><td class="mono">2.61 [2.4, 2.9]</td><td>1651 +/- 82</td><td>1.3–1.9</td></tr>
     <tr><td>celld</td><td>do_read</td><td class="mono">3000</td><td class="mono">0</td><td>2.52 +/- 2.71</td><td class="mono">2.15 [2.1, 2.2]</td><td class="mono">3.59 [3.4, 3.8]</td><td class="mono">9.40 [6.9, 12.1]</td><td>815 +/- 170</td><td>1.5–2.0</td></tr>
@@ -407,15 +407,15 @@
   </tbody>
 </table></div>
 <ul>
-  <li><strong>Reads:</strong> workerd 1.55 ms, celld 2.15 ms, OpenOrange 7.15 ms. The ranges do not overlap. OpenOrange is about 4.6 times slower than workerd.</li>
-  <li><strong>Writes:</strong> celld is fastest at 5.59 ms. workerd's writes have two speeds: about a third (33% to 36%) finish in under 4 ms, and the rest take 8 to 10 ms while the bucket holds the write. Its p99 is 50.6 ms (range 31 to 88). OpenOrange is about 3.3 times slower than celld at the median.</li>
-  <li>The path without storage (<code>version</code>) is about 1 ms or less everywhere. That does not matter for an LLM gateway.</li>
+  <li><strong>读：</strong>workerd 1.55 ms、celld 2.15 ms、OpenOrange 7.15 ms，区间互不重叠。OpenOrange 比 workerd 慢约 4.6 倍。</li>
+  <li><strong>写：</strong>celld 以 5.59 ms 最快。workerd 的写入有两种速度：约三分之一（33% 到 36%）在 4 ms 内完成，其余要等 8 到 10 ms，因为 bucket 要先收下这笔写入。它的 p99 为 50.6 ms（区间 31 到 88）。OpenOrange 的中位数比 celld 慢约 3.3 倍。</li>
+  <li>不碰存储的路径（<code>version</code>）处处都在 1 ms 上下或更低，这对 LLM 网关无关紧要。</li>
 </ul>
 
-<h2 id="load">Latency and throughput under load</h2>
-<p><strong>Table 7.</strong> Loaded runs. These runs stored percentiles only, and the host load at the start is in the last column.</p>
+<h2 id="负载下的延迟与吞吐">负载下的延迟与吞吐</h2>
+<p><strong>表 7。</strong>带载运行。这些运行只存了百分位，开跑时的主机负载在最后一列。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>System</th><th>Scenario</th><th>n</th><th>conc</th><th>p50</th><th>p95</th><th>p99</th><th>rps</th><th>errors</th><th>box load1 at start</th></tr></thead>
+  <thead><tr><th>系统</th><th>场景</th><th>n</th><th>conc</th><th>p50</th><th>p95</th><th>p99</th><th>rps</th><th>错误</th><th>开跑时机器 load1</th></tr></thead>
   <tbody>
     <tr><td>celld</td><td>version</td><td class="mono">2000</td><td class="mono">10</td><td class="mono">2.3</td><td class="mono">4.8</td><td class="mono">7.2</td><td class="mono">3828</td><td class="mono">0</td><td class="mono">2.44</td></tr>
     <tr><td>celld</td><td>auth401</td><td class="mono">2000</td><td class="mono">10</td><td class="mono">1.6</td><td class="mono">4.2</td><td class="mono">6.2</td><td class="mono">5076</td><td class="mono">0</td><td class="mono">2.44</td></tr>
@@ -435,91 +435,91 @@
     <tr><td>Cloudflare (live)</td><td>do_write</td><td class="mono">200</td><td class="mono">2</td><td class="mono">200.1</td><td class="mono">671.5</td><td class="mono">903.9</td><td class="mono">7.6</td><td class="mono">0</td><td>n/a</td></tr>
   </tbody>
 </table></div>
-<p><strong>Table 8.</strong> Throughput: 10 clients, a 50/50 read and write mix, 30 seconds, one run per system, zero errors in all three. celld served 1.5 times what workerd did and 4.8 times what OpenOrange did. Trust the ratios, not the exact numbers: it is one run each.</p>
+<p><strong>表 8。</strong>吞吐：10 个客户端、读写各半混合、30 秒，每个系统跑一次，三者都是零错误。celld 的服务量是 workerd 的 1.5 倍、OpenOrange 的 4.8 倍。请信比值而不是精确数字：每家只跑了一次。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>System</th><th>requests</th><th>rps</th><th>errors</th><th>p50</th><th>p95</th><th>p99</th><th>max</th><th>LB retries</th></tr></thead>
+  <thead><tr><th>系统</th><th>requests</th><th>rps</th><th>错误</th><th>p50</th><th>p95</th><th>p99</th><th>max</th><th>LB 重试</th></tr></thead>
   <tbody>
     <tr><td>celld</td><td class="mono">65906</td><td class="mono">2197</td><td class="mono">0</td><td class="mono">3.8</td><td class="mono">9.3</td><td class="mono">13.8</td><td class="mono">542</td><td class="mono">0</td></tr>
     <tr><td>workerd cluster</td><td class="mono">43748</td><td class="mono">1458</td><td class="mono">0</td><td class="mono">4.3</td><td class="mono">15.5</td><td class="mono">34.2</td><td class="mono">391</td><td class="mono">0</td></tr>
     <tr><td>Rivet/OpenOrange</td><td class="mono">13845</td><td class="mono">462</td><td class="mono">0</td><td class="mono">16.1</td><td class="mono">52.6</td><td class="mono">74.7</td><td class="mono">282</td><td class="mono">0</td></tr>
   </tbody>
 </table></div>
-<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig2-throughput.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig2-throughput.webp" width="780" height="468" loading="lazy" decoding="async" alt="Bar chart of requests per second: celld about 2,197, workerd about 1,458, Rivet/OpenOrange about 462"></a><figcaption>Figure 3. Throughput, 10 clients, 30 s, one run each.</figcaption></figure>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig2-throughput.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig2-throughput.webp" width="780" height="468" loading="lazy" decoding="async" alt="每秒请求数柱状图：celld 约 2,197，workerd 约 1,458，Rivet/OpenOrange 约 462"></a><figcaption>图 3。吞吐，10 客户端、30 秒，每家一次。</figcaption></figure>
 
-<h2 id="scale">Tenant scale</h2>
-<p>This test creates N brand-new tenants, 16 at a time. Each new tenant creates several SQLite objects, which is the hard case for these systems.</p>
-<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig3-scale.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig3-scale.webp" width="910" height="520" loading="lazy" decoding="async" alt="Line chart of the percent of new tenants created OK at 200, 400 and 1000 tenants for each system"></a><figcaption>Figure 4. Share of new tenants created, best full run per system, with Wilson 95% ranges. The hollow celld line is an earlier calm-host run.</figcaption></figure>
-<p><strong>Table 9.</strong> Scale: 1,000 new tenants in parallel.</p>
+<h2 id="租户规模">租户规模</h2>
+<p>这项测试一次性创建 16 个、共 N 个全新租户。每个新租户都要创建若干 SQLite 对象，这正是这些系统最难啃的场景。</p>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig3-scale.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig3-scale.webp" width="910" height="520" loading="lazy" decoding="async" alt="折线图：各系统在 200、400、1000 租户档的新租户创建成功率"></a><figcaption>图 4。新租户创建占比，每个系统取最好的一次完整运行，带 Wilson 95% 区间。celld 的空心线是更早的一次空闲主机运行。</figcaption></figure>
+<p><strong>表 9。</strong>规模：并行创建 1,000 个新租户。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>System</th><th>run</th><th>N</th><th>ok</th><th>success % [95% CI]</th><th>seconds</th><th>box load1</th><th>dominant error</th></tr></thead>
+  <thead><tr><th>系统</th><th>轮次</th><th>N</th><th>成功</th><th>成功率 % [95% CI]</th><th>秒</th><th>机器 load1</th><th>主要错误</th></tr></thead>
   <tbody>
-    <tr><td>celld</td><td class="mono">1</td><td class="mono">200</td><td class="mono">101</td><td class="mono">50.5 [43.6, 57.4]</td><td class="mono">35.1</td><td class="mono">6.58</td><td>connection error</td></tr>
-    <tr><td>celld</td><td class="mono">1</td><td class="mono">400</td><td class="mono">0</td><td class="mono">0.0 [0.0, 1.0]</td><td class="mono">0.3</td><td class="mono">71.23</td><td>connection error</td></tr>
-    <tr><td>celld</td><td class="mono">1</td><td class="mono">1000</td><td class="mono">0</td><td class="mono">0.0 [0.0, 0.4]</td><td class="mono">0.4</td><td class="mono">71.23</td><td>connection error</td></tr>
+    <tr><td>celld</td><td class="mono">1</td><td class="mono">200</td><td class="mono">101</td><td class="mono">50.5 [43.6, 57.4]</td><td class="mono">35.1</td><td class="mono">6.58</td><td>连接错误</td></tr>
+    <tr><td>celld</td><td class="mono">1</td><td class="mono">400</td><td class="mono">0</td><td class="mono">0.0 [0.0, 1.0]</td><td class="mono">0.3</td><td class="mono">71.23</td><td>连接错误</td></tr>
+    <tr><td>celld</td><td class="mono">1</td><td class="mono">1000</td><td class="mono">0</td><td class="mono">0.0 [0.0, 0.4]</td><td class="mono">0.4</td><td class="mono">71.23</td><td>连接错误</td></tr>
     <tr><td>celld</td><td class="mono">2</td><td class="mono">200</td><td class="mono">200</td><td class="mono">100.0 [98.1, 100.0]</td><td class="mono">5.8</td><td class="mono">10.92</td><td>n/a</td></tr>
-    <tr><td>celld</td><td class="mono">2</td><td class="mono">400</td><td class="mono">186</td><td class="mono">46.5 [41.7, 51.4]</td><td class="mono">236.3</td><td class="mono">11.08</td><td>connection error</td></tr>
-    <tr><td>celld</td><td class="mono">2</td><td class="mono">1000</td><td class="mono">0</td><td class="mono">0.0 [0.0, 0.4]</td><td class="mono">0.5</td><td class="mono">70.21</td><td>connection error</td></tr>
-    <tr><td>celld</td><td class="mono">3</td><td class="mono">400</td><td class="mono">317</td><td class="mono">79.2 [75.0, 82.9]</td><td class="mono">146.5</td><td class="mono">8.84</td><td>connection error</td></tr>
-    <tr><td>workerd cluster</td><td class="mono">1</td><td class="mono">200</td><td class="mono">153</td><td class="mono">76.5 [70.2, 81.8]</td><td class="mono">6.1</td><td class="mono">3.97</td><td>500 error</td></tr>
-    <tr><td>workerd cluster</td><td class="mono">1</td><td class="mono">400</td><td class="mono">201</td><td class="mono">50.2 [45.4, 55.1]</td><td class="mono">12.0</td><td class="mono">3.49</td><td>500 error</td></tr>
-    <tr><td>workerd cluster</td><td class="mono">1</td><td class="mono">1000</td><td class="mono">485</td><td class="mono">48.5 [45.4, 51.6]</td><td class="mono">35.4</td><td class="mono">7.45</td><td>500 error</td></tr>
-    <tr><td>Rivet/OpenOrange</td><td class="mono">1</td><td class="mono">200</td><td class="mono">151</td><td class="mono">75.5 [69.1, 80.9]</td><td class="mono">61.3</td><td class="mono">5.87</td><td>500 error</td></tr>
-    <tr><td>Rivet/OpenOrange</td><td class="mono">1</td><td class="mono">400</td><td class="mono">0</td><td class="mono">0.0 [0.0, 1.0]</td><td class="mono">1.1</td><td class="mono">11.16</td><td>500 error</td></tr>
-    <tr><td>Rivet/OpenOrange</td><td class="mono">1</td><td class="mono">1000</td><td class="mono">0</td><td class="mono">0.0 [0.0, 0.4]</td><td class="mono">2.3</td><td class="mono">11.16</td><td>500 error</td></tr>
+    <tr><td>celld</td><td class="mono">2</td><td class="mono">400</td><td class="mono">186</td><td class="mono">46.5 [41.7, 51.4]</td><td class="mono">236.3</td><td class="mono">11.08</td><td>连接错误</td></tr>
+    <tr><td>celld</td><td class="mono">2</td><td class="mono">1000</td><td class="mono">0</td><td class="mono">0.0 [0.0, 0.4]</td><td class="mono">0.5</td><td class="mono">70.21</td><td>连接错误</td></tr>
+    <tr><td>celld</td><td class="mono">3</td><td class="mono">400</td><td class="mono">317</td><td class="mono">79.2 [75.0, 82.9]</td><td class="mono">146.5</td><td class="mono">8.84</td><td>连接错误</td></tr>
+    <tr><td>workerd cluster</td><td class="mono">1</td><td class="mono">200</td><td class="mono">153</td><td class="mono">76.5 [70.2, 81.8]</td><td class="mono">6.1</td><td class="mono">3.97</td><td>500 错误</td></tr>
+    <tr><td>workerd cluster</td><td class="mono">1</td><td class="mono">400</td><td class="mono">201</td><td class="mono">50.2 [45.4, 55.1]</td><td class="mono">12.0</td><td class="mono">3.49</td><td>500 错误</td></tr>
+    <tr><td>workerd cluster</td><td class="mono">1</td><td class="mono">1000</td><td class="mono">485</td><td class="mono">48.5 [45.4, 51.6]</td><td class="mono">35.4</td><td class="mono">7.45</td><td>500 错误</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td class="mono">1</td><td class="mono">200</td><td class="mono">151</td><td class="mono">75.5 [69.1, 80.9]</td><td class="mono">61.3</td><td class="mono">5.87</td><td>500 错误</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td class="mono">1</td><td class="mono">400</td><td class="mono">0</td><td class="mono">0.0 [0.0, 1.0]</td><td class="mono">1.1</td><td class="mono">11.16</td><td>500 错误</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td class="mono">1</td><td class="mono">1000</td><td class="mono">0</td><td class="mono">0.0 [0.0, 0.4]</td><td class="mono">2.3</td><td class="mono">11.16</td><td>500 错误</td></tr>
     <tr><td>Rivet/OpenOrange</td><td class="mono">2</td><td class="mono">200</td><td class="mono">200</td><td class="mono">100.0 [98.1, 100.0]</td><td class="mono">13.8</td><td class="mono">4.06</td><td>n/a</td></tr>
     <tr><td>Rivet/OpenOrange</td><td class="mono">2</td><td class="mono">400</td><td class="mono">383</td><td class="mono">95.8 [93.3, 97.3]</td><td class="mono">226.3</td><td class="mono">3.97</td><td>502 request_outcome_unknown</td></tr>
     <tr><td>Rivet/OpenOrange</td><td class="mono">2</td><td class="mono">1000</td><td class="mono">969</td><td class="mono">96.9 [95.6, 97.8]</td><td class="mono">392.0</td><td class="mono">11.95</td><td>502 request_outcome_unknown</td></tr>
   </tbody>
 </table></div>
 <ul>
-  <li><strong>workerd:</strong> about half of new tenants fail from 200 up, at low host load. Every failure is a 500 "capture lost". This is upstream issue cloudflare/workerd#8275, open when we tested. After SQLite rewrites log frame headers below the replication capture start, the capture is called lost and that object cannot commit again. Acknowledged writes were never lost, but affected tenants cannot make progress.</li>
-  <li><strong>Rivet / OpenOrange:</strong> 100%, 95.8% and 96.9% once the engines ran under a supervisor. The failures were <code>request_outcome_unknown</code> 502s while engines restarted. In run 1, with no engine supervisor, all three engines stopped and the run collapsed.</li>
-  <li><strong>celld:</strong> 100% at 200 tenants. The 400 and 1,000 runs coincided with host load 11 to 71. celld hit its memory cap and shut nodes down to stay safe. Treat them as a host problem first and a celld result second.</li>
+  <li><strong>workerd：</strong>从 200 档起就有一半左右的新租户失败，而当时主机负载并不高。每次失败都是一个 500 “capture lost”。这是上游 issue cloudflare/workerd#8275，我们测试时仍未关闭：SQLite 在复制捕获起点之下重写日志帧头之后，这次捕获就被判为丢失，该对象再也无法提交。已确认的写入从未丢失，但受影响的租户无法继续推进。</li>
+  <li><strong>Rivet / OpenOrange：</strong>引擎挂上守护进程之后是 100%、95.8% 和 96.9%。失败都是引擎重启期间的 <code>request_outcome_unknown</code> 502。第 1 轮没有引擎守护进程，三个引擎一起停了，整轮崩溃。</li>
+  <li><strong>celld：</strong>200 租户时 100%。400 和 1,000 两轮正撞上主机负载 11 到 71。celld 触到内存上限，为求安全把节点关掉了。请先把它当主机问题、其次才是 celld 的结果。</li>
 </ul>
 
-<h2 id="resilience">Crashes and restarts</h2>
-<p><strong>Table 10.</strong> Resilience: kill -9, host stalls and rolling restarts.</p>
+<h2 id="崩溃与重启">崩溃与重启</h2>
+<p><strong>表 10。</strong>韧性：kill -9、主机卡顿与滚动重启。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>System</th><th>test</th><th>attempted / requests</th><th>acked</th><th>acked lost</th><th>errors</th><th>error % [95% CI]</th><th>outage s</th><th>notes</th></tr></thead>
+  <thead><tr><th>系统</th><th>测试</th><th>尝试 / 请求数</th><th>已确认</th><th>确认后丢失</th><th>错误</th><th>错误率 % [95% CI]</th><th>中断秒数</th><th>备注</th></tr></thead>
   <tbody>
-    <tr><td>celld</td><td>kill -9 one of 2 nodes</td><td class="mono">574</td><td class="mono">552</td><td class="mono">0</td><td class="mono">22</td><td class="mono">3.8 [2.5, 5.7]</td><td class="mono">74.3</td><td>n/a</td></tr>
-    <tr><td>celld</td><td>rolling restart, 10 clients</td><td class="mono">155463</td><td>n/a</td><td>n/a</td><td class="mono">0</td><td class="mono">0.00 [0.0, 0.0]</td><td>n/a</td><td>LB retries 17; n1 restarted and healthy in 17.9s; n2 restarted and healthy in 21.6s</td></tr>
-    <tr><td>workerd cluster</td><td>kill -9 one of 2 nodes</td><td class="mono">91</td><td class="mono">15</td><td class="mono">0</td><td class="mono">76</td><td class="mono">83.5 [74.6, 89.7]</td><td class="mono">62.9</td><td>1 write first read back as lost (transient 500) was present on re-read 3 min later</td></tr>
-    <tr><td>workerd cluster</td><td>rolling restart, 10 clients</td><td class="mono">92546</td><td>n/a</td><td>n/a</td><td class="mono">0</td><td class="mono">0.00 [0.0, 0.0]</td><td>n/a</td><td>LB retries 0; node 1 restarted and healthy in 7.4s; node 2 restarted and healthy in 7.2s</td></tr>
-    <tr><td>Rivet/OpenOrange</td><td>kill -9 one of 2 nodes</td><td class="mono">337</td><td class="mono">267</td><td class="mono">0</td><td class="mono">70</td><td class="mono">20.8 [16.8, 25.4]</td><td class="mono">34.9</td><td>n/a</td></tr>
-    <tr><td>Rivet/OpenOrange</td><td>rolling restart, 10 clients</td><td class="mono">283726</td><td>n/a</td><td>n/a</td><td class="mono">40494</td><td class="mono">14.27 [14.1, 14.4]</td><td>n/a</td><td>LB retries 13141; n1 307.1s (graceful TERM drain), n2 43.1s</td></tr>
+    <tr><td>celld</td><td>kill -9 两节点之一</td><td class="mono">574</td><td class="mono">552</td><td class="mono">0</td><td class="mono">22</td><td class="mono">3.8 [2.5, 5.7]</td><td class="mono">74.3</td><td>n/a</td></tr>
+    <tr><td>celld</td><td>rolling restart，10 客户端</td><td class="mono">155463</td><td>n/a</td><td>n/a</td><td class="mono">0</td><td class="mono">0.00 [0.0, 0.0]</td><td>n/a</td><td>LB 重试 17 次；n1 重启并在 17.9 秒内恢复健康；n2 重启并在 21.6 秒内恢复健康</td></tr>
+    <tr><td>workerd cluster</td><td>kill -9 两节点之一</td><td class="mono">91</td><td class="mono">15</td><td class="mono">0</td><td class="mono">76</td><td class="mono">83.5 [74.6, 89.7]</td><td class="mono">62.9</td><td>有 1 笔写入首次回读时被判丢失（瞬时 500），3 分钟后重读时确实存在</td></tr>
+    <tr><td>workerd cluster</td><td>rolling restart，10 客户端</td><td class="mono">92546</td><td>n/a</td><td>n/a</td><td class="mono">0</td><td class="mono">0.00 [0.0, 0.0]</td><td>n/a</td><td>LB 重试 0 次；节点 1 重启并在 7.4 秒内恢复健康；节点 2 重启并在 7.2 秒内恢复健康</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>kill -9 两节点之一</td><td class="mono">337</td><td class="mono">267</td><td class="mono">0</td><td class="mono">70</td><td class="mono">20.8 [16.8, 25.4]</td><td class="mono">34.9</td><td>n/a</td></tr>
+    <tr><td>Rivet/OpenOrange</td><td>rolling restart，10 客户端</td><td class="mono">283726</td><td>n/a</td><td>n/a</td><td class="mono">40494</td><td class="mono">14.27 [14.1, 14.4]</td><td>n/a</td><td>LB 重试 13,141 次；n1 用时 307.1 秒（收到 TERM 后优雅排空），n2 用时 43.1 秒</td></tr>
   </tbody>
 </table></div>
 <ul>
-  <li><strong>No lost writes:</strong> after SIGKILL of one of two nodes, no system lost an acknowledged write (0 of 552, 0 of 15, 0 of 267). The workerd trial is weak: #8275 errors began before the kill, so few writes were acknowledged. One write first read back as missing, and was present on a re-read three minutes later.</li>
-  <li><strong>Outage window</strong> (first error to last error): celld 74 s, workerd 63 s, Rivet / OpenOrange 35 s. celld's window follows its 30 s lease. On the loaded host the killed celld node took 183 s to be ready again.</li>
-  <li><strong>Rolling restart:</strong> celld and workerd had no errors. OpenOrange had 14.3% errors. On SIGTERM it drained for 145 to 307 s, and during that time <code>/__version</code> kept answering 200 while real requests got 500. A real readiness route would likely remove most of this. We did not build one, so the number is OpenOrange as shipped.</li>
-  <li><strong>Rollback</strong> (earlier rounds, same machine): celld 2.55 s by pointer swap, workerd 8.6 s by a supervisor restart onto the previous release. Not measured for OpenOrange or Cloudflare.</li>
-  <li><strong>Cold start</strong> (first DO read after a full stop and start): celld 3.1 s, workerd 0.5 s. OpenOrange took 19 to 23 s for the first request after a node start, and 40 to 60 s for engine placement after an engine start. These are observations, not a controlled test.</li>
+  <li><strong>没有丢失写入：</strong>SIGKILL 杀掉两节点之一后，没有任何系统丢失已确认的写入（552 中 0、15 中 0、267 中 0）。workerd 那次样本太弱：#8275 的错误在 kill 之前就开始了，所以被确认的写入很少。有一笔写入首次回读时不在，3 分钟后重读时又出现了。</li>
+  <li><strong>中断窗口</strong>（首个错误到最后一个错误）：celld 74 秒、workerd 63 秒、Rivet / OpenOrange 35 秒。celld 的窗口由它的 30 秒租约决定。在带载主机上，被杀的 celld 节点花了 183 秒才重新就绪。</li>
+  <li><strong>滚动重启：</strong>celld 和 workerd 零错误。OpenOrange 有 14.3% 的错误。收到 SIGTERM 后它会排空 145 到 307 秒，期间 <code>/__version</code> 一直回答 200，而真实请求拿到的是 500。一条真正的 readiness 路由大概能消掉其中大部分；我们没有自己去造一个，所以这个数字就是 OpenOrange 出厂状态的表现。</li>
+  <li><strong>回滚</strong>（更早几轮，同一台机器）：celld 2.55 秒，靠指针切换；workerd 8.6 秒，靠守护进程重启到上一版本。OpenOrange 和 Cloudflare 未测。</li>
+  <li><strong>冷启动</strong>（完整停止再启动后的第一次 DO 读）：celld 3.1 秒、workerd 0.5 秒。OpenOrange 在节点启动后的第一个请求要等 19 到 23 秒，引擎启动后的放置要等 40 到 60 秒。这些是观察值，不是受控测试。</li>
 </ul>
-<p><strong>What happened when the host stalled.</strong> All three fenced themselves, which is the safe behavior, and all three did it on this machine. celld exited with code 3 (7 and 14 times on its two nodes). workerd exited with code 1 (5 and 8 times); the cases we inspected said the lease lapsed before it could be renewed. Rivet's three engines stopped together twice ("log shard" write timeouts and "singleton coordinator fenced this worker's lease") and restarted 7 to 9 times each during the scale run. All came back under a supervisor. Plan for a supervisor and for dedicated disk and memory with any of them.</p>
+<p><strong>主机卡顿时发生了什么。</strong>三家都把自己隔离了——这正是安全行为，而且在这台机器上三家都真做过。celld 以退出码 3 退出（两个节点分别为 7 次和 14 次）。workerd 以退出码 1 退出（5 次和 8 次）；我们查过的案例都说是租约到期而没能续上。Rivet 的三个引擎一起停过两次（“log shard” 写超时，以及 “singleton coordinator fenced this worker's lease”），并在规模运行中各自重启了 7 到 9 次。最后都在守护进程下恢复了。无论选哪家，都要给守护进程以及独享的磁盘和内存做规划。</p>
 
-<h2 id="resources">Memory and CPU</h2>
-<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig4-resources-load.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig4-resources-load.webp" width="1200" height="960" loading="lazy" decoding="async" alt="Three time-series charts of memory per process group with host load for celld, workerd and Rivet/OpenOrange"></a><figcaption>Figure 5. Memory per process group (solid) and host load (dashed) during the loaded runs. The workerd series also includes an unrelated workerd process.</figcaption></figure>
-<p><strong>Table 11.</strong> Memory and CPU.</p>
+<h2 id="内存与-cpu">内存与 CPU</h2>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig4-resources-load.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig4-resources-load.webp" width="1200" height="960" loading="lazy" decoding="async" alt="三张时序图：celld、workerd 与 Rivet/OpenOrange 各进程组的内存，并叠加主机负载"></a><figcaption>图 5。带载运行期间各进程组的内存（实线）与主机负载（虚线）。workerd 的序列里还混入了一个无关的 workerd 进程。</figcaption></figure>
+<p><strong>表 11。</strong>内存与 CPU。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>System</th><th>process group</th><th>samples n</th><th>RSS median (MB)</th><th>RSS mean ± sd</th><th>RSS p95</th><th>RSS max</th><th>CPU mean % ± sd</th><th>CPU p95 %</th></tr></thead>
+  <thead><tr><th>系统</th><th>进程组</th><th>样本数 n</th><th>RSS 中位数 (MB)</th><th>RSS 均值 ± 标准差</th><th>RSS p95</th><th>RSS 最大值</th><th>CPU 均值 % ± 标准差</th><th>CPU p95 %</th></tr></thead>
   <tbody>
     <tr><td>celld</td><td>bin/celld</td><td class="mono">426</td><td class="mono">1194</td><td>1226 +/- 930</td><td class="mono">2770</td><td class="mono">2845</td><td>79 +/- 137</td><td class="mono">369</td></tr>
     <tr><td>celld</td><td>rustfs server</td><td class="mono">426</td><td class="mono">210</td><td>199 +/- 36</td><td class="mono">235</td><td class="mono">278</td><td>43 +/- 88</td><td class="mono">159</td></tr>
     <tr><td>workerd cluster</td><td>rustfs server</td><td class="mono">774</td><td class="mono">359</td><td>360 +/- 20</td><td class="mono">409</td><td class="mono">449</td><td>11 +/- 23</td><td class="mono">64</td></tr>
-    <tr><td>workerd cluster</td><td>workerd serve (contaminated: also matched an unrelated workerd)</td><td class="mono">774</td><td class="mono">1533</td><td>1488 +/- 340</td><td class="mono">1998</td><td class="mono">2297</td><td>19 +/- 35</td><td class="mono">106</td></tr>
+    <tr><td>workerd cluster</td><td>workerd serve（已污染：还匹配到了一个无关的 workerd）</td><td class="mono">774</td><td class="mono">1533</td><td>1488 +/- 340</td><td class="mono">1998</td><td class="mono">2297</td><td>19 +/- 35</td><td class="mono">106</td></tr>
     <tr><td>Rivet/OpenOrange</td><td>engine-cli-linux-x64-musl/rivet-engine</td><td class="mono">532</td><td class="mono">1254</td><td>1087 +/- 692</td><td class="mono">2154</td><td class="mono">2381</td><td>141 +/- 129</td><td class="mono">345</td></tr>
     <tr><td>Rivet/OpenOrange</td><td>oo-cli/node_modules</td><td class="mono">532</td><td class="mono">2442</td><td>2422 +/- 414</td><td class="mono">3060</td><td class="mono">3250</td><td>81 +/- 93</td><td class="mono">213</td></tr>
     <tr><td>Rivet/OpenOrange</td><td>rustfs server</td><td class="mono">532</td><td class="mono">732</td><td>779 +/- 185</td><td class="mono">1124</td><td class="mono">1155</td><td>50 +/- 60</td><td class="mono">166</td></tr>
   </tbody>
 </table></div>
-<p>Calm-host snapshots after the raw benchmark (3 x 3,000 requests, 50 tenants): workerd nodes 542 MB while serving and 157 MB idle. Rivet engines 161, 209 and 260 MB; OpenOrange node processes 195 + 247 MB and 200 + 338 MB (server plus runner). celld's median was about 0.6 GB per node, with peaks near 1.4 GB per node at its memory cap. Do not use the workerd time series in Table 7: it is contaminated. Earlier per-node measurements for workerd were 0.2 to 0.5 GB.</p>
+<p>原始基准（3 x 3,000 个请求、50 个租户）之后的空闲主机快照：workerd 节点服务时 542 MB，空闲时 157 MB。Rivet 引擎分别为 161、209 和 260 MB；OpenOrange 节点进程为 195 + 247 MB 和 200 + 338 MB（server 加 runner）。celld 的中位数约为每节点 0.6 GB，在内存上限附近峰值接近每节点 1.4 GB。不要使用表 7 里 workerd 的时序：它被污染了。更早对 workerd 的逐节点测量是 0.2 到 0.5 GB。</p>
 
-<h2 id="quality-detail">Quality in detail</h2>
-<p><strong>Table 12.</strong> Pass counts and sample sizes behind Table 1. Session wall time (median, gateway / direct) for Claude was 6.0 / 7.0 s on celld, 6.8 / 5.9 s on workerd, 6.3 / 7.5 s on Rivet / OpenOrange and 6.0 / 6.2 s on Cloudflare. The model dominates that time, not the gateway.</p>
+<h2 id="质量细看">质量细看</h2>
+<p><strong>表 12。</strong>表 1 背后的通过数与样本量。Claude 的会话耗时（中位数，网关 / 直连）：celld 6.0 / 7.0 秒，workerd 6.8 / 5.9 秒，Rivet / OpenOrange 6.3 / 7.5 秒，Cloudflare 6.0 / 6.2 秒。这些时间大头是模型，不是网关。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Suite</th><th>System</th><th>G sessions n</th><th>G pass</th><th>G voids</th></tr></thead>
+  <thead><tr><th>套件</th><th>系统</th><th>G 会话数 n</th><th>G 通过</th><th>G 作废</th></tr></thead>
   <tbody>
     
     
@@ -533,83 +533,83 @@
 </table></div>
 
 
-<h2 id="cloudflare">Cloudflare, live</h2>
-<p>We measured the production gateway from the same machine, over the internet, with 200 requests per test and 2 clients at once. Requests entered at Cloudflare's Ashburn (IAD) edge. The Worker ran in Frankfurt (response header <code>cf-placement: remote-FRA</code>), because of Smart Placement. The gateway can return its own server-side time in a header when asked, so we can split network from gateway.</p>
-<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig6-live-decomposition.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig6-live-decomposition.webp" width="910" height="520" loading="lazy" decoding="async" alt="Stacked bars of server time and the remainder of client time at p50, p95 and p99 for DO read and DO write on Cloudflare"></a><figcaption>Figure 6. Cloudflare: server time and the rest (client minus server). The split at p95 and p99 is approximate because it is computed from percentiles.</figcaption></figure>
-<p><strong>Table 13.</strong> The live Cloudflare gateway, 200 requests per scenario, measured over the internet.</p>
+<h2 id="cloudflare线上">Cloudflare，线上</h2>
+<p>我们从同一台机器经公网测量生产网关，每个测试 200 个请求、2 个并发客户端。请求从 Cloudflare 的 Ashburn（IAD）边缘进入。因为 Smart Placement，Worker 实际跑在法兰克福（响应头 <code>cf-placement: remote-FRA</code>）。这个网关在收到询问时可以在响应头里返回自己的服务端耗时，所以我们能把网络和网关分开。</p>
+<figure class="shot"><a href="/docs-cn/context-mode/benchmarks/selfhost/fig6-live-decomposition.webp"><img src="/docs-cn/context-mode/benchmarks/selfhost/fig6-live-decomposition.webp" width="910" height="520" loading="lazy" decoding="async" alt="堆叠柱状图：Cloudflare 上 DO 读与 DO 写在 p50、p95、p99 的服务端耗时与客户端剩余耗时"></a><figcaption>图 6。Cloudflare：服务端耗时与其余部分（客户端减服务端）。p95 和 p99 的拆分是近似值，因为它由百分位计算而来。</figcaption></figure>
+<p><strong>表 13。</strong>线上 Cloudflare 网关，每个场景 200 个请求，经公网测量。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Scenario</th><th>client p50 / p95 / p99</th><th>server p50 / p95 / p99 (n)</th><th>client − server at p50</th></tr></thead>
+  <thead><tr><th>场景</th><th>客户端 p50 / p95 / p99</th><th>服务端 p50 / p95 / p99 (n)</th><th>p50 处客户端 − 服务端</th></tr></thead>
   <tbody>
-    <tr><td>version</td><td class="mono">112.7 / 146.8 / 207.3</td><td>not reported by this route (0)</td><td>n/a</td></tr>
-    <tr><td>auth401</td><td class="mono">112.3 / 143.8 / 837.5</td><td>not reported by this route (0)</td><td>n/a</td></tr>
+    <tr><td>version</td><td class="mono">112.7 / 146.8 / 207.3</td><td>该路由不上报（0）</td><td>n/a</td></tr>
+    <tr><td>auth401</td><td class="mono">112.3 / 143.8 / 837.5</td><td>该路由不上报（0）</td><td>n/a</td></tr>
     <tr><td>do_read</td><td class="mono">137.4 / 545.3 / 722.5</td><td>23 / 413 / 559 (200)</td><td class="mono">114.4</td></tr>
     <tr><td>do_write</td><td class="mono">200.1 / 671.5 / 903.9</td><td>81 / 533 / 581 (200)</td><td class="mono">119.1</td></tr>
   </tbody>
 </table></div>
-<p>At the median, about 114 to 119 ms of each request is outside the gateway: TLS, the edge, and the hop from Ashburn to Frankfurt. The <code>version</code> route has no storage and sits at 112.7 ms, a good estimate of that floor. Server-side DO time at the median (23 ms read, 81 ms write) is higher than any self-hosted system on a calm host, and the p95 is long (413 to 533 ms). With 200 requests at a low rate we cannot say if that is cold objects, cross-region placement or noise.</p>
-<p><strong>Not measured, on purpose:</strong> throughput, scale, kill, rolling restart, cold start, rollback and resource use. It is production, and we only sent measurement traffic. The live build is newer than the one on the self-hosted three.</p>
+<p>在中位数处，每个请求约有 114 到 119 ms 花在网关之外：TLS、边缘，以及从 Ashburn 到法兰克福的那一跳。<code>version</code> 路由不碰存储，停在 112.7 ms，是对这个底线的很好估计。服务端 DO 耗时的中位数（读 23 ms、写 81 ms）高于空闲主机上任何自托管系统，p95 也偏长（413 到 533 ms）。在 200 个请求、低速率下，我们分不清这是冷对象、跨区域放置还是噪声。</p>
+<p><strong>有意未测：</strong>吞吐、规模、kill、滚动重启、冷启动、回滚和资源占用。那是生产环境，我们只发了测量流量。线上构建也比三个自托管系统上的新。</p>
 
-<h2 id="airgap">Air gap</h2>
-<p>Our rule: all gateway processes run in a Linux network namespace whose only route out leads to an egress proxy. The proxy allows <code>CONNECT</code> only to the two model hosts and logs every request. There is no DNS inside. We verify with a packet capture during real agent traffic. A packet counts as a violation unless it goes to the proxy, replies from a gateway listener, or is ARP. A DNS query counts even if nobody answered it. Cloudflare cannot be air-gapped, so it is out of this test.</p>
-<p><strong>Table 14.</strong> Air gap test: packets seen from each system's network namespace.</p>
+<h2 id="气隙">气隙</h2>
+<p>我们的规则：所有网关进程都跑在一个 Linux 网络命名空间里，唯一的外出路由通向一个 egress 代理。代理只对两个模型主机放行 <code>CONNECT</code>，并记录每个请求。命名空间内没有 DNS。我们用真实智能体流量期间的抓包来验证。凡是去往代理、由网关监听端口应答，或是 ARP 的数据包之外，都算违规。DNS 查询即使无人应答也算。Cloudflare 无法气隙隔离，所以不在这项测试里。</p>
+<p><strong>表 14。</strong>气隙测试：从每个系统的网络命名空间里看到的数据包。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>System</th><th>Capture</th><th>Packets from the namespace</th><th>DNS queries</th><th>Unexpected packets</th><th>New outbound connections</th></tr></thead>
+  <thead><tr><th>系统</th><th>抓包</th><th>命名空间发出的数据包</th><th>DNS 查询</th><th>意外数据包</th><th>新的出站连接</th></tr></thead>
   <tbody>
-    <tr><td>celld</td><td>earlier phase, real agent traffic</td><td>n/a</td><td>0</td><td>0</td><td>83, all to the egress proxy</td></tr>
-    <tr><td>workerd cluster</td><td>earlier phase, real agent traffic</td><td>n/a</td><td>0</td><td>0</td><td>58, all to the egress proxy</td></tr>
-    <tr><td>OpenOrange, before our patch</td><td>13:27 to 13:33 TRT, Claude</td><td>7,227</td><td>48 (unanswered)</td><td>48</td><td>20, all to the egress proxy</td></tr>
-    <tr><td>OpenOrange, after our patch</td><td>13:43 to 13:52 TRT, Claude suite</td><td>9,201</td><td>0</td><td>0</td><td>62, all to the egress proxy</td></tr>
+    <tr><td>celld</td><td>前一阶段，真实智能体流量</td><td>n/a</td><td>0</td><td>0</td><td>83，全部去往 egress 代理</td></tr>
+    <tr><td>workerd 集群</td><td>前一阶段，真实智能体流量</td><td>n/a</td><td>0</td><td>0</td><td>58，全部去往 egress 代理</td></tr>
+    <tr><td>OpenOrange，打补丁前</td><td>13:27 至 13:33 TRT，Claude</td><td>7,227</td><td>48（无人应答）</td><td>48</td><td>20，全部去往 egress 代理</td></tr>
+    <tr><td>OpenOrange，打补丁后</td><td>13:43 至 13:52 TRT，Claude 套件</td><td>9,201</td><td>0</td><td>0</td><td>62，全部去往 egress 代理</td></tr>
   </tbody>
 </table></div>
-<p>All three can be confined. celld and workerd honored the proxy setting out of the box. OpenOrange's worker <code>fetch()</code> uses its own HTTP agent and ignores <code>HTTPS_PROXY</code>, and Node 22 ignores <code>NODE_USE_ENV_PROXY</code>, so it tried DNS for the model host inside the namespace. Nothing left the namespace, but the product was broken. We patched 2 lines in OpenOrange so the worker fetch uses undici's <code>EnvHttpProxyAgent</code> when a proxy is set. After that, the capture showed no DNS and no unexpected packets.</p>
+<p>三家都能被关住。celld 和 workerd 开箱就遵守代理设置。OpenOrange 的 worker <code>fetch()</code> 用自己的 HTTP agent、无视 <code>HTTPS_PROXY</code>，Node 22 又忽略 <code>NODE_USE_ENV_PROXY</code>，于是它在命名空间内对模型主机发起了 DNS 解析。没有任何东西离开命名空间，但功能是坏的。我们在 OpenOrange 里补了 2 行，让设置了代理时 worker fetch 使用 undici 的 <code>EnvHttpProxyAgent</code>。此后抓包再无 DNS，也没有意外数据包。</p>
 
-<h2 id="tradeoffs">Trade-offs, system by system</h2>
-<p><strong>celld.</strong> Best write speed and throughput, the simplest operations (one binary, no errors in the rolling restart, 2.55 s rollback), and a clean air gap with no patch for the proxy. Costs: the highest memory per node of the two V8-based runtimes, nodes that shut themselves down under memory pressure, a small patch for the missing <code>ctx.exports</code>, and maintenance risk. The project had no commits for about six weeks when we tested and does not take pull requests, so an adopter must be ready to own a fork.</p>
-<p><strong>workerd cluster.</strong> Cloudflare's own engine, so the best fidelity, the lowest memory, the fastest cold start and clean restarts. But cluster mode is experimental, and for our write pattern it was not usable because of #8275. Write latency has a long tail because a write is acknowledged only after the bucket holds it. It looks the most attractive once #8275 is fixed.</p>
-<p><strong>Rivet / OpenOrange.</strong> The best crash result (35 s, nothing lost), good scale once supervised, and a clear public production checklist. In exchange: the slowest DO path (3 to 5 times slower than celld), the most processes and memory, two workarounds, and 14.3% errors in a rolling restart for lack of a readiness route. OpenOrange runs Workers on Node.js, not V8 isolates, which removes Workers limits but lowers fidelity. The project was three weeks old when we tested and moves fast. Some of these findings may already be fixed.</p>
-<p><strong>Cloudflare.</strong> No operations and full quality. Every request pays network distance to wherever the Worker is placed (about 115 ms from our machine), server-side tails were long at a low rate, and it cannot meet an air-gap or on-premises requirement.</p>
+<h2 id="逐系统的取舍">逐系统的取舍</h2>
+<p><strong>celld。</strong>写入速度和吞吐最好，运维最简单（一个二进制、滚动重启零错误、2.55 秒回滚），气隙干净、代理无需打补丁。代价：两个基于 V8 的运行时里每节点内存最高；内存压力下节点会自我关停；要为缺失的 <code>ctx.exports</code> 打一个小补丁；还有维护风险。我们测试时项目已约六周没有提交，也不接受 pull request，想用的人得做好自己养一个 fork 的准备。</p>
+<p><strong>workerd 集群。</strong>Cloudflare 自家的引擎，保真度最高、内存最低、冷启动最快、重启干净。但集群模式是实验性的，而且因为 #8275，对我们的写入模式来说它根本没法用。写延迟尾巴很长，因为一笔写入要等 bucket 落盘后才算确认。等 #8275 修好，它看起来会是最有吸引力的那个。</p>
+<p><strong>Rivet / OpenOrange。</strong>崩溃表现最好（35 秒，什么都没丢），挂上守护进程后规模也不错，还有一份清晰的公开生产检查清单。作为交换：DO 路径最慢（比 celld 慢 3 到 5 倍）、进程和内存最多、要两个绕行方案，以及因为没有 readiness 路由而在滚动重启中出现 14.3% 的错误。OpenOrange 在 Node.js 上跑 Workers 而非 V8 isolate，这摆脱了 Workers 的限制但降低了保真度。我们测试时项目才三周大，迭代很快。这里的一些发现可能已经被修掉了。</p>
+<p><strong>Cloudflare。</strong>零运维，质量满分。但每个请求都要为 Worker 所在的位置付网络距离（从我们的机器算约 115 ms），低速率下服务端尾巴偏长，而且它满足不了气隙或本地部署的要求。</p>
 
-<h2 id="limits">Limits of this study</h2>
+<h2 id="这项研究的局限">这项研究的局限</h2>
 <ul>
-  <li><strong>Shared host.</strong> The biggest threat. We log load per step and re-ran latency on a calm window. Scale, resilience and throughput still ran at load 2 to 71.</li>
-  <li><strong>One machine, two nodes.</strong> Nodes and store share one VM and one disk. Real deployments use several machines and a replicated store. Network time between nodes was close to zero.</li>
-  <li><strong>Single trials</strong> for throughput, scale, kill and rolling restart. The ranges show uncertainty inside one trial, not run-to-run change.</li>
-  <li><strong>Quality uses n=2 per task</strong> and one model per suite. Model variance dominates.</li>
-  <li><strong>Tuning is not equal.</strong> We know celld and workerd better from earlier rounds. OpenOrange got a documented, checklist-based pass, but we may still have missed things. Its health check (<code>/__version</code>) is weaker than the readiness routes used for the others.</li>
-  <li><strong>Cloudflare is not like for like:</strong> a newer build, a different network path, a low rate. Server timing comes from our own header, not from Cloudflare.</li>
-  <li><strong>Our own harness.</strong> We publish the data and analysis code so others can find mistakes.</li>
+  <li><strong>共享主机。</strong>最大的威胁。我们逐步记录负载，并在一段空闲窗口上重测了延迟。但规模、韧性和吞吐仍在负载 2 到 71 的情况下运行。</li>
+  <li><strong>一台机器、两个节点。</strong>节点和存储共用一台 VM 和一块磁盘。真实部署会用多台机器和一个带副本的存储。节点间的网络耗时接近零。</li>
+  <li><strong>单项测试只跑一次</strong>：吞吐、规模、kill 和滚动重启都是。区间反映的是单次试验内部的不确定性，不是轮次之间的波动。</li>
+  <li><strong>质量是每任务 n=2</strong>，每套只用一个模型。模型方差占主导。</li>
+  <li><strong>调优并不对等。</strong>前几轮让我们更熟悉 celld 和 workerd。OpenOrange 按文档和检查清单走了一遍，但仍可能漏了东西。它的健康检查（<code>/__version</code>)比其他家用的 readiness 路由弱。</li>
+  <li><strong>Cloudflare 不是同条件对比：</strong>构建更新、网络路径不同、速率更低。服务端计时来自我们自己的响应头，不是 Cloudflare 提供的。</li>
+  <li><strong>测试框架是我们自己写的。</strong>我们公开了数据和分析代码，欢迎别人来找错。</li>
 </ul>
-<h3 id="gaps">What we did not measure</h3>
-<p><strong>Table 15.</strong> What we did not measure.</p>
+<h3 id="我们没有测的">我们没有测的</h3>
+<p><strong>表 15。</strong>未测项。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Not measured</th><th>Systems</th><th>Why</th></tr></thead>
+  <thead><tr><th>未测项</th><th>系统</th><th>原因</th></tr></thead>
   <tbody>
-    <tr><td>Throughput, scale, kill, rolling restart, rollback, cold start, resources</td><td>Cloudflare</td><td>Production service. We sent measurement traffic only and did not deploy or change anything.</td></tr>
-    <tr><td>Rollback time</td><td>Rivet / OpenOrange</td><td>No in-place version swap; we did not build a rollback procedure.</td></tr>
-    <tr><td>Formal cold start</td><td>Rivet / OpenOrange</td><td>Skipped under host overload. We report observed first-request times.</td></tr>
-    <tr><td>1,000-tenant scale on a calm host</td><td>celld, this campaign</td><td>The host was overloaded in that window. An earlier calm-host run is cited.</td></tr>
-    <tr><td>Memory and CPU time series</td><td>workerd, this campaign</td><td>Our sampler also matched an unrelated workerd process. We use a snapshot and earlier figures.</td></tr>
-    <tr><td>Run-to-run variance</td><td>throughput, scale, kill, rolling restart</td><td>One trial each.</td></tr>
-    <tr><td>Several machines, a replicated store</td><td>all self-hosted</td><td>One VM, one single-node store.</td></tr>
+    <tr><td>吞吐、规模、kill、滚动重启、回滚、冷启动、资源</td><td>Cloudflare</td><td>生产服务。我们只发了测量流量，没有部署也没有改动任何东西。</td></tr>
+    <tr><td>回滚耗时</td><td>Rivet / OpenOrange</td><td>没有原位换版本的能力，我们也没有搭建回滚流程。</td></tr>
+    <tr><td>正式的冷启动</td><td>Rivet / OpenOrange</td><td>主机过载时跳过了。我们报告的是观察到的首请求耗时。</td></tr>
+    <tr><td>空闲主机上的 1,000 租户规模</td><td>celld，本轮</td><td>那个窗口主机过载。引用了更早的一次空闲主机运行。</td></tr>
+    <tr><td>内存与 CPU 时序</td><td>workerd，本轮</td><td>我们的采样器还匹配到一个无关的 workerd 进程。改用快照和更早的数据。</td></tr>
+    <tr><td>轮次间方差</td><td>吞吐、规模、kill、滚动重启</td><td>每项只跑了一次。</td></tr>
+    <tr><td>多台机器、带副本的存储</td><td>全部自托管</td><td>只有一台 VM、一个单节点存储。</td></tr>
   </tbody>
 </table></div>
 
-<h2 id="help">Which one should we pick?</h2>
-<p>We build product, not runtimes. The numbers above do not give a clear winner, and we would rather ask than guess. These are open-source projects. To the celld team at Deno, the Cloudflare workerd team, the Rivet team, and anyone else in those communities: which one should we go with for an air-gapped, self-hosted Durable Object runtime, and where are we wrong?</p>
-<p>If you correct anything, we will update this post and credit you.</p>
+<h2 id="我们该选哪个">我们该选哪个？</h2>
+<p>我们做的是产品，不是运行时。上面的数字给不出明确的赢家，与其瞎猜，不如开口问。这些都是开源项目。致 Deno 的 celld 团队、Cloudflare 的 workerd 团队、Rivet 团队，以及这些社区里的每一个人：面向气隙的自托管 Durable Object 运行时，我们该选哪个？我们又错在哪里？</p>
+<p>只要你纠正了任何一条，我们都会更新本文并署上你的名字。</p>
 
-<h2 id="repro">Reproduce it</h2>
-<p>The measurement scripts, the analysis and the raw data are listed here so you can check the numbers. The files below are the ones behind every table and figure.</p>
+<h2 id="复现方法">复现方法</h2>
+<p>测量脚本、分析和原始数据都列在这里，方便你核对数字。下面的文件是每张表和每张图背后的依据。</p>
 <ul>
-  <li><a href="/docs-cn/context-mode/benchmarks/selfhost/data/raw.jsonl.gz">raw.jsonl.gz</a>: every calm-host latency sample (3 runs x 1,000 per system and test).</li>
-  <li>Loaded runs, scale, kill, rolling restart and cold start: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/celld-results.jsonl">celld</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-results.jsonl">workerd</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-results.jsonl">OpenOrange</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/live-results.jsonl">Cloudflare live</a>.</li>
-  <li>Memory and CPU samples every 2 s: <a href="/docs-cn/context-mode/benchmarks/selfhost/data/celld-resources.jsonl">celld</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-resources.jsonl">workerd</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-resources.jsonl">OpenOrange</a>.</li>
-  <li><a href="/docs-cn/context-mode/benchmarks/selfhost/data/quality-sessions.jsonl">quality-sessions.jsonl</a>: one line per agent session (suite, system, arm, task, cost, pass, void, duration). No prompts, no tenant names.</li>
-  <li><a href="/docs-cn/context-mode/benchmarks/selfhost/data/analyze.py.txt">analyze.py</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/tables.md">tables.md</a>, <a href="/docs-cn/context-mode/benchmarks/selfhost/data/stats.json">stats.json</a> and <a href="/docs-cn/context-mode/benchmarks/selfhost/data/machine.txt">machine.txt</a>. The analysis uses numpy and matplotlib with a fixed seed (20261204) and regenerates every table and figure.</li>
+  <li><a href="/docs-cn/context-mode/benchmarks/selfhost/data/raw.jsonl.gz">raw.jsonl.gz</a>：全部空闲主机延迟样本（每个系统和测试 3 轮 x 1,000）。</li>
+  <li>带载运行、规模、kill、滚动重启与冷启动：<a href="/docs-cn/context-mode/benchmarks/selfhost/data/celld-results.jsonl">celld</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-results.jsonl">workerd</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-results.jsonl">OpenOrange</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/live-results.jsonl">Cloudflare 线上</a>。</li>
+  <li>每 2 秒一次的内存与 CPU 采样：<a href="/docs-cn/context-mode/benchmarks/selfhost/data/celld-resources.jsonl">celld</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/workerd-resources.jsonl">workerd</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/orange-resources.jsonl">OpenOrange</a>。</li>
+  <li><a href="/docs-cn/context-mode/benchmarks/selfhost/data/quality-sessions.jsonl">quality-sessions.jsonl</a>：每个智能体会话一行（套件、系统、组别、任务、成本、是否通过、是否作废、时长）。没有提示词，没有租户名。</li>
+  <li><a href="/docs-cn/context-mode/benchmarks/selfhost/data/analyze.py.txt">analyze.py</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/tables.md">tables.md</a>、<a href="/docs-cn/context-mode/benchmarks/selfhost/data/stats.json">stats.json</a> 和 <a href="/docs-cn/context-mode/benchmarks/selfhost/data/machine.txt">machine.txt</a>。分析用 numpy 和 matplotlib，固定种子（20261204），可重新生成每张表和每张图。</li>
 </ul>
-<p>How we ran each system: a restart-always supervisor per process; <code>deploy</code> of the release into the celld fleet; the workerd cluster with its bucket and key file; three Rivet engines, the <code>default</code> pool created through the API, then two OpenOrange nodes. Tests: a raw latency script (1,000 requests per run, 2 clients, 50 warm-up requests discarded), a closed-loop load script behind a health-gated load balancer, a 16-client tenant-creation script, a kill script (SIGKILL one node, then read back every acknowledged write), a rolling-restart script run under load, and a packet-capture classifier for the air-gap test. The agent runs use 7 published tasks with 2 sessions each.</p>
-<p>The OpenOrange patch, in <code>dist/runtime/chunks</code>, adds undici's <code>EnvHttpProxyAgent</code> to the import and picks it as the dispatcher for worker fetch when <code>HTTPS_PROXY</code> is set; otherwise the original dispatcher is used.</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="four-ways-to-self-host-durable-objects">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<p>各系统的运行方式：每个进程挂一个 restart-always 守护进程；把 release <code>deploy</code> 到 celld 机群；workerd 集群连同它的 bucket 和 key 文件；三个 Rivet 引擎，通过 API 创建 <code>default</code> pool，然后是两个 OpenOrange 节点。测试脚本：一个原始延迟脚本（每轮 1,000 个请求、2 个客户端、丢弃 50 个预热请求）、一个挂在按健康门控的负载均衡后面的闭环压测脚本、一个 16 客户端的建租户脚本、一个 kill 脚本（SIGKILL 一个节点，然后回读每条已确认写入）、一个在负载下运行的滚动重启脚本，以及气隙测试用的抓包分类器。智能体运行用 7 个公开任务、各 2 个会话。</p>
+<p>OpenOrange 的补丁位于 <code>dist/runtime/chunks</code>，在 import 里加入 undici 的 <code>EnvHttpProxyAgent</code>，并在设置了 <code>HTTPS_PROXY</code> 时把它选作 worker fetch 的 dispatcher；否则沿用原来的 dispatcher。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="four-ways-to-self-host-durable-objects">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

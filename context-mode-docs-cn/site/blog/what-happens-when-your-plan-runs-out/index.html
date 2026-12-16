@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>What happens when your plan runs out: your agent keeps working</title>
-<meta name="description" content="When your Context Mode requests run out, your agent keeps working as plain Claude Code or Codex. 496 feature and state cells per agent: 0 wrong.">
+<title>套餐用完了会怎样：你的智能体照常干活</title>
+<meta name="description" content="Context Mode 请求用完时，你的智能体会以纯 Claude Code 或 Codex 的方式继续工作。每个智能体 496 个功能与状态单元格：0 个出错。">
 <link rel="canonical" href="https://contextmode.ai/blog/what-happens-when-your-plan-runs-out">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/what-happens-when-your-plan-runs-out.md" title="What happens when your plan runs out: your agent keeps working (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="What happens when your plan runs out: your agent keeps working">
-<meta property="og:description" content="When your Context Mode requests run out, your agent keeps working as plain Claude Code or Codex. 496 feature and state cells per agent: 0 wrong.">
+<meta property="og:title" content="套餐用完了会怎样：你的智能体照常干活">
+<meta property="og:description" content="Context Mode 请求用完时，你的智能体会以纯 Claude Code 或 Codex 的方式继续工作。每个智能体 496 个功能与状态单元格：0 个出错。">
 <meta property="og:url" content="https://contextmode.ai/blog/what-happens-when-your-plan-runs-out">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-what-happens-when-your-plan-runs-out.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-what-happens-when-your-plan-runs-out.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Plans: Your plan runs out. Your agent keeps working.">
+<meta property="og:image:alt" content="套餐：套餐用完，你的智能体照常工作。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-09">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="What happens when your plan runs out: your agent keeps working">
-<meta name="twitter:description" content="When your Context Mode requests run out, your agent keeps working as plain Claude Code or Codex. 496 feature and state cells per agent: 0 wrong.">
+<meta name="twitter:title" content="套餐用完了会怎样：你的智能体照常干活">
+<meta name="twitter:description" content="Context Mode 请求用完时，你的智能体会以纯 Claude Code 或 Codex 的方式继续工作。每个智能体 496 个功能与状态单元格：0 个出错。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-what-happens-when-your-plan-runs-out.png">
-<meta name="twitter:image:alt" content="Plans: Your plan runs out. Your agent keeps working.">
+<meta name="twitter:image:alt" content="套餐：套餐用完，你的智能体照常工作。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/what-happens-when-your-plan-runs-out#article","headline":"What happens when your plan runs out: your agent keeps working","description":"When your Context Mode requests run out, your agent keeps working as plain Claude Code or Codex. 496 feature and state cells per agent: 0 wrong.","url":"https://contextmode.ai/blog/what-happens-when-your-plan-runs-out","mainEntityOfPage":"https://contextmode.ai/blog/what-happens-when-your-plan-runs-out","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-what-happens-when-your-plan-runs-out.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-09"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,114 +209,114 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>What happens when your plan runs out: your agent keeps working</h1>
-<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Plans</span><span>6 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">A quota usually runs out in the middle of a task, and the agent stops with an error. Context Mode does not do that. When your free requests are used up or a Pro plan ends, your agent keeps working as plain Claude Code or Codex. You get a heads-up before, one clear line when it happens, and a one-click way back. A test checks every feature in every account state: 496 cells per agent, 0 wrong.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>套餐用完了会怎样：你的智能体照常干活</h1>
+<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">套餐</span><span>阅读约 6 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">额度往往在任务进行到一半时用完，智能体随之报错停下。Context Mode 不会这么做。免费请求用尽、或 Pro 套餐到期时，你的智能体会以纯 Claude Code 或 Codex 的方式继续工作。事前有一条预告，事发时有一行清楚的说明，恢复只需一次点击。一项测试核查每种账户状态下的每个功能：每个智能体 496 个单元格，0 个出错。</p>
 
-<h2 id="problem">The problem: a quota that breaks your agent mid-task</h2>
-<p>You run a coding agent all day. It is halfway through a refactor, with a tool call in flight. Then a billing check says no, and the request fails.</p>
-<p>Now you have a broken session, a half-done change and an error that has nothing to do with your code. You did not choose to stop. The tool stopped for you.</p>
-<p>We built Context Mode so this never happens. Our billing design starts with one rule:</p>
+<h2 id="问题所在会在任务半途打断智能体的额度">问题所在：会在任务半途打断智能体的额度</h2>
+<p>你一整天都开着编码智能体。它正改到一次重构的一半，还有一个工具调用在路上。这时一道计费检查说了不，请求失败。</p>
+<p>于是你留下一个中断的会话、一处改了一半的变更，和一个与你的代码毫无关系的报错。停下不是你选的，是工具替你停的。</p>
+<p>我们造 Context Mode 就是为了让这事永不发生。计费设计从一条规则出发：</p>
 <ul>
-  <li><strong>No request ever fails because of billing.</strong> Not on a free account, not at quota, not on a declined card, not on a cancelled plan, not when our billing store is down.</li>
+  <li><strong>没有任何请求会因为计费而失败。</strong>免费账户不会、额度用尽不会、卡被拒付不会、套餐已取消不会、计费存储宕机也不会。</li>
 </ul>
-<p>A plan state changes what Context Mode adds to a request. It never decides whether the request reaches the model.</p>
+<p>套餐状态改变的是 Context Mode 往请求里加什么，从不决定请求能否到达模型。</p>
 
-<h2 id="when">When an account pauses</h2>
-<p>Three cases pause an account:</p>
+<h2 id="账户什么时候暂停">账户什么时候暂停</h2>
+<p>有三种情况会暂停账户：</p>
 <ul>
-  <li><strong>Free used up.</strong> Free is 1,000 requests every month. The 1,000th request is the last full one until the next month.</li>
-  <li><strong>A paid plan ended.</strong> You cancelled your plan and the period is over, the card retries ran out, or the plan was refunded.</li>
-  <li><strong>A monthly limit reached.</strong> Pro and Team pause at their limit until the next month, or at a budget you set.</li>
+  <li><strong>免费额度用完。</strong>免费档每月 1,000 次请求。第 1,000 次是下个月到来之前最后一次完整请求。</li>
+  <li><strong>付费套餐到期。</strong>你取消了套餐且周期已结束、卡的重试扣款次数用完，或套餐已退款。</li>
+  <li><strong>达到月度上限。</strong>Pro 和 Team 会在触及上限时暂停到下个月，或在你自己设定的预算处暂停。</li>
 </ul>
-<p>A payment problem never cuts service on its own. If a card fails, your plan keeps running while Stripe retries. The account pauses only after the retries run out. If you cancel at period end, everything runs until that period ends.</p>
+<p>付款问题从不会单独切断服务。卡扣款失败时，Stripe 重试期间你的套餐照常运行，只有重试次数用完后账户才会暂停。如果你在周期结束时取消，一切会运行到该周期结束为止。</p>
 
-<h2 id="paused">What "paused" means for your agent</h2>
-<p>A paused request goes to the model the way plain Claude Code or Codex would send it. Context Mode makes one change, and it makes it so the model does not get confused.</p>
-<p>On earlier full turns, Context Mode rewrote some tool calls in your history and added notice lines. If we sent that history on as it was, the model would see calls to tools it no longer has. So before a paused request goes out, Context Mode puts the history back the way the model wrote it. After that, nothing is cut, folded, recalled or checked.</p>
-<p>The reply comes back as the provider sent it, plus the paused notice line. During silences over 5 seconds, Context Mode sends small keep-alive events, so your client does not time out.</p>
-<p>We did not build a new path for this. Paused mode reuses the path we already run for request bodies over 12&nbsp;MiB, with every switch off except the notice.</p>
+<h2 id="暂停对你的智能体意味着什么">“暂停”对你的智能体意味着什么</h2>
+<p>暂停状态下的请求，会按纯 Claude Code 或 Codex 的发送方式原样送往模型。Context Mode 只做一处改动，而做这一处是为了让模型不至于困惑。</p>
+<p>在之前那些完整轮次里，Context Mode 改写过你历史中的一些工具调用，还加过提示行。如果把这份历史照原样继续发下去，模型会看到对它已不再拥有的工具的调用。所以在暂停请求发出之前，Context Mode 会把历史恢复成模型当初写下的样子。此后，不再有任何裁剪、折叠、召回或检查。</p>
+<p>回复按提供方发来的原样返回，外加一行暂停提示。在超过 5 秒的静默期间，Context Mode 会发送小的 keep-alive 事件，免得你的客户端超时。</p>
+<p>我们没有为此新建一条路径。暂停模式复用我们早已为超过 12&nbsp;MiB 的请求体运行的路径，除了提示之外所有开关全关。</p>
 
-<h2 id="bugs">Two bugs we found and fixed first</h2>
-<p>Moving a live session from full to paused found two problems. Both are fixed and covered by tests.</p>
+<h2 id="我们先发现并修掉的两个-bug">我们先发现并修掉的两个 bug</h2>
+<p>把一条在线会话从完整状态切到暂停状态，暴露出两个问题。两者都已修复，并有测试覆盖。</p>
 <ul>
-  <li><strong>A session that crossed into paused could die on its next tool result.</strong> Claude Code can store one assistant message with two thinking blocks and a tool call. Sent as it was, the provider refused it with an HTTP 400. We measured this on claude-haiku-4-5 and claude-sonnet-4-5. The paused path now merges that message the same way the full path does.</li>
-  <li><strong>Codex requests changed shape on the way through.</strong> Our internal round trip moved a developer message and added fields the client never sent. A paused Codex turn now sends the client's own request text. It changes only the assistant items Context Mode wrote earlier. If nothing changed, the request is the client's, byte for byte.</li>
+  <li><strong>跨入暂停状态的会话，可能在下一个工具结果处崩溃。</strong>Claude Code 可能存下一条带两个思考块和一个工具调用的助手消息。照原样发送时，提供方会以 HTTP 400 拒收。我们在 claude-haiku-4-5 和 claude-sonnet-4-5 上实测过这一点。暂停路径现在会按完整路径同样的方式合并这条消息。</li>
+  <li><strong>Codex 请求在途中变了形状。</strong>我们的内部往返挪动了一条 developer 消息，还加了客户端从未发送的字段。暂停状态下的 Codex 轮次现在发送客户端自己的请求文本，只改动 Context Mode 早先写下的 assistant 条目。若什么都没改过，请求与客户端发出的逐字节一致。</li>
 </ul>
-<p>Errors follow the same rule. If your context is too big, the provider's "prompt is too long" reaches your client exactly as plain Claude Code would see it.</p>
+<p>报错遵循同一条规则。如果你的上下文太大，提供方的 “prompt is too long” 会原样到达你的客户端，与纯 Claude Code 看到的分毫不差。</p>
 
-<h2 id="features">Which features stop: all of them</h2>
-<p>When an account pauses, everything Context Mode adds stops: Context Saving, Code Mode, tool-schema trimming, Active Context, Recall, Memory, Skills, Search, Session resume, Protect and Instructions.</p>
-<p>Instructions surprises people, but it is text we add to the request, and a paused request gets nothing added.</p>
-<p>Protect was the hard call. Our first draft kept its core rules on after the pause. We changed that. If Protect kept running after Free, some people would sign up only for Protect, and Free would never end for them.</p>
-<p>We think this is the fair line:</p>
+<h2 id="哪些功能会停全部">哪些功能会停：全部</h2>
+<p>账户暂停时，Context Mode 附加的一切都会停下：上下文节省、代码模式、工具 schema 裁剪、活动上下文、召回、记忆、技能、搜索、会话续接、保护和指令。</p>
+<p>指令最让人意外，但它也是我们加进请求的文字，而暂停请求什么都不加。</p>
+<p>保护是最难的决定。初稿曾让它的核心规则在暂停后继续生效，后来我们改掉了。如果保护在 Free 之后照常运行，会有人只为保护而来，Free 对他们就永远没有尽头。</p>
+<p>我们认为这才是公平的界线：</p>
 <ul>
-  <li>While you pay, you get every feature.</li>
-  <li>When you stop, you get your agent exactly as it was before you installed us.</li>
-  <li>We do not keep a feature as bait, and we do not break your agent to push you to pay.</li>
+  <li>付费期间，你享有全部功能。</li>
+  <li>停下之后，你的智能体回到安装我们之前的原样。</li>
+  <li>我们不拿功能当诱饵，也不会靠弄坏你的智能体来逼你付费。</li>
 </ul>
 
-<h2 id="keeps">What keeps working while paused</h2>
-<p>Some things are not features, so they never stop:</p>
+<h2 id="暂停期间仍在工作的东西">暂停期间仍在工作的东西</h2>
+<p>有些东西不算功能，所以从不停下：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Thing</th><th>While paused</th></tr></thead>
+  <thead><tr><th>事项</th><th>暂停期间</th></tr></thead>
   <tbody>
-    <tr><td>Your past data</td><td>Console reads of sessions, savings, memory and analytics stay open. Changes to paid settings (Skills, Protect rules, reply style) answer HTTP 402 with a one-line message.</td></tr>
-    <tr><td>Deleting your data</td><td>Allowed in every state. It is a right, not a feature.</td></tr>
-    <tr><td>Your account</td><td>Billing, sign-in, devices and <code>npx @context-mode/cli disconnect</code> always work.</td></tr>
-    <tr><td>The local guard</td><td>Answers "allow" and never blocks your own programs.</td></tr>
+    <tr><td>你的历史数据</td><td>控制台对会话、节省、记忆与分析数据的读取保持开放。对付费设置（技能、保护规则、回复风格）的更改会以一行消息返回 HTTP 402。</td></tr>
+    <tr><td>删除你的数据</td><td>任何状态下都允许。这是权利，不是功能。</td></tr>
+    <tr><td>你的账户</td><td>计费、登录、设备管理与 <code>npx @context-mode/cli disconnect</code> 始终可用。</td></tr>
+    <tr><td>本地守卫</td><td>总是回答 “allow”，从不拦你自己的程序。</td></tr>
   </tbody>
 </table></div>
 
-<h2 id="told">How you are told</h2>
-<p>No surprise stop. You get a heads-up before the pause and a plain line when it starts.</p>
-<p>At 80% and 95% of the free requests, your terminal shows one line per session:</p>
+<h2 id="你会如何被告知">你会如何被告知</h2>
+<p>不会有突然的停止。暂停之前有预告，开始时有一行平实的说明。</p>
+<p>免费请求用到 80% 和 95% 时，你的终端每个会话显示一行：</p>
 <pre><code>Heads-up: 800 of your 1,000 free requests are used (80%). At 1,000 Context Mode pauses
 and your agent runs as plain Claude Code. Pro in one click: https://console.contextmode.ai/app/billing?upgrade=1</code></pre>
-<p>When the pause starts, the line says what happened and what stopped:</p>
+<p>暂停开始时，这一行会说明发生了什么、停了什么：</p>
 <pre><code>Context Mode is paused: your 1,000 free requests are used, so your agent now runs as plain
 Claude Code, without savings, memory, skills, reply style or Protect. Move to Pro in one click
 to turn them back on: https://console.contextmode.ai/app/billing?upgrade=1
 (or remove Context Mode with: npx @context-mode/cli disconnect)</code></pre>
 <ul>
-  <li>The paused line shows on the first reply of every session.</li>
-  <li>After that, it shows again after every 10 requests or 15 minutes of activity, whichever comes first. A line that shows once is a line people miss.</li>
-  <li>Email follows the same steps: at 80%, 90% and 95% of the free requests, and one when they are used up.</li>
+  <li>暂停提示行显示在每个会话的第一次回复上。</li>
+  <li>此后，每 10 次请求或每 15 分钟活动（以先到者为准）再显示一次。只出现一次的行，人们会错过。</li>
+  <li>邮件遵循同样的节点：免费请求用到 80%、90% 和 95% 时各一封，用完时再一封。</li>
 </ul>
 
-<h2 id="back">Turning it back on</h2>
-<p>The link in every notice opens the billing page. On a Free account it goes straight to Stripe Checkout, after sign-in if needed. That is the one click.</p>
-<p>You do not need to restart your agent. The next request after the payment runs full again, and its reply says: "Context Mode is back on: savings, memory and skills work again." You can move up in the middle of a session.</p>
-<p>An ended Pro plan does not reopen the Free requests. It stays paused until you buy again.</p>
+<h2 id="重新打开">重新打开</h2>
+<p>每条通知里的链接都会打开计费页面。免费档会直达 Stripe Checkout，需要时先登录。这就是那一次点击。</p>
+<p>你不必重启智能体。付款后的下一个请求就恢复完整功能，回复里会说：“Context Mode 已重新开启：节省、记忆和技能恢复工作。”你可以在会话中途升级。</p>
+<p>已到期的 Pro 套餐不会重新获得免费请求额度，会保持暂停，直到你再次购买。</p>
 
-<h2 id="proof">How we know each case is right</h2>
-<p>"Does feature X still run after Pro is cancelled?" used to need someone to read the code. Now one registry file answers it. It lists 16 account states and 31 features, and a test fails if the code adds a feature the registry does not list.</p>
-<p>A second test checks every feature in every state with real request bodies through the built gateway. The run on October 9, 2026:</p>
+<h2 id="我们如何确认每种情况都正确">我们如何确认每种情况都正确</h2>
+<p>“Pro 取消之后功能 X 还运行吗？”过去得有人去读代码才能回答。现在一份注册表文件就能回答。它列出 16 种账户状态和 31 个功能，只要代码添加了注册表未列出的功能，测试就会失败。</p>
+<p>另一项测试用真实请求体穿过构建好的网关，核查每种状态下的每个功能。2026 年 10 月 9 日那次运行：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Agent</th><th>Cells</th><th>Ran as expected</th><th>Off as expected</th><th>Not this agent</th><th>Wrong</th></tr></thead>
+  <thead><tr><th>智能体</th><th>单元格</th><th>按预期运行</th><th>按预期关闭</th><th>不属于该智能体</th><th>出错</th></tr></thead>
   <tbody>
     <tr><td>Claude Code</td><td class="mono">496</td><td class="mono">295</td><td class="mono">201</td><td class="mono">0</td><td class="mono">0</td></tr>
     <tr><td>Codex</td><td class="mono">496</td><td class="mono">286</td><td class="mono">194</td><td class="mono">16</td><td class="mono">0</td></tr>
   </tbody>
 </table></div>
-<p>The 16 "not this agent" cells are Active Context, which was not part of the Codex test run then.</p>
-<p>What this does not show yet:</p>
+<p>那 16 个“不属于该智能体”的单元格是活动上下文，它当时不在 Codex 的测试运行范围内。</p>
+<p>这次运行还没展示的：</p>
 <ul>
-  <li>This run uses recorded request bodies, not live clients. A live check on production covers a sample of cells and is not part of this report.</li>
-  <li>We have no numbers yet on how many paused users come back, or how long they stay paused.</li>
+  <li>这次运行用的是录制下来的请求体，不是实时客户端。生产环境上的实时核查只覆盖一部分单元格样本，不在本报告之列。</li>
+  <li>暂停用户有多少会回来、会暂停多久，我们还没有数字。</li>
 </ul>
 
-<h2 id="try">How to try it</h2>
+<h2 id="如何试用">如何试用</h2>
 <pre><code>npx @context-mode/cli</code></pre>
-<p>It signs you in and connects Claude Code and Codex. Free is 1,000 requests with every feature and no card. Your own Anthropic or OpenAI account pays for the model. When the requests run out, your agent keeps working.</p>
+<p>它会帮你登录，并接好 Claude Code 和 Codex。免费档是 1,000 次请求，全功能、无需信用卡。模型费用由你自己的 Anthropic 或 OpenAI 账户承担。请求用完时，你的智能体照常工作。</p>
 <ul>
-  <li><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a>: install and connect in one command.</li>
-  <li><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a>: what Free, Pro and Team include, and what happens at each limit.</li>
-  <li><a href="/docs-cn/context-mode/pricing">Pricing</a>: Free, Pro, Team and Enterprise.</li>
-  <li><a href="/docs-cn/context-mode/docs/protect">Protect</a>: the rules layer that runs while your plan is active.</li>
+  <li><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>：一条命令完成安装并接入。</li>
+  <li><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a>：Free、Pro 和 Team 各包含什么，触及每个限额时会发生什么。</li>
+  <li><a href="/docs-cn/context-mode/pricing">定价</a>：Free、Pro、Team 和 Enterprise。</li>
+  <li><a href="/docs-cn/context-mode/docs/protect">保护</a>：在你的套餐有效期间运行的那层规则。</li>
 </ul>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="what-happens-when-your-plan-runs-out">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="what-happens-when-your-plan-runs-out">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

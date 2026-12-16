@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>How we prove Context Mode does not break your coding agent</title>
-<meta name="description" content="We test Context Mode with the real agent clients: 21 of 21 scenarios pass on each, and 496 plan-state cells per agent show 0 failures.">
+<title>我们如何证明 Context Mode 不会弄坏你的编码智能体 — Context Mode</title>
+<meta name="description" content="我们用真实的智能体客户端测试 Context Mode：两侧都是 21 个场景全过，每个智能体 496 个套餐状态格子 0 失败。">
 <link rel="canonical" href="https://contextmode.ai/blog/how-we-test-a-gateway-for-two-coding-agents">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/how-we-test-a-gateway-for-two-coding-agents.md" title="How we prove Context Mode does not break your coding agent (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="How we prove Context Mode does not break your coding agent">
-<meta property="og:description" content="We test Context Mode with the real agent clients: 21 of 21 scenarios pass on each, and 496 plan-state cells per agent show 0 failures.">
+<meta property="og:title" content="我们如何证明 Context Mode 不会弄坏你的编码智能体 — Context Mode">
+<meta property="og:description" content="我们用真实的智能体客户端测试 Context Mode：两侧都是 21 个场景全过，每个智能体 496 个套餐状态格子 0 失败。">
 <meta property="og:url" content="https://contextmode.ai/blog/how-we-test-a-gateway-for-two-coding-agents">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-how-we-test-a-gateway-for-two-coding-agents.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-how-we-test-a-gateway-for-two-coding-agents.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Engineering · Testing: Two real agent clients, every plan state. Zero failures.">
+<meta property="og:image:alt" content="工程与测试：两个真实智能体客户端，每一种套餐状态，零失败。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-09">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="How we prove Context Mode does not break your coding agent">
-<meta name="twitter:description" content="We test Context Mode with the real agent clients: 21 of 21 scenarios pass on each, and 496 plan-state cells per agent show 0 failures.">
+<meta name="twitter:title" content="我们如何证明 Context Mode 不会弄坏你的编码智能体 — Context Mode">
+<meta name="twitter:description" content="我们用真实的智能体客户端测试 Context Mode：两侧都是 21 个场景全过，每个智能体 496 个套餐状态格子 0 失败。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-how-we-test-a-gateway-for-two-coding-agents.png">
-<meta name="twitter:image:alt" content="Engineering · Testing: Two real agent clients, every plan state. Zero failures.">
+<meta name="twitter:image:alt" content="工程与测试：两个真实智能体客户端，每一种套餐状态，零失败。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/how-we-test-a-gateway-for-two-coding-agents#article","headline":"How we prove Context Mode does not break your coding agent","description":"We test Context Mode with the real agent clients: 21 of 21 scenarios pass on each, and 496 plan-state cells per agent show 0 failures.","url":"https://contextmode.ai/blog/how-we-test-a-gateway-for-two-coding-agents","mainEntityOfPage":"https://contextmode.ai/blog/how-we-test-a-gateway-for-two-coding-agents","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-how-we-test-a-gateway-for-two-coding-agents.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-09"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,118 +209,118 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>How we prove Context Mode does not break your coding agent</h1>
-<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Engineering</span><span>6 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">If you put anything between your coding agent and the model, you need to know it will not break a turn, turn off a feature you pay for, or fail when a new model ships. We test Context Mode with the real Claude Code and Codex clients, read the result from each client's own files, and check 31 features in 16 account states for each agent. Here is how it works and what it found.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>我们如何证明 Context Mode 不会弄坏你的编码智能体</h1>
+<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">工程</span><span>阅读约 6 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">只要在你的编码智能体与模型之间放了任何东西，你就得确信它不会弄坏一轮对话、不会关掉你付了钱的功能、也不会在新模型发布时掉链子。我们用真实的 Claude Code 与 Codex 客户端测试 Context Mode，从每个客户端自己的文件里读取结果，并为每个智能体检查 16 种账户状态下的 31 项功能。下面是它如何运作，以及它找到了什么。</p>
 
-<h2 id="problem">The problem: a layer you cannot see into</h2>
-<p>You run a coding agent all day. You add a tool in front of the model to save tokens, add memory or block risky commands. Now you have new worries:</p>
+<h2 id="问题所在一层你看不透的东西">问题所在：一层你看不透的东西</h2>
+<p>你整天开着编码智能体，又在模型前面加了一层工具，为的是省 token、加记忆或拦下危险命令。新的担心也随之而来：</p>
 <ul>
-  <li>Will it break a turn that worked yesterday?</li>
-  <li>Will it work the same for Claude Code and for Codex?</li>
-  <li>If my free requests run out, or my card fails, does my agent stop?</li>
-  <li>When a new model ships, who checks that it still works?</li>
+  <li>它会不会弄坏昨天还好好的那一轮对话？</li>
+  <li>它对 Claude Code 和对 Codex 的表现是否一致？</li>
+  <li>免费请求用完，或者卡被拒付，我的智能体会停吗？</li>
+  <li>新模型发布时，谁来确认一切照旧？</li>
 </ul>
-<p>These worries are fair. Claude Code speaks the Anthropic Messages API. Codex speaks the OpenAI Responses API. The tools have different names, reasoning comes back in different blocks, and the two clients write different session files. A change that is correct for one client can break the other.</p>
+<p>这些担心都合理。Claude Code 说的是 Anthropic Messages API，Codex 说的是 OpenAI Responses API。工具名字不同，推理内容回传的分块不同，两个客户端写的会话文件也不同。对一个客户端正确的改动，可能弄坏另一个。</p>
 
-<h2 id="short">The short version</h2>
+<h2 id="简短版本">简短版本</h2>
 <ul>
-  <li>21 test scenarios run on both real clients. On 2026-10-08, Claude Code passed 21 of 21 and Codex passed 21 of 21.</li>
-  <li>An entitlement matrix checks 31 features × 16 account states × 2 agents: 496 cells per agent, 0 failures.</li>
-  <li>When your free requests run out, nothing breaks. Requests go straight to the model, unchanged.</li>
-  <li>A payment problem never reduces service. Pro stays on while Stripe retries a declined payment.</li>
-  <li>The tests found a high-severity Protect problem, and we fixed it.</li>
+  <li>21 个测试场景在两个真实客户端上运行。2026-10-08，Claude Code 21 里过 21，Codex 也是 21 里过 21。</li>
+  <li>权益矩阵检查 31 项功能 × 16 种账户状态 × 2 个智能体：每个智能体 496 个格子，0 失败。</li>
+  <li>免费请求用完时，什么都不坏。请求原封不动直达模型。</li>
+  <li>付款问题从不降低服务。Stripe 重试被拒付款期间，Pro 照常开启。</li>
+  <li>测试抓到一个高危的 Protect 问题，我们已经修好。</li>
 </ul>
 
-<h2 id="real-clients">We test the real clients, not a mock</h2>
-<p>The test harness drives the real <code>claude -p</code> and <code>codex exec</code>. Each client gets one small adapter. The adapter does three jobs:</p>
+<h2 id="我们测真实的客户端不测假模型">我们测真实的客户端，不测假模型</h2>
+<p>测试套件驱动的是真实的 <code>claude -p</code> 和 <code>codex exec</code>。每个客户端配一个小适配器，适配器做三件事：</p>
 <ol>
-  <li><strong>It gives each session a clean start.</strong> A fresh config folder for every Claude Code and every Codex session, so one test cannot leak into the next. For a ChatGPT login, the adapter links the login file instead of copying it, so a test never signs your real login out.</li>
-  <li><strong>It maps tool names to plain kinds.</strong> <code>Bash</code> and <code>exec_command</code> are both "shell". <code>Edit</code> and <code>apply_patch</code> are both "write". A scenario asks "was there a shell call?" and does not care which client made it.</li>
-  <li><strong>It reads the client's own record.</strong> For Claude Code, that is its session transcript, sub-agents included. For Codex, it is the rollout file.</li>
+  <li><strong>给每条会话一个干净的起点。</strong>每个 Claude Code 会话、每个 Codex 会话都配一个全新的配置文件夹，一个测试漏不进下一个。ChatGPT 登录用的是链接登录文件而非复制，测试绝不会把你的真实登录挤出下线。</li>
+  <li><strong>把工具名映射成朴素的类别。</strong><code>Bash</code> 和 <code>exec_command</code> 都算“shell”，<code>Edit</code> 和 <code>apply_patch</code> 都算“写”。场景只问“有没有一次 shell 调用”，不关心是哪个客户端发的。</li>
+  <li><strong>读客户端自己的记录。</strong>对 Claude Code 是它的会话转录（含子智能体），对 Codex 是 rollout 文件。</li>
 </ol>
-<p>Each scenario is written once and runs for every agent. If an agent cannot do a scenario, the matrix shows a red cell. It never hides a row.</p>
+<p>每个场景只写一次，对所有智能体通用。某个智能体做不了某个场景，矩阵里就是一格红色，从不藏行。</p>
 
-<h2 id="evidence">We do not trust what the model says</h2>
-<p>Every scenario checks two witnesses:</p>
+<h2 id="我们不信模型说的话">我们不信模型说的话</h2>
+<p>每个场景核对两名证人：</p>
 <ul>
-  <li><strong>The client side:</strong> the transcript, or a file the agent wrote to disk.</li>
-  <li><strong>The gateway side:</strong> the status, stream and timing of each request, and the account's usage records.</li>
+  <li><strong>客户端一侧：</strong>转录文件，或智能体写到磁盘上的某个文件。</li>
+  <li><strong>网关一侧：</strong>每条请求的状态、流与计时，以及账户的用量记录。</li>
 </ul>
-<p>The model's reply text is never the proof. The tests use random values the model cannot guess. One scenario writes a random value into <code>in.txt</code> and asks the agent to copy it into <code>out.txt</code> with <code>-OK</code> added. The test then reads <code>out.txt</code> from disk.</p>
-<p>Another asks a counting question whose answer is 191, then runs a second turn. That second turn matters: a bug with signed reasoning blocks shows up one turn late, so a one-turn test would miss it.</p>
-<p>The 21 scenarios cover plain turns, tool calls, compaction, sub-agents, <a href="/docs-cn/context-mode/memory">Memory</a>, <a href="/docs-cn/context-mode/recall">Recall</a>, <a href="/docs-cn/context-mode/skills">Skills</a>, <a href="/docs-cn/context-mode/protect">Protect</a> and CLI setup. The 2026-10-08 run used 74 Claude Code turns and 49 Codex turns.</p>
-<p>The matrix also shows fixes as they land. One scenario, <code>upstream-error</code>, stayed red until the fix that cleans up error bodies from the provider went live. Its newest Codex result, from 20:51 UTC, passes 6 of 6 checks.</p>
+<p>模型的回答文本从来不算证据。测试用的是模型猜不到的随机值。一个场景把随机值写进 <code>in.txt</code>，让智能体复制到 <code>out.txt</code> 并加上 <code>-OK</code>，然后测试直接从磁盘读 <code>out.txt</code>。</p>
+<p>另一个场景问一道答案是 191 的计数题，然后再跑一轮。第二轮很关键：带符号推理分块的 bug 晚一轮才发作，只测一轮就会漏掉。</p>
+<p>21 个场景覆盖普通轮次、工具调用、压缩、子智能体、<a href="/docs-cn/context-mode/memory">记忆</a>、<a href="/docs-cn/context-mode/recall">召回</a>、<a href="/docs-cn/context-mode/skills">技能</a>、<a href="/docs-cn/context-mode/protect">保护</a>与 CLI 配置。2026-10-08 那次运行用了 74 个 Claude Code 轮次和 49 个 Codex 轮次。</p>
+<p>矩阵也随修复落地而更新。有个场景叫 <code>upstream-error</code>，一直红到清理提供方错误正文的修复上线为止。它最新的 Codex 结果来自 20:51 UTC，6 项检查全过。</p>
 
-<h2 id="plans">Your plan state never breaks your agent</h2>
-<p>A product with plans has a second risk: a feature that is on when it should be off, or off when you paid for it. So we test every feature in every account state, for both agents.</p>
+<h2 id="套餐状态永远不会弄坏你的智能体">套餐状态永远不会弄坏你的智能体</h2>
+<p>有套餐的产品还有第二种风险：功能在该关的时候开着，或者在你付了钱的时候关着。所以我们为两个智能体，在每一种账户状态下测试每一项功能。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Account state</th><th>What must happen</th></tr></thead>
+  <thead><tr><th>账户状态</th><th>必须发生什么</th></tr></thead>
   <tbody>
-    <tr><td>Pro</td><td>Every feature on</td></tr>
-    <tr><td>Free with requests left (including at 80% and 95%)</td><td>Every feature on</td></tr>
-    <tr><td>Free, requests used up</td><td>Features off; requests go straight to the model, unchanged</td></tr>
-    <tr><td>Pro, card declined, Stripe still retrying</td><td>Every feature stays on</td></tr>
-    <tr><td>Cancelled, refunded, disputed, team member</td><td>Each has its own expected result, written down in the matrix</td></tr>
+    <tr><td>Pro</td><td>每项功能都开启</td></tr>
+    <tr><td>免费档，还有剩余请求（含 80% 与 95% 时点）</td><td>每项功能都开启</td></tr>
+    <tr><td>免费档，请求已用尽</td><td>功能关闭；请求原封不动直达模型</td></tr>
+    <tr><td>Pro，卡被拒付，Stripe 仍在重试</td><td>每项功能保持开启</td></tr>
+    <tr><td>已取消、已退款、有争议、团队成员</td><td>各有各的预期结果，写明在矩阵里</td></tr>
   </tbody>
 </table></div>
-<p>Each state is set up the way production reaches it: with the same plan updates Stripe sends and the same request counts real traffic sends.</p>
-<p>In a used-up state, the test checks that the request the gateway forwards is byte for byte the request your agent sent, and that the reply is the provider's reply plus one short notice. Running out of free requests never breaks your agent.</p>
+<p>每种状态都按生产环境的方式构造：用 Stripe 发来的同一类套餐更新，用真实流量会发出的同样的请求计数。</p>
+<p>在用尽状态下，测试会核对：网关转发的请求与你的智能体发出的请求逐字节一致，回复是提供方的回复外加一条简短提示。免费请求用尽绝不会弄坏你的智能体。</p>
 
-<h3 id="matrix-results">Results from 2026-10-09</h3>
+<h3 id="2026-10-09-的结果">2026-10-09 的结果</h3>
 <div class="tablewrap"><table>
-  <thead><tr><th>Agent</th><th>Cells</th><th>Pass</th><th>Correctly off</th><th>Fail</th><th>Not applicable</th></tr></thead>
+  <thead><tr><th>智能体</th><th>格子</th><th>通过</th><th>正确关闭</th><th>失败</th><th>不适用</th></tr></thead>
   <tbody>
     <tr><td>Claude Code</td><td class="mono">496</td><td class="mono">295</td><td class="mono">201</td><td class="mono">0</td><td class="mono">0</td></tr>
     <tr><td>Codex</td><td class="mono">496</td><td class="mono">286</td><td class="mono">194</td><td class="mono">0</td><td class="mono">16</td></tr>
   </tbody>
 </table></div>
-<p>The 16 "not applicable" cells are one feature, <a href="/docs-cn/context-mode/active-context">Active Context</a>, which was not part of the Codex test run then. This fast layer runs against the shipped gateway code with a fake model, so it spends nothing. It checked all 496 cells per agent in 22 seconds, and it runs inside our normal test suite.</p>
-<p>A second, live layer samples cells through the real clients on the production gateway. We have not published a live-layer report yet. We will when one exists.</p>
+<p>16 个“不适用”格子来自同一项功能——<a href="/docs-cn/context-mode/active-context">活动上下文</a>，它当时还没进入 Codex 的测试运行。这个快速层对着已发布的网关代码配一个假模型来跑，不花一分钱：22 秒内核完每个智能体的全部 496 个格子，而且就跑在我们常规的测试套件里。</p>
+<p>第二层是线上层，经真实客户端在生产网关上抽样这些格子。线上层的报告尚未发布，有了就会发。</p>
 
-<h2 id="new-features">A new feature cannot skip the check</h2>
-<p>The matrix is only useful if it is complete. One test scans the shipped code for anything a feature leaves behind: a timing mark, a usage counter, a route, a file the CLI writes. If no one has declared which account states get that feature, the test fails with one fixed message:</p>
+<h2 id="新功能绕不过检查">新功能绕不过检查</h2>
+<p>矩阵只有在完整时才有用。有一个测试会扫描已发布的代码，找功能留下的任何痕迹：一个计时标记、一个用量计数器、一条路由、CLI 写的一个文件。只要没人声明过哪些账户状态能拿到这个功能，测试就会以一句固定的话失败：</p>
 <pre><code>declare its entitlement in src/billing/feature-registry.ts</code></pre>
-<p>So no feature ships until someone writes down who gets it.</p>
+<p>于是没有人写下谁能用它，功能就上不了线。</p>
 
-<h2 id="found">What the tests found</h2>
-<p><a href="/docs-cn/context-mode/protect">Protect</a> checks each tool call your agent makes and blocks risky ones. Its test suite has an API layer, a 72-case matrix and live turns through both clients.</p>
-<p>On 2026-10-08 it found a high-severity problem. Any credential could switch off a Protect rule. A device key lives in the client config on your disk, where the agent itself can read it. In the live run, a key turned off the rule "Delete the root or home folder", and <code>rm -rf ~</code> then ran in the test.</p>
-<p>Now, a change that loosens a rule needs a signed-in person. The agent cannot do it with a key it found on disk. The recorded runs used 28 Claude Code turns and 26 Codex turns.</p>
+<h2 id="测试找到了什么">测试找到了什么</h2>
+<p><a href="/docs-cn/context-mode/protect">Protect</a> 会检查你智能体的每条工具调用并拦下危险的那些。它的测试套件有一层 API、一个 72 用例矩阵，以及穿过两个客户端的线上轮次。</p>
+<p>2026-10-08 它抓到一个高危问题：任何一种凭据都能关掉一条 Protect 规则。设备密钥就躺在磁盘上的客户端配置里，智能体自己读得到。线上运行里，一个密钥关掉了“删除根目录或家目录”这条规则，随后 <code>rm -rf ~</code> 在测试里真的跑了。</p>
+<p>现在，放宽规则的改动必须由一个登录的人来做，智能体拿着磁盘上捡到的密钥办不到。录得的运行用了 28 个 Claude Code 轮次和 26 个 Codex 轮次。</p>
 
-<h2 id="speed">We test speed with the same care</h2>
-<p>For the latest rebuild of the request path, unit tests were not enough. We ran two copies of the gateway side by side, old code and new, and sent each request to both at the same moment, across 203 test accounts. The analysis uses 10,000 resamples and 95% intervals.</p>
-<p>First we ran the same code on both sides. The first try showed one side 2 to 3 times slower than production, because the test driver started conversations production never starts. We fixed the driver before we trusted any result.</p>
-<figure class="bl-fig" aria-label="Gateway time before the model call, p90: 1,138 ms before, 905 ms after">
+<h2 id="测速度我们也用同样的认真劲">测速度我们也用同样的认真劲</h2>
+<p>最近一次请求路径重构，单靠单元测试不够。我们把网关的新旧两份代码并排跑，每条请求在同一时刻发给两边，横跨 203 个测试账户。分析用了 10,000 次重采样和 95% 区间。</p>
+<p>我们先在两侧跑同样的代码。第一次尝试显示一侧比生产环境慢 2 到 3 倍，原因是测试驱动开起了生产环境根本不会开始的对话。在相信任何结果之前，我们先修好了驱动。</p>
+<figure class="bl-fig" aria-label="模型调用前的网关耗时 p90：改前 1,138 ms，改后 905 ms">
   <div class="bl-bars">
-    <div class="bl-bar"><b>Before, p90</b><span class="t"><i style="--w:100%"></i></span><em>1,138 ms</em></div>
-    <div class="bl-bar now"><b>After, p90</b><span class="t"><i style="--w:79.5%"></i></span><em>905 ms</em></div>
-    <div class="bl-bar"><b>Before, p50</b><span class="t"><i style="--w:17.6%"></i></span><em>200 ms</em></div>
-    <div class="bl-bar now"><b>After, p50</b><span class="t"><i style="--w:15.5%"></i></span><em>176 ms</em></div>
+    <div class="bl-bar"><b>改前，p90</b><span class="t"><i style="--w:100%"></i></span><em>1,138 ms</em></div>
+    <div class="bl-bar now"><b>改后，p90</b><span class="t"><i style="--w:79.5%"></i></span><em>905 ms</em></div>
+    <div class="bl-bar"><b>改前，p50</b><span class="t"><i style="--w:17.6%"></i></span><em>200 ms</em></div>
+    <div class="bl-bar now"><b>改后，p50</b><span class="t"><i style="--w:15.5%"></i></span><em>176 ms</em></div>
   </div>
-  <figcaption>Gateway time before the model call, from the side-by-side test. Not yet confirmed on production traffic.</figcaption>
+  <figcaption>模型调用前的网关耗时，来自并排测试。尚未在生产流量上确认。</figcaption>
 </figure>
 <ul>
-  <li>The error rate fell from 0.06-0.86% to 0%.</li>
-  <li>Load runs at 1x and 1.5x normal traffic, 2 minutes each, had 0 errors and 0 memory kills.</li>
+  <li>错误率从 0.06-0.86% 降到 0%。</li>
+  <li>按正常流量的 1x 与 1.5x 各跑 2 分钟的负载测试，0 错误，0 次内存击杀。</li>
 </ul>
-<p>The test setup fakes the model calls, so quality numbers come from offline tests instead. These numbers are not yet confirmed on production traffic. One quality goal was "not met as written", and our report says so. The full story is in <a href="/docs-cn/context-mode/blog/slipstream">Slipstream</a>.</p>
+<p>测试环境把模型调用换成了假的，所以质量数字来自离线测试。这些数字尚未在生产流量上确认。有一个质量目标“未按字面达成”，我们的报告如实写了。完整经过见 <a href="/docs-cn/context-mode/blog/slipstream">Slipstream</a>。</p>
 
-<h2 id="new-model">When a new model ships</h2>
-<p>One command runs every suite, cheapest first: plan states, billing, the agent scenarios and the real-client suites. A red suite does not stop the next one.</p>
-<p>The agent tests take one model per agent. A single model id for both agents is refused, because one id cannot be right for Claude Code and Codex at once. A single "pick the model" option for the full run is not released yet; until then, we run a second check of every feature on the new model.</p>
-<p>Our rule: a red cell is fixed in the gateway. We never change the test to make it pass.</p>
+<h2 id="新模型发布时">新模型发布时</h2>
+<p>一条命令跑完每一套套件，从最便宜的跑起：套餐状态、计费、智能体场景和真实客户端套件。一套红了不会挡住下一套。</p>
+<p>智能体测试每个智能体各取一个模型。两个智能体共用一个模型 id 会被拒绝，因为一个 id 不可能同时对 Claude Code 和 Codex 都正确。全量运行的“一键选模型”选项尚未发布；在那之前，我们会在新模型上对每项功能再跑一遍检查。</p>
+<p>我们的规矩：红格子就在网关里修，绝不为了过测试而改测试。</p>
 
-<h2 id="try">How to try it</h2>
+<h2 id="怎么试">怎么试</h2>
 <pre><code>npx @context-mode/cli</code></pre>
-<p>The CLI points Claude Code or Codex at Context Mode. Free gives 1,000 requests once, with every feature and no card. Your own Anthropic or OpenAI account pays the model.</p>
+<p>这条 CLI 把 Claude Code 或 Codex 指向 Context Mode。免费档一次性给 1,000 次请求，功能全开，不要卡。模型费用走你自己的 Anthropic 或 OpenAI 账户。</p>
 <ul>
-  <li>Set up: <a href="/docs-cn/context-mode/docs/quick-start">Quick start</a></li>
-  <li>See how Protect blocks risky tool calls: <a href="/docs-cn/context-mode/protect">Protect</a> and <a href="/docs-cn/context-mode/docs/protect">Protect docs</a></li>
-  <li>What happens when requests run out: <a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a></li>
+  <li>安装配置：<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a></li>
+  <li>看 Protect 如何拦下危险的工具调用：<a href="/docs-cn/context-mode/protect">保护</a>与<a href="/docs-cn/context-mode/docs/protect">Protect 文档</a></li>
+  <li>请求用尽之后会发生什么：<a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a></li>
 </ul>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="how-we-test-a-gateway-for-two-coding-agents">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="how-we-test-a-gateway-for-two-coding-agents">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

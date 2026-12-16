@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Durable Objects in production: 14 lessons from Slipstream</title>
-<meta name="description" content="What rebuilding a request path on Durable Objects taught us: idle wake from 394 ms to 113 ms, the six-call limit, an RPC trap, partial indexes.">
+<title>生产环境的 Durable Objects：Slipstream 带来的 14 条教训</title>
+<meta name="description" content="在 Durable Objects 上重建一条请求路径教会我们的事：空闲唤醒从 394 ms 降到 113 ms、六次调用上限、一个 RPC 陷阱、部分索引。">
 <link rel="canonical" href="https://contextmode.ai/blog/durable-objects-in-production">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/durable-objects-in-production.md" title="Durable Objects in production: 14 lessons from Slipstream (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Durable Objects in production: 14 lessons from Slipstream">
-<meta property="og:description" content="What rebuilding a request path on Durable Objects taught us: idle wake from 394 ms to 113 ms, the six-call limit, an RPC trap, partial indexes.">
+<meta property="og:title" content="生产环境的 Durable Objects：Slipstream 带来的 14 条教训">
+<meta property="og:description" content="在 Durable Objects 上重建一条请求路径教会我们的事：空闲唤醒从 394 ms 降到 113 ms、六次调用上限、一个 RPC 陷阱、部分索引。">
 <meta property="og:url" content="https://contextmode.ai/blog/durable-objects-in-production">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-durable-objects-in-production.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-durable-objects-in-production.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Engineering · Durable Objects: Durable Objects in production: 14 lessons from Slipstream.">
+<meta property="og:image:alt" content="工程 · Durable Objects：生产环境的 Durable Objects：Slipstream 带来的 14 条教训。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-08">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Durable Objects in production: 14 lessons from Slipstream">
-<meta name="twitter:description" content="What rebuilding a request path on Durable Objects taught us: idle wake from 394 ms to 113 ms, the six-call limit, an RPC trap, partial indexes.">
+<meta name="twitter:title" content="生产环境的 Durable Objects：Slipstream 带来的 14 条教训">
+<meta name="twitter:description" content="在 Durable Objects 上重建一条请求路径教会我们的事：空闲唤醒从 394 ms 降到 113 ms、六次调用上限、一个 RPC 陷阱、部分索引。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-durable-objects-in-production.png">
-<meta name="twitter:image:alt" content="Engineering · Durable Objects: Durable Objects in production: 14 lessons from Slipstream.">
+<meta name="twitter:image:alt" content="工程 · Durable Objects：生产环境的 Durable Objects：Slipstream 带来的 14 条教训。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/durable-objects-in-production#article","headline":"Durable Objects in production: 14 lessons from Slipstream","description":"What rebuilding a request path on Durable Objects taught us: idle wake from 394 ms to 113 ms, the six-call limit, an RPC trap, partial indexes.","url":"https://contextmode.ai/blog/durable-objects-in-production","mainEntityOfPage":"https://contextmode.ai/blog/durable-objects-in-production","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-durable-objects-in-production.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-08"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,89 +209,89 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>Durable Objects in production: 14 lessons from Slipstream</h1>
-<p class="blog-meta"><time datetime="2026-10-08">October 8, 2026</time><span class="blog-tag">Engineering</span><span>7 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">Context Mode sits between coding agents and the model provider. On every turn it reads per-tenant state from SQLite-backed Cloudflare Durable Objects (memory, skills, Protect rules and a quota), then forwards the request. In October 2026 we rebuilt that request path as <a href="/docs-cn/context-mode/blog/slipstream">Slipstream</a>. Here are 14 things the rebuild taught us about Workers and Durable Objects. We measured every number below.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>生产环境的 Durable Objects：Slipstream 带来的 14 条教训</h1>
+<p class="blog-meta"><time datetime="2026-10-08">October 8, 2026</time><span class="blog-tag">工程</span><span>阅读约 7 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">Context Mode 坐在编码智能体与模型提供方之间。每一轮它都从 SQLite 支撑的 Cloudflare Durable Objects 里读取租户级状态（记忆、技能、保护规则和额度），然后转发请求。2026 年 10 月，我们把这条请求路径重建成 <a href="/docs-cn/context-mode/blog/slipstream">Slipstream</a>。以下是这次重建教给我们的 14 件关于 Workers 和 Durable Objects 的事。下文每个数字都经过实测。</p>
 
-<h2 id="short">The short version</h2>
+<h2 id="简明版">简明版</h2>
 <ul>
-  <li>Measure an echo Worker before you set a latency budget.</li>
-  <li>Keep Durable Object classes in a small script of their own. The first call to an idle object fell from 394&nbsp;ms to 113&nbsp;ms.</li>
-  <li>One invocation runs at most six object calls at once. Making fewer calls helps more than running them in parallel.</li>
-  <li>Never call <code>.apply</code>, <code>.bind</code> or <code>.call</code> on an RPC stub method.</li>
-  <li>SQLite skips a partial index unless the query repeats the index's condition.</li>
+  <li>定延迟预算之前，先测一个回显 Worker。</li>
+  <li>把 Durable Object 类放进一个独立的小脚本。空闲对象的首次调用从 394&nbsp;ms 降到 113&nbsp;ms。</li>
+  <li>一次调用最多同时发出六个对象调用。少发调用比并行发更有用。</li>
+  <li>永远不要在 RPC stub 方法上调用 <code>.apply</code>、<code>.bind</code> 或 <code>.call</code>。</li>
+  <li>查询不复述索引条件时，SQLite 会跳过部分索引。</li>
 </ul>
 
-<h2 id="floor">1. Measure the floor before you set a target</h2>
-<p>Our first plan set latency budgets ("add at most 150&nbsp;ms") before we knew how much an empty proxy adds. Later we deployed a Worker that only forwards requests, at four placements, and timed it with no model in the loop (at least 60 requests per cell):</p>
+<h2 id="1-先测地基再定目标">1. 先测地基，再定目标</h2>
+<p>我们的第一版计划在还不知道一个空代理会增加多少延迟时，就定下了延迟预算（“最多增加 150&nbsp;ms”）。后来我们部署了一个只转发请求的 Worker，放在四种 placement 上，在没有模型参与的回路里计时（每格至少 60 次请求）：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Client in</th><th>Edge (no placement)</th><th>eu-central-1</th><th>us-east-1</th><th>us-west-1</th></tr></thead>
+  <thead><tr><th>客户端所在</th><th>边缘（无 placement）</th><th>eu-central-1</th><th>us-east-1</th><th>us-west-1</th></tr></thead>
   <tbody>
-    <tr><td>Istanbul</td><td class="mono">+14 ms</td><td class="mono">+29 ms</td><td class="mono">+51 ms</td><td class="mono">+115 ms</td></tr>
-    <tr><td>US East</td><td class="mono">+9 ms</td><td class="mono">+183 ms</td><td class="mono">+14 ms</td><td class="mono">+111 ms</td></tr>
-    <tr><td>EU</td><td class="mono">+7 ms</td><td class="mono">+8 ms</td><td class="mono">+48 ms</td><td class="mono">+120 ms</td></tr>
+    <tr><td>伊斯坦布尔</td><td class="mono">+14 ms</td><td class="mono">+29 ms</td><td class="mono">+51 ms</td><td class="mono">+115 ms</td></tr>
+    <tr><td>美国东部</td><td class="mono">+9 ms</td><td class="mono">+183 ms</td><td class="mono">+14 ms</td><td class="mono">+111 ms</td></tr>
+    <tr><td>欧洲</td><td class="mono">+7 ms</td><td class="mono">+8 ms</td><td class="mono">+48 ms</td><td class="mono">+120 ms</td></tr>
   </tbody>
 </table></div>
-<p><strong>Lesson:</strong> a budget without its floor is a guess. Measure an echo Worker first.</p>
+<p><strong>经验：</strong>没有地基的预算只是猜测。先测一个回显 Worker。</p>
 
-<h2 id="placement">2. Put the Worker where your users are, not only where the upstream is</h2>
-<p>We once moved the gateway to US West, because Smart Placement had picked San Jose and the model API is in the US. Then we looked at who sends the requests: most came from Turkey. The model provider is also served through Cloudflare, so a client reaches it at the nearest edge anyway. US West added about 380&nbsp;ms for most of our users.</p>
-<p><strong>Lesson:</strong> read your request countries (<code>cf.country</code> in Workers Observability) before you choose <code>placement.region</code>.</p>
+<h2 id="2-把-worker-放在用户身边而不只是上游身边">2. 把 Worker 放在用户身边，而不只是上游身边</h2>
+<p>我们一度把网关搬到美西，因为 Smart Placement 选了圣何塞，而模型 API 在美国。后来我们看了看请求都来自哪里：大多数来自土耳其。模型提供方自己也走 Cloudflare 分发，客户端反正在最近的边缘节点就能连上它。美西给大多数用户增加了约 380&nbsp;ms。</p>
+<p><strong>经验：</strong>选 <code>placement.region</code> 之前，先看看请求来源国（Workers Observability 里的 <code>cf.country</code>）。</p>
 
-<h2 id="location-hint">3. A Durable Object's location is permanent, so choose the hint deliberately</h2>
-<p>A <code>locationHint</code> counts only on the first <code>get()</code> of an object, and an object never moves after that. Warm round trips we measured from a Worker in Frankfurt (FRA): 5&nbsp;ms to an object created with no hint (it landed in FRA or AMS), 13&nbsp;ms with <code>weur</code>, 19&nbsp;ms with <code>eeur</code>, and 93 to 134&nbsp;ms to US regions.</p>
-<p><strong>Lesson:</strong> a wrong hint is a permanent tax on every call to that object.</p>
+<h2 id="3-durable-object-的位置永久不变所以提示要慎重选">3. Durable Object 的位置永久不变，所以提示要慎重选</h2>
+<p><code>locationHint</code> 只在对象第一次 <code>get()</code> 时起作用，此后对象永不迁移。我们从法兰克福（FRA）的 Worker 测得的热身往返：到无提示创建的对象（落在 FRA 或 AMS）5&nbsp;ms，<code>weur</code> 13&nbsp;ms，<code>eeur</code> 19&nbsp;ms，到美国区域 93 到 134&nbsp;ms。</p>
+<p><strong>经验：</strong>选错的提示，是对该对象每次调用的永久税。</p>
 
-<h2 id="wake">4. The slow tail was waking objects up, and our script size set the wake time</h2>
-<p>An object hibernates after <strong>10&nbsp;s</strong> with nothing pending. Reading an answer and typing the next prompt takes longer than that, so most turns typed by a person found their objects asleep. In production, the gateway's time before the forward was 87&nbsp;ms at p50 when the thread had been idle under 5&nbsp;s, and 551 to 993&nbsp;ms after 30&nbsp;s or more.</p>
-<p>The objects' own wake code was cheap: constructors took 0.06 to 1.3&nbsp;ms. The time went somewhere else. Our Durable Object classes lived inside the 11&nbsp;MB gateway bundle, and waking into a new isolate starts the whole script. We measured it on Cloudflare, with 36 cold calls per arm after 130 to 300&nbsp;s idle:</p>
-<figure class="bl-fig" aria-label="First call to an idle Durable Object, p50: 394 ms with the classes in the 11 MB gateway script, 113 ms in their own 1.4 MB script">
+<h2 id="4-慢的尾巴原来在唤醒对象唤醒耗时由脚本大小决定">4. 慢的尾巴原来在唤醒对象，唤醒耗时由脚本大小决定</h2>
+<p>对象在 <strong>10&nbsp;秒</strong>内没有任何待处理事务后就会休眠。读完一个答案、再敲出下一个提示，往往超过这个时间，所以真人敲出来的大多数轮次，发现自己的对象都在睡觉。生产环境中，当线程空闲不足 5&nbsp;秒时，网关转发前的耗时 p50 为 87&nbsp;ms；空闲 30&nbsp;秒以上则为 551 到 993&nbsp;ms。</p>
+<p>对象自身的唤醒代码并不贵：构造函数只花 0.06 到 1.3&nbsp;ms。时间花在了别处。我们的 Durable Object 类原本住在 11&nbsp;MB 的网关包里，而唤醒进一个新 isolate 会把整个脚本都启动一遍。我们在 Cloudflare 上实测：每臂空闲 130 到 300&nbsp;秒后各打 36 次冷调用：</p>
+<figure class="bl-fig" aria-label="空闲 Durable Object 的首次调用 p50：类放在 11 MB 网关脚本里为 394 ms，放进独立的 1.4 MB 脚本为 113 ms">
   <div class="bl-bars">
-    <div class="bl-bar"><b>Classes in the 11&nbsp;MB gateway script</b><span class="t"><i style="--w:100%"></i></span><em>394 ms</em></div>
-    <div class="bl-bar now"><b>Classes in their own 1.4&nbsp;MB script</b><span class="t"><i style="--w:28.7%"></i></span><em>113 ms</em></div>
+    <div class="bl-bar"><b>类放在 11&nbsp;MB 网关脚本里</b><span class="t"><i style="--w:100%"></i></span><em>394 ms</em></div>
+    <div class="bl-bar now"><b>类放进独立的 1.4&nbsp;MB 脚本</b><span class="t"><i style="--w:28.7%"></i></span><em>113 ms</em></div>
   </div>
-  <figcaption>First call to an idle object, p50. The difference is 280&nbsp;ms (95% CI 254 to 308&nbsp;ms).</figcaption>
+  <figcaption>空闲对象的首次调用，p50。差距为 280&nbsp;ms（95% 置信区间 254 到 308&nbsp;ms）。</figcaption>
 </figure>
-<p><strong>Lesson:</strong> keep Durable Object classes in a small script of their own, and bind them with <code>script_name</code>.</p>
+<p><strong>经验：</strong>把 Durable Object 类放进一个独立的小脚本，并用 <code>script_name</code> 绑定。</p>
 
-<h2 id="transfer">5. <code>transferred_classes</code> moves objects with their data, but the switch takes minutes</h2>
-<p>We moved six classes from the gateway script to a new state script with a <code>transferred_classes</code> migration. In a full-size rehearsal (343,332 rows), we lost 0 rows, no object changed location, and all 4,816 calls made during the switch succeeded.</p>
-<p>One surprise: after the transfer deploy, the objects kept running the <strong>old</strong> script's class code for about 300&nbsp;s, then all switched within 2&nbsp;s.</p>
-<p><strong>Lesson:</strong> wait at least 5 minutes before you deploy the Worker that depends on the new code.</p>
+<h2 id="5-transferred_classes-会连数据一起搬对象但切换要花几分钟">5. <code>transferred_classes</code> 会连数据一起搬对象，但切换要花几分钟</h2>
+<p>我们用一次 <code>transferred_classes</code> 迁移，把六个类从网关脚本搬进一个新的状态脚本。在全尺寸演练（343,332 行）中，我们丢了 0 行，没有任何对象改变位置，切换期间发出的全部 4,816 次调用都成功。</p>
+<p>一个意外：迁移部署之后，对象继续跑着<strong>旧</strong>脚本的类代码约 300&nbsp;秒，然后在 2&nbsp;秒内全部切完。</p>
+<p><strong>经验：</strong>部署依赖新代码的 Worker 之前，至少等 5 分钟。</p>
 
-<h2 id="six-calls">6. One invocation runs at most six object calls at once</h2>
-<p>The seventh call waits a full round trip, so starting every read in parallel stops helping after six. Our old request path made 14 to 22 calls in as many as 10 rounds. Slipstream makes at most 2, started together, on 21 of 23 turn types.</p>
-<figure class="bl-fig" aria-label="Seven object calls take two rounds; two calls take one">
+<h2 id="6-一次调用最多同时发出六个对象调用">6. 一次调用最多同时发出六个对象调用</h2>
+<p>第七个调用要等满一整个往返，所以六路之后，把读取全部并行起步就不再有用。我们旧的请求路径最多分 10 轮发出 14 到 22 次调用。Slipstream 在 23 种轮次类型中的 21 种里，最多只同时发出 2 次调用。</p>
+<figure class="bl-fig" aria-label="七个对象调用要两轮；两个调用只要一轮">
   <div class="bl-lane">
-    <p class="bl-lane-h">Seven calls <span>two rounds</span></p>
+    <p class="bl-lane-h">七个调用 <span>两轮</span></p>
     <div class="bl-path">
       <div class="bl-rounds"><div class="bl-r"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bl-r"><i></i></div></div>
-      <span class="bl-to" aria-hidden="true"></span><span class="bl-model">Forward</span>
+      <span class="bl-to" aria-hidden="true"></span><span class="bl-model">转发</span>
     </div>
   </div>
   <div class="bl-lane">
-    <p class="bl-lane-h">Two calls <span>one round</span></p>
+    <p class="bl-lane-h">两个调用 <span>一轮</span></p>
     <div class="bl-path">
       <div class="bl-rounds"><div class="bl-r now"><i></i><i></i></div></div>
-      <span class="bl-to" aria-hidden="true"></span><span class="bl-model">Forward</span>
+      <span class="bl-to" aria-hidden="true"></span><span class="bl-model">转发</span>
     </div>
   </div>
-  <figcaption>Each column is one round of calls to Durable Objects, and each dot is one call. The seventh call starts only when one of the first six ends.</figcaption>
+  <figcaption>每一列是对 Durable Objects 的一轮调用，每个点是一次调用。第七个调用要等前六个之中的一个结束才开始。</figcaption>
 </figure>
-<p><strong>Lesson:</strong> making fewer calls helps more than running them in parallel.</p>
+<p><strong>经验：</strong>少发调用比并行发更有用。</p>
 
-<h2 id="rpc-apply">7. Never call <code>.apply</code>, <code>.bind</code> or <code>.call</code> on an RPC stub method</h2>
-<p>This one gave us 2.5 hours of degraded service in production. A Durable Object RPC stub answers <em>any</em> property access with another stub, so <code>stub.get.apply(stub, args)</code> is a remote call to a method named <code>apply</code>:</p>
+<h2 id="7-永远不要在-rpc-stub-方法上调用-applybind-或-call">7. 永远不要在 RPC stub 方法上调用 <code>.apply</code>、<code>.bind</code> 或 <code>.call</code></h2>
+<p>这一条让我们在生产环境降级服务了 2.5 小时。Durable Object 的 RPC stub 对<em>任何</em>属性访问都会返回另一个 stub，所以 <code>stub.get.apply(stub, args)</code> 其实是对一个名为 <code>apply</code> 的方法的远程调用：</p>
 <pre><code>The RPC receiver does not implement the method "apply".</code></pre>
-<p>We had wrapped stubs in a <code>Proxy</code> to count rows per request, and the wrapper called <code>v.apply(t, a)</code>. Every Recall read returned an error, and each affected turn waited out its 15&nbsp;s budget. Our unit tests passed because they used plain functions. The fix:</p>
+<p>当时我们为了统计每个请求的行数，把 stub 包进了一个 <code>Proxy</code>，而这个包装器调用了 <code>v.apply(t, a)</code>。每次召回读取都返回错误，每个受影响的轮次都耗尽了自己 15&nbsp;秒的预算。单元测试之所以通过，是因为它们用的是普通函数。修复：</p>
 <pre><code>// in a Proxy get trap over a Durable Object stub
 return (...args) => Reflect.apply(v, t, args);   // never v.apply(t, args) or v.bind(t)</code></pre>
-<p>We found the cause in two deploys of a throwaway Worker bound to the live class.</p>
-<p><strong>Lesson:</strong> reproduce RPC problems against the real class, not a mock.</p>
+<p>我们靠两次部署一个绑定到线上类的临时 Worker，找到了原因。</p>
+<p><strong>经验：</strong>复现 RPC 问题要对真实类做，别对着 mock。</p>
 
-<h2 id="partial-index">8. SQLite skips a partial index unless the query repeats its condition</h2>
-<p>Under heavy load (50 to 90 turns a minute on one tenant), a single memory object threw "Durable Object is overloaded. Requests queued for too long." 150 times in 50 minutes. One write path read as many as 479,172 rows per call. The table had partial indexes, but the query did not repeat their condition, so SQLite could not prove the index applied and scanned the table:</p>
+<h2 id="8-查询不复述条件时sqlite-会跳过部分索引">8. 查询不复述条件时，SQLite 会跳过部分索引</h2>
+<p>在重负载下（一个租户每分钟 50 到 90 轮），单个记忆对象在 50 分钟里抛了 150 次 “Durable Object is overloaded. Requests queued for too long.”。一条写入路径单次调用最多读了 479,172 行。表上有部分索引，但查询没有复述它们的条件，SQLite 无法证明索引适用，于是全表扫描：</p>
 <pre><code>CREATE INDEX … ON arch_scope(nh) WHERE nh &lt;&gt; '';
 
 -- table scan: SQLite cannot prove that nh = ? implies nh &lt;&gt; ''
@@ -299,56 +299,56 @@ SELECT … FROM arch_scope WHERE nh = ?;
 
 -- uses the index
 SELECT … FROM arch_scope WHERE nh = ? AND nh &lt;&gt; '';</code></pre>
-<p>Adding <code>AND nh &lt;&gt; ''</code> cut that call from 252,121 rows read to 53, and overload errors fell to 0.</p>
-<p><strong>Lesson:</strong> check <code>EXPLAIN QUERY PLAN</code> for every hot statement, and watch <code>cursor.rowsRead</code>. It tells you both the cost and the latency.</p>
+<p>加上 <code>AND nh &lt;&gt; ''</code> 之后，那次调用从读 252,121 行降到读 53 行，过载错误降到了 0。</p>
+<p><strong>经验：</strong>每条热语句都查一遍 <code>EXPLAIN QUERY PLAN</code>，并盯住 <code>cursor.rowsRead</code>。它同时告诉你成本和延迟。</p>
 
-<h2 id="single-thread">9. In a single-threaded object, one slow query slows everyone</h2>
-<p>An object runs one request at a time. A 4.8&nbsp;s scan during an archive write made every other route on that object wait for seconds, including reads on the request path.</p>
-<p><strong>Lesson:</strong> keep request-path objects small and their statements bounded, and cache heavy dashboard queries. We cache one for 60&nbsp;s.</p>
+<h2 id="9-单线程对象里一条慢查询拖住所有人">9. 单线程对象里，一条慢查询拖住所有人</h2>
+<p>一个对象一次只跑一个请求。一次归档写入中 4.8&nbsp;秒的扫描，让该对象上的其他所有路线都等了好几秒，包括请求路径上的读取。</p>
+<p><strong>经验：</strong>让请求路径上的对象保持小巧、语句有界，并把重的控制台查询缓存起来。我们把其中一条缓存了 60&nbsp;秒。</p>
 
-<h2 id="kv">10. Use KV for global lookups on every request, not a singleton object</h2>
-<p>Our credential-to-tenant lookup went through one registry object. Cloudflare's guidance is explicit: don't use one Durable Object as a global singleton, and use Workers KV for configuration read on every request. KV reads measured 3&nbsp;ms at p50. The registry now writes to KV, and the object is read only for a credential it has never seen.</p>
+<h2 id="10-每次请求都要查的全局数据用-kv别用单例对象">10. 每次请求都要查的全局数据用 KV，别用单例对象</h2>
+<p>我们的凭据到租户查询原先走一个注册表对象。Cloudflare 的指引写得很明白：别把一个 Durable Object 当全局单例用，每次请求都要读的配置用 Workers KV。实测 KV 读取 p50 为 3&nbsp;ms。现在注册表写进 KV，只有遇到从未见过的凭据时才读对象。</p>
 
-<h2 id="rows-written">11. Rows written are what you pay for, and deletes and alarms count too</h2>
-<p>On SQLite-backed Durable Objects, more counts as a written row than you might expect: every index entry on the row, every <code>DELETE</code> and every <code>setAlarm()</code>. Dropping unused indexes, computing sums on read instead of keeping them current with triggers, and writing only when a value changes cut our rows written per request roughly in half.</p>
+<h2 id="11-写入行数才是计费单位删除和闹钟也算">11. 写入行数才是计费单位，删除和闹钟也算</h2>
+<p>在 SQLite 支撑的 Durable Objects 上，算作写入行的东西比你想的多：该行上的每个索引条目、每次 <code>DELETE</code>、每次 <code>setAlarm()</code> 都算。删掉用不到的索引、求和在读取时现算而不是用触发器随时维护、只在值变化时才写入——这几招把我们每个请求的写入行数砍掉约一半。</p>
 
-<h2 id="decision-models">12. Cheaper models fail at extraction, but decision models pass at choosing</h2>
-<p>We tried five cheaper models to replace llama-3.3-70b for memory extraction. None reached our 90% agreement bar; the best reached 83%. Cloudflare's <strong>Clef</strong> decision models did well where the task is a <em>choice</em>. They take typed questions, return a probability for each option, and are priced on input tokens only.</p>
+<h2 id="12-更便宜的模型做抽取会失手决策模型做选择能过关">12. 更便宜的模型做抽取会失手，决策模型做选择能过关</h2>
+<p>我们试了五个更便宜的模型，想替换 llama-3.3-70b 来做记忆抽取。没有一个达到我们 90% 的一致率门槛，最好的到了 83%。Cloudflare 的 <strong>Clef</strong> 决策模型则在任务是<em>选择</em>的场合表现很好。它们接受带类型的问题，为每个选项返回一个概率，并且只按输入 token 计价。</p>
 <ul>
-  <li><strong>Recall filtering with clef-flash:</strong> the share of relevant facts sent went from 4% to 45%, and memory tokens per turn from 262 to 41 (offline eval).</li>
-  <li><strong>Skill choice with Clef 27B:</strong> 9 of 10 correct, against 4 of 10.</li>
+  <li><strong>用 clef-flash 做召回过滤：</strong>送出的相关事实占比从 4% 升到 45%，每轮记忆 token 从 262 降到 41（离线评估）。</li>
+  <li><strong>用 Clef 27B 选技能：</strong>10 次对 9 次，对照组是 10 次对 4 次。</li>
 </ul>
-<p>Separately, skipping extraction on turns where the user typed nothing lost nothing.</p>
+<p>另外，在用户什么都没敲的轮次上跳过抽取，什么也没损失。</p>
 
-<h2 id="fast-ab">13. Prove it in minutes, not hours</h2>
-<p>Our first A/B replayed real traffic in real time. Each run took 2 to 3 hours, and two tenants were too few to tell signal from machine placement. What worked:</p>
+<h2 id="13-用分钟而不是小时来验证">13. 用分钟而不是小时来验证</h2>
+<p>我们的第一个 A/B 是实时回放真实流量。一次要跑 2 到 3 小时，而且两个租户太少，分不清信号和机器 placement。管用的做法是：</p>
 <ul>
-  <li>203 synthetic tenants at once, six turns each, with one idle gap of 35 to 45&nbsp;s so the objects sleep;</li>
-  <li>the same request sent to both arms at the same moment, and a bootstrap over threads;</li>
-  <li>row counters on each request, instead of analytics that arrive 5 to 8 minutes late.</li>
+  <li>一次 203 个合成租户，每个六轮，中间留一段 35 到 45&nbsp;秒的空闲让对象睡着；</li>
+  <li>同一请求在同一时刻发给两臂，并在线程上做 bootstrap；</li>
+  <li>每个请求上放行数计数器，而不是等 5 到 8 分钟才到的分析数据。</li>
 </ul>
-<p>One A/B now takes about 2 minutes, report included.</p>
+<p>现在一次 A/B 连报告一起只要约 2 分钟。</p>
 
-<h2 id="did-not-matter">14. Three things that mattered less than we expected</h2>
+<h2 id="14-三件影响小于预期的事">14. 三件影响小于预期的事</h2>
 <ul>
-  <li><strong>Deploy resets:</strong> we deployed 472 times in a week, yet requests near a deploy were no more common among the slowest requests than elsewhere.</li>
-  <li><strong>Parallel agents of one user:</strong> latency did not rise with the number of requests in flight.</li>
-  <li><strong>Object placement within Europe:</strong> a few milliseconds at most, once the Worker is near the user.</li>
+  <li><strong>部署重置：</strong>我们一周部署了 472 次，但最慢请求里，邻近部署的请求并不比别处更多。</li>
+  <li><strong>同一用户的并行智能体：</strong>延迟没有随在途请求数上升。</li>
+  <li><strong>欧洲内部的对象 placement：</strong>只要 Worker 离用户够近，至多几毫秒。</li>
 </ul>
 
-<h2 id="results">Results</h2>
+<h2 id="结果">结果</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>Measure</th><th>Before</th><th>After</th><th>Source</th></tr></thead>
+  <thead><tr><th>指标</th><th>之前</th><th>之后</th><th>来源</th></tr></thead>
   <tbody>
-    <tr><td>First call to an idle object, p50</td><td class="mono">394 ms</td><td class="mono">113 ms</td><td>prod, measured on Cloudflare, 36 cold calls</td></tr>
-    <tr><td>Gateway time before the forward, p50</td><td class="mono">200 ms</td><td class="mono">176 ms</td><td>A/B</td></tr>
-    <tr><td>Gateway time before the forward, p90</td><td class="mono">1,138 ms</td><td class="mono">905 ms</td><td>A/B</td></tr>
-    <tr><td>Cold turn, p50</td><td class="mono">929 ms</td><td class="mono">602 ms</td><td>A/B</td></tr>
-    <tr><td>Object calls before the forward</td><td class="mono">14–22</td><td class="mono">≤ 2</td><td>by design, 21 of 23 turn types</td></tr>
+    <tr><td>空闲对象首次调用，p50</td><td class="mono">394 ms</td><td class="mono">113 ms</td><td>生产环境，Cloudflare 上实测，36 次冷调用</td></tr>
+    <tr><td>网关转发前耗时，p50</td><td class="mono">200 ms</td><td class="mono">176 ms</td><td>A/B</td></tr>
+    <tr><td>网关转发前耗时，p90</td><td class="mono">1,138 ms</td><td class="mono">905 ms</td><td>A/B</td></tr>
+    <tr><td>冷轮次，p50</td><td class="mono">929 ms</td><td class="mono">602 ms</td><td>A/B</td></tr>
+    <tr><td>转发前对象调用数</td><td class="mono">14–22</td><td class="mono">≤ 2</td><td>按设计，23 种轮次类型中的 21 种</td></tr>
   </tbody>
 </table></div>
-<p>What changed for users, and what went wrong during the rollout, is in <a href="/docs-cn/context-mode/blog/slipstream">Slipstream: a shorter path from your agent to the model</a>. Live uptime for every component is on the <a href="https://status.contextmode.ai">status page</a>.</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="durable-objects-in-production">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<p>对用户改变了什么、上线期间出了什么岔子，都写在 <a href="/docs-cn/context-mode/blog/slipstream">Slipstream：从你的智能体到模型的一条更短路径</a>里。每个组件的实时在线率见<a href="https://status.contextmode.ai">状态页</a>。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="durable-objects-in-production">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

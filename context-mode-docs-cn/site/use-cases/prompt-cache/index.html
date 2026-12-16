@@ -266,7 +266,7 @@
   <div class="wrap">
     <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">实测开销，<em>含缓存写入。</em></h2></div></div>
     <div class="p-stats"><div><b>开销低 42.5%</b><span>使用瘦身工具列表时的每个热轮。热轮会从缓存读取请求开头。</span></div><div><b>0 次计划外断裂</b><span>2026-10-03 修复后的 209 次主请求中（此前 9,119 次中有 89 次）。样本不大。</span></div></div>
-    <p class="p-src">42.5% 来自 Haiku 模型上 7 轮的录制。修复后仅有的一次断裂是计划内步骤。<a href="/docs-cn/context-mode/blog/token-optimization-beyond-caching#trim">研究全文 →</a> <a href="/docs-cn/context-mode/docs/benchmarks">方法与来源 →</a></p>
+    <p class="p-src">42.5% 来自 Haiku 模型上 7 轮的录制。修复后仅有的一次断裂是计划内步骤。<a href="/docs-cn/context-mode/blog/token-optimization-beyond-caching#解法一瘦身工具-schema-保留每个工具">研究全文 →</a> <a href="/docs-cn/context-mode/docs/benchmarks">方法与来源 →</a></p>
   </div>
 </section>
 
@@ -283,7 +283,7 @@
         <tr><th>是否上线</th><td class="me">是</td><td>否</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">两列是不同模型上各自独立的测试，不是直接对比。瘦身 schema：Haiku 模型上 29 个工具、7 轮的录制。工具搜索：Claude Opus 5.5 上 12 组配对运行、60 个 MCP 工具，两侧任务全部通过。<a href="/docs-cn/context-mode/blog/token-optimization-beyond-caching#tool-search">我们如何得知 →</a></p>
+    <p class="p-src">两列是不同模型上各自独立的测试，不是直接对比。瘦身 schema：Haiku 模型上 29 个工具、7 轮的录制。工具搜索：Claude Opus 5.5 上 12 组配对运行、60 个 MCP 工具，两侧任务全部通过。<a href="/docs-cn/context-mode/blog/token-optimization-beyond-caching#我们如何学到这一课工具搜索">我们如何得知 →</a></p>
   </div>
 </section>
 

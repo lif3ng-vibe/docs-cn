@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>T3 Code now runs through Context Mode</title>
-<meta name="description" content="Connect T3 Code to Context Mode with one command. Its Claude Code and Codex get Saving, Memory, Skills and Instructions on every request.">
+<title>T3 Code 现在经由 Context Mode 运行</title>
+<meta name="description" content="一条命令把 T3 Code 接上 Context Mode。它里面的 Claude Code 和 Codex，每个请求都有节省、记忆、技能和指令。">
 <link rel="canonical" href="https://contextmode.ai/blog/t3-code-context-mode">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/t3-code-context-mode.md" title="T3 Code now runs through Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="T3 Code now runs through Context Mode">
-<meta property="og:description" content="Connect T3 Code to Context Mode with one command. Its Claude Code and Codex get Saving, Memory, Skills and Instructions on every request.">
+<meta property="og:title" content="T3 Code 现在经由 Context Mode 运行">
+<meta property="og:description" content="一条命令把 T3 Code 接上 Context Mode。它里面的 Claude Code 和 Codex，每个请求都有节省、记忆、技能和指令。">
 <meta property="og:url" content="https://contextmode.ai/blog/t3-code-context-mode">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-t3-code-context-mode.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-t3-code-context-mode.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Launch · T3 Code: T3 Code now runs through Context Mode.">
+<meta property="og:image:alt" content="上线 · T3 Code：T3 Code 现在经由 Context Mode 运行。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-28">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="T3 Code now runs through Context Mode">
-<meta name="twitter:description" content="Connect T3 Code to Context Mode with one command. Its Claude Code and Codex get Saving, Memory, Skills and Instructions on every request.">
+<meta name="twitter:title" content="T3 Code 现在经由 Context Mode 运行">
+<meta name="twitter:description" content="一条命令把 T3 Code 接上 Context Mode。它里面的 Claude Code 和 Codex，每个请求都有节省、记忆、技能和指令。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-t3-code-context-mode.png">
-<meta name="twitter:image:alt" content="Launch · T3 Code: T3 Code now runs through Context Mode.">
+<meta name="twitter:image:alt" content="上线 · T3 Code：T3 Code 现在经由 Context Mode 运行。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/t3-code-context-mode#article","headline":"T3 Code now runs through Context Mode","description":"Connect T3 Code to Context Mode with one command. Its Claude Code and Codex get Saving, Memory, Skills and Instructions on every request.","url":"https://contextmode.ai/blog/t3-code-context-mode","mainEntityOfPage":"https://contextmode.ai/blog/t3-code-context-mode","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-t3-code-context-mode.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-28"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,44 +209,44 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>T3 Code now runs through Context Mode</h1>
-<p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">Launch</span><span>6 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">Thank you to the T3 Code team at pingdotgg for an open app, and to the community that builds on it. T3 Code runs the Claude Code and Codex you already have, with their own login and their own config. So one command connects both: <code>npx @context-mode/cli setup --agent t3code</code>. After a restart, every turn you start in T3 Code goes through Context Mode, and gets Saving, Memory, Skills and Instructions on every request. Here is how to install T3 Code, how to connect it, and what setup changes.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>T3 Code 现在经由 Context Mode 运行</h1>
+<p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">上线</span><span>阅读约 6 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">感谢 pingdotgg 的 T3 Code 团队做了一个开放的应用，也感谢在它之上构建的社区。T3 Code 跑的是你已有的 Claude Code 和 Codex，用它们自己的登录、它们自己的配置。所以一条命令就能把两者都接上：<code>npx @context-mode/cli setup --agent t3code</code>。重启之后，你在 T3 Code 里开的每一轮都走 Context Mode，每个请求都有节省、记忆、技能和指令。下面讲怎么装 T3 Code、怎么接上它，以及 setup 会改什么。</p>
 
 <h2 id="short">TL;DR</h2>
 <ul>
-  <li><strong>Install T3 Code its own way first:</strong> <code>brew install --cask t3-code</code> on macOS, or <code>curl -fsSL https://t3.codes/install.sh | sh</code> for the CLI.</li>
-  <li><strong>Then one command:</strong> <code>npx @context-mode/cli setup --agent t3code</code>. It sets up Claude Code and Codex once each. Quit T3 Code fully and open it again.</li>
-  <li><strong>Keep CODEX_HOME at <code>~/.codex</code></strong> in T3 Code's Settings → Providers, and set no Shadow home path.</li>
-  <li><strong>What you get:</strong> Saving, Memory, Skills, Instructions, Recall and Active Context, on every request.</li>
-  <li><strong>Limits:</strong> Claude Code turns from T3 Code show as Claude Code in the console. Undo with <code>npx @context-mode/cli disconnect --agent t3code</code>.</li>
+  <li><strong>先按 T3 Code 自己的方式安装：</strong>macOS 用 <code>brew install --cask t3-code</code>，CLI 用 <code>curl -fsSL https://t3.codes/install.sh | sh</code>。</li>
+  <li><strong>然后一条命令：</strong><code>npx @context-mode/cli setup --agent t3code</code>。它给 Claude Code 和 Codex 各写一次配置。彻底退出 T3 Code 再重新打开。</li>
+  <li><strong>在 T3 Code 的 Settings → Providers 里把 CODEX_HOME 留在 <code>~/.codex</code></strong>，不要设 Shadow home path。</li>
+  <li><strong>你能得到：</strong>节省、记忆、技能、指令、召回和活动上下文，每个请求都生效。</li>
+  <li><strong>限制：</strong>来自 T3 Code 的 Claude Code 轮次在控制台显示为 Claude Code。撤销用 <code>npx @context-mode/cli disconnect --agent t3code</code>。</li>
 </ul>
 
-<h2 id="install">How to install T3 Code</h2>
-<p>This post answers one question: how do you connect T3 Code to Context Mode? First, use T3 Code's own installer. These commands come from its <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md">install docs</a>.</p>
+<h2 id="怎么安装-t3-code">怎么安装 T3 Code</h2>
+<p>这篇文章只回答一个问题：怎么把 T3 Code 接上 Context Mode？第一步，用 T3 Code 自己的安装器。这些命令来自它的<a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md">安装文档</a>。</p>
 <pre><code># macOS: the desktop app
 brew install --cask t3-code
 
 # macOS and Linux: the CLI and server (puts `t3` in ~/.local/bin)
 curl -fsSL https://t3.codes/install.sh | sh</code></pre>
-<p>On Windows, use one of these:</p>
+<p>Windows 上用下面之一：</p>
 <pre><code>winget install T3Tools.T3Code
 scoop install extras/t3code
 irm https://t3.codes/install.ps1 | iex</code></pre>
-<p>T3 Code does not bring its own model login. It runs the <code>claude</code> and <code>codex</code> you already have, signed in the way you always sign in. In the app, open <strong>Settings → Providers</strong>. Keep <strong>CODEX_HOME</strong> at <code>~/.codex</code> (the default), and do not set a <strong>Shadow home path</strong> (<a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-codex.md">T3 Code's Codex provider docs</a>). That way T3 Code reads the same config file that setup writes.</p>
+<p>T3 Code 不带自己的模型登录。它跑的是你已有的 <code>claude</code> 和 <code>codex</code>，用你一贯的登录方式。在应用里打开 <strong>Settings → Providers</strong>。把 <strong>CODEX_HOME</strong> 留在 <code>~/.codex</code>（默认值），并且不要设 <strong>Shadow home path</strong>（见 <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-codex.md">T3 Code 的 Codex provider 文档</a>）。这样 T3 Code 读到的就是 setup 写的那个配置文件。</p>
 
-<h2 id="connect">How to connect T3 Code to Context Mode</h2>
-<p>You need Node 20.12 or later. Run the command once. Not signed in yet? <code>npx @context-mode/cli</code> signs you in, and its picker lists T3 Code. Setup adds the device key once you are signed in.</p>
+<h2 id="怎么把-t3-code-接上-context-mode">怎么把 T3 Code 接上 Context Mode</h2>
+<p>你需要 Node 20.12 或更高版本。命令只需跑一次。还没登录？<code>npx @context-mode/cli</code> 会让你登录，选择器里会列出 T3 Code。登录之后，setup 才会加上设备密钥。</p>
 <pre><code>npx @context-mode/cli setup --agent t3code</code></pre>
-<p>Pick a step to see what each one does and prints.</p>
-<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="t3-step" id="t3-step-0" checked aria-label="Install"><input class="x-tab-in" type="radio" name="t3-step" id="t3-step-1" aria-label="Set it up"><input class="x-tab-in" type="radio" name="t3-step" id="t3-step-2" aria-label="Restart"><input class="x-tab-in" type="radio" name="t3-step" id="t3-step-3" aria-label="Check"><div class="x-pick-h"><span>Step</span><div class="x-pick-opts"><label for="t3-step-0">Install</label><label for="t3-step-1">Set it up</label><label for="t3-step-2">Restart</label><label for="t3-step-3">Check</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">T3 Code's own installer first. Then keep its Codex home at the default.</p><pre class="x-pre">$ brew install --cask t3-code
+<p>点一个步骤，看它做什么、打印什么。</p>
+<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="t3-step" id="t3-step-0" checked aria-label="安装"><input class="x-tab-in" type="radio" name="t3-step" id="t3-step-1" aria-label="写配置"><input class="x-tab-in" type="radio" name="t3-step" id="t3-step-2" aria-label="重启"><input class="x-tab-in" type="radio" name="t3-step" id="t3-step-3" aria-label="检查"><div class="x-pick-h"><span>步骤</span><div class="x-pick-opts"><label for="t3-step-0">安装</label><label for="t3-step-1">写配置</label><label for="t3-step-2">重启</label><label for="t3-step-3">检查</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">先用 T3 Code 自己的安装器。然后把它的 Codex home 留在默认值。</p><pre class="x-pre">$ brew install --cask t3-code
 <span class="x-mut"># or: curl -fsSL https://t3.codes/install.sh | sh</span>
 <span class="x-mut"># then in T3 Code: Settings → Providers</span>
 CODEX_HOME          ~/.codex
-Shadow home path    <span class="x-mut">(empty)</span></pre><p class="x-note">Setup finds T3 Code by the <code>t3</code> binary on your PATH, or by the app in /Applications.</p></div>
-<div class="x-pick-p"><p class="x-lead">Setup names T3 Code's own step first. Then it shows each change and asks before it writes.</p><pre class="x-pre">$ npx @context-mode/cli setup --agent t3code
+Shadow home path    <span class="x-mut">(empty)</span></pre><p class="x-note">setup 靠 PATH 上的 <code>t3</code> 可执行文件，或 /Applications 里的应用找到 T3 Code。</p></div>
+<div class="x-pick-p"><p class="x-lead">setup 会先报出 T3 Code 自己的那步。然后逐条展示改动，写入之前先问你。</p><pre class="x-pre">$ npx @context-mode/cli setup --agent t3code
 Open T3 Code -&gt; Settings -&gt; Providers; keep CODEX_HOME at ~/.codex (default) so it reads the config setup writes; do not set a Shadow home path
 Docs: https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-codex.md
 
@@ -260,93 +260,93 @@ T3 Code (Codex config):
 Config: ~/.codex/config.toml
 Changes:
   <span class="x-mut">…</span>
-Write these changes to ~/.codex/config.toml?</pre><p class="x-note">Shortened: the full output lists each key, the backup file and the docs page of each app. Add <code>--dry-run</code> to see the changes and write nothing.</p></div>
-<div class="x-pick-p"><p class="x-lead">T3 Code reads the config when it starts. Quit it fully, then open it again.</p><pre class="x-pre">Next:
-  1. Restart T3 Code: quit it fully and open it again; in Settings -&gt; Providers keep CODEX_HOME at ~/.codex.</pre><p class="x-note">Closing the window is not enough. A running app keeps the old settings. <code>npx @context-mode/cli</code> prints this step after <code>Ready</code>.</p></div>
-<div class="x-pick-p"><p class="x-lead">Ask the CLI. Then look for your request in the console.</p><pre class="x-pre">$ npx @context-mode/cli status
+Write these changes to ~/.codex/config.toml?</pre><p class="x-note">有删节：完整输出会列出每个键、备份文件和每个应用的文档页。加 <code>--dry-run</code> 可以只看改动、什么都不写。</p></div>
+<div class="x-pick-p"><p class="x-lead">T3 Code 在启动时读配置。彻底退出，再重新打开。</p><pre class="x-pre">Next:
+  1. Restart T3 Code: quit it fully and open it again; in Settings -&gt; Providers keep CODEX_HOME at ~/.codex.</pre><p class="x-note">只关窗口是不够的，运行中的应用留着旧设置。这一步会在 <code>Ready</code> 之后由 <code>npx @context-mode/cli</code> 打印出来。</p></div>
+<div class="x-pick-p"><p class="x-lead">问 CLI。然后去控制台找你的请求。</p><pre class="x-pre">$ npx @context-mode/cli status
 <span class="x-mut">…</span>
 Setup:
   T3 Code       configured (~/.claude/settings.json and ~/.codex/config.toml, shared with Claude Code and Codex)
 
-$ npx @context-mode/cli doctor</pre><p class="x-note">Your request shows on <a href="https://console.contextmode.ai">console.contextmode.ai</a> within a minute. Codex turns from T3 Code show as T3 Code there.</p></div>
+$ npx @context-mode/cli doctor</pre><p class="x-note">一分钟内，你的请求就会出现在 <a href="https://console.contextmode.ai">console.contextmode.ai</a> 上。来自 T3 Code 的 Codex 轮次在那里显示为 T3 Code。</p></div>
 </div></div>
-<p>If you run <code>npx @context-mode/cli</code> with no arguments instead, it signs you in, shows the picker with T3 Code checked when it finds it, writes each config, sends one check request per config, and prints one line each, then the console address and <code>Ready</code>. With only T3 Code picked, it looks like this:</p>
+<p>如果你改跑不带参数的 <code>npx @context-mode/cli</code>，它会让你登录，找到 T3 Code 时在选择器里勾上它，逐个写配置，每个配置发一条核验请求，各打印一行，最后是控制台地址和 <code>Ready</code>。只勾 T3 Code 时，输出长这样：</p>
 <pre><code>T3 Code (Claude Code config) connected (workspace …)
 T3 Code (Codex config) connected (workspace …)
 Console: https://console.contextmode.ai
 Ready</code></pre>
-<p>T3 Code is in the picker, or you name it with <code>--agent t3code</code>. It is not part of <code>--agent all</code>, which covers Claude Code and Codex only.</p>
+<p>T3 Code 在选择器里，或者用 <code>--agent t3code</code> 点名。它不在只覆盖 Claude Code 和 Codex 的 <code>--agent all</code> 之列。</p>
 
-<h2 id="changes">What setup changes on your machine</h2>
-<p>T3 Code has no config of its own for the model route. So setup writes the two files T3 Code's agents read, once each. These are the same writes as <code>--agent claude</code> and <code>--agent codex</code>.</p>
+<h2 id="setup-在你的机器上改了什么">setup 在你的机器上改了什么</h2>
+<p>T3 Code 没有自己的模型路由配置。所以 setup 给 T3 Code 的智能体所读的两个文件各写一次。写的内容与 <code>--agent claude</code> 和 <code>--agent codex</code> 完全相同。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>File</th><th>What setup sets</th><th>Read by</th></tr></thead>
+  <thead><tr><th>文件</th><th>setup 写了什么</th><th>谁在读</th></tr></thead>
   <tbody>
-    <tr><td><code>~/.claude/settings.json</code></td><td>Under <code>env</code>: <code>ANTHROPIC_BASE_URL</code>, the device key in <code>ANTHROPIC_CUSTOM_HEADERS</code>, <code>ENABLE_TOOL_SEARCH</code>. At the top level: <code>idleCompaction: false</code>.</td><td>Claude Code, in the terminal and in T3 Code</td></tr>
-    <tr><td><code>~/.codex/config.toml</code></td><td><code>model_provider = "context-mode"</code> and a <code>[model_providers.context-mode]</code> table with the gateway and the device-key header.</td><td>Codex, in the terminal and in T3 Code</td></tr>
+    <tr><td><code>~/.claude/settings.json</code></td><td><code>env</code> 下：<code>ANTHROPIC_BASE_URL</code>、放在 <code>ANTHROPIC_CUSTOM_HEADERS</code> 里的设备密钥、<code>ENABLE_TOOL_SEARCH</code>。顶层：<code>idleCompaction: false</code>。</td><td>Claude Code，终端里和 T3 Code 里</td></tr>
+    <tr><td><code>~/.codex/config.toml</code></td><td><code>model_provider = "context-mode"</code>，以及带网关地址和设备密钥头部的 <code>[model_providers.context-mode]</code> table。</td><td>Codex，终端里和 T3 Code 里</td></tr>
   </tbody>
 </table></div>
-<p>How setup behaves, for every file:</p>
+<p>setup 对每个文件的行为：</p>
 <ul>
-  <li>It shows the diff by key and asks first. It never prints or writes your API key.</li>
-  <li>It copies the file to <code>&lt;file&gt;.cm-setup-bak-&lt;timestamp&gt;</code>, then writes in one atomic step.</li>
-  <li>It changes only its own keys. A real TOML parser reads <code>config.toml</code>, so comments and other tables stay.</li>
-  <li>If a file does not parse, it writes nothing.</li>
-  <li>Your sign-in gives this terminal a device key (<code>cmdk_…</code>), stored in <code>~/.context-mode/credentials.json</code> with mode 0600. The gateway removes it before the request goes to Anthropic or OpenAI.</li>
+  <li>按键展示 diff，先问再写。它从不打印或写入你的 API key。</li>
+  <li>它先把文件复制成 <code>&lt;file&gt;.cm-setup-bak-&lt;timestamp&gt;</code>，再一步原子化写入。</li>
+  <li>它只改自己的键。<code>config.toml</code> 用真正的 TOML 解析器读，所以注释和其他 table 都还在。</li>
+  <li>文件解析不了时，它什么都不写。</li>
+  <li>你的登录给这个终端一台设备密钥（<code>cmdk_…</code>），以 0600 权限存进 <code>~/.context-mode/credentials.json</code>。请求发往 Anthropic 或 OpenAI 之前，网关会先摘掉它。</li>
 </ul>
-<p>Flags you can add: <code>--dry-run</code> (show, write nothing), <code>--check</code> (write nothing, exit 0 when set up), <code>--yes</code> (write without the question). All commands are in the <a href="/docs-cn/context-mode/docs/cli">CLI docs</a>.</p>
+<p>可以加的旗标：<code>--dry-run</code>（只展示，不写入）、<code>--check</code>（不写入，已配好则退出码 0）、<code>--yes</code>（跳过提问直接写入）。所有命令都在<a href="/docs-cn/context-mode/docs/cli">CLI 文档</a>里。</p>
 
-<h2 id="gateway">Does T3 Code work with a gateway?</h2>
-<p>Yes. T3 Code starts the Claude Code and Codex on your machine, and each one reads its own config file. When those files point at Context Mode, the turns you start in T3 Code go through it too. You keep your agent, your model and your own login. Claude Code turns go to Anthropic. Codex turns go to OpenAI.</p>
-<p>The one setting that can break this is T3 Code's own: a different CODEX_HOME, or a Shadow home path. Setup asks you to leave the Shadow home path empty.</p>
+<h2 id="t3-code-能配网关吗">T3 Code 能配网关吗？</h2>
+<p>能。T3 Code 启动的是你机器上的 Claude Code 和 Codex，各自读自己的配置文件。当这些文件指向 Context Mode，你在 T3 Code 里开的轮次也走它。智能体、模型和你自己的登录都不变。Claude Code 轮次发往 Anthropic，Codex 轮次发往 OpenAI。</p>
+<p>唯一可能坏事的设置是 T3 Code 自己的：改掉 CODEX_HOME，或者设了 Shadow home path。setup 会请你把 Shadow home path 留空。</p>
 
-<h2 id="features">What you get in T3 Code</h2>
-<p>The gateway does not switch features on or off by app. These run on every request from T3 Code.</p>
-<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="t3-feat" id="t3-feat-0" checked aria-label="Saving"><input class="x-tab-in" type="radio" name="t3-feat" id="t3-feat-1" aria-label="Memory"><input class="x-tab-in" type="radio" name="t3-feat" id="t3-feat-2" aria-label="Skills"><input class="x-tab-in" type="radio" name="t3-feat" id="t3-feat-3" aria-label="Instructions"><input class="x-tab-in" type="radio" name="t3-feat" id="t3-feat-4" aria-label="Recall"><input class="x-tab-in" type="radio" name="t3-feat" id="t3-feat-5" aria-label="Protect"><div class="x-pick-h"><span>Feature</span><div class="x-pick-opts"><label for="t3-feat-0">Saving</label><label for="t3-feat-1">Memory</label><label for="t3-feat-2">Skills</label><label for="t3-feat-3">Instructions</label><label for="t3-feat-4">Recall</label><label for="t3-feat-5">Protect</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">Your Codex in T3 Code runs the test suite. The log is long.</p><pre class="x-pre">$ npm test
+<h2 id="t3-code-里你能得到什么">T3 Code 里你能得到什么</h2>
+<p>网关不按应用开关功能。下面这些在 T3 Code 的每个请求上都生效。</p>
+<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="t3-feat" id="t3-feat-0" checked aria-label="节省"><input class="x-tab-in" type="radio" name="t3-feat" id="t3-feat-1" aria-label="记忆"><input class="x-tab-in" type="radio" name="t3-feat" id="t3-feat-2" aria-label="技能"><input class="x-tab-in" type="radio" name="t3-feat" id="t3-feat-3" aria-label="指令"><input class="x-tab-in" type="radio" name="t3-feat" id="t3-feat-4" aria-label="召回"><input class="x-tab-in" type="radio" name="t3-feat" id="t3-feat-5" aria-label="保护"><div class="x-pick-h"><span>功能</span><div class="x-pick-opts"><label for="t3-feat-0">节省</label><label for="t3-feat-1">记忆</label><label for="t3-feat-2">技能</label><label for="t3-feat-3">指令</label><label for="t3-feat-4">召回</label><label for="t3-feat-5">保护</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">你在 T3 Code 里的 Codex 跑测试套件。日志很长。</p><pre class="x-pre">$ npm test
 <span class="x-mut"># the full log goes to your archive</span>
-<span class="x-mut"># the model reads the failing test, not every passing line</span></pre><p class="x-note">Large tool output stays out of the model's context, and the agent can ask for the rest. Works on every request. Measured on Claude Code only.</p></div>
-<div class="x-pick-p"><p class="x-lead">You tell Claude Code in T3 Code a rule once. Next week, in a new session, it still knows.</p><pre class="x-pre">deploy target? Render, not Hetzner (remembered)</pre><p class="x-note">T3 Code turns are stored as Claude Code or Codex turns, in the same store as those agents use in your terminal.</p></div>
-<div class="x-pick-p"><p class="x-lead">You import your skills from GitHub once, in the console. In T3 Code, the right one loads when your message fits it.</p><pre class="x-pre">&gt; break this plan into tickets
-context-mode · skill to-tickets auto-loaded</pre><p class="x-note">Nothing to install on each machine. The skill runs from the gateway, on every request.</p></div>
-<div class="x-pick-p"><p class="x-lead">You write one text in Settings, for example "Answer in short sentences". Both agents in T3 Code follow it.</p><pre class="x-pre"><span class="x-mut"># console → Settings → Instructions</span>
-Answer in short sentences. Never push without asking me.</pre><p class="x-note">Sent on every request. It changes how the agent writes, not what it can do.</p></div>
-<div class="x-pick-p"><p class="x-lead">A session runs all day. Old work moves to the archive, and the agent finds it again with a search.</p><pre class="x-pre"><span class="x-mut"># the agent calls context-mode-search</span>
-"which flag did we use for the migration this morning?"</pre><p class="x-note">Recall and Active Context run on every request.</p></div>
-<div class="x-pick-p"><p class="x-lead">Protect rules are enforced when you run Claude Code or Codex in the terminal.</p><pre class="x-pre">$ git push origin main
-<span class="x-mut"># Claude Code, Codex in the terminal: <span class="x-bad">blocked</span> by your rule</span></pre><p class="x-note">Keep your agent's own sandbox on too.</p></div>
+<span class="x-mut"># the model reads the failing test, not every passing line</span></pre><p class="x-note">大的工具输出不进入模型上下文，智能体需要时可以取回其余部分。每个请求都生效。仅实测于 Claude Code。</p></div>
+<div class="x-pick-p"><p class="x-lead">你在 T3 Code 里对 Claude Code 说一次规则。下周开个新会话，它还记得。</p><pre class="x-pre">deploy target? Render, not Hetzner (remembered)</pre><p class="x-note">T3 Code 的轮次按 Claude Code 或 Codex 轮次存储，与这些智能体在终端里用同一个库。</p></div>
+<div class="x-pick-p"><p class="x-lead">你在控制台从 GitHub 导入一次技能。在 T3 Code 里，消息对口时相应的技能自行加载。</p><pre class="x-pre">&gt; break this plan into tickets
+context-mode · skill to-tickets auto-loaded</pre><p class="x-note">每台机器都不用装东西。技能从网关侧运行，每个请求都生效。</p></div>
+<div class="x-pick-p"><p class="x-lead">你在 Settings 里写一段话，比如 “Answer in short sentences”。T3 Code 里的两个智能体都遵守它。</p><pre class="x-pre"><span class="x-mut"># console → Settings → Instructions</span>
+Answer in short sentences. Never push without asking me.</pre><p class="x-note">每个请求都随请求发送。它改变智能体怎么写，不改变它能做什么。</p></div>
+<div class="x-pick-p"><p class="x-lead">一条会话跑一整天。早前的工作移进档案，智能体用搜索把它找回来。</p><pre class="x-pre"><span class="x-mut"># the agent calls context-mode-search</span>
+"which flag did we use for the migration this morning?"</pre><p class="x-note">召回和活动上下文在每个请求上都生效。</p></div>
+<div class="x-pick-p"><p class="x-lead">当你在终端里跑 Claude Code 或 Codex 时，保护规则被强制执行。</p><pre class="x-pre">$ git push origin main
+<span class="x-mut"># Claude Code, Codex in the terminal: <span class="x-bad">blocked</span> by your rule</span></pre><p class="x-note">智能体自己的沙箱也继续开着。</p></div>
 </div></div>
-<p>More on each: <a href="/docs-cn/context-mode/docs/how-saving-works">Saving</a>, <a href="/docs-cn/context-mode/docs/memory">Memory</a>, <a href="/docs-cn/context-mode/docs/skills">Skills</a>, <a href="/docs-cn/context-mode/docs/instructions">Instructions</a>, <a href="/docs-cn/context-mode/docs/recall">Recall</a>, <a href="/docs-cn/context-mode/docs/protect">Protect</a>.</p>
+<p>各项详见：<a href="/docs-cn/context-mode/docs/how-saving-works">节省</a>、<a href="/docs-cn/context-mode/docs/memory">记忆</a>、<a href="/docs-cn/context-mode/docs/skills">技能</a>、<a href="/docs-cn/context-mode/docs/instructions">指令</a>、<a href="/docs-cn/context-mode/docs/recall">召回</a>、<a href="/docs-cn/context-mode/docs/protect">保护</a>。</p>
 
-<h2 id="memory">Memory for T3 Code</h2>
-<p>Memory needs no step in T3 Code. What you tell either agent (rules, decisions, preferences) is kept for later sessions, so you do not repeat yourself. Long history is archived, not lost, and the agent can ask for it back. T3 Code turns are stored as Claude Code or Codex turns, so they go to the same store as the turns you run in the terminal, on this machine and your others.</p>
+<h2 id="t3-code-的记忆">T3 Code 的记忆</h2>
+<p>记忆在 T3 Code 里不需要任何额外步骤。你对任何一个智能体说过的话（规则、决定、偏好）都会为之后的会话留着，你不用重复自己。长历史进档案而不是丢失，智能体随时可以取回。T3 Code 的轮次按 Claude Code 或 Codex 轮次存储，所以它们与你在终端里跑的轮次进同一个库，这台机器和你的其他机器都是。</p>
 
-<h2 id="console">How T3 Code shows in the console</h2>
-<p>One console holds all your agents. Codex turns from T3 Code send <code>originator: T3 Code</code>, so the console names them <strong>T3 Code</strong>. Claude Code turns from T3 Code show as <strong>Claude Code</strong>. Open the console at <a href="https://console.contextmode.ai">console.contextmode.ai</a>.</p>
+<h2 id="t3-code-在控制台里怎么显示">T3 Code 在控制台里怎么显示</h2>
+<p>一个控制台装下你的全部智能体。来自 T3 Code 的 Codex 轮次发送 <code>originator: T3 Code</code>，所以控制台把它们叫作 <strong>T3 Code</strong>。来自 T3 Code 的 Claude Code 轮次显示为 <strong>Claude Code</strong>。控制台在 <a href="https://console.contextmode.ai">console.contextmode.ai</a>。</p>
 
-<h2 id="undo">How to undo it</h2>
+<h2 id="怎么撤销">怎么撤销</h2>
 <pre><code>npx @context-mode/cli disconnect --agent t3code</code></pre>
-<p>This removes both entries, the Claude Code one and the Codex one, with a backup first. Everything else in the files stays.</p>
+<p>它会移除两条配置——Claude Code 的那条和 Codex 的那条，同样先备份。文件里其他内容原样保留。</p>
 
-<h2 id="tips">Tips</h2>
+<h2 id="小贴士">小贴士</h2>
 <ul>
-  <li><strong>Claude Code turns started from T3 Code show as Claude Code in the console.</strong></li>
-  <li>Session resume does not cover T3 Code.</li>
-  <li>Context Mode is under the Elastic License 2.0 (ELv2).</li>
+  <li><strong>从 T3 Code 发起的 Claude Code 轮次，在控制台里显示为 Claude Code。</strong></li>
+  <li>会话续接不覆盖 T3 Code。</li>
+  <li>Context Mode 采用 Elastic License 2.0（ELv2）。</li>
 </ul>
 
-<h2 id="more">The other apps</h2>
-<p>T3 Code is one of seven apps that one command connects: Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. Read the overview in <a href="/docs-cn/context-mode/blog/seven-coding-agents-one-gateway">seven coding agents, one gateway</a>, or the posts on <a href="/docs-cn/context-mode/blog/claude-desktop-context-mode">Claude Desktop</a> and <a href="/docs-cn/context-mode/blog/codex-desktop-context-mode">the ChatGPT desktop app</a>.</p>
+<h2 id="其他应用">其他应用</h2>
+<p>T3 Code 是一条命令能接上的七个应用之一：Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 和 Pi。总览读 <a href="/docs-cn/context-mode/blog/seven-coding-agents-one-gateway">七个编码智能体，一个网关</a>，单篇读 <a href="/docs-cn/context-mode/blog/claude-desktop-context-mode">Claude Desktop</a> 和 <a href="/docs-cn/context-mode/blog/codex-desktop-context-mode">ChatGPT 桌面应用</a>。</p>
 
-<h2 id="start">Start</h2>
-<p>Install T3 Code its own way, then run one command. <a href="https://console.contextmode.ai/login" data-cta="blog-t3-code-start" data-slug="t3-code-context-mode">Open the Console</a> to see your workspace.</p>
+<h2 id="开始">开始</h2>
+<p>按 T3 Code 自己的方式安装，然后跑一条命令。<a href="https://console.contextmode.ai/login" data-cta="blog-t3-code-start" data-slug="t3-code-context-mode">打开控制台</a>看看你的工作区。</p>
 <pre><code>npx @context-mode/cli setup --agent t3code</code></pre>
 <ul>
-  <li>Console: <a href="https://console.contextmode.ai">https://console.contextmode.ai</a> (<a href="https://console.contextmode.ai/login" data-cta="blog-t3-code-end" data-slug="t3-code-context-mode">start free</a>)</li>
-  <li>CLI: <code>npx @context-mode/cli</code></li>
-  <li>Docs: <a href="/docs-cn/context-mode/docs/quick-start">Quick start</a> and <a href="/docs-cn/context-mode/docs/cli">CLI</a></li>
+  <li>控制台：<a href="https://console.contextmode.ai">https://console.contextmode.ai</a>（<a href="https://console.contextmode.ai/login" data-cta="blog-t3-code-end" data-slug="t3-code-context-mode">免费开始</a>）</li>
+  <li>CLI：<code>npx @context-mode/cli</code></li>
+  <li>文档：<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>与 <a href="/docs-cn/context-mode/docs/cli">CLI</a></li>
 </ul>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="t3-code-context-mode">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="t3-code-context-mode">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

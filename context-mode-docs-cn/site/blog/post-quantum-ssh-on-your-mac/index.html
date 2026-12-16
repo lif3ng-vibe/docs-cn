@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Your Mac can skip post-quantum SSH. Check it in one command.</title>
-<meta name="description" content="macOS 26 puts classical ECDH first, so SSH skips post-quantum key exchange. Check it in one command, fix it in one line, and check your OpenSSH version.">
+<title>你的 Mac 可能跳过了后量子 SSH：一条命令即可检查</title>
+<meta name="description" content="macOS 26 把经典 ECDH 排在首位，SSH 因此跳过后量子密钥交换：一条命令即可检查，一行即可修复，但先要核对 OpenSSH 版本。">
 <link rel="canonical" href="https://contextmode.ai/blog/post-quantum-ssh-on-your-mac">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/post-quantum-ssh-on-your-mac.md" title="Your Mac can skip post-quantum SSH. Check it in one command. (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Your Mac can skip post-quantum SSH. Check it in one command.">
-<meta property="og:description" content="macOS 26 puts classical ECDH first, so SSH skips post-quantum key exchange. Check it in one command, fix it in one line, and check your OpenSSH version.">
+<meta property="og:title" content="你的 Mac 可能跳过了后量子 SSH：一条命令即可检查">
+<meta property="og:description" content="macOS 26 把经典 ECDH 排在首位，SSH 因此跳过后量子密钥交换：一条命令即可检查，一行即可修复，但先要核对 OpenSSH 版本。">
 <meta property="og:url" content="https://contextmode.ai/blog/post-quantum-ssh-on-your-mac">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-post-quantum-ssh-on-your-mac.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-post-quantum-ssh-on-your-mac.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Security · SSH: Your Mac can skip post-quantum SSH.">
+<meta property="og:image:alt" content="安全 · SSH：你的 Mac 可能跳过了后量子 SSH。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-03">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Your Mac can skip post-quantum SSH. Check it in one command.">
-<meta name="twitter:description" content="macOS 26 puts classical ECDH first, so SSH skips post-quantum key exchange. Check it in one command, fix it in one line, and check your OpenSSH version.">
+<meta name="twitter:title" content="你的 Mac 可能跳过了后量子 SSH：一条命令即可检查">
+<meta name="twitter:description" content="macOS 26 把经典 ECDH 排在首位，SSH 因此跳过后量子密钥交换：一条命令即可检查，一行即可修复，但先要核对 OpenSSH 版本。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-post-quantum-ssh-on-your-mac.png">
-<meta name="twitter:image:alt" content="Security · SSH: Your Mac can skip post-quantum SSH.">
+<meta name="twitter:image:alt" content="安全 · SSH：你的 Mac 可能跳过了后量子 SSH。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/post-quantum-ssh-on-your-mac#article","headline":"Your Mac can skip post-quantum SSH. Check it in one command.","description":"macOS 26 puts classical ECDH first, so SSH skips post-quantum key exchange. Check it in one command, fix it in one line, and check your OpenSSH version.","url":"https://contextmode.ai/blog/post-quantum-ssh-on-your-mac","mainEntityOfPage":"https://contextmode.ai/blog/post-quantum-ssh-on-your-mac","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-post-quantum-ssh-on-your-mac.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-12-03"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,99 +209,99 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>Your Mac can skip post-quantum SSH. Check it in one command.</h1>
-<p class="blog-meta"><time datetime="2026-12-03">December 3, 2026</time><span class="blog-tag">Security</span><span>5 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">On 2 December 2026, the NSA, CISA and the White House Office of the National Cyber Director told organisations to move to post-quantum cryptography faster. Nine large companies backed them the same day. Your Mac is part of that move, and the default SSH setup on macOS 26 does not use post-quantum key exchange, even when the server supports it. The check takes one command. The fix is one line in <code>~/.ssh/config</code>, but you must check your OpenSSH version first, because the wrong line stops ssh from working.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>你的 Mac 可能跳过了后量子 SSH：一条命令即可检查</h1>
+<p class="blog-meta"><time datetime="2026-12-03">December 3, 2026</time><span class="blog-tag">安全</span><span>阅读约 5 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">2026 年 12 月 2 日，NSA、CISA 和白宫国家网络主任办公室敦促各组织加快迁移到后量子密码学，九家大公司同一天发声支持。你的 Mac 也在这个进程里，而 macOS 26 的默认 SSH 配置并不使用后量子密钥交换，哪怕服务器支持。检查只要一条命令。修复只是 <code>~/.ssh/config</code> 里的一行，但必须先核对 OpenSSH 版本，因为写错一行 ssh 就起不来了。</p>
 
-<h2 id="short">The short version</h2>
+<h2 id="简明版">简明版</h2>
 <ul>
-  <li>Run <code>ssh -v git@github.com 2&gt;&amp;1 | grep "kex: algorithm"</code>. If the answer is <code>ecdh-sha2-nistp256</code> or <code>curve25519-sha256</code>, the connection is not post-quantum.</li>
-  <li>On macOS 26, the file <code>/etc/ssh/crypto.conf</code> puts classical ECDH first. A line at the top of <code>~/.ssh/config</code> overrides it.</li>
-  <li>Add the <code>mlkem768x25519-sha256</code> name only on OpenSSH 9.9 or later. On older OpenSSH, the line fails. We tested it.</li>
-  <li>Keep the <code>^</code> in the line. It keeps the classical algorithms as a fallback for old servers.</li>
+  <li>运行 <code>ssh -v git@github.com 2&gt;&amp;1 | grep "kex: algorithm"</code>。若答案是 <code>ecdh-sha2-nistp256</code> 或 <code>curve25519-sha256</code>，这条连接就不是后量子的。</li>
+  <li>在 macOS 26 上，<code>/etc/ssh/crypto.conf</code> 把经典 ECDH 排在前面。<code>~/.ssh/config</code> 顶部的一行可以盖过它。</li>
+  <li>只有在 OpenSSH 9.9 及以上才加 <code>mlkem768x25519-sha256</code> 这个名字。更老的 OpenSSH 会让这一行直接报错。我们实测过。</li>
+  <li>保留行首的 <code>^</code>。它让经典算法留在后面，给老服务器当退路。</li>
 </ul>
 
-<h2 id="news">What happened this week</h2>
-<p>The NSA, CISA and the White House Office of the National Cyber Director urged organisations to speed up the move to post-quantum cryptography. The stated reason is not a quantum computer. It is frontier AI models that solve math problems that stayed open for a long time. The agencies said this is not an immediate, widespread threat. sudolabs reports the statement in its write-up of the macOS problem.</p>
-<p>The same day, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle and SpaceX published a joint statement that backs the guidance. Cloudflare CEO Matthew Prince added: "it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards."</p>
-<p>Keep the tone calm. On 25 November, Cloudflare explained that post-quantum cryptography is still safe. Anthropic published new math on lattice problems, and the attacks it describes need quantum computers that do not exist. The post-quantum algorithms are the fix here. They are not the problem.</p>
+<h2 id="本周发生了什么">本周发生了什么</h2>
+<p>NSA、CISA 和白宫国家网络主任办公室敦促各组织加快迁移到后量子密码学。给出的理由不是量子计算机，而是前沿 AI 模型解开了悬置已久的数学难题。各机构表示这还不是即时而广泛的威胁。sudolabs 在它那篇 macOS 问题的文章里转述了这份声明。</p>
+<p>同一天，Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 和 SpaceX 发表联合声明支持这份指引。Cloudflare CEO Matthew Prince 补充说：“把加密系统迁到后量子（或许更恰当的叫法是后 AI）标准，已经刻不容缓。”</p>
+<p>语气要放平。11 月 25 日，Cloudflare 解释过后量子密码学依然安全。Anthropic 发布了关于格问题的最新数学研究，其中描述的攻击需要尚不存在的量子计算机。后量子算法是这里的解药，不是问题。</p>
 
-<h2 id="why">Why it matters for coding agents</h2>
-<p>Your coding agents run <code>git push</code> and <code>git pull</code> over SSH from your Mac. They use your SSH config and your keys. If your Mac picks a classical key exchange, every agent session that talks to a Git host over SSH uses it too. This is the "store now, decrypt later" case: someone records the traffic today and decrypts it when the attack becomes possible.</p>
+<h2 id="为什么这关系到编码智能体">为什么这关系到编码智能体</h2>
+<p>你的编码智能体从 Mac 上通过 SSH 跑 <code>git push</code> 和 <code>git pull</code>。它们用的是你的 SSH 配置和你的密钥。如果你的 Mac 选了经典密钥交换，每个通过 SSH 连接 Git 托管的智能体会话也都跟着用。这正是“先存下来，日后解密”的场景：今天有人把流量录下来，等攻击可行的那天再解开。</p>
 
-<h2 id="background">Why the Mac picks the wrong one</h2>
-<p>OpenSSH made post-quantum key exchange the default in two steps. <code>sntrup761x25519-sha512</code> is the default since OpenSSH 9.0 (April 2022). <code>mlkem768x25519-sha256</code> arrived in 9.9 and is the default since 10.0 (April 2025). OpenSSH 10.1 prints a warning when a connection is not post-quantum.</p>
-<p>macOS 26 ships <code>/etc/ssh/crypto.conf</code>. The file <code>/etc/ssh/ssh_config.d/100-macos.conf</code> includes it, and it holds this line:</p>
+<h2 id="为什么-mac-会选错">为什么 Mac 会选错</h2>
+<p>OpenSSH 分两步把后量子密钥交换变成了默认。<code>sntrup761x25519-sha512</code> 从 OpenSSH 9.0（2022 年 4 月）起是默认；<code>mlkem768x25519-sha256</code> 随 9.9 到来，从 10.0（2025 年 4 月）起成为默认。OpenSSH 10.1 会在连接不是后量子时打印警告。</p>
+<p>macOS 26 附带 <code>/etc/ssh/crypto.conf</code>。<code>/etc/ssh/ssh_config.d/100-macos.conf</code> 会引入它，里面有这一行：</p>
 <pre><code>KexAlgorithms ^ecdh-sha2-nistp256</code></pre>
-<p>In <code>ssh_config</code>, a list that starts with <code>^</code> goes to the head of the default set. So classical ECDH comes first. The client offers the first algorithm that the server also supports, and almost every server supports this one. sudolabs found this on macOS 26 with OpenSSH 10.3.</p>
-<p>The fix works because ssh reads <code>~/.ssh/config</code> before the system files, and the first value wins. A line at the top of your own file beats <code>crypto.conf</code>.</p>
+<p>在 <code>ssh_config</code> 里，以 <code>^</code> 开头的列表会插到默认集合的最前面，于是经典 ECDH 排在了第一。客户端会提供服务器也支持的第一个算法，而几乎每台服务器都支持这个。sudolabs 在装着 OpenSSH 10.3 的 macOS 26 上发现了这一点。</p>
+<p>修复之所以有效，是因为 ssh 先读 <code>~/.ssh/config</code> 再读系统文件，先写的值赢。你自己文件顶部的一行能压过 <code>crypto.conf</code>。</p>
 
-<h2 id="check">Step 1: Check</h2>
-<p>Run these three commands. Use any server in place of <code>git@github.com</code>.</p>
+<h2 id="第-1-步检查">第 1 步：检查</h2>
+<p>运行下面三条命令。<code>git@github.com</code> 可以换成任何服务器。</p>
 <pre><code>ssh -V
 ssh -v git@github.com 2&gt;&amp;1 | grep "kex: algorithm"
 ssh -G github.com | grep ^kexalgorithms</code></pre>
-<p>The second command shows the algorithm your connection really used. Read it like this:</p>
+<p>第二条命令显示你的连接真正用上的算法。对照下表来读：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>You see</th><th>It means</th></tr></thead>
+  <thead><tr><th>你看到的</th><th>含义</th></tr></thead>
   <tbody>
-    <tr><td class="mono">mlkem768x25519-sha256</td><td>Post-quantum. Good.</td></tr>
-    <tr><td class="mono">sntrup761x25519-sha512@openssh.com</td><td>Post-quantum. Good.</td></tr>
-    <tr><td class="mono">ecdh-sha2-nistp256</td><td>Not post-quantum.</td></tr>
-    <tr><td class="mono">curve25519-sha256</td><td>Not post-quantum.</td></tr>
+    <tr><td class="mono">mlkem768x25519-sha256</td><td>后量子，没问题。</td></tr>
+    <tr><td class="mono">sntrup761x25519-sha512@openssh.com</td><td>后量子，没问题。</td></tr>
+    <tr><td class="mono">ecdh-sha2-nistp256</td><td>不是后量子。</td></tr>
+    <tr><td class="mono">curve25519-sha256</td><td>不是后量子。</td></tr>
   </tbody>
 </table></div>
-<p>Example output on a Mac that has the problem:</p>
+<p>有此问题的 Mac 上的示例输出：</p>
 <pre><code>$ ssh -v git@github.com 2&gt;&amp;1 | grep "kex: algorithm"
 debug1: kex: algorithm: ecdh-sha2-nistp256</code></pre>
-<p>If you see a good name, you are done. If you see a classical name, go on.</p>
+<p>看到好名字就完事了。看到经典名字，继续往下。</p>
 
 <div class="blog-warn" role="note">
-  <p><strong>Check your version first. The wrong line stops ssh.</strong></p>
-  <p>We tested this on a Mac with macOS 14.5 and OpenSSH 9.6. The line <code>KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com</code> made ssh fail with these errors:</p>
+  <p><strong>先核对版本。写错一行，ssh 就起不来。</strong></p>
+  <p>我们在一台 macOS 14.5、OpenSSH 9.6 的 Mac 上实测过。<code>KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com</code> 这一行让 ssh 直接报错：</p>
   <pre><code>Unsupported KEX algorithm "mlkem768x25519-sha256"
 Bad SSH2 KexAlgorithms</code></pre>
-  <p>That Mac has no <code>/etc/ssh/crypto.conf</code>, and its live connection to github.com already used <code>sntrup761x25519-sha512@openssh.com</code>. It needed no fix. Run <code>ssh -V</code> before you edit any file.</p>
+  <p>那台 Mac 没有 <code>/etc/ssh/crypto.conf</code>，它连 github.com 的实际连接本来就在用 <code>sntrup761x25519-sha512@openssh.com</code>，根本不用修。改任何文件之前，先跑 <code>ssh -V</code>。</p>
 </div>
 
-<h2 id="fix">Step 2: Fix, on OpenSSH 9.9 or later</h2>
-<p>First, confirm that your ssh knows the algorithm. This command must print one line:</p>
+<h2 id="第-2-步修复openssh-99-及以上">第 2 步：修复（OpenSSH 9.9 及以上）</h2>
+<p>先确认你的 ssh 认识这个算法。这条命令必须打印出一行：</p>
 <pre><code>ssh -Q kex | grep mlkem</code></pre>
 <pre><code>mlkem768x25519-sha256</code></pre>
-<p>If it prints the line, put this at the very top of <code>~/.ssh/config</code>, above any <code>Host</code> block:</p>
+<p>如果打印了这一行，就把下面这行放到 <code>~/.ssh/config</code> 的最顶端，放在任何 <code>Host</code> 块之前：</p>
 <pre><code>KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com</code></pre>
-<p>The <code>^</code> puts these two names first and keeps the classical algorithms after them. A server that is too old for post-quantum still connects.</p>
+<p><code>^</code> 让这两个名字排最前，经典算法跟在后面。太老而不支持后量子的服务器照样连得上。</p>
 
-<h2 id="older">Step 3: On OpenSSH older than 9.9</h2>
-<p>If <code>ssh -Q kex | grep mlkem</code> prints nothing, do not add <code>mlkem768x25519-sha256</code>. That is the case that broke ssh in our test.</p>
+<h2 id="第-3-步openssh-早于-99-时">第 3 步：OpenSSH 早于 9.9 时</h2>
+<p>如果 <code>ssh -Q kex | grep mlkem</code> 什么都没打印，就不要加 <code>mlkem768x25519-sha256</code>。我们在测试里弄挂 ssh 的正是这种情况。</p>
 <ul>
-  <li>If the check in step 1 already shows <code>sntrup761x25519-sha512@openssh.com</code>, you have nothing to do.</li>
-  <li>If it does not, use this line at the top of <code>~/.ssh/config</code>:</li>
+  <li>如果第 1 步的检查已经显示 <code>sntrup761x25519-sha512@openssh.com</code>，你什么都不用做。</li>
+  <li>如果没有，就在 <code>~/.ssh/config</code> 顶部用这一行：</li>
 </ul>
 <pre><code>KexAlgorithms ^sntrup761x25519-sha512@openssh.com</code></pre>
 
-<h2 id="again">Step 4: Check again</h2>
+<h2 id="第-4-步再查一遍">第 4 步：再查一遍</h2>
 <pre><code>ssh -v git@github.com 2&gt;&amp;1 | grep "kex: algorithm"</code></pre>
-<p>Example output after the fix, on OpenSSH 9.9 or later with a server that supports it:</p>
+<p>修复之后的示例输出，OpenSSH 9.9 及以上且服务器支持：</p>
 <pre><code>debug1: kex: algorithm: mlkem768x25519-sha256</code></pre>
-<p>If the server only supports the older name, you see <code>sntrup761x25519-sha512@openssh.com</code>. Both are good. If you still see a classical name, the server does not support post-quantum key exchange. Your client is correct, and the next step is for the server.</p>
+<p>如果服务器只支持老名字，你会看到 <code>sntrup761x25519-sha512@openssh.com</code>。两个都好。如果仍看到经典名字，说明服务器不支持后量子密钥交换。你的客户端没问题，下一步轮到服务器。</p>
 
-<h2 id="servers">Step 5: Servers</h2>
-<p>Run OpenSSH 9.0 or later on the server side. Prefer 10.x, because it has <code>mlkem768x25519-sha256</code> as its default. The client and the server must share one post-quantum algorithm, or the connection falls back to a classical one.</p>
+<h2 id="第-5-步服务器侧">第 5 步：服务器侧</h2>
+<p>服务器侧跑 OpenSSH 9.0 及以上，最好 10.x，因为它默认就带 <code>mlkem768x25519-sha256</code>。客户端和服务器必须共享一个后量子算法，否则连接会退回经典算法。</p>
 
-<h2 id="sources">Sources</h2>
-<p>All pages read 3 December 2026. Thanks to sudolabs for finding the macOS cause.</p>
+<h2 id="资料来源">资料来源</h2>
+<p>所有页面均读于 2026 年 12 月 3 日。感谢 sudolabs 找到 macOS 上的成因。</p>
 <ul>
-  <li><a href="https://sudolabs.nz/blog/macos-ssh-post-quantum-key-exchange-fix">sudolabs.nz, the macOS SSH post-quantum key exchange fix</a>. It reports the 2 December guidance and the <code>crypto.conf</code> cause. Read 3 December 2026.</li>
-  <li><a href="https://blog.cloudflare.com/pq-is-still-safe/">blog.cloudflare.com, "Post-quantum cryptography is still safe"</a>, 25 November 2026. Read 3 December 2026.</li>
-  <li>Cloudflare on X, the joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle and SpaceX, and Matthew Prince's reply, 2 December 2026. Read 3 December 2026.</li>
-  <li><a href="https://www.openssh.com/pq.html">openssh.com/pq.html</a>. Read 3 December 2026.</li>
-  <li><a href="https://www.openssh.com/releasenotes.html">openssh.com/releasenotes.html</a>. Read 3 December 2026.</li>
-  <li><a href="https://man.openbsd.org/ssh_config">man.openbsd.org/ssh_config</a>, the <code>KexAlgorithms</code> entry. Read 3 December 2026.</li>
-  <li>Our own test: macOS 14.5, OpenSSH 9.6, run 3 December 2026.</li>
+  <li><a href="https://sudolabs.nz/blog/macos-ssh-post-quantum-key-exchange-fix">sudolabs.nz：macOS SSH 后量子密钥交换的修复</a>。它报道了 12 月 2 日的指引和 <code>crypto.conf</code> 这一成因。读于 2026 年 12 月 3 日。</li>
+  <li><a href="https://blog.cloudflare.com/pq-is-still-safe/">blog.cloudflare.com：“后量子密码学依然安全”</a>，2026 年 11 月 25 日。读于 2026 年 12 月 3 日。</li>
+  <li>Cloudflare 在 X 上的帖子：Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 和 SpaceX 的联合声明，以及 Matthew Prince 的回复，2026 年 12 月 2 日。读于 2026 年 12 月 3 日。</li>
+  <li><a href="https://www.openssh.com/pq.html">openssh.com/pq.html</a>。读于 2026 年 12 月 3 日。</li>
+  <li><a href="https://www.openssh.com/releasenotes.html">openssh.com/releasenotes.html</a>。读于 2026 年 12 月 3 日。</li>
+  <li><a href="https://man.openbsd.org/ssh_config">man.openbsd.org/ssh_config</a>，<code>KexAlgorithms</code> 条目。读于 2026 年 12 月 3 日。</li>
+  <li>我们自己的测试：macOS 14.5、OpenSSH 9.6，2026 年 12 月 3 日运行。</li>
 </ul>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="post-quantum-ssh-on-your-mac">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="post-quantum-ssh-on-your-mac">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

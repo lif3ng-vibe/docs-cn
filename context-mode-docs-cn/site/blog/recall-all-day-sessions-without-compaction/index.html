@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>All-day agent sessions without compaction: how Recall works</title>
-<meta name="description" content="Recall moves older work into an exact archive, not a summary. In a pre-registered A/B: 0 compactions, 9 of 10 early details exact, 37.6% lower cost.">
+<title>全天候智能体会话，无需压缩：Recall 如何运作 — Context Mode</title>
+<meta name="description" content="Recall 把较早的工作移入逐字精确的归档库，而不是一份摘要。在一次预登记的 A/B 中：0 次压缩，10 个早期细节问题答对 9 个，成本低 37.6%。">
 <link rel="canonical" href="https://contextmode.ai/blog/recall-all-day-sessions-without-compaction">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/recall-all-day-sessions-without-compaction.md" title="All-day agent sessions without compaction: how Recall works (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="All-day agent sessions without compaction: how Recall works">
-<meta property="og:description" content="Recall moves older work into an exact archive, not a summary. In a pre-registered A/B: 0 compactions, 9 of 10 early details exact, 37.6% lower cost.">
+<meta property="og:title" content="全天候智能体会话，无需压缩：Recall 如何运作 — Context Mode">
+<meta property="og:description" content="Recall 把较早的工作移入逐字精确的归档库，而不是一份摘要。在一次预登记的 A/B 中：0 次压缩，10 个早期细节问题答对 9 个，成本低 37.6%。">
 <meta property="og:url" content="https://contextmode.ai/blog/recall-all-day-sessions-without-compaction">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-recall-all-day-sessions-without-compaction.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-recall-all-day-sessions-without-compaction.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Recall: Compaction forgets your morning. An exact archive does not.">
+<meta property="og:image:alt" content="召回：压缩会忘掉你上午的工作，精确的归档库不会。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-09">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="All-day agent sessions without compaction: how Recall works">
-<meta name="twitter:description" content="Recall moves older work into an exact archive, not a summary. In a pre-registered A/B: 0 compactions, 9 of 10 early details exact, 37.6% lower cost.">
+<meta name="twitter:title" content="全天候智能体会话，无需压缩：Recall 如何运作 — Context Mode">
+<meta name="twitter:description" content="Recall 把较早的工作移入逐字精确的归档库，而不是一份摘要。在一次预登记的 A/B 中：0 次压缩，10 个早期细节问题答对 9 个，成本低 37.6%。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-recall-all-day-sessions-without-compaction.png">
-<meta name="twitter:image:alt" content="Recall: Compaction forgets your morning. An exact archive does not.">
+<meta name="twitter:image:alt" content="召回：压缩会忘掉你上午的工作，精确的归档库不会。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/recall-all-day-sessions-without-compaction#article","headline":"All-day agent sessions without compaction: how Recall works","description":"Recall moves older work into an exact archive, not a summary. In a pre-registered A/B: 0 compactions, 9 of 10 early details exact, 37.6% lower cost.","url":"https://contextmode.ai/blog/recall-all-day-sessions-without-compaction","mainEntityOfPage":"https://contextmode.ai/blog/recall-all-day-sessions-without-compaction","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-recall-all-day-sessions-without-compaction.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-09"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,115 +209,115 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>All-day agent sessions without compaction: how Recall keeps every word</h1>
-<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Recall</span><span>6 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">Keep one coding agent session open all day and it ends one of two ways: the client compacts and the agent forgets your morning, or you pay to resend the whole history on every request. Recall, part of Context Mode, gives you a third way. It moves older work into an exact archive, not a summary, and the agent reads it back word for word. In a pre-registered A/B, the session through Context Mode never compacted, answered 9 of 10 early-detail questions against 4 of 10, and cost 37.6% less.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>全天候智能体会话，无需压缩：Recall 如何留住每个字</h1>
+<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">召回</span><span>阅读约 6 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">一条编码智能体会话开上一整天，结局无非两种：客户端压缩，智能体忘掉你上午做过的事；或者每条请求都重发完整历史，账单由你买单。Context Mode 的 Recall 给你第三条路。它把较早的工作移入一个逐字精确的归档库，而不是一份摘要，智能体再逐字回读。在一次预登记的 A/B 中，走 Context Mode 的会话从未压缩，10 个早期细节问题答对 9 个（直连只答对 4 个），成本低 37.6%。</p>
 
-<h2 id="problem">The problem: your agent forgets the morning</h2>
-<p>You know the moment. The context window fills, the client compacts, and the agent now works from a summary of the last few hours.</p>
-<p>A summary is short on purpose, so it drops things:</p>
+<h2 id="问题所在你的智能体忘掉了上午">问题所在：你的智能体忘掉了上午</h2>
+<p>你一定熟悉这个时刻：上下文窗口填满，客户端压缩，智能体从此只靠着过去几小时的摘要干活。</p>
+<p>摘要天生就短，于是会漏掉东西：</p>
 <ul>
-  <li>the exact failing line from the third test run,</li>
-  <li>the reason you chose option B over option A,</li>
-  <li>a file the agent read at 10:00 that is no longer on disk,</li>
-  <li>an early instruction such as "do not touch the webhook retry code".</li>
+  <li>第三次测试运行里那行确切的失败输出，</li>
+  <li>你在方案 B 与方案 A 之间选了前者的理由，</li>
+  <li>智能体上午 10:00 读过、如今已不在磁盘上的某个文件，</li>
+  <li>某条早期指令，比如“别碰 webhook 重试那段代码”。</li>
 </ul>
-<p>Claude Code's own docs say early instructions can get lost when it compacts. Then the agent asks you the same question twice, or runs a command again just to see an old result.</p>
+<p>Claude Code 自己的文档就承认，压缩时早期指令可能丢失。于是智能体会把同一个问题问你两遍，或者只为看一眼旧结果就把命令再跑一次。</p>
 
-<h2 id="cost">The second problem: you pay for the whole history, every time</h2>
-<p>Before the window fills, each request sends the full history again. In one of our own long sessions, each request carried about 700K to 740K tokens.</p>
+<h2 id="第二个问题每一次你都在为全部历史付费">第二个问题：每一次，你都在为全部历史付费</h2>
+<p>窗口填满之前，每条请求都会把完整历史重发一遍。在我们自己的一条长会话里，每条请求带着约 700K 到 740K token。</p>
 <ul>
-  <li>While the prompt cache was warm, a request was cheap.</li>
-  <li>After a pause of more than one hour, a request cost many times more, because the provider writes the whole prompt to its cache again.</li>
+  <li>提示词缓存还热着时，一条请求很便宜。</li>
+  <li>停顿超过一小时后，一条请求会贵上许多倍，因为提供方要把整个提示词重新写进自己的缓存。</li>
 </ul>
-<p>So a long session has two bad endings: lose details, or pay for every token after every long pause.</p>
+<p>所以长会话有两种坏结局：要么丢细节，要么每次长停顿之后为每个 token 买单。</p>
 
-<h2 id="how">How Recall fixes it</h2>
-<p>Context Mode is the control plane between your coding agent and the model. Recall runs there, in the request path. Your client still sends and keeps its full history. Context Mode decides which part the model sees.</p>
-<p>When Recall acts, the model gets this, from the top:</p>
+<h2 id="recall-如何解决它">Recall 如何解决它</h2>
+<p>Context Mode 是你的编码智能体与模型之间的控制面，Recall 就在请求路径上工作。你的客户端照旧发送并保存完整历史，由 Context Mode 决定模型看到哪一部分。</p>
+<p>Recall 出手时，模型从上到下收到的是：</p>
 <ol>
-  <li>The system prompt and tools, as your client sent them.</li>
-  <li>A memory block: facts and decisions that are true now.</li>
-  <li>An index of older work. Its bytes stay the same on every request until the next layout, so the provider reads it from cache.</li>
-  <li>Recent work, unchanged. The default setting, "Balanced", keeps the newest 150K tokens in view.</li>
+  <li>系统提示词与工具，和客户端发来的一样。</li>
+  <li>一个记忆块：当下仍然成立的事实与决定。</li>
+  <li>一份较早工作的索引。在下一次布局之前，它的字节逐条请求保持不变，提供方可以从缓存读取。</li>
+  <li>近期工作，原样保留。默认档位“Balanced”让最新的 150K token 保持可见。</li>
 </ol>
-<p>The index is built by fixed rules, not by a model, so the same history always gives the same index. Every word you typed stays in it, verbatim. Each tool call becomes one line with its main input and an id:</p>
+<p>索引由固定规则生成，而非由模型生成，所以同样的历史永远得到同样的索引。你敲下的每个字都原封不动地留在里面。每次工具调用收成一行，带上主要输入和一个 id：</p>
 <pre><code>2026-10-01 21:58 user: run the billing tests and fix what fails, keep the refund window at 14 days
 → Bash "npm test -- src/billing" (context-mode-msg-3f2a…)
 → Edit src/billing/quota.ts (context-mode-msg-9b1c…)
 ← assistant: Two tests broke in quota.ts. The refund window check used … (context-mode-msg-77de…)</code></pre>
 
-<h2 id="exact">Exact text back, on demand</h2>
-<p>The agent gets older work back with one tool, <code>context-mode-search</code>:</p>
+<h2 id="按需取回逐字原文">按需取回逐字原文</h2>
+<p>智能体只需一个工具 <code>context-mode-search</code>，就能取回较早的工作：</p>
 <ul>
-  <li><code>{"docid": "context-mode-msg-3f2a…"}</code> returns the archived item byte for byte, except secrets and e-mail addresses, which are masked before storage.</li>
-  <li><code>{"q": "refund window"}</code> searches the archive and your facts.</li>
+  <li><code>{"docid": "context-mode-msg-3f2a…"}</code> 会逐字节返回归档条目，只有机密与电子邮箱地址例外，它们在入库前就被遮蔽。</li>
+  <li><code>{"q": "refund window"}</code> 在归档库和你的事实里搜索。</li>
 </ul>
-<p>If the archive holds a read of a file and a later edit of that file, the result says <code>changed at 14:02, newer: &lt;id&gt;</code>. The agent does not trust a stale copy.</p>
-<p>Two safety rules:</p>
+<p>如果归档库里既有对某个文件的读取，又有之后对该文件的编辑，结果会注明 <code>changed at 14:02, newer: &lt;id&gt;</code>。智能体不会轻信过期副本。</p>
+<p>两条安全规则：</p>
 <ul>
-  <li>A message leaves the model's view only after the archive confirms it holds an exact copy.</li>
-  <li>If a check on the new layout fails, Context Mode sends the request as it would have without Recall. It never sends a half-built layout.</li>
-</ul>
-
-<h2 id="when">When it acts, and when it stays out of the way</h2>
-<p>On most requests Recall changes nothing, so your prompt cache keeps working. It builds a new layout only at three moments:</p>
-<ul>
-  <li><strong>After a long pause.</strong> The cache has expired and the provider will write the whole prompt again anyway, so a shorter prompt costs nothing extra.</li>
-  <li><strong>At the window.</strong> When the request would pass your Context limit, the point where the client would otherwise compact.</li>
-  <li><strong>By a cost rule.</strong> While the cache is warm, when the extra reads of the growing history reach the cost of one cache write of the short layout.</li>
+  <li>一条消息只有在归档库确认已握有逐字副本之后，才会离开模型视野。</li>
+  <li>如果对新布局的校验失败，Context Mode 会按没有 Recall 时的样子发送请求，绝不发出半成品布局。</li>
 </ul>
 
-<h2 id="proof">The proof: a pre-registered A/B</h2>
-<p>We fixed the rules on 2026-10-04 before the first pair ran. Both arms used Claude Code 2.1.283 on Claude Opus 5.5 with a real 200,000-token window. Each ran the same 30-step coding day: plant four facts, read reference files, print three reports that are then deleted, fix three tests, add a CSV export, then answer ten questions about early details.</p>
-<p>One arm talked to Anthropic directly. The other went through Context Mode, with the Context limit set to 100,000 so Recall would act. Dollars are Anthropic list price applied to the token counts Anthropic returned.</p>
-<figure class="bl-fig" aria-label="Exact answers to 10 early-detail questions: 4 with Claude Code direct, 9 through Context Mode">
+<h2 id="何时出手何时袖手旁观">何时出手，何时袖手旁观</h2>
+<p>在大多数请求上 Recall 什么都不改，你的提示词缓存照常生效。它只在三个时刻构建新布局：</p>
+<ul>
+  <li><strong>长停顿之后。</strong>缓存已经过期，提供方横竖要把整个提示词重写一遍，短一点的提示词不多花一分钱。</li>
+  <li><strong>触到窗口时。</strong>当请求即将越过你的 Context 上限——这正是客户端本来要压缩的位置。</li>
+  <li><strong>由开销规则触发。</strong>缓存还热时，若反复读取不断增长的历史的额外开销，已经逼近把短布局写一次缓存的代价。</li>
+</ul>
+
+<h2 id="证据一次预登记的-ab">证据：一次预登记的 A/B</h2>
+<p>第一条配对开跑之前，我们已在 2026-10-04 把规则定死。两条臂都用 Claude Code 2.1.283、Claude Opus 5.5，配真实的 200,000 token 窗口。各自跑完同样的 30 步编码日：埋下四条事实、读参考文件、打印三份随后删除的报告、修三个测试、加一个 CSV 导出，最后回答十个关于早期细节的问题。</p>
+<p>一条臂直连 Anthropic，另一条走 Context Mode，并把 Context 上限设为 100,000，好让 Recall 出手。金额按 Anthropic 牌价乘以其返回的 token 计数计算。</p>
+<figure class="bl-fig" aria-label="10 个早期细节问题的确切回答数：Claude Code 直连 4 个，走 Context Mode 9 个">
   <div class="bl-bars">
-    <div class="bl-bar"><b>Claude Code direct</b><span class="t"><i style="--w:40%"></i></span><em>4 of 10</em></div>
-    <div class="bl-bar now"><b>Through Context Mode</b><span class="t"><i style="--w:90%"></i></span><em>9 of 10</em></div>
+    <div class="bl-bar"><b>Claude Code 直连</b><span class="t"><i style="--w:40%"></i></span><em>4/10</em></div>
+    <div class="bl-bar now"><b>走 Context Mode</b><span class="t"><i style="--w:90%"></i></span><em>9/10</em></div>
   </div>
-  <figcaption>Exact answers to ten questions about early details, mean of 3 pairs. Through Context Mode, pairs ranged from 7 to 10.</figcaption>
+  <figcaption>十个早期细节问题的确切回答数，3 组配对的均值。走 Context Mode 时，各组在 7 到 10 之间。</figcaption>
 </figure>
 <div class="tablewrap"><table>
-  <thead><tr><th>Mean of 3 pairs</th><th>Claude Code direct</th><th>Through Context Mode</th></tr></thead>
+  <thead><tr><th>3 组配对均值</th><th>Claude Code 直连</th><th>走 Context Mode</th></tr></thead>
   <tbody>
-    <tr><td>Cost per run</td><td class="mono">100%</td><td class="mono">37.6% less</td></tr>
-    <tr><td>Exact answers, of 10</td><td class="mono">4</td><td class="mono">9 (7 to 10)</td></tr>
-    <tr><td>Compactions</td><td class="mono">3</td><td class="mono">0</td></tr>
-    <tr><td>Task checks, of 8</td><td class="mono">8</td><td class="mono">8</td></tr>
-    <tr><td>Tokens sent per call, mean</td><td class="mono">102,186</td><td class="mono">48,743</td></tr>
+    <tr><td>单次运行开销</td><td class="mono">100%</td><td class="mono">低 37.6%</td></tr>
+    <tr><td>确切回答数（满分 10）</td><td class="mono">4</td><td class="mono">9（7 到 10）</td></tr>
+    <tr><td>压缩次数</td><td class="mono">3</td><td class="mono">0</td></tr>
+    <tr><td>任务核查（满分 8）</td><td class="mono">8</td><td class="mono">8</td></tr>
+    <tr><td>每次调用发送的 token 均值</td><td class="mono">102,186</td><td class="mono">48,743</td></tr>
   </tbody>
 </table></div>
-<p>Direct Claude Code compacted three times. It lost every deleted report and every constant from the files it read. Through Context Mode, the deleted reports came back from the archive in every pair. Both arms passed all 8 task checks.</p>
+<p>直连的 Claude Code 压缩了三次，删掉的报告和读过的文件里的常量全部丢失。走 Context Mode 时，每组配对里被删的报告都能从归档库找回。两条臂都通过了全部 8 项任务核查。</p>
 
-<h2 id="honest">Where the saving really comes from</h2>
-<p>Recall's job is to keep the details, not to cut the bill on a short run. On this run, Recall's own line in our ledger was negative: the new layout's cache write cost more than it saved. Most of the 37.6% came from the rest of Context Mode, such as smaller tool outputs, and from never compacting. In an earlier run where Recall never acted, the Context Mode arm answered 10 of 10.</p>
-<p>It is also slower per request. Time to first token, p50, was 4.6&nbsp;s through Context Mode against 2.2&nbsp;s direct. The 30 steps took 393&nbsp;s against 329&nbsp;s.</p>
-<p>More results:</p>
+<h2 id="节省究竟从哪里来">节省究竟从哪里来</h2>
+<p>Recall 的职责是留住细节，不是在短任务里砍账单。这一次运行中，Recall 自己在账本上的那一行是负数：新布局的缓存写入比它省下的还贵。37.6% 的大头来自 Context Mode 的其余部分，比如更小的工具输出，也来自从不压缩。在更早一次 Recall 全程未出手的运行里，Context Mode 那条臂 10 题全对。</p>
+<p>每条请求也更慢。首 token 时间 p50，走 Context Mode 为 4.6&nbsp;s，直连 2.2&nbsp;s；30 步合计 393&nbsp;s，直连 329&nbsp;s。</p>
+<p>更多结果：</p>
 <ul>
-  <li><strong>1M window</strong> (separate run, 4 pairs, 2026-10-03): the Context Mode arm cost 59.0% less. It answered 10, 10, 10 and 8 of 10 exactly. Direct answered 10 of 10 every time, because at 1M it never had to compact.</li>
-  <li><strong>One real session, not a benchmark:</strong> before Recall acted, each request sent a mean of 757,803 tokens. Where Recall held, the mean was 150,638 tokens, with no upstream errors and no compaction in that window.</li>
+  <li><strong>1M 窗口</strong>（另一次运行，4 组配对，2026-10-03）：Context Mode 臂开销低 59.0%，确切回答依次为 10、10、10、8。直连每次都 10 题全对，因为在 1M 窗口下它根本不必压缩。</li>
+  <li><strong>一条真实会话，而非基准测试：</strong>Recall 出手前，每条请求平均发送 757,803 token；Recall 接管后均值为 150,638 token，该区间内没有上游报错，也没有压缩。</li>
 </ul>
 
-<h2 id="incident">One bug it taught us</h2>
-<p>On 2026-10-08, from 08:33 to 11:04 UTC, turns that used Recall waited as long as 15&nbsp;s. Between 08:33 and 10:40, all 201 Recall reads returned an error. The cause was one line in a wrapper around a Durable Object stub:</p>
+<h2 id="顺带抓到的一个-bug">顺带抓到的一个 bug</h2>
+<p>2026-10-08 的 08:33 至 11:04（UTC），用到 Recall 的轮次最长等了 15&nbsp;s。08:33 到 10:40 之间，201 次 Recall 读取全部报错。根源是 Durable Object stub 外面那层包装里的一行：</p>
 <pre><code>// before
 (a) =&gt; v.apply(t, a)
 // after
 (a) =&gt; Reflect.apply(v, t, a)</code></pre>
-<p>A Cloudflare RPC stub answers every property access with another stub. So <code>.apply</code> there is a remote call to a method named "apply", which does not exist. <code>.bind</code> and <code>.call</code> fail the same way. We fixed all 15 call sites in 11 files and added a regression test. After the fix, 47 of 47 Recall reads succeeded, p50 9&nbsp;ms. More in <a href="/docs-cn/context-mode/blog/slipstream">Slipstream</a>.</p>
+<p>Cloudflare 的 RPC stub 对任何属性访问都回给你另一个 stub，所以这里的 <code>.apply</code> 其实是远程调用一个名为“apply”的方法——而它并不存在。<code>.bind</code> 和 <code>.call</code> 也是一样地失败。我们修掉了 11 个文件里的全部 15 处调用点，并补了一条回归测试。修复后 47 次 Recall 读取全部成功，p50 为 9&nbsp;ms。详见 <a href="/docs-cn/context-mode/blog/slipstream">Slipstream</a>。</p>
 
-<h2 id="try">How to try it</h2>
+<h2 id="怎么试">怎么试</h2>
 <pre><code>npx @context-mode/cli</code></pre>
 <ul>
-  <li>It signs you in and writes one config change per agent, Claude Code or Codex. Node 20.12 or later.</li>
-  <li>Recall is on in every plan, and you can start free with no card. See <a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a>.</li>
-  <li>Your own Anthropic or OpenAI account pays the model.</li>
-  <li>To undo it: <code>npx @context-mode/cli disconnect</code>.</li>
+  <li>它会帮你登录，并为每个智能体（Claude Code 或 Codex）写入一处配置改动。需要 Node 20.12 或更高版本。</li>
+  <li>所有套餐都默认开启 Recall，无需信用卡即可免费开始。参见<a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a>。</li>
+  <li>模型费用走你自己的 Anthropic 或 OpenAI 账户。</li>
+  <li>想撤销：<code>npx @context-mode/cli disconnect</code>。</li>
 </ul>
-<p>Start with the <a href="/docs-cn/context-mode/docs/quick-start">Quick start</a>. Read how Recall works on the <a href="/docs-cn/context-mode/recall">Recall page</a> and in the <a href="/docs-cn/context-mode/docs/recall">Recall docs</a>.</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="recall-all-day-sessions-without-compaction">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<p>从<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>入手。Recall 的原理见<a href="/docs-cn/context-mode/recall">召回页</a>与<a href="/docs-cn/context-mode/docs/recall">召回文档</a>。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="recall-all-day-sessions-without-compaction">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

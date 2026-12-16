@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Your agent pays for the same test log on every call</title>
-<meta name="description" content="Coding agents resend every tool result on every call. Context Mode folds a 17 KB test log to 1.2 KB and keeps every byte in your archive.">
+<title>你的智能体每次调用都在为同一份测试日志付费 — Context Mode</title>
+<meta name="description" content="编码智能体每次调用都重发每个工具结果。Context Mode 把 17 KB 的测试日志折叠到 1.2 KB，每个字节都留在你的归档库里。">
 <link rel="canonical" href="https://contextmode.ai/blog/where-your-agent-tokens-go">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/where-your-agent-tokens-go.md" title="Your agent pays for the same test log on every call (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Your agent pays for the same test log on every call">
-<meta property="og:description" content="Coding agents resend every tool result on every call. Context Mode folds a 17 KB test log to 1.2 KB and keeps every byte in your archive.">
+<meta property="og:title" content="你的智能体每次调用都在为同一份测试日志付费 — Context Mode">
+<meta property="og:description" content="编码智能体每次调用都重发每个工具结果。Context Mode 把 17 KB 的测试日志折叠到 1.2 KB，每个字节都留在你的归档库里。">
 <meta property="og:url" content="https://contextmode.ai/blog/where-your-agent-tokens-go">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-where-your-agent-tokens-go.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-where-your-agent-tokens-go.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Saving: Pay for the failing test, not the 599 that passed.">
+<meta property="og:image:alt" content="节省：为失败的那个测试付费，而不是通过的 599 个。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-09">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Your agent pays for the same test log on every call">
-<meta name="twitter:description" content="Coding agents resend every tool result on every call. Context Mode folds a 17 KB test log to 1.2 KB and keeps every byte in your archive.">
+<meta name="twitter:title" content="你的智能体每次调用都在为同一份测试日志付费 — Context Mode">
+<meta name="twitter:description" content="编码智能体每次调用都重发每个工具结果。Context Mode 把 17 KB 的测试日志折叠到 1.2 KB，每个字节都留在你的归档库里。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-where-your-agent-tokens-go.png">
-<meta name="twitter:image:alt" content="Saving: Pay for the failing test, not the 599 that passed.">
+<meta name="twitter:image:alt" content="节省：为失败的那个测试付费，而不是通过的 599 个。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/where-your-agent-tokens-go#article","headline":"Your agent pays for the same test log on every call","description":"Coding agents resend every tool result on every call. Context Mode folds a 17 KB test log to 1.2 KB and keeps every byte in your archive.","url":"https://contextmode.ai/blog/where-your-agent-tokens-go","mainEntityOfPage":"https://contextmode.ai/blog/where-your-agent-tokens-go","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-where-your-agent-tokens-go.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-09"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,107 +209,107 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>Your agent pays for the same test log on every call</h1>
-<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Saving</span><span>6 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">A coding agent sends the whole conversation to the model on every call, so a test log it read once is paid for again and again. Context Mode folds that output the first time it comes back, and keeps every byte in your archive. Paired runs of Claude Code show where that lowers the bill.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>你的智能体每次调用都在为同一份测试日志付费</h1>
+<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">节省</span><span>阅读约 6 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">编码智能体每次调用都把整段对话发给模型，所以它只读过一次的测试日志会被一遍又一遍地付费。Context Mode 在输出第一次返回时就把它折叠，并把每个字节都存进你的归档库。Claude Code 的配对运行展示了这一切在哪些地方把账单压下来。</p>
 
-<h2 id="problem">The problem: you pay for old output on every call</h2>
-<p>You ask your agent to run the tests. It reads the result, fixes one thing, and moves on. You think that test run is done. It is not.</p>
-<p>A coding agent does not send the model one message at a time. It sends the whole conversation on every call: the system prompt, the tool schemas, every earlier turn and every tool result so far. A test run the agent read at step 3 is still in the request at step 30.</p>
-<p>Four things set what a session costs:</p>
+<h2 id="问题所在你为旧输出按次买单">问题所在：你为旧输出按次买单</h2>
+<p>你让智能体跑测试。它读完结果，修好一处，继续往下走。你以为那次测试就此结束，其实没有。</p>
+<p>编码智能体不是一次给模型发一条消息，而是每次调用都发整段对话：系统提示词、工具 schema、之前每一轮，以及到目前为止的每个工具结果。智能体在第 3 步读的那次测试运行，到第 30 步还躺在请求里。</p>
+<p>决定一条会话开销的是四件事：</p>
 <ul>
-  <li><strong>Tool output stays.</strong> A test run, a log or a JSON file enters the conversation and rides along on every later call. Claude Code saves Bash output over 30,000 characters to a file and shows a preview. Output under that line enters the prompt whole.</li>
-  <li><strong>Re-reads.</strong> Agents often read the same thing twice.</li>
-  <li><strong>Cache rewrites.</strong> The provider caches the start of the prompt. If something edits text inside that part, the next call writes it to cache again.</li>
-  <li><strong>Start cost.</strong> Tool schemas and the system prompt sit at the head of every request. In one recording (131 request bodies, 2026-08-14), a trivial 148,034-byte turn held 105,258 bytes of tool schemas and 27,951 bytes of system prompt. The user's own words were 234 bytes.</li>
+  <li><strong>工具输出会留下。</strong>一次测试运行、一份日志或一个 JSON 文件进入对话后，会在之后每次调用里跟着走。Claude Code 会把超过 30,000 字符的 Bash 输出存进文件，只显示预览；在这条线以下的输出则原封不动进入提示词。</li>
+  <li><strong>重复读取。</strong>智能体常常把同一份东西读两遍。</li>
+  <li><strong>缓存重写。</strong>提供方会缓存提示词的开头部分。一旦有东西改动了这段文字，下一次调用就得重新写一遍缓存。</li>
+  <li><strong>起步开销。</strong>工具 schema 和系统提示词蹲在每条请求的头上。在一份录制（131 个请求体，2026-08-14）里，一个无足轻重的 148,034 字节轮次里，工具 schema 占了 105,258 字节，系统提示词占 27,951 字节，而用户自己说的话只有 234 字节。</li>
 </ul>
-<p>Cache prices set the rules. On Claude Opus 5.5 the list price per million tokens is $4 for fresh input, $8 for a 1-hour cache write, $0.20 for a cache read and $20 for output (<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Anthropic prompt caching</a>). A cached token costs a twentieth of a fresh one. A token written to cache costs twice a fresh one. So a change that rewrites cached text can cost more than it saves. Context Mode is built around that fact.</p>
+<p>缓存价格定下了游戏规则。Claude Opus 5.5 上每百万 token 的牌价是：新鲜输入 $4，1 小时缓存写入 $8，缓存读取 $0.20，输出 $20（<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Anthropic prompt caching</a>）。缓存命中一个 token 的价钱是新鲜 token 的二十分之一，而写进缓存的一个 token 则是新鲜 token 的两倍。所以一个重写缓存文字的改动，可能花的比省的还多。Context Mode 正是围绕这个事实构建的。</p>
 
-<h2 id="folding">The fix: pay for the failing test, not the 599 that passed</h2>
-<p>Context Mode sits between your agent and the model. When a shell or search result comes back (Bash and Grep in Claude Code, exec and exec_command in Codex), it runs 15 filters on it, in a fixed order, before the model reads it.</p>
-<p>Take the common case. Your agent runs <code>npm test</code>. 600 tests, 1 fails.</p>
-<figure class="bl-fig" aria-label="npm test with 600 tests and 1 failure: 17.0 KB printed, 1.2 KB read by the model">
+<h2 id="解法为失败的那个测试付费而不是通过的-599-个">解法：为失败的那个测试付费，而不是通过的 599 个</h2>
+<p>Context Mode 坐在你的智能体与模型之间。每当一个 shell 或搜索结果返回（Claude Code 里的 Bash 和 Grep，Codex 里的 exec 和 exec_command），它会在模型读取之前，按固定顺序对其跑 15 道过滤器。</p>
+<p>拿最常见的情形说。你的智能体跑 <code>npm test</code>：600 个测试，1 个失败。</p>
+<figure class="bl-fig" aria-label="npm test 600 个测试 1 个失败：打印 17.0 KB，模型读取 1.2 KB">
   <div class="bl-bars">
-    <div class="bl-bar"><b>What the test runner printed</b><span class="t"><i style="--w:100%"></i></span><em>17.0 KB</em></div>
-    <div class="bl-bar now"><b>What the model reads</b><span class="t"><i style="--w:7.1%"></i></span><em>1.2 KB</em></div>
+    <div class="bl-bar"><b>测试运行器打印的</b><span class="t"><i style="--w:100%"></i></span><em>17.0 KB</em></div>
+    <div class="bl-bar now"><b>模型读到的</b><span class="t"><i style="--w:7.1%"></i></span><em>1.2 KB</em></div>
   </div>
-  <figcaption>The failing test, its assertion and the summary line stay exactly as printed. The 599 passing lines become one counted line.</figcaption>
+  <figcaption>失败的测试、它的断言和汇总行照原样保留。599 行通过的结果收成一行计数。</figcaption>
 </figure>
-<p>The model sees this in place of the passing tests:</p>
+<p>模型看到的，是这行替代通过测试的文字：</p>
 <pre><code>… 599 passing tests folded (599 lines)</code></pre>
-<p>A label after it names an archive id of the form <code>context-mode-toolcap-&lt;hash&gt;-&lt;length&gt;</code>. The same filter on a Ruby <code>minitest -v</code> run with 401 tests and 1 failure took 16.2&nbsp;KB to 0.7&nbsp;KB. Both sizes come from the test fixtures of our folding A/B (Claude Haiku 4.5, 2026-09-26).</p>
-<p>The other filters work the same way:</p>
+<p>后面跟着一个标签，指向形如 <code>context-mode-toolcap-&lt;hash&gt;-&lt;length&gt;</code> 的归档 id。同一个过滤器跑一次带 401 个测试、1 个失败的 Ruby <code>minitest -v</code>，则从 16.2&nbsp;KB 压到 0.7&nbsp;KB。两个数字都来自我们折叠 A/B（Claude Haiku 4.5，2026-09-26）的测试夹具。</p>
+<p>其余过滤器也是同一套思路：</p>
 <ul>
-  <li>Progress redraws keep only their last frame, and colour codes go.</li>
-  <li>Install and build progress folds into counted lines.</li>
-  <li>A run of library stack frames becomes one line. Your own frames stay.</li>
-  <li>Repeated lines are counted once.</li>
-  <li>Search matches and build errors are grouped by file.</li>
+  <li>进度条重绘只留最后一帧，颜色码一并去掉。</li>
+  <li>安装与构建进度折叠成计数行。</li>
+  <li>一串库的栈帧收成一行，你自己的栈帧保留。</li>
+  <li>重复出现的行只计一次。</li>
+  <li>搜索命中与构建报错按文件归组。</li>
 </ul>
 
-<h2 id="safe">What folding never drops</h2>
+<h2 id="折叠从不丢掉什么">折叠从不丢掉什么</h2>
 <ul>
-  <li><strong>Nothing is dropped.</strong> The full output goes to your archive before the short view is made. The agent reads it back with <code>context-mode-search</code> and the id, with an offset for later pages.</li>
-  <li><strong>Failures stay.</strong> Test and build filters keep failing tests, error lines and summaries as printed. A line no filter knows stays as printed.</li>
-  <li><strong>Small output passes through.</strong> Results under 1,024 characters are not touched. A fold is kept only if it saves at least 768 characters and 10% of the result.</li>
-  <li><strong>File reads are never folded.</strong> The model edits files from what Read returns, so Read and tool-server (MCP) results skip folding.</li>
-  <li><strong>First sight only.</strong> Context Mode changes a result only the first time it passes, and the change depends only on its text. Every later request carries the same bytes, so the provider keeps reading them from cache.</li>
+  <li><strong>什么都不丢。</strong>在生成短视图之前，完整输出先进你的归档库。智能体用 <code>context-mode-search</code> 和那个 id 把它回读出来，还可用 offset 翻到后面的页。</li>
+  <li><strong>失败信息保留。</strong>测试与构建过滤器会按打印原样保留失败的测试、报错行和汇总。任何过滤器不认识的行也照原样保留。</li>
+  <li><strong>小输出直接放行。</strong>1,024 字符以下的结果碰都不碰。只有当折叠至少省下 768 字符且达到结果的 10% 时，折叠才会被采用。</li>
+  <li><strong>文件读取从不折叠。</strong>模型是照着 Read 的返回去改文件的，所以 Read 与工具服务器（MCP）的结果跳过折叠。</li>
+  <li><strong>只在第一眼。</strong>Context Mode 只在结果第一次经过时改动它，而且改动只取决于文本本身。之后每条请求携带同样的字节，提供方能持续从缓存读取。</li>
 </ul>
 
-<h2 id="code-mode">When the output is data: read 7 MB, send 407 bytes</h2>
-<p>Folding helps when output is noise. Some output is data the agent must compute over. For that, Context Mode adds two tools:</p>
+<h2 id="当输出是数据读-7-mb-只发-407-字节">当输出是数据：读 7 MB，只发 407 字节</h2>
+<p>输出是噪声时，折叠很管用。可有些输出是智能体必须拿来计算的数据。为此，Context Mode 加了两个工具：</p>
 <ul>
-  <li><code>context-mode-run-code</code> runs JavaScript in a sandboxed isolate, for public pages and APIs.</li>
-  <li><code>context-mode-run-local</code> turns into your agent's own shell call, for local files.</li>
+  <li><code>context-mode-run-code</code> 在沙箱隔离环境里跑 JavaScript，面向公开页面与 API。</li>
+  <li><code>context-mode-run-local</code> 转成你智能体自己的 shell 调用，面向本地文件。</li>
 </ul>
-<p>The model writes a short program, the program reads the data, and only what it returns enters the conversation. We call this Code Mode.</p>
-<p>One hand-measured example (one query on 2026-09-29, not a benchmark figure). Question: how many versions of react are on npm?</p>
+<p>模型写一小段程序，程序去读数据，只有它的返回值进入对话。我们管这叫 Code Mode。</p>
+<p>一个手工测量的例子（2026-09-29 的一次查询，不是基准数字）。问题：npm 上的 react 有多少个版本？</p>
 <ul>
-  <li>The npm registry document for react was 7,011,585 bytes, with 2,959 versions.</li>
-  <li>Claude Code's fetch tool passes the first 100,000 characters of a page to a helper model: about 1.4% of that document.</li>
-  <li>A 10-line script read the whole document and returned 407 bytes: the version count, the dist-tags, and the first and latest stable release with their dates.</li>
+  <li>npm 上 react 的 registry 文档有 7,011,585 字节，含 2,959 个版本。</li>
+  <li>Claude Code 的 fetch 工具把页面的前 100,000 字符交给一个辅助模型：约为该文档的 1.4%。</li>
+  <li>一个 10 行的脚本读完整份文档，只返回 407 字节：版本数、dist-tags，以及最早和最新的稳定版及其日期。</li>
 </ul>
-<p>The pattern is public: Anthropic's post on code execution with MCP and Cloudflare's Code Mode post both describe it. What we add is running it inside the agent you already use, with <a href="/docs-cn/context-mode/protect">Protect</a> checks on every host the script calls and a full archive of the output.</p>
+<p>这个套路并不新鲜：Anthropic 那篇讲 MCP 代码执行的博文和 Cloudflare 的 Code Mode 博文都描述过它。我们加的东西，是让它跑进你已经在用的智能体里，对脚本访问的每个主机做 <a href="/docs-cn/context-mode/protect">Protect</a> 检查，并把输出完整归档。</p>
 
-<h2 id="proof">Proof: paired benchmarks in dollars</h2>
-<p>Bytes are not dollars. The bill depends on cache reads, cache writes and how many turns the agent takes. So we run paired tests: the same task with Claude Code going direct to the model and through Context Mode, back to back, on one API key.</p>
+<h2 id="证据用美元计的配对基准">证据：用美元计的配对基准</h2>
+<p>字节不等于美元。账单取决于缓存读取、缓存写入，以及智能体走了多少轮。所以我们做配对测试：同一个任务，Claude Code 直连模型与走 Context Mode 背靠背各跑一遍，用同一个 API key。</p>
 <ul>
-  <li>The latest run was on 2026-12-12 to 2026-12-14, with Claude Code 2.1.331.</li>
-  <li>Direct cost is Claude Code's own result. Context Mode cost is the gateway's ledger, with its own extra calls.</li>
-  <li>Every pair, with its dollars and check, is in the <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">evidence</a>.</li>
+  <li>最近一次运行在 2026-12-12 至 2026-12-14，用的是 Claude Code 2.1.331。</li>
+  <li>直连开销取 Claude Code 自己的结果；Context Mode 开销取网关账本，含它自己的额外调用。</li>
+  <li>每一组配对连同金额与核查，都在<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">实证数据</a>里。</li>
 </ul>
-<p>These are the tasks where Claude Code cost less through Context Mode in every pair:</p>
+<p>下面这些任务，每组配对里 Claude Code 走 Context Mode 都更便宜：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Task</th><th>Model</th><th>Paired runs</th><th>Date</th><th>Through Context Mode</th></tr></thead>
+  <thead><tr><th>任务</th><th>模型</th><th>配对运行</th><th>日期</th><th>走 Context Mode</th></tr></thead>
   <tbody>
-    <tr><td>Look up a fact in a long web page</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/look-up-a-fact-in-a-long-web-page-haiku">79.3% lower cost</a></td></tr>
-    <tr><td>Facts from three spec pages</td><td>Claude Haiku 5.5</td><td class="mono">6</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-three-spec-pages-haiku">77.5% lower cost</a></td></tr>
-    <tr><td>Fix a red test in a Ruby project</td><td>Claude Opus 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus">32.2% lower cost</a></td></tr>
-    <tr><td>Facts from big public documents</td><td>Claude Haiku 5.5</td><td class="mono">15</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">22.7% lower cost</a></td></tr>
-    <tr><td>Questions about a week of server logs</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">21.9% lower cost</a></td></tr>
-    <tr><td>Questions about a payments export</td><td>Claude Haiku 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-payments-export-haiku">12.8% lower cost</a></td></tr>
-    <tr><td>Fix five failing areas of one repo</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">10.3% lower cost</a></td></tr>
-    <tr><td>Change a config file safely</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/change-a-config-file-safely-haiku">6.1% lower cost</a></td></tr>
+    <tr><td>在长网页里查一个事实</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/look-up-a-fact-in-a-long-web-page-haiku">成本低 79.3%</a></td></tr>
+    <tr><td>从三页规格说明里取事实</td><td>Claude Haiku 5.5</td><td class="mono">6</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-three-spec-pages-haiku">成本低 77.5%</a></td></tr>
+    <tr><td>修 Ruby 项目里的一个红测试</td><td>Claude Opus 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus">成本低 32.2%</a></td></tr>
+    <tr><td>从大型公开文档里取事实</td><td>Claude Haiku 5.5</td><td class="mono">15</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">成本低 22.7%</a></td></tr>
+    <tr><td>回答关于一周服务器日志的问题</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">成本低 21.9%</a></td></tr>
+    <tr><td>回答关于支付导出数据的问题</td><td>Claude Haiku 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-payments-export-haiku">成本低 12.8%</a></td></tr>
+    <tr><td>修好一个仓库里五处失败</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">成本低 10.3%</a></td></tr>
+    <tr><td>安全地改一个配置文件</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/change-a-config-file-safely-haiku">成本低 6.1%</a></td></tr>
   </tbody>
 </table></div>
 
-<p>The saving belongs to all of Context Mode, not one feature: no run isolates folding or Code Mode. The pairs behind each row are in the <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">evidence</a>.</p>
+<p>这份节省属于整个 Context Mode，不是哪个单一功能：没有任何一次运行单独隔离折叠或 Code Mode。每行背后的配对数据都在<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">实证数据</a>里。</p>
 
-<h2 id="try">How to try it</h2>
+<h2 id="怎么试">怎么试</h2>
 <pre><code>npx @context-mode/cli          # sign in and connect Claude Code, then restart it
 git clone https://github.com/expressjs/express.git &amp;&amp; cd express &amp;&amp; npm install
 claude</code></pre>
-<p>Ask: "Run the full test suite and tell me if anything fails." <code>npm test</code> prints about 70&nbsp;KB here, one line per test. In our runs (2026-10-04, Claude Haiku 4.5, three runs on new test accounts), the agent reported 1261 passing tests and the status line said <code>kept 71 KB out</code>. Your numbers will differ: a second run said 65&nbsp;KB, and a run where the agent grepped the log first said 5&nbsp;KB.</p>
+<p>问它：“跑一遍完整测试套件，告诉我有没有失败的。”这里的 <code>npm test</code> 会打印约 70&nbsp;KB，一行一个测试。在我们的运行里（2026-10-04，Claude Haiku 4.5，新建测试账号各跑三次），智能体报告 1261 个测试通过，状态行显示 <code>kept 71 KB out</code>。你的数字会不一样：第二次运行是 65&nbsp;KB，而让智能体先 grep 日志的那次只有 5&nbsp;KB。</p>
 <ul>
-  <li>Setup: <a href="/docs-cn/context-mode/docs/quick-start">Quick start</a>.</li>
-  <li>Every filter and rule: <a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a> and <a href="/docs-cn/context-mode/context-saving">Context saving</a>.</li>
-  <li>Scripts over data: <a href="/docs-cn/context-mode/code-mode">Code Mode</a>.</li>
-  <li>Full tables and method: <a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a>.</li>
-  <li>Plans: <a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a>. Free gives 1,000 requests once, with every feature. Your own Anthropic or OpenAI account pays the model, and we add no fee on tokens.</li>
+  <li>安装配置：<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>。</li>
+  <li>每道过滤器与规则：<a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a>与<a href="/docs-cn/context-mode/context-saving">上下文节省</a>。</li>
+  <li>用脚本处理数据：<a href="/docs-cn/context-mode/code-mode">代码模式</a>。</li>
+  <li>完整表格与方法：<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>。</li>
+  <li>套餐：<a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a>。免费档一次性给 1,000 次请求，功能全开。模型费用走你自己的 Anthropic 或 OpenAI 账户，我们不在 token 上加价。</li>
 </ul>
-<p>To leave, remove <code>ANTHROPIC_BASE_URL</code> from <code>~/.claude/settings.json</code>.</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="where-your-agent-tokens-go">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<p>想退出，从 <code>~/.claude/settings.json</code> 里删掉 <code>ANTHROPIC_BASE_URL</code> 即可。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="where-your-agent-tokens-go">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

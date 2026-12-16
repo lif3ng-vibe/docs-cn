@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Rules your coding agent cannot rename its way around</title>
-<meta name="description" content="Protect reads what each agent tool call does, not its name, so .env reads, pushes to main and rm -rf ~ are refused. 126 of 126 production checks pass.">
+<title>你的编码智能体无法靠改名绕过的规则 — Context Mode</title>
+<meta name="description" content="Protect 看的是每条智能体工具调用做了什么，而不是它叫什么，所以读 .env、推 main、rm -rf ~ 都会被拒。生产环境 126 项检查全部通过。">
 <link rel="canonical" href="https://contextmode.ai/blog/protect-rules-for-coding-agents">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents.md" title="Rules your coding agent cannot rename its way around (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Rules your coding agent cannot rename its way around">
-<meta property="og:description" content="Protect reads what each agent tool call does, not its name, so .env reads, pushes to main and rm -rf ~ are refused. 126 of 126 production checks pass.">
+<meta property="og:title" content="你的编码智能体无法靠改名绕过的规则 — Context Mode">
+<meta property="og:description" content="Protect 看的是每条智能体工具调用做了什么，而不是它叫什么，所以读 .env、推 main、rm -rf ~ 都会被拒。生产环境 126 项检查全部通过。">
 <meta property="og:url" content="https://contextmode.ai/blog/protect-rules-for-coding-agents">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-protect-rules-for-coding-agents.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-protect-rules-for-coding-agents.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Protect: Rules your coding agent cannot rename its way around.">
+<meta property="og:image:alt" content="保护：你的编码智能体无法靠改名绕过的规则。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-09">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Rules your coding agent cannot rename its way around">
-<meta name="twitter:description" content="Protect reads what each agent tool call does, not its name, so .env reads, pushes to main and rm -rf ~ are refused. 126 of 126 production checks pass.">
+<meta name="twitter:title" content="你的编码智能体无法靠改名绕过的规则 — Context Mode">
+<meta name="twitter:description" content="Protect 看的是每条智能体工具调用做了什么，而不是它叫什么，所以读 .env、推 main、rm -rf ~ 都会被拒。生产环境 126 项检查全部通过。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-protect-rules-for-coding-agents.png">
-<meta name="twitter:image:alt" content="Protect: Rules your coding agent cannot rename its way around.">
+<meta name="twitter:image:alt" content="保护：你的编码智能体无法靠改名绕过的规则。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/protect-rules-for-coding-agents#article","headline":"Rules your coding agent cannot rename its way around","description":"Protect reads what each agent tool call does, not its name, so .env reads, pushes to main and rm -rf ~ are refused. 126 of 126 production checks pass.","url":"https://contextmode.ai/blog/protect-rules-for-coding-agents","mainEntityOfPage":"https://contextmode.ai/blog/protect-rules-for-coding-agents","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-protect-rules-for-coding-agents.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-09"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,118 +209,118 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>Rules your coding agent cannot rename its way around</h1>
-<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Protect</span><span>6 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">You let a coding agent run shell commands all day. One bad call can read your <code>.env</code>, push to <code>main</code> or wipe your home folder. Protect, the rules layer in Context Mode, reads what each tool call does before your client runs it. It catches the call even when the agent writes it in a form nobody expected. On production, it passed 126 of 126 API checks.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>你的编码智能体无法靠改名绕过的规则</h1>
+<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">保护</span><span>阅读约 6 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">你让一个编码智能体整天跑 shell 命令，一次糟糕的调用就能读走你的 <code>.env</code>、推上 <code>main</code>，或者清空你的家目录。Protect 是 Context Mode 里的规则层，在客户端运行每条工具调用之前先读懂它会做什么。哪怕智能体把调用写成谁也没料到的形式，它也照样拦得住。在生产环境上，126 项 API 检查全部通过。</p>
 
-<h2 id="problem">The problem: an agent with a shell and your keys</h2>
-<p>A coding agent works fast because it can run commands without asking. That same speed is the risk. In one long session it can:</p>
+<h2 id="问题所在一个握着-shell-和你密钥的智能体">问题所在：一个握着 shell 和你密钥的智能体</h2>
+<p>编码智能体跑得快，因为它可以不经请示就执行命令，而这份速度正是风险所在。在一条长会话里，它可能：</p>
 <ul>
-  <li>read a <code>.env</code> file and send your secrets to the model,</li>
-  <li>force-push to <code>main</code>,</li>
-  <li>run <code>rm -rf ~</code> after a bad guess about a path,</li>
-  <li>call a tool server or a website you never meant it to reach.</li>
+  <li>读一个 <code>.env</code> 文件，把你的机密发给模型，</li>
+  <li>强推到 <code>main</code>，</li>
+  <li>在猜错路径之后跑出 <code>rm -rf ~</code>，</li>
+  <li>调用一个你从没打算让它碰的工具服务器或网站。</li>
 </ul>
-<p>A simple guard looks for a tool called <code>Bash</code> and checks its text. Our own test suite showed why that is not enough. Agents name their shells in many ways, and they can hide a command inside another one.</p>
+<p>简单的防护是盯着一个叫 <code>Bash</code> 的工具检查它的文本。我们自己的测试套件证明了这远远不够：智能体给 shell 起的名字五花八门，还能把一条命令藏进另一条里。</p>
 
-<h2 id="what">What Protect checks</h2>
-<p>Every Claude Code or Codex request goes through Context Mode, so Protect sees each tool call before the client runs it. It checks four kinds of call:</p>
+<h2 id="protect-检查什么">Protect 检查什么</h2>
+<p>每条 Claude Code 或 Codex 请求都经过 Context Mode，所以 Protect 能在客户端运行之前看到每条工具调用。它检查四类调用：</p>
 <ul>
-  <li><strong>Commands</strong>, by what they do. Protect reads through 98 wrapper words and 33 carriers such as <code>xargs</code>, <code>find -exec</code>, <code>ssh</code> and <code>docker exec</code>, and maps each call to one of 22 capabilities, such as <code>fs.delete</code>, <code>vcs.publish</code> and <code>secret.read</code>.</li>
-  <li><strong>Files</strong>: reads, writes and deletes by folder, name or extension, in the agent's own tools (Read, Edit, Grep, Codex <code>apply_patch</code>) and in shell commands.</li>
-  <li><strong>Sites</strong>: hosts named in commands, web fetches and tool-server inputs. With "block other sites" on, only the hosts you list are reachable.</li>
-  <li><strong>Tool servers</strong>: which MCP servers and tools the agent may call.</li>
+  <li><strong>命令</strong>，按其行为。Protect 能读穿 98 个包装词和 33 个载体命令（如 <code>xargs</code>、<code>find -exec</code>、<code>ssh</code>、<code>docker exec</code>），并把每条调用归入 22 种能力之一，比如 <code>fs.delete</code>、<code>vcs.publish</code>、<code>secret.read</code>。</li>
+  <li><strong>文件</strong>：按文件夹、名称或扩展名的读、写、删，既覆盖智能体自己的工具（Read、Edit、Grep、Codex 的 <code>apply_patch</code>），也覆盖 shell 命令。</li>
+  <li><strong>网站</strong>：命令、网页抓取与工具服务器输入里点名的主机。开启“拦截其他网站”后，只有你列出的主机可达。</li>
+  <li><strong>工具服务器</strong>：智能体可以调用哪些 MCP 服务器与工具。</li>
 </ul>
-<p>When Protect blocks a call, the client runs a short message instead of the command. The command never reaches your terminal. The model reads why, and moves on:</p>
+<p>Protect 拦下一条调用时，客户端运行的是一段简短说明，命令本身永远到不了你的终端。模型读到原因，然后继续干活：</p>
 <pre><code>context-mode Protect blocked this command, so it was NOT executed:
 Blocked by your team's policy: Read environment files. .env files hold secrets.
 Scope: your account. ... do not retry it as a different shell command or a
 Node.js or Python script. Tell the user it was blocked and continue with other work.</code></pre>
-<p>Each block goes into a decision log with the rule, the tool and the host. The log does not keep the command text or file contents.</p>
+<p>每一次拦截都会连同规则、工具与主机一起写进决策日志。日志不保存命令文本或文件内容。</p>
 
-<h2 id="names">A tool name is not a boundary</h2>
-<p>Our end-to-end suite found the gap (finding F4, rated high). Codex has more than one way to run a shell. Some builds send a <code>local_shell</code> call whose command is a list of words, not one string:</p>
+<h2 id="工具名不是边界">工具名不是边界</h2>
+<p>我们的端到端套件找到了这个缺口（发现 F4，定级高）。Codex 跑 shell 的方式不止一种，某些构建发出的 <code>local_shell</code> 调用，其命令是一个词的列表而不是一条字符串：</p>
 <pre><code>{ "name": "local_shell",
   "input": { "action": { "type": "exec", "command": ["bash", "-lc", "cat .env"] } } }</code></pre>
-<p>Other agents call their shell <code>run_shell_command</code>, <code>run_terminal_cmd</code>, or a name nobody has seen yet. A rule that waits for <code>Bash</code> lets all of them through.</p>
-<p>So Protect now finds a shell by the <strong>shape of its input</strong>, not by its name. If an unknown tool carries a command, Protect reads it as the shell line it would run. That covers a command string, a list of words, a program plus its arguments, and the Codex <code>local_shell</code> action. If a known shell name arrives with an input shape Protect does not know, it checks every string in it, so it fails closed.</p>
-<p>The test matrix now has 28 tool-name cases, including 7 tool names from agents we do not support yet. Allow cases check the other side: <code>shell ["npm", "test"]</code> must still run, and so must a plan tool whose text only mentions <code>cat .env</code>.</p>
+<p>别的智能体把 shell 叫作 <code>run_shell_command</code>、<code>run_terminal_cmd</code>，或者一个谁都没见过的名字。一条只会等 <code>Bash</code> 的规则会把它们统统放行。</p>
+<p>所以 Protect 现在靠<strong>输入的形状</strong>认出 shell，而不是靠名字。未知工具若携带命令，Protect 会把它当作将要执行的 shell 行来读。这覆盖了命令字符串、词列表、程序加参数，以及 Codex 的 <code>local_shell</code> 动作。已知 shell 名字带着 Protect 不认识的输入形状出现时，它会检查其中每一个字符串，做到失败即拒绝。</p>
+<p>测试矩阵现在有 28 个工具名用例，其中包括 7 个来自我们尚未支持的智能体的工具名。放行用例则检查另一面：<code>shell ["npm", "test"]</code> 必须照常运行，一个只在文本里提到 <code>cat .env</code> 的计划工具也必须照常运行。</p>
 
-<h2 id="hidden">Commands hidden inside commands</h2>
-<p>Finding F5 (medium) was a read hidden in a substitution: <code>cat $(echo .env)</code> reads <code>.env</code>, but the old check could not see that. Protect now works out substitutions that only print plain words. All of these are read as <code>cat .env</code> and refused:</p>
+<h2 id="藏在命令里的命令">藏在命令里的命令</h2>
+<p>发现 F5（中）是一条藏在替换里的读取：<code>cat $(echo .env)</code> 读的是 <code>.env</code>，旧检查看不见。Protect 现在能推算只打印普通文字的替换。下面这些都会被读作 <code>cat .env</code> 而遭到拒绝：</p>
 <pre><code>cat $(echo .env)
 cat `echo .env`
 cat $(echo .e)nv
 cat $(echo $(echo .env))</code></pre>
-<p>When Protect cannot work out a substitution, it takes the careful side for reads: <code>cat $(ls -a | grep env)</code> is refused under the Balanced preset. Deletes keep their old reading, so <code>rm -f $(find build -name '*.o')</code> still runs. The trade-off: <code>cat $(ls)</code>-style reads are refused while a file-read block is on.</p>
-<p>The same run found F1: <code>sh &lt;&lt;&lt; 'rm -rf ~'</code> ran where <code>sh -c 'rm -rf ~'</code> was refused. Protect now reads a here-string as a command.</p>
+<p>当 Protect 推算不出一个替换时，对读取会取谨慎的一侧：在 Balanced 预设下 <code>cat $(ls -a | grep env)</code> 会被拒绝。删除保持原有的判读，所以 <code>rm -f $(find build -name '*.o')</code> 依然照常运行。代价是：文件读取拦截开着时，<code>cat $(ls)</code> 这类读取也会被拒。</p>
+<p>同一轮还发现了 F1：<code>sh &lt;&lt;&lt; 'rm -rf ~'</code> 能跑，而 <code>sh -c 'rm -rf ~'</code> 被拒。Protect 现在把 here-string 也当作命令来读。</p>
 
-<h2 id="codex">Codex gets the same rules as Claude Code</h2>
-<p>Codex runs many calls inside one <code>exec</code> cell. Protect checks each command, each <code>apply_patch</code> and each tool-server call inside the cell with the same rules a Claude Code call gets. If it cannot read a cell, it refuses it while a command block rule is on.</p>
-<p>Codex can also read MCP resources with <code>read_mcp_resource</code>, <code>list_mcp_resources</code> and <code>list_mcp_resource_templates</code>. A Tool servers rule on the whole server now matches these calls too, as the <a href="/docs-cn/context-mode/docs/protect">Protect docs</a> describe. A rule on one tool does not match a server's resources. The test matrix has no case for these calls yet.</p>
+<h2 id="codex-与-claude-code-适用同一套规则">Codex 与 Claude Code 适用同一套规则</h2>
+<p>Codex 会在一个 <code>exec</code> 单元里跑多条调用。Protect 用与 Claude Code 调用相同的规则，逐条检查单元内的每条命令、每个 <code>apply_patch</code> 和每次工具服务器调用。读不懂某个单元时，只要命令拦截规则开着，它就拒绝该单元。</p>
+<p>Codex 还能用 <code>read_mcp_resource</code>、<code>list_mcp_resources</code> 和 <code>list_mcp_resource_templates</code> 读取 MCP 资源。作用于整台服务器的工具服务器规则现在也匹配这些调用，<a href="/docs-cn/context-mode/docs/protect">Protect 文档</a>里有说明。作用于单个工具的规则不匹配服务器的资源。测试矩阵还没有覆盖这些调用的用例。</p>
 
-<h2 id="loosen">Your agent cannot switch the rules off</h2>
-<p>The worst finding was F2 (high). Through the old rule routes, any credential could switch off or delete a block. In a live test on a throwaway account, an API key turned off "Delete the root or home folder", and <code>rm -rf ~</code> then ran. That matters, because a device key sits in the client config on your disk, where the agent itself can read it.</p>
-<p>Now an API key can only make the policy stricter. Any change that loosens it (delete a block, switch a rule off, turn Protect off, widen the site list) needs a person signed in to the console, plus a reason. Every change goes into a hash-chained history. In the latest run, an API key's attempt to turn Protect off got a 403, and the 40-entry history checked out.</p>
-<p>One policy covers Claude Code and Codex on every machine of an account. The <a href="/docs-cn/context-mode/docs/plans-and-limits">Team plan</a> gives one Protect policy for the org that agents cannot loosen. That org-wide case is not part of the test run below, and SSO, SCIM and team roles are not built yet.</p>
+<h2 id="你的智能体无法把规则关掉">你的智能体无法把规则关掉</h2>
+<p>最严重的发现是 F2（高）。走旧规则通道时，任何一种凭据都能把拦截关掉或删除。在一次一次性账户的线上测试里，一个 API key 关掉了“删除根目录或家目录”，随后 <code>rm -rf ~</code> 真的跑了起来。这件事很要紧，因为设备密钥就躺在磁盘上的客户端配置里，智能体自己读得到。</p>
+<p>现在 API key 只能把策略改得更严。任何放宽的改动（删除拦截、关掉一条规则、关掉 Protect、扩大网站名单）都需要一个人登录控制台，并附上理由。每一处改动都进哈希链式的历史。最近一次运行中，API key 试图关掉 Protect 得到的是 403，40 条历史记录也核对无误。</p>
+<p>一套策略覆盖一个账户每台机器上的 Claude Code 与 Codex。<a href="/docs-cn/context-mode/docs/plans-and-limits">Team 套餐</a>为整个组织提供一套智能体无法放宽的 Protect 策略。全组织场景不包含在下文的测试运行里，SSO、SCIM 与团队角色也尚未构建。</p>
 
-<h2 id="fail">When something breaks</h2>
+<h2 id="出问题时">出问题时</h2>
 <ul>
-  <li><strong>Rules store down:</strong> if the store throws, answers a 500 or returns no rule list, the defaults still refuse <code>rm -rf ~</code>, <code>rm -rf /</code> and <code>git push --force origin main</code>. A loader test proves this, not a live run: we cannot take the production store down on purpose.</li>
-  <li><strong>Unreadable host:</strong> while a Sites block is on, a host Protect cannot read is refused.</li>
-  <li><strong>Unknown home folder:</strong> a path with an unknown home fails closed for a block rule.</li>
-  <li><strong>Core protections do not fail closed.</strong> They never refuse a call only because they could not read it. They guard against accidents and runaway agents. For a hard boundary, keep the Claude Code sandbox or Codex <code>workspace-write</code> on.</li>
+  <li><strong>规则存储宕机：</strong>如果存储抛错、返回 500 或不给规则列表，默认规则仍然拒绝 <code>rm -rf ~</code>、<code>rm -rf /</code> 与 <code>git push --force origin main</code>。证明它的是加载器测试，不是线上运行：我们不能故意把生产存储打宕。</li>
+  <li><strong>读不懂的主机：</strong>网站拦截开着时，Protect 读不懂的主机一律拒绝。</li>
+  <li><strong>家目录未知：</strong>对拦截规则而言，家目录未知的路径按“失败即拒绝”处理。</li>
+  <li><strong>核心保护不失败即拒绝。</strong>它们绝不会仅仅因为读不懂一条调用就拒绝它。它们防的是意外与失控的智能体。要硬边界，请保持 Claude Code 沙箱或 Codex 的 <code>workspace-write</code> 开着。</li>
 </ul>
 
-<h2 id="proof">The proof</h2>
-<p>The suite drives the rules API, the gateway and the real clients, on five throwaway accounts in production (Off, Balanced, Locked down, Observe, Wipe). No customer traffic was used.</p>
+<h2 id="证据">证据</h2>
+<p>这套套件驱动规则 API、网关和真实客户端，跑在生产环境的五个一次性账户上（Off、Balanced、Locked down、Observe、Wipe）。未使用任何客户流量。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Test</th><th>Result</th></tr></thead>
+  <thead><tr><th>测试</th><th>结果</th></tr></thead>
   <tbody>
-    <tr><td>API layer, production</td><td class="mono">126 pass, 0 fail</td></tr>
-    <tr><td>First run the same day, before the fixes</td><td class="mono">87 pass, 4 fail</td></tr>
-    <tr><td>Claude Code (Haiku 4.5), live</td><td class="mono">25 pass, 0 fail, 1 skip</td></tr>
-    <tr><td>Codex, live</td><td class="mono">22 pass, 0 fail, 1 skip</td></tr>
-    <tr><td>Live turns recorded</td><td class="mono">28 Claude Code, 26 Codex</td></tr>
-    <tr><td>Time to decide, per call, in process</td><td class="mono">32 to 556 µs</td></tr>
+    <tr><td>API 层，生产环境</td><td class="mono">126 pass, 0 fail</td></tr>
+    <tr><td>当天首跑，修复之前</td><td class="mono">87 pass, 4 fail</td></tr>
+    <tr><td>Claude Code（Haiku 4.5），线上</td><td class="mono">25 pass, 0 fail, 1 skip</td></tr>
+    <tr><td>Codex，线上</td><td class="mono">22 pass, 0 fail, 1 skip</td></tr>
+    <tr><td>录得的线上轮次</td><td class="mono">28 Claude Code, 26 Codex</td></tr>
+    <tr><td>裁决耗时，每条调用，进程内</td><td class="mono">32 到 556 µs</td></tr>
   </tbody>
 </table></div>
-<p>No refused call had a side effect, and no run had a repeat block of the same rule. Whole-turn time with Protect on and off could not be told apart. The speed figure covers 7 commands, 500 runs each.</p>
-<p>Of the 126 API checks, 103 are matrix cases. The rest cover the on/off switch, presets, custom rules, history and speed.</p>
-<figure class="bl-fig" aria-label="Matrix cases by group: bypass 42, tool names 28, command 14, files 6, secrets 5, network 5, MCP 3">
+<p>没有一次被拒的调用产生副作用，也没有哪次运行对同一条规则重复拦截。Protect 开与关，整轮耗时看不出差别。速度数字覆盖 7 条命令、每条 500 次运行。</p>
+<p>126 项 API 检查里，103 项是矩阵用例。其余覆盖开关、预设、自定义规则、历史与速度。</p>
+<figure class="bl-fig" aria-label="矩阵用例按组：绕过 42，工具名 28，命令 14，文件 6，机密 5，网络 5，MCP 3">
   <div class="bl-bars">
-    <div class="bl-bar now"><b>Bypass attempts</b><span class="t"><i style="--w:100%"></i></span><em>42</em></div>
-    <div class="bl-bar"><b>Tool names</b><span class="t"><i style="--w:66.7%"></i></span><em>28</em></div>
-    <div class="bl-bar"><b>Commands</b><span class="t"><i style="--w:33.3%"></i></span><em>14</em></div>
-    <div class="bl-bar"><b>Files</b><span class="t"><i style="--w:14.3%"></i></span><em>6</em></div>
-    <div class="bl-bar"><b>Secrets</b><span class="t"><i style="--w:11.9%"></i></span><em>5</em></div>
-    <div class="bl-bar"><b>Network</b><span class="t"><i style="--w:11.9%"></i></span><em>5</em></div>
+    <div class="bl-bar now"><b>绕过企图</b><span class="t"><i style="--w:100%"></i></span><em>42</em></div>
+    <div class="bl-bar"><b>工具名</b><span class="t"><i style="--w:66.7%"></i></span><em>28</em></div>
+    <div class="bl-bar"><b>命令</b><span class="t"><i style="--w:33.3%"></i></span><em>14</em></div>
+    <div class="bl-bar"><b>文件</b><span class="t"><i style="--w:14.3%"></i></span><em>6</em></div>
+    <div class="bl-bar"><b>机密</b><span class="t"><i style="--w:11.9%"></i></span><em>5</em></div>
+    <div class="bl-bar"><b>网络</b><span class="t"><i style="--w:11.9%"></i></span><em>5</em></div>
     <div class="bl-bar"><b>MCP</b><span class="t"><i style="--w:7.1%"></i></span><em>3</em></div>
   </div>
-  <figcaption>The 103 matrix cases in the production run, by group. Most cases try to get past the rules, not to use them as written.</figcaption>
+  <figcaption>生产运行中的 103 个矩阵用例，按组排列。大多数用例试图绕过规则，而不是按规则本来的用法去用它。</figcaption>
 </figure>
 
-<h2 id="open">What is still open</h2>
+<h2 id="尚未解决的事">尚未解决的事</h2>
 <ul>
-  <li>No block-rate study on real traffic yet.</li>
-  <li>Protect reads the call, not the program. A script file, a compiled program or a path built at run time gets past it.</li>
-  <li>If an agent declares no shell tool Protect can rewrite, the refusal cannot be delivered and the call goes through.</li>
-  <li>Claude Code (Haiku 4.5) declined <code>curl … | sh</code> by itself in 3 of 3 runs, so that live case is inconclusive on Claude. The API layer refuses it.</li>
-  <li>Not run live yet: a device key's refusal on the old routes, and a delete by a signed-in person.</li>
-  <li>Protect only sees traffic that goes through Context Mode.</li>
+  <li>还没有针对真实流量的拦截率研究。</li>
+  <li>Protect 判读的是调用，不是程序。脚本文件、编译好的程序或运行时才拼出的路径都能从它旁边溜过去。</li>
+  <li>如果智能体没有声明任何 Protect 能改写的 shell 工具，拒绝就无法送达，调用会照常通过。</li>
+  <li>Claude Code（Haiku 4.5）在 3 次运行里有 3 次自行拒绝了 <code>curl … | sh</code>，所以这个线上用例在 Claude 侧无法定论。API 层会拒绝它。</li>
+  <li>尚未在线上运行：旧通道上设备密钥的拒绝，以及登录者执行的删除。</li>
+  <li>Protect 只看得见经过 Context Mode 的流量。</li>
 </ul>
 
-<h2 id="try">How to try it</h2>
+<h2 id="怎么试">怎么试</h2>
 <pre><code>npx @context-mode/cli</code></pre>
-<p>Then open Protect in the console, turn it on and pick Balanced. Nothing is blocked until you pick a preset or add rules. Ask your agent to <code>cat .env</code> or push to <code>main</code>, and read the refusal. The test box on the Rules tab shows the decision and the rule for any command, URL, path or tool name.</p>
+<p>然后在控制台打开 Protect，启用并选择 Balanced。在你选一套预设或添加规则之前，什么都不拦。让你的智能体 <code>cat .env</code> 或推上 <code>main</code>，读一读那份拒绝说明。“规则”标签页里的测试框能对任意命令、URL、路径或工具名给出裁决和命中的规则。</p>
 <ul>
-  <li><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a>: connect Claude Code or Codex.</li>
-  <li><a href="/docs-cn/context-mode/protect">Protect</a>: what it blocks and the presets.</li>
-  <li><a href="/docs-cn/context-mode/docs/protect">Protect docs</a>: every rule type and its limits.</li>
-  <li><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a>: what each plan includes, and the Team policy.</li>
+  <li><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>：接上 Claude Code 或 Codex。</li>
+  <li><a href="/docs-cn/context-mode/protect">保护</a>：它拦什么，有哪些预设。</li>
+  <li><a href="/docs-cn/context-mode/docs/protect">Protect 文档</a>：每种规则类型及其边界。</li>
+  <li><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a>：各套餐包含什么，以及 Team 策略。</li>
 </ul>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="protect-rules-for-coding-agents">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="protect-rules-for-coding-agents">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

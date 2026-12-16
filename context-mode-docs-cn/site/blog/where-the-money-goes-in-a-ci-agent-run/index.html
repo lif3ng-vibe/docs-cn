@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Where the money goes in a CI agent run — Context Mode</title>
-<meta name="description" content="The cost split of a CI agent run: prefix, tool results, thinking and answer. Why cache writes are most of a short job's bill, and the 25-to-1 price rule.">
+<title>CI 智能体一次运行的钱去了哪里 — Context Mode</title>
+<meta name="description" content="CI 智能体一次运行的成本拆分：前缀、工具结果、思考与答案。为什么缓存写入占掉短任务账单的大头，以及那条 25 比 1 的价格规则。">
 <link rel="canonical" href="https://contextmode.ai/blog/where-the-money-goes-in-a-ci-agent-run">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/where-the-money-goes-in-a-ci-agent-run.md" title="Where the money goes in a CI agent run — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Where the money goes in a CI agent run — Context Mode">
-<meta property="og:description" content="The cost split of a CI agent run: prefix, tool results, thinking and answer. Why cache writes are most of a short job's bill, and the 25-to-1 price rule.">
+<meta property="og:title" content="CI 智能体一次运行的钱去了哪里 — Context Mode">
+<meta property="og:description" content="CI 智能体一次运行的成本拆分：前缀、工具结果、思考与答案。为什么缓存写入占掉短任务账单的大头，以及那条 25 比 1 的价格规则。">
 <meta property="og:url" content="https://contextmode.ai/blog/where-the-money-goes-in-a-ci-agent-run">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-where-the-money-goes-in-a-ci-agent-run.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-where-the-money-goes-in-a-ci-agent-run.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Headless CI: Where the money goes in a CI agent run.">
+<meta property="og:image:alt" content="无头 CI：CI 智能体一次运行的钱去了哪里。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-02">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Where the money goes in a CI agent run — Context Mode">
-<meta name="twitter:description" content="The cost split of a CI agent run: prefix, tool results, thinking and answer. Why cache writes are most of a short job's bill, and the 25-to-1 price rule.">
+<meta name="twitter:title" content="CI 智能体一次运行的钱去了哪里 — Context Mode">
+<meta name="twitter:description" content="CI 智能体一次运行的成本拆分：前缀、工具结果、思考与答案。为什么缓存写入占掉短任务账单的大头，以及那条 25 比 1 的价格规则。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-where-the-money-goes-in-a-ci-agent-run.png">
-<meta name="twitter:image:alt" content="Headless CI: Where the money goes in a CI agent run.">
+<meta name="twitter:image:alt" content="无头 CI：CI 智能体一次运行的钱去了哪里。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/where-the-money-goes-in-a-ci-agent-run#article","headline":"Where the money goes in a CI agent run","description":"The cost split of a CI agent run: prefix, tool results, thinking and answer. Why cache writes are most of a short job's bill, and the 25-to-1 price rule.","url":"https://contextmode.ai/blog/where-the-money-goes-in-a-ci-agent-run","mainEntityOfPage":"https://contextmode.ai/blog/where-the-money-goes-in-a-ci-agent-run","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-where-the-money-goes-in-a-ci-agent-run.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-11-02"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -210,72 +210,72 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>Where the money goes in a CI agent run</h1>
-<p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>5 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">Before you cut a bill, find what is in it. We split the cost of CI agent runs, without Context Mode, by the part of the request that caused it. Half is the fixed prefix, a quarter is tool results and history, and a fifth is the model's own writing. On the shortest job, 78% of the money is cache writes. One price rule explains why: a cache write costs far more than a cache read.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>CI 智能体一次运行的钱去了哪里</h1>
+<p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>阅读约 5 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整。当前套餐请见 /pricing。</a></p>
+<p class="lede answer">想削账单，先看清账单里装了什么。我们把不经过 Context Mode 的 CI 智能体运行成本，按引发它的请求部分做了拆分：一半是固定前缀，四分之一是工具结果与历史，五分之一是模型自己写下的内容。在最短的那个作业上，78% 的钱花在缓存写入。一条价格规则就能解释：缓存写入远比缓存读取贵。</p>
 
-<h2 id="short">TL;DR</h2>
+<h2 id="tldr">TL;DR</h2>
 <ul>
-  <li><strong>The split:</strong> fixed prefix 50%, tool results and history 27%, thinking 3%, answer 20%.</li>
-  <li><strong>Short jobs:</strong> cache writes are 78% of the bill on the labels job and 42.2% to 47.2% on the longer fix jobs.</li>
-  <li><strong>The rule:</strong> a 5-minute write costs 25 times a read and a 1-hour write 40 times, so a prefix that is rewritten costs the most.</li>
+  <li><strong>拆分结果：</strong>固定前缀 50%，工具结果与历史 27%，思考 3%，答案 20%。</li>
+  <li><strong>短作业：</strong>打标签作业的账单里缓存写入占 78%，较长的修复作业占 42.2% 到 47.2%。</li>
+  <li><strong>规则：</strong>五分钟档写入是读取价的 25 倍，一小时档是 40 倍，所以被重写的前缀最烧钱。</li>
 </ul>
 
-<h2 id="split">The split</h2>
-<p>We took direct runs of CI jobs (an agent, a model, no Context Mode) and priced every token the provider reported. Then we grouped the cost by where the tokens came from. This is the mean over three jobs on Sonnet 5.5: the CI failure fix, the <code>@claude</code> fix and issue labels (90 runs).</p>
+<h2 id="拆分结果">拆分结果</h2>
+<p>我们取 CI 作业的直连运行（一个智能体、一个模型，没有 Context Mode），把提供方报告的每一个 token 都计价，再按 token 的来源把成本归组。这是 Sonnet 5.5 上三个作业的均值：CI 故障修复、<code>@claude</code> 修复与 issue 打标签（90 次运行）。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Part of the request</th><th>Share of cost</th></tr></thead>
+  <thead><tr><th>请求的组成部分</th><th>成本占比</th></tr></thead>
   <tbody>
-    <tr><td>Fixed prefix: tools, system text, skill and agent lists</td><td>50%</td></tr>
-    <tr><td>Tool results and history</td><td>27%</td></tr>
-    <tr><td>Thinking</td><td>3%</td></tr>
-    <tr><td>Answer and tool-call text</td><td>20%</td></tr>
+    <tr><td>固定前缀：工具、系统文本、技能与智能体列表</td><td>50%</td></tr>
+    <tr><td>工具结果与历史</td><td>27%</td></tr>
+    <tr><td>思考</td><td>3%</td></tr>
+    <tr><td>答案与工具调用文本</td><td>20%</td></tr>
   </tbody>
 </table></div>
-<p>The per-job split, the method and the command to rebuild it are public: <a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/cost-split.txt" data-install="blog-split-night">script output</a> and <a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/README.md" data-install="blog-split-readme">analysis README</a>.</p>
-<p>Two parts are out of reach for any proxy: the answer and the thinking, 23% together. The other two parts, 77%, are what the request carries. That is where a saving can come from.</p>
+<p>每个作业的拆分、方法以及重建它的命令都是公开的：<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/cost-split.txt" data-install="blog-split-night">脚本输出</a>与<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/README.md" data-install="blog-split-readme">分析 README</a>。</p>
+<p>有两块是任何代理（proxy）都碰不到的：答案与思考，合计 23%。剩下两块，77%，是请求所携带的内容——节省正是从这里来的。</p>
 
-<h2 id="writes">Short jobs are mostly cache writes</h2>
-<p>The labels job makes 2.3 requests per run. The prompt is large, the work is small. Most of the cost is the first write of the prompt to cache: 78% of the bill. The fix jobs make 6 to 9 requests, and cache writes are 42.2% to 47.2% there.</p>
-<p>That is a useful fact. It tells you to attack the write, not the read.</p>
+<h2 id="短作业的大头是缓存写入">短作业的大头是缓存写入</h2>
+<p>打标签作业一次运行发出 2.3 个请求：提示词很大，活儿很小。成本的大头是把提示词首次写入缓存，占账单的 78%。修复作业发出 6 到 9 个请求，缓存写入在那里占 42.2% 到 47.2%。</p>
+<p>这是个有用的事实：它告诉你该打的是写入，不是读取。</p>
 
-<h2 id="prices">The prices</h2>
-<p>List prices in USD per million tokens, from the provider's price page (saved 2026-11-01, <a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/price-ratio.txt" data-install="blog-split-prices">ratios</a>):</p>
+<h2 id="价格表">价格表</h2>
+<p>牌价，单位为美元每百万 token，取自提供方的价格页（存档于 2026-11-01，<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/price-ratio.txt" data-install="blog-split-prices">比值</a>）：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Model</th><th>Input</th><th>5m write</th><th>1h write</th><th>Read</th><th>Output</th></tr></thead>
+  <thead><tr><th>模型</th><th>输入</th><th>5 分钟写入</th><th>1 小时写入</th><th>读取</th><th>输出</th></tr></thead>
   <tbody>
     <tr><td>Sonnet 5.5</td><td>$2</td><td>$2.50</td><td>$4</td><td>$0.10</td><td>$10</td></tr>
     <tr><td>Opus 5.5</td><td>$4</td><td>$5</td><td>$8</td><td>$0.20</td><td>$20</td></tr>
   </tbody>
 </table></div>
-<p>Look at the write and read columns. A 5-minute write on Sonnet 5.5 costs $2.50 and a one-hour write costs $4. A read costs $0.10.</p>
+<p>看写入与读取两列。Sonnet 5.5 的五分钟档写入是 $2.50，一小时档写入是 $4，读取是 $0.10。</p>
 
-<h2 id="rule">The 25-to-1 rule</h2>
-<p>Count in units of the plain input price. On Sonnet 5.5 a 5-minute write is 1.25 units and a read is 0.05 unit. That is 25 to 1. A one-hour write is 2.0 units, which is 40 to 1. In the lab, 336 of 346 runs wrote only 5-minute cache.</p>
-<p>The rule has a sharp edge. Say you remove <em>n</em> tokens from a cached prefix of <em>P</em> tokens, and the next turn would have been a cache hit. You do not save 0.05 per removed token. Any change inside the prefix breaks the cache from that point on, so the turn writes the rest again at 1.25 instead of reading it at 0.05. That costs about 1.2 units per token of <em>P</em>. Each later turn then saves 0.05 per removed token. You break even only when</p>
-<p><strong>n x later turns &gt; 24 x P</strong></p>
-<p>For a 10,000-token prefix, you must remove 240,000 token-turns of text to come out ahead (390,000 at the one-hour price). Fewer tokens in the request can mean a higher bill. We have seen it: bytes removed and dollars saved are two numbers, and they can have opposite signs.</p>
+<h2 id="25-比-1-规则">25 比 1 规则</h2>
+<p>以普通输入价为 1 个单位来数。在 Sonnet 5.5 上，五分钟档写入是 1.25 个单位，读取是 0.05 个单位，即 25 比 1；一小时档写入是 2.0 个单位，即 40 比 1。实验室里，346 次运行中有 336 次只写了五分钟档缓存。</p>
+<p>这条规则有锋利的一面。假设你从一个 <em>P</em> token 的已缓存前缀里删掉 <em>n</em> 个 token，而下一回合本该是一次缓存命中。你并不会为每个删掉的 token 省 0.05。前缀内部的任何改动都会从那个点起打破缓存，于是这一回合要以 1.25 重写余下部分，而不是以 0.05 读它——每个 <em>P</em> 的 token 约花 1.2 个单位。此后的每个回合才为每个删掉的 token 省 0.05。只有当下式成立才会回本：</p>
+<p><strong>n x 后续回合数 &gt; 24 x P</strong></p>
+<p>对一个 10,000 token 的前缀，你必须删掉 240,000 个 token 回合的文本才占得上风（按一小时档价格是 390,000）。请求里的 token 更少，账单反而可能更高。我们见过这种事：删掉的字节数与省下的钱数是两个数字，符号可以相反。</p>
 
-<h2 id="use">What we do with the rule</h2>
+<h2 id="我们怎么用这条规则">我们怎么用这条规则</h2>
 <ul>
-  <li><strong>Cut the prefix once, then keep it still.</strong> On the gateway arm, request 1 was 5.4k to 7.1k tokens smaller in the three jobs. That made the first write smaller and every later read smaller (<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/request1.txt" data-install="blog-split-areas">script output</a>).</li>
-  <li><strong>Make the next run read, not write.</strong> The per-run git-status block moves behind the stable part, so run 2 reads the prefix that run 1 wrote.</li>
-  <li><strong>Pay for the long cache only where it wins.</strong> A one-hour write costs $1.50 more per million than a five-minute write on Sonnet 5.5. It is worth it when reruns come often.</li>
-  <li><strong>Fold the end, not the start.</strong> Tool output sits late in the request, after the cached part. Folding it changes tokens that were never going to be read from cache.</li>
+  <li><strong>前缀只裁一次，然后让它静止。</strong>在网关侧，三个作业的 request 1 小了 5.4k 到 7.1k token。这让首次写入更小，也让之后每次读取更小（<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/request1.txt" data-install="blog-split-areas">脚本输出</a>）。</li>
+  <li><strong>让下次运行去读，而不是写。</strong>随运行变化的 git-status 块挪到稳定部分之后，run 2 读到的就是 run 1 写下的前缀。</li>
+  <li><strong>只为划算的地方买长缓存。</strong>在 Sonnet 5.5 上，一小时档写入比五分钟档每百万贵 $1.50。重跑频繁时它才值这个价。</li>
+  <li><strong>折叠尾部，不折开头。</strong>工具输出位于请求靠后的位置，在缓存部分之后。折叠它，动的是那些本来就不会从缓存里读的 token。</li>
 </ul>
 
-<h2 id="result">The total</h2>
-<p>On the CI failure fix job with Sonnet 5.5, a run cost 36.7% less through Context Mode than direct, 95% range 28.9 to 43.8%, on 32 paired runs. The tests passed Tests pass 28 of 32 direct, 28 of 32 with Context Mode (McNemar p = 1). Method and rows: <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="blog-split-results">the results</a>.</p>
-<p>The saving cannot reach the whole bill because the answer and the thinking, 23% of the bill, stay as they are.</p>
+<h2 id="总账">总账</h2>
+<p>Sonnet 5.5 的 CI 故障修复作业上，经 Context Mode 的一次运行比直连便宜 36.7%，95% 区间 28.9 到 43.8%，共 32 次配对运行。测试通过：直连 28/32，Context Mode 28/32（McNemar p = 1）。方法与逐行数据：<a href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="blog-split-results">结果</a>。</p>
+<p>这份节省覆盖不了整张账单，因为答案与思考——账单的 23%——原样不动。</p>
 
-<h2 id="try">Check your own split</h2>
-<p>Run a job on the try page and see your saving with your own key, or rerun our tests in your own repo.</p>
-<div class="term"><div class="term-h" data-t="Terminal"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="curl -fsSL https://claude.ai/install.sh | bash&#10;npx @context-mode/cli login&#10;npx @context-mode/cli ci init" data-install="blog-split-setup" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">curl -fsSL https://claude.ai/install.sh | bash</span>
+<h2 id="查一查你自己的拆分">查一查你自己的拆分</h2>
+<p>在试用页跑一个作业，用你自己的密钥看你的节省，或者在你的仓库里重跑我们的测试。</p>
+<div class="term"><div class="term-h" data-t="Terminal"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="curl -fsSL https://claude.ai/install.sh | bash&#10;npx @context-mode/cli login&#10;npx @context-mode/cli ci init" data-install="blog-split-setup" aria-label="复制这些命令">复制</button></div><pre class="term-b"><code><span class="term-l">curl -fsSL https://claude.ai/install.sh | bash</span>
 <span class="term-l">npx @context-mode/cli login</span>
 <span class="term-l">npx @context-mode/cli ci init</span></code></pre></div>
-<p><a href="/docs-cn/context-mode/try" data-cta-link="blog-split-try" data-install="blog-split-try">Open the try page</a>, or <a href="https://github.com/contextmode/ci-agent-bench/generate" data-cta-link="blog-split-repro" data-install="blog-split-repro">copy the lab template</a>. The first post in this series, <a href="/docs-cn/context-mode/blog/how-context-mode-cuts-ci-agent-cost" data-install="blog-split-levers">how Context Mode cuts the cost</a>, names each lever.</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="where-the-money-goes-in-a-ci-agent-run">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<p><a href="/docs-cn/context-mode/try" data-cta-link="blog-split-try" data-install="blog-split-try">打开试用页</a>，或者<a href="https://github.com/contextmode/ci-agent-bench/generate" data-cta-link="blog-split-repro" data-install="blog-split-repro">复制实验模板</a>。本系列第一篇<a href="/docs-cn/context-mode/blog/how-context-mode-cuts-ci-agent-cost" data-install="blog-split-levers">Context Mode 如何削减开销</a>逐一列出了每个抓手。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="where-the-money-goes-in-a-ci-agent-run">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

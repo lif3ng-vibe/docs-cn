@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Agent memory that knows when a fact changed — Context Mode</title>
-<meta name="description" content="Context Mode memory keeps each fact with two clocks and closes old values. In an offline eval, memory tokens per new conversation fell from 262 to 41.">
+<title>知道事实何时变化的智能体记忆 — Context Mode</title>
+<meta name="description" content="Context Mode 记忆以双时钟保管每条事实，并关闭旧值。离线评测中，每个新会话的记忆 token 从 262 降到 41。">
 <link rel="canonical" href="https://contextmode.ai/blog/memory-with-two-clocks">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/memory-with-two-clocks.md" title="Agent memory that knows when a fact changed — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Agent memory that knows when a fact changed — Context Mode">
-<meta property="og:description" content="Context Mode memory keeps each fact with two clocks and closes old values. In an offline eval, memory tokens per new conversation fell from 262 to 41.">
+<meta property="og:title" content="知道事实何时变化的智能体记忆 — Context Mode">
+<meta property="og:description" content="Context Mode 记忆以双时钟保管每条事实，并关闭旧值。离线评测中，每个新会话的记忆 token 从 262 降到 41。">
 <meta property="og:url" content="https://contextmode.ai/blog/memory-with-two-clocks">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-memory-with-two-clocks.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-memory-with-two-clocks.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Memory: Agent memory that knows when a fact changed.">
+<meta property="og:image:alt" content="记忆：知道事实何时变化的智能体记忆。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-09">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Agent memory that knows when a fact changed — Context Mode">
-<meta name="twitter:description" content="Context Mode memory keeps each fact with two clocks and closes old values. In an offline eval, memory tokens per new conversation fell from 262 to 41.">
+<meta name="twitter:title" content="知道事实何时变化的智能体记忆 — Context Mode">
+<meta name="twitter:description" content="Context Mode 记忆以双时钟保管每条事实，并关闭旧值。离线评测中，每个新会话的记忆 token 从 262 降到 41。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-memory-with-two-clocks.png">
-<meta name="twitter:image:alt" content="Memory: Agent memory that knows when a fact changed.">
+<meta name="twitter:image:alt" content="记忆：知道事实何时变化的智能体记忆。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/memory-with-two-clocks#article","headline":"Agent memory that knows when a fact changed","description":"Context Mode memory keeps each fact with two clocks and closes old values. In an offline eval, memory tokens per new conversation fell from 262 to 41.","url":"https://contextmode.ai/blog/memory-with-two-clocks","mainEntityOfPage":"https://contextmode.ai/blog/memory-with-two-clocks","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-memory-with-two-clocks.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-09"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,105 +209,105 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>Agent memory that knows when a fact changed</h1>
-<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Memory</span><span>6 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">A coding agent starts each session with what its client loads, and nothing more. Memory in Context Mode takes short facts from your turns, stores each one with two clocks (when it was true, and when we learned it), and adds only the facts that matter to the first request of a new conversation, in Claude Code and Codex. In an offline eval, memory tokens per new conversation fell from 262 to 41, and the share of relevant facts rose from 4.2% to 45.3%.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>知道事实何时变化的智能体记忆</h1>
+<p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">记忆</span><span>阅读约 6 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">编码智能体开启每条会话时，只带着客户端加载的东西，此外一无所有。Context Mode 的记忆从你的轮次里提取简短事实，每条都用双时钟保管（它何时为真，我们何时得知），并且只把要紧的事实附到新会话的第一条请求上，覆盖 Claude Code 和 Codex。在一次离线评测里，每个新会话的记忆 token 从 262 降到 41，相关事实的占比从 4.2% 升到 45.3%。</p>
 
-<h2 id="problem">The problem: you say it twice, or the agent says it wrong</h2>
-<p>You tell your agent the deploy target on Monday. On Tuesday, in a new session, it asks again.</p>
-<p>The fix most tools offer is a memory store that only adds rows. That makes a second problem. You moved hosts on Monday afternoon, so now the store holds two "current" answers, and the agent may pick the old one.</p>
-<p>A useful memory has to do three things well:</p>
+<h2 id="问题你说了两遍或者智能体说错了">问题：你说了两遍，或者智能体说错了</h2>
+<p>周一你告诉了智能体部署目标。周二，在一个新会话里，它又问了一遍。</p>
+<p>大多数工具给出的解法是一个只增不删的记忆库。这带来第二个问题。你周一下午换了主机，于是库里现在存着两个“当前”答案，智能体可能挑中旧的那个。</p>
+<p>一份有用的记忆必须做好三件事：</p>
 <ul>
-  <li><strong>Remember</strong> the facts you state, without you writing them down.</li>
-  <li><strong>Notice when a fact stopped being true</strong>, and stop sending the old value.</li>
-  <li><strong>Send back only what fits the turn</strong>, so memory does not fill the context with noise.</li>
+  <li><strong>记住</strong>你随口说出的事实，不用你动手记录。</li>
+  <li><strong>察觉一条事实何时不再为真</strong>，并停止发送旧值。</li>
+  <li><strong>只回送契合这一轮的内容</strong>，别让记忆把上下文灌满噪声。</li>
 </ul>
-<p>Here is how Context Mode does each one, and what we measured. Some samples are small; we say which.</p>
+<p>下面是 Context Mode 对每一件的做法，以及我们测到的数字。有些样本很小，我们会说明是哪些。</p>
 
-<h2 id="short">The short version</h2>
+<h2 id="简短版本">简短版本</h2>
 <ul>
-  <li>When a fact changes, the old row is closed, not kept as a second "current" answer. In a store eval, 0 of 24 memory blocks held an old value, against 23 of 24 for an append-only store.</li>
-  <li>Facts stay in the right place. A decision from one worktree reaches the other worktree of the same repo; file reads and other repos stay out.</li>
-  <li>A new conversation gets fewer, better facts: 1.23 rows instead of 5.96, and 41 memory tokens instead of 262 (offline eval, one tenant).</li>
-  <li>We tried five cheaper models to write the facts. None was good enough, so the extractor is still a 70B model. We skip it on turns where it cannot keep anything.</li>
+  <li>事实变化时，旧行会被关闭，而不是留着当第二个“当前”答案。在一次存储评测里，24 个记忆块中 0 个还握着旧值，而只增式存储是 24 个中 23 个。</li>
+  <li>事实待在对的地方。一个 worktree 里的决定能到达同一仓库的另一个 worktree；文件读取和其他仓库则进不来。</li>
+  <li>新会话拿到更少、更好的事实：1.23 行而不是 5.96 行，41 个记忆 token 而不是 262 个（离线评测，单租户）。</li>
+  <li>我们试了五个更便宜的模型来写事实。没有一个够格，所以抽取器仍然是一个 70B 模型。在它什么都留不下的轮次上我们会跳过它。</li>
 </ul>
 
-<h2 id="two-clocks">Facts that change: two clocks, not two answers</h2>
-<p>Every fact is a short row, such as <code>production deployed_to "Render, Oregon region"</code>. Each row carries two time ranges:</p>
+<h2 id="会变的事实双时钟而不是两个答案">会变的事实：双时钟，而不是两个答案</h2>
+<p>每条事实都是一行短记录，比如 <code>production deployed_to "Render, Oregon region"</code>。每行带着两个时间区间：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Clock</th><th>Answers</th></tr></thead>
+  <thead><tr><th>时钟</th><th>回答的问题</th></tr></thead>
   <tbody>
-    <tr><td>Valid time</td><td>When was this true? An empty end means "true now".</td></tr>
-    <tr><td>Recorded time</td><td>When did the store learn it, and when did it close it?</td></tr>
+    <tr><td>有效时间</td><td>它何时为真？结束为空表示“现在仍为真”。</td></tr>
+    <tr><td>记录时间</td><td>存储何时得知它，又何时关闭它？</td></tr>
   </tbody>
 </table></div>
-<p>When a new value arrives for the same slot (the same subject and predicate), Context Mode does not overwrite. It closes the old row at the moment the new one starts and adds the new row. The two windows meet with no gap and no overlap.</p>
+<p>当同一个槽位（同一主语同一谓词）来了新值，Context Mode 不做覆盖。它在新区间开始的那一刻关闭旧行，再加进新行。两个窗口首尾相接，无缝隙、无重叠。</p>
 <ul>
-  <li>A value that arrives late, with an older date, is stored already closed, as history.</li>
-  <li>Nothing is deleted. A slot closed by mistake can be reopened with one call.</li>
-  <li>You can see the facts, the closed rows and both clocks on the Memory screen in the console.</li>
+  <li>带着更早日期迟到的值，入库时就已经关闭，作为历史保存。</li>
+  <li>什么都不删除。误关的槽位一次调用就能重开。</li>
+  <li>事实、关闭的行和两个时钟，都能在控制台的 Memory 页面看到。</li>
 </ul>
-<p><strong>The hard part</strong> was knowing which facts hold one value. Our first version used a hand-written list of 17 predicates, and everything else was added on top. On our own graph, that meant the staging database's region was both Reykjavik and Frankfurt, both marked valid. The list could not keep up: the extractor coined 81 predicates across 108 facts.</p>
-<p>So we turned the default around. A fact holds one value unless it is declared to hold many, or it is an event or a two-way relation. Every close is recorded and can be undone.</p>
-<p>In a store eval of 24 facts that changed 38 times, using the gateway's own write and read code:</p>
+<p><strong>难的部分</strong>是判断哪些事实只持有一个值。我们的第一版用了一张手写的 17 个谓词清单，其余谓词一律允许多值。在我们自己的图上，这意味着 staging 数据库的区域既是 Reykjavik 又是 Frankfurt，两个都标着有效。清单跟不上了：抽取器在 108 条事实里造出了 81 个谓词。</p>
+<p>于是我们把默认值反过来。一条事实只持有一个值，除非它被声明为多值，或者它是事件或双向关系。每一次关闭都有记录，都可以撤销。</p>
+<p>在一次对 24 条变了 38 次的事实的存储评测里，用的是网关自己的写入和读取代码：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Check</th><th>Context Mode (closed rows)</th><th>Simple store</th></tr></thead>
+  <thead><tr><th>检查项</th><th>Context Mode（关闭旧行）</th><th>朴素存储</th></tr></thead>
   <tbody>
-    <tr><td>Memory blocks holding an old value</td><td>0 of 24</td><td>23 of 24 (append-only)</td></tr>
-    <tr><td>"What was true on this date" questions answered</td><td>38 of 38</td><td>0 of 38 (a store that overwrites)</td></tr>
+    <tr><td>还握着旧值的记忆块</td><td>0 of 24</td><td>23 of 24（append-only，只增不删）</td></tr>
+    <tr><td>“这个日期那天什么为真”的问答</td><td>38 of 38</td><td>0 of 38（覆盖式存储）</td></tr>
   </tbody>
 </table></div>
-<p>This is a controlled test of the mechanism on one scenario, not a test of recall in real use.</p>
+<p>这是对一个场景、一套机制的可控测试，不是对真实使用中召回的测试。</p>
 
-<h2 id="scope">Facts in the right place: whose past is this?</h2>
-<p>The bug that made us build this: in two worktrees of the same repo, the agent answered "what is our release codename, and what file did you read first?" from the <em>other</em> worktree's past.</p>
-<p>Context Mode now gives every stored item a place:</p>
+<h2 id="事实待在对的地方这是谁的过去">事实待在对的地方：这是谁的过去？</h2>
+<p>逼我们造出这一功能的是这样一个 bug：在同一个仓库的两个 worktree 里，智能体从<em>另一个</em> worktree 的过去里答出了“我们的发布代号是什么，你最先读了哪个文件？”。</p>
+<p>Context Mode 现在给每条存储条目一个位置：</p>
 <ul>
-  <li><strong>Text you typed</strong> in the main thread is shared across the project (the repository).</li>
-  <li><strong>Tool output and file reads</strong> stay in their worktree.</li>
-  <li><strong>Anything that looks like a secret</strong> stays in its thread.</li>
+  <li><strong>你输入的文字</strong>在主线程里，跨整个项目（仓库）共享。</li>
+  <li><strong>工具输出和文件读取</strong>留在它们的 worktree 里。</li>
+  <li><strong>任何看着像密钥的东西</strong>留在它自己的线程里。</li>
 </ul>
-<p>The filter runs before anything reaches the model, so the model never sees an item from the wrong place. A live check with throwaway accounts, where worktree A states a decision and reads a file:</p>
+<p>过滤器在任何东西到达模型之前运行，所以模型永远看不到来自错误位置的条目。一次用一次性账号做的线上核验：worktree A 陈述一个决定并读一个文件，然后：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Case</th><th>Claude Code, run 1</th><th>Claude Code, run 2</th></tr></thead>
+  <thead><tr><th>用例</th><th>Claude Code，第 1 轮</th><th>Claude Code，第 2 轮</th></tr></thead>
   <tbody>
-    <tr><td>Worktree B, new session, knows the decision</td><td>yes</td><td>yes</td></tr>
-    <tr><td>Worktree B knows A's file</td><td>no</td><td>no</td></tr>
-    <tr><td>Another repo knows either</td><td>no</td><td>no</td></tr>
+    <tr><td>Worktree B 开新会话，知道那个决定</td><td>yes</td><td>yes</td></tr>
+    <tr><td>Worktree B 知道 A 的文件</td><td>no</td><td>no</td></tr>
+    <tr><td>另一个仓库两样都不知道</td><td>no</td><td>no</td></tr>
   </tbody>
 </table></div>
-<p>One Codex run gave the same split. Known gaps: a worktree outside the known folder markers counts as its own project, and a client that replaces its own system prompt sends no folder, so its read covers the whole account.</p>
+<p>一次 Codex 运行给出了同样的切分。已知边界：落在已知文件夹标记之外的 worktree 会被当作独立项目；替换了自己系统提示词的客户端不发送文件夹，它的读取范围覆盖整个账号。</p>
 
-<h2 id="relevant">Fewer facts, better facts</h2>
-<p>Until our v3 release, each new conversation got the six top-ranked facts. On 161 recorded turns, 913 of the 998 ranking tags on those rows meant "the user's newest facts". So the block held your latest facts, whatever the turn was about. 4% of them were relevant.</p>
-<p>Now Context Mode reads a pool of 20 facts and asks Cloudflare's clef-flash model one yes/no question per fact: does this fit the turn? It keeps at most six.</p>
-<figure class="bl-fig" aria-label="Memory tokens per new conversation: 262 before, 41 with the clef-flash filter">
+<h2 id="事实更少更好的事实">事实更少，更好的事实</h2>
+<p>在我们 v3 发布之前，每个新会话都拿到排名前六的事实。在 161 条录制轮次上，这些行的 998 个排名标签里有 913 个意为“用户最新的事实”。于是那一块装着你最新的事实，不管这一轮在聊什么。其中只有 4% 相关。</p>
+<p>现在 Context Mode 读一个 20 条事实的池子，向 Cloudflare 的 clef-flash 模型对每条事实问一个是/否问题：它契合这一轮吗？至多保留六条。</p>
+<figure class="bl-fig" aria-label="每个新会话的记忆 token：之前 262，用 clef-flash 过滤后 41">
   <div class="bl-bars">
-    <div class="bl-bar"><b>Before: six newest-ranked facts</b><span class="t"><i style="--w:100%"></i></span><em>262</em></div>
-    <div class="bl-bar now"><b>Now: clef-flash keeps the ones that fit</b><span class="t"><i style="--w:15.6%"></i></span><em>41</em></div>
+    <div class="bl-bar"><b>之前：排名最新的事实六条</b><span class="t"><i style="--w:100%"></i></span><em>262</em></div>
+    <div class="bl-bar now"><b>现在：clef-flash 留下契合的</b><span class="t"><i style="--w:15.6%"></i></span><em>41</em></div>
   </div>
-  <figcaption>Memory tokens per new conversation, on 52 conversation openings (offline eval, one tenant).</figcaption>
+  <figcaption>每个新会话的记忆 token，基于 52 次会话开场（离线评测，单租户）。</figcaption>
 </figure>
 <div class="tablewrap"><table>
-  <thead><tr><th>On 52 conversation openings</th><th>Before</th><th>Now</th></tr></thead>
+  <thead><tr><th>52 次会话开场</th><th>之前</th><th>现在</th></tr></thead>
   <tbody>
-    <tr><td>Facts sent</td><td>5.96</td><td>1.23</td></tr>
-    <tr><td>Share of sent facts that were relevant</td><td>4.2%</td><td>45.3%</td></tr>
-    <tr><td>Share of relevant facts found</td><td>27.7%</td><td>61.7%</td></tr>
-    <tr><td>Memory tokens per opening</td><td>262</td><td>41</td></tr>
+    <tr><td>发送的事实数</td><td>5.96</td><td>1.23</td></tr>
+    <tr><td>发送事实中相关的占比</td><td>4.2%</td><td>45.3%</td></tr>
+    <tr><td>相关事实中被找到的占比</td><td>27.7%</td><td>61.7%</td></tr>
+    <tr><td>每次开场新增记忆 token</td><td>262</td><td>41</td></tr>
   </tbody>
 </table></div>
-<p>The check takes 626&nbsp;ms at p50. If it runs past 1.2&nbsp;s, it stops and the old six facts go out, so a slow check never blocks your turn.</p>
-<p>Read these numbers as direction, not as a final score. They come from one tenant's recorded turns, and the model that judged "relevant" agrees with itself only so-so across two passes (Cohen's kappa 0.37). On the strict label, where both passes agree, relevance went from 1.6% to 14.1%. Both labels point the same way.</p>
+<p>这个检查在 p50 上耗时 626&nbsp;ms。如果超过 1.2&nbsp;s 还没跑完，它就停手，照旧发出原来那六条事实，所以一次慢检查永远不会卡住你这一轮。</p>
+<p>把这些数字当方向看，别当最终得分。它们来自一个租户的录制轮次，而且判定“相关”的模型在两遍之间与自己只是勉强一致（Cohen's kappa 0.37）。在两遍一致的严格标签上，相关性从 1.6% 升到 14.1%。两种标签指向同一个方向。</p>
 
-<h2 id="extraction">Why the fact writer is still a 70B model</h2>
-<p>After a turn ends, off your request path, <code>llama-3.3-70b-instruct-fp8-fast</code> on Cloudflare Workers AI reads the turn and writes the facts. It is the most expensive model step we run, so we tried hard to replace it.</p>
-<p>We set the bar before the test: a cheaper model wins only if it names the same facts as the 70B on at least 90% of 300 recorded turns.</p>
+<h2 id="为什么写事实的仍是-70b-模型">为什么写事实的仍是 70B 模型</h2>
+<p>一轮结束后，在你的请求路径之外，Cloudflare Workers AI 上的 <code>llama-3.3-70b-instruct-fp8-fast</code> 会读这一轮并写出事实。这是我们运行的最贵的模型步骤，所以我们费了很大力气想换掉它。</p>
+<p>我们在测试之前先定好了门槛：更便宜的模型要赢，必须在 300 条录制轮次的至少 90% 上，点名与 70B 相同的事实。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Model</th><th>Agreement, 300 turns</th><th>Same facts on the 54 turns that held one</th></tr></thead>
+  <thead><tr><th>模型</th><th>一致率，300 轮</th><th>含事实的 54 轮上点名相同事实</th></tr></thead>
   <tbody>
-    <tr><td>70B against itself (noise floor)</td><td>97.3%</td><td>87.0%</td></tr>
+    <tr><td>70B 对自己（噪声底线）</td><td>97.3%</td><td>87.0%</td></tr>
     <tr><td>glm-4.7-flash</td><td>83.0%</td><td>16.7%</td></tr>
     <tr><td>qwen3-30b-a3b</td><td>82.3%</td><td>16.7%</td></tr>
     <tr><td>llama-4-scout-17b</td><td>82.0%</td><td>13.0%</td></tr>
@@ -315,25 +315,25 @@
     <tr><td>granite-4.0-h-micro</td><td>72.3%</td><td>3.6%</td></tr>
   </tbody>
 </table></div>
-<p>None passed. Scores near 80% look close, but most of that is turns where both models found nothing. On turns that hold a fact, the cheaper models named the same fact 13% to 17% of the time. They do see that a fact is there (glm-4.7-flash agrees with the 70B on that 95.7% of the time), but they word it differently or pick another one. A memory that closes old values by slot needs the same wording every time.</p>
-<p>Other ways to cut cost fell short too:</p>
+<p>没有一个过关。接近 80% 的分数看着很近，但其中大部分是两个模型都一无所获的轮次。在含事实的轮次上，更便宜的模型只有 13% 到 17% 点名了相同的事实。它们确实看得出那里有条事实（glm-4.7-flash 在这一点上与 70B 有 95.7% 的一致率），但表述不同，或者挑了另一条。一个按槽位关闭旧值的记忆，需要每次都一字不差。</p>
+<p>其他省钱的路也都不够：</p>
 <ul>
-  <li>A small 8B model recovered 5 of 103 facts and did not hold the output format.</li>
-  <li>Sending five turns per call cut cost 63% but lost 42.8% of lasting facts.</li>
-  <li>Prompt caching is not offered on this model.</li>
+  <li>一个小 8B 模型只找回 103 条事实里的 5 条，还守不住输出格式。</li>
+  <li>每次调用合并五条轮次把成本砍了 63%，却丢了 42.8% 的长效事实。</li>
+  <li>这个模型不提供提示词缓存。</li>
 </ul>
-<p><strong>What we skip instead.</strong> Skipping short turns does not work: the same one-word reply, <code>yes</code>, gave 0 lasting facts in one turn and 5 in another, because <code>yes</code> confirmed facts in the agent's answer. What we do skip is turns with no words a person typed, such as a tool result or a subagent's last turn. Those can never keep a fact, so the 70B call is skipped, and a test proves nothing is lost.</p>
-<p>In the recorded eval set, 246 of 379 turn pairs had no typed words, and 0 of them kept a fact.</p>
+<p><strong>我们转而跳过的是什么。</strong>跳过短轮次行不通：同样是单词回复 <code>yes</code>，一轮留下 0 条长效事实，另一轮留下 5 条，因为 <code>yes</code> 是在确认智能体答案里的事实。我们真正跳过的是没有一个人输入字句的轮次，比如一条工具结果或子智能体的最后一轮。它们永远留不下事实，所以 70B 调用被跳过，并且有一个测试证明什么都没丢。</p>
+<p>在录制的评测集里，379 对轮次中 246 对没有输入字句，其中 0 对留下一条事实。</p>
 
-<h2 id="try">How to try it</h2>
+<h2 id="怎么试">怎么试</h2>
 <pre><code>npx @context-mode/cli</code></pre>
-<p>It signs you in and connects Claude Code, Codex, OpenCode, Pi and their desktop apps. Memory is in every plan, and your own Anthropic or OpenAI account pays the model. Plan limits are on <a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a>.</p>
+<p>它会帮你登录，并接上 Claude Code、Codex、OpenCode、Pi 和它们的桌面应用。记忆包含在每个套餐里，模型费用走你自己的 Anthropic 或 OpenAI 账号。套餐限额见<a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a>。</p>
 <ul>
-  <li><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a>: install and connect your agent.</li>
-  <li><a href="/docs-cn/context-mode/memory">Memory</a>: what it stores and how you see it.</li>
-  <li><a href="/docs-cn/context-mode/docs/memory">Memory docs</a>: the two clocks, scope and the live eval in detail.</li>
+  <li><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>：安装并接上你的智能体。</li>
+  <li><a href="/docs-cn/context-mode/memory">记忆</a>：它存什么、你怎么看。</li>
+  <li><a href="/docs-cn/context-mode/docs/memory">记忆文档</a>：双时钟、作用域与线上评测的细节。</li>
 </ul>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="memory-with-two-clocks">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="memory-with-two-clocks">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

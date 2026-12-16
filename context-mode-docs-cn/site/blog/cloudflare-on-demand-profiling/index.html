@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>One night with Cloudflare's on-demand Workers profiling</title>
-<meta name="description" content="We profiled our live Worker and single Durable Objects with Cloudflare's new profiler, and overload errors fell from 29 in 30 minutes to 0.">
+<title>与 Cloudflare 按需 Workers 剖析共度的一夜</title>
+<meta name="description" content="我们用 Cloudflare 的新剖析器对线上 Worker 和单个 Durable Objects 采样，过载报错从 30 分钟 29 次降到 0。">
 <link rel="canonical" href="https://contextmode.ai/blog/cloudflare-on-demand-profiling">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/cloudflare-on-demand-profiling.md" title="One night with Cloudflare's on-demand Workers profiling (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="One night with Cloudflare's on-demand Workers profiling">
-<meta property="og:description" content="We profiled our live Worker and single Durable Objects with Cloudflare's new profiler, and overload errors fell from 29 in 30 minutes to 0.">
+<meta property="og:title" content="与 Cloudflare 按需 Workers 剖析共度的一夜">
+<meta property="og:description" content="我们用 Cloudflare 的新剖析器对线上 Worker 和单个 Durable Objects 采样，过载报错从 30 分钟 29 次降到 0。">
 <meta property="og:url" content="https://contextmode.ai/blog/cloudflare-on-demand-profiling">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-cloudflare-on-demand-profiling.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-cloudflare-on-demand-profiling.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Engineering · Cloudflare: One night with Cloudflare's on-demand profiler.">
+<meta property="og:image:alt" content="工程 · Cloudflare：与 Cloudflare 按需剖析器共度的一夜。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-10">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="One night with Cloudflare's on-demand Workers profiling">
-<meta name="twitter:description" content="We profiled our live Worker and single Durable Objects with Cloudflare's new profiler, and overload errors fell from 29 in 30 minutes to 0.">
+<meta name="twitter:title" content="与 Cloudflare 按需 Workers 剖析共度的一夜">
+<meta name="twitter:description" content="我们用 Cloudflare 的新剖析器对线上 Worker 和单个 Durable Objects 采样，过载报错从 30 分钟 29 次降到 0。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-cloudflare-on-demand-profiling.png">
-<meta name="twitter:image:alt" content="Engineering · Cloudflare: One night with Cloudflare's on-demand profiler.">
+<meta name="twitter:image:alt" content="工程 · Cloudflare：与 Cloudflare 按需剖析器共度的一夜。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/cloudflare-on-demand-profiling#article","headline":"One night with Cloudflare's on-demand Workers profiling","description":"We profiled our live Worker and single Durable Objects with Cloudflare's new profiler, and overload errors fell from 29 in 30 minutes to 0.","url":"https://contextmode.ai/blog/cloudflare-on-demand-profiling","mainEntityOfPage":"https://contextmode.ai/blog/cloudflare-on-demand-profiling","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-cloudflare-on-demand-profiling.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-10"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,140 +209,140 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>One night with Cloudflare's on-demand Workers profiling</h1>
-<p class="blog-meta"><time datetime="2026-10-10">October 10, 2026</time><span class="blog-tag">Engineering</span><span>7 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">Every request your coding agent sends through Context Mode passes a Cloudflare Worker and a few Durable Objects. For weeks, our busiest tenant store sometimes answered "Durable Object is overloaded", and requests waited in its queue for seconds. Logs could not tell us why. Then Cloudflare shipped <a href="https://blog.cloudflare.com/workers-on-demand-profiling/">on-demand profiling for deployed Workers</a>. We profiled the live gateway and single Durable Objects, and in one night we fixed what the profiles showed: overload errors went from 29 in 30 minutes to 0.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>与 Cloudflare 按需 Workers 剖析共度的一夜</h1>
+<p class="blog-meta"><time datetime="2026-10-10">October 10, 2026</time><span class="blog-tag">工程</span><span>阅读约 7 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">你的编码智能体经 Context Mode 发出的每条请求，都要经过一个 Cloudflare Worker 和几个 Durable Objects。好几周里，我们最忙的租户 store 时不时就回一句“Durable Object is overloaded”，请求在它的队列里一等就是几秒。日志说不清原因。后来 Cloudflare 上线了<a href="https://blog.cloudflare.com/workers-on-demand-profiling/">面向已部署 Workers 的按需剖析</a>。我们对线上网关和单个 Durable Objects 采样，一夜之间修掉了剖析照出来的问题：过载报错从 30 分钟 29 次降到 0。</p>
 
-<h2 id="short">The short version</h2>
+<h2 id="简短版本">简短版本</h2>
 <ul>
-  <li>Profile the one Durable Object that queues, not the whole Worker. That is where we found our causes.</li>
-  <li>Turn on source maps before you need them. Minified frames tell you nothing.</li>
-  <li>Look for code that is correct but runs too often. Our tests were green the whole time.</li>
-  <li>On the busiest store, queue p90 fell from 975 to 2,235&nbsp;ms to 261 to 908&nbsp;ms.</li>
-  <li>We made mistakes too, including two load tests against production. They are below.</li>
+  <li>剖析那个在排队的 Durable Object，而不是整个 Worker。我们就是在那里找到病因的。</li>
+  <li>趁还没需要就先打开 source maps。压缩过的调用帧什么都告诉不了你。</li>
+  <li>留心那些写对了却跑得太频繁的代码。我们的测试全程都是绿的。</li>
+  <li>在最忙的 store 上，队列 p90 从 975 到 2,235&nbsp;ms 降到 261 到 908&nbsp;ms。</li>
+  <li>我们也犯了错，包括两次对着生产做压测。都写在下面。</li>
 </ul>
 
-<h2 id="feature">What the feature does</h2>
-<p>You ask Cloudflare to profile one deployed Worker version for a few seconds, and you get a standard pprof file back. You can profile the whole Worker, or one Durable Object instance by its namespace id and actor id:</p>
+<h2 id="这个功能做什么">这个功能做什么</h2>
+<p>你请 Cloudflare 对某个已部署的 Worker 版本剖析几秒钟，拿回来一个标准 pprof 文件。可以剖析整个 Worker，也可以按 namespace id 和 actor id 剖析某一个 Durable Object 实例：</p>
 <pre><code># CPU or heap profile of the whole Worker, 10 to 30 s.
 cf workers versions profile &lt;version-id&gt; --worker-id &lt;worker&gt; --duration-ms 25000 --profile-type cpu &gt; gw.pb
 
 # One Durable Object instance: namespace id plus the actor id (hex of idFromName).
 cf workers versions profile &lt;version-id&gt; --worker-id &lt;worker&gt; \
   --namespace-id &lt;ns-id&gt; --actor-id &lt;actor-id&gt; --duration-ms 25000 --profile-type cpu &gt; store.pb</code></pre>
-<p>Two things made it useful for us:</p>
+<p>有两点让它对我们真正有用：</p>
 <ul>
-  <li><strong>Source maps.</strong> Our bundle is minified. With <code>upload_source_maps</code> on, frames come back as real files and lines (<code>ledger-store.ts:212</code>), not <code>index.js:160914</code>.</li>
-  <li><strong>Per-object profiles.</strong> A Durable Object is a single-threaded actor. When one instance is slow, every request to it waits. Profiling that one instance is what found our causes.</li>
+  <li><strong>Source maps。</strong>我们的产物是压缩过的。打开 <code>upload_source_maps</code> 之后，调用帧会以真实文件和行号回来（<code>ledger-store.ts:212</code>），而不是 <code>index.js:160914</code>。</li>
+  <li><strong>按对象的剖析。</strong>Durable Object 是单线程 actor。一个实例慢，发给它的每条请求都得排队。正是对这个实例的剖析找到了病因。</li>
 </ul>
-<p>We read the files with a 100-line Python script, with no Go toolchain. It sums samples by function and by "stack contains", and caps each sample (see the pitfalls).</p>
+<p>我们用一个 100 行的 Python 脚本读这些文件，不装 Go 工具链。它按函数和“stack contains”汇总样本，并给每个样本设上限（坑见下文）。</p>
 
-<h2 id="method">The order that worked</h2>
+<h2 id="行之有效的顺序">行之有效的顺序</h2>
 <ol>
-  <li><strong>Count the errors first.</strong> Group error events by message, Worker and minute in Workers Observability. This tells you which Worker and which minutes to profile.</li>
-  <li><strong>Find the slow object.</strong> Our admin endpoint reports queue time, rows read and hold time per route for each Durable Object. The busiest tenant store stood out: p90 queue 975 to 2,235&nbsp;ms, max 5,233&nbsp;ms.</li>
-  <li><strong>Profile that object</strong> several times during real traffic, 20 to 25&nbsp;s each, about a minute apart.</li>
-  <li><strong>Read each function's share of busy CPU</strong>, not raw time.</li>
-  <li><strong>Fix, deploy, profile again</strong>, and compare the same numbers.</li>
+  <li><strong>先数错误。</strong>在 Workers Observability 里按报错消息、Worker 和分钟给错误事件分组。它告诉你该剖析哪个 Worker、哪几分钟。</li>
+  <li><strong>找到慢的那个对象。</strong>我们的管理端点按路由汇报每个 Durable Object 的排队时间、读取行数和持有时长。最忙的租户 store 一眼可见：队列 p90 为 975 到 2,235&nbsp;ms，最大 5,233&nbsp;ms。</li>
+  <li><strong>对那个对象反复剖析</strong>，在真实流量里进行，每次 20 到 25&nbsp;s，间隔约一分钟。</li>
+  <li><strong>看每个函数占忙时 CPU 的份额</strong>，别看原始时间。</li>
+  <li><strong>修掉、部署、再剖析</strong>，对比同一组数字。</li>
 </ol>
 
-<h2 id="found">What the profiles showed</h2>
-<h3>The store: correct code that ran on every request</h3>
+<h2 id="剖析看到了什么">剖析看到了什么</h2>
+<h3>store：写对了、却在每条请求上都跑的代码</h3>
 <div class="tablewrap"><table>
-  <thead><tr><th>Function</th><th>Share of busy CPU</th><th>What it was doing</th></tr></thead>
+  <thead><tr><th>函数</th><th>忙时 CPU 份额</th><th>它在干什么</th></tr></thead>
   <tbody>
-    <tr><td>Schema setup</td><td class="mono">10 to 25%</td><td>About 65 CREATE and ALTER statements on every request to two routes. Each ALTER threw "duplicate column" and was caught.</td></tr>
-    <tr><td>Background sweep</td><td class="mono">12 to 20%</td><td>Listed a whole index in one call, with rows as large as 256&nbsp;KB.</td></tr>
-    <tr><td>Garbage collector</td><td class="mono">3 to 44%</td><td>Mostly right after the sweep and large reads.</td></tr>
-    <tr><td>The real work</td><td class="mono">12 to 16%</td><td>The part that should be there.</td></tr>
+    <tr><td>schema 初始化</td><td class="mono">10 to 25%</td><td>两条路由上每条请求都执行约 65 条 CREATE 和 ALTER 语句。每条 ALTER 都抛“duplicate column”，再被捕获。</td></tr>
+    <tr><td>后台清扫</td><td class="mono">12 to 20%</td><td>一次调用列出整个索引，行最大到 256&nbsp;KB。</td></tr>
+    <tr><td>垃圾回收器</td><td class="mono">3 to 44%</td><td>大多紧跟在清扫和大读取之后。</td></tr>
+    <tr><td>真正的活儿</td><td class="mono">12 to 16%</td><td>本来就该在那里的部分。</td></tr>
   </tbody>
 </table></div>
-<p>None of this showed in logs. The schema setup was correct. It ran on every request instead of once.</p>
+<p>这些在日志里一样都看不到。schema 初始化写得很对，只是它每条请求都跑了一遍，而不是一次。</p>
 
-<h3>The meter: parsing state the route never used</h3>
-<p><code>fetch</code> was 69% of busy CPU. Its first line read and parsed a per-call ring of as much as 100&nbsp;KB on every request, even on routes that never use it.</p>
+<h3>计费表：解析了路由从不使用的状态</h3>
+<p><code>fetch</code> 占了忙时 CPU 的 69%。它的第一行会在每条请求上读取并解析一个最大 100&nbsp;KB 的按调用环形缓冲，哪怕路由根本不用它。</p>
 
-<h3>The console: whole tables per call</h3>
-<p>Our row counters showed console routes that read whole tables: 78,732 rows for the sessions list, 78,638 for daily ops, 41,197 for one chart.</p>
+<h3>控制台：每次调用读整张表</h3>
+<p>我们的行数计数器显示，控制台路由在读整张表：会话列表 78,732 行，daily ops 78,638 行，一张图表 41,197 行。</p>
 
-<h3>The gateway: small strings, lots of garbage</h3>
-<p>In the stateless Worker, the garbage collector took 66 to 78% of busy CPU. The largest JavaScript items: measuring the byte length of the request JSON (15.3%) and hashing it (4.7%), both by building many small strings.</p>
+<h3>网关：小字符串，大量垃圾</h3>
+<p>在无状态的 Worker 里，垃圾回收器占了忙时 CPU 的 66% 到 78%。最大的两项 JavaScript 开销：测量请求 JSON 的字节长度（15.3%）和对它做哈希（4.7%），都在靠拼大量小字符串干活。</p>
 
-<h2 id="fixed">What we fixed</h2>
+<h2 id="我们修了什么">我们修了什么</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>Fix</th><th>Effect</th></tr></thead>
+  <thead><tr><th>修复</th><th>效果</th></tr></thead>
   <tbody>
-    <tr><td>Schema statements run once per object instance, with a retry if they throw</td><td>10 to 25% of store CPU to 0 to 1.5%</td></tr>
-    <tr><td>The sweep reads pages of 32 keys, one full pass per hour</td><td>12 to 20% to 0 to 3.9%</td></tr>
-    <tr><td>The meter reads its ring only on the routes that use it</td><td>No ring read on other routes</td></tr>
-    <tr><td>Daily ops reads the per-day counters we already keep</td><td>78,638 rows to one day plus at most 30 counter rows</td></tr>
-    <tr><td>Byte length and hash read the JSON value directly</td><td>About 20% of gateway CPU on that path removed; forwarded bytes identical</td></tr>
-    <tr><td>Non-urgent calls skip a store for 30&nbsp;s after it answers "overloaded"</td><td>Less pile-up on a busy store</td></tr>
-    <tr><td>A per-isolate cache limited only by count got a 4&nbsp;MB byte limit</td><td>Removes a path to about 100&nbsp;MB in a 128&nbsp;MB isolate</td></tr>
-    <tr><td>Background object calls catch, count and log their errors</td><td>An overload no longer shows as an unhandled exception</td></tr>
+    <tr><td>schema 语句改为每个对象实例只跑一次，抛错就重试</td><td>store CPU 从 10 到 25% 降到 0 到 1.5%</td></tr>
+    <tr><td>清扫改为每次读 32 个键一页，每小时全量扫一遍</td><td>12 到 20% 降到 0 到 3.9%</td></tr>
+    <tr><td>计费环缓冲只在用到它的路由上读取</td><td>其他路由不再读环缓冲</td></tr>
+    <tr><td>daily ops 改读我们本来就保存的按日计数器</td><td>78,638 行降到一天的数据加至多 30 行计数器</td></tr>
+    <tr><td>字节长度与哈希改为直接读 JSON 值</td><td>该路径上网关 CPU 约省 20%；转发字节完全一致</td></tr>
+    <tr><td>非紧急调用在 store 回答“overloaded”后 30&nbsp;秒内绕开它</td><td>繁忙 store 上的堆积变少</td></tr>
+    <tr><td>只按条数限制的按隔离实例缓存加上了 4&nbsp;MB 字节上限</td><td>堵住了在 128&nbsp;MB 隔离实例里涨到约 100&nbsp;MB 的一条路</td></tr>
+    <tr><td>后台对象调用会捕获、计数并记录自己的错误</td><td>过载不再表现为未处理异常</td></tr>
   </tbody>
 </table></div>
-<p>Each fix has a test that fails on the old code. We checked that the bytes we forward did not change, and ran a real agent session through the gateway before and after each deploy.</p>
+<p>每个修复都有一个在旧代码上会失败的测试。我们核验过转发的字节没有变化，并在每次部署前后让一条真实智能体会话穿过网关。</p>
 
-<figure class="bl-fig" aria-label="Busiest store, queue p90: 975 to 2,235 ms before, 261 to 908 ms after">
+<figure class="bl-fig" aria-label="最忙 store 的队列 p90：之前 975 到 2,235 ms，之后 261 到 908 ms">
   <div class="bl-bars">
-    <div class="bl-bar"><b>Queue p90, before</b><span class="t"><i style="--w:100%"></i></span><em>975 to 2,235 ms</em></div>
-    <div class="bl-bar now"><b>Queue p90, after</b><span class="t"><i style="--w:40.6%"></i></span><em>261 to 908 ms</em></div>
+    <div class="bl-bar"><b>队列 p90，之前</b><span class="t"><i style="--w:100%"></i></span><em>975 to 2,235 ms</em></div>
+    <div class="bl-bar now"><b>队列 p90，之后</b><span class="t"><i style="--w:40.6%"></i></span><em>261 to 908 ms</em></div>
   </div>
-  <figcaption>Busiest tenant store. Bars show the top of each range.</figcaption>
+  <figcaption>最忙的租户 store。柱子显示各区间上沿。</figcaption>
 </figure>
 
 <div class="tablewrap"><table>
-  <thead><tr><th>Busiest store</th><th>Before</th><th>After</th></tr></thead>
+  <thead><tr><th>最忙 store</th><th>之前</th><th>之后</th></tr></thead>
   <tbody>
-    <tr><td>Schema setup, share of busy CPU</td><td class="mono">10 to 25%</td><td class="mono">0 to 1.5%</td></tr>
-    <tr><td>Sweep, share</td><td class="mono">12 to 20%</td><td class="mono">0 to 3.9%</td></tr>
-    <tr><td>Garbage collector, share</td><td class="mono">3 to 44%</td><td class="mono">4 to 19%</td></tr>
-    <tr><td>Queue p90</td><td class="mono">975 to 2,235 ms</td><td class="mono">261 to 908 ms</td></tr>
-    <tr><td>Queue max</td><td class="mono">5,233 ms</td><td class="mono">341 to 3,328 ms</td></tr>
-    <tr><td>"Durable Object is overloaded" errors</td><td class="mono">29 in 30 min</td><td class="mono">0 in the hours after</td></tr>
+    <tr><td>schema 初始化，忙时 CPU 份额</td><td class="mono">10 to 25%</td><td class="mono">0 to 1.5%</td></tr>
+    <tr><td>清扫，份额</td><td class="mono">12 to 20%</td><td class="mono">0 to 3.9%</td></tr>
+    <tr><td>垃圾回收器，份额</td><td class="mono">3 to 44%</td><td class="mono">4 to 19%</td></tr>
+    <tr><td>队列 p90</td><td class="mono">975 to 2,235 ms</td><td class="mono">261 to 908 ms</td></tr>
+    <tr><td>队列最大值</td><td class="mono">5,233 ms</td><td class="mono">341 to 3,328 ms</td></tr>
+    <tr><td>“Durable Object is overloaded”报错</td><td class="mono">29 in 30 min</td><td class="mono">0 in the hours after</td></tr>
   </tbody>
 </table></div>
 
-<h2 id="pitfalls">Pitfalls we hit</h2>
+<h2 id="我们踩的坑">我们踩的坑</h2>
 <ol>
-  <li><strong>"latest" is not what is running.</strong> It is the newest upload, often a preview with no traffic, and you get "No recent executions were found". Pass the deployed version id.</li>
-  <li><strong>Space captures about 60&nbsp;s apart.</strong> Back-to-back captures got <code>429 Too Many Requests</code>.</li>
-  <li><strong>Cap each CPU sample.</strong> A sample carries the time since the previous one, so the first sample after an I/O wait carries the whole wait. Uncapped, a 13&nbsp;s idle gap looks like a hot function. We cap at 5&nbsp;ms and report the removed time apart.</li>
-  <li><strong>A quiet object has no isolate.</strong> "no loaded isolate" means it was idle. Profile during real traffic.</li>
-  <li><strong>Heap captures of the stateless Worker were often empty.</strong> Two of about ten tries returned samples. CPU captures were reliable.</li>
-  <li><strong>A heap profile shows what is alive, not what one request makes.</strong> One capture blamed a CSS helper and the UI router for half the heap. Both are built once per isolate and kept. The profile was right; our reading was wrong. Count constructions before you fix what a heap profile shows.</li>
-  <li><strong>A profile can hold string data.</strong> Keep raw files out of git and share only function names and lines.</li>
-  <li><strong>A capture that is 95 to 100% garbage collector</strong> tells you there is heap pressure, not where. Pair it with a heap capture.</li>
+  <li><strong>“latest”不是正在运行的那个。</strong>它是最新一次上传，往往是没有流量的预览版，你会拿到“No recent executions were found”。要传已部署版本的 id。</li>
+  <li><strong>两次采样之间要隔约 60&nbsp;s。</strong>连着采样会撞上 <code>429 Too Many Requests</code>。</li>
+  <li><strong>给每个 CPU 样本设上限。</strong>每个样本带着距上个样本的时间，所以 I/O 等待之后的第一个样本会把整个等待都背在身上。不设上限的话，一段 13&nbsp;s 的空档看起来就像一个热点函数。我们按 5&nbsp;ms 封顶，并把去掉的时间单独汇报。</li>
+  <li><strong>安静的对象没有 isolate。</strong>“no loaded isolate”说明它当时空闲。要在真实流量里剖析。</li>
+  <li><strong>无状态 Worker 的堆采样经常是空的。</strong>约十次里只有两次拿到样本。CPU 采样则很可靠。</li>
+  <li><strong>堆剖析显示的是活着的东西，不是一条请求造出来的东西。</strong>有一次采样把半个堆怪到了一个 CSS 辅助函数和 UI 路由头上。两者都是每个隔离实例只构建一次并一直持有的。剖析没错，是我们的解读错了。在你按堆剖析的指示动手修之前，先数一数构建次数。</li>
+  <li><strong>剖析文件可能含字符串数据。</strong>原始文件不要进 git，只分享函数名和行号。</li>
+  <li><strong>一次 95% 到 100% 都是垃圾回收器的采样</strong>只能告诉你堆有压力，说不出在哪里。要配一次堆采样一起看。</li>
 </ol>
 
-<h2 id="wrong">What we did wrong</h2>
+<h2 id="我们做错了什么">我们做错了什么</h2>
 <ul>
-  <li><strong>We load-tested production.</strong> To prove a memory fix, we sent 20&nbsp;MB bodies from 15 to 30 test tenants at the live gateway. It reproduced the crash: 2 "exceeded memory limit" errors in the first run, 76 in one minute in the second. A killed isolate fails every request it holds, real users' requests too. We stopped and moved all load proof to local probes. We should have started there.</li>
-  <li><strong>We shipped a fix that was not enough.</strong> The first memory fix bounded a cache, and the crash came back. We should have counted every whole copy of a large body before the first fix.</li>
-  <li><strong>The profile found what our tests did not.</strong> The schema bug had a passing test, because the test checked correctness, not cost.</li>
+  <li><strong>我们对生产做了压测。</strong>为了验证一个内存修复，我们让 15 到 30 个测试租户向线上网关发送 20&nbsp;MB 请求体。它复现了崩溃：第一次跑出 2 个“exceeded memory limit”报错，第二次一分钟里 76 个。一个被杀的隔离实例会让它握着的每条请求失败，真实用户的请求也一样。我们停了手，把所有负载验证挪到本地探查。本该一开始就这么做。</li>
+  <li><strong>我们上线了一个不够彻底的修复。</strong>第一个内存修复给一个缓存设了上限，崩溃还是回来了。在第一个修复之前，我们就该把大请求体的每一份完整拷贝数清楚。</li>
+  <li><strong>剖析找到了我们测试找不到的东西。</strong>schema bug 有一个通过的测试，因为那个测试查的是正确性，不是开销。</li>
 </ul>
 
-<h2 id="wishlist">What could be better</h2>
-<p>Our wish list for Cloudflare, from one night of use:</p>
+<h2 id="哪些还能更好">哪些还能更好</h2>
+<p>用了一夜之后，我们想对 Cloudflare 提的愿望清单：</p>
 <ul>
-  <li>Reliable heap profiles for stateless Workers. CPU without heap leaves memory kills hard to explain.</li>
-  <li>Request size and route on "exceeded memory limit" events. Today we match them by minute.</li>
-  <li>A per-object view in the dashboard: which Durable Object instance queued, and for how long.</li>
-  <li>Profiling started by an error, for example the next 10&nbsp;s after an overload, to catch the moment itself.</li>
+  <li>无状态 Workers 的可靠堆剖析。只有 CPU 没有堆，内存致死就很难解释。</li>
+  <li>“exceeded memory limit”事件上带上请求大小和路由。现在我们只能按分钟去对。</li>
+  <li>控制台里一个按对象的视图：哪个 Durable Object 实例在排队、排了多久。</li>
+  <li>由错误触发的剖析，比如过载之后的下一个 10&nbsp;s，把出事的瞬间直接抓个正着。</li>
 </ul>
 
-<h2 id="takeaways">Takeaways</h2>
+<h2 id="要点">要点</h2>
 <ol>
-  <li>Turn on source maps before you need them.</li>
-  <li>Profile the one Durable Object that queues, not the whole Worker.</li>
-  <li>Look for correct code that runs too often: schema setup, full scans, parsing state the route does not use.</li>
-  <li>Garbage collector share is a symptom. Find the allocations.</li>
-  <li>Prove load and memory fixes locally. Production profiling is for finding causes, not for stress.</li>
+  <li>趁还没需要就先打开 source maps。</li>
+  <li>剖析那个在排队的 Durable Object，而不是整个 Worker。</li>
+  <li>留心写对了却跑得太频繁的代码：schema 初始化、全量扫描、解析路由不用的状态。</li>
+  <li>垃圾回收器的份额只是症状。去找那些分配。</li>
+  <li>负载与内存的修复都在本地证明。生产剖析是用来找病因的，不是用来压测的。</li>
 </ol>
-<p>More from the same request path: <a href="/docs-cn/context-mode/blog/durable-objects-in-production">Durable Objects in production: 14 lessons from Slipstream</a>. Live uptime for every component is on the <a href="https://status.contextmode.ai">status page</a>. To put your own agent on this path, start with the <a href="/docs-cn/context-mode/docs/quick-start">quick start</a>.</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="cloudflare-on-demand-profiling">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<p>同一条请求路径上的更多内容：<a href="/docs-cn/context-mode/blog/durable-objects-in-production">Durable Objects in production：来自 Slipstream 的 14 条经验</a>。每个组件的实时在线率见<a href="https://status.contextmode.ai">状态页</a>。想让你自己的智能体走上这条路，从<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>入手。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="cloudflare-on-demand-profiling">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

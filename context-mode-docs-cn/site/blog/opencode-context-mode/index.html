@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Connect OpenCode to Context Mode in one command</title>
-<meta name="description" content="Connect OpenCode to Context Mode with one command: 2 keys in its own config, no API key written. Saving, Skills and Instructions on every request.">
+<title>一条命令把 OpenCode 接上 Context Mode</title>
+<meta name="description" content="一条命令把 OpenCode 接上 Context Mode：在它自己的配置里写 2 个键，不写 API key。节省、技能和指令，每个请求都生效。">
 <link rel="canonical" href="https://contextmode.ai/blog/opencode-context-mode">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/opencode-context-mode.md" title="Connect OpenCode to Context Mode in one command (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Connect OpenCode to Context Mode in one command">
-<meta property="og:description" content="Connect OpenCode to Context Mode with one command: 2 keys in its own config, no API key written. Saving, Skills and Instructions on every request.">
+<meta property="og:title" content="一条命令把 OpenCode 接上 Context Mode">
+<meta property="og:description" content="一条命令把 OpenCode 接上 Context Mode：在它自己的配置里写 2 个键，不写 API key。节省、技能和指令，每个请求都生效。">
 <meta property="og:url" content="https://contextmode.ai/blog/opencode-context-mode">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-opencode-context-mode.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-opencode-context-mode.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="OpenCode: OpenCode runs through Context Mode">
+<meta property="og:image:alt" content="OpenCode：OpenCode 经由 Context Mode 运行">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-29">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Connect OpenCode to Context Mode in one command">
-<meta name="twitter:description" content="Connect OpenCode to Context Mode with one command: 2 keys in its own config, no API key written. Saving, Skills and Instructions on every request.">
+<meta name="twitter:title" content="一条命令把 OpenCode 接上 Context Mode">
+<meta name="twitter:description" content="一条命令把 OpenCode 接上 Context Mode：在它自己的配置里写 2 个键，不写 API key。节省、技能和指令，每个请求都生效。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-opencode-context-mode.png">
-<meta name="twitter:image:alt" content="OpenCode: OpenCode runs through Context Mode">
+<meta name="twitter:image:alt" content="OpenCode：OpenCode 经由 Context Mode 运行">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/opencode-context-mode#article","headline":"Connect OpenCode to Context Mode in one command","description":"Connect OpenCode to Context Mode with one command: 2 keys in its own config, no API key written. Saving, Skills and Instructions on every request.","url":"https://contextmode.ai/blog/opencode-context-mode","mainEntityOfPage":"https://contextmode.ai/blog/opencode-context-mode","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-opencode-context-mode.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-29"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,144 +209,144 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>OpenCode now runs through Context Mode</h1>
-<p class="blog-meta"><time datetime="2026-10-29">October 29, 2026</time><span class="blog-tag">Agents</span><span>6 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">Thanks to the OpenCode team for an open agent that lets you choose where its requests go. Today OpenCode connects to Context Mode with one command. You keep OpenCode, your model and your own Anthropic API key. Setup sets 2 keys in OpenCode's own config file, and every request then goes through Saving, Skills, Instructions and Recall, and Memory brings back your facts in each new conversation. Install OpenCode the way its makers do it, then run the Context Mode command.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>OpenCode 现在经由 Context Mode 运行</h1>
+<p class="blog-meta"><time datetime="2026-10-29">October 29, 2026</time><span class="blog-tag">智能体</span><span>阅读约 6 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">感谢 OpenCode 团队做了一个开放的智能体，让你能选请求发往哪里。今天起，OpenCode 一条命令就能接上 Context Mode。OpenCode、你的模型和你自己的 Anthropic API key 都不变。setup 在 OpenCode 自己的配置文件里设 2 个键，此后每个请求都经过节省、技能、指令和召回，记忆还会在每次新会话里把你的事实带回来。先按官方方式安装 OpenCode，再跑 Context Mode 的命令。</p>
 
 <h2 id="short">TL;DR</h2>
 <ul>
-  <li><strong>Install OpenCode first</strong>, with its own installer: <code>curl -fsSL https://opencode.ai/install | bash</code>.</li>
-  <li><strong>Add your Anthropic API key</strong> with <code>opencode auth login</code> (pick Anthropic), or set <code>ANTHROPIC_API_KEY</code>.</li>
-  <li><strong>Connect it:</strong> <code>npx @context-mode/cli setup --agent opencode</code>. It sets 2 keys in <code>~/.config/opencode/opencode.json</code>. It writes no API key.</li>
-  <li><strong>Quit OpenCode and run it again.</strong> The console shows these turns as OpenCode.</li>
-  <li><strong>Undo</strong> with <code>npx @context-mode/cli disconnect --agent opencode</code>. The file goes back as it was.</li>
-  <li><strong>Limits:</strong> The OpenAI provider and a ChatGPT login are not touched.</li>
+  <li><strong>先装 OpenCode</strong>，用它自己的安装器：<code>curl -fsSL https://opencode.ai/install | bash</code>。</li>
+  <li><strong>加你的 Anthropic API key</strong>：用 <code>opencode auth login</code>（选 Anthropic），或设 <code>ANTHROPIC_API_KEY</code>。</li>
+  <li><strong>接上它：</strong><code>npx @context-mode/cli setup --agent opencode</code>。它在 <code>~/.config/opencode/opencode.json</code> 里设 2 个键，不写 API key。</li>
+  <li><strong>退出 OpenCode 再重新运行。</strong>控制台把这些轮次显示为 OpenCode。</li>
+  <li><strong>撤销</strong>用 <code>npx @context-mode/cli disconnect --agent opencode</code>。文件原样恢复。</li>
+  <li><strong>限制：</strong>OpenAI provider 和 ChatGPT 登录不会被碰。</li>
 </ul>
 
-<h2 id="connect">How to connect OpenCode to Context Mode</h2>
-<p>This post answers one question: how do you connect OpenCode to Context Mode? Four steps. The first two are OpenCode's own. Pick a step to see the exact command and what it does.</p>
-<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="oc-step" id="oc-step-0" checked aria-label="Install"><input class="x-tab-in" type="radio" name="oc-step" id="oc-step-1" aria-label="Key"><input class="x-tab-in" type="radio" name="oc-step" id="oc-step-2" aria-label="Setup"><input class="x-tab-in" type="radio" name="oc-step" id="oc-step-3" aria-label="Restart"><input class="x-tab-in" type="radio" name="oc-step" id="oc-step-4" aria-label="Check"><div class="x-pick-h"><span>Step</span><div class="x-pick-opts"><label for="oc-step-0">Install</label><label for="oc-step-1">Key</label><label for="oc-step-2">Setup</label><label for="oc-step-3">Restart</label><label for="oc-step-4">Check</label></div></div><div class="x-pick-out">
+<h2 id="怎么把-opencode-接上-context-mode">怎么把 OpenCode 接上 Context Mode</h2>
+<p>这篇文章只回答一个问题：怎么把 OpenCode 接上 Context Mode？四个步骤，前两步是 OpenCode 自己的。点一个步骤，看确切的命令和它做什么。</p>
+<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="oc-step" id="oc-step-0" checked aria-label="安装"><input class="x-tab-in" type="radio" name="oc-step" id="oc-step-1" aria-label="密钥"><input class="x-tab-in" type="radio" name="oc-step" id="oc-step-2" aria-label="setup"><input class="x-tab-in" type="radio" name="oc-step" id="oc-step-3" aria-label="重启"><input class="x-tab-in" type="radio" name="oc-step" id="oc-step-4" aria-label="检查"><div class="x-pick-h"><span>步骤</span><div class="x-pick-opts"><label for="oc-step-0">安装</label><label for="oc-step-1">密钥</label><label for="oc-step-2">setup</label><label for="oc-step-3">重启</label><label for="oc-step-4">检查</label></div></div><div class="x-pick-out">
 <div class="x-pick-p"><pre class="x-pre">$ curl -fsSL https://opencode.ai/install | bash
 <span class="x-mut"># or: npm install -g opencode-ai
-# or: brew install anomalyco/tap/opencode</span></pre><p class="x-note">OpenCode's own installer, from <a href="https://opencode.ai/docs/">opencode.ai/docs</a>.</p></div>
+# or: brew install anomalyco/tap/opencode</span></pre><p class="x-note">OpenCode 官方安装器，来自 <a href="https://opencode.ai/docs/">opencode.ai/docs</a>。</p></div>
 <div class="x-pick-p"><pre class="x-pre">$ opencode auth login
 <span class="x-mut"># pick Anthropic, paste your API key
-# or: export ANTHROPIC_API_KEY=...</span></pre><p class="x-note">OpenCode has no Claude sign-in since 1.3.0, so it needs your own Anthropic API key.</p></div>
+# or: export ANTHROPIC_API_KEY=...</span></pre><p class="x-note">OpenCode 从 1.3.0 起没有 Claude 登录了，所以需要你自己的 Anthropic API key。</p></div>
 <div class="x-pick-p"><pre class="x-pre">$ npx @context-mode/cli setup --agent opencode
 OpenCode: ~/.config/opencode/opencode.json
   set provider.anthropic.options.baseURL = https://gateway.contextmode.ai/v1
   set provider.anthropic.options.headers.x-cm-device-key
 Write these changes? <span class="x-mut">y</span>
-Backup of the original: <span class="x-mut">opencode.json.cm-setup-bak-&lt;timestamp&gt;</span></pre><p class="x-note">It shows the change, asks first, makes a backup, and never prints your key.</p></div>
+Backup of the original: <span class="x-mut">opencode.json.cm-setup-bak-&lt;timestamp&gt;</span></pre><p class="x-note">它展示改动、先征求同意、先做备份，而且从不打印你的密钥。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut"># quit OpenCode, then</span>
-$ opencode</pre><p class="x-note">OpenCode reads its config at start, so a running session keeps the old route.</p></div>
+$ opencode</pre><p class="x-note">OpenCode 在启动时读自己的配置，所以已在运行的会话仍走旧路由。</p></div>
 <div class="x-pick-p"><pre class="x-pre">$ npx @context-mode/cli setup --agent opencode --check
 OpenCode: configured (~/.config/opencode/opencode.json)
-$ npx @context-mode/cli doctor</pre><p class="x-note">Then ask OpenCode anything. Your request shows on the console as OpenCode.</p></div>
+$ npx @context-mode/cli doctor</pre><p class="x-note">然后随便问 OpenCode 点什么。你的请求会以 OpenCode 的名义出现在控制台上。</p></div>
 </div></div>
 
-<h3 id="native">1. Install OpenCode its own way</h3>
-<p>Use the command OpenCode's makers give in <a href="https://opencode.ai/docs/">their docs</a>. Pick one:</p>
+<h3 id="1-按-opencode-自己的方式安装">1. 按 OpenCode 自己的方式安装</h3>
+<p>用官方在<a href="https://opencode.ai/docs/">文档</a>里给的命令。任选其一：</p>
 <pre><code>curl -fsSL https://opencode.ai/install | bash     # or: npm install -g opencode-ai, or: brew install anomalyco/tap/opencode</code></pre>
 
-<h3 id="key">2. Give OpenCode your Anthropic API key</h3>
-<p>OpenCode removed the Claude sign-in in 1.3.0 (<a href="https://github.com/anomalyco/opencode/pull/18186">PR #18186</a>). So it needs your own Anthropic API key. Store it with OpenCode's own command, <code>opencode auth login</code> (pick Anthropic), or set <code>ANTHROPIC_API_KEY</code>. Context Mode setup never writes this key.</p>
+<h3 id="2-给-opencode-你自己的-anthropic-api-key">2. 给 OpenCode 你自己的 Anthropic API key</h3>
+<p>OpenCode 在 1.3.0 移除了 Claude 登录（<a href="https://github.com/anomalyco/opencode/pull/18186">PR #18186</a>）。所以它需要你自己的 Anthropic API key。用 OpenCode 自己的命令存：<code>opencode auth login</code>（选 Anthropic），或者设 <code>ANTHROPIC_API_KEY</code>。Context Mode 的 setup 从不写这个密钥。</p>
 
-<h3 id="setup">3. Run the Context Mode command</h3>
+<h3 id="3-跑-context-mode-的命令">3. 跑 Context Mode 的命令</h3>
 <pre><code>npx @context-mode/cli setup --agent opencode</code></pre>
-<p>It needs Node 20.12 or later. If this terminal is not signed in yet, run <code>npx @context-mode/cli</code> first: it signs you in and gives this terminal a device key (<code>cmdk_…</code>), stored in <code>~/.context-mode/credentials.json</code>. Setup then sets 2 keys in OpenCode's own config, <code>~/.config/opencode/opencode.json</code>. An existing <code>opencode.jsonc</code> is edited in place, with its comments kept.</p>
+<p>它需要 Node 20.12 或更高版本。如果这个终端还没登录，先跑 <code>npx @context-mode/cli</code>：它会让你登录，并给这个终端一台设备密钥（<code>cmdk_…</code>），存进 <code>~/.context-mode/credentials.json</code>。然后 setup 在 OpenCode 自己的配置 <code>~/.config/opencode/opencode.json</code> 里设 2 个键。如果已有 <code>opencode.jsonc</code>，就地编辑，注释保留。</p>
 <pre><code>{ "provider": { "anthropic": { "options": {
   "baseURL": "https://gateway.contextmode.ai/v1",
   "headers": { "x-cm-device-key": "&lt;your device key&gt;" }
 } } } }</code></pre>
-<p>That is all it changes. Every other key in the file stays. It writes no API key: OpenCode sends your own key, and the gateway passes it on unchanged. The gateway removes the device key before the request goes to Anthropic.</p>
-<p>How setup behaves:</p>
+<p>它只改这么多。文件里其他键一律不动。它不写 API key：OpenCode 发的是你自己的密钥，网关原样转发。请求发往 Anthropic 之前，网关会先摘掉设备密钥。</p>
+<p>setup 的行为方式：</p>
 <ul>
-  <li>It shows the key-level change and asks before it writes.</li>
-  <li>It copies the file to <code>&lt;file&gt;.cm-setup-bak-&lt;timestamp&gt;</code>, then writes atomically.</li>
-  <li>It writes nothing if the file does not parse.</li>
-  <li>If OpenCode's Anthropic provider already goes somewhere else, it asks before it replaces it, and <code>disconnect</code> puts the old one back.</li>
-  <li><code>--dry-run</code> shows the change and writes nothing. <code>--yes</code> skips the question, but never replaces another base URL; that needs <code>--replace-base-url</code>.</li>
+  <li>它展示键一级的改动，写入之前先问。</li>
+  <li>它先把文件复制成 <code>&lt;file&gt;.cm-setup-bak-&lt;timestamp&gt;</code>，再原子化写入。</li>
+  <li>文件解析不了时，它什么都不写。</li>
+  <li>如果 OpenCode 的 Anthropic provider 已经指向别处，它会先问再替换；<code>disconnect</code> 会把旧的放回去。</li>
+  <li><code>--dry-run</code> 展示改动但不写入。<code>--yes</code> 跳过提问，但绝不替换别的 base URL；那需要 <code>--replace-base-url</code>。</li>
 </ul>
 
-<h3 id="restart">4. Quit OpenCode and run it again</h3>
-<p>OpenCode reads its config at start. Quit it, run <code>opencode</code> again, and ask it anything. In <code>opencode run</code>, a line that starts with "⏺ contextmode" shows with the answer. Your request shows on the console as <strong>OpenCode</strong>.</p>
+<h3 id="4-退出-opencode-再重新运行">4. 退出 OpenCode，再重新运行</h3>
+<p>OpenCode 在启动时读自己的配置。退出它，重新跑 <code>opencode</code>，然后随便问点什么。在 <code>opencode run</code> 里，答案旁边会多出一行以 “⏺ contextmode” 开头的文字。你的请求会以 <strong>OpenCode</strong> 的名义出现在控制台上。</p>
 
-<h2 id="one-command">Or connect OpenCode with the others in one command</h2>
-<p>Do you use more than one coding agent? Run the CLI with no arguments. It signs you in, lists the apps it finds (found ones checked), and sets up the ones you pick. OpenCode is in that list. It is not part of <code>--agent all</code>, which covers Claude Code and Codex.</p>
+<h2 id="或者一条命令把-opencode-和其他应用一起接上">或者：一条命令把 OpenCode 和其他应用一起接上</h2>
+<p>你不止用一个编码智能体？不带参数跑 CLI。它会让你登录，列出找到的应用（找到的会勾上），并给选中的写配置。OpenCode 在那个名单里。它不在覆盖 Claude Code 和 Codex 的 <code>--agent all</code> 之列。</p>
 <pre><code>$ npx @context-mode/cli
 <span class="x-mut"># pick OpenCode (and any other app) in the list, press Enter</span>
 OpenCode     connected (workspace …)
 Console: https://console.contextmode.ai
 Ready</code></pre>
-<p>Each app gets one check request through the gateway before you see <code>Ready</code>. The same picker covers Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. Read <a href="/docs-cn/context-mode/blog/seven-coding-agents-one-gateway">one gateway for seven coding agents</a> for the full list.</p>
+<p>在你看到 <code>Ready</code> 之前，每个应用都经网关收到一条核验请求。同一个选择器覆盖 Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 和 Pi。完整名单见<a href="/docs-cn/context-mode/blog/seven-coding-agents-one-gateway">一个网关接七个编码智能体</a>。</p>
 
-<h2 id="gateway">Does OpenCode work with a gateway?</h2>
-<p>Yes. OpenCode lets you set a <code>baseURL</code> and headers for each provider in its own config (<a href="https://opencode.ai/docs/providers/">OpenCode providers docs</a>). Context Mode uses only that. There is no plugin, no wrapper and no fork. We checked it with the real <code>opencode</code> binary, opencode-ai 1.19.4: every request is <code>POST /v1/messages</code> with the device key and your key, and the console names it OpenCode.</p>
+<h2 id="opencode-能配网关吗">OpenCode 能配网关吗？</h2>
+<p>能。OpenCode 允许你为每个 provider 在自己的配置里设 <code>baseURL</code> 和头部（见 <a href="https://opencode.ai/docs/providers/">OpenCode providers 文档</a>）。Context Mode 只用这一点。没有插件，没有包装层，也没有 fork。我们用真正的 <code>opencode</code> 可执行文件（opencode-ai 1.19.4）核验过：每个请求都是带设备密钥和你密钥的 <code>POST /v1/messages</code>，控制台把它叫作 OpenCode。</p>
 
-<h2 id="what-you-get">What you get in OpenCode</h2>
-<p>The gateway does not switch features on or off by app. These run on every OpenCode request. Pick a feature to see what it does.</p>
-<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="oc-feat" id="oc-feat-0" checked aria-label="Saving"><input class="x-tab-in" type="radio" name="oc-feat" id="oc-feat-1" aria-label="Memory"><input class="x-tab-in" type="radio" name="oc-feat" id="oc-feat-2" aria-label="Skills"><input class="x-tab-in" type="radio" name="oc-feat" id="oc-feat-3" aria-label="Instructions"><input class="x-tab-in" type="radio" name="oc-feat" id="oc-feat-4" aria-label="Recall"><input class="x-tab-in" type="radio" name="oc-feat" id="oc-feat-5" aria-label="Protect"><div class="x-pick-h"><span>Feature</span><div class="x-pick-opts"><label for="oc-feat-0">Saving</label><label for="oc-feat-1">Memory</label><label for="oc-feat-2">Skills</label><label for="oc-feat-3">Instructions</label><label for="oc-feat-4">Recall</label><label for="oc-feat-5">Protect</label></div></div><div class="x-pick-out">
+<h2 id="opencode-里你能得到什么">OpenCode 里你能得到什么</h2>
+<p>网关不按应用开关功能。下面这些在 OpenCode 的每个请求上都生效。挑一个功能，看它做什么。</p>
+<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="oc-feat" id="oc-feat-0" checked aria-label="节省"><input class="x-tab-in" type="radio" name="oc-feat" id="oc-feat-1" aria-label="记忆"><input class="x-tab-in" type="radio" name="oc-feat" id="oc-feat-2" aria-label="技能"><input class="x-tab-in" type="radio" name="oc-feat" id="oc-feat-3" aria-label="指令"><input class="x-tab-in" type="radio" name="oc-feat" id="oc-feat-4" aria-label="召回"><input class="x-tab-in" type="radio" name="oc-feat" id="oc-feat-5" aria-label="保护"><div class="x-pick-h"><span>功能</span><div class="x-pick-opts"><label for="oc-feat-0">节省</label><label for="oc-feat-1">记忆</label><label for="oc-feat-2">技能</label><label for="oc-feat-3">指令</label><label for="oc-feat-4">召回</label><label for="oc-feat-5">保护</label></div></div><div class="x-pick-out">
 <div class="x-pick-p"><pre class="x-pre">$ opencode run "run the tests and fix the failing one"
 <span class="x-mut"># the test run prints every result
 # the model gets the failing test, its error and the summary line
-# the passed results stay out of the context</span></pre><p class="x-note">Large tool output (logs, fetched pages, big files) stays out of the model's context. Works on every request.</p></div>
+# the passed results stay out of the context</span></pre><p class="x-note">大的工具输出（日志、抓取的网页、大文件）不会进入模型上下文。每个请求都生效。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">Example. Monday, in OpenCode:</span>
 "We deploy to Render now, not Hetzner."
 <span class="x-mut">Thursday, a new OpenCode session:</span>
 "Where do we deploy?"
-<b>Render. It was Hetzner before.</b></pre><p class="x-note">Rules, decisions and preferences come back in later sessions. Stored for OpenCode, with the session from OpenCode's own session header.</p></div>
+<b>Render. It was Hetzner before.</b></pre><p class="x-note">规则、决定和偏好在之后的会话里还会回来。为 OpenCode 存储，按 OpenCode 自己的会话头里的会话来区分。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">You, in OpenCode:</span>
 "use release-notes for this sprint"
-<span class="x-mut"># the release-notes skill loads for this turn</span></pre><p class="x-note">Import skills once, for example from GitHub. They run from the gateway, so there is nothing to install on each machine. Works on every request.</p></div>
+<span class="x-mut"># the release-notes skill loads for this turn</span></pre><p class="x-note">技能导入一次即可，比如从 GitHub 导入。它们从网关侧运行，每台机器都不用装。每个请求都生效。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">// Console: Settings → Instructions</span>
 Keep answers short. No wall of text.
-Never touch code or technical terms.</pre><p class="x-note">Write it once. Every OpenCode request carries it. If your message and the Instructions disagree, your message wins.</p></div>
+Never touch code or technical terms.</pre><p class="x-note">写一次。OpenCode 的每个请求都带上它。如果你的消息和指令相冲突，以你的消息为准。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">You, in OpenCode:</span>
 "what did we decide about the quota check?"
-<span class="x-mut"># the agent reads the decision back from the archive</span></pre><p class="x-note">Long history is archived, not lost. The agent reads older work back when it needs it. Works on every request.</p></div>
+<span class="x-mut"># the agent reads the decision back from the archive</span></pre><p class="x-note">长历史进档案而不是丢失。智能体需要时会回去读早前的工作。每个请求都生效。</p></div>
 <div class="x-pick-p"><pre class="x-pre">$ git push origin main
-<span class="x-mut"># Claude Code, Codex: <span class="x-bad">blocked</span> by your rule</span></pre><p class="x-note">Protect is enforced on Claude Code and Codex.</p></div>
+<span class="x-mut"># Claude Code, Codex: <span class="x-bad">blocked</span> by your rule</span></pre><p class="x-note">Protect 在 Claude Code 和 Codex 上强制执行。</p></div>
 </div></div>
 <div class="tablewrap"><table>
-  <thead><tr><th>Feature</th><th>In OpenCode</th></tr></thead>
+  <thead><tr><th>功能</th><th>在 OpenCode 里</th></tr></thead>
   <tbody>
-    <tr><td><a href="/docs-cn/context-mode/docs/how-saving-works">Saving</a></td><td>Yes, every request</td></tr>
-    <tr><td><a href="/docs-cn/context-mode/docs/memory">Memory</a></td><td>Yes, stored for OpenCode</td></tr>
-    <tr><td><a href="/docs-cn/context-mode/docs/skills">Skills</a></td><td>Yes, every request</td></tr>
-    <tr><td><a href="/docs-cn/context-mode/docs/instructions">Instructions</a></td><td>Yes, every request</td></tr>
-    <tr><td><a href="/docs-cn/context-mode/docs/recall">Recall</a> and <a href="/docs-cn/context-mode/docs/search">Search</a></td><td>Yes, every request</td></tr>
-    <tr><td><a href="/docs-cn/context-mode/docs/active-context">Active Context</a></td><td>Yes, every request</td></tr>
-    <tr><td><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a></td><td>No</td></tr>
-    <tr><td>"⏺ contextmode" line</td><td>Shows in <code>opencode run</code></td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/how-saving-works">节省</a></td><td>是，每个请求</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/memory">记忆</a></td><td>是，为 OpenCode 存储</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/skills">技能</a></td><td>是，每个请求</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/instructions">指令</a></td><td>是，每个请求</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/recall">召回</a>与<a href="/docs-cn/context-mode/docs/search">搜索</a></td><td>是，每个请求</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a></td><td>是，每个请求</td></tr>
+    <tr><td><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a></td><td>否</td></tr>
+    <tr><td>“⏺ contextmode” 那一行</td><td>显示在 <code>opencode run</code> 里</td></tr>
   </tbody>
 </table></div>
 
-<h2 id="memory">Memory for OpenCode</h2>
-<p>With Context Mode, what you told OpenCode last week comes back: "we deploy to Render", "use pnpm", "no default exports". Memory stores these for OpenCode and tells sessions apart by the session id OpenCode sends, so a new session gets the facts from the ones before. When a value changes, the old one is closed, not deleted. Read <a href="/docs-cn/context-mode/docs/memory">how Memory works</a>.</p>
+<h2 id="opencode-的记忆">OpenCode 的记忆</h2>
+<p>接上 Context Mode，你上周对 OpenCode 说过的话会回来：“我们部署到 Render 了”“用 pnpm”“别用默认导出”。记忆为 OpenCode 存这些内容，并按 OpenCode 发来的会话 id 区分会话，所以新会话能拿到之前会话里的事实。一个值变了，旧值是关闭而不是删除。读一读<a href="/docs-cn/context-mode/docs/memory">记忆的工作原理</a>。</p>
 
-<h2 id="tips">Tips</h2>
+<h2 id="小贴士">小贴士</h2>
 <ul>
-  <li><strong>OpenCode's OpenAI provider and a ChatGPT login are not touched.</strong> Setup changes only the Anthropic provider.</li>
-  <li><strong>You need your own Anthropic API key.</strong> If OpenCode's Anthropic login is a Claude subscription token, setup warns you first: Anthropic answers a Claude subscription used from another app with a 400. That answer comes from Anthropic, not from Context Mode.</li>
-  <li><strong>The "⏺ contextmode" line</strong> shows in <code>opencode run</code>.</li>
+  <li><strong>OpenCode 的 OpenAI provider 和 ChatGPT 登录不会被碰。</strong>setup 只改 Anthropic provider。</li>
+  <li><strong>你需要自己的 Anthropic API key。</strong>如果 OpenCode 的 Anthropic 登录是 Claude 订阅 token，setup 会先提醒你：别的应用用 Claude 订阅，Anthropic 会答一个 400。这个答复来自 Anthropic，不是 Context Mode。</li>
+  <li><strong>“⏺ contextmode” 那一行</strong>显示在 <code>opencode run</code> 里。</li>
 </ul>
 
-<h2 id="undo">How to undo it</h2>
+<h2 id="怎么撤销">怎么撤销</h2>
 <pre><code>npx @context-mode/cli disconnect --agent opencode</code></pre>
-<p>The file goes back as it was. A backup comes first, and it works offline. Check any time with <code>npx @context-mode/cli status</code>: who is signed in, and each agent's setup.</p>
+<p>文件原样恢复。先备份，且全程离线可用。随时可以用 <code>npx @context-mode/cli status</code> 核查：谁登录着，以及每个智能体的配置状态。</p>
 
-<h2 id="start">Start now</h2>
-<p>Install OpenCode, add your Anthropic key, then run one command. <a href="https://console.contextmode.ai/login" data-cta="blog-opencode-start" data-slug="opencode-context-mode">Open the Console</a> to see your workspace.</p>
+<h2 id="现在就开始">现在就开始</h2>
+<p>装 OpenCode，加你的 Anthropic 密钥，然后跑一条命令。<a href="https://console.contextmode.ai/login" data-cta="blog-opencode-start" data-slug="opencode-context-mode">打开控制台</a>看看你的工作区。</p>
 <pre><code>npx @context-mode/cli setup --agent opencode</code></pre>
 <ul>
-  <li>Console: <a href="https://console.contextmode.ai">console.contextmode.ai</a> (<a href="https://console.contextmode.ai/login" data-cta="blog-opencode-end" data-slug="opencode-context-mode">start free</a>)</li>
-  <li>CLI: <code>npx @context-mode/cli</code></li>
-  <li>Docs: <a href="/docs-cn/context-mode/docs/quick-start">Quick start</a> and <a href="/docs-cn/context-mode/docs/cli">the CLI</a></li>
+  <li>控制台：<a href="https://console.contextmode.ai">console.contextmode.ai</a>（<a href="https://console.contextmode.ai/login" data-cta="blog-opencode-end" data-slug="opencode-context-mode">免费开始</a>）</li>
+  <li>CLI：<code>npx @context-mode/cli</code></li>
+  <li>文档：<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>与 <a href="/docs-cn/context-mode/docs/cli">CLI</a></li>
 </ul>
-<p>The other apps, each with its makers' own install: <a href="/docs-cn/context-mode/blog/claude-desktop-context-mode">Claude Desktop</a>, <a href="/docs-cn/context-mode/blog/codex-desktop-context-mode">the ChatGPT desktop app</a>, <a href="/docs-cn/context-mode/blog/pi-coding-agent-context-mode">Pi</a> and <a href="/docs-cn/context-mode/blog/t3-code-context-mode">T3 Code</a>. Context Mode is under the Elastic License 2.0 (ELv2).</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="opencode-context-mode">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<p>其他应用，各配各家自己的安装方式：<a href="/docs-cn/context-mode/blog/claude-desktop-context-mode">Claude Desktop</a>、<a href="/docs-cn/context-mode/blog/codex-desktop-context-mode">ChatGPT 桌面应用</a>、<a href="/docs-cn/context-mode/blog/pi-coding-agent-context-mode">Pi</a> 和 <a href="/docs-cn/context-mode/blog/t3-code-context-mode">T3 Code</a>。Context Mode 采用 Elastic License 2.0（ELv2）。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="opencode-context-mode">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

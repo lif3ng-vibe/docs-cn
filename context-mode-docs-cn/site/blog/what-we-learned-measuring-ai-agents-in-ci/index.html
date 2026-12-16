@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>What we learned measuring AI agents in CI — Context Mode</title>
-<meta name="description" content="Seven mistakes and rules from measuring AI agent cost in CI: a paused tenant, a wrong price, plans first, a blind judge, and balanced arm order.">
+<title>在 CI 里测量 AI 智能体，我们学到了什么 — Context Mode</title>
+<meta name="description" content="在 CI 里测量 AI 智能体成本的七个教训与规则：被暂停的租户、一个错误的价格、先写方案、盲评，以及平衡的运行顺序。">
 <link rel="canonical" href="https://contextmode.ai/blog/what-we-learned-measuring-ai-agents-in-ci">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/what-we-learned-measuring-ai-agents-in-ci.md" title="What we learned measuring AI agents in CI — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="What we learned measuring AI agents in CI — Context Mode">
-<meta property="og:description" content="Seven mistakes and rules from measuring AI agent cost in CI: a paused tenant, a wrong price, plans first, a blind judge, and balanced arm order.">
+<meta property="og:title" content="在 CI 里测量 AI 智能体，我们学到了什么 — Context Mode">
+<meta property="og:description" content="在 CI 里测量 AI 智能体成本的七个教训与规则：被暂停的租户、一个错误的价格、先写方案、盲评，以及平衡的运行顺序。">
 <meta property="og:url" content="https://contextmode.ai/blog/what-we-learned-measuring-ai-agents-in-ci">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-what-we-learned-measuring-ai-agents-in-ci.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-what-we-learned-measuring-ai-agents-in-ci.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Headless CI: What we learned measuring AI agents in CI.">
+<meta property="og:image:alt" content="无头 CI：在 CI 里测量 AI 智能体，我们学到了什么。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-02">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="What we learned measuring AI agents in CI — Context Mode">
-<meta name="twitter:description" content="Seven mistakes and rules from measuring AI agent cost in CI: a paused tenant, a wrong price, plans first, a blind judge, and balanced arm order.">
+<meta name="twitter:title" content="在 CI 里测量 AI 智能体，我们学到了什么 — Context Mode">
+<meta name="twitter:description" content="在 CI 里测量 AI 智能体成本的七个教训与规则：被暂停的租户、一个错误的价格、先写方案、盲评，以及平衡的运行顺序。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-what-we-learned-measuring-ai-agents-in-ci.png">
-<meta name="twitter:image:alt" content="Headless CI: What we learned measuring AI agents in CI.">
+<meta name="twitter:image:alt" content="无头 CI：在 CI 里测量 AI 智能体，我们学到了什么。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/what-we-learned-measuring-ai-agents-in-ci#article","headline":"What we learned measuring AI agents in CI","description":"Seven mistakes and rules from measuring AI agent cost in CI: a paused tenant, a wrong price, plans first, a blind judge, and balanced arm order.","url":"https://contextmode.ai/blog/what-we-learned-measuring-ai-agents-in-ci","mainEntityOfPage":"https://contextmode.ai/blog/what-we-learned-measuring-ai-agents-in-ci","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-what-we-learned-measuring-ai-agents-in-ci.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-11-02"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -210,69 +210,69 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>What we learned measuring AI agents in CI</h1>
-<p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>6 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">Measuring cost for an AI agent in CI is easy to get wrong. We got it wrong more than once, and some of those mistakes cost us a day of results. This post lists what we learned, in the order we learned it, and the rules we now run by. Each rule has a file you can open.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>在 CI 里测量 AI 智能体，我们学到了什么</h1>
+<p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>阅读约 6 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整。当前套餐请见 /pricing。</a></p>
+<p class="lede answer">在 CI 里给 AI 智能体测成本，很容易测错。我们错过的不止一次，其中几个错误还搭进去一整天的结果。这篇按学会的先后顺序列出我们学到的东西，以及如今据以运行的那几条规则。每条规则都有一份你可以打开的文件。</p>
 
-<h2 id="short">TL;DR</h2>
+<h2 id="tldr">TL;DR</h2>
 <ul>
-  <li>The busiest real repo we looked at reruns the same job every 2 minutes, so a test must rerun too.</li>
-  <li>A paused tenant turned our proxy into a plain pass-through with no warning.</li>
-  <li>One wrong cache-read price made our own meter read high.</li>
-  <li>We now write the plan first, judge with another model, price from provider usage and balance the arm order.</li>
+  <li>我们看过的最忙的真实仓库每 2 分钟重跑同一作业，所以测试也必须重跑。</li>
+  <li>一个被暂停的租户让我们的代理悄悄变成了纯透传。</li>
+  <li>一个错的缓存读取价让我们自己的计量表读数偏高。</li>
+  <li>现在我们先写方案、用另一个模型评审、按提供方用量计价，并平衡两侧的运行顺序。</li>
 </ul>
 
-<h2 id="rerun">1. Real repos rerun the job within minutes</h2>
-<p>Our first tests ran each job once, alone. That is not how CI works. We looked at seven days of real runs. Issue triage in <code>anthropics/claude-code</code> ran 3,853 times, median gap 1.8 minutes. PyTorch's <code>@claude</code> job ran 324 times, 11.4 minutes apart. LobeHub's PR assign job ran 475 times, 11.6 minutes apart (<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/rerun-gap.txt" data-install="blog-learned-gap">GitHub API counts</a>).</p>
-<p>A cache that lives five minutes is warm for 81% of the triage reruns, and for 27% to 38% of the other two. A test that runs one job alone sees only a cold cache and misses the main saving. So we run jobs in sequence, close together, and report the warm runs.</p>
+<h2 id="1-真实仓库几分钟内就重跑作业">1. 真实仓库几分钟内就重跑作业</h2>
+<p>我们最早的测试每个作业只跑一次、单独跑。CI 不是这么干的。我们看了七天的真实运行。<code>anthropics/claude-code</code> 的 issue 分诊跑了 3,853 次，中位间隔 1.8 分钟。PyTorch 的 <code>@claude</code> 作业跑了 324 次，间隔 11.4 分钟。LobeHub 的 PR 指派作业跑了 475 次，间隔 11.6 分钟（<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/rerun-gap.txt" data-install="blog-learned-gap">GitHub API 统计</a>）。</p>
+<p>一份只活五分钟的缓存，对 81% 的分诊重跑是热的，对另外两个作业是 27% 到 38%。单独跑一个作业的测试只会看到冷缓存，错过主要的节省。所以我们把作业排在一起、紧凑地跑，并报告热运行。</p>
 
-<h2 id="paused">2. A paused tenant turned the proxy into a pass-through</h2>
-<p>On 2026-10-31 our lab tenant used its 1,000 free requests. The gateway paused it at 10:29:57 UTC. A paused tenant is not blocked: its requests go through unchanged, and the run shows no error. The gateway arm of our first area tests ran as plain pass-through for 1,518 requests. The numbers looked fine, but both arms were the same.</p>
-<p>We caught it by looking at request 1. On a working run it is 31% to 38% smaller (<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/request1.txt" data-install="blog-learned-req1">script</a>). On the paused run it was the same size as the direct arm. We threw away that day of results and ran it again on a funded tenant. The notes are in the lab: <a href="https://github.com/contextmode/ci-agent-bench/blob/main/docs/ci-areas-clean-1031.md" data-install="blog-learned-paused">clean re-run</a>.</p>
-<p>The rule now: a quota guard reads <code>used_paused</code> before and after every round. If it grows, the round is invalid. In the latest round it stayed at 0 before and after every phase. The tau3 plan has the same rule in its text (<a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/PLAN.md" data-install="blog-learned-tau3plan">PLAN.md</a>).</p>
+<h2 id="2-一个被暂停的租户把代理变成了透传">2. 一个被暂停的租户把代理变成了透传</h2>
+<p>2026-10-31，我们实验室租户用完了 1,000 次免费请求。网关在 10:29:57 UTC 暂停了它。被暂停不等于被拦截：请求原样通过，运行不报任何错。我们第一轮领域测试的网关侧就这样以纯透传跑完了 1,518 个请求。数字看起来正常，但两侧其实完全一样。</p>
+<p>我们靠看 request 1 才抓住它。正常运行时它会小 31% 到 38%（<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/request1.txt" data-install="blog-learned-req1">脚本</a>）；被暂停的那次运行里，它与直连侧一样大。我们丢掉了那天的结果，在一个充值过的租户上重跑。记录在实验室里：<a href="https://github.com/contextmode/ci-agent-bench/blob/main/docs/ci-areas-clean-1031.md" data-install="blog-learned-paused">干净的重跑</a>。</p>
+<p>如今的规则：一个配额哨兵在每轮前后都读一次 <code>used_paused</code>。只要它增长，该轮作废。最新一轮里，它在每个阶段前后都保持 0。tau3 方案的文本里写了同样的规则（<a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/PLAN.md" data-install="blog-learned-tau3plan">PLAN.md</a>）。</p>
 
-<h2 id="price">3. A wrong cache-read price</h2>
-<p>Sonnet 5.5 had no row in our price table, so the table fell back to Sonnet 5 by name. That model bills a cache read at $0.20 per million. Sonnet 5.5 bills $0.10. Every read was priced at double.</p>
-<p>We found it because our meter and the provider's price page disagreed. We added the Sonnet 5.5 row, and the price page now sets the table. The lesson: when a meter and its source differ, find out why before you trust either.</p>
+<h2 id="3-一个错误的缓存读取价">3. 一个错误的缓存读取价</h2>
+<p>我们的价格表里没有 Sonnet 5.5 这一行，于是按名字回退到了 Sonnet 5。那个模型的缓存读取按每百万 $0.20 计费，而 Sonnet 5.5 是 $0.10。每一次读取都被计成了两倍。</p>
+<p>我们发现它，是因为自己的计量表与提供方的价格页对不上。我们补上了 Sonnet 5.5 这一行，现在由价格页来定表。教训：当计量表与它的数据源不一致时，先弄清原因，再决定信哪一个。</p>
 
-<h2 id="plan">4. Write the plan before the runs</h2>
-<p>Choosing the tasks, the model, the stop rule and the analysis after you have seen the numbers lets you find a result. So we push a plan file first. The CI plan was pushed at 2026-11-01 23:39:27 UTC. The first paid run started at 23:40:03 UTC. The tau3 plan went up at 12:42:42 UTC and its first paid call was at 12:45:48 UTC. Anyone can compare those times with the commit history: <a href="https://github.com/contextmode/ci-agent-bench/blob/a4770f78c0767d21380bc3bf510c32f9a886cbac/confirm-1101/PLAN-r2.md" data-install="blog-learned-plan">PLAN-r2</a>.</p>
-<p>Tasks come from a seeded draw, so we do not pick them by hand.</p>
+<h2 id="4-先写方案再跑">4. 先写方案，再跑</h2>
+<p>看完数字再挑任务、挑模型、定停止规则和分析方法，你总能"找到"一个结果。所以我们先推一份方案文件。CI 方案推送于 2026-11-01 23:39:27 UTC，首次付费运行开始于 23:40:03 UTC。tau3 方案上传于 12:42:42 UTC，首次付费调用在 12:45:48 UTC。任何人都可以拿这些时间与提交历史对照：<a href="https://github.com/contextmode/ci-agent-bench/blob/a4770f78c0767d21380bc3bf510c32f9a886cbac/confirm-1101/PLAN-r2.md" data-install="blog-learned-plan">PLAN-r2</a>。</p>
+<p>任务来自带种子的抽样，不是我们手工挑的。</p>
 
-<h2 id="judge">5. A judge from a different model</h2>
-<p>For jobs with no test to run, a model has to judge the output. If the same model family judges its own work, it tends to like it. So an Opus 5.5 judge scores the Sonnet outputs. It sees the two outputs in a random order, set by a seeded coin, and it sees no tool or arm names. For fix jobs we skip the judge: the task's failing tests either pass or they do not.</p>
+<h2 id="5-用另一个模型当评审">5. 用另一个模型当评审</h2>
+<p>对没有测试可跑的作业，只能让一个模型来评判输出。如果同一个模型家族给自己的作品打分，它往往会偏爱自己的那份。所以由 Opus 5.5 给 Sonnet 的输出打分。它以随机顺序看两份输出（顺序由带种子的抛硬币决定），也看不到工具名与侧别名。修复类作业则跳过评审：任务的失败测试要么通过，要么不通过。</p>
 
-<h2 id="cost">6. Cost from provider usage, checked against our ledger</h2>
-<p>A client's "total cost" is a number the client computed. We do not use it as the source. We take the token counts the provider returned, apply the list price, and count every model in the run, side calls too. Then we check two ways.</p>
+<h2 id="6-成本来自提供方用量并与我们的台账对账">6. 成本来自提供方用量，并与我们的台账对账</h2>
+<p>客户端报的 "total cost"是客户端自己算出来的数字，我们不拿它当数据源。我们取提供方返回的 token 计数，套上牌价，把运行里的每个模型都算进来，旁路调用也不例外。然后从两头各查一遍。</p>
 <ul>
-  <li>Our price times the client's usage against the client's total.</li>
-  <li>Our price times the gateway ledger's usage against the ledger's own total.</li>
+  <li>我们的单价乘客户端用量，对客户端的总额。</li>
+  <li>我们的单价乘网关台账用量，对台账自己的总额。</li>
 </ul>
-<p>The target is a gap under 3%. In the 2026-11-01 round the mean gap between client and ledger was 0.86%. Seven of 119 gateway runs were over 3%, and each one is listed with its cause in <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/RESULTS-r2.md" data-install="blog-learned-results">RESULTS-r2</a>.</p>
+<p>目标是差距小于 3%。2026-11-01 那轮，客户端与台账的平均差距是 0.86%。119 次网关运行里有 7 次超过 3%，每一次都连同原因列在<a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/RESULTS-r2.md" data-install="blog-learned-results">RESULTS-r2</a> 里。</p>
 
-<h2 id="order">7. Balance the arm order</h2>
-<p>Which arm runs first matters, because the first run may warm a cache the second one uses. Two accounts matter too, because each has its own rate limits. So in each lane the first half of the tasks run the gateway arm on one account and the direct arm on the other, and the second half swap. Arm order is set by a hash of the task, so exactly half the pairs run gateway first.</p>
+<h2 id="7-平衡两侧的运行顺序">7. 平衡两侧的运行顺序</h2>
+<p>谁先跑很重要，因为先跑的那次可能把缓存焐热给后跑的那次用。两个账号也很重要，因为各自的速率限制是分开的。所以在每条泳道里，前一半任务让网关侧跑账号 A、直连侧跑账号 B，后一半对调。侧别顺序由任务哈希决定，恰好一半配对网关先行。</p>
 
-<h2 id="rules">The rules, in one list</h2>
+<h2 id="规则清单">规则清单</h2>
 <ul>
-  <li>Run jobs close together, as real repos do.</li>
-  <li>Check request 1 size on every round. It shows a pass-through at once.</li>
-  <li>Read <code>used_paused</code> before and after.</li>
-  <li>Push the plan before the first paid run.</li>
-  <li>Judge with a different model, blind.</li>
-  <li>Price from provider usage, and reconcile with the ledger.</li>
-  <li>Balance accounts and arm order.</li>
+  <li>作业紧凑着跑，像真实仓库那样。</li>
+  <li>每一轮都检查 request 1 的大小。透传一出现它就露馅。</li>
+  <li>前后各读一次 <code>used_paused</code>。</li>
+  <li>首次付费运行之前先推方案。</li>
+  <li>用不同的模型盲评。</li>
+  <li>按提供方用量计价，并与台账对账。</li>
+  <li>平衡账号与侧别顺序。</li>
 </ul>
 
-<h2 id="try">Run it yourself</h2>
-<p>Every file above is public. The template runs the same jobs in your repo, with your own keys.</p>
-<div class="term"><div class="term-h" data-t="Terminal"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="curl -fsSL https://claude.ai/install.sh | bash&#10;npx @context-mode/cli login&#10;npx @context-mode/cli ci init&#10;npx @context-mode/cli ci key create --repo owner/name --gh" data-install="blog-learned-setup" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">curl -fsSL https://claude.ai/install.sh | bash</span>
+<h2 id="自己跑一遍">自己跑一遍</h2>
+<p>上文每个文件都是公开的。这套模板会在你的仓库里跑同样的作业，用你自己的密钥。</p>
+<div class="term"><div class="term-h" data-t="Terminal"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="curl -fsSL https://claude.ai/install.sh | bash&#10;npx @context-mode/cli login&#10;npx @context-mode/cli ci init&#10;npx @context-mode/cli ci key create --repo owner/name --gh" data-install="blog-learned-setup" aria-label="复制这些命令">复制</button></div><pre class="term-b"><code><span class="term-l">curl -fsSL https://claude.ai/install.sh | bash</span>
 <span class="term-l">npx @context-mode/cli login</span>
 <span class="term-l">npx @context-mode/cli ci init</span>
 <span class="term-l">npx @context-mode/cli ci key create --repo owner/name --gh</span></code></pre></div>
-<p><a href="/docs-cn/context-mode/try" data-cta-link="blog-learned-try" data-install="blog-learned-try">Open the try page</a>, <a href="https://github.com/contextmode/ci-agent-bench/generate" data-cta-link="blog-learned-repro" data-install="blog-learned-repro">copy the lab template</a>, or read <a href="https://github.com/contextmode/ci-agent-bench/blob/main/reproduce/README.md" data-install="blog-learned-guide">the reproduce guide</a>.</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="what-we-learned-measuring-ai-agents-in-ci">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<p><a href="/docs-cn/context-mode/try" data-cta-link="blog-learned-try" data-install="blog-learned-try">打开试用页</a>、<a href="https://github.com/contextmode/ci-agent-bench/generate" data-cta-link="blog-learned-repro" data-install="blog-learned-repro">复制实验模板</a>，或读一读<a href="https://github.com/contextmode/ci-agent-bench/blob/main/reproduce/README.md" data-install="blog-learned-guide">复现指南</a>。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="what-we-learned-measuring-ai-agents-in-ci">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

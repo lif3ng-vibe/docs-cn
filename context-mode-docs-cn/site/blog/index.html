@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Engineering blog — Context Mode</title>
-<meta name="description" content="How Context Mode is built, what changed, and what we measured: engineering posts on the control plane between coding agents and models.">
+<title>工程博客 — Context Mode</title>
+<meta name="description" content="Context Mode 如何构建、改了什么、测了什么：关于编码智能体与模型之间控制面的工程文章。">
 <link rel="canonical" href="https://contextmode.ai/blog">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog.md" title="Engineering blog — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Engineering blog — Context Mode">
-<meta property="og:description" content="How Context Mode is built, what changed, and what we measured: engineering posts on the control plane between coding agents and models.">
+<meta property="og:title" content="工程博客 — Context Mode">
+<meta property="og:description" content="Context Mode 如何构建、改了什么、测了什么：关于编码智能体与模型之间控制面的工程文章。">
 <meta property="og:url" content="https://contextmode.ai/blog">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Blog: How Context Mode is built.">
+<meta property="og:image:alt" content="博客：Context Mode 如何构建。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Engineering blog — Context Mode">
-<meta name="twitter:description" content="How Context Mode is built, what changed, and what we measured: engineering posts on the control plane between coding agents and models.">
+<meta name="twitter:title" content="工程博客 — Context Mode">
+<meta name="twitter:description" content="Context Mode 如何构建、改了什么、测了什么：关于编码智能体与模型之间控制面的工程文章。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog.png">
-<meta name="twitter:image:alt" content="Blog: How Context Mode is built.">
+<meta name="twitter:image:alt" content="博客：Context Mode 如何构建。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"Blog","@id":"https://contextmode.ai/blog#blog","name":"Context Mode blog","url":"https://contextmode.ai/blog","description":"How Context Mode is built, what changed, and what we measured: engineering posts on the control plane between coding agents and models.","publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"inLanguage":"en","blogPost":[{"@type":"BlogPosting","headline":"workerd vs OpenOrange + Rivet, rerun on dedicated VMs","url":"https://contextmode.ai/blog/workerd-vs-openorange-rivet-on-dedicated-vms","datePublished":"2026-12-12"},{"@type":"BlogPosting","headline":"Self-hosting Durable Objects: celld, workerd, Rivet, Cloudflare","url":"https://contextmode.ai/blog/four-ways-to-self-host-durable-objects","datePublished":"2026-12-04"},{"@type":"BlogPosting","headline":"Your Mac can skip post-quantum SSH. Check it in one command.","url":"https://contextmode.ai/blog/post-quantum-ssh-on-your-mac","datePublished":"2026-12-03"},{"@type":"BlogPosting","headline":"Context Mode 2.0: what we rebuilt and what we learned","url":"https://contextmode.ai/blog/context-mode-2-0","datePublished":"2026-11-02"},{"@type":"BlogPosting","headline":"One gateway for 7 coding agents: Pi, OpenCode, T3 Code","url":"https://contextmode.ai/blog/seven-coding-agents-one-gateway","datePublished":"2026-10-28"},{"@type":"BlogPosting","headline":"Claude Desktop with Context Mode: memory, skills, saving","url":"https://contextmode.ai/blog/claude-desktop-context-mode","datePublished":"2026-10-28"},{"@type":"BlogPosting","headline":"Codex Desktop (ChatGPT app) now runs with Context Mode","url":"https://contextmode.ai/blog/codex-desktop-context-mode","datePublished":"2026-10-28"},{"@type":"BlogPosting","headline":"Pi coding agent with Context Mode: memory, skills, saving","url":"https://contextmode.ai/blog/pi-coding-agent-context-mode","datePublished":"2026-10-28"},{"@type":"BlogPosting","headline":"Connect OpenCode to Context Mode in one command","url":"https://contextmode.ai/blog/opencode-context-mode","datePublished":"2026-10-29"},{"@type":"BlogPosting","headline":"T3 Code now runs through Context Mode","url":"https://contextmode.ai/blog/t3-code-context-mode","datePublished":"2026-10-28"},{"@type":"BlogPosting","headline":"How Context Mode cuts the cost of AI agents in CI","url":"https://contextmode.ai/blog/how-context-mode-cuts-ci-agent-cost","datePublished":"2026-11-02"},{"@type":"BlogPosting","headline":"Where the money goes in a CI agent run","url":"https://contextmode.ai/blog/where-the-money-goes-in-a-ci-agent-run","datePublished":"2026-11-02"},{"@type":"BlogPosting","headline":"What we learned measuring AI agents in CI","url":"https://contextmode.ai/blog/what-we-learned-measuring-ai-agents-in-ci","datePublished":"2026-11-02"},{"@type":"BlogPosting","headline":"tau3-banking: -39% agent cost, measured in the open","url":"https://contextmode.ai/blog/tau3-banking-39-percent-agent-cost","datePublished":"2026-11-02"},{"@type":"BlogPosting","headline":"Headless CI: what we learned about cost per run","url":"https://contextmode.ai/blog/coding-agent-in-ci-context-mode","datePublished":"2026-11-01"},{"@type":"BlogPosting","headline":"Worker exceeded memory limit: 18 days on Cloudflare Workers","url":"https://contextmode.ai/blog/workers-memory-limit","datePublished":"2026-10-23"},{"@type":"BlogPosting","headline":"One night with Cloudflare's on-demand Workers profiling","url":"https://contextmode.ai/blog/cloudflare-on-demand-profiling","datePublished":"2026-10-10"},{"@type":"BlogPosting","headline":"Wrong skills, noisy memory, false resumes: the fixes behind them","url":"https://contextmode.ai/blog/why-we-moved-decisions-to-clef","datePublished":"2026-10-09"},{"@type":"BlogPosting","headline":"The right skill on the right turn, or none at all","url":"https://contextmode.ai/blog/the-right-skill-at-the-right-time","datePublished":"2026-10-09"},{"@type":"BlogPosting","headline":"Agent memory that knows when a fact changed","url":"https://contextmode.ai/blog/memory-with-two-clocks","datePublished":"2026-10-09"},{"@type":"BlogPosting","headline":"All-day agent sessions without compaction: how Recall works","url":"https://contextmode.ai/blog/recall-all-day-sessions-without-compaction","datePublished":"2026-10-09"},{"@type":"BlogPosting","headline":"Your agent pays for the same test log on every call","url":"https://contextmode.ai/blog/where-your-agent-tokens-go","datePublished":"2026-10-09"},{"@type":"BlogPosting","headline":"Why 39% fewer tokens cost us 149.6% more, and what we changed","url":"https://contextmode.ai/blog/token-optimization-beyond-caching","datePublished":"2026-10-09"},{"@type":"BlogPosting","headline":"Rules your coding agent cannot rename its way around","url":"https://contextmode.ai/blog/protect-rules-for-coding-agents","datePublished":"2026-10-09"},{"@type":"BlogPosting","headline":"How we prove Context Mode does not break your coding agent","url":"https://contextmode.ai/blog/how-we-test-a-gateway-for-two-coding-agents","datePublished":"2026-10-09"},{"@type":"BlogPosting","headline":"What happens when your plan runs out: your agent keeps working","url":"https://contextmode.ai/blog/what-happens-when-your-plan-runs-out","datePublished":"2026-10-09"},{"@type":"BlogPosting","headline":"Durable Objects in production: 14 lessons from Slipstream","url":"https://contextmode.ai/blog/durable-objects-in-production","datePublished":"2026-10-08"},{"@type":"BlogPosting","headline":"Slipstream: a shorter path from your agent to the model","url":"https://contextmode.ai/blog/slipstream","datePublished":"2026-10-08"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,231 +208,231 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog blog-index"><h1>Blog</h1>
-<p class="lede">How Context Mode is built, what changed, and what we measured. Also as an <a href="/docs-cn/context-mode/blog/feed.xml">Atom feed</a>.</p>
+<main class="wrap blog-main"><article class="doc blog blog-index"><h1>博客</h1>
+<p class="lede">Context Mode 如何构建、改了什么、测了什么。也可以通过 <a href="/docs-cn/context-mode/blog/feed.xml">Atom 订阅</a>追更。</p>
 <div class="blog-list">
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-workerd-vs-openorange-rivet-on-dedicated-vms.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-12-12">December 12, 2026</time><span class="blog-tag">Engineering</span><span>10 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/workerd-vs-openorange-rivet-on-dedicated-vms">workerd vs OpenOrange + Rivet, rerun on dedicated VMs</a></h2>
-    <p>workerd 1.20261210.1 against OpenOrange 1.0.9 with Rivet Engine 3.1.3 on dedicated Celesto xl VMs. The slow disk we hit, the RAM disk we gave both runtimes, and side-by-side latency, throughput, 1,000-tenant scale, kill -9 and rolling restart results.</p>
+    <p class="blog-meta"><time datetime="2026-12-12">December 12, 2026</time><span class="blog-tag">工程</span><span>阅读约 10 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/workerd-vs-openorange-rivet-on-dedicated-vms">workerd 对阵 OpenOrange + Rivet：专用 VM 上重测</a></h2>
+    <p>在专用 Celesto xl VM 上，用 workerd 1.20261210.1 对阵 OpenOrange 1.0.9 加 Rivet Engine 3.1.3。我们踩到的慢速磁盘、给两个运行时换上的内存盘，以及并排对比的延迟、吞吐、千租户规模、kill -9 与滚动重启结果。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-four-ways-to-self-host-durable-objects.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-12-04">December 4, 2026</time><span class="blog-tag">Engineering</span><span>28 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/four-ways-to-self-host-durable-objects">Self-hosting Durable Objects: celld, workerd, Rivet, Cloudflare</a></h2>
-    <p>We ran one gateway on four platforms and measured quality, latency, throughput, scale, crashes, restarts, memory and air gap on a shared test machine. Updated December 8 with a rerun on the newest versions: the workerd #8275 fix and the Rivet restart fixes, measured. Tables with sample sizes and 95% ranges, the machine specs, the limits of the study, and a question for the celld, workerd and Rivet teams.</p>
+    <p class="blog-meta"><time datetime="2026-12-04">December 4, 2026</time><span class="blog-tag">工程</span><span>阅读约 28 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/four-ways-to-self-host-durable-objects">自托管 Durable Objects：celld、workerd、Rivet、Cloudflare</a></h2>
+    <p>我们把同一个网关跑在四个平台上，在同一台测试机上测了质量、延迟、吞吐、规模、崩溃、重启、内存与气隙隔离。12 月 8 日更新：用最新版本重跑一轮，实测 workerd #8275 修复与 Rivet 的重启修复。附样本量与 95% 区间的表格、机器规格、研究的局限，以及想问 celld、workerd 和 Rivet 团队的一个问题。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-post-quantum-ssh-on-your-mac.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-12-03">December 3, 2026</time><span class="blog-tag">Security</span><span>5 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/post-quantum-ssh-on-your-mac">Your Mac can skip post-quantum SSH. Check it in one command.</a></h2>
-    <p>The 2 December post-quantum guidance, why macOS 26 skips post-quantum SSH key exchange, the check and the one-line fix in ~/.ssh/config, and our test that shows the line fails on OpenSSH older than 9.9.</p>
+    <p class="blog-meta"><time datetime="2026-12-03">December 3, 2026</time><span class="blog-tag">安全</span><span>阅读约 5 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/post-quantum-ssh-on-your-mac">你的 Mac 可以跳过后量子 SSH，一条命令即可验证</a></h2>
+    <p>12 月 2 日的后量子安全指引、macOS 26 为什么跳过后量子 SSH 密钥交换、检查方法与 ~/.ssh/config 里的一行修复，以及我们的测试——它能证明这行配置在 9.9 以下的 OpenSSH 上会失效。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-context-mode-2-0.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">Release</span><span>8 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/context-mode-2-0">Context Mode 2.0: what we rebuilt and what we learned</a></h2>
-    <p>Context Mode 2.0 is a free plugin that runs on your machine in 10 coding agents. What changed from the 1.x line and why, the numbers with their sources, eight lessons, and how to install it with your agent's own command.</p>
+    <p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">发布</span><span>阅读约 8 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/context-mode-2-0">Context Mode 2.0：我们重做了什么，又学到了什么</a></h2>
+    <p>Context Mode 2.0 是一个跑在你自己机器上的免费插件，支持 10 个编码智能体。相对 1.x 系列改了什么、为什么这么改，数字与其出处，八条经验，以及用你那个智能体自己的命令把它装上。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-seven-coding-agents-one-gateway.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">Launch</span><span>7 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/seven-coding-agents-one-gateway">One gateway for 7 coding agents: Pi, OpenCode, T3 Code</a></h2>
-    <p>Context Mode now connects 7 apps: Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. Install each app its makers' way, then run npx @context-mode/cli. One console, one memory store, plain per-app limits.</p>
+    <p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">上线</span><span>阅读约 7 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/seven-coding-agents-one-gateway">一个网关接 7 个编码智能体：Pi、OpenCode、T3 Code</a></h2>
+    <p>Context Mode 现在能接 7 个应用：Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 和 Pi。各应用按官方方式安装，再跑一次 npx @context-mode/cli。一个控制台、一个记忆库，各应用的限额清清楚楚。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-claude-desktop-context-mode.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">Launch</span><span>6 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/claude-desktop-context-mode">Claude Desktop with Context Mode: memory, skills, saving</a></h2>
-    <p>Claude Desktop has a third-party inference mode. Turn it on, run npx @context-mode/cli setup --agent claude-desktop, quit with Cmd+Q, and every request gets Saving, Memory, Skills, Instructions and Recall. What works and how to undo it.</p>
+    <p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">上线</span><span>阅读约 6 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/claude-desktop-context-mode">Claude Desktop 接入 Context Mode：记忆、技能、节省</a></h2>
+    <p>Claude Desktop 有一个第三方推理模式。打开它，跑 npx @context-mode/cli setup --agent claude-desktop，再用 Cmd+Q 退出重启，之后每个请求都会带上节省、记忆、技能、指令和召回。哪些功能可用，以及怎么撤销。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-codex-desktop-context-mode.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">Agents</span><span>7 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/codex-desktop-context-mode">Codex Desktop (ChatGPT app) now runs with Context Mode</a></h2>
-    <p>Codex Desktop, the Codex inside the ChatGPT app, reads ~/.codex/config.toml. One command writes it once for the app and the CLI, with a backup first and only its own lines changed. What you get and how to undo it.</p>
+    <p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">智能体</span><span>阅读约 7 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/codex-desktop-context-mode">Codex Desktop（ChatGPT 应用内）现可在 Context Mode 下运行</a></h2>
+    <p>Codex Desktop 是 ChatGPT 应用里的那个 Codex，它读取 ~/.codex/config.toml。一条命令即可为应用和 CLI 各写好一次配置，先备份，且只改属于它自己的那几行。你能得到什么，以及怎么撤销。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-pi-coding-agent-context-mode.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">Agents</span><span>8 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/pi-coding-agent-context-mode">Pi coding agent with Context Mode: memory, skills, saving</a></h2>
-    <p>Install Pi its own way, run one command, and every Pi request gets Saving, Memory, Skills, Instructions and Recall. What setup writes in models.json and which logins work.</p>
+    <p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">智能体</span><span>阅读约 8 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/pi-coding-agent-context-mode">Pi 编码智能体接入 Context Mode：记忆、技能、节省</a></h2>
+    <p>按 Pi 自己的方式安装，跑一条命令，之后每个 Pi 请求都会带上节省、记忆、技能、指令和召回。setup 会在 models.json 里写什么，哪些登录方式可用。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-opencode-context-mode.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-29">October 29, 2026</time><span class="blog-tag">Agents</span><span>6 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/opencode-context-mode">Connect OpenCode to Context Mode in one command</a></h2>
-    <p>OpenCode now runs through Context Mode. Install OpenCode its own way, add your Anthropic API key, run npx @context-mode/cli setup --agent opencode. What it changes, what you get, and the limits.</p>
+    <p class="blog-meta"><time datetime="2026-10-29">October 29, 2026</time><span class="blog-tag">智能体</span><span>阅读约 6 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/opencode-context-mode">一条命令把 OpenCode 接上 Context Mode</a></h2>
+    <p>OpenCode 现在能经由 Context Mode 运行。按官方方式装好 OpenCode，填上你的 Anthropic API key，跑 npx @context-mode/cli setup --agent opencode。它改了什么、你能得到什么，以及目前的限制。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-t3-code-context-mode.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">Launch</span><span>6 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/t3-code-context-mode">T3 Code now runs through Context Mode</a></h2>
-    <p>How to connect T3 Code to Context Mode. T3 Code runs the Claude Code and Codex you already have. Install T3 Code its own way, then run npx @context-mode/cli setup --agent t3code: both configs are set once each. What you get and what setup changes.</p>
+    <p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">上线</span><span>阅读约 6 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/t3-code-context-mode">T3 Code 现在能经由 Context Mode 运行</a></h2>
+    <p>如何把 T3 Code 接上 Context Mode。T3 Code 跑的是你已有的 Claude Code 和 Codex。按官方方式装好 T3 Code，再跑 npx @context-mode/cli setup --agent t3code：两份配置各写一次。你能得到什么，setup 又改了什么。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-how-context-mode-cuts-ci-agent-cost.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>5 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/how-context-mode-cuts-ci-agent-cost">How Context Mode cuts the cost of AI agents in CI</a></h2>
-    <p>A CI agent repeats the same job and re-sends the same prompt. The five levers that cut that cost, what no proxy can change, and the paired results with their 95% ranges.</p>
+    <p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>阅读约 5 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/how-context-mode-cuts-ci-agent-cost">Context Mode 如何压低 CI 中 AI 智能体的成本</a></h2>
+    <p>CI 智能体重复同样的活、重发同样的提示。能砍掉这部分成本的五个抓手、任何代理都改不了的那部分，以及带 95% 区间的配对结果。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-where-the-money-goes-in-a-ci-agent-run.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>5 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/where-the-money-goes-in-a-ci-agent-run">Where the money goes in a CI agent run</a></h2>
-    <p>A direct CI run split by cause, the list prices behind it, and the cache write and read rule that decides whether removing tokens saves money.</p>
+    <p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>阅读约 5 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/where-the-money-goes-in-a-ci-agent-run">一次 CI 智能体运行的钱花在了哪里</a></h2>
+    <p>把一次直连的 CI 运行按成因拆开，看看背后的牌价，以及那条决定“删 token 到底省不省钱”的缓存写入与读取规则。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-what-we-learned-measuring-ai-agents-in-ci.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>6 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/what-we-learned-measuring-ai-agents-in-ci">What we learned measuring AI agents in CI</a></h2>
-    <p>How we measure CI agent cost, what went wrong, and the rules we run by now. Each rule links the file that shows it.</p>
+    <p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>阅读约 6 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/what-we-learned-measuring-ai-agents-in-ci">在 CI 里测 AI 智能体，我们学到了什么</a></h2>
+    <p>我们怎么测 CI 智能体的成本、中间出过哪些岔子，以及现在奉行的几条规矩。每条规矩都链到能证明它的文件。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-tau3-banking-39-percent-agent-cost.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>5 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/tau3-banking-39-percent-agent-cost">tau3-banking: -39% agent cost, measured in the open</a></h2>
-    <p>The tau3-banking result, how it was run, what is public, and how to rerun the analysis. Side by side with Induction's published numbers.</p>
+    <p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>阅读约 5 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/tau3-banking-39-percent-agent-cost">tau3-banking：智能体成本降 39%，全程公开实测</a></h2>
+    <p>tau3-banking 的结果、它是怎么跑出来的、哪些东西公开，以及如何复跑这份分析。并与 Induction 公布的数字并排对照。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-coding-agent-in-ci-context-mode.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-11-01">November 1, 2026</time><span class="blog-tag">CI</span><span>8 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/coding-agent-in-ci-context-mode">Headless CI: what we learned about cost per run</a></h2>
-    <p>A coding agent in CI sends the same long prompt on every pull request. What we measured through the gateway, what we learned about CI cost, how it saves, and the two commands that turn it on, with the proof and a way to repeat it.</p>
+    <p class="blog-meta"><time datetime="2026-11-01">November 1, 2026</time><span class="blog-tag">CI</span><span>阅读约 8 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/coding-agent-in-ci-context-mode">无头 CI：关于单次运行成本，我们学到了什么</a></h2>
+    <p>CI 里的编码智能体在每个 pull request 上都发同一段长提示。我们经由网关测到了什么、对 CI 成本有什么认识、它是怎么省钱的，以及打开它的两条命令——附证据和复现方法。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-workers-memory-limit.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-23">October 23, 2026</time><span class="blog-tag">Engineering</span><span>8 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/workers-memory-limit">Worker exceeded memory limit: 18 days on Cloudflare Workers</a></h2>
-    <p>Your coding agent showed &quot;API Error&quot; because a Cloudflare Worker isolate ran out of memory. The causes (a 64-character slice that kept 25 MB alive, an unbounded queue, garbage made faster than GC frees it), the move to Rust and Wasm, our mistakes, and a checklist.</p>
+    <p class="blog-meta"><time datetime="2026-10-23">October 23, 2026</time><span class="blog-tag">工程</span><span>阅读约 8 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/workers-memory-limit">Worker exceeded memory limit：Cloudflare Workers 上的 18 天</a></h2>
+    <p>你的编码智能体报 “API Error”，原因是一个 Cloudflare Worker isolate 内存耗尽。成因（一个让 25 MB 一直活着的 64 字符切片、一个无上界的队列、垃圾产生的速度超过了 GC 释放的速度）、转向 Rust 和 Wasm 的过程、我们犯过的错，以及一份核查清单。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-cloudflare-on-demand-profiling.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-10">October 10, 2026</time><span class="blog-tag">Engineering</span><span>7 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/cloudflare-on-demand-profiling">One night with Cloudflare's on-demand Workers profiling</a></h2>
-    <p>Logs could not explain why our busiest Durable Object queued for seconds. Cloudflare's on-demand profiling could. What the profiles showed, what we fixed in one night, the pitfalls, our mistakes, and our wish list.</p>
+    <p class="blog-meta"><time datetime="2026-10-10">October 10, 2026</time><span class="blog-tag">工程</span><span>阅读约 7 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/cloudflare-on-demand-profiling">与 Cloudflare 按需 Workers 性能剖析共度的一晚</a></h2>
+    <p>日志解释不了我们最繁忙的那个 Durable Object 为什么排队排了好几秒，Cloudflare 的按需性能剖析可以。剖析结果揭示了什么、一晚之间修掉了什么、有哪些坑、我们犯过的错，以及我们的愿望清单。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-why-we-moved-decisions-to-clef.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Engineering</span><span>6 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/why-we-moved-decisions-to-clef">Wrong skills, noisy memory, false resumes: the fixes behind them</a></h2>
-    <p>Your agent loaded the wrong skill, got facts it did not need, or replayed yesterday's session after a &quot;hi&quot;. We moved those choices to Cloudflare's Clef decision models, measured each move, and shipped three of four.</p>
+    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">工程</span><span>阅读约 6 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/why-we-moved-decisions-to-clef">技能选错、记忆吵人、续接失真：背后的修复</a></h2>
+    <p>你的智能体加载了错误的技能、拿到了用不上的事实，或者一句“hi”之后就把昨天的会话原样回放。我们把这些判断搬到了 Cloudflare 的 Clef 决策模型上，每一步都做了测量，四个改动上线了三个。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-the-right-skill-at-the-right-time.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Skills</span><span>6 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/the-right-skill-at-the-right-time">The right skill on the right turn, or none at all</a></h2>
-    <p>Skills only help if the right one loads on the right turn and stays out when you are chatting. How Context Mode now makes that choice and what improved (4 of 10 to 10 of 10 on a small sample, p95 from 4,728 ms to 612 ms).</p>
+    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">技能</span><span>阅读约 6 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/the-right-skill-at-the-right-time">正确的回合加载正确的技能，或者干脆不加载</a></h2>
+    <p>技能只有在正确的回合加载进来、闲聊时又能保持安静时才有用。Context Mode 现在如何做这个判断，以及带来了什么改善（小样本下 10 次对 4 次提高到 10 次全中，p95 从 4,728 ms 降到 612 ms）。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-memory-with-two-clocks.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Memory</span><span>6 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/memory-with-two-clocks">Agent memory that knows when a fact changed</a></h2>
-    <p>Your agent forgets what you said yesterday, or remembers the old answer. Context Mode memory closes facts that changed, keeps them in the right worktree, and sends back fewer, more relevant facts: 41 tokens instead of 262 in an offline eval.</p>
+    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">记忆</span><span>阅读约 6 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/memory-with-two-clocks">知道事实何时变过的智能体记忆</a></h2>
+    <p>你的智能体要么忘了你昨天说的话，要么还在用旧答案。Context Mode 的记忆会把已经变化的事实关掉、把它们留在正确的 worktree 里，并只回送更少但更相关的事实：离线评测中从 262 个 token 降到 41 个。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-recall-all-day-sessions-without-compaction.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Recall</span><span>6 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/recall-all-day-sessions-without-compaction">All-day agent sessions without compaction: how Recall works</a></h2>
-    <p>A long agent session either compacts and forgets your morning, or resends the whole history on every request. Recall keeps every word in an exact archive: in a pre-registered A/B it never compacted and answered 9 of 10 early-detail questions against 4 of 10.</p>
+    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">召回</span><span>阅读约 6 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/recall-all-day-sessions-without-compaction">全天候智能体会话，无需压缩：Recall 的原理</a></h2>
+    <p>长会话要么压缩后忘掉你上午说过的东西，要么在每个请求里重发整段历史。Recall 把每个字都存进一份精确的档案：在预登记的 A/B 测试中它从未压缩，早期细节问题答对 9/10，对照组只有 4/10。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-where-your-agent-tokens-go.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Saving</span><span>6 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/where-your-agent-tokens-go">Your agent pays for the same test log on every call</a></h2>
-    <p>A test log your agent read once is paid for again on every later call. Context Mode folds it on first sight and keeps every byte in your archive. Measured Claude Code figures are on Benchmarks, each with its pairs.</p>
+    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">节省</span><span>阅读约 6 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/where-your-agent-tokens-go">同一份测试日志，你的智能体每次调用都在付费</a></h2>
+    <p>智能体读过一次的测试日志，之后的每次调用都要再付一遍钱。Context Mode 在第一眼就把它折叠掉，同时把每个字节都留在你的档案里。实测的 Claude Code 数据放在基准测试页，每一项都附配对运行。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-token-optimization-beyond-caching.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Saving</span><span>6 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/token-optimization-beyond-caching">Why 39% fewer tokens cost us 149.6% more, and what we changed</a></h2>
-    <p>Cutting tokens can raise your agent bill when it breaks the prompt cache. Here is how Context Mode trims tool schemas, holds the cached prefix still, and counts price tiers and Codex cost, with the numbers.</p>
+    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">节省</span><span>阅读约 6 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/token-optimization-beyond-caching">为什么 token 少了 39%，开销却多了 149.6%，以及我们改了什么</a></h2>
+    <p>一旦打断了提示词缓存，削减 token 反而会抬高智能体的账单。Context Mode 如何裁剪工具 schema、稳住缓存前缀，并把价格档位和 Codex 的开销都算进去——附具体数字。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-protect-rules-for-coding-agents.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Protect</span><span>6 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">Rules your coding agent cannot rename its way around</a></h2>
-    <p>Guarding a coding agent by tool name misses argv shells, hidden substitutions and new agents' tools. Protect now reads a shell by the shape of its input, and an API key can no longer loosen your rules: 126 of 126 production checks pass.</p>
+    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">保护</span><span>阅读约 6 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">你的编码智能体改个名也绕不开的规则</a></h2>
+    <p>只按工具名设防，会漏掉 argv 形式的 shell、隐蔽的替换手法和新智能体的工具。Protect 现在能按输入的形状识别一个 shell，而且 API key 再也放松不了你的规则：生产环境的 126 项检查全部通过。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-how-we-test-a-gateway-for-two-coding-agents.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Engineering</span><span>6 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/how-we-test-a-gateway-for-two-coding-agents">How we prove Context Mode does not break your coding agent</a></h2>
-    <p>Anything between your agent and the model must not break a turn or turn off a feature you pay for. Here is how we test Context Mode with both real clients, every account state, and every new model.</p>
+    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">工程</span><span>阅读约 6 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/how-we-test-a-gateway-for-two-coding-agents">我们如何证明 Context Mode 不会弄坏你的编码智能体</a></h2>
+    <p>凡是插在智能体和模型之间的东西，都不许弄坏一个回合，也不许关掉你付了钱的功能。我们如何用两个真实客户端、每种账户状态和每个新模型来测试 Context Mode。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-what-happens-when-your-plan-runs-out.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">Plans</span><span>6 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/what-happens-when-your-plan-runs-out">What happens when your plan runs out: your agent keeps working</a></h2>
-    <p>A quota should never break your agent in the middle of a task. When Context Mode pauses, your agent runs as plain Claude Code or Codex, with a heads-up first and a one-click way back.</p>
+    <p class="blog-meta"><time datetime="2026-10-09">October 9, 2026</time><span class="blog-tag">套餐</span><span>阅读约 6 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/what-happens-when-your-plan-runs-out">套餐用完了会怎样：你的智能体照常干活</a></h2>
+    <p>配额不该在任务进行到一半时打断你的智能体。Context Mode 暂停时，你的智能体会以原生 Claude Code 或 Codex 的方式继续运行，事先有提醒，回来也只需一下点击。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-durable-objects-in-production.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-08">October 8, 2026</time><span class="blog-tag">Engineering</span><span>7 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/durable-objects-in-production">Durable Objects in production: 14 lessons from Slipstream</a></h2>
-    <p>Measured lessons from rebuilding our request path on Cloudflare Workers and Durable Objects: placement, location hints, wake time and script size, the six-call limit, an RPC trap that cost us 2.5 hours, and partial indexes.</p>
+    <p class="blog-meta"><time datetime="2026-10-08">October 8, 2026</time><span class="blog-tag">工程</span><span>阅读约 7 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/durable-objects-in-production">生产环境的 Durable Objects：Slipstream 带来的 14 条教训</a></h2>
+    <p>在 Cloudflare Workers 和 Durable Objects 上重写请求路径换来的一条条实测教训：placement、位置提示、唤醒时间与脚本体积、六次调用上限、一个让我们赔进 2.5 小时的 RPC 陷阱，以及部分索引。</p>
   </div>
 </article>
 <article class="blog-card">
   <img src="/docs-cn/context-mode/og/pages/blog-slipstream.png" alt="" width="1200" height="630" loading="lazy">
   <div class="blog-card-t">
-    <p class="blog-meta"><time datetime="2026-10-08">October 8, 2026</time><span class="blog-tag">Engineering</span><span>5 min read</span></p>
-    <h2><a href="/docs-cn/context-mode/blog/slipstream">Slipstream: a shorter path from your agent to the model</a></h2>
-    <p>The memory stores moved to their own Worker, a request makes at most two store calls before the model call, and memory and skills are picked by newer models. What we measured, and what went wrong during the rollout.</p>
+    <p class="blog-meta"><time datetime="2026-10-08">October 8, 2026</time><span class="blog-tag">工程</span><span>阅读约 5 分钟</span></p>
+    <h2><a href="/docs-cn/context-mode/blog/slipstream">Slipstream：从你的智能体到模型的一条更短路</a></h2>
+    <p>记忆库搬进了自己的 Worker，一个请求在调用模型之前最多打两次存储，记忆和技能改由更新的模型来挑选。我们测到了什么，以及上线路上出过什么岔子。</p>
   </div>
 </article>
 </div>

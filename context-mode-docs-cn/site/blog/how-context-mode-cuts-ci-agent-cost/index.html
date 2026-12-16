@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>How Context Mode cuts the cost of AI agents in CI</title>
-<meta name="description" content="The five things Context Mode does to cut CI agent cost, the one thing it cannot change, and the measured saving on five jobs with proof links.">
+<title>Context Mode 如何削减 CI 中 AI 智能体的开销</title>
+<meta name="description" content="Context Mode 削减 CI 智能体开销的五件事、它无法改变的一件事，以及五个任务上带证明链接的实测节省。">
 <link rel="canonical" href="https://contextmode.ai/blog/how-context-mode-cuts-ci-agent-cost">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/how-context-mode-cuts-ci-agent-cost.md" title="How Context Mode cuts the cost of AI agents in CI (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="How Context Mode cuts the cost of AI agents in CI">
-<meta property="og:description" content="The five things Context Mode does to cut CI agent cost, the one thing it cannot change, and the measured saving on five jobs with proof links.">
+<meta property="og:title" content="Context Mode 如何削减 CI 中 AI 智能体的开销">
+<meta property="og:description" content="Context Mode 削减 CI 智能体开销的五件事、它无法改变的一件事，以及五个任务上带证明链接的实测节省。">
 <meta property="og:url" content="https://contextmode.ai/blog/how-context-mode-cuts-ci-agent-cost">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-how-context-mode-cuts-ci-agent-cost.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-how-context-mode-cuts-ci-agent-cost.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Headless CI: Five ways we cut the cost of CI agents.">
+<meta property="og:image:alt" content="无头 CI：我们削减 CI 智能体开销的五种方式。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-02">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="How Context Mode cuts the cost of AI agents in CI">
-<meta name="twitter:description" content="The five things Context Mode does to cut CI agent cost, the one thing it cannot change, and the measured saving on five jobs with proof links.">
+<meta name="twitter:title" content="Context Mode 如何削减 CI 中 AI 智能体的开销">
+<meta name="twitter:description" content="Context Mode 削减 CI 智能体开销的五件事、它无法改变的一件事，以及五个任务上带证明链接的实测节省。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-how-context-mode-cuts-ci-agent-cost.png">
-<meta name="twitter:image:alt" content="Headless CI: Five ways we cut the cost of CI agents.">
+<meta name="twitter:image:alt" content="无头 CI：我们削减 CI 智能体开销的五种方式。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/how-context-mode-cuts-ci-agent-cost#article","headline":"How Context Mode cuts the cost of AI agents in CI","description":"The five things Context Mode does to cut CI agent cost, the one thing it cannot change, and the measured saving on five jobs with proof links.","url":"https://contextmode.ai/blog/how-context-mode-cuts-ci-agent-cost","mainEntityOfPage":"https://contextmode.ai/blog/how-context-mode-cuts-ci-agent-cost","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-how-context-mode-cuts-ci-agent-cost.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-11-02"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -210,66 +210,66 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>How Context Mode cuts the cost of AI agents in CI</h1>
-<p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>5 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">An AI agent in CI does the same job again and again: review a pull request, fix a failing test, label an issue. Each run sends a large prompt, and most of that prompt is the same every time. Context Mode sits between the agent and the model and cuts what you pay for that repeat. On 4 measured CI jobs the saving is 37% to 48% per run, and the best row reached 48%, with the same quality. This post names the five things it does, and the one thing it cannot change.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>Context Mode 如何削减 CI 中 AI 智能体的开销</h1>
+<p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>阅读约 5 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整。当前套餐请见 /pricing。</a></p>
+<p class="lede answer">CI 里的 AI 智能体反复做着同一件事：审查 pull request、修一个失败的测试、给 issue 打标签。每次运行都会发送一大段提示词，而其中大部分每次都一模一样。Context Mode 坐在智能体与模型之间，把这部分重复的支出砍下来。在 4 个实测的 CI 任务上，每次运行的节省为 37% 到 48%，最好的一行达到 48%，质量保持不变。本文点名它做的五件事，以及它无法改变的一件事。</p>
 
-<h2 id="short">TL;DR</h2>
+<h2 id="tldr">TL;DR</h2>
 <ul>
-  <li><strong>Smaller first request:</strong> request 1 is 31% to 38% smaller.</li>
-  <li><strong>Cache across runs:</strong> run 2 reads the whole prefix from cache.</li>
-  <li><strong>Cache lifetime that fits the repo:</strong> one hour or five minutes, picked from how often the job reruns.</li>
-  <li><strong>Repeated tool output sent once.</strong></li>
-  <li><strong>Large output folded</strong> to head, tail and a docid the agent can read back.</li>
+  <li><strong>首次请求更小：</strong>request 1 缩小 31% 到 38%。</li>
+  <li><strong>跨运行复用缓存：</strong>run 2 的整段前缀直接读缓存。</li>
+  <li><strong>贴合仓库的缓存时效：</strong>一小时或五分钟，按任务重跑的频繁程度来定。</li>
+  <li><strong>重复的工具输出只发一次。</strong></li>
+  <li><strong>大输出折叠</strong>为开头、结尾和一个智能体可回读的 docid。</li>
 </ul>
 
-<h2 id="why-ci">Why CI saves more than a chat</h2>
-<p>A CI job is short and it repeats. We measured how often real repos rerun the same job over seven days. Issue triage in <code>anthropics/claude-code</code> ran 3,853 times with a median gap of 1.8 minutes. PyTorch's <code>@claude</code> job ran 324 times, 11.4 minutes apart. LobeHub's PR assign job ran 475 times, 11.6 minutes apart (<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/rerun-gap.txt" data-install="blog-levers-gap">GitHub API counts</a>).</p>
-<p>The prompt barely changes between those runs. If the model provider can read it from cache, each run is cheap. If every run writes it again, each run is not. Everything below is about making the first case happen.</p>
+<h2 id="为什么-ci-比聊天更省">为什么 CI 比聊天更省</h2>
+<p>CI 任务短，而且不断重复。我们测量了真实仓库在七天里重跑同一任务的频率。<code>anthropics/claude-code</code> 的 issue 分诊跑了 3,853 次，中位间隔 1.8 分钟。PyTorch 的 <code>@claude</code> 任务跑了 324 次，间隔 11.4 分钟。LobeHub 的 PR 指派任务跑了 475 次，间隔 11.6 分钟（<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/rerun-gap.txt" data-install="blog-levers-gap">GitHub API 统计</a>）。</p>
+<p>这些运行之间提示词几乎不变。如果模型提供方可以从缓存里读到它，每次运行就便宜。如果每次运行都重写一遍，那就便宜不了。下面所有内容，都是在促成第一种情形。</p>
 
-<h2 id="prefix">1. A smaller fixed prefix</h2>
-<p>Every request starts with the same block: the tool list, the system text, the skill and agent lists. Context Mode trims it. On the gateway arm, request 1 was 31% to 38% smaller in the three jobs we measured (<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/request1.txt" data-install="blog-levers-areas">script and output</a>). In the <code>@claude</code> fix job, request 1 went from 22,836 to 15,722 tokens.</p>
-<p>A smaller prefix pays twice. The first cache write is smaller, and so is every cache read after it.</p>
+<h2 id="1-更小的固定前缀">1. 更小的固定前缀</h2>
+<p>每个请求都以同一段内容开头：工具列表、系统文本、技能与智能体列表。Context Mode 把它裁掉。在网关侧，三个实测任务的 request 1 缩小了 31% 到 38%（<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/request1.txt" data-install="blog-levers-areas">脚本与输出</a>）。在 <code>@claude</code> 修复任务里，request 1 从 22,836 token 降到 15,722 token。</p>
+<p>更小的前缀赚两次：首次缓存写入更小，其后每一次缓存读取也都更小。</p>
 
-<h2 id="cross-run">2. A cache that survives to the next run</h2>
-<p>Claude Code adds a git-status block near the top of the prompt. It changes on every run, so every run wrote the whole prefix to cache again: run 1 wrote what run 0 had already written. Context Mode moves that block behind the stable part. The text does not change. Only its place does.</p>
+<h2 id="2-一份能活到下次运行的缓存">2. 一份能活到下次运行的缓存</h2>
+<p>Claude Code 会在提示词靠前的位置加一段 git-status。它每次运行都会变，于是每次运行都把整段前缀重新写入缓存：run 1 写下了 run 0 已经写过的内容。Context Mode 把这段挪到稳定部分之后。文字没有变，变的只是它的位置。</p>
 
-<h2 id="ttl">3. A cache lifetime picked from the rerun gap</h2>
-<p>The provider sells two lifetimes. On Sonnet 5.5 a five-minute write costs $2.50 per million tokens, a one-hour write costs $4, and a read costs $0.10. The long write costs $1.50 more, so it only pays if the next run comes within the hour often enough.</p>
-<p>Context Mode counts how often each repo reruns the job and picks per repo. Claude Code's own issue triage came back inside five minutes 81% of the time and inside an hour every time, so it gets one hour. LobeHub's PR assign job came back inside five minutes 27% of the time and inside an hour 92%, which is a closer call. Context Mode makes that call per repo from its own count.</p>
+<h2 id="3-按重跑间隔挑选缓存时效">3. 按重跑间隔挑选缓存时效</h2>
+<p>提供方卖两种时效。在 Sonnet 5.5 上，五分钟档写入每百万 token 花 $2.50，一小时档写入花 $4，读取花 $0.10。长档写入贵 $1.50，所以只有当下次运行经常落在一小时之内时才划算。</p>
+<p>Context Mode 统计每个仓库重跑任务的频率，按仓库来选。Claude Code 自己的 issue 分诊 81% 的时间在五分钟内回来，且每次都在一小时之内，于是拿到一小时档。LobeHub 的 PR 指派任务只有 27% 在五分钟内回来，92% 在一小时内，这就更接近临界。Context Mode 按自己的统计逐仓库做这个判断。</p>
 
-<h2 id="dedup">4. Repeated tool output is sent once</h2>
-<p>Agents read the same file or log twice. The second copy in one request becomes a one-line pointer to the first. The first copy stays whole, so the model loses nothing.</p>
+<h2 id="4-重复的工具输出只发一次">4. 重复的工具输出只发一次</h2>
+<p>智能体会把同一个文件或日志读两遍。同一请求里的第二份副本会变成指向第一份的一行指针。第一份保持完整，模型什么也不会丢失。</p>
 
-<h2 id="fold">5. Large output is folded, and readable</h2>
-<p>A 60 KB test log rarely needs 60 KB. Context Mode keeps the head and the tail and adds a docid. On CI turns the agent can read the middle back by that docid when it needs it.</p>
+<h2 id="5-大输出被折叠但仍可读">5. 大输出被折叠，但仍可读</h2>
+<p>一份 60 KB 的测试日志很少真的需要 60 KB。Context Mode 保留开头和结尾，并附一个 docid。在 CI 的回合里，智能体需要时可以凭这个 docid 把中间部分读回来。</p>
 
-<h2 id="cannot">What it cannot change</h2>
-<p>The model's answer and its thinking. In our split of a direct run, the answer is 20% of the cost and thinking is 3% (<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/cost-split.txt" data-install="blog-levers-costsplit">script and output</a>). Context Mode does not touch either, and that is why the saving cannot reach the whole bill. <a href="/docs-cn/context-mode/blog/where-the-money-goes-in-a-ci-agent-run" data-install="blog-levers-split">Where the money goes</a> shows the full split.</p>
+<h2 id="它无法改变的部分">它无法改变的部分</h2>
+<p>模型的答案和它的思考。在我们对一次直连运行的拆分里，答案占成本的 20%，思考占 3%（<a href="https://github.com/contextmode/ci-agent-bench/blob/main/analysis/results/cost-split.txt" data-install="blog-levers-costsplit">脚本与输出</a>）。这两块 Context Mode 都碰不到，这也是节省无法覆盖整张账单的原因。<a href="/docs-cn/context-mode/blog/where-the-money-goes-in-a-ci-agent-run" data-install="blog-levers-split">钱去了哪里</a>给出了完整拆分。</p>
 
-<h2 id="results">The measured result</h2>
-<p>Each row is a paired test: the same tasks, the same model, one arm direct and one through Context Mode. Ranges are 95%. Each task ran four times per arm, both arms at the same time, on the live gateway.</p>
+<h2 id="实测结果">实测结果</h2>
+<p>每一行都是一次配对测试：同样的任务、同样的模型，一侧直连，一侧走 Context Mode。区间为 95%。每个任务每侧跑四次，两侧同时进行，跑在真实网关上。</p>
 <div class="tablewrap"><table class="bench">
-  <thead><tr><th>CI job</th><th>Saved</th><th>Cheaper</th><th>Quality</th><th>Evidence</th></tr></thead>
+  <thead><tr><th>CI 作业</th><th>节省</th><th>更便宜次数</th><th>质量</th><th>证据</th></tr></thead>
   <tbody>
-    <tr id="ci-fix-ci-sonnet"><td>CI failure fix</td><td><strong>36.7%</strong><span class="ci">Sonnet 5.5, 95% range 28.9 to 43.8%</span></td><td>31 of 32</td><td>Tests pass 28 of 32 direct, 28 of 32 with Context Mode (McNemar p = 1)</td><td><a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">Workflow</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/fix-ci.json">Tasks</a> · <a href="/docs-cn/context-mode/benchmarks/ci/evidence/fix-ci-sonnet.json">Evidence</a></td></tr>
-    <tr id="ci-fix-mention-sonnet"><td>@claude fix (issue to PR)</td><td><strong>48.2%</strong><span class="ci">Sonnet 5.5, 95% range 43.1 to 52.9%</span></td><td>31 of 31</td><td>Tests pass 29 of 31 direct, 29 of 31 with Context Mode (McNemar p = 1)</td><td><a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">Workflow</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/fix-mention.json">Tasks</a> · <a href="/docs-cn/context-mode/benchmarks/ci/evidence/fix-mention-sonnet.json">Evidence</a></td></tr>
-    <tr id="ci-labels-sonnet"><td>Issue triage and labels</td><td><strong>37.0%</strong><span class="ci">Sonnet 5.5, 95% range 28.1 to 44.7%</span></td><td>30 of 32</td><td>Label F1 0.483 direct, 0.537 with Context Mode, inside the 0.05 margin</td><td><a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">Workflow</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/labels.json">Tasks</a> · <a href="/docs-cn/context-mode/benchmarks/ci/evidence/labels-sonnet.json">Evidence</a></td></tr>
-    <tr id="ci-fix-ci-opus"><td>CI failure fix</td><td><strong>46.6%</strong><span class="ci">Opus 5.5, 95% range 40.9 to 51.9%</span></td><td>32 of 32</td><td>Tests pass 28 of 32 direct, 28 of 32 with Context Mode (McNemar p = 1)</td><td><a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">Workflow</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/fix-ci.json">Tasks</a> · <a href="/docs-cn/context-mode/benchmarks/ci/evidence/fix-ci-opus.json">Evidence</a></td></tr>
+    <tr id="ci-fix-ci-sonnet"><td>CI 故障修复</td><td><strong>36.7%</strong><span class="ci">Sonnet 5.5，95% 区间 28.9 到 43.8%</span></td><td>31 of 32</td><td>测试通过：直连 28/32，Context Mode 28/32（McNemar p = 1）</td><td><a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">工作流</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/fix-ci.json">任务</a> · <a href="/docs-cn/context-mode/benchmarks/ci/evidence/fix-ci-sonnet.json">证据</a></td></tr>
+    <tr id="ci-fix-mention-sonnet"><td>@claude fix（issue 转 PR）</td><td><strong>48.2%</strong><span class="ci">Sonnet 5.5，95% 区间 43.1 到 52.9%</span></td><td>31 of 31</td><td>测试通过：直连 29/31，Context Mode 29/31（McNemar p = 1）</td><td><a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">工作流</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/fix-mention.json">任务</a> · <a href="/docs-cn/context-mode/benchmarks/ci/evidence/fix-mention-sonnet.json">证据</a></td></tr>
+    <tr id="ci-labels-sonnet"><td>issue 分诊与打标签</td><td><strong>37.0%</strong><span class="ci">Sonnet 5.5，95% 区间 28.1 到 44.7%</span></td><td>30 of 32</td><td>标签 F1 直连 0.483，Context Mode 0.537，在 0.05 容差之内</td><td><a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">工作流</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/labels.json">任务</a> · <a href="/docs-cn/context-mode/benchmarks/ci/evidence/labels-sonnet.json">证据</a></td></tr>
+    <tr id="ci-fix-ci-opus"><td>CI 故障修复</td><td><strong>46.6%</strong><span class="ci">Opus 5.5，95% 区间 40.9 到 51.9%</span></td><td>32 of 32</td><td>测试通过：直连 28/32，Context Mode 28/32（McNemar p = 1）</td><td><a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">工作流</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/fix-ci.json">任务</a> · <a href="/docs-cn/context-mode/benchmarks/ci/evidence/fix-ci-opus.json">证据</a></td></tr>
   </tbody>
 </table></div>
-<p class="note">Claude Code headless (<code>claude -p</code>), Sonnet 5.5 and Opus 5.5, 2026-12-04, the live gateway, 8 tasks per job in 4 rounds, so each row has 31 or 32 paired runs. Cost per run at list price. Saved: each task gives a cost ratio, Context Mode over direct; the saving is 1 minus the geometric mean of those ratios. Proof: <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md">the results</a> · <a href="/docs-cn/context-mode/benchmarks/data/ci-live-1204.json">data file</a> · <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/METHOD.md">the method and its limits</a> · <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/session-ids.txt">every session id</a> · <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/MANIFEST.sha256">sha256 of each file</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/reproduce/README.md">reproduce it</a>. The 2026-11-01 round stays published: <a href="/docs-cn/context-mode/benchmarks/data/ci-confirm-1101.json">data file</a>.</p>
-<p>Quality is equal: tests pass, and label F1 is within range. Method: <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/METHOD.md" data-install="blog-levers-plan">METHOD</a>. Results: <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="blog-levers-results">RESULTS</a>. Every pair: <a href="/docs-cn/context-mode/benchmarks/data/ci-live-1204.json" data-install="blog-levers-rows">the data file</a>.</p>
+<p class="note">Claude Code 无头运行（<code>claude -p</code>），Sonnet 5.5 与 Opus 5.5，2026-12-04，线上网关，每个作业 8 个任务、共 4 轮，因此每行有 31 或 32 次配对运行。单次运行成本按牌价计。节省：每个任务给出一个成本比（Context Mode ÷ 直连），节省率为 1 减去这些比值的几何平均。佐证：<a href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md">结果</a> · <a href="/docs-cn/context-mode/benchmarks/data/ci-live-1204.json">数据文件</a> · <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/METHOD.md">方法及其局限</a> · <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/session-ids.txt">每个 session id</a> · <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/MANIFEST.sha256">每个文件的 sha256</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/reproduce/README.md">复现步骤</a>。2026-11-01 轮次继续保留公布：<a href="/docs-cn/context-mode/benchmarks/data/ci-confirm-1101.json">数据文件</a>。</p>
+<p>质量持平：测试通过，标签 F1 在容差之内。方法：<a href="/docs-cn/context-mode/benchmarks/ci/live-1204/METHOD.md" data-install="blog-levers-plan">METHOD</a>。结果：<a href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="blog-levers-results">RESULTS</a>。每一对：<a href="/docs-cn/context-mode/benchmarks/data/ci-live-1204.json" data-install="blog-levers-rows">数据文件</a>。</p>
 
-<h2 id="try">Turn it on</h2>
-<p>Install your agent its own way, then run two Context Mode commands. The first writes the workflow lines. The second makes a CI key and stores it as a repo secret, with no key on screen.</p>
-<div class="term"><div class="term-h" data-t="Terminal"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="curl -fsSL https://claude.ai/install.sh | bash&#10;npx @context-mode/cli login&#10;npx @context-mode/cli ci init&#10;npx @context-mode/cli ci key create --repo owner/name --gh" data-install="blog-levers-setup" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">curl -fsSL https://claude.ai/install.sh | bash</span>
+<h2 id="把它打开">把它打开</h2>
+<p>按你的智能体自己的方式安装它，然后跑两条 Context Mode 命令。第一条写入 workflow 那几行，第二条生成一个 CI 密钥并把它存进仓库 secret，全程不在屏幕上露出密钥。</p>
+<div class="term"><div class="term-h" data-t="Terminal"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="curl -fsSL https://claude.ai/install.sh | bash&#10;npx @context-mode/cli login&#10;npx @context-mode/cli ci init&#10;npx @context-mode/cli ci key create --repo owner/name --gh" data-install="blog-levers-setup" aria-label="复制这些命令">复制</button></div><pre class="term-b"><code><span class="term-l">curl -fsSL https://claude.ai/install.sh | bash</span>
 <span class="term-l">npx @context-mode/cli login</span>
 <span class="term-l">npx @context-mode/cli ci init</span>
 <span class="term-l">npx @context-mode/cli ci key create --repo owner/name --gh</span></code></pre></div>
-<p>Pick a job and see your own saving on <a href="/docs-cn/context-mode/try" data-cta-link="blog-levers-try" data-install="blog-levers-try">the try page</a>, or run the same tests in your own repo with <a href="https://github.com/contextmode/ci-agent-bench/generate" data-cta-link="blog-levers-repro" data-install="blog-levers-repro">the lab template</a> and your own keys.</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="how-context-mode-cuts-ci-agent-cost">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<p>挑一个任务，在<a href="/docs-cn/context-mode/try" data-cta-link="blog-levers-try" data-install="blog-levers-try">试用页</a>看看你自己的节省，或者用<a href="https://github.com/contextmode/ci-agent-bench/generate" data-cta-link="blog-levers-repro" data-install="blog-levers-repro">实验模板</a>和你自己的密钥，在自己的仓库里跑同一套测试。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="how-context-mode-cuts-ci-agent-cost">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>tau3-banking: -39% agent cost, measured in the open</title>
-<meta name="description" content="Context Mode cut agent cost 39.3% on tau3-banking, 95% range -49.5 to -27.1, with the plan, raw files and checksums public. How to rerun it.">
+<title>tau3-banking：智能体成本 -39%，公开测得</title>
+<meta name="description" content="Context Mode 在 tau3-banking 上把智能体成本削减 39.3%，95% 区间 -49.5 到 -27.1，方案、原始文件与校验和全部公开。附复现方法。">
 <link rel="canonical" href="https://contextmode.ai/blog/tau3-banking-39-percent-agent-cost">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/tau3-banking-39-percent-agent-cost.md" title="tau3-banking: -39% agent cost, measured in the open (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="tau3-banking: -39% agent cost, measured in the open">
-<meta property="og:description" content="Context Mode cut agent cost 39.3% on tau3-banking, 95% range -49.5 to -27.1, with the plan, raw files and checksums public. How to rerun it.">
+<meta property="og:title" content="tau3-banking：智能体成本 -39%，公开测得">
+<meta property="og:description" content="Context Mode 在 tau3-banking 上把智能体成本削减 39.3%，95% 区间 -49.5 到 -27.1，方案、原始文件与校验和全部公开。附复现方法。">
 <meta property="og:url" content="https://contextmode.ai/blog/tau3-banking-39-percent-agent-cost">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-tau3-banking-39-percent-agent-cost.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-tau3-banking-39-percent-agent-cost.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Headless CI · tau3-banking: 39% lower agent cost, measured in the open.">
+<meta property="og:image:alt" content="无头 CI · tau3-banking：智能体成本低 39%，公开测得。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-02">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="tau3-banking: -39% agent cost, measured in the open">
-<meta name="twitter:description" content="Context Mode cut agent cost 39.3% on tau3-banking, 95% range -49.5 to -27.1, with the plan, raw files and checksums public. How to rerun it.">
+<meta name="twitter:title" content="tau3-banking：智能体成本 -39%，公开测得">
+<meta name="twitter:description" content="Context Mode 在 tau3-banking 上把智能体成本削减 39.3%，95% 区间 -49.5 到 -27.1，方案、原始文件与校验和全部公开。附复现方法。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-tau3-banking-39-percent-agent-cost.png">
-<meta name="twitter:image:alt" content="Headless CI · tau3-banking: 39% lower agent cost, measured in the open.">
+<meta name="twitter:image:alt" content="无头 CI · tau3-banking：智能体成本低 39%，公开测得。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/tau3-banking-39-percent-agent-cost#article","headline":"tau3-banking: -39% agent cost, measured in the open","description":"Context Mode cut agent cost 39.3% on tau3-banking, 95% range -49.5 to -27.1, with the plan, raw files and checksums public. How to rerun it.","url":"https://contextmode.ai/blog/tau3-banking-39-percent-agent-cost","mainEntityOfPage":"https://contextmode.ai/blog/tau3-banking-39-percent-agent-cost","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-tau3-banking-39-percent-agent-cost.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-11-02"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -210,69 +210,69 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>tau3-banking: -39% agent cost, measured in the open</h1>
-<p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>5 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">On tau3-banking, an agent benchmark, Context Mode cut the agent's cost by 39.3%, 95% range -49.5% to -27.1%. The saving is over 170 task pairs. The pass count moved from 36 to 33, which is not a significant drop. We wrote the plan before the first paid call, and the raw files and checksums are public, so you can rerun the analysis.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>tau3-banking：智能体成本 -39%，公开测得</h1>
+<p class="blog-meta"><time datetime="2026-11-02">November 2, 2026</time><span class="blog-tag">CI</span><span>阅读约 5 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整。当前套餐请见 /pricing。</a></p>
+<p class="lede answer">在智能体基准 tau3-banking 上，Context Mode 把智能体成本削减了 39.3%，95% 区间为 -49.5% 到 -27.1%。节省统计自 170 个任务配对。通过数从 36 变为 33，不是显著下降。我们在首次付费调用之前就写好了方案，原始文件与校验和全部公开，你可以自己重跑这套分析。</p>
 
-<h2 id="short">TL;DR</h2>
+<h2 id="tldr">TL;DR</h2>
 <ul>
-  <li><strong>Result:</strong> -39.3% agent cost, 95% range -49.5% to -27.1%.</li>
-  <li><strong>Quality:</strong> pass 36 vs 33 of 170, difference -1.6 points, range -6.8 to +3.7.</li>
-  <li><strong>Public:</strong> plan, results, raw files, checksums and the analysis script.</li>
-  <li><strong>Side by side:</strong> <a href="/docs-cn/context-mode/benchmarks/vs-induction" data-install="blog-tau3-vs">Context Mode vs Induction</a>.</li>
+  <li><strong>结果：</strong>智能体成本 -39.3%，95% 区间 -49.5% 到 -27.1%。</li>
+  <li><strong>质量：</strong>170 个任务中通过 36 对 33，差 -1.6 个百分点，区间 -6.8 到 +3.7。</li>
+  <li><strong>公开：</strong>方案、结果、原始文件、校验和与分析脚本。</li>
+  <li><strong>并列对比：</strong><a href="/docs-cn/context-mode/benchmarks/vs-induction" data-install="blog-tau3-vs">Context Mode 对比 Induction</a>。</li>
 </ul>
 
-<h2 id="setup">How it was run</h2>
-<p>tau3-bench is a public benchmark from Sierra Research. We used the <code>banking_knowledge</code> domain with BM25 retrieval, 96 tasks, at tau2-bench commit <code>122e2432</code>. The agent and the user simulator were both Claude Haiku 5.5. We ran two seeds, 300 and 301. One task, task_102, was left out because it calls OpenAI.</p>
-<p>Each task ran twice: once direct to the provider, and once through the Context Mode gateway. The setup was the same in both arms. Only the base URL differed. The gateway arm ran on its own funded tenant, and the quota guard confirmed no request was paused.</p>
+<h2 id="怎么跑的">怎么跑的</h2>
+<p>tau3-bench 是 Sierra Research 的公开基准。我们用 <code>banking_knowledge</code> 域配 BM25 检索，96 个任务，tau2-bench commit <code>122e2432</code>。智能体与用户模拟器都是 Claude Haiku 5.5。跑了两个 seed：300 和 301。有一个任务 task_102 因为要调用 OpenAI 而被剔除。</p>
+<p>每个任务跑两次：一次直连提供方，一次经 Context Mode 网关。两侧配置完全相同，只有 base URL 不同。网关侧跑在它自己充值过的租户上，配额哨兵确认没有任何请求被暂停。</p>
 
-<h2 id="plan">The plan came first</h2>
-<p>We pushed the plan, the analysis script and the task list to the repo at 2026-11-01 12:42:42 UTC. The first paid call was at 12:45:48 UTC. The plan names the question, the metric, the stop rule and the spend cap. Read it here: <a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/PLAN.md" data-install="blog-tau3-plan">PLAN.md</a>.</p>
-<p>The cap was $16 and the plan said the direct arm of seed 301 would probably stop early. It did. It stopped at 74 of 96 tasks, so seed 301 uses the 74 tasks that finished in both arms. We filled in nothing.</p>
+<h2 id="方案先行">方案先行</h2>
+<p>我们把方案、分析脚本和任务列表推到仓库，时间是 2026-11-01 12:42:42 UTC；首次付费调用在 12:45:48 UTC。方案写明了问题、指标、停止规则与花费上限。在这里读它：<a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/PLAN.md" data-install="blog-tau3-plan">PLAN.md</a>。</p>
+<p>上限是 $16，方案里还写了 seed 301 的直连侧大概率会提前停。它确实停了：停在 96 个任务的第 74 个，所以 seed 301 只用两侧都跑完的那 74 个任务。我们没有补任何数。</p>
 
-<h2 id="result">The result</h2>
+<h2 id="结果">结果</h2>
 <table>
-  <thead><tr><th></th><th>Direct</th><th>Gateway</th></tr></thead>
+  <thead><tr><th></th><th>直连</th><th>网关</th></tr></thead>
   <tbody>
-    <tr><td>Agent cost, 170 pairs</td><td>100%</td><td>39.3% lower</td></tr>
-    <tr><td>Tasks passed, of 170</td><td>36</td><td>33</td></tr>
+    <tr><td>智能体成本，170 对</td><td>100%</td><td>低 39.3%</td></tr>
+    <tr><td>通过任务数，共 170</td><td>36</td><td>33</td></tr>
   </tbody>
 </table>
-<p>By seed: seed 300 (96 pairs) -42.0%, range -52.9% to -27.6%. Seed 301 (74 pairs) -35.4%, range -50.7% to -16.1%.</p>
-<p>Cost is the tokens Anthropic returned on each agent call, at list price. The user simulator is counted apart.</p>
+<p>按 seed 分：seed 300（96 对）-42.0%，区间 -52.9% 到 -27.6%；seed 301（74 对）-35.4%，区间 -50.7% 到 -16.1%。</p>
+<p>成本指 Anthropic 在每次智能体调用上返回的 token 数，按牌价计。用户模拟器单独计。</p>
 
-<h2 id="care">What to read with it</h2>
+<h2 id="读数时要知道的">读数时要知道的</h2>
 <ul>
-  <li>The gateway's own meter reads 3.0% to 3.3% higher than the client sum. On that meter the change is -37.4%.</li>
-  <li>Most of the saving comes from fewer calls above 100k prompt tokens, which the provider prices higher. At one flat price for every call, the change is -9.7%.</li>
-  <li>The gateway was deployed twice during the runs. Both changes touched only the try page path. The results page lists them.</li>
+  <li>网关自己的计量表比客户端之和读数高 3.0% 到 3.3%。按那张表，变化是 -37.4%。</li>
+  <li>节省的大头来自超过 100k 提示词 token 的调用变少了，而提供方对这类调用要价更高。若每个调用一口价，变化是 -9.7%。</li>
+  <li>运行期间网关部署了两次。两次改动都只动了试用页路径，结果页里有记录。</li>
 </ul>
-<p>The full list of deviations from the plan is in <a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/RESULTS.md" data-install="blog-tau3-results">RESULTS.md</a>.</p>
+<p>与方案的偏差全表在 <a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/RESULTS.md" data-install="blog-tau3-results">RESULTS.md</a>。</p>
 
-<h2 id="public">What is public</h2>
+<h2 id="公开了什么">公开了什么</h2>
 <ul>
-  <li>The plan and the results page, linked above.</li>
-  <li>The raw tau2 result files for each arm and seed, in a <a href="https://github.com/contextmode/ci-agent-bench/releases/tag/tau3-confirm-1101" data-install="blog-tau3-release">release</a>. Keys are shown as <code>***</code>.</li>
-  <li>The checksums: <a href="https://github.com/contextmode/ci-agent-bench/releases/download/tau3-confirm-1101/SHA256SUMS.txt" data-install="blog-tau3-sums">SHA256SUMS.txt</a>.</li>
-  <li>The analysis scripts, <a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/analyze.py" data-install="blog-tau3-analyze">analyze.py</a> and <a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/summarize.py" data-install="blog-tau3-summarize">summarize.py</a>.</li>
+  <li>方案与结果页，链接见上。</li>
+  <li>每侧每个 seed 的 tau2 原始结果文件，放在一个 <a href="https://github.com/contextmode/ci-agent-bench/releases/tag/tau3-confirm-1101" data-install="blog-tau3-release">release</a> 里。密钥以 <code>***</code> 显示。</li>
+  <li>校验和：<a href="https://github.com/contextmode/ci-agent-bench/releases/download/tau3-confirm-1101/SHA256SUMS.txt" data-install="blog-tau3-sums">SHA256SUMS.txt</a>。</li>
+  <li>分析脚本：<a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/analyze.py" data-install="blog-tau3-analyze">analyze.py</a> 与 <a href="/docs-cn/context-mode/benchmarks/tau3/confirm-1101/summarize.py" data-install="blog-tau3-summarize">summarize.py</a>。</li>
 </ul>
 
-<h2 id="rerun">Rerun the analysis</h2>
-<p>This uses the raw files and no API key. It checks the checksums, then runs the same script we ran.</p>
-<div class="term"><div class="term-h" data-t="Terminal"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="mkdir -p raw &amp;&amp; gh release download tau3-confirm-1101 --repo contextmode/ci-agent-bench --dir raw&#10;shasum -a 256 -c raw/SHA256SUMS.txt&#10;gunzip raw/*.json.gz&#10;curl -fsSLO https://contextmode.ai/benchmarks/tau3/confirm-1101/analyze.py -O https://contextmode.ai/benchmarks/tau3/confirm-1101/summarize.py&#10;python3 analyze.py --d300 raw/direct-s300.json --g300 raw/gateway-s300.json --d301 raw/direct-s301.json --g301 raw/gateway-s301.json" data-install="blog-tau3-rerun" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">mkdir -p raw &amp;&amp; gh release download tau3-confirm-1101 --repo contextmode/ci-agent-bench --dir raw</span>
+<h2 id="重跑这套分析">重跑这套分析</h2>
+<p>只用原始文件，不需要 API key。它先核对校验和，再跑我们跑过的同一套脚本。</p>
+<div class="term"><div class="term-h" data-t="Terminal"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="mkdir -p raw &amp;&amp; gh release download tau3-confirm-1101 --repo contextmode/ci-agent-bench --dir raw&#10;shasum -a 256 -c raw/SHA256SUMS.txt&#10;gunzip raw/*.json.gz&#10;curl -fsSLO https://contextmode.ai/benchmarks/tau3/confirm-1101/analyze.py -O https://contextmode.ai/benchmarks/tau3/confirm-1101/summarize.py&#10;python3 analyze.py --d300 raw/direct-s300.json --g300 raw/gateway-s300.json --d301 raw/direct-s301.json --g301 raw/gateway-s301.json" data-install="blog-tau3-rerun" aria-label="复制这些命令">复制</button></div><pre class="term-b"><code><span class="term-l">mkdir -p raw &amp;&amp; gh release download tau3-confirm-1101 --repo contextmode/ci-agent-bench --dir raw</span>
 <span class="term-l">shasum -a 256 -c raw/SHA256SUMS.txt</span>
 <span class="term-l">gunzip raw/*.json.gz</span>
 <span class="term-l">curl -fsSLO https://contextmode.ai/benchmarks/tau3/confirm-1101/analyze.py -O https://contextmode.ai/benchmarks/tau3/confirm-1101/summarize.py</span>
 <span class="term-l">python3 analyze.py --d300 raw/direct-s300.json --g300 raw/gateway-s300.json --d301 raw/direct-s301.json --g301 raw/gateway-s301.json</span></code></pre></div>
 
-<h2 id="others">Other published numbers</h2>
-<p>Induction publishes a tau3 result too: -37% at medium effort, -60% at xhigh and -67% at max, on gpt-5.6-sol and 97 tasks. We read it on 2026-11-01. The models differ: they used gpt-5.6-sol and we used Claude Haiku 5.5, so the two sets of numbers are side by side, not one test. When we read their page it showed no trial count, raw files or plan. The <a href="/docs-cn/context-mode/benchmarks/vs-induction" data-install="blog-tau3-vs-page">comparison page</a> has all three of their rows with our range beside them.</p>
-<p>The upper end of our range, -27.1%, is above -37%, so the ranges overlap. We do not claim more than that.</p>
+<h2 id="别家公布的数字">别家公布的数字</h2>
+<p>Induction 也公布了一个 tau3 结果：gpt-5.6-sol、97 个任务上，medium effort -37%，xhigh -60%，max -67%。我们读到的日期是 2026-11-01。模型不同：他们用 gpt-5.6-sol，我们用 Claude Haiku 5.5，所以两组数字只能并列看，不是同一场测试。我们读他们页面时，上面没有试验次数、原始文件或方案。<a href="/docs-cn/context-mode/benchmarks/vs-induction" data-install="blog-tau3-vs-page">对比页</a>把他们三行数字连同我们的区间一起列出。</p>
+<p>我们区间的上端 -27.1% 高于 -37%，所以两个区间有重叠。我们也只说到这里为止。</p>
 
-<h2 id="try">Try the CI side</h2>
-<p>The same gateway cuts CI agent cost by 37% to 48% per run on 4 measured jobs. Pick a job on <a href="/docs-cn/context-mode/try" data-cta-link="blog-tau3-try" data-install="blog-tau3-try">the try page</a>, or run the lab tests in your own repo with <a href="https://github.com/contextmode/ci-agent-bench/generate" data-cta-link="blog-tau3-repro" data-install="blog-tau3-repro">the template</a>.</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="tau3-banking-39-percent-agent-cost">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<h2 id="试试-ci-这一侧">试试 CI 这一侧</h2>
+<p>同一个网关在 4 个实测作业上把每次运行的 CI 智能体成本削减 37% 到 48%。在<a href="/docs-cn/context-mode/try" data-cta-link="blog-tau3-try" data-install="blog-tau3-try">试用页</a>挑一个作业，或者用<a href="https://github.com/contextmode/ci-agent-bench/generate" data-cta-link="blog-tau3-repro" data-install="blog-tau3-repro">模板</a>在自己的仓库里跑实验室测试。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="tau3-banking-39-percent-agent-cost">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>One gateway for 7 coding agents: Pi, OpenCode, T3 Code</title>
-<meta name="description" content="Connect Claude Desktop, Codex Desktop, T3 Code, OpenCode and Pi to Context Mode with one command. Native install first, then npx @context-mode/cli.">
+<title>一个网关接 7 个编码智能体：Pi、OpenCode、T3 Code</title>
+<meta name="description" content="一条命令把 Claude Desktop、Codex Desktop、T3 Code、OpenCode 和 Pi 接上 Context Mode。先按原生方式安装，再跑 npx @context-mode/cli。">
 <link rel="canonical" href="https://contextmode.ai/blog/seven-coding-agents-one-gateway">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/seven-coding-agents-one-gateway.md" title="One gateway for 7 coding agents: Pi, OpenCode, T3 Code (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="One gateway for 7 coding agents: Pi, OpenCode, T3 Code">
-<meta property="og:description" content="Connect Claude Desktop, Codex Desktop, T3 Code, OpenCode and Pi to Context Mode with one command. Native install first, then npx @context-mode/cli.">
+<meta property="og:title" content="一个网关接 7 个编码智能体：Pi、OpenCode、T3 Code">
+<meta property="og:description" content="一条命令把 Claude Desktop、Codex Desktop、T3 Code、OpenCode 和 Pi 接上 Context Mode。先按原生方式安装，再跑 npx @context-mode/cli。">
 <meta property="og:url" content="https://contextmode.ai/blog/seven-coding-agents-one-gateway">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-seven-coding-agents-one-gateway.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-seven-coding-agents-one-gateway.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Launch: 7 coding agents, one gateway">
+<meta property="og:image:alt" content="上线：7 个编码智能体，一个网关">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-28">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="One gateway for 7 coding agents: Pi, OpenCode, T3 Code">
-<meta name="twitter:description" content="Connect Claude Desktop, Codex Desktop, T3 Code, OpenCode and Pi to Context Mode with one command. Native install first, then npx @context-mode/cli.">
+<meta name="twitter:title" content="一个网关接 7 个编码智能体：Pi、OpenCode、T3 Code">
+<meta name="twitter:description" content="一条命令把 Claude Desktop、Codex Desktop、T3 Code、OpenCode 和 Pi 接上 Context Mode。先按原生方式安装，再跑 npx @context-mode/cli。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-seven-coding-agents-one-gateway.png">
-<meta name="twitter:image:alt" content="Launch: 7 coding agents, one gateway">
+<meta name="twitter:image:alt" content="上线：7 个编码智能体，一个网关">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/seven-coding-agents-one-gateway#article","headline":"One gateway for 7 coding agents: Pi, OpenCode, T3 Code","description":"Connect Claude Desktop, Codex Desktop, T3 Code, OpenCode and Pi to Context Mode with one command. Native install first, then npx @context-mode/cli.","url":"https://contextmode.ai/blog/seven-coding-agents-one-gateway","mainEntityOfPage":"https://contextmode.ai/blog/seven-coding-agents-one-gateway","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-seven-coding-agents-one-gateway.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-28"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,77 +209,77 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>One gateway for 7 coding agents: Pi, OpenCode, T3 Code</h1>
-<p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">Launch</span><span>7 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">Thank you to the teams who build these apps: Anthropic for Claude Code and Claude Desktop, OpenAI for Codex and the ChatGPT desktop app, pingdotgg for T3 Code, the OpenCode team, and earendil-works for Pi. Thank you also to the community that asked for each one. Today Context Mode connects 7 apps: Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. You install each app the way its makers say. Then one command, <code>npx @context-mode/cli</code>, connects the ones you pick. One console shows all of them, and one memory store serves all of them. You keep your app, your model and your own key or login.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>一个网关接 7 个编码智能体：Pi、OpenCode、T3 Code</h1>
+<p class="blog-meta"><time datetime="2026-10-28">October 28, 2026</time><span class="blog-tag">上线</span><span>阅读约 7 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">感谢做出这些应用的团队：Anthropic 带来 Claude Code 和 Claude Desktop，OpenAI 带来 Codex 和 ChatGPT 桌面应用，pingdotgg 带来 T3 Code，OpenCode 团队，以及做出 Pi 的 earendil-works。也感谢为每一个应用发声的社区。今天，Context Mode 能接上 7 个应用：Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 和 Pi。每个应用都按官方说明安装，然后用一条命令 <code>npx @context-mode/cli</code> 接通你选的那些。一个控制台看到全部，一个记忆库服务全部。你的应用、你的模型、你自己的密钥或登录都保持原样。</p>
 
-<h2 id="short">TL;DR</h2>
+<h2 id="tldr">TL;DR</h2>
 <ul>
-  <li><strong>7 apps, one command:</strong> <code>npx @context-mode/cli</code> signs you in, lists the 7 apps (found ones checked), writes each config, checks each one, and prints <code>Ready</code>.</li>
-  <li><strong>Native install first:</strong> install each app with its makers' own command, then run the Context Mode command. The table below has both.</li>
-  <li><strong>One app at a time:</strong> <code>npx @context-mode/cli setup --agent &lt;id&gt;</code>, with <code>claude</code>, <code>claude-desktop</code>, <code>codex</code>, <code>codex-desktop</code>, <code>t3code</code>, <code>opencode</code> or <code>pi</code>.</li>
-  <li><strong>What you get in each app:</strong> Saving, Memory, Skills, Instructions, Recall, Search and Active Context, on every request. We measure them on Claude Code only.</li>
-  <li><strong>Protect</strong> is enforced on Claude Code and Codex. On Pi it is recorded only.</li>
-  <li><strong>Setup asks first:</strong> it shows the diff, asks first, makes a backup, and never writes your API key. Undo with <code>npx @context-mode/cli disconnect --agent &lt;id&gt;</code>.</li>
+  <li><strong>7 个应用，一条命令：</strong><code>npx @context-mode/cli</code> 会帮你登录、列出 7 个应用（找到的自动勾选）、写入每份配置、逐一检查，最后打出 <code>Ready</code>。</li>
+  <li><strong>先原生安装：</strong>每个应用都用官方命令装好，再跑 Context Mode 的命令。下表两者都有。</li>
+  <li><strong>一次接一个：</strong><code>npx @context-mode/cli setup --agent &lt;id&gt;</code>，id 可选 <code>claude</code>、<code>claude-desktop</code>、<code>codex</code>、<code>codex-desktop</code>、<code>t3code</code>、<code>opencode</code> 或 <code>pi</code>。</li>
+  <li><strong>每个应用里你能得到什么：</strong>节省、记忆、技能、指令、召回、搜索与活动上下文，作用于每个请求。我们只在 Claude Code 上做了实测。</li>
+  <li><strong>保护</strong>在 Claude Code 和 Codex 上强制执行，在 Pi 上仅记录。</li>
+  <li><strong>setup 先问再动：</strong>展示 diff、先征求同意、先做备份，绝不写入你的 API key。撤销用 <code>npx @context-mode/cli disconnect --agent &lt;id&gt;</code>。</li>
 </ul>
 
-<h2 id="news">Which coding agents work with Context Mode?</h2>
-<p>This post answers one question: which coding agents can use one gateway, and how do you connect them? Until now, Context Mode connected Claude Code and Codex. Now it connects 7 apps:</p>
+<h2 id="哪些编码智能体能用-context-mode">哪些编码智能体能用 Context Mode？</h2>
+<p>本文回答一个问题：哪些编码智能体可以共用一个网关，怎么接？此前 Context Mode 只接 Claude Code 和 Codex，现在能接 7 个应用：</p>
 <ul>
-  <li><strong>In the terminal:</strong> Claude Code, Codex, OpenCode and Pi.</li>
-  <li><strong>On the desktop:</strong> Claude Desktop, Codex Desktop (the ChatGPT app) and T3 Code.</li>
+  <li><strong>终端里：</strong>Claude Code、Codex、OpenCode 和 Pi。</li>
+  <li><strong>桌面上：</strong>Claude Desktop、Codex Desktop（ChatGPT 应用）和 T3 Code。</li>
 </ul>
-<p>Context Mode is a gateway between your coding agent and the model provider, Anthropic or OpenAI. Each app keeps its own login, its own model and its own config file. Setup changes only its own keys: the address the app sends requests to, the device-key header, and a few app settings it names in the diff. There is no plugin, no wrapper and no fork.</p>
+<p>Context Mode 是你的编码智能体与模型提供方（Anthropic 或 OpenAI）之间的网关。每个应用保留自己的登录、自己的模型和自己的配置文件。setup 只改属于自己的那几个键：应用发请求的地址、设备密钥请求头，以及 diff 里点名的几项应用设置。没有插件，没有包装器，也不需要 fork。</p>
 
-<h2 id="pick">Pick your app: install, connect, restart</h2>
-<p>Pick an app to see its makers' install step, then the Context Mode command, then what to keep in mind. Claude Code and Codex share one tab.</p>
-<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="seven-app" id="seven-app-0" checked aria-label="Claude Code, Codex"><input class="x-tab-in" type="radio" name="seven-app" id="seven-app-1" aria-label="Claude Desktop"><input class="x-tab-in" type="radio" name="seven-app" id="seven-app-2" aria-label="Codex Desktop"><input class="x-tab-in" type="radio" name="seven-app" id="seven-app-3" aria-label="T3 Code"><input class="x-tab-in" type="radio" name="seven-app" id="seven-app-4" aria-label="OpenCode"><input class="x-tab-in" type="radio" name="seven-app" id="seven-app-5" aria-label="Pi"><div class="x-pick-h"><span>App</span><div class="x-pick-opts"><label for="seven-app-0">Claude Code, Codex</label><label for="seven-app-1">Claude Desktop</label><label for="seven-app-2">Codex Desktop</label><label for="seven-app-3">T3 Code</label><label for="seven-app-4">OpenCode</label><label for="seven-app-5">Pi</label></div></div><div class="x-pick-out">
+<h2 id="选你的应用安装接通重启">选你的应用：安装、接通、重启</h2>
+<p>选一个应用，看它的官方安装步骤、Context Mode 命令，以及要注意什么。Claude Code 和 Codex 合用一个标签页。</p>
+<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="seven-app" id="seven-app-0" checked aria-label="Claude Code, Codex"><input class="x-tab-in" type="radio" name="seven-app" id="seven-app-1" aria-label="Claude Desktop"><input class="x-tab-in" type="radio" name="seven-app" id="seven-app-2" aria-label="Codex Desktop"><input class="x-tab-in" type="radio" name="seven-app" id="seven-app-3" aria-label="T3 Code"><input class="x-tab-in" type="radio" name="seven-app" id="seven-app-4" aria-label="OpenCode"><input class="x-tab-in" type="radio" name="seven-app" id="seven-app-5" aria-label="Pi"><div class="x-pick-h"><span>应用</span><div class="x-pick-opts"><label for="seven-app-0">Claude Code, Codex</label><label for="seven-app-1">Claude Desktop</label><label for="seven-app-2">Codex Desktop</label><label for="seven-app-3">T3 Code</label><label for="seven-app-4">OpenCode</label><label for="seven-app-5">Pi</label></div></div><div class="x-pick-out">
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut"># install Claude Code / Codex the way their makers' docs say (see the table below)
 # then use them with their own logins:</span>
 $ npx @context-mode/cli setup --agent claude
 $ npx @context-mode/cli setup --agent codex
 <span class="x-mut"># or both at once:</span>
-$ npx @context-mode/cli setup --agent all</pre><p class="x-note">Claude Code: quit it and run <code>claude</code> again. Codex: start a new session. A shell-only <code>OPENAI_API_KEY</code> is not sent; Codex sends only the key in its own login.</p></div>
+$ npx @context-mode/cli setup --agent all</pre><p class="x-note">Claude Code：退出后重新运行 <code>claude</code>。Codex：开一个新会话。只存在于 shell 里的 <code>OPENAI_API_KEY</code> 不会被发送，Codex 只发送它自己登录里的密钥。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut"># Claude Desktop's own way: Help → Troubleshooting → Enable Developer Mode,
 # then Developer → Configure Third-Party Inference… → Connection → Apply Changes
 # or let the CLI write the same entry (named contextmode):</span>
-$ npx @context-mode/cli setup --agent claude-desktop</pre><p class="x-note">Quit with Cmd+Q, not only close the window, then open it again.</p></div>
+$ npx @context-mode/cli setup --agent claude-desktop</pre><p class="x-note">用 Cmd+Q 退出，不能只关窗口，然后再重新打开。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut"># the ChatGPT app reads the Codex CLI's ~/.codex/config.toml
 # sign in to Codex the usual way, then:</span>
-$ npx @context-mode/cli setup --agent codex-desktop</pre><p class="x-note">One write covers the Codex CLI and the app. Quit with Cmd+Q and open it again. If a <code>[profiles.*]</code> picks another provider, that profile wins while it is active, and setup names it.</p></div>
+$ npx @context-mode/cli setup --agent codex-desktop</pre><p class="x-note">一次写入同时覆盖 Codex CLI 和应用。用 Cmd+Q 退出再重新打开。如果某个 <code>[profiles.*]</code> 选了别的提供方，该 profile 生效期间以它为准，setup 会点名说明。</p></div>
 <div class="x-pick-p"><pre class="x-pre">$ brew install --cask t3-code
 <span class="x-mut"># or the CLI/server: curl -fsSL https://t3.codes/install.sh | sh
 # Settings → Providers: keep CODEX_HOME at ~/.codex, no Shadow home path</span>
-$ npx @context-mode/cli setup --agent t3code</pre><p class="x-note">It prints the T3 Code step first, then writes the Claude Code file and the Codex file, once each. Quit T3 Code fully and open it again.</p></div>
+$ npx @context-mode/cli setup --agent t3code</pre><p class="x-note">它会先打印 T3 Code 那一步，然后分别写入 Claude Code 文件和 Codex 文件，各一次。把 T3 Code 彻底退出再重新打开。</p></div>
 <div class="x-pick-p"><pre class="x-pre">$ curl -fsSL https://opencode.ai/install | bash
 <span class="x-mut"># or: npm install -g opencode-ai, or: brew install anomalyco/tap/opencode</span>
 $ opencode auth login   <span class="x-mut"># pick Anthropic, add your API key</span>
-$ npx @context-mode/cli setup --agent opencode</pre><p class="x-note">Needs your own Anthropic API key. Quit OpenCode and run it again. Verified on opencode-ai 1.19.4.</p></div>
+$ npx @context-mode/cli setup --agent opencode</pre><p class="x-note">需要你自己的 Anthropic API key。退出 OpenCode 后重新运行。已在 opencode-ai 1.19.4 上验证。</p></div>
 <div class="x-pick-p"><pre class="x-pre">$ npm install -g @earendil-works/pi-coding-agent
 <span class="x-mut"># or: curl -fsSL https://pi.dev/install.sh | sh
 # in Pi, /login with your Anthropic or OpenAI API key</span>
-$ npx @context-mode/cli setup --agent pi</pre><p class="x-note">Needs your own API key. A Claude subscription (Pro/Max) cannot be used in Pi: this is Anthropic's rule. Use an Anthropic API key, or turn on extra usage at claude.ai/settings/usage. If Pi is signed in with a subscription, setup leaves Anthropic alone, says so, and sets only OpenAI. Quit Pi and run it again.</p></div>
+$ npx @context-mode/cli setup --agent pi</pre><p class="x-note">需要你自己的 API key。Claude 订阅（Pro/Max）不能用在 Pi 里——这是 Anthropic 的规定。请用 Anthropic API key，或在 claude.ai/settings/usage 打开额外用量。如果 Pi 是用订阅登录的，setup 不会动 Anthropic，会说明这一点，只配置 OpenAI。退出 Pi 后重新运行。</p></div>
 </div></div>
 
-<h2 id="install">How to install each app, then connect it</h2>
-<p>Order matters for us: the app's own install first, then Context Mode. Every command below is the one its makers or our CLI give. Context Mode needs Node 20.12 or later.</p>
+<h2 id="先装应用再接网关">先装应用，再接网关</h2>
+<p>顺序对我们很重要：先装应用本身，再装 Context Mode。下面的每条命令都来自官方文档或我们的 CLI。Context Mode 需要 Node 20.12 或更高版本。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>App</th><th>Native install</th><th>Context Mode command</th><th>What you need</th></tr></thead>
+  <thead><tr><th>应用</th><th>原生安装</th><th>Context Mode 命令</th><th>你需要准备什么</th></tr></thead>
   <tbody>
-    <tr><td>Claude Code</td><td>Anthropic's install (macOS, Linux, WSL): <code>curl -fsSL https://claude.ai/install.sh | bash</code> (<a href="https://code.claude.com/docs/en/setup">setup page</a>). Its <a href="https://code.claude.com/docs/en/settings-reference">settings reference</a> names the keys setup writes.</td><td><code>npx @context-mode/cli setup --agent claude</code></td><td>A Claude login (subscription or API key). Restart Claude Code.</td></tr>
-    <tr><td>Claude Desktop</td><td>Download it from <a href="https://claude.com/download">claude.com/download</a>. Then Help → Troubleshooting → Enable Developer Mode, then Developer → Configure Third-Party Inference… → Connection → Apply Changes (<a href="https://claude.com/docs/third-party/claude-desktop/in-app-configuration">in-app configuration</a>)</td><td><code>npx @context-mode/cli setup --agent claude-desktop</code></td><td>Quit with Cmd+Q and open it again.</td></tr>
-    <tr><td>Codex</td><td>OpenAI's install: <code>npm install -g @openai/codex</code> or <code>brew install --cask codex</code> (<a href="https://github.com/openai/codex">Codex README</a>). Its <a href="https://learn.chatgpt.com/docs/config-file/config-reference">config reference</a> names the provider table setup writes.</td><td><code>npx @context-mode/cli setup --agent codex</code></td><td>A Codex login: ChatGPT, or an API key stored with <code>codex login</code>. Start a new session.</td></tr>
-    <tr><td>Codex Desktop</td><td>The ChatGPT app with Codex. Download it from <a href="https://developers.openai.com/codex/app">OpenAI's ChatGPT desktop app page</a>. It reads <code>~/.codex/config.toml</code>.</td><td><code>npx @context-mode/cli setup --agent codex-desktop</code></td><td>Same login as Codex. Quit with Cmd+Q and open it again.</td></tr>
-    <tr><td>T3 Code</td><td><code>brew install --cask t3-code</code>, or <code>curl -fsSL https://t3.codes/install.sh | sh</code>. Windows: <code>winget install T3Tools.T3Code</code> (<a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md">install docs</a>)</td><td><code>npx @context-mode/cli setup --agent t3code</code></td><td>The Claude Code and/or Codex you have, with their logins. Quit T3 Code fully and open it again.</td></tr>
-    <tr><td>OpenCode</td><td><code>curl -fsSL https://opencode.ai/install | bash</code>, or <code>npm install -g opencode-ai</code>, or <code>brew install anomalyco/tap/opencode</code> (<a href="https://opencode.ai/docs/">docs</a>)</td><td><code>npx @context-mode/cli setup --agent opencode</code></td><td>Your own Anthropic API key, with <code>opencode auth login</code> or <code>ANTHROPIC_API_KEY</code>.</td></tr>
-    <tr><td>Pi</td><td><code>npm install -g @earendil-works/pi-coding-agent</code>, or <code>curl -fsSL https://pi.dev/install.sh | sh</code> (<a href="https://github.com/earendil-works/pi">earendil-works/pi</a>)</td><td><code>npx @context-mode/cli setup --agent pi</code></td><td>Your own Anthropic or OpenAI API key, with Pi's <code>/login</code> or <code>ANTHROPIC_API_KEY</code> / <code>OPENAI_API_KEY</code>.</td></tr>
+    <tr><td>Claude Code</td><td>Anthropic 的安装方式（macOS、Linux、WSL）：<code>curl -fsSL https://claude.ai/install.sh | bash</code>（<a href="https://code.claude.com/docs/en/setup">安装页</a>）。它的<a href="https://code.claude.com/docs/en/settings-reference">设置参考</a>列出了 setup 会写的键。</td><td><code>npx @context-mode/cli setup --agent claude</code></td><td>一个 Claude 登录（订阅或 API key）。重启 Claude Code。</td></tr>
+    <tr><td>Claude Desktop</td><td>从 <a href="https://claude.com/download">claude.com/download</a> 下载。然后 Help → Troubleshooting → Enable Developer Mode，再 Developer → Configure Third-Party Inference… → Connection → Apply Changes（<a href="https://claude.com/docs/third-party/claude-desktop/in-app-configuration">应用内配置</a>）</td><td><code>npx @context-mode/cli setup --agent claude-desktop</code></td><td>用 Cmd+Q 退出再重新打开。</td></tr>
+    <tr><td>Codex</td><td>OpenAI 的安装方式：<code>npm install -g @openai/codex</code> 或 <code>brew install --cask codex</code>（<a href="https://github.com/openai/codex">Codex README</a>）。它的<a href="https://learn.chatgpt.com/docs/config-file/config-reference">配置参考</a>列出了 setup 会写的 provider 表。</td><td><code>npx @context-mode/cli setup --agent codex</code></td><td>一个 Codex 登录：ChatGPT，或用 <code>codex login</code> 存好的 API key。开一个新会话。</td></tr>
+    <tr><td>Codex Desktop</td><td>带 Codex 的 ChatGPT 应用。从 <a href="https://developers.openai.com/codex/app">OpenAI 的 ChatGPT 桌面应用页</a>下载。它读取 <code>~/.codex/config.toml</code>。</td><td><code>npx @context-mode/cli setup --agent codex-desktop</code></td><td>与 Codex 相同的登录。用 Cmd+Q 退出再重新打开。</td></tr>
+    <tr><td>T3 Code</td><td><code>brew install --cask t3-code</code>，或 <code>curl -fsSL https://t3.codes/install.sh | sh</code>。Windows：<code>winget install T3Tools.T3Code</code>（<a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md">安装文档</a>）</td><td><code>npx @context-mode/cli setup --agent t3code</code></td><td>你已有的 Claude Code 和/或 Codex 及其登录。把 T3 Code 彻底退出再重新打开。</td></tr>
+    <tr><td>OpenCode</td><td><code>curl -fsSL https://opencode.ai/install | bash</code>，或 <code>npm install -g opencode-ai</code>，或 <code>brew install anomalyco/tap/opencode</code>（<a href="https://opencode.ai/docs/">文档</a>）</td><td><code>npx @context-mode/cli setup --agent opencode</code></td><td>你自己的 Anthropic API key，用 <code>opencode auth login</code> 或 <code>ANTHROPIC_API_KEY</code>。</td></tr>
+    <tr><td>Pi</td><td><code>npm install -g @earendil-works/pi-coding-agent</code>，或 <code>curl -fsSL https://pi.dev/install.sh | sh</code>（<a href="https://github.com/earendil-works/pi">earendil-works/pi</a>）</td><td><code>npx @context-mode/cli setup --agent pi</code></td><td>你自己的 Anthropic 或 OpenAI API key，用 Pi 的 <code>/login</code> 或 <code>ANTHROPIC_API_KEY</code> / <code>OPENAI_API_KEY</code>。</td></tr>
   </tbody>
 </table></div>
-<p>This post gives no install command for Claude Code or Codex, and no download link for Claude Desktop or the ChatGPT app: use the ones their makers give. Windows users of T3 Code can also run <code>scoop install extras/t3code</code> or <code>irm https://t3.codes/install.ps1 | iex</code>.</p>
+<p>本文不给 Claude Code 或 Codex 的安装命令，也不给 Claude Desktop 或 ChatGPT 应用的下载链接：请用官方给的那些。Windows 上的 T3 Code 用户还可以跑 <code>scoop install extras/t3code</code> 或 <code>irm https://t3.codes/install.ps1 | iex</code>。</p>
 
-<h2 id="one-command">How to connect all your coding agents in one command</h2>
-<p>Run the CLI with no arguments. It signs you in when this terminal has no device key yet. Then it lists the 7 apps, with the ones it finds here checked. Space toggles an app, Enter confirms, Ctrl+C stops with nothing written.</p>
+<h2 id="一条命令接上所有编码智能体">一条命令接上所有编码智能体</h2>
+<p>不带参数运行 CLI。如果这个终端还没有设备密钥，它会先让你登录。然后它列出 7 个应用，在本机找到的会打上勾。空格切换勾选，回车确认，Ctrl+C 中止且不写任何东西。</p>
 <pre><code>$ npx @context-mode/cli
 <span class="x-mut"># signs you in in the browser if this terminal has no device key</span>
 Which apps should use context-mode? (space to toggle, enter to confirm)
@@ -300,10 +300,10 @@ Next:
   2. Ask it anything. Now and then a line that starts with "context-mode" shows under the answer.
   3. Check it worked: your request shows on https://console.contextmode.ai within a minute.
   Not there, or an error in the agent? Run: npx @context-mode/cli doctor</code></pre>
-<p>The CLI's after-setup text still says "context-mode". The line itself now starts with "⏺ contextmode ·". Before it prints <code>Ready</code>, the CLI sends each app one check request through the gateway (marked <code>x-cm-dry-run: 1</code>). The gateway answers it itself, so it costs nothing and is not counted. If a check fails, the CLI says that app will not go through Context Mode yet.</p>
-<p>One detail: <code>--agent all</code> covers Claude Code and Codex only. T3 Code, OpenCode and Pi come from the list above, or from <code>--agent t3code</code>, <code>--agent opencode</code> and <code>--agent pi</code>.</p>
+<p>CLI 在 setup 之后打印的提示仍然写着 “context-mode”，而那行标记本身现在以 “⏺ contextmode ·” 开头。在打出 <code>Ready</code> 之前，CLI 会经由网关给每个应用发一个检查请求（带 <code>x-cm-dry-run: 1</code> 标记）。这个请求由网关自己应答，不花钱、也不计数。哪个检查失败，CLI 就会说明那个应用暂时还不会走 Context Mode。</p>
+<p>一个细节：<code>--agent all</code> 只覆盖 Claude Code 和 Codex。T3 Code、OpenCode 和 Pi 要用上面的列表，或分别用 <code>--agent t3code</code>、<code>--agent opencode</code> 和 <code>--agent pi</code>。</p>
 
-<h3 id="status">Check, fix and undo</h3>
+<h3 id="检查修复与撤销">检查、修复与撤销</h3>
 <pre><code>$ npx @context-mode/cli status
 Gateway: https://gateway.contextmode.ai
 Console: https://console.contextmode.ai
@@ -315,95 +315,95 @@ $ npx @context-mode/cli doctor
 $ npx @context-mode/cli disconnect --agent pi
 <span class="x-mut"># removes what setup wrote; the file goes back as it was, backup first</span></code></pre>
 
-<h2 id="what-you-get">What you get in each app</h2>
-<p>The gateway does not switch features on or off by app name. Each of the 7 apps sends a known client fingerprint, so each one gets Saving, Memory, Skills, Instructions, Recall, Search and Active Context on every request. Protect and Session resume differ by app (see the matrix). Pick a feature to see one example.</p>
-<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="seven-feat" id="seven-feat-0" checked aria-label="Saving"><input class="x-tab-in" type="radio" name="seven-feat" id="seven-feat-1" aria-label="Memory"><input class="x-tab-in" type="radio" name="seven-feat" id="seven-feat-2" aria-label="Skills"><input class="x-tab-in" type="radio" name="seven-feat" id="seven-feat-3" aria-label="Instructions"><input class="x-tab-in" type="radio" name="seven-feat" id="seven-feat-4" aria-label="Recall"><input class="x-tab-in" type="radio" name="seven-feat" id="seven-feat-5" aria-label="Protect"><div class="x-pick-h"><span>Feature</span><div class="x-pick-opts"><label for="seven-feat-0">Saving</label><label for="seven-feat-1">Memory</label><label for="seven-feat-2">Skills</label><label for="seven-feat-3">Instructions</label><label for="seven-feat-4">Recall</label><label for="seven-feat-5">Protect</label></div></div><div class="x-pick-out">
+<h2 id="每个应用里你能得到什么">每个应用里你能得到什么</h2>
+<p>网关不会按应用名去开关功能。7 个应用各自带着已知的客户端指纹，所以每个应用在每次请求上都能得到节省、记忆、技能、指令、召回、搜索与活动上下文。保护和会话续接因应用而异（见下表）。选一个功能看示例。</p>
+<div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="seven-feat" id="seven-feat-0" checked aria-label="节省"><input class="x-tab-in" type="radio" name="seven-feat" id="seven-feat-1" aria-label="记忆"><input class="x-tab-in" type="radio" name="seven-feat" id="seven-feat-2" aria-label="技能"><input class="x-tab-in" type="radio" name="seven-feat" id="seven-feat-3" aria-label="指令"><input class="x-tab-in" type="radio" name="seven-feat" id="seven-feat-4" aria-label="召回"><input class="x-tab-in" type="radio" name="seven-feat" id="seven-feat-5" aria-label="保护"><div class="x-pick-h"><span>功能</span><div class="x-pick-opts"><label for="seven-feat-0">节省</label><label for="seven-feat-1">记忆</label><label for="seven-feat-2">技能</label><label for="seven-feat-3">指令</label><label for="seven-feat-4">召回</label><label for="seven-feat-5">保护</label></div></div><div class="x-pick-out">
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">You, in Claude Code:</span>
 "run the tests and fix the failing one"
 <span class="x-mut"># the test run prints every result
 # the model gets the failing test, its error and the summary line
-# the passed results stay out of the context</span></pre><p class="x-note">Large tool output (logs, fetched pages, big files) stays out of the model's context. Works on every request in all 7 apps. Measured on Claude Code: see <a href="/docs-cn/context-mode/docs/benchmarks">the benchmarks</a>.</p></div>
+# the passed results stay out of the context</span></pre><p class="x-note">大的工具输出（日志、抓取的网页、大文件）不会进入模型上下文。7 个应用的每个请求上都生效。实测数据在 Claude Code 上：见<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">Monday, in Claude Code:</span>
 "We use pnpm in this repo, not npm."
 <span class="x-mut">Thursday, in Pi, same folder:</span>
 "Add the date library."
-<b>pnpm add ...</b></pre><p class="x-note">One memory store serves all your apps. Facts about you, your code and your task are kept for any app. Facts about how one app behaves stay with that app.</p></div>
+<b>pnpm add ...</b></pre><p class="x-note">一个记忆库服务你的所有应用。关于你、你的代码和任务的事实对所有应用可用；关于某个应用自身行为的事实只留在那个应用里。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">You, in T3 Code:</span>
 "use release-notes for this sprint"
-<span class="x-mut"># the release-notes skill loads for this turn</span></pre><p class="x-note">Import skills once, for example from GitHub. They run from the gateway, so you install nothing on each machine. When a request fits a skill, it loads by itself.</p></div>
+<span class="x-mut"># the release-notes skill loads for this turn</span></pre><p class="x-note">技能导入一次即可，比如从 GitHub 导入。它们从网关侧运行，每台机器都不用装。请求一旦符合某个技能，它会自动加载。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">// Console: Settings → Instructions</span>
 Keep answers short.
-Never touch code or technical terms.</pre><p class="x-note">Write your rules once in the console. Every request from each connected app carries them, on every machine.</p></div>
+Never touch code or technical terms.</pre><p class="x-note">规则在控制台里写一次。每个已接应用发出的每个请求都会带上它们，在任何机器上。</p></div>
 <div class="x-pick-p"><pre class="x-pre"><span class="x-mut">You, in Claude Desktop, late in a long session:</span>
 "what did we decide about the quota check this morning?"
-<span class="x-mut"># the agent reads the decision back from the archive</span></pre><p class="x-note">Long history goes to the archive, not lost. The agent reads older work back when it needs it. Measured on Claude Code; works on every request elsewhere.</p></div>
+<span class="x-mut"># the agent reads the decision back from the archive</span></pre><p class="x-note">长历史进档案而不是丢失。智能体需要时会回去读早前的工作。实测在 Claude Code 上；其他应用在每个请求上都可用。</p></div>
 <div class="x-pick-p"><pre class="x-pre">$ git push origin main
 <span class="x-mut"># Claude Code, Codex: <span class="x-bad">blocked</span> by your rule
-# Pi: recorded in Activity</span></pre><p class="x-note">Protect is enforced on Claude Code and Codex. On Pi it is recorded in Activity.</p></div>
+# Pi: recorded in Activity</span></pre><p class="x-note">保护在 Claude Code 和 Codex 上强制执行；在 Pi 上只记录到 Activity。</p></div>
 </div></div>
 
-<h3 id="matrix">What each app gets</h3>
-<p>"Yes" means the gateway applies it to every request from that app. "Measured" means we ran the proof on that app.</p>
+<h3 id="每个应用拿到什么">每个应用拿到什么</h3>
+<p>“是”表示网关会把该功能应用到该应用的每个请求上；“实测”表示我们在该应用上跑过证明。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>App</th><th>Saving, Skills, Instructions, Recall</th><th>Memory</th><th>Protect</th><th>Session resume</th></tr></thead>
+  <thead><tr><th>应用</th><th>节省、技能、指令、召回</th><th>记忆</th><th>保护</th><th>会话续接</th></tr></thead>
   <tbody>
-    <tr><td>Claude Code</td><td>Yes; Saving and Recall measured</td><td>Yes</td><td>Enforced</td><td>Yes</td></tr>
-    <tr><td>Claude Desktop</td><td>Yes</td><td>Yes, stored as Claude Code</td><td></td><td>No</td></tr>
-    <tr><td>Codex</td><td>Yes</td><td>Yes</td><td>Enforced</td><td>Yes</td></tr>
-    <tr><td>Codex Desktop</td><td>Yes</td><td>Yes, stored as Codex</td><td></td><td></td></tr>
-    <tr><td>T3 Code</td><td>Yes</td><td>Yes, stored as Claude Code or Codex</td><td></td><td>No</td></tr>
-    <tr><td>OpenCode</td><td>Yes</td><td>Yes, stored as OpenCode</td><td></td><td>No</td></tr>
-    <tr><td>Pi</td><td>Yes</td><td>Yes, stored as Pi</td><td>Recorded only</td><td>No</td></tr>
+    <tr><td>Claude Code</td><td>是；节省与召回已实测</td><td>是</td><td>强制执行</td><td>是</td></tr>
+    <tr><td>Claude Desktop</td><td>是</td><td>是，以 Claude Code 名义存储</td><td></td><td>否</td></tr>
+    <tr><td>Codex</td><td>是</td><td>是</td><td>强制执行</td><td>是</td></tr>
+    <tr><td>Codex Desktop</td><td>是</td><td>是，以 Codex 名义存储</td><td></td><td></td></tr>
+    <tr><td>T3 Code</td><td>是</td><td>是，以 Claude Code 或 Codex 名义存储</td><td></td><td>否</td></tr>
+    <tr><td>OpenCode</td><td>是</td><td>是，以 OpenCode 名义存储</td><td></td><td>否</td></tr>
+    <tr><td>Pi</td><td>是</td><td>是，以 Pi 名义存储</td><td>仅记录</td><td>否</td></tr>
   </tbody>
 </table></div>
-<p>Read more: <a href="/docs-cn/context-mode/docs/how-saving-works">Saving</a>, <a href="/docs-cn/context-mode/docs/memory">Memory</a>, <a href="/docs-cn/context-mode/docs/skills">Skills</a>, <a href="/docs-cn/context-mode/docs/instructions">Instructions</a>, <a href="/docs-cn/context-mode/docs/recall">Recall</a>, <a href="/docs-cn/context-mode/docs/active-context">Active Context</a>, <a href="/docs-cn/context-mode/docs/search">Search</a>, <a href="/docs-cn/context-mode/docs/protect">Protect</a> and <a href="/docs-cn/context-mode/docs/session-resume">Session resume</a>.</p>
+<p>延伸阅读：<a href="/docs-cn/context-mode/docs/how-saving-works">节省</a>、<a href="/docs-cn/context-mode/docs/memory">记忆</a>、<a href="/docs-cn/context-mode/docs/skills">技能</a>、<a href="/docs-cn/context-mode/docs/instructions">指令</a>、<a href="/docs-cn/context-mode/docs/recall">召回</a>、<a href="/docs-cn/context-mode/docs/active-context">活动上下文</a>、<a href="/docs-cn/context-mode/docs/search">搜索</a>、<a href="/docs-cn/context-mode/docs/protect">保护</a>与<a href="/docs-cn/context-mode/docs/session-resume">会话续接</a>。</p>
 
-<h2 id="memory">One memory across Claude Code, Codex, OpenCode and Pi</h2>
-<p>Most people use more than one agent. Without a shared store, each one starts from zero, and you say "use pnpm" seven times. With Context Mode, a rule you give Claude Code on Monday comes back in Pi on Thursday, in the same project. This works by design: facts about you and your code are not tied to one app.</p>
-<p>Facts about you, your code and your task are stored for any app. Skill facts and facts about how one app behaves are stored with the app that captured them (<code>claude-code</code>, <code>codex</code>, <code>opencode</code> or <code>pi</code>), because a skill in one app can mean nothing in another.</p>
+<h2 id="claude-codecodexopencode-和-pi-共用一份记忆">Claude Code、Codex、OpenCode 和 Pi 共用一份记忆</h2>
+<p>大多数人不止用一个智能体。没有共享存储时，每个都从零开始，你得把“用 pnpm”说七遍。有了 Context Mode，周一告诉 Claude Code 的规则，周四在同一个项目的 Pi 里还会回来。这是设计使然：关于你和你的代码的事实不绑定在某个应用上。</p>
+<p>关于你、你的代码和任务的事实对所有应用存储；技能类事实和关于某个应用自身行为的事实，则跟随捕获它们的应用存储（<code>claude-code</code>、<code>codex</code>、<code>opencode</code> 或 <code>pi</code>），因为一个应用里的技能在另一个应用里可能毫无意义。</p>
 
-<h2 id="safe">Is setup safe for my config files?</h2>
-<p>Setup edits files you care about, so it follows the same rules for every app:</p>
+<h2 id="setup-对我的配置文件安全吗">setup 对我的配置文件安全吗？</h2>
+<p>setup 会改你珍视的文件，所以它对每个应用都守同一套规矩：</p>
 <ul>
-  <li><strong>It shows the diff and asks first.</strong> Key names only, never a value.</li>
-  <li><strong>It makes a backup:</strong> <code>&lt;file&gt;.cm-setup-bak-&lt;timestamp&gt;</code>, then writes the new file in one step.</li>
-  <li><strong>It changes only its own keys.</strong> Comments and every other setting stay. If the file does not parse, it writes nothing.</li>
-  <li><strong>It never writes or prints your API key.</strong> Your app sends its own key or login, and the gateway passes it on.</li>
-  <li><strong>The device key</strong> (<code>cmdk_…</code>) lives in <code>~/.context-mode/credentials.json</code> with mode 0600. The gateway strips it before the request goes to Anthropic or OpenAI.</li>
+  <li><strong>先展示 diff，先征求同意。</strong>只显示键名，从不显示值。</li>
+  <li><strong>先做备份：</strong><code>&lt;file&gt;.cm-setup-bak-&lt;timestamp&gt;</code>，然后一步写入新文件。</li>
+  <li><strong>只改属于自己的键。</strong>注释和其他所有设置都保留。文件解析不了就什么都不写。</li>
+  <li><strong>绝不写入或打印你的 API key。</strong>你的应用发送自己的密钥或登录，网关原样转发。</li>
+  <li><strong>设备密钥</strong>（<code>cmdk_…</code>）放在 <code>~/.context-mode/credentials.json</code>，权限 0600。请求发给 Anthropic 或 OpenAI 之前，网关会把它剥掉。</li>
 </ul>
 <pre><code>$ npx @context-mode/cli setup --agent opencode --dry-run   <span class="x-mut"># show the changes, write nothing</span>
 $ npx @context-mode/cli setup --agent opencode --check     <span class="x-mut"># exit 0 when configured, 2 when not</span>
 $ npx @context-mode/cli setup --agent opencode --yes       <span class="x-mut"># write without asking</span></code></pre>
 
-<h2 id="tips">Tips</h2>
+<h2 id="小贴士">小贴士</h2>
 <ul>
-  <li><strong>Protect</strong> is enforced on Claude Code and Codex. On Pi it is recorded only.</li>
-  <li><strong>OpenCode and Pi need your own API key.</strong> OpenCode has had no Claude sign-in since 1.3.0. A Claude subscription (Pro/Max) cannot be used in Pi: this is Anthropic's rule, not ours. Use an Anthropic API key, or turn on extra usage at claude.ai/settings/usage. If Pi is signed in with a subscription, setup leaves Anthropic alone, says so, and sets only OpenAI.</li>
-  <li><strong>The "⏺ contextmode" line</strong> shows in Claude Code, Codex and Codex Desktop. OpenCode shows it only in <code>opencode run</code>, and Pi only in <code>pi -p</code>.</li>
-  <li><strong>Claude Desktop:</strong> quit with Cmd+Q, not only close the window.</li>
-  <li><strong>Codex Desktop:</strong> a <code>[profiles.*]</code> that picks another provider wins while it is active; setup names it.</li>
-  <li><strong>T3 Code:</strong> its Claude Code turns show as Claude Code in the console.</li>
-  <li><strong>Session resume</strong> works on Claude Code and Codex only.</li>
+  <li><strong>保护</strong>在 Claude Code 和 Codex 上强制执行，在 Pi 上仅记录。</li>
+  <li><strong>OpenCode 和 Pi 需要你自己的 API key。</strong>OpenCode 自 1.3.0 起不再支持 Claude 登录。Claude 订阅（Pro/Max）不能用在 Pi 里——这是 Anthropic 的规定，不是我们的。请用 Anthropic API key，或在 claude.ai/settings/usage 打开额外用量。如果 Pi 是用订阅登录的，setup 不会动 Anthropic，会说明这一点，只配置 OpenAI。</li>
+  <li><strong>“⏺ contextmode” 那一行</strong>出现在 Claude Code、Codex 和 Codex Desktop 里。OpenCode 只在 <code>opencode run</code> 中显示，Pi 只在 <code>pi -p</code> 中显示。</li>
+  <li><strong>Claude Desktop：</strong>用 Cmd+Q 退出，不能只关窗口。</li>
+  <li><strong>Codex Desktop：</strong>选了其他提供方的 <code>[profiles.*]</code> 在生效期间优先；setup 会点名说明。</li>
+  <li><strong>T3 Code：</strong>它的 Claude Code 回合在控制台里显示为 Claude Code。</li>
+  <li><strong>会话续接</strong>只在 Claude Code 和 Codex 上可用。</li>
 </ul>
 
-<h2 id="posts">Read the post for your app</h2>
+<h2 id="读你那个应用的文章">读你那个应用的文章</h2>
 <ul>
-  <li><a href="/docs-cn/context-mode/blog/claude-desktop-context-mode">Claude Desktop</a>: third-party mode in one command.</li>
-  <li><a href="/docs-cn/context-mode/blog/codex-desktop-context-mode">The ChatGPT desktop app</a>: one config file for the Codex CLI and the app.</li>
-  <li><a href="/docs-cn/context-mode/blog/pi-coding-agent-context-mode">Pi</a>: memory and skills for an open agent.</li>
-  <li><a href="/docs-cn/context-mode/blog/t3-code-context-mode">T3 Code</a>: one command for both of its agents.</li>
+  <li><a href="/docs-cn/context-mode/blog/claude-desktop-context-mode">Claude Desktop</a>：一条命令开启第三方推理模式。</li>
+  <li><a href="/docs-cn/context-mode/blog/codex-desktop-context-mode">ChatGPT 桌面应用</a>：Codex CLI 与应用共用一份配置文件。</li>
+  <li><a href="/docs-cn/context-mode/blog/pi-coding-agent-context-mode">Pi</a>：给一个开放智能体配上记忆和技能。</li>
+  <li><a href="/docs-cn/context-mode/blog/t3-code-context-mode">T3 Code</a>：一条命令接好它内置的两个智能体。</li>
 </ul>
 
-<h2 id="start">Start now</h2>
-<p>Install your apps their own way, then run one command. <a href="https://console.contextmode.ai/login" data-cta="blog-seven-start" data-slug="seven-coding-agents-one-gateway">Open the Console</a> to see every app in one workspace.</p>
+<h2 id="现在就开始">现在就开始</h2>
+<p>按各应用自己的方式装好，然后跑一条命令。<a href="https://console.contextmode.ai/login" data-cta="blog-seven-start" data-slug="seven-coding-agents-one-gateway">打开控制台</a>，在一个工作区里看到所有应用。</p>
 <pre><code>npx @context-mode/cli</code></pre>
 <ul>
-  <li>Console: <a href="https://console.contextmode.ai">console.contextmode.ai</a> (<a href="https://console.contextmode.ai/login" data-cta="blog-seven-end" data-slug="seven-coding-agents-one-gateway">start free</a>)</li>
-  <li>CLI: <code>npx @context-mode/cli</code></li>
-  <li>Docs: <a href="/docs-cn/context-mode/docs/quick-start">Quick start</a> and <a href="/docs-cn/context-mode/docs/cli">the CLI</a></li>
+  <li>控制台：<a href="https://console.contextmode.ai">console.contextmode.ai</a>（<a href="https://console.contextmode.ai/login" data-cta="blog-seven-end" data-slug="seven-coding-agents-one-gateway">免费开始</a>）</li>
+  <li>CLI：<code>npx @context-mode/cli</code></li>
+  <li>文档：<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>与<a href="/docs-cn/context-mode/docs/cli">CLI</a></li>
 </ul>
-<p>Context Mode is under the Elastic License 2.0 (ELv2).</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="seven-coding-agents-one-gateway">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<p>Context Mode 采用 Elastic License 2.0（ELv2）授权。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="seven-coding-agents-one-gateway">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">

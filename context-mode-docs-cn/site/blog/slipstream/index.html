@@ -4,31 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Slipstream: a shorter path from your agent to the model</title>
-<meta name="description" content="Slipstream, the new Context Mode request path: at most 2 store calls before the model call, not 14 to 22, and an idle memory store in 113 ms, not 394 ms.">
+<title>Slipstream：从你的智能体到模型的一条更短路径</title>
+<meta name="description" content="Slipstream，Context Mode 的新请求路径：模型调用前的存储调用最多 2 次而不是 14 到 22 次，空闲记忆存储 113 ms 即响应而不是 394 ms。">
 <link rel="canonical" href="https://contextmode.ai/blog/slipstream">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/blog/slipstream.md" title="Slipstream: a shorter path from your agent to the model (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Slipstream: a shorter path from your agent to the model">
-<meta property="og:description" content="Slipstream, the new Context Mode request path: at most 2 store calls before the model call, not 14 to 22, and an idle memory store in 113 ms, not 394 ms.">
+<meta property="og:title" content="Slipstream：从你的智能体到模型的一条更短路径">
+<meta property="og:description" content="Slipstream，Context Mode 的新请求路径：模型调用前的存储调用最多 2 次而不是 14 到 22 次，空闲记忆存储 113 ms 即响应而不是 394 ms。">
 <meta property="og:url" content="https://contextmode.ai/blog/slipstream">
 <meta property="og:image" content="https://contextmode.ai/og/pages/blog-slipstream.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/blog-slipstream.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Engineering · Slipstream: Slipstream: a shorter path from your agent to the model.">
+<meta property="og:image:alt" content="工程 · Slipstream：Slipstream：从你的智能体到模型的一条更短路径。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-08">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Slipstream: a shorter path from your agent to the model">
-<meta name="twitter:description" content="Slipstream, the new Context Mode request path: at most 2 store calls before the model call, not 14 to 22, and an idle memory store in 113 ms, not 394 ms.">
+<meta name="twitter:title" content="Slipstream：从你的智能体到模型的一条更短路径">
+<meta name="twitter:description" content="Slipstream，Context Mode 的新请求路径：模型调用前的存储调用最多 2 次而不是 14 到 22 次，空闲记忆存储 113 ms 即响应而不是 394 ms。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/blog-slipstream.png">
-<meta name="twitter:image:alt" content="Engineering · Slipstream: Slipstream: a shorter path from your agent to the model.">
+<meta name="twitter:image:alt" content="工程 · Slipstream：Slipstream：从你的智能体到模型的一条更短路径。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BlogPosting","@id":"https://contextmode.ai/blog/slipstream#article","headline":"Slipstream: a shorter path from your agent to the model","description":"Slipstream, the new Context Mode request path: at most 2 store calls before the model call, not 14 to 22, and an idle memory store in 113 ms, not 394 ms.","url":"https://contextmode.ai/blog/slipstream","mainEntityOfPage":"https://contextmode.ai/blog/slipstream","inLanguage":"en","image":"https://contextmode.ai/og/pages/blog-slipstream.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"},"datePublished":"2026-10-08"}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,124 +209,124 @@
     </details>
   </div>
 </nav>
-<main class="wrap blog-main"><article class="doc blog"><h1>Slipstream: a shorter path from your agent to the model</h1>
-<p class="blog-meta"><time datetime="2026-10-08">October 8, 2026</time><span class="blog-tag">Engineering</span><span>5 min read</span></p>
-<p class="x-note"><a href="/docs-cn/context-mode/pricing">Plans changed on 2026-11-24. See current plans at /pricing.</a></p>
-<p class="lede answer">Slipstream is the new request path inside Context Mode, live since October 8, 2026 at 02:45 UTC. The memory stores now run in their own small Worker, a request makes at most two store calls before it reaches the model, and memory and skills are picked by newer Cloudflare models. Here is what changed, what we measured, and what went wrong during the rollout.</p>
+<main class="wrap blog-main"><article class="doc blog"><h1>Slipstream：从你的智能体到模型的一条更短路径</h1>
+<p class="blog-meta"><time datetime="2026-10-08">October 8, 2026</time><span class="blog-tag">工程</span><span>阅读约 5 分钟</span></p>
+<p class="x-note"><a href="/docs-cn/context-mode/pricing">套餐已于 2026-11-24 调整，最新套餐见 /pricing。</a></p>
+<p class="lede answer">Slipstream 是 Context Mode 内部的新请求路径，自 2026 年 10 月 8 日 02:45 UTC 起上线。记忆存储现在跑在一个独立的小 Worker 里，一个请求在到达模型之前最多发出两次存储调用，记忆与技能改由更新的 Cloudflare 模型挑选。下面是改了什么、我们测到了什么，以及上线期间出了什么岔子。</p>
 
-<h2 id="sources">Where each number comes from</h2>
+<h2 id="每个数字来自哪里">每个数字来自哪里</h2>
 <ul>
-  <li><strong>prod:</strong> production traffic.</li>
-  <li><strong>A/B:</strong> a 2-minute A/B on our proving ground, 203 tenants, the same request sent to the old path and to Slipstream.</li>
-  <li><strong>eval:</strong> an offline evaluation on recorded turns.</li>
+  <li><strong>prod：</strong>生产流量。</li>
+  <li><strong>A/B：</strong>在我们试验场上做的 2 分钟 A/B，203 个租户，同一请求同时发给旧路径和 Slipstream。</li>
+  <li><strong>eval：</strong>在录制轮次上做的离线评估。</li>
 </ul>
-<p>Numbers marked A/B or eval are not yet confirmed on production traffic.</p>
+<p>标着 A/B 或 eval 的数字尚未在生产流量上确认。</p>
 
-<h2 id="short">The short version</h2>
+<h2 id="简明版">简明版</h2>
 <ul>
-  <li>An idle memory store answers its first call in 113&nbsp;ms, down from 394&nbsp;ms (prod).</li>
-  <li>Before the model call, a request makes at most 2 store calls, started together. It used to make 14 to 22, in as many as 10 rounds.</li>
-  <li>Memory adds 41 tokens per turn instead of 262, and 45% of the facts it adds are relevant, up from 4% (eval).</li>
-  <li>The right skill is picked 9 times in 10, up from 4 (eval, small sample).</li>
+  <li>空闲的记忆存储第一次调用 113&nbsp;ms 即有响应，此前是 394&nbsp;ms（prod）。</li>
+  <li>在模型调用之前，一个请求最多发 2 次存储调用，且同时发出。过去要发 14 到 22 次，分最多 10 轮。</li>
+  <li>记忆每轮只加 41 个 token 而不是 262 个，加进来的事实有 45% 相关，此前是 4%（eval）。</li>
+  <li>选对技能的概率是 10 次里 9 次，此前是 4 次（eval，小样本）。</li>
 </ul>
 
-<h2 id="request-path">A shorter path to the model</h2>
-<p>Before Slipstream, the memory stores lived inside the 11&nbsp;MB gateway script, and a request read them one step at a time: 14 to 22 calls in as many as 10 rounds, each round waiting for the one before it. Slipstream moves the stores into their own 1.4&nbsp;MB Worker, <code>cm-gateway-state</code>. The data and where it is stored did not change.</p>
-<figure class="bl-fig" aria-label="Store calls before the model call: as many as 22 calls in 10 rounds before, at most 2 calls in one round with Slipstream">
+<h2 id="通往模型的一条更短路径">通往模型的一条更短路径</h2>
+<p>在 Slipstream 之前，记忆存储住在 11&nbsp;MB 的网关脚本里，一个请求一步一读：14 到 22 次调用分最多 10 轮，每一轮都等前一轮。Slipstream 把这些存储搬进它们自己的 1.4&nbsp;MB Worker——<code>cm-gateway-state</code>。数据本身和存放位置都没有变。</p>
+<figure class="bl-fig" aria-label="模型调用前的存储调用：过去最多 22 次分 10 轮，Slipstream 下一轮最多 2 次">
   <div class="bl-lane">
-    <p class="bl-lane-h">Before <span>as many as 22 calls, 10 rounds</span></p>
+    <p class="bl-lane-h">之前 <span>最多 22 次调用，10 轮</span></p>
     <div class="bl-path">
       <div class="bl-rounds">
         <div class="bl-r"><i></i><i></i><i></i></div><div class="bl-r"><i></i><i></i></div><div class="bl-r"><i></i><i></i><i></i></div><div class="bl-r"><i></i><i></i></div><div class="bl-r"><i></i><i></i></div><div class="bl-r"><i></i><i></i><i></i></div><div class="bl-r"><i></i><i></i></div><div class="bl-r"><i></i><i></i></div><div class="bl-r"><i></i><i></i></div><div class="bl-r"><i></i></div>
       </div>
-      <span class="bl-to" aria-hidden="true"></span><span class="bl-model">Model</span>
+      <span class="bl-to" aria-hidden="true"></span><span class="bl-model">模型</span>
     </div>
   </div>
   <div class="bl-lane">
-    <p class="bl-lane-h">Slipstream <span>at most 2 calls, 1 round</span></p>
+    <p class="bl-lane-h">Slipstream <span>最多 2 次调用，1 轮</span></p>
     <div class="bl-path">
       <div class="bl-rounds"><div class="bl-r now"><i></i><i></i></div></div>
-      <span class="bl-to" aria-hidden="true"></span><span class="bl-model">Model</span>
+      <span class="bl-to" aria-hidden="true"></span><span class="bl-model">模型</span>
     </div>
   </div>
-  <figcaption>Each column is one round of store calls, and each dot is one call. A round starts when the one before it ends. This shows the most calls a request could make, not time; the times are in <a href="#speed">Speed</a>.</figcaption>
+  <figcaption>每一列是一轮存储调用，每个点是一次调用。一轮等前一轮结束才开始。这里展示的是一个请求最多会发多少次调用，不是时间；时间见<a href="#速度">速度</a>。</figcaption>
 </figure>
-<p>For 21 of 23 turn types, the gateway now needs at most two store calls before the model call, and it starts both at once. Two more changes take work off the request path:</p>
+<p>在 23 种轮次类型中的 21 种里，网关现在在模型调用之前最多需要两次存储调用，而且两个同时发出。另有两处改动把工作从请求路径上挪走：</p>
 <ul>
-  <li><strong>Long sessions:</strong> only the new messages of a turn are processed. The results for earlier messages are reused instead of computed again on every turn.</li>
-  <li><strong>Sign-in:</strong> the account lookup moved from a central object on the request path to Workers KV, with an in-memory cache.</li>
+  <li><strong>长会话：</strong>每轮只处理新消息。早先消息的处理结果直接复用，不再每轮重算。</li>
+  <li><strong>登录：</strong>账户查询从请求路径上的中央对象挪到 Workers KV，外加一层内存缓存。</li>
 </ul>
 
-<h2 id="changes">What changed</h2>
+<h2 id="改了什么">改了什么</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>Area</th><th>Before</th><th>Now</th></tr></thead>
+  <thead><tr><th>方面</th><th>之前</th><th>现在</th></tr></thead>
   <tbody>
-    <tr><td>Where the memory stores run</td><td>Inside the 11&nbsp;MB gateway script</td><td>Their own 1.4&nbsp;MB Worker; same data, same location</td></tr>
-    <tr><td>Store calls before the model call</td><td>14 to 22, in as many as 10 rounds</td><td>At most 2, started together (21 of 23 turn types)</td></tr>
-    <tr><td>Long sessions</td><td>The whole history processed on every turn</td><td>Only the new messages processed</td></tr>
-    <tr><td>Sign-in lookup</td><td>A central object on the request path</td><td>Workers KV with an in-memory cache</td></tr>
-    <tr><td>Memory recall</td><td>bge ranking; all six candidates sent</td><td>Cloudflare clef-flash keeps only the relevant ones</td></tr>
-    <tr><td>Skill choice</td><td>llama-3.3-70B</td><td>Cloudflare Clef 27B</td></tr>
-    <tr><td>Session resume detection</td><td>Similarity score only</td><td>Similarity score, confirmed by clef-flash</td></tr>
-    <tr><td>Memory extraction</td><td>70B model on every turn</td><td>Skipped on turns with no typed user words; nothing is lost</td></tr>
-    <tr><td>Topic drift check</td><td>No time limit</td><td>A 1.5&nbsp;s limit</td></tr>
-    <tr><td>Old archives</td><td>Kept forever</td><td>7 days on Free, 30 days on Pro</td></tr>
+    <tr><td>记忆存储跑在哪里</td><td>11&nbsp;MB 网关脚本内部</td><td>它们自己的 1.4&nbsp;MB Worker；数据不变，位置不变</td></tr>
+    <tr><td>模型调用前的存储调用</td><td>14 到 22 次，分最多 10 轮</td><td>最多 2 次，同时发出（23 种轮次类型中的 21 种）</td></tr>
+    <tr><td>长会话</td><td>每轮处理整段历史</td><td>只处理新消息</td></tr>
+    <tr><td>登录查询</td><td>请求路径上的一个中央对象</td><td>Workers KV 加内存缓存</td></tr>
+    <tr><td>记忆召回</td><td>bge 排序；六个候选全部送出</td><td>Cloudflare clef-flash 只保留相关的</td></tr>
+    <tr><td>技能选择</td><td>llama-3.3-70B</td><td>Cloudflare Clef 27B</td></tr>
+    <tr><td>会话续接识别</td><td>只看相似度分数</td><td>相似度分数，再由 clef-flash 确认</td></tr>
+    <tr><td>记忆抽取</td><td>每轮都跑 70B 模型</td><td>用户没敲字的轮次直接跳过；什么也不损失</td></tr>
+    <tr><td>主题漂移检查</td><td>没有时限</td><td>1.5&nbsp;s 时限</td></tr>
+    <tr><td>旧归档</td><td>永久保留</td><td>免费档 7 天，Pro 30 天</td></tr>
   </tbody>
 </table></div>
 
-<h2 id="speed">Speed</h2>
+<h2 id="速度">速度</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>Measure</th><th>Before</th><th>Now</th><th>Source</th></tr></thead>
+  <thead><tr><th>指标</th><th>之前</th><th>现在</th><th>来源</th></tr></thead>
   <tbody>
-    <tr><td>First call to an idle memory store</td><td class="mono">394 ms</td><td class="mono">113 ms</td><td>prod, Cloudflare measurement, n&nbsp;36</td></tr>
-    <tr><td>Gateway time before the model call, p50</td><td class="mono">200 ms</td><td class="mono">176 ms</td><td>A/B</td></tr>
-    <tr><td>Gateway time before the model call, p90</td><td class="mono">1,138 ms</td><td class="mono">905 ms</td><td>A/B</td></tr>
-    <tr><td>Cold turn, p50</td><td class="mono">929 ms</td><td class="mono">602 ms</td><td>A/B</td></tr>
-    <tr><td>Time to the first response header, p90</td><td class="mono">1,876 ms</td><td class="mono">1,493 ms</td><td>A/B</td></tr>
+    <tr><td>空闲记忆存储的首次调用</td><td class="mono">394 ms</td><td class="mono">113 ms</td><td>prod，Cloudflare 实测，n&nbsp;36</td></tr>
+    <tr><td>网关在模型调用前的耗时，p50</td><td class="mono">200 ms</td><td class="mono">176 ms</td><td>A/B</td></tr>
+    <tr><td>网关在模型调用前的耗时，p90</td><td class="mono">1,138 ms</td><td class="mono">905 ms</td><td>A/B</td></tr>
+    <tr><td>冷轮次，p50</td><td class="mono">929 ms</td><td class="mono">602 ms</td><td>A/B</td></tr>
+    <tr><td>到第一个响应头的耗时，p90</td><td class="mono">1,876 ms</td><td class="mono">1,493 ms</td><td>A/B</td></tr>
   </tbody>
 </table></div>
 
-<h2 id="memory">Memory and skills</h2>
-<p>Recall used to rank stored facts with bge and send all six top candidates to the model. Slipstream asks Cloudflare's clef-flash model which of them matter for this turn and sends only those. Fewer facts reach the model, and more of them are right.</p>
+<h2 id="记忆与技能">记忆与技能</h2>
+<p>召回过去用 bge 给存储的事实排序，把前六个候选全部发给模型。Slipstream 现在问 Cloudflare 的 clef-flash 模型：哪些对这一轮要紧，然后只发那些。到达模型的事实更少了，对的却更多了。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Measure</th><th>Before</th><th>Now</th><th>Source</th></tr></thead>
+  <thead><tr><th>指标</th><th>之前</th><th>现在</th><th>来源</th></tr></thead>
   <tbody>
-    <tr><td>Recalled facts that were relevant (precision)</td><td class="mono">4%</td><td class="mono">45%</td><td>eval</td></tr>
-    <tr><td>Relevant facts that were found (recall)</td><td class="mono">28%</td><td class="mono">62%</td><td>eval</td></tr>
-    <tr><td>Memory tokens added per turn</td><td class="mono">262</td><td class="mono">41</td><td>eval</td></tr>
-    <tr><td>Correct skill choice</td><td class="mono">4 of 10</td><td class="mono">9 of 10</td><td>eval, small sample</td></tr>
-    <tr><td>False session resume detections</td><td class="mono">9 of 9</td><td class="mono">0</td><td>eval</td></tr>
-    <tr><td>Requests whose memory missed its time budget</td><td class="mono">10–16%</td><td class="mono">8%</td><td>A/B</td></tr>
-    <tr><td>Memory over its time budget, cold turns</td><td class="mono">30–42%</td><td class="mono">22–25%</td><td>A/B</td></tr>
-    <tr><td>Errors</td><td class="mono">0.06–0.86%</td><td class="mono">0%</td><td>A/B</td></tr>
+    <tr><td>召回事实中相关的比例（精确率）</td><td class="mono">4%</td><td class="mono">45%</td><td>eval</td></tr>
+    <tr><td>相关事实中被找到的比例（召回率）</td><td class="mono">28%</td><td class="mono">62%</td><td>eval</td></tr>
+    <tr><td>每轮新增的记忆 token</td><td class="mono">262</td><td class="mono">41</td><td>eval</td></tr>
+    <tr><td>技能选对比例</td><td class="mono">4 of 10</td><td class="mono">9 of 10</td><td>eval，小样本</td></tr>
+    <tr><td>误报的会话续接</td><td class="mono">9 of 9</td><td class="mono">0</td><td>eval</td></tr>
+    <tr><td>记忆超出时间预算的请求</td><td class="mono">10–16%</td><td class="mono">8%</td><td>A/B</td></tr>
+    <tr><td>记忆超出预算的比例，冷轮次</td><td class="mono">30–42%</td><td class="mono">22–25%</td><td>A/B</td></tr>
+    <tr><td>错误</td><td class="mono">0.06–0.86%</td><td class="mono">0%</td><td>A/B</td></tr>
   </tbody>
 </table></div>
-<p>A request whose memory misses its time budget still goes to the model on time, without the memory block. That is why the budget misses matter: each one is a turn where the agent did not get the facts it had.</p>
+<p>记忆超时的请求仍会按时发往模型，只是不带记忆块。这正是超时值得在意的原因：每一次超时，都是智能体没拿到本可以有的事实的一轮。</p>
 
-<h2 id="incidents">What went wrong during the rollout</h2>
+<h2 id="上线期间出了什么岔子">上线期间出了什么岔子</h2>
 <ol>
-  <li><strong>02:45 to 03:36 UTC, maintenance mode.</strong> Agents kept working, with requests passed straight to the model and Context Mode's features off. The cut-over script stopped early on a build status read that later proved wrong; the build itself had succeeded. The remaining steps ran at 08:50.</li>
-  <li><strong>08:33 to 11:04 UTC, Recall reads returned errors.</strong> Turns that use Recall waited as long as 15&nbsp;s. A wrapper called Durable Object RPC methods through <code>.apply</code>, and on an RPC stub that is itself a call to a remote method named <code>apply</code>. The fix is <code>Reflect.apply</code>, with a regression test. After the fix, 47 of 47 Recall reads succeeded, p50 9&nbsp;ms.</li>
-  <li><strong>From 11:00 UTC, store overload under very heavy use.</strong> At about 50 to 90 turns a minute on one tenant, its memory store reported "overloaded" on background writes. User requests still succeeded: 500 of 500. The cause is two scans in the store, the archive writer and the insights screen. We are working on a fix.</li>
-  <li><strong>Out-of-memory kills.</strong> 16 between 10:15 and 10:31 UTC, while Recall reads were stalling. None since the 11:04 fix.</li>
+  <li><strong>02:45 到 03:36 UTC，维护模式。</strong>智能体照常工作，请求直接送往模型，Context Mode 的功能全部关闭。切换脚本提前停在了一次构建状态读取上，那次读取后来被证明是错的；构建本身成功了。剩余步骤在 08:50 跑完。</li>
+  <li><strong>08:33 到 11:04 UTC，召回读取返回错误。</strong>用到召回的轮次最长等了 15&nbsp;秒。一个包装器通过 <code>.apply</code> 调用 Durable Object 的 RPC 方法，而在 RPC stub 上，这就是对名为 <code>apply</code> 的远程方法的调用。修复是改用 <code>Reflect.apply</code>，并补了回归测试。修复后，47 次召回读取全部成功，p50 9&nbsp;ms。</li>
+  <li><strong>从 11:00 UTC 起，极重度使用下的存储过载。</strong>当一个租户达到每分钟约 50 到 90 轮时，它的记忆存储在后台写入上报告 “overloaded”。用户请求仍然全部成功：500 次里 500 次。原因是存储里的两处扫描：归档写入器和洞察页面。我们正在修。</li>
+  <li><strong>内存耗尽杀进程。</strong>10:15 到 10:31 UTC 之间发生 16 次，正值召回读取卡住。11:04 的修复之后一次也没有。</li>
 </ol>
-<p>The Recall bug, simplified:</p>
+<p>召回 bug 的简化版：</p>
 <pre><code>// Before: on an RPC stub, .apply is looked up as a remote method named "apply"
 return method.apply(stub, args);
 
 // Now: call the method itself
 return Reflect.apply(method, stub, args);</code></pre>
 
-<h2 id="cleanup">Cleanup</h2>
+<h2 id="清理">清理</h2>
 <ul>
-  <li>Removed 20 Workers we no longer need (the proving ground, staging and old experiments) and 13 KV namespaces.</li>
-  <li>The proving ground's configs are now generated on deploy, not committed.</li>
+  <li>删掉了 20 个不再需要的 Workers（试验场、预发环境和旧实验）和 13 个 KV 命名空间。</li>
+  <li>试验场的配置现在在部署时生成，不再提交进仓库。</li>
 </ul>
 
-<h2 id="next">Next</h2>
-<p>A fix for the two store scans behind the overload, and production numbers for the rows marked A/B and eval. Live uptime for every component is on the <a href="https://status.contextmode.ai">status page</a>.</p>
-<p>What the rebuild taught us about Workers and Durable Objects: <a href="/docs-cn/context-mode/blog/durable-objects-in-production">Durable Objects in production: 14 lessons from Slipstream</a>.</p>
-<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="slipstream">Get started free</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">All posts</a></div>
+<h2 id="接下来">接下来</h2>
+<p>修复造成过载的那两处存储扫描，并给标着 A/B 和 eval 的行补上生产数字。每个组件的实时在线率见<a href="https://status.contextmode.ai">状态页</a>。</p>
+<p>这次重建教给我们的 Workers 和 Durable Objects 经验：<a href="/docs-cn/context-mode/blog/durable-objects-in-production">生产环境的 Durable Objects：Slipstream 带来的 14 条教训</a>。</p>
+<div class="blog-end"><a class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="blog-end" data-slug="slipstream">免费开始</a><a class="btn btn-ghost" href="/docs-cn/context-mode/blog" data-cta-link="blog-all-posts" data-install="blog-all-posts">全部文章</a></div>
 </article></main>
 <footer>
   <div class="wrap x-foot-grid">
