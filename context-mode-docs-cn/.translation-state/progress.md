@@ -25,7 +25,7 @@
 | B5 | solutions（索引 + 13 子页） | 14 | ✅ | （下批回填） |
 | B6 | use-cases（索引 + 18 子页） | 19 | ✅ | （下批回填） |
 | B7 | blog（索引 + 28 篇） | 29 | ✅ | （本提交） |
-| C | 阶段 B 验证 + 阶段 C 五处同步 + 收官 | — | 🔄 终检发现 16 个附属页漏译（evidence×11 + benchmarks 附属×5，下载 run3 补抓未入批），补漏批次进行中 | — |
+| C | 阶段 B 验证 + 阶段 C 五处同步 + 收官 | — | 🔄 补漏完成（evidence 9 页 + benchmarks 附属 5 页实际页数，本提交）；五处同步进行中 | （本提交） |
 
 ## 已译文件清单
 
@@ -48,4 +48,4 @@ HTML 镜像无 md 锚点重算问题；站内 `#锚点` 为页面内 id 引用�
 
 ## 下一步
 
-B1.5（try.js 运行时文案）+ B2 继续逐批翻译 `<main>` + head meta（GLOSSARY 注入，≤2 并发，每批残留扫描 + commit + push + 回帖）。
+阶段 B 终检通过（残留 34 条全为红线保留、LINKS-OK、CJK 全覆盖、伺服冒烟 200）→ 阶段 C 五处同步 → merge master → STATUS=done `<main>` + head meta（GLOSSARY 注入，≤2 并发，每批残留扫描 + commit + push + 回帖）。
