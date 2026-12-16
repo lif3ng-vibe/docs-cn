@@ -4,12 +4,24 @@ import type {
   LlmsEndpointAsset,
   MarkdownEndpointAsset,
 } from "./_internal/agent-endpoint-assets.js";
-import { withBase } from "./_internal/url.js";
+import { loadAgentEndpointManifest } from "./_internal/agent-endpoint-manifest.js";
+import { entityTagOf, notModified } from "./_internal/conditional-request.js";
+import { readStagedAsset } from "./_internal/staged-asset-reader.js";
 import {
   findOwnMarkdownRoute,
   higherMarkdownRouteOwner,
   routeParams,
 } from "./_internal/markdown-routes.js";
+import type { RenderedMarkdownPage } from "./_internal/api/markdown-record.js";
+
+// The renderers load on demand: a route that serves baked files never pays
+// for the API emitter, the parser or the document builders.
+const renderedMarkdownPath = (page: RenderedMarkdownPage) => {
+  const route = page.url.split("?")[0]!.replace(/\/+$/u, "");
+  return route === "" ? "/index.md" : `${route}/index.md`;
+};
+const renderMarkdownPayload = async (page: RenderedMarkdownPage, request?: Request) =>
+  (await import("./_internal/api/markdown-record.js")).renderMarkdownPayload(page, request);
 export type MarkdownEndpointSurface = "markdown" | "source";
 
 export interface MarkdownEndpointReference {
@@ -27,7 +39,7 @@ export interface MarkdownEndpointPayload extends MarkdownEndpointReference {
 
 export type LlmsEndpointReference =
   | { scope: "site"; surface: "index" | "full" }
-  | { scope: "section"; surface: "index"; section: string };
+  | { scope: "section"; surface: "index" | "full"; section: string };
 
 export type LlmsEndpointPayload = LlmsEndpointReference & {
   digest: string;
@@ -35,44 +47,31 @@ export type LlmsEndpointPayload = LlmsEndpointReference & {
   body: string;
 };
 
-let agentEndpointAssetsModule: Promise<
-  typeof import("virtual:nimbus/agent-endpoint-assets")
-> | null = null;
-let agentEndpointAssetLoaderModule: Promise<
-  typeof import("virtual:nimbus/agent-endpoint-asset-loader")
-> | null = null;
+/** Options every route factory takes. */
+export interface AgentRouteOptions {
+  /**
+   * Changes the text the route sends: called with the document Nimbus would
+   * send and the request's `APIContext`, on request and at build. The `ETag`
+   * is over the text returned, so a client revalidates against the bytes it
+   * holds. Wrapping `GET` to change the body instead keeps Nimbus's tag over
+   * its own bytes and answers `304` before the wrapper runs.
+   */
+  body?: (text: string, context: APIContext) => string | Promise<string>;
+}
+
 let markdownByIdentity:
   | Map<string, MarkdownEndpointAsset>
   | undefined;
 let markdownByRoute: Map<string, MarkdownEndpointAsset> | undefined;
 let markdownByUrl: Map<string, MarkdownEndpointAsset> | undefined;
+// API pages whose Markdown renders on request, by identity, route and URL.
+let renderedByIdentity: Map<string, RenderedMarkdownPage> | undefined;
+let renderedByRoute: Map<string, RenderedMarkdownPage> | undefined;
+let renderedByUrl: Map<string, RenderedMarkdownPage> | undefined;
 let llmsByIdentity: Map<string, LlmsEndpointAsset> | undefined;
 
 interface AgentEndpointContext {
   request?: Request;
-}
-
-function agentEndpointAssetResponseError(url: URL, status: number): Error {
-  if (status === 404) {
-    return new Error(
-      `nimbus-docs: agent-endpoint asset not found at ${url.href}; verify client assets were deployed.`,
-    );
-  }
-  return new Error(
-    `nimbus-docs: agent-endpoint asset at ${url.href} returned ${status}.`,
-  );
-}
-
-function loadAgentEndpointAssets() {
-  agentEndpointAssetsModule ??= import("virtual:nimbus/agent-endpoint-assets");
-  return agentEndpointAssetsModule;
-}
-
-function loadAgentEndpointAssetLoader() {
-  agentEndpointAssetLoaderModule ??= import(
-    "virtual:nimbus/agent-endpoint-asset-loader"
-  );
-  return agentEndpointAssetLoaderModule;
 }
 
 function markdownIdentity(reference: MarkdownEndpointReference): string {
@@ -97,57 +96,62 @@ async function readAssetBody(
   assetPath: string,
   context: AgentEndpointContext,
 ): Promise<string> {
-  const assets = await loadAgentEndpointAssets();
-  const publicPath = withBase(
-    `/_nimbus/agent-endpoint-assets/${assetPath}`,
-    assets.base,
-  );
-  const request = context.request;
-  if (request) {
-    const assetUrl = new URL(publicPath, request.url);
-    const { fetchAgentEndpointAsset } = await loadAgentEndpointAssetLoader();
-    const response = await fetchAgentEndpointAsset(publicPath, request);
-    if (response) {
-      if (!response.ok) {
-        throw agentEndpointAssetResponseError(assetUrl, response.status);
-      }
-      return response.text();
-    }
-  }
-  try {
-    const [{ readFile }, path] = await Promise.all([
-      import("node:fs/promises"),
-      import("node:path"),
-    ]);
-    return await readFile(
-      path.join(
-        assets.projectRoot,
-        ".astro",
-        "nimbus",
-        "agent-endpoint-assets",
-        assetPath,
-      ),
-      "utf8",
-    );
-  } catch (error) {
-    if (!request) throw error;
-  }
-  const assetUrl = new URL(publicPath, request.url);
-  const response = await fetch(assetUrl);
-  if (!response.ok) {
-    throw agentEndpointAssetResponseError(assetUrl, response.status);
-  }
-  return response.text();
+  return readStagedAsset(`_nimbus/agent-endpoint-assets/${assetPath}`, context);
 }
 
-async function markdownIndexes() {
-  const { markdownAssets } = await loadAgentEndpointAssets();
+async function selectedApiOutputIsDefault(
+  collection: string,
+  request?: Request,
+): Promise<boolean> {
+  if (!request) return true;
+  const url = new URL(request.url);
+  if (!url.search) return true;
+  const params = url.searchParams;
+  const { loadNimbusConfig } = await import("./_internal/runtime-config.js");
+  const { apiQueryRouting, selectApiVersion } =
+    await import("./_internal/api/resolve-versions.js");
+  // Path-versioned and unversioned APIs have no query version to select.
+  const routing = apiQueryRouting((await loadNimbusConfig()).api, collection);
+  return (
+    !routing || selectApiVersion(params, routing) === routing.defaultVersion
+  );
+}
+
+/** The API collection a section (`reference/api/users`) belongs to, if any. */
+async function sectionApiCollection(section: string): Promise<string | undefined> {
+  const [{ loadMountContext, loadNimbusConfig }, { collectionContaining }] = await Promise.all([
+    import("./_internal/runtime-config.js"),
+    import("./_internal/collection-mount.js"),
+  ]);
+  const [config, context] = await Promise.all([loadNimbusConfig(), loadMountContext()]);
+  return collectionContaining((config.api ?? []).map((entry) => entry.collection), `/${section}`, context);
+}
+
+async function markdownIndexes(request?: Request) {
+  const { markdownAssets, rendered = [] } = await loadAgentEndpointManifest(request);
+  if (!renderedByIdentity || !renderedByRoute || !renderedByUrl) {
+    renderedByIdentity = new Map();
+    renderedByRoute = new Map();
+    renderedByUrl = new Map();
+    for (const page of rendered) {
+      const reference = { collection: page.collection, id: page.id, surface: "markdown" as const };
+      renderedByIdentity.set(markdownIdentity(reference), page);
+      if (!page.published || page.historical) continue;
+      renderedByUrl.set(renderedMarkdownPath(page), page);
+      renderedByRoute.set(
+        markdownRouteIdentity({ collection: page.collection, surface: "markdown", slug: entryRouteKey(page.id) }),
+        page,
+      );
+    }
+  }
   if (!markdownByIdentity || !markdownByRoute || !markdownByUrl) {
     markdownByIdentity = new Map();
     markdownByRoute = new Map();
     markdownByUrl = new Map();
     for (const asset of markdownAssets) {
       markdownByIdentity.set(markdownIdentity(asset), asset);
+      // A body kept only for the MCP server has no URL to serve.
+      if (asset.published === false) continue;
       markdownByUrl.set(asset.url, asset);
       markdownByRoute.set(
         markdownRouteIdentity({
@@ -159,11 +163,19 @@ async function markdownIndexes() {
       );
     }
   }
-  return { markdownAssets, markdownByIdentity, markdownByRoute, markdownByUrl };
+  return {
+    markdownAssets,
+    markdownByIdentity,
+    markdownByRoute,
+    markdownByUrl,
+    renderedByIdentity,
+    renderedByRoute,
+    renderedByUrl,
+  };
 }
 
-async function llmsIndex() {
-  const { llmsAssets } = await loadAgentEndpointAssets();
+async function llmsIndex(request?: Request) {
+  const { llmsAssets } = await loadAgentEndpointManifest(request);
   if (!llmsByIdentity) {
     llmsByIdentity = new Map(
       llmsAssets.map((asset) => [llmsIdentity(asset), asset]),
@@ -189,12 +201,13 @@ export async function getMarkdownStaticPaths(options: {
     cacheKey: string;
   }>
 > {
-  const { markdownAssets } = await markdownIndexes();
-  return markdownAssets
+  const { markdownAssets, renderedByIdentity } = await markdownIndexes();
+  const paths = markdownAssets
     .filter(
       (asset) =>
         asset.collection === options.collection &&
-        asset.surface === options.surface,
+        asset.surface === options.surface &&
+        asset.published !== false,
     )
     .map((asset) => ({
       params: { slug: entryRouteKey(asset.id) || undefined },
@@ -207,7 +220,22 @@ export async function getMarkdownStaticPaths(options: {
       },
       cacheKey: asset.digest,
     }));
+  // A request-rendered API page has no asset; a prerendered route of the
+  // site's own renders it at build.
+  if (options.surface === "markdown") {
+    for (const page of renderedByIdentity.values()) {
+      if (page.collection !== options.collection || !page.published) continue;
+      paths.push({
+        params: { slug: entryRouteKey(page.id) || undefined },
+        props: { reference: { collection: page.collection, id: page.id, surface: "markdown" } },
+        cacheKey: renderedCacheKey(page),
+      });
+    }
+  }
+  return paths;
 }
+
+const renderedCacheKey = (page: RenderedMarkdownPage) => `rendered\0${page.collection}\0${page.id}`;
 
 export async function getMarkdownPayload(options: {
   collection: string;
@@ -216,12 +244,25 @@ export async function getMarkdownPayload(options: {
   reference?: MarkdownEndpointReference;
   context?: AgentEndpointContext;
 }): Promise<MarkdownEndpointPayload | null> {
-  const indexes = await markdownIndexes();
+  if (
+    !(await selectedApiOutputIsDefault(
+      options.reference?.collection ?? options.collection,
+      options.context?.request,
+    ))
+  )
+    return null;
+  const indexes = await markdownIndexes(options.context?.request);
   const asset = options.reference
     ? indexes.markdownByIdentity.get(markdownIdentity(options.reference))
     : indexes.markdownByRoute.get(markdownRouteIdentity(options));
-  if (!asset) return null;
-  return markdownPayload(asset, options.context ?? {});
+  if (asset) return markdownPayload(asset, options.context ?? {});
+  if (options.surface !== "markdown") return null;
+  // A request-rendered API page: made now, through the bake's serialization.
+  const rendered = options.reference
+    ? indexes.renderedByIdentity.get(markdownIdentity(options.reference))
+    : indexes.renderedByRoute.get(markdownRouteIdentity(options));
+  if (!rendered || (!rendered.published && !options.reference)) return null;
+  return renderMarkdownPayload(rendered, options.context?.request);
 }
 
 async function markdownPayload(
@@ -233,7 +274,7 @@ async function markdownPayload(
     collection: asset.collection,
     id: asset.id,
     surface: asset.surface,
-    digest: asset.digest,
+    digest: `sha256:${asset.hash}`,
     mediaType: asset.mediaType,
     body,
     content: body.slice(asset.contentStart, asset.contentEnd),
@@ -252,18 +293,36 @@ export interface MarkdownRoute {
 
 /**
  * The response every route factory returns: the payload, a plain 404 when
- * there is none, and on request a detail-free 500 when loading fails. A
- * prerendered route rethrows so the build fails instead.
+ * there is none, `304` on request when the client already holds these
+ * bytes, and on request a detail-free 500 when loading fails. A prerendered
+ * route rethrows so the build fails instead.
  */
 async function endpointResponse(
   context: APIContext,
-  load: () => Promise<{ body: string; mediaType: string } | null>,
+  load: () => Promise<{ body: string; mediaType: string; digest?: string; standIn?: true } | Response | null>,
+  options?: AgentRouteOptions,
 ): Promise<Response> {
   try {
     const payload = await load();
     if (!payload) return new Response("Not found", { status: 404 });
-    return new Response(payload.body, {
-      headers: { "Content-Type": payload.mediaType },
+    // Another route's document, answered as that route emitted it.
+    if (payload instanceof Response) return payload;
+    // The document's own fingerprint, so a cache or client revalidates by
+    // bytes, baked or rendered. A site's `body` changes the bytes, so the tag
+    // is taken over what it returns; a stand-in for another route's document
+    // is not this route's text and keeps its own.
+    let body = payload.body;
+    let etag = payload.digest ? `"${payload.digest}"` : undefined;
+    if (options?.body && !payload.standIn) {
+      body = await options.body(body, context);
+      etag = await entityTagOf(body);
+    }
+    if (etag && !context.isPrerendered) {
+      const unchanged = notModified(context.request, etag);
+      if (unchanged) return unchanged;
+    }
+    return new Response(body, {
+      headers: { "Content-Type": payload.mediaType, ...(etag ? { ETag: etag } : {}) },
     });
   } catch (error) {
     if (context.isPrerendered) throw error;
@@ -286,16 +345,16 @@ function requestAssetUrl(url: URL, base: string): string | undefined {
   }
 }
 
-function createMarkdownRoute(surface: MarkdownEndpointSurface): MarkdownRoute {
+function createMarkdownRoute(surface: MarkdownEndpointSurface, options?: AgentRouteOptions): MarkdownRoute {
   return {
     async getStaticPaths({ routePattern }) {
-      const [{ markdownAssets }, { routes }] = await Promise.all([
+      const [{ markdownAssets, renderedByUrl }, { routes }] = await Promise.all([
         markdownIndexes(),
         import("virtual:nimbus/markdown-routes"),
       ]);
       const index = findOwnMarkdownRoute(routes, routePattern, surface);
       const own = routes[index]!;
-      return markdownAssets.flatMap((asset) => {
+      const paths = markdownAssets.flatMap((asset) => {
         if (asset.surface !== surface) return [];
         const params = routeParams(own, asset.url);
         if (!params || higherMarkdownRouteOwner(routes, index, asset.url)) {
@@ -306,12 +365,27 @@ function createMarkdownRoute(surface: MarkdownEndpointSurface): MarkdownRoute {
           id: asset.id,
           surface: asset.surface,
         };
-        return [{ params, props: { reference }, cacheKey: asset.digest }];
+        return [{ params, props: { reference }, ...cacheKey(asset.digest, options) }];
       });
+      // Request-rendered API pages this route owns while it is prerendered
+      // (a mixed site, or a route of the site's own): rendered at build.
+      if (surface === "markdown") {
+        for (const [url, page] of renderedByUrl) {
+          const params = routeParams(own, url);
+          if (!params || higherMarkdownRouteOwner(routes, index, url)) continue;
+          paths.push({
+            params,
+            props: { reference: { collection: page.collection, id: page.id, surface: "markdown" } },
+            ...cacheKey(renderedCacheKey(page), options),
+          });
+        }
+      }
+      return paths;
     },
     GET: (context) =>
       endpointResponse(context, async () => {
-        const indexes = await markdownIndexes();
+        const indexes = await markdownIndexes(context.request);
+        const { base: manifestBase } = await loadAgentEndpointManifest(context.request);
         const reference = (
           context.props as { reference?: MarkdownEndpointReference }
         ).reference;
@@ -319,14 +393,83 @@ function createMarkdownRoute(surface: MarkdownEndpointSurface): MarkdownRoute {
         if (reference) {
           asset = indexes.markdownByIdentity.get(markdownIdentity(reference));
         } else {
-          const { base } = await loadAgentEndpointAssets();
-          const url = requestAssetUrl(context.url, base);
+          const url = requestAssetUrl(context.url, manifestBase);
           asset = url ? indexes.markdownByUrl.get(url) : undefined;
         }
+        if (!asset && surface === "markdown") {
+          // A request-rendered API page: made now, through the bake's serialization.
+          const rendered = reference
+            ? indexes.renderedByIdentity.get(markdownIdentity(reference))
+            : (() => {
+                const url = requestAssetUrl(context.url, manifestBase);
+                return url ? indexes.renderedByUrl.get(url) : undefined;
+              })();
+          if (rendered) {
+            if (!(await selectedApiOutputIsDefault(rendered.collection, context.request))) return null;
+            return renderMarkdownPayload(rendered, context.request);
+          }
+        }
+        if (!asset && surface === "markdown" && !reference) {
+          // Homepage Markdown without a root content entry, on a
+          // request-rendered root route: no asset exists at /index.md and a
+          // prebuilt /llms.txt can't be reached by rewrite, so the factory
+          // serves the site llms index itself.
+          const { base } = await loadAgentEndpointManifest(context.request);
+          if (requestAssetUrl(context.url, base) === "/index.md") {
+            // The index as its route emitted it, where the host keeps the
+            // baked file (a site's `body` on that route included); the
+            // index's own payload otherwise.
+            const emitted = await emittedLlmsIndex(context, base);
+            if (emitted) return emitted;
+            const fallback = await getLlmsPayload(
+              { scope: "site", surface: "index" },
+              { request: context.request },
+            );
+            if (fallback) {
+              return {
+                body: fallback.body,
+                mediaType: "text/markdown; charset=utf-8",
+                digest: fallback.digest,
+                standIn: true,
+              };
+            }
+          }
+        }
         if (!asset || asset.surface !== surface) return null;
+        if (
+          !(await selectedApiOutputIsDefault(asset.collection, context.request))
+        )
+          return null;
         return markdownPayload(asset, { request: context.request });
-      }),
+      }, options),
   };
+}
+
+/**
+ * The baked `/llms.txt` from the host's assets, as Markdown, or `null` where
+ * the host keeps no such file (no binding, or a 404). A failure to read one
+ * it keeps is thrown, so the route answers 500 rather than another text.
+ */
+async function emittedLlmsIndex(context: APIContext, base: string): Promise<Response | null> {
+  const { fetchAgentEndpointAsset } = await import("virtual:nimbus/agent-endpoint-asset-loader");
+  const prefix = base.replace(/\/+$/u, "");
+  const asset = await fetchAgentEndpointAsset(`${prefix}/llms.txt`, context.request);
+  if (!asset || asset.status === 404) return null;
+  if (asset.status === 304) return asset;
+  if (asset.status !== 200) throw new Error(`nimbus-docs: reading the baked llms.txt answered ${asset.status}.`);
+  const headers = new Headers(asset.headers);
+  headers.set("Content-Type", "text/markdown; charset=utf-8");
+  for (const name of ["Content-Length", "Content-Encoding"]) headers.delete(name);
+  return new Response(context.request.method === "HEAD" ? null : asset.body, { status: 200, headers });
+}
+
+/**
+ * The incremental build reuses a page whose cache key and modules are
+ * unchanged. A `body` may read something outside both, so with one every
+ * document renders again.
+ */
+function cacheKey(key: string, options: AgentRouteOptions | undefined): { cacheKey?: string } {
+  return options?.body ? {} : { cacheKey: key };
 }
 
 /**
@@ -346,8 +489,8 @@ function createMarkdownRoute(surface: MarkdownEndpointSurface): MarkdownRoute {
  * `src/pages/changelog/[...slug]/index.md.ts` takes over the changelog. The
  * file must stay prerendered; Nimbus fails the build otherwise.
  */
-export function markdownRoute(): MarkdownRoute {
-  return createMarkdownRoute("markdown");
+export function markdownRoute(options?: AgentRouteOptions): MarkdownRoute {
+  return createMarkdownRoute("markdown", options);
 }
 
 /**
@@ -355,33 +498,73 @@ export function markdownRoute(): MarkdownRoute {
  * collection with an authored body. API pages have no source and get no
  * `.mdx`. Same rules as {@link markdownRoute}.
  */
-export function markdownSourceRoute(): MarkdownRoute {
-  return createMarkdownRoute("source");
+export function markdownSourceRoute(options?: AgentRouteOptions): MarkdownRoute {
+  return createMarkdownRoute("source", options);
 }
 
 export async function getLlmsPayload(
   reference: LlmsEndpointReference,
   context: AgentEndpointContext = {},
 ): Promise<LlmsEndpointPayload | null> {
-  const { llmsByIdentity } = await llmsIndex();
+  // An index is the default version's; another version's query selects
+  // nothing. A full-document part reads the version its query or path
+  // selects itself.
+  if (
+    reference.scope === "section" &&
+    reference.surface === "index" &&
+    context.request &&
+    new URL(context.request.url).search
+  ) {
+    const api = await sectionApiCollection(reference.section);
+    if (api && !(await selectedApiOutputIsDefault(api, context.request))) return null;
+  }
+  const { llmsByIdentity } = await llmsIndex(context.request);
   const asset = llmsByIdentity.get(llmsIdentity(reference));
-  if (!asset) return null;
+  if (!asset) {
+    // A document whose route renders on request: made now from the page list.
+    const manifest = await loadAgentEndpointManifest(context.request);
+    const { renderLlmsDocument, rendersOnRequest } = await import("./_internal/llms-on-request.js");
+    if (!rendersOnRequest(manifest, reference)) return null;
+    const rendered = await renderLlmsDocument(manifest, reference, context.request);
+    return rendered ? { ...reference, ...rendered } : null;
+  }
+  // A baked full document is the default version's too.
+  if (reference.scope === "section" && reference.surface === "full" && context.request && new URL(context.request.url).search) {
+    const api = await sectionApiCollection(reference.section);
+    if (api && !(await selectedApiOutputIsDefault(api, context.request))) return null;
+  }
   return {
     ...reference,
-    digest: asset.digest,
+    digest: `sha256:${asset.hash}`,
     mediaType: asset.mediaType,
     body: await readAssetBody(asset.path, context),
   };
 }
 
-export async function getLlmsStaticPaths(): Promise<
+export async function getLlmsStaticPaths(context?: {
+  routePattern?: string;
+}): Promise<
   Array<{
     params: { section: string };
     props: { reference: LlmsEndpointReference };
     cacheKey: string;
   }>
 > {
-  const { llmsAssets } = await llmsIndex();
+  const [{ llmsAssets }, { routes }] = await Promise.all([
+    llmsIndex(),
+    import("virtual:nimbus/markdown-routes"),
+  ]);
+  // Skip sections a more specific llms.txt route owns: a mounted collection
+  // following its own rendering mode gets its own `/<mount>/llms.txt` route,
+  // and this shared route must not also prerender that URL.
+  let ownIndex = -1;
+  if (context?.routePattern) {
+    try {
+      ownIndex = findOwnMarkdownRoute(routes, context.routePattern, "llms");
+    } catch {
+      ownIndex = -1;
+    }
+  }
   return llmsAssets
     .filter(
       (
@@ -390,6 +573,15 @@ export async function getLlmsStaticPaths(): Promise<
         LlmsEndpointAsset,
         { scope: "section" }
       > => asset.scope === "section" && asset.surface === "index",
+    )
+    .filter(
+      (asset) =>
+        ownIndex < 0 ||
+        !higherMarkdownRouteOwner(
+          routes,
+          ownIndex,
+          `/${asset.section}/llms.txt`,
+        ),
     )
     .map((asset) => ({
       params: { section: asset.section },
@@ -409,17 +601,23 @@ export interface LlmsRoute {
   GET: APIRoute;
 }
 
-/** The `{ getStaticPaths, GET }` behind `src/pages/[section]/llms.txt.ts`. */
+/** The `{ getStaticPaths, GET }` behind `src/pages/[...section]/llms.txt.ts`. */
 export interface LlmsSectionRoute {
   getStaticPaths: GetStaticPaths;
   GET: APIRoute;
 }
 
-function createLlmsRoute(surface: "index" | "full"): LlmsRoute {
+function createLlmsRoute(surface: "index" | "full", options?: AgentRouteOptions): LlmsRoute {
   return {
     GET: (context) =>
-      endpointResponse(context, () =>
-        getLlmsPayload({ scope: "site", surface }, { request: context.request }),
+      endpointResponse(
+        context,
+        () =>
+          getLlmsPayload(
+            { scope: "site", surface },
+            { request: context.request },
+          ),
+        options,
       ),
   };
 }
@@ -436,35 +634,42 @@ function createLlmsRoute(surface: "index" | "full"): LlmsRoute {
  * ```
  *
  * `GET` returns 404 when the index is missing and, on request, a 500 without
- * details when its asset can't be read. Wrap `GET` to customize the response.
+ * details when its asset can't be read. Add headers by wrapping `GET`; change
+ * the text with `body`.
  */
-export function llmsRoute(): LlmsRoute {
-  return createLlmsRoute("index");
+export function llmsRoute(options?: AgentRouteOptions): LlmsRoute {
+  return createLlmsRoute("index", options);
 }
 
 /** The site's `/llms-full.txt`. Same rules as {@link llmsRoute}. */
-export function llmsFullRoute(): LlmsRoute {
-  return createLlmsRoute("full");
+export function llmsFullRoute(options?: AgentRouteOptions): LlmsRoute {
+  return createLlmsRoute("full", options);
 }
 
 /**
  * Every per-section `/<section>/llms.txt` index, one path per section:
  *
  * ```ts
- * // src/pages/[section]/llms.txt.ts
+ * // src/pages/[...section]/llms.txt.ts
  * import { llmsSectionRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
  *
  * export const prerender = true;
  * export const { GET, getStaticPaths } = llmsSectionRoute();
  * ```
  *
- * The route's parameter must be named `section`. On request, `GET` reads it
- * from `params.section` and returns 404 for an unknown section. Same error
- * rules as {@link llmsRoute}.
+ * The route's parameter must be named `section`. In a `[...section]` folder,
+ * each sub-folder with pages gets its own index (`/reference/functions/llms.txt`)
+ * and its parent links to it; in a `[section]` folder, one index per top-level
+ * section lists every page under it. An API operation is listed in its resource's or
+ * tag's index, as in the sidebar; docs folders are sections as before. On request, `GET` reads the section from
+ * `params.section` and returns 404 for an unknown section. Same error rules as
+ * {@link llmsRoute}.
  */
-export function llmsSectionRoute(): LlmsSectionRoute {
+export function llmsSectionRoute(options?: AgentRouteOptions): LlmsSectionRoute {
   return {
-    getStaticPaths: getLlmsStaticPaths,
+    getStaticPaths: options?.body
+      ? async (context) => (await getLlmsStaticPaths(context)).map(({ cacheKey: _, ...rest }) => rest)
+      : getLlmsStaticPaths,
     GET: (context) =>
       endpointResponse(context, async () => {
         const reference =
@@ -478,6 +683,6 @@ export function llmsSectionRoute(): LlmsSectionRoute {
             : undefined);
         if (!reference) return null;
         return getLlmsPayload(reference, { request: context.request });
-      }),
+      }, options),
   };
 }

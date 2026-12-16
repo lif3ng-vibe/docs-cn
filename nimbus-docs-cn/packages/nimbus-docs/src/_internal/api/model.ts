@@ -11,6 +11,8 @@
  * does not populate them.
  */
 
+import type { RequestPlan, TryItSource } from "../try-it/plan.js";
+
 /**
  * Identity in the docs. Opaque to the spine, minted by the front-end. The
  * dotted display form (`create.amount`) is the key; the JSON Pointer into the
@@ -24,6 +26,7 @@ export type NodeKind =
   | "operation"
   | "parameter"
   | "field"
+  | "variant"
   | "schema"
   | "response"
   | "requestBody"
@@ -79,6 +82,7 @@ export type Facts =
   | OperationFacts
   | ParameterFacts
   | FieldFacts
+  | VariantFacts
   | SchemaFacts
   | ResponseFacts
   | RequestBodyFacts
@@ -106,13 +110,19 @@ export interface SecuritySchemeFacts {
   /** http scheme, e.g. `bearer` / `basic`. */
   scheme?: string;
   bearerFormat?: string;
+  displayName?: string;
+  description?: string;
 }
 
 export interface SectionFacts {
   kind: "section";
   /** Tag summary (OAS 3.2 parent/kind hierarchy). */
   name: string;
+  /** Reader-facing label from the tag's `x-displayName`, when it differs from `name`. */
+  displayName?: string;
   description?: string;
+  /** Its position in `x-tagGroups`, when it names a tag group. */
+  group?: number;
 }
 
 export interface AuthRequirement {
@@ -140,6 +150,8 @@ export interface OperationFacts {
    * a discriminated body. Without it the union collapses to an empty body.
    */
   bodyUnion?: UnionShape;
+  /** The primary request body's type, when it isn't an object. */
+  bodyScalar?: ScalarShape;
   /** The primary request body's media type, when the operation has a body — so
    *  the renderer labels it correctly instead of assuming JSON. */
   bodyMediaType?: string;
@@ -164,12 +176,19 @@ export interface OperationFacts {
   server?: string;
   /** e.g. `{ method, path }` — rendered by components, never keyed on. */
   protocol: Record<string, unknown>;
+  /** The configured `x-*` fields the operation declares, values unchanged. */
+  extensions?: Record<string, unknown>;
+  /** Try it's request plan, when the API has try-it on, and the file it's staged as. Never put on the page. */
+  tryIt?: { plan: RequestPlan; file: string };
 }
 
 export type ParameterLocation = "path" | "query" | "header" | "cookie";
 
 export interface FieldFacts {
   kind: "field";
+  /** The property or parameter name, set only when it contains a dot: the
+   *  coordinate's last segment is the name otherwise (`name.exact`, not `exact`). */
+  name?: string;
   type: string;
   required: boolean;
   description?: string;
@@ -191,16 +210,29 @@ export interface FieldFacts {
    * page. Absent for a scalar-valued map (`map<string>`) or a free-form object.
    */
   typeRef?: VariantRef;
+  /** `typeRef` names the whole field: a `$ref` to a named array schema. */
+  namedArray?: boolean;
+  /** The configured `x-*` fields the field declares, values unchanged. */
+  extensions?: Record<string, unknown>;
 }
 
 /**
  * One branch of a union. `coordinate` is set when the branch resolves to a
- * named component schema (so a consumer can link to its page); an anonymous
- * inline branch carries only its `label` (a type name), never a link.
+ * named component schema (so a consumer can link to its page) or to an inline
+ * branch minted in place as a `variant` node (`<base>.<1-based position>`); an
+ * inline scalar branch carries only its `label` (a type name).
  */
 export interface VariantRef {
+  /** The component schema's key for a named branch; a type label for an inline one. */
   label: string;
+  /** The component schema's key, present only for a named branch. */
+  name?: string;
+  /** The branch's `title` (a component's, or an inline branch's own). */
+  title?: string;
   coordinate?: Coordinate;
+  /** An inline scalar branch's literals and description. */
+  enum?: unknown[];
+  description?: string;
 }
 
 export interface UnionShape {
@@ -215,6 +247,12 @@ export interface UnionShape {
 export interface DiscriminatorMapEntry {
   value: string;
   variant: VariantRef;
+}
+
+/** An inline union branch with structure of its own — properties or a nested
+ *  union — minted where it is declared so the branch can open in place. */
+export interface VariantFacts extends Omit<FieldFacts, "kind"> {
+  kind: "variant";
 }
 
 export interface ParameterFacts extends Omit<FieldFacts, "kind"> {
@@ -282,6 +320,8 @@ export interface ResponseFacts {
    * union response renders its variants instead of an empty body section.
    */
   union?: UnionShape;
+  /** A body that isn't an object (`text/plain`, a binary file): its type. */
+  scalar?: ScalarShape;
   /** The primary media type, when the response declares content. Chosen by the
    *  same precedence as the request body's (`orderedMediaEntries`). */
   mediaType?: string;
@@ -298,6 +338,8 @@ export interface RequestBodyFacts {
   mediaType: string;
   example?: DerivedExample;
   union?: UnionShape;
+  /** A body that isn't an object (`text/plain`, a binary file): its type. */
+  scalar?: ScalarShape;
 }
 
 /**
@@ -311,6 +353,8 @@ export interface ResponseMediaFacts {
   mediaType: string;
   example?: DerivedExample;
   union?: UnionShape;
+  /** A body that isn't an object (`text/plain`, a binary file): its type. */
+  scalar?: ScalarShape;
 }
 
 export interface ErrorCodeFacts {
@@ -343,7 +387,10 @@ export interface NamedRequestExample extends DerivedExample {
 }
 
 export interface CodeSample {
-  /** `curl`, `typescript`, `python`, … */
+  /** Unique within the operation: the language for its first sample, then
+   *  `<lang>-2`, `<lang>-3`, … for further samples in the same language. */
+  id: string;
+  /** `curl`, `typescript`, `python`, …: the syntax, not the sample's identity. */
   lang: string;
   label: string;
   source: string;
@@ -359,7 +406,7 @@ export interface CodeSample {
  * The IR root stays a pure leaf (no imports), so the seam projects through the
  * view type rather than re-exporting this one — keep the two literals in sync.
  */
-export type RouteProvenance = "override" | "derived" | "fallback";
+export type RouteProvenance = "override" | "extension" | "derived" | "fallback";
 
 /** Which nodes are pages, and their slugs. */
 export interface PageGraph {
@@ -399,6 +446,15 @@ export interface DocsModel {
    * shared coordinate.
    */
   mountPath?: string;
+  /**
+   * Public URL base when it differs from `mountPath` (query-mode versions
+   * share the version-free family base while their stores stay versioned).
+   */
+  urlBasePath?: string;
+  /** Query string every same-version page link carries (query mode, non-default). */
+  urlQuery?: string;
+  /** Try it, when on: how this API's requests may travel. */
+  tryIt?: TryItSource;
   nodes: Map<Coordinate, Node>;
   pages: PageGraph;
   nav: NavTree;

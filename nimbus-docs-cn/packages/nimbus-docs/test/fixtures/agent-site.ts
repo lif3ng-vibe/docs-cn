@@ -2,8 +2,7 @@
 // tests that need real route resolution, prerendering, and baked
 // agent-endpoint assets.
 
-import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
-import os from "node:os";
+import { mkdtemp, readFile, rm, symlink } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -11,6 +10,8 @@ import { build, type AstroIntegration } from "astro";
 
 import nimbus from "../../src/index.ts";
 import { runningNimbusVersion } from "../../src/_internal/upgrades.ts";
+import { TEST_TMP } from "./temp-root.js";
+import { writeFileAtomic } from "./write-file.js";
 
 export interface AgentSite {
   root: string;
@@ -20,9 +21,23 @@ export interface AgentSite {
 export interface AgentSiteOptions {
   conflict?: "error" | "warn" | "ignore";
   server?: boolean;
-  logLevel?: "silent" | "warn";
+  /** The test adapter's name; generated API pages render on request only under `@astrojs/cloudflare`. */
+  adapterName?: string;
+  logLevel?: "silent" | "warn" | "info";
+  /** Astro `experimental` flags. */
+  experimental?: Record<string, unknown>;
   versions?: { current: string; others: string[] };
   api?: unknown[];
+  rendering?: unknown;
+  sidebar?: unknown;
+  /** Build the sitemap, which is off by default. */
+  sitemap?: boolean;
+  /** Rebuild an earlier site in place, with its caches; a `null` file is deleted. */
+  root?: string;
+  /** Resolve `@cloudflare/nimbus-docs` imports in fixture files to the package source, as a site imports it. */
+  packageImports?: boolean;
+  /** Astro's `base`; `/docs` by default. */
+  base?: string;
 }
 
 /** Import specifier for a package source module, usable from fixture files. */
@@ -32,16 +47,21 @@ export function srcModule(relative: string): string {
   );
 }
 
+/** A docs page route rendered on request, for sites whose `rendering` serves docs that way. */
+export const REQUEST_DOCS_PAGE = {
+  "src/pages/[...slug].astro": `---\nimport { getDocsPage } from ${srcModule("index.ts")};\nconst page = await getDocsPage(Astro);\nif (page instanceof Response) return page;\n---\n<html><body>Page</body></html>`,
+};
+
 export const SMALLCO_SPEC = path.resolve(import.meta.dirname, "api/smallco.yaml");
 
 /** A minimal on-demand adapter: Astro's generated App behind the entrypoint. */
-function testAdapter(entrypoint: string): AstroIntegration {
+export function testAdapter(entrypoint: string, name = "test:adapter"): AstroIntegration {
   return {
-    name: "test:adapter",
+    name,
     hooks: {
       "astro:config:done": ({ setAdapter }) => {
         setAdapter({
-          name: "test:adapter",
+          name,
           entrypointResolution: "auto",
           serverEntrypoint: entrypoint,
           supportedAstroFeatures: { serverOutput: "stable" },
@@ -55,26 +75,28 @@ export function agentSites() {
   const roots: string[] = [];
 
   async function buildSite(
-    files: Record<string, string>,
+    files: Record<string, string | null>,
     options: AgentSiteOptions = {},
   ): Promise<AgentSite> {
-    const root = await mkdtemp(path.join(os.tmpdir(), "nimbus-agent-site-"));
-    roots.push(root);
+    const root = options.root ?? (await mkdtemp(path.join(TEST_TMP, "nimbus-agent-site-")));
     const write = async (relative: string, contents: string) => {
-      await mkdir(path.dirname(path.join(root, relative)), { recursive: true });
-      await writeFile(path.join(root, relative), contents, "utf8");
+      await writeFileAtomic(path.join(root, relative), contents);
     };
-    await write(
-      "nimbus.json",
-      `${JSON.stringify({ lastReviewedNimbusVersion: runningNimbusVersion() })}\n`,
-    );
-    await symlink(
-      path.resolve(import.meta.dirname, "../../node_modules"),
-      path.join(root, "node_modules"),
-      process.platform === "win32" ? "junction" : "dir",
-    );
+    if (!options.root) {
+      roots.push(root);
+      await write(
+        "nimbus.json",
+        `${JSON.stringify({ lastReviewedNimbusVersion: runningNimbusVersion() })}\n`,
+      );
+      await symlink(
+        path.resolve(import.meta.dirname, "../../node_modules"),
+        path.join(root, "node_modules"),
+        process.platform === "win32" ? "junction" : "dir",
+      );
+    }
     for (const [relative, contents] of Object.entries(files)) {
-      await write(relative, contents);
+      if (contents === null) await rm(path.join(root, relative), { force: true });
+      else await write(relative, contents);
     }
     let adapter: AstroIntegration | undefined;
     if (options.server) {
@@ -82,7 +104,7 @@ export function agentSites() {
         "server-entry.mjs",
         `import { createApp } from "astro/app/entrypoint";\nexport const app = createApp();\n`,
       );
-      adapter = testAdapter(path.join(root, "server-entry.mjs"));
+      adapter = testAdapter(path.join(root, "server-entry.mjs"), options.adapterName);
     }
 
     const chunks: string[] = [];
@@ -101,11 +123,24 @@ export function agentSites() {
         cacheDir: path.join(root, ".astro"),
         outDir: "./dist",
         build: { server: path.join(root, ".server"), client: path.join(root, "dist") },
-        vite: { cacheDir: path.join(root, ".vite") },
-        base: "/docs",
+        vite: {
+          cacheDir: path.join(root, ".vite"),
+          ...(options.packageImports
+            ? {
+                resolve: {
+                  alias: [
+                    { find: /^@cloudflare\/nimbus-docs$/, replacement: path.resolve(import.meta.dirname, "../../src/index.ts") },
+                    { find: /^@cloudflare\/nimbus-docs\//, replacement: `${path.resolve(import.meta.dirname, "../../src")}/` },
+                  ],
+                },
+              }
+            : {}),
+        },
+        base: options.base ?? "/docs",
         prerenderConflictBehavior: options.conflict ?? "error",
         ...(adapter ? { output: "server" as const, adapter } : {}),
         logLevel: options.logLevel ?? "silent",
+        ...(options.experimental ? { experimental: options.experimental } : {}),
         integrations: [
           nimbus(
             {
@@ -115,8 +150,10 @@ export function agentSites() {
               search: false,
               ...(options.versions ? { versions: options.versions } : {}),
               ...(options.api ? { api: options.api } : {}),
+              ...(options.rendering ? { rendering: options.rendering } : {}),
+              ...(options.sidebar ? { sidebar: options.sidebar } : {}),
             } as Parameters<typeof nimbus>[0],
-            { admonitions: false, sitemap: false, validateMdx: false },
+            { admonitions: false, sitemap: options.sitemap === true, validateMdx: false },
           ),
         ],
       });
@@ -159,6 +196,6 @@ export async function agentManifest(root: string) {
       url: string;
       path: string;
     }>;
-    llmsAssets: Array<{ scope: string; surface: string; section?: string; path: string }>;
+    llmsAssets: Array<{ scope: string; surface: string; section?: string; path: string; digest: string }>;
   };
 }

@@ -7,19 +7,30 @@
  * implementation and can never drift.
  *
  * The rules become permanent the moment the first page ships; a future behavior
- * change gets a new policy name (`resource-action-v2`), never an edit here. See
- * `route-convention.mdx` for the normative contract this transcribes.
+ * change gets a new policy name, never an edit here. See `route-convention.mdx`
+ * for the normative contract this transcribes.
+ *
+ * `resource-action-v2` is v1 plus tag routes: operation derivation is shared
+ * byte for byte, and tag pages take the same lowercase kebab-case projection
+ * (`policyTagRouteSegment` in `coordinates.ts`) instead of the legacy
+ * case-preserving one.
  */
 
 import type { RouteProvenance } from "./model.js";
 
 /** The serializable route policy carried by one concrete parsed spec. */
+export type RouteConvention = "resource-action-v1" | "resource-action-v2";
+
 export interface RoutePolicy {
-  convention: "resource-action-v1";
+  convention: RouteConvention;
   /** Base path prefixes stripped before classification, e.g. `["/v1"]`. */
   stripPathPrefixes?: string[];
   /** `operationId` → complete collection-relative slug. Bypasses derivation. */
   operations?: Record<string, string>;
+  /** Tag page URLs: `tags/<segment>` (default) or the tag hierarchy's path. */
+  sections?: "flat" | "hierarchical";
+  /** Tag name → its own URL segment, replacing the derived one. */
+  tagSegments?: Record<string, string>;
 }
 
 /**
@@ -136,6 +147,8 @@ export function deriveResourceActionV1(
 /** The resolution outcome for one operation under a `resource-action-v1` policy. */
 export type RouteOutcome =
   | { kind: "override"; slug: string }
+  /** The operation's own `x-nimbus-route`, read after config overrides. */
+  | { kind: "extension"; slug: string }
   | { kind: "derived"; slug: string }
   /** Non-empty coordinate leaf; the caller warns and recommends an override. */
   | { kind: "fallback"; slug: string }
@@ -143,8 +156,8 @@ export type RouteOutcome =
   | { kind: "fallback-empty" };
 
 /**
- * Resolve one operation's slug: `override → derivation → normalized coordinate
- * fallback`. `coordinate` is the operation's coordinate (its `operationId`, or
+ * Resolve one operation's slug: `override → x-nimbus-route → derivation →
+ * normalized coordinate fallback`. `coordinate` is the operation's coordinate (its `operationId`, or
  * the path-derived fallback coordinate for an ID-less operation); its
  * normalization is the last-resort fallback leaf.
  */
@@ -155,9 +168,11 @@ export function resolveOperationRoute(
     path: string;
     operationId: string | undefined;
     coordinate: string;
+    /** The operation's `x-nimbus-route`, when it is a string. */
+    extension?: string;
   },
 ): RouteOutcome {
-  const { method, path, operationId, coordinate } = input;
+  const { method, path, operationId, coordinate, extension } = input;
   if (
     operationId !== undefined &&
     policy.operations &&
@@ -165,6 +180,7 @@ export function resolveOperationRoute(
   ) {
     return { kind: "override", slug: policy.operations[operationId]! };
   }
+  if (extension !== undefined) return { kind: "extension", slug: extension };
   const derived = deriveResourceActionV1(method, path, policy.stripPathPrefixes);
   if (derived !== null) return { kind: "derived", slug: derived };
   const leaf = normalizeResourceActionSegment(coordinate);

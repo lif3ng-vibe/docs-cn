@@ -9,16 +9,15 @@
  * hash) via `history.replaceState`, preserving the anchor, any other params, and
  * the current `history.state`, and strips a stranded copy from the fragment so
  * the two never disagree. It no-ops when the URL would not change.
+ *
+ * Both are serialized into `choiceStateScript`, so they may reference only
+ * browser globals and their arguments.
  */
-
-function hashQueryStart(hash: string): number {
-  return hash.indexOf("?");
-}
 
 export function readUrlParam(name: string): string | null {
   const fromSearch = new URLSearchParams(location.search).get(name);
   if (fromSearch) return fromSearch;
-  const qi = hashQueryStart(location.hash);
+  const qi = location.hash.indexOf("?");
   if (qi === -1) return null;
   return new URLSearchParams(location.hash.slice(qi + 1)).get(name) || null;
 }
@@ -27,13 +26,16 @@ export function writeUrlParam(name: string, value: string): void {
   try {
     const url = new URL(location.href);
 
-    const qi = hashQueryStart(url.hash);
+    const qi = url.hash.indexOf("?");
     if (qi !== -1) {
       const anchor = url.hash.slice(0, qi);
       const hashParams = new URLSearchParams(url.hash.slice(qi + 1));
-      hashParams.delete(name);
-      const rest = hashParams.toString();
-      url.hash = rest ? `${anchor}?${rest}` : anchor === "#" ? "" : anchor;
+      // A question mark can be part of an unrelated fragment or anchor.
+      if (hashParams.has(name)) {
+        hashParams.delete(name);
+        const rest = hashParams.toString();
+        url.hash = rest ? `${anchor}?${rest}` : anchor === "#" ? "" : anchor;
+      }
     }
 
     url.searchParams.set(name, value);

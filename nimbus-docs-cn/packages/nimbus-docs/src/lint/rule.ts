@@ -5,6 +5,8 @@
  * optional fix, so it can't lie about its own identity.
  */
 
+import type { SourceCollection } from "../_internal/source-links.js";
+
 import type { AuthoringRuleCode, DiagnosticFix } from "./diagnostic.js";
 import type { ParsedFile } from "./parse.js";
 
@@ -17,6 +19,12 @@ export interface RuleReport {
   endLine?: number;
   endColumn?: number;
   fix?: DiagnosticFix;
+  /**
+   * Lower this finding to a warning whatever the configured severity. A rule
+   * can only lower a finding, never raise it: `internal-link` uses it for
+   * links into another slice of a partial build, which are advisory.
+   */
+  severity?: "warn";
 }
 
 export interface RuleContext {
@@ -31,6 +39,12 @@ export interface RuleContext {
    * unit tests parsing a fixture directly.
    */
   site?: string;
+  /** The deployment base in the renderer's form (`"/docs"`, `""` at the root). */
+  base?: string;
+  /** The folder and pattern of the file's content-source collection; unset for any other file. */
+  sourceCollection?: SourceCollection;
+  /** Another rule's resolved options for this file, so related rules agree. */
+  optionsOf?(code: AuthoringRuleCode): Record<string, unknown>;
   report(report: RuleReport): void;
 }
 

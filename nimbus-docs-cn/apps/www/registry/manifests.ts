@@ -36,6 +36,9 @@ export interface ComponentManifestEntry {
   registryDependencies?: string[];
   /** npm packages required by this entry. */
   dependencies?: string[];
+  /** Next step shown after `add`, in place of the `components.ts` hint, for a
+   *  component that isn't used from `.mdx`. */
+  docs?: string;
 }
 
 export interface LibManifestEntry {
@@ -67,6 +70,28 @@ export const MANIFESTS = {
     dependencies: ["clsx", "tailwind-merge"],
   },
 
+  shortcuts: {
+    type: "registry:lib",
+    title: "shortcuts",
+    description:
+      "The site's keyboard shortcuts in one file, src/lib/shortcuts.ts: change a key or set it to false to remove it. Ships the reader's switch that turns single-key shortcuts off (WCAG 2.1.4). An existing file is kept, so custom keys survive.",
+    paths: [
+      "lib/shortcuts.ts",
+      "components/ui/shortcuts/ShortcutsToggle.astro",
+      "components/ui/shortcuts/shortcuts-toggle.client.ts",
+      "components/ui/shortcuts/index.ts",
+    ],
+    registryDependencies: ["cn", "switch"],
+  },
+
+  variants: {
+    type: "registry:lib",
+    title: "variants",
+    description: "Turns a component's variant tables into one class function; Badge and Button pick their look with it.",
+    paths: ["lib/variants.ts"],
+    registryDependencies: ["cn"],
+  },
+
   // Behavior primitives (mount, disclosure, tabs-controller, scroll-lock,
   // dom, ids) and the pkgm command translator ship as named exports from
   // the framework (`nimbus-docs/client`, `nimbus-docs/lib/pkgm`), not as
@@ -91,11 +116,18 @@ export const MANIFESTS = {
     registryDependencies: ["cn"],
   },
 
+  switch: {
+    type: "registry:ui",
+    title: "Switch",
+    description: "On/off control: a role=\"switch\" button whose aria-checked holds the state; a click flips it and fires change.",
+    registryDependencies: ["cn", "variants"],
+  },
+
   badge: {
     type: "registry:ui",
     title: "Badge",
     description: "Small status / category pill.",
-    registryDependencies: ["cn"],
+    registryDependencies: ["cn", "variants"],
   },
 
   banner: {
@@ -117,7 +149,7 @@ export const MANIFESTS = {
     title: "Button",
     description:
       "Action trigger with variant/size/shape options. Owns the shared button/variants styling that LinkButton reuses.",
-    registryDependencies: ["cn"],
+    registryDependencies: ["cn", "variants"],
   },
 
   card: {
@@ -153,6 +185,13 @@ export const MANIFESTS = {
     title: "Collapsible",
     description: "Headless show/hide primitive — building block for Accordion and Sidebar groups.",
     registryDependencies: ["cn"],
+  },
+
+  "copy-prompt": {
+    type: "registry:ui",
+    title: "CopyPrompt",
+    description: "One-line prompt with a Copy prompt button, for pasting into an AI coding agent.",
+    registryDependencies: ["button", "cn"],
   },
 
   dialog: {
@@ -222,7 +261,7 @@ export const MANIFESTS = {
     type: "registry:ui",
     title: "Pagination",
     description: "Prev / next page navigation.",
-    registryDependencies: ["cn"],
+    registryDependencies: ["cn", "shortcuts"],
   },
 
   popover: {
@@ -236,7 +275,7 @@ export const MANIFESTS = {
     type: "registry:ui",
     title: "Search",
     description: "Command-palette search dialog with a provider seam. Defaults to Pagefind.",
-    registryDependencies: ["dialog", "cn"],
+    registryDependencies: ["dialog", "cn", "shortcuts"],
     dependencies: ["pagefind"],
   },
 
@@ -244,7 +283,7 @@ export const MANIFESTS = {
     type: "registry:ui",
     title: "Sidebar",
     description: "Docs sidebar with nested groups and active-link tracking.",
-    registryDependencies: ["badge", "collapsible", "cn"],
+    registryDependencies: ["badge", "collapsible", "cn", "shortcuts"],
   },
 
   steps: {
@@ -266,6 +305,14 @@ export const MANIFESTS = {
     title: "ThemeToggle",
     description: "Light / dark theme switcher button.",
     registryDependencies: ["cn"],
+  },
+
+  "image-zoom": {
+    type: "registry:ui",
+    title: "ImageZoom",
+    description: "Opens content images at full size in one native dialog. Render it once in the docs layout.",
+    registryDependencies: [],
+    docs: "Render <ImageZoom /> once in src/layouts/DocsLayout.astro, next to the other dialogs.",
   },
 
   toc: {
@@ -291,7 +338,7 @@ export const MANIFESTS = {
     type: "registry:ui",
     title: "ApiFieldRow",
     description:
-      "One `ApiFieldView` rendered recursively, plus a titled `ApiFieldList` group. Type links, required/nullable/deprecated flags, constraints/enum/default/example, nested children with omitted-count. Anchored by the field's coordinate id. Reads the view-model only.",
+      "One `ApiFieldView` rendered recursively, plus a titled `ApiFieldList` group. Type links, required/nullable/deprecated flags, constraints/enum/default, nested children with omitted-count. Anchored by the field's coordinate id. Reads the view-model only.",
     registryDependencies: [],
   },
 
@@ -311,19 +358,55 @@ export const MANIFESTS = {
     registryDependencies: ["api-sidebar", "layer-card", "cn"],
   },
 
+  "api-try-it": {
+    type: "registry:ui",
+    title: "ApiTryIt",
+    description:
+      "Try it for API operation pages: a full-width button in the code rail (in the method's colour) that opens a panel to send the request, straight from the browser or through the site's proxy, with live code samples and the response. The page carries the button and the panel's stylesheet; the panel's script and the request plan load on click. Needs `tryIt` on the API entry and the api-layout's `try-it` slot.",
+    registryDependencies: ["api-layout", "api-code-rail", "api-sidebar", "layer-card"],
+    docs: "Set it up with `nimbus-docs add try-it`, which wires every API route and turns on `tryIt`. See https://nimbus-docs.com/api-reference/try-it/",
+  },
+
   "api-layout": {
     type: "registry:ui",
     title: "ApiLayout",
     description:
       "Three-column reference shell (nav · content · code rail) composing ApiSidebar + ApiFieldRow + ApiCodeRail. Renders any `ApiPageProps` by kind; widths inherit the site's layout tokens.",
-    registryDependencies: ["api-sidebar", "api-field-row", "api-code-rail", "badge", "banner", "breadcrumbs", "page-actions", "layer-card", "version-switcher", "cn"],
+    registryDependencies: ["api-sidebar", "api-field-row", "api-code-rail", "badge", "banner", "breadcrumbs", "page-actions", "pagination", "layer-card", "toc", "version-switcher", "cn"],
+    docs: "API pages are served by a route such as src/pages/<collection>/[...slug].astro. See https://nimbus-docs.com/api-reference/",
     // Optional peers of nimbus-docs's API engine, installed only when a site opts
     // into the reference
     dependencies: [
       "@scalar/openapi-parser@0.28.12",
       "openapi-sampler@1.7.4",
-      "@readme/httpsnippet@11.4.0",
     ],
+  },
+
+  "api-example": {
+    type: "registry:ui",
+    title: "ApiExample",
+    description:
+      "An operation's request and response from the API reference, in a guide: `<ApiExample coordinate=\"api:getDailyForecast\" />`. `samples` picks languages, `response` picks fields of the example or `false` for none. The language choice is shared with the reference's code rails.",
+    registryDependencies: ["api-code-rail", "api-sidebar", "layer-card"],
+    docs: "Register it in src/components.ts to use it in MDX. See https://nimbus-docs.com/api-reference/guide-components/",
+  },
+
+  "api-fields": {
+    type: "registry:ui",
+    title: "ApiFields",
+    description:
+      "Fields from the API reference as a table, in a guide: a parameter group, a request body, a response or an object field, `fields` keeping only the named ones. Each name links to its field; a union's options are grouped.",
+    registryDependencies: [],
+    docs: "Register it in src/components.ts to use it in MDX. See https://nimbus-docs.com/api-reference/guide-components/",
+  },
+
+  "api-operations": {
+    type: "registry:ui",
+    title: "ApiOperations",
+    description:
+      "A list of operations from the API reference, in a guide, rendered like the reference's own operation lists: `<ApiOperations coordinates={[\"api:getAlert\", \"api:listAlerts\"]} />`.",
+    registryDependencies: ["api-layout"],
+    docs: "Register it in src/components.ts to use it in MDX. See https://nimbus-docs.com/api-reference/guide-components/",
   },
 
   diagram: {

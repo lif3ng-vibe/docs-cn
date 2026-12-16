@@ -33,6 +33,10 @@ const ALLOWED_TYPES = [
   "ApiSchemaPage",
   "ApiSectionPage",
   "ApiRootPage",
+  "ApiRootIndex",
+  "ApiIndexGroup",
+  "ApiIndexSection",
+  "ApiOperationRef",
   "ApiFieldView",
   "ApiTypeShape",
   "ApiScalarView",
@@ -54,6 +58,9 @@ const ALLOWED_TYPES = [
   "ApiPageIndexEntry",
   "JsonValue",
   "SpecSource",
+  "TryItInfo",
+  "PlanId",
+  "DeliveryMode",
   "Diagnostic",
 ];
 

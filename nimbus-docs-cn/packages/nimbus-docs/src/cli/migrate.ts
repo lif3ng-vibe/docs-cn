@@ -2,7 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline/promises";
 
-import { compare } from "semver";
+import { findNodeAtLocation, parseTree } from "jsonc-parser";
+
+import { compare, valid } from "semver";
 
 import {
   discoverMigrations,
@@ -14,11 +16,13 @@ import {
   resolveUpgradeBaseline,
   runningNimbusVersion,
   selectUpgradeEntries,
+  siteScope,
   type UpgradeBaseline,
   type UpgradeEntry,
 } from "../_internal/upgrades.js";
 import { writeFileAtomic } from "./fs-atomic.js";
 import { NIMBUS_JSON, readNimbusJson } from "./nimbus-json.js";
+import { invocation, pinnedInvocation } from "./pm.js";
 
 export interface MigrateOptions {
   cwd?: string;
@@ -61,10 +65,10 @@ interface MigrateReport {
   errors: ResultError[];
 }
 
-type CompletionOptions = Pick<MigrateOptions, "cwd" | "srcDir">;
+type CompletionOptions = Pick<MigrateOptions, "cwd" | "srcDir"> & { projectRoot?: string };
 
 export async function migrateCommand(input: MigrateOptions): Promise<void> {
-  const completionOptions = { cwd: input.cwd, srcDir: input.srcDir };
+  const completionOptions: CompletionOptions = { cwd: input.cwd, srcDir: input.srcDir };
   const options = {
     srcDir: input.srcDir,
     yes: input.yes ?? false,
@@ -86,18 +90,19 @@ export async function migrateCommand(input: MigrateOptions): Promise<void> {
 
   const selectedRoot = resolveProjectRoot(process.cwd(), input.cwd);
   if (!selectedRoot.ok) {
-    finish(makeReport(emptyBaseline(options.targetVersion), [], [], [{ code: "invalid-project-root", message: selectedRoot.message }]), options.json, false, completionOptions);
+    finish(makeReport(emptyBaseline(options.targetVersion), [], [], [{ code: "invalid-project-root", message: selectedRoot.message }]), { json: options.json, completionOptions });
     process.exitCode = 1;
     return;
   }
   const projectRoot = selectedRoot.root;
+  completionOptions.projectRoot = projectRoot;
   const baseline = resolveUpgradeBaseline({
     projectRoot,
     fromVersion: options.fromVersion,
     targetVersion: options.targetVersion,
   });
   if (baseline.error) {
-    finish(makeReport(baseline, [], [], [{ code: "invalid-upgrade-baseline", message: baseline.error }], false, false, false), options.json, false, completionOptions);
+    finish(makeReport(baseline, [], [], [{ code: "invalid-upgrade-baseline", message: baseline.error }], { baselineRecorded: false }), { json: options.json, completionOptions });
     process.exitCode = 1;
     return;
   }
@@ -108,11 +113,16 @@ export async function migrateCommand(input: MigrateOptions): Promise<void> {
     : (JSON.parse(baselinePreimage) as { lastReviewedNimbusVersion?: unknown }).lastReviewedNimbusVersion;
   const baselineNeedsRecording = baseline.source !== "preview" && recordedVersion !== baseline.targetVersion;
   const entries = baseline.fromVersion
-    ? selectUpgradeEntries(baseline.fromVersion, baseline.targetVersion)
+    ? selectUpgradeEntries(baseline.fromVersion, baseline.targetVersion, siteScope(projectRoot, options.srcDir))
     : [];
   const reviews = entries;
   const requiredReviews = reviews.filter((entry) => entry.mode !== "optional");
-  const optionalOnly = reviews.length > 0 && requiredReviews.length === 0;
+  // Fail only when work remains that the build also rejects: a recorded
+  // baseline that is merely behind builds fine.
+  const baselineMissing = baseline.source !== "preview" &&
+    !(typeof recordedVersion === "string" && valid(recordedVersion));
+  const requiredWork = (plans: number) =>
+    plans > 0 || requiredReviews.length > 0 || baselineMissing;
   let discovery: ReturnType<typeof discoverMigrations>;
   try {
     discovery = discoverMigrations({
@@ -121,7 +131,7 @@ export async function migrateCommand(input: MigrateOptions): Promise<void> {
       allowUnresolvedLayout: !baselineNeedsRecording && entries.every((entry) => !entry.migrationId),
     });
   } catch (error) {
-    finish(makeReport(baseline, [], reviews, [{ code: "discovery-failed", message: errorMessage(error) }]), options.json, false, completionOptions);
+    finish(makeReport(baseline, [], reviews, [{ code: "discovery-failed", message: errorMessage(error) }]), { json: options.json, completionOptions });
     process.exitCode = 1;
     return;
   }
@@ -141,7 +151,7 @@ export async function migrateCommand(input: MigrateOptions): Promise<void> {
   let consent = options.yes;
 
   if (!readOnly && !consent && process.stdin.isTTY && process.stdout.isTTY) {
-    printHumanPlan(discovery.plans, reviews, baseline, completionOptions);
+    printHumanPlan(discovery.plans, reviews, baseline, { completionOptions, baselineNeedsRecording, prompting: true });
     if (safe.length > 0) {
       consent = await confirm(`Apply ${safe.length} safe migration${safe.length === 1 ? "" : "s"}?`);
     } else if (blocked.length === 0 && canRecordBaseline) {
@@ -149,9 +159,11 @@ export async function migrateCommand(input: MigrateOptions): Promise<void> {
     }
   }
 
-  if (readOnly && !options.json && !options.diff) {
-    printHumanPlan(discovery.plans, reviews, baseline, completionOptions);
-    process.exitCode = discovery.plans.length > 0 || requiredReviews.length > 0 || (baselineNeedsRecording && !optionalOnly) ? 1 : 0;
+  // `--diff` with nothing to diff would print nothing; say what `--dry-run` says.
+  const nothingToDiff = discovery.plans.length === 0 && reviews.length === 0;
+  if (readOnly && !options.json && (!options.diff || nothingToDiff)) {
+    printHumanPlan(discovery.plans, reviews, baseline, { completionOptions, baselineNeedsRecording });
+    process.exitCode = requiredWork(discovery.plans.length) ? 1 : 0;
     return;
   }
 
@@ -167,29 +179,32 @@ export async function migrateCommand(input: MigrateOptions): Promise<void> {
     for (const plan of blocked) printBlockedPlan(plan);
     printUpgradeReviews(reviews, baseline);
     printCompletionCommand(reviews, baseline, completionOptions);
-    process.exitCode = discovery.plans.length > 0 || requiredReviews.length > 0 || (baselineNeedsRecording && !optionalOnly) || (!baseline.fromVersion && baseline.source !== "preview") ? 1 : 0;
+    process.exitCode = requiredWork(discovery.plans.length) ? 1 : 0;
     return;
   }
-  const report = makeReport(baseline, results, reviews, [], false, baselineNeedsRecording);
+  const report = makeReport(baseline, results, reviews, [], {
+    baselinePending: baselineNeedsRecording,
+    baselineBlocking: baselineMissing,
+  });
   if (!readOnly && consent && canRecordBaseline) {
     const latest = discoverMigrations({ projectRoot, srcDirOverride: options.srcDir });
     if (latest.plans.length > 0) {
       const latestResults = latest.plans.map((plan) =>
         plan.blockers.length > 0 ? blockedResult(plan) : availableResult(plan)
       );
-      const changed = makeReport(baseline, latestResults, reviews, [], false, true, false);
-      finish(changed, options.json, false, completionOptions);
+      const changed = makeReport(baseline, latestResults, reviews, [], { baselinePending: true });
+      finish(changed, { json: options.json, completionOptions });
       process.exitCode = 1;
       return;
     }
     const errors = recordUpgradeBaseline(projectRoot, baseline.targetVersion, baselinePreimage);
     const recorded = errors.length === 0;
-    const completed = makeReport(baseline, [], reviews, errors, recorded, !recorded, recorded);
-    finish(completed, options.json, recorded, completionOptions);
+    const completed = makeReport(baseline, [], reviews, errors, { reviewsCompleted: recorded, baselinePending: !recorded });
+    finish(completed, { json: options.json, reviewsCompleted: recorded, completionOptions });
     if (completed.status !== "passed") process.exitCode = 1;
     return;
   }
-  finish(report, options.json, false, completionOptions);
+  finish(report, { json: options.json, completionOptions });
   if (report.status !== "passed") process.exitCode = 1;
 }
 
@@ -321,15 +336,17 @@ function makeReport(
   migrations: MigrationResult[],
   reviews: UpgradeEntry[],
   errors: ResultError[],
-  reviewsCompleted = false,
-  baselinePending = false,
-  baselineRecorded = !baselinePending && Boolean(baseline.fromVersion),
+  {
+    reviewsCompleted = false,
+    baselinePending = false,
+    baselineRecorded = !baselinePending && Boolean(baseline.fromVersion),
+    baselineBlocking = baselinePending,
+  }: { reviewsCompleted?: boolean; baselinePending?: boolean; baselineRecorded?: boolean; baselineBlocking?: boolean } = {},
 ): MigrateReport {
   const requiredReviews = reviews.filter((entry) => entry.mode !== "optional");
-  const optionalOnly = reviews.length > 0 && requiredReviews.length === 0;
   let status: MigrateReport["status"] = "passed";
   if (errors.length > 0 || migrations.some((migration) => migration.state === "failed")) status = "failed";
-  else if ((!baseline.fromVersion && baseline.source !== "preview") || (baselinePending && !optionalOnly) || (!reviewsCompleted && requiredReviews.length > 0) || migrations.some((migration) => migration.state === "blocked")) status = "blocked";
+  else if ((!baseline.fromVersion && baseline.source !== "preview") || baselineBlocking || (!reviewsCompleted && requiredReviews.length > 0) || migrations.some((migration) => migration.state === "blocked")) status = "blocked";
   else if (migrations.some((migration) => migration.state === "available")) status = "changes_available";
   return {
     schemaVersion: 1,
@@ -343,9 +360,11 @@ function makeReport(
 
 function finish(
   report: MigrateReport,
-  json: boolean,
-  reviewsCompleted = false,
-  completionOptions: CompletionOptions = {},
+  { json, reviewsCompleted = false, completionOptions = {} }: {
+    json: boolean;
+    reviewsCompleted?: boolean;
+    completionOptions?: CompletionOptions;
+  },
 ): void {
   if (json) {
     process.stdout.write(`${JSON.stringify(report)}\n`);
@@ -355,8 +374,16 @@ function finish(
   if (!report.baseline.fromVersion && report.baseline.source !== "preview" && report.errors.length === 0) {
     console.error(`Upgrade baseline unknown. Rerun with --from <version>, complete every review, then rerun with consent.`);
   }
-  if (report.migrations.length === 0 && report.reviews.length === 0 && report.errors.length === 0 && report.baseline.fromVersion) {
-    console.log("No Nimbus migrations detected.");
+  if (report.baseline.source === "preview" && report.migrations.length === 0 && report.errors.length === 0) {
+    console.log(previewMessage(report.baseline));
+  }
+  if (report.migrations.length === 0 && report.reviews.length === 0 && report.errors.length === 0 && report.baseline.fromVersion && !reviewsCompleted) {
+    if (report.baseline.recorded) {
+      console.log(`Nimbus ${report.baseline.targetVersion} is up to date: no migrations or upgrade reviews.`);
+    } else {
+      console.log(`To record ${report.baseline.targetVersion} as reviewed, rerun with consent:`);
+      console.log(`  ${completionCommand(report.reviews, report.baseline, completionOptions)}`);
+    }
   }
   for (const migration of report.migrations) {
     console.log(`${migration.id}: ${migration.state}`);
@@ -375,14 +402,37 @@ function finish(
   }
 }
 
+function previewMessage(baseline: UpgradeBaseline): string {
+  return `This site runs a preview build (${baseline.targetVersion}). Upgrade reviews start once it's on a released version.`;
+}
+
 function printHumanPlan(
   plans: MigrationPlan[],
   reviews: UpgradeEntry[],
   baseline: UpgradeBaseline,
-  completionOptions: CompletionOptions,
+  { completionOptions, baselineNeedsRecording, prompting = false }: {
+    completionOptions: CompletionOptions;
+    baselineNeedsRecording: boolean;
+    prompting?: boolean;
+  },
 ): void {
   if (!baseline.fromVersion && baseline.source !== "preview") {
     console.error("Upgrade baseline unknown. Pass --from <version> to include every crossed breaking change.");
+  }
+  // With a prompt to follow, `finish` says it.
+  if (baseline.source === "preview" && plans.length === 0 && !prompting) console.log(previewMessage(baseline));
+  if (baseline.fromVersion && plans.length === 0 && reviews.length === 0) {
+    // With a prompt to follow, `finish` reports the outcome.
+    if (!baselineNeedsRecording) {
+      if (!prompting) console.log(`Nimbus ${baseline.targetVersion} is up to date: no migrations or upgrade reviews.`);
+      return;
+    }
+    console.log(`No migrations or upgrade reviews between Nimbus ${baseline.fromVersion} and ${baseline.targetVersion}.`);
+    if (!prompting) {
+      console.log(`To record ${baseline.targetVersion} as reviewed, rerun with consent:`);
+      console.log(`  ${completionCommand(reviews, baseline, completionOptions)}`);
+    }
+    return;
   }
   for (const plan of plans) {
     console.log(`${plan.id}: ${plan.blockers.length > 0 ? "blocked" : `${plan.changes.length} planned file${plan.changes.length === 1 ? "" : "s"}`}`);
@@ -390,7 +440,7 @@ function printHumanPlan(
     else for (const blocker of plan.blockers) console.error(`  ${blocker.message}`);
   }
   printUpgradeReviews(reviews, baseline);
-  printCompletionCommand(reviews, baseline, completionOptions);
+  if (!prompting) printCompletionCommand(reviews, baseline, completionOptions);
 }
 
 function printPlanDiff(plan: MigrationPlan): void {
@@ -495,7 +545,11 @@ function renderTask(
   completionOptions: CompletionOptions,
 ): string {
   if (plans.length === 0 && reviews.length === 0 && !baselineNeedsRecording) {
-    return "# Nimbus migration task\n\nNo known Nimbus migrations or upgrade reviews are pending.\n";
+    const status =
+      baseline.source === "preview"
+        ? previewMessage(baseline)
+        : "No known Nimbus migrations or upgrade reviews are pending.";
+    return `# Nimbus migration task\n\n${status}\n`;
   }
   const lines = ["# Nimbus migration task", "", "Review the migrations and upgrade entries below. Do not overwrite customized behavior.", ""];
   if (!baseline.fromVersion && baseline.source !== "preview") {
@@ -613,12 +667,35 @@ function recordUpgradeBaseline(projectRoot: string, targetVersion: string, expec
     const current = readNimbusJson(projectRoot) ?? {
       $schema: "https://nimbus-docs.com/schema/nimbus.json",
     };
-    const next = `${JSON.stringify({ ...current, lastReviewedNimbusVersion: targetVersion }, null, 2)}\n`;
+    const rewritten = `${JSON.stringify({ ...current, lastReviewedNimbusVersion: targetVersion }, null, 2)}\n`;
+    // Only the one value changes, so the file keeps the site's own formatting.
+    // A file this can't edit in place, such as one with the key twice, is
+    // rewritten whole.
+    const edited = before === null ? undefined : withBaseline(before, targetVersion);
+    const next = edited !== undefined && JSON.parse(edited).lastReviewedNimbusVersion === targetVersion ? edited : rewritten;
     writeFileAtomic(file, next, { overwrite: exists });
     return [];
   } catch (error) {
     return [{ code: "completion-failed", file: NIMBUS_JSON, message: errorMessage(error) }];
   }
+}
+
+/**
+ * `source` with `lastReviewedNimbusVersion` set to `version`, every other byte
+ * kept: the value is replaced where it is, or the key goes in first, indented
+ * like the line after the opening brace.
+ */
+function withBaseline(source: string, version: string): string | undefined {
+  const root = parseTree(source);
+  if (root?.type !== "object") return undefined;
+  const existing = findNodeAtLocation(root, ["lastReviewedNimbusVersion"]);
+  if (existing) {
+    return `${source.slice(0, existing.offset)}${JSON.stringify(version)}${source.slice(existing.offset + existing.length)}`;
+  }
+  const first = root.children?.[0];
+  if (!first) return undefined;
+  const lead = source.slice(root.offset + 1, first.offset);
+  return `${source.slice(0, first.offset)}"lastReviewedNimbusVersion": ${JSON.stringify(version)},${lead}${source.slice(first.offset)}`;
 }
 
 function printUpgradeReviews(reviews: UpgradeEntry[], baseline: Pick<UpgradeBaseline, "fromVersion" | "targetVersion">): void {
@@ -664,7 +741,12 @@ function completionCommand(
   const from = baseline.source === "argument" && baseline.fromVersion
     ? ` --from ${baseline.fromVersion}`
     : "";
-  return `nimbus-docs migrate${cwd}${srcDir}${from} --yes`;
+  const sub = `migrate${cwd}${srcDir}${from} --yes`;
+  // With --cwd the command runs from here, where the project's install isn't on
+  // the path, so it pins the version the project has (and this CLI runs).
+  return options.cwd
+    ? pinnedInvocation(sub, runningNimbusVersion())
+    : invocation(sub, options.projectRoot);
 }
 
 function shellQuote(value: string): string {

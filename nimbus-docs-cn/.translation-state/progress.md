@@ -1,9 +1,10 @@
 # nimbus 增量同步进度（issue #19）
 
-- 任务：git 站增量同步（sync label），DEPLOY_MODE=auto，RESUME=0，OVER_THRESHOLD=1
+- 任务：git 站增量同步（sync label），DEPLOY_MODE=auto，RESUME=1（续跑），OVER_THRESHOLD=1
 - 基线：上游快照 `4bec97ad`（2026-09-27，首轮收录基线）→ `516fe1ae`（本轮目标，2026-12）
-- 状态：**paused:needs-input**——规模超限 + 两个口径决策待确认，已回帖 issue #19 附证据与分批建议，等 `/reply` 后按批执行
+- 状态：**running**——用户已 `/reply 都按照推荐。并确保会发布的文档中代表文档内容的部分都翻译了`（Q1=A 全量快照推进；Q2=A B 类原样不译，翻译收敛 A 类 137 页；发布内容全译为硬要求）
 - 清单来源：仓库根 `sync-changes.json`（检查脚本生成，files 共 1609 条）
+- 续跑提示：上游克隆于 `/tmp/nimbus-upstream`（checkout `516fe1aeabac917c04edd9230d2d95839db58268`）；批次清单存 `/tmp/nimbus-sync/lists/*.txt`（丢失可由 sync-changes.json + classify 逻辑重建：md/mdx/mdoc + `apps/www/src/content/` 前缀 = A 类，其余 md = B 类）
 
 ## 变更清单摘要（页级口径 md/mdx/mdoc，共 238：136 增 / 78 改 / 24 删）
 
@@ -36,12 +37,21 @@ A 类 removed 19 篇：docs 根 7 页（get-started/index/installation/philosoph
 
 | 批次 | 内容 | 页数 | 状态 |
 |---|---|---|---|
-| 0 快照推进（机械，不翻译） | 非 md 全量推进至 `516fe1ae` + B 类 md 原样落盘 + removed 全部删除（含 A 类 19 篇与引用清理）+ `pnpm install --frozen-lockfile` 两段构建冒烟 | — | ⬜ |
+| 0 快照推进（机械，不翻译） | 非 md 全量推进至 `516fe1ae` + B 类 md 原样落盘 + removed 全部删除（含 A 类 19 篇与引用清理）+ `pnpm install --frozen-lockfile` 两段构建冒烟 | — | ✅（批次 1 commit 回填 sha） |
 | 1 改·核心文档 | docs 17 篇（旧译文复用，4 篇大改重译） | 17 | ⬜ |
 | 2 改·组件 | components 29 篇（多为新增段增量翻译） | 29 | ⬜ |
 | 3 增·新一级分区 | reference 6 + api-reference 13（含 openapi 7）+ content-sources 3 + publish 6 + deploy 4 | 32 | ⬜ |
 | 4 增·docs 其余分区 | style-guide 10 + ai 6 + styling 6 + docs 根 5（quickstart/why-nimbus/migrate/glossary/community-recipes）+ writing 2 + navigation 2 + partials 1 | 32 | ⬜ |
 | 5 增·blog+组件 + 终检 | blog 4 + components 4 + 残留扫描 + CJK 粗体闭合 + 带 base 构建演练 + progress 收官 → STATUS=done | 8 | ⬜ |
+
+## 批次 0 实录（2026-12-16）
+
+- rsync 全量推进 `/tmp/nimbus-upstream`（`516fe1ae`）→ 站点树；排除清单 = 46 篇 A 类 changed（旧译文原样保留，供增量复用）
+- 删除 44 个 removed 文件（38 个 git 跟踪 + 6 个首轮未收录的 untracked：.changeset×3、.github×3）
+- 树校验：上游 1852 文件全部落位；ours = 上游全集 + GLOSSARY.md，零缺失零多出（46 篇保护文件确认未被覆盖且与上游版本有差异）
+- 死链核查：19 篇删除页的全部站内引用都落在清单内文件（7 篇 changed 随批次 1-2 重译换链接，blog×2/migrate 为新增页本就指向新分区），清单外旧译零死链
+- 构建冒烟：`pnpm install --frozen-lockfile`（pnpm 9→10.34.9，5.5s）→ `@cloudflare/nimbus-docs` 8.4s ✅ → `@nimbus/www`（DOCS_BASE=/docs-cn/nimbus/）25.9s ✅，200 页 HTML / Pagefind 197 页
+- 注：批次 0 将 72 篇 A 类 added 以英文态落盘（保证树=快照、构建绿），批次 3-5 逐批译为中文——分支未上线，中间态英文页不外露
 
 ## 待确认决策（已回帖 issue #19）
 

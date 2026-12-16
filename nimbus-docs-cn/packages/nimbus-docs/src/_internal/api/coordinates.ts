@@ -19,6 +19,7 @@
  */
 
 import type { Coordinate, NodeKind, ParameterLocation } from "./model.js";
+import { normalizeResourceActionSegment } from "./route-policy.js";
 
 /** Reserved top-level namespaces, enforced where collisions are real. */
 export const RESERVED_NAMESPACES = ["errors", "tags", "changelog"] as const;
@@ -106,6 +107,27 @@ export function fallbackOperationCoordinate(method: string, path: string): Coord
   return [method.toLowerCase(), ...segments].join("/");
 }
 
+/**
+ * Wire shape for cross-version pairing: the lowercased method joined to the
+ * path split on `/` with every `{name}` segment replaced by `{}` — parameter
+ * names are the author's choice and can be renamed between versions, so the
+ * shape is parameter-name-blind. Distinct from `fallbackOperationCoordinate`,
+ * which keeps parameter names (it mints a page identity) and so can't be
+ * reused here.
+ */
+export function operationShape(method: string, path: string): string {
+  // Segments are kept verbatim — empty ones included, so `/a//b` never
+  // equates to `/a/b` — and only a segment that is exactly one placeholder
+  // normalizes. A composite segment (`{name}.{format}`) keeps its text: its
+  // parameter names stay significant, and an uncertain pairing must stay
+  // unmatched rather than guessed.
+  const segments = path
+    .replace(/^\//u, "")
+    .split("/")
+    .map((segment) => (/^\{[^{}]*\}$/u.test(segment) ? "{}" : segment));
+  return [method.toLowerCase(), ...segments].join("/");
+}
+
 /** Webhook = the `webhooks` map key, always (even if an operationId exists). */
 export function webhookCoordinate(key: string): Coordinate {
   return key;
@@ -137,6 +159,11 @@ export function parameterCoordinate(
   name: string,
 ): Coordinate {
   return joinPath(op, location, name);
+}
+
+/** A field inside an object parameter = `<op>.<location>.<name>.<path>`. */
+export function parameterFieldCoordinate(param: Coordinate, path: string): Coordinate {
+  return joinPath(param, path);
 }
 
 /** Response = `<op>.response.<status>`. */
@@ -275,6 +302,33 @@ export function tagRouteSegment(tag: string): string {
   return cleaned === "" ? `tag-${fnv1a36(tag)}` : cleaned;
 }
 
+/**
+ * The `resource-action-v2` routing segment for a tag: the same lowercase
+ * kebab-case projection operation slugs use, so `User Management` routes at
+ * `tags/user-management` beside `users/list`. A projection that empties out
+ * falls back to the same deterministic hash as `tagRouteSegment`. The result
+ * always passes the route-policy segment grammar; two tags that collapse to one
+ * segment are caught by `registerSlug` as a pointed build error.
+ */
+export function policyTagRouteSegment(tag: string): string {
+  const cleaned = normalizeResourceActionSegment(tag);
+  return cleaned === "" ? `tag-${fnv1a36(tag)}` : cleaned;
+}
+
+/**
+ * A tag's own segment on a hierarchical section path: its v2 segment with the
+ * parent's projected name and a following `-` removed when it starts that way,
+ * so `zero-trust-devices` under `zero-trust` is `devices`. The comparison is on
+ * projected names, never on the parent's own (already stripped) segment.
+ */
+export function hierarchicalTagRouteSegment(tag: string, parent?: string): string {
+  const own = policyTagRouteSegment(tag);
+  if (parent === undefined) return own;
+  const prefix = `${policyTagRouteSegment(parent)}-`;
+  const stripped = own.startsWith(prefix) ? own.slice(prefix.length) : own;
+  return stripped === "" ? `tag-${fnv1a36(tag)}` : stripped;
+}
+
 /** True when a top-level body property name reads like a coordinate prefix. */
 export function isShadowingBodyProperty(name: string): boolean {
   return SHADOWING_NAMES.has(name);
@@ -369,9 +423,14 @@ export class CoordinateRegistry {
    *  collision diagnostics that must state how each side was routed. */
   private readonly slugProvenance = new Map<Coordinate, string>();
   private readonly diagnostics: Diagnostic[] = [];
+  /** Maps a source to where it is in the spec as written; identity by default.
+   *  Applied only to what readers see (diagnostics and their messages), since
+   *  resolving every registration's pointer would cost a lookup per node. */
+  private readonly written: (source: string | undefined) => string | undefined;
 
-  constructor(collection: string) {
+  constructor(collection: string, written?: (source: string | undefined) => string | undefined) {
     this.collection = collection;
+    this.written = written ?? ((source) => source);
     if (!isCollectionName(collection)) {
       this.diagnostics.push({
         level: "error",
@@ -435,8 +494,10 @@ export class CoordinateRegistry {
     const existing = this.byCoordinate.get(coordinate);
     if (existing) {
       const incoming = { source, synthesized };
-      const hint = synthesizedFixHint([existing, incoming]);
-      const knownOwners = [existing.source, source].filter((s): s is string => !!s);
+      const hint = synthesizedFixHint(
+        [existing, incoming].map((reg) => ({ ...reg, source: this.written(reg.source) })),
+      );
+      const knownOwners = [existing.source, source].map(this.written).filter((s): s is string => !!s);
       const owners = knownOwners.length ? ` (registered at ${knownOwners.join(" and ")})` : "";
       const pointer =
         (existing.synthesized ? existing.source : undefined) ??
@@ -496,7 +557,7 @@ export class CoordinateRegistry {
     if (prior !== undefined && prior !== coordinate) {
       const priorReg = this.byCoordinate.get(prior);
       const currReg = this.byCoordinate.get(coordinate);
-      const at = (reg?: Registration) => (reg?.source ? ` (${reg.source})` : "");
+      const at = (reg?: Registration) => (reg?.source ? ` (${this.written(reg.source)})` : "");
       const via = (c: Coordinate) => {
         const p = this.slugProvenance.get(c);
         return p ? ` [resolved via ${p}]` : "";
@@ -508,15 +569,23 @@ export class CoordinateRegistry {
       const kinds = [prior, coordinate].map((c) => this.slugProvenance.get(c));
       const advice = kinds.includes("override")
         ? `Adjust the \`routes.operations\` override target for one of them so their URLs stay distinct.`
+        : kinds.includes("extension")
+          ? `Change the \`x-nimbus-route\` of one of them so their URLs stay distinct.`
         : kinds.includes("derived")
           ? `Pin an explicit \`routes.operations\` override for one of them so their URLs stay distinct — ` +
-            `a resource-action-v1 slug is derived from the operation's method and path, so renaming the operationId will not change it.`
+            `a derived slug comes from the operation's method and path, so renaming the operationId will not change it.`
           : `Rename one operation, schema, tag, or webhook so their URLs stay distinct.`;
+      // A tag page's segment is set in config, so name that remedy when a tag is one side.
+      const tag = [coordinate, prior].find((c) => c.startsWith("tags."))?.slice("tags.".length);
+      const tagAdvice = tag ? ` Or give tag "${tag}" another segment in \`routes.tagSegments\`.` : "";
       this.error(
         `pages "${prior}"${at(priorReg)}${via(prior)} and "${coordinate}"${at(currReg)}${via(coordinate)} both map to the ` +
           `route slug "${slug || "(index)"}". ` +
           advice +
-          synthesizedFixHint([priorReg ?? {}, currReg ?? {}]),
+          tagAdvice +
+          synthesizedFixHint(
+            [priorReg, currReg].map((reg) => ({ ...reg, source: this.written(reg?.source) })),
+          ),
         coordinate,
         currReg?.source ?? source,
       );
@@ -562,10 +631,10 @@ export class CoordinateRegistry {
   }
 
   private error(message: string, coordinate?: Coordinate, source?: string, code?: string): void {
-    this.diagnostics.push({ level: "error", message, coordinate, source, code });
+    this.diagnostics.push({ level: "error", message, coordinate, source: this.written(source), code });
   }
 
   private warn(message: string, coordinate?: Coordinate, source?: string, code?: string): void {
-    this.diagnostics.push({ level: "warning", message, coordinate, source, code });
+    this.diagnostics.push({ level: "warning", message, coordinate, source: this.written(source), code });
   }
 }

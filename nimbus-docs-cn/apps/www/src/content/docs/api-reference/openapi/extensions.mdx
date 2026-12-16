@@ -1,0 +1,105 @@
+---
+title: Vendor extensions
+description: Show your spec's own x-* fields on API pages, typed, in your copies of the API components, and order a section's operations.
+aiGenerated: true
+sidebar:
+  order: 4
+---
+
+OpenAPI lets a spec carry its own facts in `x-*` fields, such as which plans can use an operation or whether it can't be undone. Nimbus ignores your own fields unless you list the ones you want. Listed fields are copied, unchanged, onto the pages that declare them, for your own components to show. Nimbus doesn't render them itself.
+
+A few common extensions Nimbus reads without listing, such as `x-nimbus-order` below and `x-tagGroups`. A security scheme's `x-displayName` is one of them: it names the scheme in the Authorization section and the Markdown version (as `label` on each `auth` entry), with its key beside it in the Markdown. Without it, the scheme is named by its key. An existing site upgrades `@cloudflare/nimbus-docs` first, then updates the component with `nimbus-docs add api-layout --overwrite`, or follows the `api-auth-scheme-names` upgrade entry for a customized copy.
+
+```ts title="astro.config.ts"
+api: [{
+  collection: "api",
+  spec: "./src/api/openapi.yaml",
+  extensions: ["x-acme-plans", "x-acme-confirm", "x-acme-sensitive"],
+}],
+```
+
+A version can set its own `extensions`, which replaces the entry's list. Names must start with `x-`; `x-nimbus-*` is reserved. A listed name that no operation or field in a version declares logs one warning for that version.
+
+Values appear on:
+
+- operation pages, including webhooks, as `page.extensions`, from the operation object;
+- every field, as `field.extensions`: parameters, request bodies, response fields, additional media types, and fields on schema pages. A parameter's own value wins over its schema's, and a property's own value wins over the schema it references.
+
+Tag pages, schema-page headers, response objects, the sidebar, Markdown versions and `llms.txt` don't carry them. A field or operation with none of the listed names has no `extensions`.
+
+The [published spec](/api-reference/openapi/options#published-spec) keeps every `x-*` field, listed or not; set `publishSpec: false` to keep it unpublished.
+
+Read them in your copies of the API components. In `ApiBody.astro`, which already imports `Banner`, add the two lines to the frontmatter and the markup where the notice should appear, such as below the page actions:
+
+```astro title="src/components/ui/api-layout/ApiBody.astro"
+---
+const extensions = page.kind === "operation" ? page.extensions : undefined;
+const plans = extensions?.["x-acme-plans"];
+---
+{extensions?.["x-acme-confirm"] && (
+  <Banner variant="caution" content="This action can't be undone." />
+)}
+{Array.isArray(plans) && <p>Available on {plans.join(", ")}.</p>}
+```
+
+In `ApiFieldRow.astro`, import `Badge` and add the badge beside the field's other markers:
+
+```astro title="src/components/ui/api-field-row/ApiFieldRow.astro"
+---
+import { Badge } from "@/components/ui/badge";
+---
+{field.extensions?.["x-acme-sensitive"] === true && <Badge>Sensitive</Badge>}
+```
+
+Values are JSON. To type them, declare your extensions once, in a file of its own:
+
+```ts title="src/nimbus-api.d.ts"
+export {}; // makes this file a module, so the block below adds to Nimbus's types
+
+declare module "@cloudflare/nimbus-docs/types" {
+  interface ApiExtensions {
+    "x-acme-plans": string[];
+    "x-acme-confirm": boolean;
+  }
+}
+```
+
+`page.extensions?.["x-acme-plans"]` is then `string[] | undefined`; names you don't declare stay JSON values.
+
+## Operation and section URLs
+
+`x-nimbus-route` on an operation sets its page's URL, relative to the collection; on a tag, it sets that section's own segment. It needs a `routes` policy on the `api` entry, and a tag segment needs `resource-action-v2`. Without `routes`, Nimbus ignores it with one build warning and keeps the legacy URLs. Webhook pages always route at `webhooks/<key>`, so on a webhook it's ignored with a warning.
+
+```yaml title="openapi.yaml"
+tags:
+  - name: users
+    x-nimbus-route: people
+paths:
+  /zones/{zone_id}/dns_records:
+    get:
+      operationId: listDnsRecords
+      x-nimbus-route: dns/records/list   # → /api/dns/records/list/
+```
+
+A `routes.operations` or `routes.tagSegments` entry in the config wins over the extension, and the extension wins over the convention's own URL. Its value is checked like an override: lowercase kebab-case segments, no reserved first segment, one segment for a tag, and no two pages on one URL. Write it in the spec, or in a step that prepares the spec, when your URLs come from data the route conventions don't read, such as SDK method names. See [routes](/api-reference/openapi/routes).
+
+## Operation order
+
+Section pages, the sidebar, the [API home's index](/api-reference/large-apis#the-api-home) and the Markdown versions list a section's operations in the spec's path order. `x-nimbus-order` on an operation moves it ahead: lower numbers come first, and operations without it follow in path order; equal values keep path order too. Sections keep their order, and webhooks keep the spec's.
+
+A value that isn't a number, or `x-nimbus-order` anywhere but a path operation, is ignored with a build warning that names where it is. Set it in the spec, or in a step that prepares the spec before Nimbus reads it, for example from a CRUD rank so list, get, create, update and delete lead every section.
+
+```yaml title="openapi.yaml"
+paths:
+  /users:
+    get:
+      operationId: listUsers
+      x-nimbus-order: 1
+    post:
+      operationId: createUser
+      x-nimbus-order: 3
+  /users/{id}:
+    get:
+      operationId: getUser
+      x-nimbus-order: 2
+```

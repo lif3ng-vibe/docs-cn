@@ -15,6 +15,7 @@
  * an `NIMBUS_REGISTRY_URL` env override for local development.
  */
 
+import { coerce, lt } from "semver";
 import { z } from "astro/zod";
 
 import {
@@ -38,6 +39,8 @@ export interface ComponentItem {
   version?: string;
   dependencies: string[];
   registryDependencies: string[];
+  /** Next step to show after installing, in place of the `components.ts` hint. */
+  docs?: string;
   files: RegistryFile[];
 }
 
@@ -77,6 +80,7 @@ const componentItemSchema = z.object({
   registryDependencies: z.array(
     z.string().regex(SLUG_RE, "is not a valid registry slug"),
   ),
+  docs: z.string().optional(),
   files: z.array(registryFileSchema),
 });
 
@@ -104,6 +108,32 @@ function getBaseUrl(): string {
 /** The registry host in use (honors `NIMBUS_REGISTRY_URL`) — recorded as a component's `source`. */
 export function registrySource(): string {
   return getBaseUrl();
+}
+
+/**
+ * Warning string when the registry's components come from a different
+ * nimbus-docs release than the project's, else `null`. Pure.
+ *
+ * The registry is a single channel that updates when the docs site is
+ * deployed, so right after a release it can still serve the previous
+ * release's components (which may lack what the new package expects), and a
+ * project behind the latest release gets components newer than its package.
+ * Prerelease tags are ignored: a preview of 0.16.0 matches the 0.16.0 registry.
+ */
+export function registryVersionWarning(
+  registryVersion: string | undefined,
+  installedVersion: string | null,
+): string | null {
+  const core = (v: string | null | undefined) => (v ? coerce(v)?.version : undefined);
+  const registry = core(registryVersion);
+  const installed = core(installedVersion);
+  if (!registry || !installed || registry === installed) return null;
+  return lt(registry, installed)
+    ? `The registry (${getBaseUrl()}) still serves components from nimbus-docs ${registry}, ` +
+        `older than this project's ${installed}. It updates when the docs site is deployed for ` +
+        `${installed}; until then, components may lack features ${installed} documents.`
+    : `The registry serves components from nimbus-docs ${registry}, newer than this project's ` +
+        `${installed}. They may use APIs ${installed} lacks; update @cloudflare/nimbus-docs first.`;
 }
 
 /**
@@ -232,7 +262,119 @@ export async function fetchComponent(slug: string): Promise<ComponentItem> {
 }
 
 export async function fetchFeatureMarkdown(slug: string): Promise<string> {
-  const url = `${getBaseUrl()}/features/${slug}.md`;
+  return fetchGuideMarkdown(`features/${slug}.md`, slug);
+}
+
+/** The most a recipe can be: a Markdown file, not a download. */
+export const RECIPE_MAX_BYTES = 1_000_000;
+const RECIPE_TIMEOUT_MS = 30_000;
+
+// What's served goes straight into an agent, so it travels over https: plain
+// http lets anyone on the network rewrite it. Only this machine is exempt.
+function safeTransport(url: URL): boolean {
+  return (
+    url.protocol === "https:" ||
+    ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
+  );
+}
+
+export interface FetchedRecipe {
+  bytes: Uint8Array;
+  /** Where a redirect ended up, when that's a different origin. */
+  redirectedTo?: string;
+}
+
+/**
+ * A recipe at a URL the user typed (`add <url>`). Not the registry: redirects
+ * are followed (raw-file hosts redirect), and errors talk about the URL.
+ */
+export async function fetchRecipeUrl(url: string): Promise<FetchedRecipe> {
+  if (!safeTransport(new URL(url))) {
+    throw new Error(`${url} isn't https. A recipe goes straight to your agent, so it has to be.`);
+  }
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      headers: { accept: "text/markdown, text/plain;q=0.9" },
+      signal: AbortSignal.timeout(RECIPE_TIMEOUT_MS),
+    });
+  } catch (err) {
+    throw new Error(`Could not fetch ${url}: ${failure(err)}`);
+  }
+  const served = new URL(res.url || url);
+  if (!safeTransport(served)) {
+    await res.body?.cancel();
+    throw new Error(`${url} redirected to ${served.origin}, which isn't https.`);
+  }
+  if (!res.ok) throw new Error(`${url} returned ${res.status}.`);
+  // A recipe pipes straight into an agent; an HTML page is usually a GitHub
+  // file page pasted instead of the raw file.
+  if (contentType(res).includes("text/html")) {
+    await res.body?.cancel();
+    throw new Error(
+      `${url} returned an HTML page, not a recipe. Use the raw file's URL (on GitHub, the Raw button).`,
+    );
+  }
+  // The bytes, not text: the provenance note's digest is of what was served.
+  const bytes = await readCapped(res, url);
+  const redirectedTo = served.origin !== new URL(url).origin ? served.origin : undefined;
+  return redirectedTo ? { bytes, redirectedTo } : { bytes };
+}
+
+const tooBig = (url: string) =>
+  new Error(`${url} is over ${RECIPE_MAX_BYTES.toLocaleString("en-US")} bytes, too big for a recipe.`);
+
+// Stops reading at the cap rather than holding whatever a host sends.
+async function readCapped(res: Response, url: string): Promise<Uint8Array> {
+  if (Number(res.headers.get("content-length")) > RECIPE_MAX_BYTES) {
+    await res.body?.cancel();
+    throw tooBig(url);
+  }
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    const reader = res.body!.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > RECIPE_MAX_BYTES) {
+        await reader.cancel();
+        throw tooBig(url);
+      }
+      chunks.push(value);
+    }
+  } catch (err) {
+    if (size > RECIPE_MAX_BYTES) throw err;
+    throw new Error(`Could not read ${url}: ${failure(err)}`);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
+}
+
+function failure(err: unknown): string {
+  if (err instanceof Error && err.name === "TimeoutError") {
+    return `no answer in ${RECIPE_TIMEOUT_MS / 1000}s`;
+  }
+  return (err as Error & { cause?: Error }).cause?.message ?? (err as Error).message;
+}
+
+/**
+ * A content source's guide (`add source <name>`). The name is a listed
+ * registry name, never a URL: the URL form fetches the fixed `from-url` guide.
+ */
+export async function fetchSourceMarkdown(name: string): Promise<string> {
+  if (!SLUG_RE.test(name)) throw new Error(`"${name}" is not a valid source name.`);
+  return fetchGuideMarkdown(`sources/${name}.md`, name);
+}
+
+async function fetchGuideMarkdown(relative: string, slug: string): Promise<string> {
+  const url = `${getBaseUrl()}/${relative}`;
   const res = await httpGet(url, "text/markdown");
 
   // Features pipe straight into a coding agent; markdown can't be schema-

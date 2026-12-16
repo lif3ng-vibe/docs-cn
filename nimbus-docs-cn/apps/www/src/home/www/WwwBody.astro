@@ -1,0 +1,123 @@
+---
+import "../styles/www.css";
+// The www page body: shared by /www, /brand-lab (recoloured) and /variants/v.
+// The thesis sentence, the story (Write, Own), Features bento, Extend registry, questions. (Quotes are parked in Quotes.astro.)
+// Header treatments chosen Oct 9: write 1, read 2, own 5 (inset), features 1, extend 2.
+import SampleShot from "./SampleShot.astro";
+import StoryWrite from "./story/StoryWrite.astro";
+import ExpSentence from "./story/exp/ExpSentence.astro";
+import ExpVoice from "./story/exp/ExpVoice.astro";
+import ExpRibbon from "./story/exp/ExpRibbon.astro";
+import ExpStart from "./story/exp/ExpStart.astro";
+import Hero from "./Hero.astro";
+import Section from "../variants/Section.astro";
+import BentoAlive from "../variants/BentoAlive.astro";
+import { Icon } from "@/home/icon";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import { Accordion, AccordionTrigger, AccordionContent, AccordionGroup } from "./ui/accordion";
+import { SearchDialog } from "@/components/ui/search";
+import { sections as s } from "../variants/copy";
+import { faq, workflows } from "./content";
+
+const installCmd = "npx @cloudflare/create-nimbus-docs@latest";
+const big = "text-[22px] leading-7 text-foreground md:text-[26px] md:leading-8";
+---
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground">Skip to content</a>
+
+  <!-- Theme: same storage key and resolution as the docs (stored pref, else OS). Runs before the page paints. -->
+  <script is:inline>
+    (() => {
+      const KEY = "ui-mode";
+      const media = matchMedia("(prefers-color-scheme: dark)");
+      const read = () => { try { const v = localStorage.getItem(KEY); return v === "dark" || v === "light" ? v : null; } catch { return null; } };
+      const apply = () => {
+        const mode = read() ?? (media.matches ? "dark" : "light");
+        const root = document.documentElement;
+        const still = root.style.colorScheme && root.style.colorScheme !== mode ? document.createElement("style") : null;
+        if (still) { still.textContent = "*,*::before,*::after{transition:none!important}"; document.head.appendChild(still); }
+        if (mode === "dark") root.setAttribute("data-mode", "dark"); else root.removeAttribute("data-mode");
+        root.style.colorScheme = mode;
+        if (still) requestAnimationFrame(() => requestAnimationFrame(() => still.remove()));
+      };
+      apply();
+      media.addEventListener("change", () => { if (!read()) apply(); });
+      addEventListener("storage", (e) => { if (e.key === KEY) apply(); });
+      window.__nbApplyTheme = apply;
+    })();
+  </script>
+
+  <SiteHeader />
+
+  <SearchDialog />
+
+  <main id="main" class="mx-auto max-w-[1440px] px-6">
+    <Hero />
+
+    <!-- The thesis: one sentence; each section after it proves a phrase of it -->
+    <section id="one-file" class="border-t border-border pt-14"><ExpSentence label={false} /></section>
+
+    <Section id="write" class="mt-14" label="Author" h1="Write with your team. And your agents." h2="Every page up to your standard." body="Write in your editor, your repo, or the tools you already use. Or hand the page to an agent. Every page meets the same standard." bodyClass="md:hidden" layout={1}>
+      {/* Desktop only: on a phone the demos below make the same points. */}
+      <div class="mt-12 hidden gap-10 md:grid md:grid-cols-2 md:gap-8">
+        {workflows.map((w) => (
+          <div>
+            <p class="text-[13px] leading-none text-muted-foreground">{w.label}</p>
+            <h3 class="mt-4 text-[22px] leading-7 font-medium">{w.title}</h3>
+            <ul class="mt-4 space-y-2 text-base leading-7 text-foreground/70">{w.items.map((it) => (<li class="flex gap-2.5"><Icon name="ph:check" class="mt-1.5 size-4 shrink-0 text-muted-foreground/70" />{it}</li>))}</ul>
+          </div>
+        ))}
+      </div>
+      <StoryWrite class="mt-12" />
+      <!-- Rules: lint, applied to an agent's draft -->
+      <div class="mt-20 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
+        <div>
+          <h3 class="text-[22px] leading-7 font-medium">Every author follows the same rules.</h3>
+          <p class="mt-3 max-w-md text-base leading-7 text-foreground/70"><code class="font-mono text-[14px]">nimbus-docs lint</code> holds an agent's draft to your writing rules, and <code class="font-mono text-[14px]">--fix</code> makes the fixes.</p>
+        </div>
+        <ExpVoice bare />
+      </div>
+    </Section>
+
+    <!-- Own: copy above, the screenshot alone on the chrome stage -->
+    <section id="own" class="mt-20 border-t border-border pt-20">
+      <figure>
+        <h2 class="max-w-3xl text-balance text-[22px] leading-7 md:text-[26px] md:leading-8"><span class="block text-foreground">Make it look like your product.</span><span class="block text-muted-foreground">Every file is yours to change.</span></h2>
+        <p class="mt-4 max-w-xl text-pretty text-lg leading-7 tracking-[0.01em] text-muted-foreground md:text-[18px] md:leading-7"><span class="md:hidden">The whole site is in your repo as plain files. Nimbus stays a dependency underneath, so an upgrade leaves them alone.</span><span class="hidden md:inline">{s.own.body}</span></p>
+        <div class="chrome-bg chrome-3 mt-12 overflow-hidden rounded-2xl border border-border px-6 pt-6 md:px-12 md:pt-12"><SampleShot /></div>
+        <figcaption class="mt-4 text-[13px] leading-5 text-muted-foreground">The Sample Co docs: the Nimbus starter with its own content.</figcaption>
+      </figure>
+    </section>
+
+    <Section id="everything" class="mt-20" label="Features" h1="Everything a docs site needs." h2="Built in, or one command away." layout={1}>
+      <BentoAlive class="mt-12" omit={["edit", "checks", "theme", "diagram", "try"]} />
+    </Section>
+
+    <Section id="extend" class="mt-20" label={s.extend.label} h1={s.extend.h1} h2="Components land as files. Features land as recipes." body="The registry installs in two modes. Components copy into your repo as source. Features arrive as a recipe that an agent applies to your site." layout={2}>
+      <div class="mt-12"><ExpRibbon bare /></div>
+    </Section>
+    <section class="mt-20 border-t border-border py-20" id="faq">
+      <div class="grid gap-6 md:grid-cols-2 md:gap-8">
+        <h2 class={big}>Questions</h2>
+        <AccordionGroup class="my-0 min-w-0 [&_.leading-relaxed]:leading-6!">
+          {faq.map(([q, a], i) => (
+            <Accordion open={i === 0}>
+              <AccordionTrigger>{q}</AccordionTrigger>
+              <AccordionContent>{a.includes(installCmd) ? <>{a.split(installCmd)[0]}<code class="font-mono text-[0.85em] text-foreground">{installCmd}</code>{a.split(installCmd)[1]}</> : a}</AccordionContent>
+            </Accordion>
+          ))}
+        </AccordionGroup>
+      </div>
+    </section>
+
+    <!-- Get started: the last thing before the footer -->
+    <section id="start" class="border-t border-border py-10"><ExpStart /></section>
+
+  </main>
+
+  <SiteFooter />
+
+<script>
+  import { codeCopy } from "@cloudflare/nimbus-docs/client";
+  codeCopy();
+</script>
