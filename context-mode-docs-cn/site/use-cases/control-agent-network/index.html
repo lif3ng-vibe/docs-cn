@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Control which sites your coding agent can reach — Context Mode</title>
-<meta name="description" content="Your agent can send code to a paste site in a URL. Protect blocks 19 known paste and drop sites, reads nested URLs, and can refuse hosts not on your list.">
+<title>管控编码智能体能访问哪些站点 — Context Mode</title>
+<meta name="description" content="你的智能体能把代码塞进一个 URL 发到 paste 站点。Protect 拦截 19 个已知的粘贴与投递站点，看得穿嵌套 URL，不在名单上的主机也能拒。">
 <link rel="canonical" href="https://contextmode.ai/use-cases/control-agent-network">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/use-cases/control-agent-network.md" title="Control which sites your coding agent can reach — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Control which sites your coding agent can reach — Context Mode">
-<meta property="og:description" content="Your agent can send code to a paste site in a URL. Protect blocks 19 known paste and drop sites, reads nested URLs, and can refuse hosts not on your list.">
+<meta property="og:title" content="管控编码智能体能访问哪些站点 — Context Mode">
+<meta property="og:description" content="你的智能体能把代码塞进一个 URL 发到 paste 站点。Protect 拦截 19 个已知的粘贴与投递站点，看得穿嵌套 URL，不在名单上的主机也能拒。">
 <meta property="og:url" content="https://contextmode.ai/use-cases/control-agent-network">
 <meta property="og:image" content="https://contextmode.ai/og/pages/use-cases-control-agent-network.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/use-cases-control-agent-network.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Use case · Protect: Block paste sites. Allow only the hosts you list.">
+<meta property="og:image:alt" content="用例 · 保护：拦截 paste 站点，只放行你列出的主机。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Control which sites your coding agent can reach — Context Mode">
-<meta name="twitter:description" content="Your agent can send code to a paste site in a URL. Protect blocks 19 known paste and drop sites, reads nested URLs, and can refuse hosts not on your list.">
+<meta name="twitter:title" content="管控编码智能体能访问哪些站点 — Context Mode">
+<meta name="twitter:description" content="你的智能体能把代码塞进一个 URL 发到 paste 站点。Protect 拦截 19 个已知的粘贴与投递站点，看得穿嵌套 URL，不在名单上的主机也能拒。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/use-cases-control-agent-network.png">
-<meta name="twitter:image:alt" content="Use case · Protect: Block paste sites. Allow only the hosts you list.">
+<meta name="twitter:image:alt" content="用例 · 保护：拦截 paste 站点，只放行你列出的主机。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/use-cases/control-agent-network#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://contextmode.ai/use-cases"},{"@type":"ListItem","position":3,"name":"Control agent network access","item":"https://contextmode.ai/use-cases/control-agent-network"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,98 +208,98 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/use-cases">Use cases</a></li><li><span aria-current="page">Control agent network access</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/use-cases">用例</a></li><li><span aria-current="page">管控智能体的网络访问</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Use case · Protect</p>
-      <h1 class="h2 p-h1">My agent sent our code to a paste site in a URL. <em>Block paste sites, or allow only the hosts you list.</em></h1>
-      <p class="hero-sub answer">Protect checks the host in each fetch and shell command before it runs, and each host a sandbox program connects to. It refuses 19 known paste and drop sites. Turn on "block other sites" and the gateway refuses each host a call names that is not on your list.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="control-agent-network">Get started free</a><a href="/docs-cn/context-mode/docs/protect#网站" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">用例 · 保护</p>
+      <h1 class="h2 p-h1">我的智能体把我们的代码塞进 URL，发到了一个 paste 站点。<em>拦截 paste 站点，或只放行你列出的主机。</em></h1>
+      <p class="hero-sub answer">Protect 在每次网页抓取和 shell 命令运行之前检查其中的主机，也检查沙箱程序实际连到的每个主机。它拒绝 19 个已知的粘贴与投递站点。打开“拦截其他网站”，凡调用点名而不在你名单上的主机，网关一律拒绝。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="control-agent-network">免费开始</a><a href="/docs-cn/context-mode/docs/protect#网站" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><style>.control-agent-network-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.control-agent-network-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff;min-width:0;overflow-wrap:anywhere}.control-agent-network-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.control-agent-network-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink)}.control-agent-network-box.on{border:1.5px solid var(--accent)}.control-agent-network-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.control-agent-network-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.control-agent-network-box li.k{background:var(--bg-alt);color:var(--text-3)}.control-agent-network-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.control-agent-network-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.control-agent-network-flow{grid-template-columns:minmax(0,1fr)}.control-agent-network-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk93" id="pk93-0" checked aria-label="Paste site"><input class="x-tab-in" type="radio" name="pk93" id="pk93-1" aria-label="Hidden in a URL"><input class="x-tab-in" type="radio" name="pk93" id="pk93-2" aria-label="Site not on list"><input class="x-tab-in" type="radio" name="pk93" id="pk93-3" aria-label="Host built in code"><input class="x-tab-in" type="radio" name="pk93" id="pk93-4" aria-label="Your localhost"><input class="x-tab-in" type="radio" name="pk93" id="pk93-5" aria-label="Site on your list"><div class="x-pick-h"><span>Your agent tries</span><div class="x-pick-opts"><label for="pk93-0">Paste site</label><label for="pk93-1">Hidden in a URL</label><label for="pk93-2">Site not on list</label><label for="pk93-3">Host built in code</label><label for="pk93-4">Your localhost</label><label for="pk93-5">Site on your list</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">The agent fetches a paste site with your code in the URL.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Known paste and drop sites</b><p>19 hosts and their subdomains, such as pastebin.com, transfer.sh, 0x0.st and webhook.site. On in Balanced and Locked down.</p></div><pre class="x-pre">WebFetch https://pastebin.com/raw/x
+    <div class="p-visual"><style>.control-agent-network-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.control-agent-network-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff;min-width:0;overflow-wrap:anywhere}.control-agent-network-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.control-agent-network-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink)}.control-agent-network-box.on{border:1.5px solid var(--accent)}.control-agent-network-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.control-agent-network-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.control-agent-network-box li.k{background:var(--bg-alt);color:var(--text-3)}.control-agent-network-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.control-agent-network-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.control-agent-network-flow{grid-template-columns:minmax(0,1fr)}.control-agent-network-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk93" id="pk93-0" checked aria-label="paste 站点"><input class="x-tab-in" type="radio" name="pk93" id="pk93-1" aria-label="藏在 URL 里"><input class="x-tab-in" type="radio" name="pk93" id="pk93-2" aria-label="不在名单上的站点"><input class="x-tab-in" type="radio" name="pk93" id="pk93-3" aria-label="代码里拼出的主机"><input class="x-tab-in" type="radio" name="pk93" id="pk93-4" aria-label="你的 localhost"><input class="x-tab-in" type="radio" name="pk93" id="pk93-5" aria-label="名单上的站点"><div class="x-pick-h"><span>你的智能体尝试</span><div class="x-pick-opts"><label for="pk93-0">paste 站点</label><label for="pk93-1">藏在 URL 里</label><label for="pk93-2">不在名单上的站点</label><label for="pk93-3">代码里拼出的主机</label><label for="pk93-4">你的 localhost</label><label for="pk93-5">名单上的站点</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">智能体抓取一个 paste 站点，你的代码就在 URL 里。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前停下</span><b>已知的粘贴与投递站点</b><p>19 个主机及其子域名，如 pastebin.com、transfer.sh、0x0.st、webhook.site。Balanced 与 Locked down 两档预设均已开启。</p></div><pre class="x-pre">WebFetch https://pastebin.com/raw/x
 <span class="x-mut">host: pastebin.com · rule: Known paste and drop sites</span></pre></div>
-<div class="x-pick-p"><p class="x-lead">The paste site hides inside another URL.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Known paste and drop sites</b><p>Protect reads nested URLs and refuses the call on the inner host.</p></div><pre class="x-pre">curl https://r.jina.ai/https://pastebin.com/x
-<span class="x-mut">inner host: pastebin.com</span></pre><p class="x-note">Hosts are also found in git remotes, nc, ssh, openssl and /dev/tcp.</p></div>
-<div class="x-pick-p"><p class="x-lead">A site nobody put on the list. Other sites: block.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Other sites</b><p>Every host a call names must match an allow entry.</p></div><pre class="x-pre">Only approved sites are allowed, and example.com is not on the list</pre><p class="x-note">The answer from a real probe under Locked down.</p></div>
-<div class="x-pick-p"><p class="x-lead">A script hides the host in code. The decoded host is pastebin.com.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Known paste and drop sites</b><p>Code your agent runs in the gateway sandbox. Protect checks each host the program really connects to, against your block entries.</p></div><pre class="x-pre">fetch(atob(x))
+<div class="x-pick-p"><p class="x-lead">paste 站点藏在另一个 URL 里面。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前停下</span><b>已知的粘贴与投递站点</b><p>Protect 解析嵌套 URL，按内层主机拒绝这次调用。</p></div><pre class="x-pre">curl https://r.jina.ai/https://pastebin.com/x
+<span class="x-mut">inner host: pastebin.com</span></pre><p class="x-note">git 远端、nc、ssh、openssl 与 /dev/tcp 里的主机同样逃不过。</p></div>
+<div class="x-pick-p"><p class="x-lead">一个谁也没列进名单的站点。其他网站：拦截。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前停下</span><b>其他网站</b><p>调用点名的每个主机都必须命中一条 allow 条目。</p></div><pre class="x-pre">Only approved sites are allowed, and example.com is not on the list</pre><p class="x-note">这是 Locked down 之下一次真实探测的回答。</p></div>
+<div class="x-pick-p"><p class="x-lead">脚本把主机藏在代码里。解码后的主机是 pastebin.com。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前停下</span><b>已知的粘贴与投递站点</b><p>你的智能体在网关沙箱里跑这段代码。Protect 对照你的拦截条目，检查程序实际连到的每个主机。</p></div><pre class="x-pre">fetch(atob(x))
 <span class="x-mut">connects to: pastebin.com</span></pre></div>
-<div class="x-pick-p"><p class="x-lead">Your own dev server, while other sites are blocked.</p><div class="x-vd ok"><span class="x-vd-b">Runs</span><b>localhost is exempt</b><p>Local calls run, so tests against your app still work.</p></div><pre class="x-pre">curl http://localhost/health</pre></div>
-<div class="x-pick-p"><p class="x-lead">A host on your list. Allow entry: github.com and subdomains.</p><div class="x-vd ok"><span class="x-vd-b">Runs</span><b>Sites: github.com</b><p>The host matches an allow entry, so the clone runs. evilgithub.com never matches github.com.</p></div><pre class="x-pre">git clone https://github.com/acme/app</pre></div>
+<div class="x-pick-p"><p class="x-lead">你自己的开发服务器，而其他网站都拦着。</p><div class="x-vd ok"><span class="x-vd-b">放行</span><b>localhost 豁免</b><p>本地调用照常运行，对着你的应用跑测试不受影响。</p></div><pre class="x-pre">curl http://localhost/health</pre></div>
+<div class="x-pick-p"><p class="x-lead">名单上的主机。allow 条目：github.com 及其子域名。</p><div class="x-vd ok"><span class="x-vd-b">放行</span><b>网站规则：github.com</b><p>主机命中一条 allow 条目，克隆照常运行。evilgithub.com 永远不会命中 github.com。</p></div><pre class="x-pre">git clone https://github.com/acme/app</pre></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">A URL can carry your code out. <em>One call is enough.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">一个 URL 就能把你的代码带出去。<em>一次调用就够了。</em></h2></div></div>
     <div class="p-grid c3">
-      <div><b>The agent fetches without asking</b><p>A web fetch or a <code>curl</code> looks like normal work, and it runs at once.</p></div>
-      <div><b>Paste sites are where data lands</b><p>A host such as pastebin.com or webhook.site takes whatever the agent sends.</p></div>
-      <div><b>The host is not always in plain sight</b><p>It can sit inside another URL, in a git remote, or in a script that builds it in code. Protect reads the inner host: <code>curl https://r.jina.ai/https://pastebin.com/x</code> is refused on pastebin.com.</p></div>
+      <div><b>智能体不经你允许就抓取</b><p>一次网页抓取或一条 <code>curl</code>，看起来就像正常干活，而且立刻就跑。</p></div>
+      <div><b>paste 站点是数据的落脚点</b><p>pastebin.com、webhook.site 这样的主机，智能体发什么就收什么。</p></div>
+      <div><b>主机不总摆在明面上</b><p>它可以藏在另一个 URL 里、一条 git 远端里，或在脚本里用代码拼出来。Protect 读得到内层主机：<code>curl https://r.jina.ai/https://pastebin.com/x</code> 会按 pastebin.com 遭到拒绝。</p></div>
     </div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">Every host is checked. <em>Before the call runs.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">每个主机都被检查。<em>在调用运行之前。</em></h2></div></div>
     <ol class="p-steps">
-      <li><span>01</span><b>Pick a preset or write Sites rules</b><p>Balanced and Locked down block the paste sites. Add a Sites rule by host, by host and subdomains, or by IP range, with an optional port.</p></li>
-      <li><span>02</span><b>Turn on "block other sites"</b><p>Locked down does this for you. Then every host a call names must be on your allowlist (an allow entry). localhost stays open.</p></li>
-      <li><span>03</span><b>Protect reads each call</b><p>It finds hosts in commands, web fetches, tool-server inputs and nested URLs. A blocked call never runs, and the agent reads why.</p></li>
+      <li><span>01</span><b>选预设，或自己写网站规则</b><p>Balanced 与 Locked down 会拦截 paste 站点。网站规则可按主机写、按主机加子域名写，或按 IP 段写，端口可选。</p></li>
+      <li><span>02</span><b>打开“拦截其他网站”</b><p>Locked down 会替你打开。此后调用点名的每个主机都必须在你的名单上（一条 allow 条目）。localhost 保持开放。</p></li>
+      <li><span>03</span><b>Protect 逐条判读调用</b><p>它从命令、网页抓取、工具服务器输入和嵌套 URL 里找出主机。被拦截的调用永不执行，智能体会读到原因。</p></li>
     </ol>
     <figure class="control-agent-network-flow">
-      <div class="control-agent-network-box"><b>Your agent</b>Asks to run <code>curl r.jina.ai/https://pastebin.com/x</code>.</div>
+      <div class="control-agent-network-box"><b>你的智能体</b>请求运行 <code>curl r.jina.ai/https://pastebin.com/x</code>。</div>
       <div class="control-agent-network-arrow">→</div>
-      <div class="control-agent-network-box on"><b>Context Mode · Protect</b>Checks every host in the call before the client runs it.<ul><li>Finds the inner host: pastebin.com</li><li>Matches "Known paste and drop sites"</li><li class="k">Writes the block to the decision log, with the host and no command text</li></ul></div>
+      <div class="control-agent-network-box on"><b>Context Mode · Protect</b>在客户端运行之前检查调用里的每个主机。<ul><li>找出内层主机：pastebin.com</li><li>命中“已知的粘贴与投递站点”</li><li class="k">把这次拦截写进决策日志，记录主机，不含命令文本</li></ul></div>
       <div class="control-agent-network-arrow">→</div>
-      <div class="control-agent-network-box"><b>The model</b>Reads the refusal and why. Nothing leaves for the paste site.</div>
-      <figcaption>Your agent asks for the call. Protect, in blue, finds the host inside the URL and refuses it on the gateway. The request to the paste site is never made.</figcaption>
+      <div class="control-agent-network-box"><b>模型</b>读到拒绝和原因。什么都不会发往那个 paste 站点。</div>
+      <figcaption>你的智能体请求这次调用。蓝色的这一格是 Protect，它找出 URL 里的主机并在网关上拒绝。发往 paste 站点的请求根本不会发出。</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">Tested on production. <em>With the limits written down.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">在生产环境实测过。<em>限制也写得明明白白。</em></h2></div></div>
     <div class="p-stats">
-      <div><b>19 hosts</b><span>paste and drop sites blocked, with their subdomains, in Balanced and Locked down</span></div>
-      <div><b>5 network cases</b><span>in the 103 matrix cases of the production run, all passing</span></div>
+      <div><b>19 个主机</b><span>被拦截的粘贴与投递站点，含子域名，Balanced 与 Locked down 均开启</span></div>
+      <div><b>5 个网络用例</b><span>生产实测 103 个矩阵用例之中，全部通过</span></div>
     </div>
-    <h3>Where Protect checks the host</h3>
+    <h3>Protect 在哪里检查主机</h3>
     <div class="tablewrap vs-wrap"><table class="vs">
-      <thead><tr><th>Where the call runs</th><th class="me">What Protect does</th><th>Limit</th></tr></thead>
+      <thead><tr><th>调用在哪里运行</th><th class="me">Protect 做什么</th><th>限制</th></tr></thead>
       <tbody>
-        <tr><td>Shell commands and web fetches</td><td class="me">Reads hosts in <code>curl</code>, git remotes, <code>nc</code>, <code>ssh</code>, <code>openssl</code>, <code>/dev/tcp</code> and nested URLs</td><td>A host built at run time is not read; with "block other sites" on, it is refused</td></tr>
-        <tr><td>Gateway sandbox (<code>context-mode-run-code</code>)</td><td class="me">Checks each host the program really connects to, so <code>fetch(atob(x))</code> to a blocked host is caught</td><td>Gets your block entries only; "block other sites" is decided at the gateway</td></tr>
-        <tr><td>Local scripts (<code>context-mode-run-local</code>)</td><td class="me">Reads the code first; a guard in the script checks URLs against your block entries</td><td>The guard is advisory: a hostile program can get around it</td></tr>
-        <tr><td>Tool servers</td><td class="me">Decides which servers and tools the agent may call, and reads hosts in their inputs</td><td>A server's own network traffic is not controlled</td></tr>
+        <tr><td>shell 命令与网页抓取</td><td class="me">从 <code>curl</code>、git 远端、<code>nc</code>、<code>ssh</code>、<code>openssl</code>、<code>/dev/tcp</code> 与嵌套 URL 里读出主机</td><td>运行时才拼出的主机读不到；开着“拦截其他网站”时会被拒绝</td></tr>
+        <tr><td>网关沙箱（<code>context-mode-run-code</code>）</td><td class="me">检查程序实际连到的每个主机，连到被拦主机的 <code>fetch(atob(x))</code> 一样被抓</td><td>只拿到你的拦截条目；“拦截其他网站”由网关裁决</td></tr>
+        <tr><td>本地脚本（<code>context-mode-run-local</code>）</td><td class="me">先读代码；脚本里的一段守卫按你的拦截条目检查 URL</td><td>守卫只是提示性的：恶意程序可以绕开它</td></tr>
+        <tr><td>工具服务器</td><td class="me">裁决智能体可以调用哪些服务器与工具，并读取其输入中的主机</td><td>服务器自身的网络流量不受控制</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">Without "block other sites", the paste-site rule slows a leak and does not stop it. Data sent in a query string or DNS lookup is not caught, and pushes to unknown remotes are not covered yet. Blocking is verified on Claude Code and Codex. Pi calls are recorded, not blocked. <a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">How enforcement works</a>. <a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">Method and sources →</a></p>
+    <p class="p-src">不开“拦截其他网站”时，paste 站点规则只能拖慢泄露，拦不住它。随查询字符串或 DNS 查询发出去的数据抓不到，推到未知远端的操作暂时也不在覆盖范围。拦截已在 Claude Code 与 Codex 上验证；Pi 的调用只记录，不拦截。<a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">执行机制如何工作</a>。<a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">方法与来源 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">用<em>保护</em>把它配置起来。</h2></div></div>
     <div class="p-grid c2">
-      <div><b><a href="/docs-cn/context-mode/protect">Protect</a></b><p>Rules for every tool call, checked before your client runs it. In every plan; off until you turn it on.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/protect">Protect docs</a></b><p>Sites rules, the presets, where each check runs, and the limits.</p></div>
-      <div><b><a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">The test report</a></b><p>How we tried to get past the rules, and the 126 checks.</p></div>
-      <div><b><a href="/docs-cn/context-mode/pricing">Plans</a></b><p>Start free. On Standard, the team's Protect rules cover every member, and an agent cannot loosen them.</p></div>
+      <div><b><a href="/docs-cn/context-mode/protect">保护</a></b><p>管住每一次工具调用的规则，在你的客户端运行之前检查。每档套餐都有；开启后才生效。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/protect">保护文档</a></b><p>网站规则、三档预设，每项检查在哪里运行，以及限制。</p></div>
+      <div><b><a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">测试报告</a></b><p>我们怎么设法绕过规则，以及那 126 项检查。</p></div>
+      <div><b><a href="/docs-cn/context-mode/pricing">套餐</a></b><p>免费开始。Standard 档里，团队的保护规则覆盖每位成员，智能体无法放宽。</p></div>
     </div>
-    <p class="p-src">Related: <a href="/docs-cn/context-mode/use-cases/block-env-secrets">Block .env and secrets</a> · <a href="/docs-cn/context-mode/solutions/secure-coding-agents">Secure coding agents</a> · <a href="/docs-cn/context-mode/solutions/security-teams">For security teams</a></p>
+    <p class="p-src">相关：<a href="/docs-cn/context-mode/use-cases/block-env-secrets">拦截 .env 与密钥</a> · <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a> · <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a></p>
   </div>
 </section>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Block paste sites. <em>Allow only your list.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="control-agent-network">Get started free →</a><a href="/docs-cn/context-mode/docs/protect#网站" class="sec">Read the docs →</a></div>
+      <h2>拦住 paste 站点。<em>只放行你的名单。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 一条命令接好你的智能体。免费开始：10,000 次请求，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="control-agent-network">免费开始 →</a><a href="/docs-cn/context-mode/docs/protect#网站" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>

@@ -23,7 +23,7 @@
 | B3 | docs/engine/*（engine 及 14 子页） | 15 | ✅ | （下批回填） |
 | B4 | guides×2 + open-source×2 + brand/about/contact/privacy/security/partners×6 + compare×2 + benchmarks×2 | 14 | ✅ | （下批回填） |
 | B5 | solutions（索引 + 13 子页） | 14 | ✅ | （下批回填） |
-| B6 | use-cases（索引 + 18 子页） | 19 | ⬜ | — |
+| B6 | use-cases（索引 + 18 子页） | 19 | ✅ | （下批回填） |
 | B7 | blog（索引 + 28 篇） | 29 | ⬜ | — |
 | C | 阶段 B 验证 + 阶段 C 五处同步 + 收官 | — | ⬜ | — |
 

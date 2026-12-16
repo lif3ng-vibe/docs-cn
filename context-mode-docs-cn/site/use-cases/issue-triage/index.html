@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Issue triage and git history in a short reply — Context Mode</title>
-<meta name="description" content="The free context-mode plugin sorts GitHub issues, pull requests and git history on your machine. 40 issues as JSON, 178.7 KB, reached the model as 0.8 KB.">
+<title>一段短回复完成 issue 分诊与 git 历史 — Context Mode</title>
+<meta name="description" content="免费的 context-mode 插件在你的机器上整理 GitHub issue、拉取请求与 git 历史。40 个 issue 以 JSON 计 178.7 KB，到达模型的只有 0.8 KB。">
 <link rel="canonical" href="https://contextmode.ai/use-cases/issue-triage">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/use-cases/issue-triage.md" title="Issue triage and git history in a short reply — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Issue triage and git history in a short reply — Context Mode">
-<meta property="og:description" content="The free context-mode plugin sorts GitHub issues, pull requests and git history on your machine. 40 issues as JSON, 178.7 KB, reached the model as 0.8 KB.">
+<meta property="og:title" content="一段短回复完成 issue 分诊与 git 历史 — Context Mode">
+<meta property="og:description" content="免费的 context-mode 插件在你的机器上整理 GitHub issue、拉取请求与 git 历史。40 个 issue 以 JSON 计 178.7 KB，到达模型的只有 0.8 KB。">
 <meta property="og:url" content="https://contextmode.ai/use-cases/issue-triage">
 <meta property="og:image" content="https://contextmode.ai/og/pages/use-cases-issue-triage.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/use-cases-issue-triage.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Use case · Free plugin: 40 issues, 178.7 KB. The model reads 0.8 KB.">
+<meta property="og:image:alt" content="用例 · 免费插件：40 个 issue，178.7 KB。模型读取 0.8 KB。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Issue triage and git history in a short reply — Context Mode">
-<meta name="twitter:description" content="The free context-mode plugin sorts GitHub issues, pull requests and git history on your machine. 40 issues as JSON, 178.7 KB, reached the model as 0.8 KB.">
+<meta name="twitter:title" content="一段短回复完成 issue 分诊与 git 历史 — Context Mode">
+<meta name="twitter:description" content="免费的 context-mode 插件在你的机器上整理 GitHub issue、拉取请求与 git 历史。40 个 issue 以 JSON 计 178.7 KB，到达模型的只有 0.8 KB。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/use-cases-issue-triage.png">
-<meta name="twitter:image:alt" content="Use case · Free plugin: 40 issues, 178.7 KB. The model reads 0.8 KB.">
+<meta name="twitter:image:alt" content="用例 · 免费插件：40 个 issue，178.7 KB。模型读取 0.8 KB。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/use-cases/issue-triage#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://contextmode.ai/use-cases"},{"@type":"ListItem","position":3,"name":"Issue triage and git history","item":"https://contextmode.ai/use-cases/issue-triage"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,75 +209,75 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/use-cases">Use cases</a></li><li><span aria-current="page">Issue triage and git history</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/use-cases">用例</a></li><li><span aria-current="page">issue 分诊与 git 历史</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Use case · Free plugin</p>
-      <h1 class="h2 p-h1">I asked my agent to sort 40 new issues. <em>Now the model reads the groups and the counts.</em></h1>
-      <p class="hero-sub answer">The free context-mode plugin lets your agent read a full issue list, a pull request list or hundreds of commits on your machine. A short script groups and counts them. On the Vite repository, 40 GitHub issues as JSON came to 178.7 KB, and the model read 0.8 KB.</p>
-      <div class="p-cta"><a href="/docs-cn/context-mode/docs/engine/install" class="btn btn-primary" data-install="uc-issue-triage-hero" data-cta-link="uc-issue-triage-hero">Install the free plugin</a><a href="/docs-cn/context-mode/docs/engine/security" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">用例 · 免费插件</p>
+      <h1 class="h2 p-h1">我让智能体分诊 40 个新 issue。<em>现在模型读到的是分组和数量。</em></h1>
+      <p class="hero-sub answer">免费的 context-mode 插件让你的智能体在自己机器上读完整的 issue 列表、拉取请求列表或几百条提交，再由一小段脚本分组计数。在 Vite 仓库上，40 个 GitHub issue 以 JSON 计 178.7 KB，模型实际读到的只有 0.8 KB。</p>
+      <div class="p-cta"><a href="/docs-cn/context-mode/docs/engine/install" class="btn btn-primary" data-install="uc-issue-triage-hero" data-cta-link="uc-issue-triage-hero">安装免费插件</a><a href="/docs-cn/context-mode/docs/engine/security" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk99" id="pk99-0" aria-label="Full list"><input class="x-tab-in" type="radio" name="pk99" id="pk99-1" checked aria-label="Free plugin"><div class="x-pick-h"><span>Sort the open bugs and pick three to fix first.</span><div class="x-pick-opts"><label for="pk99-0">Full list</label><label for="pk99-1">Free plugin</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">Full list: every body, label and comment reaches the model.</p><div class="x-sz"><div><span>gh issue list prints</span><i style="--w:100%"></i><b>178.7 KB</b></div><div><span>The model reads</span><i class="o" style="--w:100%"></i><b>178.7 KB</b></div></div><p class="x-note">Every later call sends it again.</p></div>
-<div class="x-pick-p"><p class="x-lead">Free plugin: a script groups and counts the issues on your machine.</p><div class="x-sz"><div><span>The script reads</span><i style="--w:100%"></i><b>178.7 KB</b></div><div><span>The model reads</span><i class="o" style="--w:0.5%"></i><b>0.8 KB</b></div></div><div class="x-ka"><div><p>Sent to the model</p><ul><li>The groups by area, the likely duplicates and three picks</li></ul></div><div class="arc"><p>Kept on your machine</p><ul><li>The full JSON, searchable with ctx_search</li></ul></div></div></div>
+    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk99" id="pk99-0" aria-label="完整列表"><input class="x-tab-in" type="radio" name="pk99" id="pk99-1" checked aria-label="免费插件"><div class="x-pick-h"><span>把 open 状态的 bug 分好组，挑三个先修。</span><div class="x-pick-opts"><label for="pk99-0">完整列表</label><label for="pk99-1">免费插件</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">完整列表：每条正文、每个标签和每条评论都会送到模型。</p><div class="x-sz"><div><span>gh issue list 打印出</span><i style="--w:100%"></i><b>178.7 KB</b></div><div><span>模型读取</span><i class="o" style="--w:100%"></i><b>178.7 KB</b></div></div><p class="x-note">之后的每次调用都会把它再发一遍。</p></div>
+<div class="x-pick-p"><p class="x-lead">免费插件：由脚本在你的机器上给 issue 分组计数。</p><div class="x-sz"><div><span>脚本读取</span><i style="--w:100%"></i><b>178.7 KB</b></div><div><span>模型读取</span><i class="o" style="--w:0.5%"></i><b>0.8 KB</b></div></div><div class="x-ka"><div><p>发给模型</p><ul><li>按领域分好的组、疑似重复项和三个优先修复项</li></ul></div><div class="arc"><p>留在你的机器上</p><ul><li>完整 JSON，可用 ctx_search 检索</li></ul></div></div></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">Each issue brings its body, labels and comments. <em>The list gets big.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">每个 issue 都带着正文、标签和评论。<em>列表于是变得很大。</em></h2></div></div>
     <div class="p-grid c3">
-      <div><b>Monday morning, 40 new issues</b><p>You ask your agent to sort them by area, find the duplicates and pick the three to fix first.</p></div>
-      <div><b>The JSON is large</b><p>With bodies, labels, comments and reactions, the list is larger than most source files.</p></div>
-      <div><b>Pull requests and commits too</b><p>Check runs and <code>git log --stat</code> over hundreds of commits grow the same way.</p></div>
+      <div><b>周一早上，40 个新 issue</b><p>你让智能体按领域分组、找出重复项，再挑出三个先修的。</p></div>
+      <div><b>JSON 本身就很大</b><p>算上正文、标签、评论和 reaction，这份列表比大多数源码文件还大。</p></div>
+      <div><b>拉取请求和提交也一样</b><p>几百条提交的检查运行和 <code>git log --stat</code>，也按同样的方式膨胀。</p></div>
     </div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">A script sorts the list. <em>The model reads the result.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">脚本先把列表整理好。<em>模型只读结果。</em></h2></div></div>
     <ol class="p-steps">
-      <li><span>01</span><b>The command runs in the sandbox</b><p>The agent runs <code>gh</code> or <code>git</code> through <code>ctx_execute</code>, on your machine.</p></li>
-      <li><span>02</span><b>A short script groups and counts</b><p>It sorts the items by area, label or file. The model reads its print.</p></li>
-      <li><span>03</span><b>The full list stays searchable</b><p>The JSON stays in the local index. When you ask about one issue later, the agent searches for it and reads that issue.</p></li>
+      <li><span>01</span><b>命令在沙箱里运行</b><p>智能体通过 <code>ctx_execute</code> 在你的机器上运行 <code>gh</code> 或 <code>git</code>。</p></li>
+      <li><span>02</span><b>一小段脚本分组计数</b><p>它按领域、标签或文件给条目排序，模型只读它的输出。</p></li>
+      <li><span>03</span><b>完整列表仍可检索</b><p>JSON 留在本地索引里。之后你再问起某个 issue，智能体会搜索索引，只读那一条。</p></li>
     </ol>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">Three lists, measured. <em>The model reads under 1 KB of each.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">三份列表，逐一测量。<em>每份模型读到的都不到 1 KB。</em></h2></div></div>
     <div class="tablewrap vs-wrap"><table class="vs">
-      <thead><tr><th>List</th><th>Full output</th><th class="me">The model read</th><th>Time</th></tr></thead>
+      <thead><tr><th>列表</th><th>完整输出</th><th class="me">模型读取</th><th>耗时</th></tr></thead>
       <tbody>
-        <tr><td>GitHub issues (<code>gh issue list --json</code>, vitejs/vite, 40 items)</td><td>178.7 KB</td><td class="me">0.8 KB</td><td>65 ms</td></tr>
-        <tr><td>GitHub pull requests with checks (<code>gh pr list --json</code>, vitejs/vite, 25 items)</td><td>190.9 KB</td><td class="me">0.8 KB</td><td>79 ms</td></tr>
-        <tr><td>Commit history with file stats (<code>git log --stat</code>, 300 commits, vitejs/vite)</td><td>160.5 KB</td><td class="me">0.3 KB</td><td>66 ms</td></tr>
+        <tr><td>GitHub issue（<code>gh issue list --json</code>，vitejs/vite，40 条）</td><td>178.7 KB</td><td class="me">0.8 KB</td><td>65 ms</td></tr>
+        <tr><td>带检查的 GitHub 拉取请求（<code>gh pr list --json</code>，vitejs/vite，25 条）</td><td>190.9 KB</td><td class="me">0.8 KB</td><td>79 ms</td></tr>
+        <tr><td>带文件统计的提交历史（<code>git log --stat</code>，300 条提交，vitejs/vite）</td><td>160.5 KB</td><td class="me">0.3 KB</td><td>66 ms</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">Plugin benchmark of 2026-11-01 on an Apple M1 Pro, default settings, median of 5 runs. Raw data: <a href="/docs-cn/context-mode/benchmarks/engine/2026-11-01-usecases.md">the result tables</a>. Rerun it with the steps on <a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a>.</p>
+    <p class="p-src">插件基准测试：2026-11-01，Apple M1 Pro，默认设置，5 次运行取中位数。原始数据见<a href="/docs-cn/context-mode/benchmarks/engine/2026-11-01-usecases.md">结果表格</a>。照<a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a>页的步骤可以复跑。</p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="prompts">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Prompts</span><h2 class="h2">Give your agent <em>one of these.</em></h2></div></div>
-    <figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="List the open issues labelled bug. Group them by area, mark the likely duplicates, and tell me which three to fix first and why." data-install="uc-issue-triage-p1" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">List the open issues labelled bug. Group them by area, mark the likely duplicates, and tell me which three to fix first and why.</pre></figure>
-    <figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Read the last 300 commits with file stats. Which files change together most often, and which areas changed the most this month?" data-install="uc-issue-triage-p2" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Read the last 300 commits with file stats. Which files change together most often, and which areas changed the most this month?</pre></figure>
-    <figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Check the open pull requests. Which ones have red checks, what is the first error in each, and which ones are ready to merge?" data-install="uc-issue-triage-p3" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Check the open pull requests. Which ones have red checks, what is the first error in each, and which ones are ready to merge?</pre></figure>
+    <div class="x-split"><div><span class="x-eyebrow">提示词</span><h2 class="h2">给你的智能体<em>其中一条。</em></h2></div></div>
+    <figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="List the open issues labelled bug. Group them by area, mark the likely duplicates, and tell me which three to fix first and why." data-install="uc-issue-triage-p1" aria-label="复制提示词">复制</button></div><pre class="prompt-b">List the open issues labelled bug. Group them by area, mark the likely duplicates, and tell me which three to fix first and why.</pre></figure>
+    <figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Read the last 300 commits with file stats. Which files change together most often, and which areas changed the most this month?" data-install="uc-issue-triage-p2" aria-label="复制提示词">复制</button></div><pre class="prompt-b">Read the last 300 commits with file stats. Which files change together most often, and which areas changed the most this month?</pre></figure>
+    <figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Check the open pull requests. Which ones have red checks, what is the first error in each, and which ones are ready to merge?" data-install="uc-issue-triage-p3" aria-label="复制提示词">复制</button></div><pre class="prompt-b">Check the open pull requests. Which ones have red checks, what is the first error in each, and which ones are ready to merge?</pre></figure>
   </div>
 </section>
 
 <section class="chapter p-sec" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">它用到了<em>什么。</em></h2></div></div>
     <div class="p-grid c2">
-      <div><b><a href="/docs-cn/context-mode/engine">The free plugin</a></b><p>Open source. It runs in your agent, on your machine.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a></b><p>Where <code>gh</code> and <code>git</code> run and what comes back.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/engine/security">Security</a></b><p>Your GitHub token stays in your own <code>gh</code> setup.</p></div>
-      <div><b>Related</b><p><a href="/docs-cn/context-mode/open-source/resources">Free plugin resources</a> · <a href="/docs-cn/context-mode/use-cases/test-logs">Test and build logs</a> · <a href="/docs-cn/context-mode/use-cases/docs-research">Docs research</a></p></div>
+      <div><b><a href="/docs-cn/context-mode/engine">免费插件</a></b><p>开源。它跑在你的智能体里、你的机器上。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a></b><p><code>gh</code> 与 <code>git</code> 在哪里运行、什么会回到上下文。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/engine/security">安全</a></b><p>你的 GitHub token 留在你自己的 <code>gh</code> 配置里。</p></div>
+      <div><b>相关</b><p><a href="/docs-cn/context-mode/open-source/resources">免费插件资源</a> · <a href="/docs-cn/context-mode/use-cases/test-logs">测试与构建日志</a> · <a href="/docs-cn/context-mode/use-cases/docs-research">文档调研</a></p></div>
     </div>
   </div>
 </section>
@@ -285,9 +285,9 @@
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Sort the whole list. <em>Read the short answer.</em></h2>
-      <p class="ld">Each agent installs the free plugin with its own install command.</p>
-      <div class="final-cta"><a href="/docs-cn/context-mode/docs/engine/install" class="pri" data-install="uc-issue-triage-end" data-cta-link="uc-issue-triage-end">Install the free plugin →</a><a href="https://github.com/mksglu/context-mode" class="sec" data-install="uc-issue-triage-github" data-cta-link="uc-issue-triage-github">Source on GitHub →</a></div>
+      <h2>整份列表都理好。<em>只读那条短答案。</em></h2>
+      <p class="ld">每个智能体用它自己的安装命令装上免费插件。</p>
+      <div class="final-cta"><a href="/docs-cn/context-mode/docs/engine/install" class="pri" data-install="uc-issue-triage-end" data-cta-link="uc-issue-triage-end">安装免费插件 →</a><a href="https://github.com/mksglu/context-mode" class="sec" data-install="uc-issue-triage-github" data-cta-link="uc-issue-triage-github">源码在 GitHub →</a></div>
     </div></div>
   </div>
 </section>

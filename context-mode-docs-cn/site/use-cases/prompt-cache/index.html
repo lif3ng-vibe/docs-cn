@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Prompt caching: why fewer agent tokens can cost more</title>
-<meta name="description" content="Cutting tokens can break the prompt cache and raise your bill. Context Mode trims once and sends the same bytes each turn, so the cache stays warm.">
+<title>提示词缓存：为什么更少的 token 反而可能更贵</title>
+<meta name="description" content="削减 token 可能打破提示词缓存，反而抬高账单。Context Mode 只瘦一次身，每轮发送相同的字节，让缓存一直热着。">
 <link rel="canonical" href="https://contextmode.ai/use-cases/prompt-cache">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/use-cases/prompt-cache.md" title="Prompt caching: why fewer agent tokens can cost more (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Prompt caching: why fewer agent tokens can cost more">
-<meta property="og:description" content="Cutting tokens can break the prompt cache and raise your bill. Context Mode trims once and sends the same bytes each turn, so the cache stays warm.">
+<meta property="og:title" content="提示词缓存：为什么更少的 token 反而可能更贵">
+<meta property="og:description" content="削减 token 可能打破提示词缓存，反而抬高账单。Context Mode 只瘦一次身，每轮发送相同的字节，让缓存一直热着。">
 <meta property="og:url" content="https://contextmode.ai/use-cases/prompt-cache">
 <meta property="og:image" content="https://contextmode.ai/og/pages/use-cases-prompt-cache.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/use-cases-prompt-cache.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Use case · Context Saving: Fewer tokens can cost more. Keep the cache warm.">
+<meta property="og:image:alt" content="用例 · 上下文节省：更少的 token 可能更贵。让缓存保持热。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Prompt caching: why fewer agent tokens can cost more">
-<meta name="twitter:description" content="Cutting tokens can break the prompt cache and raise your bill. Context Mode trims once and sends the same bytes each turn, so the cache stays warm.">
+<meta name="twitter:title" content="提示词缓存：为什么更少的 token 反而可能更贵">
+<meta name="twitter:description" content="削减 token 可能打破提示词缓存，反而抬高账单。Context Mode 只瘦一次身，每轮发送相同的字节，让缓存一直热着。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/use-cases-prompt-cache.png">
-<meta name="twitter:image:alt" content="Use case · Context Saving: Fewer tokens can cost more. Keep the cache warm.">
+<meta name="twitter:image:alt" content="用例 · 上下文节省：更少的 token 可能更贵。让缓存保持热。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/use-cases/prompt-cache#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://contextmode.ai/use-cases"},{"@type":"ListItem","position":3,"name":"Keep the prompt cache warm","item":"https://contextmode.ai/use-cases/prompt-cache"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,99 +208,99 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/use-cases">Use cases</a></li><li><span aria-current="page">Keep the prompt cache warm</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/use-cases">用例</a></li><li><span aria-current="page">让提示词缓存保持热</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Use case</p>
-      <h1 class="h2 p-h1">I cut tokens and my bill went up. <em>Keep the prompt cache warm.</em></h1>
-      <p class="hero-sub answer">On Claude Opus 5.5, a cut that changes the start of the request makes the provider write it to cache again, at 40 times the read price with a 1-hour mark. Context Mode trims once and sends the same bytes every turn, so the cache stays warm. Cache writes are in the cost we measure.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="prompt-cache">Get started free</a><a href="/docs-cn/context-mode/docs/prompt-caching" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">用例</p>
+      <h1 class="h2 p-h1">我削减了 token，账单却涨了。<em>让提示词缓存保持热。</em></h1>
+      <p class="hero-sub answer">在 Claude Opus 5.5 上，一旦削减动作改动了请求的开头，服务商就得把它重新写入缓存——1 小时档位下，写入价是读取价的 40 倍。Context Mode 只瘦一次身，每轮发送相同的字节，缓存因此一直热着。我们测得的开销里包含缓存写入。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="prompt-cache">免费开始</a><a href="/docs-cn/context-mode/docs/prompt-caching" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk103" id="pk103-0" checked aria-label="Drop tools"><input class="x-tab-in" type="radio" name="pk103" id="pk103-1" aria-label="Trim schemas"><input class="x-tab-in" type="radio" name="pk103" id="pk103-2" aria-label="Why"><div class="x-pick-h"><span>Cut tokens, see the bill</span><div class="x-pick-opts"><label for="pk103-0">Drop tools</label><label for="pk103-1">Trim schemas</label><label for="pk103-2">Why</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">You stop sending 60 tool definitions to save tokens.</p><div class="x-sz"><div><span>Prompt tokens, all tools</span><i style="--w:100%"></i><b>176,196</b></div><div><span>Prompt tokens, tool search</span><i style="--w:61%"></i><b>107,495</b></div></div><div class="x-sz"><div><span>Mean cost per run, all tools</span><i class="o" style="--w:50%"></i><b>1x</b></div><div><span>Mean cost per run, tool search</span><i style="--w:100%"></i><b>2x</b></div></div><p class="x-note">39% fewer tokens, about twice the mean cost per run. Paired estimate +149.6% over 12 paired runs on Claude Opus 5.5. We did not ship it.</p></div>
-<div class="x-pick-p"><p class="x-lead">Every tool stays. Long descriptions get shorter, the same way each turn.</p><div class="x-sz"><div><span>Full tool list</span><i style="--w:100%"></i><b>103,253 bytes</b></div><div><span>Slim tool list</span><i class="o" style="--w:27%"></i><b>27,436 bytes</b></div></div><div class="x-sz"><div><span>Full, per warm turn</span><i style="--w:100%"></i><b>100%</b></div><div><span>Slim, per warm turn</span><i class="o" style="--w:57%"></i><b>42.5% less</b></div></div><p class="x-note">42.5% less per warm turn, a turn that reads the start from cache. A recording of 7 turns on a Haiku model.</p></div>
-<div class="x-pick-p"><p class="x-lead">Claude Opus 5.5, 1-hour mark, per million tokens.</p><div class="x-sz"><div><span>Cache write</span><i style="--w:100%"></i><b>$8</b></div><div><span>Fresh input</span><i style="--w:50%"></i><b>$4</b></div><div><span>Cache read</span><i class="o" style="--w:3%"></i><b>$0.20</b></div></div><p class="x-note">A read costs a twentieth of fresh input. When the start changes, it is written again, and that turn costs 8.9 times a full-manifest warm turn.</p></div>
+    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk103" id="pk103-0" checked aria-label="砍掉工具"><input class="x-tab-in" type="radio" name="pk103" id="pk103-1" aria-label="瘦身 schema"><input class="x-tab-in" type="radio" name="pk103" id="pk103-2" aria-label="为什么"><div class="x-pick-h"><span>削 token，看账单</span><div class="x-pick-opts"><label for="pk103-0">砍掉工具</label><label for="pk103-1">瘦身 schema</label><label for="pk103-2">为什么</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">为了省 token，你不再随请求发送 60 个工具定义。</p><div class="x-sz"><div><span>提示词 token，带全部工具</span><i style="--w:100%"></i><b>176,196</b></div><div><span>提示词 token，工具搜索</span><i style="--w:61%"></i><b>107,495</b></div></div><div class="x-sz"><div><span>每次运行的平均开销，带全部工具</span><i class="o" style="--w:50%"></i><b>1x</b></div><div><span>每次运行的平均开销，工具搜索</span><i style="--w:100%"></i><b>2x</b></div></div><p class="x-note">token 少了 39%，每次运行的平均开销却约翻一倍。配对估计：Claude Opus 5.5 上 12 组配对运行高 +149.6%。我们没有上线它。</p></div>
+<div class="x-pick-p"><p class="x-lead">每个工具都保留。过长的描述变短，而且每轮都按同样的方式裁。</p><div class="x-sz"><div><span>完整工具列表</span><i style="--w:100%"></i><b>103,253 bytes</b></div><div><span>瘦身后的工具列表</span><i class="o" style="--w:27%"></i><b>27,436 bytes</b></div></div><div class="x-sz"><div><span>完整列表，每个热轮</span><i style="--w:100%"></i><b>100%</b></div><div><span>瘦身列表，每个热轮</span><i class="o" style="--w:57%"></i><b>低 42.5%</b></div></div><p class="x-note">热轮（从缓存读取请求开头的轮次）每轮低 42.5%。数据来自 Haiku 模型上 7 轮的录制。</p></div>
+<div class="x-pick-p"><p class="x-lead">Claude Opus 5.5，1 小时档位，按每百万 token 计。</p><div class="x-sz"><div><span>缓存写入</span><i style="--w:100%"></i><b>$8</b></div><div><span>全新输入</span><i style="--w:50%"></i><b>$4</b></div><div><span>缓存读取</span><i class="o" style="--w:3%"></i><b>$0.20</b></div></div><p class="x-note">读取只要全新输入的二十分之一。开头一变就得重写，那一轮的开销是完整清单热轮的 8.9 倍。</p></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">Fewer tokens is not a smaller bill. <em>The cache decides.</em></h2></div></div>
-    <div class="p-grid c3"><div><b>Most of each request is cheap</b><p>Your agent sends the whole conversation on every call. On Claude Opus 5.5, the provider reads the start of it from cache at a twentieth of the fresh price.</p></div><div><b>A change writes it again</b><p>If anything changes text inside that cached start, the next call writes it to cache again. With a 1-hour mark, a write costs 40 times a read.</p></div><div><b>So a cut can cost more</b><p>We sent no tool definitions up front and let the model search for them. Tokens fell 39%. Cost rose 149.6%.</p></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">token 更少不等于账单更小。<em>决定权在缓存。</em></h2></div></div>
+    <div class="p-grid c3"><div><b>每次请求的大部分都很便宜</b><p>你的智能体每次调用都发送整段对话。在 Claude Opus 5.5 上，服务商按全新价格的二十分之一从缓存读取它的开头。</p></div><div><b>一有改动就得重写</b><p>只要有什么改动了缓存开头里的文本，下一次调用就得把它重新写入缓存。1 小时档位下，一次写入的价钱是读取的 40 倍。</p></div><div><b>所以削减反而可能更贵</b><p>我们不再随请求发送工具定义，让模型自己搜索。token 降了 39%，开销涨了 149.6%。</p></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">Trim once. <em>Send the same bytes after.</em></h2></div></div>
-    <ol class="p-steps"><li><span>01</span><b>Trim tool schemas, keep every tool</b><p>On Claude Code requests, a tool of 1,500 bytes or more keeps its name, top-level parameters and required list. Its description is cut at a sentence end at or before 420 characters. Codex tool descriptions are trimmed too.</p></li><li><span>02</span><b>Change output only the first time</b><p>A tool result changes only when it first passes. Every later request carries the same bytes, so the provider reads them from cache.</p></li><li><span>03</span><b>Hold the start still</b><p>On a long thread, old messages are cut in planned steps only. Your Instructions sit in the cached start, and the gateway holds that start unchanged during a conversation.</p></li></ol>
-    <figure style="margin:40px 0 0;max-width:560px" aria-label="How a request keeps its cached start through Context Mode">
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">只瘦一次身。<em>之后每轮发同样的字节。</em></h2></div></div>
+    <ol class="p-steps"><li><span>01</span><b>瘦工具 schema 的身，每个工具都留</b><p>在 Claude Code 的请求里，1,500 字节以上的工具保留名称、顶层参数和 required 列表，描述在 420 字符以内（含）的句子结尾处截断。Codex 的工具描述同样会被瘦身。</p></li><li><span>02</span><b>只有第一次改动输出</b><p>工具结果只在首次经过时被改动。之后的每次请求都带着同样的字节，服务商于是从缓存读取。</p></li><li><span>03</span><b>把请求开头稳住</b><p>在长线程上，旧消息只在计划内的步骤中被裁。你的指令放在缓存的开头里，网关在整条对话中保持这段开头不变。</p></li></ol>
+    <figure style="margin:40px 0 0;max-width:560px" aria-label="一条请求如何经 Context Mode 保住它的缓存开头">
       <svg viewBox="0 0 360 250" role="img" aria-labelledby="pc-flow-title" style="display:block;width:100%;height:auto">
-        <title id="pc-flow-title">Your agent sends the full request to Context Mode. Context Saving trims tool schemas and tool output once and sends the same bytes on every turn. The model reads the unchanged start of the request from cache.</title>
+        <title id="pc-flow-title">你的智能体把完整请求发给 Context Mode。上下文节省只瘦一次工具 schema 和工具输出，之后每轮发送相同的字节。模型从缓存读取请求里未变的开头。</title>
         <g style="font-family:var(--sans);font-size:13px">
           <rect x="10" y="10" width="220" height="44" rx="8" style="fill:#fff;stroke:var(--text-4)"/>
-          <text x="120" y="30" text-anchor="middle" style="fill:var(--ink);font-weight:600">Your agent</text>
-          <text x="120" y="46" text-anchor="middle" style="fill:var(--text-3);font-size:11px">sends tools, history, new turn</text>
+          <text x="120" y="30" text-anchor="middle" style="fill:var(--ink);font-weight:600">你的智能体</text>
+          <text x="120" y="46" text-anchor="middle" style="fill:var(--text-3);font-size:11px">发送工具、历史、新一轮</text>
           <path d="M120 54 V82" style="stroke:var(--text-3);stroke-width:1.2;fill:none"/>
           <rect x="10" y="82" width="220" height="60" rx="8" style="fill:#fff;stroke:var(--accent);stroke-width:1.5"/>
-          <text x="120" y="104" text-anchor="middle" style="fill:var(--ink);font-weight:600">Context Mode: Context Saving</text>
-          <text x="120" y="121" text-anchor="middle" style="fill:var(--accent);font-size:11px">trim once, same bytes every turn</text>
-          <text x="120" y="135" text-anchor="middle" style="fill:var(--text-3);font-size:11px">every tool kept</text>
+          <text x="120" y="104" text-anchor="middle" style="fill:var(--ink);font-weight:600">Context Mode：上下文节省</text>
+          <text x="120" y="121" text-anchor="middle" style="fill:var(--accent);font-size:11px">只瘦一次，每轮同样的字节</text>
+          <text x="120" y="135" text-anchor="middle" style="fill:var(--text-3);font-size:11px">每个工具都保留</text>
           <path d="M120 142 V170" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
           <rect x="10" y="170" width="220" height="44" rx="8" style="fill:#fff;stroke:var(--text-4)"/>
-          <text x="120" y="190" text-anchor="middle" style="fill:var(--ink);font-weight:600">The model</text>
-          <text x="120" y="206" text-anchor="middle" style="fill:var(--text-3);font-size:11px">reads the start from cache</text>
+          <text x="120" y="190" text-anchor="middle" style="fill:var(--ink);font-weight:600">模型</text>
+          <text x="120" y="206" text-anchor="middle" style="fill:var(--text-3);font-size:11px">从缓存读取开头</text>
           <path d="M230 192 H262" style="stroke:var(--text-3);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
           <rect x="262" y="166" width="92" height="52" rx="8" style="fill:var(--bg-alt);stroke:var(--text-4);stroke-dasharray:4 3"/>
-          <text x="308" y="186" text-anchor="middle" style="fill:var(--ink);font-weight:600">Cache read</text>
-          <text x="308" y="204" text-anchor="middle" style="fill:var(--text-3);font-size:11px">a twentieth</text>
+          <text x="308" y="186" text-anchor="middle" style="fill:var(--ink);font-weight:600">缓存读取</text>
+          <text x="308" y="204" text-anchor="middle" style="fill:var(--text-3);font-size:11px">二十分之一</text>
         </g>
       </svg>
-      <figcaption style="font-size:13px;color:var(--text-3);margin-top:10px">Your agent and its settings stay as they are. Only what each request carries changes, once.</figcaption>
+      <figcaption style="font-size:13px;color:var(--text-3);margin-top:10px">你的智能体和它的设置原样不动。变的只是每次请求携带的内容，而且只变一次。</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">Measured cost, <em>cache writes included.</em></h2></div></div>
-    <div class="p-stats"><div><b>42.5% lower cost</b><span>per warm turn with the slim tool list. A warm turn reads the start from cache.</span></div><div><b>0 unplanned breaks</b><span>over 209 main requests after the fix of 2026-10-03 (89 over 9,119 before). The sample is small.</span></div></div>
-    <p class="p-src">The 42.5% is a recording of 7 turns on a Haiku model. The one break after the fix was a planned step. <a href="/docs-cn/context-mode/blog/token-optimization-beyond-caching#trim">The study →</a> <a href="/docs-cn/context-mode/docs/benchmarks">Method and sources →</a></p>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">实测开销，<em>含缓存写入。</em></h2></div></div>
+    <div class="p-stats"><div><b>开销低 42.5%</b><span>使用瘦身工具列表时的每个热轮。热轮会从缓存读取请求开头。</span></div><div><b>0 次计划外断裂</b><span>2026-10-03 修复后的 209 次主请求中（此前 9,119 次中有 89 次）。样本不大。</span></div></div>
+    <p class="p-src">42.5% 来自 Haiku 模型上 7 轮的录制。修复后仅有的一次断裂是计划内步骤。<a href="/docs-cn/context-mode/blog/token-optimization-beyond-caching#trim">研究全文 →</a> <a href="/docs-cn/context-mode/docs/benchmarks">方法与来源 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="compare">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Two ways to cut</span><h2 class="h2">Two ways to cut. <em>Two results.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">两种削法</span><h2 class="h2">两种削法。<em>两种结果。</em></h2></div></div>
     <div class="tablewrap vs-wrap"><table class="vs">
-      <thead><tr><th>What happens</th><th class="me">Trim schemas</th><th>Drop tools, search for them</th></tr></thead>
+      <thead><tr><th>发生什么</th><th class="me">瘦身 schema</th><th>砍掉工具，让模型搜索</th></tr></thead>
       <tbody>
-        <tr><th>Tools the model sees</th><td class="me">Every tool, shorter descriptions</td><td>Only the ones it finds</td></tr>
-        <tr><th>Bytes at the start</th><td class="me">The same on every turn</td><td>Change as tools come in</td></tr>
-        <tr><th>Tokens</th><td class="me">Tool list (manifest): 103,253 to 27,436 bytes</td><td>Prompt tokens: 176,196 to 107,495, 39% fewer</td></tr>
-        <tr><th>Cost</th><td class="me">Per warm turn: 42.5% lower</td><td>Per run: 149.6% higher</td></tr>
-        <tr><th>Shipped</th><td class="me">Yes</td><td>No</td></tr>
+        <tr><th>模型看得见的工具</th><td class="me">每个工具都在，描述变短</td><td>只有它搜到的那几个</td></tr>
+        <tr><th>请求开头的字节</th><td class="me">每轮都一样</td><td>随工具进出而变</td></tr>
+        <tr><th>token</th><td class="me">工具清单（manifest）：103,253 → 27,436 字节</td><td>提示词 token：176,196 → 107,495，少 39%</td></tr>
+        <tr><th>开销</th><td class="me">热轮：低 42.5%</td><td>每次运行：高 149.6%</td></tr>
+        <tr><th>是否上线</th><td class="me">是</td><td>否</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">The two columns are separate tests on different models, not a direct comparison. Trim schemas: a recording of 7 turns on a Haiku model, 29 tools. Tool search: 12 paired runs on Claude Opus 5.5, 60 MCP tools, every task passed in both arms. <a href="/docs-cn/context-mode/blog/token-optimization-beyond-caching#tool-search">How we learned it →</a></p>
+    <p class="p-src">两列是不同模型上各自独立的测试，不是直接对比。瘦身 schema：Haiku 模型上 29 个工具、7 轮的录制。工具搜索：Claude Opus 5.5 上 12 组配对运行、60 个 MCP 工具，两侧任务全部通过。<a href="/docs-cn/context-mode/blog/token-optimization-beyond-caching#tool-search">我们如何得知 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
-    <div class="p-grid c3"><div><b><a href="/docs-cn/context-mode/context-saving">Context Saving</a></b><p>Trims tool schemas and folds tool output once, so later requests reuse the cache.</p></div><div><b><a href="/docs-cn/context-mode/instructions">Instructions</a></b><p>Your rules sit in the cached start. After the first request they cost the cache read price.</p></div><div><b><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching docs</a></b><p>What cache reads and writes cost, what breaks the cache, and where the gateway puts cache marks.</p></div></div>
-    <p class="p-src">Related: <a href="/docs-cn/context-mode/solutions/cut-agent-spend">Cut agent spend</a> · <a href="/docs-cn/context-mode/use-cases/failing-test-output">Failing test output</a> · <a href="/docs-cn/context-mode/solutions/long-sessions">Long sessions</a> · <a href="/docs-cn/context-mode/docs/how-saving-works#工具-schema-瘦身">Tool-schema slimming</a> · <a href="/docs-cn/context-mode/pricing">Pricing</a></p>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">它用到了<em>什么。</em></h2></div></div>
+    <div class="p-grid c3"><div><b><a href="/docs-cn/context-mode/context-saving">上下文节省</a></b><p>只瘦一次工具 schema、只折叠一次工具输出，之后的请求复用缓存。</p></div><div><b><a href="/docs-cn/context-mode/instructions">指令</a></b><p>你的规则放在缓存的开头里。首次请求之后只按缓存读取计价。</p></div><div><b><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存文档</a></b><p>缓存读写各多少钱、什么会打破缓存、网关把缓存标记放在哪里。</p></div></div>
+    <p class="p-src">相关：<a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a> · <a href="/docs-cn/context-mode/use-cases/failing-test-output">失败的测试输出</a> · <a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a> · <a href="/docs-cn/context-mode/docs/how-saving-works#工具-schema-瘦身">工具 schema 瘦身</a> · <a href="/docs-cn/context-mode/pricing">定价</a></p>
   </div>
 </section>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Cut tokens. <em>Keep the cache.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="prompt-cache">Get started free →</a><a href="/docs-cn/context-mode/docs/prompt-caching" class="sec">Read the docs →</a></div>
+      <h2>token 照削。<em>缓存照留。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 接好你的智能体。10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="prompt-cache">免费开始 →</a><a href="/docs-cn/context-mode/docs/prompt-caching" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>

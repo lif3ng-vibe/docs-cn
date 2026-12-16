@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>One agent policy for your engineering team — Context Mode</title>
-<meta name="description" content="Each engineer sets their own agent permissions. Protect gives the org one policy that agents cannot loosen. Try rules in Monitor first, then block.">
+<title>工程团队一套智能体策略 — Context Mode</title>
+<meta name="description" content="过去每位工程师各设各的智能体权限。Protect 给整个组织一套智能体松不动的策略：新规则先放监视档观察，再转拦截。">
 <link rel="canonical" href="https://contextmode.ai/use-cases/team-agent-policy">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/use-cases/team-agent-policy.md" title="One agent policy for your engineering team — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="One agent policy for your engineering team — Context Mode">
-<meta property="og:description" content="Each engineer sets their own agent permissions. Protect gives the org one policy that agents cannot loosen. Try rules in Monitor first, then block.">
+<meta property="og:title" content="工程团队一套智能体策略 — Context Mode">
+<meta property="og:description" content="过去每位工程师各设各的智能体权限。Protect 给整个组织一套智能体松不动的策略：新规则先放监视档观察，再转拦截。">
 <meta property="og:url" content="https://contextmode.ai/use-cases/team-agent-policy">
 <meta property="og:image" content="https://contextmode.ai/og/pages/use-cases-team-agent-policy.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/use-cases-team-agent-policy.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Use case · Protect: One agent policy. Every engineer, every machine.">
+<meta property="og:image:alt" content="用例 · 保护：一套智能体策略，管到每位工程师、每台机器。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="One agent policy for your engineering team — Context Mode">
-<meta name="twitter:description" content="Each engineer sets their own agent permissions. Protect gives the org one policy that agents cannot loosen. Try rules in Monitor first, then block.">
+<meta name="twitter:title" content="工程团队一套智能体策略 — Context Mode">
+<meta name="twitter:description" content="过去每位工程师各设各的智能体权限。Protect 给整个组织一套智能体松不动的策略：新规则先放监视档观察，再转拦截。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/use-cases-team-agent-policy.png">
-<meta name="twitter:image:alt" content="Use case · Protect: One agent policy. Every engineer, every machine.">
+<meta name="twitter:image:alt" content="用例 · 保护：一套智能体策略，管到每位工程师、每台机器。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/use-cases/team-agent-policy#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://contextmode.ai/use-cases"},{"@type":"ListItem","position":3,"name":"One team policy","item":"https://contextmode.ai/use-cases/team-agent-policy"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,109 +208,109 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/use-cases">Use cases</a></li><li><span aria-current="page">One team policy</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/use-cases">用例</a></li><li><span aria-current="page">全团队一套策略</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Use case · Protect</p>
-      <h1 class="h2 p-h1">Nobody knows what our agents may do. <em>Now one policy says.</em></h1>
-      <p class="hero-sub answer">On Standard, the team admin sets one set of Protect rules that covers every member, and an agent cannot loosen it. One screen shows every rule; History shows who changed each one and why. It blocks Claude Code and Codex calls through the gateway, on every machine. Pi calls are <a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">recorded, not blocked</a>.</p>
-      <div class="p-cta"><a href="/docs-cn/context-mode/pricing" class="btn btn-primary" data-cta-link="team-agent-policy-standard">See Standard</a><a href="https://console.contextmode.ai/login" class="btn btn-ghost" data-cta="content-hero" data-slug="team-agent-policy">Get started free</a></div>
+      <p class="p-name">用例 · 保护</p>
+      <h1 class="h2 p-h1">没人说得清我们的智能体被允许做什么。<em>现在一套策略说了算。</em></h1>
+      <p class="hero-sub answer">在 Standard 套餐里，团队管理员为全体成员设一套保护规则，智能体无法将其放松。一屏列全所有规则；历史记录说明每条规则是谁改的、为什么改。经由网关的 Claude Code 与 Codex 调用在每台机器上都会被拦。Pi 的调用则<a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">只记录，不拦截</a>。</p>
+      <div class="p-cta"><a href="/docs-cn/context-mode/pricing" class="btn btn-primary" data-cta-link="team-agent-policy-standard">查看 Standard</a><a href="https://console.contextmode.ai/login" class="btn btn-ghost" data-cta="content-hero" data-slug="team-agent-policy">免费开始</a></div>
     </div>
-    <div class="p-visual"><style>.team-agent-policy-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.team-agent-policy-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff}.team-agent-policy-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.team-agent-policy-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}.team-agent-policy-box.on{border:1.5px solid var(--accent)}.team-agent-policy-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.team-agent-policy-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.team-agent-policy-box li.k{background:var(--bg-alt);color:var(--text-3)}.team-agent-policy-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.team-agent-policy-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.team-agent-policy-flow{grid-template-columns:minmax(0,1fr)}.team-agent-policy-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk113" id="pk113-0" checked aria-label="Every laptop"><input class="x-tab-in" type="radio" name="pk113" id="pk113-1" aria-label="Pick a preset"><input class="x-tab-in" type="radio" name="pk113" id="pk113-2" aria-label="Monitor first"><input class="x-tab-in" type="radio" name="pk113" id="pk113-3" aria-label="A member's agent"><input class="x-tab-in" type="radio" name="pk113" id="pk113-4" aria-label="Loosen a rule"><div class="x-pick-h"><span>Your team</span><div class="x-pick-opts"><label for="pk113-0">Every laptop</label><label for="pk113-1">Pick a preset</label><label for="pk113-2">Monitor first</label><label for="pk113-3">A member's agent</label><label for="pk113-4">Loosen a rule</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">Each engineer set their own agent rules. Nobody can say what is allowed.</p><div class="x-ka"><div><p>Built-in permissions</p><ul><li>Managed settings in Claude Code</li><li>requirements.toml in Codex</li><li>One file per tool</li></ul></div><div class="arc"><p>One Protect policy</p><ul><li>One policy for Claude Code and Codex</li><li>One log, one history</li><li>Agents cannot loosen it</li></ul></div></div><p class="x-note">Nothing on each laptop but a base URL.</p></div>
-<div class="x-pick-p"><p class="x-lead">You do not start from a blank page.</p><div class="x-sz"><div><span>Observe</span><i style="--w:0%"></i><b>no rules, blocks nothing</b></div><div><span>Balanced</span><i class="o" style="--w:86%"></i><b>25 rules, 4 in Monitor</b></div><div><span>Locked down</span><i style="--w:100%"></i><b>29 rules, 2 in Monitor</b></div></div><p class="x-note">A switch shows a dry run first: rules added, changed and removed, and why a change loosens the policy.</p></div>
-<div class="x-pick-p"><p class="x-lead">Balanced starts 4 rules in Monitor. Set any other rule there first.</p><div class="x-vd ok"><span class="x-vd-b">Runs</span><b>Change cloud resources · Monitor</b><p>The call runs, and the log records "would block".</p></div><p class="x-note">Overview shows the blocked and would-block counts for 7 days. Activity lists what no rule covers yet.</p></div>
-<div class="x-pick-p"><p class="x-lead">A teammate's agent tries to read .env on their laptop.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Read environment files</b><p>.env and .env.*. Examples and templates are allowed.</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
+    <div class="p-visual"><style>.team-agent-policy-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.team-agent-policy-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff}.team-agent-policy-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.team-agent-policy-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}.team-agent-policy-box.on{border:1.5px solid var(--accent)}.team-agent-policy-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.team-agent-policy-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.team-agent-policy-box li.k{background:var(--bg-alt);color:var(--text-3)}.team-agent-policy-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.team-agent-policy-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.team-agent-policy-flow{grid-template-columns:minmax(0,1fr)}.team-agent-policy-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk113" id="pk113-0" checked aria-label="每台笔记本"><input class="x-tab-in" type="radio" name="pk113" id="pk113-1" aria-label="选一个预设"><input class="x-tab-in" type="radio" name="pk113" id="pk113-2" aria-label="先监视"><input class="x-tab-in" type="radio" name="pk113" id="pk113-3" aria-label="成员的智能体"><input class="x-tab-in" type="radio" name="pk113" id="pk113-4" aria-label="放松一条规则"><div class="x-pick-h"><span>你的团队</span><div class="x-pick-opts"><label for="pk113-0">每台笔记本</label><label for="pk113-1">选一个预设</label><label for="pk113-2">先监视</label><label for="pk113-3">成员的智能体</label><label for="pk113-4">放松一条规则</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">每位工程师各设各的智能体规则。没人说得清到底允许什么。</p><div class="x-ka"><div><p>各工具内置的权限</p><ul><li>Claude Code 的托管设置</li><li>Codex 的 requirements.toml</li><li>每个工具一份文件</li></ul></div><div class="arc"><p>一套保护策略</p><ul><li>Claude Code 与 Codex 共用一套策略</li><li>一份日志，一份历史</li><li>智能体无法放松它</li></ul></div></div><p class="x-note">每台笔记本上除了 base URL，什么都不用配。</p></div>
+<div class="x-pick-p"><p class="x-lead">你不必从空白页起步。</p><div class="x-sz"><div><span>Observe</span><i style="--w:0%"></i><b>无规则，什么都不拦</b></div><div><span>Balanced</span><i class="o" style="--w:86%"></i><b>25 条规则，其中 4 条在 Monitor</b></div><div><span>Locked down</span><i style="--w:100%"></i><b>29 条规则，其中 2 条在 Monitor</b></div></div><p class="x-note">每次切换都先给出预演：新增、修改和移除了哪些规则，以及哪处改动会放松策略。</p></div>
+<div class="x-pick-p"><p class="x-lead">Balanced 预设自带 4 条 Monitor 规则。其他规则也可以先放到 Monitor 里试。</p><div class="x-vd ok"><span class="x-vd-b">放行</span><b>改动云资源 · Monitor</b><p>调用照常运行，日志里记下“本应拦截”。</p></div><p class="x-note">总览展示近 7 天的拦截与本应拦截计数。活动列表则列出还没有规则覆盖到的调用。</p></div>
+<div class="x-pick-p"><p class="x-lead">队友的智能体想在自己的笔记本上读 .env。</p><div class="x-vd no"><span class="x-vd-b">拦截 · 在你的 shell 之前就停住</span><b>读取环境变量文件</b><p>.env 与 .env.*。示例和模板放行。</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
 Blocked by your team’s policy: Read environment files. .env files hold secrets.
-<span class="x-mut">… Tell the user it was blocked and continue with other work.</span></pre><p class="x-note">On Standard, every member's Claude Code and Codex calls follow the team rules. Pi calls are recorded, not blocked.</p></div>
-<div class="x-pick-p"><p class="x-lead">Someone wants a rule gone.</p><div class="x-ka"><div><p>An API key can</p><ul><li>Make the policy stricter</li></ul></div><div class="arc"><p>Needs a person signed in, and a reason</p><ul><li>Delete a block</li><li>Switch a rule off</li><li>Turn Protect off</li><li>Widen the site list</li></ul></div></div><pre class="x-pre">API key: turn Protect off → 403
-History: 40 entries, record check passed</pre><p class="x-note">From the latest production run. History marks every loosening change.</p></div>
+<span class="x-mut">… Tell the user it was blocked and continue with other work.</span></pre><p class="x-note">在 Standard 套餐里，每位成员的 Claude Code 与 Codex 调用都遵循团队规则。Pi 的调用只记录，不拦截。</p></div>
+<div class="x-pick-p"><p class="x-lead">有人想把一条规则删掉。</p><div class="x-ka"><div><p>API 密钥可以</p><ul><li>把策略改得更严</li></ul></div><div class="arc"><p>需要本人登录控制台，并写明理由</p><ul><li>删除一条拦截</li><li>关闭一条规则</li><li>关掉保护</li><li>放宽网站名单</li></ul></div></div><pre class="x-pre">API key: turn Protect off → 403
+History: 40 entries, record check passed</pre><p class="x-note">取自最近一次生产运行。历史记录会标出每一处放松性的改动。</p></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">Every laptop has its own rules. <em>Nobody can read them all.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">每台笔记本各有一套规则。<em>没人读得过来。</em></h2></div></div>
     <div class="p-grid c3">
-      <div><b>One file per tool</b><p>Claude Code has permissions and managed settings. Codex has approvals and requirements.toml. Each tool keeps its own.</p></div>
-      <div><b>No one view</b><p>A security lead cannot say what any agent on the team may run, read or fetch.</p></div>
-      <div><b>A risky rollout</b><p>A new block rule can stop real work on day one, for the whole team.</p></div>
+      <div><b>每个工具一份文件</b><p>Claude Code 有 permissions 和托管设置。Codex 有 approvals 和 requirements.toml。各管各的。</p></div>
+      <div><b>没有一个统一视角</b><p>安全负责人说不出团队里任何一台智能体被允许运行什么、读什么、访问什么。</p></div>
+      <div><b>上线即冒险</b><p>一条新的拦截规则，可能在第一天就卡住整个团队的正事。</p></div>
     </div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">Watch first. <em>Then block, for everyone.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">先看着。<em>再对所有人拦截。</em></h2></div></div>
     <ol class="p-steps">
-      <li><span>01</span><b>Start from a preset</b><p>Pick Balanced for the org in the console. Each laptop needs only the base URL that <code>npx @context-mode/cli</code> writes.</p></li>
-      <li><span>02</span><b>Pick a preset, watch new rules</b><p>In Balanced, 4 of its 25 rules start in Monitor; the rest block at once. Set any other rule to Monitor before you switch to it. A rule in Monitor lets the call run and logs "would block". The switch shows a dry run first.</p></li>
-      <li><span>03</span><b>Block, and lock it</b><p>Switch the rules you trust from Monitor to block. Agents cannot loosen them, and a script with an API key gets a 403 if it tries.</p></li>
+      <li><span>01</span><b>从预设开始</b><p>在控制台里给整个组织选 Balanced。每台笔记本只需要 <code>npx @context-mode/cli</code> 写入的 base URL。</p></li>
+      <li><span>02</span><b>选好预设，让新规则先跑在 Monitor</b><p>Balanced 的 25 条规则里有 4 条一开始就在 Monitor；其余直接拦截。切换预设之前，也可以先把任意规则设成 Monitor。Monitor 档的规则放行调用，并在日志里记下“本应拦截”。每次切换都先给你看预演。</p></li>
+      <li><span>03</span><b>转拦截，并锁死</b><p>把你信得过的规则从 Monitor 切成拦截。智能体无法放松它们，带着 API 密钥的脚本想试也会收到 403。</p></li>
     </ol>
     <figure class="team-agent-policy-flow">
-      <div class="team-agent-policy-box"><b>Every member's agent</b>Asks to run <code>cat .env</code> on any laptop.</div>
+      <div class="team-agent-policy-box"><b>每位成员的智能体</b>在任何一台笔记本上想运行 <code>cat .env</code>。</div>
       <div class="team-agent-policy-arrow">→</div>
-      <div class="team-agent-policy-box on"><b>Context Mode · Protect</b>Checks the call against the one org policy.<ul><li>Read environment files: blocked</li><li>Push to protected branches: blocked</li><li class="k">Change cloud resources: Monitor</li></ul></div>
+      <div class="team-agent-policy-box on"><b>Context Mode · 保护</b>对照整个组织唯一的一套策略检查这次调用。<ul><li>读取环境变量文件：拦截</li><li>推送到受保护分支：拦截</li><li class="k">改动云资源：Monitor</li></ul></div>
       <div class="team-agent-policy-arrow">→</div>
-      <div class="team-agent-policy-box"><b>The model</b>Reads the refusal as the tool result and goes on with other work.</div>
-      <figcaption>Each agent's call goes through the gateway. Protect, in blue, applies the same rules to every member's Claude Code and Codex calls before the shell runs anything.</figcaption>
+      <div class="team-agent-policy-box"><b>模型</b>把这条拒绝当作工具结果读入，继续干别的活。</div>
+      <figcaption>每个智能体的调用都经过网关。蓝色的保护环节，在任何 shell 执行之前，就对每位成员的 Claude Code 与 Codex 调用套用同一套规则。</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">A key tried to turn Protect off. <em>It got a 403.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">有密钥想关掉保护。<em>它收到的是 403。</em></h2></div></div>
     <div class="p-stats">
-      <div><b>403</b><span>for an API key that tried to turn Protect off</span></div>
-      <div><b>126 of 126</b><span>Protect API checks pass on production</span></div>
-      <div><b>40 entries</b><span>of history, and the record check passed in the latest run</span></div>
+      <div><b>403</b><span>一个想关掉保护的 API 密钥得到的回应</span></div>
+      <div><b>126 of 126</b><span>保护 API 检查在生产环境全部通过</span></div>
+      <div><b>40 条</b><span>历史记录，且最近一次运行里记录核验通过</span></div>
     </div>
     <div class="tablewrap vs-wrap"><table class="vs">
-      <thead><tr><th></th><th class="me">Protect</th><th>Built-in permissions</th></tr></thead>
+      <thead><tr><th></th><th class="me">保护</th><th>各工具内置权限</th></tr></thead>
       <tbody>
-        <tr><th>Covers</th><td class="me">Every agent and machine on the account</td><td>One client, one machine</td></tr>
-        <tr><th>Policy</th><td class="me">One policy for Claude Code and Codex, one log, one history</td><td>Managed settings in Claude Code, requirements.toml in Codex: one file per tool</td></tr>
-        <tr><th>Decides by</th><td class="me">What a call does, even inside sudo or sh -c</td><td>Rules per client</td></tr>
-        <tr><th>Set up</th><td class="me">One command</td><td>Per client</td></tr>
+        <tr><th>覆盖范围</th><td class="me">账号下的每个智能体、每台机器</td><td>一个客户端、一台机器</td></tr>
+        <tr><th>策略</th><td class="me">Claude Code 与 Codex 共用一套策略，一份日志，一份历史</td><td>Claude Code 的托管设置、Codex 的 requirements.toml：每个工具一份文件</td></tr>
+        <tr><th>判定依据</th><td class="me">调用的实际行为，哪怕包在 sudo 或 sh -c 里</td><td>按客户端各设各的规则</td></tr>
+        <tr><th>配置方式</th><td class="me">一条命令</td><td>每个客户端各配一遍</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">Of the 126 checks, 103 are matrix cases; the rest cover the on/off switch, presets, custom rules, history and speed. Blocking is verified on Claude Code and Codex. Pi calls are recorded, not blocked. <a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">How enforcement works</a>. <a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">How we tested Protect →</a> The compare table: <a href="/docs-cn/context-mode/docs/landscape">method and sources</a>.</p>
+    <p class="p-src">126 项检查中有 103 项是矩阵用例；其余覆盖开关、预设、自定义规则、历史与速度。拦截行为已在 Claude Code 与 Codex 上验证。Pi 的调用只记录，不拦截。<a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">执行机制如何工作</a>。<a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">我们如何测试保护 →</a> 对比表的方法与来源见<a href="/docs-cn/context-mode/docs/landscape">生态格局</a>。</p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="audit">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">For the audit</span><h2 class="h2">Every change has a name. <em>Every block has a row.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">给审计看的</span><h2 class="h2">每处改动都有署名。<em>每次拦截都有据可查。</em></h2></div></div>
     <div class="bento">
-      <div class="bn bn-w"><b>Loosening needs a person</b><p>An API key can only make the policy stricter. Deleting a block, switching a rule off or widening the site list needs a person signed in to the console, plus a reason. History marks it.</p>
-        <div class="bn-rules"><span><i>Read environment files</i><em>Block · locked</em></span><span><i>Push to protected branches</i><em>Block · locked</em></span><span><i>Change cloud resources</i><em>Monitor</em></span></div></div>
-      <div class="bn"><b>One log</b><p>What agents tried and which rule answered. Export as CSV or JSON Lines. No command text or file contents.</p></div>
-      <div class="bn"><b>Policy as a file</b><p>Export one <code>policy.json</code>. Exporting twice gives the same bytes, so a git diff shows only real changes.</p></div>
+      <div class="bn bn-w"><b>放松策略必须由人来做</b><p>API 密钥只能把策略改得更严。删除一条拦截、关闭一条规则或放宽网站名单，都必须由人登录控制台操作，还要写明理由。历史记录会把它标出来。</p>
+        <div class="bn-rules"><span><i>读取环境变量文件</i><em>拦截 · 已锁定</em></span><span><i>推送到受保护分支</i><em>拦截 · 已锁定</em></span><span><i>改动云资源</i><em>Monitor</em></span></div></div>
+      <div class="bn"><b>一份日志</b><p>智能体试过什么、哪条规则作出了回应。可导出为 CSV 或 JSON Lines。不含命令原文与文件内容。</p></div>
+      <div class="bn"><b>策略可导出为文件</b><p>导出一份 <code>policy.json</code>。导出两次得到相同的字节，git diff 里只会出现真正的变更。</p></div>
     </div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">这一页<em>用到什么。</em></h2></div></div>
     <div class="p-grid c2">
-      <div><b><a href="/docs-cn/context-mode/protect">Protect</a></b><p>Checks every tool call before your terminal runs it. In every plan, off until you turn it on.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/protect#预设">Presets and Monitor</a></b><p>Observe, Balanced and Locked down, the packs, and how a rule runs in Monitor or enforce.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/plans-and-limits">Standard plan</a></b><p>Team Protect rules that agents cannot loosen, for any number of members. One bill.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/protect">Protect docs</a></b><p>Every rule type, the Protect screen, History, import and export.</p></div>
+      <div><b><a href="/docs-cn/context-mode/protect">保护</a></b><p>在你的终端运行之前检查每一次工具调用。所有套餐都含，默认关闭，由你开启。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/protect#预设">预设与 Monitor</a></b><p>Observe、Balanced 与 Locked down，四个规则包，以及一条规则在 Monitor 与拦截下分别怎么跑。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/plans-and-limits">Standard 套餐</a></b><p>智能体松不动的团队保护规则，成员数量不限。一张账单。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/protect">保护文档</a></b><p>每种规则类型、保护页、历史记录、导入与导出。</p></div>
     </div>
-    <p class="p-src">Related: <a href="/docs-cn/context-mode/solutions/security-teams">For security teams</a> · <a href="/docs-cn/context-mode/use-cases/block-env-secrets">Keep .env secrets out</a> · <a href="/docs-cn/context-mode/use-cases/protect-main-branch">Protect main</a> · <a href="/docs-cn/context-mode/pricing">Plans</a></p>
+    <p class="p-src">相关：<a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a> · <a href="/docs-cn/context-mode/use-cases/block-env-secrets">拦截 .env 与密钥</a> · <a href="/docs-cn/context-mode/use-cases/protect-main-branch">保护 main 分支</a> · <a href="/docs-cn/context-mode/pricing">套餐</a></p>
   </div>
 </section>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Write the rules once. <em>Every member's Claude Code and Codex calls follow them.</em></h2>
-      <p class="ld">Team Protect rules are part of Standard. To try Protect alone first, <em>npx @context-mode/cli</em> connects your agents: 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="/docs-cn/context-mode/pricing" class="pri" data-cta-link="team-agent-policy-standard-end">See Standard →</a><a href="https://console.contextmode.ai/login" class="sec" data-cta="content-end" data-slug="team-agent-policy">Try Protect alone first, free →</a></div>
+      <h2>规则只写一次。<em>每位成员的 Claude Code 与 Codex 调用都遵循它。</em></h2>
+      <p class="ld">团队保护规则包含在 Standard 里。想先单独试用保护，<em>npx @context-mode/cli</em> 接好你的智能体：10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="/docs-cn/context-mode/pricing" class="pri" data-cta-link="team-agent-policy-standard-end">查看 Standard →</a><a href="https://console.contextmode.ai/login" class="sec" data-cta="content-end" data-slug="team-agent-policy">先免费单独试用保护 →</a></div>
     </div></div>
   </div>
 </section>

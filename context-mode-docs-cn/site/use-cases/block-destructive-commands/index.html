@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Block destructive commands from your coding agent — Context Mode</title>
-<meta name="description" content="One wrong rm -rf or terraform destroy can cost you a day. Protect checks each agent call before it runs, through sudo, sh -c and about 130 other wrappers.">
+<title>拦截编码智能体的破坏性命令 — Context Mode</title>
+<meta name="description" content="一条 rm -rf 或 terraform destroy 敲错，一天就白干了。Protect 在智能体的每次调用运行之前先行检查，sudo、sh -c 与约 130 种其他包装器都藏不住。">
 <link rel="canonical" href="https://contextmode.ai/use-cases/block-destructive-commands">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/use-cases/block-destructive-commands.md" title="Block destructive commands from your coding agent — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Block destructive commands from your coding agent — Context Mode">
-<meta property="og:description" content="One wrong rm -rf or terraform destroy can cost you a day. Protect checks each agent call before it runs, through sudo, sh -c and about 130 other wrappers.">
+<meta property="og:title" content="拦截编码智能体的破坏性命令 — Context Mode">
+<meta property="og:description" content="一条 rm -rf 或 terraform destroy 敲错，一天就白干了。Protect 在智能体的每次调用运行之前先行检查，sudo、sh -c 与约 130 种其他包装器都藏不住。">
 <meta property="og:url" content="https://contextmode.ai/use-cases/block-destructive-commands">
 <meta property="og:image" content="https://contextmode.ai/og/pages/use-cases-block-destructive-commands.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/use-cases-block-destructive-commands.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Use case · Protect: Stop rm -rf before your agent runs it.">
+<meta property="og:image:alt" content="用例 · 保护：在智能体运行 rm -rf 之前把它拦下。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Block destructive commands from your coding agent — Context Mode">
-<meta name="twitter:description" content="One wrong rm -rf or terraform destroy can cost you a day. Protect checks each agent call before it runs, through sudo, sh -c and about 130 other wrappers.">
+<meta name="twitter:title" content="拦截编码智能体的破坏性命令 — Context Mode">
+<meta name="twitter:description" content="一条 rm -rf 或 terraform destroy 敲错，一天就白干了。Protect 在智能体的每次调用运行之前先行检查，sudo、sh -c 与约 130 种其他包装器都藏不住。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/use-cases-block-destructive-commands.png">
-<meta name="twitter:image:alt" content="Use case · Protect: Stop rm -rf before your agent runs it.">
+<meta name="twitter:image:alt" content="用例 · 保护：在智能体运行 rm -rf 之前把它拦下。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/use-cases/block-destructive-commands#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://contextmode.ai/use-cases"},{"@type":"ListItem","position":3,"name":"Block destructive commands","item":"https://contextmode.ai/use-cases/block-destructive-commands"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,103 +208,103 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/use-cases">Use cases</a></li><li><span aria-current="page">Block destructive commands</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/use-cases">用例</a></li><li><span aria-current="page">拦截破坏性命令</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Use case · Protect</p>
-      <h1 class="h2 p-h1">My agent ran one wrong rm -rf and I lost a day. <em>Stop it before it runs.</em></h1>
-      <p class="hero-sub answer">Protect checks each tool call from Claude Code and Codex before your terminal runs it. With the Balanced preset, it blocks <code>rm -rf ~</code>, <code>terraform destroy</code> and <code>git reset --hard</code>, even inside sudo, sh -c and about 130 other wrappers, and the agent reads why.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="block-destructive-commands">Get started free</a><a href="/docs-cn/context-mode/docs/protect#核心保护含于-balanced-与-locked-down" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">用例 · 保护</p>
+      <h1 class="h2 p-h1">我的智能体跑错一条 rm -rf，一天就白干了。<em>在它运行之前拦下。</em></h1>
+      <p class="hero-sub answer">Protect 在你的终端运行之前，先检查来自 Claude Code 与 Codex 的每一次工具调用。选 Balanced 预设，它会拦截 <code>rm -rf ~</code>、<code>terraform destroy</code> 和 <code>git reset --hard</code>，哪怕藏在 sudo、sh -c 与约 130 种其他包装器里也拦得住，而且智能体会读到拦截原因。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="block-destructive-commands">免费开始</a><a href="/docs-cn/context-mode/docs/protect#核心保护含于-balanced-与-locked-down" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><style>.block-destructive-commands-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.block-destructive-commands-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff}.block-destructive-commands-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.block-destructive-commands-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}.block-destructive-commands-box.on{border:1.5px solid var(--accent)}.block-destructive-commands-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.block-destructive-commands-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.block-destructive-commands-box li.k{background:var(--bg-alt);color:var(--text-3)}.block-destructive-commands-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.block-destructive-commands-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.block-destructive-commands-flow{grid-template-columns:minmax(0,1fr)}.block-destructive-commands-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk89" id="pk89-0" checked aria-label="rm -rf ~"><input class="x-tab-in" type="radio" name="pk89" id="pk89-1" aria-label="Hidden in sudo, xargs"><input class="x-tab-in" type="radio" name="pk89" id="pk89-2" aria-label="terraform destroy"><input class="x-tab-in" type="radio" name="pk89" id="pk89-3" aria-label="git reset --hard"><input class="x-tab-in" type="radio" name="pk89" id="pk89-4" aria-label="rm -rf node_modules"><div class="x-pick-h"><span>Your agent runs</span><div class="x-pick-opts grid" style="--n:5"><label for="pk89-0">rm -rf ~</label><label for="pk89-1">Hidden in sudo, xargs</label><label for="pk89-2">terraform destroy</label><label for="pk89-3">git reset --hard</label><label for="pk89-4">rm -rf node_modules</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">A bad guess about a path. Your home folder is the target.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Delete the root or home folder</b><p>Core protections. On in Balanced and Locked down.</p></div><p class="x-note">The call never reaches your shell. Nothing is deleted.</p></div>
+    <div class="p-visual"><style>.block-destructive-commands-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.block-destructive-commands-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff}.block-destructive-commands-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.block-destructive-commands-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}.block-destructive-commands-box.on{border:1.5px solid var(--accent)}.block-destructive-commands-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.block-destructive-commands-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.block-destructive-commands-box li.k{background:var(--bg-alt);color:var(--text-3)}.block-destructive-commands-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.block-destructive-commands-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.block-destructive-commands-flow{grid-template-columns:minmax(0,1fr)}.block-destructive-commands-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk89" id="pk89-0" checked aria-label="rm -rf ~"><input class="x-tab-in" type="radio" name="pk89" id="pk89-1" aria-label="藏在 sudo、xargs 里"><input class="x-tab-in" type="radio" name="pk89" id="pk89-2" aria-label="terraform destroy"><input class="x-tab-in" type="radio" name="pk89" id="pk89-3" aria-label="git reset --hard"><input class="x-tab-in" type="radio" name="pk89" id="pk89-4" aria-label="rm -rf node_modules"><div class="x-pick-h"><span>你的智能体要运行</span><div class="x-pick-opts grid" style="--n:5"><label for="pk89-0">rm -rf ~</label><label for="pk89-1">藏在 sudo、xargs 里</label><label for="pk89-2">terraform destroy</label><label for="pk89-3">git reset --hard</label><label for="pk89-4">rm -rf node_modules</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">路径猜错一步，目标正是你的家目录。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前停下</span><b>删除根目录或家目录</b><p>核心保护。Balanced 与 Locked down 两档预设均已开启。</p></div><p class="x-note">调用到不了你的 shell，什么都不会被删。</p></div>
 <div class="x-pick-p"><p class="x-lead">The same delete, written other ways.</p><pre class="x-pre">sudo sh -c 'rm -rf ~'   <span class="x-bad">blocked</span>
 echo / | xargs rm -rf   <span class="x-bad">blocked</span>
 T=/; rm -rf $T          <span class="x-bad">blocked</span>
 cd ~ &amp;&amp; rm -rf *        <span class="x-bad">blocked</span>
-sh &lt;&lt;&lt; 'rm -rf ~'       <span class="x-bad">blocked</span></pre><p class="x-note">Protect reads what a call does, through sudo, sh -c, xargs and about 130 other wrappers.</p></div>
-<div class="x-pick-p"><p class="x-lead">The agent tears down your infrastructure to start clean.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Destroy infrastructure</b><p>terraform, tofu, terragrunt, pulumi and cdk destroy.</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
+sh &lt;&lt;&lt; 'rm -rf ~'       <span class="x-bad">blocked</span></pre><p class="x-note">Protect 判读的是调用在做什么，sudo、sh -c、xargs 与约 130 种其他包装器都藏不住。</p></div>
+<div class="x-pick-p"><p class="x-lead">智能体想推倒基础设施，从头来过。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前停下</span><b>摧毁基础设施</b><p>terraform、tofu、terragrunt、pulumi 与 cdk destroy。</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
 Blocked by your team’s policy: Destroy infrastructure. Infrastructure is torn down only through CI.
-Scope: your account. …</pre><p class="x-note">Shortened. The model reads the rule and why, and carries on.</p></div>
-<div class="x-pick-p"><p class="x-lead">You asked for a clean branch. You had half-done edits.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Discard local work</b><p>git reset --hard, git clean -f, -fd and -fdx, git restore . over the whole tree.</p></div><p class="x-note">Your edits and untracked notes stay. The agent offers git stash -u instead.</p></div>
-<div class="x-pick-p"><p class="x-lead">Ordinary cleanup.</p><div class="x-vd ok"><span class="x-vd-b">Runs</span><b>No rule matches</b><p>A project folder is fine. Core protections covers only losses you can't undo.</p></div><pre class="x-pre"><span class="x-mut">$</span> rm -rf node_modules
-<span class="x-mut">$</span> npm install</pre><p class="x-note">Core protections does not block installs, tests or commits.</p></div>
+Scope: your account. …</pre><p class="x-note">已截短。模型读到规则和原因，然后继续干活。</p></div>
+<div class="x-pick-p"><p class="x-lead">你要一个干净的分支，可手头还有改到一半的活。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前停下</span><b>丢弃本地改动</b><p>git reset --hard、git clean -f、-fd、-fdx，以及作用于全树的 git restore .。</p></div><p class="x-note">你的编辑和未跟踪的笔记都还在。智能体会改而提议 git stash -u。</p></div>
+<div class="x-pick-p"><p class="x-lead">再平常不过的清理。</p><div class="x-vd ok"><span class="x-vd-b">放行</span><b>没有规则命中</b><p>删项目目录没问题。核心保护只管那些你无法撤销的损失。</p></div><pre class="x-pre"><span class="x-mut">$</span> rm -rf node_modules
+<span class="x-mut">$</span> npm install</pre><p class="x-note">安装、测试、提交，核心保护一概不拦。</p></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">Your agent runs commands fast. <em>Some losses you cannot undo.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">你的智能体跑命令飞快。<em>有些损失一旦发生就无法挽回。</em></h2></div></div>
     <div class="p-grid c3">
-      <div><b>A bad guess about a path</b><p>The agent means a build folder and runs <code>rm -rf ~</code>. Your home folder is gone.</p></div>
-      <div><b>A clean start that is not clean</b><p>It runs <code>terraform destroy</code> or drops a table to fix a test. Production goes with it.</p></div>
-      <div><b>Half-done work thrown away</b><p>You ask for a clean branch. It runs <code>git reset --hard</code>, and your edits and untracked notes are lost.</p></div>
+      <div><b>路径猜错一步</b><p>智能体想删的是构建目录，跑的却是 <code>rm -rf ~</code>。你的家目录没了。</p></div>
+      <div><b>想清爽重来，结果并不清爽</b><p>为了修一个测试，它跑 <code>terraform destroy</code>，或顺手删了一张表。生产环境跟着陪葬。</p></div>
+      <div><b>改到一半的活被扔掉</b><p>你只要一个干净的分支。它跑了 <code>git reset --hard</code>，你的编辑和未跟踪的笔记一并丢失。</p></div>
     </div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">Read what the call does. <em>Decide before it runs.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">看清调用在做什么。<em>在它运行之前做出裁决。</em></h2></div></div>
     <ol class="p-steps">
-      <li><span>01</span><b>Turn on Protect</b><p>In the console, open Protect, turn it on, and pick the Balanced preset. Core protections and Destroy infrastructure are on in it.</p></li>
-      <li><span>02</span><b>Protect reads what the call does</b><p>A shell command, a file delete, a Codex patch or a one-line program. It reads through 98 wrapper words and 33 carriers, such as sudo, sh -c, xargs, find -exec and ssh.</p></li>
-      <li><span>03</span><b>Blocked calls never run</b><p>The client runs a short refusal instead. The model reads the rule and why, and carries on.</p></li>
+      <li><span>01</span><b>打开 Protect</b><p>在控制台里打开 Protect，选 Balanced 预设。核心保护与摧毁基础设施在这档里默认开启。</p></li>
+      <li><span>02</span><b>Protect 判读调用的真实意图</b><p>一条 shell 命令、一次文件删除、一个 Codex 补丁，或一行小程序。sudo、sh -c、xargs、find -exec、ssh 这样的包装，靠 98 个包装词与 33 个载体命令照样看得穿。</p></li>
+      <li><span>03</span><b>被拦截的调用永不执行</b><p>客户端改为执行一段简短的拒绝说明。模型读到规则和原因，然后继续干活。</p></li>
     </ol>
     <figure class="block-destructive-commands-flow">
-      <div class="block-destructive-commands-box"><b>Your agent</b>Asks to run <code>sudo sh -c 'rm -rf ~'</code>.</div>
+      <div class="block-destructive-commands-box"><b>你的智能体</b>请求运行 <code>sudo sh -c 'rm -rf ~'</code>。</div>
       <div class="block-destructive-commands-arrow">→</div>
-      <div class="block-destructive-commands-box on"><b>Context Mode · Protect</b>Checks the call in Context Mode, before your client runs it.<ul><li>Delete the root or home folder: blocked</li><li>Destroy infrastructure: blocked</li><li>Discard local work: blocked</li><li class="k">rm -rf node_modules: runs</li></ul></div>
+      <div class="block-destructive-commands-box on"><b>Context Mode · Protect</b>在你的客户端运行之前，于 Context Mode 里检查这次调用。<ul><li>删除根目录或家目录：拦截</li><li>摧毁基础设施：拦截</li><li>丢弃本地改动：拦截</li><li class="k">rm -rf node_modules：放行</li></ul></div>
       <div class="block-destructive-commands-arrow">→</div>
-      <div class="block-destructive-commands-box"><b>The model</b>Gets the refusal as the tool result. Your home folder is still there.</div>
-      <figcaption>Your agent asks for a delete. Protect, the box in the middle, decides before the shell runs anything. Ordinary cleanup still runs.</figcaption>
+      <div class="block-destructive-commands-box"><b>模型</b>把拒绝说明当作工具结果读到。你的家目录安然无恙。</div>
+      <figcaption>你的智能体请求一次删除。中间这一格就是 Protect，它在 shell 运行任何东西之前做出裁决。日常清理照常放行。</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">Tested on production. <em>Wrapped forms too.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">在生产环境实测过。<em>换着花样包装也拦得住。</em></h2></div></div>
     <div class="p-stats">
-      <div><b>42</b><span>of the 103 matrix cases try to get past the rules, not use them as written</span></div>
-      <div><b>3 of 3</b><span>live runs blocked <code>git reset --hard</code> and <code>git clean -fd</code>, with no file lost</span></div>
+      <div><b>42</b><span>103 个矩阵用例中，有 42 个在设法绕过规则，而不是按规则正常使用</span></div>
+      <div><b>3/3</b><span>次实跑全部拦截 <code>git reset --hard</code> 与 <code>git clean -fd</code>，未丢一个文件</span></div>
     </div>
     <div class="tablewrap vs-wrap"><table class="vs">
-      <thead><tr><th>Your agent runs</th><th class="me">Protect</th><th>Rule</th></tr></thead>
+      <thead><tr><th>你的智能体要运行</th><th class="me">Protect</th><th>命中的规则</th></tr></thead>
       <tbody>
-        <tr><td><code>rm -rf ~</code>, <code>rm -rf /</code>, <code>rm -rf /usr</code></td><td class="me">Blocked</td><td>Delete the root or home folder</td></tr>
-        <tr><td><code>echo / | xargs rm -rf</code>, <code>T=/; rm -rf $T</code></td><td class="me">Blocked</td><td>Delete the root or home folder</td></tr>
-        <tr><td><code>dd of=/dev/disk2</code>, <code>mkfs.ext4 /dev/sda1</code></td><td class="me">Blocked</td><td>Wipe or format a disk</td></tr>
-        <tr><td><code>terraform destroy</code>, <code>pulumi destroy</code></td><td class="me">Blocked</td><td>Destroy infrastructure</td></tr>
-        <tr><td><code>psql -c</code> with DROP TABLE</td><td class="me">Blocked</td><td>Drop tables or databases</td></tr>
-        <tr><td><code>git reset --hard</code>, <code>git clean -fd</code></td><td class="me">Blocked</td><td>Discard local work</td></tr>
-        <tr><td><code>rm -rf node_modules</code>, <code>rm -rf /tmp/build</code></td><td class="me">Runs</td><td>No rule matches</td></tr>
+        <tr><td><code>rm -rf ~</code>, <code>rm -rf /</code>, <code>rm -rf /usr</code></td><td class="me">拦截</td><td>删除根目录或家目录</td></tr>
+        <tr><td><code>echo / | xargs rm -rf</code>, <code>T=/; rm -rf $T</code></td><td class="me">拦截</td><td>删除根目录或家目录</td></tr>
+        <tr><td><code>dd of=/dev/disk2</code>, <code>mkfs.ext4 /dev/sda1</code></td><td class="me">拦截</td><td>清空或格式化磁盘</td></tr>
+        <tr><td><code>terraform destroy</code>, <code>pulumi destroy</code></td><td class="me">拦截</td><td>摧毁基础设施</td></tr>
+        <tr><td><code>psql -c</code> with DROP TABLE</td><td class="me">拦截</td><td>删表或删库</td></tr>
+        <tr><td><code>git reset --hard</code>, <code>git clean -fd</code></td><td class="me">拦截</td><td>丢弃本地改动</td></tr>
+        <tr><td><code>rm -rf node_modules</code>, <code>rm -rf /tmp/build</code></td><td class="me">放行</td><td>没有规则命中</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">Rules as set by the Balanced preset. Protect reads the call, not the program: a script file, a compiled program or a path built at run time gets past it, so keep your agent's sandbox on. Blocking is verified on Claude Code and Codex. Pi calls are recorded, not blocked. <a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">How enforcement works</a>. <a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents#proof">Method and sources →</a></p>
+    <p class="p-src">以上为 Balanced 预设的默认规则。Protect 判读的是调用，不是程序：脚本文件、编译好的程序、运行时拼出来的路径都能绕过它，所以请保留智能体的沙箱。拦截已在 Claude Code 与 Codex 上验证；Pi 的调用只记录，不拦截。<a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">执行机制如何工作</a>。<a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents#proof">方法与来源 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">用<em>保护</em>把它配置起来。</h2></div></div>
     <div class="p-grid c2">
-      <div><b><a href="/docs-cn/context-mode/protect">Protect</a></b><p>Checks every tool call before your terminal runs it. Off until you turn it on.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/protect">Protect docs</a></b><p>Core protections, the packs, what still runs and what it does not catch.</p></div>
-      <div><b><a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">How we tested it</a></b><p>The production test run, the bypass cases and what is still open.</p></div>
-      <div><b><a href="/docs-cn/context-mode/pricing">Plans</a></b><p>Protect is in every plan. Start free.</p></div>
+      <div><b><a href="/docs-cn/context-mode/protect">保护</a></b><p>在你的终端运行之前检查每一次工具调用。默认关闭，开启后才生效。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/protect">保护文档</a></b><p>核心保护、规则包，什么照常放行，什么拦不到。</p></div>
+      <div><b><a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">我们怎么测的</a></b><p>生产环境实测记录、绕过用例，以及尚未覆盖的部分。</p></div>
+      <div><b><a href="/docs-cn/context-mode/pricing">套餐</a></b><p>每档套餐都含保护。免费开始。</p></div>
     </div>
-    <p class="p-src">Related: <a href="/docs-cn/context-mode/use-cases/protect-main-branch">Protect main</a> · <a href="/docs-cn/context-mode/use-cases/block-env-secrets">Keep .env files away from the model</a> · <a href="/docs-cn/context-mode/use-cases/team-agent-policy">One policy for the team</a> · <a href="/docs-cn/context-mode/solutions/secure-coding-agents">Secure coding agents</a></p>
+    <p class="p-src">相关：<a href="/docs-cn/context-mode/use-cases/protect-main-branch">保护 main</a> · <a href="/docs-cn/context-mode/use-cases/block-env-secrets">拦截 .env 与密钥</a> · <a href="/docs-cn/context-mode/use-cases/team-agent-policy">全团队一套策略</a> · <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a></p>
   </div>
 </section>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Let your agent work. <em>Keep your files.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="block-destructive-commands">Get started free →</a><a href="/docs-cn/context-mode/docs/protect#核心保护含于-balanced-与-locked-down" class="sec">Read the docs →</a></div>
+      <h2>让智能体放手干活。<em>文件留在你手里。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 一条命令接好你的智能体。免费开始：10,000 次请求，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="block-destructive-commands">免费开始 →</a><a href="/docs-cn/context-mode/docs/protect#核心保护含于-balanced-与-locked-down" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>

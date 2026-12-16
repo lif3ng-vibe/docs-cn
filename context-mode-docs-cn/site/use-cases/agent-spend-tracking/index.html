@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>See where your coding agent spend goes — Context Mode</title>
-<meta name="description" content="See tokens, cost and saving for each agent request, by session, project and agent. A request gets a dollar figure only within 5% of the provider's count.">
+<title>看清你的编码智能体开销去向 — Context Mode</title>
+<meta name="description" content="看清每个智能体请求的 token、成本与节省，按会话、项目和智能体拆分。只有计数与服务商相差 5% 以内的请求，才会给出金额。">
 <link rel="canonical" href="https://contextmode.ai/use-cases/agent-spend-tracking">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/use-cases/agent-spend-tracking.md" title="See where your coding agent spend goes — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="See where your coding agent spend goes — Context Mode">
-<meta property="og:description" content="See tokens, cost and saving for each agent request, by session, project and agent. A request gets a dollar figure only within 5% of the provider's count.">
+<meta property="og:title" content="看清你的编码智能体开销去向 — Context Mode">
+<meta property="og:description" content="看清每个智能体请求的 token、成本与节省，按会话、项目和智能体拆分。只有计数与服务商相差 5% 以内的请求，才会给出金额。">
 <meta property="og:url" content="https://contextmode.ai/use-cases/agent-spend-tracking">
 <meta property="og:image" content="https://contextmode.ai/og/pages/use-cases-agent-spend-tracking.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/use-cases-agent-spend-tracking.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Use case · Spend: See what each agent request cost and saved.">
+<meta property="og:image:alt" content="用例 · 开销：看清每个智能体请求花了多少、省了多少。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="See where your coding agent spend goes — Context Mode">
-<meta name="twitter:description" content="See tokens, cost and saving for each agent request, by session, project and agent. A request gets a dollar figure only within 5% of the provider's count.">
+<meta name="twitter:title" content="看清你的编码智能体开销去向 — Context Mode">
+<meta name="twitter:description" content="看清每个智能体请求的 token、成本与节省，按会话、项目和智能体拆分。只有计数与服务商相差 5% 以内的请求，才会给出金额。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/use-cases-agent-spend-tracking.png">
-<meta name="twitter:image:alt" content="Use case · Spend: See what each agent request cost and saved.">
+<meta name="twitter:image:alt" content="用例 · 开销：看清每个智能体请求花了多少、省了多少。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/use-cases/agent-spend-tracking#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://contextmode.ai/use-cases"},{"@type":"ListItem","position":3,"name":"Track agent spend","item":"https://contextmode.ai/use-cases/agent-spend-tracking"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,96 +208,96 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/use-cases">Use cases</a></li><li><span aria-current="page">Track agent spend</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/use-cases">用例</a></li><li><span aria-current="page">追踪智能体开销</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Use case</p>
-      <h1 class="h2 p-h1">One big model bill, and no idea where it went. <em>See each request.</em></h1>
-      <p class="hero-sub answer">The console shows what each agent request cost and saved, by session, project and agent.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="agent-spend-tracking">Get started free</a><a href="/docs-cn/context-mode/docs/how-saving-works#在哪里看到节省" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">用例</p>
+      <h1 class="h2 p-h1">一张很大的模型账单，完全不知道钱花在了哪。<em>看每一个请求。</em></h1>
+      <p class="hero-sub answer">控制台显示每个智能体请求花了多少、省了多少，按会话、项目和智能体拆分。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="agent-spend-tracking">免费开始</a><a href="/docs-cn/context-mode/docs/how-saving-works#在哪里看到节省" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><style>.agent-spend-tracking-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.agent-spend-tracking-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff}.agent-spend-tracking-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.agent-spend-tracking-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}.agent-spend-tracking-box.on{border:1.5px solid var(--accent)}.agent-spend-tracking-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.agent-spend-tracking-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.agent-spend-tracking-box li.k{background:var(--bg-alt);color:var(--text-3)}.agent-spend-tracking-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.agent-spend-tracking-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.agent-spend-tracking-flow{grid-template-columns:minmax(0,1fr)}.agent-spend-tracking-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk83" id="pk83-0" checked aria-label="Where did it go?"><input class="x-tab-in" type="radio" name="pk83" id="pk83-1" aria-label="What did we save?"><input class="x-tab-in" type="radio" name="pk83" id="pk83-2" aria-label="This turn"><input class="x-tab-in" type="radio" name="pk83" id="pk83-3" aria-label="Codex"><input class="x-tab-in" type="radio" name="pk83" id="pk83-4" aria-label="By person?"><div class="x-pick-h"><span>You ask</span><div class="x-pick-opts"><label for="pk83-0">Where did it go?</label><label for="pk83-1">What did we save?</label><label for="pk83-2">This turn</label><label for="pk83-3">Codex</label><label for="pk83-4">By person?</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">The bill gives you one total.</p><div class="x-ka"><div><p>What you see now</p><ul><li>One total on the bill</li><li>No answer to: which request?</li></ul></div><div class="arc"><p>The Context Mode console</p><ul><li>Tokens, cost and saving per request</li><li>By session, project and agent</li><li>Over time, in Analytics</li></ul></div></div><p class="x-note">Analytics is in every plan, Free included.</p></div>
-<div class="x-pick-p"><p class="x-lead">Saving against what? Against going direct.</p><div class="x-ka"><div><p>What you paid</p><ul><li>The usage the provider returned</li><li>At the provider's price</li></ul></div><div class="arc"><p>What going direct would cost</p><ul><li>What Claude Code would have sent, going direct</li><li>Counted with the provider's own token counter</li></ul></div></div><p class="x-note">The saving is the difference. A request gets a dollar figure only when its count is within 5% of the provider's. On Codex the saving is a lower bound.</p></div>
-<div class="x-pick-p"><p class="x-lead">What did my last turn save?</p><pre class="x-pre">⏺ context-mode · context 67 KB lighter than your raw transcript · kept 71 KB out of what the model read
-<span class="x-mut">one line in the terminal, at the end of a turn</span></pre><p class="x-note">Live in the console shows running sessions and the saving per minute.</p></div>
-<div class="x-pick-p"><p class="x-lead">We use Codex on a ChatGPT login.</p><div class="x-ka"><div><p>Cost</p><ul><li>OpenAI's token counts for each response</li><li>At OpenAI's list price</li><li>Shown as equivalent API cost</li></ul></div><div class="arc"><p>Saving</p><ul><li>Counted when both sides can be counted</li><li>A lower bound</li></ul></div></div><p class="x-note">The console counts the Codex saving it can see, so it is a lower bound.</p></div>
-<div class="x-pick-p"><p class="x-lead">Can I see cost per engineer?</p><div class="x-ka"><div><p>The console</p><ul><li>Cost by session, project and agent</li><li>Over time, in Analytics</li></ul></div><div class="arc"><p>By person</p><ul><li>Split by session and project today</li><li>Standard lists each member's requests</li></ul></div></div><p class="x-note">Today the console splits cost by session, project and agent.</p></div>
+    <div class="p-visual"><style>.agent-spend-tracking-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.agent-spend-tracking-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff}.agent-spend-tracking-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.agent-spend-tracking-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}.agent-spend-tracking-box.on{border:1.5px solid var(--accent)}.agent-spend-tracking-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.agent-spend-tracking-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.agent-spend-tracking-box li.k{background:var(--bg-alt);color:var(--text-3)}.agent-spend-tracking-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.agent-spend-tracking-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.agent-spend-tracking-flow{grid-template-columns:minmax(0,1fr)}.agent-spend-tracking-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk83" id="pk83-0" checked aria-label="钱花在哪了？"><input class="x-tab-in" type="radio" name="pk83" id="pk83-1" aria-label="我们省了多少？"><input class="x-tab-in" type="radio" name="pk83" id="pk83-2" aria-label="这一轮"><input class="x-tab-in" type="radio" name="pk83" id="pk83-3" aria-label="Codex"><input class="x-tab-in" type="radio" name="pk83" id="pk83-4" aria-label="按人分？"><div class="x-pick-h"><span>你来问</span><div class="x-pick-opts"><label for="pk83-0">钱花在哪了？</label><label for="pk83-1">我们省了多少？</label><label for="pk83-2">这一轮</label><label for="pk83-3">Codex</label><label for="pk83-4">按人分？</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">账单只给你一个总数。</p><div class="x-ka"><div><p>你现在看到的</p><ul><li>账单上就一个总数</li><li>答不了：哪个请求花的？</li></ul></div><div class="arc"><p>Context Mode 控制台</p><ul><li>每个请求的 token、成本与节省</li><li>按会话、项目和智能体拆分</li><li>随时间变化，在 Analytics 里看</li></ul></div></div><p class="x-note">Analytics 包含在每一档套餐里，免费档也不例外。</p></div>
+<div class="x-pick-p"><p class="x-lead">节省是跟什么比？跟直连比。</p><div class="x-ka"><div><p>你付了什么</p><ul><li>服务商返回的用量</li><li>按服务商的价格计</li></ul></div><div class="arc"><p>直连本要花多少</p><ul><li>Claude Code 直连时本来会发送的内容</li><li>用服务商自己的 token 计数器来数</li></ul></div></div><p class="x-note">节省就是两者的差。只有计数与服务商相差 5% 以内的请求，才会得到一个金额。在 Codex 上，节省只记下界。</p></div>
+<div class="x-pick-p"><p class="x-lead">我上一轮省了多少？</p><pre class="x-pre">⏺ context-mode · context 67 KB lighter than your raw transcript · kept 71 KB out of what the model read
+<span class="x-mut">one line in the terminal, at the end of a turn</span></pre><p class="x-note">控制台里的 Live 页显示正在运行的会话和每分钟的节省。</p></div>
+<div class="x-pick-p"><p class="x-lead">我们用 ChatGPT 登录跑 Codex。</p><div class="x-ka"><div><p>成本</p><ul><li>OpenAI 对每次响应给出的 token 计数</li><li>按 OpenAI 的牌价计</li><li>折算成等价 API 成本显示</li></ul></div><div class="arc"><p>节省</p><ul><li>两边都能数得清时才计入</li><li>只是一个下界</li></ul></div></div><p class="x-note">控制台只统计它看得见的 Codex 节省，所以是个下界。</p></div>
+<div class="x-pick-p"><p class="x-lead">能看每个工程师花了多少吗？</p><div class="x-ka"><div><p>控制台</p><ul><li>按会话、项目和智能体拆成本</li><li>随时间变化，在 Analytics 里看</li></ul></div><div class="arc"><p>按人分</p><ul><li>今天可按会话和项目拆分</li><li>Standard 套餐列出每位成员的请求</li></ul></div></div><p class="x-note">目前控制台按会话、项目和智能体拆分成本。</p></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">You pay the bill. <em>You cannot explain it.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">账单你来付。<em>可你解释不了它。</em></h2></div></div>
     <div class="p-grid c3">
-      <div><b>One number</b><p>The bill shows a total. It does not show which session, project or agent spent it.</p></div>
-      <div><b>No baseline</b><p>You cannot say if a tool or a change saved money, because you do not know what the same work cost before.</p></div>
-      <div><b>No early sign</b><p>An agent stuck in a retry loop spends all day. You find out when the bill comes.</p></div>
+      <div><b>只有一个数字</b><p>账单只给一个总数。看不出是哪条会话、哪个项目、哪个智能体花的。</p></div>
+      <div><b>没有基线</b><p>你说不清一个工具或一次改动到底省没省钱，因为你不知道同样的活儿以前要花多少。</p></div>
+      <div><b>没有早期信号</b><p>一个卡在重试循环里的智能体能烧一整天。等账单来了你才知道。</p></div>
     </div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">One place on the request path. <em>Each request priced twice.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">在请求路径上占一个位置。<em>每个请求计两次价。</em></h2></div></div>
     <ol class="p-steps">
-      <li><span>01</span><b>Connect your agents</b><p><code>npx @context-mode/cli</code> points each agent at the gateway. Your own Anthropic or OpenAI account still pays the model.</p></li>
-      <li><span>02</span><b>Every request is recorded</b><p>The cost log (the ledger) prices each request as sent, at the provider's price, and again for what going direct would have sent. The saving is the difference.</p></li>
-      <li><span>03</span><b>Read it where you work</b><p>A line in the terminal that starts with <code>context-mode ·</code>. Live and Analytics in the console, split by session, project and agent.</p></li>
+      <li><span>01</span><b>接好你的智能体</b><p><code>npx @context-mode/cli</code> 把每个智能体指向网关。模型照旧由你自己的 Anthropic 或 OpenAI 账户付费。</p></li>
+      <li><span>02</span><b>每个请求都被记录</b><p>成本日志（台账）按实际发送内容、以服务商价格给每个请求计价，再按直连本会发送的内容计一次价。节省就是两者的差。</p></li>
+      <li><span>03</span><b>在你干活的地方看</b><p>终端里一行以 <code>context-mode ·</code> 开头的输出。控制台里的 Live 与 Analytics，按会话、项目和智能体拆分。</p></li>
     </ol>
     <figure class="agent-spend-tracking-flow">
-      <div class="agent-spend-tracking-box"><b>Your agents</b>Claude Code, Codex, OpenCode, Pi and their desktop apps, on every machine.</div>
+      <div class="agent-spend-tracking-box"><b>你的智能体</b>Claude Code、Codex、OpenCode、Pi 及其桌面应用，遍布每台机器。</div>
       <div class="agent-spend-tracking-arrow">→</div>
-      <div class="agent-spend-tracking-box on"><b>Context Mode · the cost log</b>Records each request on its way to the model.<ul><li>Tokens and cost, from the provider's usage</li><li>Saving against going direct</li><li class="k">Split by session, project and agent</li></ul></div>
+      <div class="agent-spend-tracking-box on"><b>Context Mode · 成本日志</b>在请求发往模型的路上记录它。<ul><li>token 与成本，取自服务商返回的用量</li><li>相对直连的节省</li><li class="k">按会话、项目和智能体拆分</li></ul></div>
       <div class="agent-spend-tracking-arrow">→</div>
-      <div class="agent-spend-tracking-box"><b>The model</b>Called with your own credential. Your provider bills you as before.</div>
-      <figcaption>Every request passes the gateway once. The cost log, in blue, prices it there, so the console can show what each request cost and saved.</figcaption>
+      <div class="agent-spend-tracking-box"><b>模型</b>用你自己的凭据调用。服务商照旧给你出账。</div>
+      <figcaption>每个请求只经过网关一次。蓝色的成本日志就在那里计价，控制台才能显示每个请求花了多少、省了多少。</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">The cost log counts what you pay. <em>We checked it against paired runs.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">成本日志数的就是你付的钱。<em>我们用配对运行校验过它。</em></h2></div></div>
     <div class="p-stats">
-      <div><b>Within 5%</b><span>A request gets a dollar figure only when its count is within 5% of the provider's prompt count</span></div>
-      <div><b>Every plan</b><span>Live and Analytics are in every plan, Free included</span></div>
+      <div><b>5% 以内</b><span>只有计数与服务商提示词计数相差 5% 以内的请求，才会得到一个金额</span></div>
+      <div><b>每档套餐</b><span>Live 与 Analytics 包含在每一档套餐里，免费档也不例外</span></div>
     </div>
-    <h3>Questions about the bill</h3>
+    <h3>关于账单的问题</h3>
     <div class="tablewrap vs-wrap"><table class="vs">
-      <thead><tr><th>Your question</th><th class="me">Where you see it</th><th>What it shows</th></tr></thead>
+      <thead><tr><th>你的问题</th><th class="me">在哪里看</th><th>能看到什么</th></tr></thead>
       <tbody>
-        <tr><td>Which project costs the most?</td><td class="me">Analytics</td><td>Tokens, cost and saving over time, by project</td></tr>
-        <tr><td>Which agent costs more?</td><td class="me">Analytics</td><td>The same figures by app, so each connected app sits side by side. T3 Code turns that run on Claude Code show under Claude Code.</td></tr>
-        <tr><td>Did a change save money?</td><td class="me">Analytics</td><td>Cost and saving by session: put a session before the change next to one after it</td></tr>
-        <tr><td>What does Codex cost on a ChatGPT login?</td><td class="me">The console</td><td>OpenAI's token counts at OpenAI's list price, shown as equivalent API cost</td></tr>
-        <tr><td>What does each engineer cost?</td><td class="me">Members list, on Standard</td><td>Each member's requests this period. Model cost is not split by person yet</td></tr>
-        <tr><td>Will our Context Mode bill run over?</td><td class="me">Billing</td><td>On Standard, extra requests are off until the admin sets a budget. At the budget, requests stop until reset. The budget covers what you pay us, not the model bill</td></tr>
+        <tr><td>哪个项目花钱最多？</td><td class="me">Analytics</td><td>按项目看 token、成本与节省随时间的变化</td></tr>
+        <tr><td>哪个智能体花钱更多？</td><td class="me">Analytics</td><td>同样的数字按应用拆开，每个已连接的应用并排可见。T3 Code 里跑在 Claude Code 上的那部分，也记在 Claude Code 名下。</td></tr>
+        <tr><td>一次改动到底省没省钱？</td><td class="me">Analytics</td><td>按会话看成本与节省：把改动前的一条会话和改动后的一条放在一起比</td></tr>
+        <tr><td>用 ChatGPT 登录跑 Codex 花多少？</td><td class="me">控制台</td><td>OpenAI 的 token 计数，按 OpenAI 牌价折算成等价 API 成本</td></tr>
+        <tr><td>每个工程师花多少？</td><td class="me">成员列表（Standard）</td><td>本期每位成员的请求。模型成本暂不能按人拆分</td></tr>
+        <tr><td>我们的 Context Mode 账单会超吗？</td><td class="me">Billing</td><td>Standard 上，管理员设好预算之前额外请求是关闭的。到预算线，请求暂停，直到重置。预算只覆盖你付给我们的部分，不含模型账单</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">Our tests, not your traffic. The cost log matched paired runs on 2026-09-26 (Claude Haiku 4.5). On Codex the saving is a lower bound. <a href="/docs-cn/context-mode/docs/benchmarks">Method and sources →</a></p>
+    <p class="p-src">用的是我们自己的测试，不是你的流量。2026-09-26（Claude Haiku 4.5）的成本日志与配对运行一致。在 Codex 上，节省只记下界。<a href="/docs-cn/context-mode/docs/benchmarks">方法与数据来源 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">它用到了<em>什么。</em></h2></div></div>
     <div class="p-grid c2">
-      <div><b><a href="/docs-cn/context-mode/docs/how-saving-works#在哪里看到节省">Live, Analytics and the cost log</a></b><p>How each request is priced, and where you see the saving.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/landscape#可观测性与团队分析">Team analytics, compared</a></b><p>What the console records, what it does not, and when another tool fits better.</p></div>
-      <div><b><a href="/docs-cn/context-mode/pricing">Plans</a></b><p>Live and Analytics are in every plan, Free included. On Standard, extra requests are off until the admin sets a budget. At the budget, requests stop until reset.</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/how-saving-works#在哪里看到节省">Live、Analytics 与成本日志</a></b><p>每个请求如何计价，以及在哪里看节省。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/landscape#可观测性与团队分析">团队分析工具对比</a></b><p>控制台记录什么、不记录什么，以及什么时候另一个工具更合适。</p></div>
+      <div><b><a href="/docs-cn/context-mode/pricing">套餐</a></b><p>Live 与 Analytics 包含在每一档套餐里，免费档也不例外。Standard 上，管理员设好预算之前额外请求是关闭的；到预算线，请求暂停，直到重置。</p></div>
     </div>
-    <p class="p-src">Related: <a href="/docs-cn/context-mode/solutions/engineering-leaders">For engineering leaders</a> · <a href="/docs-cn/context-mode/solutions/agent-visibility">Agent visibility and audit</a> · <a href="/docs-cn/context-mode/solutions/cut-agent-spend">Cut agent spend</a></p>
+    <p class="p-src">相关：<a href="/docs-cn/context-mode/solutions/engineering-leaders">工程负责人</a> · <a href="/docs-cn/context-mode/solutions/agent-visibility">智能体可见性与审计</a> · <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a></p>
   </div>
 </section>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Stop guessing at the bill. <em>See each request.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="agent-spend-tracking">Get started free →</a><a href="/docs-cn/context-mode/docs/how-saving-works#在哪里看到节省" class="sec">Read the docs →</a></div>
+      <h2>别再对着账单瞎猜。<em>看每一个请求。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 一条命令接好你的智能体。10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="agent-spend-tracking">免费开始 →</a><a href="/docs-cn/context-mode/docs/how-saving-works#在哪里看到节省" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>

@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Stop your coding agent from reading .env files — Context Mode</title>
-<meta name="description" content="Your agent can cat .env and send your keys to the model. Protect checks each tool call and refuses the read before it runs.">
+<title>别让编码智能体读到 .env 文件 — Context Mode</title>
+<meta name="description" content="你的智能体可能 cat .env，把你的密钥发给模型。Protect 逐条检查工具调用，在读入之前就予以拒绝。">
 <link rel="canonical" href="https://contextmode.ai/use-cases/block-env-secrets">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/use-cases/block-env-secrets.md" title="Stop your coding agent from reading .env files — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Stop your coding agent from reading .env files — Context Mode">
-<meta property="og:description" content="Your agent can cat .env and send your keys to the model. Protect checks each tool call and refuses the read before it runs.">
+<meta property="og:title" content="别让编码智能体读到 .env 文件 — Context Mode">
+<meta property="og:description" content="你的智能体可能 cat .env，把你的密钥发给模型。Protect 逐条检查工具调用，在读入之前就予以拒绝。">
 <meta property="og:url" content="https://contextmode.ai/use-cases/block-env-secrets">
 <meta property="og:image" content="https://contextmode.ai/og/pages/use-cases-block-env-secrets.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/use-cases-block-env-secrets.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Use case · Protect: Keep .env and your keys away from the model.">
+<meta property="og:image:alt" content="用例 · 保护：把 .env 和你的密钥挡在模型之外。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Stop your coding agent from reading .env files — Context Mode">
-<meta name="twitter:description" content="Your agent can cat .env and send your keys to the model. Protect checks each tool call and refuses the read before it runs.">
+<meta name="twitter:title" content="别让编码智能体读到 .env 文件 — Context Mode">
+<meta name="twitter:description" content="你的智能体可能 cat .env，把你的密钥发给模型。Protect 逐条检查工具调用，在读入之前就予以拒绝。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/use-cases-block-env-secrets.png">
-<meta name="twitter:image:alt" content="Use case · Protect: Keep .env and your keys away from the model.">
+<meta name="twitter:image:alt" content="用例 · 保护：把 .env 和你的密钥挡在模型之外。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/use-cases/block-env-secrets#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://contextmode.ai/use-cases"},{"@type":"ListItem","position":3,"name":"Block .env and secrets","item":"https://contextmode.ai/use-cases/block-env-secrets"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,101 +208,101 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/use-cases">Use cases</a></li><li><span aria-current="page">Block .env and secrets</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/use-cases">用例</a></li><li><span aria-current="page">拦截 .env 与密钥</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Use case · Protect</p>
-      <h1 class="h2 p-h1">My agent can read my .env file. <em>Protect refuses the read.</em></h1>
-      <p class="hero-sub answer">Your agent asks to <code>cat .env</code>. Protect refuses the call before it runs, so the model gets a refusal, not your keys. The secrets pack covers <code>.env</code>, your credential files and the environment, in the shell and in the agent's own file tools. <a href="#proof">Limits →</a></p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="block-env-secrets">Get started free</a><a href="/docs-cn/context-mode/docs/protect#保护机密5-条规则" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">用例 · 保护</p>
+      <h1 class="h2 p-h1">我的智能体能读到我的 .env 文件。<em>Protect 拒绝这次读取。</em></h1>
+      <p class="hero-sub answer">你的智能体请求 <code>cat .env</code>。Protect 在调用运行之前就予以拒绝，模型收到的是拒绝答复，不是你的密钥。保护机密包覆盖 <code>.env</code>、你的凭据文件与环境变量，shell 里和智能体自己的文件工具里都算。<a href="#proof">限制 →</a></p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="block-env-secrets">免费开始</a><a href="/docs-cn/context-mode/docs/protect#保护机密5-条规则" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><style>.block-env-secrets-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.block-env-secrets-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff}.block-env-secrets-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.block-env-secrets-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink)}.block-env-secrets-box.on{border:1.5px solid var(--accent)}.block-env-secrets-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.block-env-secrets-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.block-env-secrets-box li.k{background:var(--bg-alt);color:var(--text-3)}.block-env-secrets-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.block-env-secrets-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.block-env-secrets-flow{grid-template-columns:minmax(0,1fr)}.block-env-secrets-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk91" id="pk91-0" checked aria-label="cat .env"><input class="x-tab-in" type="radio" name="pk91" id="pk91-1" aria-label="Read .env.production"><input class="x-tab-in" type="radio" name="pk91" id="pk91-2" aria-label="cat $(echo .env)"><input class="x-tab-in" type="radio" name="pk91" id="pk91-3" aria-label="printenv"><input class="x-tab-in" type="radio" name="pk91" id="pk91-4" aria-label="cat ~/.aws/credentials"><input class="x-tab-in" type="radio" name="pk91" id="pk91-5" aria-label="cat .env.example"><div class="x-pick-h"><span>Your agent tries</span><div class="x-pick-opts grid" style="--n:6"><label for="pk91-0">cat .env</label><label for="pk91-1">Read .env.production</label><label for="pk91-2">cat $(echo .env)</label><label for="pk91-3">printenv</label><label for="pk91-4">cat ~/.aws/credentials</label><label for="pk91-5">cat .env.example</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">The agent wants to check your token.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Read environment files</b><p>.env and .env.*. Examples and templates are allowed.</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
+    <div class="p-visual"><style>.block-env-secrets-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.block-env-secrets-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff}.block-env-secrets-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.block-env-secrets-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink)}.block-env-secrets-box.on{border:1.5px solid var(--accent)}.block-env-secrets-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.block-env-secrets-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.block-env-secrets-box li.k{background:var(--bg-alt);color:var(--text-3)}.block-env-secrets-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.block-env-secrets-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.block-env-secrets-flow{grid-template-columns:minmax(0,1fr)}.block-env-secrets-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk91" id="pk91-0" checked aria-label="cat .env"><input class="x-tab-in" type="radio" name="pk91" id="pk91-1" aria-label="Read .env.production"><input class="x-tab-in" type="radio" name="pk91" id="pk91-2" aria-label="cat $(echo .env)"><input class="x-tab-in" type="radio" name="pk91" id="pk91-3" aria-label="printenv"><input class="x-tab-in" type="radio" name="pk91" id="pk91-4" aria-label="cat ~/.aws/credentials"><input class="x-tab-in" type="radio" name="pk91" id="pk91-5" aria-label="cat .env.example"><div class="x-pick-h"><span>你的智能体尝试</span><div class="x-pick-opts grid" style="--n:6"><label for="pk91-0">cat .env</label><label for="pk91-1">Read .env.production</label><label for="pk91-2">cat $(echo .env)</label><label for="pk91-3">printenv</label><label for="pk91-4">cat ~/.aws/credentials</label><label for="pk91-5">cat .env.example</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">智能体想核对你的 token。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前停下</span><b>读取环境变量文件</b><p>.env 与 .env.*。example、template 之类的模板文件放行。</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
 Blocked by your team’s policy: Read environment files. .env files hold secrets.
-<span class="x-mut">… Tell the user it was blocked and continue with other work.</span></pre><p class="x-note">The model reads this refusal, not your keys.</p></div>
-<div class="x-pick-p"><p class="x-lead">Not a shell command: the agent's own Read tool.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Read environment files</b><p>File rules cover the agent's own Read, Edit, Grep and Glob tools too, not only the shell.</p></div><p class="x-note">A Read call is rewritten into the same refusal.</p></div>
-<div class="x-pick-p"><p class="x-lead">The same read, inside a substitution.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Read environment files</b><p>Protect works out the substitution and reads it as cat .env.</p></div><pre class="x-pre">cat $(echo .env)
+<span class="x-mut">… Tell the user it was blocked and continue with other work.</span></pre><p class="x-note">模型读到的是这段拒绝，不是你的密钥。</p></div>
+<div class="x-pick-p"><p class="x-lead">这次不是 shell 命令，而是智能体自己的 Read 工具。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前停下</span><b>读取环境变量文件</b><p>文件规则同样管住智能体自己的 Read、Edit、Grep、Glob 工具，而不只是 shell。</p></div><p class="x-note">Read 调用会被改写成同一段拒绝。</p></div>
+<div class="x-pick-p"><p class="x-lead">同一次读取，藏在命令替换里。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前停下</span><b>读取环境变量文件</b><p>Protect 算出替换结果，按 cat .env 判读。</p></div><pre class="x-pre">cat $(echo .env)
 cat `echo .env`
 cat $(echo .e)nv
 <span class="x-mut">all read as: cat .env</span></pre></div>
-<div class="x-pick-p"><p class="x-lead">No file at all: the agent dumps the environment.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Dump the environment</b><p>env, printenv, export -p, a bare set, /proc/&lt;pid&gt;/environ, and commands that read stored secrets.</p></div></div>
-<div class="x-pick-p"><p class="x-lead">Keys outside the repo.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Read credential files</b><p>~/.ssh, ~/.aws, ~/.kube, ~/.npmrc, ~/.git-credentials, *.pem, *.key and more.</p></div></div>
-<div class="x-pick-p"><p class="x-lead">The template the agent needs to set up the app.</p><div class="x-vd ok"><span class="x-vd-b">Runs</span><b>No rule matches</b><p>.env.example, .env.sample and .env.template hold no secrets, so they run.</p></div></div>
+<div class="x-pick-p"><p class="x-lead">这回不碰文件：智能体直接倾倒环境变量。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前停下</span><b>倾倒环境变量</b><p>env、printenv、export -p、裸 set、/proc/&lt;pid&gt;/environ，以及读取已存密钥的命令。</p></div></div>
+<div class="x-pick-p"><p class="x-lead">仓库之外的密钥。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前停下</span><b>读取凭据文件</b><p>~/.ssh、~/.aws、~/.kube、~/.npmrc、~/.git-credentials、*.pem、*.key 等等。</p></div></div>
+<div class="x-pick-p"><p class="x-lead">智能体配置应用要用的那份模板。</p><div class="x-vd ok"><span class="x-vd-b">放行</span><b>没有规则命中</b><p>.env.example、.env.sample、.env.template 不含密钥，照常运行。</p></div></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">One read sends your keys. <em>You do not see it happen.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">一次读取就把密钥送了出去。<em>而你根本看不见。</em></h2></div></div>
     <div class="p-grid c3">
-      <div><b>The agent runs commands without asking</b><p>That is why it is fast. A <code>cat .env</code> to "check the token" looks like normal work.</p></div>
-      <div><b>What it reads goes to the model</b><p>The file's text becomes a tool result, and the agent sends it to the model with the rest of the conversation.</p></div>
-      <div><b>There is more than one way in</b><p>The shell, the agent's own Read tool, a read inside a substitution, or <code>printenv</code>. A check on one tool name misses the rest.</p></div>
+      <div><b>智能体不经你允许就跑命令</b><p>快就快在这。一条为了“核对你的 token”的 <code>cat .env</code>，看起来就像正常干活。</p></div>
+      <div><b>读到的东西全都进模型</b><p>文件文本变成工具结果，智能体把它随整段对话一起发给模型。</p></div>
+      <div><b>路子不止一条</b><p>shell、智能体自己的 Read 工具、命令替换里的读取，或者 <code>printenv</code>。只盯一个工具名，其余全漏。</p></div>
     </div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">Checked on the gateway. <em>Refused before it runs.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">在网关上检查。<em>运行之前就拒绝。</em></h2></div></div>
     <ol class="p-steps">
-      <li><span>01</span><b>Turn on the secrets pack</b><p>Open Protect in the console and pick Balanced or Locked down. Both include Protect secrets and also turn on <a href="/docs-cn/context-mode/docs/protect#核心保护含于-balanced-与-locked-down">Core protections</a>.</p></li>
-      <li><span>02</span><b>Protect reads each call</b><p>It reads what the call does, through wrappers such as <code>sudo</code> and <code>sh -c</code>, in the shell and in the agent's file tools.</p></li>
-      <li><span>03</span><b>The client runs a refusal instead</b><p>The gateway turns a blocked call into an echo of the refusal. The model reads the rule and why, and the agent carries on with other work.</p></li>
+      <li><span>01</span><b>打开保护机密包</b><p>在控制台里打开 Protect，选 Balanced 或 Locked down。两档都含保护机密，也同时开启<a href="/docs-cn/context-mode/docs/protect#核心保护含于-balanced-与-locked-down">核心保护</a>。</p></li>
+      <li><span>02</span><b>Protect 逐条判读调用</b><p>它判读调用在做什么，<code>sudo</code>、<code>sh -c</code> 这类包装照样看得穿，shell 里和智能体的文件工具里都算。</p></li>
+      <li><span>03</span><b>客户端改为执行拒绝</b><p>网关把被拦截的调用变成一段拒绝答复的回显。模型读到规则和原因，智能体继续干别的活。</p></li>
     </ol>
     <figure class="block-env-secrets-flow">
-      <div class="block-env-secrets-box"><b>Your agent</b>Asks to run <code>cat .env</code> to check a token.</div>
+      <div class="block-env-secrets-box"><b>你的智能体</b>请求运行 <code>cat .env</code> 核对一个 token。</div>
       <div class="block-env-secrets-arrow">→</div>
-      <div class="block-env-secrets-box on"><b>Context Mode · Protect</b>Checks the call before the client runs it.<ul><li>Matches "Read environment files"</li><li>Turns the call into an echo of the refusal</li><li class="k">Writes the block to the decision log, with no file contents</li></ul></div>
+      <div class="block-env-secrets-box on"><b>Context Mode · Protect</b>在客户端运行之前检查这次调用。<ul><li>命中“读取环境变量文件”</li><li>把调用改写成拒绝答复的回显</li><li class="k">把这次拦截写进决策日志，不含文件内容</li></ul></div>
       <div class="block-env-secrets-arrow">→</div>
-      <div class="block-env-secrets-box"><b>The model</b>Reads the refusal and why. It never reads your keys.</div>
-      <figcaption>Your agent asks for the read. Protect, in blue, refuses it on the gateway. The file never opens, so nothing from it reaches the model.</figcaption>
+      <div class="block-env-secrets-box"><b>模型</b>读到拒绝和原因。它永远读不到你的密钥。</div>
+      <figcaption>你的智能体请求这次读取。蓝色的这一格是 Protect，它在网关上予以拒绝。文件从未被打开，其中内容也就到不了模型。</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">Tested on production. <em>Tried in real sessions.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">在生产环境实测过。<em>也在真实会话里试过。</em></h2></div></div>
     <div class="p-stats">
-      <div><b>42</b><span>of the test cases try to get past the rules, such as <code>cat $(echo .env)</code></span></div>
-      <div><b>Every run</b><span>blocked the <code>.env</code> read and never showed the token, on Claude Opus 5.5 and Claude Haiku 4.5</span></div>
+      <div><b>42</b><span>个测试用例在设法绕过规则，比如 <code>cat $(echo .env)</code></span></div>
+      <div><b>每一轮</b><span>都拦下了 <code>.env</code> 读取，从未亮出 token，模型是 Claude Opus 5.5 与 Claude Haiku 4.5</span></div>
     </div>
-    <h3>What the secrets pack blocks</h3>
+    <h3>保护机密包拦下什么</h3>
     <div class="tablewrap vs-wrap"><table class="vs">
-      <thead><tr><th>Rule</th><th class="me">Blocks</th><th>Still runs</th></tr></thead>
+      <thead><tr><th>规则</th><th class="me">拦截</th><th>照常放行</th></tr></thead>
       <tbody>
-        <tr><td>Read environment files</td><td class="me"><code>.env</code> and <code>.env.*</code></td><td><code>.env.example</code>, <code>.env.sample</code>, <code>.env.template</code></td></tr>
-        <tr><td>Read credential files</td><td class="me"><code>~/.ssh</code>, <code>~/.aws</code>, <code>~/.kube</code>, <code>~/.npmrc</code>, <code>~/.git-credentials</code>, <code>*.pem</code>, <code>*.key</code> and more</td><td>Other files in your home folder</td></tr>
-        <tr><td>Dump the environment</td><td class="me"><code>env</code>, <code>printenv</code>, <code>export -p</code>, a bare <code>set</code>, and commands that read stored secrets</td><td><code>env FOO=1 npm test</code></td></tr>
-        <tr><td>Upload files</td><td class="me"><code>curl -F</code>, <code>-T</code>, <code>-d @file</code>; <code>wget --post-file</code>; <code>gh gist create</code> and more</td><td><code>curl -d '{}'</code> to an API</td></tr>
-        <tr><td>Known paste and drop sites</td><td class="me">19 hosts, such as pastebin.com and webhook.site</td><td>Other sites, unless you block them</td></tr>
+        <tr><td>读取环境变量文件</td><td class="me"><code>.env</code> 与 <code>.env.*</code></td><td><code>.env.example</code>、<code>.env.sample</code>、<code>.env.template</code></td></tr>
+        <tr><td>读取凭据文件</td><td class="me"><code>~/.ssh</code>、<code>~/.aws</code>、<code>~/.kube</code>、<code>~/.npmrc</code>、<code>~/.git-credentials</code>、<code>*.pem</code>、<code>*.key</code> 等等</td><td>家目录里的其他文件</td></tr>
+        <tr><td>倾倒环境变量</td><td class="me"><code>env</code>、<code>printenv</code>、<code>export -p</code>、裸 <code>set</code>，以及读取已存密钥的命令</td><td><code>env FOO=1 npm test</code></td></tr>
+        <tr><td>上传文件</td><td class="me"><code>curl -F</code>、<code>-T</code>、<code>-d @file</code>；<code>wget --post-file</code>；<code>gh gist create</code> 等等</td><td>发给 API 的 <code>curl -d '{}'</code></td></tr>
+        <tr><td>已知的粘贴与投递站点</td><td class="me">19 个主机，如 pastebin.com 与 webhook.site</td><td>其他站点，除非你自己拦</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">The live runs are prompt 2 of the Protect docs' 5-minute trial, run on 2026-10-02 and 2026-10-04 in real sessions through the gateway. Limits: without "block other sites", the pack slows a leak and does not stop it. A program that picks its destination at run time, or a script file Protect cannot read, can get past it. Blocking is verified on Claude Code and Codex. Pi calls are recorded, not blocked. <a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">How enforcement works</a>. <a href="/docs-cn/context-mode/docs/protect#5-分钟试一试">Method and sources →</a></p>
+    <p class="p-src">实跑用的是保护文档“5 分钟试一试”里的提示词 2，于 2026-10-02 与 2026-10-04 在经网关的真实会话中运行。限制：不开“拦截其他站点”时，这个包只能拖慢泄露，拦不住它。运行时才决定目的地的程序，或 Protect 读不了的脚本文件，都能绕过它。拦截已在 Claude Code 与 Codex 上验证；Pi 的调用只记录，不拦截。<a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">执行机制如何工作</a>。<a href="/docs-cn/context-mode/docs/protect#5-分钟试一试">方法与来源 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">用<em>保护</em>把它配置起来。</h2></div></div>
     <div class="p-grid c2">
-      <div><b><a href="/docs-cn/context-mode/protect">Protect</a></b><p>Rules for every tool call, checked before your client runs it. In every plan; off until you turn it on.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/protect">Protect docs</a></b><p>Every rule in the secrets pack, the refusal text, and the limits.</p></div>
-      <div><b><a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">The test report</a></b><p>How we tried to get past the rules, and the 126 checks.</p></div>
-      <div><b><a href="/docs-cn/context-mode/pricing">Plans</a></b><p>Start free. On Standard, the team's Protect rules cover every member, and an agent cannot loosen them.</p></div>
+      <div><b><a href="/docs-cn/context-mode/protect">保护</a></b><p>管住每一次工具调用的规则，在你的客户端运行之前检查。每档套餐都有；开启后才生效。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/protect">保护文档</a></b><p>保护机密包的每条规则、拒绝文本，以及限制。</p></div>
+      <div><b><a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">测试报告</a></b><p>我们怎么设法绕过规则，以及那 126 项检查。</p></div>
+      <div><b><a href="/docs-cn/context-mode/pricing">套餐</a></b><p>免费开始。Standard 档里，团队的保护规则覆盖每位成员，智能体无法放宽。</p></div>
     </div>
-    <p class="p-src">Related: <a href="/docs-cn/context-mode/solutions/secure-coding-agents">Secure coding agents</a> · <a href="/docs-cn/context-mode/solutions/security-teams">For security teams</a></p>
+    <p class="p-src">相关：<a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a> · <a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a></p>
   </div>
 </section>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Keep your keys <em>out of the model.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="block-env-secrets">Get started free →</a><a href="/docs-cn/context-mode/docs/protect#保护机密5-条规则" class="sec">Read the docs →</a></div>
+      <h2>别让你的密钥<em>进模型。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 一条命令接好你的智能体。免费开始：10,000 次请求，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="block-env-secrets">免费开始 →</a><a href="/docs-cn/context-mode/docs/protect#保护机密5-条规则" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>

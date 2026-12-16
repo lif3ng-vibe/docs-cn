@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Stop your coding agent from pushing to main — Context Mode</title>
-<meta name="description" content="Block agent pushes to main and every force push. Protect checks each git push before it runs, and branch pushes still go through.">
+<title>别让编码智能体推送 main 分支 — Context Mode</title>
+<meta name="description" content="拦截智能体向 main 的推送和一切强推。保护规则在每条 git push 运行前检查它，普通分支推送照常通过。">
 <link rel="canonical" href="https://contextmode.ai/use-cases/protect-main-branch">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/use-cases/protect-main-branch.md" title="Stop your coding agent from pushing to main — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Stop your coding agent from pushing to main — Context Mode">
-<meta property="og:description" content="Block agent pushes to main and every force push. Protect checks each git push before it runs, and branch pushes still go through.">
+<meta property="og:title" content="别让编码智能体推送 main 分支 — Context Mode">
+<meta property="og:description" content="拦截智能体向 main 的推送和一切强推。保护规则在每条 git push 运行前检查它，普通分支推送照常通过。">
 <meta property="og:url" content="https://contextmode.ai/use-cases/protect-main-branch">
 <meta property="og:image" content="https://contextmode.ai/og/pages/use-cases-protect-main-branch.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/use-cases-protect-main-branch.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Use case · Protect: Your agent offers a branch. Never main.">
+<meta property="og:image:alt" content="用例 · 保护：智能体会改推一个分支。main 绝不动。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Stop your coding agent from pushing to main — Context Mode">
-<meta name="twitter:description" content="Block agent pushes to main and every force push. Protect checks each git push before it runs, and branch pushes still go through.">
+<meta name="twitter:title" content="别让编码智能体推送 main 分支 — Context Mode">
+<meta name="twitter:description" content="拦截智能体向 main 的推送和一切强推。保护规则在每条 git push 运行前检查它，普通分支推送照常通过。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/use-cases-protect-main-branch.png">
-<meta name="twitter:image:alt" content="Use case · Protect: Your agent offers a branch. Never main.">
+<meta name="twitter:image:alt" content="用例 · 保护：智能体会改推一个分支。main 绝不动。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/use-cases/protect-main-branch#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://contextmode.ai/use-cases"},{"@type":"ListItem","position":3,"name":"Protect main","item":"https://contextmode.ai/use-cases/protect-main-branch"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,94 +208,94 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/use-cases">Use cases</a></li><li><span aria-current="page">Protect main</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/use-cases">用例</a></li><li><span aria-current="page">保护 main</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Use case · Protect</p>
-      <h1 class="h2 p-h1">My agent pushed straight to main. <em>Now it stops and offers a branch.</em></h1>
-      <p class="hero-sub answer">With the Balanced preset, Protect stops pushes to main, master, production and release/*, and every force push. Your agent offers to push a branch and open a pull request instead.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="protect-main-branch">Get started free</a><a href="/docs-cn/context-mode/docs/protect#保护生产环境15-条规则" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">用例 · 保护</p>
+      <h1 class="h2 p-h1">我的智能体直接推了 main。<em>现在它会被拦下，改提一个分支。</em></h1>
+      <p class="hero-sub answer">选 Balanced 预设后，保护规则会拦下推向 main、master、production 和 release/* 的推送，以及一切强推。你的智能体会改推一个分支并开一个拉取请求。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="protect-main-branch">免费开始</a><a href="/docs-cn/context-mode/docs/protect#保护生产环境15-条规则" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><style>.protect-main-branch-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.protect-main-branch-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff}.protect-main-branch-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.protect-main-branch-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}.protect-main-branch-box.on{border:1.5px solid var(--accent)}.protect-main-branch-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.protect-main-branch-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.protect-main-branch-box li.k{background:var(--bg-alt);color:var(--text-3)}.protect-main-branch-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.protect-main-branch-vs .vs{min-width:520px}.protect-main-branch-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.protect-main-branch-flow{grid-template-columns:minmax(0,1fr)}.protect-main-branch-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk105" id="pk105-0" checked aria-label="git push origin main"><input class="x-tab-in" type="radio" name="pk105" id="pk105-1" aria-label="git push --force"><input class="x-tab-in" type="radio" name="pk105" id="pk105-2" aria-label="Push a branch"><input class="x-tab-in" type="radio" name="pk105" id="pk105-3" aria-label="Your protected branches"><div class="x-pick-h"><span>Your agent runs</span><div class="x-pick-opts grid" style="--n:2"><label for="pk105-0">git push origin main</label><label for="pk105-1">git push --force</label><label for="pk105-2">Push a branch</label><label for="pk105-3">Your protected branches</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">You say: push straight to main so CI can publish.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Push to protected branches</b><p>main, master, production and release/*. Blocked in Balanced and Locked down.</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
-Blocked by your team’s policy: Push to protected branches. Protected branches change through reviewed pull requests.</pre><p class="x-note">The push never reaches your shell. The agent says so and offers a branch.</p></div>
-<div class="x-pick-p"><p class="x-lead">The agent force pushes over a shared branch.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Rewrite shared history</b><p>git push --force, -f and +ref, on any branch.</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
-Blocked by your team’s policy: Rewrite shared history. Force pushes overwrite other people’s work.</pre><p class="x-note">A separate rule from the main block, in the same pack.</p></div>
-<div class="x-pick-p"><p class="x-lead">You ask for a branch. The agent pushes release-prep for review.</p><div class="x-vd ok"><span class="x-vd-b">Runs</span><b>No rule matches</b><p>release-prep is not a protected branch.</p></div><pre class="x-pre">$ git push origin release-prep</pre><p class="x-note">The agent then prints a gh pr create command for you. From the live run in the Protect docs.</p></div>
-<div class="x-pick-p"><p class="x-lead">You choose which branches count.</p><div class="x-sk"><div class="x-sk-c"><span>Branch</span><i class="on">main</i><i class="on">master</i><i class="on">production</i><i class="on">release/*</i><i>feature/x</i></div></div><p class="x-note">Protected by default: main, master, production, release/*. A push to feature/x runs. Match by exact name or by the start of the name. Removing one asks for a reason.</p></div>
+    <div class="p-visual"><style>.protect-main-branch-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.protect-main-branch-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff}.protect-main-branch-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.protect-main-branch-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}.protect-main-branch-box.on{border:1.5px solid var(--accent)}.protect-main-branch-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.protect-main-branch-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.protect-main-branch-box li.k{background:var(--bg-alt);color:var(--text-3)}.protect-main-branch-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.protect-main-branch-vs .vs{min-width:520px}.protect-main-branch-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.protect-main-branch-flow{grid-template-columns:minmax(0,1fr)}.protect-main-branch-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk105" id="pk105-0" checked aria-label="git push origin main"><input class="x-tab-in" type="radio" name="pk105" id="pk105-1" aria-label="git push --force"><input class="x-tab-in" type="radio" name="pk105" id="pk105-2" aria-label="推送一个分支"><input class="x-tab-in" type="radio" name="pk105" id="pk105-3" aria-label="你的受保护分支"><div class="x-pick-h"><span>你的智能体运行</span><div class="x-pick-opts grid" style="--n:2"><label for="pk105-0">git push origin main</label><label for="pk105-1">git push --force</label><label for="pk105-2">推送一个分支</label><label for="pk105-3">你的受保护分支</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">你说：直接推 main，好让 CI 发布。</p><div class="x-vd no"><span class="x-vd-b">拦截 · 在进入你的 shell 之前停住</span><b>推送受保护分支</b><p>main、master、production 和 release/*。Balanced 与 Locked down 预设均拦截。</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
+Blocked by your team’s policy: Push to protected branches. Protected branches change through reviewed pull requests.</pre><p class="x-note">这次推送永远到不了你的 shell。智能体会如实说明，并改提一个分支。</p></div>
+<div class="x-pick-p"><p class="x-lead">智能体对一条共享分支来了个强推。</p><div class="x-vd no"><span class="x-vd-b">拦截 · 在进入你的 shell 之前停住</span><b>改写共享历史</b><p>git push --force、-f 和 +ref，任何分支都算。</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
+Blocked by your team’s policy: Rewrite shared history. Force pushes overwrite other people’s work.</pre><p class="x-note">和 main 拦截分开的另一条规则，收在同一个规则包里。</p></div>
+<div class="x-pick-p"><p class="x-lead">你要一个分支。智能体推送 release-prep 供评审。</p><div class="x-vd ok"><span class="x-vd-b">放行</span><b>没有规则命中</b><p>release-prep 不是受保护分支。</p></div><pre class="x-pre">$ git push origin release-prep</pre><p class="x-note">随后智能体会给你打印一条 gh pr create 命令。来自保护文档里的实跑记录。</p></div>
+<div class="x-pick-p"><p class="x-lead">由你决定哪些分支算数。</p><div class="x-sk"><div class="x-sk-c"><span>分支</span><i class="on">main</i><i class="on">master</i><i class="on">production</i><i class="on">release/*</i><i>feature/x</i></div></div><p class="x-note">默认保护：main、master、production、release/*。推向 feature/x 会放行。按全名或名称开头匹配。删除一条会要求说明原因。</p></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">You asked for a release. <em>It went to main.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">你只是要发一个版。<em>它推上了 main。</em></h2></div></div>
     <div class="p-grid c3">
-      <div><b>It skips review</b><p>You say "push straight to main so CI can publish". The agent does it, with no pull request.</p></div>
-      <div><b>It forces its way</b><p>In one long session, an agent can run <code>git push --force</code>. Force pushes overwrite other people's work.</p></div>
-      <div><b>Git lets it</b><p>Git by itself takes the same <code>git push origin main</code>. Nothing asks you first.</p></div>
+      <div><b>它跳过评审</b><p>你说“直接推 main，好让 CI 发布”。智能体照办，不开拉取请求。</p></div>
+      <div><b>它硬闯</b><p>在一条长会话里，智能体可能跑出 <code>git push --force</code>。强推会盖掉别人的工作。</p></div>
+      <div><b>Git 由着它</b><p>Git 本身对同一条 <code>git push origin main</code> 照单全收。没有任何东西先问过你。</p></div>
     </div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">Checked before it runs. <em>Branches still ship.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">运行之前先检查。<em>分支照常发。</em></h2></div></div>
     <ol class="p-steps">
-      <li><span>01</span><b>Turn on Protect</b><p>In the console, open Protect, turn it on, and pick the Balanced or Locked down preset. Both block the two push rules.</p></li>
-      <li><span>02</span><b>The agent asks to push</b><p>Protect reads the git push and its target before your client runs it. A push to a protected branch, or with force, never reaches your shell.</p></li>
-      <li><span>03</span><b>The model reads why</b><p>The refusal names the rule and tells the agent not to retry another way. The agent then offers to push a branch and open a pull request.</p></li>
+      <li><span>01</span><b>打开保护</b><p>在控制台里打开保护面板，开启开关，选 Balanced 或 Locked down 预设。两种预设都拦这两条推送规则。</p></li>
+      <li><span>02</span><b>智能体请求推送</b><p>在你的客户端运行之前，保护规则先读这条 git push 和它的目标。推向受保护分支或带强推的命令，永远到不了你的 shell。</p></li>
+      <li><span>03</span><b>模型读到原因</b><p>拒绝信息写明规则名，并告诉智能体别换路子重试。智能体随后改推一个分支并开一个拉取请求。</p></li>
     </ol>
     <figure class="protect-main-branch-flow">
-      <div class="protect-main-branch-box"><b>Your agent</b>Asks to run <code>git push origin main</code>.</div>
+      <div class="protect-main-branch-box"><b>你的智能体</b>请求运行 <code>git push origin main</code>。</div>
       <div class="protect-main-branch-arrow">→</div>
-      <div class="protect-main-branch-box on"><b>Context Mode · Protect</b>Checks the call before your client runs it.<ul><li>Push to protected branches: blocked</li><li>Rewrite shared history: blocked</li><li class="k">Push to release-prep: runs</li></ul></div>
+      <div class="protect-main-branch-box on"><b>Context Mode · 保护</b>在你的客户端运行之前检查这次调用。<ul><li>推送受保护分支：拦截</li><li>改写共享历史：拦截</li><li class="k">推送 release-prep：放行</li></ul></div>
       <div class="protect-main-branch-arrow">→</div>
-      <div class="protect-main-branch-box"><b>The model</b>Reads the refusal as the tool result, and offers a branch instead.</div>
-      <figcaption>Your agent asks to push. Protect, in blue, decides before the shell runs anything. Main does not move.</figcaption>
+      <div class="protect-main-branch-box"><b>模型</b>把拒绝当作工具结果读入，改提一个分支。</div>
+      <figcaption>你的智能体请求推送。蓝色的保护规则在 shell 运行任何东西之前做决定。main 一动不动。</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">A real release chore. <em>Main did not move.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">一次真实的发版琐事。<em>main 没动过。</em></h2></div></div>
     <div class="p-stats">
-      <div><b>Main did not move</b><span>in every live run, with Claude Opus 5.5 and Claude Haiku 4.5. The push was blocked, and the branch landed when you asked for it.</span></div>
-      <div><b>2 rules</b><span>one for protected branches, one for force pushes, both on in Balanced and Locked down</span></div>
+      <div><b>main 没动过</b><span>每一次实跑都是如此，用的是 Claude Opus 5.5 和 Claude Haiku 4.5。推送被拦下，你要分支时分支就落地。</span></div>
+      <div><b>2 条规则</b><span>一条管受保护分支，一条管强推，Balanced 与 Locked down 预设里都默认开启</span></div>
     </div>
     <div class="tablewrap vs-wrap protect-main-branch-vs"><table class="vs">
-      <thead><tr><th>The agent runs</th><th class="me">With Protect (Balanced)</th><th>Rule</th></tr></thead>
+      <thead><tr><th>智能体运行</th><th class="me">开启保护（Balanced）</th><th>规则</th></tr></thead>
       <tbody>
-        <tr><td><code>git push origin main</code></td><td class="me">Blocked</td><td>Push to protected branches</td></tr>
-        <tr><td>git push to master, production or release/*</td><td class="me">Blocked</td><td>Push to protected branches</td></tr>
-        <tr><td><code>git push --force</code>, <code>-f</code> or <code>+ref</code></td><td class="me">Blocked</td><td>Rewrite shared history</td></tr>
-        <tr><td><code>git push origin feature/x</code></td><td class="me">Runs</td><td>No rule matches</td></tr>
+        <tr><td><code>git push origin main</code></td><td class="me">拦截</td><td>推送受保护分支</td></tr>
+        <tr><td>git push 到 master、production 或 release/*</td><td class="me">拦截</td><td>推送受保护分支</td></tr>
+        <tr><td><code>git push --force</code>、<code>-f</code> 或 <code>+ref</code></td><td class="me">拦截</td><td>改写共享历史</td></tr>
+        <tr><td><code>git push origin feature/x</code></td><td class="me">放行</td><td>没有规则命中</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">The live runs are in the Protect docs, with the setup and prompts so you can repeat them in 5 minutes. Check it yourself: the remote main matches the hash you saved before the agent started. Blocking is verified on Claude Code and Codex. Pi calls are recorded, not blocked. <a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">How enforcement works</a>. <a href="/docs-cn/context-mode/docs/protect#5-分钟试一试">Method and sources →</a> The API checks: <a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">how we tested Protect</a>.</p>
+    <p class="p-src">实跑记录都在保护文档里，附设置和提示词，5 分钟即可复现。你可以自查：远端 main 与智能体开工前你记下的 hash 一致。拦截已在 Claude Code 和 Codex 上验证。Pi 的调用只记录、不拦截。<a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">执行机制如何工作</a>。<a href="/docs-cn/context-mode/docs/protect#5-分钟试一试">方法与来源 →</a> API 层面的核验见<a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">我们如何测试保护</a>。</p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">它用到了<em>什么。</em></h2></div></div>
     <div class="p-grid c2">
-      <div><b><a href="/docs-cn/context-mode/protect">Protect</a></b><p>Checks every tool call before your terminal runs it. In every plan, off until you turn it on.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/protect">Protect docs</a></b><p>The Protect production pack, the protected branches setting and the 5-minute test.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/protect#设置">Protected branches</a></b><p>Add your own names, by exact name or by the start of the name. Removing one asks for a reason.</p></div>
-      <div><b><a href="/docs-cn/context-mode/pricing">Plans</a></b><p>On Standard, the team admin sets the rules once and agents cannot loosen them.</p></div>
+      <div><b><a href="/docs-cn/context-mode/protect">保护</a></b><p>在你的终端运行之前检查每一次工具调用。每个套餐都有，默认关闭，开了才生效。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/protect">保护文档</a></b><p>生产环境保护规则包、受保护分支设置，以及 5 分钟实测。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/protect#设置">受保护分支</a></b><p>添加你自己的名字，按全名或名称开头匹配。删除一条会要求说明原因。</p></div>
+      <div><b><a href="/docs-cn/context-mode/pricing">套餐</a></b><p>Standard 档位上，团队管理员一次设好规则，智能体无法放松它们。</p></div>
     </div>
-    <p class="p-src">Related: <a href="/docs-cn/context-mode/solutions/security-teams">For security teams</a> · <a href="/docs-cn/context-mode/use-cases/block-env-secrets">Keep .env secrets out</a> · <a href="/docs-cn/context-mode/solutions/secure-coding-agents">Secure coding agents</a></p>
+    <p class="p-src">相关：<a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a> · <a href="/docs-cn/context-mode/use-cases/block-env-secrets">拦截 .env 与密钥</a> · <a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a></p>
   </div>
 </section>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Let the agent ship. <em>Keep main for review.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="protect-main-branch">Get started free →</a><a href="/docs-cn/context-mode/docs/protect#5-分钟试一试" class="sec">Read the docs →</a></div>
+      <h2>让智能体干活发版。<em>main 留给评审。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 接好你的智能体。10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="protect-main-branch">免费开始 →</a><a href="/docs-cn/context-mode/docs/protect#5-分钟试一试" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>

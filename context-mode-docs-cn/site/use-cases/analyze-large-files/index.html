@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Analyze a large JSON file without filling the window</title>
-<meta name="description" content="Your agent writes a short script and only its answer reaches the model. A 7 MB file became 407 bytes, so the window stays free for your work.">
+<title>分析大 JSON 文件，不塞满上下文窗口 — Context Mode</title>
+<meta name="description" content="你的智能体写一段短脚本，只有答案到达模型。一个 7 MB 的文件变成 407 字节，窗口留给你的正事。">
 <link rel="canonical" href="https://contextmode.ai/use-cases/analyze-large-files">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/use-cases/analyze-large-files.md" title="Analyze a large JSON file without filling the window (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Analyze a large JSON file without filling the window">
-<meta property="og:description" content="Your agent writes a short script and only its answer reaches the model. A 7 MB file became 407 bytes, so the window stays free for your work.">
+<meta property="og:title" content="分析大 JSON 文件，不塞满上下文窗口 — Context Mode">
+<meta property="og:description" content="你的智能体写一段短脚本，只有答案到达模型。一个 7 MB 的文件变成 407 字节，窗口留给你的正事。">
 <meta property="og:url" content="https://contextmode.ai/use-cases/analyze-large-files">
 <meta property="og:image" content="https://contextmode.ai/og/pages/use-cases-analyze-large-files.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/use-cases-analyze-large-files.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Use case · Code Mode: Ask a 7 MB file a question. The model reads 407 bytes.">
+<meta property="og:image:alt" content="用例 · 代码模式：向一个 7 MB 的文件提问，模型只读 407 字节。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Analyze a large JSON file without filling the window">
-<meta name="twitter:description" content="Your agent writes a short script and only its answer reaches the model. A 7 MB file became 407 bytes, so the window stays free for your work.">
+<meta name="twitter:title" content="分析大 JSON 文件，不塞满上下文窗口 — Context Mode">
+<meta name="twitter:description" content="你的智能体写一段短脚本，只有答案到达模型。一个 7 MB 的文件变成 407 字节，窗口留给你的正事。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/use-cases-analyze-large-files.png">
-<meta name="twitter:image:alt" content="Use case · Code Mode: Ask a 7 MB file a question. The model reads 407 bytes.">
+<meta name="twitter:image:alt" content="用例 · 代码模式：向一个 7 MB 的文件提问，模型只读 407 字节。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/use-cases/analyze-large-files#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://contextmode.ai/use-cases"},{"@type":"ListItem","position":3,"name":"Analyze large files","item":"https://contextmode.ai/use-cases/analyze-large-files"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,81 +208,81 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/use-cases">Use cases</a></li><li><span aria-current="page">Analyze large files</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/use-cases">用例</a></li><li><span aria-current="page">分析大文件</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Use case · Code Mode</p>
-      <h1 class="h2 p-h1">My agent opened a 7 MB JSON file and ran out of room. <em>Now a script reads it. The model reads the answer.</em></h1>
-      <p class="hero-sub answer">With Code Mode, your agent writes a short script, the script reads the whole file, and only what it prints or returns reaches the model. One question about a 7 MB JSON file came back as 407 bytes.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="analyze-large-files">Get started free</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">用例 · 代码模式</p>
+      <h1 class="h2 p-h1">我的智能体打开一个 7 MB 的 JSON 文件，窗口就见了底。<em>现在由脚本去读它，模型只读答案。</em></h1>
+      <p class="hero-sub answer">用代码模式，你的智能体写一段短脚本，脚本把整个文件读完，只有它打印或返回的内容到达模型。关于一个 7 MB JSON 文件的一次提问，回来时只有 407 字节。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="analyze-large-files">免费开始</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk87" id="pk87-0" aria-label="Fetch tool"><input class="x-tab-in" type="radio" name="pk87" id="pk87-1" aria-label="Shell script"><input class="x-tab-in" type="radio" name="pk87" id="pk87-2" checked aria-label="Code Mode"><input class="x-tab-in" type="radio" name="pk87" id="pk87-3" aria-label="The bill"><div class="x-pick-h"><span>How many versions of react are on npm?</span><div class="x-pick-opts"><label for="pk87-0">Fetch tool</label><label for="pk87-1">Shell script</label><label for="pk87-2">Code Mode</label><label for="pk87-3">The bill</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">Fetch tool: a helper model reads the start of the file.</p><div class="x-sz"><div><span>The file</span><i style="--w:100%"></i><b>7,011,585 B</b></div><div><span>A helper model sees</span><i class="o" style="--w:1.4%"></i><b>100,000 chars</b></div></div><div class="x-ka"><div><p>A helper model reads</p><ul><li>The first 1.4% of the file</li></ul></div><div class="arc"><p>Never read</p><ul><li>The other 98.6%</li></ul></div></div><p class="x-note">The answer needs the whole file. The agent sees the start.</p></div>
-<div class="x-pick-p"><p class="x-lead">Shell script: the agent downloads the file and runs its own script.</p><pre class="x-pre"><span class="x-mut">// the agent writes its own download and script</span>
+    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk87" id="pk87-0" aria-label="抓取工具"><input class="x-tab-in" type="radio" name="pk87" id="pk87-1" aria-label="shell 脚本"><input class="x-tab-in" type="radio" name="pk87" id="pk87-2" checked aria-label="代码模式"><input class="x-tab-in" type="radio" name="pk87" id="pk87-3" aria-label="账单"><div class="x-pick-h"><span>npm 上的 react 一共有多少个版本？</span><div class="x-pick-opts"><label for="pk87-0">抓取工具</label><label for="pk87-1">shell 脚本</label><label for="pk87-2">代码模式</label><label for="pk87-3">账单</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">抓取工具：一个辅助模型只读文件的开头。</p><div class="x-sz"><div><span>文件</span><i style="--w:100%"></i><b>7,011,585 B</b></div><div><span>辅助模型看到的</span><i class="o" style="--w:1.4%"></i><b>100,000 字符</b></div></div><div class="x-ka"><div><p>辅助模型读了</p><ul><li>文件的前 1.4%</li></ul></div><div class="arc"><p>始终没读</p><ul><li>其余的 98.6%</li></ul></div></div><p class="x-note">答案需要整个文件。智能体却只看到开头。</p></div>
+<div class="x-pick-p"><p class="x-lead">shell 脚本：智能体自己下载文件，再跑自己写的脚本。</p><pre class="x-pre"><span class="x-mut">// the agent writes its own download and script</span>
 $ curl -s https://registry.npmjs.org/react -o react.json
 $ node count.js
-<span class="x-mut">// each command and its output stay in the thread</span></pre><p class="x-note">Every later call sends them again.</p></div>
-<div class="x-pick-p"><p class="x-lead">Code Mode: Context Mode runs the script and keeps only its answer.</p><div class="x-sz"><div><span>The script reads</span><i style="--w:100%"></i><b>7,011,585 B</b></div><div><span>The model reads</span><i class="o" style="--w:0.6%"></i><b>407 B</b></div></div><div class="x-ka"><div><p>Sent to the model</p><ul><li>The version count (2,959), the first and latest stable release, and their dates</li></ul></div><div class="arc"><p>Never sent</p><ul><li>The 7 MB file itself</li></ul></div></div><a class="x-res" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku"><span>Facts from big public documents · Claude Code, Claude Haiku 5.5</span><em>22.7% lower</em><small>15 paired runs, 2026-12-12 to 2026-12-14</small></a></div>
-<div class="x-pick-p"><p class="x-lead">The bill: data analysis, cost per task.</p><div class="x-sz"><div><span>Claude Haiku 5.5, direct</span><i style="--w:100%"></i><b>100%</b></div><div><span>Claude Haiku 5.5, Context Mode</span><i class="o" style="--w:77.3%"></i><b>22.7% lower</b></div></div><a class="x-res" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku"><span>Facts from big public documents · Claude Code, Claude Haiku 5.5</span><em>22.7% lower</em><small>15 paired runs, 2026-12-12 to 2026-12-14</small></a><p class="x-note">Drawn to scale. Claude Code, 15 paired runs, 2026-12-12 to 2026-12-14.</p></div>
+<span class="x-mut">// each command and its output stay in the thread</span></pre><p class="x-note">之后的每次调用都会把它们重发一遍。</p></div>
+<div class="x-pick-p"><p class="x-lead">代码模式：Context Mode 代跑脚本，只留下答案。</p><div class="x-sz"><div><span>脚本读取</span><i style="--w:100%"></i><b>7,011,585 B</b></div><div><span>模型读取</span><i class="o" style="--w:0.6%"></i><b>407 B</b></div></div><div class="x-ka"><div><p>发给模型</p><ul><li>版本数（2,959）、最早与最新的稳定版及其日期</li></ul></div><div class="arc"><p>从未发送</p><ul><li>那个 7 MB 的文件本身</li></ul></div></div><a class="x-res" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku"><span>来自大型公开文档的事实 · Claude Code、Claude Haiku 5.5</span><em>低 22.7%</em><small>15 组配对运行，2026-12-12 至 2026-12-14</small></a></div>
+<div class="x-pick-p"><p class="x-lead">账单：数据分析，按任务算成本。</p><div class="x-sz"><div><span>Claude Haiku 5.5，直连</span><i style="--w:100%"></i><b>100%</b></div><div><span>Claude Haiku 5.5，Context Mode</span><i class="o" style="--w:77.3%"></i><b>低 22.7%</b></div></div><a class="x-res" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku"><span>来自大型公开文档的事实 · Claude Code、Claude Haiku 5.5</span><em>低 22.7%</em><small>15 组配对运行，2026-12-12 至 2026-12-14</small></a><p class="x-note">按比例绘制。Claude Code，15 组配对运行，2026-12-12 至 2026-12-14。</p></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">The answer is in the file. <em>The file does not fit.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">答案在文件里。<em>文件却装不进窗口。</em></h2></div></div>
     <div class="p-grid c3">
-      <div><b>The fetch tool sees the start</b><p>It hands the first 100,000 characters to a helper model: about 1.4% of the 7,011,585-byte <code>react</code> registry document.</p></div>
-      <div><b>A shell script fills the thread</b><p>If the agent writes its own download and script, every command and its output stay in the conversation.</p></div>
-      <div><b>You pay again on each turn</b><p>Text in the conversation goes back to the model on every later call of the session.</p></div>
+      <div><b>抓取工具只看到开头</b><p>它把前 100,000 个字符交给一个辅助模型：大约只占那份 7,011,585 字节 <code>react</code> 注册表文档的 1.4%。</p></div>
+      <div><b>shell 脚本塞满线程</b><p>如果智能体自己写下载和脚本，每条命令连同输出都会留在对话里。</p></div>
+      <div><b>每一轮都在重复付费</b><p>对话里的文本，在会话此后的每次调用中都会原样发回模型。</p></div>
     </div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">The script reads the file. <em>The model reads the answer.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">脚本读文件。<em>模型读答案。</em></h2></div></div>
     <ol class="p-steps">
-      <li><span>01</span><b>The agent writes a script</b><p>For example: count the versions in the <code>react</code> registry document.</p></li>
-      <li><span>02</span><b>Context Mode runs it</b><p>Public pages and APIs run in a sandbox. Files on your machine run as your agent's own shell call.</p></li>
-      <li><span>03</span><b>Only the result comes back</b><p>The script read 7,011,585 bytes. The model read 407: the version count (2,959), the first and latest stable release, and their dates.</p></li>
+      <li><span>01</span><b>智能体写一段脚本</b><p>比如：数一数 <code>react</code> 注册表文档里有多少个版本。</p></li>
+      <li><span>02</span><b>Context Mode 代跑它</b><p>公开网页与 API 在沙箱里运行。你机器上的文件则作为智能体自己的 shell 调用运行。</p></li>
+      <li><span>03</span><b>只有结果回来</b><p>脚本读了 7,011,585 字节。模型只读 407 字节：版本数（2,959）、最早与最新的稳定版及其日期。</p></li>
     </ol>
     <figure style="margin:32px 0 0;border:1px solid var(--border);border-radius:14px;background:var(--bg);padding:18px 16px 12px">
       <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:14px;line-height:1.45">
-        <div style="flex:1 1 180px;border:1px solid var(--text-4);border-radius:10px;padding:12px 14px;background:var(--bg)"><b style="color:var(--ink)">1 · Your agent</b><p style="margin:4px 0 0;color:var(--text-3)">asks about a 7 MB file and writes a short script.</p></div>
-        <div style="flex:1 1 180px;border:1.5px solid var(--accent);border-radius:10px;padding:12px 14px;background:var(--bg)"><b style="color:var(--ink)">2 · Context Mode</b><p style="margin:4px 0 0;color:var(--text-3)">runs the script, which reads all 7,011,585 bytes. It keeps only what the script prints or returns, and checks hosts if Protect is on.</p></div>
-        <div style="flex:1 1 180px;border:1px solid var(--text-4);border-radius:10px;padding:12px 14px;background:var(--bg)"><b style="color:var(--ink)">3 · The model</b><p style="margin:4px 0 0;color:var(--text-3)">reads the 407-byte answer.</p></div>
+        <div style="flex:1 1 180px;border:1px solid var(--text-4);border-radius:10px;padding:12px 14px;background:var(--bg)"><b style="color:var(--ink)">1 · 你的智能体</b><p style="margin:4px 0 0;color:var(--text-3)">向一个 7 MB 的文件提问，写一段短脚本。</p></div>
+        <div style="flex:1 1 180px;border:1.5px solid var(--accent);border-radius:10px;padding:12px 14px;background:var(--bg)"><b style="color:var(--ink)">2 · Context Mode</b><p style="margin:4px 0 0;color:var(--text-3)">代跑脚本，脚本读完全部 7,011,585 字节。它只留下脚本打印或返回的内容，并在保护开启时核查主机。</p></div>
+        <div style="flex:1 1 180px;border:1px solid var(--text-4);border-radius:10px;padding:12px 14px;background:var(--bg)"><b style="color:var(--ink)">3 · 模型</b><p style="margin:4px 0 0;color:var(--text-3)">读那份 407 字节的答案。</p></div>
       </div>
-      <figcaption style="font-size:13px;color:var(--text-3);margin-top:10px">The file never enters the conversation. The model reads only what the script prints or returns.</figcaption>
+      <figcaption style="font-size:13px;color:var(--text-3);margin-top:10px">文件从不进入对话。模型只读脚本打印或返回的内容。</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">Data analysis, run twice. <em>Lower cost, same answers.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">同一份数据分析跑两遍。<em>成本更低，答案不变。</em></h2></div></div>
     <div class="p-stats">
-      <div><b>22.7% lower</b><span>Facts from big public documents: <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">Claude Code, Claude Haiku 5.5, 15 paired runs, 2026-12-12 to 2026-12-14</a></span></div>
-      <div><b>407 bytes</b><span>reached the model from a 7,011,585-byte file: one measured query, not a benchmark figure</span></div>
+      <div><b>低 22.7%</b><span>来自大型公开文档的事实：<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">Claude Code、Claude Haiku 5.5，15 组配对运行，2026-12-12 至 2026-12-14</a></span></div>
+      <div><b>407 字节</b><span>从一个 7,011,585 字节的文件到达模型：一次实测提问，不是基准测试数字</span></div>
     </div>
     <div class="tablewrap vs-wrap"><table class="vs">
-      <thead><tr><th>Long-Context Data Analysis</th><th class="me">Lower with Context Mode, correct answers</th></tr></thead>
+      <thead><tr><th>长上下文数据分析</th><th class="me">Context Mode 更省，且答案全对</th></tr></thead>
       <tbody>
-        <tr><td>Claude Code, Claude Haiku 5.5</td><td class="me"><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">22.7%</a> · 15 paired runs, 2026-12-12 to 2026-12-14, all passed</td></tr>
+        <tr><td>Claude Code、Claude Haiku 5.5</td><td class="me"><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">22.7%</a> · 15 组配对运行，2026-12-12 至 2026-12-14，全部通过</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">Paired runs of Claude Code on 2026-12-12 to 2026-12-14: questions about big public documents. Every pair is in the <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">evidence</a>. <a href="/docs-cn/context-mode/docs/benchmarks">Method and sources →</a></p>
+    <p class="p-src">Claude Code 在 2026-12-12 至 2026-12-14 的配对运行：关于大型公开文档的提问。每一组配对都收录在<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">实证</a>里。<a href="/docs-cn/context-mode/docs/benchmarks">方法与数据来源 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">它用到了<em>什么。</em></h2></div></div>
     <div class="p-grid c2">
-      <div><b><a href="/docs-cn/context-mode/code-mode">Code Mode</a></b><p>The agent writes a script; only its result enters the conversation.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a></b><p>The two tools, the before and after, and why it is safe.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a></b><p>The paired runs, with their data and pre-registration.</p></div>
-      <div><b>Related</b><p><a href="/docs-cn/context-mode/context-saving">Context Saving</a> · <a href="/docs-cn/context-mode/solutions/cut-agent-spend">Cut agent spend</a> · <a href="/docs-cn/context-mode/solutions/developers">For developers</a></p></div>
+      <div><b><a href="/docs-cn/context-mode/code-mode">代码模式</a></b><p>智能体写一段脚本；只有结果进入对话。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a></b><p>两种工具、前后对比，以及为什么它安全。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a></b><p>配对运行，附数据与预登记。</p></div>
+      <div><b>相关</b><p><a href="/docs-cn/context-mode/context-saving">上下文节省</a> · <a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a> · <a href="/docs-cn/context-mode/solutions/developers">开发者</a></p></div>
     </div>
   </div>
 </section>
@@ -290,9 +290,9 @@ $ node count.js
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Ask about the whole file. <em>Send the model only the answer.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="analyze-large-files">Get started free →</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式" class="sec">Read the docs →</a></div>
+      <h2>向整个文件提问。<em>只把答案发给模型。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 一条命令接好你的智能体。10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="analyze-large-files">免费开始 →</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>

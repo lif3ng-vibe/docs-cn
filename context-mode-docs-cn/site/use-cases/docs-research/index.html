@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Docs and API research: read the part you need — Context Mode</title>
-<meta name="description" content="The free context-mode plugin puts docs pages in a local index, and your agent reads the sections it needs. A 265 KB guide reached the model as 0.4 KB.">
+<title>文档与 API 调研：只读需要的部分 — Context Mode</title>
+<meta name="description" content="免费的 context-mode 插件把文档页放进本地索引，你的智能体只读需要的章节。一份 265 KB 的指南到模型手里只剩 0.4 KB。">
 <link rel="canonical" href="https://contextmode.ai/use-cases/docs-research">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/use-cases/docs-research.md" title="Docs and API research: read the part you need — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Docs and API research: read the part you need — Context Mode">
-<meta property="og:description" content="The free context-mode plugin puts docs pages in a local index, and your agent reads the sections it needs. A 265 KB guide reached the model as 0.4 KB.">
+<meta property="og:title" content="文档与 API 调研：只读需要的部分 — Context Mode">
+<meta property="og:description" content="免费的 context-mode 插件把文档页放进本地索引，你的智能体只读需要的章节。一份 265 KB 的指南到模型手里只剩 0.4 KB。">
 <meta property="og:url" content="https://contextmode.ai/use-cases/docs-research">
 <meta property="og:image" content="https://contextmode.ai/og/pages/use-cases-docs-research.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/use-cases-docs-research.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Use case · Free plugin: A 265 KB docs page. The model reads 0.4 KB.">
+<meta property="og:image:alt" content="用例 · 免费插件：265 KB 的文档页，模型只读 0.4 KB。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Docs and API research: read the part you need — Context Mode">
-<meta name="twitter:description" content="The free context-mode plugin puts docs pages in a local index, and your agent reads the sections it needs. A 265 KB guide reached the model as 0.4 KB.">
+<meta name="twitter:title" content="文档与 API 调研：只读需要的部分 — Context Mode">
+<meta name="twitter:description" content="免费的 context-mode 插件把文档页放进本地索引，你的智能体只读需要的章节。一份 265 KB 的指南到模型手里只剩 0.4 KB。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/use-cases-docs-research.png">
-<meta name="twitter:image:alt" content="Use case · Free plugin: A 265 KB docs page. The model reads 0.4 KB.">
+<meta name="twitter:image:alt" content="用例 · 免费插件：265 KB 的文档页，模型只读 0.4 KB。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/use-cases/docs-research#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://contextmode.ai/use-cases"},{"@type":"ListItem","position":3,"name":"Docs and API research","item":"https://contextmode.ai/use-cases/docs-research"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,76 +209,76 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/use-cases">Use cases</a></li><li><span aria-current="page">Docs and API research</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/use-cases">用例</a></li><li><span aria-current="page">文档与 API 调研</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Use case · Free plugin</p>
-      <h1 class="h2 p-h1">My agent read a whole upgrade guide to find two sections. <em>Now it reads the sections it needs.</em></h1>
-      <p class="hero-sub answer">When your agent reads a docs page, a web page or a browser snapshot, the free context-mode plugin puts the page in a local index. The agent reads the sections that answer the question. A fetch of the 265 KB Vite features guide reached the model as 0.4 KB.</p>
-      <div class="p-cta"><a href="/docs-cn/context-mode/docs/engine/install" class="btn btn-primary" data-install="uc-docs-research-hero" data-cta-link="uc-docs-research-hero">Install the free plugin</a><a href="/docs-cn/context-mode/docs/engine/search" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">用例 · 免费插件</p>
+      <h1 class="h2 p-h1">为了找两小节内容，我的智能体读完了整篇升级指南。<em>现在它只读需要的章节。</em></h1>
+      <p class="hero-sub answer">当你的智能体读文档页、网页或浏览器快照时，免费的 context-mode 插件会把这一页放进本地索引。智能体只读能回答问题的那些章节。抓取 265 KB 的 Vite 功能指南，到模型手里只剩 0.4 KB。</p>
+      <div class="p-cta"><a href="/docs-cn/context-mode/docs/engine/install" class="btn btn-primary" data-install="uc-docs-research-hero" data-cta-link="uc-docs-research-hero">安装免费插件</a><a href="/docs-cn/context-mode/docs/engine/search" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk95" id="pk95-0" aria-label="Full page"><input class="x-tab-in" type="radio" name="pk95" id="pk95-1" checked aria-label="Free plugin"><div class="x-pick-h"><span>How do I set up the dev server proxy in Vite?</span><div class="x-pick-opts"><label for="pk95-0">Full page</label><label for="pk95-1">Free plugin</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">Full page: navigation, tables and every example reach the model.</p><div class="x-sz"><div><span>WebFetch returns</span><i style="--w:100%"></i><b>265.4 KB</b></div><div><span>The model reads</span><i class="o" style="--w:100%"></i><b>265.4 KB</b></div></div><p class="x-note">Every later call sends it again.</p></div>
-<div class="x-pick-p"><p class="x-lead">Free plugin: the page goes to a local index, and the agent searches it.</p><div class="x-sz"><div><span>The index holds</span><i style="--w:100%"></i><b>265.4 KB</b></div><div><span>The model reads</span><i class="o" style="--w:0.5%"></i><b>0.4 KB</b></div></div><div class="x-ka"><div><p>Sent to the model</p><ul><li>The proxy section, with its source</li></ul></div><div class="arc"><p>Kept on your machine</p><ul><li>The full page, searchable with ctx_search</li></ul></div></div></div>
+    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk95" id="pk95-0" aria-label="整页"><input class="x-tab-in" type="radio" name="pk95" id="pk95-1" checked aria-label="免费插件"><div class="x-pick-h"><span>在 Vite 里怎么配置开发服务器的 proxy？</span><div class="x-pick-opts"><label for="pk95-0">整页</label><label for="pk95-1">免费插件</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">整页读入：导航、表格和每个示例统统进模型。</p><div class="x-sz"><div><span>WebFetch 返回</span><i style="--w:100%"></i><b>265.4 KB</b></div><div><span>模型读取</span><i class="o" style="--w:100%"></i><b>265.4 KB</b></div></div><p class="x-note">之后的每一次调用都会把它再发一遍。</p></div>
+<div class="x-pick-p"><p class="x-lead">免费插件：这一页进本地索引，智能体去索引里搜。</p><div class="x-sz"><div><span>索引里存着</span><i style="--w:100%"></i><b>265.4 KB</b></div><div><span>模型读取</span><i class="o" style="--w:0.5%"></i><b>0.4 KB</b></div></div><div class="x-ka"><div><p>发给模型</p><ul><li>proxy 那一节，连同出处</li></ul></div><div class="arc"><p>留在你机器上</p><ul><li>整页内容，可用 ctx_search 检索</li></ul></div></div></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">The answer is two sections. <em>The page is 265 KB.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">答案只有两小节。<em>整页却有 265 KB。</em></h2></div></div>
     <div class="p-grid c3">
-      <div><b>Each page is long</b><p>Docs pages hold navigation, examples for other setups and long tables.</p></div>
-      <div><b>The agent needs a few parts</b><p>An upgrade guide, an API reference and two blog posts: a few sections from each.</p></div>
-      <div><b>Every page stays in the thread</b><p>Text in the conversation goes back to the model on every later call of the session.</p></div>
+      <div><b>每一页都很长</b><p>文档页里塞着导航、其他环境的示例，还有长长的表格。</p></div>
+      <div><b>智能体要的只是几段</b><p>一篇升级指南、一份 API 参考、两篇博客：每样只要其中几节。</p></div>
+      <div><b>每一页都留在会话里</b><p>对话里的文本，会随这条会话之后的每次调用再发回模型。</p></div>
     </div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">The page goes to an index. <em>The agent reads the answer.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">整页进索引。<em>智能体只读答案。</em></h2></div></div>
     <ol class="p-steps">
-      <li><span>01</span><b>The hook catches the fetch</b><p>The PreToolUse hook sees a large WebFetch or Read and sends it to the sandbox.</p></li>
-      <li><span>02</span><b>The page goes into the index</b><p>A SQLite FTS5 index (SQLite full-text search) in <code>~/.context-mode</code>, one database per project.</p></li>
-      <li><span>03</span><b>The agent searches it</b><p>It calls <code>ctx_search</code> with its question and reads the best sections, with their source. A second question costs one search.</p></li>
+      <li><span>01</span><b>钩子截下抓取</b><p>PreToolUse 钩子看到大的 WebFetch 或 Read，就把它送进沙箱。</p></li>
+      <li><span>02</span><b>这一页进索引</b><p><code>~/.context-mode</code> 里的 SQLite FTS5 索引（SQLite 全文检索），每个项目一个库。</p></li>
+      <li><span>03</span><b>智能体去索引里搜</b><p>它带着问题调用 <code>ctx_search</code>，读最相关的几节，连同出处。再问一个问题，多花一次搜索。</p></li>
     </ol>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">Four sources, measured. <em>The model reads under 1 KB of each.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">四个来源，逐一实测。<em>每个模型读到的都不到 1 KB。</em></h2></div></div>
     <div class="tablewrap vs-wrap"><table class="vs">
-      <thead><tr><th>Source</th><th>Full size</th><th class="me">The model read</th></tr></thead>
+      <thead><tr><th>来源</th><th>完整大小</th><th class="me">模型读取</th></tr></thead>
       <tbody>
-        <tr><td>WebFetch of the Vite features guide (the hook sends it to <code>ctx_index</code> and <code>ctx_search</code>)</td><td>265.4 KB</td><td class="me">0.4 KB</td></tr>
-        <tr><td>Browser snapshot (<code>take_snapshot</code>, the Wikipedia SQLite page)</td><td>133.3 KB</td><td class="me">0.5 KB</td></tr>
-        <tr><td>Read of the 89 KB Vite config source (the hook sends it to <code>ctx_execute</code>)</td><td>89.2 KB</td><td class="me">0.4 KB</td></tr>
-        <tr><td>Library docs (<code>query-docs</code>, Vite build and proxy config)</td><td>6.8 KB</td><td class="me">0.5 KB</td></tr>
+        <tr><td>WebFetch 抓取 Vite 功能指南（钩子把它交给 <code>ctx_index</code> 与 <code>ctx_search</code>）</td><td>265.4 KB</td><td class="me">0.4 KB</td></tr>
+        <tr><td>浏览器快照（<code>take_snapshot</code>，Wikipedia 的 SQLite 页）</td><td>133.3 KB</td><td class="me">0.5 KB</td></tr>
+        <tr><td>读取 89 KB 的 Vite 配置源码（钩子把它交给 <code>ctx_execute</code>）</td><td>89.2 KB</td><td class="me">0.4 KB</td></tr>
+        <tr><td>库文档（<code>query-docs</code>，Vite 构建与 proxy 配置）</td><td>6.8 KB</td><td class="me">0.5 KB</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">Plugin benchmark of 2026-11-01 on an Apple M1 Pro, default settings, median of 5 runs. Raw data: <a href="/docs-cn/context-mode/benchmarks/engine/2026-11-01-usecases.md">the result tables</a>. Rerun it with the steps on <a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a>.</p>
+    <p class="p-src">插件基准测试：2026-11-01，Apple M1 Pro，默认设置，5 次运行取中位数。原始数据见<a href="/docs-cn/context-mode/benchmarks/engine/2026-11-01-usecases.md">结果表格</a>。照<a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a>页的步骤可以复跑。</p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="prompts">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Prompts</span><h2 class="h2">Give your agent <em>one of these.</em></h2></div></div>
-    <figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Read the Vite docs on build options and the dev server proxy. Write the proxy setup for an API that runs on port 8080, and cite the section you used." data-install="uc-docs-research-p1" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Read the Vite docs on build options and the dev server proxy. Write the proxy setup for an API that runs on port 8080, and cite the section you used.</pre></figure>
-    <figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Read the React 19 upgrade guide. List each change that touches this repo, with the file to edit, then make the changes." data-install="uc-docs-research-p2" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Read the React 19 upgrade guide. List each change that touches this repo, with the file to edit, then make the changes.</pre></figure>
-    <figure class="prompt"><div class="term-h"><span class="prompt-t">Prompt</span><button class="x-copy term-c" type="button" data-copy="Compare the Stripe and Paddle webhook docs. Write a handler for each that checks the signature, and list what differs." data-install="uc-docs-research-p3" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Compare the Stripe and Paddle webhook docs. Write a handler for each that checks the signature, and list what differs.</pre></figure>
+    <div class="x-split"><div><span class="x-eyebrow">提示词</span><h2 class="h2">给你的智能体<em>其中一条。</em></h2></div></div>
+    <figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Read the Vite docs on build options and the dev server proxy. Write the proxy setup for an API that runs on port 8080, and cite the section you used." data-install="uc-docs-research-p1" aria-label="复制提示词">复制</button></div><pre class="prompt-b">Read the Vite docs on build options and the dev server proxy. Write the proxy setup for an API that runs on port 8080, and cite the section you used.</pre></figure>
+    <figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Read the React 19 upgrade guide. List each change that touches this repo, with the file to edit, then make the changes." data-install="uc-docs-research-p2" aria-label="复制提示词">复制</button></div><pre class="prompt-b">Read the React 19 upgrade guide. List each change that touches this repo, with the file to edit, then make the changes.</pre></figure>
+    <figure class="prompt"><div class="term-h"><span class="prompt-t">提示词</span><button class="x-copy term-c" type="button" data-copy="Compare the Stripe and Paddle webhook docs. Write a handler for each that checks the signature, and list what differs." data-install="uc-docs-research-p3" aria-label="复制提示词">复制</button></div><pre class="prompt-b">Compare the Stripe and Paddle webhook docs. Write a handler for each that checks the signature, and list what differs.</pre></figure>
   </div>
 </section>
 
 <section class="chapter p-sec" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">用<em>免费插件</em>把它配置起来。</h2></div></div>
     <div class="p-grid c2">
-      <div><b><a href="/docs-cn/context-mode/engine">The free plugin</a></b><p>Open source. It runs in your agent, on your machine.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a></b><p>How the page goes into the index and how the agent finds a section.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a></b><p>The hooks, the sandbox and the local index.</p></div>
-      <div><b>Related</b><p><a href="/docs-cn/context-mode/open-source/resources">Free plugin resources</a> · <a href="/docs-cn/context-mode/use-cases/test-logs">Test and build logs</a> · <a href="/docs-cn/context-mode/use-cases/analyze-large-files">Analyze large files</a></p></div>
+      <div><b><a href="/docs-cn/context-mode/engine">免费插件</a></b><p>开源。跑在你的智能体里、你的机器上。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a></b><p>页面怎么进索引，智能体怎么找到要的那一节。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a></b><p>钩子、沙箱与本地索引。</p></div>
+      <div><b>相关</b><p><a href="/docs-cn/context-mode/open-source/resources">免费插件资源</a> · <a href="/docs-cn/context-mode/use-cases/test-logs">测试与构建日志</a> · <a href="/docs-cn/context-mode/use-cases/analyze-large-files">分析大文件</a></p></div>
     </div>
   </div>
 </section>
@@ -286,9 +286,9 @@
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Index the whole page. <em>Read the part you need.</em></h2>
-      <p class="ld">Each agent installs the free plugin with its own install command.</p>
-      <div class="final-cta"><a href="/docs-cn/context-mode/docs/engine/install" class="pri" data-install="uc-docs-research-end" data-cta-link="uc-docs-research-end">Install the free plugin →</a><a href="https://github.com/mksglu/context-mode" class="sec" data-install="uc-docs-research-github" data-cta-link="uc-docs-research-github">Source on GitHub →</a></div>
+      <h2>整页进索引。<em>只读需要的部分。</em></h2>
+      <p class="ld">每个智能体用它自己的安装命令装上免费插件。</p>
+      <div class="final-cta"><a href="/docs-cn/context-mode/docs/engine/install" class="pri" data-install="uc-docs-research-end" data-cta-link="uc-docs-research-end">安装免费插件 →</a><a href="https://github.com/mksglu/context-mode" class="sec" data-install="uc-docs-research-github" data-cta-link="uc-docs-research-github">源码在 GitHub →</a></div>
     </div></div>
   </div>
 </section>

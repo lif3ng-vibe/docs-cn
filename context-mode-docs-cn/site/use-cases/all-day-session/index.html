@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Hour by hour: one agent session with no compaction — Context Mode</title>
-<meta name="description" content="Follow one workday. Recall keeps the morning's rules and test output word for word, so at hour six the agent fetches them and does not ask again.">
+<title>一小时一小时看：一条不压缩的智能体会话 — Context Mode</title>
+<meta name="description" content="跟着过一个工作日。召回把上午的规则与测试输出逐字留住，到第六个小时智能体按 id 取回，不再重问。">
 <link rel="canonical" href="https://contextmode.ai/use-cases/all-day-session">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/use-cases/all-day-session.md" title="Hour by hour: one agent session with no compaction — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Hour by hour: one agent session with no compaction — Context Mode">
-<meta property="og:description" content="Follow one workday. Recall keeps the morning's rules and test output word for word, so at hour six the agent fetches them and does not ask again.">
+<meta property="og:title" content="一小时一小时看：一条不压缩的智能体会话 — Context Mode">
+<meta property="og:description" content="跟着过一个工作日。召回把上午的规则与测试输出逐字留住，到第六个小时智能体按 id 取回，不再重问。">
 <meta property="og:url" content="https://contextmode.ai/use-cases/all-day-session">
 <meta property="og:image" content="https://contextmode.ai/og/pages/use-cases-all-day-session.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/use-cases-all-day-session.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Use case · Recall: Ask at hour six. Get the hour-one answer.">
+<meta property="og:image:alt" content="用例 · 召回：第六个小时提问，拿回第一小时的答案。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Hour by hour: one agent session with no compaction — Context Mode">
-<meta name="twitter:description" content="Follow one workday. Recall keeps the morning's rules and test output word for word, so at hour six the agent fetches them and does not ask again.">
+<meta name="twitter:title" content="一小时一小时看：一条不压缩的智能体会话 — Context Mode">
+<meta name="twitter:description" content="跟着过一个工作日。召回把上午的规则与测试输出逐字留住，到第六个小时智能体按 id 取回，不再重问。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/use-cases-all-day-session.png">
-<meta name="twitter:image:alt" content="Use case · Recall: Ask at hour six. Get the hour-one answer.">
+<meta name="twitter:image:alt" content="用例 · 召回：第六个小时提问，拿回第一小时的答案。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/use-cases/all-day-session#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://contextmode.ai/use-cases"},{"@type":"ListItem","position":3,"name":"All-day session","item":"https://contextmode.ai/use-cases/all-day-session"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,108 +208,108 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/use-cases">Use cases</a></li><li><span aria-current="page">All-day session</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/use-cases">用例</a></li><li><span aria-current="page">全天会话</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Use case</p>
-      <h1 class="h2 p-h1">At hour six, my agent forgets hour one. <em>Ask it then and get the hour-one answer.</em></h1>
-      <p class="hero-sub answer">Follow one workday from hour one to hour six. Recall keeps your morning word for word, and the agent fetches it when it needs it.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="all-day-session">Get started free</a><a href="/docs-cn/context-mode/docs/recall" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">用例</p>
+      <h1 class="h2 p-h1">到第六个小时，智能体把第一小时忘了。<em>这时问它，照样拿回第一小时的答案。</em></h1>
+      <p class="hero-sub answer">跟着过一个工作日，从第一小时到第六小时。召回把你的上午逐字留住，智能体需要时自己去取。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="all-day-session">免费开始</a><a href="/docs-cn/context-mode/docs/recall" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk85" id="pk85-0" checked aria-label="Hour 1"><input class="x-tab-in" type="radio" name="pk85" id="pk85-1" aria-label="Hour 4"><input class="x-tab-in" type="radio" name="pk85" id="pk85-2" aria-label="After lunch"><input class="x-tab-in" type="radio" name="pk85" id="pk85-3" aria-label="Hour 6"><div class="x-pick-h"><span>One workday</span><div class="x-pick-opts"><label for="pk85-0">Hour 1</label><label for="pk85-1">Hour 4</label><label for="pk85-2">After lunch</label><label for="pk85-3">Hour 6</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">You set the rules and start the work.</p><pre class="x-pre">you: run the billing tests and fix what fails, keep the refund window at 14 days
+    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk85" id="pk85-0" checked aria-label="第 1 小时"><input class="x-tab-in" type="radio" name="pk85" id="pk85-1" aria-label="第 4 小时"><input class="x-tab-in" type="radio" name="pk85" id="pk85-2" aria-label="午休后"><input class="x-tab-in" type="radio" name="pk85" id="pk85-3" aria-label="第 6 小时"><div class="x-pick-h"><span>一个工作日</span><div class="x-pick-opts"><label for="pk85-0">第 1 小时</label><label for="pk85-1">第 4 小时</label><label for="pk85-2">午休后</label><label for="pk85-3">第 6 小时</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">你定下规则，开工。</p><pre class="x-pre">you: run the billing tests and fix what fails, keep the refund window at 14 days
 you: do not touch the webhook retry code
-<span class="x-mut"># the agent runs the tests 30 times; run 3 fails on one line</span></pre><p class="x-note">Your client keeps every message. Recall changes nothing yet.</p></div>
-<div class="x-pick-p"><p class="x-lead">The session reaches your window.</p><div class="x-ka"><div><p>Without Recall</p><ul><li>The client compacts</li><li>Older history becomes a summary</li><li>The failing line from run 3 is gone</li></ul></div><div class="arc"><p>With Recall</p><ul><li>Older work goes to the archive, word for word</li><li>The model gets recent work and an index</li><li>Your client's history stays as it is</li></ul></div></div><p class="x-note">Recall acts when a request would pass your Active Context. In our 200K test, the session never compacted.</p></div>
-<div class="x-pick-p"><p class="x-lead">You come back after 2 h. The cache has expired.</p><pre class="x-pre">context-mode · picked up after a 2 h pause, nothing compacted</pre><p class="x-note">After a pause the provider writes the whole prompt again anyway, so Recall lays out the short version then.</p></div>
-<div class="x-pick-p"><p class="x-lead">You ask for the failing line from test run 3.</p><pre class="x-pre"><span class="x-mut">What the model sees: one line of the index</span>
+<span class="x-mut"># the agent runs the tests 30 times; run 3 fails on one line</span></pre><p class="x-note">你的客户端留着每一条消息。召回此刻还不介入。</p></div>
+<div class="x-pick-p"><p class="x-lead">会话顶到了你的窗口。</p><div class="x-ka"><div><p>没有召回</p><ul><li>客户端压缩</li><li>更早的历史变成一份摘要</li><li>第 3 次运行里失败的那一行没了</li></ul></div><div class="arc"><p>有召回</p><ul><li>更早的工作逐字进归档</li><li>模型拿到近期工作和一份索引</li><li>你客户端里的历史原封不动</li></ul></div></div><p class="x-note">当请求要越过你的活动上下文时，召回才出手。在我们 200K 窗口的测试里，这条会话从未压缩。</p></div>
+<div class="x-pick-p"><p class="x-lead">两小时后你回来。缓存已过期。</p><pre class="x-pre">context-mode · picked up after a 2 h pause, nothing compacted</pre><p class="x-note">暂停之后，服务商本来就要把整段提示词重写一遍，所以召回此时摊开的是短版本。</p></div>
+<div class="x-pick-p"><p class="x-lead">你要第 3 次测试运行里失败的那一行。</p><pre class="x-pre"><span class="x-mut">What the model sees: one line of the index</span>
 → Bash "npm test -- src/billing" <span class="x-mut">(context-mode-msg-3f2a…)</span>
 
 <span class="x-mut">What the agent does: fetches run 3 by its id</span>
-context-mode-search {"docid": "context-mode-msg-3f2a…"}</pre><p class="x-note">The run comes back as it was stored. No second test run.</p></div>
+context-mode-search {"docid": "context-mode-msg-3f2a…"}</pre><p class="x-note">取回来的是它当初存进去的原样。不用重跑一遍测试。</p></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">Why compaction drops <em>your early details.</em></h2></div></div>
-    <div class="p-grid c3"><div><b>Compaction drops details</b><p>Close to the window, your client swaps older history for a summary. Exact lines, early rules and screenshots go first.</p></div><div><b>The agent asks again</b><p>After the summary, it no longer sees what you decided. It asks the same question, or runs the tests again to see one line.</p></div><div><b>Each request costs more</b><p>Until then, every request sends the whole history again. After a long pause, the provider writes it all to the cache again.</p></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">压缩为什么会丢<em>你的早期细节。</em></h2></div></div>
+    <div class="p-grid c3"><div><b>压缩丢细节</b><p>快到窗口上限时，你的客户端把更早的历史换成一份摘要。精确的行、早期的规则和截图最先没。</p></div><div><b>智能体再问一遍</b><p>摘要之后，它看不到你定过的决定了。同一个问题再问一次，或者把测试重跑一遍，只为看一行。</p></div><div><b>每个请求更贵</b><p>在此之前，每个请求都把整段历史重发一遍。长暂停之后，服务商还要把它全部重新写进缓存。</p></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">How Recall keeps <em>hour one exact.</em></h2></div></div>
-    <ol class="p-steps"><li><span>01</span><b>Hour one: you set the rules</b><p>"Keep the refund window at 14 days." Your client keeps the full history, as usual.</p></li><li><span>02</span><b>Hour four: the window is full</b><p>Recall moves the morning to the archive, word for word. The model now reads your recent work and a short index of the rest.</p></li><li><span>03</span><b>Hour six: you ask about the morning</b><p>The agent finds test run 3 in the index and fetches it by its id. It does not run the tests again.</p></li></ol>
-    <figure style="margin:40px 0 0;max-width:620px" aria-label="How an all-day session flows through Context Mode">
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">召回如何让<em>第一小时分毫不差。</em></h2></div></div>
+    <ol class="p-steps"><li><span>01</span><b>第一小时：你定规则</b><p>“退款窗口保持 14 天。”你的客户端照常保留完整历史。</p></li><li><span>02</span><b>第四小时：窗口满了</b><p>召回把上午的工作逐字移进归档。模型此时读到的是你的近期工作，加一份覆盖其余内容的简短索引。</p></li><li><span>03</span><b>第六小时：你问起上午的事</b><p>智能体在索引里找到第 3 次测试运行，按 id 取回。它不会重跑测试。</p></li></ol>
+    <figure style="margin:40px 0 0;max-width:620px" aria-label="一条全天会话如何流经 Context Mode">
       <svg viewBox="0 0 420 220" role="img" aria-labelledby="ads-flow-title" style="display:block;width:100%;height:auto">
-        <title id="ads-flow-title">Your agent sends six hours of history to Context Mode. Recall archives hour one word for word, and sends the model the recent work and an index. The agent fetches hour one from the archive by id.</title>
+        <title id="ads-flow-title">你的智能体把六小时的历史发给 Context Mode。召回把第一小时逐字归档，把近期工作和一份索引发给模型。智能体按 id 从归档取回第一小时的内容。</title>
         <g style="font-family:var(--sans);font-size:13px">
           <rect x="10" y="20" width="120" height="70" rx="8" style="fill:#fff;stroke:var(--text-4)"/>
-          <text x="70" y="48" text-anchor="middle" style="fill:var(--ink);font-weight:600">Your agent</text>
-          <text x="70" y="66" text-anchor="middle" style="fill:var(--text-3);font-size:11px">hours of history</text>
+          <text x="70" y="48" text-anchor="middle" style="fill:var(--ink);font-weight:600">你的智能体</text>
+          <text x="70" y="66" text-anchor="middle" style="fill:var(--text-3);font-size:11px">数小时的历史</text>
           <path d="M130 55 H150" style="stroke:var(--text-3);stroke-width:1.2;fill:none"/>
           <rect x="150" y="10" width="140" height="90" rx="8" style="fill:#fff;stroke:var(--accent);stroke-width:1.5"/>
           <text x="220" y="36" text-anchor="middle" style="fill:var(--ink);font-weight:600">Context Mode</text>
-          <text x="220" y="56" text-anchor="middle" style="fill:var(--accent);font-size:11px">Recall: recent work</text>
-          <text x="220" y="71" text-anchor="middle" style="fill:var(--accent);font-size:11px">+ index of the rest</text>
-          <text x="220" y="88" text-anchor="middle" style="fill:var(--text-3);font-size:11px">no compaction</text>
+          <text x="220" y="56" text-anchor="middle" style="fill:var(--accent);font-size:11px">召回：近期工作</text>
+          <text x="220" y="71" text-anchor="middle" style="fill:var(--accent);font-size:11px">+ 其余内容的索引</text>
+          <text x="220" y="88" text-anchor="middle" style="fill:var(--text-3);font-size:11px">不压缩</text>
           <path d="M290 55 H310" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
           <rect x="310" y="20" width="100" height="70" rx="8" style="fill:#fff;stroke:var(--text-4)"/>
-          <text x="360" y="48" text-anchor="middle" style="fill:var(--ink);font-weight:600">The model</text>
-          <text x="360" y="66" text-anchor="middle" style="fill:var(--text-3);font-size:11px">short request</text>
+          <text x="360" y="48" text-anchor="middle" style="fill:var(--ink);font-weight:600">模型</text>
+          <text x="360" y="66" text-anchor="middle" style="fill:var(--text-3);font-size:11px">短请求</text>
           <path d="M220 100 V140" style="stroke:var(--text-3);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
           <rect x="140" y="140" width="160" height="66" rx="8" style="fill:var(--bg-alt);stroke:var(--text-4);stroke-dasharray:4 3"/>
-          <text x="220" y="164" text-anchor="middle" style="fill:var(--ink);font-weight:600">Archive</text>
-          <text x="220" y="181" text-anchor="middle" style="fill:var(--text-3);font-size:11px">hour one, word for word</text>
-          <text x="220" y="196" text-anchor="middle" style="fill:var(--text-3);font-size:11px">fetched by id or search</text>
+          <text x="220" y="164" text-anchor="middle" style="fill:var(--ink);font-weight:600">归档</text>
+          <text x="220" y="181" text-anchor="middle" style="fill:var(--text-3);font-size:11px">第一小时，逐字原样</text>
+          <text x="220" y="196" text-anchor="middle" style="fill:var(--text-3);font-size:11px">按 id 或搜索取回</text>
         </g>
       </svg>
-      <figcaption style="font-size:13px;color:var(--text-3);margin-top:10px">Your client keeps every message. Recall changes only what the model gets.</figcaption>
+      <figcaption style="font-size:13px;color:var(--text-3);margin-top:10px">你的客户端留着每一条消息。召回只改变模型拿到什么。</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">At hour six, <em>the morning is still there.</em></h2></div></div>
-    <div class="p-stats"><div><b>9 of 10</b><span>exact answers about early details at the end of the session, against 4 of 10 direct</span></div><div><b>0 compactions</b><span>through Context Mode. Direct compacted 3 times.</span></div></div>
-    <p class="p-src">The same 30 steps run twice on a 200K window. For the cost of the same run and the full method, see <a href="/docs-cn/context-mode/solutions/long-sessions">Long sessions</a> and <a href="/docs-cn/context-mode/docs/recall#200k-窗口上的长会话claude-opus-552026-10-04成本低-376精确作答-10-问中-9-问">Method and sources →</a></p>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">第六个小时，<em>上午的事还在。</em></h2></div></div>
+    <div class="p-stats"><div><b>10 问中 9 问</b><span>会话末段关于早期细节的精确作答，直连为 10 问中 4 问</span></div><div><b>压缩 0 次</b><span>走 Context Mode。直连压缩了 3 次。</span></div></div>
+    <p class="p-src">同样的 30 步在 200K 窗口上跑了两次。同一次运行的成本与完整方法，见<a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a>与<a href="/docs-cn/context-mode/docs/recall#200k-窗口上的长会话claude-opus-552026-10-04成本低-376精确作答-10-问中-9-问">方法与数据来源 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="compare">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Hour one, at hour six</span><h2 class="h2">What your agent still has <em>at hour six.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">第一小时的事，第六小时再看</span><h2 class="h2">到第六个小时，<em>你的智能体还留着什么。</em></h2></div></div>
     <div class="tablewrap vs-wrap"><table class="vs">
-      <thead><tr><th>Detail from the morning</th><th class="me">With Recall</th><th>After compaction</th></tr></thead>
+      <thead><tr><th>上午的细节</th><th class="me">用召回</th><th>压缩之后</th></tr></thead>
       <tbody>
-        <tr><th>Your rule "refund window 14 days"</th><td class="me">In the index word for word, listed as a decision not to reopen</td><td>In the summary only if it kept it, and reworded</td></tr>
-        <tr><th>"Do not touch the webhook retry code"</th><td class="me">In the index word for word</td><td>Can get lost with the other early instructions</td></tr>
-        <tr><th>The failing line from test run 3</th><td class="me">The agent fetches the archived run by id</td><td>Gone. The agent runs the tests again.</td></tr>
-        <tr><th>The error screenshot</th><td class="me">Archived as an image, returned by id</td><td>Gone</td></tr>
+        <tr><th>你的规则“退款窗口 14 天”</th><td class="me">逐字在索引里，并列为一条智能体不得重开的决定</td><td>只有摘要留下了它才在，而且换了说法</td></tr>
+        <tr><th>“不要动 webhook 重试的代码”</th><td class="me">逐字在索引里</td><td>可能随其他早期指令一起丢失</td></tr>
+        <tr><th>第 3 次测试运行里失败的那一行</th><td class="me">智能体按 id 取回归档的运行</td><td>没了。智能体只能重跑测试。</td></tr>
+        <tr><th>报错截图</th><td class="me">以图片归档，按 id 取回</td><td>没了</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">An example of the mechanism, not a measurement. <a href="/docs-cn/context-mode/docs/recall#一条长会话两种结局">The full table →</a></p>
+    <p class="p-src">这是机制的示例，不是一次测量。<a href="/docs-cn/context-mode/docs/recall#一条长会话两种结局">完整表格 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">Recall and <em>Active Context.</em></h2></div></div>
-    <div class="p-grid c2"><div><b><a href="/docs-cn/context-mode/recall">Recall</a></b><p>Keeps the morning in an archive for 90 days by default, and gives the agent an index to find it.</p></div><div><b><a href="/docs-cn/context-mode/active-context">Active Context</a></b><p>Sets the point where Recall acts: the size your session may reach on every machine.</p></div></div>
-    <p class="p-src">Read more: <a href="/docs-cn/context-mode/docs/recall">Recall docs</a> · <a href="/docs-cn/context-mode/docs/active-context">Active Context docs</a> · <a href="/docs-cn/context-mode/blog/recall-all-day-sessions-without-compaction">All-day sessions without compaction</a></p>
-    <p class="p-src">Related: <a href="/docs-cn/context-mode/solutions/long-sessions">Long sessions</a> · <a href="/docs-cn/context-mode/solutions/developers">For developers</a> · <a href="/docs-cn/context-mode/session-resume">Session resume</a> · <a href="/docs-cn/context-mode/search">Search</a></p>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">召回与<em>活动上下文。</em></h2></div></div>
+    <div class="p-grid c2"><div><b><a href="/docs-cn/context-mode/recall">召回</a></b><p>把上午的工作存进归档，默认保留 90 天，并给智能体一份索引去找它。</p></div><div><b><a href="/docs-cn/context-mode/active-context">活动上下文</a></b><p>设定召回出手的时机：你的会话在每台机器上可以长到多大。</p></div></div>
+    <p class="p-src">延伸阅读：<a href="/docs-cn/context-mode/docs/recall">召回文档</a> · <a href="/docs-cn/context-mode/docs/active-context">活动上下文文档</a> · <a href="/docs-cn/context-mode/blog/recall-all-day-sessions-without-compaction">不压缩的全天会话</a></p>
+    <p class="p-src">相关：<a href="/docs-cn/context-mode/solutions/long-sessions">长会话</a> · <a href="/docs-cn/context-mode/solutions/developers">开发者</a> · <a href="/docs-cn/context-mode/session-resume">会话续接</a> · <a href="/docs-cn/context-mode/search">搜索</a></p>
   </div>
 </section>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Ask at hour six. <em>Get hour one.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="all-day-session">Get started free →</a><a href="/docs-cn/context-mode/docs/recall" class="sec">Read the docs →</a></div>
+      <h2>第六个小时提问。<em>拿回第一小时。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 一条命令接好你的智能体。10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="all-day-session">免费开始 →</a><a href="/docs-cn/context-mode/docs/recall" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>

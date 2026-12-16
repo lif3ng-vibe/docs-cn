@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Share agent skills across your team — Context Mode</title>
-<meta name="description" content="Each engineer imports the team's skill repo once. The right skill loads on any of their machines, named in the reply: 10 of 10 on a small offline test.">
+<title>团队共享同一套智能体技能 — Context Mode</title>
+<meta name="description" content="每位工程师只需导入一次团队技能仓库，匹配的技能就会在他任何一台机器上加载，并在回复中报出名字：小型离线测试 10 中 10。">
 <link rel="canonical" href="https://contextmode.ai/use-cases/share-skills">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/use-cases/share-skills.md" title="Share agent skills across your team — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Share agent skills across your team — Context Mode">
-<meta property="og:description" content="Each engineer imports the team's skill repo once. The right skill loads on any of their machines, named in the reply: 10 of 10 on a small offline test.">
+<meta property="og:title" content="团队共享同一套智能体技能 — Context Mode">
+<meta property="og:description" content="每位工程师只需导入一次团队技能仓库，匹配的技能就会在他任何一台机器上加载，并在回复中报出名字：小型离线测试 10 中 10。">
 <meta property="og:url" content="https://contextmode.ai/use-cases/share-skills">
 <meta property="og:image" content="https://contextmode.ai/og/pages/use-cases-share-skills.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/use-cases-share-skills.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Use case · Skills: Your team's skills, one import per engineer.">
+<meta property="og:image:alt" content="用例 · 技能：全团队共用一套技能，每人导入一次。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Share agent skills across your team — Context Mode">
-<meta name="twitter:description" content="Each engineer imports the team's skill repo once. The right skill loads on any of their machines, named in the reply: 10 of 10 on a small offline test.">
+<meta name="twitter:title" content="团队共享同一套智能体技能 — Context Mode">
+<meta name="twitter:description" content="每位工程师只需导入一次团队技能仓库，匹配的技能就会在他任何一台机器上加载，并在回复中报出名字：小型离线测试 10 中 10。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/use-cases-share-skills.png">
-<meta name="twitter:image:alt" content="Use case · Skills: Your team's skills, one import per engineer.">
+<meta name="twitter:image:alt" content="用例 · 技能：全团队共用一套技能，每人导入一次。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/use-cases/share-skills#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://contextmode.ai/use-cases"},{"@type":"ListItem","position":3,"name":"Share skills","item":"https://contextmode.ai/use-cases/share-skills"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,110 +208,110 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/use-cases">Use cases</a></li><li><span aria-current="page">Share skills</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/use-cases">用例</a></li><li><span aria-current="page">共享技能</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Use case · Skills</p>
-      <h1 class="h2 p-h1">Our best agent skills live on one laptop. <em>Give each engineer the same catalog on every machine.</em></h1>
-      <p class="hero-sub answer">Keep your team's skills in one GitHub repo. Each engineer imports it once, and the skill that matches loads on every machine they use. Import again to update.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="share-skills">Get started free</a><a href="/docs-cn/context-mode/docs/skills#从-github-导入" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">用例 · 技能</p>
+      <h1 class="h2 p-h1">团队最好用的技能只在一台笔记本上。<em>让每位工程师在每台机器上拿到同一份目录。</em></h1>
+      <p class="hero-sub answer">把团队的技能放进一个 GitHub 仓库。每位工程师导入一次，之后匹配的技能在他用的每台机器上都会加载。仓库更新后再导入一次即可。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="share-skills">免费开始</a><a href="/docs-cn/context-mode/docs/skills#从-github-导入" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk111" id="pk111-0" aria-label="One laptop"><input class="x-tab-in" type="radio" name="pk111" id="pk111-1" aria-label="Import"><input class="x-tab-in" type="radio" name="pk111" id="pk111-2" aria-label="Teammate"><input class="x-tab-in" type="radio" name="pk111" id="pk111-3" checked aria-label="Plain words"><input class="x-tab-in" type="radio" name="pk111" id="pk111-4" aria-label="Just a question"><input class="x-tab-in" type="radio" name="pk111" id="pk111-5" aria-label="Right pick"><div class="x-pick-h"><span>Pick a moment</span><div class="x-pick-opts"><label for="pk111-0">One laptop</label><label for="pk111-1">Import</label><label for="pk111-2">Teammate</label><label for="pk111-3">Plain words</label><label for="pk111-4">Just a question</label><label for="pk111-5">Right pick</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">The team's best skills sit in one home folder.</p><div class="x-ka"><div><p>Built into each agent</p><ul><li>SKILL.md files on each machine or repo</li><li>Copied by commit, plugin or admin folder</li><li>A folder for each agent</li></ul></div><div class="arc"><p>One catalog on your account</p><ul><li>Imported from your team's GitHub repo</li><li>One catalog for every connected app</li><li>Nothing written to the disk</li></ul></div></div><p class="x-note">Each machine or repo needs its own copy. Context Mode keeps the skills on the gateway.</p></div>
-<div class="x-pick-p"><p class="x-lead">Put the skills in a GitHub repo. Import it once.</p><pre class="x-pre"><span class="x-mut">// console → Skills</span>
+    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk111" id="pk111-0" aria-label="单台笔记本"><input class="x-tab-in" type="radio" name="pk111" id="pk111-1" aria-label="导入"><input class="x-tab-in" type="radio" name="pk111" id="pk111-2" aria-label="队友"><input class="x-tab-in" type="radio" name="pk111" id="pk111-3" checked aria-label="大白话提问"><input class="x-tab-in" type="radio" name="pk111" id="pk111-4" aria-label="随口一问"><input class="x-tab-in" type="radio" name="pk111" id="pk111-5" aria-label="选中对的"><div class="x-pick-h"><span>选一个时刻</span><div class="x-pick-opts"><label for="pk111-0">单台笔记本</label><label for="pk111-1">导入</label><label for="pk111-2">队友</label><label for="pk111-3">大白话提问</label><label for="pk111-4">随口一问</label><label for="pk111-5">选中对的</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">团队最好的技能堆在一个 home 目录里。</p><div class="x-ka"><div><p>各智能体自带的方式</p><ul><li>SKILL.md 文件散在每台机器或每个仓库</li><li>靠提交、插件或管理员目录复制</li><li>每个智能体一套文件夹</li></ul></div><div class="arc"><p>你账号上的一份目录</p><ul><li>从团队的 GitHub 仓库导入</li><li>所有已连接应用共用这份目录</li><li>不往磁盘写任何东西</li></ul></div></div><p class="x-note">每台机器或每个仓库都得各留一份副本。Context Mode 把技能放在网关上。</p></div>
+<div class="x-pick-p"><p class="x-lead">把技能放进一个 GitHub 仓库，导入一次。</p><pre class="x-pre"><span class="x-mut">// console → Skills</span>
 https://github.com/your-org/agent-skills
 <span class="x-mut">→</span> Preview import
-<span class="x-mut">→</span> Add all</pre><p class="x-note">Large repos import in batches. Import again to update.</p></div>
-<div class="x-pick-p"><p class="x-lead">A teammate imports the same repo on their account.</p><pre class="x-pre"><span class="x-mut">// their console → Skills</span>
+<span class="x-mut">→</span> Add all</pre><p class="x-note">大仓库会分批导入。仓库更新后再导入一次。</p></div>
+<div class="x-pick-p"><p class="x-lead">队友在自己的账号上导入同一个仓库。</p><pre class="x-pre"><span class="x-mut">// their console → Skills</span>
 https://github.com/your-org/agent-skills
-<span class="x-mut">→</span> Preview import <span class="x-mut">→</span> Add all</pre><div class="x-sk"><div class="x-sk-c"><span>Their skills</span><i class="on">diagnosing-bugs</i><i class="on">to-tickets</i><i class="on">batch-grill-me</i></div></div><p class="x-note">Same repo, same skills. When the repo changes, each of you imports again.</p></div>
-<div class="x-pick-p"><p class="x-lead">“Since this morning our blog URLs end with a dash. … the test suite is red. … Figure out what broke and fix it.”</p><div class="x-sk"><div class="x-sk-c"><span>Your skills</span><i class="on">diagnosing-bugs</i><i>to-tickets</i><i>batch-grill-me</i></div></div><pre class="x-pre">⏺ context-mode · skill diagnosing-bugs auto-loaded</pre><p class="x-note">Nobody typed a skill name. The reply names the skill that loaded.</p></div>
-<div class="x-pick-p"><p class="x-lead">“Walk me through how slugify turns a title into a slug, step by step.”</p><div class="x-sk"><div class="x-sk-c"><span>Your skills</span><i>diagnosing-bugs</i><i>to-tickets</i><i>batch-grill-me</i></div></div><p class="x-note">This question matches no skill, so none loads. If the match is weak, no skill loads.</p></div>
-<div class="x-pick-p"><p class="x-lead">Right skill picks on 10 texts, offline.</p><div class="x-sz"><div><span>Before</span><i style="--w:40%"></i><b>4 of 10</b></div><div><span>Now, short list</span><i style="--w:90%"></i><b>9 of 10</b></div><div><span>Now, all skills</span><i class="o" style="--w:100%"></i><b>10 of 10</b></div></div><p class="x-note">Small sample, judged by one person. Treat it as direction.</p></div>
+<span class="x-mut">→</span> Preview import <span class="x-mut">→</span> Add all</pre><div class="x-sk"><div class="x-sk-c"><span>他们的技能</span><i class="on">diagnosing-bugs</i><i class="on">to-tickets</i><i class="on">batch-grill-me</i></div></div><p class="x-note">同一个仓库，同一批技能。仓库一变，各自再导入一次。</p></div>
+<div class="x-pick-p"><p class="x-lead">“从今天早上起，我们博客的 URL 末尾多了个连字符。……测试套件全红了。……查出哪里坏了，修好它。”</p><div class="x-sk"><div class="x-sk-c"><span>你的技能</span><i class="on">diagnosing-bugs</i><i>to-tickets</i><i>batch-grill-me</i></div></div><pre class="x-pre">⏺ context-mode · skill diagnosing-bugs auto-loaded</pre><p class="x-note">没有人输入技能名。回复里会说出这次加载的是哪个技能。</p></div>
+<div class="x-pick-p"><p class="x-lead">“一步步讲讲 slugify 是怎么把标题变成 slug 的。”</p><div class="x-sk"><div class="x-sk-c"><span>你的技能</span><i>diagnosing-bugs</i><i>to-tickets</i><i>batch-grill-me</i></div></div><p class="x-note">这个问题不匹配任何技能，于是没有技能加载。匹配太弱时，同样什么也不加载。</p></div>
+<div class="x-pick-p"><p class="x-lead">10 段文本的离线测试，看选中正确技能的比例。</p><div class="x-sz"><div><span>之前</span><i style="--w:40%"></i><b>10 中 4</b></div><div><span>现在，短列表</span><i style="--w:90%"></i><b>10 中 9</b></div><div><span>现在，全部技能</span><i class="o" style="--w:100%"></i><b>10 中 10</b></div></div><p class="x-note">样本很小，由一人评判。把它当方向看就好。</p></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">One engineer wrote the skills. <em>The rest of the team never gets them.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">技能是一个人写的。<em>团队其他人却一直用不上。</em></h2></div></div>
     <div class="p-grid c3">
-      <div><b>Skills are files on each disk</b><p>The agent loads skills from <code>SKILL.md</code> files. Each machine or repo needs its own copy, by commit, plugin or admin folder.</p></div>
-      <div><b>Each agent has its own folder</b><p>Claude Code and Codex read skills from different folders. A team that uses both keeps a copy for each.</p></div>
-      <div><b>The model picks on its own</b><p>In each agent, the model loads a skill when its description fits, using only the files on that machine.</p></div>
+      <div><b>技能是散在每块磁盘上的文件</b><p>智能体从 <code>SKILL.md</code> 文件加载技能。每台机器或每个仓库都得各放一份，靠提交、插件或管理员目录来同步。</p></div>
+      <div><b>每个智能体一套文件夹</b><p>Claude Code 和 Codex 从不同的文件夹读技能。两者都用的团队，只能各留一份副本。</p></div>
+      <div><b>模型自己挑</b><p>在每个智能体里，模型看描述合不合适来决定加载哪个技能，而它只看得到那台机器上的文件。</p></div>
     </div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">From a repo to every agent. <em>No files to sync.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">从一个仓库到每个智能体。<em>没有需要同步的文件。</em></h2></div></div>
     <ol class="p-steps">
-      <li><span>01</span><b>Put the skills in a GitHub repo</b><p>One folder per skill, each with a <code>SKILL.md</code> and a clear description.</p></li>
-      <li><span>02</span><b>Each engineer imports it once</b><p>In the console, open Skills, paste the repo URL, click Preview import, then Add all. The catalog is one per account, and there are no team roles yet, so each engineer imports the same repo. Import again to update. A skill body can be 262,144 bytes at most.</p></li>
-      <li><span>03</span><b>The right skill loads</b><p>On every machine you use, Context Mode compares each message with each skill. At most one loads per turn, and the reply names it.</p></li>
+      <li><span>01</span><b>把技能放进一个 GitHub 仓库</b><p>一个技能一个文件夹，各带一份 <code>SKILL.md</code> 和一句清楚的描述。</p></li>
+      <li><span>02</span><b>每位工程师导入一次</b><p>在控制台里打开技能页，贴入仓库 URL，点 Preview import，再点 Add all。目录按账号各有一份，目前还没有团队角色，所以每位工程师各自导入同一个仓库。仓库更新后再导入一次。单个技能正文最多 262,144 字节。</p></li>
+      <li><span>03</span><b>对的技能自动加载</b><p>在你用的每台机器上，Context Mode 把每条消息和每个技能做比对。每轮至多加载一个，回复里会说出它的名字。</p></li>
     </ol>
     <figure style="margin:32px 0 0;border:1px solid var(--border);border-radius:14px;background:#fff;padding:18px 16px 12px;overflow-x:auto;-webkit-overflow-scrolling:touch">
       <svg viewBox="0 0 720 200" role="img" aria-labelledby="uc-ss-flow" style="display:block;width:100%;min-width:600px;height:auto">
-        <title id="uc-ss-flow">Agents on any laptop send each message through Context Mode. It holds the skill catalog imported from GitHub, picks the one skill that matches, or none, and adds it to the request. Then the request goes to the model.</title>
+        <title id="uc-ss-flow">任何笔记本上的智能体把每条消息经 Context Mode 发出。Context Mode 保管着从 GitHub 导入的技能目录，挑出匹配的那一个技能（或一个也不挑）并加进请求。随后请求发往模型。</title>
         <g style="font-family:var(--sans);font-size:13px">
           <rect x="10" y="30" width="150" height="40" rx="8" style="fill:var(--bg);stroke:var(--text-4)"/>
-          <text x="85" y="55" text-anchor="middle" style="fill:var(--ink);font-size:12px">Agent, laptop A</text>
+          <text x="85" y="55" text-anchor="middle" style="fill:var(--ink);font-size:12px">智能体，笔记本 A</text>
           <rect x="10" y="80" width="150" height="40" rx="8" style="fill:var(--bg);stroke:var(--text-4)"/>
-          <text x="85" y="105" text-anchor="middle" style="fill:var(--ink);font-size:12px">Agent, laptop B</text>
+          <text x="85" y="105" text-anchor="middle" style="fill:var(--ink);font-size:12px">智能体，笔记本 B</text>
           <rect x="10" y="130" width="150" height="40" rx="8" style="fill:var(--bg);stroke:var(--text-4)"/>
-          <text x="85" y="155" text-anchor="middle" style="fill:var(--ink);font-size:12px">Agent, a new laptop</text>
+          <text x="85" y="155" text-anchor="middle" style="fill:var(--ink);font-size:12px">智能体，新笔记本</text>
           <path d="M160 50 H240 M160 100 H240 M160 150 H240" style="stroke:var(--text-3);stroke-width:1.2;fill:none"/>
           <rect x="240" y="20" width="240" height="160" rx="8" style="fill:var(--bg);stroke:var(--accent);stroke-width:1.5"/>
           <text x="360" y="44" text-anchor="middle" style="fill:var(--ink);font-weight:600">Context Mode</text>
           <rect x="258" y="58" width="204" height="24" rx="5" style="fill:var(--bg-code);stroke:none"/>
-          <text x="360" y="75" text-anchor="middle" style="fill:var(--text-2);font-size:12px">skill catalog, from GitHub</text>
+          <text x="360" y="75" text-anchor="middle" style="fill:var(--text-2);font-size:12px">技能目录，来自 GitHub</text>
           <rect x="258" y="88" width="204" height="24" rx="5" style="fill:var(--accent-light);stroke:none"/>
-          <text x="360" y="105" text-anchor="middle" style="fill:var(--accent-dark);font-size:12px">pick one skill, or none</text>
+          <text x="360" y="105" text-anchor="middle" style="fill:var(--accent-dark);font-size:12px">挑一个技能，或一个也不挑</text>
           <rect x="258" y="118" width="204" height="24" rx="5" style="fill:var(--accent-light);stroke:none"/>
-          <text x="360" y="135" text-anchor="middle" style="fill:var(--accent-dark);font-size:12px">add it to the request</text>
+          <text x="360" y="135" text-anchor="middle" style="fill:var(--accent-dark);font-size:12px">把它加进请求</text>
           <rect x="258" y="148" width="204" height="24" rx="5" style="fill:var(--bg-code);stroke:none"/>
-          <text x="360" y="165" text-anchor="middle" style="fill:var(--text-2);font-size:12px">name it in the reply</text>
+          <text x="360" y="165" text-anchor="middle" style="fill:var(--text-2);font-size:12px">在回复里报出它的名字</text>
           <path d="M480 100 H560" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
           <path d="M554 95 L560 100 L554 105" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
           <rect x="560" y="70" width="150" height="60" rx="8" style="fill:var(--bg);stroke:var(--text-4)"/>
-          <text x="635" y="96" text-anchor="middle" style="fill:var(--ink);font-weight:600">The model</text>
-          <text x="635" y="114" text-anchor="middle" style="fill:var(--text-3);font-size:11px">your own account</text>
+          <text x="635" y="96" text-anchor="middle" style="fill:var(--ink);font-weight:600">模型</text>
+          <text x="635" y="114" text-anchor="middle" style="fill:var(--text-3);font-size:11px">你自己的账号</text>
         </g>
       </svg>
-      <figcaption style="font-size:13px;color:var(--text-3);margin-top:8px">Agents on any laptop send each message through Context Mode. It holds the catalog imported from GitHub, picks one skill or none, adds it to the request and names it in the reply. Then the request goes to the model on your own account. Nothing is written to the disk.</figcaption>
+      <figcaption style="font-size:13px;color:var(--text-3);margin-top:8px">任何笔记本上的智能体把每条消息经 Context Mode 发出。它保管从 GitHub 导入的目录，挑一个技能（或一个也不挑），加进请求并在回复里报出名字。随后请求发往你自己账号上的模型。全程不往磁盘写任何东西。</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">The right skill, or none. <em>Named in every reply.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">要么选中对的技能，要么不选。<em>每次回复都报出名字。</em></h2></div></div>
     <div class="p-stats">
-      <div><b>10 of 10</b><span>right skill picks on a small offline test, against 4 of 10 with the old judge</span></div>
-      <div><b>About 760</b><span>tokens a request for the skill list in our benchmark accounts, read from cache</span></div>
+      <div><b>10 中 10</b><span>小型离线测试中选中正确技能的比例；旧挑选逻辑是 10 中 4</span></div>
+      <div><b>约 760</b><span>基准测试账号里每次技能列表请求的 token 数，从缓存读取</span></div>
     </div>
     <div class="tablewrap vs-wrap"><table class="vs">
-      <thead><tr><th></th><th class="me">Context Mode</th><th>Built into each agent</th></tr></thead>
+      <thead><tr><th></th><th class="me">Context Mode</th><th>各智能体自带</th></tr></thead>
       <tbody>
-        <tr><th>Where skills live</th><td class="me">One catalog on your account</td><td>Files on each machine or repo</td></tr>
-        <tr><th>New laptop</th><td class="me">Ready at once on your account; each teammate imports the repo once</td><td>Commit, plugin or admin folder on each machine</td></tr>
-        <tr><th>More than one app</th><td class="me">One catalog for Claude Code, Codex, OpenCode, Pi and their desktop apps</td><td>A folder for each agent</td></tr>
-        <tr><th>Which skill loads</th><td class="me">The one that matches, named in the reply</td><td>The agent decides</td></tr>
+        <tr><th>技能存在哪里</th><td class="me">你账号上的一份目录</td><td>散在每台机器或每个仓库的文件</td></tr>
+        <tr><th>新笔记本</th><td class="me">账号一连上即就绪；每位队友导入一次仓库</td><td>每台机器各配一遍提交、插件或管理员目录</td></tr>
+        <tr><th>不止一个应用时</th><td class="me">Claude Code、Codex、OpenCode、Pi 及其桌面应用共用一份目录</td><td>每个智能体一套文件夹</td></tr>
+        <tr><th>加载哪个技能</th><td class="me">选匹配的那个，并在回复里报出名字</td><td>由智能体自己决定</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">Skill picks: an offline eval on 10 texts, judged by one person. Treat the numbers as direction, not as live accuracy. The catalog is one per account; there are no team roles yet, so each engineer imports the same repo, and imports again after a change. <a href="/docs-cn/context-mode/blog/the-right-skill-at-the-right-time#proof">Method and sources →</a></p>
+    <p class="p-src">技能挑选：在 10 段文本上做的离线评测，由一人评判。这些数字当方向看即可，不代表线上准确率。目录按账号各有一份；目前还没有团队角色，所以每位工程师各自导入同一个仓库，仓库变更后再导入一次。<a href="/docs-cn/context-mode/blog/the-right-skill-at-the-right-time#proof">方法与来源 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">这一页<em>用到什么。</em></h2></div></div>
     <div class="p-grid c2">
-      <div><b><a href="/docs-cn/context-mode/skills">Skills</a></b><p>Import from GitHub once per account. The skill that matches loads, one per turn at most.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/skills">Skills docs</a></b><p>Import, matching, the reply line, cost, and a 5-minute test.</p></div>
-      <div><b><a href="/docs-cn/context-mode/blog/the-right-skill-at-the-right-time">How a skill is picked</a></b><p>The judge and the 0.5 floor.</p></div>
-      <div><b>Related</b><p><a href="/docs-cn/context-mode/solutions/team-standards">Team standards</a> · <a href="/docs-cn/context-mode/solutions/platform-teams">For platform teams</a> · <a href="/docs-cn/context-mode/docs/instructions">Instructions</a></p></div>
+      <div><b><a href="/docs-cn/context-mode/skills">技能</a></b><p>每个账号从 GitHub 导入一次。匹配的技能自动加载，每轮至多一个。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/skills">技能文档</a></b><p>导入、匹配、回复里的那一行、成本，以及一个 5 分钟小测试。</p></div>
+      <div><b><a href="/docs-cn/context-mode/blog/the-right-skill-at-the-right-time">技能是怎么挑中的</a></b><p>评判逻辑与 0.5 的下限。</p></div>
+      <div><b>相关</b><p><a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a> · <a href="/docs-cn/context-mode/solutions/platform-teams">平台团队</a> · <a href="/docs-cn/context-mode/docs/instructions">指令</a></p></div>
     </div>
   </div>
 </section>
@@ -319,9 +319,9 @@ https://github.com/your-org/agent-skills
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Write a skill once. <em>Every teammate uses it.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="share-skills">Get started free →</a><a href="/docs-cn/context-mode/docs/skills" class="sec">Read the docs →</a></div>
+      <h2>技能写一次。<em>全团队都用上。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 接好你的智能体。10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="share-skills">免费开始 →</a><a href="/docs-cn/context-mode/docs/skills" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>

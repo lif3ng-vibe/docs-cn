@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Resume a coding agent session on another machine — Context Mode</title>
-<meta name="description" content="Started on your laptop, now at your desktop? One command rebuilds the session there, with the latest 200 messages, and your agent's own resume opens it.">
+<title>在另一台机器上续接编码智能体会话 — Context Mode</title>
+<meta name="description" content="笔记本上开始，现在坐在台式机前？一条命令在那边重建会话，带上最近的 200 条消息，再由智能体自己的 resume 打开。">
 <link rel="canonical" href="https://contextmode.ai/use-cases/resume-on-another-machine">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/use-cases/resume-on-another-machine.md" title="Resume a coding agent session on another machine — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Resume a coding agent session on another machine — Context Mode">
-<meta property="og:description" content="Started on your laptop, now at your desktop? One command rebuilds the session there, with the latest 200 messages, and your agent's own resume opens it.">
+<meta property="og:title" content="在另一台机器上续接编码智能体会话 — Context Mode">
+<meta property="og:description" content="笔记本上开始，现在坐在台式机前？一条命令在那边重建会话，带上最近的 200 条消息，再由智能体自己的 resume 打开。">
 <meta property="og:url" content="https://contextmode.ai/use-cases/resume-on-another-machine">
 <meta property="og:image" content="https://contextmode.ai/og/pages/use-cases-resume-on-another-machine.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/use-cases-resume-on-another-machine.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Use case · Session resume: New machine, and the agent knows nothing? Paste one line.">
+<meta property="og:image:alt" content="用例 · 会话续接：换了台机器，智能体一无所知？粘贴一行命令。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Resume a coding agent session on another machine — Context Mode">
-<meta name="twitter:description" content="Started on your laptop, now at your desktop? One command rebuilds the session there, with the latest 200 messages, and your agent's own resume opens it.">
+<meta name="twitter:title" content="在另一台机器上续接编码智能体会话 — Context Mode">
+<meta name="twitter:description" content="笔记本上开始，现在坐在台式机前？一条命令在那边重建会话，带上最近的 200 条消息，再由智能体自己的 resume 打开。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/use-cases-resume-on-another-machine.png">
-<meta name="twitter:image:alt" content="Use case · Session resume: New machine, and the agent knows nothing? Paste one line.">
+<meta name="twitter:image:alt" content="用例 · 会话续接：换了台机器，智能体一无所知？粘贴一行命令。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/use-cases/resume-on-another-machine#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://contextmode.ai/use-cases"},{"@type":"ListItem","position":3,"name":"Resume on another machine","item":"https://contextmode.ai/use-cases/resume-on-another-machine"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,106 +208,106 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/use-cases">Use cases</a></li><li><span aria-current="page">Resume on another machine</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/use-cases">用例</a></li><li><span aria-current="page">换一台机器续接</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Use case · Session resume</p>
-      <h1 class="h2 p-h1">I started on my laptop, and now I am at my desktop. <em>Pick up where you left off.</em></h1>
-      <p class="hero-sub answer">Your agent on the desktop gets back the work you did on the laptop, so you do not explain it again. One command rebuilds it there as a session file, and your agent's own resume opens it.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="resume-on-another-machine">Get started free</a><a href="/docs-cn/context-mode/docs/session-resume" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">用例 · 会话续接</p>
+      <h1 class="h2 p-h1">我在笔记本上开工，现在人坐在台式机前。<em>从停下的地方接着干。</em></h1>
+      <p class="hero-sub answer">台式机上的智能体会拿回你在笔记本上做的工作，不用再解释一遍。一条命令在那边把它重建为会话文件，再由智能体自己的 resume 打开。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="resume-on-another-machine">免费开始</a><a href="/docs-cn/context-mode/docs/session-resume" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk107" id="pk107-0" checked aria-label="Built-in resume"><input class="x-tab-in" type="radio" name="pk107" id="pk107-1" aria-label="The command"><input class="x-tab-in" type="radio" name="pk107" id="pk107-2" aria-label="What comes back"><input class="x-tab-in" type="radio" name="pk107" id="pk107-3" aria-label="Other agent"><input class="x-tab-in" type="radio" name="pk107" id="pk107-4" aria-label="New session"><div class="x-pick-h"><span>Laptop to desktop</span><div class="x-pick-opts"><label for="pk107-0">Built-in resume</label><label for="pk107-1">The command</label><label for="pk107-2">What comes back</label><label for="pk107-3">Other agent</label><label for="pk107-4">New session</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">At the desktop, you type claude --resume.</p><div class="x-ka"><div><p>Built-in resume</p><ul><li>Reads session files on this computer</li><li>Laptop session: copy the file yourself</li><li>File deleted: session gone</li><li>Same agent only</li></ul></div><div class="arc"><p>With Context Mode</p><ul><li>Reads the copy the gateway keeps</li><li>One command, on any machine</li><li>File deleted: rebuilt from the copy</li><li>Claude Code or Codex</li></ul></div></div><p class="x-note">From the comparison in the Session resume docs.</p></div>
-<div class="x-pick-p"><p class="x-lead">In the console: Sessions, then Open in Claude Code. Copy the line.</p><pre class="x-pre"><span class="x-mut"># on the desktop, in the project folder</span>
+    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk107" id="pk107-0" checked aria-label="内置续接"><input class="x-tab-in" type="radio" name="pk107" id="pk107-1" aria-label="那条命令"><input class="x-tab-in" type="radio" name="pk107" id="pk107-2" aria-label="带回什么"><input class="x-tab-in" type="radio" name="pk107" id="pk107-3" aria-label="换一个智能体"><input class="x-tab-in" type="radio" name="pk107" id="pk107-4" aria-label="新会话"><div class="x-pick-h"><span>笔记本到台式机</span><div class="x-pick-opts"><label for="pk107-0">内置续接</label><label for="pk107-1">那条命令</label><label for="pk107-2">带回什么</label><label for="pk107-3">换一个智能体</label><label for="pk107-4">新会话</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">在台式机上，你敲下 claude --resume。</p><div class="x-ka"><div><p>内置续接</p><ul><li>读取这台电脑上的会话文件</li><li>笔记本上的会话：文件得自己拷</li><li>文件删了：会话没了</li><li>只能开同一个智能体</li></ul></div><div class="arc"><p>用 Context Mode</p><ul><li>读取网关保留的副本</li><li>一条命令，哪台机器都行</li><li>文件删了：从副本重建</li><li>Claude Code 或 Codex</li></ul></div></div><p class="x-note">来自会话续接文档里的对比。</p></div>
+<div class="x-pick-p"><p class="x-lead">在控制台里：会话页，点在 Claude Code 中打开。复制那行命令。</p><pre class="x-pre"><span class="x-mut"># on the desktop, in the project folder</span>
 $ curl -fsSL https://&lt;host&gt;/cm-resume.mjs \
     -o /tmp/cm-resume.mjs \
   &amp;&amp; node /tmp/cm-resume.mjs \
     --gw https://&lt;host&gt; \
-    --handoff 'scope=…&amp;t=…' --launch</pre><p class="x-note">The console fills in the host and the token. The line works for 15 minutes.</p></div>
-<div class="x-pick-p"><p class="x-lead">The script writes a session file and opens it.</p><pre class="x-pre">~/.claude/projects/&lt;folder&gt;/&lt;id&gt;.jsonl
-$ claude --resume &lt;id&gt;</pre><div class="x-ka"><div><p>Comes back</p><ul><li>The latest 200 messages per session</li><li>A summary of older messages</li><li>Tool names, as (tool: Bash)</li></ul></div><div class="arc"><p>Stays behind</p><ul><li>Tool output</li><li>Text the client adds on its own</li><li>Sessions that went direct to the model</li></ul></div></div><p class="x-note">Each text block is cut at 6,000 characters.</p></div>
-<div class="x-pick-p"><p class="x-lead">Started in Claude Code. Carry on in Codex.</p><pre class="x-pre">~/.codex/sessions/YYYY/MM/DD/
+    --handoff 'scope=…&amp;t=…' --launch</pre><p class="x-note">主机和 token 由控制台填好。这行命令 15 分钟内有效。</p></div>
+<div class="x-pick-p"><p class="x-lead">脚本写出一个会话文件并打开它。</p><pre class="x-pre">~/.claude/projects/&lt;folder&gt;/&lt;id&gt;.jsonl
+$ claude --resume &lt;id&gt;</pre><div class="x-ka"><div><p>带回来</p><ul><li>每条会话最近的 200 条消息</li><li>更早消息的一段摘要</li><li>工具名，形如 (tool: Bash)</li></ul></div><div class="arc"><p>留在原地</p><ul><li>工具输出</li><li>客户端自己加的文本</li><li>直连模型的会话</li></ul></div></div><p class="x-note">每段文本最多保留 6,000 个字符。</p></div>
+<div class="x-pick-p"><p class="x-lead">在 Claude Code 里开工，换到 Codex 继续。</p><pre class="x-pre">~/.codex/sessions/YYYY/MM/DD/
   rollout-&lt;time&gt;-&lt;id&gt;.jsonl
-$ codex resume &lt;id&gt;</pre><p class="x-note">The copy belongs to the workspace, not to the agent. The Codex writer was tested with Codex 0.156.1.</p></div>
+$ codex resume &lt;id&gt;</pre><p class="x-note">副本属于工作区，不属于某个智能体。Codex 写入器在 Codex 0.156.1 上测过。</p></div>
 <div class="x-pick-p"><p class="x-lead">No resume. A new session, the next morning.</p><pre class="x-pre">"Morning. Where did I leave off yesterday, and which ticket am I on?"
 
 <span class="x-mut">⏺ context-mode · memory +1 record about user</span>
-<b>You're on PAY-1432 ... You already made the commit yesterday.</b></pre><p class="x-note">Memory adds the facts that match to the first request, on any machine. The Memory screen lists user current_ticket PAY-1432.</p></div>
+<b>You're on PAY-1432 ... You already made the commit yesterday.</b></pre><p class="x-note">记忆把匹配的事实附加到第一条请求上，哪台机器都一样。记忆页面里列着 user current_ticket PAY-1432。</p></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">The session is on the laptop. <em>You are not.</em></h2></div></div>
-    <div class="p-grid c3"><div><b>Resume reads this computer</b><p>Built-in resume opens session files on the machine you sit at. The laptop's sessions are not there.</p></div><div><b>Copying files is a chore</b><p>To move a session, you find its file and copy it yourself. If the file is gone, so is the session.</p></div><div><b>One agent only</b><p>A session from one agent does not open in the other. You explain the task again.</p></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">会话在笔记本上。<em>你不在。</em></h2></div></div>
+    <div class="p-grid c3"><div><b>resume 只读这台电脑</b><p>内置续接打开的是你面前这台机器上的会话文件。笔记本上的会话不在那里。</p></div><div><b>拷文件是件苦差事</b><p>要搬一条会话，你得自己找到文件再拷过去。文件没了，会话也就没了。</p></div><div><b>只能一个智能体</b><p>这个智能体的会话在另一个那里打不开。任务又得从头解释一遍。</p></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">Work as usual. <em>Paste one line.</em></h2></div></div>
-    <ol class="p-steps"><li><span>01</span><b>Work on the laptop</b><p>Each request adds its new messages to the copy of your workspace: one project, one worktree.</p></li><li><span>02</span><b>Copy the command</b><p>In the console, open Sessions and click Open in Claude Code or Open in Codex. The command works for 15 minutes.</p></li><li><span>03</span><b>Paste it on the desktop</b><p>In the project folder. You need curl, Node.js and your agent. The script writes a session file and starts claude --resume or codex resume.</p></li></ol>
-    <figure style="margin:40px 0 0;max-width:560px" aria-label="How a session moves from the laptop to the desktop">
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">照常干活。<em>粘贴一行命令。</em></h2></div></div>
+    <ol class="p-steps"><li><span>01</span><b>在笔记本上干活</b><p>每次请求都把新消息追加进工作区的副本：一个项目，一个 worktree。</p></li><li><span>02</span><b>复制命令</b><p>在控制台里打开会话页，点在 Claude Code 中打开或在 Codex 中打开。命令 15 分钟内有效。</p></li><li><span>03</span><b>在台式机上粘贴</b><p>在项目文件夹里执行。你需要 curl、Node.js 和你的智能体。脚本写出一个会话文件，并启动 claude --resume 或 codex resume。</p></li></ol>
+    <figure style="margin:40px 0 0;max-width:560px" aria-label="一条会话如何从笔记本搬到台式机">
       <svg viewBox="0 0 360 250" role="img" aria-labelledby="rm-flow-title" style="display:block;width:100%;height:auto">
-        <title id="rm-flow-title">On the laptop, your agent sends each request through Context Mode to the model. Context Mode keeps a copy of the conversation. On the desktop, one command reads that copy and your agent's own resume opens it.</title>
+        <title id="rm-flow-title">在笔记本上，你的智能体把每次请求经 Context Mode 发往模型。Context Mode 保留一份对话副本。在台式机上，一条命令读取那份副本，再由智能体自己的 resume 打开。</title>
         <g style="font-family:var(--sans);font-size:13px">
           <rect x="10" y="10" width="200" height="44" rx="8" style="fill:#fff;stroke:var(--text-4)"/>
-          <text x="110" y="30" text-anchor="middle" style="fill:var(--ink);font-weight:600">Laptop: your agent</text>
-          <text x="110" y="46" text-anchor="middle" style="fill:var(--text-3);font-size:11px">works as usual</text>
+          <text x="110" y="30" text-anchor="middle" style="fill:var(--ink);font-weight:600">笔记本：你的智能体</text>
+          <text x="110" y="46" text-anchor="middle" style="fill:var(--text-3);font-size:11px">照常干活</text>
           <path d="M110 54 V82" style="stroke:var(--text-3);stroke-width:1.2;fill:none"/>
           <rect x="10" y="82" width="200" height="60" rx="8" style="fill:#fff;stroke:var(--accent);stroke-width:1.5"/>
           <text x="110" y="104" text-anchor="middle" style="fill:var(--ink);font-weight:600">Context Mode</text>
-          <text x="110" y="121" text-anchor="middle" style="fill:var(--accent);font-size:11px">keeps a copy of the conversation</text>
-          <text x="110" y="135" text-anchor="middle" style="fill:var(--text-3);font-size:11px">saving does not change the request</text>
+          <text x="110" y="121" text-anchor="middle" style="fill:var(--accent);font-size:11px">保留一份对话副本</text>
+          <text x="110" y="135" text-anchor="middle" style="fill:var(--text-3);font-size:11px">保存不改动请求</text>
           <path d="M110 142 V170" style="stroke:var(--text-3);stroke-width:1.2;fill:none"/>
           <rect x="10" y="170" width="200" height="44" rx="8" style="fill:#fff;stroke:var(--text-4)"/>
-          <text x="110" y="190" text-anchor="middle" style="fill:var(--ink);font-weight:600">The model</text>
-          <text x="110" y="206" text-anchor="middle" style="fill:var(--text-3);font-size:11px">your own account</text>
+          <text x="110" y="190" text-anchor="middle" style="fill:var(--ink);font-weight:600">模型</text>
+          <text x="110" y="206" text-anchor="middle" style="fill:var(--text-3);font-size:11px">你自己的账号</text>
           <path d="M210 112 H250" style="stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 3;fill:none"/>
           <rect x="250" y="82" width="100" height="60" rx="8" style="fill:#fff;stroke:var(--accent);stroke-width:1.5"/>
-          <text x="300" y="104" text-anchor="middle" style="fill:var(--ink);font-weight:600">Desktop</text>
-          <text x="300" y="121" text-anchor="middle" style="fill:var(--accent);font-size:11px">one command</text>
-          <text x="300" y="135" text-anchor="middle" style="fill:var(--text-3);font-size:11px">then resume</text>
+          <text x="300" y="104" text-anchor="middle" style="fill:var(--ink);font-weight:600">台式机</text>
+          <text x="300" y="121" text-anchor="middle" style="fill:var(--accent);font-size:11px">一条命令</text>
+          <text x="300" y="135" text-anchor="middle" style="fill:var(--text-3);font-size:11px">然后 resume</text>
         </g>
       </svg>
-      <figcaption style="font-size:13px;color:var(--text-3);margin-top:10px">Saving happens before the gateway changes anything. The desktop reads the copy, not the laptop.</figcaption>
+      <figcaption style="font-size:13px;color:var(--text-3);margin-top:10px">保存发生在网关改动任何东西之前。台式机读的是副本，不是笔记本。</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">What comes back, <em>and what does not.</em></h2></div></div>
-    <div class="p-stats"><div><b>200 messages</b><span>the latest per session, with a summary of older ones and tool names</span></div><div><b>50 sessions</b><span>the most recent in the workspace, joined into one conversation, oldest message first</span></div><div><b>15 minutes</b><span>until the command expires. It reads only your own account's workspaces. Until then, anyone with it can read the session, so do not paste it in a shared channel.</span></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">带回来什么，<em>什么留在原地。</em></h2></div></div>
+    <div class="p-stats"><div><b>200 条消息</b><span>每条会话取最近的，外加更早消息的摘要和工具名</span></div><div><b>50 条会话</b><span>工作区里最近的那些，拼成一条对话，最早的消息在前</span></div><div><b>15 分钟</b><span>之后命令过期。它只能读你自己账号下的工作区。在此之前，任何拿到命令的人都能读这条会话，所以别把它贴进共享频道。</span></div></div>
     <div class="tablewrap vs-wrap"><table class="vs">
-      <thead><tr><th></th><th class="me">Context Mode</th><th>Built-in resume</th></tr></thead>
+      <thead><tr><th></th><th class="me">Context Mode</th><th>内置续接</th></tr></thead>
       <tbody>
-        <tr><th>Where sessions live</th><td class="me">The gateway</td><td>This computer</td></tr>
-        <tr><th>On another machine</th><td class="me">One command</td><td>Copy the file yourself</td></tr>
-        <tr><th>Local file deleted</th><td class="me">Rebuilt from the copy</td><td>Session gone</td></tr>
-        <tr><th>Other agent</th><td class="me">Claude Code or Codex</td><td>No</td></tr>
-        <tr><th>What comes back</th><td class="me">Message text, tool names, a summary before the latest 200 messages</td><td>The whole local file</td></tr>
+        <tr><th>会话存在哪里</th><td class="me">网关</td><td>这台电脑</td></tr>
+        <tr><th>换一台机器</th><td class="me">一条命令</td><td>自己拷文件</td></tr>
+        <tr><th>本地文件被删</th><td class="me">从副本重建</td><td>会话没了</td></tr>
+        <tr><th>换一个智能体</th><td class="me">Claude Code 或 Codex</td><td>不行</td></tr>
+        <tr><th>带回来什么</th><td class="me">消息文本、工具名，以及最近 200 条消息之前的摘要</td><td>整个本地文件</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">Built-in resume brings back more detail, because it reads the full file with tool output. The first request after a resume sends the rebuilt history to your model, so a long history adds tokens. Session resume is not a cost feature; for the gateway as a whole, see <a href="/docs-cn/context-mode/benchmarks/platforms">Benchmarks</a>. <a href="/docs-cn/context-mode/docs/session-resume#与内置续接对比">The full comparison →</a></p>
+    <p class="p-src">内置续接带回的细节更多，因为它读的是含工具输出的完整文件。续接后的第一条请求会把重建的历史发给你的模型，所以长历史会加 token。会话续接不是省钱功能；要看网关整体的节省，见<a href="/docs-cn/context-mode/benchmarks/platforms">基准测试</a>。<a href="/docs-cn/context-mode/docs/session-resume#与内置续接对比">完整对比 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
-    <div class="p-grid c2"><div><b><a href="/docs-cn/context-mode/session-resume">Session resume</a></b><p>Rebuilds a conversation as a session file on any machine, in Claude Code or Codex.</p></div><div><b><a href="/docs-cn/context-mode/memory">Memory</a></b><p>For a new session instead of a resume: the facts that match go to the first request, on any machine.</p></div><div><b><a href="/docs-cn/context-mode/docs/session-resume">Session resume docs</a></b><p>The command, where the file goes, and what comes back.</p></div><div><b><a href="/docs-cn/context-mode/docs/memory">Memory docs</a></b><p>How facts are kept, scoped and added to a new session.</p></div></div>
-    <p class="p-src">Related: <a href="/docs-cn/context-mode/solutions/shared-context">Shared context</a> · <a href="/docs-cn/context-mode/use-cases/all-day-session">All-day session</a> · <a href="/docs-cn/context-mode/use-cases/search-past-sessions">Search past sessions</a></p>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">它用到了<em>什么。</em></h2></div></div>
+    <div class="p-grid c2"><div><b><a href="/docs-cn/context-mode/session-resume">会话续接</a></b><p>在任意机器上把对话重建为会话文件，Claude Code 或 Codex 都行。</p></div><div><b><a href="/docs-cn/context-mode/memory">记忆</a></b><p>不续接、开新会话时用：匹配的事实附加到第一条请求上，哪台机器都一样。</p></div><div><b><a href="/docs-cn/context-mode/docs/session-resume">会话续接文档</a></b><p>命令怎么用、文件写到哪、带回什么。</p></div><div><b><a href="/docs-cn/context-mode/docs/memory">记忆文档</a></b><p>事实如何保管、如何划定范围、如何加进新会话。</p></div></div>
+    <p class="p-src">相关：<a href="/docs-cn/context-mode/solutions/shared-context">共享上下文</a> · <a href="/docs-cn/context-mode/use-cases/all-day-session">全天会话</a> · <a href="/docs-cn/context-mode/use-cases/search-past-sessions">搜索过往会话</a></p>
   </div>
 </section>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Same work, <em>next machine.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="resume-on-another-machine">Get started free →</a><a href="/docs-cn/context-mode/docs/session-resume" class="sec">Read the docs →</a></div>
+      <h2>同一份工作，<em>下一台机器。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 接好你的智能体。10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="resume-on-another-machine">免费开始 →</a><a href="/docs-cn/context-mode/docs/session-resume" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>
