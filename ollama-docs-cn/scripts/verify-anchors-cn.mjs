@@ -11,7 +11,8 @@ import { join, relative } from 'node:path';
 
 const DIST = process.argv[2] || 'dist';
 // 产物经 prefix-dist 重写后，内链带部署前缀；核对时先剥掉
-const STRIP = (process.env.DOCS_BASE || '/docs-cn/claude-mem').replace(/\/+$/, '');
+// （默认值必须与本站一致——错了会把所有跨页链接误判「目标页不存在」，实测 2026-12-16）
+const STRIP = (process.env.DOCS_BASE || '/docs-cn/ollama').replace(/\/+$/, '');
 
 const decode = (s) => {
   try {

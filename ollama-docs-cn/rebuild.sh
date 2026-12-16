@@ -100,7 +100,7 @@ done
 echo "== 3/4 pagefind（html 已是 zh-CN，自动 zh 索引；force-language 保险）"
 npx pagefind --site "$OUT" --force-language zh 2>&1 | grep -E 'Discovered|Indexed [0-9]+ pages'
 
-echo "== 4/4 prefix-dist（HTML 属性 + flight 修补 + canonical/og）"
+echo "== 4/5 prefix-dist（HTML 属性 + flight 修补 + basePath 全链 + 交互 shim）"
 prefix_ok=0
 for a in 1 2 3 4 5; do
   if node scripts/prefix-dist.mjs "$OUT" | tail -1; then prefix_ok=1; break; fi
@@ -108,6 +108,19 @@ for a in 1 2 3 4 5; do
   sleep 2
 done
 [ "$prefix_ok" = 1 ] || { echo "prefix 连续 5 次失败，退出"; exit 1; }
+
+echo "== 5/5 extract-flight（各页 RSC payload 落 .rsc，软导航 SPA 数据源）"
+# 12 月渲染器导出不再生成 Next 经典 .txt RSC 文件，flight 只内嵌在 HTML；客户端软导航
+# fetch "<path>?_rsc="（期望 text/x-component）拿不到流就回退整页跳转（MPA）。
+# 提取成 .rsc 后由 prefix-dist 注入的 fetch shim 改道消费——子路径交互判据（timeOrigin
+# 不变）依赖本步与 shim 成对存在，缺一即退化为 MPA（2026-12-16 D 方案）。
+flight_ok=0
+for a in 1 2 3; do
+  if node scripts/extract-flight.mjs "$OUT" | tail -1; then flight_ok=1; break; fi
+  echo "  ⚠ extract-flight 第 $a/3 次失败，重试"
+  sleep 2
+done
+[ "$flight_ok" = 1 ] || { echo "extract-flight 连续 3 次失败，退出"; exit 1; }
 
 rm -rf dist 2>/dev/null || true
 if [ ! -d dist ] && mv "$OUT" dist 2>/dev/null; then
