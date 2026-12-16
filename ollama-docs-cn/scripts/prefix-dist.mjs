@@ -103,7 +103,29 @@ function reFlight(s) {
     ['\\"/_next/static/', '\\"' + P + '/_next/static/'],
     ['"src":"/_next/', '"src":"' + P + '/_next/'],
     ['"/_next/static/', '"' + P + '/_next/static/'],
-    ['\\"p\\":\\"\\"', '\\"p\\":\\"' + P + '\\"'],
+    ['\\"p\\":\\""', '\\"p\\":\\"' + P + '\\"'],
+  ];
+  for (const [from, to] of variants) {
+    const n = out.split(from).length - 1;
+    if (n) {
+      out = out.split(from).join(to);
+      changed += n;
+    }
+  }
+  return out;
+}
+
+/**
+ * 2026-12-16 最终修复:客户端内嵌 bootstrap 烘焙的 basePath `var b=""` 是
+ * 子路径部署下「路由永不匹配 → 404 视图 / 永不水合」的总根因(两层病灶之一,
+ * 与 _mintlify-assets 字体毒源并列)。明文(真实 inline script)与双转义
+ * (flight dangerouslySetInnerHTML)两种形态各一处,都要改写。
+ */
+function reBootstrapBase(html) {
+  let out = html;
+  const variants = [
+    ['!function(){var b="";', '!function(){var b="' + P + '";'],
+    ['var b=\\\\"\\\\";\\\\nfunction', 'var b=\\\\"' + P + '\\\\";\\\\nfunction'],
   ];
   for (const [from, to] of variants) {
     const n = out.split(from).length - 1;
@@ -197,8 +219,16 @@ function walk(dir) {
       const src = retryIO(`read ${p}`, () => readFileSync(p, 'utf8'));
       let out = src;
       // 顺序敏感：reRelLinks/reRelAssets 要在 reAttr 之前吃原始相对路径
-      if (e.name.endsWith('.html')) out = reLocalUrl(reMintAssets(reFlight(reJs(reRelAssets(reAttr(reRelLinks(reSrcset(src))))))));
-      else out = reJs(out);
+      // reBootstrapBase(2026-12-16):bootstrap 烘焙 basePath var b="" 是子路径
+      // 部署路由永不匹配的总根因,必须在 HTML 侧改写(明文+flight 转义两形态)
+      if (e.name.endsWith('.html')) out = reBootstrapBase(reLocalUrl(reMintAssets(reFlight(reRelAssets(reAttr(reRelLinks(reSrcset(src))))))));
+      else {
+        // JS chunk(2026-12-16):新渲染客户端的 chunk 内部烘焙了根路径常量
+        // "/_next/static/…",运行时动态加载其余 chunk 时按根路径请求,子路径部署
+        // 下必然 404 → 运行时静默卡死(整站交互死)。实证:活构建比死构建多拉
+        // 9 个 chunk,死构建同批 chunk 以无前缀路径 404。双引号形态全量前缀
+        out = out.split('"/_next/static/').join('"' + P + '/_next/static/');
+      }
       if (out !== src) retryIO(`write ${p}`, () => writeFileSync(p, out));
     }
   }

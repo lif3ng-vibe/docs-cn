@@ -19,24 +19,47 @@ cd "$(dirname "$0")"
 
 OUT=dist-tmp
 BASE=/docs-cn/ollama
+# 毒源哨兵:system-ui 字体 404 错误页被当 CSS 缓存入库,渲染器扫描 _mintlify-assets
+# 时误打包 → 客户端永不启动(整站静态壳)+ flight 损坏(布局塌陷)。2026-12-16 定位,
+# 一份文件两层病灶;此处必须保持为空,若再现立即中止
+if [ -e _mintlify-assets/fonts.googleapis.com ]; then
+  echo "FATAL: _mintlify-assets/fonts.googleapis.com 毒源复现,先删除再构建(git rm)"
+  exit 1
+fi
 echo "== 0/4 预处理：把入库产物 dist/ 暂移走（mintlify export 会把工作树里的 dist/ 自嵌套打进"
 echo "   export.zip：页数翻倍、路由树被干扰，integrations/index 丢失实录 2026-12-13）。"
 echo "   dist/ 是入库部署产物（deploy-pages.yml 纯拷贝上线），只移走不删除——构建成功后由新产物"
 echo "   顶替并清理备份；若构建失败，旧产物保留在备份名下，mv 回 dist 即可复原。"
 DIST_PREV=""
+BK="$(mktemp -d)"
 if [ -d dist ]; then
   # 备份必须落在项目目录之外：mintlify export 会把项目根下未忽略的目录整个扫进导出
   # （dist.prev-* 嵌入产物实录 2026-12-13：根页被烘到 50MB、155 页 = 83 真品 + 72 嵌套）
-  DIST_PREV="$(mktemp -d)/dist.prev-$$"
+  DIST_PREV="$BK/dist.prev-$$"
   mv dist "$DIST_PREV"
   echo "   dist/ -> $DIST_PREV（项目目录外）"
 fi
+# 通用自嵌套清扫：根目录下任何含 index.html 的目录都是构建产物/实验残留（bundle-test
+# 嵌入实录 2026-12-16：166 页、根页 63MB），export 会整体吸入——一并移入备份
+for d in */; do
+  d="${d%/}"
+  [ "$d" = "$OUT" ] && continue
+  if [ -f "$d/index.html" ]; then
+    mv "$d" "$BK/selfnest-$d" && echo "   自嵌套源 $d/ -> 备份"
+  fi
+done
 trap '[ -n "$DIST_PREV" ] && [ ! -d dist ] && echo "提示：构建未完成，旧产物备份在 $DIST_PREV（复原：mv 回 ollama-docs-cn/dist）"' EXIT
 echo "== 1/4 export + 完整性校验（云渲染偶发坏轮；判据=页数+关键页文件存在，水合健康由浏览器冒烟验证）"
 for attempt in 1 2 3; do
   rm -rf "$OUT" 2>/dev/null || true
   mkdir -p "$OUT"
-  npx mintlify export --disable-openapi 2>&1 | tail -1
+  # 云渲染逐页拉取在国内网络偶发 fetch failed(实测 2026-12-16,同内容时好时坏),
+  # export 非零退出按本轮失败处理,进入下一轮重试
+  if ! npx mintlify export --disable-openapi 2>&1 | tail -1; then
+    echo "  ⚠ export 第 $attempt/3 轮失败(渲染服务网络抖动),重试"
+    sleep 5
+    continue
+  fi
   (cd "$OUT" && unzip -qo ../export.zip -x "export.zip" "Start Docs.bat" "Start Docs.command" "serve.js")
   # 导出包会混入项目内非内容文件（如上轮残留），解包后剔除，保证页数统计只数新产物
   rm -rf "$OUT/dist" "$OUT"/dist.prev-* "$OUT/node_modules" "$OUT/rebuild.sh" "$OUT/scripts" "$OUT/theme-src" "$OUT/_mintlify-assets" "$OUT/docs.json" "$OUT/README.md" "$OUT/GLOSSARY.md" "$OUT/api.md" "$OUT/package.json" "$OUT/package-lock.json" "$OUT/.translation-state" "$OUT/tools" "$OUT/.gitignore" "$OUT/development.md" "$OUT/examples.md" "$OUT/template.mdx" 2>/dev/null || true

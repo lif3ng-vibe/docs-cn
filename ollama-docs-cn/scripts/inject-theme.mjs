@@ -100,6 +100,11 @@ const SEARCH_SNIPPET = `
 </script>`;
 
 let pages = 0, injected = 0;
+// 早期路由修正:GitHub Pages 目录形态带尾斜杠(/quickstart/),而新客户端 flight
+// 路由期望无斜杠(/quickstart)——不匹配则路由渲染 404/索引视图。此脚本必须
+// 注入在 <head> 最前(先于一切 async chunk 执行),用 replaceState 去掉尾斜杠
+// (站点根 BASE+/ 不动)。2026-12-16 前缀路径交互修复
+const EARLY_ROUTE_FIX = `<script id="early-route-fix">(function(){var p=location.pathname;if(p.length>1&&p.charAt(p.length-1)==="/"&&p!=="${BASE}/"){history.replaceState(null,"",p.slice(0,-1)+location.search+location.hash)}})();</script>`;
 (function walk(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
@@ -122,6 +127,10 @@ let pages = 0, injected = 0;
       out = out.replace(/<link rel="alternate" type="text\/markdown"[^>]*\/?>/g, '');
       // 汉化站语义：<html lang> 改 zh-CN（健康产物下实测无害，pagefind 按 zh 索引）
       out = out.replace(/(<html[^>]*?)lang="en"/, '$1lang="zh-CN"');
+      // 早期路由修正（放重置点之后，避免被 hasThemeLink else 分支覆盖）
+      if (!out.includes('id="early-route-fix"')) {
+        out = out.replace(/<head([^>]*)>/i, `<head$1>${EARLY_ROUTE_FIX}`);
+      }
       if (!out.includes('id="pf-overlay"')) {
         if (!out.includes('</body>')) throw new Error(`</body> 未找到: ${p}`);
         out = out.replace('</body>', `${SEARCH_SNIPPET}</body>`);
