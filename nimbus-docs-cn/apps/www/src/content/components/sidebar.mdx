@@ -12,6 +12,13 @@ props:
 ---
 import Showcase from "@/components/showcase/Showcase.astro";
 import { Sidebar } from "@/components/ui/sidebar";
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+import ComponentProps from "@/components/showcase/ComponentProps.astro";
+
+## 安装
+
+<ComponentInstall slug="sidebar" />
+
 
 ## 预览
 
@@ -52,3 +59,9 @@ import { Sidebar } from "@/components/ui/sidebar";
     />
   </div>
 </Showcase>
+
+## API 参考
+
+组件接受的每一个 prop，全部来自同一处声明。
+
+<ComponentProps slug="sidebar" />

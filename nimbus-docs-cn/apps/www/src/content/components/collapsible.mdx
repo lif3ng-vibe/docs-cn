@@ -11,6 +11,13 @@ import Showcase from "@/components/showcase/Showcase.astro";
 import Example from "@/components/showcase/Example.astro";
 import {
   Collapsible,
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+import ComponentProps from "@/components/showcase/ComponentProps.astro";
+
+## 安装
+
+<ComponentInstall slug="collapsible" />
+
   CollapsibleTrigger,
   CollapsibleContent,
 } from "@/components/ui/collapsible";
@@ -60,3 +67,9 @@ import {
     </Collapsible>
   </div>
 </Example>
+
+## API 参考
+
+组件接受的每一个 prop，全部来自同一处声明。
+
+<ComponentProps slug="collapsible" />

@@ -14,6 +14,13 @@ props:
 ---
 import Showcase from "@/components/showcase/Showcase.astro";
 import { PageActions } from "@/components/ui/page-actions";
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+import ComponentProps from "@/components/showcase/ComponentProps.astro";
+
+## 安装
+
+<ComponentInstall slug="page-actions" />
+
 
 ## 预览
 
@@ -22,3 +29,9 @@ import { PageActions } from "@/components/ui/page-actions";
     <PageActions markdownUrl="/components/page-actions/index.md" />
   </div>
 </Showcase>
+
+## API 参考
+
+组件接受的每一个 prop，全部来自同一处声明。
+
+<ComponentProps slug="page-actions" />

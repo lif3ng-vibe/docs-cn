@@ -4,19 +4,37 @@ tagline: "文档页底部的上一页/下一页链接——由侧边栏树驱动
 props:
   - name: prevNext
     type: "{ prev?: { label: string; href: string }; next?: { label: string; href: string } }"
-    required: true
-    description: 相邻页面的引用。任一侧都可以省略（首页/末页）。
+    description: 相邻页面的引用。任一侧都可以省略（首页/末页）。传入 `PaginationLink` 子元素时会被忽略。
+  - name: prevLabel
+    type: string
+    defaultValue: '"Previous"'
+    description: 上一页标题上方的说明文字。
+  - name: nextLabel
+    type: string
+    defaultValue: '"Next"'
+    description: 下一页标题上方的说明文字。
+  - name: keys
+    type: boolean
+    defaultValue: "true"
+    description: "`[` 和 `]`（`src/lib/shortcuts.ts` 中设置的按键）可在上一页/下一页之间移动：由 `prevNext` 构建的横条在读者开启单键快捷键时于页面任意位置生效；由组合链接构建的横条则只在横条获得焦点时生效。设为 `false` 可关闭横条的按键。
 ---
 import Showcase from "@/components/showcase/Showcase.astro";
 import Example from "@/components/showcase/Example.astro";
 import { Pagination } from "@/components/ui/pagination";
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+import ComponentProps from "@/components/showcase/ComponentProps.astro";
+
+## 安装
+
+<ComponentInstall slug="pagination" />
+
 
 ## 预览
 
 <Showcase code={`<Pagination
   prevNext={{
     prev: { label: "Getting started", href: "/getting-started" },
-    next: { label: "Configuration", href: "/configuration" },
+    next: { label: "Configuration", href: "/reference/configuration" },
   }}
 />`}>
   <div class="w-full text-left">
@@ -25,6 +43,7 @@ import { Pagination } from "@/components/ui/pagination";
         prev: { label: "快速开始", href: "#" },
         next: { label: "配置", href: "#" },
       }}
+      keys={false}
     />
   </div>
 </Showcase>
@@ -37,7 +56,7 @@ import { Pagination } from "@/components/ui/pagination";
 
 <Example code={`<Pagination
   prevNext={{
-    next: { label: "Installation", href: "/installation" },
+    next: { label: "Installation", href: "/quickstart" },
   }}
 />`} contentClass="w-full">
   <div class="w-full">
@@ -45,6 +64,13 @@ import { Pagination } from "@/components/ui/pagination";
       prevNext={{
         next: { label: "安装", href: "#" },
       }}
+      keys={false}
     />
   </div>
 </Example>
+
+## API 参考
+
+组件接受的每一个 prop，全部来自同一处声明。
+
+<ComponentProps slug="pagination" />

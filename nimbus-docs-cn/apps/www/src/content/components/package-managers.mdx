@@ -22,6 +22,13 @@ props:
 import Showcase from "@/components/showcase/Showcase.astro";
 import Example from "@/components/showcase/Example.astro";
 import { PackageManagers } from "@/components/ui/package-managers";
+import ComponentInstall from "@/components/showcase/ComponentInstall.astro";
+import ComponentProps from "@/components/showcase/ComponentProps.astro";
+
+## 安装
+
+<ComponentInstall slug="package-managers" />
+
 
 ## 预览
 
@@ -33,9 +40,27 @@ import { PackageManagers } from "@/components/ui/package-managers";
 
 ## 示例
 
+### exec：项目内已安装的 CLI
+
+type="exec" 用于在项目内部运行的命令。pnpm 和 Yarn 会运行已安装的可执行文件，所以显示的是 bin 名称；npm 和 bun 保留带作用域的包名，使用本地安装。
+
+<Example code={`<PackageManagers
+  pkg="@cloudflare/nimbus-docs"
+  type="exec"
+  args="list"
+/>`} contentClass="w-full">
+  <div class="w-full">
+    <PackageManagers
+      pkg="@cloudflare/nimbus-docs"
+      type="exec"
+      args="list"
+    />
+  </div>
+</Example>
+
 ### 搭配 args 使用 dlx
 
-设置 type="dlx" 可以免安装直接调用 CLI——脚手架（scaffolder）工具的常见用法。
+设置 type="dlx" 可以免安装直接调用 CLI——脚手架（scaffolder）工具的常见用法。Yarn 的 `dlx` 在隔离的 workspace 中运行，无法运行依赖项目自身包的 CLI。
 
 <Example code={`<PackageManagers
   pkg="create-astro@latest"
@@ -50,3 +75,9 @@ import { PackageManagers } from "@/components/ui/package-managers";
     />
   </div>
 </Example>
+
+## API 参考
+
+组件接受的每一个 prop，全部来自同一处声明。
+
+<ComponentProps slug="package-managers" />
