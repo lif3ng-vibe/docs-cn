@@ -1,0 +1,746 @@
+/* ============================================================================
+   gstack-site-docs-cn · 方向 A「工程操作手册」主题层
+   comp（还原基准）：.translation-state/design-drafts/design-a.html
+   范围：Starlight 主题定制（CSS 变量 / 字体 / 组件样式 + 首页 hero 覆写），
+   未 fork 框架；内容 md 与源站 gstack-docs-cn 字节一致。
+   本文件未分层的声明按 cascade 规则压过 Starlight 的 @layer 分层样式
+   （含 :root[data-theme='light'] 那一档），因此 :root 一处即覆盖明暗两档。
+   ========================================================================== */
+
+/* ── 设计 token（comp :root 原样搬入）────────────────────────────── */
+:root {
+  --gs-paper: #f1f4f4; /* 冷调工程纸白 */
+  --gs-panel: #ffffff;
+  --gs-ink: #191c1b;
+  --gs-ink-2: #3c4543;
+  --gs-muted: #57615e;
+  --gs-line: #c9d1cf;
+  --gs-rule: #191c1b;
+  --gs-accent: #c24a0c; /* 信号橙（大字号使用，白字可承载） */
+  --gs-accent-deep: #9a3a08;
+  --gs-accent-tint: #f6e2d6;
+  --gs-code-bg: #e7eceb;
+  --gs-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas,
+    'PingFang SC', 'Microsoft YaHei', monospace;
+  --gs-sans: 'Archivo', 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+
+  /* ── 映射到 Starlight 变量 ── */
+  --sl-color-white: var(--gs-ink); /* 标题/强文字（明档语义反转：=墨色） */
+  --sl-color-black: var(--gs-panel);
+  --sl-color-gray-1: #191c1b;
+  --sl-color-gray-2: var(--gs-ink-2); /* 正文 */
+  --sl-color-gray-3: var(--gs-muted); /* 次级文字/右栏目录 */
+  --sl-color-gray-4: #77827e;
+  --sl-color-gray-5: #b9c3c0; /* 边框中调 */
+  --sl-color-gray-6: #e3e8e6;
+  --sl-color-gray-7: var(--gs-code-bg); /* EC 编辑器背景 → 代码块底色 */
+  --sl-color-bg: var(--gs-paper);
+  --sl-color-bg-nav: var(--gs-panel);
+  --sl-color-bg-sidebar: var(--gs-paper);
+  --sl-color-bg-inline-code: var(--gs-code-bg);
+  --sl-color-bg-accent: var(--gs-accent);
+  --sl-color-hairline: var(--gs-line);
+  --sl-color-hairline-light: var(--gs-line);
+  --sl-color-hairline-shade: var(--gs-line);
+  --sl-color-accent-high: var(--gs-accent-deep);
+  --sl-color-accent: var(--gs-accent);
+  --sl-color-accent-low: var(--gs-accent-tint);
+  --sl-color-text-accent: var(--gs-accent-deep);
+  --sl-color-text-invert: #ffffff;
+  --sl-color-orange: var(--gs-accent);
+  --sl-color-orange-high: var(--gs-accent-deep);
+  --sl-color-orange-low: var(--gs-accent-tint);
+  /* 语法/语义色（浅纸面上取印刷色相，不抢信号橙） */
+  --sl-color-blue: hsl(210 62% 34%);
+  --sl-color-blue-high: hsl(210 62% 24%);
+  --sl-color-blue-low: #dde8ee;
+  --sl-color-red: hsl(6 58% 42%);
+  --sl-color-red-high: hsl(6 58% 32%);
+  --sl-color-red-low: #f4dfdc;
+  --sl-color-green: hsl(152 55% 28%);
+  --sl-color-green-high: hsl(152 55% 20%);
+  --sl-color-green-low: #dcebe3;
+  --sl-color-purple: hsl(282 42% 34%);
+  --sl-color-purple-high: hsl(282 42% 25%);
+  --sl-color-purple-low: #eae2ee;
+
+  /* ── 字体（Archivo 标题正文 + JetBrains Mono；CJK 系统链兜底） ── */
+  --sl-font: var(--gs-sans);
+  --sl-font-mono: var(--gs-mono);
+
+  /* ── 版心与栏宽（手册三栏比例） ── */
+  --sl-sidebar-width: 16.5rem; /* comp 左栏 232px ≈ 14.5rem，略放宽容纳长中文条目 */
+  --sl-content-width: 48rem;
+
+  /* ── 直角手册风：全局去圆角 ── */
+  --sl-radius: 0;
+}
+
+/* ── 纸面与手册边框（封面条） ─────────────────────────────────── */
+body {
+  border-top: 6px solid var(--gs-rule);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--gs-accent);
+  color: #fff;
+}
+
+/* 报头：白面板 + 底部 2px 墨规线（comp .masthead） */
+.header {
+  background: var(--gs-panel);
+  border-bottom: 2px solid var(--gs-rule);
+}
+
+/* 品牌块：站名加粗 + 下行小注（comp .brand-name/.brand-sub） */
+.site-title span {
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--gs-ink);
+}
+.site-title span::after {
+  content: '非官方翻译 · 操作手册';
+  display: block;
+  font-family: var(--gs-mono);
+  font-weight: 500;
+  font-size: 0.5625rem;
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  color: var(--gs-muted);
+  margin-top: 0.0625rem;
+}
+
+/* 方向 A 只有纸白一档：主题选择器隐藏 */
+starlight-theme-select {
+  display: none !important;
+}
+
+/* ── 左栏：手册目录 rail ─────────────────────────────────────── */
+.sidebar-pane {
+  background: var(--gs-paper);
+  border-right: 1px solid var(--gs-line);
+}
+.sidebar-content a {
+  font-size: 0.8125rem;
+  color: var(--gs-ink-2);
+}
+.sidebar-content a:hover {
+  color: var(--gs-accent-deep);
+  background: transparent;
+}
+/* 当前节：白底 + 左缘 3px 橙条（comp .rail a.cur） */
+.sidebar-content a[aria-current='page'] {
+  background: var(--gs-panel);
+  box-shadow: inset 3px 0 0 var(--gs-accent);
+  color: var(--gs-ink);
+  font-weight: 700;
+}
+/* 组标签：§ 编号 + 组名（comp .rail-group） */
+.sidebar-content .group-label {
+  color: var(--gs-ink);
+  font-weight: 700;
+  font-size: 0.78125rem;
+  letter-spacing: 0.02em;
+}
+
+/* ── 右栏：页边注栏（comp .margin-col） ───────────────────────── */
+.right-sidebar {
+  border-inline-start: 1px solid var(--gs-line);
+  background: var(--gs-panel);
+}
+.right-sidebar-panel {
+  background: var(--gs-panel);
+}
+.right-sidebar-panel h2 {
+  font-family: var(--gs-mono);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--gs-muted);
+  margin-bottom: 0.75rem;
+  padding-top: 1.75rem;
+  border-top: 0;
+}
+.right-sidebar-panel a {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--gs-ink-2);
+}
+.right-sidebar-panel a:hover {
+  color: var(--gs-accent-deep);
+}
+.right-sidebar-panel ul ul a {
+  font-size: 0.71875rem;
+}
+.right-sidebar-panel a[aria-current='page'],
+.right-sidebar-panel a.current {
+  color: var(--gs-accent-deep);
+  font-weight: 700;
+}
+
+/* ── 正文栏排版 ─────────────────────────────────────────────── */
+.sl-markdown-content {
+  counter-reset: gs-h2;
+}
+.sl-markdown-content h2 {
+  counter-reset: gs-h3;
+  counter-increment: gs-h2;
+}
+/* 页题：节首 opener（comp .sec-open）——顶部 3px 墨规线 + mono 橙 §。
+   首页 hero 自带大标题（.gs-hero-main h1），用 :has 排除避免双重 opener。 */
+main:not(:has(.gs-hero)) h1#_top {
+  margin-top: 1.25rem;
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--gs-ink);
+  border-top: 3px solid var(--gs-rule);
+  padding-top: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+main:not(:has(.gs-hero)) h1#_top::before {
+  content: '§';
+  font-family: var(--gs-mono);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--gs-accent-deep);
+  margin-right: 0.625rem;
+  vertical-align: 0.1em;
+}
+/* 节标题：编号 opener + 规线（comp .sec-open h2） */
+.sl-markdown-content h2 {
+  margin-top: 2.875rem;
+  font-size: 1.4375rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--gs-ink);
+  border-top: 3px solid var(--gs-rule);
+  padding-top: 0.875rem;
+}
+.sl-markdown-content h2::before {
+  content: '§ ' counter(gs-h2);
+  display: inline-block;
+  font-family: var(--gs-mono);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--gs-accent-deep);
+  margin-right: 0.625rem;
+  transform: translateY(-0.15em);
+}
+.sl-markdown-content h3 {
+  counter-increment: gs-h3;
+  margin-top: 2rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--gs-ink);
+}
+.sl-markdown-content h3::before {
+  content: '§.' counter(gs-h3);
+  font-family: var(--gs-mono);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--gs-accent-deep);
+  margin-right: 0.5rem;
+  transform: translateY(-0.1em);
+  display: inline-block;
+}
+.sl-markdown-content h4,
+.sl-markdown-content h5 {
+  color: var(--gs-ink);
+}
+
+/* 正文：ink-2，加粗回墨；段落上限 68ch（comp .body-col p） */
+.sl-markdown-content p,
+.sl-markdown-content li {
+  color: var(--gs-ink-2);
+}
+.sl-markdown-content p b,
+.sl-markdown-content li b,
+.sl-markdown-content strong {
+  color: var(--gs-ink);
+}
+/* 链接：学报橙深色 + 下划线，hover 加深 */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--gs-accent-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.sl-markdown-content a:hover:not(:where(.not-content *)) {
+  color: var(--gs-accent);
+}
+
+/* 分隔线：3px 墨规线（手册分区） */
+.sl-markdown-content hr:not(:where(.not-content *)) {
+  border: 0;
+  border-top: 3px solid var(--gs-rule);
+  margin: 2.875rem 0;
+}
+
+/* ── 行内代码 ─────────────────────────────────────────────── */
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)),
+.sl-markdown-content code {
+  background: var(--gs-code-bg);
+  border: 1px solid var(--gs-line);
+  border-radius: 0;
+  font-family: var(--gs-mono);
+  font-size: 0.8125em;
+  padding: 0.1em 0.35em;
+}
+.sl-markdown-content pre {
+  border-radius: 0;
+}
+
+/* ── 代码块：纸上命令条（comp pre.code） ─────────────────────────
+   EC 亮色主题的编辑器底接的是 var(--sl-color-gray-7)（= --gs-code-bg），
+   边框色接 gray-5；这里再补 1px 边框 + 2px 顶规线的「命令条」轮廓。 */
+.expressive-code {
+  border: 1px solid var(--gs-line);
+  border-top: 2px solid var(--gs-rule);
+  border-radius: 0;
+}
+.expressive-code figure,
+.expressive-code pre {
+  border-radius: 0;
+}
+/* EC 帧头（终端窗口圆点行/空标题栏）：手册风不要窗口镶边。
+   本站内容里所有代码块 title 均为空（已核对 dist），整行隐藏安全。 */
+.expressive-code figcaption.header {
+  display: none;
+}
+
+/* ── 引用块：注意框（comp .note：全边框，不做单侧彩条） ─────────── */
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+  border: 1.5px solid var(--gs-line);
+  background: var(--gs-panel);
+  padding: 0.875rem 1rem;
+  margin: 1.125rem 0;
+  color: var(--gs-ink-2);
+  max-width: 68ch;
+}
+.sl-markdown-content blockquote p:first-child b:first-child {
+  color: var(--gs-accent-deep);
+}
+.sl-markdown-content blockquote :is(p, li) {
+  color: var(--gs-ink-2);
+}
+
+/* ── Starlight aside（若内容使用 ::: 语法）：同款全边框 ─────────── */
+.starlight-aside {
+  border: 1.5px solid var(--gs-accent);
+  border-inline-start: 1.5px solid var(--gs-accent);
+  background: var(--gs-panel);
+  border-radius: 0;
+  max-width: 68ch;
+}
+.starlight-aside__title {
+  font-family: var(--gs-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gs-accent-deep);
+}
+
+/* ── 规格表：墨条表头（comp table.spec） ───────────────────────── */
+.sl-markdown-content table:not(:where(.not-content *)) {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84375rem;
+  margin-top: 1.125rem;
+}
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+  border-bottom: 1px solid var(--gs-line);
+  padding: 0.5625rem 0.75rem;
+  vertical-align: top;
+  text-align: left;
+}
+.sl-markdown-content td:not(:where(.not-content *)) {
+  color: var(--gs-ink-2);
+}
+.sl-markdown-content thead th:not(:where(.not-content *)) {
+  background: var(--gs-rule);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.78125rem;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid var(--gs-rule);
+}
+.sl-markdown-content tbody tr:last-child td:not(:where(.not-content *)) {
+  border-bottom: 2px solid var(--gs-rule);
+}
+/* 表内数字/命令用 mono + 表格数字对齐 */
+.sl-markdown-content td code,
+.sl-markdown-content th code {
+  font-family: var(--gs-mono);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-weight: 700;
+  color: var(--gs-ink);
+  font-size: 0.9375em;
+}
+
+/* ── 图片：细边框装置（手册插图） ─────────────────────────────── */
+.sl-markdown-content img {
+  border: 1px solid var(--gs-line);
+}
+
+/* ── 上下页：pager 两格（comp .pager） ────────────────────────── */
+.pagination-links {
+  border-top: 2px solid var(--gs-rule);
+  gap: 0 !important;
+  margin-top: 2.75rem;
+  padding-top: 0;
+}
+.pagination-links a {
+  border: 1px solid var(--gs-line);
+  border-top: 0;
+  border-radius: 0;
+  box-shadow: none !important;
+  background: var(--gs-panel);
+  padding: 0.875rem 1.125rem;
+  color: var(--gs-muted);
+}
+.pagination-links a[rel='next'] {
+  border-left: 0;
+}
+.pagination-links a:hover {
+  border-color: var(--gs-accent-deep);
+  background: var(--gs-panel);
+}
+.pagination-links a .link-title {
+  color: var(--gs-ink);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+/* ── 页脚：3px 规线 + 白面板 + 对照铭牌行（comp .footer） ─────────
+   0.42 的 Footer 组件只承载分页与编辑链接；手册铭牌行用 ::after 附加
+   （content 无法带链接，仓库链接在报头社交图标已有）。 */
+main footer {
+  border-top: 3px solid var(--gs-rule);
+  background: var(--gs-panel);
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+main footer::after {
+  content: 'gstack 中文文档 · 设计版 — 与 garrytan/gstack 源仓库并行对照 · 手册编号 GST-DOC-01 · 本站为非官方翻译，内容与默认版中文站一致';
+  display: block;
+  margin-top: 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--gs-muted);
+}
+main footer .meta {
+  color: var(--gs-muted);
+}
+
+/* ── 首页 hero（覆写组件 markup 的样式，comp .hero） ───────────── */
+main:has(.gs-hero) .sl-markdown-content > p:nth-of-type(-n + 3) {
+  display: none; /* 引言三段已完整进 hero，正文从「接下来读」起 */
+}
+
+.gs-hero {
+  margin-top: 1.75rem;
+}
+.gs-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  font-family: var(--gs-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  color: var(--gs-ink-2);
+  border-bottom: 1px solid var(--gs-line);
+  padding-bottom: 0.75rem;
+  margin: 0 0 1.75rem;
+}
+.gs-hero-meta b {
+  color: var(--gs-accent-deep);
+  font-weight: 700;
+}
+.gs-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13.75rem;
+  gap: 0;
+  align-items: stretch;
+}
+.gs-hero-main {
+  border-right: 1px solid var(--gs-line);
+  padding-right: 2.5rem;
+}
+.gs-hero-main h1 {
+  margin-top: 0;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--gs-ink);
+  max-width: 20ch;
+  border: 0;
+  padding: 0;
+}
+.gs-hero-main h1::before {
+  content: none;
+}
+.gs-hero-main h1 em {
+  font-style: normal;
+  color: var(--gs-accent-deep);
+}
+.gs-hero-lede {
+  margin-top: 1.125rem;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--gs-ink-2);
+  max-width: 62ch;
+}
+.gs-hero-lede b {
+  color: var(--gs-ink);
+}
+.gs-hero-lede code {
+  font-family: var(--gs-mono);
+  font-size: 0.875em;
+}
+.gs-hero-cta {
+  margin-top: 1.625rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  align-items: center;
+}
+.gs-btn {
+  font-family: var(--gs-mono);
+  font-size: 0.84375rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  padding: 0.75rem 1.25rem;
+  background: var(--gs-rule);
+  color: #fff !important;
+  display: inline-flex;
+  gap: 0.625rem;
+  align-items: center;
+}
+.gs-btn .p {
+  color: var(--gs-accent);
+  font-weight: 500;
+}
+.gs-btn:hover {
+  background: var(--gs-accent-deep);
+  color: #fff !important;
+}
+.gs-btn.ghost {
+  background: var(--gs-panel);
+  color: var(--gs-ink) !important;
+  border: 1.5px solid var(--gs-rule);
+}
+.gs-btn.ghost:hover {
+  color: var(--gs-accent-deep) !important;
+  background: var(--gs-panel);
+}
+.gs-hero-byline {
+  margin-top: 1.375rem;
+  font-size: 0.8125rem;
+  color: var(--gs-muted);
+}
+.gs-hero-byline a {
+  color: var(--gs-accent-deep);
+}
+.gs-hero-side {
+  padding-left: 1.25rem;
+}
+.gs-hero-side .tag {
+  font-family: var(--gs-mono);
+  font-size: 0.65625rem;
+  letter-spacing: 0.16em;
+  color: var(--gs-muted);
+  margin: 0;
+}
+.gs-hero-side .big {
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: var(--gs-accent-deep);
+  letter-spacing: -0.01em;
+  margin: 0.25rem 0 0;
+  line-height: 1.1;
+}
+.gs-hero-side .cap {
+  font-size: 0.78125rem;
+  color: var(--gs-muted);
+  margin: 0.375rem 0 0;
+  line-height: 1.6;
+}
+.gs-hero-side .cap a {
+  color: var(--gs-muted);
+}
+.gs-hero-side .cap a:hover {
+  color: var(--gs-accent-deep);
+}
+.gs-stat-stack {
+  margin-top: 1.375rem;
+  display: grid;
+  gap: 0.875rem;
+}
+.gs-stat-stack .stat {
+  border-top: 2px solid var(--gs-rule);
+  padding-top: 0.5rem;
+}
+.gs-stat-stack .n {
+  font-family: var(--gs-mono);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--gs-ink);
+}
+.gs-stat-stack .n i {
+  font-style: normal;
+  color: var(--gs-accent-deep);
+}
+.gs-stat-stack .stat p {
+  font-size: 0.71875rem;
+  color: var(--gs-muted);
+  line-height: 1.55;
+  margin: 0.125rem 0 0;
+}
+@media (max-width: 55em) {
+  .gs-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .gs-hero-main {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .gs-hero-side {
+    margin-top: 1.75rem;
+    padding-left: 0;
+    border-top: 1px solid var(--gs-line);
+    padding-top: 1.25rem;
+  }
+}
+
+/* ── mermaid 图容器（源站样式沿用，直角化适配手册风） ───────────── */
+pre.mermaid {
+  text-align: center;
+  font-family: var(--gs-mono);
+  font-size: 0.8125rem;
+  color: var(--gs-muted);
+  background: transparent;
+  border: 1px dashed var(--gs-line);
+  border-radius: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1.5rem auto;
+  max-width: 100%;
+}
+pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+pre.mermaid-zh {
+  display: none;
+}
+.mermaid-figure {
+  position: relative;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--gs-line);
+  border-radius: 0;
+  text-align: center;
+}
+.mermaid-figure svg {
+  max-width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+.mermaid-bar {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.5rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.3rem;
+  opacity: 0.45;
+  transition: opacity 0.15s;
+}
+.mermaid-figure:hover .mermaid-bar,
+.mermaid-bar:focus-within {
+  opacity: 1;
+}
+.mermaid-bar button {
+  flex: none;
+  box-sizing: border-box;
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gs-line);
+  border-radius: 0;
+  background: var(--gs-panel);
+  color: var(--gs-ink-2);
+  font-size: 0.8rem;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.mermaid-bar button svg {
+  display: block;
+}
+.mermaid-zh-label {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+.mermaid-bar button.active {
+  border-color: var(--gs-accent-deep);
+  color: var(--gs-accent-deep);
+}
+.mermaid-bar button:hover {
+  border-color: var(--gs-accent-deep);
+}
+/* mermaid 放大查看层：全屏、滚轮缩放（固定深色遮罩） */
+.mermaid-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgb(23 23 26 / 88%);
+  display: flex;
+}
+.mermaid-lb-body {
+  flex: 1;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  cursor: grab;
+}
+.mermaid-lb-body svg {
+  max-width: none;
+  max-height: none;
+}
+.mermaid-lb-close {
+  position: fixed;
+  top: 0.8rem;
+  right: 1rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gs-line);
+  border-radius: 0;
+  background: var(--gs-panel);
+  color: var(--gs-ink-2);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}

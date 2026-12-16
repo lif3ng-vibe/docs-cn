@@ -9,12 +9,21 @@
 
 | 批次 | 内容 | 状态 | commit |
 |---|---|---|---|
-| D1 | 读源站（43 页中文 Starlight 站，代码块/表格密度高）+ impeccable Read mode 口径 + 三方向单文件 mockup（首页 hero + 文档页，全部用源站真实中文内容渲染）+ Playwright 全页截图 | ✅ | 7dd4192e |
-| D2 | 回帖三方向 + 内嵌截图，等用户 /reply 选定 A/B/C（needs-input） | ⬜ | — |
-| D3 | 按选定方向建站：`./gstack-site-docs-cn/` Starlight 标准变体，内容复用源站中文 md（不重译），主题层定制 | ⬜ | — |
+| D1 | 读源站（49 页中文 Starlight 站，代码块/表格密度高）+ impeccable Read mode 口径 + 三方向单文件 mockup（首页 hero + 文档页，全部用源站真实中文内容渲染）+ Playwright 全页截图 | ✅ | 7dd4192e |
+| D2 | 回帖三方向 + 内嵌截图；用户回复 `/reply 选 A`（工程操作手册） | ✅ | —（回帖无产物） |
+| D3 | 按方向 A 建站：Starlight 0.42 标准变体；49 页内容**字节级复制**源站（零改动），plugins 原样复用；主题层 = custom.css（token→Starlight CSS 变量）+ `src/overrides/PageTitle.astro`（首页 hero）；Playwright 截图核对（hero/文档页/表格/代码条/移动端）后修正：hero 判定改用 `entry.id`（0.42 无 route.slug）、EC 空帧头隐藏、品牌小注尺寸、`:has` 排除首页双重 opener | ✅ | （本批） |
 | D4 | 阶段 B：本地带 base 构建演练（DOCS_BASE=/docs-cn/gstack-site/） | ⬜ | — |
 | D5 | 阶段 C：五处同步入 hub（sites.json 条目 name 带「设计版」、deploy-pages.yml 构建段、README 三处、gen-index） | ⬜ | — |
 | D6 | merge origin/master（冲突规则照 SKILL 收尾节）→ 最终 push → STATUS=done | ⬜ | — |
+
+## D3 主题层实现备忘（后续迭代参考）
+
+- Starlight 0.42（Polaris 重构）：`overrides` 键已更名 **`components`**；`defaultTheme`/`footer` 配置已删——浅色锁定走 head 内联脚本（localStorage 按 origin 共享，别站暗色偏好会污染，故钉回 light）+ CSS 对明暗两档输出同一套 token；页脚铭牌行走 `main footer::after`。
+- 覆写组件判定首页**不能用 `starlightRoute.slug`**（0.42 无此字段，恒 undefined）；用 `entry.id`（首页被 normalizeIndexSlug 归一为 `''`）。
+- EC 代码块帧头（终端圆点行）在 `figcaption.header`，本站内容所有 title 均为空，整行 `display:none` 即得平纸命令条。
+- 首页正文前三段（引言/角色/byline 已完整进 hero）用 `main:has(.gs-hero) .sl-markdown-content > p:nth-of-type(-n+3)` 隐藏；正文从「接下来读」起。
+- 未分层 custom.css 按 cascade 规则压过 Starlight `@layer` 分层样式（含 `:root[data-theme='light']` 档），`:root` 一处覆盖明暗两档。
+- 首页大黑图 = 内容自带的 hero-loop.gif（暗色终端实录分镜），非主题问题。
 
 ## 设计稿三方向（design-drafts/，截图 1280×800 全页）
 
@@ -29,4 +38,4 @@
 
 ## 下一步
 
-D1 已完成并随本 commit 推送；STATUS=`paused:needs-input`，已在 #17 回帖三方向截图与说明。等用户回复 `/reply 选 A/B/C`（可带修改意见）后，新 run（RESUME=1）按选定方向执行 D3-D6。
+D3 完成（方向 A「工程操作手册」建站，本地根路径构建 50 页全绿，桌面/移动截图核对通过）。接下来执行 D4（带 base 构建演练 `DOCS_BASE=/docs-cn/gstack-site/`）→ D5（五处同步入 hub）→ D6（merge origin/master → 最终 push → STATUS=done）。
