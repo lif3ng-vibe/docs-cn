@@ -50,9 +50,9 @@ function collectRefs(html) {
   const add = (v) => {
     if (!v) return;
     for (const part of v.split(',')) { // srcset 可以逗号分项
-      const u = part.trim().split(/\s+/)[0];
+      const u = part.trim().split(/\s+/)[0].split('?')[0].split('#')[0];
       if (!u || /^(https?:|\/\/|#|mailto:|tel:|data:)/.test(u)) continue;
-      if (!u.startsWith('/') || u.includes('?') || u.includes('#')) continue; // query/锚点变体不单独落盘
+      if (!u.startsWith('/')) continue;
       out.add(u);
     }
   };
@@ -89,30 +89,40 @@ console.log(`pages: ${saved.page} ok`);
 for (const p of ogImgs) refs.add(p);
 for (const p of ['/llms.txt', '/llms-full.txt', '/robots.txt', '/sitemap.xml']) refs.add(p);
 
-// 4. 资源与附属文件（无后缀路径按页面落盘：dir/index.html）
-for (const r of [...refs].sort()) {
-  const last = r.split('/').filter(Boolean).pop() || '';
-  const isPage = !last.includes('.');
-  const rel = isPage ? pageRel(r) : r.replace(/^\/+/, '');
-  try {
-    const b = await fetchBin(BASE + r);
-    await save(rel, b);
-    saved.asset++;
-    if (isPage) for (const q of collectRefs(b.toString('utf8'))) refs.add(q); // 页面级引用并入
-    // CSS 内部引用跟进（本站 CSS 无 url()，防御性支持）
-    if (r.endsWith('.css')) {
-      const css = b.toString('utf8');
-      for (const m of css.matchAll(/url\((['"]?)([^'")]+)\1\)/g)) {
-        const u = m[2];
-        if (u.startsWith('/') && !u.startsWith('//')) {
-          const rb = await fetchBin(BASE + u);
-          await save(u.replace(/^\/+/, ''), rb);
-          saved.asset++;
+// 4. 资源与附属文件：工作清单循环（新发现的引用本轮内继续取，直到收敛）
+const done = new Set();
+let queue = [...refs].sort();
+while (queue.length) {
+  const next = [];
+  for (const r of queue) {
+    if (done.has(r)) continue;
+    done.add(r);
+    const bare = r.split('?')[0];
+    const last = bare.split('/').filter(Boolean).pop() || '';
+    const isPage = !last.includes('.');
+    const rel = isPage ? pageRel(bare) : bare.replace(/^\/+/, '');
+    try {
+      const b = await fetchBin(BASE + r);
+      await save(rel, b);
+      saved.asset++;
+      if (isPage) for (const q of collectRefs(b.toString('utf8'))) if (!done.has(q)) next.push(q);
+      // CSS 内部引用跟进（本站 CSS 无 url()，防御性支持）
+      if (bare.endsWith('.css')) {
+        const css = b.toString('utf8');
+        for (const m of css.matchAll(/url\((['"]?)([^'")]+)\1\)/g)) {
+          const u = m[2];
+          if (u.startsWith('/') && !u.startsWith('//')) {
+            const rb = await fetchBin(BASE + u);
+            await save(u.replace(/^\/+/, ''), rb);
+            saved.asset++;
+          }
         }
       }
-    }
-  } catch (e) { fails.push(`ASSET ${r} ${e.message}`); }
-  await new Promise(r => setTimeout(r, 60));
+    } catch (e) { fails.push(`ASSET ${r} ${e.message}`); }
+    await new Promise(r => setTimeout(r, 60));
+  }
+  queue = [...new Set(next)].sort();
+  if (queue.length) console.log(`  +${queue.length} newly discovered refs`);
 }
 console.log(`assets+aux: ${saved.asset} (skipped existing: ${saved.skip})`);
 if (fails.length) { console.log('FAILS:'); for (const f of fails) console.log(' ', f); process.exit(1); }

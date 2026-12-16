@@ -276,7 +276,7 @@ http_headers = { "x-cm-device-key" = "cmdk_&hellip;" }</code></pre>
 <h2 id="设备密钥">设备密钥</h2>
 <p>登录会给这个终端一个设备密钥。它保存在 <code>~/.context-mode/credentials.json</code>，从不打印。如果你更换 Claude 或 OpenAI 账号，密钥保持不变，你的数据也就留在同一个工作区。请求发往 Anthropic 或 OpenAI 之前，网关会移除这个头。</p>
 
-<h2 id="CLI-承诺什么">CLI 承诺什么</h2>
+<h2 id="cli-承诺什么">CLI 承诺什么</h2>
 <ul>
   <li>写入之前先展示改动，并征求你的同意。</li>
   <li>先把旧文件复制为 <code>&lt;file&gt;.cm-setup-bak-&lt;timestamp&gt;</code>。</li>
@@ -286,30 +286,30 @@ http_headers = { "x-cm-device-key" = "cmdk_&hellip;" }</code></pre>
 
 <h2 id="试一试">试一试</h2>
 <p>接入之后，按顺序给你的智能体下面三条请求。每条展示 Context Mode Gateway 的一个部分：<a href="/docs-cn/context-mode/docs/memory">记忆</a>、<a href="/docs-cn/context-mode/docs/recall">召回</a>与<a href="/docs-cn/context-mode/docs/search">搜索</a>。</p>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">A long job</span><button class="x-copy term-c" type="button" data-copy="Move this project from Jest to Vitest. Convert every test file, fix the config, run the suite after each batch, and tell me what is left." data-install="gw-try-long" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Move this project from Jest to Vitest. Convert every test file, fix the config, run the suite after each batch, and tell me what is left.</pre></figure><p class="try-r">A long job. Memory keeps the plan and the file list across many steps.</p>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Pick up yesterday</span><button class="x-copy term-c" type="button" data-copy="Pick up where we stopped yesterday on the Jest to Vitest move. What is done, what is left, and which test was failing?" data-install="gw-try-resume" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Pick up where we stopped yesterday on the Jest to Vitest move. What is done, what is left, and which test was failing?</pre></figure><p class="try-r">A fresh session. Recall brings back yesterday's work, so you skip the re-explaining.</p>
-<figure class="prompt"><div class="term-h"><span class="prompt-t">Earlier in the week</span><button class="x-copy term-c" type="button" data-copy="Which date library did we choose on Tuesday, and why did we reject the other two?" data-install="gw-try-week" aria-label="Copy the prompt">Copy</button></div><pre class="prompt-b">Which date library did we choose on Tuesday, and why did we reject the other two?</pre></figure><p class="try-r">Search reads your past sessions and answers from them.</p>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">一个长任务</span><button class="x-copy term-c" type="button" data-copy="Move this project from Jest to Vitest. Convert every test file, fix the config, run the suite after each batch, and tell me what is left." data-install="gw-try-long" aria-label="复制提示词">复制</button></div><pre class="prompt-b">Move this project from Jest to Vitest. Convert every test file, fix the config, run the suite after each batch, and tell me what is left.</pre></figure><p class="try-r">一个长任务。记忆把计划和文件清单带到许多步骤之后。</p>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">接着昨天继续</span><button class="x-copy term-c" type="button" data-copy="Pick up where we stopped yesterday on the Jest to Vitest move. What is done, what is left, and which test was failing?" data-install="gw-try-resume" aria-label="复制提示词">复制</button></div><pre class="prompt-b">Pick up where we stopped yesterday on the Jest to Vitest move. What is done, what is left, and which test was failing?</pre></figure><p class="try-r">一条全新的会话。召回把昨天的工作带回来，不用重新解释一遍。</p>
+<figure class="prompt"><div class="term-h"><span class="prompt-t">本周早些时候</span><button class="x-copy term-c" type="button" data-copy="Which date library did we choose on Tuesday, and why did we reject the other two?" data-install="gw-try-week" aria-label="复制提示词">复制</button></div><pre class="prompt-b">Which date library did we choose on Tuesday, and why did we reject the other two?</pre></figure><p class="try-r">搜索读取你过去的会话，从中给出答案。</p>
 
-<h2 id="commands">Commands</h2>
+<h2 id="命令">命令</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <thead><tr><th>命令</th><th>作用</th></tr></thead>
   <tbody>
-    <tr><td class="mono">npx @context-mode/cli</td><td>Sign in and connect agents</td></tr>
-    <tr><td class="mono">login</td><td>Sign in this terminal</td></tr>
-    <tr><td class="mono">setup --agent claude|codex|all</td><td>Write agent config again. Also <code>claude-desktop</code>, <code>codex-desktop</code>, <code>t3code</code>, <code>opencode</code> and <code>pi</code>. <code>--dry-run</code> shows the change, <code>--check</code> only reports.</td></tr>
-    <tr><td class="mono">status</td><td>Who this terminal is signed in as, and each agent's setup</td></tr>
-    <tr><td class="mono">doctor</td><td>Check config, the gateway and the device key</td></tr>
-    <tr><td class="mono">logout</td><td>Sign this terminal out and revoke its device key</td></tr>
-    <tr><td class="mono">disconnect</td><td>Take Context Mode out of each connected app</td></tr>
+    <tr><td class="mono">npx @context-mode/cli</td><td>登录并接入智能体</td></tr>
+    <tr><td class="mono">login</td><td>登录这个终端</td></tr>
+    <tr><td class="mono">setup --agent claude|codex|all</td><td>重新写入智能体配置。也支持 <code>claude-desktop</code>、<code>codex-desktop</code>、<code>t3code</code>、<code>opencode</code> 与 <code>pi</code>。<code>--dry-run</code> 只展示改动，<code>--check</code> 只报告。</td></tr>
+    <tr><td class="mono">status</td><td>这个终端以谁登录，以及每个智能体的配置情况</td></tr>
+    <tr><td class="mono">doctor</td><td>检查配置、网关与设备密钥</td></tr>
+    <tr><td class="mono">logout</td><td>把这个终端登出，并吊销它的设备密钥</td></tr>
+    <tr><td class="mono">disconnect</td><td>从每个已接入的应用里移除 Context Mode</td></tr>
   </tbody>
 </table></div>
-<p>Each command runs as <code>npx @context-mode/cli &lt;command&gt;</code>. It needs Node 20.12 or later. Every option, exit code and file change is in the <a href="/docs-cn/context-mode/docs/cli">CLI reference</a>.</p>
+<p>每条命令都以 <code>npx @context-mode/cli &lt;command&gt;</code> 的形式运行。需要 Node 20.12 或更高版本。每个选项、退出码与文件改动都在 <a href="/docs-cn/context-mode/docs/cli">CLI 参考</a>里。</p>
 
 <div class="next">
-  <a class="btn btn-primary" href="https://console.contextmode.ai">Open the console</a>
-  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs">What it is</a>
+  <a class="btn btn-primary" href="https://console.contextmode.ai">打开控制台</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs">它是什么</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs"><span>Previous</span><b>What it is</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/cli"><span>Next</span><b>CLI</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#apps">Your app</a><a href="#what-it-writes">What it writes</a><a href="#codex">Codex</a><a href="#device-key">The device key</a><a href="#safe">What the CLI promises</a><a href="#try-it">Try it</a><a href="#commands">Commands</a></aside></main>
+<nav class="doc-pager" aria-label="上一篇与下一篇"><a class="doc-pg pv" href="/docs-cn/context-mode/docs"><span>上一篇</span><b>它是什么</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/cli"><span>下一篇</span><b>CLI</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#你的应用">你的应用</a><a href="#它会写入什么">它会写入什么</a><a href="#codex">Codex</a><a href="#设备密钥">设备密钥</a><a href="#cli-承诺什么">CLI 承诺什么</a><a href="#试一试">试一试</a><a href="#命令">命令</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

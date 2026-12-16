@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Context Mode CLI reference</title>
-<meta name="description" content="Every command of npx @context-mode/cli: sign in, set up each app, check it, sign out, and disconnect. What it writes, and how to undo it.">
+<title>Context Mode CLI 参考</title>
+<meta name="description" content="npx @context-mode/cli 的每条命令：登录、配置各应用、检查、登出与断开，写了什么、如何撤销。">
 <link rel="canonical" href="https://contextmode.ai/docs/cli">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/cli.md" title="Context Mode CLI reference (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Context Mode CLI reference">
-<meta property="og:description" content="Every command of npx @context-mode/cli: sign in, set up each app, check it, sign out, and disconnect. What it writes, and how to undo it.">
+<meta property="og:title" content="Context Mode CLI 参考">
+<meta property="og:description" content="npx @context-mode/cli 的每条命令：登录、配置各应用、检查、登出与断开，写了什么、如何撤销。">
 <meta property="og:url" content="https://contextmode.ai/docs/cli">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-cli.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-cli.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · CLI: npx @context-mode/cli">
+<meta property="og:image:alt" content="文档 · CLI：npx @context-mode/cli">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Context Mode CLI reference">
-<meta name="twitter:description" content="Every command of npx @context-mode/cli: sign in, set up each app, check it, sign out, and disconnect. What it writes, and how to undo it.">
+<meta name="twitter:title" content="Context Mode CLI 参考">
+<meta name="twitter:description" content="npx @context-mode/cli 的每条命令：登录、配置各应用、检查、登出与断开，写了什么、如何撤销。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-cli.png">
-<meta name="twitter:image:alt" content="Docs · CLI: npx @context-mode/cli">
+<meta name="twitter:image:alt" content="文档 · CLI：npx @context-mode/cli">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/cli#article","headline":"Context Mode CLI reference","description":"Every command of npx @context-mode/cli: sign in, set up each app, check it, sign out, and disconnect. What it writes, and how to undo it.","url":"https://contextmode.ai/docs/cli","mainEntityOfPage":"https://contextmode.ai/docs/cli","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-cli.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/cli#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"CLI","item":"https://contextmode.ai/docs/cli"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,137 +208,137 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli" aria-current="page">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>CLI</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli" aria-current="page">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">CLI</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/cli.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>CLI: connect your coding agent from your terminal</h1>
-<p class="lede answer">The Context Mode CLI signs your terminal in and points your coding agent at the gateway: Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. Run it with npx, with nothing to install, and remove it again with one command.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">上手</p><a href="/docs-cn/context-mode/docs">它是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli" aria-current="page">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">总览</a><a href="/docs-cn/context-mode/docs/engine">为什么选 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">给智能体的简报</a></nav><article class="doc"><details class="doc-mnav"><summary>CLI</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">上手</p><a href="/docs-cn/context-mode/docs">它是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli" aria-current="page">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">总览</a><a href="/docs-cn/context-mode/docs/engine">为什么选 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">给智能体的简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">CLI</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/cli.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>CLI：从终端接入你的编码智能体</h1>
+<p class="lede answer">Context Mode CLI 为你的终端登录，并把你的编码智能体指向网关：Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi。用 npx 直接运行，无需安装任何东西，再用一条命令即可移除。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">The npm package <code>@context-mode/cli</code>, run as <code>npx @context-mode/cli</code>. Seven commands: connect, login, setup, status, doctor, logout and disconnect.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Anyone who connects a coding agent to Context Mode, or takes it off again.</dd></div>
-  <div><dt class="k">Clients</dt><dd class="v">Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. Each app and the file it writes are in the <a href="/docs-cn/context-mode/docs/quick-start#apps">quick start</a>.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">For the gateway as a whole, see <a href="/docs-cn/context-mode/benchmarks/platforms">Benchmarks</a>.</dd></div>
-  <div><dt class="k">Limits</dt><dd class="v">Needs Node 20.12 or later. It edits only the config files of the apps it knows. To sign in it needs an Anthropic key, a Claude Code login or a Codex login on this machine.</dd></div>
+  <div><dt class="k">它是什么</dt><dd class="v">npm 包 <code>@context-mode/cli</code>，以 <code>npx @context-mode/cli</code> 运行。七条命令：connect、login、setup、status、doctor、logout 与 disconnect。</dd></div>
+  <div><dt class="k">适合谁</dt><dd class="v">要把编码智能体接入 Context Mode，或把它摘下来的人。</dd></div>
+  <div><dt class="k">支持的客户端</dt><dd class="v">Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi。每个应用写入哪个文件，见<a href="/docs-cn/context-mode/docs/quick-start#你的应用">快速开始</a>。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">网关整体的实测数据，见<a href="/docs-cn/context-mode/benchmarks/platforms">基准测试</a>。</dd></div>
+  <div><dt class="k">边界</dt><dd class="v">需要 Node 20.12 或更高版本。它只修改自己认识的应用的配置文件。登录需要这台机器上有 Anthropic 密钥、Claude Code 登录或 Codex 登录。</dd></div>
 </dl>
 </section>
 
-<h2 id="install">Run it</h2>
-<p>You do not need to install anything. npx downloads the current version and runs it:</p>
+<h2 id="运行">运行</h2>
+<p>你不需要安装任何东西。npx 会下载当前版本并运行：</p>
 <pre><code>npx @context-mode/cli</code></pre>
-<p>Version 0.12.0 connects Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. The list of apps, the <code>--agent</code> values, the files each app gets and what disconnect removes follow 0.12.0. 0.12.0 writes the address <code>gateway.contextmode.ai</code>; the old address on this page is the same gateway and keeps working. The other parts of this page describe version 0.5.0. To install each app its makers' way first, see <a href="/docs-cn/context-mode/docs/quick-start#apps">Your app</a>. To see the commands in your terminal, run <code>npx @context-mode/cli --help</code>.</p>
-<p>To keep it installed, install it globally. The command is then <code>context-mode-cli</code>:</p>
+<p>0.12.0 版接入 Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi。应用列表、<code>--agent</code> 取值、每个应用写入的文件以及 disconnect 会移除什么，均以 0.12.0 为准。0.12.0 写入的地址是 <code>gateway.contextmode.ai</code>；本页的旧地址指向同一个网关，继续可用。本页其余部分描述的是 0.5.0 版。想先按各应用官方的方式安装，见<a href="/docs-cn/context-mode/docs/quick-start#你的应用">你的应用</a>。想在终端里看命令列表，运行 <code>npx @context-mode/cli --help</code>。</p>
+<p>想把它留在机器上，就全局安装。此后命令是 <code>context-mode-cli</code>：</p>
 <pre><code>npm i -g @context-mode/cli
 context-mode-cli status</code></pre>
-<p>The old name from version 0.1.0, <code>context-mode-login</code>, still works and runs the same program.</p>
+<p>0.1.0 版的旧名字 <code>context-mode-login</code> 仍然可用，运行的是同一个程序。</p>
 
-<h2 id="commands">Commands</h2>
+<h2 id="命令">命令</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <thead><tr><th>命令</th><th>作用</th></tr></thead>
   <tbody>
-    <tr><td class="mono">npx @context-mode/cli</td><td>Sign in if needed, pick your agents, set them up, check them</td></tr>
-    <tr><td class="mono">login</td><td>Sign this terminal in, in the browser</td></tr>
-    <tr><td class="mono">setup</td><td>Write the gateway settings into each app you pick</td></tr>
-    <tr><td class="mono">status</td><td>Who is signed in, and how each agent is set up</td></tr>
-    <tr><td class="mono">doctor</td><td>Check the gateway, the device key and each agent's config</td></tr>
-    <tr><td class="mono">logout</td><td>Sign this terminal out and revoke its device key</td></tr>
-    <tr><td class="mono">disconnect</td><td>Take Context Mode out of each connected app</td></tr>
+    <tr><td class="mono">npx @context-mode/cli</td><td>按需登录，选择你的智能体，逐个配置并检查</td></tr>
+    <tr><td class="mono">login</td><td>在浏览器里登录这个终端</td></tr>
+    <tr><td class="mono">setup</td><td>把网关设置写入你选定的每个应用</td></tr>
+    <tr><td class="mono">status</td><td>谁在登录，以及每个智能体的配置情况</td></tr>
+    <tr><td class="mono">doctor</td><td>检查网关、设备密钥与每个智能体的配置</td></tr>
+    <tr><td class="mono">logout</td><td>把这个终端登出，并吊销它的设备密钥</td></tr>
+    <tr><td class="mono">disconnect</td><td>从每个已接入的应用里移除 Context Mode</td></tr>
   </tbody>
 </table></div>
-<p>Each one runs as <code>npx @context-mode/cli &lt;command&gt;</code>. Add <code>--help</code> to any of them to print the list.</p>
+<p>每条命令都以 <code>npx @context-mode/cli &lt;command&gt;</code> 的形式运行。在任意一条后面加 <code>--help</code> 即可打印列表。</p>
 
-<h3 id="connect">No command: connect</h3>
-<p>With no command, the CLI does the whole setup in one go:</p>
+<h3 id="不带命令的-connect">不带命令的 connect</h3>
+<p>不带命令时，CLI 一次性完成整套配置：</p>
 <ol>
-  <li>Signs you in, in the browser, when this terminal has no valid device key.</li>
-  <li>Finds the apps on this machine.</li>
-  <li>Asks which of them to connect. The ones it found are already ticked. Without a terminal to ask in, it takes the Claude Code and Codex installs it found.</li>
-  <li>Writes each one's config, with a backup of the old file.</li>
-  <li>Sends one test request per agent through the gateway, prints one line for each, then the console address and <code>Ready</code>.</li>
+  <li>当这个终端没有有效的设备密钥时，在浏览器里帮你登录。</li>
+  <li>找到这台机器上的应用。</li>
+  <li>询问要接入其中哪些。找到的应用已默认勾选。没有终端可供询问时，它采用找到的 Claude Code 与 Codex 安装。</li>
+  <li>写入每个应用的配置，并保留旧文件的备份。</li>
+  <li>给每个智能体经网关发一条测试请求，各打印一行结果，最后打印控制台地址与 <code>Ready</code>。</li>
 </ol>
 <pre><code>npx @context-mode/cli
 npx @context-mode/cli --agent codex</code></pre>
-<p>Options: <code>--agent claude|codex|all</code> picks the agents without asking; <code>all</code> means Claude Code and Codex. <code>--agent claude-desktop</code>, <code>codex-desktop</code>, <code>t3code</code>, <code>opencode</code> or <code>pi</code> picks one of the other apps. <code>--replace-base-url</code> lets it replace a different base URL or Codex provider. <code>--gateway URL</code> uses another gateway.</p>
+<p>选项：<code>--agent claude|codex|all</code> 不再询问，直接选择智能体；<code>all</code> 指 Claude Code 与 Codex。<code>--agent claude-desktop</code>、<code>codex-desktop</code>、<code>t3code</code>、<code>opencode</code> 或 <code>pi</code> 选择其他应用之一。<code>--replace-base-url</code> 允许它替换已有的其他 base URL 或 Codex provider。<code>--gateway URL</code> 使用另一个网关。</p>
 
 <h3 id="login">login</h3>
-<p>Signs this terminal in. It opens a sign-in link in your browser and waits until you finish there. Then it stores this terminal's device key. In a terminal it then offers the same agent picker as connect. Otherwise it prints the next command to run.</p>
-<p>To sign in it uses the login your agent already has: <code>ANTHROPIC_API_KEY</code>, <code>ANTHROPIC_AUTH_TOKEN</code>, <code>CLAUDE_CODE_OAUTH_TOKEN</code>, your Claude Code login, or else your Codex login. It sends that only to the gateway, and never prints it or writes it anywhere.</p>
+<p>为这个终端登录。它会在浏览器里打开一个登录链接，等你完成。然后保存这个终端的设备密钥。在终端里，它会接着给出与 connect 相同的智能体选择器；否则打印下一条要运行的命令。</p>
+<p>登录时它使用你的智能体已有的登录凭据：<code>ANTHROPIC_API_KEY</code>、<code>ANTHROPIC_AUTH_TOKEN</code>、<code>CLAUDE_CODE_OAUTH_TOKEN</code>、你的 Claude Code 登录，否则是你的 Codex 登录。它只把这些发给网关，从不打印，也不写到任何地方。</p>
 <pre><code>npx @context-mode/cli login
 npx @context-mode/cli login --label work-laptop</code></pre>
-<p>Options: <code>--label NAME</code> names this terminal in the console. The default is the host name. <code>--gateway URL</code> uses another gateway.</p>
+<p>选项：<code>--label NAME</code> 在控制台里为这个终端命名，默认用主机名。<code>--gateway URL</code> 使用另一个网关。</p>
 
 <h3 id="setup">setup</h3>
-<p>Writes the gateway settings, and the device key once you are signed in, into the config of each app you pick. It shows the change and asks before it writes. It makes no network call. See <a href="#what-setup-writes">What setup writes</a>.</p>
+<p>把网关设置（登录后还有设备密钥）写入你选定的每个应用的配置。写入前先展示改动并询问。它不发起任何网络请求。见 <a href="#setup-写入了什么">setup 写入了什么</a>。</p>
 <pre><code>npx @context-mode/cli setup --dry-run
 npx @context-mode/cli setup --agent claude --yes
 npx @context-mode/cli setup --check</code></pre>
 <div class="tablewrap"><table>
-  <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+  <thead><tr><th>选项</th><th>作用</th></tr></thead>
   <tbody>
-    <tr><td class="mono">--agent claude|codex|all</td><td>Which agents, with no question. <code>all</code> means Claude Code and Codex. Without it, a terminal shows <a href="#which-apps">a list</a>; otherwise it takes the ones installed here. <code>--client</code> is the old name and still works.</td></tr>
-    <tr><td class="mono">--agent claude-desktop</td><td>Claude Desktop. It switches the app to third-party (gateway) mode. Quit it with Cmd+Q and open it again.</td></tr>
-    <tr><td class="mono">--agent codex-desktop</td><td>Codex Desktop, the ChatGPT app. It reads the Codex CLI's <code>~/.codex/config.toml</code>, so this writes that file once.</td></tr>
-    <tr><td class="mono">--agent t3code</td><td>T3 Code. It runs Claude Code and Codex, so this writes both their files once each.</td></tr>
-    <tr><td class="mono">--agent opencode</td><td>OpenCode: its Anthropic provider in its own <code>opencode.json</code>. Needs your own Anthropic API key.</td></tr>
-    <tr><td class="mono">--agent pi</td><td>Pi: its Anthropic and OpenAI providers in its own <code>models.json</code>. Needs your own API key.</td></tr>
-    <tr><td class="mono">--yes, -y</td><td>Write without asking. It still never replaces a different base URL or provider.</td></tr>
-    <tr><td class="mono">--dry-run</td><td>Show the change and write nothing.</td></tr>
-    <tr><td class="mono">--check</td><td>Write nothing. Exit 0 when every chosen agent is set up, 2 when one is not.</td></tr>
-    <tr><td class="mono">--replace-base-url</td><td>Replace a different <code>ANTHROPIC_BASE_URL</code> or Codex provider.</td></tr>
-    <tr><td class="mono">--gateway URL</td><td>Use another gateway.</td></tr>
+    <tr><td class="mono">--agent claude|codex|all</td><td>不经询问直接选择智能体。<code>all</code> 指 Claude Code 与 Codex。不指定时，在终端里会显示<a href="#哪些应用">一份列表</a>；否则采用这台机器上已安装的应用。<code>--client</code> 是旧名字，仍然可用。</td></tr>
+    <tr><td class="mono">--agent claude-desktop</td><td>Claude Desktop。它会把应用切换到第三方（网关）模式。用 Cmd+Q 彻底退出再重新打开。</td></tr>
+    <tr><td class="mono">--agent codex-desktop</td><td>Codex Desktop，即 ChatGPT 应用。它读取 Codex CLI 的 <code>~/.codex/config.toml</code>，所以这里只写这一个文件。</td></tr>
+    <tr><td class="mono">--agent t3code</td><td>T3 Code。它运行的是 Claude Code 与 Codex，所以这里把两个文件各写一次。</td></tr>
+    <tr><td class="mono">--agent opencode</td><td>OpenCode：在它自己的 <code>opencode.json</code> 里写入 Anthropic provider。需要你自己的 Anthropic API 密钥。</td></tr>
+    <tr><td class="mono">--agent pi</td><td>Pi：在它自己的 <code>models.json</code> 里写入 Anthropic 与 OpenAI provider。需要你自己的 API 密钥。</td></tr>
+    <tr><td class="mono">--yes, -y</td><td>不再询问直接写入。它仍然绝不替换已有的其他 base URL 或 provider。</td></tr>
+    <tr><td class="mono">--dry-run</td><td>只展示改动，什么都不写。</td></tr>
+    <tr><td class="mono">--check</td><td>什么都不写。所有选定的智能体都已配置时退出码为 0，否则为 2。</td></tr>
+    <tr><td class="mono">--replace-base-url</td><td>替换已有的其他 <code>ANTHROPIC_BASE_URL</code> 或 Codex provider。</td></tr>
+    <tr><td class="mono">--gateway URL</td><td>使用另一个网关。</td></tr>
   </tbody>
 </table></div>
-<p>Exit codes: 0 done or nothing to do, 1 refused or a file could not be written, 2 <code>--check</code> found an agent not set up, 3 a conflict was not confirmed. With several apps, the most serious code wins.</p>
+<p>退出码：0 表示完成或无事可做，1 表示被拒绝或文件无法写入，2 表示 <code>--check</code> 发现某个智能体尚未配置，3 表示冲突未经确认。涉及多个应用时，取最严重的那个码。</p>
 
-<h3 id="which-apps">Which apps</h3>
-<p>In a terminal, with no <code>--agent</code> and no <code>--yes</code>, setup shows one list: Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. Each app is marked found or not found, and the found ones are ticked. Space ticks or clears an app, Enter confirms, and Ctrl+C stops with nothing written. Your pick is your yes: there is no second question, except for a conflict with another proxy.</p>
-<p>Without a terminal, for example in CI or a pipe, or with <code>--agent</code> or <code>--yes</code>, nothing asks. Setup then takes the Claude Code and Codex installs it finds, so a script never switches Claude Desktop into gateway mode by itself. <code>--agent all</code> connects Claude Code and Codex only. Pick Claude Desktop, Codex Desktop, T3 Code, OpenCode or Pi in the list, or name it with <code>--agent</code>. disconnect asks the same way, and lists only the apps that are connected.</p>
+<h3 id="哪些应用">哪些应用</h3>
+<p>在终端里，既无 <code>--agent</code> 也无 <code>--yes</code> 时，setup 会显示一份列表：Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi。每个应用都标出找到与否，找到的默认勾选。空格键勾选或取消一个应用，回车确认，Ctrl+C 中止且什么都不写。你的选择就是你的确认：不会有第二次询问，除非与另一个代理冲突。</p>
+<p>没有终端时（例如在 CI 或管道里），或者带 <code>--agent</code> 或 <code>--yes</code> 时，不会有任何询问。setup 随后采用它找到的 Claude Code 与 Codex 安装，所以脚本绝不会自行把 Claude Desktop 切进网关模式。<code>--agent all</code> 只接入 Claude Code 与 Codex。Claude Desktop、Codex Desktop、T3 Code、OpenCode 或 Pi 在列表里选，或用 <code>--agent</code> 指定。disconnect 以同样的方式询问，只列出已接入的应用。</p>
 
 <h3 id="status">status</h3>
-<p>Prints the gateway and console addresses, who this terminal is signed in as, the workspace and this device, then one line per agent. It exits 0 when you are signed in and 2 when you are not.</p>
+<p>打印网关与控制台地址、这个终端的登录身份、工作区与这台设备，然后每个智能体一行。已登录时退出码为 0，未登录为 2。</p>
 <pre><code>npx @context-mode/cli status
 npx @context-mode/cli status --json</code></pre>
-<p>Options: <code>--json</code> prints the same facts as JSON for scripts. <code>--gateway URL</code> uses another gateway.</p>
+<p>选项：<code>--json</code> 把同样的信息以 JSON 打印，供脚本使用。<code>--gateway URL</code> 使用另一个网关。</p>
 
 <h3 id="doctor">doctor</h3>
-<p>Checks, one line each: that the gateway answers, that the device key is valid, and that each installed agent is set up. When a check fails, the line names the command that fixes it. It exits 0 when all is well and 1 when something needs a fix.</p>
+<p>逐项检查，各占一行：网关是否有响应、设备密钥是否有效、每个已安装的智能体是否配置好。某项检查失败时，那一行会给出修复它的命令。一切正常时退出码为 0，需要修东西时为 1。</p>
 <pre><code>npx @context-mode/cli doctor</code></pre>
-<p>Options: <code>--gateway URL</code> uses another gateway.</p>
+<p>选项：<code>--gateway URL</code> 使用另一个网关。</p>
 
 <h3 id="logout">logout</h3>
-<p>Tells the gateway to revoke this terminal's device key, then deletes the key here. The key is deleted here even when the gateway cannot be reached. Your agents keep their config; run <a href="#disconnect">disconnect</a> to remove that too.</p>
+<p>让网关吊销这个终端的设备密钥，然后删除本机保存的密钥。即使连不上网关，本机的密钥也会被删除。你的智能体保留其配置；再运行 <a href="#disconnect">disconnect</a> 可把配置也移除。</p>
 <pre><code>npx @context-mode/cli logout
 npx @context-mode/cli logout --all</code></pre>
-<p>Options: <code>--all</code> signs out of every gateway stored on this machine. <code>--json</code> prints the answer as JSON. <code>--gateway URL</code> uses another gateway.</p>
+<p>选项：<code>--all</code> 登出这台机器上保存的所有网关。<code>--json</code> 把结果以 JSON 打印。<code>--gateway URL</code> 使用另一个网关。</p>
 
 <h3 id="disconnect">disconnect</h3>
-<p>Takes Context Mode out of each connected app, so it talks to Anthropic or OpenAI directly again. It removes only what setup wrote. Everything else in the files stays. It lists what it will remove and asks first. See <a href="#disconnect-removes">What disconnect removes</a>.</p>
+<p>从每个已接入的应用里移除 Context Mode，让它重新直连 Anthropic 或 OpenAI。它只移除 setup 写入的内容，文件里的其他一切保持原样。它会先列出要移除的内容并征求同意。见 <a href="#disconnect-会移除什么">disconnect 会移除什么</a>。</p>
 <pre><code>npx @context-mode/cli disconnect --dry-run
 npx @context-mode/cli disconnect
 npx @context-mode/cli disconnect --agent codex --yes --reason "trying it later"</code></pre>
 <div class="tablewrap"><table>
-  <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+  <thead><tr><th>选项</th><th>作用</th></tr></thead>
   <tbody>
-    <tr><td class="mono">--agent claude|codex|all</td><td>Which agents. Also <code>claude-desktop</code>, <code>codex-desktop</code>, <code>t3code</code>, <code>opencode</code> and <code>pi</code>. Without it, a terminal asks, and lists only the connected apps.</td></tr>
-    <tr><td class="mono">--dry-run</td><td>List what it would remove and write nothing.</td></tr>
-    <tr><td class="mono">--yes, -y</td><td>Remove without asking.</td></tr>
-    <tr><td class="mono">--reason TEXT</td><td>Tell us why you leave. Optional.</td></tr>
-    <tr><td class="mono">--gateway URL</td><td>Also treat this gateway's address as ours when removing.</td></tr>
+    <tr><td class="mono">--agent claude|codex|all</td><td>选择智能体。也支持 <code>claude-desktop</code>、<code>codex-desktop</code>、<code>t3code</code>、<code>opencode</code> 与 <code>pi</code>。不指定时，在终端里会询问，只列出已接入的应用。</td></tr>
+    <tr><td class="mono">--dry-run</td><td>列出将移除的内容，什么都不写。</td></tr>
+    <tr><td class="mono">--yes, -y</td><td>不再询问直接移除。</td></tr>
+    <tr><td class="mono">--reason TEXT</td><td>告诉我们你离开的原因。可选。</td></tr>
+    <tr><td class="mono">--gateway URL</td><td>移除时，也把这个网关地址当作我们的来对待。</td></tr>
   </tbody>
 </table></div>
-<p>It exits 0 when it removed everything or there was nothing to remove, and 1 when you said no or a file could not be changed.</p>
+<p>全部移除或本来就没有可移除的内容时，退出码为 0；你拒绝或文件无法修改时为 1。</p>
 
-<h2 id="what-setup-writes">What setup writes</h2>
-<p><strong>Claude Code</strong>, in <code>~/.claude/settings.json</code> (or <code>$CLAUDE_CONFIG_DIR/settings.json</code>), under <code>env</code>:</p>
+<h2 id="setup-写入了什么">setup 写入了什么</h2>
+<p><strong>Claude Code</strong>，写入 <code>~/.claude/settings.json</code>（或 <code>$CLAUDE_CONFIG_DIR/settings.json</code>）的 <code>env</code> 之下：</p>
 <pre><code>"ANTHROPIC_BASE_URL": "https://gateway.context-mode.com",
 "ANTHROPIC_CUSTOM_HEADERS": "x-cm-device-key: cmdk_&hellip;",
 "ENABLE_TOOL_SEARCH": "true"</code></pre>
 <ul>
-  <li><code>ANTHROPIC_BASE_URL</code> sends Claude Code's requests through the gateway.</li>
-  <li><code>ANTHROPIC_CUSTOM_HEADERS</code> gets one line with the device key. Header lines you already have stay.</li>
-  <li><code>ENABLE_TOOL_SEARCH</code>: Claude Code turns tool search off for any base URL that is not Anthropic's, and then sends every tool in full on every call. This turns it back on. If you set it to something else yourself, setup asks before it changes it.</li>
+  <li><code>ANTHROPIC_BASE_URL</code> 让 Claude Code 的请求经过网关。</li>
+  <li><code>ANTHROPIC_CUSTOM_HEADERS</code> 里加一行设备密钥。你已有的其他头字段行保持不变。</li>
+  <li><code>ENABLE_TOOL_SEARCH</code>：对任何不是 Anthropic 的 base URL，Claude Code 会关闭工具搜索，并在每次调用里完整发送所有工具。这一项会把它重新打开。如果你自己把它设成了别的值，setup 修改前会先询问。</li>
 </ul>
-<p>Only these keys change. Line endings, indentation and the rest of the file stay as they were. Restart Claude Code afterwards.</p>
-<p><strong>Codex</strong>, in <code>~/.codex/config.toml</code> (or <code>$CODEX_HOME/config.toml</code>):</p>
+<p>只有这几个键会变。换行符、缩进与文件其余部分保持原样。之后请重启 Claude Code。</p>
+<p><strong>Codex</strong>，写入 <code>~/.codex/config.toml</code>（或 <code>$CODEX_HOME/config.toml</code>）：</p>
 <pre><code>model_provider = "context-mode"
 
 [model_providers.context-mode]
@@ -348,26 +348,26 @@ wire_api = "responses"
 requires_openai_auth = true
 http_headers = { "x-cm-device-key" = "cmdk_&hellip;" }</code></pre>
 <ul>
-  <li><code>model_provider</code> picks the provider below. Codex's default, <code>openai</code>, is switched without asking. Any other provider is yours, and setup asks first.</li>
-  <li><code>requires_openai_auth = true</code> is needed: without it Codex sends no login to a custom provider. A ChatGPT login and an API key login both work.</li>
-  <li>Codex sends only its own login. An <code>OPENAI_API_KEY</code> that is only exported in your shell is not sent, so setup tells you to run <code>printenv OPENAI_API_KEY | codex login --with-api-key</code>.</li>
+  <li><code>model_provider</code> 选定下方的 provider。Codex 的默认值 <code>openai</code> 会被直接切换。其他任何 provider 都是你自己的，setup 会先询问。</li>
+  <li><code>requires_openai_auth = true</code> 是必需的：没有它，Codex 不会向自定义 provider 发送登录凭据。ChatGPT 登录与 API 密钥登录都可以。</li>
+  <li>Codex 只发送它自己的登录。只在 shell 里 export 的 <code>OPENAI_API_KEY</code> 不会被发送，所以 setup 会让你运行 <code>printenv OPENAI_API_KEY | codex login --with-api-key</code>。</li>
 </ul>
-<p>Comments, spacing and every other table stay as they were. Start a new Codex session afterwards.</p>
-<p><strong>Codex Desktop</strong> reads the same <code>~/.codex/config.toml</code>, so Codex and Codex Desktop share one write. Quit the app fully (Cmd+Q) and open it again.</p>
-<p><strong>Claude Desktop</strong> keeps this setting in the app, under Developer → Configure Third-Party Inference…. You can do it there yourself: Help → Troubleshooting → Enable Developer Mode, then Developer → Configure Third-Party Inference… → Connection → Apply Changes (<a href="https://claude.com/docs/third-party/claude-desktop/in-app-configuration" rel="noopener">Claude Desktop in-app configuration</a>). <code>setup --agent claude-desktop</code> writes the same entry, named <code>contextmode</code>, and switches the app to third-party mode. On a Mac it reuses the Claude Code login on that Mac, so no API key is written; on other systems, or without that login, pass <code>--api-key</code> with an Anthropic API key. Open that window to check or change the entry. Quit the app fully (Cmd+Q) and open it again.</p>
-<p><strong>T3 Code</strong> runs the Claude Code and Codex you already have, with their own logins. <code>setup --agent t3code</code> writes the Claude Code file and the Codex file above, once each. In T3 Code, open Settings → Providers, keep <code>CODEX_HOME</code> at <code>~/.codex</code>, and leave Shadow home path empty, so it reads the file setup writes. Quit T3 Code fully and open it again.</p>
-<p><strong>OpenCode</strong>, in <code>~/.config/opencode/opencode.json</code> (or under <code>$XDG_CONFIG_HOME/opencode</code>; an <code>opencode.jsonc</code> you already have is edited in place, with its comments):</p>
+<p>注释、空格与所有其他表保持原样。之后请开一条新的 Codex 会话。</p>
+<p><strong>Codex Desktop</strong> 读取同一个 <code>~/.codex/config.toml</code>，所以 Codex 与 Codex Desktop 共享这一次写入。彻底退出应用（Cmd+Q）再重新打开。</p>
+<p><strong>Claude Desktop</strong> 把这项设置保存在应用内，位于 Developer → Configure Third-Party Inference… 之下。你也可以自己在那里设置：Help → Troubleshooting → Enable Developer Mode，然后 Developer → Configure Third-Party Inference… → Connection → Apply Changes（<a href="https://claude.com/docs/third-party/claude-desktop/in-app-configuration" rel="noopener">Claude Desktop 应用内配置</a>）。<code>setup --agent claude-desktop</code> 写入同一个条目，名为 <code>contextmode</code>，并把应用切换到第三方模式。在 Mac 上它会复用那台 Mac 的 Claude Code 登录，因此不写入 API 密钥；在其他系统上，或者没有该登录时，传入 <code>--api-key</code> 和一个 Anthropic API 密钥。打开那个窗口即可查看或修改条目。彻底退出应用（Cmd+Q）再重新打开。</p>
+<p><strong>T3 Code</strong> 运行的是你已有的 Claude Code 与 Codex，沿用它们各自的登录。<code>setup --agent t3code</code> 把上面 Claude Code 的文件与 Codex 的文件各写一次。在 T3 Code 里，打开 Settings → Providers，把 <code>CODEX_HOME</code> 保持为 <code>~/.codex</code>，Shadow home path 留空，这样它才会读到 setup 写入的文件。彻底退出 T3 Code 再重新打开。</p>
+<p><strong>OpenCode</strong>，写入 <code>~/.config/opencode/opencode.json</code>（或在 <code>$XDG_CONFIG_HOME/opencode</code> 之下；已有的 <code>opencode.jsonc</code> 会被原地编辑，保留其注释）：</p>
 <pre><code>{ "provider": { "anthropic": { "options": {
   "baseURL": "https://gateway.context-mode.com/v1",
   "headers": { "x-cm-device-key": "cmdk_&hellip;" }
 } } } }</code></pre>
 <ul>
-  <li>No API key is written. OpenCode sends your own Anthropic key, stored with <code>opencode auth login</code> or set as <code>ANTHROPIC_API_KEY</code>, and the gateway passes it on unchanged.</li>
-  <li>OpenCode has no Claude sign-in since version 1.3.0, so a Claude subscription does not work here.</li>
-  <li>The OpenAI provider, and a ChatGPT login, stay as they were. So does every other key in the file.</li>
+  <li>不写入任何 API 密钥。OpenCode 发送你自己的 Anthropic 密钥——用 <code>opencode auth login</code> 保存，或设为 <code>ANTHROPIC_API_KEY</code>——网关原样转发。</li>
+  <li>OpenCode 自 1.3.0 起没有 Claude 登录，所以 Claude 订阅在这里用不了。</li>
+  <li>OpenAI provider 与 ChatGPT 登录保持原样，文件里其他每个键也是。</li>
 </ul>
-<p>Quit OpenCode and run it again.</p>
-<p><strong>Pi</strong>, in <code>~/.pi/agent/models.json</code> (or <code>$PI_CODING_AGENT_DIR/models.json</code>; comments are kept):</p>
+<p>退出 OpenCode 再重新运行。</p>
+<p><strong>Pi</strong>，写入 <code>~/.pi/agent/models.json</code>（或 <code>$PI_CODING_AGENT_DIR/models.json</code>；注释保留）：</p>
 <pre><code>{ "providers": {
   "anthropic": { "baseUrl": "https://gateway.context-mode.com",
                  "headers": { "x-cm-device-key": "cmdk_&hellip;", "x-cm-client": "pi" },
@@ -376,54 +376,54 @@ http_headers = { "x-cm-device-key" = "cmdk_&hellip;" }</code></pre>
                  "headers": { "x-cm-device-key": "cmdk_&hellip;", "x-cm-client": "pi" } }
 } }</code></pre>
 <ul>
-  <li>The Anthropic base URL has no <code>/v1</code>, because Pi adds it.</li>
-  <li>No API key is written. Pi sends your own Anthropic or OpenAI key, stored with Pi's <code>/login</code> or set as <code>ANTHROPIC_API_KEY</code> or <code>OPENAI_API_KEY</code>. <code>auth.json</code> and <code>settings.json</code> stay as they were.</li>
-  <li>A Claude subscription is not routed: Anthropic does not allow its token in another product. If Pi's Anthropic login is such a token, setup leaves Pi's Anthropic provider alone, says so, and sets only OpenAI. Pi's ChatGPT login is not touched.</li>
+  <li>Anthropic 的 base URL 不带 <code>/v1</code>，因为 Pi 会自己加上。</li>
+  <li>不写入任何 API 密钥。Pi 发送你自己的 Anthropic 或 OpenAI 密钥——用 Pi 的 <code>/login</code> 保存，或设为 <code>ANTHROPIC_API_KEY</code> 或 <code>OPENAI_API_KEY</code>。<code>auth.json</code> 与 <code>settings.json</code> 保持原样。</li>
+  <li>Claude 订阅不会被路由：Anthropic 不允许它的 token 出现在另一个产品里。如果 Pi 的 Anthropic 登录属于这类 token，setup 会不动 Pi 的 Anthropic provider，说明这一点，并只设置 OpenAI。Pi 的 ChatGPT 登录不受影响。</li>
 </ul>
-<p>Quit Pi and run it again.</p>
+<p>退出 Pi 再重新运行。</p>
 
-<h3 id="promises">What setup and disconnect promise</h3>
+<h3 id="setup-与-disconnect-承诺什么">setup 与 disconnect 承诺什么</h3>
 <ul>
-  <li>A file that does not parse is left alone, and nothing is written.</li>
-  <li>They show the change and ask before writing. They never print a login or a key.</li>
-  <li>They copy the old file to <code>&lt;file&gt;.cm-setup-bak-&lt;timestamp&gt;</code> next to it, then write the new one in one step.</li>
-  <li>If the file changes while the question is open, nothing is written. Run the command again.</li>
-  <li>A read-only file is refused. A symlinked file stays a link.</li>
-  <li>Running setup again with nothing to change writes nothing.</li>
+  <li>无法解析的文件保持原样，什么都不写。</li>
+  <li>写入前先展示改动并询问。它们从不打印任何登录凭据或密钥。</li>
+  <li>先把旧文件复制为旁边的 <code>&lt;file&gt;.cm-setup-bak-&lt;timestamp&gt;</code>，再一步写入新文件。</li>
+  <li>如果询问期间文件发生了变化，什么都不写。请重新运行命令。</li>
+  <li>只读文件会被拒绝。符号链接的文件仍是链接。</li>
+  <li>没有要改的东西时再跑一遍 setup，它什么也不写。</li>
 </ul>
 
-<h2 id="disconnect-removes">What disconnect removes</h2>
-<p>Claude Code, in the <code>env</code> block:</p>
+<h2 id="disconnect-会移除什么">disconnect 会移除什么</h2>
+<p>Claude Code，<code>env</code> 块里：</p>
 <ul>
-  <li><code>ANTHROPIC_BASE_URL</code>, only when it points at a Context Mode gateway. Another proxy's address is yours and stays.</li>
-  <li><code>ENABLE_TOOL_SEARCH</code>, only when it is <code>"true"</code> and the base URL above was ours.</li>
-  <li>The <code>x-cm-device-key</code> line of <code>ANTHROPIC_CUSTOM_HEADERS</code>. Your other header lines stay.</li>
-  <li>The <code>env</code> block itself only when nothing else is left in it.</li>
+  <li><code>ANTHROPIC_BASE_URL</code>，仅当它指向 Context Mode 网关时。其他代理的地址是你自己的，保持不变。</li>
+  <li><code>ENABLE_TOOL_SEARCH</code>，仅当它是 <code>"true"</code> 且上面的 base URL 是我们的。</li>
+  <li><code>ANTHROPIC_CUSTOM_HEADERS</code> 里的 <code>x-cm-device-key</code> 行。你其他的头字段行保持不变。</li>
+  <li><code>env</code> 块本身，仅当里面不再有其他内容时。</li>
 </ul>
-<p>Codex and Codex Desktop: <code>model_provider = "context-mode"</code>, only when it names our provider, and the <code>[model_providers.context-mode]</code> table. The two apps share this file, so it goes from both.</p>
-<p>Claude Desktop: the <code>contextmode</code> entry goes, the entry you used before is applied again, and the app goes back to its own sign-in.</p>
-<p>T3 Code: the Claude Code entry and the Codex entry above.</p>
-<p>OpenCode and Pi: the file goes back to how it was before setup, so their providers talk to their own address again.</p>
-<p>Before it writes, it sends one short message to the gateway so we know you left, with your <code>--reason</code> if you gave one. It does not wait long, and it works offline too. Restart Claude Code, or start a new Codex session, to use the plain agents. Quit a desktop app, OpenCode or Pi fully and open it again.</p>
-<p>To go back to the exact file you had before, copy a <code>.cm-setup-bak-</code> backup over it. disconnect does not delete the stored device key; run <a href="#logout">logout</a> for that. If your shell profile also exports <code>ANTHROPIC_BASE_URL</code> for the gateway, disconnect tells you to remove it there.</p>
+<p>Codex 与 Codex Desktop：<code>model_provider = "context-mode"</code>（仅当它指向我们的 provider），以及 <code>[model_providers.context-mode]</code> 表。两个应用共用这个文件，所以两边都会移除。</p>
+<p>Claude Desktop：<code>contextmode</code> 条目被移除，你之前用的条目重新生效，应用回到它自己的登录。</p>
+<p>T3 Code：上面 Claude Code 的条目与 Codex 的条目。</p>
+<p>OpenCode 与 Pi：文件回到 setup 之前的样子，它们的 provider 重新指向各自的地址。</p>
+<p>写入之前，它会给网关发一条简短的消息，让我们知道你离开了；如果你给了 <code>--reason</code>，会一并带上。它不会等很久，离线也能工作。要使用原始的智能体，请重启 Claude Code，或开一条新的 Codex 会话。桌面应用、OpenCode 或 Pi 要彻底退出再重新打开。</p>
+<p>想恢复到修改前的原文件，把 <code>.cm-setup-bak-</code> 备份复制回去即可。disconnect 不删除保存的设备密钥；那要运行 <a href="#logout">logout</a>。如果你的 shell 配置文件也为网关 export 了 <code>ANTHROPIC_BASE_URL</code>，disconnect 会让你在那里移除它。</p>
 
-<h2 id="step-report">The step report</h2>
-<p>Since version 0.5.0, each run sends one short report to the gateway at its end, so we can see where setup fails and fix it. It holds the CLI version, the command, your OS, CPU type, Node version and shell name, and for each step its outcome and a short reason code, such as <code>setup fail other_base_url</code>. It never holds a path, a file's contents, a prompt, a name, an e-mail address or a key.</p>
-<p>It carries two random ids: one for the run, and one kept in <code>~/.context-mode/install-id</code>, so a run that stopped before sign-in can be matched to the same machine's next run. The CLI waits at most 1.5 seconds for it and ignores every error. Turn it off with <code>CONTEXT_MODE_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code>.</p>
-<p>After setup, the CLI tells you what to do next: restart your agent, ask it anything, and check that the request shows in the console. If its own check of an agent fails, it says so and points at <a href="#doctor">doctor</a>.</p>
+<h2 id="步骤报告">步骤报告</h2>
+<p>自 0.5.0 版起，每次运行结束时都会向网关发送一份简短报告，让我们看到 setup 在哪里失败并加以修复。它包含 CLI 版本、命令、你的操作系统、CPU 类型、Node 版本与 shell 名称，以及每个步骤的结果和一个简短的原因码，例如 <code>setup fail other_base_url</code>。它绝不包含路径、文件内容、提示词、姓名、电子邮箱地址或密钥。</p>
+<p>它带两个随机 id：一个属于这次运行，另一个保存在 <code>~/.context-mode/install-id</code>，这样一次在登录前中断的运行可以与同一台机器的下一次运行对上。CLI 最多等它 1.5 秒，并忽略一切错误。用 <code>CONTEXT_MODE_TELEMETRY=0</code> 或 <code>DO_NOT_TRACK=1</code> 可以关掉它。</p>
+<p>setup 之后，CLI 会告诉你接下来做什么：重启你的智能体，随便问它点什么，然后确认请求出现在控制台里。如果它自己对某个智能体的检查失败，它会说明，并指向 <a href="#doctor">doctor</a>。</p>
 
-<h2 id="device-key">The device key</h2>
-<p>Sign-in gives this terminal a device key that starts with <code>cmdk_</code>. It is stored in <code>~/.context-mode/credentials.json</code>, readable only by you, one per gateway, and it is never printed. Each connected app sends it in the <code>x-cm-device-key</code> header. The gateway knows this terminal by that key, so if you switch Claude or OpenAI accounts, your data stays in one workspace. The gateway removes the header before a request goes to Anthropic or OpenAI.</p>
+<h2 id="设备密钥">设备密钥</h2>
+<p>登录会给这个终端一个以 <code>cmdk_</code> 开头的设备密钥。它保存在 <code>~/.context-mode/credentials.json</code>，只有你可读，每个网关一个，从不打印。每个已接入的应用都在 <code>x-cm-device-key</code> 头里发送它。网关凭这个密钥辨认这个终端，所以如果你更换 Claude 或 OpenAI 账号，你的数据仍留在同一个工作区。请求发往 Anthropic 或 OpenAI 之前，网关会移除这个头。</p>
 
-<h2 id="gateway">Gateway and console addresses</h2>
-<p>Your agents talk to the gateway, <code>https://gateway.context-mode.com</code>. You open the console, <a href="https://console.contextmode.ai">console.contextmode.ai</a>, to sign in and see your workspace.</p>
-<p>Every command picks the gateway in this order: <code>--gateway URL</code>, then <code>$CONTEXT_MODE_GATEWAY</code>, then the hosted gateway. It ignores <code>$ANTHROPIC_BASE_URL</code> in your shell on purpose, so an address set somewhere else is never copied into a config file. A self-hosted gateway serves its own console at the same address.</p>
+<h2 id="网关与控制台地址">网关与控制台地址</h2>
+<p>你的智能体与网关通信，地址是 <code>https://gateway.context-mode.com</code>。你打开控制台 <a href="https://console.contextmode.ai">console.contextmode.ai</a> 来登录并查看你的工作区。</p>
+<p>每条命令按这个顺序选定网关：<code>--gateway URL</code>，其次 <code>$CONTEXT_MODE_GATEWAY</code>，最后是托管网关。它有意忽略 shell 里的 <code>$ANTHROPIC_BASE_URL</code>，这样在别处设置的地址绝不会进配置文件。自托管网关会在同一地址上提供自己的控制台。</p>
 
 <div class="next">
-  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">Quick start</a>
-  <a class="btn btn-ghost" href="https://console.contextmode.ai">Open the console</a>
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">快速开始</a>
+  <a class="btn btn-ghost" href="https://console.contextmode.ai">打开控制台</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/quick-start"><span>Previous</span><b>Quick start</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/ci"><span>Next</span><b>Headless CI</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#install">Run it</a><a href="#commands">Commands</a><a href="#what-setup-writes">What setup writes</a><a href="#disconnect-removes">What disconnect removes</a><a href="#step-report">The step report</a><a href="#device-key">The device key</a><a href="#gateway">Gateway and console addresses</a></aside></main>
+<nav class="doc-pager" aria-label="上一篇与下一篇"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/quick-start"><span>上一篇</span><b>快速开始</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/ci"><span>下一篇</span><b>无头 CI</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#运行">运行</a><a href="#命令">命令</a><a href="#setup-写入了什么">setup 写入了什么</a><a href="#disconnect-会移除什么">disconnect 会移除什么</a><a href="#步骤报告">步骤报告</a><a href="#设备密钥">设备密钥</a><a href="#网关与控制台地址">网关与控制台地址</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

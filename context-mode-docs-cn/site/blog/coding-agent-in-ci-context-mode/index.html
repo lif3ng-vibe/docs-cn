@@ -268,7 +268,7 @@ ANTHROPIC_CUSTOM_HEADERS: |
   x-cm-ci-ref: pr-${{ github.event.pull_request.number }}
   x-cm-ci-run: ${{ github.run_id }}
 ENABLE_TOOL_SEARCH: "true"</code></pre></div>
-<p>The gateway removes every <code>x-cm-*</code> header before it forwards, so none of them reaches the model provider. The full job file is in <a href="https://github.com/contextmode/ci-agent-bench/generate" data-install="blog-ci-workflow">the lab</a>. Codex, OpenCode and Pi use the same gateway, each with its own install: <a href="/docs-cn/context-mode/docs/ci#agents">their lines</a>.</p>
+<p>The gateway removes every <code>x-cm-*</code> header before it forwards, so none of them reaches the model provider. The full job file is in <a href="https://github.com/contextmode/ci-agent-bench/generate" data-install="blog-ci-workflow">the lab</a>. Codex, OpenCode and Pi use the same gateway, each with its own install: <a href="/docs-cn/context-mode/docs/ci#你的智能体各自的安装方式">their lines</a>.</p>
 
 <h2 id="scope">What a CI run gets, and what it does not</h2>
 <p>A CI run gets the savings on large tool output, and a scope per repo and pull request. It does not get your personal memory, your writing style, your Skills and Instructions, or the status line in the review. CI runs stay apart from your own sessions.</p>

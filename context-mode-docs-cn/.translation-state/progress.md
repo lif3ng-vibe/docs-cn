@@ -19,7 +19,7 @@
 |---|---|---|---|---|
 | B0 | 基建 + 抓站 + 前缀改写 + 模板层回填 | 136 | ✅ | （本提交；实际页数 136 = sitemap 122 + evidence/benchmarks 附属页 14） |
 | B1 | 首页 + 产品页（/, context-saving, code-mode, protect, memory, recall, instructions, active-context, skills, search, engine, session-resume, try, pricing） | 14 | ✅ | （下批回填） |
-| B2 | docs 顶层（docs, quick-start, cli, ci, plans-and-limits, how-saving-works, protect, memory, recall, skills, search, session-resume, active-context, instructions, benchmarks, landscape, prompt-caching） | 17 | ⬜ | — |
+| B2 | docs 顶层（docs, quick-start, cli, ci, plans-and-limits, how-saving-works, protect, memory, recall, skills, search, session-resume, active-context, instructions, benchmarks, landscape, prompt-caching） | 17 | 🔄 7/17（docs, quick-start, cli, ci, plans-and-limits, how-saving-works, benchmarks, prompt-caching = 8 页已完成） | （下批回填） |
 | B3 | docs/engine/*（engine 及 14 子页） | 15 | ⬜ | — |
 | B4 | guides×2 + open-source×2 + brand/about/contact/privacy/security/partners×6 + compare×2 + benchmarks×2 | 14 | ⬜ | — |
 | B5 | solutions（索引 + 13 子页） | 14 | ⬜ | — |
@@ -34,6 +34,7 @@ B1（14 页全译，含 title/desc/og/twitter/aria/alt；lang=zh-CN、og:locale=
 - site/{context-saving,code-mode,active-context,skills,memory,recall,search,session-resume,protect,instructions,engine,try,pricing}/index.html
 
 待办备注：
+- ✅ 跨页锚点契约已收口：how-saving-works 36 对 + benchmarks 7 对 id 重写后，全站入站 href 已机械回填（35 页），tools/check-links.cjs 全站 LINKS-OK
 - ✅ B1.5 try 页运行时文案：site/try/try.js 17 处 + option data-text 3 处已汉化（node --check 通过；任务标识/URL/错误消息原文保留）
 - 全站术语统一：存档→归档（index/search 已改）；system prompt=系统提示词、tool server=工具服务器（GLOSSARY 高频技术词表）
 

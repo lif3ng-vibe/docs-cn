@@ -216,7 +216,7 @@
   <li><strong>Client.</strong> Claude Code 2.1.283 (<code>claude -p</code>) in both arms, with a fresh config and no plugin for every run.</li>
   <li><strong>Pairs.</strong> 8 to 20 per row, fixed and pre-registered before the first pair (each row links its pre-registration). One warm-up pair per workload ran first and does not count. The arm order changes every pair.</li>
   <li><strong>Deploy guard.</strong> If the deployed gateway commit changed during a pair, the pair was invalid and ran again.</li>
-  <li><strong>Cost.</strong> List price applied to the token counts Anthropic returned for each call. The runs used a claude.ai login, which has no per-token invoice. Direct: Claude Code's own total. Context Mode: the gateway's per-call record, hidden calls included. See <a href="/docs-cn/context-mode/docs/how-saving-works#cost-basis">Cost basis</a>.</li>
+  <li><strong>Cost.</strong> List price applied to the token counts Anthropic returned for each call. The runs used a claude.ai login, which has no per-token invoice. Direct: Claude Code's own total. Context Mode: the gateway's per-call record, hidden calls included. See <a href="/docs-cn/context-mode/docs/how-saving-works#成本口径直连取客户端自身结果经-context-mode-取网台账本">Cost basis</a>.</li>
   <li><strong>Analysis.</strong> Every valid pair, no outlier dropped. Change = mean(Context Mode minus direct) divided by mean(direct), with the 95% t interval. "Less" when the whole interval is below zero, "more" when above, else "same". Wins count the pairs where Context Mode cost less.</li>
 </ul>
 
