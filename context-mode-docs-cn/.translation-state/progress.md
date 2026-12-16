@@ -17,15 +17,15 @@
 
 | 批次 | 范围 | 页数 | 状态 | commit |
 |---|---|---|---|---|
-| B0 | 基建 + 抓站 + 前缀改写 + 模板层回填 | 136 | ✅ | （本提交；实际页数 136 = sitemap 122 + evidence/benchmarks 附属页 14） |
-| B1 | 首页 + 产品页（/, context-saving, code-mode, protect, memory, recall, instructions, active-context, skills, search, engine, session-resume, try, pricing） | 14 | ✅ | （下批回填） |
-| B2 | docs 顶层（docs, quick-start, cli, ci, plans-and-limits, how-saving-works, protect, memory, recall, skills, search, session-resume, active-context, instructions, benchmarks, landscape, prompt-caching） | 17 | ✅ | （下批回填） |
-| B3 | docs/engine/*（engine 及 14 子页） | 15 | ✅ | （下批回填） |
-| B4 | guides×2 + open-source×2 + brand/about/contact/privacy/security/partners×6 + compare×2 + benchmarks×2 | 14 | ✅ | （下批回填） |
-| B5 | solutions（索引 + 13 子页） | 14 | ✅ | （下批回填） |
-| B6 | use-cases（索引 + 18 子页） | 19 | ✅ | （下批回填） |
-| B7 | blog（索引 + 28 篇） | 29 | ✅ | （本提交） |
-| C | 阶段 B 验证 + 阶段 C 五处同步 + 收官 | — | 🔄 补漏完成（evidence 9 页 + benchmarks 附属 5 页实际页数，本提交）；五处同步进行中 | （本提交） |
+| B0 | 基建 + 抓站 + 前缀改写 + 模板层回填 | 136 | ✅ | 8201cab9 |
+| B1 | 首页 + 产品页（/, context-saving, code-mode, protect, memory, recall, instructions, active-context, skills, search, engine, session-resume, try, pricing） | 14 | ✅ | b638a121（B1.5 try.js：b2944cd4） |
+| B2 | docs 顶层（docs, quick-start, cli, ci, plans-and-limits, how-saving-works, protect, memory, recall, skills, search, session-resume, active-context, instructions, benchmarks, landscape, prompt-caching） | 17 | ✅ | 63e1498b（前 8 页）+ 4e4c1ef8（中 8 页）+ 6b609a10（landscape 收官） |
+| B3 | docs/engine/*（engine 及 14 子页） | 15 | ✅ | 26e10bdd |
+| B4 | guides×2 + open-source×2 + brand/about/contact/privacy/security/partners×6 + compare×2 + benchmarks×2 | 14 | ✅ | 26e10bdd（compare/benchmarks/guides）+ e92cea12（brand/open-source/company×6） |
+| B5 | solutions（索引 + 13 子页） | 14 | ✅ | aa61a061 |
+| B6 | use-cases（索引 + 18 子页） | 19 | ✅ | 0c3038f0 |
+| B7 | blog（索引 + 28 篇） | 29 | ✅ | ad873d79 |
+| C | 阶段 B 验证 + 阶段 C 五处同步 + 收官 | — | ✅ 补漏（evidence 9 + benchmarks 5）221db02d；五处同步 a5645aef | 221db02d / a5645aef |
 
 ## 已译文件清单
 
@@ -46,6 +46,10 @@ B1（14 页全译，含 title/desc/og/twitter/aria/alt；lang=zh-CN、og:locale=
 
 HTML 镜像无 md 锚点重算问题；站内 `#锚点` 为页面内 id 引用，标题翻译会破坏页内目录（doc-toc）跳转——**子代理译文必须同步更新同页内 `href="#..."` 引用与对应 `id="..."`**（以每页实际 id 为准，译后用构建外脚本抽查 toc 链接与 id 的匹配）。
 
-## 下一步
+## 终态（收官说明）
 
-阶段 B 终检通过（残留 34 条全为红线保留、LINKS-OK、CJK 全覆盖、伺服冒烟 200）→ 阶段 C 五处同步 → merge master → STATUS=done `<main>` + head meta（GLOSSARY 注入，≤2 并发，每批残留扫描 + commit + push + 回帖）。
+全部 136 页 HTML 全量汉化完成（sitemap 122 + evidence 9 + benchmarks 附属 5；另有每页 .md 副本/llms.txt/JSON 机器面向内容随站镜像保留英文）。
+- 阶段 B 终检：residue-check 34 条命中全部为红线保留（命令演示/应用菜单路径/字体规格/ctx-doctor 输出原文/规则 token 列表/产品名清单/演示数据值）；tools/check-links.cjs 全站 LINKS-OK（链接/跨页锚点/资源零死链）；CJK 覆盖 136/136 页（无 <20 页）；伺服冒烟 200（页面/JS/资产/数据文件）。
+- 模板层：nav/footer/dialog 双变体全站一次翻译批量回填；script src 前缀盲区已修复并验证（stats.js/try.js 等伺服 200）。
+- 附加交付：try.js 运行时文案汉化、lang=zh-CN 全站、GLOSSARY 全程回写。
+- 下游：workflow 按 DEPLOY_MODE=auto 合并 master 并部署，/docs-cn/context-mode/ 上线后可用 tools/serve.cjs 本地核对。 `<main>` + head meta（GLOSSARY 注入，≤2 并发，每批残留扫描 + commit + push + 回帖）。
