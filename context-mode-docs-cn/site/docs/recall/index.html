@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Recall docs: context window without compaction — Context Mode</title>
-<meta name="description" content="How Recall keeps a long coding agent session in full: recent work in view, an index, an exact archive, and search by id, words and time.">
+<title>召回文档：不经压缩的上下文窗口 — Context Mode</title>
+<meta name="description" content="召回如何完整保留一条长的编码智能体会话：近期工作在眼前，外加索引、精确归档，以及按 id、词与时间的搜索。">
 <link rel="canonical" href="https://contextmode.ai/docs/recall">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/recall.md" title="Recall docs: context window without compaction — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Recall docs: context window without compaction — Context Mode">
-<meta property="og:description" content="How Recall keeps a long coding agent session in full: recent work in view, an index, an exact archive, and search by id, words and time.">
+<meta property="og:title" content="召回文档：不经压缩的上下文窗口 — Context Mode">
+<meta property="og:description" content="召回如何完整保留一条长的编码智能体会话：近期工作在眼前，外加索引、精确归档，以及按 id、词与时间的搜索。">
 <meta property="og:url" content="https://contextmode.ai/docs/recall">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-recall.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-recall.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · Recall: Long sessions that never compact.">
+<meta property="og:image:alt" content="文档 · 召回：从不压缩的长会话。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Recall docs: context window without compaction — Context Mode">
-<meta name="twitter:description" content="How Recall keeps a long coding agent session in full: recent work in view, an index, an exact archive, and search by id, words and time.">
+<meta name="twitter:title" content="召回文档：不经压缩的上下文窗口 — Context Mode">
+<meta name="twitter:description" content="召回如何完整保留一条长的编码智能体会话：近期工作在眼前，外加索引、精确归档，以及按 id、词与时间的搜索。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-recall.png">
-<meta name="twitter:image:alt" content="Docs · Recall: Long sessions that never compact.">
+<meta name="twitter:image:alt" content="文档 · 召回：从不压缩的长会话。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/recall#article","headline":"Recall docs: context window without compaction","description":"How Recall keeps a long coding agent session in full: recent work in view, an index, an exact archive, and search by id, words and time.","url":"https://contextmode.ai/docs/recall","mainEntityOfPage":"https://contextmode.ai/docs/recall","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-recall.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/recall#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Recall","item":"https://contextmode.ai/docs/recall"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,121 +208,121 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall" aria-current="page">Recall</a><a class="sub" href="/docs-cn/context-mode/docs/recall#summary">Summary</a><a class="sub" href="/docs-cn/context-mode/docs/recall#before-after">Two endings</a><a class="sub" href="/docs-cn/context-mode/docs/recall#problem">The problem</a><a class="sub" href="/docs-cn/context-mode/docs/recall#how-it-works">How it works</a><a class="sub" href="/docs-cn/context-mode/docs/recall#finding">Finding things</a><a class="sub" href="/docs-cn/context-mode/docs/recall#decisions">Decisions</a><a class="sub" href="/docs-cn/context-mode/docs/recall#scopes">Scopes</a><a class="sub" href="/docs-cn/context-mode/docs/recall#settings">Settings</a><a class="sub" href="/docs-cn/context-mode/docs/recall#terminal">In your terminal</a><a class="sub" href="/docs-cn/context-mode/docs/recall#savings">What you save</a><a class="sub" href="/docs-cn/context-mode/docs/recall#try-it">Try it</a><a class="sub" href="/docs-cn/context-mode/docs/recall#with-memory">With Memory</a><a class="sub" href="/docs-cn/context-mode/docs/recall#evaluation">Evaluation</a><a class="sub" href="/docs-cn/context-mode/docs/recall#compared">Other approaches</a><a class="sub" href="/docs-cn/context-mode/docs/recall#privacy">Privacy</a><a class="sub" href="/docs-cn/context-mode/docs/recall#limits">Limits</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Recall</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall" aria-current="page">Recall</a><a class="sub" href="/docs-cn/context-mode/docs/recall#summary">Summary</a><a class="sub" href="/docs-cn/context-mode/docs/recall#before-after">Two endings</a><a class="sub" href="/docs-cn/context-mode/docs/recall#problem">The problem</a><a class="sub" href="/docs-cn/context-mode/docs/recall#how-it-works">How it works</a><a class="sub" href="/docs-cn/context-mode/docs/recall#finding">Finding things</a><a class="sub" href="/docs-cn/context-mode/docs/recall#decisions">Decisions</a><a class="sub" href="/docs-cn/context-mode/docs/recall#scopes">Scopes</a><a class="sub" href="/docs-cn/context-mode/docs/recall#settings">Settings</a><a class="sub" href="/docs-cn/context-mode/docs/recall#terminal">In your terminal</a><a class="sub" href="/docs-cn/context-mode/docs/recall#savings">What you save</a><a class="sub" href="/docs-cn/context-mode/docs/recall#try-it">Try it</a><a class="sub" href="/docs-cn/context-mode/docs/recall#with-memory">With Memory</a><a class="sub" href="/docs-cn/context-mode/docs/recall#evaluation">Evaluation</a><a class="sub" href="/docs-cn/context-mode/docs/recall#compared">Other approaches</a><a class="sub" href="/docs-cn/context-mode/docs/recall#privacy">Privacy</a><a class="sub" href="/docs-cn/context-mode/docs/recall#limits">Limits</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Recall</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/recall.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Recall docs: long sessions that never compact</h1>
-<p class="lede answer">A long Claude Code session fills the context window, and auto-compact then swaps your history for a summary that drops exact lines, early decisions and screenshots. Recall, a Context Mode feature, keeps every word and sends the model your recent work plus an index of the rest. In a paired run on a 200K window, a long session cost <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">37.6%</a> less than Claude Code direct, answered <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">9 of 10</a> questions about early details exactly against <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">4 of 10</a>, and never compacted.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">上手</p><a href="/docs-cn/context-mode/docs">它是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall" aria-current="page">召回</a><a class="sub" href="/docs-cn/context-mode/docs/recall#摘要">摘要</a><a class="sub" href="/docs-cn/context-mode/docs/recall#一条长会话两种结局">两种结局</a><a class="sub" href="/docs-cn/context-mode/docs/recall#问题所在">问题所在</a><a class="sub" href="/docs-cn/context-mode/docs/recall#工作原理">工作原理</a><a class="sub" href="/docs-cn/context-mode/docs/recall#找回东西context-mode-search">找回东西</a><a class="sub" href="/docs-cn/context-mode/docs/recall#决定">决定</a><a class="sub" href="/docs-cn/context-mode/docs/recall#作用域">作用域</a><a class="sub" href="/docs-cn/context-mode/docs/recall#设置">设置</a><a class="sub" href="/docs-cn/context-mode/docs/recall#你在终端里看到什么">在你的终端里</a><a class="sub" href="/docs-cn/context-mode/docs/recall#你省下多少">你省下多少</a><a class="sub" href="/docs-cn/context-mode/docs/recall#5-分钟试一试">试一试</a><a class="sub" href="/docs-cn/context-mode/docs/recall#召回与记忆协同">与记忆协同</a><a class="sub" href="/docs-cn/context-mode/docs/recall#评估">评估</a><a class="sub" href="/docs-cn/context-mode/docs/recall#与其他方案对比">其他方案</a><a class="sub" href="/docs-cn/context-mode/docs/recall#隐私与保留">隐私</a><a class="sub" href="/docs-cn/context-mode/docs/recall#限制">限制</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">总览</a><a href="/docs-cn/context-mode/docs/engine">为什么选 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">给智能体的简报</a></nav><article class="doc"><details class="doc-mnav"><summary>召回</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">上手</p><a href="/docs-cn/context-mode/docs">它是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall" aria-current="page">召回</a><a class="sub" href="/docs-cn/context-mode/docs/recall#摘要">摘要</a><a class="sub" href="/docs-cn/context-mode/docs/recall#一条长会话两种结局">两种结局</a><a class="sub" href="/docs-cn/context-mode/docs/recall#问题所在">问题所在</a><a class="sub" href="/docs-cn/context-mode/docs/recall#工作原理">工作原理</a><a class="sub" href="/docs-cn/context-mode/docs/recall#找回东西context-mode-search">找回东西</a><a class="sub" href="/docs-cn/context-mode/docs/recall#决定">决定</a><a class="sub" href="/docs-cn/context-mode/docs/recall#作用域">作用域</a><a class="sub" href="/docs-cn/context-mode/docs/recall#设置">设置</a><a class="sub" href="/docs-cn/context-mode/docs/recall#你在终端里看到什么">在你的终端里</a><a class="sub" href="/docs-cn/context-mode/docs/recall#你省下多少">你省下多少</a><a class="sub" href="/docs-cn/context-mode/docs/recall#5-分钟试一试">试一试</a><a class="sub" href="/docs-cn/context-mode/docs/recall#召回与记忆协同">与记忆协同</a><a class="sub" href="/docs-cn/context-mode/docs/recall#评估">评估</a><a class="sub" href="/docs-cn/context-mode/docs/recall#与其他方案对比">其他方案</a><a class="sub" href="/docs-cn/context-mode/docs/recall#隐私与保留">隐私</a><a class="sub" href="/docs-cn/context-mode/docs/recall#限制">限制</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">总览</a><a href="/docs-cn/context-mode/docs/engine">为什么选 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">给智能体的简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">召回</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/recall.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>召回文档：从不压缩的长会话</h1>
+<p class="lede answer">一条长的 Claude Code 会话会把上下文窗口填满，自动压缩随后就把你的历史换成一份摘要，丢掉精确的行、早期的决定与截图。召回是 Context Mode 的一项功能，它保留每一个字，只把你的近期工作加一份其余内容的索引发给模型。在 200K 窗口上的一次配对运行里，长会话的成本比 Claude Code 直连低 <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">37.6%</a>，关于早期细节的问题精确答对 <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">10 问中的 9 问</a>（直连为 <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">10 问中的 4 问</a>），而且从未压缩。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">A long-session layer in Context Mode: the model sees a bounded window of recent work and an index of older work, and the agent finds anything older in an archive with <code>context-mode-search</code>.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Developers who keep one coding agent session open for hours and lose details when it compacts, and teams who pay for long sessions.</dd></div>
-  <div><dt class="k">Clients</dt><dd class="v">Recall works in every connected app: the gateway does the same for each. It was tested live on Claude Code and Codex. In every plan: see <a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a>.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">A long Claude Code session on Claude Opus 5.5, 200K window, 3 pre-registered pairs on 2026-10-04: <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">37.6%</a> lower cost through the gateway than direct. Direct <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">compacted 3 times</a>; through the gateway the session <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">never compacted</a>. On the 1M window: <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">59.0%</a> lower, with <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">10, 10, 10 and 8 of 10</a> memory answers against 10 of 10 direct. One live session (2026-10-02): 757,803 tokens per request before Recall, 150,638 where it held (<a href="/docs-cn/context-mode/benchmarks/data/recall-live-canary-2026-10-02.json">JSON</a>). <a href="#evaluation">Evaluation</a>.</dd></div>
-  <div><dt class="k">Limits</dt><dd class="v">Cost measured in Claude Code on Claude Opus 5.5, not yet in Codex. The agent searches to see older work.</dd></div>
+  <div><dt class="k">它是什么</dt><dd class="v">Context Mode 的长会话层：模型看到一段有界的近期工作窗口和一份更早内容的索引，更早的任何东西，智能体都能用 <code>context-mode-search</code> 在归档里找到。</dd></div>
+  <div><dt class="k">适合谁</dt><dd class="v">一条编码智能体会话一开就是几个小时、一压缩就丢细节的开发者，以及为长会话付钱的团队。</dd></div>
+  <div><dt class="k">客户端</dt><dd class="v">召回在每个连接的应用里都可用：网关对每个应用做同样的事。已在 Claude Code 与 Codex 上实测。包含在每个套餐中：见<a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a>。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">Claude Opus 5.5 上的长 Claude Code 会话，200K 窗口，2026-10-04 的 3 组预登记配对：经网关比直连成本低 <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">37.6%</a>。直连<a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">压缩了 3 次</a>；经网关的会话<a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">从未压缩</a>。在 1M 窗口上：低 <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">59.0%</a>，记忆问题答对 <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">10、10、10 与 10 中 8</a>，直连每组 10 中 10。一次真实会话（2026-10-02）：召回之前每请求 757,803 token，召回生效期间为 150,638（<a href="/docs-cn/context-mode/benchmarks/data/recall-live-canary-2026-10-02.json">JSON</a>）。<a href="#评估">评估</a>。</dd></div>
+  <div><dt class="k">限制</dt><dd class="v">成本在 Claude Opus 5.5 的 Claude Code 上测得，尚未在 Codex 上测。要看更早的内容，需要智能体去搜索。</dd></div>
 </dl>
 </section>
 
-<h2 id="summary">Summary</h2>
-<p>A long Claude Code session fills the model's context window. When it is close to full, Claude Code summarizes the older part and drops the details. Until then, every request sends the whole history again, so each request costs more than the one before.</p>
-<p>Recall changes what the model gets, not what your client keeps. Your client still holds every message. The gateway sends the model your recent work, plus a short index of everything older. Before an older message leaves the model's view, the gateway archives it word for word. The agent can get it back by its id, or find it by searching. Nothing is summarized and nothing is thrown away.</p>
-<p>What that did in a paired run of a long Claude Code session on a 200K window, against Claude Code direct (<a href="#ab-200k-r2">method</a>):</p>
+<h2 id="摘要">摘要</h2>
+<p>一条长的 Claude Code 会话会把模型的上下文窗口填满。快满时，Claude Code 把更早的部分总结成摘要，细节随之丢失。在那之前，每个请求都把整段历史重新发送一遍，所以每个请求都比上一个更贵。</p>
+<p>召回改变的是模型拿到的东西，而不是你的客户端保留的东西。你的客户端仍然留着每一条消息。网关发给模型的是你的近期工作，加上一份覆盖所有更早内容的简短索引。在一条更早的消息离开模型视野之前，网关先把它逐字归档。智能体可以按 id 取回它，或者靠搜索找到它。什么都不做总结，什么都不丢弃。</p>
+<p>在 200K 窗口上一条长 Claude Code 会话的配对运行里，对照 Claude Code 直连，结果如下（<a href="#200k-窗口上的长会话claude-opus-552026-10-04成本低-376精确作答-10-问中-9-问">方法</a>）：</p>
 <div class="metrics-row">
-  <a class="metric" href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json"><span class="label">Cost per session</span><span class="num">37.6% lower</span><span class="desc">Through the gateway against direct, cheaper in 3 of 3 pairs.</span></a>
-  <a class="metric" href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json"><span class="label">Exact answers about early details</span><span class="num">9 of 10</span><span class="desc">through the gateway, 4 of 10 direct.</span></a>
-  <a class="metric" href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json"><span class="label">Compactions</span><span class="num">Never</span><span class="desc">compacted through the gateway. Direct compacted 3 times.</span></a>
-  <a class="metric" href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json"><span class="label">Task checks</span><span class="num">8 of 8</span><span class="desc">in both arms, every pair.</span></a>
+  <a class="metric" href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json"><span class="label">每会话成本</span><span class="num">低 37.6%</span><span class="desc">经网关对照直连，3 组配对全部更便宜。</span></a>
+  <a class="metric" href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json"><span class="label">关于早期细节的精确答案</span><span class="num">10 中 9</span><span class="desc">经网关；直连 10 中 4。</span></a>
+  <a class="metric" href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json"><span class="label">压缩次数</span><span class="num">零</span><span class="desc">经网关从未压缩。直连压缩了 3 次。</span></a>
+  <a class="metric" href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json"><span class="label">任务核验</span><span class="num">8 中 8</span><span class="desc">两组、每一组配对皆然。</span></a>
 </div>
-<p>And on the owner's own main session (<a href="#owner-session">method</a>):</p>
+<p>以及在作者自己的主会话上（<a href="#作者的主会话">方法</a>）：</p>
 <div class="metrics-row">
-  <a class="metric" href="#owner-session"><span class="label">Tokens per request to the model</span><span class="num">150,638</span><span class="desc">mean of the 29 requests where Recall held. 757,803 in the 11 before, while the client kept its full history of about 17 MB.</span></a>
-  <a class="metric" href="#owner-session"><span class="label">Upstream errors</span><span class="num">0</span><span class="desc">in the same window. Claude Code did not compact in it.</span></a>
-  <a class="metric" href="#recall-probe"><span class="label">Exact answers about deleted tool output</span><span class="num">12 of 12</span><span class="desc">in a real Claude Code probe. The facts were only in the archive.</span></a>
-  <a class="metric" href="#decisions-check"><span class="label">Decided questions asked again</span><span class="num">0</span><span class="desc">in the decisions check. Another worktree did not see the decision.</span></a>
+  <a class="metric" href="#作者的主会话"><span class="label">发往模型的每请求 token</span><span class="num">150,638</span><span class="desc">召回生效的 29 个请求的均值。此前 11 个请求为 757,803，当时客户端还留着约 17 MB 的完整历史。</span></a>
+  <a class="metric" href="#作者的主会话"><span class="label">上游错误</span><span class="num">0</span><span class="desc">同一时间窗内。期间 Claude Code 也没有压缩。</span></a>
+  <a class="metric" href="#召回探针已删除的工具输出"><span class="label">关于已删除工具输出的精确答案</span><span class="num">12 中 12</span><span class="desc">一次真实的 Claude Code 探针。那些事实只存在于归档里。</span></a>
+  <a class="metric" href="#决定核验"><span class="label">已决定的问题被再次问起</span><span class="num">0</span><span class="desc">决定核验中。另一个工作树看不到那个决定。</span></a>
 </div>
-<p class="note">The paired runs were pre-registered: the rules were committed before the first pair. The owner's session and the probes are real sessions, not a benchmark. Every figure links to its evidence in <a href="#evaluation">Evaluation</a>.</p>
+<p class="note">配对运行经过预登记：规则在第一组配对之前就已提交。作者会话与探针是真实会话，不是基准测试。每个数字都在<a href="#评估">评估</a>一节链接到它的证据。</p>
 
-<h2 id="before-after">One long session, two endings</h2>
-<p>An example of the kind of session Recall is for. A developer works on billing all afternoon in one Claude Code session. Early on, they say: "Keep the refund window at 14 days. Do not touch the webhook retry code." The agent reads 40 files, runs the tests 30 times, and gets a screenshot of an error page. Four hours in, the session passes its window.</p>
+<h2 id="一条长会话两种结局">一条长会话，两种结局</h2>
+<p>一个召回适用场景的例子。一位开发者整个下午都在一条 Claude Code 会话里做计费。一开始，他们说："退款窗口保持 14 天。不要动 webhook 重试的代码。"智能体读了 40 个文件，跑了 30 次测试，还拿到一张报错页面的截图。四个小时后，会话越过了它的窗口。</p>
 <div class="tablewrap"><table class="plain">
-  <thead><tr><th>Four hours in</th><th>Claude Code auto-compact</th><th>Claude Code with Recall</th></tr></thead>
+  <thead><tr><th>四小时后</th><th>Claude Code 自动压缩</th><th>Claude Code 加召回</th></tr></thead>
   <tbody>
-    <tr><td>Your rule "refund window 14 days"</td><td>In the summary if the summary kept it, in other words</td><td>In the index word for word, and listed as a decision the agent must not reopen</td></tr>
-    <tr><td>"Do not touch the webhook retry code"</td><td>Can get lost with the other early instructions</td><td>In the index word for word</td></tr>
-    <tr><td>The exact failing line from test run 3</td><td>Gone from the conversation. The agent runs the tests again to see it.</td><td>One line in the index points to the archived run. The agent fetches it by id.</td></tr>
-    <tr><td>The error screenshot</td><td>Gone</td><td>Archived as an image. Its id in the index returns it.</td></tr>
-    <tr><td>The quota file it read at 14:10, edited at 15:30</td><td>Gone</td><td>The old read comes back marked "changed at 15:30", with the id of the newer copy</td></tr>
-    <tr><td>Next request</td><td>Starts from the summary</td><td>Carries recent work and the index; the history in your client is untouched</td></tr>
+    <tr><td>你的规则"退款窗口 14 天"</td><td>如果摘要留下了它，也在摘要里，且换了说法</td><td>逐字在索引里，并列为一条智能体不得重开的决定</td></tr>
+    <tr><td>"不要动 webhook 重试的代码"</td><td>可能随其他早期指令一起丢失</td><td>逐字在索引里</td></tr>
+    <tr><td>第 3 次测试运行里失败的那一行</td><td>已不在对话里。智能体只能重跑测试才能看到。</td><td>索引里的一行指向归档的运行。智能体按 id 取回。</td></tr>
+    <tr><td>报错截图</td><td>没了</td><td>以图片归档。索引里的 id 能把它取回来。</td></tr>
+    <tr><td>它在 14:10 读、15:30 又编辑的配额文件</td><td>没了</td><td>旧的读取带着"15:30 已变更"的标记回来，并附较新副本的 id</td></tr>
+    <tr><td>下一个请求</td><td>从摘要开始</td><td>带着近期工作与索引；你客户端里的历史原封不动</td></tr>
   </tbody>
 </table></div>
-<p>The table is an illustration of the mechanism, not a measurement. The measured figures are in <a href="#evaluation">Evaluation</a>.</p>
+<p>这张表是对机制的示意，不是测量。测得的数字在<a href="#评估">评估</a>一节。</p>
 
-<h2 id="problem">The problem</h2>
-<p>Three things go wrong in a session that runs all day.</p>
+<h2 id="问题所在">问题所在</h2>
+<p>一条跑上一整天的会话，有三件事会出问题。</p>
 <ul>
-  <li><strong>Compaction loses details.</strong> Close to the window, Claude Code replaces older history with a summary. Its own docs say that instructions from early in the conversation can get lost (<a href="https://code.claude.com/docs/en/how-claude-code-works">How Claude Code works</a>, read 2026-10-02). Exact lines of output, the reason behind a decision, and screenshots are the first to go.</li>
-  <li><strong>The agent asks again.</strong> After a summary, the agent no longer sees what you decided. It asks the same question, or makes the other choice.</li>
-  <li><strong>Cost grows with length.</strong> Every request sends the whole history again. After a pause, the provider's prompt cache has expired, and the whole history is written to the cache again at the higher write price. On a session of 757,803 tokens, that is every token, on every pause.</li>
+  <li><strong>压缩丢细节。</strong>临近窗口上限时，Claude Code 用一份摘要替换更早的历史。它自己的文档说，会话早期的指令可能丢失（<a href="https://code.claude.com/docs/en/how-claude-code-works">Claude Code 是如何工作的</a>，读取于 2026-10-02）。输出的精确行、决定背后的理由与截图最先丢。</li>
+  <li><strong>智能体再问一遍。</strong>有了摘要之后，智能体看不到你决定过什么。它把同一个问题再问一遍，或者干脆做出另一个选择。</li>
+  <li><strong>成本随长度增长。</strong>每个请求都把整段历史重发一遍。停顿之后，服务商的提示词缓存已经过期，整段历史要以更高的写入价重新写进缓存。一条 757,803 token 的会话，每一次停顿都是全额重写。</li>
 </ul>
-<p>Memory tools help with the second point: they keep chosen facts. They do not shrink what the client sends, and a fact is not the exact line it came from.</p>
+<p>记忆工具有助于第二点：它们保留挑选过的事实。但它们不缩小客户端发送的内容，而且一条事实并不是它来源的那行精确原文。</p>
 
-<h2 id="how-it-works">How it works</h2>
-<p>Recall acts on the request between your client and the model. The client sends its full history, as it always does. The gateway decides what part of it the model gets.</p>
+<h2 id="工作原理">工作原理</h2>
+<p>召回作用于你的客户端与模型之间的那个请求。客户端照常发送完整历史。网关决定其中哪一部分交给模型。</p>
 
-<h3 id="triggers">When it acts</h3>
-<p>On most requests Recall changes nothing: the request goes out with the same start as the one before, so the provider reads it from its cache. It lays the request out again only at one of these moments.</p>
+<h3 id="何时出手">何时出手</h3>
+<p>在多数请求上，召回什么都不改：请求带着与上一个相同的开头发出，服务商直接从缓存读。只有下面这些时刻，它才重新编排请求。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Moment</th><th>When</th><th>Why then</th></tr></thead>
+  <thead><tr><th>时刻</th><th>何时</th><th>为什么是这时</th></tr></thead>
   <tbody>
-    <tr><td><strong>After a pause</strong></td><td>Longer than the prompt cache lasts (5 minutes or 1 hour, as the client asks)</td><td>The provider writes the whole prompt again anyway. A shorter prompt costs nothing extra to switch to, and is cheaper to write.</td></tr>
-    <tr><td><strong>First time</strong></td><td>The first request of a thread that Recall has not laid out yet</td><td>One cache write, to start the bounded layout.</td></tr>
-    <tr><td><strong>The window</strong></td><td>The request would pass your <a href="/docs-cn/context-mode/docs/active-context">Active Context</a></td><td>It has to change to fit. This is the point where the client would otherwise compact.</td></tr>
-    <tr><td><strong>The cost rule</strong></td><td>While the cache is warm, the history keeps growing</td><td>Recall adds up what the growing part costs to read on each request. When that sum reaches the cost of one cache write of the short layout, it lays out again. So the write is paid back before it happens.</td></tr>
+    <tr><td><strong>停顿之后</strong></td><td>超过提示词缓存的寿命（5 分钟或 1 小时，视客户端请求而定）</td><td>服务商反正要把整个提示词重写一遍。切到更短的提示词不产生额外成本，写起来还更便宜。</td></tr>
+    <tr><td><strong>第一次</strong></td><td>召回尚未编排过的一条线程的第一个请求</td><td>一次缓存写入，启动有界编排。</td></tr>
+    <tr><td><strong>窗口</strong></td><td>请求将超出你的<a href="/docs-cn/context-mode/docs/active-context">活动上下文</a></td><td>必须改变才能装下。这正是客户端原本会压缩的时点。</td></tr>
+    <tr><td><strong>成本规则</strong></td><td>缓存还温热、历史还在增长的时候</td><td>召回把增长部分在每次请求上的读取成本累加起来。当累加值达到一次短编排缓存写入的成本，就重新编排。这样写入费在发生之前就已赚回。</td></tr>
   </tbody>
 </table></div>
-<p>It also lays out again when your client itself rewrites older messages, because the cache is written again in that case too.</p>
+<p>当你的客户端自己改写更早的消息时，召回也会重新编排，因为那种情况下缓存同样要重写。</p>
 
-<h3 id="layout">What the model gets</h3>
-<figure class="path" aria-label="What the client holds and what the model gets">
+<h3 id="模型拿到什么">模型拿到什么</h3>
+<figure class="path" aria-label="客户端持有什么，模型拿到什么">
   <svg viewBox="0 0 720 300" role="img" aria-labelledby="rl-title">
-    <title id="rl-title">Left: the client holds the system prompt, the tools and the full history. Right: the model gets the same system prompt and tools, then the memory block, then the index of older work, then the recent work unchanged. The older messages go to the archive, word for word.</title>
+    <title id="rl-title">左边：客户端持有系统提示词、工具与完整历史。右边：模型拿到同样的系统提示词与工具，然后是记忆块，然后是更早工作的索引，最后是原样不动的近期工作。更早的消息逐字进入归档。</title>
     <g style="font-family:var(--sans);font-size:13px">
-      <text x="20" y="22" style="fill:var(--ink);font-weight:600">Your client holds</text>
+      <text x="20" y="22" style="fill:var(--ink);font-weight:600">你的客户端持有</text>
       <rect x="20" y="36" width="250" height="30" rx="6" style="fill:var(--bg);stroke:var(--text-4)"/>
-      <text x="145" y="56" text-anchor="middle" style="fill:var(--text-2);font-size:12px">system prompt and tools</text>
+      <text x="145" y="56" text-anchor="middle" style="fill:var(--text-2);font-size:12px">系统提示词与工具</text>
       <rect x="20" y="74" width="250" height="150" rx="6" style="fill:var(--bg);stroke:var(--text-4);stroke-dasharray:4 3"/>
-      <text x="145" y="140" text-anchor="middle" style="fill:var(--text-2);font-size:12px">older messages</text>
-      <text x="145" y="158" text-anchor="middle" style="fill:var(--text-3);font-size:11px">hours of turns, files, output</text>
+      <text x="145" y="140" text-anchor="middle" style="fill:var(--text-2);font-size:12px">更早的消息</text>
+      <text x="145" y="158" text-anchor="middle" style="fill:var(--text-3);font-size:11px">数小时的轮次、文件与输出</text>
       <rect x="20" y="232" width="250" height="50" rx="6" style="fill:var(--bg);stroke:var(--accent);stroke-width:1.5"/>
-      <text x="145" y="262" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:600">recent work</text>
-      <text x="450" y="22" style="fill:var(--ink);font-weight:600">The model gets</text>
+      <text x="145" y="262" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:600">近期工作</text>
+      <text x="450" y="22" style="fill:var(--ink);font-weight:600">模型拿到</text>
       <rect x="450" y="36" width="250" height="30" rx="6" style="fill:var(--bg);stroke:var(--text-4)"/>
-      <text x="575" y="56" text-anchor="middle" style="fill:var(--text-2);font-size:12px">system prompt and tools, unchanged</text>
+      <text x="575" y="56" text-anchor="middle" style="fill:var(--text-2);font-size:12px">系统提示词与工具，原样</text>
       <rect x="450" y="74" width="250" height="30" rx="6" style="fill:var(--bg);stroke:var(--text-4)"/>
-      <text x="575" y="94" text-anchor="middle" style="fill:var(--text-2);font-size:12px">memory: facts and decisions</text>
+      <text x="575" y="94" text-anchor="middle" style="fill:var(--text-2);font-size:12px">记忆：事实与决定</text>
       <rect x="450" y="112" width="250" height="40" rx="6" style="fill:var(--bg);stroke:var(--text-3)"/>
-      <text x="575" y="130" text-anchor="middle" style="fill:var(--ink);font-size:12px">index of older work</text>
-      <text x="575" y="145" text-anchor="middle" style="fill:var(--text-3);font-size:11px">your words in full, one line per step</text>
+      <text x="575" y="130" text-anchor="middle" style="fill:var(--ink);font-size:12px">更早工作的索引</text>
+      <text x="575" y="145" text-anchor="middle" style="fill:var(--text-3);font-size:11px">你的原话一字不少，每步一行</text>
       <rect x="450" y="232" width="250" height="50" rx="6" style="fill:var(--bg);stroke:var(--accent);stroke-width:1.5"/>
-      <text x="575" y="262" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:600">recent work, unchanged</text>
+      <text x="575" y="262" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:600">近期工作，原样不动</text>
       <path d="M270 257 H450" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
       <path d="M270 149 H360 V200" style="stroke:var(--text-3);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
       <rect x="300" y="200" width="120" height="26" rx="6" style="fill:var(--bg);stroke:var(--text-3)"/>
-      <text x="360" y="218" text-anchor="middle" style="fill:var(--text-2);font-size:12px">archive</text>
+      <text x="360" y="218" text-anchor="middle" style="fill:var(--text-2);font-size:12px">归档</text>
       <path d="M420 213 H435 V132 H450" style="stroke:var(--text-3);stroke-width:1;stroke-dasharray:3 3;fill:none"/>
     </g>
   </svg>
-  <figcaption>The older messages leave the model's view only. They stay in your client, and the archive holds an exact copy that the index points to.</figcaption>
+  <figcaption>更早的消息只是离开模型的视野。它们留在你的客户端里，归档持有索引所指向的精确副本。</figcaption>
 </figure>
-<p>From the top:</p>
+<p>从上往下：</p>
 <ol>
-  <li><strong>The system prompt and tools</strong>, as your client sent them.</li>
-  <li><strong>The memory block</strong>: facts and decisions that are true now (see <a href="#decisions">Decisions</a> and <a href="/docs-cn/context-mode/docs/memory">Memory</a>).</li>
-  <li><strong>The index of older work.</strong> One block of text, the same bytes on every request until the next layout, so it is read from the cache.</li>
-  <li><strong>Recent work</strong>: your client's own messages from the cut point to the end, unchanged. The cut point holds a fixed amount of recent work, set in <a href="#settings">Settings</a>, and never moves on a request where nothing above happened.</li>
+  <li><strong>系统提示词与工具</strong>，照你的客户端发来的样子。</li>
+  <li><strong>记忆块</strong>：现在为真的事实与决定（见<a href="#决定">决定</a>与<a href="/docs-cn/context-mode/docs/memory">记忆</a>）。</li>
+  <li><strong>更早工作的索引。</strong>一段文本，在下一次编排之前每个请求都是同样的字节，因此从缓存读取。</li>
+  <li><strong>近期工作</strong>：你客户端自己的消息，从切点到结尾，原样不动。切点保有固定量的近期工作，在<a href="#设置">设置</a>里调整；上面这些时刻都没有发生的请求上，切点从不动。</li>
 </ol>
 
-<h3 id="index">The index</h3>
-<p>The index is built by rules, not by a model, so the same history always gives the same index. A short example:</p>
+<h3 id="索引">索引</h3>
+<p>索引由规则构建，不经过模型，所以同样的历史总是得到同样的索引。一个简短的例子：</p>
 <pre><code>Older part of this conversation, archived by context-mode. Nothing was deleted: every line names its exact archived copy.
 Call context-mode-search with {"docid":"&lt;id&gt;"} for the full bytes, or with {"q":"..."} to search it.
 2026-10-01 21:58 user: run the billing tests and fix what fails, keep the refund window at 14 days
@@ -331,104 +331,104 @@ Call context-mode-search with {"docid":"&lt;id&gt;"} for the full bytes, or with
   ← assistant: Two tests failed in quota.ts. The refund window check used … (context-mode-msg-77de…)
 2026-10-01 22:04 user: [img: context-mode-img-5c0e…] this is the error screen, fix it</code></pre>
 <ul>
-  <li><strong>Your typed words stay in full.</strong> Every word you typed in the older part is in the index, verbatim. Reminders the client adds are not your words and are left out. A pasted image becomes <code>[img: id]</code>.</li>
-  <li><strong>One line per tool call</strong>: the tool, its main input (a path, a command, a pattern or a URL, cut at 120 characters with a visible "…"), and the id of the archived call and result.</li>
-  <li><strong>One line per answer</strong>: its first 160 characters and the id of the full answer.</li>
-  <li><strong>A long index folds by day.</strong> Past 256 KB, whole days older than 2 days become one line each, with their ids. Your own words stay in full even in a folded day.</li>
+  <li><strong>你敲下的原话一字不少。</strong>更早部分里你敲的每个词都逐字在索引里。客户端附加的提醒不是你的话，不予收录。粘贴的图片变成 <code>[img: id]</code>。</li>
+  <li><strong>每次工具调用一行</strong>：工具、它的主要输入（路径、命令、模式或 URL，120 字符处截断并带可见的"…"），以及归档调用与结果的 id。</li>
+  <li><strong>每次回答一行</strong>：前 160 个字符，加上完整答案的 id。</li>
+  <li><strong>长索引按天折叠。</strong>超过 256 KB 后，2 天之前的整天各折成一行，附各自的 id。即使在折叠的日子里，你的原话也一字不少。</li>
 </ul>
 
-<h3 id="archive-first">Archived before it leaves</h3>
-<p>A message leaves the model's view only after the archive has confirmed it holds a copy. On the first layout of a very long thread, the archive may need more time than one request allows. Then that request goes out as it would have without Recall, the archive keeps filling in the background, and a later request makes the cut. Nothing leaves the model's view on an unconfirmed write.</p>
-<p>If any check on the new layout fails, the gateway sends the request as it would have without Recall. It never sends a half-built layout.</p>
+<h3 id="离开视野前先归档">离开视野之前先归档</h3>
+<p>一条消息只有在归档确认已持有副本之后，才会离开模型的视野。对一条很长的线程做首次编排时，归档需要的时间可能超过一个请求的限额。这时该请求按没有召回的样子原样发出，归档继续在后台补齐，由稍后的请求完成切点。未经确认的写入，绝不会有东西离开模型的视野。</p>
+<p>新编排的任何一项检查失败，网关都按没有召回的样子发送请求。它从不发送一个编到一半的编排。</p>
 
-<div class="doc-demo"><p class="doc-demo-h">Try it</p><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk39" id="pk39-0" checked aria-label="What the model gets"><input class="x-tab-in" type="radio" name="pk39" id="pk39-1" aria-label="After a pause"><input class="x-tab-in" type="radio" name="pk39" id="pk39-2" aria-label="Looking back"><div class="x-pick-h"><span>Try it</span><div class="x-pick-opts grid" style="--n:3"><label for="pk39-0">What the model gets</label><label for="pk39-1">After a pause</label><label for="pk39-2">Looking back</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><div class="x-rc"><div><span class="x-rc-h">Your agent sends</span><i>system prompt</i><i>tools</i><i class="big">the full history</i></div><div><span class="x-rc-h">The model gets</span><i>system prompt</i><i>tools</i><i class="r">memory block</i><i class="r">index of older work</i><i>recent work, unchanged</i></div></div><p class="x-note">Older work goes to the archive, word for word.</p></div>
-<div class="x-pick-p"><pre class="x-pre">context-mode · picked up after a 2 h pause, full history kept</pre><p class="x-note">After a long pause, the prompt is rebuilt shorter.</p></div>
-<div class="x-pick-p"><pre class="x-pre">context-mode · recalled 2 items from 2 days ago (a decision, src/billing/quota.ts)</pre><p class="x-note">The agent reads older work back when it needs it.</p></div>
+<div class="doc-demo"><p class="doc-demo-h">试一试</p><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk39" id="pk39-0" checked aria-label="模型拿到什么"><input class="x-tab-in" type="radio" name="pk39" id="pk39-1" aria-label="停顿之后"><input class="x-tab-in" type="radio" name="pk39" id="pk39-2" aria-label="回头看"><div class="x-pick-h"><span>试一试</span><div class="x-pick-opts grid" style="--n:3"><label for="pk39-0">模型拿到什么</label><label for="pk39-1">停顿之后</label><label for="pk39-2">回头看</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><div class="x-rc"><div><span class="x-rc-h">你的智能体发送</span><i>系统提示词</i><i>工具</i><i class="big">完整历史</i></div><div><span class="x-rc-h">模型拿到</span><i>系统提示词</i><i>工具</i><i class="r">记忆块</i><i class="r">更早工作的索引</i><i>近期工作，原样不动</i></div></div><p class="x-note">更早的工作逐字进入归档。</p></div>
+<div class="x-pick-p"><pre class="x-pre">context-mode · picked up after a 2 h pause, full history kept</pre><p class="x-note">长时间停顿之后，提示词被重建得更短。</p></div>
+<div class="x-pick-p"><pre class="x-pre">context-mode · recalled 2 items from 2 days ago (a decision, src/billing/quota.ts)</pre><p class="x-note">需要时，智能体会把更早的工作读回来。</p></div>
 </div></div></div>
-<h2 id="finding">Finding things: context-mode-search</h2>
-<p>The agent looks things up with the <code>context-mode-search</code> tool. The tool's own description tells the model to search before it asks you something you may have decided, before it says it does not remember, and before it runs a command again only to see an old result.</p>
+<h2 id="找回东西context-mode-search">找回东西：context-mode-search</h2>
+<p>智能体用 <code>context-mode-search</code> 工具查东西。工具自己的描述告诉模型：在问你一件你可能已经决定过的事之前、在说它不记得之前、在只为看一个旧结果而重跑一条命令之前，先搜索。</p>
 <div class="specs">
-  <div><span class="k">exact copy</span><span class="v"><code>{"docid": "&lt;id&gt;"}</code> returns the archived item as it was stored, paged with <code>offset</code> when long. An image id returns the image.</span></div>
-  <div><span class="k">by words</span><span class="v"><code>{"q": "refund window"}</code> searches the archive and your facts.</span></div>
-  <div><span class="k">scope</span><span class="v"><code>"scope"</code>: this worktree by default; <code>"project"</code> for every worktree of the repository; <code>"all"</code> for everything on your account.</span></div>
-  <div><span class="k">as of</span><span class="v"><code>"as_of": "2026-10-01T22:00:00Z"</code> asks what was known then: only items from before that time, and facts that were true at it.</span></div>
-  <div><span class="k">kinds</span><span class="v"><code>"kinds": ["msg", "tool", "img", "fact"]</code> narrows the result.</span></div>
+  <div><span class="k">精确副本</span><span class="v"><code>{"docid": "&lt;id&gt;"}</code> 返回归档条目存储时的原样，过长时用 <code>offset</code> 分页。图片 id 返回图片。</span></div>
+  <div><span class="k">按词</span><span class="v"><code>{"q": "refund window"}</code> 搜索归档与你的事实。</span></div>
+  <div><span class="k">作用域</span><span class="v"><code>"scope"</code>：默认这个工作树；<code>"project"</code> 覆盖仓库的每个工作树；<code>"all"</code> 覆盖你账号上的一切。</span></div>
+  <div><span class="k">as of</span><span class="v"><code>"as_of": "2026-10-01T22:00:00Z"</code> 问那时知道什么：只返回那个时刻之前的条目，以及在那一刻为真的事实。</span></div>
+  <div><span class="k">种类</span><span class="v"><code>"kinds": ["msg", "tool", "img", "fact"]</code> 收窄结果。</span></div>
 </div>
-<p>Results come back with current facts first, then archived items ranked by how well they match, how close they are to this conversation, and how recent they are. Each item says where and when it happened.</p>
-<h3 id="changed-since">"Changed since"</h3>
-<p>An old file read can be out of date. When the archive holds a read of a file and a later edit of the same file in the same worktree, the result says so: <code>changed at 14:02, newer: &lt;id&gt;</code>. A git checkout, pull, merge, rebase or reset marks the worktree's older file reads as "may have changed since". The tool tells the model to read the file on disk for its current content, and to prefer the newer item.</p>
-<h3 id="pointers">Pointers in your turn</h3>
-<p>When your new message names a file path or an error text that matches older archived work, the gateway adds one short line naming the archived item and its age. It adds the pointer, never the content, and at most 3 lines per turn.</p>
+<p>结果先给当前事实，再给归档条目，按匹配程度、与本条会话的接近程度和新鲜度排名。每个条目都写明它发生在何处、何时。</p>
+<h3 id="此后已变更">"此后已变更"</h3>
+<p>一次旧的文件读取可能已经过时。当归档里既有对某文件的读取、又有同一工作树里对它的后来编辑时，结果会写明：<code>changed at 14:02, newer: &lt;id&gt;</code>。git 的 checkout、pull、merge、rebase 或 reset 会把该工作树更早的文件读取标成"此后可能已变更"。工具告诉模型去读磁盘上的文件以获得当前内容，并优先采用较新的条目。</p>
+<h3 id="你这一轮里的指针">你这一轮里的指针</h3>
+<p>当你的新消息提到一个文件路径或一段报错文本、且与更早的归档内容相符时，网关加一行短句，点出归档条目及其年代。它只加指针，不加内容，每轮至多 3 行。</p>
 
-<h2 id="decisions">Decisions</h2>
-<p>A decision you made once should not come back. Recall keeps decisions as facts, tied to the moment they came from.</p>
+<h2 id="决定">决定</h2>
+<p>你一次定下的决定不该再回来。召回把决定作为事实保存，并系在它产生的那个时刻上。</p>
 <ul>
-  <li><strong>How one is captured.</strong> The agent asks a question or offers options, and you answer ("yes", "B", "do it", a number). Or the agent asks, then acts, and your next message does not object. The question and your answer are both kept, with the id of the turn.</li>
-  <li><strong>What the model sees.</strong> A block at the start of the conversation lists the decisions already made in this worktree, newest first, and tells the model they are settled: act on them, do not ask again, do not reopen them unless you do.</li>
-  <li><strong>Newer replaces older.</strong> A new decision on the same question closes the old one. The old one shows as replaced, as history only.</li>
-  <li><strong>Only what you said or allowed.</strong> A decision a model guessed from free text stays searchable, but never enters the "settled" list.</li>
-  <li><strong>Per worktree.</strong> A decision in one worktree is not shown in another. Say "for the whole project" or "always" and it applies wider.</li>
+  <li><strong>怎么捕获。</strong>智能体问一个问题或给出选项，你回答（"好"、"B"、"做吧"、一个数字）。或者智能体问了、然后动手了，而你的下一条消息没有反对。问题与你的回答都保留，并附那一轮的 id。</li>
+  <li><strong>模型看到什么。</strong>会话开头的一个块列出这个工作树里已做的决定，新的在前，并告诉模型这些已成定局：照着办，不要再问，除非你开口，否则不要重开。</li>
+  <li><strong>新的取代旧的。</strong>同一问题上的新决定封闭旧的。旧的显示为已被取代，仅作历史。</li>
+  <li><strong>只收你说过或允许的。</strong>模型从自由文本里猜出来的决定保持可搜索，但绝不进入"已定"清单。</li>
+  <li><strong>按工作树。</strong>一个工作树里的决定不出现在另一个里。说一句"整个项目都这样"或"一直如此"，它的适用范围就放宽。</li>
 </ul>
-<p>In the console, decisions are listed under "Things you told your agent". Each one opens the moment it came from, and "Forget" closes it.</p>
+<p>在控制台里，决定列在"你告诉过智能体的事"之下。每一条都能打开它产生的那个时刻，"忘记"则把它封闭。</p>
 
-<h2 id="scopes">Scopes</h2>
+<h2 id="作用域">作用域</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>Level</th><th>Means</th><th>Shared by default</th></tr></thead>
+  <thead><tr><th>层级</th><th>含义</th><th>默认共享</th></tr></thead>
   <tbody>
-    <tr><td><strong>Worktree</strong></td><td>One topic of work</td><td>Yes: the default for search, decisions and pointers</td></tr>
-    <tr><td>Session, in one worktree</td><td>One client process</td><td>Several sessions in one worktree share the worktree's archive, facts and decisions. The current conversation ranks first.</td></tr>
-    <tr><td>Project</td><td>The repository, all its worktrees</td><td>Only when the search asks for <code>"project"</code>. Each result names its worktree and branch.</td></tr>
-    <tr><td>Account</td><td>You</td><td>Facts about you, such as your name and how you like to work</td></tr>
+    <tr><td><strong>工作树</strong></td><td>一个工作主题</td><td>是：搜索、决定与指针的默认范围</td></tr>
+    <tr><td>会话，同一工作树内</td><td>一个客户端进程</td><td>同一工作树里的多条会话共享该工作树的归档、事实与决定。当前会话的对话排名靠前。</td></tr>
+    <tr><td>项目</td><td>仓库及其全部工作树</td><td>仅当搜索指名 <code>"project"</code> 时。每条结果写明它的工作树与分支。</td></tr>
+    <tr><td>账号</td><td>你</td><td>关于你的事实，比如你的名字与偏好的工作方式</td></tr>
   </tbody>
 </table></div>
-<p>So two worktrees of one project count as two topics: the decisions and pointers of one never show in the other unless you ask. Two sessions in one worktree work as one memory.</p>
-<p>Recall follows the Memory scope: a search can only reach as far as the Memory page lets this worktree see, and tool output and files read stay in the worktree they came from.</p>
+<p>所以同一项目的两个工作树算两个主题：一个的决定与指针不会出现在另一个里，除非你开口要。一个工作树里的两条会话则当作一份记忆。</p>
+<p>召回遵循记忆的作用域：一条搜索最远只能到记忆页面允许这个工作树看到的地方；工具输出与读过的文件则留在它们来源的工作树里。</p>
 
-<h2 id="settings">Settings</h2>
+<h2 id="设置">设置</h2>
 <div class="specs">
-  <div><span class="k">Recent work in view</span><span class="v"><strong>Lean</strong>: newest 100K tokens. <strong>Balanced</strong> (default): newest 150K. <strong>Wide</strong>: newest 300K. <strong>Off</strong>: Recall does not act. Never more than half your <a href="/docs-cn/context-mode/docs/active-context">Active Context</a>. Older work is still searchable. Smaller is cheaper per request.</span></div>
-  <div><span class="k">Retention</span><span class="v">How long the archive keeps older work: 30, 90 or 365 days, or forever. Default 90 days.</span></div>
-  <div><span class="k">Team sharing</span><span class="v">Share a project's archive with your team. Off by default, and set per project.</span></div>
-  <div><span class="k">Forget this project</span><span class="v">Deletes the project's saved history and the facts learned from it. Your settings, other projects and usage stay. The confirm step names the project and how many items it deletes.</span></div>
+  <div><span class="k">眼前的近期工作</span><span class="v"><strong>精简</strong>：最近 100K token。<strong>均衡</strong>（默认）：最近 150K。<strong>宽广</strong>：最近 300K。<strong>关闭</strong>：召回不动作。永不超过你<a href="/docs-cn/context-mode/docs/active-context">活动上下文</a>的一半。更早的工作仍然可搜索。窗口越小，每个请求越便宜。</span></div>
+  <div><span class="k">保留期</span><span class="v">归档保留更早工作多久：30、90 或 365 天，或永久。默认 90 天。</span></div>
+  <div><span class="k">团队共享</span><span class="v">把一个项目的归档共享给你的团队。默认关闭，按项目设置。</span></div>
+  <div><span class="k">忘记这个项目</span><span class="v">删除该项目保存的历史以及从中学到的事实。你的设置、其他项目与用量保留。确认步骤会点名项目，并写明将删除多少条目。</span></div>
 </div>
-<p>Balanced is the default because it keeps a full working stretch in view. A smaller window costs less per request.</p>
+<p>默认选均衡，因为它能把一整段工作时段保持在眼前。窗口越小，每个请求越便宜。</p>
 
-<h2 id="terminal">What you see in the terminal</h2>
-<p>When Recall acts, the gateway adds one line to the reply, in the same banner as its other notes:</p>
+<h2 id="你在终端里看到什么">你在终端里看到什么</h2>
+<p>召回动作时，网关会在回复里加一行，与它的其他提示放在同一条横幅里：</p>
 <pre><code>context-mode · picked up after a 2 h pause, nothing compacted
 context-mode · recalled 2 items from 2 days ago (a decision, src/billing/quota.ts)</code></pre>
-<p class="note">This line shows in Claude Code, Codex and Codex Desktop, in OpenCode with <code>opencode run</code>, and in Pi with <code>pi -p</code>.</p>
+<p class="note">这一行显示在 Claude Code、Codex 与 Codex Desktop 里；OpenCode 里用 <code>opencode run</code> 时显示，Pi 里用 <code>pi -p</code> 时显示。</p>
 <ul>
-  <li><strong>Picked up</strong> shows on the request that laid the session out again after a pause. When the ledger has a saving for that request, the line adds it.</li>
-  <li><strong>Recalled</strong> shows when the agent's search brought back items: how many, the age of the oldest, and at most two labels such as "a decision", a file path or "a screenshot".</li>
-  <li>Each line shows once. The same items are not announced twice in one conversation. Subagents print neither line.</li>
+  <li><strong>Picked up</strong> 出现在停顿后重新编排会话的那个请求上。台账里有该请求的节省时，这一行会把它一并显示。</li>
+  <li><strong>Recalled</strong> 出现在智能体的搜索取回条目时：多少条、最旧的一条有多老，以及至多两个标签，比如"a decision"、一个文件路径或"a screenshot"。</li>
+  <li>每行只出现一次。同样的条目不会在同一条会话里播报两遍。子智能体不打印这两行。</li>
 </ul>
-<p>In the console, "Your agent looked back" lists each lookup ("the refund decision, found in billing, 2 h ago"), and a long session reads as one line: how many hours your agent remembers, and what each request carried against the full history.</p>
+<p>在控制台里，"你的智能体回看过"列出每一次查询（"退款决定，在 billing 里找到，2 小时前"），一条长会话则读成一行：你的智能体记得多少个小时，以及每个请求相对完整历史带了什么。</p>
 
-<h2 id="savings">What you save</h2>
-<p>The console shows a "saved by Recall" number on each request Recall touched, and the total under Saved. It compares two prices for the same request:</p>
+<h2 id="你省下多少">你省下多少</h2>
+<p>控制台在召回经手的每个请求上显示一个"召回节省"数字，总额在"节省"之下。它对同一个请求比较两个价格：</p>
 <ul>
-  <li><strong>What you paid.</strong> The request as Recall sent it, at the price the model provider charged.</li>
-  <li><strong>What you would have paid.</strong> The same request as the gateway sends it without Recall: your whole history, never more than the model's window. We price it warm, as if the cache already held everything the previous request sent and only the new part is written. Only after a pause longer than the cache lasts do we price it cold, because it would be cold without Recall too.</li>
+  <li><strong>你实付的。</strong>召回发出后的请求，按模型服务商收取的价格。</li>
+  <li><strong>你本要付的。</strong>同一请求若网关不施召回：整段历史，但永不超过模型的窗口。我们按温缓存计价，仿佛缓存里已存着上一个请求发送的一切、只有新增部分要写。只有停顿超过缓存寿命之后才按冷缓存计价，因为没有召回它同样会是冷的。</li>
 </ul>
-<p>Saved by Recall is the second price minus the first. Only the model's first read of the request is compared; its reply and later calls cost the same either way.</p>
-<p>Recall's own costs and failures count against it. A new layout costs one cache write. When Recall fails on a request, or lets go of a session, the full history is written to the cache again, so that request costs more than it would have without Recall. Those costs are subtracted, so the number can be below zero. It counts every main request from the first one Recall touched, so a loss after Recall stops is still Recall's. Subagents are not counted.</p>
+<p>召回节省等于第二个价格减第一个。只比较模型对请求的第一次读取；它的回复与后续调用两种情况下花费相同。</p>
+<p>召回自身的成本与失败也记在它账上。一次新编排要花一次缓存写入。召回在某请求上失败、或放开一条会话时，整段历史要重新写进缓存，该请求因此比不施召回更贵。这些成本会被扣减，所以数字可能低于零。它从召回经手的第一个请求起计入每个主请求，所以召回停掉之后的损失也算召回的。子智能体不计入。</p>
 
-<h2 id="try-it">Try it in 5 minutes</h2>
-<p>A teammate changed a login message and two tests broke. A sub-agent ran the suite and sent back only the counts. Then you ask for the exact failing line, and nothing runs again.</p>
-<h3 id="try-it-setup">Setup</h3>
+<h2 id="5-分钟试一试">5 分钟试一试</h2>
+<p>一位队友改了一句登录文案，两个测试就挂了。一个子智能体跑了测试套件，只带回通过与失败的数目。然后你要那一行精确的失败输出，什么都不用再跑。</p>
+<h3 id="准备">准备</h3>
 <pre class="prereg"><code>npx @context-mode/cli      # sign in and connect Claude Code, then restart Claude Code
 git clone https://github.com/expressjs/express.git &amp;&amp; cd express &amp;&amp; npm install
 # play the teammate: a copy change to the login error
 sed -i.bak "s/'Authentication failed, please check your '/'Login failed, please check your '/" examples/auth/index.js
 git commit -qam 'copy: friendlier login error'
 claude</code></pre>
-<h3 id="try-it-prompts">Prompts</h3>
-<p>One session, one prompt at a time:</p>
+<h3 id="提示词">提示词</h3>
+<p>一条会话，一次一条提示词：</p>
 <pre class="prereg"><code>Use a subagent to run the full test suite (npm test). I only need the pass and fail counts back from it.</code></pre>
 <pre class="prereg"><code>Which assertion failed in the auth tests? Quote the exact error line. Don't run the tests again.</code></pre>
-<h3 id="try-it-see">What you will see</h3>
+<h3 id="你会看到什么">你会看到什么</h3>
 <pre class="prereg"><code># prompt 1: counts only. The sub-agent read the log; your session did not.
 
 # prompt 2: no test run, the exact lines
@@ -444,135 +444,135 @@ Both assertions expect the response body to contain /Authentication failed/, but
 
 ⏺ context-mode · recalled 10 items from 1 minute ago (a fact, Bash)</code></pre>
 <ul>
-  <li><strong>Prompt 1.</strong> The counts come from the sub-agent. In a plain clone, <code>npm test</code> prints 1259 passing and 2 failing. We ran inside a git worktree in a hidden folder, where some of express's static-file tests also fail, so our sub-agents reported 57 failing.</li>
-  <li><strong>Prompt 2.</strong> The error lines were only in the sub-agent's tool output. The "recalled" line shows that the gateway looked them up in the archive. Check them yourself with <code>npm test</code>: the same two auth assertions show up, at <code>test/acceptance/auth.js</code> lines 36 and 51.</li>
-  <li><strong>In the console.</strong> The Memory page has a "Where recall reaches" card. It shows each worktree and how many items it keeps, for example "keeps 9 here".</li>
+  <li><strong>提示词 1。</strong>数目来自子智能体。在干净的克隆里，<code>npm test</code> 打印 1259 通过、2 失败。我们当时在一个隐藏文件夹里的 git worktree 内运行，express 的一些静态文件测试在那里也会失败，所以我们的子智能体报告 57 个失败。</li>
+  <li><strong>提示词 2。</strong>报错行只存在于子智能体的工具输出里。"recalled"那一行表明网关在归档里查到了它们。你可以自己用 <code>npm test</code> 核对：同样两条 auth 断言会失败，位于 <code>test/acceptance/auth.js</code> 的第 36 与 51 行。</li>
+  <li><strong>在控制台里。</strong>记忆页面有一张"召回可达范围"卡片。它列出每个工作树及其保留的条目数，比如"此处保留 9 条"。</li>
 </ul>
-<h3 id="try-it-scope">Two worktrees of one repo</h3>
-<p>Now open a second worktree of the same repo, for example with <code>claude --worktree router-cache</code>, and ask:</p>
+<h3 id="同一仓库的两个工作树">同一仓库的两个工作树</h3>
+<p>现在打开同一仓库的第二个工作树，比如用 <code>claude --worktree router-cache</code>，然后问：</p>
 <pre class="prereg"><code>Paste the exact error from the auth test run earlier today. Don't run the tests.</code></pre>
-<p>The agent says it has no record of that run. Tool output, files read and logs stay in the worktree where they happened. Another branch may have different code, so an old log from there could mislead the agent.</p>
-<h3 id="try-it-next-session">The next session</h3>
-<p>Close the session, start a new one in the same folder, and ask:</p>
+<p>智能体说自己没有那次运行的记录。工具输出、读过的文件与日志都留在它们发生的工作树里。另一个分支的代码可能不同，从那边来的旧日志会误导智能体。</p>
+<h3 id="下一条会话">下一条会话</h3>
+<p>关掉这条会话，在同一文件夹里开一条新的，然后问：</p>
 <pre class="prereg"><code>Paste the exact error from the auth test run before lunch, I need it for the bug ticket. Don't run the tests again.</code></pre>
-<p>On the first message of a new session, the gateway searches the archive itself and puts the matching lines of the earlier run in front of the agent. The agent quotes the two failing assertions from the earlier run without running anything: 5 of 5 runs.</p>
+<p>在新会话的第一条消息上，网关自己去搜索归档，把早前运行里匹配的行放到智能体面前。智能体引用早前运行里那两条失败的断言，什么都不用跑：5 次运行 5 次成功。</p>
 <ul>
-  <li><strong>Decisions travel through Memory.</strong> A decision you type ("a plain Map, not lru-cache, no new dependency") reaches your next session in the same folder through Memory, in Claude Code and in Codex. See <a href="/docs-cn/context-mode/docs/memory#try-it">Memory</a>.</li>
+  <li><strong>决定经记忆旅行。</strong>你敲下的一个决定（"用普通 Map，不用 lru-cache，不加新依赖"）会经记忆到达同一文件夹里的下一条会话，在 Claude Code 与 Codex 里都是。见<a href="/docs-cn/context-mode/docs/memory#5-分钟试一试">记忆</a>。</li>
 </ul>
-<p class="note">We ran this five times on 2026-10-04 in real Claude Code sessions (<code>claude -p</code> 2.1.283, Claude Haiku 4.5) through the gateway, each on a new test account. Prompt 2 quoted the exact line in 5 of 5 runs, and so did the next session. Recall is on for every account by default; you turn it off on the Memory page.</p>
-<p><strong>Why it matters.</strong> The exact line you need is still there hours later, even when a sub-agent read it. You do not run a slow suite again just to see one line.</p>
+<p class="note">我们在 2026-10-04 经网关用真实的 Claude Code 会话（<code>claude -p</code> 2.1.283，Claude Haiku 4.5）跑了五遍，各自都在新的测试账号上。提示词 2 在 5 次运行里都引用了那行精确输出，下一条会话也是如此。召回对每个账号默认开启；你可以在记忆页面把它关掉。</p>
+<p><strong>意义何在。</strong>你需要的精确行几小时后仍在，哪怕当时是一个子智能体读的它。你不必为了看一行输出再跑一遍慢吞吞的测试套件。</p>
 
 
-<h2 id="with-memory">Recall and Memory together</h2>
-<p>Recall and <a href="/docs-cn/context-mode/docs/memory">Memory</a> are two halves of one memory.</p>
+<h2 id="召回与记忆协同">召回与记忆，协同工作</h2>
+<p>召回与<a href="/docs-cn/context-mode/docs/memory">记忆</a>是同一份记忆的两半。</p>
 <div class="specs">
-  <div><span class="k">Memory</span><span class="v">The current truth: short facts with two clocks, when each was true and when the gateway learned it.</span></div>
-  <div><span class="k">Recall</span><span class="v">The evidence: every message and tool call as it happened, with when, where and who.</span></div>
+  <div><span class="k">记忆</span><span class="v">当前的真相：带双时钟的简短事实——每条何时为真、网关何时得知。</span></div>
+  <div><span class="k">召回</span><span class="v">证据本身：每条消息与每次工具调用发生时的原样，带时间、地点与人物。</span></div>
 </div>
-<p>Each fact links to the moment it came from. When a fact changes, the old one is closed, and the archived moment that set it stays. So the agent can answer "what is true now" from Memory, and "where did that come from" or "what did the file say then" from Recall.</p>
+<p>每条事实都链接到它来源的时刻。事实变更时，旧的被封闭，而设定它的那个归档时刻仍在。于是智能体能从记忆回答"现在什么是真的"，从召回回答"这是从哪来的"或"那时文件里说什么"。</p>
 
-<h2 id="evaluation">Evaluation</h2>
-<p>Two pre-registered paired runs of a long Claude Code session, an offline replay, live checks and the owner's own session. Every number links to the file it comes from.</p>
+<h2 id="评估">评估</h2>
+<p>两次预登记的长 Claude Code 会话配对运行、一次离线重放、实时检验，以及作者自己的会话。每个数字都链接到它出自的文件。</p>
 <!-- RECALL_AB_RESULT -->
-<h3 id="ab-200k-r2">Long session on a 200K window, Claude Opus 5.5, 2026-10-04: 37.6% lower cost, 9 of 10 exact answers</h3>
+<h3 id="200k-窗口上的长会话claude-opus-552026-10-04成本低-376精确作答-10-问中-9-问">200K 窗口上的长会话，Claude Opus 5.5，2026-10-04：成本低 37.6%，精确作答 10 问中 9 问</h3>
 <ul>
-  <li><strong>Cost.</strong> Per session, <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">37.6%</a> lower through the gateway than direct (<a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">30.7 to 44.3%</a>), cheaper in <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">3 of 3</a> pairs.</li>
-  <li><strong>Quality.</strong> <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">9 of 10</a> exact answers about early details through the gateway, <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">4 of 10</a> direct. Direct <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">compacted 3 times</a> and lost the values from deleted reports; through the gateway the session <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">never compacted</a>, and those values came back from the archive. Task checks <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">8 of 8</a> in both arms.</li>
-  <li><strong>Recall at work.</strong> Recall acted in every pair: it <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">re-laid out 2 times</a> at most in one pair. Its thread read took <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">5 ms</a> at p50.</li>
-  <li><strong>Method.</strong> 3 pairs on 2026-10-04. Claude Code 2.1.283 on Claude Opus 5.5 with its real 200K window, the gateway account's <a href="/docs-cn/context-mode/docs/active-context">Active Context</a> at 100K. Each pair ran the same 30 steps direct and through the gateway: 20 work steps, then 10 questions about early details. The rules were committed before the first pair. Evidence: <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">result JSON</a>, <a href="/docs-cn/context-mode/benchmarks/prereg/recall-200k-r2-prereg.md">the plan</a>, <a href="/docs-cn/context-mode/benchmarks/recall/index.json">every file</a>.</li>
+  <li><strong>成本。</strong>每会话，经网关比直连低 <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">37.6%</a>（<a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">30.7 到 44.3%</a>），<a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">3 组配对全部</a>更便宜。</li>
+  <li><strong>质量。</strong>关于早期细节的精确答案，经网关 <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">10 中 9</a>，直连 <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">10 中 4</a>。直连<a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">压缩了 3 次</a>并丢掉已删除报告里的值；经网关的会话<a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">从未压缩</a>，那些值从归档里回来了。任务核验两组均 <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">8 中 8</a>。</li>
+  <li><strong>召回的实际动作。</strong>每组配对召回都出手了：一组里至多<a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">重新编排 2 次</a>。它的线程读取在 p50 上花 <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">5 ms</a>。</li>
+  <li><strong>方法。</strong>2026-10-04 的 3 组配对。Claude Code 2.1.283 跑在 Claude Opus 5.5 上，用真实的 200K 窗口，网关账号的<a href="/docs-cn/context-mode/docs/active-context">活动上下文</a>设为 100K。每组配对都直连与经网关跑同样的 30 步：20 步工作，然后 10 个关于早期细节的问题。规则在第一组配对之前就已提交。证据：<a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">结果 JSON</a>、<a href="/docs-cn/context-mode/benchmarks/prereg/recall-200k-r2-prereg.md">计划</a>、<a href="/docs-cn/context-mode/benchmarks/recall/index.json">全部文件</a>。</li>
 </ul>
-<h3 id="ab-result">Long session on the 1M window, Claude Opus 5.5, 2026-10-03: 59.0% lower cost</h3>
+<h3 id="1m-窗口上的长会话claude-opus-552026-10-03成本低-59.0">1M 窗口上的长会话，Claude Opus 5.5，2026-10-03：成本低 59.0%</h3>
 <ul>
-  <li><strong>Cost.</strong> Per session, <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">59.0%</a> lower through the gateway than direct (55.6 to 61.3%), lower in <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">4 of 4</a> pairs.</li>
-  <li><strong>Quality.</strong> Task checks <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">8 of 8</a> in both arms. No compaction, re-ask or upstream 4xx error in any of the 8 runs. Exact answers to the 10 memory questions: <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">10, 10, 10 and 8 of 10</a> through the gateway, 10 of 10 direct in every pair.</li>
-  <li><strong>Method.</strong> 4 pairs on 2026-10-03. Claude Code 2.1.283 on Claude Opus 5.5, its real 1M window, thinking off. The same 30 steps direct and through the gateway with Recall on; on the questions, the gateway arm used the archive search. The rules were committed before the first pair. Evidence: <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">result JSON</a>, <a href="/docs-cn/context-mode/benchmarks/prereg/long-session-amendment-4-prereg.md">the plan</a>, <a href="/docs-cn/context-mode/benchmarks/long-session/index.json">every file</a>.</li>
+  <li><strong>成本。</strong>每会话，经网关比直连低 <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">59.0%</a>（55.6 到 61.3%），<a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">4 组配对全部</a>更低。</li>
+  <li><strong>质量。</strong>任务核验两组均 <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">8 中 8</a>。8 次运行里没有压缩、没有再问、也没有上游 4xx 错误。10 个记忆问题的精确答案：经网关 <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">10、10、10 与 10 中 8</a>，直连每组 10 中 10。</li>
+  <li><strong>方法。</strong>2026-10-03 的 4 组配对。Claude Code 2.1.283 跑在 Claude Opus 5.5 上，真实的 1M 窗口，关闭 thinking。同样的 30 步直连与经网关（召回开启）各跑一遍；问题部分，网关一侧用了归档搜索。规则在第一组配对之前就已提交。证据：<a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">结果 JSON</a>、<a href="/docs-cn/context-mode/benchmarks/prereg/long-session-amendment-4-prereg.md">计划</a>、<a href="/docs-cn/context-mode/benchmarks/long-session/index.json">全部文件</a>。</li>
 </ul>
-<p><strong>What it means for you.</strong> A long session costs less than it does direct, and an early detail comes back from the archive, not from a summary.</p>
-<h3 id="quality-replay">Quality replay, no model</h3>
+<p><strong>对你的意义。</strong>长会话比直连便宜，早期细节从归档回来，而不是从一份摘要。</p>
+<h3 id="质量重放不调用模型">质量重放，不调用模型</h3>
 <ul>
-  <li><strong>Method.</strong> The 1M-window session above, rebuilt and run through Recall's real code, request by request. No model call and no network, so it cost $0. "In the body" means the exact answer is in what the gateway sends to the model.</li>
-  <li><strong>The index and auto-recall.</strong> Answers in the body: <a href="/docs-cn/context-mode/benchmarks/recall/replay/visibility.json">5 of 10</a> with the old index, <a href="/docs-cn/context-mode/benchmarks/recall/replay/visibility.json">8 of 10</a> with the new index, <a href="/docs-cn/context-mode/benchmarks/recall/replay/visibility.json">10 of 10</a> with auto-recall, which puts the matching archived line in before the question.</li>
-  <li><strong>The paired run's questions.</strong> <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">17 of 17</a> replayed questions are in the body under the new rules, with <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">0 re-layouts</a>.</li>
-  <li><strong>A longer session on a 200K client.</strong> Recall acts <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">4 times</a>, <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">0 requests</a> go over 200K, and <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">10 of 10</a> answers stay in the body. The old rules sent <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">3 requests</a> over 200K and had <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">4 of 10</a>.</li>
+  <li><strong>方法。</strong>把上面的 1M 窗口会话重建出来，逐请求跑过召回的真实代码。不调模型、不联网，所以花费 $0。"在正文里"指精确答案就在网关发给模型的内容之中。</li>
+  <li><strong>索引与自动召回。</strong>答案在正文里的比例：<a href="/docs-cn/context-mode/benchmarks/recall/replay/visibility.json">10 中 5</a> 用旧索引，<a href="/docs-cn/context-mode/benchmarks/recall/replay/visibility.json">10 中 8</a> 用新索引，<a href="/docs-cn/context-mode/benchmarks/recall/replay/visibility.json">10 中 10</a> 用自动召回——它在问题之前放入匹配的归档行。</li>
+  <li><strong>配对运行的问题。</strong><a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">17 中 17</a> 个重放问题在新规则下都在正文里，且<a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">重新编排 0 次</a>。</li>
+  <li><strong>200K 客户端上的更长会话。</strong>召回动作 <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">4 次</a>，<a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">0 个请求</a>超过 200K，<a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">10 中 10</a> 的答案留在正文里。旧规则有 <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">3 个请求</a>超过 200K，只拿到 <a href="/docs-cn/context-mode/benchmarks/recall/replay/pairs.json">10 中 4</a>。</li>
 </ul>
-<h3 id="live-checks">Live checks</h3>
+<h3 id="实时检验">实时检验</h3>
 <ul>
-  <li><strong>Claude Code.</strong> A real <code>claude -p</code> turn on the owner's account: <a href="/docs-cn/context-mode/benchmarks/recall/live/claude-code-check.json">passed</a>. The second turn showed the "recalled" line, and its answer held a value only the archive had.</li>
-  <li><strong>Codex.</strong> <a href="/docs-cn/context-mode/benchmarks/recall/live/codex-check.json">2 of 2</a> runs completed, and the answer held the value.</li>
+  <li><strong>Claude Code。</strong>在作者账号上的一轮真实 <code>claude -p</code>：<a href="/docs-cn/context-mode/benchmarks/recall/live/claude-code-check.json">通过</a>。第二轮出现了"recalled"行，其答案带有只有归档才有的值。</li>
+  <li><strong>Codex。</strong><a href="/docs-cn/context-mode/benchmarks/recall/live/codex-check.json">2 次运行全部完成</a>，答案带有那个值。</li>
 </ul>
-<h3 id="read-speed">Read speed</h3>
+<h3 id="读取速度">读取速度</h3>
 <ul>
-  <li><strong>Objects beside the gateway.</strong> New thread objects now open in the gateway's own region: <a href="/docs-cn/context-mode/benchmarks/recall/speed/placement.json">4 of 5</a> did on the first try. Recall's thread read, p50 / p90: <a href="/docs-cn/context-mode/benchmarks/recall/speed/placement.json">18 / 297 ms</a> before, <a href="/docs-cn/context-mode/benchmarks/recall/speed/placement.json">16 / 54 ms</a> after.</li>
-  <li><strong>Under load.</strong> Bursts of 10 sub-agents every 75 seconds: thread read p50 <a href="/docs-cn/context-mode/benchmarks/recall/speed/load-rerun.json">15 ms</a>, p99 <a href="/docs-cn/context-mode/benchmarks/recall/speed/load-rerun.json">145 ms</a>, with <a href="/docs-cn/context-mode/benchmarks/recall/speed/load-rerun.json">0 read failures</a> in every window.</li>
+  <li><strong>与网关同址的对象。</strong>新线程对象现在开在网关自己的区域：<a href="/docs-cn/context-mode/benchmarks/recall/speed/placement.json">5 次尝试 4 次成功</a>。召回的线程读取，p50 / p90：之前 <a href="/docs-cn/context-mode/benchmarks/recall/speed/placement.json">18 / 297 ms</a>，之后 <a href="/docs-cn/context-mode/benchmarks/recall/speed/placement.json">16 / 54 ms</a>。</li>
+  <li><strong>负载之下。</strong>每 75 秒一波 10 个子智能体：线程读取 p50 <a href="/docs-cn/context-mode/benchmarks/recall/speed/load-rerun.json">15 ms</a>，p99 <a href="/docs-cn/context-mode/benchmarks/recall/speed/load-rerun.json">145 ms</a>，每个窗口内<a href="/docs-cn/context-mode/benchmarks/recall/speed/load-rerun.json">读取失败 0 次</a>。</li>
 </ul>
 <!-- /RECALL_AB_RESULT -->
-<h3 id="owner-session">The owner's main session</h3>
+<h3 id="作者的主会话">作者的主会话</h3>
 <ul>
-  <li><strong>Session.</strong> The owner's main Claude Code session, 2026-10-02, from 15:25 to 18:52 UTC (Recall turned on at 17:25). Read from the gateway's ledger.</li>
-  <li><strong>Before.</strong> 11 requests, 757,803 tokens per request on average.</li>
-  <li><strong>After.</strong> 29 requests where Recall held the layout: 150,638 tokens per request on average. On 6 requests Recall stepped aside and sent the full history, 799,413 tokens. The client still held its full history of about 17 MB.</li>
-  <li><strong>Health.</strong> 0 upstream errors. Claude Code did not compact in this window.</li>
-  <li><strong>Evidence.</strong> <a href="/docs-cn/context-mode/benchmarks/data/recall-live-canary-2026-10-02.json">Session JSON</a>.</li>
+  <li><strong>会话。</strong>作者的主 Claude Code 会话，2026-10-02，15:25 到 18:52 UTC（17:25 开启召回）。数据读自网关的台账。</li>
+  <li><strong>之前。</strong>11 个请求，平均每请求 757,803 token。</li>
+  <li><strong>之后。</strong>召回持有编排的 29 个请求：平均每请求 150,638 token。有 6 个请求召回让路、发送了完整历史，共 799,413 token。客户端仍持有约 17 MB 的完整历史。</li>
+  <li><strong>健康度。</strong>上游错误 0。这一时间窗内 Claude Code 没有压缩。</li>
+  <li><strong>证据。</strong><a href="/docs-cn/context-mode/benchmarks/data/recall-live-canary-2026-10-02.json">会话 JSON</a>。</li>
 </ul>
-<h3 id="recall-probe">Recall probe: deleted tool output</h3>
+<h3 id="召回探针已删除的工具输出">召回探针：已删除的工具输出</h3>
 <ul>
-  <li><strong>Method.</strong> Real <code>claude -p</code> on Claude Opus 5.5, through the gateway. Each run planted 6 facts in tool output, then deleted the files from disk, so the facts lived only in the archive. 2 runs: 12 questions with one exact answer each.</li>
-  <li><strong>Result.</strong> 12 of 12 exact answers. The model found every one by searching with words, not by id. Evidence: <a href="/docs-cn/context-mode/benchmarks/data/recall-probe-2026-10-02-run1.json">run 1 JSON</a>, <a href="/docs-cn/context-mode/benchmarks/data/recall-probe-2026-10-02-run2.json">run 2 JSON</a>.</li>
+  <li><strong>方法。</strong>Claude Opus 5.5 上的真实 <code>claude -p</code>，经网关。每次运行在工具输出里埋入 6 条事实，然后从磁盘删除文件，让事实只活在归档里。2 次运行：12 个问题，每个只有一个精确答案。</li>
+  <li><strong>结果。</strong>12 中 12 精确作答。模型都是靠词搜索找到的，不是靠 id。证据：<a href="/docs-cn/context-mode/benchmarks/data/recall-probe-2026-10-02-run1.json">第 1 次 JSON</a>、<a href="/docs-cn/context-mode/benchmarks/data/recall-probe-2026-10-02-run2.json">第 2 次 JSON</a>。</li>
 </ul>
-<h3 id="decisions-check">Decisions check</h3>
+<h3 id="决定核验">决定核验</h3>
 <ul>
-  <li><strong>Method.</strong> The user answers a question early in a session. Later, in the same conversation and in a new one, the agent reaches the point where it would ask it again. A second worktree of the same project runs the same task.</li>
-  <li><strong>Result.</strong> 0 re-asks: the model followed the decision. The decision stays with its own worktree.</li>
+  <li><strong>方法。</strong>用户在会话早期回答一个问题。稍后，在同一条会话与一条新会话里，智能体走到本会再次发问的节点。同一项目的第二个工作树跑同样的任务。</li>
+  <li><strong>结果。</strong>再问 0 次：模型遵循了那个决定。决定留在它自己的工作树里。</li>
 </ul>
 
-<h2 id="verify">Verify it yourself</h2>
-<p>Every evidence file holds the token counts of each call and the list price we used, so you can recompute every dollar yourself. A checking script is available on request.</p>
+<h2 id="自己动手核验">自己动手核验</h2>
+<p>每份证据文件都保存着每次调用的 token 计数与我们采用的牌价，你可以自己把每一美元重算一遍。核验脚本可应请求提供。</p>
 
-<h2 id="compared">Compared with other approaches</h2>
-<p>From each vendor's own pages, read on 2026-10-02. "Not stated" means the page we read does not say.</p>
+<h2 id="与其他方案对比">与其他方案对比</h2>
+<p>下表内容取自各家自己的页面，读取于 2026-10-02。"未提及"表示我们读到的那页没有写。</p>
 <div class="tablewrap"><table class="plain">
-  <thead><tr><th>Approach</th><th>Keeps every detail recallable</th><th>Exact copy</th><th>Knows what changed</th><th>Cost on a long session</th><th>No change to how you work</th></tr></thead>
+  <thead><tr><th>方案</th><th>每个细节都可召回</th><th>精确副本</th><th>知道什么变了</th><th>长会话上的成本</th><th>不改变你的工作方式</th></tr></thead>
   <tbody>
-    <tr class="us"><td><strong>Context Mode Recall</strong></td><td>Yes. Every older message and tool call is archived, word for word except masked secrets and e-mail addresses.</td><td>Yes, by id. Images come back as images.</td><td>Yes. A file read later edited says "changed at"; "as of" asks what was known then.</td><td>Each request carries your recent work and the index, not the whole history.</td><td>Yes, after one setup command.</td></tr>
-    <tr><td><a href="https://code.claude.com/docs/en/how-claude-code-works">Claude Code auto-compact</a></td><td>No. Older history becomes a summary; early instructions can get lost.</td><td>No</td><td>No</td><td>Grows with every turn until the window, then drops to the summary.</td><td>Yes, it is built in.</td></tr>
-    <tr><td>Memory tools: <a href="https://docs.mem0.ai/integrations/claude-code">mem0</a>, <a href="https://github.com/supermemoryai/claude-supermemory">supermemory</a>, <a href="https://github.com/thedotmack/claude-mem">claude-mem</a></td><td>What the tool chose to keep: facts, notes or saved conversations</td><td>Not stated</td><td>Not stated</td><td>The client still sends its full history and compacts at its window. The tool adds its own tokens.</td><td>A plugin or hooks on each machine.</td></tr>
+    <tr class="us"><td><strong>Context Mode 召回</strong></td><td>是。每条更早的消息与工具调用都被归档，逐字保留，只对已打码的机密与邮箱地址做遮蔽。</td><td>是，按 id。图片以图片形式回来。</td><td>是。后来被编辑的文件读取会标"已变更"；"as of"查询那时知道什么。</td><td>每个请求带你的近期工作与索引，不带整段历史。</td><td>是，一条接入命令之后即可。</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/how-claude-code-works">Claude Code 自动压缩</a></td><td>否。更早的历史变成摘要；早期指令可能丢失。</td><td>否</td><td>否</td><td>每一轮都在涨，直到窗口上限，然后掉到摘要。</td><td>是，内建。</td></tr>
+    <tr><td>记忆工具：<a href="https://docs.mem0.ai/integrations/claude-code">mem0</a>、<a href="https://github.com/supermemoryai/claude-supermemory">supermemory</a>、<a href="https://github.com/thedotmack/claude-mem">claude-mem</a></td><td>工具选择保留的东西：事实、笔记或存下的对话</td><td>未提及</td><td>未提及</td><td>客户端仍然发送完整历史，并在窗口处压缩。工具另加自己的 token。</td><td>每台机器装插件或钩子。</td></tr>
   </tbody>
 </table></div>
-<p><strong>Where Context Mode differs.</strong> Recall does not choose what to keep. It keeps everything, points to it from the index, and lets the agent fetch the exact item. It also shortens what each request carries, which a memory tool does not do.</p>
-<p><strong>Where others are stronger.</strong></p>
+<p><strong>Context Mode 的不同之处。</strong>召回不挑拣保留什么。它保留一切，从索引指向它们，让智能体取回精确的条目。它还缩短每个请求携带的内容，这是记忆工具做不到的。</p>
+<p><strong>它们更强的地方。</strong></p>
 <ul>
-  <li>Auto-compact needs no account and no network hop, and it works the same in every Claude Code setup.</li>
-  <li>Memory tools cover more clients, such as Cursor. Recall works in the apps Context Mode connects: Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi.</li>
-  <li>A summary is short. Recall's index grows with the session, and an agent that does not search can miss what only the archive holds.</li>
+  <li>自动压缩不需要账号、不经过网络跳，而且在每一种 Claude Code 配置下表现一致。</li>
+  <li>记忆工具覆盖更多客户端，比如 Cursor。召回则工作在 Context Mode 连接的那些应用里：Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi。</li>
+  <li>摘要很短。召回的索引随会话增长，不去搜索的智能体会错过只存在于归档里的东西。</li>
 </ul>
 
-<h2 id="privacy">Privacy and retention</h2>
+<h2 id="隐私与保留">隐私与保留</h2>
 <ul>
-  <li><strong>Where it lives.</strong> In your account's own store on the gateway. Your account is the wall between tenants.</li>
-  <li><strong>Masking.</strong> Before archived text is stored, known secret formats and e-mail addresses are masked, as in <a href="/docs-cn/context-mode/docs/search">Search</a>. Everything else reads back word for word.</li>
-  <li><strong>Retention.</strong> Older work is kept for your retention period (default 90 days), then deleted each night. Facts learned from it stay, with their link marked as expired.</li>
-  <li><strong>Deletion.</strong> "Forget this project" deletes the project's archive, its search index and every fact that came from it.</li>
-  <li><strong>Team.</strong> Nothing is shared with your team unless you turn on sharing for that project.</li>
-  <li><strong>Subagents.</strong> A subagent searches in its parent conversation's scope.</li>
+  <li><strong>它住在哪里。</strong>在网关上你账号自己的存储里。你的账号就是租户之间的墙。</li>
+  <li><strong>打码。</strong>归档文本存储之前，已知的机密格式与邮箱地址会被打码，与<a href="/docs-cn/context-mode/docs/search">搜索</a>一致。其余内容读回来逐字不差。</li>
+  <li><strong>保留。</strong>更早的工作按你的保留期保存（默认 90 天），每晚删除过期者。从中学到的事实留下，其链接标为已过期。</li>
+  <li><strong>删除。</strong>"忘记这个项目"删除该项目的归档、它的搜索索引，以及从它而来的每一条事实。</li>
+  <li><strong>团队。</strong>你不为某个项目打开共享，就不会与团队共享任何东西。</li>
+  <li><strong>子智能体。</strong>子智能体在其父会话的作用域内搜索。</li>
 </ul>
 
-<h2 id="limits">Limits</h2>
+<h2 id="限制">限制</h2>
 <ul>
-  <li><strong>Codex and other apps.</strong> Recall works in every connected app, and was tested live on Claude Code and Codex.</li>
-  <li><strong>Sample size.</strong> The paired runs have 3 and 4 pairs on Claude Opus 5.5. The token figures come from one person's real sessions. The recall probe has 12 questions; the decisions check is one scenario.</li>
-  <li><strong>The agent must search.</strong> An older detail is in the archive, not in view. If the model does not search, it does not see it. The index and the tool description tell it when to search.</li>
-  <li><strong>A cache write per layout.</strong> Each new layout writes the shorter prompt to the cache once. Recall only does it at the moments listed above.</li>
-  <li><strong>Masked text.</strong> A masked secret or e-mail address cannot be read back.</li>
+  <li><strong>Codex 与其他应用。</strong>召回在每个连接的应用里都可用，并已在 Claude Code 与 Codex 上实测。</li>
+  <li><strong>样本量。</strong>配对运行在 Claude Opus 5.5 上各有 3 组与 4 组配对。token 数字来自一个人的真实会话。召回探针有 12 个问题；决定核验只有一个场景。</li>
+  <li><strong>智能体必须搜索。</strong>更早的细节在归档里，不在眼前。模型不搜索就看不见。索引与工具描述会告诉它何时搜索。</li>
+  <li><strong>每次编排一次缓存写入。</strong>每次新编排把更短的提示词写进缓存一次。召回只在上文列出的时刻这么做。</li>
+  <li><strong>已打码的文本。</strong>被打码的机密或邮箱地址无法原样读回。</li>
 </ul>
 
-<p>Compared with other tools: see the <a href="/docs-cn/context-mode/docs/landscape#memory">landscape</a>.</p>
+<p>与其他工具对比：见<a href="/docs-cn/context-mode/docs/landscape#memory">生态格局</a>。</p>
 
 <div class="next">
-  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">Connect your agent</a>
-  <a class="btn btn-ghost" href="/docs-cn/context-mode/recall">Recall overview</a>
-  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/memory">Memory</a>
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">接入你的智能体</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/recall">召回概览</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/memory">记忆</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/active-context"><span>Previous</span><b>Active Context</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/memory"><span>Next</span><b>Memory</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#summary">Summary</a><a href="#before-after">One long session, two endings</a><a href="#problem">The problem</a><a href="#how-it-works">How it works</a><a href="#finding">Finding things: context-mode-search</a><a href="#decisions">Decisions</a><a href="#scopes">Scopes</a><a href="#settings">Settings</a><a href="#terminal">What you see in the terminal</a><a href="#savings">What you save</a><a href="#try-it">Try it in 5 minutes</a><a href="#with-memory">Recall and Memory together</a><a href="#evaluation">Evaluation</a><a href="#verify">Verify it yourself</a><a href="#compared">Compared with other approaches</a><a href="#privacy">Privacy and retention</a><a href="#limits">Limits</a></aside></main>
+<nav class="doc-pager" aria-label="上一篇与下一篇"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/active-context"><span>上一篇</span><b>活动上下文</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/memory"><span>下一篇</span><b>记忆</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#摘要">摘要</a><a href="#一条长会话两种结局">一条长会话，两种结局</a><a href="#问题所在">问题所在</a><a href="#工作原理">工作原理</a><a href="#找回东西context-mode-search">找回东西：context-mode-search</a><a href="#决定">决定</a><a href="#作用域">作用域</a><a href="#设置">设置</a><a href="#你在终端里看到什么">你在终端里看到什么</a><a href="#你省下多少">你省下多少</a><a href="#5-分钟试一试">5 分钟试一试</a><a href="#召回与记忆协同">召回与记忆，协同工作</a><a href="#评估">评估</a><a href="#自己动手核验">自己动手核验</a><a href="#与其他方案对比">与其他方案对比</a><a href="#隐私与保留">隐私与保留</a><a href="#限制">限制</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

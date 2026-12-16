@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Session resume docs: claude --resume anywhere — Context Mode</title>
-<meta name="description" content="How Context Mode keeps each conversation, and how one command rebuilds it as a native Claude Code or Codex session on any machine.">
+<title>会话续接文档：claude --resume 随处可用 — Context Mode</title>
+<meta name="description" content="Context Mode 如何保存每段对话，以及一条命令如何在任何机器上把它重建为原生的 Claude Code 或 Codex 会话。">
 <link rel="canonical" href="https://contextmode.ai/docs/session-resume">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/session-resume.md" title="Session resume docs: claude --resume anywhere — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Session resume docs: claude --resume anywhere — Context Mode">
-<meta property="og:description" content="How Context Mode keeps each conversation, and how one command rebuilds it as a native Claude Code or Codex session on any machine.">
+<meta property="og:title" content="会话续接文档：claude --resume 随处可用 — Context Mode">
+<meta property="og:description" content="Context Mode 如何保存每段对话，以及一条命令如何在任何机器上把它重建为原生的 Claude Code 或 Codex 会话。">
 <meta property="og:url" content="https://contextmode.ai/docs/session-resume">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-session-resume.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-session-resume.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · Session resume: Resume any session, on any machine.">
+<meta property="og:image:alt" content="文档 · 会话续接：续接任意会话，在任何机器上。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Session resume docs: claude --resume anywhere — Context Mode">
-<meta name="twitter:description" content="How Context Mode keeps each conversation, and how one command rebuilds it as a native Claude Code or Codex session on any machine.">
+<meta name="twitter:title" content="会话续接文档：claude --resume 随处可用 — Context Mode">
+<meta name="twitter:description" content="Context Mode 如何保存每段对话，以及一条命令如何在任何机器上把它重建为原生的 Claude Code 或 Codex 会话。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-session-resume.png">
-<meta name="twitter:image:alt" content="Docs · Session resume: Resume any session, on any machine.">
+<meta name="twitter:image:alt" content="文档 · 会话续接：续接任意会话，在任何机器上。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/session-resume#article","headline":"Session resume docs: claude --resume anywhere","description":"How Context Mode keeps each conversation, and how one command rebuilds it as a native Claude Code or Codex session on any machine.","url":"https://contextmode.ai/docs/session-resume","mainEntityOfPage":"https://contextmode.ai/docs/session-resume","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-session-resume.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/session-resume#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Session resume","item":"https://contextmode.ai/docs/session-resume"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,87 +208,87 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume" aria-current="page">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Session resume</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume" aria-current="page">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Session resume</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/session-resume.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Session resume docs: claude --resume and codex resume anywhere</h1>
-<p class="lede answer">The gateway keeps a copy of each conversation that goes through it. One command rebuilds that copy as a native Claude Code or Codex session on any machine, and the client's own resume command opens it.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume" aria-current="page">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav><article class="doc"><details class="doc-mnav"><summary>会话续接</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume" aria-current="page">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">会话续接</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/session-resume.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>会话续接文档：claude --resume 与 codex resume 随处可用</h1>
+<p class="lede answer">网关为每段经过它的对话留有一份副本。一条命令就能在任何机器上把这份副本重建为原生的 Claude Code 或 Codex 会话，再用客户端自己的续接命令打开。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">One command that rebuilds the gateway&#39;s copy of a conversation as a native Claude Code or Codex session.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Developers who move between machines, or between Claude Code and Codex.</dd></div>
-  <div><dt class="k">Clients</dt><dd class="v">Claude Code, opened with <code>claude --resume</code>, and Codex, opened with <code>codex resume</code>. The Codex writer was tested with Codex 0.156.1. Not available in Claude Desktop, T3 Code, OpenCode or Pi.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">Not a cost feature. For the gateway as a whole, see <a href="/docs-cn/context-mode/benchmarks/platforms">Benchmarks</a>.</dd></div>
-  <div><dt class="k">Limits</dt><dd class="v">Resume brings back message text, tool names and a summary before the latest 200 messages, not every tool output. The command expires after 15 minutes.</dd></div>
+  <div><dt class="k">这是什么</dt><dd class="v">一条命令，把网关留存的对话副本重建为原生的 Claude Code 或 Codex 会话。</dd></div>
+  <div><dt class="k">适合谁</dt><dd class="v">在多台机器之间、或在 Claude Code 与 Codex 之间来回切换的开发者。</dd></div>
+  <div><dt class="k">客户端</dt><dd class="v">Claude Code，用 <code>claude --resume</code> 打开；Codex，用 <code>codex resume</code> 打开。Codex 写入器经 Codex 0.156.1 测试。Claude Desktop、T3 Code、OpenCode 与 Pi 不支持。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">这不是省钱功能。要看网关整体的数据，见<a href="/docs-cn/context-mode/benchmarks/platforms">基准测试</a>。</dd></div>
+  <div><dt class="k">限制</dt><dd class="v">续接会带回消息文本、工具名，以及最新 200 条消息之前的摘要，而不是每条工具输出。命令 15 分钟后过期。</dd></div>
 </dl>
 </section>
 
 
-<h2 id="saved">What is saved</h2>
-<p>Each request to <code>gateway.context-mode.com</code> adds its new messages to the copy of your workspace. A workspace is one project and one worktree. Each session in it is kept apart. Saving happens before the gateway changes anything, and the request that goes to the model is the same with or without it.</p>
+<h2 id="保存了什么">保存了什么</h2>
+<p>发往 <code>gateway.context-mode.com</code> 的每个请求都会把新消息追加到你工作区的副本。一个工作区是一个项目加一个 worktree。其中的每条会话各自分开保存。保存在网关做任何改动之前发生，发给模型的请求无论是否开启都一样。</p>
 <div class="specs">
-  <div><span class="k">per session</span><span class="v">the latest 200 messages</span></div>
-  <div><span class="k">older messages</span><span class="v">a summary, updated every 20 messages by a model on Cloudflare Workers AI. Your Claude or OpenAI account is not used.</span></div>
-  <div><span class="k">text</span><span class="v">each text block, cut at 6,000 characters</span></div>
-  <div><span class="k">tool calls</span><span class="v">the tool's name only, shown as <code>(tool: Bash)</code>. Tool output is not replayed.</span></div>
-  <div><span class="k">removed</span><span class="v">text the client adds on its own, such as Claude Code's system reminders</span></div>
+  <div><span class="k">每条会话</span><span class="v">最新 200 条消息</span></div>
+  <div><span class="k">更早的消息</span><span class="v">一份摘要，由 Cloudflare Workers AI 上的模型每 20 条消息更新一次。不使用你的 Claude 或 OpenAI 账户。</span></div>
+  <div><span class="k">文本</span><span class="v">每个文本块，在 6,000 个字符处截断</span></div>
+  <div><span class="k">工具调用</span><span class="v">只存工具名，显示为 <code>(tool: Bash)</code>。工具输出不会重放。</span></div>
+  <div><span class="k">剔除</span><span class="v">客户端自行附加的文本，比如 Claude Code 的系统提醒</span></div>
 </div>
-<p>Sessions that went direct to Anthropic or OpenAI are not saved. Connect each machine with <code>npx @context-mode/cli</code>, as in the <a href="/docs-cn/context-mode/docs/quick-start">quick start</a>.</p>
+<p>直连 Anthropic 或 OpenAI 的会话不会被保存。按<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>的做法，用 <code>npx @context-mode/cli</code> 接入每台机器。</p>
 
-<h2 id="resume">Resume on another machine</h2>
+<h2 id="在另一台机器上续接">在另一台机器上续接</h2>
 <ol>
-  <li>Open <a href="https://console.contextmode.ai/app/resume">Sessions</a> in the console. Each workspace shows its saved turns, its last topic and when it was last used.</li>
-  <li>Click <strong>Open in Claude Code</strong> or <strong>Open in Codex</strong>. The buttons are off for a workspace with no saved turns.</li>
-  <li>Copy the command. It works for 15 minutes.</li>
-  <li>On the other machine, go to the project folder and paste it. You need <code>curl</code>, Node.js and the client installed.</li>
+  <li>在控制台打开<a href="https://console.contextmode.ai/app/resume">会话</a>。每个工作区显示其已保存的轮次、最近的话题与最后使用时间。</li>
+  <li>点击<strong>在 Claude Code 中打开</strong>或<strong>在 Codex 中打开</strong>。没有已保存轮次的工作区，按钮为不可用。</li>
+  <li>复制命令。15 分钟内有效。</li>
+  <li>在另一台机器上进入项目文件夹并粘贴执行。你需要装好 <code>curl</code>、Node.js 和客户端。</li>
 </ol>
-<p>The console fills in the host and the token. The command has this shape:</p>
+<p>主机与 token 由控制台填好。命令形如：</p>
 <pre><code>curl -fsSL https://&lt;host&gt;/cm-resume.mjs -o /tmp/cm-resume.mjs \
   &amp;&amp; node /tmp/cm-resume.mjs --gw https://&lt;host&gt; --handoff 'scope=…&amp;t=…' --launch</code></pre>
-<p>The script downloads the copy, writes a session file for the folder you are in, and starts <code>claude --resume &lt;id&gt;</code> or <code>codex resume &lt;id&gt;</code>. The project can sit at a different path than on the first machine. Nothing keeps running after the client exits.</p>
+<p>脚本会下载副本，为你当前所在的文件夹写入一个会话文件，并启动 <code>claude --resume &lt;id&gt;</code> 或 <code>codex resume &lt;id&gt;</code>。项目可以位于与第一台机器不同的路径。客户端退出后没有任何东西继续运行。</p>
 
-<h2 id="files">Where the file goes</h2>
+<h2 id="文件写到哪里">文件写到哪里</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>Client</th><th>File written</th><th>Opened with</th></tr></thead>
+  <thead><tr><th>客户端</th><th>写入的文件</th><th>打开方式</th></tr></thead>
   <tbody>
     <tr><td>Claude Code</td><td><code>~/.claude/projects/&lt;folder&gt;/&lt;id&gt;.jsonl</code></td><td><code>claude --resume &lt;id&gt;</code></td></tr>
-    <tr><td>Codex</td><td><code>~/.codex/sessions/YYYY/MM/DD/rollout-&lt;time&gt;-&lt;id&gt;.jsonl</code> (under <code>$CODEX_HOME</code> if set)</td><td><code>codex resume &lt;id&gt;</code></td></tr>
+    <tr><td>Codex</td><td><code>~/.codex/sessions/YYYY/MM/DD/rollout-&lt;time&gt;-&lt;id&gt;.jsonl</code>（设置了 <code>$CODEX_HOME</code> 时在其下）</td><td><code>codex resume &lt;id&gt;</code></td></tr>
   </tbody>
 </table></div>
-<p>Both are the client's own file format. The Codex writer was tested with Codex 0.156.1 through <code>codex exec resume</code>.</p>
+<p>两者都是客户端自己的文件格式。Codex 写入器经 <code>codex exec resume</code> 用 Codex 0.156.1 测试。</p>
 
-<h2 id="switch">Switch between Claude Code and Codex</h2>
-<p>The copy belongs to the workspace, whichever client wrote it. A conversation from Claude Code opens in Codex, and a Codex conversation opens in Claude Code.</p>
+<h2 id="在-Claude-Code-与-Codex-之间切换">在 Claude Code 与 Codex 之间切换</h2>
+<p>副本属于工作区，无论哪个客户端写入。Claude Code 的对话可以在 Codex 中打开，Codex 的对话也可以在 Claude Code 中打开。</p>
 
-<h2 id="workspace">One workspace, one conversation</h2>
-<p>The console hands off a whole workspace. The script joins its 50 most recent sessions into one conversation, oldest message first. The console has no picker for a single session.</p>
+<h2 id="一个工作区一段对话">一个工作区一段对话</h2>
+<p>控制台交接的是整个工作区。脚本会把其中最近的 50 条会话拼成一段对话，最早的消息在前。控制台不提供挑选单条会话的入口。</p>
 
-<h2 id="access">Access</h2>
-<p>The command carries a token that expires after 15 minutes and reads only your own account's workspaces. No API key or admin key is in it. Until it expires, anyone who has the command can read that conversation, so do not paste it into a shared channel.</p>
+<h2 id="访问">访问</h2>
+<p>命令携带一个 15 分钟后过期的 token，只能读取你自己账户的工作区。其中不含 API key 或管理员 key。在过期之前，任何拿到这条命令的人都能读到这段对话，所以不要把它贴进共享频道。</p>
 
-<h2 id="cost">Cost</h2>
-<p>On the first request after a resume, the client sends the rebuilt conversation to the model, as it does with any resumed session. A long history adds tokens to that request.</p>
+<h2 id="开销">开销</h2>
+<p>续接后的第一个请求会把重建的对话发给模型，与任何续接的会话一样。较长的历史会给该请求增加 token。</p>
 
-<h2 id="compared">Compared with built-in resume</h2>
+<h2 id="与内置续接对比">与内置续接对比</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th></th><th class="us">Context Mode</th><th><code>claude --resume</code></th><th><code>codex resume</code></th><th>Claude Code in the cloud</th></tr></thead>
+  <thead><tr><th></th><th class="us">Context Mode</th><th><code>claude --resume</code></th><th><code>codex resume</code></th><th>云端 Claude Code</th></tr></thead>
   <tbody>
-    <tr><td>Where sessions live</td><td class="us">the gateway</td><td>this computer</td><td>this computer</td><td>cloud infrastructure, for sessions that run there</td></tr>
-    <tr><td>On another machine</td><td class="us">one command</td><td>copy the file yourself</td><td>copy the file yourself</td><td>open it in a browser, the phone or the Desktop app; <code>--teleport</code> pulls it into a terminal. From the CLI, "you can't push an existing terminal session to the cloud".</td></tr>
-    <tr><td>Local file deleted</td><td class="us">rebuilt from the copy</td><td>session gone</td><td>session gone</td><td>not affected: the session runs in the cloud</td></tr>
-    <tr><td>Other client</td><td class="us">Claude Code or Codex</td><td>no</td><td>no</td><td>Claude Code only</td></tr>
-    <tr><td>What comes back</td><td class="us">message text, tool names, a summary before the latest 200 messages</td><td>the whole local file</td><td>the whole local file</td><td>the cloud session</td></tr>
+    <tr><td>会话存在哪里</td><td class="us">网关</td><td>本机</td><td>本机</td><td>云基础设施，仅限在那里运行的会话</td></tr>
+    <tr><td>换一台机器</td><td class="us">一条命令</td><td>自己复制文件</td><td>自己复制文件</td><td>在浏览器、手机或 Desktop 应用里打开；<code>--teleport</code> 可把它拉进终端。CLI 侧则“无法把已有的终端会话推上云端”。</td></tr>
+    <tr><td>本地文件被删</td><td class="us">从副本重建</td><td>会话丢失</td><td>会话丢失</td><td>不受影响：会话运行在云端</td></tr>
+    <tr><td>其他客户端</td><td class="us">Claude Code 或 Codex</td><td>不支持</td><td>不支持</td><td>仅 Claude Code</td></tr>
+    <tr><td>能带回来什么</td><td class="us">消息文本、工具名、最新 200 条消息之前的摘要</td><td>整个本地文件</td><td>整个本地文件</td><td>云端会话</td></tr>
   </tbody>
 </table></div>
-<p>Context Mode brings back a local session when its file is on another machine or gone, in Claude Code or Codex, with one command. Built-in resume brings back more detail, because it reads the full file with tool output. <a href="https://code.claude.com/docs/en/claude-code-on-the-web">Claude Code in the cloud</a> runs the session on cloud infrastructure, so it is on every device from the start; it is for Pro, Max and Team plans and some Enterprise seats, and it covers Claude Code only.</p>
+<p>Context Mode 能在本地文件在另一台机器上或已丢失时，用一条命令把会话带回来，Claude Code 与 Codex 都可以。内置续接能带回更多细节，因为它读取含工具输出的完整文件。<a href="https://code.claude.com/docs/en/claude-code-on-the-web">云端 Claude Code</a> 让会话跑在云基础设施上，因此一开始就存在于每台设备；它面向 Pro、Max 与 Team 套餐及部分 Enterprise 席位，且只覆盖 Claude Code。</p>
 
-<p>Compared with other tools: see the <a href="/docs-cn/context-mode/docs/landscape#sessions">landscape</a>.</p>
+<p>与其他工具的对比：见<a href="/docs-cn/context-mode/docs/landscape#sessions">生态格局</a>。</p>
 
 <div class="next">
-  <a href="/docs-cn/context-mode/docs/quick-start" class="btn btn-primary">Quick start →</a>
-  <a href="/docs-cn/context-mode/session-resume" class="btn btn-ghost">Session resume</a>
-  <a href="/docs-cn/context-mode/docs/benchmarks" class="btn btn-ghost">Benchmarks</a>
+  <a href="/docs-cn/context-mode/docs/quick-start" class="btn btn-primary">快速开始 →</a>
+  <a href="/docs-cn/context-mode/session-resume" class="btn btn-ghost">会话续接</a>
+  <a href="/docs-cn/context-mode/docs/benchmarks" class="btn btn-ghost">基准测试</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/search"><span>Previous</span><b>Search</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/skills"><span>Next</span><b>Skills</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#saved">What is saved</a><a href="#resume">Resume on another machine</a><a href="#files">Where the file goes</a><a href="#switch">Switch between Claude Code and Codex</a><a href="#workspace">One workspace, one conversation</a><a href="#access">Access</a><a href="#cost">Cost</a><a href="#compared">Compared with built-in resume</a></aside></main>
+<nav class="doc-pager" aria-label="上一页与下一页"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/search"><span>上一页</span><b>搜索</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/skills"><span>下一页</span><b>技能</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#保存了什么">保存了什么</a><a href="#在另一台机器上续接">在另一台机器上续接</a><a href="#文件写到哪里">文件写到哪里</a><a href="#在-Claude-Code-与-Codex-之间切换">在 Claude Code 与 Codex 之间切换</a><a href="#一个工作区一段对话">一个工作区一段对话</a><a href="#访问">访问</a><a href="#开销">开销</a><a href="#与内置续接对比">与内置续接对比</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

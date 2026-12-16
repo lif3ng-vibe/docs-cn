@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>How Active Context works — Context Mode</title>
-<meta name="description" content="What happens at 89% and at 100% of your limit, what stays in the thread, what moves to the archive, and why 1M costs less than 200K.">
+<title>活动上下文如何工作 — Context Mode</title>
+<meta name="description" content="达到限额的 89% 与 100% 时会发生什么，线程里留下什么、什么移入归档，以及为什么 1M 反而比 200K 更省钱。">
 <link rel="canonical" href="https://contextmode.ai/docs/active-context">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/active-context.md" title="How Active Context works — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="How Active Context works — Context Mode">
-<meta property="og:description" content="What happens at 89% and at 100% of your limit, what stays in the thread, what moves to the archive, and why 1M costs less than 200K.">
+<meta property="og:title" content="活动上下文如何工作 — Context Mode">
+<meta property="og:description" content="达到限额的 89% 与 100% 时会发生什么，线程里留下什么、什么移入归档，以及为什么 1M 反而比 200K 更省钱。">
 <meta property="og:url" content="https://contextmode.ai/docs/active-context">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-active-context.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-active-context.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · Active Context: How Active Context works.">
+<meta property="og:image:alt" content="文档 · 活动上下文：活动上下文如何工作。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="How Active Context works — Context Mode">
-<meta name="twitter:description" content="What happens at 89% and at 100% of your limit, what stays in the thread, what moves to the archive, and why 1M costs less than 200K.">
+<meta name="twitter:title" content="活动上下文如何工作 — Context Mode">
+<meta name="twitter:description" content="达到限额的 89% 与 100% 时会发生什么，线程里留下什么、什么移入归档，以及为什么 1M 反而比 200K 更省钱。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-active-context.png">
-<meta name="twitter:image:alt" content="Docs · Active Context: How Active Context works.">
+<meta name="twitter:image:alt" content="文档 · 活动上下文：活动上下文如何工作。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/active-context#article","headline":"How Active Context works","description":"What happens at 89% and at 100% of your limit, what stays in the thread, what moves to the archive, and why 1M costs less than 200K.","url":"https://contextmode.ai/docs/active-context","mainEntityOfPage":"https://contextmode.ai/docs/active-context","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-active-context.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/active-context#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Active Context","item":"https://contextmode.ai/docs/active-context"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,101 +208,101 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context" aria-current="page">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Active Context</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context" aria-current="page">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Active Context</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/active-context.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Active Context: 200K, 500K or 1M</h1>
-<p class="lede answer">The Active Context sets how much conversation a thread may carry before the gateway moves its oldest parts to the archive. You set it once, in Settings, and it applies to every connected app on every machine.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context" aria-current="page">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav><article class="doc"><details class="doc-mnav"><summary>活动上下文</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context" aria-current="page">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">活动上下文</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/active-context.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>活动上下文：200K、500K 或 1M</h1>
+<p class="lede answer">活动上下文决定一条线程在网关把最旧的部分移入归档之前，可以携带多少对话。你在设置里一次设定，它就对每台机器上每个已接入的应用生效。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">How much conversation a thread may carry before the gateway moves its oldest parts to the archive: 200K, 500K or 1M tokens.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Anyone with long coding agent sessions.</dd></div>
-  <div><dt class="k">Clients</dt><dd class="v">Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi, set once per account in Settings.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">Not a cost feature. For the gateway as a whole, see <a href="/docs-cn/context-mode/benchmarks/platforms">Benchmarks</a>.</dd></div>
-  <div><dt class="k">Limits</dt><dd class="v">An image older than the kept tail is replaced by a short note and cannot be read back. The model&#39;s own window is a separate, hard limit.</dd></div>
+  <div><dt class="k">这是什么</dt><dd class="v">一条线程在网关把最旧的部分移入归档之前可以携带多少对话：200K、500K 或 1M token。</dd></div>
+  <div><dt class="k">适合谁</dt><dd class="v">跑长编码智能体会话的所有人。</dd></div>
+  <div><dt class="k">客户端</dt><dd class="v">Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi，每个账户在设置里一次设定。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">这不是省钱功能。要看网关整体的数据，见<a href="/docs-cn/context-mode/benchmarks/platforms">基准测试</a>。</dd></div>
+  <div><dt class="k">限制</dt><dd class="v">早于保留尾部的图片会被一段短注记替换，无法读回。模型自身的窗口是另一道硬性限制。</dd></div>
 </dl>
 </section>
 
 
-<h2 id="where">Where to set it</h2>
-<p>Open <a href="https://console.contextmode.ai/app/controls">Settings</a> in the console and find the <strong>Active Context</strong> card. It has three choices:</p>
+<h2 id="在哪里设置">在哪里设置</h2>
+<p>在控制台打开<a href="https://console.contextmode.ai/app/controls">设置</a>，找到<strong>活动上下文</strong>卡片。它有三个选项：</p>
 <div class="specs">
-  <div><span class="k">200K</span><span class="v">Trims often. Costs more.</span></div>
-  <div><span class="k">500K</span><span class="v">Trims sometimes.</span></div>
-  <div><span class="k">1M</span><span class="v">Recommended. Trims rarely, and the cache stays warm.</span></div>
+  <div><span class="k">200K</span><span class="v">裁剪频繁，开销更高。</span></div>
+  <div><span class="k">500K</span><span class="v">偶尔裁剪。</span></div>
+  <div><span class="k">1M</span><span class="v">推荐。极少裁剪，缓存保持温热。</span></div>
 </div>
-<p>The limit belongs to your account, not to one machine or one client. A new value reaches every request within 30 seconds.</p>
-<p>An account that has never picked a limit runs at 800K, and the card shows "now 800K" with no box selected. We recommend 1M.</p>
+<p>限额属于你的账户，不属于某一台机器或某个客户端。新值会在 30 秒内作用于每个请求。</p>
+<p>从未选过限额的账户按 800K 运行，卡片显示“当前 800K”，且不选中任何选项。我们推荐 1M。</p>
 
-<h2 id="how">How it works near the limit</h2>
-<p>The gateway measures each request before it goes to the model. It counts size from bytes, at about 3 bytes per token. When a thread grows, it acts in two steps:</p>
+<h2 id="接近限额时如何工作">接近限额时如何工作</h2>
+<p>网关在每个请求发往模型之前先做测量。它按字节计大小，约 3 字节一个 token。线程变大时，它分两步行动：</p>
 <ol>
-  <li><strong>At 89% of the limit</strong>, old tool output and long answers from the model (over 1,500 characters) move to the archive. A short pointer takes their place. The last 3 messages stay as they are.</li>
-  <li><strong>At the limit</strong>, the earliest turns move to the archive in fixed steps, until the thread fits. At a 1M limit, each step is 150,000 tokens. The last 8 messages always stay. Your first message stays too if it is under 64 KB, because that is where a rule for the whole session usually sits.</li>
+  <li><strong>达到限额的 89% 时</strong>，旧的工具输出和模型的较长回答（超过 1,500 个字符）移入归档，原地留下一个短指针。最后 3 条消息保持原样。</li>
+  <li><strong>达到限额时</strong>，最早的轮次按固定步长移入归档，直到线程装得下为止。限额为 1M 时，每步 150,000 token。最后 8 条消息始终保留。你的第一条消息只要小于 64 KB 也会保留，因为整条会话的规则通常就放在那里。</li>
 </ol>
-<p>Three things never change:</p>
+<p>无论怎么裁剪，以下几点不变：</p>
 <ul>
-  <li>The text of your own messages is never shortened. Old turns may leave the thread as a whole, and their text goes to the archive.</li>
-  <li>Images are the exception. An image older than the kept tail is replaced by a short note, and it cannot be read back.</li>
-  <li>A message that carries the model's extended thinking is never edited, because the provider checks it on the next turn.</li>
-  <li>Text is not thrown away. Every text part that leaves the thread is in the archive, and the agent can read it back with <a href="/docs-cn/context-mode/docs/search">Search</a>, byte for byte except secrets and e-mail addresses, which are masked before storage.</li>
+  <li>你自己消息的文本从不被缩短。旧轮次可能整体离开线程，其文本进入归档。</li>
+  <li>图片是例外。早于保留尾部的图片会被一段短注记替换，且无法读回。</li>
+  <li>携带模型扩展思考的消息从不被改动，因为供应商会在下一轮校验它。</li>
+  <li>文本不会被丢弃。每一份离开线程的文本都在归档里，智能体可以用<a href="/docs-cn/context-mode/docs/search">搜索</a>读回——除在存储前打码的机密与邮箱地址外，逐字节一致。</li>
 </ul>
-<p>The steps are fixed sizes on purpose. Between two steps, the start of the request stays the same, so the provider keeps reading it from its cache.</p>
+<p>步长取固定大小是有意的。两步之间，请求的开头保持不变，供应商就能继续从缓存里读取它。</p>
 
-<h2 id="window">The model's own window</h2>
-<p>The limit is your choice. The model's window is a hard wall set by the provider. The gateway keeps each thread inside that wall, whatever limit you pick, so that the client does not have to compact the conversation itself:</p>
+<h2 id="模型自身的窗口">模型自身的窗口</h2>
+<p>限额由你选。模型的窗口是供应商设下的一道硬墙。无论你选什么限额，网关都把每条线程压在墙内，让客户端不必自己去压缩对话：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Client and window</th><th>What the gateway does</th></tr></thead>
+  <thead><tr><th>客户端与窗口</th><th>网关做什么</th></tr></thead>
   <tbody>
-    <tr><td>Claude Code, on requests that ask for the 1M window</td><td>Once a thread passes 600,000 tokens, the gateway plans a cut and keeps it at or under 850,000 tokens. Claude Code's own compaction starts higher, near 967,000 tokens by our reading of Claude Code 2.1.x (Anthropic does not publish the number), so it does not start.</td></tr>
-    <tr><td>Codex</td><td>Codex compacts at 90% of the model's window: 244,800 tokens for most models (read from codex-rs 0.156.1). The gateway keeps the thread at or under 208,080 tokens, so Codex does not compact, unless you lower <code>model_context_window</code> in Codex's config.</td></tr>
-    <tr><td>Any other request, for example Claude Code on a 200K window</td><td>If the provider refuses a request as too long, the gateway cuts it to fit, sends it again, and keeps that cut for the next requests. We do not promise that the client never compacts here.</td></tr>
+    <tr><td>Claude Code，对申请 1M 窗口的请求</td><td>线程一旦超过 600,000 token，网关就计划一次裁切，把线程保持在 850,000 token 或以下。Claude Code 自身的压缩启动点更高——按我们对 Claude Code 2.1.x 的解读约在 967,000 token 附近（Anthropic 未公布该数字）——因此不会触发。</td></tr>
+    <tr><td>Codex</td><td>Codex 在模型窗口的 90% 处压缩：多数模型为 244,800 token（读自 codex-rs 0.156.1）。网关把线程保持在 208,080 token 或以下，Codex 就不会压缩——除非你调低 Codex 配置里的 <code>model_context_window</code>。</td></tr>
+    <tr><td>任何其他请求，例如 200K 窗口下的 Claude Code</td><td>如果供应商以过长为由拒绝请求，网关会裁切到能通过为止、重新发送，并在后续请求上沿用这次裁切。我们不承诺这种情况下客户端永不压缩。</td></tr>
   </tbody>
 </table></div>
-<p>A limit above the model's window does no harm: the window rule keeps the thread inside it. A limit below the window trims earlier.</p>
-<p>Claude Code asks for the 1M window with Anthropic's <code>context-1m</code> beta header. The gateway reads that header to pick the first row.</p>
+<p>限额高于模型窗口并无害处：窗口规则会把线程压在窗口内。限额低于窗口则更早裁剪。</p>
+<p>Claude Code 用 Anthropic 的 <code>context-1m</code> beta 头申请 1M 窗口。网关读取这个头来选择第一行。</p>
 
-<h2 id="choose">How to choose</h2>
-<p><strong>A lower limit does not lower your bill. It raises it.</strong> Each trim changes the start of the request, and the provider then bills the whole start again at the cache write price, not the far lower read price.</p>
-<p>We measured this live on 2026-07-29, with one pair of runs: 14 turns each, the same model and the same prompts, with only the limit changed. At a 100K limit, an older setting that is not on today's menu, the thread used 282,089 effective input tokens. At 1M it used 145,364. The 100K thread carried only 1.2% less context. Effective input tokens weigh cache reads and writes by their price, so they follow the bill. The step logic has changed since that run, so read it as the direction, not the size.</p>
+<h2 id="如何选择">如何选择</h2>
+<p><strong>更低的限额不会降低账单，反而会抬高它</strong>。每次裁剪都会改变请求的开头，供应商随后会按缓存写入价把整个开头重新计费一遍，而不是按低得多的读取价。</p>
+<p>我们在 2026-07-29 做过一次实测配对运行：各 14 轮，同一模型、同一批提示，只改限额。100K 限额（一个已不在今天选项里的旧设置）下，线程用了 282,089 个有效输入 token；1M 下用了 145,364 个。100K 线程携带的上下文只少了 1.2%。有效输入 token 按价格加权缓存读写，所以它跟着账单走。那次运行之后步进逻辑有变，请把它当作方向而非数值。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Limit</th><th>Trims</th><th>Pick it when</th></tr></thead>
+  <thead><tr><th>限额</th><th>裁剪频率</th><th>什么时候选它</th></tr></thead>
   <tbody>
-    <tr><td>1M</td><td>rarely</td><td>You want the full history and the fewest trims, so the fewest cache rewrites. This is the right choice for most teams.</td></tr>
-    <tr><td>500K</td><td>sometimes</td><td>You want old turns out of the model's view sooner and accept a higher input cost.</td></tr>
-    <tr><td>200K</td><td>often</td><td>You want the smallest thread the model reads. Expect the most trims, so the most cache rewrites.</td></tr>
+    <tr><td>1M</td><td>很少</td><td>你要完整历史、最少的裁剪，也就是最少的缓存重写。对多数团队这是正确选择。</td></tr>
+    <tr><td>500K</td><td>有时</td><td>你想让旧轮次更早退出模型视野，并接受更高的输入开销。</td></tr>
+    <tr><td>200K</td><td>频繁</td><td>你要模型读到的线程最小。预期裁剪最多，缓存重写也最多。</td></tr>
   </tbody>
 </table></div>
-<p>We measured no speed gain from a smaller limit.</p>
+<p>我们没有测到更小限额带来的速度收益。</p>
 
-<h2 id="effect">What you get</h2>
+<h2 id="你能得到什么">你能得到什么</h2>
 <ul>
-  <li><strong>The full history in the thread.</strong> At 1M, the model keeps more of the session in view, and trims are rare.</li>
-  <li><strong>A warm cache.</strong> Fewer trims mean fewer full rewrites of the request's start.</li>
-  <li><strong>Text is kept.</strong> Text that leaves the thread stays in the archive and can be read back. Old images are not kept.</li>
-  <li><strong>Fewer refusals at the window.</strong> The gateway cuts a thread before the provider can refuse it. In a simulated 60-turn Claude Code thread in our test harness, near the window, provider refusals fell from 37 to 1. In a simulated 52-turn Codex thread, they fell from 28 to 2. Each refusal costs a full extra round trip.</li>
+  <li><strong>完整历史都在线程里</strong>。1M 时，模型视野里保留更多会话内容，裁剪也很少发生。</li>
+  <li><strong>温热的缓存</strong>。裁剪越少，请求开头被整体重写的次数越少。</li>
+  <li><strong>文本保留</strong>。离开线程的文本留在归档里、可以读回。旧图片不保留。</li>
+  <li><strong>窗口处的拒绝更少</strong>。网关在供应商来得及拒绝之前就把线程裁好。在我们测试框架模拟的 60 轮 Claude Code 线程上，接近窗口处，供应商拒绝从 37 次降到 1 次；模拟的 52 轮 Codex 线程上，从 28 次降到 2 次。每一次拒绝都要多花一整个来回。</li>
 </ul>
 
-<h2 id="compared">Compared with other approaches</h2>
+<h2 id="与其他方案对比">与其他方案对比</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>Approach</th><th>Where it runs</th><th>What happens near the window</th><th>What happens to the old part</th><th>Clients</th></tr></thead>
+  <thead><tr><th>方案</th><th>运行位置</th><th>接近窗口时发生什么</th><th>旧的部分去向</th><th>客户端</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://code.claude.com/docs/en/costs">Claude Code auto-compaction</a></td><td>The client, on each machine</td><td>Claude Code summarizes the conversation</td><td>The local session file keeps the full transcript; the client gives the model no search over it</td><td>Claude Code</td></tr>
-    <tr><td><a href="https://developers.openai.com/codex/config-reference">Codex automatic compaction</a></td><td>The client, on each machine</td><td>Codex compacts the history</td><td>Keeping dropped turns is not documented</td><td>Codex</td></tr>
-    <tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">Anthropic context management</a></td><td>The Claude API, set by the app that calls it</td><td>Server-side compaction, or clearing old tool results and thinking</td><td>Removed from the request. Anthropic's docs say clearing tool results costs cache writes.</td><td>Apps built on the Claude API</td></tr>
-    <tr><td>Context Mode Active Context</td><td>The gateway, one setting per account</td><td>Old tool output moves to the archive first, then the earliest turns, in fixed steps</td><td>Text kept in the archive, searchable, and readable byte for byte except masked secrets and e-mail addresses; old images are dropped</td><td>Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/costs">Claude Code 自动压缩</a></td><td>客户端，在每台机器上</td><td>Claude Code 把对话摘要化</td><td>本地会话文件保留完整记录；客户端不提供对它的搜索</td><td>Claude Code</td></tr>
+    <tr><td><a href="https://developers.openai.com/codex/config-reference">Codex 自动压缩</a></td><td>客户端，在每台机器上</td><td>Codex 压缩历史</td><td>是否保留被丢弃的轮次未有文档说明</td><td>Codex</td></tr>
+    <tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">Anthropic 上下文管理</a></td><td>Claude API，由调用它的应用设置</td><td>服务端压缩，或清空旧工具结果与思考</td><td>从请求中移除。Anthropic 文档说明清空工具结果会产生缓存写入。</td><td>基于 Claude API 构建的应用</td></tr>
+    <tr><td>Context Mode 活动上下文</td><td>网关，每个账户一个设置</td><td>旧工具输出先移入归档，再按固定步长移入最早的轮次</td><td>文本留在归档中，可搜索，除打码的机密与邮箱地址外可逐字节读回；旧图片被丢弃</td><td>Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi</td></tr>
   </tbody>
 </table></div>
-<p><strong>Where they are stronger.</strong> Built-in compaction is free, first-party and needs no third party. A summary keeps the gist of old turns in the model's view. With Context Mode, the agent has to search the archive to see old turns again. Anthropic's context management works in any app you build on the API.</p>
-<p><strong>Where Context Mode differs.</strong> One setting covers every connected app, on every machine. Text that leaves the thread stays searchable by the agent. On Codex, and on Claude Code requests for the 1M window, the gateway cuts before the client's own compaction line, so a summary does not replace the conversation.</p>
+<p><strong>它们的优势</strong>。内置压缩免费、第一方、无需第三方。摘要能让旧轮次的要旨留在模型视野里。用 Context Mode，智能体要再看旧轮次就得搜索归档。Anthropic 的上下文管理可用于你在 API 上构建的任何应用。</p>
+<p><strong>Context Mode 的不同之处</strong>。一个设置覆盖每台机器上每个已接入的应用。离开线程的文本仍可被智能体搜索。在 Codex 上、以及在申请 1M 窗口的 Claude Code 请求上，网关都在客户端自身压缩线之前裁切，摘要不会取代对话。</p>
 
-<p>Compared with other tools: see the <a href="/docs-cn/context-mode/docs/landscape#native">landscape</a>.</p>
+<p>与其他工具的对比：见<a href="/docs-cn/context-mode/docs/landscape#native">生态格局</a>。</p>
 
 <div class="next">
-  <a href="/docs-cn/context-mode/docs/search" class="btn btn-primary">Search the archive →</a>
-  <a href="/docs-cn/context-mode/docs/instructions" class="btn btn-ghost">Instructions</a>
-  <a href="/docs-cn/context-mode/docs/how-saving-works" class="btn btn-ghost">Context Saving</a>
+  <a href="/docs-cn/context-mode/docs/search" class="btn btn-primary">搜索归档 →</a>
+  <a href="/docs-cn/context-mode/docs/instructions" class="btn btn-ghost">指令</a>
+  <a href="/docs-cn/context-mode/docs/how-saving-works" class="btn btn-ghost">上下文节省</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/prompt-caching"><span>Previous</span><b>Prompt caching</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/recall"><span>Next</span><b>Recall</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#where">Where to set it</a><a href="#how">How it works near the limit</a><a href="#window">The model's own window</a><a href="#choose">How to choose</a><a href="#effect">What you get</a><a href="#compared">Compared with other approaches</a></aside></main>
+<nav class="doc-pager" aria-label="上一页与下一页"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/prompt-caching"><span>上一页</span><b>提示词缓存</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/recall"><span>下一页</span><b>召回</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#在哪里设置">在哪里设置</a><a href="#接近限额时如何工作">接近限额时如何工作</a><a href="#模型自身的窗口">模型自身的窗口</a><a href="#如何选择">如何选择</a><a href="#你能得到什么">你能得到什么</a><a href="#与其他方案对比">与其他方案对比</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

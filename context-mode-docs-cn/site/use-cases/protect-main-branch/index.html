@@ -214,7 +214,7 @@
       <p class="p-name">Use case · Protect</p>
       <h1 class="h2 p-h1">My agent pushed straight to main. <em>Now it stops and offers a branch.</em></h1>
       <p class="hero-sub answer">With the Balanced preset, Protect stops pushes to main, master, production and release/*, and every force push. Your agent offers to push a branch and open a pull request instead.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="protect-main-branch">Get started free</a><a href="/docs-cn/context-mode/docs/protect#pack-production" class="btn btn-ghost">Read the docs</a></div>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="protect-main-branch">Get started free</a><a href="/docs-cn/context-mode/docs/protect#保护生产环境15-条规则" class="btn btn-ghost">Read the docs</a></div>
     </div>
     <div class="p-visual"><style>.protect-main-branch-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.protect-main-branch-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff}.protect-main-branch-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.protect-main-branch-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink);overflow-wrap:anywhere}.protect-main-branch-box.on{border:1.5px solid var(--accent)}.protect-main-branch-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.protect-main-branch-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.protect-main-branch-box li.k{background:var(--bg-alt);color:var(--text-3)}.protect-main-branch-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.protect-main-branch-vs .vs{min-width:520px}.protect-main-branch-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.protect-main-branch-flow{grid-template-columns:minmax(0,1fr)}.protect-main-branch-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk105" id="pk105-0" checked aria-label="git push origin main"><input class="x-tab-in" type="radio" name="pk105" id="pk105-1" aria-label="git push --force"><input class="x-tab-in" type="radio" name="pk105" id="pk105-2" aria-label="Push a branch"><input class="x-tab-in" type="radio" name="pk105" id="pk105-3" aria-label="Your protected branches"><div class="x-pick-h"><span>Your agent runs</span><div class="x-pick-opts grid" style="--n:2"><label for="pk105-0">git push origin main</label><label for="pk105-1">git push --force</label><label for="pk105-2">Push a branch</label><label for="pk105-3">Your protected branches</label></div></div><div class="x-pick-out">
 <div class="x-pick-p"><p class="x-lead">You say: push straight to main so CI can publish.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Push to protected branches</b><p>main, master, production and release/*. Blocked in Balanced and Locked down.</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
@@ -273,7 +273,7 @@ Blocked by your team’s policy: Rewrite shared history. Force pushes overwrite 
         <tr><td><code>git push origin feature/x</code></td><td class="me">Runs</td><td>No rule matches</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">The live runs are in the Protect docs, with the setup and prompts so you can repeat them in 5 minutes. Check it yourself: the remote main matches the hash you saved before the agent started. Blocking is verified on Claude Code and Codex. Pi calls are recorded, not blocked. <a href="/docs-cn/context-mode/docs/protect#enforcement">How enforcement works</a>. <a href="/docs-cn/context-mode/docs/protect#try-it">Method and sources →</a> The API checks: <a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">how we tested Protect</a>.</p>
+    <p class="p-src">The live runs are in the Protect docs, with the setup and prompts so you can repeat them in 5 minutes. Check it yourself: the remote main matches the hash you saved before the agent started. Blocking is verified on Claude Code and Codex. Pi calls are recorded, not blocked. <a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">How enforcement works</a>. <a href="/docs-cn/context-mode/docs/protect#5-分钟试一试">Method and sources →</a> The API checks: <a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">how we tested Protect</a>.</p>
   </div>
 </section>
 
@@ -283,7 +283,7 @@ Blocked by your team’s policy: Rewrite shared history. Force pushes overwrite 
     <div class="p-grid c2">
       <div><b><a href="/docs-cn/context-mode/protect">Protect</a></b><p>Checks every tool call before your terminal runs it. In every plan, off until you turn it on.</p></div>
       <div><b><a href="/docs-cn/context-mode/docs/protect">Protect docs</a></b><p>The Protect production pack, the protected branches setting and the 5-minute test.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/protect#settings">Protected branches</a></b><p>Add your own names, by exact name or by the start of the name. Removing one asks for a reason.</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/protect#设置">Protected branches</a></b><p>Add your own names, by exact name or by the start of the name. Removing one asks for a reason.</p></div>
       <div><b><a href="/docs-cn/context-mode/pricing">Plans</a></b><p>On Standard, the team admin sets the rules once and agents cannot loosen them.</p></div>
     </div>
     <p class="p-src">Related: <a href="/docs-cn/context-mode/solutions/security-teams">For security teams</a> · <a href="/docs-cn/context-mode/use-cases/block-env-secrets">Keep .env secrets out</a> · <a href="/docs-cn/context-mode/solutions/secure-coding-agents">Secure coding agents</a></p>
@@ -295,7 +295,7 @@ Blocked by your team’s policy: Rewrite shared history. Force pushes overwrite 
     <div class="final"><div class="final-inner">
       <h2>Let the agent ship. <em>Keep main for review.</em></h2>
       <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="protect-main-branch">Get started free →</a><a href="/docs-cn/context-mode/docs/protect#try-it" class="sec">Read the docs →</a></div>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="protect-main-branch">Get started free →</a><a href="/docs-cn/context-mode/docs/protect#5-分钟试一试" class="sec">Read the docs →</a></div>
     </div></div>
   </div>
 </section>

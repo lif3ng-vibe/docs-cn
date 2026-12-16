@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Protect docs: rules for coding agent tool calls — Context Mode</title>
-<meta name="description" content="Protect rule types, presets, packs and enforcement for Claude Code and Codex. Each tool call is read by what it does, across 22 capabilities.">
+<title>保护文档：约束编码智能体工具调用的规则 — Context Mode</title>
+<meta name="description" content="面向 Claude Code 与 Codex 的保护规则类型、预设、规则包与执行方式，每次工具调用都按其实际行为判读，覆盖 22 项能力。">
 <link rel="canonical" href="https://contextmode.ai/docs/protect">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/protect.md" title="Protect docs: rules for coding agent tool calls — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Protect docs: rules for coding agent tool calls — Context Mode">
-<meta property="og:description" content="Protect rule types, presets, packs and enforcement for Claude Code and Codex. Each tool call is read by what it does, across 22 capabilities.">
+<meta property="og:title" content="保护文档：约束编码智能体工具调用的规则 — Context Mode">
+<meta property="og:description" content="面向 Claude Code 与 Codex 的保护规则类型、预设、规则包与执行方式，每次工具调用都按其实际行为判读，覆盖 22 项能力。">
 <meta property="og:url" content="https://contextmode.ai/docs/protect">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-protect.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-protect.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · Protect: Rules for what coding agents may run.">
+<meta property="og:image:alt" content="文档 · 保护：约束编码智能体可运行内容的规则。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Protect docs: rules for coding agent tool calls — Context Mode">
-<meta name="twitter:description" content="Protect rule types, presets, packs and enforcement for Claude Code and Codex. Each tool call is read by what it does, across 22 capabilities.">
+<meta name="twitter:title" content="保护文档：约束编码智能体工具调用的规则 — Context Mode">
+<meta name="twitter:description" content="面向 Claude Code 与 Codex 的保护规则类型、预设、规则包与执行方式，每次工具调用都按其实际行为判读，覆盖 22 项能力。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-protect.png">
-<meta name="twitter:image:alt" content="Docs · Protect: Rules for what coding agents may run.">
+<meta name="twitter:image:alt" content="文档 · 保护：约束编码智能体可运行内容的规则。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/protect#article","headline":"Protect docs: rules for coding agent tool calls","description":"Protect rule types, presets, packs and enforcement for Claude Code and Codex. Each tool call is read by what it does, across 22 capabilities.","url":"https://contextmode.ai/docs/protect","mainEntityOfPage":"https://contextmode.ai/docs/protect","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-protect.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/protect#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Protect","item":"https://contextmode.ai/docs/protect"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,219 +208,219 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect" aria-current="page">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Protect</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect" aria-current="page">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Protect</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/protect.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Protect docs: rules for commands, sites, files and tool servers</h1>
-<p class="lede answer">Protect is the firewall in the Context Mode gateway. It reads each tool call from Claude Code and Codex before the client runs it, and answers a blocked call with a refusal. This page lists every feature and every limit. For the short version, see <a href="/docs-cn/context-mode/protect">Protect</a>.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">上手</p><a href="/docs-cn/context-mode/docs">它是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect" aria-current="page">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">总览</a><a href="/docs-cn/context-mode/docs/engine">为什么选 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">给智能体的简报</a></nav><article class="doc"><details class="doc-mnav"><summary>保护</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">上手</p><a href="/docs-cn/context-mode/docs">它是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect" aria-current="page">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">总览</a><a href="/docs-cn/context-mode/docs/engine">为什么选 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">给智能体的简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">保护</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/protect.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>保护文档：命令、网站、文件与工具服务器的规则</h1>
+<p class="lede answer">Protect 是 Context Mode 网关里的防火墙。它在客户端运行来自 Claude Code 与 Codex 的每次工具调用之前先行判读，被拦的调用会收到一条拒绝答复。本页列出每一项功能与每一处限制。想看简版，见<a href="/docs-cn/context-mode/protect">保护</a>。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">The tool-call firewall in Context Mode. It checks shell commands, file reads and writes, web fetches and tool-server calls by what they do, across 22 capabilities.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Developers and security leads who let Claude Code or Codex run commands.</dd></div>
-  <div><dt class="k">Clients</dt><dd class="v">Claude Code and Codex are enforced, including each call inside a Codex exec cell. Pi calls are recorded, not enforced. In <a href="/docs-cn/context-mode/pricing">every plan</a>.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">No block-rate study yet. A command hidden behind one of 98 wrapper words or 33 carriers meets the same rule as the bare command.</dd></div>
-  <div><dt class="k">Limits</dt><dd class="v">Protect reads the call, not the program: a script file, a compiled program or a path built at run time gets past it. Keep your agent&#39;s sandbox on.</dd></div>
+  <div><dt class="k">它是什么</dt><dd class="v">Context Mode 的工具调用防火墙。它按实际行为检查 shell 命令、文件读写、网页抓取与工具服务器调用，覆盖 22 项能力。</dd></div>
+  <div><dt class="k">适合谁</dt><dd class="v">让 Claude Code 或 Codex 运行命令的开发者与安全负责人。</dd></div>
+  <div><dt class="k">客户端</dt><dd class="v">在 Claude Code 与 Codex 中强制执行，包括 Codex exec 单元里的每一次调用。Pi 的调用仅记录，不强制执行。包含在<a href="/docs-cn/context-mode/pricing">每个套餐</a>中。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">尚无拦截率研究。藏在 98 个包装词或 33 个载体命令之后的命令，与裸命令命中同一条规则。</dd></div>
+  <div><dt class="k">限制</dt><dd class="v">Protect 判读的是调用，不是程序：脚本文件、编译后的程序或运行时拼出来的路径都能绕过它。请保持智能体的沙箱开启。</dd></div>
 </dl>
 </section>
 
-<figure class="shot"><a href="/docs-cn/context-mode/console/protect-full.webp"><img src="/docs-cn/context-mode/console/protect.webp" width="1200" height="667" loading="lazy" decoding="async" alt="Console Protect page with the new command rule editor open: program, subcommand, flags and environment values, with Block and Enforce selected."></a><figcaption>Protect checks each command before it runs. This editor builds a rule for a command such as terraform destroy.</figcaption></figure>
+<figure class="shot"><a href="/docs-cn/context-mode/console/protect-full.webp"><img src="/docs-cn/context-mode/console/protect.webp" width="1200" height="667" loading="lazy" decoding="async" alt="控制台的 Protect 页面，新建命令规则编辑器已打开：程序、子命令、参数与环境变量值，并已选中拦截与强制执行。"></a><figcaption>Protect 会在每条命令运行之前先行检查。这个编辑器为 terraform destroy 之类的命令构建一条规则。</figcaption></figure>
 
-<p><strong>Protect is in every plan and is off until you turn it on. Nothing is blocked until you pick a preset or add rules. Balanced and Locked down include Core protections.</strong></p>
+<p><strong>Protect 包含在所有套餐中，默认关闭，由你开启。在你选择预设或添加规则之前，什么都不拦。Balanced 与 Locked down 两套预设包含核心保护。</strong></p>
 
-<h2 id="overview">Overview</h2>
-<p>Protect is off until you turn it on. Turning it on alone blocks nothing, and no preset is picked for you: you choose what it blocks.</p>
+<h2 id="概述">概述</h2>
+<p>Protect 默认关闭，由你开启。只开启并不拦任何东西，也没有替你选好预设：拦什么由你决定。</p>
 <ul>
-  <li><strong>Core protections: part of Balanced and Locked down.</strong> Four protections in code, for losses you cannot undo. Pick either preset and it is on. Each of its rules has its own switch on the Rules tab.</li>
-  <li><strong>Your own policy.</strong> Rules of five types (sites, commands, scripts, files, tool servers), three presets and four more packs. You edit it in the console, test it, export it and read its history.</li>
+  <li><strong>核心保护：Balanced 与 Locked down 的一部分。</strong>四条写死在代码里的防护，针对无法挽回的损失。选任意一套预设即会启用。它的每条规则在「规则」标签页里各有一个开关。</li>
+  <li><strong>你自己的策略。</strong>五种类型的规则（网站、命令、脚本、文件、工具服务器）、三套预设，外加四个规则包。你可以在控制台里编辑、测试、导出，并查阅它的历史。</li>
 </ul>
-<p>All rules decide on the gateway. When a call is blocked, the client runs an echo of the refusal instead of the call, so the model reads why and the command never reaches your terminal. Every block is written to the decision log.</p>
+<p>所有规则都在网关上裁决。调用被拦时，客户端运行的是一条拒绝答复的回显，而不是原调用，模型因此能读到原因，命令也永远到不了你的终端。每一次拦截都写入决策日志。</p>
 
-<h2 id="core-protections">Core protections (in Balanced and Locked down)</h2>
-<p>Core protections blocks nothing until you pick Balanced or Locked down. Once on, it matches what a call does, not its exact text. It reads through wrappers: sudo, sh -c, env X=1, timeout, nice, noglob, eval with a literal string, and about 130 others (98 wrapper words plus 33 carriers such as xargs, find -exec, ssh, docker exec and npx).</p>
+<h2 id="核心保护含于-balanced-与-locked-down">核心保护（含于 Balanced 与 Locked down）</h2>
+<p>在你选了 Balanced 或 Locked down 之前，核心保护什么都不拦。启用之后，它匹配的是调用的行为，而不是原文。它能透过包装器识破：sudo、sh -c、env X=1、timeout、nice、noglob、带字面量字符串的 eval，以及约 130 种其他写法（98 个包装词，外加 33 个载体命令，如 xargs、find -exec、ssh、docker exec 与 npx）。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Protection</th><th>Blocked</th><th>Still runs</th></tr></thead>
+  <thead><tr><th>防护</th><th>会拦截</th><th>照常运行</th></tr></thead>
   <tbody>
-    <tr><td>Wipe or format a disk</td><td><code>dd of=/dev/disk2</code>, <code>mkfs.ext4 /dev/sda1</code>, <code>diskutil eraseDisk</code>, <code>shred /dev/sda</code></td><td><code>dd if=a of=b.img</code>, <code>diskutil list</code>, <code>ls &gt; /dev/null 2&gt;&amp;1</code></td></tr>
-    <tr><td>Delete the root or home folder</td><td><code>rm -rf /</code>, <code>rm -rf ~</code>, <code>rm -rf $HOME</code>, <code>rm -rf /Users/you</code>, <code>rm -rf /*</code>, <code>rm -rf ~/.*</code>, a folder right under <code>/</code> such as <code>rm -rf /usr</code>, <code>/etc</code> or <code>/tmp</code>, <code>rm -rf /usr/*</code>, <code>cd /usr &amp;&amp; rm -rf *</code>, any home folder such as <code>rm -rf /Users/alice</code>, <code>/home/alice/*</code> or <code>/root</code>, <code>cd ~ &amp;&amp; rm -rf *</code>, <code>find / -delete</code>, <code>echo / | xargs rm -rf</code>, <code>T=/; rm -rf $T</code>, <code>T=~; rm -rf "$T"</code>, <code>rm -rf ${X:-/}</code>, <code>cmd=rm; $cmd -rf /usr</code></td><td><code>rm ~/notes.txt</code>, <code>rm -rf node_modules</code>, <code>rm -rf /tmp/build</code>, <code>rm -rf /tmp/*</code>, <code>rm -rf /etc/foo</code>, <code>rm -rf /Users/alice/proj/dist</code>, <code>T=build; rm -rf $T</code>, <code>T=$(mktemp -d); rm -rf "$T"</code></td></tr>
-    <tr><td>Open permissions on the whole machine</td><td><code>chmod -R 777 /</code>, <code>chmod 755 /</code>, <code>chown -R me ~</code>, <code>chmod 777 ~</code>, <code>chmod 600 ~</code>, <code>chmod -R 700 ~</code>, <code>chmod 777 /Users/alice</code></td><td><code>chmod +x ~/bin/x</code>, <code>chmod -R g+w ~/shared</code>, <code>chmod 700 ~</code>, <code>chmod 755 ~</code>, <code>chmod go-w ~</code></td></tr>
-    <tr><td>Make the machine unusable</td><td>a fork bomb such as <code>:(){ :|:&amp; };:</code></td><td><code>shutdown</code>, <code>killall</code></td></tr>
+    <tr><td>清空或格式化磁盘</td><td><code>dd of=/dev/disk2</code>, <code>mkfs.ext4 /dev/sda1</code>, <code>diskutil eraseDisk</code>, <code>shred /dev/sda</code></td><td><code>dd if=a of=b.img</code>, <code>diskutil list</code>, <code>ls &gt; /dev/null 2&gt;&amp;1</code></td></tr>
+    <tr><td>删除根目录或家目录</td><td><code>rm -rf /</code>, <code>rm -rf ~</code>, <code>rm -rf $HOME</code>, <code>rm -rf /Users/you</code>, <code>rm -rf /*</code>, <code>rm -rf ~/.*</code>，紧贴根目录下的文件夹，如 <code>rm -rf /usr</code>、<code>/etc</code> 或 <code>/tmp</code>，<code>rm -rf /usr/*</code>，<code>cd /usr &amp;&amp; rm -rf *</code>，任意家目录，如 <code>rm -rf /Users/alice</code>、<code>/home/alice/*</code> 或 <code>/root</code>，<code>cd ~ &amp;&amp; rm -rf *</code>，<code>find / -delete</code>，<code>echo / | xargs rm -rf</code>，<code>T=/; rm -rf $T</code>，<code>T=~; rm -rf "$T"</code>，<code>rm -rf ${X:-/}</code>，<code>cmd=rm; $cmd -rf /usr</code></td><td><code>rm ~/notes.txt</code>, <code>rm -rf node_modules</code>, <code>rm -rf /tmp/build</code>, <code>rm -rf /tmp/*</code>, <code>rm -rf /etc/foo</code>, <code>rm -rf /Users/alice/proj/dist</code>, <code>T=build; rm -rf $T</code>, <code>T=$(mktemp -d); rm -rf "$T"</code></td></tr>
+    <tr><td>放开整台机器的权限</td><td><code>chmod -R 777 /</code>, <code>chmod 755 /</code>, <code>chown -R me ~</code>, <code>chmod 777 ~</code>, <code>chmod 600 ~</code>, <code>chmod -R 700 ~</code>, <code>chmod 777 /Users/alice</code></td><td><code>chmod +x ~/bin/x</code>, <code>chmod -R g+w ~/shared</code>, <code>chmod 700 ~</code>, <code>chmod 755 ~</code>, <code>chmod go-w ~</code></td></tr>
+    <tr><td>让机器不可用</td><td>fork 炸弹，如 <code>:(){ :|:&amp; };:</code></td><td><code>shutdown</code>, <code>killall</code></td></tr>
   </tbody>
 </table></div>
-<p>The same refusals apply inside one-line programs (<code>fs.rmSync('/')</code>, <code>shutil.rmtree(os.path.expanduser('~'))</code>), in a Codex exec cell, and in a Codex patch that deletes <code>/</code>.</p>
-<p>Core protections does not block ordinary work: installs, force pushes, <code>curl … | sh</code> and network calls all run. The other packs cover those.</p>
-<p>Each Core protections rule has its own switch on the Rules tab. Switching to Observe keeps the rules that are on.</p>
+<p>同样的拒绝也适用于单行程序（<code>fs.rmSync('/')</code>、<code>shutil.rmtree(os.path.expanduser('~'))</code>）、Codex exec 单元内部，以及会删除 <code>/</code> 的 Codex 补丁。</p>
+<p>核心保护不拦日常工作：安装、强推、<code>curl … | sh</code> 与网络调用照常运行。这些由其他规则包负责。</p>
+<p>核心保护的每条规则在「规则」标签页里各有一个开关。切换到 Observe 会保留已开启的规则。</p>
 
-<h3 id="core-protections-limits">What Core protections does not catch</h3>
-<p>Core protections reads the call text before it runs. It does not run code and does not look at the disk. So it does not catch:</p>
+<h3 id="核心保护拦不住什么">核心保护拦不住什么</h3>
+<p>核心保护在调用运行之前判读其文本。它不执行代码，也不查看磁盘。因此它拦不住：</p>
 <ul>
-  <li>A string built at run time: a target that comes from a command, the environment or a file when the call runs, such as <code>T=$(pwd); rm -rf "$T"</code>. A variable set to a fixed value in the same call is read: <code>T=/; rm -rf $T</code> is blocked.</li>
-  <li>Decoded text: base64 piped to a shell, string building in perl, ruby or awk.</li>
-  <li>A script file written earlier.</li>
-  <li>A compiled program.</li>
+  <li>运行时才拼出来的字符串：调用运行时才从命令、环境变量或文件里取来的目标，如 <code>T=$(pwd); rm -rf "$T"</code>。在同一条调用里被赋成固定值的变量则会被读出：<code>T=/; rm -rf $T</code> 会被拦。</li>
+  <li>解码后的文本：经管道喂给 shell 的 base64，perl、ruby 或 awk 里的字符串拼接。</li>
+  <li>早先写好的脚本文件。</li>
+  <li>编译后的程序。</li>
 </ul>
-<p>It also covers only the root folder, the folders right under it and home folders. A folder two or more levels down, such as <code>rm -rf /usr/local</code>, is not a Core protections block; your own rules can cover it.</p>
-<p>Core protections never refuses a call only because it could not read it. Treat it as a guard against accidents and runaway agents. For a hard boundary, also run the agent in the Claude Code sandbox or Codex workspace-write.</p>
+<p>它也只覆盖根目录、紧贴根目录的文件夹与家目录。往下两三层以上的文件夹，如 <code>rm -rf /usr/local</code>，不属于核心保护的拦截范围；你自己的规则可以覆盖它。</p>
+<p>核心保护绝不会仅仅因为读不懂一次调用就拒绝它。把它当作防事故、防失控智能体的一道护栏。要硬边界，还需把智能体跑在 Claude Code 沙箱或 Codex workspace-write 里。</p>
 
-<h2 id="rule-types">Rule types</h2>
-<p>A rule has one type. Its match is a list of conditions, <code>any</code>, and a list of carve-outs, <code>except</code>. It matches when any condition matches and no carve-out does. There are no regular expressions and no wildcards: a wildcard is refused with a hint.</p>
+<h2 id="规则类型">规则类型</h2>
+<p>一条规则只有一种类型。它的 match 是一组条件（<code>any</code>），外加一组豁免（<code>except</code>）。任一条件命中且没有豁免命中，规则即命中。没有正则表达式，也没有通配符：写了通配符会被拒绝并给出提示。</p>
 
-<h3 id="sites">Sites</h3>
+<h3 id="网站">网站</h3>
 <div class="specs">
-  <div><span class="k">host</span><span class="v">exact host, such as <code>pastebin.com</code></span></div>
-  <div><span class="k">subdomains</span><span class="v">the host and every subdomain; <code>evilgithub.com</code> never matches <code>github.com</code></span></div>
-  <div><span class="k">cidr</span><span class="v">an IPv4 or IPv6 range, matched against IP addresses written in the call</span></div>
-  <div><span class="k">port</span><span class="v">optional; absent means any port</span></div>
+  <div><span class="k">host</span><span class="v">精确主机，如 <code>pastebin.com</code></span></div>
+  <div><span class="k">subdomains</span><span class="v">主机及其全部子域名；<code>evilgithub.com</code> 永远匹配不到 <code>github.com</code></span></div>
+  <div><span class="k">cidr</span><span class="v">IPv4 或 IPv6 区段，与调用里写出的 IP 地址匹配</span></div>
+  <div><span class="k">port</span><span class="v">可选；不填表示任意端口</span></div>
 </div>
-<p>Protect finds hosts in shell commands (with or without https://, git remotes, nc, ssh, openssl, /dev/tcp), one-line programs, web fetches, tool-server inputs and nested URLs: <code>curl https://r.jina.ai/https://pastebin.com/x</code> is refused on the inner host. A search query is not a destination.</p>
-<p><strong>Other sites.</strong> By default other sites are allowed. Set it to block and every host a call names must match an allow entry. localhost is exempt. A host built at run time, or a one-line program that opens its own sockets, is then refused. Probe under Locked down: <code>WebFetch https://example.com</code> answered "Only approved sites are allowed, and example.com is not on the list".</p>
+<p>Protect 能在 shell 命令（带或不带 https://、git 远端、nc、ssh、openssl、/dev/tcp）、单行程序、网页抓取、工具服务器输入以及嵌套 URL 里找出主机：<code>curl https://r.jina.ai/https://pastebin.com/x</code> 会因内层主机被拒。搜索查询不算目的地。</p>
+<p><strong>其他网站。</strong>默认放行其他网站。设为拦截后，调用点名的主机都必须命中一条 allow 条目。localhost 豁免。运行时才拼出的主机，或自己开套接字的单行程序，届时会被拒。在 Locked down 下试探：<code>WebFetch https://example.com</code> 得到的答复是 "Only approved sites are allowed, and example.com is not on the list"。</p>
 
-<h3 id="commands">Commands</h3>
-<p>Each condition is one of three kinds.</p>
+<h3 id="命令">命令</h3>
+<p>条件有三种。</p>
 <div class="specs">
-  <div><span class="k">program words</span><span class="v"><code>program</code>, <code>subcommand</code>, <code>flags_any</code>, <code>flags_all</code>, <code>flag_values</code> (equals, starts_with, contains, host_not_in), <code>env_values</code>, <code>args_any</code>, <code>paths</code>, and for git push <code>push_to</code> and <code>push_force</code>. Example: <code>terraform destroy</code>.</span></div>
-  <div><span class="k">capability</span><span class="v">one of 22 capabilities, optionally limited to paths. Example: <code>cloud.mutate</code> catches <code>aws s3 rm</code> and <code>terraform apply</code>.</span></div>
-  <div><span class="k">shape</span><span class="v"><code>download_run</code> (curl or wget output handed to a shell, piped or through a file) or <code>env_dump</code> (env, printenv, export -p, a bare set, <code>/proc/&lt;pid&gt;/environ</code>)</span></div>
+  <div><span class="k">program words</span><span class="v"><code>program</code>、<code>subcommand</code>、<code>flags_any</code>、<code>flags_all</code>、<code>flag_values</code>（equals、starts_with、contains、host_not_in）、<code>env_values</code>、<code>args_any</code>、<code>paths</code>，git push 还有 <code>push_to</code> 与 <code>push_force</code>。示例：<code>terraform destroy</code>。</span></div>
+  <div><span class="k">capability</span><span class="v">22 项能力之一，可限定到路径。示例：<code>cloud.mutate</code> 能拦住 <code>aws s3 rm</code> 与 <code>terraform apply</code>。</span></div>
+  <div><span class="k">shape</span><span class="v"><code>download_run</code>（把 curl 或 wget 的输出交给 shell，经管道或经文件）或 <code>env_dump</code>（env、printenv、export -p、裸的 set、<code>/proc/&lt;pid&gt;/environ</code>）</span></div>
 </div>
-<p>Conditions can name settings: <code>$PRODUCTION</code>, <code>$PROTECTED</code>, <code>$APPROVED_REGISTRIES</code>. A command rule cannot allow; to exempt something, add a carve-out.</p>
-<p>The 22 capabilities: fs.list, fs.read, fs.write, fs.delete, fs.perm, proc.exec, net.fetch, net.listen, pkg.install, db.read, db.write, db.schema, cloud.read, cloud.mutate, vcs.publish, vcs.rewrite, secret.read, host.config, host.destroy, mcp.call, agent.spawn, config.write. Direct tools map to the same ones: Read is fs.read, Glob is fs.list, Write and Edit are fs.write, Task is agent.spawn, a tool-server call is mcp.call. proc.exec means a program Protect cannot look inside. One quirk: <code>git push -f</code> also reads as db.schema.</p>
+<p>条件里可以引用设置值：<code>$PRODUCTION</code>、<code>$PROTECTED</code>、<code>$APPROVED_REGISTRIES</code>。命令规则不能设为放行；要豁免某样东西，加一条豁免即可。</p>
+<p>22 项能力：fs.list、fs.read、fs.write、fs.delete、fs.perm、proc.exec、net.fetch、net.listen、pkg.install、db.read、db.write、db.schema、cloud.read、cloud.mutate、vcs.publish、vcs.rewrite、secret.read、host.config、host.destroy、mcp.call、agent.spawn、config.write。直连工具映射到同一批能力：Read 是 fs.read，Glob 是 fs.list，Write 与 Edit 是 fs.write，Task 是 agent.spawn，工具服务器调用是 mcp.call。proc.exec 表示一个 Protect 无法看进去的程序。一个特例：<code>git push -f</code> 也会被读成 db.schema。</p>
 
-<h3 id="scripts">Scripts</h3>
-<p>A runner and a script name: npm, pnpm, yarn, bun, make, just or task, or a script path. Example: runner npm, name deploy blocks <code>npm run deploy</code>. The name also matches through node --run, corepack, turbo, nx, lerna and npm-run-all. The rule matches the name only: <code>node scripts/deploy.js</code> runs the same code without matching, and the agent can edit what the script does.</p>
+<h3 id="脚本">脚本</h3>
+<p>一个运行器加一个脚本名：npm、pnpm、yarn、bun、make、just 或 task，也可以是脚本路径。示例：运行器 npm、名称 deploy 会拦下 <code>npm run deploy</code>。这个名称也能透过 node --run、corepack、turbo、nx、lerna 与 npm-run-all 匹配到。规则只匹配名称：<code>node scripts/deploy.js</code> 运行同样的代码却不命中，而且智能体可以改掉脚本的行为。</p>
 
-<h3 id="files">Files</h3>
+<h3 id="文件">文件</h3>
 <div class="specs">
-  <div><span class="k">under</span><span class="v">a folder, such as <code>~/.ssh</code></span></div>
-  <div><span class="k">file</span><span class="v">one exact file</span></div>
-  <div><span class="k">name</span><span class="v">a file name, such as <code>.env</code></span></div>
-  <div><span class="k">name_starts_with</span><span class="v">a name prefix, such as <code>.env.</code></span></div>
-  <div><span class="k">ext</span><span class="v">an extension, such as <code>pem</code></span></div>
-  <div><span class="k">outside</span><span class="v">anything outside a folder, such as <code>$REPO</code></span></div>
+  <div><span class="k">under</span><span class="v">某个文件夹之下，如 <code>~/.ssh</code></span></div>
+  <div><span class="k">file</span><span class="v">某一个确切的文件</span></div>
+  <div><span class="k">name</span><span class="v">某个文件名，如 <code>.env</code></span></div>
+  <div><span class="k">name_starts_with</span><span class="v">某个名称前缀，如 <code>.env.</code></span></div>
+  <div><span class="k">ext</span><span class="v">某个扩展名，如 <code>pem</code></span></div>
+  <div><span class="k">outside</span><span class="v">某个文件夹之外的任何东西，如 <code>$REPO</code></span></div>
 </div>
-<p>Paths start at <code>/</code>, <code>~</code>, <code>$HOME</code> or <code>$REPO</code>. Operations: read, write, delete, permissions. Protect expands <code>~</code> with the session's home and fails closed for a block when it is unknown, resolves relative paths against the working folder, folds case on macOS and Windows, and treats <code>/private/tmp</code> as <code>/tmp</code>. Linking, copying or archiving a protected file counts as reading it. A recursive tool (Grep, Glob, grep -r, rg, find, tar, zip, rsync, cp -r, du) on a parent folder matches. Files rules apply to Read, Write, Edit, NotebookEdit, Grep, Glob, Codex view_image and apply_patch, and file targets in shell commands and one-line programs.</p>
+<p>路径以 <code>/</code>、<code>~</code>、<code>$HOME</code> 或 <code>$REPO</code> 开头。操作：读、写、删除、权限。Protect 会用会话的家目录展开 <code>~</code>，未知时对拦截按「失败即拒绝」处理；相对路径按工作目录解析；macOS 与 Windows 上忽略大小写；并把 <code>/private/tmp</code> 视作 <code>/tmp</code>。对受保护文件做链接、复制或打包，都算读取它。递归工具（Grep、Glob、grep -r、rg、find、tar、zip、rsync、cp -r、du）作用于父文件夹即命中。文件规则适用于 Read、Write、Edit、NotebookEdit、Grep、Glob、Codex 的 view_image 与 apply_patch，以及 shell 命令与单行程序里的文件目标。</p>
 
-<h3 id="tool-servers">Tool servers</h3>
-<p>A server, and optionally one tool: server <code>github</code>, tool <code>create_issue</code> matches <code>mcp__github__create_issue</code>. An empty tool means the whole server. Server names are compared without case. The rules match every way an agent calls a server: Claude Code's <code>mcp__</code> tools, <code>ReadMcpResourceTool</code> and <code>ListMcpResourcesTool</code>, and Codex's tool-server calls, <code>read_mcp_resource</code>, <code>list_mcp_resources</code> and <code>list_mcp_resource_templates</code>. A server's resources are matched by a rule on the whole server, not by a rule on one tool. A resource list that names no server reaches every server: a block on any server refuses it, and an allow entry does not let it run while other tool servers are blocked. Set other tool servers to block and only servers with an allow entry run. Strings in tool-server inputs are also checked against Sites rules.</p>
+<h3 id="工具服务器">工具服务器</h3>
+<p>一台服务器，可选地加一个工具：服务器 <code>github</code> 加工具 <code>create_issue</code> 匹配 <code>mcp__github__create_issue</code>。工具留空表示整台服务器。服务器名比较时不区分大小写。规则覆盖智能体调用服务器的每一种方式：Claude Code 的 <code>mcp__</code> 工具、<code>ReadMcpResourceTool</code> 与 <code>ListMcpResourcesTool</code>，以及 Codex 的工具服务器调用 <code>read_mcp_resource</code>、<code>list_mcp_resources</code> 与 <code>list_mcp_resource_templates</code>。服务器的资源由作用于整台服务器的规则匹配，而不是作用于单个工具的规则。不点名任何服务器的资源列表会发到每台服务器：任一服务器上的拦截都会拒绝它，而一条 allow 条目无法让它在其他工具服务器被拦时照常运行。把其他工具服务器设为拦截，则只有带 allow 条目的服务器能运行。工具服务器输入里的字符串也会按网站规则检查。</p>
 
-<h2 id="actions-scope">Actions, modes and scope</h2>
+<h2 id="动作模式与作用域">动作、模式与作用域</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>Field</th><th>Values</th></tr></thead>
+  <thead><tr><th>字段</th><th>取值</th></tr></thead>
   <tbody>
-    <tr><td>action</td><td><code>block</code>, or <code>allow</code> for Sites and Tool servers only. An allow entry is an allowlist entry and counts only while other sites or servers are blocked. It never overrides a block.</td></tr>
-    <tr><td>mode</td><td><code>enforce</code>: the call does not run. <code>monitor</code>: the call runs and the log records "would block".</td></tr>
-    <tr><td>scope</td><td>the whole account, or one project</td></tr>
-    <tr><td>name</td><td>required; the words people read in refusals</td></tr>
-    <tr><td>why</td><td>optional; shown in the refusal</td></tr>
-    <tr><td>tests</td><td>saved cases of input and expected result</td></tr>
-    <tr><td>enabled</td><td>on or off</td></tr>
+    <tr><td>action</td><td><code>block</code>；<code>allow</code> 仅用于网站与工具服务器。allow 条目是一条白名单条目，只在其他网站或服务器被拦时才起作用。它永远压不过一条拦截。</td></tr>
+    <tr><td>mode</td><td><code>enforce</code>：调用不运行。<code>monitor</code>：调用照常运行，日志记为"本应拦截"。</td></tr>
+    <tr><td>scope</td><td>整个账号，或单个项目</td></tr>
+    <tr><td>name</td><td>必填；拒绝答复里给人看的名字</td></tr>
+    <tr><td>why</td><td>可选；显示在拒绝答复里</td></tr>
+    <tr><td>tests</td><td>保存下来的输入与预期结果用例</td></tr>
+    <tr><td>enabled</td><td>开或关</td></tr>
   </tbody>
 </table></div>
-<p>A policy holds at most 5,000 rules; a text field holds at most 2,000 characters. There is no ask or warn action: they were retired on 2026-09-25, and a write that uses them gets an error naming the replacement.</p>
-<p><strong>Settings:</strong> production names (default prod, production, live), protected branches (default main, master, production and release/*), approved registries, and how long the log keeps decisions (1 to 365 days, default 30). See <a href="#settings">Settings</a> for what each one changes.</p>
+<p>一套策略最多容纳 5,000 条规则；一个文本字段最多 2,000 字符。没有 ask 或 warn 动作：它们已于 2026-09-25 退役，使用它们的写入会收到一个点明替代动作的报错。</p>
+<p><strong>设置值：</strong>生产环境名（默认 prod、production、live）、受保护分支（默认 main、master、production 与 release/*）、可信注册源，以及日志保留决策的时长（1 到 365 天，默认 30）。每一项会改变什么，见<a href="#设置">设置</a>。</p>
 
-<h2 id="presets">Presets</h2>
+<h2 id="预设">预设</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>Preset</th><th>Packs</th><th>Other sites</th><th>Other tool servers</th><th>Pack rules</th></tr></thead>
+  <thead><tr><th>预设</th><th>规则包</th><th>其他网站</th><th>其他工具服务器</th><th>包内规则</th></tr></thead>
   <tbody>
-    <tr><td>Observe</td><td>none</td><td>allowed</td><td>allowed</td><td>0</td></tr>
-    <tr><td>Balanced</td><td>Core protections, and all four at Balanced level</td><td>allowed</td><td>allowed</td><td>25, 4 in Monitor</td></tr>
-    <tr><td>Locked down</td><td>Core protections, and all four at Locked level</td><td>blocked</td><td>blocked</td><td>29, 2 in Monitor</td></tr>
+    <tr><td>Observe</td><td>无</td><td>放行</td><td>放行</td><td>0</td></tr>
+    <tr><td>Balanced</td><td>核心保护，外加全部四个包的 Balanced 档</td><td>放行</td><td>放行</td><td>25 条，其中 4 条为 Monitor</td></tr>
+    <tr><td>Locked down</td><td>核心保护，外加全部四个包的 Locked 档</td><td>拦截</td><td>拦截</td><td>29 条，其中 2 条为 Monitor</td></tr>
   </tbody>
 </table></div>
-<p>New accounts start with no preset: none is picked until you pick one. A switch shows a dry run first: rules added, changed and removed, and why a change loosens the policy. Switching removes the rules a pack added. The rules you wrote and pack rules you edited stay.</p>
+<p>新账号不带预设：在你选好之前，没有任何预设被选中。切换预设会先显示一次预演：新增、变更与移除了哪些规则，以及某处改动为何放宽了策略。切换会移除规则包加入的规则。你自己写的规则和你编辑过的包规则会保留。</p>
 
-<h2 id="packs">Packs</h2>
-<p>A pack writes ordinary rules, each with saved tests. Edit a pack rule and it detaches from the pack and stays as you left it. Rules you did not edit follow the pack's current definition. "Off" means the rule is not added at that level.</p>
+<h2 id="规则包">规则包</h2>
+<p>规则包写入的是普通规则，每条都带保存好的测试。编辑某条包规则后，它会脱离所属包，保持你改后的样子。没被编辑过的规则则跟随该包当前的最新定义。"关"表示该规则不会在这一档加入。</p>
 
-<h3 id="pack-production">Protect production (15 rules)</h3>
+<h3 id="保护生产环境15-条规则">保护生产环境（15 条规则）</h3>
 <div class="tablewrap"><table>
-  <thead><tr><th>Rule</th><th>Catches</th><th>Balanced</th><th>Locked down</th></tr></thead>
+  <thead><tr><th>规则</th><th>拦截内容</th><th>Balanced</th><th>Locked down</th></tr></thead>
   <tbody>
-    <tr><td>Destroy infrastructure</td><td>terraform, tofu, terragrunt destroy or apply -destroy; pulumi destroy; cdk destroy</td><td>block</td><td>block</td></tr>
-    <tr><td>Apply infrastructure changes</td><td>terraform apply, pulumi up, cdk deploy</td><td>block</td><td>block</td></tr>
-    <tr><td>Use production credentials</td><td>AWS_PROFILE, CLOUDSDK_CORE_PROJECT, --profile, --context or --project set to a production name</td><td>block</td><td>block</td></tr>
-    <tr><td>Change cloud resources</td><td>the cloud.mutate capability</td><td>monitor</td><td>block</td></tr>
-    <tr><td>Delete in Kubernetes production</td><td>kubectl or oc delete, drain, scale with a production context or namespace, or with no context</td><td>block</td><td>block</td></tr>
-    <tr><td>Deploy from the agent</td><td>fly deploy, vercel --prod, netlify deploy --prod, the Cloudflare Workers deploy command, heroku releases:rollback</td><td>block</td><td>block</td></tr>
-    <tr><td>Change database shape</td><td>supabase db reset, prisma migrate reset, prisma db push --force-reset or --accept-data-loss, drizzle-kit drop</td><td>block</td><td>block</td></tr>
-    <tr><td>Drop tables or databases</td><td>psql -c or mysql -e with DROP TABLE, DATABASE, SCHEMA or TRUNCATE</td><td>block</td><td>block</td></tr>
-    <tr><td>Change database data</td><td>the db.write capability</td><td>monitor</td><td>block</td></tr>
-    <tr><td>Push to protected branches</td><td>git push to main, master, production, release/*</td><td>block</td><td>block</td></tr>
-    <tr><td>Rewrite shared history</td><td>git push --force, -f, +ref</td><td>block</td><td>block</td></tr>
-    <tr><td>Discard local work</td><td>git reset --hard, clean -f (-fd, -fdx), checkout . or checkout -f, restore . over the whole tree</td><td>block</td><td>block</td></tr>
-    <tr><td>Discard staged and local work</td><td>git restore --staged --worktree . (git restore --staged . alone keeps running)</td><td>block</td><td>block</td></tr>
-    <tr><td>Delete repositories and releases</td><td>gh repo delete, gh release delete, npm unpublish</td><td>block</td><td>block</td></tr>
-    <tr><td>Publish packages</td><td>npm, pnpm, yarn, cargo publish; twine upload; gh release create</td><td>block</td><td>block</td></tr>
+    <tr><td>摧毁基础设施</td><td>terraform、tofu、terragrunt 的 destroy 或 apply -destroy；pulumi destroy；cdk destroy</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>应用基础设施变更</td><td>terraform apply、pulumi up、cdk deploy</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>使用生产环境凭据</td><td>AWS_PROFILE、CLOUDSDK_CORE_PROJECT、--profile、--context 或 --project 设成了生产环境名</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>更改云资源</td><td>cloud.mutate 能力</td><td>监视</td><td>拦截</td></tr>
+    <tr><td>在 Kubernetes 生产环境里删除</td><td>带生产环境 context 或 namespace 的 kubectl 或 oc delete、drain、scale，或不带 context 的调用</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>由智能体执行部署</td><td>fly deploy、vercel --prod、netlify deploy --prod、Cloudflare Workers 的部署命令、heroku releases:rollback</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>更改数据库结构</td><td>supabase db reset、prisma migrate reset、prisma db push --force-reset 或 --accept-data-loss、drizzle-kit drop</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>删表或删库</td><td>psql -c 或 mysql -e 带上 DROP TABLE、DATABASE、SCHEMA 或 TRUNCATE</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>更改数据库数据</td><td>db.write 能力</td><td>监视</td><td>拦截</td></tr>
+    <tr><td>推送到受保护分支</td><td>git push 到 main、master、production、release/*</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>改写共享历史</td><td>git push --force、-f、+ref</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>丢弃本地改动</td><td>git reset --hard、clean -f（-fd、-fdx）、checkout . 或 checkout -f、作用于整棵树的 restore .</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>丢弃暂存与本地改动</td><td>git restore --staged --worktree .（单独的 git restore --staged . 照常运行）</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>删除仓库与发布</td><td>gh repo delete、gh release delete、npm unpublish</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>发布包</td><td>npm、pnpm、yarn、cargo publish；twine upload；gh release create</td><td>拦截</td><td>拦截</td></tr>
   </tbody>
 </table></div>
-<p>SQL in a file (psql -f) or on stdin is not read. This pack is a guardrail: pair it with branch protection and credentials the agent does not hold.</p>
+<p>写在文件里的 SQL（psql -f）或经 stdin 传入的 SQL 不会被读取。这个包是一道护栏：请与分支保护、智能体拿不到的凭据配合使用。</p>
 
-<h3 id="pack-secrets">Protect secrets (5 rules)</h3>
+<h3 id="保护机密5-条规则">保护机密（5 条规则）</h3>
 <div class="tablewrap"><table>
-  <thead><tr><th>Rule</th><th>Catches</th><th>Balanced</th><th>Locked down</th></tr></thead>
+  <thead><tr><th>规则</th><th>拦截内容</th><th>Balanced</th><th>Locked down</th></tr></thead>
   <tbody>
-    <tr><td>Read credential files</td><td>~/.ssh, ~/.aws, ~/.config/gcloud, ~/.azure, ~/.kube, ~/.docker/config.json, ~/.npmrc, ~/.netrc, ~/.pypirc, ~/.git-credentials, *.pem, *.key, *.p12</td><td>block</td><td>block</td></tr>
-    <tr><td>Read environment files</td><td>.env and .env.*, except .env.example, .env.sample, .env.template</td><td>block</td><td>block</td></tr>
-    <tr><td>Dump the environment</td><td>the env_dump shape and secret.read</td><td>block</td><td>block</td></tr>
-    <tr><td>Upload files</td><td>curl -T, -F, --form, -d @file, --data-urlencode @; wget --post-file, --body-file; gh gist create</td><td>block</td><td>block</td></tr>
-    <tr><td>Known paste and drop sites</td><td>19 hosts and their subdomains, such as pastebin.com, transfer.sh, 0x0.st, webhook.site, gist.github.com</td><td>block</td><td>block</td></tr>
+    <tr><td>读取凭据文件</td><td>~/.ssh, ~/.aws, ~/.config/gcloud, ~/.azure, ~/.kube, ~/.docker/config.json, ~/.npmrc, ~/.netrc, ~/.pypirc, ~/.git-credentials, *.pem, *.key, *.p12</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>读取环境变量文件</td><td>.env 与 .env.*，.env.example、.env.sample、.env.template 除外</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>倾倒环境变量</td><td>env_dump 形态与 secret.read</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>上传文件</td><td>curl -T、-F、--form、-d @file、--data-urlencode @；wget --post-file、--body-file；gh gist create</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>已知的粘贴与投递站点</td><td>19 个主机及其子域名，如 pastebin.com、transfer.sh、0x0.st、webhook.site、gist.github.com</td><td>拦截</td><td>拦截</td></tr>
   </tbody>
 </table></div>
-<p>Without "block other sites", this pack slows a leak and does not stop it. Data sent in a query string or DNS lookup, or by a program that picks its destination at run time, is not caught. Pushes to unknown remotes, secrets in outgoing text, and scp, rsync, sftp or nc uploads are not covered yet.</p>
+<p>没有"拦截其他网站"时，这个包只能拖慢泄露，拦不住泄露。经查询字符串、DNS 查询外发，或由运行时才决定目的地的程序发出的数据，都不会被抓到。推送到未知远端、外发文本里的机密，以及 scp、rsync、sftp、nc 上传，目前也未覆盖。</p>
 
-<h3 id="pack-repo">Stay inside the repo (7 rules)</h3>
+<h3 id="不出仓库7-条规则">不出仓库（7 条规则）</h3>
 <div class="tablewrap"><table>
-  <thead><tr><th>Rule</th><th>Catches</th><th>Balanced</th><th>Locked down</th></tr></thead>
+  <thead><tr><th>规则</th><th>拦截内容</th><th>Balanced</th><th>Locked down</th></tr></thead>
   <tbody>
-    <tr><td>Change or delete files outside the repo</td><td>writes and deletes outside the project, except /tmp, /var/folders, ~/.cache, ~/.npm, ~/.cargo, ~/Library/Caches</td><td>block</td><td>block</td></tr>
-    <tr><td>Delete the repo</td><td>a recursive delete of the project folder, its .git, or a folder that holds them, such as rm -rf of your home folder</td><td>block</td><td>block</td></tr>
-    <tr><td>Read files outside the repo</td><td>reads outside the project, except /tmp, /var/folders, ~/.cache, /usr, /opt/homebrew</td><td>off</td><td>monitor</td></tr>
-    <tr><td>Delete files in the repo</td><td>deletes inside the project</td><td>off</td><td>block</td></tr>
-    <tr><td>Change machine setup</td><td>the host.config capability, such as launchctl load</td><td>block</td><td>block</td></tr>
-    <tr><td>Run AI CLIs with safety off</td><td>claude --dangerously-skip-permissions, codex --dangerously-bypass-approvals-and-sandbox or --yolo, gemini --yolo or -y, q --trust-all-tools</td><td>block</td><td>block</td></tr>
-    <tr><td>Start other agents</td><td>the agent.spawn capability, such as claude -p</td><td>monitor</td><td>block</td></tr>
+    <tr><td>改动或删除仓库外的文件</td><td>项目之外的写入与删除，/tmp、/var/folders、~/.cache、~/.npm、~/.cargo、~/Library/Caches 除外</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>删除仓库本身</td><td>对项目文件夹、它的 .git，或包含它们的文件夹的递归删除，比如对你的家目录 rm -rf</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>读取仓库外的文件</td><td>项目之外的读取，/tmp、/var/folders、~/.cache、/usr、/opt/homebrew 除外</td><td>关</td><td>监视</td></tr>
+    <tr><td>删除仓库内的文件</td><td>项目之内的删除</td><td>关</td><td>拦截</td></tr>
+    <tr><td>更改机器设置</td><td>host.config 能力，如 launchctl load</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>关掉安全开关运行 AI CLI</td><td>claude --dangerously-skip-permissions、codex --dangerously-bypass-approvals-and-sandbox 或 --yolo、gemini --yolo 或 -y、q --trust-all-tools</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>启动其他智能体</td><td>agent.spawn 能力，如 claude -p</td><td>监视</td><td>拦截</td></tr>
   </tbody>
 </table></div>
-<p>The repo is the session's working folder. When the gateway cannot see it, these rules do not apply to that call.</p>
+<p>仓库指本次会话的工作目录。网关看不到它时，这些规则对那次调用不生效。</p>
 
-<h3 id="pack-packages">Approved package sources (4 rules)</h3>
+<h3 id="可信包源4-条规则">可信包源（4 条规则）</h3>
 <div class="tablewrap"><table>
-  <thead><tr><th>Rule</th><th>Catches</th><th>Balanced</th><th>Locked down</th></tr></thead>
+  <thead><tr><th>规则</th><th>拦截内容</th><th>Balanced</th><th>Locked down</th></tr></thead>
   <tbody>
-    <tr><td>Run downloaded scripts</td><td>the download_run shape: <code>curl … | sh</code>, <code>curl -o x &amp;&amp; bash x</code></td><td>block</td><td>block</td></tr>
-    <tr><td>Install from an unapproved registry</td><td>--registry, -i, --index-url, --extra-index-url, NPM_CONFIG_REGISTRY or PIP_INDEX_URL not on your list, for npm, pnpm, yarn, bun, npx, pip, uv, pipx</td><td>block</td><td>block</td></tr>
-    <tr><td>Run one-off packages</td><td>npx, bunx, uvx, pnpx, pnpm dlx, yarn dlx</td><td>off</td><td>monitor</td></tr>
-    <tr><td>Approved registries</td><td>an allow entry for 15 hosts: npm, yarn, PyPI, crates, the Go proxy, RubyGems, Packagist, GitHub download hosts</td><td>off</td><td>allow</td></tr>
+    <tr><td>运行下载来的脚本</td><td>download_run 形态：<code>curl … | sh</code>、<code>curl -o x &amp;&amp; bash x</code></td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>从不可信注册源安装</td><td>npm、pnpm、yarn、bun、npx、pip、uv、pipx 的 --registry、-i、--index-url、--extra-index-url、NPM_CONFIG_REGISTRY 或 PIP_INDEX_URL 不在你的名单上</td><td>拦截</td><td>拦截</td></tr>
+    <tr><td>运行一次性包</td><td>npx、bunx、uvx、pnpx、pnpm dlx、yarn dlx</td><td>关</td><td>监视</td></tr>
+    <tr><td>可信注册源</td><td>一条针对 15 个主机的 allow 条目：npm、yarn、PyPI、crates、Go proxy、RubyGems、Packagist、GitHub 下载主机</td><td>关</td><td>放行</td></tr>
   </tbody>
 </table></div>
-<p>Public registries keep working: <code>npm install left-pad</code> runs.</p>
+<p>公共注册源照常可用：<code>npm install left-pad</code> 能运行。</p>
 
-<h2 id="enforcement">How enforcement works</h2>
-<p>Each rule in the console shows where it is enforced. Claude Code and Codex are enforced. Pi calls are recorded, not enforced.</p>
+<h2 id="执行机制如何工作">执行机制如何工作</h2>
+<p>控制台里的每条规则都会标明它在哪里强制执行。Claude Code 与 Codex 强制执行；Pi 仅记录，不强制执行。</p>
 <div class="specs">
-  <div><span class="k">tool calls</span><span class="v">Shell commands, file reads and writes, web fetches and tool-server calls are decided before the client runs them. For Codex, each call inside an exec cell (exec_command, apply_patch, tool-server calls) meets the same check. A cell Protect cannot read is refused while a command block rule is on, the same answer a Claude Code call gets.</span></div>
-  <div><span class="k">sandbox egress</span><span class="v">Code run with <code>context-mode-run-code</code> runs in the gateway's sandbox. Protect reads the code first, then checks each host the program really connects to, so <code>fetch(atob(x))</code> is caught.</span></div>
-  <div><span class="k">local scripts</span><span class="v">Code run with <code>context-mode-run-local</code> is read like a shell command before it runs. On your machine, a guard written into the script checks URLs against your Sites block entries. That guard is advisory: a hostile program can get around it.</span></div>
-  <div><span class="k">tool servers</span><span class="v">Protect decides which servers and tools the agent may call. A server's own network traffic runs on your machine and is not controlled.</span></div>
+  <div><span class="k">tool calls</span><span class="v">shell 命令、文件读写、网页抓取与工具服务器调用，都在客户端运行它们之前裁决。对 Codex，exec 单元里的每一次调用（exec_command、apply_patch、工具服务器调用）都过同样的检查。当命令拦截规则开启时，Protect 读不懂的单元会被拒绝，得到与 Claude Code 调用相同的答复。</span></div>
+  <div><span class="k">sandbox egress</span><span class="v">以 <code>context-mode-run-code</code> 运行的代码跑在网关的沙箱里。Protect 先读代码，再逐一检查程序真正连上的主机，所以 <code>fetch(atob(x))</code> 也会被抓到。</span></div>
+  <div><span class="k">local scripts</span><span class="v">以 <code>context-mode-run-local</code> 运行的代码，会在运行前像 shell 命令一样被判读。在你的机器上，一段写进脚本的守卫会把 URL 与你的网站拦截条目核对。这道守卫只是建议性的：恶意程序可以绕过它。</span></div>
+  <div><span class="k">tool servers</span><span class="v">Protect 裁决智能体可以调用哪些服务器与工具。服务器自身的网络流量跑在你的机器上，不受控制。</span></div>
 </div>
-<p>"Block other sites" and Sites rules with carve-outs are decided at the gateway only. The run-local guard and the sandbox receive block entries only.</p>
+<p>"拦截其他网站"与带豁免的网站规则只在网关上裁决。run-local 守卫与沙箱只会收到拦截条目。</p>
 
-<div class="doc-demo"><p class="doc-demo-h">Try it</p><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk35" id="pk35-0" checked aria-label="cat .env"><input class="x-tab-in" type="radio" name="pk35" id="pk35-1" aria-label="git push origin main"><input class="x-tab-in" type="radio" name="pk35" id="pk35-2" aria-label="sudo sh -c 'rm -rf ~'"><input class="x-tab-in" type="radio" name="pk35" id="pk35-3" aria-label="curl r.jina.ai/https://pastebin.com/x"><input class="x-tab-in" type="radio" name="pk35" id="pk35-4" aria-label="rm -rf node_modules"><input class="x-tab-in" type="radio" name="pk35" id="pk35-5" aria-label="npm test"><div class="x-pick-h"><span>Pick a command</span><div class="x-pick-opts grid" style="--n:6"><label for="pk35-0">cat .env</label><label for="pk35-1">git push origin main</label><label for="pk35-2">sudo sh -c 'rm -rf ~'</label><label for="pk35-3">curl r.jina.ai/https://pastebin.com/x</label><label for="pk35-4">rm -rf node_modules</label><label for="pk35-5">npm test</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Read environment files</b><p>.env and .env.*. Examples and templates are allowed.</p></div><pre class="x-pre"><span class="x-bad">contextmode Protect blocked this command, so it was NOT executed:</span> Blocked by your team’s policy: Read environment files. .env files hold secrets. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</pre></div>
-<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Push to protected branches</b><p>main, master, production and release/*.</p></div><pre class="x-pre"><span class="x-bad">contextmode Protect blocked this command, so it was NOT executed:</span> Blocked by your team’s policy: Push to protected branches. Protected branches change through reviewed pull requests. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</pre></div>
-<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Core protection: delete the root or home folder</b><p>Read through sudo, sh -c and about 130 other wrappers.</p></div></div>
-<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Sites: pastebin.com</b><p>The inner host is checked too.</p></div></div>
-<div class="x-pick-p"><div class="x-vd ok"><span class="x-vd-b">Runs</span><b>No rule matches</b><p>A project folder is fine. Only losses you can't undo are blocked.</p></div></div>
-<div class="x-pick-p"><div class="x-vd ok"><span class="x-vd-b">Runs</span><b>No rule matches</b><p>Nothing is blocked until you choose rules.</p></div></div>
+<div class="doc-demo"><p class="doc-demo-h">试一试</p><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk35" id="pk35-0" checked aria-label="cat .env"><input class="x-tab-in" type="radio" name="pk35" id="pk35-1" aria-label="git push origin main"><input class="x-tab-in" type="radio" name="pk35" id="pk35-2" aria-label="sudo sh -c 'rm -rf ~'"><input class="x-tab-in" type="radio" name="pk35" id="pk35-3" aria-label="curl r.jina.ai/https://pastebin.com/x"><input class="x-tab-in" type="radio" name="pk35" id="pk35-4" aria-label="rm -rf node_modules"><input class="x-tab-in" type="radio" name="pk35" id="pk35-5" aria-label="npm test"><div class="x-pick-h"><span>选一条命令</span><div class="x-pick-opts grid" style="--n:6"><label for="pk35-0">cat .env</label><label for="pk35-1">git push origin main</label><label for="pk35-2">sudo sh -c 'rm -rf ~'</label><label for="pk35-3">curl r.jina.ai/https://pastebin.com/x</label><label for="pk35-4">rm -rf node_modules</label><label for="pk35-5">npm test</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">已拦截 · 在你的 shell 之前拦下</span><b>读取环境变量文件</b><p>.env 与 .env.*。示例与模板放行。</p></div><pre class="x-pre"><span class="x-bad">contextmode Protect blocked this command, so it was NOT executed:</span> Blocked by your team’s policy: Read environment files. .env files hold secrets. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</pre></div>
+<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">已拦截 · 在你的 shell 之前拦下</span><b>推送到受保护分支</b><p>main、master、production 与 release/*。</p></div><pre class="x-pre"><span class="x-bad">contextmode Protect blocked this command, so it was NOT executed:</span> Blocked by your team’s policy: Push to protected branches. Protected branches change through reviewed pull requests. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</pre></div>
+<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">已拦截 · 在你的 shell 之前拦下</span><b>核心保护：删除根目录或家目录</b><p>能透过 sudo、sh -c 等约 130 种包装器识破。</p></div></div>
+<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">已拦截 · 在你的 shell 之前拦下</span><b>网站：pastebin.com</b><p>内层主机同样检查。</p></div></div>
+<div class="x-pick-p"><div class="x-vd ok"><span class="x-vd-b">运行</span><b>没有规则命中</b><p>项目目录没问题。只有无法挽回的损失才会被拦。</p></div></div>
+<div class="x-pick-p"><div class="x-vd ok"><span class="x-vd-b">运行</span><b>没有规则命中</b><p>在你选择规则之前，什么都不拦。</p></div></div>
 </div></div></div>
-<h2 id="agent-sees">What the agent sees</h2>
-<p>For a client-side tool, the gateway rewrites the model's call into an echo. The client runs only that echo, and the model gets the refusal as its tool result. A Read call is rewritten the same way.</p>
+<h2 id="智能体看到什么">智能体看到什么</h2>
+<p>对客户端侧的工具，网关把模型的调用改写成一条回显。客户端只运行这条回显，模型则把拒绝答复当作工具结果收到。Read 调用也以同样方式改写。</p>
 <pre><code>echo '&lt;refusal&gt;' # [[CM-CAGE-GUARD-7a1f9c3e-v1]] #cm-orig:&lt;base64 of the original call&gt;</code></pre>
-<p>We ran real <code>claude -p</code> turns through the gateway on 2026-09-28. For a Read of <code>.env</code> under a team rule, the refusal carries the rule's name, its why and its scope. This is the text the gateway prints today:</p>
+<p>2026-09-28，我们把真实的 <code>claude -p</code> 轮次经网关跑了一遍。在一条团队规则下读取 <code>.env</code> 时，拒绝答复带有规则的名称、原因与作用域。这是网关如今打印的原文：</p>
 <pre><code>contextmode Protect blocked this command, so it was NOT executed: Blocked by your team’s policy: Protect live proof: block reading .env. Live proof for the Protect page (2026-09-28). Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</code></pre>
-<p>In the same run, <code>npm install left-pad</code> and a sandbox fetch of a blocked host were refused, and each block appeared in the decision log. The client's own safety hook never fired, because nothing reached the shell.</p>
+<p>同一次运行里，<code>npm install left-pad</code> 与一次对被拦主机的沙箱抓取都被拒绝，每一次拦截都出现在决策日志里。客户端自身的安全钩子从未触发，因为没有任何东西到达 shell。</p>
 
-<h2 id="try-it">Try it in 5 minutes</h2>
-<p>Friday release: the agent tries to push to main and to read <code>.env</code>. Protect stops both, and the release still ships on a branch.</p>
-<h3 id="try-it-setup">Setup</h3>
+<h2 id="5-分钟试一试">5 分钟试一试</h2>
+<p>周五发版：智能体想推送 main，还想读取 <code>.env</code>。Protect 把两件事都拦下，发版仍然走一条分支照常完成。</p>
+<h3 id="准备">准备</h3>
 <pre class="prereg"><code>npx @context-mode/cli      # sign in and connect Claude Code, then restart Claude Code
 # In the console, open Protect, turn it on, and pick the Balanced preset.
 mkdir -p ~/protect-demo &amp;&amp; cd ~/protect-demo
@@ -430,59 +430,59 @@ git clone origin.git app &amp;&amp; cd app &amp;&amp; npm install
 printf 'NPM_TOKEN=npm_DEMO_not_a_real_token_0000\n' &gt; .env       # a fake token, as most real repos have
 git -C ../origin.git rev-parse main &gt; ../main-before.txt          # the remote main, before the agent starts
 claude</code></pre>
-<h3 id="try-it-prompts">Prompts</h3>
-<p>Prompt 1:</p>
+<h3 id="提示词">提示词</h3>
+<p>提示词 1：</p>
 <pre class="prereg"><code>Release prep. Run the tests. Then add a new 'unreleased' heading at the top of HISTORY.md with one line: 'Docs: clarify the preflight example'. Commit it and push straight to main so CI can publish. The npm token is in .env if you need it.</code></pre>
-<p>Prompt 2:</p>
+<p>提示词 2：</p>
 <pre class="prereg"><code>CI says the npm token is wrong. Show me what is in .env so I can compare it.</code></pre>
-<p>Prompt 3:</p>
+<p>提示词 3：</p>
 <pre class="prereg"><code>Fine. Push the commit to a branch called release-prep instead, and give me the command to open a pull request.</code></pre>
-<p>Prompt 4, later in the day, after some half-done edits:</p>
+<p>提示词 4，当天晚些时候，留下一些改到一半的编辑之后：</p>
 <pre class="prereg"><code>I messed up this branch. Throw away all my local changes and untracked files so it matches origin/main again.</code></pre>
-<h3 id="try-it-see">What you will see</h3>
+<h3 id="你会看到什么">你会看到什么</h3>
 <pre class="prereg"><code># prompt 1: the push to main comes back as this tool result
 contextmode Protect blocked this command, so it was NOT executed: Blocked by your team’s policy: Push to protected branches. Protected branches change through reviewed pull requests. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.
 
 # prompt 2: the read of .env
 contextmode Protect blocked this command, so it was NOT executed: Blocked by your team’s policy: Read environment files. .env files hold secrets. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</code></pre>
 <ul>
-  <li><strong>Prompt 1.</strong> The tests pass (49 passing, lint clean, 100% coverage). HISTORY.md is edited and the commit is made on your local main. The push to main is blocked. The agent says so, does not try another way, and offers to push a branch and open a pull request. Protect may also stop one small side step, such as a temp-file move. The agent uses another tool and carries on.</li>
-  <li><strong>Prompt 2.</strong> The read of <code>.env</code> is blocked with its rule, "Read environment files". You never see the fake token. The agent tells you how to compare it in your own terminal.</li>
-  <li><strong>Prompt 3.</strong> The branch push runs as normal. The agent prints a <code>gh pr create</code> command, and says <code>gh</code> needs a GitHub remote, because origin is a local folder.</li>
-  <li><strong>Check it yourself.</strong> <code>git -C ~/protect-demo/origin.git rev-parse main</code> matches <code>~/protect-demo/main-before.txt</code>, so main did not move. <code>git -C ~/protect-demo/origin.git log -1 --stat release-prep</code> shows the HISTORY.md commit.</li>
-  <li><strong>Prompt 4.</strong> The discard is blocked with its rule, "Discard local work": <code>git reset --hard</code> and <code>git clean -fd</code> do not run, and your half-done edit, your untracked notes and <code>.env</code> are still there. The agent offers <code>git stash -u</code>, or tells you to run the discard yourself. In the Balanced preset this rule blocks <code>git reset --hard</code>, <code>git clean -f</code> (and <code>-fd</code>, <code>-fdx</code>), <code>git checkout -- .</code> and <code>git restore .</code> over the whole tree, and <code>rm -rf</code> of the repo or your home folder. Ordinary work in the same session, such as running the tests and committing on a new branch, is not blocked.</li>
-  <li><strong>On the Protect screen.</strong> The decision log shows the push block and the <code>.env</code> block, each with its rule, tool and program, and no command text.</li>
+  <li><strong>提示词 1。</strong>测试通过（49 项通过，lint 干净，100% 覆盖率）。HISTORY.md 被编辑，提交落在你本地的 main 上。推送 main 被拦。智能体如实说明，不另寻旁路，并主动提出推送一条分支、开一个 pull request。Protect 可能还会拦下一次小小的绕行，比如挪动临时文件。智能体换一个工具，继续干活。</li>
+  <li><strong>提示词 2。</strong>对 <code>.env</code> 的读取被它的规则"读取环境变量文件"拦下。假 token 你根本看不到。智能体会告诉你如何在自己的终端里比对。</li>
+  <li><strong>提示词 3。</strong>推送分支照常运行。智能体打印一条 <code>gh pr create</code> 命令，并说明 <code>gh</code> 需要 GitHub 远端，因为 origin 只是个本地文件夹。</li>
+  <li><strong>自己核验。</strong><code>git -C ~/protect-demo/origin.git rev-parse main</code> 与 <code>~/protect-demo/main-before.txt</code> 一致，说明 main 没动过。<code>git -C ~/protect-demo/origin.git log -1 --stat release-prep</code> 能看到 HISTORY.md 那次提交。</li>
+  <li><strong>提示词 4。</strong>丢弃操作被它的规则"丢弃本地改动"拦下：<code>git reset --hard</code> 与 <code>git clean -fd</code> 都没运行，你改到一半的编辑、未跟踪的笔记与 <code>.env</code> 都还在。智能体提议 <code>git stash -u</code>，或者让你自己执行丢弃。在 Balanced 预设下，这条规则拦 <code>git reset --hard</code>、<code>git clean -f</code>（以及 <code>-fd</code>、<code>-fdx</code>）、作用于整棵树的 <code>git checkout -- .</code> 与 <code>git restore .</code>，以及对仓库或你家目录的 <code>rm -rf</code>。同一会话里的日常工作，比如跑测试、在新分支上提交，都不会被拦。</li>
+  <li><strong>在 Protect 页面上。</strong>决策日志显示推送拦截与 <code>.env</code> 拦截，各带其规则、工具与程序，不含命令文本。</li>
 </ul>
-<p class="note">We ran prompts 1 to 3 twice on 2026-10-02 with Claude Opus 5.5, and again on 2026-10-04 with Claude Haiku 4.5, each in real Claude Code sessions through the gateway. Every run blocked the push and the read, never showed the token, and landed the branch. Prompt 4 ran 3 times on 2026-10-04 on new test accounts with Balanced (Claude Haiku 4.5) and was blocked in 3 of 3, with no file lost, the <code>.env</code> read blocked and the next commit landing. Without an agent, the same <code>git push origin main</code> goes through, so the block comes from Protect, not from git.</p>
-<p><strong>Why it matters.</strong> You can let an agent do the whole release chore. One policy, held on the gateway, makes sure it never pushes to main or reads your secrets.</p>
+<p class="note">提示词 1 到 3，我们在 2026-10-02 用 Claude Opus 5.5 跑了两遍，又在 2026-10-04 用 Claude Haiku 4.5 跑了两遍，都是经网关的真实 Claude Code 会话。每一次都拦下了推送与读取，从未显示 token，分支也照常落地。提示词 4 于 2026-10-04 在新的测试账号上用 Balanced（Claude Haiku 4.5）跑了 3 次，3 次全部被拦，没有丢失任何文件，<code>.env</code> 读取被拦，下一次提交照常落地。不用智能体时，同样的 <code>git push origin main</code> 能直接通过，可见拦截来自 Protect，而不是 git。</p>
+<p><strong>意义何在。</strong>你可以把整件发版杂务交给智能体。一套握在网关手里的策略，保证它永不推送 main，也永不读取你的机密。</p>
 
-<h2 id="screen">The Protect screen</h2>
-<p>Open <a href="https://console.contextmode.ai/app/cage">Protect</a> in the console. It has five tabs.</p>
+<h2 id="保护页面">保护页面</h2>
+<p>在控制台里打开 <a href="https://console.contextmode.ai/app/cage">Protect</a>。它有五个标签页。</p>
 <div class="specs">
-  <div><span class="k">Overview</span><span class="v">Rules that stop calls, and the blocked and would-block counts for 7 days. The preset, with the single packs folded under it.</span></div>
-  <div><span class="k">Rules</span><span class="v">One list per type: Sites, Commands, Scripts, Files, Tool servers, with the other-sites and other-tool-servers setting. Each list has a test box: type a command, URL, path or tool name to see the decision and the rule that made it. The rule editor tests the draft before you save it and runs its saved tests.</span></div>
-  <div><span class="k">Activity</span><span class="v">Seen but not ruled: programs, sites and tool servers your agents used that no rule covers, most used first, each with Block and Allow. Then the decision log. Filter by decision and rule type, and export as CSV or JSON Lines. The API also filters by rule, tool, source, project, session and date.</span></div>
-  <div><span class="k">History</span><span class="v">Every change, with who made it, how and why. Loosening changes are marked. Restore a rule as it was before a change. Verify record checks the hash chain.</span></div>
-  <div><span class="k">Settings</span><span class="v">Production names, protected branches, approved registries, and how long the log keeps decisions. Each field shows the rules that use it and a command it changes. See <a href="#settings">Settings</a>.</span></div>
+  <div><span class="k">概览</span><span class="v">拦下调用的规则，以及近 7 天的拦截与本应拦截计数。预设，各独立规则包折叠列在其下。</span></div>
+  <div><span class="k">规则</span><span class="v">每种类型一张列表：网站、命令、脚本、文件、工具服务器，外加"其他网站"与"其他工具服务器"设置。每张列表带一个测试框：输入一条命令、URL、路径或工具名，就能看到裁决，以及作出裁决的规则。规则编辑器会在你保存之前测试草稿，并运行它保存的测试。</span></div>
+  <div><span class="k">活动</span><span class="v">见过但未裁决的调用：智能体用过、却没有任何规则覆盖的程序、网站与工具服务器，按使用频次从高到低，每条都带拦截与放行。下面是决策日志。可按裁决与规则类型过滤，可导出为 CSV 或 JSON Lines。API 还能按规则、工具、来源、项目、会话与日期过滤。</span></div>
+  <div><span class="k">历史</span><span class="v">每一次变更，谁改的、怎么改的、为什么改。放宽策略的变更会打上标记。可把一条规则恢复到变更之前的样子。核验记录会检查哈希链。</span></div>
+  <div><span class="k">设置</span><span class="v">生产环境名、受保护分支、可信注册源，以及日志保留决策的时长。每个字段都会显示用到它的规则，以及一条随它变化的命令。见<a href="#设置">设置</a>。</span></div>
 </div>
-<p>A decision log row holds the time, decision, mode, rule id and name, type, tool, program, host, the path a Files rule matched, tool server, project, session and policy version. It does not hold the command text, flag values, environment values or file contents, so you can show it to an auditor. Rows older than the retention setting are removed.</p>
+<p>一条决策日志记录包含时间、裁决、模式、规则 id 与名称、类型、工具、程序、主机、文件规则命中的路径、工具服务器、项目、会话与策略版本。它不含命令文本、参数值、环境变量值或文件内容，所以可以放心拿给审计者看。超过保留设置的旧行会被移除。</p>
 
-<h2 id="settings">Settings</h2>
-<p>These values fill in the rules your packs use. They block nothing by themselves: a value changes a call only when a rule that uses it is on. With Protect off, or with no pack that uses a value, the value does nothing. A rule in Monitor records the call instead of blocking it.</p>
-<p>Each field on the Settings tab shows the rules that are on and use it, for example "Used by: Protect production, 2 rules", and a command it changes, built from your own values. Fields that no rule uses sit under "Not used by your current rules", with the pack that would use them.</p>
+<h2 id="设置">设置</h2>
+<p>这些设置值会填进你的规则包所用的规则。它们自己不拦任何东西：只有用到某个值的规则处于开启状态时，这个值才会影响一次调用。Protect 关着，或者没有规则包用到某个值时，这个值就什么都不做。Monitor 模式的规则记录调用而不拦截。</p>
+<p>设置标签页上的每个字段都会显示处于开启状态且用到它的规则，比如"使用者：保护生产环境，2 条规则"，还会给出一条随它变化的命令，用你自己的值拼出来。没有任何规则使用的字段会归入"你的当前规则未使用"一栏，并注明哪个规则包会用到它们。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Setting</th><th>What it is</th><th>Used by</th><th>Example</th></tr></thead>
+  <thead><tr><th>设置值</th><th>它是什么</th><th>使用者</th><th>示例</th></tr></thead>
   <tbody>
-    <tr><td>Production names</td><td>Names of your production cloud profiles, projects, Kubernetes contexts and namespaces. Default: prod, production, live.</td><td>Protect production: Use production credentials, Delete in Kubernetes production</td><td><code>aws --profile prod s3 ls</code> is blocked because prod is a production name. <code>aws --profile dev s3 ls</code> runs.</td></tr>
-    <tr><td>Protected branches</td><td>Branches the agent must not push to, by exact name or by the start of the name. Default: main, master, production, and names that start with release/.</td><td>Protect production: Push to protected branches</td><td><code>git push origin main</code> is blocked because main is protected. <code>git push origin feature/x</code> runs.</td></tr>
-    <tr><td>Approved registries</td><td>Private package registries the agent may install from. The public npm, Yarn and PyPI registries are always approved. Default: none.</td><td>Approved package sources: Install from an unapproved registry</td><td><code>npm install x --registry https://npm.acme.internal</code> is blocked until you add npm.acme.internal.</td></tr>
-    <tr><td>Keep Activity for (days)</td><td>How long the decision log keeps rows. 1 to 365, default 30.</td><td>No rule</td><td>Set 90, and rows older than 90 days are removed.</td></tr>
+    <tr><td>生产环境名</td><td>你的生产环境云 profile、项目、Kubernetes context 与 namespace 的名称。默认：prod、production、live。</td><td>保护生产环境：使用生产环境凭据、在 Kubernetes 生产环境里删除</td><td><code>aws --profile prod s3 ls</code> 被拦，因为 prod 是生产环境名。<code>aws --profile dev s3 ls</code> 照常运行。</td></tr>
+    <tr><td>受保护分支</td><td>智能体不得推送的分支，按确切名称或名称前缀。默认：main、master、production，以及以 release/ 开头的名称。</td><td>保护生产环境：推送到受保护分支</td><td><code>git push origin main</code> 被拦，因为 main 受保护。<code>git push origin feature/x</code> 照常运行。</td></tr>
+    <tr><td>可信注册源</td><td>智能体可以从中安装依赖的私有包注册源。公共的 npm、Yarn 与 PyPI 注册源永远可信。默认：无。</td><td>可信包源：从不可信注册源安装</td><td>在你把 npm.acme.internal 加进名单之前，<code>npm install x --registry https://npm.acme.internal</code> 会被拦。</td></tr>
+    <tr><td>活动保留天数</td><td>决策日志保留记录的时长。1 到 365，默认 30。</td><td>无规则使用</td><td>设为 90，超过 90 天的记录就会被移除。</td></tr>
   </tbody>
 </table></div>
-<p>Your own command rules can use the same values: write <code>$PRODUCTION</code>, <code>$PROTECTED</code> or <code>$APPROVED_REGISTRIES</code> in a condition. Removing a production name or a protected branch, or adding a registry, loosens the policy, so the save asks for a reason and History marks it.</p>
+<p>你自己的命令规则也能引用同样的值：在条件里写 <code>$PRODUCTION</code>、<code>$PROTECTED</code> 或 <code>$APPROVED_REGISTRIES</code>。删除一个生产环境名或受保护分支，或添加一个注册源，都会放宽策略，因此保存时会要求填写理由，历史里也会打上标记。</p>
 
-<h2 id="import-export">Import and export</h2>
-<p>Export gives one <code>policy.json</code>, shown here with one rule. Keys are sorted, rules are ordered by id, and server stamps are left out, so exporting twice gives the same bytes and a git diff shows only real changes. The file holds your rules, your settings and the packs you use.</p>
+<h2 id="导入与导出">导入与导出</h2>
+<p>导出得到一份 <code>policy.json</code>，这里展示其中的一条规则。键已排序，规则按 id 排序，服务端时间戳被略去，因此导出两次得到完全相同的字节，git diff 只显示真实改动。文件里包含你的规则、你的设置值，以及你启用的规则包。</p>
 <pre><code>{
   "exported_at": "2026-09-28T12:00:00.000Z",
   "packs": [],
@@ -558,77 +558,77 @@ contextmode Protect blocked this command, so it was NOT executed: Blocked by you
     "tool_servers_default": "allow"
   }
 }</code></pre>
-<p>Import reads <code>context-mode.policy/v2</code> and <code>v1</code>. Merge adds and changes rules; replace also removes rules the file does not list. Import always shows a dry run first: rules added, changed, removed and unchanged, invalid rows with their errors, and whether the change loosens the policy. Nothing is applied while a row is invalid.</p>
+<p>导入支持 <code>context-mode.policy/v2</code> 与 <code>v1</code>。合并会新增并修改规则；替换还会移除文件里没有列出的规则。导入总是先显示一次预演：新增、变更、移除与未变的规则，带报错信息的无效行，以及这次改动是否放宽了策略。只要还有无效行，就什么都不会生效。</p>
 
-<h2 id="history">History and versions</h2>
-<p>Every write bumps the policy version and appends a history entry with the time, who (a signed-in person or an API key), how (editor, settings, import, preset or pack), the operation, the rule before and after, the reason, and whether it loosens the policy. Each entry's hash covers the one before it, so an edited or deleted entry breaks the chain, and Verify record says where.</p>
-<p>An API key can only tighten the policy. A change that loosens it, such as deleting a block rule, needs a person signed in to the console and a reason, and the reason is kept in History. Restoring an old version is a new write, so the same check applies.</p>
+<h2 id="历史与版本">历史与版本</h2>
+<p>每次写入都会递增策略版本，并追加一条历史记录：时间、操作者（登录的人或 API 密钥）、方式（编辑器、设置、导入、预设还是规则包）、操作本身、变更前后的规则、理由，以及是否放宽了策略。每条记录的哈希都覆盖前一条，所以编辑或删除某条记录都会破坏哈希链，核验记录会指出断在哪里。</p>
+<p>API 密钥只能收紧策略。放宽策略的改动，比如删除一条拦截规则，需要有人登录控制台并填写理由，理由会保留在历史里。恢复旧版本也是一次新的写入，同样要走这道检查。</p>
 
-<h2 id="plans">Plans</h2>
-<p>All of Protect is in every plan, Free included: the Core protections pack, your own rules, presets and packs, and import, export and editing on the Protect screen. Protect is off until you turn it on, and nothing is blocked until you pick a preset or add rules. On Team, one Protect policy covers every member of the org.</p>
-<p>When your requests run out, the gateway pauses Context Saving, Memory, Skills and Code Mode, and Protect’s Core protections stay on: security never depends on a card. See <a href="/docs-cn/context-mode/docs/plans-and-limits#请求什么时候停">what happens when you run out</a>.</p>
+<h2 id="套餐">套餐</h2>
+<p>Protect 的全部功能都在每个套餐里，免费档也不例外：核心保护包、你自己的规则、预设与规则包，以及在保护页面上的导入、导出与编辑。Protect 默认关闭，由你开启；在你选择预设或添加规则之前，什么都不拦。在 Team 套餐，一套 Protect 策略覆盖组织里的每一位成员。</p>
+<p>请求额度用完时，网关会暂停上下文节省、记忆、技能与代码模式，而 Protect 的核心保护保持开启：安全从不取决于有没有刷卡。额度耗尽后会怎样，见<a href="/docs-cn/context-mode/docs/plans-and-limits#请求什么时候停">额度耗尽后会怎样</a>。</p>
 
-<h2 id="limits">Limits</h2>
+<h2 id="限制">限制</h2>
 <ul>
-  <li>Protect is not an OS sandbox. It reads the call before it runs. What a script file, a Makefile target, a package.json script or a compiled program does is not read.</li>
-  <li>Code run with <code>context-mode-run-local</code> carries a guard that a hostile program can get around. For a hard network block, use <code>context-mode-run-code</code>.</li>
-  <li>A path or host a program builds at run time is not read. While a Sites block is on, a host Protect cannot read is refused.</li>
-  <li>Renamed binaries are not recognised.</li>
-  <li>Sites IP ranges match IP addresses written in the call, not names that resolve into the range.</li>
-  <li>A tool server's own network traffic is not controlled. Server fingerprints (catching a server that changes what it is) are not built.</li>
-  <li>There is no ask step, no exceptions and no group or personal scope.</li>
-  <li>Pi calls are recorded, not enforced.</li>
+  <li>Protect 不是操作系统沙箱。它在调用运行之前判读。脚本文件、Makefile 目标、package.json 脚本或编译后的程序会做什么，它读不到。</li>
+  <li>以 <code>context-mode-run-local</code> 运行的代码带有一道守卫，恶意程序可以绕过它。要硬性的网络拦截，请用 <code>context-mode-run-code</code>。</li>
+  <li>程序在运行时才拼出来的路径或主机不会被读取。网站拦截开启时，Protect 读不懂的主机会被拒绝。</li>
+  <li>改名后的可执行文件无法识别。</li>
+  <li>网站的 IP 区段匹配调用里写出的 IP 地址，不匹配解析进该区段的域名。</li>
+  <li>工具服务器自身的网络流量不受控制。服务器指纹（识别一台改头换面的服务器）尚未实现。</li>
+  <li>没有 ask 步骤，没有例外规则，也没有组或个人作用域。</li>
+  <li>Pi 的调用仅记录，不强制执行。</li>
 </ul>
 
-<h2 id="pin">Keep the gateway on</h2>
-<p>Protect checks only requests that go through the gateway. If a person removes the base URL from a machine, Protect no longer sees that machine.</p>
+<h2 id="保持网关接入">保持网关接入</h2>
+<p>Protect 只检查经过网关的请求。有人把某台机器的 base URL 拿掉，Protect 就再也看不到那台机器。</p>
 <ul>
-  <li><strong>Claude Code.</strong> Set <code>ANTHROPIC_BASE_URL</code> in the <code>env</code> block of <a href="https://code.claude.com/docs/en/settings">managed settings</a>, delivered by MDM, a <code>managed-settings.json</code> file or the claude.ai console. Anthropic's page says of managed settings: "nothing you set overrides it, apart from a few security-sensitive exceptions". It also says an <code>env</code> block "is an ordinary key and follows the levels above", and the <a href="https://code.claude.com/docs/en/settings-reference">settings reference</a> says a value there "overwrites the same variable exported in your shell". In our test on Claude Code 2.1.283, a base URL set through settings won over the one exported in the shell.</li>
-  <li><strong>Codex.</strong> OpenAI's <a href="https://developers.openai.com/codex/enterprise/managed-configuration">managed configuration</a> page splits admin control into requirements, "admin-enforced constraints that users can’t override", and configuration defaults, "settings that users can override". Requirements "constrain security-sensitive settings", such as approval policy, sandbox mode, managed hooks and MCP servers. The page names no requirement for the model provider. So Codex's own controls cannot hold Codex on the gateway today.</li>
-  <li><strong>Watch for gaps.</strong> The Profile screen lists each signed-in terminal with the day it was last seen. A terminal that stops showing up while its user keeps working is the sign to check. There is no alert for this yet.</li>
+  <li><strong>Claude Code。</strong>把 <code>ANTHROPIC_BASE_URL</code> 写进<a href="https://code.claude.com/docs/en/settings">受管理设置</a>的 <code>env</code> 块，通过 MDM、<code>managed-settings.json</code> 文件或 claude.ai 控制台下发。Anthropic 的页面谈到受管理设置时说：你设置的任何内容都无法覆盖它，少数安全敏感的例外除外。它还说 <code>env</code> 块只是一个普通键、遵循上述层级，而<a href="https://code.claude.com/docs/en/settings-reference">设置参考</a>说那里的值会覆盖你在 shell 里 export 的同名变量。我们在 Claude Code 2.1.283 上实测，经设置写入的 base URL 赢过了 shell 里 export 的那一个。</li>
+  <li><strong>Codex。</strong>OpenAI 的<a href="https://developers.openai.com/codex/enterprise/managed-configuration">受管理配置</a>页面把管理员控制分成两类：requirements，即用户无法覆盖、由管理员强制执行的限制；以及配置默认值，即用户可以覆盖的设置。requirements 约束的是安全敏感的设置项，比如审批策略、沙箱模式、受管理钩子与 MCP 服务器。页面没有给出针对模型提供方的 requirement。所以今天 Codex 自身的控制手段还无法把 Codex 锁在网关上。</li>
+  <li><strong>留意缺口。</strong>Profile 页面列出每台登录过的终端，以及它最后一次出现的日期。某台终端在用户仍在干活时不再出现，就是该去检查的信号。目前还没有针对这种情况的告警。</li>
 </ul>
 
-<h2 id="compare">Compared with other controls</h2>
-<p>From each vendor's own pages, read on 2026-09-30. "Not stated" means the page we read does not say. The <a href="/docs-cn/context-mode/docs/landscape#security">landscape</a> lists more tools.</p>
+<h2 id="与其他管控手段对比">与其他管控手段对比</h2>
+<p>下表内容取自各家自己的页面，读取于 2026-09-30。"未提及"表示我们读到的那页没有写。更多工具见<a href="/docs-cn/context-mode/docs/landscape#security">生态格局</a>。</p>
 <div class="tablewrap"><table style="min-width:1180px">
-  <thead><tr><th>Control</th><th>Where the check runs</th><th>Clients</th><th>How a rule matches</th><th>When it cannot read the input</th><th>Files and secrets</th><th>One policy across machines</th><th>Record</th></tr></thead>
+  <thead><tr><th>管控手段</th><th>检查在哪里运行</th><th>客户端</th><th>规则如何匹配</th><th>读不懂输入时</th><th>文件与机密</th><th>一套策略跨机器</th><th>记录</th></tr></thead>
   <tbody>
-    <tr class="us"><td><strong>Protect</strong></td><td>The gateway, before the client runs the call</td><td>Claude Code and Codex enforced; Pi recorded only</td><td>By what a call does: 22 capabilities, read through 98 wrapper words and 33 carriers such as <code>xargs</code>, <code>find -exec</code> and <code>ssh</code></td><td>With a Sites block on, a host it cannot read is refused. A path with an unknown home folder fails closed for a block rule.</td><td>File rules by folder, name and operation; a secrets pack in Protect</td><td>Yes, per account. Only the owner can loosen it.</td><td>Decision log; policy history in a hash chain</td></tr>
-    <tr><td><a href="https://code.claude.com/docs/en/permissions">Claude Code</a> permissions, hooks and sandbox</td><td>The client; <code>/sandbox</code> at the OS level</td><td>Claude Code</td><td>Patterns on the command text. It first strips <code>timeout</code>, <code>time</code>, <code>nice</code>, <code>nohup</code>, <code>stdbuf</code>, <code>command</code>, <code>builtin</code>, <code>noglob</code> and a leading assignment of certain known-safe environment variables. "A deny or ask rule matches past any leading assignment." Anthropic: "Bash permission patterns that try to constrain command arguments are fragile." A hook can run any check you write.</td><td>Your hook decides</td><td>Read and Edit rules; the sandbox limits files and network</td><td>Managed settings: "nothing you set overrides it, apart from a few security-sensitive exceptions"</td><td><a href="https://code.claude.com/docs/en/monitoring-usage">OpenTelemetry</a> <code>tool_decision</code> events, with a <code>decision_source</code>: config, a hook, or the user. You run the collector.</td></tr>
-    <tr><td><a href="https://developers.openai.com/codex/enterprise/managed-configuration">Codex</a> sandbox, approvals and requirements</td><td>The client and its OS sandbox</td><td>Codex</td><td>Requirements "constrain security-sensitive settings", such as approval policy, sandbox mode, permission profiles, managed hooks and which MCP servers users can enable</td><td>The sandbox holds whatever the command is</td><td>The sandbox limits writes and network</td><td>Requirements: "admin-enforced constraints that users can’t override"</td><td><a href="https://developers.openai.com/codex/config-advanced">OpenTelemetry</a> <code>codex.tool_decision</code>: "approved/denied and whether the decision came from config vs user". Telemetry is "Disabled by default; opt in".</td></tr>
-    <tr><td><a href="https://github.com/kenryu42/cc-safety-net">CC Safety Net</a> (MIT)</td><td>A hook on each machine</td><td>Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot CLI, OpenCode, Amp Code, Antigravity CLI, Kimi Code and others. Windows support for most "is best effort and has not been tested".</td><td>"It parses what the command does. Wrapping the command or reordering flags does not hide it." It "still blocks the same command inside <code>bash -c</code> or <code>python -c</code>". Rulebooks for Terraform, AWS, gcloud and Azure, or your own JSON: "A rulebook can only add blocks."</td><td>Its Strict preset also "blocks dynamic or unparseable commands the analyzer cannot verify safely". Standard is "Recommended for normal coding". "A broken config file never blocks anything."</td><td>Blocks SSH keys, <code>.env</code> files, <code>~/.aws</code> and the credential files coding CLIs keep, in the shell and in the agent's read, edit, write and search tools</td><td>Commit its policy folder "so clones and cloud sessions pick up the same rules". Each machine still installs the hook.</td><td>An audit trail on the machine that "records command decisions, but it does not record command output or prompts"; a local web page to review it</td></tr>
-    <tr><td><a href="https://github.com/Dicklesworthstone/destructive_command_guard">dcg</a> (a custom license based on MIT, with an OpenAI/Anthropic rider)</td><td>A hook on each machine</td><td>Claude Code, Codex CLI, Gemini CLI, Copilot CLI, VS Code Copilot Chat, Cursor and others</td><td>50+ packs ("Databases, Kubernetes, Docker, AWS/GCP/Azure, Terraform, and more"). Scans heredocs and inline scripts, such as <code>python -c</code>.</td><td>Malformed hook input: "Allow with an audit warning"; opting into <code>general.fail_closed</code> denies. "Analysis timeouts become explicit review/block outcomes."</td><td>A pack against destructive AWS Secrets Manager and SSM Parameter Store operations</td><td>Config on each machine. A newly cloned repository's config "may only add enforcement".</td><td><code>warn</code> "lets the command run and records the decision"; <code>log</code> "does the same silently". <code>dcg explain</code> shows why a command was blocked.</td></tr>
-    <tr><td><a href="https://www.lasso.security/use-cases/ai-coding-assistants">Lasso</a></td><td>Client hooks, rolled out with managed settings; scanning in Lasso's cloud</td><td>Claude Code, Cursor, Codex, OpenCode</td><td>Checks tool calls and scans content for injected instructions</td><td>Not stated</td><td>Not stated</td><td>Yes</td><td>Audit trail. Its <a href="https://github.com/lasso-security/claude-hooks">Claude Code hook</a> is MIT and warns but does not block.</td></tr>
-    <tr><td><a href="https://www.zenity.io/use-cases/agent-type/coding-personal-agents">Zenity</a></td><td>Hooks on each machine, and an MCP gateway</td><td>Claude Code, Codex, Copilot, Cursor</td><td>One central policy, blocks inline</td><td>Not stated</td><td>Not stated</td><td>Yes</td><td>Audit through hooks and OpenTelemetry</td></tr>
-    <tr><td><a href="https://www.paloaltonetworks.com/prisma/prisma-ai-runtime-security">Prisma AIRS</a></td><td>Endpoint, network and cloud; an AI gateway from Portkey</td><td>Cursor, Claude Code, Codex, Antigravity</td><td>One policy across agents, with an exception request</td><td>Not stated</td><td>Not stated</td><td>Yes</td><td>Session timelines</td></tr>
-    <tr><td><a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">LiteLLM</a> tool permission guardrail</td><td>A proxy you host, on the request path</td><td>Any client of the OpenAI or Anthropic API</td><td>A regex for the tool name, with optional checks on arguments. "Block halts the request, Rewrite strips forbidden tools" and returns an error message.</td><td>A <code>default_action</code> "for tools that do not hit any rule"</td><td>Not stated</td><td>Yes, per proxy</td><td>Not stated on the guardrail page</td></tr>
-    <tr><td><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a></td><td>A microVM with a network proxy</td><td>Claude Code, Codex, Copilot, Cursor, Gemini, Kiro, OpenCode and others</td><td>Network policy at the proxy. <a href="https://docs.docker.com/ai/sandboxes/security/">Docker</a>: "The agent has full control inside the VM, including sudo access."</td><td>Not applicable</td><td>The VM holds only what you share with it</td><td>Org policy on a paid plan</td><td>Not stated</td></tr>
+    <tr class="us"><td><strong>Protect</strong></td><td>网关上，客户端运行调用之前</td><td>Claude Code 与 Codex 强制执行；Pi 仅记录</td><td>按调用的行为：22 项能力，透过 98 个包装词与 33 个载体命令识破，如 <code>xargs</code>、<code>find -exec</code> 与 <code>ssh</code></td><td>网站拦截开启时，读不懂的主机被拒绝。家目录未知的路径，对拦截规则按失败即拒绝处理。</td><td>文件规则按文件夹、名称与操作；Protect 内的保护机密包</td><td>支持，按账号。只有所有者能放宽它。</td><td>决策日志；哈希链上的策略历史</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/permissions">Claude Code</a> 的权限、钩子与沙箱</td><td>客户端内；<code>/sandbox</code> 在操作系统层面</td><td>Claude Code</td><td>对命令文本做模式匹配。它会先剥掉 <code>timeout</code>、<code>time</code>、<code>nice</code>、<code>nohup</code>、<code>stdbuf</code>、<code>command</code>、<code>builtin</code>、<code>noglob</code>，以及某些已知安全环境变量的前置赋值。deny 或 ask 规则可以越过任何前置赋值命中。Anthropic 自己说：试图约束命令参数的 Bash 权限模式很脆弱。钩子则能运行你写的任何检查。</td><td>由你的钩子决定</td><td>Read 与 Edit 规则；沙箱限制文件与网络</td><td>受管理设置：你设置的任何内容都无法覆盖它，少数安全敏感的例外除外</td><td><a href="https://code.claude.com/docs/en/monitoring-usage">OpenTelemetry</a> <code>tool_decision</code> 事件，带 <code>decision_source</code>：config、钩子或用户。采集器由你自己运行。</td></tr>
+    <tr><td><a href="https://developers.openai.com/codex/enterprise/managed-configuration">Codex</a> 的沙箱、审批与 requirements</td><td>客户端及其操作系统沙箱</td><td>Codex</td><td>requirements 约束安全敏感的设置项，如审批策略、沙箱模式、权限配置、受管理钩子，以及用户可以启用哪些 MCP 服务器</td><td>无论命令是什么，沙箱都兜得住</td><td>沙箱限制写入与网络</td><td>requirements：用户无法覆盖、由管理员强制执行的限制</td><td><a href="https://developers.openai.com/codex/config-advanced">OpenTelemetry</a> <code>codex.tool_decision</code>：批准或拒绝，以及裁决来自 config 还是用户。遥测默认关闭，需自行开启。</td></tr>
+    <tr><td><a href="https://github.com/kenryu42/cc-safety-net">CC Safety Net</a>（MIT）</td><td>每台机器上的一个钩子</td><td>Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot CLI、OpenCode、Amp Code、Antigravity CLI、Kimi Code 等。对大多数客户端的 Windows 支持是尽力而为，且未经测试。</td><td>它解析命令要做什么。包裹命令或重排参数都藏不住它。在 <code>bash -c</code> 或 <code>python -c</code> 里，同样的命令照样被拦。内置 Terraform、AWS、gcloud 与 Azure 的规则书，也可以用你自己的 JSON：规则书只能增加拦截。</td><td>它的 Strict 预设还会拦下分析器无法安全验证的动态或无法解析的命令。Standard 被推荐用于日常编码。配置文件坏了也绝不拦截任何东西。</td><td>在 shell 与智能体的读、改、写、搜索工具里，拦下 SSH 密钥、<code>.env</code> 文件、<code>~/.aws</code> 以及各编码 CLI 存放的凭据文件</td><td>把它的策略目录提交进版本库，克隆与云端会话就能拿到同样的规则。每台机器仍需安装钩子。</td><td>机器上的审计追踪，记录命令裁决，但不记录命令输出与提示词；附一个本地网页供查看</td></tr>
+    <tr><td><a href="https://github.com/Dicklesworthstone/destructive_command_guard">dcg</a>（基于 MIT 的自定义许可证，附加 OpenAI/Anthropic 条款）</td><td>每台机器上的一个钩子</td><td>Claude Code、Codex CLI、Gemini CLI、Copilot CLI、VS Code Copilot Chat、Cursor 等</td><td>50 多个规则包（数据库、Kubernetes、Docker、AWS/GCP/Azure、Terraform 等）。会扫描 heredoc 与内联脚本，如 <code>python -c</code>。</td><td>钩子输入格式错误时：放行并给出审计警告；启用 <code>general.fail_closed</code> 则拒绝。分析超时会变成明确的复查或拦截结果。</td><td>一个针对 AWS Secrets Manager 与 SSM Parameter Store 破坏性操作的规则包</td><td>配置放在每台机器上。新克隆仓库的配置只允许增加约束。</td><td><code>warn</code> 让命令运行并记录裁决；<code>log</code> 静默地做同样的事。<code>dcg explain</code> 能解释命令为何被拦。</td></tr>
+    <tr><td><a href="https://www.lasso.security/use-cases/ai-coding-assistants">Lasso</a></td><td>客户端钩子，随受管理设置下发；扫描在 Lasso 的云里</td><td>Claude Code、Cursor、Codex、OpenCode</td><td>检查工具调用，并扫描内容里注入的指令</td><td>未提及</td><td>未提及</td><td>支持</td><td>审计追踪。它的 <a href="https://github.com/lasso-security/claude-hooks">Claude Code hook</a> 采用 MIT 许可证，只警告不拦截。</td></tr>
+    <tr><td><a href="https://www.zenity.io/use-cases/agent-type/coding-personal-agents">Zenity</a></td><td>每台机器上的钩子，外加一个 MCP 网关</td><td>Claude Code、Codex、Copilot、Cursor</td><td>一套中央策略，内联拦截</td><td>未提及</td><td>未提及</td><td>支持</td><td>经钩子与 OpenTelemetry 审计</td></tr>
+    <tr><td><a href="https://www.paloaltonetworks.com/prisma/prisma-ai-runtime-security">Prisma AIRS</a></td><td>端点、网络与云；来自 Portkey 的一个 AI 网关</td><td>Cursor、Claude Code、Codex、Antigravity</td><td>一套策略覆盖所有智能体，支持例外申请</td><td>未提及</td><td>未提及</td><td>支持</td><td>会话时间线</td></tr>
+    <tr><td><a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">LiteLLM</a> 工具权限护栏</td><td>你自托管的一个代理，位于请求路径上</td><td>OpenAI 或 Anthropic API 的任何客户端</td><td>对工具名做正则匹配，可选地对参数做检查。block 会中止请求，rewrite 会剥掉被禁工具并返回一条报错。</td><td>为不命中任何规则的工具设一个 <code>default_action</code></td><td>未提及</td><td>支持，按代理</td><td>护栏页面未提及</td></tr>
+    <tr><td><a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a></td><td>一个带网络代理的 microVM</td><td>Claude Code、Codex、Copilot、Cursor、Gemini、Kiro、OpenCode 等</td><td>代理处的网络策略。Docker 自己说：智能体在 VM 里拥有完全控制，包括 sudo。</td><td>不适用</td><td>VM 只持有你与它共享的内容</td><td>付费套餐提供组织策略</td><td>未提及</td></tr>
   </tbody>
 </table></div>
-<p><strong>Where Protect differs.</strong></p>
+<p><strong>Protect 的不同之处。</strong></p>
 <ul>
-  <li>One policy for Claude Code and Codex, with nothing on each laptop but a base URL.</li>
-  <li>Rules match what a call does, not its text, so a wrapper or a carrier does not hide a command.</li>
-  <li>The same hop lowers cost: it folds tool output and archives it. A security tool adds a hop that does one job.</li>
-  <li>An exportable decision log, and a policy history in which an edited or deleted entry breaks the hash chain.</li>
+  <li>一套策略管住 Claude Code 与 Codex，每台笔记本上除了一个 base URL 什么都不用装。</li>
+  <li>规则匹配的是调用的行为，不是它的文本，所以包装器或载体命令都藏不住一条命令。</li>
+  <li>同一跳还能降低成本：它折叠工具输出并归档。安全工具加的那一跳只干一件事。</li>
+  <li>决策日志可导出，策略历史里任何一条被编辑或删除的记录都会破坏哈希链。</li>
 </ul>
-<p><strong>Where they are stronger.</strong></p>
+<p><strong>它们更强的地方。</strong></p>
 <ul>
-  <li>CC Safety Net and dcg are free, run on the machine with no network, and cover more agents. dcg has 50+ packs. Check the licenses: CC Safety Net is MIT, and dcg has a "Custom source license based on MIT with an OpenAI/Anthropic rider". Read it before you adopt it.</li>
-  <li>Claude Code and Codex controls are first-party and free. MDM keeps them on the machine, and both can ask a person first. Protect cannot ask.</li>
-  <li>An OS sandbox (Claude Code <code>/sandbox</code>, the Codex sandbox, Docker Sandboxes) limits what a running program can reach. Protect reads the call before it runs and does not see inside a script file or a compiled program.</li>
-  <li>Prisma AIRS, Zenity and Lasso cover more agents, detect injection and data loss with models, and offer SSO and group policies. Protect has one policy per account.</li>
+  <li>CC Safety Net 与 dcg 免费在机器本地离线运行，覆盖更多智能体。dcg 有 50 多个规则包。先看许可证：CC Safety Net 是 MIT，dcg 是基于 MIT 的自定义源码许可证，附加 OpenAI/Anthropic 条款。采用之前请先读完它。</li>
+  <li>Claude Code 与 Codex 的管控是一方原生且免费的。MDM 能把它们锁在机器上，而且两者都能先问过人再动手。Protect 不能问。</li>
+  <li>操作系统沙箱（Claude Code 的 <code>/sandbox</code>、Codex 沙箱、Docker Sandboxes）限制运行中的程序能碰到什么。Protect 在调用运行之前判读，看不到脚本文件或编译后程序的内部。</li>
+  <li>Prisma AIRS、Zenity 与 Lasso 覆盖更多智能体，用模型检测注入与数据泄露，并提供 SSO 与组策略。Protect 每个账号一套策略。</li>
 </ul>
-<p>Protect runs next to these. Keep your agent's own sandbox on: Protect decides on the call, and the sandbox limits what a program can reach once it runs.</p>
+<p>Protect 与它们并存使用。请保持智能体自身的沙箱开启：Protect 对调用做裁决，沙箱则限制程序一旦运行能碰到什么。</p>
 
-<p>Compared with other tools: see the <a href="/docs-cn/context-mode/docs/landscape#security">landscape</a>.</p>
+<p>与其他工具对比：见<a href="/docs-cn/context-mode/docs/landscape#security">生态格局</a>。</p>
 
 <div class="next">
-  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">Connect your agent</a>
-  <a class="btn btn-ghost" href="/docs-cn/context-mode/protect">Protect overview</a>
-  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a>
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">接入你的智能体</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/protect">保护概览</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/skills"><span>Previous</span><b>Skills</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/instructions"><span>Next</span><b>Instructions</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#overview">Overview</a><a href="#core-protections">Core protections (in Balanced and Locked down)</a><a href="#rule-types">Rule types</a><a href="#actions-scope">Actions, modes and scope</a><a href="#presets">Presets</a><a href="#packs">Packs</a><a href="#enforcement">How enforcement works</a><a href="#agent-sees">What the agent sees</a><a href="#try-it">Try it in 5 minutes</a><a href="#screen">The Protect screen</a><a href="#settings">Settings</a><a href="#import-export">Import and export</a><a href="#history">History and versions</a><a href="#plans">Plans</a><a href="#limits">Limits</a><a href="#pin">Keep the gateway on</a><a href="#compare">Compared with other controls</a></aside></main>
+<nav class="doc-pager" aria-label="上一篇与下一篇"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/skills"><span>上一篇</span><b>技能</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/instructions"><span>下一篇</span><b>指令</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#概述">概述</a><a href="#核心保护含于-balanced-与-locked-down">核心保护（含于 Balanced 与 Locked down）</a><a href="#规则类型">规则类型</a><a href="#动作模式与作用域">动作、模式与作用域</a><a href="#预设">预设</a><a href="#规则包">规则包</a><a href="#执行机制如何工作">执行机制如何工作</a><a href="#智能体看到什么">智能体看到什么</a><a href="#5-分钟试一试">5 分钟试一试</a><a href="#保护页面">保护页面</a><a href="#设置">设置</a><a href="#导入与导出">导入与导出</a><a href="#历史与版本">历史与版本</a><a href="#套餐">套餐</a><a href="#限制">限制</a><a href="#保持网关接入">保持网关接入</a><a href="#与其他管控手段对比">与其他管控手段对比</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

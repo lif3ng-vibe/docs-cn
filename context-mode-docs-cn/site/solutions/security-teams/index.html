@@ -245,7 +245,7 @@ Blocked by your Protect rule: Read environment files. .env files hold secrets.</
   <div class="wrap">
     <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">Watch first. <em>Then block.</em></h2></div></div>
     <ol class="p-steps">
-      <li><span>01</span><b>Keep every call on the gateway</b><p>Rules run on the gateway, outside the model, so the model cannot change or skip them. For Claude Code, pin the base URL in managed settings. Codex cannot be pinned this way yet; <a href="/docs-cn/context-mode/docs/protect#pin">see the limits</a>.</p></li>
+      <li><span>01</span><b>Keep every call on the gateway</b><p>Rules run on the gateway, outside the model, so the model cannot change or skip them. For Claude Code, pin the base URL in managed settings. Codex cannot be pinned this way yet; <a href="/docs-cn/context-mode/docs/protect#保持网关接入">see the limits</a>.</p></li>
       <li><span>02</span><b>Run rules in Monitor</b><p>A rule in Monitor lets the call run and logs "would block". Activity lists programs, sites and tool servers no rule covers yet.</p></li>
       <li><span>03</span><b>Keep the audit trail</b><p>Each block goes into the decision log, with no command text. Each rule change goes into a hash-chained History. Export both for your auditor.</p></li>
     </ol>
@@ -312,7 +312,7 @@ Blocked by your Protect rule: Read environment files. .env files hold secrets.</
         <tr><td>Policy history</td><td class="me">Who, how and why for every change, in a hash chain. An edited or deleted entry breaks it.</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">Limits: Protect reads the call, not the program, so a script file or a compiled program gets past it. Keep the client sandbox on too. <a href="/docs-cn/context-mode/docs/protect#limits">All limits →</a></p>
+    <p class="p-src">Limits: Protect reads the call, not the program, so a script file or a compiled program gets past it. Keep the client sandbox on too. <a href="/docs-cn/context-mode/docs/protect#限制">All limits →</a></p>
   </div>
 </section>
 
@@ -321,7 +321,7 @@ Blocked by your Protect rule: Read environment files. .env files hold secrets.</
     <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
     <div class="p-grid c2">
       <div><b><a href="/docs-cn/context-mode/protect">Protect</a></b><p>Core protections, presets, packs, Sites and your own rules, checked on every tool call.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/protect">Protect docs</a></b><p>Every rule type, the decision log, history and each limit. See <a href="/docs-cn/context-mode/docs/protect#pin">how to keep the gateway on</a>.</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/protect">Protect docs</a></b><p>Every rule type, the decision log, history and each limit. See <a href="/docs-cn/context-mode/docs/protect#保持网关接入">how to keep the gateway on</a>.</p></div>
       <div><b><a href="/docs-cn/context-mode/docs/plans-and-limits">Standard and contract</a></b><p>Team rules for every member on Standard. A contract adds an SLA, SSO and a security review.</p></div>
       <div><b><a href="/docs-cn/context-mode/pricing">Pricing</a></b><p>Protect is in every plan, Free included. It is off until you turn it on.</p></div>
     </div>

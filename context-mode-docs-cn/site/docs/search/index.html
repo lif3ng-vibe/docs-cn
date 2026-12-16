@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Search docs: sessions and tool output — Context Mode</title>
-<meta name="description" content="Search your coding agent sessions in the console or from your agent, and read archived tool output back, with secrets and e-mail addresses masked.">
+<title>搜索文档：会话与工具输出 — Context Mode</title>
+<meta name="description" content="在控制台或从你的智能体搜索编码智能体会话，并按字节原样读回归档的工具输出，机密与邮箱地址已先行打码。">
 <link rel="canonical" href="https://contextmode.ai/docs/search">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/search.md" title="Search docs: sessions and tool output — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Search docs: sessions and tool output — Context Mode">
-<meta property="og:description" content="Search your coding agent sessions in the console or from your agent, and read archived tool output back, with secrets and e-mail addresses masked.">
+<meta property="og:title" content="搜索文档：会话与工具输出 — Context Mode">
+<meta property="og:description" content="在控制台或从你的智能体搜索编码智能体会话，并按字节原样读回归档的工具输出，机密与邮箱地址已先行打码。">
 <meta property="og:url" content="https://contextmode.ai/docs/search">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-search.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-search.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · Search: Sessions, prompts and tool output.">
+<meta property="og:image:alt" content="文档 · 搜索：会话、提示与工具输出。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Search docs: sessions and tool output — Context Mode">
-<meta name="twitter:description" content="Search your coding agent sessions in the console or from your agent, and read archived tool output back, with secrets and e-mail addresses masked.">
+<meta name="twitter:title" content="搜索文档：会话与工具输出 — Context Mode">
+<meta name="twitter:description" content="在控制台或从你的智能体搜索编码智能体会话，并按字节原样读回归档的工具输出，机密与邮箱地址已先行打码。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-search.png">
-<meta name="twitter:image:alt" content="Docs · Search: Sessions, prompts and tool output.">
+<meta name="twitter:image:alt" content="文档 · 搜索：会话、提示与工具输出。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/search#article","headline":"Search docs: sessions and tool output","description":"Search your coding agent sessions in the console or from your agent, and read archived tool output back, with secrets and e-mail addresses masked.","url":"https://contextmode.ai/docs/search","mainEntityOfPage":"https://contextmode.ai/docs/search","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-search.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/search#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Search","item":"https://contextmode.ai/docs/search"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,96 +208,96 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search" aria-current="page">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Search</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search" aria-current="page">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Search</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/search.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Search docs: sessions, prompts and archived tool output</h1>
-<p class="lede answer">The gateway saves each turn of your coding agent sessions as it passes. You search them in the console. Your agent searches the same store with <code>context-mode-search</code>, and reads archived tool output back byte for byte, except secrets and e-mail addresses, which are masked before storage.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search" aria-current="page">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav><article class="doc"><details class="doc-mnav"><summary>搜索</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search" aria-current="page">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">搜索</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/search.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>搜索文档：会话、提示与归档的工具输出</h1>
+<p class="lede answer">网关会在请求经过时保存编码智能体会话的每一轮。你在控制台里搜索这些内容。你的智能体用 <code>context-mode-search</code> 搜索同一个存储，并能按字节原样读回归档的工具输出——只有机密与邮箱地址在存储前先被打码。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">A search over the prompts, commands and tool output that passed through the gateway, in the console and as a tool for your agent.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Developers who need an old fix, command or output from any session or machine.</dd></div>
-  <div><dt class="k">Clients</dt><dd class="v">Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi, in one history. Search covers archived tool output, and search over past prompts comes with Memory.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">Not a cost feature. For the gateway as a whole, see <a href="/docs-cn/context-mode/benchmarks/platforms">Benchmarks</a>.</dd></div>
-  <div><dt class="k">Limits</dt><dd class="v">The console searches the first 4,000 characters of each tool result; the agent can read the full output. Stored prompts have no automatic expiry yet.</dd></div>
+  <div><dt class="k">这是什么</dt><dd class="v">对经过网关的全部提示、命令与工具输出的搜索，既在控制台里进行，也作为你智能体的一个工具。</dd></div>
+  <div><dt class="k">适合谁</dt><dd class="v">需要从任意会话或机器找回某次修复、命令或输出的开发者。</dd></div>
+  <div><dt class="k">客户端</dt><dd class="v">Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi，共用一份历史。搜索覆盖归档的工具输出；搜索过去的提示则随记忆一同提供。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">这不是省钱功能。要看网关整体的数据，见<a href="/docs-cn/context-mode/benchmarks/platforms">基准测试</a>。</dd></div>
+  <div><dt class="k">限制</dt><dd class="v">控制台只搜索每条工具结果的前 4,000 个字符；智能体可以读完整输出。已存的提示暂无自动过期。</dd></div>
 </dl>
 </section>
 
 
-<h2 id="what-is-saved">What is saved</h2>
-<p>Each request carries the conversation. The gateway appends the new turns to your account's store, grouped by workspace (a project and a worktree) and by session. Turns from every connected app go to the same store. Client preamble, such as Codex's environment block, is stripped first.</p>
+<h2 id="保存了什么">保存了什么</h2>
+<p>每个请求都携带对话。网关把新的轮次追加到你账户的存储里，按工作区（一个项目加一个 worktree）与会话分组。所有已接入应用的轮次都进同一个存储。客户端的前导内容，比如 Codex 的环境块，会先被剥离。</p>
 <div class="specs">
-  <div><span class="k">text</span><span class="v">your messages and the agent's replies, the first 6,000 characters of each block</span></div>
-  <div><span class="k">commands</span><span class="v">each tool call with its name and full input</span></div>
-  <div><span class="k">tool results</span><span class="v">the first 4,000 characters in the turn; when the gateway shortens a result, the full output goes to the archive first</span></div>
+  <div><span class="k">文本</span><span class="v">你的消息与智能体的回复，每块取前 6,000 个字符</span></div>
+  <div><span class="k">命令</span><span class="v">每条工具调用及其名称与完整输入</span></div>
+  <div><span class="k">工具结果</span><span class="v">该轮中的前 4,000 个字符；网关缩短某条结果时，完整输出会先进入归档</span></div>
 </div>
-<p>Sessions from before you connected the gateway are not in the store.</p>
+<p>接入网关之前的会话不在存储里。</p>
 
-<h2 id="console">Search in the console</h2>
-<p>Open <b>Search</b> in the sidebar at <a href="https://console.contextmode.ai">console.contextmode.ai</a>. Type at least 2 characters.</p>
+<h2 id="在控制台搜索">在控制台搜索</h2>
+<p>在 <a href="https://console.contextmode.ai">console.contextmode.ai</a> 的侧栏打开<b>搜索</b>。至少输入 2 个字符。</p>
 <ul>
-  <li>Search runs over every workspace in your account that has saved turns. The line under the box says how many workspaces it searched and how many turns matched.</li>
-  <li>Results arrive as each workspace answers. A workspace that fails is counted, and searching again retries it.</li>
-  <li>Each hit shows your message and the reply, with the project, the date and your words marked. Several hits in one exchange show once.</li>
-  <li>Each workspace shows its top 50 matching turns and the full count. Add a word to narrow it.</li>
-  <li>Click a hit to open the reader: the exchange and four turns either side. <b>Show earlier</b> and <b>Show later</b> add six turns at a time. Esc closes it.</li>
+  <li>搜索会覆盖你账户里所有已存轮次的工作区。输入框下方的一行文字会说明它搜索了多少个工作区、多少轮次命中。</li>
+  <li>结果随每个工作区应答陆续到达。失败的工作区会计入统计，再次搜索时重试。</li>
+  <li>每条命中都会显示你的消息与回复，并标出项目、日期和你输入的词。同一次对话中的多条命中只显示一次。</li>
+  <li>每个工作区显示其前 50 条命中轮次与总数。再加一个词即可收窄范围。</li>
+  <li>点击一条命中即可打开阅读器：内含该次对话及前后各四轮。<b>显示更早</b>与<b>显示更晚</b>每次追加六轮。Esc 可关闭。</li>
 </ul>
-<p>To open a session again in your terminal, see <a href="/docs-cn/context-mode/docs/session-resume">Session resume</a>.</p>
+<p>要在终端里重新打开一条会话，见<a href="/docs-cn/context-mode/docs/session-resume">会话续接</a>。</p>
 
-<h2 id="agent">The agent's search tool</h2>
-<p>The gateway adds <code>context-mode-search</code> to the tools of each request and answers the call itself. Nothing runs on your machine. The tool has two modes.</p>
+<h2 id="智能体的搜索工具">智能体的搜索工具</h2>
+<p>网关把 <code>context-mode-search</code> 加进每个请求的工具列表，并亲自应答这个调用。你的机器上不运行任何东西。这个工具有两种模式。</p>
 <ul>
-  <li><b>Query.</b> With <code>q</code>, it returns the top matches from your archive, ranked by BM25, each with its <code>docid</code> and a snippet.</li>
-  <li><b>Read.</b> With <code>docid</code>, it returns the archived bytes as stored, one page at a time.</li>
+  <li><b>查询。</b>带 <code>q</code> 时，它从归档里返回排名最前的命中，按 BM25 排序，每条附其 <code>docid</code> 与摘要片段。</li>
+  <li><b>读取。</b>带 <code>docid</code> 时，它按存储原样返回归档字节，每次一页。</li>
 </ul>
 <div class="tablewrap"><table>
-  <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+  <thead><tr><th>字段</th><th>含义</th></tr></thead>
   <tbody>
-    <tr><td class="mono">q</td><td>Search words. Required in both modes.</td></tr>
-    <tr><td class="mono">k</td><td>How many matches to return.</td></tr>
-    <tr><td class="mono">docid</td><td>The archive id to read, for example from a Context Saving label.</td></tr>
-    <tr><td class="mono">offset</td><td>Byte offset to start the page at.</td></tr>
-    <tr><td class="mono">limit</td><td>Bytes per page. Default 60,000, maximum 120,000.</td></tr>
+    <tr><td class="mono">q</td><td>搜索词。两种模式下都必填。</td></tr>
+    <tr><td class="mono">k</td><td>返回多少条命中。</td></tr>
+    <tr><td class="mono">docid</td><td>要读取的归档 id，例如来自上下文节省的标签。</td></tr>
+    <tr><td class="mono">offset</td><td>该页起始的字节偏移量。</td></tr>
+    <tr><td class="mono">limit</td><td>每页字节数。默认 60,000，上限 120,000。</td></tr>
   </tbody>
 </table></div>
-<p>A read answers with <code>total_bytes</code>, <code>offset</code>, <code>returned_bytes</code> and <code>next_offset</code>. The agent passes <code>next_offset</code> back until it is <code>null</code>. An id with nothing behind it answers <code>found: false</code>.</p>
-<p>When <a href="/docs-cn/context-mode/docs/how-saving-works">Context Saving</a> shortens a result, the label it leaves names the call to make:</p>
+<p>一次读取会应答 <code>total_bytes</code>、<code>offset</code>、<code>returned_bytes</code> 与 <code>next_offset</code>。智能体把 <code>next_offset</code> 传回去，直到它为 <code>null</code>。后面已无内容的 id 会应答 <code>found: false</code>。</p>
+<p>当<a href="/docs-cn/context-mode/docs/how-saving-works">上下文节省</a>缩短某条结果时，留下的标签会写明应发起的调用：</p>
 <pre><code>context-mode-search {"q":"full output","docid":"context-mode-toolcap-9f2c1b-184320","offset":0}</code></pre>
 
-<h2 id="storage">How large output is stored</h2>
-<p>The archive is a SQLite database with a full-text index, one per account. A large output is split into pages of 512,000 characters under one docid. A read crosses pages, so <code>total_bytes</code> and <code>next_offset</code> cover the whole output. The test suite stores 5&nbsp;MB and reads it back identical. On the deployed gateway, Context Saving labels paged back to the stored output byte for byte.</p>
-<p><strong>Masking.</strong> Before archived text is stored, the gateway replaces known secret formats with <code>[redacted-secret]</code> and every e-mail address with <code>[redacted-email]</code>. So a <code>git log</code> reads back with its author addresses masked. This keeps secrets out of the archive.</p>
+<h2 id="大输出如何存储">大输出如何存储</h2>
+<p>归档是一个带全文索引的 SQLite 数据库，每个账户一个。大输出会在同一 docid 下按每页 512,000 个字符分页。一次读取可以跨页，所以 <code>total_bytes</code> 与 <code>next_offset</code> 覆盖完整输出。测试套件存入 5&nbsp;MB 再原样读回。在线上部署的网关上，上下文节省标签能分页回溯到存储的输出，逐字节一致。</p>
+<p><strong>打码。</strong>归档文本存入之前，网关会把已知的机密格式替换为 <code>[redacted-secret]</code>，把每个邮箱地址替换为 <code>[redacted-email]</code>。因此 <code>git log</code> 读回时作者地址已被打码。这样机密就不会进入归档。</p>
 
-<h2 id="access">Who can read it</h2>
+<h2 id="谁能读取">谁能读取</h2>
 <ul>
-  <li>Each account has its own store. The console needs a sign-in, and a workspace from another account answers 403.</li>
-  <li>Tool output the gateway archived stays readable with Memory off. Archived conversation needs <a href="/docs-cn/context-mode/docs/memory">Memory</a> on; with it off, those ids answer as not found.</li>
+  <li>每个账户都有自己的存储。控制台需要登录，来自其他账户的工作区会应答 403。</li>
+  <li>网关归档的工具输出在关闭记忆时仍可读取。归档的对话则需要开启<a href="/docs-cn/context-mode/docs/memory">记忆</a>；关闭时，那些 id 会应答为未找到。</li>
 </ul>
 
-<h2 id="compared">Compared with local history</h2>
+<h2 id="与本地历史对比">与本地历史对比</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>Tool</th><th>Where the history lives</th></tr></thead>
+  <thead><tr><th>工具</th><th>历史存放在哪里</th></tr></thead>
   <tbody>
-    <tr><td>Claude Code</td><td>A JSONL file per session under <code>~/.claude/projects</code>, on the machine that ran it. <code>claude --resume</code> picks from those files.</td></tr>
-    <tr><td>Codex</td><td>A rollout file under <code>~/.codex/sessions</code>, on the machine that ran it. <code>codex resume</code> opens it.</td></tr>
-    <tr><td>claude-mem and similar plugins</td><td>A database on your own machine.</td></tr>
-    <tr><td>Context Mode</td><td>The gateway, per account. Every machine and both clients in one search, and the agent reads the same archive.</td></tr>
+    <tr><td>Claude Code</td><td>每条会话一个 JSONL 文件，位于运行它的机器上的 <code>~/.claude/projects</code> 下。<code>claude --resume</code> 从这些文件中挑选。</td></tr>
+    <tr><td>Codex</td><td>一个 rollout 文件，位于运行它的机器上的 <code>~/.codex/sessions</code> 下。<code>codex resume</code> 可打开它。</td></tr>
+    <tr><td>claude-mem 及类似插件</td><td>你自己机器上的一个数据库。</td></tr>
+    <tr><td>Context Mode</td><td>网关，按账户划分。所有机器与两种客户端放进同一次搜索，智能体读的也是同一份归档。</td></tr>
   </tbody>
 </table></div>
 
-<h2 id="limits">Limits</h2>
+<h2 id="限制">限制</h2>
 <ul>
-  <li>The console searches the first 4,000 characters of each tool result. The agent can read the full archived output.</li>
-  <li>Full-text search covers the first page of a large output. Later pages are reached by docid and offset.</li>
+  <li>控制台只搜索每条工具结果的前 4,000 个字符。智能体可以读完整的归档输出。</li>
+  <li>全文搜索覆盖大输出的第一页。后续页通过 docid 与 offset 到达。</li>
 </ul>
 
-<p>Compared with other tools: see the <a href="/docs-cn/context-mode/docs/landscape#sessions">landscape</a>.</p>
+<p>与其他工具的对比：见<a href="/docs-cn/context-mode/docs/landscape#sessions">生态格局</a>。</p>
 
 <div class="next">
-  <a href="/docs-cn/context-mode/docs/session-resume" class="btn btn-primary">Session resume →</a>
-  <a href="/docs-cn/context-mode/docs/how-saving-works" class="btn btn-ghost">Context Saving</a>
-  <a href="/docs-cn/context-mode/docs/benchmarks" class="btn btn-ghost">Benchmarks</a>
+  <a href="/docs-cn/context-mode/docs/session-resume" class="btn btn-primary">会话续接 →</a>
+  <a href="/docs-cn/context-mode/docs/how-saving-works" class="btn btn-ghost">上下文节省</a>
+  <a href="/docs-cn/context-mode/docs/benchmarks" class="btn btn-ghost">基准测试</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/memory"><span>Previous</span><b>Memory</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/session-resume"><span>Next</span><b>Session resume</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#what-is-saved">What is saved</a><a href="#console">Search in the console</a><a href="#agent">The agent's search tool</a><a href="#storage">How large output is stored</a><a href="#access">Who can read it</a><a href="#compared">Compared with local history</a><a href="#limits">Limits</a></aside></main>
+<nav class="doc-pager" aria-label="上一页与下一页"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/memory"><span>上一页</span><b>记忆</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/session-resume"><span>下一页</span><b>会话续接</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#保存了什么">保存了什么</a><a href="#在控制台搜索">在控制台搜索</a><a href="#智能体的搜索工具">智能体的搜索工具</a><a href="#大输出如何存储">大输出如何存储</a><a href="#谁能读取">谁能读取</a><a href="#与本地历史对比">与本地历史对比</a><a href="#限制">限制</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

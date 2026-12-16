@@ -214,7 +214,7 @@
       <p class="p-name">Use case · Protect</p>
       <h1 class="h2 p-h1">My agent can read my .env file. <em>Protect refuses the read.</em></h1>
       <p class="hero-sub answer">Your agent asks to <code>cat .env</code>. Protect refuses the call before it runs, so the model gets a refusal, not your keys. The secrets pack covers <code>.env</code>, your credential files and the environment, in the shell and in the agent's own file tools. <a href="#proof">Limits →</a></p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="block-env-secrets">Get started free</a><a href="/docs-cn/context-mode/docs/protect#pack-secrets" class="btn btn-ghost">Read the docs</a></div>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="block-env-secrets">Get started free</a><a href="/docs-cn/context-mode/docs/protect#保护机密5-条规则" class="btn btn-ghost">Read the docs</a></div>
     </div>
     <div class="p-visual"><style>.block-env-secrets-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:32px 0 0;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff}.block-env-secrets-box{border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--text-3);line-height:1.5;background:#fff}.block-env-secrets-box b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}.block-env-secrets-box code{font-family:var(--mono);font-size:12.5px;color:var(--ink)}.block-env-secrets-box.on{border:1.5px solid var(--accent)}.block-env-secrets-box ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.block-env-secrets-box li{background:var(--accent-light);color:var(--accent-dark);border-radius:6px;padding:4px 8px;font-size:13px}.block-env-secrets-box li.k{background:var(--bg-alt);color:var(--text-3)}.block-env-secrets-arrow{color:var(--text-4);font-family:var(--mono);text-align:center}.block-env-secrets-flow figcaption{grid-column:1/-1;font-size:13px;color:var(--text-3);margin-top:4px}@media(max-width:760px){.block-env-secrets-flow{grid-template-columns:minmax(0,1fr)}.block-env-secrets-arrow{transform:rotate(90deg)}}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk91" id="pk91-0" checked aria-label="cat .env"><input class="x-tab-in" type="radio" name="pk91" id="pk91-1" aria-label="Read .env.production"><input class="x-tab-in" type="radio" name="pk91" id="pk91-2" aria-label="cat $(echo .env)"><input class="x-tab-in" type="radio" name="pk91" id="pk91-3" aria-label="printenv"><input class="x-tab-in" type="radio" name="pk91" id="pk91-4" aria-label="cat ~/.aws/credentials"><input class="x-tab-in" type="radio" name="pk91" id="pk91-5" aria-label="cat .env.example"><div class="x-pick-h"><span>Your agent tries</span><div class="x-pick-opts grid" style="--n:6"><label for="pk91-0">cat .env</label><label for="pk91-1">Read .env.production</label><label for="pk91-2">cat $(echo .env)</label><label for="pk91-3">printenv</label><label for="pk91-4">cat ~/.aws/credentials</label><label for="pk91-5">cat .env.example</label></div></div><div class="x-pick-out">
 <div class="x-pick-p"><p class="x-lead">The agent wants to check your token.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Read environment files</b><p>.env and .env.*. Examples and templates are allowed.</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
@@ -247,7 +247,7 @@ cat $(echo .e)nv
   <div class="wrap">
     <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">Checked on the gateway. <em>Refused before it runs.</em></h2></div></div>
     <ol class="p-steps">
-      <li><span>01</span><b>Turn on the secrets pack</b><p>Open Protect in the console and pick Balanced or Locked down. Both include Protect secrets and also turn on <a href="/docs-cn/context-mode/docs/protect#core-protections">Core protections</a>.</p></li>
+      <li><span>01</span><b>Turn on the secrets pack</b><p>Open Protect in the console and pick Balanced or Locked down. Both include Protect secrets and also turn on <a href="/docs-cn/context-mode/docs/protect#核心保护含于-balanced-与-locked-down">Core protections</a>.</p></li>
       <li><span>02</span><b>Protect reads each call</b><p>It reads what the call does, through wrappers such as <code>sudo</code> and <code>sh -c</code>, in the shell and in the agent's file tools.</p></li>
       <li><span>03</span><b>The client runs a refusal instead</b><p>The gateway turns a blocked call into an echo of the refusal. The model reads the rule and why, and the agent carries on with other work.</p></li>
     </ol>
@@ -280,7 +280,7 @@ cat $(echo .e)nv
         <tr><td>Known paste and drop sites</td><td class="me">19 hosts, such as pastebin.com and webhook.site</td><td>Other sites, unless you block them</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">The live runs are prompt 2 of the Protect docs' 5-minute trial, run on 2026-10-02 and 2026-10-04 in real sessions through the gateway. Limits: without "block other sites", the pack slows a leak and does not stop it. A program that picks its destination at run time, or a script file Protect cannot read, can get past it. Blocking is verified on Claude Code and Codex. Pi calls are recorded, not blocked. <a href="/docs-cn/context-mode/docs/protect#enforcement">How enforcement works</a>. <a href="/docs-cn/context-mode/docs/protect#try-it">Method and sources →</a></p>
+    <p class="p-src">The live runs are prompt 2 of the Protect docs' 5-minute trial, run on 2026-10-02 and 2026-10-04 in real sessions through the gateway. Limits: without "block other sites", the pack slows a leak and does not stop it. A program that picks its destination at run time, or a script file Protect cannot read, can get past it. Blocking is verified on Claude Code and Codex. Pi calls are recorded, not blocked. <a href="/docs-cn/context-mode/docs/protect#执行机制如何工作">How enforcement works</a>. <a href="/docs-cn/context-mode/docs/protect#5-分钟试一试">Method and sources →</a></p>
   </div>
 </section>
 
@@ -302,7 +302,7 @@ cat $(echo .e)nv
     <div class="final"><div class="final-inner">
       <h2>Keep your keys <em>out of the model.</em></h2>
       <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="block-env-secrets">Get started free →</a><a href="/docs-cn/context-mode/docs/protect#pack-secrets" class="sec">Read the docs →</a></div>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="block-env-secrets">Get started free →</a><a href="/docs-cn/context-mode/docs/protect#保护机密5-条规则" class="sec">Read the docs →</a></div>
     </div></div>
   </div>
 </section>

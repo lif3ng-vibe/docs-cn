@@ -249,7 +249,7 @@ tool output, 48 KB, read back in full</pre><p class="x-note">Every prompt, comma
   <div class="wrap">
     <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">The current value, not the old one. <em>In fewer memory tokens.</em></h2></div></div>
     <div class="p-stats"><div><b>0 of 24</b><span>fact lists sent to the model held an old value, against 23 of 24 for a store that only adds rows</span></div><div><b>262 → 41</b><span>memory tokens per new conversation, now that only facts that fit the turn go out</span></div><div><b>8 of 8</b><span>questions answered right in new sessions with Memory on, without searching. Memory off: 8 of 8, with 9 searches. Claude Code with no gateway and no memory: 0 of 8, a baseline, not a test of its own memory.</span></div></div>
-    <p class="p-src">Store eval, 2026-09-30, on 24 facts that changed 38 times. Live eval, 2026-09-29, in Claude Code. Token figures from an offline eval on 52 conversation openings, one tenant. These are small tests of the mechanism, not of recall in real use. <a href="/docs-cn/context-mode/docs/memory#evaluation">Method and sources →</a> <a href="/docs-cn/context-mode/blog/memory-with-two-clocks">How we measured the tokens →</a></p>
+    <p class="p-src">Store eval, 2026-09-30, on 24 facts that changed 38 times. Live eval, 2026-09-29, in Claude Code. Token figures from an offline eval on 52 conversation openings, one tenant. These are small tests of the mechanism, not of recall in real use. <a href="/docs-cn/context-mode/docs/memory#评估封闭旧行改变什么">Method and sources →</a> <a href="/docs-cn/context-mode/blog/memory-with-two-clocks">How we measured the tokens →</a></p>
   </div>
 </section>
 
@@ -292,7 +292,7 @@ tool output, 48 KB, read back in full</pre><p class="x-note">Every prompt, comma
   <div class="wrap">
     <div class="x-split"><div><span class="x-eyebrow">Compared</span><h2 class="h2">Where your context lives. <em>Your account, not one laptop.</em></h2></div></div>
     <div class="tablewrap vs-wrap"><table class="vs"><thead><tr><th></th><th class="me">Context Mode</th><th>Built-in memory and resume</th></tr></thead><tbody><tr><th>Reads from</th><td class="me">Your account</td><td>A file on this computer</td></tr><tr><th>New laptop or remote box</th><td class="me">Works</td><td>Nothing to resume</td></tr><tr><th>Switch agents</th><td class="me">Yes, one store</td><td>No, separate memories</td></tr><tr><th>A fact changes</th><td class="me">Old row closes, kept as history</td><td>Claude Code: you or Claude edit the file. Codex: not stated</td></tr></tbody></table></div>
-    <p class="p-src">Read 2026-09-29 and 2026-09-30. <a href="/docs-cn/context-mode/docs/memory#compared">Memory compared →</a> <a href="/docs-cn/context-mode/docs/landscape">Method and sources →</a></p>
+    <p class="p-src">Read 2026-09-29 and 2026-09-30. <a href="/docs-cn/context-mode/docs/memory#与其他方案对比">Memory compared →</a> <a href="/docs-cn/context-mode/docs/landscape">Method and sources →</a></p>
   </div>
 </section>
 

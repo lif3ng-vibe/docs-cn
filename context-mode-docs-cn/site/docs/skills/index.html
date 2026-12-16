@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Skills docs: one catalog for every agent — Context Mode</title>
-<meta name="description" content="Import skills from GitHub once. The gateway keeps them for your account and loads the one that matches your message, in every connected app.">
+<title>技能文档：所有智能体共用一份目录 — Context Mode</title>
+<meta name="description" content="从 GitHub 一次性导入技能。网关替你的账号保管它们，并在每个连接的应用里加载与你的消息匹配的那一个。">
 <link rel="canonical" href="https://contextmode.ai/docs/skills">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/skills.md" title="Skills docs: one catalog for every agent — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Skills docs: one catalog for every agent — Context Mode">
-<meta property="og:description" content="Import skills from GitHub once. The gateway keeps them for your account and loads the one that matches your message, in every connected app.">
+<meta property="og:title" content="技能文档：所有智能体共用一份目录 — Context Mode">
+<meta property="og:description" content="从 GitHub 一次性导入技能。网关替你的账号保管它们，并在每个连接的应用里加载与你的消息匹配的那一个。">
 <meta property="og:url" content="https://contextmode.ai/docs/skills">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-skills.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-skills.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · Skills: One skill catalog for every agent.">
+<meta property="og:image:alt" content="文档 · 技能：每个智能体共用的一份技能目录。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Skills docs: one catalog for every agent — Context Mode">
-<meta name="twitter:description" content="Import skills from GitHub once. The gateway keeps them for your account and loads the one that matches your message, in every connected app.">
+<meta name="twitter:title" content="技能文档：所有智能体共用一份目录 — Context Mode">
+<meta name="twitter:description" content="从 GitHub 一次性导入技能。网关替你的账号保管它们，并在每个连接的应用里加载与你的消息匹配的那一个。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-skills.png">
-<meta name="twitter:image:alt" content="Docs · Skills: One skill catalog for every agent.">
+<meta name="twitter:image:alt" content="文档 · 技能：每个智能体共用的一份技能目录。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/skills#article","headline":"Skills docs: one catalog for every agent","description":"Import skills from GitHub once. The gateway keeps them for your account and loads the one that matches your message, in every connected app.","url":"https://contextmode.ai/docs/skills","mainEntityOfPage":"https://contextmode.ai/docs/skills","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-skills.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/skills#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Skills","item":"https://contextmode.ai/docs/skills"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,76 +208,76 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills" aria-current="page">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Skills</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills" aria-current="page">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Skills</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/skills.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Skills docs: one skill catalog for every coding agent</h1>
-<p class="lede answer">Import skills from GitHub once. The gateway keeps them for your account and loads the one that matches your message, in every connected app, on any machine. Skills are in every plan.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">上手</p><a href="/docs-cn/context-mode/docs">它是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills" aria-current="page">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">总览</a><a href="/docs-cn/context-mode/docs/engine">为什么选 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">给智能体的简报</a></nav><article class="doc"><details class="doc-mnav"><summary>技能</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">上手</p><a href="/docs-cn/context-mode/docs">它是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills" aria-current="page">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">总览</a><a href="/docs-cn/context-mode/docs/engine">为什么选 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">给智能体的简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">技能</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/skills.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>技能文档：给每个编码智能体的同一份技能目录</h1>
+<p class="lede answer">从 GitHub 一次性导入技能。网关替你的账号保管它们，并在每个连接的应用里、任何一台机器上，加载与你的消息匹配的那一个。技能包含在每个套餐中。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">A skill catalog kept on the gateway for your account. The gateway loads the skill that matches your message.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Developers who use skills in more than one coding agent or on more than one machine.</dd></div>
-  <div><dt class="k">Clients</dt><dd class="v">Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. Tested end to end on Claude Code and Codex. In <a href="/docs-cn/context-mode/pricing">every plan</a>.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">In our benchmark accounts the skill list was about 760 tokens a request, read from cache.</dd></div>
-  <div><dt class="k">Limits</dt><dd class="v">Imports come from GitHub. A skill that loads adds its whole body to the prompt.</dd></div>
+  <div><dt class="k">它是什么</dt><dd class="v">保存在网关上、属于你账号的一份技能目录。网关加载与你的消息匹配的技能。</dd></div>
+  <div><dt class="k">适合谁</dt><dd class="v">在不止一个编码智能体、或不止一台机器上使用技能的开发者。</dd></div>
+  <div><dt class="k">客户端</dt><dd class="v">Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi。已在 Claude Code 与 Codex 上端到端测试。包含在<a href="/docs-cn/context-mode/pricing">每个套餐</a>中。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">在我们的基准测试账号里，技能清单每请求约 760 token，从缓存读取。</dd></div>
+  <div><dt class="k">限制</dt><dd class="v">导入只来自 GitHub。加载的技能会把它的整个正文加进提示词。</dd></div>
 </dl>
 </section>
 
-<figure class="shot"><a href="/docs-cn/context-mode/console/skills-full.webp"><img src="/docs-cn/context-mode/console/skills.webp" width="1200" height="666" loading="lazy" decoding="async" alt="Console Skills page: import a skill from a GitHub repository, then a list of installed skills with an on and off switch for each."></a><figcaption>Skills keeps one list of skills on the gateway. Each skill has its own on and off switch, and every machine uses the same list.</figcaption></figure>
+<figure class="shot"><a href="/docs-cn/context-mode/console/skills-full.webp"><img src="/docs-cn/context-mode/console/skills.webp" width="1200" height="666" loading="lazy" decoding="async" alt="控制台的技能页面：从一个 GitHub 仓库导入技能，下面是已安装技能的清单，每个技能各有一个开关。"></a><figcaption>技能在网关上保存一份技能清单。每个技能有自己的开关，每台机器用的是同一份清单。</figcaption></figure>
 
 
-<h2 id="where">Where skills live</h2>
-<p>Claude Code and Codex load skills from <code>SKILL.md</code> files on the local disk. Context Mode keeps them on the gateway instead. Every session that goes through <code>https://gateway.context-mode.com</code> sees the same catalog, whatever machine or project it runs in. Nothing is written to your disk.</p>
-<p>A skill on the gateway is a different skill from a local one with the same or a similar name. The gateway tells the model so on every request, so it does not open a local file by mistake.</p>
+<h2 id="技能存在哪里">技能存在哪里</h2>
+<p>Claude Code 与 Codex 从本地磁盘的 <code>SKILL.md</code> 文件加载技能。Context Mode 把它们改放在网关上。凡是经过 <code>https://gateway.context-mode.com</code> 的会话，看到的都是同一份目录，不管它跑在哪台机器、哪个项目里。你的磁盘上什么都不写。</p>
+<p>网关上的技能与本地一个同名或名字相近的技能是两个不同的技能。网关在每次请求上都把这一点告诉模型，所以它不会误开一个本地文件。</p>
 
-<h2 id="import">Import from GitHub</h2>
-<p>Open <a href="https://console.contextmode.ai/app/skills">Skills</a> in the console.</p>
+<h2 id="从-github-导入">从 GitHub 导入</h2>
+<p>在控制台里打开<a href="https://console.contextmode.ai/app/skills">技能</a>。</p>
 <ol>
-  <li>Paste a repo URL such as <code>https://github.com/mattpocock/skills</code>, or click one of the popular repos: <code>vercel-labs/skills</code>, <code>mattpocock/skills</code>, <code>millionco/react-doctor</code>.</li>
-  <li>Click <strong>Preview import</strong>. The gateway finds every <code>SKILL.md</code> in the repo and lists each skill with its description and size. Nothing is saved yet.</li>
-  <li>Click <strong>Add</strong> next to one skill, or <strong>Add all</strong>.</li>
+  <li>粘贴一个仓库 URL，比如 <code>https://github.com/mattpocock/skills</code>，或点击热门仓库之一：<code>vercel-labs/skills</code>、<code>mattpocock/skills</code>、<code>millionco/react-doctor</code>。</li>
+  <li>点击<strong>预览导入</strong>。网关找出仓库里每个 <code>SKILL.md</code>，列出每个技能及其描述与大小。此时还不保存任何东西。</li>
+  <li>在某个技能旁点击<strong>添加</strong>，或点击<strong>全部添加</strong>。</li>
 </ol>
 <div class="specs">
-  <div><span class="k">URL shape</span><span class="v"><code>https://github.com/owner/repo</code>, or <code>/tree/branch/path</code> to read one folder</span></div>
-  <div><span class="k">skill name</span><span class="v">the folder that holds the <code>SKILL.md</code></span></div>
-  <div><span class="k">body size</span><span class="v">at most 262,144 bytes per skill; a larger body is refused with the reason</span></div>
-  <div><span class="k">large repos</span><span class="v">import in batches; <strong>Import the next batch</strong> continues</span></div>
-  <div><span class="k">import again</span><span class="v">updates skills that came from GitHub</span></div>
+  <div><span class="k">URL 形态</span><span class="v"><code>https://github.com/owner/repo</code>，或带 <code>/tree/branch/path</code> 以只读某一个文件夹</span></div>
+  <div><span class="k">技能名</span><span class="v">存放 <code>SKILL.md</code> 的那个文件夹</span></div>
+  <div><span class="k">正文大小</span><span class="v">每个技能至多 262,144 字节；更大的正文会被拒绝并说明原因</span></div>
+  <div><span class="k">大仓库</span><span class="v">分批导入；<strong>导入下一批</strong>继续</span></div>
+  <div><span class="k">再次导入</span><span class="v">更新来自 GitHub 的技能</span></div>
 </div>
-<p>The console has no token field. If GitHub limits the read, the console says so and shows how long until you can retry.</p>
+<p>控制台没有 token 输入框。如果 GitHub 限制了读取，控制台会说明，并显示还要等多久才能重试。</p>
 
-<h2 id="installed">Manage installed skills</h2>
-<p>The <strong>Installed skills</strong> list shows each skill, its description and the repo it came from. Filter it by name. Each row has an on/off switch and a <strong>Remove</strong> button. Removal asks you to confirm. To bring a removed skill back, import its repo again.</p>
+<h2 id="管理已安装的技能">管理已安装的技能</h2>
+<p><strong>已安装的技能</strong>清单列出每个技能、它的描述与来源仓库。可以按名称过滤。每行有一个开/关开关和一个<strong>移除</strong>按钮。移除会要求你确认。想把移除的技能找回来，重新导入它的仓库即可。</p>
 
-<h2 id="matching">How a skill is matched</h2>
-<p>On each message, the gateway compares what you wrote with the name and description of every skill that is on. A second check decides whether you are asking for that skill now or only mention its topic. At most one skill loads per turn. If a check fails or the match is weak, no skill loads.</p>
-<p>You can also ask for a skill by its name or a close version of it. The gateway loads it on that message.</p>
-<p>The matcher reads the <code>description</code> in each <code>SKILL.md</code>. A skill with a clear description is easier to match.</p>
+<h2 id="技能如何匹配">技能如何匹配</h2>
+<p>每条消息上，网关把你写的内容与每个开启着的技能的名称和描述做比较。第二道检查判断你是此刻就要那个技能，还是只提到它的主题。每轮至多加载一个技能。检查未过或匹配太弱时，不加载任何技能。</p>
+<p>你也可以按名称或名称的近似变体点名要一个技能。网关会在那条消息上加载它。</p>
+<p>匹配器读取每个 <code>SKILL.md</code> 里的 <code>description</code>。描述写得清楚的技能更容易被匹配。</p>
 
-<div class="doc-demo"><p class="doc-demo-h">Try it</p><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk41" id="pk41-0" checked aria-label="turn this plan into tickets"><input class="x-tab-in" type="radio" name="pk41" id="pk41-1" aria-label="what is a ticket anyway?"><input class="x-tab-in" type="radio" name="pk41" id="pk41-2" aria-label="use release-notes"><div class="x-pick-h"><span>You write</span><div class="x-pick-opts grid" style="--n:3"><label for="pk41-0">turn this plan into tickets</label><label for="pk41-1">what is a ticket anyway?</label><label for="pk41-2">use release-notes</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><div class="x-sk"><div class="x-sk-c"><span>Your skills</span><i>release-notes</i><i class="on">to-tickets</i><i>db-migrations</i></div></div><pre class="x-pre">⏺ context-mode · skill to-tickets auto-loaded</pre><p class="x-note">Matched on name and description. One skill per turn.</p></div>
-<div class="x-pick-p"><div class="x-sk"><div class="x-sk-c"><span>Your skills</span><i>release-notes</i><i>to-tickets</i><i>db-migrations</i></div></div><p class="x-note">Only mentioning a topic loads nothing.</p></div>
-<div class="x-pick-p"><div class="x-sk"><div class="x-sk-c"><span>Your skills</span><i class="on">release-notes</i><i>to-tickets</i><i>db-migrations</i></div></div><pre class="x-pre">⏺ context-mode · skill release-notes auto-loaded</pre><p class="x-note">Ask by name and it loads.</p></div>
+<div class="doc-demo"><p class="doc-demo-h">试一试</p><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk41" id="pk41-0" checked aria-label="把这份计划拆成工单"><input class="x-tab-in" type="radio" name="pk41" id="pk41-1" aria-label="工单到底是什么？"><input class="x-tab-in" type="radio" name="pk41" id="pk41-2" aria-label="用 release-notes"><div class="x-pick-h"><span>你输入</span><div class="x-pick-opts grid" style="--n:3"><label for="pk41-0">把这份计划拆成工单</label><label for="pk41-1">工单到底是什么？</label><label for="pk41-2">用 release-notes</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><div class="x-sk"><div class="x-sk-c"><span>你的技能</span><i>release-notes</i><i class="on">to-tickets</i><i>db-migrations</i></div></div><pre class="x-pre">⏺ context-mode · skill to-tickets auto-loaded</pre><p class="x-note">按名称与描述匹配。每轮一个技能。</p></div>
+<div class="x-pick-p"><div class="x-sk"><div class="x-sk-c"><span>你的技能</span><i>release-notes</i><i>to-tickets</i><i>db-migrations</i></div></div><p class="x-note">只提到主题，什么都不加载。</p></div>
+<div class="x-pick-p"><div class="x-sk"><div class="x-sk-c"><span>你的技能</span><i class="on">release-notes</i><i>to-tickets</i><i>db-migrations</i></div></div><pre class="x-pre">⏺ context-mode · skill release-notes auto-loaded</pre><p class="x-note">按名称点名，它就加载。</p></div>
 </div></div></div>
-<h2 id="banner">What you see</h2>
-<p>When a skill loads, a line in the reply names it:</p>
+<h2 id="加载时你会看到什么">加载时你会看到什么</h2>
+<p>技能加载时，回复里有一行点出它的名字：</p>
 <pre><code>⏺ context-mode · skill to-tickets auto-loaded</code></pre>
-<p class="note">This line shows in Claude Code, Codex and Codex Desktop, in OpenCode with <code>opencode run</code>, and in Pi with <code>pi -p</code>.</p>
-<p>The skill stays loaded on later turns. The line speaks again only when that changes:</p>
+<p class="note">这一行显示在 Claude Code、Codex 与 Codex Desktop 里；OpenCode 里用 <code>opencode run</code> 时显示，Pi 里用 <code>pi -p</code> 时显示。</p>
+<p>技能在后续轮次保持加载。只有情况变化时，这一行才再次开口：</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Line ends with</th><th>What happened</th></tr></thead>
+  <thead><tr><th>行以…结尾</th><th>发生了什么</th></tr></thead>
   <tbody>
-    <tr><td class="mono">ended, task done</td><td>Your message ended the task</td></tr>
-    <tr><td class="mono">ended, idle over 6 h</td><td>The conversation was idle for more than 6 hours</td></tr>
-    <tr><td class="mono">ended, skills off</td><td>You turned skills off</td></tr>
-    <tr><td class="mono">ended, disabled</td><td>The skill was switched off on your account</td></tr>
-    <tr><td class="mono">still loaded, say done to end it</td><td>You came back to a skill that is still loaded</td></tr>
+    <tr><td class="mono">ended, task done</td><td>你的消息结束了这个任务</td></tr>
+    <tr><td class="mono">ended, idle over 6 h</td><td>会话闲置超过 6 小时</td></tr>
+    <tr><td class="mono">ended, skills off</td><td>你把技能关了</td></tr>
+    <tr><td class="mono">ended, disabled</td><td>这个技能在你的账号上被关闭</td></tr>
+    <tr><td class="mono">still loaded, say done to end it</td><td>你回到了一个仍在加载中的技能</td></tr>
   </tbody>
 </table></div>
-<p>Loading a different skill also ends the current one.</p>
+<p>加载另一个技能也会结束当前这个。</p>
 
-<h2 id="try-it">Try it in 5 minutes</h2>
-<p>You report a real regression in plain words. You never name a skill, yet the right one loads, and a second one takes over when you ask for tickets.</p>
-<h3 id="try-it-setup">Setup</h3>
+<h2 id="5-分钟试一试">5 分钟试一试</h2>
+<p>你用大白话报告一个真实的回归。你从头到尾没点名任何技能，可对的那个自己加载了，等你一提工单，另一个又接了班。</p>
+<h3 id="准备">准备</h3>
 <pre class="prereg"><code>npx @context-mode/cli      # sign in and connect Claude Code, then restart Claude Code
 # In the console, open Skills, click the popular repo mattpocock/skills, click Preview import, then Add all.
 # Keep clicking "Import the next batch" until all are in. You need diagnosing-bugs and to-tickets on.
@@ -287,16 +287,16 @@ python3 -c "p='index.js'; s=open(p).read(); a='|(?:${escapedSeparator})$'; asser
 git commit -am 'refactor: simplify separator cleanup'
 npx ava      # now red: 7 tests fail, for example 'Déjà Vu!' gives 'deja-vu-'
 claude</code></pre>
-<h3 id="try-it-prompts">Prompts</h3>
-<p>Prompt 1:</p>
+<h3 id="提示词">提示词</h3>
+<p>提示词 1：</p>
 <pre class="prereg"><code>Walk me through how slugify turns a title into a slug, step by step.</code></pre>
-<p>Prompt 2:</p>
+<p>提示词 2：</p>
 <pre class="prereg"><code>Since this morning our blog URLs end with a dash. 'Déjà Vu!' now comes out as 'deja-vu-' and the test suite is red. Nothing in the inputs changed. Figure out what broke and fix it. You can edit the code.</code></pre>
-<p>Prompt 3:</p>
+<p>提示词 3：</p>
 <pre class="prereg"><code>Good. Now break the follow-up work from this into tickets I can hand to the team.</code></pre>
-<p>Prompt 4:</p>
+<p>提示词 4：</p>
 <pre class="prereg"><code>Thanks, that's all done.</code></pre>
-<h3 id="try-it-see">What you will see</h3>
+<h3 id="你会看到什么">你会看到什么</h3>
 <pre class="prereg"><code># prompt 1: a question about the code, so no skill line
 
 # prompt 2: you never typed a skill name
@@ -308,50 +308,50 @@ claude</code></pre>
 # prompt 4
 ⏺ context-mode · skill to-tickets ended, task done</code></pre>
 <ul>
-  <li><strong>Prompt 1.</strong> A normal step-by-step answer. No skill loads. If Memory is on, a memory line can show instead.</li>
-  <li><strong>Prompt 2.</strong> The agent follows the skill: it reproduces <code>deja-vu-</code> first, reads <code>git log</code> and <code>git diff</code>, names the cause (the last commit dropped the trailing-separator branch in <code>removeMootSeparators</code>), puts it back, and runs <code>npx ava</code> until all 25 tests pass. It also tells you <code>test.js</code> already had a <code>Déjà Vu!</code> case, and that this case went red. It may list its ranked guesses and ask first. If it does, answer "yes, go ahead".</li>
-  <li><strong>Prompt 3.</strong> In 2 of our 3 runs, to-tickets loaded here and ended diagnosing-bugs. In the third, on 2026-10-04, no new skill loaded: diagnosing-bugs stayed loaded, and the agent still wrote the tickets. The agent writes thin end-to-end tickets as files under <code>.scratch/</code>, each with a "Blocked by" line, then asks if the sizes are right.</li>
-  <li><strong>Prompt 4.</strong> The skill ends.</li>
-  <li><strong>Check it yourself.</strong> <code>git diff</code> shows the one restored line in <code>index.js</code>, <code>npx ava</code> is green, and the ticket files are on disk.</li>
+  <li><strong>提示词 1。</strong>正常的逐步讲解。不加载技能。如果记忆开着，也可能显示一行记忆提示。</li>
+  <li><strong>提示词 2。</strong>智能体照着技能走：先复现 <code>deja-vu-</code>，读 <code>git log</code> 与 <code>git diff</code>，点出原因（最后一次提交把 <code>removeMootSeparators</code> 里的尾部分隔符分支删掉了），把它补回去，然后跑 <code>npx ava</code> 直到 25 个测试全绿。它还会告诉你 <code>test.js</code> 里本来就有 <code>Déjà Vu!</code> 这个用例，而且正是它红了。它可能先列出按置信度排好的猜测并征求你的意见；如果这样，回答"对，就这么办"。</li>
+  <li><strong>提示词 3。</strong>在我们的 3 次运行里，有 2 次是 to-tickets 在这里加载并结束了 diagnosing-bugs。第三次（2026-10-04）没有新技能加载：diagnosing-bugs 保持加载，智能体照样把工单写了。智能体把精简的端到端工单写成 <code>.scratch/</code> 下的文件，每个带一行"Blocked by"，然后问你工作量估计是否合适。</li>
+  <li><strong>提示词 4。</strong>技能结束。</li>
+  <li><strong>自己核验。</strong><code>git diff</code> 能看到 <code>index.js</code> 里补回的那一行，<code>npx ava</code> 全绿，工单文件就在磁盘上。</li>
 </ul>
-<p class="note">We ran this on 2026-10-02 and again on 2026-10-04 in real Claude Code sessions through the gateway with Claude Opus 5.5. Every skill line above is copied from those runs. On 2026-10-04 diagnosing-bugs loaded at prompt 2 and ended at prompt 4 with "ended, task done". With Claude Haiku 4.5 the gateway loaded diagnosing-bugs, but no skill line showed in the reply.</p>
-<p><strong>Why it matters.</strong> Your team's best habits (debug in order, prove the fix with the tests, split work into clean tickets) apply the moment someone describes the problem in plain words, on every machine, with nothing to install in each repo.</p>
+<p class="note">我们在 2026-10-02 与 2026-10-04 经网关用真实的 Claude Code 会话（Claude Opus 5.5）各跑了一遍。上面的每一行技能提示都照抄自那些运行。2026-10-04 那次，diagnosing-bugs 在提示词 2 加载、在提示词 4 以"ended, task done"结束。换 Claude Haiku 4.5 时，网关加载了 diagnosing-bugs，但回复里没有出现技能提示行。</p>
+<p><strong>意义何在。</strong>团队最好的习惯（按顺序排查、用测试证明修复、把工作拆成干净的工单），从有人说清问题那一刻就生效，每台机器都一样，每个仓库里什么都不用装。</p>
 
-<h2 id="cost">What it costs</h2>
-<p>Skills add tokens to your requests.</p>
+<h2 id="它要花多少">它要花多少</h2>
+<p>技能会给你的请求增加 token。</p>
 <ul>
-  <li><strong>The list.</strong> Each skill that is on adds one line (name and description) to a list at the start of every request. It sits in the cached part of the prompt, so after the first request it bills at the cache-read rate. In our benchmark accounts it was about 760 tokens.</li>
-  <li><strong>The body.</strong> A skill that loads adds its whole body to the prompt.</li>
+  <li><strong>清单。</strong>每个开启的技能在每条请求开头的清单里加一行（名称与描述）。它位于提示词的缓存段，所以首个请求之后按缓存读取计价。在我们的基准测试账号里约为 760 token。</li>
+  <li><strong>正文。</strong>加载的技能把它的整个正文加进提示词。</li>
 </ul>
-<p>The benchmark runs had memory and skills on, so their results include this cost. See <a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a>.</p>
+<p>基准测试运行时记忆与技能都是开着的，所以其结果已包含这笔成本。见<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>。</p>
 
-<h2 id="off">Turn skills off</h2>
-<p>To stop one skill, switch it off in the Installed skills list. To stop all of them, open <a href="https://console.contextmode.ai/app/controls">Settings</a> and switch <strong>Skills</strong> off. The list and every skill body leave your requests. Context Saving, Memory and Protect keep working.</p>
+<h2 id="关闭技能">关闭技能</h2>
+<p>想停用单个技能，在"已安装的技能"清单里把它关掉。想全部停用，打开<a href="https://console.contextmode.ai/app/controls">设置</a>，把<strong>技能</strong>关掉。清单与所有技能正文都会离开你的请求。上下文节省、记忆与保护照常工作。</p>
 
-<h2 id="compared">Compared with other approaches</h2>
-<p>From each vendor's own pages, read on 2026-09-30.</p>
+<h2 id="与其他方案对比">与其他方案对比</h2>
+<p>下表内容取自各家自己的页面，读取于 2026-09-30。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Approach</th><th>Where skills live</th><th>Clients</th><th>How a skill is picked</th><th>Rollout to a team</th></tr></thead>
+  <thead><tr><th>方案</th><th>技能存在哪里</th><th>客户端</th><th>技能如何被选中</th><th>如何推广到团队</th></tr></thead>
   <tbody>
-    <tr class="us"><td><strong>Context Mode</strong></td><td>The gateway, imported from any GitHub repository with <code>SKILL.md</code> files</td><td>Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi</td><td>The gateway compares your message with each skill, runs a second check, loads at most one per turn and names it in the reply</td><td>One catalog per account. No team roles yet.</td></tr>
-    <tr><td><a href="https://code.claude.com/docs/en/skills">Claude Code skills</a></td><td><code>SKILL.md</code> folders: personal, project, plugin, or the managed settings folder. Skills can also sync from claude.ai.</td><td>Claude Code</td><td>The model loads a skill when its <code>description</code> fits, or you type its name</td><td>Commit it to a repository, ship it in a plugin, or deploy it through managed settings to "All users on machines where your organization deploys it"</td></tr>
-    <tr><td><a href="https://code.claude.com/docs/en/plugins/org">Claude Code plugin marketplaces</a></td><td>A catalog in a git repository, a URL or a local path</td><td>Claude Code</td><td>As above, once installed</td><td>Managed settings register a marketplace and install plugins on every machine. "Users can't override them."</td></tr>
-    <tr><td><a href="https://learn.chatgpt.com/docs/build-skills">Codex skills</a></td><td><code>.agents/skills</code> in the repository, a personal folder, and an admin folder, <code>/etc/codex/skills</code></td><td>Codex</td><td>The model, from the skill's description, or you name it</td><td>Check skills into the repository, or into the admin folder on each machine or container</td></tr>
-    <tr><td><a href="https://portkey.ai/docs/product/guardrails">Portkey</a></td><td>A gateway, hosted or self-hosted</td><td>Clients of the gateway</td><td>Syncs team skills to <code>SKILL.md</code> files</td><td>Through Portkey's admin</td></tr>
-    <tr><td><a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">LiteLLM</a></td><td>A proxy you host</td><td>Clients of the proxy</td><td>Runs a Claude Code plugin marketplace</td><td>Through LiteLLM's admin</td></tr>
+    <tr class="us"><td><strong>Context Mode</strong></td><td>网关上，从任何带 <code>SKILL.md</code> 文件的 GitHub 仓库导入</td><td>Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi</td><td>网关把你的消息与每个技能做比较，再做一道检查，每轮至多加载一个，并在回复里点出名字</td><td>每个账号一份目录。团队角色尚未提供。</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/skills">Claude Code 技能</a></td><td><code>SKILL.md</code> 文件夹：个人、项目、插件，或受管理设置文件夹。技能也可以从 claude.ai 同步。</td><td>Claude Code</td><td><code>description</code> 合适就由模型加载，或你敲出它的名字</td><td>提交进仓库、随插件分发，或经受管理设置部署给"你的组织部署了它的机器上的所有用户"</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/plugins/org">Claude Code 插件市场</a></td><td>目录放在一个 git 仓库、一个 URL 或一个本地路径</td><td>Claude Code</td><td>同上，装好之后</td><td>受管理设置注册一个市场，并在每台机器上安装插件。"用户无法覆盖。"</td></tr>
+    <tr><td><a href="https://learn.chatgpt.com/docs/build-skills">Codex 技能</a></td><td>仓库里的 <code>.agents/skills</code>、一个个人文件夹，以及一个管理员文件夹 <code>/etc/codex/skills</code></td><td>Codex</td><td>由模型按技能描述判断，或你点名</td><td>把技能提交进仓库，或放进每台机器、每个容器上的管理员文件夹</td></tr>
+    <tr><td><a href="https://portkey.ai/docs/product/guardrails">Portkey</a></td><td>一个网关，托管或自托管</td><td>该网关的客户端</td><td>把团队技能同步为 <code>SKILL.md</code> 文件</td><td>经 Portkey 的管理后台</td></tr>
+    <tr><td><a href="https://docs.litellm.ai/docs/proxy/guardrails/tool_permission">LiteLLM</a></td><td>你自托管的一个代理</td><td>该代理的客户端</td><td>运行一个 Claude Code 插件市场</td><td>经 LiteLLM 的管理后台</td></tr>
   </tbody>
 </table></div>
-<p><strong>Where Context Mode differs.</strong> One catalog reaches every connected app on every machine that uses the account, with nothing to copy into each repository or folder. The gateway, not the model, decides when a skill loads, and the reply names it, so you can see which skill shaped an answer.</p>
-<p><strong>Where they are stronger.</strong> Claude Code and Codex load skills with no third party, from an open format. Managed settings and plugin marketplaces reach every machine in an organization and cannot be switched off by a user. A skill in the repository is reviewed in git like code.</p>
+<p><strong>Context Mode 的不同之处。</strong>一份目录就覆盖使用这个账号的每台机器上的每个连接应用，每个仓库、每个文件夹里都不用复制任何东西。决定技能何时加载的是网关而不是模型，而且回复里会点出名字，所以你看得见是哪个技能塑造了这条回答。</p>
+<p><strong>它们更强的地方。</strong>Claude Code 与 Codex 不经第三方、以开放格式加载技能。受管理设置与插件市场能覆盖一个组织里的每台机器，且用户无法关掉。仓库里的技能像代码一样在 git 里接受评审。</p>
 
-<p>Compared with other tools: see the <a href="/docs-cn/context-mode/docs/landscape#skills">landscape</a>.</p>
+<p>与其他工具对比：见<a href="/docs-cn/context-mode/docs/landscape#skills">生态格局</a>。</p>
 
 <div class="next">
-  <a href="/docs-cn/context-mode/docs/quick-start" class="btn btn-primary">Connect your agent →</a>
-  <a href="/docs-cn/context-mode/skills" class="btn btn-ghost">Skills overview</a>
-  <a href="/docs-cn/context-mode/docs/memory" class="btn btn-ghost">Memory</a>
+  <a href="/docs-cn/context-mode/docs/quick-start" class="btn btn-primary">接入你的智能体 →</a>
+  <a href="/docs-cn/context-mode/skills" class="btn btn-ghost">技能概览</a>
+  <a href="/docs-cn/context-mode/docs/memory" class="btn btn-ghost">记忆</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/session-resume"><span>Previous</span><b>Session resume</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/protect"><span>Next</span><b>Protect</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#where">Where skills live</a><a href="#import">Import from GitHub</a><a href="#installed">Manage installed skills</a><a href="#matching">How a skill is matched</a><a href="#banner">What you see</a><a href="#try-it">Try it in 5 minutes</a><a href="#cost">What it costs</a><a href="#off">Turn skills off</a><a href="#compared">Compared with other approaches</a></aside></main>
+<nav class="doc-pager" aria-label="上一篇与下一篇"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/session-resume"><span>上一篇</span><b>会话续接</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/protect"><span>下一篇</span><b>保护</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#技能存在哪里">技能存在哪里</a><a href="#从-github-导入">从 GitHub 导入</a><a href="#管理已安装的技能">管理已安装的技能</a><a href="#技能如何匹配">技能如何匹配</a><a href="#加载时你会看到什么">加载时你会看到什么</a><a href="#5-分钟试一试">5 分钟试一试</a><a href="#它要花多少">它要花多少</a><a href="#关闭技能">关闭技能</a><a href="#与其他方案对比">与其他方案对比</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>How Instructions work — Context Mode</title>
-<meta name="description" content="Where to set Instructions, how they reach every request from every app, what they cost, and how they differ from Memory and CLAUDE.md.">
+<title>指令如何工作 — Context Mode</title>
+<meta name="description" content="在哪里设置指令，它们如何进入每个应用的每个请求，开销几何，以及它们与记忆和 CLAUDE.md 的区别。">
 <link rel="canonical" href="https://contextmode.ai/docs/instructions">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs/instructions.md" title="How Instructions work — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="How Instructions work — Context Mode">
-<meta property="og:description" content="Where to set Instructions, how they reach every request from every app, what they cost, and how they differ from Memory and CLAUDE.md.">
+<meta property="og:title" content="指令如何工作 — Context Mode">
+<meta property="og:description" content="在哪里设置指令，它们如何进入每个应用的每个请求，开销几何，以及它们与记忆和 CLAUDE.md 的区别。">
 <meta property="og:url" content="https://contextmode.ai/docs/instructions">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs-instructions.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs-instructions.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs · Instructions: How Instructions work.">
+<meta property="og:image:alt" content="文档 · 指令：指令如何工作。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="How Instructions work — Context Mode">
-<meta name="twitter:description" content="Where to set Instructions, how they reach every request from every app, what they cost, and how they differ from Memory and CLAUDE.md.">
+<meta name="twitter:title" content="指令如何工作 — Context Mode">
+<meta name="twitter:description" content="在哪里设置指令，它们如何进入每个应用的每个请求，开销几何，以及它们与记忆和 CLAUDE.md 的区别。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs-instructions.png">
-<meta name="twitter:image:alt" content="Docs · Instructions: How Instructions work.">
+<meta name="twitter:image:alt" content="文档 · 指令：指令如何工作。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs/instructions#article","headline":"How Instructions work","description":"Where to set Instructions, how they reach every request from every app, what they cost, and how they differ from Memory and CLAUDE.md.","url":"https://contextmode.ai/docs/instructions","mainEntityOfPage":"https://contextmode.ai/docs/instructions","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs-instructions.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs/instructions#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"},{"@type":"ListItem","position":3,"name":"Instructions","item":"https://contextmode.ai/docs/instructions"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,50 +208,50 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions" aria-current="page">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>Instructions</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions" aria-current="page">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/docs">Docs</a></li><li><span aria-current="page">Instructions</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/instructions.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Instructions: rules you set for every coding agent</h1>
-<p class="lede answer">Instructions are the standing rules you write yourself, once, in Settings. Context Mode adds them to every request from every connected app, on every machine. Memory is different: it is learned from your sessions over time.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions" aria-current="page">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav><article class="doc"><details class="doc-mnav"><summary>指令</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">开始使用</p><a href="/docs-cn/context-mode/docs">这是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions" aria-current="page">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限制</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">概览</a><a href="/docs-cn/context-mode/docs/engine">为什么选择 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">智能体简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/docs">文档</a></li><li><span aria-current="page">指令</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs/instructions.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>指令：你为每个编码智能体定下的规则</h1>
+<p class="lede answer">指令是你在设置里亲手写一次的常设规则。Context Mode 把它加进每台机器上每个已接入应用的每个请求。记忆则不同：它是随时间从你的会话里学来的。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">One text you write, 4,096 characters at most, that tells every agent how to answer you.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Anyone who wants every agent to follow the same rules. You set it yourself, in Settings. Nothing is added to it from your sessions.</dd></div>
-  <div><dt class="k">Clients</dt><dd class="v">Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi, through Context Mode. Sessions that go direct to Anthropic or OpenAI do not get it.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">It is read from the provider&#39;s cache after the first request, so it costs almost nothing per turn.</dd></div>
-  <div><dt class="k">Limits</dt><dd class="v">It changes how the agent writes, not what it does. A longer text is refused, not cut.</dd></div>
+  <div><dt class="k">这是什么</dt><dd class="v">你亲手写的一段文本，至多 4,096 个字符，告诉每个智能体该如何回应你。</dd></div>
+  <div><dt class="k">适合谁</dt><dd class="v">想让每个智能体都遵守同一套规则的人。由你在设置里亲自设定。你的会话不会往里添加任何内容。</dd></div>
+  <div><dt class="k">客户端</dt><dd class="v">Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi，经 Context Mode 生效。直连 Anthropic 或 OpenAI 的会话拿不到它。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">首个请求之后它从供应商的缓存读取，因此每轮的开销几乎为零。</dd></div>
+  <div><dt class="k">限制</dt><dd class="v">它改变智能体的写法，而不是它做什么。超长文本会被拒收，而不是被裁短。</dd></div>
 </dl>
 </section>
 
-<h2 id="vs-memory">Instructions or Memory</h2>
+<h2 id="指令还是记忆">指令还是记忆</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th></th><th>Instructions</th><th><a href="/docs-cn/context-mode/docs/memory">Memory</a></th></tr></thead>
+  <thead><tr><th></th><th>指令</th><th><a href="/docs-cn/context-mode/docs/memory">记忆</a></th></tr></thead>
   <tbody>
-    <tr><td>Who writes it</td><td>You, in Settings</td><td>Context Mode, from your sessions</td></tr>
-    <tr><td>When it changes</td><td>Only when you save a new text</td><td>Over time, as facts change</td></tr>
-    <tr><td>What it holds</td><td>How the agent should answer you</td><td>Facts about you and your projects</td></tr>
-    <tr><td>Example</td><td>"Keep answers short. No wall of text."</td><td>"production is deployed to Render, Oregon"</td></tr>
-    <tr><td>History</td><td>None. The current text is the rule.</td><td>Each fact keeps its old values with dates</td></tr>
+    <tr><td>谁来写</td><td>你，在设置里</td><td>Context Mode，从你的会话</td></tr>
+    <tr><td>何时变化</td><td>只在你保存新文本时</td><td>随时间推移，事实变化时</td></tr>
+    <tr><td>装着什么</td><td>智能体该如何回应你</td><td>关于你和你的项目的事实</td></tr>
+    <tr><td>示例</td><td>“回答要短。别整段大字墙。”</td><td>“production 部署在俄勒冈的 Render 上”</td></tr>
+    <tr><td>历史</td><td>没有。当前文本就是规则。</td><td>每条事实都带着日期保留旧值</td></tr>
   </tbody>
 </table></div>
-<p>Use Instructions for a rule you want followed from the first request. Use Memory for what the agents should learn as you work.</p>
+<p>想从第一个请求就被遵守的规则，用指令。智能体在你工作中该学会的东西，用记忆。</p>
 
-<h2 id="what">What it does</h2>
-<p>Instructions change how the agent writes, not what it does. They add no task. Context Mode marks them as a standing rule, and says that your current message wins if the two disagree. So "Answer in one line" in a message beats Instructions that ask for detail.</p>
+<h2 id="它做什么">它做什么</h2>
+<p>指令改变智能体的写法，而不是它做什么。它不添加任务。Context Mode 把它标记为常设规则，并说明两条不一致时以你当前的消息为准。所以消息里一句“用一行回答”，胜过要求详尽的指令。</p>
 
-<h2 id="where">Where to set it</h2>
+<h2 id="在哪里设置">在哪里设置</h2>
 <ol>
-  <li>Open <a href="https://console.contextmode.ai/app/controls">Settings</a> in the console.</li>
-  <li>Find the <strong>Instructions</strong> card. It applies to every agent on your account.</li>
-  <li>Type or paste your text and click <strong>Save</strong>.</li>
+  <li>在控制台打开<a href="https://console.contextmode.ai/app/controls">设置</a>。</li>
+  <li>找到<strong>指令</strong>卡片。它作用于你账户上的每个智能体。</li>
+  <li>输入或粘贴你的文本，点击<strong>保存</strong>。</li>
 </ol>
 <div class="specs">
-  <div><span class="k">length</span><span class="v">4,096 characters at most. A longer text is refused, not cut.</span></div>
-  <div><span class="k">scope</span><span class="v">your account: every connected app, on every machine</span></div>
-  <div><span class="k">turn off</span><span class="v">clear the box and save. The gateway then adds nothing. On an account that has never saved Instructions, the box shows the default instructions below.</span></div>
+  <div><span class="k">长度</span><span class="v">至多 4,096 个字符。超长文本会被拒收，而不是被裁短。</span></div>
+  <div><span class="k">作用范围</span><span class="v">你的账户：每台机器上每个已接入的应用</span></div>
+  <div><span class="k">关闭</span><span class="v">清空输入框并保存。此后网关不再添加任何内容。从未保存过指令的账户，输入框会显示下方的默认指令。</span></div>
 </div>
 
-<h2 id="default">Default instructions</h2>
-<p>This is the default. An account that has never saved Instructions gets this text, and the Instructions card in Settings shows it. Edit it and save to make it yours:</p>
+<h2 id="默认指令">默认指令</h2>
+<p>以下是默认文本。从未保存过指令的账户拿到的就是这段文字，设置里的指令卡片显示的也是它。编辑并保存，即可变成你自己的：</p>
 <pre style="white-space:pre-wrap"><code>Talk to me in ASD-STE100 Simplified Technical English.
 Writing rules, from Orwell, 1946. These govern prose: docs, PR text, messages. Never touch code or technical terms; swap in everyday words only where precision survives.
 
@@ -261,45 +261,45 @@ If it is possible to cut a word out, always cut it out.
 Never use the passive where you can use the active.
 Never use a foreign phrase, a scientific word or a jargon word if you can think of an everyday English equivalent.
 When responding to me and creating text for me: Keep language concise and short, a 15yo should always be able to understand what you're writing. Avoid wall of text.</code></pre>
-<p>It is 756 characters, well under the limit. The first line asks for ASD-STE100, a controlled English made for aerospace maintenance manuals. The next line limits the rules to prose, so code and technical terms stay exact. Five lines are George Orwell's rules from 1946. The last line asks for short text.</p>
-<p><strong>This full text is the built-in default.</strong> An account that saved its own Instructions keeps it. An account that cleared the box and saved gets none.</p>
-<p>Instructions asking for short answers were on in every <a href="/docs-cn/context-mode/docs/benchmarks">benchmark</a> run through the gateway. <a href="/docs-cn/context-mode/docs/how-saving-works#安全与限制">Context Saving</a> says how that affects the results.</p>
+<p>全文 756 个字符，远低于上限。第一行要求 ASD-STE100——为航空维修手册设计的一种受控英语。第二行把规则限制在散文范围，代码与技术术语保持精确。中间五行是 George Orwell 1946 年的五条写作规则。最后一行要求文字简短。</p>
+<p><strong>以上全文就是内置默认</strong>。保存过自己指令的账户保留自己的。清空输入框并保存的账户则什么都不加。</p>
+<p>经网关跑的每一次<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>都开着要求简短回答的指令。<a href="/docs-cn/context-mode/docs/how-saving-works#安全与限制">上下文节省</a>说明了这对结果的影响。</p>
 
-<h2 id="how">How it is applied</h2>
+<h2 id="如何生效">如何生效</h2>
 <ul>
-  <li><strong>Every request.</strong> The gateway adds the Instructions to each request in a conversation, not only the first. The client's files and settings do not change.</li>
-  <li><strong>At the start of the conversation, not in the system prompt.</strong> The Instructions goes at the start of the first message. The client's system prompt is never edited.</li>
-  <li><strong>From the provider's cache.</strong> The Instructions sits in the part of the request that the provider caches. After the first request, it is charged at the cache read price, not as new input on every turn.</li>
-  <li><strong>Stable during a conversation.</strong> To keep that cache warm, the gateway holds the start of a conversation unchanged. New Instructions reaches a running conversation after 65 minutes without a request, and every new conversation at once.</li>
-  <li><strong>Only where people read it.</strong> Claude Code's helper calls, such as a session title or a page summary, get no Instructions.</li>
-  <li><strong>Added once.</strong> If a client sends the Instructions block back, the gateway does not add a second copy.</li>
+  <li><strong>每个请求</strong>。网关把指令加进会话里的每个请求，而不只是第一个。客户端的文件与设置不改不动。</li>
+  <li><strong>放在会话开头，而不是系统提示词里</strong>。指令放在第一条消息的开头。客户端的系统提示词从不被编辑。</li>
+  <li><strong>从供应商的缓存读取</strong>。指令位于请求中被供应商缓存的那一段。首个请求之后，它按缓存读取价计费，而不是每轮都算新输入。</li>
+  <li><strong>会话期间保持稳定</strong>。为了让缓存保持温热，网关让会话的开头维持不变。新的指令要在会话无请求 65 分钟后才进入进行中的会话，每条新会话则立即生效。</li>
+  <li><strong>只加在人会读的地方</strong>。Claude Code 的辅助调用，比如会话标题或页面摘要，不加指令。</li>
+  <li><strong>只加一次</strong>。如果客户端把指令块发了回来，网关不会追加第二份。</li>
 </ul>
 
-<h2 id="clients">Clients</h2>
-<p>Every connected app, through the gateway. Sessions that go direct to Anthropic or OpenAI do not get the Instructions. Connect each machine with <code>npx @context-mode/cli</code>, as in the <a href="/docs-cn/context-mode/docs/quick-start">quick start</a>.</p>
+<h2 id="客户端">客户端</h2>
+<p>所有已接入的应用，经网关生效。直连 Anthropic 或 OpenAI 的会话拿不到指令。按<a href="/docs-cn/context-mode/docs/quick-start">快速开始</a>的做法，用 <code>npx @context-mode/cli</code> 接入每台机器。</p>
 
-<h2 id="compared">Compared with other approaches</h2>
+<h2 id="与其他方案对比">与其他方案对比</h2>
 <div class="tablewrap"><table>
-  <thead><tr><th>Approach</th><th>Where it lives</th><th>Clients</th><th>Who sets it</th></tr></thead>
+  <thead><tr><th>方案</th><th>放在哪里</th><th>客户端</th><th>谁来设置</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://code.claude.com/docs/en/output-styles">Claude Code output styles</a></td><td>Built-in styles, such as Concise, or a custom style file. "To make a style your default across projects, set <code>outputStyle</code> in <code>~/.claude/settings.json</code>."</td><td>Claude Code</td><td>You, per user; a project's own settings take precedence. Admins can ship styles in the managed settings folder.</td></tr>
-    <tr><td><a href="https://code.claude.com/docs/en/memory">Claude Code CLAUDE.md</a></td><td>Files in the repo, in your home folder, or deployed by an admin</td><td>Claude Code</td><td>You, your team through git, or IT through a managed policy file that users cannot exclude</td></tr>
-    <tr><td><a href="https://developers.openai.com/codex/memories">Codex AGENTS.md</a></td><td>Files you write</td><td>Codex</td><td>You. OpenAI's memories page says required team guidance belongs in AGENTS.md.</td></tr>
-    <tr><td><a href="https://cursor.com/docs/context/rules">Cursor rules</a></td><td>Files in the project, plus team rules</td><td>Cursor</td><td>You, or a team admin for required team rules</td></tr>
-    <tr><td>Context Mode Instructions</td><td>The gateway, one text per account</td><td>Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi</td><td>You, once, in Settings</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/output-styles">Claude Code 输出风格</a></td><td>内置风格（如 Concise）或自定义风格文件。“要让某个风格成为跨项目的默认，在 <code>~/.claude/settings.json</code> 里设置 <code>outputStyle</code>。”</td><td>Claude Code</td><td>你，按用户设置；项目自身的设置优先。管理员可通过托管设置文件夹下发风格。</td></tr>
+    <tr><td><a href="https://code.claude.com/docs/en/memory">Claude Code CLAUDE.md</a></td><td>仓库里的文件、你主目录下的文件，或由管理员部署</td><td>Claude Code</td><td>你、团队经 git，或 IT 经用户无法排除的托管策略文件</td></tr>
+    <tr><td><a href="https://developers.openai.com/codex/memories">Codex AGENTS.md</a></td><td>你写的文件</td><td>Codex</td><td>你。OpenAI 的 memories 页面说明，团队必守的指引应放进 AGENTS.md。</td></tr>
+    <tr><td><a href="https://cursor.com/docs/context/rules">Cursor 规则</a></td><td>项目里的文件，外加团队规则</td><td>Cursor</td><td>你，或团队管理员（针对必守的团队规则）</td></tr>
+    <tr><td>Context Mode 指令</td><td>网关，每个账户一段文本</td><td>Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi</td><td>你，一次，在设置里</td></tr>
   </tbody>
 </table></div>
-<p><strong>Where they are stronger.</strong> Claude Code output styles are first-party, set per user across projects, and need no third party. Instruction files are free, first-party and need no third party too. They can differ per project, and they can hold far more than writing rules: build steps, conventions and project facts. Cursor team rules let an admin require one rule for a whole team; Context Mode Instructions belong to one account.</p>
-<p><strong>Where Context Mode differs.</strong> One text covers every connected app, on every machine, with no file to copy into each repository. It is marked as a rule about wording only, so it does not add work.</p>
+<p><strong>它们的优势</strong>。Claude Code 输出风格是第一方的，按用户跨项目设置，无需第三方。指令文件同样免费、第一方、无需第三方。它们可以按项目各不相同，也能装下远多于写作规则的内容：构建步骤、约定与项目事实。Cursor 团队规则让管理员为整个团队强制一条规则；Context Mode 指令只属于一个账户。</p>
+<p><strong>Context Mode 的不同之处</strong>。一段文本覆盖每台机器上每个已接入的应用，无需往每个仓库复制文件。它被标记为只关乎措辞的规则，因此不会添加额外工作。</p>
 
-<p>Compared with other tools: see the <a href="/docs-cn/context-mode/docs/landscape#native">landscape</a>.</p>
+<p>与其他工具的对比：见<a href="/docs-cn/context-mode/docs/landscape#native">生态格局</a>。</p>
 
 <div class="next">
-  <a href="/docs-cn/context-mode/docs/quick-start" class="btn btn-primary">Quick start →</a>
-  <a href="/docs-cn/context-mode/docs/active-context" class="btn btn-ghost">Active Context</a>
-  <a href="/docs-cn/context-mode/docs/memory" class="btn btn-ghost">Memory</a>
+  <a href="/docs-cn/context-mode/docs/quick-start" class="btn btn-primary">快速开始 →</a>
+  <a href="/docs-cn/context-mode/docs/active-context" class="btn btn-ghost">活动上下文</a>
+  <a href="/docs-cn/context-mode/docs/memory" class="btn btn-ghost">记忆</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/protect"><span>Previous</span><b>Protect</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/plans-and-limits"><span>Next</span><b>Plans and limits</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#vs-memory">Instructions or Memory</a><a href="#what">What it does</a><a href="#where">Where to set it</a><a href="#default">Default instructions</a><a href="#how">How it is applied</a><a href="#clients">Clients</a><a href="#compared">Compared with other approaches</a></aside></main>
+<nav class="doc-pager" aria-label="上一页与下一页"><a class="doc-pg pv" href="/docs-cn/context-mode/docs/protect"><span>上一页</span><b>保护</b></a><a class="doc-pg nx" href="/docs-cn/context-mode/docs/plans-and-limits"><span>下一页</span><b>套餐与限制</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#指令还是记忆">指令还是记忆</a><a href="#它做什么">它做什么</a><a href="#在哪里设置">在哪里设置</a><a href="#默认指令">默认指令</a><a href="#如何生效">如何生效</a><a href="#客户端">客户端</a><a href="#与其他方案对比">与其他方案对比</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">
