@@ -1,33 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Recall: long coding agent sessions, no compaction — Context Mode</title>
-<meta name="description" content="The model gets your recent work and an index of the rest, so a long session never compacts: 37.6% lower cost, 9 of 10 early details answered exactly.">
+<title>召回：编码智能体的长会话，不压缩 — Context Mode</title>
+<meta name="description" content="模型拿到你最近的工作，其余内容进索引，长会话因此从不压缩：开销低 37.6%，10 个早期细节 9 个精确答对。">
 <link rel="canonical" href="https://contextmode.ai/recall">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/recall.md" title="Recall: long coding agent sessions, no compaction — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Recall: long coding agent sessions, no compaction — Context Mode">
-<meta property="og:description" content="The model gets your recent work and an index of the rest, so a long session never compacts: 37.6% lower cost, 9 of 10 early details answered exactly.">
+<meta property="og:title" content="召回：编码智能体的长会话，不压缩 — Context Mode">
+<meta property="og:description" content="模型拿到你最近的工作，其余内容进索引，长会话因此从不压缩：开销低 37.6%，10 个早期细节 9 个精确答对。">
 <meta property="og:url" content="https://contextmode.ai/recall">
 <meta property="og:image" content="https://contextmode.ai/og/pages/recall.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/recall.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Recall: All-day sessions. No compaction.">
-<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="召回：一整天的会话，不压缩。">
+<meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Recall: long coding agent sessions, no compaction — Context Mode">
-<meta name="twitter:description" content="The model gets your recent work and an index of the rest, so a long session never compacts: 37.6% lower cost, 9 of 10 early details answered exactly.">
+<meta name="twitter:title" content="召回：编码智能体的长会话，不压缩 — Context Mode">
+<meta name="twitter:description" content="模型拿到你最近的工作，其余内容进索引，长会话因此从不压缩：开销低 37.6%，10 个早期细节 9 个精确答对。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/recall.png">
-<meta name="twitter:image:alt" content="Recall: All-day sessions. No compaction.">
+<meta name="twitter:image:alt" content="召回：一整天的会话，不压缩。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -211,61 +211,61 @@
 <main><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Recall</p>
-      <h1 class="h2 p-h1">All-day sessions. <em>No compaction.</em></h1>
-      <p class="hero-sub answer">The model gets your recent work and an index of the rest. Older details are looked up word for word, not summarized away.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="product-hero">Get started free</a><a href="/docs-cn/context-mode/docs/recall" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">召回</p>
+      <h1 class="h2 p-h1">一整天的会话。<em>不压缩。</em></h1>
+      <p class="hero-sub answer">模型拿到你最近的工作，其余内容进索引。较早的细节逐字查回，而不是被摘要带过。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="product-hero">免费开始</a><a href="/docs-cn/context-mode/docs/recall" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk17" id="pk17-0" checked aria-label="What the model gets"><input class="x-tab-in" type="radio" name="pk17" id="pk17-1" aria-label="After a pause"><input class="x-tab-in" type="radio" name="pk17" id="pk17-2" aria-label="Looking back"><div class="x-pick-h"><span>Try it</span><div class="x-pick-opts grid" style="--n:3"><label for="pk17-0">What the model gets</label><label for="pk17-1">After a pause</label><label for="pk17-2">Looking back</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><div class="x-rc"><div><span class="x-rc-h">Your agent sends</span><i>system prompt</i><i>tools</i><i class="big">the full history</i></div><div><span class="x-rc-h">The model gets</span><i>system prompt</i><i>tools</i><i class="r">memory block</i><i class="r">index of older work</i><i>recent work, unchanged</i></div></div><p class="x-note">Older work goes to the archive, word for word.</p></div>
-<div class="x-pick-p"><pre class="x-pre">context-mode · picked up after a 2 h pause, full history kept</pre><p class="x-note">After a long pause, the prompt is rebuilt shorter.</p></div>
-<div class="x-pick-p"><pre class="x-pre">context-mode · recalled 2 items from 2 days ago (a decision, src/billing/quota.ts)</pre><p class="x-note">The agent reads older work back when it needs it.</p></div>
+    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk17" id="pk17-0" checked aria-label="模型拿到什么"><input class="x-tab-in" type="radio" name="pk17" id="pk17-1" aria-label="暂停之后"><input class="x-tab-in" type="radio" name="pk17" id="pk17-2" aria-label="回看"><div class="x-pick-h"><span>试一试</span><div class="x-pick-opts grid" style="--n:3"><label for="pk17-0">模型拿到什么</label><label for="pk17-1">暂停之后</label><label for="pk17-2">回看</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><div class="x-rc"><div><span class="x-rc-h">你的智能体发送</span><i>系统提示词</i><i>工具</i><i class="big">完整历史</i></div><div><span class="x-rc-h">模型拿到</span><i>系统提示词</i><i>工具</i><i class="r">记忆块</i><i class="r">更早工作的索引</i><i>近期工作，原样保留</i></div></div><p class="x-note">更早的工作一字不落地进入归档。</p></div>
+<div class="x-pick-p"><pre class="x-pre">context-mode · picked up after a 2 h pause, full history kept</pre><p class="x-note">长暂停之后，提示词会以更短的形式重建。</p></div>
+<div class="x-pick-p"><pre class="x-pre">context-mode · recalled 2 items from 2 days ago (a decision, src/billing/quota.ts)</pre><p class="x-note">需要时，智能体会把更早的工作读回来。</p></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">Nothing summarized. <em>Nothing lost.</em></h2></div></div>
-    <ol class="p-steps"><li><span>01</span><b>Your agent sends everything</b><p>As usual. Your client keeps its full history.</p></li><li><span>02</span><b>Older work is archived</b><p>Word for word, found by id, words or time.</p></li><li><span>03</span><b>The model looks it up</b><p>When it needs an early detail.</p></li></ol>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">什么都不会被摘要，<em>什么都不会丢。</em></h2></div></div>
+    <ol class="p-steps"><li><span>01</span><b>你的智能体把一切都发来</b><p>和平时一样。你的客户端保存着完整历史。</p></li><li><span>02</span><b>更早的工作进入归档</b><p>一字不差，可按 id、字词或时间找到。</p></li><li><span>03</span><b>模型自己来查</b><p>在需要某个较早的细节时。</p></li></ol>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">One long session, <em>run twice.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">同一条长会话，<em>跑两遍。</em></h2></div></div>
     <div class="cb">
-      <div class="cb-row"><p class="cb-l">Cost per session, 200K window</p>
-        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>Direct</span></div><div class="cb-b c"><i style="--w:63%"></i><span>Context Mode</span></div></div>
-        <p class="cb-d">37.6% lower</p></div>
-      <div class="cb-row"><p class="cb-l">Cost per session, 1M window</p>
-        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>Direct</span></div><div class="cb-b c"><i style="--w:41%"></i><span>Context Mode</span></div></div>
-        <p class="cb-d">59.0% lower</p></div>
-      <div class="cb-row"><p class="cb-l">Early details answered exactly</p>
-        <div class="cb-bars"><div class="cb-b d"><i style="--w:40%"></i><span>Direct</span><b>4 of 10</b></div><div class="cb-b c"><i style="--w:90%"></i><span>Context Mode</span><b>9 of 10</b></div></div>
-        <p class="cb-d">5 more</p></div>
-      <div class="cb-row"><p class="cb-l">Compactions</p>
-        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>Direct</span><b>3</b></div><div class="cb-b c"><i style="--w:0%"></i><span>Context Mode</span><b>0</b></div></div>
-        <p class="cb-d">none</p></div>
+      <div class="cb-row"><p class="cb-l">每条会话开销，200K 窗口</p>
+        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>直连</span></div><div class="cb-b c"><i style="--w:63%"></i><span>Context Mode</span></div></div>
+        <p class="cb-d">低 37.6%</p></div>
+      <div class="cb-row"><p class="cb-l">每条会话开销，1M 窗口</p>
+        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>直连</span></div><div class="cb-b c"><i style="--w:41%"></i><span>Context Mode</span></div></div>
+        <p class="cb-d">低 59.0%</p></div>
+      <div class="cb-row"><p class="cb-l">早期细节精确答对</p>
+        <div class="cb-bars"><div class="cb-b d"><i style="--w:40%"></i><span>直连</span><b>4 / 10</b></div><div class="cb-b c"><i style="--w:90%"></i><span>Context Mode</span><b>9 / 10</b></div></div>
+        <p class="cb-d">多 5 个</p></div>
+      <div class="cb-row"><p class="cb-l">压缩次数</p>
+        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>直连</span><b>3</b></div><div class="cb-b c"><i style="--w:0%"></i><span>Context Mode</span><b>0</b></div></div>
+        <p class="cb-d">零次</p></div>
     </div>
-    <p class="p-src">Pre-registered paired runs, Claude Opus 5.5, 2026-10-03 and 2026-10-04. Data: <a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">200K window</a>, <a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">1M window</a>. <a href="/docs-cn/context-mode/docs/recall#evaluation">Method and sources →</a></p>
+    <p class="p-src">预登记的配对运行，Claude Opus 5.5，2026-10-03 与 2026-10-04。数据：<a href="/docs-cn/context-mode/benchmarks/recall/200k-r2/ab.json">200K 窗口</a>、<a href="/docs-cn/context-mode/benchmarks/long-session/amendment-4/ab.json">1M 窗口</a>。<a href="/docs-cn/context-mode/docs/recall#evaluation">方法与来源 →</a></p>
   </div>
 </section>
 <section class="chapter p-sec">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Features</span><h2 class="h2">Made for long sessions.</h2></div></div>
-    <div class="p-grid c3"><div><b>Kept 90 days</b><p>By default. Forget a project to delete it.</p></div><div><b>Lookups you can see</b><p>The console lists each read.</p></div><div><b>Sub-agents too</b><p>A line a sub-agent read can be found later.</p></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">特性</span><h2 class="h2">为长会话而生。</h2></div></div>
+    <div class="p-grid c3"><div><b>保留 90 天</b><p>默认如此。忘掉一个项目即可删除它。</p></div><div><b>查取可见</b><p>控制台列出每一次读取。</p></div><div><b>子智能体也一样</b><p>子智能体读过的一行，之后也能找到。</p></div></div>
   </div>
 </section>
 
-<div class="wrap"><p class="p-src p-uc">Use cases: <a href="/docs-cn/context-mode/use-cases/all-day-session">All-day session</a> · <a href="/docs-cn/context-mode/use-cases/search-past-sessions">Search past sessions</a></p></div>
+<div class="wrap"><p class="p-src p-uc">用例：<a href="/docs-cn/context-mode/use-cases/all-day-session">一整天的会话</a> · <a href="/docs-cn/context-mode/use-cases/search-past-sessions">搜索过往会话</a></p></div>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>One session, <em>all day.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="product-end">Get started free →</a><a href="/docs-cn/context-mode/docs/recall" class="sec">Read the docs →</a></div>
+      <h2>一条会话，<em>一整天。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 接好你的智能体。10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="product-end">免费开始 →</a><a href="/docs-cn/context-mode/docs/recall" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>

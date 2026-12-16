@@ -18,7 +18,7 @@
 | 批次 | 范围 | 页数 | 状态 | commit |
 |---|---|---|---|---|
 | B0 | 基建 + 抓站 + 前缀改写 + 模板层回填 | 136 | ✅ | （本提交；实际页数 136 = sitemap 122 + evidence/benchmarks 附属页 14） |
-| B1 | 首页 + 产品页（/, context-saving, code-mode, protect, memory, recall, instructions, active-context, skills, search, engine, session-resume, try, pricing） | 14 | ⬜ | — |
+| B1 | 首页 + 产品页（/, context-saving, code-mode, protect, memory, recall, instructions, active-context, skills, search, engine, session-resume, try, pricing） | 14 | ✅ | （下批回填） |
 | B2 | docs 顶层（docs, quick-start, cli, ci, plans-and-limits, how-saving-works, protect, memory, recall, skills, search, session-resume, active-context, instructions, benchmarks, landscape, prompt-caching） | 17 | ⬜ | — |
 | B3 | docs/engine/*（engine 及 14 子页） | 15 | ⬜ | — |
 | B4 | guides×2 + open-source×2 + brand/about/contact/privacy/security/partners×6 + compare×2 + benchmarks×2 | 14 | ⬜ | — |
@@ -29,7 +29,13 @@
 
 ## 已译文件清单
 
-（随批回填）
+B1（14 页全译，含 title/desc/og/twitter/aria/alt；lang=zh-CN、og:locale=zh_CN 全站 136 页已批量更新）：
+- site/index.html（首页，含 hero/工作原理/基准/开始使用/保护/免费插件/CTA 各节）
+- site/{context-saving,code-mode,active-context,skills,memory,recall,search,session-resume,protect,instructions,engine,try,pricing}/index.html
+
+待办备注：
+- try 页运行时注入文案在 site/try.js（"All tasks"/"What runs"/"Your saving on this job" 与 option data-text）→ B1.5 单独处理
+- 全站术语统一：存档→归档（index/search 已改）；system prompt=系统提示词、tool server=工具服务器（GLOSSARY 高频技术词表）
 
 ## GLOSSARY 状态
 
@@ -41,4 +47,4 @@ HTML 镜像无 md 锚点重算问题；站内 `#锚点` 为页面内 id 引用�
 
 ## 下一步
 
-B1 起逐批翻译 `<main>` + head meta（GLOSSARY 注入，≤2 并发，每批残留扫描 + commit + push + 回帖）。
+B1.5（try.js 运行时文案）+ B2 继续逐批翻译 `<main>` + head meta（GLOSSARY 注入，≤2 并发，每批残留扫描 + commit + push + 回帖）。

@@ -1,33 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Active Context for coding agents — Context Mode</title>
-<meta name="description" content="Set how much history your coding agent sends to the model: 200K, 500K or 1M tokens. Older turns move to a searchable archive.">
+<title>活动上下文：控制模型能看见多少历史 — Context Mode</title>
+<meta name="description" content="设定编码智能体发给模型的历史量：200K、500K 或 1M token。较早的轮次会移入可搜索的归档。">
 <link rel="canonical" href="https://contextmode.ai/active-context">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/active-context.md" title="Active Context for coding agents — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Active Context for coding agents — Context Mode">
-<meta property="og:description" content="Set how much history your coding agent sends to the model: 200K, 500K or 1M tokens. Older turns move to a searchable archive.">
+<meta property="og:title" content="活动上下文：控制模型能看见多少历史 — Context Mode">
+<meta property="og:description" content="设定编码智能体发给模型的历史量：200K、500K 或 1M token。较早的轮次会移入可搜索的归档。">
 <meta property="og:url" content="https://contextmode.ai/active-context">
 <meta property="og:image" content="https://contextmode.ai/og/pages/active-context.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/active-context.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Active Context: Choose how much the model sees.">
-<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="活动上下文：模型能看见多少，由你选择。">
+<meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Active Context for coding agents — Context Mode">
-<meta name="twitter:description" content="Set how much history your coding agent sends to the model: 200K, 500K or 1M tokens. Older turns move to a searchable archive.">
+<meta name="twitter:title" content="活动上下文：控制模型能看见多少历史 — Context Mode">
+<meta name="twitter:description" content="设定编码智能体发给模型的历史量：200K、500K 或 1M token。较早的轮次会移入可搜索的归档。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/active-context.png">
-<meta name="twitter:image:alt" content="Active Context: Choose how much the model sees.">
+<meta name="twitter:image:alt" content="活动上下文：模型能看见多少，由你选择。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -211,56 +211,56 @@
 <main><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Active Context</p>
-      <h1 class="h2 p-h1">Choose how much <em>the model sees.</em></h1>
-      <p class="hero-sub answer">Pick 200K, 500K or 1M once. Each thread stays under it, and older turns move to an archive the agent can search.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="product-hero">Get started free</a><a href="/docs-cn/context-mode/docs/active-context" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">活动上下文</p>
+      <h1 class="h2 p-h1">模型能看见多少，<em>由你选择。</em></h1>
+      <p class="hero-sub answer">200K、500K 或 1M，设一次就够。每条线程都不会越过它，较早的轮次移入智能体可搜索的归档。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="product-hero">免费开始</a><a href="/docs-cn/context-mode/docs/active-context" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk21" id="pk21-0" checked aria-label="Under 89%"><input class="x-tab-in" type="radio" name="pk21" id="pk21-1" aria-label="At 89%"><input class="x-tab-in" type="radio" name="pk21" id="pk21-2" aria-label="At the limit"><div class="x-pick-h"><span>Near the limit</span><div class="x-pick-opts"><label for="pk21-0">Under 89%</label><label for="pk21-1">At 89%</label><label for="pk21-2">At the limit</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><div class="x-rc"><div><span class="x-rc-h">In the thread</span><i>your first message</i><i>earlier turns</i><i>old tool output</i><i>recent messages</i></div><div><span class="x-rc-h">In the archive</span><i>nothing yet</i></div></div><p class="x-note">Below 89% of your limit, nothing moves.</p></div>
-<div class="x-pick-p"><div class="x-rc"><div><span class="x-rc-h">In the thread</span><i>your first message</i><i>earlier turns</i><i class="r">pointer to old output</i><i>the last 3 messages, unchanged</i></div><div><span class="x-rc-h">In the archive</span><i>old tool output</i><i>long answers</i></div></div><p class="x-note">Old tool output and long answers move out. A short pointer stays.</p></div>
-<div class="x-pick-p"><div class="x-rc"><div><span class="x-rc-h">In the thread</span><i>your first message</i><i>the last 8 messages</i></div><div><span class="x-rc-h">In the archive</span><i>old tool output</i><i>the earliest turns, word for word</i></div></div><p class="x-note">The earliest turns move out in fixed steps, so the cache stays warm.</p></div>
+    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk21" id="pk21-0" checked aria-label="低于 89%"><input class="x-tab-in" type="radio" name="pk21" id="pk21-1" aria-label="到 89% 时"><input class="x-tab-in" type="radio" name="pk21" id="pk21-2" aria-label="到达上限"><div class="x-pick-h"><span>接近上限时</span><div class="x-pick-opts"><label for="pk21-0">低于 89%</label><label for="pk21-1">到 89% 时</label><label for="pk21-2">到达上限</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><div class="x-rc"><div><span class="x-rc-h">线程里</span><i>你的第一条消息</i><i>较早的轮次</i><i>旧的工具输出</i><i>最近的消息</i></div><div><span class="x-rc-h">归档里</span><i>还没有东西</i></div></div><p class="x-note">低于上限的 89% 时，什么都不动。</p></div>
+<div class="x-pick-p"><div class="x-rc"><div><span class="x-rc-h">线程里</span><i>你的第一条消息</i><i>较早的轮次</i><i class="r">指向旧输出的指针</i><i>最后 3 条消息，原样保留</i></div><div><span class="x-rc-h">归档里</span><i>旧的工具输出</i><i>长回答</i></div></div><p class="x-note">旧工具输出与长回答移出去，留下一个简短指针。</p></div>
+<div class="x-pick-p"><div class="x-rc"><div><span class="x-rc-h">线程里</span><i>你的第一条消息</i><i>最后 8 条消息</i></div><div><span class="x-rc-h">归档里</span><i>旧的工具输出</i><i>最早的轮次，一字不差</i></div></div><p class="x-note">最早的轮次按固定步长移出，缓存因此保持温热。</p></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">The thread stays in bounds. <em>Nothing is thrown away.</em></h2></div></div>
-    <ol class="p-steps"><li><span>01</span><b>Pick a limit</b><p>200K, 500K or 1M, in Settings. It reaches every request within 30 seconds.</p></li><li><span>02</span><b>At 89%</b><p>Old tool output and long answers move to the archive. A pointer stays.</p></li><li><span>03</span><b>At the limit</b><p>The earliest turns move out in fixed steps. The last 8 messages always stay.</p></li></ol>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">线程始终在界内。<em>什么都不丢弃。</em></h2></div></div>
+    <ol class="p-steps"><li><span>01</span><b>选一个上限</b><p>200K、500K 或 1M，在设置里选。30 秒内对每个请求生效。</p></li><li><span>02</span><b>到 89% 时</b><p>旧工具输出与长回答移入归档，留下一个指针。</p></li><li><span>03</span><b>到上限时</b><p>最早的轮次按固定步长移出，最后 8 条消息始终保留。</p></li></ol>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">A bigger limit <em>costs less.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">更大的上限，<em>开销反而更低。</em></h2></div></div>
     <div class="cb">
-      <div class="cb-row"><p class="cb-l">Effective input tokens, same 14 turns</p>
-        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>100K limit</span><b>282,089</b></div><div class="cb-b c"><i style="--w:52%"></i><span>1M limit</span><b>145,364</b></div></div>
-        <p class="cb-d">fewer cache rewrites</p></div>
-      <div class="cb-row"><p class="cb-l">Provider refusals near the window, 60-turn thread</p>
-        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>Direct</span><b>37</b></div><div class="cb-b c"><i style="--w:3%"></i><span>Context Mode</span><b>1</b></div></div>
-        <p class="cb-d">cut before refusal</p></div>
+      <div class="cb-row"><p class="cb-l">同样的 14 轮，有效输入 token</p>
+        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>100K 上限</span><b>282,089</b></div><div class="cb-b c"><i style="--w:52%"></i><span>1M 上限</span><b>145,364</b></div></div>
+        <p class="cb-d">缓存重写更少</p></div>
+      <div class="cb-row"><p class="cb-l">逼近窗口时的供应商拒答，60 轮线程</p>
+        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>直连</span><b>37</b></div><div class="cb-b c"><i style="--w:3%"></i><span>Context Mode</span><b>1</b></div></div>
+        <p class="cb-d">在拒答之前就截住</p></div>
     </div>
-    <p class="p-src">One live pair, 2026-07-29; refusals from a simulated Claude Code thread in our test harness. Read them as the direction, not the size. <a href="/docs-cn/context-mode/docs/active-context#choose">Method →</a></p>
+    <p class="p-src">一对真实配对，2026-07-29；拒答数据来自我们测试装置中模拟的 Claude Code 线程。请把它当作方向性参考，而非精确幅度。<a href="/docs-cn/context-mode/docs/active-context#choose">方法 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Features</span><h2 class="h2">Long sessions, warm cache.</h2></div></div>
-    <div class="p-grid c3"><div><b>No surprise compaction</b><p>Codex, and Claude Code on the 1M window, stay under the point where they compact.</p></div><div><b>Your words kept</b><p>Your own messages are never shortened. Text that leaves is in the archive.</p></div><div><b>One setting</b><p>Per account, for every connected app and every machine.</p></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">特性</span><h2 class="h2">长会话，缓存保持温热。</h2></div></div>
+    <div class="p-grid c3"><div><b>不会有突如其来的压缩</b><p>Codex 和 1M 窗口下的 Claude Code，都不会走到触发压缩的那一步。</p></div><div><b>你的原话保留</b><p>你自己写的消息从不删改。离开上下文的文字都在归档里。</p></div><div><b>一处设置</b><p>按账号生效，覆盖每个已接入的应用和每台机器。</p></div></div>
   </div>
 </section>
 
-<div class="wrap"><p class="p-src p-uc">Use cases: <a href="/docs-cn/context-mode/use-cases/all-day-session">All-day session</a></p></div>
+<div class="wrap"><p class="p-src p-uc">用例：<a href="/docs-cn/context-mode/use-cases/all-day-session">一整天的会话</a></p></div>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Keep the whole session <em>in reach.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="product-end">Get started free →</a><a href="/docs-cn/context-mode/docs/active-context" class="sec">Read the docs →</a></div>
+      <h2>整条会话，<em>始终触手可及。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 一条命令接好你的智能体。10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="product-end">免费开始 →</a><a href="/docs-cn/context-mode/docs/active-context" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>

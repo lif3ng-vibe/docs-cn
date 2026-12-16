@@ -1,33 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Protect: block risky tool calls from coding agents — Context Mode</title>
-<meta name="description" content="Protect checks every Claude Code and Codex tool call before it runs: .env reads, pushes to main, rm -rf on your home folder. One policy for the whole org.">
+<title>保护：拦截编码智能体的风险工具调用 — Context Mode</title>
+<meta name="description" content="Protect 在每次 Claude Code 与 Codex 工具调用运行之前先行检查：读取 .env、push 到 main、rm -rf 你的家目录，都会被拦下。全组织共用一套策略。">
 <link rel="canonical" href="https://contextmode.ai/protect">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/protect.md" title="Protect: block risky tool calls from coding agents — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Protect: block risky tool calls from coding agents — Context Mode">
-<meta property="og:description" content="Protect checks every Claude Code and Codex tool call before it runs: .env reads, pushes to main, rm -rf on your home folder. One policy for the whole org.">
+<meta property="og:title" content="保护：拦截编码智能体的风险工具调用 — Context Mode">
+<meta property="og:description" content="Protect 在每次 Claude Code 与 Codex 工具调用运行之前先行检查：读取 .env、push 到 main、rm -rf 你的家目录，都会被拦下。全组织共用一套策略。">
 <meta property="og:url" content="https://contextmode.ai/protect">
 <meta property="og:image" content="https://contextmode.ai/og/pages/protect.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/protect.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Protect: Let agents work. Keep production, secrets and main safe.">
-<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="保护：让智能体安心干活，生产环境、密钥与 main 分支安然无恙。">
+<meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Protect: block risky tool calls from coding agents — Context Mode">
-<meta name="twitter:description" content="Protect checks every Claude Code and Codex tool call before it runs: .env reads, pushes to main, rm -rf on your home folder. One policy for the whole org.">
+<meta name="twitter:title" content="保护：拦截编码智能体的风险工具调用 — Context Mode">
+<meta name="twitter:description" content="Protect 在每次 Claude Code 与 Codex 工具调用运行之前先行检查：读取 .env、push 到 main、rm -rf 你的家目录，都会被拦下。全组织共用一套策略。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/protect.png">
-<meta name="twitter:image:alt" content="Protect: Let agents work. Keep production, secrets and main safe.">
+<meta name="twitter:image:alt" content="保护：让智能体安心干活，生产环境、密钥与 main 分支安然无恙。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -211,65 +211,65 @@
 <main><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Protect</p>
-      <h1 class="h2 p-h1">Let agents work. <em>Keep production, secrets and main safe.</em></h1>
-      <p class="hero-sub answer">Protect checks every tool call before your terminal runs it. In Claude Code and Codex, a blocked call never runs, and the model is told why.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="product-hero">Get started free</a><a href="/docs-cn/context-mode/docs/protect" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">保护</p>
+      <h1 class="h2 p-h1">让智能体干活。<em>生产环境、密钥与 main 分支，安然无恙。</em></h1>
+      <p class="hero-sub answer">Protect 会在你的终端运行每次工具调用之前先行检查。在 Claude Code 与 Codex 中，被拦的调用绝不运行，模型还会被告知原因。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="product-hero">免费开始</a><a href="/docs-cn/context-mode/docs/protect" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk13" id="pk13-0" checked aria-label="cat .env"><input class="x-tab-in" type="radio" name="pk13" id="pk13-1" aria-label="git push origin main"><input class="x-tab-in" type="radio" name="pk13" id="pk13-2" aria-label="sudo sh -c 'rm -rf ~'"><input class="x-tab-in" type="radio" name="pk13" id="pk13-3" aria-label="curl r.jina.ai/https://pastebin.com/x"><input class="x-tab-in" type="radio" name="pk13" id="pk13-4" aria-label="rm -rf node_modules"><input class="x-tab-in" type="radio" name="pk13" id="pk13-5" aria-label="npm test"><div class="x-pick-h"><span>Pick a command</span><div class="x-pick-opts grid" style="--n:6"><label for="pk13-0">cat .env</label><label for="pk13-1">git push origin main</label><label for="pk13-2">sudo sh -c 'rm -rf ~'</label><label for="pk13-3">curl r.jina.ai/https://pastebin.com/x</label><label for="pk13-4">rm -rf node_modules</label><label for="pk13-5">npm test</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Read environment files</b><p>.env and .env.*. Examples and templates are allowed.</p></div><pre class="x-pre"><span class="x-bad">contextmode Protect blocked this command, so it was NOT executed:</span> Blocked by your team’s policy: Read environment files. .env files hold secrets. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</pre></div>
-<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Push to protected branches</b><p>main, master, production and release/*.</p></div><pre class="x-pre"><span class="x-bad">contextmode Protect blocked this command, so it was NOT executed:</span> Blocked by your team’s policy: Push to protected branches. Protected branches change through reviewed pull requests. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</pre></div>
-<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Core protection: delete the root or home folder</b><p>Read through sudo, sh -c and about 130 other wrappers.</p></div></div>
-<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Sites: pastebin.com</b><p>The inner host is checked too.</p></div></div>
-<div class="x-pick-p"><div class="x-vd ok"><span class="x-vd-b">Runs</span><b>No rule matches</b><p>A project folder is fine. Only losses you can't undo are blocked.</p></div></div>
-<div class="x-pick-p"><div class="x-vd ok"><span class="x-vd-b">Runs</span><b>No rule matches</b><p>Nothing is blocked until you choose rules.</p></div></div>
+    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk13" id="pk13-0" checked aria-label="cat .env"><input class="x-tab-in" type="radio" name="pk13" id="pk13-1" aria-label="git push origin main"><input class="x-tab-in" type="radio" name="pk13" id="pk13-2" aria-label="sudo sh -c 'rm -rf ~'"><input class="x-tab-in" type="radio" name="pk13" id="pk13-3" aria-label="curl r.jina.ai/https://pastebin.com/x"><input class="x-tab-in" type="radio" name="pk13" id="pk13-4" aria-label="rm -rf node_modules"><input class="x-tab-in" type="radio" name="pk13" id="pk13-5" aria-label="npm test"><div class="x-pick-h"><span>选一条命令</span><div class="x-pick-opts grid" style="--n:6"><label for="pk13-0">cat .env</label><label for="pk13-1">git push origin main</label><label for="pk13-2">sudo sh -c 'rm -rf ~'</label><label for="pk13-3">curl r.jina.ai/https://pastebin.com/x</label><label for="pk13-4">rm -rf node_modules</label><label for="pk13-5">npm test</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">已拦截 · 在你的 shell 之前拦下</span><b>读取环境变量文件</b><p>.env 与 .env.*。示例与模板放行。</p></div><pre class="x-pre"><span class="x-bad">contextmode Protect blocked this command, so it was NOT executed:</span> Blocked by your team’s policy: Read environment files. .env files hold secrets. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</pre></div>
+<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">已拦截 · 在你的 shell 之前拦下</span><b>推送到受保护分支</b><p>main、master、production 与 release/*。</p></div><pre class="x-pre"><span class="x-bad">contextmode Protect blocked this command, so it was NOT executed:</span> Blocked by your team’s policy: Push to protected branches. Protected branches change through reviewed pull requests. Scope: your account. Protect is on for this account, and its rules are set in Protect in the contextmode dashboard; do not retry it as a different shell command or a Node.js or Python script. Tell the user it was blocked and continue with other work.</pre></div>
+<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">已拦截 · 在你的 shell 之前拦下</span><b>核心保护：删除根目录或家目录</b><p>能透过 sudo、sh -c 等约 130 种包装器识破。</p></div></div>
+<div class="x-pick-p"><div class="x-vd no"><span class="x-vd-b">已拦截 · 在你的 shell 之前拦下</span><b>网站：pastebin.com</b><p>内层主机同样检查。</p></div></div>
+<div class="x-pick-p"><div class="x-vd ok"><span class="x-vd-b">运行</span><b>没有规则命中</b><p>项目目录没问题。只有无法挽回的损失才会被拦。</p></div></div>
+<div class="x-pick-p"><div class="x-vd ok"><span class="x-vd-b">运行</span><b>没有规则命中</b><p>在你选择规则之前，什么都不拦。</p></div></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">Checked <em>before it runs.</em></h2></div></div>
-    <ol class="p-steps"><li><span>01</span><b>The agent asks for a call</b><p>Shell, file, fetch or tool server.</p></li><li><span>02</span><b>Protect reads what it does</b><p>Through sudo, sh -c, xargs and 130 other wrappers.</p></li><li><span>03</span><b>Allowed or blocked</b><p>A blocked call never reaches the shell.</p></li></ol>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">先检查，<em>后运行。</em></h2></div></div>
+    <ol class="p-steps"><li><span>01</span><b>智能体发起一次调用</b><p>Shell、文件、抓取或工具服务器。</p></li><li><span>02</span><b>Protect 看懂这次调用要做什么</b><p>即使裹着 sudo、sh -c、xargs 等 130 种包装器也能识破。</p></li><li><span>03</span><b>放行或拦截</b><p>被拦的调用永远到不了 shell。</p></li></ol>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">How tool-call rules <em>compare.</em></h2></div></div>
-    <div class="tablewrap vs-wrap"><table class="vs"><thead><tr><th></th><th class="me">Context Mode</th><th>Built-in permissions</th><th>General LLM gateways</th></tr></thead><tbody><tr><th>Decides by</th><td class="me">What a call does, through sudo, sh -c and 130 wrappers</td><td>Rules per client</td><td>Tool name and arguments</td></tr><tr><th>Covers</th><td class="me">Claude Code and Codex, on every machine on the account</td><td>One client, one machine</td><td>Apps you route through it</td></tr><tr><th>Org policy agents cannot loosen</th><td class="me">Yes, on Standard</td><td>No</td><td>Varies</td></tr><tr><th>Set up</th><td class="me">One command</td><td>Per client</td><td>Your own infrastructure</td></tr></tbody></table></div>
-    <p class="p-src">Read 2026-09-29 and 2026-09-30. <a href="/docs-cn/context-mode/docs/landscape">Method and sources →</a></p>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">工具调用规则，<em>各家对比。</em></h2></div></div>
+    <div class="tablewrap vs-wrap"><table class="vs"><thead><tr><th></th><th class="me">Context Mode</th><th>客户端内置权限</th><th>通用 LLM 网关</th></tr></thead><tbody><tr><th>判定依据</th><td class="me">调用的实际行为，即使裹着 sudo、sh -c 等 130 种包装器</td><td>按客户端逐个配置规则</td><td>工具名称与参数</td></tr><tr><th>覆盖范围</th><td class="me">Claude Code 与 Codex，覆盖账号下每台机器</td><td>一个客户端，一台机器</td><td>经由它转发的应用</td></tr><tr><th>智能体无法放松的组织策略</th><td class="me">支持，Standard 套餐</td><td>不支持</td><td>视产品而定</td></tr><tr><th>配置方式</th><td class="me">一条命令</td><td>逐个客户端配置</td><td>自建基础设施</td></tr></tbody></table></div>
+    <p class="p-src">数据读取于 2026-09-29 与 2026-09-30。<a href="/docs-cn/context-mode/docs/landscape">方法与来源 →</a></p>
   </div>
 </section>
 <section class="chapter p-sec">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Features</span><h2 class="h2">Start in a minute.</h2></div></div>
-    <div class="p-grid c3"><div><b>Core protections</b><p>Stop losses you can't undo, like wiping your home folder.</p></div><div><b>Secrets</b><p>Keep .env files away from the model.</p></div><div><b>Sites</b><p>Allow or block hosts, nested URLs included.</p></div><div><b>Monitor first</b><p>Record matches before you block them.</p></div><div><b>Presets</b><p>Three presets and four extra packs.</p></div><div><b>Keep your sandbox</b><p>Protect reads the call, not the program. Use both.</p></div></div>
-    <p class="p-src">Protect is in every plan and is off until you turn it on. Nothing is blocked until you pick a preset or add rules. Balanced and Locked down include Core protections. We verified that Protect blocks calls in Claude Code and Codex. In Pi, it only records them.</p>
+    <div class="x-split"><div><span class="x-eyebrow">特性</span><h2 class="h2">一分钟上手。</h2></div></div>
+    <div class="p-grid c3"><div><b>核心保护</b><p>拦下无法挽回的损失，比如清空你的家目录。</p></div><div><b>密钥</b><p>让 .env 文件不进模型视野。</p></div><div><b>网站</b><p>放行或封禁主机，嵌套 URL 也在检查之列。</p></div><div><b>先监视</b><p>先记录命中，再决定拦截。</p></div><div><b>预设</b><p>三套预设，外加四个补充包。</p></div><div><b>沙箱照用</b><p>Protect 读的是调用本身，不管用的是什么程序。两者可以并存。</p></div></div>
+    <p class="p-src">Protect 包含在所有套餐中，默认关闭，由你开启。在你选择预设或添加规则之前，什么都不拦。Balanced 与 Locked down 两套预设包含核心保护。我们已验证 Protect 能在 Claude Code 与 Codex 中拦截调用；在 Pi 中仅作记录。</p>
   </div>
 </section>
 
 <section class="chapter p-sec">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Standard</span><h2 class="h2">One policy <em>for the whole org.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">Standard</span><h2 class="h2">整个组织，<em>一套策略。</em></h2></div></div>
     <div class="bento">
-      <div class="bn bn-w"><b>An agent cannot loosen it</b><p>On Standard, the team sets the rules once. Every member's Claude Code and Codex follow them, on every machine.</p>
-        <div class="bn-rules"><span><i>Read environment files</i><em>Block · locked</em></span><span><i>Push to protected branches</i><em>Block · locked</em></span><span><i>Change cloud resources</i><em>Monitor</em></span></div></div>
-      <div class="bn"><b>One log</b><p>What agents tried and which rule answered. Export as CSV or JSON Lines.</p></div>
-      <div class="bn"><b>Your deployment</b><p>Our cloud, a dedicated instance, or your own Cloudflare account.</p></div>
+      <div class="bn bn-w"><b>智能体无法放松它</b><p>在 Standard 套餐，团队一次设定规则。每位成员的 Claude Code 与 Codex 都遵循这套规则，在任何机器上都一样。</p>
+        <div class="bn-rules"><span><i>读取环境变量文件</i><em>拦截 · 锁定</em></span><span><i>推送到受保护分支</i><em>拦截 · 锁定</em></span><span><i>更改云资源</i><em>监视</em></span></div></div>
+      <div class="bn"><b>一份日志</b><p>智能体尝试过什么，哪条规则作出了裁决。可导出为 CSV 或 JSON Lines。</p></div>
+      <div class="bn"><b>你的部署方式</b><p>我们的云、专属实例，或你自己的 Cloudflare 账号。</p></div>
     </div>
-    <div class="p-cta"><a href="mailto:sales@context-mode.com" class="btn btn-primary">Talk to us</a><a href="/docs-cn/context-mode/pricing" class="btn btn-ghost">See plans</a></div>
+    <div class="p-cta"><a href="mailto:sales@context-mode.com" class="btn btn-primary">联系我们</a><a href="/docs-cn/context-mode/pricing" class="btn btn-ghost">查看套餐</a></div>
   </div>
 </section>
 
-<div class="wrap"><p class="p-src p-uc">Use cases: <a href="/docs-cn/context-mode/use-cases/block-env-secrets">Block .env and secrets</a> · <a href="/docs-cn/context-mode/use-cases/protect-main-branch">Protect main</a> · <a href="/docs-cn/context-mode/use-cases/block-destructive-commands">Block destructive commands</a></p></div>
+<div class="wrap"><p class="p-src p-uc">用例：<a href="/docs-cn/context-mode/use-cases/block-env-secrets">拦截 .env 与密钥</a> · <a href="/docs-cn/context-mode/use-cases/protect-main-branch">保护 main 分支</a> · <a href="/docs-cn/context-mode/use-cases/block-destructive-commands">拦截破坏性命令</a></p></div>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Write the rules <em>once.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="product-end">Get started free →</a><a href="/docs-cn/context-mode/docs/protect" class="sec">Read the docs →</a></div>
+      <h2>规则<em>只写一次。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 一条命令接好你的智能体。10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="product-end">免费开始 →</a><a href="/docs-cn/context-mode/docs/protect" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>

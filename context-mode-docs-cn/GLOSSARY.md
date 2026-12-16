@@ -193,6 +193,34 @@
 | Test logs, issue triage, docs research | 测试日志、issue 分诊、文档调研 |
 | Runs in your agent, on your machine | 跑在你的智能体里、你的机器上 |
 
-## 五、待定与终检补充
+## 五、页面标题定稿（与导航/页脚一致，正文标题必须对齐）
+
+| 英文 | 中文 |
+|---|---|
+| How saving works | 节省原理 |
+| Landscape | 生态格局 |
+| Benchmarks | 基准测试 |
+| Quick start | 快速开始 |
+| Session resume | 会话续接 |
+| Active Context | 活动上下文 |
+| Context Saving | 上下文节省 |
+| Code Mode | 代码模式 |
+| Protect | 保护 |
+| Instructions | 指令 |
+| Recall | 召回 |
+| Memory | 记忆 |
+| Skills | 技能 |
+| Search | 搜索 |
+
+## 六、高频技术词补充（终检一致性问题）
+
+| 英文 | 中文 |
+|---|---|
+| system prompt | 系统提示词 |
+| tool server | 工具服务器 |
+| schema | schema（保留，中文技术文档惯用原词） |
+| pre-registration | 预登记 |
+
+## 七、待定与终检补充
 
 （终检发现分歧时回写此处）

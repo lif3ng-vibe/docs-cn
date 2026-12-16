@@ -1,33 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Context Saving: cut coding agent token costs — Context Mode</title>
-<meta name="description" content="Context Saving folds test, build and log output before the model reads it. Errors stay in full: the model reads the failing test, not the passing ones.">
+<title>上下文节省：削减编码智能体的 token 开销 — Context Mode</title>
+<meta name="description" content="上下文节省会在模型读取之前折叠测试、构建与日志输出。报错完整保留：模型读到的是失败的那条测试，而不是通过的那些。">
 <link rel="canonical" href="https://contextmode.ai/context-saving">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/context-saving.md" title="Context Saving: cut coding agent token costs — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Context Saving: cut coding agent token costs — Context Mode">
-<meta property="og:description" content="Context Saving folds test, build and log output before the model reads it. Errors stay in full: the model reads the failing test, not the passing ones.">
+<meta property="og:title" content="上下文节省：削减编码智能体的 token 开销 — Context Mode">
+<meta property="og:description" content="上下文节省会在模型读取之前折叠测试、构建与日志输出。报错完整保留：模型读到的是失败的那条测试，而不是通过的那些。">
 <meta property="og:url" content="https://contextmode.ai/context-saving">
 <meta property="og:image" content="https://contextmode.ai/og/pages/context-saving.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/context-saving.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Context Saving: Pay for the failing test, not the 599 that passed.">
-<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="上下文节省：只为失败的测试付费，而不是通过的 599 条。">
+<meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Context Saving: cut coding agent token costs — Context Mode">
-<meta name="twitter:description" content="Context Saving folds test, build and log output before the model reads it. Errors stay in full: the model reads the failing test, not the passing ones.">
+<meta name="twitter:title" content="上下文节省：削减编码智能体的 token 开销 — Context Mode">
+<meta name="twitter:description" content="上下文节省会在模型读取之前折叠测试、构建与日志输出。报错完整保留：模型读到的是失败的那条测试，而不是通过的那些。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/context-saving.png">
-<meta name="twitter:image:alt" content="Context Saving: Pay for the failing test, not the 599 that passed.">
+<meta name="twitter:image:alt" content="上下文节省：只为失败的测试付费，而不是通过的 599 条。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -211,58 +211,58 @@
 <main><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Context Saving</p>
-      <h1 class="h2 p-h1">Pay for the failing test, <em>not the 599 that passed.</em></h1>
-      <p class="hero-sub answer">Context Saving folds long tool output before the model reads it. Errors stay in full. The rest is archived, one lookup away.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="product-hero">Get started free</a><a href="/docs-cn/context-mode/docs/how-saving-works" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">上下文节省</p>
+      <h1 class="h2 p-h1">只为失败的测试付费，<em>而不是通过的 599 条。</em></h1>
+      <p class="hero-sub answer">上下文节省会在模型读取之前折叠冗长的工具输出。报错完整保留。其余内容进归档，随时可以查回。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="product-hero">免费开始</a><a href="/docs-cn/context-mode/docs/how-saving-works" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk9" id="pk9-0" checked aria-label="Test-Driven Debugging"><input class="x-tab-in" type="radio" name="pk9" id="pk9-1" aria-label="Large Tool-Output Handling"><input class="x-tab-in" type="radio" name="pk9" id="pk9-2" aria-label="A red test in Ruby"><div class="x-pick-h"><span>Try it</span><div class="x-pick-opts grid" style="--n:3"><label for="pk9-0">Test-Driven Debugging</label><label for="pk9-1">Large Tool-Output Handling</label><label for="pk9-2">A red test in Ruby</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">Your agent runs 600 tests. 1 fails.</p><div class="x-sz"><div><span>Printed</span><i style="--w:100%"></i><b>17.0 KB</b></div><div><span>Sent to the model</span><i class="o" style="--w:7.1%"></i><b>1.2 KB</b></div></div><div class="x-ka"><div><p>Sent to the model</p><ul><li>The failing test and its error</li><li>The summary line</li><li>One line for the 599 that passed</li></ul></div><div class="arc"><p>Kept in your archive</p><ul><li>All 600 results, word for word</li></ul></div></div></div>
-<div class="x-pick-p"><p class="x-lead">Your agent reads an API response with 800 orders.</p><div class="x-sz"><div><span>Printed</span><i style="--w:100%"></i><b>800 orders</b></div><div><span>Sent to the model</span><i class="o" style="--w:0.5%"></i><b>4 orders</b></div></div><div class="x-ka"><div><p>Sent to the model</p><ul><li>Every field name</li><li>The first 3 orders and the last</li><li>A line that counts the rest</li></ul></div><div class="arc"><p>Kept in your archive</p><ul><li>The other 796 orders</li></ul></div></div></div>
-<div class="x-pick-p"><p class="x-lead">A Ruby project with a long test run and one red test. The agent finds the bug and makes the whole run pass.</p><div class="x-sz"><div><span>Direct</span><i style="--w:100%"></i><b>100%</b></div><div><span>Context Mode</span><i class="o" style="--w:67.8%"></i><b>32.2% lower</b></div></div><a class="x-res" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus"><span>Fix a red test in a Ruby project · Claude Code, Claude Opus 5.5</span><em>32.2% lower</em><small>2 paired runs, 2026-12-13</small></a></div>
+    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk9" id="pk9-0" checked aria-label="测试驱动调试"><input class="x-tab-in" type="radio" name="pk9" id="pk9-1" aria-label="大型工具输出处理"><input class="x-tab-in" type="radio" name="pk9" id="pk9-2" aria-label="Ruby 项目里的失败测试"><div class="x-pick-h"><span>试一试</span><div class="x-pick-opts grid" style="--n:3"><label for="pk9-0">测试驱动调试</label><label for="pk9-1">大型工具输出处理</label><label for="pk9-2">Ruby 项目里的失败测试</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">你的智能体运行 600 条测试，1 条失败。</p><div class="x-sz"><div><span>打印输出</span><i style="--w:100%"></i><b>17.0 KB</b></div><div><span>发送给模型</span><i class="o" style="--w:7.1%"></i><b>1.2 KB</b></div></div><div class="x-ka"><div><p>发送给模型</p><ul><li>失败的那条测试及其报错</li><li>汇总行</li><li>一行带过通过的 599 条</li></ul></div><div class="arc"><p>保存在你的归档中</p><ul><li>全部 600 条结果，一字不差</li></ul></div></div></div>
+<div class="x-pick-p"><p class="x-lead">你的智能体读取一份带 800 笔订单的 API 响应。</p><div class="x-sz"><div><span>打印输出</span><i style="--w:100%"></i><b>800 笔订单</b></div><div><span>发送给模型</span><i class="o" style="--w:0.5%"></i><b>4 笔订单</b></div></div><div class="x-ka"><div><p>发送给模型</p><ul><li>全部字段名</li><li>前 3 笔订单和最后一笔</li><li>一行说明其余订单的数量</li></ul></div><div class="arc"><p>保存在你的归档中</p><ul><li>其余的 796 笔订单</li></ul></div></div></div>
+<div class="x-pick-p"><p class="x-lead">一个 Ruby 项目，测试跑得很长，其中一条失败。智能体找出 bug，让整轮测试全部通过。</p><div class="x-sz"><div><span>直连</span><i style="--w:100%"></i><b>100%</b></div><div><span>Context Mode</span><i class="o" style="--w:67.8%"></i><b>低 32.2%</b></div></div><a class="x-res" href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus"><span>修复 Ruby 项目里的一条失败测试 · Claude Code，Claude Opus 5.5</span><em>低 32.2%</em><small>2 次配对运行，2026-12-13</small></a></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">17 KB printed. <em>1.2 KB read.</em></h2></div></div>
-    <ol class="p-steps"><li><span>01</span><b>Your agent runs a command</b><p>Tests, builds, logs, big JSON.</p></li><li><span>02</span><b>Context Mode folds the output</b><p>Errors and summaries stay as printed.</p></li><li><span>03</span><b>The model reads less</b><p>And can read the full output back by id.</p></li></ol>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">打印 17 KB。<em>只读 1.2 KB。</em></h2></div></div>
+    <ol class="p-steps"><li><span>01</span><b>你的智能体运行一条命令</b><p>测试、构建、日志、大段 JSON。</p></li><li><span>02</span><b>Context Mode 折叠输出</b><p>报错与汇总会原样保留。</p></li><li><span>03</span><b>模型读得更少</b><p>还能按 id 把完整输出读回来。</p></li></ol>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">The same task, run twice. <em>Cost per task.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">同一个任务，跑两遍。<em>看单个任务的开销。</em></h2></div></div>
     <div class="cb">
-      <div class="cb-row"><p class="cb-l">Fix a red test in a Ruby project</p>
-        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>Direct</span></div><div class="cb-b c"><i style="--w:67.8%"></i><span>Context Mode</span></div></div>
-        <p class="cb-d"><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus">32.2% lower</a></p></div>
-      <div class="cb-row"><p class="cb-l">Questions about a week of server logs</p>
-        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>Direct</span></div><div class="cb-b c"><i style="--w:78.1%"></i><span>Context Mode</span></div></div>
-        <p class="cb-d"><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">21.9% lower</a></p></div>
-      <div class="cb-row"><p class="cb-l">Fix five failing areas of one repo</p>
-        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>Direct</span></div><div class="cb-b c"><i style="--w:89.7%"></i><span>Context Mode</span></div></div>
-        <p class="cb-d"><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">10.3% lower</a></p></div>
+      <div class="cb-row"><p class="cb-l">修复 Ruby 项目里的一条失败测试</p>
+        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>直连</span></div><div class="cb-b c"><i style="--w:67.8%"></i><span>Context Mode</span></div></div>
+        <p class="cb-d"><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus">低 32.2%</a></p></div>
+      <div class="cb-row"><p class="cb-l">就一周的服务器日志提问</p>
+        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>直连</span></div><div class="cb-b c"><i style="--w:78.1%"></i><span>Context Mode</span></div></div>
+        <p class="cb-d"><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">低 21.9%</a></p></div>
+      <div class="cb-row"><p class="cb-l">修复同一个仓库里五处失败</p>
+        <div class="cb-bars"><div class="cb-b d"><i style="--w:100%"></i><span>直连</span></div><div class="cb-b c"><i style="--w:89.7%"></i><span>Context Mode</span></div></div>
+        <p class="cb-d"><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">低 10.3%</a></p></div>
     </div>
-    <p class="p-src">Paired runs of Claude Code at API list price, on 2026-12-12 to 2026-12-14: Claude Opus 5.5, 2 paired runs for the Ruby test; Claude Haiku 5.5, cheaper in 8 of 9 paired runs and cheaper in 8 of 9 paired runs for the others. Each figure links its pairs. <a href="/docs-cn/context-mode/benchmarks/platforms">What each task is →</a></p>
+    <p class="p-src">Claude Code 按 API 标价进行的配对运行，时间为 2026-12-12 至 2026-12-14：Ruby 测试用 Claude Opus 5.5，2 次配对运行；其余任务用 Claude Haiku 5.5，9 次配对运行中 8 次更便宜。每个数字都链接到对应的配对运行。<a href="/docs-cn/context-mode/benchmarks/platforms">每个任务是什么 →</a></p>
   </div>
 </section>
 <section class="chapter p-sec">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Features</span><h2 class="h2">Folded the first time the model sees it.</h2></div></div>
-    <div class="p-grid c2"><div><b>15 test runners</b><p>Failures stay, passing tests become one line.</p></div><div><b>JSON</b><p>Every key stays. Long arrays keep 3 items and the last.</p></div><div><b>Builds and logs</b><p>Your stack frames stay; library frames fold.</p></div><div><b>Cache-safe</b><p>A result changes once, so later requests reuse the cache.</p></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">特性</span><h2 class="h2">模型第一次看到时，就已经折叠好了。</h2></div></div>
+    <div class="p-grid c2"><div><b>15 种测试运行器</b><p>失败保持原样，通过的测试压缩成一行。</p></div><div><b>JSON</b><p>每个键都保留。长数组保留前 3 项和最后一项。</p></div><div><b>构建与日志</b><p>你自己的调用栈帧保留，依赖库的栈帧折叠。</p></div><div><b>缓存友好</b><p>结果只变动一次，后续请求就能复用缓存。</p></div></div>
   </div>
 </section>
 
-<div class="wrap"><p class="p-src p-uc">Use cases: <a href="/docs-cn/context-mode/use-cases/failing-test-output">Failing test output</a> · <a href="/docs-cn/context-mode/use-cases/prompt-cache">Keep the prompt cache warm</a></p></div>
+<div class="wrap"><p class="p-src p-uc">用例：<a href="/docs-cn/context-mode/use-cases/failing-test-output">失败的测试输出</a> · <a href="/docs-cn/context-mode/use-cases/prompt-cache">让提示词缓存保持温热</a></p></div>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Try it on your <em>next test run.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="product-end">Get started free →</a><a href="/docs-cn/context-mode/docs/how-saving-works" class="sec">Read the docs →</a></div>
+      <h2>就在你的<em>下一轮测试</em>中试试。</h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 一条命令接好你的智能体。10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="product-end">免费开始 →</a><a href="/docs-cn/context-mode/docs/how-saving-works" class="sec">阅读文档 →</a></div>
     </div></div>
   </div>
 </section>

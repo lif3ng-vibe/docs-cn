@@ -1,33 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="content">
-<title>Context Mode docs: what it is and how it works</title>
-<meta name="description" content="Context Mode is a gateway between your coding agent, such as Claude Code, Codex, OpenCode or Pi, and the model. It folds tool output and keeps memory.">
+<title>Context Mode 文档：它是什么，如何工作</title>
+<meta name="description" content="Context Mode 是位于你的编码智能体（如 Claude Code、Codex、OpenCode 或 Pi）与模型之间的网关，折叠工具输出并保留记忆。">
 <link rel="canonical" href="https://contextmode.ai/docs">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/docs.md" title="Context Mode docs: what it is and how it works (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Context Mode docs: what it is and how it works">
-<meta property="og:description" content="Context Mode is a gateway between your coding agent, such as Claude Code, Codex, OpenCode or Pi, and the model. It folds tool output and keeps memory.">
+<meta property="og:title" content="Context Mode 文档：它是什么，如何工作">
+<meta property="og:description" content="Context Mode 是位于你的编码智能体（如 Claude Code、Codex、OpenCode 或 Pi）与模型之间的网关，折叠工具输出并保留记忆。">
 <meta property="og:url" content="https://contextmode.ai/docs">
 <meta property="og:image" content="https://contextmode.ai/og/pages/docs.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/docs.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Docs: What is Context Mode?">
-<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="文档：Context Mode 是什么？">
+<meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Context Mode docs: what it is and how it works">
-<meta name="twitter:description" content="Context Mode is a gateway between your coding agent, such as Claude Code, Codex, OpenCode or Pi, and the model. It folds tool output and keeps memory.">
+<meta name="twitter:title" content="Context Mode 文档：它是什么，如何工作">
+<meta name="twitter:description" content="Context Mode 是位于你的编码智能体（如 Claude Code、Codex、OpenCode 或 Pi）与模型之间的网关，折叠工具输出并保留记忆。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/docs.png">
-<meta name="twitter:image:alt" content="Docs: What is Context Mode?">
+<meta name="twitter:image:alt" content="文档：Context Mode 是什么？">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"TechArticle","@id":"https://contextmode.ai/docs#article","headline":"Context Mode docs: what it is and how it works","description":"Context Mode is a gateway between your coding agent, such as Claude Code, Codex, OpenCode or Pi, and the model. It folds tool output and keeps memory.","url":"https://contextmode.ai/docs","mainEntityOfPage":"https://contextmode.ai/docs","inLanguage":"en","image":"https://contextmode.ai/og/pages/docs.png","author":{"@id":"https://contextmode.ai/#organization"},"publisher":{"@id":"https://contextmode.ai/#organization"},"isPartOf":{"@id":"https://contextmode.ai/#website"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/docs#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://contextmode.ai/docs"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,103 +208,103 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs" aria-current="page">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav><article class="doc"><details class="doc-mnav"><summary>What it is</summary><nav class="doc-side" aria-label="Docs"><p class="section-num doc-group">Get started</p><a href="/docs-cn/context-mode/docs" aria-current="page">What it is</a><a href="/docs-cn/context-mode/docs/quick-start">Quick start</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">Headless CI</a><p class="section-num doc-group">Save tokens</p><a href="/docs-cn/context-mode/docs/how-saving-works">How saving works</a><a href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Code Mode</a><a href="/docs-cn/context-mode/docs/prompt-caching">Prompt caching</a><a href="/docs-cn/context-mode/docs/active-context">Active Context</a><p class="section-num doc-group">Remember</p><a href="/docs-cn/context-mode/docs/recall">Recall</a><a href="/docs-cn/context-mode/docs/memory">Memory</a><a href="/docs-cn/context-mode/docs/search">Search</a><a href="/docs-cn/context-mode/docs/session-resume">Session resume</a><a href="/docs-cn/context-mode/docs/skills">Skills</a><p class="section-num doc-group">Control</p><a href="/docs-cn/context-mode/docs/protect">Protect</a><a href="/docs-cn/context-mode/docs/instructions">Instructions</a><p class="section-num doc-group">Account</p><a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a><p class="section-num doc-group">Reference</p><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/landscape">Landscape</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">Overview</a><a href="/docs-cn/context-mode/docs/engine">Why the Engine</a><a href="/docs-cn/context-mode/docs/engine/install">Install</a><a href="/docs-cn/context-mode/docs/engine/first-session">First session</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">How it works</a><a href="/docs-cn/context-mode/docs/engine/sandbox">Sandbox</a><a href="/docs-cn/context-mode/docs/engine/search">Search and index</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">Long sessions</a><a href="/docs-cn/context-mode/docs/engine/security">Security</a><a href="/docs-cn/context-mode/docs/engine/privacy">Privacy</a><a href="/docs-cn/context-mode/docs/engine/agents">Agents</a><a href="/docs-cn/context-mode/docs/engine/tools">The nine tools</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">Benchmarks</a><a href="/docs-cn/context-mode/docs/engine/gateway">Gateway</a><a href="/docs-cn/context-mode/docs/engine/for-agents">Brief for agents</a></nav></details><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><span aria-current="page">Docs</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs.md">View as Markdown</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>What is Context Mode?</h1>
-<p class="lede answer">Context Mode is a gateway between your coding agent, such as Claude Code, Codex, OpenCode or Pi, and the model API. It folds tool output the first time the model sees it, checks tool calls against your rules, and shows what every request cost.</p>
+<main class="wrap doc-grid doc-toc-grid"><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">上手</p><a href="/docs-cn/context-mode/docs" aria-current="page">它是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">总览</a><a href="/docs-cn/context-mode/docs/engine">为什么选 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">给智能体的简报</a></nav><article class="doc"><details class="doc-mnav"><summary>它是什么</summary><nav class="doc-side" aria-label="文档"><p class="section-num doc-group">上手</p><a href="/docs-cn/context-mode/docs" aria-current="page">它是什么</a><a href="/docs-cn/context-mode/docs/quick-start">快速开始</a><a href="/docs-cn/context-mode/docs/cli">CLI</a><a href="/docs-cn/context-mode/docs/ci">无头 CI</a><p class="section-num doc-group">节省 token</p><a href="/docs-cn/context-mode/docs/how-saving-works">节省原理</a><a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">代码模式</a><a href="/docs-cn/context-mode/docs/prompt-caching">提示词缓存</a><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a><p class="section-num doc-group">记忆</p><a href="/docs-cn/context-mode/docs/recall">召回</a><a href="/docs-cn/context-mode/docs/memory">记忆</a><a href="/docs-cn/context-mode/docs/search">搜索</a><a href="/docs-cn/context-mode/docs/session-resume">会话续接</a><a href="/docs-cn/context-mode/docs/skills">技能</a><p class="section-num doc-group">控制</p><a href="/docs-cn/context-mode/docs/protect">保护</a><a href="/docs-cn/context-mode/docs/instructions">指令</a><p class="section-num doc-group">账户</p><a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a><p class="section-num doc-group">参考</p><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/landscape">生态格局</a><p class="section-num doc-group">Context Mode Engine</p><a href="/docs-cn/context-mode/engine">总览</a><a href="/docs-cn/context-mode/docs/engine">为什么选 Engine</a><a href="/docs-cn/context-mode/docs/engine/install">安装</a><a href="/docs-cn/context-mode/docs/engine/first-session">第一次会话</a><a href="/docs-cn/context-mode/docs/engine/how-it-works">工作原理</a><a href="/docs-cn/context-mode/docs/engine/sandbox">沙箱</a><a href="/docs-cn/context-mode/docs/engine/search">搜索与索引</a><a href="/docs-cn/context-mode/docs/engine/long-sessions">长会话</a><a href="/docs-cn/context-mode/docs/engine/security">安全</a><a href="/docs-cn/context-mode/docs/engine/privacy">隐私</a><a href="/docs-cn/context-mode/docs/engine/agents">智能体</a><a href="/docs-cn/context-mode/docs/engine/tools">九个工具</a><a href="/docs-cn/context-mode/docs/engine/doctor">Doctor</a><a href="/docs-cn/context-mode/docs/engine/benchmarks">基准测试</a><a href="/docs-cn/context-mode/docs/engine/gateway">网关</a><a href="/docs-cn/context-mode/docs/engine/for-agents">给智能体的简报</a></nav></details><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><span aria-current="page">文档</span></li></ol></nav><div class="doc-tools"><a href="/docs-cn/context-mode/docs.md">以 Markdown 查看</a><a href="/docs-cn/context-mode/llms.txt">llms.txt</a></div><h1>Context Mode 是什么？</h1>
+<p class="lede answer">Context Mode 是一个网关，架在你的编码智能体（如 Claude Code、Codex、OpenCode 或 Pi）与模型 API 之间。工具输出在模型首次读取时就被折叠，工具调用会对照你的规则加以检查，每一次请求的花费也一目了然。</p>
 
-<section class="key-facts" aria-labelledby="key-facts">
-<h2 id="key-facts" class="facts-h">Key facts</h2>
+<section class="key-facts" aria-labelledby="关键事实">
+<h2 id="关键事实" class="facts-h">关键事实</h2>
 <dl class="specs facts">
-  <div><dt class="k">What it is</dt><dd class="v">A hosted gateway on the request path of your coding agent, set with one base URL per agent. The main one of two products: Context Mode and the free Context Mode Engine.</dd></div>
-  <div><dt class="k">Who it is for</dt><dd class="v">Developers and teams who run coding agents such as Claude Code, Codex, OpenCode or Pi and want lower cost, one memory across their apps and one tool-call policy (enforced on Claude Code and Codex).</dd></div>
-  <div><dt class="k">Clients</dt><dd class="v">Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. Anthropic and OpenAI models, paid by your own Claude or OpenAI account.</dd></div>
-  <div><dt class="k">Measured result</dt><dd class="v">Paired runs of Claude Code on 2026-12-12 to 2026-12-14: the tasks that cost less through Context Mode in every pair, each with its pairs. <a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks and evidence</a>.</dd></div>
-  <div><dt class="k">Limits</dt><dd class="v">Runs on Cloudflare, with no on-premises build. SSO is by contract only. Codex cost is measured per request; no Codex A/B yet. Its own tools, memory and skills add tokens, and the benchmarks count them. Protect blocks calls in Claude Code and Codex; in Pi it only records them. OpenCode and Pi need your own API key; a Claude subscription does not go through them.</dd></div>
+  <div><dt class="k">它是什么</dt><dd class="v">一个托管网关，架设在编码智能体的请求路径上，每个智能体只需设置一个 base URL。它是两款产品中的主力：Context Mode 与免费的 Context Mode Engine。</dd></div>
+  <div><dt class="k">适合谁</dt><dd class="v">运行 Claude Code、Codex、OpenCode 或 Pi 等编码智能体，并希望成本更低、各应用共享一份记忆、工具调用遵循同一套策略（在 Claude Code 与 Codex 上强制执行）的开发者与团队。</dd></div>
+  <div><dt class="k">支持的客户端</dt><dd class="v">Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 与 Pi。模型来自 Anthropic 与 OpenAI，由你自己的 Claude 或 OpenAI 账号付费。</dd></div>
+  <div><dt class="k">实测结果</dt><dd class="v">2026-12-12 至 2026-12-14 的 Claude Code 配对运行：每一对里经 Context Mode 都更省的任务，各附其配对数据。<a href="/docs-cn/context-mode/docs/benchmarks">基准测试与实证</a>。</dd></div>
+  <div><dt class="k">边界</dt><dd class="v">运行在 Cloudflare 上，无本地部署版本。SSO 仅按合约提供。Codex 的开销按请求计量，尚无 Codex A/B 数据。网关自带的工具、记忆与技能会增加 token，基准测试已把两边都计入。Protect 在 Claude Code 与 Codex 中拦截调用；在 Pi 中只做记录。OpenCode 与 Pi 需要你自己的 API 密钥；Claude 订阅不经由它们计费。</dd></div>
 </dl>
 </section>
 
 
 <div class="specs">
-  <div><span class="k">01 your agent</span><span class="v">Your app, such as Claude Code, Codex, OpenCode or Pi, with its base URL set to <strong>gateway.context-mode.com</strong>.</span></div>
-  <div><span class="k">02 gateway</span><span class="v">Folds tool output, trims tool schemas, adds memory and skills, checks Protect rules, records tokens and cost.</span></div>
-  <div><span class="k">03 model API</span><span class="v">Anthropic or OpenAI, called with <strong>your own credential</strong>. Your provider bills you as before.</span></div>
-  <div><span class="k">04 console</span><span class="v"><strong>console.contextmode.ai</strong> shows each request's tokens, cost and saving.</span></div>
+  <div><span class="k">01 你的智能体</span><span class="v">你的应用，如 Claude Code、Codex、OpenCode 或 Pi，把它的 base URL 指向 <strong>gateway.context-mode.com</strong>。</span></div>
+  <div><span class="k">02 网关</span><span class="v">折叠工具输出，精简工具 schema，附加记忆与技能，检查保护规则，记录 token 与开销。</span></div>
+  <div><span class="k">03 模型 API</span><span class="v">Anthropic 或 OpenAI，用<strong>你自己的凭据</strong>调用。你的服务商照旧向你收费。</span></div>
+  <div><span class="k">04 控制台</span><span class="v"><strong>console.contextmode.ai</strong> 展示每个请求的 token、开销与节省。</span></div>
 </div>
 
-<h2 id="measured">What it saves</h2>
-<p>Our latest paired runs of Claude Code, direct and through Context Mode, on 2026-12-12 to 2026-12-14. These are the tasks where it cost less in at least 4 of every 5 pairs, and in total. The pairs are in the <a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">evidence</a>.</p>
+<h2 id="能节省什么">能节省什么</h2>
+<p>我们最近一次 Claude Code 配对运行，直连与经 Context Mode 各跑一遍，时间为 2026-12-12 至 2026-12-14。这里列出的是在每 5 对中至少 4 对、并且总计上更省的任务。各对数据见<a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13">实证</a>。</p>
 <div class="tablewrap"><table>
-  <thead><tr><th>Task</th><th>Model</th><th>Paired runs</th><th>Date</th><th>Through Context Mode</th></tr></thead>
+  <thead><tr><th>任务</th><th>模型</th><th>配对运行</th><th>日期</th><th>经 Context Mode</th></tr></thead>
   <tbody>
-    <tr><td>Look up a fact in a long web page</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/look-up-a-fact-in-a-long-web-page-haiku">79.3% lower cost</a></td></tr>
-    <tr><td>Facts from three spec pages</td><td>Claude Haiku 5.5</td><td class="mono">6</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-three-spec-pages-haiku">77.5% lower cost</a></td></tr>
-    <tr><td>Fix a red test in a Ruby project</td><td>Claude Opus 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus">32.2% lower cost</a></td></tr>
-    <tr><td>Facts from big public documents</td><td>Claude Haiku 5.5</td><td class="mono">15</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">22.7% lower cost</a></td></tr>
-    <tr><td>Questions about a week of server logs</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">21.9% lower cost</a></td></tr>
-    <tr><td>Questions about a payments export</td><td>Claude Haiku 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-payments-export-haiku">12.8% lower cost</a></td></tr>
-    <tr><td>Fix five failing areas of one repo</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">10.3% lower cost</a></td></tr>
-    <tr><td>Change a config file safely</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/change-a-config-file-safely-haiku">6.1% lower cost</a></td></tr>
+    <tr><td>在长网页里查一个事实</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/look-up-a-fact-in-a-long-web-page-haiku">成本低 79.3%</a></td></tr>
+    <tr><td>从三个规格页提取事实</td><td>Claude Haiku 5.5</td><td class="mono">6</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-three-spec-pages-haiku">成本低 77.5%</a></td></tr>
+    <tr><td>修复 Ruby 项目里一个失败的测试</td><td>Claude Opus 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-a-red-test-in-a-ruby-project-opus">成本低 32.2%</a></td></tr>
+    <tr><td>从大型公开文档提取事实</td><td>Claude Haiku 5.5</td><td class="mono">15</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/facts-from-big-public-documents-haiku">成本低 22.7%</a></td></tr>
+    <tr><td>回答关于一周服务器日志的问题</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-13 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-week-of-server-logs-haiku">成本低 21.9%</a></td></tr>
+    <tr><td>回答关于支付数据导出的问题</td><td>Claude Haiku 5.5</td><td class="mono">2</td><td class="mono">2026-12-13</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/questions-about-a-payments-export-haiku">成本低 12.8%</a></td></tr>
+    <tr><td>修复一个仓库里五处失败的地方</td><td>Claude Haiku 5.5</td><td class="mono">9</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/fix-five-failing-areas-of-one-repo-haiku">成本低 10.3%</a></td></tr>
+    <tr><td>安全地修改一个配置文件</td><td>Claude Haiku 5.5</td><td class="mono">10</td><td class="mono">2026-12-12 to 2026-12-14</td><td><a href="/docs-cn/context-mode/evidence/claude-code-2026-12-13/change-a-config-file-safely-haiku">成本低 6.1%</a></td></tr>
   </tbody>
 </table></div>
-<p>The gateway adds its own tools, and those cost tokens: the costs above count both sides. What each task is: <a href="/docs-cn/context-mode/benchmarks/platforms">Claude Code benchmarks</a>; the method is on <a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a>.</p>
+<p>网关会加上它自己的工具，这些要花 token：上面的成本两侧都算在内。每个任务的内容见 <a href="/docs-cn/context-mode/benchmarks/platforms">Claude Code 基准测试</a>；方法见<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>页。</p>
 
-<h2 id="features">The feature map</h2>
+<h2 id="功能图谱">功能图谱</h2>
 <div class="specs">
-  <div><span class="k"><a href="/docs-cn/context-mode/context-saving">Context Saving</a></span><span class="v">Test, build, install and log output folded the first time the model sees it. The full output is archived. <a href="/docs-cn/context-mode/docs/how-saving-works">Docs</a></span></div>
-  <div><span class="k"><a href="/docs-cn/context-mode/code-mode">Code Mode</a></span><span class="v">The agent writes a short script. The gateway runs it in a sandbox, or on your machine for local files, and only what it prints reaches the model. <a href="/docs-cn/context-mode/docs/how-saving-works#code-mode">Docs</a></span></div>
-  <div><span class="k"><a href="/docs-cn/context-mode/protect">Protect</a></span><span class="v">Off until you turn it on. Balanced and Locked down stop commands that wipe a disk or delete your home folder, and your rules decide which sites, commands and scripts the agent may reach. <a href="/docs-cn/context-mode/docs/protect">Docs</a></span></div>
-  <div><span class="k"><a href="/docs-cn/context-mode/recall">Recall</a></span><span class="v">A long coding agent session that never compacts: the model gets recent work and an index, and the agent fetches any older message or tool output from an archive, word for word except masked secrets and e-mail addresses. <a href="/docs-cn/context-mode/docs/recall">Docs</a></span></div>
-  <div><span class="k"><a href="/docs-cn/context-mode/memory">Memory</a></span><span class="v">Facts from your turns, kept with two clocks and added on the first request of a conversation, and after the client summarises the conversation. It adds tokens to that request. <a href="/docs-cn/context-mode/docs/memory">Docs</a></span></div>
-  <div><span class="k"><a href="/docs-cn/context-mode/skills">Skills</a></span><span class="v">Import skills from GitHub. The gateway adds the matching skill to the prompt. <a href="/docs-cn/context-mode/docs/skills">Docs</a></span></div>
-  <div><span class="k"><a href="/docs-cn/context-mode/search">Search</a></span><span class="v">Prompts, commands and archived output from every session. Archived output reads back byte for byte, except secrets and e-mail addresses, which are masked before storage. <a href="/docs-cn/context-mode/docs/search">Docs</a></span></div>
-  <div><span class="k"><a href="/docs-cn/context-mode/docs/active-context">Active Context</a></span><span class="v">How much history a thread keeps: 200K, 500K or 1M, set once in Settings. <a href="/docs-cn/context-mode/docs/active-context">Docs</a></span></div>
-  <div><span class="k"><a href="/docs-cn/context-mode/docs/instructions">Instructions</a></span><span class="v">Standing instructions you write once, for every connected app. <a href="/docs-cn/context-mode/docs/instructions">Docs</a></span></div>
-  <div><span class="k"><a href="/docs-cn/context-mode/session-resume">Session resume</a></span><span class="v">Open a Claude Code or Codex session on another machine, in either client. <a href="/docs-cn/context-mode/docs/session-resume">Docs</a></span></div>
-  <div><span class="k"><a href="https://console.contextmode.ai">Console</a></span><span class="v">Tokens, cost and saving per request, by session, project and agent.</span></div>
+  <div><span class="k"><a href="/docs-cn/context-mode/context-saving">上下文节省</a></span><span class="v">测试、构建、安装与日志输出，在模型首次读取时就被折叠。完整输出会归档留存。<a href="/docs-cn/context-mode/docs/how-saving-works">文档</a></span></div>
+  <div><span class="k"><a href="/docs-cn/context-mode/code-mode">代码模式</a></span><span class="v">由智能体写一段短脚本。网关在沙箱里运行它，本地文件则在你机器上运行，只有它打印的内容会到达模型。<a href="/docs-cn/context-mode/docs/how-saving-works#代码模式">文档</a></span></div>
+  <div><span class="k"><a href="/docs-cn/context-mode/protect">保护</a></span><span class="v">默认关闭，直到你打开。Balanced 与 Locked down 档会拦下清空磁盘或删除主目录的命令，哪些站点、命令与脚本允许智能体访问，由你的规则决定。<a href="/docs-cn/context-mode/docs/protect">文档</a></span></div>
+  <div><span class="k"><a href="/docs-cn/context-mode/recall">召回</a></span><span class="v">一条从不压缩的长编码智能体会话：模型拿到近期工作与一个索引，更早的消息或工具输出由智能体从归档逐字取回，只有被遮蔽的密钥与电子邮箱地址除外。<a href="/docs-cn/context-mode/docs/recall">文档</a></span></div>
+  <div><span class="k"><a href="/docs-cn/context-mode/memory">记忆</a></span><span class="v">来自你对话轮次的事实，以双时钟保管，在一条会话的首次请求时附加，也在客户端摘要会话之后附加。它会给那次请求增加 token。<a href="/docs-cn/context-mode/docs/memory">文档</a></span></div>
+  <div><span class="k"><a href="/docs-cn/context-mode/skills">技能</a></span><span class="v">从 GitHub 导入技能。网关把匹配的技能加进提示词。<a href="/docs-cn/context-mode/docs/skills">文档</a></span></div>
+  <div><span class="k"><a href="/docs-cn/context-mode/search">搜索</a></span><span class="v">每条会话的提示词、命令与归档输出。归档输出按字节原样读回，只有密钥与电子邮箱地址除外，它们在存储前就被遮蔽。<a href="/docs-cn/context-mode/docs/search">文档</a></span></div>
+  <div><span class="k"><a href="/docs-cn/context-mode/docs/active-context">活动上下文</a></span><span class="v">一条线程保留多少历史：200K、500K 或 1M，在 Settings 里设置一次即可。<a href="/docs-cn/context-mode/docs/active-context">文档</a></span></div>
+  <div><span class="k"><a href="/docs-cn/context-mode/docs/instructions">指令</a></span><span class="v">一次写定的常设指令，对所有已接入的应用生效。<a href="/docs-cn/context-mode/docs/instructions">文档</a></span></div>
+  <div><span class="k"><a href="/docs-cn/context-mode/session-resume">会话续接</a></span><span class="v">在另一台机器上、任一客户端里，打开一条 Claude Code 或 Codex 会话。<a href="/docs-cn/context-mode/docs/session-resume">文档</a></span></div>
+  <div><span class="k"><a href="https://console.contextmode.ai">控制台</a></span><span class="v">每个请求的 token、开销与节省，可按会话、项目与智能体查看。</span></div>
 </div>
 
-<h2 id="console">The console</h2>
-<p>The console at <a href="https://console.contextmode.ai">console.contextmode.ai</a> shows what the gateway did for your agents. Select a screen to open it full size.</p>
-<p class="note">These six screens show the author's own account over 30 days, Oct 3 to Nov 1, 2026. Read the numbers as one account's use, and read the <a href="/docs-cn/context-mode/docs/benchmarks">benchmarks</a> for measured results.</p>
+<h2 id="控制台">控制台</h2>
+<p>位于 <a href="https://console.contextmode.ai">console.contextmode.ai</a> 的控制台展示网关为你的智能体做了什么。点击任一截图可查看原图。</p>
+<p class="note">这六张截图来自作者自己的账号，覆盖 2026 年 10 月 3 日至 11 月 1 日共 30 天。请把这些数字当作一个账号的用量来看，实测结果请读<a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a>。</p>
 <div class="shot-grid">
-<figure><a href="/docs-cn/context-mode/console/overview-full.webp"><img src="/docs-cn/context-mode/console/overview.webp" width="1200" height="647" loading="lazy" decoding="async" alt="Console Overview page: money saved, AI spend, prompt-cache discount and cost per request for 30 days, with a bar chart of money per day."></a><figcaption>Overview shows the money saved, the AI spend and the prompt-cache discount for each day, with the cost per request.</figcaption></figure>
-<figure><a href="/docs-cn/context-mode/console/analytics-full.webp"><img src="/docs-cn/context-mode/console/analytics.webp" width="1200" height="667" loading="lazy" decoding="async" alt="Console Analytics page: saved dollars, tokens kept out and requests counted, with a chart of the saving over time split by cause."></a><figcaption>Analytics shows the saving over time, split by source: unused tools hidden, large outputs kept out, old results archived and context trimmed.</figcaption></figure>
-<figure><a href="/docs-cn/context-mode/console/spend-full.webp"><img src="/docs-cn/context-mode/console/spend.webp" width="1200" height="668" loading="lazy" decoding="async" alt="Console Spend page: AI spend, cost per request and cache hit rate, with a chart of spend per day by model."></a><figcaption>Spend shows the cost per day by model, the cost per request and the cache hit rate.</figcaption></figure>
-<figure><a href="/docs-cn/context-mode/console/skills-full.webp"><img src="/docs-cn/context-mode/console/skills.webp" width="1200" height="666" loading="lazy" decoding="async" alt="Console Skills page: import a skill from a GitHub repository, then a list of installed skills with an on and off switch for each."></a><figcaption>Skills keeps one list of skills on the gateway. Each skill has its own on and off switch, and every machine uses the same list.</figcaption></figure>
-<figure><a href="/docs-cn/context-mode/console/memory-full.webp"><img src="/docs-cn/context-mode/console/memory.webp" width="1200" height="666" loading="lazy" decoding="async" alt="Console Memory page: dollars saved by Recall, searches run, the share that found an answer, and a chart of the saving per day."></a><figcaption>Memory shows the money Recall saved, the searches run and how many found an answer. Facts carry from one session to the next.</figcaption></figure>
-<figure><a href="/docs-cn/context-mode/console/protect-full.webp"><img src="/docs-cn/context-mode/console/protect.webp" width="1200" height="667" loading="lazy" decoding="async" alt="Console Protect page with the new command rule editor open: program, subcommand, flags and environment values, with Block and Enforce selected."></a><figcaption>Protect checks each command before it runs. This editor builds a rule for a command such as terraform destroy.</figcaption></figure>
+<figure><a href="/docs-cn/context-mode/console/overview-full.webp"><img src="/docs-cn/context-mode/console/overview.webp" width="1200" height="647" loading="lazy" decoding="async" alt="控制台 Overview 页：30 天的节省金额、AI 开销、提示词缓存折扣与每个请求的成本，附每日金额柱状图。"></a><figcaption>Overview 展示每天节省的金额、AI 开销与提示词缓存折扣，以及每个请求的成本。</figcaption></figure>
+<figure><a href="/docs-cn/context-mode/console/analytics-full.webp"><img src="/docs-cn/context-mode/console/analytics.webp" width="1200" height="667" loading="lazy" decoding="async" alt="控制台 Analytics 页：节省的金额、挡在上下文之外的 token 与计入的请求数，附按成因拆分的节省走势图。"></a><figcaption>Analytics 展示节省的走势，按来源拆分：隐藏未用到的工具、挡下大段输出、归档旧结果与精简上下文。</figcaption></figure>
+<figure><a href="/docs-cn/context-mode/console/spend-full.webp"><img src="/docs-cn/context-mode/console/spend.webp" width="1200" height="668" loading="lazy" decoding="async" alt="控制台 Spend 页：AI 开销、每个请求的成本与缓存命中率，附按模型拆分的每日开销图。"></a><figcaption>Spend 展示按模型拆分的每日成本、每个请求的成本与缓存命中率。</figcaption></figure>
+<figure><a href="/docs-cn/context-mode/console/skills-full.webp"><img src="/docs-cn/context-mode/console/skills.webp" width="1200" height="666" loading="lazy" decoding="async" alt="控制台 Skills 页：从 GitHub 仓库导入技能，下面是已安装技能的列表，每项带一个开关。"></a><figcaption>Skills 把一份技能列表保持在网关上。每个技能有自己的开关，所有机器用的都是同一份列表。</figcaption></figure>
+<figure><a href="/docs-cn/context-mode/console/memory-full.webp"><img src="/docs-cn/context-mode/console/memory.webp" width="1200" height="666" loading="lazy" decoding="async" alt="控制台 Memory 页：Recall 节省的金额、执行的搜索次数、命中答案的占比，附每日节省图。"></a><figcaption>Memory 展示 Recall 省下的钱、执行的搜索次数，以及多少次找到了答案。事实会从一条会话带到下一条。</figcaption></figure>
+<figure><a href="/docs-cn/context-mode/console/protect-full.webp"><img src="/docs-cn/context-mode/console/protect.webp" width="1200" height="667" loading="lazy" decoding="async" alt="控制台 Protect 页，新建命令规则编辑器已打开：程序、子命令、flag 与环境变量取值，并选中 Block 与 Enforce。"></a><figcaption>Protect 在每条命令运行之前先行检查。这个编辑器正在为 terraform destroy 这类命令建立规则。</figcaption></figure>
 </div>
 
-<h2 id="changes">What changes</h2>
+<h2 id="会改变什么">会改变什么</h2>
 <ul>
-  <li>Tool output is folded once and sent the same way on every later turn, so the prompt cache keeps reading it.</li>
-  <li>Tool schemas are trimmed. The gateway adds its own tools, memory and skills, and those cost tokens. The benchmarks count both sides.</li>
-  <li>Protect, once you turn it on, checks each tool call. A blocked command never runs: your terminal runs only an echo that carries the refusal.</li>
-  <li>Every request is recorded: tokens, cost and saving.</li>
+  <li>工具输出只折叠一次，之后的每一轮都以同样方式发送，提示词缓存因此能持续读到它。</li>
+  <li>工具 schema 会被精简。网关加上自己的工具、记忆与技能，这些要花 token。基准测试把两侧都计入。</li>
+  <li>打开 Protect 之后，每次工具调用都会被检查。被拦的命令从不运行：终端里只执行一条携带拒绝信息的 echo。</li>
+  <li>每个请求都有记录：token、开销与节省。</li>
 </ul>
 
-<h2 id="unchanged">What does not change</h2>
+<h2 id="什么不会变">什么不会变</h2>
 <ul>
-  <li>Your agent, your model and your subscription. The gateway forwards your credential, and we do not resell tokens.</li>
-  <li>No plugin or background service is installed. The CLI edits each app's own config and keeps a backup.</li>
-  <li>Nothing is cut silently. A folded result ends with a line that says what was dropped and how to read the rest.</li>
-  <li>To leave, <a href="/docs-cn/context-mode/docs/cli">remove the lines the CLI added</a>. Your agent then talks to the model API directly.</li>
+  <li>你的智能体、你的模型与你的订阅。网关只是转发你的凭据，我们不再转售 token。</li>
+  <li>不安装任何插件或后台服务。CLI 只修改各应用自己的配置，并保留备份。</li>
+  <li>没有任何内容被悄悄截断。折叠结果以一行说明收尾，写明丢了什么、如何读取其余部分。</li>
+  <li>想退出，<a href="/docs-cn/context-mode/docs/cli">删掉 CLI 加的那几行</a>即可。你的智能体随即直连模型 API。</li>
 </ul>
 
-<h2 id="plans">Plans</h2>
-<p>Start free: 10,000 requests, every feature, no card. Every plan has every feature. For what works in each app, see <a href="/docs-cn/context-mode/docs/quick-start#apps">Your app</a>. Free gives 10,000 requests every month, and at the limit requests stop until the 1st. Standard gives a whole team 10,000,000 requests a month in one pool, with any number of members and team Protect rules. Past that, requests stop until your billing month resets, or the admin turns on extra requests within a budget. <a href="/docs-cn/context-mode/docs/plans-and-limits">Plans and limits</a>.</p>
+<h2 id="套餐">套餐</h2>
+<p>免费开始：10,000 次请求，全功能，无需信用卡。每个套餐都包含全部功能。各应用里哪些功能可用，见<a href="/docs-cn/context-mode/docs/quick-start#你的应用">你的应用</a>。Free 每月给 10,000 次请求，到量之后请求暂停，直到下月 1 日。Standard 给整个团队每月 10,000,000 次请求，共用一个池，成员数量不限，并有团队保护规则。超过之后，请求暂停，直到账单月重置，或管理员在预算内打开额外请求。<a href="/docs-cn/context-mode/docs/plans-and-limits">套餐与限额</a>。</p>
 
-<h2 id="fit">Where it fits</h2>
-<p>How does Context Mode compare with other tools? See the <a href="/docs-cn/context-mode/docs/landscape">landscape</a>: gateways, token optimizers, agent firewalls, memory layers and more.</p>
+<h2 id="它在生态中的位置">它在生态中的位置</h2>
+<p>Context Mode 与其他工具相比如何？见<a href="/docs-cn/context-mode/docs/landscape">生态格局</a>：网关、token 优化器、智能体防火墙、记忆层等等。</p>
 
 <h2 id="teams">Context Mode Engine</h2>
-<p>Context Mode has two products. The Gateway, on this page, is the main one. <a href="/docs-cn/context-mode/engine">Context Mode Engine</a> is the free context-mode plugin, where it started: it keeps tool output out of one agent's context window, on your machine, in 18 AI coding tools, with no account.</p>
+<p>Context Mode 有两款产品。本页的 Gateway 是主力。<a href="/docs-cn/context-mode/engine">Context Mode Engine</a> 是免费的 context-mode 插件，也是一切的起点：它把工具输出挡在单个智能体的上下文窗口之外，跑在你的机器上，支持 18 个 AI 编码工具，无需账号。</p>
 
 <div class="next">
-  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">Connect your agent</a>
-  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/benchmarks">See the benchmarks</a>
-  <a class="btn btn-ghost" href="https://console.contextmode.ai">Open the console</a>
+  <a class="btn btn-primary" href="/docs-cn/context-mode/docs/quick-start">接好你的智能体</a>
+  <a class="btn btn-ghost" href="/docs-cn/context-mode/docs/benchmarks">查看基准测试</a>
+  <a class="btn btn-ghost" href="https://console.contextmode.ai">打开控制台</a>
 </div>
-<nav class="doc-pager" aria-label="Previous and next"><span></span><a class="doc-pg nx" href="/docs-cn/context-mode/docs/quick-start"><span>Next</span><b>Quick start</b></a></nav></article><aside class="doc-toc" aria-label="On this page"><p>On this page</p><a href="#key-facts">Key facts</a><a href="#measured">What it saves</a><a href="#features">The feature map</a><a href="#console">The console</a><a href="#changes">What changes</a><a href="#unchanged">What does not change</a><a href="#plans">Plans</a><a href="#fit">Where it fits</a><a href="#teams">Context Mode Engine</a></aside></main>
+<nav class="doc-pager" aria-label="上一篇与下一篇"><span></span><a class="doc-pg nx" href="/docs-cn/context-mode/docs/quick-start"><span>下一页</span><b>快速开始</b></a></nav></article><aside class="doc-toc" aria-label="本页内容"><p>本页内容</p><a href="#关键事实">关键事实</a><a href="#能节省什么">能节省什么</a><a href="#功能图谱">功能图谱</a><a href="#控制台">控制台</a><a href="#会改变什么">会改变什么</a><a href="#什么不会变">什么不会变</a><a href="#套餐">套餐</a><a href="#它在生态中的位置">它在生态中的位置</a><a href="#teams">Context Mode Engine</a></aside></main>
 <footer>
   <div class="wrap x-foot-grid">
     <div class="x-foot-brand">

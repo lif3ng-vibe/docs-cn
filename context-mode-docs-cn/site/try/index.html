@@ -1,33 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Try the Headless CI saving with your key — Context Mode</title>
-<meta name="description" content="Pick a CI job, see the measured saving, then replay it with your own Anthropic key, direct and through Context Mode. About a minute, input tokens only.">
+<title>试用：用你的 key 亲测无头 CI 的节省 — Context Mode</title>
+<meta name="description" content="挑一个 CI 任务、看实测的节省，再用你自己的 Anthropic key 把它重放一遍——直连与经 Context Mode 各跑一次，约一分钟，只计输入 token。">
 <link rel="canonical" href="https://contextmode.ai/try">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/try.md" title="Try the Headless CI saving with your key — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Try the Headless CI saving with your key — Context Mode">
-<meta property="og:description" content="Pick a CI job, see the measured saving, then replay it with your own Anthropic key, direct and through Context Mode. About a minute, input tokens only.">
+<meta property="og:title" content="试用：用你的 key 亲测无头 CI 的节省 — Context Mode">
+<meta property="og:description" content="挑一个 CI 任务、看实测的节省，再用你自己的 Anthropic key 把它重放一遍——直连与经 Context Mode 各跑一次，约一分钟，只计输入 token。">
 <meta property="og:url" content="https://contextmode.ai/try">
 <meta property="og:image" content="https://contextmode.ai/og/pages/try.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/try.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Try it · CI: Measure your own saving on a CI job.">
-<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="试用 · CI：在一个 CI 任务上实测你自己的节省。">
+<meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Try the Headless CI saving with your key — Context Mode">
-<meta name="twitter:description" content="Pick a CI job, see the measured saving, then replay it with your own Anthropic key, direct and through Context Mode. About a minute, input tokens only.">
+<meta name="twitter:title" content="试用：用你的 key 亲测无头 CI 的节省 — Context Mode">
+<meta name="twitter:description" content="挑一个 CI 任务、看实测的节省，再用你自己的 Anthropic key 把它重放一遍——直连与经 Context Mode 各跑一次，约一分钟，只计输入 token。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/try.png">
-<meta name="twitter:image:alt" content="Try it · CI: Measure your own saving on a CI job.">
+<meta name="twitter:image:alt" content="试用 · CI：在一个 CI 任务上实测你自己的节省。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/try#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Try the Headless CI saving with your key","item":"https://contextmode.ai/try"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -209,37 +209,37 @@
     </details>
   </div>
 </nav>
-<main class="wrap doc-grid doc-solo"><article class="doc"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><span aria-current="page">Try the Headless CI saving with your key</span></li></ol></nav><h1>Try the <em>saving</em> with your key</h1>
-<p class="lede">Pick a CI job. See the measured saving. Then run the same job with your own key in about a minute.</p>
+<main class="wrap doc-grid doc-solo"><article class="doc"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><span aria-current="page">用你的 key 亲测无头 CI 的节省</span></li></ol></nav><h1>拿你的 key，<em>亲测这份节省。</em></h1>
+<p class="lede">挑一个 CI 任务，看看实测的节省，再用你自己的 key 把同一个任务跑一遍，大约一分钟。</p>
 
 <div id="try" class="try">
   <div class="try-row">
-    <label for="t-job">CI job</label>
-    <select id="t-job"><option value="ci-fix" data-pct="36.7" data-lo="28.9" data-hi="43.8" data-n="32" data-model="Sonnet 5.5" data-text="A test fails on a pull request. The agent reads the logs, finds the cause and pushes a fix.">CI failure fix</option><option value="mention-fix" data-pct="48.2" data-lo="43.1" data-hi="52.9" data-n="31" data-model="Sonnet 5.5" data-text="Someone writes @claude on an issue. The agent reads the code and opens a pull request.">@mention fix</option><option value="triage" data-pct="37" data-lo="28.1" data-hi="44.7" data-n="32" data-model="Sonnet 5.5" data-text="A new issue comes in. The agent reads it and picks the labels.">Issue triage</option></select>
+    <label for="t-job">CI 任务</label>
+    <select id="t-job"><option value="ci-fix" data-pct="36.7" data-lo="28.9" data-hi="43.8" data-n="32" data-model="Sonnet 5.5" data-text="A test fails on a pull request. The agent reads the logs, finds the cause and pushes a fix.">修复 CI 失败</option><option value="mention-fix" data-pct="48.2" data-lo="43.1" data-hi="52.9" data-n="31" data-model="Sonnet 5.5" data-text="Someone writes @claude on an issue. The agent reads the code and opens a pull request.">@提及修复</option><option value="triage" data-pct="37" data-lo="28.1" data-hi="44.7" data-n="32" data-model="Sonnet 5.5" data-text="A new issue comes in. The agent reads it and picks the labels.">issue 分诊</option></select>
   </div>
 
   <div class="try-pub" aria-live="polite">
-    <div id="t-pbars" class="try-sz"><div><span>Direct</span><i style="--w:100%"></i><b id="t-pd"></b></div><div><span>Context Mode</span><i class="o" style="--w:0%"></i><b id="t-pg"></b></div></div>
-    <p class="try-pct"><b id="t-ppct"></b> <span>less per run, measured</span></p>
+    <div id="t-pbars" class="try-sz"><div><span>直连</span><i style="--w:100%"></i><b id="t-pd"></b></div><div><span>Context Mode</span><i class="o" style="--w:0%"></i><b id="t-pg"></b></div></div>
+    <p class="try-pct"><b id="t-ppct"></b> <span>每次运行减少，实测值</span></p>
     <p id="t-puse" class="try-use"></p>
-    <p class="try-note"><span id="t-pfine"></span> · <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-cta-link="try-proof">proof</a></p>
+    <p class="try-note"><span id="t-pfine"></span> · <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-cta-link="try-proof">实证</a></p>
   </div>
 
   <div class="try-row">
-    <label for="t-key">Your Anthropic API key</label>
+    <label for="t-key">你的 Anthropic API key</label>
     <input id="t-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
-    <p class="try-note">The key stays in this tab. It goes to Anthropic and to the gateway as the <code>x-api-key</code> header, like any client. The gateway never stores or logs it.</p>
-    <p class="try-note">No key to paste? <a href="https://github.com/contextmode/ci-agent-bench/generate" data-cta-link="try-repro">Run it in your own repo</a>. Your key stays with you.</p>
+    <p class="try-note">key 只留在这个标签页里。它会像任何客户端一样，以 <code>x-api-key</code> 请求头发给 Anthropic 和网关。网关绝不存储或记录它。</p>
+    <p class="try-note">没有 key 可贴？<a href="https://github.com/contextmode/ci-agent-bench/generate" data-cta-link="try-repro">在你自己的仓库里跑</a>。你的 key 不会离开你。</p>
   </div>
 
   <p id="t-est" class="try-note"></p>
   <p id="t-left" class="try-note"></p>
-  <button id="t-run" class="btn btn-primary" data-cta-link="try-run" disabled>Run</button>
+  <button id="t-run" class="btn btn-primary" data-cta-link="try-run" disabled>运行</button>
   <p id="t-msg" class="try-note" role="status"></p>
 
   <div id="t-steps" class="try-off">
     <table id="t-table" class="try-table">
-      <thead><tr><th>Step</th><th>Direct</th><th>Context Mode</th></tr></thead>
+      <thead><tr><th>步骤</th><th>直连</th><th>Context Mode</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -247,24 +247,24 @@
   <div id="t-result" class="try-off">
     <p id="t-yours" class="try-note"></p>
     <h2 id="t-big"></h2>
-    <div id="t-cmp" class="try-sz"><div><span>Published</span><i style="--w:0%"></i><b data-f="pub"></b></div><div><span>Yours</span><i class="o" style="--w:0%"></i><b data-f="you"></b></div></div>
+    <div id="t-cmp" class="try-sz"><div><span>已发布数据</span><i style="--w:0%"></i><b data-f="pub"></b></div><div><span>你的结果</span><i class="o" style="--w:0%"></i><b data-f="you"></b></div></div>
     <p id="t-pub" class="try-note"></p>
-    <p class="try-note">Each route ran three different tasks back to back. The saving is on tasks B and C, which read the prefix task A wrote. Cost is the usage Anthropic returned, at list price. The recorded output tokens are priced the same on both routes.</p>
-    <p>Runs per day: <input id="t-rpd" type="number" min="1" value="20" style="width:80px"> <span id="t-month"></span></p>
-    <h3>Next</h3>
-    <div class="term"><div class="term-h" data-t="Terminal"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="npx @context-mode/cli login&#10;npx @context-mode/cli ci init" data-install="try-next" aria-label="Copy the commands">Copy</button></div><pre class="term-b"><code><span class="term-l">npx @context-mode/cli login</span>
+    <p class="try-note">每条路线背靠背跑了三个不同的任务。节省发生在任务 B 与 C 上——它们读取任务 A 写下的前缀。开销按 Anthropic 返回的用量、以牌价计算。两条路线对记录在案的输出 token 计价相同。</p>
+    <p>每天运行次数：<input id="t-rpd" type="number" min="1" value="20" style="width:80px"> <span id="t-month"></span></p>
+    <h3>下一步</h3>
+    <div class="term"><div class="term-h" data-t="Terminal"><span class="term-d" aria-hidden="true"></span><button class="x-copy term-c" type="button" data-copy="npx @context-mode/cli login&#10;npx @context-mode/cli ci init" data-install="try-next" aria-label="复制这组命令">复制</button></div><pre class="term-b"><code><span class="term-l">npx @context-mode/cli login</span>
 <span class="term-l">npx @context-mode/cli ci init</span></code></pre></div>
     <div class="next">
-      <a id="t-signup" class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="ci-get-started">Sign up free</a>
-      <a href="/docs-cn/context-mode/pricing" data-cta-link="try-plans">Plans</a>
+      <a id="t-signup" class="btn btn-primary" href="https://console.contextmode.ai/login" data-cta="ci-get-started">免费注册</a>
+      <a href="/docs-cn/context-mode/pricing" data-cta-link="try-plans">查看套餐</a>
     </div>
   </div>
 
   <details class="try-what">
-    <summary>What runs</summary>
-    <p class="try-note">Recorded headless CI runs on public repositories. The page sends each recorded request to Anthropic directly and to the gateway, with a one token answer, so you pay only for input tokens. Nothing is installed and nothing is sent to GitHub. The files are public at a pinned commit; the page checks every sha256 before it runs.</p>
+    <summary>跑的是什么</summary>
+    <p class="try-note">录制自公开仓库的无头 CI 运行。页面把每条录制好的请求分别直发 Anthropic 与发给网关，回答只有一个 token，所以你只为输入 token 付费。不安装任何东西，也不向 GitHub 发送任何东西。文件在固定的 commit 上公开；页面在运行前核验每个 sha256。</p>
     <div id="t-what"></div>
-    <p class="try-note"><a href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-cta-link="try-proof">Published results</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/reproduce/README.md" data-cta-link="try-repro">Reproduce it</a></p>
+    <p class="try-note"><a href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-cta-link="try-proof">已发布结果</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/reproduce/README.md" data-cta-link="try-repro">复现步骤</a></p>
   </details>
 </div>
 
