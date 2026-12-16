@@ -14,7 +14,7 @@
 | D3 | 按方向 A 建站：Starlight 0.42 标准变体；49 页内容**字节级复制**源站（零改动），plugins 原样复用；主题层 = custom.css（token→Starlight CSS 变量）+ `src/overrides/PageTitle.astro`（首页 hero）；Playwright 截图核对（hero/文档页/表格/代码条/移动端）后修正：hero 判定改用 `entry.id`（0.42 无 route.slug）、EC 空帧头隐藏、品牌小注尺寸、`:has` 排除首页双重 opener | ✅ | 79705f77 |
 | D4 | 阶段 B：本地带 base 构建演练（DOCS_BASE=/docs-cn/gstack-site/）——50 页构建绿；dist 校验：内链/`_astro`/图片全部带 `/docs-cn/gstack-site/` 前缀、无根路径残留、canonical/sitemap 正确、mermaid vendor 前缀正确；base 版 preview 200 + 截图冒烟通过 | ✅ | （本批） |
 | D5 | 阶段 C：五处同步入 hub——sites.json 新条目（name「gstack · 设计版」、desc 注明与 /docs-cn/gstack/ 并行对照、orig/repo/tags/meta 沿用源站、pages 49 页）、`node scripts/gen-index.cjs`（38 站）、deploy-pages.yml 加 cache+build 段（同 gstack 标准变体，免 sed）、README 三处（收录表/结构树/访问地址） | ✅ | （本批） |
-| D6 | merge origin/master（冲突规则照 SKILL 收尾节）→ 最终 push → STATUS=done | ⬜ | — |
+| D6 | merge origin/master（`41fc8fb9` 已在分支祖先链内，Already up to date、零冲突）→ 最终 push → STATUS=done | ✅ | （本批） |
 
 ## D3 主题层实现备忘（后续迭代参考）
 
@@ -36,6 +36,11 @@
 - 三方向缩略图可辨：A 冷白+左栏橙高亮、B 暖白衬线+顶栏+红、C 全暗+琥珀。
 - **可实现性**（Starlight 0.42 主题层）：A/B 最低——CSS 变量 + 自定义首页（astro 页面覆写 hero）+ 表格/代码块样式 + B 的 header 换 tabs（覆写 SiteTitle/头部组件）即达；C 可实现但改动量最大——Starlight 侧栏是框架核心结构，「窄锚点轨道替代侧栏树」需覆写 sidebar 相关组件并在 config 关掉默认侧栏，仍属 theme 层、不 fork，但以 mockup 完全还原为准工作量 A < B < C。
 
-## 下一步
+## 下一步（收官）
 
-D3 完成（方向 A「工程操作手册」建站，本地根路径构建 50 页全绿，桌面/移动截图核对通过）。接下来执行 D4（带 base 构建演练 `DOCS_BASE=/docs-cn/gstack-site/`）→ D5（五处同步入 hub）→ D6（merge origin/master → 最终 push → STATUS=done）。
+全链完成：D1-D6 全 ✅。设计版并行站按方向 A「工程操作手册」建成并五处同步入 hub，分支已含最新 master，STATUS=`done`——workflow 将按 DEPLOY_MODE=auto 直接合入 master 并部署到 `https://lif3ng-vibe.github.io/docs-cn/gstack-site/`，与默认版 `/docs-cn/gstack/` 并行对照。
+
+后续可能的本目录动作（均不在本轮范围）：
+- 上线后人工验收两站对照；若用户决定**只保留设计版**，需另行清理源站（`gstack-docs-cn/` 本轮全程未动）并重跑 gen-index。
+- 迭代意见（`/reply 修改：…`）→ 新 run 按同一分支续跑，主题层改动以本文件「D3 主题层实现备忘」为起点。
+- compare 登记：design 模式跳过（试用并行站不进 docs-compare），保留后另行 `workflow_dispatch mode=compare`。
