@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Your coding agent in CI, for a lower cost per run — Context Mode</title>
-<meta name="description" content="Your agent runs on every pull request and issue. Add two env lines to the workflow: same agent, same prompt, same model, a lower cost per run.">
+<title>把编码智能体放进 CI，每次运行更便宜 — Context Mode</title>
+<meta name="description" content="你的智能体跑在每个 pull request 和 issue 上，往 workflow 里加两行环境变量，同一个智能体、同一段提示词、同一个模型，每次运行更便宜。">
 <link rel="canonical" href="https://contextmode.ai/solutions/ci">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/solutions/ci.md" title="Your coding agent in CI, for a lower cost per run — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Your coding agent in CI, for a lower cost per run — Context Mode">
-<meta property="og:description" content="Your agent runs on every pull request and issue. Add two env lines to the workflow: same agent, same prompt, same model, a lower cost per run.">
+<meta property="og:title" content="把编码智能体放进 CI，每次运行更便宜 — Context Mode">
+<meta property="og:description" content="你的智能体跑在每个 pull request 和 issue 上，往 workflow 里加两行环境变量，同一个智能体、同一段提示词、同一个模型，每次运行更便宜。">
 <meta property="og:url" content="https://contextmode.ai/solutions/ci">
 <meta property="og:image" content="https://contextmode.ai/og/pages/solutions-ci.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/solutions-ci.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Solution · Headless CI: Your agent in CI. Pay less for each run.">
+<meta property="og:image:alt" content="解决方案 · 无头 CI：你的智能体进 CI，每次运行付得更少。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Your coding agent in CI, for a lower cost per run — Context Mode">
-<meta name="twitter:description" content="Your agent runs on every pull request and issue. Add two env lines to the workflow: same agent, same prompt, same model, a lower cost per run.">
+<meta name="twitter:title" content="把编码智能体放进 CI，每次运行更便宜 — Context Mode">
+<meta name="twitter:description" content="你的智能体跑在每个 pull request 和 issue 上，往 workflow 里加两行环境变量，同一个智能体、同一段提示词、同一个模型，每次运行更便宜。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/solutions-ci.png">
-<meta name="twitter:image:alt" content="Solution · Headless CI: Your agent in CI. Pay less for each run.">
+<meta name="twitter:image:alt" content="解决方案 · 无头 CI：你的智能体进 CI，每次运行付得更少。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/solutions/ci#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Solutions","item":"https://contextmode.ai/solutions"},{"@type":"ListItem","position":3,"name":"Headless CI","item":"https://contextmode.ai/solutions/ci"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,83 +208,83 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/solutions">Solutions</a></li><li><span aria-current="page">Headless CI</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/solutions">解决方案</a></li><li><span aria-current="page">无头 CI</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Solution · Headless CI</p>
-      <h1 class="h2 p-h1">Your agent runs on every pull request. <em>Pay 37% to 48% less for each run.</em></h1>
-      <p class="hero-sub answer">Teams run a coding agent on every pull request and issue. Add two env lines to the job: same agent, same prompt, same model, and each run costs 37% to 48% less on 4 measured CI jobs. The best two: 48.2% (@claude fix (issue to PR), Sonnet 5.5, 95% range 43.1 to 52.9%) and 46.6% (CI failure fix, Opus 5.5, 95% range 40.9 to 51.9%).</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="ci-get-started" data-slug="solutions-ci">Get started free</a><a href="/docs-cn/context-mode/try" class="btn btn-ghost" data-cta-link="try-key" data-install="solutions-ci-try-key">Try it</a><a href="https://github.com/contextmode/ci-agent-bench/generate" class="btn btn-ghost" data-cta-link="try-repro" data-install="solutions-ci-try-repro">Reproduce it</a></div>
+      <p class="p-name">解决方案 · 无头 CI</p>
+      <h1 class="h2 p-h1">你的智能体跑在每个 pull request 上。<em>每次运行少付 37% 到 48%。</em></h1>
+      <p class="hero-sub answer">团队在每个 pull request 和 issue 上跑一个编码智能体。往 job 里加两行环境变量：同一个智能体、同一段提示词、同一个模型，在 4 个实测的 CI 任务上每次运行便宜 37% 到 48%。最好的两个：48.2%，出自 @claude 修复（issue 转 PR）、Sonnet 5.5，95% 区间 43.1 到 52.9%；46.6%，出自修复 CI 失败、Opus 5.5，95% 区间 40.9 到 51.9%。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="ci-get-started" data-slug="solutions-ci">免费开始</a><a href="/docs-cn/context-mode/try" class="btn btn-ghost" data-cta-link="try-key" data-install="solutions-ci-try-key">试一试</a><a href="https://github.com/contextmode/ci-agent-bench/generate" class="btn btn-ghost" data-cta-link="try-repro" data-install="solutions-ci-try-repro">复现</a></div>
     </div>
-    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk55" id="pk55-0" checked aria-label="CI failure fix, Sonnet 5.5"><input class="x-tab-in" type="radio" name="pk55" id="pk55-1" aria-label="@claude fix (issue to PR), Sonnet 5.5"><input class="x-tab-in" type="radio" name="pk55" id="pk55-2" aria-label="Issue triage and labels, Sonnet 5.5"><input class="x-tab-in" type="radio" name="pk55" id="pk55-3" aria-label="CI failure fix, Opus 5.5"><div class="x-pick-h"><span>CI job</span><div class="x-pick-opts grid" style="--n:2"><label for="pk55-0">CI failure fix, Sonnet 5.5</label><label for="pk55-1">@claude fix (issue to PR), Sonnet 5.5</label><label for="pk55-2">Issue triage and labels, Sonnet 5.5</label><label for="pk55-3">CI failure fix, Opus 5.5</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><div class="x-sz"><div><span>Direct</span><i style="--w:100%"></i><b>100%</b></div><div><span>Through Context Mode</span><i class="o" style="--w:68.2%"></i><b>36.7% lower</b></div></div><a class="x-res" href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="solutions-ci-proof"><span>Cost per run, Sonnet 5.5 and Opus 5.5</span><em>Saves 36.7% per run</em><small>95% range 28.9 to 43.8% · 31 of 32 tasks cheaper</small></a><p class="x-note">Tests pass 28 of 32 direct, 28 of 32 with Context Mode (McNemar p = 1). <a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">Workflow</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/fix-ci.json">Tasks</a></p></div>
-<div class="x-pick-p"><div class="x-sz"><div><span>Direct</span><i style="--w:100%"></i><b>100%</b></div><div><span>Through Context Mode</span><i class="o" style="--w:53.2%"></i><b>48.2% lower</b></div></div><a class="x-res" href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="solutions-ci-proof"><span>Cost per run, Sonnet 5.5 and Opus 5.5</span><em>Saves 48.2% per run</em><small>95% range 43.1 to 52.9% · 31 of 31 tasks cheaper</small></a><p class="x-note">Tests pass 29 of 31 direct, 29 of 31 with Context Mode (McNemar p = 1). <a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">Workflow</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/fix-mention.json">Tasks</a></p></div>
-<div class="x-pick-p"><div class="x-sz"><div><span>Direct</span><i style="--w:100%"></i><b>100%</b></div><div><span>Through Context Mode</span><i class="o" style="--w:63%"></i><b>37.0% lower</b></div></div><a class="x-res" href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="solutions-ci-proof"><span>Cost per run, Sonnet 5.5 and Opus 5.5</span><em>Saves 37.0% per run</em><small>95% range 28.1 to 44.7% · 30 of 32 tasks cheaper</small></a><p class="x-note">Label F1 0.483 direct, 0.537 with Context Mode, inside the 0.05 margin. <a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">Workflow</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/labels.json">Tasks</a></p></div>
-<div class="x-pick-p"><div class="x-sz"><div><span>Direct</span><i style="--w:100%"></i><b>100%</b></div><div><span>Through Context Mode</span><i class="o" style="--w:55.7%"></i><b>46.6% lower</b></div></div><a class="x-res" href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="solutions-ci-proof"><span>Cost per run, Sonnet 5.5 and Opus 5.5</span><em>Saves 46.6% per run</em><small>95% range 40.9 to 51.9% · 32 of 32 tasks cheaper</small></a><p class="x-note">Tests pass 28 of 32 direct, 28 of 32 with Context Mode (McNemar p = 1). <a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">Workflow</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/fix-ci.json">Tasks</a></p></div>
+    <div class="p-visual"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk55" id="pk55-0" checked aria-label="修复 CI 失败，Sonnet 5.5"><input class="x-tab-in" type="radio" name="pk55" id="pk55-1" aria-label="@claude 修复（issue 转 PR），Sonnet 5.5"><input class="x-tab-in" type="radio" name="pk55" id="pk55-2" aria-label="issue 分诊与打标签，Sonnet 5.5"><input class="x-tab-in" type="radio" name="pk55" id="pk55-3" aria-label="修复 CI 失败，Opus 5.5"><div class="x-pick-h"><span>CI 任务</span><div class="x-pick-opts grid" style="--n:2"><label for="pk55-0">修复 CI 失败，Sonnet 5.5</label><label for="pk55-1">@claude 修复（issue 转 PR），Sonnet 5.5</label><label for="pk55-2">issue 分诊与打标签，Sonnet 5.5</label><label for="pk55-3">修复 CI 失败，Opus 5.5</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><div class="x-sz"><div><span>直连</span><i style="--w:100%"></i><b>100%</b></div><div><span>经过 Context Mode</span><i class="o" style="--w:68.2%"></i><b>低 36.7%</b></div></div><a class="x-res" href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="solutions-ci-proof"><span>每次运行的成本，Sonnet 5.5 和 Opus 5.5</span><em>每次运行省 36.7%</em><small>95% 区间 28.9 到 43.8% · 32 个任务里 31 个更便宜</small></a><p class="x-note">测试通过：直连 28/32，走 Context Mode 28/32（McNemar p = 1）。<a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">Workflow</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/fix-ci.json">任务清单</a></p></div>
+<div class="x-pick-p"><div class="x-sz"><div><span>直连</span><i style="--w:100%"></i><b>100%</b></div><div><span>经过 Context Mode</span><i class="o" style="--w:53.2%"></i><b>低 48.2%</b></div></div><a class="x-res" href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="solutions-ci-proof"><span>每次运行的成本，Sonnet 5.5 和 Opus 5.5</span><em>每次运行省 48.2%</em><small>95% 区间 43.1 到 52.9% · 31 个任务里 31 个更便宜</small></a><p class="x-note">测试通过：直连 29/31，走 Context Mode 29/31（McNemar p = 1）。<a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">Workflow</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/fix-mention.json">任务清单</a></p></div>
+<div class="x-pick-p"><div class="x-sz"><div><span>直连</span><i style="--w:100%"></i><b>100%</b></div><div><span>经过 Context Mode</span><i class="o" style="--w:63%"></i><b>低 37.0%</b></div></div><a class="x-res" href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="solutions-ci-proof"><span>每次运行的成本，Sonnet 5.5 和 Opus 5.5</span><em>每次运行省 37.0%</em><small>95% 区间 28.1 到 44.7% · 32 个任务里 30 个更便宜</small></a><p class="x-note">标签 F1：直连 0.483，走 Context Mode 0.537，在 0.05 容差之内。<a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">Workflow</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/labels.json">任务清单</a></p></div>
+<div class="x-pick-p"><div class="x-sz"><div><span>直连</span><i style="--w:100%"></i><b>100%</b></div><div><span>经过 Context Mode</span><i class="o" style="--w:55.7%"></i><b>低 46.6%</b></div></div><a class="x-res" href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="solutions-ci-proof"><span>每次运行的成本，Sonnet 5.5 和 Opus 5.5</span><em>每次运行省 46.6%</em><small>95% 区间 40.9 到 51.9% · 32 个任务里 32 个更便宜</small></a><p class="x-note">测试通过：直连 28/32，走 Context Mode 28/32（McNemar p = 1）。<a href="https://github.com/contextmode/ci-agent-bench/blob/main/.github/workflows/confirm-claude.yml">Workflow</a> · <a href="https://github.com/contextmode/ci-agent-bench/blob/main/confirm-1101/tasks-r2/fix-ci.json">任务清单</a></p></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="who">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Who it is for</span><h2 class="h2">Teams that run an agent in CI <em>on every PR or issue.</em></h2></div></div>
-    <p>A job that runs often pays for the same prompt again and again. We scanned 3,530 GitHub repos with 12k+ stars. 167 of them run an agent in CI, in 374 workflows.</p>
+    <div class="x-split"><div><span class="x-eyebrow">适合谁</span><h2 class="h2">在每个 PR 或 issue 上<em>都跑智能体的团队。</em></h2></div></div>
+    <p>跑得越频繁的 job，越是在为同一段提示词反复付钱。我们扫描了 3,530 个 12k+ star 的 GitHub 仓库，其中 167 个在 CI 里跑智能体，分布在 374 个 workflow 中。</p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="use-cases">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Use cases</span><h2 class="h2">The jobs teams run, <em>and who runs them.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">用例</span><h2 class="h2">团队在跑的 job，<em>以及是谁在跑。</em></h2></div></div>
     <div class="p-grid c3">
-      <div><b>PR review</b><p>69 popular repos, such as storybookjs/storybook, astral-sh/uv, strapi/strapi and expo/expo.</p></div>
-      <div><b>@mention fix</b><p>81 repos let an agent turn an issue into a PR, such as anthropics/claude-code and ggml-org/llama.cpp.</p></div>
-      <div><b>CI failure fix</b><p>19 repos, such as n8n-io/n8n, firecrawl/firecrawl and pytorch/pytorch.</p></div>
-      <div><b>Issue triage and labels</b><p>31 repos, such as openai/codex, google-gemini/gemini-cli and microsoft/playwright.</p></div>
-      <div><b>Release notes</b><p>25 repos, such as openclaw/openclaw, openai/codex and astral-sh/uv.</p></div>
+      <div><b>PR 评审</b><p>69 个热门仓库，如 storybookjs/storybook、astral-sh/uv、strapi/strapi 和 expo/expo。</p></div>
+      <div><b>@mention 修复</b><p>81 个仓库让智能体把 issue 变成 PR，如 anthropics/claude-code 和 ggml-org/llama.cpp。</p></div>
+      <div><b>修复 CI 失败</b><p>19 个仓库，如 n8n-io/n8n、firecrawl/firecrawl 和 pytorch/pytorch。</p></div>
+      <div><b>issue 分诊与打标签</b><p>31 个仓库，如 openai/codex、google-gemini/gemini-cli 和 microsoft/playwright。</p></div>
+      <div><b>发布说明</b><p>25 个仓库，如 openclaw/openclaw、openai/codex 和 astral-sh/uv。</p></div>
     </div>
-    <p class="p-src">Census 2026-10-31, public workflow files.</p>
+    <p class="p-src">普查时点 2026-10-31，依据公开的 workflow 文件。</p>
   </div>
 </section>
 
 <section class="chapter p-sec" id="saving">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The saving</span><h2 class="h2">Lower cost per run, <em>with the 95% range.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">能省多少</span><h2 class="h2">每次运行更便宜，<em>并给出 95% 区间。</em></h2></div></div>
     <div class="tablewrap vs-wrap"><table class="vs">
-  <thead><tr><th>CI job</th><th class="me">Lower with Context Mode</th><th>95% range</th></tr></thead>
+  <thead><tr><th>CI 任务</th><th class="me">用 Context Mode 降低</th><th>95% 区间</th></tr></thead>
   <tbody>
-    <tr><td>CI failure fix, Sonnet 5.5</td>
+    <tr><td>修复 CI 失败，Sonnet 5.5</td>
       <td class="me">36.7%</td>
-      <td>28.9 to 43.8%</td></tr>
-    <tr><td>@claude fix (issue to PR), Sonnet 5.5</td>
+      <td>28.9 到 43.8%</td></tr>
+    <tr><td>@claude 修复（issue 转 PR），Sonnet 5.5</td>
       <td class="me">48.2%</td>
-      <td>43.1 to 52.9%</td></tr>
-    <tr><td>Issue triage and labels, Sonnet 5.5</td>
+      <td>43.1 到 52.9%</td></tr>
+    <tr><td>issue 分诊与打标签，Sonnet 5.5</td>
       <td class="me">37.0%</td>
-      <td>28.1 to 44.7%</td></tr>
-    <tr><td>CI failure fix, Opus 5.5</td>
+      <td>28.1 到 44.7%</td></tr>
+    <tr><td>修复 CI 失败，Opus 5.5</td>
       <td class="me">46.6%</td>
-      <td>40.9 to 51.9%</td></tr>
+      <td>40.9 到 51.9%</td></tr>
   </tbody>
 </table></div>
-    <p class="p-src">Claude Code headless on Sonnet 5.5 and Opus 5.5, 2026-12-04. Each task ran four times direct and four times through Context Mode, both arms at the same time. Tests and labels came out equal.</p>
+    <p class="p-src">Claude Code 无头模式，Sonnet 5.5 和 Opus 5.5，2026-12-04。每个任务直连跑四次、经过 Context Mode 跑四次，两臂同时进行。测试结果与标签两边一致。</p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">Every pair is public. <em>So are the method and its limits.</em></h2></div></div>
-    <p class="p-src"><a href="/docs-cn/context-mode/benchmarks/ci/live-1204/METHOD.md" data-install="solutions-ci-plan">The method and its limits</a> · <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="solutions-ci-round">the results</a> · <a href="/docs-cn/context-mode/benchmarks/data/ci-live-1204.json" data-install="solutions-ci-rows">the raw rows</a> · <a href="/docs-cn/context-mode/docs/benchmarks">Method and sources →</a></p>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">每一组配对都公开。<em>方法与局限同样公开。</em></h2></div></div>
+    <p class="p-src"><a href="/docs-cn/context-mode/benchmarks/ci/live-1204/METHOD.md" data-install="solutions-ci-plan">方法与局限</a> · <a href="/docs-cn/context-mode/benchmarks/ci/live-1204/RESULTS.md" data-install="solutions-ci-round">结果</a> · <a href="/docs-cn/context-mode/benchmarks/data/ci-live-1204.json" data-install="solutions-ci-rows">原始数据行</a> · <a href="/docs-cn/context-mode/docs/benchmarks">方法与来源 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">这里<em>用了什么。</em></h2></div></div>
     <div class="p-grid c2">
-      <div><b><a href="/docs-cn/context-mode/docs/ci">Headless CI docs</a></b><p>The two commands, the env lines and each agent's install.</p></div>
-      <div><b><a href="/docs-cn/context-mode/context-saving">Context Saving</a></b><p>Long tool output is shortened before the model reads it.</p></div>
-      <div><b><a href="/docs-cn/context-mode/docs/benchmarks">Benchmarks</a></b><p>Every paired run, with its evidence file.</p></div>
-      <div><b><a href="/docs-cn/context-mode/pricing">Plans</a></b><p>Your own account pays the model.</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/ci">无头 CI 文档</a></b><p>那两条命令、两行环境变量，以及每个智能体的安装方法。</p></div>
+      <div><b><a href="/docs-cn/context-mode/context-saving">上下文节省</a></b><p>长的工具输出在模型读到之前先被缩短。</p></div>
+      <div><b><a href="/docs-cn/context-mode/docs/benchmarks">基准测试</a></b><p>每一组配对运行，都附证据文件。</p></div>
+      <div><b><a href="/docs-cn/context-mode/pricing">套餐</a></b><p>模型费用由你自己的账户支付。</p></div>
     </div>
   </div>
 </section>
@@ -292,9 +292,9 @@
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Keep your agent in CI. <em>Pay for less of what it sends.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli ci init</em> writes the job. 10,000 requests free every month, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="ci">Get started free →</a><a href="/docs-cn/context-mode/docs/ci" class="sec">Set it up →</a></div>
+      <h2>智能体留在 CI 里不动。<em>只为它更少发送的部分付费。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli ci init</em> 写好这个 job。每月 10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="ci">免费开始 →</a><a href="/docs-cn/context-mode/docs/ci" class="sec">动手配置 →</a></div>
     </div></div>
   </div>
 </section>

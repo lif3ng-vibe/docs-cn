@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Audit what your coding agents ran and what was blocked</title>
-<meta name="description" content="An audit log of every tool call Protect blocked, with no command text, and a rule history in a hash chain. Keep the log 1 to 365 days, then export it.">
+<title>审计你的编码智能体运行了什么、拦下了什么</title>
+<meta name="description" content="Protect 拦下的每次工具调用都进审计日志，不含命令原文，规则历史以哈希链环环相扣，日志可保留 1 到 365 天，之后可导出。">
 <link rel="canonical" href="https://contextmode.ai/solutions/agent-visibility">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/solutions/agent-visibility.md" title="Audit what your coding agents ran and what was blocked (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Audit what your coding agents ran and what was blocked">
-<meta property="og:description" content="An audit log of every tool call Protect blocked, with no command text, and a rule history in a hash chain. Keep the log 1 to 365 days, then export it.">
+<meta property="og:title" content="审计你的编码智能体运行了什么、拦下了什么">
+<meta property="og:description" content="Protect 拦下的每次工具调用都进审计日志，不含命令原文，规则历史以哈希链环环相扣，日志可保留 1 到 365 天，之后可导出。">
 <meta property="og:url" content="https://contextmode.ai/solutions/agent-visibility">
 <meta property="og:image" content="https://contextmode.ai/og/pages/solutions-agent-visibility.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/solutions-agent-visibility.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Solution · Visibility: What your agents ran, and what was blocked.">
+<meta property="og:image:alt" content="解决方案 · 智能体可见性：智能体运行了什么，拦下了什么。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Audit what your coding agents ran and what was blocked">
-<meta name="twitter:description" content="An audit log of every tool call Protect blocked, with no command text, and a rule history in a hash chain. Keep the log 1 to 365 days, then export it.">
+<meta name="twitter:title" content="审计你的编码智能体运行了什么、拦下了什么">
+<meta name="twitter:description" content="Protect 拦下的每次工具调用都进审计日志，不含命令原文，规则历史以哈希链环环相扣，日志可保留 1 到 365 天，之后可导出。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/solutions-agent-visibility.png">
-<meta name="twitter:image:alt" content="Solution · Visibility: What your agents ran, and what was blocked.">
+<meta name="twitter:image:alt" content="解决方案 · 智能体可见性：智能体运行了什么，拦下了什么。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/solutions/agent-visibility#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Solutions","item":"https://contextmode.ai/solutions"},{"@type":"ListItem","position":3,"name":"Agent visibility and audit","item":"https://contextmode.ai/solutions/agent-visibility"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,102 +208,102 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/solutions">Solutions</a></li><li><span aria-current="page">Agent visibility and audit</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/solutions">解决方案</a></li><li><span aria-current="page">智能体可见性</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Solution</p>
-      <h1 class="h2 p-h1">The auditor asks what your agents ran. <em>Show one record.</em></h1>
-      <p class="hero-sub answer">Turn Protect on, and the gateway logs each tool call it blocks. Each rule change goes into a history where each entry's hash covers the one before it.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="agent-visibility">Get started free</a><a href="/docs-cn/context-mode/docs/protect" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">解决方案</p>
+      <h1 class="h2 p-h1">审计师问起你的智能体跑过什么。<em>拿出一条记录就行。</em></h1>
+      <p class="hero-sub answer">开启 Protect，网关会记下它拦下的每一次工具调用。每次规则改动都进入一条历史，其中每条记录的哈希都覆盖前一条。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="agent-visibility">免费开始</a><a href="/docs-cn/context-mode/docs/protect" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><style>.agent-visibility-log{display:grid;gap:6px;margin:4px 0 10px}.agent-visibility-log>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:#fff;border:1px solid var(--border-light);border-radius:8px;padding:.5rem .7rem;font-size:13px}.agent-visibility-log b{font-weight:500;color:var(--ink)}.agent-visibility-log em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--text-4)}.agent-visibility-log span{font-size:11.5px;font-weight:600;color:#b91c1c}.agent-visibility-log span.agent-visibility-w{color:var(--text-3)}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk53" id="pk53-0" checked aria-label="Live"><input class="x-tab-in" type="radio" name="pk53" id="pk53-1" aria-label="Decision log"><input class="x-tab-in" type="radio" name="pk53" id="pk53-2" aria-label="History"><div class="x-pick-h"><span>Ask</span><div class="x-pick-opts"><label for="pk53-0">Live</label><label for="pk53-1">Decision log</label><label for="pk53-2">History</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">What are our agents doing right now?</p><div class="x-sk"><div class="x-sk-c"><span>Live shows</span><i class="on">Running sessions</i><i class="on">Each request as it happens</i><i class="on">The saving per minute</i></div></div><p class="x-note">Live shows running sessions and the saving per minute. In your terminal, a line that starts with context-mode · gives what a turn saved.</p></div>
-<div class="x-pick-p"><p class="x-lead">What did Protect stop?</p><div class="agent-visibility-log"><div><span>Blocked</span><b>Push to protected branches</b><em>Bash · git</em></div><div><span>Blocked</span><b>Read environment files</b><em>Bash · cat</em></div><div><span class="agent-visibility-w">Would block</span><b>Change cloud resources</b><em>Bash · aws</em></div></div><div class="x-ka"><div><p>In each row</p><ul><li>Time, decision, rule</li><li>Tool, program, host</li><li>Project, session, policy version</li></ul></div><div class="arc"><p>Never in a row</p><ul><li>Command text</li><li>Flag values</li><li>Environment values</li><li>File contents</li></ul></div></div><p class="x-note">Would block: a rule in Monitor records the call and lets it run. Filter, then export as CSV or JSON Lines.</p></div>
-<div class="x-pick-p"><p class="x-lead">Who loosened that rule, and why?</p><pre class="x-pre">signed-in person · editor · adds a rule · tightens
+    <div class="p-visual"><style>.agent-visibility-log{display:grid;gap:6px;margin:4px 0 10px}.agent-visibility-log>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:#fff;border:1px solid var(--border-light);border-radius:8px;padding:.5rem .7rem;font-size:13px}.agent-visibility-log b{font-weight:500;color:var(--ink)}.agent-visibility-log em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--text-4)}.agent-visibility-log span{font-size:11.5px;font-weight:600;color:#b91c1c}.agent-visibility-log span.agent-visibility-w{color:var(--text-3)}</style><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk53" id="pk53-0" checked aria-label="Live 页"><input class="x-tab-in" type="radio" name="pk53" id="pk53-1" aria-label="裁决日志"><input class="x-tab-in" type="radio" name="pk53" id="pk53-2" aria-label="历史"><div class="x-pick-h"><span>选一个问题</span><div class="x-pick-opts"><label for="pk53-0">Live 页</label><label for="pk53-1">裁决日志</label><label for="pk53-2">历史</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">我们的智能体此刻在干什么？</p><div class="x-sk"><div class="x-sk-c"><span>Live 页显示</span><i class="on">正在运行的会话</i><i class="on">每个请求的实时动态</i><i class="on">每分钟的节省</i></div></div><p class="x-note">Live 页显示正在运行的会话和每分钟的节省。在你的终端里，以 context-mode · 开头的行会给出这一轮省了多少。</p></div>
+<div class="x-pick-p"><p class="x-lead">Protect 拦下了什么？</p><div class="agent-visibility-log"><div><span>已拦截</span><b>推送到受保护分支</b><em>Bash · git</em></div><div><span>已拦截</span><b>读取环境文件</b><em>Bash · cat</em></div><div><span class="agent-visibility-w">本会拦截</span><b>改动云资源</b><em>Bash · aws</em></div></div><div class="x-ka"><div><p>每行里有什么</p><ul><li>时间、裁决、规则</li><li>工具、程序、主机</li><li>项目、会话、策略版本</li></ul></div><div class="arc"><p>永远不会进的</p><ul><li>命令原文</li><li>flag 的值</li><li>环境变量的值</li><li>文件内容</li></ul></div></div><p class="x-note">“本会拦截”：Monitor 模式下的规则只记录调用、照常放行。先筛选，再导出为 CSV 或 JSON Lines。</p></div>
+<div class="x-pick-p"><p class="x-lead">那条规则是谁放宽的？为什么？</p><pre class="x-pre">signed-in person · editor · adds a rule · tightens
 API key · import · adds a rule · tightens
 <span class="x-bad">signed-in person · editor · deletes a block rule · loosens · reason kept</span>
 
-<span class="x-mut">Each entry's hash covers the one before it.</span></pre><p class="x-note">An API key can only tighten. Edit or delete an entry, and Verify record says where the chain breaks.</p></div>
+<span class="x-mut">Each entry's hash covers the one before it.</span></pre><p class="x-note">API key 只能把策略收紧。一旦有人改动或删除某条记录，核验记录会指出链条从哪里断开。</p></div>
 </div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">Agents run commands all day. <em>Can you say which?</em></h2></div></div>
-    <div class="p-grid c3"><div><b>"What did the agent run?"</b><p>An auditor asks. The answer sits in session files on each laptop, or nowhere.</p></div><div><b>"Who changed the rule?"</b><p>A block rule is gone. Nobody knows who removed it, or why.</p></div><div><b>"Was it blocked, or let through?"</b><p>A rule in test mode lets the call run. You need to see which calls it would have stopped.</p></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">智能体整天在跑命令。<em>你说得出是哪些吗？</em></h2></div></div>
+    <div class="p-grid c3"><div><b>“智能体跑了什么？”</b><p>审计师会这么问。答案散落在每台笔记本的会话文件里，或者根本无处可寻。</p></div><div><b>“规则是谁改的？”</b><p>一条拦截规则不见了。没人知道是谁删的，又是为什么删。</p></div><div><b>“是拦下了，还是放行了？”</b><p>测试模式下的规则会放行调用。你得能看见哪些调用本来会被它拦下。</p></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">One path for every request. <em>One record of it.</em></h2></div></div>
-    <figure class="agent-visibility-fig" aria-label="Where the record is made">
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">每个请求走同一条路。<em>也留同一份记录。</em></h2></div></div>
+    <figure class="agent-visibility-fig" aria-label="记录在哪里产生">
       <svg viewBox="0 0 400 300" role="img" aria-labelledby="agent-visibility-fig-t" style="width:100%;height:auto;max-width:440px">
-        <title id="agent-visibility-fig-t">Your agent sends each request to the Context Mode gateway, which forwards it to the model API. On the way, the gateway records tokens, cost and saving, and each Protect decision. The console shows the record.</title>
+        <title id="agent-visibility-fig-t">你的智能体把每个请求发给 Context Mode 网关，由网关转发给模型 API。途中，网关记录 token、费用与节省，以及每一次 Protect 裁决。控制台展示这份记录。</title>
         <g style="font-family:var(--sans);font-size:16px">
           <rect x="10" y="10" width="180" height="64" rx="10" style="fill:#fff;stroke:var(--border)"/>
-          <text x="100" y="38" text-anchor="middle" style="fill:var(--ink);font-weight:600">Your agent</text>
-          <text x="100" y="59" text-anchor="middle" style="fill:var(--text-3);font-size:14px">every machine</text>
+          <text x="100" y="38" text-anchor="middle" style="fill:var(--ink);font-weight:600">你的智能体</text>
+          <text x="100" y="59" text-anchor="middle" style="fill:var(--text-3);font-size:14px">每台机器</text>
           <rect x="10" y="118" width="180" height="64" rx="10" style="fill:#fff;stroke:var(--accent);stroke-width:1.5"/>
           <text x="100" y="146" text-anchor="middle" style="fill:var(--ink);font-weight:600">Context Mode</text>
-          <text x="100" y="167" text-anchor="middle" style="fill:var(--text-3);font-size:14px">gateway</text>
+          <text x="100" y="167" text-anchor="middle" style="fill:var(--text-3);font-size:14px">网关</text>
           <rect x="10" y="226" width="180" height="64" rx="10" style="fill:#fff;stroke:var(--border)"/>
-          <text x="100" y="254" text-anchor="middle" style="fill:var(--ink);font-weight:600">Model API</text>
-          <text x="100" y="275" text-anchor="middle" style="fill:var(--text-3);font-size:14px">your own account</text>
+          <text x="100" y="254" text-anchor="middle" style="fill:var(--ink);font-weight:600">模型 API</text>
+          <text x="100" y="275" text-anchor="middle" style="fill:var(--text-3);font-size:14px">你自己的账户</text>
           <path d="M100 74 V118 M100 182 V226" style="stroke:var(--text-3);stroke-width:1.5;fill:none"/>
           <path d="M95 111 L100 118 L105 111 M95 219 L100 226 L105 219" style="stroke:var(--text-3);stroke-width:1.5;fill:none"/>
           <path d="M190 150 H220 M213 145 L220 150 L213 155" style="stroke:var(--accent);stroke-width:1.5;fill:none"/>
           <rect x="220" y="104" width="170" height="92" rx="10" style="fill:#fff;stroke:var(--accent);stroke-width:1.5"/>
-          <text x="305" y="131" text-anchor="middle" style="fill:var(--ink);font-weight:600">The record</text>
-          <text x="305" y="153" text-anchor="middle" style="fill:var(--text-3);font-size:14px">cost per request</text>
-          <text x="305" y="173" text-anchor="middle" style="fill:var(--text-3);font-size:14px">blocks · rule history</text>
+          <text x="305" y="131" text-anchor="middle" style="fill:var(--ink);font-weight:600">这份记录</text>
+          <text x="305" y="153" text-anchor="middle" style="fill:var(--text-3);font-size:14px">每个请求的费用</text>
+          <text x="305" y="173" text-anchor="middle" style="fill:var(--text-3);font-size:14px">拦截 · 规则历史</text>
         </g>
       </svg>
-      <figcaption>The gateway makes the record on the request path. A machine without the base URL is not in it, and Protect does not see that machine.</figcaption>
+      <figcaption>网关在请求路径上留下记录。没配 base URL 的机器不在其中，Protect 也看不见那台机器。</figcaption>
     </figure>
-    <ol class="p-steps"><li><span>01</span><b>Point your agents at the gateway</b><p><em>npx @context-mode/cli</em> sets the base URL in each agent's config.</p></li><li><span>02</span><b>Turn Protect on</b><p>Pick a preset. Try a rule in Monitor first: it records the call and lets it run.</p></li><li><span>03</span><b>Each Protect decision is logged</b><p>Once you turn Protect on: the rule, tool and program. A row never holds the command text, flag values, environment values or file contents.</p></li></ol>
+    <ol class="p-steps"><li><span>01</span><b>把智能体指向网关</b><p><em>npx @context-mode/cli</em> 会在每个智能体的配置里写好 base URL。</p></li><li><span>02</span><b>开启 Protect</b><p>选一个预设。先用 Monitor 模式试一条规则：它只记录调用、照常放行。</p></li><li><span>03</span><b>每次 Protect 裁决都有日志</b><p>开启 Protect 后，日志记下规则、工具和程序。每行都不会包含命令原文、flag 值、环境变量的值或文件内容。</p></li></ol>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">Numbers you can check. <em>An audit log you can show.</em></h2></div></div>
-    <div class="p-stats"><div><b>1 to 365 days</b><span>how long the decision log keeps rows; the default is 30</span></div><div><b>403</b><span>for an API key that tried to turn Protect off</span></div><div><b>40-entry history</b><span>of policy changes checked out after the production run</span></div></div>
-    <p class="p-src">Each rule change sits in a history where each entry's hash covers the one before it. Protect checks only requests that go through the gateway; see <a href="/docs-cn/context-mode/docs/protect#保持网关接入">keep the gateway on</a>. For what each request cost, see <a href="/docs-cn/context-mode/use-cases/agent-spend-tracking">Track agent spend</a>. <a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">The production run →</a></p>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">数字经得起核对。<em>审计日志拿得出手。</em></h2></div></div>
+    <div class="p-stats"><div><b>1 到 365 天</b><span>裁决日志保留每行的时长，默认 30 天</span></div><div><b>403</b><span>API key 试图关闭 Protect 时收到的返回码</span></div><div><b>40 条历史</b><span>生产实测之后逐条复核过的策略改动</span></div></div>
+    <p class="p-src">每次规则改动都进入一条历史，其中每条记录的哈希都覆盖前一条。Protect 只核查经过网关的请求，参见<a href="/docs-cn/context-mode/docs/protect#保持网关接入">保持网关接入</a>。每个请求花了多少钱，参见<a href="/docs-cn/context-mode/use-cases/agent-spend-tracking">追踪智能体开销</a>。<a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents">生产实测 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="where-to-look">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Where to look</span><h2 class="h2">Each audit question <em>has one screen.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">去哪里看</span><h2 class="h2">每个审计问题，<em>都对应一块屏幕。</em></h2></div></div>
     <div class="tablewrap vs-wrap"><table class="vs">
-      <thead><tr><th>Your question</th><th class="me">Where you see it</th><th>What it holds</th></tr></thead>
+      <thead><tr><th>你的问题</th><th class="me">在哪里看</th><th>里面有什么</th></tr></thead>
       <tbody>
-        <tr><th>What runs now?</th><td class="me">Live</td><td>Running sessions, each request as it happens, the saving per minute</td></tr>
-        <tr><th>What did it cost?</th><td class="me">Analytics</td><td>Tokens, cost and saving over time, by session, project and agent. Not by person yet: there are no team roles.</td></tr>
-        <tr><th>What was blocked?</th><td class="me">Protect, Activity</td><td>The decision log: time, decision, rule, tool, program, host, project, session. "Would block" means a rule in Monitor recorded the call and let it run. Export as CSV or JSON Lines.</td></tr>
-        <tr><th>What did no rule cover?</th><td class="me">Protect, Activity</td><td>Programs, sites and tool servers your agents used, most used first, each with Block and Allow</td></tr>
-        <tr><th>Who changed a rule?</th><td class="me">Protect, History</td><td>Who, how, the rule before and after, the reason, and whether it loosens the policy</td></tr>
+        <tr><th>现在在跑什么？</th><td class="me">Live</td><td>正在运行的会话、每个请求的实时动态、每分钟的节省</td></tr>
+        <tr><th>花了多少钱？</th><td class="me">Analytics</td><td>一段时间内的 token、成本与节省，可按会话、项目和智能体拆分。还不能按人拆分：目前没有团队角色。</td></tr>
+        <tr><th>拦下了什么？</th><td class="me">Protect、Activity</td><td>裁决日志：时间、裁决、规则、工具、程序、主机、项目、会话。“本会拦截”表示 Monitor 模式下的规则记录了这次调用并放行。可导出为 CSV 或 JSON Lines。</td></tr>
+        <tr><th>哪条规则都没覆盖到什么？</th><td class="me">Protect、Activity</td><td>智能体用过的程序、网站和工具服务器，按使用次数从多到少，每项都带 Block 和 Allow</td></tr>
+        <tr><th>规则是谁改的？</th><td class="me">Protect、历史</td><td>谁改的、怎么改的、改动前后的规则、理由，以及是否放宽了策略</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">Related: <a href="/docs-cn/context-mode/solutions/secure-coding-agents">secure coding agents</a>, <a href="/docs-cn/context-mode/solutions/cut-agent-spend">cut agent spend</a>, <a href="/docs-cn/context-mode/solutions/team-standards">team standards</a>.</p>
+    <p class="p-src">相关：<a href="/docs-cn/context-mode/solutions/secure-coding-agents">智能体防护栏</a>、<a href="/docs-cn/context-mode/solutions/cut-agent-spend">削减智能体开销</a>、<a href="/docs-cn/context-mode/solutions/team-standards">团队规范</a>。</p>
   </div>
 </section>
 
 <section class="chapter p-sec" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
-    <div class="p-grid c2"><div><b><a href="/docs-cn/context-mode/protect">Protect</a></b><p>Checks every tool call before it runs. Logs each block and each rule change.</p></div><div><b><a href="/docs-cn/context-mode/docs/protect">Protect docs</a></b><p>The decision log fields, the History tab and how to verify the hash chain.</p></div><div><b><a href="/docs-cn/context-mode/docs/how-saving-works">Live and Analytics</a></b><p>How the console's ledger prices each request, and where you see the saving.</p></div><div><b><a href="/docs-cn/context-mode/pricing">Pricing</a></b><p>Live, Analytics and Protect are in every plan, Free included. For a team, see <a href="/docs-cn/context-mode/pricing">Standard</a>.</p></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">这里<em>用了什么。</em></h2></div></div>
+    <div class="p-grid c2"><div><b><a href="/docs-cn/context-mode/protect">Protect</a></b><p>在每次工具调用运行之前核查，并记录每一次拦截和每一次规则改动。</p></div><div><b><a href="/docs-cn/context-mode/docs/protect">Protect 文档</a></b><p>裁决日志的字段、历史标签页，以及如何核验哈希链。</p></div><div><b><a href="/docs-cn/context-mode/docs/how-saving-works">Live 与 Analytics</a></b><p>控制台账本如何给每个请求计价，以及在哪儿看节省。</p></div><div><b><a href="/docs-cn/context-mode/pricing">定价</a></b><p>Live、Analytics 和 Protect 包含在每个套餐里，免费档也不例外。团队使用请看<a href="/docs-cn/context-mode/pricing">Standard</a>。</p></div></div>
   </div>
 </section>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Know what your agents did. <em>Show it to an auditor.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free every month, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="agent-visibility">Get started free →</a><a href="/docs-cn/context-mode/pricing" class="sec">See Standard →</a></div>
+      <h2>智能体做过什么，你一清二楚。<em>还能拿给审计师看。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 接好你的智能体。每月 10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="agent-visibility">免费开始 →</a><a href="/docs-cn/context-mode/pricing" class="sec">了解 Standard →</a></div>
     </div></div>
   </div>
 </section>

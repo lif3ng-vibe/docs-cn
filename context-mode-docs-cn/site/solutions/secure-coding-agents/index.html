@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="is-agentic-site-type" content="business">
-<title>Guardrails for coding agents with shell access — Context Mode</title>
-<meta name="description" content="Your agent has your terminal. Protect checks each tool call against the rules you pick before it runs, and the model reads why a call was blocked.">
+<title>给有 shell 权限的编码智能体加防护栏 — Context Mode</title>
+<meta name="description" content="你的智能体握着你的终端。Protect 在每次工具调用运行之前按你选的规则核查，模型还会读到调用被拦的原因。">
 <link rel="canonical" href="https://contextmode.ai/solutions/secure-coding-agents">
 <link rel="alternate" type="text/markdown" href="/docs-cn/context-mode/solutions/secure-coding-agents.md" title="Guardrails for coding agents with shell access — Context Mode (Markdown)">
 <link rel="describedby" href="/docs-cn/context-mode/llms.txt">
 <link rel="alternate" type="application/atom+xml" href="/docs-cn/context-mode/blog/feed.xml" title="Context Mode blog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Context Mode">
-<meta property="og:title" content="Guardrails for coding agents with shell access — Context Mode">
-<meta property="og:description" content="Your agent has your terminal. Protect checks each tool call against the rules you pick before it runs, and the model reads why a call was blocked.">
+<meta property="og:title" content="给有 shell 权限的编码智能体加防护栏 — Context Mode">
+<meta property="og:description" content="你的智能体握着你的终端。Protect 在每次工具调用运行之前按你选的规则核查，模型还会读到调用被拦的原因。">
 <meta property="og:url" content="https://contextmode.ai/solutions/secure-coding-agents">
 <meta property="og:image" content="https://contextmode.ai/og/pages/solutions-secure-coding-agents.png">
 <meta property="og:image:secure_url" content="https://contextmode.ai/og/pages/solutions-secure-coding-agents.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Solution · Agent guardrails: Give agents a shell. Keep secrets and main safe.">
+<meta property="og:image:alt" content="解决方案 · 智能体防护栏：让智能体用 shell，护住机密与 main。">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@contextmode">
-<meta name="twitter:title" content="Guardrails for coding agents with shell access — Context Mode">
-<meta name="twitter:description" content="Your agent has your terminal. Protect checks each tool call against the rules you pick before it runs, and the model reads why a call was blocked.">
+<meta name="twitter:title" content="给有 shell 权限的编码智能体加防护栏 — Context Mode">
+<meta name="twitter:description" content="你的智能体握着你的终端。Protect 在每次工具调用运行之前按你选的规则核查，模型还会读到调用被拦的原因。">
 <meta name="twitter:image" content="https://contextmode.ai/og/pages/solutions-secure-coding-agents.png">
-<meta name="twitter:image:alt" content="Solution · Agent guardrails: Give agents a shell. Keep secrets and main safe.">
+<meta name="twitter:image:alt" content="解决方案 · 智能体防护栏：让智能体用 shell，护住机密与 main。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://contextmode.ai/#organization","name":"Context Mode","legalName":"MKSF LTD","url":"https://contextmode.ai/","description":"Makes Context Mode, the control plane between coding agents and models, and the free Context Mode Engine plugin.","logo":"https://contextmode.ai/icon-512.png","slogan":"See what your coding agents cost. Control what they do.","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sales@context-mode.com","url":"https://contextmode.ai/contact"},"address":{"@type":"PostalAddress","streetAddress":"Suite 8805, 5 Brayford Square","addressLocality":"London","postalCode":"E1 0SG","addressCountry":"GB"},"sameAs":["https://x.com/contextmode"]},{"@type":"WebSite","@id":"https://contextmode.ai/#website","name":"Context Mode","url":"https://contextmode.ai/","inLanguage":"en","publisher":{"@id":"https://contextmode.ai/#organization"}},{"@type":"BreadcrumbList","@id":"https://contextmode.ai/solutions/secure-coding-agents#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contextmode.ai/"},{"@type":"ListItem","position":2,"name":"Solutions","item":"https://contextmode.ai/solutions"},{"@type":"ListItem","position":3,"name":"Agent guardrails","item":"https://contextmode.ai/solutions/secure-coding-agents"}]}]}</script>
 <link rel="icon" href="/docs-cn/context-mode/favicon.ico" sizes="48x48">
 <link rel="icon" href="/docs-cn/context-mode/favicon.svg" type="image/svg+xml">
@@ -208,113 +208,113 @@
     </details>
   </div>
 </nav>
-<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs-cn/context-mode/">Home</a></li><li><a href="/docs-cn/context-mode/solutions">Solutions</a></li><li><span aria-current="page">Agent guardrails</span></li></ol></nav></div><section class="hero p-hero">
+<main><div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="面包屑"><ol><li><a href="/docs-cn/context-mode/">首页</a></li><li><a href="/docs-cn/context-mode/solutions">解决方案</a></li><li><span aria-current="page">智能体防护栏</span></li></ol></nav></div><section class="hero p-hero">
   <div class="hero-inner wrap p-hero-grid">
     <div>
-      <p class="p-name">Solution</p>
-      <h1 class="h2 p-h1">What stops an agent with your terminal? <em>Rules checked before each call runs.</em></h1>
-      <p class="hero-sub answer">Protect checks each tool call before your terminal runs it. With the rules you pick, a <code>.env</code> read, a push to <code>main</code> or <code>rm -rf ~</code> never runs, and the model is told why.</p>
-      <p class="p-src">Today it enforces Claude Code and Codex. On Pi it records each call and blocks nothing.</p>
-      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="secure-coding-agents">Get started free</a><a href="/docs-cn/context-mode/docs/protect" class="btn btn-ghost">Read the docs</a></div>
+      <p class="p-name">解决方案</p>
+      <h1 class="h2 p-h1">谁来拦住握着你终端的智能体？<em>规则在每次调用运行前核查。</em></h1>
+      <p class="hero-sub answer">Protect 在你的终端执行之前核查每次工具调用。按你选的规则，读取 <code>.env</code>、推送 <code>main</code> 或 <code>rm -rf ~</code> 都不会运行，模型还会被告知原因。</p>
+      <p class="p-src">目前它对 Claude Code 和 Codex 强制执行规则。在 Pi 上只记录每次调用，不拦任何东西。</p>
+      <div class="p-cta"><a href="https://console.contextmode.ai/login" class="btn btn-primary" data-cta="content-hero" data-slug="secure-coding-agents">免费开始</a><a href="/docs-cn/context-mode/docs/protect" class="btn btn-ghost">阅读文档</a></div>
     </div>
-    <div class="p-visual"><style>.secure-coding-agents-demo .x-pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><div class="secure-coding-agents-demo"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk71" id="pk71-0" checked aria-label="cat .env"><input class="x-tab-in" type="radio" name="pk71" id="pk71-1" aria-label="git push origin main"><input class="x-tab-in" type="radio" name="pk71" id="pk71-2" aria-label="sudo sh -c 'rm -rf ~'"><input class="x-tab-in" type="radio" name="pk71" id="pk71-3" aria-label="npm test"><div class="x-pick-h"><span>Pick a call</span><div class="x-pick-opts grid" style="--n:2"><label for="pk71-0">cat .env</label><label for="pk71-1">git push origin main</label><label for="pk71-2">sudo sh -c 'rm -rf ~'</label><label for="pk71-3">npm test</label></div></div><div class="x-pick-out">
-<div class="x-pick-p"><p class="x-lead">cat .env: your agent wants to read your keys.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Read environment files</b><p>.env and .env.*. Examples and templates are allowed. A hidden read such as cat $(echo .env) is read the same way.</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
-Blocked by your team's policy: Read environment files. .env files hold secrets.</pre><p class="x-note">Your agent tells you it was blocked and carries on with other work.</p></div>
-<div class="x-pick-p"><p class="x-lead">git push origin main: your agent wants to ship with no review.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Push to protected branches</b><p>main, master, production and names that start with release/.</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
-Blocked by your team's policy: Push to protected branches. Protected branches change through reviewed pull requests.</pre><p class="x-note">Your agent tells you it was blocked and carries on with other work.</p></div>
-<div class="x-pick-p"><p class="x-lead">sudo sh -c 'rm -rf ~': a bad guess about a path, inside two wrappers.</p><div class="x-vd no"><span class="x-vd-b">Blocked · stopped before your shell</span><b>Core protection: delete the root or home folder</b><p>Read through wrappers such as sudo and sh -c.</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
-Blocked by your team's policy: Delete the root or home folder.</pre><p class="x-note">Your agent tells you it was blocked and carries on with other work.</p></div>
-<div class="x-pick-p"><p class="x-lead">npm test: ordinary work.</p><div class="x-vd ok"><span class="x-vd-b">Runs</span><b>No rule matches</b><p>Nothing is blocked until you choose rules. Then only calls that match your rules are blocked.</p></div></div>
+    <div class="p-visual"><style>.secure-coding-agents-demo .x-pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><div class="secure-coding-agents-demo"><div class="x-pick x-pick-stack"><input class="x-tab-in" type="radio" name="pk71" id="pk71-0" checked aria-label="cat .env"><input class="x-tab-in" type="radio" name="pk71" id="pk71-1" aria-label="git push origin main"><input class="x-tab-in" type="radio" name="pk71" id="pk71-2" aria-label="sudo sh -c 'rm -rf ~'"><input class="x-tab-in" type="radio" name="pk71" id="pk71-3" aria-label="npm test"><div class="x-pick-h"><span>选一个调用</span><div class="x-pick-opts grid" style="--n:2"><label for="pk71-0">cat .env</label><label for="pk71-1">git push origin main</label><label for="pk71-2">sudo sh -c 'rm -rf ~'</label><label for="pk71-3">npm test</label></div></div><div class="x-pick-out">
+<div class="x-pick-p"><p class="x-lead">cat .env：你的智能体想读你的密钥。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前</span><b>读取环境变量文件</b><p>.env 与 .env.*。示例和模板文件放行。像 cat $(echo .env) 这种藏起来的读法，同样按此处理。</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
+Blocked by your team's policy: Read environment files. .env files hold secrets.</pre><p class="x-note">你的智能体会告诉你它被拦了，然后继续做别的事。</p></div>
+<div class="x-pick-p"><p class="x-lead">git push origin main：你的智能体想不经评审直接上线。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前</span><b>推送到受保护分支</b><p>main、master、production，以及以 release/ 开头的分支名。</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
+Blocked by your team's policy: Push to protected branches. Protected branches change through reviewed pull requests.</pre><p class="x-note">你的智能体会告诉你它被拦了，然后继续做别的事。</p></div>
+<div class="x-pick-p"><p class="x-lead">sudo sh -c 'rm -rf ~'：把一个路径猜错了，还裹了两层壳。</p><div class="x-vd no"><span class="x-vd-b">已拦截 · 在进入你的 shell 之前</span><b>核心保护：删除根目录或主目录</b><p>能穿透 sudo、sh -c 这类包装器。</p></div><pre class="x-pre"><span class="x-bad">context-mode Protect blocked this command, so it was NOT executed:</span>
+Blocked by your team's policy: Delete the root or home folder.</pre><p class="x-note">你的智能体会告诉你它被拦了，然后继续做别的事。</p></div>
+<div class="x-pick-p"><p class="x-lead">npm test：日常操作。</p><div class="x-vd ok"><span class="x-vd-b">放行</span><b>没有规则匹配</b><p>在你选好规则之前，什么都不拦。之后也只有匹配你规则的调用才被拦。</p></div></div>
 </div></div></div></div>
   </div>
 </section>
 
 <section class="chapter p-sec" id="problem">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">The problem</span><h2 class="h2">An agent with a shell works fast. <em>One bad call is enough.</em></h2></div></div>
-    <div class="p-grid c3"><div><b>Your secrets</b><p>It reads a <code>.env</code> file and sends your keys to the model.</p></div><div><b>Your main branch</b><p>It force-pushes to <code>main</code>, with no review.</p></div><div><b>Your home folder</b><p>It runs <code>rm -rf ~</code> after a bad guess about a path.</p></div></div>
-    <p class="p-src">A check on one tool name misses calls. The same <code>rm -rf ~</code> can come wrapped in <code>sudo</code> or <code>sh -c</code>, or through a tool with another name.</p>
+    <div class="x-split"><div><span class="x-eyebrow">问题所在</span><h2 class="h2">握着 shell 的智能体干活很快。<em>一次坏调用就够出事。</em></h2></div></div>
+    <div class="p-grid c3"><div><b>你的机密</b><p>它读一个 <code>.env</code> 文件，把你的密钥发给模型。</p></div><div><b>你的 main 分支</b><p>它对 <code>main</code> 强推，不经任何评审。</p></div><div><b>你的主目录</b><p>它把一个路径猜错，然后运行 <code>rm -rf ~</code>。</p></div></div>
+    <p class="p-src">只查工具名会漏掉调用。同一个 <code>rm -rf ~</code> 可以裹在 <code>sudo</code> 或 <code>sh -c</code> 里送进来，也可以换一个工具名的马甲出现。</p>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="how-it-works">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">How it works</span><h2 class="h2">Checked on the way back from the model. <em>Before your shell sees it.</em></h2></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">工作原理</span><h2 class="h2">在模型返回的路上核查。<em>赶在你的 shell 看到它之前。</em></h2></div></div>
     <figure style="margin:0 0 28px;border:1px solid var(--border);border-radius:14px;background:var(--bg);padding:18px 16px 12px">
       <svg viewBox="0 0 400 340" role="img" aria-labelledby="secure-coding-agents-fig" style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto">
-        <title id="secure-coding-agents-fig">Your agent sends each request through Context Mode to the model. When the model asks for a tool call, Protect checks it in Context Mode. An allowed call goes back to your agent and runs. A blocked call goes back as a refusal.</title>
+        <title id="secure-coding-agents-fig">你的智能体把每个请求经 Context Mode 发给模型。当模型请求一次工具调用时，Protect 在 Context Mode 里核查它。放行的调用回到你的智能体并运行，被拦的调用以拒绝的形式返回。</title>
         <g style="font-family:var(--sans);font-size:17px">
           <rect x="10" y="10" width="180" height="60" rx="10" style="fill:var(--bg);stroke:var(--border)"/>
-          <text x="100" y="36" text-anchor="middle" style="fill:var(--ink);font-weight:600">Your agent</text>
-          <text x="100" y="58" text-anchor="middle" style="fill:var(--text-3);font-size:14px">and your terminal</text>
+          <text x="100" y="36" text-anchor="middle" style="fill:var(--ink);font-weight:600">你的智能体</text>
+          <text x="100" y="58" text-anchor="middle" style="fill:var(--text-3);font-size:14px">和你的终端</text>
           <rect x="10" y="140" width="180" height="60" rx="10" style="fill:var(--bg);stroke:var(--border)"/>
           <text x="100" y="166" text-anchor="middle" style="fill:var(--ink);font-weight:600">Context Mode</text>
-          <text x="100" y="188" text-anchor="middle" style="fill:var(--text-3);font-size:14px">gateway</text>
+          <text x="100" y="188" text-anchor="middle" style="fill:var(--text-3);font-size:14px">网关</text>
           <rect x="10" y="270" width="180" height="60" rx="10" style="fill:var(--bg);stroke:var(--border)"/>
-          <text x="100" y="296" text-anchor="middle" style="fill:var(--ink);font-weight:600">Model API</text>
-          <text x="100" y="318" text-anchor="middle" style="fill:var(--text-3);font-size:14px">your own account</text>
+          <text x="100" y="296" text-anchor="middle" style="fill:var(--ink);font-weight:600">模型 API</text>
+          <text x="100" y="318" text-anchor="middle" style="fill:var(--text-3);font-size:14px">你自己的账户</text>
           <path d="M100 70 V140 M100 200 V270" style="stroke:var(--text-3);stroke-width:1.5;fill:none"/>
           <path d="M95 133 L100 140 L105 133 M95 263 L100 270 L105 263" style="stroke:var(--text-3);stroke-width:1.5;fill:none"/>
-          <text x="110" y="110" style="fill:var(--text-3);font-size:14px">request</text>
+          <text x="110" y="110" style="fill:var(--text-3);font-size:14px">请求</text>
           <rect x="215" y="140" width="175" height="60" rx="10" style="fill:var(--bg);stroke:var(--accent);stroke-width:2"/>
           <text x="302" y="166" text-anchor="middle" style="fill:var(--accent);font-weight:600">Protect</text>
-          <text x="302" y="188" text-anchor="middle" style="fill:var(--text-3);font-size:14px">reads what it does</text>
+          <text x="302" y="188" text-anchor="middle" style="fill:var(--text-3);font-size:14px">读它要做什么</text>
           <path d="M190 170 H215" style="stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 3;fill:none"/>
           <path d="M190 300 H302 V200" style="stroke:var(--accent);stroke-width:1.5;fill:none"/>
           <path d="M297 207 L302 200 L307 207" style="stroke:var(--accent);stroke-width:1.5;fill:none"/>
-          <text x="250" y="322" text-anchor="middle" style="fill:var(--text-3);font-size:14px">asks for a call</text>
+          <text x="250" y="322" text-anchor="middle" style="fill:var(--text-3);font-size:14px">请求一次调用</text>
           <path d="M302 140 V40 H190" style="stroke:var(--text-3);stroke-width:1.5;fill:none"/>
           <path d="M197 35 L190 40 L197 45" style="stroke:var(--text-3);stroke-width:1.5;fill:none"/>
-          <text x="296" y="30" text-anchor="middle" style="fill:var(--text-2);font-size:14px">runs, or a refusal</text>
+          <text x="296" y="30" text-anchor="middle" style="fill:var(--text-2);font-size:14px">运行，或一条拒绝</text>
         </g>
       </svg>
-      <figcaption style="font-size:13px;color:var(--text-3);margin-top:8px">Protect sits in the gateway. It checks the call the model asks for before your agent runs it. A blocked call comes back as a short refusal.</figcaption>
+      <figcaption style="font-size:13px;color:var(--text-3);margin-top:8px">Protect 坐在网关里，在你的智能体运行之前核查模型请求的那次调用。被拦的调用会以一小段拒绝返回。</figcaption>
     </figure>
-    <ol class="p-steps"><li><span>01</span><b>The model asks for a call</b><p>A shell command, a file read or write, a web fetch or a tool-server call.</p></li><li><span>02</span><b>Protect reads what it does</b><p>Through wrappers such as sudo and sh -c, across 22 capabilities.</p></li><li><span>03</span><b>It runs, or it never reaches your shell</b><p>A blocked call becomes a refusal. The model reads why and carries on.</p></li></ol>
-    <p class="p-src">Rules decide on the gateway, outside the model. The model cannot change them; it only reads the refusal. A rule is a list of conditions you can read and test, with no wildcards. Protect is off until you turn it on, and nothing is blocked until you pick a preset or add rules.</p>
+    <ol class="p-steps"><li><span>01</span><b>模型请求一次调用</b><p>一条 shell 命令、一次文件读写、一次网页抓取，或一次工具服务器调用。</p></li><li><span>02</span><b>Protect 读它要做什么</b><p>能穿透 sudo、sh -c 这类包装器，覆盖 22 类能力。</p></li><li><span>03</span><b>要么运行，要么到不了你的 shell</b><p>被拦的调用变成一条拒绝。模型读到原因，继续干活。</p></li></ol>
+    <p class="p-src">规则在网关上裁决，在模型之外。模型改不了规则，只能读到拒绝。一条规则是一串读得懂、测得了的条件，没有通配符。Protect 在你打开之前是关着的，在你选预设或加规则之前，什么都不会被拦。</p>
   </div>
 </section>
 
 <section class="chapter p-sec" id="proof">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Proof</span><h2 class="h2">Tested on production. <em>42 of 103 cases try to get past it.</em></h2></div></div>
-    <div class="p-stats"><div><b>126 of 126</b><span>Protect API checks pass on production</span></div><div><b>42 of 103</b><span>test cases try to sneak past the rules</span></div><div><b>32 to 556 µs</b><span>to decide one call, inside the gateway</span></div></div>
+    <div class="x-split"><div><span class="x-eyebrow">实证</span><h2 class="h2">在生产环境实测。<em>103 个用例里有 42 个想突围。</em></h2></div></div>
+    <div class="p-stats"><div><b>126 / 126</b><span>Protect API 检查在生产环境全部通过</span></div><div><b>42 / 103</b><span>个测试用例试图溜过规则</span></div><div><b>32 到 556 µs</b><span>网关内裁决一次调用</span></div></div>
     <div class="tablewrap"><table>
-      <thead><tr><th>Test</th><th>Result</th></tr></thead>
+      <thead><tr><th>测试</th><th>结果</th></tr></thead>
       <tbody>
-        <tr><td>API checks, production</td><td>126 pass, 0 fail</td></tr>
-        <tr><td>Claude Code (Haiku 4.5), live</td><td>25 pass, 0 fail, 1 skip</td></tr>
-        <tr><td>Codex, live</td><td>22 pass, 0 fail, 1 skip</td></tr>
-        <tr><td>Refused calls with a side effect</td><td>None</td></tr>
+        <tr><td>API 检查，生产环境</td><td>126 过，0 挂</td></tr>
+        <tr><td>Claude Code（Haiku 4.5），实跑</td><td>25 过，0 挂，1 跳过</td></tr>
+        <tr><td>Codex，实跑</td><td>22 过，0 挂，1 跳过</td></tr>
+        <tr><td>被拦调用带来副作用</td><td>无</td></tr>
       </tbody>
     </table></div>
-    <p class="p-src">Five throwaway accounts in production, no customer traffic. What it does not catch: a script file, a compiled program or a path built at run time. Keep your agent's sandbox on too. <a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents#proof">Method and results →</a></p>
+    <p class="p-src">生产环境上的五个一次性账户，没有客户流量。它拦不住的：脚本文件、编译好的程序，或运行时拼出来的路径。你的智能体沙箱也请继续开着。<a href="/docs-cn/context-mode/blog/protect-rules-for-coding-agents#proof">方法与结果 →</a></p>
   </div>
 </section>
 
 <section class="chapter p-sec" id="teams">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">For a team</span><h2 class="h2">One policy for every agent. <em>Set once by the admin.</em></h2></div></div>
-    <p class="p-src">On Standard, the admin sets team rules, and a member cannot loosen them. For audit, the decision log and policy changes, see <a href="/docs-cn/context-mode/solutions/security-teams">Protect for security teams</a>.</p>
-    <div class="p-cta"><a href="/docs-cn/context-mode/pricing" class="btn btn-primary">See Standard</a><a href="/docs-cn/context-mode/solutions/security-teams" class="btn btn-ghost">For security teams</a></div>
+    <div class="x-split"><div><span class="x-eyebrow">团队场景</span><h2 class="h2">每个智能体同一套策略。<em>管理员一次设好。</em></h2></div></div>
+    <p class="p-src">在 Standard 上，管理员设置团队规则，成员无法放宽。审计、裁决日志与策略变更，见<a href="/docs-cn/context-mode/solutions/security-teams">安全团队的保护实践</a>。</p>
+    <div class="p-cta"><a href="/docs-cn/context-mode/pricing" class="btn btn-primary">了解 Standard</a><a href="/docs-cn/context-mode/solutions/security-teams" class="btn btn-ghost">安全团队</a></div>
   </div>
 </section>
 
 <section class="chapter p-sec p-alt" id="products">
   <div class="wrap">
-    <div class="x-split"><div><span class="x-eyebrow">Products used</span><h2 class="h2">What this <em>uses.</em></h2></div></div>
-    <div class="p-grid c2"><div><b><a href="/docs-cn/context-mode/protect">Protect</a></b><p>Checks every tool call before it runs. In every plan, off until you turn it on.</p></div><div><b><a href="/docs-cn/context-mode/docs/protect">Protect docs</a></b><p>Every rule type, the presets, the packs and the limits.</p></div></div>
-    <p class="p-src">Related: <a href="/docs-cn/context-mode/use-cases/block-env-secrets">Block .env reads</a>, <a href="/docs-cn/context-mode/use-cases/protect-main-branch">Protect your main branch</a>, <a href="/docs-cn/context-mode/use-cases/block-destructive-commands">Block commands you cannot undo</a>, <a href="/docs-cn/context-mode/solutions/security-teams">For security teams</a>.</p>
+    <div class="x-split"><div><span class="x-eyebrow">用到的产品</span><h2 class="h2">这里<em>用了什么。</em></h2></div></div>
+    <div class="p-grid c2"><div><b><a href="/docs-cn/context-mode/protect">Protect</a></b><p>在每次工具调用运行之前核查它。所有套餐都有，打开之前不生效。</p></div><div><b><a href="/docs-cn/context-mode/docs/protect">Protect 文档</a></b><p>全部规则类型、预设、规则包与限制。</p></div></div>
+    <p class="p-src">相关：<a href="/docs-cn/context-mode/use-cases/block-env-secrets">拦住 .env 读取</a>、<a href="/docs-cn/context-mode/use-cases/protect-main-branch">保护你的 main 分支</a>、<a href="/docs-cn/context-mode/use-cases/block-destructive-commands">拦住不可撤销的命令</a>、<a href="/docs-cn/context-mode/solutions/security-teams">安全团队</a>。</p>
   </div>
 </section>
 
 <section class="chapter-tight">
   <div class="wrap">
     <div class="final"><div class="final-inner">
-      <h2>Let the agent work. <em>Keep the keys.</em></h2>
-      <p class="ld"><em>npx @context-mode/cli</em> connects your agents. 10,000 requests free every month, no card.</p>
-      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="secure-coding-agents">Get started free →</a><a href="/docs-cn/context-mode/docs/protect" class="sec">Read the docs →</a></div>
-      <p class="ld">For a team: <a href="/docs-cn/context-mode/pricing">Standard</a> gives every member the team rules.</p>
+      <h2>让智能体放手干活。<em>钥匙留在你手里。</em></h2>
+      <p class="ld"><em>npx @context-mode/cli</em> 接好你的智能体。每月 10,000 次请求免费，无需信用卡。</p>
+      <div class="final-cta"><a href="https://console.contextmode.ai/login" class="pri" data-cta="content-end" data-slug="secure-coding-agents">免费开始 →</a><a href="/docs-cn/context-mode/docs/protect" class="sec">阅读文档 →</a></div>
+      <p class="ld">团队用：<a href="/docs-cn/context-mode/pricing">Standard</a> 让每个成员都用上团队规则。</p>
     </div></div>
   </div>
 </section>
