@@ -36,7 +36,7 @@
 | S3 | 设计回帖 + needs-input + STATUS=paused:needs-input | - | ✅ | （见 git log） |
 | S4 | 用户 /reply 追加 10 方向：设计稿 D–M + Playwright 截图 + 范围清点（124 篇口径）+ 回帖 | - | ✅ | （见 git log） |
 | S5 | 第 3 轮开工：定案 M+字体切换+候选1；Starlight 骨架（astro.config 全量 sidebar 123 slug）+ 自定义首页 + SiteTitle 字体按钮 + theme M CSS + readme.md 落站 + 70 占位页 + public/!/ 资产全量 | 74 页构建绿 | ✅ | （见 git log） |
-| S6 | 机械收录 74 篇：changelog 12 + videos 8 + presentation 1（英文原文+未译条）、附录 53（围栏原样收录）+ 附录内链改写 | 74 | ⬜ | - |
+| S6 | 机械收录 74 篇：changelog 12 + videos 8 + presentation 1（英文原文+未译条）、附录 53（围栏原样收录）+ 相对链按源深度归一化 | 74 | ✅ | （见 git log） |
 | S7 | best-practice 8 篇全译（claude-settings 172KB / claude-commands 41KB 单独子代理分节翻） | 8 | ⬜ | - |
 | S8 | tutorial 5 + tips 9 全译 | 14 | ⬜ | - |
 | S9 | implementation 6 + 工作流 8 + CLAUDE.md 全译 | 15 | ⬜ | - |
@@ -46,7 +46,9 @@
 
 ## 下一步
 
-S6 机械收录批次：写 codemod（/tmp/ccbp-tools/collect.js）把 changelog/videos/presentation 英文原文入站（frontmatter 中文标题 + 未译说明条 + 内链改写），附录 53 篇 4 反引号围栏原样收录。随后 S7 起按批次翻译（子代理 ≤2 并发、一次回复一文件、GLOSSARY 注入、锚点映射入 `.anchor-maps/`）。全部批次完成后 S11 终检 → S12 阶段 B/C。
+S7 翻译批次启动：best-practice 8 篇全译（claude-settings 172KB / claude-commands 41KB 单独子代理分节翻），子代理 ≤2 并发、一次回复一文件、GLOSSARY 注入、锚点映射入 `.translation-state/anchor-maps/`。随后 S8（tutorial+tips 14）→ S9（implementation+工作流+CLAUDE.md 15）→ S10（reports 12）→ S11 终检 → S12 阶段 B/C。
+
+站点现状：127 页构建绿（含首页与 404）；翻译覆盖=仅 readme.md；其余 48 篇核心为占位页（frontmatter 标题已定，正文待批次落地）。
 
 环境备忘（截图/演练用）：本 CI 环境 Playwright 1.57 **装不了 chromium**（ubuntu 26.04 不支持），截图一律加 `--channel=chrome` 用系统 Chrome。
 
