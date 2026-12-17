@@ -38,7 +38,7 @@
 | S5 | 第 3 轮开工：定案 M+字体切换+候选1；Starlight 骨架（astro.config 全量 sidebar 123 slug）+ 自定义首页 + SiteTitle 字体按钮 + theme M CSS + readme.md 落站 + 70 占位页 + public/!/ 资产全量 | 74 页构建绿 | ✅ | （见 git log） |
 | S6 | 机械收录 74 篇：changelog 12 + videos 8 + presentation 1（英文原文+未译条）、附录 53（围栏原样收录）+ 相对链按源深度归一化 | 74 | ✅ | （见 git log） |
 | S7 | best-practice 8 篇全译（settings 172KB 分 7 轮、commands 41KB;settings 6 处 CJK 粗体闭合主线程回修） | 8 | ✅ | 0a8e312a + 本次 |
-| S8 | tutorial 5 + tips 9 全译 | 14 | ⬜ | - |
+| S8 | tutorial 5 + tips 9 全译(3 处 CJK 粗体闭合/linux 代码块注释主线程回修) | 14 | ✅ | （见 git log） |
 | S9 | implementation 6 + 工作流 8 + CLAUDE.md 全译 | 15 | ⬜ | - |
 | S10 | reports 12 全译 | 12 | ⬜ | - |
 | S11 | 终检：残留扫描 + CJK 粗体闭合扫描 + 术语 grep 统一 + 锚点核对回修 + README 站内说明 | - | ⬜ | - |
