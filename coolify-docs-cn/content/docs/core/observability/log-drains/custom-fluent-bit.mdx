@@ -8,6 +8,7 @@ import {
   Box2,
   Globe3,
   Layers,
+  Refresh,
   Server,
   Settings,
   Warning22,
@@ -19,13 +20,13 @@ import {
 
 <CoolCallout icon={ArrowsRight} title="简要版本">
 
-提供一份完整的 Fluent Bit 2.0 配置，让它在端口 `24224` 上接受 `forward` 协议，并把记录发送到你的目标。Coolify 负责写入配置、启动 `coolify-log-drain`，并把已开启转发的资源容器接入其中。
+提供一份完整的 Fluent Bit 5.1 配置，让它在端口 `24224` 上接受 `forward` 协议，并把记录发送到你的目标。Coolify 负责写入配置、启动 `coolify-log-drain`，并把已开启转发的资源容器接入其中。
 
 </CoolCallout>
 
 <CoolCallout type="warning" icon={Warning22} title="Coolify 不校验 Fluent Bit 语法">
 
-Coolify 只检查 **Fluent Bit 配置**是否为空。一条无效的指令、一个不可用的插件或被拒绝的凭据，都可能让 `coolify-log-drain` 停止运行或无法投递日志。
+Coolify 会拦截部分插件与指令，但不检查 Fluent Bit 语法。一条无效的指令、一个不可用的插件或被拒绝的凭据，都可能让 `coolify-log-drain` 停止运行或无法投递日志。
 
 </CoolCallout>
 
@@ -56,7 +57,7 @@ Coolify 只检查 **Fluent Bit 配置**是否为空。一条无效的指令、�
 
 在编写配置之前，请先阅读 [Fluent Bit 配置文档](https://docs.fluentbit.io/manual/administration/configuring-fluent-bit/classic-mode/configuration-file)。
 
-配置中包含凭据时，应将其视为敏感内容。Coolify 不会为服务商机密提供单独的自定义环境变量字段。
+配置中包含凭据时，应将其视为敏感内容。Coolify 不会为服务商机密提供单独的自定义环境变量字段。对于必须以文件形式提供的机密（例如 Google Cloud 服务账号密钥），请参阅[使用凭据与证书文件](#使用凭据与证书文件)。
 
 ---
 
@@ -70,14 +71,14 @@ Coolify 只检查 **Fluent Bit 配置**是否为空。一条无效的指令、�
   steps={[
     '保存主配置',
     '写入服务器文件',
-    '启动 Fluent Bit 2.0',
+    '启动 Fluent Bit 5.1',
     '接收资源记录',
     '把记录发送到目标',
   ]}
   list={[
     <>Coolify 保存<strong>Fluent Bit 配置</strong>与可选的<strong>解析器配置</strong>。</>,
     '它会把受管文件写入资源服务器上的 `/data/coolify/log-drains` 目录。',
-    '`coolify-log-drain` 容器基于镜像 `cr.fluentbit.io/fluent/fluent-bit:2.0` 启动，启动参数为 `-c /fluent-bit.conf`。',
+    '`coolify-log-drain` 容器基于镜像 `cr.fluentbit.io/fluent/fluent-bit:5.1` 启动，启动参数为 `-c /fluent-bit.conf`。',
     '已开启转发的资源通过 Fluentd 驱动，把 Docker 日志记录发送到 `tcp://127.0.0.1:24224`。',
     '你的过滤器、解析器和输出负责转换并交付这些记录。',
   ]}
@@ -91,8 +92,38 @@ Coolify 只检查 **Fluent Bit 配置**是否为空。一条无效的指令、�
 | `/data/coolify/log-drains/fluent-bit.conf` | **Fluent Bit 配置**中的完整内容 |
 | `/data/coolify/log-drains/parsers.conf` | **解析器配置**中的可选内容 |
 | `/data/coolify/log-drains/docker-compose.yml` | Coolify 托管的 Fluent Bit 服务 |
+| `/data/coolify/log-drains/files/` | 一个空目录，用于存放你自己的文件。Coolify 不会更改其中的文件 |
 
-容器会把这两个配置文件挂载到 `/fluent-bit.conf` 和 `/parsers.conf`。
+容器会把这两个配置文件挂载到 `/fluent-bit.conf` 和 `/parsers.conf`，并把 `files` 目录以只读方式挂载到 `/files`。
+
+每次启动 `coolify-log-drain` 时，Coolify 都会根据你的设置重新写入这些文件。不要直接编辑服务器上的这些文件，因为 Coolify 会覆盖你的修改。请改为在**日志转发**中修改配置。
+
+---
+
+## Fluent Bit 版本与自动更新
+
+自定义转发与内置目标使用相同的 Fluent Bit 镜像。当前镜像为 `cr.fluentbit.io/fluent/fluent-bit:5.1`。
+
+<CoolCallout icon={Refresh} title="运行中的转发会自动更新">
+
+当 Coolify 升级更改了日志转发的镜像或文件时，下一次服务器检查会使用新镜像重新启动 `coolify-log-drain`。你无需禁用再重新启用该转发。
+
+</CoolCallout>
+
+在 Fluent Bit 5.1 之前的 Coolify 版本使用的是 `cr.fluentbit.io/fluent/fluent-bit:2.0`。Fluent Bit 2.0 不再获得安全修复。例如，[VU#761751](https://kb.cert.org/vuls/id/761751) 中 Fluent Bit 漏洞的修复仅包含在 Fluent Bit 4.2.0 及更高版本中。大多数配置无需更改即可在 5.1 上运行。升级 Coolify 之前，请执行以下检查：
+
+1. 如果你的配置通过 `forward` 输出把记录发送到 **Fluentd** 服务器，请在该输出中添加 `retain_metadata_in_forward_mode false`。从 Fluent Bit 5.0.4 起，该选项默认为 `true`，Fluentd 会拒绝这些记录。
+2. 如果你手动修改过服务器上 `/data/coolify/log-drains` 中的文件，请把你的修改复制到 **Fluent Bit 配置**与**解析器配置**中。自动更新会替换服务器上的文件。
+3. 针对你使用的插件，阅读 [Fluent Bit 升级说明](https://docs.fluentbit.io/manual/installation/upgrade-notes)。
+
+如果 Coolify 拦截了你的配置，更新不会开始。正在运行的 `coolify-log-drain` 容器会继续使用旧镜像运行，直到你修复配置。
+
+更新完成后，请确认转发正在运行：
+
+```sh
+docker inspect -f '{{.Config.Image}}' coolify-log-drain
+docker logs --tail 100 coolify-log-drain
+```
 
 ---
 
@@ -126,7 +157,47 @@ Coolify 只检查 **Fluent Bit 配置**是否为空。一条无效的指令、�
 
 该示例并非针对特定服务商的完整配置。启用转发之前，请补充服务商要求的请求头、令牌、负载、重试与 TLS 选项。
 
-只能使用 Coolify 所用 Fluent Bit 2.0 镜像中自带的输入、过滤器、解析器和输出插件。
+只能使用 Coolify 所用 Fluent Bit 5.1 镜像中自带的输入、过滤器、解析器和输出插件。
+
+Coolify 不接受以下插件与指令：
+
+| 不接受的内容 | 所在位置 |
+| :--- | :--- |
+| `lua`、`wasm`、`exec`、`exec_wasi` 与 `file` 插件 | **Fluent Bit 配置** |
+| `@SET` 之外的 `@` 指令（例如 `@INCLUDE`），以及 `plugins_file` 键 | **Fluent Bit 配置** |
+| `[SERVICE]`、`[INPUT]`、`[FILTER]`、`[OUTPUT]`、`[PARSER]` 与 `[MULTILINE_PARSER]` 之外的节 | **Fluent Bit 配置** |
+| `@` 指令 | **解析器配置** |
+| `[PARSER]` 与 `[MULTILINE_PARSER]` 之外的节 | **解析器配置** |
+
+---
+
+## 使用凭据与证书文件
+
+一些输出插件会从文件中读取机密或证书。配置值是单行的，因此无法在配置中放入多行值（例如 PEM 私钥）。
+
+要使用文件：
+
+1. 把文件复制到资源服务器上的 `/data/coolify/log-drains/files/`。Coolify 不会更改或删除该目录中的文件。
+2. 在 **Fluent Bit 配置**中，使用路径 `/files/<name>`。
+3. 禁用再启用该转发，或重新启动它，让 Fluent Bit 读取该文件。
+
+例如，要把日志发送到 Google Cloud Logging，请创建一个具有 **Logs Writer** 角色的服务账号，下载其 JSON 密钥，并把它复制到 `/data/coolify/log-drains/files/gcp.json`：
+
+```ini
+[OUTPUT]
+  Name                       stackdriver
+  Match                      *
+  google_service_credentials /files/gcp.json
+  export_to_project_id       your-project-id
+  resource                   generic_node
+  location                   global
+  namespace                  coolify
+  node_id                    your-server-name
+```
+
+不要用 `service_account_secret` 存放私钥。Fluent Bit 无法从单行配置中读取 PEM 密钥，转发会因 `error creating RSA context` 错误而停止。
+
+TLS 文件也使用同一目录，例如 `tls.ca_file /files/ca.pem`、`tls.crt_file /files/client.pem` 与 `tls.key_file /files/client.key`。
 
 ---
 
@@ -187,7 +258,7 @@ Coolify 只检查 **Fluent Bit 配置**是否为空。一条无效的指令、�
   items={[
     '自动添加 `coolify.server_name`',
     '把 `COOLIFY_APP_NAME` 重命名为 `coolify.app_name`',
-    '排除包含 `127.0.0.1` 的消息',
+    '排除以 `127.0.0.1` 开头的消息',
   ]}
 />
 <CoolCompareColumn
@@ -235,7 +306,8 @@ docker logs --tail 100 coolify-log-drain
 - 确认主配置中有监听端口 `24224` 的 `forward` 输入。
 - 阅读 `docker logs --tail 100 coolify-log-drain` 的输出，排查语法、插件、DNS、TLS 与身份验证错误。
 - 确认主配置引用的每个解析器都存在于**解析器配置**中。
-- 确认所用的插件和选项在 Fluent Bit 2.0 中可用。
+- 确认所用的插件和选项在 Fluent Bit 5.1 中可用。
+- 如果转发在 Coolify 升级后停止，请阅读 [Fluent Bit 版本与自动更新](#fluent-bit-版本与自动更新)。
 - 确认资源的**日志转发（Log drain）**设置已启用，且之后重启过该资源。
 - 确认资源服务器能够访问所配置的输出主机和端口。
 

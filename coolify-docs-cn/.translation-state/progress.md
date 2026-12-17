@@ -19,7 +19,7 @@
 | B0 | 底座：非 md 同步（守本地差异）+ CLI fixture 语料中文化 + 再生 + 删 config.mdx/atlas.json + 带 base 构建演练 | CLI 36 | ✅ |
 | B1 | 新页批（非 CLI added 29）：services 12 / core 11 / applications 2 / mcp 1 / kb 1 / troubleshoot 2 | 29 | ✅ |
 | B2 | services 变更批（changed 97，单页轻量） | 97 | ✅（实际 106 页：上游真实变更面比清单口径多 9 页，全部处理） |
-| B3 | core 变更批（changed 73 + 相关 meta.json） | 73 | ⬜ |
+| B3 | core 变更批（changed 73 + 相关 meta.json） | 73 | ✅（实际 84 页：按上游真实 diff 重算，meta.json 已随 B1 处理；B3a–B3e 五个子批全部落位） |
 | B4 | applications 变更 35 + api 7 + 根级入门 5（+ meta.json） | 47 | ⬜ |
 | B5 | databases 19 + troubleshoot 12 + integrations 6 | 37 | ⬜ |
 | B6 | mcp 21 + knowledge-base 2 + contribute 3 | 26 | ⬜ |
@@ -36,8 +36,12 @@
 
 - [x] B3a（2026-12-17，130f5ce8）：B3 实际页面数按上游真实 diff 修正为 **84 页**（progress.md 初版估 73）；17 页微改批手工定点完成（S3 Storage→Storage 改名 3 页、log-drains 过滤器描述精化 2 页、新增段落 6 页、UI 路径/版本 4 页、wildcard-certs 本地已版本无关写法免改）；发现并修正 3 处英文锚点引用为站内中文 slug（ssh-host-key→ssh-主机密钥 等）；application-networking 死链开始迁移 compose-网络
 
-- [x] B3b（2026-12-17，进行中→已提交）：子代理传送带（并发 ≤2）逐页按上游 diff 定点更新；已落 16 页：tags/overview、dns、domains、traefik/update、s3/neon、auth/profile、non-root-user、destinations/manage（含死链锚点修正）、scheduled-tasks/execution-history、monitoring/overview、build-servers、how-coolify-works（新增 PublicTrafficScene 动图引用）、github-actions-runners、automated-docker-cleanup、tags/deploy-by-tag、storage-mounts/volume-mounts（新增「修改卷名称」节）
+- [x] B3b–B3d（2026-12-17，a8169f15 / 1fb1a5da / 4a670fa0）：子代理传送带（并发 ≤2、一代理一页）逐页按上游 diff 定点更新 59 页；跨页锚点钉死机制贯穿（端点要求/要求双因素认证/重复失败后自动停用/更新前备份/选择密码哈希/compose-网络/公网-ip-地址/ssh-主机密钥）；3 页接入新动图组件（PublicTrafficScene/DeploymentScene/SentinelScene/StorageScene）；discord 页 10 张新截图带 /docs-cn/coolify 前缀引用
+
+- [x] B3e（2026-12-17）：最后 8 页落位（payload-reference 496→718 行、instance-settings 734→775 行、custom-fluent-bit、api-tokens、events、email、discord、roles-and-permissions 等 heavy 页）；instance-settings/email 按跨页锚点需要保留英文小节标题（#email-delivery/#notification-sender/#file-downloads）
+
+- [x] B3 终检（2026-12-17）：84 页全量 residue 扫描（仅文档化假阳性命中）；CJK 半角标点规一化——修复自研脚本两处缺陷（fence 误判致覆盖残缺、CJK 类过宽致 `)+全角标点` 断链）后，按「邻接收窄为纯汉字 → 混合括号对/断链修复」管线完成 538 行归一；终态：断链 0、混杂括号对 0、标点工件 0；旧未改动段落半角标点一并规一（B2 同口径）
 
 ## 下一步
 
-B3 core 变更批（73 页 + 相关 meta.json）→ B4…B7 按批推进；每批 commit + push + issue 回帖进度。
+B4 applications 变更批（36 + api 7 + 根级入门 5 = 48 页，上游新旧版已预提取 /tmp/b4-pages）→ B5 databases 18 + troubleshoot 10 + integrations 6 → B6 mcp 22 + kb 2 + contribute 3 → B7 终检收官；每批 commit + push + issue 回帖进度。

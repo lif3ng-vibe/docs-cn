@@ -1,6 +1,6 @@
 ---
 title: 通知事件
-description: 选择 Coolify 通过各通知通道发送哪些部署、备份、计划任务、容器和服务器事件。
+description: 选择 Coolify 通过各通知通道发送哪些部署、资源、备份、计划任务和服务器事件。
 ---
 
 # 通知事件
@@ -13,12 +13,39 @@ Coolify 允许你为邮件、Discord、Telegram、Slack、Pushover 和 webhook �
 
 | 设置项 | Coolify 何时发送通知 |
 | :--- | :--- |
-| **Deployment Success** | 应用部署成功完成。 |
-| **Deployment Failure** | 应用部署失败。 |
-| **Resource status changes** | 应用或资源容器意外停止，或被自动重启。 |
-| **Restart limit reached** | 资源达到自动重启上限并被停止。 |
+| **Deployment success**（部署成功） | 应用部署成功完成。 |
+| **Deployment failure**（部署失败） | 应用部署失败。 |
 
-Pull request 预览部署与常规应用部署使用相同的 **Deployment Success** 和 **Deployment Failure** 选择。
+Pull request 预览部署与常规应用部署使用相同的 **Deployment success** 和 **Deployment failure** 选择。
+
+---
+
+## 资源
+
+| 设置项 | Coolify 何时发送通知 |
+| :--- | :--- |
+| **Resource status changes**（资源状态变更） | 应用、预览、服务或数据库意外停止，例如在崩溃或被 `docker kill` 之后；或者 Coolify 自动重启了容器。 |
+| **Restart limit reached**（达到重启上限） | 资源达到自动重启上限并被停止。 |
+| **Image vulnerabilities**（镜像漏洞） | [镜像扫描](#镜像漏洞)在你的资源镜像中发现安全问题。 |
+
+### 资源状态变更
+
+资源意外停止时，Coolify 会等待 2 分钟，然后再次检查该资源。只有当资源仍然处于停止状态时，才会发送通知。如果在此期间 Docker 已重启该资源，或某次部署已将其替换，则不会发送通知。
+
+- 由你在 Coolify 中发起的停止、重启或重新部署不会发送通知。
+- 同一资源在 15 分钟内至多发送一条通知。
+- 同一容器（例如代理）的自动重启每小时至多发送一条通知。
+
+### 镜像漏洞
+
+开启容器镜像漏洞扫描后，Coolify 会通过该设置发送两类通知：
+
+- **扫描后立即告警**：发现攻击者正在利用或很可能利用的新问题时立刻发送。告警会指明该资源以及能修复这些问题的更新；如果尚无已修复的版本，也会如实告知。
+- **每日安全摘要**：当情况有变化时发送，内容包括：出现新问题且已有更新可修复的资源、需要检查的资源、忽略期将在 7 天内到期的被忽略漏洞，以及连续 2 天扫描失败的服务器。
+
+聊天和 webhook 消息不包含漏洞 ID。邮件会列出这些问题，至多 10 条。
+
+默认情况下，**Image vulnerabilities** 对邮件通道开启，对其他通道关闭。
 
 ---
 
@@ -26,12 +53,16 @@ Pull request 预览部署与常规应用部署使用相同的 **Deployment Succe
 
 | 设置项 | Coolify 何时发送通知 |
 | :--- | :--- |
-| **Backup Success** | 计划的数据库备份成功完成。 |
-| **Backup Failure** | 计划的数据库备份失败，或本地备份成功但其 S3 上传失败。 |
+| **Backup success**（备份成功） | 计划的数据库备份或[存储备份](/core/persistent-storage/storage-mounts/backups)成功完成。 |
+| **Backup failure**（备份失败） | 计划的数据库备份或存储备份失败，本地备份成功但其 S3 上传失败，已启用的备份计划近期没有运行，或存储备份的恢复失败。 |
 
-<Callout type="info" title="S3 上传警告走 Backup Failure">
-当 Coolify 完成本地备份但无法上传其 S3 副本时，会向选择了 **Backup Failure** 的通道发送一条警告。
+<Callout type="info" title="S3 上传警告走 Backup failure">
+当 Coolify 完成本地备份但无法上传其 S3 副本时，会向选择了 **Backup failure** 的通道发送一条警告。只要 S3 上传持续失败，Coolify 每天至多发送一次该警告。对于存储备份，通知会说明上传到备份存储失败，并说明本地归档会被保留。
 </Callout>
+
+数据库备份通知会在 **Trigger**（触发方式）中显示备份由什么发起：**Scheduled**（计划）、**Manual**（手动，即 **Back up now**（立即备份））或 **Before Coolify update**（Coolify 更新前）。webhook 则通过 `trigger` 字段获取。
+
+Coolify 发送备份失败的频率参见[重复失败](#重复失败)。
 
 ---
 
@@ -39,8 +70,12 @@ Pull request 预览部署与常规应用部署使用相同的 **Deployment Succe
 
 | 设置项 | Coolify 何时发送通知 |
 | :--- | :--- |
-| **Scheduled Task Success** | 应用的计划任务或服务的计划任务成功完成。 |
-| **Scheduled Task Failure** | 应用的计划任务或服务的计划任务失败。 |
+| **Scheduled task success**（计划任务成功） | 应用的计划任务或服务的计划任务成功完成。 |
+| **Scheduled task failure**（计划任务失败） | 应用的计划任务或服务的计划任务失败，或 Coolify 因任务持续失败而将其停用。 |
+
+如果计划任务连续失败 10 次，且其中第一次失败距今已超过 24 小时，Coolify 会自动停用该任务。它会通过 **Scheduled task failure** 发送一条通知，任务页面会显示原因。重新启用该任务即可清除原因。
+
+如果任务因为应用或服务没有正在运行的容器而跳过某次运行，则不会发送通知。被跳过的运行不计入自动停用的次数。
 
 ---
 
@@ -48,13 +83,50 @@ Pull request 预览部署与常规应用部署使用相同的 **Deployment Succe
 
 | 设置项 | Coolify 何时发送通知 |
 | :--- | :--- |
-| **Docker Cleanup Success** | 自动 Docker 清理任务成功完成。 |
-| **Docker Cleanup Failure** | 自动 Docker 清理任务失败。 |
+| **Docker cleanup success**（Docker 清理成功） | 自动 Docker 清理任务成功完成。 |
+| **Docker cleanup failure**（Docker 清理失败） | 自动 Docker 清理任务失败。 |
 | **Disk usage warning**（邮件中为 **Server disk usage**） | 服务器磁盘用量超过为该服务器配置的阈值。 |
-| **Server Reachable** | 此前不可达的服务器恢复可达。 |
-| **Server Unreachable** | Coolify 连续两次检查都无法连接到某台服务器。 |
-| **Server Patching** | Coolify 在补丁检查中发现操作系统更新，或补丁检查失败。 |
-| **Traefik Proxy Outdated** | Coolify 检测到一台或多台服务器运行的 Traefik 版本过旧。 |
+| **Server reachable**（服务器可达） | 此前不可达的服务器恢复可达。 |
+| **Server unreachable**（服务器不可达） | Coolify 连续两次检查都无法连接到某台服务器，或某台服务器的 SSH 主机密钥发生了变更。 |
+| **Server patching**（服务器补丁） | Coolify 在补丁检查中发现操作系统更新，或补丁检查失败。 |
+| **Traefik proxy outdated**（Traefik 代理过旧） | Coolify 检测到某台服务器运行的 Traefik 版本过旧；运行分支有更新的补丁版本可用时同样会触发。Coolify 每个新版本只发送一条通知，而不是每次检查都发送。 |
+
+<Callout type="warning" title="SSH 主机密钥变更走 Server unreachable">
+Coolify 会在首次连接服务器时保存其 SSH 主机密钥。当该服务器随后发来不同的密钥时，Coolify 会通知选择了 **Server unreachable** 的通道。消息会链接到服务器的 **Security** 页面，你可以在那里比对新密钥，并选择信任它或重置它。Coolify 对每台服务器至多每小时发送一次该通知。参见[主机密钥变更时](/core/infrastructure/servers/security#主机密钥变更时)。
+</Callout>
+
+磁盘用量告警默认每台服务器每 24 小时重复一次；重复间隔可在该服务器的 **Advanced** 设置中配置。
+
+---
+
+## 重复失败
+
+当计划任务持续失败时，Coolify 不会为每次失败的运行都发送通知。这适用于计划任务、数据库备份、存储备份和 Docker 清理。
+
+1. Coolify 会在首次失败时发送一条通知。
+2. 在任务持续失败期间，Coolify 每天至多发送一条失败通知。
+3. 失败通知之后的首次成功运行会发送一条“恢复正常”通知。该通知会发送给选择了对应失败事件的通道，例如 **Backup failure**。
+
+如果没有任何启用的通道选择某个事件，Coolify 就不会发送该失败，这类失败不计入上述限制。在你开启某个通道或事件之后，下一次失败会发送通知。
+
+Coolify 绝不会自动停用备份或 Docker 清理，因此中断过后它们会自行恢复运行。只有计划任务才会被[自动停用](#计划任务)。
+
+---
+
+## 始终发送的通知
+
+有些通知没有对应的事件设置。Coolify 会通过团队的所有启用通道发送它们：
+
+| 通知 | Coolify 何时发送 |
+| :--- | :--- |
+| API 令牌即将过期 | 团队的某个 API 令牌将在 7 天内过期。有效期不超过 7 天的令牌会在过期前 24 小时收到该警告。 |
+| API 令牌发送大量失败请求 | 某个 API 令牌达到失败请求上限，Coolify 会以 `429` 响应它的请求，直到失败停止为止。Coolify 对每个令牌每天至多发送一次该通知。 |
+| SSL 证书已续期 | Coolify 续期了它管理的 SSL 证书，使用这些证书的资源需要手动重新部署。 |
+
+以下通知会发送到除邮件之外的所有启用通道：
+
+- 自动更新：当 Coolify 的自动更新开始、失败或结束时，根团队（Root team）会收到一条消息。失败消息包含原因以及指向更新设置的链接。
+- Coolify 在投递多次失败后[关闭某个通道](/core/notifications/overview#已禁用的通道)的消息。
 
 ---
 
@@ -68,5 +140,3 @@ Pull request 预览部署与常规应用部署使用相同的 **Deployment Succe
 测试只能确认当前通道凭据可以送达消息，并不会触发或验证每一个已选事件。
 
 webhook 事件标识符和字段参见 [webhook 负载参考](/core/notifications/channels/webhook/payload-reference)。
-
-磁盘用量告警默认每台服务器每 24 小时重复一次；重复间隔可在该服务器的 **Advanced** 设置中配置。陷入重启循环的代理每小时最多发送一条容器重启通知。

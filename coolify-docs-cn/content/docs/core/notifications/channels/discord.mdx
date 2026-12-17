@@ -14,25 +14,31 @@ Coolify 通过为 Discord 文字频道创建的 incoming webhook 发送 Discord 
 
 ### 选择目标频道
 
-打开应接收 Coolify 通知的 Discord 服务器。创建一个文字频道（例如 `coolify-notifications`），或选择一个现有频道。
+打开应接收 Coolify 通知的 Discord 服务器。创建一个文字频道（例如 `alerts`），或选择一个现有频道。
 
+<Callout type="info">
 你需要拥有在该服务器中管理 webhook 的权限。
+</Callout>
 
 </Step>
 <Step>
 
 ### 创建 webhook
 
-1. 打开 **Server Settings > Integrations > Webhooks**。
-2. 选择 **New Webhook**。
-3. 为 webhook 取一个易于辨认的名称，例如 `Coolify`。
-4. 选择应接收其消息的文字频道。
-5. 选择 **Copy Webhook URL**。
+1. 在频道列表中，将鼠标悬停在频道上，然后选择其设置图标。
+
+   <ZoomImage src="/docs-cn/coolify/images/core/notifications/channels/discord/channel-settings.webp" alt="Discord 频道列表中 alerts 频道旁边的设置图标" />
+
+2. 选择 **Integrations**，然后选择 **Create Webhook**。如果该频道已有 webhook，请打开 **Webhooks** 并选择 **New Webhook**。
+
+   <ZoomImage src="/docs-cn/coolify/images/core/notifications/channels/discord/create-webhook.webp" alt="频道设置中的 Integrations 页面，Integrations 与 Create Webhook 按钮标注为 1 和 2" />
+
+3. 选择 **Copy Webhook URL**。
+
+   <ZoomImage src="/docs-cn/coolify/images/core/notifications/channels/discord/copy-webhook-url.webp" alt="Discord webhook 设置中的 Copy Webhook URL 按钮" />
 
 </Step>
 </Steps>
-
-服务商侧的细节参见 [Discord 的 webhook 文档](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks)。
 
 <Callout type="warning" title="保护好 webhook URL">
 任何拿到 URL 的人都可以向该 Discord 频道发送消息。请将其作为机密保存，URL 一旦泄露就更换 webhook。
@@ -42,14 +48,34 @@ Coolify 通过为 Discord 文字频道创建的 incoming webhook 发送 Discord 
 
 ## 配置 Coolify
 
-1. 打开 **Notifications > Discord**。
-2. 将 URL 粘贴到 **Webhook URL**，选择 **Save changes**。
-3. 选择 **Enable**。
-4. 可选：将 **Critical event mention** 设为 **Mention @here**，在关键事件通知中附加 `@here`。Discord 只会提醒当时在线且有权访问该频道的成员。
-5. 在 **Notification events** 下，选择要发送到 Discord 的事件。
-6. 选择 **Send test**。
+1. 在侧边栏选择 **Notifications**。
+
+   <ZoomImage src="/docs-cn/coolify/images/core/notifications/channels/discord/open-notifications.webp" alt="Coolify 侧边栏中的 Notifications" />
+
+2. 选择 **Discord**。
+
+   <ZoomImage src="/docs-cn/coolify/images/core/notifications/channels/discord/open-channel.webp" alt="侧边栏 Notifications 菜单中的 Discord" />
+
+3. 将 URL 粘贴到 **Webhook URL**，选择 **Save changes**。
+4. 选择 **Enable**。
+
+   <ZoomImage src="/docs-cn/coolify/images/core/notifications/channels/discord/webhook-url.webp" alt="Discord 设置中的 Webhook URL 字段、Save changes 按钮与 Enable 按钮，标注为 1 到 3" />
+
+5. 在 **Critical event mention**（关键事件提及）下选择一个选项。**Mention @here** 会在关键事件通知中附加 `@here`，因此 Discord 只会提醒当时在线且有权访问该频道的成员。**Do not mention** 则发送不带提及的通知。
+
+   <ZoomImage src="/docs-cn/coolify/images/core/notifications/channels/discord/critical-event-mention.webp" alt="Discord 通知设置中设为 Mention @here 的 Critical event mention 字段" />
+
+6. 在 **Notification events** 下，选择要发送到 Discord 的事件。
+
+   <ZoomImage src="/docs-cn/coolify/images/core/notifications/channels/discord/notification-events.webp" alt="已启用 Discord 通道的 Notification events 区块，包含部署、资源、备份、计划任务与服务器的选择器" />
+
+7. 选择 **Send test**。
+
+   <ZoomImage src="/docs-cn/coolify/images/core/notifications/channels/discord/send-test.webp" alt="已启用 Discord 通道中 Disable 按钮旁的 Send Test 按钮" />
 
 在选择更多事件之前，先确认测试消息已出现在所选的 Discord 频道中。
+
+<ZoomImage src="/docs-cn/coolify/images/core/notifications/channels/discord/test-notification.webp" alt="alerts Discord 频道中标题为 Test Success 的 Coolify 测试通知" />
 
 ---
 

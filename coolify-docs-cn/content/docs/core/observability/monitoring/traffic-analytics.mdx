@@ -21,11 +21,12 @@ Caddy 要求 caddy-docker-proxy 2.9 或更新版本。新的 Coolify 配置使�
 
 | 设置 | 作用 |
 | :--- | :--- |
-| Top-N cap | 每个维度（如路径或国家/地区）保留的最大去重取值数量。溢出的部分归入 Other。 |
+| Top-N cap | 每个维度（如路径、国家/地区或城市）保留的最大去重取值数量。溢出的部分归入 Other。 |
 | Sample threshold | 每秒事件数超过该阈值时，Sentinel 会对流量采样。`0` 表示禁用采样。 |
 | Hourly retention | 细粒度小时级汇总的保留天数。 |
 | Daily retention | 天级汇总的保留天数。 |
-| Geolocation | 启用或禁用访客国家/地区富化。 |
+| Geolocation | 启用或禁用访客国家/地区与城市富化（需 GeoIP 数据支持）。 |
+| Client IP addresses | 保留完整 IP 地址、将其匿名化为 `/24` IPv4 与 `/48` IPv6 网络，或禁用存储。禁用 IP 存储也会同时禁用访客城市采集。 |
 | GeoIP refresh interval | GeoIP 数据库更新检查的间隔天数。 |
 | MaxMind GeoIP license key | 下载 GeoLite2 的可选密钥。没有密钥时，GeoIP 也能通过默认数据源工作。 |
 
@@ -35,6 +36,24 @@ Caddy 要求 caddy-docker-proxy 2.9 或更新版本。新的 Coolify 配置使�
 
 可以使用仪表盘小组件、全局 **Analytics** 页面、服务器的 **Analytics** 页面，或者应用或服务的 **Analytics** 标签页。全局页面支持按服务器和应用筛选。
 
-视图包括带迷你走势图的请求量、带宽、独立访客与 p95 延迟、请求图表、状态码拆解、国家地球仪与国家列表，以及设备、路径、主机、来源（referrer）和浏览器拆解。24 小时范围支持可选的实时刷新。
+视图包括带迷你走势图的请求量、带宽、独立访客与 p95 延迟、请求图表、状态码拆解、带 **Countries** 与 **Cities** 视图的地球仪，以及设备、路径、主机、来源（referrer）、浏览器和访客 IP 或网络拆解。在服务器群与应用分析页面上，启用 **Live Refresh** 后会每 60 秒重新加载所选时间范围。
 
 流量分析统计的是到达受支持代理的请求。CPU 与内存历史属于单独的[指标](/core/observability/monitoring/metrics)。如果 Caddy 视图没有数据，请检查代理版本，并在更改采集设置后重新部署资源。
+
+## 对比位置与流量来源
+
+在地理区域部分，可在 **Countries** 与 **Cities** 之间切换。地球仪与排名列表会跟随所选视图和时间范围。城市标记需要 Sentinel 版本兼容并提供城市数据，且 GeoIP 数据源包含城市信息。城市数据不可用时，地球仪可回退为显示国家标记。
+
+在拆解表和主机表中，点击受支持的列标题即可按名称、请求数或带宽排序。使用分页控件查看更多行。排序与分页作用于已保留的聚合数据；所配置的 Top-N cap 与采样仍会限制可用的明细。
+
+## 访客 IP 隐私控制
+
+打开**服务器（Servers）> [server] > Analytics**，查看 **Client IP addresses**：
+
+- **Full** 保留访客地址，供 Top IPs 拆解使用。
+- **Anonymized** 保留网络前缀，并将该拆解标记为 **Top networks**。
+- **Disabled** 既不存储访客 IP，也不存储访客城市。
+
+更改此设置会使 Sentinel 删除新设置不再允许保留的已存 IP 数据。它不会改写代理的原始访问日志，也不控制应用自身执行的任何日志记录。GeoIP 富化与聚合保留各有其独立设置。
+
+如果 Cities 视图为空，请检查 Geolocation 设置、IP 存储模式、Sentinel 兼容性，以及启用采集后是否已有流量到达。仅含国家级别的既有历史数据不会追溯补全城市明细。

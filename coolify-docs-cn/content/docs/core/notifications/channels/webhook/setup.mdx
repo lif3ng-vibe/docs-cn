@@ -68,24 +68,39 @@ Coolify 的 webhook 通知会向你控制的端点发送 JSON `POST` 请求。�
 
 ## 端点要求
 
-Coolify 接受 `http` 或 `https` 协议的 URL，且 URL 必须包含有效主机。
+Coolify 接受 `http` 或 `https` 协议的 URL，且 URL 必须包含不以点号结尾的有效主机。
 
-出于服务端请求防护，Coolify 会拒绝：
+出于服务端请求防护，Coolify 会在你保存 URL 时解析主机并检查每个地址，并在每次投递前再次检查。它只连接已检查的地址，不会跟随重定向。请使用端点的最终 URL。
 
-- `localhost`、`0.0.0.0` 和 IPv6 回环地址。
-- `127.0.0.0/8` 中的 IPv4 地址。
-- `169.254.0.0/16` 中的链路本地（link-local）IPv4 地址，包括常见的云元数据端点。
-- 以 `.internal` 结尾的主机名。
+| 目标 | 结果 |
+| :--- | :--- |
+| 公网地址 | 接受。 |
+| 私网地址，例如 `10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16` 或 `fc00::/7` | 拒绝，除非该主机或地址在 **Allowed internal targets** 中。 |
+| 以 `.local`、`.internal` 或 `.cluster.local` 结尾的主机名 | 拒绝，除非该主机名在 **Allowed internal targets** 中。 |
+| 回环地址，例如 `localhost`、`127.0.0.0/8` 或 `::1` | 拒绝，除非 **Localhost targets** 为 **Allowed** 且该主机或地址在 **Allowed internal targets** 中。 |
+| 链路本地（link-local）地址，例如 `169.254.0.0/16` 或 `fe80::/10`，包括云元数据端点 | 一律拒绝。 |
+| 其他保留或特殊用途地址，例如 `0.0.0.0` 或 `100.64.0.0/10` | 拒绝，除非该地址或其所在段在 **Allowed internal targets** 中。 |
 
-私网 IP 地址是被接受的，但 Coolify 实例仍需有到达该端点的网络路由。
+在自托管实例上，这两项由实例管理员在 [**Settings > Advanced > Outbound endpoints**](/core/instance-management/instance-settings#allowed-internal-targets) 下设置。当 Coolify 拒绝某个 URL 时，错误信息会说明该 URL 指向了未被允许的本地或私有地址，并链接到该设置。
+
+Discord 和 Slack 的 webhook URL 适用同样的规则。
 
 ---
 
 ## 投递行为
 
-Coolify 将 webhook 投递排入队列，并使用 Laravel 的 HTTP 客户端发送 JSON 请求体。一次投递任务最多尝试五次，出现未处理异常后间隔 10 秒再重试。
+Coolify 将 webhook 投递排入队列，并使用 Laravel 的 HTTP 客户端发送 JSON 请求体。一次投递任务最多尝试五次，两次尝试之间间隔 10 秒。
 
-Coolify 目前不会仅因端点返回非 2xx 的 HTTP 状态码就判定任务失败。你的应用接受事件时应返回 2xx 响应，并通过接收方的日志或监控来发现被拒绝的请求。
+Coolify 对端点响应状态的处理方式如下：
+
+| 响应 | Coolify 的处理 |
+| :--- | :--- |
+| `2xx` | 投递成功。 |
+| `429` 或 `5xx` | Coolify 会再次尝试投递。 |
+| `401`、`403`、`404` 或 `410` | Coolify 记一次失败的投递，不再重试。连续失败 3 次后，Coolify 会[禁用该通道](/core/notifications/overview#已禁用的通道)。 |
+| 其他状态码（包括重定向） | Coolify 记录一条警告，不再重试。 |
+
+如果 URL 在投递时未能通过端点检查，Coolify 不会发送请求，并记录一条警告。
 
 端点应尽快响应，并能安全处理重复的事件负载。Coolify 不会添加签名或共享密钥请求头，因此当端点暴露在公网上时，请使用难以猜测的 HTTPS URL 或经过认证的网关。
 
@@ -98,10 +113,12 @@ Coolify 目前不会仅因端点返回非 2xx 的 HTTP 状态码就判定任务�
 如果测试请求没有到达你的端点：
 
 1. 确认 URL 以 `http://` 或 `https://` 开头，且包含接收方期望的完整路径。
-2. 确认 URL 不在上面列出的回环、链路本地或 `.internal` 地址段内。
+2. 确认 URL 未被[端点要求](#端点要求)拒绝。对于私有或内部端点，请让实例管理员把它添加到 **Allowed internal targets** 中。
 3. 在 Coolify 服务器的网络环境中，确认 DNS 能解析主机名，且防火墙允许该连接。
 4. 查看接收服务的访问日志和应用日志。请求可能到达了反向代理，却在应用记录之前失败。
 5. 确认端点接受带 JSON 请求体的 `POST` 并及时响应。
 6. 如果使用了私网 IP，确认 Coolify 实例有到达该私网的路由。
+7. 如果端点以重定向响应，请填写最终 URL。Coolify 不会跟随重定向。
+8. 如果通道自行关闭，请修复 URL 后重新选择 **Enable**。参见[已禁用的通道](/core/notifications/overview#已禁用的通道)。
 
 如果测试成功而生产事件没有到达，请确认该事件已在 **Notification events** 下启用，并将接收方的解析逻辑与[对应事件的负载](/core/notifications/channels/webhook/payload-reference)比对。

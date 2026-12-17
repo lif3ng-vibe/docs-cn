@@ -5,33 +5,40 @@ description: 通过 Traefik 中间件为 Coolify 资源添加 Authentik 转发�
 
 # 使用 Authentik 保护
 
-Traefik 的 `forwardAuth` 中间件可以在请求到达应用之前，先将其发送给 Authentik 的代理提供者（proxy provider）。Authentik 负责处理登录，并在认证成功后把身份标头返回给 Traefik。
+Traefik 的 `forwardAuth` 中间件可以在请求到达应用之前，先将其发送给 Authentik 的 outpost。Authentik 负责处理登录，并在认证成功后把身份标头返回给 Traefik。
 
-当 Authentik 与受保护资源位于同一台 Coolify 服务器上、可以通过共享的 Docker 网络通信时，可使用本指南。
+本指南使用与受保护资源位于同一台 Coolify 服务器上的 [Authentik 服务](/services/authentik)所附带的嵌入式 outpost（embedded outpost）。该嵌入式 outpost 运行在 `authentik-server` 容器中，监听端口 `9000`。
 
 ## 配置 Authentik
 
-部署 [Authentik 服务](/services/authentik)，然后按照 Authentik 的[转发认证文档](https://docs.goauthentik.io/docs/add-secure-apps/providers/proxy/)完成以下步骤：
+部署 [Authentik 服务](/services/authentik)并为其分配一个域名，例如 `https://auth.example.com`。然后在 Authentik 管理界面中完成以下步骤：
 
-1. 创建一个使用转发认证的代理提供者。
-2. 创建一个 Authentik 应用并挂载该代理提供者。
-3. 当你需要跨子域单点登录时，把提供者的 cookie 域设置为受保护服务共享的父域名。
-4. 将受保护的域名添加到 Authentik 的应用或提供者配置中。
+1. 创建一个使用 **Proxy Provider**（代理提供者）的应用。选择以下模式之一：
+   - **Forward auth (single application)**：将 **External host** 设置为受保护应用的 URL，例如 `https://app.example.com`。每个应用使用一个提供者。
+   - **Forward auth (domain level)**：将 **Authentication URL** 设置为 Authentik 的 URL，例如 `https://auth.example.com`；将 **Cookie domain** 设置为父域名，例如 `example.com`。一个提供者即可保护所有子域名。
+2. 打开 **Applications > Outposts**，编辑 **authentik Embedded Outpost**，并将该应用添加到 **Selected Applications**。如果跳过这一步，受保护域名会显示一个白色的 **Not Found** 页面。
+3. 在同一个 outpost 中打开 **Advanced settings**，确认 `authentik_host` 是完整的 Authentik 公网 URL，例如 `https://auth.example.com/`。
 
-确保 Authentik server 容器与受保护资源共享一个 Traefik 可以用来访问 Authentik 的 Docker 网络。
+关于这两种模式的更多信息，请参阅 Authentik 的[转发认证文档](https://docs.goauthentik.io/add-secure-apps/providers/proxy/forward_auth/)。
+
+## 查找 Authentik 主机名
+
+Traefik 必须通过内部 Docker 网络把 forward-auth 请求发送给 Authentik。不要使用 Authentik 的公网 URL。
+
+Coolify 会将容器命名为 `authentik-server-<service-uuid>`。其中 `<service-uuid>` 是 Authentik 服务的 UUID，可以在该服务页面的 URL 中找到。你也可以在服务器上运行 `docker ps --filter name=authentik-server`。
+
+Coolify 会把代理接入 Authentik 服务的网络，因此 Traefik 可以访问该容器。受保护资源无需与 Authentik 共享网络。
 
 ## 创建 Traefik 中间件
 
-在共享网络上找到 Authentik server 容器或服务名称。下例中为 `authentik-server`，监听端口 `9000`。
-
-打开 **Servers > 你的服务器 > Proxy > Dynamic Configurations**，创建 `authentik-forward-auth.yaml`：
+打开 **Servers > 你的服务器 > Proxy > Dynamic Configurations**，创建 `authentik-forward-auth.yaml`。将 `<service-uuid>` 替换为你的 Authentik 服务的 UUID：
 
 ```yaml
 http:
   middlewares:
     authentik-forward-auth:
       forwardAuth:
-        address: 'http://authentik-server:9000/outpost.goauthentik.io/auth/traefik'
+        address: 'http://authentik-server-<service-uuid>:9000/outpost.goauthentik.io/auth/traefik'
         trustForwardHeader: true
         authResponseHeaders:
           - X-authentik-username
@@ -48,7 +55,34 @@ http:
           - X-authentik-meta-version
 ```
 
-把 `authentik-server` 替换为实际的内部主机名。除非代理无法通过内网访问 Authentik、且你有意让流量走外部路径，否则不要使用 Authentik 的公共 URL。
+### 路由 outpost 路径（单应用模式）
+
+在 **Forward auth (single application)** 模式下，Authentik 会把浏览器重定向到受保护应用域名下的 `/outpost.goauthentik.io/` 来完成登录。Traefik 必须把这些路径发给 Authentik，而不是发给应用。请在同一个文件中为每个受保护域名添加一个路由器（router）和一个服务（service）：
+
+```yaml
+http:
+  middlewares:
+    authentik-forward-auth:
+      # ...
+  routers: # [!code ++:9]
+    app-authentik-outpost:
+      rule: 'Host(`app.example.com`) && PathPrefix(`/outpost.goauthentik.io/`)'
+      entryPoints:
+        - https
+      priority: 1000
+      service: authentik-outpost
+      tls:
+        certResolver: letsencrypt
+  services: # [!code ++:5]
+    authentik-outpost:
+      loadBalancer:
+        servers:
+          - url: 'http://authentik-server-<service-uuid>:9000/outpost.goauthentik.io'
+```
+
+将 `app.example.com` 替换为实际的受保护域名，并为每个受保护域名各添加一个路由器。所有路由器都可以使用同一个 `authentik-outpost` 服务。
+
+在 **Forward auth (domain level)** 模式下，你不需要这些路由器。登录发生在 Authentik 域名上，而 Coolify 已经把该域名路由到 `authentik-server` 容器。
 
 ## 附加中间件
 
@@ -58,8 +92,8 @@ http:
 打开应用的 **General** 页面，找到 **Container labels**。将 **Label management** 设为 **Managed manually (edit labels yourself)**，然后把 file provider 中间件追加到现有的 HTTPS 路由器上：
 
 ```ini
-traefik.http.routers.https-0-<resource-id>.middlewares=gzip # [!code --][!code focus]
-traefik.http.routers.https-0-<resource-id>.middlewares=gzip,authentik-forward-auth@file # [!code ++][!code focus]
+traefik.http.routers.https-0-<resource-id>.middlewares=gzip-no-media # [!code --][!code focus]
+traefik.http.routers.https-0-<resource-id>.middlewares=gzip-no-media,authentik-forward-auth@file # [!code ++][!code focus]
 ```
 
 保存并重新部署应用。
@@ -79,6 +113,8 @@ services:
 
 保存并重新部署该资源。
 
+像 `traefik.http.middlewares.authentik-forward-auth@file` 这样不带值的标签，并不会把中间件附加到路由器上。
+
 </Tab>
 </Tabs>
 
@@ -90,21 +126,33 @@ services:
 
 <Accordions type="multiple">
 
+<Accordion title="受保护域名显示白色的 Not Found 页面">
+
+嵌入式 outpost 中没有该域名对应的提供者。将该应用添加到 **Applications > Outposts** 里的 **authentik Embedded Outpost** 中。同时确认单应用模式提供者的 **External host** 是受保护域名的确切 URL，且包含 `https://`。
+
+</Accordion>
+
 <Accordion title="请求返回网关错误或 500 响应">
 
-确认共享 Docker 网络中 Authentik 的内部主机名和端口。同时检查 Authentik 日志以及 **Servers > 你的服务器 > Proxy > Logs** 中的连接错误。
+Traefik 无法访问中间件的地址。确认地址使用的是容器名 `authentik-server-<service-uuid>` 和端口 `9000`，而不是 Authentik 的公网 URL。同时检查 Authentik 日志以及 **Servers > 你的服务器 > Proxy > Logs** 中的连接错误。
 
 </Accordion>
 
 <Accordion title="用户没有被重定向到 Authentik">
 
-确认代理提供者已分配给正确的 Authentik 应用，并且 `authentik-forward-auth@file` 已附加到资源的 HTTPS 路由器上。
+确认 `authentik-forward-auth@file` 已附加到资源的 HTTPS 路由器上，然后重新部署该资源。在 **Servers > 你的服务器 > Proxy > Logs** 中查找与中间件相关的错误。
 
 </Accordion>
 
-<Accordion title="认证后反复回到登录页">
+<Accordion title="登录后应用显示自己的 404 页面，或反复回到登录页">
 
-确认 Authentik 提供者的 cookie 域覆盖受保护的主机名，且受保护域名已分配给预期的 Authentik 应用。
+在单应用模式下，受保护域名对应的 `/outpost.goauthentik.io/` 路由器缺失，或其主机规则有误。参见[路由 outpost 路径](#路由-outpost-路径单应用模式)。在域名级别模式下，确认 cookie 域覆盖了受保护的主机名。
+
+</Accordion>
+
+<Accordion title="Authentik 运行在另一台服务器上">
+
+`authentik-server-<service-uuid>` 主机名只在运行 Authentik 的那台服务器上有效。如果需要在其他服务器上使用，请在对应服务器上单独部署一个 Authentik outpost：在 **Applications > Outposts** 中，为该服务器创建一个类型为 **Proxy**、使用 **Docker** 集成的 outpost，并在其配置中设置 `docker_network: coolify` 和 `docker_map_ports: false`。然后在中间件和 outpost 服务中把 `http://authentik-server-<service-uuid>:9000` 换成 `http://ak-outpost-<outpost-name>:9000`。
 
 </Accordion>
 

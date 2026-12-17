@@ -1,6 +1,6 @@
 ---
-title: "负载参考"
-description: "Coolify webhook 通知事件标识符、JSON 字段、可选值和示例负载的参考。"
+title: “负载参考”
+description: “Coolify webhook 通知事件标识符、JSON 字段、可选值和示例负载的参考。”
 ---
 
 import {
@@ -97,21 +97,26 @@ Pull request 预览部署会附加以下字段：
 </Tab>
 <Tab value="status_changed" icon={Refresh23}>
 
-应用意外停止时发送（非手动停止）。
+应用、预览、服务或数据库意外停止且 2 分钟后仍处于停止状态时发送。由你在 Coolify 中发起的停止不会发送此事件。参见[资源状态变更](/core/notifications/events#资源状态变更)。
 
 ```json
 {
   "success": false,
   "event": "status_changed",
-  "message": "Application stopped",
+  "message": "Resource stopped",
+  "status": "exited",
   "application_name": "my-app",
   "application_uuid": "...",
+  "resource_name": "my-app",
+  "resource_uuid": "...",
+  "url": "...",
   "project": "...",
   "environment": "...",
-  "fqdn": "...",
-  "url": "..."
+  "fqdn": "..."
 }
 ```
+
+`resource_name` 和 `resource_uuid` 标识被停止的任意类型的资源。`application_name` 和 `application_uuid` 包含相同的值，以兼容既有接收方。
 
 </Tab>
 <Tab value="restart_limit_reached" icon={NotifRemove}>
@@ -141,6 +146,8 @@ Pull request 预览部署会附加以下字段：
 
 ## 数据库备份
 
+`trigger` 说明备份由什么发起：`scheduled`（计划）、`manual`（手动，即 **Back up now**（立即备份））或 `before_update`（Coolify 更新前的备份）。
+
 <Tabs id="webhook-backup-events" items={['backup_success', 'backup_failed', 'backup_success_with_s3_warning']}>
 <Tab value="backup_success" icon={Database}>
 
@@ -155,6 +162,7 @@ Pull request 预览部署会附加以下字段：
   "database_uuid": "...",
   "database_type": "...",
   "frequency": "...",
+  "trigger": "scheduled",
   "url": "..."
 }
 ```
@@ -173,6 +181,7 @@ Pull request 预览部署会附加以下字段：
   "database_uuid": "...",
   "database_type": "...",
   "frequency": "...",
+  "trigger": "scheduled",
   "error_output": "...",
   "url": "..."
 }
@@ -192,6 +201,7 @@ Pull request 预览部署会附加以下字段：
   "database_uuid": "...",
   "database_type": "...",
   "frequency": "...",
+  "trigger": "scheduled",
   "s3_error": "...",
   "s3_storage_url": "...",
   "url": "..."
@@ -210,9 +220,59 @@ Pull request 预览部署会附加以下字段：
 
 ---
 
+## 存储备份
+
+<Tabs id="webhook-storage-backup-events" items={['volume_backup_success', 'volume_backup_failed']}>
+<Tab value="volume_backup_success" icon={HardDrive}>
+
+[存储备份](/core/persistent-storage/storage-mounts/backups)创建其归档时发送。带警告的存储备份，或上传到备份存储失败的存储备份，会改用 **Backup failure** 通知选项而非 **Backup success**。
+
+```json
+{
+  "success": true,
+  "event": "volume_backup_success",
+  "message": "Storage backup successful",
+  "resource_name": "...",
+  "storage": "...",
+  "frequency": "...",
+  "warning": null,
+  "upload_failed": false,
+  "url": "..."
+}
+```
+
+<Callout type="info">
+
+归档已在服务器上创建但上传到备份存储失败时，`upload_failed` 为 `true`。此时本地归档会保留，`message` 为 `Storage backup upload failed`，`warning` 包含错误信息。若是其他警告，`message` 为 `Storage backup succeeded with a warning`。
+
+</Callout>
+
+</Tab>
+<Tab value="volume_backup_failed" icon={Warning22}>
+
+存储备份失败时发送。
+
+```json
+{
+  "success": false,
+  "event": "volume_backup_failed",
+  "message": "Storage backup failed",
+  "resource_name": "...",
+  "storage": "...",
+  "frequency": "...",
+  "error_output": "...",
+  "url": "..."
+}
+```
+
+</Tab>
+</Tabs>
+
+---
+
 ## 计划任务
 
-<Tabs id="webhook-task-events" items={['task_success', 'task_failed']}>
+<Tabs id="webhook-task-events" items={['task_success', 'task_failed', 'task_disabled']}>
 <Tab value="task_success" icon={CheckCircle}>
 
 计划任务成功完成时发送。
@@ -233,7 +293,7 @@ Pull request 预览部署会附加以下字段：
 </Tab>
 <Tab value="task_failed" icon={Warning22}>
 
-计划任务失败时发送。
+计划任务首次失败时发送，之后在持续失败期间每天至多发送一次。参见[重复失败](/core/notifications/events#重复失败)。
 
 ```json
 {
@@ -243,6 +303,7 @@ Pull request 预览部署会附加以下字段：
   "task_name": "...",
   "task_uuid": "...",
   "output": "...",
+  "consecutive_failures": 3,
   "application_uuid": "...",
   "url": "..."
 }
@@ -254,6 +315,27 @@ Pull request 预览部署会附加以下字段：
 应用级任务会包含 `application_uuid`。服务级任务则包含 `service_uuid`。`url` 只在可用时出现。
 
 </Callout>
+
+</Tab>
+<Tab value="task_disabled" icon={NotifRemove}>
+
+计划任务连续失败 10 次且其中第一次失败距今已超过 24 小时后，Coolify 停用该任务时发送一次。此事件对应 **Scheduled task failure** 通知选项。
+
+```json
+{
+  "success": false,
+  "event": "task_disabled",
+  "message": "Scheduled task disabled",
+  "task_name": "...",
+  "task_uuid": "...",
+  "output": "...",
+  "consecutive_failures": 10,
+  "application_uuid": "...",
+  "url": "..."
+}
+```
+
+条件字段与 `task_failed` 相同。
 
 </Tab>
 </Tabs>
@@ -301,9 +383,36 @@ Docker 清理任务失败时发送。
 
 ---
 
+## 恢复事件
+
+计划作业收到 Coolify 的失败通知之后，首次成功运行时发送一次。恢复正常事件使用对应失败事件的通知选项，例如 **Backup failure**。
+
+| 事件 | 作业 | 失败通知选项 | 附加字段 |
+|-------|-----|-------------------|--------------|
+| `task_recovered` | 计划任务 | **Scheduled task failure** | `task_name`、`task_uuid` |
+| `backup_recovered` | 数据库备份 | **Backup failure** | `database_name`、`database_uuid`、`backup_uuid` |
+| `volume_backup_recovered` | 存储备份 | **Backup failure** | `backup_uuid` |
+| `docker_cleanup_recovered` | Docker 清理 | **Docker cleanup failure** | `server_name`、`server_uuid` |
+
+```json
+{
+  "success": true,
+  "event": "backup_recovered",
+  "message": "Database backup for my-database works again.",
+  "database_name": "my-database",
+  "database_uuid": "...",
+  "backup_uuid": "...",
+  "url": "..."
+}
+```
+
+`url` 只在可用时出现。
+
+---
+
 ## 服务器事件
 
-<Tabs id="webhook-server-events" items={['server_reachable', 'server_unreachable', 'high_disk_usage', 'server_patch_check', 'server_patch_check_error', 'traefik_version_outdated']}>
+<Tabs id="webhook-server-events" items={['server_reachable', 'server_unreachable', 'server_ssh_host_key_changed', 'high_disk_usage', 'server_patch_check', 'server_patch_check_error', 'traefik_version_outdated']}>
 <Tab value="server_reachable" icon={Server}>
 
 此前不可达的服务器恢复可达时发送。
@@ -329,6 +438,22 @@ Coolify 无法连接到某台服务器时发送。
   "success": false,
   "event": "server_unreachable",
   "message": "Server unreachable",
+  "server_name": "...",
+  "server_uuid": "...",
+  "url": "..."
+}
+```
+
+</Tab>
+<Tab value="server_ssh_host_key_changed" icon={Warning22}>
+
+服务器的 SSH 主机密钥与 Coolify 信任的密钥不匹配时发送。此事件对应 **Server unreachable** 通知选项。`url` 打开该服务器 **Security** 页面的 SSH 主机密钥小节。
+
+```json
+{
+  "success": false,
+  "event": "server_ssh_host_key_changed",
+  "message": "SSH host key changed",
   "server_name": "...",
   "server_uuid": "...",
   "url": "..."
@@ -434,27 +559,10 @@ Coolify 无法完成服务器补丁检查时发送。
 
 ## 容器事件
 
-<Tabs id="webhook-container-events" items={['container_stopped', 'container_restarted']}>
-<Tab value="container_stopped" icon={Box2}>
-
-容器意外停止时发送（非手动停止操作）。
-
-```json
-{
-  "success": false,
-  "event": "container_stopped",
-  "message": "Resource stopped unexpectedly",
-  "container_name": "...",
-  "server_name": "...",
-  "server_uuid": "...",
-  "url": "..."
-}
-```
-
-</Tab>
+<Tabs id="webhook-container-events" items={['container_restarted']}>
 <Tab value="container_restarted" icon={Refresh23}>
 
-容器被 Coolify 自动重启时发送。
+Coolify 自动重启容器（例如代理）时发送。此事件对应 **Resource status changes** 通知选项。同一容器每小时至多发送一条事件。
 
 ```json
 {
@@ -474,6 +582,120 @@ Coolify 无法完成服务器补丁检查时发送。
 `url` 只在可用时出现。
 
 </Callout>
+
+</Tab>
+</Tabs>
+
+---
+
+## 镜像漏洞
+
+这些事件对应 **Resources > Image vulnerabilities** 通知选项。它们不包含漏洞 ID。
+
+<Tabs id="webhook-image-events" items={['image_exploited_problem', 'image_vulnerabilities_digest']}>
+<Tab value="image_exploited_problem" icon={Warning22}>
+
+扫描在某个资源中发现攻击者正在利用或很可能利用的新问题后立即发送。
+
+```json
+{
+  "success": false,
+  "event": "image_exploited_problem",
+  "message": "Update now",
+  "resource_name": "api",
+  "resource_uuid": "...",
+  "url": "...",
+  "status": "update_now",
+  "text": "api: problems that attackers are using. Update to 1.28.",
+  "action": "Update to 1.28."
+}
+```
+
+| 字段 | 说明 |
+|-------|-------------|
+| `status` | 有更新可修复这些问题时为 `update_now`；Coolify 尚无法检查是否存在已修复版本时为 `check_needed`；还没有已修复版本时为 `no_fix`。 |
+| `message` | 状态的文本形式：`Update now`、`Check needed` 或 `No fix yet`。 |
+| `action` | 能修复最多问题的那个更新，或为 `null`。 |
+
+</Tab>
+<Tab value="image_vulnerabilities_digest" icon={ServerUpdate}>
+
+团队的每日安全摘要。只有在有变化时 Coolify 才会发送。
+
+```json
+{
+  "success": false,
+  "event": "image_vulnerabilities_digest",
+  "message": "Daily security digest",
+  "url": "...",
+  "resources": [
+    {
+      "name": "...",
+      "uuid": "...",
+      "url": "...",
+      "status": "update_available",
+      "action": "..."
+    }
+  ],
+  "ignores_ending": false,
+  "servers_failing": [
+    {
+      "name": "...",
+      "url": "..."
+    }
+  ]
+}
+```
+
+| 字段 | 说明 |
+|-------|-------------|
+| `resources` | 出现新状态或有新的修复版本的资源。`status` 是该资源的安全状态，例如 `update_now`、`update_available` 或 `check_needed`。 |
+| `ignores_ending` | 被忽略的漏洞中存在 7 天内到期的忽略设置时为 `true`。 |
+| `servers_failing` | 连续 2 天扫描失败的服务器。 |
+
+</Tab>
+</Tabs>
+
+---
+
+## 始终发送的事件
+
+这些事件没有对应的事件设置。Coolify 会把它们发送到每个启用的 webhook。参见[始终发送的通知](/core/notifications/events#始终发送的通知)。
+
+<Tabs id="webhook-always-events" items={['api_token_failing', 'general']}>
+<Tab value="api_token_failing" icon={Warning22}>
+
+团队的某个 API 令牌达到失败请求上限时发送。Coolify 对每个令牌每天至多发送一次。
+
+```json
+{
+  "success": false,
+  "event": "api_token_failing",
+  "message": "API token 'ci' sent 30 failed requests in one minute. Coolify now answers its requests with 429 (Too Many Requests) until the failures stop.",
+  "token_name": "ci",
+  "failed_requests": 30,
+  "last_request": "GET /api/v1/applications → 403",
+  "url": "..."
+}
+```
+
+`failed_requests` 是所配置的上限。`url` 打开 API 令牌页面。
+
+</Tab>
+<Tab value="general" icon={ServerCloud}>
+
+一般性消息，例如发送给根团队（Root team）的 Coolify 自动更新消息，或 Coolify [关闭了某个通知通道](/core/notifications/overview#已禁用的通道)的消息。
+
+```json
+{
+  "success": true,
+  "event": "general",
+  "message": "Automatic update finished: Coolify is now on 4.7.1.",
+  "url": "..."
+}
+```
+
+失败消息中 `success` 为 `false`，例如 `Automatic update failed: ...`。`url` 是 Coolify 实例的 URL。
 
 </Tab>
 </Tabs>

@@ -1,13 +1,19 @@
 ---
-title: "角色与权限"
+title: “角色与权限”
 description: 对比 Owner、Admin 和 Member 在团队管理、资源、服务器、凭据和 API 令牌上的访问差异。
 ---
 
 # 角色与权限
 
-Coolify 为每个人在其加入的每个团队中分配一个角色。一个人可以是一个团队的 Owner,同时是另一个团队的 Member 或 Admin。
+Coolify 为每个人在其加入的每个团队中分配一个角色。一个人可以是一个团队的 Owner，同时是另一个团队的 Member 或 Admin。
 
-在 Coolify v4.x 中,**Member** 是面向大多数团队资源的只读角色。**Admin** 和 **Owner** 可以操作资源并管理团队设置。Owner 还额外掌握谁可以成为或继续保持 Owner 的控制权。
+默认情况下，**Member** 是面向团队资源的只读角色。**Admin** 和 **Owner** 可以操作资源并管理团队设置。Owner 还额外掌握谁可以成为或继续保持 Owner 的控制权。
+
+Owner 和 Admin 可以给 Member 更多的访问权限，也可以把 Member 限制在某些项目、环境或资源内。这种访问使用 **Read**（读取）、**Read secrets**（读取机密）、**Deploy**（部署）、**Write**（写入）、**Delete**（删除）和 **Full access**（完全访问）级别。参见[设置成员访问权限](/core/team/members/set-member-access)。
+
+在下表中，**Member** 列显示的是默认访问权限（在整个团队上拥有 **Read**）。当某个条目标注了级别时，在该资源上拥有该级别的 Member 即可执行此操作。访问权限未覆盖整个团队的 Member 无法打开团队级页面，例如服务器、凭据、通知、团队设置和成员。
+
+访问级别只作用于项目、环境和资源。当 **Member** 列显示 **No** 时，Member 在任何级别下都无法执行该操作，即使对整个团队拥有 **Full access** 也是如此。
 
 ## 角色对比
 
@@ -17,11 +23,12 @@ Coolify 为每个人在其加入的每个团队中分配一个角色。一个人
 | :--- | :---: | :---: | :---: |
 | 查看团队和成员列表 | Yes | Yes | Yes |
 | 更改团队名称和描述 | Yes | Yes | No |
+| 要求团队启用双因素认证（2FA） | Yes | Yes | No |
 | 邀请 Member 或 Admin | Yes | Yes | No |
 | 邀请 Owner | Yes | No | No |
 | 更改或移除 Member 或 Admin | Yes | Yes | No |
 | 更改或移除 Owner | Yes | No | No |
-| 删除符合条件的团队 | Yes | Yes | No |
+| 删除符合条件的团队 | Yes | No | No |
 
 成员管理控制作用于其他人。Coolify 不会在 **Members** 页面上显示更改自己角色或移除自己的操作。
 
@@ -30,52 +37,87 @@ Coolify 为每个人在其加入的每个团队中分配一个角色。一个人
 | 权限 | Owner | Admin | Member |
 | :--- | :---: | :---: | :---: |
 | 查看项目、环境、应用、数据库和服务 | Yes | Yes | Yes |
-| 创建、更新或删除项目和环境 | Yes | Yes | No |
-| 创建、更新或删除应用、数据库和服务 | Yes | Yes | No |
-| 部署应用和服务 | Yes | Yes | No |
-| 启动、停止、重启或以其他方式操作资源 | Yes | Yes | No |
-| 管理部署、环境变量、存储、计划任务、标签、webhook 和备份 | Yes | Yes | No |
-| 打开资源终端 | Yes | Yes | No |
+| 查看仪表盘中的环境变量和其他机密 | Yes | Yes | 拥有 **Read secrets** 时 |
+| 查看容器日志、部署调试输出以及计划任务的命令和输出 | Yes | Yes | 拥有 **Write** 时 |
+| 创建项目 | Yes | Yes | 对整个团队拥有 **Write** 时 |
+| 在项目中创建环境 | Yes | Yes | 对该项目拥有 **Write** 时 |
+| 在环境中创建资源 | Yes | Yes | 对该环境拥有 **Write** 时 |
+| 更新项目、环境、应用、数据库和服务 | Yes | Yes | 拥有 **Write** 时 |
+| 删除项目、环境、应用、数据库和服务 | Yes | Yes | 拥有 **Delete** 时 |
+| 部署、启动、停止或重启应用和服务 | Yes | Yes | 拥有 **Deploy** 时 |
+| 启动、停止或重启数据库 | Yes | Yes | 拥有 **Write** 时 |
+| 添加或更改环境变量、存储、计划任务、webhook 和备份 | Yes | Yes | 拥有 **Write** 时 |
+| 删除存储、备份计划或备份执行记录 | Yes | Yes | 拥有 **Delete** 时 |
+| 删除计划任务 | Yes | Yes | 同时拥有 **Write** 和 **Delete** 时 |
+| 下载备份 | Yes | Yes | 拥有 **Write** 时 |
+| 添加或移除资源的标签 | Yes | Yes | 拥有 **Write** 时 |
+| 打开资源终端或容器文件浏览器 | Yes | Yes | No |
 
-Member 访问让一个人可以查看团队资源,但不能更改或部署它们。某个页面对 Member 可能仍然可见,但其编辑和操作控件不可用。
+默认的 Member 访问让一个人可以查看团队资源，但不能更改或部署它们。某个页面对 Member 可能仍然可见，但其编辑和操作控件不可用。
+
+对项目或环境拥有 **Write** 也会作用于其下的环境和资源。对单个资源拥有 **Write** 时，Member 只能更改该资源。能够更改环境变量的 Member 也可以删除它们。
 
 ### 服务器与目标
 
 | 权限 | Owner | Admin | Member |
 | :--- | :---: | :---: | :---: |
-| 查看团队服务器和目标(Destination) | Yes | Yes | Yes |
+| 查看团队服务器和目标（Destination） | Yes | Yes | Yes |
+| 在服务器上创建、克隆或迁移资源 | Yes | Yes | 对整个团队拥有 **Write** 时，或对已运行在该服务器上的某个资源拥有 **Write** 时 |
 | 添加、更新或移除服务器和目标 | Yes | Yes | No |
 | 管理代理和服务器证书颁发机构 | Yes | Yes | No |
 | 查看或管理服务器安全与 Sentinel | Yes | Yes | No |
 | 使用 Web Terminal | Yes | Yes | No |
+| [将服务器转移](/core/infrastructure/servers/server-transfer)到另一个 Coolify 实例 | Yes | No | No |
 
-终端命令运行在你的基础设施上。因此,Coolify 把全局 [Web Terminal](/core/infrastructure/servers/web-terminal) 和资源终端都限制为 Owner 和 Admin 可用。
+终端命令运行在你的基础设施上。因此，Coolify 把全局 [Web Terminal](/core/infrastructure/servers/web-terminal) 和资源终端都限制为 Owner 和 Admin 可用。拥有 **Write** 或 **Full access** 的 Member 也无法打开终端或文件浏览器。
+
+服务器列表（例如创建资源时显示的列表）只会显示你可以使用的服务器。只有实例管理员才能把资源放置到 localhost 服务器（即运行 Coolify 的服务器）上。
 
 ### 团队配置与凭据
 
 | 权限 | Owner | Admin | Member |
 | :--- | :---: | :---: | :---: |
 | 查看共享变量条目 | Yes | Yes | Yes |
-| 创建、更新或删除共享变量 | Yes | Yes | No |
+| 创建、更新或删除项目和环境共享变量 | Yes | Yes | 对该项目或环境拥有 **Write** 时 |
+| 创建、更新或删除团队和服务器共享变量 | Yes | Yes | No |
 | 查看通知设置 | Yes | Yes | Yes |
 | 配置通知或发送测试通知 | Yes | Yes | No |
 | 查看团队 S3 存储、Git 源和私钥条目 | Yes | Yes | Yes |
+| 在资源中使用团队凭据（见下方列表） | Yes | Yes | 对整个团队拥有 **Write** 时 |
 | 创建、更新或删除 S3 存储、Git 源和私钥 | Yes | Yes | No |
-| 查看或管理 cloud-init 脚本和云提供商令牌 | Yes | Yes | No |
+| 创建、更新或删除标签 | Yes | Yes | 对整个团队拥有 **Write** 时 |
+| 更改团队的镜像扫描设置与忽略规则 | Yes | Yes | 对整个团队拥有 **Write** 时 |
+| 查看或管理 cloud-init 脚本、云提供商令牌和集成令牌 | Yes | Yes | No |
 
-查看凭据条目并不意味着 Coolify 会显示每一个存储的机密。即使周边资源可见,机密字段仍可保持隐藏。
+以下团队凭据需要对整个团队拥有 **Write**：
+
+- 团队私钥
+- GitHub App、GitLab App 和 Gitea App
+- 机密管理器链接（使用团队的集成令牌）
+- 用于数据库或卷备份计划的全新 S3 存储
+- 向数据库导入文件时，非同一数据库备份的服务器文件或 S3 文件
+
+查看凭据条目并不意味着 Coolify 会显示每一个存储的机密。即使周边资源可见，机密字段仍可保持隐藏。
+
+团队凭据的这条规则同样适用于 API。资源会保留其已在使用的私钥或 Git 源。当你没有相应访问权限时，Coolify 会显示需要整个团队写入权限的提示消息。
+
+只有实例管理员才能创建系统级 Git App，或更改、删除系统级 Git App。
 
 ### API 令牌
 
-当实例启用了 API 访问时,每种角色都可以创建和吊销自己的令牌。
+每种角色都可以创建和吊销自己的令牌。令牌只有在实例管理员开启 API 访问后才能使用。API 访问关闭时，令牌页面会显示 `API access is turned off`。
 
 | 权限 | Owner | Admin | Member |
 | :--- | :---: | :---: | :---: |
 | 创建和吊销个人 API 令牌 | Yes | Yes | Yes |
 | 创建具有 `read` 权限的令牌 | Yes | Yes | Yes |
-| 授予 `read:sensitive`、`write`、`write:sensitive`、`deploy` 或 `root` 权限 | Yes | Yes | No |
+| 授予 `read:sensitive`、`deploy`、`write`、`delete` 或 `root` 权限 | Yes | Yes | 仅限该 Member 拥有的级别 |
+| 授予 `write:sensitive` 权限 | Yes | Yes | No |
+| 让令牌访问团队中的所有资源 | Yes | Yes | 仅当对整个团队拥有访问权限时 |
 
-API 令牌属于创建者本人,并限定在当前团队范围内。Member 可以创建只读令牌,但不能授予其敏感、写入、部署或 root 权限。可用令牌权限参见 [API 权限](/api/permissions)。
+API 令牌属于创建者本人，并限定在当前团队范围内。令牌获得的访问权限永远不会超过其所有者。在默认访问权限下，Member 只能创建只读令牌。可用令牌权限参见 [API 权限](/api/permissions)。
+
+API 只会向拥有 `read:sensitive` 或 `root` 的令牌返回机密值。对 Owner 或 Admin 而言，令牌获得的是团队的机密。对 Member 而言，令牌获得的是该 Member 拥有 **Read secrets** 的那些资源的机密。团队凭据和服务器机密始终对 Member 隐藏。
 
 ---
 
@@ -87,31 +129,33 @@ Owner 是最高的团队角色。只有 Owner 可以:
 - 把 Admin 或 Member 提升为 Owner
 - 把另一位 Owner 更改为 Admin 或 Member
 - 把另一位 Owner 移出团队
+- 把服务器转移到另一个 Coolify 实例
+- 删除团队
 
-多人可以同时拥有 Owner 角色。请始终保持至少一位可信的 Owner 可用,避免团队依赖单一账户。
+多人可以同时拥有 Owner 角色。请始终保持至少一位可信的 Owner 可用，避免团队依赖单一账户。
 
 ---
 
 ## 实例管理
 
-团队角色与实例管理是分离的。在自托管的 Coolify 实例上,只有默认团队的 Owner 或 Admin 才能查看或更新实例级设置并访问系统资源。
+团队角色与实例管理是分离的。在自托管的 Coolify 实例上，只有默认团队的 Owner 或 Admin 才能查看或更新实例级设置并访问系统资源。
 
-在其他团队拥有 Owner 或 Admin 角色,并不意味着此人就是实例管理员。该角色只作用于那个团队的资源。
+在其他团队拥有 Owner 或 Admin 角色，并不意味着此人就是实例管理员。该角色只作用于那个团队的资源。
 
 ---
 
 ## 选择角色
 
-- 当此人只需要查看团队资源及其当前状态时,选择 **Member**。
-- 当此人需要部署和操作资源、管理服务器与凭据、更改团队设置,以及管理 Member 或 Admin 时,选择 **Admin**。
-- 只有当此人还需要授予、更改或移除 Owner 权限时,才选择 **Owner**。
+- 当此人只需要查看团队资源及其当前状态，或只需要在某些项目、环境或资源内工作时，选择 **Member**。然后[设置其访问权限](/core/team/members/set-member-access)。
+- 当此人需要部署和操作资源、管理服务器与凭据、更改团队设置，以及管理 Member 或 Admin 时，选择 **Admin**。
+- 只有当此人还需要授予、更改或移除 Owner 权限时，才选择 **Owner**。
 
-使用能满足其所需访问的最低角色。你可以在 **Teams > Members** 中更新其他人的角色。角色变更规则与验证步骤遵循[管理成员](/core/team/members/manage-members)。
+使用能满足其所需访问的最低角色。你可以在 **Team > Members** 中更新其他人的角色。角色变更规则与验证步骤遵循[管理成员](/core/team/members/manage-members)。
 
 团队管理员和所有者可以查看[审计日志](/core/team/audit-log)事件。Member 无法读取团队审计日志。
 
 ## 仪表盘中的敏感内容
 
-没有资源更新权限的用户无法查看容器日志、计划任务的命令/输出、Compose 或文件挂载内容、硬编码的 Compose 环境变量值、代理配置、服务器共享值,以及受保护凭据(例如 basic-auth 密码、log drain 密钥和 Sentinel 令牌)。敏感 API 响应还有额外的令牌权限检查,参见 [API 权限](/api/permissions)。
+没有资源更新权限的用户无法查看容器日志、计划任务的命令/输出、Compose 或文件挂载内容、硬编码的 Compose 环境变量值、代理配置、服务器共享值，以及受保护凭据（例如 basic-auth 密码、log drain 密钥和 Sentinel 令牌）。敏感 API 响应还有额外的令牌权限检查，并且需要一枚由团队 Owner 或 Admin 拥有、或由对该资源拥有 **Read secrets** 的 Member 所拥有的令牌；参见 [API 权限](/api/permissions)。容器日志是个例外：通过 API，拥有 `read:sensitive` 的令牌即可读取容器日志，即使其所有者是 Member。
 
-团队 Danger Zone 仅对其所有者可见。Impersonation(身份模拟)和团队管理视图需要实例管理员。私钥、Git 源、S3 存储和集成令牌等凭据必须归属于拥有该资源的团队。
+团队 Danger Zone 仅对其所有者可见。团队管理视图需要实例管理员。Impersonation（身份模拟）仅在 Coolify Cloud 上可用，且仅限 root 用户。私钥、Git 源、S3 存储和集成令牌等凭据必须归属于拥有该资源的团队。
