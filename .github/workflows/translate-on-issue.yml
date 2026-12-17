@@ -176,6 +176,12 @@ jobs:
               process.exit(1);
             }
           '
+          if [ "${COMPARE_ONLY:-}" = "true" ]; then
+            # compare-only（awaiting-deploy 重验证 / mode=compare）：不重算上游变更——
+            # 增量同步已合并、基线已推进，check-upstream 会判 clean 把待验证的 issue 误关单（issue #19 实录）
+            echo "compare-only：跳过 check-upstream 重算"
+            exit 0
+          fi
           SYNC_EXIT=0
           node scripts/check-upstream.mjs --site "$SLUG" --out sync-changes.json || SYNC_EXIT=$?
           if [ ! -f sync-changes.json ]; then
