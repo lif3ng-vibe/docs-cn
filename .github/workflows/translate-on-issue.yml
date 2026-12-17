@@ -64,7 +64,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
+      # 门禁步要用 node scripts/ci-route-issue.mjs 判路由，但它早于 hub checkout——
+      # 先把 scripts/ 稀疏检出（无凭据、不拉全仓；hub checkout 步会取消稀疏并重新检出全仓）。
+      # issue #19 实录：门禁跑脚本时仓库尚未检出 → Cannot find module。
+      - name: checkout 路由脚本（门禁步早于 hub checkout，只取 scripts/）
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          sparse-checkout: scripts
+          persist-credentials: false
+          fetch-depth: 1
+
       - name: 触发门禁（类型过滤 + 写权限校验）
+        id: gate
         env:
           GH_TOKEN: ${{ github.token }}
           # dispatch 分支 run 内要用 gh issue view 补取标题/标签——checkout 尚未执行，
@@ -813,7 +825,9 @@ jobs:
       - name: 失败回帖（429/静默退出 → quota-blocked；其他 → blocked + /continue 指引）
         # 静默退出 = 退出码 0 但 STATUS 不是契约终态（done / paused:*）：文件缺失（unknown）、空、
         # 以及 claude 自行写的契约外中间态（opensre 实录 STATUS=running 两次假绿零反馈）都算
-        if: always() && env.DOCS_RUN != 'false' && env.DEPLOY_WAIT_REPORTED != 'true' && steps.parse.outcome != 'failure' && steps.preflight.outcome != 'failure' && (!startsWith(env.CLAUDE_CODE, '0') || failure() || (env.CLAUDE_STATUS != 'done' && !startsWith(env.CLAUDE_STATUS, 'paused')))
+        # 门禁自身失败/未执行（无写权限、路由脚本异常、checkout 失败）时不发翻译失败回帖：
+        # 此时 ISSUE_NUMBER/CLAUDE_CODE 未写、DOCS_RUN 未设，回帖步只会因 unbound variable 再挂
+        if: always() && steps.gate.outcome == 'success' && env.DOCS_RUN != 'false' && env.DEPLOY_WAIT_REPORTED != 'true' && steps.parse.outcome != 'failure' && steps.preflight.outcome != 'failure' && (!startsWith(env.CLAUDE_CODE, '0') || failure() || (env.CLAUDE_STATUS != 'done' && !startsWith(env.CLAUDE_STATUS, 'paused')))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -861,7 +875,7 @@ jobs:
 
       - name: 失败转红（回帖已发，job 状态要如实）
         # 非零退出，或退出码 0 但 STATUS 非契约终态（静默退出）——与上一步回帖条件同口径
-        if: always() && env.DOCS_RUN != 'false' && (!startsWith(env.CLAUDE_CODE, '0') || (env.CLAUDE_STATUS != 'done' && !startsWith(env.CLAUDE_STATUS, 'paused')))
+        if: always() && steps.gate.outcome == 'success' && env.DOCS_RUN != 'false' && (!startsWith(env.CLAUDE_CODE, '0') || (env.CLAUDE_STATUS != 'done' && !startsWith(env.CLAUDE_STATUS, 'paused')))
         run: |
           echo "::error::claude 退出码 $CLAUDE_CODE，STATUS=${CLAUDE_STATUS:-空}——失败详情与 /continue 指引见 issue #${ISSUE_NUMBER} 回帖"
           exit 1
