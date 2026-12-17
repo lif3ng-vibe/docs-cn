@@ -33,14 +33,21 @@
 |---|---|---|---|---|
 | S0 | 骨架：资产子集（49 文件 2.7MB）+ GLOSSARY + progress | - | ✅ | （见 git log） |
 | S1 | 营销页：README.md → README.zh-CN.md + 锚点映射 | 1 | ✅ | （见 git log） |
-| S2 | impeccable 设计稿 ×3 + Playwright 截图 | - | ✅ | （见 git log） |
+| S2 | impeccable 设计稿 ×3 + Playwright 截图（design-a/b/c.png + src/*.html） | - | ✅ | （见 git log） |
 | S3 | 设计回帖 + needs-input + STATUS=paused:needs-input | - | ✅ | （见 git log） |
 
 （下轮批次在建站与内容翻译阶段追加）
 
 ## 下一步（本轮收官）
 
-本轮为 from-md 首轮：营销页翻译 + 设计稿已交付，STATUS=paused:needs-input，等用户 `/reply 选 A/B/C` 后新 run 续跑建站。续跑入口：读本文件 + `gh issue view 20 --comments`，git 已提交内容为权威。
+本轮为 from-md 首轮：营销页翻译 + 设计稿已交付，STATUS=paused:needs-input，等用户 `/reply 选 A/B/C`（可带修改意见与范围答复）后新 run 续跑建站。续跑入口：读本文件 + `gh issue view 20 --comments`，git 已提交内容为权威。
+
+设计稿三方向（源文件 `design-drafts/src/design-{a,b,c}.html`，截图 `design-drafts/design-{a,b,c}.png`）：
+- A 终端现场手册（暗色）：文件树侧栏 + `$` 提示符小节标题 + 珊瑚色导轨；导航=侧栏树
+- B 印刷参考手册（纸面衬线）：顶部 tab + 双细线书版框 + 页边注 + 点线目录；导航=顶部 tab + 行内目录
+- C 工作台三栏（亮色高密度）：象牙侧栏 + 右侧「本页目录」+ 紧凑斑马表格 + pill 标签；导航=侧栏树 + 页内目录
+
+待用户决定事项：① 设计方向 A/B/C；② 大体量内容范围（changelog 2.48MB 机器生成变更日志、videos 713KB 播客逐字稿是否纳入翻译）
 
 ## 锚点状态
 
