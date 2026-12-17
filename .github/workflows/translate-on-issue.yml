@@ -19,6 +19,8 @@ name: Translate docs site (issue 触发)
 # - 429：瞬时 429 由 CLI 内建退避消化；持续耗尽回帖 quota-blocked；功能死局
 #   回帖 blocked。注意 job 级 timeout 到点直接杀死整 job，兜底回帖不会执行，
 #   此场景直接 /continue 即可（checkpoint 已推）
+# - 部署验证未过（hub deploy 红或镜像站非 200）回帖 awaiting-deploy：已合并 master、只差重新部署；
+#   门禁见此标签走 compare-only 快车道，/continue 只重验证上线并打终态标签（不重跑翻译、不重算上游）
 # - 后台子代理：claude -p 对主回合结束后仍在跑的子代理默认只等 10 分钟，到点强杀并以
 #   退出码 0 退出（大页批次单子代理 >10min 即中招）。翻译/对照两步统一设
 #   CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 无限等待，上限交给 job 级 timeout
@@ -65,21 +67,22 @@ jobs:
       - name: 触发门禁（类型过滤 + 写权限校验）
         env:
           GH_TOKEN: ${{ github.token }}
-          # /continue|/reply 按 issue 当前 labels 路由要用 gh issue view——checkout 尚未执行，
+          # dispatch 分支 run 内要用 gh issue view 补取标题/标签——checkout 尚未执行，
           # gh 无法从 git remote 推断仓库，须显式指仓（对显式 repos/... 路径的 gh api 无影响）
           GH_REPO: ${{ github.repository }}
+          # /continue|/reply 的路由要看 issue 标题与标签：事件载荷自带（checkout 尚未执行，不必再
+          # gh issue view）；手动 dispatch 无载荷，run 内用 gh 补取
           EVENT: ${{ github.event_name }}
           LABEL: ${{ github.event.label.name }}
           COMMENT: ${{ github.event.comment.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_LABELS_JSON: ${{ toJSON(github.event.issue.labels.*.name) }}
           SENDER: ${{ github.event.sender.login }}
           DISPATCH_ISSUE: ${{ inputs.issue }}
         run: |
           set -euo pipefail
-          SKIP=0
           MODE="${{ inputs.mode }}"
           [ -n "$MODE" ] || MODE=run
-          SYNC_MODE=false
-          DESIGN_MODE=false
           # probe：只测 PAT 对 docs-compare 的访问（不进任何翻译/登记逻辑）
           if [ "$MODE" = "probe" ]; then
             if GH_TOKEN="${{ secrets.DOCS_CN_PAT }}" gh api repos/lif3ng-vibe/docs-compare --jq .full_name >/tmp/probe.out 2>&1; then
@@ -97,64 +100,41 @@ jobs:
             echo "CLAUDE_CODE=skipped" >> "$GITHUB_ENV"
             exit 0
           fi
+          ISSUE_NUMBER=""
           case "$EVENT" in
-            issues)
-              if [ "$LABEL" != "translate" ] && [ "$LABEL" != "sync" ] && [ "$LABEL" != "design" ]; then
-                echo "label=[$LABEL] 非 translate/sync/design，跳过"
-                SKIP=1
-              else
-                ISSUE_NUMBER="${{ github.event.issue.number }}"
-                [ "$LABEL" = "sync" ] && SYNC_MODE=true || SYNC_MODE=false
-                [ "$LABEL" = "design" ] && DESIGN_MODE=true || DESIGN_MODE=false
-              fi
-              ;;
-            issue_comment)
-              TRIMMED="$(printf '%s' "$COMMENT" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
-              case "$TRIMMED" in
-                # Windows Git Bash 下 gh CLI 发的 /continue 会被 MSYS 路径转换成
-                # C:/Program Files/Git/continue——容忍该特定前缀（web 端评论不受影响）
-                /continue|*"C:/Program Files/Git/continue"|/reply*|*"C:/Program Files/Git/reply"*) \
-                  ISSUE_NUMBER="${{ github.event.issue.number }}"
-                  SYNC_LABELED="$(gh issue view "$ISSUE_NUMBER" --json labels --jq '[.labels[].name] | index("sync") != null' 2>/dev/null || echo false)"
-                  DESIGN_LABELED="$(gh issue view "$ISSUE_NUMBER" --json labels --jq '[.labels[].name] | index("design") != null' 2>/dev/null || echo false)"
-                  [ "$SYNC_LABELED" = "true" ] && SYNC_MODE=true || SYNC_MODE=false
-                  [ "$DESIGN_LABELED" = "true" ] && DESIGN_MODE=true || DESIGN_MODE=false ;;
-                *) echo "非 /continue、/reply 评论，跳过"
-                   SKIP=1 ;;
-              esac
-              ;;
+            issues|issue_comment) ISSUE_NUMBER="${{ github.event.issue.number }}" ;;
             workflow_dispatch)
               ISSUE_NUMBER="$DISPATCH_ISSUE"
-              [ "$MODE" = "sync" ] && SYNC_MODE=true || SYNC_MODE=false
-              [ "$MODE" = "design" ] && DESIGN_MODE=true || DESIGN_MODE=false
-              ;;
-            *)
-              echo "未知事件 $EVENT，跳过"
-              SKIP=1
+              if [ -z "$ISSUE_NUMBER" ]; then
+                echo "::error::mode=$MODE 需要 issue 编号（-f issue=<N>）"
+                exit 1
+              fi
+              ISSUE_TITLE="$(gh issue view "$ISSUE_NUMBER" --json title --jq .title)"
+              ISSUE_LABELS_JSON="$(gh issue view "$ISSUE_NUMBER" --json labels --jq 'map(.name)')"
               ;;
           esac
-          if [ "$SKIP" = "1" ]; then
+          # 是否跳过 / sync|design 模式 / compare-only 全由脚本判定：模式以 issue 标题前缀为准——
+          # 自动合并步会摘 sync/design 标签，合并后的 /continue 靠标签路由会落进翻译表单解析器
+          # （issue #19 实录）；awaiting-deploy 标签 = 已合并待部署验证 → compare-only 只重验证上线
+          ROUTE="$(node scripts/ci-route-issue.mjs --event "$EVENT" --label "$LABEL" --comment "$COMMENT" \
+            --mode "$MODE" --title "$ISSUE_TITLE" --issue-labels-json "$ISSUE_LABELS_JSON")"
+          printf '%s\n' "$ROUTE" >> "$GITHUB_ENV"
+          REASON="$(printf '%s\n' "$ROUTE" | sed -n 's/^REASON=//p')"
+          if printf '%s\n' "$ROUTE" | grep -qx 'SKIP=1'; then
+            echo "跳过：$REASON"
             echo "DOCS_RUN=false" >> "$GITHUB_ENV"
             # 哨兵：CLAUDE_CODE 不留空。GitHub 表达式里 '' == '0' 会被数字强转判真，
             # 后续 startsWith/比较依赖非空非数字的明确值
             echo "CLAUDE_CODE=skipped" >> "$GITHUB_ENV"
             exit 0
           fi
-          if [ -z "${ISSUE_NUMBER:-}" ]; then
-            echo "::error::mode=$MODE 需要 issue 编号（-f issue=<N>）"
-            exit 1
-          fi
-          if [ "$MODE" = "compare" ]; then
-            echo "COMPARE_ONLY=true" >> "$GITHUB_ENV"
-          fi
+          echo "路由：$REASON"
           PERM="$(gh api "repos/${{ github.repository }}/collaborators/$SENDER/permission" --jq .permission)"
           case "$PERM" in
             admin|maintain|write) ;;
             *) echo "::error::触发者 $SENDER 对本仓库无写权限（$PERM），拒绝执行"; exit 1 ;;
           esac
           echo "ISSUE_NUMBER=$ISSUE_NUMBER" >> "$GITHUB_ENV"
-          echo "SYNC_MODE=$SYNC_MODE" >> "$GITHUB_ENV"
-          echo "DESIGN_MODE=$DESIGN_MODE" >> "$GITHUB_ENV"
           echo "DOCS_RUN=true" >> "$GITHUB_ENV"
 
       - name: checkout hub（PAT 持久凭据，供 checkpoint push）
