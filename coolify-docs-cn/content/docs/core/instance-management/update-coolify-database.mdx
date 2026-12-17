@@ -13,6 +13,8 @@ Coolify Cloud 用户无法访问内部 Coolify 数据库。如果你在访问 Co
 
 正常的 [Coolify 更新](/core/instance-management/update)不会把这个数据库迁移到更新的 PostgreSQL 大版本。大版本变更需要本页描述的迁移脚本。
 
+当前大版本内的补丁版本无需单独操作。`coolify-db` 使用 `postgres:15-alpine` 这类浮动标签，因此每次 Coolify 更新都会拉取最新的补丁版本，并使用现有数据卷重建容器。
+
 本流程不适用于你作为项目资源部署的 PostgreSQL 数据库。那些数据库请单独备份和升级。
 
 ## 更新之前

@@ -108,6 +108,7 @@ chmod 600 ~/.ssh/authorized_keys
 | **User** | 本指南填 `root`。 |
 | **Private key** | 选择你已在服务器上授权其公钥的那把密钥。 |
 | **Server role** | 根据服务器用途选择 **Deployments and builds**（部署与构建）、**Deployments only**（仅部署）或 **Builds only**（仅构建）。 |
+| **Scan images for vulnerabilities** | 可选。选择 **On**（开启）可扫描该服务器上的镜像是否存在已知漏洞。之后可以在服务器的 **Security**（安全）页面更改。参见[镜像扫描](/core/security/image-scanning)。 |
 
 展开 **Advanced settings**（高级设置）可以看到 **User**、**Port** 和 **Server role**。既构建又运行资源的服务器选 **Deployments and builds**；想把构建留在其他服务器上就选 **Deployments only**；专用构建服务器选 **Builds only**。参见[服务器角色](/core/infrastructure/servers/build-servers#服务器角色)。
 
@@ -122,7 +123,7 @@ chmod 600 ~/.ssh/authorized_keys
 
 验证过程中，Coolify 会：
 
-1. 测试 SSH 连接
+1. 测试 SSH 连接，并保存服务器的 [SSH 主机密钥](/core/infrastructure/servers/security#ssh-主机密钥)
 2. 检查操作系统和所需工具
 3. 安装或校验 Docker Engine 和 Docker Compose
 4. 记录服务器信息

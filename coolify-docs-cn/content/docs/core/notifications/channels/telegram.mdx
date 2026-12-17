@@ -118,9 +118,9 @@ Telegram 只对支持论坛话题（forum topics）的群组显示 Topics 选项
 </Steps>
 
 <Callout type="info" title="自定义 thread ID 的限制">
-自定义 thread ID 目前适用于部署成功与失败、应用和容器停止或重启、备份成功与失败、计划任务、Docker 清理、磁盘用量、服务器可达性以及服务器补丁事件。
+**Notification events**（通知事件）下的每个事件都可以使用自定义 thread ID。备份 S3 上传警告与备份缺失告警会使用 **Backup failure**（备份失败）的 thread ID。
 
-重启上限告警、备份 S3 上传警告、Traefik 代理版本过旧告警以及测试通知会发送到主会话，不使用自定义 thread ID。
+以下通知会发送到主会话，不使用自定义 thread ID：SSH 主机密钥变更、计划任务的"恢复正常"通知、API 令牌告警、自动更新与其他通用消息，以及测试通知。
 </Callout>
 
 ---

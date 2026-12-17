@@ -25,10 +25,11 @@ description: 为自托管 Coolify 实例从独立 Soketi 容器迁移到 Coolify
 外部路径不变:
 
 - `/app/*` 承载浏览器 WebSocket 连接。
-- `/apps/*` 承载 Pusher 兼容的 API 请求。
 - `/terminal/ws` 承载 Web 终端连接。
 
 更新会保留现有的 Pusher application ID、key 和 secret。它也会保留 `SOKETI_PORT` 作为兼容的 Docker 主机端口设置。此次迁移期间不要重命名该变量。
+
+从 Coolify 4.6.0 起，生成的 Traefik 和 Caddy 配置不再把 `/apps/*`（Reverb HTTP API）经由仪表盘域名路由。Coolify 在 `coolify` 容器内部把事件发送给 Reverb，浏览器不再需要这个路径。如果你自己的反向代理仍把 `/apps/*` 路由到端口 `6001`，请移除该路由。
 
 更新脚本还会移除旧的 `coolify-realtime` 容器。如果 `.env` 中仍包含 `PUSHER_BACKEND_HOST=coolify-realtime`,脚本会把它改为 `127.0.0.1`,因为 Reverb 现在与 Coolify 运行在同一个容器中。
 
@@ -161,7 +162,6 @@ PUSHER_BACKEND_PORT=6001
 
 ```text
 /app/*       -> coolify:6001
-/apps/*      -> coolify:6001
 /terminal/ws -> coolify:6002
 /*           -> coolify:8080
 ```

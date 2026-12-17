@@ -7,9 +7,13 @@ description: 配置双因素认证、保存恢复码,并管理 Coolify 账户的
 
 双因素认证(2FA)在密码、OAuth 或 SSO 登录成功之后,再增加一道验证器验证码挑战。每位 Coolify 用户都在自己的个人资料页面上为自己的账户配置 2FA。
 
+团队 Owner 和 Admin 可以要求团队中的每个人都启用 2FA。参见[要求双因素认证](/core/team/members/overview#要求双因素认证)。该要求仅作用于仪表盘会话，不作用于 API 或 MCP 令牌。
+
 <Callout type="info" title="2FA 同样保护 OAuth 和 SSO 登录">
 当账户启用 2FA 后,Coolify 会在提供商身份验证完成后再要求 2FA 验证。SSO 用户无需 Coolify 密码也能启用 2FA。
 </Callout>
+
+[通行密钥（Passkey）登录](/core/security/authentication/passkeys)无需单独的 2FA 验证码即可完成认证。在 **Profile**（个人资料）中注册和管理通行密钥。使用密码、OAuth 或 SSO 登录时，你的 2FA 设置仍然生效。
 
 ## 配置 2FA
 
