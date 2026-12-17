@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>设计 J — 像素 CRT 终端</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=DotGothic16&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050a06; --green:#4dff7c; --bright:#a8ffb8; --amber:#ffb347;
+    --dim:#4fae77; --dim2:#35664a; --mid:#79cd8f; --line:#17402a;
+    --panel:#06110a; --deep:#0a1f12; --winbg:#071409; --inv:#02120a;
+    --sans:'Noto Sans SC',sans-serif;
+    --vt:'VT323','DotGothic16','Noto Sans SC',monospace;
+    --dot:'DotGothic16','Noto Sans SC',sans-serif;
+    --mono:'JetBrains Mono','Noto Sans SC',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--bg)}
+  body{background:var(--bg);color:var(--green);font-family:var(--sans);font-size:15px;line-height:1.9;
+       text-shadow:0 0 6px rgba(77,255,124,.28)}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(77,255,124,.32);color:var(--inv)}
+  /* ===== CRT overlays ===== */
+  body::before{content:"";position:fixed;inset:0;z-index:98;pointer-events:none;
+    background:radial-gradient(ellipse 92% 72% at 50% 44%,transparent 58%,rgba(0,0,0,.5) 100%)}
+  body::after{content:"";position:fixed;inset:0;z-index:99;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+  /* ===== blink cursors ===== */
+  @keyframes bk{0%,58%{opacity:1}58.01%,100%{opacity:0}}
+  .cur{display:inline-block;width:11px;height:17px;background:var(--bright);vertical-align:-3px;
+       animation:bk 1.1s steps(1,end) infinite}
+  .cur.d2{width:10px;height:15px;animation-duration:.8s;animation-delay:-.35s}
+  .cur.d3{width:10px;height:15px;animation-duration:1.4s;animation-delay:-.7s}
+  @keyframes pressbk{0%,62%{opacity:1}62.01%,100%{opacity:.42}}
+  .press{animation:pressbk 1.3s steps(1,end) infinite}
+  /* ===== pixel stepped corners (clip stair) ===== */
+  .stair{clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,
+    calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,
+    100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,
+    6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
+  /* ===== double-frame CRT window ===== */
+  .win{border:1px solid var(--line);outline:2px solid var(--green);outline-offset:4px;background:var(--winbg)}
+  /* ===== top bar ===== */
+  .top{display:flex;align-items:center;gap:16px;height:56px;padding:0 22px;background:var(--panel);border-bottom:2px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo .mk{width:27px;height:27px;border:2px solid var(--green);display:flex;align-items:center;justify-content:center;
+    font-family:var(--vt);font-size:21px;line-height:1;color:var(--amber);padding:2px 0 0 1px;text-shadow:none}
+  .logo .nm{font-size:16px;font-weight:900;color:var(--bright);letter-spacing:.04em}
+  .logo .repo{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.02em}
+  .topnav{display:flex;gap:5px;margin-left:8px}
+  .topnav a{font-family:var(--vt);font-size:22px;line-height:1;padding:7px 12px 4px;color:var(--dim);letter-spacing:.1em}
+  .topnav a.on{background:var(--green);color:var(--inv);text-shadow:none}
+  .grow{flex:1}
+  .ver{font-family:var(--mono);font-size:11px;color:var(--amber);border:1px solid rgba(255,179,71,.55);
+    background:rgba(255,179,71,.08);padding:4px 9px;letter-spacing:.1em;text-shadow:none}
+  .gh{font-family:var(--mono);font-size:11px;color:var(--dim);border:1px solid var(--line);padding:5px 10px;
+    display:flex;gap:8px;align-items:center;text-shadow:none}
+  .gh b{color:var(--amber);font-weight:400}
+  /* ===== doc shell ===== */
+  .shell{display:grid;grid-template-columns:268px minmax(0,1fr);align-items:start}
+  /* left file menu */
+  .lnav{border-right:2px solid var(--line);background:var(--panel);padding:12px 0 28px}
+  .lnav .grp{display:flex;align-items:baseline;gap:8px;padding:22px 16px 7px}
+  .lnav .grp .pm{font-size:11px;color:var(--amber)}
+  .lnav .grp .cm{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--amber);text-shadow:none}
+  .lnav .grp .gzh{font-size:11.5px;font-weight:700;letter-spacing:.3em;color:rgba(255,179,71,.72);text-shadow:none}
+  .lnav a{display:block;padding:5px 16px 5px 26px;font-size:12.8px;line-height:1.6;color:var(--green)}
+  .lnav a .pre{display:inline-block;width:15px;color:var(--dim)}
+  .lnav a .tag{font-family:var(--mono);font-size:9.5px;color:var(--amber);margin-left:7px;letter-spacing:.05em;text-shadow:none}
+  .lnav a.on{background:var(--green);color:var(--inv);font-weight:700;text-shadow:none}
+  .lnav a.on .pre{color:var(--inv)}
+  .lnav a.on .tag{color:var(--inv)}
+  /* reading column */
+  .main{padding:34px 54px 46px;min-width:0}
+  h1.doc-t{display:flex;align-items:baseline;gap:16px;font-weight:400;line-height:1;margin:2px 0 14px}
+  h1.doc-t .pfx{font-family:var(--vt);font-size:56px;color:var(--amber);text-shadow:0 0 8px rgba(255,179,71,.4)}
+  h1.doc-t .zh{font-family:var(--dot);font-weight:700;font-size:44px;color:var(--bright);text-shadow:0 0 8px rgba(77,255,124,.45)}
+  h1.doc-t .en{font-family:var(--vt);font-size:64px;color:var(--green);letter-spacing:.02em}
+  .status{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    color:var(--dim);margin-bottom:14px;text-shadow:none}
+  .status b{color:var(--bright);font-weight:700}
+  .status .ok{color:var(--bright)}
+  .status .chip{border:1px solid rgba(255,179,71,.55);color:var(--amber);padding:1px 9px;letter-spacing:.24em}
+  .status .upd{margin-left:auto;letter-spacing:.04em}
+  .lead{color:var(--mid);font-size:15px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  h2{display:flex;align-items:baseline;gap:12px;font-size:19px;font-weight:700;color:var(--bright);
+    margin:30px 0 6px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+  h2 .hash{font-family:var(--vt);font-size:27px;color:var(--amber);text-shadow:0 0 6px rgba(255,179,71,.4)}
+  /* table: phosphor grid */
+  table.grid{width:100%;border-collapse:collapse;font-size:13.5px;margin:16px 0 8px}
+  table.grid th{background:var(--green);color:var(--inv);font-family:var(--mono);font-size:11px;font-weight:700;
+    letter-spacing:.2em;text-align:left;padding:8px 14px;border:1px solid var(--line);text-shadow:none}
+  table.grid td{padding:9px 14px;border:1px solid var(--line);vertical-align:top;line-height:1.8}
+  td code{font-family:var(--mono);font-size:12px;background:var(--deep);border:1px solid #1e4b31;
+    padding:1px 7px;color:var(--bright);text-shadow:none;white-space:nowrap}
+  td .ty{font-family:var(--mono);font-size:12px;color:var(--amber);text-shadow:none}
+  td .yes{color:var(--bright);font-weight:700}
+  td .no{color:var(--dim)}
+  td .ds{color:var(--mid)}
+  /* tip: amber warning */
+  .tip{display:flex;align-items:stretch;border:1px solid var(--amber);background:rgba(255,179,71,.06);margin:20px 0 24px}
+  .tip .bang{flex:none;width:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    border-right:1px solid rgba(255,179,71,.45);background:rgba(255,179,71,.09);color:var(--amber);text-shadow:0 0 8px rgba(255,179,71,.45)}
+  .tip .bang i{font-style:normal;font-size:11px;line-height:1}
+  .tip .bang b{font-family:var(--vt);font-size:44px;line-height:.9;font-weight:400}
+  .tip .bd{padding:12px 20px;font-size:14px;line-height:1.9;color:var(--green)}
+  .tip .nt{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.34em;color:var(--amber);margin-bottom:5px;text-shadow:none}
+  .tip strong{color:var(--bright)}
+  .tip em{font-style:normal;color:var(--amber);font-family:var(--mono);font-size:13px}
+  /* terminal windows */
+  .term{margin:22px 6px 26px}
+  .tbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--deep);border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--bright);text-shadow:none}
+  .sq{width:8px;height:8px;background:var(--green)}
+  .sq.a{background:var(--amber)}
+  .sq.d{background:#1e4b31}
+  .tflag{margin-left:auto;color:var(--amber);letter-spacing:.1em}
+  pre{font-family:var(--mono);font-size:13px;line-height:1.8;padding:16px 20px;color:var(--green);
+    white-space:pre;overflow:hidden;text-shadow:0 0 6px rgba(77,255,124,.3)}
+  pre .k{color:var(--bright)}
+  pre .v,pre .s{color:var(--amber);text-shadow:0 0 6px rgba(255,179,71,.3)}
+  pre .c1{color:var(--dim2)}
+  pre .cmd{color:var(--amber);text-shadow:0 0 6px rgba(255,179,71,.35)}
+  pre .nd{color:var(--bright)}
+  pre .nd2{color:var(--dim)}
+  pre .ar{color:var(--dim2)}
+  pre .res{color:var(--bright);text-shadow:0 0 10px rgba(77,255,124,.55)}
+  /* prev / next */
+  .prevnext{display:flex;justify-content:space-between;align-items:center;margin-top:36px}
+  .pn{display:inline-flex;align-items:baseline;gap:10px;border:1px solid var(--line);padding:9px 16px 7px}
+  .pn .br{font-family:var(--vt);font-size:26px;line-height:1;color:var(--dim)}
+  .pn .ar{font-family:var(--vt);font-size:24px;line-height:1;color:var(--amber);letter-spacing:.06em;text-shadow:0 0 6px rgba(255,179,71,.35)}
+  .pn .lb{font-size:13.5px;font-weight:700;color:var(--bright);letter-spacing:.02em}
+  /* ===== homepage ===== */
+  .pgsep{display:flex;align-items:center;gap:18px;padding:13px 24px;background:var(--panel);
+    border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+  .pgsep .bar{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 16px)}
+  .pgsep .lb{font-family:var(--mono);font-size:11px;letter-spacing:.35em;color:var(--amber);text-shadow:none}
+  .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:start;padding:50px 56px 54px}
+  .kick{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--amber);margin-bottom:20px;text-shadow:none}
+  .htitle{display:block;font-weight:400;margin-bottom:10px}
+  .htitle .r1,.htitle .r2{display:flex;align-items:baseline;gap:14px}
+  .htitle .r2{margin-top:10px}
+  .htitle .zh{font-family:var(--dot);font-weight:700;font-size:44px;line-height:1.1;color:var(--bright);
+    text-shadow:0 0 8px rgba(77,255,124,.45);letter-spacing:.02em}
+  .htitle .px{font-family:var(--vt);font-size:96px;line-height:.8;color:var(--green);
+    text-shadow:0 0 12px rgba(77,255,124,.5);letter-spacing:.01em}
+  .htitle .amb{color:var(--amber);text-shadow:0 0 9px rgba(255,179,71,.42)}
+  .press{display:flex;align-items:baseline;gap:10px;font-family:var(--vt);font-size:26px;line-height:1;
+    color:var(--bright);letter-spacing:.08em;margin:18px 0 16px}
+  .press .bk{color:var(--amber);text-shadow:0 0 6px rgba(255,179,71,.4)}
+  .press .zh{font-family:var(--dot);font-weight:700;font-size:19px}
+  .sub{color:var(--mid);font-size:15px;line-height:2;max-width:560px;margin-bottom:24px}
+  .sub .lt{color:var(--bright);font-family:var(--mono);font-size:13.5px}
+  .cta{display:flex;gap:14px;align-items:center}
+  .cta a{display:inline-block;font-size:15px;letter-spacing:.14em;padding:13px 26px 12px}
+  .cta a.pri{background:var(--green);color:var(--inv);font-weight:900;text-shadow:none}
+  .cta a.sec{border:2px solid var(--green);color:var(--green);font-weight:700;padding:11px 24px 10px}
+  .hs-lb{font-family:var(--mono);font-size:10.5px;letter-spacing:.42em;color:var(--amber);margin:30px 0 12px;text-shadow:none}
+  .hiscore{display:flex;gap:14px}
+  .hiw{flex:1;position:relative;margin-top:9px}
+  .hiw .rk{position:absolute;top:-9px;left:9px;z-index:2;background:var(--bg);padding:0 6px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--amber);text-shadow:none}
+  .hi{border:2px solid var(--green);background:rgba(10,31,18,.55);padding:14px 8px 11px;text-align:center}
+  .hi b{display:block;font-family:var(--vt);font-weight:400;font-size:58px;line-height:.9;color:var(--bright);
+    text-shadow:0 0 10px rgba(77,255,124,.5)}
+  .hi i{display:block;font-style:normal;font-size:12px;color:var(--dim);margin-top:6px;letter-spacing:.1em}
+  .hero .term{margin:6px 6px 6px 0}
+  .hero pre{font-size:12.5px;line-height:1.78;padding:16px 18px}
+  /* core concepts: equipment list */
+  .dense{padding:40px 56px 56px}
+  .dense h2{margin-top:0;font-size:22px}
+  .dense .lead2{color:var(--mid);font-size:14px;margin:2px 0 20px}
+  .dense .term{margin:0 6px}
+  table.eq{width:100%;border-collapse:collapse}
+  table.eq th{background:var(--green);color:var(--inv);font-family:var(--mono);font-size:11px;font-weight:700;
+    letter-spacing:.2em;text-align:left;padding:8px 18px;text-shadow:none}
+  table.eq td{border-top:1px solid var(--line);padding:11px 18px;vertical-align:top;line-height:1.8}
+  .nm{white-space:nowrap;font-weight:700;font-size:14.5px;color:var(--bright)}
+  .nm .pfx2{color:var(--green);margin-right:9px;font-size:12px}
+  .nm .tg{font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--amber);margin-left:9px;text-shadow:none}
+  td.pt code{font-family:var(--mono);font-size:12px;background:var(--deep);border:1px solid #1e4b31;
+    padding:1px 7px;color:var(--bright);text-shadow:none;white-space:nowrap}
+  td.ds{color:var(--mid);font-size:13.5px}
+  /* footer status bar */
+  .foot{display:flex;align-items:center;gap:12px;padding:13px 24px;background:var(--panel);border-top:2px solid var(--line);
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim);text-shadow:none}
+  .foot .rdy{color:var(--bright);font-weight:700}
+  .foot .sp{color:var(--dim2)}
+  .foot .grow{flex:1}
+</style>
+</head>
+<body>
+
+<!-- ===== 文档页 ===== -->
+<header class="top">
+  <div class="logo"><span class="mk">&gt;_</span><span class="nm">最佳实践</span><span class="repo">claude-code-best-practice</span></div>
+  <nav class="topnav">
+    <a href="#">教程</a><a href="#" class="on">最佳实践</a><a href="#">技巧</a><a href="#">工作流</a><a href="#">报告</a>
+  </nav>
+  <span class="grow"></span>
+  <span class="ver">v2.1.348</span>
+  <a class="gh" href="#"><b>[GITHUB]</b>shanraisshan/claude-code-best-practice</a>
+</header>
+<div class="shell">
+  <nav class="lnav">
+    <div class="grp"><span class="pm">▸</span><span class="cm">// TUTORIAL</span><span class="gzh">新手教程</span></div>
+    <a href="#"><span class="pre">·</span>Day 0 · 安装与登录</a>
+    <a href="#"><span class="pre">·</span>Day 1 · 第一次对话</a>
+    <div class="grp"><span class="pm">▸</span><span class="cm">// BEST-PRACTICE</span><span class="gzh">最佳实践</span></div>
+    <a href="#"><span class="pre">·</span>命令（Commands）<span class="tag">[BP]</span></a>
+    <a href="#" class="on"><span class="pre">▶</span>子代理（Sub-agents）<span class="tag">[BP]</span></a>
+    <a href="#"><span class="pre">·</span>技能（Skills）<span class="tag">[BP]</span></a>
+    <a href="#"><span class="pre">·</span>设置（Settings）<span class="tag">[BP]</span></a>
+    <a href="#"><span class="pre">·</span>MCP 服务器<span class="tag">[BP]</span></a>
+    <a href="#"><span class="pre">·</span>记忆（Memory）<span class="tag">[BP]</span></a>
+    <a href="#"><span class="pre">·</span>CLI 启动参数<span class="tag">[BP]</span></a>
+    <div class="grp"><span class="pm">▸</span><span class="cm">// ADVANCED</span><span class="gzh">进阶</span></div>
+    <a href="#"><span class="pre">·</span>编排工作流<span class="tag">[WF]</span></a>
+    <a href="#"><span class="pre">·</span>技巧与窍门（84）<span class="tag">[TK]</span></a>
+    <a href="#"><span class="pre">·</span>研究报告<span class="tag">[RP]</span></a>
+  </nav>
+  <div class="main">
+    <h1 class="doc-t"><span class="pfx">&gt;_</span><span class="zh">子代理</span><span class="en">Sub-agents</span></h1>
+    <div class="status">
+      <span>LOADED <b>BP-04</b></span><span>·</span><span>v2.1.348</span><span>·</span><span class="ok">84 TIPS OK</span>
+      <i class="cur d2"></i>
+      <span class="chip">已实现</span>
+      <span class="upd">最后更新 Dec 16, 2026</span>
+    </div>
+    <p class="lead">Claude Code 子代理——frontmatter 字段与官方内置 agent 类型。</p>
+
+    <h2><span class="hash">#</span>frontmatter 字段（16）</h2>
+    <table class="grid">
+      <tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr>
+      <tr><td><code>name</code></td><td><span class="ty">string</span></td><td><span class="yes">是</span></td><td class="ds">唯一标识符，小写字母与连字符</td></tr>
+      <tr><td><code>description</code></td><td><span class="ty">string</span></td><td><span class="yes">是</span></td><td class="ds">何时调用。写 <code>"PROACTIVELY"</code> 可让 Claude 自动调用</td></tr>
+      <tr><td><code>tools</code></td><td><span class="ty">string/list</span></td><td><span class="no">否</span></td><td class="ds">逗号分隔的工具白名单（如 <code>Read, Write, Edit, Bash</code>）。省略则继承全部工具</td></tr>
+      <tr><td><code>model</code></td><td><span class="ty">string</span></td><td><span class="no">否</span></td><td class="ds"><code>sonnet</code>、<code>opus</code>、<code>haiku</code>、完整模型 ID 或 <code>inherit</code>（默认）</td></tr>
+      <tr><td><code>skills</code></td><td><span class="ty">list</span></td><td><span class="no">否</span></td><td class="ds">启动时预载入 agent 上下文的技能名（全量注入内容）</td></tr>
+      <tr><td><code>memory</code></td><td><span class="ty">string</span></td><td><span class="no">否</span></td><td class="ds">持久记忆范围：<code>user</code>、<code>project</code> 或 <code>local</code></td></tr>
+    </table>
+
+    <div class="tip stair">
+      <span class="bang"><i>▲</i><b>!</b></span>
+      <div class="bd"><span class="nt">NOTE</span><strong>description 是触发器，不是摘要</strong>——为模型而写（"什么情况下该触发我？"）。想让子代理主动干活，开头写 <em>Use this agent PROACTIVELY</em>。</div>
+    </div>
+
+    <h2><span class="hash">#</span>真实示例：weather-agent</h2>
+    <div class="term win">
+      <div class="tbar"><span class="sq"></span><span class="sq a"></span><span class="sq d"></span><span>SYS://.claude/agents/weather-agent.yaml</span><span class="tflag">[RW]</span></div>
+<pre><span class="c1">--- .claude/agents/weather-agent.md ---</span>
+<span class="k">name:</span> <span class="v">weather-agent</span>
+<span class="k">description:</span> <span class="s">Use this agent PROACTIVELY when you need to fetch weather data.</span>
+<span class="k">allowedTools:</span> [<span class="s">"Read"</span>, <span class="s">"Skill"</span>]
+<span class="k">model:</span> <span class="v">sonnet</span>
+<span class="k">maxTurns:</span> 5
+<span class="k">permissionMode:</span> <span class="v">acceptEdits</span>
+<span class="k">memory:</span> <span class="v">project</span>
+<span class="k">skills:</span> [<span class="v">weather-fetcher</span>]</pre>
+    </div>
+
+    <div class="prevnext">
+      <a href="#" class="pn"><span class="br">[</span><span class="ar">&lt;- PREV</span><span class="br">]</span><span class="lb">命令（Commands）</span></a>
+      <a href="#" class="pn"><span class="lb">技能（Skills）</span><span class="br">[</span><span class="ar">NEXT -&gt;</span><span class="br">]</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 首页 ===== -->
+<div class="pgsep"><span class="bar"></span><span class="lb">PAGE 02 · 首页 · HOME</span><span class="bar"></span></div>
+<header class="top">
+  <div class="logo"><span class="mk">&gt;_</span><span class="nm">最佳实践</span><span class="repo">claude-code-best-practice</span></div>
+  <nav class="topnav">
+    <a href="#">教程</a><a href="#">最佳实践</a><a href="#">技巧</a><a href="#">工作流</a><a href="#">报告</a>
+  </nav>
+  <span class="grow"></span>
+  <span class="ver">v2.1.348</span>
+  <a class="gh" href="#"><b>[GITHUB]</b>shanraisshan/claude-code-best-practice</a>
+</header>
+<div class="hero">
+  <div>
+    <div class="kick">// CLAUDE-CODE-BEST-PRACTICE · 中文文档 · v2.1.348</div>
+    <h1 class="htitle">
+      <span class="r1"><span class="zh">把</span><b class="px">Claude Code</b></span>
+      <span class="r2"><span class="zh">用成</span><b class="zh amb">一支工程团队</b></span>
+    </h1>
+    <div class="press"><span>PRESS</span><span class="bk">[</span><span class="zh">开始学习</span><span class="bk">]</span><span>TO CONTINUE</span><i class="cur d2"></i></div>
+    <p class="sub">claude-code-best-practice 最佳实践中文版——从 <span class="lt">vibe coding</span> 到 <span class="lt">agentic engineering</span>，多加练习，让 Claude 臻于完美。智能体、命令、技能、钩子的全部原语与真实工作流。</p>
+    <div class="cta"><a class="pri stair" href="#">▶ 开始学习</a><a class="sec stair" href="#">浏览核心概念</a></div>
+    <div class="hs-lb">-- HIGH SCORE --</div>
+    <div class="hiscore">
+      <div class="hiw"><span class="rk">HI-1</span><div class="hi stair"><b>84</b><i>条技巧</i></div></div>
+      <div class="hiw"><span class="rk">HI-2</span><div class="hi stair"><b>8</b><i>篇最佳实践</i></div></div>
+      <div class="hiw"><span class="rk">HI-3</span><div class="hi stair"><b>12</b><i>篇研究报告</i></div></div>
+      <div class="hiw"><span class="rk">HI-4</span><div class="hi stair"><b>5</b><i>节上手教程</i></div></div>
+    </div>
+  </div>
+  <div class="term win">
+    <div class="tbar"><span class="sq"></span><span class="sq a"></span><span class="sq d"></span><span>SYS://claude — 编排工作流</span><span class="tflag">[LIVE]</span></div>
+<pre><span class="cmd">❯ /weather-orchestrator</span>
+
+  命令 <span class="ar">──解析意图──▶</span> <span class="nd">智能体</span>
+                      <span class="nd2">weather-agent</span>
+                         <span class="ar">│</span>
+                  <span class="ar">Skill 工具调用</span>
+                         <span class="ar">▼</span>
+                      <span class="nd">技能</span>
+                  <span class="nd2">weather-fetcher</span>
+                         <span class="ar">│</span>
+                         <span class="ar">▼</span>
+    <span class="res">Dubai 31°C · 晴 · 湿度 54%</span>
+  <span class="c1">命令 → 智能体 → 技能，一个模板套住
+  从规划到交付的任何开发工作流</span>
+
+<span class="cmd">❯</span> <i class="cur d2"></i></pre>
+  </div>
+</div>
+<div class="dense">
+  <h2><span class="hash">#</span>核心概念</h2>
+  <p class="lead2">Claude Code 的全部原语，每篇都有对应的最佳实践与实现示例。</p>
+  <div class="term win">
+    <div class="tbar"><span class="sq"></span><span class="sq a"></span><span class="sq d"></span><span>SYS://core-concepts — 装备栏</span><span class="tflag">[6/6]</span></div>
+    <table class="eq">
+      <tr><th>特性</th><th>位置</th><th>说明</th></tr>
+      <tr><td class="nm"><span class="pfx2">▶</span>子代理<span class="tg">[agents]</span></td><td class="pt"><code>.claude/agents/&lt;name&gt;.md</code></td><td class="ds">专属上下文的专职智能体，可配模型、工具与记忆</td></tr>
+      <tr><td class="nm"><span class="pfx2">▶</span>命令<span class="tg">[commands]</span></td><td class="pt"><code>.claude/commands/&lt;name&gt;.md</code></td><td class="ds">把高频"内环"工作流固化成斜杠命令，进 git</td></tr>
+      <tr><td class="nm"><span class="pfx2">▶</span>技能<span class="tg">[skills]</span></td><td class="pt"><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td><td class="ds">文件夹式知识包，渐进式披露，附脚本与参考</td></tr>
+      <tr><td class="nm"><span class="pfx2">▶</span>钩子<span class="tg">[hooks]</span></td><td class="pt"><code>.claude/hooks/</code></td><td class="ds">生命周期钩子：自动格式化、权限路由、声音反馈</td></tr>
+      <tr><td class="nm"><span class="pfx2">▶</span>记忆<span class="tg">[memory]</span></td><td class="pt"><code>CLAUDE.md</code> · <code>.claude/rules/</code></td><td class="ds">每文件控制在 200 行内，大指令拆进 rules 目录</td></tr>
+      <tr><td class="nm"><span class="pfx2">▶</span>设置<span class="tg">[settings]</span></td><td class="pt"><code>.claude/settings.json</code></td><td class="ds">权限、模型、署名等强制约束的确定性入口</td></tr>
+    </table>
+  </div>
+</div>
+<div class="foot">
+  <span class="rdy">READY</span><i class="cur d3"></i><span class="sp">│</span>
+  <span>BP 08/08</span><span class="sp">·</span><span>TIPS 84</span><span class="sp">·</span><span>REPORTS 12</span><span class="sp">·</span><span>TUTORIALS 05</span>
+  <span class="grow"></span>
+  <span>v2.1.348 · SHANRAISSHAN/CLAUDE-CODE-BEST-PRACTICE</span>
+</div>
+
+</body>
+</html>
