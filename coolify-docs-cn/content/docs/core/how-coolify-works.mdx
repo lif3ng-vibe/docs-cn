@@ -148,6 +148,8 @@ Coolify 不要求在已连接的服务器上驻留常驻部署代理。它使用
 
 当 HTTP 资源配置了域名并使用反向代理时,请求会按以下顺序流转:
 
+<PublicTrafficScene />
+
 1. DNS 或上游网络层把域名指向已连接的服务器。
 2. 该服务器上的反向代理在端口 `80` 或 `443` 接收请求,并在已配置的情况下处理 TLS。
 3. 反向代理匹配主机名和路径,然后通过已附加的 Docker 网络把请求转发给资源容器。
@@ -239,6 +241,14 @@ Coolify 配置和工作负载数据并非全都存放在一处。
     },
   ]}
   groups={[
+    {
+      title: '使用仪表盘',
+      description: '通过仪表盘浏览资源并准备部署。',
+      icon: Settings,
+      links: [
+        { title: '画布视图', href: '/core/canvas-views' },
+      ],
+    },
     {
       title: '选择控制平面',
       description: '在选定架构之前,先比较由谁运维 Coolify 实例。',

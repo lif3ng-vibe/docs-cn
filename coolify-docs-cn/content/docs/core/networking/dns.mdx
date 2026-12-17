@@ -96,7 +96,11 @@ Coolify 可以对照公共 DNS 检查应用域名和自托管实例的 URL。DNS
 - **DNS Validation**：开启或关闭该检查。
 - **Custom DNS Servers**：设置检查时使用的解析器，默认是 `1.1.1.1`。输入以逗号分隔的 IPv4 或 IPv6 解析器地址列表（如 `1.1.1.1,8.8.8.8`），或留空以使用系统解析器。
 
-当前的 DNS 验证检查域名的 `A` 记录。当某个地址与所选服务器的 IPv4 地址或已识别的 Cloudflare 代理地址匹配时，验证通过。对于生成的 `sslip.io` 域名，Coolify 会跳过这项检查。
+DNS 验证会把域名的记录与所选服务器的地址进行比对。如果服务器设置了 [**Public IPv4** 或 **Public IPv6**](/core/infrastructure/servers/manage-server#公网-ip-地址)，就使用这些地址，否则使用服务器 IP 地址。对于运行 Coolify 的服务器，则使用 **Settings** 中的实例公网 IP。Coolify 通过 `A` 记录检查 IPv4 地址，通过 `AAAA` 记录检查 IPv6 地址。当某条记录与该地址或已识别的 Cloudflare 代理地址匹配时，验证通过。对于生成的 `sslip.io` 域名，Coolify 会跳过这项检查。
+
+如果 Coolify 通过私有 IP 地址连接服务器，请在服务器的 **General** 页面上设置 **Public IPv4** 和 **Public IPv6**。否则，域名会显示 **DNS mismatch**。
+
+对于 Cloudflare 代理地址，如果其所在区域可由团队的某个 [Cloudflare 集成令牌](/integrations/security/cloudflare/dns-management)访问，Coolify 还会读取 Cloudflare 中的这条记录。如果这条记录或最接近的泛域名记录指向另一台服务器，域名会显示 **DNS mismatch**。`CNAME` 记录（例如 Cloudflare Tunnel 的记录）仍会通过验证。
 
 DNS 验证只能报告不匹配，并不能替代公共 DNS 检查。解析器缓存、错误的 `AAAA` 记录、防火墙规则或代理配置仍可能导致域名无法使用。
 

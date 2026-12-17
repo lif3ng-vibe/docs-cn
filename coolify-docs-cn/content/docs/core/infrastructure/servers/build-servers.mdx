@@ -16,8 +16,8 @@ description: 添加专用构建服务器，并配置应用使用它进行 Docker
 | 角色 | 行为 | API 取值 |
 | :--- | :--- | :--- |
 | 仅部署 | 运行资源；镜像必须在别处构建。应用需要填写 Docker 镜像名。 | `deployment` |
-| 仅构建 | 为其他服务器构建镜像；不能承载资源部署。GitHub Actions runner 需要此角色。 | `build` |
-| 部署与构建 | 在本服务器上构建镜像并运行资源。 | `both` |
+| 仅构建 | 唯一会为其他服务器构建镜像的角色。不能承载资源部署。也可以运行 GitHub Actions runner。 | `build` |
+| 部署与构建 | 只构建和运行本服务器上的资源。不会被用作其他服务器的构建服务器。也可以运行 GitHub Actions runner。 | `both` |
 
 API 使用 `server_role`。已弃用的 `is_build_server` 字段仍然兼容，但新的集成请使用 `server_role`。
 
@@ -111,7 +111,7 @@ Coolify 会添加服务器并打开其 **General**（通用）页面。
 <ZoomImage src="/docs-cn/coolify/images/core/infrastructure/servers/build-servers/existing-server-build-setting.webp" alt="现有服务器 General 页面上的构建服务器设置" />
 
 1. 打开该服务器的 **General**。
-2. 展开 **Advanced settings**，把 **Server role** 设为 **Builds only**。
+2. 在 **Connection**（连接）区域中，把 **Server role** 设为 **Builds only**。
 
 设置立即保存。只要它仍是构建服务器，就无法再被选为部署目标。
 
@@ -122,7 +122,7 @@ Coolify 会添加服务器并打开其 **General**（通用）页面。
 </Tabs>
 
 <Callout type="info" title="使用多台构建服务器？">
-当有多台可用的构建服务器时，Coolify 会为每次构建随机选择一台。
+当有多台可用的构建服务器时，Coolify 会选择正在运行的构建数最少、且在其 **Concurrent builds**（并发构建）限制下仍有空闲槽位的那台构建服务器。如果多台服务器的构建数相同，Coolify 会随机选择一台。如果所有构建服务器都已满载，部署会进入队列等待。
 </Callout>
 
 <Callout type="idea" title="运行 GitHub Actions 任务">
@@ -205,7 +205,7 @@ docker login <registry-domain>
 1. 找到 **Use a Build Server?**（使用构建服务器）。
 2. 开启该设置。
 
-设置立即保存。Docker Compose 应用不支持此设置。
+设置立即保存。Docker Compose 和 Docker Image 应用不支持此设置。这两类构建包（build pack）始终使用部署服务器进行构建，即使在该构建包更改之前已经选择了构建服务器。
 
 </Step>
 <Step>

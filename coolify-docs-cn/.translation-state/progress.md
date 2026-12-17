@@ -34,6 +34,10 @@
 
 - [x] B2（2026-12-17）：services 变更批 **106 页**全部落盘（12 微改页手工定点；1 漏译页 vikunja 整页自译；21 存量低译页整页重译：wordpress/wikijs/windmill/rybbit/rocketchat/redmine/termix/twenty/getoutline/glitchtip/plunk/esphome/cap-captcha/openwa/homarr/netbird-client/cloudbeaver/chaskiq/odoo/activepieces；其余 73 页按上游 diff 定点更新）。上游动作：**36 个一键模板重新上架**（wordpress/appwrite/drupal/dify/bookstack/castopod/…）+ booklore/chaskiq/osticket 停用或移除 + 多页新增「升级到 X」小节 + UI 按钮改名 Pull Latest Images & Restart→Pull latest and restart（3 页）+ how-services-work/index 按钮新文案。generate:services 再生（293→329 服务）。终检：CJK 半角标点 5 页命中已规一化为全角；带 base 构建演练绿（BUILD_EXIT=0）
 
+- [x] B3a（2026-12-17，130f5ce8）：B3 实际页面数按上游真实 diff 修正为 **84 页**（progress.md 初版估 73）；17 页微改批手工定点完成（S3 Storage→Storage 改名 3 页、log-drains 过滤器描述精化 2 页、新增段落 6 页、UI 路径/版本 4 页、wildcard-certs 本地已版本无关写法免改）；发现并修正 3 处英文锚点引用为站内中文 slug（ssh-host-key→ssh-主机密钥 等）；application-networking 死链开始迁移 compose-网络
+
+- [x] B3b（2026-12-17，进行中→已提交）：子代理传送带（并发 ≤2）逐页按上游 diff 定点更新；已落 16 页：tags/overview、dns、domains、traefik/update、s3/neon、auth/profile、non-root-user、destinations/manage（含死链锚点修正）、scheduled-tasks/execution-history、monitoring/overview、build-servers、how-coolify-works（新增 PublicTrafficScene 动图引用）、github-actions-runners、automated-docker-cleanup、tags/deploy-by-tag、storage-mounts/volume-mounts（新增「修改卷名称」节）
+
 ## 下一步
 
 B3 core 变更批（73 页 + 相关 meta.json）→ B4…B7 按批推进；每批 commit + push + issue 回帖进度。

@@ -45,7 +45,7 @@ GitHub App 需要以下权限和事件：
 | 类型 | 名称 | 权限 |
 |------|------|--------|
 | 组织权限 | Self-hosted runners | Write |
-| 仓库权限 | Actions | Read |
+| 仓库权限 | Actions | Read and write |
 | webhook 事件 | Workflow job | - |
 
 <Tabs id="github-app-runners" items={['创建新的 GitHub App', '更新现有 GitHub App']}>
@@ -92,7 +92,7 @@ Coolify 会为该 App 添加所需权限和 **Workflow job** webhook 事件。
 
 1. 在 GitHub 上打开该 GitHub App 的设置。
 2. 在 **Permissions**（权限）中，把 **Organization permissions > Self-hosted runners** 设为 **Read and write**（读写）。
-3. 把 **Repository permissions > Actions** 设为 **Read-only**（只读）。
+3. 把 **Repository permissions > Actions** 设为 **Read and write**（读写）。**Read-only**（只读）时 runner 可以工作，但 Coolify 无法取消已停止的 runner 的任务。
 4. 在 **Subscribe to events**（订阅事件）中勾选 **Workflow job**。
 5. 保存更改。
 6. 为组织中的 App 安装接受新权限。
@@ -284,7 +284,7 @@ Sysbox 存在一个可能导致宿主机失去响应的[未解决问题](https:/
 | **Waiting for job** | runner 已注册，等待 GitHub 派发任务。 |
 | **Running** | runner 正在执行任务。 |
 | **Completed** | 任务完成，Coolify 已移除 runner。 |
-| **Failed** | Coolify 尝试 3 次后仍无法启动 runner，错误信息中显示了原因。 |
+| **Failed** | Coolify 尝试 3 次后仍无法启动 runner，或 runner 容器在任务执行期间停止。错误信息中显示了原因。 |
 | **Cancelled** | 任务在 runner 启动前结束、runner 没有领到任务，或被用户取消。 |
 | **Timed out** | 任务等待或运行时间超过所配置的超时。 |
 
@@ -294,6 +294,8 @@ runner 无法启动时，Coolify 会将其移除并把任务放回队列。它�
 
 要停止活动中的 runner，在其所在行选择 **Cancel**（取消）。
 
+当 Coolify 在 runner 执行任务期间将其移除时（runner 容器停止、任务超时结束，或你取消了 runner），Coolify 会在 GitHub 上取消该任务所在的 workflow run。GitHub 无法只取消单个任务，因此同一 workflow run 的其他任务也会被取消。这需要仓库权限 **Actions: Read and write**。
+
 ---
 
 ## 停用 runner
@@ -301,6 +303,8 @@ runner 无法启动时，Coolify 会将其移除并把任务放回队列。它�
 选择 **Disable runners**（停用 runner）可以停止领取新任务。Coolify 会移除正在等待任务的 runner；正在运行的任务会继续执行至结束。Coolify 会保留该服务器的设置和执行历史。
 
 要重新开始领取任务，选择 **Enable runners**（启用 runner）。
+
+当一个 GitHub App 的所有 runner 配置都被停用时，Coolify 不会丢弃已经排队的任务。这些任务会继续等待 **Queue wait** 时长，并在某个配置重新启用后开始运行。
 
 runner 处于启用状态时，不能更改构建服务器的角色。请先停用 runner。
 

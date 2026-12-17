@@ -7,6 +7,8 @@ description: 查看 Traefik 发布说明，在 Coolify 中更改代理镜像版�
 
 当 Coolify 显示 **Traefik patch update available** 或 **New Traefik minor version available** 时，即可更新代理：在 UI 中更改镜像版本、保存配置，然后重启代理。
 
+新建的代理配置使用 `traefik:v3.8`。已有代理则沿用其配置中保存的镜像，Coolify 不会自动更新它们。在镜像版本较旧的服务器上，**New Traefik minor version available** 提供的是 Traefik 3.8。
+
 ## 先检查兼容性
 
 打开 [Traefik releases](https://github.com/traefik/traefik/releases)，查看当前版本与你打算使用的版本之间的发布说明。按照其中链接的迁移指南，确认配置项是否发生变化或被移除。
@@ -32,7 +34,7 @@ description: 查看 Traefik 发布说明，在 Coolify 中更改代理镜像版�
 ```yaml
 services:
   traefik:
-    image: traefik:v3.7.14
+    image: traefik:v3.8.0
     # Keep the rest of your existing configuration.
 ```
 
@@ -48,6 +50,8 @@ services:
 ### 保存并重启
 
 选择 **Save changes**，然后选择 **Restart Proxy** 以应用新的镜像版本。
+
+Coolify 会先拉取新镜像，再停止正在运行的代理。如果拉取失败（例如标签不存在），重启会失败，旧代理将继续运行。
 
 等待代理报告其正在运行。检查 **Proxy > Logs** 中有无启动或配置错误，然后打开你的应用域名，验证 HTTPS 以及各项自定义路由和中间件是否正常。
 

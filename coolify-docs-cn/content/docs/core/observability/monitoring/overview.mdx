@@ -1,6 +1,6 @@
 ---
 title: 概览
-description: 了解 Coolify 如何监控服务器可用性、容器状态、磁盘用量、备份以及 CPU 与内存指标。
+description: 了解 Coolify 如何监控服务器可用性、容器状态、磁盘用量、备份以及 CPU、内存、磁盘、网络与负载指标。
 ---
 
 import {
@@ -19,7 +19,7 @@ Coolify 会跟踪已连接服务器的状态以及其上运行的工作负载。
 
 <CoolCallout icon={ArrowsRight} title="简要版本">
 
-[Sentinel](/core/observability/monitoring/sentinel) 在受支持的服务器上提供首选的服务器到 Coolify 状态链路。[指标](/core/observability/monitoring/metrics)在此基础上增加 CPU 与内存历史图表。指标可以单独禁用，Sentinel 仍会继续上报服务器与容器健康状态。
+[Sentinel](/core/observability/monitoring/sentinel) 在受支持的服务器上提供首选的服务器到 Coolify 状态链路。[指标](/core/observability/monitoring/metrics)在此基础上增加 CPU、内存、磁盘、网络与负载历史图表。指标可以单独禁用，Sentinel 仍会继续上报服务器与容器健康状态。
 
 </CoolCallout>
 
@@ -44,7 +44,7 @@ Coolify 的监控涵盖服务器状态、工作负载状态、资源用量、运
     },
     {
       title: '磁盘检查与指标',
-      description: '检查磁盘用量并记录 CPU 与内存指标。',
+      description: '检查磁盘用量并记录 CPU、内存、磁盘、网络与负载指标。',
       icon: Layers,
     },
     {
@@ -73,7 +73,7 @@ Coolify 的监控涵盖服务器状态、工作负载状态、资源用量、运
   items={[
     '服务器可达性、验证状态与磁盘用量检查',
     '容器状态与 Docker 健康信息',
-    '启用 Sentinel 指标后的 CPU 与内存历史图表',
+    '启用 Sentinel 指标后的 CPU、内存、磁盘、网络与负载历史图表',
     '选定的运维通知与工作负载日志转发',
   ]}
 />
@@ -109,7 +109,7 @@ Coolify 的监控涵盖服务器状态、工作负载状态、资源用量、运
     {
       title: '启用指标',
       href: '/core/observability/monitoring/metrics',
-      description: '为服务器和受支持的资源采集并查看 CPU 与内存历史。',
+      description: '查看整个服务器群与单台服务器的历史，以及受支持资源的 CPU 与内存图表。',
       icon: Layers,
     },
     {

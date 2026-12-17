@@ -158,6 +158,12 @@ Coolify 会根据该值创建路径前缀路由。在代理的路由模型中，
 
 `http://` 值创建的是 HTTP 路由。其他资源或代理设置仍可能把该路由重定向到 HTTPS。
 
+WebSocket 连接使用相同的 `http://` 或 `https://` 域名。代理在转发这类连接时无需 `ws://` 或 `wss://` 协议（scheme）。
+
+<Callout type="info" title="从 Coolify v4.7.6 或更早版本升级">
+旧版本可能保存过带 `ws://` 或 `wss://` 的域名，这会破坏 Docker Compose 的解析和部署。升级到 Coolify v4.7.7 会把这些域名改写为 `http://` 和 `https://`。代理仍然通过它们路由 WebSocket 连接。
+</Callout>
+
 <Callout type="warning" title="签发证书需要公网可达的路由">
 主机名必须能通过资源服务器或配置正确的 CDN 解析，端口 `80` 和 `443` 必须能到达 Coolify 代理，且该域名必须已写入资源配置。
 </Callout>

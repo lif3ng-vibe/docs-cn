@@ -11,6 +11,10 @@ Neon Object Storage 提供一个 S3 兼容端点，可用于 Coolify 备份。
 Neon Object Storage 的存储桶作用域限定于一个 Neon 分支，每个分支都有自己的 S3 端点。请选择应保存备份的分支（通常是生产分支），并使用该分支的端点和凭证。
 </Callout>
 
+<Callout type="warning" title="分支重置可能删除备份文件">
+[从父分支重置](https://neon.com/docs/guides/reset-from-parent#limitations) 会用父分支的当前状态替换子分支的存储桶和对象。如果存放备份的分支可能被重置，请在另一个目标位置保留一份副本。Neon 的 Postgres Instant Restore 不会改动对象存储。
+</Callout>
+
 ## 配置 Neon Object Storage
 
 <Steps>
@@ -57,7 +61,7 @@ neon credentials create --scope storage:read --scope storage:write --name coolif
 
 ### 把 Neon Object Storage 添加到 Coolify
 
-在 Coolify 中打开 **S3 Storage**，选择 **New storage**。填写：
+在 Coolify 中打开 **Storage**，选择 **New storage**。填写：
 
 | Coolify 字段 | Neon 值 |
 |---|---|
