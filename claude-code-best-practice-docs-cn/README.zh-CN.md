@@ -510,10 +510,10 @@ claude
 
 按下面几步来，把本仓库的价值榨干：
 
-1. **把本仓库当一门课程来读，而不是当工作流或技能用。**它首先是参考资料，实操在后面。
-2. **别把 Claude 当聊天机器人。**学会那些原语——智能体、命令、技能、钩子——再自己组装成工作流。
+1. **把本仓库当一门课程来读，而不是当工作流或技能用**。它首先是参考资料，实操在后面。
+2. **别把 Claude 当聊天机器人**。学会那些原语——智能体、命令、技能、钩子——再自己组装成工作流。
 3. **跑一遍 [`/weather-orchestrator`](orchestration-workflow/orchestration-workflow.md)**，完整看一遍 命令 → 智能体 → 技能 的流程。任何开发工作流——从规划到交付——都可以拿它当模板。
-4. **工作时留意自定义钩子的音效。**它们的实现放在专门的 [Claude Code Hooks 仓库](https://github.com/shanraisshan/claude-code-hooks)；其他模式比如[智能体团队](implementation/claude-agent-teams-implementation.md)就随本仓库的 `implementation/` 目录交付。
+4. **工作时留意自定义钩子的音效**。它们的实现放在专门的 [Claude Code Hooks 仓库](https://github.com/shanraisshan/claude-code-hooks)；其他模式比如[智能体团队](implementation/claude-agent-teams-implementation.md)就随本仓库的 `implementation/` 目录交付。
 5. **从 [🔥 最新特性](#-最新特性)子表学进阶主题及其实现**——比如 [Ralph Wiggum 自进化循环](https://github.com/shanraisshan/ralph-wiggum-self-evolving-loop)就是一个完整可克隆的仓库，端到端展示其中一种模式。
 6. **在你自己的项目里，把 Claude 指向[技巧与窍门](#-技巧与窍门84)一节**，让它提修改建议——尤其是如何重构你的 `CLAUDE.md`。每条技巧都来自 Claude 团队或社区。
 7. **订阅[关注渠道](#-关注渠道)一节里的 Reddit 和 YouTube 频道**，跟上社区的节奏。
@@ -602,7 +602,7 @@ claude
 
 <a href="https://buy.polar.sh/polar_cl_R6wjUESl8RiJD0iVaTyStBUV6WNuYvDmLJ0si1XXj4C"><img src="!/tags/polar.svg" alt="Polar" width="40" height="40" align="center"></a> <a href="https://buy.polar.sh/polar_cl_R6wjUESl8RiJD0iVaTyStBUV6WNuYvDmLJ0si1XXj4C"><strong>Polar</strong></a>
 
-**想把你的品牌放进页眉？**页眉广告位开放中——邮件联系 [shanraisshan@gmail.com](mailto:shanraisshan@gmail.com)。
+**想把你的品牌放进页眉**？页眉广告位开放中——邮件联系 [shanraisshan@gmail.com](mailto:shanraisshan@gmail.com)。
 
 ---
 
