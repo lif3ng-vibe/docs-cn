@@ -59,6 +59,7 @@ on:
           - openworker
           - gpui
           - context-mode
+          - claude-code-best-practice
           # CHECK_SITE_OPTIONS:END
 
 concurrency:

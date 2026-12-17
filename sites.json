@@ -878,7 +878,7 @@
       "stack": "Astro 7 + Starlight 0.41 自建（from-md，标准 Starlight 变体，CI 三模式 sed 补 base 前缀）",
       "snap": "2026-12-16",
       "translatedAt": "2026-12-17",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-16",
       "upstreamSha": "cee187ab7d46154f86f301749adfafbfdb5cc6c4",
       "upstreamDocs": "md"
     }

@@ -59,6 +59,7 @@ body:
         - openworker
         - gpui
         - context-mode
+        - claude-code-best-practice
         # SYNC_SITE_OPTIONS:END
     validations:
       required: true
