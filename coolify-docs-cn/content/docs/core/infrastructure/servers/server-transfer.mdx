@@ -1,0 +1,170 @@
+---
+title: 服务器转移（Beta）
+description: 将一台服务器及其所有资源从一个 Coolify 实例移动到另一个 Coolify 实例。
+---
+
+# 服务器转移
+
+服务器转移会把一台服务器、它的资源以及它们所使用的凭据，从一个 Coolify 实例（源）移动到另一个 Coolify 实例（目标）。转移完成后，由目标管理这台服务器。源会保留该服务器的归档。服务器转移目前标记为 **Beta**。
+
+主机本身不会移动。容器继续运行，卷（volume）、文件和本地备份仍留在服务器上。只有该服务器的 Coolify 配置会移动到目标。
+
+<Callout type="warning" title="Beta 功能">
+服务器转移目前处于 Beta 阶段。相关设置和行为在后续版本中可能发生变化。转移服务器之前，请先[备份源实例](/core/backup-and-recovery/instance-backup)，并在确认转移可用之前把归档保留在源上。
+</Callout>
+
+## 前提条件
+
+- 两个实例运行相同的 Coolify 版本。目标必须支持服务器转移，并能读取与源相同的转移包（transfer bundle）版本。
+- 你是源上该服务器所在团队的所有者（Owner）。管理员（Admin）无法发起转移。
+- 目标使用 `https`。转移会发送凭据，因此 Coolify 不接受 `http` 的目标 URL。
+- 源能够连接到目标 URL。
+- 目标能够连接到服务器的 SSH 端口。
+- 源能够通过 SSH 连接到服务器。
+- 在自托管的目标上，需要在**设置 > 高级**中启用 **API access**（API 访问）。如果目标使用了 **Allowed IPs**（允许的 IP），请添加源的 IP 地址。
+- 你拥有目标的[API 令牌](/core/security/credentials/api-tokens)。请在接收服务器的团队中创建它。使用具有 `root` 权限的令牌，或同时具有 `write` 和 `deploy` 权限的令牌。该令牌必须属于该团队的管理员或所有者。
+- 服务器上没有排队中或运行中的部署。
+- 在目标上，该团队还能再添加一台服务器，且没有其他服务器使用相同的 UUID 或 IP 地址。
+
+无法转移 **localhost** 服务器（即运行 Coolify 的那台服务器）。
+
+## 转移会移动哪些内容
+
+| 会移动到目标 | 不会移动 |
+| :--- | :--- |
+| 服务器及其设置、代理配置和目标（Destination） | 用户、团队成员和团队邀请 |
+| 此服务器上的应用、预览部署、数据库和服务 | 同一项目在其他服务器上的资源。它们仍留在源上。 |
+| 在此服务器上拥有资源的项目和环境 | 团队的通知设置 |
+| 环境变量，以及资源所使用的共享变量 | 部署历史、备份历史和计划任务历史 |
+| 持久化存储、文件挂载、计划任务、标签，以及数据库备份和卷备份计划 | 源的 API 令牌、实例设置、OAuth 设置和审计日志 |
+| 私钥、团队的 GitHub、GitLab 和 Gitea App、S3 存储、云服务商令牌，以及该服务器或其资源使用的集成令牌 | 系统级的 GitHub、GitLab 和 Gitea App。如果存在 UUID 相同的系统级 App，目标会把应用链接到它。 |
+| SSL 证书、GitHub runner 配置和托管 DNS 记录 | 指向其他服务器上资源的资源链接，以及超过 2 MB 的项目图标 |
+| 机密管理器（Secret manager）链接 | 团队的 Cloud-init 脚本 |
+
+主机上的数据不会移动，因为主机本身不会移动。这包括 Docker 卷、bind mount、本地备份文件和运行中的容器。目标会接管运行中的容器，而不会重新部署这些资源。
+
+对于在其他服务器上也有资源的每个项目，以及目标上不存在的每个系统级 Git 源，源上的转移日志都会显示一行 `NOTE:`。
+
+## 转移服务器
+
+<Steps>
+<Step>
+
+### 在目标上创建 API 令牌
+
+在目标实例上，切换到接收服务器的团队。打开 **Keys & Tokens > API Tokens**，创建一个具有 `root` 权限的令牌，或同时具有 `write` 和 `deploy` 权限的令牌。复制该令牌。
+
+</Step>
+<Step>
+
+### 在源上打开转移页面
+
+在源实例上，打开 **Servers**（服务器），选择该服务器，然后在服务器侧边栏中选择 **Transfer**（转移）。徽章会显示 **Managed here**（在此管理）。
+
+</Step>
+<Step>
+
+### 填写目标信息
+
+1. 在 **Target instance URL**（目标实例 URL）中，输入目标的基础 URL，例如 `https://coolify.example.com`。
+2. 在 **Target API token**（目标 API 令牌）中，粘贴来自目标的令牌。
+
+</Step>
+<Step>
+
+### 开始转移
+
+1. 选择 **Transfer server**（转移服务器）。
+2. 在 **Transfer this server?**（转移此服务器？）对话框中，选择 **Transfer server**（转移服务器）。
+
+Coolify 会先运行检查。如果某项检查失败，则不会有任何更改。**Transfer log**（转移日志）会用 `OK`、`FAILED` 或 `NOT CHECKED` 标记每项检查。修复失败的检查项，然后重新开始转移。
+
+</Step>
+</Steps>
+
+### 转移前的检查
+
+| 检查 | 在哪里运行 |
+| :--- | :--- |
+| 该服务器不是 Coolify 主机 | 源 |
+| 由源管理该服务器 | 源 |
+| 服务器上没有排队中或运行中的部署 | 源 |
+| 源能够通过 SSH 连接到服务器 | 源 |
+| 目标可访问、支持服务器转移、接受该 API 令牌，且该令牌可以创建服务器 | 源（向目标发起请求） |
+| 转移包版本受支持 | 目标 |
+| 团队还能再添加一台服务器 | 目标 |
+| 不存在使用相同 UUID 或 IP 地址的服务器 | 目标 |
+| 目标能够访问服务器的 SSH 端口 | 目标 |
+
+## 观察转移进度
+
+所有检查通过后，转移会作为后台任务运行。徽章显示 **Transferring**（转移中），页面显示 **Transfer in progress**（转移进行中）。你可以离开该页面，转移会在后台继续。
+
+**Transfer**（转移）页面每 5 秒更新一次。**Transfer log**（转移日志）会显示每个步骤：
+
+1. 源导出该服务器及其资源。
+2. 源把导出内容发送给目标。
+3. 目标导入该服务器并接管管理。
+4. 源停用对该服务器的管理。
+
+转移完成后，页面显示 **Transfer finished**（转移完成），徽章显示 **Transferred away**（已转出）。**Finish the transfer on the target**（在目标上完成转移）部分列出了需要在目标上执行的步骤，并附有指向目标上该服务器的链接。**Warnings**（警告）列表会显示转移未移动的数据。
+
+你也可以通过 API 启动并观察转移。参见[将服务器迁移到另一个实例](/api/endpoints/servers/migrate-server-between-instances)和[获取服务器转移状态](/api/endpoints/servers/get-server-transfer-status)。
+
+### 如果转移失败
+
+- **检查失败，转移未开始**。没有任何更改。请阅读转移日志，修复问题，然后重新开始转移。
+- **Transfer failed**（转移失败）——源仍在管理该服务器。如果目标已导入该服务器但未能接管管理，请在目标上删除已导入的服务器，修复问题，然后重新开始转移。
+- **Transfer result unknown**（转移结果未知）——源无法确认结果。请确认目标是否在管理该服务器。如果是，请在源上调用 [`POST /api/v1/servers/{uuid}/transfer/complete`](/api/endpoints/servers/complete-server-transfer)；如果不是，请重新开始转移。
+
+## 在目标上完成转移
+
+在目标上，打开该服务器的页面。**Finish the transfer**（完成转移）列表列出了目标无法独立完成的步骤。Coolify 每 30 秒检查一次未完成的步骤。选择 **Check now**（立即检查）可立即检查。
+
+| 分组 | 步骤 | 需要做什么 |
+| :--- | :--- | :--- |
+| 服务器 | **Connection to the server**（与服务器的连接） | Coolify 会检查从目标发起的 SSH 连接。 |
+| 服务器 | **Sentinel sends its data to this instance**（Sentinel 向本实例发送数据） | 等待来自 [Sentinel](/core/observability/monitoring/sentinel) 的数据。如果没有数据到达，选择 **Restart Sentinel**（重启 Sentinel）。 |
+| 服务器 | **S3 storage ... works from this instance**（S3 存储……可从本实例访问） | 确保目标能够访问该 S3 端点，且存储桶策略允许访问。 |
+| Git 与 webhook | **Webhook URL of GitHub App ...**（GitHub App 的 webhook URL……） | 选择 **Set webhook URL**（设置 webhook URL）。Coolify 会把该 GitHub App 的 webhook URL 改为指向目标。 |
+| Git 与 webhook | **Setup and Callback URL of GitHub App ...**（GitHub App 的 Setup 与 Callback URL……） | GitHub 没有提供管理这些 URL 的 API。从 **Details**（详情）中复制它们，在 GitHub App 设置中完成配置，然后选择 **Mark as done**（标记为已完成）。 |
+| Git 与 webhook | **GitLab webhooks of GitLab App ...**（GitLab App 的 GitLab webhook……） | 在使用该 App 的每个 GitLab 项目中设置 webhook URL，然后推送一次。 |
+| Git 与 webhook | **Manual webhook of ...**（……的手动 webhook） | 如果仓库配置了指向 Coolify 的手动 webhook，把它的 URL 改为指向目标，然后推送一次。 |
+| Git 与 webhook | **Git source of ...**（……的 Git 源） | 该应用使用了一个目标上不存在的系统级 Git 源。请选择目标上的一个 Git 源。 |
+| Git 与 webhook | **GitHub runners on this server**（此服务器上的 GitHub runners） | 转移会停用 [GitHub runners](/core/infrastructure/servers/github-actions-runners)。在 GitHub App 把 webhook 发送到目标之后，再重新启用它们。 |
+| 域名与 DNS | **DNS record ...**（DNS 记录……） | 选择 **Take ownership**（取得所有权），让目标在 Cloudflare 上管理该记录。 |
+| 域名与 DNS | **Domain ... points to the server**（域名……指向服务器） | Coolify 会检查域名是否解析到该服务器。如果服务器前面存在代理或负载均衡器，选择 **Mark as done**（标记为已完成）。 |
+
+当转移完成后有 webhook 到达目标时，Coolify 就会认为对应的 webhook 步骤已完成。选择 **Details**（详情）可查看需要复制的 URL。对于你手动完成的步骤，可以使用 **Mark as done**（标记为已完成）。
+
+对于 Gitea App，源会在 **Finish the transfer on the target**（在目标上完成转移）中列出相应步骤：把 OAuth2 应用的重定向 URI 和每个仓库的 webhook URL 设置为指向目标。
+
+所有步骤完成后，选择 **Finish the transfer**（完成转移）。如果要在仍有未完成步骤的情况下关闭列表，选择 **Finish with open steps…**（在存在未完成步骤的情况下完成）。
+
+## 源上的归档
+
+转移完成后，源上的该服务器就成为一个归档。服务器页面会显示 **Transferred to another instance**（已转移到其他实例）以及 **Transferred away**（已转出）徽章。源不再在该服务器上运行远程命令，也不再为它调用云服务商或 DNS 服务商。针对该服务器的部署、webhook、计划任务、备份、代理更新和监控都会在源上停止。源无法再次验证该服务器。
+
+在确认转移可用之前，请保留该归档。归档是你用来撤销转移的副本。
+
+### 撤销转移
+
+- **Transfer back**（转回）——在源上打开归档的 **Transfer**（转移）页面。填写 **Instance that manages the server now**（当前管理该服务器的实例）、**API token of that instance**（该实例的 API 令牌）和 **URL of this instance**（本实例的 URL），然后选择 **Transfer back**（转回）。该令牌必须具有 `root` 权限，或同时具有 `read:sensitive` 和 `write` 权限。另一个实例会把服务器连同在其上所做的全部更改一起转回。只有当导入成功时，归档才会被替换。
+- **Enable management**（启用管理）——仅在另一个实例已丢失或无法将服务器转回时使用。在归档的服务器页面上，选择 **Enable management**（启用管理）并输入服务器名称。转移后在另一个实例上所做的更改将会丢失。源会把它的所有权写入该服务器，另一个实例下次连接该服务器时会停止管理它。
+
+### 删除归档
+
+<Callout type="error" title="删除归档后将无法撤销">
+删除归档之后，你将无法再对该服务器使用 **Transfer back**（转回）或 **Enable management**（启用管理）。
+</Callout>
+
+1. 在源上，打开该服务器并选择 **Danger Zone**（危险区）。
+2. 选择 **Delete server**（删除服务器），然后输入服务器名称。
+
+Coolify 只会删除源上该服务器及其资源的记录。服务器本身、其容器、数据、DNS 记录和 GitHub runners 都不会改变。Coolify 不会删除云服务商上的机器。删除对话框的详情参见[移除服务器](/core/infrastructure/servers/remove-server)。
+
+## 后续步骤
+
+- [管理服务器](/core/infrastructure/servers/manage-server)
+- [迁移应用](/applications/operations/migrate-between-instances)
+- [API 令牌](/core/security/credentials/api-tokens)

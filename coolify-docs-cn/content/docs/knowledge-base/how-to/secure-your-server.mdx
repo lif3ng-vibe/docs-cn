@@ -1,0 +1,143 @@
+---
+title: 加固你的服务器
+description: 通过 SSH 密钥、提供商防火墙、经由 Tailscale 的私有访问以及 Cloudflare WAF 规则来加固 Linux 服务器，并附 Coolify 专属的额外步骤。
+---
+
+# 加固你的服务器
+
+使用这些防护层来保护任何运行 Web 应用的 Linux 服务器。每一层都先给出通用步骤，再给出针对运行 Coolify 或已接入 Coolify 的服务器的额外步骤。阅读[安全模型](/core/security-model)，了解 Coolify 保护了哪些部分。
+
+<Callout type="warning" title="谨防把自己锁在门外">
+
+更改 SSH 或防火墙设置时，请保持当前的 SSH 会话不断开。每一项更改都要在第二个终端里测试。如果 SSH 失效，请使用托管提供商控制面板中的服务器控制台。
+
+</Callout>
+
+## 1. 加固服务器
+
+### 通用
+
+- 只使用 SSH 密钥登录。在 `/etc/ssh/sshd_config` 中添加 `PasswordAuthentication no`，然后运行 `sudo sshd -t && sudo systemctl restart ssh`。
+- 使用 `sudo apt install unattended-upgrades` 自动安装安全更新。
+- 不要共用用户账户。为每个人分配各自的 SSH 密钥，并移除不再使用的密钥。
+
+### 配合 Coolify
+
+- 按照 [OpenSSH 指南](/core/infrastructure/servers/openssh)设置 Coolify 的 SSH 密钥。如果希望不以 root 登录，参见[非 root 用户](/core/infrastructure/servers/non-root-user)。
+- 使用[服务器补丁](/core/infrastructure/servers/server-patching)，在控制面板中查看并安装更新。
+- 在自托管的 Coolify 上，开启 [2FA](/core/security/authentication/2fa) 或[通行密钥](/core/security/authentication/passkeys)，并在不同的位置保留一份备份。
+
+## 2. 关闭公开端口
+
+### 通用
+
+使用托管提供商控制面板中的防火墙。不要单独使用 UFW：Docker 发布的端口会绕过 UFW 规则。
+
+| 端口 | 规则 |
+| :--- | :--- |
+| `22` | 仅允许来自你的 IP 地址，或在完成第 3 步后关闭 |
+| `80`、`443` | 放行，或在完成第 4 步后仅对 Cloudflare 放行 |
+| 数据库端口 | 关闭，除非有可信客户端需要直连 |
+| 其余所有端口 | 关闭 |
+
+### 配合 Coolify
+
+| 端口 | 规则 |
+| :--- | :--- |
+| `22` | 同时放行 Coolify 服务器，使其能够连接远程服务器 |
+| `8000`、`6001`、`6002` | 在控制面板可以通过域名或 Tailscale 访问之后关闭 |
+
+Coolify 使用的全部端口见[防火墙](/core/infrastructure/servers/firewall)。
+
+## 3. 使用 Tailscale 实现私有访问
+
+### 通用
+
+[Tailscale](https://tailscale.com) 可以让 SSH 和管理面板只对你 tailnet 中的设备可用。
+
+1. 在每台服务器和你的电脑上安装 Tailscale：
+
+   ```sh
+   curl -fsSL https://tailscale.com/install.sh | sh
+   sudo tailscale up
+   tailscale ip -4
+   ```
+
+2. 使用 Tailscale IP 地址测试 SSH：`ssh root@100.x.y.z`。
+3. 从提供商防火墙中移除端口 `22`。
+
+### 配合 Coolify
+
+1. 在 Coolify 中打开每台远程服务器，把 **IP address or domain**（IP 地址或域名）设为它的 Tailscale IP 地址，然后点击 **Revalidate connection**（重新验证连接）。
+2. 通过 `http://100.x.y.z:8000` 打开控制面板。
+3. 从提供商防火墙中移除端口 `8000`、`6001` 和 `6002`。
+
+<Callout type="info" title="限制">
+
+- Coolify Cloud 无法加入你的 tailnet。请对 [Coolify Cloud IPv4](https://coolify.io/ipv4.txt) 和 [IPv6](https://coolify.io/ipv6.txt) 地址保持端口 `22` 开放。
+- Git 提供商无法向只存在于你 tailnet 中的控制面板发送 webhook。要实现自动部署，请把控制面板放在公开域名上，并使用第 5 步中的 WAF 规则加以保护。
+
+</Callout>
+
+## 4. 把 Cloudflare 放在你的应用前面
+
+### 通用
+
+使用以下任一方案：
+
+- **Cloudflare proxy**（Cloudflare 代理）：把你的 DNS 记录设为 **Proxied**（已代理），使用 Cloudflare Origin Certificate（源站证书），并仅对 [Cloudflare IP 段](https://www.cloudflare.com/ips/)放行端口 `80` 和 `443`。
+- **Cloudflare Tunnel**：在服务器上运行 `cloudflared`。你不需要入站 Web 端口。
+
+### 配合 Coolify
+
+- [配合 Coolify 使用 Cloudflare 代理](/integrations/security/cloudflare/ddos-protection)
+- [配合 Coolify 使用 Cloudflare Tunnel](/integrations/networking/cloudflare/tunnels)
+
+## 5. 添加 Cloudflare WAF 规则
+
+### 通用
+
+在 Cloudflare 控制面板中选择你的域名，进入 **安全 > WAF**（Security > WAF）。可用规则取决于你的 [Cloudflare 套餐](https://www.cloudflare.com/plans/)。在启用 **Block**（阻止）之前，先用 **Managed Challenge**（托管质询）测试新规则。
+
+1. 为你的套餐开启 **Managed rules**（托管规则）。
+2. 对其他 IP 地址封锁管理面板。操作：**Block**（阻止）。
+
+   ```text
+   (http.host eq "admin.example.com" and not ip.src in {203.0.113.10})
+   ```
+
+3. 可选：封锁你不提供服务的国家/地区。
+
+   ```text
+   (not ip.src.country in {"DE" "FR"})
+   ```
+
+### 配合 Coolify
+
+1. 对其他 IP 地址封锁控制面板，但放行 webhook。操作：**Block**（阻止）。
+
+   ```text
+   (http.host eq "coolify.example.com"
+     and not ip.src in {203.0.113.10}
+     and not starts_with(http.request.uri.path, "/webhooks/"))
+   ```
+
+2. 为登录尝试添加一条速率限制规则。操作：超过你的请求上限时 **Block**（阻止）。
+
+   ```text
+   (http.host eq "coolify.example.com"
+     and http.request.uri.path eq "/login"
+     and http.request.method eq "POST")
+   ```
+
+3. 不要在控制面板域名上使用国家/地区封锁，因为 webhook 来自许多国家/地区。
+
+## 确认配置生效
+
+### 通用
+
+在一台 tailnet 之外的电脑上运行 `nmap -Pn -p 22,80,443 <server-public-ip>`。已关闭的端口必须显示 `filtered` 或 `closed`。然后确认每个应用都能通过 HTTPS 打开。
+
+### 配合 Coolify
+
+把端口 `6001`、`6002` 和 `8000` 加入 `nmap` 命令。然后确认控制面板可以打开、每台服务器都能验证通过，并且一次 Git push 能启动部署。

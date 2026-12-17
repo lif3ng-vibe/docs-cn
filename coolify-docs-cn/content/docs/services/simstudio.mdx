@@ -1,0 +1,53 @@
+---
+title: "Sim Studio"
+description: "用于构建和运行 AI 智能体的开源平台。"
+og:
+  description: "Deploy Sim Studio on Coolify to build, run, and schedule AI agent workflows with PostgreSQL (pgvector), Redis, and realtime collaboration."
+category: "AI"
+icon: "/docs-cn/coolify/images/services/simstudio-logo.svg"
+---
+
+# Sim Studio
+
+## 什么是 Sim Studio？
+
+Sim Studio 是一个用于构建和运行 AI 智能体工作流的开源平台。你可以在可视化画布上连接 LLM、工具与集成的区块，然后手动运行这些工作流，也可以按计划、通过 webhook 或经由 API 来运行。
+
+## 模板中的服务
+
+| 服务 | 用途 |
+|---|---|
+| `simstudio` | 主 web 应用（端口 3000） |
+| `realtime` | 用于实时协作的 Socket.IO 服务器（端口 3002） |
+| `gateway` | Caddy 代理：将 `/socket.io` 发往 `realtime`，其余流量发往 `simstudio` |
+| `migrations` | 运行一次数据库迁移，然后停止 |
+| `cron` | 运行计划工作流、轮询触发器及其他后台任务 |
+| `db` | PostgreSQL 17（带 pgvector） |
+| `redis` | 速率限制、发布/订阅与缓存 |
+
+Coolify 会生成所有机密（`BETTER_AUTH_SECRET`、`ENCRYPTION_KEY`、`INTERNAL_API_SECRET`、`CRON_SECRET`）以及数据库凭据。
+
+<Callout type="warning" title="保留加密密钥">
+
+首次部署后请勿更改 `ENCRYPTION_KEY`。Sim Studio 使用它来加密已存储的凭据。一旦更改，应用将无法读取旧的凭据。
+
+</Callout>
+
+## 要求
+
+`simstudio` 容器的内存上限为 8 GB。请使用至少具有 12 GB 内存的服务器。
+
+## 可选环境变量
+
+| 变量 | 说明 |
+|---|---|
+| `OLLAMA_URL` | 用于本地模型的 Ollama 服务器 URL |
+| `COPILOT_API_KEY` | Sim Copilot 的 API 密钥 |
+| `TRUSTED_ORIGINS` | 身份验证中额外信任的公开来源，以逗号分隔 |
+| `API_ENCRYPTION_KEY` | 用于加密 API 密钥的独立密钥（64 个十六进制字符） |
+
+## 相关链接
+
+- [官方网站](https://www.sim.ai?utm_source=coolify.io)
+- [文档](https://docs.sim.ai?utm_source=coolify.io)
+- [GitHub](https://github.com/simstudioai/sim?utm_source=coolify.io)

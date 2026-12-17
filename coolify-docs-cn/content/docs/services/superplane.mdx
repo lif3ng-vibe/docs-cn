@@ -1,0 +1,61 @@
+---
+title: "SuperPlane"
+description: "面向一次性工程（one-shot engineering）的开源工厂。"
+category: "自动化"
+icon: "/docs-cn/coolify/images/services/superplane-logo.svg"
+---
+
+# SuperPlane
+
+<ZoomImage src="/docs-cn/coolify/images/services/superplane-logo.svg" alt="SuperPlane 标志" />
+
+## 什么是 SuperPlane？
+
+SuperPlane 是一个面向一次性工程（one-shot engineering）的开源工厂。它让 AI 智能体（AI agent）自动完成例行的开发工作，例如专注的 bug 修复、测试修复、文档更新和小型改进，并将这些工作转化为经过验证、可供评审的拉取请求（pull request）。
+
+SuperPlane 在同一个可视系统中协调智能体、源码管理、CI、评审、审批与反馈：
+
+- **持续扫描**：在代码库和待办事项中找出智能体能够高置信度处理的工作。
+- **护栏**：由你定义确定性的工作流步骤，由工作流而非智能体来强制执行规则。
+- **验证**：检查工作是否完成，未完成时会让智能体返回继续迭代。
+- **开源**：可搭配你选择的模型使用。引擎采用 Apache 2.0 许可证。
+
+Coolify 服务在单台服务器上运行 SuperPlane：应用、PostgreSQL、RabbitMQ、一个 Fleet Manager，以及一个执行智能体任务的 runner。
+
+## 部署后
+
+1. 打开 **app** 服务的 URL。若要使用自己的域名，请在 **app** 服务上设置域名，端口为 `8000`。
+2. 完成所有者（owner）设置，创建第一个管理员账户。
+3. 等待 Fleet Manager 启动 runner。runner 会在所有者设置完成后自行生成管理员令牌，因此你无需手动创建。
+
+Coolify 会在首次部署时生成 `ENCRYPTION_MASTER_KEYS`。请妥善保存该值。密钥变更后，SuperPlane 将无法读取加密数据。
+
+## 环境变量
+
+| 变量 | 是否必填 | 说明 |
+|----------|----------|-------------|
+| `SUPERPLANE_VERSION` | 否 | SuperPlane 镜像标签。默认 `v1.0.0`。升级时请设置为更新的已发布标签。 |
+| `FLEET_MANAGER_VERSION` | 否 | Fleet Manager 镜像标签。默认 `v0.1.6`。 |
+| `RUNNER_FLEET_ID` / `RUNNER_ARCH` | 否 | 在 ARM 服务器上，请设置为 `e1-large-arm64` 和 `arm64`。 |
+| `RESEND_API_KEY`、`EMAIL_FROM_NAME`、`EMAIL_FROM_ADDRESS` | 否 | 邮件发送。也可以稍后在 SuperPlane UI 中配置 SMTP。 |
+| `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET` | 否 | 使用 GitHub 登录。 |
+| `GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET` | 否 | 使用 Google 登录。 |
+
+## 持久化存储
+
+该服务将 PostgreSQL 与 RabbitMQ 数据、OIDC 签名密钥、上传的文件以及 runner 日志存储在命名卷（named volume）中。
+
+## 限制
+
+<Callout type="warning">
+  每台服务器只运行一个 SuperPlane 服务。Fleet Manager 会挂载 Docker socket，并直接在宿主机上、Coolify 之外启动 runner 容器。同一服务器上的两个 SuperPlane 服务可能会删除彼此的 runner。
+</Callout>
+
+- 该服务一次只运行一个 runner。每个 runner 在完成任务后退出，然后由 Fleet Manager 启动新的 runner。
+- runner 镜像不包含 Docker 客户端，因此任务无法使用 Docker 执行模式。
+
+## 相关链接
+
+- [官方网站](https://superplane.com?utm_source=coolify.io)
+- [文档](https://docs.superplane.com/?utm_source=coolify.io)
+- [GitHub](https://github.com/superplanehq/superplane?utm_source=coolify.io)

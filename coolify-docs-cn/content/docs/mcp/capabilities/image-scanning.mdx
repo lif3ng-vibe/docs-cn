@@ -1,0 +1,20 @@
+---
+title: 镜像扫描
+description: 使用 Coolify MCP 读取镜像漏洞扫描结果，并开启或关闭镜像扫描。
+---
+
+# 镜像扫描
+
+| 工具 | 操作 |
+| :--- | :--- |
+| `get_vulnerabilities` | `list` 返回团队内每个应用、服务与数据库的安全状态，按最差者优先排序。`resource` 返回单个应用、服务或数据库的状态、已扫描镜像与漏洞（`read`）。 |
+| `manage_image_scanning` | `get_server`（`read`）显示某台服务器是否扫描镜像以及服务器上扫描器的状态。`update_server` 开启或关闭一台服务器的镜像扫描；开启时会获取服务器上的扫描器。`update_team` 为之后加入团队的服务器设置默认值（`write`）。仅团队管理员与所有者可用。 |
+
+`get_vulnerabilities` 的过滤器：
+
+| 操作 | `data` 中的过滤器 |
+| :--- | :--- |
+| `list` | `status`，逗号分隔：`update_now`、`update_available`、`no_fix`、`check_needed`、`ok`、`not_checked`。 |
+| `resource` | `state`（`fixed`、`no_fix`、`ignored`）与 `severity`，均逗号分隔，另有 `image`、`search`、`page` 与 `per_page`（最大 `200`）。 |
+
+要开启或关闭单个应用的镜像扫描，请调用 `manage_application` 的 `update` 并传入 `is_image_scan_enabled`。该应用所在服务器必须同时开启镜像扫描。

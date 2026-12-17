@@ -1,0 +1,74 @@
+---
+title: "ClassroomIO"
+description: "开源 LMS，用于课程、测验与证书。"
+og:
+  description: "Deploy ClassroomIO on Coolify to build and teach online courses with lessons, quizzes, certificates, student management, and an AI tutor."
+category: "教育"
+icon: "/docs-cn/coolify/images/services/classroomio-logo.svg"
+---
+
+<ZoomImage src="/docs-cn/coolify/images/services/classroomio-logo.svg" alt="ClassroomIO" />
+
+## 什么是 ClassroomIO？
+
+ClassroomIO 是一个开源的学习管理系统（LMS）。你可以用它创建包含课时、测验与练习的课程，颁发证书，并管理学员。它还提供可选的 AI 导师与 AI 课程构建器。
+
+企业、学校和创作者使用 ClassroomIO 来培训员工、授课，或在自己的服务器上销售课程。
+
+## 模板中的服务
+
+| 服务 | 用途 |
+|---|---|
+| `dashboard` | 运行在端口 `3082` 的 Web 应用。这是唯一需要为应用配置公开域名的服务。 |
+| `api` | 后端 API，启动时运行数据库迁移。 |
+| `jobs` | 后台工作进程（background worker），负责邮件、媒体处理与计划任务。 |
+| `postgres` | 数据库。 |
+| `redis` | 任务队列。 |
+| `storage` | S3 兼容的对象存储（SeaweedFS），用于存放视频、文档与媒体。 |
+| `storage-init` | 一次性任务，创建 `videos`、`documents` 与 `media` 存储桶后即停止。 |
+
+Coolify 会生成数据库凭据、存储凭据与身份验证密钥。
+
+## 在 Coolify 上部署
+
+1. 进入你的项目，点击 **New Resource**（新建资源）。
+2. 搜索 **ClassroomIO** 并选中它。
+3. 为 **dashboard** 服务设置一个域名，例如 `https://learn.example.com`。
+4. 为 **storage** 服务设置一个域名，例如 `https://files.example.com`。浏览器会从该域名加载上传的媒体。
+5. 在 **Environment Variables**（环境变量）中添加你的 SMTP 设置（见下文）。没有 SMTP，ClassroomIO 无法发送注册验证、密码重置或邀请邮件。
+6. 点击 **Deploy**（部署）。
+7. 打开 dashboard 域名并注册。第一个账户将成为组织管理员。
+
+<Callout type="info">
+
+`storage-init` 服务在创建完存储桶后会显示为 **Exited**（已退出）。这是预期行为。
+
+</Callout>
+
+## 环境变量
+
+| 变量 | 是否必需 | 说明 |
+|---|---|---|
+| `SMTP_HOST` | 是（邮件功能必需） | SMTP 服务器主机。 |
+| `SMTP_PORT` | 是（邮件功能必需） | SMTP 服务器端口，例如 `587`。 |
+| `SMTP_USER` | 是（邮件功能必需） | SMTP 用户名。 |
+| `SMTP_PASSWORD` | 是（邮件功能必需） | SMTP 密码。 |
+| `SMTP_SENDER` | 是（邮件功能必需） | 发件人地址，例如 `ClassroomIO <noreply@example.com>`。 |
+| `OPENAI_API_KEY` | 否 | 开启转录与 AI 功能。 |
+| `CIO_VERSION` | 否 | `api`、`dashboard` 与 `jobs` 的镜像标签，默认为固定的发布版本。 |
+| `CIO_TELEMETRY_DISABLED` | 否 | 设为 `true` 可关闭较新版本中的匿名每周使用情况上报。 |
+| `WEBHOOK_ALLOW_PRIVATE_NETWORKS` | 否 | 默认为 `false`。除非 webhook 需要访问私有网络地址，否则请保持 `false`。 |
+| `LICENSE_KEY` | 否 | ClassroomIO 企业版许可证密钥。 |
+
+## 持久化存储
+
+- `postgres-data`：数据库文件。
+- `redis-data`：队列数据。
+- `storage-data`：上传的视频、文档与媒体。
+
+## 相关链接
+
+- [官方网站](https://classroomio.com?utm_source=coolify.io)
+- [自托管文档](https://classroomio.com/docs/self-hosted/coolify?utm_source=coolify.io)
+- [GitHub](https://github.com/classroomio/classroomio?utm_source=coolify.io)
+- [Discord](https://dub.sh/ciodiscord?utm_source=coolify.io)

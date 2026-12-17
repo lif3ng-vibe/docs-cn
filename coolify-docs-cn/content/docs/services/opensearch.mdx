@@ -1,0 +1,49 @@
+---
+title: "OpenSearch"
+description: "开源的搜索与分析引擎。"
+og:
+  description: "Here you can find the documentation for hosting OpenSearch with Coolify."
+category: "搜索"
+icon: "/docs-cn/coolify/images/services/opensearch-logo.svg"
+---
+
+# OpenSearch
+
+<ZoomImage src="/docs-cn/coolify/images/services/opensearch-logo.svg" alt="OpenSearch 标志" />
+
+## 什么是 OpenSearch？
+
+OpenSearch 是一个开源的搜索与分析引擎。它通过 RESTful API 存储、搜索和分析大量结构化与非结构化数据。
+
+可用于应用中的全文搜索、日志与事件分析，以及向量搜索。OpenSearch 是一个社区驱动的项目，采用 Apache 2.0 许可证。
+
+## 部署 OpenSearch
+
+1. 在 Coolify 中创建一个新资源，并从服务列表中选择 **OpenSearch**。
+2. 点击 **Deploy**（部署）。
+3. 等待 `opensearch` 服务显示为健康状态。这可能需要约 1 分钟。
+4. 向该服务的域名发送请求。API 需要 HTTP 基本认证（basic authentication）：
+   - **用户名**：`admin`
+   - **密码**：`SERVICE_PASSWORD_OPENSEARCH` 环境变量的值。
+
+```bash
+curl -u admin:<password> https://<your-domain>/_cluster/health
+```
+
+该服务不包含图形界面（GUI）。请使用 REST API 或客户端库。
+
+## 注意事项
+
+- 服务器至少需要 2 GiB 内存。JVM 堆设置为 512 MB，容器大约占用 1.2 GB 内存。
+- 要更改堆大小，请编辑 Docker Compose 文件中的 `OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m`。
+- OpenSearch 以单节点模式运行（`discovery.type=single-node`），集群功能已禁用。
+- 容器中 HTTP 端口的 TLS 已禁用（`plugins.security.ssl.http.enabled=false`），因为 TLS 由 Coolify 代理处理。
+- OpenSearch 仅在首次启动时读取 `SERVICE_PASSWORD_OPENSEARCH`，用于设置初始 `admin` 密码。之后更改该变量不会改变 `admin` 密码。
+- 数据存储在 `opensearch-data` 卷中。
+
+## 相关链接
+
+- [官方网站](https://opensearch.org/?utm_source=coolify.io)
+- [文档](https://docs.opensearch.org/latest/?utm_source=coolify.io)
+- [Docker 安装指南](https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/?utm_source=coolify.io)
+- [GitHub](https://github.com/opensearch-project/OpenSearch?utm_source=coolify.io)

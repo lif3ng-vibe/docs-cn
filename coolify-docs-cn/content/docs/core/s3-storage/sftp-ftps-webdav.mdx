@@ -1,0 +1,77 @@
+---
+title: SFTP、FTPS 与 WebDAV
+description: 将 Coolify 数据库和卷（volume）备份存放到 SFTP、FTPS 或 WebDAV 服务器上，并保存 SFTP 主机密钥。
+---
+
+# SFTP、FTPS 与 WebDAV 存储
+
+Coolify 可以把数据库和卷备份存放到 SFTP、FTPS 或 WebDAV 服务器上，而不是 S3 兼容存储。这些存储与 S3 存储一样，支持上传、保留策略、下载和数据库恢复。备份计划在同一个 **S3 storages** 列表中选择它们。
+
+## Coolify 如何连接
+
+Coolify 从两个位置连接该存储：
+
+- 每台服务器使用 `rclone/rclone` 容器上传自己的备份。
+- Coolify 容器负责检查连接、恢复备份、下载备份和删除旧备份。
+
+该存储必须能从 Coolify 以及每台运行备份的服务器访问。在存储目录之下，每个备份都会保留它在服务器上的完整路径，例如 `data/coolify/backups/...`。
+
+## 添加存储之前的准备
+
+为备份创建一个目录，并创建一个可以写入该目录的用户。
+
+| 类型 | 协议 | 默认端口 | 登录方式 |
+| :--- | :--- | :---: | :--- |
+| SFTP | SSH 文件传输 | `22` | 密码或私钥 |
+| FTPS | 显式 TLS 的 FTP | `21` | 用户名和密码 |
+| WebDAV | `https` 或 `http` | 协议默认值 | 用户名和密码 |
+
+FTPS 使用显式 TLS，因此服务器必须接受 `AUTH TLS`，并使用 Coolify 信任的证书。
+
+## 添加存储
+
+只有团队管理员和所有者可以添加并验证存储。
+
+1. 在 Coolify 侧边栏打开 **Storage**。
+2. 选择 **New storage**。
+3. 将 **Type** 设置为 **SFTP**、**FTPS** 或 **WebDAV**。
+4. 输入 **Name** 和可选的 **Description**。
+5. 输入服务器地址：
+   - 对于 SFTP 和 FTPS，输入 **Host**、可选的 **Port** 和可选的 **Directory**。**Directory** 是从服务器根目录开始的绝对路径，例如 `home/user/backups`。留空则使用登录目录。
+   - 对于 WebDAV，选择 **Protocol**，然后输入 **Host**、可选的 **Port** 以及备份目录的 **Path**。对于 Nextcloud，路径例如为 `/remote.php/dav/files/USER/backups`。
+6. 输入登录信息：
+   - 对于 SFTP，输入 **Username**，然后将 **Authentication** 设置为 **Private key** 或 **Password**。如果使用私钥，请从 **Keys & Tokens** 中选择一个密钥，并把 Coolify 显示的 **Public key** 添加到 SFTP 服务器上该用户的 `~/.ssh/authorized_keys` 中。
+   - 对于 FTPS 和 WebDAV，输入 **Username** 和 **Password**。
+7. 选择 **Validate Connection & Continue**。
+
+验证通过后，Coolify 会打开该存储的详情页面。创建之后无法更改类型。如果要使用其他类型，请新建一个存储。
+
+## 验证上传与恢复
+
+验证从 Coolify 容器发起连接，在存储目录缺失时创建该目录，并向其中写入一个小型测试文件。随后 Coolify 会尝试删除这个测试文件，删除失败不会导致验证失败。当 Coolify 无法写入该目录时，验证会以存储服务器返回的错误而失败。
+
+验证不会测试来自你服务器的连接。请从实际负责上传备份的服务器运行一次小型备份，并确认预期的远端文件已存在。将这份远端副本恢复到一个一次性目标中，以验证恢复能力。仪表板中的 **Download** 成功时可能使用的是本地副本，因此在测试恢复时请显式选择该存储。如果需要验证远端删除权限，请只使用一次性的备份。
+
+## 保存 SFTP 主机密钥
+
+当管理员验证一个 SFTP 存储时，Coolify 会保存该服务器的主机密钥，并显示在 **Host key fingerprint** 中。此后，如果服务器的密钥发生变化，Coolify 会拒绝连接该服务器。备份绝不会保存新密钥。
+
+<Callout type="warning" title="SFTP 存储需要已保存的主机密钥">
+在管理员通过验证保存主机密钥之前，Coolify 不会使用该 SFTP 存储。在此之前，上传、恢复、下载以及删除旧备份都会失败。如果你更改了主机或端口，Coolify 会移除已保存的密钥，管理员必须重新验证该存储。
+</Callout>
+
+如果服务器的主机密钥已变更，并且你知道原因：
+
+1. 打开该存储。
+2. 选择 **Reset host key**。
+3. 选择 **Validate connection** 以保存新密钥。
+
+## 在备份中使用该存储
+
+打开一个数据库或卷备份计划，然后在 **S3 storages** 中选择该存储，并选择 **Enable S3**。阅读[数据库备份](/databases/backups#将备份上传到-s3)和[存储挂载备份](/core/persistent-storage/storage-mounts/backups#选择备份的存储位置)。
+
+SFTP、FTPS 或 WebDAV 存储中的备份副本会通过 Coolify 下载。要从该存储恢复数据库，请在 **Import backup** 中选择 **Storage** 作为来源。参见[恢复数据库](/databases/restore)。
+
+## 通过 API 管理该存储
+
+S3 storages API 也能管理这些类型。将 `type` 设置为 `sftp`、`ftps` 或 `webdav`。SFTP 存储可以使用 `private_key_uuid` 代替 `secret` 中的密码登录，并在 `sftp_host_key` 中返回其已固定的主机密钥。`POST /s3-storages/{uuid}/validate` 会验证该存储并保存 SFTP 主机密钥。参见 [API 参考](/api/overview)。

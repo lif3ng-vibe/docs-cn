@@ -1,0 +1,150 @@
+---
+title: 应用看到的是 Docker 网关 IP 而不是客户端 IP
+description: 当 IPv6 访问者的客户端 IP 显示为 172.x.0.1 时，通过以 IPv6 重建 coolify Docker 网络，修复 Coolify 代理背后的应用获取到错误客户端 IP 的问题。
+tags: ["X-Forwarded-For", "IPv6", "Client IP", "Traefik", "Caddy", "Docker network", "Troubleshooting"]
+---
+
+# 应用看到的是 Docker 网关 IP 而不是客户端 IP
+
+你的应用把 Docker 网关地址（例如 `172.18.0.1`）当作客户端 IP，而不是访问者的真实地址。
+
+## 症状
+
+- 对部分访问者来说，`X-Forwarded-For`、`X-Real-Ip` 或你的框架获取到的客户端 IP 显示为 `172.x.0.1`。
+- 其他访问者的 IP 是正确的。IP 出错的访问者通过 IPv6 连接。
+- 速率限制、IP 封禁或统计分析会把许多访问者当成同一个客户端。
+
+## 原因
+
+代理（Traefik 或 Caddy）在 `coolify` Docker 网络上接收流量。较旧的 Coolify 版本创建该网络时只启用了 IPv4。
+
+当 IPv6 访问者连接到仅支持 IPv4 的网络时，Docker 会通过 `docker-proxy` 转发请求。`docker-proxy` 会从网络网关发起一条新的 IPv4 连接，于是代理看到的就是网关地址，并通过 `X-Forwarded-For` 把该地址发送给你的应用。
+
+较新的 Coolify 版本在 Docker 支持时会以 IPv6 创建该网络。Coolify 不会改动已经存在的网络，因此你需要重新创建一次。
+
+## 检查你的服务器
+
+在服务器上运行以下命令：
+
+```bash
+docker version --format '{{.Server.Version}}'
+docker network inspect coolify --format 'IPv6: {{.EnableIPv6}}'
+```
+
+- `IPv6: true`：网络配置正确，本页内容不适用。
+- `IPv6: false`：请按照下方的解决方案操作。
+
+<Callout type="warning" title="要求">
+
+- Docker Engine 28.0.1 或更新版本。Docker 27 及以上版本可以自动为 IPv6 网络分配私有子网。Docker 27.0 至 28.0.0 显示 IPv6 网关的格式在重启 Docker 之前 Coolify 无法读取。如果 Docker 版本更旧，请先升级 Docker。
+- 本页内容适用于未处于 Docker Swarm 模式的服务器。
+
+</Callout>
+
+## 解决方案
+
+下面的脚本会保存 `coolify` 网络上的容器及其网络别名（network alias），然后以 IPv6 重新创建该网络，并把相同的容器重新接入。容器会持续运行，但你的应用会有几秒钟无法访问。
+
+<Callout type="error" title="使用 SSH 会话">
+
+请在连接到服务器的 SSH 会话中运行脚本，不要在 Coolify 终端里运行。在运行 Coolify 的服务器上，脚本也会断开 Coolify 容器，因此脚本执行期间 Coolify 终端会中断。
+
+</Callout>
+
+<Steps>
+<Step>
+
+### 保存脚本
+
+将此脚本保存为 `/root/coolify-network-ipv6.sh`：
+
+```bash
+#!/bin/sh
+# Recreate the Docker network $NET with IPv6 and connect its containers again, with their aliases.
+set -eu
+NET="${NET:-coolify}"
+LIST="/root/${NET}-network-containers.txt"
+
+docker network inspect "$NET" --format '{{range .Containers}}{{.Name}}{{"\n"}}{{end}}' | sed '/^$/d' > "$LIST.names"
+: > "$LIST"
+while read -r c; do
+    aliases=$(docker inspect "$c" --format "{{with index .NetworkSettings.Networks \"$NET\"}}{{join .Aliases \" \"}}{{end}}")
+    echo "$c $aliases" >> "$LIST"
+done < "$LIST.names"
+rm "$LIST.names"
+echo "Saved $(wc -l < "$LIST") containers to $LIST"
+
+while read -r c aliases; do
+    docker network disconnect -f "$NET" "$c"
+done < "$LIST"
+
+docker network rm "$NET"
+docker network create --attachable --ipv6 "$NET" || docker network create --attachable "$NET"
+
+while read -r c aliases; do
+    args=""
+    for a in $aliases; do args="$args --alias $a"; done
+    docker network connect $args "$NET" "$c"
+done < "$LIST"
+
+docker network inspect "$NET" --format 'IPv6: {{.EnableIPv6}}  Subnets: {{range .IPAM.Config}}{{.Subnet}} {{end}}'
+```
+
+</Step>
+<Step>
+
+### 运行脚本
+
+```bash
+sh /root/coolify-network-ipv6.sh
+```
+
+最后一行必须显示 `IPv6: true` 以及两个子网，一个 IPv4、一个 IPv6。
+
+如果最后一行显示 `IPv6: false`，说明 Docker 无法在这台服务器上创建 IPv6 网络。此时脚本会重新创建不带 IPv6 的网络，你的应用可以继续正常工作。请升级 Docker，然后再次运行脚本。
+
+如果脚本因错误中断，容器及其别名的列表保存在 `/root/coolify-network-containers.txt` 中。请使用 `docker network connect --alias <alias> coolify <container>` 重新接入每个容器。
+
+</Step>
+<Step>
+
+### 检查网关
+
+```bash
+docker network inspect coolify --format '{{range .IPAM.Config}}{{.Gateway}} {{end}}'
+```
+
+网关值不能包含 `/`，例如应为 `172.18.0.1 fd5e:1c2a:9b3d::1`。如果网关显示为 `fd5e:1c2a:9b3d::1/64`，请运行 `systemctl restart docker`。这会重启所有容器。
+
+</Step>
+<Step>
+
+### 重启代理并重新部署
+
+在 Coolify 中，打开 **Servers > your server > Proxy**（服务器 > 你的服务器 > 代理），选择 **Restart Proxy**（重启代理）。然后重新部署设置了 **Network aliases**（网络别名）的应用。
+
+</Step>
+<Step>
+
+### 测试结果
+
+通过 IPv6 打开你的应用，例如使用 `curl -6 https://your-domain.com`。此时应用应当能获取到访问者的真实 IPv6 地址。
+
+</Step>
+</Steps>
+
+<Callout type="info" title="其他目标网络">
+
+代理还会在同一服务器上其他[目标（Destination）](/core/networking/destinations/overview)的网络中接收流量。如果问题仍然存在，请把这些网络也重新创建，例如 `NET=my-destination sh /root/coolify-network-ipv6.sh`。
+
+</Callout>
+
+<Callout type="warning" title="防火墙规则">
+
+网络启用 IPv6 后，Docker 会像处理 IPv4 一样，通过 ip6tables 将 IPv6 流量转发到已发布的端口。此时 Docker 会跳过 `INPUT` 链中针对这些端口的 UFW 规则。如果你曾用 UFW 封锁某个已发布端口的 IPv6 访问，请改用托管服务商的防火墙或 ufw-docker。参见[防火墙](/core/infrastructure/servers/firewall)。
+
+</Callout>
+
+## 仍然无法解决？
+
+可以在 [Coolify Discord](https://coolify.io/discord) 上寻求帮助，或查看 [issue #3436](https://github.com/coollabsio/coolify/issues/3436)。

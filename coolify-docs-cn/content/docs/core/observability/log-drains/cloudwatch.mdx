@@ -1,0 +1,255 @@
+---
+title: Amazon CloudWatch Logs
+description: 将 Coolify 应用、数据库和服务容器日志发送到 Amazon CloudWatch Logs 日志组。
+---
+
+import {
+  ArrowsRight,
+  Box2,
+  Database,
+  Globe3,
+  Server,
+  Settings,
+} from 'reicon-react';
+
+# 将日志发送到 Amazon CloudWatch Logs
+
+Coolify 内置的 Amazon CloudWatch Logs 日志转发会把已启用转发的资源日志发送到 CloudWatch Logs 日志组。它使用 Docker 的 `awslogs` 日志驱动，因此由服务器上的 Docker 守护进程直接把日志发送到 AWS。
+
+<CoolCallout icon={ArrowsRight} title="简要说明">
+
+为服务器上的 Docker 守护进程提供 AWS 凭据，把日志组和区域保存到服务器的 **Log Drains** 页面，启用 Amazon CloudWatch Logs 转发，然后按[为资源启用日志转发](/core/observability/log-drains/overview#为资源启用日志转发)的说明配置 **Log drain**，并重启需要转发的每个资源。
+
+</CoolCallout>
+
+---
+
+## 开始之前
+
+<CoolIconCardGrid
+  surface
+  cards={[
+    {
+      title: '面向 Docker 的 AWS 凭据',
+      description: '服务器上的 Docker 守护进程读取这些凭据。Coolify 不存储 AWS 密钥。',
+      icon: Settings,
+    },
+    {
+      title: 'IAM 权限',
+      description: '允许 Docker awslogs 驱动所使用的 CloudWatch Logs 操作。',
+      icon: Database,
+    },
+    {
+      title: '已验证的服务器',
+      description: '使用运行资源的服务器，并确认其能通过 443 端口访问该区域的 CloudWatch Logs 端点。',
+      icon: Server,
+    },
+  ]}
+/>
+
+CloudWatch 转发不使用 `coolify-log-drain` Fluent Bit 容器。Coolify 会在每个已启用转发的资源容器上配置 Docker 的 `awslogs` 日志驱动。
+
+---
+
+## 为 Docker 提供 AWS 凭据
+
+读取 AWS 凭据的是服务器上的 Docker 守护进程，而不是 Coolify。可使用以下来源之一：
+
+- 如果服务器是 Amazon EC2 实例，可使用 IAM 实例配置文件（instance profile，即实例角色）。
+- Docker 服务的 `AWS_ACCESS_KEY_ID` 和 `AWS_SECRET_ACCESS_KEY` 环境变量。若使用临时凭据，还需设置 `AWS_SESSION_TOKEN`。
+- root 用户的共享凭据文件 `/root/.aws/credentials`。
+
+例如，要为 systemd 管理的 Docker 服务设置环境变量，可创建 `/etc/systemd/system/docker.service.d/aws-credentials.conf`：
+
+```ini
+[Service]
+Environment="AWS_ACCESS_KEY_ID=<access-key-id>"
+Environment="AWS_SECRET_ACCESS_KEY=<secret-access-key>"
+```
+
+然后重新加载 systemd 并重启 Docker：
+
+```sh
+sudo systemctl daemon-reload
+sudo systemctl restart docker
+```
+
+<CoolCallout type="warning" title="重启 Docker 会重启容器">
+
+重启 Docker 服务会停止并重新启动服务器上的容器。请在维护窗口内执行此步骤。
+
+</CoolCallout>
+
+---
+
+## 设置 IAM 权限
+
+凭据必须允许以下 CloudWatch Logs 操作：
+
+| 操作 | 驱动为何需要它 |
+| :--- | :--- |
+| `logs:CreateLogStream` | 为每个容器创建一个日志流。 |
+| `logs:PutLogEvents` | 发送日志事件。 |
+| `logs:CreateLogGroup` | 在日志组不存在时创建它。如果启用转发前已创建日志组，则不需要此权限。 |
+
+策略示例：
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+如需限制策略范围，可将 `"*"` 替换为日志组及其日志流的 ARN。
+
+---
+
+## 在 Coolify 中配置 CloudWatch
+
+<CoolFlow
+  id="configure-cloudwatch-log-drain"
+  icon={Database}
+  title="将服务器连接到 CloudWatch Logs"
+  description="编辑各字段时保持转发停用，值保存完成后再启用。"
+  steps={[
+    '打开服务器 Log Drains 页面',
+    '填写日志组',
+    '填写日志流前缀（可选）',
+    '填写区域',
+    '保存设置',
+    '启用转发',
+  ]}
+  list={[
+    <>打开 <strong>Servers</strong>，选择运行资源的服务器，然后打开 <strong>Log Drains</strong>。</>,
+    <>在 <strong>Amazon CloudWatch Logs</strong> 中，保持 <strong>Status</strong> 为 <strong>Disabled</strong>，并在 <strong>Log group</strong> 中填入日志组名称，例如 <code>/coolify/production</code>。</>,
+    <>可选：在 <strong>Log stream prefix</strong> 中填入一个值，例如 <code>docker/</code>。</>,
+    <>在 <strong>Region</strong> 中填入 AWS 区域代码，例如 <code>us-east-1</code>。</>,
+    <>选择 <strong>Save changes</strong>。</>,
+    <>将 <strong>Status</strong> 设为 <strong>Enabled</strong>。如果 <code>coolify-log-drain</code> 容器正在运行，Coolify 会将其停止，因为 CloudWatch 不使用它。</>,
+  ]}
+  endnote="同一时间只能启用一个服务器级日志转发目的地。启用 Amazon CloudWatch Logs 前，请先停用另一个已启用的目的地。"
+/>
+
+Coolify 接受以下取值：
+
+| 字段 | 是否必填 | 接受的取值 |
+| :--- | :---: | :--- |
+| **Log group** | 是 | 1 到 512 个字符：字母、数字、`.`、`-`、`_`、`/` 和 `#`。 |
+| **Log stream prefix** | 否 | 最多 256 个字符：字母、数字、`.`、`-`、`_`、`/` 和 `#`。 |
+| **Region** | 是 | AWS 区域代码，例如 `us-east-1` 或 `eu-central-1`。Coolify 不使用默认区域。 |
+
+<CoolCallout type="info" title="启用转发不等于摄入测试">
+
+Coolify 只检查字段格式。在将转发显示为已启用之前，并不会验证 AWS 凭据、IAM 权限或日志组。
+
+</CoolCallout>
+
+---
+
+## 为资源启用
+
+按[为资源启用日志转发](/core/observability/log-drains/overview#为资源启用日志转发)操作，然后重启或重新部署该资源。
+
+Coolify 会在容器上设置以下 `awslogs` 选项：
+
+| 选项 | 值 |
+| :--- | :--- |
+| `awslogs-group` | **Log group** 字段的值。 |
+| `awslogs-region` | **Region** 字段的值。 |
+| `awslogs-create-group` | `true` |
+| `tag` | **Log stream prefix** 的值后接容器名称。 |
+| `mode` | `non-blocking` |
+
+`non-blocking` 模式可防止 CloudWatch 错误阻塞或停止容器。即使驱动无法发送日志，容器也会继续运行。
+
+---
+
+## 日志组和日志流
+
+- **日志组**：驱动会在日志组不存在时创建它。这需要 `logs:CreateLogGroup` 权限。
+- **日志流**：驱动会为每个容器创建一个日志流。日志流名称为 **Log stream prefix** 的值后接容器名称，例如 `docker/<container-name>`。未设置前缀时，日志流名称就是容器名称。
+
+CloudWatch 转发不会添加 Fluent Bit 目的地会添加的 `coolify.server_name` 或 `coolify.app_name` 字段。请使用日志流名称来识别容器。
+
+Coolify 不会为日志组设置保留期限。请在 CloudWatch Logs 中设置保留策略。
+
+---
+
+## 验证投递
+
+1. 让资源向 `stdout` 或 `stderr` 写入一条可辨认的消息。
+2. 在 AWS 控制台中打开 CloudWatch Logs，选择你在 Coolify 中填写的日志组和区域。
+3. 打开该容器的日志流并搜索该消息。
+
+必须在 CloudWatch Logs 中完成验证，因为 Coolify 不会执行服务商连接测试。
+
+---
+
+## 更新日志组、前缀或区域
+
+1. 在 Amazon CloudWatch Logs 区块将 **Status** 设为 **Disabled**。
+2. 更新 **Log group**、**Log stream prefix** 或 **Region**。
+3. 选择 **Save changes**。
+4. 重新将 **Status** 设为 **Enabled**。
+5. 重启或重新部署各资源。运行中的容器会保留 Docker 创建它们时所用的日志选项。
+6. 生成一条新的资源日志，确认它到达了预期的日志组。
+
+---
+
+## 修复日志缺失
+
+1. 确认 Amazon CloudWatch Logs 是已启用的服务器转发目的地，且资源的 **Log drain** 设置已开启。
+2. 确认你在开启设置后重启或重新部署了资源。
+3. 确认 Docker 守护进程拥有 AWS 凭据，且凭据允许[设置 IAM 权限](#设置-iam-权限)中列出的 IAM 操作。
+4. 确认 Coolify 中填写的区域就是你在其中查找日志组的区域。
+5. 确认容器使用的是 `awslogs` 驱动：
+
+```sh
+docker inspect --format '{{.HostConfig.LogConfig.Type}}' <container-name>
+```
+
+6. 检查资源服务器上的 Docker 守护进程日志：
+
+```sh
+journalctl -u docker --since "15 minutes ago"
+```
+
+凭据、权限和网络错误都会出现在 Docker 守护进程日志中。它们不会出现在 `coolify-log-drain` 容器里，因为 CloudWatch 不使用该容器。
+
+---
+
+## 继续了解日志转发
+
+<CoolNextSteps
+  cards={[
+    {
+      title: '日志转发概览',
+      href: '/core/observability/log-drains/overview',
+      description: '查看服务器级管线、资源配置和投递检查。',
+      icon: Server,
+    },
+    {
+      title: '使用 Axiom',
+      href: '/core/observability/log-drains/axiom',
+      description: '将启用转发的负载日志发送到现有 Axiom 数据集。',
+      icon: Globe3,
+    },
+    {
+      title: '使用自定义 Fluent Bit',
+      href: '/core/observability/log-drains/custom-fluent-bit',
+      description: '为其他目的地提供完整的 Fluent Bit 配置。',
+      icon: Box2,
+    },
+  ]}
+/>

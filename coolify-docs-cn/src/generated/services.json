@@ -28,6 +28,13 @@
     "category": "效率"
   },
   {
+    "name": "Airbyte",
+    "slug": "airbyte",
+    "icon": "/docs-cn/coolify/images/services/airbyte-logo.svg",
+    "description": "面向 ELT 管道与 AI 智能体的开源数据移动平台。",
+    "category": "分析"
+  },
+  {
     "name": "Alexandrie",
     "slug": "alexandrie",
     "icon": "/docs-cn/coolify/images/services/alexandrie-logo.svg",
@@ -302,6 +309,13 @@
     "disabled": true
   },
   {
+    "name": "ClassroomIO",
+    "slug": "classroomio",
+    "icon": "/docs-cn/coolify/images/services/classroomio-logo.svg",
+    "description": "开源 LMS，用于课程、测验与证书。",
+    "category": "教育"
+  },
+  {
     "name": "Cloudbeaver",
     "slug": "cloudbeaver",
     "icon": "/docs-cn/coolify/images/services/cloudbeaver-logo.png",
@@ -471,6 +485,13 @@
     "icon": "/docs-cn/coolify/images/services/docuseal-logo.png",
     "description": "开源 DocuSign 替代品。",
     "category": "商业"
+  },
+  {
+    "name": "Dograh",
+    "slug": "dograh",
+    "icon": "/docs-cn/coolify/images/services/dograh-logo.png",
+    "description": "开源语音 AI 平台，Vapi 与 Retell 的替代方案。",
+    "category": "AI"
   },
   {
     "name": "DokuWiki",
@@ -891,6 +912,13 @@
     "category": "开发工具"
   },
   {
+    "name": "Hi.Events",
+    "slug": "hi-events",
+    "icon": "/docs-cn/coolify/images/services/hi-events-logo.svg",
+    "description": "开源的活动管理与售票平台。",
+    "category": "商业"
+  },
+  {
     "name": "Hoarder",
     "slug": "hoarder",
     "icon": "/docs-cn/coolify/images/services/hoarder-logo.png",
@@ -1270,6 +1298,13 @@
     "category": "金融"
   },
   {
+    "name": "MCPHub",
+    "slug": "mcphub",
+    "icon": "/docs-cn/coolify/images/services/mcphub-logo.svg",
+    "description": "统一管理并路由多个 MCP 服务器的中心。",
+    "category": "AI"
+  },
+  {
     "name": "Mealie",
     "slug": "mealie",
     "icon": "/docs-cn/coolify/images/services/mealie-logo.png",
@@ -1361,6 +1396,13 @@
     "description": "自托管的社交媒体管理软件（Buffer 替代品）。",
     "category": "社交媒体",
     "disabled": true
+  },
+  {
+    "name": "Monica",
+    "slug": "monica",
+    "icon": "/docs-cn/coolify/images/services/monica-logo.svg",
+    "description": "开源的个人关系管理器。",
+    "category": "效率"
   },
   {
     "name": "Moodle",
@@ -1569,6 +1611,13 @@
     "category": "分析"
   },
   {
+    "name": "OpenSearch",
+    "slug": "opensearch",
+    "icon": "/docs-cn/coolify/images/services/opensearch-logo.svg",
+    "description": "开源的搜索与分析引擎。",
+    "category": "搜索"
+  },
+  {
     "name": "OpenWA",
     "slug": "openwa",
     "icon": "/docs-cn/coolify/images/services/openwa.png",
@@ -1590,6 +1639,13 @@
     "description": "面向企业的免费人力资源管理系统。",
     "category": "商业",
     "disabled": true
+  },
+  {
+    "name": "Orbit",
+    "slug": "orbit",
+    "icon": "/docs-cn/coolify/images/services/orbit-logo.svg",
+    "description": "面向团队的自托管工作区，集任务、文档、聊天于一体，并为 AI 客户端提供 MCP 服务器。",
+    "category": "效率"
   },
   {
     "name": "Organizr",
@@ -1620,6 +1676,13 @@
     "icon": "/docs-cn/coolify/images/services/overseerr-logo.svg",
     "description": "请求管理与媒体发现工具，专为与你现有的 Plex 生态协同工作而打造。",
     "category": "媒体"
+  },
+  {
+    "name": "Owlee",
+    "slug": "owlee",
+    "icon": "/docs-cn/coolify/images/services/owlee-logo.svg",
+    "description": "自托管监控应用，集在线监测、状态页、事件、错误跟踪与网站分析于一体。",
+    "category": "监控"
   },
   {
     "name": "Owncloud",
@@ -2016,6 +2079,13 @@
     "category": "效率"
   },
   {
+    "name": "Sim Studio",
+    "slug": "simstudio",
+    "icon": "/docs-cn/coolify/images/services/simstudio-logo.svg",
+    "description": "用于构建和运行 AI 智能体的开源平台。",
+    "category": "AI"
+  },
+  {
     "name": "Siyuan",
     "slug": "siyuan",
     "icon": "/docs-cn/coolify/images/services/siyuan.svg",
@@ -2137,6 +2207,13 @@
     "icon": "/docs-cn/coolify/images/services/supabase-logo.svg",
     "description": "开源的 Firebase 替代品。",
     "category": "开发工具"
+  },
+  {
+    "name": "SuperPlane",
+    "slug": "superplane",
+    "icon": "/docs-cn/coolify/images/services/superplane-logo.svg",
+    "description": "面向一次性工程（one-shot engineering）的开源工厂。",
+    "category": "自动化"
   },
   {
     "name": "Superset",
@@ -2407,6 +2484,13 @@
     "icon": "/docs-cn/coolify/images/services/yamtrack-logo.svg",
     "description": "Self-hosted music scrobble database.",
     "category": "媒体"
+  },
+  {
+    "name": "Zammad",
+    "slug": "zammad",
+    "icon": "/docs-cn/coolify/images/services/zammad-logo.svg",
+    "description": "开源的工单客服与客户支持平台。",
+    "category": "商业"
   },
   {
     "name": "Zep",

@@ -1,0 +1,181 @@
+---
+title: Cloudflare Workers（workerd）
+description: 使用 workerd Docker 镜像、Dockerfile 构建包与持久化存储，在 Coolify 上自托管 Cloudflare Workers 和 Durable Objects。
+---
+
+# Cloudflare Workers（workerd）
+
+[workerd](https://workerd.dev/docs/) 是 Cloudflare Workers 的开源运行时。它可以在你自己的服务器上运行 Worker 及其 Durable Objects。它会读取项目中的 `wrangler.json` 或 `wrangler.jsonc` 文件。
+
+本指南使用 **Dockerfile** 构建包部署一个 workerd 实例。
+
+## 前提条件
+
+- 一个 Git 仓库，其中包含 `wrangler.jsonc`（或 `wrangler.json`）文件、一个 Worker 文件和一个 `Dockerfile`。
+- Worker 必须是已经打包完成的单一 ES 模块。workerd 镜像不包含 esbuild，因此需要设置 `"no_bundle": true`。如果你的 Worker 有 npm 依赖或使用 TypeScript，参见[在镜像中打包 Worker](#在镜像中打包-worker)。
+- workerd 只读取它支持的 Wrangler 键。一旦发现不支持的键（例如 `routes`、`env` 或 `services`），它会在启动时停止。参见 [Cloudflare compatibility](https://workerd.dev/docs/cloudflare-compat/)。
+
+## 示例项目
+
+本示例是一个带有一个 Durable Object 的 Worker，用来统计请求数。
+
+`wrangler.jsonc`：
+
+```jsonc
+{
+  "name": "hello-workerd",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "no_bundle": true,
+  "durable_objects": {
+    "bindings": [{ "name": "COUNTER", "class_name": "Counter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }]
+}
+```
+
+`index.js`：
+
+```js
+import { DurableObject } from "cloudflare:workers";
+
+export class Counter extends DurableObject {
+  async fetch() {
+    const count = ((await this.ctx.storage.get("count")) ?? 0) + 1;
+    await this.ctx.storage.put("count", count);
+    return new Response(`Count: ${count}\n`);
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const stub = env.COUNTER.get(env.COUNTER.idFromName("global"));
+    return stub.fetch(request);
+  },
+};
+```
+
+`Dockerfile`：
+
+```dockerfile
+FROM docker.io/cloudflare/workerd:latest
+COPY . /app/
+CMD ["--data-dir=/data"]
+```
+
+镜像会运行 `workerd serve /app --socket-addr=http=*:8787`，并把 `CMD` 参数附加到这条命令上。`--data-dir=/data` 参数将 Durable Objects、D1、KV、Queues 和 Workflows 的数据保存在 `/data` 中。
+
+<Callout type="warning" title="务必设置 --data-dir">
+
+容器以非 root 用户运行，无法写入 `/app`。如果不设置 `--data-dir`，workerd 会把状态保存在 `/app/.wrangler/state/workerd`，实验性功能会在启动时因 `Permission denied` 而停止。
+
+</Callout>
+
+用具体的版本标签代替 `latest`（例如 `cloudflare/workerd:2026-12-03`），以便每次部署都获得相同的运行时。
+
+## 在 Coolify 上部署
+
+<Steps>
+<Step>
+
+### 创建应用
+
+打开你的项目和环境，然后选择 **+ New**（新建）。选择你的 Git 仓库，并在 **Build pack**（构建包）中选择 **Dockerfile**。完整步骤参见 [Dockerfile](/applications/builds/dockerfile)。
+
+</Step>
+<Step>
+
+### 设置端口
+
+将 **Ports Exposes**（暴露端口）设为 `8787`。为应用添加一个域名。
+
+workerd 在镜像中监听 `0.0.0.0:8787`，因此 Coolify 代理可以连接到它。它提供的是纯 HTTP，HTTPS 由 Coolify 代理添加。
+
+</Step>
+<Step>
+
+### 添加持久化存储
+
+打开 **Persistent Storage**（持久化存储），添加一个目标路径为 `/data` 的 **Volume**（卷）挂载。参见[持久化存储](/applications/configuration/persistent-storage)。
+
+没有这个卷，容器重启或重新部署时所有 Durable Object 数据都会丢失。
+
+</Step>
+<Step>
+
+### 保持健康检查禁用
+
+workerd 镜像不包含 shell、`curl` 或 `wget`。Coolify 的 **HTTP** 或 **CMD** 健康检查无法在容器内运行，Docker 会把容器标记为不健康。请保持健康检查禁用。参见[健康检查](/applications/configuration/health-checks)。
+
+</Step>
+<Step>
+
+### 部署并验证
+
+选择 **Deploy**（部署）。日志中会显示 `Listening on http://localhost:8787`。
+
+打开你的域名两次。响应会从 `Count: 1` 变为 `Count: 2`。重启应用后再次打开域名，计数会从上一次的值继续，因为数据保存在 `/data` 卷中。
+
+</Step>
+</Steps>
+
+## 环境变量与机密
+
+workerd 不会把容器的环境变量交给 Worker。你在 Coolify 中添加的环境变量不会出现在 `env` 里。
+
+- **非机密值**：放进 `wrangler.jsonc` 的 `vars` 中。
+- **机密值**：使用 Secrets Store 绑定。workerd 会在启动时从 `WORKERD_SECRET_<NAME>` 环境变量读取该值。名称全部为大写，所有不是字母或数字的字符都会变成 `_`。
+
+以名为 `api-key` 的机密为例：
+
+```jsonc
+{
+  "secrets_store_secrets": [
+    { "binding": "API_KEY", "store_id": "local", "secret_name": "api-key" }
+  ]
+}
+```
+
+在 Coolify 中添加环境变量 `WORKERD_SECRET_API_KEY`。在 Worker 中使用 `await env.API_KEY.get()` 读取它。
+
+Secrets Store 绑定是实验性功能。在 `CMD` 中加入 `--experimental`：
+
+```dockerfile
+CMD ["--experimental", "--data-dir=/data"]
+```
+
+## 实验性服务
+
+D1、R2、KV、Queues、Workflows、Cron Triggers、Static Assets、Cache API 和 Secrets Store 在 workerd 中都是实验性功能。要使用它们，需在 `CMD` 中加入 `--experimental`。Workers 和 Durable Objects 不需要这个标志。
+
+## 在镜像中打包 Worker
+
+当你的 Worker 使用 npm 包或 TypeScript 时，请在构建阶段完成打包，然后把打包后的文件复制进 workerd 镜像。
+
+```dockerfile
+FROM node:22-alpine AS build
+WORKDIR /src
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npx esbuild src/index.ts --bundle --format=esm --platform=browser \
+    --conditions=workerd,worker --external:cloudflare:* --external:node:* \
+    --outfile=dist/index.js
+
+FROM docker.io/cloudflare/workerd:latest
+COPY --from=build /src/dist/index.js /app/index.js
+COPY wrangler.jsonc /app/wrangler.jsonc
+CMD ["--data-dir=/data"]
+```
+
+在 `wrangler.jsonc` 中设置 `"main": "index.js"` 和 `"no_bundle": true`。在 `package.json` 的 `devDependencies` 中加入 `esbuild`。
+
+## 集群
+
+workerd 可以作为共享同一个 S3 兼容存储桶（Cloudflare R2、Amazon S3 或 Google Cloud Storage）的实例集群运行。该功能是实验性的。
+
+Coolify 会为每个应用部署一个容器。集群需要不止一个实例，并且每个实例必须在私有网络上连接到其他实例的集群端口。集群端口不加密，切勿将其公开。使用前请参阅 [workerd cluster guide](https://workerd.dev/docs/cluster/)。
+
+## 安全性
+
+workerd 不是经过加固的沙箱。请只在其中运行你信任的代码。参见 [workerd security](https://workerd.dev/docs/security/)。

@@ -1,0 +1,50 @@
+---
+title: 智能扫描
+description: 在创建 Git 应用时检测 Dockerfile、Compose 文件、端口和环境变量模板。
+---
+
+# 智能扫描
+
+智能扫描（Smart Scan）会在你创建应用时检查 Git 仓库。它会建议构建包（Build pack）和文件路径，读取第一个受支持的 Dockerfile `EXPOSE` 端口，并提供环境变量模板供你审阅。
+
+它可用于公开仓库（Public Repository）、GitHub/GitLab App 和部署密钥（deploy key）这几类创建表单。所选的部署服务器必须可达，并能使用所配置的来源或密钥克隆仓库。
+
+## 扫描仓库
+
+1. 在新建应用的表单中选择仓库来源、服务器、仓库和分支。
+2. 检查**基础目录**（Base Directory）。对于 monorepo，把它设为要部署的应用所在目录。
+3. 在 **Smart Scan**（智能扫描）中选择 **Scan repository**（扫描仓库）或 **Scan again**（重新扫描）。某些来源流程会在加载仓库后自动扫描。
+4. 在选择 **Continue**（继续）之前，检查建议的**构建包**（Build pack）、文件和端口。
+
+更改分支或基础目录后请重新扫描。新的扫描会重置上一次扫描的环境变量导入选择，因此需要再次检查并确认该导入。
+
+## 建议项的选定规则
+
+| 仓库内容 | 结果 |
+| :--- | :--- |
+| 基础目录中直接存在 Compose 文件 | 建议使用 Docker Compose。它优先于同一目录中的 Dockerfile。 |
+| 基础目录中直接存在 Dockerfile | 当该目录中没有 Compose 文件时，建议使用 Dockerfile。 |
+| 仅在子目录中找到的文件 | 列出这些文件供选择，不会自动更改构建包。 |
+| 没有 Dockerfile 或 Compose 文件 | 手动保留或选择构建包，例如 Railpack、Nixpacks 或 Static。 |
+| 所选 Dockerfile 含有数字类型的 `EXPOSE` 端口 | 使用该端口作为建议的内部端口。 |
+| 所选 Dockerfile 没有受支持的 `EXPOSE` 端口 | 使用表单的默认端口；请核实应用实际监听的端口。 |
+
+扫描能识别 `Dockerfile.production` 等 Dockerfile 名称与变体，以及 `compose.yml`、`compose.yaml`、`docker-compose.yml` 或 `docker-compose.yaml`。当找到多个文件时，请选择本次部署要用的那个。你也可以手动输入文件路径。
+
+文件路径相对于**基础目录**（Base Directory）。例如，基础目录为 `/apps/api`、Dockerfile 位置为 `/Dockerfile` 时，仓库路径就是 `/apps/api/Dockerfile`。请避免在两个字段中重复填写 `/apps/api`。配置表单会显示完整路径，并对重复的基础目录片段给出警告。
+
+## 导入环境变量模板
+
+智能扫描会在基础目录中直接查找受支持的模板：`.env.example`、`.env.sample`、`.env.template`、`.env.dist` 和 `.env.local.example`。
+
+1. 选择检测到的 env 文件旁边的 **Review**（审阅）。
+2. 如果存在多个模板，请选择 **Env file**（env 文件）。
+3. 把示例值替换为你的部署所需的配置。
+4. 选择 **Import**（导入）确认变量。选择 **Edit**（编辑）可再次审阅，或选择 **Remove import**（移除导入）取消。
+5. 在应用表单中选择 **Continue**（继续），创建应用并保存已确认的变量。
+
+只有已确认的导入会被保存。部署前请检查应用的 **Environment Variables**（环境变量）页面；示例文件可能包含占位符或开发环境的默认值。模板最多读取 64 KiB，导入创建的是生产环境变量，而不是预览部署变量的副本。
+
+## 扫描失败时
+
+请检查仓库 URL、分支、私有仓库权限、部署密钥或 Git App，以及服务器连通性。扫描失败并不妨碍你手动选择构建包、文件路径、端口和变量。

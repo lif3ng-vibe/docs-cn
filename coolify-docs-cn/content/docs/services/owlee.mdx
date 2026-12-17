@@ -1,0 +1,53 @@
+---
+title: "Owlee"
+description: "自托管监控应用，集在线监测、状态页、事件、错误跟踪与网站分析于一体。"
+category: "监控"
+icon: "/docs-cn/coolify/images/services/owlee-logo.svg"
+---
+
+# Owlee
+
+## 什么是 Owlee？
+
+Owlee 是 coolLabs（Coolify 背后的团队）推出的一款自托管监控应用。只需一个小小的二进制文件，即可获得在线监控、公开状态页、事件、错误跟踪（Error Tracking）以及无 Cookie 的网站分析。
+
+Owlee 还可以通过 OpenTelemetry（OTLP over HTTP）接收日志与追踪数据。它默认将数据存储在 SQLite 中，因此该服务只需要一个容器。
+
+## 功能特性
+
+- **在线监控**：支持 HTTP 与 TCP 监控、维护窗口，以及可检查私有网络中目标的 agent。
+- **状态页与事件**：在你自己的域名上提供公开页面。事件会自动开启并解决。
+- **错误跟踪**：可与官方 Sentry SDK 配合使用，支持 source map、Android 映射与会话回放。
+- **网站分析**：无 Cookie 的页面浏览量、事件与 Core Web Vitals。
+- **OpenTelemetry**：通过 OTLP/HTTP 传输日志与追踪。
+
+## 截图
+
+<ZoomImage src="/docs-cn/coolify/images/services/owlee-dashboard.png" alt="Owlee 仪表盘" />
+
+## 设置
+
+1. 部署 Owlee 服务。Coolify 会生成 `OWLEE_APP_KEY`，并将 `OWLEE_PUBLIC_ORIGIN` 设置为该服务的域名。
+2. 打开 Owlee 容器的日志，复制其中的 `Initial setup URL`。
+3. 在浏览器中打开该 URL，创建所有者账户。
+
+`OWLEE_APP_KEY` 用于加密 Owlee 保存的机密信息（secrets），例如 SMTP 密码。请将它与你的备份一同妥善保存。如果该密钥发生变更，所有者必须重新输入这些机密信息。
+
+## 配置
+
+| 变量 | 是否必需 | 说明 |
+|---|---|---|
+| `OWLEE_SMTP_HOST` | 否 | 用于邮件通道、注册与密码重置的 SMTP 服务器。你也可以在 `Admin` 中保存一台邮件服务器 |
+| `OWLEE_SMTP_PORT` | 否 | SMTP 端口。默认为 `587` |
+| `OWLEE_SMTP_USERNAME` | 否 | SMTP 用户名 |
+| `OWLEE_SMTP_PASSWORD` | 否 | SMTP 密码 |
+| `OWLEE_SMTP_FROM` | 否 | 发件人地址。设置了 `OWLEE_SMTP_HOST` 时为必需项 |
+| `OWLEE_PROXY_HOPS` | 否 | Owlee 前面的代理数量。默认为 `1`（Traefik）。当 Cloudflare 位于 Traefik 之前时使用 `2` |
+
+自定义主机名上的状态页需要额外的 Traefik 设置。请按照[安装指南](https://github.com/coollabsio/owlee/blob/main/docs/install.md?utm_source=coolify.io)中的反向代理步骤操作。
+
+## 相关链接
+
+- [官方网站](https://owlee.io?utm_source=coolify.io)
+- [GitHub](https://github.com/coollabsio/owlee?utm_source=coolify.io)
+- [安装指南](https://github.com/coollabsio/owlee/blob/main/docs/install.md?utm_source=coolify.io)

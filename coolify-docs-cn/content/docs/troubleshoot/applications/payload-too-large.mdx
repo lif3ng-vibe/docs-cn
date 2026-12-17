@@ -1,0 +1,260 @@
+---
+title: Payload Too Large 错误
+description: 定位是哪一层以 413 Payload Too Large 错误拒绝大文件上传，并在 Cloudflare、Apache、Nginx、Traefik 或 WAF 中调高限制。
+tags:
+  [
+    "Payload Too Large",
+    "Request Entity Too Large",
+    "413",
+    "Upload",
+    "Troubleshooting",
+    "Coolify",
+    "Traefik",
+    "Cloudflare",
+  ]
+---
+
+# Payload Too Large（413）错误
+
+当浏览器与你的应用之间的某一层因请求体过大而拒绝请求时，就会出现 413 错误。这通常发生在你上传大文件时。
+
+Coolify 的代理（Traefik 或 Caddy）不会对请求体大小设置限制。因此，413 错误来自其他层：位于你服务器前面的 CDN、容器内的 Web 服务器，或是你自己添加的限制。
+
+## 定位返回错误的层
+
+查看 413 响应的 `Server` 头。可以使用浏览器的网络（Network）标签页，也可以用 `curl` 发送一个大请求：
+
+```bash
+# Make a 150 MB test file and send it to your application
+head -c 150M /dev/zero > /tmp/big.bin
+curl -s -D - -o /dev/null --data-binary @/tmp/big.bin https://your-domain.com/
+```
+
+在输出中找到 `Server` 头，然后查看对应的问题：
+
+| `Server` 头 | 返回 413 的层 | 对应问题 |
+|---|---|---|
+| `cloudflare` | Cloudflare 代理 | 问题 1 |
+| `Apache/...` | 容器内的 Apache（例如 WordPress） | 问题 2 |
+| `nginx` | 容器内的 Nginx | 问题 3 |
+| 没有 `Server` 头 | 某个 Traefik `buffering` 中间件 | 问题 4 |
+| 其他值，或响应来自一条安全规则 | Web 应用防火墙（WAF） | 问题 5 |
+
+<Callout type="info" title="注意">
+
+如果你没有收到 413 错误，请把测试文件加大到你的上传开始失败的大小之上。其他错误（例如 404 或 405）在这里并不重要，因为这说明请求已经穿过了所有限制。
+
+</Callout>
+
+<Accordions type="multiple">
+
+<Accordion title="问题 1：Cloudflare 代理">
+
+### 症状
+
+- 超过 100 MB 的上传会失败并返回 413 错误。
+- 更小的上传正常。
+- 在 Cloudflare 中，你域名的 DNS 记录为 **Proxied**（已代理，橙色云朵）。Cloudflare Tunnel 也会把所有流量经 Cloudflare 转发。
+
+### 根本原因
+
+Cloudflare 按套餐限制请求体大小：
+
+| 套餐 | 最大上传大小 |
+|---|---|
+| Free | 100 MB |
+| Pro | 100 MB |
+| Business | 200 MB |
+| Enterprise | 500 MB（默认）。你可以在该区域（zone）的 **Network**（网络）页面将其最高调整到 5 GB。 |
+
+当请求超过这个限制时，Cloudflare 会将其拦截并返回 413 错误。请求不会到达你的服务器。
+
+更多信息见 [Cloudflare 文档](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-413/)。
+
+### 解决方案
+
+<Tabs items={['使用未代理的上传域名', '使用分块上传', '直接上传到 S3', '通过 SSH 上传', '更改 Cloudflare 套餐']}>
+<Tab value="使用未代理的上传域名">
+
+1. 在 Cloudflare 中为另一个子域名（例如 `upload.example.com`）添加一条 DNS 记录，并将其设为 **DNS only**（仅 DNS，灰色云朵）。
+2. 在 Coolify 中把这个域名添加到你的应用或服务。
+3. 大文件上传时使用这个域名。
+
+发往 **DNS only** 记录的请求会直接到达你的服务器，因此 Cloudflare 不会对它们进行防护或缓存。
+
+对于一次性的上传，你也可以把域名的记录短暂设为 **DNS only**。等 DNS 变更生效后上传文件，然后再把记录改回 **Proxied**。
+
+</Tab>
+<Tab value="使用分块上传">
+
+让你的应用把大文件拆成小于 Cloudflare 限制的多个部分来发送。例如使用 [tus](https://tus.io/) 客户端和服务端，或使用你的 CMS 自带的分块上传插件。
+
+</Tab>
+<Tab value="直接上传到 S3">
+
+让你的应用为 S3 兼容存储（例如 AWS S3、Cloudflare R2 或 MinIO）生成预签名上传 URL。浏览器随后把文件直接发送到存储，而不经过 Cloudflare 和你的服务器。对于非常大的文件，可使用 S3 分片上传（multipart uploads）。
+
+</Tab>
+<Tab value="通过 SSH 上传">
+
+对于一次性的上传（例如备份文件），可以通过 SSH 或 SFTP 把文件复制到你的服务器：
+
+```bash
+scp backup.zip root@your-server-ip:/tmp/
+```
+
+然后把文件复制进容器。可以使用你资源的 [Web 终端](/core/infrastructure/servers/web-terminal)，或在服务器上运行 `docker cp`：
+
+```bash
+docker cp /tmp/backup.zip <container-name>:/var/www/html/
+```
+
+接着在服务器端导入该文件。许多 WordPress 备份与迁移插件都能从容器内的文件夹导入文件，你也可以在 Web 终端中使用 WP-CLI。这样文件就不需要通过浏览器上传了。
+
+</Tab>
+<Tab value="更改 Cloudflare 套餐">
+
+Business 套餐允许最大 200 MB 的上传。Enterprise 套餐可以在该区域（zone）的 **Network**（网络）页面把 **Maximum Upload Size**（最大上传大小）最高设为 5 GB。
+
+</Tab>
+</Tabs>
+
+</Accordion>
+
+<Accordion title="问题 2：Apache LimitRequestBody（WordPress 及其他 PHP 镜像）">
+
+### 症状
+
+- 超过 1 GiB 的上传会失败并返回 413 错误。
+- 响应的 `Server` 头为 `Apache/...`。
+
+### 根本原因
+
+Apache 通过 `LimitRequestBody` 设置限制请求体大小。自 Apache 2.4.54 起，默认值为 1 GiB。官方 `wordpress` 镜像等镜像使用的就是带此默认值的 Apache。
+
+<Callout type="info" title="PHP 限制不会导致 413 错误">
+
+当上传超过 PHP 的 `upload_max_filesize` 或 `post_max_size` 限制时，PHP 并不会返回 413 错误。PHP 会丢弃这次上传，由你的应用展示自己的错误（例如 WordPress 会显示 "The uploaded file exceeds the upload_max_filesize directive"）。官方 `wordpress` 镜像使用 PHP 默认值：`upload_max_filesize = 2M`、`post_max_size = 8M`。
+
+</Callout>
+
+### 解决方案
+
+把以下几行添加到容器 Web 根目录的 `.htaccess` 文件中（WordPress 即 `/var/www/html/.htaccess`）：
+
+```apache
+# Apache: 0 = no limit
+LimitRequestBody 0
+
+# PHP limits (the Apache image of WordPress reads them from .htaccess)
+php_value upload_max_filesize 2000M
+php_value post_max_size 2000M
+php_value max_execution_time 300
+php_value max_input_time 300
+```
+
+把 `post_max_size` 设置为大于或等于 `upload_max_filesize` 的值。
+
+耗时超过 60 秒的上传也可能失败并返回 504 错误。要避免这种情况，请调大代理的超时时间。参见 [Gateway Timeout 错误](/troubleshoot/applications/gateway-timeout)。
+
+</Accordion>
+
+<Accordion title="问题 3：Nginx client_max_body_size">
+
+### 症状
+
+- 超过 1 MB 的上传会失败并返回 413 错误。
+- 响应的 `Server` 头为 `nginx`。
+
+### 根本原因
+
+Nginx 通过 `client_max_body_size` 设置限制请求体大小。默认值为 1 MB。许多 PHP-FPM 和静态站点镜像使用的就是带此默认值的 Nginx。
+
+### 解决方案
+
+在你容器的 Nginx 配置中的 `http`、`server` 或 `location` 块里设置 `client_max_body_size`：
+
+```nginx
+server {
+    # 0 = no limit
+    client_max_body_size 2000M;
+}
+```
+
+要让这一改动在重新部署后仍然生效，请把该配置文件加入你的镜像，或通过 [持久化存储](/applications/configuration/persistent-storage) 挂载它。然后重启你的应用。
+
+</Accordion>
+
+<Accordion title="问题 4：Traefik buffering 中间件">
+
+### 症状
+
+- 超过某个固定大小的上传会失败并返回 413 错误。
+- 你的应用或服务带有会添加 Traefik `buffering` 中间件的自定义标签。
+
+### 根本原因
+
+Coolify 不会添加 `buffering` 中间件。如果你自己添加了，它的 `maxRequestBodyBytes` 设置会限制请求体大小。请求超过该值时，Traefik 会返回 413 错误。
+
+### 解决方案
+
+在你资源的 **Container Labels**（容器标签）中，调大 `maxRequestBodyBytes`，或将其设为 `0`（不限制）：
+
+```yaml
+traefik.http.middlewares.my-buffering.buffering.maxRequestBodyBytes=0
+```
+
+如果不需要这个中间件，请删除它的标签，并从路由器的 `middlewares` 标签中移除其名称。
+
+更多信息见 [Traefik 文档](https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/buffering/)。
+
+</Accordion>
+
+<Accordion title="问题 5：Web 应用防火墙（WAF）">
+
+### 症状
+
+- 上传失败并返回 413 错误，但你没有使用 Cloudflare，也没有改动过 Web 服务器的限制。
+- 你使用了 WAF，例如容器内的 ModSecurity，或托管服务商提供的防火墙。
+
+### 根本原因
+
+WAF 可以限制请求体大小。例如 ModSecurity 使用 `SecRequestBodyLimit` 设置。
+
+### 解决方案
+
+调大 WAF 配置中的限制。对 ModSecurity 而言，以字节为单位设置该限制：
+
+```apache
+# 2 GB
+SecRequestBodyLimit 2000000000
+```
+
+如果是托管服务商提供的防火墙，请参阅服务商的文档。
+
+</Accordion>
+
+</Accordions>
+
+## 快速排查清单
+
+1. **检查错误代码**：
+
+   - 413 = Payload Too Large（即本页指南）
+   - 504 = Gateway Timeout（网关超时）。上传耗时过长。参见 [Gateway Timeout 错误](/troubleshoot/applications/gateway-timeout)。
+   - 502 = Bad Gateway（网关错误）。参见 [Bad Gateway 错误](/troubleshoot/applications/bad-gateway)。
+
+2. **检查上传开始失败的大小**：
+
+   - 约 100 MB、200 MB 或 500 MB = Cloudflare（问题 1）
+   - 约 1 MB = Nginx（问题 3）
+   - 约 1 GiB = Apache（问题 2）
+
+3. **检查 413 响应的 `Server` 头**。参见 [定位返回错误的层](#定位返回错误的层)。
+
+## 支持
+
+如果这些解决方案仍未能解决你的 413 错误：
+
+- 加入我们的 [Discord 社区](https://coolify.io/discord)，并附上 413 错误的响应头。
+- 在 [GitHub issues](https://github.com/coollabsio/coolify/issues) 中搜索类似问题。
