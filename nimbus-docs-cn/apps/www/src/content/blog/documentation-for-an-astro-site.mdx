@@ -1,37 +1,37 @@
 ---
-title: "A documentation framework for an Astro site: search, versions and an OpenAPI reference"
-description: Add a documentation framework to an Astro site with search, versioned docs and an OpenAPI reference, as a site of its own or under a path.
+title: "面向 Astro 站点的文档框架：搜索、版本与 OpenAPI 参考"
+description: 为 Astro 站点添上一个文档框架，带搜索、版本化文档和 OpenAPI 参考——既可以是独立站点，也可以挂在路径之下。
 date: 2026-11-13
 ---
 
-Nimbus is a documentation framework built on Astro, so an Astro team keeps its tools: components, content collections and the same build. It ships search, versioned docs and an OpenAPI reference, and runs either as a docs site of its own or under a path of your existing domain.
+Nimbus 是一个构建在 Astro 之上的文档框架，因此 Astro 团队能保留自己的工具：组件、内容集合和同一套构建。它自带搜索、版本化文档和 OpenAPI 参考，既可以作为独立的文档站点运行，也可以挂在你既有域名的某个路径之下。
 
-## Two ways to add it
+## 两种接入方式
 
-**A docs site of its own**, such as `docs.example.com`. Scaffold a Nimbus site in its own folder or repository. It's an Astro project, so your team already knows how it builds and deploys.
+**独立的文档站点**，比如 `docs.example.com`。在一个专属的文件夹或仓库里脚手架生成 Nimbus 站点。它就是一个 Astro 项目，你的团队本来就懂它如何构建、如何部署。
 
-**Under a path of your site**, such as `example.com/docs/`. Set Astro's `base` to `/docs`, and every page, Markdown version and `llms.txt` moves under it ([Serve under a path](/deploy/base-path)).
+**挂在你站点的某个路径之下**，比如 `example.com/docs/`。把 Astro 的 `base` 设为 `/docs`，每个页面、每个 Markdown 版本和 `llms.txt` 都随之移到路径之下（[在路径之下服务](/deploy/base-path)）。
 
-Pick the first when the docs have their own release rhythm, the second when they should share your domain.
+文档有自己的发布节奏，选第一种；文档应当与你的域名同处一地，选第二种。
 
-## Search
+## 搜索
 
-Search is on by default. After every build, Nimbus indexes the pages into a static index served beside them, so it works on any host with no backend ([Search](/navigation/search)).
+搜索默认开启。每次构建之后，Nimbus 会把页面索引进一个静态索引，与页面一同提供，因此在任何托管商上都能工作，无需后端（[搜索](/navigation/search)）。
 
-## Versions
+## 版本
 
-Each docs version is its own content collection under its own path: the current docs stay at `/`, and an older version lives at `/v1/`. The `new-version` recipe copies the content, registers the collection and adds a version picker ([Versioned documentation](/navigation/versioning)).
+每个文档版本都是独立路径下的独立内容集合：当前文档留在 `/`，旧版本则住在 `/v1/`。`new-version` 配方会复制内容、注册集合并加上版本切换器（[版本化文档](/navigation/versioning)）。
 
-## An OpenAPI reference
+## OpenAPI 参考
 
-Point Nimbus at an OpenAPI 3.x document and it builds one page per operation, tag and webhook, with code samples and an optional Try it panel ([API reference from OpenAPI](/api-reference)).
+把 Nimbus 指向一份 OpenAPI 3.x 文档，它就会为每个操作、标签和 webhook 各建一页，附代码示例和可选的 Try it 面板（[来自 OpenAPI 的 API 参考](/api-reference)）。
 
-## It stays yours
+## 它始终归你
 
-The layouts and components are copied into your repo, so you style them like the rest of your Astro code. The framework stays a dependency, and `nimbus-docs migrate` tells you what each upgrade needs ([Upgrade a Nimbus site](/publish/upgrading)).
+布局和组件会被复制进你的仓库，你可以像修饰其他 Astro 代码一样修饰它们。框架始终只是一个依赖，`nimbus-docs migrate` 会告诉你每次升级需要做什么（[升级 Nimbus 站点](/publish/upgrading)）。
 
-## Try it
+## 上手试试
 
-Scaffold a site, then open it with `npm run dev`:
+先脚手架生成一个站点，再用 `npm run dev` 打开它：
 
 <PackageManagers type="create" pkg="@cloudflare/nimbus-docs@latest" args="my-docs" />

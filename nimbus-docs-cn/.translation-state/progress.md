@@ -41,8 +41,8 @@ A 类 removed 19 篇：docs 根 7 页（get-started/index/installation/philosoph
 | 1 改·核心文档 | docs 17 篇（旧译文复用，4 篇大改重译） | 17 | ✅ 0ecf8c7b |
 | 2 改·组件 | components 29 篇（多为新增段增量翻译） | 29 | ✅ 0e8125fa |
 | 3 增·新一级分区 | reference 6 + api-reference 13（含 openapi 7）+ content-sources 3 + publish 6 + deploy 4 | 32 | ✅ 8c102442 |
-| 4 增·docs 其余分区 | style-guide 10 + ai 6 + styling 6 + docs 根 5（quickstart/why-nimbus/migrate/glossary/community-recipes）+ writing 2 + navigation 2 + partials 1 | 32 | ⬜（上一轮 429 中断未提交，本轮重做） |
-| 5 增·blog+组件 + 终检 | blog 4 + components 4 + 残留扫描 + CJK 粗体闭合 + 带 base 构建演练 + progress 收官 → STATUS=done | 8 | ⬜ |
+| 4 增·docs 其余分区 | style-guide 10 + ai 6 + styling 6 + docs 根 5（quickstart/why-nimbus/migrate/glossary/community-recipes）+ writing 2 + navigation 2 + partials 1 | 32 | ✅ ee4a9729 |
+| 5 增·blog+组件 + 终检 | blog 4 + components 4 + 残留扫描 + CJK 粗体闭合 + 带 base 构建演练 + progress 收官 → STATUS=done | 8 | ✅（sha 见批次 5 实录） |
 
 ## 批次 0 实录（2026-12-16）
 
@@ -108,3 +108,21 @@ A 类 removed 19 篇：docs 根 7 页（get-started/index/installation/philosoph
 - **部署适配（重要发现，回帖已披露）**：新快照上游把 docs/components 集合改为按请求渲染（output:server + rendering.collections request）——静态 Pages 会失去全部文档页。按框架文档化路径适配：rendering 翻回 `"build"`（框架默认，AGENTS.md 审计项「output 匹配部署目标」同口径）+ `nimbus-docs check --fix` 给 5 个路由文件补 prerender/getStaticPaths（与首轮静态部署同构）。同时发现批 0 原样推进把首轮的 DOCS_SITE/DOCS_BASE env 适配覆盖掉了 → 按 92ff3eab 旧配置移植：env site/base、locale zh-CN、中文站描述、sidebar 组标签汉化（组件/社区配方/术语表/更新日志）
 - 带 base 构建演练全绿：200 页静态 HTML（与批次 0 基线数一致）、canonical/资源/内链全前缀、html lang=zh-CN、**118/118 内容页 CJK 全覆盖**（changelog 为 Q2 豁免的英文 release notes）、粗体 dist 扫描 0、pagefind 落位
 - 锚点表 32 份落盘 .anchor-maps/sync-batch4/
+
+## 批次 5 实录（2026-12-17）
+
+- 8 篇全译（blog 4 / components 4，两个子代理）；frontmatter 键结构与代码围栏 4+4 零漂移，import 块批量核对零漂移
+- 组件页节名对齐批次 2 成品（安装/预览/示例/API 参考）；组件 title 保留英文（CopyPrompt/ImageZoom/Switch）
+- image-zoom 屏幕阅读器可访问名保留英文原名（组件源码硬编码 `Enlarge image: ${alt}`，译文如实引用）；switch 的 Base 尺寸示例标签示意译「中号」（枚举值 `base` 保留）
+- 渲染策略页漏网侧边栏标签补译（渲染策略）；agent-skills 的 "Agent Skills" 为 agentskills.io 规范名保留
+- 锚点表 8 份落盘 .anchor-maps/sync-batch5/；全站锚点扫描 rewrite=0（仅剩 cli.mdx/pages-and-routing 两处自洽英文锚点，已核实目标标题在位）
+- 残留扫描：仅 import 行与两行全中文 prose（扫描器 ASCII 占比误报，肉眼核过）
+- 终检构建全绿：200 页静态 HTML、粗体 dist 扫描 0、canonical/内链/资源全前缀、html lang=zh-CN、118/118 内容页 CJK 全覆盖（changelog 为 Q2 豁免的英文 release notes）、pagefind 落位
+
+## 收官（2026-12-17）
+
+- A 类 137 页全部处理完毕：46 改（批次 1-2）+ 72 增（批次 3-5）+ 19 删（批次 0，引用清理完毕）
+- B 类 101 篇 md 原样落盘不译、非 md 1371 个原样推进（批次 0）；唯二改动 = 部署适配（astro.config.ts rendering/站点元信息 + 5 个路由文件 prerender，批次 4 回帖已披露）
+- 终检口径：锚点全量校验（dict 432 条、dist id 逐条验证）、CJK 粗体闭合（源级 + dist 级双扫描）、残留扫描、带 base 构建演练——全部通过
+- 基线推进（sites.json upstreamSha/manifest/updatedAt）由 workflow 收尾步自动完成，本次同步不在分支内改动 sites.json
+- 同步完成，STATUS=done

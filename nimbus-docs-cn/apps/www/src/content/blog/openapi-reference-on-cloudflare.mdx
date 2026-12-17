@@ -1,58 +1,58 @@
 ---
-title: An OpenAPI reference with code samples and Try it, deployed on Cloudflare
-description: Turn an OpenAPI spec into an API reference with code samples and a Try it panel, beside your docs, and deploy it on Cloudflare.
+title: 带代码示例与 Try it 的 OpenAPI 参考，部署在 Cloudflare 上
+description: 把 OpenAPI 规范变成带代码示例和 Try it 面板的 API 参考，与你的文档并排，再部署到 Cloudflare。
 date: 2026-11-13
 ---
 
-Nimbus reads your OpenAPI 3.x document and turns it into one page per operation, tag and webhook, with cURL, TypeScript and Python samples and an optional Try it panel. The scaffolder can set it up beside your docs and deploy the whole site to Cloudflare.
+Nimbus 读取你的 OpenAPI 3.x 文档，把它变成每个操作、标签和 webhook 一页，附 cURL、TypeScript 和 Python 示例，以及可选的 Try it 面板。脚手架可以把它配置在文档旁边，并把整个站点部署到 Cloudflare。
 
-## Start from your spec
+## 从你的规范开始
 
-Point the scaffolder at your spec. `--api` puts the reference beside the docs, at `/api`, and `--adapter cloudflare` makes it a server site on Cloudflare, which Try it's proxy needs:
+把脚手架指向你的规范。`--api` 让参考文档与文档并排，落在 `/api`；`--adapter cloudflare` 让它成为 Cloudflare 上的服务器站点——Try it 的代理正需要这个：
 
 ```sh
 npm create @cloudflare/nimbus-docs@latest -- my-docs --adapter cloudflare --api ./openapi.yaml
 ```
 
-Leave the path out for a sample spec, or use `--template api` to make the reference the whole site.
+省略路径即用一份示例规范；或者用 `--template api` 让参考文档成为整个站点。
 
-The spec stays the source of truth. You don't write a page per operation; Nimbus builds them, with navigation, search entries, Markdown versions and `llms.txt` lines ([Set up an OpenAPI reference](/api-reference/openapi/setup)).
+规范始终是单一事实来源。你不必为每个操作手写页面；Nimbus 会构建它们，带上导航、搜索条目、Markdown 版本和 `llms.txt` 条目（[搭建 OpenAPI 参考](/api-reference/openapi/setup)）。
 
-## What each operation page has
+## 每个操作页里有什么
 
-- **The request**, with its parameters, body and authorization, and every response with its fields.
-- **Code samples** in cURL, TypeScript and Python, built from the spec's examples and schemas ([Code samples](/api-reference/openapi/code-samples)).
-- **A Markdown version**, so an agent can read the operation without the page around it.
+- **请求**：带参数、请求体与认证，以及每个响应及其字段。
+- **代码示例**：cURL、TypeScript 和 Python 三种，由规范中的示例与 schema 生成（[代码示例](/api-reference/openapi/code-samples)）。
+- **Markdown 版本**：让智能体不必连同页面外壳，就能读到这个操作。
 
-## Add Try it
+## 加上 Try it
 
-Try it adds a button to each operation that opens the request as the sample sends it. The reader adds a key, sends it, and sees the status, timing, headers and body.
+Try it 给每个操作加一个按钮，打开按示例发送方式构建的请求。读者填入自己的密钥，发送，然后看到状态、耗时、头部与响应体。
 
-Ask your coding agent to run the recipe:
+让编码智能体运行这个配方：
 
 ```sh
 npx @cloudflare/nimbus-docs add try-it
 ```
 
-It asks, for each API, whether the API answers browser requests from your docs. If it doesn't, requests go through a proxy route on your site. The proxy runs only on a server site; a static site sends every request from the browser ([Try it](/api-reference/try-it)).
+它会逐个询问每个 API：该 API 是否响应来自你文档的浏览器请求。若不响应，请求就经由你站点上的一条代理路由转发。代理只在服务器站点上运行；静态站点则让每个请求都从浏览器发出（[试一试（Try it）](/api-reference/try-it)）。
 
-## Versions
+## 版本
 
-An API with several versions gets a version picker, with each version's pages at its own URL ([API versions](/api-reference/versions)).
+多版本的 API 会得到一个版本切换器，每个版本的页面都在各自的 URL 上（[API 版本](/api-reference/versions)）。
 
-## Deploy on Cloudflare
+## 部署到 Cloudflare
 
-The scaffolder sets the site up for Cloudflare. You need a Cloudflare account; then, from the project:
+脚手架会为 Cloudflare 配置好站点。你需要一个 Cloudflare 账号；然后，在项目里：
 
-1. Set `site` in the Nimbus config in `astro.config.ts` to the address readers will use.
-2. Run `npm run deploy`. It checks and builds the site first, and the first run opens a browser to sign in to Cloudflare.
+1. 把 `astro.config.ts` 中 Nimbus 配置里的 `site` 设为读者将使用的地址。
+2. 运行 `npm run deploy`。它会先检查并构建站点；首次运行会打开浏览器登录 Cloudflare。
 
-Wrangler prints the site's address when it finishes. Netlify, Vercel and Node work as well ([Deploy to Cloudflare](/deploy/cloudflare)).
+Wrangler 会在结束时打印站点地址。Netlify、Vercel 和 Node 也都可用（[部署到 Cloudflare](/deploy/cloudflare)）。
 
-To see a finished reference, open the [weather demo](https://demo.nimbus-docs.com/api/): a 105-endpoint API in three versions, rendered on request on Cloudflare Workers, with Try it.
+想看一个成品参考，打开[天气示例](https://demo.nimbus-docs.com/api/)：一个三版本的 105 端点 API，在 Cloudflare Workers 上按请求渲染，带 Try it。
 
-## Try it
+## 上手试试
 
-Scaffold a server site with the sample API, then run it with `npm run dev`:
+先用示例 API 脚手架生成一个服务器站点，再用 `npm run dev` 运行它：
 
 <PackageManagers type="create" pkg="@cloudflare/nimbus-docs@latest" args="my-docs --adapter cloudflare --api" />
