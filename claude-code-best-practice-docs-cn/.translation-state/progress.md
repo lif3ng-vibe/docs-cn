@@ -39,7 +39,7 @@
 | S6 | 机械收录 74 篇：changelog 12 + videos 8 + presentation 1（英文原文+未译条）、附录 53（围栏原样收录）+ 相对链按源深度归一化 | 74 | ✅ | （见 git log） |
 | S7 | best-practice 8 篇全译（settings 172KB 分 7 轮、commands 41KB;settings 6 处 CJK 粗体闭合主线程回修） | 8 | ✅ | 0a8e312a + 本次 |
 | S8 | tutorial 5 + tips 9 全译(3 处 CJK 粗体闭合/linux 代码块注释主线程回修) | 14 | ✅ | （见 git log） |
-| S9 | implementation 6 + 工作流 8 + CLAUDE.md 全译 | 15 | ⬜ | - |
+| S9 | implementation 6 + 工作流 8 + CLAUDE.md 全译(1 处粗体闭合回修) | 15 | ✅ | （见 git log） |
 | S10 | reports 12 全译 | 12 | ⬜ | - |
 | S11 | 终检：残留扫描 + CJK 粗体闭合扫描 + 术语 grep 统一 + 锚点核对回修 + README 站内说明 | - | ⬜ | - |
 | S12 | 阶段 B 带 base 演练 + 阶段 C 五处同步（sites.json/gen-index/deploy-pages.yml/README×3）+ merge master + STATUS=done | - | ⬜ | - |

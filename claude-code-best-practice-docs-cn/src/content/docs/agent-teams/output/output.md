@@ -1,5 +1,12 @@
 ---
-title: "智能体团队输出示例"
-description: 建站占位页（S5 骨架），内容随批次落地。
+title: 智能体团队输出示例
+description: time-svg-creator 技能生成的迪拜时间卡片输出——时间、时区、日期与 SVG 文件路径。
 ---
-> 本页为建站占位页，正文按翻译批次落地。上游原文见仓库对应目录（快照 cee187ab）。
+
+- **时间**：17:24:20
+- **时区**：GST (UTC+4)
+- **日期**：2026-03-12
+- **完整时间**：2026-03-12 17:24:20 +0400
+- **SVG**：`agent-teams/output/dubai-time.svg`
+
+由 time-svg-creator 技能生成。
