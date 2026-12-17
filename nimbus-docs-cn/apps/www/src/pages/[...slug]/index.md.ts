@@ -1,3 +1,4 @@
 import { markdownRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
 
-export const { GET } = markdownRoute();
+export const prerender = true;
+export const { GET, getStaticPaths } = markdownRoute();

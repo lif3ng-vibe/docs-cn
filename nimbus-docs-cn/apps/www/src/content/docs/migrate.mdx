@@ -1,41 +1,41 @@
 ---
-title: Migrate to Nimbus
-description: "Move an existing docs site to Nimbus with every URL kept: pages, frontmatter, navigation, components, reusable snippets, an OpenAPI reference and redirects, with a coding agent or by hand."
+title: 迁移到 Nimbus
+description: "把既有的文档站点迁移到 Nimbus，保留每一个 URL：页面、frontmatter、导航、组件、可复用片段、OpenAPI 参考与重定向，可交给编码智能体，也可手工完成。"
 audience: human
 sidebar:
   order: 0.25
-  label: Migrate to Nimbus
+  label: 迁移到 Nimbus
 ---
 
-If you already have a docs site, most of it moves as it is: Markdown is Markdown, and the rest is a mapping. Every page keeps its URL. A coding agent can do the whole migration with one recipe; by hand it is seven steps.
+如果你已经有一个文档站点，其中大部分内容可以原样搬过来：Markdown 还是 Markdown，其余的只是一次映射。每个页面都保留它的 URL。编码智能体可以凭一份配方完成整个迁移；手工做则是七步。
 
-## What moves
+## 移动什么
 
-| From the old site | In Nimbus |
+| 旧站点上的东西 | 在 Nimbus 中 |
 |---|---|
-| Pages, as Markdown or MDX | `src/content/docs/`, at the paths that keep their URLs |
-| A navigation file, or a sidebar list in the old config | `sidebar.items` in `astro.config.ts`, same groups and order ([Sidebar](/navigation/sidebar)) |
-| Navigation from folders, with an order in frontmatter | Folders and `sidebar.order`, as before |
-| Navigation labels, hidden pages, badges | `sidebar.label`, `sidebar.hidden`, `sidebar.badge` ([Frontmatter](/reference/frontmatter)) |
-| Callouts, tabs, steps, cards, accordions, code groups, framed images, file trees | The starter's `Aside`, `Tabs`, `Steps` and `Card`, plus registry components ([Registry](/registry)) |
-| Reusable snippets | Partials, included with `<Render>` ([Reusable snippets](/writing/reusable-snippets)) |
-| API pages generated from an OpenAPI file | The [API reference](/api-reference), from the same file |
-| Old URLs that changed | `redirects` in `astro.config.ts` ([Redirects](/navigation/redirects)) |
-| Images and files | `public/`, same paths |
-| Custom CSS and theme colors | Not translated. The theme is yours to edit in `src/styles/globals.css` ([Theme and tokens](/styling/theme-and-tokens)) |
+| 页面，Markdown 或 MDX | `src/content/docs/`，放在能保住其 URL 的路径上 |
+| 导航文件，或旧配置里的侧边栏清单 | `astro.config.ts` 中的 `sidebar.items`，分组与顺序不变（[侧边栏](/navigation/sidebar)） |
+| 由文件夹构成的导航，顺序写在 frontmatter 里 | 照旧使用文件夹与 `sidebar.order` |
+| 导航标签、隐藏页面、徽章 | `sidebar.label`、`sidebar.hidden`、`sidebar.badge`（[Frontmatter](/reference/frontmatter)） |
+| 提示块、标签页、步骤、卡片、折叠面板、代码组、带框图片、文件树 | 起步模板的 `Aside`、`Tabs`、`Steps` 与 `Card`，外加注册表组件（[注册表](/registry)） |
+| 可复用片段 | 局部片段（partial），用 `<Render>` 引入（[可复用片段](/writing/reusable-snippets)） |
+| 由 OpenAPI 文件生成的 API 页面 | [API 参考](/api-reference)，读取同一份文件 |
+| 变动过的旧 URL | `astro.config.ts` 中的 `redirects`（[重定向](/navigation/redirects)） |
+| 图片与文件 | `public/`，路径不变 |
+| 自定义 CSS 与主题颜色 | 不迁移。主题在 `src/styles/globals.css` 中由你编辑（[主题与设计令牌](/styling/theme-and-tokens)） |
 
-Pages in other languages stay out for now; the agent's report lists them.
+其他语言的页面暂且放着不管；智能体的报告会列出它们。
 
-## What Nimbus does differently
+## Nimbus 的不同之处
 
-- **Components are yours.** The scaffolder copies them into your repo; there is no theme to configure or fork ([Ownership](/styling/how-customization-works)).
-- **Every page has a Markdown twin and a line in `llms.txt`.** Agents read your site without a plugin ([Markdown and llms.txt](/ai/publish-markdown)).
-- **Search is built in.** There is no search provider or key to carry over ([Search](/navigation/search)).
-- **Frontmatter is validated.** An unknown key fails the build instead of being ignored, so the migration surfaces every field it dropped.
+- **组件归你所有**。脚手架把它们复制进你的仓库；没有需要配置或 fork 的主题（[文件归属](/styling/how-customization-works)）。
+- **每个页面都有 Markdown 孪生版，并在 `llms.txt` 里占一行**。智能体无需插件即可读取你的站点（[Markdown 与 llms.txt](/ai/publish-markdown)）。
+- **搜索内建**。没有需要迁移的搜索服务或密钥（[搜索](/navigation/search)）。
+- **Frontmatter 受校验**。未知键会让构建失败而不是被忽略，因此迁移过程中每一处被丢弃的字段都会浮出水面。
 
-## With a coding agent
+## 用编码智能体迁移
 
-Scaffold a Nimbus site beside the old one, then hand your agent the recipe. It reads the old site as data, writes only into the new one, and ends with a report of everything it could not carry over.
+在旧站点旁边脚手架生成一个 Nimbus 站点，然后把配方交给你的智能体。它把旧站点当作数据来读，只写入新站点，最后报告所有没能搬过来的东西。
 
 <PackageManagers type="create" pkg="@cloudflare/nimbus-docs@latest" args="my-docs --yes --content empty" />
 
@@ -45,48 +45,48 @@ cd my-docs
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add migrate" />
 
-`add` prints the recipe for the agent it detects, or pipe it yourself with `--print`. The recipe is also at [registry/features/migrate.md](https://nimbus-docs.com/registry/features/migrate.md), for an agent that can read a URL.
+`add` 会把配方打印给它检测到的智能体，也可以用 `--print` 自行经管道传递。配方同样放在 [registry/features/migrate.md](https://nimbus-docs.com/registry/features/migrate.md)，供能读 URL 的智能体使用。
 
-The recipe never runs the old site's scripts and copies no secrets. It carries only same-origin redirects, safe URLs and known asset types, and lists raw HTML, embeds and code instead of copying them.
+配方从不运行旧站点的脚本，也不复制任何机密。它只携带同源重定向、安全 URL 与已知资产类型；遇到原始 HTML、嵌入与代码则只列出而不复制。
 
-## By hand
+## 手工迁移
 
 <Steps>
-  <Step title="Scaffold a site">
+  <Step title="脚手架生成站点">
     <PackageManagers type="create" pkg="@cloudflare/nimbus-docs@latest" args="my-docs --yes --content empty" />
 
     ```sh
     cd my-docs
     ```
   </Step>
-  <Step title="Copy the pages">
-    Copy your Markdown and MDX files into `src/content/docs/` at the paths that give them their old URLs: `guides/install.mdx` serves `/guides/install/`.
+  <Step title="复制页面">
+    把你的 Markdown 与 MDX 文件复制进 `src/content/docs/`，放在能拿到旧 URL 的路径上：`guides/install.mdx` 服务于 `/guides/install/`。
   </Step>
-  <Step title="Rewrite frontmatter">
-    Every page needs a `title`. Map navigation fields to `sidebar.order`, `sidebar.label` and `sidebar.hidden`, drafts to `draft: true`, and remove keys Nimbus doesn't know ([Frontmatter](/reference/frontmatter)). The build tells you which.
+  <Step title="改写 frontmatter">
+    每个页面都需要 `title`。把导航字段映射为 `sidebar.order`、`sidebar.label` 与 `sidebar.hidden`，草稿映射为 `draft: true`，并移除 Nimbus 不认识的键（[Frontmatter](/reference/frontmatter)）。构建会告诉你哪些要处理。
   </Step>
-  <Step title="Rebuild the navigation">
-    If your old site listed its navigation in a file, write the same groups as `sidebar.items`, pages by slug ([Arrange the sidebar by hand](/navigation/sidebar#arrange-the-sidebar-by-hand)). If it followed your folders, there is nothing to do.
+  <Step title="重建导航">
+    如果旧站点把导航写在一个文件里，把同样的分组写成 `sidebar.items`，页面按 slug 填（[手工编排侧边栏](/navigation/sidebar#手工编排侧边栏)）。如果它跟随你的文件夹，则无需任何操作。
   </Step>
-  <Step title="Map components and snippets">
-    Callouts become `:::tip` directives or `<Aside>`; tabs, steps and cards become `<Tabs>`, `<Steps>` and `<Card>` ([Markdown and MDX](/writing/markdown-and-mdx)). Install anything else you use from the registry with `nimbus-docs add`. Move snippets to `src/content/partials/` and include them with `<Render>`.
+  <Step title="映射组件与片段">
+    提示块变成 `:::tip` 指令或 `<Aside>`；标签页、步骤与卡片变成 `<Tabs>`、`<Steps>` 与 `<Card>`（[Markdown 与 MDX](/writing/markdown-and-mdx)）。用到的其他组件用 `nimbus-docs add` 从注册表安装。把片段移到 `src/content/partials/`，用 `<Render>` 引入。
   </Step>
-  <Step title="Carry the API reference and redirects">
-    Point the [API reference](/api-reference) at your OpenAPI file. Add every old path that changed to `redirects` in `astro.config.ts` ([Redirects](/navigation/redirects)).
+  <Step title="迁移 API 参考与重定向">
+    让 [API 参考](/api-reference)指向你的 OpenAPI 文件。把每条变动过的旧路径加进 `astro.config.ts` 的 `redirects`（[重定向](/navigation/redirects)）。
   </Step>
-  <Step title="Check, build, check again">
+  <Step title="检查、构建、再检查">
     <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="check" />
 
     <PackageManagers pkg="build" type="run" />
 
     <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="check" />
 
-    The first `check` reports frontmatter and content errors; the second, with the build's route list on disk, reports broken internal links.
+    第一次 `check` 报告 frontmatter 与内容错误；第二次有了构建写在磁盘上的路由清单，报告死链。
   </Step>
 </Steps>
 
-## Next steps
+## 后续步骤
 
-- [Project structure](/project-structure): what the scaffolder wrote and what each file does.
-- [Branding](/styling/branding): logo, colours and fonts.
-- [Deployment](/deploy): put the site online.
+- [项目结构](/project-structure)：脚手架写了什么，每个文件做什么。
+- [品牌定制](/styling/branding)：logo、配色与字体。
+- [部署](/deploy)：把站点放到线上。

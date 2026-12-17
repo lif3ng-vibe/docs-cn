@@ -1,6 +1,6 @@
 ---
-title: Why Nimbus
-description: Some of the opinions behind Nimbus, what we believe documentation should look like in a world where humans and agents are both creators and consumers.
+title: 为什么是 Nimbus
+description: Nimbus 背后的一部分立场——在人类与智能体同为创作者与读者的世界里，我们相信文档应有的样子。
 audience: human
 sidebar:
   order: 0.2
@@ -8,35 +8,35 @@ sidebar:
 import { FileTree } from "@/components/ui/file-tree";
 import { PrimitivesDiagram } from "@/components/react/diagram-showcase/PrimitivesDiagram";
 
-Nimbus is a documentation framework for Astro: docs for humans and agents, in your repo. These are the opinions behind it.
+Nimbus 是一个面向 Astro 的文档框架：同时服务于人类与智能体的文档，就放在你的仓库里。以下是它背后的立场。
 
-## You own all your code
+## 你拥有全部代码
 
-Layouts, components, content, styles — every visible piece of your site lives in your repo. The scaffolder writes them once and steps back. From there, the project is yours: edit any file, restructure any directory, change any default. No upstream API to wait on, no opinionated theme to fork around.
+布局、组件、内容、样式——站点的每一处可见部分都放在你的仓库里。脚手架把它们写好一次，然后退后。从那一刻起，项目就是你的：改任何文件、重组任何目录、改掉任何默认值。没有要等的上游 API，也没有需要绕来绕去 fork 的 opinionated 主题。
 
-Coding agents work the same way you do. When nothing important hides behind an import boundary, an agent can reason about the repo far better.
+编码智能体与你以同样的方式工作。当没有任何重要东西藏在 import 边界之后时，智能体对这个仓库的推理能力会好得多。
 
-[Project structure](/project-structure) maps every file.
+[项目结构](/project-structure)逐个说明了每个文件。
 
-## Interactive content, fully yours
+## 交互式内容完全归你
 
-Documentation worth reading often needs to *show* mechanism — how a request flows, how state nests, where a wire docks. Either you adopt a pre-styled component library and inherit its look, or you build the interactive bits from scratch. Nimbus splits the problem.
+值得读的文档常常需要*演示*机制——一次请求如何流转、状态如何嵌套、一条接线如何对接。要么你引入一套预制样式的组件库并继承它的外观，要么从零搭建这些交互部件。Nimbus 把问题一分为二。
 
-`nimbus-docs/react` ships a headless `<Diagram>` wrapper plus composable hooks — `usePhase`, `useMeasure`, `useTabIndicator`, `useDiagram`. The wrapper owns the things that are tedious to get right: off-screen pausing, reduced-motion respect, keyboard shortcuts, error boundaries, cross-island coordination. It renders nothing visible itself.
+`nimbus-docs/react` 提供一个无头（headless）的 `<Diagram>` 包装器外加一组可组合的 hook——`usePhase`、`useMeasure`、`useTabIndicator`、`useDiagram`。包装器负责那些很容易做错的事：离屏暂停、遵循减弱动态效果、键盘快捷键、错误边界、跨孤岛（island）协调。它自己不渲染任何可见内容。
 
 <PrimitivesDiagram client:visible />
 
-The smallest meaningful example, a two-step diagram with its code, is on [Diagrams and interactive content](/writing/interactive-content).
+最小的有意义的示例——一个两步图表及其代码——见[图表与交互式内容](/writing/interactive-content)。
 
-Action bars, tabs, and play/pause controls install on demand into `src/components/react/diagram/` — edit, restyle, or replace freely; the hooks keep working. Sites that never author an interactive card pay nothing.
+操作栏、标签页与播放/暂停控件按需安装到 `src/components/react/diagram/`——随意编辑、改样式或替换；hook 照常工作。从不写交互卡片的站点一分钱也不必付。
 
-## Human and agent first
+## 人与智能体优先
 
-Documentation is no longer read only by people, and as a result every Nimbus site ships several machine-readable formats alongside the HTML:
+文档的读者不再只有人，因此每个 Nimbus 站点都在 HTML 之外附带多种机器可读格式：
 
-- A Markdown version of every page at `/<slug>/index.md`
-- A site-level index at `/llms.txt`, naming every page
-- JSON-LD in every page's head, giving search and agent tools enough structured data to recognise what they're looking at
+- 每个页面在 `/<slug>/index.md` 有一个 Markdown 版本
+- 站点级索引位于 `/llms.txt`，列出每一个页面
+- 每个页面的 head 里有 JSON-LD，为搜索与智能体工具提供足够的结构化数据，让它们认得出自己看到的是什么
 
 ```text
 # Nimbus
@@ -49,31 +49,31 @@ A way to build documentation sites on top of Astro.
 - [CLI](https://nimbus-docs.com/cli/index.md)
 ```
 
-These formats are defaults, not add-ons. The cost of being a dead end on the agent web is real, and it grows.
+这些格式是默认配置，不是附加项。在智能体网络上沦为死路一份文档，代价是真实存在的，而且还在增长。
 
-## Agentic authoring
+## 智能体化的创作
 
-You add components and features with `nimbus-docs add`:
+你用 `nimbus-docs add` 添加组件与特性：
 
-- **Components and utilities** are copied into your repo as files, with their dependencies.
-- **Features** are recipes: Markdown your coding agent reads, adapts to your project, and applies.
+- **组件与工具函数**会连同依赖一起以文件形式复制进你的仓库。
+- **特性**则是配方：一段由你的编码智能体读取、按项目调整并落地执行的 Markdown。
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add 404-page" />
 
-The split between the two modes is the one question that matters: which kind of change actually wants a coding agent in the loop, and which is better as a file copy.
+两种模式的分界就是那个唯一重要的问题：哪类改动真的需要编码智能体参与，哪类更适合直接复制文件。
 
-## Authoring quality is first-class
+## 创作质量是一等公民
 
-A docs site whose content drifts in quality undermines its own product. Nimbus treats authoring quality the way a code linter treats source — a layered set of validators, each catching a different class of mistake.
+内容质量漂移的文档站点会拖垮自己的产品。Nimbus 像代码 linter 对待源码那样对待创作质量——一组分层校验器，各自捕捉一类错误。
 
-Pre-build validators run automatically and gate the build only when the issue would actually break the site:
+构建前校验器自动运行，只有当问题真的会弄坏站点时才拦下构建：
 
-- **Config validation** — `defineConfig` is checked for shape and required fields; errors echo the offending value back to you
-- **Frontmatter schema validation** — Zod-typed schemas catch missing or malformed fields per collection, with editor-friendly error messages
-- **MDX component validation** — a pre-build content pass catches lowercase usages, unregistered components, and missing imports
-- **Registry validation** — `src/components.ts` is parsed and checked against actual MDX usage at build time
+- **配置校验**——检查 `defineConfig` 的结构与必填字段；错误会把出问题的值回显给你
+- **Frontmatter schema 校验**——Zod 类型化的 schema 按集合捕捉缺失或畸形的字段，错误信息对编辑器友好
+- **MDX 组件校验**——构建前的一次内容扫描捕捉小写用法、未注册组件与缺失导入
+- **注册表校验**——构建期解析 `src/components.ts` 并对照实际的 MDX 用法检查
 
-The lint engine adds an on-demand authoring-quality layer. Rules have stable identifiers like `nimbus/single-h1` and `nimbus/bare-url`, configured in `astro.config.ts` alongside the rest of your Nimbus integration. Run `nimbus-docs lint` for human output, `--format json` for diagnostics an agent can read, `--fix` to apply auto-fixes. The build is never gated by lint findings — drafts still render, warnings stay loud but unblocking.
+lint 引擎在此之上加了一层按需启用的创作质量层。规则带稳定标识符，如 `nimbus/single-h1` 与 `nimbus/bare-url`，在 `astro.config.ts` 里与 Nimbus 集成的其他选项一起配置。`nimbus-docs lint` 输出人类可读的结果，`--format json` 输出智能体可读的诊断，`--fix` 应用自动修复。构建永远不会被 lint 发现拦下——草稿照常渲染，警告保持醒目但不阻塞。
 
 ```ts title="astro.config.ts" {6-9}
 import { defineConfig } from "astro/config";
@@ -90,26 +90,26 @@ export default defineConfig({
 });
 ```
 
-## Readable is the floor
+## 可读只是底线
 
-Every Nimbus site already ships the formats agents read — a Markdown version of each page, an `llms.txt` index, and structured data in the head. A year ago that set a docs tool apart; today it's table stakes. The interesting line sits further out.
+每个 Nimbus 站点本就附带智能体读取的那些格式——每页一个 Markdown 版本、一份 `llms.txt` 索引、head 里的结构化数据。一年前这还能把一个文档工具区分开；今天这只是入场券。有趣的那条线在更远处。
 
-*Everyone made docs readable by agents. Nimbus makes docs writable, maintainable, and operable by them — end to end, on a codebase you fully own.*
+*大家都让文档能被智能体读。Nimbus 让文档能被智能体写、被智能体维护、被智能体运营——端到端，而且是在你完全拥有的代码库上。*
 
-This depends on the first principle on this page. When every file lives in your repo, an agent can change your docs safely, not just read them, because it sees everything it's touching. An agent can scrape a vendor's themed runtime, but it can't rewrite one.
+这依赖本页的第一条原则。当每个文件都在你的仓库里时，智能体可以安全地修改你的文档，而不只是读它们，因为它看得见自己碰到的每一处。智能体可以抓取某个厂商的主题化运行时，但它重写不了它。
 
-That's why features arrive as recipes. When `nimbus-docs add` runs inside a coding agent, it hands over a recipe: check whether the feature is already there, discover the project, confirm a plan, apply it, and *verify the build still passes*. Your agent owns the install from start to finish.
+这就是特性以配方形式到来的原因。当 `nimbus-docs add` 在编码智能体里运行时，它交出一份配方：检查特性是否已存在、了解这个项目、确认计划、落地执行，然后*验证构建仍然通过*。你的智能体从头到尾掌控这次安装。
 
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add new-version" comment="inside a coding agent, the recipe pipes straight in" />
-<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add new-version --print | claude" comment="from a human shell, hand it to the agent of your choice" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add new-version" comment="在编码智能体内，配方直接经管道送入" />
+<PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add new-version --print | claude" comment="在人类 shell 里，把它交给任何你选的智能体" />
 
-## Provenance is a primitive
+## 内容溯源是内建原语
 
-The moment agents start drafting pages, the question stops being *can a machine read this* and becomes *who wrote this, and has a human checked it.* Because you own the content collections, the answer lives in the schema you control — provenance is a few `schemaFields` away, not a convention bolted on top.
+当智能体开始起草页面，问题就不再是*机器能不能读懂*，而变成*这是谁写的、有没有人复核过*。内容集合归你所有，所以答案就写在你掌控的 schema 里——内容溯源（provenance）离你只有几个 `schemaFields` 的距离，而不是事后钉上去的约定。
 
-The starter ships one such field. Pages are assumed to be for agents too, so `audience: "human"` marks a page written first for people.
+起步模板自带一个这样的字段。页面默认同样写给智能体，因此 `audience: "human"` 标记一个先写给人类的页面。
 
-You add more fields the same way. This site adds `aiGenerated` for pages an agent drafted and no one has reviewed, and shows an "awaiting review" label until someone signs off:
+更多字段以同样的方式添加。本站为智能体起草且尚无人复核的页面加了 `aiGenerated`，并在有人签字前显示「等待复核」标签：
 
 ```ts title="src/content.config.ts"
 import { z } from "astro/zod";
@@ -122,7 +122,7 @@ docsCollection({
 })
 ```
 
-With the field registered, the origin and review state of every page travel with the page itself:
+字段注册之后，每个页面的来源与复核状态就随页面本身一起流转：
 
 ```yaml title="src/content/docs/new-endpoint.mdx"
 ---
@@ -131,7 +131,7 @@ aiGenerated: true   # drafted by an agent — shows "awaiting review" until a hu
 ---
 ```
 
-Provenance only pays off if drift gets caught. The lint engine emits versioned JSON carrying character-precise fixes that `--fix` applies in place, and the scaffolded `AGENT.md` ships an audit recipe with a fixed diagnostic format — so an agent can sweep the whole site and report back in a shape another tool can parse:
+只有漂移能被抓住，溯源才有意义。lint 引擎输出带版本号的 JSON，携带字符级精确的修复内容，由 `--fix` 原地应用；脚手架生成的 `AGENT.md` 还附带一个使用固定诊断格式的审计配方——智能体因此可以扫遍整个站点，并以其他工具能解析的形状汇报：
 
 ```text
 - [error] src/content/docs/cli.mdx:42 — broken internal link "/instal" — did you mean "/quickstart"?
@@ -139,19 +139,19 @@ Provenance only pays off if drift gets caught. The lint engine emits versioned J
 Summary: 1 error, 1 warning.
 ```
 
-The docs become something an agent can keep correct over time — maintained and operable, not just published — on a repo that's yours, not a vendor's.
+文档由此成为智能体能长期保持正确的东西——被维护、被运营，而不只是被发布——而且是在你的仓库上，不是某个厂商的。
 
-## The tree is the truth
+## 目录树即事实
 
-There's no second config to keep in step with your content. The folders under `src/content/` are both the URLs and the sidebar: move a file and its entry moves, delete it and the entry goes. Frontmatter handles the details, such as order, badges and drafts.
+没有需要与内容保持同步的第二份配置。`src/content/` 下的文件夹既是 URL 也是侧边栏：移动一个文件，它的条目跟着移动；删除它，条目随之消失。细节交给 frontmatter，例如顺序、徽章与草稿。
 
-The result is a single source of truth for what pages exist. The site can't drift from its own contents, because its contents are the site.
+结果是：哪些页面存在，只有一个单一事实来源。站点不可能与自己的内容脱节，因为它的内容就是站点。
 
-## Versions are just collections
+## 版本不过是集合
 
-Most docs tools bolt versioning on as a special case — parallel filesystems, URL rewrites, custom routing. Nimbus does it with a primitive it already has: multi-collection content.
+多数文档工具把版本化当成特例硬加上去——并行的文件系统、URL 重写、自定义路由。Nimbus 用一个它本来就有的原语完成这件事：多集合内容。
 
-Each version is its own content collection, with the same schema. A `docs-v2/` collection is a v2 site; a `docs-v3/` collection is v3. Routes and sidebars pick up each version independently. The version picker is a thin layer on top.
+每个版本都是自己的内容集合，schema 相同。一个 `docs-v2/` 集合就是 v2 站点；一个 `docs-v3/` 集合就是 v3。路由与侧边栏各自独立地拾取每个版本。版本切换器只是叠在上面的一层薄壳。
 
 <FileTree>
 - src/content/
@@ -160,4 +160,4 @@ Each version is its own content collection, with the same schema. A `docs-v2/` c
   - docs-v3/
 </FileTree>
 
-The same primitive handles per-product splits (a `docs-api/` collection sits next to `docs-cli/`). When you need versions, you already have most of what you need; you didn't pay for it earlier.
+同一个原语也处理按产品的拆分（一个 `docs-api/` 集合与 `docs-cli/` 并排）。等你需要版本时，所需的大部分东西早已就位；你不必提前为此付费。

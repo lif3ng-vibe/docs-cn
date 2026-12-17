@@ -1,6 +1,6 @@
 ---
-title: Glossary
-description: The terms these docs use, in alphabetical order.
+title: 术语表
+description: 这些文档使用的术语，按字母顺序排列。
 aiGenerated: true
 next: false
 sidebar:
@@ -8,74 +8,74 @@ sidebar:
   hidden: true
 ---
 
-### Collection
+### 集合
 
-A set of pages of one kind, defined in `src/content.config.ts`: the docs, a changelog, an older version, or an API reference. Each has its own folder, schema and route.
+一类页面组成的集合，在 `src/content.config.ts` 中定义：docs、一份更新日志、一个旧版本，或一份 API 参考。每个集合有自己的文件夹、schema 与路由。
 
-### Component
+### 组件
 
-A piece of the page's interface, such as tabs or a card. Starter components ship with your site; others install from the [registry](#registry). See the [component catalog](/components).
+页面界面的一个部件，例如标签页或卡片。起步组件随站点附带；其他组件从[注册表](#注册表)安装。参见[组件目录](/components)。
 
-### Content source
+### 内容来源
 
-Somewhere outside `src/content` that a collection reads its pages from, such as another git repository or a Notion database. See [Content from other sources](/content-sources/git).
+`src/content` 之外、供集合读取页面的地方，例如另一个 git 仓库或一个 Notion 数据库。参见[来自其他来源的内容](/content-sources/git)。
 
-### Coordinate
+### 坐标（coordinate）
 
-The stable name of an API page, such as an operation's `operationId`. Links to API pages use coordinates, so they survive URL changes. See [Cite API pages](/api-reference/citations).
+API 页面的稳定名称，例如某个操作的 `operationId`。指向 API 页面的链接使用坐标，因此不随 URL 变动而失效。参见[引用 API 页面](/api-reference/citations)。
 
-### Feature
+### 特性
 
-A registry item that changes your site in several places, such as adding a changelog. `nimbus-docs add` hands it to your coding agent as a [recipe](#recipe) instead of copying files.
+一种注册表条目，会在多处改变你的站点，例如添加一份更新日志。`nimbus-docs add` 不复制文件，而是把[配方](#配方)交给你的编码智能体。
 
 ### llms.txt
 
-A plain-text index of a site's pages at `/llms.txt`, for AI tools. See [Markdown and llms.txt](/ai/publish-markdown).
+位于 `/llms.txt` 的站点页面纯文本索引，面向 AI 工具。参见 [Markdown 与 llms.txt](/ai/publish-markdown)。
 
-### Markdown version
+### Markdown 版本
 
-The Markdown copy of a page that Nimbus publishes beside its HTML, at `<page>/index.md`.
+Nimbus 随 HTML 一同发布的页面 Markdown 副本，位于 `<page>/index.md`。
 
 ### nimbus.json
 
-The committed record of where your site's files came from and what you've installed. See [`nimbus.json`](/project-structure#nimbusjson--the-provenance-record).
+随代码提交的记录，说明你的站点文件来自哪里、你安装过什么。参见 [`nimbus.json`](/project-structure#nimbusjson内容溯源记录)。
 
-### Partial
+### 局部片段（partial）
 
-A passage written once in `src/content/partials/` and included on several pages with `<Render>`. See [Reusable snippets](/writing/reusable-snippets).
+在 `src/content/partials/` 中写一次、可在多个页面用 `<Render>` 引入的段落。参见[可复用片段](/writing/reusable-snippets)。
 
-### Prepared page
+### 预备页面（prepared page）
 
-An API page's data, worked out from the spec at build time, so serving it on request doesn't parse the spec again.
+API 页面的数据，构建期即从规范算好，因此按请求服务时不必再解析一遍规范。
 
-### Recipe
+### 配方
 
-Markdown instructions a coding agent follows to add a [feature](#feature) to your site, in your site's own style. Also the content-type guides in the [Content style guide](/style-guide).
+编码智能体遵循的一组 Markdown 指令，用你站点自己的风格为站点添加一个[特性](#特性)。也指[内容风格指南](/style-guide)中的各内容类型指南。
 
-### Registry
+### 注册表
 
-The catalog that `nimbus-docs add` installs from. Its items are components, libraries, features and content sources. See [Registry](/registry).
+`nimbus-docs add` 从中安装内容的目录。其条目包括组件、库、特性与内容来源。参见[注册表](/registry)。
 
-### Rendering on request
+### 按请求渲染
 
-Building a page when a reader asks for it, on a server, instead of once at build time. See [Choose build or request rendering](/reference/rendering).
+在读者发出请求时于服务器上构建页面，而不是在构建期一次性生成。参见[选择构建或请求渲染](/reference/rendering)。
 
 ### Sätteri
 
-The Markdown parser Nimbus uses. It's fast, and it means remark plugins passed to `mdx()` have no effect; see [Markdown and MDX](/writing/markdown-and-mdx).
+Nimbus 使用的 Markdown 解析器。它很快，但也意味着传给 `mdx()` 的 remark 插件不生效；参见 [Markdown 与 MDX](/writing/markdown-and-mdx)。
 
-### Slice
+### 切片（slice）
 
-Part of a site built and deployed on its own, such as one product's guides. See [Partial builds](/publish/partial-builds).
+单独构建与部署的站点的一部分，例如某一个产品的指南。参见[部分构建](/publish/partial-builds)。
 
-### Starter
+### 起步模板
 
-The files the scaffolder writes into a new site: layouts, components, styles, routes and example content. They're yours from then on. See [Ownership](/styling/how-customization-works).
+脚手架写进新站点的那些文件：布局、组件、样式、路由与示例内容。从那以后它们就归你所有。参见[文件归属](/styling/how-customization-works)。
 
-### Templates tag
+### 模板标签（templates tag）
 
-A tag such as `templates-v0.7.0` in the Nimbus repository, marking the starter files of one scaffolder release. `outdated --to <tag>` compares your files with a given release.
+Nimbus 仓库中形如 `templates-v0.7.0` 的标签，标记一次脚手架发布所对应的起步文件。`outdated --to <tag>` 把你的文件与指定发布版本比较。
 
-### Upgrade entry
+### 升级条目
 
-A step `nimbus-docs migrate` lists when you move to a newer release: required, or optional for improvements you can adopt later. See [Upgrading](/publish/upgrading).
+`nimbus-docs migrate` 在你升级到较新发布时列出的一步：要么必需，要么可选（供你日后采纳的改进）。参见[升级](/publish/upgrading)。

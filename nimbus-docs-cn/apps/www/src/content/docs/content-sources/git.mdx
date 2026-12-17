@@ -2,7 +2,7 @@
 title: 来自另一个仓库的内容
 description: 从另一个 git 仓库、Notion 数据库或任意提供方构建站点的部分内容，其页面的表现与站点自有的页面一致。
 sidebar:
-  label: Git repositories
+  label: Git 仓库
   order: 1
 ---
 
@@ -39,10 +39,10 @@ const nimbusConfig = defineNimbusConfig({
 
 | 键 | 说明 |
 | --- | --- |
-| `repo` | 任何 `git clone` 能接受的地址：`https` 或 `ssh` URL，或本地路径（相对项目根目录）。绝不能包含凭据；参见[私有仓库](#private-repositories)。 |
+| `repo` | 任何 `git clone` 能接受的地址：`https` 或 `ssh` URL，或本地路径（相对项目根目录）。绝不能包含凭据；参见[私有仓库](#私有仓库)。 |
 | `ref` | 40 个字符的 commit，或分支、标签名。 |
 | `path` | 要检出的文件夹，相对仓库根目录。`""` 表示整个仓库。其外的内容不会被拉取。 |
-| `editPattern` | 可选的来源页面编辑链接。参见[编辑链接](#edit-links)。 |
+| `editPattern` | 可选的来源页面编辑链接。参见[编辑链接](#编辑链接)。 |
 
 名称（`sdk`）由小写字母、数字和短横线组成。
 
@@ -143,7 +143,7 @@ api: [{ collection: "api", spec: { source: "sdk", path: "docs/openapi.json" } }]
 
 ## 开发服务器、lint 与 check
 
-`astro dev` 在启动时解析每个来源并保留那份快照；要跟随已经前进的分支，请重启它。`.nimbus/sources` 不会被监听。某个既拉取不到又没有快照的来源会让它的集合为空：参见[没有来源时的构建](#build-without-a-source)。
+`astro dev` 在启动时解析每个来源并保留那份快照；要跟随已经前进的分支，请重启它。`.nimbus/sources` 不会被监听。某个既拉取不到又没有快照的来源会让它的集合为空：参见[没有来源时的构建](#没有来源时的构建)。
 
 `nimbus-docs lint` 和 `check` 读取上一次构建或开发服务器启动所选定的快照，并按来源和仓库路径报告其中的问题（`sdk: docs/guides/intro.mdx:12`），由其作者在那里修复。`--fix` 永远不会写入快照：可修复的问题仍留在报告里。首次构建之前没有快照，lint 会说明该集合未受检查。
 

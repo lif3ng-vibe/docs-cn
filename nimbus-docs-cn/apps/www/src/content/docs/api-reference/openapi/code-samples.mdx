@@ -19,7 +19,7 @@ sidebar:
 ## 服务器与凭据
 
 - **凭据**渲染为占位符：`Bearer <token>`、`Basic <credentials>`，或 API 密钥的名称，例如 `<X-API-Key>`。占位符绝不做 URL 编码；声明的值会。
-- **服务器。**示例使用规范的第一个服务器，每个变量取其 `default`。没有默认值的变量显示为 `<region>`。
+- **服务器**。示例使用规范的第一个服务器，每个变量取其 `default`。没有默认值的变量显示为 `<region>`。
 - **没有服务器**，或相对服务器（如 `/v1`）：示例以 `<base-url>` 开头，由读者自行填入。
 
 ## 请求体
@@ -75,9 +75,9 @@ tags=a%2Cb,c&metadata%5Bplan%5D=pro
 
 `multipart/form-data` 请求体每个字段一个部分：
 
-- **文件。**带 `format: binary` 的字符串作为名为 `<file>` 的文件发送（括号内是字段名）。文件数组每项一个部分，生成的示例有两个。文件部分默认 `application/octet-stream`。
-- **带 `encoding` 条目的字段。**在 OpenAPI 3.1 中，`style`、`explode` 与 `allowReserved` 把字段按表单字段序列化，`deepObject` 会给出 `link_options[create]` 这样的名称。`contentType` 以该类型发送该部分。OpenAPI 3.0 在 multipart 下忽略这些。
-- **其他字段。**对象或对象数组是一个 JSON 部分。标量数组重复该字段。其余为文本部分，按原样发送，即使以 `@` 开头。
+- **文件**。带 `format: binary` 的字符串作为名为 `<file>` 的文件发送（括号内是字段名）。文件数组每项一个部分，生成的示例有两个。文件部分默认 `application/octet-stream`。
+- **带 `encoding` 条目的字段**。在 OpenAPI 3.1 中，`style`、`explode` 与 `allowReserved` 把字段按表单字段序列化，`deepObject` 会给出 `link_options[create]` 这样的名称。`contentType` 以该类型发送该部分。OpenAPI 3.0 在 multipart 下忽略这些。
+- **其他字段**。对象或对象数组是一个 JSON 部分。标量数组重复该字段。其余为文本部分，按原样发送，即使以 `@` 开头。
 
 只有 `format: binary` 能把字段变成文件；在 OpenAPI 3.1 中，用 `encoding.contentType` 设置部分的类型。其他 multipart 类型（如 `multipart/mixed`）没有生成的示例，页面改为展示请求示例。
 

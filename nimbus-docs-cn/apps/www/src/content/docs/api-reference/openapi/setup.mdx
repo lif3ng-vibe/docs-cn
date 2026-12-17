@@ -4,7 +4,7 @@ description: 用一条配方，从仓库中的 OpenAPI 3.x 文档生成参考页
 aiGenerated: true
 sidebar:
   order: 1
-  label: Setup
+  label: 搭建
 ---
 
 Nimbus 目前支持 OpenAPI 3.x。Nimbus 把本地 OpenAPI 文档变成一个内容集合，为参考页面、导航、Markdown 替代版本、搜索条目、`llms.txt` 索引以及来自正文文档的稳定链接提供数据。
@@ -24,7 +24,7 @@ npm create @cloudflare/nimbus-docs@latest -- my-docs --template api
 
 ## 用配方安装
 
-从存放在仓库里的 OpenAPI 3.x 文档开始。如果手头是 Swagger 2.0 文档，[先转换它](#convert-a-swagger-20-document)。`src/api/openapi.yaml` 是常见位置，但 Nimbus 也接受任何项目相对的本地路径、声明为[内容来源](/content-sources/git#来自来源的-api-规范)的另一 git 仓库中的文件（`spec: { source: "sdk", path: "openapi.json" }`），或内联的文档对象。不支持远程规范 URL。
+从存放在仓库里的 OpenAPI 3.x 文档开始。如果手头是 Swagger 2.0 文档，[先转换它](#转换-swagger-20-文档)。`src/api/openapi.yaml` 是常见位置，但 Nimbus 也接受任何项目相对的本地路径、声明为[内容来源](/content-sources/git#来自来源的-api-规范)的另一 git 仓库中的文件（`spec: { source: "sdk", path: "openapi.json" }`），或内联的文档对象。不支持远程规范 URL。
 
 在编码智能体中、于项目根目录运行 API 参考配方：
 
@@ -107,7 +107,7 @@ export default defineConfig({
 });
 ```
 
-参考在其路由文件所在之处服务：`src/pages/api/[...slug].astro` 在 `/api` 服务 `api`，`src/pages/reference/api/[...slug].astro` 在 `/reference/api` 服务，版本、`openapi.json` 与 API 目录都在其下。参见[集合 URL](/writing/collections#collection-urls)。
+参考在其路由文件所在之处服务：`src/pages/api/[...slug].astro` 在 `/api` 服务 `api`，`src/pages/reference/api/[...slug].astro` 在 `/reference/api` 服务，版本、`openapi.json` 与 API 目录都在其下。参见[集合 URL](/writing/collections#集合-url)。
 
 随后配方在同一键名下注册由加载器支撑的集合，保留既有集合与自定义 schema 字段：
 

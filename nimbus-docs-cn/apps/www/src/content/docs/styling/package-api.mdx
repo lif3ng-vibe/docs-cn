@@ -1,54 +1,54 @@
 ---
-title: Package API
-description: The helpers your pages, layouts and components call from @cloudflare/nimbus-docs, grouped by task.
+title: 包 API
+description: 你的页面、布局与组件从 @cloudflare/nimbus-docs 调用的辅助函数，按用途分组。
 aiGenerated: true
 sidebar:
   order: 7
 ---
 
-The starter's routes and layouts call these helpers, and so will yours when you customize them. This page covers the ones customization needs; each package entry exports more, and its TypeScript types document every export. The package follows semver, and `nimbus-docs migrate` handles breaking changes ([Upgrading](/publish/upgrading)).
+起步模板的路由与布局会调用这些辅助函数，你自定义时也会用到。本页涵盖自定义所需的那些；每个包入口还导出更多内容，其 TypeScript 类型为每个导出提供了文档。该包遵循 semver，破坏性变更由 `nimbus-docs migrate` 处理（参见[升级](/publish/upgrading)）。
 
-## Page routes
+## 页面路由
 
-From `@cloudflare/nimbus-docs`. The starter's `src/pages/[...slug].astro` uses them.
+来自 `@cloudflare/nimbus-docs`。起步模板的 `src/pages/[...slug].astro` 就在使用它们。
 
-| Helper | What it does |
+| 辅助函数 | 作用 |
 | --- | --- |
-| `getDocsStaticPaths` | `getStaticPaths` for a docs collection: one path per page. |
-| `getDocsPage(Astro)` | The page's entry, rendered `Content` and headings, or a `404` `Response` for a request-rendered miss. |
-| `getRouteFlags(entry)` | Whether the page shows the sidebar and the table of contents, after frontmatter and config. |
-| `entryRouteKey(id)` | The URL segment for an entry id, with `index` collapsed. |
+| `getDocsStaticPaths` | docs 集合的 `getStaticPaths`：每个页面一条路径。 |
+| `getDocsPage(Astro)` | 页面的条目、渲染后的 `Content` 与标题；按请求渲染未命中时返回 `404` `Response`。 |
+| `getRouteFlags(entry)` | 综合 frontmatter 与配置后，页面是否显示侧边栏与目录（TOC）。 |
+| `entryRouteKey(id)` | 条目 id 对应的 URL 段，`index` 会被折叠。 |
 
-## Navigation
+## 导航
 
-| Helper | What it does |
+| 辅助函数 | 作用 |
 | --- | --- |
-| `getSidebar(slug, { collection })` | The sidebar tree for a page, with the current page and its groups marked. |
-| `getSidebarSections(slug, { collection })` | The site's top-level sections, for the header's section tabs. |
-| `getPrevNext(slug, { sidebarTree, overrides })` | The previous and next pages in sidebar order, after `prev` and `next` frontmatter. |
-| `getBreadcrumbs(slug)` | The trail of groups above a page. |
-| `getTOC(headings, config)` | The table of contents for a page, from its headings and `tableOfContents` settings. |
+| `getSidebar(slug, { collection })` | 页面的侧边栏树，并标记当前页面及其所属分组。 |
+| `getSidebarSections(slug, { collection })` | 站点的顶层栏目，供头部的栏目标签页使用。 |
+| `getPrevNext(slug, { sidebarTree, overrides })` | 按侧边栏顺序排列的上一页与下一页，`prev` 与 `next` frontmatter 优先。 |
+| `getBreadcrumbs(slug)` | 页面上方各级分组的面包屑轨迹。 |
+| `getTOC(headings, config)` | 根据标题与 `tableOfContents` 设置生成页面目录（TOC）。 |
 
-## Page details
+## 页面详情
 
-| Helper | What it does |
+| 辅助函数 | 作用 |
 | --- | --- |
-| `getEditUrl(entry)` | The page's edit link, from `editPattern`, or `undefined`. |
-| `getLastUpdated(entry)` | The page's last git commit date, or `undefined` when git can't say. |
-| `getVersionStatus(key)` | Whether a version is current, deprecated or hidden, for banners. |
-| `getPageLanguage(locale?)` | The page's language, `locale` or `config.locale`, and `dir: "rtl"` when it's written right to left: `{ lang, dir }` for `<html lang dir>`. |
-| `getCollectionLlmsUrl(collection)` | The `llms.txt` that indexes a collection. |
-| `getPublishedLlmsUrl(collection?)` | The `llms.txt` a route of the site serves for a collection: its own, else the site's, else `null`. |
+| `getEditUrl(entry)` | 页面的编辑链接，取自 `editPattern`；无则返回 `undefined`。 |
+| `getLastUpdated(entry)` | 页面最后一次 git 提交的日期；git 无法提供时返回 `undefined`。 |
+| `getVersionStatus(key)` | 某个版本是当前版、已弃用还是已隐藏，供横幅使用。 |
+| `getPageLanguage(locale?)` | 页面语言（`locale` 或 `config.locale`），文字从右向左书写时还带 `dir: "rtl"`：返回供 `<html lang dir>` 使用的 `{ lang, dir }`。 |
+| `getCollectionLlmsUrl(collection)` | 为某个集合建立索引的 `llms.txt`。 |
+| `getPublishedLlmsUrl(collection?)` | 站点的某条路由为一个集合服务的 `llms.txt`：先是集合自己的，其次是站点的，否则为 `null`。 |
 
-## URLs
+## URL
 
-| Helper | What it does |
+| 辅助函数 | 作用 |
 | --- | --- |
-| `withBase(path, base)` | Adds Astro's `base` to a site path, once. |
-| `stripBase(pathname, base)` | Removes it. |
-| `entryRouteKey(id)` | An entry's route: its id with a final `/index` removed. |
+| `withBase(path, base)` | 给站点路径加上 Astro 的 `base`，只加一次。 |
+| `stripBase(pathname, base)` | 去掉它。 |
+| `entryRouteKey(id)` | 条目的路由：其 id 去掉结尾的 `/index`。 |
 
-Route matching uses logical, unbased paths; links sent to a browser use based paths:
+路由匹配使用不含 base 的逻辑路径；发给浏览器的链接则使用带 base 的路径：
 
 ```ts
 import {
@@ -62,21 +62,21 @@ const requestedRoute = stripBase(Astro.url.pathname, import.meta.env.BASE_URL);
 const href = withBase(`/${route}`, import.meta.env.BASE_URL);
 ```
 
-Nimbus rejects ambiguous or unsafe generated routes during the build. Common causes include both `foo` and `foo/index`, collisions with reserved `llms.txt` routes, encoded path separators, and encoded `.` or `..` segments. The build error names the conflicting entries.
+Nimbus 会在构建期拒绝含糊或不安全的生成路由。常见原因包括 `foo` 与 `foo/index` 并存、与保留的 `llms.txt` 路由冲突、经过编码的路径分隔符，以及编码后的 `.` 或 `..` 段。构建错误会点名冲突的条目。
 
-### Page URLs
+### 页面 URL
 
-`getDocsPage()` and `getCollectionPage()` return each page's URLs next to `entry`, `Content`, and `headings`, so page routes don't build them by hand. `getIndexedEntries()` returns the same values on each `IndexedEntry`.
+`getDocsPage()` 与 `getCollectionPage()` 会在 `entry`、`Content` 与 `headings` 之外一并返回每个页面的 URL，页面路由无须自行拼接。`getIndexedEntries()` 则在每个 `IndexedEntry` 上返回同样的值。
 
-| Field | Example | Description |
+| 字段 | 示例 | 说明 |
 | --- | --- | --- |
-| `markdownUrl` | `/blog/welcome/index.md` | The page's clean Markdown version. `/index.md` for the site root. |
-| `sourceUrl` | `/blog/welcome/index.mdx` | The page's authored source. `undefined` for entries without an authored body. |
-| `ogImageUrl` | `/og/blog/welcome.png` | The page's generated OG card. `/og/index.png` for the site root, `/og/blog.png` for the root of a collection mounted at `/blog`. |
+| `markdownUrl` | `/blog/welcome/index.md` | 页面干净的 Markdown 版本。站点根为 `/index.md`。 |
+| `sourceUrl` | `/blog/welcome/index.mdx` | 页面的手写源文件。没有手写正文的条目为 `undefined`。 |
+| `ogImageUrl` | `/og/blog/welcome.png` | 页面生成的 OG 卡片。站点根为 `/og/index.png`，挂载在 `/blog` 的集合的根为 `/og/blog.png`。 |
 
-The URLs follow the entry ID. Astro's glob loader slugifies file paths, which drops dots: `src/content/docs/1.1.1.1/encryption.mdx` gets the ID `1111/encryption`. Dots are kept where Astro doesn't slugify: a version prefix (`/v1.2/guide/`), an API operation (`payment.succeeded`), or a `slug` frontmatter field, which Astro uses as the ID. `docsCollection()` accepts `slug` without any schema change.
+这些 URL 跟随条目 ID。Astro 的 glob loader 会对文件路径做 slug 化并丢弃点号：`src/content/docs/1.1.1.1/encryption.mdx` 得到的 ID 是 `1111/encryption`。Astro 不做 slug 化的地方则保留点号：版本前缀（`/v1.2/guide/`）、API 操作（`payment.succeeded`），以及 Astro 用作 ID 的 `slug` frontmatter 字段。`docsCollection()` 无需改动 schema 即可接受 `slug`。
 
-Each URL is site-relative, without Astro's deployment base; the starter's layouts add the base when they emit it. The starter's page route uses the URLs directly:
+每个 URL 都是站点相对路径，不含 Astro 的部署 base；起步模板的布局在输出时会补上 base。起步模板的页面路由直接使用这些 URL：
 
 ```astro title="src/pages/[...slug].astro (excerpt)"
 ---
@@ -87,26 +87,26 @@ const socialImage = entry.data.socialImage ?? ogImageUrl;
 ---
 ```
 
-`getOgImagePages()` returns one entry per indexed page, keyed by the card's path under `/og/` so the card is written at that page's `ogImageUrl`, with the page's `IndexedEntry` as the value. `getPageSection(page)` returns the label of that page's nearest parent, which the card prints above the title. The starter's `src/pages/og/[...slug].ts` passes it through; see [Customize OG cards](/ai/override-markdown#customize-og-cards).
+`getOgImagePages()` 为每个已索引页面返回一个条目，以卡片在 `/og/` 下的路径为键，这样卡片就写在该页面的 `ogImageUrl` 处，值则是该页面的 `IndexedEntry`。`getPageSection(page)` 返回该页面最近的父级标签，卡片会把它印在标题上方。起步模板的 `src/pages/og/[...slug].ts` 直接透传；参见[自定义 OG 卡片](/ai/override-markdown#自定义-og-卡片)。
 
-## API reference pages
+## API 参考页面
 
-From `@cloudflare/nimbus-docs/runtime`. [Set up an OpenAPI reference](/api-reference/openapi/setup) shows them in the API route.
+来自 `@cloudflare/nimbus-docs/runtime`。[搭建一个 OpenAPI 参考](/api-reference/openapi/setup)在 API 路由一节演示了它们。
 
-| Helper | What it does |
+| 辅助函数 | 作用 |
 | --- | --- |
-| `getApiStaticPaths(collection)` | `getStaticPaths` for an API reference route, across its versions. |
-| `getApiRoute(Astro)` | The page and sidebar for an API route, or a redirect or `404` `Response`. |
-| `getApiRoot(Astro, { collection, version })` | A version's root page, with its index of every endpoint, from any route. |
-| `getApiNav(Astro, { collection, href })` | The API sidebar opened at one API page, from any route, and that page's version. |
-| `getApiVersions(collection)` | The versions of an API, for a picker. |
-| `getVersionSwitchUrl({ collection, sourceVersion, id, targetVersion })` | The same page in another version, or that version's landing page. |
-| `getApiVersionHead(collection, version, coordinate, request)` | The canonical link and alternate versions, for a custom API head. |
-| `apiIndexRows(index)`, `chunkApiIndex(index, { size })` | Flatten a root page's index, or split it the way the API home does. |
+| `getApiStaticPaths(collection)` | API 参考路由的 `getStaticPaths`，覆盖其所有版本。 |
+| `getApiRoute(Astro)` | API 路由的页面与侧边栏；必要时返回重定向或 `404` `Response`。 |
+| `getApiRoot(Astro, { collection, version })` | 某个版本的根页面，含全部端点的索引，可在任意路由上调用。 |
+| `getApiNav(Astro, { collection, href })` | 在任意路由上取得 API 侧边栏，并展开到 `href` 指定的那一页，同时返回该页所属版本。 |
+| `getApiVersions(collection)` | 某个 API 的全部版本，供版本切换器使用。 |
+| `getVersionSwitchUrl({ collection, sourceVersion, id, targetVersion })` | 另一个版本中的同一页面，或该版本的落地页。 |
+| `getApiVersionHead(collection, version, coordinate, request)` | canonical 链接与各替代版本，供自定义 API head 使用。 |
+| `apiIndexRows(index)`, `chunkApiIndex(index, { size })` | 展平根页面的索引，或按 API 首页的方式切分它。 |
 
-### Build a page from the whole reference
+### 从整份参考构建一个页面
 
-To build your own page from the whole reference, read a version's root page with `getApiRoot` from `@cloudflare/nimbus-docs/runtime`; leave out `version` for the default. Its `index` holds every operation and webhook exactly once, each with its `method`, `path` and link. `apiIndexRows(index)` flattens it, and `chunkApiIndex(index, { size })` splits it the way the home does.
+想基于整份参考构建自己的页面，用 `@cloudflare/nimbus-docs/runtime` 的 `getApiRoot` 读取某个版本的根页面；省略 `version` 即取默认版本。它的 `index` 恰好包含每个操作与 webhook 一次，各自带 `method`、`path` 与链接。`apiIndexRows(index)` 把它展平，`chunkApiIndex(index, { size })` 则按首页的方式切分。
 
 ```astro title="src/pages/endpoints.astro"
 ---
@@ -123,9 +123,9 @@ const rows = root ? apiIndexRows(root.index) : [];
 </ul>
 ```
 
-### Show the API sidebar on your own pages
+### 在你的页面上显示 API 侧边栏
 
-A page of your own can show the same sidebar as the API pages. `getApiNav` returns it opened at the API page `href` names, with that page and its parents expanded and nothing marked current:
+你自己的页面也能显示与 API 页面相同的侧边栏。`getApiNav` 返回展开到 `href` 所指 API 页面的侧边栏：该页面及其各级父级均展开，且不标记任何当前项：
 
 ```astro title="src/pages/cli.astro"
 ---
@@ -143,15 +143,15 @@ if (!result) return Astro.redirect("/404");
 </DocsLayout>
 ```
 
-`ApiSidebarPanel` is the sidebar `ApiLayout` renders: the filter, which searches the whole API when groups load on demand, groups that load when opened, and open groups and scroll kept across pages. `<li>` rows you put inside it, such as an overview link, come before the API's rows.
+`ApiSidebarPanel` 就是 `ApiLayout` 渲染的那条侧边栏：带筛选器（分组按需加载时会搜索整个 API）、打开时才加载的分组，以及跨页面保持的展开状态与滚动位置。你放在里面的 `<li>` 行（例如一条概览链接）会排在 API 自己的行之前。
 
-Write `href` as the sidebar writes its own links: the API's mount path and, in query-version mode, its `?version=`, without the site base. `result.version` is the version it resolved to.
+`href` 的写法与侧边栏自己生成链接的方式一致：API 的挂载路径，查询参数版本模式下还有它的 `?version=`，不带站点 base。`result.version` 是它解析到的版本。
 
-It returns `null` when the collection or page doesn't exist, or the `href` redirects. It reads only the sidebar, never the page, so it's cheap on any route, including with `bundle: false`.
+集合或页面不存在、或 `href` 会重定向时，它返回 `null`。它只读取侧边栏，从不读取页面，所以在任何路由上开销都很小，`bundle: false` 时也不例外。
 
-It throws when the build is broken. With `bundle: false`, it also throws when the server is at its read limit, with an error named `PageAssetReadOverloadError`. API pages answer that with a `503` and `Retry-After: 1`; a page of your own can do the same.
+构建本身有问题时它会抛错。`bundle: false` 时，服务器达到读取上限它也会抛错，错误名为 `PageAssetReadOverloadError`。API 页面对此以 `503` 与 `Retry-After: 1` 应答；你自己的页面也可以照做。
 
-### Link to the same page in another version
+### 链接到另一个版本中的同一页面
 
 ```ts
 const href = await getVersionSwitchUrl({
@@ -162,52 +162,52 @@ const href = await getVersionSwitchUrl({
 });
 ```
 
-Import it from `@cloudflare/nimbus-docs/runtime` and apply `withBase` once when rendering the link. Pass the page's exact source version, including on the latest version's pages. The link goes to the same operation in the target version, or to that version's landing page when the operation doesn't exist there.
+从 `@cloudflare/nimbus-docs/runtime` 导入它，渲染链接时套一次 `withBase`。请传页面的准确源版本，在最新版本的页面上也不例外。链接会指向目标版本中的同一操作；该操作在目标版本不存在时，则指向该版本的落地页。
 
-For custom API heads, use `getApiVersionHead`; the starter's `ApiLayout` uses it too.
+自定义 API head 请用 `getApiVersionHead`；起步模板的 `ApiLayout` 也在用它。
 
-## Collections
+## 集合
 
-From `@cloudflare/nimbus-docs/content`, in `src/content.config.ts`.
+来自 `@cloudflare/nimbus-docs/content`，在 `src/content.config.ts` 中使用。
 
-| Helper | What it does |
+| 辅助函数 | 作用 |
 | --- | --- |
-| `docsCollection(options)` | A docs collection; `schemaFields` adds frontmatter fields, and `markdownFields` writes them into each page's [Markdown version](/ai/publish-markdown#add-your-own-frontmatter). |
-| `partialsCollection(options)` | The reusable snippets that `<Render>` includes. |
-| `componentsCollection(options)` | Component pages, like the [component catalog](/components). |
-| `apiCollection(options)` | The pages generated from an OpenAPI spec. |
+| `docsCollection(options)` | 一个 docs 集合；`schemaFields` 追加 frontmatter 字段，`markdownFields` 把它们写进每个页面的 [Markdown 版本](/ai/publish-markdown#添加自己的-frontmatter-字段)。 |
+| `partialsCollection(options)` | `<Render>` 引用的可复用片段。 |
+| `componentsCollection(options)` | 组件页面，例如[组件目录](/components)。 |
+| `apiCollection(options)` | 由 OpenAPI 规范生成的页面。 |
 
-## Behaviour in the browser
+## 浏览器中的行为
 
-From `@cloudflare/nimbus-docs/client`, in component scripts.
+来自 `@cloudflare/nimbus-docs/client`，在组件脚本中使用。
 
-| Helper | What it does |
+| 辅助函数 | 作用 |
 | --- | --- |
-| `mount(selector, init)` | Runs `init` for every matching element on each page, including after client-side navigation, and its cleanup when the page goes. See [Custom components](/styling/custom-components). |
-| `initTabs(config)` | Tab-list keyboard and selection behaviour. |
-| `makeDisclosure(options)` | Open-and-close behaviour for a disclosure. |
-| `onShortcut(key, handler, { within? })` | Runs `handler` when `key` is pressed anywhere on the page, or only while focus is inside `within`: a character such as `"/"`, or a combo such as `"Mod+K"` (⌘ on macOS, Ctrl elsewhere). Returns a function that unbinds it. See [Keyboard shortcuts](/styling/layouts#keyboard-shortcuts). |
-| `syncShortcutHints(root?)` | Writes each `data-nb-shortcut-hint` as this platform shows its key, and each `data-nb-shortcut-for` control's `aria-keyshortcuts`; both then follow the reader's switch. |
-| `shortcutLabel(key)`, `ariaKeyShortcuts(key)` | A key as a reader sees it (`⌘K`, `Ctrl K`, `[`) and as `aria-keyshortcuts` names it. |
-| `singleKeyShortcutsEnabled()`, `setSingleKeyShortcutsEnabled(on)` | The reader's choice to turn single-key shortcuts off. |
+| `mount(selector, init)` | 在每个页面上对每个匹配元素运行 `init`，客户端导航后亦然，并在页面离开时执行其清理函数。参见[自定义组件](/styling/custom-components)。 |
+| `initTabs(config)` | 标签列表的键盘与选中行为。 |
+| `makeDisclosure(options)` | 折叠面板的展开与收起行为。 |
+| `onShortcut(key, handler, { within? })` | 在页面任意位置按下 `key` 时运行 `handler`，也可限定为仅当焦点位于 `within` 内时触发：可以是 `"/"` 这样的字符，也可以是 `"Mod+K"` 这样的组合键（macOS 上为 ⌘，其他平台为 Ctrl）。返回解绑用的函数。参见[键盘快捷键](/styling/layouts#键盘快捷键)。 |
+| `syncShortcutHints(root?)` | 按当前平台展示按键的方式写入每个 `data-nb-shortcut-hint`，并写入每个 `data-nb-shortcut-for` 控件的 `aria-keyshortcuts`；此后二者都跟随读者的切换。 |
+| `shortcutLabel(key)`, `ariaKeyShortcuts(key)` | 按键在读者眼中的样子（`⌘K`、`Ctrl K`、`[`），以及 `aria-keyshortcuts` 对它的称呼。 |
+| `singleKeyShortcutsEnabled()`, `setSingleKeyShortcutsEnabled(on)` | 读者关闭单键快捷键的选择。 |
 
-## Markdown plugins
+## Markdown 插件
 
-From `@cloudflare/nimbus-docs/markdown`, in `markdown.hastPlugins` in the integration options. See [Markdown and MDX](/writing/markdown-and-mdx).
+来自 `@cloudflare/nimbus-docs/markdown`，在集成选项的 `markdown.hastPlugins` 中使用。参见 [Markdown 与 MDX](/writing/markdown-and-mdx)。
 
-| Plugin | What it does |
+| 插件 | 作用 |
 | --- | --- |
-| `tableScroll()` | Wraps wide tables so they scroll instead of overflowing. |
-| `externalLinks(options)` | Opens links to other sites in a new tab, with an arrow after the text. |
-| `titleFigure(options)` | Turns an image with a title into a figure with a caption. |
-| `math(options)` | Renders math as MathML at build time; turn on `features: { math: true }` too. |
+| `tableScroll()` | 包裹过宽的表格，让它滚动而不是溢出。 |
+| `externalLinks(options)` | 在新标签页中打开指向其他站点的链接，并在文字后加一个箭头。 |
+| `titleFigure(options)` | 把带 title 的图片变成带题注的 figure。 |
+| `math(options)` | 在构建期把数学公式渲染为 MathML；还需开启 `features: { math: true }`。 |
 
-Type your own plugins with `HastPluginDefinition` and `HastVisitorContext` from the same entry.
+用同一入口的 `HastPluginDefinition` 与 `HastVisitorContext` 为你自己的插件提供类型。
 
-## Components
+## 组件
 
-| Component | What it does |
+| 组件 | 作用 |
 | --- | --- |
-| `@cloudflare/nimbus-docs/components/Icon.astro` | Renders an icon by name, such as `ph:check`. |
-| `@cloudflare/nimbus-docs/components/NimbusHead.astro` | The page's head: title, description, canonical, share card and agent discovery tags. `locale` and `socialImageAlt` set a page's language and share-image alt. |
-| `@cloudflare/nimbus-docs/components/NestedContent.astro` | Shows another page's content inside this one, such as a release on a changelog list: its `h1` and `h2` become `headingLevel` and drop their ids, and links to its sections go to `sourceUrl`. |
+| `@cloudflare/nimbus-docs/components/Icon.astro` | 按名称渲染图标，例如 `ph:check`。 |
+| `@cloudflare/nimbus-docs/components/NimbusHead.astro` | 页面的 head：标题、描述、canonical、分享卡片与智能体发现标签。`locale` 与 `socialImageAlt` 设置页面的语言与分享图片的替代文本。 |
+| `@cloudflare/nimbus-docs/components/NestedContent.astro` | 在当前页面内展示另一个页面的内容，例如更新日志列表里的一条发布：它的 `h1` 与 `h2` 变为 `headingLevel` 并去掉各自的 id，指向其小节的链接改指 `sourceUrl`。 |

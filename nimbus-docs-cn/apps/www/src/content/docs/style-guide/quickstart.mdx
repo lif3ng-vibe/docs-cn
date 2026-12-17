@@ -1,82 +1,82 @@
 ---
-title: Write a quickstart
-description: The recipe for first success — the shortest honest path from nothing to one working result, with the output shown. Checklist and a scaffold command.
+title: 撰写快速上手
+description: 首次成功的配方——从零到跑通一个结果的最短可信路径，并展示输出。附检查清单与脚手架生成命令。
 sidebar:
   order: 2
-  label: Quickstarts
+  label: 快速上手
 ---
 
-<Aside type="note" title="Need">
-At study, acting — but testing, not learning. The reader is evaluating or just signed up and wants proof the product works: one real result, fast. Their opening question: *"How quickly can I see this do something?"* The metric is time-to-first-success, and it's priced: longer quickstarts measurably lose readers.
+<Aside type="note" title="需求">
+处于学习阶段，动手操作——但是在测试，不是在学习。读者正在评估产品，或刚注册完，想要产品可用的证明：一个真实结果，越快越好。他们的开场问题是：*“多快能看到它做点什么？”*衡量指标是“首次成功耗时”，而且这个时间是有价格的：冗长的快速上手会实打实地流失读者。
 </Aside>
 
-## When to use it
+## 何时使用
 
-Every product gets exactly one quickstart per major path (e.g. one for the API, one for the dashboard). It is not:
+每个产品对每条主要路径只配一篇快速上手（例如 API 一篇、控制台一篇）。它不是：
 
-- **A tutorial.** No learning objectives, no explanations beyond one "what just happened" line. The reader isn't studying; they're testing.
-- **A how-to.** A how-to serves a reader mid-work with a specific goal. The quickstart's only goal is *first* success, and it chooses the goal for the reader.
+- **教程**。没有学习目标，除了一句“刚才发生了什么”之外没有解释。读者不是在学习，而是在测试。
+- **操作指南**。操作指南服务于工作中带着具体目标的读者。快速上手的唯一目标是*首次*成功，而且目标由你替读者选好。
 
-The defining constraint: **the author makes every choice for the reader.** One language (with tabs for the rest), one install method, defaults everywhere. When a choice genuinely can't be defaulted away (region, org type), make the recommended choice for the reader and note the alternative in one trailing line — never a fork mid-steps.
+决定性的约束：**所有选择都由作者替读者做好**。一种语言（其余用标签页）、一种安装方式、处处用默认值。当某个选择确实无法用默认值消化（地区、组织类型），替读者做出推荐选择，并在末尾用一行注明备选项——绝不在步骤中途分叉。
 
-**The get-started variant.** Some products can't reach an honest first success without real configuration, such as DNS or tenant setup. For those, write this recipe as a **"Get started"** page instead:
+**Get started 变体**。有些产品不做真实配置（例如 DNS 或租户设置）就到不了名副其实的首次成功。对这类产品，把这份配方写成 **Get started** 页：
 
-- The title is the fixed string "Get started."
-- The budget relaxes to the *minimum viable configuration* of the most general use case.
-- Prerequisites may include real decisions, each collapsed to a recommended default with one line on when to choose otherwise.
+- 标题是固定字符串 “Get started”。
+- 篇幅预算放宽到最通用用例的*最小可行配置*。
+- 前提条件里可以包含真实决策——每一条都压缩成一个推荐默认值，外加一行说明何时该选别的。
 
-Everything else below applies unchanged. Products with a fast path ship both: Quickstart to prove it works, Get started to set it up properly.
+下文其余规则原样适用。有快速路径的产品两者都出：快速上手证明能用，Get started 负责正经配置好。
 
-## Title & description
+## 标题与描述
 
-- **Title:** "Quickstart" when there's one; "Quickstart: *path or stack*" when stamped per framework or per entry path ("Quickstart: Next.js," "Quickstart: Dashboard"). The get-started variant is titled "Get started," always.
-- **Description formula:** "*Outcome* in *time bound*." — e.g. "Send your first webhook in five minutes." Only promise a time you've watched a stranger hit.
+- **标题**：只有一篇时用 “Quickstart”；按框架或入口路径分别出品时用 “Quickstart: *路径或技术栈*”（“Quickstart: Next.js”“Quickstart: Dashboard”）。Get started 变体的标题永远是 “Get started”。
+- **描述公式**：“*在时间上限内达成某成果*”——例如 “Send your first webhook in five minutes.”（五分钟发出你的第一个 webhook。）只承诺你亲眼见过陌生人达成的时限。
 
-## Scaffold this page
+## 脚手架生成此页
 
-Install the recipe — your coding agent reads the full skeleton and checklist and adapts them to your product:
+安装这份配方——你的编码智能体会读取完整的骨架和清单，并把它们适配到你的产品上：
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add content-quickstart" />
 
-"You should see" and "Next step" are contractual literal headings — readers (and agents) learn to jump to them.
+“You should see”和 “Next step”是契约式的固定标题——读者（和智能体）会学会直接跳到它们。
 
-## Component guidance
+## 组件建议
 
-- **Steps** and **fenced code with visible output** are the whole page. The "You should see" block is the single most important element — it's the proof.
-- **Tabs** only for the language/stack axis, and only when the samples are truly parallel. Any other choice: the author decides.
-- **Doesn't fit:** Cards, accordions, callouts about edge cases, links mid-step. Anything that isn't on the shortest path is on the wrong page.
+- **Steps** 和**带可见输出的围栏代码**就是整页。“You should see”块是全页最重要的元素——它是证明。
+- **Tabs** 只用于语言/技术栈这一个维度，且仅当各份示例真正平行时。其他任何选择：作者拍板。
+- **不适合**：Cards、手风琴折叠、关于边缘情况的提示块、步骤中间的链接。凡是不在最短路径上的东西，都放错了页面。
 
-## Ending
+## 结尾
 
-Fixed footer: **You should see** (expected output + one "what just happened" line) → **Next step** with exactly one primary link. Use the next-step slot deliberately — route to the thing that deepens adoption, not a generic docs home; the best sites treat quickstart endings as journey routing.
+固定页脚：**You should see**（预期输出 + 一句“刚才发生了什么”）→ **Next step**，只放一个主链接。下一步的位置要有章法——指向能加深采用的那件事，而不是笼统的文档首页；最好的站点把快速上手的结尾当作旅程路由来设计。
 
-## Thresholds
+## 阈值
 
-- **≤ ~600 words, ≤ 6 steps, one feature.** The word budget applies to **one rendered path** — one tab selection — not the source of a multi-language page.
-- **When the natural integration blows the budget, shrink the first success** — a hosted page, a CLI-triggered loop, a single call — rather than padding the quickstart or blaming the product. The full integration belongs in a get-started page or how-to.
-- **No error handling, no options, no production hardening.** One honest line at the end may note what was skipped, the way a quiet "test mode" label does.
-- **The steps must work every single time.** The quickstart borrows the tutorial's reliability rule: a stranger's first five minutes is the wrong place for "your mileage may vary."
+- **约 600 词以内、6 步以内、只讲一个特性**。词数预算按**一条渲染路径**算——即选定一个标签页——而不是多语言页面的源码总量。
+- **当顺理成章的集成超出预算时，收缩首次成功**——一个托管页面、一次由 CLI 触发的闭环、一次调用——而不是给快速上手注水，或怪罪产品。完整集成属于 Get started 页或操作指南。
+- **没有错误处理、没有可选项、没有生产级加固**。结尾可以用一行实话注明跳过了什么，就像安静的 “test mode” 标签那样。
+- **步骤必须每次都能跑通**。快速上手借用教程的可靠性规则：陌生人的头五分钟，不该出现“效果因人而异”。
 
-## Links & freshness
+## 链接与时效性
 
-Almost no links before the footer — every link before first success is an exit. This page rots fastest of all types (install commands, CLI output, signup flow): re-run it end-to-end on every release that touches its path, and stamp `lastVerified` in frontmatter when you do.
+页脚之前几乎不放链接——首次成功之前的每个链接都是出口。在所有类型里，这一页腐烂得最快（安装命令、CLI 输出、注册流程）：每次发版只要碰到它的路径，就从头到尾重跑一遍，并在 frontmatter 里盖上 `lastVerified`。
 
-## Agent notes
+## 智能体须知
 
-- Agents run quickstarts verbatim; this page is effectively a script with prose around it. Every command must be copy-runnable — placeholders in `<angle-brackets>` (`hl_test_<your-key>`), never a bare ellipsis inside a command.
-- Mark run-varying output fields (timings, generated IDs) as placeholders (`<n>ms`) so an agent diffing its output against yours doesn't read normal variance as failure. Everything else in the output block stays verbatim.
-- In the `.md` version, language tabs flatten into labeled sequential blocks — the expected output must appear once per path, never only in the default tab.
-- State the prerequisites as checkable facts ("Node 20+"), not vibes ("a recent Node").
+- 智能体会逐字执行快速上手；这一页实际上就是一份包着说明文字的脚本。每条命令都必须可复制运行——占位符用尖括号 `<angle-brackets>`（`hl_test_<your-key>`），命令里绝不出现光秃秃的省略号。
+- 把随运行变化的输出字段（耗时、生成的 ID）标注为占位符（`<n>ms`），这样智能体在 diff 它的输出和你的输出时，就不会把正常波动当成失败。输出块里其余内容保持逐字一致。
+- 在 `.md` 版本里，语言标签页摊平成带标签的先后排列块——预期输出必须每条路径出现一次，绝不能只出现在默认标签页里。
+- 前提条件要写成可核查的事实（“Node 20+”），而不是感觉（“较新的 Node”）。
 
-## Checklist
+## 检查清单
 
-Advisory — self-review for author or agent, never a build gate:
+仅供参考——供作者或智能体自查，绝非构建关卡：
 
-- [ ] Time bound in the description, tested against a cold start
-- [ ] Reader makes zero decisions (tabs for language/stack only; undefaultable choices made for them with a one-line alternative)
-- [ ] ≤ ~600 words per rendered path, ≤ 6 steps, one feature — or the first success was shrunk until it fits
-- [ ] Test-mode credentials modeled; placeholders in angle brackets, no ellipses in commands
-- [ ] "You should see" heading present; output verbatim except placeheld run-varying fields
-- [ ] "What just happened" ≤ 2 sentences
-- [ ] Ends with exactly one primary next step
-- [ ] Verified end-to-end on the current release; `lastVerified` stamped
+- [ ] 描述中含时间上限，并按冷启动实测过
+- [ ] 读者零决策（标签页仅用于语言/技术栈；无法默认的选择替读者做好，并用一行注明备选项）
+- [ ] 每条渲染路径 ≤ 约 600 词、≤ 6 步、一个特性——否则就把首次成功收缩到达标为止
+- [ ] 测试模式凭据已备好；占位符用尖括号，命令里没有省略号
+- [ ] “You should see”标题在场；除占位符化的随运行变化字段外，输出逐字一致
+- [ ] “刚才发生了什么”不超过 2 句
+- [ ] 以恰好一个主下一步收尾
+- [ ] 已在当前版本上端到端验证；盖了 `lastVerified`

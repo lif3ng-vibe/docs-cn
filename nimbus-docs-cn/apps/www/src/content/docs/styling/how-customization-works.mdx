@@ -1,41 +1,41 @@
 ---
-title: Ownership
-description: Which files are yours and which are the framework's, and what that means for customizing and upgrading.
+title: 文件归属
+description: 哪些文件归你、哪些属于框架，以及这对自定义与升级意味着什么。
 aiGenerated: true
 sidebar:
   order: 1
 ---
 
-A Nimbus site has two layers. Read this before changing a component or a layout, so you know what an upgrade will and won't touch.
+Nimbus 站点分为两层。在改动某个组件或布局之前先读这一页，弄清升级会动到什么、不会动到什么。
 
-## Your files and the framework's
+## 你的文件与框架的文件
 
-Everything the scaffolder writes into your repo is yours: components, layouts, routes, styles and content. Change any of it. Nothing overwrites your files: upgrading the package leaves them alone, and Nimbus offers upstream changes to them as diffs you choose to take. [Project structure](/project-structure) maps each file and where the framework's part begins.
+脚手架写进你仓库的一切都归你所有：组件、布局、路由、样式与内容，随便改。没有任何东西会覆盖你的文件：升级包不会碰它们；上游对这些文件的修改会以 diff 的形式提供，由你决定是否采纳。[项目结构](/project-structure)逐个说明了每个文件的位置，以及框架负责的部分从哪里开始。
 
-The `@cloudflare/nimbus-docs` package's exports are a stable contract, versioned with semver: a breaking change comes with a migration, which `nimbus-docs migrate` applies or explains. [Package API](/styling/package-api) lists the helpers your files call.
+`@cloudflare/nimbus-docs` 包的导出是一份稳定契约，按 semver 版本化：破坏性变更必附迁移说明，由 `nimbus-docs migrate` 自动应用或加以解释。[包 API](/styling/package-api) 列出了你的文件会调用的辅助函数。
 
-## The ladder
+## 阶梯
 
-Customize at the lowest rung that does the job, since each rung up is more of your own code to maintain:
+自定义时优先选择能解决问题的最低一级，因为每上一级，需要你自己维护的代码就更多：
 
-1. **Configuration.** Options in `astro.config.ts`, such as the sidebar, search and rendering. See [Configuration](/reference/configuration).
-2. **Tokens.** Colours, type and spacing in `src/styles/globals.css`. See [Theme and tokens](/styling/theme-and-tokens).
-3. **Components from the registry.** Install with `nimbus-docs add`; they land as files you own. See [Add components and features](/styling/add-components).
-4. **Editing a file.** Change a component, layout or route directly.
-5. **Your own components.** Write new ones and use them in MDX. See [Custom components](/styling/custom-components).
+1. **配置**。`astro.config.ts` 中的选项，例如侧边栏、搜索与渲染策略。参见[配置](/reference/configuration)。
+2. **设计令牌**。`src/styles/globals.css` 中的色彩、字体与间距。参见[主题与设计令牌](/styling/theme-and-tokens)。
+3. **来自注册表的组件**。用 `nimbus-docs add` 安装；它们会以你拥有的文件形式落地。参见[添加组件与特性](/styling/add-components)。
+4. **编辑文件**。直接修改某个组件、布局或路由。
+5. **你自己的组件**。编写新组件并在 MDX 中使用。参见[自定义组件](/styling/custom-components)。
 
-## Staying current
+## 保持最新
 
-Upstream changes to files you own arrive as changes you review:
+你拥有的文件收到的上游修改，会以需要你审阅的变更形式到达：
 
-| Command | What it does |
+| 命令 | 作用 |
 | --- | --- |
-| `nimbus-docs outdated` | Lists starter files, registry components and package API work that changed upstream. `--to <templates-vX.Y.Z>` compares against a specific release. |
-| `nimbus-docs diff <file>` | Shows the upstream change to one starter file next to yours. `--apply` takes it when you haven't edited the file. |
-| `nimbus-docs add <slug> --overwrite` | Reinstalls a registry component, asking before it replaces one you've edited. |
-| `nimbus-docs migrate` | Applies package API migrations and lists the upgrade reviews for your new version. |
-| `nimbus-docs init` | Writes `nimbus.json` for a project that doesn't have one, so the commands above know where it started. |
+| `nimbus-docs outdated` | 列出上游发生变动的起步文件、注册表组件与包 API 层面的改动。`--to <templates-vX.Y.Z>` 可与特定发布版本比较。 |
+| `nimbus-docs diff <file>` | 把某个起步文件的上游修改与你的版本并排展示。若你尚未编辑过该文件，`--apply` 可直接采纳。 |
+| `nimbus-docs add <slug> --overwrite` | 重新安装一个注册表组件；若你编辑过它，替换前会先询问。 |
+| `nimbus-docs migrate` | 应用包 API 迁移，并列出你当前版本需要审阅的升级项。 |
+| `nimbus-docs init` | 为还没有 `nimbus.json` 的项目写入该文件，让上述命令知道起始状态。 |
 
-`outdated` and `diff` download the starter from GitHub. If GitHub rate-limits you, set `GIGET_AUTH` to a GitHub token; see [Troubleshooting](/publish/troubleshooting#github-rate-limited-the-template-download-http-403).
+`outdated` 与 `diff` 会从 GitHub 下载起步模板。如果 GitHub 对你限流，请把 `GIGET_AUTH` 设为 GitHub 令牌；参见[故障排查](/publish/troubleshooting#github-对模板下载限流http-403)。
 
-[Upgrade a Nimbus site](/publish/upgrading) puts these in order.
+[升级 Nimbus 站点](/publish/upgrading)按顺序讲解了这些步骤。

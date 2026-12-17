@@ -1,47 +1,47 @@
 ---
-title: Add components and features
-description: Install components, utilities, and features from the registry with nimbus-docs add.
+title: 添加组件与特性
+description: 用 nimbus-docs add 从注册表安装组件、工具函数与特性。
 aiGenerated: true
 sidebar:
   order: 5
-  label: Add components
+  label: 添加组件
 ---
 
-`nimbus-docs add <slug>` installs from the [registry](/registry). It works in two modes depending on what you're adding — files copy in, or a recipe hands off to a coding agent.
+`nimbus-docs add <slug>` 从[注册表](/registry)安装内容。根据安装对象的不同，它有两种工作模式——要么直接复制文件，要么由配方移交给编码智能体处理。
 
-## Components and utilities
+## 组件与工具函数
 
-For `registry:ui` and `registry:lib` slugs, the CLI resolves dependencies, copies files into your repo, and installs any npm packages they need:
+对于 `registry:ui` 与 `registry:lib` 的 slug，CLI 会解析依赖、把文件复制进你的仓库，并安装它们所需的 npm 包：
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add accordion" />
 
 <Steps>
-  <Step title="Resolve dependencies">
-    The CLI walks the slug's `registryDependencies` and npm `dependencies` transitively.
+  <Step title="解析依赖">
+    CLI 会沿着该 slug 的 `registryDependencies` 与 npm `dependencies` 逐层遍历。
   </Step>
-  <Step title="Copy files">
-    Each file lands at its declared path — `src/components/ui/<slug>/`, `src/lib/`, etc.
+  <Step title="复制文件">
+    每个文件都落到其声明的路径——`src/components/ui/<slug>/`、`src/lib/` 等。
   </Step>
-  <Step title="Register globals">
-    Components used in MDX without an import must be added to `src/components.ts`. The CLI tells you which.
+  <Step title="注册全局组件">
+    在 MDX 中未经导入就使用的组件，必须加入 `src/components.ts`。CLI 会告诉你需要加哪些。
   </Step>
 </Steps>
 
-Once installed, the component lives in your repo — edit it freely. To reinstall a component you already have, pass `--overwrite`: it replaces files you haven't edited and asks about the ones you have. `--yes` alone still keeps your files; `--overwrite --yes` replaces edited files too. [CLI](/cli#nimbus-docs-add-slug) has every flag.
+安装完成后，组件就位于你的仓库中——随便改。要重装一个已有的组件，传 `--overwrite`：它会替换你没有编辑过的文件，并就编辑过的文件向你确认。只传 `--yes` 仍会保留你的文件；`--overwrite --yes` 则连编辑过的文件也一并替换。所有标志位见 [CLI](/cli#nimbus-docs-add-slug)。
 
-## Features
+## 特性
 
-For `registry:feature` slugs there's nothing to copy. The recipe is a Markdown prompt a coding agent reads, adapts to your project, and applies:
+对于 `registry:feature` 的 slug，没有文件可复制。配方是一段 Markdown 提示词，由编码智能体读取、按你的项目调整并落地执行：
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add 404-page" />
 
-If a coding agent is detected in the environment, the CLI prints the recipe to stdout for it to consume. Otherwise pipe it yourself:
+如果环境中检测到编码智能体，CLI 会把配方打印到 stdout 供其使用。否则请自行通过管道传递：
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add 404-page --print | claude" />
 
-## Browse what's available
+## 浏览可用内容
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="list" />
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="list --type ui" />
 
-Every shipped component also has a showcase at [/components](/components) — preview, props, and the install command. See the [CLI](/cli) reference for all flags.
+每个随附的组件在 [/components](/components) 都有展示页——预览、props 与安装命令。全部标志位见 [CLI](/cli) 参考。

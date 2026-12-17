@@ -3,7 +3,7 @@ title: 在指南中展示 API 数据
 description: 按坐标把某个操作的请求、响应、字段或操作列表放进指南，让它跟随规范变化。
 sidebar:
   order: 1.5
-  label: In guides
+  label: 在指南中
 ---
 
 指南可以用三个组件展示 API 参考的一部分：`ApiExample`、`ApiFields` 与 `ApiOperations`。每个都接受[坐标](/api-reference/citations/)——即[引用](/api-reference/citations/)所用的名称——而不是复制的值。规范一变，指南随之而变。
@@ -96,10 +96,10 @@ export const components = {
 
 组件按构建时规范的现状读取，因此类型、描述或默认值的变化会在下次构建时显现。
 
-- **移除或重命名：**指南点名了规范中已不存在的操作、字段或示例时，构建失败。
-- **响应路径：**`response` 路径对照响应的示例校验，而非其 schema。
-- **弃用：**被弃用的字段会在其表格行中标注 "deprecated"，被弃用的操作名则加删除线。
-- **版本：**不带版本的坐标跟随默认版本。`api@v1:getForecast` 可固定某个版本。
+- **移除或重命名**：指南点名了规范中已不存在的操作、字段或示例时，构建失败。
+- **响应路径**：`response` 路径对照响应的示例校验，而非其 schema。
+- **弃用**：被弃用的字段会在其表格行中标注 "deprecated"，被弃用的操作名则加删除线。
+- **版本**：不带版本的坐标跟随默认版本。`api@v1:getForecast` 可固定某个版本。
 
 ## 写错会让构建失败
 

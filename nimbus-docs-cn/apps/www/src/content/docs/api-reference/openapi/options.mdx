@@ -4,7 +4,7 @@ description: api 条目与 API 版本接受的每个键：类型、默认值与�
 aiGenerated: true
 sidebar:
   order: 5
-  label: Options
+  label: 选项
 ---
 
 Nimbus 配置中的每条 `api` 条目声明一份 API 参考。搭建方法见[搭建 OpenAPI 参考](/api-reference/openapi/setup)。
@@ -72,7 +72,7 @@ api: [
 | `/llms.txt` 与 `/llms-full.txt` | 全站页面索引与完整 Markdown 文档。 |
 | `/nimbus-api/coordinates.json`、`/nimbus-api/coordinates/…` | 公开的坐标索引与每个 API 版本一个文件，由 Nimbus 在每个站点上服务（无 `api` 时为空索引）。见[引用托管在别处的 API](/api-reference/citations#引用托管在别处的-api)。 |
 | `/api/index/<n>/` | [API 首页](/api-reference/large-apis#api-首页)的后续部分（`noindex`）。 |
-| `/api/openapi.json` | 发布的规范；其他版本在 `/api/<version>/openapi.json`。见[发布的规范](#published-spec)。 |
+| `/api/openapi.json` | 发布的规范；其他版本在 `/api/<version>/openapi.json`。见[发布的规范](#发布的规范)。 |
 | `/.well-known/api-catalog` 与 `/.well-known/ard.json` | 站点的 API 目录与发现清单，列出每个可见版本。 |
 
 项目中启用了相应特性时，API 条目还会加入既有的 Pagefind 搜索、sitemap 与 OG 图片路由。

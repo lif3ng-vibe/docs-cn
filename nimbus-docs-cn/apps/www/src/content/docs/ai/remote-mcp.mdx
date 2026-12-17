@@ -1,31 +1,31 @@
 ---
-title: Remote MCP server
-description: Serve your documentation to agents over MCP from the site's own server, with list_pages and get_page.
+title: 远程 MCP 服务器
+description: 通过 MCP 在站点自己的服务器上向智能体提供文档，含 list_pages 与 get_page 两个工具。
 aiGenerated: true
 sidebar:
   order: 5
-  label: Remote MCP
+  label: 远程 MCP
 ---
 
 import PackageManagers from "@/components/ui/package-managers/PackageManagers.astro";
 
-With `agents: { mcp: true }`, the site serves a remote [MCP](https://modelcontextprotocol.io/) server at `/mcp`. Any MCP client that speaks Streamable HTTP can connect, without a key, and read the documentation through two tools: `list_pages` and `get_page`. The server runs inside the site's own server output, so there is nothing else to deploy.
+配置 `agents: { mcp: true }` 后，站点会在 `/mcp` 提供一个远程 [MCP](https://modelcontextprotocol.io/) 服务器。任何支持 Streamable HTTP 的 MCP 客户端都无需密钥即可连接，并通过两个工具读取文档：`list_pages` 与 `get_page`。该服务器运行在站点自己的 server 输出之内，因此不需要额外部署任何东西。
 
-The server reads what the build already publishes: the pages and Markdown versions behind `llms.txt` and site search. There is no search tool; agents list pages and read them, or fetch `llms.txt` and the `.md` URLs directly.
+服务器读取的内容就是构建已经发布的：`llms.txt` 与站点搜索背后的页面和 Markdown 版本。它没有搜索工具；智能体可以列出页面再逐个阅读，或直接抓取 `llms.txt` 与各 `.md` URL。
 
-## Turn it on
+## 开启服务器
 
-The server needs a server adapter, because `/mcp` answers requests at run time. If the site is static, add the adapter for the host you deploy to: `cloudflare`, `netlify`, `node` or `vercel`. For a Node server:
+服务器需要服务器适配器，因为 `/mcp` 要在运行时响应请求。如果站点是静态的，请为你的部署目标添加适配器：`cloudflare`、`netlify`、`node` 或 `vercel`。以 Node 服务器为例：
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add adapter-node" />
 
-On a site with no `rendering` policy, `add adapter-cloudflare` also sets `rendering: { default: "request" }`, so docs and API pages render on request. The server doesn't need that: to keep them prerendered, set `rendering: { default: "build" }`. The server itself only needs `/mcp` and its card on request.
+在未设置 `rendering` 策略的站点上，`add adapter-cloudflare` 还会同时设置 `rendering: { default: "request" }`，让 docs 与 API 页面按请求渲染。服务器并不需要这一点：想让它们保持预渲染，设 `rendering: { default: "build" }` 即可。服务器自身只要求 `/mcp` 及其卡片按请求服务。
 
-Install the MCP server SDK in the project. It is an optional dependency of Nimbus: sites without the server never install it.
+在项目中安装 MCP 服务器 SDK。它是 Nimbus 的可选依赖：不开服务器的站点永远不会安装它。
 
 <PackageManagers pkg="@modelcontextprotocol/server@2" />
 
-Then turn the server on in the Nimbus config:
+然后在 Nimbus 配置中开启服务器：
 
 ```ts title="astro.config.ts"
 const nimbusConfig = defineNimbusConfig({
@@ -35,77 +35,77 @@ const nimbusConfig = defineNimbusConfig({
 });
 ```
 
-A build with `agents.mcp` and no server adapter, or without the SDK installed, stops with a message that says what to add; `nimbus-docs check` reports both before a build.
+配置了 `agents.mcp` 却没有服务器适配器、或没装 SDK 的构建会中止并提示缺什么；`nimbus-docs check` 会在构建前把两者都报告出来。
 
-To turn it off, set `agents.mcp` to `false`: `/mcp`, the card and the Copy MCP URL action go away. You can then remove `@modelcontextprotocol/server`, and the adapter if nothing else on the site renders on request.
+要关闭它，把 `agents.mcp` 设为 `false`：`/mcp`、卡片与复制 MCP URL 按钮都会消失。随后你可以移除 `@modelcontextprotocol/server`；如果站点没有其他按请求渲染的内容，适配器也可以一并移除。
 
-## Try it locally
+## 在本地试用
 
-`astro dev` serves `/mcp`, without an adapter, from the last content sync. List the tools with the MCP Inspector, at the address `astro dev` prints, with the `base` path, and as `/mcp/` under `trailingSlash: "always"`:
+`astro dev` 会依据上一次内容同步在 `/mcp` 提供服务，无需适配器。用 MCP Inspector 列出工具，地址用 `astro dev` 打印的地址加上 `base` 路径；在 `trailingSlash: "always"` 下则是 `/mcp/`：
 
 <PackageManagers pkg="@modelcontextprotocol/inspector" type="dlx" args="--cli http://localhost:4321/mcp --transport http --method tools/list" />
 
-To try the production build, run it as the adapter does in production: `node dist/server/entry.mjs` on Node (set `HOST` and `PORT`), or `wrangler dev` on Cloudflare.
+要试用生产构建，按适配器在生产环境的方式运行它：Node 上执行 `node dist/server/entry.mjs`（设置 `HOST` 与 `PORT`），Cloudflare 上执行 `wrangler dev`。
 
-The URLs the server returns, and the Copy MCP URL action, use `site`, not the local address, so point your client at the local address yourself.
+服务器返回的 URL 以及复制 MCP URL 按钮使用的都是 `site`，而不是本地地址，所以请自行把客户端指向本地地址。
 
-## What the site serves
+## 站点提供什么
 
-| Path | What it is |
+| 路径 | 是什么 |
 | --- | --- |
-| `/mcp` | The server. `POST` one JSON-RPC message per request (a batch array gets `400`); each answer is one `application/json` body, and a notification gets `202`; `GET` and `DELETE` answer `405`, since the server is stateless and keeps no sessions. A `POST` whose `Content-Type` isn't `application/json`, or a `DELETE` without a `Content-Type`, from anywhere but the site's own `Origin` gets Astro's origin-check `403` instead. `OPTIONS` answers the browser preflight. |
-| `/mcp/server-card` | The [Server Card](https://github.com/modelcontextprotocol/ext-server-card): the server's name, the installed Nimbus version, a description and the endpoint URL, served on request as `application/mcp-server-card+json` with `Access-Control-Allow-Origin: *`, cacheable for five minutes (`Cache-Control: public, max-age=300, s-maxage=300`). |
+| `/mcp` | 服务器本体。每个请求 `POST` 一条 JSON-RPC 消息（批次数组得到 `400`）；每个应答是一个 `application/json` 响应体，通知则得到 `202`；`GET` 与 `DELETE` 返回 `405`，因为服务器无状态、不保留会话。`Content-Type` 不是 `application/json` 的 `POST`，或没有 `Content-Type` 的 `DELETE`，只要来源不是站点自己的 `Origin`，得到的将是 Astro 源检查的 `403`。`OPTIONS` 应答浏览器预检。 |
+| `/mcp/server-card` | [Server Card](https://github.com/modelcontextprotocol/ext-server-card)：服务器的名称、所装 Nimbus 版本、一段描述与端点 URL，按请求以 `application/mcp-server-card+json` 提供，带 `Access-Control-Allow-Origin: *`，可缓存五分钟（`Cache-Control: public, max-age=300, s-maxage=300`）。 |
 
-The card is listed in `/.well-known/ai-catalog.json` (unless `agents.discovery` is `false`), and `llms.txt` names the endpoint, so agents that start from either find the server. The server's name is the site's hostname reversed plus `/docs`: `docs.example.com` becomes `com.example.docs/docs`. A site on `localhost` or an IP address is `local.nimbus/docs`.
+这张卡片列在 `/.well-known/ai-catalog.json` 中（`agents.discovery` 为 `false` 时除外），`llms.txt` 也写明该端点，所以从任一入口出发的智能体都能找到服务器。服务器的名称是站点主机名倒序加 `/docs`：`docs.example.com` 变成 `com.example.docs/docs`。`localhost` 或 IP 地址上的站点则是 `local.nimbus/docs`。
 
-Under a `base`, both paths sit under it: `https://docs.example.com/docs/mcp`. With `trailingSlash: "always"`, they're `/mcp/` and `/mcp/server-card/`.
+配置了 `base` 时，两个路径都位于它之下：`https://docs.example.com/docs/mcp`。设为 `trailingSlash: "always"` 时，二者是 `/mcp/` 与 `/mcp/server-card/`。
 
-Use exactly that form. The other one gets a `404` in `astro dev`, and a redirect in production that MCP clients can't follow. The card, `llms.txt` and the Copy MCP URL action all give the right form.
+请使用且只使用这一种形态。另一种在 `astro dev` 中会得到 `404`，在生产环境中会得到 MCP 客户端无法跟随的重定向。卡片、`llms.txt` 与复制 MCP URL 按钮给出的都是正确形态。
 
-A page, content entry or public file at either path fails the build, since the server would hide it.
+任一路径上若存在页面、内容条目或公开文件，构建会失败——否则服务器会把它挡住。
 
-## The tools
+## 工具
 
-**`list_pages`** returns pages 200 at a time, each with its `title`, `url` and `section`, plus `description`, `version` and `markdownUrl` when it has them (`markdownUrl` only when the site serves page Markdown; see [Serve the surfaces you want](/ai/publish-markdown#serve-the-surfaces-you-want)). Pass `nextCursor` back as `cursor` for the next batch.
+**`list_pages`** 每次返回 200 个页面，每个带 `title`、`url` 与 `section`，有则附 `description`、`version` 与 `markdownUrl`（`markdownUrl` 仅在站点提供页面 Markdown 时出现；参见[按需裁剪要发布的输出](/ai/publish-markdown#按需裁剪要发布的输出)）。把 `nextCursor` 作为 `cursor` 传回即可取下一批。
 
-- **`section`** filters by the first path segment: `guide` for `/guide/install/`, or `index` for a root page.
-- **`version`** filters by one of the site's [docs versions](/reference/configuration#site-config). Pages outside the docs versions, such as an API reference, appear only unfiltered.
+- **`section`** 按第一段路径筛选：`/guide/install/` 对应 `guide`，根页面则是 `index`。
+- **`version`** 按站点的某个 [docs 版本](/reference/configuration#站点配置)筛选。docs 版本之外的页面（例如某份 API 参考）只有在不筛选时才会出现。
 
 ```json
 { "section": "guide" }
 ```
 
-**`get_page`** returns one page as Markdown: `{ "title", "url", "content" }`, plus `markdownUrl` when the site serves page Markdown. Pass the `url` that `list_pages` returned, or a site-relative path such as `/guide/`; only the path of an absolute URL is used. Pages over about 100,000 characters are cut with `"truncated": true` and a `nextOffset`; pass it back as `offset` to read on, or fetch the `markdownUrl` when there is one. The MCP server reads every page's Markdown whether or not the site publishes it at a URL.
+**`get_page`** 以 Markdown 返回一个页面：`{ "title", "url", "content" }`，站点提供页面 Markdown 时还附 `markdownUrl`。传 `list_pages` 返回的 `url`，或站点相对路径如 `/guide/`；绝对 URL 只取其路径。超过约 100,000 字符的页面会被截断，返回 `"truncated": true` 与一个 `nextOffset`；把它作为 `offset` 传回即可继续阅读，若有 `markdownUrl` 也可以直接抓取。无论站点是否在 URL 上发布页面 Markdown，MCP 服务器都能读到每一页的 Markdown。
 
 ```json
 { "url": "https://docs.example.com/guide/" }
 ```
 
-Both tools return JSON in a text content block. Errors come back in the result with `isError` set, as `{ "error": { "code", "message" } }`:
+两个工具都在文本 content 块中返回 JSON。错误以 `isError` 置位的结果形式返回，形如 `{ "error": { "code", "message" } }`：
 
-| Code | Meaning |
+| 代码 | 含义 |
 |---|---|
-| `invalid_input` | An unknown version, or a cursor from other filters. Arguments that don't match the schema get the MCP SDK's message instead. |
-| `not_found` | No published page at that URL. |
-| `unavailable` | The site's published files couldn't be read. |
+| `invalid_input` | 版本不存在，或游标来自其他筛选条件。与 schema 不匹配的参数则返回 MCP SDK 的消息。 |
+| `not_found` | 该 URL 上没有已发布的页面。 |
+| `unavailable` | 站点的已发布文件无法读取。 |
 
-## Which pages
+## 哪些页面
 
-The tools see the pages that have a Markdown version: collections made with `docsCollection()` and `apiCollection()`, in every rendering mode. A collection defined by hand with Astro's `defineCollection` has no Markdown version and is not listed, the same as in `llms.txt`.
+工具能看到拥有 Markdown 版本的页面：由 `docsCollection()` 与 `apiCollection()` 创建的集合，无论何种渲染模式。用 Astro 的 `defineCollection` 手工定义的集合没有 Markdown 版本，因此不会被列出——与 `llms.txt` 一致。
 
-`list_pages` matches site search: it leaves out `noindex` pages unless they set `searchable: true`, and deprecated versions unless you ask for one. Drafts and hidden versions are never listed or served.
+`list_pages` 与站点搜索对齐：除非设置了 `searchable: true`，`noindex` 页面会被排除；除非你点名要某个已弃用的版本，否则它也被排除。草稿与隐藏版本永远不会被列出或提供。
 
-`get_page` also reads `noindex` pages by URL. An API URL with `?version=` resolves to the default version, the one with Markdown.
+`get_page` 还能按 URL 读取 `noindex` 页面。带 `?version=` 的 API URL 会解析到默认版本，也就是拥有 Markdown 的那个版本。
 
-A homepage made in `src/pages` instead of a content entry isn't a page here: `get_page` with `/` finds nothing, and `/index.md` serves the `llms.txt` index instead.
+用 `src/pages` 而非内容条目做成的首页在这里不算页面：`get_page` 传 `/` 找不到任何东西，`/index.md` 返回的则是 `llms.txt` 索引。
 
-## Connect a client
+## 连接客户端
 
-Give the client the endpoint URL using its own remote MCP setup instructions. Configuration formats differ between clients.
+按客户端自己的远程 MCP 接入说明，把端点 URL 提供给它。各客户端的配置格式互不相同。
 
-The starter's docs layout shows a **Copy MCP URL** page action whenever the server is on. Clicking it copies the endpoint URL and briefly changes the label to **Copied**.
+服务器开启时，起步模板的 docs 布局会显示一个**复制 MCP URL**的页面操作。点击它会复制端点 URL，并把标签短暂改为**已复制**。
 
-Then in `src/layouts/DocsLayout.astro`, pass it to `PageActions`, which renders it after its own actions:
+然后在 `src/layouts/DocsLayout.astro` 中把它传给 `PageActions`，它会渲染在自己的操作之后：
 
 ```astro title="src/layouts/DocsLayout.astro"
 ---
@@ -118,20 +118,20 @@ import { capabilities } from "virtual:nimbus/agent-capabilities";
 </PageActions>
 ```
 
-The guard keeps the action's script off sites without the server. A `PageActions` copied before the slot existed doesn't render children: update it with `nimbus-docs add page-actions --overwrite`, or keep `<ConnectMcp />` after it.
+这个判断让没有开服务器的站点不加载该操作的脚本。在 slot 出现之前复制的 `PageActions` 不会渲染子内容：用 `nimbus-docs add page-actions --overwrite` 更新它，或把 `<ConnectMcp />` 放在它后面。
 
-## Limits and safety
+## 限制与安全
 
-The server is read-only and public. It serves what the site already publishes, with `Access-Control-Allow-Origin: *` so browser clients can connect. There's no authentication, so keep private docs behind your own access control.
+服务器只读且公开。它提供站点已经发布的内容，并带 `Access-Control-Allow-Origin: *`，让浏览器客户端也能连接。没有身份验证，所以私有文档请置于你自己的访问控制之后。
 
-A malformed or `null` `Origin` header gets `403`, and a body over 64 KB gets `413`.
+格式错误或为 `null` 的 `Origin` 头得到 `403`，超过 64 KB 的请求体得到 `413`。
 
-Rate limiting is the host's job: add a rule for the `/mcp` path in its firewall, or in a proxy in front of the site. The server itself does none.
+限流是主机方的职责：在其防火墙中为 `/mcp` 路径加一条规则，或在站点前面的代理里加。服务器自身不做限流。
 
-## Adapters
+## 适配器
 
-Nimbus tests the server on the Node and Cloudflare adapters. Node reads the published Markdown from `dist/client`; Cloudflare reads it through the asset binding.
+Nimbus 在 Node 与 Cloudflare 适配器上测试过该服务器。Node 从 `dist/client` 读取已发布的 Markdown；Cloudflare 通过资产绑定读取。
 
-Other adapters work when the server can read `dist/client` or fetch it from the site's URL; test a `tools/call` on the deployed site. A preview behind access protection answers that fetch with `401`, and the tools report `unavailable`.
+其他适配器只要能读到 `dist/client`、或能从站点 URL 抓取它即可工作；请在部署后的站点上测试一次 `tools/call`。处于访问保护之后的预览环境对该抓取返回 `401`，工具会报告 `unavailable`。
 
-With the server on, the server bundle carries the MCP SDK, about 140 KB gzipped, loaded the first time `/mcp` is called.
+开启服务器后，server bundle 会带上 MCP SDK，gzip 后约 140 KB，在首次调用 `/mcp` 时加载。

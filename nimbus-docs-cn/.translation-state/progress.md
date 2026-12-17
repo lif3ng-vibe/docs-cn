@@ -40,8 +40,8 @@ A 类 removed 19 篇：docs 根 7 页（get-started/index/installation/philosoph
 | 0 快照推进（机械，不翻译） | 非 md 全量推进至 `516fe1ae` + B 类 md 原样落盘 + removed 全部删除（含 A 类 19 篇与引用清理）+ `pnpm install --frozen-lockfile` 两段构建冒烟 | — | ✅ 5f9708c1 |
 | 1 改·核心文档 | docs 17 篇（旧译文复用，4 篇大改重译） | 17 | ✅ 0ecf8c7b |
 | 2 改·组件 | components 29 篇（多为新增段增量翻译） | 29 | ✅ 0e8125fa |
-| 3 增·新一级分区 | reference 6 + api-reference 13（含 openapi 7）+ content-sources 3 + publish 6 + deploy 4 | 32 | ✅（批次 4 commit 回填 sha） |
-| 4 增·docs 其余分区 | style-guide 10 + ai 6 + styling 6 + docs 根 5（quickstart/why-nimbus/migrate/glossary/community-recipes）+ writing 2 + navigation 2 + partials 1 | 32 | ⬜ |
+| 3 增·新一级分区 | reference 6 + api-reference 13（含 openapi 7）+ content-sources 3 + publish 6 + deploy 4 | 32 | ✅ 8c102442 |
+| 4 增·docs 其余分区 | style-guide 10 + ai 6 + styling 6 + docs 根 5（quickstart/why-nimbus/migrate/glossary/community-recipes）+ writing 2 + navigation 2 + partials 1 | 32 | ⬜（上一轮 429 中断未提交，本轮重做） |
 | 5 增·blog+组件 + 终检 | blog 4 + components 4 + 残留扫描 + CJK 粗体闭合 + 带 base 构建演练 + progress 收官 → STATUS=done | 8 | ⬜ |
 
 ## 批次 0 实录（2026-12-16）
@@ -85,3 +85,26 @@ A 类 removed 19 篇：docs 根 7 页（get-started/index/installation/philosoph
 - 工具化锚点回修：github-slugger 校验器 + en→zh 映射改写器（/tmp 临时工具，不入库）；本轮修复 44 条跨页英文锚点 → 中文 slug（含批次 1 遗留的 cli.mdx→linting#检查链接）
 - 生成式锚点表 78 份落盘 .anchor-maps/b6-sync-generated/（批次 1-3 全部文件）
 - 残留扫描：32 篇剥离代码后 CJK 全覆盖（两篇 index 落地页为短链表页，符合预期）
+
+## 批次 4 续跑实录（2026-12-17，/continue 后）
+
+- 上一轮批次 4 翻译死于 429 额度中断，工作树无未提交译文（git status 干净），32 篇全部重做
+- 环境已重建：上游克隆 /tmp/nimbus-upstream @ `516fe1ae`、pnpm install --frozen-lockfile、批次清单 /tmp/nimbus-sync/lists/（b4=32 篇 / b5-pages=8 篇）
+- 终检工具重建于 /tmp/nimbus-sync/tools/：anchor-repair.cjs（en→zh 锚点改写器，dict 356 条来自全部历史锚点表；修复了 path 组吞锚点、外链误报、等值重写三类缺陷）+ bold-scan.cjs（v3 CommonMark 侧翼感知，src/dist 两模式）
+- 批次 3 交付物终检补漏：16 处 CJK 粗体闭合缺陷已修（guide-components 4 / code-samples 4 / spec-sources 4 / versions 6——闭合 ** 前全角标点 + 后接正文会渲染字面 **，句读移出粗体）；批次 1-3 遗留 18 条英文侧边栏标签已汉化（label 与页题对齐；OpenAPI/Notion/Cloudflare 等产品名保留）
+- pages-and-routing.mdx 的 #url 锚点核实：上游标题现为 ## URLs（#urls），我方中文标题「URL」→ #url 自洽，不改
+- 两个翻译子代理并行中（4A=style-guide 10 + ai 5；4B=styling 6 + docs 根 5 + writing 2 + navigation 2 + partials 1 + ai/remote-mcp）
+
+## 批次 4 实录（2026-12-17）
+
+- 32 篇全部译完（4A=style-guide 10 + ai 5 / 4B=styling 6 + docs 根 5 + writing 2 + navigation 2 + partials 1 + ai/remote-mcp）；frontmatter 键结构与代码围栏数与上游 32/32 零漂移
+- 约定锚点全部精确落位：collections「添加一个集合/集合 URL」、package-api「URL/在你的页面上显示 API 侧边栏/Markdown 插件」、add-components title「添加组件与特性」
+- 锚点回修：跨页 6 条 + 同页 7 条英文锚点改写为中文 slug（改写后逐条在 dist HTML 验证 id 存在）；cli.mdx 与 pages-and-routing 两处英文锚点核实自洽不改
+- 批次 2/3 交付物补漏（上轮死前未跑过终检构建，本轮构建暴露）：
+  - pagination.mdx frontmatter keys 描述行 YAML 引号未闭合（唯一坏 frontmatter，全站扫描确认）→ 补闭合引号
+  - accordion/collapsible.mdx 多行 import 被截断（丢 AccordionTrigger 等 + 闭合行）→ 按上游恢复；46 篇批量核对 import 零漂移
+  - 16 处 CJK 粗体闭合缺陷已修；18 条英文侧边栏标签已汉化；4 处 badge.text 已译（从这里开始/新）
+- GLOSSARY 补 6 个表外术语定稿（coordinate/prepared page/slice/templates tag/Markdown version/upgrade entry）
+- **部署适配（重要发现，回帖已披露）**：新快照上游把 docs/components 集合改为按请求渲染（output:server + rendering.collections request）——静态 Pages 会失去全部文档页。按框架文档化路径适配：rendering 翻回 `"build"`（框架默认，AGENTS.md 审计项「output 匹配部署目标」同口径）+ `nimbus-docs check --fix` 给 5 个路由文件补 prerender/getStaticPaths（与首轮静态部署同构）。同时发现批 0 原样推进把首轮的 DOCS_SITE/DOCS_BASE env 适配覆盖掉了 → 按 92ff3eab 旧配置移植：env site/base、locale zh-CN、中文站描述、sidebar 组标签汉化（组件/社区配方/术语表/更新日志）
+- 带 base 构建演练全绿：200 页静态 HTML（与批次 0 基线数一致）、canonical/资源/内链全前缀、html lang=zh-CN、**118/118 内容页 CJK 全覆盖**（changelog 为 Q2 豁免的英文 release notes）、粗体 dist 扫描 0、pagefind 落位
+- 锚点表 32 份落盘 .anchor-maps/sync-batch4/

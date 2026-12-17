@@ -1,3 +1,4 @@
 import { llmsSectionRoute } from "@cloudflare/nimbus-docs/agent-endpoints";
 
-export const { GET } = llmsSectionRoute();
+export const prerender = true;
+export const { GET, getStaticPaths } = llmsSectionRoute();

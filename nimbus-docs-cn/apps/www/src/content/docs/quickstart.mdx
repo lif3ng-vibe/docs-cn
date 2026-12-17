@@ -1,40 +1,40 @@
 ---
-title: Quickstart
-description: Run a Nimbus docs site on your machine in five minutes.
+title: 快速上手
+description: 五分钟内在本机跑起一个 Nimbus 文档站点。
 audience: human
 aiGenerated: true
 sidebar:
   order: 0.1
   badge:
-    text: Start here
+    text: 从这里开始
     variant: tip
 ---
 
-By the end you'll have a docs site running locally, with a page you've edited.
+读完本页，你就会有一个在本地运行的文档站点，并且改过其中一个页面。
 
-## Prerequisites
+## 准备工作
 
-- Node 22.23.4 or later (`node --version`)
+- Node 22.23.4 或更高版本（`node --version`）
 
-## Steps
+## 步骤
 
 <Steps>
-  <Step title="Create the site">
+  <Step title="创建站点">
     <PackageManagers type="create" pkg="@cloudflare/nimbus-docs@latest" args="my-docs --yes" />
   </Step>
-  <Step title="Start the dev server">
+  <Step title="启动开发服务器">
     ```sh
     cd my-docs
     ```
 
     <PackageManagers pkg="dev" type="run" />
   </Step>
-  <Step title="Edit the home page">
-    Open `src/content/docs/index.mdx`, change the title, and save.
+  <Step title="编辑首页">
+    打开 `src/content/docs/index.mdx`，改掉标题，保存。
   </Step>
 </Steps>
 
-## You should see
+## 你会看到
 
 ```text
  astro  v<version> ready in <n> ms
@@ -42,12 +42,12 @@ By the end you'll have a docs site running locally, with a page you've edited.
 ┃ Network  use --host to expose
 ```
 
-Open `http://localhost:4321/`: your site, with your new title and a sidebar. The scaffolder wrote the layouts, components and styles into `my-docs/`, and they're yours to change.
+打开 `http://localhost:4321/`：这就是你的站点，带着新标题和一个侧边栏。脚手架已把布局、组件与样式写进 `my-docs/`，它们都归你改动。
 
-[Search](/navigation/search) reads an index the build writes, so it answers once you run `npm run build`, then `npm run preview`.
+[搜索](/navigation/search)读取构建期写出的索引，所以先运行 `npm run build`，再运行 `npm run preview`，它就能应答。
 
-## Next step
+## 下一步
 
-[Pages and routing](/writing/pages-and-routing): add your first real page.
+[页面与路由](/writing/pages-and-routing)：添加你的第一个正式页面。
 
-Also: [Deploy to Cloudflare](/deploy/cloudflare) · [Project structure](/project-structure)
+另见：[部署到 Cloudflare](/deploy/cloudflare) · [项目结构](/project-structure)

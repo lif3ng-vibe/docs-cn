@@ -94,6 +94,12 @@
 | Destructive | 危险操作 | 按钮 variant |
 | scroll-spy | 滚动侦测（scroll-spy） | 首次出现附原文 |
 | FOUC | 无闪烁（FOUC） | 首次出现附原文 |
+| coordinate | 坐标（coordinate） | API 引用页面寻址（`api@v1:GET /x`）；首次出现附原文 |
+| prepared page | 预备页面（prepared page） | 内容溯源语境 |
+| slice | 切片（slice） | 局部构建语境（publish/changed-slices 同源） |
+| templates tag | 模板标签（templates tag） | `templates-v<version>` 标签 |
+| Markdown version | Markdown 版本 | 页面的 .md 形态，供智能体读取 |
+| upgrade entry | 升级条目（upgrade entry） | 升级迁移步骤单元 |
 
 ## Aside/Aside 类提示标签
 

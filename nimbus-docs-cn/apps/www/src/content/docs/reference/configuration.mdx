@@ -4,7 +4,7 @@ description: defineConfig 与 Nimbus 集成接受的全部选项。
 aiGenerated: true
 sidebar:
   order: 1
-  label: Nimbus config
+  label: Nimbus 配置
 ---
 
 Nimbus 在 `astro.config.ts` 中配置。来自 `@cloudflare/nimbus-docs` 的 `defineConfig`（导入为 `defineNimbusConfig`，以免与 Astro 自己的 `defineConfig` 冲突）为站点配置提供类型；`nimbus()` 集成则接收这份配置以及构建期选项。
@@ -131,8 +131,8 @@ Nimbus 读取 Astro 的 [`trailingSlash`](https://docs.astro.build/en/reference/
 | `markdown.processor` | Sätteri | 自定义 Astro Markdown processor。设置后，下列选项中除 `componentMap` 与 `partialResolver` 外均被忽略。 |
 | `markdown.features` | — | Sätteri 语法特性，例如 `{ headingAttributes: true }` 或 `{ math: true }`。Nimbus 的每个 pass 都以它们读取 Markdown。 |
 | `markdown.mdastPlugins` | `[]` | Sätteri mdast 插件，按顺序运行。 |
-| `markdown.hastPlugins` | `[]` | Sätteri hast 插件，在 Shiki 之后按顺序运行。现成插件见[包 API](/styling/package-api#markdown-plugins)。 |
-| `markdown.componentMap` | — | 你自己的 MDX 组件在生成 Markdown 中的呈现方式。参见[自定义生成的 Markdown](#customize-generated-markdown)。 |
+| `markdown.hastPlugins` | `[]` | Sätteri hast 插件，在 Shiki 之后按顺序运行。现成插件见[包 API](/styling/package-api#markdown-插件)。 |
+| `markdown.componentMap` | — | 你自己的 MDX 组件在生成 Markdown 中的呈现方式。参见[自定义生成的 Markdown](#自定义生成的-markdown)。 |
 | `markdown.partialResolver` | — | 在生成 Markdown 中把静态 `<Render>` 属性映射到局部片段 ID。 |
 | `sitemap`            | 设置 `site` 后启用      | 设 `false` 禁用。                                                                                                                                                                                                                                      |
 | `mdx`                | —                       | 透传给 Astro MDX 集成的选项。其行为仍由 processor 决定。                                                                                                                                                                                               |

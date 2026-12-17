@@ -13,18 +13,23 @@ import redirects from "./redirects.json" with { type: "json" };
 // pages production doesn't have yet.
 const previewBranch = process.env.WWW_NOINDEX === "1" ? process.env.WORKERS_CI_BRANCH : undefined;
 const alias = previewBranch?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-const site = alias && alias !== "main" ? `https://${alias}.nimbus-docs.com` : "https://nimbus-docs.com";
+// 部署位置可用环境变量覆盖（GitHub Pages 项目页：DOCS_SITE=https://<user>.github.io
+// DOCS_BASE=/docs-cn/<slug>/）。缺省保持上游官方站配置。
+const site = process.env.DOCS_SITE || (alias && alias !== "main" ? `https://${alias}.nimbus-docs.com` : "https://nimbus-docs.com");
+const base = process.env.DOCS_BASE || "/";
 
 const nimbusConfig = defineNimbusConfig({
   site,
   title: "Nimbus",
-  description: "Nimbus is a documentation framework for Astro: docs for humans and agents, in your repo.",
-  locale: "en",
+  description: "Nimbus 是面向 Astro 的文档框架：文档写给人也写给智能体，就在你的仓库里。",
+  locale: "zh-CN",
   github: "https://github.com/cloudflare/nimbus",
-  socialImageAlt: "Nimbus documentation preview",
-  // Pages render on request so each answers `Accept: text/markdown` at its
-  // own URL; the MCP server needs the Worker anyway.
-  rendering: { collections: { docs: "request", components: "request" } },
+  socialImageAlt: "Nimbus 文档预览",
+  // Upstream renders docs/components per-request for their Cloudflare Worker
+  // (Accept: text/markdown + MCP). This mirror deploys to GitHub Pages
+  // (static), so collections fall back to the framework default "build" —
+  // every docs/components page is prerendered into dist/client.
+  rendering: { collections: { docs: "build", components: "build" } },
   agents: { mcp: true },
   editPattern: "https://github.com/cloudflare/nimbus/edit/main/apps/www/{path}",
   // The sidebar follows the content tree: each top-level folder's index.mdx
@@ -34,20 +39,20 @@ const nimbusConfig = defineNimbusConfig({
     defaultCollapsed: true,
     items: [
       { autogenerate: { collection: "docs" } },
-      { label: "Components", icon: "ph:puzzle-piece", autogenerate: { collection: "components" } },
+      { label: "组件", icon: "ph:puzzle-piece", autogenerate: { collection: "components" } },
       // The showcase is an Astro page (src/pages/community-recipes/), so the
       // group is listed here rather than from the content tree.
       {
-        label: "Community recipes",
+        label: "社区配方",
         icon: "ph:users-three",
         items: [
-          { label: "Overview", link: "/community-recipes" },
+          { label: "概览", link: "/community-recipes" },
           { label: "Showcase", link: "/community-recipes/showcase" },
         ],
       },
       // The glossary is an appendix, after the component catalog.
-      { label: "Glossary", link: "/glossary" },
-      { label: "Changelog", link: "/changelog/" },
+      { label: "术语表", link: "/glossary" },
+      { label: "更新日志", link: "/changelog/" },
     ],
   },
 });
@@ -65,6 +70,7 @@ const homepage = {
 
 export default defineConfig({
   output: "server",
+  base,
   adapter: cloudflare({ prerenderEnvironment: "node" }),
   // No Astro sessions, so the adapter adds no SESSION KV binding (preview
   // deployments can't create a KV namespace).

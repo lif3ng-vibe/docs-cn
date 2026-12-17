@@ -1,85 +1,85 @@
 ---
-title: Write an example
-description: The recipe for cookbook pages — complete, runnable code showing how something is done, with prose only for the non-obvious. Checklist and a scaffold command.
+title: 撰写示例
+description: 食谱（cookbook）式页面的配方——完整、可运行的代码展示一件事怎么做，散文只讲不显然之处。附检查清单与脚手架生成命令。
 sidebar:
   order: 7
-  label: Examples
+  label: 示例
 ---
 
-<Aside type="note" title="Need">
-At work, acting — the reader wants working code to copy and adapt. Their opening question: *"Show me working code for X."* Not a procedure to follow (how-to), not a lesson (tutorial), but code showing how something is *done*.
+<Aside type="note" title="需求">
+处于工作状态，动手执行——读者想要能复制改造的、能跑的代码。他们的开场问题是：*“给我看 X 的能跑的代码。”*不是要一份操作流程（操作指南），也不是要一堂课（教程），而是展示一件事*怎么做*的代码。
 
-This is the highest-leverage type today: people start at the code sample, and agents paste examples into codebases verbatim.
+这是当今杠杆最高的类型：人们从代码示例起步，而智能体会把示例原封不动地粘进代码库。
 </Aside>
 
-## When to use it
+## 何时使用
 
-Write an example when **the code is the content** — a pattern, an integration, a configuration worth copying whole. It is not:
+当**代码本身就是内容**时写示例——一个值得整段照搬的模式、集成或配置。它不是：
 
-- **A how-to.** A how-to is a *procedure* — actions across surfaces (dashboard, CLI, code), verified at the end. An example is a *listing* — the reader's only action is copy and adapt. If the reader must do things outside the code for it to work, either fold them into a one-line assumptions note or write a how-to.
-- **Reference.** Reference is complete and neutral, indexed by the product's surface. Examples are selective and opinionated, indexed by the reader's goal. The reference shows every field `send()` accepts; the example shows the three you use to batch.
-- **A tutorial.** No narrative, no teaching, no parts. An example assumes competence and gets out of the way.
+- **操作指南**。操作指南是一份*流程*——跨界面（控制台、CLI、代码）的一串动作，最后有验证。示例是一份*清单*——读者的唯一动作就是复制和改造。如果代码要跑通，读者还必须在代码之外做事，要么把这些压缩成一行前提说明，要么去写操作指南。
+- **参考**。参考是完整而中立的，按产品的界面编排索引。示例是选择性、有立场的，按读者的目标编排索引。参考展示 `send()` 接受的每个字段；示例只展示批量发送用到的那三个。
+- **教程**。没有叙事、没有教学、没有部分划分。示例默认读者有能力，然后让路。
 
-The two laws of the type:
+这一类型的两条铁律：
 
-1. **Complete and runnable.** Full imports, full config, no elided lines — a fragment that "you'll need to adapt" isn't an example, it's homework. Copy-paste must produce the result the page shows.
-2. **Tested.** Example code that doesn't run is worse than none — it fails in the reader's editor with the product's name on it. Run them in CI if you can; stamp `lastVerified` either way.
+1. **完整且可运行**。import 齐全、配置齐全、不省略任何行——一段“你需要自行调整”的片段不是示例，是家庭作业。复制粘贴必须产出页面展示的结果。
+2. **经过测试**。跑不起来的示例代码比没有更糟——它带着产品的名字在读者的编辑器里报错。能上 CI 就上 CI；无论如何都盖上 `lastVerified`。
 
-## Title & description
+## 标题与描述
 
-- **Title: the goal plus the stack.** "Verify signatures **in a Next.js route handler**" · "Debounce webhook bursts **with Redis**." A how-to states a neutral goal ("Rotate a signing secret"); an example names the environment its code lives in, because the code is the content. Never "Example 3" or "Miscellaneous snippets."
-- **Description formula:** "*What the code does*, in *the stack it's written for*." — e.g. "Verify Hookline signatures in a Next.js route handler, rejecting replays."
+- **标题：目标加上技术栈**。“Verify signatures **in a Next.js route handler**” · “Debounce webhook bursts **with Redis**”。操作指南陈述中立的目标（“Rotate a signing secret”）；示例则点明代码所处的环境，因为代码就是内容。绝不叫 “Example 3” 或 “Miscellaneous snippets”。
+- **描述公式**：“*代码做什么*，*用的是什么技术栈*”——例如 “Verify Hookline signatures in a Next.js route handler, rejecting replays.”（在 Next.js 路由处理器中验证 Hookline 签名，拒绝重放。）
 
-## Scaffold this page
+## 脚手架生成此页
 
-Install the recipe — your coding agent reads the full skeleton and checklist and adapts them to your product:
+安装这份配方——你的编码智能体会读取完整的骨架和清单，并把它们适配到你的产品上：
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add content-example" />
 
-**The cookbook form.** Several related examples can share one page with a **noun-phrase category title** ("Signature verification," "Batching"). Each `##` entry follows the single-page skeleton without the frontmatter: goal line, assumptions line, code, shown result, How-it-works.
+**食谱（cookbook）形态**。多个相关示例可以共用一页，页面取一个**名词短语式的类别标题**（“Signature verification”“Batching”）。每个 `##` 条目沿用单页骨架（去掉 frontmatter）：目标行、前提行、代码、展示结果、How-it-works。
 
-The page's `lastVerified` means its *oldest-verified* entry. Add related examples to the category page first, and split an entry out when its code outgrows a screen.
+页面的 `lastVerified` 指其*验证时间最早*的条目。新增相关示例优先加到类别页；当某个条目的代码超过一屏时，再把它拆出去。
 
-## Component guidance
+## 组件建议
 
-- **Titled code blocks** (`title="app/api/hooks/route.ts"`) are the signature component — the filename is load-bearing context. Code groups for a multi-file example; one file is better when honest.
-- **Comments inside the code** carry point-of-use notes (`// rejects deliveries signed >5 min ago`) — the one place where code comments beat prose, because they survive the copy-paste.
-- **Doesn't fit:** Steps (nothing is performed), Cards, Accordions (hidden code is unfindable and unextractable), Tabs for languages *unless every tab is maintained and tested* — an untested tab is a broken example hiding behind a tested one.
+- **带标题的代码块**（`title="app/api/hooks/route.ts"`）是标志性组件——文件名是承重上下文。多文件示例用 code groups；如果实情允许，单文件更好。
+- **代码内的注释**承载使用现场的提示（`// rejects deliveries signed >5 min ago`）——这是唯一一处代码注释胜过散文的地方，因为它们能在复制粘贴后幸存。
+- **不适合**：Steps（这里没有操作可执行）、Cards、手风琴（藏起来的代码既搜不到也取不出）、语言 Tabs *除非每个标签页都维护并测试过*——没测过的标签页就是躲在测过的示例后面的坏示例。
 
-## Ending
+## 结尾
 
-**Shown result → How it works (when needed) → See also.** No verify section (the how-to's move — here the shown result and the tests carry that weight), no next-steps journey (the reader came for the code and is leaving with it).
+**展示结果 → How it works（需要时）→ 另见**。没有验证小节（那是操作指南的招式——这里的展示结果和测试承担了这份职责），也没有“后续步骤”的旅程（读者为代码而来，带着代码离开）。
 
-## Thresholds
+## 阈值
 
-- **One goal per example.** The title test: if it needs "and," split it.
-- **Explanation must not outgrow the code.** When How-it-works starts needing paragraphs instead of bullets, a concept or how-to is trying to get out — link it instead.
-- **Handle the errors the pattern is about; let the rest throw.** State the error convention up front so entries don't oscillate between a bare happy path and production hardening. Hedging code the goal doesn't need is prose in disguise.
-- **Cookbook pages: same internal template per entry**, goal-indexed, most-wanted first.
+- **每个示例一个目标**。标题检验：如果需要“和”，就拆。
+- **解释的体量不得超过代码**。当 How-it-works 开始需要成段而不是列表时，说明一个概念或操作指南正想破壳而出——改成链接。
+- **只处理该模式针对的错误，其余任其抛出**。开头就说清错误约定，免得各条目在光秃主路径和生产级加固之间摇摆。写上目标并不需要的防御性代码，是化了妆的散文。
+- **食谱页：每个条目用同一套内部模板**，按目标编排索引，最想要的排最前。
 
-## Links & freshness
+## 链接与时效性
 
-Link the concept behind the pattern and the reference for every magic value, and link *from* the related how-to back to the example ("just want the code? →").
+链到模式背后的概念，链到解释每个魔法值的参考；并从相关的操作指南*回链*到示例（“只想拿代码？→”）。
 
-Freshness is the type's whole reputation. Re-run examples on every release that touches their APIs, in CI if possible, and stamp `lastVerified`. Code that no longer compiles is the loudest sign a product is unmaintained.
+时效性就是这个类型的全部信誉。每次发版只要碰到它们的 API 就重跑示例（可能的话上 CI），并盖上 `lastVerified`。编译不过的代码，是“产品无人维护”所能发出的最响亮信号。
 
-## Agent notes
+## 智能体须知
 
-- Agents lift examples verbatim, so **completeness is correctness**: an elided import becomes a hallucinated import in someone's codebase; a `...` in the code becomes anything at all.
-- State assumptions as checkable facts on the page (versions, env vars) — the agent can't infer them from a rendered screenshot of your project.
-- Realistic values throughout; placeholders only in `<angle-brackets>` and only where a real value can't exist.
-- The How-it-works bullets are retrieval gold: they pair the non-obvious line with its reason in one chunk, which is exactly what stops an agent from "simplifying" the load-bearing part (`req.text()` → `req.json()`). Flag any bullet that rests on provider-specific behavior explicitly, so an adapting agent knows what to re-check.
+- 智能体会原样搬走示例，所以**完整即正确**：一个被省略的 import 会变成别人代码库里一个被幻觉出来的 import；代码里一个 `...` 会变成任何东西。
+- 把前提写成页面上的可核查事实（版本、环境变量）——智能体没法从你项目渲染出的截图里推断它们。
+- 全程使用真实值；占位符只出现在尖括号 `<angle-brackets>` 里，且只在真实值不可能存在的地方。
+- How-it-works 列表是检索黄金：它把不显然的行和它的原因装进同一块内容，这正是阻止智能体“化简”承重部分（`req.text()` → `req.json()`）的关键。凡是依赖特定厂商行为的条目都要显式标记，让改造示例的智能体知道该复查什么。
 
-## Checklist
+## 检查清单
 
-Advisory — self-review for author or agent, never a build gate:
+仅供参考——供作者或智能体自查，绝非构建关卡：
 
-- [ ] Title is the goal plus the stack (cookbook page: noun-phrase category); one goal
-- [ ] Assumptions stated in one line as checkable facts (versions, env)
-- [ ] Code complete and runnable as pasted — full imports, zero elisions, type-checks under strict settings
-- [ ] Shown result present: the output the pasted code produces, and how to elicit it
-- [ ] Realistic values; placeholders only in `<angle-brackets>`
-- [ ] How-it-works covers only the non-obvious lines; provider-specific assumptions flagged
-- [ ] Error handling scoped to what the pattern is about
-- [ ] Variations are links, not bolted-on listings; cookbook entries share one internal template
-- [ ] Tested against the current release (CI if possible); `lastVerified` stamped (cookbook: oldest entry)
+- [ ] 标题是目标加技术栈（食谱页：名词短语类别）；一个目标
+- [ ] 前提用一行写成可核查事实（版本、环境）
+- [ ] 粘贴即完整可运行——import 齐全、零省略、严格设置下能过类型检查
+- [ ] 有展示结果：粘贴的代码产出什么，以及如何触发它
+- [ ] 真实值；占位符只在尖括号里
+- [ ] How-it-works 只覆盖不显然的行；依赖特定厂商行为的假设已标记
+- [ ] 错误处理只限于该模式针对的范围
+- [ ] 变体是链接而不是附加清单；食谱条目共用一套内部模板
+- [ ] 已对照当前版本测试（可能的话上 CI）；盖了 `lastVerified`（食谱页：取最早的条目）

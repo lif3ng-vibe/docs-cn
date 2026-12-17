@@ -1,22 +1,22 @@
 ---
-title: Branding
-description: Put your name, logo, favicon, colours and share cards on a Nimbus site.
+title: 品牌定制
+description: 把你的名称、logo、favicon、配色与分享卡片放到 Nimbus 站点上。
 aiGenerated: true
 sidebar:
   order: 2
 ---
 
-Five changes make a Nimbus site look like your product. Each is a file or an option you own.
+五处修改就能让 Nimbus 站点看起来像你的产品。每一处都是归你所有的文件或选项。
 
-## Name
+## 名称
 
-Set `title` and `description` in the Nimbus config in `astro.config.ts`. The title appears in every page's `<title>`, in share cards and in `llms.txt`; the description is the site's default meta description.
+在 `astro.config.ts` 的 Nimbus 配置中设置 `title` 与 `description`。标题会出现在每个页面的 `<title>`、分享卡片以及 `llms.txt` 中；描述则是站点的默认 meta description。
 
 ## Logo
 
-The logo is drawn once, in `src/components/logo.ts`: its box and SVG paths. The header and phone menu (`Logo.astro`) and every share card read it. Replace the paths with your mark to rebrand them all. Keep it a single-colour mark, since each place fills it with its own text colour.
+Logo 只在一处绘制：`src/components/logo.ts`，其中定义了它的外框与 SVG 路径。头部与手机菜单（`Logo.astro`）以及每张分享卡片都读取它。把路径换成你的标识，即可一并完成品牌替换。请保持单色标识，因为各处都会用自己的文字颜色填充它。
 
-For a multicolour logo or an image, change `Logo.astro` to render it:
+如果是多色 logo 或图片，可改写 `Logo.astro` 来渲染它：
 
 ```astro title="src/components/Logo.astro"
 ---
@@ -26,17 +26,17 @@ const { class: cls = "h-5 w-auto" } = Astro.props;
 <img src="/logo.svg" alt="" class={cls} />
 ```
 
-The share cards still draw `logo.ts`, so replace that too, or change the cards as [Customize OG cards](/ai/override-markdown#customize-og-cards) shows.
+分享卡片仍然绘制 `logo.ts`，所以也要替换它，或按[自定义 OG 卡片](/ai/override-markdown#自定义-og-卡片)所述修改卡片。
 
-The header keeps the site title as the link's accessible name, so the logo itself needs no text. To show your name beside the mark, add it inside `Logo.astro`.
+头部保留站点标题作为链接的可访问名称，所以 logo 本身不需要文字。想在标识旁展示你的名称，把它加进 `Logo.astro` 即可。
 
 ## Favicon
 
-Put `favicon.svg`, `favicon.ico` or `favicon.png` in `public/`. Nimbus links the first it finds, in that order.
+把 `favicon.svg`、`favicon.ico` 或 `favicon.png` 放进 `public/`。Nimbus 会按此顺序链接它找到的第一个。
 
-## Colours
+## 配色
 
-The accent is two tokens in `src/styles/globals.css`, one for light mode and one for dark:
+强调色是 `src/styles/globals.css` 中的两个设计令牌，浅色模式与深色模式各一个：
 
 ```css title="src/styles/globals.css"
 :root {
@@ -48,8 +48,8 @@ The accent is two tokens in `src/styles/globals.css`, one for light mode and one
 }
 ```
 
-`--nb-brand` colours the current page in the sidebar and the icons in cards. Check that text in the brand colour still reads at 4.5:1 against the background in both modes. [Theme and tokens](/styling/theme-and-tokens) lists every token, including the neutrals, radius and fonts.
+`--nb-brand` 为侧边栏中的当前页面以及卡片里的图标着色。请确认品牌色的文字在两种模式下与背景的对比度都达到 4.5:1。[主题与设计令牌](/styling/theme-and-tokens)列出了包括中性色、圆角与字体在内的全部设计令牌。
 
-## Share cards
+## 分享卡片
 
-Nimbus draws a share card for every page at build time: the logo, the page's section and its title. Its colours, fonts and layout are in `src/pages/og/_card.ts`; see [Customize OG cards](/ai/override-markdown#customize-og-cards). A page's `socialImage` frontmatter replaces its card with your own image. See [Metadata and SEO](/publish/metadata-and-seo).
+Nimbus 会在构建期为每个页面绘制一张分享卡片：logo、页面所属栏目及其标题。其颜色、字体与布局位于 `src/pages/og/_card.ts`；参见[自定义 OG 卡片](/ai/override-markdown#自定义-og-卡片)。页面的 `socialImage` frontmatter 会用自己的图片替换这张卡片。参见[元数据与 SEO](/publish/metadata-and-seo)。

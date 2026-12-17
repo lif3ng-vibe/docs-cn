@@ -4,7 +4,7 @@ description: 把站点发布在 example.com/docs/ 这样的路径之下，与同
 aiGenerated: true
 sidebar:
   order: 4
-  label: Under a path
+  label: 子路径部署
 ---
 
 设置 Astro 的 `base`，即可把站点发布在一个路径之下。每个页面、Markdown 版本和 `llms.txt` 都会移到它之下。
@@ -23,7 +23,7 @@ sidebar:
     ```
   </Step>
   <Step title="决定谁来掌控域名的发现文件">
-    智能体发现文件位于域名根路径，而不是 `/docs` 之下。如果域名归另一个站点所有，请在 Nimbus 配置里设置 `agents: { discovery: false }`。否则，参见[在 base 路径之下](/ai/agent-discovery#under-a-base-path)了解它们的去处。
+    智能体发现文件位于域名根路径，而不是 `/docs` 之下。如果域名归另一个站点所有，请在 Nimbus 配置里设置 `agents: { discovery: false }`。否则，参见[在 base 路径之下](/ai/agent-discovery#在-base-路径下)了解它们的去处。
   </Step>
   <Step title="构建并部署">
     <PackageManagers pkg="build" type="run" />

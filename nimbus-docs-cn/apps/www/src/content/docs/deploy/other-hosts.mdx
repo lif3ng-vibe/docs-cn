@@ -4,7 +4,7 @@ description: 把站点发布到任何静态托管平台，或在 Netlify、Node 
 aiGenerated: true
 sidebar:
   order: 2
-  label: Other hosts
+  label: 其他主机
 ---
 
 Nimbus 站点默认构建为静态文件，因此任何能服务文件的托管平台都能运行它。Astro 的[部署指南](https://docs.astro.build/en/guides/deploy/)覆盖了各托管平台的设置。
@@ -41,7 +41,7 @@ Netlify 或 Vercel 则使用 `adapter-netlify` 或 `adapter-vercel`。在 Node �
 
 ## 重定向与响应头
 
-`astro.config.ts` 里的重定向在所有托管平台上都有效。旧的 Markdown 与 `llms.txt` URL 还需要主机规则；参见[重定向](/navigation/redirects#主机级重定向)。Nimbus 把响应头写入 `_headers`，Cloudflare 与 Netlify 之外的托管平台可能忽略它；请在托管平台自己的配置里设置[发现响应头](/ai/agent-discovery#homepage-link-header)。
+`astro.config.ts` 里的重定向在所有托管平台上都有效。旧的 Markdown 与 `llms.txt` URL 还需要主机规则；参见[重定向](/navigation/redirects#主机级重定向)。Nimbus 把响应头写入 `_headers`，Cloudflare 与 Netlify 之外的托管平台可能忽略它；请在托管平台自己的配置里设置[发现响应头](/ai/agent-discovery#首页-link-响应头)。
 
 ## 从 CI 部署
 

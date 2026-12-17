@@ -4,7 +4,7 @@ description: 从一个系列服务同一 API 的多个版本，版本切换器�
 aiGenerated: true
 sidebar:
   order: 2
-  label: Versions
+  label: 版本
 ---
 
 API 版本位于 `api` 条目内部。它与用于手写文档的顶层 `versions` 选项是两回事。一个条目要么接受单版本的 `spec`，要么接受系列形式的 `versions`，不能兼得。本例使用默认的 operation-ID 路由；路由策略在每个版本上独立设置：
@@ -36,9 +36,9 @@ api: [
 
 版本切换器位于每个 API 页面头部搜索框旁，在任何宽度下都在；配方的路由把它传给 `Header` 的 `actions` 插槽。切换版本时它让读者停留在同一页面上。Nimbus 按以下顺序跨版本链接页面：
 
-1. **同坐标。**共享坐标的页面——例如相同的 `operationId`——是同一页面。这条链接总是优先。
-2. **同方法与路径。**当 `operationId` 变了，操作会链接到方法与路径相同的那个，前提是该匹配唯一。整段参数可以改名，所以 `/zones/{zone_id}` 匹配 `/zones/{id}`。链接可以链起来，v1 借道 v2 也能到达 v3。
-3. **无匹配。**含糊或冲突的匹配不产生链接，版本切换器则打开另一版本的落地页。
+1. **同坐标**。共享坐标的页面——例如相同的 `operationId`——是同一页面。这条链接总是优先。
+2. **同方法与路径**。当 `operationId` 变了，操作会链接到方法与路径相同的那个，前提是该匹配唯一。整段参数可以改名，所以 `/zones/{zone_id}` 匹配 `/zones/{id}`。链接可以链起来，v1 借道 v2 也能到达 v3。
+3. **无匹配**。含糊或冲突的匹配不产生链接，版本切换器则打开另一版本的落地页。
 
 路由策略归属于版本系列中的每个版本。当两个规范使用不同的 base 路径或需要不同覆盖时，这让 URL 决策显式化。
 
@@ -72,9 +72,9 @@ slug 不变时，操作在各版本间保持同一路径。改名的操作在每
 
 sitemap、Markdown 版本、`llms.txt` 与 `llms-full.txt` 只描述默认版本，使用不带查询的 URL。
 
-- **目录。**API 目录列出每个可见版本，非默认版本列在其查询 URL 上，规范则发布在 `/api/v1/openapi.json`。首页的 `Link` 头只列默认版本。
-- **搜索引擎。**非默认页面为 `noindex`，存在对应页面时以默认页面为 canonical。
-- **Markdown。**只有默认版本有 Markdown。`.md` URL 无论 `version` 写什么都服务默认版本，或在使用 `bundle: false` 时返回 404。
+- **目录**。API 目录列出每个可见版本，非默认版本列在其查询 URL 上，规范则发布在 `/api/v1/openapi.json`。首页的 `Link` 头只列默认版本。
+- **搜索引擎**。非默认页面为 `noindex`，存在对应页面时以默认页面为 canonical。
+- **Markdown**。只有默认版本有 Markdown。`.md` URL 无论 `version` 写什么都服务默认版本，或在使用 `bundle: false` 时返回 404。
 - **隐藏版本**只能通过其查询访问，但 `hidden` 不是访问控制：`/nimbus-api/coordinates.json` 仍会列出它们，且除非设 `publishSpec: false`，其规范也会发布。
 
 如果站点前有缓存，其缓存键必须保留版本参数并按 `Accept` 区分，否则读者会拿到别的版本的页面或错误的格式。

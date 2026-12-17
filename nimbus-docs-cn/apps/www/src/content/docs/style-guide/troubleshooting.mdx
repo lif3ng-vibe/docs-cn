@@ -1,84 +1,84 @@
 ---
-title: Write troubleshooting docs
-description: The recipe for failure pages — verbatim symptoms, causes, and fixes, titled by what the reader pastes into search. Checklist and a scaffold command.
+title: 撰写故障排除
+description: 失败型页面的配方——逐字的症状、原因与修复，标题取自读者会粘进搜索框的内容。附检查清单与脚手架生成命令。
 sidebar:
   order: 8
-  label: Troubleshooting
+  label: 故障排除
 ---
 
-<Aside type="note" title="Need">
-At work, acting — recovering, not progressing. The reader has an error string or a symptom and will paste it into search, or their agent will. Their opening question: *"Why am I seeing this, and how do I make it stop?"*
+<Aside type="note" title="需求">
+处于工作状态，动手执行——是在恢复，不是在推进。读者手里有一条错误字符串或一个症状，会把它粘进搜索框（他们的智能体也会）。他们的开场问题是：*“为什么会出现这个？怎么让它停下？”*
 
-Errors are content. Here human search and agent retrieval want the same thing, because both match on the exact string.
+错误是内容。在这里，人类搜索与智能体检索想要的是同一样东西，因为两者都按精确字符串匹配。
 </Aside>
 
-## When to use it
+## 何时使用
 
-Troubleshooting content lives in two places, and the recipe covers both:
+故障排除内容住在两个地方，本配方两者都覆盖：
 
-- **Inline, on the page where the failure happens** — the default. Use a "What if…" callout inside a how-to or an FAQ accordion at a feature page's end. The inline form keeps the same internal shape, compressed:
+- **内联在失败发生的页面上**——默认形式。在操作指南里用一个“What if……”提示块，或在特性页结尾放一个 FAQ 折叠。内联形式保持同样的内部结构，只是压缩：
 
-  > **What if login fails with `Error: no workspace selected`?**
-  > The CLI is authenticated but not pointed at a workspace. Run `hookline workspace use <name>` and retry.
+  > **登录时如果报 `Error: no workspace selected` 怎么办**？
+  > CLI 已完成认证，但没有指向任何工作区。运行 `hookline workspace use <name>` 后重试。
 
-- **A dedicated troubleshooting page per product area**, once inline entries pass ~5 or the same failure spans multiple pages.
+- **每个产品区一篇专门的故障排除页**，当内联条目超过约 5 条，或同一个失败横跨多个页面时。
 
-It is not:
+它不是：
 
-- **A how-to.** A how-to pursues a goal; troubleshooting recovers from a failure. "Set up delivery alerts" is a how-to even though it involves problems.
-- **An error reference.** If the product has stable error *codes*, a complete per-code catalog is reference material (one entry per code, uniform template — see [the reference recipe](/style-guide/reference)); the troubleshooting page covers symptoms, multi-cause problems, and the narrative "it's slow / it's flaky" cases codes don't capture. Small products merge the two; say which page owns what.
-- **A global FAQ.** Questions with known answers get placed on the page that should have answered them. A troubleshooting page is organized by *failure*, not by *question*.
+- **操作指南**。操作指南奔着目标去；故障排除从失败中恢复。“Set up delivery alerts”（设置投递告警）是指南，即使它牵涉问题。
+- **错误参考**。如果产品有稳定的错误*码*，一套完整的逐码目录就是参考材料（每码一条、模板统一——见[参考配方](/style-guide/reference)）；故障排除页覆盖症状、多成因问题，以及错误码捕捉不到的叙事型“它很慢/它时好时坏”的情况。小产品可以两者合一；但要说明哪页管什么。
+- **全局 FAQ**。有已知答案的问题，应该放在本该回答它的页面上。故障排除页按*失败*组织，不按*问题*组织。
 
-## Title & description
+## 标题与描述
 
-- **Entry titles: the verbatim symptom, ideally the exact error message.** "Error: signature timestamp outside tolerance" beats "Signature problems" everywhere. Trim long messages to the distinctive part, about 70 characters, marking the cut with `...`, and keep "Error:" or "Warning:". Without a message, describe what's observable: "Deliveries succeed but arrive twice."
-- **Page title:** "Troubleshooting *area*" — e.g. "Troubleshooting delivery."
-- **Description formula:** "Fixes for the common failures in *area*, by symptom."
+- **条目标题：逐字的症状，理想情况是确切的错误消息**。“Error: signature timestamp outside tolerance”在任何场合都胜过 “Signature problems”。长消息裁到有辨识度的部分，约 70 个字符，用 `...` 标记截断处，并保留 “Error:” 或 “Warning:”。没有消息时，描述可观察的现象：“Deliveries succeed but arrive twice.”（投递成功但到达两次。）
+- **页面标题**：“Troubleshooting *区域*”——例如 “Troubleshooting delivery”（故障排除：投递）。
+- **描述公式**：“*区域*常见失败的修复办法，按症状索引。”
 
-## Scaffold this page
+## 脚手架生成此页
 
-Install the recipe — your coding agent reads the full skeleton and checklist and adapts them to your product:
+安装这份配方——你的编码智能体会读取完整的骨架和清单，并把它们适配到你的产品上：
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add content-troubleshooting" />
 
-## Component guidance
+## 组件建议
 
-- **Fenced blocks for the verbatim message** — the match target for search, readers, and retrieval. Show one realistic concrete instance, variable values included (`skew 512s > 300s` demonstrates the mechanic; the stable substring still matches searches). Never paraphrase the error; never elide its distinctive part.
-- **Bold Cause/Fix/Verify labels** (or a fixed sub-heading trio) — the uniform internal order is what lets a panicking reader skip straight to Fix.
-- **Accordions** fit the inline form (FAQ-style at a feature page's end); on dedicated pages, entries stay open — hidden symptoms are unfindable, and the page exists to be scanned.
-- **Doesn't fit:** Cards, marketing tone, and reassurance without a fix ("this is usually harmless" — then say when it isn't).
+- **逐字消息放进围栏代码块**——它是搜索、读者和检索的匹配目标。展示一个真实、具体的实例，可变取值也照放（`skew 512s > 300s` 展示了机理；稳定的子串仍能匹配搜索）。绝不转述错误；绝不省略它的辨识部分。
+- **加粗的 Cause/Fix/Verify 标签**（或固定的三件套子标题）——统一的内部顺序，才能让惊慌的读者直接跳到 Fix。
+- **手风琴**适合内联形式（特性页结尾的 FAQ 式）；在专门的页面上，条目保持展开——藏起来的症状搜不到，而这一页存在的意义就是被扫读。
+- **不适合**：Cards、营销腔、不给修复的安抚（“这通常无害”——那就接着说什么时候不是）。
 
-## Ending
+## 结尾
 
-Dedicated pages end with **Still stuck?** — the escalation path with a collect-this-first list. It's the type's honesty clause: a troubleshooting page that implies completeness strands the reader with the one failure it missed.
+专门页面以 **Still stuck?**（还是没解决？）收尾——附一条“先收集这些信息”清单的升级路径。这是该类型的诚实条款：暗示自己完备的故障排除页，会用它漏掉的那一个失败把读者困在原地。
 
-## Thresholds
+## 阈值
 
-- **Inline until ~5 entries, then a dedicated page** — and leave a link behind at the inline site.
-- **Most common failure first; a data-loss failure jumps the queue.** Ordering is triage.
-- **Every workaround states its cost and its permanent alternative.** A workaround presented as a fix is how tech debt gets documented into permanence.
+- **内联到约 5 条，然后开专门页面**——并在原内联处留下一个链接。
+- **最常见的失败排最前；丢数据的失败可以插队**。排序就是分诊。
+- **每个变通办法都要写明代价和永久替代方案**。把变通当修复写，技术债就是这样被文档固化的。
 
-## Links & freshness
+## 链接与时效性
 
-Every Cause links to the concept explaining it; every multi-step Fix links to, or is, a how-to.
+每条 Cause 都链到解释它的概念；每个多步 Fix 都链到（或本身就是）一篇操作指南。
 
-Feed this page from support requests and community questions. Prune entries once the product fixes the failure, or readers go hunting for a setting that's gone. Stamp `lastVerified` when you check the page against a release.
+用支持工单和社区提问喂养这一页。产品修复了某个失败之后，就修剪对应条目——否则读者会去找一个已经消失的设置。对照某个版本全面核查该页时，盖上 `lastVerified`。
 
-## Agent notes
+## 智能体须知
 
-- This is the type agents retrieve by exact string match — the verbatim error in a fenced block is the whole game. Show a realistic concrete instance; the stable substring carries the match. Elision (ASCII `...`) belongs only in *titles* of long messages, and never on the distinctive part.
-- Structure Cause → Fix as declaratives an agent can execute; "check your configuration" is not a fix, `hookline test-event --endpoint <id>` is.
-- Keep each entry fully self-contained — entry N will be retrieved without entry N−1 and without the page intro.
+- 这是智能体按精确字符串检索的类型——围栏代码块里逐字的错误就是全部胜负手。展示一个真实具体的实例；稳定的子串承担匹配。省略号（ASCII `...`）只允许出现在长消息的*标题*里，且绝不落在辨识部分上。
+- 把 Cause → Fix 组织成智能体可直接执行的陈述；“检查你的配置”不是修复，`hookline test-event --endpoint <id>` 才是。
+- 让每条条目完全自含——条目 N 被检索时，不会带着条目 N−1，也不会带着页面引言。
 
-## Checklist
+## 检查清单
 
-Advisory — self-review for author or agent, never a build gate:
+仅供参考——供作者或智能体自查，绝非构建关卡：
 
-- [ ] Entry titles are verbatim messages or observable symptoms (long ones trimmed to the distinctive substring, ~70 chars)
-- [ ] Every entry with a message shows it in a fenced block, as one concrete instance; symptom-only entries state the observable behavior in their first line
-- [ ] Fixed internal order: Symptom → Cause → Fix (→ Verify); multi-cause entries pair each cause with its confirmation and its fix
-- [ ] Workarounds labeled, costed, and paired with the permanent fix
-- [ ] Most common failure first; data-loss failures jump the queue
-- [ ] Dedicated page ends with Still stuck? + collect-this-first list
-- [ ] Causes link to concepts; multi-step fixes link to how-tos
-- [ ] Entries pruned when the underlying failure is fixed; `lastVerified` stamped on sweep
+- [ ] 条目标题是逐字消息或可观察症状（长消息裁剪到有辨识度的子串，约 70 字符）
+- [ ] 带消息的条目都在围栏代码块里以一个具体实例展示它；纯症状条目在第一行写明可观察行为
+- [ ] 固定内部顺序：Symptom → Cause → Fix（→ Verify）；多成因条目让每个成因与它的确认方法和修复配对
+- [ ] 变通办法有标注、有代价说明，并与永久修复配对
+- [ ] 最常见的失败排最前；丢数据的失败插队
+- [ ] 专门页面以 Still stuck? + 先收集这些信息清单收尾
+- [ ] Cause 链到概念；多步修复链到操作指南
+- [ ] 底层失败修复后条目已修剪；全面核查时盖上 `lastVerified`

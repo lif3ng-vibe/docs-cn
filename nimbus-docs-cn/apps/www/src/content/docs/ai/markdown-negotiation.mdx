@@ -1,33 +1,33 @@
 ---
-title: Serve Markdown at page URLs
-description: Answer agents that ask for Markdown at a page's own URL, by rendering your docs on request.
+title: 在页面 URL 上提供 Markdown
+description: 通过按请求渲染文档，在页面自身的 URL 上响应智能体的 Markdown 请求。
 aiGenerated: true
 sidebar:
   order: 4
-  label: Markdown negotiation
+  label: Markdown 协商
 ---
 
 import PackageManagers from "@/components/ui/package-managers/PackageManagers.astro";
 
-Every page already has a Markdown version at `/<slug>/index.md`. With Markdown negotiation, a request to the page's own URL with `Accept: text/markdown` gets that Markdown too, so an agent doesn't need to know the `.md` convention.
+每个页面在 `/<slug>/index.md` 都已有一个 Markdown 版本。开启 Markdown 协商后，用 `Accept: text/markdown` 请求页面自身的 URL 也会得到这份 Markdown，智能体不必知道 `.md` 约定。
 
-## Prerequisites
+## 前提条件
 
-- `site` set to your production origin in the Nimbus config
-- A host with a server adapter: Cloudflare, Netlify, Node or Vercel
+- Nimbus 配置中 `site` 设为你的生产环境源站
+- 一个支持 server 适配器的主机：Cloudflare、Netlify、Node 或 Vercel
 
-## Steps
+## 步骤
 
 <Steps>
-  <Step title="Add a server adapter">
-    Skip this step if the site already has one. For Cloudflare:
+  <Step title="添加 server 适配器">
+    站点已有适配器就跳过这一步。Cloudflare 用：
 
     <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add adapter-cloudflare" />
 
-    Other hosts use `adapter-netlify`, `adapter-node` or `adapter-vercel`.
+    其他主机使用 `adapter-netlify`、`adapter-node` 或 `adapter-vercel`。
   </Step>
-  <Step title="Render the docs on request">
-    In `astro.config.ts`, set the docs collection to render on request:
+  <Step title="按请求渲染文档">
+    在 `astro.config.ts` 中，把 docs 集合设为按请求渲染：
 
     ```ts title="astro.config.ts" {4}
     const nimbusConfig = defineNimbusConfig({
@@ -37,14 +37,14 @@ Every page already has a Markdown version at `/<slug>/index.md`. With Markdown n
     });
     ```
   </Step>
-  <Step title="Build and deploy">
-    Deploy the server and the generated Markdown files together. Off Cloudflare, the server reads the Markdown from `site`, so the files must be reachable there.
+  <Step title="构建并部署">
+    把服务器和生成的 Markdown 文件一起部署。在 Cloudflare 之外，服务器会从 `site` 读取 Markdown，因此这些文件必须在那里可达。
   </Step>
 </Steps>
 
-## Verify
+## 验证
 
-Request a page with Markdown first in the `Accept` header:
+以 `Accept` 头中 Markdown 优先的方式请求一个页面：
 
 ```sh
 curl -I -H 'Accept: text/markdown' https://docs.example.com/guide/
@@ -56,21 +56,21 @@ content-type: text/markdown; charset=utf-8
 vary: Accept
 ```
 
-The Markdown form is answered before the page's HTML renders: the request goes to the route that serves the page's Markdown, so the response carries that route's headers (and an `ETag` of the Markdown) rather than headers the page sets for its HTML. A request with `If-None-Match` naming that `ETag` is answered `304 Not Modified`, as is a direct `.md`, `llms.txt` or `llms-full.txt` request. Wrap `markdownRoute()`'s `GET` to add headers to the Markdown form; to change its text, pass [`body`](/ai/override-markdown#change-the-text), which keeps the `ETag` over the bytes sent.
+Markdown 形态在页面的 HTML 渲染之前就被响应：请求会去往服务该页面 Markdown 的路由，因此响应携带的是那条路由的响应头（以及 Markdown 的 `ETag`），而不是页面为 HTML 设置的响应头。带上指明该 `ETag` 的 `If-None-Match` 的请求会得到 `304 Not Modified`，直接请求 `.md`、`llms.txt` 或 `llms-full.txt` 也是如此。要给 Markdown 形态添加响应头，包装 `markdownRoute()` 的 `GET`；要改它的文本，传入 [`body`](/ai/override-markdown#改写文本)——它会在发送的字节上保持 `ETag`。
 
-When a request-rendered route finds no page, it answers the same request with a `404` and a short Markdown body that links `/llms.txt` and the sitemap. The starter's docs route answers every URL, so every missing page gets it. If your docs live under a prefix such as `/guides/`, a URL outside it gets your HTML 404 page.
+按请求渲染的路由找不到页面时，会以 `404` 和一段简短的 Markdown 正文响应同一个请求，正文链接 `/llms.txt` 和 sitemap。起步文件的 docs 路由会响应每个 URL，所以每个缺失页面都会得到它。如果你的文档位于 `/guides/` 这样的前缀之下，前缀之外的 URL 会得到你的 HTML 404 页面。
 
-If `content-type` is `text/html`, the page is still prerendered: check that its collection is set to `"request"`. A browser's `Accept: */*` always gets HTML.
+如果 `content-type` 是 `text/html`，说明页面仍是预渲染的：检查它的集合是否设为 `"request"`。浏览器的 `Accept: */*` 总是得到 HTML。
 
-## Static sites
+## 静态站点
 
-A prerendered page is served before any server code runs, so it can't negotiate. On Cloudflare, turn on [Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/) for the zone instead: Cloudflare converts the HTML when an agent asks for Markdown.
+预渲染页面在任何服务器代码运行之前就已交付，因此无法协商。在 Cloudflare 上，改为给该 zone 开启 [Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/)：当智能体请求 Markdown 时，由 Cloudflare 转换 HTML。
 
-## API references
+## API 参考
 
-Generated API references render on request only with the Cloudflare adapter. On other adapters, keep API collections set to `"build"` while the docs use `"request"`.
+生成的 API 参考只有在 Cloudflare 适配器下才能按请求渲染。在其他适配器上，让 API 集合保持 `"build"`，docs 使用 `"request"`。
 
-## Next steps
+## 后续步骤
 
-- [Markdown and llms.txt](/ai/publish-markdown): the `.md` versions this serves.
-- [Override generated Markdown](/ai/override-markdown): change what a page's Markdown contains.
+- [Markdown 与 llms.txt](/ai/publish-markdown)：这里服务的 `.md` 版本。
+- [覆盖生成的 Markdown](/ai/override-markdown)：修改页面 Markdown 的内容。

@@ -14,7 +14,10 @@ import { breadcrumbListJsonLd } from "@/lib/breadcrumb-json-ld";
 import ComponentGrid from "@/components/showcase/ComponentGrid.astro";
 import { components } from "../../components";
 import { componentName } from "@/lib/component-install";
-import { getCollectionPage, getSidebar } from "@cloudflare/nimbus-docs/runtime";
+import { getCollectionStaticPaths, getCollectionPage, getSidebar } from "@cloudflare/nimbus-docs/runtime";
+
+export const prerender = true;
+export const getStaticPaths = getCollectionStaticPaths("components");
 
 const page = await getCollectionPage(Astro, "components");
 if (page instanceof Response) return page;

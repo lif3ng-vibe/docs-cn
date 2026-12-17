@@ -1,27 +1,27 @@
 ---
-title: Versioned documentation
-description: Keep the docs for earlier releases readable at their own URLs, with a picker to move between versions.
+title: 版本化文档
+description: 让早期发布版本的文档在各自的 URL 上保持可读，并提供版本切换器。
 aiGenerated: true
 sidebar:
   order: 4
-  label: Versioning
+  label: 版本管理
 ---
 
-When your product ships a new major release, you may want the old docs to stay readable. Each docs version is its own collection under its own path: the current docs stay at `/`, and `v1` lives in `src/content/docs-v1/`, served at `/v1/`.
+当你的产品发布一个新的大版本时，你可能希望旧文档继续可读。每个 docs 版本都是自己路径下的独立集合：当前文档保持在 `/`，而 `v1` 位于 `src/content/docs-v1/`，服务在 `/v1/`。
 
-Versions of a generated API reference work differently; see [API versions](/api-reference/versions).
+生成的 API 参考的版本机制有所不同；参见 [API 版本](/api-reference/versions)。
 
-## Add a version
+## 添加一个版本
 
-The `new-version` recipe sets up a version end to end: it copies the content, registers the collection, adds its route, records it in the Nimbus config, and installs the version picker in your header.
+`new-version` 配方会端到端地搭好一个版本：复制内容、注册集合、添加路由、把它记录进 Nimbus 配置，并在你的头部安装版本切换器。
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add new-version" />
 
-`add` hands the recipe to your coding agent, which asks which version to create and whether it's deprecated or hidden. To read the steps yourself, add `--print`.
+`add` 会把配方交给你的编码智能体，后者会询问要创建哪个版本、它是否已弃用或隐藏。想亲自读一遍步骤，加 `--print`。
 
-## The version manifest
+## 版本清单
 
-The recipe records your versions in the Nimbus config in `astro.config.ts`:
+配方把你的版本记录在 `astro.config.ts` 的 Nimbus 配置中：
 
 ```ts title="astro.config.ts"
 const nimbusConfig = defineNimbusConfig({
@@ -34,17 +34,17 @@ const nimbusConfig = defineNimbusConfig({
 });
 ```
 
-| Field | What it does |
+| 字段 | 作用 |
 | --- | --- |
-| `current` | The label of the docs at the root, the `docs` collection. |
-| `others` | The other versions, newest first. Each `<slug>` needs a collection named `docs-<slug>`, and is the first segment of its URLs. |
-| `deprecated` | Versions shown with a deprecation banner and a sidebar badge, and ranked lower in search. |
-| `hidden` | Versions left out of the picker and search. Their pages still load at their URLs. |
+| `current` | 根路径处 docs 集合的标签。 |
+| `others` | 其余版本，新者在前。每个 `<slug>` 需要一个名为 `docs-<slug>` 的集合，并作为其 URL 的第一段。 |
+| `deprecated` | 带弃用横幅与侧边栏徽章展示的版本，在搜索中排名靠后。 |
+| `hidden` | 不进入版本切换器与搜索的版本。其页面仍可在各自 URL 上加载。 |
 
-## What readers get
+## 读者得到什么
 
-- A version picker in the header that keeps the reader on the same page when the page exists in both versions.
-- Each version's own sidebar, built from its own folder.
-- A per-version `llms.txt`, so agents can read one version at a time.
+- 头部有一个版本切换器：同一页面在两个版本中都存在时，读者停留在同一页上。
+- 每个版本有自己的侧边栏，由自己的文件夹构建。
+- 每个版本一份 `llms.txt`，智能体可以一次只读一个版本。
 
-To retire a version, remove it from `others` and delete its collection, folder and route, then [redirect](/navigation/redirects) its URLs to the current docs.
+要让某个版本退役，把它从 `others` 中移除，删掉它的集合、文件夹与路由，然后用[重定向](/navigation/redirects)把它的 URL 指向当前文档。

@@ -1,26 +1,26 @@
 ---
-title: Publish Agent Skills
-description: Publish skills agents can install from your site, from a folder of SKILL.md files in your project.
+title: 发布 Agent Skills
+description: 发布智能体可以从你的站点安装的技能，来源是项目里的一组 SKILL.md 文件夹。
 aiGenerated: true
 sidebar:
   order: 6
   label: Agent Skills
 ---
 
-An [Agent Skill](https://agentskills.io/specification) is a folder of instructions a coding agent loads when a task calls for it. Nimbus publishes the skills in your project at `/.well-known/agent-skills/`, so agents that find your site can install them.
+[Agent Skill](https://agentskills.io/specification) 是一个装着指令的文件夹，编码智能体会在任务需要时加载它。Nimbus 把你项目里的技能发布在 `/.well-known/agent-skills/`，找到你站点的智能体就能安装它们。
 
-## Prerequisites
+## 前提条件
 
-- A Nimbus site that builds with `npm run build`
+- 一个能用 `npm run build` 构建的 Nimbus 站点
 
-## Steps
+## 步骤
 
 <Steps>
-  <Step title="Create a skill folder">
-    In the project root, create `skills/getting-started/`. The folder name is the skill's name.
+  <Step title="创建技能文件夹">
+    在项目根目录下创建 `skills/getting-started/`。文件夹名就是技能名。
   </Step>
-  <Step title="Write the skill">
-    Create `skills/getting-started/SKILL.md`:
+  <Step title="编写技能">
+    创建 `skills/getting-started/SKILL.md`：
 
     ```md title="skills/getting-started/SKILL.md"
     ---
@@ -33,18 +33,18 @@ An [Agent Skill](https://agentskills.io/specification) is a folder of instructio
     Read the installation guide before changing project configuration.
     ```
 
-    `name` must match the folder name. Add scripts or reference files beside `SKILL.md` if the skill needs them.
+    `name` 必须与文件夹名一致。如果技能需要，可在 `SKILL.md` 旁添加脚本或参考文件。
   </Step>
-  <Step title="Build the site">
+  <Step title="构建站点">
     ```sh
     npm run build
     ```
   </Step>
 </Steps>
 
-## Verify
+## 验证
 
-Open `dist/.well-known/agent-skills/index.json` (`dist/client/` with a server adapter). It lists `getting-started` with a SHA-256 digest:
+打开 `dist/.well-known/agent-skills/index.json`（使用 server 适配器时在 `dist/client/`）。其中列出 `getting-started` 并附 SHA-256 摘要：
 
 ```json
 {
@@ -61,16 +61,16 @@ Open `dist/.well-known/agent-skills/index.json` (`dist/client/` with a server ad
 }
 ```
 
-If the skill is missing, the build printed a warning naming the folder and the rule its frontmatter breaks. Fix the frontmatter and build again.
+如果技能没出现，构建时已打印警告，指出是哪个文件夹、其 frontmatter 违反了哪条规则。修好 frontmatter 再重新构建。
 
-## How skills are published
+## 技能如何发布
 
-- A skill with only `SKILL.md` is published as that file. A skill with more files is published as a `.tar.gz` with `SKILL.md` at its root.
-- Dotfiles are left out of archives, and symlinks are skipped.
-- Deleting a skill folder removes it from the next build.
-- The index is listed in the [discovery manifest](/ai/agent-discovery#discovery-manifest), unless `agents.discovery` is `false`.
+- 只有 `SKILL.md` 的技能以该文件的形式发布。文件更多的技能打包成 `.tar.gz` 发布，`SKILL.md` 位于其根目录。
+- 点文件不会进入压缩包，符号链接会被跳过。
+- 删除技能文件夹后，它在下次构建中就会消失。
+- 该索引会列入[发现清单](/ai/agent-discovery#发现清单)，除非 `agents.discovery` 为 `false`。
 
-## Next steps
+## 后续步骤
 
-- [Agent discovery](/ai/agent-discovery): the other files agents read to find your site.
-- [Remote MCP server](/ai/remote-mcp): let agents read your docs over MCP.
+- [智能体发现](/ai/agent-discovery)：智能体用来找到你站点的其他文件。
+- [远程 MCP 服务器](/ai/remote-mcp)：让智能体通过 MCP 读取你的文档。

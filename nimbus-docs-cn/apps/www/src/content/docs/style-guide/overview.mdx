@@ -1,72 +1,72 @@
 ---
-title: Write an overview page
-description: The recipe for product-area landing pages — orient in one paragraph, then route. Checklist and a scaffold command.
+title: 撰写概览页
+description: 产品区落地页的配方——先用一段话定位，然后纯路由。附检查清单与脚手架生成命令。
 sidebar:
   order: 1
-  label: Overview pages
+  label: 概览页
 ---
 
-<Aside type="note" title="Need">
-The reader just arrived, from search, a link or the sidebar, and doesn't yet know if this product area is what they need, or where to go in it. Their opening question: *"What is this, and where do I start?"*
+<Aside type="note" title="需求">
+读者刚刚抵达——可能来自搜索、某个链接或侧边栏——还不知道这个产品区是不是自己要找的，也不知道该往哪儿走。他们的开场问题是：*“这是什么？从哪儿开始？”*
 
-Every product area needs one, alongside the quickstart.
+每个产品区都需要一篇，与快速上手相伴。
 </Aside>
 
-## When to use it
+## 何时使用
 
-One overview per product or major product area — the page its sidebar section opens on. **Scope note:** this recipe covers *product-area* overviews. A docs-site *home* spanning many areas is a lighter variant: same routing discipline, but the orientation paragraph shrinks to a tagline and the availability/CTA slots usually don't apply. The overview is not:
+每个产品或主要产品区只有一篇概览——也就是侧边栏对应栏目展开后落地的那一页。**范围说明**：本配方针对*产品区*概览。横跨多个区的文档站*首页*是一个更轻量的变体：路由纪律相同，但定位段落缩短为一句标语，可用性/CTA 栏位通常也不适用。概览不是：
 
-- **A concept page.** The overview names what the product does; the concept page explains how and why. If a paragraph starts explaining architecture or tradeoffs, move it to a concept page and link it.
-- **A bare table of contents.** A list of links with no orientation is a sidebar duplicated into a page.
-- **A marketing page.** The reader already clicked into the docs. State what it does and for whom; skip the persuasion. If marketing content must exist near docs, fence it from agents rather than blending it in.
+- **概念页**。概览说出产品做什么；概念页解释怎么做、为什么。如果某一段开始解释架构或权衡，把它挪到概念页并放个链接。
+- **光秃秃的目录**。没有定位信息的一串链接，不过是把侧边栏复制进了一个页面。
+- **营销页**。读者已经点进文档了。说清楚它做什么、给谁用就够了，别推销。如果营销内容不得不挨着文档存在，把它对智能体隔离开，而不是混进正文。
 
-The balance to hold: **enough prose to orient (one paragraph), then pure routing.**
+要守住的平衡：**用足以定位的文字量（一段话）完成导引，然后就是纯路由**。
 
-## Title & description
+## 标题与描述
 
-- **Title: the product or area name, as a noun.** "Hookline" or "Endpoints" — never "Hookline documentation," never a gerund, never "Introduction."
-- **Description formula:** "*What it is* — *what it does for whom*." — e.g. "Hookline delivers your application's webhooks — signed, retried, and observable."
+- **标题：产品或区域名，名词形式**。“Hookline” 或 “Endpoints”——不要 “Hookline documentation”，不要动名词形式，也不要 “Introduction”。
+- **描述公式**：“*它是什么*——*它为谁做什么*。”——例如 “Hookline delivers your application's webhooks — signed, retried, and observable.”（Hookline 交付你应用的 webhook——带签名、会重试、可观测。）
 
-## Scaffold this page
+## 脚手架生成此页
 
-Install the recipe — your coding agent reads the full skeleton and checklist and adapts them to your product:
+安装这份配方——你的编码智能体会读取完整的骨架和清单，并把它们适配到你的产品上：
 
 <PackageManagers pkg="@cloudflare/nimbus-docs" type="exec" args="add content-overview" />
 
-## Component guidance
+## 组件建议
 
-- **Cards / CardGrid** are the signature components; this is the one type where routing *is* the body. Keep card text to a name plus one line, written to work as a plain list too, which is how cards appear in the `.md` version.
-- **Link lists** beat cards when the grid forces padded copy, or when a group genuinely must run past the ~5-link cap — prose lists scan better at volume.
-- **Doesn't fit:** Steps (nothing is performed here), code blocks (nothing is looked up here — inline code in the orientation line is fine), accordions (an overview with hidden content is hiding its own map).
+- **Cards / CardGrid** 是标志性组件；概览是唯一一种路由*本身就是*正文的类型。卡片文字保持“一个名字加一句话”，并且要写成在纯列表形态下也成立——`.md` 版本里卡片就是这样呈现的。
+- 当网格逼你注水凑字，或某个分组确实要突破约 5 个链接的上限时，**链接列表**胜过卡片——列表在数量大时更好扫读。
+- **不适合**：Steps（这里没有任何操作）、代码块（这里没有要查的东西——导语行里的行内代码没问题）、手风琴折叠（藏起内容的概览，等于藏起自己的地图）。
 
-## Ending
+## 结尾
 
-End with **Related** when adjacent areas are genuinely confusable with this one — each entry a one-line disambiguation. When nothing needs disambiguating, the last capability group ends the page. Either way, no "next steps" section: the entire page is next steps.
+当相邻区域确实容易与本区混淆时，以**相关**（Related）收尾——每条一行，说清区别。没有什么需要辨析时，就以最后一个能力分组结束页面。无论如何，不要“后续步骤”小节：整页就是后续步骤。
 
-## Thresholds
+## 阈值
 
-- **Orientation prose ≤ 1 paragraph** (plus the optional outcomes bullets). Longer means explanation is leaking in.
-- **3–5 capability groups, ≤ ~5 links each** — which puts the whole page around two to three screens. Beyond that, the product area needs sub-overviews (the navigation-page pattern), not a longer overview.
-- **Group by reader job** ("Send events," "Secure"), never by internal team or feature-flag names.
+- **导语正文 ≤ 1 段**（外加可选的成效列表）。更长了，说明解释性内容在渗入。
+- **3–5 个能力分组，每组 ≤ 约 5 个链接**——整页大约两到三屏。超过这个量，产品区需要的是子概览（导航页模式），而不是更长的概览。
+- **按读者任务分组**（“Send events”“Secure”），绝不按内部团队或功能开关命名。
 
-## Links & freshness
+## 链接与时效性
 
-Every link on this page is load-bearing — a broken or stale route here strands readers at the front door. When a new page ships in this area, adding it here (or deciding not to) is part of shipping it. Record the last full route-check in frontmatter (`lastUpdated` or a `lastVerified` note) so staleness is visible rather than discovered.
+这一页上的每个链接都是承重墙——这里的死链或过期路由会把读者困在大门口。该区域上新页面时，把它加进来（或决定不加）是发布工作的一部分。把最近一次全量路由核查记录在 frontmatter 里（`lastUpdated` 或一条 `lastVerified` 注记），让过期可见，而不是靠人发现。
 
-## Agent notes
+## 智能体须知
 
-- This page is the human-readable counterpart to a scoped `llms.txt` — same job, same shape: name, one-line summary, sectioned links with descriptions. Write the card one-liners so they work as link descriptions in the Markdown version; agents choose what to fetch based on them.
-- The orientation paragraph is what an agent quotes when asked "what is Hookline" — make it self-contained and accurate on its own.
+- 本页是某个范围化 `llms.txt` 的人类可读对应物——职责相同、形态相同：名字、一行摘要、带描述的分节链接。写卡片的一句话简介时，要让它在 Markdown 版本里也能当链接描述用；智能体就是根据它们决定抓取什么。
+- 被问到 “Hookline 是什么”时，智能体引用的就是那段导语——让它独立成篇、自成一体且准确。
 
-## Checklist
+## 检查清单
 
-Advisory — self-review for author or agent, never a build gate:
+仅供参考——供作者或智能体自查，绝非构建关卡：
 
-- [ ] Title is the product/area name, noun, no "documentation"
-- [ ] One orientation paragraph (plus optional outcome bullets); a misplaced reader realizes it there
-- [ ] Availability stated if it varies by plan/region/stage
-- [ ] Quickstart CTA first among links
-- [ ] Groups named by reader job; cards route, never explain
-- [ ] Related present when confusable neighbors exist, with disambiguation lines
-- [ ] Every link resolves; new pages in this area are represented (or deliberately not)
-- [ ] No steps, no code blocks, nothing hidden in accordions
+- [ ] 标题是产品/区域名，名词形式，不带 “documentation”
+- [ ] 一段导语（外加可选的成效列表）；走错门的读者在这里就能意识到
+- [ ] 可用性若随套餐/地区/阶段而异，需写明
+- [ ] 快速上手 CTA 排在所有链接之首
+- [ ] 分组按读者任务命名；卡片只路由，不做解释
+- [ ] 存在易混淆的相邻区域时提供“相关”，并附一行辨析
+- [ ] 每个链接都可解析；该区域的新页面已收录（或明确决定不收录）
+- [ ] 无步骤、无代码块、没有任何内容藏在手风琴里
