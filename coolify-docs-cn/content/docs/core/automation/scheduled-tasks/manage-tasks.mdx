@@ -13,13 +13,15 @@ description: 在 Coolify 中更新、启用、停用、运行和删除计划任�
 2. 选择 **Scheduled Tasks**。
 3. 选择要管理的任务。
 
-任务页面会显示其配置和最近的执行记录。
+任务会在该资源的任务列表中以 **Edit scheduled task** 弹窗打开。使用 **General** 进行配置及启用/停用控制，使用 **Executions** 查看最近运行及其输出，使用 **Danger Zone** 删除任务。
+
+任务处于打开状态时，地址中会包含 `task_uuid`，因此链接可以在列表中重新打开该任务。现有的任务链接也会重定向到此视图。
 
 ---
 
 ## 更新任务配置
 
-可以修改任务的 **Name**、**Schedule**、**Timeout (seconds)**、**Container** 或 **Service**，以及 **Command**。
+可以修改任务的 **Name**、**Schedule**、**Timeout (seconds)**、**Container** 或 **Service**、**Command**，以及 **Run in a shell**。
 
 修改后点击 **Save changes**。Coolify 会在保存前校验调度表达式。
 
@@ -35,11 +37,40 @@ description: 在 Coolify 中更新、启用、停用、运行和删除计划任�
 
 ---
 
+## 重复失败后自动停用
+
+Coolify 会停用持续失败的任务。触发条件是连续失败 10 次、且其中首次失败距今已超过 24 小时。因此，短暂的中断不会让运行频繁的任务被停用。
+
+Coolify 停用任务时：
+
+- 团队会收到一条包含原因的通知
+- 任务页面会显示 **Disabled because it keeps failing** 及其原因
+
+修复问题后，点击 **Enable**。启用任务会清除该原因，并重新开始失败计数。
+
+资源没有正在运行的容器时被 Coolify 跳过的运行不计入失败。数据库备份、卷备份和 Docker 清理永远不会被自动停用。
+
+### 失败通知
+
+任务持续失败期间，团队会在首次失败时收到一条通知，之后每天至多收到一条通知。失败后的首次成功运行会向相同的渠道发送一条“已恢复正常”通知。
+
+### API 中的失败状态
+
+计划任务 API 返回以下字段：
+
+| 字段 | 含义 |
+| :--- | :--- |
+| `consecutive_failures` | 自上次成功运行以来的失败运行次数。 |
+| `failing_since` | 自上次成功运行以来首次失败运行的日期和时间。 |
+| `disabled_reason` | Coolify 停用任务的原因。启用任务后该字段即被清除。 |
+
+---
+
 ## 立即运行任务
 
 当应用或服务正在运行时，点击 **Execute now** 可立即派发任务。手动执行使用已保存的命令、容器和超时设置，但不会改变任务的下一次计划时间。
 
-打开 **Recent executions** 中的新记录以核实结果。
+选择 **Executions**，然后打开 **Recent executions** 下的新记录以核实结果。
 
 如果看不到 **Execute now**，请先启动该资源。
 
@@ -52,11 +83,11 @@ description: 在 Coolify 中更新、启用、停用、运行和删除计划任�
 </Callout>
 
 1. 打开任务。
-2. 点击 **Delete**。
+2. 选择 **Danger Zone**，然后选择 **Delete task**。
 3. 在确认对话框中输入显示的计划任务名称。
-4. 点击 **Permanently Delete**。
+4. 选择 **Permanently delete**。
 
-Coolify 会返回该资源的 **Scheduled Tasks** 列表，被删除的任务不再运行。
+弹窗关闭，该任务会从资源的 **Scheduled Tasks** 列表中消失。被删除的任务不再运行。
 
 ---
 
@@ -65,12 +96,19 @@ Coolify 会返回该资源的 **Scheduled Tasks** 列表，被删除的任务不
 <Accordions type="multiple">
 <Accordion title="已保存的任务没有按计划运行">
 
-确认任务已启用、应用或服务正在运行，且其服务器已验证并且功能正常。然后将 **Schedule** 与 [Cron 语法](/core/automation/cron-syntax)以及服务器时区对照检查。
+确认任务已启用、应用或服务正在运行，且其服务器已验证并且功能正常。如果任务因持续失败而被 Coolify 停用，任务页面会显示原因。然后将 **Schedule** 与 [Cron 语法](/core/automation/cron-syntax)以及服务器时区对照检查。
 
 </Accordion>
 <Accordion title="Execute Now 在错误的容器中运行了命令">
 
 打开任务，将 **Container** 或 **Service** 设置为包含该命令的组件。保存修改后再重新运行任务。
+
+</Accordion>
+<Accordion title="任务失败且耗时与超时时间相同">
+
+如果命令未在 **Timeout (seconds)** 之前退出，Coolify 会将其停止。即使命令实际上已完成工作，该次执行也会显示 **Failed**，输出为 `The command on the server timed out after <timeout> seconds.`。
+
+请确保命令在工作完成后退出。例如，它不应等待输入，也不应让进程留在前台。点击 **Execute now** 并检查耗时。如果任务需要更多时间，请增大 **Timeout (seconds)**。
 
 </Accordion>
 </Accordions>

@@ -19,6 +19,7 @@ description: 更新已连接服务器的连接信息、域名、时区、构建�
 | **Description** | 关于服务器或其用途的可选备注。 |
 | **Wildcard domain** | Coolify 为新资源建议域名时可使用的基础域名。 |
 | **IP address or domain** | Coolify 用于 SSH 和服务器通信的地址。 |
+| **Public IPv4** 和 **Public IPv6** | DNS 检查以及该服务器资源的 DNS 记录使用的公网地址，代替 **IP address or domain**。参见[公网 IP 地址](#公网-ip-地址)。 |
 | **SSH user** | Coolify 用于 SSH 的账号。 |
 | **SSH port** | SSH 端口。 |
 | **Connection timeout** | Coolify 等待 SSH 连接的时长，1 到 300 秒。 |
@@ -35,11 +36,19 @@ description: 更新已连接服务器的连接信息、域名、时区、构建�
 
 需要创建一条指向该服务器的 `*.example.com` DNS 记录。修改该设置不会创建 DNS 记录，也不会更新已分配给资源的域名。
 
+### 公网 IP 地址
+
+当 Coolify 通过私有网络（例如 VPN 或提供商的私有网络）连接服务器时，设置 **Public IPv4** 和 **Public IPv6**。不设置时，DNS 检查会把资源的域名与私有地址比对，并报告 **DNS mismatch**（DNS 不匹配）。
+
+设置后，DNS 检查以及本服务器上资源的 DNS 记录会使用这些地址，代替 **IP address or domain**。对于某个地址族，如果没有对应的公网 IP，而服务器 IP 地址恰好属于该地址族，Coolify 就会使用服务器 IP 地址。Coolify 仍通过 **IP address or domain** 连接。
+
+构建服务器、Swarm 工作节点以及运行 Coolify 的服务器不显示这些字段。运行 Coolify 的服务器使用[实例公网 IP](/core/instance-management/instance-settings#instance-public-ipv4)。服务器 API 接受相同的值，字段为 `public_ipv4` 和 `public_ipv6`；`null` 表示移除地址。
+
 ---
 
 ## 服务器详情
 
-验证成功后，**General** 页面会显示检测到的信息，例如：
+验证成功后，**General** 页面的 **Server overview**（服务器概览）区域会显示检测到的信息，例如：
 
 - 操作系统
 - CPU 架构和核心数
@@ -47,7 +56,9 @@ description: 更新已连接服务器的连接信息、域名、时区、构建�
 - 内核版本
 - Docker 版本
 
-Coolify 在验证或检查服务器时会刷新这些信息。可以用它确认所连接的机器及其可用资源与预期一致。
+Coolify 在验证或检查服务器时会刷新这些信息。要手动刷新，可选择 **Fetch server details**（获取服务器详情）；详情已存在时则选择 **Refresh details**（刷新详情）。对于已关联云提供商的服务器，该操作也会刷新其在提供商侧的状态。服务器尚未通过验证时，该操作同样会刷新提供商状态。
+
+使用这些信息确认所连接的机器及其可用资源与预期一致。
 
 ---
 
@@ -55,7 +66,7 @@ Coolify 在验证或检查服务器时会刷新这些信息。可以用它确认
 
 如果是手动添加的 Hetzner、DigitalOcean、Vultr 或 Hostinger 服务器，可以把它在 Coolify 中的记录关联到对应的提供商机器。
 
-关联后，Coolify 可以读取提供商状态，并在机器停机时显示 **Power On**（开机）等提供商支持的操作。它不会创建新机器。
+关联后，Coolify 可以读取提供商状态，并在 Hetzner、DigitalOcean 或 Vultr 机器停机时显示 **Power On**（开机）等提供商支持的操作。它不会创建新机器。
 
 <Steps>
 <Step>
@@ -71,7 +82,7 @@ Coolify 在验证或检查服务器时会刷新这些信息。可以用它确认
 
 1. 打开 **Servers** 并选择该服务器。
 2. 打开 **General**。
-3. 选择 **Link Cloud Provider**（关联云提供商）。
+3. 在 **Connection**（连接）区域，选择 **Link provider**（关联提供商）。
 4. 选择 **Hetzner**、**DigitalOcean**、**Vultr** 或 **Hostinger**。
 5. 选择匹配的提供商令牌。
 
@@ -80,25 +91,18 @@ Coolify 在验证或检查服务器时会刷新这些信息。可以用它确认
 
 ### 找到提供商机器
 
-使用提供商的服务器 ID 或服务器 IP 地址搜索。
+输入机器的提供商 ID 并选择 **Search ID**（按 ID 搜索），或选择 **Search by server IP**（按服务器 IP 搜索）。ID 字段对 Hetzner 是 **Server ID**（服务器 ID），对 DigitalOcean 是 **Droplet ID**，对 Vultr 是 **Instance ID**（实例 ID），对 Hostinger 是 **Virtual Machine ID**（虚拟机 ID）。
 
-确认 **Match Found**（找到匹配）显示的是目标机器，然后选择 **Link This Server**（关联此服务器）。
-
-Hostinger 的流程有所不同：
-
-1. 选择 **Link Provider**（关联提供商），然后选择 **Hostinger**。
-2. 选择 Hostinger 令牌。
-3. 输入虚拟机 ID，或选择 **Search By Server IP**（按服务器 IP 搜索）。
-4. 选择 **Link Resource**（关联资源）。
+确认 **Match found**（找到匹配）显示的是目标机器，然后选择 **Link resource**（关联资源）。
 
 </Step>
 <Step>
 
 ### 确认关联
 
-回到服务器页面确认已显示提供商状态。状态过期时，先刷新再执行提供商相关操作。
+回到服务器页面，确认 **Server overview** 区域显示了提供商及其状态的徽标，例如 `Hetzner · Running`。状态过期时，先选择 **Refresh details** 再执行提供商相关操作。
 
-已关联的 Hostinger 服务器会显示 `Hostinger · <state>` 徽标，选择 **Refresh Status**（刷新状态）更新它。VPS 停机时可以从 Coolify 启动。VPS 停机或被暂停期间，Coolify 不会通过 SSH 验证服务器。
+VPS 停机或被暂停期间，Coolify 不会通过 SSH 验证已关联的 Hostinger 服务器。请先在 hPanel 中启动 VPS。
 
 </Step>
 </Steps>
@@ -127,14 +131,14 @@ Hostinger 的流程有所不同：
 
 | 设置 | 控制内容 | 默认值 |
 | :--- | :--- | :--- |
-| **Concurrent builds** | 这台服务器上同时运行的构建和部署进程数量。调高可并行部署更多资源；调低可避免小型服务器在构建期间资源耗尽。 | `2` |
+| **Concurrent builds** | 这台服务器上可以同时构建的部署数量。调高可并行部署更多资源；调低可避免小型服务器在构建期间资源耗尽。 | `2` |
 | **Deployment timeout** | 单个部署在被 Coolify 取消前最长可运行的时间。大镜像或确实耗时较长的构建可以调高。 | `3600` |
-| **Queue limit** | 队列中允许等待的最大部署数量。达到上限后，Coolify 会以 HTTP `429` 拒绝新的部署。 | — |
+| **Queue limit** | 队列中允许等待的最大部署数量。达到上限后，Coolify 会以 HTTP `429` 拒绝新的部署。 | `25` |
 
 修改这些值后选择 **Save changes**。
 
 <Callout type="info" title="限制按服务器独立计算">
-并发构建数和队列上限按每台服务器独立计算。专用[构建服务器](/core/infrastructure/servers/build-servers)有自己的限制，在那边调高不会影响其他服务器上的部署。
+并发构建数和队列上限按每台服务器独立计算。构建会计入执行它的服务器：即部署所在的服务器，或构建镜像的[构建服务器](/core/infrastructure/servers/build-servers)。部署开始时会预留一台有空位的构建服务器。构建服务器的空位释放后，其他服务器上等待的部署就可以开始。
 </Callout>
 
 ## 磁盘使用量通知

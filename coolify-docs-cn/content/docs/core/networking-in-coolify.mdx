@@ -62,28 +62,27 @@ Coolify 把公网流量与私有容器流量分离开来。HTTP 和 HTTPS 请求
 
 Coolify 负责配置路由,但 Coolify 实例不会中转应用流量。请求直达资源所在服务器上的 Coolify Proxy 容器。
 
-<CoolFlow
-  id="public-traffic-flow"
-  icon={Globe3}
-  title="从域名到容器"
-  description="域名、代理路由、Docker 网络和容器端口必须描述同一条路径。"
-  steps={[
-    '把域名 DNS 记录指向服务器',
-    '把域名添加到应用或服务',
-    '在端口 `80` 或 `443` 接收请求',
-    '按主机名和路径匹配请求',
-    '把请求转发到容器端口',
-  ]}
-  list={[
-    'Coolify Proxy 以 `coolify-proxy` 容器的形式运行在资源所在服务器上。',
-    'Coolify 根据配置的域名和目标端口,为所选的集成代理(Traefik 或 Caddy)生成路由。',
-    '`https://` 域名会通过所选的集成代理启用 TLS 证书自动化。',
-    'Coolify Proxy 容器与目标容器共享一个 Docker 网络。',
-  ]}
-  endnote="只要服务器、Coolify Proxy 容器、资源容器、DNS 和上游网络保持可用,即使 Coolify 控制平面不可用,已在运行的资源也仍然可以访问。"
-/>
+<PublicTrafficScene />
 
-应用必须监听为资源配置的端口。例如,如果应用在容器内监听端口 `3000`,那么即使访客通过标准 HTTPS 端口 `443` 连接,Coolify Proxy 容器也必须指向端口 `3000`。
+域名、代理路由、Docker 网络和容器端口必须描述同一条路径：
+
+1. DNS 把域名解析到运行资源的服务器的 IP 地址。把域名的 DNS 记录指向该服务器。
+
+   <PublicTrafficStep state="dns" />
+
+2. 名为 `coolify-proxy` 的 Coolify Proxy 容器在端口 `80` 或 `443` 接收请求，并按主机名和路径匹配请求。Coolify 根据应用或服务的域名和端口，为所选的集成代理（Traefik 或 Caddy）生成这条路由。`https://` 域名会通过代理启用 TLS 证书自动化。
+
+   <PublicTrafficStep state="proxy" />
+
+3. Coolify Proxy 容器通过两个容器共享的 Docker 网络把请求转发到容器端口。响应沿原路返回。
+
+   <PublicTrafficStep state="forward" />
+
+只要服务器、Coolify Proxy 容器、资源容器、DNS 和上游网络保持可用,即使 Coolify 控制平面不可用,已在运行的资源也仍然可以访问。
+
+应用必须监听为资源配置的端口。例如,如果应用在容器内监听端口 `3000`,那么即使访客通过标准 HTTPS 端口 `443` 连接,Coolify Proxy 容器也必须指向端口 `3000`。如果端口不匹配，代理将无法连接，并返回 [Bad Gateway（502）错误](/troubleshoot/applications/bad-gateway)。
+
+<PublicTrafficStep state="wrong-port" />
 
 应用和服务可以使用域名。数据库默认使用私有网络,当外部客户端必须连接时,可以通过公共数据库端口单独暴露。
 
@@ -103,7 +102,7 @@ Coolify Proxy 容器会加入 `coolify` 网络,以及 Docker Compose 应用和�
 
 私有流量不需要公网域名、公网 IP 地址或主机端口映射。不同 Docker 网络上的资源彼此隔离,除非你把它们连接到共享网络。
 
-Docker Compose 应用和服务栈默认使用自己的资源专属网络,不会自动加入 `coolify` 网络。当服务栈需要通过其 Coolify 目标访问另一个资源时,启用 **Connect To Predefined Network**。更改该连接之前,先阅读 [Docker Compose 网络](/applications/builds/docker-compose#application-networking)。
+Docker Compose 应用和服务栈默认使用自己的资源专属网络,不会自动加入 `coolify` 网络。当服务栈需要通过其 Coolify 目标访问另一个资源时,启用 **Connect To Predefined Network**。更改该连接之前,先阅读 [Docker Compose 网络](/applications/builds/docker-compose#compose-网络)。
 
 ---
 
