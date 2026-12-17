@@ -203,6 +203,7 @@ claude
 <p align="center">
   <img src="/!/claude-jumping.svg" alt="章节分隔" width="60" height="50">
 </p>
+
 ## 💡 技巧与窍门（84）
 
 🚫👶 = 不用盯着
@@ -403,6 +404,7 @@ claude
 <p align="center">
   <img src="/!/claude-jumping.svg" alt="章节分隔" width="60" height="50">
 </p>
+
 ## 🎬 视频与播客
 
 | 视频 / 播客 | 来源 | YouTube |
@@ -489,19 +491,19 @@ claude
 ## 研究报告
 
 <p align="center">
-  <a href="reports/claude-agent-sdk-vs-cli-system-prompts.md"><img src="https://img.shields.io/badge/Agent_SDK_vs_CLI-555?style=for-the-badge" alt="Agent SDK 对比 CLI"></a>
-  <a href="reports/claude-in-chrome-v-chrome-devtools-mcp.md"><img src="https://img.shields.io/badge/Browser_Automation_MCP-555?style=for-the-badge" alt="浏览器自动化 MCP"></a>
-  <a href="reports/claude-global-vs-project-settings.md"><img src="https://img.shields.io/badge/Global_vs_Project_Settings-555?style=for-the-badge" alt="全局设置对比项目设置"></a>
-  <a href="reports/claude-skills-for-larger-mono-repos.md"><img src="https://img.shields.io/badge/Skills_in_Monorepos-555?style=for-the-badge" alt="Monorepo 中的技能"></a>
+  <a href="/reports/claude-agent-sdk-vs-cli-system-prompts"><img src="https://img.shields.io/badge/Agent_SDK_vs_CLI-555?style=for-the-badge" alt="Agent SDK 对比 CLI"></a>
+  <a href="/reports/claude-in-chrome-v-chrome-devtools-mcp"><img src="https://img.shields.io/badge/Browser_Automation_MCP-555?style=for-the-badge" alt="浏览器自动化 MCP"></a>
+  <a href="/reports/claude-global-vs-project-settings"><img src="https://img.shields.io/badge/Global_vs_Project_Settings-555?style=for-the-badge" alt="全局设置对比项目设置"></a>
+  <a href="/reports/claude-skills-for-larger-mono-repos"><img src="https://img.shields.io/badge/Skills_in_Monorepos-555?style=for-the-badge" alt="Monorepo 中的技能"></a>
   <br>
-  <a href="reports/claude-agent-memory.md"><img src="https://img.shields.io/badge/Agent_Memory-555?style=for-the-badge" alt="智能体记忆"></a>
-  <a href="reports/claude-advanced-tool-use.md"><img src="https://img.shields.io/badge/Advanced_Tool_Use-555?style=for-the-badge" alt="高级工具使用"></a>
-  <a href="reports/claude-usage-and-rate-limits.md"><img src="https://img.shields.io/badge/Usage_&_Rate_Limits-555?style=for-the-badge" alt="用量与限额"></a>
-  <a href="reports/claude-agent-command-skill.md"><img src="https://img.shields.io/badge/Agents_vs_Commands_vs_Skills-555?style=for-the-badge" alt="智能体对比命令对比技能"></a>
+  <a href="/reports/claude-agent-memory"><img src="https://img.shields.io/badge/Agent_Memory-555?style=for-the-badge" alt="智能体记忆"></a>
+  <a href="/reports/claude-advanced-tool-use"><img src="https://img.shields.io/badge/Advanced_Tool_Use-555?style=for-the-badge" alt="高级工具使用"></a>
+  <a href="/reports/claude-usage-and-rate-limits"><img src="https://img.shields.io/badge/Usage_&_Rate_Limits-555?style=for-the-badge" alt="用量与限额"></a>
+  <a href="/reports/claude-agent-command-skill"><img src="https://img.shields.io/badge/Agents_vs_Commands_vs_Skills-555?style=for-the-badge" alt="智能体对比命令对比技能"></a>
   <br>
-  <a href="reports/llm-day-to-day-degradation.md"><img src="https://img.shields.io/badge/LLM_Degradation-555?style=for-the-badge" alt="LLM 退化"></a>
-  <a href="reports/why-harness-is-important.md"><img src="https://img.shields.io/badge/Why_Harness_is_Important-555?style=for-the-badge" alt="Harness 为何重要"></a>
-  <a href="reports/claude-spinner-verbs-and-tips.md"><img src="https://img.shields.io/badge/Spinner_Verbs_&_Tips-555?style=for-the-badge" alt="Spinner 动词与技巧"></a>
+  <a href="/reports/llm-day-to-day-degradation"><img src="https://img.shields.io/badge/LLM_Degradation-555?style=for-the-badge" alt="LLM 退化"></a>
+  <a href="/reports/why-harness-is-important"><img src="https://img.shields.io/badge/Why_Harness_is_Important-555?style=for-the-badge" alt="Harness 为何重要"></a>
+  <a href="/reports/claude-spinner-verbs-and-tips"><img src="https://img.shields.io/badge/Spinner_Verbs_&_Tips-555?style=for-the-badge" alt="Spinner 动词与技巧"></a>
 </p>
 
 <p align="center">

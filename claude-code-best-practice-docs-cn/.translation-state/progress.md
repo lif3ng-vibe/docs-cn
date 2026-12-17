@@ -41,7 +41,7 @@
 | S8 | tutorial 5 + tips 9 全译(3 处 CJK 粗体闭合/linux 代码块注释主线程回修) | 14 | ✅ | （见 git log） |
 | S9 | implementation 6 + 工作流 8 + CLAUDE.md 全译(1 处粗体闭合回修) | 15 | ✅ | （见 git log） |
 | S10 | reports 12 全译;修复 S6 误删的 changelog 收录(collect.js 改写 index.md 重跑);readme 4 处 S1 粗体闭合回修 | 12 | ✅ | （见 git log） |
-| S11 | 终检：残留扫描 + CJK 粗体闭合扫描 + 术语 grep 统一 + 锚点核对回修 + README 站内说明 | - | ⬜ | - |
+| S11 | 终检：锚点审计 0 失配（修复 readme 2 处被 HTML 块吞掉的标题 + 12 处 HTML 相对 href 改写）、全站粗体 0、残留仅 URL slug 误报、术语分歧 0 | - | ✅ | （见 git log） |
 | S12 | 阶段 B 带 base 演练 + 阶段 C 五处同步（sites.json/gen-index/deploy-pages.yml/README×3）+ merge master + STATUS=done | - | ⬜ | - |
 
 ## 下一步
@@ -54,10 +54,12 @@ S7 翻译批次启动：best-practice 8 篇全译（claude-settings 172KB / clau
 
 设计定案记录：13 候选（A–M）中用户选 **M 手绘速写本** + 字体选择改进（默认标准可读，手写仅点缀可切换）。mockup 源文件 `design-drafts/src/design-m.html`，截图 `design-drafts/design-m.png`。
 
-## 锚点状态
+## 锚点状态（终检定稿）
 
-- README.zh-CN.md → src/content/docs/readme.md：显式 `<a id>` 锚点原样保留；`!/` 与站内 md 引用已根绝对化（S5 codemod）；标题派生锚点待 S11 以构建产物 id 复核
-- 英文基线锚点：不建 dist-en（from-md 无英文站构建需求）——以 github-slugger 对上游英文标题重算基线，对照子代理锚点映射（S11 执行）
+- dist 审计（/tmp/ccbp-tools/dist-audit.cjs，data-code 属性排除 + decodeURIComponent 比对）：anchor-issues=0、bold-issues=0、129 html
+- readme 两处标题（💡 技巧与窍门（84）/ 🎬 视频与播客）前缺空行被 HTML 块吞掉 → 补空行修复；12 处 HTML `href="reports/x.md"` 相对链接改根绝对
+- 子代理锚点映射（S7–S10 各篇）与构建产物 id 核对一致（github-slugger 口径相同）
+- GLOSSARY 终检补充：无术语分歧（子代理/智能体/钩子/工作流全站统一）
 
 ## GLOSSARY
 
