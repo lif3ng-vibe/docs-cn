@@ -861,5 +861,26 @@
       "updatedAt": "2026-12-16"
     },
     "check": "html"
+  },
+  {
+    "name": "Claude Code 最佳实践",
+    "slug": "claude-code-best-practice",
+    "desc": "claude-code-best-practice 中文版——从 vibe coding 到 agentic engineering：子代理、命令、技能、钩子的全部原语与真实工作流。上游纯 Markdown 仓库自建 Starlight 站（手绘速写本主题，方向 M），文档核心 48 篇 + README/CLAUDE.md 全译，changelog/逐字稿 21 篇英文收录、附录工具配置 53 篇原样收录。",
+    "tags": [
+      "ai-agent",
+      "skills",
+      "learning"
+    ],
+    "orig": "https://github.com/shanraisshan/claude-code-best-practice",
+    "repo": "https://github.com/shanraisshan/claude-code-best-practice",
+    "meta": {
+      "pages": "124 篇 md：读者内容 71 篇全部入站（50 篇中文页 = 文档核心 48 + CLAUDE.md + README；21 篇英文收录加未译说明条）+ 附录工具配置 53 篇原样收录",
+      "stack": "Astro 7 + Starlight 0.41 自建（from-md，标准 Starlight 变体，CI 三模式 sed 补 base 前缀）",
+      "snap": "2026-12-16",
+      "translatedAt": "2026-12-17",
+      "updatedAt": "2026-12-17",
+      "upstreamSha": "cee187ab7d46154f86f301749adfafbfdb5cc6c4",
+      "upstreamDocs": "md"
+    }
   }
 ]

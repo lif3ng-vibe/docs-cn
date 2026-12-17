@@ -42,13 +42,13 @@
 | S9 | implementation 6 + 工作流 8 + CLAUDE.md 全译(1 处粗体闭合回修) | 15 | ✅ | （见 git log） |
 | S10 | reports 12 全译;修复 S6 误删的 changelog 收录(collect.js 改写 index.md 重跑);readme 4 处 S1 粗体闭合回修 | 12 | ✅ | （见 git log） |
 | S11 | 终检：锚点审计 0 失配（修复 readme 2 处被 HTML 块吞掉的标题 + 12 处 HTML 相对 href 改写）、全站粗体 0、残留仅 URL slug 误报、术语分歧 0 | - | ✅ | （见 git log） |
-| S12 | 阶段 B 带 base 演练 + 阶段 C 五处同步（sites.json/gen-index/deploy-pages.yml/README×3）+ merge master + STATUS=done | - | ⬜ | - |
+| S12 | 阶段 B 带 base 演练绿（三模式 sed+DOCS_BASE，产物全前缀零残留）+ 阶段 C 五处同步完成 + merge master | - | ✅ | （见 git log） |
 
-## 下一步
+## 收官（第 3 轮完成）
 
-S7 翻译批次启动：best-practice 8 篇全译（claude-settings 172KB / claude-commands 41KB 单独子代理分节翻），子代理 ≤2 并发、一次回复一文件、GLOSSARY 注入、锚点映射入 `.translation-state/anchor-maps/`。随后 S8（tutorial+tips 14）→ S9（implementation+工作流+CLAUDE.md 15）→ S10（reports 12）→ S11 终检 → S12 阶段 B/C。
+全链交付：S5 骨架 → S6 机械收录 74 → S7–S10 翻译 49 篇（best-practice 8 / tutorial 5 + tips 9 / implementation 6 + 工作流 8 + CLAUDE.md / reports 12）→ S11 终检（锚点 0 失配、粗体 0、残留仅 URL slug 误报、术语分歧 0）→ S12 阶段 B 演练绿 + 阶段 C 五处同步。STATUS=done，workflow 自动合并 master 并部署到 /docs-cn/claude-code-best-practice/。
 
-站点现状：127 页构建绿（含首页与 404）；翻译覆盖=仅 readme.md；其余 48 篇核心为占位页（frontmatter 标题已定，正文待批次落地）。
+迭代入口：用户可在 issue #20 `/reply 修改：…` 提迭代意见，新 run 续跑推同一分支；上游更新走常规 sync 流程（upstreamSha cee187ab 已登记 sites.json）。
 
 环境备忘（截图/演练用）：本 CI 环境 Playwright 1.57 **装不了 chromium**（ubuntu 26.04 不支持），截图一律加 `--channel=chrome` 用系统 Chrome。
 
