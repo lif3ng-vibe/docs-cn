@@ -70,6 +70,18 @@ Forgejo 也兼容第三方 CI 应用和平台。由于 Forgejo 是 Gitea 的分�
 
 - [在线演示](https://next.forgejo.org/)
 
+## 升级到 Forgejo 17
+
+新服务使用 Forgejo 17.0.1。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+此变更适用于所有部署变体。请勿使用 17.0.0。
+
+- Forgejo 16：镜像现在不再设置 `REVERSE_PROXY_TRUSTED_PROXIES=*`。如果你使用反向代理认证，请自行设置该值。
+- Forgejo 16：会进行重定向的仓库镜像（mirror）会失效。请更新这些镜像的 URL。
+- Forgejo 17："action run" webhook 事件已弃用，请改用 "workflow run" 事件。
+
+参见 [Forgejo 16](https://forgejo.org/2026-07-release-v16-0/?utm_source=coolify.io) 与 [Forgejo 17](https://forgejo.org/2026-10-release-v17-0/?utm_source=coolify.io) 的官方发布说明。
+
 ## 相关链接
 
 - [官方网站](https://forgejo.org/)

@@ -30,6 +30,10 @@ Grafana 在 Coolify 中提供两种部署配置：
   - PostgreSQL 16 容器
   - 自动完成数据库配置与健康检查
 
+## 镜像
+
+新的 Grafana 服务使用 `grafana/grafana` 镜像，因为 `grafana/grafana-oss` 已不再获得更新。现有服务保留其当前镜像。要迁移现有服务，请先备份其数据，然后在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中将镜像改为带版本标签的 `grafana/grafana` 并重新部署。
+
 ## 功能特性
 
 Grafana 让你无论指标存放在哪里，都能查询、可视化、告警并深入理解它们。与团队一起创建、探索和分享仪表盘，培养数据驱动的文化：

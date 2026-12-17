@@ -32,6 +32,14 @@ Trigger.dev 在 Coolify 中提供两种部署配置：
   - Trigger.dev 容器
   - 需要 `DATABASE_URL` 环境变量指向你的外部数据库
 
+## 升级到 Trigger.dev v4.8
+
+新建的服务使用 Trigger.dev v4.8.5，搭配 ClickHouse 26.2。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+Trigger.dev v4.8.5 需要 ClickHouse 26.2。其数据库迁移在 ClickHouse 25.8 上会失败。在更换 Trigger.dev 镜像时，请一并把 ClickHouse 镜像更换为 26.2。
+
+参见[官方 Docker 自托管指南](https://trigger.dev/docs/self-hosting/docker?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://trigger.dev)

@@ -18,7 +18,7 @@
 |---|---|---|---|
 | B0 | 底座：非 md 同步（守本地差异）+ CLI fixture 语料中文化 + 再生 + 删 config.mdx/atlas.json + 带 base 构建演练 | CLI 36 | ✅ |
 | B1 | 新页批（非 CLI added 29）：services 12 / core 11 / applications 2 / mcp 1 / kb 1 / troubleshoot 2 | 29 | ✅ |
-| B2 | services 变更批（changed 97，单页轻量） | 97 | ⬜ |
+| B2 | services 变更批（changed 97，单页轻量） | 97 | ✅（实际 106 页：上游真实变更面比清单口径多 9 页，全部处理） |
 | B3 | core 变更批（changed 73 + 相关 meta.json） | 73 | ⬜ |
 | B4 | applications 变更 35 + api 7 + 根级入门 5（+ meta.json） | 47 | ⬜ |
 | B5 | databases 19 + troubleshoot 12 + integrations 6 | 37 | ⬜ |
@@ -32,6 +32,8 @@
 
 - [x] B1（2026-12-17）：非 CLI 新页 29 页全部翻译落盘（services 12：airbyte/classroomio/dograh/hi-events/mcphub/monica/opensearch/orbit/owlee/simstudio/superplane/zammad；core 11：canvas-views/container-file-browser/servers/security/server-transfer/proxy maintenance-and-error-pages/traefik certificate-resolver/log-drains cloudwatch/s3 sftp-ftps-webdav/passkeys/image-scanning/team set-member-access；applications 2：builds smart-scan/workerd；mcp 1：image-scanning（自译）；kb 1：secure-your-server；troubleshoot 2：payload-too-large/wrong-client-ip）；12 个目录 meta.json 按上游结构合并（slug 插入 + 新分隔符「---使用 Coolify---」）；generate:services 再生（281→293 服务，新分类「教育」）；残留扫描过（UI 术语括注模式合规、og.description 保留英文系既有惯例）；CJK 半角标点机械扫描 0 命中；带 base 构建演练绿（新页全部入产物与 sitemap）
 
+- [x] B2（2026-12-17）：services 变更批 **106 页**全部落盘（12 微改页手工定点；1 漏译页 vikunja 整页自译；21 存量低译页整页重译：wordpress/wikijs/windmill/rybbit/rocketchat/redmine/termix/twenty/getoutline/glitchtip/plunk/esphome/cap-captcha/openwa/homarr/netbird-client/cloudbeaver/chaskiq/odoo/activepieces；其余 73 页按上游 diff 定点更新）。上游动作：**36 个一键模板重新上架**（wordpress/appwrite/drupal/dify/bookstack/castopod/…）+ booklore/chaskiq/osticket 停用或移除 + 多页新增「升级到 X」小节 + UI 按钮改名 Pull Latest Images & Restart→Pull latest and restart（3 页）+ how-services-work/index 按钮新文案。generate:services 再生（293→329 服务）。终检：CJK 半角标点 5 页命中已规一化为全角；带 base 构建演练绿（BUILD_EXIT=0）
+
 ## 下一步
 
-B2 services 变更批（97 页，单页轻量）→ B3…B7 按批推进；每批 commit + push + issue 回帖进度。
+B3 core 变更批（73 页 + 相关 meta.json）→ B4…B7 按批推进；每批 commit + push + issue 回帖进度。

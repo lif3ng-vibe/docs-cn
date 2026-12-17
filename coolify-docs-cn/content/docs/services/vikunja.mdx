@@ -1,6 +1,6 @@
 ---
 title: "Vikunja"
-description: "The open-source to-do app."
+description: "开源的待办事项应用。"
 og:
   description: "Manage tasks on Coolify with Vikunja for to-do lists, kanban boards, gantt charts, calendars, and team project organization."
 category: "效率"
@@ -9,32 +9,36 @@ icon: "/docs-cn/coolify/images/services/vikunja-logo.svg"
 
 <ZoomImage src="https://vikunja.cloud/images/vikunja-logo.svg" alt="Vikunja" />
 
-## What is Vikunja?
+## Vikunja 是什么
 
-Vikunja is an open source, self-hosted, task management application.
+Vikunja 是一个开源的自托管任务管理应用。
 
-## Deployment Variants
+## 部署变体
 
-Vikunja is available in two deployment configurations in Coolify:
+Vikunja 在 Coolify 中提供两种部署配置：
 
-### Vikunja (Default)
-- **Database:** SQLite (embedded)
-- **Use case:** Simple deployments, testing, or personal task management
-- **Components:** Single Vikunja container with built-in SQLite database
+### Vikunja（默认）
+- **数据库：**SQLite（内嵌）
+- **适用场景：**简单部署、测试或个人任务管理
+- **组成：**单个 Vikunja 容器，内置 SQLite 数据库
 
 ### Vikunja with PostgreSQL
-- **Database:** PostgreSQL
-- **Use case:** Production deployments requiring better performance, concurrent access, and scalability
-- **Components:**
-  - Vikunja container
-  - PostgreSQL container
-  - Automatic database configuration and health checks
+- **数据库：**PostgreSQL
+- **适用场景：**需要更佳性能、并发访问与可扩展性的生产部署
+- **组成：**
+  - Vikunja 容器
+  - PostgreSQL 容器
+  - 自动完成数据库配置与健康检查
 
-## Screenshots
+## 上传的文件
+
+新的 Vikunja 服务只在卷（volume）中保留上传的文件，位置为 `/app/vikunja/files`。在较旧的服务中，卷覆盖的是镜像内的应用目录，因此镜像更新不会改动 Vikunja。现有服务保留其原有卷。更新镜像前，请先对比 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）与当前模板，并在更改挂载前备份卷。
+
+## 截图
 
 <ZoomImage src="https://vikunja.io/_astro/09-task-detail-dark.ppLbej6M_ZzaSch.avif" alt="Vikunja Preview" />
 
-## Links
+## 相关链接
 
-- [Official Website](https://vikunja.io)
+- [官方网站](https://vikunja.io)
 - [GitHub](https://github.com/go-vikunja/vikunja)

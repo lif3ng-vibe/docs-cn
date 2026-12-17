@@ -13,6 +13,25 @@ icon: "/docs-cn/coolify/images/services/plunk-logo.svg"
 
 Plunk 是一个面向 AWS 的开源电子邮件平台。
 
+## 设置
+
+该模板运行的是 Plunk v2。Plunk 需要两个域名：
+
+- `plunk` 服务使用仪表盘的域名。
+- `plunk-api` 服务使用 API 的域名。请在你的应用和 SDK 中使用这个域名。
+
+Coolify 会生成这两个域名。若要使用自己的域名，请为每个服务分别设置一个域名，然后重新部署该服务。如果这两个域名的父域名不同，请两者都使用 HTTPS，否则浏览器不会将登录 Cookie 发送给 API。
+
+部署之前，请根据你的 AWS 账户设置以下环境变量：
+
+- `AWS_SES_REGION`
+- `AWS_SES_ACCESS_KEY_ID`
+- `AWS_SES_SECRET_ACCESS_KEY`
+
+要在邮件编辑器中上传图片，请将 `S3_*` 变量设置为一个可公开读取的 S3 兼容存储桶。如果不设置这些变量，文件上传功能将处于关闭状态。
+
+该模板不会对外发布 Plunk 的 SMTP 中继端口（465 和 587）。
+
 ## 截图
 
 <ZoomImage src="https://raw.githubusercontent.com/useplunk/docs/refs/heads/main/images/advanced-selector.png" alt="Plunk 高级选择器" />

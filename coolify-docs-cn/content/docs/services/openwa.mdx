@@ -9,12 +9,23 @@ icon: "/docs-cn/coolify/images/services/openwa.png"
 
 <ZoomImage src="/docs-cn/coolify/images/services/openwa.png" alt="OpenWA 标志" />
 
-开源自托管的 WhatsApp API 网关，自带管理仪表盘。
+开源自托管的 WhatsApp API 网关，附带内置仪表盘。
 
 ## 部署变体
 
-- **OpenWA**：在单个容器中使用 SQLite 存储。
-- **OpenWA with PostgreSQL and Redis**：包含 PostgreSQL 与 Redis 容器。
+- **OpenWA**：在单个容器中使用 SQLite 进行存储。
+- **OpenWA with PostgreSQL and Redis**（含 PostgreSQL 与 Redis）：包含 PostgreSQL 与 Redis 容器。
+
+## 升级到 OpenWA 0.30
+
+新建的服务使用 OpenWA 0.30.3。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+此说明适用于两种变体。
+
+- `DATABASE_SYNCHRONIZE` 必须精确设置为 `true` 或 `false`。
+- 如果升级后回滚，wwjs 的登录状态（Chrome 157）会丢失。
+
+详见[官方更新日志](https://github.com/rmyndharis/OpenWA/blob/main/CHANGELOG.md?utm_source=coolify.io)。
 
 ## 相关链接
 

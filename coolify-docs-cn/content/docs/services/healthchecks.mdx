@@ -25,6 +25,18 @@ Healthchecks 通过等待 HTTP 请求或电子邮件消息来监控 cron 任务�
 
 <ZoomImage src="/docs-cn/coolify/images/services/healthchecks-screenshot.png" alt="Healthchecks 监控仪表盘" />
 
+## 升级到 Healthchecks v5
+
+新服务使用 Healthchecks v5.0.3。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+Healthchecks 5 改用 gunicorn 代替 uWSGI。
+
+- 自定义命令必须运行 `/opt/healthchecks/run.sh`。
+- 将 `UWSGI_PROCESSES` 重命名为 `GUNICORN_WORKERS`。
+- 外部数据库必须是 PostgreSQL 15、MySQL 8.4、MariaDB 10.11 或更高版本。
+
+详见[官方更新日志](https://github.com/healthchecks/healthchecks/blob/master/CHANGELOG.md?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://healthchecks.io/)

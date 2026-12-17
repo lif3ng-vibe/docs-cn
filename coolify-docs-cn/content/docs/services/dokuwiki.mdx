@@ -1,18 +1,15 @@
 ---
 title: "DokuWiki"
-description: "简单易用、高度灵活的开源 Wiki 软件,无需数据库。"
+description: "简单易用、高度灵活的开源 Wiki 软件，无需数据库。"
 og:
   description: "Deploy DokuWiki on Coolify for flat-file wiki without database, version control, ACL permissions, and plugin extensibility for documentation."
 category: "文档"
 icon: "/docs-cn/coolify/images/services/dokuwiki-logo.png"
-disabled: true
 ---
 
-<Callout type="error" title="服务暂时停用">
+<Callout type="info" title="PHP 安全更新">
 
-由于 PHP 安全漏洞 **CVE-2026-109618** 与 **CVE-2026-109619**,该服务的一键模板目前在 Coolify 中暂时停用。在修复后的容器镜像完成验证之前,无法从服务目录发起新部署。
-
-如需针对现有部署的处置指引,请参阅 [PHP 安全公告](/knowledge-base/php-security-advisory-2026);模板停用的详情与进展请查看[模板停用 PR](https://github.com/coollabsio/coolify/pull/12268)。
+经过 PHP 安全审查，该服务的一键模板已重新启用。更新 Coolify 并不会更新已部署的服务容器。对于现有部署，请遵循 [PHP 安全公告](/knowledge-base/php-security-advisory-2026) 以及该服务的上游升级说明，应用所需的镜像更新。
 
 </Callout>
 
@@ -20,11 +17,11 @@ disabled: true
 
 ## DokuWiki 是什么?
 
-DokuWiki 是一款简单易用、高度灵活的开源 Wiki 软件,不需要数据库。它以简洁易读的语法深受用户喜爱;维护、备份与集成都很省心,是管理员的心头好。内建的访问控制与身份验证连接器让 DokuWiki 在企业场景中尤为实用,而其活跃社区贡献的大量插件,则让它的用途远远超出传统 Wiki 的范畴。
+DokuWiki 是一款简单易用、高度灵活的开源 Wiki 软件，不需要数据库。它以简洁易读的语法深受用户喜爱；维护、备份与集成都很省心，是管理员的心头好。内建的访问控制与身份验证连接器让 DokuWiki 在企业场景中尤为实用，而其活跃社区贡献的大量插件，则让它的用途远远超出传统 Wiki 的范畴。
 
 ## 为什么选 DokuWiki?
 
-在选择 Wiki 软件时,DokuWiki 是热门之选,相比同类软件有诸多优势。
+在选择 Wiki 软件时,DokuWiki 是热门之选，相比同类软件有诸多优势。
 
 - 安装使用都很简单
 - 系统要求低
@@ -36,7 +33,7 @@ DokuWiki 是一款简单易用、高度灵活的开源 Wiki 软件,不需要数�
 
 ## 使用场景
 
-DokuWiki 更新迅速、新增页面轻松,专为协作而设计,同时保留每一次修改的历史记录。它可以用作:
+DokuWiki 更新迅速、新增页面轻松，专为协作而设计，同时保留每一次修改的历史记录。它可以用作:
 
 - 企业知识库
 - 私人笔记本

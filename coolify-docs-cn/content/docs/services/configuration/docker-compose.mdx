@@ -25,12 +25,30 @@ Coolify 可能会在可部署定义中添加或规范化容器名、标签、卷
 1. 打开**配置 > 常规 > Edit Compose File**。
 2. 修改 **Source Compose**。
 3. 对通过 **Docker Compose Empty** 创建的 Service，选择 **Validate**（校验）进行检查。
-4. 选择 **Save**（保存）。
+4. 选择 **Save changes**（保存更改）。
 5. 检查更新后的组件卡片、环境变量、存储以及 **Deployable Compose**。
 6. 部署或重启 Service。
 7. 跟踪部署输出，并逐一验证所有必需组件。
 
+**Save changes**（保存更改）会在服务器上用 `docker compose config` 检查生成的文件。当 Docker Compose 拒绝该文件时（例如某个服务被缩进到了另一个服务之下），Coolify 不会保存它，并显示 `Docker Compose rejected the file, so Coolify did not save it.` 以及 Docker Compose 的错误信息。当服务器不可达时，Coolify 会跳过该检查。services API 会对 `docker_compose_raw` 执行同样的检查。
+
 保存会重新解析定义。删除或重命名某个 Compose 服务会改变 Coolify 识别组件的方式，因此动手前请先备份其数据并检查存储名称。
+
+### 已移除的 Compose 服务
+
+从定义中移除某个 Compose 服务后，Coolify 会保留它的组件（应用或数据库）：
+
+- 它的卡片会显示 **Not in Compose file**（不在 Compose 文件中），且不计入 Service 状态。
+- Coolify 会保留它的设置。当你以相同名称把该 Compose 服务加回定义时，Coolify 会重新使用这些设置。
+- 要移除组件，请在其设置中将其删除。
+
+在 Coolify v4.7.0 之前移除的组件，会在该 Service 下一次部署或保存时获得这一标记。
+
+### 重复组件
+
+Coolify 为每个 Compose 服务只使用一个组件。较旧的版本可能把同一个 Compose 服务保存两次，一次作为应用、一次作为数据库。此时数据库会在容器实际运行的情况下显示 `Exited`，或在镜像变更后显示两次。Coolify 会采用与镜像匹配的那个组件，或你通过 **Convert to Database**（转换为数据库）或 **Convert to Application**（转换为应用）转换得到的那个，并把另一份标记为 **Not in Compose file**（不在 Compose 文件中）。删除那份多余的副本，然后重新部署一次 Service，即可显示正确的状态。
+
+镜像变更不会替换已有的组件。数据库组件会保留其设置和备份，即使它的新镜像未被识别为数据库也不例外。
 
 ## 环境引用
 
@@ -179,4 +197,4 @@ services:
 5. 保存，复查可部署定义，并在维护窗口内部署。
 6. 验证每个组件和应用工作流。
 
-只有当"拉取 Compose 中已存储的标签"正是你想要的更新时，才使用 **Pull Latest Images & Restart**。像 `latest` 这样的可变标签可能在无感知的情况下变化，也看不出将运行哪个版本，因此在上游项目提供版本化标签时，生产镜像应当固定版本。
+只有当"拉取 Compose 中已存储的标签"正是你想要的更新时，才使用 **Pull latest and restart**（拉取最新镜像并重启）。像 `latest` 这样的可变标签可能在无感知的情况下变化，也看不出将运行哪个版本，因此在上游项目提供版本化标签时，生产镜像应当固定版本。

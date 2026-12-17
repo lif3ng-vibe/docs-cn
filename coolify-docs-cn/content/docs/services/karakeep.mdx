@@ -15,6 +15,15 @@ icon: "/docs-cn/coolify/images/services/karakeep-logo.svg"
 
 KaraKeep 是一款可自托管的全能书签应用，支持基于 AI 的自动打标签。它是一个功能齐全的「稍后阅读」服务，可作为 Pocket 或 Omnivore 的替代品。KaraKeep 能借助 AI 自动对保存的内容进行分类和打标签，让你轻松整理并重新发现想留待日后查看的文章、视频及其他网页内容。
 
+## 升级到 Karakeep 0.35
+
+新服务使用 Karakeep 0.35.0。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+- 0.34：所有用户都必须重新登录。升级前，请先修正那些邮箱地址仅大小写不同的账户。
+- 0.35：Karakeep 会降权运行（放弃特权）。如果遇到与数据目录相关的报错，请设置 `KARAKEEP_DISABLE_PRIVILEGE_DROP=true`。
+
+参见[官方发布说明](https://github.com/karakeep-app/karakeep/releases?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://docs.karakeep.app?utm_source=coolify.io)

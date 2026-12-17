@@ -17,9 +17,9 @@ description: 把 Service 克隆到另一个目标，或在项目与环境之间�
 
 克隆会基于已保存的配置创建另一个 Service。源 Service 留在当前目标上，不会被替换。
 
-<Callout type="warning" title="克隆不会迁移 Service 数据">
+<Callout type="warning" title="Service 数据仅在主动选择时才复制">
 
-请把克隆当作一个全新的栈。不要想当然地认为 Docker 卷内容、绑定挂载的文件、数据库记录或外部服务中的数据已经移动到了目标上。为每个有状态组件规划单独的、经过验证的传输或恢复。
+请把克隆当作一个全新的栈。选择 **Clone volume data**（克隆卷数据）即可一并复制具名 Docker 卷的数据，克隆到另一台服务器时同样适用。复制数据期间，正在运行的源会被停止，并在复制完成后重新启动。Coolify 不会复制绑定挂载（宿主机路径）、资源之外的数据库，或外部服务中的数据。请为其余每个有状态组件规划单独的、经过验证的传输或恢复。
 
 </Callout>
 
@@ -27,10 +27,10 @@ Service 克隆可以复制栈配置，例如 Compose 定义、环境变量、计
 
 1. 确认目标服务器已通过验证、可以承载资源，并具备所需的网络目标。构建服务器不能承载 Service。
 2. 在目标服务器上配置所需的镜像仓库、代理、DNS、防火墙与外部服务访问。
-3. 在 **Clone Resource** 下，选择 **Select Server** 与 **Select Network Destination**。
+3. 在 **Clone Resource** 下，选择 **Select Server** 与 **Select Network Destination**。要复制具名卷的数据，请选择 **Clone volume data**。
 4. 选择 **Clone Resource**。
 5. 打开新 Service，复查其源定义与可部署 Compose、环境变量、域名、存储、计划任务和标签。
-6. 把所需数据恢复或传输到新的卷和服务器路径中。
+6. 把未被复制的数据恢复或传输到新的卷和服务器路径中。
 7. 使用临时域名或隔离的外部依赖部署。
 8. 在迁移生产流量之前，验证每个组件。
 

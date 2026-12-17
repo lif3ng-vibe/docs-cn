@@ -2,7 +2,7 @@
 title: Homarr
 description: "可自定义的浏览器主页与仪表盘。"
 og:
-  description: "在 Coolify 上运行 Homarr 仪表盘，实现服务管理、监控、快捷访问、小部件，以及面向自托管应用的可定制主页。"
+  description: "Run Homarr dashboard on Coolify for service management, monitoring, quick access, widgets, and customizable homepage for self-hosted applications."
 category: "运维管理"
 icon: "/docs-cn/coolify/images/services/homarr-logo.svg"
 ---
@@ -14,6 +14,17 @@ icon: "/docs-cn/coolify/images/services/homarr-logo.svg"
 ## Homarr 是什么
 
 Homarr 是一个自托管的服务主页。
+
+## 升级到 Homarr v2
+
+新建服务使用 Homarr v2.13.1。已有服务会一直沿用当前镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改镜像。
+
+1. 备份 `/appdata`。Homarr v1 无法读取迁移后的数据库。
+2. 如果你使用 MySQL，请先将其转换为 SQLite。
+3. 保留 `SECRET_ENCRYPTION_KEY`。
+4. 在 TLS 反向代理之后，`BASE_URL` 必须使用 HTTPS。
+
+详见[官方 Docker 安装指南](https://homarr.dev/docs/getting-started/installation/docker/?utm_source=coolify.io)。
 
 ## 相关链接
 

@@ -21,6 +21,31 @@ icon: "/docs-cn/coolify/images/services/bugsink-logo.webp"
 
 <ZoomImage src="/docs-cn/coolify/images/services/bugsink.webp" alt="Bugsink 仪表盘" />
 
+## 数据库
+
+自 Coolify v4.7.0 起，新建的 Bugsink 服务使用 Bugsink 2，并搭配 PostgreSQL 17 数据库。
+
+### 停止既有 MySQL 服务的磁盘增长
+
+较旧的 Bugsink 服务使用 MySQL。MySQL 会写入二进制日志，这些日志可能不断填满磁盘，直到 Bugsink 停止运行。要制止这种情况：
+
+1. 打开该服务的 **Terminal**（终端），选择 `mysql` 容器，并使用 `mysql -u root -p` 以 root 身份连接 MySQL。root 密码位于 **Environment Variables**（环境变量）中。
+2. 删除已存在的二进制日志：
+
+   ```sql
+   PURGE BINARY LOGS BEFORE NOW();
+   ```
+
+3. 打开 **Configuration > General > Edit Compose File**（配置 > 通用 > 编辑 Compose 文件），并在 `mysql` 服务中添加以下一行：
+
+   ```yaml
+   command: ['--disable-log-bin']
+   ```
+
+4. 保存 Compose 文件并重启该服务。
+
+该服务将继续使用 MySQL。Coolify 不会将数据迁移到 PostgreSQL。
+
 ## 相关链接
 
 - [官方网站](https://www.bugsink.com/?utm_source=coolify.io)

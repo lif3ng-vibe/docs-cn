@@ -98,10 +98,10 @@ Coolify 会把每个 Service 组件接入该网络，并基于其 Compose 服务
 
 **Advanced** 页面可以配置：
 
-- **Enable Gzip Compression**
-- **Strip Prefixes**
-- **Exclude from service status**
-- **Drain Logs**（服务器启用了日志转发时）
+- **Gzip compression**（Gzip 压缩）
+- **Path prefixes**（路径前缀）：**Strip prefixes**（去除前缀）或 **Keep prefixes**（保留前缀）
+- **Service status**（服务状态）：**Include in status**（纳入状态）或 **Exclude from status**（从状态中排除）
+- **Log drain**（日志转发），当服务器已启用日志转发时
 
 </Tab>
 <Tab value="Database">
@@ -118,7 +118,7 @@ General 页面可以修改数据库组件的人类可读名称、描述和镜像
 
 ### Advanced 与数据操作
 
-**Advanced** 页面可以把组件排除在 Service 的聚合状态之外，并启用服务器日志转发。被识别的数据库组件在底层引擎受支持时，还可以显示 **Backups** 和 **Import Backup** 页面。
+**Advanced** 页面可以把组件排除在 Service 的聚合状态之外，并启用服务器日志转发。将 **Log drain**（日志转发）设为 **Send logs to drain**（将日志发送到转发），然后重启 Service。与应用组件一样，数据库容器会在重启时获得日志转发驱动。被识别的数据库组件在底层引擎受支持时，还可以显示一个 **Backups**（备份）页面。要恢复备份文件，请在本页选择 **Import backup**（导入备份）。导入操作会在一个对话框中打开。
 
 更改数据库镜像标签不是数据库升级流程。更改生产镜像之前，请先创建并验证一份兼容的备份。
 

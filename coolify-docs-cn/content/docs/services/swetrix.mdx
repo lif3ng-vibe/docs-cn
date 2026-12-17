@@ -21,6 +21,16 @@ Swetrix 是一个注重隐私、不使用 Cookie 的开源网站分析服务，�
 <ZoomImage src="/docs-cn/coolify/images/services/swetrix-screenshot-4.webp" />
 <ZoomImage src="/docs-cn/coolify/images/services/swetrix-screenshot-5.webp" />
 
+## 升级到 Swetrix v5
+
+新建的服务使用 Swetrix v5.5.4 搭配 ClickHouse 26.8。已有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+1. 按照 v5.0.0、5.1.0、5.2.0、5.3.0、5.4.0 和 5.5.0 各版本发布说明中的指引，执行对应的 ClickHouse 迁移脚本。
+2. 更新你网站上的追踪脚本。它使用了一个新的 URL。
+3. 更新你的 API 客户端。API 现在位于 `<url>/backend`，通过一个新的 nginx 代理提供服务。
+
+参见[官方发布说明](https://github.com/Swetrix/swetrix/releases?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://swetrix.com)

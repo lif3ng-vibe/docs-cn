@@ -35,4 +35,16 @@ icon: "/docs-cn/coolify/images/services/langfuse-logo.svg"
 ## 快速开始
 
 - 访问 [Langfuse 文档](https://langfuse.com/docs)开始使用。
-- 
+
+## 升级到 Langfuse 4
+
+新服务使用 Langfuse 4.80.0。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+Langfuse 4 需要 ClickHouse 25.12 或更高版本、PostgreSQL 15 或更高版本，以及 Redis 7 或更高版本。它默认使用 `events_only` 写入模式。Python SDK v2 与 JS SDK v3 无法与 Langfuse 4 搭配使用。
+
+1. 将 ClickHouse、PostgreSQL 和 Redis 升级到最低要求的版本。
+2. 在环境变量中设置 `LANGFUSE_MIGRATION_V4_WRITE_MODE=dual`。
+3. 将镜像更换为 Langfuse 4，然后按照官方指南完成 3 步迁移。
+4. 更新你的 SDK 客户端。
+
+参见[官方升级指南](https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4?utm_source=coolify.io)。

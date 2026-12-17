@@ -40,6 +40,19 @@ Gotify 是一个通过 WebSocket 实时收发消息的简易服务器。它自�
 
 <ZoomImage src="/docs-cn/coolify/images/services/gotify-ui.webp" alt="Gotify 界面" />
 
+## 升级到 Gotify 3
+
+新服务使用 Gotify 3.1.1。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 通用 > 编辑 Compose 文件）中修改为止。
+
+Gotify 3 不支持 `config.yml`。
+
+1. 使用 `gotify migrate-config` 转换你的配置。
+2. 将列表值写成逗号分隔值，映射值写成 JSON。
+
+Gotify 3 中的新令牌仅显示一次。
+
+参见[官方迁移指南](https://gotify.net/docs/migrate-to-3?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://gotify.net/)

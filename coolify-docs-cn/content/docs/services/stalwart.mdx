@@ -81,6 +81,19 @@ docker inspect coolify-proxy | grep -A 5 "Networks"
 
 <ZoomImage src="/docs-cn/coolify/images/services/stalwart-forwarded-header.webp" alt="Stalwart Forwarded 头设置" />
 
+## 升级到 Stalwart v1
+
+新服务使用 Stalwart v1.1.0。已有服务会保留其原有镜像。
+
+无法就地升级 Stalwart。
+
+1. 先更新到 0.16.27。
+2. 使用 `stalwart-migrate` 复制数据。
+
+在 8080 端口上保留一个 HTTP 监听器，供代理与健康检查使用。8080 端口上的设置向导没有暴力破解防护，因此请立即完成设置。
+
+参见[官方升级指南](https://stalw.art/docs/migration/upgrade-0-16/?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [GitHub](https://github.com/stalwartlabs/stalwart?utm_source=coolify.io)

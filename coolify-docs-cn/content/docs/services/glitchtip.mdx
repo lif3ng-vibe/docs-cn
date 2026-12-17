@@ -2,7 +2,7 @@
 title: "Glitchtip"
 description: "开源错误跟踪工具。"
 og:
-  description: "在 Coolify 上部署 GlitchTip 错误跟踪，作为开源 Sentry 替代方案，监控异常、跟踪性能并辅助调试。"
+  description: "Deploy GlitchTip error tracking on Coolify as open-source Sentry alternative for exception monitoring, performance tracking, and debugging."
 category: "开发工具"
 icon: "/docs-cn/coolify/images/services/glitchtip-logo.png"
 ---
@@ -12,6 +12,26 @@ icon: "/docs-cn/coolify/images/services/glitchtip-logo.png"
 ## Glitchtip 是什么？
 
 跟踪错误、在线率与性能表现。它是 Sentry 错误跟踪平台的开源重实现。
+
+## 升级到 GlitchTip 7
+
+新建的服务使用 GlitchTip 7.0。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+GlitchTip 7 以单进程运行。worker 与 migrate 服务已被移除。它需要 PostgreSQL 15 或更高版本。
+
+1. 先升级到最新的 6.x 版本。
+2. 重命名旧的环境变量。GlitchTip 7 会忽略旧名称。例如，将 `GLITCHTIP_MAX_EVENT_LIFE_DAYS` 重命名为 `GLITCHTIP_RETENTION_DAYS`。
+3. 将镜像更换为 GlitchTip 7，并移除 worker 与 migrate 服务。
+
+<Callout type="warning">
+
+如果保留旧名称，GlitchTip 会将保留期重置为默认值，并删除旧数据。
+
+</Callout>
+
+`TRUSTED_PROXIES` 的默认值现在为 `private`。
+
+参见[官方更新日志](https://gitlab.com/glitchtip/glitchtip-backend/-/blob/master/CHANGELOG?utm_source=coolify.io)。
 
 ## 相关链接
 

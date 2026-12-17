@@ -25,6 +25,15 @@ OpenObserve 是一个开源的可观测性平台，覆盖日志、指标、链�
 
 root 密码由 Coolify 生成为 `SERVICE_PASSWORD_OPENOBSERVE`。其生成的值可在服务的环境变量中查看。
 
+## 升级到 OpenObserve v1
+
+新服务使用 OpenObserve v1.1.2。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+- root 密码必须包含大写字母、小写字母、数字和符号，否则 OpenObserve 无法启动。请在升级前修改该密码。
+- RUM SDK 的全局变量名从 `OO_` 变更为 `O2_`。
+
+参见[官方发布说明](https://github.com/openobserve/openobserve/releases?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://openobserve.ai/)

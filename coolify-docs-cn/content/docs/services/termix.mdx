@@ -1,6 +1,6 @@
 ---
 title: "Termix"
-description: "Self-hosted application for managing SSH connections and remote desktops."
+description: "用于管理 SSH 连接与远程桌面的自托管应用。"
 category: "开发工具"
 icon: "/docs-cn/coolify/images/services/termix-logo.svg"
 ---
@@ -9,8 +9,19 @@ icon: "/docs-cn/coolify/images/services/termix-logo.svg"
 
 <ZoomImage src="/docs-cn/coolify/images/services/termix-logo.svg" alt="Termix logo" />
 
-Self-hosted application for managing SSH connections and remote desktops.
+用于管理 SSH 连接与远程桌面的自托管应用。
 
-## Links
+## 升级到 Termix 26
 
-- [Documentation](https://docs.termix.site/install/server/docker)
+新服务使用来自 `ghcr.io/termix-ssh/termix` 的 Termix 26.11.1。现有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中更改它。
+
+1. 在升级到 26.x 之前，先启动一次 Termix 2.9.2。
+2. 将镜像更改为 `ghcr.io/termix-ssh/termix`。
+
+Termix 26 不再使用 guacd。RDP、VNC 与 Telnet 已内置，各项功能以插件形式提供。
+
+参见[官方发布说明](https://github.com/Termix-SSH/Termix/releases/tag/v26.10.0?utm_source=coolify.io)。
+
+## 相关链接
+
+- [文档](https://docs.termix.site/install/server/docker)

@@ -21,6 +21,8 @@ icon: "/docs-cn/coolify/images/services/supabase-logo.svg"
 
 你可以在**环境变量**区域找到匿名密钥（anon key），对应 **SERVICE_SUPABASEANON_KEY**。
 
+新服务使用 Envoy 作为 API 网关，取代 Kong。该网关对应 `supabase-envoy` 组件，其 URL 位于 `SERVICE_URL_SUPABASEENVOY`。已有服务继续使用 Kong。
+
 ## 公开端口访问
 
 
@@ -48,15 +50,12 @@ ports:
 
 ```yaml
 supabase-db:
-  image: "supabase/postgres:15.6.1.146"
+  image: "supabase/postgres:17.11.0.019"
   healthcheck:
     test: "pg_isready -U postgres -h 127.0.0.1"
     interval: 5s
     timeout: 5s
     retries: 10
-  depends_on:
-    supabase-vector:
-      condition: service_healthy
   ports:
     - ${POSTGRES_PORT:-5432}:${POSTGRES_PORT:-5432}
 ```
@@ -78,6 +77,45 @@ ufw route allow proto tcp from any to any port 5432
 ### 使用 Hetzner 的防火墙 UI
 
 如果你的服务器托管在 Hetzner 上，可能无需 ufw-docker。你可以直接使用 [Hetzner 的防火墙 UI](https://docs.hetzner.com/cloud/firewalls/overview) 开放相关数据库端口（例如 5432）。
+
+## Studio 显示另一个 Supabase 栈的日志
+
+当两个 Supabase 服务运行在同一台服务器上时，较旧服务的 Supabase Studio 可能会显示另一个栈的 API 日志。自 Coolify v4.7.0 起，模板中的 Vector 容器只读取自己所属栈的日志。
+
+已有服务会保留其 `vector.yml`。修复方法如下：
+
+1. 在服务器上打开 `/data/coolify/services/<service-uuid>/volumes/logs/vector.yml`。
+2. 在 `sources.docker_host` 下添加 `include_labels`：
+
+   ```yaml
+   sources:
+     docker_host:
+       type: docker_logs
+       include_labels:
+         - 'com.docker.compose.project=${COOLIFY_RESOURCE_UUID}'
+       exclude_containers:
+         - supabase-vector
+   ```
+
+3. 重启该服务。
+
+## 升级到使用 PostgreSQL 17 的 Supabase
+
+新服务使用 Supabase 自托管版本 0.8.4，搭配 PostgreSQL 17.11 与 Envoy。已有服务会继续保留 Kong 及其镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它们。
+
+<Callout type="warning">
+
+不要在 PostgreSQL 15 的数据上启动 PostgreSQL 17。
+
+</Callout>
+
+1. 备份数据库。
+2. 按照官方指南的说明运行 `utils/upgrade-pg17.sh`。
+3. 在你的 OAuth 提供商处更新回调 URL。它们现在使用 `/auth/v1`。
+
+来自 v1.81 的存储迁移是单向的。网关不会为函数添加 CORS 头。
+
+参见[官方 PostgreSQL 17 升级指南](https://supabase.com/docs/guides/self-hosting/postgres-upgrade-17?utm_source=coolify.io)。
 
 ## 相关链接
 

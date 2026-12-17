@@ -74,8 +74,7 @@
     "slug": "appwrite",
     "icon": "/docs-cn/coolify/images/services/appwrite-logo.svg",
     "description": "简化 Web 与移动应用开发的后端即服务（BaaS）平台。",
-    "category": "开发工具",
-    "disabled": true
+    "category": "开发工具"
   },
   {
     "name": "Argilla",
@@ -118,8 +117,7 @@
     "slug": "babybuddy",
     "icon": "/docs-cn/coolify/images/services/babybuddy-logo.png",
     "description": "帮助父母轻松记录宝宝的日常活动、成长与健康。",
-    "category": "健康",
-    "disabled": true
+    "category": "健康"
   },
   {
     "name": "BentoPDF",
@@ -154,15 +152,15 @@
     "slug": "booklore",
     "icon": "/docs-cn/coolify/images/services/booklore-logo.svg",
     "description": "管理你数字藏书的开源图书管理系统。",
-    "category": "媒体"
+    "category": "媒体",
+    "disabled": true
   },
   {
     "name": "Bookstack",
     "slug": "bookstack",
     "icon": "/docs-cn/coolify/images/services/bookstack-logo.png",
     "description": "自托管的 Wiki 风格文档平台。",
-    "category": "文档",
-    "disabled": true
+    "category": "文档"
   },
   {
     "name": "Browserless",
@@ -248,8 +246,7 @@
     "slug": "castopod",
     "icon": "/docs-cn/coolify/images/services/castopod-logo.svg",
     "description": "开源播客托管平台。",
-    "category": "媒体",
-    "disabled": true
+    "category": "媒体"
   },
   {
     "name": "Celld",
@@ -270,7 +267,8 @@
     "slug": "chaskiq",
     "icon": "/docs-cn/coolify/images/services/chaskiq-logo.png",
     "description": "开源客户互动平台。",
-    "category": "商业"
+    "category": "商业",
+    "disabled": true
   },
   {
     "name": "Chatwoot",
@@ -305,8 +303,7 @@
     "slug": "classicpress",
     "icon": "/docs-cn/coolify/images/services/classicpress-logo.svg",
     "description": "面向企业建站、社区活跃的 CMS。",
-    "category": "CMS",
-    "disabled": true
+    "category": "CMS"
   },
   {
     "name": "ClassroomIO",
@@ -348,8 +345,7 @@
     "slug": "cockpit",
     "icon": "/docs-cn/coolify/images/services/cockpit-logo.svg",
     "description": "提供 REST 与 GraphQL API 的无头 CMS。",
-    "category": "CMS",
-    "disabled": true
+    "category": "CMS"
   },
   {
     "name": "Code Server",
@@ -433,9 +429,8 @@
     "name": "Dify",
     "slug": "dify",
     "icon": "/docs-cn/coolify/images/services/dify.png",
-    "description": "开源 LLM 应用开发平台,支持工作流、检索增强生成与 AI 智能体。",
-    "category": "AI",
-    "disabled": true
+    "description": "开源 LLM 应用开发平台，支持工作流、检索增强生成与 AI 智能体。",
+    "category": "AI"
   },
   {
     "name": "Directus",
@@ -497,17 +492,15 @@
     "name": "DokuWiki",
     "slug": "dokuwiki",
     "icon": "/docs-cn/coolify/images/services/dokuwiki-logo.png",
-    "description": "简单易用、高度灵活的开源 Wiki 软件,无需数据库。",
-    "category": "文档",
-    "disabled": true
+    "description": "简单易用、高度灵活的开源 Wiki 软件，无需数据库。",
+    "category": "文档"
   },
   {
     "name": "Dolibarr",
     "slug": "dolibarr",
     "icon": "/docs-cn/coolify/images/services/dolibarr.png",
     "description": "开源 ERP 与 CRM 软件。",
-    "category": "商业",
-    "disabled": true
+    "category": "商业"
   },
   {
     "name": "Dozzle",
@@ -528,8 +521,7 @@
     "slug": "drupal",
     "icon": "/docs-cn/coolify/images/services/drupal-logo.svg",
     "description": "开源内容管理系统。",
-    "category": "CMS",
-    "disabled": true
+    "category": "CMS"
   },
   {
     "name": "Duplicati",
@@ -543,8 +535,7 @@
     "slug": "easyappointments",
     "icon": "/docs-cn/coolify/images/services/easyappointments-logo.png",
     "description": "开源预约排程系统。",
-    "category": "商业",
-    "disabled": true
+    "category": "商业"
   },
   {
     "name": "EdgeDB",
@@ -615,8 +606,7 @@
     "slug": "espocrm",
     "icon": "/docs-cn/coolify/images/services/espocrm.svg",
     "description": "免费开源的 CRM 平台。",
-    "category": "商业",
-    "disabled": true
+    "category": "商业"
   },
   {
     "name": "Evolution API",
@@ -672,8 +662,7 @@
     "slug": "firefly",
     "icon": "/docs-cn/coolify/images/services/firefly-iii-logo.svg",
     "description": "个人财务管理工具。",
-    "category": "金融",
-    "disabled": true
+    "category": "金融"
   },
   {
     "name": "Firefox",
@@ -729,16 +718,14 @@
     "slug": "freescout",
     "icon": "/docs-cn/coolify/images/services/freescout-logo.png",
     "description": "工单帮助台与客户支持应用。",
-    "category": "商业",
-    "disabled": true
+    "category": "商业"
   },
   {
     "name": "Freshrss",
     "slug": "freshrss",
     "icon": "/docs-cn/coolify/images/services/FreshRSS-logo.png",
     "description": "免费、可自托管的 RSS 订阅源聚合器。",
-    "category": "RSS",
-    "disabled": true
+    "category": "RSS"
   },
   {
     "name": "Garage",
@@ -801,8 +788,7 @@
     "slug": "glpi",
     "icon": "/docs-cn/coolify/images/services/glpi-logo.svg",
     "description": "免费开源的 IT 服务管理平台，涵盖资产管理、服务台与帮助台运营。",
-    "category": "商业",
-    "disabled": true
+    "category": "商业"
   },
   {
     "name": "GoatCounter",
@@ -865,8 +851,7 @@
     "slug": "grocy",
     "icon": "/docs-cn/coolify/images/services/grocy-logo.svg",
     "description": "为你的家庭打造的自托管食品杂货与家务管理方案。",
-    "category": "智能家居",
-    "disabled": true
+    "category": "智能家居"
   },
   {
     "name": "HashiCorp Vault",
@@ -893,9 +878,8 @@
     "name": "Heimdall",
     "slug": "heimdall",
     "icon": "/docs-cn/coolify/images/services/heimdall-logo.svg",
-    "description": "An elegant solution to organize all your web applications.",
-    "category": "运维管理",
-    "disabled": true
+    "description": "整理所有 Web 应用的优雅解决方案。",
+    "category": "运维管理"
   },
   {
     "name": "Hermes Agent",
@@ -1015,8 +999,7 @@
     "slug": "invoice-ninja",
     "icon": "/docs-cn/coolify/images/services/invoiceninja-logo.png",
     "description": "发票管理系统。",
-    "category": "商业",
-    "disabled": true
+    "category": "商业"
   },
   {
     "name": "It Tools",
@@ -1058,8 +1041,7 @@
     "slug": "joomla",
     "icon": "/docs-cn/coolify/images/services/Joomla-Logo.svg",
     "description": "开源内容管理系统。",
-    "category": "CMS",
-    "disabled": true
+    "category": "CMS"
   },
   {
     "name": "Joplin",
@@ -1094,8 +1076,7 @@
     "slug": "kimai",
     "icon": "/docs-cn/coolify/images/services/kimai-logo.svg",
     "description": "面向各种规模团队的开源工时跟踪解决方案。",
-    "category": "商业",
-    "disabled": true
+    "category": "商业"
   },
   {
     "name": "Kuzzle",
@@ -1130,8 +1111,7 @@
     "slug": "leantime",
     "icon": "/docs-cn/coolify/images/services/leantime-logo.svg",
     "description": "面向创新者的精益项目管理系统。",
-    "category": "项目管理",
-    "disabled": true
+    "category": "项目管理"
   },
   {
     "name": "LibreChat",
@@ -1152,8 +1132,7 @@
     "slug": "librespeed",
     "icon": "/docs-cn/coolify/images/services/librespeed.png",
     "description": "在 Coolify 上部署 Librespeed，搭建自托管的轻量级测速服务。",
-    "category": "网络",
-    "disabled": true
+    "category": "网络"
   },
   {
     "name": "Libretranslate",
@@ -1174,8 +1153,7 @@
     "slug": "limesurvey",
     "icon": "/docs-cn/coolify/images/services/limesurvey-logo.svg",
     "description": "网上最受欢迎的自由开源在线调查工具。",
-    "category": "商业",
-    "disabled": true
+    "category": "商业"
   },
   {
     "name": "Linkding",
@@ -1316,8 +1294,7 @@
     "slug": "mediawiki",
     "icon": "/docs-cn/coolify/images/services/mediawiki-logo.svg",
     "description": "一款免费开源的 Wiki 软件。",
-    "category": "文档",
-    "disabled": true
+    "category": "文档"
   },
   {
     "name": "Meilisearch",
@@ -1394,8 +1371,7 @@
     "slug": "mixpost",
     "icon": "/docs-cn/coolify/images/services/mixpost-logo.svg",
     "description": "自托管的社交媒体管理软件（Buffer 替代品）。",
-    "category": "社交媒体",
-    "disabled": true
+    "category": "社交媒体"
   },
   {
     "name": "Monica",
@@ -1473,8 +1449,7 @@
     "slug": "nextcloud",
     "icon": "/docs-cn/coolify/images/services/nextcloud-logo.svg",
     "description": "为你的所有数据提供一个安全的家。",
-    "category": "存储",
-    "disabled": true
+    "category": "存储"
   },
   {
     "name": "Nitropage",
@@ -1629,8 +1604,7 @@
     "slug": "opnform",
     "icon": "/docs-cn/coolify/images/services/opnform.svg",
     "description": "开源表单构建工具，让你创建精美的表单并随处分享。",
-    "category": "开发工具",
-    "disabled": true
+    "category": "开发工具"
   },
   {
     "name": "OrangeHRM",
@@ -1652,8 +1626,7 @@
     "slug": "organizr",
     "icon": "/docs-cn/coolify/images/services/organizr-logo.png",
     "description": "帮你统一组织服务器各类服务的主页导航器。",
-    "category": "运维管理",
-    "disabled": true
+    "category": "运维管理"
   },
   {
     "name": "Osticket",
@@ -1718,16 +1691,14 @@
     "slug": "passbolt",
     "icon": "/docs-cn/coolify/images/services/passbolt-logo.svg",
     "description": "面向团队的开源密码管理器。",
-    "category": "安全",
-    "disabled": true
+    "category": "安全"
   },
   {
     "name": "Paymenter",
     "slug": "paymenter",
     "icon": "/docs-cn/coolify/images/services/paymenter-logo.svg",
     "description": "为主机托管商打造的开源计费系统。",
-    "category": "商业",
-    "disabled": true
+    "category": "商业"
   },
   {
     "name": "PeerTube",
@@ -1770,8 +1741,7 @@
     "slug": "phpmyadmin",
     "icon": "/docs-cn/coolify/images/services/phpmyadmin-logo.svg",
     "description": "MySQL 数据库管理工具。",
-    "category": "开发工具",
-    "disabled": true
+    "category": "开发工具"
   },
   {
     "name": "Pi-hole",
@@ -1869,8 +1839,7 @@
     "slug": "privatebin",
     "icon": "/docs-cn/coolify/images/services/privatebin-logo.svg",
     "description": "极简的开源在线 pastebin（文本粘贴服务）。",
-    "category": "开发工具",
-    "disabled": true
+    "category": "开发工具"
   },
   {
     "name": "Prowlarr",
@@ -1891,8 +1860,7 @@
     "slug": "pterodactyl",
     "icon": "/docs-cn/coolify/images/services/pterodactyl-logo.png",
     "description": "游戏服务器管理面板，搭配 Wings 守护进程，可托管 Minecraft、CS:GO、ARK 等游戏。",
-    "category": "游戏",
-    "disabled": true
+    "category": "游戏"
   },
   {
     "name": "Pydio Cells",
@@ -1968,21 +1936,21 @@
     "name": "Redmine",
     "slug": "redmine",
     "icon": "/docs-cn/coolify/images/services/redmine-logo.svg",
-    "description": "Flexible project management web application.",
+    "description": "灵活的项目管理 Web 应用。",
     "category": "项目管理"
   },
   {
     "name": "Rivet Engine",
     "slug": "rivet-engine",
     "icon": "/docs-cn/coolify/images/services/rivet-logo.svg",
-    "description": "Backend engine for running stateful actors at scale with automatic scaling and distributed state management.",
+    "description": "用于大规模运行有状态 Actor 的后端引擎，具备自动扩缩与分布式状态管理能力。",
     "category": "开发工具"
   },
   {
     "name": "Rocket.Chat",
     "slug": "rocketchat",
     "icon": "/docs-cn/coolify/images/services/rocketchat-logo.svg",
-    "description": "Open source team chat software.",
+    "description": "开源的团队聊天软件。",
     "category": "沟通协作"
   },
   {
@@ -1997,7 +1965,7 @@
     "name": "Rybbit",
     "slug": "rybbit",
     "icon": "/docs-cn/coolify/images/services/rybbit.svg",
-    "description": "A lightweight, open-source web analytics tool that prioritizes user privacy by not using cookies.",
+    "description": "一款轻量级的开源网站分析工具，不使用 cookie，优先保护用户隐私。",
     "category": "分析"
   },
   {
@@ -2061,8 +2029,7 @@
     "slug": "shlink",
     "icon": "/docs-cn/coolify/images/services/shlink-logo.svg",
     "description": "开源 URL 短链接服务。",
-    "category": "开发工具",
-    "disabled": true
+    "category": "开发工具"
   },
   {
     "name": "SigNoz",
@@ -2112,8 +2079,7 @@
     "slug": "snipe-it",
     "icon": "/docs-cn/coolify/images/services/snipe-it-logo.webp",
     "description": "免费开源的 IT 资产/许可证管理系统。",
-    "category": "商业",
-    "disabled": true
+    "category": "商业"
   },
   {
     "name": "Soju",
@@ -2268,7 +2234,7 @@
     "name": "Termix",
     "slug": "termix",
     "icon": "/docs-cn/coolify/images/services/termix-logo.svg",
-    "description": "Self-hosted application for managing SSH connections and remote desktops.",
+    "description": "用于管理 SSH 连接与远程桌面的自托管应用。",
     "category": "开发工具"
   },
   {
@@ -2387,7 +2353,7 @@
     "name": "Vikunja",
     "slug": "vikunja",
     "icon": "/docs-cn/coolify/images/services/vikunja-logo.svg",
-    "description": "The open-source to-do app.",
+    "description": "开源的待办事项应用。",
     "category": "效率"
   },
   {
@@ -2437,16 +2403,15 @@
     "name": "Wikijs",
     "slug": "wikijs",
     "icon": "/docs-cn/coolify/images/services/wikijs-logo.svg",
-    "description": "Modern and powerful wiki software built on Node.js.",
+    "description": "基于 Node.js 构建的现代化、功能强大的 Wiki 软件。",
     "category": "文档"
   },
   {
     "name": "Windmill",
     "slug": "windmill",
     "icon": "/docs-cn/coolify/images/services/windmill-logo.svg",
-    "description": "Open-source developer platform.",
-    "category": "开发工具",
-    "disabled": true
+    "description": "开源的开发者平台。",
+    "category": "开发工具"
   },
   {
     "name": "Windows",
@@ -2474,9 +2439,8 @@
     "name": "WordPress",
     "slug": "wordpress",
     "icon": "/docs-cn/coolify/images/services/wordpress-logo.svg",
-    "description": "Website and blogging platform.",
-    "category": "CMS",
-    "disabled": true
+    "description": "网站与博客平台。",
+    "category": "CMS"
   },
   {
     "name": "Yamtrack",

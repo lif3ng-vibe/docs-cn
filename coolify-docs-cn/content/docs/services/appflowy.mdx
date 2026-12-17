@@ -27,6 +27,30 @@ AppFlowy 基于 Flutter 和 Rust 构建，具备以下特点：
 
 <ZoomImage src="/docs-cn/coolify/images/services/appflowy-screenshots.webp" alt="AppFlowy 界面截图" />
 
+## 故障排除
+
+### 在 AppFlowy Web 中使用邮箱登录时提示 "Network error"（网络错误）
+
+自 Coolify v4.7.0 起，模板会在 `gotrue` 服务上设置 `GOTRUE_CORS_ALLOWED_HEADERS=redirect_to`。要修复已有服务：
+
+1. 打开 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）。
+2. 将该变量添加到 `gotrue` 服务的 `environment` 列表中：
+
+   ```yaml
+   - GOTRUE_CORS_ALLOWED_HEADERS=redirect_to
+   ```
+
+3. 保存 Compose 文件并重启该服务。
+
+## 升级到 AppFlowy Cloud 0.21
+
+新建的服务使用 AppFlowy Cloud 0.21.7。已有服务会保留其原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它。
+
+- AppFlowy Cloud 0.21 需要 HTTPS 域名。它不接受 HTTP 基础 URL。
+- 添加新的 `appflowy_search` 服务。
+
+参见[官方 Docker Compose 文件](https://github.com/AppFlowy-IO/AppFlowy-Cloud/blob/main/docker-compose.yml?utm_source=coolify.io)。
+
 ## 相关链接
 
 - [官方网站](https://www.appflowy.com/?utm_source=coolify.io)

@@ -61,7 +61,7 @@ Coolify 创建资源并打开 **General**（常规）。请检查镜像、root �
 | 设置 | 默认值或行为 |
 | :--- | :--- |
 | 内部端口 | `3306` |
-| 默认镜像 | `mariadb:11` |
+| 默认镜像 | `mariadb:12.3`。已有数据库保持原有镜像。 |
 | 普通用户 | `mariadb` |
 | 初始数据库 | `default` |
 | 数据挂载 | `/var/lib/mysql` |
@@ -89,7 +89,7 @@ mysql://<user>:<password>@<database-container>:3306/<database>
 
 Coolify 使用 `mariadb-dump` 做计划备份。所选数据库会被直接导出。**Database selection > All databases**（数据库选择 > 所有数据库）会运行 `mariadb-dump --all-databases`，并在 `pigz` 可用时用 `pigz` 压缩输出，否则用 `gzip`，全库文件名以 `.gz` 结尾。选择 **Specific databases**（指定数据库）时，在 **Databases to back up**（要备份的数据库）中逐个输入名称并按 Enter。
 
-计划、保留策略和 S3 存储通过[数据库备份](/databases/backups)配置。数据库运行时，内置的 **Import Backup**（导入备份）表单接受 MariaDB 备份；导入流程见[恢复数据库](/databases/restore)。
+计划、保留策略和 S3 存储通过[数据库备份](/databases/backups)配置。数据库运行时，**Backups**（备份）页面上的内置 **Import backup**（导入备份）对话框接受 MariaDB 备份；导入流程见[恢复数据库](/databases/restore)。
 
 <Callout type="warning" title="恢复会替换数据">
 

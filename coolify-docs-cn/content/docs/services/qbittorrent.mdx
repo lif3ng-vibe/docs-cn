@@ -15,6 +15,10 @@ icon: "/docs-cn/coolify/images/services/qbittorrent-logo.svg"
 
 qBittorrent 项目旨在提供一款 μTorrent 的开源替代软件。
 
+## 修复 VueTorrent 登录
+
+VueTorrent 后端通过内部网络连接 `qbit` 容器。在较旧的服务中，它把 API 请求发到了自己的公开域名，导致登录失败。要修复现有服务，请在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中把 `vuetorrent-backend` 的 `QBIT_BASE` 设为 `http://qbit:8080`，然后重新部署该服务。
+
 ## 相关链接
 
 - [官方文档](https://docs.linuxserver.io/images/docker-qbittorrent/?utm_source=coolify.io)

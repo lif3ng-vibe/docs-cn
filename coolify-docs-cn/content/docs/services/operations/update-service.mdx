@@ -13,7 +13,7 @@ import { BranchUp, Refresh23, Warning22 } from 'reicon-react';
 
 <Callout type="warning" title="先在独立的 Service 中测试更新">
 
-克隆该 Service，或用同一个一键模板再建一个实例，在那里测试目标版本。克隆复制的是配置，不包括卷内容、绑定挂载的文件、数据库记录或外部服务数据。当更新包含状态迁移时，请单独恢复有代表性的数据。
+克隆该 Service，或用同一个一键模板再建一个实例，在那里测试目标版本。克隆复制的是配置。只有选择了 **Clone volume data**（克隆卷数据），才会复制命名卷的数据。它从不复制绑定挂载的文件或外部服务数据。当更新包含状态迁移时，请使用 **Clone volume data** 或恢复有代表性的数据。
 
 </Callout>
 
@@ -22,7 +22,7 @@ import { BranchUp, Refresh23, Warning22 } from 'reicon-react';
 | 当前配置 | 更新路径 |
 | :--- | :--- |
 | 镜像使用固定的版本标签 | 有计划地更改标签及所需的 Compose 设置。 |
-| 镜像使用 `latest` 等可变标签 | 只有当你明确想拉取该标签背后的当前镜像时，才用 **Pull Latest Images & Restart**。 |
+| 镜像使用 `latest` 等可变标签 | 只有当你明确想拉取该标签背后的当前镜像时，才用 **Pull latest and restart**（拉取最新镜像并重启）。 |
 | 新版本更改了服务、变量、挂载、命令或迁移 | 对比完整的上游或一键模板，把每处需要的变更合并进 **Source Compose**。 |
 
 ## 准备更新
@@ -58,7 +58,7 @@ import { BranchUp, Refresh23, Warning22 } from 'reicon-react';
 
 ### 重新拉取已保存的标签
 
-选择 **Advanced > Pull Latest Images & Restart**，对 Service 中已存储的镜像标签执行一次 Compose pull，然后重建栈。
+Compose Service 有单独的拉取镜像操作，它的 **Restart**（重启）不会拉取镜像。这一点与 [MySQL](/databases/mysql) 这类独立数据库不同：后者的 **Restart** 会在停止数据库之前先拉取所配置的镜像。在 **Restart** 菜单中选择 **Pull latest and restart**，对 Service 中已存储的镜像标签执行一次 Compose pull，然后重建栈。
 
 此操作不会用更新的一键模板替换已保存的 Compose 定义，也不会添加上游版本引入的变量、组件、挂载、命令或迁移步骤。
 

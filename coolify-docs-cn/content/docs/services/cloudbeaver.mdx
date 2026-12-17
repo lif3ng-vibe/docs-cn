@@ -13,7 +13,15 @@ icon: "/docs-cn/coolify/images/services/cloudbeaver-logo.png"
 
 ## Cloudbeaver 是什么
 
-CloudBeaver 是一款轻量级 Web 应用,为全方位的数据管理而生。
+CloudBeaver 是一款轻量级 Web 应用，旨在提供全面的数据管理能力。
+
+## 升级到 CloudBeaver 26
+
+新服务使用 CloudBeaver 26。已有服务会继续使用原有镜像，直到你在 **Configuration > General > Edit Compose File**（配置 > 常规 > 编辑 Compose 文件）中修改它为止。
+
+CloudBeaver 以 UID 8978 运行。如果你以 bind-mount 方式挂载了一个属于 root 的工作区（workspace），请更改其属主，例如使用 `chown -R 8978 <workspace-path>`。
+
+详见[官方文档](https://dbeaver.com/docs/cloudbeaver/?utm_source=coolify.io)。
 
 ## 相关链接
 
