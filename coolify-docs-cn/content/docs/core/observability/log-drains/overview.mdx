@@ -19,7 +19,7 @@ Coolify 的日志转发（log drain）会把工作负载容器的输出转发到
 
 <CoolCallout icon={ArrowsRight} title="简要版本">
 
-在服务器上启用 Axiom、New Relic 或自定义 Fluent Bit 配置。然后为每个应用、数据库或服务组件打开**日志转发（Log drain）**，并重启或重新部署它。
+在服务器上启用 Axiom、New Relic、Amazon CloudWatch Logs 或自定义 Fluent Bit 配置。然后为每个应用、数据库或服务组件打开**日志转发（Log drain）**，并重启或重新部署它。
 
 </CoolCallout>
 
@@ -27,7 +27,9 @@ Coolify 的日志转发（log drain）会把工作负载容器的输出转发到
 
 ## 日志转发包含哪些内容
 
-Coolify 会在服务器上启动 `coolify-log-drain`。已开启转发的资源容器把各自的 `stdout` 和 `stderr` 发送到这个本地 Fluent Bit 容器，由它把记录转发到你的目标。
+对于 Axiom、New Relic 和自定义 Fluent Bit，Coolify 会在服务器上启动 `coolify-log-drain`。已开启转发的资源容器把各自的 `stdout` 和 `stderr` 发送到这个本地 Fluent Bit 容器，由它把记录转发到你的目标。
+
+对于 Amazon CloudWatch Logs，Coolify 不会启动 `coolify-log-drain`。已开启转发的资源容器使用 Docker 的 `awslogs` 日志驱动，由 Docker 守护进程（daemon）把记录直接发送到 CloudWatch Logs。
 
 <CoolCompare
   id="log-drain-scope"
@@ -75,6 +77,12 @@ Coolify 会在服务器上启动 `coolify-log-drain`。已开启转发的资源�
       icon: Globe3,
     },
     {
+      title: 'Amazon CloudWatch Logs',
+      description: '通过 Docker 的 `awslogs` 日志驱动把日志发送到 CloudWatch Logs 日志组。',
+      href: '/core/observability/log-drains/cloudwatch',
+      icon: Layers,
+    },
+    {
       title: '自定义 Fluent Bit',
       description: '提供完整的 Fluent Bit 配置和可选的解析器定义。',
       href: '/core/observability/log-drains/custom-fluent-bit',
@@ -92,7 +100,7 @@ Coolify 会在服务器上启动 `coolify-log-drain`。已开启转发的资源�
 1. 打开**服务器（Servers）**，选择运行这些资源的已验证服务器。
 2. 打开**日志转发（Log Drains）**。
 3. 在**状态（Status）**为**禁用（Disabled）**时，输入并保存其中一个目标的设置。
-4. 把**状态**设为**启用（Enabled）**，启动 `coolify-log-drain`。
+4. 把**状态**设为**启用（Enabled）**。对于 Axiom、New Relic 和自定义 Fluent Bit，这一步会启动 `coolify-log-drain`。
 
 <CoolCallout type="info" title="在日志服务商处验证送达">
 
@@ -204,14 +212,14 @@ Coolify 在创建资源容器时应用 Docker 日志驱动。开启或关闭**�
 
 1. 让资源向 `stdout` 或 `stderr` 写入一条可识别的消息。
 2. 打开日志服务商控制台，在近期事件中搜索这条消息。
-3. 如果找不到事件，检查资源服务器上的日志转发容器：
+3. 如果找不到事件，检查资源服务器上的日志转发容器。对于 Amazon CloudWatch Logs，请改为检查 Docker 守护进程日志，参见[修复日志缺失](/core/observability/log-drains/cloudwatch#修复日志缺失)：
 
 ```sh
 docker ps --filter name=coolify-log-drain
 docker logs --tail 100 coolify-log-drain
 ```
 
-内置的 Axiom 和 New Relic 目标每五秒刷新一次。自定义配置则使用自己的 **Flush** 值。
+内置的 Axiom 和 New Relic 目标每五秒刷新一次。自定义配置则使用自己的 **Flush** 值。Amazon CloudWatch Logs 不使用 Fluent Bit，因此不适用 **Flush** 值。
 
 ---
 

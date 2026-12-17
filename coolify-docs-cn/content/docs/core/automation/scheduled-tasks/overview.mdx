@@ -19,10 +19,11 @@ import { ArrowsRight, CalendarAdd, History, Settings } from 'reicon-react';
 
 ## 计划任务包含哪些配置
 
-每个任务有五项主要设置：
+每个任务有六项主要设置：
 
 - **Name**：在 Coolify 中标识该任务。
 - **Command**：Coolify 在容器内运行的准确命令。
+- **Run in a shell**：通过 `sh -c` 运行命令。容器没有 shell 时请将其关闭。
 - **Frequency**：控制命令何时运行，接受五字段 cron 表达式或受支持的命名调度。
 - **Timeout**：限制单次执行的最长运行时间。
 - **Container name**：当资源有多个容器时，选择命令在哪里运行。
@@ -35,9 +36,17 @@ import { ArrowsRight, CalendarAdd, History, Settings } from 'reicon-react';
 
 计划任务、数据库备份、卷（volume）备份和 Docker 清理各自拥有独立的调度进程，每分钟派发一次到期的工作。某一类队列繁忙或调度缓慢，不会拖延其他类型的派发。
 
-Coolify 按运行资源的服务器所配置的时区计算调度。任务到期时，Coolify 会在所选运行容器内的 shell 中执行命令。
+Coolify 按运行资源的服务器所配置的时区计算调度。任务到期时，Coolify 会在所选运行容器内执行命令。
+
+**Run in a shell** 开启（默认）时，Coolify 通过 `sh -c` 运行命令，因此可以使用变量、管道和重定向。该选项关闭时，Coolify 会把命令拆分为参数直接运行。适用于没有 `sh` 的容器，例如 distroless 或 scratch 镜像。此时变量、管道和重定向等 shell 特性均不可用。
 
 任务被停用、应用或服务未运行，或所连接的服务器不可用时，计划执行会被跳过。多容器任务还需要正确的容器或服务名称。
+
+当同一任务已经持有执行锁，而另一次运行又被派发时，Coolify 会丢弃这次重叠的运行，既不重试，也不生成历史记录。通过 **Execute now** 启动的运行同样如此。
+
+任务开始时资源没有正在运行的容器，Coolify 会将该次运行记录为 **Skipped**。被跳过的运行不发送通知，也不计入失败。
+
+持续失败的任务会在首次失败时通知团队，之后每天至多通知一次。连续失败 10 次、且首次失败已超过 24 小时后，Coolify 会停用该任务。详见[管理任务](/core/automation/scheduled-tasks/manage-tasks#重复失败后自动停用)。
 
 夏令时重复一个小时时，固定时间调度只运行一次。某个调度失败也不会阻止其他到期调度被派发。
 

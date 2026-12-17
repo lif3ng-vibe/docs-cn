@@ -5,7 +5,7 @@ description: 使用 Caddy 的 HTTP 基本身份验证保护 Coolify 应用。
 
 # 基本身份验证（Basic Authentication）
 
-HTTP 基本身份验证会在 Caddy 把请求转发给应用之前，要求提供用户名和密码。对于标准应用，Coolify 可以生成所需的 Caddy 标签和 bcrypt 哈希。
+HTTP 基本身份验证会在 Caddy 把请求转发给应用之前，要求提供用户名和密码。对于标准应用，Coolify 可以生成所需的 Caddy 标签，以及 bcrypt 或受支持的 Argon2id 哈希。
 
 <Callout type="info" title="敏感系统请使用应用自身的身份验证">
 HTTP 基本身份验证用一个共享凭据保护一条路由，它不能替代应用账户、基于角色的访问控制、多因素身份验证或单点登录（SSO）。
@@ -106,6 +106,23 @@ services:
 
 </Tab>
 </Tabs>
+
+## 选择密码哈希
+
+对于标准应用，打开 **General > Security > Authentication**，启用 **HTTP Basic Authentication**，然后找到 **Password hashing**。
+
+| 设置 | 默认值 | 支持的值 |
+| :--- | :--- | :--- |
+| **Algorithm**（算法） | `bcrypt` | `bcrypt`，或在 Caddy 2.11 及更新版本上使用 `argon2id`。 |
+| bcrypt 的 **Cost** | `10` | `4` 到 `14`。 |
+| Argon2id 的 **Memory** | `65536` KiB（64 MiB） | API 范围：`8192` 到 `262144` KiB。仪表盘提供预设选项。 |
+| Argon2id 的 **Iterations** | `4` | `1` 到 `12`。 |
+
+只有当 Coolify 检测到兼容的 Caddy 代理时，Argon2id 才可用。如果该选项不可用，请升级 Caddy。当 Coolify 同时生成 Traefik 标签时，即使 Caddy 使用 Argon2id，这些标签也会使用 bcrypt。
+
+校验凭据时，更高的成本会占用更多服务器 CPU 或内存。请审慎调整这些设置，保存并重新部署应用，然后验证身份验证与请求性能。Compose 应用和服务仍需手动配置身份验证标签。
+
+对应的 API 字段是 `http_basic_auth_hash_algorithm`、`http_basic_auth_bcrypt_cost`、`http_basic_auth_argon2id_memory_cost` 和 `http_basic_auth_argon2id_time_cost`。内存以 KiB 表示。
 
 ## 故障排查
 

@@ -83,7 +83,7 @@ htpasswd -nbB <username> '<password>'
     traefik.http.services.http-0-<uuid>.loadbalancer.server.port=3000
     traefik.http.services.https-0-<uuid>.loadbalancer.server.port=3000
     ```
-    如果 HTTPS 路由已经列出了 `gzip` 等中间件，请在现有的逗号分隔值末尾追加 `,http-basic-auth`，而不是替换它。
+    如果 HTTPS 路由已经列出了 `gzip-no-media` 等中间件，请在现有的逗号分隔值末尾追加 `,http-basic-auth`，而不是替换它。
 
     选择手动标签管理意味着你要承担哪些责任，参见[自定义中间件](/core/networking/proxy/traefik/custom-middlewares)。
 </Step>
@@ -130,6 +130,14 @@ services:
 </Tab>
 </Tabs>
 
+## 配置 bcrypt 成本
+
+对于标准应用，打开 **General > Security > Authentication > Password hashing**。Traefik 支持为生成的身份验证中间件使用 bcrypt。**Cost** 默认为 `10`，可接受 `4` 到 `14`。对应的 API 字段是 `http_basic_auth_bcrypt_cost`。
+
+成本每提高一级，校验密码所需的工作量就会随之增加。Traefik 会在每次请求时校验身份验证，因此更高的成本可能拖慢受保护的请求。修改后保存、重新部署，并验证请求性能。
+
+兼容的 Caddy 代理可以使用 Argon2id；生成的 Traefik 标签继续使用 bcrypt。参见[Caddy 密码哈希](/core/networking/proxy/caddy/basic-auth#选择密码哈希)。
+
 ## 故障排查
 
 <Accordions type="multiple">
@@ -150,7 +158,7 @@ services:
 
 <Accordion title="另一个中间件失效">
 
-添加基本身份验证时，保留所有已有的中间件名称。把 `app-auth` 追加到生成的中间件链上，而不是替换 `gzip` 或其他自定义中间件。
+添加基本身份验证时，保留所有已有的中间件名称。把 `app-auth` 追加到生成的中间件链上，而不是替换 `gzip-no-media` 或其他自定义中间件。
 
 </Accordion>
 

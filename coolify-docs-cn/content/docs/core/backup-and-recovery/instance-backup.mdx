@@ -90,6 +90,12 @@ test -s /data/backups/coolify-db-manual-backup.dmp \
 
 ---
 
+## Coolify 更新前备份
+
+配置实例备份后，在 **Settings > Backup** 中找到 **Backup before update**。**Database backup** 默认启用。即使不在正常的备份计划内，Coolify 也会在从仪表盘发起的手动更新和自动更新之前运行这次备份。
+
+更新会等待备份结果。数据库备份失败会阻止更新开始。请在 **Executions** 中修正失败原因，然后重试更新。该设置仅在定期实例备份已配置并启用时生效。即使 **Backup before update** 已启用，已暂停的备份仍会被跳过。如果备份已暂停，或你直接运行 `upgrade.sh`，请在更新前单独创建一份备份，并确认你能够取回它。参见[更新 Coolify](/core/instance-management/update#更新前备份)。
+
 ## 保存实例加密密钥
 
 Coolify 在把已保存的凭证和私钥写入数据库之前会先加密。`/data/coolify/source/.env` 中的 `APP_KEY` 就是用于加密的密钥。数据库备份不包含这个文件。
@@ -147,13 +153,13 @@ grep '^APP_KEY=' /data/coolify/source/.env
 
 {/* <ZoomableImage src="shadow-to-do" alt="S3 backup and S3 Storage Retention settings" /> */}
 
-在 **S3 storage** 下选择一个已验证的 **S3 storage** 目标，选择 **Enable S3**，然后选择 **Save changes**。如果还没有已验证的目标，请先添加并验证一个存储目标。
+在 **S3 storage** 下的 **S3 storages** 中选择一个或多个已验证的目标，选择 **Enable S3**，然后选择 **Save changes**。每份备份都会上传到所有已选定的目标。如果还没有已验证的目标，请先添加并验证一个存储目标。
 
-启用 S3 后，**Retention > S3 backups** 会为 S3 副本提供同样的三项独立限制。
+启用 S3 后，**Retention > S3 backups** 会提供同样的三项独立限制，并对每个 S3 目标分别评估。
 
-仅当 S3 应作为唯一备份位置时，才把 **Local copy** 设为 **Delete after S3 upload**。保持 **Keep local backup** 可同时保留两份副本。上传成功后 Coolify 会删除本地文件；若 S3 上传失败，Coolify 会保留本地文件，并把该次执行标记为 **Success (S3 Warning)**。
+当你只想保留远端副本时，把 **Local copy** 设为 **Delete after S3 upload**。保持 **Keep local backup** 可同时保留本地文件。只有每个已选定的目标都成功存有副本后，Coolify 才会删除本地文件；任何一次上传失败，Coolify 都会保留本地文件，并把该次执行标记为 **S3 warning**。
 
-仪表盘无法下载仅存在于远端的文件。此时请改为从你的 S3 存储提供商处下载备份。
+选择 **Download** 即可取回保留的本地文件或可用的 S3 副本。远端下载使用的链接会在 15 分钟后失效；链接过期后请重新发起下载。
 
 </Step>
 </Steps>
@@ -162,7 +168,7 @@ grep '^APP_KEY=' /data/coolify/source/.env
 
 ## 验证并管理备份
 
-**Executions** 会显示每次备份的状态、数据库名称、大小、位置和存储可用性。
+**Executions** 会显示每次备份的状态、数据库名称、大小、位置和存储可用性。每个 S3 目标都有各自的上传状态和错误信息。
 
 <ZoomableImage src="/docs-cn/coolify/images/knowledge-base/how-tos/backup-restore-coolify/3.webp" alt="一次成功备份执行及其文件位置与存储可用性" />
 
@@ -170,9 +176,9 @@ grep '^APP_KEY=' /data/coolify/source/.env
 
 可用操作取决于该次执行的状态：
 
-- **Download** 把本地备份保存到你的电脑。
-- **Delete** 移除本地备份；若存在 S3 副本，也可一并移除。
+- **Download** 保存本地备份，或重定向到可用的 S3 副本。如果实例使用 S3 进行文件下载，请等待 Coolify 准备好供下载的本地文件。
+- **Delete** 移除本地备份；选择后也可一并移除其在每个 S3 目标上的副本。
 - **Clean failed backups** 清除失败的执行记录。
-- **Clean deleted entries** 清除已标记为从本地存储删除的执行记录。它不会删除备份文件。
+- **Clean deleted entries** 清除已标记为从本地存储删除的执行记录。其中包括执行 **Delete after S3 upload** 后仅存于 S3 的备份。远端文件仍保留在存储中，但仪表盘无法再通过被移除的记录下载它们。若仍需从仪表盘访问，请保留这些记录，否则可直接从存储目标取回文件。
 
 请定期确认你仍能访问存放在另一台服务器或自己电脑上的副本，并确认 `APP_KEY` 仍然在手。要测试或执行恢复，请按照[恢复 Coolify 实例](/core/backup-and-recovery/instance-restore)操作。

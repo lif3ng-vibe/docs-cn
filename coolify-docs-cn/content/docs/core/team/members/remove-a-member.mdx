@@ -14,8 +14,9 @@ description: 把一个人从 Coolify 团队移除,而不删除其账户或团队
 角色层级限制了你能移除谁:
 
 - Owner 可以移除任何其他团队成员,包括另一位 Owner。
-- Admin 可以移除 Admin 和 Member,但不能移除 Owner。
+- Admin 可以移除 Admin 和 Member,但不能移除 Owner。Admin 会在 Owner 所在行看到垃圾桶图标（**Remove member**），但 Coolify 会拒绝此次移除，并提示 `You are not authorized to perform this action.`
 - 你不能在 **Members** 页面移除自己。
+- 没有人能把 root 用户从 **Root Team** 中移除。如果 root 用户没有所属团队（例如因为旧版本允许移除），Coolify 会在其登录时再次将其作为 Owner 挂回到现有的 **Root Team**。
 
 确认此人不再需要访问该团队的项目、服务器、凭据、共享变量或其他资源。
 
@@ -24,7 +25,7 @@ description: 把一个人从 Coolify 团队移除,而不删除其账户或团队
 ## 移除成员
 
 <Callout type="warning" title="移除立即生效">
-**Manage > Remove member** 操作不会打开确认步骤。选择之前,请核实此人的姓名、电子邮箱地址和角色。
+确认移除后，此人将失去对该团队所有资源的访问权限。请先核实此人的姓名、电子邮箱地址和角色，再继续操作。
 </Callout>
 
 <Steps>
@@ -39,16 +40,23 @@ description: 把一个人从 Coolify 团队移除,而不删除其账户或团队
 </Step>
 <Step>
 
-### 选择 Remove
+### 选择 Remove member
 
-按姓名和电子邮箱地址找到此人,在其所在行打开 **Manage**,然后选择 **Remove member**。
+按姓名和电子邮箱地址找到此人，在其所在行打开 `...` 菜单，然后选择 **Remove member**。
+
+</Step>
+<Step>
+
+### 确认移除
+
+**Remove team member?** 对话框会提示该用户将失去对此团队所有资源的访问权限。选择 **Remove member** 进行确认。
 
 Coolify 会移除该团队成员身份,并吊销属于该用户和该团队的 API 令牌。
 
 </Step>
 <Step>
 
-### 确认移除
+### 核实移除
 
 核实此人的行已不再出现在成员列表中。
 
