@@ -1,0 +1,29 @@
+---
+title: "Approve"
+description: "审批一个等待审批的修订版本"
+---
+
+# Approve
+
+审批一个等待审批的修订版本
+
+## 用法
+
+```sh
+coolify config approve <revision_uuid>
+```
+
+## 选项
+
+| 选项 | 类型 | 必填 | 默认值 | 说明 |
+| :--- | :--- | :---: | :--- | :--- |
+| `--delete-data` | `stringSlice` | 否 | — | 已移除资源的键名，其数据一并删除（可重复） |
+| `--force (-f)` | `boolean` | 否 | `false` | 跳过 --delete-data 的确认提示 |
+
+## 查看当前帮助
+
+```sh
+coolify config approve --help
+```
+
+已安装 CLI 的帮助信息会反映你的 CLI 版本实际支持的选项。

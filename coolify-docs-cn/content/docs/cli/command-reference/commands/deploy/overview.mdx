@@ -1,0 +1,35 @@
+---
+title: "Deploy"
+description: "将文件夹部署为静态站点，或部署资源并管理部署"
+---
+
+# Deploy
+
+将文件夹部署为静态站点，或部署资源并管理部署
+
+## 用法
+
+```sh
+coolify deploy [folder]
+```
+
+## 选项
+
+| 选项 | 类型 | 必填 | 默认值 | 说明 |
+| :--- | :--- | :---: | :--- | :--- |
+| `--app` | `string` | 否 | — | 部署到该静态站点应用 UUID，而不是已链接的应用 |
+| `--domain` | `string` | 否 | — | Domains of a new application, comma-separated (default: 新应用的域名，逗号分隔（默认：自动生成的域名） |
+| `--environment` | `string` | 否 | `production` | 新应用的环境名称 |
+| `--name` | `string` | 否 | — | Name of a new application (default: 新应用的名称（默认：当前文件夹名加一个随机 ID） |
+| `--no-link` | `boolean` | 否 | `false` | 不写入链接文件 .coolify.json |
+| `--project` | `string` | 否 | — | Project UUID for a new application (default: 新应用的项目 UUID（默认：唯一的项目） |
+| `--server` | `string` | 否 | — | Server UUID for a new application (default: 新应用的服务器 UUID（默认：唯一可用的服务器） |
+| `--spa` | `boolean` | 否 | `false` | 为新应用的未知路径提供 index.html（单页应用） |
+
+## 查看当前帮助
+
+```sh
+coolify deploy --help
+```
+
+已安装 CLI 的帮助信息会反映你的 CLI 版本实际支持的选项。

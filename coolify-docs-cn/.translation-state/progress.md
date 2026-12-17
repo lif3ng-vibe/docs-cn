@@ -16,7 +16,7 @@
 
 | 批 | 内容 | 页数 | 状态 |
 |---|---|---|---|
-| B0 | 底座：非 md 同步（守本地差异）+ CLI fixture 语料中文化 + 再生 + 删 config.mdx/atlas.json + 带 base 构建演练 | CLI 36 | ⬜ |
+| B0 | 底座：非 md 同步（守本地差异）+ CLI fixture 语料中文化 + 再生 + 删 config.mdx/atlas.json + 带 base 构建演练 | CLI 36 | ✅ |
 | B1 | 新页批（非 CLI added 29）：services 12 / core 11 / applications 2 / mcp 1 / kb 1 / troubleshoot 2 | 29 | ⬜ |
 | B2 | services 变更批（changed 97，单页轻量） | 97 | ⬜ |
 | B3 | core 变更批（changed 73 + 相关 meta.json） | 73 | ⬜ |
@@ -27,8 +27,9 @@
 
 ## 已完成
 
-- [x] 变更清点 + 分批方案回帖（等 /reply 确认，2026-12-17）
+- [x] 变更清点 + 分批方案回帖（用户已 `/reply 按此方案执行`，2026-12-17）
+- [x] B0（2026-12-17）：基线勘误——本地树真实基线为上游 `19259afb`（sites.json 记录的 `7494fb3b` 即上游 HEAD，变更清单 `19259afb→7494fb3b` 核验 471 文件吻合）；非页面文件全部同步（28 个纯上游 + 6 个合并守护：vite base / package name / CLI 生成器中文模板+catalog env / postbuild CJK 字体+SKIP_OG / team-page 图片前缀 / openapi.json 直接取上游）；CLI fixture 语料 `f62da103→27ec179`（复用 1220 行翻译 + 新译 61 行：config 组 14 命令、app/database/server metrics、app/service traffic、`deploy [folder]` 签名改造）；再生 CLI 参考 318 页（+21 页：config/ 15、metrics/traffic/deploy-overview 6；config.mdx 随再生删除）；删 atlas.json；带 base 构建演练绿（新页入 sitemap、旧 config 页出 sitemap、内链/canonical 全带 /docs-cn/coolify/ 前缀、zh-CN）
 
 ## 下一步
 
-等用户 `/reply` 确认批方案 → RESUME=1 按批执行；每批 commit + push + issue 回帖进度。
+B1 新页批（非 CLI added 29：services 12 / core 11 / applications 2 / mcp 1 / kb 1 / troubleshoot 2）→ B2…B7 按批推进；每批 commit + push + issue 回帖进度。

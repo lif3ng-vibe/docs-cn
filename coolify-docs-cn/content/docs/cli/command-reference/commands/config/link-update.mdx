@@ -1,0 +1,30 @@
+---
+title: "Link update"
+description: "修改 coolify.json 链接的自动应用设置或服务器"
+---
+
+# Link update
+
+修改 coolify.json 链接的自动应用设置或服务器
+
+## 用法
+
+```sh
+coolify config link update <link_uuid>
+```
+
+## 选项
+
+| 选项 | 类型 | 必填 | 默认值 | 说明 |
+| :--- | :--- | :---: | :--- | :--- |
+| `--auto-apply` | `boolean` | 否 | `false` | 自动应用安全的变更 |
+| `--destination-uuid` | `string` | 否 | — | 新服务器上的目标（Destination），当它有多个时 |
+| `--server-uuid` | `string` | 否 | — | 该链接的新的默认服务器 |
+
+## 查看当前帮助
+
+```sh
+coolify config link update --help
+```
+
+已安装 CLI 的帮助信息会反映你的 CLI 版本实际支持的选项。

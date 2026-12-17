@@ -1,0 +1,30 @@
+---
+title: "Metrics"
+description: "获取数据库的 CPU 与内存指标"
+---
+
+# Metrics
+
+获取数据库的 CPU 与内存指标
+
+## 用法
+
+```sh
+coolify database metrics <uuid>
+```
+
+## 选项
+
+| 选项 | 类型 | 必填 | 默认值 | 说明 |
+| :--- | :--- | :---: | :--- | :--- |
+| `--from` | `string` | 否 | — | 历史的起点，ISO 8601 格式（例如 2026-11-20T08:00:00Z） |
+| `--minutes` | `integer` | 否 | `0` | Minutes of history before now (API default: 距当前时刻的历史分钟数（API 默认：10）。不能与 --from 或 --to 同用 |
+| `--to` | `string` | 否 | — | End of the history, ISO 8601 (default: 历史的终点，ISO 8601 格式（默认：当前时间）。需要搭配 --from |
+
+## 查看当前帮助
+
+```sh
+coolify database metrics --help
+```
+
+已安装 CLI 的帮助信息会反映你的 CLI 版本实际支持的选项。

@@ -1,0 +1,38 @@
+---
+title: "Link create"
+description: "把一个环境链接到 coolify.json"
+---
+
+# Link create
+
+把一个环境链接到 coolify.json
+
+## 用法
+
+```sh
+coolify config link create
+```
+
+## 选项
+
+| 选项 | 类型 | 必填 | 默认值 | 说明 |
+| :--- | :--- | :---: | :--- | :--- |
+| `--auto-apply` | `boolean` | 否 | `false` | 自动应用安全的变更 |
+| `--branch` | `string` | 否 | — | 分支（git 模式） |
+| `--destination-uuid` | `string` | 否 | — | 该服务器上的目标（Destination），当它有多个时 |
+| `--environment` | `string` | 是 | — | 环境名称（必填） |
+| `--file-path` | `string` | 否 | — | 仓库中文件的路径（默认 coolify.json） |
+| `--mode` | `string` | 否 | `api` | Link mode: 链接模式：api 或 git |
+| `--project` | `string` | 是 | — | 项目名称（必填） |
+| `--repository` | `string` | 否 | — | 仓库 URL（git 模式） |
+| `--server-uuid` | `string` | 否 | — | 读取该文件并运行未指明服务器资源的服务器（git 模式） |
+| `--source-type` | `string` | 否 | — | Git 来源：public、github_app、gitea_app 或 deploy_key（git 模式） |
+| `--source-uuid` | `string` | 否 | — | GitHub App、Gitea App 或部署密钥的 UUID |
+
+## 查看当前帮助
+
+```sh
+coolify config link create --help
+```
+
+已安装 CLI 的帮助信息会反映你的 CLI 版本实际支持的选项。
