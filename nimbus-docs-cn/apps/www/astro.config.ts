@@ -1,5 +1,4 @@
 import { defineConfig } from "astro/config";
-import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import nimbus, { defineConfig as defineNimbusConfig } from "@cloudflare/nimbus-docs";
@@ -30,7 +29,8 @@ const nimbusConfig = defineNimbusConfig({
   // (static), so collections fall back to the framework default "build" —
   // every docs/components page is prerendered into dist/client.
   rendering: { collections: { docs: "build", components: "build" } },
-  agents: { mcp: true },
+  // 镜像部署到 GitHub Pages（纯静态）：/mcp 端点需 server adapter，故关闭
+  agents: { mcp: false },
   editPattern: "https://github.com/cloudflare/nimbus/edit/main/apps/www/{path}",
   // The sidebar follows the content tree: each top-level folder's index.mdx
   // names its group and its place (sidebar.group, sidebar.order).
@@ -69,16 +69,17 @@ const homepage = {
 };
 
 export default defineConfig({
-  output: "server",
+  // 镜像部署到 GitHub Pages（纯静态）：output 必须为 static、不接 adapter。
+  // 保留 output:"server"+Cloudflare adapter 会产出 Worker 工程布局（_worker.js/、
+  // _routes.json），Pages 部署静默丢弃整个目录（issue #19 线上整目录 404 的根因）。
+  output: "static",
   base,
-  adapter: cloudflare({ prerenderEnvironment: "node" }),
-  // No Astro sessions, so the adapter adds no SESSION KV binding (preview
-  // deployments can't create a KV namespace).
-  session: false,
   // redirects.json: pages that moved, plus /about and /contact. Astro serves
   // each with and without a trailing slash; public/_redirects adds the
   // Markdown versions. Static fork previews read the file for the slash forms.
-  redirects: Object.fromEntries(Object.entries(redirects).map(([from, to]) => [from, { status: 301, destination: to }])),
+  // Astro 生成静态 redirect 页时不会给 destination 自动加 base（/docs-cn/nimbus/），
+  // 目标路径须自行带前缀，否则跳转打到站点根 404。
+  redirects: Object.fromEntries(Object.entries(redirects).map(([from, to]) => [from, { status: 301, destination: base.replace(/\/$/, "") + to }])),
   integrations: [homepage, react(), nimbus(nimbusConfig, { markdown: { hastPlugins: [tableScroll()], componentMap: showcaseMarkdown } })],
   vite: {
     define: { "import.meta.env.WWW_NOINDEX": JSON.stringify(process.env.WWW_NOINDEX === "1") },

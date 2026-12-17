@@ -5,6 +5,7 @@
    weather-prose. */
 interface Props { class?: string }
 const { class: cls = "" } = Astro.props;
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
 const alt = "The Sample Co docs overview page, built with Nimbus.";
 ---
 <div class:list={["sample-shot overflow-hidden rounded-t-lg border border-b-0 border-border bg-card", cls]}>
@@ -13,8 +14,8 @@ const alt = "The Sample Co docs overview page, built with Nimbus.";
     <span class="ml-3 rounded bg-accent px-2.5 font-mono text-[11px] leading-5 text-foreground/75">docs.weather.example</span>
   </div>
   <div class="relative aspect-[16/10] overflow-hidden md:aspect-auto md:h-[560px]">
-    <img src="/www/sample/overview-current-light.webp" alt={alt} width="2880" height="1800" decoding="async" data-shot-mode="light" class="absolute inset-0 size-full object-cover object-left-top" />
-    <img src="/www/sample/overview-current-dark.webp" alt={alt} width="2880" height="1800" loading="lazy" decoding="async" data-shot-mode="dark" class="absolute inset-0 size-full object-cover object-left-top" />
+    <img src={withBase("/www/sample/overview-current-light.webp", import.meta.env.BASE_URL)} alt={alt} width="2880" height="1800" decoding="async" data-shot-mode="light" class="absolute inset-0 size-full object-cover object-left-top" />
+    <img src={withBase("/www/sample/overview-current-dark.webp", import.meta.env.BASE_URL)} alt={alt} width="2880" height="1800" loading="lazy" decoding="async" data-shot-mode="dark" class="absolute inset-0 size-full object-cover object-left-top" />
   </div>
 </div>
 

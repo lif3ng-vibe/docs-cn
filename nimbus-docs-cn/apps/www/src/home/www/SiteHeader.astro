@@ -6,6 +6,7 @@
  */
 import { Icon } from "@/home/icon";
 import Logo from "./Logo.astro";
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
 import { LinkButton } from "./ui/link-button";
 import { ThemeToggle } from "./ui/theme-toggle";
 import { SearchTrigger } from "@/components/ui/search";
@@ -16,6 +17,8 @@ interface Props {
 }
 
 const { current } = Astro.props;
+// 内部链接带站点 base（GitHub Pages 项目页部署在子路径下）
+const href = (path: string) => withBase(path, import.meta.env.BASE_URL);
 const sectionsNav = [
   { label: "Docs", href: "/quickstart" },
   { label: "Registry", href: "/registry" },
@@ -25,16 +28,17 @@ const sectionsNav = [
 ];
 const external = (n: { external?: boolean }) =>
   n.external ? { target: "_blank", rel: "noopener" } : {};
+const navHref = (n: { href: string; external?: boolean }) => (n.external ? n.href : href(n.href));
 ---
 
 <header class="sticky top-0 z-30 border-b border-transparent bg-background/80 backdrop-blur-lg transition-colors duration-200 data-[scrolled]:border-border" data-site-header>
   <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 lg:px-6">
     <div class="flex items-center">
-      <a href="/" class="flex items-center" aria-label="Nimbus home">
+      <a href={href("/")} class="flex items-center" aria-label="Nimbus home">
         <Logo class="h-6 w-auto text-foreground" />
       </a>
       <nav aria-label="Sections" class="ml-10 hidden items-center gap-6 md:flex">
-        {sectionsNav.map((n) => (<a href={n.href} {...external(n)} aria-current={n.label === current ? "page" : undefined} class:list={["text-base leading-6 font-[450] tracking-[0.015em] transition-colors hover:text-foreground", n.label === current ? "text-foreground" : "text-muted-foreground"]}>{n.label}</a>))}
+        {sectionsNav.map((n) => (<a href={navHref(n)} {...external(n)} aria-current={n.label === current ? "page" : undefined} class:list={["text-base leading-6 font-[450] tracking-[0.015em] transition-colors hover:text-foreground", n.label === current ? "text-foreground" : "text-muted-foreground"]}>{n.label}</a>))}
       </nav>
     </div>
     <div class="flex items-center gap-2">
@@ -45,7 +49,7 @@ const external = (n: { external?: boolean }) =>
       <details class="group relative md:hidden" data-menu>
         <summary aria-label="Open navigation" class="flex size-8 cursor-pointer list-none items-center justify-center rounded-md hover:bg-accent [&::-webkit-details-marker]:hidden"><Icon name="ph:list" class="size-5 text-muted-foreground group-open:hidden" /><Icon name="ph:x" class="hidden size-5 text-muted-foreground group-open:block" /></summary>
         <nav aria-label="Mobile" class="absolute top-11 right-0 w-56 rounded-xl border border-border bg-card p-2 text-sm shadow-(--www-shadow-float)">
-          {sectionsNav.map((n) => (<a href={n.href} {...external(n)} aria-current={n.label === current ? "page" : undefined} class="block rounded-md px-3 py-2 hover:bg-accent">{n.label}</a>))}
+          {sectionsNav.map((n) => (<a href={navHref(n)} {...external(n)} aria-current={n.label === current ? "page" : undefined} class="block rounded-md px-3 py-2 hover:bg-accent">{n.label}</a>))}
         </nav>
       </details>
     </div>
