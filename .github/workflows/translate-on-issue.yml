@@ -664,6 +664,10 @@ jobs:
           URL="https://lif3ng-vibe.github.io/docs-cn/${SLUG}/"
           if [ "${SYNC_MODE:-false}" = "true" ]; then DONE_LABEL="synced"; else DONE_LABEL="deployed"; fi
           MISS=0
+          # 待办说明：sync 无对照登记步，不要写"对照登记已中止"
+          if [ "${SYNC_MODE:-false}" = "true" ]; then PENDING_NOTE="（未打 \`synced\` 标签）"; else PENDING_NOTE="（未打 \`deployed\` 标签，对照登记待补）"; fi
+          # awaiting-deploy = 已合并 master 但部署验证未过；幂等创建，防标签不存在时 add 静默失败丢状态
+          gh label create awaiting-deploy --force --color d93f0b --description "已合并 master 但部署验证未过；修好部署后评论 /continue 只重验证上线（不重跑翻译）" >/dev/null 2>&1 || true
           if [ "${COMPARE_ONLY:-}" = "true" ]; then
             echo "compare-only：站点此前已合并上线，跳过 deploy 轮询，直接验证 URL"
           else
@@ -683,9 +687,9 @@ jobs:
               if [ "$ST" = "completed" ]; then
                 if [ "$CC" = "success" ]; then break; fi
                 echo "DEPLOY_WAIT_REPORTED=true" >> "$GITHUB_ENV"
-                gh issue comment "$ISSUE_NUMBER" --body "部署未成功 ⛔ hub deploy 失败（conclusion=${CC}），镜像站尚未上线（未打 \`${DONE_LABEL}\` 标签，对照登记已中止）。修复 deploy-pages 并确认上线后，评论 \`/continue\` 或用 \`mode=compare\` 重试登记。"
+                gh issue comment "$ISSUE_NUMBER" --body "部署未成功 ⛔ hub deploy 失败（conclusion=${CC}），镜像站尚未上线${PENDING_NOTE}。修复 deploy-pages 后用 \`gh workflow run deploy-pages.yml\` 重新部署，确认镜像站 200 后评论 \`/continue\`——只重验证部署并打标签，不会重跑翻译。"
                 gh issue edit "$ISSUE_NUMBER" --remove-label "$DONE_LABEL" || true
-                gh issue edit "$ISSUE_NUMBER" --add-label blocked || true
+                gh issue edit "$ISSUE_NUMBER" --add-label awaiting-deploy || true
                 exit 1
               fi
               sleep 30
@@ -701,15 +705,16 @@ jobs:
               gh issue edit "$ISSUE_NUMBER" --remove-label needs-input || true
               gh issue edit "$ISSUE_NUMBER" --remove-label blocked || true
               gh issue edit "$ISSUE_NUMBER" --remove-label quota-blocked || true
+              gh issue edit "$ISSUE_NUMBER" --remove-label awaiting-deploy || true
               gh issue edit "$ISSUE_NUMBER" --add-label "$DONE_LABEL" || true
               exit 0
             fi
             sleep 30
           done
           echo "DEPLOY_WAIT_REPORTED=true" >> "$GITHUB_ENV"
-          gh issue comment "$ISSUE_NUMBER" --body "部署未验证上线 ⛔ 镜像站 ${URL} 返回 HTTP ${CODE_HTTP:-无响应}（未打 \`${DONE_LABEL}\` 标签，对照登记已中止）。请检查部署后评论 \`/continue\` 或用 \`mode=compare\` 重试。"
+          gh issue comment "$ISSUE_NUMBER" --body "部署未验证上线 ⛔ 镜像站 ${URL} 返回 HTTP ${CODE_HTTP:-无响应}${PENDING_NOTE}。排查最近一次 Deploy to GitHub Pages 的构建日志，必要时 \`gh workflow run deploy-pages.yml\` 重新部署；确认镜像站 200 后评论 \`/continue\`——只重验证部署并打标签，不会重跑翻译。"
           gh issue edit "$ISSUE_NUMBER" --remove-label "$DONE_LABEL" || true
-          gh issue edit "$ISSUE_NUMBER" --add-label blocked || true
+          gh issue edit "$ISSUE_NUMBER" --add-label awaiting-deploy || true
           exit 1
 
       - name: compare 登记预检（PAT 是否有 docs-compare 权限）
