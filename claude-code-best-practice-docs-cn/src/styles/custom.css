@@ -393,6 +393,30 @@ html[data-theme='dark'] .header::after {
 	color: var(--ccbp-pen);
 }
 
+/* ---------- 上游徽章图：恢复行内显示与属性尺寸 ----------
+   Starlight 对 .sl-markdown-content img 统一 display:block + height:auto，
+   会压掉上游 README 里 <img height="14"> 一类属性尺寸（SVG 无固有尺寸时被撑爆）。 */
+.sl-markdown-content img[src*='/!/tags/'] {
+	display: inline-block;
+	height: 1.2em;
+	width: auto;
+	vertical-align: text-bottom;
+	border-radius: 3px;
+}
+
+.sl-markdown-content img[src*='/!/root/supported'] {
+	display: inline-block;
+	height: 34px;
+	width: auto;
+	vertical-align: middle;
+}
+
+.sl-markdown-content img[src*='/!/claude-'],
+.sl-markdown-content img[src*='/!/codex-'],
+.sl-markdown-content img[src*='/!/gemini-'] {
+	display: inline-block;
+}
+
 /* ---------- 首页 hero 荧光笔划线（index.astro 共用） ---------- */
 .ccbp-hl {
 	background-image: linear-gradient(

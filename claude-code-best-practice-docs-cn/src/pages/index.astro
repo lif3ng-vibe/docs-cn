@@ -16,6 +16,13 @@ const go = (p: string) => `${base}/${p}`;
 		tableOfContents: false,
 	}}
 >
+	<script is:inline>
+		// StarlightPage 会按 frontmatter.title 渲染一个页首 h1（与 hero 重复）——首页隐藏该面板
+		(() => {
+			const panels = document.querySelectorAll('main > .content-panel');
+			if (panels[0] && panels[0].querySelector('h1#_top')) panels[0].style.display = 'none';
+		})();
+	</script>
 	<div class="hero">
 		<div class="hero-left">
 			<span class="pill">上游 v2.1.348 · 2026-12-16 快照</span>
