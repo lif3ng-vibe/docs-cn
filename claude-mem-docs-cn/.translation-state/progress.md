@@ -1,0 +1,36 @@
+# claude-mem 增量同步 progress
+
+- **模式**：git（源码站 md 增量）· OVER_THRESHOLD=1 · DEPLOY_MODE=auto · issue #22
+- **基线**：thedotmack/claude-mem@`eccb15e755467a4e0697f168dd0123a6d24b2aca` → `625676632d8b305b1665956a1adbfb6e18eb22a1`（本地 49 页集合与基线 SHA 逐文件对账一致，2026-12-18 核验）
+- **变更规模**：站点源码树（上游 `docs/public/`）mdx 页 **98**（added 54 / modified 42 / removed 2）+ docs.json（导航 +2 组「Grok Build Integration」「Gemini CLI Integration」「Agent Frameworks」条目 29、redirects +2）+ 图片 4（logo dark/light 更新、claude-mem-logo-mark.svg 与 cloud-sync-bees.gif 新增）。同步后站点 49 → **101 页**
+- **清单外文件**：仓库内其余 ~4828 个变更文件（skills/、src/、commands/、.github/ 等）非站点源码，不在翻译口径，一个字不动
+- **术语**：无新增约定，沿用本目录 GLOSSARY.md（Mintlify MDX 组件翻译规范）
+- **Top churn（modified 页）**：usage/openai-compatible-provider +831/−23、configuration +641/−133、telemetry +267/−12、troubleshooting +169/−162（整页重写级）、development +129/−98、hosted-server +174/−19、cloud-sync +158/−28、progressive-disclosure +148/−2、installation +136/−17、hooks-architecture +120/−36
+
+## 页级口径
+
+- `docs/public/**/*.mdx` = 译页；上游 docs.json = 导航结构（保留中文标题、跟随上游分组，**新增条目随各内容批合并**，保证每批 `mintlify validate` 绿；B8 终检按上游 docs.json 全量对账收口）
+- 非 md 图片资源（webp/svg/gif）原样同步保镜像一致
+- removed 页跟随上游删除（含 .anchor-maps 与 docs.json 条目清理），并照搬上游 redirects
+- 构建配方（项目 README）：`npm ci` → `npx mintlify validate` → `npx mintlify export --disable-openapi` → `node scripts/prefix-dist.mjs`；导出前必须清理项目根 dist/ 与旧 export.zip
+
+## 批次表
+
+| 批 | 内容 | 页数 | 状态 |
+|---|---|---|---|
+| B1 | 骨架批：removed 2 页（branches.mdx、architecture/pm2-to-bun-migration.mdx，删文件 + .anchor-maps + docs.json 条目）+ 上游 redirects 2 条照搬 + 图片 4 个同步 + validate 绿 | 0 译页 | ⬜ |
+| B2 | 根部核心文档 modified：introduction / installation / configuration / modes / telemetry / development / troubleshooting / platform-integration / progressive-disclosure + 新页 auto-update（configuration~telemetry churn 重） | 10 | ⬜ |
+| B3 | usage/ 全目录：modified 13（openai-compatible-provider 全站最大单页 +831）+ added 4（backups / import-providers / my-work / teambrain） | 17 | ⬜ |
+| B4 | architecture/ 深度页：architecture/ 5 modified + 根部 architecture-evolution / hooks-architecture / file-read-gate / hosted-server / cloud-sync | 10 | ⬜ |
+| B5 | Agent Frameworks 新组 20 页：ag2 / agno / autogen / claude-agent-sdk / crewai / dify / elizaos / google-adk / haystack / langgraph / llamaindex / microsoft-agent-framework / n8n / openai-agents / pipecat / pydantic-ai / smolagents / strands-agents / vercel-ai-sdk / vercel-chat | 20 | ⬜ |
+| B6 | 其余新 integration/导出迁移 27 页：aider / amp / atomcode / cline / contextforge / copilot-vscode / devin / eve / agrasandhany / hermes / hermes-desktop / hindsight-export / junie / kilo / kiro / mcode / muse-code / obsidian / omo-native / openhands-agent-canvas / qoder / screenpipe / zcode / zed / notion-export / gbrain-export / gbrain-import | 27 | ⬜ |
+| B7 | 小目录与杂项：gemini-cli/setup、grok-build/index（新目录 2）+ cursor/ 3 + grok-bot/index + antigravity-cli/setup + configuration/litellm-gateway + kimi-integration / openclaw-integration / t3code-integration / cmem-pro-headless | 12 | ⬜ |
+| B8 | 终检：docs.json 与上游全量对账收口 + validate/export/prefix 全链构建演练 + 锚点核对（verify-anchors-cn）+ residue + CJK 粗体闭合 + README 页数/快照刷新 + progress 对齐 + STATUS=done | 0 | ⬜ |
+
+## 已完成
+
+- [x] 变更清点 + 基线对账（本地页集合 == 上游 `eccb15e7` docs/public，49 页吻合）+ 分批方案回帖（等用户 `/reply` 确认，2026-12-18）
+
+## 下一步
+
+等用户 `/reply` 确认批方案后：RESUME=1 从 B1 开始逐批执行（每批 commit + push + issue #22 回帖进度；docs.json 新增条目随各内容批合并，保持每批 validate 绿）。
