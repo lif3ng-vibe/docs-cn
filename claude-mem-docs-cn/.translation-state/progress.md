@@ -24,7 +24,7 @@
 | B4 | architecture/ 深度页：architecture/ 5 modified + 根部 architecture-evolution / hooks-architecture / file-read-gate / hosted-server / cloud-sync | 10 | ✅ |
 | B5 | Agent Frameworks 新组 20 页：ag2 / agno / autogen / claude-agent-sdk / crewai / dify / elizaos / google-adk / haystack / langgraph / llamaindex / microsoft-agent-framework / n8n / openai-agents / pipecat / pydantic-ai / smolagents / strands-agents / vercel-ai-sdk / vercel-chat | 20 | ✅ |
 | B6 | 其余新 integration/导出迁移 27 页：aider / amp / atomcode / cline / contextforge / copilot-vscode / devin / eve / agrasandhany / hermes / hermes-desktop / hindsight-export / junie / kilo / kiro / mcode / muse-code / obsidian / omo-native / openhands-agent-canvas / qoder / screenpipe / zcode / zed / notion-export / gbrain-export / gbrain-import | 27 | ✅ |
-| B7 | 小目录与杂项：gemini-cli/setup、grok-build/index（新目录 2）+ cursor/ 3 + grok-bot/index + antigravity-cli/setup + configuration/litellm-gateway + kimi-integration / openclaw-integration / t3code-integration / cmem-pro-headless | 12 | ⬜ |
+| B7 | 小目录与杂项：gemini-cli/setup、grok-build/index（新目录 2）+ cursor/ 3 + grok-bot/index + antigravity-cli/setup + configuration/litellm-gateway + kimi-integration / openclaw-integration / t3code-integration / cmem-pro-headless | 12 | ✅ |
 | B8 | 终检：docs.json 与上游全量对账收口 + validate/export/prefix 全链构建演练 + 锚点核对（verify-anchors-cn）+ residue + CJK 粗体闭合 + README 页数/快照刷新 + progress 对齐 + STATUS=done | 0 | ⬜ |
 
 ## 已完成
@@ -49,6 +49,8 @@
 
 - [x] B6 integration/导出迁移 27 页（2026-12-18）：6 个子代理批（C1 aider/amp/atomcode/cline/contextforge、C2 copilot-vscode/devin/eve/agrasandhany/hermes、C3 hermes-desktop/junie/kilo/kiro/mcode、C4 muse-code/obsidian/omo-native/openhands-agent-canvas/qoder、C5 screenpipe/zcode/zed/notion-export/hindsight-export/gbrain-export/gbrain-import）全译 + 锚点映射；docs.json「配置与开发」组按上游精确顺序 +27 条目；修复 B6-C1 两处 MDX 兼容问题（aider description YAML 冒号加引号、amp autolink→markdown 链接），后续批 prompt 已带此教训。validate 绿
 
+- [x] B7 小目录杂项 12 页（2026-12-18）：新页 gemini-cli/setup（4 节）、grok-build/index（9 节）全译；antigravity-cli/setup 大改（事件表换新事件集、删 3 节，映射 −4/改 2）、openclaw（事件生命周期重写、配置加 entries 包裹）、cursor/index（+自动召回节，映射 +2）、grok-bot（+bot-status 段与 Grok Build 介绍段）、cursor/gemini-setup（限流键换 RATE_LIMITING_ENABLED）、cursor/openrouter-setup（Base URL 解析段重写补 http 私有目的地规则）、litellm-gateway（Chroma→本地向量索引）、kimi（ASCII 图删 complete 行）、t3code（两段增补）、cmem-pro-headless（三阶段重写）——后六页主控 inline 完成。docs.json +2 新组（Grok Build 集成、Gemini CLI 集成，跟随上游位置）。validate 绿
+
 ## 下一步
 
-B7 小目录与杂项 12（gemini-cli/setup、grok-build/index 新目录 2 + docs.json 两新组；cursor/ 3 + grok-bot/index + antigravity-cli/setup + configuration/litellm-gateway + kimi/openclaw/t3code/cmem-pro-headless 8 modified）→ B8 终检收官。
+B8 终检：docs.json 与上游全量对账收口 + README 页数/快照刷新 + progress 对齐 + STATUS=done（构建演练 export/prefix 与锚点/residue/粗体校验随终检执行）。

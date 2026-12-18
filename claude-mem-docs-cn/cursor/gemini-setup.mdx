@@ -63,11 +63,11 @@ EOF
 }
 ```
 
-速率限制取决于所选模型，以及 Google Cloud 中是否开启了计费。未开启计费时，claude-mem 会自行拉开请求间隔。在启用 Google 计费后，若想去掉这层额外限流：
+速率限制取决于所选模型，以及 Google Cloud 中是否开启了计费。未开启计费时，claude-mem 会自行拉开请求间隔。在启用 Google 计费后，若想去掉这层额外限流，请设置 worker 读取的配置键（[Gemini 提供商](/usage/gemini-provider)有完整对照表）：
 
 ```json
 {
-  "CLAUDE_MEM_GEMINI_BILLING_ENABLED": true
+  "CLAUDE_MEM_GEMINI_RATE_LIMITING_ENABLED": "false"
 }
 ```
 
@@ -77,7 +77,7 @@ EOF
 
 **HTTP 429**——等待片刻、启用 Google 计费，或改用 [OpenRouter](/cursor/openrouter-setup)。
 
-**worker 空闲**——查看 `~/.claude-mem/logs/worker-YYYY-MM-DD.log`。不要重启一个运行正常的 worker（笔记队列存放在内存里，重启即丢）。
+**worker 空闲**——查看 `~/.claude-mem/logs/claude-mem-YYYY-MM-DD.log`。不要重启一个运行正常的 worker（笔记队列存放在内存里，重启即丢）。
 
 ## 下一步
 

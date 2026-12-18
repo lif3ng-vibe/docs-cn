@@ -65,7 +65,7 @@ EOF
 OpenRouter provider 是一个通用的 OpenAI 兼容客户端。把 `CLAUDE_MEM_OPENROUTER_BASE_URL` 设为 DeepSeek、LM Studio，或任何说 `/chat/completions` 协议的网关。模型 id 会原样发送。
 
 <Info>
-**Base URL 解析**：`CLAUDE_MEM_OPENROUTER_BASE_URL` 为空（默认）时，请求原样发往 OpenRouter；一旦设置，claude-mem 会 POST 到 `<base_url>/chat/completions`——你可以给 base 形式，如 `https://api.deepseek.com/v1`（`/chat/completions` 路径会自动拼接），也可以给完整的 `.../chat/completions` URL（原样保留）。末尾斜杠会被归一化，且 base URL 必须是 `http`/`https` URL（设置 UI 会拒绝其他任何值；手改成的非 `http`/`https` 值会让请求失败，直到修正为止）。base URL 上的查询串和片段会保留，`/chat/completions` 后缀仍留在请求路径上，因此 `https://my-gateway.example.com/v1?key=abc` 会解析为 `https://my-gateway.example.com/v1/chat/completions?key=abc`。环境变量 `OPENROUTER_BASE_URL` 作为回退被认可。而使用 claude-mem observer 时，base URL 由 `npx claude-mem install` 管理，设置 UI 以只读方式展示它。
+**Base URL 解析**：`CLAUDE_MEM_OPENROUTER_BASE_URL` 为空（默认）时，请求原样发往 OpenRouter；一旦设置，claude-mem 会 POST 到 `<base_url>/chat/completions`——你可以给 base 形式，如 `https://api.deepseek.com/v1`（`/chat/completions` 路径会自动拼接），也可以给完整的 `.../chat/completions` URL（原样保留）。末尾斜杠会被归一化，且 base URL 必须是 `http`/`https` URL；手改成的非 `http`/`https` 值会让请求失败，直到修正为止。纯 `http` 只允许用于私有目的地（本机、你的局域网、Tailscale、docker-compose 服务名、`host.docker.internal`）；公网主机必须用 `https`，因为每个请求都携带你的 API key。base URL 上的查询串和片段会保留，`/chat/completions` 后缀仍留在请求路径上，因此 `https://my-gateway.example.com/v1?key=abc` 会解析为 `https://my-gateway.example.com/v1/chat/completions?key=abc`。URL 在 `settings.json` 或 worker 环境中设置；设置 UI 以只读方式展示它，HTTP 设置 API 无法修改它。环境变量 `OPENROUTER_BASE_URL` 作为回退被认可。使用 claude-mem observer 时，base URL 由 `npx claude-mem install` 管理。
 </Info>
 
 ### DeepSeek
@@ -108,7 +108,7 @@ OpenRouter provider 是一个通用的 OpenAI 兼容客户端。把 `CLAUDE_MEM_
 
 **模型未找到**——到 [OpenRouter Models](https://openrouter.ai/models) 核对 id。
 
-**worker 无动作**——查看 `~/.claude-mem/logs/worker-YYYY-MM-DD.log`。健康的 worker 不要重启。
+**worker 无动作**——查看 `~/.claude-mem/logs/claude-mem-YYYY-MM-DD.log`。健康的 worker 不要重启。
 
 ## 后续步骤
 

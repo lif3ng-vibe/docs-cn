@@ -5,14 +5,14 @@ description: "为 Cursor 提供持久记忆——npx 一条命令安装，无需
 
 # Cursor 集成
 
-让 Cursor 拥有跨对话持久的记忆。安装器会为 Cursor 接好 hook（Cursor 在会话开始、读取文件或工具运行时执行的小脚本），启动本地 worker（负责存储笔记的程序），并默认使用 **CMEM Pro**（托管记忆服务），除非你另行选择提供商。
+让 Cursor 拥有跨对话持久的记忆。安装器会为 Cursor 接好 hook（Cursor 在会话开始、读取文件或工具运行时执行的小脚本），启动本地 worker（负责存储笔记的程序），并使用你配置的记忆提供商。
 
 <CardGroup cols={2}>
   <Card title="一条命令" icon="terminal">
     `npx claude-mem install` —— 安装无需 clone 仓库。
   </Card>
-  <Card title="CMEM Pro 默认" icon="cloud">
-    除非你选择 Gemini、OpenRouter 或自己的 Anthropic 套餐，否则记忆笔记将通过托管服务在套餐外完成写入。
+  <Card title="云同步（可选）" icon="cloud">
+    [试试云同步](https://cmem.ai/cloud-sync)，搭配你当前的记忆提供商可免费使用 30 天。无需绑定信用卡。若你愿意，可继续使用，每月 $12。
   </Card>
   <Card title="Cursor hooks" icon="bolt">
     Cursor 有 hook 机制。Grok Bot 没有 —— 那种宿主请看[另一篇指南](/grok-bot)。
@@ -28,9 +28,9 @@ description: "为 Cursor 提供持久记忆——npx 一条命令安装，无需
 npx claude-mem install
 ```
 
-当安装器列出你的应用时，选择 **Cursor**。流程分三步：安装运行时、登录（设备码，CLI 中无需邮箱），然后选择记忆提供商。**CMEM Pro 已默认选中。**
+当安装器列出你的应用时，选择 **Cursor**。流程分三步：安装运行时、登录（设备码；登录绝不会要求提供邮箱），然后选择记忆提供商。在这些步骤之前，安装器会先询问一次是否愿意分享你的邮箱；按 Enter 跳过。**CMEM Pro 已默认选中。**
 
-其他提供商选项：你自己的 Gemini 密钥、你的 OpenRouter 密钥，或你的 Anthropic 套餐（`--provider claude`，会跳过登录步骤；本地安装仅在注册时联网一次 cmem.ai，用于生成登录链接，并上传一份只有数字的用量摘要（观察记录条数与 token 总量，不含 prompt、路径或项目名），此外不会向 cmem.ai 发送任何内容）。详见[安装](/installation)。
+其他提供商选项：你自己的 Gemini 密钥、你的 OpenRouter 密钥，或你的 Anthropic 套餐（`--provider claude`，会跳过登录步骤；本地安装仅在你应安装器询问而选择分享时，才向 cmem.ai 发送你的邮箱与可选备注，并在安装流程生成登录链接时发送一份只有数字的用量摘要（观察记录条数与 token 总量，不含 prompt、路径或项目名）；除非你在浏览器安装过程中选择上传 prompt，否则不会向 cmem.ai 发送其他任何内容）。详见[安装](/installation)。
 
 <Warning>
 `npm install -g claude-mem` 只安装程序库。它**不会**注册 Cursor hook，也不会启动 worker。请始终使用 `npx claude-mem install`。
@@ -38,12 +38,31 @@ npx claude-mem install
 
 不要通过 clone 本仓库来安装。clone 是给要修改代码的人用的。
 
+## 自动召回
+
+召回无需任何设置。已安装的 hook 会在每段新对话开始时，向其提供一次项目的时间线。如果你的 hook 来自更早的安装版本，对话会在收到第一个 prompt 时才拿到它；重新运行 `npx claude-mem install` 即可改为在开始时提供。
+
+### 改用项目规则保存时间线
+
+如果你的 Cursor 版本不会把 hook 上下文传给 agent，可以把时间线放进一个规则文件。在检出目录（checkout）中运行：
+
+```bash
+npx claude-mem cursor install
+npx claude-mem cursor status
+```
+
+这会创建 `.cursor/rules/claude-mem-context.mdc`，Cursor 会把它加进每段对话，并在每次会话摘要后刷新。它不会添加第二套捕获 hook。当规则承载时间线时，hook 便不再提供它，因此对话绝不会拿到两次。规则会列出你所有 agent 的近期工作。hook 则列出 Cursor 自身的工作，并附上最新一条观察记录中已保存的事实。
+
+status 命令会显示规则是否存在以及写入时间。生成的文件包含项目记忆，请勿纳入版本控制。在该检出目录中运行 `npx claude-mem cursor uninstall` 即可移除规则、回到 hook 方式。捕获与已保存的记忆都会保留。
+
 ## 工作原理
 
 1. **Hook** 记录 agent 在 Cursor 中做了什么。
 2. **worker** 把这些笔记存到你本机（默认 `127.0.0.1`，端口见 `~/.claude-mem/.worker.port`）。
-3. **下一次对话**会自动获得相关的历史笔记。
+3. **下一次对话**以项目时间线开局。MCP 检索可以拉取完整的观察记录。
 4. **查看器**位于该 worker URL，展示整个知识库。
+
+Claude-Mem 通过其已安装的 MCP 服务器发起的 `search`、`timeline`、`get_observations` 与 `get_tool_uses` 调用，不会被记录为新的观察记录。
 
 worker 工作正常时，绝不要重启它。笔记队列在内存中，一重启就丢。
 
@@ -65,7 +84,7 @@ worker 工作正常时，绝不要重启它。笔记队列在内存中，一重�
 - 确认 worker 在运行。如果它本来就正常，**不要**重启。
 - 确认你用的是 `npx claude-mem install`，而不是全局 `npm install`。
 - 安装后重启一次 Cursor。
-- 日志：`~/.claude-mem/logs/worker-YYYY-MM-DD.log`
+- 日志：`~/.claude-mem/logs/claude-mem-YYYY-MM-DD.log`
 
 ### Hook 未触发
 

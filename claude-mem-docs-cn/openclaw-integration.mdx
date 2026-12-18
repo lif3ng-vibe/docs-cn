@@ -21,10 +21,9 @@ OpenClaw 的内置 runner（`pi-embedded`）直接调用 Anthropic API，不会�
 ```plaintext
 OpenClaw Gateway
   │
-  ├── before_agent_start ───→ 初始化会话
-  ├── before_prompt_build ──→ 向系统提示词注入上下文
+  ├── before_prompt_build ──→ 记录提示词＋向系统提示词注入上下文
   ├── after_tool_call ──────→ 记录观察
-  ├── agent_end ────────────→ 摘要＋完成会话
+  ├── agent_end ────────────→ 生成会话摘要
   └── gateway_start ────────→ 重置会话跟踪与上下文缓存
                     │
                     ▼
@@ -32,7 +31,6 @@ OpenClaw Gateway
            ├── POST /api/sessions/init
            ├── POST /api/sessions/observations
            ├── POST /api/sessions/summarize
-           ├── POST /api/sessions/complete
            ├── GET  /api/context/inject ──→ 系统提示词上下文
            └── GET  /stream ─────────────→ SSE → 消息通道
 ```
@@ -40,11 +38,10 @@ OpenClaw Gateway
 ### 事件生命周期
 
 <Steps>
-  <Step title="Agent 启动（before_agent_start）">
-    OpenClaw agent 启动时，插件把用户提示词发送到 `POST /api/sessions/init` 来初始化会话，让 worker 创建新会话并开始处理。
-  </Step>
-  <Step title="注入上下文（before_prompt_build）">
-    每次 LLM 调用前，插件都会从 worker 的 `/api/context/inject` 端点获取观察记录时间线，并以 `appendSystemContext` 返回。这样就把跨会话上下文直接注入了 agent 的系统提示词，全程不写任何文件。
+  <Step title="记录提示词并注入上下文（before_prompt_build）">
+    在构建 agent 的提示词之前，插件会把用户的请求发送到 `POST /api/sessions/init`，让 worker 创建或延续该会话。当 OpenClaw 提供了请求 ID 时，重建或重试的请求会沿用同一个 ID，worker 因此不会重复记录提示词。与此同时，插件会从 worker 的 `/api/context/inject` 端点获取观察记录时间线，并以 `appendSystemContext` 返回。这样就把跨会话上下文直接注入了 agent 的系统提示词，全程不写任何文件。
+
+    2026.8.1 之前的 OpenClaw 仍保留 `before_agent_start`（携带原始用户提示词），因此在这些版本上，插件改为在 `before_agent_start` 记录提示词。此时 `before_prompt_build` 收到的 `prompt` 可能包含重建后的历史。
 
     上下文会缓存 60 秒，避免同一会话内每次 LLM 调用都重新获取。
   </Step>
@@ -54,7 +51,7 @@ OpenClaw Gateway
     以 `memory_` 开头的工具会被跳过，以避免递归记录。
   </Step>
   <Step title="Agent 结束（agent_end）">
-    agent 结束时，插件提取最后一条助手消息发送到 `POST /api/sessions/summarize`，然后调用 `POST /api/sessions/complete` 关闭会话。两个调用都是即发即忘。
+    agent 结束时，插件提取最后一条助手消息并发送到 `POST /api/sessions/summarize`。
   </Step>
   <Step title="网关重启（gateway_start）">
     清空所有会话跟踪状态（会话 ID、上下文缓存），让 agent 在网关重启后拿到全新的状态。
@@ -197,14 +194,16 @@ Added exponential backoff with configurable max retries to handle transient fail
 ```json
 {
   "plugins": {
-    "claude-mem": {
-      "enabled": true,
-      "config": {
-        "project": "my-project",
-        "observationFeed": {
-          "enabled": true,
-          "channel": "telegram",
-          "to": "123456789"
+    "entries": {
+      "claude-mem": {
+        "enabled": true,
+        "config": {
+          "project": "my-project",
+          "observationFeed": {
+            "enabled": true,
+            "channel": "telegram",
+            "to": "123456789"
+          }
         }
       }
     }
@@ -261,7 +260,9 @@ Added exponential backoff with configurable max retries to handle transient fail
 curl -fsSL https://install.cmem.ai/openclaw.sh | bash
 ```
 
-安装脚本会完成依赖检查（Bun、uv）、插件安装、记忆槽位配置、AI 提供商（provider）设置、worker 启动，以及可选的观察记录推送配置。
+安装脚本会完成 Bun 依赖检查、插件安装、记忆槽位配置、AI 提供商（provider）设置、worker 启动，以及可选的观察记录推送配置。
+
+较新的 OpenClaw 在安装来自 ClawHub 之外的插件前会先询问，而当没有终端能够应答时（例如 `curl | bash`），安装会被取消。安装脚本会从本仓库构建 claude-mem，并在提供这些标志的 OpenClaw 版本上用 `--force` 和 `--accept-capabilities` 确认安装；随后允许本插件使用 conversation hook（见[手动配置](#手动配置)）。更老的 OpenClaw 既没有这些标志也没有这道门槛，安装脚本对两者都会跳过。
 
 也可以预选选项：
 
@@ -276,6 +277,8 @@ curl -fsSL https://install.cmem.ai/openclaw.sh | bash -s -- --non-interactive
 curl -fsSL https://install.cmem.ai/openclaw.sh | bash -s -- --upgrade
 ```
 
+如果之前的安装缺少 skills，请运行上面的升级命令。用 `openclaw skills list` 检查 `2026`、`do` 和 `make-plan` 是否在列。在保存着 Claude-Mem 历史的那台电脑上，在私密的本地会话中使用 `/2026`；对于远程或共享会话，在那台电脑的终端中运行 `npx claude-mem@latest 2026`。
+
 ### 手动配置
 
 在 OpenClaw 网关的插件配置中加入 `claude-mem`：
@@ -283,22 +286,29 @@ curl -fsSL https://install.cmem.ai/openclaw.sh | bash -s -- --upgrade
 ```json
 {
   "plugins": {
-    "claude-mem": {
-      "enabled": true,
-      "config": {
-        "project": "my-project",
-        "syncMemoryFile": true,
-        "workerPort": 37777,
-        "observationFeed": {
-          "enabled": true,
-          "channel": "telegram",
-          "to": "your-chat-id"
+    "entries": {
+      "claude-mem": {
+        "enabled": true,
+        "hooks": { "allowConversationAccess": true },
+        "config": {
+          "project": "my-project",
+          "syncMemoryFile": true,
+          "workerPort": 37777,
+          "observationFeed": {
+            "enabled": true,
+            "channel": "telegram",
+            "to": "your-chat-id"
+          }
         }
       }
     }
   }
 }
 ```
+
+在会限制 conversation hook 的 OpenClaw 版本上，从内置插件集之外安装的插件必须先获得授权才能使用它们。缺少 `hooks.allowConversationAccess` 时，OpenClaw 会加载 claude-mem，但会拦截 `before_prompt_build` 和 `agent_end`，导致提示词、上下文与摘要都不会被记录。安装脚本会替你完成这项设置；手动操作则运行 `openclaw config set plugins.entries.claude-mem.hooks.allowConversationAccess true`。没有这道门槛的旧版 OpenClaw（例如 2026.2.9）会把 `hooks` 键当作无法识别的键而拒绝，这类版本请省略该键。
+
+用 `openclaw plugins inspect claude-mem --runtime --json` 查看 OpenClaw 实际注册了什么：`typedHooks` 应列出 `before_prompt_build` 和 `agent_end`，且 `diagnostics` 应为空。（旧版 OpenClaw 没有 `inspect` 子命令，请改用 `openclaw plugins info claude-mem --json`。）
 
 <Note>
 claude-mem worker 服务必须与 OpenClaw 网关运行在同一台机器上。插件通过 HTTP 访问 `localhost:37777` 与它通信。

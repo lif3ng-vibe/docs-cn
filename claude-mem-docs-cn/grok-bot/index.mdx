@@ -39,7 +39,7 @@ Grok Bot 没有 session-start、file-read 或 tool-use 类 hooks。claude-mem �
 
 不要为这个宿主安装 Claude CLI，也不要传 xAI API key，不存在 `--provider grok` 这个参数。
 
-Grok Bot **不**使用 Claude Code 的 hook stdin，因此 `#2188` 的空 stdin / `CAPTURE_BROKEN` 问题在此不适用。捕获靠的就是转录观察器。现在的每一路监听都会把 `agentId` 带入摄取环节，观察记录始终标注来自哪个 bot。
+Grok Bot **不**使用 Claude Code 的 hook stdin，因此 `#2188` 的空 stdin 问题在此不适用。捕获靠的就是转录观察器。现在的每一路监听都会把 `agentId` 带入摄取环节，观察记录始终标注来自哪个 bot。
 
 ## 安装
 
@@ -166,12 +166,23 @@ grep -n '\[claude-mem\]' "$root/agents/$seat/memory/log/zz-claude-mem-inject.md"
 
 ## 验证是否生效
 
+从 bot 发送一轮测试对话，然后运行：
+
+```bash
+npx claude-mem grok bot-status
+npx claude-mem grok bot-status --agent <bot-id>
+```
+
+第一条命令会列出已配置的转录位置、检测到的每个 bot ID、最近的转录写入时间，以及观察器的检查点。第二条命令还会检查该 bot 与该项目是否保存过工具事件。检查点可能是启动时追加到既有文件末尾而创建的，因此仅凭它并不能确认捕获已生效。普通的聊天轮次可能没有工具事件。要检查工具事件，可以让 bot 从其工作区做一次无害的读取，然后看这轮之后有没有新的回执。
+
+如果最近的转录写入时间一直不变，请确认 bot 确实把 JSONL 导出到所配置的 `agent-transcripts/<bot-id>/` 目录。如果你的宿主把 agent 数据根目录放在别的位置，请使用它支持的导出方式，并在安装时把 `GROK_BOT_AGENT_DATA` 设为那个根目录。当宿主不提供转录文件时，可在客户端支持的地方改用按需的 MCP 召回。
+
 1. Worker 健康检查：打开 `http://127.0.0.1:<worker-port>/api/health`（端口在 `~/.claude-mem/.worker.port` 或 settings 里）。
 2. 记忆查看器：打开安装时打印出的 worker URL。
 3. 在 Grok Bot 里完成一小段工作，然后检索。新观察记录应带有 `platformSource=grok-bot`。
 4. 默认观察者：第一条真实的观察记录经由模型 `cmem-observer` 入库。宿主观察者：若队列一直空转，多半是回复成了散文而不是 `skip_summary`。
 5. 实时 INDEX：观察记录入库后（本 worker 上任意项目），`agents/<this-seat-uuid>/memory/log/zz-claude-mem-inject.md` 应在顶部多出一行最新的条目（`- (YYYY-MM-DD) [episode] [claude-mem] <id> …`），全程无需任何人手写该文件。座位项目偏薄时仍会用最新的全局行补足。用 `CLAUDE_MEM_GROK_BOT_INJECT_ENABLED=false` 关闭。
-6. 感知推送试点（LFG + Orifice）：一条针尖观察记录（`decision`、`bugfix`、`security_alert`、`sensitive`）应向 `agents/<agent_id>/memory/log/YYYY-MM.md` 追加 `- YYYY-MM-DD [awareness] …`。不会写入 `profile.md`。用 `CLAUDE_MEM_GROK_BOT_AWARENESS_ENABLED=false` 关闭。
+6. 可选的感知推送：一条针尖观察记录（`decision`、`bugfix`、`security_alert`、`sensitive`）应向 `agents/<agent_id>/memory/log/YYYY-MM.md` 追加 `- YYYY-MM-DD [awareness] …`。不会写入 `profile.md`。用 `CLAUDE_MEM_GROK_BOT_AWARENESS_ENABLED=true` 启用，并把 `CLAUDE_MEM_GROK_BOT_AWARENESS_AGENT_IDS` 设为你的 agent UUID（默认为空）。
 
 ## 故障排查
 
@@ -199,6 +210,8 @@ Cursor 使用 hooks（`npx claude-mem hook cursor …`）和 `platformSource=cur
 ### 这不是 Grok Build
 
 Grok **Build** CLI 的（`xai-org/plugin-marketplace`）市场是另一套目录。本页只讲 Grok Bot。
+
+Grok Build 会加载 Claude 插件的 `hooks/hooks.json`（本插件的 skills 与 `mcp-search` 留在那个宿主上）。那里的运行时 hook 采用 exec 形式（`claude-mem` 加参数，不含 shell 命令字符串）。claude-code 适配器接受 Grok Build 的 camelCase 载荷（`toolName`、`toolInput`、`toolResult`、`lastAssistantMessage`、`userPrompt`），文件上下文匹配器也涵盖 Grok Build 的 `read_file` 工具，其 `target_file` 会被当作文件路径读取。Grok Build 不会把 SessionStart 或 UserPromptSubmit 的 stdout 注入模型；捕获照常运行。关于那个宿主在会话启动时的记忆，参见 [Grok Build 集成](/grok-build)。
 
 ## 后续步骤
 

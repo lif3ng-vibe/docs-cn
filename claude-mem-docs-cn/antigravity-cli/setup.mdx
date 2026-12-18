@@ -5,23 +5,12 @@ description: "用 claude-mem 为 Antigravity CLI 添加持久记忆"
 
 # Antigravity CLI 设置
 
-> **让 Antigravity CLI 拥有跨会话的持久记忆。**
-
-Antigravity CLI（`agy`）是 Google 推出的 Gemini CLI 独立继任者——它复用 Gemini CLI 的 `~/.gemini/` 配置目录树，而且按 Google 的说法，"保留了 Gemini CLI 最关键的功能：Agent Skills、Hooks、Subagents 和 Extensions。" Claude-Mem 改变了跨会话时发生的事情：捕获观察记录、决策与模式，然后在每个新会话开始时注入相关上下文。
-
-<Info>
-**工作原理**：Claude-Mem 在 Antigravity CLI 的 `~/.gemini/config/hooks.json` 中安装生命周期 Hook，用于捕获工具使用、智能体响应与会话事件。本地 worker 服务会提取语义观察记录（observation），并在会话开始时通过 `GEMINI.md`、MCP 服务器和规则文件注入相关历史。
-</Info>
-
-<Note>
-Antigravity CLI 与 Antigravity **桌面 IDE**（`antigravity` 二进制文件）是两个不同的产品——二者共享同一个 `~/.gemini/antigravity` 命名空间，但 CLI 自身的二进制文件是 `agy`。检测逻辑会检查 `PATH` 中是否存在 `agy`（或本地是否已有 `~/.gemini/antigravity` 目录）。
-</Note>
+Claude-mem 会在 `~/.gemini/config/plugins/claude-mem/` 目录下安装一个原生 Antigravity 插件。它会在会话开始时加载项目历史，捕获实时的回合与工具调用，并通过 MCP 提供记忆检索。
 
 ## 先决条件
 
-- 已安装 [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli)（`agy`）——`curl -fsSL https://antigravity.google/cli/install.sh | bash`
+- [Antigravity CLI](https://antigravity.google/docs/plugins/)（`agy`），需支持原生插件
 - [Node.js](https://nodejs.org/) 18+
-- `~/.gemini` 目录必须存在（由 Antigravity CLI / Gemini CLI 首次运行时创建）
 
 ## 安装
 
@@ -31,14 +20,13 @@ Antigravity CLI 与 Antigravity **桌面 IDE**（`antigravity` 二进制文件�
 npx claude-mem install --ide antigravity
 ```
 
-安装器会：
+自动检测会在 `PATH` 中查找 `agy`，或检查 `~/.gemini/antigravity`、`~/.gemini/antigravity-cli`、`~/.gemini/antigravity-ide` 中任意一个目录是否存在。
 
-1. 自动检测 Antigravity CLI（检查 `PATH` 中是否有 `agy`，或是否已存在 `~/.gemini/antigravity` 目录）
-2. 将 Antigravity CLI 生命周期 Hook 安装到 `~/.gemini/config/hooks.json`
-3. 将上下文配置注入 `~/.gemini/GEMINI.md`
-4. 在 `~/.gemini/antigravity/mcp_config.json` **以及** `~/.gemini/config/mcp_config.json` 中注册 claude-mem 的 MCP 服务器
-5. 将规则/上下文占位内容写入 `~/.agents/rules/claude-mem-context.md`
-6. 启动 worker 服务
+插件包含 `plugin.json`、`hooks.json`、`mcp_config.json`、一个始终生效的 `rules/AGENTS.md`，以及 `skills/mem-search/SKILL.md`。Hook 在可用时会使用轻量的 `hook-service.cjs`；较旧的插件包则使用 `worker-service.cjs`。
+
+升级时，安装器会把独立的 claude-mem Hook 迁入插件，并保留已禁用的 Hook、分组与处理函数。自定义命令保持原位，即使它们位于 `claude-mem` Hook 内部也不例外。安装器会先暂存插件，直到对独立 Hook 的改动成功为止。它拒绝把自定义过的 `PostToolUse` matcher 扩大到所有工具。如果某个用户自管的命令会导致同一事件被捕获两次，安装器会在动手改动之前先指明冲突所在。
+
+安装器会迁移 `~/.gemini/config/mcp_config.json` 和 `~/.gemini/antigravity/mcp_config.json` 中由它生成的 MCP 条目。如果你在其中任一文件里自管着 `claude-mem` 服务器，插件会沿用该注册，不再添加第二个服务器。若目标目录已被其他插件占用，必须先将其移走才能安装。安装器会在插件内部的 `.claude-mem-mcp.json` 中保存一份由它生成的 MCP 命令与参数副本，以便在安装移动之后仍能识别出未改动的注册。对于 Node 可执行文件已丢失的旧版 marketplace 条目，安装器只替换与原始 marketplace 脚本精确对应的两字段条目。如果你自定义过该条目，请在重装前先更新其 Node 路径。
 
 ### 步骤 2：配置 AI 提供商
 
@@ -100,89 +88,30 @@ claude-mem 需要 AI 提供商才能从你的会话中提取观察记录。任�
 ### 步骤 3：验证安装
 
 ```bash
-# 检查 worker 是否在运行
 npx claude-mem status
-
-# 检查 Hook 是否已安装——查找 claude-mem 条目
-cat ~/.gemini/config/hooks.json | grep claude-mem
-
-# 在两个候选配置路径中任一处检查 MCP 注册
-cat ~/.gemini/antigravity/mcp_config.json | grep claude-mem
-cat ~/.gemini/config/mcp_config.json | grep claude-mem
+npx claude-mem antigravity-cli status
+agy plugin validate ~/.gemini/config/plugins/claude-mem --strict
 ```
 
-打开 worker 启动时打印的 URL，即可访问查看器 UI。
-
-### 步骤 4：开始使用 Antigravity CLI
-
-正常启动 Antigravity CLI 即可。claude-mem 会在后台默默工作：
-
-```bash
-agy
-```
-
-会话开始时，你会看到 claude-mem 注入的上下文，其中包含你最近的观察记录和项目历史。
+检查是否有五个已映射的事件以及 MCP 服务器。重启 Antigravity，并确认插件管理器中 `claude-mem` 已启用。在你的项目里开启一个会话，用 `/mem-search` 回忆此前的决策。该 skill 会检索索引、查看时间线，并取回选定的观察记录。需要长期保留的项目决策和经过验证的修复，可以用 `save_memory` 保存。不要把秘密和私密内容写进保存的笔记。
 
 ## 捕获哪些内容
 
-claude-mem 注册的是 Antigravity CLI（`agy` 1.2.1）真正会触发的五个生命周期 Hook：
-
 | Hook | 内部事件 | 用途 |
 |------|----------|------|
-| **PreInvocation** | `context` | 在智能体运行前注入记忆上下文（通过 `injectSteps`） |
-| **PreToolUse** | `observation` | 记录工具调用意图，并返回 `{"decision":"allow"}` 让调用继续 |
-| **PostToolUse** | `observation` | 在工具执行后捕获结果 |
-| **PostInvocation** | `observation` | 记录智能体的响应（取自 transcript 的 `PLANNER_RESPONSE` 节点） |
-| **Stop** | `summarize` | 在回合/会话结束时捕获会话摘要 |
+| **SessionStart** | `context` | 启动时一次性注入项目历史。 |
+| **PreInvocation** | `session-init` | 在第 0 次调用（invocation zero）时记录提示词。后续调用可以为前一个工具步骤补充记忆检索结果、文件历史与已保存的规则。 |
+| **PostToolUse** | `observation` | 在工具执行后捕获结果。 |
+| **PostInvocation** | `observation` | 当前的 planner 响应包含文本时将其捕获下来。 |
+| **Stop** | `summarize` | 汇总已完成的回合（`NO_TOOL_CALL`），并接受没有终止原因的旧版事件。 |
 
-<Note>
-这些都是 `agy` 1.2.1 中的真实事件名。更早的版本曾误把 Gemini CLI 的事件名（`SessionStart`、`BeforeAgent`、`AfterAgent`、`BeforeTool`、`AfterTool`）写入 `~/.gemini/settings.json`——这些名称在 `agy` 二进制文件里一个都不存在，所以 Hook 从未触发，观察记录也一条没记上（issue [#4057](https://github.com/thedotmack/claude-mem/issues/4057)）。
-</Note>
-
-## MCP 注册
-
-Antigravity CLI 原生支持 MCP，但在撰写本文时，它究竟读取哪个配置路径确实没有定论——磁盘上存在两个真实候选路径，也没有权威文档说明 `agy` 到底加载哪一个。claude-mem 会**同时写入两个路径**，既有安全兜底又保持幂等：
-
-- `~/.gemini/antigravity/mcp_config.json`
-- `~/.gemini/config/mcp_config.json`
-
-这样无论 Antigravity CLI 实际读取哪个路径，claude-mem 的检索工具（`search`、`smart_search`、`timeline` 等）都有机会正确注册。
-
-## 未来增强（本版本未实现）
-
-Antigravity CLI 提供了一套一等公民级的插件市场子命令系统：`agy plugin {list,import,install,uninstall,enable,disable,validate,link}`。尤其值得注意 `agy plugin import gemini|claude`——它暗示了原生的跨工具插件迁移能力，结构上与 Codex CLI 的 `.codex-plugin/plugin.json` 市场机制颇为相似。长期来看，这可能是打包注册 claude-mem 的 Hook + MCP + skills 的一种更干净、更符合惯例的做法，优于手工编辑 `hooks.json`。之所以本版本没有实现，是因为若不对真实清单运行 `agy plugin import`/`install`，就无法探明其清单（manifest）schema——而那样做会改动用户本地正在生效的插件状态。已作为候选后续事项记录在案。
+没有调用计数器的宿主环境会用对话 transcript 中最新的一条记录来识别新回合。在没有可用步骤计数器的情况下，要捕获智能体响应，必须在同一条用户条目上配对匹配 PreInvocation 与 PostInvocation 事件。一次性标记只存储哈希化后的位置键和时间戳。如果实时提示词缺失，第一次调用可以使用一条待处理的用户条目。续接（continuation）检索与 Stop 摘要会跳过含糊不清的回合；续接还会跳过针对私密回合以及带私密标签操作的检索。Claude-mem 把工具权限交由 Antigravity 处理，不注册任何 `PreToolUse` Hook。捕获是实时进行的。如果 worker 不可用，错过的事件会被跳过，transcript 仍保留在磁盘上。
 
 ## 故障排查
 
 ### Hook 未触发
 
-1. 确认 Hook 配置文件中存在 Hook：
-   ```bash
-   cat ~/.gemini/config/hooks.json
-   ```
-   每个顶层键都是一个 **Hook 名称**。claude-mem 写入的是单个
-   `"claude-mem"` 键，包住各事件键，其中 `PreToolUse`/`PostToolUse`
-   采用分组的 `{ "matcher", "hooks" }` 形态，而
-   `PreInvocation`/`PostInvocation`/`Stop` 采用扁平的处理函数数组：
-   ```json
-   {
-     "claude-mem": {
-       "PreInvocation": [ { "type": "command", "command": "...", "timeout": 30 } ],
-       "PreToolUse": [ { "matcher": "*", "hooks": [ { "type": "command", "command": "...", "timeout": 30 } ] } ],
-       "PostToolUse": [ { "matcher": "*", "hooks": [ { "type": "command", "command": "...", "timeout": 30 } ] } ],
-       "PostInvocation": [ { "type": "command", "command": "...", "timeout": 30 } ],
-       "Stop": [ { "type": "command", "command": "...", "timeout": 30 } ]
-     }
-   }
-   ```
-   `timeout` 的单位是**秒**（agy 默认为 30）。如果你看到事件名直接位于顶层、处理函数带有 `"name": "claude-mem"` 标签，或出现 `"timeout": 10000`，说明你装的是修复前版本——请按下方第 3 步重新运行安装器，它会自动迁移旧布局。
-
-2. 安装完成后重启 Antigravity CLI。
-
-3. 重新运行安装器：
-   ```bash
-   npx claude-mem install --ide antigravity
-   ```
+运行 `npx claude-mem antigravity-cli status`。如果 Hook 被禁用，请检查插件管理器，以及插件 `hooks.json` 中 `claude-mem` 下的 `enabled` 设置。空的处理函数分组不计入活跃 Hook。status 命令会列出同时在原生插件和独立 Hook 中处于活跃状态的事件。要迁移较旧的独立注册，请重新运行 `npx claude-mem install --ide antigravity` 并重启 Antigravity。
 
 ### worker 服务未运行
 
@@ -203,21 +132,13 @@ npx claude-mem restart
 2. 至少要有一个带观察记录的历史会话，上下文才会出现
 3. 检查 `~/.claude-mem/settings.json` 中是否已配置 AI 提供商
 
-### 输出中出现原始转义字符
-
-如果在会话上下文中看到 `[31m` 或 `[0m` 之类的字符，说明你的 claude-mem 版本可能需要更新——Antigravity CLI 适配器会自动剥离 ANSI 颜色码：
-
-```bash
-npx claude-mem install --ide antigravity
-```
-
 ## 卸载
 
 ```bash
-npx claude-mem uninstall
+npx claude-mem antigravity-cli uninstall
 ```
 
-这条命令会从 `~/.gemini/config/hooks.json` 中移除 claude-mem 的 Hook（以及 `~/.gemini/settings.json` 中的任何旧版条目），清理 `~/.gemini/GEMINI.md` 中的上下文段落，从两个 MCP 配置文件中删掉 claude-mem 的条目，并移除规则上下文段落——同时原样保留这些文件中的其他所有内容。
+卸载后请重启 Antigravity。卸载器会移除由它生成的插件文件、旧版 claude-mem Hook 与上下文段落，以及相匹配的 MCP 条目；用户自管的服务器、其他 Hook 和已编辑过的指导文件则原样保留。
 
 ## 后续步骤
 

@@ -73,10 +73,24 @@
         ]
       },
       {
+        "group": "Grok Build 集成",
+        "icon": "terminal",
+        "pages": [
+          "grok-build/index"
+        ]
+      },
+      {
         "group": "Antigravity CLI 集成",
         "icon": "terminal",
         "pages": [
           "antigravity-cli/setup"
+        ]
+      },
+      {
+        "group": "Gemini CLI 集成",
+        "icon": "terminal",
+        "pages": [
+          "gemini-cli/setup"
         ]
       },
       {
