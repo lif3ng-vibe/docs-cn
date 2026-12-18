@@ -161,10 +161,10 @@ Configuration | 配置 | 配置
 
 - usage/openrouter-provider#settings（正文译作 /usage/openrouter-provider#配置）
 - usage/openrouter-provider#extra-request-fields（正文译作 /usage/openrouter-provider#额外请求字段）
-- usage/openrouter-provider#observation-batching（中文目标页尚无对应标题，正文暂保留英文锚点）
-- usage/openai-compatible-provider#observation-batching（中文目标页尚无对应标题，正文暂保留英文锚点）
-- usage/quota-fallback#per-source-providers（中文目标页尚无对应标题，正文暂保留英文锚点）
-- usage/quota-fallback#claude-credential-fallback（中文目标页尚无对应标题，正文暂保留英文锚点）
+- usage/openrouter-provider#观察记录批处理（已回改为中文锚点，2026-12-18）
+- usage/openai-compatible-provider#观察记录批处理（已回改为中文锚点，2026-12-18）
+- usage/quota-fallback#按来源的提供商（已回改为中文锚点，2026-12-18）
+- usage/quota-fallback#claude-凭据回退（已回改为中文锚点，2026-12-18）
 - /file-read-gate#line-anchors（中文目标页尚无对应标题，正文暂保留英文锚点）
 - /progressive-disclosure#可选的原始工具证据检索（已回改为中文锚点，2026-12-18）
 - troubleshooting#windows-smart-app-control-blocks-the-launcher（正文已译作 /troubleshooting#windows-smart-app-control-拦截启动器）

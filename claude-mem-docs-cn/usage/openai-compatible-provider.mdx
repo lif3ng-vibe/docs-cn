@@ -1,6 +1,6 @@
 ---
 title: "OpenAI 兼容提供商（NVIDIA NIM 与其他）"
-description: "在 NVIDIA NIM、DeepSeek、Groq、Together、Ollama、LM Studio 或任意 OpenAI 兼容端点上运行观察记录提取"
+description: "在 NVIDIA NIM、DeepSeek、Groq、Together、Ollama、LM Studio、Rapid-MLX 或任意 OpenAI 兼容端点上运行观察记录提取"
 ---
 
 # OpenAI 兼容提供商
@@ -19,7 +19,13 @@ Claude-mem 可以对任何讲 OpenAI `/chat/completions` 形状协议的端点�
 - **`usage: { include: true }`**：仅当 URL 含有 `openrouter.ai` 时才会发送。
 - **cmem.ai 网关的密钥绑定规则**：决定何时让已持久化的 base URL 与已持久化的密钥绑定。这些规则是为了确保由账户下发的网关凭据绝不会被发送到别处——这对你自己配置的端点而言并不适用，但你仍要与它们共用同一组三键配置。
 
-这个提供商（provider）有一套自己的配置键，并且刻意只发送最精简的请求体：`model`、`messages`、`temperature`、`max_tokens`，除此之外一概不发。严格的服务器（vLLM 尤其如此）会拒绝未知字段。`max_tokens` 取自 `CLAUDE_MEM_OBSERVER_MAX_OUTPUT_TOKENS`（默认 4096）；只接受 `max_completion_tokens` 的模型会改用该字段重发一次请求。
+这个提供商（provider）有一套自己的配置键。默认情况下请求体包含 `model`、`messages`、`temperature`、`max_tokens`，外加 `reasoning: { enabled: false }`，这样推理型模型就无法把输出额度花在思考上、最后返回一条空的观察记录。把 `CLAUDE_MEM_OPENAI_COMPAT_REASONING` 设为 `on`，即可把观察器的推理交给端点自己决定。若想在观察器与 API agent 调用上请求特定的推理力度（reasoning effort），请设置 `CLAUDE_MEM_OPENAI_COMPAT_REASONING_EFFORT`，例如设为 `high` 就会发送 `{"reasoning_effort":"high"}`。取值应以模型支持为准。OpenCode Go 的 `beam-free` 列出了 `low` 到 `max`，收到 `none` 时也能继续推理。把 reasoning 字段当未知字段拒绝的严格服务器，会收到一次不带该字段的重发请求。`max_tokens` 取自 `CLAUDE_MEM_OBSERVER_MAX_OUTPUT_TOKENS`（默认 4096）；只接受 `max_completion_tokens` 的模型会改用该字段重发一次请求。
+
+推理内容也计入 `max_tokens`，因此设定的力度会在该上限之上额外预留空间：`low` 预留 1,024 token，`medium` 预留 4,096，`high`、`xhigh` 与 `max` 预留 16,384。当 prompt、答案与推理三者合计放不进模型的上下文窗口时，这份空间会收缩。claude-mem 无法向这些端点询问窗口大小，只能按 131,072 token 假设，所以若模型的窗口更小（例如本地服务器上的模型），请设置 `CLAUDE_MEM_OBSERVER_CONTEXT_WINDOW`。
+
+短改写（压缩超长字段，以及纯文本小结）无论你设了什么力度或开关，都会请求不带推理。拒绝这一点的模型会收到一次不带 reasoning 字段的重发请求。MiniMax 自家端点上的 `MiniMax-M4` 总会思考，所以改为向它请求 `low`。
+
+摘要回合会把已设定的力度封顶在 `low`：在一连串观察记录之后，被要求更高力度的模型会继续沿用本次会话的观察记录模式，而不是切换到强制的 `<summary>` 标记，于是回复会作为观察记录存储，会话拿不到摘要。`none` 与 `low` 原样通过。
 
 claude-mem observer 的密钥（`cm_pro_…`）绝不会发往这些端点。请使用端点自己签发的密钥。
 
@@ -31,6 +37,8 @@ claude-mem observer 的密钥（`cm_pro_…`）绝不会发往这些端点。请
 </Step>
 
 <Step title="把 claude-mem 指向它">
+在 `~/.claude-mem/settings.json` 中设置端点预设与密钥：
+
 ```json
 {
   "CLAUDE_MEM_PROVIDER": "openai-compatible",
@@ -70,10 +78,32 @@ npx claude-mem restart
 | `nvidia-nim` | `https://integrate.api.nvidia.com/v1` | 是 |
 | `orcarouter` | `https://api.orcarouter.ai/v1` | 是 |
 | `api-route` | `https://global.api-route.com/v1` | 是 |
+| `modelgo` | `https://api.modelgo.ai/v1` | 是 |
 | `opper` | `https://api.opper.ai/v3/compat` | 是 |
+| `atlascloud` | `https://api.atlascloud.ai/v1` | 是 |
+| `popnow` | `https://api.popnow.ai/v1` | 是 |
+| `runcrate` | `https://api.runcrate.ai/v1` | 是 |
+| `cheapaimodel` | `https://api.cheapaimodel.ai/v1` | 是 |
+| `obscurify-ai` | `https://obscurify.ai/v1` | 是 |
+| `standardcompute` | `https://api.stdcmpt.com/v1` | 是 |
+| `uberllm` | `https://api.uberllm.dev/v1` | 是 |
+| `hopbase` | `https://api.hop-base.com/v1` | 是 |
+| `trustedrouter` | `https://api.trustedrouter.com/v1` | 是 |
+| `atmorouter` | `https://atmorouter.dev/v1` | 是 |
+| `worldrouter` | `https://inference-api.worldrouter.ai/v1` | 是 |
+| `aigrow` | `https://aigrow.gg/v1` | 是 |
+| `straitly` | `https://api.straitly.ai/v1` | 是 |
+| `teamorouter` | `https://api.teamorouter.com/v1` | 是 |
+| `llmtr` | `https://llmtr.com/v1` | 是 |
+| `synap` | `https://synap402.com/v1` | 是 |
+| `nodecode` | `https://api.nodecode.ai/v1` | 是 |
+| `ruapi` | `https://www.ruapi.ai/v1` | 是 |
+| `inference` | `https://api.inference.net/v1` | 是 |
+| `atlara` | `https://api.atlara.ai/v1` | 是 |
+| `cheaper-inference` | `https://api.cheaperinference.com/v1` | 是 |
 | `deepseek` | `https://api.deepseek.com/v1` | 是 |
-| `opencode-go` | `https://opencode.ai/zen/go/v1` | 是 |
-| `opencode-zen` | `https://opencode.ai/zen/v1` | 是 |
+| `opencode-go` | `https://opencode.ai/inference/go/openai/v1` | 是 |
+| `opencode-zen` | `https://opencode.ai/inference/openai/v1` | 是 |
 | `groq` | `https://api.groq.com/openai/v1` | 是 |
 | `together` | `https://api.together.xyz/v1` | 是 |
 | `minimax` | `https://api.minimax.io/v1` | 是 |
@@ -81,6 +111,7 @@ npx claude-mem restart
 | `iflytek` | `https://maas-api.cn-huabei-1.xf-yun.com/v2` | 是 |
 | `ollama` | `http://localhost:11434/v1` | 否 |
 | `lmstudio` | `http://localhost:1234/v1` | 否 |
+| `rapidmlx` | `http://localhost:8000/v1` | 否 |
 | `vllm` | `http://localhost:8000/v1` | 否 |
 | `custom` | ——自己设置 | 否 |
 
@@ -88,9 +119,29 @@ npx claude-mem restart
 本地预设需要指定模型 id——claude-mem 猜不到你加载了哪个模型。把 `CLAUDE_MEM_OPENAI_COMPAT_MODEL` 设为 `ollama list`（或你的服务器）报告的模型名，否则该提供商会自报未配置，分发便会回退到 Claude。
 </Note>
 
+## Rapid-MLX
+
+[Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) 在 Apple Silicon 上本地运行。启动服务器：
+
+```bash
+rapid-mlx serve qwen3.5-4b-4bit --port 8000
+```
+
+从 `http://localhost:8000/v1/models` 获取已加载模型的 id，并设置到 `~/.claude-mem/settings.json`：
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "rapidmlx",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "mlx-community/Qwen3.5-4B-MLX-4bit"
+}
+```
+
+默认不需要 API key。该预设使用 `http://localhost:8000/v1`，与 vLLM 的默认端口相同。改动设置后需重启 worker。
+
 ## OpenCode Go 与 Zen
 
-[OpenCode](https://opencode.ai) 的 Go 订阅或 Zen 密钥在此适用。`opencode-go` 默认模型为 `kimi-k3`；`opencode-zen` 没有默认模型，所以需要一并设置模型。可以从 `https://opencode.ai/zen/go/v1/models` 或 `https://opencode.ai/zen/v1/models` 里挑 id。只有通过 `/chat/completions` 服务的模型才适用。
+[OpenCode](https://opencode.ai) 的 Go 订阅或 Zen 密钥在此适用。`opencode-go` 默认模型为 `kimi-k3`；`opencode-zen` 没有默认模型，所以需要一并设置模型。可以从 `https://opencode.ai/inference/go/openai/v1/models` 或 `https://opencode.ai/inference/openai/v1/models` 里挑 id。只有通过 `/chat/completions` 服务的模型才适用。
 
 ```json
 {
@@ -101,35 +152,147 @@ npx claude-mem restart
 }
 ```
 
+<Note>
+**托管服务（hosted server）模式**：在托管的生成 worker 上，设置 `CLAUDE_MEM_SERVER_PROVIDER=openai-compatible`，并通过环境变量配置该提供商（`CLAUDE_MEM_OPENAI_COMPAT_PRESET`、`CLAUDE_MEM_OPENAI_COMPAT_BASE_URL`、`CLAUDE_MEM_OPENAI_COMPAT_MODEL` 或 `CLAUDE_MEM_SERVER_MODEL`、`OPENAI_COMPAT_API_KEY` / `CLAUDE_MEM_OPENAI_COMPAT_API_KEY`（当某个配置档案（profile）使用 `keyIndexes` 时为 `OPENAI_COMPAT_API_KEYS` / `CLAUDE_MEM_OPENAI_COMPAT_API_KEYS`）、`CLAUDE_MEM_OPENAI_COMPAT_REASONING`、`CLAUDE_MEM_OPENAI_COMPAT_REASONING_EFFORT`、配合 `CLAUDE_MEM_OPENAI_COMPAT_PRIMARY_PROFILE` 使用的 `CLAUDE_MEM_OPENAI_COMPAT_PROFILES`，以及 `CLAUDE_MEM_OPENAI_COMPAT_EXTRA_BODY`）。配置了主配置档案时，`OPENAI_COMPAT_API_KEYS` / `CLAUDE_MEM_OPENAI_COMPAT_API_KEYS` 就是该配置档案的 `keyIndexes` 在单把密钥之后继续清点的密钥池；没有配置档案时，托管 worker 只发送那单把密钥。托管 worker 从不读取 `settings.json`。
+</Note>
+
 ## 设置项
 
 | 设置项 | 默认值 | 说明 |
 |--------|--------|------|
 | `CLAUDE_MEM_PROVIDER` | `claude` | 设为 `openai-compatible` 即选择本提供商 |
-| `CLAUDE_MEM_OPENAI_COMPAT_PRESET` | `''`（即 `custom`） | 上表中的具名端点预设 |
-| `CLAUDE_MEM_OPENAI_COMPAT_BASE_URL` | 取预设值 | OpenAI 兼容 base URL；末尾若缺 `/chat/completions` 会自动补上 |
-| `CLAUDE_MEM_OPENAI_COMPAT_MODEL` | 取预设值 | 模型 id，原样透传 |
+| `CLAUDE_MEM_OPENAI_COMPAT_PRESET` | `''`（即 `custom`） | 上表中的具名端点预设。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_BASE_URL` | 取预设值 | OpenAI 兼容 base URL；末尾若缺 `/chat/completions` 会自动补上。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_MODEL` | 取预设值 | 显式模型 id；优先于宿主配置的模型 |
+| `CLAUDE_MEM_OPENAI_COMPAT_DEFAULT_MODEL` | 空 | 覆盖整条隐式默认链（上次服务的模型，然后是预设默认值）。留空保持现有链不变；`none` 把两者都移除；其他任何 id 则替换两者并原样传递。显式 `CLAUDE_MEM_OPENAI_COMPAT_MODEL` 仍然优先。设置文件、环境变量或查看器 |
+| `CLAUDE_MEM_OPENAI_COMPAT_MODEL_FROM_SESSION` | `false` | 可选开启：使用宿主会话中选定的模型。只有设为 `'true'` 时会话模型才优先；否则仍按 `CLAUDE_MEM_OPENAI_COMPAT_MODEL` 再到预设默认值，与从前完全一致。该开关在 worker 侧生效，不改变插件是否传输会话的模型 id。id 原样发送、不带宿主的提供商，发给所配置的端点——或者，当会话的提供商在 `CLAUDE_MEM_OPENAI_COMPAT_SESSION_ENDPOINTS` 中有条目时，发给该条目的端点，并经其 `modelMap` 转换；该端点必须能服务宿主会话所用的模型。当端点对某个 id 返回 404（带或不带模型标记），或返回 400、401、403、410、422 且正文以文本或结构化 code/type 指名某个模型、又不含凭据或计费类抱怨（410 可能以 deprecated、retired、decommissioned、sunset 或 no longer served 的名义指名它）时，观察器记录一次警告，停用该 id 并回到所配置的模型。在映射端点上，若 map 指名了回退 id，回退也经同一 `modelMap` 转换；map 未指名的 id 原样发送，因此该端点必须能服务它。端点恢复服务该 id 后重启一次 worker。 |
+| `CLAUDE_MEM_OPENAI_COMPAT_SESSION_ENDPOINTS` | 空 | JSON 字符串，内容是 provider→endpoint 映射，按宿主提供商 id 为键，指名由哪个端点服务该提供商的会话：`{"<providerID>":{"baseUrl":"https://…/v1","modelMap":{"<host-id>":"<endpoint-id>"},"keyIndexes":[1]}}`。直接写在 `settings.json` 里的对象会被忽略并给出警告；值必须是这段 JSON 文本。只在 `CLAUDE_MEM_OPENAI_COMPAT_MODEL_FROM_SESSION='true'` 且 prompt 同时携带模型与提供商时读取；缺提供商则沿用所配置的端点并原样发送 id。`keyIndexes` 列出所配置密钥池（先是 `CLAUDE_MEM_OPENAI_COMPAT_API_KEY`，再是 `CLAUDE_MEM_OPENAI_COMPAT_API_KEYS`）中的 0 起始位置，映射端点只会收到这些位置的密钥；其他密钥不会发往那里。没有 `keyIndexes` 的条目只在池中至多一把密钥时使用，格式错误的列表会使该条目被忽略。映射的 cmem 网关只接受一把 `cm_pro_` 密钥（或没有），而 `cm_pro_` 密钥绝不会发给其他宿主。来自映射端点、且轮换其列出的密钥也解决不了的凭据、配额或限流拒绝，会丢弃该批次，但不冷却密钥、也不暂停所配置端点上的会话，且该提供商的会话在 worker 重启前继续使用所配置的端点。`requiresApiKey` 会根据映射 URL 重新求值。上限为 32 个提供商、每个提供商 64 条 `modelMap` 条目；超出部分忽略并给出一次警告。映射端点上的模型拒绝（带或不带模型标记的 404，或正文以文本或结构化 code/type 指名某个模型、又不含凭据或计费类抱怨的 400、401、403、410、422；410 可能以 deprecated、retired、decommissioned、sunset 或 no longer served 的名义指名它）会把该 id 搁置，并在同一端点上回退到所配置的模型，若 map 指名了该回退 id 则经同一 `modelMap` 转换；map 未指名的 id 原样发送，且必须被该端点服务。所配置的默认端点必须保持已配置且可用；map 是端点覆盖，不是提供商可用性的来源。仅设置文件或环境变量。 |
+| `CLAUDE_MEM_OPENAI_COMPAT_PROFILES` | 空 | JSON 字符串，把操作者定义的配置档案名映射到 `{ "preset"?, "baseUrl"?, "model"?, "keyIndexes"?, "extraBody"? }`。配置档案不携带凭据：`apiKey`、`api_key`、`token` 或任何其他未知字段都会被丢弃，并给出只点名配置档案的警告。名称至多 64 个字符，不得含空白或控制字符；注册表至多容纳 32 个配置档案。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_PRIMARY_PROFILE` | 空 | 作为 `openai-compatible` 主端点的具名配置档案。优先于扁平的 `CLAUDE_MEM_OPENAI_COMPAT_PRESET`、`CLAUDE_MEM_OPENAI_COMPAT_BASE_URL` 与 `CLAUDE_MEM_OPENAI_COMPAT_MODEL`；名字未知则警告一次并回退到它们。没有 `keyIndexes` 的配置档案只在密钥池至多一把密钥时接收该池。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_PROFILE` | 空 | 用于预工作故障转移的具名配置档案：在主配置档案开工前就拒绝时启用。只有指名 `keyIndexes` 时它才接收密钥：回退配置档案绝不继承主密钥，因此需要密钥却不指名任何密钥的回退配置档案会禁用故障转移。当它解析到主配置档案本身、或解析到相同的归一化端点与密钥绑定时，自故障转移会被拒绝。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_MODEL_FROM_HOST` | `false` | 设为 `'true'` 即选用宿主 OpenCode 中配置的模型。读取的是宿主配置文件里的字面 `model` 键，不是 V2 中由 CLI 旗标或 `ctx.model.default()` 设置的生效默认值；每会话的模型选择由另一项可选项处理。显式 `CLAUDE_MEM_OPENAI_COMPAT_MODEL` 与 `CLAUDE_MEM_TIER_SUMMARY_MODEL` 保持优先。宿主 id 在请求前转换：在 `opencode.json(c)` 的 `provider.<id>.models` 下声明的模型发送其端点 id；未声明的内置模型键仅当该宿主提供商的 base URL 指向本观察器端点时才原样发送，否则略去该 id 并给出一次警告。生效模型依次为：显式 `CLAUDE_MEM_OPENAI_COMPAT_MODEL`、转换后的宿主 id、宿主模型可选项生效期间本端点最近一次应答的 id、预设默认值。被拒绝的 id 在每一步都会跳过；一个都不剩时不发请求。开启档位路由时，摘要档使用宿主的 title/small 模型，除非设置了 `CLAUDE_MEM_TIER_SUMMARY_MODEL` 或端点拒绝过该 id。转换后的 id 属于宿主提供商，因此该提供商必须与本观察器端点是同一服务：当会话可选项开启、会话携带模型、且其提供商在 `CLAUDE_MEM_OPENAI_COMPAT_SESSION_ENDPOINTS` 中有映射时，正是那个映射端点必须服务它，拒绝动作也会指名该 map 条目。在这样的映射端点上，宿主的 title/small id 与显式 `CLAUDE_MEM_TIER_SUMMARY_MODEL` 在 map 指名时经该条目的 `modelMap` 转换。宿主选定的 id 上出现 404（带或不带模型标记），或正文以文本或结构化 code/type 指名某个模型、又不含凭据或计费类抱怨的 400、401、403、410、422（410 可能以 deprecated、retired、decommissioned、sunset 或 no longer served 的名义指名它），含义是 `host_model_not_served`，而不是凭据有问题；认证状态下出现的凭据抱怨仍会轮换密钥。在映射端点上，若 map 指名了回退 id，回退也经同一 `modelMap` 转换；map 未指名的 id 原样发送，因此该端点必须能服务它。观察器记录一次警告，丢弃待推理输入而不进入漫长的凭据冷却，仅搁置该 id，并回到所配置的模型；主 id 与摘要 id 相互独立，拒绝其一不会取消另一个。端点恢复服务该 id 后重启一次 worker。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_OBSERVATION_BATCH_SIZE` | `1` | 每个观察器请求合并的排队工具事件数（1–32）；可降低请求速率滞后，而不延长 5 分钟的 RAM 缓冲 TTL；见[观察记录批处理](#观察记录批处理) |
+| `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_MODELS` | 空 | 可选开启的同端点回退模型列表（逗号或换行分隔，至多 8 个），用于未付费的预工作拒绝（`429`、model-not-served）。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_PRESET` | 空 | 可选开启的次级端点预设，用于预工作故障转移。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_BASE_URL` | 空 | 可选开启的次级端点 base URL，用于预工作故障转移。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_MODEL` | 空 | 次级端点的可选模型 id。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_API_KEY` | 空 | 次级端点密钥（绝不继承主密钥或环境变量密钥；`cm_pro_` 密钥在非网关主机上被扣留；在 GET 中掩码）。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_API_KEYS` | 空 | 可选的次级端点密钥池（在 GET 中掩码）。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_REASONING` | `''`（即关闭） | `off` 会按预设自带的线上格式（wire format）请求观察器关闭推理；`on` 则把推理交给端点自行决定 |
+| `CLAUDE_MEM_OPENAI_COMPAT_REASONING_EFFORT` | 空 | 可选 `none`、`low`、`medium`、`high`、`xhigh` 或 `max`。显式取值会覆盖观察器开关与 API agent 的预设默认值。留空则两者保持既有行为。摘要回合会把已设定的力度封顶在 `low` |
+| `CLAUDE_MEM_OPENAI_COMPAT_EXTRA_BODY` | 空 | 可选：合并进 `/chat/completions` 请求的 JSON 对象，例如 vLLM 上的 Qwen 模型用 `{"chat_template_kwargs":{"enable_thinking":false}}`。不能设置受保护键（`model`、`models`、`messages`、`stream`、`stream_options`、`max_tokens`、`max_completion_tokens`），且绝不发送给 `cmem.ai`。仅设置文件或环境变量 |
 | `CLAUDE_MEM_OPENAI_COMPAT_API_KEY` | `''` | API key。也会从 `~/.claude-mem/.env` 中的 `OPENAI_COMPAT_API_KEY` 读取 |
 | `CLAUDE_MEM_OPENAI_COMPAT_API_KEYS` | `''` | 用于多密钥轮换的额外密钥——参见[多密钥轮换](/usage/multi-key-rotation) |
 
 未知预设 id 会降级为 `custom` 而不是报错，因为设置是在状态轮询期间读取的，一次手误不应该让一次轮询崩溃。
 
-查看器的 **Settings → Advanced** 面板可编辑提供商、预设、base URL 与模型。API key 只能设置在 `~/.claude-mem/settings.json` 或 `~/.claude-mem/.env` 中，绝不通过查看器设置。
+查看器的 **Settings → Advanced** 面板可编辑提供商与模型，并以只读方式显示端点预设与 base URL。预设与 base URL 请设置在 `~/.claude-mem/settings.json` 或同名环境变量中。它们决定请求与已存 API key 发往何处，因此设置项 HTTP API 无权更改它们；查看器保存其他无关设置时会原样保留这些值。API key 只能设置在 `~/.claude-mem/settings.json` 或 `~/.claude-mem/.env` 中。
+
+## 按会话的提供商端点
+
+`CLAUDE_MEM_OPENAI_COMPAT_SESSION_ENDPOINTS` 把一个宿主提供商 id 映射到应当服务该提供商会话的 OpenAI 兼容端点。这样一个 worker 就能观察来自多个提供商的会话，各自走各自的端点：
+
+```json
+{
+  "<providerID>": {
+    "baseUrl": "https://…/v1",
+    "modelMap": {
+      "<host-id>": "<endpoint-id>"
+    },
+    "keyIndexes": [1]
+  }
+}
+```
+
+在 `~/.claude-mem/settings.json` 里，把这份映射连同会话可选项一起存成 JSON 字符串：
+
+```json
+{
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL_FROM_SESSION": "true",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEYS": "<the key my-gateway issued>",
+  "CLAUDE_MEM_OPENAI_COMPAT_SESSION_ENDPOINTS": "{\"opencode-go\":{\"baseUrl\":\"https://my-gateway.example.com/v1\",\"modelMap\":{\"kimi-k3\":\"moonshotai/kimi-k3\"},\"keyIndexes\":[1]}}"
+}
+```
+
+或者把同名环境变量直接设为 JSON 本身，省去 `settings.json` 字符串所需的外层转义：
+
+```bash
+export CLAUDE_MEM_OPENAI_COMPAT_SESSION_ENDPOINTS='{"opencode-go":{"baseUrl":"https://my-gateway.example.com/v1","modelMap":{"kimi-k3":"moonshotai/kimi-k3"},"keyIndexes":[1]}}'
+```
+
+这份映射只在 `CLAUDE_MEM_OPENAI_COMPAT_MODEL_FROM_SESSION` 为 `'true'` 且 prompt 同时携带模型与提供商时读取。缺提供商则沿用所配置的端点并原样发送 id。条目存在时，`baseUrl` 只对该会话替换所配置的端点，`modelMap` 则把宿主模型 id、摘要档使用的宿主 title/small 模型、显式 `CLAUDE_MEM_TIER_SUMMARY_MODEL`，以及宿主 id 被搁置时所配置的回退，转换为该端点所服务的 id；map 未指名的 id 原样发送。该端点已经拒绝过的转换会像其他被拒 id 一样被跳过，因此改为原样发送所配置的 id。`requiresApiKey` 会根据映射 URL 重新求值，因此映射的托管端点仍需要密钥，映射的本地端点则不需要。映射至多接受 32 个提供商、每个提供商至多 64 条 `modelMap` 条目；多余条目忽略并给出一次警告。`modelMap` 的键或值若为空白、含空白字符或控制字符、或超过 200 个字符，会被丢弃并报告一次；该条目其余的键值对仍然生效。
+
+映射会话的模型优先级为：会话的模型（可选项开启时），然后是 `CLAUDE_MEM_OPENAI_COMPAT_MODEL`，然后是宿主配置的模型（宿主可选项开启时），最后是隐式默认链（`CLAUDE_MEM_OPENAI_COMPAT_DEFAULT_MODEL`，然后是宿主模型可选项生效期间该端点最近一次应答的 id，然后是预设默认值）。映射只改变端点与模型转换；其余每个请求设置都保持原样。
+
+条目也可以指名一个具名配置档案来代替 `baseUrl`：`{"opencode-go":{"profile":"go-profile","modelMap":{"kimi-k3":"moonshotai/kimi-k3"}}}`。该配置档案提供目的地及其密钥选择；配置档案的 `model` 与 `extraBody` 不作用于按会话路由的请求——这类请求仍使用所配置的模型与 `CLAUDE_MEM_OPENAI_COMPAT_EXTRA_BODY`。条目上写的 `baseUrl`、`modelMap` 与 `keyIndexes` 在存在时仍然优先。用不同主机覆盖 `baseUrl` 的条目必须指名自己的 `keyIndexes`；没有的话会被拒绝，而不是把配置档案的密钥带去另一台主机。注册表未定义的配置档案会使该条目失效，并给出一次警告。
+
+这份映射不携带凭据：`apiKey` 或任何其他未知字段都会被丢弃并给出警告。取而代之，`keyIndexes` 以 0 起始位置指明映射端点可以接收所配置密钥池中的哪些密钥（`CLAUDE_MEM_OPENAI_COMPAT_API_KEY` 是位置 0，然后是 `CLAUDE_MEM_OPENAI_COMPAT_API_KEYS` 中的每一把）。在上面的例子里，位置 0 是默认端点的密钥，位置 1 是 my-gateway 的，因此 my-gateway 只会收到自己的密钥。没有 `keyIndexes` 的条目只在密钥池至多一把密钥时使用；更多时它会被忽略并给出一次警告，从而一家厂商的密钥绝不会被轮换到另一家厂商的端点上。格式错误的 `keyIndexes` 会使该条目被忽略。映射的 cmem 网关只接受一把 `cm_pro_` 密钥（或没有），而 `cm_pro_` 密钥绝不会发往其他宿主。映射的 `http://` URL 会以明文发送该密钥池，与 `CLAUDE_MEM_OPENAI_COMPAT_BASE_URL` 完全一样；只把它用于回环、私网或其他可信端点。
+
+每个映射端点维护自己的密钥冷却，因此被它拒绝的密钥在所配置端点上仍然可用。当映射端点以认证、配额或限流拒绝应答，且轮换其列出的密钥也解决不了时，该批次会被丢弃（绝不重发），所配置端点上的会话不受任何暂停，且该提供商的会话在 worker 重启前继续使用所配置的端点。
+
+映射端点上的模型拒绝（带或不带模型标记的 404，或正文以文本或结构化 code/type 指名某个模型、又不含凭据或计费类抱怨的 400、401、403、410、422；410 可能以 deprecated、retired、decommissioned、sunset 或 no longer served 的名义指名它）会把该 id 搁置并给出一次警告，并在同一端点上回退到所配置的模型。若 map 指名了该回退 id，回退也经同一 `modelMap` 转换；map 未指名的 id 原样发送，且必须被该端点服务。端点恢复服务该 id 后重启一次 worker。
+
+默认端点必须保持已配置且可用；映射只改变被映射会话的端点与模型转换，不会改变提供商的可用性，也不会让原本未配置的提供商变得可用。
+
+## 具名端点配置档案
+
+`CLAUDE_MEM_OPENAI_COMPAT_PROFILES` 把每个 OpenAI 兼容端点一次性定义成具名配置档案，然后由 `CLAUDE_MEM_OPENAI_COMPAT_PRIMARY_PROFILE` 与 `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_PROFILE` 按名字挑选主用与故障转移角色。两种角色都留在本提供商之内：OpenRouter 提供商及其设置不受影响。
+
+```json
+{
+  "CLAUDE_MEM_OPENAI_COMPAT_PROFILES": "{\"omniroute\":{\"baseUrl\":\"http://127.0.0.1:20128/v1\",\"model\":\"deepseek-chat\",\"keyIndexes\":[0]},\"opencode-go\":{\"preset\":\"opencode-go\",\"model\":\"kimi-k3\",\"keyIndexes\":[1]}}",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRIMARY_PROFILE": "omniroute",
+  "CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_PROFILE": "opencode-go",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<omniroute key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEYS": "<opencode-go key>"
+}
+```
+
+每个配置档案都必须通过 `baseUrl` 或带默认 URL 的预设指名目的地。`model` 是该配置档案的显式模型；缺省时使用预设默认值。`keyIndexes` 指明所配置密钥池中的 0 起始位置（`CLAUDE_MEM_OPENAI_COMPAT_API_KEY` 是位置 0，然后是 `CLAUDE_MEM_OPENAI_COMPAT_API_KEYS` 中的每一把）；该配置档案只会收到这些密钥。`extraBody` 按与 `CLAUDE_MEM_OPENAI_COMPAT_EXTRA_BODY` 相同的规则合并进它的请求；它会被原样转发，所以不要把凭据放进去。
+
+配置档案里不该放任何凭据。含 `apiKey`、`api_key`、`token` 或其他未知字段的配置档案，会保留其有效的目的地设置、丢弃该字段，并记录一条只点名配置档案、绝不点名字段值的警告。
+
+设置了 `CLAUDE_MEM_OPENAI_COMPAT_PRIMARY_PROFILE` 时，它的端点、模型、额外请求体与密钥选择会取代扁平设置。它为空或指名未知配置档案时，扁平设置继续生效；未知名字会记录一次警告。没有 `keyIndexes` 的主配置档案只在密钥池至多一把密钥时使用；更多时它宁可不发密钥，也不会把另一家厂商的密钥轮换到自己身上。doctor 会报告当前生效的配置档案名。
+
+回退配置档案只用于现有故障转移判定为可安全在别处重试的预工作拒绝，例如 429 或配额耗尽。它必须指名 `keyIndexes` 才能拿到密钥：与主配置档案不同，没有 `keyIndexes` 的回退配置档案绝不会拿走密钥池里仅剩的那把，因为那把密钥属于主厂商。若其端点需要密钥，回退保持关闭。指名主配置档案、或解析到相同归一化端点与密钥绑定的回退，会被拒绝并给出一次警告。未知的回退配置档案会禁用故障转移，但已选提供商继续运行。每个请求都保留自己的密钥绑定与冷却。
+
+配置档案仅可通过设置文件或环境变量使用。设置项 HTTP API 与其他端点选择器一样忽略这三项配置档案设置，且无需鉴权的设置 GET 会掩码其原始值。
+
+## 观察记录批处理
+
+如果工具事件到达的速度超过本地观察器的处理速度，可在 `~/.claude-mem/settings.json` 中选择开启批处理：
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_OBSERVATION_BATCH_SIZE": "4"
+}
+```
+
+保留你现有的端点与模型设置。同名环境变量会覆盖文件。默认值为 `1`；超出整数范围 1–32 的取值会使用该默认值。Claude 与 Codex 保留各自的批处理设置，Gemini 保持每请求一个事件，OpenRouter 则有自己的 `CLAUDE_MEM_OPENROUTER_OBSERVATION_BATCH_SIZE`。
+
+观察器最多取会话队列中已在等待的这么多事件，而不会停下来等凑满一批。不同的 prompt 序号、agent ID/类型、工作目录，或一条摘要请求，都会结束本批。追加进来的事件必须能装进模型每字段字符上限的两倍以内（至多 32,000 字符，上下文窗口小时更低）。需要压缩的大事件会等自己的轮次，携带图片的事件同样等自己的轮次。第一个事件仍走常规的字段压缩路径；批处理预算不会进一步截断它，也不会约束整个会话历史。
+
+例如，同一上下文里排队的 8 个小事件，在批大小为 4 时可以用 2 个请求完成，而不是 8 个。调大批大小能降低每工具请求速率与限流滞后，但不会延长 5 分钟的内存缓冲 TTL。模型可能把相关发现合并，因此批处理不保证摘要完全一致。与 Claude/Codex 批处理一样，返回的观察记录共享本批的文件证据与归属（attribution）。现有的无效输出策略作用于整批：重试一次，回复仍无效则整批丢弃。传输/配额失败与取消不会把认领的事件确认为已处理。
 
 ## MiniMax
 
-`minimax` 是 MiniMax 的全球端点，`minimax-cn` 是中国大陆端点；请使用与账户所在位置匹配的预设。两者的默认模型均为 `MiniMax-M3`。MiniMax 托管的任何模型 id 都会原样透传：
+`minimax` 是 MiniMax 的全球端点，`minimax-cn` 是中国大陆端点；请使用与账户所在位置匹配的预设。两者的默认模型均为 `MiniMax-M3`。MiniMax 托管的任何模型 id 都会原样透传，包括 `MiniMax-M2.7` 这类旧 id。
+
+把 `CLAUDE_MEM_OPENAI_COMPAT_MODEL` 设为 `MiniMax-M4` 即可在任一官方端点上使用 M4。M4 总会思考。推理关闭或所配置力度为 `none` 时，观察器使用其最低力度（`low`）。可显式设置 `low`、`medium`、`high`、`xhigh` 或 `max` 力度来选择深度。推理开启且未显式设置力度时，MiniMax 使用其默认值（`max`）。
+
+若要改用 M3.1 Flash，请显式设置其模型 id。观察器默认发送 `reasoning: { enabled: false }`，这样 Flash 就不会在每条观察记录上都以 `max` 力度运行其自适应思考。把 `CLAUDE_MEM_OPENAI_COMPAT_REASONING` 设为 `on` 即可把思考交给 MiniMax。Flash 可能还需要 MiniMax Token Plan 套餐而非按量付费。参见 [MiniMax OpenAI API 参考](https://platform.minimax.io/docs/api-reference/text-openai-api)。
 
 ```json
 {
   "CLAUDE_MEM_PROVIDER": "openai-compatible",
   "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "minimax",
   "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<key from platform.minimax.io>",
-  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "MiniMax-M2.7"
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "MiniMax-M3.1-Flash"
 }
 ```
 
-M2 系列等推理型模型可能在回复开头输出一段 `</think>` 标记块。claude-mem 会在所有预设上剥除这类开头的标记块（对 Ollama 与 vLLM 上的 DeepSeek R1 或 Qwen3 同样有效），因此思考内容既不会被存储，也不会随下一次请求被重新发送。
+M2 系列等推理型模型可能在回复开头输出一段 `<think>…</think>` 标记块。claude-mem 会在所有预设上剥除这类开头的标记块（对 Ollama 与 vLLM 上的 DeepSeek R1 或 Qwen3 同样有效），因此思考内容既不会被存储，也不会随下一次请求被重新发送。
 
 ## iFlytek Spark
 
@@ -199,6 +362,21 @@ M2 系列等推理型模型可能在回复开头输出一段 `</think>` 标记�
 
 也可以把密钥以 `OPENAI_COMPAT_API_KEY` 的名字存放在 `~/.claude-mem/.env` 中。改动配置后需要重启 worker。既没有模型也没有密钥时，该提供商会自报未配置，分发便回退到 Claude。
 
+## ModelGo
+
+[ModelGo](https://modelgo.ai) 提供 OpenAI 兼容的 chat completions，以及一个需要鉴权的模型目录，全部共用一把 `mgk_` API key。该预设不指定默认模型，因为每把密钥可用的逻辑模型名取决于其账户策略。用 `GET https://api.modelgo.ai/v1/models` 列出它们，并挑选一个支持 `/chat/completions` 的模型。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "modelgo",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "mgk_...",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "<your chat-completions model id>"
+}
+```
+
+在 [ModelGo 控制台](https://console.modelgo.ai)创建密钥。也可以把它以 `OPENAI_COMPAT_API_KEY` 的名字存放在 `~/.claude-mem/.env` 中。改动配置后需要重启 worker。
+
 ## Opper
 
 [Opper](https://opper.ai) 是一家托管在欧盟的网关，提供一套 OpenAI 兼容 API，一把密钥即可访问 700 多个模型。模型 id 使用池化名称（pooled names），例如 `gpt-5.4-mini`（预设默认）或 `claude-haiku-4-5`，Opper 会按请求挑选路由。形如 `provider/model` 的 id（例如 `aws/claude-haiku-4-5-eu`）则会把提供商与区域固定下来。模型目录公开在 `https://api.opper.ai/v3/models`，密钥从 [platform.opper.ai](https://platform.opper.ai) 获取。
@@ -212,12 +390,334 @@ M2 系列等推理型模型可能在回复开头输出一段 `</think>` 标记�
 }
 ```
 
+## Atlas Cloud
+
+[Atlas Cloud](https://www.atlascloud.ai) 通过一把 OpenAI 兼容 API key 提供 DeepSeek、Z.ai、Moonshot、Qwen 及其他厂商的模型。模型 id 带厂商前缀，例如 `deepseek-ai/deepseek-v4-flash`（预设默认）或 `zai-org/glm-5.3`，并会原样透传。模型列表公开在 `https://api.atlascloud.ai/v1/models`，密钥从 [console.atlascloud.ai](https://console.atlascloud.ai/api-keys) 获取。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "atlascloud",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your Atlas Cloud key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "deepseek-ai/deepseek-v4-flash"
+}
+```
+
+## PopNow
+
+[PopNow](https://popnow.ai/api) 通过一把 OpenAI 兼容 API key 提供 DeepSeek、Moonshot、Google、OpenAI 及其他厂商的 chat 模型，以美元按 token 计费。模型 id 以任务后缀结尾，例如 `deepseek/v4-flash/chat`（预设默认）或 `moonshot/kimi-k3/chat`，并会原样透传。chat 模型列表在 `https://api.popnow.ai/v1/models`（需要密钥），密钥从 [popnow.ai/api/console/keys](https://popnow.ai/api/console/keys) 获取。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "popnow",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your PopNow key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "deepseek/v4-flash/chat"
+}
+```
+
+## Runcrate
+
+[Runcrate](https://www.runcrate.ai) 是一家 GPU 云，同时通过一把 OpenAI 兼容 API key 提供 DeepSeek V4.1 Flash、GLM-5.3、Qwen3.8 Flash 与 gpt-oss 120B 等开放模型。模型 id 带厂商前缀，例如 `deepseek-ai/DeepSeek-V4.1-Flash`（预设默认）或 `zai-org/GLM-5.3`，并会原样透传。模型列表公开在 `https://api.runcrate.ai/v1/models`，密钥从 [Runcrate 控制台](https://www.runcrate.ai/dashboard/api-keys)获取。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "runcrate",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your Runcrate key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "deepseek-ai/DeepSeek-V4.1-Flash"
+}
+```
+
+## cheapaimodel
+
+[cheapaimodel](https://cheapaimodel.ai) 是一个按 token 计费的网关，通过一把 OpenAI 兼容 API key 提供 DeepSeek V4.1 Flash、GLM-5.3、Kimi K3 等开放模型，外加 Grok 4.7。模型 id 是不带前缀的普通名称，例如 `deepseek-v4-1-flash`（预设默认）或 `glm-5.3`，并会原样透传。模型列表在 `https://api.cheapaimodel.ai/v1/models`（需要密钥），密钥从 [cheapaimodel 控制台](https://console.cheapaimodel.ai/keys)获取。`glm-5.3` 与 `glm-5.3-flash` 总会思考，且在流式请求上会拒绝 `reasoning: { enabled: false }`，所以要使用它们请把 `CLAUDE_MEM_OPENAI_COMPAT_REASONING` 设为 `on`。`kimi-k3` 只接受 0.6 或 1 的 temperature，因此会拒绝本提供商发出的请求；请换一个模型。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "cheapaimodel",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your cheapaimodel key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "deepseek-v4-1-flash"
+}
+```
+
+## Obscurify.ai
+
+[Obscurify.ai](https://obscurify.ai) 是一个面向 200 多个模型的 OpenAI 兼容 API。账户只是一个随机账号数字，不关联邮箱；Obscurify 自述其服务器不存储 prompt 与响应。模型 id 带厂商前缀，例如 `deepseek/deepseek-v4-flash`（预设默认）或 `z-ai/glm-5.3`，并会原样透传。模型列表公开在 `https://obscurify.ai/v1/models`，密钥（`sk-obs1_...`）在你的[账户页面](https://obscurify.ai/account)的 "Show API Key" 之下。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "obscurify-ai",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your Obscurify.ai key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "deepseek/deepseek-v4-flash"
+}
+```
+
+## Standard Compute
+
+[Standard Compute](https://standardcompute.com) 是一个 OpenAI 兼容的 API 网关，用一把密钥在开放与前沿模型之间路由请求。模型 id 带厂商前缀，例如 `deepseek/deepseek-v4-flash`（预设默认）或 `z-ai/glm-5.3`，并会原样透传。模型列表公开在 `https://api.stdcmpt.com/v1/models`，密钥从 [Standard Compute 控制台](https://standardcompute.com/dashboard/api-keys)获取。美国端点需把 `CLAUDE_MEM_OPENAI_COMPAT_BASE_URL` 设为 `https://us.stdcmpt.com/v1`。设置说明见 [Standard Compute 文档](https://docs.standardcompute.com)。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "standardcompute",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your Standard Compute key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "deepseek/deepseek-v4-flash"
+}
+```
+
+## MartLLM
+
+[MartLLM](https://martllm.com)（前身为 UberLLM）通过一把 OpenAI 兼容密钥提供 DeepSeek、Z.ai、Moonshot、Qwen、Google、Anthropic 及其他厂商的模型，从预付额度中计费。模型 id 带厂商前缀，例如 `deepseek/deepseek-v4.1-flash`（预设默认）或 `z-ai/glm-5.2`，并会原样透传。模型列表公开在 `https://api.martllm.com/v1/models`，密钥从 [MartLLM 控制台](https://martllm.com/dashboard/keys)获取。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "uberllm",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your MartLLM key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "deepseek/deepseek-v4.1-flash"
+}
+```
+
+## HopBase
+
+[HopBase](https://hop-base.com) 是一个模型 API 网关，通过一个 OpenAI 兼容 base URL 提供 Claude、GPT、Gemini、DeepSeek、Qwen、GLM 等模型。模型 id 原样透传，例如 `deepseek-v4.1-flash`（预设默认）或 `claude-haiku-5-5`。带上你的密钥调用 `GET https://api.hop-base.com/v1/models`，即可列出该密钥可调用的 id；密钥从 HopBase 控制台获取，[API 文档](https://hop-base.com/en/docs)介绍了该端点。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "hopbase",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your HopBase key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "deepseek-v4.1-flash"
+}
+```
+
+## TrustedRouter
+
+[TrustedRouter](https://trustedrouter.com) 是一个 OpenAI 兼容网关，用一把密钥在开放与前沿模型提供商之间路由请求。模型 id 带厂商前缀，例如 `deepseek/deepseek-v4-flash`（预设默认，一个便宜、适合高吞吐提取的固定模型），并会原样透传。`trustedrouter/auto` 为可选开启：它按请求挑选模型，并按实际路由到的模型计价，最高可到前沿模型价位。模型列表公开在 `https://api.trustedrouter.com/v1/models`，设置说明见 [TrustedRouter 文档](https://trustedrouter.com/docs)。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "trustedrouter",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your TrustedRouter key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "deepseek/deepseek-v4-flash"
+}
+```
+
+## AtmoRouter
+
+[AtmoRouter](https://atmorouter.dev) 是一个按用量计费的网关，提供 OpenAI 兼容的 Chat Completions 端点，从预付美元余额中按 token 计费。模型 id 带路由前缀，例如 `zai/glm-5.3-flash`（预设默认）或 `zai/glm-5.3`，并会原样透传。模型列表公开在 `https://atmorouter.dev/v1/models`，密钥（`ar-...`）从 [AtmoRouter 控制台](https://atmorouter.dev/dashboard)的 Dashboard → API Keys 获取。设置说明见 [AtmoRouter 文档](https://atmorouter.dev/docs/quickstart)。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "atmorouter",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your AtmoRouter key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "zai/glm-5.3-flash"
+}
+```
+
+## WorldRouter
+
+[WorldRouter](https://www.worldrouter.ai) 是一个 OpenAI 兼容的 API 网关，用一把密钥提供 DeepSeek、Anthropic、OpenAI、Google、Moonshot、MiniMax、智谱（Zhipu）等厂商的模型。模型 id 不带前缀，例如 `deepseek-v4-flash`（预设默认）或 `claude-haiku-5-5`，并会原样透传。带价格的目录在 [worldrouter.ai/models](https://www.worldrouter.ai/models)；`GET https://inference-api.worldrouter.ai/v1/models` 会为你的密钥列出同样的 id。设置说明见 [WorldRouter 快速上手](https://www.worldrouter.ai/docs/quickstart)。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "worldrouter",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your WorldRouter key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "deepseek-v4-flash"
+}
+```
+
+若要在更新的模型上运行提取，把 `CLAUDE_MEM_OPENAI_COMPAT_MODEL` 设为 `gemini-4-neon`。它每个 token 的价格高于默认模型——这点很重要，因为提取会在每次工具使用时运行。
+
+## AIGROW
+
+[AIGROW](https://aigrow.gg) 以一把密钥出售 Claude、GPT、Gemini、Grok、Qwen 与 Kimi 模型的预付 API 额度，走 `https://aigrow.gg/v1` 上的 OpenAI 格式。模型 id 不带前缀，例如 `claude-haiku-5.5`（预设默认）或 `gemini-3.8-flash`，并会原样透传。`GET https://aigrow.gg/v1/models` 无需密钥即可列出每个 id 及其每 token 价格；价格也见 [aigrow.gg/ai-api](https://aigrow.gg/ai-api)。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "aigrow",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your AIGROW key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "claude-haiku-5.5"
+}
+```
+
+## Straitly
+
+[Straitly](https://straitly.ai) 是一个 AI 网关：一把 OpenAI 兼容 API key 即可访问 150 多个模型，包括 Claude、GPT、Gemini、Grok 与 DeepSeek，地址为 `https://api.straitly.ai/v1`。模型 id 原样透传，例如 `deepseek/deepseek-v4-1-flash-1017`（预设默认）或 `claude-haiku-5-5`。模型列表在 [straitly.ai/models](https://straitly.ai/models)，`GET https://api.straitly.ai/v1/models` 无需密钥即可列出每个 id。设置说明见 [Straitly 快速上手](https://straitly.ai/docs/quickstart)。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "straitly",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your Straitly key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "deepseek/deepseek-v4-1-flash-1017"
+}
+```
+
+## TeamoRouter
+
+[TeamoRouter](https://teamorouter.com) 是一个 OpenAI 兼容的 API 网关，用一把密钥提供 GLM、Kimi、DeepSeek、Qwen、Claude、GPT、Gemini 等模型，从预付余额中按 token 计费。模型 id 不带前缀，例如 `glm-5.3-flash`（预设默认）或 `deepseek-v4-flash`，并会原样透传。`GET https://api.teamorouter.com/v1/models/pricing` 无需密钥即可列出每个 id 及其价格；密钥从 [TeamoRouter 控制台](https://teamorouter.com/dashboard)的 API Keys 页面获取。设置说明见 [TeamoRouter 文档](https://teamorouter.com/docs)。
+
+TeamoRouter 的[隐私政策](https://teamorouter.com/privacy)写明，其请求追踪系统会记录请求与响应内容，在香港的服务器上保存合理必要的时长，并按请求删除。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "teamorouter",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your TeamoRouter key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "glm-5.3-flash"
+}
+```
+
+## LLMTR
+
+[LLMTR](https://llmtr.com) 是一个预付费的 OpenAI 兼容网关，用一把密钥在 `https://llmtr.com/v1` 提供 Qwen、GLM、MiniMax、Claude、GPT 等模型。模型 id 带厂商前缀，例如 `qwen/qwen3.8-flash`（预设默认）或 `qwen/qwen3.8-max`，并会原样透传。`GET https://llmtr.com/v1/models` 无需密钥即可列出每个 id；密钥从 [LLMTR 控制台](https://llmtr.com/dashboard/keys)的 API keys 页面获取。设置说明见 [LLMTR 文档](https://llmtr.com/docs/en/)。
+
+LLMTR 的[隐私政策](https://llmtr.com/privacy)写明，prompt 与响应正文不会被永久写入其用量与计费数据库。部分模型运行于 LLMTR 在土耳其（Türkiye）的基础设施上；另一些则转发给第三方提供商，[条款](https://llmtr.com/terms)对此有说明。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "llmtr",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your LLMTR key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "qwen/qwen3.8-flash"
+}
+```
+
+## Synap
+
+[Synap](https://synap402.com) 是一个按量付费的 OpenAI 兼容 API，用一把密钥在 `https://synap402.com/v1` 提供 Qwen3、Gemma、GLM、DeepSeek 等开放权重模型。模型 id 原样透传，例如 `qwen3-coder-30b`（预设默认，免费层同样涵盖）或 `qwen/qwen3-30b-a3b-instruct-2507`。`GET https://synap402.com/v1/models` 无需密钥即可列出每个 id 及其每百万 token 价格；密钥从 [Synap 账户页面](https://synap402.com/ai/account.html#keys)获取。设置说明见 [Synap 文档](https://synap402.com/docs)。
+
+Synap 由怀俄明州公司 Linkrra LLC 运营，其[条款](https://synap402.com/terms)受怀俄明州法律管辖。[隐私政策](https://synap402.com/privacy)写明，API 请求的 prompt 与补全文本不会被保留或用于训练。`/v1/models` 中 `pricing.basis` 为 `engine` 的模型运行在 Synap 租用并运营的云端 GPU 上（机器属于上架它们的市集宿主）；`brokered` 模型，或该算力吃紧时的 `engine` 模型，则由一家受零数据保留约束的商业上游提供商服务。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "synap",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your Synap key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "qwen3-coder-30b"
+}
+```
+
+## Nodecode
+
+[Nodecode](https://nodecode.ai) 是一个按量付费的 OpenAI 兼容 API，在 `https://api.nodecode.ai/v1` 提供 Cyber v1（`nodecode-cyber-v1`，1M 上下文，带隐式 prompt 缓存）。`GET https://api.nodecode.ai/v1/models` 无需 API key 即可列出可用模型与当前价格。在 [Nodecode API keys 页面](https://nodecode.ai/account/keys)创建 `sk-nc-...` 密钥；设置说明见 [Nodecode Cyber v1 文档](https://nodecode.ai/docs/cyber)。
+
+Nodecode 由位于荷兰的 Foresight Labs 运营（KvK `97182214`）。其公开的[条款](https://nodecode.ai/terms)与[隐私政策](https://nodecode.ai/privacy)写明适用荷兰/欧盟司法辖区，以及仅记忆用途的零数据保留（prompt 与响应不被存储或记录；见[零数据保留](https://nodecode.ai/zero-data-retention)）。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "nodecode",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your Nodecode sk-nc-... key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "nodecode-cyber-v1"
+}
+```
+
+## RuAPI
+
+[RuAPI](https://www.ruapi.ai) 是一个 OpenAI 兼容的 API 网关，地址为 `https://www.ruapi.ai/v1`。模型 id 不带前缀，例如 `deepseek-flash`（预设默认）或 `claude-haiku-5-5`，并会原样透传。模型列表在[定价页面](https://www.ruapi.ai/pricing?lng=en)；带上你的密钥调用 `GET https://www.ruapi.ai/v1/models`，会列出该密钥可调用的 id。密钥在[注册](https://www.ruapi.ai/register?lng=en)后从 Console → API Keys 获取。设置说明见 [RuAPI 文档](https://docs.ruapi.ai/en)。
+
+RuAPI 由新加坡公司 CYBERBIT PTE. LTD. 运营，其[条款](https://docs.ruapi.ai/en/legal/terms)受新加坡法律管辖。请求经网关转发到上游模型提供商（OpenAI、Anthropic、Google、DeepSeek 等），受它们各自的隐私政策约束。据其[隐私政策](https://docs.ruapi.ai/en/legal/privacy)，RuAPI 会保存请求元数据（模型、token 数、时间、状态码），且在新账户上默认还会保存客户端 IP 地址——可在控制台设置中关闭。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "ruapi",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your RuAPI key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "deepseek-flash"
+}
+```
+
+## Inference.net
+
+[Inference.net](https://inference.net) 是一个按量付费的 OpenAI 兼容 API，用一把密钥在 `https://api.inference.net/v1` 提供开放权重与前沿模型。模型 id 原样透传，例如 `deepseek-v4.1-flash-1017`（预设默认，1.04M 上下文，带 prompt 缓存）、`moonshotai/kimi-k3.1-pro` 或 `glm-5.3`。`GET https://api.inference.net/v1/models` 无需 API key 即可列出可用模型及其上下文窗口与定价；参见 [Inference.net 模型目录](https://inference.net/models)。在 [Inference.net API keys 页面](https://inference.net/dashboard/api-keys)创建密钥；设置说明见 [Inference.net 文档](https://inference.net/docs)。
+
+Inference.net 由美国公司 Inference R&D, Inc.（以 Inference.net 名义经营）运营。其公开的[服务条款](https://inference.net/terms-of-service)与[隐私政策](https://inference.net/privacy-policy)约束 API 使用。隐私政策写明，Inference.net 不出售或共享你的数据，也不用它训练 AI 模型。其[零数据保留政策](https://inference.net/zero-data-retention/)默认关闭，需要你在团队设置里打开 ZDR 开关。开启后，请求完成之后 prompt 与补全不会被记录或保留；第三方提供商托管的模型除外。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "inference",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your Inference.net API key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "deepseek-v4.1-flash-1017"
+}
+```
+
+## Atlara
+
+[Atlara](https://atlara.ai) 是一个本地优先的 OpenAI 兼容 AI API。Atlara 桌面应用在你自己的电脑上运行开放模型，而 `https://api.atlara.ai/v1` 上的同一套 API 在云端提供它们。模型 id 原样透传，例如 `DeepSeek-V4.1-Flash`（预设默认）或 `GLM-5.3`。`GET https://api.atlara.ai/v1/model-catalogue` 无需密钥即可列出每个 id 及其上下文窗口与价格。密钥从 [cloud.atlara.ai](https://cloud.atlara.ai) 的 API Keys 获取；设置说明见 [Atlara API 文档](https://cloud.atlara.ai/docs)。
+
+Atlara 由特拉华州公司 Saara Inc. 运营，其[条款](https://atlara.ai/terms)受特拉华州法律管辖。云请求发往[隐私政策](https://atlara.ai/privacy)中列名的模型提供商（OpenRouter、DeepInfra 等），受它们各自的政策约束；Atlara 只保存请求元数据（模型、token 数、时序），不保存 prompt 文本。较小的开放模型也可能由 Atlara 网络中其他人的电脑来服务；若要让会话记录只落在托管提供商上，请在控制台的 Inference → Routing 下关闭 "Other people's machines"。无论开关与否，`DeepSeek-V4.1-Flash` 都由托管提供商服务。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "atlara",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your Atlara key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "DeepSeek-V4.1-Flash"
+}
+```
+
+## Cheaper Inference
+
+该预设会把观察器输入（其中可能包含代码与工具结果）发送给 [Cheaper Inference](https://www.cheaperinference.com/docs) 以及为该模型服务的上游提供商。Keak AI, Inc.（美国）默认可能保留请求内容。如果你的项目有要求，请在首次请求之前查阅[隐私政策](https://www.cheaperinference.com/legal/privacy)，并在 Data Protection 中开启零数据保留。该设置可能影响模型可用性与价格。
+
+创建一把带 Run inference 权限的[密钥](https://www.cheaperinference.com/dashboard/keys)，保存在你的本地设置里。观察器请求可能产生费用。除非你另行指定模型，该预设使用 `gpt-5.4-mini`。
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "cheaper-inference",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your Cheaper Inference key>"
+}
+```
+
+从其他预设切换过来时，请清掉之前显式设置的 base URL 与模型覆盖。要换模型，可用同一把密钥查询 `GET https://api.cheaperinference.com/v1/models`，并把 `CLAUDE_MEM_OPENAI_COMPAT_MODEL` 设为一个支持 `/v1/chat/completions` 的 ID。
+
 ## 故障排查
 
 **记忆悄悄改用 Claude 运行**：当提供商已被选中但配置不完整时，分发会回退到 Claude——可能缺 base URL、缺模型，或在需要密钥的预设上缺了密钥。这种回退是刻意的：半配置的端点不应该让每条观察记录都失败。请用 `npx claude-mem doctor` 检查。
 
 **端点返回 404**：原因几乎总是 base URL 写错，或端点不提供该模型；报错原文会同时点名这两个设置项。注意某些网关对模型 id 的前缀写法与厂商自家文档并不一致。
 
-**反复超时**：请求以流式发送，只有在连续 90 秒没有收到 token 且端点也没有保活（keep-alive）时——或总计满 300 秒时——请求才会被放弃。`CLAUDE_MEM_LLM_TIMEOUT_MS` 不适用于流式请求；它只对拒绝流式的端点生效（返回点名 `stream` 或 `stream_options` 的 400 报错），此时 claude-mem 在 worker 剩余生命周期内改用非流式调用。请求若持续超时，优先选小而快的模型：观察记录提取是一项高吞吐的结构化任务，而不是推理基准测试。
+**反复超时**：请求以流式发送，只有在连续 90 秒没有收到 token 且端点也没有保活（keep-alive）时——或总计满 300 秒时——请求才会被放弃。由负载均衡排队请求的自托管（self-hosted）端点会把这段排队等待耗在静默里，于是等待看起来像空闲；把 `CLAUDE_MEM_LLM_STREAM_IDLE_TIMEOUT_MS` 调到超过它。`CLAUDE_MEM_LLM_TIMEOUT_MS` 不适用于流式请求；它只对拒绝流式的端点生效（返回点名 `stream` 或 `stream_options` 的 400 报错），此时 claude-mem 在 worker 剩余生命周期内改用非流式调用。请求若持续超时，优先选小而快的模型：观察记录提取是一项高吞吐的结构化任务，而不是推理基准测试。
 
 **观察记录为空或被截断**：不遵守输出 schema 的模型做不出可用的结果。在这一环节，小型指令微调模型通常比推理模型表现更好，因为推理模型的思考输出往往会挤占结构化回复。当日志显示回复在输出 token 上限处被截断时，调高 `CLAUDE_MEM_OBSERVER_MAX_OUTPUT_TOKENS`。
+
+## 预工作故障转移（`CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_*`）
+
+六个故障转移键默认皆为空，且仅可通过设置文件或环境变量使用。配置之后，`OpenAICompatProvider` **只在**未付费的预工作拒绝（`429`、`401`、配额耗尽、`ECONNREFUSED` 或 model-not-served）时才同步跳转（至多 3 跳），跨越同端点的 `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_MODELS`（至多 8 个模型）与一个隔离的次级端点（`CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_PRESET`、`_BASE_URL`、`_MODEL`、`_API_KEY`、`_API_KEYS`）。含糊的失败（HTTP 5xx、超时、截止时间）、流中输出失败、`400` 错误请求、上下文溢出，以及已耗尽的付费发送预算，都不会跳转。
+
+次级配置档案绝不继承 `CLAUDE_MEM_OPENAI_COMPAT_API_KEY`、`CLAUDE_MEM_OPENAI_COMPAT_API_KEYS` 或 `OPENAI_COMPAT_API_KEY`，且 `cm_pro_` 密钥在非网关主机上被扣留。经 `CLAUDE_MEM_OPENAI_COMPAT_SESSION_ENDPOINTS` 路由的会话与全局故障转移目标保持隔离。
+
+## 多作用域冷却
+
+非 Claude 提供商的冷却按端点与模型的不可逆 16 字符 SHA-256 哈希划分作用域（每个提供商至多 8 个活跃作用域），因此切换端点、或并发运行 `CLAUDE_MEM_OPENAI_COMPAT_MODEL_FROM_SESSION` 的多个模型，都不会牵连无关的模型或端点。持久化的冷却消息会把 URL 清洗为 `origin/…` 并脱敏凭据。升级前写入的旧版无作用域冷却条目会平滑过渡：在其清除之前允许到期后的一次探测。
+
+当 `CLAUDE_MEM_OPENAI_COMPAT_MODEL_FROM_SESSION` 或 `CLAUDE_MEM_OPENAI_COMPAT_MODEL_FROM_HOST` 生效时，SessionStart 健康通知会以简短的信息性计数显示同一端点上当前处于冷却的其他会话模型作用域（不升起 `⚠` 故障横幅），并在切换到不同端点时立即隐藏这些计数。
+
+## 只读覆盖缺口诊断（`observer gaps`）
+
+用 `npx claude-mem observer gaps [--json] [--source <platform>] [--project <name>] [--session <id>] [--since-ms <epochMs>] [--limit <n>]` 或回环的 `GET /api/observer/gaps` 来检查已捕获但没有落库观察记录的 `tool_uses` 行。CLI 按该路由自身的查询规则校验参数：路由会以 `400` 拒绝的取值（空名字、超出 1-500 的 `--limit`、小数或负数）、未知选项、重复给出的取值选项，或缺了取值的选项，都会带着原因退出 `1`，而不是打印一份未过滤的报告。取值可写成 `--name value` 或 `--name=value`；`--name` 之后的值按原样采用，因此 `--project -repo` 指名的是一个叫 `-repo` 的项目。允许结尾的 `--`。`--help` 或 `-h` 打印用法并以 `0` 退出，不校验选项取值。
+
+缺口报告只返回元数据（`id`、`toolUseId`、`promptNumber`、`toolName`、`createdAtEpoch`），绝不输出 `tool_input`、`tool_response`、`prompt_text`，也不输出 `private_prompt_turns` 中的行。CLI 以 `{ readonly: true }` 模式打开 SQLite，不改写数据库。由于离线 CLI 运行在 worker 进程之外，它看不到内存中活跃的 `inFlightToolUseIds`（在途超过 5 分钟的请求只有在线 HTTP 路由会归类为 `pending`）。归类依据 `tool_uses.created_at_epoch`（摄取时间）与存储的 `tool_name`（`nativeToolName` 不单独持久化）。
+
+## 显式覆盖恢复（`observer recover`）
+
+当一次故障在空闲会话上留下未被观察的缺口时，操作者可以触发一次显式的、有预算上限的恢复流程：
+
+```bash
+npx claude-mem observer recover --session <content-session-id> [--platform <src>] [--from <prompt>] [--to <prompt>] [--max-paid-sends <1-50>] [--yes] [--json]
+```
+
+不带 `--yes` 时，该命令调用 `POST /api/observer/recovery/preview` 并打印一份只含元数据的清单（计数、prompt 范围、预计付费发送次数，以及 SHA-256 `previewToken`），不发送任何推理请求。带上 `--yes` 时，它把 `previewToken` 提交到 `POST /api/observer/recovery/start`，并轮询 `GET /api/observer/recovery/:id` 直到完成。
+
+恢复严格在内存中、于一个隔离的临时会话上运行（绝不共享活跃的 `SessionManager` 状态，同时保留原始的 `tool_uses.created_at_epoch` 时间戳），零新建 SQLite 表、零持久化恢复任务、零自动触发器。每次运行都会拒绝未知会话（`404 unknown_session`，不创建合成的 `sdk_sessions` 行）、执行活跃会话冲突保护（开始前 `409 session_busy`，运行中会话转为活跃则立即中止）、拒绝过期清单（预览与开始之间候选载荷或已提交行发生漂移时 `409 stale_preview`）、在运行中失败（配额、认证、限流、不可用或停滞）时禁用一切自动续跑与回退路径（以 `failed` 结束并丢弃剩余候选）、施加有界的重建上下文（`<= 4096` 字节的既有摘要/观察记录，外加每字段上限）、以原子方式去重（`committed_observation_tool_uses` 与旧版 `observation_id`），并把真实的提供商请求（初始化、观察记录批次、字段压缩与摘要）计入以该次运行为作用域、由 `maxPaidSends` 封顶的 `PaidSendBudget`（默认 `10`，硬上限 `50`）。重启 worker 会干净地丢弃内存中的运行状态（`404`）。

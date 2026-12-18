@@ -20,7 +20,7 @@
 |---|---|---|---|
 | B1 | 骨架批：removed 2 页（branches.mdx、architecture/pm2-to-bun-migration.mdx，删文件 + .anchor-maps + docs.json 条目）+ 上游 redirects 2 条照搬 + 图片 4 个同步 + validate 绿 | 0 译页 | ✅ |
 | B2 | 根部核心文档 modified：introduction / installation / configuration / modes / telemetry / development / troubleshooting / platform-integration / progressive-disclosure + 新页 auto-update（configuration~telemetry churn 重） | 10 | ✅ |
-| B3 | usage/ 全目录：modified 13（openai-compatible-provider 全站最大单页 +831）+ added 4（backups / import-providers / my-work / teambrain） | 17 | ⬜ |
+| B3 | usage/ 全目录：modified 13（openai-compatible-provider 全站最大单页 +831）+ added 4（backups / import-providers / my-work / teambrain） | 17 | ✅ |
 | B4 | architecture/ 深度页：architecture/ 5 modified + 根部 architecture-evolution / hooks-architecture / file-read-gate / hosted-server / cloud-sync | 10 | ⬜ |
 | B5 | Agent Frameworks 新组 20 页：ag2 / agno / autogen / claude-agent-sdk / crewai / dify / elizaos / google-adk / haystack / langgraph / llamaindex / microsoft-agent-framework / n8n / openai-agents / pipecat / pydantic-ai / smolagents / strands-agents / vercel-ai-sdk / vercel-chat | 20 | ⬜ |
 | B6 | 其余新 integration/导出迁移 27 页：aider / amp / atomcode / cline / contextforge / copilot-vscode / devin / eve / agrasandhany / hermes / hermes-desktop / hindsight-export / junie / kilo / kiro / mcode / muse-code / obsidian / omo-native / openhands-agent-canvas / qoder / screenpipe / zcode / zed / notion-export / gbrain-export / gbrain-import | 27 | ⬜ |
@@ -34,6 +34,15 @@
 
 - [x] B2 根部核心 10 页（2026-12-18）：introduction（描述/开篇两段/30 语言/本地向量索引/系统要求）、installation（+4 新节：AI 代装/hooks 接入/Codex/验证 harness 连接）、configuration（大改：设置文件 +5 小节、核心设置表重建、新增 15+ 节、删 Observation TV 节；锚点映射 +26/−8/留 47）、modes（+5 锚点：项目级模式/GStack/群聊/GBrain）、telemetry（+204/−13，14 新事件、功能覆盖节）、development（三节整节重译，branches 引用随上游清除）、troubleshooting（整页重写级，64 行映射重造）、platform-integration（40 行定点增量 + 补齐旧缺口）、progressive-disclosure（+3 锚点）、auto-update 新页（165 行 + docs.json 条目）。validate 绿。跨页锚点回修 2 条（troubleshooting→configuration 启动器节、configuration→progressive-disclosure 原始证据节）；configuration 尚余 5 条英文锚点待 B3/B4 目标页落地后回改（quota-fallback ×2、openrouter/openai-compat observation-batching、file-read-gate#line-anchors）
 
+- [x] B3 usage/ 全目录 17 页（2026-12-18）：openai-compatible-provider（+30 节，锚点 +30）、manual-recovery（461→154 行大删节，映射 34→17）、quota-fallback（+2 新节）、export-import（+1 节）、auto-redaction（内置模式表 11→42 行 + 通用模式节）、search-tools（Smart/Dumb 定译「智能/朴素检索」）、private-tags（+显式保存节）、openrouter-provider（默认模型换 muse-ember + 观察记录批处理节）、memory-ingest / folder-context / getting-started / claude-desktop / multi-key-rotation 微量增量，新页 backups / import-providers / my-work / teambrain 全译，docs.json +4 条目。validate 绿。configuration 待回改锚点已全部清零（progressive-disclosure / quota-fallback ×2 / openrouter+openai-compat observation-batching 全部回改为中文锚点）
+
+## B8 前待办备忘
+
+- 术语分歧待终检统一：配额守护 vs Claude 用量守护（quota-fallback 用后者）；焦点领域 vs 焦点区域（telemetry 用后者，configuration/my-work 用前者）；Smart/Dumb=智能/朴素检索、停滞调步器（stall pacer）、测试通道（test lane）、排空（drain）等新定译回写 GLOSSARY
+- frontmatter 加注式标题核验：my-work「My Work：本地实时查看器」、teambrain「TeamBrain：团队共享工作区」对照上游 title
+- 已知跨页陈旧表述（清单外页不动）：usage/gemini-provider.mdx 配额回退「需主动开启，默认关闭」与新默认 `claude` 矛盾——收官回帖向用户提示
+- B4 提示：hooks-architecture.mdx 同步时把 `/usage/my-work#deliverables` 链接改 `#交付物`
+
 ## 下一步
 
-B3 usage/ 全目录 17 页（modified 13 + added 4，openai-compatible-provider 进行中）→ 每批 commit + push + issue #22 回帖。
+B4 architecture/ 深度页 10（architecture/ 5 modified + 根部 architecture-evolution / hooks-architecture / file-read-gate / hosted-server / cloud-sync）→ 每批 commit + push + issue #22 回帖。

@@ -1,6 +1,6 @@
 # 锚点映射：usage/search-tools.mdx
 
-Memory Search with MCP Tools | 使用 MCP 工具检索记忆 | 使用-mcp-工具检索记忆
+Smart Search (Default) | 智能检索（默认） | 智能检索默认
 
 ## 页内标题
 
@@ -10,6 +10,7 @@ Memory Search with MCP Tools | 使用 MCP 工具检索记忆 | 使用-mcp-工具
 - Layer 2: Timeline (Context) | 第 2 层：时间线（上下文） | 第-2-层时间线上下文
 - Layer 3: Get Observations (Details) | 第 3 层：get_observations（详情） | 第-3-层get_observations详情
 - Why This Works | 为什么有效 | 为什么有效
+- Dumb Search (Optional) | 朴素检索（可选） | 朴素检索可选
 - Available Tools | 可用工具 | 可用工具
 - \`important_workflow\` - Workflow Documentation | \`important_workflow\`：工作流文档 | important_workflow工作流文档
 - \`search\` - Search Memory Index | \`search\`：检索记忆索引 | search检索记忆索引
@@ -41,7 +42,7 @@ Memory Search with MCP Tools | 使用 MCP 工具检索记忆 | 使用-mcp-工具
 - Technical Details | 技术细节 | 技术细节
 - Next Steps | 后续步骤 | 后续步骤
 
-页内锚点链接更新：第 90 行 `[How the query is matched](#how-the-query-is-matched)` → `[查询如何匹配](#查询如何匹配)`。
+页内锚点链接更新：`search` 参数 `query` 条目处 `[How the query is matched](#how-the-query-is-matched)` → `[查询如何匹配](#查询如何匹配)`。
 
 ## 跨页锚点
 

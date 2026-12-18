@@ -220,8 +220,10 @@ bun scripts/regenerate-claude-md.ts --dry-run
 # 重新生成所有文件夹
 bun scripts/regenerate-claude-md.ts
 
-# 只针对某个项目重新生成
-bun scripts/regenerate-claude-md.ts --project=my-project
+# 重新生成另一个项目：从该项目根目录运行脚本
+#（项目名取自当前目录）
+cd /path/to/my-project
+bun /path/to/claude-mem/scripts/regenerate-claude-md.ts
 ```
 
 以下情况之后会用到：

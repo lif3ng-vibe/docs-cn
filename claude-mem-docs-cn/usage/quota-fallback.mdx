@@ -1,13 +1,15 @@
 ---
 title: "配额回退"
-description: "第一个提供商配额用尽期间，用第二个提供商继续捕获记忆"
+description: "所选提供商无法服务期间，在你的 Anthropic 套餐（或其他提供商）上继续捕获记忆"
 ---
 
 # 配额回退
 
-当观察记录（observation）所用提供商报告额度已用尽时，claude-mem 会启动一个 30 分钟的配额冷却期，并停止向它派发工作，避免额度见底还不断撞回同一次拒绝。默认情况下，工作只是等待：观察记录先排队，冷却期满再说。
+当观察器（observer）的提供商无法服务时（额度已用尽、自身重试之后仍被限流或超容量、服务中断，或持续应答却没有可用输出），claude-mem 会把它短暂扣留一个冷却期，并停止向它派发工作，避免不断撞回同一次拒绝。
 
-配额回退（quota fallback）则把这些工作转交给第二个提供商，直到第一个提供商的冷却期结束。冷却期一过，会有一个生成器去探测原提供商；它只要恢复应答，所有工作就会自动迁回。
+**默认情况下，这些工作会转往你的 Anthropic 套餐**（Claude），只要该提供商仍被扣留，且前提是本机具备 Claude 的运行条件（一个 Claude Code 登录，或 `~/.claude-mem/.env` 中的 `ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN`）。冷却期结束后，会有一个生成器（generator）去探测原提供商；它只要恢复应答，所有工作就会自动迁回。如果 Claude 无法运行，或者你关闭了回退，保存就会暂停：暂停期间的活动不会被保存，待提供商恢复服务后，保存再随新活动重新开始。
+
+当所选提供商是 claude-mem 观察器（cmem.ai）、OpenRouter、Gemini、Codex 或某个 OpenAI 兼容端点时，上述规则适用。当 Claude 是你的所选提供商时，它还能在自己的两份凭据——一个 API key 与你的 Claude Code 登录——之间切换：参见 [Claude 凭据回退](#claude-凭据回退)。
 
 ## 配置项
 
@@ -15,8 +17,9 @@ description: "第一个提供商配额用尽期间，用第二个提供商继续
 
 | 配置项 | 取值 | 含义 |
 |---|---|---|
-| `CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER` | `""`（关闭，默认）、`claude`、`gemini`、`openrouter`、`openai-compatible` | 所选提供商处于配额冷却期时，观察记录工作改发往哪里。 |
+| `CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER` | `claude`（默认；`""` 含义相同）、`codex`、`gemini`、`openrouter`、`openai-compatible`、`off` | 所选提供商无法服务期间，观察记录工作改发往哪里。`off` 关闭回退：保存暂停，直到提供商恢复服务。 |
 | `CLAUDE_MEM_QUOTA_FALLBACK_MODEL` | `""`，或某个 Claude 模型 id 或别名 | **Claude** 回退运行所用的模型。留空则沿用 `CLAUDE_MEM_MODEL` 和分层路由（tier routing）。其余任何回退都忽略该配置。 |
+| `CLAUDE_MEM_QUOTA_FALLBACK_AUTH_METHOD` | `""`（默认，关闭）、`subscription`、`api-key` | 对 **Claude** 观察器而言：主凭据因配额被扣留期间，改用于运行的另一份凭据。先于 `CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER` 尝试。见下文。 |
 
 例如，以 Gemini 为主提供商、Claude Haiku 作回退：
 
@@ -24,25 +27,82 @@ description: "第一个提供商配额用尽期间，用第二个提供商继续
 {
   "CLAUDE_MEM_PROVIDER": "gemini",
   "CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER": "claude",
-  "CLAUDE_MEM_QUOTA_FALLBACK_MODEL": "claude-haiku-4-5-20251001"
+  "CLAUDE_MEM_QUOTA_FALLBACK_MODEL": "haiku"
 }
 ```
 
-回退需要自己的凭据：Gemini、OpenRouter 或 OpenAI 兼容的 API key，或者一个可用的 Claude Code 登录态。没有 API key 的回退会跳过；自身也被扣住的回退（处于配额冷却期，或 key 被拒收）同样跳过，工作照旧等待，一如没有配置回退。Claude 回退不做事先检查：如果 Claude Code 缺失或未登录，回退运行就会失败，与 Claude 作主提供商时的失败方式相同。当 cmem.ai 网关拒绝你的账号入站（套餐过期、额度用尽）时，它会作为回退被跳过 15 分钟，之后由一条单独请求重新探测；下次会话启动时会以网关自己的措辞告知你一次。无论网关是主提供商还是回退，它对无人值守重试的上限都一视同仁。
+要关闭回退：
+
+```json
+{
+  "CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER": "off"
+}
+```
+
+早期版本的设置文件中，该配置保存的是 `""`；如今这等同于默认值，因此这些安装也会获得 Anthropic 套餐回退。只有 `off` 才是显式退出。
+
+回退需要自己的凭据：Gemini、OpenRouter 或 OpenAI 兼容的 API key；Codex 需要本地 Codex CLI 已登录 ChatGPT；Claude 则需要一个 Claude Code 登录（或 Anthropic key）。没有凭据的回退，或自身也被扣留、key 被拒收的回退，都会被跳过，保存随之暂停，一如没有配置回退。对 Claude，claude-mem 会检查登录或 key 是否存在；已过期的登录会在第一次回退运行时失败，随后被跳过，直到你重新登录。当 cmem.ai 网关拒绝你的账号入站（套餐过期、额度用尽）时，它会作为回退被跳过 15 分钟，之后由一条单独请求重新探测；下次会话启动时会以网关自己的措辞告知你一次。无论网关是你的主提供商还是回退，它对无人值守重试的上限都一视同仁。
+
+把 **Codex**（使用你的 ChatGPT 订阅）选为配额回退，即可在主提供商被扣留期间经本地 Codex CLI 运行观察器。先用 `codex login` 登录，并可选设置 `CLAUDE_MEM_CODEX_MODEL`。这会消耗 ChatGPT 订阅。
 
 ## 什么会触发切换，什么不会
 
-- **会切换**：额度用尽（30 分钟冷却期），以及提供商自身完成重试后仍被拒绝的速率限制（rate limiting）（90 秒冷却期）。冷却期一结束、原提供商应答了探测，工作立刻迁回。
-- **不切换**：认证错误——key 无效、过期或被吊销（401/403）。这类错误仍照旧暂停捕获，因为换个提供商也修不好这把 key。
+- **会切换**：额度用尽（30 分钟冷却期）；提供商自身完成重试后仍被拒绝的限流（rate limiting）与“超容量”拒绝；持续超过重试窗口的中断（5xx、网络错误、超时）；以及两次应答同一批次都没有可用输出的提供商（各计 90 秒冷却期）。该批次不会再发给任何人——回退或其他提供商——因为一个批次总共至多发送两次；冷却期间的新活动会发往回退。冷却期一结束、原提供商应答了探测，工作立刻迁回。
+- **claude-mem 观察器拒收你的 key**（cmem.ai，试用或套餐过期）同样会把记忆转往你的 Anthropic 套餐，并每 15 分钟复查一次观察器。
+- **不切换**：其他提供商上的认证错误——key 无效、过期或被吊销（401/403）。这类错误仍照旧暂停捕获，因为换个提供商也修不好这把 key。
 - **回退 key 被拒收后即跳过该回退**：只有 key *缺失*能事先检出；失效或被吊销的回退 key 会在第一次运行时失败，随后的认证冷却期会让它退出轮换。请修复或清空该回退 key。
-- **暂停的工作会自行恢复**：因配额错误而停止的生成器会保留其排队的观察记录。worker 服务的周期性恢复（每分钟一次）会让它们在能承接工作的提供商上重启——可能是回退，也可能是届时已复原的原提供商；会话的下一次工具调用能更早办成同样的事。两个都承接不了，就照旧等待。
-- **两边都耗尽**：如果回退也处于配额冷却期，那就什么都不变——工作一直等到其中一方冷却结束。
+- **等待中的工作不会重放**：因配额或认证错误暂停保存时，待处理的观察记录输入会被丢弃，而不是留待以后。配额重置、重新登录、重启或计时器都无法把它们找回来，因此一次服务中断不会让旧工作产生开销。保存会随新活动重新开始。
+- **两边都耗尽**：如果备用方也被扣留，保存会暂停，直到其中一方恢复服务，期间的活动不会被保存。会话启动通知会写明这两个原因和最早的重试时间。
+
+## 按来源的提供商
+
+通过 `CLAUDE_MEM_PROVIDER_BY_SOURCE`，每个 harness 可以有自己的提供商（参见[配置](/configuration)）。回退设置仍是全局的，作用于每条路由：被扣留的映射提供商会把它的那些会话转往 `CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER`，且仅限这些会话。自身即回退的提供商无处可去，因此在 `{"claude":"claude"}` 加 Claude 回退的组合下，Claude 被扣留时，这些会话的保存会暂停。会话启动通知只有在每条路由都仍有提供商在服务时，才会说捕获在继续。
+
+映射到 `openrouter` 且以 cmem.ai 网关作为 base URL 的 source，按“网关是你的所选提供商”处理：网关拒绝你的账号入站时，它回退到你的 Anthropic 套餐，下次会话启动时会告知你一次，且其无人值守重试设有上限。被映射到网关之外的会话不受此上限约束，除非网关正是它的配额回退。
+
+## Claude 凭据回退
+
+Claude 观察器在两份凭据之一上计费：设置了 `~/.claude-mem/.env` 中的 `ANTHROPIC_API_KEY` 时用它，否则用你的 Claude Code 登录。当该凭据因配额被扣留时，`CLAUDE_MEM_QUOTA_FALLBACK_AUTH_METHOD` 指定期间改用的另一份：
+
+| 取值 | 主凭据 | 被扣留期间运行于 |
+|---|---|---|
+| `""`（默认） |  | 无：保存暂停，或工作转往 `CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER` |
+| `subscription` | `ANTHROPIC_API_KEY` | 你的 Claude Code 登录。需要有已登录的登录态。 |
+| `api-key` | 你的 Claude Code 登录 | `~/.claude-mem/.env` 中的 `ANTHROPIC_FALLBACK_API_KEY`。只有 claude-mem 会读取这把 key；它绝不会成为主凭据。 |
+
+例如，想在配额守护（quota guard）暂停套餐时改花 API 额度来保护套餐：
+
+```bash
+# 写入 ~/.claude-mem/.env
+ANTHROPIC_FALLBACK_API_KEY=sk-ant-...
+```
+
+```json
+{
+  "CLAUDE_MEM_QUOTA_FALLBACK_AUTH_METHOD": "api-key"
+}
+```
+
+- **会切换**：额度用尽（credit 余额过低、套餐达到上限），以及登录态被配额守护按 `CLAUDE_MEM_QUOTA_THRESHOLD_*` 阈值暂停的情形。中断、限流和认证错误不切换：同一个 API 同时服务两份凭据，而凭据被拒收需要你来处理。
+- **顺序**：先试另一份凭据；两份都被扣留后再试 `CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER`；之后捕获暂停。
+- **如何结束**：30 分钟冷却期一过，会有一个生成器去探测主凭据。它若应答，所有会话都迁回它；若不应答，冷却期重新起算，回退凭据继续。
+- **消耗什么**：`subscription` 运行计入你交互使用的套餐，因此接近阈值时配额守护仍会暂停它们。`api-key` 运行按请求计费、无人看守；请在 Anthropic Console 中给这把 key 所在的 workspace 设置消费上限。
+- **网关**：两个取值在 `ANTHROPIC_BASE_URL` 下都不生效，观察器流量绝不会被绕开你所配置的网关。
+- 日志只显示一次这次切换：`API key quota exhausted; running the Claude observer on the subscription login until the key recovers`，或 `Claude Code login paused for quota; running the Claude observer on the fallback API key until the login recovers`。会话启动通知会写明记忆当前运行在哪份凭据上。
 
 ## 注意事项
 
 - **会消耗回退方的额度**：以 Claude 作回退时，观察记录运行计入你的 Claude 套餐。把 `CLAUDE_MEM_QUOTA_FALLBACK_MODEL` 设为 Haiku 模型，可让这开销一直很低。
 - **Claude 运行受 `CLAUDE_MEM_MAX_CONCURRENT_AGENTS` 限制**（默认 2）。Claude 回退下若有 3 个及以上的繁忙会话，多出的会话要排队等空位。
 - **Telegram 收尾（wrap-up）不受 `CLAUDE_MEM_QUOTA_FALLBACK_MODEL` 管辖**：它们用的是该会话最后一次运行所用的模型，或摘要分层（summary tier）模型。
-- **会话启动通知**：当另一个提供商在承接时，通知会说捕获继续在该处进行，而不是说记忆已暂停。通知在任一冷却期开始或结束时刷新，所以刚改完设置时，它可能滞后一步。
+- **会话启动通知**：一条普通的 ℹ️ 通知会说明当前由哪个备用方或哪份 Claude 凭据在保存记忆、原因是什么，以及 claude-mem 何时会再次尝试主提供商。红色 ⚠️ 通知只在保存暂停时出现。重试时间按 worker 所在机器的本地时钟计，并向上取整到下一分钟。主提供商正在保存、而只有备用方被扣留时，不会出现通知；如果此前保存的是备用方（例如 cmem.ai 的回退仍是 Claude 时），出现的则是暂停通知。任一扣留开始或结束时通知都会刷新，所以刚改完设置时，它可能滞后一步。
 
-worker 日志里，切换表现为 `Primary in quota cooldown; dispatching to fallback`，稍后是 `Primary quota cooldown elapsed; probing primary` 和 `Primary recovered from quota cooldown`。若没有提供商能承接，日志只提示一次：`Primary and fallback both in quota cooldown; …` 或 `Primary in quota cooldown and the quota fallback cannot serve; …`。
+例如，当 cmem.ai 不可用、默认的 Claude 备用方正在保存时：
+
+> ℹ️ claude-mem 正在使用你的 Claude 套餐保存记忆，因为 cmem.ai 当前不可用。它会自行切回，并在晚上 8:17 再次尝试 cmem.ai。无需操作。（要停止把你的 Claude 套餐用作备用，请设置 CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER=off。）
+
+当 Claude 用量守护暂停保存、且没有备用方能承接时：
+
+> ⚠️ claude-mem 已暂停保存记忆，因为你已用掉 5 小时 Claude 限额的 95%（它在 95% 处停下，把余量留给你）。暂停期间的活动不会被保存；晚上 8:47 之后它会再次尝试 Claude，保存随新活动重新开始。你无需做任何事，重启也不会改变这一点。（想在限额之下继续保存，请在 CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER 中选一个备用方。）
+
+worker 日志里，切换会同时指名两个提供商：`Primary (cmem.ai) cannot serve right now; memory runs on the Anthropic plan (Claude), which spends your Anthropic account, until it recovers. To stop this, set CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER=off`。换成其他回退时，指名的则是那个提供商，例如 `memory runs on Gemini until it recovers`。稍后是 `Primary quota cooldown elapsed; probing primary` 和 `Primary recovered from quota cooldown`。若没有提供商能承接，日志只提示一次：`Primary and fallback both in quota cooldown; …` 或 `Primary in quota cooldown and the quota fallback cannot serve; …`。

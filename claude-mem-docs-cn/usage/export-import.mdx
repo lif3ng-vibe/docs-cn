@@ -18,7 +18,7 @@ description: "在多套 claude-mem 安装之间分享知识，并自动防止重
 
 ### 导出脚本
 
-使用**混合检索**（hybrid search，将 ChromaDB 向量嵌入与 FTS5 全文检索结合）搜索数据库，并导出所有匹配的：
+使用**混合检索**（hybrid search，将本地向量嵌入与 FTS5 全文检索结合）搜索数据库，并导出所有匹配的：
 
 - **观察记录**：一条条独立的发现与心得
 - **会话**：会话元数据
@@ -26,6 +26,10 @@ description: "在多套 claude-mem 安装之间分享知识，并自动防止重
 - **用户提示**：引出这些工作的用户输入
 
 输出是一个可分享的便携（portable）JSON 文件。
+
+即使 `CLAUDE_MEM_SEARCH_RECENCY_DAYS` 会限制交互式语义检索的时间范围，导出仍会包含更早的匹配结果。空查询会导出全部已保存的历史；提供了 `--project` 时则限定在所选项目内。
+
+读取已保存记忆时如果关键词检索失败，导出会以报错退出，并保留原有的文件。检索成功但零匹配时会写入一个空归档。如果 worker 过旧、无法上报关键词读取失败，脚本会要求你先更新 worker 再重试。
 
 > **隐私提示**：导出文件以明文保存全部匹配的记忆数据。分享之前请先检查导出内容，确保其中没有 API 密钥、密码、私有路径等敏感信息。
 
@@ -35,15 +39,23 @@ description: "在多套 claude-mem 安装之间分享知识，并自动防止重
 
 - 插入前先检查每条记录是否已存在
 - 自动跳过重复项
-- 以事务方式导入，保证数据完整性
-- 分别报告导入与跳过的数量
+- 保留每条导入记录所属的会话
+- 分别报告导入、跳过与拒绝的内容
+
+当目标安装中已经存在某个会话时，会保留它本地的标题、提示与已登记的记忆会话 ID。导出文件中的新观察记录与会话摘要会挂到这个已有会话之下。如果它还没有记忆会话 ID，导入会先登记导出的 ID，再添加这些记忆。重复导入同一份导出文件时，已经恢复过的记忆仍会被跳过。
+
+大文件会在 worker 的 5 MiB JSON 请求体上限（按 UTF-8 字节计）之内拆成多个请求发送。父会话先导入，后续请求使用 worker 返回的本地会话标识——为拿到这个标识响应，请使用与脚本同版本的 worker。脚本在写入前会先检查原始输入行：某一行的序列化请求本身就超过上限时会被拒绝，且不会截短其内容。父会话导入完成后，发送任何子行之前还会再检查一遍解析后的子行。目标端已有的会话可能带有更长的标识，使某个子行因此超限；这类报错会指明该行在导出文件中的原始序号。由于多请求导入并不是单个事务，已被接受的父会话会保留下来。
 
 **去重判定策略**：
 
-- **会话**：按 `claude_session_id`（唯一）
-- **会话摘要**：按 `sdk_session_id`（唯一）
-- **观察记录**：按 `sdk_session_id` + `title` + `created_at_epoch`（组合）
-- **用户提示**：按 `claude_session_id` + `prompt_number`（组合）
+- **会话**：按平台来源 + `content_session_id`
+- **会话摘要**：按 `memory_session_id` + `created_at_epoch` + 全部内容字段（request、investigated、learned、completed、next steps、files read、files edited、notes、prompt number）
+- **观察记录**：按 `memory_session_id` + `created_at_epoch` + 全部内容字段（text、type、title、subtitle、facts、narrative、concepts、files read、files modified、prompt number、agent type、agent ID）
+- **用户提示**：若导出的提示在其会话内自带原生回执（receipt），按该回执匹配；没有回执时，回退为按会话 + `prompt_number` + 提示文本 + `created_at_epoch` 匹配，本地带回执的提示也参与其中；若它带的回执在本地任何提示上都不存在，则同样的回退只在本地没有回执的提示中检查
+
+`project` 与 `discovery_tokens` 不参与匹配，因为记录创建之后它们仍可能变化。
+
+只有当全部内容仍然一致时，会话摘要或观察记录才会被跳过。如果分享出去的文件在别人导入之后又被编辑（例如为了去掉私有路径），再导入编辑后的文件，会在原有记录旁边为每个发生变化的会话摘要或观察记录追加一份副本。只改动 `project` 或 `discovery_tokens` 不会触发追加，会话与用户提示也维持原有匹配。第一次分享文件之前，就要去掉其中的私密细节。
 
 ## 用法
 
@@ -149,6 +161,8 @@ npx tsx scripts/import-memories.ts windows-memories.json
    npx tsx scripts/export-memories.ts "windows" windows-memories.json
    ```
 
+   趁还没有任何人导入文件，现在就去掉其中的私有路径与其他私密细节。修改一个别人已经导入过的文件，会让他们为每个发生变化的会话摘要或观察记录多出一份副本（参见上文「去重判定策略」）。
+
 2. **分享 JSON 文件**，渠道可以是：
 
    - GitHub gist
@@ -206,7 +220,7 @@ npx tsx scripts/import-memories.ts windows-memories.json
 ## 安全特性
 
 ✅ **去重**：不会重复导入已有记录
-✅ **事务性**：导入要么全部成功、要么整体回滚（数据库始终保持一致）
+✅ **显式拒绝**：被拒绝的行会连同其在输入中的位置一并报告
 ✅ **只读导出**：导出脚本以只读模式打开数据库
 ✅ **依赖顺序**：先导会话，后导观察记录/会话摘要
 ✅ **校验**：开始前先确认数据库存在
@@ -224,6 +238,8 @@ npx tsx scripts/export-memories.ts "" all-project.json --project=my-app
 ```
 
 ### 按类型导出
+
+单独使用 `type:<id>` 查询时，会按已保存的类型 ID 选取观察记录，并附带其所属的会话。可用 `--project=name` 把导出限定在某个项目内。
 
 ```bash
 # 只导出发现类记录
@@ -275,7 +291,7 @@ npx tsx scripts/import-memories.ts linux.json
 
 ### 部分导入
 
-导入中途失败时，事务会整体回滚——数据库保持原状。修好问题后重试即可。
+某个请求中途失败时，此前已被接受的行会保持已导入状态，脚本以非零状态码退出。按报告的问题修复后，重新导入同一文件即可：去重机制会跳过已经恢复过的行。被拒绝的行同样会导致非零退出状态，并给出其在导出文件中的原始位置。
 
 ## 贡献记忆集
 
@@ -311,3 +327,24 @@ npx tsx scripts/export-memories.ts "bugfix error handling" bugfix-patterns.json
 ```bash
 npx tsx scripts/export-memories.ts "performance optimization caching" perf-tips.json
 ```
+
+## 导出完整的 work-state 清单
+
+上文中的记忆导出脚本导出的是观察记录、会话摘要与用户提示。要用 `work_state_write` 写入的待办清单，请改用本地 worker 的 `GET /api/work-state/export` 端点。它以 JSON 返回完整的有序历史（包括已关闭的条目），不受 MCP 文本上限约束。
+
+在 worker 运行的前提下，从包含你想导出的工作状态的检出（checkout）里运行以下命令。worker 端口是 `~/.claude-mem/settings.json` 中的 `CLAUDE_MEM_WORKER_PORT`；未设置时，macOS 与 Linux 上的默认值为 `37700 + (your user id % 100)`（Windows 上请从 `settings.json` 读取）：
+
+```bash
+WORKER_PORT=$(jq -r '.CLAUDE_MEM_WORKER_PORT // empty' ~/.claude-mem/settings.json)
+WORKER_PORT=${WORKER_PORT:-$((37700 + $(id -u) % 100))}
+curl --fail-with-body --get "http://127.0.0.1:$WORKER_PORT/api/work-state/export" \
+  --data-urlencode "cwd=$PWD" \
+  --data-urlencode 'list=release' \
+  --output work-state.json
+```
+
+省略 `list` 可导出该检出可见的全部公共 work-state 清单，包括其配置的别名、worktree 父项目与被收编（adopted）的项目。共享 My Work 的内部记录始终排除在外。响应包含 `version: 1`、主 `project`、该检出的 `projects`、所选的 `list`（或 `null`）以及一个 `entries` 数组。历史为空时返回 `entries: []`。
+
+每个条目都保留其本地 `id`、来源 `project`、（存在时的）`scope_project`、`list_name`、`fields` 与 `created_at_epoch`。数组已经按 worker 的重放顺序排列，不要按本地 ID 重新排序。先按 `scope_project ?? project` 与 `list_name` 分组，再按数组顺序依次应用补丁。不带 `task` 的字段更新清单状态；指名了 `task` 的字段更新对应条目。后写入的值生效，`null` 表示清除字段。这样可以在不新建任务标识的情况下，保留当前状态与已记录的 done/dropped 转变。这些 ID 只在本安装内标识记录，不能跨设备对应。
+
+`work_state_read` 保持原有的文本响应不变。其 MCP 结果元数据中包含 `claude-mem/truncated`；为 true 时，文本也会指引到这个导出端点。无论 `includeClosed` 取值如何，导出始终包含已记录的关闭项。导出是只读的，且包含明文的工作状态：请慎重选择存放位置，分享之前先检查文件内容。这只是一个导出格式，不是 work-state 的导入或同步格式。

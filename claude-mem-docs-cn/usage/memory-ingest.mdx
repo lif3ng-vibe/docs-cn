@@ -14,11 +14,11 @@ Claude Code 会维护自己的 **auto-memory**——它为自己提炼的 markdo
 
 `<encoded-cwd>` 是仓库的绝对路径，其中除字母和数字外的每个字符都被替换成 `-`（例如 `/home/you/code/my_app` → `-home-you-code-my-app`）。超过 200 字符的名字会被 Claude Code 截到 200，并在末尾加一段短哈希。
 
-`claude-mem memory ingest` 会把这些主题文件**直接**导入你的记忆数据库，成为观察记录。
+`claude-mem memory ingest` 会把这些主题文件**直接**导入你的记忆数据库，成为观察记录。支持带字节顺序标记（BOM）的 UTF-8 文件，frontmatter 与 Markdown 标题均可解析。只含 frontmatter 的文件视为空文件跳过。
 
 ## 为什么它不花一分钱
 
-auto-memory 是**已经提炼好的**——每个主题文件与观察记录生成器产出的是同一类成品。所以 memory ingest **不会**再跑一遍 Haiku 生成管线，而是直接经由 claude-mem 现有的观察记录存取接口（content-hash 去重 + Chroma 同步）把每个文件的正文存起来。对已提炼好的内容再跑一遍生成，既会损失信息，又是在为负价值买单。
+auto-memory 是**已经提炼好的**——每个主题文件与观察记录生成器产出的是同一类成品。所以 memory ingest **不会**再跑一遍 Haiku 生成管线，而是直接经由 claude-mem 现有的观察记录存取接口（content-hash 去重 + 本地索引）把每个文件的正文存起来。对已提炼好的内容再跑一遍生成，既会损失信息，又是在为负价值买单。
 
 `MEMORY.md` 索引会被跳过——它只是个链接列表，本身不带知识。
 
@@ -51,7 +51,7 @@ npx claude-mem memory ingest --all
 
 | 参数 | 效果 |
 |------|--------|
-| *(none)* | 来源 = 你运行命令所在仓库的 memory 目录。 |
+| *(none)* | 使用所在仓库的 memory 目录。若设置了 `CLAUDE_CODE_PROJECT_DIR_NAME`，则改为读取 Claude Code 配置目录下的 `projects/<name>/memory/`。 |
 | `--source <dir>` | 从指定的 `memory/` 目录摄取。该目录必须位于 Claude Code 的 projects 目录（`~/.claude/projects`，或 `$CLAUDE_CONFIG_DIR/projects`）之内；除此之外的路径，包括指向其外的符号链接，都会被拒绝。 |
 | `--all` | 扫描 `~/.claude/projects/*/memory/` 下的每一个目录。 |
 | `--dry-run` | 零花费的解析加统计。不启动 worker，不写数据库。请先运行这一步。 |
@@ -83,9 +83,13 @@ metadata:
 
 `metadata.type`（例如 `project`、`feedback`、`reference`、`user`）和 `metadata.originSessionId` 会被一路携带；没有 frontmatter 的文件按正文原样存储。
 
+这些字段接受单行带引号的值。单引号值中的撇号写成两个（`name: 'Don''t forget the cache'`）；双引号值会解码 YAML 转义，包括转义引号、反斜杠与 Unicode 字符。普通值与单引号值以及 Markdown 正文中的反斜杠序列保持字面原样。这个小型 frontmatter 解析器不解析多行 YAML 标量。
+
 ## 幂等性
 
 摄取可以放心重复执行。观察记录在插入时按 content-hash 去重，已导入过的文件会报告为 `already-imported` 并跳过——只有新增或有变动的文件才会入库。
+
+即使文件保持同一标题且 `CLAUDE_MEM_DEDUP_ENABLED=true`，发生变化的正文也会被存储。原生笔记采用精确内容去重；针对生成观察记录的「仅按标题合并」不会丢弃笔记修订，也不会丢弃共享同一标题的不同主题文件。更早的修订版本仍然可用。
 
 汇总行会报告结果：
 
