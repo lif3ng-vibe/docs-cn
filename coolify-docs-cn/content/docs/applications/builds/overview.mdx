@@ -35,7 +35,7 @@ import { Box2, BrowserCode, Layers, Package } from 'reicon-react';
 
 ## 构建在哪里运行
 
-默认情况下，Coolify 在部署服务器上执行镜像构建。
+默认情况下，Coolify 在部署服务器上执行镜像构建。Docker Compose 与 Docker Image 应用始终使用部署服务器。
 
 [构建服务器](/core/infrastructure/servers/build-servers)把构建占用的 CPU、内存和磁盘与运行应用的服务器分开。构建服务器不能运行已部署的资源。构建完成的镜像必须能通过所配置的镜像仓库路径供部署服务器获取。
 
@@ -47,11 +47,11 @@ import { Box2, BrowserCode, Layers, Package } from 'reicon-react';
 
 ## 构建缓存
 
-在缓存可用时，Docker 会复用未变化的构建层。在 **Advanced**（高级）下，**Disable Build Cache**（禁用构建缓存）会强制每个构建步骤重新执行。
+在缓存可用时，Docker 会复用未变化的构建层。在 **高级（Advanced）> 构建（Build）** 下，把 **Build cache**（构建缓存）设为 **Rebuild from scratch every time**（每次从头重建）会强制每个构建步骤重新执行。
 
 Coolify 默认把 `SOURCE_COMMIT` 排除在构建之外，这样不同的提交可以复用未变化的层。仅当构建本身需要提交值时，才在 **高级（Advanced）> 构建（Build）** 下把 **Source commit availability**（源提交可用性）设为 **Available during build**（构建期间可用）。
 
-某次部署必须在无缓存层的情况下执行 Coolify 生成的构建时，使用 **Force deploy (without cache)**（强制部署，不使用缓存）。自定义的 Docker Compose 构建命令则自行控制缓存标志。
+某次部署必须在无缓存层的情况下构建时，使用 **Deploy (without cache)**（不使用缓存部署）或 **Redeploy (without cache)**（不使用缓存重新部署）。对于自定义的 Docker Compose 构建命令，当命令中没有 `--no-cache` 时，Coolify 会为其添加该标志。
 
 ## 把构建出的镜像推送到镜像仓库
 

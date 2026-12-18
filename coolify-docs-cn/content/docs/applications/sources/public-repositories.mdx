@@ -7,6 +7,8 @@ description: 无需创建 Git 来源或部署密钥，直接部署公开 Git 仓
 
 仓库无需身份验证即可通过 HTTPS 克隆时，使用 **Public Repository**（公开仓库）。
 
+对于自定义 Git 主机上的私有仓库，也可以使用 **Public Repository**（公开仓库），并添加用户名，以及密码或访问令牌。请阅读[使用 HTTPS 凭据](/applications/sources/other-providers#使用-https-凭据)。
+
 ## 创建应用
 
 <Steps>
@@ -36,7 +38,7 @@ Coolify 询问时选择部署服务器。
 
 ### 检查仓库
 
-粘贴 HTTPS URL，选择 **Check Repository**（检查仓库）。
+粘贴 HTTPS URL，选择 **Check repository**（检查仓库）。
 
 Coolify 会加载仓库与分支信息。如果 URL 中带有 GitHub 分支路径（例如 `https://github.com/ShadowArcanist/netviz/tree/v2`），Coolify 会预选该分支；否则请在继续前核对所选分支。
 
@@ -44,6 +46,8 @@ Coolify 会加载仓库与分支信息。如果 URL 中带有 GitHub 分支路�
 <Step>
 
 ### 配置并部署
+
+查看[智能扫描](/applications/builds/smart-scan)，了解检测到的 Dockerfile、Compose 文件与环境变量模板。更改 **Base directory**（基础目录）后请重新扫描，并确认任何变量导入。
 
 选择 [**Build pack**](/applications/builds/overview)（构建包）、基础目录及其他必需的构建设置。应用需要公开访问时，配置内部端口与域名。
 

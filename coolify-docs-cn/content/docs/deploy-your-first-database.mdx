@@ -151,7 +151,10 @@ Redis 容器在内部监听端口 `6379`。你需要映射一个临时宿主机�
 在资源列表中：
 
 - 搜索 **Redis**
-- 点击 **Redis**
+- 点击 **Redis / Valkey**
+- 选择 **Redis 8**
+
+Valkey 9 是默认镜像。它是 Redis 的一个分支（fork），使用相同的 `redis-cli` 命令，因此你在本指南中也可以选择它。
 
 Coolify 会用生成的设置和凭据创建一个 Redis 数据库资源。
 
@@ -458,11 +461,11 @@ Coolify MCP 可以检查和启动现有资源，但其当前的工具无法创�
 
 </Callout>
 
-完成[设置 Coolify MCP](/mcp/setup) 后，为这个端到端工作流创建一个 `root` 令牌，然后把 Redis 的 UUID 或准确名称告诉你的客户端。提示词需要检查 Redis、启动 Redis，并读取其敏感连接信息。`deploy` 令牌无法执行读取操作，而 `read:sensitive` 无法启动数据库。
+完成[设置 Coolify MCP](/mcp/setup) 后，为这个端到端工作流创建一个 `root` 令牌，然后把 Redis 的 UUID 或准确名称告诉你的客户端。提示词需要检查 Redis、启动 Redis，并读取其敏感连接信息。不含 `deploy` 的令牌无法启动数据库，不含 `read:sensitive` 的令牌无法读取其连接信息。
 
 <Callout type="warning" title="教程结束后请吊销 root 令牌">
 
-`root` 令牌会绕过 `read`、`write` 和 `deploy` 端点检查，并能返回支持的敏感数据。它仍然只限于当前团队使用，但其权限超出了日常 MCP 使用所需。完成这次首次部署后请吊销它。
+`root` 令牌会绕过 `read`、`write`、`delete` 和 `deploy` 端点检查，并能返回支持的敏感数据。它仍然只限于当前团队使用，但其权限超出了日常 MCP 使用所需。完成这次首次部署后请吊销它。
 
 </Callout>
 

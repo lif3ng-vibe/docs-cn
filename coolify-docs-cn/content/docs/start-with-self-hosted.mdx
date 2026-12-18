@@ -39,7 +39,7 @@ import {
 
 <CoolCallout icon={ArrowsRight} title="简要版">
 
-Coolify 需要 2 个 CPU 核心、2 GB 内存和 10 GB 磁盘空间才能运行。如果你的服务器满足这一配置，用下面的安装脚本即可安装 Coolify：
+Coolify 需要 2 个 CPU 核心、2 GB 内存和 10 GB 磁盘空间才能运行。如果你的服务器满足这一配置，请在 root shell 中运行安装脚本。如果你以具备 sudo 权限的用户身份登录，请先运行 `sudo -i`：
 
 ```sh
 curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
@@ -124,9 +124,9 @@ curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 | 系统分支 | 发行版 | 备注 |
 | :--- | :--- | :--- |
 | Debian 系 | Debian, Ubuntu | Ubuntu 非 LTS 版本：请用手动安装 |
-| Red Hat 系 | CentOS, Fedora, Red Hat, AlmaLinux, Rocky, TencentOS, Asahi | 部分变体可能需要手动预装 Docker |
+| Red Hat 系 | CentOS, Fedora, Red Hat, AlmaLinux, Rocky, Amazon Linux 2023, TencentOS, Asahi | 部分变体可能需要手动预装 Docker；Amazon Linux 2 不受支持 |
 | SUSE 系 | SLES, SUSE, openSUSE | 支持 |
-| Arch 系 | Arch Linux | 支持 |
+| Arch 系 | Arch Linux，以及 `/etc/os-release` 的 `ID_LIKE` 中含 `arch` 的发行版，例如 Manjaro、EndeavourOS、CachyOS、Garuda | 支持 |
 | Alpine 系 | Alpine Linux | 支持 |
 | Raspberry Pi OS | Raspberry Pi OS（64 位） | 请使用 64 位镜像 |
 
@@ -332,7 +332,7 @@ Coolify 也能在更小的服务器上运行（例如 1 个 CPU 核心、512 MB 
 ---
 
 ### 1. 运行安装脚本
-打开终端，以 root 或具备 sudo 权限的用户 SSH 登录服务器，然后运行以下命令：
+通过 SSH 连接到服务器。如果你以具备 sudo 权限的账户登录，请先运行 `sudo -i` 进入 root shell。然后以 root 身份运行以下命令：
 ```sh
 curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 ```
@@ -349,6 +349,17 @@ curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
   
   查看[脚本源码](https://github.com/coollabsio/coolify/blob/v4.x/scripts/install.sh)
   
+  </Accordion>
+  <Accordion title="安装 preview 或 nightly 版本">
+
+  加上 `--preview` 或 `--nightly` 即可安装对应通道的最新版本。安装器还会把实例的[更新通道](/core/instance-management/update#选择更新通道)切换到该通道。
+
+  ```sh
+  curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash -s -- --nightly
+  ```
+
+  Preview 版本是 beta 版和发布候选版本。Nightly 构建经过的测试更少，可能包含破坏性变更。请只在你能够重建的实例上使用。
+
   </Accordion>
 </Accordions>
 
@@ -371,6 +382,8 @@ curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 <Callout type="danger" title="保护你的管理员账户">
 
   **请在安装完成后立即创建管理员账户。谁先到达注册页面，谁就能成为实例管理员并获得你服务器的 root 权限。**
+
+  在没有账户的实例上，Coolify 会在启动后开放一个 10 分钟的窗口，用于创建第一个管理员。如果出现 **设置窗口已关闭（Setup window closed）** 且尚无任何账户，请在服务器上运行 `docker restart coolify`，并在 Coolify 启动后重新加载页面。
 </Callout>
 
 ---
@@ -507,11 +520,13 @@ sed -i "s|PUSHER_APP_SECRET=.*|PUSHER_APP_SECRET=$(openssl rand -hex 32)|g" /dat
 ---
 
 ### 6. 创建 Docker 网络
-创建 Coolify 用来连接其内部服务的 Docker 网络：
+创建 Coolify 用来连接其内部服务的 Docker 网络。当 Docker 能够分配 IPv6 子网时用 IPv6 创建，无法分配时则不带 IPv6：
 
 ```sh
-docker network create --attachable coolify
+docker network create --attachable --ipv6 coolify || docker network create --attachable coolify
 ```
+
+网络启用 IPv6 后，代理背后的应用拿到的是 IPv6 访问者的真实地址，而不是 Docker 网关地址。参见[应用看到的是 Docker 网关 IP 而不是客户端 IP](/troubleshoot/applications/wrong-client-ip)。
 
 ---
 
@@ -536,6 +551,8 @@ docker compose --env-file /data/coolify/source/.env -f /data/coolify/source/dock
 <Callout type="danger" title="保护你的管理员账户">
 
   **请在安装完成后立即创建管理员账户。谁先到达注册页面，谁就能成为实例管理员并获得你服务器的 root 权限。**
+
+  在没有账户的实例上，Coolify 会在启动后开放一个 10 分钟的窗口，用于创建第一个管理员。如果出现 **设置窗口已关闭** 且尚无任何账户，请在服务器上运行 `docker restart coolify`，并在 Coolify 启动后重新加载页面。
 </Callout>
 
 搞定！现在可以开始使用 Coolify了。
@@ -802,9 +819,11 @@ Coolify 跑起来之后，先在安装 Coolify 的这台服务器上部署点东
 
 | 变量 | 必填 | 说明 |
 | :--- | :--- | :--- |
-| `ROOT_USERNAME` | 是 | 3-255 个字符。允许：字母、数字、空格、下划线和连字符。 |
-| `ROOT_USER_EMAIL` | 是 | 必须是有效邮箱格式且 DNS 记录有效，最长 255 个字符。 |
-| `ROOT_USER_PASSWORD` | 是 | 至少 8 个字符，须包含大写、小写、数字和特殊符号。 |
+| `ROOT_USERNAME` | 否 | 3-255 个字符。允许：字母、数字、空格、下划线和连字符。默认为 `Root User`。 |
+| `ROOT_USER_EMAIL` | 是 | 必须是有效的邮箱格式，最长 255 个字符。域名无需存在邮件 DNS 记录。 |
+| `ROOT_USER_PASSWORD` | 是 | 至少 8 个字符，须包含大写、小写、数字和特殊符号。密码不得出现在已知的数据泄露记录中。 |
+
+只要设置了 `ROOT_USER_EMAIL` 和 `ROOT_USER_PASSWORD`，Coolify 就只会依据这些值创建 root 账户，浏览器端的注册也会保持关闭。如果某个值无效，安装器会显示无法创建 root 用户的原因，注册页面也会提示你重新运行安装器。重新运行安装器会替换 `/data/coolify/source/.env` 中旧的 `ROOT_USER_*` 值。
 
 <Tabs items={['Automated', 'Manual']}>
 <Tab value="Automated" icon={Autobrightness2}>
@@ -838,10 +857,12 @@ nano /data/coolify/source/.env
 添加：
 
 ```sh
-ROOT_USERNAME=RootUser
-ROOT_USER_EMAIL=example@example.com
+ROOT_USERNAME='RootUser'
+ROOT_USER_EMAIL='example@example.com'
 ROOT_USER_PASSWORD='StrongPassword123!'
 ```
+
+每个值都放入单引号中（值本身含单引号时改用双引号）。如果值带有空格却没有引号，Coolify 将无法读取 `.env` 文件，所有页面都会返回 HTTP 500。
 
 然后运行：
 
@@ -919,19 +940,19 @@ docker compose --env-file /data/coolify/source/.env -f /data/coolify/source/dock
 
 | 变量 | 默认值 | 可选值 |
 | :--- | :--- | :--- |
-| `REGISTRY_URL` | `ghcr.io` | `ghcr.io`, `docker.io` |
+| `REGISTRY_URL` | `docker.io` | `docker.io`, `ghcr.io` |
 
 <Tabs items={['Automated', 'Manual']}>
 <Tab value="Automated" icon={Autobrightness2}>
 
 ```sh
-env REGISTRY_URL=docker.io bash -c 'curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash'
+env REGISTRY_URL=ghcr.io bash -c 'curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash'
 ```
 
 如果你不是以 `root` 登录：
 
 ```sh
-sudo -E env REGISTRY_URL=docker.io bash -c 'curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash'
+sudo -E env REGISTRY_URL=ghcr.io bash -c 'curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash'
 ```
 
 </Tab>
@@ -947,7 +968,7 @@ nano /data/coolify/source/.env
 添加：
 
 ```sh
-REGISTRY_URL=docker.io
+REGISTRY_URL=ghcr.io
 ```
 
 然后运行：
@@ -961,7 +982,7 @@ docker compose --env-file /data/coolify/source/.env -f /data/coolify/source/dock
 
 <Callout type="tip" title="提示">
 
-  安装 Coolify 之后，也可以按上述步骤更换镜像仓库源。
+  安装 Coolify 之后，可以按上述步骤更换镜像仓库源，也可以在 **设置 > 更新** 中通过 **Docker registry（镜像仓库）** 选项更换。
 </Callout>
 
 </Tab>
@@ -1071,14 +1092,18 @@ services:
 
 端口号可以通过 Coolify `.env` 文件（`/data/coolify/source/.env`）中的 `APP_PORT` 变量修改。不过，覆盖文件能让你控制端口*如何*绑定——这是 `.env` 做不到的。
 
-把 Coolify UI 只绑定到 localhost，使其只能经由反向代理访问：
+把 Coolify UI 只绑定到 localhost，使其只能经由反向代理或隧道访问。Coolify 自己的 Compose 文件已经发布了 `8000`、`6001`（实时）和 `6002`（终端）端口。Docker Compose 会把新的 `ports:` 列表追加到这些端口之后而不是替换它们，所以要使用 `!override`：
 
 ```yaml
 services:
   coolify:
-    ports:
+    ports: !override
       - "127.0.0.1:8000:8080"
+      - "127.0.0.1:6001:6001"
+      - "127.0.0.1:6002:6002"
 ```
+
+`!override` 会用这些值精确替换端口列表。如果你在 `.env` 中改过 `APP_PORT` 或 `REVERB_PORT`，请用那些值作为宿主机端口（而不是 `8000` 和 `6001`），容器端口保持 `8080` 和 `6001` 不变。运行上面的校验命令，并确认 `coolify` 服务的每个发布端口都是 `host_ip: 127.0.0.1`。
 
 或者干脆关闭端口，完全依赖 Docker 网络（在已为 Coolify 控制台启用并配置 Coolify Proxy 时很有用）：
 
