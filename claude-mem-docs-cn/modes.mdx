@@ -37,15 +37,40 @@ export CLAUDE_MEM_MODE="code--fr"
 Mode: Code Development (code)
 ```
 
+## 项目级模式
+
+单个项目可以使用自己的模式，其他所有项目则继续沿用 `CLAUDE_MEM_MODE`。在项目根目录（即存放 `.git` 的那个目录）放一个 `.claude-mem.json` 文件：
+
+```json
+{
+  "mode": "code--gstack"
+}
+```
+
+- Claude-Mem 每次收到提示都会读取该文件，因此改动从下一轮提示起生效，对已在运行的会话同样如此。
+- 生效的是工作目录与检出根目录之间最近的那个 `.claude-mem.json`。家目录下的此类文件会被忽略，因此绝不可能一次性影响所有项目。
+- 文件缺失或为空、JSON 损坏、没有 `mode` 字段、或模式不存在——这几种情况都表示该项目改用全局模式。观察记录绝不会因为这个文件而中断。
+- 同时打开的两个项目各自按自己的模式记录，使用各自的观察类型和提示词。
+- 该项目会话开始时的记忆注入同样使用它自己的模式，因此回访到的也是它自己的那类笔记。
+- 运行 `/set-mode` 可以帮你写入该文件。`/mode-creator` 可以创建仅属于该项目的新模式。worker 上的 `GET /api/modes` 会列出所有可选模式。
+
+### GStack 会话
+
+运行 [GStack](https://github.com/garrytan/gstack) 技能的会话，会在第一次看到 GStack 自带命令（`gstack-update-check` 或 `gstack-config`）时自行切换到 `code--gstack`。切换发生在该命令被记录之前，已经记录的内容不会改变。在 `.claude-mem.json` 中选定模式的项目仍保留该模式：这个文件永远优先。
+
 ## 创建自定义模式
 
 运行 `/mode-creator`，通过交互式问答设计一个面向特定领域的记忆体系。它会帮你挑选观察类型和概念标签，编写并校验模式，安装到 `~/.claude-mem/modes/` 下并激活，可顺便配置 Telegram 警报，然后重启 worker，并在启动上下文中验证当前激活的模式。
 
-数据目录里的自定义模式在插件升级后依然保留。worker 会先查找用户模式，再查找内置模式；继承型自定义模式也仍然可以使用 `code` 这样的内置父模式：
+数据目录里的自定义模式在插件升级后依然保留。与内置模式 ID 同名的用户文件无法取而代之：例如 `~/.claude-mem/modes/code.json` 会被忽略并作为错误记录。想定制内置的 `code`，请使用 `code--<name>` 覆盖模式，它会继承内置父模式：
 
 ```text
 ~/.claude-mem/modes/code--architecture-practice.json
 ```
+
+与内置模式不冲突的自定义 ID 会从用户模式目录加载。`CLAUDE_MEM_MODES_DIR` 仍是开发和测试用的显式覆盖项，可提供任意 ID。应用继承之后，所有已加载的模式都必须具备完整的提示词，以及合法的观察类型和概念。
+
+无效的模式内容会被记录并拒绝，日志中带有其文件路径以及缺失或非法的键。模式文件缺失时会先记录日志，再回退到经过校验的内置 `code`；如果内置回退本身也无效，则直接抛出错误。
 
 不要编辑插件缓存里的文件——插件更新时它们可能被整体替换。
 
@@ -88,6 +113,16 @@ Telegram 有两条相互独立的发送路径。会话收尾（wrap-up）在 Cla
 |---------|---------|-------------|
 | **Chill** | `code--chill` | 产出的观察记录更少。只记录“重新发现会很痛苦”的内容——已上线的功能、架构决策和不明显的坑。跳过例行工作和显而易见的改动。 |
 
+### GStack 模式
+
+记录 GStack 工作流（office hours、plan、build、review、QA、ship、retro）的战略层：决定了什么、浮出了哪些需求证据、交付了什么。
+
+| 模式 | Mode ID | 说明 |
+|------|---------|-------------|
+| **Code + GStack** | `code--gstack` | 代码工作之外，另加六种战略类型：`scope-decision`、`demand-signal`、`design-choice`、`quality-gate`、`eureka`、`shipped`。运行 GStack 的会话会自行切换到该模式。 |
+| **GStack Strategic** | `gstack` | 只要战略层，不含代码级细节。 |
+| **GStack Strategic (Chill)** | `gstack--chill` | 只记录关键时刻：“如果不足以让 Garry 从椅子上坐直，就跳过。” |
+
 ### 多语言代码模式
 继承代码模式的全部行为，但指示 Claude 用目标语言生成**全部**记忆产物（标题、叙述、事实、摘要）。
 
@@ -123,6 +158,8 @@ Telegram 有两条相互独立的发送路径。会话收尾（wrap-up）在 Cla
 | **乌克兰语** | `code--uk` | Українська |
 | **越南语** | `code--vi` | Tiếng Việt |
 
+想在其他语言中使用 Chill，可以把两个 ID 串联起来：`code--chill--ko` 只记录 Chill 会保留的内容，并用韩语书写。参见[模式继承](#模式继承)。
+
 ### 邮件调查模式
 专门用于分析成批邮件（例如 FOIA（信息自由法）公开文件、企业档案）的模式。重点是识别实体、关系、时间线事件和关键话题。
 
@@ -136,6 +173,34 @@ Telegram 有两条相互独立的发送路径。会话收尾（wrap-up）在 Cla
 - `anomaly`：可疑模式或异常之处
 - `conclusion`：调查结论或判定
 
+### 群聊模式
+对来自 [iMessage 群聊观察器](https://github.com/thedotmack/claude-mem/blob/main/docs/imessage-group-observer.md) 的会话自动启用，无论 `CLAUDE_MEM_MODE` 设成了什么；编码会话仍保持已配置的模式。在 `.claude-mem.json` 中选定的模式依然优先。它记录群体决定了什么、承诺了什么、提出了什么请求，以及是谁说的，并且绝不记录成员的隐私细节。
+
+**ID**：`group-chat`
+
+**观察类型**：
+- `decision`：群体达成一致或做出的选择
+- `commitment`：有人承诺要做的某件事
+- `request`：有人向群体或某个人提出的请求
+- `plan`：群体打算做、但还没有唯一负责人的事项
+- `idea`：尚无人附议的提议
+- `update`：向群体汇报的消息——交付了什么、出了什么故障、有什么变动
+- `shared`：有人分享的链接、文档或文件
+
+### GBrain 模式
+对通过 [`claude-mem gbrain import`](/gbrain-import) 发送的页面自动启用，无论 `CLAUDE_MEM_MODE` 设成了什么；编码会话仍保持已配置的模式。该导入命令也会为其会话指定此模式。它记录每个 GBrain 页面上的持久知识，并在事实中引用页面 slug，跳过空页面和占位页面，且绝不记录第三方的隐私细节。
+
+**ID**：`gbrain`
+
+**观察类型**：
+- `person`：某人是谁、担任什么角色、与所有者有何关联
+- `company`：公司或组织做什么、由谁运营
+- `project`：项目或产品的用途、有哪些人参与、进展如何
+- `meeting`：会议、通话或事件，含时间、参与者和结果
+- `decision`：已敲定的事项，含由谁决定、何时决定
+- `idea`：尚未敲定的提议、计划或悬而未决的问题
+- `fact`：其他值得日后检索的持久事实
+
 ## 模式继承
 
 系统支持用 `--` 分隔符实现继承。例如，`code--es` 的含义是：
@@ -144,3 +209,10 @@ Telegram 有两条相互独立的发送路径。会话收尾（wrap-up）在 Cla
 3.  把子配置合并进父配置（子项覆盖父项）。
 
 这样可以做出轻量的“remix”模式——只改动特定方面（比如语言提示），核心定义保持原样。
+
+一个模式 ID 可以串联多个覆盖段。父模式之后的每一段都对应一个 `parent--segment` 文件，按从左到右的顺序合并。例如，`code--chill--ko` 的含义是：
+1.  加载 `code`（父）配置。
+2.  把 `code--chill` 合并进去。
+3.  再把 `code--ko` 合并进结果。
+
+当两个覆盖段设置了同一个键时，靠右的胜出。Chill 和语言模式改动的是不同的提示词，因此 `code--chill--ko` 与 `code--ko--chill` 行为一致。你自己的覆盖段也按同样方式串联，例如 `code--chill--architecture-practice`。如果链路中有任何文件缺失，Claude-Mem 会记录日志并回退到 `code`。

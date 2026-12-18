@@ -9,6 +9,17 @@ description: "安装 Claude-Mem 插件，获得跨会话的持久记忆（persis
 
 ## 快速开始
 
+### 当 AI agent 代用户安装时
+
+1. 如果用户在场，就在他们的电脑上运行 `npx claude-mem install --setup browser --runtime worker`。即使 agent 的终端没有 TTY，这也会打开浏览器设置。`--provider` 与 `--no-auto-start` 保持不设。
+2. 交互式终端会询问一个可选的工作邮箱；如果用户填写了邮箱，还会询问一条可选留言。两个提问都可以按 Enter 跳过，没有 TTY 的终端则两者都跳过。在它准备本地运行时期间，请保持终端运行。当它打印 **Continue setup in your browser** 时，如果页面没有自动打开，就在用户的浏览器中打开打印出来的 URL。如果你无法打开用户的浏览器，就把这个 URL 原样交给用户，让他们在同一台电脑上打开。
+3. 把浏览器的控制权交给用户。由他们自己选择 agent、集成与技能，设置偏好，在本地记忆与 30 天云同步（Cloud Sync）试用之间做出选择，并自行完成所有登录。首个按月试用包含私有 Work View，且无需绑卡。云同步会把保存的提示词、记忆与摘要共享给该账号；在你批准该设备之后，Work View 会共享分组、进度、评审与已发布的链接。
+4. 先等安装器报告结果，再确认设置完成。集成失败的安装必须如实报告为部分安装。
+
+如果用户不在场，运行 `npx claude-mem install --setup defer` 先准备好运行时，把各项选择留待用户完成。他们下次打开 My Work 时会被带到 GUI；已有的 agent 集成也会在会话开始时显示引导（onboarding）链接。不带 `--provider` 或 `--ide` 的普通无 TTY 安装同样会把设置延后。不要替用户回答 agent、集成、技能或账号的选择。
+
+如果你只有一个远程沙箱，就把这条浏览器命令交给用户在自己的电脑上运行；沙箱里的浏览器无法配置用户本地的 agent。
+
 ### 方式一：Grok Bot
 
 Grok Bot 没有宿主 hook，可以独立于 Cursor 或 Claude Code 单独安装。默认使用 CMEM Pro 托管记忆：
@@ -27,25 +38,30 @@ npx claude-mem install --ide grok-bot
 npx claude-mem install
 ```
 
-交互式安装器分三步走——先装运行时，再登录，最后挑选记忆提供商（provider）：
+标准交互式安装从终端开始，然后打开网页 GUI 完成配置——即使你在已经设置完成的机器上重新运行安装器，也是如此。`--ide <id>` 与 `--disable-auto-memory` 会预置 GUI 中对应的选项。`--runtime worker` 同样会保留浏览器设置环节。
 
-1. **选择 agent 并安装运行时**。自动预选检测到的 agent，包括 OpenCode、OMP、Cursor 与 Codex CLI。只有当你选了 Claude Code 且未检测到它时，才会提议安装 Claude Code。宿主下载或安装失败时，会回到 agent 选择这一步，方便重试或换一个。随后检查 Bun 与 uv，把插件文件复制进 marketplace 目录，注册插件并安装依赖。
-2. **登录。**`--provider claude` 会跳过此步（记忆运行在你自己的 Anthropic 套餐上）。CLI **不会**索要邮箱，而是发起 OAuth 配对（`POST https://cmem.ai/api/installer/oauth/start`），打印设备码 `XXXX-XXXX`，在浏览器中打开 `authorization_url`，并轮询直到你完成认证。无需绑卡。
-3. **选择记忆提供商**。**CMEM Pro 为预选项**——选中它会打开结账/试用链接，轮询至账号状态变为 `ready`，写入 `~/.claude-mem/settings.json` 并重启 worker。其他选项：你个人的 OpenRouter、Gemini、Anthropic 套餐，或 `--provider host`（本地回环观察器）。
+1. **在终端开始**。输入工作邮箱以接收产品更新，或按 Enter 跳过。如果填写了邮箱，还可以附一句话，说明你在做什么、需要什么帮助。随后安装器会检查 Bun、复制插件文件、安装依赖，并把 `claude-mem` hook 启动器放到你的 PATH 上（参见 [hooks 如何接入 claude-mem](#hooks-如何接入-claude-mem)）。使用 GUI 期间请保持终端运行。
+2. **选择 agent、集成与技能**。GUI 会列出受支持的 agent，并预选检测到的那些。选择要配置哪些集成、要启用哪些捆绑技能。Claude Code 原生的 auto-memory 默认保持开启，除非你明确选择关闭。安装某个 claude-mem 集成并不会顺带安装其宿主应用；要装上缺失的 Claude Code 宿主，需要单独勾选确认。
+3. **选择记忆的使用方式**。设置环节会用你已登录的可用 agent 整理近期工作。历史很长时这可能耗时数分钟：设置最多等待 3 分钟，然后自行继续，整理工作则在后台进行。如果其推理不可用，你可以选择把哪些会话发送给 cmem.ai 整理，或直接继续新工作。随后在本地记忆与 On The Go 之间选择。本地记忆使用你现有的 Anthropic 套餐，无需 claude-mem 登录。On The Go 则把云同步接到你当前的记忆提供商上。首个 30 天按月试用无需绑卡，之后绑卡即可按每月 $12 继续；$99 的年付方案在注册时支付。已有云同步与 Pro 账号可以用当前套餐连接设备。
+4. **完成设置**。查看连接说明与可选的历史导入，然后在 GUI 中完成。云同步用户可以打开自己的[私有 Work View](https://cmem.ai/work)，跨已连接的 agent 跟进自己的工作。安装器会在终端报告结果。
+
+在终端里共享邮箱时，claude-mem 版本号与操作系统会连同邮箱和你可选的留言一起发送到 `https://cmem.ai/api/waitlist`，并把这一偏好保存进 `~/.claude-mem/settings.json`。已保存的登记会在以后的安装中跳过这两个提问。`CLAUDE_MEM_ONLINE_OPTIN=false` 与 `CI` 会抑制这个询问。你可以选择是否在 GUI 中共享匿名用量数据；用量共享遵循 `DO_NOT_TRACK`、`CI` 以及此前保存的决定。
+
+脚本化或高级安装仍保留命令行流程：显式的 provider 标志、`--no-auto-start` 与服务器运行时都维持原有命令行行为。带显式 `--ide` 的无人值守安装同样保持其已配置的自动化行为。`--provider claude` 使用你的 Anthropic 套餐；`--provider codex`、`--provider gemini`、`--provider openrouter` 对应相应提供商；`--provider host` 使用本地宿主观察器。依赖个人 API 密钥的提供商在无人值守运行时要求已配置好密钥。
 
 需要无头模式（headless）或已经登录？安装器实际写入的设置见 [CMEM Pro（手动 / 无头）](/cmem-pro-headless)。
 
 ### 记忆提供商选项
 
-- **CMEM Pro / claude-mem observer（预选）**——记忆不经你的套餐，走 `https://cmem.ai/api/inference/v1`，模型为 `cmem-observer`。**30 天免费试用**，之后订阅或切换回退。回退（fallback）是**事件驱动**的：当网关停止为账号提供服务（额度用尽、订阅失效或密钥被拒）时才设置 `CLAUDE_MEM_PRO_FALLBACK_AT`，而不是在试用期结束当天；此后记忆改用你的 Anthropic 套餐。参见 [CMEM Pro（手动 / 无头）](/cmem-pro-headless)。
+- **CMEM Pro / claude-mem observer**——记忆不经你的套餐，走 `https://cmem.ai/api/inference/v1`，模型为 `cmem-observer`。回退（fallback）是**事件驱动**的：当网关停止为账号提供服务（额度用尽、订阅失效或密钥被拒）时才设置 `CLAUDE_MEM_PRO_FALLBACK_AT`，而不是在试用期结束当天；此后记忆改用你的 Anthropic 套餐。参见 [CMEM Pro（手动 / 无头）](/cmem-pro-headless)。
 - **你自己的 OpenRouter 密钥**——记忆不经套餐，花你的 OpenRouter 额度运行。base URL 留空（或填 `https://openrouter.ai/api/v1`）。**切勿**把个人 `sk-or-` 密钥发给 cmem.ai 推理网关。
 - **Gemini API 密钥**——记忆不经套餐，用你的 Gemini 密钥运行。
-- **Anthropic 套餐**（`--provider claude`）——记忆与你的 Claude 套餐共用用量。会跳过登录步骤；本地安装只在注册时联系 cmem.ai 一次，用于生成登录链接，附带的用量摘要只有数字（观察记录数量与 token 总量，不含提示词、路径或项目名），除此之外不向 cmem.ai 发送任何东西。会提示你选择用于压缩观察记录的 Claude 模型（Haiku / Sonnet / Opus）。
+- **Anthropic 套餐**（`--provider claude`）——记忆与你的 Claude 套餐共用用量。会跳过登录步骤。本地安装只在你愿意共享时，才把邮箱与可选留言（附 claude-mem 版本号和操作系统）发给 cmem.ai，并在设置生成登录链接时发送一份只含数字的用量摘要（观察记录数量与 token 总量，不含提示词、路径或项目名）；除非你在浏览器设置中选择上传提示词，否则不会向 cmem.ai 发送任何其他内容。显式的命令行 provider 流程会让你选择用于压缩观察记录的 Claude 模型（Haiku / Sonnet / Opus）。
 - **宿主观察器（可选）**——`--provider host` 通过本地回环复用已登录的 agent。无需 API 密钥。参见 [Grok Bot 集成](/grok-bot)。
 
 ### 跳过登录
 
-交互式运行时，`--provider claude` 会跳过登录步骤。非交互运行（无 TTY，例如由 AI agent 运行安装器）且未指定 `--provider` 时，全新安装默认采用 Anthropic 套餐，已有配置则沿用原提供商。每次跳过登录的非交互安装都会在最后打印一条可选的登录链接；它属于尽力而为（best-effort），绝不阻塞、也不改变退出码，设置了 `CI` 时直接跳过。本地安装只在注册时联系 cmem.ai 一次，用于生成登录链接，附带的用量摘要只有数字（观察记录数量与 token 总量，不含提示词、路径或项目名）；除此之外不向 cmem.ai 发送任何东西。你随时可以重新运行 `npx claude-mem install` 完成 CMEM Pro 配对，或手写设置文件（[手动 / 无头](/cmem-pro-headless)）。
+在 GUI 中选择本地记忆，或使用 `--provider claude`，即可跳过 claude-mem 登录。普通的无人值守安装会把各项选择延后到引导环节，而不是替你选定账号。显式的脚本化安装可以保留其已配置的 provider；带显式 `--ide` 且未指定 provider 的全新脚本化安装则使用 Anthropic 套餐。本地安装只在你愿意共享时，才把邮箱与可选留言（附 claude-mem 版本号和操作系统）发给 cmem.ai，并在设置生成登录链接时发送一份只含数字的用量摘要（观察记录数量与 token 总量，不含提示词、路径或项目名）；除非你在浏览器设置中选择上传提示词，否则不会向 cmem.ai 发送任何其他内容。你随时可以重新运行 `npx claude-mem install` 完成 CMEM Pro 配对，或手写设置文件（[手动 / 无头](/cmem-pro-headless)）。
 
 ### 方式三：插件市场
 
@@ -58,14 +74,73 @@ npx claude-mem install
 
 两种方式都会自动配置 hooks 并启动 worker 服务。开一个新 Claude Code 会话，就能看到先前会话的上下文自动加载进来。
 
-> **重要**：Claude-Mem 在 npm 上有发布，但 `npm install -g claude-mem` 装的**只是 SDK/库**，**不会**注册插件 hooks，也不会启动 worker 服务。请始终通过 `npx claude-mem install` 或上面的 `/plugin` 命令安装。
+仅通过市场安装时没有安装器这一步，因此插件会在首个会话启动时自行放置 `claude-mem` 启动器（见下文）。启动器编译期间，第一个会话可以在没有记忆上下文的情况下运行；下一个会话就有了。运行一次 `npx claude-mem install` 即可避免这段空窗。
+
+> **重要**：Claude-Mem 在 npm 上有发布，但 `npm install -g claude-mem` 装的**只是 SDK/库**，**不会**注册插件 hooks，也不会启动 worker 服务。请始终通过 `npx claude-mem install` 或上面的 `/plugin` 命令安装。若全局 npm 安装的 `claude-mem` 在 PATH 上排在 hook 启动器之前，会把后者遮蔽掉；参见[故障排查](/troubleshooting#hooks-中找不到-claude-mem-命令)。
+
+### hooks 如何接入 claude-mem
+
+每个 Claude Code hook 都是一条不带 shell 的短命令：`claude-mem hook claude-code <event>`（worker 启动项是 `claude-mem start`）。Claude Code 在 PATH 上查找 `claude-mem` 并直接运行它，因此运行时 hooks 在任何平台上都不需要 bash，Windows 也无需为此安装 Git Bash。唯一的例外是 Setup hook：它仍通过 bash 运行，但只在 `claude --init` / `--maintenance` 时触发。
+
+这种 exec 形式（`"command": "claude-mem", "args": [...]`）需要 **Claude Code 2.1.139 或更高版本**。更旧的 Claude Code 会忽略 `args`，转而运行裸的 `claude-mem`，而后者只会打印用法说明，因此不会捕获任何记忆。检测到 Claude Code 版本过旧时，`npx claude-mem install` 与 `npx claude-mem doctor` 会给出警告；请用 `claude update` 更新。
+
+这里的 `claude-mem` 是一个小型编译版启动器，不是 npm CLI。它负责找到已安装的插件、在 Bun 下运行 hook，并在发生任何失败时以退出码 0 结束，因此绝不阻塞会话。
+
+| | 启动器位置 | PATH |
+|---|---|---|
+| macOS / Linux | `~/.local/bin/claude-mem` | 若 `~/.local/bin` 尚不在 PATH 上，则追加进你的 shell rc 文件 |
+| Windows | `%LOCALAPPDATA%\claude-mem\bin\claude-mem.exe` | 追加进你的用户 Path |
+
+- `npx claude-mem install` 与 `npx claude-mem update` 负责编译并放置启动器；已放置的启动器仍是当前版本时会跳过编译。
+- 仅通过市场安装的情况由一个额外的 SessionStart 条目兜底：`node ${CLAUDE_PLUGIN_ROOT}/scripts/ensure-launcher.cjs`。它在启动时运行，在启动器缺失或过期时放置或刷新启动器。
+- 如果无法让启动器生效，会话启动时会显示：
+
+  ```
+  claude-mem: memory hooks are not active: <reason>. Fix: run `npx claude-mem install`, then restart Claude Code.
+  ```
+
+- PATH 变更之后，请重启终端或 IDE，让 Claude Code 继承新的 PATH。
+- `npx claude-mem doctor` 会显示 **Hook launcher** 一行，说明 `claude-mem` 在 PATH 上解析到哪里、它是不是启动器。参见 [hooks 中找不到 claude-mem 命令](/troubleshooting#hooks-中找不到-claude-mem-命令)。
+- `npx claude-mem uninstall` 会删除启动器二进制文件；它不会动你的 shell rc 文件与用户 Path，并打印出需要删除的那一行。
+
+## 在 Codex 中使用 Claude-Mem
+
+安装 Codex 集成之后，用 `npx claude-mem codex` 启动终端。启动器会先显示 Claude-Mem 横幅，再把终端交给 Codex。用 `npx claude-mem codex desktop .` 可以在 Codex Desktop 中打开当前工作区。这两条命令使用的都是已安装的 Codex 客户端及其现有账号与设置。
+
+在本地 Desktop 聊天中，选择 Claude-Mem 插件的 **Verify Claude-Mem capture and fresh-session recall** 提示词，或调用 `codex-setup` 技能。它会带你完成一次用完即弃的编辑，检查本地 worker 的捕获回执，然后给你一段提示词，让你在另一个全新的聊天里验证自动回忆。捕获可能在 worker 写入详细摘要之前就已完成。该技能为全新聊天提供了一个就绪检查。插件自带回执检查器，因此这条流程无需 npm 下载。如果 Codex 要求你批准访问本地 worker，检查器只会读取当前检出（checkout）的捕获证据。如果 Codex 要求你审查 Claude-Mem 的 hooks，请在 Codex 中完成审查，并在批准之后开启新聊天。该检查可以读取旧版 worker 暴露出来的带作用域的 Codex 捕获记录；待处理工作计数则要求使用当前 worker。
+
+在 macOS 或 Linux 上做发布验证时，先构建检出，再运行 `python3 scripts/smoke-codex-experience.py`。传入 `--codex /path/to/codex` 可以检查 Desktop 捆绑的运行时。
+
+## 验证 harness 连接
+
+在你想测试的检出中开一个新的 agent 会话，让它执行一个无害的文件操作，其中包含一个有辨识度的测试事实。请使用你不介意存入项目记忆的事实。然后从该检出检查 worker：
+
+```bash
+npx claude-mem connection codex
+```
+
+Codex 捕获轮次结束之后，从同一检出检查确切的文件与细节：
+
+```bash
+npx claude-mem connection codex --session "<capture session ID>" \
+  --file "<test filename>" --fact "<exact test detail>" --startup --wait 30
+```
+
+该指示器会报告 worker 是在等待捕获、等待启动上下文，还是已就绪。就绪之后，开一个全新的 Codex 聊天来验证自动回忆。省略 `--wait` 表示只读取一次；等待超时会返回退出码 2。在脚本中加 `--json` 即可读取 `recallReadiness`。
+
+为你的 harness 指定捕获来源：`codex`、`cursor`、`devin`、`opencode`、`hermes`、`grok-build` 或 `grok-bot`。该命令会为最近 15 分钟内启动的最新匹配会话显示本地证据，并把存储的提示词、工具事件与观察器生成的笔记分开列出。待处理的观察器计数只是进行中工作的一个快照；没有笔记也可能意味着观察器认为没有值得保留的内容。
+
+用 `--since <epoch-ms>` 把检查锚定到测试开始的时刻，用 `--session <content-session-id>` 指定某一轮的会话，或在 harness 使用了不同的已保存项目键时用 `--project <name>`。脚本化检查中，`--json` 会打印同样的回执。该命令读取的是本地 worker；托管 worker 与仅通过 MCP 的连接需要在它们各自的执行环境中验证。
+
+要验证自动回忆，先把测试事实从检出中移除，然后在同一 harness 里开一个新会话，问它有什么变化，且不要透露答案。确认模型没有使用记忆工具，也没有读取该文件。然后允许使用记忆工具，再单独检查确切细节的回忆。已保存的观察记录与正确的启动摘要，也可能同时伴随启动上下文中缺失某个细节的情况。
+
+对于能在提交提示词时返回上下文的 hooks（包括 Codex 与 Devin），参见[语义上下文设置](/configuration)。可选的 `CLAUDE_MEM_SEMANTIC_INJECT` 设置会加入一组数量有限的相关笔记。如果这些笔记仍未涵盖所需细节，请改用显式的观察记录检索。
 
 ## 系统要求
 
-- **Node.js**：20.0.0 或更高
-- **Bun** ≥ 1.0（缺失时由 `npx claude-mem install` 自动安装）
-- **uv**（缺失时自动安装——为 Chroma 的嵌入服务提供 Python）
-- **Claude Code** 或其他受支持的宿主（Cursor、Grok Bot、Windsurf、OpenCode、Codex CLI、Antigravity CLI、OpenClaw）
+- **Node.js**：20.x 系列需 20.19 或更高版本，或 22.12 及更高版本
+- **Bun** ≥ 1.2.16（Hook 启动器由 Bun 编译，该步骤依赖它；缺失时由 `npx claude-mem install` 安装）。macOS 27 上经签名的启动器需要 1.4.1 或更新版本。
+- **Claude Code** 2.1.139 或更高版本（首个支持 exec 形式 hook `args` 的版本），或其他受支持的宿主（Cursor、Grok Bot、Windsurf、OpenCode、Codex CLI、Antigravity CLI、OpenClaw）
 - **SQLite 3**：通过 `bun:sqlite` 内置提供
 
 ## 高级安装
@@ -97,14 +172,18 @@ npm run worker:status
 
 #### 1. 自动安装依赖
 
-依赖由 `npx claude-mem install` 与 `npx claude-mem repair` 自动安装。重活（安装 Bun + uv、在插件缓存目录里跑 `bun install`）都在可见的安装器进度条背后完成。通过插件市场完成的安装则由 Setup hook（`version-check.js`）补齐：若插件声明的依赖缺失，它会在插件根目录运行 `bun install`，装完自行写入 `.install-version` 标记。只有这一步之后依赖仍缺失时，才会提示 `run: npx claude-mem@latest install`；它总是以退出码 0 结束，绝不阻塞会话。在 Windows、macOS 与 Linux 上均可跨平台工作。
+依赖由 `npx claude-mem install` 与 `npx claude-mem repair` 自动安装。重活（安装 Bun、在插件缓存目录里运行 `bun install`、编译 hook 启动器）都在可见的安装器进度条背后完成。在 Windows、macOS 与 Linux 上均可跨平台工作。
+
+插件还自带一个 Setup hook（`version-check.js`）：当插件声明的依赖缺失时，它会在插件根目录运行 `bun install`，并在依赖装好之后写入 `.install-version` 标记。Claude Code 只在 `claude --init`、`claude --init-only` 与 `claude -p --maintenance` 时触发 Setup，绝不会在插件安装、更新或普通会话启动时触发——因此若某次市场安装的依赖缺失，请运行 `npx claude-mem install`（或 `claude --init-only`）。Setup hook 总是以退出码 0 结束。
 
 #### 2. 验证插件安装
 
-确认 hooks 已在 Claude Code 中配置：
+确认 hooks 已在 Claude Code 中配置，且启动器已在 PATH 上：
 
 ```bash
 cat plugin/hooks/hooks.json
+command -v claude-mem && claude-mem --version   # 打印启动器协议号，例如 1
+npx claude-mem doctor                            # "Hook launcher" 一行
 ```
 
 #### 3. 数据目录位置
@@ -114,7 +193,7 @@ cat plugin/hooks/hooks.json
 - 数据库：`~/.claude-mem/claude-mem.db`
 - PID 文件：`~/.claude-mem/.worker.pid`
 - 端口文件：`~/.claude-mem/.worker.port`
-- 日志：`~/.claude-mem/logs/worker-YYYY-MM-DD.log`
+- 日志：`~/.claude-mem/logs/claude-mem-YYYY-MM-DD.log`
 - 设置文件：`~/.claude-mem/settings.json`
 
 可用环境变量覆盖：
@@ -146,9 +225,11 @@ curl -s "http://127.0.0.1:${CLAUDE_MEM_WORKER_PORT}/api/sync/status"
 
 ## 升级
 
-通过插件市场更新时，升级是自动的。经外部升级（例如 `claude plugin update`）之后，Setup hook 会补装新版本缺少的运行时依赖，并自行刷新版本标记。只有依赖仍然缺失时，才会让你运行 `npx claude-mem@latest install`。
+claude-mem 会自我更新：它每天一次检查所有者指定的发布版本，并趁你不在时安装（参见[自动更新](/auto-update)）。手动更新请运行 `npx claude-mem update`。PATH 上的启动器是版本稳定的：它不包含 claude-mem 逻辑，因此更新通常无需更换启动器。当某次更新确实需要更新的启动器时，启动时的 SessionStart 自愈机制会编译它，期间首个会话可能缺少记忆上下文。`npx claude-mem update` 一步完成插件、依赖与启动器的刷新。如果更新之后依赖仍缺失，请运行 `npx claude-mem@latest install`。
 
-完整版本历史见 [CHANGELOG](https://github.com/thedotmack/claude-mem/blob/main/CHANGELOG.md)。
+`update`（也可写作 `upgrade`）会保留你已配置的 provider、模型、运行时、账号与偏好。它会刷新已保存的 agent 选择，而不会重新打开设置向导，也不会重复询问可选的邮箱、遥测与 auto-memory 问题。没有已保存 agent 选择的旧安装会刷新共享插件，并保留现有 agent 配置。如果 provider 选择或 API 密钥缺失，交互式更新只追问缺失的那部分设置；缺少 provider 凭据的无人值守更新则会报告需要修复的内容。想更改设置时，请运行 `npx claude-mem install`。
+
+完整版本历史见 [CHANGELOG](https://github.com/thedotmack/claude-mem/blob/main/docs/CHANGELOG.md)。
 
 ## 后续步骤
 

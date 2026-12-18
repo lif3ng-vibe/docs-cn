@@ -5,6 +5,8 @@ description: "匿名使用分析——默认开启，实现完全公开，一条
 
 # 遥测
 
+通过 Marketplace 安装时，首个 Claude Code 会话中会显示一次性告知，列明所收集的数据类别、退出手段，并附本页链接。这是面向用户的提示，不是模型上下文，也不构成同意决定。已在环境或配置中明确做出遥测选择的安装不会重复显示。
+
 Claude-mem 内置匿名使用分析（经 PostHog），帮助确定修复与新功能的优先级。
 
 **默认开启，退出制**（opt-out）：事件全部匿名，仅以随机安装 UUID 标识，且每个分析属性都要通过严格白名单——参见下文[收集了什么](#收集了什么)与[永不收集的内容](#永不收集的内容)。关闭遥测只需一条命令：
@@ -24,7 +26,7 @@ Claude-mem 只有单一埋点路径（`src/services/telemetry/instrument.ts` 中
 
 于是，单一数据源同时产出详尽的本地日志和极简、保隐私的遥测——两者永不漂移，而清洗只发生在遥测分支上。
 
-**关于会话回放**：PostHog 的会话回放（session replay）对 claude-mem **不适用**。回放记录的是浏览器 DOM 会话；claude-mem 是一个 Node 后台 worker，没有浏览器界面，因此无可回放，该功能从未启用。
+**关于会话回放**：PostHog 的会话回放（session replay）对 claude-mem **不适用**。回放记录的是浏览器 DOM 会话；claude-mem 唯一的浏览器界面是本地 My Work 查看器，它不加载任何 PostHog 浏览器 SDK——其使用计数（`work_view_opened`、`work_view_switched`、`work_view_hosted_plans_viewed`）上报给 worker，再由 worker 通过与其他事件相同的客户端和白名单发送——因此无可回放，该功能从未启用。
 
 ## 收集了什么
 
@@ -38,6 +40,8 @@ Claude-mem 只有单一埋点路径（`src/services/telemetry/instrument.ts` 中
 
 - **`observer_turn_rollup`：按会话累加器**。会话中的每次压缩都汇入一条持续更新的 rollup，仅在**会话结束时一次性发出**（取代此前每轮一条的 `session_compressed` 事件）。它携带说明清空原因的 `rollup_reason`（`session_end` | `worker_shutdown` | `safety_flush`），以及部分清空计数器 `window_seq`（正常的一次性会话为 `0`；仅当长驻会话触发周期性安全清扫时才出现 `0,1,2,…`）。
 - **`context_injected_rollup`：5 分钟时间窗累加器**，用于上下文注入。
+
+事件到达时，累加器会更新计数、求和值与样本计数。它们保留模型/原因的频次以及汇总所需的最新源字段，而不会在下次清空前为每一轮或每次上下文注入都保留一个对象。
 
 正是这套汇总模型把高流量事件流砍掉了约 99.9%。如今已不存在任何直接发出原始 `session_compressed` 或 `context_injected` 事件的代码路径——这类活动通往 PostHog 的唯一通道就是汇总。
 
@@ -70,13 +74,13 @@ Claude-mem 只有单一埋点路径（`src/services/telemetry/instrument.ts` 中
 | `is_update` | `false` | 本次安装是否覆盖已有安装 |
 | `interactive` | `true` | 安装器是否在交互式终端中运行 |
 | `install_method` | `npm` | 启动 CLI 的包管理器：npm / bun / pnpm / yarn |
-| `bun_version` / `uv_version` | `1.3.9` / `0.7.2` | 安装期间检测到的工具链版本 |
+| `bun_version` | `1.3.9` | 安装期间检测到的 Bun 版本 |
 | `claude_code_version` | `2.0.14` | 可检测到时的 Claude Code CLI 版本 |
 | `trial_days` | `30` | 安装器 CMEM Pro 试用要约的期限：30 天（较旧的事件可能报告 7 或 14 天） |
 | `trial_variant` | `test_30` | 试用分组标识：control_7 / test_14 / test_30；当前所有分组均为 30 天 |
 | `offer_surface` / `funnel_source` | `installer` / `installer` | 安装器要约曝光事件上的闭集来源标签 |
 | `stage` | `awaiting_checkout` | 安装器试用轮询阶段：awaiting_login / awaiting_checkout / awaiting_approval |
-| `phase` | `login` | 安装器 OAuth 配对阶段——闭集枚举：login / enrollment / deferred |
+| `phase` | `login` | 安装器 OAuth 配对阶段——闭集枚举：login / enrollment |
 | `provider_source` | `default` | 安装器如何确定提供商——闭集枚举：flag（显式给出 `--provider`）/ default（非交互全新安装回退到 claude）/ persisted（非交互运行复用已配置的提供商）/ prompt（交互式选择） |
 | `mode` | `code` | 当前的 claude-mem 模式 id（我们的模式列表） |
 | `model` | `claude-haiku-4-5` | 用于压缩的模型 id |
@@ -97,14 +101,16 @@ Claude-mem 只有单一埋点路径（`src/services/telemetry/instrument.ts` 中
 | `tokens_injected` | `17914` | 注入上下文的估算 token 数 |
 | `tokens_saved_vs_naive` | `144379` | 相比重新摸索这些工作所节省的估算 token 数 |
 | `search_strategy` | `timeline` | 构建该次注入的检索策略（我们的枚举） |
+| `read_method` | `render` | 在 `context_read_timed_out` 上：是哪次上下文读取越过了截止时限——我们的读取器方法的闭集枚举：render / readKeys / workState / hasObservations / projectsForCwd / searchObservations / searchSessions / searchUserPrompts |
+| `queue_wait_ms` | `0` | 在 `context_read_timed_out` 上：该次读取开始前，在其他上下文读取之后排队等待了多久 |
 | `db_observation_count`, `db_session_count`, `db_summary_count`, `db_project_count` | `92501`, `5243`, `9698`, `379` | 本地记忆数据库的行总数——仅计数，绝不涉及名称或文本 |
 | `db_size_mb` | `364.4` | 记忆数据库文件大小（MB） |
 | `install_age_days` | `104` | 距安装首次记录会话的天数 |
 | `obs_count_7d` / `obs_count_30d` | `1887` / `10357` | 最近 7 天 / 30 天存储的观察记录数 |
 | `days_since_last_obs` | `0` | 距最近一次存储观察记录的天数 |
 | `result_count` | `12` | 一次记忆检索返回的结果条数——仅计数，绝不包含结果或查询 |
-| `chroma_available` | `true` | 检索时向量检索后端是否可达——只反映可达性；零结果回退在此也报告 `true`，回退请通过 `fallback_reason` 统计 |
-| `fallback_reason` | `none` | 检索为何从向量检索回退：none / chroma_connection / chroma_error / chroma_not_initialized / chroma_zero_results——闭集枚举，绝非错误消息 |
+| `vector_available` | `true` | 本地向量检索是否给出了应答。零结果回退在此也报告 `true` |
+| `fallback_reason` | `none` | 检索为何从向量检索回退：none / vector_off / vector_unavailable / vector_timeout / vector_zero_results——闭集枚举，绝非错误消息 |
 | `invalid_output_class` | `idle` | 不可用压缩输出的粗分类：xml / idle / prose（`xml` = 形似预期格式但解析失败）——绝不包含输出本身 |
 | `consecutive_invalid_outputs` | `0` | 旧版不可用输出计数器，保留为已脱敏的数字字段 |
 | `respawn_triggered` | `false` | 旧版针对无效输出重启的恢复标志 |
@@ -124,9 +130,28 @@ Claude-mem 只有单一埋点路径（`src/services/telemetry/instrument.ts` 中
 | `error_mode` | `worker_unavailable` | 粗粒度 hook 失败模式：worker_unavailable / blocking_error——绝非错误消息 |
 | `consecutive_failures` | `3` | 连续发生的 hook 失败次数（fail-loud（失败即告警）计数器） |
 | `threshold_tripped` | `true` | 连续失败次数是否抵达 fail-loud 阈值 |
+| `worker_failure_reason` | `port_occupied_unknown` | 失败阈值处的可选观察。取值为 `port_occupied_unknown`、`port_unbindable`、`worker_ownership_unverified`、`recovery_budget_exhausted`、`worker_not_ready` 与 `worker_spawn_failed`。未知的监听者可能是 worker，也可能是其他程序。绝不发送端口、命令、PID 或错误消息 |
+| `pre_latch_state` | `false` | 是否由早于 fail-loud 锁存器（latch，13.24.18 之前）的 claude-mem 版本最后写入该计数器。为 `true` 时，`consecutive_failures` 可能包含来自该旧版本的失败 |
 | `skill_id` | `mem-search` | 调用了哪个内置 skill——`plugin/skills/` 目录名的闭集枚举，或 `other`。第三方 skill 名称绝不发送 |
 | `skill_source` | `first_party` | `first_party`（随包发布的 `plugin/skills/` skill）或 `third_party`（合并为 `skill_id: other`） |
 | `skill_trigger` | `tool` | skill 如何被调用：`tool`（宿主 Skill 工具）或 `prompt`（session-init 时键入 `/skill`）。绝不包含提示词正文 |
+| `view` | `suggested` | My Work 查看器当前屏幕所在的页面——查看器自身的闭集页面 id：setup / work / rules / suggested / past-focus。焦点区域计入 `work`，绝不按其名称上报。绝不是请求标题、提示词、观察记录、文件路径或检索文本 |
+| `previous_view` | `work` | 在 `work_view_switched` 上：查看器切离的来源页面（同一闭集列表） |
+| `cloud_sync_offer` | `cloud_sync_annual` | 在 `work_view_hosted_plans_viewed` 上：设置流程保留的云同步（Cloud Sync）套餐（如有）：cloud_sync_monthly / cloud_sync_annual——闭集枚举 |
+| `from_version` / `to_version` | `15.12.0` / `15.13.0` | 自动更新事件上：一次自动更新的起始 claude-mem 版本，以及它尝试安装的升级目标版本 |
+| `failure_stage` | `installer-exit` | 自动更新事件上：自动更新在哪一步失败——闭集枚举：install-moved-before-start / npx-not-found / installer-folder / installer-spawn / installer-exit / installer-node-unsupported / installer-timeout / installer-still-running / prove-install / superseded-by-another-update / restore-blocked-by-schema / schema-stamp-unreadable / supervisor-exception；若该次尝试由 worker 自行记录，则为 supervisor-vanished / supervisor-never-started / launch-supervisor。绝不是错误消息 |
+| `restore_result` | `restored` | 在 `auto_update_failed` 上：上一个版本的下场——闭集枚举：not-needed / previous-worker-unproven / not-attempted / restored / previous-not-published / previous-publication-unknown / restore-installer-failed / restore-unproven / unknown |
+| `feature` | `timeline` | `cli_command`、`mcp_tool_used` 与 `feature_used` 上的闭集 id。未知的 MCP 工具记为 `other`。绝不是自由格式的工具名 |
+| `corpus_action` | `query` | build / list / get / delete / rebuild / prime / query / reprime |
+| `transport` | `sse` | json / sse |
+| `question_length` | `short` | short / medium / long。问题本身绝不发送 |
+| `source` | `mac` | mac / photon / replay |
+| `setting` | `observe_on` | observe_on / observe_off / focus / default_focus / contacts / connect |
+| `access` | `ok` | ok / missing / no-permission / unreadable / unknown |
+| `token_estimate`, `observation_count`, `message_count`, `chat_count`, `group_count`, `direct_count`, `focused_count`, `windows_sent`, `windows_skipped`, `contact_count`, `line_count`, `type_count`, `concept_count`, `file_count`, `requested_limit`, `previous_observation_count`, `primed_count`, `observations_sent`, `observations_matching`, `observations_in_corpus`, `observations_truncated` | `12` | 仅计数 |
+| `has_project`, `has_types`, `has_concepts`, `has_files`, `has_query`, `has_date_range`, `has_description`, `was_primed`, `forced`, `is_group`, `include_direct`, `has_focus`, `has_default_focus`, `dry_run`, `worker_reachable` | `true` | 布尔值。焦点笔记的文本绝不发送 |
+
+当实时提示词带有符合条件的来源时间戳时，提示词捕获汇总会把 Hermes 与 Grok Bot 分开识别。这些聚合并不证明上下文确实到达了宿主模型。安装器事件、已存储的观察记录与新会话召回衡量的是安装流程的不同阶段。
 
 有一个值由服务端派生，而非客户端发送：PostHog 在数据摄取时先把请求发送方的 IP 解析为**粗粒度位置**（国家 / 地区 / 城市），然后才丢弃该 IP。客户端从不把 IP 附在任何事件上，原始 IP 也从不存储——参见[永不收集的内容](#永不收集的内容)。
 
@@ -134,13 +159,14 @@ Claude-mem 只有单一埋点路径（`src/services/telemetry/instrument.ts` 中
 
 | 事件 | 触发时点 | 额外属性 |
 |---|---|---|
-| `install_completed` | `npx claude-mem install` 完成 | `ide`、`provider`、`provider_source`、`runtime_mode`、`is_update`、`outcome`、`duration_ms`、`interactive`、`install_method`、`bun_version`、`uv_version`、`claude_code_version` |
+| `install_completed` | `npx claude-mem install` 完成。claude-mem 自动更新器发起的安装器运行不发送此事件，它们改为发送 `auto_update_applied` 或 `auto_update_failed` | `ide`、`provider`、`provider_source`、`runtime_mode`、`is_update`、`outcome`、`duration_ms`、`interactive`、`install_method`、`bun_version`、`claude_code_version` |
 | `installer_oauth_started` | 安装器打开了浏览器登录链接 | `version`——绝不包含链接、配对 id、密钥或设备码 |
 | `installer_oauth_completed` | 浏览器登录完成 | `version` |
 | `installer_oauth_timeout` | 登录轮询到达配对过期时间（服务端 `expires_in`，上限 30 分钟；服务端未给出时为 4 分钟） | `version`、`phase`（login / enrollment）、`duration_ms` |
-| `installer_oauth_start_failed` | `POST /api/installer/oauth/start` 未返回可用配对 | `version`、`outcome`（http_error / network / timeout / bad_body）、`interactive`、`phase`（login / deferred） |
-| `installer_oauth_deferred` | 跳过登录的非交互式安装在末尾打印了可选项的登录链接 | `version`、`interactive`（恒为 `false`） |
-| `install_failed` | 安装器中止 | `error_category`（我们的错误分类 id）、`interactive`、`install_method`、`claude_code_version` |
+| `installer_oauth_start_failed` | `POST /api/installer/oauth/start` 未返回可用配对 | `version`、`outcome`（http_error / network / timeout / bad_body）、`interactive`、`phase`（login / enrollment） |
+| `install_failed` | 安装器中止。claude-mem 自动更新器发起的安装器运行不发送此事件 | `error_category`（我们的错误分类 id）、`interactive`、`install_method`、`claude_code_version` |
+| `auto_update_applied` | 一次自动更新安装了升级目标版本，且其上的 worker 完成启动（见[自动更新](/auto-update)） | `from_version`、`to_version`；当 worker 记录到一次其 supervisor 已消失、但其安装已报告新版本的更新时，附 `failure_stage`（`supervisor-vanished`） |
+| `auto_update_failed` | 一次自动更新未能安装升级目标版本 | `from_version`、`to_version`、`failure_stage`、`restore_result` |
 | `pro_offer_viewed` | 安装器展示 CMEM Pro 要约 | `trial_days`、`trial_variant`、`offer_surface`（`installer`）、`funnel_source`（`installer`） |
 | `trial_email_submitted` | 用户提交邮箱以启动安装器试用流程 | 仅 `version`——绝不包含邮箱本身 |
 | `trial_link_sent` | 试用启动 API 接受请求并发送登录链接 | `version`、`duration_ms`——绝不包含邮箱、链接、配对密钥或设备码 |
@@ -150,15 +176,51 @@ Claude-mem 只有单一埋点路径（`src/services/telemetry/instrument.ts` 中
 | `worker_started` | 后台 worker 启动，且每 24h 存续期附加一条心跳 | `trigger`（start / heartbeat）、`duration_ms`、`ide`、`provider`、`mode`、`runtime_mode`、进程内存（`process_rss_mb`、`heap_used_mb`）、安装快照：`db_observation_count`、`db_session_count`、`db_summary_count`、`db_project_count`、`db_size_mb`、`install_age_days`、`obs_count_7d`、`obs_count_30d`、`days_since_last_obs`；真实启动时还附带崩溃检测：`previous_shutdown`（crash / clean / unknown），以及干净关闭后的 `previous_uptime_seconds` |
 | `observer_turn_rollup` | **按会话在会话结束时一次性发出**——按会话汇总，聚合该会话内的每一次压缩（已存储的观察记录、无效输出丢弃、失败与中止），取代每轮一条事件的做法 | `rollup_reason`（session_end / worker_shutdown / safety_flush）、`window_seq`、聚合的 `outcomes_*` 计数（含 `outcomes_aborted_deadline_exceeded`）、`total_tokens_input`、`total_tokens_output`、`total_cost_usd`、`avg_duration_ms`、`avg_compression_ms`、`top_model`、`top_abort_reason`（会话内被中止轮次中最常见的 `abort_reason`；仅在确有中止时出现）、`observed_model`、`observed_billing`、`observations_created`（该会话生成的观察记录总数——与 `total_cost_usd` 一同推算每条观察的成本）、`obs_type_*` 分桶求和、`window_start_ts`，外加它所汇总的逐轮字段（`provider`、`ide`） |
 | `context_injected_rollup` | 上下文注入（已存储记忆注入到新会话）的 5 分钟时间窗汇总 | 聚合的 `outcomes_ok` / `outcomes_error` 计数、`count`、`total_tokens`、`avg_tokens`、`total_observations_injected`（从缓存注入到提示词中的观察记录条数之和）、`total_tokens_saved_vs_naive`、`window_start_ts` |
-| `search_performed` | 执行了一次记忆检索（绝不包含查询文本） | `endpoint`、`outcome`、`duration_ms`、`result_count`、`search_strategy`、`chroma_available`、`fallback_reason` |
+| `work_state_usage_rollup` | 被捕获的工作状态活动与指令交接的 5 分钟汇总；worker 关闭时也会清空 | `platform`、`agent_role`、`instruction_state`、下文所述的各项计数器、`window_start_ts` |
+| `context_read_timed_out` | 一次本地上下文读取越过了 120 秒读取器截止时限，该次读取以及排在它后面的每一次读取都随之失败。SessionStart 上下文、后台缓存刷新与记忆检索的读取共用这个读取器。worker 会为下一次读取打开新的读取器。每次超时发一条。绝不包含项目名、路径或所读取的文本 | `read_method`、`queue_wait_ms`、`duration_ms`（该次读取运行了多久） |
+| `search_performed` | 执行了一次记忆检索（绝不包含查询文本） | `endpoint`、`outcome`、`duration_ms`、`result_count`、`search_strategy`、`vector_available`、`fallback_reason` |
 | `skill_invoked` | 调用了一个内置 skill——宿主 Skill 工具加载其指令，或用户在 session-init 时键入第一方 `/skill`。**不是**工作完成记录；没有 `duration_ms` / outcome。仅限 worker 路径。未知的 `/foo` 不发任何事件 | `skill_id`（闭集枚举 + `other`）、`skill_source`（`first_party` / `third_party`）、`skill_trigger`（`tool` / `prompt`）、`ide` |
+| `work_view_opened` | 本地 My Work 查看器（`http://localhost:37777`）在浏览器中被打开。页面通过 `POST /api/work-view/usage`（仅限环回与同源）上报，由 worker 发送；页面不加载任何 PostHog SDK | `view`（setup / work / rules / suggested / past-focus） |
+| `work_view_switched` | 查看器在自身页面之间切换——My Work、My Rules、Suggested、Past focus，或 setup 完成后进入 My Work | `view`、`previous_view` |
+| `work_view_hosted_plans_viewed` | 在 My Work 的托管记忆要约上点击了“查看套餐与价格”。通过同一个 `POST /api/work-view/usage` 上报 | 当 setup 保留了云同步套餐时附 `cloud_sync_offer` |
 | `worker_stopped` | 后台 worker 优雅关闭 | `uptime_seconds`、`shutdown_reason`（stop / restart / signal / idle） |
 | `supervisor_registry_degraded` | worker 无法写入它的进程注册表（`supervisor.json`，例如数据目录不可写），改为保存在内存中。每个降级 episode 只发一次，而非每次写失败都发 | `error_category`（文件系统错误码，如 `EACCES` / `EROFS` / `ENOSPC`，或 `unknown`） |
-| `worker_start_failed` | 本启动器启动的 worker 在就绪前死去。由启动它的启动器上报，绝不由只是等待其他启动器的 worker 的那一方上报 | `outcome`（`dead`）、`error_category`（崩溃可复现时为 `boot_crash`，否则为 `unreachable_after_boot`）；绝不包含崩溃文本——它留在本地日志里 |
+| `worker_start_failed` | 本启动器启动的 worker 在就绪前死去。由启动它的启动器上报，绝不由只是等待其他启动器的 worker 的那一方上报 | `outcome`（`dead`）、`error_category`（崩溃可复现时为 `boot_crash`，worker 端口无法绑定时为 `port_unbindable`，守护进程根本无法启动（如没有 Bun 运行时或 spawn 被拒）时为 `launch_failed`，否则为 `unreachable_after_boot`）；绝不包含崩溃文本——它留在本地日志里 |
 | `usage_limit_hit` | 观察者背后的 Claude 订阅把某个窗口报告为 `rejected`——由于观察者与被观察会话共用账户，这就是用户自己的 Claude Code 会话用量耗尽之时。每个耗尽窗口只发一次（以该窗口的重置时间去重；仍在封顶状态下重启 worker 会再发一次）。仅在观察者以订阅登录运行于 Claude 上时才会触发——API-key、Gemini 与 OpenRouter 观察者永远见不到它 | `limit_window`（five_hour / seven_day / seven_day_opus / seven_day_sonnet / overage / unknown）、`overage_status`（allowed / allowed_warning / rejected / unknown）、`is_using_overage`、`resets_in_minutes`、`ide`、`provider`、`observed_model`、`observed_billing` |
-| `hook_failed` | claude-mem hook 硬性失败——worker 超过 fail-loud 阈值仍不可达，或出现阻塞式错误 | `hook_type`、`error_mode`、`consecutive_failures`、`threshold_tripped` |
+| `hook_failed` | claude-mem hook 硬性失败——worker 超过 fail-loud 阈值仍不可达，或出现阻塞式错误 | `hook_type`、`error_mode`、`worker_failure_reason`、`consecutive_failures`、`threshold_tripped`、`pre_latch_state` |
+| `corpus_used` | 知识语料库（corpus）被构建、列出、读取、删除、重建、预热（prime）、查询或重新预热（reprime）。事件发生即发送（这类操作很少见）。不适用每日汇总 | `corpus_action`（build / list / get / delete / rebuild / prime / query / reprime）、`outcome`、`duration_ms`、`error_category`（not_found / not_primed / busy / shrink / forbidden / validation / setup / provider / timeout / disconnect / unknown）、`transport`（json / sse）、过滤标志（`has_project`、`has_types`、`has_concepts`、`has_files`、`has_query`、`has_date_range`、`has_description`）、过滤规模（`type_count`、`concept_count`、`file_count`、`requested_limit`、`timeline_depth_days`）、语料库规模（`observation_count`、`token_estimate`、`obs_type_*`、`was_primed`、`primed_count`、`result_count`）、重建（`forced`、`previous_observation_count`）、查询（`question_length` short / medium / long、`observations_sent`、`observations_matching`、`observations_in_corpus`、`observations_truncated`）。绝不包含语料库名称、描述、项目、文件路径、过滤文本、问题或答案 |
+| `messages_observer_started` | Messages 观察者启动（Mac 应用、Photon 线路或一次回放） | `source`（mac / photon / replay）、`outcome`、`dry_run`、`include_direct`、`chat_count`、`group_count`、`direct_count`、`focused_count`、`has_default_focus` |
+| `messages_observer_stopped` | 观察者进程停止 | 启动时的各字段，外加 `windows_sent` 与 `windows_skipped` |
+| `messages_window` | 一个会话窗口被交给 worker、被跳过、被排除，或在到达 worker 之前被丢弃。按结果按天求和 | `source`、`outcome`（worker 接受时为 `ok`，否则为 `error`）、`error_category`（`skipped` / `excluded` / `dropped` / `provider`）、`message_count`、`is_group` |
+| `messages_chats_listed` | 读取了聊天列表。按来源按天求和，且不含聊天计数（否则轮询式应用会虚增计数） | `source`、`outcome` |
+| `messages_checked` | 检查了 Messages 访问权限或 Photon 配置。按 access 取值按天求和 | `source`、`access`（ok / missing / no-permission / unreadable / unknown）、`worker_reachable`、`outcome` |
+| `messages_settings` | 一项 Messages 设置发生变更：观察哪些聊天、保存了一条焦点笔记（不含其文本）、开启了联系人名称，或连接了一条 Photon 线路 | `source`、`setting`（observe_on / observe_off / focus / default_focus / contacts / connect）、`outcome`、`has_focus`、`chat_count`、`contact_count`、`line_count`、`worker_reachable` |
+| `cli_command` | 有人运行了一条尚无专属事件的 `claude-mem` 命令。install、update、uninstall、`hook`、`start`、`telemetry`、help 与 version 不发送 | `feature`（命令名：doctor、search、backup、imessage 等） |
+| `mcp_tool_used` | 智能体调用了一个 MCP 工具。按工具按天求和 | `feature`（工具名，或 `other`）、`outcome`、`duration_ms` |
+| `feature_used` | 一个自成一 features 的 worker 路由运行了（settings、记忆保存、timeline、团队检索、My Work 编辑，以及覆盖表中的其余项）。按 feature 按天求和。capture、search、corpus、setup 与工作状态路由不包含在内——它们已有专属事件 | `feature`、`outcome`、`duration_ms` |
 | `error_occurred` | worker 返回 HTTP 5xx | `error_category` |
 | `$exception` | 真实错误被捕获，用于[错误追踪](#错误追踪)——受同意门控，且可由独立的紧急开关关闭 | 脱敏后的 `error_type` / `error_message` / `error_stack`、`occurrence_count`，外加白名单上下文。保留与脱敏的精确清单见[错误追踪](#错误追踪) |
+
+### 工作状态用量与诊断上限
+
+工作状态汇总只含计数。绝不包含任务标题、字段、提示词、项目名称、路径、原始会话或智能体 ID，也不包含推断出的模型。`platform` 是固定的受支持宿主名称、`other` 或 `unknown`；`agent_role` 是 `main`、`subagent` 或 `unknown`（与捕获使用同一个 subagent 判定）。
+
+| 计数器 | 度量对象 |
+|---|---|
+| `instruction_returned_count` | 其 instructions 包含工作状态规则的 MCP 服务器连接，在宿主完成初始化后计数。这是向宿主的一次交接，**不能证明宿主展示过它，也不能证明模型遵循了它**。宿主与智能体归属均为 `unknown`：一个 MCP 进程无法分辨自己在服务哪个会话。 |
+| `instruction_disabled_count` | 工作状态被关闭、因而没有该规则的 MCP 服务器连接。 |
+| `instruction_excluded_count`、`instruction_missing_count`、`instruction_unknown_count` | 由更早的版本发送，那些版本的 SessionStart hook 携带该规则。现行版本不发送它们：SessionStart 块只剩记忆时间线。 |
+| `captured_prompt_count`、`captured_session_count` | 新记录的、原始 hook 时间戳落在 30 天回放窗口内的非私密提示词，及其首个被捕获的会话/智能体范围。无时间戳的 transcript 提示词不计入。 |
+| `captured_tool_count`、`unidentified_tool_event_count` | 具有稳定 ID 的去重后已捕获工具调用；没有稳定 ID 的调用只计入第二个诊断计数器。两者都要求原始事件时间戳，且要求此前存在一个已知的公开轮次边界。记忆/项目/隐私/智能体排除规则仍然适用。 |
+| `native_todo_count` | 被捕获的 `TodoWrite`、`SetTodoList` 或 `update_plan` 调用，包括被排除在记忆生成之外的那些。当 `instruction_state=returned` 时，这是一个有用的“竞争待办”诊断指标，**不是不遵循指令的判定**。 |
+| `captured_read_count`、`captured_write_count` | post-tool 捕获看到的不同工作状态工具回执，归属于被捕获的宿主与智能体角色。 |
+| `mcp_read_count`、`mcp_write_count` | 本插件 MCP 服务器中的执行，包括 worker 尚未能应答之前的失败。智能体与宿主归属为 `unknown`。回执会留在本地 spool 中，直到 worker 能够收集它们。 |
+
+`captured_` 与 `mcp_` 两组读写计数器还各有一组以 `_ok_count`、`_error_count`、`_excluded_count`、`_disabled_count` 或 `_unknown_count` 结尾的结局计数器。只有明确保存的回执才能确立一次成功的写入。这两个来源可能观察到**同一次调用：绝不要把它们当作两份用量相加**。
+
+`instruction_state` 描述在该确切的本地会话/智能体范围中，先于该事件的最近一次已知交接。如今该规则经由 MCP 服务器的 instructions 到达宿主，而 instructions 不携带会话信息，因此现行捕获报告 `instruction_state=unknown`。晚于最近一次交接才发生的延迟活动为 `instruction_state=unknown`；更晚的 instructions 绝不追溯适用。没有原始时间戳的已捕获提示词与工具不计入。交接被观察到之前，它就是 `unknown`。直接的 MCP 调用、仅在 server 运行时进行的捕获、缺失的 hook 以及不可用的 worker，都可能让覆盖情况不可知。实时 Pi、OpenCode 与 OMP 的提示词回调带有其原始时序；Pi 即使在回放时也使用持久化的用户消息时间戳。通用 DSH 客户端调用与 OpenClaw 合成 init 路径缺乏经验证的提示词时序，因此仍在已捕获提示词/工具计数之外。OMP 有自己的有界平台标签；缺失稳定工具 ID 的调用只贡献“未识别到达”诊断。已经提供默认宿主的旧适配器，无法与显式报告宿主的那些区分开。计数器或事件的缺失并不是零用量或零遵循的证据；一个普通问题可能恰好无需任何写入。我们不计算任何遵循百分比，也不做任务分类。
+
+本地哈希回执键会在 30 天内抑制重复提示词、工具重放与跨 worker 重启的重复 spool 投递。活动时的清理至多每小时一次，移除较旧的回执；更旧的事件被丢弃而不是再次计数。即使分析处于关闭状态，也会维护一个本地、不含内容的公开/私密轮次位，因此在私密工作中重新加入时不可能复用之前的公开提示词。只有严格更新、带时间戳的公开提交才能重新打开公开覆盖，包括重复文本复用某个提示词行时；私密轮次在时间戳平局时获胜。这些键与该位都不发送给 PostHog。worker 使用既有的 30 秒同意缓存。遥测仍是尽力而为：退出会关闭分析，而在汇总清空之前崩溃可能丢失计数。该功能不回填过往版本。
 
 ## 错误追踪
 
@@ -223,10 +285,126 @@ Claude-mem 会把真实错误捕获为 `$exception` 事件，上报 PostHog Erro
 | 邮箱、用户名或任何 PII | 任何时候都不——邮箱、token、密钥与凭据同样会从错误文本中脱敏 |
 | Skill 参数、skill markdown 或提示词正文 | `skill_invoked` 只发送闭集的 `skill_id` / `skill_source` / `skill_trigger`。`tool_input.args` 与斜杠提示词的其余内容绝不离机 |
 | 第三方 skill 名称 | 合并为 `skill_id: other` + `skill_source: third_party`。未知的 `/foo` 斜杠命令根本不产生事件 |
+| 语料库名称、描述、问题或答案 | `corpus_used` 只发送操作、规模与过滤形态 |
+| 联系人名称、电话号码、聊天 id 或消息文本 | Messages 事件只发送计数、一个来源与一个闭集设置名 |
+| MCP 工具参数 | `mcp_tool_used` 只发送工具自身的名称、结局与耗时 |
 
 **唯一如实交代的例外：错误消息**。自[错误追踪](#错误追踪)加入以来，脱敏后的错误**消息与堆栈跟踪**确实会被收集（作为 `$exception` 事件）——这是对旧有“只有粗分类”姿态的有意变更，且受同意门控，并配有专用的[紧急开关](#如何退出（四种方式）)。原始路径、提示词、项目名称、源代码与模型输出仍然**绝不**收集——它们在错误文本离开你的机器之前就被剥掉了。
 
 分析属性有代码强制保障：它们走白名单（只有[收集了什么](#收集了什么)表中的字段才能幸存），而非黑名单。每个白名单字段要么是数字、布尔，要么是我们定义的闭集取值——不存在任何可能携带自由文本用户内容的分析字段。错误文本是唯一的自由文本通道，它走单独的先放行后脱敏清洗器。
+
+## 功能覆盖
+
+这是对面向用户的各表面的审计。“之前”指本来就会触发的事件；“现在”指为原本没有事件的表面新增的事件。成功的 hook 已由 `context_injected_rollup` 或 `observer_turn_rollup` 计入；为每个 hook 再加一条事件会抵消汇总的效果。`hook_failed` 仍然覆盖硬性失败的 hook。
+
+### 语料库
+
+此前没有任何语料库路由发出遥测。现在每条路由都发出 `corpus_used`。
+
+| 操作 | 路由 | 事件 |
+|---|---|---|
+| 创建 | `POST /api/corpus`、MCP `build_corpus` | `corpus_used`（`corpus_action=build`） |
+| 列出 | `GET /api/corpus`、MCP `list_corpora` | `corpus_used`（`list`） |
+| 读取单个 | `GET /api/corpus/:name` | `corpus_used`（`get`） |
+| 删除 | `DELETE /api/corpus/:name` | `corpus_used`（`delete`） |
+| 重建 | `POST /api/corpus/:name/rebuild`、MCP `rebuild_corpus` | `corpus_used`（`rebuild`），包括被拒绝的收缩 |
+| 预热（prime） | `POST /api/corpus/:name/prime`、MCP `prime_corpus` | `corpus_used`（`prime`） |
+| 查询 | `POST /api/corpus/:name/query`、MCP `query_corpus` | `corpus_used`（`query`） |
+| 重新预热（reprime） | `POST /api/corpus/:name/reprime`、MCP `reprime_corpus` | `corpus_used`（`reprime`） |
+
+### Messages
+
+在终端里运行 `claude-mem imessage` 会通过与其他每个 CLI 事件相同的同意门自行发送这些事件。Mac 应用（`integrations/imessage-mac/`）在不带你 shell 环境的情况下运行该命令的自己的副本，因此它看不到 `DO_NOT_TRACK`、`CLAUDE_MEM_TELEMETRY` 或自定义的 `CLAUDE_MEM_DATA_DIR`。所以它的事件绝不会从应用直接发往 PostHog：它们被交给本地 worker，由 worker 的同意门决定，因此下文每一种退出方式都同样覆盖该应用。没有 worker 运行时，应用的事件被丢弃，而不是排队。绝不发送聊天名称、电话号码、联系人名称、焦点文本或消息内容。
+
+| 用户行为 | 之前 | 现在 |
+|---|---|---|
+| 开始观察（Mac、Photon 或回放） | 无 | `messages_observer_started` |
+| 停止观察 | 无 | `messages_observer_stopped` |
+| 把一个会话窗口交给 worker | 无 | `messages_window` |
+| 列出聊天 | 无 | `messages_chats_listed` |
+| 检查 Messages 访问权限或 Photon 配置 | 无 | `messages_checked` |
+| 挑选聊天、设置焦点、保存联系人名称、连接线路 | 无 | `messages_settings` |
+
+### Skills
+
+每个内置 skill 在宿主加载它或用户键入它时本就发出 `skill_invoked`，这一点没有变化。这些 skill 是 `agent-cost-report`、`babysit`、`backup-setup`、`build`、`build-and-release`、`ccs-align`、`childhood`、`cloud-sync`、`design-is`、`do`、`gbrain`、`handoff`、`how-it-works`、`knowledge-agent`、`learn-codebase`、`make-plan`、`mem-search`、`mode-creator`、`oh-my-issues`、`owner-goals`、`pathfinder`、`release`、`request-progress`、`screenpipe`、`set-mode`、`smart-explore`、`standup`、`timeline-report`、`version-bump`、`weekly-digests`、`what-the`、`wowerpoint`。第三方 skill 记为 `skill_id=other`。未知的 `/foo` 不发任何事件。
+
+### CLI
+
+| 命令 | 之前 | 现在 |
+|---|---|---|
+| `install`、`update` / `upgrade` | `install_completed` / `install_failed` 以及安装器 OAuth 与试用事件 | 不变 |
+| `uninstall` / `remove` | `uninstall_completed` | 不变 |
+| `telemetry` | 退出命令本身 | 不变（无使用事件） |
+| `hook` | hook 硬性失败时为 `hook_failed`；成功即上文各汇总 | 不变 |
+| `start` | worker 真正启动时为 `worker_started` | 不变 |
+| `stop`、`restart`、`status`、`doctor`、`prune`、`repair`、`search`、`backup`、`restore`、`import`、`sync`、`memory`、`transcript`、`project`、`cleanup`、`adopt`、`mcp`、`worker`、`server`、`teambrain`、`messages`、`imessage`、`gbrain`，以及各 IDE 助手命令（`pi`、`gemini`、`kimi`、`hermes`、`grok`、`aider`、`devin`、`zcode`、`kiro`、`mcode`、`muse-code`、`atomcode`、`antigravity-cli`、`t3code`） | 无 | `cli_command` |
+
+### MCP 工具
+
+调用工具现在会发出 `mcp_tool_used`。其工作本身已有事件的工具仍会同时发出那个事件：`search` 还会发出 `search_performed`，语料库工具还会发出 `corpus_used`。用 `mcp_tool_used` 给工具计数，不要把它加进路由事件。
+
+| 工具 | 之前 | 现在 |
+|---|---|---|
+| `search` | worker 路由上的 `search_performed` | 另有 `mcp_tool_used` |
+| `build_corpus`、`list_corpora`、`prime_corpus`、`query_corpus`、`rebuild_corpus`、`reprime_corpus` | 无 | `mcp_tool_used` 与 `corpus_used` |
+| `timeline`、`dumb_search`、`get_observations`、`get_tool_uses`、`save_memory`、`important_workflow`、`smart_search`、`smart_unfold`、`smart_outline`、`work_state_read`、`work_state_write`、`team_brief`、`team_search`、`session_start_context`、`observation_add`、`observation_record_event`、`observation_search`、`observation_context`、`observation_generation_status`、`get_review_stack`、`import_review_cards` | 无（工作状态读写此前只体现在 `work_state_usage_rollup` 中） | `mcp_tool_used` |
+| 任何其他名称 | 无 | `mcp_tool_used`，`feature=other` |
+
+### Hooks
+
+| Hook | 之前 | 现在 |
+|---|---|---|
+| SessionStart `context` | `context_injected_rollup` | 不变 |
+| UserPromptSubmit `session-init` | 会话被压缩后为 `observer_turn_rollup`；键入的 skill 为 `skill_invoked` | 不变 |
+| PostToolUse 与 PostToolUseFailure `observation` | `observer_turn_rollup` | 不变 |
+| Stop `summarize`、SessionEnd `session-end` | 会话结束时为 `observer_turn_rollup` | 不变 |
+| PreToolUse `file-context`、文件编辑、用户消息与 subagent hook | 无成功事件；当处理器属于 context、session-init、observation、summarize、session-end、file-context 之一时，硬性失败为 `hook_failed` | 不变 |
+
+### Worker 路由
+
+这些路由已有事件：search（`search_performed`）、上下文注入（`context_injected_rollup`）、session init / observations / summarize / session-end（观察者汇总）、corpus（如今是 `corpus_used`）、setup（`setup_*`）、work-view 页面打开（`work_view_*`）、工作状态（`work_state_usage_rollup`）、spool 摄取（同一条捕获路径）。
+
+原本没有事件的路由现在会在完成时发出 `feature_used`：
+
+| Feature id | 路由 |
+|---|---|
+| `settings` | `POST /api/settings` |
+| `mcp_toggle` | `POST /api/mcp/toggle` |
+| `memory_save` | `POST /api/memory/save` |
+| `memory_ingest` | `POST /api/memory/ingest` |
+| `memory_import` | `POST /api/import` |
+| `memory_delete` | `DELETE` 一条观察记录、摘要、提示词或会话 |
+| `backup` | `POST /api/backup/run` |
+| `dedup_scan` | `POST /api/dedup/scan` |
+| `dedup_resolve` | `POST /api/dedup/candidates/:id/resolve` |
+| `project_merge` | `POST /api/projects/merge` |
+| `processing_repair` | `POST /api/processing` |
+| `team_search` | `POST /api/teambrain/search` |
+| `team_brief` | `GET /api/teambrain/brief` |
+| `timeline` | `GET /api/timeline` 与 `/api/timeline/by-query` |
+| `dumb_search` | `POST /api/dumb-search` |
+| `observations_read` | `POST /api/observations/batch` |
+| `observation_read` | `GET /api/observation/:id` |
+| `tool_uses_read` | `POST /api/tool-uses/batch` |
+| `sessions_read` | `POST /api/sdk-sessions/batch` |
+| `context_read` | `GET /api/context/recent` 与 `/api/context/preview` |
+| `context_semantic` | `POST /api/context/semantic` |
+| `advisor` | `POST /api/advisor-calls` |
+| `logs_clear` | `POST /api/logs/clear` |
+| `sync_import` | `POST /api/sync/setup/import-prompts` |
+| `sync_recovery` | `POST /api/sync/recovery/…` |
+| `work_review` | `POST /api/work-view/review` |
+| `work_rules`、`work_rules_load` | `POST /api/work-view/rules` 与 `…/load-in-claude-code` |
+| `work_focus`、`work_share` | `POST /api/work-view/focus` 与 `…/share` |
+| `work_suggestion` | `POST /api/work-view/suggestions` |
+| `work_refresh` | `POST /api/work-view/refresh` |
+| `work_continue`、`work_continue_stop`、`work_open_in_app` | 会话继续、停止与在应用中打开 |
+| `work_ledger`、`work_activity` | `POST /api/work-view/shared-ledger` 与 `…/activity` |
+| `work_agent_finished` | `POST /api/work-view/agents/mark-finished` |
+| `review_stack` | `POST /api/work-view/review-stack/…` |
+
+Health、logs、status 轮询与查看器页面的 GET 不在其列。打开 My Work 本就是 `work_view_opened`。
 
 ## 如何退出（四种方式）
 
@@ -283,3 +461,7 @@ CLAUDE_MEM_TELEMETRY_DEBUG=1
 ```
 
 `enabled` 字段只在你做出明确选择（安装器询问、`telemetry enable` 或 `telemetry disable`）之后才会出现。仅含 `installId` 的文件意味着尚未记录任何决定，默认值（开启）生效。删除该文件即彻底复位——下次使用时会生成全新的安装 ID。
+
+可选的 `noticeShownAt` 时间戳用于记住首次会话告知已经显示过。它不会启用或停用遥测，也不会创建安装 ID 或记录同意决定。
+
+配置更新会对完整的读和写做串行化，使一次会话告知无法覆盖并发的退出操作。如果某条命令报告 `telemetry.json.lock` 被占用，说明该选择未被保存：请等另一条命令结束后再重试。如果那条命令是被中断的，请先删除它的空锁目录再重试。即使记录其显示失败，首次会话告知仍会照常出现。

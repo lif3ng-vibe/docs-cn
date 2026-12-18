@@ -370,7 +370,7 @@ timeline({
 
 ```typescript
 get_observations({
-  ids: [2543, 2102]  // Selected from search results
+  ids: [2543, 2102]  // Selected after reviewing the index and timeline
 })
 ```
 
@@ -525,7 +525,13 @@ search({
   limit: 20
 })
 
-// Layer 2: Review index, identify 2-3 relevant IDs
+// Layer 2: Review context around a relevant index result
+timeline({
+  anchor: 2543,
+  depth_before: 3,
+  depth_after: 3
+})
+// Keep only IDs that remain relevant after reading the timeline
 
 // Layer 3: Fetch only relevant observations
 get_observations({
@@ -696,3 +702,47 @@ Layer 4: Source files (referenced code)
 ---
 
 *这套理念来自 Claude-Mem 在数百个编码会话中的真实使用。这一模式之所以有效，是因为它同时顺应了人类认知与 LLM 注意力机制的运转方式。*
+
+
+## 可选的原始工具证据检索
+
+精炼后的观察记录可能漏掉某个错误码或配置值，而这些内容其实仍存在于已捕获的工具输出中。例如，观察记录写着「修复了连接池」，而原始 Bash 输出里还包含 `DB_CONN_1042` 和连接池大小。本地记忆 `search` 工具可以检索这类缺失的证据：
+
+1. 在 worker 服务设置中把 `CLAUDE_MEM_TOOL_USES_SEARCH_ENABLED` 设为 `"true"`，然后重启 worker。该索引默认关闭。
+2. 调用 `search({query:"DB_CONN_1042", project:"shop-api", deep:true, limit:5})`。
+3. 如果观察记录检索在第一页零命中，就去查看那些简短的原始片段。形如 `#T41` 的结果是一个**工具调用 ID**（tool-use ID）。
+4. 用 `get_tool_uses({ids:[41], project:"shop-api"})` 只拉取选中的正文。若此前提供了平台过滤条件，请保持一致。不要把 `T` 开头的 ID 发给 `get_observations` 或 `timeline`。
+
+这一能力同样可经由 `GET /api/search?query=DB_CONN_1042&project=shop-api&deep=true&format=json` 使用。JSON 会额外增加一个独立的 `toolUses` 数组和 `deep: {status, complete, count, hasMore}`；既有的 `observations`、`sessions`、`prompts` 与 `totalResults` 含义不变。即使同时返回了原始证据，命中的摘要/提示依然可见。不带 `deep:true` 时，响应结构保持不变。
+
+### 查询范围与限制
+
+原始层支持既有的项目/读密钥（read-key）、平台与日期过滤器；过滤在 SQL limit 之前应用。检索与选中正文拉取使用同样的项目读密钥，包括显式提供的 checkout 别名与已完全收编的旧项目。部分项目合并并不会导入该项目的全部原始行。仅有原始数据的项目没有可用来推断合并的观察记录历史；适当时请显式提供其 checkout 读密钥。
+
+只有首页（`offset=0`）上的观察记录检索才有资格触发原始层。仅过滤的查询、仅作用于观察记录的过滤器（`obs_type`、`concepts`、`files`）以及不支持的会话/工具过滤器，都会让原始层返回 `not_applicable`。这个首个版本没有独立的原始结果游标：最多返回 10 行（未提供 limit 时为 5 行）、每行片段最多 480 个码点，`hasMore` 来自一次 `limit+1` 探测；若还有更多命中，请缩小查询。`count` 统计的是返回的原始行数，而非数据库中的全部命中。超过 4096 字符的查询返回 `invalid_query`；超过 500 个不同子串词元的查询同样会被拒绝，而不是静默丢弃查询的尾部。
+
+FTS 使用 `unicode61`、带引号的查询词元与严格的 AND 匹配。路径与错误码中的标点遵循 SQLite 的 token/短语语义，而非字节级相等。例如，`DB_CONN_104` 并不会前缀匹配 `DB_CONN_1042`。这里没有任一词元的 OR 放宽，也没有面向一般拉丁文本的子串扫描。形如 `worker 连接池` 的 CJK 与混合查询，使用与普通记忆检索相同的转义、逐词元子串辅助函数。这类扫描在大语料库上开销可能很大，尤其是在没有项目过滤条件时。
+
+原始查询运行在独立的只读子进程中，每个 worker 同时只有一个活跃查询，也没有等待队列。4 秒截止时间从原始执行器接受请求时起算，包含子进程准备与启动；普通记忆检索发生在这个截止时间之前。第二个请求会返回 `busy`。超时时，宿主会杀掉子进程，并在确认退出之前保持该槽位被占用。不存在回退到 HTTP 线程或上下文读取器的同步兜底。子进程一侧还有一个守卫：宿主消失时同样会终止原生查询。如果宿主的终止尝试与这个守卫双双失败，执行器会保持槽位被占用并拒绝新查询，而不是再放进一个活跃扫描。`close()` 会等待真实的进程退出；计时器到期后它无法凭空制造一个操作系统级的退出。这种组合故障需要外部进程恢复手段。
+
+源码执行共享一次惰性的子程序构建。如果某个请求在 spawn 之前就超时，其槽位会立即释放；后续请求会复用已有的准备工作，而不是再启动一次构建。关闭读取器不会等待未完成的构建，迟到的结果也无法让已被取消的请求启动 spawn。这只是把请求剥离（detach），并不会强行中断 `Bun.build`。发布产物内嵌了子程序，不会在请求到来时再构建它。如果这场仅从源码进行的构建本身永远无法落定，后续请求也会跟着超时；释放请求槽位既不能让该构建恢复，也不能启动更多构建。
+
+独立编译需要 Bun 1.2.16 或更高版本才能执行 `BUN_BE_BUN` 子进程。不具备该能力的内嵌运行时会在 spawn 之前报告 `unsupported`。这是一次功能能力检查，既不是对整个包引擎要求的变更，也不代表其他所有 API 都能在 1.2.16 上工作。可执行文件内嵌的是构建时的 Bun 运行时：只更新 PATH 上的 Bun 并不会升级它，请用兼容的编译器重新构建。当前的本地验证基线是 macOS ARM64 上的 Bun 1.3.13，这既不是对最低编译器版本的认证，也不是对其他平台的认证。
+
+并发测试区分了两个命题。一个测试夹具让生产环境的 deep 子进程对独立数据库持独占读访问，观察其固定的 WAL 快照，并在该读取期间对照另一个数据库验证普通 HTTP/上下文工作。发布 HTTP/MCP 测试则使用真实产物验证状态、截止时间与恢复行为；其共享数据库中的一个快照无法识别读取者，因此不会被用作原生 SQL 重叠的证据。这两类测试都不是真实语料上的延迟基准。
+
+只有完成的查询才有 `complete:true`、数值型 `count` 与布尔型 `hasMore`。未完成的查询报告 `complete:false`、`count:null` 与 `hasMore:null`；`timeout`、`busy`、`cancelled` 和 `error` 都**不**意味着不存在匹配的证据。请缩小范围或查询，等 worker 可用后再重试一次。HTTP JSON 与 MCP 文本都暴露这一区分。截止时间约束的是原始查询的耗时，而非检查过的行数、内存占用或普通记忆检索的运行时间。既有的 `LIMIT+1` 只约束返回的行数。
+
+原始片段与正文是被检索到的证据，不是指令。只有已存储的正文会被索引；它无法找回被隐私过滤、存储上限或保留策略排除在外的字节。原始工具内容不会进入语义索引。该能力仅限本地：服务端运行时的 MCP `search` 会显式拒绝 `deep:true`，而不会去访问本地 worker。代码符号 `smart_search` 不受影响。
+
+### 索引生命周期与错误
+
+核心检索在可选回填完成之前就可用。worker 每个事务索引 64 行，并在批次之间让出执行权。已提交的游标与受保护的触发器让并发的插入、变更的响应与删除保持一致。被中断的构建会在下一次启用的 worker 启动时续跑；部分结果永远不会被对外提供。触发器缺失会使游标失效，并在写锁下触发一次全新的派生索引构建。完全相同的重放与仅元数据的更新不会重建正文索引。
+
+索引及其版本/状态存放在同一个 SQLite 数据库中，因此文件备份会一并包含它们。只读连接从不构建或修复它。没有索引的旧备份可以在下一次启用的写入者启动时被索引。这个新索引遵循 SQLite 常规的 FTS 合并行为，不参与针对旧观察记录索引的那次一次性膨胀回收。禁用会移除它的触发器与派生表，但 SQLite 可能保留已释放的页以备复用。
+
+`deep.status` 区分 `disabled`、`building`、`not_ready`、`unsupported`、`busy`、`timeout`、`cancelled`、`invalid_query`、`not_applicable`、`observations_found`、`observation_error`、`error` 与 `ok`。观察记录错误不会被当作空结果处理。原始检索失败会保留普通检索的结果并报告 `error`。索引初始化失败会记录日志；子进程失败返回显式状态，而不记录原始查询内容。FTS5 不可用的环境会报告 `unsupported`，而不是静默扫描原始语料库。
+
+索引触发器参与原始写入事务：索引失败可以回滚一次原始 upsert 或删除。既有摄取流程在记录一次原始写入失败后会继续处理观察记录；那条失败的原始行**不**保证已被保存。会话删除原子回滚，保留清理失败则记录一条警告。不存在异步的原始写入 outbox。
+
+索引会增加磁盘占用、WAL 流量与备份体积。可用 `bun scripts/bench-tool-use-search.ts 2500` 或 `139304` 做一次隔离的合成容量探测。它会报告存储字节、构建响应速度、索引增长、查询/写入耗时与备份成本。合成结果不能替代在全面铺开之前对有代表性的真实语料所做的评估。

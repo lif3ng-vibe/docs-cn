@@ -48,11 +48,10 @@ GET /api/context/recent?project=my-project&limit=3
 ### 环境变量
 
 ```bash
-CLAUDE_MEM_MODEL=claude-haiku-4-5-20251001  # 观察记录/会话摘要默认使用的 Claude 模型
+CLAUDE_MEM_MODEL=haiku  # 观察记录/会话摘要默认使用的 Claude 模型
 CLAUDE_MEM_CONTEXT_OBSERVATIONS=50          # 在 SessionStart 注入的观察记录条数
 CLAUDE_MEM_WORKER_PORT=                     # 可选覆盖项；默认 = 37700 + (uid % 100)
 CLAUDE_MEM_DATA_DIR=                        # 可选：覆盖数据目录
-CLAUDE_MEM_PYTHON_VERSION=3.13              # chroma-mcp 使用的 Python 版本
 ```
 
 ### 构建命令（本地开发）
@@ -72,13 +71,29 @@ worker API 与宿主环境（harness）无关。claude-mem 为以下平台提供
 | 宿主环境 | 平台标识 | Hook/MCP 配置位置 | 安装命令 |
 | --- | --- | --- | --- |
 | Claude Code | `claude` | 原生插件 hooks（`~/.claude/...`） | `/plugin marketplace add thedotmack/claude-mem` |
-| Codex CLI | `codex` | `~/.codex/config.toml` | `npx claude-mem install --ide codex-cli` |
+| Codex CLI | `codex` | `$CODEX_HOME/hooks.json`（默认 `~/.codex/hooks.json`）；同一目录下的 `config.toml` 用于插件设置 | `npx claude-mem install --ide codex-cli` |
 | Cursor | `cursor` | `~/.cursor/hooks.json`, `~/.cursor/mcp.json` | `npx claude-mem install --ide cursor` |
 | Windsurf | `windsurf` | `~/.codeium/windsurf/hooks.json` | `npx claude-mem install --ide windsurf` |
-| OpenCode | `opencode` | `~/.config/opencode/opencode.json` | `npx claude-mem install --ide opencode` |
+| OpenCode | `opencode` | `~/.config/opencode/plugins/claude-mem.js`, `~/.config/opencode/opencode.json` | `npx claude-mem install --ide opencode` |
 | OpenClaw | `openclaw` | OpenClaw 网关插件配置 | `curl -fsSL https://install.cmem.ai/openclaw.sh \| bash` |
 | Antigravity CLI | `antigravity-cli` | `~/.gemini/settings.json`, `~/.gemini/.../mcp_config.json` | `npx claude-mem install --ide antigravity` |
 | Kimi Code | `kimi` | `~/.kimi-code/config.toml`, `~/.kimi-code/mcp.json` | `npx claude-mem kimi install` |
+| Devin CLI / Desktop | `devin` | `~/.config/devin/config.json`, `~/.config/devin/mcp_config.json`（Windows 上为 `%APPDATA%\devin\`） | `npx claude-mem install --ide devin`（[Devin 集成](/devin-integration)） |
+| ZCode | `zcode` | `~/.zcode/cli/config.json`（`hooks.events`、`mcp.servers`） | `npx claude-mem install --ide zcode`（[ZCode 集成](/zcode-integration)） |
+| Kiro IDE | `kiro` | `~/.kiro/hooks/claude-mem.json`, `~/.kiro/settings/mcp.json` | `npx claude-mem install --ide kiro`（[Kiro](/kiro)） |
+| MiniMax Code | `mcode` | `~/.minimax/hooks.json`, `~/.minimax/mcp.json` | `npx claude-mem install --ide mcode`（[MiniMax Code 集成](/mcode-integration)） |
+| Muse Code | `muse-code` | `~/.config/muse/settings.json`（`hooks`、`mcpServers`） | `npx claude-mem install --ide muse-code`（[Muse Code 集成](/muse-code-integration)） |
+| AtomCode | `atomcode` | `$ATOMCODE_HOME/hooks.json`（`hooks`）、`$ATOMCODE_HOME/mcp.json`（`mcpServers`），默认 `~/.atomcode` | `npx claude-mem install --ide atomcode`（[AtomCode 集成](/atomcode-integration)） |
+| Amp | `amp` | `~/.config/amp/settings.json` 或 `settings.jsonc`（`amp.mcpServers`），Windows 上为 `%USERPROFILE%\.config\amp\` | `npx claude-mem install --ide amp`（[Amp 集成](/amp-integration)） |
+| Hermes Agent | `hermes` | `~/.hermes/plugins/claude-mem/`, `~/.hermes/config.yaml` | `npx claude-mem install --ide hermes`（[Hermes 集成](/hermes-integration)）；社区的 Hermes One 使用 `npx claude-mem hermes install --mcp-only --project-cwd <dir>`（[桌面端 MCP 配置](/hermes-desktop-integration)） |
+
+OpenCode 插件需要 OpenCode 1.3.4 或更高版本，同一个文件同时支持 OpenCode 1 与 OpenCode 2。OpenCode 2 从其 `plugins` 目录加载该文件，因此安装器只为 OpenCode 1 向 `opencode.json` 添加 `plugin` 条目。
+
+MCP 服务器条目遵循同样的划分：安装器会在 `opencode.json` 中为 OpenCode 1 写入 `mcp.claude-mem`、为 OpenCode 2 写入 `mcp.servers.claude-mem`，并在另一种形式的条目指向 claude-mem 自带服务器脚本时将其移除；带自定义命令的条目绝不覆盖——只做报告，由你手动移除。`opencode.jsonc` 中的定义会连同其确切路径一并报告，但从不改动，因此其中的重复条目会一直保留，直到你手动删除。
+
+在 OpenCode 1 中，用 `@` 引用文件的 prompt 会按你输入的原文保存，包括该引用与你附带的注释；OpenCode 为模型展开的文件内容不会进入已保存的 prompt，也不会进入逐 prompt 语义检索。
+
+在 OpenCode 2 中，当 OpenCode 压缩（compact）一段对话后，claude-mem 会在接下来的请求中附加一条简短提醒，要求 agent 用 `work_state_write` 保存其工作状态：最多两条，若保存被忽略或失败则重试一次，保存成功后不再发送。它从不清空对话、从不发送续写（continuation），也不会产生额外的模型调用。OpenCode 的压缩请求是一份禁止调用工具的摘要，因此提醒无法在上下文缩减之前运行，而是推迟到接下来的请求中执行。当 `CLAUDE_MEM_WORK_STATE_ENABLED=false` 时不发送提醒。
 
 ## worker 架构
 
@@ -89,7 +104,7 @@ Platform Hook/Extension
   → HTTP Request to Worker (`${WORKER_BASE_URL}` — per-user, default 37700+uid%100)
     → Route Handler (SessionRoutes/DataRoutes/SearchRoutes/etc.)
       → Domain Service (SessionManager/SearchManager/DatabaseManager)
-        → Database (SQLite3 + Chroma vector DB)
+        → Database (SQLite with keyword and vector indexes)
           → SSE Broadcast (real-time UI updates)
 ```
 
@@ -103,7 +118,7 @@ Platform Hook/Extension
     事件驱动的会话生命周期、消息队列
   </Card>
   <Card title="SearchManager" icon="magnifying-glass">
-    检索编排（FTS5 + Chroma）
+    检索编排（FTS5 + 本地向量）
   </Card>
   <Card title="SSEBroadcaster" icon="broadcast-tower">
     以 Server-Sent Events 实时推送更新
@@ -184,8 +199,8 @@ Content-Type: "application/json"
 </CodeGroup>
 
 <Info>
-**隐私检查**：用户 prompt 整体被 `<private>` 标签包裹时跳过。
-**标签剥离**：存储前移除 `<private>` 和 `<claude-mem-context>` 标签。
+**隐私检查**：用户 prompt 整体被 `<private>` 标签包裹时跳过本次请求。
+**标签剥离**：存储前从本次请求中移除 `<private>` 和 `<claude-mem-context>` 标签。
 **自动启动**：确保 SDK agent 生成器已在运行，以处理队列。
 </Info>
 
@@ -338,7 +353,6 @@ GET /api/stats
     "port": 37742
   },
   "database": {
-    "path": "~/.claude-mem/claude-mem.db",
     "size": 1048576,
     "observations": 500,
     "sessions": 50,
@@ -397,6 +411,10 @@ GET /api/search?query=authentication&type=observations&format=index&limit=20
 
 <ParamField query="limit" type="number" default={20}>
   返回结果的数量
+</ParamField>
+
+<ParamField query="orderBy" type="string" default="relevance">
+  使用 `date_asc` 或 `date_desc` 将查询匹配项按时间先后排序。语义检索（meaning search）会先为查询选出最近的候选，再按日期排序。候选数量为当前页末尾序号的 20 倍，并以 2,000 为上限——当前页末尾序号本身超过 2,000 时除外。
 </ParamField>
 
 <ParamField query="project" type="string">
@@ -935,11 +953,13 @@ async function isWorkerHealthy(): Promise<boolean> {
 ### 隐私标签处理
 
 <Info>
-worker 在存储前会自动剥离隐私标签：
+自动捕获（automatic capture）会在存储前剥离隐私标签：
 - `<private>content</private>`——用户级隐私控制
 - `<claude-mem-context>content</claude-mem-context>`——系统级标签（防止递归存储）
 
 **隐私检查**：若整条用户 prompt 都包裹在 `<private>` 标签内，观察记录/会话摘要将被跳过。
+
+**显式保存**：在本地 worker（默认运行时）上，`save_memory`、`POST /api/memory/save`、`claude-mem import`、`claude-mem memory ingest` 与 `work_state_write` 会按发送原文存储文本，包括 `<private>` 块。服务器运行时（`CLAUDE_MEM_RUNTIME=server`）会从显式保存的记忆条目中剥离记忆标签。
 </Info>
 
 ### 自定义错误类
@@ -1464,12 +1484,14 @@ worker 异步处理观察记录/会话摘要。结果在入队 1–2 秒后才�
 <Info>
 ### 隐私标签
 
-敏感内容请始终用 `<private>` 标签包裹，以阻止存储：
+若不想让内容进入自动捕获，请将其用 `<private>` 标签包裹：
 
 ```typescript
 const userMessage = '<private>API key: sk-1234567890</private>';
 // This observation will be skipped (entire prompt is private)
 ```
+
+在本地 worker（默认运行时）上，显式保存会按发送原文保留文本，包括 `<private>` 块。
 </Info>
 
 ## 更多资源

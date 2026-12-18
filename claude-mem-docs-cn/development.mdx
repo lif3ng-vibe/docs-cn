@@ -9,8 +9,9 @@ description: "从源码构建、运行测试，并为 Claude-Mem 贡献代码"
 
 ### 前提条件
 
-- Node.js 20.0.0 或更高版本
+- Node.js，版本满足 `^20.19.0 || >=22.12.0`（见 `package.json`）
 - npm（随 Node.js 附带）
+- Bun 1.2.16 或更高版本（安装器与启动器需要，运行测试也需要）
 - Git
 
 ### 克隆与构建
@@ -32,13 +33,13 @@ npm run build
 构建流程使用 esbuild 编译 TypeScript：
 
 1. 将 TypeScript 编译为 JavaScript
-2. 为 `plugin/scripts/` 下的每个 Hook 生成独立可执行文件
+2. 将共享 Hook CLI 打包为 `plugin/scripts/hook-service.cjs`
 3. 将 MCP 检索服务打包为 `plugin/scripts/mcp-server.cjs`
 4. 将 worker 服务打包为 `plugin/scripts/worker-service.cjs`
 5. 将 Web 查看器 UI 打包为 `plugin/ui/viewer.html`
 
 **构建产物**：
-- Hook 可执行文件：`*-hook.js`（ESM 格式）
+- Hook CLI：`hook-service.cjs`（CJS 格式），由 `claude-mem hook <agent> <event>` 分发
 - Setup 版本检查：`version-check.js`（ESM 格式，手写脚本；负责安装缺失的插件依赖，并记录安装标记）
 - worker 服务：`worker-service.cjs`（CJS 格式）
 - MCP 服务：`mcp-server.cjs`（CJS 格式）
@@ -62,9 +63,6 @@ bun test tests/infrastructure/version-consistency.test.ts
 # 构建全部
 npm run build
 
-# 只构建 Hook
-npm run build:hooks
-
 # 构建脚本定义在 scripts/build-hooks.js 中
 ```
 
@@ -76,7 +74,7 @@ npm run build:hooks
 
 ```
 src/
-├── hooks/           # Hook 实现（入口 + 逻辑）
+├── cli/             # 共享 Hook 入口、平台适配器与事件处理器
 ├── services/        # worker 服务与数据库
 ├── servers/         # MCP 检索服务
 ├── sdk/             # Claude Agent SDK 集成
@@ -95,17 +93,23 @@ npm run build
 ### 3. 测试
 
 ```bash
-# 运行全部测试
+# 运行快速测试通道（fast lane）
 npm test
 
-# 只测试指定文件
-node --test tests/session-lifecycle.test.ts
+# 运行集成测试通道（integration lane）
+npm run test:integration
+
+# 运行全部测试通道
+npm run test:all
+
+# 检查每个被发现的测试文件都恰好属于一个通道
+npm run test:lanes:check
+
+# 用 Bun 运行指定的测试文件
+bun test ./tests/shared/settings-defaults-manager.test.ts
 
 # 测试上下文注入（context injection）
 npm run test:context
-
-# 上下文测试（详细输出）
-npm run test:context:verbose
 ```
 
 ### 4. 手动测试
@@ -120,8 +124,8 @@ npm run worker:status
 # 查看日志
 npm run worker:logs
 
-# 手动测试 Hook
-echo '{"session_id":"test-123","cwd":"'$(pwd)'","source":"startup"}' | node plugin/scripts/context-hook.js
+# 用 PATH 中已安装的 claude-mem CLI 测试 SessionStart Hook
+node -e 'console.log(JSON.stringify({session_id: "test-123", cwd: process.cwd(), source: "startup"}))' | claude-mem hook claude-code context
 ```
 
 ### 5. 迭代
@@ -237,47 +241,63 @@ import { YourCard } from './cards/YourCard';
 
 ### 新增 Hook
 
-1. 在 `src/hooks/your-hook.ts` 中创建 Hook 实现：
+Hook 通过 `claude-mem hook <agent> <event>` 运行，而不是各自独立的可执行文件。在添加处理器（handler）之前，先检查 `src/cli/handlers/index.ts` 中已有的事件是否已经覆盖了该行为。
 
-```typescript
-#!/usr/bin/env node
-import { readStdin } from '../shared/stdin';
+1. 在 `src/cli/adapters/` 中规范化宿主（host）输入。选定的 `PlatformAdapter` 会把该智能体的 payload 转换为 `NormalizedHookInput`，并把返回的 `HookResult` 按该智能体的格式输出。新增平台时，在 `src/cli/adapters/index.ts` 中注册新适配器。
 
-async function main() {
-  const input = await readStdin();
+2. 在 `src/cli/handlers/` 中实现共享行为。处理器需实现 `src/cli/types.ts` 中的 `EventHandler`，并返回一个 `HookResult`：
 
-  // Hook implementation
-  const result = {
-    hookSpecificOutput: 'Optional output'
-  };
+   ```typescript
+   import type { EventHandler } from '../types.js';
+   import { HOOK_EXIT_CODES } from '../../shared/hook-constants.js';
+   import { logger } from '../../utils/logger.js';
 
-  console.log(JSON.stringify(result));
-}
+   export const yourEventHandler: EventHandler = {
+     async execute(input) {
+       // 在这里添加该事件的行为。诊断信息用 logger 输出。
+       logger.debug('HOOK', 'Handling event', { sessionId: input.sessionId });
+       return {
+         continue: true,
+         suppressOutput: true,
+         exitCode: HOOK_EXIT_CODES.SUCCESS,
+       };
+     },
+   };
+   ```
 
-main().catch(console.error);
-```
+   处理器与适配器不得读取 stdin、写 stdout 或 stderr，不得调用 `console.*`，也不得退出进程。`src/cli/hook-command.ts` 负责读取输入，并经 `src/shared/hook-io.ts` 路由输出与进程退出。模型上下文应通过 `hookSpecificOutput` 返回，附带 `hookEventName` 与 `additionalContext`；不要自己打印。
 
-**注意**：自 v4.3.1 起，Hook 都是自包含文件。shebang 会在构建过程中由 esbuild 自动添加。
+   涉及捕获（capture）、交接（handoff）或推断（inference）的改动，请先阅读[观察者生命周期契约](https://github.com/thedotmack/claude-mem/blob/main/docs/architecture/observer-lifecycle.md)。使用通用的实时交接与有界的 `SessionMessageBuffer`；不要新增持久化的推断队列，也不要自动重放错过的事件。
 
-2. 添加到 `plugin/hooks/hooks.json`：
+3. 如果需要新的共享事件，把事件名加入 `EventType`，并在 `src/cli/handlers/index.ts` 中把它映射到处理器。在该智能体的 Hook 配置中，把它的实际生命周期事件接到共享 CLI 事件上。例如 Claude Code 在 `plugin/hooks/hooks.json` 中已有的 `PostToolUse` Hook，就是通过共享 CLI 调用 `observation` 处理器：
 
-```json
-{
-  "YourHook": [{
-    "hooks": [{
-      "type": "command",
-      "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/your-hook.js",
-      "timeout": 120
-    }]
-  }]
-}
-```
+   ```json
+   {
+     "hooks": {
+       "PostToolUse": [{
+         "matcher": "*",
+         "hooks": [{
+           "type": "command",
+           "command": "claude-mem",
+           "args": ["hook", "claude-code", "observation"],
+           "timeout": 120,
+           "async": true
+         }]
+       }]
+     }
+   }
+   ```
 
-3. 重新构建：
+   这是既有的映射，不是要额外注册的 Hook。接你自己的处理器时，用上面加进 `EventType` 的事件名。
 
-```bash
-npm run build
-```
+4. 测试处理器与适配器行为，检查共享 Hook 管线（hook pipeline），并重新构建已安装的产物：
+
+   ```bash
+   npm run lint:hook-io
+   bun test tests/hook-command.test.ts tests/cli/hook-io.test.ts tests/cli/hook-io-discipline.test.ts
+   npm run typecheck:root
+   npm run build
+   ```
 
 ### 修改数据库 Schema
 
@@ -385,19 +405,11 @@ npm test
 
 ### 测试理念
 
-claude-mem 依赖**真实使用与手动测试**，而非传统的单元测试。项目理念看重以下几点：
+claude-mem 在真实宿主会话中的手动验证之外，同时使用自动化测试。
 
-1. **手动验证**——在实际的 Claude Code 会话中测试功能
-2. **集成测试**——端到端运行完整系统
-3. **数据库检查**——通过 SQLite 查询验证数据正确性
-4. **CLI 工具**——用交互式工具检查系统状态
-5. **可观测性**——完善的日志与 worker 健康检查
+自动化测试套件用 Bun 运行。`scripts/test-lanes.ts` 会把发现的测试分成两条测试通道：快速通道（fast lane）是 `npm test` 的默认通道；集成通道（integration lane）包含浏览器测试、`tests/integration/` 下的测试，以及 smart-file-read 服务测试。用 `npm run test:all` 运行两条通道，用 `npm run test:lanes:check` 检查两条通道互不重叠、且覆盖每一个被发现的测试文件。先执行 `npm run build` 再测试，因为部分测试会读取构建产物。这些测试会忽略你 shell 里的 Claude Code 设置（例如 `CLAUDE_CONFIG_DIR`、`DISABLE_AUTOUPDATER`），因此可以在 Claude Code 内部运行它们。
 
-之所以采用这套做法，是因为：
-- Hook 行为高度依赖 Claude Code 的运行时环境
-- SDK 交互需要真实的 API 请求与响应
-- SQLite 与 Bun 运行时提供了稳定性保障
-- 手动测试能发现单元测试漏掉的集成问题
+开发过程中请运行与你的改动相关的测试。随后可在真实会话中做手动验证，检查宿主集成、数据库状态、日志与 worker 健康状况。手动验证是自动化回归覆盖的补充；一次手动检查通过，并不能证明自动化套件通过。
 
 ### 手动测试流程
 
@@ -437,9 +449,9 @@ claude-mem 依赖**真实使用与手动测试**，而非传统的单元测试�
 # worker 状态
 npm run worker:status
 
-# 队列检查
+# 处理状态
 WORKER_PORT=$(jq -r .CLAUDE_MEM_WORKER_PORT ~/.claude-mem/settings.json)
-curl http://127.0.0.1:$WORKER_PORT/api/pending-queue
+curl http://127.0.0.1:$WORKER_PORT/api/processing-status
 
 # 数据库完整性
 sqlite3 ~/.claude-mem/claude-mem.db "PRAGMA integrity_check;"
@@ -448,10 +460,10 @@ sqlite3 ~/.claude-mem/claude-mem.db "PRAGMA integrity_check;"
 **Hook 测试**：
 ```bash
 # 手动测试 context Hook
-echo '{"session_id":"test-123","cwd":"'$(pwd)'","source":"startup"}' | node plugin/scripts/context-hook.js
+node -e 'console.log(JSON.stringify({session_id: "test-123", cwd: process.cwd(), source: "startup"}))' | claude-mem hook claude-code context
 
-# 测试新 Hook
-echo '{"session_id":"test-123","cwd":"'$(pwd)'","prompt":"test"}' | node plugin/scripts/new-hook.js
+# 测试 UserPromptSubmit Hook
+node -e 'console.log(JSON.stringify({session_id: "test-123", cwd: process.cwd(), prompt: "test"}))' | claude-mem hook claude-code session-init
 ```
 
 **数据核验**：
@@ -477,26 +489,22 @@ sqlite3 ~/.claude-mem/claude-mem.db "
 
 针对手动恢复（manual recovery）功能：
 
-1. **模拟卡死的消息**：
-   ```bash
-   # 手动制造卡死消息（仅供测试）
-   sqlite3 ~/.claude-mem/claude-mem.db "
-     UPDATE pending_messages
-     SET status = 'processing',
-         started_processing_at_epoch = strftime('%s', 'now', '-10 minutes') * 1000
-     WHERE id = 123;
-   "
-   ```
-
-2. **测试恢复**：
+1. **读取实时处理状态**：
    ```bash
    bun scripts/check-pending-queue.ts
    ```
 
-3. **核验结果**：
+2. **触发处理**：
    ```bash
    WORKER_PORT=$(jq -r .CLAUDE_MEM_WORKER_PORT ~/.claude-mem/settings.json)
-   curl http://127.0.0.1:$WORKER_PORT/api/pending-queue | jq '.queue'
+   curl -X POST http://127.0.0.1:$WORKER_PORT/api/processing \
+     -H "Content-Type: application/json" \
+     -d '{"isProcessing": false}'
+   ```
+
+3. **核验存储是否推进**：
+   ```bash
+   curl -s http://127.0.0.1:$WORKER_PORT/api/processing-status | jq '.lastSuccessfulStoreAt'
    ```
 
 ### 回归测试
@@ -515,10 +523,10 @@ sqlite3 ~/.claude-mem/claude-mem.db "
    - 观察记录处理（生成了会话摘要）
    - MCP 检索工具（检索能返回结果）
    - 查看器 UI（能在 worker URL 正常加载）
-   - 手动恢复（卡死的消息被成功恢复）
+   - 手动恢复（`POST /api/processing` 可重启停滞的实时会话）
 
 3. **测试边界情况**：
-   - worker 崩溃恢复
+   - worker 重启（重启后不会重放任何内容）
    - 数据库锁
    - 端口冲突
    - 大体积数据库
@@ -608,15 +616,15 @@ ORDER BY created_at;
 
 ```bash
 # 测试 context Hook
-echo '{"session_id":"test-123","cwd":"'$(pwd)'","source":"startup"}' | node plugin/scripts/context-hook.js
+node -e 'console.log(JSON.stringify({session_id: "test-123", cwd: process.cwd(), source: "startup"}))' | claude-mem hook claude-code context
 
-# 测试新 Hook
-echo '{"session_id":"test-123","cwd":"'$(pwd)'","prompt":"test"}' | node plugin/scripts/new-hook.js
+# 测试 UserPromptSubmit Hook
+node -e 'console.log(JSON.stringify({session_id: "test-123", cwd: process.cwd(), prompt: "test"}))' | claude-mem hook claude-code session-init
 ```
 
 ## 发布
 
-生产发布只从 `main` 分支进行。`core-dev` 与 `community-edge` 是源代码运行分支；参见 [发布分支](branches)。
+发布只从 `main` 分支进行，Pull Request 也以 `main` 为目标分支。
 
 ### 版本号更新
 
@@ -661,12 +669,12 @@ npm view claude-mem@NEW_VERSION version
 ```bash
 gh release create vNEW_VERSION --title "vNEW_VERSION" --notes "..."
 npm run changelog:generate
-git add CHANGELOG.md
+git add docs/CHANGELOG.md
 git commit -m "docs: regenerate changelog for vNEW_VERSION"
 git push origin main
 ```
 
-不要手工编辑 `CHANGELOG.md`；它由 GitHub release 自动生成。
+不要手工编辑 `docs/CHANGELOG.md`；它由 GitHub release 自动生成。
 
 ## 参与贡献
 
@@ -687,7 +695,7 @@ git push origin main
 - **描述**：解释为什么需要这个改动
 - **测试**：为新功能附带测试
 - **文档**：按需更新文档
-- **Changelog**：不要手工编辑 `CHANGELOG.md`；它在发布过程中生成
+- **Changelog**：不要手工编辑 `docs/CHANGELOG.md`；它在发布过程中生成
 - **提交信息**：使用清晰、有描述性的提交 message
 
 ### 代码评审流程
@@ -713,12 +721,6 @@ git push origin main
 # 检查 TypeScript 类型
 npx tsc --noEmit
 
-# 代码检查（如已配置）
-npm run lint
-
-# 格式化（如已配置）
-npm run format
-
 # 清理构建产物
 rm -rf plugin/scripts/*.js plugin/scripts/*.cjs
 ```
@@ -735,7 +737,7 @@ rm -rf plugin/scripts/*.js plugin/scripts/*.cjs
 
 2. 检查 Node.js 版本：
    ```bash
-   node --version  # 应为 >= 20.0.0
+   node --version  # 20.x 系列应 >= 20.19，或 >= 22.12
    ```
 
 3. 检查语法错误：

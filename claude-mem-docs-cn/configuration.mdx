@@ -7,36 +7,151 @@ description: "Claude-Mem 的环境变量与设置"
 
 ## 设置文件
 
-设置统一存放在 `~/.claude-mem/settings.json` 中。文件在首次运行时按默认值自动创建。
+设置统一存放在 `~/.claude-mem/settings.json` 中。文件在首次运行时按默认值自动创建。设置了 `CLAUDE_MEM_DATA_DIR` 时，文件改为 `$CLAUDE_MEM_DATA_DIR/settings.json`，并且不再读取 `~/.claude-mem/settings.json`。
+
+### 在查看器中编辑设置
+
+在 Memory 查看器的页眉菜单中打开**设置**。**Start** 标签页显示已保存的提供商、模型与上下文限额。用**查找设置**可按名称、说明或设置键搜索，支持英文或你的界面语言。点击结果会打开对应分类并聚焦到该字段。如果该字段需要换用其他 AI 提供商，结果会显示前提条件，而不会替你切换提供商。
+
+在 **Start** 标签页选择**预览预设**，可以看到 Standard、Lower cost 或 Thorough 会改动哪些值。**应用到草稿**只更新预览中显示的字段。检查草稿后，点击**保存设置**写入改动。预设会调整上下文条数，并在适用的 HTTP 提供商上调整回复 token 上限。环境变量可以把一项设置锁住，即便其值为空也一样。要改动被锁定的值，请更新 worker 的环境。标记为**仅限文件**的字段（包括 worker 路径与提供商目标）需要在查看器之外配置。
+
+检索限额、备份设置与日志级别这类改动，保存后可能需要重启。在本地查看器中，保存后选择**重启 worker**，然后在重启页面（`GET /restart`）上确认。页面上的按钮会发送同源的 `POST /api/admin/restart`，该端点要求回环连接。如果本地 API token 模式已开启，页面会使用该标签页已持有的 token，或以 `/restart?token=<token>` 形式提供的 token。设置页面在非回环地址上只读。
+
+### Settings API
+
+| 请求 | 响应 |
+|---------|----------|
+| `GET /api/settings` | 生效设置值的扁平映射，凭据已掩码。 |
+| `GET /api/settings/metadata` | 可编辑设置项的 `SettingsMetadata`。响应带 `Cache-Control: no-store`，且仅限 worker 自身的浏览器页面与直连客户端访问。 |
+| `POST /api/settings` | 提交变更的字段。成功时返回 `success: true` 和一条消息。校验失败或被环境变量覆盖而拒绝时返回 HTTP 400，带 `success: false`、`error`，以及给能理解结构化错误的客户端准备的可选 `issues: SettingIssue[]`。 |
+
+`SettingsMetadata` 包含可见字段的 `defaults`（凭据类默认值省略），以及这些键列表：`envOverriddenKeys`、`fileOnlyKeys`、`restartRequiredKeys`、`configuredSecretKeys` 与 `restartPendingKeys`。最后一个列表会把可在此编辑的设置项的已保存生效值，与运行中 worker 的启动值进行对比。`SettingIssue` 包含字段 `key`、问题 `code` 和展示用 `params`（如数值边界）。当一次编辑与环境变量覆盖冲突或未通过校验时，worker 会让整个文件保持原样。旧客户端在全量保存时可能回显生效的环境变量值。
+
+### 选择随附的技能
+
+所有随附技能默认启用。要让不需要的技能从 Claude Code 的技能列表与斜杠命令中隐藏，把它们的文件夹名加进 `settings.json`：
+
+```json
+{
+  "CLAUDE_MEM_SKILLS_DISABLED": "make-plan,do,smart-explore"
+}
+```
+
+也可以写成名称的 JSON 数组。请使用裸名称（如 `make-plan`），不要写成 `claude-mem:make-plan`。名称区分大小写；路径与通配符会被拒绝。环境变量 `CLAUDE_MEM_SKILLS_DISABLED` 优先于文件配置，值为空时同样生效。如果该偏好必须在由不继承你 shell 环境的进程发起的更新之后仍然保留，请把它保存在 `settings.json` 中。
+
+安装器会在安装、更新与修复时把该列表应用到已安装版本缓存与 marketplace 副本上。已发布的包与源码检出保留全部技能。更新引入的新技能默认保持启用，除非被列入名单。这只控制插件的技能发现，不影响记忆捕获或 MCP 工具。
+
+有四个技能永远保持启用，因为 claude-mem 运行时要读取它们的文件。如果你把其中之一列入名单，它会留在原地，安装器与 SessionStart hook 会打印指名该技能的警告：
+
+| 技能 | 读取方 |
+|--------------------|----------------------------------------------------------------|
+| `mem-search`       | `/api/instructions` 端点与 `install --ide codex` |
+| `how-it-works`     | 查看器中的 "How it works" 说明页 |
+| `request-progress` | My Work 刷新 |
+| `owner-goals`      | My Work 刷新 |
+
+Claude Code 的 SessionStart hook 还会在 marketplace 更新与设置变更之后重新应用该列表。当它报告选择发生变化时，请重启 Claude Code 以重新加载技能列表：当前会话可能已经加载了旧列表。把某个名称移除，或将列表设为 `""`，会通过同一流程恢复该技能。其他宿主可能缓存自己的副本，需要重装/重载。
+
+技能是被移动而非删除——移到已安装 `skills` 目录旁边的 `.claude-mem-disabled-skills`。如果某次更新在同一目录放入了新副本，旧副本会保留在 `.claude-mem-disabled-skills/.history` 中；重新启用该技能时使用新副本。这些是安装在地的备份，不是跨重装保留自定义修改的备份——重装本来就会替换整个已安装插件树。请使用正常的更新器，而不要用部分插件树覆盖安装：如果一次不完整的更新移除了上游技能却留下了它的停放副本，重新启用它可能恢复出那个较旧的副本。
+
+设置无效或路径不安全时，技能内容原地保留并上报问题；安装与修复仍会正常完成。符号链接、来历不明的备份目录与不完整的技能文件夹都会被拒绝。并发会话通过空目录 `.claude-mem-skill-selection.lock` 串行化变更。如果某个进程在变更途中被杀掉，请关闭其他会话，检查已安装目录树，移除那个空锁目录，再重启以完成已保存选择的落地。
+
+### 关闭 Claude Code hooks 模块
+
+claude-mem 的 Claude Code 插件会加载一个 hooks 模块（`hooks/hooks-module.js`），用于绘制会话开始卡片并运行自动清理。在 Team 与 Enterprise 账号上，Claude Code 的安全默认策略会跳过该模块的两个处理器，并在每次会话开始时打印 `its classic.SessionStart hook was skipped`，对 `session.append` 也打印同一句（参见 [Hook 架构](/hooks-architecture)）。要停止加载该模块（连带那两行输出），设置：
+
+```json
+{
+  "CLAUDE_MEM_HOOKS_MODULE_DISABLED": "true"
+}
+```
+
+接受 `true` 与 `false`，字符串（忽略大小写与首尾空格）或 JSON 布尔值皆可；默认为 `false`。同名环境变量优先于文件配置，空值视为 `false`。SessionStart hook 会在每次会话开始时应用该设置，包括安装、更新或修复之后的第一次：它把 `./hooks-module.js` 从已安装 `hooks/hooks.json` 的 `modules` 列表中移除，设回 `false` 时再把它放回首位，因此它取代了手动编辑已安装 `hooks.json` 的做法：以那种方式移除的条目，在该设置为 `false` 期间会自己回来。已发布的包与源码检出一律保留该模块。当 hook 报告选择发生变化时，请重启 Claude Code，因为它在启动时读取 `hooks.json`。安装或更新后的第一次会话仍可能把那两行显示一次，同时显示重启提示。
+
+模块关闭后，你将失去会话开始卡片与自动清理。捕获、检索、命令类 hook 以及会话开始时的纯文本上下文照旧工作。无效值不会改动 `hooks.json`，并会被上报；会话照常开始。
+
+### 选择 hook 如何运行启动器
+
+Claude Code 的 hook 会运行 claude-mem 编译好的启动器（`claude-mem hook …`）。在 Windows 上，该启动器在你机器上编译且未经签名，因此 Smart App Control 或 WDAC 策略可能拒绝启动它。当会话开始的检查发现这种拒绝时，会把它记录到 `~/.claude-mem/launcher-node-fallback.json`，并改写已安装的 `hooks/hooks.json`，改为通过 Node 运行同一个启动器（`node ${CLAUDE_PLUGIN_ROOT}/scripts/claude-mem-launcher.cjs hook …`）。在它要求时重启一次 Claude Code 即可。想自行选择的话，设置：
+
+```json
+{
+  "CLAUDE_MEM_LAUNCHER": "node"
+}
+```
+
+`auto`（默认）使用编译启动器，除非记录过那次拒绝；`node` 总是用 Node；`compiled` 总是用编译启动器并清除已记录的拒绝。同名环境变量优先于文件配置。它只从文件或环境变量读取；设置 API 与查看器无权修改。该设置在每次会话开始时应用，因此能跨更新保留。被改写的只有已安装的插件副本。参见 [Windows Smart App Control](/troubleshooting#windows-smart-app-control-拦截启动器)。
 
 ### 核心设置
 
 | 设置项 | 默认值 | 说明 |
 |---|---|---|
-| `CLAUDE_MEM_MODEL` | `claude-haiku-4-5-20251001` | 压缩观察记录（observation）时使用的 Claude 模型（使用 Claude 提供商时生效） |
+| `CLAUDE_MEM_SKIP_SHELL_RC` | 未设置 | 设为 `1` 或 `true` 可阻止安装器与会话开始的启动器检查改动你的 shell rc 文件（`~/.zshrc`、`~/.bashrc`、fish 配置）。此后安装器不会把 `~/.local/bin` 加进 `PATH`，需要你自己维护。只从进程环境变量读取，不读 `settings.json`：请在 shell 里或 Claude Code `settings.json` 的 `env` 块中设置，确保 hook 能看到。 |
+| `CLAUDE_MEM_MODEL` | `haiku` | 压缩观察记录（observation）时使用的 Claude 模型（使用 Claude 提供商时生效）。`haiku` 跟随最新的 Haiku；完整模型 id 则锁定某一个版本 |
 | `CLAUDE_MEM_PROVIDER` | `claude` | AI 提供商（provider）：`claude`、`codex`、`gemini`、`openrouter` 或 `openai-compatible` |
+| `CLAUDE_MEM_PROVIDER_BY_SOURCE` | 空 | 按 harness 选择观察器提供商：一个 JSON 对象，把会话的 source 映射到提供商，例如 `"{\"codex\":\"codex\",\"claude\":\"claude\"}"`。这样 Codex 会话走 Codex 提供商、Claude Code 会话走 Claude，无论 `CLAUDE_MEM_PROVIDER` 写的是什么。没有条目的 source 使用 `CLAUDE_MEM_PROVIDER`；条目对应的提供商未配置时（比如 Gemini 没有 key）同样如此。留空则所有会话都用 `CLAUDE_MEM_PROVIDER`。手工编辑 `settings.json` 时，可以直接写一个普通 JSON 对象而不必写成字符串。格式错误的值会被设置 API 拒绝；若是从文件里读到的，会忽略并在日志中给出一次警告。只要有 source 映射到 `claude`，worker 启动时就会检查 Claude CLI。worker 的健康状态仍报告全局提供商。参见[配额回退](/usage/quota-fallback#per-source-providers) |
 | `CLAUDE_MEM_CLAUDE_AUTH_METHOD` | `subscription` | Claude 提供商的认证方式：`subscription`、`api-key` 或 `gateway` |
-| `CLAUDE_MEM_LLM_TIMEOUT_MS` | `180000` | 非流式观察请求的单次请求时限（毫秒，500–300000），适用于 Gemini、Codex 与 cmem.ai 网关（以及所有拒绝流式传输的 OpenAI 兼容端点）。这个时限是为了兜住请求挂死的情况；后端只是慢的话，调大数值即可。OpenRouter 与 OpenAI 兼容请求走流式传输，不受此设置约束：90 秒内既无 token 也无 keep-alive 即结束，整个请求上限 300 秒。`settings.json` 中仍保留旧默认值 `30000` 的会被一次性迁移到新默认值；之后你再设的 `30000` 则按原样保留。同名环境变量优先于 `settings.json`。 |
+| `CLAUDE_MEM_CLAUDE_OBSERVATION_BATCH_SIZE` | `1` | Claude 提供商在一条观察 prompt 中最多可发送的排队观察记录数（1–32）。只有 prompt 序号、agent 与工作目录都相同的事件才会按队列顺序合并，且只要 prompt 仍处在两个封顶字段之内就会继续并入排队事件。当某个会话排队事件的速度快于其观察器应答速度时，可以调高它。与 Codex 批处理一样的取舍：一次批量回复产出的每条观察记录都会列出该批次全部事件的文件，而失败两次的回复会丢弃整个批次。同名环境变量优先于 `settings.json`。 |
+| `CLAUDE_MEM_LLM_TIMEOUT_MS` | `180000` | 非流式观察请求的单次请求时限（毫秒，500–300000），适用于 Gemini、Codex 与 cmem.ai 网关（以及所有拒绝流式传输的 OpenAI 兼容端点）。这个时限是为了兜住请求挂死的情况；后端只是慢的话，调大数值即可。OpenRouter 与 OpenAI 兼容请求走流式传输，不受此设置约束：在空闲窗口（`CLAUDE_MEM_LLM_STREAM_IDLE_TIMEOUT_MS`）内既无 token 也无 keep-alive 即结束，整个请求上限 300 秒。`settings.json` 中仍保留旧默认值 `30000` 的会被一次性迁移到新默认值；之后你再设的 `30000` 则按原样保留。同名环境变量优先于 `settings.json`。 |
 | `CLAUDE_MEM_FIELD_OPTIMIZE_TIMEOUT_MS` | `180000` | 在观察记录发出之前压缩单个超长工具字段的时限（毫秒，500–300000）；到期未完成时改为截断该字段。它与观察请求调用同一个后端，因此默认值相同。`settings.json` 中仍保留旧默认值 `30000` 的会被一次性迁移到新默认值；之后你再设的 `30000` 则按原样保留。同名环境变量优先于 `settings.json`。 |
+| `CLAUDE_MEM_FIELD_CONDENSE_ENABLED` | `true` | 在观察记录发出之前，用一次模型调用压缩超长的工具字段。设为 `false` 则不做压缩调用：字段保留头尾、截去中段，与上面那个时限到期时的处理一致。用它来省掉压缩调用的开销，而不必调低时限。只有 `false` 会关闭它。同名环境变量优先于 `settings.json`。 |
+| `CLAUDE_MEM_FIELD_CONDENSE_MAX_THINKING_TOKENS` | 空 | Claude 超长字段压缩调用的可选流式思考 token 上限（`estimated_tokens`）。流式过程中一旦超出，worker 会直接终止 Claude 子进程（单次请求，不做 CLI 重试），回退到头尾截断。不设置则思考不设上限。同名环境变量优先于 `settings.json`。 |
+| `CLAUDE_MEM_FIELD_CONDENSE_MAX_REPLY_CHARS` | 空 | Claude 超长字段压缩调用的可选流式回复字符上限（`text_delta` 字符数），与思考分开统计。流式过程中一旦超出，worker 会直接终止 Claude 子进程（单次请求，不做 CLI 重试），回退到头尾截断。不设置则回复长度不设上限。同名环境变量优先于 `settings.json`。 |
+| `CLAUDE_MEM_LLM_STREAM_IDLE_TIMEOUT_MS` | `90000` | 结束流式 OpenRouter 或 OpenAI 兼容请求所需的静默时长（毫秒，500–300000）：持续这么久既无 token 也无 keep-alive，请求即被放弃（整个请求仍有 300 秒上限）。自托管后端经负载均衡排队时可以调高它——排队等待是静默的，会被当成空闲，出厂的 90 秒可能在后端还没开始生成时就先触发。它是一个独立旋钮，因此不会牵动 `CLAUDE_MEM_LLM_TIMEOUT_MS`（流式请求本来就忽略后者）。同名环境变量优先于 `settings.json`。 |
+| `CLAUDE_MEM_WORKER_HEARTBEAT_STALE_MS` | `120000` | 静默的 worker（两次健康复探都失败）只要其存活心跳仍比该阈值新（毫秒，10000–3600000），就不会被卡死 worker 回收机制接管——除非它已连续 10 分钟没有完成任何 HTTP 响应。worker 由定时器每 5 秒刷新一次 `worker-heartbeat.json`，因此心跳新鲜意味着它的事件循环仍在转动——可能很慢（比如开着实时扫描的杀毒软件），但没有死。没有心跳、或心跳由别的进程写入的 worker，仍按原有方式判定。同名环境变量优先于 `settings.json`。 |
 | `CLAUDE_MEM_MODE` | `code` | 当前启用的模式配置（如 `code--es`、`email-investigation`） |
 | `CLAUDE_MEM_CONTEXT_OBSERVATIONS` | `50` | 注入的观察记录数量 |
 | `CLAUDE_MEM_SESSION_START_INCLUDE_ALL_SOURCES` | `false` | 在 SessionStart 上下文中纳入所有 harness 的观察记录 |
+| `CLAUDE_MEM_CONTEXT_PROJECTS` | `current` | `current` 在 SessionStart 时读取本检出的记忆；`all` 读取所有项目（被排除的除外）。观察记录上限在项目之间共享。仅 worker 运行时生效 |
 | `CLAUDE_MEM_CONTEXT_MAIN_AGENT_ONLY` | `true` | 把子代理观察记录排除在 SessionStart 上下文之外，免得它们的步骤日志把持久的主会话记忆挤出窗口。子代理行同时带有 agent id 与 agent type 两个标识；transcript-watch 行（如 Grok Bot 席位）仍会保留。该设置同样作用于 server 运行时：在那里，只要生成某行的 hook 事件同时携带这两个标识，该行就按子代理行处理。检索与查看器仍会显示全部内容。 |
-| `CLAUDE_MEM_REINFORCE_ALPHA` | `0` | 可选开启的 ACT-R 排序，用于 SessionStart 上下文。`0`（默认）保持现状，取最近 N 条观察记录。大于 `0`（可试 `0.5`）时，写入路径在后续日子再次确认过的观察记录可以进入窗口：每条观察记录按其创建日与再次确认日以幂律衰减打分，公式为 `ln(1 + age^-0.5 + ALPHA · Σ age_k^-0.5)`。窗口中最新的四分之一始终按时间新近度保留。 |
+| `CLAUDE_MEM_REINFORCE_ALPHA` | `0` | 可选开启的 ACT-R 排序，用于 SessionStart 上下文。`0`（默认）保持现状，取最近 N 条观察记录。大于 `0`（可试 `0.5`）时，写入路径在后续日子再次确认过的观察记录可以进入窗口：每条观察记录按其创建日与再次确认日以幂律衰减打分，公式为 `ln(1 + age^-0.5 + ALPHA · Σ age_k^-0.5)`。窗口中最新的四分之一始终按时间新近度保留。未开启 `CLAUDE_MEM_DEDUP_ENABLED=true` 时，只有同一记忆会话内 `content_hash` 完全相同的碰撞才会触发再次确认；开启 `CLAUDE_MEM_DEDUP_ENABLED` 后，跨天经标题归一化匹配合并的观察记录也能得到再强化。 |
+| `CLAUDE_MEM_WORK_STATE_ENABLED` | `true` | 设为 `false` 可为自行追踪工作的宿主关闭工作状态：SessionStart 上下文不再包含未完成清单，MCP server 的指令中不再包含工作状态规则（即 `work_state_write` 是你的权威待办清单），也不再列出或执行 `work_state_write` 与 `work_state_read`。已写入的清单仍留在数据库中，重新开启后即恢复。同名环境变量优先于 `settings.json`。改动后需重启 worker，并开一个新会话让 MCP server 读取到它。 |
+| `CLAUDE_MEM_COMPACTION_NOTE_ENABLED` | `false` | 设为 `true` 后，压缩（compaction）之后的上下文块会以一段记录开头，说明这条线程被要求做过什么：它自身存储的 prompt 逐字引用、最新的排在最后，外加项目工作状态的最后一次记录。适用于 Claude Code、Codex 与 Devin。这段记录取代未完成的工作状态清单，并从时间线中挤占剩余空间，因此块的总长度不会变长，同时会说明它略去了多少内容。子代理线程得到的是普通块。自你升级到带此设置的版本以来没有存储过 prompt 的会话同样如此，因为更早的行没有记录是哪条线程发出的。仅 worker 运行时生效：server 运行时忽略它。worker 无法应答时使用缓存块，不带这段记录。同名环境变量优先于 `settings.json`。 |
+| `CLAUDE_MEM_AUTO_CLEAR_ENABLED` | `false` | `true` 开启此功能。仅限 Claude Code（2.1.287 或更高版本，需支持运行插件 mods）。当对话用到上下文窗口的 `CLAUDE_MEM_AUTO_CLEAR_PERCENT` 比例时，Claude 会被要求用 `work_state_write` 保存当前进展并结束自己的回合；随后执行 `/clear`，并以你的身份发送一条接续 prompt，其空白处由 Claude 最后一次保存的内容填充：`You are working on "<list>" and recently completed "<task>". Pick back up on our overarching goal "<goal>" from where you left off.`（若那次保存没有留下空白项，则为 `continue`）。工作在一个以未完成工作状态开局的新对话中继续。只有在保存成功且其后没有其他动作时才会清理对话：如果 Claude 什么都没保存，或你中断了回合，则什么都不清，自动清理会等你下一次手动 `/clear`。子代理、`-p` 运行与 SDK 会话永不清理，被你中断的回合也不会触发它。你自己的 `/clear` 或 `/resume` 会取消尚未执行的自动清理，而在它执行前发出的消息会让它推迟到 Claude 下次保存之后。工作状态关闭时此功能关闭；`settings.json` 存在但无法读取时亦然（沿用最后一次读取到的设置）。同名环境变量优先于 `settings.json`。 |
+| `CLAUDE_MEM_AUTO_CLEAR_PERCENT` | `40` | 触发自动清理的上下文窗口占比，取值 `1` 到 `95`。改动后 30 秒内重新读取，无需重启。如果一段新对话一开始就已达到或超过该比例（系统提示词很大而窗口很小），自动清理会自行停用直到 Claude Code 重启，而不是陷入循环清理。 |
+| `CLAUDE_MEM_SEMANTIC_INJECT` | `false` | 把与每条 prompt 最匹配的观察记录加入该 prompt 的上下文（`UserPromptSubmit`，OpenCode 下为每条 prompt 的系统上下文），叠加在 SessionStart 上下文之上。 |
+| `CLAUDE_MEM_SEMANTIC_INJECT_LIMIT` | `5` | 每条 prompt 追加的观察记录数（1–20）。 |
+| `CLAUDE_MEM_SEMANTIC_INJECT_MAX_PER_SESSION` | `0` | worker 每条 prompt 语义上下文中单个会话的观察记录上限。`0` 不设上限。设为正整数时，worker 会按输出上限的至多三倍进行检索（候选最多 20 条），并按相关度顺序保留匹配项。只有一两个会话命中的项目收到的观察记录可能更少。 |
+| `CLAUDE_MEM_SEMANTIC_INJECT_OBSERVATION_TYPES` | _（空）_ | 逗号分隔的当前模式观察记录类型 id，用于纳入每条 prompt 的语义上下文。留空保持当前不筛选的选择。过滤发生在结果数量限制之前，对 `index` 与 `narrative` 两种输出都生效。 |
+| `CLAUDE_MEM_SEMANTIC_INJECT_OBSERVATION_CONCEPTS` | _（空）_ | 逗号分隔的当前模式概念 id，用于纳入每条 prompt 的语义上下文。留空保持当前不筛选的选择。未知的类型/概念 id 会被忽略；若配置的列表中没有任何有效 id，则回退到当前模式的完整列表。 |
+| `CLAUDE_MEM_SEMANTIC_INJECT_FORMAT` | `narrative` | `narrative` 会附上每条匹配项的标题与完整叙述。`index` 为每条匹配项加一行，含其 id、标题与副标题，并指引 Claude 调用 `get_observations` 查看详情。`narrative` 是默认值，因为它不需要 Claude 发起工具调用就能起作用：`index` 模式下，未被展开的匹配项只贡献标题与副标题。一行 `index` 的开销只是叙述的一小部分，因此同样 token 下 `index` 能携带更多匹配项；请搭配更高的 limit 使用。 |
+| `CLAUDE_MEM_SEMANTIC_INJECT_RETRIEVAL` | _（空）_ | 每条 prompt 注入如何挑选观察记录。留空沿用检索，与从前一致。`drex` 改由 [Drex](https://console.nace.ai) 读取你的记忆，沿 claude-mem 自身的层级向下：它给范围内每条会话摘要打分（没有摘要的会话以其观察记录的标题来描述），保留最可能帮助回答该 prompt 的 5 条，再把那些会话的观察记录与检索的前 20 条一起打分，注入最佳者。它只读取检索本可以注入的行：相同的项目、分支、平台、类型、概念、新近度（`CLAUDE_MEM_SEARCH_RECENCY_DAYS`）与隐私规则，至多最新的 2000 条观察记录与 500 条摘要。需要 `CLAUDE_MEM_DREX_API_KEY`；该 prompt 及那些摘要与观察记录会发送给 Nace。小项目每条 prompt 约增加 1 秒，几百个会话的项目约 3–4 秒。Drex 失败或 prompt 预算（`CLAUDE_MEM_SESSION_INIT_TIMEOUT_MS`）用尽时，注入检索自身的结果。仅 worker 运行时生效；server 运行时保持检索。LoCoMo 实测：[评估](https://gist.github.com/chichengmessi/41370d864513254328d9d48f81d76a95)。在 `settings.json` 或 worker 环境变量中设置。 |
+| `CLAUDE_MEM_ENRICH_ALL_TOOLS` | `false` | `true` 把 OpenCode 插件针对同一回合校验错误的引导扩展到第三方工具，包括直接调用与经 Code Mode 调用（例如 `cmd` 参数收到 schema 期望的 `command` 键）。仅限 OpenCode V2；关闭则保持仅 claude-mem 的范围。不会向消息追加任何参数值。同名环境变量优先于 `settings.json`。 |
+| `CLAUDE_MEM_RULES_INJECT_MODE` | `file` | 你保存的 My Rules 以何种方式送达 agent。`file` 只把它们写入 `MY-RULES.md`，不向任何 agent 的上下文追加内容。`smart` 还会让本地 worker 把规则本身交给 agent：会话开始时始终适用的规则，以及带 "when" 或 `files:` 条件的规则随其首次命中的 prompt 下发。当 prompt 与条件的主题词至少共享两个，或点到一个匹配文件时，规则即命中。每个会话对每条规则收到一次，压缩或清理之后再次收到。在 prompt hook 能附加上下文的宿主中规则随 prompt 附带；在 Antigravity 中随工具结果附带；在 Pi 与 OMP 中随每次模型调用附带（这两个宿主里，改动的文件自带其规则）；其余宿主只收到会话开始规则。已经 import 了 `MY-RULES.md` 的 Claude Code 不会收到两次。规则放不进 10000 字符的上下文上限时，块中会说明略去了多少条以及去哪里读取。server 运行时不使用。 |
+| `CLAUDE_MEM_RULES_STATIC_MAX_CHARS` | _（空）_ | 配合 `smart` 使用，限制会话开始时附带的已保存规则字符数，如果你想花得比上下文上限允许的更省。被略去的规则会在块中计数。留空表示不加额外限制。 |
+| `CLAUDE_MEM_SEARCH_BY_MEANING` | `true` | 用本地模型按语义检索存储的记忆。设为 `false` 可改用关键词检索，无需下载模型或维护向量索引。可在 **Settings → Search → Search by meaning** 中修改。保存后需重启 worker。 |
+| `CLAUDE_MEM_SEARCH_RECENCY_DAYS` | `90` | 每条 prompt 注入（`CLAUDE_MEM_SEMANTIC_INJECT`）只对最近 N 天内产生的语义与关键词（FTS5）匹配项排序；更早的匹配项不进入 prompt。按时间排序的 `search` 与 `search_observations` 以及时间线对语义匹配项应用该窗口。按相关度排序（默认）时，`search` 与 `search_observations` 对任意年龄的语义与关键词匹配项排序，与 server 的混合检索一致。`0` 关闭窗口，所有已索引匹配项都保留资格；更大的 N 则拓宽窗口。带 `dateStart`/`dateEnd` 的请求始终改用该范围而不看窗口。改动后需重启 worker。 |
+| `CLAUDE_MEM_SEARCH_MAX_DISTANCE` | _（空）_ | 语义检索的最大余弦距离（1 减相似度）。worker 在把向量匹配项与关键词匹配项合并之前，丢弃超过该值的向量匹配项。关键词匹配项不受影响。空值关闭该截断。`0` 是合法值。升级后的首次运行会重置已保存的 Chroma 截断值并打印警告。请为余弦距离设置新截断值，环境变量覆盖处也要一并改。作用于 worker 检索、`search_observations`、基于查询的时间线锚点以及每条 prompt 的上下文。改动后需重启 worker。 |
 | `CLAUDE_MEM_FILE_READ_GATE_ENABLED` | `true` | 对拥有观察记录历史、大小不低于 32 KB 的代码文件拦截整文件 Read，并引导 Claude 改用 `smart_outline` / `smart_unfold` / `get_observations`（仅 Claude Code）。带 `offset`/`limit` 的定点 Read 不受影响。设为 `false` 则放行所有 Read，同时仍会把该文件的时间线作为上下文附上。参见[文件读取门控](/file-read-gate)。 |
+| `CLAUDE_MEM_LINE_ANCHORS_ENABLED` | `false` | 可选开启；仅 `true` 生效。worker 存储一条观察记录后，会接着把该观察记录所提到文件中至多 3 条特征行的路径、行号与确切文本记入该观察记录的元数据——这些行取自该批次的 Claude Code 工具调用，绝不出自模型输出：要么是某个 `Edit` 或 `MultiEdit` 编辑写入的文本中的一行，要么是其存储的工具响应所包含的 `offset` 大于 1 的 `Read` 中的一行。此后 Read 之前某文件的时间线，会为每个这样的行补上该代码现在的位置（`@L212`），按其文本重新定位（先精确匹配，再忽略空白），找不到或出现在多处时则标注 `(code changed since)`：行号绝不靠猜。关闭时什么都不记录、什么都不读取，时间线保持不变。记录下来的行是源码文本，跟着观察记录走，包括云同步；其中的秘密只有在[自动脱敏](/usage/auto-redaction)（`CLAUDE_MEM_REDACT_ENABLED`）开启时才会被剔除。在 `settings.json` 中设置时，从下一次 Read 与下一条存储的观察记录起生效；同名环境变量优先于 `settings.json`，worker 仅在启动时读取其环境。参见[行锚点](/file-read-gate#line-anchors)。 |
+| `CLAUDE_MEM_PI_TOOL_HINT_ENABLED` | `false` | 可选开启；仅 `true` 生效。在 `settings.json` 或环境变量中启用时（环境变量优先于 `settings.json`），Pi 扩展会使用白名单内的标签，在因工具校验错误被拒后向下一个回合注入一次性的、有界（`<= 400` 字符）的 `<claude-mem-tool-hint>` 块。宿主的原始报错消息与参数值绝不注入。默认关闭；仅文件/环境变量配置。 |
 | `CLAUDE_MEM_WORKER_PORT` | `37700 + (uid % 100)` | worker 服务端口（按用户区分的默认值；需要固定端口时可覆盖） |
 | `CLAUDE_MEM_WORKER_HOST` | `127.0.0.1` | worker 服务监听地址 |
+| `CLAUDE_MEM_WORKER_URL` | _（空）_ | 客户端访问 worker API 的显式 base URL；优先于 host 与 port。远程 worker 请使用 HTTPS。仅回环地址（包括本地端口转发）接受纯 HTTP。非空 URL 会在 `auto` 下选用 HTTP hook 溢出队列投递；无效 URL 直接报错，而不是回退到 host 与 port。非空 URL 还会在该客户端上关闭 autostart，因此无需再设 `CLAUDE_MEM_WORKER_AUTOSTART`，且 `restart` 会拒绝运行。 |
 | `CLAUDE_MEM_WORKER_AUTOSTART` | `true` | 自己运行 worker 时设为 `false`（比如交给进程管理器、容器，或用 `worker-service.cjs --daemon`）。此后 hook、MCP server 与 `start` 只使用已在运行的 worker，绝不启动、终止或回收 worker：没有惰性拉起，没有版本不匹配回收，也没有卡死 worker 的回收或接管。worker 掉线期间，hook 会静默跳过自己的工作，而不是计为失败。 |
+| `CLAUDE_MEM_WORKER_INGEST_TOKEN` | 空 | 远程 hook 溢出队列投递的共享 token。在 worker 与每个客户端上通过设置或环境变量配置相同的值。worker 拥有该 token 之前，远程溢出端点处于禁用状态。设置响应中会掩码显示。 |
+| `CLAUDE_MEM_WORKER_INGEST_MAX_BYTES` | `5242880`（5 MiB） | 经认证的 `POST /api/spool/ingest` 请求（含信封）可接受的最大解码 JSON 请求体大小。在 worker 上配置并重启它；客户端无需改动。要 20 MiB 就填 `20971520`。无效或非正整数的值回退为 5 MiB。其他 JSON 端点维持各自的 5 MiB 上限。更大的限制会增加内存与磁盘占用；超限请求收到 HTTP 413，客户端会把原始事件转入隔离区。 |
+| `CLAUDE_MEM_HOOK_SPOOL_TRANSPORT` | `auto` | `auto` 在设置了 `CLAUDE_MEM_WORKER_URL` 或 worker 主机非回环时用 HTTP，本地 worker 则用文件系统。为经 host 与 port 配置的回环端口转发设 `http`；仅当 hook 与 worker 共享同一溢出目录时才设 `filesystem`。 |
 | `CLAUDE_MEM_ALLOWED_ORIGINS` | _（空）_ | 逗号分隔的浏览器来源列表（如 `https://app.example.com`），在 `http://localhost:*` 与 `http://127.0.0.1:*` 之外，允许这些来源跨域调用 worker API。从 worker 自身地址加载的页面（即 `http://<lan-ip>:<port>` 上的查看器）永远放行。其他 `http://localhost:*` 页面可以读取 API 但不能删除：删除操作会同步到所有设备，因此 `DELETE` 请求只接受三种来源——查看器自身页面、此处列出的来源，或不带 `Origin` 头的客户端（hook、CLI、curl）。为了防 DNS 重绑定，worker 还会拒绝 `Host` 是它不信任的域名的请求。受信任的有 IP 地址、`localhost`、`host.docker.internal`、`CLAUDE_MEM_WORKER_HOST`、`CLAUDE_MEM_PUBLIC_URL` 的主机名，以及此处列出的来源。要用机器名打开查看器（例如 `http://mybox.local:37777`），请把该来源列入此处。改动后需重启 worker。 |
 | `CLAUDE_MEM_PUBLIC_URL` | _（空）_ | 浏览器可达的 base URL，供 worker 在端口转发之后的远程沙箱中运行时向查看器打印（实时视图、欢迎提示、重启链接），例如 `https://37700.host.example`。留空 = `http://localhost:<port>`。环境变量优先于设置项。（[托管服务（hosted server）运行时](hosted-server)也读取同一个变量，作为它自己的公开 base URL。） |
-| `CLAUDE_MEM_TV_TOKEN` | — | Observation TV 远程访问的共享密钥。留空 = 关闭。当 `CLAUDE_MEM_WORKER_HOST` 为非回环地址时，只有 `/tv`、`/tv.html`、`/stream` 与 `GET /api/observations` 可达，且必须携带此 token。 |
-| `CLAUDE_MEM_DATA_DIR` | `~/.claude-mem` | 数据根目录——其余所有路径（数据库、chroma、日志、settings.json、worker.pid）都由此派生 |
+| `CLAUDE_MEM_LOCAL_API_TOKEN` | _（空）_ | 面向多 OS 用户主机的本地 API token。留空 = 关闭，一切照旧。设置后，worker API 与 MCP HTTP 传输会拒绝一切不带 token 的请求，回环地址也不例外。仅从 `settings.json` 读取（环境变量无法切换它，HTTP 也无法写入）。改动后需重启 worker 与 MCP HTTP server。参见[本地 API Token](#本地-api-token)。 |
+| `CLAUDE_MEM_LOCAL_API_TOKEN_REMOTE_HOST` | _（空）_ | 唯一允许接收 `CLAUDE_MEM_LOCAL_API_TOKEN` 的非回环 worker。留空 = 没有，token 只留在回环。它必须与 `CLAUDE_MEM_WORKER_HOST` 完全一致，否则任何客户端都不会发送 token。仅从 `settings.json` 读取，HTTP 无法写入。参见[远程 worker 捕获](#远程-worker-捕获)。 |
+| `CLAUDE_MEM_DATA_DIR` | `~/.claude-mem` | 数据根目录——其余所有路径（数据库、日志、settings.json、worker.pid）都由此派生 |
 | `CLAUDE_MEM_SKIP_TOOLS` | `ListMcpResourcesTool,SlashCommand,Skill,TodoWrite,AskUserQuestion` | 要从观察记录中排除的工具（逗号分隔） |
-| `CLAUDE_MEM_SKIP_BASH_PATTERNS` | — | 与每条 shell 命令逐一匹配的正则（Claude Code 的 `Bash`、Codex 的 `exec_command`）；命中即跳过该观察记录。留空则捕获所有命令。多个模式用交替写法，如 `^(ls\|cat\|pwd\|git status)\b`。正则无效时会被忽略，因此捕获不会因此中断 |
+| `CLAUDE_MEM_SKIP_BASH_PATTERNS` | — | 与每条 shell 命令逐一匹配的正则（Claude Code 的 `Bash` 与 `PowerShell`、OpenCode 的 `bash`、Antigravity 的 `run_command`、Codex 的 `exec_command`）；命中即跳过该观察记录。留空则捕获所有命令。多个模式用交替写法，如 `^(ls\|cat\|pwd\|git status)\b`。正则无效时会被忽略，因此捕获不会因此中断 |
+| `CLAUDE_MEM_SKIP_BASH_PATTERNS_MATCH_EVERY_SEGMENT` | `false` | 默认关闭。设为 `true` 时，只有整条命令及其每一段都命中 `CLAUDE_MEM_SKIP_BASH_PATTERNS` 才会跳过（分段按引号外的 `;`、`&&`、`\|\|`、`\|`、`&` 与换行切分），因此在 `^(ls\|cat\|pwd)\b` 之下 `cat a && rm -rf b` 仍会保留。以下情况命令一律保留：引号未闭合；任意位置出现 `%`、`^` 或 `!`；单引号外出现 `$`、反斜杠或反引号；引号外出现 `#`；双引号外出现 `<`、`>`、圆括号或花括号；双引号内出现换行；单引号内出现分隔符或双引号。因此像 `C:\data\file.txt` 这样的 Windows 路径除非整体在单引号内，否则命令仍会保留。该设置只会缩小跳过范围。如果你靠模式把含密钥的命令挡在捕获之外，请保持关闭：开启时 `echo password=$SECRET` 也会被捕获。同名环境变量优先于 `settings.json`。 |
 | `CLAUDE_MEM_SKIP_SUBAGENT_OBSERVATIONS` | `false` | 设为 `true` 时，跳过**所有**子代理观察记录（同时携带 agent id 与 agent type 的工具调用）。参见[子代理与动态工作流过滤](#子代理与动态工作流过滤)。 |
+| `CLAUDE_MEM_SKIP_SUBAGENT_CONTEXT` | `false` | 设为 `true` 时，被拉起的子代理在无 claude-mem 记忆的状态下启动：Claude Code 与 Codex 在 `SubagentStart` 时不发送时间线，OpenCode 2 的子会话也拿不到记忆上下文、每条 prompt 的召回或压缩保存提醒。主会话不受影响。 |
 | `CLAUDE_MEM_CODEX_SUBAGENT_INGESTION` | `false` | 设为 `true` 时，从 `~/.codex/sessions` 下的 rollout 文件中捕获 Codex CLI 拉起的子代理线程——Codex 原生 hook 从不上报这些线程。默认关闭：一个繁忙的 Codex 会话一天能拉起几十个子代理，而它们的每一次工具调用都会给你的提供商多加一个观察请求。`CLAUDE_MEM_SKIP_SUBAGENT_OBSERVATIONS=true` 可将其保持关闭。改动后需重启 worker。 |
 | `CLAUDE_MEM_SKIP_AGENT_TYPES` | _（空）_ | 要跳过的子代理 `agent_type` 值（逗号分隔），如 `workflow-subagent,Explore,Plan`。主会话观察记录不受影响。 |
 | `CLAUDE_MEM_CAPTURE_ADVISOR_CALLS` | `false` | 设为 `true` 时，Stop hook 会把每次 Claude Code `advisor` 工具调用（建议正文、advisor 模型与该轮提示词）记入本地数据库，可通过 `GET /api/advisor-calls` 读取。advisor 从不触发 PostToolUse，因此 hook 会从 transcript 末尾读取它。`<private>` 内容在存储前会被移除。仅 worker 运行时生效；不生成任何内容，因此不消耗 token。 |
+| `CLAUDE_MEM_REVIEW_STACK_IMAGE_PREVIEWS` | `false` | **Settings → Privacy → Share file previews in Review Stack** 会为捕获的 PNG、JPEG 与 WebP 交付物加上小缩略图，包括在该设置启用之前保存的文件。共享 My Work 时会私密同步预览图。原始文件仍留在产生它们的电脑上。关闭该设置后不再生成新的转换图。 |
+| `CLAUDE_MEM_DELIVERABLES_ENABLED` | `true` | 设为 `true` 时，Stop hook 会把本轮的交付物（`work_state_write` 以 `work_product` 附带的文件，以及在源码树之外写成的演示文稿、文档、页面、图片、视频或表格）复制到 `~/.claude-mem/deliverables/<project>/`，加以记录，并在 My Work 的请求卡片上链接它们。设为 `false` 关闭复制；已入桶的文件保留。仅 worker 运行时生效，且 worker 在本机上；prompt 全部为 `<private>` 的轮次永不复制。 |
+| `CLAUDE_MEM_REDACT_ENABLED` | `false` | 可选开启的自动脱敏（auto-redaction）：已识别的秘密模式在入库前会被替换为 `<redacted type='…'/>` 标记，覆盖工具输入与输出、prompt、摘要以及 server 运行时的事件正文（不含 server 运行时的会话元数据）。内置模式清单见[自动脱敏](/usage/auto-redaction) |
+| `CLAUDE_MEM_REDACT_GENERIC_ENABLED` | `false` | 脱敏开启时，同时脱敏没有厂商前缀的凭据：`password=`、`*_PWD=`、`*_TOKEN=`、`*_SECRET=`、`*_API_KEY=` 的值，配置类位置（JSON 键、环境变量赋值、CLI 旗标、yaml 行）中的裸 `token=` / `secret=` / `api_key=` 值，以及 `Authorization: Bearer …`。置信度低于 11 个厂商模式，因此是独立的可选项 |
+| `CLAUDE_MEM_REDACT_DISABLED_BUILTINS` | _（空）_ | 逗号分隔的内置模式名，这些模式保持不脱敏而其余继续生效，如 `jwt,slack_token` |
+| `CLAUDE_MEM_REDACT_CUSTOM_PATTERNS` | `[]` | 额外 `{ "name", "regex" }` 模式的 JSON 数组，先于内置模式求值，因此可以覆盖某个 token 家族 |
+| `CLAUDE_MEM_REDACT_LOG_MATCHES` | `false` | 每次脱敏扫描记录一行 `pattern,count`（匹配到的字节绝不入日志） |
 ### 子代理与动态工作流过滤
 
 Claude Code 的[动态工作流（Dynamic Workflows）](https://code.claude.com/docs/en/workflows)会把单个 prompt 分发给数十到数百个并行子代理（`agent_type: workflow-subagent`）。每个子代理的每次工具调用都会触发一次 `PostToolUse` hook，于是 claude-mem 为每次调用都生成一条经提供商分析的观察记录——单次运行可能产出**成百上千条**低信号观察记录。这可能耗尽所选提供商的免费额度（HTTP 429），把本次运行剩余的工作也一并丢掉，包括宝贵的主会话工作。
@@ -94,12 +209,13 @@ worker 用一个隔离的 `codex app-server` 会话处理观察记录与会话�
 |---|---|---|
 | `CLAUDE_MEM_OPENROUTER_API_KEY` | — | OpenRouter API key（[领取 key](https://openrouter.ai/keys)） |
 | `CLAUDE_MEM_OPENROUTER_API_KEYS` | — | 可选：更多备用密钥，某个密钥被限流、耗尽或拒绝时轮换使用（[多密钥轮换](usage/multi-key-rotation)）。在 cmem.ai 网关上永远不使用 |
-| `CLAUDE_MEM_OPENROUTER_MODEL` | `cohere/north-mini-code:free` | 模型标识符（支持 100+ 种模型） |
-| `CLAUDE_MEM_OPENROUTER_BASE_URL` | — | 可选：自定义 OpenAI 兼容 base URL（DeepSeek、LM Studio、[IO Intelligence](https://io.net)） |
+| `CLAUDE_MEM_OPENROUTER_MODEL` | `meta/muse-ember-1.1:free` | 模型标识符（支持 100+ 种模型） |
+| `CLAUDE_MEM_OPENROUTER_BASE_URL` | — | 可选：自定义 OpenAI 兼容 base URL（DeepSeek、LM Studio、[IO Intelligence](https://io.net)）。公网主机必须用 `https`；纯 `http` 只适用于私有目标。仅设置文件或环境变量；查看器以只读形式显示 |
 | `CLAUDE_MEM_OPENROUTER_SITE_URL` | — | 可选：用于统计的 URL |
-| `CLAUDE_MEM_OPENROUTER_REASONING_EFFORT` | — | 可选：`none`、`minimal`、`low`、`medium` 或 `high`，仅 openrouter.ai 支持（[详情](/usage/openrouter-provider#配置)） |
+| `CLAUDE_MEM_OPENROUTER_REASONING_EFFORT` | — | 可选：`none`、`minimal`、`low`、`medium` 或 `high`，仅 openrouter.ai 支持。摘要回合会把已设定的力度封顶在 `low`（[详情](/usage/openrouter-provider#配置)） |
 | `CLAUDE_MEM_OPENROUTER_APP_NAME` | `claude-mem` | 可选：用于统计的应用名 |
 | `CLAUDE_MEM_OPENROUTER_EXTRA_BODY` | — | 可选：附加请求字段的 JSON 对象，如 `{"reasoning":{"enabled":false}}`（[详情](/usage/openrouter-provider#额外请求字段)） |
+| `CLAUDE_MEM_OPENROUTER_OBSERVATION_BATCH_SIZE` | `1` | 每个请求最多合并的排队观察记录数（1–32）；见[观察批处理](/usage/openrouter-provider#observation-batching)。仅设置文件或环境变量 |
 
 配置细节、免费模型列表与使用指南见 [OpenRouter 提供商](usage/openrouter-provider)。
 
@@ -109,36 +225,125 @@ worker 用一个隔离的 `codex app-server` 会话处理观察记录与会话�
 
 | 设置项 | 默认值 | 说明 |
 |---|---|---|
-| `CLAUDE_MEM_OPENAI_COMPAT_PRESET` | — | 命名的端点预设（[列表](usage/openai-compatible-provider)）。留空 = `custom`：自行填 base URL |
-| `CLAUDE_MEM_OPENAI_COMPAT_BASE_URL` | — | OpenAI 兼容 base URL。会覆盖预设里的值 |
-| `CLAUDE_MEM_OPENAI_COMPAT_MODEL` | — | 模型 id，原样发送。留空 = 预设的默认模型 |
+| `CLAUDE_MEM_OPENAI_COMPAT_PRESET` | — | 命名的端点预设（[列表](usage/openai-compatible-provider)）。留空 = `custom`：自行填 base URL。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_BASE_URL` | — | OpenAI 兼容 base URL。会覆盖预设里的值。公网主机必须用 `https`；纯 `http` 只适用于私有目标（localhost、局域网、Tailscale、docker 服务名）。仅设置文件或环境变量；查看器以只读形式显示 |
+| `CLAUDE_MEM_OPENAI_COMPAT_MODEL` | — | 显式模型 id；优先于宿主侧配置的模型。留空 = 预设的默认模型 |
+| `CLAUDE_MEM_OPENAI_COMPAT_DEFAULT_MODEL` | 空 | 覆盖整条隐式默认链（上次服务的模型，然后是预设默认值）。留空保持现有链不变；`none` 把两者都移除；其他任何 id 则替换两者并原样传递。显式 `CLAUDE_MEM_OPENAI_COMPAT_MODEL` 仍然优先。设置文件、环境变量或查看器 |
+| `CLAUDE_MEM_OPENAI_COMPAT_MODEL_FROM_SESSION` | `false` | 可选开启：使用宿主会话中选定的模型。只有设为 `'true'` 时会话模型才优先；否则仍按 `CLAUDE_MEM_OPENAI_COMPAT_MODEL` 再到预设默认值，与从前完全一致。该开关在 worker 侧生效，不改变插件是否传输会话的模型 id。id 原样发送、不带宿主的提供商，发给所配置的端点——或者，当会话的提供商在 `CLAUDE_MEM_OPENAI_COMPAT_SESSION_ENDPOINTS` 中有条目时，发给该条目的端点，并经其 `modelMap` 转换；该端点必须能服务宿主会话所用的模型。当端点对某个 id 返回 404（带或不带模型标记），或返回 400、401、403、410、422 且正文以文本或结构化 code/type 指名某个模型、又不含凭据或计费类抱怨（410 可能以 deprecated、retired、decommissioned、sunset 或 no longer served 的名义指名它）时，观察器记录一次警告，停用该 id 并回到所配置的模型。在映射端点上，若 map 指名了回退 id，回退也经同一 `modelMap` 转换；map 未指名的 id 原样发送，因此该端点必须能服务它。端点恢复服务该 id 后重启一次 worker。 |
+| `CLAUDE_MEM_OPENAI_COMPAT_SESSION_ENDPOINTS` | 空 | JSON 字符串，内容是 provider→endpoint 映射，按宿主提供商 id 为键，指名由哪个端点服务该提供商的会话：`{"<providerID>":{"baseUrl":"https://…/v1","modelMap":{"<host-id>":"<endpoint-id>"},"keyIndexes":[1]}}`。直接写在 `settings.json` 里的对象会被忽略并给出警告；值必须是这段 JSON 文本。只在 `CLAUDE_MEM_OPENAI_COMPAT_MODEL_FROM_SESSION='true'` 且 prompt 同时携带模型与提供商时读取；缺提供商则沿用所配置的端点并原样发送 id。`keyIndexes` 列出所配置密钥池（先是 `CLAUDE_MEM_OPENAI_COMPAT_API_KEY`，再是 `CLAUDE_MEM_OPENAI_COMPAT_API_KEYS`）中的 0 起始位置，映射端点只会收到这些位置的密钥；其他密钥不会发往那里。没有 `keyIndexes` 的条目只在池中至多一把密钥时使用，格式错误的列表会使该条目被忽略。映射的 cmem 网关只接受一把 `cm_pro_` 密钥（或没有），而 `cm_pro_` 密钥绝不会发给其他宿主。来自映射端点、且轮换其列出的密钥也解决不了的凭据、配额或限流拒绝，会丢弃该批次，但不冷却密钥、也不暂停所配置端点上的会话，且该提供商的会话在 worker 重启前继续使用所配置的端点。`requiresApiKey` 会根据映射 URL 重新求值。上限为 32 个提供商、每个提供商 64 条 `modelMap` 条目；超出部分忽略并给出一次警告。映射端点上的模型拒绝（带或不带模型标记的 404，或正文以文本或结构化 code/type 指名某个模型、又不含凭据或计费类抱怨的 400、401、403、410、422；410 可能以 deprecated、retired、decommissioned、sunset 或 no longer served 的名义指名它）会把该 id 搁置，并在同一端点上回退到所配置的模型，若 map 指名了该回退 id 则经同一 `modelMap` 转换；map 未指名的 id 原样发送，且必须被该端点服务。所配置的默认端点必须保持已配置且可用；map 是端点覆盖，不是提供商可用性的来源。仅设置文件或环境变量。 |
+| `CLAUDE_MEM_OPENAI_COMPAT_MODEL_FROM_HOST` | `false` | 设为 `'true'` 即选用宿主 OpenCode 中配置的模型。读取的是宿主配置文件里的字面 `model` 键，不是 V2 中由 CLI 旗标或 `ctx.model.default()` 设置的生效默认值；每会话的模型选择由另一项可选项处理。显式 `CLAUDE_MEM_OPENAI_COMPAT_MODEL` 与 `CLAUDE_MEM_TIER_SUMMARY_MODEL` 保持优先。宿主 id 在请求前转换：在 `opencode.json(c)` 的 `provider.<id>.models` 下声明的模型发送其端点 id；未声明的内置模型键仅当该宿主提供商的 base URL 指向本观察器端点时才原样发送，否则略去该 id 并给出一次警告。生效模型依次为：显式 `CLAUDE_MEM_OPENAI_COMPAT_MODEL`、转换后的宿主 id、宿主模型可选项生效期间本端点最近一次应答的 id、预设默认值。被拒绝的 id 在每一步都会跳过；一个都不剩时不发请求。开启档位路由时，摘要档使用宿主的 title/small 模型，除非设置了 `CLAUDE_MEM_TIER_SUMMARY_MODEL` 或端点拒绝过该 id。转换后的 id 属于宿主提供商，因此该提供商必须与本观察器端点是同一服务：当会话可选项开启、会话携带模型、且其提供商在 `CLAUDE_MEM_OPENAI_COMPAT_SESSION_ENDPOINTS` 中有映射时，正是那个映射端点必须服务它，拒绝动作也会指名该 map 条目。在这样的映射端点上，宿主的 title/small id 与显式 `CLAUDE_MEM_TIER_SUMMARY_MODEL` 在 map 指名时经该条目的 `modelMap` 转换。宿主选定的 id 上出现 404（带或不带模型标记），或正文以文本或结构化 code/type 指名某个模型、又不含凭据或计费类抱怨的 400、401、403、410、422（410 可能以 deprecated、retired、decommissioned、sunset 或 no longer served 的名义指名它），含义是 `host_model_not_served`，而不是凭据有问题；认证状态下出现的凭据抱怨仍会轮换密钥。在映射端点上，若 map 指名了回退 id，回退也经同一 `modelMap` 转换；map 未指名的 id 原样发送，因此该端点必须能服务它。观察器记录一次警告，丢弃待推理输入而不进入漫长的凭据冷却，仅搁置该 id，并回到所配置的模型；主 id 与摘要 id 相互独立，拒绝其一不会取消另一个。端点恢复服务该 id 后重启一次 worker。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_OBSERVATION_BATCH_SIZE` | `1` | 每个请求最多合并的排队观察记录数（1–32）。默认 1 保持每请求一个事件。只有 prompt 序号、agent 与工作目录都相同的相邻事件才会合并，且不超过模型窗口的字符预算。调高该值可降低高吞吐会话上的请求速率滞后（不延长 5 分钟的 RAM 缓冲 TTL）。在 `settings.json` 或环境变量中设置。见[批处理取舍](/usage/openai-compatible-provider#observation-batching)。 |
+| `CLAUDE_MEM_OPENAI_COMPAT_EXTRA_BODY` | 空 | 可选：合并进 `openai-compatible` 提供商每一条 `/chat/completions` 请求的 JSON 对象，例如 vLLM 上的 Qwen 模型用 `{"chat_template_kwargs":{"enable_thinking":false}}`。非 JSON 对象的一切都会被忽略并给出一次性警告。不能设置 `model`、`models`、`messages`、`stream`、`stream_options`、`max_tokens` 或 `max_completion_tokens`；在设置了 `CLAUDE_MEM_OPENAI_COMPAT_REASONING_EFFORT` 或进行纯文本/兼容性重试时会被剥除 `reasoning`/`reasoning_effort`；且绝不发送给 `cmem.ai`。仅设置文件或环境变量 |
+| `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_MODELS` | 空 | 可选开启的同端点回退模型 id 有序列表（逗号或换行分隔，至多 8 个），在回合失败之前，于未付费的预工作拒绝（`429`、`404` model-not-served）时同步尝试。仅设置文件或环境变量。 |
+| `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_PRESET` | 空 | 可选开启的次级 `openai-compatible` 预设，用于同端点目标无法接活时（`429`、`401`、配额、`ECONNREFUSED`、model-not-served）。仅设置文件或环境变量。 |
+| `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_BASE_URL` | 空 | 可选开启的次级 `openai-compatible` base URL，覆盖 `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_PRESET`。仅设置文件或环境变量。 |
+| `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_MODEL` | 空 | 次级 `openai-compatible` 端点的可选模型 id。仅设置文件或环境变量。 |
+| `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_API_KEY` | 空 | 次级端点 API key；绝不继承 `CLAUDE_MEM_OPENAI_COMPAT_API_KEY` 或 `OPENAI_COMPAT_API_KEY`，且 `cm_pro_` 密钥在非网关主机上被扣留。在 `GET /api/settings` 中掩码；仅设置文件或环境变量。 |
+| `CLAUDE_MEM_OPENAI_COMPAT_FALLBACK_API_KEYS` | 空 | 可选的次级端点密钥池（逗号或换行分隔）。在 `GET /api/settings` 中掩码；仅设置文件或环境变量。 |
 | `CLAUDE_MEM_OPENAI_COMPAT_API_KEY` | — | 该端点签发的 key。可通过设置文件或环境变量，或 `~/.claude-mem/.env` 中的 `OPENAI_COMPAT_API_KEY` 设置；查看器无法设置它。本地服务器不需要 key |
 | `CLAUDE_MEM_OPENAI_COMPAT_API_KEYS` | — | 可选：更多备用密钥，轮换使用（[多密钥轮换](usage/multi-key-rotation)）。可通过设置文件或环境变量，或 `~/.claude-mem/.env` 中的 `OPENAI_COMPAT_API_KEYS` 设置 |
 
-预设与配置步骤见 [OpenAI 兼容提供商](usage/openai-compatible-provider)。
+预设、故障转移、缺口诊断（`observer gaps`）与显式的预算内恢复（`observer recover`）见 [OpenAI 兼容提供商](usage/openai-compatible-provider)。
+
+#### 故障排查——宿主模型来源
+
+设为 `CLAUDE_MEM_OPENAI_COMPAT_MODEL_FROM_HOST=true` 时，宿主配置会从多个文件读取，按优先级递增合并：全局配置，然后是从工作目录找到的项目配置（近者胜），然后是机器的系统配置目录（`/etc/opencode`、`/Library/Application Support/opencode` 或 `%ProgramData%\opencode`），最后是 `OPENCODE_CONFIG` 指名的文件，它永远优先。这与 OpenCode 自身的顺序一致：项目配置始终排在全局配置之前，系统（托管）配置覆盖两者。同一目录内，`opencode.jsonc` 覆盖 `opencode.json`。V2 的 `providers` 与 V1 的 `provider` 都接受；两者并存时 V2 `providers` 胜出，V1 `provider` 只是回退。
+
+claude-mem 不读取 `OPENCODE_DISABLE_PROJECT_CONFIG`——OpenCode V2 也忽略它——因此设置它藏不住项目配置。本功能的开关是 `CLAUDE_MEM_OPENAI_COMPAT_MODEL_FROM_HOST=false`。某个配置文件读不了时，worker 会带路径与原因记一条 `SDK` 警告；在断定宿主模型被忽略之前，先去 worker 日志里查这些警告。
+
+`npx claude-mem doctor` 会打印一行 `Host model`，状态是六者之一：`off`、`masked`、`none`、`unmapped`、`resolved` 或 `identity`。`masked` 表示显式 `CLAUDE_MEM_OPENAI_COMPAT_MODEL` 遮住了宿主 id；`identity` 表示宿主提供商指向本端点但未声明该模型，因此其模型 id/key 原样发送。`masked`、`unmapped` 与 `identity` 属于警告。
+
+### My Work 摘要设置
+
+My Work 可以用所配置的 OpenRouter 或 OpenAI 兼容 chat-completions 端点生成可读的卡片文案。默认情况下与从前一样，只在主观察提供商为 OpenRouter 时才运行；它绝不会自行动用其他端点或配额回退密钥。显式选择一个提供商即可让摘要使用该端点，包括 OpenAI 兼容的主提供商，或仅配置为回退的提供商。显式选择可能产生该端点的常规费用。生成的文案只影响展示；记录的工作与状态保持不变。
+
+| 设置项 | 默认值 | 说明 |
+|---------|---------|-------------|
+| `CLAUDE_MEM_WORK_VIEW_COPY_PROVIDER` | 空 | 留空时，`CLAUDE_MEM_PROVIDER` 为 `openrouter` 则使用 OpenRouter；否则生成的文案关闭。为 `openai-compatible` 时，请求遵循 `CLAUDE_MEM_OPENAI_COMPAT_REASONING`。设 `openrouter` 或 `openai-compatible` 显式选择该端点，或 `off` 关闭。 |
+| `CLAUDE_MEM_WORK_VIEW_COPY_MODEL` | 空 | 可选模型 id，仅用于 My Work 文案。留空使用所选端点已配置的模型。 |
+
+### My Work 决策模型
+
+My Work 有三个步骤会询问一个决策模型，它返回的是校准过的概率而非文本：请求判定器把新对话归入其延续的未完成请求，焦点判定器为请求建议焦点领域，工作状态标注器给未完成的工作项打标签。默认是 Jev（TypeSafe），经 CMEM Pro 网关、或用你自己的 key 走 OpenRouter 的 Decisions API 访问；仅在 `CLAUDE_MEM_PROVIDER` 为 `openrouter` 时运行。Drex（Nace）接受相同的问题，且可与任何观察器提供商配合。失败或被拒绝的调用绝不重试：对话转交分组 agent 处理，与没有决策模型时一样。
+
+| 设置项 | 默认值 | 说明 |
+|---------|---------|-------------|
+| `CLAUDE_MEM_WORK_VIEW_DECISIONS_PROVIDER` | 空 | 留空按上述使用 Jev。`drex` 使用 Drex 并需要 `CLAUDE_MEM_DREX_API_KEY`；没有 key 时就没有决策模型，也不会拿 Jev 顶替。 |
+| `CLAUDE_MEM_DREX_API_KEY` | 空 | 来自 [console.nace.ai](https://console.nace.ai) 的 Drex API key。供 My Work 决策模型与 Drex 记忆检索（`CLAUDE_MEM_SEMANTIC_INJECT_RETRIEVAL`）使用。调用由 Nace 按输入 token 计费。与所有其他 key 一样在设置 API 中掩码。 |
+| `CLAUDE_MEM_DREX_MODEL` | `drex-latest` | Drex 模型 id。`drex-latest` 跟随 Nace 当前发布版；像 `drex-max-v1.2` 这样的固定 id 则锁定一个版本。 |
+| `CLAUDE_MEM_DREX_BASE_URL` | 空 | 在 `settings.json` 或 worker 环境变量中设置。留空使用 `https://console.nace.ai/v1`；调用发往 `<base>/systemone`。 |
+
+每次 Drex 调用都带 `X-Nace-Client` 与 `User-Agent` 头，值为 `claude-mem/<version>`，以便 Nace 区分 claude-mem 的流量。请求体与 Jev 收到的相同（`model`、`state`、`questions`）。其 state 包含被比较的对话与请求的首条 prompt 和已记录标题，以及被标注工作项的备注。
+
+请求判定器的核查分数按各自模型划线，设置在 `request-judge.mjs` 中。Jev 0.8（`JOIN_THRESHOLD`）或 Drex 0.93（`DREX_JOIN_THRESHOLD`）以上，对话并入所选请求。在该线与 0.5（`SUGGEST_THRESHOLD` 与 `DREX_SUGGEST_THRESHOLD`）之间，选择会以建议形式呈现给你；低于 0.5 则该对话自立一个请求。Drex 的核查分数整体高于 Jev，因此它的并入线更高。工作状态标注线（`LABEL_THRESHOLD`，0.8）仅用 Jev 测量，是两者共享的。`scripts/calibrate-focus-routing.mjs` 会使用所选决策模型，因此可以用你自己的数据为 Drex 测量焦点阈值。
+
+### My Work 刷新模型
+
+My Work 刷新（goals、分组、review、命名、focus 与 story 步骤）运行在单个 agent 上：Claude Code、Codex、Gemini，或你选择的 API 提供商（选哪个见下文 `CLAUDE_MEM_WORK_VIEW_AGENT`）。可在 **Settings → Advanced → My Work refresh agent** 中选择；选 Codex 即可用你的 Codex 登录执行刷新，无需 Claude Code。该设置与生成记忆观察记录的 AI 提供商相互独立。命名步骤为每张请求卡片起一个约 5 到 7 个词的短标题，说明任务是什么，依据请求的 review 撰写，取代其 ask 的第一句话。默认情况下，轻量步骤（分组、命名、focus）用小模型，其余用更强的模型：Claude Code 上是 `haiku`/`sonnet`，Gemini 上是 `flash-lite`/`flash`，谨慎步骤用 Codex 的 CLI 默认值。在 Claude Code 上刷新跑在你的 Claude 订阅上，可在此设一个模型来封顶，例如 `haiku`。每项设置把该 agent 的所有步骤都放到同一个模型上，并在每次刷新开始时读取。
+
+goals 步骤根据新的 owner prompt 更新已保存的快照，包括只含规则的快照。没有新 prompt 需要处理时，它直接校验并保存现有快照，不为 goals 调用模型。其他刷新步骤可能仍需要所选 agent。
+
+| 设置项 | 默认值 | 说明 |
+|---------|---------|-------------|
+| `CLAUDE_MEM_WORK_VIEW_AGENT` | 空 | 由哪个 agent 执行 My Work 刷新。留空使用 `CLAUDE_MEM_PROVIDER` 指名的 agent（`claude` → Claude Code，`codex` → Codex，`gemini` → Gemini）且只用那一个，因此一次失败的运行绝不会挪用其他 agent 的配额。属于 API 端点的提供商（`openrouter`、`openai-compatible`、`cmem`）使用第一个已登录的 agent 且只用那一个。设 `api` 让刷新跑在所选 API 提供商上；每次刷新都会花该提供商的额度。设 `claude-code`、`codex` 或 `gemini` 挑选本地 agent，`off` 不运行任何 agent，`all` 允许失败的运行依次落到其他所有已登录 agent。该设置在 Settings 中同样以 **My Work refresh agent** 提供。 |
+| `CLAUDE_MEM_WORK_VIEW_CLAUDE_MODEL` | 空 | Claude Code 上每个刷新步骤用的模型。用 `haiku` 或 `sonnet` 这类别名。留空保持各步骤默认值。 |
+| `CLAUDE_MEM_WORK_VIEW_CODEX_MODEL` | 空 | Codex 上每个刷新步骤用的模型 id。各步骤保持自己的推理力度。留空保持各步骤默认值。 |
+| `CLAUDE_MEM_WORK_VIEW_GEMINI_MODEL` | 空 | Gemini 上每个刷新步骤用的模型，如 `flash-lite`。留空保持各步骤默认值。 |
+| `CLAUDE_MEM_WORK_VIEW_API_MODEL` | 空 | 所选 API 提供商上每个刷新步骤用的模型，如 `anthropic/claude-sonnet-4`。留空使用你的提供商已配置的模型。 |
+| `CLAUDE_MEM_WORK_VIEW_API_TIMEOUT_MS` | `600000` | 一道 My Work API 刷新问题的时限（毫秒），含兼容性重试。接受 1 到 2147483647 的整数。 |
+| `CLAUDE_MEM_WORK_VIEW_MAX_OUTPUT_TOKENS` | `16000` | 每道 My Work API 刷新回答的输出 token 上限。接受正整数。要求以 `max_completion_tokens` 取代 `max_tokens` 的端点也会收到同样的上限。 |
+| `CLAUDE_MEM_WORK_VIEW_REVIEW_BATCH` | `8` | 每道 review 问题承载的请求组数，适用于所有 agent。每道问题还会对照刷新的输入预算（约 640 KiB，约 164k token）度量，并在即将超出前先行拆分。小上下文窗口的模型请调低，比如 `3`。接受正整数；无效值使用默认值并在日志中记警告。 |
+| `CLAUDE_MEM_API_AGENT_EXTRA_BODY` | 空 | 合并进 `api` agent 每一条请求的 JSON 对象，既用于刷新步骤，也用于 `CLAUDE_MEM_CORPUS_AGENT=api` 时的语料库提问。vLLM 上的 Qwen 模型会忽略 agent 发送的 `reasoning: { enabled: false }`，设 `{"chat_template_kwargs":{"enable_thinking":false}}` 即可关掉它的思考。除 JSON 对象以外的一切都会被忽略并在 worker 日志中记警告。它不能设置 `model`、`models`、`messages`、`stream`、`stream_options`、`max_tokens`、`max_completion_tokens`、`reasoning` 或 `response_format`，也不会发送给 cmem.ai 网关。仅设置文件或环境变量。 |
+| `CLAUDE_MEM_WORK_VIEW_TEXT_LANGUAGE` | 空 | 刷新所写文本（请求标题、review、焦点领域、story）的语言，如 `Turkish`。设置后每个步骤都被要求用它书写，因此分开的 review 批次不会各选各的语言。留空则使用你的 ask 大多用哪种语言写成，由分组步骤在每次刷新时决定一次（它本来就要读这些内容，因此不产生额外的模型调用），并为之后没有可分组的刷新沿用。尚无决定时——比如只更新 goals 的首次刷新——使用你电脑的语言（`LC_ALL`、`LC_MESSAGES` 或 `LANG`，再取 macOS 的首选语言，否则英文）。 |
+
+两项 My Work API 上限在每次刷新开始时读取，且只要刷新跑在 `api` agent 上（`CLAUDE_MEM_WORK_VIEW_AGENT` 设为 `api` 或 `all`）就生效。在 `settings.json` 或 worker 环境变量中设置。环境变量优先于文件。无效值使用该项设置的默认值并在 worker 日志中记警告。
+
+### 知识语料库智能体
+
+`prime_corpus`、`query_corpus` 与 `reprime_corpus` 经 Claude Agent SDK 应答，会消耗你的 Claude 订阅。选择其他提供商时这一点不变；想让语料库走你选择的提供商，请主动开启。
+
+| 设置项 | 默认值 | 说明 |
+|---------|---------|-------------|
+| `CLAUDE_MEM_CORPUS_AGENT` | 空 | 留空时，语料库提问经 Claude Agent SDK 应答。`api` 时改为在 `CLAUDE_MEM_PROVIDER` 选定的提供商（`openrouter` 或 `openai-compatible`）上经 chat completions 应答，并消耗该提供商的额度。`api` 配其他提供商时报错而不是另走别处，提供商拒绝（401、402、429）则让调用失败而不转给 Claude。用 `api` 时，`prime_corpus` 不调用模型，`query_corpus` 发送与问题最匹配的观察记录（无匹配时取最新的），预算固定为 12000 估算 token、不是一项设置；回复会报告 `observations_sent` 与 `observations_matching`（以及 `observations_in_corpus`，统计无匹配回退到最新观察记录时略去了多少），部分摘录因此可见。选择是词法层面的，按空格与标点切词：对以空格分词的语言效果最好；中文或日文提问、或大小写不合的俄语词可能什么都匹配不上，回退到最新观察记录（回复中会说明）。单条就超出预算的观察记录会被截到预算内，回复以 `observations_truncated` 报告。模型需要至少 32,768 token 的上下文窗口（摘录约 29,500，加上指令与 16,000 token 的回复预留）；窗口更小的模型（比如小型本地模型）会拒绝请求并返回提供商的错误。在另一个 agent 下灌过的语料库会报告 "not primed"，直到你重新 prime。其他任何取值都以 `CORPUS_AGENT_UNAVAILABLE` 失败，绝不运行 Claude agent。每次调用都会读取，因此改动无需重启即可生效。 |
 
 ### 配额回退设置
 
 | 设置项 | 默认值 | 说明 |
 |---|---|---|
-| `CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER` | —（关闭） | 所选提供商的配额熔断生效期间（额度耗尽，或限流重试后仍未恢复），观察器工作转去的地方：`claude`、`gemini`、`openrouter` 或 `openai-compatible`。留空 = 关闭 |
+| `CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER` | `claude` | 所选提供商无法服务期间（额度耗尽、限流或超容量拒绝重试到底、服务中断、反复给出不可用回复），观察器工作转去的地方，直到其恢复：`claude`（你的 Anthropic 套餐，仅在存在 Claude 登录或 key 时使用）、`codex`、`gemini`、`openrouter`、`openai-compatible`，或 `off` 表示宁可等待。留空（来自旧设置文件）= `claude`。参见[配额回退](/usage/quota-fallback) |
 | `CLAUDE_MEM_QUOTA_FALLBACK_MODEL` | — | Claude 回退运行所用的 Claude 模型。留空 = 回到 `CLAUDE_MEM_MODEL` 及其档位路由。其他回退路线忽略此设置 |
+| `CLAUDE_MEM_QUOTA_FALLBACK_AUTH_METHOD` | — | 主凭据因配额被扣留期间改用的 Claude 凭据：`subscription`（Claude Code 登录，用于 `ANTHROPIC_API_KEY` 耗尽的情形）或 `api-key`（`ANTHROPIC_FALLBACK_API_KEY`，用于登录耗尽或被守护暂停）。先于 `CLAUDE_MEM_QUOTA_FALLBACK_PROVIDER` 尝试。留空 = 关闭。参见[配额回退](/usage/quota-fallback#claude-credential-fallback) |
 
 配额回退（quota fallback）如何开始与结束，见[配额回退](usage/quota-fallback)。
 
 ### 配额守护设置
 
-订阅认证下，一旦某个用量窗口到达阈值，观察器（observer）就会停止工作。提供商已经明确拒绝过的窗口，无论如何都会让观察器停下来，与阈值无关。五小时窗口在距重置不足 15 分钟、用量已达 85% 或以上时也会让其停止，即便未到阈值。API-key 认证从不因此停止。
+默认情况下，当 Claude 报告额度耗尽或某个用量窗口到达阈值时，订阅观察器就会暂停。五小时窗口在距重置不足 15 分钟、用量已达 85% 或以上时也会暂停捕获。这些订阅守护不适用于 API-key 认证。
+
+要让包含额度用尽后仍能在同一 Claude 订阅上继续捕获，在 worker 环境变量里设 `CLAUDE_MEM_QUOTA_ALLOW_EXTRA_USAGE=true`，或在 `settings.json` 里设 `"CLAUDE_MEM_QUOTA_ALLOW_EXTRA_USAGE": true`。当 Claude 报告允许使用额外用量或正在使用额外用量时，观察器会跳过包含窗口的阈值与重置缓冲，后台捕获可以花费付费用量额度。额外用量阈值与提供商计费上限仍然适用。
 
 阈值取 0 到 1 之间的比例值（`0.93` 即 93%）。超出该范围的值（如 `93`）会回退到默认值，并在 worker 日志中给出警告。空白值使用默认值。
 
 | 设置项 | 默认值 | 说明 |
 |---|---|---|
+| `CLAUDE_MEM_QUOTA_ALLOW_EXTRA_USAGE` | `false` | 在 Claude 确认有可用额外用量时，允许订阅观察器花费额外用量 |
 | `CLAUDE_MEM_QUOTA_THRESHOLD_FIVE_HOUR` | `0.95` | 五小时窗口 |
 | `CLAUDE_MEM_QUOTA_THRESHOLD_SEVEN_DAY` | `0.93` | 每周窗口 |
 | `CLAUDE_MEM_QUOTA_THRESHOLD_SEVEN_DAY_OPUS` | `0.93` | 每周 Opus 窗口 |
 | `CLAUDE_MEM_QUOTA_THRESHOLD_SEVEN_DAY_SONNET` | `0.92` | 每周 Sonnet 窗口 |
 | `CLAUDE_MEM_QUOTA_THRESHOLD_OVERAGE` | `0.95` | 超额用量窗口（处于超额使用期间） |
+
+### 观察器用量与估算成本
+
+打开 **Memory settings** 即可在 **Start** 标签页查看用量。**Record and summarize** 还会显示新鲜输入、缓存创建、缓存读取与输出之间的拆分。7 天与 30 天窗口覆盖今天以及之前 6 或 29 个自然日（UTC），截止到面板加载的时刻。
+
+本地 worker 会记录观察、会话摘要与字段压缩调用的 token 数。Telegram 会话收尾除外。一次回复可以同时保存一条记录和一份摘要，且只计一次。回复也可能用了 token 却什么都没保存。缺失或不完整的报告、以及没有估算的调用会分别标识。当面板无法为任何已记录调用定价时，会显示未知金额。部分估算只覆盖它能定价的调用。
+
+估算金额对已知模型 id 与 token 类别采用标准 API 牌价。带 Claude 缓存写入、且时长未知的调用不计估算。你实际付多少由提供商决定，包括折扣、免费档与网关费率。以订阅认证的调用使用该套餐的额度，并继续受其限制约束。为这类调用显示的任何估算美元金额只是 API 牌价的等值。
+
+升级之前的用量以近似值单独显示。worker 在升级数据库时对最近的 `discovery_tokens` 做一次性快照。较早的总量可能漏掉缓存读取、并把不同回合合并，摘要也可能重复其观察记录上记录的总量。在能识别并定价模型的情况下，近似值按 70% 输入、30% 输出拆分。
+
+用量数据以计数、时间戳与标识符的形式留在本地 SQLite。worker 在每日维护清扫中清理 30 天 UTC 窗口之外的调用记录。Settings 端点返回聚合值。用量台账不含 prompt 或回复，被排除在同步与遥测之外，也不会引发模型调用。
 
 ### 观察器预算设置
 
@@ -146,14 +351,36 @@ worker 用一个隔离的 `codex app-server` 会话处理观察记录与会话�
 
 | 设置项 | 默认值 | 说明 |
 |---|---|---|
-| `CLAUDE_MEM_OBSERVER_MAX_CONVERSATION_CHARS` | `400000` | 一代观察器对话可容纳的字符上限，超出即退役 |
+| `CLAUDE_MEM_OBSERVER_ENABLED` | `true` | `false` 停止新的观察与会话摘要模型调用。既有记忆、检索与 SessionStart 上下文仍然可用。在 server 运行时，本机的 hook 停止发送事件；server 不读取该设置，因此它已排队的工作仍会完成，其他客户端不受影响 |
+| `CLAUDE_MEM_OBSERVER_MAX_CONVERSATION_CHARS` | `100000` | 一代观察器对话可容纳的字符上限，超出即退役。从 `400000` 下调：旧默认值下一次观察器回合实测约 100K token，`100000` 时约 26K。仍保存着旧默认值的安装会被一次性迁移到新值；你自己设置的值则保留 |
 | `CLAUDE_MEM_OBSERVER_CONTEXT_WINDOW` | — | 观察器模型的上下文窗口（以 token 计）。留空 = 自动解析：Claude 模型取 `200000`（模型 id 带 `[1m]` 时取 `1000000`），Gemini 模型取自内置对照表，OpenRouter 模型取自 OpenRouter 模型目录。其余 OpenAI 兼容端点（本地服务器、自定义网关）回退到 `131072`，因此窗口更小的模型请在此显式设置，如 `16384`。低于 `8192` 的值会被钳制到 `8192` |
-| `CLAUDE_MEM_OBSERVER_MAX_OUTPUT_TOKENS` | `4096` | 每条 OpenRouter、自定义端点与 Gemini 观察请求的输出 token 上限（`max_tokens`，要求该参数的端点用 `max_completion_tokens`；Gemini 为 `maxOutputTokens`）。推理模型在给出答案之前就把上限花光的话，可以调高。`256`–`1000000` |
+| `CLAUDE_MEM_OBSERVER_MAX_OUTPUT_TOKENS` | `4096` | 每条 OpenRouter、自定义端点与 Gemini 观察请求的输出 token 上限（`max_tokens`，要求该参数的端点用 `max_completion_tokens`；Gemini 为 `maxOutputTokens`）。推理模型在给出答案之前就把上限花光的话，可以调高。OpenRouter 或自定义端点上的推理力度会在其上追加自己的预算。它还决定超长工具字段压缩请求的规模：prompt 按此上限每 token 至多两个字符提出要求（默认值下为 8,192），在这些提供商与 Claude 提供商上都如此。Claude 提供商不发送输出上限，因此在那里它只决定请求的规模，回复仍可能更长。Codex 不受影响。`256`–`1000000` |
 | `CLAUDE_MEM_OBSERVE_BARE_PROMPTS` | `false` | `false`：用户 prompt 不单独发给观察器，而是搭在下一个工具调用或摘要的请求里一并送出。`true`：每条 prompt 单独发起一次观察请求，与原先的行为一致 |
 
 如果提供商仍以"超过模型上下文窗口"为由拒绝请求，观察器会把当前一代退役，并在新的一代里重试同样的工作——这与它应对 Claude "Prompt is too long" 报错的方式一致。
 
 对这些 HTTP 提供商，观察器的指令与输出格式作为 system 消息发送，用户的请求作为第一条 user 消息发送。回复在输出 token 上限处被截断时，会记一条指名该上限的警告日志。
+
+### 长生命周期 Claude Token
+
+订阅认证下，观察器每次拉起时都会从凭据存储读取你的 Claude Code 登录。该登录的 access token 约持续 8 小时，且存储的登录本身有截止日期（`claude auth status --json` 以 `loginExpiresAt` 显示）。过期后记忆捕获停止，直到你再次运行 `claude auth login`。
+
+要摆脱这一依赖运行观察器，请创建一个长生命周期的 token 并交给 claude-mem：
+
+1. 运行 `claude setup-token` 并完成登录。它会打印一个绑定你 Claude 订阅的 token。
+2. 把它加进 `~/.claude-mem/.env`：
+
+   ```bash
+   CLAUDE_CODE_OAUTH_TOKEN=sk-ant-oat01-...
+   ```
+
+| 环境变量 | 默认值 | 说明 |
+|---------|---------|-------------|
+| `CLAUDE_CODE_OAUTH_TOKEN` | 无 | 来自 `claude setup-token` 的长生命周期 token。每次拉起 Claude 都优先于凭据存储使用它，因此任何子进程都不必刷新存储的登录。不发送给 `ANTHROPIC_BASE_URL` 网关，同一文件中的 `ANTHROPIC_API_KEY` 仍优先于它。从 shell 继承的 token 永不使用；只有这个文件算数 |
+
+token 过期时请更换（再次运行 `claude setup-token`）。若 token 是已过有效期的 JWT，观察器会记一条警告并回退到凭据存储。
+
+该 token 适用于每个 Claude 配置。如果你设置了 `CLAUDE_MEM_CLAUDE_CONFIG_DIR`，观察器会按 token 的账号计费，而不是该配置存储的登录，但仍按配置追踪配额暂停。因此改动该设置会开启一份全新的配额视图，即使账号不变。
 
 ### Claude 网关设置
 
@@ -164,8 +391,25 @@ worker 用一个隔离的 `codex app-server` 会话处理观察记录与会话�
 | `ANTHROPIC_BASE_URL` | 无 | Claude Agent SDK 路径所用的 LiteLLM 或 Anthropic 兼容网关 URL |
 | `ANTHROPIC_AUTH_TOKEN` | 无 | 可选：LiteLLM master key 或虚拟 key |
 | `ANTHROPIC_API_KEY` | 无 | 直连 Anthropic API 的 key；LiteLLM 网关模式下通常应省略 |
+| `ANTHROPIC_FALLBACK_API_KEY` | 无 | 仅在 Claude Code 登录因配额被扣留期间使用的 Anthropic API key（`CLAUDE_MEM_QUOTA_FALLBACK_AUTH_METHOD=api-key`）。其余情况绝不传给 CLI |
 
 要让 `CLAUDE_MEM_PROVIDER=claude` 经过 LiteLLM 路由、同时保留 Claude Agent SDK 的 worker 路径，请使用 [LiteLLM 网关](configuration/litellm-gateway)。
+
+| 设置项 | 默认值 | 说明 |
+|---------|---------|-------------|
+| `CLAUDE_MEM_OBSERVER_THINKING` | `disabled` | Claude 观察器发送的 `thinking` 参数。`disabled` 在 Anthropic 原生端点上节省 token。`omit` 不发送 `thinking` 字段，适用于上游模型始终思考并拒绝 `disabled` 的网关（例如 GLM 的 1210 错误）。`adaptive` 让模型自行决定思考多少，是对不接受预算的模型（如 Claude Haiku 5.5）开启思考的唯一方式。`enabled` 或 `enabled:<budget>`（默认预算 `1024`）开启思考，并在每次观察请求上花费思考 token。server 运行时的 `claude` 提供商从其环境读取同一设置，并把启用的预算加进 `CLAUDE_MEM_SERVER_MAX_OUTPUT_TOKENS`，确保思考不会花掉答案的 token |
+
+若 Anthropic 兼容网关以 400 拒绝 `thinking` 参数，worker 的观察器会在该会话余下时间里丢弃该参数并重试同一批次，因此你改设置的期间什么都不会丢。server 的提供商不重试；这类网关请设 `omit`。
+
+### 按语义搜索
+
+**Settings → Search → Search by meaning** 控制本地多语言索引。首次使用时 worker 会安装运行时并下载固定的模型，然后为已保存的观察记录、会话摘要与 prompt 建立索引。运行时与模型文件存放在 worker 数据目录之下。每个模型文件都对照固定的 SHA-256 校验，文件就位后，检索不再需要网络。
+
+模型运行在一个子进程中，五分钟没有 embedding 调用即退出。有查询或索引任务时按需再次拉起。检索最多等 2.5 秒以获取查询 embedding。到时限模型仍在加载时，响应包含关键词结果与当前检索状态。用 `GET /api/search/status` 查看状态与索引进度。
+
+### 从 Chroma 升级
+
+已保存的 `CLAUDE_MEM_CHROMA_ENABLED=false` 会在新设置没有显式值时一次性迁移为 `CLAUDE_MEM_SEARCH_BY_MEANING=false`。完成升级后即可删除旧的 Chroma 目录。运行 `npx claude-mem doctor` 查看它的大小。运行 `npx claude-mem cleanup --chroma` 删除该目录并按提示确认。用 `--dry-run` 预览，或 `--yes` 预先确认。
 
 ### 系统配置
 
@@ -175,12 +419,22 @@ worker 用一个隔离的 `codex app-server` 会话处理观察记录与会话�
 | `CLAUDE_MEM_LOG_LEVEL` | `INFO` | 日志详细程度（DEBUG、INFO、WARN、ERROR、SILENT） |
 | `CLAUDE_MEM_FETCH_VERBOSE` | _（未设置 / 关闭）_ | 可选开启的 worker IPC `fetch()` 诊断（`1`/`true`/`on`/`yes`）。向 Node/undici 传入 `{ verbose: true }`，并在 socket 层级的 hook 失败时写出错误原因链。默认保持关闭。 |
 | `CLAUDE_MEM_SESSION_INIT_TIMEOUT_MS` | `10000`（Windows 上为 `7000`） | UserPromptSubmit hook 为每条 prompt 触达 worker（启动检查、会话初始化、语义上下文）可花费的总时长。超时后，该轮 prompt 照常放行，只是不带记忆。可填 500–14000；必须低于 Claude Code 对该 hook 的 15 s 超时上限。计时从 hook 进程加载完毕后才起算，而这一步在 Windows 上需要 4–5 s，因此 Windows 默认值为 7000，更高的值也会被截到 7000。Codex 有自己受限的 worker 启动等待，其请求同样保持在这一预算之内。也可从环境变量读取。 |
+| `CLAUDE_MEM_HOOK_HANDOFF_TIMEOUT_MS` | `250` | 实时 hook 观察、文件编辑与摘要投递到 worker 的单事件超时（毫秒）。hook 最多等这么久才退出，因此值调大就在 worker 缓慢时给 hook 增加同样多的耗时。到限时 hook 跳过该事件并以 `WARN` 记录；不重试，也不写入重放溢出队列。接受 1–14000（更大的值截到 14000，保证 hook 不超过 Claude Code 的 15 s hook 超时）。也可从环境变量读取。 |
 | `CLAUDE_MEM_IDLE_EXIT_SEC` | `0`（关闭） | 可选开启的 worker 空闲退出，单位秒。`0`（默认）永不退出，1–59 的值一律提升到 60。持续闲置这么久，且没有会话活动、没有正在运行的观察器、没有排队的工作、没有未决或最近的请求（查看器标签页、记忆检索、语料库构建）、也没有 AI 交互之后，worker 会走与 `claude-mem stop` 相同的优雅停机关闭（遥测 `shutdown_reason: idle`）。之后下一个读取记忆的 hook——比如会话开始或你的下一条 prompt——会再次把它拉起。第一条 prompt 要付一次冷启动成本，如果 worker 启动超出了 hook 的时间预算，该轮就没有记忆可用；期间捕获的观察记录会在 hook 溢出队列中等待 worker 恢复。只在运行 claude-mem hook 的环境开启，例如 Claude Code 与 Codex。OpenCode 插件捕获与 OpenClaw 从不启动 worker，请保持关闭；仅通过 MCP 接入的主机同理——每次空闲退出后的首次记忆调用都得等 worker 启动。`CLAUDE_MEM_WORKER_AUTOSTART=false` 时保持关闭，transcript watch 运行期间也保持关闭，因为那时没有任何东西会再次启动 worker。云同步与 transcript 捕获只在 worker 运行期间进行。也可从环境变量读取。 |
-| `CLAUDE_MEM_PYTHON_VERSION` | `3.13` | chroma-mcp 所用的 Python 版本 |
+| `CLAUDE_MEM_TOOL_USES_SEARCH_ENABLED` | `false` | 仅限本地、可选的 FTS5 索引，覆盖已存储的原始工具输入/响应。改动后需重启 worker。索引建好后，当观察检索首页零命中时，带 `deep:true` 的 `search` 可以找到原始证据。索引在核心检索就绪后按已提交批次运行。关闭只丢弃派生索引及其触发器；原始行保留。范围、成本与失败语义见[原始证据检索](/progressive-disclosure#可选的原始工具证据检索)。 |
+| `CLAUDE_MEM_TOOL_RESULT_PREVIEW_ENABLED` | `false` | 可选实验功能，仅限 Claude Code 与 `Bash`。Claude Code 把超过 30,000 字符（其默认值）的 Bash 结果存进文件，并给 agent 看路径与前 2,000 字符。设为 `true` 后，agent 看到的是同等大小的预览：按规则列出失败与非零退出码、检查结果与警告，然后是措辞与其余行差异最大的那些行。它会点名保存的文件、为每段省略标注行号，并说明有多少行、失败与警告未展示。规则不认识的问题仍可能藏在被省略的行里。不调用模型，也不额外存储。结果未存为文件、文件不完整（Claude Code 在 64 MB 处停止）、含 `<private>` 或脱敏文本时，以及被排除的项目、被跳过的工具与被跳过的命令，结果保持 Claude Code 的原样。非零退出的命令不在覆盖范围内，因为 Claude Code 会把它们发给一个无法改动结果的 hook。在 `settings.json` 中设置，启动一次 Claude Code 让 claude-mem 把 hook 装进已安装插件，然后重启它。关闭时以同样方式摘除 hook。开启期间，每次 Bash 调用会多一个短小的进程。仅文件/环境变量。 |
+| `CLAUDE_MEM_TOOL_USES_RETENTION_DAYS` | `0`（永久保留） | `get_tool_uses` 背后的原始工具输入/响应索引的可选保留期。设为正数天数后，worker 会在启动时一次性删除超过该天数**且**仍关联到现存观察记录的 `tool_uses` 行。没有观察记录、或其观察记录已被删除的行是该工具 I/O 的唯一副本，永不删除。被清理的 id 在 `get_tool_uses` 处返回惯常的 not-found。释放的页由 SQLite 复用；要缩小磁盘上的文件需要 `VACUUM`。`30` 与 `"30"` 皆可。凡不是整天数的值（空、负数、`abc`）都全部保留。 |
+| `CLAUDE_MEM_LOG_RETENTION_DAYS` | `30` | 每日 worker 日志（`~/.claude-mem/logs/claude-mem-YYYY-MM-DD.log`，按 UTC 日期命名）保留多少天。worker 启动 5 分钟后删除旧日志，之后每天一次；hook 与 MCP server 从不删除。今天与昨天的文件总是保留，窗口内写入过的文件也是。目录里的其他文件（如 `runner-errors.log`）绝不动。`0` 与从前一样永久保留所有日志。`30` 与 `"30"` 皆可。凡不是整天数的值（空、负数、`abc`）同样全部保留。 |
+| `CLAUDE_MEM_AUTO_UPDATE` | `true` | claude-mem 是否自更新到其维护者提升的版本：每天一次检查，趁你不在时安装。`false` 关闭它；只有 `true` 能打开它（任何情况下），因此其他任何取值都保持关闭。这是可靠的关闭开关，托管机器上也一样。每小时重新读取，无需重启。在 `settings.json` 或同名环境变量中设为关闭即关闭；已保存 `false` 时环境变量无法把它打开。仅文件/环境变量——无法通过查看器 HTTP API 写入。参见[自动更新](/auto-update)。 |
+| `CLAUDE_MEM_AUTO_UPDATE_PROMOTED_RELEASE_URL` | _（空——内置发布文件）_ | 每日检查从哪里读取已提升版本。空表示 `https://raw.githubusercontent.com/thedotmack/claude-mem/main/releases/promoted-release.json`，即维护者的版本开关。仅在与你自己的文件（例如本地服务器或 `file://` URL）做测试时设置。仅从 `settings.json` 读取：同名环境变量会被忽略，因此启动 worker 的东西无法把它指到另一个文件。无法通过查看器 HTTP API 写入。 |
+| `CLAUDE_MEM_WELCOME_HINT_ENABLED` | `true` | `false` 关闭"来自 Claude-Mem 的消息"提示——全新交互式会话开始时可附加到上下文中的消息（含此后发布的消息），以及项目既无已存观察记录也无会话摘要时展示的首次运行欢迎提示。无论哪种设置，每条消息在每个安装上只展示一次。在你这个安装读取的设置文件中设置（见[设置文件](#设置文件)）。`claude-mem messages disable` 与 `claude-mem messages enable` 会替你写入，`claude-mem messages status` 显示生效值以及本安装上已展示或已确认的消息。 |
+| `CLAUDE_MEM_ONLINE_OPTIN` | _（未设置——询问）_ | 仅环境变量。`false` 跳过安装器的可选邮箱问题。无终端（agent 运行的安装）、设置了 `CI`、或已保存邮箱（`settings.json` 中的 `CLAUDE_MEM_ONLINE_SIGNUP_EMAIL`）时同样跳过。 |
 | `CLAUDE_CODE_PATH` | _（自动检测）_ | Claude Code CLI 的路径（用于 Windows）。仅文件/环境变量——无法通过查看器 HTTP API 写入。 |
 | `CLAUDE_MEM_PROJECT_NAME_SOURCE` | `path` | git 仓库的项目名如何确定：`path`（取仓库根目录的文件夹名）或 `git-remote`（从 `origin` remote 生成稳定的 `org/repo` 别名，重命名文件夹也不变，且能区分同名仓库；仓库的每个 worktree 共用该别名）。需主动开启。切换前按文件夹名存储的记忆仍可读取。参见[项目命名](#项目命名)。 |
-| `CLAUDE_MEM_PROJECT_ENVIRONMENTS` | `[]` | 命名环境：形如 `{"name", "patterns"}` 的 JSON 数组。命中某个环境 glob 规则的文件夹（规则与 `CLAUDE_MEM_EXCLUDED_PROJECTS` 相同）共用一个以该环境命名的项目。参见[项目命名](#项目命名)。 |
+| `CLAUDE_MEM_PROJECT_ENVIRONMENTS` | `[]` | 命名环境：形如 `{"name", "patterns", "inherit?"}` 的 JSON 数组。可选 `inherit` 选择哪些额外的项目键保持可读；`[]` 使该环境与派生键隔离。命中某个环境 glob 规则的文件夹（规则与 `CLAUDE_MEM_EXCLUDED_PROJECTS` 相同）共用一个以该环境命名的项目。参见[项目命名](#项目命名)。 |
+| `CLAUDE_MEM_OBSERVER_ACCOUNT` | _（空——单个 worker 级账号）_ | `session` 让每条观察记录记在其产生会话的 Claude 账号上：hook 发送该会话自己的 `CLAUDE_CONFIG_DIR`（或默认登录），worker 在其下拉起观察器。配额暂停仍按账号追踪，因此一个席位到达上限不再让其他账号上的会话停止捕获。留空保持原有行为，并对每个会话使用 `CLAUDE_MEM_CLAUDE_CONFIG_DIR` / `CLAUDE_CONFIG_DIR`。来自不发账号标记的旧 hook 的会话，以及显式的 `claude-mem` 恢复运行，使用 worker 级账号。单会话暂停也会显示在其他账号会话的会话开始提示中，因为那个提示无法分辨新会话将使用哪个账号。 |
 | `CLAUDE_MEM_CLAUDE_CONFIG_DIR` | _（未设置——回退到 `CLAUDE_CONFIG_DIR`/`~/.claude`）_ | 覆盖读取哪个 `CLAUDE_CONFIG_DIR` 配置的 OAuth 钥匙串条目，以及拉起的 SDK 子进程看到的是哪个 `CLAUDE_CONFIG_DIR`。用于在同一台机器上并排运行多个名字化 Claude Code 配置（如 `~/.claude-profiles/<name>`，各自独立登录）。钥匙串读取仅限 macOS；Windows/Linux 的凭据存储尚不支持配置感知。 |
+| `CLAUDE_MEM_OBSERVER_CLAUDE_CONFIG_DIR` | _（未设置——transcript 跟随凭据配置目录）_ | 仅用于 transcript 的 `CLAUDE_CONFIG_DIR`，作用于 claude-mem 的内部 SDK 会话（观察器、知识语料库）。默认它们持久化在 `~/.claude/projects/` 下，Codex 之类的导入器会将其当作用户对话拾取；把它设到一个专用目录（如 `~/.claude-mem/observer-claude`）即可避免。凭据不受影响——worker 继续读取你的默认登录，并在每次拉起时注入新鲜的 OAuth token，因此该目录本身永远不需要登录。仅在 `CLAUDE_MEM_CLAUDE_CONFIG_DIR` 未设置时生效（显式配置的 transcript 按设计留在其凭据旁边）。两点须知：注入 token 的子进程无法自行刷新 token——若你的 Claude Code 登录过期，捕获会以惯常的重新登录提示暂停——设置之前录制的会话无法 resume——在此之前灌的语料库会错过一次 resume，其下一次查询会经由既有的 reprime 路径自动恢复到这里的一个新会话。要携带旧会话而不是重新开始，先移动存储：`mkdir -p <dir>/projects && mv ~/.claude/projects/-<munged-home>-claude-mem-observer-sessions <dir>/projects/`。 |
 
 ### Grok Bot Brainbeat Webhook
 
@@ -212,16 +466,37 @@ worker 用一个隔离的 `codex app-server` 会话处理观察记录与会话�
 
 POST 并发发送，每条 5 秒超时。重定向一律拒绝，因此共享密钥与观察内容只会发到配置里的 URL；请把接收方的最终地址填进设置中。失败时只记录接收方来源和一句简短原因（绝不记录完整 URL），也绝不阻塞观察记录的存储或其他通知。
 
+### Notion 导出
+
+可选功能。每条新观察记录入库时同步复制到 Notion 数据库。配置方法与数据库 schema 见 [Notion 导出](/notion-export)。
+
+| 设置项 | 默认值 | 说明 |
+|---------|---------|-------------|
+| `CLAUDE_MEM_NOTION_ENABLED` | `false` | 开启导出 |
+| `CLAUDE_MEM_NOTION_TOKEN` | — | Notion integration secret。仅文件/环境变量，`GET /api/settings` 中会掩码显示 |
+| `CLAUDE_MEM_NOTION_DATABASE_ID` | — | 目标数据库 id 或 URL |
+| `CLAUDE_MEM_NOTION_AUTO_CREATE_PROPERTIES` | `true` | 首次运行时补建缺失的数据库属性 |
+
+### GBrain 导出
+
+可选功能。把每条新观察记录作为一个独立页面写入 [gbrain](https://github.com/garrytan/gbrain) brain。配置方法见 [GBrain 导出](/gbrain-export)。仅文件/环境变量。
+
+| 设置项 | 默认值 | 说明 |
+|---------|---------|-------------|
+| `CLAUDE_MEM_GBRAIN_ENABLED` | `false` | 开启导出 |
+| `CLAUDE_MEM_GBRAIN_BIN` | `gbrain` | `PATH` 上的 `gbrain`，或二进制的绝对路径 |
+| `CLAUDE_MEM_GBRAIN_SLUG_PREFIX` | `claude-mem` | 导出页面的 slug 前缀 |
+
 ### 近似重复去重
 
-可选开启（默认关闭）的去重功能，针对那些标题描述的是同一件循环性工作、但措辞略有差异的观察记录——这类记录内容并不逐字节相同，`content_hash`（只做字节级全等）抓不到它们。分两个确定性的层级：
+可选开启（默认关闭）的去重功能，针对那些标题描述的是同一件循环性工作、但措辞略有差异的观察记录——这类记录内容并不逐字节相同，`content_hash`（只做字节级全等）抓不到它们。该设置关闭时，事实、副标题、类型或概念不同的观察记录即使标题与叙述一致也保持独立。重复相同内容会复用原有观察记录，包括升级前保存的观察记录。分两个确定性的层级：
 
 - **Tier 0——标题归一化后全等**（exact-normalized-title）→ 安静而安全的自动合并：新的观察记录在转小写、压紧空白、去标点之后与已有记录标题一致，即折叠进已有行，并把 `occurrence_count` 加一（跨会话，限同一项目、同一宿主平台、同一 agent 范围：主会话的工作绝不会并入子代理行，因为后者被 SessionStart 排除在外）。升级前入库的既有行会由 `POST /api/dedup/scan` 重新建立键。
 - **Tier 1——IDF 加权相似度（IDF-weighted similarity）**→ 只把*待复核*的近似重复**候选**记入 `observation_dedup_candidates`（绝不自动合并），因此仅差一个稀有 token（`rdlp-api` 与 `rdlp-plugin`）的不同工作不会被静默销毁。
 
 | 设置项 | 默认值 | 说明 |
 |---|---|---|
-| `CLAUDE_MEM_DEDUP_ENABLED` | `false` | 总开关。关闭 = 保持历来仅字节级全等的行为 |
+| `CLAUDE_MEM_DEDUP_ENABLED` | `false` | 总开关。关闭 = 仅精确内容去重。同时门控跨天标题匹配再强化，后者由 `CLAUDE_MEM_REINFORCE_ALPHA` 排序。 |
 | `CLAUDE_MEM_DEDUP_COSINE_THRESHOLD` | `0.80` | 成为 Tier-1 候选所需的 IDF 加权余弦相似度下限 |
 | `CLAUDE_MEM_DEDUP_IDF_VETO_DF` | `10` | 出现在 ≤ N 个项目行里的标题 token 视为"有辨识力"，会否决合并 |
 | `CLAUDE_MEM_DEDUP_MIN_SHARED_TOKENS` | `2` | 至少共享 N 个 token 才进入打分（过滤稀疏向量噪声） |
@@ -229,7 +504,30 @@ POST 并发发送，每条 5 秒超时。重定向一律拒绝，因此共享密
 | `CLAUDE_MEM_DEDUP_MAX_SCAN` | `2000` | 每次插入时 Tier-1 候选扫描的上限 |
 | `CLAUDE_MEM_DEDUP_MAX_BACKFILL_ROWS` | `50000` | 超过此行数的项目会被 `dedup-scan` 跳过（出于内存安全） |
 
-在已有数据库上启用后，跑一次扫描来回填 IDF 模型，并把积累下来的近似重复翻出来：`POST /api/dedup/scan`（worker，仅限 localhost）。候选记录通过 `GET /api/dedup/candidates?project=<name>` 复核。
+在已有数据库上启用后，跑一次扫描来回填 IDF 模型，并把积累下来的近似重复翻出来：`POST /api/dedup/scan`（worker，仅限 localhost）。候选记录通过 `GET /api/dedup/candidates?project=<name>` 复核（加 `&status=pending` 只看未复核的），并用 `POST /api/dedup/candidates/<id>/resolve` 加请求体 `{"status": "distinct"}` 或 `{"status": "dismissed"}` 记录结论。之后的扫描会保留结论。
+
+### 截图与图片
+
+claude-mem 会保留工具返回的截图与图片（浏览器截图、对项目内图片文件的 `Read`），并在 My Work 中它们所属的请求上展示——本机与你的[私有 Work View](https://cmem.ai/work) 上都是如此。保留图片**默认开启**。让观察器模型查看它们是另一个开关，**默认关闭**：保留图片绝不会把图片发给任何模型。
+
+要停止保留图片，在记忆查看器设置（worker 端口上的 `/viewer`）的 **Images** 下关掉 **Keep images**，或将 `CLAUDE_MEM_MEDIA_CAPTURE_ENABLED` 设为 `false`。已保留的图片在其事件被删除前一直保留。`settings.json` 中仍保存旧默认值 `false` 的安装，会在更新后的第一次 worker 启动时一次性迁移为 `true`；之后你再设的 `false` 按原样保留。
+
+| 设置项 | 默认值 | 说明 |
+|---------|---------|-------------|
+| `CLAUDE_MEM_MEDIA_CAPTURE_ENABLED` | `true` | 转换并保留工具结果中的图片，并在 My Work 中展示（**Keep images** 开关） |
+| `CLAUDE_MEM_MEDIA_INFERENCE_ENABLED` | `false` | 端点符合条件时，把保留的图片发给观察器模型 |
+
+**存储什么**。 只接受 PNG、JPEG 与 WebP 图片，每个工具事件至多四张、每张 3&nbsp;MiB。每张图转换为两份 WebP 副本：一份全尺寸查看器副本，以及一份更小的（最长边 1536&nbsp;px，至多 256&nbsp;KiB）供模型使用。转换会剥除 EXIF/GPS 元数据。原始字节**不**保留：在工具结果写入数据库之前，图片本体就被替换为一段简短描述符，因此原始 base64 永远到不了 `tool_uses`、观察器 prompt、日志或同步。如果图片来自文件，会记录其路径，以便查看器告诉你该文件是否仍然存在；只有当你在图片查看器中请求来源详情时才显示该路径，绝不会出现在信息流、日志或同步中。
+
+**存放位置**。 转换后的副本写在 `<data dir>/media-v1/<attachment-id>/`（默认 `~/.claude-mem/media-v1/`）之下，仅你的用户可读。worker 只把它们提供给同一回环端口上的查看器页面；其他来源、局域网客户端与代理一律拒绝。
+
+**保留多久**。 图片在本机上保留到其事件被删除为止：只要还有观察记录或其源工具事件引用某张图，它就活着。没有总量上限，也没有年龄限制；每张图在磁盘上至多约 3.25&nbsp;MiB，一个事件至多保留四张。删除观察记录、会话或项目会立刻移除引用；文件由后台清理在约 30 秒内移除（磁盘拒绝时带退避重试）。图片绝不会为分析目的而保留。
+
+**云端上传**。 当捕获开启*且*配置了[云同步](cloud-sync)时，每张转换后的图片会私密上传到你的 cmem.ai 账户，让你的其他设备与私有 Work View 也能展示它。它们在首次查看时下载。本地删除同时删除云端副本。观察记录正文同步时不带图片字节。
+
+**第三方图片推理**。 推理开启且观察端点符合条件时（直接用 OpenRouter，或 cmem.ai 网关），当前工具事件中每张图的模型尺寸副本会随那一次观察请求发给该端点背后的模型提供商（OpenRouter 及其路由到的提供商）。后续回合、摘要或上下文注入不会重发。其他提供商保持纯文本。端点拒绝图片时，该回合去掉图片重发一次，图片被标记为"未查看"。
+
+**关于图片的日志与指标**只包含附件 ID、字节大小、尺寸、转换配方、错误码与计时。绝不含像素、路径、URL、说明文字或你的文本。cmem.ai 网关还会收到一个 `X-Cmem-Correlation` 头，携带随机请求 ID、重试次数与至多四个哈希事件 ID，以便把计量用量关联到某个请求。
 
 ## 模型配置
 
@@ -239,9 +537,11 @@ POST 并发发送，每条 5 秒超时。重定向一律拒绝，因此共享密
 
 | 取值 | 说明 |
 |-------|-------|
-| `claude-haiku-4-5-20251001` | 默认——最快，最适合压缩 |
-| `claude-sonnet-5` | 质量与速度兼顾 |
-| `claude-opus-4-8` | 质量最高（最慢） |
+| `haiku` | 默认——最新的 Haiku，最快，最适合压缩 |
+| `sonnet` | 最新的 Sonnet，质量与速度兼顾 |
+| `opus` | 最新的 Opus，质量最高（最慢） |
+
+每个别名跟随其档位最新的模型，因此新发布（通常更便宜或性价比更好）无需改动设置即可到达你这里。完整模型 id（如 `claude-sonnet-5`）则锁定那一个版本，永不更新。保存过出厂旧默认值 `claude-haiku-4-5-20251001` 的安装会被自动迁移到 `haiku`，网关安装除外（见下文「手动配置」）。
 
 ### 通过安装器选择
 
@@ -253,9 +553,11 @@ POST 并发发送，每条 5 秒超时。重定向一律拒绝，因此共享密
 
 ```json
 {
-  "CLAUDE_MEM_MODEL": "claude-haiku-4-5-20251001"
+  "CLAUDE_MEM_MODEL": "haiku"
 }
 ```
+
+`haiku` 会自行迁移到每个新的 Haiku 发布版。像 `claude-haiku-4-5-20251001` 这样的完整模型 id 锁定那一个版本且永不更新，所以只有在你刻意想停留其上时才用它。保存了旧默认值 `claude-haiku-4-5-20251001` 的安装会被自动迁移到 `haiku`，网关安装除外（`~/.claude-mem/.env` 中有 `ANTHROPIC_BASE_URL`，或认证方式设为 `gateway`）——它们保留已保存的模型，因为由网关决定接受哪些模型名。
 
 ## 模式配置
 
@@ -285,12 +587,37 @@ POST 并发发送，每条 5 秒超时。重定向一律拒绝，因此共享密
 
 ## 项目命名
 
-claude-mem 把每条观察记录归档在某个项目名下，SessionStart 则注入当前项目所存的记忆。
+claude-mem 把每条观察记录归档在某个项目名下，SessionStart 则注入当前项目所存的记忆。设置流程从 transcript 历史导入新会话、且检出仍然存在时，也使用与实时捕获相同的项目命名规则。
 
 - **Git 仓库内**：项目名取仓库根目录的文件夹名，因此每个子文件夹共用它。git worktree 存储为 `<repo>/<worktree>`（如果 worktree 文件夹与仓库本身同名，比如 Codex 的 `~/.codex/worktrees/<id>/<repo>`，就存储为 `<repo>`）；git 子模块存储为 `<superproject>/<path>`；两者也会读取父仓库的记忆。子模块在按这种方式归组之前以其自身文件夹名存储的记忆，仍可从该子模块读取。worktree 或子模块检出被删除时，worker 会在下次启动时把它的记忆并入父仓库（无论它在 git 里 merge 与否），因此不会有记忆搁浅丢失。
 - **设置 `CLAUDE_MEM_PROJECT_NAME_SOURCE=git-remote` 时**：带 `origin` remote 的仓库改用 `org/repo` 别名命名（如 `thedotmack/claude-mem`），这样重命名或重新克隆文件夹都不会丢记忆，两个文件夹同名的仓库也能分开，且仓库的全部 worktree 共用同一个别名（子模块自身就是仓库，按它自己的 `origin` 命名）。之前按文件夹名存储的记忆仍可读取，切换前删除的 worktree 的记忆依然会并入仓库。没有可用 `origin`（或只有本地 origin）的仓库继续用文件夹名。
 - **Git 之外**：项目名取当前文件夹名。要让非 git 项目在所有子文件夹下共用一个名字，可在其根目录放一个空的 `.claude-mem-project` 文件（或一个 `.claude-mem.json`）：之下的所有文件夹都会使用根目录的名字。加入这个文件之前，子文件夹按自己名字存储的记忆仍可从该子文件夹读取。位于你的主目录、系统临时目录或 Claude 配置目录里的标记文件会被忽略，因此它们永远不会把无关的文件夹归到一起。
 - **命名环境**（`CLAUDE_MEM_PROJECT_ENVIRONMENTS`）把多个文件夹——无论是否 git——归入一个项目，并压过上述所有规则。例如 `[{"name": "acme", "patterns": ["~/work/acme/**"]}]` 会把 `~/work/acme` 下的一切都归入 `acme`，SessionStart 也会把它标注为一个环境。这些文件夹之前按自己名字存储的记忆仍可读取；要永久把它们并入环境，运行 `npx claude-mem project merge <old-name> acme`（worker 运行期间，该命令会直接在 claude-mem 的 worker 内执行）。合并不重写任何数据（只是把行标记为 merged，与 worktree 并入仓库的方式相同），并会带上此前已并入旧名称的记忆，比如某个已合并 worktree 的记忆。变更会通过云同步（cloud sync）到达你的其他设备，同时更新语义检索；最后一步失败时，命令会如实相告，再次运行即可重试。
+
+### 选择环境的记忆读取范围
+
+默认情况下，命名一个环境会保留其此前读取的 folder 与 git-remote 键。要让较大仓库内的某个业务或软件包读取不到父级的全部历史，请显式设置 `inherit`：
+
+```json
+{
+  "CLAUDE_MEM_PROJECT_ENVIRONMENTS": [
+    { "name": "business-a", "patterns": ["~/Workspace/business-a/**"], "inherit": [] },
+    { "name": "business-b", "patterns": ["~/Workspace/business-b/**"], "inherit": ["shared"] }
+  ]
+}
+```
+
+- **省略 `inherit`** 保持既有行为：派生键与环境键可读。
+- **`inherit: []`** 只读环境键，以及显式合并或收编进该环境的记忆。
+- **`inherit: ["shared"]`** 读取环境键与列出的项目键（含它们既有的合并历史），不自动加入父级、folder 或 remote 派生的键。条目是项目名，不是要递归解析的环境名，也不是路径模式。
+
+写入仍使用 `name`。它改变的是该项目检出的默认读取范围——SessionStart、语义注入、文件上下文与 MCP 查询；不会移动或删除已存储的历史。未显式配置继承的普通 worktree 与子模块保持既有行为。读取某项目的记忆不会把环境的历史合并回该项目。自动孤儿收编依据记录在案的 folder 派生身份，而不是环境的读取范围。
+
+`inherit` 必须是非空项目名的数组。名称会去除首尾空白并去重，且不能含逗号（查询协议用逗号分隔项目）。无效的显式值会引发配置错误，而不是回退到更宽的派生范围；请先改正再使用那些 hook。
+
+该设置选择的是默认上下文，不是访问权限。对其他项目的显式查询与 `CLAUDE_MEM_CONTEXT_PROJECTS=all` 仍可读取更宽的范围。此前执行过的整项目合并也继续有效。
+
+环境模式与 `CLAUDE_MEM_EXCLUDED_PROJECTS` 使用相同的 glob 规则。完整的 `**/` 段匹配零个或多个目录：`~/work/**/private` 同时匹配 `~/work/private` 与 `~/work/team/private`。再加一个尾部 `/**` 即可连其后代一并匹配。
 
 ## 文件与目录
 
@@ -305,6 +632,8 @@ claude-mem 把每条观察记录归档在某个项目名下，SessionStart 则�
 ├── claude-mem.db           # SQLite 数据库
 ├── .install-version        # `npx claude-mem install`/`repair` 写入的版本标记
 ├── settings.json           # worker 端口 + 提供商/模型设置
+├── observer-loss.json      # 实时输入损失的累计总量，仅用于报告
+├── media-v1/               # 转换后的截图/图片（仅在媒体捕获开启时存在）
 └── logs/
     ├── worker-out.log      # worker stdout 日志
     └── worker-error.log    # worker stderr 日志
@@ -320,12 +649,10 @@ ${CLAUDE_PLUGIN_ROOT}/
 ├── hooks/
 │   └── hooks.json          # Hook 配置
 ├── scripts/                # 编译好的可执行文件
-│   ├── version-check.js    # Setup hook：补齐缺失依赖，写入安装标记
-│   ├── context-hook.js     # 上下文注入 hook
-│   ├── new-hook.js         # 会话创建 hook
-│   ├── save-hook.js        # 观察记录捕获 hook
-│   ├── summary-hook.js     # 摘要生成 hook
-│   ├── worker-service.cjs  # worker 服务（CJS）
+│   ├── claude-mem-launcher.cjs # 安装时编译，成为 PATH 上的 `claude-mem` hook 启动器
+│   ├── ensure-launcher.cjs # 启动期 SessionStart 对启动器的自愈
+│   ├── version-check.js    # Setup hook（--init / --maintenance）：补齐缺失依赖，写入安装标记
+│   ├── worker-service.cjs  # worker 服务 + hook 分发器（CJS）
 │   └── mcp-server.cjs      # MCP 检索 server（CJS）
 └── ui/
     └── viewer.html         # Web 查看器 UI 包
@@ -335,16 +662,17 @@ ${CLAUDE_PLUGIN_ROOT}/
 
 ### Hook 配置
 
-Hook 注册在 `plugin/hooks/hooks.json` 中。现在的形态是经由 `bun-runner.js` 启动的单一分发器（`worker-service.cjs hook claude-code <event>`），外加一个快速 Setup 阶段的 `version-check.js`。接线的事件有：
+Hook 注册在 `plugin/hooks/hooks.json` 中。每个运行时 hook 都是一条无 shell 的 exec 形式条目：`{"command": "claude-mem", "args": ["hook", "claude-code", "<event>"]}`。Claude Code 在 PATH 上找到 `claude-mem`——一个由 `npx claude-mem install` / `update` 安放到 `~/.local/bin`（POSIX）或 `%LOCALAPPDATA%\claude-mem\bin`（Windows）的小型编译启动器。启动器在 Bun 下运行单一分发器 `worker-service.cjs hook claude-code <event>`。接线的事件有：
 
-- `Setup` → `version-check.js`（安装缺失的插件依赖，写入 `.install-version`）
-- `SessionStart` → 先启动 worker，随后 `hook claude-code context`（上下文注入）
+- `Setup` → `version-check.js`（安装缺失的插件依赖，写入 `.install-version`）。唯一的 bash 条目；Claude Code 只在 `claude --init` / `--maintenance` 时触发它。
+- `SessionStart` → `claude-mem start`（worker，异步），随后 `hook claude-code context`（上下文注入）；启动期还有 `node ${CLAUDE_PLUGIN_ROOT}/scripts/ensure-launcher.cjs`，为仅 marketplace 安装放置或刷新启动器
 - `UserPromptSubmit` → `hook claude-code session-init`
 - `PreToolUse`（matcher `Read`）→ `hook claude-code file-context`（同步执行：把该文件的观察记录时间线加进上下文，并可拦截整文件 Read；见[文件读取门控](/file-read-gate)）
 - `PostToolUse`（matcher `*`）→ `hook claude-code observation`
 - `Stop` → `hook claude-code summarize`
+- `SessionEnd` → `hook claude-code session-end`
 
-`hooks.json` 的具体条目由安装器写入；除非你清楚自己在做什么，否则不要手改 marketplace 版本里的这些条目。
+`hooks.json` 的具体条目由 `scripts/build-hooks.js` 生成并随插件发布；除非你清楚自己在做什么，否则不要手改 marketplace 版本里的这些条目。`npx claude-mem doctor` 会显示一行 **Hook launcher**，对应 hook 将要运行的那个 `claude-mem`。
 
 #### 关闭工具 hook
 
@@ -352,11 +680,19 @@ Hook 注册在 `plugin/hooks/hooks.json` 中。现在的形态是经由 `bun-run
 
 | 开关 | 设为 `1` 时的效果 |
 |----------|------------------------|
-| `CLAUDE_MEM_DISABLE_TOOL_HOOKS` | PreToolUse（`file-context`）与 PostToolUse（`observation`）立即返回 no-op。SessionStart、UserPromptSubmit 与 Stop 照常工作。 |
-| `CLAUDE_MEM_DISABLE_OBSERVATION` | 只有 PostToolUse 的 `observation` 返回 no-op（不再捕获工具调用）。 |
+| `CLAUDE_MEM_DISABLE_TOOL_HOOKS` | PreToolUse（`file-context`）、PostToolUse（`observation`）与可选的 Bash 结果预览立即返回 no-op。SessionStart、UserPromptSubmit 与 Stop 照常工作。 |
+| `CLAUDE_MEM_DISABLE_OBSERVATION` | 只有 PostToolUse 的 `observation` 返回 no-op（不再捕获工具调用）。可选的 Bash 结果预览不记录任何内容，但继续工作。 |
 | `CLAUDE_MEM_DISABLE_FILE_CONTEXT` | 只有 PreToolUse 的 `file-context` 返回 no-op：`Read` 之前不注入文件历史，[文件读取门控](/file-read-gate)也永远不会拦截 Read。 |
 
-Claude Code 还是会启动每个 hook 进程——这些开关关掉的是 claude-mem 针对每个工具做的工作，而不是 hook 进程本身。
+Claude Code 还是会启动每个 hook。`claude-mem` hook 启动器在解析插件或启动 Bun 之前检查这些开关，因此被禁用的工具 hook 不会加载 worker 包。Codex shell hook 在启动 Node 之前检查它们；Codex Windows 启动器仍会启动 Node，然后在解析脚本或启动 Bun 之前检查开关。这些开关不改变 `settings.json` 里的功能设置。
+
+#### 关闭会话结束摘要
+
+| 开关 | 设为 `1` 时的效果 |
+|----------|------------------------|
+| `CLAUDE_MEM_DISABLE_SUMMARY` | Stop hook（`summarize`）跳过会话结束摘要与 advisor 调用捕获：不调用观察器模型，也不写 `session_summaries` 行。SessionStart 与 UserPromptSubmit 照常工作，Kimi 在压缩后的上下文刷新也照常发生。 |
+
+拉起短促无头运行的编排器（比如用 `codex exec` review 一份暂存 diff）通常设 `CLAUDE_MEM_DISABLE_OBSERVATION=1`，让这次运行观察到的一切都不被捕获。摘要开关为这类运行补全了闭环：它们在会话开始时仍会**读取** claude-mem 上下文，但其 Stop 不再把中间 diff 的摘要写进项目的近期摘要。与工具 hook 开关不同，这一检查在 summarize 处理器内部运行，因此 hook 进程仍会启动并读取其输入，然后才跳过摘要。
 
 ### 搜索配置
 
@@ -373,9 +709,48 @@ Claude-Mem 提供 MCP 检索工具，用于查询项目历史。
 
 worker 服务由 Bun 以后台进程的方式管理。worker 在首个会话时自动启动，并在后台持续运行。
 
-### Observation TV 远程访问
+### 原生 work-state 写入检查
 
-worker 默认绑定 `127.0.0.1`，且**没有任何请求认证**——回环绑定就是它唯一的防线。`CLAUDE_MEM_TV_TOKEN` 增加一个只读的广播面，让局域网上的第二台设备（手机、iPad、闲置显示器）可以观看 Observation TV，此外什么都做不了。
+操作者可以要求在写入选定的 work-state 清单之前先通过一道本地检查。检查运行在 `POST /api/work-state/entries` 内——`work_state_write` 使用的端点——因此无论从哪条路写入都无法绕过它，例如通过省略证据字段。worker 自身的 My Focus 与 owner-goals 行写入时不经过它。
+
+在 worker 的数据目录（默认 `~/.claude-mem`）创建 `work-state-write-guard.json`：
+
+```json
+{
+  "version": 1,
+  "scopes": [{ "project": "example-project", "list": "release" }],
+  "command": ["/absolute/path/to/check-write"]
+}
+```
+
+这个文件要由所有者掌控，例如在 Unix 上用 `0600` 权限。它与 `settings.json` 相互独立：设置 API 与 `work_state_write` 都无权设置它的 command。没有该文件就没有附加检查。其他清单保持既有行为。项目匹配包含检出的已配置别名与历史别名，并使用存储层的 ASCII 大小写折叠；清单名精确匹配。
+
+可执行文件路径必须是绝对路径。参数按顺序跟在数组里。worker 不启动 shell。命令以配置目录为工作目录运行，并从 stdin 收到一个 JSON 对象：
+
+- `project` 与 `projects`：主检出键及其读取别名。
+- `list`：正在写入的清单。
+- `fields`：请求的补丁。
+- `current` 与 `proposed`：该补丁前后任务的折叠字段；无任务的写入则是清单自身的字段。
+- `closing` 与 `currentClosing`：按 worker 共享的状态定义，拟议状态与当前状态是否关闭工作。
+- `history`：该任务的全部已存补丁；未提供任务时则是清单自身状态的全部补丁，按存储顺序排列。每条包含 `fields` 与一个由服务器派生的 `closing` 标记，对应当时的折叠状态。不含同级任务的行。校验器可以利用完整历史保留此前的审查决定，并防止复用任何先前关闭的验收证据——而不只是最近一次。
+
+检查对该清单中的每一次写入都运行，而不只是关闭型写入。这让校验器既能拒绝过早完成，也能拒绝移除必需证据。它必须是只读的：不要在命令里调用同一个写入端点。
+
+成功退出并恰好打印一个 JSON 响应：
+
+```json
+{ "allowed": false, "reason": "Repair owner: builder. Required documentation sections are missing." }
+```
+
+批准是 `{ "allowed": true }`。拒绝需要一个不超过 1000 字符的非空 reason。命令必须在两秒内结束；stdout 与 stderr 各限 16 KiB。崩溃、输入投递不完整、输出无效、超时以及损坏的已安装配置都会让写入被拒绝。诊断输出不会返回给调用方。
+
+拒绝会在任何行被追加、云同步被通知之前返回 HTTP `409`。如果命令运行期间同一任务发生了变化，批准同样失败；调用方必须读取其当前状态并重试。无关任务的变更不会使检查失效。
+
+配置在每次写入时读取。修改时请原子替换。移除它即停用这道附加校验；应视为操作者的策略变更，而不是 agent 的修复行为。这是本地工作流强制，不是沙箱或身份认证系统：以 OS 所有者身份运行的进程仍能改动它的配置或数据库。
+
+### 本地 API Token
+
+worker API 与 MCP HTTP 传输信任任何能到达回环的进程。在多 OS 用户的主机上，即每一个用户。`CLAUDE_MEM_LOCAL_API_TOKEN` 是一个可选开关：设置之后，请求必须携带 token，否则以 `401` 拒绝。不设置则一切照旧。
 
 铸造一个 token：
 
@@ -383,68 +758,55 @@ worker 默认绑定 `127.0.0.1`，且**没有任何请求认证**——回环绑
 node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
 ```
 
-主机设置与 token 成对工作：
-
-| `CLAUDE_MEM_WORKER_HOST` | `CLAUDE_MEM_TV_TOKEN` | 结果 |
-|---|---|---|
-| `127.0.0.1`（默认） | 空 | 现状。本机之外什么都够不着。**不远程观看 TV 的用户都推荐这样。** |
-| `127.0.0.1` | 已设置 | 无效果——反正端口对外不可达。无害。 |
-| `0.0.0.0` | **空** | **危险，且与现状一样**：完整 API——含设置（包括提供商 API key）、删除、导入、better-auth——全部暴露在局域网上。Docker 部署文档本来就让人们这么配，所以 worker 会发出警告而非拒绝绑定。 |
-| `0.0.0.0` | 已设置 | 本功能的意义所在。局域网设备凭密钥可达 `/tv`、`/tv.html`、`/stream`、`GET /api/observations`，对其他一切返回 404/403/401。 |
-
-以非回环主机启动且不带 token 时，会记录一条 `SECURITY` 警告；worker 照常绑定。
-
-**本地端口转发会把整个 API 重新打开**。这道防线按 socket 对端识别回环，因此凡是以回环身份到达的流量完全绕过它——包括从另一台设备执行 `ssh -L <port>:127.0.0.1:<port> <box>`，或任何本地转发代理。对 worker 而言，这些流量与操作者自己的浏览器无从区分，因此会拿到完整 API，包括 `GET /api/settings` 和其中的提供商 API key。"这台设备做不了别的"正是在这一个具体场景下不再成立：只把端口转发给你愿意把整台机器一并交出去的设备。
-
-**Docker 与 bridge 网络**。bridge 网络容器内设 `CLAUDE_MEM_WORKER_HOST=0.0.0.0` 时，来自宿主机自身浏览器的请求到达时的来源是 bridge 网关地址，而不是 `127.0.0.1`。一旦设置了 token，该浏览器就与其他任何远程设备一视同仁，必须带 `?token=` 才能打开 TV——而 `/` 上的 React 查看器会被直接拒绝，与其他远程设备完全相同。
-
-在第二台设备上打开 `http://<lan-ip>:<port>/tv.html?token=<secret>` 观看 TV。
-
-**设置了 token 后，`/` 上的 React 查看器在远程不可用**。这是有意的——查看器需要的是门控拒绝的那些写入与设置路由。回环永远不受门控，所以在运行 worker 的机器上，查看器照常可用。
-
-**把 URL 当作密钥看待**。`/stream` 的 token 随查询串传递，因为浏览器的 `EventSource` API 无法设置请求头。它*不会*写进 worker 日志（请求日志记录的是 `req.path`，不含查询串），但**会**留在你打开它的那台设备的浏览器历史里。凡是能设置请求头的客户端，`Authorization: Bearer <token>` 与 `X-Api-Key: <token>` 也可用。
-
-**这是明文 HTTP**。token 挡的是无凭证设备读取流；它并不加密。能嗅探你局域网的人都能看到观察记录标题。家用网络可以接受这种取舍；其他场景请在 worker 前面终结 TLS（此处不展开）——并且仍然绝不要架隧道直通未经改造的 worker，那会把 `GET /api/settings` 和其中的提供商 API key 公开到整个互联网上。
-
-**必须用完全一致的路径**。白名单是精确匹配且区分大小写的：`/tv.html`、`/tv`、`/stream`、`/api/observations`，仅此而已。带尾部斜杠或大小写不同——`/tv/`、`/API/observations`、`/api/observations/by-file`——即使 token 有效也返回 404。这是刻意的 fail-closed 行为，不是 bug。
-
-TV 的 `?project=` 与 `?source=` 过滤器**只作用于客户端**。它们是显示过滤器，不是访问控制——token 持有者仍会收到每一个项目的观察记录。
-
-接受的风险，明说如下：
-
-1. **`GET /api/observations` 返回完整的观察记录正文**——`narrative`、`facts`、`text`、`files_read`、`files_modified`——而且覆盖**这台机器上的每个项目**，不只是 TV 渲染的那四个字段。token 持有者可以用 `offset` 把整个记忆数据库翻个底朝天。
-2. **`/stream` 不做过滤**。它承载这台机器上每个项目的每一条观察记录，外加项目目录与处理状态。没有任何按客户端的过滤。
-3. **没有速率限制**。token 持有者可以随意高频访问 `GET /api/observations`。
-4. **token 在回环上可读**，通过 `GET /api/settings` 即可取到，与如今你的提供商 API key 一样可读。它被刻意设计为*不能*通过 `POST /api/settings` 写入（该路由无认证），因此只能由拥有文件系统或环境访问权限的人设置。
-5. **`/stream` 并非没有副作用**。每个新连接都会向*所有*连接中的客户端触发一次 `initial_load` 广播，客户端列表也没有上限。因此，token 持有者循环重连就可以扰乱操作者自己的本地查看器。这一直是 worker 的既有行为；token 的作用只是让它首次变得可以从局域网触达。
-
-### 手动配置
-
-编辑 `~/.claude-mem/settings.json`：
+把它放进 `~/.claude-mem/settings.json`（以仅所有者、`0600` 权限创建），并重启 worker 与所有 MCP HTTP server：
 
 ```json
 {
-  "CLAUDE_MEM_WORKER_HOST": "0.0.0.0",
-  "CLAUDE_MEM_TV_TOKEN": "your-minted-token"
+  "CLAUDE_MEM_LOCAL_API_TOKEN": "your-minted-token"
 }
 ```
 
-然后重启 worker：
-```bash
-npm run worker:restart
+请求以 `X-Claude-Mem-Token: <token>` 或 `Authorization: Bearer <token>` 携带它。该密钥仅存于文件：`POST /api/settings` 无法设置、替换或清除它，`GET /api/settings` 会掩码显示，环境变量也无法为这些 server 开启或关闭该检查。
+
+只有两个 API 路由可以不带它访问：`GET /api/health` 与 MCP HTTP server 的 `/health`。外部健康检查请指向这两者；`/api/readiness`、worker 的 `/health`、`/stream` 以及其余路由都需要 token。
+
+worker 还在不带 token 的情况下提供其 UI 文件，仅限 `GET` 与 `HEAD`：`/`、`/viewer` 与 `/restart` 的 HTML 外壳，以及其 `ui` 目录中的构建产物脚本、样式、字体与图标，按精确路径匹配。这些文件在每个安装上都相同且不含数据；它们从 worker 加载的一切仍需要 token。
+
+**查看器**。 以 `http://localhost:37777/?token=<token>` 打开。不带 token 的 `http://localhost:37777` 能加载页面，但它发出的每个请求都会被 `401` 拒绝。页面从 URL 读取 token，为该标签页保留，并从地址栏移除；它自己的请求以请求头发送，事件流与媒体图片则以 `?token=` 发送——这两类请求无法设置请求头。不写任何 cookie：浏览器在 `localhost` 的所有端口之间共享 cookie，否则它会波及你访问的任何其他本地服务器。写操作必须带请求头。重复的 `token` 参数会被拒绝，token 与查询串都不入日志。安装器链接与会话开始的文字打印不携带 token；请手动为它们加上 `?token=<token>`。worker 重启链接同理：以 `/restart?token=<token>` 打开，或从已持有 token 的标签页打开。
+
+**替你发送 token 的东西**。 hook、CLI（`start`、`stop`、`restart`、`doctor`、`backup`、`search`、安装器的关机、就绪等待与云同步状态行）、SessionStart 的 `start` hook、stdio MCP server、自动更新、OpenCode 插件、Pi 与 DSH 集成，以及 `owner-goals`、`request-progress` 与 `screenpipe` 技能脚本，都会从 `settings.json` 读取它，并发给本机的 worker（`CLAUDE_MEM_WORKER_HOST:CLAUDE_MEM_WORKER_PORT`），且仅当该主机是回环地址（`127.0.0.1`、`localhost`、`::1`）。环境变量无法改变它们发送的内容。它们绝不把它发给指名其他地址的 `CLAUDE_MEM_WORKER_URL`（回环地址也算——到另一台机器的 SSH 转发看起来也像回环），也不发给其他主机上的 worker，除非你按[远程 worker 捕获](#远程-worker-捕获)所述选择了一个远程主机。`cloud-sync` 技能的命令同样会从 `settings.json` 加上该请求头。
+
+**其他浏览器页面**。 位于 worker 允许来源（`http://localhost:*` 或 `CLAUDE_MEM_ALLOWED_ORIGINS`）的页面可以用 `Authorization: Bearer <token>` 调用 API；其 CORS 预检不需要 token。
+
+**MCP HTTP 客户端**。 在 `X-Claude-Mem-Cwd` 旁边加上该请求头。工作目录头只从携带 token 的请求中读取。
+
+**尚未发送它的东西**。 单独发布的 `omp`、`hermes` 与 `openclaw` 集成，以及 `timeline-report`、`weekly-digests`、`ccs-align` 与 `mode-creator` 技能中的示例 `curl` 命令。保持 token 不设置，或为它们加上 `-H "X-Claude-Mem-Token: <token>"`。
+
+token 挡住的是其他 OS 用户。以你身份运行的进程仍能读取 `settings.json`。
+
+### 远程 worker 捕获
+
+默认情况下 token 从不离开这台机器，因此第二台机器无法向设置了 token 的 worker 捕获。`CLAUDE_MEM_LOCAL_API_TOKEN_REMOTE_HOST` 是改变这一点、且一次只针对一个主机的可选项。把它设为 worker 的主机名，且必须与 `CLAUDE_MEM_WORKER_HOST` 完全一致：
+
+```json
+{
+  "CLAUDE_MEM_LOCAL_API_TOKEN": "your-minted-token",
+  "CLAUDE_MEM_WORKER_HOST": "worker.example.com",
+  "CLAUDE_MEM_WORKER_PORT": "37777",
+  "CLAUDE_MEM_WORKER_URL": "https://worker.example.com",
+  "CLAUDE_MEM_LOCAL_API_TOKEN_REMOTE_HOST": "worker.example.com"
+}
 ```
 
-### 局域网之外观看（cmem.ai Pro）
+配好之后，hook、CLI、MCP server 与集成（OpenCode、Pi 与 DSH，它们同样读取 `CLAUDE_MEM_WORKER_URL`）会把 token 发给 `worker.example.com`，除此之外哪里都不发。不设置时行为与从前完全一致：token 只发给回环 worker。
 
-以上说的都是局域网路径。从*网络之外*观看——用蜂窝网络、在咖啡馆、从别处住所——是 **cmem.ai Pro** 功能：登录你的账号，在任意浏览器打开 `https://cmem.ai/tv` 即可。它要求先启用[云同步](/cloud-sync)，因为托管页面读取的是你的 worker 已经推送到同步中枢的标题。
+**能用 `https` 就用 `https`**。 token 走请求头。经 `https`（把 `CLAUDE_MEM_WORKER_URL` 设为 worker 的 https 地址，如上）它是加密的。没有 `CLAUDE_MEM_WORKER_URL` 时，客户端以明文 `http` 经主机与端口访问 worker，token 仍只发给指名的主机、且仅在 `CLAUDE_MEM_WORKER_HOST:CLAUDE_MEM_WORKER_PORT`，但是是明文：网络路径上的任何人都读得到，并能在整个 worker API 上使用它。在你信任的网络上（比如私有局域网或 VPN）这可以接受。每个客户端第一次经明文 `http` 发送 token 时会记一条 `SECURITY` 警告；自身设置如此指名自己的 worker 也会在启动时记一条。
 
-**无需 token，无需开放端口，无需入站连接**。这条路径既不需要 `CLAUDE_MEM_TV_TOKEN`，也不需要非回环的 `CLAUDE_MEM_WORKER_HOST`——两者都属于局域网路径，对它没有影响，保持默认即可。为了托管 TV，这台机器永远不会接受入站连接；worker 只会向外拨号。不需要任何隧道（cloudflared、ngrok 或类似的东西），也不推荐任何隧道。
+匹配只针对主机，且是精确匹配。指名不同主机、仅大小写不同、或设置时没有相同的 `CLAUDE_MEM_WORKER_HOST` 的取值，都一个 token 也不发；客户端会静默丢弃，而不是把凭据送到未经确认的地方。首尾空白被忽略，因此粘贴时带了个尾随空格或换行的值仍然有效、且仍指名同一主机。IPv6 字面量带不带方括号（`[2001:db8::10]`）都能匹配。回环的 `CLAUDE_MEM_WORKER_URL` 是另一个本地端口，不是远程主机，因此它仍然什么都收不到（它可能是 SSH 转发）。与 token 一样，该设置仅存于文件：环境变量与 `POST /api/settings` 都无法把某个主机选进来。
 
-**托管 TV 界面只显示观察记录标题，别无其他**。它从不渲染叙述、事实、文件列表、代码片段或 prompt 文本。
+### Observation TV（已移除）
 
-**这与"只有标题离开你的机器"不是一回事**。托管 TV 是云同步*所带*的功能，而云同步会把你的观察叙述和完整 prompt 文本上传到你 cmem.ai 账户下的同步中枢。托管页面只有标题；支撑它的上传却不止标题。如果这些内容必须留在你的机器上，就不要启用云同步。
-
-**一处渲染差异**。没有标题的观察记录仍会出现在局域网 TV 上，因为它会回退显示副标题。它不会出现在托管的手机 TV 上——那个界面只接收标题，没有副标题可回退。
+Observation TV 及其 `CLAUDE_MEM_TV_TOKEN` 设置已被移除。如果 worker 仍在非回环 `CLAUDE_MEM_WORKER_HOST` 下发现 `CLAUDE_MEM_TV_TOKEN`、且没有 `CLAUDE_MEM_LOCAL_API_TOKEN`，它会改为绑定回环并记录一条错误，因此完整 API 绝不暴露；要保留网络访问，请设置如今提供保护的[本地 API token](#本地-api-token)，并删除 `CLAUDE_MEM_TV_TOKEN`。
 
 ## 目录上下文文件
 
@@ -472,37 +834,24 @@ worker 会持续把一条不断增长的观察记录 INDEX 写入每个 Grok Bot
 
 ## 上下文注入配置
 
-Claude-Mem 把过往观察记录注入每个新会话，让 Claude 了解最近的工作。注入什么内容，你可以在**上下文设置弹窗**（Context Settings Modal）里精确指定。
+Claude-Mem 可以把过往观察记录交给新会话。打开 **Settings → What the next session receives** 选择上下文限额与显示选项。**Saved context preview** 显示所选来源与项目的已保存配置。选择 **All sources** 查看合并后的上下文。改动保存后再到预览里检查效果。
 
-### 上下文设置弹窗
-
-设置弹窗从 Web 查看器进入。worker 启动时会打印自己的 URL；端口取决于 `CLAUDE_MEM_WORKER_PORT`。
-
-1. 点击页眉的**齿轮图标**
-2. 在右侧面板调整设置
-3. 改动实时反映在左侧 **Terminal Preview** 中
-4. 点击 **Save** 保存修改
-
-Terminal Preview 显示当前选中的项目与来源。选择 **All sources** 可预览合并后的 SessionStart 上下文。
-
-### 加载设置
-
-控制注入多少观察记录：
+### 上下文限额
 
 | 设置项 | 默认值 | 范围 | 说明 |
 |---------|---------|-------|-------------|
-| **观察记录** | 50 | 1-200 | 纳入的近期观察记录总数 |
+| **观察记录** | 50 | 0-200 | 纳入的近期观察记录总数 |
 | **会话开始时纳入全部来源** | 关 | 开/关 | 启动上下文中纳入来自 Claude、Codex 及其他 harness 的观察记录 |
-| **会话数** | 10 | 1-50 | 从多少个近期会话拉取观察记录 |
+| **会话数** | 10 | 0-50 | 从多少个近期会话拉取观察记录 |
 
 **权衡参考**：
 - **调高取值** = 上下文更多，但 SessionStart 更慢，token 消耗更多
 - **调低取值** = SessionStart 更快，但历史感知更少
 - 默认从 10 个会话取 50 条观察记录，在上下文丰富度与性能之间取得平衡
 
-### 过滤设置
+### 上下文过滤器
 
-控制纳入哪些观察类型与概念：
+在设置文件中设置 `CLAUDE_MEM_CONTEXT_OBSERVATION_TYPES` 与 `CLAUDE_MEM_CONTEXT_OBSERVATION_CONCEPTS`，选择纳入哪些观察记录类型与概念。
 
 **类型**（任选组合）：
 - `bugfix` - Bug 修复与错误解决
@@ -521,8 +870,6 @@ Terminal Preview 显示当前选中的项目与来源。选择 **All sources** �
 - `pattern` - 反复出现的模式
 - `trade-off` - 设计取舍
 
-用 "All" 和 "None" 按钮可快速全选或全部取消。
-
 ### 显示设置
 
 控制观察记录在上下文中的呈现方式：
@@ -530,30 +877,30 @@ Terminal Preview 显示当前选中的项目与来源。选择 **All sources** �
 **完整观察记录展示**：
 | 设置项 | 默认值 | 选项 | 说明 |
 |---------|---------|---------|-------------|
-| **条数** | 5 | 0-20 | 有多少条观察记录展开展示完整细节 |
+| **完整观察记录条数** | 0 | 0-20 | 有多少条观察记录展开展示完整细节 |
 | **字段** | narrative | narrative、facts | 展开哪个字段 |
 
-最近的 N 条观察记录（由条数决定）展示完整的叙述或事实。其余观察记录只显示标题、类型与 token 数，以紧凑表格形式呈现。
+由**完整观察记录条数**选中的最近若干条观察记录展示完整的叙述或事实。其余观察记录只显示标题、类型与 token 数，以紧凑表格形式呈现。
 
 **token 经济指标**（开关）：
 | 设置项 | 默认值 | 说明 |
 |---------|---------|-------------|
-| **读取成本** | true | 显示读取每条观察记录花费的 token |
-| **投入成本** | true | 显示生成该条观察记录花费的 token |
-| **节省额** | true | 显示复用上下文总共节省的 token |
+| **读取成本** | false | 显示读取每条观察记录花费的 token |
+| **投入成本** | false | 显示生成该条观察记录花费的 token |
 
 token 经济指标帮你权衡"复用已缓存的观察记录"与"重新读文件"之间的价值。
 
-### 高级设置
+投入成本是观察器在存储该观察记录的那个回合上花费的 token。一个回合存储多条观察记录时，第一条承载该回合的成本，其余显示 `-`，因此一个回合的各行加起来正好是该回合的成本。一个花了 100 token、存了三条观察记录的回合，第一条显示 100，其余两条什么都不显示。在此变更之前存储的观察记录，每行都保留整个回合的成本，因此把它们计入的总量会高于实际完成的工作。
+
+读取成本按每 token 四个字符估算，对每条观察记录向上取整。它一次性计入已存的标题、副标题、叙述与 facts JSON；缺失的字段不增加内容。设置流程的 Token Savings 页面使用同一估算。
+
+### 其他上下文选项
 
 | 设置项 | 默认值 | 说明 |
 |---------|---------|-------------|
-| **模型** | sonnet | 生成观察记录所用的 AI 模型 |
-| **worker 端口** | `37700 + (uid % 100)` | 后台 worker 服务的端口（可用 `CLAUDE_MEM_WORKER_PORT` 覆盖） |
-| **MCP 检索 server** | true | 启用 Model Context Protocol 检索工具 |
-| **包含上次摘要** | false | 把上一个会话的摘要加入上下文 |
+| **包含上次摘要** | true | 把上一个会话的摘要加入上下文 |
 | **包含最后一条消息** | false | 加入上一个会话的最后一条消息 |
-| **整文件读取拦截** | true | 对拥有观察记录历史、大小不低于 32 KB 的代码文件拦截整文件 Read（[文件读取门控](/file-read-gate)） |
+| **整文件读取拦截** | true | 对拥有观察记录历史、大小不低于 32 KB 的代码文件拦截整文件读取（[文件读取门控](/file-read-gate)） |
 
 ### 手动配置
 
@@ -570,13 +917,10 @@ token 经济指标帮你权衡"复用已缓存的观察记录"与"重新读文�
   "CLAUDE_MEM_CONTEXT_FULL_FIELD": "narrative",
   "CLAUDE_MEM_CONTEXT_SHOW_READ_TOKENS": "true",
   "CLAUDE_MEM_CONTEXT_SHOW_WORK_TOKENS": "true",
-  "CLAUDE_MEM_CONTEXT_SHOW_SAVINGS_AMOUNT": "true",
   "CLAUDE_MEM_CONTEXT_SHOW_LAST_SUMMARY": "false",
   "CLAUDE_MEM_CONTEXT_SHOW_LAST_MESSAGE": "false"
 }
 ```
-
-**注意**：配置这些设置推荐使用（Web 查看器中的）上下文设置弹窗，因为它能实时预览改动效果。
 
 ## 自定义
 
@@ -647,16 +991,17 @@ npm run worker:restart
 
 ### Hook 超时
 
-Hook 超时由安装器写入 `plugin/hooks/hooks.json`。当前的默认值对应各生命周期阶段的负载形态：
+Hook 超时设置在 `plugin/hooks/hooks.json` 中。当前的默认值对应各生命周期阶段的负载形态：
 
-- Setup（`version-check.js`）：上限 300 s；插件依赖完整时很快，必须运行 `bun install` 时最长 120 s
+- Setup（`version-check.js`，仅 `claude --init` / `--maintenance`）：上限 300 s；插件依赖完整时很快，必须运行 `bun install` 时最长 120 s
 - SessionStart（worker 启动 + 上下文注入）：60 s
+- SessionStart（ensure-launcher，仅启动期，同步）：180 s，足以编译启动器
 - UserPromptSubmit：15 s
 - PreToolUse（file-context，Read matcher）：15 s，同步执行，以便[文件读取门控](/file-read-gate)拦截 Read；它对 worker 的查询在 3 s 后放弃
 - PostToolUse（observation）：120 s
 - Stop（summary）：120 s
 
-`npx claude-mem install` / `npx claude-mem repair` 在会话生命周期之外安装运行时（Bun、uv、`bun install`）。Setup hook 只在已加载插件的依赖缺失时才运行 `bun install`——典型情形是插件市场安装或 `claude plugin update`——依赖装完后写入 `.install-version` 标记。
+`npx claude-mem install` / `npx claude-mem repair` 在会话生命周期之外安装运行时（Bun 与 `bun install`）。Setup hook 只在已加载插件的依赖缺失时才运行 `bun install`——典型情形是插件市场安装或 `claude plugin update`——依赖装完后写入 `.install-version` 标记。Claude Code 在插件安装或更新时不会触发 Setup，因此请运行 `claude --init-only` 或 `npx claude-mem install` 来触发该修复。
 
 ### worker 内存上限
 
@@ -704,9 +1049,10 @@ npm run worker:logs
 
 模型名写错时，worker 会记一条警告并改用默认值。`CLAUDE_MEM_MODEL` 的有效取值：
 
-- `claude-haiku-4-5-20251001`（默认）
-- `claude-sonnet-5`
-- `claude-opus-4-8`
+- `haiku`（默认，最新的 Haiku）
+- `sonnet`（最新的 Sonnet）
+- `opus`（最新的 Opus）
+- 完整模型 id，如 `claude-sonnet-5`，用于锁定一个版本
 
 ### 端口被占用
 
