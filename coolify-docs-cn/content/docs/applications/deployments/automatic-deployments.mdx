@@ -123,7 +123,7 @@ curl --fail --request POST "$COOLIFY_WEBHOOK" \
   --header "Authorization: Bearer $COOLIFY_TOKEN"
 ```
 
-[GitHub Actions 工作流](/applications/sources/github/actions#添加-github-actions-工作流)在一个完整示例中展示了相同的身份验证模式。
+[GitHub Actions 工作流](/applications/sources/github/actions#添加-github-actions-工作流）在一个完整示例中展示了相同的身份验证模式。
 
 </Step>
 <Step>
@@ -159,6 +159,10 @@ packages/shared/**
 监视路径过滤的是包含变更文件信息的 Git 提供商 webhook 事件，不会阻止从控制台手动发起的部署，也不会阻止通过经过身份验证的 **Deploy Webhook** 发起的部署。
 
 在把它用于生产自动化之前，先用一个只改动文档的提交来验证这些模式。
+
+## 取消较早的 webhook 部署
+
+当更新的推送到达时，Coolify 会取消该应用仍在队列中等待的较早 webhook 部署，因此只有最新的 commit 会被构建。要构建每一次推送，或同时停止较早的构建，请在 **高级 > 部署**（Advanced > Deployment）中更改。参见[取消较早的 webhook 部署](/applications/configuration/advanced#取消较早的-webhook-部署）。
 
 ## 禁用自动 Git 部署
 

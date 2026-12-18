@@ -76,7 +76,7 @@ import {
   id="first-service-deployment-flow"
   icon={Settings}
   title="首个服务部署流程"
-  description="这次首次服务部署选用 Umami，因为它是一个现成的一键服务，部署完成后在浏览器里即可明确验证。"
+  description=“这次首次服务部署选用 Umami，因为它是一个现成的一键服务，部署完成后在浏览器里即可明确验证。”
   steps={[
     '创建或打开一个项目',
     '选择 Umami',
@@ -91,7 +91,7 @@ import {
     '部署 Umami 并等待容器启动。',
     '打开不带端口的公开 URL 并登录。',
   ]}
-  endnote="完成后你应该得到运行中的 Umami 容器、一个生成的服务 URL，以及一次成功的登录页访问。"
+  endnote=“完成后你应该得到运行中的 Umami 容器、一个生成的服务 URL，以及一次成功的登录页访问。”
 />
 </section>
 
@@ -245,7 +245,7 @@ password: umami
 
 <Callout type="info" title="API 前提条件">
 
-为本教程创建一个 `root` API 令牌。Coolify Cloud 已默认启用 API 访问，Cloud 用户只需创建令牌即可。在自托管 Coolify 上，还需要管理员[启用 API 访问](/api/ip-allowlist#api-访问控制)。发送这些请求之前，请先阅读 [API 授权](/api/authorization)。
+为本教程创建一个 `root` API 令牌。Coolify Cloud 已默认启用 API 访问，Cloud 用户只需创建令牌即可。在自托管 Coolify 上，还需要管理员[启用 API 访问](/api/ip-allowlist#api-访问控制）。发送这些请求之前，请先阅读 [API 授权](/api/authorization)。
 
 在即将运行 cURL 的终端里设置你的基础 URL 和令牌：
 
@@ -347,7 +347,7 @@ coolify context use cloud
 coolify context verify
 ```
 
-**自托管 Coolify：** 需要管理员先[启用 API 访问](/api/ip-allowlist#api-访问控制)。使用不带 `/api/v1` 的完整实例 URL 添加一个上下文，然后验证认证：
+**自托管 Coolify：** 需要管理员先[启用 API 访问](/api/ip-allowlist#api-访问控制）。使用不带 `/api/v1` 的完整实例 URL 添加一个上下文，然后验证认证：
 
 ```sh
 coolify context add --default production https://coolify.example.com <api-token>
@@ -420,11 +420,11 @@ Coolify MCP 可以检查和启动现有资源，但其当前的工具无法创�
 
 </Callout>
 
-完成[设置 Coolify MCP](/mcp/setup) 后，为这个端到端工作流创建一个 `root` 令牌，然后把服务 UUID 或准确名称告诉你的客户端。提示词需要检查服务、启动服务、再次检查服务。`deploy` 令牌无法执行这些读取操作，因为选择 `deploy` 会创建仅能部署的令牌。
+完成[设置 Coolify MCP](/mcp/setup) 后，为这个端到端工作流创建一个 `root` 令牌，然后把服务 UUID 或准确名称告诉你的客户端。提示词需要检查服务、启动服务、再次检查服务。仅含 `deploy` 的令牌无法执行这些读取操作。
 
 <Callout type="warning" title="教程结束后请吊销 root 令牌">
 
-`root` 令牌会绕过 `read`、`write` 和 `deploy` 端点检查，并能返回支持的敏感数据。它仍然只限于当前团队使用，但其权限超出了日常 MCP 使用所需。完成这次首次部署后请吊销它。
+`root` 令牌会绕过 `read`、`write`、`delete` 和 `deploy` 端点检查，并能返回支持的敏感数据。它仍然只限于当前团队使用，但其权限超出了日常 MCP 使用所需。完成这次首次部署后请吊销它。
 
 </Callout>
 

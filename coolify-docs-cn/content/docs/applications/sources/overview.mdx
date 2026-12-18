@@ -24,8 +24,10 @@ import { BranchUp, Code, Key } from 'reicon-react';
 | 公开仓库 | 仓库公开，无需凭据即可通过 HTTPS 克隆。 | [连接公开仓库](/applications/sources/public-repositories) |
 | 部署密钥 | 单个私有仓库需要只读 SSH 访问。 | [使用部署密钥](/applications/sources/deploy-keys) |
 | GitHub App | GitHub 仓库需要范围化访问、集成 webhook 与拉取请求事件。 | [配置 GitHub App](/applications/sources/github/app) |
+| GitLab App | GitLab 仓库需要仓库浏览、私有 HTTPS 克隆与合并请求事件。 | [设置 GitLab App](/applications/sources/gitlab#设置-gitlab-app) |
+| Gitea / Forgejo App | Gitea、Forgejo 或 Codeberg 仓库需要仓库浏览、私有 HTTPS 克隆与拉取请求事件。 | [设置 Gitea App](/applications/sources/gitea#设置-gitea-app) |
 
-官方 Git App 集成会在来源中一并配置提供方 webhook。公开仓库与部署密钥则需要[手动 webhook](/applications/deployments/manual-webhooks) 才能实现自动部署与预览。
+GitHub App 会在来源中一并配置提供方 webhook。对于 GitLab App 或 Gitea / Forgejo App，需要在提供方处使用来源的 URL 和密钥添加一个 webhook。公开仓库与部署密钥则需要[手动 webhook](/applications/deployments/manual-webhooks) 才能实现自动部署与预览。
 
 ## 仓库访问与容器镜像仓库相互独立
 

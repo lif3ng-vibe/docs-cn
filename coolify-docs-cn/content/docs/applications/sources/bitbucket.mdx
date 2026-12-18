@@ -26,3 +26,5 @@ git@bitbucket.org:example/application.git
 8. 打开 **Advanced > Deployment**，在 Coolify 的 **Auto deploy**（自动部署）中选择 **Deploy on push (webhooks)**（推送时部署（webhook））。
 
 推送到配置的分支后查看 **Deployment Logs**（部署日志）。另可单独打开或更新一次拉取请求，验证预览事件是否正常。
+
+一次推送更新多个分支时，每个被推送分支上的应用都会部署自己分支的那个 commit。`[skip ci]` 或 `[skip cd]` 只跳过「推送的所有 commit 都包含该标记」的那一个分支。

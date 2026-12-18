@@ -154,7 +154,9 @@ Coolify 可以把已配置的构建变量作为 Docker 构建参数（build argu
 
 对于基于 Git 的 Dockerfile 应用，默认情况下 `SOURCE_COMMIT` 不参与构建，这样层未变化的提交可以复用缓存。仅当镜像内容需要用到提交值时，才在 **高级（Advanced）> 构建（Build）** 下把 **Source commit availability**（源提交可用性）设为 **Available during build**（构建期间可用）。
 
-在 Docker BuildKit 可用时，敏感的构建期取值请使用 **Build secrets > Docker BuildKit secrets**。把凭据传给构建之前，请先阅读 [环境变量](/applications/configuration/environment-variables#构建与运行时作用域)。
+在 Docker BuildKit 可用时，敏感的构建期取值请使用 **Build secrets > Docker BuildKit secrets**。把凭据传给构建之前，请先阅读 [环境变量](/applications/configuration/environment-variables#构建与运行时作用域）。
+
+例如，可以配置一个仅用于构建的 `NPM_TOKEN`，并在 `.npmrc` 中以 `${NPM_TOKEN}` 引用它。启用 BuildKit secrets 后，Coolify 会在 `RUN npm ci` 安装私有包时把该令牌提供给这条指令。请避免令牌出现在命令输出和生成的文件中。
 
 ## 镜像健康检查
 

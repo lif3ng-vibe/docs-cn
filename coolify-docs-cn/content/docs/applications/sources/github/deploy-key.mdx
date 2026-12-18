@@ -148,6 +148,8 @@ https://github.com/OWNER/REPOSITORY/settings/keys
 2. 选择分支、**Build pack**（构建包）、内部端口及其他所需设置。
 3. 继续完成应用配置，然后部署。
 
+继续之前，请先了解[智能扫描](/applications/builds/smart-scan)。它可以建议 Dockerfile 或 Compose 设置，并支持你从环境变量模板中逐项审核与确认变量。如果是 monorepo，请设置 **Base directory**（基础目录）并选择 **Scan again**（重新扫描）。
+
 打开 **Deployment Logs**（部署日志），确认 Coolify 克隆的是该私有仓库与目标 commit。
 
 参照 [GitHub 自动部署](/applications/sources/github/auto-deploy)，通过仓库 webhook 部署新 commit。

@@ -5,7 +5,7 @@ description: 为通过公开仓库 URL 或部署密钥接入的应用配置仓�
 
 # 手动 Git webhook
 
-手动 Git webhook 让 GitHub、GitLab、Bitbucket 或 Gitea 在仓库发生变化时通知 Coolify。当应用是通过公开仓库 URL 或 **Private Repository (with deploy key)**（带部署密钥的私有仓库）创建时，就需要用到它。
+手动 Git webhook 让 GitHub、GitLab、Bitbucket、Gitea 或 Forgejo 在仓库发生变化时通知 Coolify。当应用是通过公开仓库 URL 或 **Private Repository (with deploy key)**（带部署密钥的私有仓库）创建时，就需要用到它。
 
 通过官方 Git App 接入的应用由该集成接收提供商事件，无需配置手动 Git webhook。
 
@@ -176,7 +176,7 @@ GitHub 也会在 **Settings > Webhooks** 下显示该 webhook 及其最近的投
 
 ### 在 Gitea 上添加 webhook
 
-打开 Gitea 仓库，选择 **Settings > Webhooks > Add Webhook > Gitea**。将 Coolify URL 粘贴到 **Target URL**，并输入相同的密钥。
+打开 Gitea 仓库，选择 **Settings > Webhooks > Add Webhook > Gitea**。在 Forgejo 上，webhook 类型选择 **Forgejo**。将 Coolify URL 粘贴到 **Target URL**，并输入相同的密钥。
 
 </Step>
 <Step>

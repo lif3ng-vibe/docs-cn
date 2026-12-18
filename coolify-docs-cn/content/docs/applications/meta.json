@@ -19,6 +19,7 @@
     "sources/other-providers",
     "---构建---",
     "builds/overview",
+    "builds/smart-scan",
     "builds/nixpacks",
     "builds/railpack",
     "builds/static",
