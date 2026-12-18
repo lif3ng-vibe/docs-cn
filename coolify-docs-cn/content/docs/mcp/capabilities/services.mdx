@@ -1,6 +1,6 @@
 ---
 title: 服务
-description: 使用 Coolify MCP 查看一键服务及其应用或数据库组件。
+description: 使用 Coolify MCP 查看、创建和管理一键服务及其组件。
 ---
 
 # 服务
@@ -8,10 +8,20 @@ description: 使用 Coolify MCP 查看一键服务及其应用或数据库组件
 | 工具 | 用途 |
 | :--- | :--- |
 | `list_services` | 列出多容器服务，可按项目、环境、服务器、状态或名称筛选。 |
-| `get_service` | 按 UUID 查看单个服务。 |
+| `get_service` | 按 UUID 查看单个服务。配合 `read:sensitive` 权限以及团队管理员或所有者的令牌，还会返回 Compose 文件 `docker_compose_raw` 与 `docker_compose`。`docker_compose` 中已锁定的值会显示为 `<locked>`，与 API 一致。 |
 | `list_service_applications` | 列出服务内的应用组件。 |
 | `get_service_application` | 查看单个服务的应用组件。 |
 | `list_service_databases` | 列出服务内的数据库组件。 |
 | `get_service_database` | 查看单个服务的数据库组件。 |
 
 当服务包含多个容器时，请配合相应的子资源使用 `get_logs`。
+
+## 创建并管理服务
+
+| 工具 | 操作 |
+| :--- | :--- |
+| `list_service_templates` | 列出一键服务模板（需要 `read`）。 |
+| `create_service` | `template`、`compose` 需要 `write`。 |
+| `manage_service` | 更新（`update`）、更新应用（`update_application`）与更新数据库（`update_database`）需要 `write`；克隆（`clone`）与移动（`move`）需要 `write` 且需 confirm；导入数据库（`import_database`）需要 `write` 和 `deploy` 且需 confirm；删除（`delete`）需要 `delete` 且需 confirm。 |
+
+标记为 **confirm** 的操作需要 `confirm=true`。客户端发送前请先询问用户。

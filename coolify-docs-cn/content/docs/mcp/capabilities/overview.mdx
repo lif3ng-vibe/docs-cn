@@ -5,7 +5,7 @@ description: 按任务查找 Coolify MCP 的工具、资源与提示词。
 
 # 概览
 
-Coolify MCP 为 API 令牌所关联的团队提供工具、资源与提示词。
+Coolify MCP 为 API 令牌所关联的团队提供工具、资源与提示词。MCP 仅列出令牌权限所允许的工具。`coolify_help` 会展示这些工具与分步操作指引，例如 `topic=deploy_app_from_git`。
 
 ## 从这些工具开始
 
@@ -20,18 +20,31 @@ Coolify MCP 为 API 令牌所关联的团队提供工具、资源与提示词。
 
 | 页面 | 内容 |
 | :--- | :--- |
-| [团队](/mcp/capabilities/teams) | 当前团队与团队成员。 |
-| [服务器](/mcp/capabilities/servers) | 服务器、Docker 目标（Destination）、托管域名与服务器资源。 |
-| [项目](/mcp/capabilities/projects) | 项目、环境、资源与标签。 |
-| [应用](/mcp/capabilities/applications) | 应用与预览部署。 |
-| [数据库](/mcp/capabilities/databases) | 独立数据库与备份计划。 |
-| [服务](/mcp/capabilities/services) | 服务及其应用或数据库组件。 |
-| [部署](/mcp/capabilities/deployments) | 部署历史，以及部署、取消、启动、停止和重启操作。 |
+| [团队](/mcp/capabilities/teams) | 当前团队、团队成员、通知与审计事件。 |
+| [服务器](/mcp/capabilities/servers) | 服务器、指标、代理、Docker 清理、Docker 目标（Destination）、私钥、镜像仓库与云服务商。 |
+| [项目](/mcp/capabilities/projects) | 项目、环境、资源、搜索与标签。 |
+| [应用](/mcp/capabilities/applications) | 创建、更改与删除应用及预览部署。 |
+| [数据库](/mcp/capabilities/databases) | 创建、更改、导入与备份独立数据库。 |
+| [服务](/mcp/capabilities/services) | 创建、更改与删除服务及其组件。 |
+| [部署](/mcp/capabilities/deployments) | 部署历史，以及部署、取消、回滚、启动、停止和重启操作。 |
 | [日志](/mcp/capabilities/logs) | 容器日志与部署日志摘要。 |
-| [环境与存储](/mcp/capabilities/environment-and-storage) | 环境变量名与存储挂载。 |
-| [集成](/mcp/capabilities/integrations) | GitHub App、仓库与分支。 |
+| [环境与存储](/mcp/capabilities/environment-and-storage) | 环境变量、共享变量、存储挂载与卷备份。 |
+| [集成](/mcp/capabilities/integrations) | Git 源、仓库、分支、备份存储、集成令牌、DNS 记录、密钥管理器与 Cloudflare Tunnel。 |
+| [镜像扫描](/mcp/capabilities/image-scanning) | 镜像漏洞扫描结果与扫描设置。 |
 | [自动化](/mcp/capabilities/automation) | 计划任务、执行记录、健康状态提示与不健康资源。 |
 | [提示词与资源](/mcp/capabilities/prompts-and-resources) | 只读 MCP 资源与引导式提示词。 |
 | [分页](/mcp/capabilities/pagination) | 分页参数与续读响应。 |
 
-所有列表类工具返回的数据都经过分页。在遍历大量结果之前，请先阅读[分页](/mcp/capabilities/pagination)。
+## 权限
+
+| 权限 | 工具 |
+| :--- | :--- |
+| `read` | `list_*` 与 `get_*` 工具，以及 `manage_*` 工具的读取操作。 |
+| `read:sensitive` | 日志、环境值、命令正文及其他敏感字段。 |
+| `deploy` | `deploy`、`control`、`cancel_deployment`、`rollback_application`，以及运行工作负载的操作。 |
+| `write` | 创建或更改资源的 `create_*` 与 `manage_*` 工具。它们使用与 API 相同的 REST 路由、验证和权限。 |
+| `delete` | 删除或移除某项内容的操作，例如 `delete`、`delete_token`、`remove_server`、`remove_backup` 与 `detach`。`write` 不包含 `delete`。 |
+
+破坏性操作需要 `confirm=true`。你的客户端在发送该参数前必须先征得你的同意。
+
+大多数列表类工具返回的数据都经过分页。在遍历大量结果之前，请先阅读[分页](/mcp/capabilities/pagination)。

@@ -13,3 +13,13 @@ description: 使用 Coolify MCP 查看计划任务、执行记录、不健康资
 | `get_infrastructure_overview` | 返回基于 SQL 的健康状态提示计数和未完成部署数量。 |
 
 任务命令正文与执行消息需要 `read:sensitive` 权限，且只会尽力脱敏。
+
+## 管理计划任务
+
+| 工具 | 操作 |
+| :--- | :--- |
+| `manage_scheduled_task` | 创建（`create`）、更新（`update`）需要 `write`；删除（`delete`）需要 `delete` 且需 confirm；执行（`execute`）需要 `deploy` 且需 confirm。已启用的任务还需要 `deploy`。 |
+
+标记为 **confirm** 的操作需要 `confirm=true`。客户端发送前请先询问用户。
+
+`create` 和 `update` 接受 `use_shell` 参数，对应 **Run in a shell** 设置。其默认值为 `true`：命令在容器内通过 `sh -c` 运行。容器没有 shell 时请设为 `false`，此时命令将直接运行，不支持变量、管道、重定向等 shell 特性。

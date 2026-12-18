@@ -10,9 +10,15 @@ description: 启用 Coolify MCP、创建限定团队作用域的 API 令牌，�
 ## 开始之前
 
 - 使用 Coolify Cloud，或一台拥有公网 HTTPS URL 的自托管 Coolify 实例。
-- 在自托管 Coolify 上，于**设置 > 高级**中启用 **API access（API 访问）**。
+- 在自托管 Coolify 上，如果配置了 IP 白名单，请在 **Settings > Advanced > Allowed IPs**（设置 > 高级 > 允许的 IP）中放行客户端的来源地址。MCP 有独立的启用开关，在 REST **API access**（API 访问）被禁用时仍可工作。
 - 选定客户端需要访问其资源的那个团队。
 - 创建一个权限刚好够用的 API 令牌。参见 [API 令牌](/core/security/credentials/api-tokens)。
+
+<Callout type="warning" title="自托管：MCP 默认关闭">
+在自托管实例上，必须先为实例启用 MCP，客户端才能连接。打开 **Settings > Advanced**（设置 > 高级），在 **API and MCP**（API 与 MCP）部分把 **MCP server**（MCP 服务器）设为 **Enabled**（启用）。在此之前，`/mcp` 会返回 `404`。
+
+在 Coolify Cloud 上，MCP 已经启用，无需更改此设置。
+</Callout>
 
 <Callout type="warning" title="保护令牌">
 MCP 客户端能执行其令牌允许的每一项操作。请把令牌保存在客户端的机密配置中，绝不提交到代码库，一旦泄露立即撤销。
@@ -44,17 +50,22 @@ Coolify Cloud 的实例级 MCP 已经启用。跳过 Dashboard 和 API 两个标
 
 <ZoomImage src="/docs-cn/coolify/images/mcp/enable-mcp.webp" alt="Coolify 高级设置中 MCP server 已启用" />
 
+此步骤在自托管实例上必须执行。只有实例管理员才能更改此设置，即根团队（Root team）的管理员或所有者。
+
 1. 在侧边栏打开 **Settings（设置）**。
 2. 打开 **Advanced（高级）**。
-3. 在 **API and MCP** 中，把 **MCP server** 设为 **Enabled（已启用）**。
-4. 选择 **Save changes（保存更改）**。
+3. 在 **API and MCP** 部分，把 **MCP server** 设为 **Enabled（已启用）**。Coolify 会立即保存该更改。
 
-当前团队的设置里也必须启用 MCP。打开 **Team > General**，把 **MCP server** 设为 **Enabled for this team（对此团队启用）**，然后选择 **Save changes（保存更改）**。
+**API access** 设置并不控制 MCP。即使 REST API 已禁用，MCP 也能工作。
+
+令牌所属团队也必须启用 MCP。该选项默认启用。要检查它，打开 **Team > General**，确认 **MCP server** 为 **Enabled for this team（对此团队启用）**，然后选择 **Save changes（保存更改）**。团队管理员和所有者可以更改此设置。
+
+如果在 **Settings > Advanced**（设置 > 高级）中使用了 **Allowed IPs**，该列表同样适用于 `/mcp`。请把运行 MCP 客户端的机器的 IP 地址加入列表。
 
 </Tab>
 <Tab value="API">
 
-在自托管实例上，使用 `root` API 令牌来启用或禁用实例端点。把示例 URL 替换为你实例的域名：
+在自托管实例上，实例管理员可以使用根团队的 `write` 或 `root` API 令牌来启用或禁用实例端点。如果配置了 **Allowed IPs**，来源 IP 必须与之匹配。把示例 URL 替换为你实例的域名：
 
 ```sh
 export COOLIFY_URL="https://coolify.example.com"
@@ -67,7 +78,7 @@ curl --fail-with-body --request POST \
 
 该端点会返回 `MCP server enabled.`。使用 `POST /api/v1/mcp/disable` 可以将其禁用。
 
-这些端点需要 `root` 令牌。`read` 或 `write` 令牌无法更改实例的 MCP 设置。
+这些端点需要属于根团队（团队 ID 为 `0`）且具有 `write` 或 `root` 权限的令牌。令牌所有者必须是实例管理员，即根团队的管理员或所有者。其他任何令牌都会收到 `403`。即使 REST **API access** 已禁用，这些端点仍然可用。
 
 </Tab>
 </Tabs>
@@ -79,12 +90,16 @@ curl --fail-with-body --request POST \
 
 在目标团队处于激活状态时，从 **Keys & Tokens > API Tokens** 创建令牌。
 
-Coolify 只会完整显示一次令牌。在离开 API Tokens 页面之前，请把它复制到客户端的机密配置里。
+Coolify 只会完整显示一次令牌。请在关闭 **Copy your token**（复制你的令牌）窗口之前，把它复制到客户端的机密配置里。
 
 - 用 `read` 做清单查看与检查。
 - 只在需要读取受支持的敏感数据或日志摘要时才添加 `read:sensitive`。
-- 需要执行部署、启动、停止、重启或取消操作时添加 `deploy`。
+- 需要执行部署、启动、停止、重启、取消或回滚操作时添加 `deploy`。
+- 需要使用 `create_*` 和 `manage_*` 工具创建或更新资源时添加 `write`。
+- 需要删除资源、环境变量、存储、备份、计划任务或标签时添加 `delete`。`write` 不包含该权限。如果是从 v4.6.0 之前的版本升级而来，请检查现有令牌，为需要删除操作的工作流补上它。
 - 不要把 `root` 用在普通 MCP 客户端上。
+
+令牌的权限永远不会超过其所有者在团队中的权限。对于令牌权限不允许的操作，MCP 会隐藏对应的部署工具、`get_logs` 以及 `create_*` 和 `manage_*` 动作。大多数读取工具在令牌没有 `read` 时也会列出，但需要 `read` 才能执行。
 
 MCP 端点 URL：
 
@@ -114,7 +129,7 @@ https://app.coolify.io/mcp
 
 ### 验证访问
 
-让客户端调用 `get_current_team` 或 `get_infrastructure_overview`。响应中应包含该令牌关联的团队与资源。
+让客户端调用 `get_current_team` 或 `get_infrastructure_overview`。响应中应包含该令牌关联的团队与资源。仅限部分项目、环境或资源的令牌不会获得 `get_current_team`，请改用 `get_infrastructure_overview`。
 
 </Step>
 </Steps>

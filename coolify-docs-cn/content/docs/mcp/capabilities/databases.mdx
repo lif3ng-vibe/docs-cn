@@ -1,6 +1,6 @@
 ---
 title: 数据库
-description: 使用 Coolify MCP 列出并查看独立数据库及其备份计划。
+description: 使用 Coolify MCP 查看并管理独立数据库、导入与备份。
 ---
 
 # 数据库
@@ -13,3 +13,14 @@ description: 使用 Coolify MCP 列出并查看独立数据库及其备份计划
 | `list_backup_executions` | 列出某个数据库计划备份的执行记录。 |
 
 备份执行消息需要 `read:sensitive` 权限，且只会尽力脱敏。
+
+## 创建并管理数据库
+
+| 工具 | 操作 |
+| :--- | :--- |
+| `create_database` | 操作即数据库类型：`postgresql`、`mysql`、`mariadb`、`mongodb`、`redis`、`keydb`、`dragonfly`、`clickhouse`、`sqlite`（需要 `write`）。 |
+| `manage_database` | 更新（`update`）需要 `write`；克隆（`clone`）与移动（`move`）需要 `write` 且需 confirm；导入（`import`）需要 `write` 和 `deploy` 且需 confirm；删除（`delete`）需要 `delete` 且需 confirm。 |
+| `get_database_import` | 查看导入进度需要 `read`；导入输出需要 `read:sensitive`。 |
+| `manage_backup` | 创建（`create`）与更新（`update`）需要 `write`；删除（`delete`）与删除执行记录（`delete_execution`）需要 `delete` 且需 confirm。立即备份（`backup_now`）需要 `deploy`。 |
+
+标记为 **confirm** 的操作需要 `confirm=true`。客户端发送前请先询问用户。

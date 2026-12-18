@@ -1,6 +1,6 @@
 ---
 title: 集成
-description: 使用 Coolify MCP 查看 GitHub 集成，并浏览仓库与分支。
+description: 使用 Coolify MCP 管理 Git 源、备份存储、集成令牌、DNS 记录、密钥管理器与 Cloudflare Tunnel。
 ---
 
 # 集成
@@ -11,4 +11,29 @@ description: 使用 Coolify MCP 查看 GitHub 集成，并浏览仓库与分支�
 | `list_github_repositories` | 通过团队的 GitHub App 列出仓库。 |
 | `list_github_branches` | 通过团队的 GitHub App 列出某个仓库的分支。 |
 
-只有存在可用的 GitHub App 时，仓库与分支工具才会注册。请先调用 `list_github_apps`。
+实例上存在 GitHub App 时，仓库与分支工具才会注册。请先调用 `list_github_apps`。
+
+## 管理 Git 源与备份存储
+
+| 工具 | 操作 |
+| :--- | :--- |
+| `manage_git_source` | GitHub 与 GitLab App：`list`（`read`）；`create`、`update`（`write`）；`delete`（`delete`，需 confirm）。Gitea App 仅支持 `list`。请在 Coolify 面板中添加并连接 Gitea App。 |
+| `manage_s3_storage` | 类型为 S3、SFTP、FTPS 或 WebDAV 的备份存储。`list`、`get`（`read`）；`create`、`update`、`validate`（`write`）；`delete`（`delete`，需 confirm）。`create` 之后类型不可更改。绝不返回机密内容。 |
+
+要从 Gitea App 创建应用，请使用 `create_application` 的 `gitea_app` 操作。参见[应用](/mcp/capabilities/applications)。
+
+## 管理集成令牌、DNS 与密钥管理器
+
+| 工具 | 操作 |
+| :--- | :--- |
+| `manage_integration_tokens` | 团队的 Cloudflare（DNS 与 Tunnel）、Doppler、Infisical 与 Vault 令牌。`list`、`get`、`zones`（`read`）；`create`、`update`、`sync_zones`（`write`）；`delete`（`delete`，需 confirm）。仅限团队管理员与所有者。绝不返回令牌的机密。 |
+| `manage_dns` | 应用或服务域名的 Cloudflare DNS 记录。`status`（`read`）；`create`（`write`）；`replace`（`write`，需 confirm）；`release`（`delete`，需 confirm）。 |
+| `manage_secret_manager` | 应用、服务或数据库的机密管理器来源（Doppler、Infisical 或 Vault）。`get`（`read`）；`set`、`keys`、`add_reference`、`import`（`write`）；`remove`（`delete`，需 confirm）。绝不返回机密值。 |
+| `manage_cloudflare_tunnel` | 服务器的 Cloudflare Tunnel 设置。`get`（`read`）；`update`、`enable`、`disable`（`write`，需 confirm）。 |
+
+标记为 **confirm** 的操作需要 `confirm=true`。客户端发送前请先询问用户。
+
+- `manage_dns` 的记录只指向资源所在服务器的公网地址，并且只使用团队的 zone。当 `create` 发现冲突记录时，会返回该记录的 ID 及其当前值。客户端调用 `replace` 前请先询问用户。
+- `manage_dns` 的 `release` 操作只有在记录由 Coolify 创建且没有其他对象使用它时，才会在 Cloudflare 侧删除该记录。设置 `delete_record=false` 可保留该记录。
+- `manage_secret_manager` 的 `keys` 操作列出远端机密的键名。`add_reference` 为单个键添加一个 `{{vault.KEY}}` 变量，`import` 则为每个尚无变量的键各添加一个。执行 `remove` 之后，既有的 `{{vault.*}}` 变量会导致下一次部署失败。
+- `manage_cloudflare_tunnel` 不会在服务器上安装或移除 `cloudflared`。在你自行设置好 `cloudflared` 后，`enable` 会把隧道标记为已启用。当 Coolify 知道先前的地址时，`disable` 会恢复服务器之前的地址。

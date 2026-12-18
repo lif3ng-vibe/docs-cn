@@ -22,7 +22,7 @@
 | B3 | core 变更批（changed 73 + 相关 meta.json） | 73 | ✅（实际 84 页：按上游真实 diff 重算，meta.json 已随 B1 处理；B3a–B3e 五个子批全部落位） |
 | B4 | applications 变更 35 + api 7 + 根级入门 5（+ meta.json） | 47 | ✅（实际 48：applications/meta.json 收录 smart-scan；B4a 微改 16 + 传送带 32） |
 | B5 | databases 19 + troubleshoot 12 + integrations 6 | 37 | ✅（实际 34：按上游真实 diff，mariadb 零改动核对；B5a 微改 9 + 传送带 25） |
-| B6 | mcp 21 + knowledge-base 2 + contribute 3 | 26 | ⬜ |
+| B6 | mcp 21 + knowledge-base 2 + contribute 3 | 26 | ✅（实际 27：B6a 微改 10 + 传送带 17） |
 | B7 | 终检：residue / CJK 粗体闭合扫描 + 全量带 base 构建 + progress 对齐 + STATUS=done | 0 | ⬜ |
 
 ## 已完成
@@ -46,6 +46,8 @@
 
 - [x] B5（2026-12-18，e868fc96 / 收官提交）：34 页全部落位。B5a 微改 9（Import backup 大小写口径全站统一、ClickHouse 26.8 默认镜像、维护模式/503 排查段、端口 8000 会话 Cookie Callout、Redis/Valkey 9 默认、日志中的环境值节）；传送带 25 页（databases 组 15：redis 整页 Valkey 化 + 清空所有数据、backups 13 节对齐含 BackupScene 动图与多目标、restore 入口改 Backups 页对话框、index/choose-a-database/clickhouse/mysql/mongodb/sqlite/postgresql/dragonfly/keydb/operations 组；troubleshoot 组 6：connection-issues 重试节、install-script-failed Docker Hub 口径、validation-issues 3 Accordion、lets-encrypt 面板化删除证书、cert-resolver 新节、dashboard 两页 Callout；integrations 组 4：dns-management 8 处含 API/MCP 管理、tunnels 三页 host 网络口径）。跨页锚点闭环：探测的连接方式 / 清空-rediskeydb-或-dragonfly / 已删除数据库的备份 / 纯-http-下的会话-cookie / 公网-ip-地址 / 配置-coolify-dns-验证 / ssh-握手重试。终检：断链 0、混杂括号对 0、标点工件 0
 
+- [x] B6（2026-12-18，a5de121f / 收官提交）：27 页全部落位。B6a 微改 10（MCP meta.json 收录 image-scanning、teams 新增审计/通知工具行、PHP 公告更新指引、530K 用户数、claude-code/cursor 三权限口径、service 模板 ZoomImage、overview 自托管 Callout、what-is-mcp IP 限制口径）；传送带 17（capabilities 组 11 页统一「管理 XX」节 + 操作表句式 + confirm 口径、setup 13 处含自托管默认关闭、how-mcp-works 令牌作用域/Allowed IPs、security 审慎批准变更节、troubleshooting 404/403/401 矩阵、php-advisory 更新指引）。终检：断链 0、混杂括号对 0、标点工件 0
+
 ## 下一步
 
-B6 mcp 22 + knowledge-base 2 + contribute 3 = 27 页（上游新旧版已预提取 /tmp/b4-pages）→ B7 终检收官；每批 commit + push + issue 回帖进度。
+B7 终检收官：全树残留/标点/断链扫描 + 带 base 全量构建演练 + progress.md 与 git log 逐批对齐 + STATUS=done。
