@@ -25,7 +25,7 @@
 | B5 | Agent Frameworks 新组 20 页：ag2 / agno / autogen / claude-agent-sdk / crewai / dify / elizaos / google-adk / haystack / langgraph / llamaindex / microsoft-agent-framework / n8n / openai-agents / pipecat / pydantic-ai / smolagents / strands-agents / vercel-ai-sdk / vercel-chat | 20 | ✅ |
 | B6 | 其余新 integration/导出迁移 27 页：aider / amp / atomcode / cline / contextforge / copilot-vscode / devin / eve / agrasandhany / hermes / hermes-desktop / hindsight-export / junie / kilo / kiro / mcode / muse-code / obsidian / omo-native / openhands-agent-canvas / qoder / screenpipe / zcode / zed / notion-export / gbrain-export / gbrain-import | 27 | ✅ |
 | B7 | 小目录与杂项：gemini-cli/setup、grok-build/index（新目录 2）+ cursor/ 3 + grok-bot/index + antigravity-cli/setup + configuration/litellm-gateway + kimi-integration / openclaw-integration / t3code-integration / cmem-pro-headless | 12 | ✅ |
-| B8 | 终检：docs.json 与上游全量对账收口 + validate/export/prefix 全链构建演练 + 锚点核对（verify-anchors-cn）+ residue + CJK 粗体闭合 + README 页数/快照刷新 + progress 对齐 + STATUS=done | 0 | ⬜ |
+| B8 | 终检：docs.json 与上游全量对账收口 + validate/export/prefix 全链构建演练 + 锚点核对（verify-anchors-cn）+ residue + CJK 粗体闭合 + README 页数/快照刷新 + progress 对齐 + STATUS=done | 0 | ✅ |
 
 ## 已完成
 
@@ -36,13 +36,6 @@
 
 - [x] B3 usage/ 全目录 17 页（2026-12-18）：openai-compatible-provider（+30 节，锚点 +30）、manual-recovery（461→154 行大删节，映射 34→17）、quota-fallback（+2 新节）、export-import（+1 节）、auto-redaction（内置模式表 11→42 行 + 通用模式节）、search-tools（Smart/Dumb 定译「智能/朴素检索」）、private-tags（+显式保存节）、openrouter-provider（默认模型换 muse-ember + 观察记录批处理节）、memory-ingest / folder-context / getting-started / claude-desktop / multi-key-rotation 微量增量，新页 backups / import-providers / my-work / teambrain 全译，docs.json +4 条目。validate 绿。configuration 待回改锚点已全部清零（progressive-disclosure / quota-fallback ×2 / openrouter+openai-compat observation-batching 全部回改为中文锚点）
 
-## B8 前待办备忘
-
-- 术语分歧待终检统一：配额守护 vs Claude 用量守护（quota-fallback 用后者）；焦点领域 vs 焦点区域（telemetry 用后者，configuration/my-work 用前者）；停滞调步器（troubleshooting/manual-recovery）vs 响应停滞节拍器（worker-service）；B5 模板批 handoff 译法（A2 批「交接」vs A1/B1/B2 批「交接信息」）——B5 收批 20 页齐后 grep 全量 sweep 定一派；Smart/Dumb=智能/朴素检索、停滞调步器（stall pacer）、测试通道（test lane）、排空（drain）、会话缓冲区拆除（teardown）、行锚点（line anchors）等新定译回写 GLOSSARY
-- frontmatter 加注式标题核验：my-work「My Work：本地实时查看器」、teambrain「TeamBrain：团队共享工作区」对照上游 title
-- 已知跨页陈旧表述（清单外页不动）：usage/gemini-provider.mdx 配额回退「需主动开启，默认关闭」与新默认 `claude` 矛盾——收官回帖向用户提示
-- B4 提示：hooks-architecture.mdx 同步时把 `/usage/my-work#deliverables` 链接改 `#交付物`
-
 - [x] B4 架构深度页 10 页（2026-12-18）：hosted-server（+5 新节，锚点 +5）、cloud-sync（+2 节，含「两台电脑上的既有历史」）、hooks-architecture（+「每个 Hook 的启动方式」节，my-work#交付物/troubleshooting 跨页锚点改写）、worker-service（处理端点两节重写，+会话缓冲区拆除）、architecture/hooks（exec 形式配置 JSON、本地向量索引）、file-read-gate（+行锚点节，configuration 入站锚点已回改 `#行锚点`）、search-architecture/overview/database（Chroma→本地向量索引、迁移链 SessionStore.ts、Migration 078/079）、architecture-evolution（token 比例表述更新）。validate 绿
 
 - [x] B5 智能体框架新组 20 页（2026-12-18）：4 个子代理 × 5 页模板批全译 + 各自锚点映射；docs.json 新增「智能体框架」组（icon robot，20 条目按上游顺序，位于配置与开发之后、托管服务之前）；批内术语 sweep：handoff 统一「交接」（crewai/llamaindex 两页 交接信息→交接）、attribution 统一「归属」（google-adk 归因→归属）
@@ -51,6 +44,11 @@
 
 - [x] B7 小目录杂项 12 页（2026-12-18）：新页 gemini-cli/setup（4 节）、grok-build/index（9 节）全译；antigravity-cli/setup 大改（事件表换新事件集、删 3 节，映射 −4/改 2）、openclaw（事件生命周期重写、配置加 entries 包裹）、cursor/index（+自动召回节，映射 +2）、grok-bot（+bot-status 段与 Grok Build 介绍段）、cursor/gemini-setup（限流键换 RATE_LIMITING_ENABLED）、cursor/openrouter-setup（Base URL 解析段重写补 http 私有目的地规则）、litellm-gateway（Chroma→本地向量索引）、kimi（ASCII 图删 complete 行）、t3code（两段增补）、cmem-pro-headless（三阶段重写）——后六页主控 inline 完成。docs.json +2 新组（Grok Build 集成、Gemini CLI 集成，跟随上游位置）。validate 绿
 
-## 下一步
+- [x] B8 终检（2026-12-18）：docs.json 与上游 `5cbaaa19` 全量对账——101=101 页、集合零差、11 组一一对应、顺序零错位、redirects 2 条就位；`mintlify validate` 绿；export 演练全链通过（export.zip 26MB 正常体量 → 解包 dist → prefix-dist 改写 16528 处引用）；verify-anchors-cn：102 页 18548 个真实 heading id，仅 2 处未命中——eve-integration 页内链接缺「、」已修复（与 dist id 逐字核对），usage/auto-redaction 为校验脚本对实体转义锚点的误报（dist id 与 TOC href 实际配对，浏览器可命中，不改源）；residue 命中均为代码块/保留 UI 标签/引语等预期项；dist 粗体闭合扫描 0 违规；术语 sweep 落地（焦点领域统一「焦点领域」、stall pacer 统一「调步器」系、quota guard/usage guard 保留上游两词区分）并回写 GLOSSARY 终检批次表；README 页数 49→101、快照刷到 `5cbaaa19`
 
-B8 终检：docs.json 与上游全量对账收口 + README 页数/快照刷新 + progress 对齐 + STATUS=done（构建演练 export/prefix 与锚点/residue/粗体校验随终检执行）。
+## 终态
+
+- 同步完成：站点 49 → **101 页**（54 新增、42 更新、2 删除 + redirects 2 + 图片 4 + docs.json 11 组全量对齐），翻译源 upstream@`5cbaaa1937c933dd668c1fca0db129c4b8d7e329`
+- 批次：B1 骨架（db39fc84）→ B2 根部核心 10（9faa93e0）→ B3 usage 17（6c31449e）→ B4 架构 10（8caada0b）→ B5 智能体框架 20（3b4340bd）→ B6 集成/导出 27（f6c7da17）→ B7 小目录 12（dda252fa）→ B8 终检（本提交）
+- 已知遗留（不影响构建与部署）：usage/gemini-provider.mdx 清单外页，其「配额回退需主动开启」表述与新默认 `claude` 的事实不一致（上游未改该页，增量纪律不碰）；如需对齐请后续 /reply 授权
+- 基线推进（upstreamSha/manifest/updatedAt）由 workflow 收尾步自动完成

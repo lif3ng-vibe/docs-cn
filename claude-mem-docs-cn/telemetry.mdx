@@ -135,7 +135,7 @@ Claude-mem 只有单一埋点路径（`src/services/telemetry/instrument.ts` 中
 | `skill_id` | `mem-search` | 调用了哪个内置 skill——`plugin/skills/` 目录名的闭集枚举，或 `other`。第三方 skill 名称绝不发送 |
 | `skill_source` | `first_party` | `first_party`（随包发布的 `plugin/skills/` skill）或 `third_party`（合并为 `skill_id: other`） |
 | `skill_trigger` | `tool` | skill 如何被调用：`tool`（宿主 Skill 工具）或 `prompt`（session-init 时键入 `/skill`）。绝不包含提示词正文 |
-| `view` | `suggested` | My Work 查看器当前屏幕所在的页面——查看器自身的闭集页面 id：setup / work / rules / suggested / past-focus。焦点区域计入 `work`，绝不按其名称上报。绝不是请求标题、提示词、观察记录、文件路径或检索文本 |
+| `view` | `suggested` | My Work 查看器当前屏幕所在的页面——查看器自身的闭集页面 id：setup / work / rules / suggested / past-focus。焦点领域计入 `work`，绝不按其名称上报。绝不是请求标题、提示词、观察记录、文件路径或检索文本 |
 | `previous_view` | `work` | 在 `work_view_switched` 上：查看器切离的来源页面（同一闭集列表） |
 | `cloud_sync_offer` | `cloud_sync_annual` | 在 `work_view_hosted_plans_viewed` 上：设置流程保留的云同步（Cloud Sync）套餐（如有）：cloud_sync_monthly / cloud_sync_annual——闭集枚举 |
 | `from_version` / `to_version` | `15.12.0` / `15.13.0` | 自动更新事件上：一次自动更新的起始 claude-mem 版本，以及它尝试安装的升级目标版本 |

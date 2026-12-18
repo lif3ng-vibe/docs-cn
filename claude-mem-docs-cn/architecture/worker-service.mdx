@@ -428,7 +428,7 @@ GET /api/processing-status
 - `queueDepth`：正在等待或处理中的实时工作
 - `parkedSessions`：等待并发槽位的会话
 - `lastSuccessfulStoreAt`：最近一次成功存储观察记录的时间，无则为 `null`
-- `abandonedStallSessions`：被响应停滞节拍器（response-stall pacer）放弃的会话
+- `abandonedStallSessions`：被响应停滞调步器（response-stall pacer）放弃的会话
 - `expiredObserverInputs`：本 worker 存续期间因过期而被丢弃的输入
 - `evictedParkedObserverInputs`：本 worker 存续期间为给实时输入腾出空间而被驱逐的驻留输入
 - `skippedFullBufferObserverInputs`：本 worker 存续期间因缓冲区已满而被拒绝的实时输入
