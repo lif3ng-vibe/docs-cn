@@ -11,16 +11,16 @@ description: 将独立数据库克隆到另一个目标（Destination），或�
 - **Clone to another environment**（克隆到另一个环境）：把配置复制到同一服务器与网络下的另一个项目环境。
 - **Move Resource**（移动资源）：在同一个 Coolify 实例内更改现有数据库所属的项目和环境。
 
-这些放置类操作都不会迁移数据库内容。克隆会从一块全新的持久化卷开始，而移动只改变归属，不复制数据。
+克隆会从一块全新的持久化卷开始，除非选择了 **Clone volume data**（克隆卷数据），否则它是空的。移动只改变归属，不复制数据。
 
 <Tabs id="database-resource-operations" items={['克隆资源', '移动资源']}>
 <Tab value="克隆资源">
 
 当需要在另一台服务器或网络目标上使用相同配置时，克隆数据库。
 
-<Callout type="warning" title="克隆不会复制数据库数据">
+<Callout type="warning" title="数据库数据仅在要求时复制">
 
-Coolify 会复制数据库配置、环境变量、存储定义、计划备份配置和标签，但不会复制数据库卷中的内容或其他存储文件。克隆不是备份，也不是副本（replica）。
+Coolify 会复制数据库配置、环境变量、存储定义、计划备份配置和标签。选择 **Clone volume data** 即可一并复制数据库卷中的数据，克隆到另一台服务器时同样适用。复制数据期间，正在运行的源数据库会被停止，并在复制完成后重新启动，因此复制出的数据是一致的。绑定挂载（宿主机路径）不会被复制。克隆不是备份，也不是副本（replica）。
 
 </Callout>
 
@@ -36,7 +36,7 @@ Coolify 会复制数据库配置、环境变量、存储定义、计划备份配
 
 ### 选择目标位置
 
-打开 **Resource Operations**（资源操作）。在 **Clone to another destination**（克隆到另一个目标）下，先选择 **Server**（服务器），再选择 **Network destination**（网络目标）。
+打开 **Resource Operations**（资源操作）。在 **Clone to another destination**（克隆到另一个目标）下，先选择 **Server**（服务器），再选择 **Network destination**（网络目标）。要复制数据，请选择 **Clone volume data**。
 
 </Step>
 <Step>
@@ -45,14 +45,14 @@ Coolify 会复制数据库配置、环境变量、存储定义、计划备份配
 
 选择 **Clone Resource**（克隆资源）。克隆出来的数据库处于停止状态。启动之前，请检查其生成的名称、镜像、凭据、内部与公网连接信息、存储挂载、环境变量、备份设置、端口、SSL 设置和标签。
 
-为克隆数据库分配一个独立的域名或端口映射。在恢复或复制好所需数据并测试连接之前，不要把生产应用指向它。
+为克隆数据库分配一个独立的域名或端口映射。在它具备所需数据并且你已测试连接之前，不要把生产应用指向它。
 
 </Step>
 </Steps>
 
 ### 克隆到另一个环境
 
-在 **Clone to another environment**（克隆到另一个环境）下，选择 **Project**（项目）和 **Environment**（环境），然后选择 **Clone resource**（克隆资源）。检查处于停止状态的克隆数据库，启动之前先恢复所需数据。
+在 **Clone to another environment**（克隆到另一个环境）下，选择 **Project**（项目）和 **Environment**（环境），然后选择 **Clone resource**（克隆资源）。检查处于停止状态的克隆数据库。如果未选择 **Clone volume data**，请在启动之前先恢复所需数据。
 
 </Tab>
 <Tab value="移动资源">

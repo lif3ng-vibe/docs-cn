@@ -21,7 +21,7 @@
 | B2 | services 变更批（changed 97，单页轻量） | 97 | ✅（实际 106 页：上游真实变更面比清单口径多 9 页，全部处理） |
 | B3 | core 变更批（changed 73 + 相关 meta.json） | 73 | ✅（实际 84 页：按上游真实 diff 重算，meta.json 已随 B1 处理；B3a–B3e 五个子批全部落位） |
 | B4 | applications 变更 35 + api 7 + 根级入门 5（+ meta.json） | 47 | ✅（实际 48：applications/meta.json 收录 smart-scan；B4a 微改 16 + 传送带 32） |
-| B5 | databases 19 + troubleshoot 12 + integrations 6 | 37 | ⬜ |
+| B5 | databases 19 + troubleshoot 12 + integrations 6 | 37 | ✅（实际 34：按上游真实 diff，mariadb 零改动核对；B5a 微改 9 + 传送带 25） |
 | B6 | mcp 21 + knowledge-base 2 + contribute 3 | 26 | ⬜ |
 | B7 | 终检：residue / CJK 粗体闭合扫描 + 全量带 base 构建 + progress 对齐 + STATUS=done | 0 | ⬜ |
 
@@ -44,6 +44,8 @@
 
 - [x] B4（2026-12-17/18，c598e0fc / b76b55ce / 7b2ce698 / 收官提交）：48 页全部落位。B4a 微改 16（Smart Scan 提示段 ×3、Forgejo webhook、镜像名唯一性 Callout、meta.json 收录 smart-scan、API /api/v1/team 端点迁移、root 令牌 delete 口径 ×3）；传送带 32 页（api 组 7 页全面对齐 delete 权限/访问范围/Allowed IPs/失败请求限额、deploy-keys SSH 主机密钥节、preview-deployments 8 处含 Docker Compose 预览名称节、advanced 16 hunk + 14 个 span id 字节保留、docker-compose 7 hunk + 主机路径中的变量节、gitea 整页重写 Gitea and Forgejo、start-with-self-hosted 15 处、health-checks 关系反转、rolling-updates RollingUpdateScene + drain time）。跨页锚点钉死 6 处全部闭环（设置 Gitea App/设置 GitLab App/使用 HTTPS 凭据/主机路径中的变量/docker-compose-预览名称/cancel-older-webhook-deployments span）；自动部署→advanced 锚点引用改用显式 span id。终检：断链 0、混杂括号对 0、标点工件 0、residue 仅文档化假阳性
 
+- [x] B5（2026-12-18，e868fc96 / 收官提交）：34 页全部落位。B5a 微改 9（Import backup 大小写口径全站统一、ClickHouse 26.8 默认镜像、维护模式/503 排查段、端口 8000 会话 Cookie Callout、Redis/Valkey 9 默认、日志中的环境值节）；传送带 25 页（databases 组 15：redis 整页 Valkey 化 + 清空所有数据、backups 13 节对齐含 BackupScene 动图与多目标、restore 入口改 Backups 页对话框、index/choose-a-database/clickhouse/mysql/mongodb/sqlite/postgresql/dragonfly/keydb/operations 组；troubleshoot 组 6：connection-issues 重试节、install-script-failed Docker Hub 口径、validation-issues 3 Accordion、lets-encrypt 面板化删除证书、cert-resolver 新节、dashboard 两页 Callout；integrations 组 4：dns-management 8 处含 API/MCP 管理、tunnels 三页 host 网络口径）。跨页锚点闭环：探测的连接方式 / 清空-rediskeydb-或-dragonfly / 已删除数据库的备份 / 纯-http-下的会话-cookie / 公网-ip-地址 / 配置-coolify-dns-验证 / ssh-握手重试。终检：断链 0、混杂括号对 0、标点工件 0
+
 ## 下一步
 
-B5 databases 18 + troubleshoot 10 + integrations 6 = 34 页（上游新旧版已预提取 /tmp/b4-pages）→ B6 mcp 22 + kb 2 + contribute 3 = 27 页 → B7 终检收官；每批 commit + push + issue 回帖进度。
+B6 mcp 22 + knowledge-base 2 + contribute 3 = 27 页（上游新旧版已预提取 /tmp/b4-pages）→ B7 终检收官；每批 commit + push + issue 回帖进度。

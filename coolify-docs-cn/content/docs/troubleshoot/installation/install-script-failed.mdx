@@ -304,24 +304,25 @@ docker compose --env-file .env -f docker-compose.yml -f docker-compose.prod.yml 
 
 ```bash
 # List Coolify-related images
-docker images | grep coolify
-docker images | grep ghcr.io/coollabsio
+docker images | grep coollabsio
 ```
 
 至少应看到：
 
-- `ghcr.io/coollabsio/coolify`（或你的自定义镜像仓库）
-- `ghcr.io/coollabsio/coolify-helper`
+- `coollabsio/coolify`
+- `coollabsio/coolify-helper`
+
+Coolify 默认从 Docker Hub 拉取镜像。如果设置了 `REGISTRY_URL=ghcr.io`，镜像名会以 `ghcr.io/` 开头。
 
 如果镜像缺失，可能安装时网络出了问题。尝试手动拉取：
 
 ```bash
-# Pull the latest Coolify images
-docker pull ghcr.io/coollabsio/coolify:latest
-docker pull ghcr.io/coollabsio/coolify-helper:latest
+# Pull the images that the Coolify Compose files use
+cd /data/coolify/source
+docker compose --env-file .env -f docker-compose.yml -f docker-compose.prod.yml pull
+docker pull coollabsio/coolify-helper:latest
 
 # Then restart Coolify
-cd /data/coolify/source
 docker compose --env-file .env -f docker-compose.yml -f docker-compose.prod.yml up -d --force-recreate
 ```
 
@@ -422,7 +423,7 @@ cat /data/coolify/source/upgrade-*.log
 
 # Look for errors in the log, then re-run upgrade
 cd /data/coolify/source
-bash upgrade.sh latest latest ghcr.io false
+bash upgrade.sh latest
 ```
 
 </Accordion>
@@ -446,7 +447,7 @@ bash upgrade.sh latest latest ghcr.io false
 **症状**：
 
 - 安装耗时非常长
-- 出现 "failed to pull image" 或 "manifest unknown" 之类错误
+- 出现 "failed to pull image“ 或 ”manifest unknown" 之类错误
 - 部分 Docker 镜像缺失
 
 **可能原因**：
@@ -459,18 +460,20 @@ bash upgrade.sh latest latest ghcr.io false
 **解决方案**：
 
 ```bash
-# Test network connectivity to GitHub Container Registry
-curl -I https://ghcr.io
+# Test network connectivity to Docker Hub (a 401 response means it is reachable)
+curl -I https://registry-1.docker.io/v2/
 
 # Check DNS resolution
-nslookup ghcr.io
+nslookup registry-1.docker.io
 
 # Try pulling images manually
-docker pull ghcr.io/coollabsio/coolify:latest
+docker pull coollabsio/coolify:latest
 
 # If using custom registry, login first
 docker login your-registry.com
 ```
+
+如果 Docker Hub 对拉取进行了限流，可以改为从 GitHub Container Registry 拉取镜像。参见[自定义镜像仓库源](/start-with-self-hosted#_3-custom-registry-source)。
 
 </Accordion>
 
@@ -522,6 +525,40 @@ sudo sshd -T | grep permitrootlogin
 - `permitrootlogin without-password`
 
 如果显示 `permitrootlogin no`，参见 [OpenSSH 配置指南](/core/infrastructure/servers/openssh)。
+
+</Accordion>
+
+<Accordion title="操作系统不受支持">
+
+**症状**：
+
+- 安装器中止并报错 `This script only supports Debian, Redhat, Arch Linux, Alpine Linux, or SLES based operating systems for now.`
+- 在 Amazon Linux 2 上，安装器中止并报错 `Amazon Linux 2 reached its end of life and is not supported. Use Amazon Linux 2023.`
+
+**解决方案**：
+
+检查服务器的 `ID` 和 `ID_LIKE`：
+
+```bash
+cat /etc/os-release
+```
+
+安装器会把 `ID_LIKE` 中包含 `arch` 的发行版都视为 Arch Linux，因此 Garuda 等 Arch 系发行版会按 Arch Linux 安装。其他发行版请使用[支持的操作系统](/start-with-self-hosted#2-支持的操作系统)或手动安装。在 AWS 上请使用 Amazon Linux 2023。
+
+</Accordion>
+
+<Accordion title="预定义 root 用户未创建">
+
+**症状**：
+
+- 你使用 `ROOT_USER_EMAIL` 和 `ROOT_USER_PASSWORD` 安装，安装器列出了无法创建 root 用户的原因。
+- 注册页面提示 Coolify 拒绝了 `/data/coolify/source/.env` 中的 `ROOT_USER_*` 值。
+
+**解决方案**：
+
+修复安装器指出的值，例如过弱的密码，或出现在已知数据泄露记录中的密码。然后用修正后的值重新运行安装器。重新运行会替换 `/data/coolify/source/.env` 中旧的 `ROOT_USER_*` 值。只要这些值仍然设置，浏览器端的注册就保持关闭。各项值的规则参见 [Root 用户](/start-with-self-hosted#_1-root-user)。
+
+要更改现有 root 用户的邮箱或密码，可运行 `docker exec -it coolify php artisan root:change-email` 或 `docker exec -it coolify php artisan root:reset-password`。若尚不存在 root 用户，这两个命令都会中止并报 `Root user not found`。
 
 </Accordion>
 

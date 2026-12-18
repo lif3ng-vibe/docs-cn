@@ -13,7 +13,7 @@ description: 通过核实证书安装、检查代理配置并清理浏览器缓�
 ### 检查 SSL 证书有效性
 
 - **核实证书**：确认 SSL 证书对该域名有效。
-  - 确认通用名称（Common Name，CN）与你的域名一致。
+  - 确认所请求的主机名已被证书的主体备用名称（Subject Alternative Name，SAN）覆盖。
   - 再次确认泛域名证书没有过期。
 
 </Step>
@@ -36,10 +36,9 @@ description: 通过核实证书安装、检查代理配置并清理浏览器缓�
 </Step>
 <Step>
 
-### 移除旧证书
+### 检查 Traefik 提供的证书
 
-- **旧证书问题**：Coolify 代理可能正在使用 `acme.json` 文件中保存的旧证书。
-- **操作**：删除 `/data/coolify/proxy` 目录下的 `acme.json` 文件，然后在面板中点击 Restart Proxy（重启代理）按钮重启 Coolify 代理。
+使用 [SNI](/core/networking/proxy/traefik/custom-ssl-certs#验证证书) 直接在源站核实证书。对于通过 ACME 签发的证书，先核实 DNS 质询，并检查代理日志。如果仍在提供旧的 ACME 条目，请打开 **Proxy > TLS Certificates**，核对域名与有效期，只删除该条目，并在收到提示时重启代理。Coolify 会自动保存一份 ACME 备份。如果需要撤销此次更改，请[恢复 ACME 存储](/core/networking/proxy/traefik/tls-certificates#恢复-acme-存储)。
 
 </Step>
 <Step>

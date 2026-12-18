@@ -1,43 +1,71 @@
 ---
 title: 连接不稳定
-description: 通过移除 UFW LIMIT 规则、调整 iptables 并配置 22 端口 SSH 访问的防火墙设置，解决 Coolify 服务器连接不稳定的问题。
+description: 排查由 UFW LIMIT 规则、iptables 限速或服务商防火墙导致的 Coolify SSH 间歇性连接失败，理解 SSH 重试机制，并在 SSH 端口上放行 Coolify 控制平面。
 ---
 
 # 连接不稳定
 
-如果你遇到连接不稳定，多数情况（90%）是防火墙问题——ufw、iptables，或你服务器上的某些配置，以及 Coolify 实例（或 Coolify Cloud）与服务器之间的配置问题。
+如果 Coolify 间歇性地失去对某台服务器的访问，原因通常是某处防火墙丢弃或对 SSH 连接限速——可能在服务器上、在你的托管服务商处，或在 Coolify（或 Coolify Cloud）与服务器之间。
+
+下文所有命令请使用在 Coolify 中为该服务器配置的 SSH 端口。它可能与端口 `22` 不同。
 
 ## 症状
 
 - 服务器时通时不通。
-- 你收到大量连接丢失的失败告警邮件。
+- 你会收到大量该服务器的连接丢失通知。
+- 部署或服务器命令失败，报 `kex_exchange_identification: read: Connection reset by peer` 或 `kex_exchange_identification: Connection closed by remote host`。
+
+## Coolify 如何重试
+
+当 sshd 在密钥交换（`kex_exchange_identification`）之前关闭新连接时，Coolify 会在约 30 秒内对该连接最多尝试 5 次，之后部署或命令才会失败。设置 [`SSH_HANDSHAKE_MAX_RETRIES`](/core/instance-management/environment-variables#ssh-握手重试) 可以更改尝试次数。重试只能掩盖短暂的封锁：如果错误反复出现，请按下面的步骤找出限流来源。
+
+Coolify 会在多条命令之间复用同一条 SSH 连接（SSH 多路复用）。当服务器拒绝在该连接上开启新会话时——例如 sshd 已达到 `MaxSessions` 上限——SSH 客户端会报告 `Session open refused by peer`，Coolify 会更换这条连接。你无需手动删除 `/data/coolify/ssh/mux` 中的 mux 文件。
 
 ## 诊断
 
-- 用 `ufw status numbered` 检查 UFW 规则，看 22 端口是否设有 `LIMIT` 规则。
-- 用 `iptables -L -v -n` 检查 iptables 规则，看 22 端口是否设有 `LIMIT` 规则。
-- 检查服务器日志（`/var/log/ufw.log`、`/var/log/iptables.log`、`/var/log/auth.log`、`/var/log/kern.log`）中是否有防火墙相关错误。
+Coolify 会为服务器检查、部署和文件传输打开新的 SSH 连接。即使你自己的 SSH 会话正常，SSH 端口上的限流也可能阻断这些连接。
+
+1. 检查 UFW 规则：
+
+   ```sh
+   sudo ufw status numbered
+   ```
+
+   SSH 端口上的 `LIMIT` 规则是最常见的原因。UFW 的 `LIMIT` 会封锁在 30 秒内打开 6 个及以上连接的来源地址，且该限速无法调整。通常 IPv4 与 IPv6 各有一条规则。
+
+2. 检查 iptables 中针对 SSH 端口的限速规则，例如使用 `recent`、`limit` 或 `hashlimit` 模块的规则：
+
+   ```sh
+   sudo iptables -L -v -n
+   sudo ip6tables -L -v -n
+   ```
+
+3. 在连接失败的时间点附近检查日志，例如 `/var/log/ufw.log`、`/var/log/auth.log` 和 `/var/log/kern.log`。如果看到来自 Coolify 来源地址的连接被阻断，即可确认是防火墙问题。
+
+4. 检查你在托管服务商处配置的任何防火墙。
 
 ## 解决方案
 
-- UFW
-  - `ufw status numbered`——如果 22 端口已放行但带有 `LIMIT` 规则，问题就在这里。
-  - `ufw delete <rule_number>`——删除该规则。你可能同时有 IPv4 和 IPv6 两条规则，需要都删掉。
-    - 删除规则后，用 `ufw status numbered` 检查状态，确认规则已删除，并看清下一个规则编号。
-  - `ufw allow 22/tcp`——添加不带限流的规则。
+<Callout type="warning" title="保持 SSH 访问可用">
+修改防火墙规则时，请保持一个可用的管理员 SSH 会话不断开。一条错误的 SSH 规则可能把你锁在服务器之外。
+</Callout>
 
-   或
+1. 找出 Coolify 的连接来源地址：
+   - 对于 Coolify Cloud，使用最新的 [IPv4](https://coolify.io/ipv4.txt) 和 [IPv6](https://coolify.io/ipv6.txt) 地址列表。
+   - 对于自托管 Coolify，使用被管服务器所看到的、运行 Coolify 的服务器的公网 IP 地址。
 
-  - `ufw limit 22/tcp 100/minute`——设置更高的限流上限。
+2. 在 `LIMIT` 规则之前为每个来源地址添加放行规则。UFW 按第一条匹配的规则生效，因此要把新规则插到最前面：
 
-如果你使用 Coolify Cloud，可以在 UFW 规则中为每个 IP 添加以下条目，放行来自 Coolify Cloud IP 地址的连接：
+   ```sh
+   sudo ufw insert 1 allow proto tcp from SOURCE_ADDRESS to any port SSH_PORT
+   ```
 
-```bash
-# For each IPv4 address
-ufw allow from <ipv4> to any port 22
+   把 `SOURCE_ADDRESS` 替换为地址或 CIDR，把 `SSH_PORT` 替换为 SSH 端口。这样其他来源仍然保留限速。
 
-# For each IPv6 subnet
-ufw allow from <ipv6> to any port 22
-```
+3. 在 Coolify 中打开该服务器，选择 **Validate connection**（验证连接）——服务器已验证过时则是 **Revalidate connection**（重新验证连接）——以确认 Coolify 能够连接。再从另一个终端打开第二个 SSH 会话，确认你自己的访问正常。
 
-> 当前的 Coolify Cloud IP 地址可在 https://coolify.io/ipv4.txt 和 https://coolify.io/ipv6.txt 查看
+4. 如果你想改为直接删除 `LIMIT` 规则，请再次运行 `sudo ufw status numbered`，并用 `sudo ufw delete <rule_number>` 按当前编号删除。每次删除后规则编号都会变化，因此在删除 IPv6 规则前要重新查看列表。随后请按[防火墙](/core/infrastructure/servers/firewall)所述，将 SSH 限制到已知的来源地址。
+
+如果是 iptables 限速，请在限速规则之上为上述 Coolify 来源地址添加一条 `ACCEPT` 规则。
+
+Coolify 所需端口以及 Docker 端口指引请参见[防火墙](/core/infrastructure/servers/firewall)。

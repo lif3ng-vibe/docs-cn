@@ -17,9 +17,10 @@ import { BrowserTerminal, Refresh23 } from 'reicon-react';
 | **Backups**（备份） | 为 PostgreSQL、MySQL、MariaDB、MongoDB 和 ClickHouse 安排并检查引擎专属的备份。 |
 | **Runtime Logs**（运行时日志） | 查看数据库容器的输出。 |
 | **Terminal**（终端） | 在运行中的数据库容器内执行命令（需团队与服务器允许终端访问）。 |
+| **Files**（文件） | [浏览并管理运行容器中的文件](/core/container-file-browser)。需要 Owner 或 Admin 角色；编辑会影响容器文件系统。 |
 | **Metrics**（指标） | 当服务器上启用了 Sentinel & Metrics 且容器正在运行时，查看 CPU 与内存使用情况。 |
 | **Resource Operations**（资源操作） | 将数据库克隆到另一台服务器或目标（Destination），或移动到另一个项目或环境。 |
-| **Danger Zone**（危险区域） | 删除数据库资源，并可选地移除关联的 Docker 资源。 |
+| **Danger Zone**（危险区域） | 清空 Redis、KeyDB 或 Dragonfly 上的所有数据，或删除数据库资源及选定的 Docker 资源。 |
 
 Redis、Dragonfly 和 KeyDB 不显示 **Backups**（备份）页面，因为 Coolify 未为它们提供独立的数据库计划备份流程。在正常的容器替换过程中，其持久化卷仍会保护数据；但持久化存储不等于备份。
 
@@ -30,7 +31,7 @@ Redis、Dragonfly 和 KeyDB 不显示 **Backups**（备份）页面，因为 Coo
 | 操作 | 作用 |
 | :--- | :--- |
 | **Start**（启动） | 启动已停止的数据库容器。 |
-| **Restart**（重启） | 重启数据库。重启期间数据库不可用。 |
+| **Restart**（重启） | 先拉取镜像，然后重启数据库。重启期间数据库不可用。如果镜像拉取失败，重启就会失败，数据库继续保持运行。 |
 | **Stop**（停止） | 停止数据库并清除非持久化的容器数据。资源与持久化数据会保留，之后可再次启动。 |
 
 只有当客户端能够容忍中断时，才停止或重启数据库。数据库不可用期间，正在进行的写入或不具备重试机制的客户端可能会失败。
@@ -80,6 +81,6 @@ Redis、Dragonfly 和 KeyDB 不显示 **Backups**（备份）页面，因为 Coo
 
 使用 **Deploying… View log**（部署中… 查看日志）可以重新打开正在进行的部署或启动日志。在操作进行期间选择 Deploy、Start 或 Restart，同样会重新打开其日志。运行中的部署指示器会显示在侧边栏、移动端顶栏以及仪表盘上。
 
-容器日志查看器将 **Time**（时间）、**Type**（类型）和 **Message**（消息）分列展示。展开某一行即可查看格式化后的 JSON。如果容器列表无法加载，请阅读显示的错误信息，而不要把它当成"没有容器在运行"的证明。
+容器日志查看器将 **Time**（时间）、**Type**（类型）和 **Message**（消息）分列展示。展开某一行即可查看格式化后的 JSON。如果容器列表无法加载，请阅读显示的错误信息，而不要把它当成“没有容器在运行”的证明。
 
 查看容器日志需要具备更新该资源的权限。通过 API 请求日志则需要 `read:sensitive` 或 `root` 权限。

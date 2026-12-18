@@ -1,15 +1,19 @@
 ---
 title: 恢复数据库
-description: 从本地上传、服务器文件或 S3 兼容存储恢复数据库备份。
+description: 从本地上传、服务器文件或备份存储恢复数据库备份。
 ---
 
 # 恢复数据库
 
-打开运行中数据库的 **Import Backup**（导入备份）页面，即可从你的电脑、数据库服务器或 S3 存储恢复备份。服务栈（service stack）内受支持的数据库组件同样可以使用导入功能。
+打开运行中数据库的 **Backups**（备份）页面并选择 **Import backup**（导入备份），即可从你的电脑、数据库服务器或[备份存储](/core/s3-storage/overview)恢复备份。导入会在一个对话框中打开。服务栈（service stack）内受支持的数据库组件同样可以使用导入功能。
+
+指向 **Import Backup**（导入备份）页面的旧链接会打开 **Backups**（备份）页面。
 
 <Callout type="warning" title="导入前先保护现有数据">
 导入前请停止应用写入，并对目标另行做一次备份。仔细核对所选数据库、备份格式、生成的脚本和替换选项。导入可能覆盖数据与凭据。
 </Callout>
+
+测试 SFTP、FTPS 或 WebDAV 存储目的地时，请从 **Storage**（存储）恢复到一个一次性的数据库中，让测试读取远端副本。参见[验证上传与恢复](/core/s3-storage/sftp-ftps-webdav#验证上传与恢复)。
 
 ## 支持的备份
 
@@ -19,13 +23,14 @@ description: 从本地上传、服务器文件或 S3 兼容存储恢复数据库
 | MySQL 和 MariaDB | SQL 转储，包括全库备份；可选恢复用户与权限。 |
 | MongoDB | 归档文件与 dump 目录。 |
 | SQLite | 数据库文件；在 **Restore into** 下选择目标文件。 |
-| Redis、Dragonfly、KeyDB、ClickHouse | 没有内置的 Import Backup 流程；请使用引擎专属的恢复方式。 |
+| ClickHouse | **Import backup**（导入备份）会报告不支持恢复；请使用 ClickHouse 客户端。 |
+| Redis、Dragonfly、KeyDB | 没有 **Backups**（备份）页面，也无法导入；请使用引擎专属的恢复方式。 |
 
 Coolify 会在改动数据之前检测格式，并支持 gzip、bz2、xz、zip 压缩以及受支持的归档。请确保备份与目标引擎及版本匹配，且服务器有足够的剩余空间。
 
 ## 检查恢复选项
 
-**Import command**（导入命令）以只读形式显示最终生成的恢复脚本。按需为单库或全库转储选择 **Backup contents**（备份内容）。
+选择 **Show import command**（显示导入命令）即可查看 **Import command**（导入命令），也就是最终生成的恢复脚本。它是只读的。按需为单库或全库转储选择 **Backup contents**（备份内容）。
 
 - **Replace objects that already exist**（替换已存在的对象）对单库 PostgreSQL 导入默认关闭。启用后将采用此前的清理/替换行为；否则已有对象可能导致导入失败。
 - **Keep owners and privileges**（保留所有者与权限）对 PostgreSQL 归档默认关闭。仅当目标端已有所需角色、且你确实要恢复属主与授权时才启用。
@@ -33,18 +38,22 @@ Coolify 会在改动数据之前检测格式，并支持 gzip、bz2、xz、zip �
 - **Restore into**（恢复到）用于选择已配置的 SQLite 文件。Coolify 会尽可能预选与备份名称对应的文件。
 - MongoDB 提供 **Replace collections that already exist**（替换已存在的集合）用于替换现有集合。
 
+当 **Backup contents** 为 **Backup contains all databases**（备份包含所有数据库）时，如果数据库不接受 root 密码（例如使用 linuxserver.io 镜像的服务），MySQL 或 MariaDB 导入会使用无密码的 root。仅设置了 `MYSQL_*` 变量的 MariaDB 数据库会使用这些变量的值。对于使用 Supabase 镜像的 PostgreSQL，恢复会通过 `127.0.0.1` 而非 socket 连接。
+
 PostgreSQL 恢复在单个事务中执行。SQL 备份的替换式恢复只有成功后才会换入新数据库。格式检测发生在破坏性变更之前；即便有这些保障，也请保留一份经过验证的备份以备恢复。
 
 ## 选择并导入备份
 
-1. 在运行中的目标数据库上打开 **Import Backup**（导入备份）。
-2. 选择来源：
-   - 从你的电脑上传备份。
-   - 输入备份在服务器上的绝对路径，然后选择 **Check file**（检查文件）。
-   - 选择团队可用的 **S3 storage**（S3 存储），输入存储桶内的文件路径，并检查文件。
-3. 核对文件信息、备份内容、恢复选项和生成的导入命令。
-4. 启动恢复并完成确认。
-5. 关注 **Database Restore Output**（数据库恢复输出）直到操作结束。
+1. 打开运行中的目标数据库并选择 **Backups**（备份）。
+2. 选择 **Import backup**（导入备份）。对于服务，打开该服务的 **Backups**（备份）页面并选择 **Import backup**（导入备份），如果该服务包含多个数据库，再选择 **Database**（数据库）。
+3. 在 **Backup source**（备份来源）下选择一个来源：
+   - **File**（文件）：从你的电脑上传备份，或输入 **File path on the server**（服务器上的文件路径）的绝对路径，然后选择 **Check file**（检查文件）。
+   - **Storage**（存储）：在 **Storage**（存储）中选择一个团队备份存储，输入存储中的 **File path**（文件路径），然后选择 **Check file**（检查文件）。
+4. 核对文件信息、备份内容、恢复选项和生成的导入命令。
+5. 启动恢复并完成确认。
+6. 关注 **Database Restore Output**（数据库恢复输出）直到操作结束。
+
+如果数据库未在运行，对话框会要求你先启动它。SFTP 存储需要已保存的主机密钥，Coolify 才能从中读取备份。参见 [SFTP、FTPS 与 WebDAV 存储](/core/s3-storage/sftp-ftps-webdav)。
 
 Coolify 使用当前选定的来源；之前未使用的上传不会替代已检查的服务器路径。导入进行期间，再次启动、重启或导入都会被拒绝。被中断或过期的导入会被停止并清理，不会无限期阻塞后续操作。
 
@@ -73,7 +82,7 @@ curl --request POST "https://coolify.example.com/api/v1/databases/<database-uuid
   --data '{"source":"server","path":"/var/backups/database.sql.gz","dump_all":false,"replace_existing":false}'
 ```
 
-请使用具备 `write` 和 `deploy` 能力的令牌。用返回的 activity ID 轮询活动端点，验证结果后再恢复写入。上传导入使用 `source: "upload"` 和 `upload_id`；S3 导入使用 `source: "s3"`、`s3_storage_uuid` 和 `path`。
+请使用具备 `write` 和 `deploy` 能力的令牌。用返回的 activity ID 轮询活动端点，验证结果后再恢复写入。上传导入使用 `source: "upload"` 和 `upload_id`；存储导入则对所有存储类型都使用 `source: "s3"`、`s3_storage_uuid` 和 `path`。
 
 ## 验证结果
 

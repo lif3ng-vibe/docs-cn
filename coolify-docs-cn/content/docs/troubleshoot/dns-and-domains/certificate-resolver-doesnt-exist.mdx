@@ -1,11 +1,13 @@
 ---
 title: Coolify 代理找不到证书解析器
-description: 通过 chmod 600 设置正确的 acme.json 文件权限，修复非 root 用户运行 Coolify 时 Traefik 的 "letsencrypt cert resolver not found" 错误。
+description: 通过 chmod 600 设置正确的 acme.json 文件权限，修复非 root 用户运行 Coolify 时 Traefik 的 "letsencrypt cert resolver not found" 错误，或修复因移除 letsencrypt 解析器而出现的同类错误。
 ---
 
 
 # Coolify 代理找不到证书解析器
 如果你在 Coolify 代理日志中看到 `Cert resolver doesn't exist letsencrypt` 错误信息，通常意味着你的域名缺少 SSL 证书。Coolify 以非 root 用户账号运行时经常出现此问题。
+
+如果日志中出现 `Router uses a nonexistent certificate resolver`，并且你是刻意从 Traefik 配置中移除了 `letsencrypt` 解析器，请前往[解析器已从 Traefik 配置中移除](#解析器已从-traefik-配置中移除)。
 
 
 ## 症状
@@ -47,3 +49,22 @@ sudo chmod 600 /data/coolify/proxy/acme.json
 
 ### `sudo chmod 600` 做了什么？
 `chmod 600` 命令会把 `/data/coolify/proxy/acme.json` 的文件权限改为仅文件所有者（即 Coolify 使用的用户账号）可读写。这样既能防止其他人访问或修改该文件，又不影响 Traefik 使用它。
+
+
+## 解析器已从 Traefik 配置中移除
+当 Traefik 使用你自己的证书（例如 Cloudflare Origin CA 证书）时，你可以从 Traefik 配置中移除 `--certificatesresolvers.letsencrypt.*` 选项。如果生成的路由仍在使用 `letsencrypt` 解析器，Traefik 会为每条路由记录一条错误：
+
+```text
+ERR Router uses a nonexistent certificate resolver certificateResolver=letsencrypt routerName=https-0-<uuid>@docker
+```
+
+你的域名仍可凭借你自己的证书正常工作，但这些错误会持续出现。
+
+### 解决方案
+使用[证书解析器](/core/networking/proxy/traefik/certificate-resolver)设置（Coolify v4.4.7 及以上版本）把该解析器从生成的路由中移除：
+
+1. 打开 **Servers > 你的服务器 > Proxy > Configuration**。
+2. 在 **Routing behavior**（路由行为）中清空 **Certificate resolver**（证书解析器），然后保存。
+3. 重新部署这台服务器上的资源。
+
+要让服务器上的其他资源继续使用 Let's Encrypt，请在 Traefik 配置中保留该解析器，仅对使用自己证书的资源把 **Certificate resolver**（证书解析器）设为 **None**。

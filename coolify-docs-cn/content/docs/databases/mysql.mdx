@@ -61,7 +61,7 @@ Coolify 创建资源并打开 **General**（常规）。请检查镜像、root �
 | 设置 | 默认值或行为 |
 | :--- | :--- |
 | 内部端口 | `3306` |
-| 默认镜像 | `mysql:8` |
+| 默认镜像 | `mysql:9.7`。已有数据库保持原有镜像。 |
 | 普通用户 | `mysql` |
 | 初始数据库 | `default` |
 | 数据挂载 | `/var/lib/mysql` |
@@ -85,6 +85,8 @@ mysql://<user>:<password>@<database-container>:3306/<database>
 
 ## 配置 MySQL
 
+**Restart**（重启）会先拉取已配置的镜像，浮动标签因此可能解析到更新的构建版本。Coolify 只会在拉取完成之后才停止 MySQL，然后再重新启动。如果拉取失败，重启就会失败，MySQL 会继续运行。在计划内的重启之前，请检查镜像标签并确认已有最近的备份。重启之后，运行 `SELECT VERSION();` 并确认客户端能够重新连接。
+
 打开 **General** 修改镜像、凭据、**Port mappings**、公开代理、自定义 Docker 选项和 **Custom MySQL configuration**（自定义 MySQL 配置）。Coolify 会把自定义配置挂载进 MySQL 容器，并在重启资源时重建生成的配置。
 
 请使用与应用及备份/恢复工具相匹配的镜像版本。把大版本变更应用到生产之前，先在数据副本上测试。
@@ -93,7 +95,7 @@ mysql://<user>:<password>@<database-container>:3306/<database>
 
 Coolify 使用 `mysqldump` 做计划备份。所选数据库会被直接导出；**Database selection > All databases**（数据库选择 > 所有数据库）会创建 gzip 压缩的全库导出。选择 **Specific databases**（指定数据库）时，在 **Databases to back up**（要备份的数据库）中逐个输入名称并按 Enter。
 
-计划、保留策略和 S3 存储在[数据库备份](/databases/backups)下配置。数据库运行时，内置的 **Import Backup**（导入备份）表单接受 MySQL 备份；导入流程见[恢复数据库](/databases/restore)。
+计划、保留策略和 S3 存储在[数据库备份](/databases/backups)下配置。数据库运行时，**Backups**（备份）页面上的内置 **Import backup**（导入备份）对话框接受 MySQL 备份；导入流程见[恢复数据库](/databases/restore)。
 
 <Callout type="warning" title="恢复会替换数据">
 

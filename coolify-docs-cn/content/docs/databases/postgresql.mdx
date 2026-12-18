@@ -77,6 +77,8 @@ Coolify 会创建资源并打开 **General**（通用）页面。检查镜像、
 
 Coolify 的 PostgreSQL 选择器包含 PostgreSQL 18、17、16 镜像，以及 Supabase PostgreSQL、PostGIS 和 PGVector 扩展镜像。请根据应用所需的扩展、架构和主版本选择镜像。
 
+新建的 Supabase PostgreSQL 数据库默认使用 `supabase_admin` 用户，除非你另行设置用户，因为该镜像在首次启动时需要它。使用 Supabase 镜像的数据库，其健康检查、备份与恢复会通过 `127.0.0.1` 而非 socket 连接，因此对其他用户同样有效。当 **SSL** 开启且未设置 **Custom PostgreSQL configuration**（自定义 PostgreSQL 配置）时，Coolify 会保留 Supabase 镜像的配置目录，数据库因此继续监听所有地址并保留其预加载的扩展。
+
 密码在资源创建时自动生成。如果你在 Coolify 之外修改了运行中数据库的用户名、密码或初始数据库，请同步更新 **General** 中的对应字段，以保证连接 URL 和自动备份继续正常工作。
 
 
@@ -112,15 +114,15 @@ postgres://<username>:<password>@<database-container>:5432/<database>
 
 ### 初始数据库选项
 
-**Initial database arguments**（初始数据库参数）向 PostgreSQL 初始化过程传递参数。**Host authentication method**（主机认证方式）控制镜像在初始化新数据目录时使用的认证方式。
+**Initial database arguments**（初始数据库参数）用于设置 `POSTGRES_INITDB_ARGS`，即镜像传递给 `initdb` 的参数。**Host authentication method**（主机认证方式）用于设置 `POSTGRES_HOST_AUTH_METHOD`，即镜像写入 `pg_hba.conf` 的认证方式。**Environment Variables**（环境变量）中的同名变量优先级更高。
 
-这些设置不会重新初始化已存在的持久化数据目录。
+PostgreSQL 只在首次启动创建数据目录时使用这两项设置。它们不会更改已存在的持久化数据目录。之后若要应用更改，请删除数据卷，或直接编辑数据库中的文件。
 
 ### 初始化脚本
 
 在 **Initialization scripts**（初始化脚本）下添加文件名和内容。Coolify 会把这些脚本挂载到 `/docker-entrypoint-initdb.d/` 下。
 
-PostgreSQL 镜像只在初始化空数据目录时才运行这些脚本。添加或编辑脚本并不会对现有数据库执行它。
+PostgreSQL 镜像只在初始化空数据目录时才运行这些脚本。添加或编辑脚本并不会对现有数据库执行它。Coolify 会让每个脚本对容器用户可读，在 umask 严格的服务器上也是如此。
 
 </Tab>
 <Tab value="配置文件">
@@ -157,11 +159,11 @@ Coolify 的计划备份任务对所选数据库使用 custom 格式的 `pg_dump`
 pg_dump --format=custom
 ```
 
-归档会保留对象所有者与权限（`GRANT`）。**Import Backup**（导入备份）表单默认跳过它们；勾选 **Keep owners and privileges**（保留所有者与权限）即可一并恢复，例如 Supabase 数据库的场景，其角色需要保留各自的授权。角色并不包含在单数据库归档中；同一服务镜像新建的数据库容器会在首次启动时创建自己的角色。
+归档会保留对象所有者与权限（`GRANT`）。**Import backup**（导入备份）对话框默认跳过它们；勾选 **Keep owners and privileges**（保留所有者与权限）即可一并恢复，例如 Supabase 数据库的场景，其角色需要保留各自的授权。角色并不包含在单数据库归档中；同一服务镜像新建的数据库容器会在首次启动时创建自己的角色。
 
 当 **Database selection**（数据库选择）为 **All databases**（所有数据库）时，Coolify 使用 `pg_dumpall` 并存储 gzip 压缩的转储。计划、保留策略和 S3 目标请在[数据库备份](/databases/backups)中配置。内置的 PostgreSQL 导入流程请遵循[恢复数据库](/databases/restore)。
 
-内置的 **Import Backup**（导入备份）表单可在数据库运行期间接受 PostgreSQL 备份。Coolify 会检测转储格式，并使用 `pg_restore` 或 `psql` 生成相应的恢复命令。开始恢复前，请检查只读的 **Import command**（导入命令）。
+**Backups**（备份）页面上的内置 **Import backup**（导入备份）对话框可在数据库运行期间接受 PostgreSQL 备份。Coolify 会检测转储格式，并使用 `pg_restore` 或 `psql` 生成相应的恢复命令。勾选 **Show import command**（显示导入命令），即可在开始恢复前检查只读的 **Import command**（导入命令）。
 
 <Callout type="warning" title="转储格式要与恢复命令匹配">
 
@@ -173,7 +175,7 @@ custom 格式的转储不是纯 `.sql` 文件。custom 格式文件用 `pg_resto
 
 PostgreSQL 支持 `allow`、`prefer`、`require`、`verify-ca` 和 `verify-full`。后两种模式要求客户端信任 Coolify CA 证书。参见[数据库 SSL](/databases/ssl)。
 
-默认健康检查在 PostgreSQL 容器内运行。在 **Healthcheck**（健康检查）下配置其间隔、超时、重试次数和启动等待期，然后重启 PostgreSQL 使更改生效。
+默认健康检查在 PostgreSQL 容器内运行 `psql`。当 **Custom PostgreSQL configuration** 设置了 `port` 时，健康检查会连接到该端口。在 **Healthcheck**（健康检查）下配置其间隔、超时、重试次数和启动等待期，然后重启 PostgreSQL 使更改生效。
 
 ## PostgreSQL 官方资源
 

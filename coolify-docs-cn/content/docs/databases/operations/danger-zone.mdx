@@ -1,11 +1,29 @@
 ---
 title: 危险区域（Danger Zone）
-description: 永久删除独立数据库，并选择 Coolify 一并移除哪些关联的 Docker 资源。
+description: 清空兼容 Redis 的数据库，或永久删除独立数据库及其所选的 Docker 资源。
 ---
 
-# 删除数据库
+# 数据库危险区域
 
-打开数据库，选择 **Danger Zone**（危险区域），即可永久移除该数据库资源。删除操作无法在 Coolify 中撤销。
+<span id="delete-a-database" />
+
+打开独立数据库，选择 **Danger Zone**（危险区域）。Redis、KeyDB 与 Dragonfly 除资源删除外，还提供 **Flush all data**（清空所有数据）功能。这些操作无法在 Coolify 中撤销。
+
+## 清空 Redis、KeyDB 或 Dragonfly
+
+**Flush all data** 会移除所有逻辑数据库中的全部键，同时保持数据库容器与资源继续运行，配置和凭据保持不变。它不仅会清除缓存条目，还可能移除队列、会话与应用状态。
+
+1. 确认数据库正在运行，且你拥有 Owner 或 Admin 角色。
+2. 使用数据库引擎自带的工具备份所需数据，并暂停在操作期间不允许写入的客户端。Coolify 在清空过程中不会创建备份。
+3. 打开 **Danger Zone > Flush all data**。
+4. 核对该操作，输入数据库名称，并完成所需的账户确认。
+5. 等待显示 **Database flushed**（数据库已清空），确认结果无误后再恢复客户端写入。
+
+该操作使用 `FLUSHALL ASYNC`。它会影响所有逻辑数据库，包括应用连接 URL 中所用数据库索引之外的键。活跃的客户端可以立即重新创建新键。
+
+## 删除资源
+
+删除操作会移除资源本身以及你所选的 Docker 资源。
 
 <Callout type="danger" title="删除前先备份数据库">
 
@@ -23,7 +41,7 @@ description: 永久删除独立数据库，并选择 Coolify 一并移除哪些�
 
 ## 删除动作
 
-确认对话框中可以勾选以下动作。当前界面中它们默认全部勾选：
+确认对话框中可以勾选以下动作。除备份删除外，其余动作默认全部勾选：
 
 | 动作 | 效果 |
 | :--- | :--- |
@@ -31,6 +49,9 @@ description: 永久删除独立数据库，并选择 Coolify 一并移除哪些�
 | **Permanently delete all non-predefined networks associated with this resource.**（永久删除该资源关联的所有非预定义网络） | 删除与该资源关联的非预定义 Docker 网络。 |
 | **Permanently delete all configuration files from the server.**（永久删除服务器上的所有配置文件） | 从服务器上删除 Coolify 为该资源生成的配置文件。 |
 | **Run Docker Cleanup (remove unused images and builder cache).**（运行 Docker 清理，移除未使用的镜像与构建缓存） | 删除完成后在该资源所在的服务器上运行 Docker 清理。 |
+| **Permanently delete all database and storage backups of this resource, on the server and on S3.**（永久删除该资源在服务器和 S3 上的所有数据库与存储备份） | 删除该数据库在服务器以及各 S3 目标上的备份文件。默认不勾选。 |
+
+不勾选备份删除时，备份文件会保留在服务器和 S3 上，但 Coolify 不再管理它们。参见[已删除数据库的备份](/databases/backups#已删除数据库的备份)。
 
 只有当你确实想保留卷以便另行恢复或手动清理时，才取消勾选 **volumes**（卷）。保留卷并不意味着保留 Coolify 的数据库资源，也不会让数据自动对新创建的资源可用。
 

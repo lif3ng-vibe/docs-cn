@@ -44,7 +44,7 @@ description: "通过 Cloudflare Tunnel、端口映射与域名配置安全访问
 
 - **域名**：shadowarcanist.com
 - **Ports Exposes（暴露端口）**：80
-- **Ports Mapping（端口映射）**：4477:80
+- **Port mapping（端口映射）**：`127.0.0.1:4477:80`
 
 </Callout>
 
@@ -59,7 +59,7 @@ description: "通过 Cloudflare Tunnel、端口映射与域名配置安全访问
 
 1. 清空 **Domains（域名）** 字段中的所有域名。
 2. 在 **Ports Exposes** 中填入正确的端口（即你的应用使用的端口）。
-3. 在 **Port Mappings** 中填入正确的端口映射（左边是宿主机端口，右边是应用端口）。
+3. 本示例中，把 **Port Mappings** 设为 `127.0.0.1:4477:80`。原版 Cloudflared 模板使用 host 网络，因此可以通过环回地址访问已发布的端口。
 4. 点击 **Deploy** 按钮部署你的应用。
 
 ## 2. 创建 Cloudflare Tunnel
@@ -103,19 +103,11 @@ cloudflared 开始运行后，你就能在 Cloudflare dashboard 上看到它的�
 
 点击继续按钮完成隧道创建。
 
-## 4. 配置 TLS 加密模式
-要让 Cloudflare 在连接你的服务器时使用更严格的加密，请在 Cloudflare 中配置 TLS 加密：
+## 4. 选择源站协议
 
-<ZoomImage src="/docs-cn/coolify/images/integrations/networking/cloudflare/tunnels/single-resource/8.webp" />
+Cloudflare 以 HTTPS 对外提供公共主机名。下面的示例中，`cloudflared` 通过主机环回上的 HTTP 连接到应用。区域的 **Full (Strict)** 设置不会把 HTTP 的隧道 Service URL 变成 HTTPS。
 
-1. 在 Cloudflare 中进入 **SSL/TLS**。
-2. 选择 **Overview（概述）**。
-3. 点击 **Configure** 按钮。
-
-<ZoomImage src="/docs-cn/coolify/images/integrations/networking/cloudflare/tunnels/single-resource/9.webp" />
-
-1. 加密模式选择 **Full (Strict)**。
-2. 点击 **Save** 按钮。
+如果你需要隧道到源站这一跳使用 TLS，请配置一个 HTTPS 监听器、使用 `https://` 的 Service URL，并校验源站证书。参见 [Full TLS HTTPS 指南](/integrations/networking/cloudflare/tunnels/full-tls)。
 
 
 ## 5. 配置隧道路由
@@ -139,7 +131,7 @@ cloudflared 开始运行后，你就能在 Cloudflare dashboard 上看到它的�
 1. **Subdomain（子域名）** ——（可选）你可以让资源通过任意子域名/域名访问。本指南使用 `helixa` 子域名。
 2. **Domain（域名）** —— 选择你要用于隧道的域名。
 3. **Path（路径）** —— 留空。
-4. **Service URL** —— 填入 **http://localhost:4477**（这一步非常关键）。端口 4477 就是我们在[步骤 1](/integrations/networking/cloudflare/tunnels/single-resource#1-为隧道配置你的应用)中映射到宿主机的那个端口。
+4. **Service URL** —— 填入 **`http://127.0.0.1:4477`**。使用你在[步骤 1](/integrations/networking/cloudflare/tunnels/single-resource#1-为隧道配置你的应用)中映射的环回端口。
 6. 填写完信息后，点击 **Add route** 按钮。
 
 <ZoomImage src="/docs-cn/coolify/images/integrations/networking/cloudflare/tunnels/single-resource/14.webp" />
@@ -151,7 +143,7 @@ cloudflared 开始运行后，你就能在 Cloudflare dashboard 上看到它的�
 
 ## 隧道化多个资源
 
-最省事的方式是按照我们的[隧道化所有资源](/integrations/networking/cloudflare/tunnels/single-resource)指南操作，它使用 Coolify 内置的代理。
+最省事的方式是按照我们的[隧道化所有资源](/integrations/networking/cloudflare/tunnels/all-resource)指南操作，它使用 Coolify 内置的代理。
 
 如果你不想使用代理，还有两种替代方法：
 
@@ -186,7 +178,6 @@ Coolify 使用实例 URL 生成 dashboard 的代理路由：
 
 ```text
 /app/*       -> coolify:6001
-/apps/*      -> coolify:6001
 /terminal/ws -> coolify:6002
 /*           -> coolify:8080
 ```
@@ -216,7 +207,7 @@ curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 
 <Callout type="warn" title="注意！">
 
-Cloudflare Tunnel 从服务器内部连接 Coolify 代理。端口 `8000`、`6001` 和 `6002` 无需对外暴露。
+Cloudflare Tunnel 从服务器内部连接 Coolify 代理。端口 `8000`、`6001` 和 `6002` 无需对外暴露。若要阻止它们在服务器的公网 IP 上应答，请使用 [Compose 覆盖配置](/start-with-self-hosted#_4-compose-overrides) 将它们绑定到 localhost，具体参见 **Change port binding（更改端口绑定）** 示例。
 
 </Callout>
 
