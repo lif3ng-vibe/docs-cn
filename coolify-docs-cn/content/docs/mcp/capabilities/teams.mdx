@@ -11,5 +11,7 @@ description: 使用 Coolify MCP 查看通过身份验证的团队及其成员。
 | :--- | :--- |
 | `get_current_team` | 返回该令牌关联的团队，包括 MCP 状态。 |
 | `list_team_members` | 列出该团队的成员。 |
+| `list_audit_events` | 按时间从新到旧列出团队的审计事件。仅团队 Admin 和 Owner 可用。操作者邮箱、IP 与元数据需要 `read:sensitive`。 |
+| `manage_notifications` | 读取（`get`、`read`）或更改（`update`、`write`）单个通知渠道的设置。 |
 
 MCP 在一次请求中绝不会切换团队。如果客户端需要访问多个团队，请为每个团队单独创建一个令牌。

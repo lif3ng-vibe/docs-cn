@@ -16,7 +16,7 @@ Cursor 支持通过 Streamable HTTP 连接远程 MCP 服务器。
 5. 将 Authorization 请求头设置为 `Bearer 67|abcthisisa123dummytoken`。
 6. 保存该服务器并启用它。
 
-仅做查看时，使用带 `read` 权限的令牌即可。只有当 Cursor 必须执行部署或生命周期操作时，才追加 `deploy` 权限。
+仅做查看时，使用带 `read` 权限的令牌即可。只有当 Cursor 必须执行部署或生命周期操作时才追加 `deploy` 权限，必须创建或更新资源时才追加 `write` 权限，必须删除资源时才追加 `delete` 权限。
 
 ## 验证连接
 

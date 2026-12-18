@@ -16,7 +16,7 @@ claude mcp add --transport http coolify https://app.coolify.io/mcp \
   --header "Authorization: Bearer 67|abcthisisa123dummytoken"
 ```
 
-仅做查看时，使用带 `read` 权限的令牌即可。只有当 Claude Code 必须执行部署或生命周期操作时，才追加 `deploy` 权限。
+仅做查看时，使用带 `read` 权限的令牌即可。只有当 Claude Code 必须执行部署或生命周期操作时才追加 `deploy` 权限，必须创建或更新资源时才追加 `write` 权限，必须删除资源时才追加 `delete` 权限。
 
 ## 验证连接
 

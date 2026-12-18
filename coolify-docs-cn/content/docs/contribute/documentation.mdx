@@ -43,7 +43,7 @@ Fork [coollabsio/coolify-docs](https://github.com/coollabsio/coolify-docs)，基
   id="repository-workflow"
   icon={BranchUp}
   title="仓库工作流"
-  description="文档仓库沿用与 Coolify 相同的分支模型：生产内容在 main 上，新工作先进入 next。"
+  description=“文档仓库沿用与 Coolify 相同的分支模型：生产内容在 main 上，新工作先进入 next。”
   steps={[
     '把文档仓库 fork 到你的 GitHub 账号',
     '从 `next` 分支克隆你的 fork',
@@ -129,7 +129,7 @@ bun run dev
   id="pull-request-flow"
   icon={Clipboard}
   title="提交你的贡献"
-  description="让评审更轻松：说明改了什么、为什么改，以及你是如何验证的。"
+  description=“让评审更轻松：说明改了什么、为什么改，以及你是如何验证的。”
   steps={[
     '提交并将更改推送到你的 fork',
     '向 `coollabsio/coolify-docs` 发起 pull request',
@@ -189,18 +189,18 @@ bun run dev
   icon={StarSparkle}
   title="Coolify 核心"
   type="secondary"
-  description="为 Coolify 主仓库搭建本地开发环境并准备代码贡献。"
+  description=“为 Coolify 主仓库搭建本地开发环境并准备代码贡献。”
   bullets={['本地开发栈搭建', '开发工具', '重置步骤']}
-  btn-cta="查看核心指南"
+  btn-cta=“查看核心指南”
 />
 <CoolActionCard
   href="/contribute/service"
   icon={Package}
   title="服务模板"
   type="secondary"
-  description="按照约定的结构与验证方式添加一键服务模板。"
+  description=“按照约定的结构与验证方式添加一键服务模板。”
   bullets={['模板结构', '元数据规则', '测试清单']}
-  btn-cta="查看服务指南"
+  btn-cta=“查看服务指南”
 />
 </CoolActionCardGrid>
 </CoolCallout>
@@ -208,6 +208,6 @@ bun run dev
 
 ## 未发布功能的 API schema
 
-API 参考读取 `config/openapi.json`。抓取脚本默认使用上游 Coolify 的 `main` 分支；如果要为未发布的特性撰写文档，请把 `COOLIFY_OPENAPI_URL` 设为对应 release 版本的原始 schema URL。刷新 schema 后，请检查生成的端点路由和重定向。网络故障时会保留本地 spec，因此提交 API 相关改动前，请确认其中包含预期的端点。
+API 参考读取 `config/openapi.json`。抓取脚本会下载最新稳定版 Coolify release 的 schema，因为 Coolify `main` 分支可能包含尚未发布的 API 变更。如果要为未发布的特性撰写文档，请把 `COOLIFY_OPENAPI_URL` 设为对应 release 版本的原始 schema URL。刷新 schema 后，请检查生成的端点路由和重定向。网络故障时会保留本地 spec，因此提交 API 相关改动前，请确认其中包含预期的端点。
 
 </CoolDocsPage>
