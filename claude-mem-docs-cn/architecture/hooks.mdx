@@ -43,7 +43,7 @@ graph TB
 
         AGENT -->|Event-Driven| CLAUDE[Claude Agent SDK]
         CLAUDE --> SQLITE[(SQLite + FTS5)]
-        CLAUDE --> CHROMA[(Chroma Vectors)]
+        CLAUDE --> VECTORS[(SQLite Search Vectors)]
     end
 
     style EXT fill:#e1f5ff
@@ -167,7 +167,7 @@ graph TB
     H --> I["Call Claude API<br/>(compress observation)"]
     I --> J["Parse XML response"]
     J --> K["Save to SQLite<br/>(sdk_sessions table)"]
-    K --> L["Sync to Chroma<br/>(vector embeddings)"]
+    K --> L["Index saved records<br/>(local embeddings)"]
 
     style F fill:#90EE90,stroke:#2d6b2d,stroke-width:3px
     style L fill:#87CEEB,stroke:#2d5f8d,stroke-width:3px
@@ -180,70 +180,76 @@ graph TB
 
 | 阶段 | Hook | 触发时机 | 用途 |
 |-------|------|---------|---------|
-| **1. SessionStart** | `context-hook.js` | 用户打开 Claude Code | 静默注入此前上下文 |
-| **2. UserPromptSubmit** | `new-hook.js` | 用户提交提问 | 创建/获取会话、保存提问、初始化 worker |
-| **3. PostToolUse** | `save-hook.js` | Claude 使用任意工具 | 将观察记录排队等待 AI 压缩 |
-| **4. Stop** | `summary-hook.js` | 用户停止提问 | 生成会话摘要 |
-| **5. SessionEnd** | `cleanup-hook.js` | 会话关闭 | 将会话标记为已完成 |
+| **1. SessionStart** | `claude-mem hook claude-code context` | 用户打开 Claude Code | 静默注入此前上下文 |
+| **2. UserPromptSubmit** | `claude-mem hook claude-code session-init` | 用户提交提问 | 创建/获取会话、保存提问、初始化 worker |
+| **3. PostToolUse** | `claude-mem hook claude-code observation` | Claude 使用任意工具 | 将观察记录排队等待 AI 压缩 |
+| **4. Stop** | `claude-mem hook claude-code summarize` | 用户停止提问 | 生成会话摘要 |
+| **5. SessionEnd** | `claude-mem hook claude-code session-end` | 会话关闭 | 将会话标记为已完成 |
+
+PreToolUse（matcher 为 `Read` 加上各个检索工具）也会同步运行 `claude-mem hook claude-code file-context`，在 Claude 读取文件之前附上该文件的历史，并让[文件读取门控](/file-read-gate)能够拦截整文件 Read。PostToolUseFailure 则对失败的工具调用运行与 PostToolUse 相同的 `observation` hook。
 
 ## Hook 配置
 
-Hook 配置在 `plugin/hooks/hooks.json` 中：
+Hook 配置在 `plugin/hooks/hooks.json` 中（由 `scripts/build-hooks.js` 生成）。每个运行时 Hook 都是 exec 形式（exec-form）：`command` + `args`，没有 `shell`。Claude Code 在 PATH 上解析 `claude-mem` 并直接拉起它，中间不经过 bash：
 
 ```json
 {
   "hooks": {
     "Setup": [{
-      "hooks": [{
-        "type": "command",
-        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/version-check.js",
-        "timeout": 60
-      }]
-    }],
-    "SessionStart": [{
-      "matcher": "startup|clear|compact",
-      "hooks": [{
-        "type": "command",
-        "command": "bun ${CLAUDE_PLUGIN_ROOT}/scripts/worker-service.cjs start",
-        "timeout": 60
-      }, {
-        "type": "command",
-        "command": "bun ${CLAUDE_PLUGIN_ROOT}/scripts/context-hook.js",
-        "timeout": 60
-      }]
-    }],
-    "UserPromptSubmit": [{
-      "hooks": [{
-        "type": "command",
-        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/new-hook.js",
-        "timeout": 120
-      }]
-    }],
-    "PostToolUse": [{
       "matcher": "*",
       "hooks": [{
         "type": "command",
-        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/save-hook.js",
-        "timeout": 120
+        "shell": "bash",
+        "command": "… resolve the plugin root …; node \"$_P/scripts/version-check.js\"",
+        "timeout": 300
       }]
+    }],
+    "SessionStart": [{
+      "matcher": "startup|resume|clear|compact",
+      "hooks": [
+        { "type": "command", "command": "claude-mem", "args": ["start"], "timeout": 60, "async": true }
+      ]
+    }, {
+      "matcher": "startup|clear|compact",
+      "hooks": [
+        { "type": "command", "command": "claude-mem", "args": ["hook", "claude-code", "context"], "timeout": 60 }
+      ]
+    }, {
+      "matcher": "startup",
+      "hooks": [
+        { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/ensure-launcher.cjs"], "timeout": 180 }
+      ]
+    }],
+    "UserPromptSubmit": [{
+      "hooks": [{ "type": "command", "command": "claude-mem", "args": ["hook", "claude-code", "session-init"], "timeout": 15 }]
+    }],
+    "PreToolUse": [{
+      "matcher": "Read|^Bash$|^Grep$|^Glob$|^memory_search$|^memory$|^mcp__.+__memory_search$",
+      "hooks": [{ "type": "command", "command": "claude-mem", "args": ["hook", "claude-code", "file-context"], "timeout": 15 }]
+    }],
+    "PostToolUse": [{
+      "matcher": "*",
+      "hooks": [{ "type": "command", "command": "claude-mem", "args": ["hook", "claude-code", "observation"], "timeout": 120, "async": true }]
+    }],
+    "PostToolUseFailure": [{
+      "matcher": "*",
+      "hooks": [{ "type": "command", "command": "claude-mem", "args": ["hook", "claude-code", "observation"], "timeout": 120, "async": true }]
     }],
     "Stop": [{
-      "hooks": [{
-        "type": "command",
-        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/summary-hook.js",
-        "timeout": 120
-      }]
+      "hooks": [{ "type": "command", "command": "claude-mem", "args": ["hook", "claude-code", "summarize"], "timeout": 120, "async": true }]
     }],
     "SessionEnd": [{
-      "hooks": [{
-        "type": "command",
-        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/cleanup-hook.js",
-        "timeout": 120
-      }]
+      "hooks": [{ "type": "command", "command": "claude-mem", "args": ["hook", "claude-code", "session-end"], "async": true }]
     }]
   }
 }
 ```
+
+- **`claude-mem`** 是一个小型的、版本稳定（version-stable）的编译启动器，不是 npm CLI。`npx claude-mem install` / `update` 会把它放在 `~/.local/bin`（POSIX）或 `%LOCALAPPDATA%\claude-mem\bin`（Windows），并把该目录加入 PATH。它负责找到插件根目录，在 Bun 下以相同参数运行 `worker-service.cjs`，并在任何失败时以 0 退出。
+- **`ensure-launcher.cjs`**（仅 startup）是针对纯市场安装的自愈机制：当启动器缺失或过期时，它会放置或刷新启动器。
+- **Setup** 是唯一仍使用 bash 的条目。Claude Code 只在 `claude --init`、`--init-only` 和 `-p --maintenance` 时触发它，插件安装、更新或普通会话启动都不会触发。
+
+启动器的行为，以及启动器缺失时会看到的报错，参见[Hooks 架构](/hooks-architecture#每个-hook-的启动方式)。
 
 ---
 
@@ -252,10 +258,11 @@ Hook 配置在 `plugin/hooks/hooks.json` 中：
 **触发时机**：用户打开 Claude Code 或恢复会话
 
 **触发的 Hook**（按顺序）：
-1. `worker-service.cjs start` —— 启动 worker 服务
-2. `context-hook.js` —— 获取并静默注入此前会话的上下文
+1. `claude-mem start` —— 启动 worker 服务（异步）
+2. `claude-mem hook claude-code context` —— 获取并静默注入此前会话的上下文
+3. `node ${CLAUDE_PLUGIN_ROOT}/scripts/ensure-launcher.cjs` —— 仅 startup 触发，同步执行：把 `claude-mem` 启动器保持在 PATH 上，并在记忆 hook 未激活时显示一条 `systemMessage`
 
-（运行时安装由 `npx claude-mem install` / `npx claude-mem repair` 处理。Setup 阶段会运行 `version-check.js`：在插件依赖缺失时进行安装，安装完成后写入 `.install-version` 标记；只有当依赖仍然缺失时，才会提请您运行 `npx claude-mem@latest install`。）
+（运行时安装由 `npx claude-mem install` / `npx claude-mem repair` 处理。Setup hook 只在 `claude --init` / `--maintenance` 时运行 `version-check.js`：在插件依赖缺失时进行安装，安装完成后写入 `.install-version` 标记；只有当依赖仍然缺失时，才会提请您运行 `npx claude-mem@latest install`。）
 
 <Note>
 自 Claude Code 2.1.0（ultrathink 更新）起，SessionStart Hook 不再显示用户可见的消息。上下文改为通过 `hookSpecificOutput.additionalContext` 静默注入。
@@ -292,7 +299,7 @@ sequenceDiagram
     Note over User,DB: Total time: <300ms (with health check)
 ```
 
-### 上下文 Hook（`context-hook.js`）
+### 上下文 Hook（`claude-mem hook claude-code context`）
 
 **用途**：把此前会话的上下文注入到 Claude 的初始上下文中。
 
@@ -320,7 +327,7 @@ sequenceDiagram
 }
 ```
 
-**实现位置**：`src/hooks/context-hook.ts`
+**实现位置**：`src/cli/handlers/context.ts`
 
 ---
 
@@ -328,7 +335,7 @@ sequenceDiagram
 
 **触发时机**：用户在会话中提交任意提问
 
-**Hook**：`new-hook.js`
+**Hook**：`claude-mem hook claude-code session-init`
 
 ### 时序图
 
@@ -414,7 +421,7 @@ Body: { project, userPrompt, promptNumber }
 { "continue": true, "suppressOutput": true }
 ```
 
-**实现位置**：`src/hooks/new-hook.ts`
+**实现位置**：`src/cli/handlers/session-init.ts`
 
 <Note>
 同一个 `session_id` 会贯穿一次对话中的所有 Hook。`createSDKSession` 调用是幂等的——续接提问会返回已存在的会话。
@@ -426,7 +433,7 @@ Body: { project, userPrompt, promptNumber }
 
 **触发时机**：Claude 使用任意工具之后（Read、Bash、Grep、Write 等）
 
-**Hook**：`save-hook.js`
+**Hook**：`claude-mem hook claude-code observation`
 
 ### 时序图
 
@@ -437,7 +444,7 @@ sequenceDiagram
     participant SaveHook as save-hook.js
     participant Worker as Worker Service
     participant Agent as SDK Agent
-    participant DB as SQLite + Chroma
+    participant DB as SQLite
 
     Claude->>IDE: Uses tool: Read("/src/auth.ts")
     IDE->>SaveHook: PostToolUse hook triggered<br/>{ session_id, tool_name, tool_input, tool_response }
@@ -463,7 +470,7 @@ sequenceDiagram
         Worker->>Agent: Queue observation for processing
         Agent->>Agent: Call Claude SDK to compress<br/>observation into structured format
         Agent->>DB: Save compressed observation<br/>to sdk_sessions table
-        Agent->>DB: Sync to Chroma vector DB
+        Agent->>DB: Index the saved record
     end
 
     Note over SaveHook,DB: Total sync time: ~2ms<br/>AI processing: 1-3s (async)
@@ -512,20 +519,23 @@ Timeout: 2000ms
 ```
 
 **worker 处理流程**：
+
 1. 查找或创建会话：`createSDKSession(claudeSessionId, '', '')`
 2. 读取提问计数器
 3. 隐私检查（若用户提问完全私密则跳过）
 4. 从 `tool_input` 和 `tool_response` 中剥离记忆标签
 5. 将观察记录加入 SDK 智能体的处理队列
 6. SDK 智能体调用 Claude，将观察记录压缩为结构化格式
-7. 将观察记录存入数据库，并同步至 Chroma
+7. 将观察记录存入 SQLite，并安排本地索引
+
+SQLite worker 在过滤 SDK 自身元数据时，会把 `session-memory` 当作目录名处理。像 `session-memory.ts` 这样的文件以及 `session-memory-tests` 下的路径，仍走正常的捕获路径。
 
 **输出**：
 ```json
 { "continue": true, "suppressOutput": true }
 ```
 
-**实现位置**：`src/hooks/save-hook.ts`
+**实现位置**：`src/cli/handlers/observation.ts`
 
 ---
 
@@ -533,7 +543,7 @@ Timeout: 2000ms
 
 **触发时机**：用户停止或暂停提问
 
-**Hook**：`summary-hook.js`
+**Hook**：`claude-mem hook claude-code summarize`
 
 ### 时序图
 
@@ -565,7 +575,7 @@ sequenceDiagram
     Agent->>Agent: Call Claude SDK with prompt:<br/>"Summarize: request, investigated, learned, completed, next_steps"
     Agent->>Agent: Parse XML response
     Agent->>DB: INSERT INTO session_summaries<br/>{ session_id, request, investigated, learned, completed, next_steps }
-    Agent->>DB: Sync to Chroma (for semantic search)
+    Agent->>DB: Index the saved record for search by meaning
 
     Note over SummaryHook,DB: Total sync time: ~2ms<br/>AI summarization: 2-5s (async)
 ```
@@ -616,7 +626,7 @@ summary Hook 不会调用 `POST /api/processing`，该路由也不是一个 spin
 { "continue": true, "suppressOutput": true }
 ```
 
-**实现位置**：`src/hooks/summary-hook.ts`
+**实现位置**：`src/cli/handlers/summarize.ts`
 
 ---
 
@@ -624,7 +634,7 @@ summary Hook 不会调用 `POST /api/processing`，该路由也不是一个 spin
 
 **触发时机**：Claude Code 会话关闭（exit、clear、logout 等）
 
-**Hook**：`cleanup-hook.js`
+**Hook**：`claude-mem hook claude-code session-end`
 
 ### 时序图
 
@@ -690,7 +700,7 @@ Timeout: 2000ms
 { "continue": true, "suppressOutput": true }
 ```
 
-**实现位置**：`src/hooks/cleanup-hook.ts`
+**实现位置**：`src/cli/handlers/session-end.ts`
 
 ---
 
@@ -895,6 +905,7 @@ async startSession(session: ActiveSession, worker?: any) {
 ### Hook 注册
 - [ ] 在平台配置中定义 Hook 入口
 - [ ] 5 种 Hook：SessionStart（2 个）、UserPromptSubmit、PostToolUse、Stop、SessionEnd
+- [ ] 宿主支持时，优先采用 exec 形式的 Hook 条目（`command` + `args`，不用 `shell`）
 - [ ] 传入 `session_id`、`cwd` 与上下文专属数据
 
 ### 数据库模式

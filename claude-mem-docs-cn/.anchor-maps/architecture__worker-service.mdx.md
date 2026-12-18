@@ -2,11 +2,12 @@
 
 # Worker Service | worker 服务 | worker-服务
 ## Overview | 概览 | 概览
+## Session Buffer Teardown | 会话缓冲区拆除 | 会话缓冲区拆除
 ## REST API Endpoints | REST API 端点 | rest-api-端点
 ### Viewer & Health Endpoints | 查看器与健康端点 | 查看器与健康端点
 ### Data Retrieval Endpoints | 数据检索端点 | 数据检索端点
 ### Settings Endpoints | 设置端点 | 设置端点
-### Queue Management Endpoints | 队列管理端点 | 队列管理端点
+### Processing Endpoints | 处理端点 | 处理端点
 ### Session Management Endpoints | 会话管理端点 | 会话管理端点
 ## Bun Process Management | Bun 进程管理 | bun-进程管理
 ### Overview | 概览 | 概览-1
@@ -38,8 +39,8 @@
 #### 13. Get Projects | 13. 获取项目列表 | 13-获取项目列表
 #### 14. Get Settings | 14. 获取设置 | 14-获取设置
 #### 15. Save Settings | 15. 保存设置 | 15-保存设置
-#### 16. Get Pending Queue Status | 16. 获取待处理队列状态 | 16-获取待处理队列状态
-#### 17. Trigger Manual Recovery | 17. 触发手动恢复 | 17-触发手动恢复
+#### 16. Get Processing Status | 16. 获取处理状态 | 16-获取处理状态
+#### 17. Trigger Processing | 17. 触发处理 | 17-触发处理
 #### 19. Initialize Session | 19. 初始化会话 | 19-初始化会话
 #### 20. Add Observation | 20. 添加观察记录 | 20-添加观察记录
 #### 21. Generate Summary | 21. 生成摘要 | 21-生成摘要

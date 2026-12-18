@@ -16,7 +16,7 @@ The 4 MCP Tools | 4 个 MCP 工具 | 4-个-mcp-工具
 `get_observations` - Fetch Full Details | `get_observations`——获取完整详情 | get_observations获取完整详情
 MCP Server Implementation | MCP 服务端实现 | mcp-服务端实现
 Worker HTTP API | worker HTTP API | worker-http-api
-The 3-Layer Workflow Pattern | 三层工作流模式 | 三层工作流模式
+Smart Search: The Default Three-Step Workflow | 智能检索：默认的三步工作流 | 智能检索默认的三步工作流
 Design Philosophy | 设计理念 | 设计理念
 Token Efficiency | Token 效率 | token-效率
 Architecture Evolution | 架构演进 | 架构演进
@@ -46,3 +46,4 @@ Next Steps | 延伸阅读 | 延伸阅读
 - /progressive-disclosure
 - /architecture/worker-service
 - /architecture/database
+- /configuration#search-by-meaning → /configuration#按语义搜索（正文「搜索配置」链接）

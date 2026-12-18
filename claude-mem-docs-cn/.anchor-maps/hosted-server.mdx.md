@@ -9,8 +9,13 @@ Paid-readiness: rate limiting, quotas, metering | 付费就绪：速率限制、
 Data deletion (forget) | 数据删除（遗忘） | 数据删除遗忘
 Event generation semantics | 事件生成语义 | 事件生成语义
 Generation concurrency | 生成并发 | 生成并发
+Claude provider through a gateway | 通过网关使用 Claude 提供商 | 通过网关使用-claude-提供商
+OpenAI-compatible provider | OpenAI 兼容提供商 | openai-兼容提供商
 Custom generation provider (advanced) | 自定义生成提供商（高级） | 自定义生成提供商高级
+Search by meaning | 按语义检索 | 按语义检索
 Endpoint reference | 端点参考 | 端点参考
+Keyword search | 关键词检索 | 关键词检索
+Upgrading the Postgres image (Docker Compose) | 升级 Postgres 镜像（Docker Compose） | 升级-postgres-镜像docker-compose
 What's solid vs. what's coming | 已稳固与进行中 | 已稳固与进行中
 
 ## 跨页锚点

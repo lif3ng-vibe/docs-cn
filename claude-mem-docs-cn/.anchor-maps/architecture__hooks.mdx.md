@@ -9,7 +9,7 @@ The 5 Lifecycle Stages | 5 个生命周期阶段 | 5-个生命周期阶段
 Hook Configuration | Hook 配置 | hook-配置
 Stage 1: SessionStart | 阶段 1：SessionStart | 阶段-1sessionstart
 Sequence Diagram | 时序图 | 时序图
-Context Hook (`context-hook.js`) | 上下文 Hook（`context-hook.js`） | 上下文-hookcontext-hookjs
+Context Hook (`claude-mem hook claude-code context`) | 上下文 Hook（`claude-mem hook claude-code context`） | 上下文-hookclaude-mem-hook-claude-code-context
 Stage 2: UserPromptSubmit | 阶段 2：UserPromptSubmit | 阶段-2userpromptsubmit
 Sequence Diagram（重复，阶段 2） | 时序图 | 时序图-1
 Stage 3: PostToolUse | 阶段 3：PostToolUse | 阶段-3posttooluse
@@ -39,4 +39,6 @@ Related Documentation | 相关文档 | 相关文档
 
 ## 跨页锚点
 
-无
+- /hooks-architecture#how-every-hook-is-launched（Hook 配置节末尾「启动器的行为……参见」）→ 中文 `#每个-hook-的启动方式`（已按 hooks-architecture.mdx.md 改写为 /hooks-architecture#每个-hook-的启动方式，链接文字译作「Hooks 架构」）
+
+（其余跨页链接均不含 `#锚点` 部分，路径原样保留：/architecture/worker-service、/architecture/database、/usage/private-tags、/troubleshooting，以及新增的 /file-read-gate——链接文字按站点先例译作「文件读取门控」）

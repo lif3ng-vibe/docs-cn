@@ -14,7 +14,7 @@ Component Details | 组件详情 | 组件详情
 1. Plugin Hooks | 1. 插件 Hook | 1-插件-hook
 2. Worker Service | 2. worker 服务 | 2-worker-服务
 3. Database Layer | 3. 数据库层 | 3-数据库层
-4. mem-search Skill (v5.4.0+) | 4. mem-search 技能（v5.4.0+） | 4-mem-search-技能v540
+4. Smart Search: mem-search Skill (Default) | 4. 智能检索：mem-search 技能（默认） | 4-智能检索mem-search-技能默认
 5. Viewer UI | 5. 查看器 UI | 5-查看器-ui
 
 ## 跨页锚点

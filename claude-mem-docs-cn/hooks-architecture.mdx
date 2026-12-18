@@ -74,31 +74,90 @@ Claude Code 的 hook 系统恰好提供了所需的能力：
 
 ## Hook 脚本
 
-Claude-Mem 在 5 个生命周期事件上使用生命周期 hook 脚本。`npx claude-mem install`（以及 `npx claude-mem repair`）负责搭建运行时；Setup Hook 运行 `version-check.js`，为插件市场安装补齐缺失的依赖并写入安装标记。SessionStart 在 startup、resume、clear 和 compact 时异步运行 worker-service start。同步的上下文 Hook 在 startup、clear 和 compact 时运行，并在需要时自行启动 worker。continue 与 resume 恢复既有会话，不打印也不注入新的时间线，以保留其 prompt cache。
+Claude-Mem 为 7 个生命周期事件（SessionStart、UserPromptSubmit、PreToolUse、PostToolUse、PostToolUseFailure、Stop、SessionEnd）注册 hook，外加一个 Setup Hook。`npx claude-mem install`（以及 `npx claude-mem repair`）负责搭建运行时；Setup Hook 运行 `version-check.js`，为依赖缺失的插件市场安装补齐依赖并写入安装标记。SessionStart 在 startup、resume、clear 和 compact 时异步运行 worker-service start。同步的上下文 Hook 在 startup、clear 和 compact 时运行，并在需要时自行启动 worker。continue 与 resume 恢复既有会话，不打印也不注入新的时间线，以保留其 prompt cache。第三个仅在 startup 时触发的 SessionStart 条目负责让 hook 启动器留在 PATH 上。
+
+### 每个 Hook 的启动方式
+
+每个运行时 Hook 都是一条简短的 **exec 形式**（exec-form）命令：`command` + `args`，没有 `shell` 键。Claude Code 在 PATH 上解析 `claude-mem` 并直接拉起它：没有 bash、没有 shell 字符串、也没有每次调用时的 shell 启动开销。在 Windows 上，这还意味着既不要求 Git Bash，也不会因 bash → node 链路弹出控制台窗口。
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "claude-mem", "args": ["start"], "timeout": 60, "async": true }
+        ]
+      },
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "claude-mem", "args": ["hook", "claude-code", "context"], "timeout": 60 }
+        ]
+      },
+      {
+        "matcher": "startup",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/ensure-launcher.cjs"], "timeout": 180 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "claude-mem", "args": ["hook", "claude-code", "observation"], "timeout": 120, "async": true }
+        ]
+      }
+    ]
+  }
+}
+```
+
+其余事件遵循相同的结构（PostToolUseFailure 对应 `observation`，另有 `session-init`、`file-context`、`summarize`、`session-end`）。完整文件见 `plugin/hooks/hooks.json`；它由 `scripts/build-hooks.js` 生成，构建过程会拒绝任何带 `shell` 键或 `command` 不是 `claude-mem` 的运行时条目。
+
+**`claude-mem` 启动器**：
+- 一个小型编译二进制（由 `plugin/scripts/claude-mem-launcher.cjs` 经 `bun build --compile` 生成），由 `npx claude-mem install` / `update` 放置在 macOS 与 Linux 的 `~/.local/bin/claude-mem`，或 Windows 的 `%LOCALAPPDATA%\claude-mem\bin\claude-mem.exe`，并加入 PATH（POSIX 上写进 shell rc 文件，Windows 上写入用户 Path）。
+- 它唯一的职责：找到已安装的插件根目录（先看 `CLAUDE_PLUGIN_ROOT`，再看最新的插件缓存版本，最后是市场副本），在 Bun 下以相同参数运行 `worker-service.cjs`，透传 hook 的 stdin，并在任何失败时以 0 退出，同时在 stderr 打出一行 `claude-mem: <reason>, continuing without memory`。它从不以 2 退出，因此绝不会阻塞 prompt 或工具。
+- 它是**版本稳定的**（version-stable）：自身不含任何 claude-mem 逻辑，因此更新之后仍能与 PATH 上已有的二进制协同工作，无论更新来自 claude-mem 自己的[自动更新](/auto-update)、`npx claude-mem update` 还是市场更新。`claude-mem --version` 会打印它的协议号。
+- 它不是 npm 包里的 `claude-mem` CLI。若全局安装的 npm `claude-mem` 在 PATH 上排在它前面，就会遮蔽它；`npx claude-mem doctor` 会报告这种情况。
+
+**针对纯市场安装的自愈**：市场安装或市场更新不会运行任何安装器代码，而 Claude Code 只把插件的 `bin/` 加到 Bash 工具的 PATH 上，不会加到 hook 的 PATH 上。仅在 startup 触发的 SessionStart 条目——`node ${CLAUDE_PLUGIN_ROOT}/scripts/ensure-launcher.cjs`——会在启动器缺失或比插件所需更旧时编译并放置它。它是同步的，且总以 0 退出。启动器已是最新时它什么都不打印；当记忆 hook 无法工作时，它向 stdout 打出一行 `{"systemMessage": "..."}`，Claude Code 会将其展示给用户（见下文）。它与其他 SessionStart hook 并行运行，因此如果启动器缺失，该首个会话中的其他 hook 会以 `Executable not found in $PATH: "claude-mem"` 失败，这个会话也可能错过记忆上下文。
+
+**启动器缺失时**：Claude Code 在每次 hook 调用时都会把缺失的 hook 可执行文件报告为非阻塞错误（`Executable not found in $PATH: "claude-mem"`），会话在没有记忆的情况下继续。当启动器无法被激活时，会话启动时会显示：
+
+```
+claude-mem: memory hooks are not active: <reason>. Fix: run `npx claude-mem install`, then restart Claude Code.
+```
+
+参见[hooks 中找不到 claude-mem 命令](/troubleshooting#hooks-中找不到-claude-mem-命令)。
 
 ### Setup Hook：版本检查
 
 **目的**：确保已加载的插件能启动它的 worker：补装插件市场遗漏的运行时依赖，并写入 `.install-version` 标记。
 
-**注意**：`npx claude-mem install` 与 `npx claude-mem repair` 会预先装好 Bun、uv 以及插件依赖。插件市场（包括 `claude plugin update`）只负责解出文件，因此 Setup Hook 需要自行补齐缺失的依赖树。
+**注意**：`npx claude-mem install` 与 `npx claude-mem repair` 会预先装好 Bun 与插件依赖。插件市场（包括 `claude plugin update`）只负责解出文件。
 
-**时机**：Claude Code 的 Setup 阶段，每次会话开始前。
+**时机**：仅当 Claude Code 以 `claude --init`、`claude --init-only` 或 `claude -p --maintenance` 启动时。插件安装、插件更新或普通会话启动都**不会**触发 Setup，因此对市场安装而言它是一条手动修复路径，而非自动路径。
 
 **它做的事**：
 1. 检查插件 `package.json` 中声明的每个依赖（外加 worker 加载的 `zod` 子路径）是否确实存在于其 `node_modules` 中，而不只是检查目录是否存在。
 2. 若有缺失，在插件根目录运行 `bun install --production`（最长 120 秒），然后再次检查。不完整的依赖树会被保留，绝不删除。
-3. 若依赖仍缺失，则打印 `claude-mem: plugin dependencies missing (…) - run: npx claude-mem@latest install`，指明缺失的模块（输出到 stderr；Codex 会将其作为 SessionStart 上下文接收）。
+3. 若依赖仍缺失，则打印 `claude-mem: plugin dependencies missing (…) - run: npx claude-mem@latest install`，指明缺失的模块（输出到 stderr；Codex 会将其作为 SessionStart 上下文接收）。若另一个会话已在修复这些依赖，它会改为说明这一情况。
 4. 若依赖闭包完整而 `.install-version` 缺失、不可读或来自其他版本，则自行写入该标记（`{version, installedAt, bun}`），而不是把一个完好的安装送去给安装器。
 5. 总是以 0 退出——绝不阻塞会话。
 
-**配置**（已简化；随包发布的命令会先解析插件根目录）：
+**配置**（已简化；随包发布的条目是唯一仍使用 `"shell": "bash"` 的 hook，它会先解析插件根目录与 Node）：
 ```json
 {
   "hooks": {
     "Setup": [{
+      "matcher": "*",
       "hooks": [{
         "type": "command",
-        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/version-check.js",
+        "shell": "bash",
+        "command": "node \"$_P/scripts/version-check.js\"",
         "timeout": 300
       }]
     }]
@@ -108,11 +167,11 @@ Claude-Mem 在 5 个生命周期事件上使用生命周期 hook 脚本。`npx c
 
 **关键特性**：
 - ✅ 安装完整时很快：只做声明依赖检查，不安装
-- ✅ 自愈市场安装：补装缺失依赖并写入标记，因此完好的安装不会看到"请运行安装器"的提示
+- ✅ 在 `--init` / `--maintenance` 时修复市场安装：补装缺失依赖并写入标记
 - ✅ 当安装无法完成时，指明缺失的模块
 - ✅ 总是以 0 退出——绝不阻塞会话
 
-**源码**：`plugin/scripts/version-check.js`。`npx claude-mem install` / `npx claude-mem repair` 提前完成同样的工作——全局安装 Bun + uv、在插件缓存中运行 `bun install`、写入 `.install-version` 标记——并配有可见的 clack 进度条。
+**源码**：`plugin/scripts/version-check.js`。`npx claude-mem install` / `npx claude-mem repair` 提前完成同样的工作——按需安装 Bun、在插件缓存中运行 `bun install`、写入 `.install-version` 标记——并配有可见的 clack 进度条。
 
 ---
 
@@ -134,24 +193,32 @@ Claude-Mem 在 5 个生命周期事件上使用生命周期 hook 脚本。`npx c
 - ✅ 300 秒超时（必要时允许 npm install）
 - ✅ 渐进式披露格式（索引，而非完整细节）
 - ✅ 通过 `CLAUDE_MEM_CONTEXT_OBSERVATIONS` 配置观察记录条数
+- ✅ 这个区块就是记忆时间线。它以一行 `Access Claude-Mem Rules + Tools: ~/.claude-mem/RULES-AND-TOOLS.md` 开头，随后是（如有的）服务中断告警与开放的工作状态清单，再往后是时间线。最新的时间线条目收尾，没有页脚，以便后续更新可以在其后追加行。
+- ✅ 如何阅读时间线（格式、图例、模式、如何获取详情）以及如何使用 claude-mem 的工具（工作状态、记忆检索、笔记）都写在 `~/.claude-mem/RULES-AND-TOOLS.md` 中，每当区块渲染且文本有变化时就会重写。这份工具指引同时也是 MCP 服务器的 instructions 内容。
+- ✅ 终端横幅以试用提示行和同一行 Rules + Tools 开头，然后是时间线。收尾行前有一个空行，给出查看器链接以及可见的观察记录与会话摘要条数（`View Observations Live @ http://localhost:37777 · 50 lines`）。每条只计一次，无论其文本占多少行。
+- ✅ 在 Claude Code 2.1.326 及以上版本的终端会话里，claude-mem 的 hooks 模块会把横幅画成 transcript 中的一张带边框卡片，hook 消息则只含收尾行。镜像到 Claude 应用（Remote Control）的终端会话在那里只显示这一行：Claude Code 发给应用的每行 hook 消息都会带上 hook 的名字，且不会发送卡片。更旧的 Claude Code、Desktop 应用、VS Code 与 `claude -p` 则仍以整段横幅作为 hook 消息。
+- ✅ 卡片插在所有插件的 SessionStart 行之后，因此不会遮住其中任何一行。Claude Code 的终端有两种布局：全屏与主屏。在全屏布局下，压缩（compaction）会得到一张卡片。在主屏上，压缩仍像从前那样把整段横幅作为 hook 消息发送：那块屏幕无法在已打印的行之上再打印一行，而且压缩之后不会再有可供卡片等待的后续行。`/clear` 之后主屏会显示卡片而没有 SessionStart 行；无论有无卡片，Claude Code 在 `/clear` 之后都不会在那里打印 SessionStart 行。
+- ✅ 卡片只画一次，画在会话启动的位置。resume 的会话只显示收尾行、没有卡片：卡片只能添加到对话末尾、位于已有全部内容之下。卡片从一次绘制中获知布局，因此在 resume 的会话里，在卡片画出来之前，两种布局下的压缩都会发送整段横幅。当 Claude Code 在运行中的会话里重新加载插件时，卡片会保持空白，直到下一次 `/clear`，或全屏布局下的下一次压缩。
+- ✅ hook 通过 Claude Code 插件数据目录（`CLAUDE_PLUGIN_DATA`）下 `session-start-card/` 中的一个文件把横幅交给卡片，每次会话启动一个文件。在 macOS 与 Linux 上只有当前用户可读。超过一小时的文件会在 hook 下次写入时被删除。
+- ✅ 在有托管设置（managed settings）的机器上、Team 与 Enterprise 组织中，以及任何开启了 HIPAA 模式的地方，Claude Code 会把它的安全默认项（`cc-plugin-sec-default`）排在最前，其中也包括没有本地托管设置文件的机器。此时插件会让 SessionStart 事件绕过 claude-mem 的 hooks 模块，Claude Code 会打印 `claude-mem: its classic.SessionStart hook was skipped`，对 `session.append` 也会打印同样的一行。这两行都来自 Claude Code 且无害：捕获与检索照常工作。这两行仍然存在，因为在其他所有场景中，绘制卡片与执行 auto-clear 的正是同一批处理函数。在那类账户上卡片会以另一种方式绘制。Claude Code 启动时，hooks 模块会在 `session-start-card/` 中留一个空的请求文件，然后每 200 毫秒查找一次横幅，最长 8 秒。hook 只有在该请求存在期间才会为卡片写入横幅，并且只发送收尾行。请求可能在 hook 运行期间才被写入。因此，找不到本会话请求的 hook 会每 10 毫秒列一次目录，最长 0.5 秒，直到请求出现；它只会在目录中存在早前会话请求的情况下等待。横幅一到位卡片就会放置：在其他账户上它所等待的那一行，在这类账户上不会到达 hooks 模块。要消除这两行提示，可用 `CLAUDE_MEM_HOOKS_MODULE_DISABLED` 关闭 hooks 模块（[配置](/configuration)），但这同时也会放弃卡片与 auto-clear。
+- ✅ 在这类账户上，只有 Claude Code 的启动会得到卡片。`/clear` 与压缩仍像从前那样把整段横幅作为 hook 消息发送，因为没有任何东西把这些事件告知 hooks 模块。hook 耗时超过 8 秒的启动、请求在 hook 的 0.5 秒等待之后才出现的启动，以及 hooks 模块未加载的会话也一样：没有请求，hook 就绝不会缩短自己的消息。目录中没有早前会话请求的启动——例如安装 claude-mem 后的首次启动——不会等待，因此也可能显示整段横幅。
+
+**Codex 压缩**：Codex 的压缩会替换该线程的历史记录，时间线也包括在内。根线程通过 `SessionStart`（source 为 `compact`）重新拿回时间线。Codex 从不向子代理线程发送 `SessionStart`，而 `PostCompact` 的输出无法携带上下文，因此 `PostCompact` hook 会标记该线程（`~/.claude-mem/state/codex-compaction-pending/`），再由该线程的下一次 `PostToolUse` 把时间线作为 `additionalContext` 返回，且只返回一次。`SessionStart` 已经重新注入过时间线的线程不会再次获得。
+
+**Codex 子代理**：Codex 用 `SubagentStart`（而非 `SessionStart`）来启动它派生的子代理，因此由 `SubagentStart` hook 向子代理提供时间线。fork 出来的子代理从父会话的副本（含时间线）起步，因此 hook 会跳过它：它从子代理 rollout（`transcript_path`）的第一行读取 `forked_from_id`。rollout 无法读取的子代理仍会获得时间线。
+
+**信任 Codex hook**：Codex 只有在你信任之后才会运行 hook。安装器把 claude-mem 的 hook 注册进你自己的 `~/.codex/hooks.json`，而不是插件内部，因为 Codex 会重新检查插件的整个目录，并且会在每次 claude-mem 更新后把插件自带的 hook 关掉。`hooks.json` 中的 hook 以其自身定义（事件、matcher、command、timeout）及其在文件中的位置获得信任，而它的 command 就是 `claude-mem` 启动器，启动器会自行找到最新的安装，因此一次批准可以跨更新持续有效。只有当某个 hook 的定义发生变化、claude-mem 新增了 hook，或排在它前面的其他工具的 hook 被移除时，Codex 才会重新询问。在交互式 Codex 中用 `/hooks` 信任这些 hook：`codex exec` 无法询问。在 Codex 中关闭 claude-mem 插件仍会停止捕获：每个 hook 都会检查 Codex `config.toml` 中插件的 `enabled` 设置，为 `false` 时什么都不做。当 `hooks.json` 中缺少这些 hook，或它们运行的启动器缺失时，`npx claude-mem doctor` 会显示一行 `Codex hooks`。从未在选择 Codex 的情况下重跑过安装器的安装会保留带有插件自带 hook 的旧插件副本：更旧的安装器不保存 agent 选择，因此 `claude-mem update` 只刷新 Claude Code。运行一次 `npx claude-mem install` 并选择 Codex，即可把它的 hook 移入 `hooks.json`。
 
 **输出格式**：
 ```markdown
-# [claude-mem] recent context
-
-**Legend:** 🎯 session-request | 🔴 gotcha | 🟡 problem-solution ...
+Access Claude-Mem Rules + Tools: ~/.claude-mem/RULES-AND-TOOLS.md
 
 ### Oct 26, 2025
-
-**General**
-| ID | Time | T | Title | Tokens |
-|----|------|---|-------|--------|
-| #2586 | 12:58 AM | 🔵 | Context hook file empty | ~51 |
-
-*Use MCP search tools to access full details*
+2586 12:58a ○ Context hook file empty
+2587 " ✓ Context hook reads the summary table
 ```
 
-**源码**：`src/hooks/context-hook.ts` → `plugin/scripts/context-hook.js`
+**源码**：`src/cli/handlers/context.ts`，以 `claude-mem hook claude-code context` 运行
 
 ---
 
@@ -175,7 +242,9 @@ Claude-Mem 在 5 个生命周期事件上使用生命周期 hook 脚本。`npx c
     "UserPromptSubmit": [{
       "hooks": [{
         "type": "command",
-        "command": "${CLAUDE_PLUGIN_ROOT}/scripts/new-hook.js"
+        "command": "claude-mem",
+        "args": ["hook", "claude-code", "session-init"],
+        "timeout": 15
       }]
     }]
   }
@@ -198,7 +267,7 @@ INSERT INTO user_prompts (session_id, prompt, prompt_number, ...)
 VALUES (?, ?, ?, ...)
 ```
 
-**源码**：`src/hooks/new-hook.ts` → `plugin/scripts/new-hook.js`
+**源码**：`src/cli/handlers/session-init.ts`，以 `claude-mem hook claude-code session-init` 运行
 
 ---
 
@@ -222,7 +291,10 @@ VALUES (?, ?, ?, ...)
       "matcher": "*",
       "hooks": [{
         "type": "command",
-        "command": "${CLAUDE_PLUGIN_ROOT}/scripts/save-hook.js"
+        "command": "claude-mem",
+        "args": ["hook", "claude-code", "observation"],
+        "timeout": 120,
+        "async": true
       }]
     }]
   }
@@ -259,7 +331,7 @@ VALUES (?, ?, ?, ?, ...)
 }
 ```
 
-**源码**：`src/hooks/save-hook.ts` → `plugin/scripts/save-hook.js`
+**源码**：`src/cli/handlers/observation.ts`，以 `claude-mem hook claude-code observation` 运行
 
 ---
 
@@ -274,6 +346,7 @@ VALUES (?, ?, ?, ?, ...)
 2. 发送给 Claude Agent SDK 进行摘要
 3. 处理响应并提取结构化摘要
 4. 存入 session_summaries 表
+5. 把本轮的交付物（deliverables）——一份演示文稿、一份报告、智能体为你做出的某个页面——复制到 `~/.claude-mem/deliverables/<project>/` 并登记，这样 [My Work](/usage/my-work#交付物) 就能在对应请求的卡片上链接它们
 
 **配置**：
 ```json
@@ -282,7 +355,10 @@ VALUES (?, ?, ?, ?, ...)
     "Stop": [{
       "hooks": [{
         "type": "command",
-        "command": "${CLAUDE_PLUGIN_ROOT}/scripts/summary-hook.js"
+        "command": "claude-mem",
+        "args": ["hook", "claude-code", "summarize"],
+        "timeout": 120,
+        "async": true
       }]
     }]
   }
@@ -294,6 +370,7 @@ VALUES (?, ?, ?, ?, ...)
 - ✅ 每个会话可产出多份摘要（v4.2.0+）
 - ✅ 摘要是检查点，不是终点
 - ✅ 使用 Claude Agent SDK 完成 AI 压缩
+- ✅ 交付物由 hook 本身复制，来源是 transcript 的最后一轮（其中 Write/Edit 调用在源码树之外生成的文件，以及 `work_state_write` 附带的文件），赶在它们所在的 worktree 或临时目录被删除之前完成；worker 只负责登记这些副本。`CLAUDE_MEM_DELIVERABLES_ENABLED=false` 可将其关闭。
 
 **摘要结构**：
 ```xml
@@ -314,7 +391,7 @@ VALUES (?, ?, ?, ?, ...)
 </summary>
 ```
 
-**源码**：`src/hooks/summary-hook.ts` → `plugin/scripts/summary-hook.js`
+**源码**：`src/cli/handlers/summarize.ts`，以 `claude-mem hook claude-code summarize` 运行
 
 ---
 
@@ -336,7 +413,9 @@ VALUES (?, ?, ?, ?, ...)
     "SessionEnd": [{
       "hooks": [{
         "type": "command",
-        "command": "${CLAUDE_PLUGIN_ROOT}/scripts/cleanup-hook.js"
+        "command": "claude-mem",
+        "args": ["hook", "claude-code", "session-end"],
+        "async": true
       }]
     }]
   }
@@ -374,9 +453,10 @@ Worker sees completion → Finishes processing → Exits naturally
 - 摘要顺利完成
 - 状态切换干净利落
 
-**源码**：`src/hooks/cleanup-hook.ts` → `plugin/scripts/cleanup-hook.js`
+**源码**：`src/cli/handlers/session-end.ts`，以 `claude-mem hook claude-code session-end` 运行
 
 ---
+
 ## Hook 执行流程
 
 ### 会话生命周期
@@ -424,9 +504,10 @@ sequenceDiagram
 
 | 事件 | 时机 | 是否阻塞 | 超时 | 输出处理 |
 |-------|--------|----------|---------|-----------------|
-| **Setup（version-check）** | 会话开始前 | 否 | 300s | 安装缺失的插件依赖；仅当依赖仍缺失时才在 stderr 给出提示（总是以 0 退出） |
+| **Setup（version-check）** | 仅 `claude --init` / `--maintenance` | 否 | 300s | 安装缺失的插件依赖；仅当依赖仍缺失时才在 stderr 给出提示（总是以 0 退出） |
 | **SessionStart（worker-start）** | 会话启动（异步） | 否 | 60s | 仅 stderr（日志） |
 | **SessionStart（context）** | 会话开始前 | 否 | 60s | JSON → additionalContext（静默） |
+| **SessionStart（ensure-launcher）** | 仅 startup（同步） | 否 | 180s | 成功时无输出；hook 未激活时输出一行 `systemMessage` JSON（展示给用户）；stderr（仅调试日志） |
 | **UserPromptSubmit** | 处理之前 | 否 | 15s（内部预算 10s；Windows 上为 7s） | stdout → 上下文 |
 | **PostToolUse** | 工具完成后 | 否 | 120s | 仅记录到 transcript |
 | **PostToolUseFailure** | 工具失败后 | 否 | 120s | 仅记录到 transcript |
@@ -569,6 +650,8 @@ try {
 ```
 
 **失败模式：**
+- 启动器找不到插件或 Bun → stderr 打一行，以 0 退出，会话在没有记忆的情况下继续
+- `claude-mem` 不在 PATH 上 → Claude Code 显示非阻塞 hook 错误并继续
 - 数据库被锁 → 跳过这条观察记录，记录错误
 - worker 崩溃 → 由 Bun 自动重启
 - 网络问题 → 指数退避重试
@@ -585,6 +668,7 @@ try {
 ```
 
 ---
+
 ## Hook 调试
 
 ### 调试模式
@@ -602,7 +686,7 @@ claude --debug
 [DEBUG] Found 1 hook matchers in settings
 [DEBUG] Matched 1 hooks for query "Write"
 [DEBUG] Found 1 hook commands to execute
-[DEBUG] Executing hook command: ${CLAUDE_PLUGIN_ROOT}/scripts/save-hook.js with timeout 60000ms
+[DEBUG] Executing hook command: claude-mem hook claude-code observation with timeout 120000ms
 [DEBUG] Hook command completed with status 0: {"continue":true,"suppressOutput":true}
 ```
 
@@ -615,8 +699,8 @@ claude --debug
     **排查**：
     1. 查看 `/hooks` 菜单——Hook 是否已注册？
     2. 核对 matcher 模式（大小写敏感！）
-    3. 手动测试命令：`echo '{}' | node save-hook.js`
-    4. 检查文件权限（是否可执行？）
+    3. 确认启动器在 PATH 上：`command -v claude-mem && claude-mem --version`（会打印一个协议号），或运行 `npx claude-mem doctor`
+    4. 在 `claude --debug` 输出中查找 `Executable not found in $PATH: "claude-mem"`；参见[故障排查](/troubleshooting#hooks-中找不到-claude-mem-命令)
   </Accordion>
 
   <Accordion title="Hook 超时">
@@ -659,7 +743,7 @@ echo '{
   "cwd": "/Users/alex/projects/my-app",
   "hook_event_name": "SessionStart",
   "source": "startup"
-}' | node plugin/scripts/context-hook.js
+}' | claude-mem hook claude-code context
 
 # 测试保存 hook
 echo '{
@@ -667,7 +751,7 @@ echo '{
   "tool_name": "Edit",
   "tool_input": {"file_path": "test.ts"},
   "tool_output": {"success": true}
-}' | node plugin/scripts/save-hook.js
+}' | claude-mem hook claude-code observation
 
 # 用真实的 Claude Code 测试
 claude --debug
@@ -694,10 +778,12 @@ claude --debug
 | PostToolUse | 8ms | 15ms | 30ms |
 | SessionEnd | 5ms | 10ms | 20ms |
 
+**启动器开销**：编译好的 `claude-mem` 启动器约 10ms 即可启动，且运行时 hook 不派生任何 shell。
+
 **Setup Hook 何时快、何时不快：**
 - 依赖树完整时，它只检查声明的模块能否解析，并在 `.install-version` 标记缺失或属于其他版本时重写该标记——不安装。
-- 只有依赖树不完整——插件市场安装或 `claude plugin update` 从未装过依赖——才会运行 `bun install`（最长 120 秒，在 Setup Hook 的 300s 超时之内）。Setup 在每次 Claude Code 启动时只运行一次，因此永远不会落在逐 prompt 的路径上。
-- `npx claude-mem install` / `npx claude-mem repair` 提前完成重活（Bun + uv、在插件缓存内运行 `bun install`），并配有可见的 clack 进度条，因此经此方式安装的用户在会话启动时无需付出这笔开销。
+- 只有依赖树不完整——插件市场安装或 `claude plugin update` 从未装过依赖——才会运行 `bun install`（最长 120 秒，在 Setup Hook 的 300s 超时之内）。Setup 只在 `claude --init` / `--maintenance` 时触发，因此永远不会落在普通会话或逐 prompt 的路径上。
+- `npx claude-mem install` / `npx claude-mem repair` 提前完成重活（Bun、在插件缓存内运行 `bun install`），并配有可见的 clack 进度条，因此经此方式安装的用户在会话启动时无需付出这笔开销。
 
 ### 数据库性能
 
@@ -764,7 +850,7 @@ LIMIT 20
 
 **隐私保证：**
 - 所有数据存储在本地 `~/.claude-mem/claude-mem.db`
-- 不上传云端（仅在 AI 压缩时调用 API）。本地安装只在注册时联系一次 cmem.ai 以创建登录链接，附带一份纯数字的使用摘要（观察记录条数与 token 总量，不含 prompt、路径或项目名）；除此之外不会有任何数据发送到 cmem.ai。
+- 不上传云端（仅在 AI 压缩时调用 API）。本地安装只向 cmem.ai 发送两类数据：交互式终端安装询问时你选择分享的邮箱与可选备注（附 claude-mem 版本与操作系统），以及 setup 创建登录链接时的一份纯数字使用摘要（观察记录条数与 token 总量，不含 prompt、路径或项目名）；除非你在浏览器 setup 中选择上传 prompt，否则不会有任何其他数据发送到 cmem.ai。
 - SQLite 文件权限：仅用户本人可读写
 - 产品遥测默认可关闭，且绝不包含 prompt、代码或路径——参见[遥测](/telemetry)
 

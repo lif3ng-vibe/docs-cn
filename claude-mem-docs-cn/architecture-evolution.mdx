@@ -290,7 +290,7 @@ search_observations({
 - schema 简单（additionalProperties: true）
 - 工作流模式清晰
 - 代码量：mcp-server.ts 约 312 行（减少 88%）
-- token 节省约 10 倍
+- 索引行约 50-100 token，约为 500-1,000 token 完整记录的十分之一（是体积比例，不是实测节省值）
 ```
 
 ### 迁移：移除基于 skill 的搜索
@@ -363,9 +363,10 @@ search_observations({
 
 三层工作流：
 → search（20 条结果）：约 1,000–2,000 token
-→ 浏览索引，锁定 3 条相关 ID
+→ 围绕相关 ID 看 timeline：约 300–600 token
+→ 浏览上下文，选定 3 条相关 ID
 → get_observations（3 条 ID）：约 1,500–3,000 token
-→ 总计：2,500–5,000 token（节省 50–75%）
+→ 总计：约 2,800–5,600 token
 ```
 
 **代码精简：**

@@ -185,7 +185,7 @@ CREATE TABLE tool_uses (
 );
 ```
 
-**为什么需要这张表**：`pending_messages` 只是生成用的*队列*——行会被认领、做摘要、随后删除，因此一旦观察记录生成，原始工具载荷便无从找回。`tool_uses` 是能在队列之外长期留存的旁路索引，`get_tool_uses` MCP 工具（渐进式披露（progressive disclosure）第 4 层）读取的正是这张表。
+**为什么需要这张表**：原先的 `pending_messages` 生成队列只把行保留到被认领、做摘要、随后删除为止，因此一旦观察记录生成，原始工具载荷便无从找回。`tool_uses` 是能在队列之外长期留存的旁路索引，`get_tool_uses` MCP 工具（渐进式披露（progressive disclosure）第 4 层）读取的正是这张表。
 
 **不是转录存储（transcript store）**：磁盘上的 JSONL 转录文件与转录监视器仍是会话历史的主干。这张表只是按引用索引工具调用正文，仅此而已。
 
@@ -319,7 +319,7 @@ FTS5 全文检索，提供 8 个专用检索方法。
 
 ## 迁移
 
-数据库 schema 由 `src/services/sqlite/migrations.ts` 中的迁移机制管理。
+本地 SQLite 迁移链在 `src/services/sqlite/SessionStore.ts` 中运行。
 
 **迁移历史**：
 - Migration 001：初始 schema（sessions、memories、overviews、diagnostics、transcript_events）
@@ -330,6 +330,8 @@ FTS5 全文检索，提供 8 个专用检索方法。
 - Migration 006：FTS5 虚拟表与触发器
 - Migration 007–010：多项改进与 user prompts 表
 - Migration 051：tool_uses——持久化的原始工具 I/O 索引
+- Migration 078：从历史聊天导入回执中恢复原始项目目的地。其 `json_extract` 调用与 Bun 在 macOS Monterey 上所用的系统 SQLite 3.37 库兼容。
+- Migration 079：移除遗留的 `observations.type` 约束，并在重建时延续 `AUTOINCREMENT` 计数，确保后续保存不会复用已删除观察记录的 ID。
 
 ## 性能考量
 

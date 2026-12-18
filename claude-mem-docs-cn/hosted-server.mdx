@@ -67,13 +67,15 @@ claude mcp add --transport http claude-mem <server-base>/v1/mcp \
   --header "Authorization: Bearer cm_..."
 ```
 
-对外暴露三个工具，各自对应一条现有 REST 路径：
+Smart search（智能检索）是默认的三步工作流：先浏览索引，再查看时间线上下文，最后只获取选定的记录。没有 auto 或 guided 模式。每个工具都使用经过认证的团队和所请求的项目：
 
 | 工具      | 参数                               | 返回 |
 |-----------|------------------------------------|---------|
-| `search`  | `{ projectId, query, limit? }`     | 匹配的观察记录（全文检索）。 |
-| `context` | `{ projectId, query, limit? }`     | 观察记录**外加**一段拼接好的 `context` 字符串，可直接用于提示注入。 |
-| `recent`  | `{ projectId, limit? }`            | 某项目最新的观察记录。 |
+| `search` | `{ projectId, query, limit? }` | 来自全文检索、带 ID 的紧凑索引。 |
+| `timeline` | `{ projectId, anchorId, depthBefore?, depthAfter? }` | 围绕选定 ID 的按时间顺序排列的上下文。 |
+| `get_observations` | `{ projectId, ids }` | 只返回选定 ID 的实用细节，并标注已被缩短的内容。 |
+| `context` | `{ projectId, query, limit? }` | 旧版的聚焦上下文查询；建议优先使用 Smart 工作流。 |
+| `recent` | `{ projectId, limit? }` | 某项目最新观察记录的紧凑索引。 |
 
 <Note>
 传输方式是**无状态**的——每个请求对应一个 MCP 服务加一层传输——因此在负载均衡器后面也不需要会话亲和。写类工具被有意省略：一条粘贴过来的召回链接永远不能写入或删除。每次读取都会作为 `observation.read` 事件写入 `audit_log`，与 `POST /v1/search` 相同。
@@ -83,7 +85,7 @@ claude mcp add --transport http claude-mem <server-base>/v1/mcp \
 
 两条路由把「我有一台服务器」变成「Claude Code 正在召回我的云端记忆」：
 
-- **`POST /v1/keys`**（要求 `memories:write`）为调用方的团队签发一把**只读** API 密钥，并返回一条可直接粘贴的连接命令。原始密钥只出现**一次**。请求体：`{ "expiresInDays"?: number }`。签发要求写范围，这样一把只读密钥就无法把自己升级出更多密钥。
+- **`POST /v1/keys`**（要求 `memories:read` 与 `memories:write`）为调用方的团队签发一把**只读** API 密钥，并返回一条可直接粘贴的连接命令。原始密钥只出现**一次**。请求体：`{ "expiresInDays"?: number }`。签发者本身必须已具备读取权限才能把权限下放出去，而写范围则防止只读密钥再签发更多密钥。
 
   ```json
   {
@@ -96,15 +98,15 @@ claude mcp add --transport http claude-mem <server-base>/v1/mcp \
   }
   ```
 
-- **`GET /v1/connect`**（要求 `memories:read`）返回同一条命令，但密钥是 `<YOUR_API_KEY>` 占位符——GET 永远不签发。`mcpUrl` 由 `CLAUDE_MEM_PUBLIC_URL` 构建（在代理或负载均衡器后面时推荐设置）；若未设置，则退回使用请求的 host。
+- **`GET /v1/connect`**（要求 `memories:read`）返回同一条命令，但密钥是 `<YOUR_API_KEY>` 占位符——GET 永远不签发。`mcpUrl` 由 `CLAUDE_MEM_PUBLIC_URL` 构建（在代理或负载均衡器后面时推荐设置）；若未设置，则退回使用请求的 host。如果 `CLAUDE_MEM_PUBLIC_URL` 未设置、且请求的 `Host` 不是合法的 host[:port]，两条路由都会返回 `400 InvalidHost`（此时 `POST /v1/keys` 也不会签发任何密钥）；请设置 `CLAUDE_MEM_PUBLIC_URL`。
 
 <Warning>
-**首密钥引导（bootstrap）是最糙的一处。** 签发一个团队的*第一把*密钥仍需要一条受登录会话保护的路由（即网页仪表盘），因为 `POST /v1/keys` 本身就要求一把带写范围的密钥。better-auth 的 `apiKey()` 插件虽然存在，但它写入的存储与这些路由所认证的 Postgres `api_keys` 表不同——把 better-auth 的组织映射到团队是剩下的最后一块拼图，也是开发者体验工作上最大的一块待办。
+**首密钥引导（bootstrap）是最糙的一处。** 签发一个团队的*第一把*密钥仍需要一条受登录会话保护的路由（即网页仪表盘），因为 `POST /v1/keys` 本身就要求一把带读/写范围的密钥。better-auth 的 `apiKey()` 插件虽然存在，但它写入的存储与这些路由所认证的 Postgres `api_keys` 表不同——把 better-auth 的组织映射到团队是剩下的最后一块拼图，也是开发者体验工作上最大的一块待办。
 </Warning>
 
 ## 付费就绪：速率限制、配额与计量
 
-这些护栏在认证**之后**运行，并且**通过环境变量选择开启**。不设置（默认）就意味着没有速率限制、没有配额、没有计量——行为与不带这些护栏的服务完全一致。每个护栏都**失败即放行（fails open）**：后端存储出错永远不会阻挡合法请求。
+这些护栏在认证**之后**运行，并且**通过环境变量选择开启**。不设置（默认）就意味着没有速率限制、没有配额、没有计量——行为与不带这些护栏的服务完全一致。速率限制与配额采取**失败即关闭（fail closed）**策略：如果 Postgres 无法响应这次检查，请求会收到 `503`（`rate_limit_unavailable` 或 `quota_unavailable`），而不是在无计量状态下继续执行，因为这些路由可能会启动付费生成。计量则是 fire-and-forget，从不阻塞请求。
 
 | 环境变量 | 作用 | 触发上限时的响应 |
 |---------|--------|------------------------|
@@ -154,13 +156,58 @@ token 与观察记录的计量由生成 worker 写入同一张 `usage_events` �
 
 默认情况下，生成 worker 在其两条通道里各同时只处理一个任务：`event`（逐事件观察记录）和 `summary`（会话摘要）。如果事件到达的速度超过逐个处理的速度，任务最终仍会完成，但积压会不断增长，观察记录会比它们描述的工作晚数小时落地。在生成 worker 上设置 `CLAUDE_MEM_SERVER_GENERATION_CONCURRENCY=N`，即可在**每条通道**内最多并行运行 N 个任务。两条通道都使用该值，因此单个 worker 进程最多可以有 2N 个提供商调用在途。请参照你的提供商的速率限制来取 N。超过 64 的取值会被钳制为 64，无效取值在给出警告后被忽略。
 
+如果某个 worker 停止推进，过期的处理锁可以被回收、交给另一次尝试。每次尝试只有在仍持有 Postgres 处理锁期间，才能写入观察记录或报告失败。已被回收的尝试返回的响应会被丢弃，因此它无法让接替它的尝试完成或失败。这一所有权检查同样适用于会话摘要，并且在提供商调用期间不会持有数据库锁。恢复可能仍需要再一次付费的提供商调用；它并不保证对提供商的调用恰好执行一次（exactly-once）。
+
+### 通过网关使用 Claude 提供商
+
+设置 `CLAUDE_MEM_SERVER_PROVIDER=claude` 后，生成 worker 会调用 api.anthropic.com。若要让这些调用经由一个 Anthropic 兼容网关（Cloudflare AI Gateway、LiteLLM、公司代理）转发，以获得逐调用日志、成本与速率限制，请在生成 worker 上设置以下项：
+
+| 设置 | 说明 |
+|---------|-------------|
+| `CLAUDE_MEM_ANTHROPIC_BASE_URL` | 网关的 Anthropic 兼容 base URL；会自动追加 `/v1/messages` |
+| `CLAUDE_MEM_ANTHROPIC_CUSTOM_HEADERS` | 每个请求附带的额外请求头，比如网关自己的认证头，格式与 Claude Code 的 `ANTHROPIC_CUSTOM_HEADERS` 相同：每行一个 `Name: Value`。它们不能替代 API 密钥、版本号或 content type。不是合法请求头的行会被跳过并给出警告，警告只给出行号，不会给出该行内容 |
+
+Claude Code 自己的 `ANTHROPIC_BASE_URL` 与 `ANTHROPIC_CUSTOM_HEADERS` 不会被读取，因此在一个为 Claude Code 设置了这两个变量的 shell 里启动的服务端，并不会把它的密钥发往那个网关。
+
+cmem.ai 的记忆密钥（`cm_pro_…`）在这个提供商下会被拒绝——无论是作为 API 密钥，还是放在自定义请求头里；它只能在 cmem.ai 网关上使用。
+
+### OpenAI 兼容提供商
+
+在生成 worker 上设置 `CLAUDE_MEM_SERVER_PROVIDER=openai-compatible`，即可把观察记录抽取路由到 NVIDIA NIM、DeepSeek、Groq、Together、Ollama、LM Studio，或任何 OpenAI 兼容的 `/chat/completions` 端点。托管服务的 worker 只读取以下环境变量（绝不读 `settings.json`）：
+
+| 设置 | 说明 |
+|---------|-------------|
+| `CLAUDE_MEM_OPENAI_COMPAT_PRESET` | 具名预设（例如 `nvidia-nim`、`deepseek`、`ollama` 或 `custom`） |
+| `CLAUDE_MEM_OPENAI_COMPAT_BASE_URL` | 覆盖 base URL；若不含 `/chat/completions` 则自动追加。本地端点可免于提供 API 密钥 |
+| `CLAUDE_MEM_OPENAI_COMPAT_MODEL` | 覆盖模型 id（若设置了 `CLAUDE_MEM_SERVER_MODEL` 则优先，其次是 `CLAUDE_MEM_OPENAI_COMPAT_MODEL`，最后是预设默认值） |
+| `OPENAI_COMPAT_API_KEY` | 主 API 密钥（回退使用 `CLAUDE_MEM_OPENAI_COMPAT_API_KEY`）。`cm_pro_` 密钥在非网关端点上会被扣下不发 |
+| `CLAUDE_MEM_OPENAI_COMPAT_REASONING` | `off`（默认）按预设的传输格式（wire format）禁用推理；`on` 则把推理交由端点处理 |
+| `CLAUDE_MEM_OPENAI_COMPAT_REASONING_EFFORT` | 可选 `none`、`low`、`medium`、`high`、`xhigh` 或 `max` |
+| `CLAUDE_MEM_OPENAI_COMPAT_EXTRA_BODY` | 可选的 JSON 对象，包含额外的请求字段；无效的 JSON 会记录警告并被忽略 |
+
 ### 自定义生成提供商（高级）
 
-生成 worker 自带 `claude`、`gemini` 与 `openrouter` 提供商，每个都从环境变量中读取一套凭据。如果你的部署需要别的方式，比如按项目区分密钥，可以设置 `CLAUDE_MEM_SERVER_PROVIDER=custom`，并用 `CLAUDE_MEM_CUSTOM_PROVIDER_MODULE` 指向一个 JavaScript 模块。该模块必须导出 `createProvider(helpers)`，返回一个带 `generate(context)` 方法的对象。`helpers` 提供给模块的内容包括：本服务的提示词构建器、其 Anthropic 客户端（`ClaudeObservationProvider`，支持传入 `baseUrl`）、可重试错误类、解析后的 `maxOutputTokens`，以及一个 `apiVersion`（当前为 `1`）——上述契约任一变动时它都会改变。
+生成 worker 自带 `claude`、`gemini`、`openrouter` 与 `openai-compatible` 提供商，每个都从环境变量中读取一套凭据。如果你的部署需要别的方式，比如按项目区分密钥，可以设置 `CLAUDE_MEM_SERVER_PROVIDER=custom`，并用 `CLAUDE_MEM_CUSTOM_PROVIDER_MODULE` 指向一个 JavaScript 模块。该模块必须导出 `createProvider(helpers)`，返回一个带 `generate(context)` 方法的对象。`helpers` 是一个冻结（frozen）对象，提供给模块的内容包括：本服务的提示词构建器、内置的提供商客户端（`ClaudeObservationProvider`、`GeminiObservationProvider`、`OpenRouterObservationProvider` 与 `OpenAICompatObservationProvider`）、可重试错误类（`ServerClassifiedProviderError`）、解析后的 `maxOutputTokens`，以及一个 `apiVersion`（当前为 `1`）——出现破坏性契约变更时它会递增（仅新增 helper 则保持版本不变）。
 
 <Warning>
 该模块运行在生成 worker 进程内部，与该进程持有的一切同处一室：数据库 URL、所有提供商密钥和 Redis 凭据。请像对待你部署的任何其他代码一样对待它。模块路径只从进程环境变量读取，绝不从 `settings.json` 或 API 路由读取。它必须是绝对路径，并且 worker 在加载模块时会记录路径与文件的 sha256。
 </Warning>
+
+## 按语义检索
+
+只要 Postgres 里装有 pgvector 0.8 或更高版本，检索就会在关键词之外再按语义排序：`/v1/search`、`/v1/context` 以及 MCP 的 `search` 与 `context` 工具会把关键词排序与查询向量最近的观察记录融合起来，因此一个查询也能找到与它没有一个共同词的记忆。服务端在进程内嵌入查询，生成 worker 则嵌入它写入的观察记录，所用模型由 `CLAUDE_MEM_EMBEDDING_MODEL` 指定。Docker 镜像内置默认模型；要收录其他模型，可在构建镜像时传入 `--build-arg EMBEDDING_REPO=<repo>`（即该模型在 `src/services/vector/models.ts` 中登记的仓库），否则它会在首次使用时才下载。没有 pgvector，或模型无法加载时，检索退化为纯关键词检索。
+
+| 环境变量 | 作用 |
+|---------|--------|
+| `CLAUDE_MEM_SERVER_VECTOR_SEARCH` | `auto`（默认）对新建数据库开启，对在按语义检索功能之前创建的数据库关闭，因此升级不会带来额外的嵌入工作。`true` 强制开启；已存储的观察记录会在后台补齐向量。`false` 为纯关键词检索。服务端与 worker 需设置成相同的值。 |
+| `CLAUDE_MEM_EMBEDDING_MODEL` | `all-MiniLM-L6-v2`（默认）、`paraphrase-multilingual-MiniLM-L12-v2`、`multilingual-e5-small` 或 `granite-embedding-97m-multilingual-r2`。多语言模型对中文、日文、韩文的检索效果远好于默认模型；嵌入成本为默认的 1.2 倍（MiniLM-L12）到 4.3 倍（granite）。查询只会匹配来自同一模型的向量，因此更换模型后，已存储的观察记录会在后台重新嵌入，按语义检索会随嵌入完成逐步覆盖它们。服务端与 worker 需设置成相同的值。 |
+| `CLAUDE_MEM_EMBEDDING_BACKFILL_THREADS` | 当已存储的观察记录仍有向量缺失时，模型可以使用的 CPU 线程数，直到下次重启为止。留空（默认）为机器线程数的一半；`0` 表示全部线程。仅托管服务可用。 |
+
+`GET /v1/info` 会报告 `vectorSearch`：该功能是否可用、所用模型、按语义检索还有多少观察记录暂时找不到，以及最近一次嵌入错误。
+
+在 Docker 之外，模型（约 90 MB）会在首次启动时从 huggingface.co 下载。服务端在启动时就开始加载它；在它就绪之前，检索是纯关键词的，新记忆会不带向量地保存（请求最多为它等待两秒）。后台补齐会在模型加载完成后嵌入这些记忆，最晚不超过下次启动。除非设置 `CLAUDE_MEM_SERVER_VECTOR_SEARCH=false`，否则 `npx claude-mem server start`、`restart` 与 `worker start` 会安装嵌入器所需的软件包（约 300 MB，仅一次）。
+
+每条观察记录的向量大约占用 28 KB 的 Postgres 存储（4 万条约 1 GB），外加为每条记录做嵌入的 CPU 时间。
 
 ## 端点参考
 
@@ -184,13 +231,51 @@ PATCH  /v1/memories/:id
 DELETE /v1/memories/:id           # 遗忘一条观察记录
 POST   /v1/search
 POST   /v1/context
+POST   /v1/timeline
+POST   /v1/observations/batch
 ALL    /v1/mcp                    # 远程认证 MCP 召回
-POST   /v1/keys                   # 签发只读密钥（写范围）
+POST   /v1/keys                   # 签发只读密钥（读与写范围）
 GET    /v1/connect                # 带密钥占位符的连接命令
 GET    /v1/usage                  # 本月用量合计
 DELETE /v1/projects/:projectId/memory   # 清空整个项目
 GET    /v1/audit?projectId=<id>
 ```
+
+## 关键词检索
+
+`/v1/search`、`/v1/context` 与 MCP 的 `search` 工具用 Postgres 全文检索（英文词干化）来匹配关键词。普通词如何匹配，取决于服务端所运行的 Postgres：
+
+- **有 pg_textsearch 时**（Docker Compose 镜像）：普通词只需匹配查询词中的**任意一个**，按 bm25 排序，因此罕见的词比常见词权重更高，像 `when did we change the retry limit` 这样的问题会先找到与重试上限有关的那条记忆。不含任何一个查询词的记忆会被排除在外。
+- **没有它时**（其他任何 Postgres）：普通词必须**全部**出现，按 `ts_rank` 排序，与从前一样。
+
+两种情况下的网页搜索语法含义相同：`"带引号的短语"` 按原有顺序匹配这些词，`-term` 排除包含它的记忆，`or` 匹配任意一侧。使用了这些语法的查询会按从前的方式精确过滤；bm25 只负责给匹配结果排序。
+
+## 升级 Postgres 镜像（Docker Compose）
+
+`docker-compose.yml` 会在本地用 `docker/postgres/Dockerfile` 构建它的 Postgres 镜像，名为 `claude-mem-postgres:17`：Debian（trixie）上的 Postgres 17，附带来自 PostgreSQL 官方 apt 仓库的 pgvector 与 pg_textsearch 扩展。不会从第三方 registry 拉取任何预构建镜像。该镜像约 650 MB，而早期版本使用的 `postgres:17-alpine` 镜像为 424 MB。
+
+从 Alpine 换到 Debian 会改变现有数据卷之下的 C 库（musl 换成 glibc），从而改变文本的排序方式。按 C 库排序规则（collation）排序文本的索引必须重建，否则经过它们的查找可能漏掉数据行。一次性的 `postgres-collation` 服务会在服务端与 worker 启动之前完成这件事：它找出记录的 collation 版本与 C 库不一致的数据库，只 `REINDEX` 那些按 collation 排序文本的索引（vector、全文与 jsonb 索引不会被动到），并记录新的 collation 版本。第二次启动时将无事可做。新建的数据库使用 Postgres 内置的 `C.UTF-8` locale，因此以后的 C 库变动不会影响它们。
+
+升级现有技术栈的步骤：
+
+1. **先备份**。在旧技术栈仍在运行时：
+   ```bash
+   docker compose exec postgres pg_dumpall -U "$POSTGRES_USER" > claude-mem-backup.sql
+   ```
+   复制一份数据卷也可以：先 `docker compose down`，然后
+   `docker run --rm -v <project>_postgres-data:/from -v "$PWD":/to alpine tar czf /to/postgres-data.tgz -C /from .`
+2. **只构建并启动 Postgres**，使用新镜像：
+   ```bash
+   docker compose build postgres
+   docker compose up -d postgres
+   ```
+3. **试运行**，列出将被重建的索引，但不改动任何东西：
+   ```bash
+   docker compose run --rm -e DRY_RUN=1 postgres-collation
+   ```
+4. **启动其余服务**。`docker compose up -d` 会先执行重建，然后启动服务端与 worker。对典型的数据库来说，重建只需几秒。
+
+**回滚**。恢复第 1 步的备份；不要把旧镜像指向已升级的数据卷。重建之后，其中的文本索引已按 glibc 排序；一旦服务端创建过 pgvector 或 pg_textsearch 对象，`postgres:17-alpine`（两个扩展都没有）就无法使用它们。检出上一个版本的 `docker-compose.yml`，然后要么把数据卷副本放回去（`docker compose down`、`docker volume rm <project>_postgres-data`、重建数据卷并把 `postgres-data.tgz` 解压进去），要么在全新的数据卷上启动旧技术栈，并用 `psql -U "$POSTGRES_USER" -d postgres -f claude-mem-backup.sql` 导入备份。
 
 ## 已稳固与进行中
 

@@ -3,6 +3,7 @@ What It Is | 它是什么 | 它是什么
 When It Blocks a Read | 何时拦截 Read | 何时拦截-read
 How It Works | 工作原理 | 工作原理
 What Claude Sees | Claude 看到什么 | claude-看到什么
+Line Anchors | 行锚点 | 行锚点
 Whole-File vs Targeted Reads | 整文件读取与定点读取 | 整文件读取与定点读取
 The Decision Tree | 决策树 | 决策树
 Current Date/Time for Temporal Reasoning | 用于时间推理的当前日期/时间 | 用于时间推理的当前日期时间

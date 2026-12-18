@@ -15,7 +15,13 @@ worker 服务（worker service）是一个由 Bun 原生管理、基于 Express.
 - **端口**：按用户计算的默认端口 `37700 + (uid % 100)`（可用 `CLAUDE_MEM_WORKER_PORT` 覆盖）。当前生效端口保存在 `~/.claude-mem/settings.json` 中，并可通过 `GET /api/health` 查询。
 - **源码位置**：`src/services/worker-service.ts`
 - **构建产物**：`plugin/scripts/worker-service.cjs`
-- **模型**：可通过 `CLAUDE_MEM_MODEL` 配置（默认：`claude-haiku-4-5-20251001`）
+- **模型**：可通过 `CLAUDE_MEM_MODEL` 配置（默认：`haiku`，会跟随最新的 Haiku 型号）
+
+## 会话缓冲区拆除
+
+删除或立即移除会话时，系统会在丢弃非空的内存缓冲区之前记录一条带 `pendingCount` 的 `WARN` 日志。已被认领但尚未确认的消息仍会计入；已确认的消息则不再缓冲。
+
+worker 关闭时还会记录 `pendingCountAtShutdownStart`，即清理开始前各活跃会话的总数。这是一个启动时的快照，并非最终被丢弃的数量。空缓冲区不会发出丢弃警告。
 
 ## REST API 端点
 
@@ -85,9 +91,9 @@ GET /api/prompts?project=my-project&limit=20&offset=0
 **用途**：分页获取用户提示词
 
 **查询参数**：
-- `project`（可选）：按项目名称筛选
+- `project`（可选）：返回在指定项目中捕获的提示词，以及在被完整合并进该项目的项目中捕获的提示词，包括经由一连串整项目合并的情况。
 - `limit`（默认：20）：返回结果数量
-- `offset`（默认：0）：分页偏移量
+- `offset`（默认：0）：分页偏移量，最大 10,000。更大的值会返回 400。能到达的最后一页会以 `hasMore: false`、`offsetCapReached: true` 和 `maxOffset: 10000` 应答；要访问更早的数据请按项目筛选。
 
 **响应**：
 ```json
@@ -114,7 +120,7 @@ GET /api/observations?project=my-project&limit=20&offset=0
 **查询参数**：
 - `project`（可选）：按项目名称筛选
 - `limit`（默认：20）：返回结果数量
-- `offset`（默认：0）：分页偏移量
+- `offset`（默认：0）：分页偏移量，最大 10,000。更大的值会返回 400。能到达的最后一页会以 `hasMore: false`、`offsetCapReached: true` 和 `maxOffset: 10000` 应答；要访问更早的数据请按项目筛选。
 
 **响应**：
 ```json
@@ -141,7 +147,7 @@ GET /api/summaries?project=my-project&limit=20&offset=0
 **查询参数**：
 - `project`（可选）：按项目名称筛选
 - `limit`（默认：20）：返回结果数量
-- `offset`（默认：0）：分页偏移量
+- `offset`（默认：0）：分页偏移量，最大 10,000。更大的值会返回 400。能到达的最后一页会以 `hasMore: false`、`offsetCapReached: true` 和 `maxOffset: 10000` 应答；要访问更早的数据请按项目筛选。
 
 **响应**：
 ```json
@@ -387,102 +393,74 @@ POST /api/settings
 }
 ```
 
-### 队列管理端点
+### 处理端点
 
-#### 16. 获取待处理队列状态
+#### 16. 获取处理状态
 ```
-GET /api/pending-queue
+GET /api/processing-status
 ```
 
-**用途**：查看当前处理队列的状态，识别卡住的消息
+**用途**：查看实时观察者（live observer）的处理状态，区分繁忙的观察者与停滞的观察者
 
 **响应**：
 ```json
 {
-  "queue": {
-    "messages": [
-      {
-        "id": 123,
-        "session_db_id": 45,
-        "claude_session_id": "abc123",
-        "message_type": "observation",
-        "status": "pending",
-        "retry_count": 0,
-        "created_at_epoch": 1730886600000,
-        "started_processing_at_epoch": null,
-        "completed_at_epoch": null
-      }
-    ],
-    "totalPending": 5,
-    "totalProcessing": 2,
-    "totalFailed": 0,
-    "stuckCount": 1
-  },
-  "recentlyProcessed": [
-    {
-      "id": 122,
-      "session_db_id": 44,
-      "status": "processed",
-      "completed_at_epoch": 1730886500000
-    }
-  ],
-  "sessionsWithPendingWork": [44, 45, 46]
+  "isProcessing": true,
+  "queueDepth": 7,
+  "parkedSessions": 0,
+  "lastSuccessfulStoreAt": 1730886600000,
+  "abandonedStallSessions": [],
+  "expiredObserverInputs": 0,
+  "evictedParkedObserverInputs": 0,
+  "skippedFullBufferObserverInputs": 0,
+  "discardedObserverInputs": 0,
+  "expiredObserverInputsTotal": 0,
+  "evictedParkedObserverInputsTotal": 0,
+  "skippedFullBufferObserverInputsTotal": 0,
+  "discardedObserverInputsTotal": 0,
+  "lastInputLossAt": null,
+  "lastInputLossKind": null
 }
 ```
 
-**状态定义**：
-- `pending`：消息已入队，尚未处理
-- `processing`：消息正由 SDK 智能体处理
-- `processed`：消息已成功处理
-- `failed`：消息重试次数达到上限后失败（默认 3 次）
+**字段定义**：
+- `isProcessing`：是否仍有实时工作在缓冲或在处理中；处于暂停状态的会话仍会报告 `true`
+- `queueDepth`：正在等待或处理中的实时工作
+- `parkedSessions`：等待并发槽位的会话
+- `lastSuccessfulStoreAt`：最近一次成功存储观察记录的时间，无则为 `null`
+- `abandonedStallSessions`：被响应停滞节拍器（response-stall pacer）放弃的会话
+- `expiredObserverInputs`：本 worker 存续期间因过期而被丢弃的输入
+- `evictedParkedObserverInputs`：本 worker 存续期间为给实时输入腾出空间而被驱逐的驻留输入
+- `skippedFullBufferObserverInputs`：本 worker 存续期间因缓冲区已满而被拒绝的实时输入
+- `discardedObserverInputs`：本 worker 存续期间被显式丢弃的实时输入
+- `*ObserverInputsTotal`：同样四个计数器跨重启累积保存在 `observer-loss.json` 中，不依赖于当前 worker
+- `lastInputLossAt`：最近一次输入丢失的 epoch 毫秒时间戳，无则为 `null`
+- `lastInputLossKind`：`expired`、`evicted_parked`、`full_buffer`、`discarded` 或 `null`
 
-**卡住检测**：处于 `processing` 状态超过 5 分钟的消息视为卡住，计入 `stuckCount`
+这些累计总数在 worker 重启后依然保留，且仅用于汇报：不存储任何输入内容或会话标识符，也不会重放任何内容。
 
-**使用场景**：在 worker 崩溃或重启之后检查队列健康状况，找出未处理的观察记录
+**使用场景**：区分繁忙的观察者与停滞的观察者
 
-#### 17. 触发手动恢复
+#### 17. 触发处理
 ```
-POST /api/pending-queue/process
+POST /api/processing
 ```
 
-**用途**：手动触发待处理队列的处理（v5.x+ 已用此端点取代自动恢复）
+**用途**：启动待处理的生成器，并重试自动清扫不会处理的那些暂停
 
 **请求体**：
 ```json
 {
-  "sessionLimit": 10
+  "isProcessing": false
 }
 ```
-
-**请求体参数**：
-- `sessionLimit`（可选）：最多处理的会话数（默认：10，上限：100）
-
-**响应**：
-```json
-{
-  "success": true,
-  "totalPendingSessions": 15,
-  "sessionsStarted": 10,
-  "sessionsSkipped": 2,
-  "startedSessionIds": [44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
-}
-```
-
-**响应字段**：
-- `totalPendingSessions`：数据库中含有待处理消息的会话总数
-- `sessionsStarted`：本次请求启动处理的会话数量
-- `sessionsSkipped`：已在活跃处理中被跳过的会话（不会重启）
-- `startedSessionIds`：启动处理的会话在数据库中的 ID
 
 **行为**：
-- 最多处理 `sessionLimit` 个有待处理工作的会话
-- 跳过已在活跃处理中的会话（避免启动重复的智能体）
-- 为每个会话启动非阻塞的 SDK 智能体
-- 立即返回状态（处理在后台继续进行）
+- 仅限 localhost；会拒绝来自其他本地端口的外部浏览器页面
+- 启动非阻塞生成器并立即返回
+- 不会重放因配额或认证暂停而被丢弃的输入，也不会重放已过期的输入
 
-**使用场景**：在 worker 崩溃后手动恢复卡住的观察记录，或在已禁用自动恢复时使用
-
-**恢复策略说明**：自 v5.x 起，worker 启动时的自动恢复默认关闭。用户需通过该端点或 CLI 工具（`bun scripts/check-pending-queue.ts`）手动触发恢复，以显式掌控重新处理的行为。
+**恢复策略说明**：自动重放在设计上即被禁用。请使用该端点或 `bun scripts/check-pending-queue.ts` 进行显式恢复；Claude Code 的 transcript JSONL 仍是持久的权威数据源。
 
 ### 会话管理端点
 
@@ -616,7 +594,7 @@ SessionStart Hook 触发时，worker 服务会自动启动。手动启动只是�
 
 Bun 是运行 worker 服务的必要条件。如果 Bun 未安装，`npx claude-mem install`（以及 `npx claude-mem repair`）会在安装过程中通过一个可见的 clack spinner 将其全局安装：
 
-- **Windows**：`powershell -c "irm bun.sh/install.ps1 | iex"`
+- **Windows**：`powershell -c "irm https://bun.sh/install.ps1 | iex"`
 - **macOS/Linux**：`curl -fsSL https://bun.sh/install | bash`
 
 也可以手动安装：
@@ -645,13 +623,15 @@ worker 服务将观察记录交给 Claude Agent SDK 进行 AI 加持的处理：
 通过环境变量或 `~/.claude-mem/settings.json` 设置用于压缩的 Claude 模型：
 
 ```bash
-export CLAUDE_MEM_MODEL=claude-haiku-4-5-20251001
+export CLAUDE_MEM_MODEL=haiku
 ```
 
 允许的取值：
-- `claude-haiku-4-5-20251001`——默认值，最快（最适合压缩）
-- `claude-sonnet-5`——质量与速度均衡
-- `claude-opus-4-8`——质量最高（最慢）
+- `haiku`——默认值，最快（最适合压缩）
+- `sonnet`——质量与速度均衡
+- `opus`——质量最高（最慢）
+
+每个别名都会跟随其层级中最新的模型。完整的模型 ID 则固定在具体版本上，永不更新。
 
 ## 端口分配
 
@@ -673,7 +653,7 @@ worker 服务将数据存储在用户数据目录中：
 ├── worker.pid              # 用于进程跟踪的 PID 文件
 ├── settings.json           # 用户设置
 └── logs/
-    └── worker-YYYY-MM-DD.log  # 按天轮转的日志
+    └── claude-mem-YYYY-MM-DD.log  # 按天轮转的日志
 ```
 
 ## 错误处理

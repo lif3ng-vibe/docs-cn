@@ -7,6 +7,7 @@ Claude-Mem 如何使用 Hook：生命周期驱动的架构 | Claude-Mem 如何�
 非侵入性要求 | 非侵入性要求 | 非侵入性要求
 Hook 系统的优势 | Hook 系统的优势 | hook-系统的优势
 Hook 脚本 | Hook 脚本 | hook-脚本
+How Every Hook Is Launched | 每个 Hook 的启动方式 | 每个-hook-的启动方式
 Setup Hook: Version Check | Setup Hook：版本检查 | setup-hook版本检查
 Hook 1: SessionStart - Context Injection | Hook 1：SessionStart——上下文注入 | hook-1sessionstart上下文注入
 Hook 2: UserPromptSubmit (New Session Hook) | Hook 2：UserPromptSubmit（新会话 Hook） | hook-2userpromptsubmit新会话-hook
@@ -42,4 +43,6 @@ Further Reading | 延伸阅读 | 延伸阅读
 
 ## 跨页锚点
 
-无
+- `/usage/my-work#deliverables`（Hook 4「它做的事」第 5 步）→ 中文 `#交付物`（已按 usage__my-work.mdx.md 改写）
+- `/troubleshooting#claude-mem-command-not-found-in-hooks`（2 处：「每个 Hook 的启动方式」末尾、「Hook 没有执行」排查第 4 条）→ 中文 `#hooks-中找不到-claude-mem-命令`（已按 troubleshooting.mdx.md 改写）
+- 其余跨页链接均不带 `#锚点`，路径原样保留：/auto-update、/configuration、/telemetry、progressive-disclosure、architecture-evolution、architecture/worker-service、docs.claude.com 外链
