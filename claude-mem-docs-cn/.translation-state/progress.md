@@ -18,7 +18,7 @@
 
 | 批 | 内容 | 页数 | 状态 |
 |---|---|---|---|
-| B1 | 骨架批：removed 2 页（branches.mdx、architecture/pm2-to-bun-migration.mdx，删文件 + .anchor-maps + docs.json 条目）+ 上游 redirects 2 条照搬 + 图片 4 个同步 + validate 绿 | 0 译页 | ⬜ |
+| B1 | 骨架批：removed 2 页（branches.mdx、architecture/pm2-to-bun-migration.mdx，删文件 + .anchor-maps + docs.json 条目）+ 上游 redirects 2 条照搬 + 图片 4 个同步 + validate 绿 | 0 译页 | ✅ |
 | B2 | 根部核心文档 modified：introduction / installation / configuration / modes / telemetry / development / troubleshooting / platform-integration / progressive-disclosure + 新页 auto-update（configuration~telemetry churn 重） | 10 | ⬜ |
 | B3 | usage/ 全目录：modified 13（openai-compatible-provider 全站最大单页 +831）+ added 4（backups / import-providers / my-work / teambrain） | 17 | ⬜ |
 | B4 | architecture/ 深度页：architecture/ 5 modified + 根部 architecture-evolution / hooks-architecture / file-read-gate / hosted-server / cloud-sync | 10 | ⬜ |
@@ -29,8 +29,9 @@
 
 ## 已完成
 
-- [x] 变更清点 + 基线对账（本地页集合 == 上游 `eccb15e7` docs/public，49 页吻合）+ 分批方案回帖（等用户 `/reply` 确认，2026-12-18）
+- [x] 变更清点 + 基线对账（本地页集合 == 上游 `eccb15e7` docs/public，49 页吻合）+ 分批方案回帖（用户已 `/reply 按此方案执行`，2026-12-18）
+- [x] B1 骨架批（2026-12-18）：删 branches.mdx、architecture/pm2-to-bun-migration.mdx 及各自 .anchor-maps；docs.json 删 2 条目 + 加上游 redirects（/branches→/development、/architecture/pm2-to-bun-migration→/architecture-evolution）；同步图片 4（logo dark/light 更新、claude-mem-logo-mark.svg、cloud-sync-bees.gif 新增）；剩余 49 页对 removed 页零引用（grep 核验）；`npm ci` + `mintlify validate` 绿。翻译源 SHA 定为 `5cbaaa19`（json currentSha，与方案目标 `62567663` 的 docs/public 零差异，仅 4 个非站点源码文件不同）
 
 ## 下一步
 
-等用户 `/reply` 确认批方案后：RESUME=1 从 B1 开始逐批执行（每批 commit + push + issue #22 回帖进度；docs.json 新增条目随各内容批合并，保持每批 validate 绿）。
+B2 根部核心 modified 10（introduction/installation/configuration/modes/telemetry/development/troubleshooting/platform-integration/progressive-disclosure + 新页 auto-update，docs.json 同批加 auto-update 条目）→ 每批 commit + push + issue #22 回帖。
