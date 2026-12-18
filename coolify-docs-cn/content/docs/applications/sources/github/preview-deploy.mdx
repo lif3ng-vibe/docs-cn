@@ -36,23 +36,26 @@ description: 独立部署拉取请求，配合范围化访问、变量、域名�
 
 拉取请求中的代码未必可信——若不加以限制，公众贡献者就能在你的服务器上运行代码。
 
-<ZoomImage src="/docs-cn/coolify/images/applications/ci-cd/github/preview-deploy/1.webp" alt="Preview Deployments 与 Allow Public PR Deployments 设置" />
+<ZoomImage src="/docs-cn/coolify/images/applications/ci-cd/github/preview-deploy/1.webp" alt="预览部署访问设置" />
 
-- **Preview Deployments**（预览部署）为可信的仓库成员、协作者与贡献者启用预览。
-- **Allow Public PR Deployments**（允许公开 PR 部署）允许公众贡献者触发预览。
+- **Enable preview deployments**（启用预览部署）为该应用开启预览。
+- **PR deployment access**（PR 部署访问）设为 **Repository members only**（仅限仓库成员）时，会阻止来自 fork 的拉取请求，除非其作者是仓库所有者、成员或协作者。
+- **PR deployment access** 设为 **Public (fork PRs allowed)**（公开，允许 fork PR）时，允许公众贡献者触发预览。
 
-除非你接受运行贡献者代码的风险，否则请保持公开拉取请求部署处于关闭状态。
+**PR deployment access** 仅在预览部署启用时生效。预览部署停用后，手动部署的预览会按 **Repository members only** 处理。
+
+除非你接受运行贡献者代码的风险，否则请将 **PR deployment access** 保持为 **Repository members only**。
 
 ### 按范围隔离的机密
 
-Coolify 将生产与预览变量分开存放。
+Coolify 将生产与预览变量分放在不同的分组中。
 
 <ZoomImage src="/docs-cn/coolify/images/applications/ci-cd/github/preview-deploy/2.webp" alt="生产与预览环境变量分组" />
 
-- **Production Environment Variables**（生产环境变量）仅用于主部署，不会传递给拉取请求预览。
-- **Preview Deployment Environment Variables**（预览部署环境变量）仅用于拉取请求部署。
+- **Production Environment Variables**（生产环境变量）供主部署使用。
+- **Preview Deployment Environment Variables**（预览部署环境变量）供拉取请求部署使用。
 
-对于不可信的拉取请求，不要把生产凭据复制进预览变量，应使用权限受限的非生产凭据。
+请为拉取请求使用明确的、权限受限的非生产凭据。创建生产变量时，也可能同时创建一条值相同的预览条目。公开预览不会取得解析后等于生产值的预览变量，包括 `{{team.KEY}}` 这类引用。在 **Repository members only** 下，没有对应预览条目的键会回退到生产运行时值。在向贡献者开放预览之前，请先阅读[预览变量隔离](/applications/deployments/preview-deployments#将预览变量与生产环境隔离)。
 
 ### 自动评论
 

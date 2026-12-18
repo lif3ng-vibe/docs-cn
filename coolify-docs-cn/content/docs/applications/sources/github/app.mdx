@@ -64,6 +64,8 @@ Coolify Cloud 不提供该设置，因为来源无法与其他 Cloud 客户共�
 
 只填基础 URL，例如 `https://coolify.example.com`，不要追加 `/webhooks`。
 
+当实例既没有域名也没有公网 IP 时，Coolify 会显示 **No public endpoint**（无公网端点）警告，因为 GitHub 无法向实例发送 webhook。请在 **Settings**（设置）中设置 **URL** 或 **Instance public IPv4**（实例公网 IPv4），或改用自定义端点。
+
 <Callout type="warning" title="GitHub 必须能访问该 webhook 端点">
 
 如果 GitHub 无法访问该端点，仓库访问可能仍然正常，但自动部署与预览部署会失败。
@@ -73,6 +75,8 @@ Coolify Cloud 不提供该设置，因为来源无法与其他 Cloud 客户共�
 <ZoomImage src="/docs-cn/coolify/images/applications/ci-cd/github/setup-app/4.webp" alt="Preview Deployments 权限与 Register Now 按钮" />
 
 如果希望 Coolify 把部署信息写进拉取请求，请将 **Preview deployment access**（预览部署访问）设为 **Read and update pull requests**（读取并更新拉取请求）。这会授予拉取请求的读写权限。
+
+如果希望 GitHub 显示每次部署及其状态，请将 **GitHub deployments**（GitHub 部署）保持在 **Create GitHub deployments**（创建 GitHub 部署）。这会授予部署的读写权限。阅读[在 GitHub 上显示部署](#在-github-上显示部署)。
 
 必需权限会授予仓库内容、元数据与邮箱地址的读取权限。
 
@@ -86,6 +90,8 @@ Coolify Cloud 不提供该设置，因为来源无法与其他 Cloud 客户共�
 2. 选择 **Create GitHub App**（创建 GitHub App）。
 
 应用创建完成后，GitHub 会将你带回 Coolify。Coolify 会保存生成的 App ID、客户端凭据、webhook secret 与私钥。
+
+GitHub 会把应用注册到其表单所显示的账户上。如果你填入了 **Organization**（组织），但你的 GitHub 用户无权管理该组织的 GitHub App，GitHub 会把应用注册到你的个人账户上，Coolify 随后会显示一个指明该账户的错误。请确认你的 GitHub 用户是该组织的 **owner**（所有者）或 **GitHub App manager**（GitHub App 管理员），然后在 GitHub 和 Coolify 中删除该 GitHub App，再重新创建。
 
 ### 4. 安装仓库访问权限
 
@@ -233,6 +239,7 @@ https://coolify.example.com/webhooks/source/github/events
 | Metadata（元数据） | Read-only（只读） |
 | Email addresses（邮箱地址） | Read-only（只读） |
 | Pull requests（拉取请求） | 仅在需要预览部署时授予读写 |
+| Deployments（部署） | 仅在希望 GitHub [显示部署](#在-github-上显示部署)时授予读写 |
 
 <ZoomImage src="/docs-cn/coolify/images/applications/ci-cd/github/setup-app/25.webp" alt="GitHub App 的 webhook 事件订阅与安装范围" />
 
@@ -336,3 +343,35 @@ https://coolify.example.com/webhooks/source/github/events
 打开 **Sources**（来源），选择该 GitHub App，进入 **General**（常规），再选择 **Repositories**（仓库）。在 GitHub 上调整该安装的仓库访问范围，然后回到 Coolify。
 
 再创建新应用前，先刷新仓库列表。收回某仓库的访问权限后，使用该仓库的应用将无法再次克隆，也无法通过 webhook 部署。
+
+## 在其他账户上安装应用
+
+一个 GitHub App 可以安装到多个账户或组织。选择 **Repositories**（仓库），然后在另一个账户上安装该应用。Coolify 会为每个安装该应用的账户新增一个来源，来源列表会显示每次安装所属的账户。第一个账户的应用会保留其原有来源与仓库访问权限。
+
+## 在 GitHub 上显示部署
+
+<Callout type="info" title="GitHub deployments 需要 Coolify v4.7.0">
+  GitHub deployments 自 Coolify v4.7.0 起可用。
+</Callout>
+
+当 GitHub App 拥有 `Deployments: write` 仓库权限时，Coolify 会把每次部署与预览部署上报到 GitHub Deployments。GitHub 随后会在分支和拉取请求上显示已部署的内容。
+
+- 生产环境的名称就是应用名称，预览环境则使用带 `(preview)` 的应用名称。
+- 每个状态都会链接到 Coolify 中的部署日志。部署成功后，该状态还会链接到应用或预览的第一个域名。
+- 拉取请求关闭时，Coolify 会把对应的预览部署标记为 inactive（未激活）。
+
+这需要私有 GitHub App。公开仓库所使用的公开 GitHub 来源无法上报部署。
+
+要为已有的 GitHub App 添加该权限：
+
+1. 打开 **Sources**（来源），选择该 GitHub App，然后打开 **Permissions**（权限）。
+2. 选择 **Update on GitHub**（在 GitHub 上更新），将 **Deployments**（部署）设为 **Read and write**（读写），并在 GitHub 上接受该权限更新。
+3. 回到 Coolify 并选择 **Refetch**（重新获取）。**GitHub deployments**（GitHub 部署）区域中 **Deployments** 会显示为 `write`。
+
+## 团队访问
+
+仅拥有部分项目、环境或资源访问权限的成员，无法为新应用选择团队级 GitHub App，也无法将其设为某个应用的新来源。这需要对整个团队的写权限，UI 与 API 皆然。应用会保留其已在使用的来源。
+
+## 检测构建文件
+
+在创建表单中使用[智能扫描](/applications/builds/smart-scan)来检测 Dockerfile 或 Compose 文件，并审阅可选的环境变量模板导入。若是 monorepo，请在扫描前设置正确的 **Base directory**（基础目录）。

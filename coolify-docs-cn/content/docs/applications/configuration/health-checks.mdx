@@ -22,7 +22,7 @@ import { Code, Globe3, Layers } from 'reicon-react';
 
 Docker Compose 应用不使用标准应用的 **Healthcheck**（健康检查）页面。请在每个服务的 Dockerfile 或 Compose 定义中定义检查。
 
-对于非 Compose 的 Dockerfile 应用，Coolify 会识别镜像的 `HEALTHCHECK` 并使用它，而不添加面板中配置的健康检查。要把这类应用切换为 Coolify 托管的检查，先移除 Dockerfile 指令再重新部署。
+启用面板的 **Healthcheck** 后，它会替换生成的容器定义中镜像 Dockerfile 里的 `HEALTHCHECK`。要使用 Dockerfile 的 `HEALTHCHECK`，请停用面板的 **Healthcheck**，然后重新部署。
 
 <span id="configure-health-checks" />
 
@@ -55,7 +55,7 @@ Coolify 在应用容器内部执行面板配置的 HTTP 检查。最终的应用
 
 填写：
 
-- **Method**（方法）：`GET` 或 `POST`
+- **Method**（方法）：`GET`、`HEAD`、`POST` 或 `OPTIONS`
 - **Scheme**（协议）：`http` 或 `https`
 - **Host**（主机）：通常为 `localhost`
 - **Port**（端口）：容器内部使用的端口；留空时 Coolify 使用 **Ports Exposes** 中的第一个值
@@ -92,9 +92,13 @@ curl --fail http://localhost:3000/health
 </Step>
 </Steps>
 
-<Callout type="info" title="当前的响应校验">
+<Callout type="info" title="响应校验">
 
-生成的 HTTP 检查目前以 `curl` 或 `wget` 的退出状态判断健康。虽然表单中有 **Expected code**（预期状态码）和 **Expected response text**（预期响应文本）字段，但生成的检查并不会把响应与这两个字段做比较。
+返回 `2xx` 或 `3xx` 状态码的响应总是通过。要让 `4xx` 或 `5xx` 响应也通过，例如需要身份验证的端点返回的 `401`，请把 **Expected code**（预期状态码）设置为该状态码。
+
+设置了 **Expected response text**（预期响应文本）时，响应正文还必须包含该文本。`HEAD` 响应没有正文，因此 `HEAD` 检查不会比较这段文本。使用 `https` 协议时，检查不校验证书，因此自签名证书也能正常工作。
+
+升级到 Coolify v4.7.7 会清空应用此前保存的 **Expected response text**，因为旧版本不检查这个字段。要启用该校验，请重新填写这段文本。
 
 </Callout>
 
@@ -198,7 +202,7 @@ CMD ["npm", "start"]
 
 该命令在由该镜像创建的容器内运行。它必须使用内部监听端口，且 `HEALTHCHECK` 引用的所有二进制都必须安装在镜像的最后阶段。
 
-对于非 Compose 的 Dockerfile 应用，Coolify 会识别这条指令，且不会把面板配置的健康检查加进生成的容器定义。
+对于非 Compose 应用，仅当面板 **Healthcheck** 处于停用状态时，Coolify 才使用这条指令；启用面板 **Healthcheck** 会将其替换。
 
 </Tab>
 <Tab value="Docker Compose" icon={Layers}>

@@ -1,6 +1,6 @@
 ---
 title: 速率限制
-description: 了解 Coolify API 的请求限额、响应头、重置时间与安全的重试行为。
+description: 了解 Coolify API 的请求限额、失败请求限额、响应头、重置时间与安全的重试行为。
 ---
 
 # API 速率限制
@@ -17,6 +17,29 @@ Coolify 会限制 API 请求频率，以保护实例免受过大流量的冲击�
 Coolify Cloud 使用这些默认限额。自托管实例同样使用默认值，除非管理员通过 `API_RATE_LIMIT` 修改了一般限额。健康检查端点保持其独立的 1,000 次限额。
 
 Coolify 在有已认证用户时按该用户区分限流桶；没有已认证用户的请求则按来源 IP 地址分组。
+
+---
+
+## 失败请求限额
+
+Coolify 还会限制持续失败的 API 客户端。默认情况下，一个客户端每分钟可以发送 30 个失败请求。Coolify 会统计以下响应：
+
+- `401 Unauthenticated` 与 `403 Forbidden`
+- 不带 Bearer 令牌的请求返回的 `404 Not Found`
+
+每个 API 令牌都有独立的计数。没有令牌的请求按来源 IP 地址统计。`/api/health` 与 `/api/v1/health` 端点不计入。该限额仅适用于 `/api/` 路径下的 REST API 请求。发送到 MCP 端点 `/mcp` 的请求不会被统计，也不会被拦截。
+
+当客户端达到该限额时，Coolify 会用 `429 Too Many Requests` 和 `Retry-After` 响应头应答它的所有请求：
+
+```json
+{
+  "message": "Too many failed API requests. Retry after 60 seconds."
+}
+```
+
+首次封禁持续 1 分钟。如果客户端在一小时内再次达到限额，封禁时长会依次变为 5 分钟，然后是 15 分钟。
+
+当令牌达到限额时，令牌所属团队会在每个已启用的通知渠道上收到通知，每个令牌每天最多通知一次。请找到使用该令牌的客户端，修复其请求、为令牌授予所需的权限，或者吊销它。
 
 ---
 
@@ -39,10 +62,18 @@ export COOLIFY_TOKEN="67|abcthisisa123dummytoken"
 
 curl --head \
   --header "Authorization: Bearer $COOLIFY_TOKEN" \
-  "$COOLIFY_URL/api/v1/teams/current"
+  "$COOLIFY_URL/api/v1/team"
 ```
 
 某些端点也可能因为部署队列或上游云服务提供方繁忙而返回 `429 Too Many Requests`。只要响应提供了 `Retry-After` 就使用它，即使 `X-RateLimit-Remaining` 显示 Coolify 的一般 API 限额仍有余量。
+
+使用 GitHub App 从私有仓库创建应用时，如果该 App 的 GitHub API 速率限制已被超出，API 会返回不带 `Retry-After` 的 `429`，消息中会说明可以重试的时间：
+
+```json
+{
+  "message": "GitHub API rate limit exceeded. Try again after 2026-11-26 14:05:00 UTC. See https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api."
+}
+```
 
 ---
 
@@ -56,6 +87,8 @@ curl --head \
 4. 如果反复尝试仍然失败，加入指数退避和随机抖动（jitter）。
 5. 除非端点和客户端能防止重复变更，否则不要重试非安全的写请求。
 
+带 `Too many failed API requests` 消息的 `429` 表示客户端已达到[失败请求限额](#失败请求限额)。请先修复导致 `401`、`403` 或 `404` 响应的原因，再进行重试。
+
 不要对同一个失败的请求并发重试。并发重试会更快耗尽剩余配额，还可能重复执行写操作。
 
 ---
@@ -65,10 +98,11 @@ curl --head \
 <Tabs items={['自托管', 'Coolify Cloud']}>
 <Tab value="自托管">
 
-修改 `/data/coolify/source/.env` 中的 `API_RATE_LIMIT`，即可更改每分钟允许的一般 API 请求数：
+修改 `/data/coolify/source/.env` 中的 `API_RATE_LIMIT`，即可更改每分钟允许的一般 API 请求数。修改 `API_FAILED_REQUEST_RATE_LIMIT` 即可更改每分钟允许的失败请求数；设为 `0` 可关闭失败请求限额：
 
 ```dotenv
 API_RATE_LIMIT=400
+API_FAILED_REQUEST_RATE_LIMIT=30
 ```
 
 正在运行的容器不会在普通重启时应用此更改。请运行 Coolify 安装脚本，用更新后的环境变量重建 Coolify 容器：
@@ -79,7 +113,7 @@ curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 
 安装脚本同时会把 Coolify 更新到最新版本。如需安装特定版本，请遵循[更新 Coolify](/core/instance-management/update#通过终端手动更新)。
 
-容器重建完成后，发起一次请求，确认 `X-RateLimit-Limit` 显示了新的限额。
+容器重建完成后，发起一次请求，确认 `X-RateLimit-Limit` 显示了新的一般限额。
 
 调高这个值并不会提升 Coolify 实例、部署队列或上游服务提供方的容量。在调高之前，优先考虑客户端缓存、请求合并与退避。
 

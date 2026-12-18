@@ -124,6 +124,10 @@ Docker Compose Location: /compose.yaml
 Resolved file: /deploy/compose.yaml
 ```
 
+Coolify 在 **基础目录（Base Directory）** 中运行 Docker Compose，而不是在 Compose 文件所在目录。文件中的相对路径（例如 `build.context: ..`）会相对于 **基础目录（Base Directory）** 解析。
+
+当 **Docker Compose Location** 指向子目录中的文件时，Coolify 会显示 **Relative paths resolve from the base directory**（相对路径从基础目录解析）警告。如果文件中的相对路径是相对文件本身而言的，请选择 **Use `<directory>` as base directory**（将 `<directory>` 用作基础目录）。Coolify 会把文件所在目录移入 **基础目录（Base Directory）**，并只在 **Docker Compose Location** 中保留文件名。
+
 **Load Compose File**（加载 Compose 文件）会解析仓库中的文件；加载过一次后，**Reload Compose File**（重新加载 Compose 文件）会再次读取。随后 Coolify 显示：
 
 - **Docker Compose Content (raw)**：从仓库读取的定义。
@@ -134,7 +138,7 @@ Resolved file: /deploy/compose.yaml
 
 当 **基础目录（Base Directory）** 下的仓库内容也需要复制进部署目录时，启用 **Preserve repository during deployment**（部署期间保留仓库）。当 Compose 定义在运行时（而不只在镜像构建期间）使用仓库相对路径的文件时，这会很有用。
 
-**Custom Build Command**（自定义构建命令）和 **Custom Start Command**（自定义启动命令）会替换生成的 Compose 命令。除非命令自带 `-f` 或 `--env-file` 标志，否则 Coolify 会补上 Compose 文件和环境文件标志。填写覆盖值后，**Final Build Command (Preview)**（最终构建命令预览）或 **Final Start Command (Preview)**（最终启动命令预览）会显示 Coolify 将执行的命令。
+**Custom Build Command**（自定义构建命令）和 **Custom Start Command**（自定义启动命令）会替换生成的 Compose 命令。除非命令自带 `-f` 或 `--env-file` 标志，否则 Coolify 会补上 Compose 文件和环境文件标志。填写覆盖值后，**Final Build Command (Preview)**（最终构建命令预览）或 **Final Start Command (Preview)**（最终启动命令预览）会显示 Coolify 将执行的命令。对于不使用构建缓存的部署，Coolify 还会为尚不含 `--no-cache` 的自定义构建命令加上 `--no-cache`。
 
 自定义命令的路径请保持相对于 **基础目录（Base Directory）**，并使用 Coolify 解析的同一份 Compose 文件。否则，生成的域名、标签和变量可能与实际部署的服务对不上。
 
@@ -156,7 +160,7 @@ Resolved file: /deploy/compose.yaml
 
 ### 构建服务器与容器选项
 
-**Builder selection**（构建器选择）出现在非 Compose 的源码构建中。只有先把另一台服务器配置为[构建服务器](/core/infrastructure/servers/build-servers)，才选择专用构建器。Coolify 会在那台服务器上构建镜像并推送到所配置的镜像仓库，再由部署服务器拉取。此方式必须填写镜像仓库镜像名。
+**Builder selection**（构建器选择）出现在非 Compose 的源码构建中。只有先把另一台服务器配置为[构建服务器](/core/infrastructure/servers/build-servers)，才选择专用构建器。Coolify 会在那台服务器上构建镜像并推送到所配置的镜像仓库，再由部署服务器拉取。此方式必须填写镜像仓库镜像名。Docker Compose 和 Docker Image 应用则始终使用部署服务器，即便构建策略变更之前已设置过 **Builder selection**，也是如此。
 
 Nixpacks、Railpack、Static、Dockerfile 和 Docker Image 应用也会显示 **Custom Docker Options**。这些选项影响 Coolify 启动容器的方式，不会改变镜像构建。Docker Compose 应用则在 Compose 文件中定义等价的运行时配置。
 
@@ -166,7 +170,7 @@ Nixpacks、Railpack、Static、Dockerfile 和 Docker Image 应用也会显示 **
 
 **Watch Paths**（监听路径）每行接受一个模式。模式语法参见[按变更路径限制部署](/applications/deployments/automatic-deployments#按变更路径限制部署)。
 
-通过 GitHub App 或 GitLab 来源集成选择仓库时，才能使用 **Watch Paths**。从公开仓库 URL 或部署密钥创建的应用无法使用。
+通过 Git App 来源或部署密钥连接的应用可以使用 **Watch Paths**。从公开仓库 URL 创建的应用无法使用。
 
 该设置用于筛选哪些变更路径可以触发 webhook 部署。
 
@@ -181,6 +185,8 @@ Docker Compose 应用不显示 **Container image**（容器镜像）部分，因
 对于 Docker Image 应用，**Image** 和 **Tag** 标识 Coolify 拉取的镜像。
 
 对于源码构建，**Image** 填写 Coolify 构建后可推送的镜像名。私有镜像仓库需包含仓库主机名，例如 `ghcr.io/example/api`。如果设置了 **Tag**，Coolify 会在基于提交的标签之外再推送该标签。
+
+团队中每个源码构建的应用都需要有自己的镜像名。两个应用构建同一个镜像会推送相同的标签，其中一个就可能运行另一个的镜像。Coolify 会拒绝团队内其他应用已在构建的 **Image**，UI 和 API 中均是如此。与其他应用共用镜像名的应用，其部署也会失败并显示同样的消息。
 
 当应用使用 Docker Swarm、额外的部署服务器或独立的构建服务器时，必须填写输出镜像名。这些地方都必须能从镜像仓库拉取构建出的镜像。
 

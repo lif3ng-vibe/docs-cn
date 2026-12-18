@@ -47,7 +47,7 @@ git@github.com:coollabsio/coolify-examples.git
 
 打开一个项目，选择 **+ New**（新建），再选择 **Private Repository (with deploy key)**（私有仓库（带部署密钥））。
 
-选择服务器，选定已保存的私钥，粘贴 SSH URL，然后配置应用。
+选择服务器，选定已保存的私钥，粘贴 SSH URL，然后配置应用。使用[智能扫描](/applications/builds/smart-scan)来检测构建文件，并在继续之前审阅可选的环境变量模板导入。
 
 </Step>
 <Step>
@@ -79,6 +79,36 @@ SSH 密钥只提供仓库访问能力，部署如何触发还需要你来选择�
 
 </Tab>
 </Tabs>
+
+## SSH 主机密钥
+
+<Callout type="info" title="主机密钥固定需要 Coolify v4.7.0">
+  Coolify 自 v4.7.0 起固定（pin）Git 主机的 SSH 主机密钥。
+</Callout>
+
+Coolify 会在每次部署时检查 Git 主机的 SSH 主机密钥，因此部署无法从伪装成你的 Git 主机的机器上克隆。对于通过 SSH 克隆的应用，打开该应用并选择 **Git Source**（Git 来源），即可在 **SSH host keys**（SSH 主机密钥）中查看这些密钥。
+
+- **GitHub、GitLab.com 与 Bitbucket Cloud**：Coolify 只接受提供方发布的主机密钥。列表会以 **Published by the provider, used for every deployment**（由提供方发布，用于每次部署）标注这些密钥。
+- **其他 Git 主机**：首次部署时，Coolify 会保存主机发来的密钥。此后若密钥变更，部署将失败。Git 子模块的主机同样适用此规则。
+
+若要在首次部署前保存自托管 Git 主机的密钥，请选择 **Fetch current host key**（获取当前主机密钥），将指纹与 Git 主机管理员提供的指纹比对，然后选择 **Accept**（接受）。
+
+### 主机密钥变更时
+
+部署会失败，部署日志会显示 Git 主机发来的 SSH 主机密钥既不是已保存的密钥，也不是已发布的密钥。这可能是一次攻击。
+
+1. 向 Git 主机的管理员确认密钥是否变更。
+2. 打开 **Git Source**（Git 来源），在 **SSH host keys**（SSH 主机密钥）中选择 **Fetch current host key**（获取当前主机密钥）。
+3. 仅当指纹与管理员提供的指纹一致时才选择 **Accept**（接受）；否则选择 **Decline**（拒绝）。
+4. 重新部署应用。
+
+如果 GitHub 或 Bitbucket Cloud 变更了密钥，**Fetch current host key**（获取当前主机密钥）会从提供方的官方 HTTPS 端点读取新密钥。如果 GitLab.com 变更了密钥，请将指纹与 [docs.gitlab.com](https://docs.gitlab.com/user/gitlab_com/#ssh-known_hosts-entries?utm_source=coolify.io) 上的密钥比对。
+
+### 手动添加或移除主机密钥
+
+要添加密钥，请选择 **Edit manually**（手动编辑），在 **Known hosts**（已知主机）中按 `host key-type key` 格式为每把密钥输入一行。自定义 SSH 端口请使用 `[host]:port` 形式，例如 `[git.example.com]:2222 ssh-ed25519 AAAA...`。不支持哈希主机与注释，也无法为 GitHub 或 Bitbucket Cloud 添加密钥。最后选择 **Save changes**（保存更改）。
+
+要移除已保存的密钥，请选择它旁边的删除图标，然后确认 **Remove host key**（移除主机密钥）。下一次部署会直接保存当时 Git 主机发来的密钥，不做检查。
 
 ## 密钥范围
 
