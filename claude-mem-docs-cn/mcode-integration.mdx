@@ -1,0 +1,73 @@
+---
+title: MiniMax Code 集成
+description: 为 MiniMax Code（mcode）提供记忆——基于 hook 的观察记录、会话启动上下文、会话摘要与 MCP 记忆检索
+icon: terminal
+---
+
+## 概览
+
+MiniMax Code 集成让 `mcode` 智能体拥有与 Claude Code 相同的记忆。它做四件事：
+
+1. **观察记录**：MiniMax Code 的生命周期 hook 把每次工具调用发送给 Claude-Mem worker，observer 会据此撰写观察记录（observation）
+2. **上下文**：`SessionStart` hook 把你的记忆作为 `hookSpecificOutput.additionalContext` 返回
+3. **会话摘要**：`Stop` hook 根据 MiniMax Code 发送的最后一条助手消息撰写摘要
+4. **MCP 检索工具**：Claude-Mem MCP server 为 MiniMax Code 提供 `mcp__claude-mem__*` 记忆检索工具
+
+<Info>
+MiniMax Code 从其数据目录 `$MINIMAX_DATA_DIR`（默认 `~/.minimax`）中的 `hooks.json` 读取用户 hook，从 `mcp.json` 读取 MCP server。安装器会把 Claude-Mem 的 hook 加入前者，把 `claude-mem` MCP server 加入后者。你的其他 hook 与 MCP server 保持不变。
+</Info>
+
+## 要求
+
+- MiniMax Code 0.7.10（`npm install -g @minimax-ai/code`），即经过测试的版本，运行于 Linux。
+- 任意 MiniMax Code 模型或 provider。这些 hook 不依赖模型。
+
+## 安装
+
+```bash
+npx claude-mem install --ide mcode
+```
+
+或者直接管理本集成：
+
+```bash
+npx claude-mem mcode install
+npx claude-mem mcode status
+npx claude-mem mcode uninstall
+```
+
+安装器会在 `hooks.json` 旁边保存一份备份（`hooks.json.bak-YYYYMMDD`，每天一次）。如果 `hooks.json` 不是 JSON 对象，安装器会中止且不做任何改动。请启动一个新的 MiniMax Code 会话（session）以加载这些 hook。
+
+## 验证
+
+1. 运行 `npx claude-mem mcode status`。它会打印 `MiniMax Code hooks: installed`。
+2. 在一个项目中启动新的 `mcode` 会话，并让智能体读取一个文件。
+3. 在查看器 UI 中观察观察记录的到达。
+4. 在新会话中，`Hook · SessionStart` 通知会显示注入的记忆。让 `mcode` 检索你的记忆；它会使用 `mcp__claude-mem__*` 工具。
+
+当四个 hook 事件之一或 `claude-mem` MCP server 在文件中缺失时，`status` 显示 `incomplete`（请重新运行 `npx claude-mem mcode install`）；当 `hooks.json` 中 `enabled` 不为 true 时显示 `disabled`；当文件中完全没有 Claude-Mem hook 时显示 `not installed`；当 `hooks.json` 或 `mcp.json` 不是合法 JSON 时显示 `unreadable config`。
+
+## 事件映射
+
+| MiniMax Code hook 事件 | Claude-Mem 事件 | 备注 |
+| --- | --- | --- |
+| `SessionStart` | worker start, then `context` | 记忆作为 `hookSpecificOutput.additionalContext` 返回 |
+| `UserPromptSubmit` | `session-init` | |
+| `PostToolUse` | `observation` | `read`、`write`、`edit`、`bash`、`grep`、`glob` 及其他内置工具按其 Claude Code 名称记录 |
+| `Stop` | `summarize` | 使用 `last_assistant_message` |
+
+## 限制
+
+- **10 秒 hook 超时**：MiniMax Code 会跳过任何 `timeout` 超过 10 秒的 hook，因此每个 hook 都使用 10。
+- **所有 hook 共用一个开关**：只有当 `hooks.json` 顶层的 `enabled` 为 `true` 时，MiniMax Code 才会运行其中的 hook；键缺失即视为关闭。安装器在该键缺失时会将其设为 `true`，这也会同时打开该文件中你自己的任何 hook。它会保留你设置的 `false`，此时 `status` 显示 `disabled`。
+- **不注册 `PreToolUse`**：它的输出可能阻止或改写工具调用，因此 Claude-Mem 不注册它。
+- **无 transcript**：会话结束时 MiniMax Code 会删除 hook 的 `transcript_path` 文件，因此 Claude-Mem 不读取它。
+- **仅用户级**：项目级 hook（`.minimax/hooks.json`）与项目级 MCP（`.mcp.json`）不会被改动。
+
+## 卸载
+
+```bash
+npx claude-mem mcode uninstall
+```
+
+它只从 `hooks.json` 中移除 Claude-Mem 的 hook，并从 `mcp.json` 中移除 `claude-mem` server。`npx claude-mem uninstall` 在完整卸载时做同样的处理。你在 `~/.claude-mem/` 中的记忆不会被删除。

@@ -1,0 +1,48 @@
+---
+title: Screenpipe 集成
+description: "通过内置的 Screenpipe 技能，把筛选后的屏幕与会议上下文引入 claude-mem"
+---
+
+[Screenpipe](https://screenpipe.com) 会在你的电脑上记录屏幕文字与音频。内置的 `screenpipe` 技能让你能从 Claude Code 召回（recall）这些上下文，并把筛选出的事实保存（save）进 claude-mem，供以后的会话（session）使用。
+
+## 设置
+
+1. 安装 [Screenpipe](https://screenpipe.com)，授予其录制权限，并让它在 Claude Code 所在的同一台电脑上保持运行。
+2. [安装 claude-mem](/installation) 并重启 Claude Code。该技能随插件一起分发；无需额外的 MCP server 或软件包。
+3. 调用该技能：
+
+```text
+/claude-mem:screenpipe Find the release discussion from my meetings this morning.
+```
+
+要保存有用的上下文，请在请求中说明这一点：
+
+```text
+/claude-mem:screenpipe Find yesterday's API design discussion and remember the decisions in this project.
+```
+
+该技能会在一个有界的时间窗口内搜索，用来源 ID 与时间戳汇总匹配的屏幕文字或音频转写（transcript），并且只在你要求时才保存选中的笔记。已保存的笔记使用现有的本地 worker 观察记录（observation）API，可通过 claude-mem 的记忆搜索工具检索。
+
+```text
+Before: claude-mem recalls your agent sessions.
+After:  Screenpipe screen/audio search -> selected context -> claude-mem observation
+```
+
+## 配置与隐私
+
+该辅助脚本要求 Node.js 20+（claude-mem 本身已要求）。它默认连接 `http://127.0.0.1:3030` 的 Screenpipe。若要使用其他本地端口，请在智能体的环境中设置 `SCREENPIPE_URL`；若 Screenpipe 要求 bearer 认证，则设置 `SCREENPIPE_API_KEY`。不要把 API 密钥放进提示词或命令行参数。
+
+搜索默认针对屏幕文字、每页 20 条结果，并带显式的时间窗口。会议类查询会请求音频。该辅助脚本返回的是文字与来源元数据，而非截图或音频文件。过长的文字会标记为已截断。
+
+这些 HTTP 请求发往本地服务，但**取回的文字会进入智能体的对话**，并被发送到其配置的 AI 提供商（provider）。搜索结果会包在 `<private>` 标签（私密标签）里，因此 claude-mem 的自动捕获（automatic capture）不会存储它们；只有你要求保存的笔记才会入库。已保存笔记的存储方式与任何其他 claude-mem 记忆相同：存入本地数据库；若云同步开启，也会存入你的云端账户。请选择窄的主题、应用与时间窗口。
+
+保存操作使用 claude-mem 正在运行的本地 worker——通过 `CLAUDE_MEM_WORKER_PORT` 或 `~/.claude-mem/settings.json` 找到它。托管服务（hosted server）模式与远程 Screenpipe 实例不受这个基础集成的支持。它不会开启录制、不会周期性轮询，也不会批量同步历史。
+
+## 故障排查
+
+- **连接失败或超时**：检查 Screenpipe 或 claude-mem worker 是否在配置的地址上运行。连接失败时该辅助脚本会报错退出，而不会把失败报告成空的搜索结果或成功的导入。
+- **HTTP 401/403**：检查 Screenpipe 的 API 密钥设置与 `SCREENPIPE_API_KEY`。
+- **无匹配结果**：确认 Screenpipe 录制了所请求的时间段，并检查时区、内容类型与应用过滤条件。
+- **保存未确认**：重试前先保留选中的笔记并检查记忆，因为连接失败可能发生在 worker 已将其入库之后。
+
+提交支持报告时，请附上所执行的操作与辅助脚本的报错；除非你有意分享，否则不要包含录制的文字与凭据。

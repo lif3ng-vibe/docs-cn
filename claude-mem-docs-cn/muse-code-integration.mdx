@@ -1,0 +1,121 @@
+---
+title: Muse Code 集成
+description: "为 Muse Code——Meta 的终端编码智能体——提供持久记忆：基于 hook 的观察记录（observation）、会话启动上下文、会话摘要、MCP 记忆检索、读取上下文与子智能体上下文"
+icon: terminal
+---
+
+## 概览
+
+Muse Code 集成为你的 Muse 智能体提供与 Claude Code 相同的记忆。下一次 Muse 会话（session）会从上一次结束的地方继续。它做五件事：
+
+1. **观察记录（observation）**：Muse 的生命周期 hook 把每次工具调用发送给 Claude-Mem worker 服务，观察者（observer）据此写入观察记录
+2. **上下文**：`SessionStart` hook 以 `hookSpecificOutput.additionalContext` 的形式返回你的记忆——与 Claude Code 使用的信封格式相同。压缩（compaction）之后也会运行（`SessionStart` 且 `source` 设为 `compact`）
+3. **会话摘要**：`Stop` hook 依据 Muse 发送的最后一条助手消息写入一份摘要
+4. **MCP 检索工具**：Claude-Mem MCP 服务器向 Muse 提供 `mcp__claude_mem__*` 记忆检索工具（Muse 用下划线书写服务器名）
+5. **读取与子智能体（subagent）上下文**：在主会话中执行 `read_file` 之前，`PreToolUse` hook 会把该文件的记忆时间线（memory timeline）作为上下文加入，且从不阻断读取。新的子智能体会带着你的记忆时间线启动
+
+<Info>
+Muse Code 从 `~/.config/muse/settings.json` 的 `hooks` 键读取用户 hook，从 `mcpServers` 键读取 MCP 服务器。安装器会把 Claude-Mem 的 hook 和 `claude-mem` MCP 服务器添加进该文件，并保留你其余的 Muse 设置、hook 与 MCP 服务器。
+</Info>
+
+## 要求
+
+- Muse Code（`muse` 命令），版本 1.4.25（已测试的版本）。本集成已在 macOS 上验证；Windows 与 Linux 未测试。
+- 任意 Muse 模型。这些 hook 不依赖 Muse 所用的模型。
+- Claude-Mem 运行在你的计算机上，无需 CMEM Pro。
+
+## 安装
+
+```bash
+npx claude-mem install --ide muse-code
+```
+
+或直接管理本集成：
+
+```bash
+npx claude-mem muse-code install
+npx claude-mem muse-code status
+npx claude-mem muse-code uninstall
+```
+
+安装器会读取 `~/.config/muse/settings.json`，在旁边保存一份备份（`settings.json.bak-YYYYMMDD`，每天一次，仅你本人可读），然后一步写入新文件。如果该文件不存在，安装器会创建它并把 `schema_version` 设为 `1`。如果该文件不是合法 JSON，或 `hooks`、`mcpServers` 不是对象，或 Claude-Mem 用到的某个事件不是列表，安装器会停止且不做任何更改。
+
+启动一个新的 Muse 会话，让 Muse 读取新设置。
+
+## 验证
+
+1. 运行 `npx claude-mem muse-code status`。它会输出 `Muse Code hooks: installed`。缺少某个 hook 或 `claude-mem` MCP 服务器时输出 `incomplete`，两者都不在时输出 `not installed`，文件无法读取时输出 `unreadable settings`。参见[故障排查](#故障排查)。
+2. 在某个项目中启动一个新的 Muse 会话，让智能体读取一个文件。
+3. 在查看器中留意观察记录的到达。
+4. 在一个受信任目录（trusted folder）中的新会话里，让 Muse 检索你的记忆。它会使用 `mcp__claude_mem__*` 工具。
+
+## 捕获与发送的内容
+
+- **捕获的内容**：你的提示词、每次工具调用（名称、输入与结果，包括失败的调用），以及每轮的最后一条助手消息。
+- **去向**：这些 hook 会把数据发送给你计算机上的 Claude-Mem worker。worker 再把它发送给你用 `CLAUDE_MEM_PROVIDER` 选择的观察者（默认为 Claude，经由你的 Claude 账户）来撰写观察记录与摘要。记忆存储在 `~/.claude-mem/` 中。
+- **退出捕获**：把文本包裹进 [`<private>` 标签](/usage/private-tags)使其不进入记忆；在 `CLAUDE_MEM_SKIP_TOOLS` 中列出要跳过的工具（使用 Muse 的工具名，如 `search`，即可生效）；或运行 `npx claude-mem muse-code uninstall`。
+
+## 事件映射
+
+| Muse hook 事件 | Claude-Mem 事件 | 说明 |
+| --- | --- | --- |
+| `SessionStart` | worker 启动，随后 `context` | 以 `hookSpecificOutput.additionalContext` 返回记忆；压缩之后也会运行 |
+| `UserPromptSubmit` | `session-init` | |
+| `PreToolUse` | `file-context` | 仅针对 `read_file`（matcher `^read_file$`）；把该文件的[记忆时间线](/file-read-gate)作为上下文加入，且从不阻断读取。仅限主会话：子智能体的 `read_file` 不会获得文件上下文 |
+| `PostToolUse` | `observation` | Muse 工具名会做映射，见下文 |
+| `PostToolUseFailure` | `observation` | 记录为一次失败的工具调用，附 Muse 的 `error` 文本 |
+| `Stop` | `summarize` | 使用 `last_assistant_message` |
+| `SubagentStart` | `subagent-context` | 子智能体与主会话一样，带着你的记忆时间线启动 |
+| `SubagentStop` | `subagent-stop` | |
+| `SessionEnd` | `session-end` | |
+
+每个 hook 都是一条 shell 命令（Bun 运行时加上 worker 脚本，两者都加引号），使用 matcher `*`（`PreToolUse` 除外，它使用 `^read_file$`），并各有以秒计的 `timeout`：worker 启动与上下文为 60，`session-init` 与 `file-context` 为 15，`observation` 与 `summarize` 为 120，`subagent-context` 为 20，`subagent-stop` 与 `session-end` 为 30。
+
+### 工具名称
+
+Muse 以 snake_case 命名其工具。Claude-Mem 会映射其中与 Claude Code 工具直接对应的那部分：
+
+| Muse 工具 | 记录为 |
+| --- | --- |
+| `bash` | `Bash` |
+| `read_file` | `Read` |
+| `write_file` | `Write` |
+| `edit_file` | `Edit` |
+| `search` | `Grep` |
+| `web_fetch` | `WebFetch` |
+
+其余工具保留 Muse 原名，包括 MCP 工具（`mcp__<server>__<tool>`）以及 `subagent_spawn` 与 `subagent_wait`。对于 `Read`、`Write` 与 `Edit`，Claude-Mem 会在工具输入中加入一个 `file_path`——即 Muse 发送的 `path`，以 Muse 的工作目录为基准解析。原始 `path` 保留不变。
+
+### 子智能体
+
+在 Muse 子智能体内完成的工作会记录在父会话之下，因此一个任务始终留在同一个会话中。Muse 只在受信任目录中运行子智能体。子智能体启动时，Claude-Mem 会把你的记忆时间线加入其中。Muse 不会把父会话的上下文交给子智能体，因此时间线不会被发送两次。Muse 自身在每轮之后运行的目标提醒（goal-reminder）不属于你的工作，Claude-Mem 会忽略它，也不向其发送时间线。
+
+## 限制
+
+- **Muse 应用**：Muse 应用（云端）没有自定义 MCP 服务器的官方设置，因此本集成不覆盖它；它与 Muse Code CLI 配合工作。
+- **仅用户级**：这些 hook 写入 `~/.config/muse/settings.json`，因此在每个目录中都会运行，无论是否受信任。Claude-Mem 不会写入项目级 `.muse/hooks.json` 或 Muse 插件——二者任何之一与用户级 hook 并存，都会让每个 hook 运行两次。
+- **记忆检索需要受信任目录**：Muse 只在受信任工作区中加载 MCP 服务器（包括用户级的 `claude-mem` 服务器）。在不受信任目录中，这些 hook 仍会记录你的工作并在会话开始时加载记忆，但 `mcp__claude_mem__*` 工具不在其中。请在 Muse 中信任该目录，或以 `--trust-workspace` 启动 `muse`。
+- **只注入读取上下文，从不阻断**：在主会话中执行 `read_file` 之前，`PreToolUse` hook 会把该文件的记忆时间线作为上下文加入；子智能体的 `read_file` 不会获得文件上下文。该 hook 从不阻断或改写读取。[File Read Gate](/file-read-gate) 的阻断文案提到的是 Claude Code 的 MCP 工具，而 Muse 只在受信任目录中加载 MCP，因此一旦阻断，可能把模型引向它并不具备的工具。
+- **无 `PermissionRequest`**：Claude-Mem 没有针对它的处理器。
+- **无 transcript**：Muse 不发送 transcript 文件，因此摘要来自最后一条助手消息。
+- **不展开 `~`**：Muse 不会在文件路径中展开 `~`。它读取的是 `<folder>/~/x`，Claude-Mem 也会记录同样的路径。
+- **部分工具直接透传**：Muse 工具 `apply_patch` 与 `bash_input` 不做映射。测试中要求 Muse 使用 `apply_patch` 时，它改用了 `edit_file`，因此未见该工具出现。用 `apply_patch` 做出的编辑可能不会被记录为已修改的文件。
+- **同时写入设置**：如果 Muse 与安装器同时写 `settings.json`，后写入者胜出。
+- **仅限 macOS**：只有 macOS 经过验证。
+
+## 故障排查
+
+- **hook 不运行**：运行 `npx claude-mem muse-code status`，然后启动一个新的 Muse 会话。Muse 在会话开始时读取设置。
+- **Muse 没有 `mcp__claude_mem__*` 工具**：目录不受信任。请在 Muse 中信任它，或以 `--trust-workspace` 启动 `muse`。
+- **状态显示 incomplete**：某个 hook 或 `claude-mem` MCP 服务器已从 `~/.config/muse/settings.json` 中移除。状态行会指明缺失项。请再次运行 `npx claude-mem muse-code install`。
+- **状态显示 unreadable settings**：`~/.config/muse/settings.json` 不是合法 JSON，或 `hooks`、`mcpServers` 不是对象。请修复该文件，然后运行 `npx claude-mem muse-code install`。
+- **找不到 Bun**：这些 hook 以绝对路径运行 Bun。如果你移动或重装了 Bun，请再次运行 `npx claude-mem muse-code install`。
+- **更多细节**：Claude-Mem 把日志写入 `~/.claude-mem/logs/`。
+
+## 卸载
+
+```bash
+npx claude-mem muse-code uninstall
+```
+
+这只会从 `~/.config/muse/settings.json` 中移除 Claude-Mem 的 hook 和 `claude-mem` MCP 服务器；你其余的设置、hook 与 MCP 服务器保留不变。`npx claude-mem uninstall` 在完整卸载过程中执行同样的操作。你在 `~/.claude-mem/` 中的记忆不会被删除。

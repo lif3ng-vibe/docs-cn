@@ -1,0 +1,92 @@
+---
+title: ZCode 集成
+description: 为 ZCode Desktop 提供记忆——基于 hook 的观察记录（observation）、会话（session）启动上下文、会话摘要与 MCP 记忆搜索
+icon: terminal
+---
+
+## 概览
+
+ZCode 集成为你的 ZCode 智能体提供与 Claude Code 相同的记忆。下一个 ZCode 会话会从上一个会话中断的地方继续。它做四件事：
+
+1. **观察记录**：ZCode 的生命周期 hook 把每次工具调用发送给 Claude-Mem worker，观察者据此写入观察记录
+2. **上下文**：`SessionStart` hook 以 `hookSpecificOutput.additionalContext` 返回你的记忆，与 Claude Code 使用的信封格式相同
+3. **会话摘要**：`Stop` hook 根据 ZCode 发送的最后一条助手消息写一份摘要
+4. **MCP 搜索工具**：Claude-Mem MCP server 为 ZCode 提供 `mcp__claude-mem__*` 记忆搜索工具
+
+<Info>
+ZCode 从 `~/.zcode/cli/config.json` 的 `hooks.events` 读取用户 hook，从 `mcp.servers` 读取 MCP server。安装器会把 Claude-Mem 的 hook 与 `claude-mem` MCP server 添加到该文件，并保留你的其他 ZCode 设置、hook 与 MCP server。hook 与 MCP 服务参见 ZCode 文档的 [hooks](https://zcode.z.ai/en/docs/hooks) 与 [MCP services](https://zcode.z.ai/en/docs/mcp-services)。
+</Info>
+
+## 要求
+
+- ZCode Desktop 4.0.0（已测试的版本）。本集成在 macOS（Apple Silicon）上验证通过。Windows 与 Linux 未测试。
+- 任意 ZCode 模型套餐。这些 hook 不依赖 ZCode 所用的模型。
+- Claude-Mem 运行在你的电脑上。无需 CMEM Pro。
+
+## 安装
+
+```bash
+npx claude-mem install --ide zcode
+```
+
+或直接管理该集成：
+
+```bash
+npx claude-mem zcode install
+npx claude-mem zcode status
+npx claude-mem zcode uninstall
+```
+
+安装器会读取 `~/.zcode/cli/config.json`，在旁边保存一份备份（`config.json.bak-YYYYMMDD`，每天一次，仅你可读），然后一步写入新文件。如果该文件不是合法 JSON，或 `hooks`、`hooks.events`、`mcp`、`mcp.servers` 中有哪一个不是对象，安装器会停止且不做任何改动。
+
+你无需重启 ZCode。开始一个新的 ZCode 会话，或运行 `/reload`，让 ZCode 读取新配置。
+
+## 验证
+
+1. 运行 `npx claude-mem zcode status`。它会打印 `ZCode hooks: installed`；当 `hooks.enabled` 不为 `true` 时打印 `disabled`，当某个 hook 或 `claude-mem` MCP server 缺失时打印 `incomplete`。参见[故障排查](#故障排查)。
+2. 在一个项目里开始新的 ZCode 会话，让智能体读取一个文件。
+3. 在查看器（viewer UI）中确认观察记录已到达。
+4. 在新会话中让 ZCode 搜索你的记忆，它会使用 `mcp__claude-mem__*` 工具。
+
+## 捕获与发送的内容
+
+- **捕获的内容**：你的提示词、每次工具调用（名称、输入与结果，包括失败的调用），以及每轮的最后一条助手消息。
+- **去向**：hook 把这些发送给你电脑上的 Claude-Mem worker。worker 再把它们发给你用 `CLAUDE_MEM_PROVIDER` 选择的观察者（默认为 Claude，走你的 Claude 账户），由其撰写观察记录与摘要。记忆存储在 `~/.claude-mem/`。
+- **退出捕获**：把文本包进 [`<private>` 标签](/usage/private-tags)使其不入记忆；把工具列入 `CLAUDE_MEM_SKIP_TOOLS` 跳过它们；或运行 `npx claude-mem zcode uninstall`。
+
+## 事件映射
+
+| ZCode hook 事件 | Claude-Mem 事件 | 说明 |
+| --- | --- | --- |
+| `SessionStart` | worker 启动，然后 `context` | 记忆以 `hookSpecificOutput.additionalContext` 返回 |
+| `UserPromptSubmit` | `session-init` | |
+| `PostToolUse` | `observation` | ZCode 发送的是 Claude Code 的工具名（`Read`、`Edit`、`Bash` 等） |
+| `PostToolUseFailure` | `observation` | 以失败工具调用记录，附 ZCode 的 `error` 文本 |
+| `Stop` | `summarize` | 使用 `last_assistant_message` |
+
+每个 hook 都是 `process` 类型 hook（Bun 运行时加 worker 脚本，不经 shell），使用匹配器 `*`，并拥有各自的 `timeoutMs`，因此全局 `hooks.timeoutMs` 偏低也不会截断 worker 的启动。安装器只在 `hooks.enabled` 缺失时才把它设为 `true`。
+
+## 限制
+
+- **不支持 `PreToolUse`**：它的输出可以阻止或改写工具调用，因此 Claude-Mem 不注册它。
+- **不支持 `PermissionRequest`**：Claude-Mem 没有对应的处理器。
+- **不支持 `SessionEnd`**：ZCode 没有该事件。`Stop` hook 负责写摘要。
+- **无 transcript**：ZCode 会在 hook 运行后删除其 `transcript_path` 文件，因此 Claude-Mem 不读取它。
+- **所有 hook 共用一个开关**：ZCode 只在 `hooks.enabled` 为 `true` 时运行 hook，键缺失即视为关闭。安装器会把它设为 `true`，这也会一并开启该文件里你自己的其他 hook，并会打印数量。如果你有其他 hook，卸载时会保留 `hooks.enabled: true`。
+- **仅用户作用域**：工作区配置（`<project>/.zcode/config.json`、`zcode.json`）与 ZCode 插件不会被改动。
+
+## 故障排查
+
+- **hook 不运行，或状态显示 disabled**：检查 `~/.zcode/cli/config.json` 中的 `hooks.enabled` 是否为 `true`。键缺失即视为关闭。安装器会保留你的 `false` 并打印警告。将其设为 `true`，然后开始新会话或运行 `/reload`。
+- **状态显示 incomplete**：`~/.zcode/cli/config.json` 中的某个 hook 或 `claude-mem` MCP server 被移除了。状态行会指明缺少什么。再次运行 `npx claude-mem zcode install`。
+- **找不到 Bun**：hook 通过绝对路径运行 Bun。如果你移动或重装了 Bun，请再次运行 `npx claude-mem zcode install`。
+- **改动未生效**：开始一个新的 ZCode 会话，或运行 `/reload`。
+- **更多细节**：ZCode 的日志写在 `~/.zcode/v2/logs/`，Claude-Mem 的日志写在 `~/.claude-mem/logs/`。
+
+## 卸载
+
+```bash
+npx claude-mem zcode uninstall
+```
+
+这一步只从 `~/.zcode/cli/config.json` 移除 Claude-Mem 的 hook 与 `claude-mem` MCP server。你的其他设置、hook 与 MCP server 均保留。`npx claude-mem uninstall` 在完整卸载流程中做同样的事。你在 `~/.claude-mem/` 中的记忆不会被删除。

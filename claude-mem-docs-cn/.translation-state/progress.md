@@ -23,7 +23,7 @@
 | B3 | usage/ 全目录：modified 13（openai-compatible-provider 全站最大单页 +831）+ added 4（backups / import-providers / my-work / teambrain） | 17 | ✅ |
 | B4 | architecture/ 深度页：architecture/ 5 modified + 根部 architecture-evolution / hooks-architecture / file-read-gate / hosted-server / cloud-sync | 10 | ✅ |
 | B5 | Agent Frameworks 新组 20 页：ag2 / agno / autogen / claude-agent-sdk / crewai / dify / elizaos / google-adk / haystack / langgraph / llamaindex / microsoft-agent-framework / n8n / openai-agents / pipecat / pydantic-ai / smolagents / strands-agents / vercel-ai-sdk / vercel-chat | 20 | ✅ |
-| B6 | 其余新 integration/导出迁移 27 页：aider / amp / atomcode / cline / contextforge / copilot-vscode / devin / eve / agrasandhany / hermes / hermes-desktop / hindsight-export / junie / kilo / kiro / mcode / muse-code / obsidian / omo-native / openhands-agent-canvas / qoder / screenpipe / zcode / zed / notion-export / gbrain-export / gbrain-import | 27 | ⬜ |
+| B6 | 其余新 integration/导出迁移 27 页：aider / amp / atomcode / cline / contextforge / copilot-vscode / devin / eve / agrasandhany / hermes / hermes-desktop / hindsight-export / junie / kilo / kiro / mcode / muse-code / obsidian / omo-native / openhands-agent-canvas / qoder / screenpipe / zcode / zed / notion-export / gbrain-export / gbrain-import | 27 | ✅ |
 | B7 | 小目录与杂项：gemini-cli/setup、grok-build/index（新目录 2）+ cursor/ 3 + grok-bot/index + antigravity-cli/setup + configuration/litellm-gateway + kimi-integration / openclaw-integration / t3code-integration / cmem-pro-headless | 12 | ⬜ |
 | B8 | 终检：docs.json 与上游全量对账收口 + validate/export/prefix 全链构建演练 + 锚点核对（verify-anchors-cn）+ residue + CJK 粗体闭合 + README 页数/快照刷新 + progress 对齐 + STATUS=done | 0 | ⬜ |
 
@@ -47,6 +47,8 @@
 
 - [x] B5 智能体框架新组 20 页（2026-12-18）：4 个子代理 × 5 页模板批全译 + 各自锚点映射；docs.json 新增「智能体框架」组（icon robot，20 条目按上游顺序，位于配置与开发之后、托管服务之前）；批内术语 sweep：handoff 统一「交接」（crewai/llamaindex 两页 交接信息→交接）、attribution 统一「归属」（google-adk 归因→归属）
 
+- [x] B6 integration/导出迁移 27 页（2026-12-18）：6 个子代理批（C1 aider/amp/atomcode/cline/contextforge、C2 copilot-vscode/devin/eve/agrasandhany/hermes、C3 hermes-desktop/junie/kilo/kiro/mcode、C4 muse-code/obsidian/omo-native/openhands-agent-canvas/qoder、C5 screenpipe/zcode/zed/notion-export/hindsight-export/gbrain-export/gbrain-import）全译 + 锚点映射；docs.json「配置与开发」组按上游精确顺序 +27 条目；修复 B6-C1 两处 MDX 兼容问题（aider description YAML 冒号加引号、amp autolink→markdown 链接），后续批 prompt 已带此教训。validate 绿
+
 ## 下一步
 
-B5 validate 收批（等 B6 预启动批的半成品文件写完）→ B6 其余 integration/导出迁移 22 页（5 批 × 4-5 页，C1 批 aider/amp/atomcode/cline/contextforge 进行中）。
+B7 小目录与杂项 12（gemini-cli/setup、grok-build/index 新目录 2 + docs.json 两新组；cursor/ 3 + grok-bot/index + antigravity-cli/setup + configuration/litellm-gateway + kimi/openclaw/t3code/cmem-pro-headless 8 modified）→ B8 终检收官。

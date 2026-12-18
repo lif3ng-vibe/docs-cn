@@ -1,0 +1,109 @@
+---
+title: GBrain 导出
+description: 把每条新的 claude-mem 观察记录（observation）作为一个页面写入 gbrain brain
+---
+
+claude-mem 可以把每条新入库的观察记录写入 [gbrain](https://github.com/garrytan/gbrain) brain（MIT 许可，Markdown 页面加一个带类型的图）。这些页面随后就能在 gbrain 中与你已存放在那里的笔记一起被搜索、被链接。
+
+这是一次**导出**。claude-mem 通过你已经在用的 `gbrain` 命令把新观察记录推送出去。它不会把 gbrain 页面导入回 claude-mem（那是单独的 [GBrain 导入](/gbrain-import) 命令），也不改变 claude-mem 自己的捕获、搜索或召回。导出默认关闭、在后台运行，绝不会拖慢或破坏捕获：如果 gbrain 缺失或一次写入失败，错误会被记录，捕获照常进行。
+
+写入走的是 `gbrain put`，即 gbrain `put_page` 操作对应的命令。这一条命令同时覆盖本地 brain 的页面写入，以及已把 `gbrain` 指向远程 brain 的瘦客户端（thin client）的页面写入。默认的本地安装把数据保存在 PGLite 中，它只有一个写入者，因此导出不会另起一个 `gbrain serve`。
+
+## 要求
+
+- 已安装 gbrain，且有一个你已经在用的 brain。`gbrain put` 必须能在运行 claude-mem worker 的同一账户下工作。已针对 gbrain 0.60.844.0（`#stable`）验证。
+- worker 的 `PATH` 上有 `gbrain` 二进制，或在 `CLAUDE_MEM_GBRAIN_BIN` 中给出绝对路径。
+- 任何能运行 claude-mem 与 gbrain 的操作系统。
+
+## 设置
+
+1. **确认 gbrain**：在一个能看到与 worker 相同主目录的终端里：
+
+```bash
+gbrain --version
+which gbrain
+```
+
+`which gbrain` 会打印出你要用的路径——当 worker 的 `PATH` 比你 shell 的短时（GUI 启动的 worker 常见情况）就需要它。尚未初始化的 brain 需要按 gbrain 自己的安装指南执行一次 `gbrain init --pglite --no-embedding`。如果你已经在用 gbrain，跳过这一步。
+
+2. **配置 claude-mem**：在 `~/.claude-mem/settings.json` 中配置：
+
+```json
+{
+  "CLAUDE_MEM_GBRAIN_ENABLED": "true",
+  "CLAUDE_MEM_GBRAIN_BIN": "/absolute/path/from/which/gbrain"
+}
+```
+
+`CLAUDE_MEM_GBRAIN_BIN` 在 worker 的 `PATH` 已能找到它时可以保持 `"gbrain"`。每个设置项也可以用同名环境变量提供。
+
+3. **重启 worker**，让它重新加载设置：
+
+```bash
+npx claude-mem restart
+```
+
+| 设置 | 默认值 | 说明 |
+|---------|---------|-------------|
+| `CLAUDE_MEM_GBRAIN_ENABLED` | `false` | 开启导出 |
+| `CLAUDE_MEM_GBRAIN_BIN` | `gbrain` | 命令名，或指向二进制的绝对路径 |
+| `CLAUDE_MEM_GBRAIN_SLUG_PREFIX` | `claude-mem` | slug 前缀。可用字母、数字、`.`、`_`、`-`，段之间可用 `/` |
+
+这些设置仅限文件与环境变量。查看器不会写入它们。
+
+## 写入的内容
+
+两类页面，都是 `type: note`：
+
+- **每条观察记录一个页面**，位于 `<prefix>/obs/<source id>/<observation id>`。正文包含标题、副标题、叙述、事实、文件清单、概念，以及一行观察记录 id、类型、项目、会话（session）id 与入库时间。一个 wikilink 指向项目页面——gbrain 就是以这种方式记录链接的。
+- **每个项目一个项目页面**，位于 `<prefix>/projects/<name>-<8 个十六进制字符>`，在该项目首次导出时写入。十六进制部分是项目名的哈希，因此 `org/repo` 与 `org-repo` 会留在不同页面上。其文字此后不再变化。观察记录链接到它，因此 `gbrain backlinks` 会列出这些观察记录。
+
+source id 是首次写入时在 `~/.claude-mem/gbrain-export-source-id` 中创建的随机 id。观察记录 id 是每台计算机本地的，因此 source id 能避免两台导出到同一 brain 的计算机共用一个 slug。它不是秘密，也不与任何账户绑定。
+
+每次写入都发送一个稳定的 `request_id`。同一页面的重试发送同一个 id——这正是 gbrain「重放一次写入而不是再次生效」的规则。导出不传 `--force`，因此已存在的页面保持原样，包括你编辑过的页面。
+
+其余一律不发送：无提示词、无 transcript、无设置、无凭据。文本就是 claude-mem 存下的观察记录。既有历史不回填，批量记忆文件摄取也不导出。在瘦客户端上，`gbrain put` 会把页面发送到该客户端已连接的 brain。
+
+## 行为方式
+
+- **仅限新观察记录**：导出与 Notion 及 Hindsight 导出走同一个保存路径，且只针对刚入库的行。被 claude-mem 合并进既有行的重复观察记录不会再次发送。
+- **每条观察记录一个页面**：slug 就是页面。重试使用同一个请求 id。当 gbrain 回答 `revision_required`（页面已存在）或 `idempotency_conflict`（这个请求 id 已被使用）时，导出把它计为已完成，不再写第二个页面。
+- **不阻塞**：观察记录进入内存队列（最多 1,000 条；超过后最旧的被丢弃，每次丢弃都有记录），由一个后台循环按顺序写入。worker 停止时仍在等待的条目不会被发送。
+- **重试**：超时、本地数据库繁忙、以及 gbrain 标记为可重试的错误，会以指数退避（1s、2s、4s……上限 60s）重试至多 5 次。`retry_after_ms` 提示最多被遵守 5 分钟。校验错误会跳过该观察记录。
+- **命令缺失**：如果 `gbrain` 无法启动，导出器会记录一条错误，列出它丢弃的观察记录，并停止调用 gbrain，直到设置变化或 worker 重启；期间它跳过的每条观察记录都会记一条警告。
+- **保留 claude-mem 的项目过滤器**：被排除在 claude-mem 追踪之外的项目不会被导出。
+
+超过 100,000 字符的页面会在该处截断，项目 wikilink 会保留。截断会被记录。
+
+## 验证
+
+启用导出器并重启 worker 后，保存或捕获一条观察记录。然后在同一台机器上：
+
+```bash
+gbrain search "a phrase from the observation"
+gbrain get claude-mem/obs/<source-id>/<observation-id>
+gbrain backlinks claude-mem/projects/<name>-<8 hex characters>
+```
+
+搜索应列出观察记录页面。项目页面一旦存在（导出会先写该页面），对其执行 `backlinks` 就应列出这些观察记录。无 key 的 brain 按关键词搜索，因此请使用页面中出现过的词。source id 就是 `~/.claude-mem/gbrain-export-source-id` 的内容。
+
+## 断开
+
+把 `CLAUDE_MEM_GBRAIN_ENABLED` 设为 `"false"`（或删除该设置）并重启 worker。导出器不添加任何 hook、插件或 MCP 条目。claude-mem 自己的记忆保持不变。已写入的页面留在 gbrain 中；想删除某页时用 `gbrain delete <slug>`。
+
+## 限制
+
+- **单向**：导出不读取 gbrain 页面。要把 gbrain 页面作为观察记录引入 claude-mem，请运行 [`claude-mem gbrain import`](/gbrain-import)。
+- **仅限新观察记录**：开启导出之前的历史留在 claude-mem 中。队列在内存中，worker 停止即丢弃。被跳过的观察记录不会延后补发。
+- **既有页面保持首次写入的样子**：导出不传 `--force`。之后对页面模板的改动不会改写已在 gbrain 中的页面。
+- **本地 PGLite 一次只有一个写入者**：一条漫长的 `gbrain` 命令可能让一次 put 等待后跳过。下一条新观察记录会再试。
+- **项目页面是一个稳定的存根**：它只写明项目名。观察记录清单就是反向链接，不在该页面内部。
+
+## 故障排查
+
+错误会以 `GBRAIN` 组件名义记录在 worker 日志（`~/.claude-mem/logs/`）中。页面正文不会被记录。
+
+- **`gbrain command failed to start (ENOENT)`**——worker 找不到 `gbrain`。把 `CLAUDE_MEM_GBRAIN_BIN` 设为 `which gbrain` 给出的绝对路径并重启 worker。
+- **`invalid gbrain slug` / `invalid_params`**——slug 前缀不是合法的 gbrain slug。请使用 `claude-mem` 或 `notes/claude-mem` 这类分段。
+- **搜索不到任何东西**——观察记录可能还在队列中，或者 brain 没有嵌入而查询词又不在页面里。`gbrain get <slug>` 可直接读取页面。无 key brain 上的 `gbrain search` 是关键词搜索。
+- **`revision_required` 不会作为跳过记录**——该代码表示成功（页面已存在），不会被记为跳过。出现跳过行意味着 gbrain 拒绝了一次写入。日志中的原因是 gbrain 的代码与消息。

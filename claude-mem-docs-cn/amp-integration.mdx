@@ -1,0 +1,144 @@
+---
+title: Amp 集成
+description: 为 Amp 提供持久记忆——通过 amp.mcpServers 实现 MCP 召回（recall）与显式保存（explicit save）；无自动捕获（automatic capture）
+icon: code
+---
+
+## 概览
+
+<Note>
+**状态**：这是一套由自动化配置测试支撑的 MCP 召回设置。它尚未在真实的 Amp 客户端中演示过，因此在维护者或用户实际跑通之前，请把下文的客户端内步骤视为未验证。
+</Note>
+
+Amp 集成通过 Amp 原生的 MCP 客户端把 Amp CLI 接入 claude-mem。它带来两件事：
+
+1. **召回** — 询问 Amp 某个项目里过去的工作，它的智能体即可检索你的 claude-mem 记忆（`search` → `timeline` → `get_observations`），并引用已保存的观察记录（observation）。
+2. **显式保存** — 告诉智能体“把这条决定保存到记忆”，它就能调用 `save_memory` 存下一条持久笔记。
+
+<Warning>
+**无自动捕获**：本集成不记录 Amp 会话：它不添加任何 hook、扩展或 transcript 适配器。MCP 召回不是捕获。除非你（或应你请求的智能体）显式调用 `save_memory`，否则什么都不会保存。如果你在 Amp 的终端里运行 Claude Code 或 Codex，这些 CLI 会通过各自的 claude-mem 适配器记录它们自己的会话——Amp 集成不会重新捕获它们，也不应重复计数。
+</Warning>
+
+## 能力
+
+| 能力（capability） | Amp |
+|---|---|
+| 自动捕获 | **否** — 不添加任何 hook、扩展或 transcript 适配器 |
+| 显式保存 | **是** — 捆绑 MCP 服务器（本地 worker 运行时）上的 `save_memory` |
+| 召回 | **是** — `search`、`timeline`、`get_observations`（另有 `smart_search`、`dumb_search`、`session_start_context`） |
+| 注入 | 仅限手动 — 把一份记忆摘要加入项目的 `AGENTS.md`（见下文） |
+| 导出 | 不适用 |
+
+目录条目描述（catalog-ready description）：Amp 以 MCP 召回客户端的方式接入 claude-mem。它可以检索记忆并显式保存笔记；它不会自动捕获 Amp 智能体会话。
+
+## 工作原理
+
+Amp 从用户设置文件中的点号顶层键 `amp.mcpServers` 读取本地 MCP 服务器。安装器会添加一个名为 `claude-mem` 的 stdio 条目：
+
+```json
+{
+  "amp.mcpServers": {
+    "claude-mem": {
+      "command": "/path/to/node",
+      "args": ["/absolute/path/to/plugin/scripts/mcp-server.cjs"]
+    }
+  }
+}
+```
+
+Amp 在加载时会启动该服务器，并把它的工具提供给智能体。键名是 `amp.mcpServers`，不是 `mcpServers`。Amp 按 skills、工作区设置、用户设置的优先级顺序读取 MCP 服务器（skills 最低）；工作区设置里的服务器还需要批准。安装器有意只写用户设置。
+
+官方参考：
+
+- Amp MCP 与本地服务器加载顺序：[ampcode.com/docs/customize/mcp](https://ampcode.com/docs/customize/mcp)
+- Amp 设置文件位置与 `amp.mcpServers`：[ampcode.com/docs/cli/settings](https://ampcode.com/docs/cli/settings)
+
+## 安装
+
+前提条件（prerequisites）：Amp CLI、已安装 claude-mem，以及 claude-mem worker 正在运行（`npx claude-mem start`）。本地 MCP 条目本身不需要 Amp 账号或付费方案；你的客户端当前的要求（requirements）与版本请查阅 Amp 文档。
+
+运行交互式安装器，让它自动检测 Amp：
+
+```bash
+npx claude-mem install
+```
+
+或只安装 Amp 集成：
+
+```bash
+npx claude-mem install --ide amp
+```
+
+安装器会做以下事情：
+
+- 解析你的用户设置文件：macOS 与 Linux 上为 `~/.config/amp/settings.json`（设置了 `XDG_CONFIG_HOME` 时以其为准），Windows 上为 `%USERPROFILE%\.config\amp\settings.json`。如果文件已以 `settings.jsonc` 形式存在，则改为编辑该文件。
+- 会先备份已有的设置文件，备份名为 `settings.json.bak-YYYYMMDD`（仅所有者可读，权限 `0600`，每天一份）。该文件可能含有提供商请求头与 token，因此从不打印其内容。
+- 把 `claude-mem` 条目合并进 `amp.mcpServers`，保留其他所有服务器和无关设置。重复运行安装只替换它自己的条目，绝不会造成重复。
+- 保留 JSONC 设置文件中的注释与尾随逗号。
+- 对无法解析的设置文件拒绝改动，而不是用空对象替换它。
+
+安装后重启 Amp。运行 `amp mcp doctor` 检查服务器，运行 `amp tools show` 确认 claude-mem 工具已列出。
+
+### 项目级设置
+
+Amp 也会读取工作区中的 `.amp/settings.json` 或 `.amp/settings.jsonc`。安装器不会写入那里：该文件通常会被提交进 git，本地的绝对 MCP 路径绝不能泄漏进共享仓库。本集成请使用用户级条目。
+
+### 手动设置
+
+如果你不想运行安装器，可以自行添加条目。在你已安装的 claude-mem 插件目录下找到服务器路径（`plugin/scripts/mcp-server.cjs`），然后添加到 Amp 用户设置：
+
+```json
+{
+  "amp.mcpServers": {
+    "claude-mem": {
+      "command": "node",
+      "args": ["/absolute/path/to/plugin/scripts/mcp-server.cjs"]
+    }
+  }
+}
+```
+
+command 与参数请使用绝对路径。
+
+## 验证
+
+1. 重启 Amp。`amp mcp doctor` 应报告 `claude-mem` 服务器可用（工作区条目会显示 `awaiting approval`；本安装器写入的用户级条目无需批准）。
+2. `amp tools show` 应列出 claude-mem 的 MCP 工具。
+3. 在一个已存有记忆的项目里开一个 Amp 线程，询问某件你知道已在记忆中的事，例如：“在 claude-mem 里搜一下我在这个项目中关于本地持久化的决定。”智能体应调用 `search` 工具并引用已保存的观察记录。
+4. 验证显式保存时，说：“保存到记忆：本项目使用 SQLite 做本地持久化。”然后从另一个智能体检索它，或用 `npx claude-mem search "SQLite local persistence"`。
+
+智能体调用 MCP 工具的可靠程度因模型而异。如果它凭自身知识作答而不去检索，请在提示词里点名服务器（“在 claude-mem 里检索……”），或为该线程禁用无关工具。
+
+### 手动上下文注入（可选）
+
+Amp 会读取项目对应的 `AGENTS.md` 指令。要在没有自动注入的情况下让 Amp 会话获得一份记忆摘要，请自行把它粘贴进项目的 `AGENTS.md`（或你个人的 Amp/全局指令文件）。安装器绝不会替你写这些文件。
+
+## 隐私与选择退出
+
+- MCP 服务器与本机上的 claude-mem worker 通信。召回使用与其他所有 claude-mem 集成相同的项目与会话边界、隐私过滤器和排除项目设置。
+- 安装器只写 `claude-mem` 条目。它从不读取或打印你的设置文件内容——其中可能含有机密信息。
+- 要断开连接，运行 `npx claude-mem uninstall`，或手动从 `amp.mcpServers` 删除 `claude-mem` 条目。你的记忆不会被删除。其他所有设置与服务器都保留。
+- 要在不移除的情况下屏蔽该服务器，Amp 的 `amp.mcpPermissions` 设置可以按 `command` 与 `args` 拒绝匹配的本地服务器。当前规则形态请见 Amp 的 MCP 文档。
+
+## 故障排查
+
+- **服务器一直不出现**：检查条目是否位于 `amp.mcpServers` 而非 `mcpServers` 之下，且位于用户设置文件里（而不是你未批准的工作区 skill 或 `.amp/settings.json`）。运行 `amp mcp doctor` 与 `amp tools show`。
+- **未提供 `save_memory`**：你处于服务器运行时（`CLAUDE_MEM_RUNTIME=server`），那里隐藏 `save_memory`，改用 `observation_add` 作为写入工具。默认的本地 worker 运行时会公告 `save_memory`。
+- **智能体从不调用工具**：在提示词里点名 `claude-mem`，或为该线程禁用无关工具。工具调用的可靠程度因模型而异。
+- **安装失败并报错**：报错为 “Corrupt JSON file, refusing to overwrite”。你的设置文件无法解析。修好它（原始内容也保存在按日期命名的备份里），再重新运行安装。
+- **Windows 路径**：`%USERPROFILE%\.config\amp\settings.json`（或 `.jsonc`）。该路径由安装器解析，但未在 Windows 机器上验证过。
+
+## 卸载
+
+```bash
+npx claude-mem uninstall
+```
+
+全局卸载只会在条目的 args 指向 claude-mem 自己的 `mcp-server.cjs` 时，才从 `amp.mcpServers` 中移除 `claude-mem` 条目——你自写的同名条目不受影响。其他所有设置与服务器都保留，你的记忆不受影响。也可以手动从设置文件删除该条目，然后重启 Amp。
+
+## 已知限制
+
+- 不自动捕获 Amp 会话：本集成不添加任何受支持的 hook、扩展或 transcript 监视器。
+- 安装器与配置合并有自动化测试覆盖，但本次变更未在真实 Amp 客户端上演示过。在维护者或用户在装有 Amp 的机器上跑通之前，请把上文的客户端内步骤视为未验证。
+- 安装器编辑默认用户设置文件（或已存在的 `.jsonc` 副本）。如果你用 `--settings-file` 或 `AMP_SETTINGS_FILE` 指向别处启动 Amp，请手动把 `claude-mem` 条目加进那个文件。
+- Windows 设置路径由安装器解析，但未在 Windows 机器上验证过。

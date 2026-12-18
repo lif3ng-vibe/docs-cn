@@ -1,0 +1,35 @@
+---
+title: JetBrains Junie CLI
+description: 将 JetBrains Junie CLI 连接到本地 Claude-Mem worker，实现项目范围内的记忆召回与显式保存
+---
+
+使用 Junie CLI 通过 MCP 检索并取回已保存的观察记录（observation），或显式保存（explicit save）一条记忆。本集成不安装捕获 hook，也不注入会话上下文。
+
+## 连接
+
+你需要 Node.js、一个本地 Claude-Mem 安装，以及已登录其模型 provider 的 [Junie CLI](https://junie.jetbrains.com/docs/junie-cli.html)。本地 MCP 连接不需要 CMEM Pro。
+
+```bash
+npx claude-mem install --ide junie
+npx claude-mem start
+```
+
+安装器会向 `~/.junie/mcp/mcp.json` 添加 `mcpServers.claude-mem`，其中包含指向 Node 与内置 MCP server 的绝对路径。它保留其他 server 条目。在 Windows 上，该文件位于 `%USERPROFILE%\.junie\mcp\mcp.json`。这条用户级条目可供 Junie 跨项目使用。
+
+对于单个项目，你也可以改为把同样的条目添加到你信任的项目下的 `.junie/mcp/mcp.json`，并使用该机器上的绝对路径。参见 [Junie MCP 配置参考](https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html)。
+
+启动一个新的 Junie CLI 会话（session），并在 `/mcp` 中检查 `claude-mem`。
+
+## 检查记忆召回
+
+在一个测试项目中执行以下操作。请使用你愿意存储、也愿意发送给 Junie 所配置模型的项目名与示例文本。
+
+> 用文本 "Junie test: snapshots must include a schema version" 和项目 "junie-memory-check" 调用 claude-mem 的 `save_memory`。再以查询 "snapshots schema version" 和相同项目调用 `search`。最后用找到的 ID 和相同项目调用 `get_observations`。
+
+在工具结果中检查已保存的 ID，以及 `get_observations` 返回的原文。如果 server 出现在 `/mcp` 中但某个工具报错，请检查 worker 是否正在运行。如果你有意在自定义 URL 上运行 worker，请在该 server 条目的 `env` 对象中设置 `CLAUDE_MEM_WORKER_URL`，并在打开 Junie 之前启动该 worker。
+
+project 参数用于过滤查询。MCP server 以本地用户的权限运行，可以查询其他项目。工具结果可能被发送给 Junie 的模型 provider。显式保存会写入你的 worker，并遵循其既有的同步设置。
+
+## 断开连接
+
+在 Junie CLI 的 `/mcp` 界面中停用该 server，或者只从你启用它的那个配置文件中移除 `claude-mem`。完整卸载 Claude-Mem 也会移除用户级的 Junie 条目。若要保留你已保存的记忆，请使用 Junie 的断开连接选项。

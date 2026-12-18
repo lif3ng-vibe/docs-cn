@@ -1,0 +1,134 @@
+---
+title: Zed 集成
+description: 为 Zed 提供持久记忆（persistent memory）——通过 Zed 的 `context_servers` 设置进行 MCP 召回（recall）与显式保存（explicit save）；无自动捕获（automatic capture）
+icon: code
+---
+
+## 概览
+
+Zed 集成通过 Zed 原生的 MCP 客户端把 Zed 的 Agent Panel 接入 claude-mem。它提供两件事：
+
+1. **召回**（recall）——在项目里向 Zed 的智能体询问过去的工作，它会搜索你的 claude-mem 记忆（`search` → `timeline` → `get_observations`）并引用已保存的观察记录（observation）。
+2. **显式保存**（explicit save）——告诉智能体"把这个决策存入记忆"，它会调用 `save_memory` 写入一条持久笔记。
+
+<Warning>
+**无自动捕获**：Zed 不提供智能体 hook、工具调用事件，也没有 transcript 访问，因此 Zed 原生 Agent 会话（session）不会被记录。MCP 召回不等于捕获：除非你（或智能体，经你要求）显式调用 `save_memory`，否则什么都不会保存。如果你在 Zed 的终端里运行 Claude Code 或 Codex，这些 CLI 会通过它们各自的 claude-mem 适配器记录自己的会话——Zed 集成不会重复捕获它们，也不应把它们重复计数。
+</Warning>
+
+## 能力
+
+| 能力（capability） | Zed |
+|---|---|
+| 自动捕获 | **否** — Zed 不提供 hook 或 transcript 访问 |
+| 显式保存 | **是** — 内置 MCP server 上的 `save_memory` |
+| 召回 | **是** — `search`、`timeline`、`get_observations`（另有 `smart_search`、`dumb_search`、`session_start_context`） |
+| 注入 | 仅手动——把一份记忆摘要加入项目的指令文件（见下文） |
+| 导出 | 不适用 |
+
+目录条目描述（catalog-ready description）：Zed 以 MCP 召回客户端的方式接入 claude-mem。它可以搜索记忆并显式保存笔记；它不会自动捕获智能体会话。
+
+## 工作原理
+
+安装器会向 Zed `settings.json` 的 `context_servers` 键添加一个名为 `claude-mem` 的 stdio 条目：
+
+```json
+{
+  "context_servers": {
+    "claude-mem": {
+      "command": "/path/to/node",
+      "args": ["/absolute/path/to/plugin/scripts/mcp-server.cjs"]
+    }
+  }
+}
+```
+
+Zed 会在加载时启动该 server，并把它的工具提供给智能体。`search` 查找相关观察记录，`timeline` 展示某条记录前后发生了什么，`get_observations` 读取完整条目。`save_memory` 把显式笔记写入与其他所有集成相同的 worker 数据库，因此从 Zed 保存的决策可以在 Claude Code、Cursor 等处检索到。
+
+关键是 `context_servers` 而不是 `mcpServers`。Zed 会静默忽略 `mcpServers` 条目且不报错——如果 server 一直没出现，先检查键名。
+
+## 安装
+
+前提条件（prerequisites）：Zed 0.140.0 或更高版本（MCP 支持自 0.140.0 起；撰写本文时最新版本为 1.28.1）、已安装 claude-mem，且 claude-mem worker 正在运行（`npx claude-mem start`）。
+
+运行交互式安装器并让它自动检测 Zed：
+
+```bash
+npx claude-mem install
+```
+
+或只安装 Zed 集成：
+
+```bash
+npx claude-mem install --ide zed
+```
+
+安装器做的事：
+
+- 解析你的设置文件：Linux 与 macOS 上为 `~/.config/zed/settings.json`（设置了 `XDG_CONFIG_HOME` 时会被尊重），Windows 上为 `%APPDATA%\Zed\settings.json`。
+- 先备份现有 `settings.json`，命名为 `settings.json.bak-YYYYMMDD`（仅属主可读，权限 `0600`，每天一份）。
+- 把 `claude-mem` 条目合并进 `context_servers`，保留其他所有 server 与所有无关设置。重复运行安装只替换它自己的条目，绝不会重复添加。
+- 拒绝改动无法解析的 `settings.json`，而不是用一个空对象替换它。
+
+安装后重启 Zed，然后在 **Settings → AI → MCP Servers** 中检查 `claude-mem` 旁边的绿色 "Server is active" 圆点。
+
+### 项目级设置
+
+Zed 也会读取工作区根目录的 `.zed/settings.json`。安装器不会写入那里：该文件通常提交进 git，而绝对的本机 MCP 路径不应泄漏进共享仓库。如果你想要项目级覆盖，请手动复制该条目，并把路径保持为仅本机可用。
+
+### 手动设置
+
+如果你不想运行安装器，可以自行添加条目。用已安装的 `npx claude-mem` 找到 server 路径（已安装插件下的 `plugin/scripts/mcp-server.cjs`），然后向 `settings.json` 添加：
+
+```json
+{
+  "context_servers": {
+    "claude-mem": {
+      "command": "node",
+      "args": ["/absolute/path/to/plugin/scripts/mcp-server.cjs"]
+    }
+  }
+}
+```
+
+请使用绝对路径：Zed 不会对 `command` 或 `args` 做任何替换。
+
+## 验证
+
+1. 重启 Zed。在 **Settings → AI → MCP Servers** 中，`claude-mem` 显示绿点与 "Server is active"。
+2. 在 Agent Panel 中询问你确定已入记忆的内容，例如："我在这个项目里对本地持久化做了什么决定？" 智能体应调用 `search` 工具并引用已保存的观察记录。
+3. 要验证显式保存，请说："保存到记忆：本项目使用 SQLite 做本地持久化。" 然后从另一个智能体或用 `npx claude-mem search "SQLite local persistence"` 搜索——笔记应该在那里。
+
+智能体调用 MCP 工具的可靠性因模型而异（Zed 自己的文档也是这样说明的）。如果它凭自身知识作答而不搜索，可在提示里点名该 server（"在 claude-mem 里搜索……"），或创建一个只启用 `claude-mem` 工具的智能体配置（agent profile）。
+
+### 手动上下文注入（可选）
+
+Zed 会读取一个项目指令文件——`.rules`、`.cursorrules`、`.windsurfrules`、`.clinerules`、`.github/copilot-instructions.md`、`AGENT.md`、`AGENTS.md`、`CLAUDE.md`、`GEMINI.md` 中的第一个匹配——外加你的个人 `~/.config/zed/AGENTS.md`。要给 Zed 会话一份记忆摘要，请把它粘贴进你的项目实际读取的那个文件（先确认哪个文件优先：只读取第一个匹配）。安装器绝不会替你写这些文件。
+
+## 故障排查
+
+- **server 一直不出现 / 没有绿点**：检查键是 `context_servers` 而不是 `mcpServers`；在 Settings → AI → MCP Servers 中查看 Zed 为该 server 报的错误，或从命令面板运行 `zed: open log`；重启 Zed——context server 在启动时加载。（Zed 设置是 JSONC，严格的 JSON 校验器会拒绝带注释的合法文件。）
+- **不提供 `save_memory`**：你运行在 server 运行时（`CLAUDE_MEM_RUNTIME=server`）上，那里隐藏 `save_memory`，改用 `observation_add` 作为写入工具。在默认的本地 worker 运行时上会提供 `save_memory`。
+- **智能体从不调用工具**：在提示里点名 `claude-mem`，或使用只启用其工具的智能体配置。工具调用的可靠性因模型而异。
+- **安装失败并报 "Corrupt JSON file, refusing to overwrite"**：你的 `settings.json` 无法解析。修好 JSON（你的原始字节也保存在 `settings.json.bak-YYYYMMDD` 备份里）后重新运行安装。注释（`//`、`/* */`）与尾随逗号在 Zed 设置中合法，安装/卸载会保留它们——只有 `context_servers` 条目本身会被改动。
+- **Windows 路径**：`%APPDATA%\Zed\settings.json`。安装器会解析这个 Windows 路径，但未在 Windows 机器上验证过；参见已知限制。
+
+## 卸载
+
+```bash
+npx claude-mem uninstall
+```
+
+全局卸载只会在 `claude-mem` 条目的 args 指向 claude-mem 自己的 `mcp-server.cjs` 时才从 `context_servers` 移除它——你自己写的同名条目不会被碰。其他所有设置与 server 均保留，你的记忆不受影响。也可以手动从 `settings.json` 删除该条目并重启 Zed。
+
+## 已知限制
+
+- 无法自动捕获 Zed Agent 会话（宿主没有 hook 接入面）。
+- 编辑器内的演示（Agent Panel 检索）需要桌面环境；安装器、配置合并与 MCP 握手已在无头模式（headless）下验证。
+- Windows 设置路径（`%APPDATA%\Zed\settings.json`）由安装器解析，但未在 Windows 机器上验证过。
+- 在 Zed 终端里运行 Claude Code 或 Codex 的用户已经从这些 CLI 自己的适配器获得捕获；本集成只添加召回与显式保存，且不在它们之间去重。
+
+## 官方参考
+
+- Zed MCP 文档：https://zed.dev/docs/ai/mcp （MCP Tools and Prompts；`settings.json` 中的 `context_servers`；工具权限；External Agents 转发）
+- Zed Agent 设置：https://zed.dev/docs/ai/agent-settings
+- MCP 扩展编写（本文未用——普通 `context_servers` 条目才是第一步）：https://zed.dev/docs/extensions/mcp-extensions

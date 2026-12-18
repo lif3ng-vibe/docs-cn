@@ -1,0 +1,112 @@
+---
+title: AtomCode 集成
+description: 为 AtomCode（AtomGit 的终端编码智能体）提供记忆——基于 hook 的观察记录（observation）、会话启动上下文、MCP 记忆检索与读取上下文
+icon: terminal
+---
+
+## 概览
+
+AtomCode 集成为你的 AtomCode 智能体接入 Claude-Mem 的记忆。它做四件事：
+
+1. **观察记录**（observation）：AtomCode 的生命周期 hook 把每个工具结果发送给 Claude-Mem worker，观察器（observer）据此写出观察记录
+2. **上下文**：`SessionStart` hook 把你的记忆以 `hookSpecificOutput.additionalContext` 返回——这是 AtomCode 接受的 Claude Code 信封格式
+3. **MCP 检索工具**：Claude-Mem 的 MCP 服务器为 AtomCode 提供 `mcp__claude-mem__*` 记忆检索工具
+4. **读取上下文**：在 `read_file` 之前，`PreToolUse` hook 会把该文件的记忆时间线作为上下文加入，且从不阻止读取
+
+<Info>
+AtomCode 从 `$ATOMCODE_HOME/hooks.json` 的 `hooks` 键读取全局 hook，从 `$ATOMCODE_HOME/mcp.json` 的 `mcpServers` 键读取 MCP 服务器。`$ATOMCODE_HOME` 默认为 `~/.atomcode`。安装器会把 Claude-Mem 的 hook 和 `claude-mem` MCP 服务器加进这些文件，并保留你的其他 hook 与 MCP 服务器。
+</Info>
+
+## 要求
+
+- AtomCode（即 `atomcode` 命令）。
+- Claude-Mem 运行在你自己的电脑上，不需要 CMEM Pro。
+
+## 安装
+
+```bash
+npx claude-mem install --ide atomcode
+```
+
+或直接管理该集成：
+
+```bash
+npx claude-mem atomcode install
+npx claude-mem atomcode status
+npx claude-mem atomcode uninstall
+```
+
+安装器会读取 `hooks.json` 与 `mcp.json`，在各自旁边保存备份（`hooks.json.bak-YYYYMMDD`，每天一份，仅你可读），然后一步写出每个新文件。如果文件不存在，安装器会创建它。如果文件不是合法 JSON，或 `hooks`、`mcpServers` 不是对象，安装器会停止且不做任何改动。
+
+AtomCode 允许这两个文件里出现 `//` 与 `/* */` 注释。Claude-Mem 无法在改写含注释文件的同时保住注释，因此安装器会停止并说明该文件不是纯 JSON。请删除注释，或手动添加条目。
+
+开一个新 AtomCode 会话，让 AtomCode 读入新 hook。
+
+## 验证
+
+1. 运行 `npx claude-mem atomcode status`。它会打印 `AtomCode hooks: installed`。缺少某个 hook 或 `claude-mem` MCP 服务器时打印 `incomplete`，两者都没有时打印 `not installed`，文件无法读取时打印 `unreadable config`。参见[故障排查](#故障排查)。
+2. 运行 `atomcode hooks list` 查看 AtomCode 加载了哪些 hook。
+3. 在一个项目里开一个新 AtomCode 会话，让智能体运行一条命令。
+4. 在查看器（viewer UI）中观察观察记录的到达。
+
+## 捕获与发送的内容
+
+- **捕获的内容**：你的提示词以及每次工具调用的名称与结果，包括失败的调用。
+- **发往何处**：hook 把这些发送给你电脑上的 Claude-Mem worker。worker 再把它们交给你用 `CLAUDE_MEM_PROVIDER` 选择的观察器（默认为 Claude，经你的 Claude 账号）来写观察记录。记忆存储在 `~/.claude-mem/`。
+- **退出捕获**：把文本包进 [`<private>` 标签（私密标签）](/usage/private-tags) 使其不进入记忆，在 `CLAUDE_MEM_SKIP_TOOLS` 中列出要跳过的工具，或运行 `npx claude-mem atomcode uninstall`。
+
+## 事件映射
+
+| AtomCode hook 事件 | Claude-Mem 事件 | 说明 |
+| --- | --- | --- |
+| `SessionStart` | worker start，随后 `context` | 记忆以 `hookSpecificOutput.additionalContext` 返回 |
+| `UserPromptSubmit` | `session-init` | |
+| `PreToolUse` | `file-context` | 仅限 `read_file`（matcher 为 `read_file`）；把该文件的[记忆时间线](/file-read-gate)作为上下文加入，且从不阻止读取 |
+| `PostToolUse` | `observation` | AtomCode 工具名会做映射，见下文 |
+| `PostToolUseFailure` | `observation` | 记录为一次失败的工具调用 |
+| `Stop` | `summarize` | 尚不写入摘要，参见[限制](#限制) |
+| `SessionEnd` | `session-end` | |
+
+每个 hook 都是 AtomCode 扁平 `hooks` 映射中的一个条目，名为 `claude-mem-…`。其命令为 Bun 运行时加 worker 脚本，二者都带引号。每个条目有自己的 `timeout_ms`：worker 启动与上下文为 60000，`session-init` 与 `file-context` 为 15000，`observation` 与 `summarize` 为 120000，`session-end` 为 30000。AtomCode 的 matcher 是以 `|` 分隔的 glob，不是正则（regex），因此 `PreToolUse` 条目直接使用 `read_file` 这个名字。
+
+### 工具名称
+
+AtomCode 以 snake_case 命名工具。Claude-Mem 会映射其中与 Claude Code 工具直接对应的那些：
+
+| AtomCode 工具 | 记录为 |
+| --- | --- |
+| `bash` | `Bash` |
+| `read_file` | `Read` |
+| `write_file` | `Write` |
+| `edit_file` | `Edit` |
+| `grep` | `Grep` |
+| `glob` | `Glob` |
+| `web_search` | `WebSearch` |
+| `web_fetch` | `WebFetch` |
+
+其余工具保留 AtomCode 原名，包括 MCP 工具（`mcp__<server>__<tool>`）、`task`、`skill`、`ls` 与 `apply_patch`。
+
+## 限制
+
+- **结果不带参数**：AtomCode 的 `PostToolUse` 与 `PostToolUseFailure` hook 只发送工具结果及其调用 id，不发送工具参数。因此来自 AtomCode 的观察记录不包含执行过的命令或被编辑的文件路径，只有工具的返回内容。
+- **尚无会话摘要**：AtomCode 的 `Stop` hook 不发送最后一条助手消息，其 `transcript_path` 指向 AtomCode 自己的会话日志，Claude-Mem 目前还读不了。因此 `summarize` hook 不会为 AtomCode 会话写摘要。观察记录与上下文不受影响。
+- **仅全局 hook**：hook 写入 `$ATOMCODE_HOME/hooks.json`，从而在每个项目里都生效。Claude-Mem 不写项目级 `.hooks.json`。AtomCode 只有在你信任项目后才会运行项目文件，而且与全局 hook 并存的项目文件会让每个 hook 跑两遍。
+- **只加读取上下文，从不阻止**：在 `read_file` 之前，`PreToolUse` hook 把该文件的记忆时间线作为上下文加入，从不阻止或改写读取。[File Read Gate](/file-read-gate) 的拦截文案提到的是 Claude Code 的工具名，因此一旦拦截，可能把模型引向 AtomCode 没有的工具。
+- **同时写文件**：如果 AtomCode 与安装器同时写 `hooks.json` 或 `mcp.json`，后写者胜出。
+
+## 故障排查
+
+- **hook 不运行**：运行 `npx claude-mem atomcode status` 与 `atomcode hooks list`，然后开一个新 AtomCode 会话。
+- **状态显示 incomplete**：某个 hook 或 `claude-mem` MCP 服务器被移除了。状态行会指明缺少什么。再次运行 `npx claude-mem atomcode install`。
+- **状态显示 unreadable config，或安装时提示文件不是纯 JSON**：`hooks.json` 或 `mcp.json` 含注释或不是合法 JSON，或 `hooks`、`mcpServers` 不是对象。修好文件，再运行 `npx claude-mem atomcode install`。
+- **文件在别的位置**：运行安装器前，把 `ATOMCODE_HOME` 设为 AtomCode 实际使用的文件夹。
+- **找不到 Bun**：hook 以绝对路径运行 Bun。如果你移动或重装了 Bun，再次运行 `npx claude-mem atomcode install`。
+- **更多信息**：Claude-Mem 的日志写在 `~/.claude-mem/logs/`。
+
+## 卸载
+
+```bash
+npx claude-mem atomcode uninstall
+```
+
+它只从 `hooks.json` 移除 Claude-Mem 的 hook，从 `mcp.json` 移除 `claude-mem` MCP 服务器。你的其他 hook 与 MCP 服务器保留不动。`npx claude-mem uninstall` 在完整卸载中也会做同样的事。你在 `~/.claude-mem/` 中的记忆不会被删除。

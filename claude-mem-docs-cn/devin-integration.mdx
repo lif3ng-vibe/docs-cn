@@ -1,0 +1,183 @@
+---
+title: Devin 集成
+description: 为 Devin CLI、Devin Desktop、Devin 云会话与 Devin Bot 提供持久记忆——基于 hook 的观察记录（observation）、会话启动上下文注入（context injection）与会话摘要（session summary）
+icon: terminal
+---
+
+## 概览
+
+Devin 集成为运行在 Devin CLI 中的智能体接入 claude-mem 的持久记忆，Devin Desktop 使用的也是这个 CLI。它做四件事：
+
+1. **观察记录**：从 Devin 的生命周期 hook 捕获工具使用情况，并发送给 claude-mem worker 做 AI 处理
+2. **上下文注入**：在会话开始时通过 `SessionStart` hook 的 `additionalContext` 注入观察记录时间线——与 Claude Code 使用的信封格式相同；在 Devin 压缩对话（`PostCompaction`）之后会再次注入
+3. **会话摘要**：根据 Devin 在 `Stop` 时发送的最后一条助手消息为每个会话生成摘要
+4. **MCP 检索工具**：在 `mcp_config.json` 中注册 claude-mem stdio 服务器，使 `mcp__claude-mem__*` 记忆检索工具在 Devin 内可用
+
+<Info>
+Devin 从 `~/.config/devin/config.json`（Windows 上为 `%APPDATA%\devin\config.json`）的 `"hooks"` 键读取用户级 hook。安装器会把 claude-mem 的 hook 规则合并进该键，且不改动你的其他 Devin 设置与 hook。它还会把 claude-mem MCP 服务器注册到 `~/.config/devin/mcp_config.json`（Windows 上为 `%APPDATA%\devin\mcp_config.json`）——这是 Devin v3000.3+ 读取 MCP 服务器的专用文件（更早的版本把它们存在 `config.json` 的 `mcpServers` 键里，升级时会迁移）。
+</Info>
+
+## 安装
+
+```bash
+npx claude-mem install --ide devin
+```
+
+或直接管理这些 hook：
+
+```bash
+npx claude-mem devin install
+npx claude-mem devin status
+npx claude-mem devin uninstall
+```
+
+之后开一个新的 Devin 会话，运行 `/hooks` 确认 claude-mem hook 已加载，再运行 `/mcp` 或 `devin mcp list` 查看 `claude-mem` 服务器。
+
+## Devin 云会话与 Devin Bot
+
+### 快速设置（组织范围）
+
+<Note>
+这条命令是预览版。它依据 Devin 已公开的 API schema 构建，尚未在真实的 Devin 组织上验证过。下文的手动设置才是已验证的路径。
+</Note>
+
+```bash
+npx claude-mem@latest devin connect
+```
+
+输入你的组织范围 Devin API 密钥（Settings → Service users）；如果该组织此前没有连接过 Claude-Mem，还需要一个来自 [cmem.ai/pro/key](https://cmem.ai/pro/key) 的共享 Claude-Mem 密钥。组织只需确认一次。安装器会上传官方插件，保留你既有的环境设置，创建加密的组织 secret，并启动一次 Devin snapshot 构建。既有的云同步（cloud sync）secret 会被复用，绝不会被覆盖。该命令会显示实际的构建状态，并请你开一个新会话来验证记忆。
+
+<Warning>
+组织范围的记忆请使用一个专用的共享 Claude-Mem 账号。Devin 组织里的每个会话和 Bot 都可能访问该共享账号的记忆。除非你明确想要，否则不要连接个人记忆账号。仅有云同步权益并不能证明能访问托管观察器推理；共享账号还必须有可用的观察器凭据（或已存在的 `CLAUDE_MEM_PRO_MEMORY_KEY` 组织 secret）。还需要插件、secret 与 snapshot 方面的组织管理员权限。Devin 插件上传 API 目前处于 beta 阶段。
+</Warning>
+
+可以用 `npx claude-mem devin connect --dry-run` 预览改动而不写入任何内容。该命令能识别并升级下文原样的手动设置，但拒绝覆盖未知的自定义 Claude-Mem 设置脚本。其他 blueprint 字段会保留。在非交互环境中，请用秘密管理器提供 `DEVIN_API_KEY`，必要时再提供 `CLAUDE_MEM_CLOUD_SYNC_TOKEN`，然后带 `--yes` 运行。密钥永远不会作为命令行参数传入。如果密钥不是组织范围的，还要传 `--org <org-id>`。
+
+对于无法使用 beta 上传 API 的组织，以下手动步骤仍然可用。
+
+云会话每次都运行在一台全新的 VM 上，而 Devin Bot 把自己的对话以及它启动的每个子会话都作为云会话来运行。三个组织范围的部件让上述所有会话都获得 claude-mem，VM 上无需 Claude Code 或 Devin CLI：
+
+| 部件 | 作用 |
+| --- | --- |
+| 组织插件 `plugin/` | 在每个会话中提供 Devin hook、`claude-mem` MCP 服务器与 claude-mem 技能 |
+| 组织 blueprint | 在每台 VM 上安装 claude-mem 运行时（Bun、worker、MCP 服务器） |
+| CMEM Pro 组织 secret | 通过你的 cmem.ai 账号运行观察器并同步记忆，让每个会话共享同一份记忆 |
+
+提交构建之后，用同一个组织 API 密钥运行 `npx claude-mem devin connect --status <build-id>`，即可在不改动组织的情况下查看 snapshot。snapshot 成功说明环境构建完成。在依赖共享记忆之前，请先从一个全新会话验证捕获与召回。
+
+### 1. 为组织安装插件
+
+在 Devin 中，于组织范围打开 **Customize → Plugins → Add plugin → From repository**，并添加本仓库的 `plugin` 文件夹：
+
+```text
+https://github.com/thedotmack/claude-mem/tree/main/plugin
+```
+
+`plugin/.devin-plugin/plugin.json` 会让 Devin 把该文件夹作为 Devin 插件加载：hook 来自 `plugin/hooks.json`，MCP 只来自 `plugin/devin.mcp.json`，另外还有 `plugin/skills` 里的每个技能。组织插件会到达组织中的每个会话，包括每个 Devin Bot 及其启动的子会话。
+
+### 2. 添加组织 blueprint
+
+在组织级 blueprint（**Settings → Environment**）中，在 `initialize` 里安装运行时，并在 `maintenance` 里写入 CMEM Pro 设置：
+
+```yaml
+initialize: |
+  source ~/.nvm/nvm.sh
+  nvm install 22
+  nvm alias default 22
+  # --ide claude-code 只决定运行时文件装在哪里；并不会安装 Claude Code。
+  CI=1 npx -y claude-mem@latest install --ide claude-code --provider claude --no-auto-start </dev/null
+maintenance: |
+  if [ -n "$CLAUDE_MEM_CLOUD_SYNC_TOKEN" ]; then
+  python3 - <<'PY'
+  import json, os, urllib.request
+  p = os.path.expanduser('~/.claude-mem/settings.json')
+  s = json.load(open(p)) if os.path.exists(p) else {}
+  e = os.environ
+  token = e['CLAUDE_MEM_CLOUD_SYNC_TOKEN'].strip()
+  user_id = e.get('CLAUDE_MEM_CLOUD_SYNC_USER_ID', '').strip()
+  if not user_id:
+      try:
+          req = urllib.request.Request('https://cmem.ai/api/pro/validate-setup', data=json.dumps({'setup_token': token}).encode(), headers={'Content-Type': 'application/json'})
+          user_id = json.load(urllib.request.urlopen(req, timeout=30))['config']['user_id']
+      except Exception as err:
+          print(f'claude-mem: could not look up the cmem.ai user id ({type(err).__name__}); cloud sync stays off')
+  s.update({
+    'CLAUDE_MEM_CLOUD_SYNC_TOKEN': token,
+    'CLAUDE_MEM_CLOUD_SYNC_USER_ID': user_id,
+    'CLAUDE_MEM_CLOUD_SYNC_HUB_URL': e.get('CLAUDE_MEM_CLOUD_SYNC_HUB_URL', '').strip() or 'https://sync.cmem.ai',
+    'CLAUDE_MEM_CLOUD_SYNC_DEVICE_ID': '',
+    'CLAUDE_MEM_CLOUD_SYNC_DEVICE_NAME': 'devin-cloud',
+    'CLAUDE_MEM_PRO_TRIAL_STATE': 'active',
+    'CLAUDE_MEM_PRO_PLAN': e.get('CLAUDE_MEM_PRO_PLAN', 'pro'),
+    'CLAUDE_MEM_PRO_FALLBACK_AT': '',
+    'CLAUDE_MEM_PROVIDER': 'openrouter',
+    'CLAUDE_MEM_OPENROUTER_BASE_URL': 'https://cmem.ai/api/inference/v1',
+    'CLAUDE_MEM_OPENROUTER_MODEL': 'cmem-observer',
+    'CLAUDE_MEM_OPENROUTER_API_KEY': e.get('CLAUDE_MEM_PRO_MEMORY_KEY') or e['CLAUDE_MEM_CLOUD_SYNC_TOKEN'],
+    'CLAUDE_MEM_PRO_MEMORY_KEY': '', 'CLAUDE_MEM_PRO_MEMORY_BASE_URL': '', 'CLAUDE_MEM_PRO_MEMORY_MODEL': '',
+  })
+  os.makedirs(os.path.dirname(p), exist_ok=True)
+  fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+  with os.fdopen(fd, 'w') as f: json.dump(s, f, indent=2)
+  PY
+  fi
+```
+
+构建期间不会启动 worker，因此每个会话的 worker 会在首次启动时生成自己的同步设备 id。
+
+### 3. 连接 CMEM Pro
+
+1. 登录 [cmem.ai](https://cmem.ai) 并开通 CMEM Pro（例如在任意机器上通过 `npx claude-mem install` → **CMEM Pro**）。
+2. 打开 [cmem.ai/pro/key](https://cmem.ai/pro/key)，复制 **CMEM Pro key**（`cm_pro_…`）。如果没有显示密钥，点击 **Generate new key**。
+3. 把它作为**组织** secret `CLAUDE_MEM_CLOUD_SYNC_TOKEN` 保存到 Devin 中，然后重新构建 snapshot。
+
+这把密钥是唯一需要的 secret：blueprint 会用它查出你的 cmem.ai user id（`POST https://cmem.ai/api/pro/validate-setup`），并把 `https://sync.cmem.ai` 用作同步枢纽。名为 `CLAUDE_MEM_CLOUD_SYNC_USER_ID`、`CLAUDE_MEM_CLOUD_SYNC_HUB_URL` 或 `CLAUDE_MEM_PRO_MEMORY_KEY` 的组织 secret 会覆盖这些值。
+
+snapshot 构建只能看到组织与仓库级别的 secret，看不到个人 secret。没有这把密钥时，blueprint 会保留本地提供商，后者需要登录的 Claude 账号，且没有云同步。
+
+### 4. 检查一个新会话
+
+开一个新会话。启动后一分钟内：
+
+- `~/.local/bin/claude-mem status` 报告 worker 正在端口 37700 上运行。
+- `grep "hook devin\|PostToolUse" ~/.claude-mem/logs/*.log` 能看到 Devin 工具调用陆续到达，例如 `exec` 对应的 `PostToolUse: Bash(...)`。
+- `claude-mem` MCP 服务器已列在该会话的 MCP 服务器之中。
+
+云会话不触发 `SessionEnd`；`Stop` hook 会写入每个会话的摘要。不要在云 VM 上再运行 `npx claude-mem devin install`：插件已经提供了这些 hook 与 MCP 服务器。
+
+## 事件映射
+
+| Devin hook 事件 | claude-mem 内部事件 | 说明 |
+| --- | --- | --- |
+| `SessionStart` | worker start，随后 `context` | 时间线以 `hookSpecificOutput.additionalContext` 返回 |
+| `PostCompaction` | `context` | Devin 的 `SessionStart` 在压缩后不触发，因此在这里重新注入时间线；回复会点名 `PostCompaction`，因为 Devin 会丢弃点名其他事件的回复 |
+| `UserPromptSubmit` | `session-init` | |
+| `PostToolUse` | `observation` | `tool_response` 是 Devin 的 `{ success, output, error }` |
+| `Stop` | `summarize` | 使用 `last_assistant_message`；Devin 不发送 transcript 路径 |
+| `SessionEnd` | `session-end` | |
+
+不注册 `PreToolUse`：Devin 的 `PreToolUse` 输出可以改写工具输入并批准调用，因此 claude-mem 不挂接它。
+
+### 工具名称
+
+Devin 以小写命名它的工具。适配器会映射其中与 Claude Code 对应的那些，因此捕获、文件跟踪与 `CLAUDE_MEM_SKIP_TOOLS` 默认值对它们同样适用：
+
+| Devin | claude-mem |
+| --- | --- |
+| `exec` | `Bash` |
+| `read` / `edit` / `write` | `Read` / `Edit` / `Write` |
+| `notebook_edit` | `NotebookEdit` |
+| `grep` / `glob` | `Grep` / `Glob` |
+| `webfetch` | `WebFetch` |
+| `todo_write` | `TodoWrite` |
+| `skill` | `Skill` |
+
+其余工具（包括 MCP 工具 `mcp__<server>__<tool>`）按 Devin 原名记录。
+
+### 工作目录
+
+Devin 的 hook 负载不携带 `cwd`。适配器改用 `DEVIN_PROJECT_DIR`——Devin 会为每条 hook 命令设置它——因此观察记录会落进正确的项目。
+
+## Devin 中的 Claude Code hook
+
+Devin 默认还会从 `~/.claude/settings.json` 与 `.claude/settings.json` 加载 hook（`read_config_from.claude`）。claude-mem 的 Claude Code hook 以插件 hook 形式分发，不在这两个文件里，因此 Devin 不会把它们跑第二遍。

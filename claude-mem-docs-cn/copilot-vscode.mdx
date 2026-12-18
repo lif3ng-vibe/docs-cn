@@ -1,0 +1,60 @@
+---
+title: GitHub Copilot in VS Code
+description: 在 VS Code 的 Copilot agent 模式中检索并显式保存（explicit save）Claude-Mem 记忆，复用既有的 Copilot MCP 安装器
+---
+
+VS Code 的 Copilot agent 模式与 Copilot CLI 读取同一个用户级 MCP 文件，因此 `copilot-vscode` 安装器会把 Claude-Mem 接入其中。本指南涵盖检索、选定观察记录（observation）的取回与显式保存。它不添加自动捕获（automatic capture），也不添加上下文注入（context injection）。
+
+已在 Windows 11 上的 VS Code 1.146.0 中核实：Copilot 的智能体从 `~/.copilot/mcp-config.json` 加载了 `claude-mem`，日志中没有出现信任提示，并调用了 `search` 与 `get_observations`。尚未核实：最低 VS Code 版本、macOS 与 Linux，以及返回结果的内容。该条目必须包含 `"tools": ["*"]`，安装器会写入这一项。缺少它时服务器能连接，但 Copilot 永远不会把它的工具提供给模型。
+
+官方参考：[VS Code 中的 MCP 服务器](https://code.visualstudio.com/docs/agent-customization/mcp-servers)与 [MCP 配置参考](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)。
+
+## 要求
+
+- VS Code，装有 GitHub Copilot Chat 并启用 agent 模式，已登录到允许 MCP 服务器的 Copilot 套餐（组织策略可能禁用 MCP）。
+- 一个正在运行的 Claude-Mem worker 与 Node.js。
+- 既不需要 `copilot` 命令，也不需要 GitHub CLI（`gh`）。引言中的 VS Code 核查就是在 PATH 上没有 `copilot` 命令的情况下完成的。
+
+## 连接
+
+```bash
+npx claude-mem install --ide copilot-vscode
+```
+
+这条命令会把 `claude-mem` 写入 `~/.copilot/mcp-config.json`（或 `$COPILOT_HOME/mcp-config.json`）的 `mcpServers` 之下，并保留该文件中的其他服务器。这正是 VS Code 的 Copilot harness 读取的文件。`copilot-vscode` 写入的内容与 `copilot-cli` 完全一致，因为 Copilot CLI 与 VS Code 共用这一个文件。之后请重启 VS Code。
+
+不要为此创建 `.vscode/mcp.json`。该文件使用不同的 `servers` 键，属于 VS Code 较旧的本地 harness。
+
+## 保存与召回
+
+在 **Agent** 模式下打开 Copilot Chat，确认 `claude-mem` 出现在工具列表中。然后让它执行：
+
+> Use claude-mem `search` for "restore" in project "memory-practice", then `get_observations` for the IDs you pick.
+
+VS Code 会在一次调用执行前询问 "Allow tool from claude-mem?"，这个提示来自 VS Code，而非 Claude-Mem。测试中，`save_memory` 会等待这个提示，允许之后便连同我们给定的 project 与文本一起存入了 worker 数据库。点击 **Allow in this Session** 之后，紧接着的一次 `search` 看起来没有再次提示就执行了。**Skip** 表示该工具不会运行，因此什么都不会保存；这一点未经测试。批准前请逐条阅读每次调用。请检查工具结果本身；一段流利的回复并不能证明调用成功。要保存内容，请让 Copilot 调用带显式 project 名的 `save_memory`。
+
+## 可用功能
+
+| 能力（capability） | 状态 |
+| --- | --- |
+| 检索、时间线、`get_observations` | 是，通过 MCP |
+| 显式 `save_memory` | 是，通过 MCP |
+| 自动捕获 Copilot 会话 | 否 |
+| 自动上下文注入 | 否 |
+
+VS Code 确实会暴露 hook 事件（`sessionStart`、`postToolUse`、`agentStop`），但这些事件的负载尚未针对捕获做过核实，因此一个都没有安装。
+
+## 故障排查
+
+- **没有 `claude-mem` 工具**：重启 VS Code，然后检查 `~/.copilot/mcp-config.json`（或 `$COPILOT_HOME`）中是否含有 `mcpServers.claude-mem`。
+- **安装失败并报 "Corrupt JSON file"**：现有文件不是有效的 JSON。安装器拒绝覆盖它；请先修复或移走该文件，再重新运行。
+- **工具报错**：启动 worker（`npx claude-mem start`），并阅读工具的报错文本。
+- **MCP 不可用**：你所在组织的 Copilot 策略可能禁用了 MCP 服务器。
+
+## 断开连接
+
+```bash
+npx claude-mem uninstall
+```
+
+卸载器会从 Copilot MCP 文件中移除 `claude-mem` 条目，且不改动其他服务器。它是 Claude-Mem 完整卸载的一部分，后者还会移除其他集成。若只想断开 Copilot，请手动删除该文件中 `mcpServers` 下的 `claude-mem` 键。已保存的记忆保留在 worker 中。
