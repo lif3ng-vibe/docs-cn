@@ -40,7 +40,7 @@ Coolify 会把每个解析出的 Compose 服务显示为 **Configuration**（配
 
 Service 的状态由其未被排除的组件聚合而来。可选组件或一次性组件可以在其 **Advanced**（高级）设置中排除出聚合状态。
 
-单个组件可以单独重启，但 **Deploy**（部署）**、**Restart（重启）**、**Stop**（停止）和 **Pull latest and restart（拉取最新镜像并重启）作用于整个 Service 堆栈。
+单个组件可以单独重启，但 **Deploy**（部署）、**Restart**（重启）、**Stop**（停止）和 **Pull latest and restart**（拉取最新镜像并重启）作用于整个 Service 堆栈。
 
 ## 网络
 
@@ -64,7 +64,7 @@ Coolify 会在每台已连接服务器上创建一个名为 `coolify` 的共享 
 - 持久化存储
 - 组件日志或状态设置
 
-**Restart**（重启）**会重建堆栈，但不会先拉取更新的镜像。**Pull latest and restart（拉取最新镜像并重启）会先拉取当前 Compose 定义中所存镜像标签的镜像，然后重建堆栈。
+**Restart**（重启）会重建堆栈，但不会先拉取更新的镜像。**Pull latest and restart**（拉取最新镜像并重启）会先拉取当前 Compose 定义中所存镜像标签的镜像，然后重建堆栈。
 
 <Callout type="info" title="模板更新不会替换已有的 Service">
 

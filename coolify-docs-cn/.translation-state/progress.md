@@ -23,7 +23,7 @@
 | B4 | applications 变更 35 + api 7 + 根级入门 5（+ meta.json） | 47 | ✅（实际 48：applications/meta.json 收录 smart-scan；B4a 微改 16 + 传送带 32） |
 | B5 | databases 19 + troubleshoot 12 + integrations 6 | 37 | ✅（实际 34：按上游真实 diff，mariadb 零改动核对；B5a 微改 9 + 传送带 25） |
 | B6 | mcp 21 + knowledge-base 2 + contribute 3 | 26 | ✅（实际 27：B6a 微改 10 + 传送带 17） |
-| B7 | 终检：residue / CJK 粗体闭合扫描 + 全量带 base 构建 + progress 对齐 + STATUS=done | 0 | ⬜ |
+| B7 | 终检：residue / CJK 粗体闭合扫描 + 全量带 base 构建 + progress 对齐 + STATUS=done | 0 | ✅（见下方收官记录） |
 
 ## 已完成
 
@@ -48,6 +48,8 @@
 
 - [x] B6（2026-12-18，a5de121f / 收官提交）：27 页全部落位。B6a 微改 10（MCP meta.json 收录 image-scanning、teams 新增审计/通知工具行、PHP 公告更新指引、530K 用户数、claude-code/cursor 三权限口径、service 模板 ZoomImage、overview 自托管 Callout、what-is-mcp IP 限制口径）；传送带 17（capabilities 组 11 页统一「管理 XX」节 + 操作表句式 + confirm 口径、setup 13 处含自托管默认关闭、how-mcp-works 令牌作用域/Allowed IPs、security 审慎批准变更节、troubleshooting 404/403/401 矩阵、php-advisory 更新指引）。终检：断链 0、混杂括号对 0、标点工件 0
 
-## 下一步
+- [x] B7（2026-12-18）：终检收官。① 覆盖对账：200 个上游变更文件 = 198 页同步落位 + cli 7 页/traefik wildcard-certs 经核验等价（CLI 语料再生/版本无关写法）+ mariadb 零改动核对；removed 2 项（atlas.json、cli commands/config.mdx）已随 B0 处理完毕。② 全树扫描：断链 0、混杂括号对 0、JSON 全部有效、混合引号 0。③ CJK 粗体闭合终检：dist 字面 `**` 27 文件 → 修复（句读/括注移出 125 处保守模式 + 四星合并行 8 处手工重构 + `**数据库：**` 批量 12 文件）→ 重建后 **0**；JSX 属性弯引号（description=“…”）14 文件修复。修复含少量清单外页面的纯语法修复（不改译文语义），已在 issue 回帖披露。④ 带 base 构建演练：bun install --frozen-lockfile + bun run build 全绿（exit=0），产物 sitemap 1339 URL、新页全部收录、旧 config 页已移除、内链/canonical 带 /docs-cn/coolify/ 前缀、lang=zh-CN、锚点中文 slug 生效（探测的连接方式/清空-rediskeydb-或-dragonfly 等跨页锚点全部可解析）。⑤ 批次对账：B0–B7 与 git log 逐批对齐，无 ⬜ 残留。
 
-B7 终检收官：全树残留/标点/断链扫描 + 带 base 全量构建演练 + progress.md 与 git log 逐批对齐 + STATUS=done。
+## 收官
+
+增量同步全部完成：364 页变更面（added 55 / changed 309）+ CLI 语料再生 + removed 2 项，七批全部提交推送。基线推进（upstreamSha/manifest/updatedAt）由 workflow 收尾步自动完成。
