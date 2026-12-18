@@ -1,0 +1,46 @@
+---
+title: elizaOS
+description: 通过 elizaOS runtime 和 MCP 插件显式保存（explicit save）并召回（recall）项目记忆
+icon: robot
+---
+
+这个[可运行的示例](https://github.com/thedotmack/claude-mem/blob/main/examples/elizaos/memory.mjs)使用真实的 elizaOS runtime 及其现有的 MCP 服务。它通过 worker 的 JSON API 显式保存一条合成的测试备注，然后进行搜索、查看时间线（timeline），并通过 MCP 取回那条备注。它不会启动任何模型，也没有添加自动捕获（automatic capture）。
+
+## 运行
+
+构建 Claude-Mem 并启动你配置好的 worker。安装示例锁定的依赖：
+
+```bash
+npm run build
+npm install --prefix examples/elizaos
+node examples/elizaos/memory.mjs \
+  --project eliza-practice \
+  --server "$PWD/plugin/scripts/mcp-server.cjs" \
+  --worker http://127.0.0.1:YOUR_WORKER_PORT
+```
+
+把 `YOUR_WORKER_PORT` 替换为你 worker 的实际端口。请在 checkout 目录内运行这条命令；如果从其他项目运行，则给出 MCP bundle 的绝对路径。每次运行都会有意地只请求一次显式保存。如果你只需要召回，可以在自己的应用里复用已保存的观察记录（observation）ID。
+
+worker URL 必须是不带凭据的 loopback origin。同一个 origin 会作为 `CLAUDE_MEM_WORKER_URL` 传给 MCP 子进程，因此即使你的设置（setup）里写的是另一个 worker，保存和召回用的仍是同一个 worker。三个召回调用全部携带精确选定的项目——既作为 `project`，也作为只有一项的 `projects` 列表——这样在 git worktree 内启动的 MCP server 就不会把读取范围扩大到该 checkout 的其他项目键。项目过滤并不是多用户授权边界；本示例使用的是所有者的本地 worker。
+
+备注会经过现有的保存端点及其隐私规则。已保存的内容遵循你现有的 worker 同步设置。该示例不会向模型提供商发送任何内容，也不存储对话记录或 IDE 配置。现有插件会在内部发现工具并注册动作（action），但本示例直接调用该服务，既不运行生成的动作，也不运行自主对话。
+
+## 已验证版本
+
+已在 macOS 上用 elizaOS core 1.7.2 和 `@elizaos/plugin-mcp` 1.7.0 完成验证。示例中锁定的是这组经过验证的版本组合；elizaOS 2.x 未经测试。插件 1.8.2 也检查过，但在 core 1.7.2 下导入失败，因为缺少 `getRequestContext`。未重新确认兼容性之前，不要替换成那组组合。
+
+[官方插件源码](https://github.com/elizaos-plugins/plugin-mcp)中有该 MCP 服务的文档。本集成复用它，而不是另加一个客户端或存储层。
+
+构建并安装示例依赖后，在 PATH 中带有 Bun 和 Node 的环境下运行真实运行时检查：
+
+```bash
+python3 tests/fixtures/elizaos-smoke.py
+```
+
+该检查会创建一个隔离的 worker 和若干合成记录，逐字验证召回的文本，确认其他项目的匹配记录不会出现在搜索、时间线或详情结果中的任何一处、按 ID 请求时也会被拒绝返回，然后再确认 worker 停止后显式保存会失败。全程不使用任何账户、付费模型或私人对话记录。Windows/Linux 以及由模型驱动的自主 elizaOS 对话未经测试。
+
+## 失败与断开连接
+
+保存失败、MCP 连接失败或召回文本缺失都会导致示例失败。在召回开始之前会先打印一个已确认的保存 ID，因此即使后续召回失败也不会掩盖已保存的记录。请检查 worker 端口、MCP bundle 路径和选定的项目。经过测试的包组合请保持配套使用。
+
+该服务会在 `finally` 中停止，并关闭其 MCP 子进程连接。不再使用该示例即为断开连接。如果你把它改用到别处，只需移除本应用自己的 MCP 配置。断开连接会保留已保存的记忆、其他智能体及其设置。

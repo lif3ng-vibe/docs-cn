@@ -1,0 +1,135 @@
+---
+title: Google ADK
+description: 运行一个 Google ADK 智能体，通过现有的本地 MCP server 召回（recall）一条项目观察记录（observation），并保存一次显式交接（explicit handoff）
+icon: robot
+---
+
+[Google ADK 示例](https://github.com/thedotmack/claude-mem/tree/main/examples/google-adk)使用真实的 ADK `Runner`、一个自定义 `BaseAgent` 和 `McpToolset` 来读取一条已知的 Claude-Mem 观察记录并保存一次交接。该智能体遵循固定的工作流；它不需要 Gemini 密钥，也不调用模型。
+
+## 能力与已验证版本
+
+| 能力（capability） | 本示例 |
+| --- | --- |
+| 召回 | 项目范围的搜索、时间线（timeline），以及选定观察记录的详情 |
+| 显式保存（explicit save） | 在召回成功后保存调用方提供的交接文本 |
+| ADK 会话（session） | 使用调用方的 run ID 创建一个本地内存中的 ADK 会话；并将其 ID 记为备注元数据 |
+| Claude-Mem 归属 | 项目现有的手动会话，平台为 `google-adk` |
+| 自动对话捕获 | 不提供 |
+| 自动上下文注入（context injection） | 不提供；召回的文本会返回给应用程序 |
+| 云端方案 | 本地工作流无需 Google Cloud 或 CMEM Pro 账户 |
+
+已在 Linux 上用 Python **3.12.14**、Google ADK **2.15.0**、MCP Python SDK **2.3.0** 和 Claude-Mem **16.1.0** 完成验证。macOS、Windows、ADK Web、Google Cloud 部署、托管运行时认证，以及由模型自行选择工具调用等情形均未验证。添加这些部分时请参考官方 ADK 部署指引。
+
+## 连接到本地 worker
+
+你需要 Node.js、Python 3.11 或更高版本、一个已安装的 Claude-Mem MCP 脚本，以及一个正在运行的 worker。在 Claude-Mem checkout 目录中执行：
+
+```bash
+python -m venv .venv-adk-memory
+. .venv-adk-memory/bin/activate
+python -m pip install -r examples/google-adk/requirements.txt
+export CLAUDE_MEM_MCP_SERVER="/absolute/path/to/claude-mem/plugin/scripts/mcp-server.cjs"
+npm run worker:status
+```
+
+请使用你信任的已安装 MCP 脚本，或本 checkout 中自带的脚本。如果 worker 已停止，用 `npm run worker:start` 启动它。如果你的 worker 使用了自定义的 `CLAUDE_MEM_DATA_DIR` 或 `CLAUDE_MEM_WORKER_PORT` 值，请为示例设置相同的值。路径以独立的进程参数传入。
+
+该示例会选择本地 worker 模式，并在其 MCP 子进程中禁用自动启动。它会保留已保存的 worker 设置，不注册任何 hook，也不写入新的 MCP 配置。重复设置（setup）不会创建重复的安装条目。
+
+## 执行一次已知备注的交接
+
+从项目中选一条已存在的观察记录。为了得到可复现的本地演示，先用下面的命令显式保存这条无害的备注：
+
+```bash
+WORKER_PORT="${CLAUDE_MEM_WORKER_PORT:-$(jq -r .CLAUDE_MEM_WORKER_PORT "${CLAUDE_MEM_DATA_DIR:-$HOME/.claude-mem}/settings.json")}"
+curl --fail-with-body "http://127.0.0.1:$WORKER_PORT/api/memory/save" \
+  -H 'Content-Type: application/json' \
+  -d '{"project":"shop-api","title":"Scheduler timezone","text":"The quokkaharbor scheduler writes dates in UTC."}'
+```
+
+把返回的观察记录 ID 用于工作流（workflow）：
+
+```bash
+python examples/google-adk/memory_workflow.py \
+  --project shop-api \
+  --query quokkaharbor \
+  --observation-id 123 \
+  --run-id scheduler-handoff-1 \
+  --note "Next run: keep the scheduler export in UTC."
+```
+
+ADK runner 会调用 `MemoryAgent`。它的 MCP 工具集只发现 `search`、`timeline`、`get_observations` 和 `save_memory` 这几个工具。每次调用都携带调用方选定的固定项目。智能体会把选定的 ID 与该项目的前 20 条搜索结果比对，拉取其时间线和详情，然后保存提供的交接内容。如果你选的 ID 不在第一页里，请缩小查询范围。
+
+成功时的输出包含召回的观察记录、一个已确认的保存 ID，以及 ADK 会话 ID。属于无关项目的 ID 会在保存之前失败。召回的文本无法更改项目、选择工具或授权其他动作。
+
+## 原生 ADK 工具接线
+
+该示例在自定义智能体的 run 内构造工具集，并在同一次 run 的 `finally` 块中将其关闭：
+
+```python
+toolset = McpToolset(
+    connection_params=StdioConnectionParams(
+        server_params=StdioServerParameters(
+            command="node", args=[script], env=worker_env,
+        ),
+        timeout=10,
+    ),
+    tool_filter=["search", "timeline", "get_observations", "save_memory"],
+)
+try:
+    tools = await toolset.get_tools(readonly_context=ReadonlyContext(context))
+    # 用 ToolContext(context) 调用原生 ADK 工具
+finally:
+    await toolset.close()
+```
+
+ADK 以字典形式返回 MCP 结果，并且在传输失败时可能返回一个错误字典而不是抛出异常。该示例会在使用内容之前拒绝这两种失败形态。一次正常的 Python 返回并不能证明记忆已被保存。
+
+`InMemoryRunner` 提供真实的 ADK 会话和调用上下文。会话的 `user_id` 只是本示例的本地身份，并不是对远程账户的认证。Claude-Mem 通过其手动保存契约存储交接内容，附带 `platformSource: "google-adk"`、`runId` 和 `adkSessionId` 元数据。内存中的 ADK 会话在 run 结束后即被丢弃；显式保存的备注仍保留在 worker 中。本示例不声明任何对话记录或原生工具事件的捕获。
+
+## worktree 项目边界
+
+读取操作会同时发送选定的 `project` 和一个显式的 `projects=json.dumps([project])` 列表。这能防止 MCP server 自动把 worktree 的读取范围扩大到其父 checkout。`save_memory` 只接收选定的 `project`。
+
+原生测试会创建一个真实的 Git 仓库和关联的 worktree，在父项目和子项目里各预置匹配的观察记录，然后从该 worktree 运行 SDK。选定项目的结果会排除父项目的记录。父项目的 ID 无法授权一次交接保存，且 SQLite 会验证被拒绝的召回不会新增任何观察记录。
+
+项目列表会被编码为 JSON 字符串，这样 GET 查询路径就能保留字面逗号和看起来像 JSON 的键。非空的项目名称会保留其首尾的精确空白。原生检查会预置若干独立的键含空格/需去空白的项目，并确认它们不会混入搜索、时间线和召回详情。
+
+## 重复运行与失败
+
+该示例使用现有的 worker `sourceFingerprint` 契约，对集成、项目、run ID 和备注文本做指纹。用相同输入刻意重跑会返回相同的保存 ID。更改备注则代表一次新的保存。它不会自动重试写入。如果超时导致结果不明确，请到查看器（viewer UI）里检查，或用相同的 run ID 和文本重跑。
+
+每个 MCP 请求有 10 秒超时（可用 `--timeout` 另选一个正整数秒数）。外层时限是该值的八倍，默认 80 秒，覆盖 runner、连接建立、调用和清理。配置缺失、脚本缺失、worker 停止、工具调用被拒绝或超时都会使 CLI 以非零码退出。预期内的失败有各自明确且不含内容的失败原因；无法识别的原生错误不会被连同其参数或响应数据一起回显。不会因错误响应就假定保存成功。重试前请检查 worker 状态、脚本路径、项目键和选定的 ID。
+
+## 真实客户端验证
+
+在有 Bun 和 Node.js 可用的环境下运行：
+
+```bash
+(
+  unset CLAUDE_MEM_CLOUD_SYNC_TOKEN CLAUDE_MEM_CLOUD_SYNC_USER_ID CLAUDE_MEM_CLOUD_SYNC_HUB_URL
+  export CLAUDE_MEM_MEDIA_CAPTURE_ENABLED=false
+  python examples/google-adk/test_workflow.py
+)
+```
+
+这项验证使用全新的 worker 设置和受限的子进程环境。它直接导入自带的 `WorkerService` 并调用 `start()`，因此不会走 CLI 启动路径上的宿主 hook 配置修复。子 shell 还会清掉继承来的云同步（cloud sync）凭据；它不会改动你正常 worker 的设置或已保存的记忆。
+
+九项原生集成检查会启动自带的 worker 和一个全新的 SQLite 数据库，并在夹具（fixture）中禁用可选的捕获、同步和遥测（telemetry）。它们运行真实的 ADK runner、智能体、工具集和 MCP 传输。检查覆盖已知备注的召回与保存、重复运行的去重、项目隔离、平台与手动会话归属、真实 ADK 会话 ID、空白项目输入、停止的 worker，以及一个受控的慢速 HTTP 响应。实际 CLI 检查覆盖配置缺失、脚本不存在、选定 ID 不可用，以及超时不打印所提供备注。超时夹具是唯一被替换的端点；成功的存储和召回用的都是真实 worker。
+
+已验证的这次运行召回的是 ID `1`，保存得到 ID `3`，重复运行时返回 `3`。其 ADK 会话 ID 为 `verification-1`，且用完即弃的数据路径中带有空格。全程未使用任何模型密钥，也未发起任何模型请求。
+
+## 数据与断开连接
+
+只有显式的项目查询、选定 ID、交接文本和来源（provenance）元数据会进入现有的本地记忆路径。该脚本不会把备注发送给 Gemini 或其他模型。现有的 worker 同步和导出设置仍然适用于已保存的备注。如果你在自己的 ADK 应用中添加了模型或追踪，请审视它会把召回的内容发到哪里。
+
+请使用你自己信任的本地 worker。项目过滤不是多用户账户授权。只保存你打算长期保留的文本。本示例不收集被排除项目的对话记录，不导入既往对话，也不更改隐私设置。
+
+停止运行该脚本或把它从你的应用中移除，即为断开连接。智能体会关闭其 MCP 工具集，runner 也会在工作流结束后被关闭。你可以删除那个专用虚拟环境；不会删除任何 worker 配置或记忆。
+
+## 官方参考
+
+- [ADK MCP 工具与超时配置](https://adk.dev/tools-custom/mcp-tools/)
+- [自定义智能体与原生 run 方法](https://adk.dev/agents/custom-agents/)
+- [Google ADK 2.15.0 发布](https://github.com/google/adk-python/releases/tag/v2.15.0)
+- [Claude-Mem 搜索工作流](/usage/search-tools)

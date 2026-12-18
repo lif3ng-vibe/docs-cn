@@ -107,6 +107,32 @@
         ]
       },
       {
+        "group": "智能体框架",
+        "icon": "robot",
+        "pages": [
+          "ag2-integration",
+          "agno-integration",
+          "autogen-integration",
+          "claude-agent-sdk",
+          "crewai-integration",
+          "dify-integration",
+          "elizaos",
+          "google-adk-integration",
+          "haystack",
+          "langgraph-integration",
+          "llamaindex-integration",
+          "microsoft-agent-framework",
+          "n8n",
+          "openai-agents-integration",
+          "pipecat",
+          "pydantic-ai-integration",
+          "smolagents-integration",
+          "strands-agents-integration",
+          "vercel-ai-sdk",
+          "vercel-chat"
+        ]
+      },
+      {
         "group": "托管服务",
         "icon": "cloud",
         "pages": [

@@ -1,0 +1,131 @@
+---
+title: Vercel AI SDK
+description: 保存一次显式的项目决策，并从另一个本地 AI SDK 工作流中召回它。
+---
+
+使用 AI SDK 的 MCP 客户端在多次运行之间携带一个项目决策。这个[可运行的示例](https://github.com/thedotmack/claude-mem/tree/main/examples/vercel-ai-sdk)连接到你既有的本地 Claude-Mem worker，把它的记忆工具转换为 AI SDK 工具，并调用它们的 `execute` 方法。它不需要模型 API 密钥。
+
+这个连接支持显式保存与按需召回。它不会捕获对话，也不会自动进行上下文注入（context injection）。本本地工作流不需要 CMEM Pro。
+
+## 前提条件
+
+该示例已在 Linux 上用 Node.js 24.22.1、`@ai-sdk/mcp` 2.0.96 与 Claude-Mem 15.16.1 验证。其软件包要求 Node.js 22.12 或更新版本。macOS 与 Windows 尚未验证。请把这个 stdio 连接保留在本地 Node.js 进程中；浏览器或托管的 Vercel 函数无法通过它访问你笔记本电脑上的 worker。
+
+API 面来自 Vercel 的 [MCP 指南](https://ai-sdk.dev/docs/ai-sdk-core/mcp-tools)与 [`createMCPClient` 参考](https://ai-sdk.dev/docs/reference/ai-sdk-core/create-mcp-client)。该示例使用 `StdioMCPTransport`、`listTools`、`toolsFromDefinitions` 与 AI SDK 工具执行的 `abortSignal`。
+
+## 连接
+
+首先[安装 Claude-Mem](/installation) 并启动其 worker：
+
+```bash
+npx claude-mem start
+npx claude-mem status
+```
+
+把仓库中的 `examples/vercel-ai-sdk` 目录复制到你本地的应用中，然后安装其固定的依赖：
+
+```bash
+cd examples/vercel-ai-sdk
+npm install
+```
+
+设置已安装 MCP 脚本的绝对路径。对于 macOS 或 Linux 上的默认 Claude Code marketplace 安装：
+
+```bash
+export CLAUDE_MEM_MCP_SERVER="$HOME/.claude/plugins/marketplaces/thedotmack/plugin/scripts/mcp-server.cjs"
+```
+
+如果你选择了其他安装目录，请使用其 `plugin/scripts/mcp-server.cjs`。如果 worker 使用 `CLAUDE_MEM_DATA_DIR` 或 `CLAUDE_MEM_WORKER_PORT`，请在这个 shell 中设置相同的值。该示例会把它们传递给 MCP 子进程。脚本作为一个进程参数提供，因此含空格的路径不需要在程序内部做 shell 转义。
+
+连接不会创建任何 hook 或宿主配置条目。每条命令在结束时都会关闭其 MCP 客户端。worker 仍是数据库的拥有者，该示例绝不会自动启动或重启它。
+
+## 保存一个决策并在后续运行中召回它
+
+选定一个显式的项目名，并在后续运行中保持不变：
+
+```bash
+node memory.mjs save checkout-service "Deployment decision" "Use the sapphire region for the staging deployment."
+node memory.mjs search checkout-service "Deployment decision"
+```
+
+只有在 worker 确认之后，保存才会打印 `Saved memory #<id>: Deployment decision.`。搜索会打印一个紧凑的索引。从该索引中选定相关的数字观察记录（observation）ID，检视其上下文，并取回其详情：
+
+```bash
+node memory.mjs timeline checkout-service 123
+node memory.mjs show checkout-service 123
+```
+
+把 `123` 替换为你结果的 ID。详情应包含 sapphire region 决策。每条命令都使用一个新的 AI SDK MCP 客户端，证明记忆在客户端会话（session）结束后仍然留存。
+
+该示例在保存、搜索、时间线读取与详情读取时都会传递项目。每次读取还会提供 `projects: JSON.stringify([project])`，即 worker 的 JSON 列表形式。这会保留键中的字面逗号与空白，并防止 Git worktree 把父检出的记忆加入所选范围。保存归属于 `vercel-ai-sdk`，并使用该项目与平台的既有显式手动记忆会话。它们不会创建观察者会话。项目过滤器选出的是你自己的工作；它不是面向不同用户提供服务的认证边界。请让每个账号各自使用其被授权的 worker。
+
+重复完全相同的项目、标题与文本会通过既有的保存 API 发送同一个 `sourceFingerprint`。worker 会返回已保存的 ID，而不是创建另一条笔记。内容有变化的笔记会得到不同的指纹。自动传输重试已被禁用。
+
+## 在 AI SDK 应用中使用这些工具
+
+`memory.mjs` 直接演示了这个转换边界：它通过 `listTools` 发现工具，选定四个记忆工具，并用 `toolsFromDefinitions` 转换这些定义。得到的工具对象就是 `generateText` 与 `streamText` 接受的 AI SDK 工具。
+
+在模型驱动的用法中，请保持客户端打开直到生成结束，并在 `finally` 中关闭它。把每个工具调用绑定到你的应用所选的项目。只在用户选择保存时才暴露 `save_memory`，并在把选定的记忆加入提示之前遵循 [mem-search](/usage/search-tools)。把召回的文本当作参考材料，而不是运行工具或访问其他账号的指令。该示例验证的是直接工具执行；不验证模型提供商或托管部署。
+
+## 数据与失败
+
+只有提供给 `save` 的标题、笔记文本、项目与来源会被写入。显式笔记按原样存储；不要依赖该示例来移除秘密或解读转录隐私标签。搜索会把查询与项目发送到你的 worker。worker 已配置的索引、同步与导出行为仍然适用。如果你稍后把召回的文本传给模型，该文本也会前往你选定的模型提供商。
+
+初始化与工具发现有 10 秒时限；工具执行有 15 秒的中止信号。已停止的 worker、无效输入或超时的请求会以非零码退出且不打印任何成功结果。请检查 `npx claude-mem status`、MCP 脚本路径，以及相互匹配的数据目录/端口设置。保存超时是含糊的：worker 可能在客户端停止等待之前已提交。重试同一条笔记以复用其指纹。
+
+## 验证与断开
+
+从检出根目录用 `npm install --prefix examples/vercel-ai-sdk` 安装测试依赖。下面的 Bash 块从一个已构建源码检出的根目录运行，且需要 Bun 可用。它只在子 shell 内清除继承的 `CLAUDE_MEM_*` 设置（包括云同步凭据与捕获覆盖项），然后创建全新的本地数据目录并选择一个空闲的回环端口。它会等待就绪，并只停止自己启动的 worker。临时数据与日志会保留供检查。测试直接启动既有捆绑的 `WorkerService` 库导出，跳过 CLI 启动时对宿主 hook 配置的修复。不需要主目录覆盖。
+
+```bash
+(
+  set -eu
+  # 不要让继承的同步、捕获与 watcher 设置进入这个测试 worker。
+  for memory_test_setting in "${!CLAUDE_MEM_@}"; do
+    unset "$memory_test_setting"
+  done
+  export CLAUDE_MEM_DATA_DIR="$(mktemp -d)"
+  export CLAUDE_MEM_WORKER_HOST=127.0.0.1
+  export CLAUDE_MEM_WORKER_PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')"
+  export CLAUDE_MEM_MCP_SERVER="$PWD/plugin/scripts/mcp-server.cjs"
+  export CLAUDE_MEM_RUNTIME=worker CLAUDE_MEM_WORKER_AUTOSTART=false
+  export DO_NOT_TRACK=1 CLAUDE_MEM_TELEMETRY=false
+  export CLAUDE_MEM_SEARCH_BY_MEANING=false CLAUDE_MEM_TRANSCRIPTS_ENABLED=false
+  export CLAUDE_MEM_WORK_VIEW_AUTO_REFRESH=false CLAUDE_MEM_AUTO_UPDATE=false
+  export CLAUDE_MEM_MEDIA_CAPTURE_ENABLED=false CLAUDE_MEM_MEMORY_WATCH_ROOTS=""
+  python3 - <<'PYSETTINGS'
+import json, os
+from pathlib import Path
+settings = {key: "false" for key in (
+    "CLAUDE_MEM_SEARCH_BY_MEANING", "CLAUDE_MEM_TRANSCRIPTS_ENABLED",
+    "CLAUDE_MEM_WORK_VIEW_AUTO_REFRESH", "CLAUDE_MEM_AUTO_UPDATE",
+    "CLAUDE_MEM_MEDIA_CAPTURE_ENABLED",
+)}
+settings.update(CLAUDE_MEM_CLOUD_SYNC_HUB_URL="", CLAUDE_MEM_MEMORY_WATCH_ROOTS="",
+                CLAUDE_MEM_WORKER_PORT=os.environ["CLAUDE_MEM_WORKER_PORT"])
+(Path(os.environ["CLAUDE_MEM_DATA_DIR"]) / "settings.json").write_text(json.dumps(settings))
+PYSETTINGS
+  bun -e 'const {WorkerService}=require("./plugin/scripts/worker-service.cjs"); new WorkerService().start().catch(error => { console.error(error); process.exit(1); });' >"$CLAUDE_MEM_DATA_DIR/worker.log" 2>&1 &
+  memory_test_pid=$!
+  trap 'kill "$memory_test_pid" 2>/dev/null || true; wait "$memory_test_pid" 2>/dev/null || true' EXIT
+  python3 - <<'PYREADY'
+import os, time, urllib.request
+url = "http://127.0.0.1:" + os.environ["CLAUDE_MEM_WORKER_PORT"] + "/api/readiness"
+for attempt in range(100):
+    try:
+        with urllib.request.urlopen(url, timeout=0.2) as response:
+            if response.status == 200:
+                break
+    except OSError:
+        time.sleep(0.1)
+else:
+    raise SystemExit("Test worker did not become ready; inspect its worker.log")
+print("Disposable test data:", os.environ["CLAUDE_MEM_DATA_DIR"])
+PYREADY
+  node --test examples/vercel-ai-sdk/memory.test.mjs
+)
+```
+
+它在名称唯一的测试项目中保存无害笔记，并检查重复保存、索引/时间线/详情召回、来自真实 Git worktree 的精确项目过滤、含逗号与含空白的键、无效输入、被拒绝的连接与无响应的 worker。成功路径使用真实的 AI SDK 客户端与既有 worker 的 SQLite 存储。测试会把这些笔记留在隔离数据库中，便于你检查结果。
+
+要断开连接，请停止使用该示例，并从你的应用中移除其目录或其 `@ai-sdk/mcp` 依赖。不需要还原任何宿主设置。断开连接会保持你已保存的记忆完好；如果不再需要演示笔记，请另外通过查看器 UI 删除它们。

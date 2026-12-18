@@ -1,0 +1,130 @@
+---
+title: LlamaIndex
+description: 使用 LlamaIndex 原生 Workflow 与 MCP 工具召回一条项目观察记录，并保存一条显式交接。
+icon: code
+---
+
+一个 LlamaIndex 工作流可以取用既有的 Claude-Mem 观察记录（observation），并为下一次运行留下交接（handoff）。这个[可运行的示例](https://github.com/thedotmack/claude-mem/tree/main/examples/llamaindex)使用 `McpToolSpec` 把现有的本地记忆工具转换为 LlamaIndex 的 `FunctionTool` 对象，然后在一个原生两步 `Workflow` 中调用它们。
+
+## 能力与要求
+
+| 能力 | 本示例 |
+| --- | --- |
+| 召回 | 搜索单个项目，校验调用方选定的 ID，读取其时间线与选定的详情 |
+| 显式保存（explicit save） | 在召回成功后写入调用方的交接 |
+| 项目身份 | 通过 `McpToolSpec.global_partial_params` 一次性绑定项目 |
+| 会话（session）身份 | 使用 worker 既有的手动会话与 `llamaindex` 平台；把调用方的运行 ID 存为元数据 |
+| 自动捕获（automatic capture）或上下文注入（context injection） | 不提供 |
+| 模型调用或 LlamaCloud | 不使用也不需要 |
+| CMEM Pro | 不需要；本指南使用本地 worker |
+
+已在 Linux 上用 Python **3.12.14**、`llama-index-tools-mcp` **0.6.0**、`llama-index-core` **0.14.25**、`llama-index-workflows` **2.26.1**、MCP Python SDK **2.3.0** 与 Claude-Mem **15.16.1** 验证。requirements 文件固定了这些已测试的版本。macOS、Windows、托管运行时认证与远程 MCP 未在本示例中验证。
+
+## 连接
+
+使用一个正在运行的本地 Claude-Mem worker 与 Node.js。在 Claude-Mem 检出目录中执行：
+
+```bash
+python -m venv .venv-llamaindex
+. .venv-llamaindex/bin/activate
+python -m pip install -r examples/llamaindex/requirements.txt
+export CLAUDE_MEM_MCP_SERVER="/absolute/path/to/claude-mem/plugin/scripts/mcp-server.cjs"
+npm run worker:status
+```
+
+使用你信任的已安装 MCP 脚本，或本检出中自带的脚本。脚本路径作为单独的参数传递。如有需要，用 `npm run worker:start` 启动 worker。将 `CLAUDE_MEM_DATA_DIR` 与 `CLAUDE_MEM_WORKER_PORT` 设置为与既有自定义 worker 配置一致的值。
+
+该示例只向其 MCP 子进程传递本地 worker 与运行时环境设置。它会为该子进程选择 worker 模式并禁用自动启动。它不改动已保存的设置，不写入第二份 MCP 配置，也不安装 hook。重复设置不会重复创建集成条目。
+
+## 召回并留下笔记
+
+选取一条已按 worker 查看器中显示的精确项目键保存的观察记录。为了演示，可以先创建一条无害的已知笔记：
+
+```bash
+WORKER_PORT="${CLAUDE_MEM_WORKER_PORT:-$(jq -r .CLAUDE_MEM_WORKER_PORT "${CLAUDE_MEM_DATA_DIR:-$HOME/.claude-mem}/settings.json")}"
+curl --fail-with-body "http://127.0.0.1:$WORKER_PORT/api/memory/save" \
+  -H 'Content-Type: application/json' \
+  -d '{"project":"shop-api","title":"Scheduler timezone","text":"The quokkaharbor scheduler writes dates in UTC."}'
+```
+
+在下面的命令中使用返回的 `id`；如果你的端口不同，请相应修改上方的 worker 端口：
+
+```bash
+python examples/llamaindex/memory_workflow.py \
+  --project shop-api \
+  --query quokkaharbor \
+  --observation-id 123 \
+  --run-id scheduler-handoff-1 \
+  --note "Next run: keep the scheduler export in UTC."
+```
+
+`recall` 步骤只有在该 ID 出现在所选项目的搜索页且其详情可读取之后，才会返回带类型的 `Recalled` 事件。`remember` 步骤写入显式交接，并返回携带已确认保存 ID 的 `StopEvent`。没有任何模型来选择调用或编造交接文本。返回的笔记始终只是数据；它们不会改动项目，也不会授权其他操作。
+
+搜索页最多显示 20 条观察记录。如果所选观察记录不在该页内，请收窄查询。无关项目的 ID 会在写入交接之前让工作流失败。
+
+## 原生 MCP 连接
+
+LlamaIndex 接受一个已初始化的 MCP `ClientSession`。该示例在整个工作流期间保持该会话打开，并且只使用发现的四个工具：
+
+```python
+spec = McpToolSpec(
+    client=session,
+    allowed_tools=["search", "timeline", "get_observations", "save_memory"],
+    global_partial_params={"project": project},
+)
+tools = {tool.metadata.name: tool for tool in await spec.to_tool_list_async()}
+workflow = MemoryWorkflow(tools, timeout=60)
+result = await workflow.run(state=state)
+```
+
+每个工具都返回包含原始 MCP 结果的 LlamaIndex `ToolOutput`。该示例在使用文本之前同时检查 `ToolOutput.is_error` 与 `raw_output.is_error`。不能仅因外层函数调用正常返回，就把服务端报告的失败当作一次成功的保存。
+
+交接的元数据包含 `integration: "llamaindex"`、`platformSource: "llamaindex"`、`runId`，以及项目、运行 ID 与文本的指纹。这利用了 worker 既有的重放保护。刻意重复同一次运行会返回同一条已保存的观察记录；更改笔记内容则代表一次新的保存。不会自动重试任何写入。在超时结果不明时，请检查查看器，或用相同的运行 ID 与文本重新运行。
+
+读取操作还会额外传入显式的单项 `projects=json.dumps([project])` 列表。这可防止 MCP 服务器把所选 worktree 的范围扩大到其父检出目录。保存操作只接收上文绑定的 `project`。
+
+项目列表被编码为 JSON 字符串，使 GET 查询路径能保留字面逗号与看似 JSON 的键。非空项目名会保留其确切的首尾空白。原生检查会预置若干以拆分/裁剪键命名的独立项目，并确认它们不会进入搜索、时间线与召回的详情。
+
+## 用真实 SDK 验证
+
+在具备 Bun 与 Node.js 的环境下运行：
+
+```bash
+(
+  unset CLAUDE_MEM_CLOUD_SYNC_TOKEN CLAUDE_MEM_CLOUD_SYNC_USER_ID CLAUDE_MEM_CLOUD_SYNC_HUB_URL
+  export CLAUDE_MEM_MEDIA_CAPTURE_ENABLED=false
+  python examples/llamaindex/test_workflow.py
+)
+```
+
+该验证使用全新的 worker 设置与受限的子进程环境。它直接导入自带的 `WorkerService` 并调用 `start()`，因此 CLI 启动路径不会运行宿主 hook 配置修复。该子 shell 还会清除继承而来的云同步凭据；它不会改动你正常 worker 的设置或已保存的记忆。
+
+这些测试在一个全新的临时 SQLite 数据目录中启动自带的 worker，并为该测试夹具禁用可选的捕获、同步与遥测。它们运行已安装的 LlamaIndex 工作流、`McpToolSpec` 与 MCP 传输。核心检查覆盖：
+
+- 已知观察记录的召回、交接的持久化，以及刻意重复的去重。
+- SQLite 中的项目隔离，以及 `llamaindex` 平台/手动会话归属。
+- 拒绝空项目与无关的选定 ID。
+- 由 `save_memory` 返回的真实 worker 校验错误。
+- worker 停止时的如实失败。
+- 针对受控慢速 HTTP 端点的原生 MCP 截止时限。
+
+已验证的成功运行使用了已知观察记录 `1`、保存交接 `3`，并在重复时再次返回 `3`。数据路径中包含空格。成功、隔离、归属与校验使用真实的 worker；超时测试则提供慢速端点。全程不涉及任何模型提供商。
+
+另外两项原生检查会创建真实的 Git 仓库与关联 worktree，并在其父、子项目中预置匹配的观察记录。从 worktree 运行时，父项目会被排除在子项目的搜索与时间线之外，且父项目的选定 ID 会被拒绝，不会产生新的 SQLite 观察记录。全部九项原生集成检查均通过。
+
+## 数据、超时与断开
+
+项目、查询、选定 ID、交接与来源元数据都经由既有的本地记忆契约。召回的文本会返回到 Python 应用程序。该脚本不会把它发送给模型或 LlamaCloud。worker 既有的云同步（cloud sync）与导出设置仍然适用于已保存的笔记。如果你的应用之后要把笔记转发给模型或启用追踪，请审查该应用的数据去向。
+
+请使用你自己信任的本地 worker。项目过滤器只在其中区分结果；它们不是多用户认证。只保存打算长期保留的文本。该示例不会收集被排除项目的转录，不导入对话，也不改动隐私设置。
+
+MCP 请求有 10 秒超时，原生工作流有 60 秒上限，另有一个 80 秒的外层截止时限，同时覆盖连接建立与清理。失败时以非零码退出，并给出简短消息，不会回显工具参数或原始传输错误。重试前请检查 worker、脚本路径、项目与选定 ID。
+
+停止调用 `run_workflow`，或从你的应用中移除该示例，即可断开。上下文管理器会关闭 MCP 会话与子进程。删除专用 Python 环境即可移除示例依赖，而不会改动 worker 配置或擦除记忆。
+
+## 官方参考
+
+- [LlamaIndex MCP 工具](https://developers.llamaindex.ai/python/framework/module_guides/mcp/llamaindex_mcp/)
+- [使用自定义 MCP 客户端会话](https://developers.llamaindex.ai/python/examples/tools/mcp/)
+- [LlamaIndex Workflows](https://developers.llamaindex.ai/python/llamaagents/workflows/)
+- [Claude-Mem 检索工作流](/usage/search-tools)

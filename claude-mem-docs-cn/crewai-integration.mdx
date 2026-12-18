@@ -1,0 +1,177 @@
+---
+title: CrewAI
+description: 用原生 CrewAI Flow 与现有的本地 MCP 服务器保存一条显式的项目笔记，并召回其已确认的 ID。
+icon: robot
+---
+
+这个 [CrewAI 示例](https://github.com/thedotmack/claude-mem/tree/main/examples/crewai)
+使用 CrewAI 原生的 `Flow`、`MCPClient` 与 `StdioTransport`。一个 flow 步骤保存
+调用方的交接（handoff）；下一步则通过按项目范围的搜索、时间线与详情工具
+取回这条已知观察记录（observation）。它不需要模型密钥即可运行。
+
+## 能力与已验证版本
+
+| 能力 | 本示例 |
+| --- | --- |
+| 显式保存（explicit save） | 只存储调用方提供的交接文本 |
+| 召回 | 先展示近期项目索引，再取回已确认保存 ID 的时间线与详情 |
+| Flow 身份 | 把 CrewAI 实际的 flow UUID 与调用方的逻辑运行 ID 记为笔记元数据 |
+| Claude-Mem 归属 | 复用该项目与 `crewai` 平台既有的手动会话（session） |
+| 自动捕获（automatic capture）或注入 | 不提供；不安装任何转录 hook 或模型调用 |
+| 账号 | 这个本地示例不需要 CrewAI 云、模型提供商或 CMEM Pro 账号 |
+
+已在 Linux 上用 Python **3.12.14**、CrewAI **1.15.39**、MCP Python SDK
+**1.30.0** 与 Claude-Mem **15.17.0** 验证。macOS、Windows、AMP/云部署、
+远程认证 MCP，以及由模型自主选择工具，均未验证。这是一个确定性的 Flow，
+不使用 CrewAI 独立的记忆或嵌入子系统。
+
+## 连接本地 worker
+
+你需要 Node.js、Python 3.11 或更高版本、一个已安装的 Claude-Mem MCP 脚本，
+以及一个正在运行的本地 worker。在 Claude-Mem 检出目录中：
+
+```bash
+python -m venv .venv-crewai-memory
+. .venv-crewai-memory/bin/activate
+python -m pip install -r examples/crewai/requirements.txt
+export CLAUDE_MEM_MCP_SERVER="/absolute/path/to/claude-mem/plugin/scripts/mcp-server.cjs"
+npm run worker:status
+```
+
+如果 worker 已停止，用 `npm run worker:start` 启动它。请选择你信任的已安装
+MCP 脚本，或本检出中随附的脚本。如果你使用了自定义的 `CLAUDE_MEM_DATA_DIR`
+或 `CLAUDE_MEM_WORKER_PORT`，请为示例设置相同的值。路径以独立的进程参数
+传递，含空格的路径也不例外。
+
+MCP 子进程使用本地 worker 模式且禁用了自动启动。该示例不添加任何 hook 或
+MCP 配置，也不改动 worker 设置。重复运行设置不会创建重复的安装条目。
+
+## 保存并召回交接
+
+```bash
+python examples/crewai/memory_workflow.py \
+  --project shop-api \
+  --run-id scheduler-handoff-1 \
+  --note "Keep the quokkaharbor scheduler export in UTC."
+```
+
+`@start()` 方法保存提供的笔记，并要求拿到一个已确认的观察记录 ID。接着，
+`@listen(remember)` 方法展示近期项目索引，并召回该 ID 的时间线与详情。每次
+工具调用都会收到调用方选定的固定项目。返回的文本无法改选其他项目或工具，
+也无法授权另一次保存。
+
+成功输出包含 `saved_id`、`recalled` 与原生的 `flow_id`。用相同的项目、运行
+ID 与笔记重复执行该命令，会返回同一个保存 ID。即使更新的笔记已把它挤出
+近期 20 条结果的索引，该回执（receipt）仍是召回目标。
+
+## 原生客户端与 Flow
+
+在 Flow 运行期间，该示例保持一个原生 MCP 客户端持续连接：
+
+```python
+async with MCPClient(
+    StdioTransport(command="node", args=[script], env=worker_env),
+    connect_timeout=10,
+    execution_timeout=10,
+    discovery_timeout=10,
+    max_retries=1,
+) as client:
+    flow = MemoryFlow(
+        initial_state=MemoryState(project=project, note=note, run_id=run_id),
+        client=client,
+        tracing=False,
+        suppress_flow_events=True,
+        memory=None,
+    )
+    result = await flow.kickoff_async()
+```
+
+在这个锁定的 CrewAI 版本中，`max_retries=1` 表示只尝试一次，不重试。客户端
+发现 worker 的工具，而 Flow 只调用 `save_memory`、`search`、`timeline` 与
+`get_observations`。它使用 `call_tool_result()`，因为 `call_tool()` 返回的
+文本不带 MCP 错误标志。失败的 MCP 结果会在其内容被使用之前就被拒绝。
+
+Claude-Mem 通过其既有的手动记忆契约存储这条笔记，附带
+`platformSource: "crewai"`、`runId` 与 `crewaiFlowId` 元数据。flow UUID 由
+CrewAI 生成。一次新的调用会创建一个新的 Flow；刻意的重复保存会返回原始
+观察记录，并保留其原始来源信息。逻辑运行 ID 与笔记内容共同决定回执指纹。
+这两种身份都不会恢复推理，也不会重放对话。
+
+## worktree 项目边界
+
+读取会同时发送所选的 `project` 与一个显式的
+`projects=json.dumps([project])` 列表。这可防止 MCP 服务器把 worktree 的
+读取范围自动扩大到其父检出。`save_memory` 只接收所选的 `project`。
+
+原生测试会创建一个真实的 Git 仓库及其关联 worktree，预置一条父项目观察
+记录，并从该 worktree 运行 SDK。所选项目的索引与时间线会排除父记录；对其
+已知 ID 的显式详情读取也不返回任何父内容。
+
+项目列表被编码为 JSON 字符串，因此 GET 查询路径能保留字面逗号与看似 JSON
+的键。非空项目名会原样保留其外侧空白。原生检查会预置单独的拆分/修剪键
+项目，并确认它们始终不出现在搜索、时间线与召回的详情中。
+
+## 重复运行与失败
+
+来源指纹包含集成、项目、运行 ID 与笔记文本。worker 既有的回执可防止刻意
+重复时的重复存储。更改笔记代表一次新的显式保存。没有自动写入重试。如果
+超时导致结果不确定，请先检查 worker，然后查看查看器 UI，或用相同的运行
+ID 与文本重试。
+
+连接、发现与工具调用各有 10 秒的截止时限。一个 80 秒的外部截止时限覆盖
+客户端、Flow 与清理。脚本缺失、项目为空、worker 已停止、工具调用被拒或
+超时，都会导致 CLI 以非零码退出并给出简短诊断。已确认保存之后的召回失败
+不会撤销该保存；示例会报告整体失败，而不宣称已完成。
+
+## 真实客户端验证
+
+在 Bun 与 Node.js 可用的前提下，运行：
+
+```bash
+(
+  unset CLAUDE_MEM_CLOUD_SYNC_TOKEN CLAUDE_MEM_CLOUD_SYNC_USER_ID CLAUDE_MEM_CLOUD_SYNC_HUB_URL
+  export CLAUDE_MEM_MEDIA_CAPTURE_ENABLED=false
+  python examples/crewai/test_workflow.py
+)
+```
+
+这项验证使用全新的 worker 设置与受限的子进程环境。它直接导入随附的
+`WorkerService` 并调用 `start()`，因此 CLI 启动路径不会执行宿主 hook 配置
+修复。子 shell 还会清空继承的云同步凭据；它不改动你正常 worker 的设置或
+已保存的记忆。
+
+九项检查使用真实的 CrewAI Flow 与 MCP 客户端、随附的 worker，以及一个全新
+的 SQLite 数据库。它们覆盖保存与召回、在 25 条更新笔记之后的重复回执、
+项目隔离、平台/手动会话/原生 flow 身份、一次真实被拒的 MCP 保存、空输入、
+已停止的 worker、遥测设置，以及一个有界慢保存（恰好一次请求）。慢 HTTP
+端点是一个故障夹具；成功的写入与召回使用真实 worker。
+
+已验证的一次运行保存了观察记录 `3`，召回其提供的文本，并在 25 条更新笔记
+之后再次返回 `3`。它的一次性（disposable）数据路径包含空格。未使用任何
+模型请求或模型密钥。
+
+## 数据与断开
+
+在导入 CrewAI 之前，这个独立脚本会设置 `OTEL_SDK_DISABLED=true` 与
+`CREWAI_TRACING_ENABLED=false`。这是两个独立的开关：仅禁用遥测并不会禁用
+CrewAI 追踪。Flow 还设置了 `tracing=False`。原生控制台格式化器保持安静，
+因此 MCP 参数面板不会打印所提供的笔记；最后请求的召回仍是 CLI 输出。嵌入
+本示例时，请在你应用的 CrewAI 导入之前应用这些选择，并审慎决定最终输出
+保留在哪里。
+
+只有显式保存的笔记、项目、所选 ID 与来源元数据会进入本地记忆路径。任何
+模型或额外的记忆服务都不会从这个脚本收到它们。现有的 worker 同步与导出
+设置仍适用于已保存的笔记。请使用你信任的本地 worker：项目过滤不是多用户
+认证。只保存确实想保留的文本。不会收集任何被排除的转录或先前对话，也不
+改动 worker 中的任何隐私设置。
+
+要断开连接，停止运行该示例，或把它从你的应用中移除即可。运行结束后，
+客户端的 async 上下文会关闭其 MCP 子进程。你可以删除这个专用虚拟环境；
+不会删除任何 worker 配置或记忆。
+
+## 官方参考
+
+- [CrewAI 1.15.39 Flows](https://docs.crewai.com/v1.15.39/en/concepts/flows)
+- [CrewAI 1.15.39 stdio MCP guidance](https://docs.crewai.com/v1.15.39/en/mcp/stdio)
+- [Native MCP client implementation](https://github.com/crewAIInc/crewAI/blob/main/lib/crewai/src/crewai/mcp/client.py)
+- [Claude-Mem 搜索工作流](/usage/search-tools)

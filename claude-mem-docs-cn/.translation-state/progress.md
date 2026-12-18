@@ -22,7 +22,7 @@
 | B2 | 根部核心文档 modified：introduction / installation / configuration / modes / telemetry / development / troubleshooting / platform-integration / progressive-disclosure + 新页 auto-update（configuration~telemetry churn 重） | 10 | ✅ |
 | B3 | usage/ 全目录：modified 13（openai-compatible-provider 全站最大单页 +831）+ added 4（backups / import-providers / my-work / teambrain） | 17 | ✅ |
 | B4 | architecture/ 深度页：architecture/ 5 modified + 根部 architecture-evolution / hooks-architecture / file-read-gate / hosted-server / cloud-sync | 10 | ✅ |
-| B5 | Agent Frameworks 新组 20 页：ag2 / agno / autogen / claude-agent-sdk / crewai / dify / elizaos / google-adk / haystack / langgraph / llamaindex / microsoft-agent-framework / n8n / openai-agents / pipecat / pydantic-ai / smolagents / strands-agents / vercel-ai-sdk / vercel-chat | 20 | ⬜ |
+| B5 | Agent Frameworks 新组 20 页：ag2 / agno / autogen / claude-agent-sdk / crewai / dify / elizaos / google-adk / haystack / langgraph / llamaindex / microsoft-agent-framework / n8n / openai-agents / pipecat / pydantic-ai / smolagents / strands-agents / vercel-ai-sdk / vercel-chat | 20 | ✅ |
 | B6 | 其余新 integration/导出迁移 27 页：aider / amp / atomcode / cline / contextforge / copilot-vscode / devin / eve / agrasandhany / hermes / hermes-desktop / hindsight-export / junie / kilo / kiro / mcode / muse-code / obsidian / omo-native / openhands-agent-canvas / qoder / screenpipe / zcode / zed / notion-export / gbrain-export / gbrain-import | 27 | ⬜ |
 | B7 | 小目录与杂项：gemini-cli/setup、grok-build/index（新目录 2）+ cursor/ 3 + grok-bot/index + antigravity-cli/setup + configuration/litellm-gateway + kimi-integration / openclaw-integration / t3code-integration / cmem-pro-headless | 12 | ⬜ |
 | B8 | 终检：docs.json 与上游全量对账收口 + validate/export/prefix 全链构建演练 + 锚点核对（verify-anchors-cn）+ residue + CJK 粗体闭合 + README 页数/快照刷新 + progress 对齐 + STATUS=done | 0 | ⬜ |
@@ -38,13 +38,15 @@
 
 ## B8 前待办备忘
 
-- 术语分歧待终检统一：配额守护 vs Claude 用量守护（quota-fallback 用后者）；焦点领域 vs 焦点区域（telemetry 用后者，configuration/my-work 用前者）；停滞调步器（troubleshooting/manual-recovery）vs 响应停滞节拍器（worker-service）；Smart/Dumb=智能/朴素检索、停滞调步器（stall pacer）、测试通道（test lane）、排空（drain）、会话缓冲区拆除（teardown）、行锚点（line anchors）等新定译回写 GLOSSARY
+- 术语分歧待终检统一：配额守护 vs Claude 用量守护（quota-fallback 用后者）；焦点领域 vs 焦点区域（telemetry 用后者，configuration/my-work 用前者）；停滞调步器（troubleshooting/manual-recovery）vs 响应停滞节拍器（worker-service）；B5 模板批 handoff 译法（A2 批「交接」vs A1/B1/B2 批「交接信息」）——B5 收批 20 页齐后 grep 全量 sweep 定一派；Smart/Dumb=智能/朴素检索、停滞调步器（stall pacer）、测试通道（test lane）、排空（drain）、会话缓冲区拆除（teardown）、行锚点（line anchors）等新定译回写 GLOSSARY
 - frontmatter 加注式标题核验：my-work「My Work：本地实时查看器」、teambrain「TeamBrain：团队共享工作区」对照上游 title
 - 已知跨页陈旧表述（清单外页不动）：usage/gemini-provider.mdx 配额回退「需主动开启，默认关闭」与新默认 `claude` 矛盾——收官回帖向用户提示
 - B4 提示：hooks-architecture.mdx 同步时把 `/usage/my-work#deliverables` 链接改 `#交付物`
 
 - [x] B4 架构深度页 10 页（2026-12-18）：hosted-server（+5 新节，锚点 +5）、cloud-sync（+2 节，含「两台电脑上的既有历史」）、hooks-architecture（+「每个 Hook 的启动方式」节，my-work#交付物/troubleshooting 跨页锚点改写）、worker-service（处理端点两节重写，+会话缓冲区拆除）、architecture/hooks（exec 形式配置 JSON、本地向量索引）、file-read-gate（+行锚点节，configuration 入站锚点已回改 `#行锚点`）、search-architecture/overview/database（Chroma→本地向量索引、迁移链 SessionStore.ts、Migration 078/079）、architecture-evolution（token 比例表述更新）。validate 绿
 
+- [x] B5 智能体框架新组 20 页（2026-12-18）：4 个子代理 × 5 页模板批全译 + 各自锚点映射；docs.json 新增「智能体框架」组（icon robot，20 条目按上游顺序，位于配置与开发之后、托管服务之前）；批内术语 sweep：handoff 统一「交接」（crewai/llamaindex 两页 交接信息→交接）、attribution 统一「归属」（google-adk 归因→归属）
+
 ## 下一步
 
-B5 Agent Frameworks 新组 20 页（同构模板批）→ 每批 commit + push + issue #22 回帖；批次末尾 docs.json 加「智能体框架」组。
+B5 validate 收批（等 B6 预启动批的半成品文件写完）→ B6 其余 integration/导出迁移 22 页（5 批 × 4-5 页，C1 批 aider/amp/atomcode/cline/contextforge 进行中）。
