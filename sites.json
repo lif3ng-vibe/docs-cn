@@ -417,10 +417,10 @@
     "meta": {
       "pages": "317 页（一期人工内容）",
       "stack": "fumadocs + TanStack Start",
-      "snap": "main@2026-10-24",
-      "translatedAt": "2026-10-27",
-      "updatedAt": "2026-10-24",
-      "upstreamSha": "983ca23e60ca93cf9eac03ccebd345542207e6e3"
+      "snap": "2026-12-16",
+      "translatedAt": "2026-12-18",
+      "updatedAt": "2026-12-16",
+      "upstreamSha": "7494fb3b484a00f17d3f99e27d239e3328265e94"
     },
     "group": "docs-cn-1"
   },
