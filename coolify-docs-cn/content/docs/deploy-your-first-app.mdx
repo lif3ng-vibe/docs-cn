@@ -255,7 +255,7 @@ Nginx 监听端口 `80`，所以 Coolify 需要知道应该把 Web 流量发到�
 
 <Callout type="info" title="API 前提条件">
 
-为本教程创建一个 `root` API 令牌。Coolify Cloud 已默认启用 API 访问，Cloud 用户只需创建令牌即可。在自托管 Coolify 上，还需要管理员[启用 API 访问](/api/ip-allowlist#api-访问控制）。发送这些请求之前，请先阅读 [API 授权](/api/authorization)。
+为本教程创建一个 `root` API 令牌。Coolify Cloud 已默认启用 API 访问，Cloud 用户只需创建令牌即可。在自托管 Coolify 上，还需要管理员[启用 API 访问](/api/ip-allowlist#api-访问控制)。发送这些请求之前，请先阅读 [API 授权](/api/authorization)。
 
 在即将运行 cURL 的终端里设置你的基础 URL 和令牌：
 
@@ -361,7 +361,7 @@ coolify context use cloud
 coolify context verify
 ```
 
-**自托管 Coolify：** 需要管理员先[启用 API 访问](/api/ip-allowlist#api-访问控制）。使用不带 `/api/v1` 的完整实例 URL 添加一个上下文，然后验证认证：
+**自托管 Coolify：** 需要管理员先[启用 API 访问](/api/ip-allowlist#api-访问控制)。使用不带 `/api/v1` 的完整实例 URL 添加一个上下文，然后验证认证：
 
 ```sh
 coolify context add --default production https://coolify.example.com <api-token>

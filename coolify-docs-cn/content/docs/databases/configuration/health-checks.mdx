@@ -43,3 +43,15 @@ Coolify 会为每个独立数据库配置 Docker 健康检查。探测命令由�
 </Callout>
 
 MongoDB 的健康检查会 ping 数据库，因此容器在运行但数据库无法响应时，不会再被自动视为健康。检查失败时请查看容器日志。
+
+## 探测的连接方式
+
+Coolify 会根据引擎及其设置构建探测：
+
+- **自定义端口**：当 PostgreSQL、MongoDB、Redis、Valkey 或 KeyDB 数据库的自定义配置设置了 `port` 时，探测会连接到该配置中的最后一个 `port`。
+- **Redis 和 Valkey**：探测不经 shell 直接运行 `redis-cli`，因此在没有 shell 的镜像上也能运行。它使用数据库密码执行 ping。在 Redis 6.2 及更高版本以及 Valkey 上，遇到 `NOAUTH`、`LOADING` 等错误回复时探测会失败。
+- **设置了自身密码的 Redis、Valkey 和 KeyDB**：当 **Custom Redis / Valkey configuration**（自定义 Redis / Valkey 配置）或 **Custom KeyDB configuration**（自定义 KeyDB 配置）设置了 `requirepass` 时，Coolify 并不知道该密码，因此探测只要求数据库有响应。
+- **启用 SSL 的 Dragonfly**：探测会使用数据库的证书通过 TLS 连接。
+- **Supabase PostgreSQL**：探测会通过 `127.0.0.1` 而不是套接字连接。
+
+修改自定义配置后请重启数据库，使探测使用新的值。
