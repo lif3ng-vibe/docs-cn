@@ -232,7 +232,7 @@ TLS 文件也使用同一目录，例如 `tls.ca_file /files/ca.pem`、`tls.crt_
 
 1. 打开**服务器（Servers）**，选择运行这些资源的服务器。
 2. 打开**日志转发（Log Drains）**。
-3. 在**自定义 Fluent Bit** 区块中，保持**状态（Status）**为**禁用（Disabled）**。
+3. 在**自定义 Fluent Bit** 区块中，保持**状态**（Status）为**禁用（Disabled）**。
 4. 把完整的主配置粘贴到 **Fluent Bit 配置**中。
 5. 如有需要，把解析器定义粘贴到**解析器配置**中。
 6. 在自定义区块中选择**保存更改（Save changes）**。
@@ -308,7 +308,7 @@ docker logs --tail 100 coolify-log-drain
 - 确认主配置引用的每个解析器都存在于**解析器配置**中。
 - 确认所用的插件和选项在 Fluent Bit 5.1 中可用。
 - 如果转发在 Coolify 升级后停止，请阅读 [Fluent Bit 版本与自动更新](#fluent-bit-版本与自动更新)。
-- 确认资源的**日志转发（Log drain）**设置已启用，且之后重启过该资源。
+- 确认资源的**日志转发**（Log drain）设置已启用，且之后重启过该资源。
 - 确认资源服务器能够访问所配置的输出主机和端口。
 
 ---

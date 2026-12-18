@@ -51,7 +51,7 @@ Coolify 通过运行中容器内的 shell 执行命令。计划使用 Service �
 
 在遵循详细指南之前，先检查这些 Service 专属要求：
 
-- 会更改或删除数据的命令，先通过目标组件的**终端（Terminal）**测试。
+- 会更改或删除数据的命令，先通过目标组件的**终端**（Terminal）测试。
 - 命令按其在容器内的实际运行方式输入；不要包含 `docker exec`。
 - 当 Service 有多个运行组件时，把 **Container name** 设为 Compose 服务名。
 - 使用不带生成的 `-<service-uuid>` 后缀的 Compose 服务名。例如，对 `worker-<service-uuid>` 选择 `worker`。

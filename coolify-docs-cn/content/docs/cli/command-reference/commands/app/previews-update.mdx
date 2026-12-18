@@ -1,11 +1,11 @@
 ---
 title: "Previews update"
-description: "更新预览部署的域名"
+description: "Update the domains of a preview deployment"
 ---
 
 # Previews update
 
-更新预览部署的域名
+Update the domains of a preview deployment
 
 ## 用法
 
@@ -17,9 +17,9 @@ coolify app previews update <app_uuid> <pr_id>
 
 | 选项 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
-| `--compose-domain` | `stringArray` | 否 | — | Docker Compose 服务域名，格式为 &lt;service&gt;=&lt;url&gt;[,&lt;url&gt;]（可重复） |
-| `--domains` | `string` | 否 | — | 域名（逗号分隔） |
-| `--force-domain-override` | `boolean` | 否 | `false` | 即使其他资源正在使用这些域名也保存 |
+| `--compose-domain` | `stringArray` | 否 | — | Docker Compose service domain in &lt;service&gt;=&lt;url&gt;[,&lt;url&gt;] format (repeatable) |
+| `--domains` | `string` | 否 | — | Domains (comma-separated) |
+| `--force-domain-override` | `boolean` | 否 | `false` | Save the domains even when another resource uses them |
 
 ## 查看当前帮助
 

@@ -1,11 +1,11 @@
 ---
 title: "Email update"
-description: "通过 --json 以 JSON 传入设置。需要 write:sensitive 权限。示例：coolify settings email update --json '{\"smtp_ehlo_domain\":\"coolify.example.com\"}'"
+description: "Pass settings as JSON via --json. Requires write:sensitive. Example: coolify settings email update --json '{\"smtp_ehlo_domain\":\"coolify.example.com\"}'"
 ---
 
 # Email update
 
-通过 --json 以 JSON 传入设置。需要 write:sensitive 权限。示例：coolify settings email update --json '&#123;"smtp_ehlo_domain":"coolify.example.com"&#125;'
+Pass settings as JSON via --json. Requires write:sensitive. Example: coolify settings email update --json '&#123;"smtp_ehlo_domain":"coolify.example.com"&#125;'
 
 ## 用法
 
@@ -17,7 +17,7 @@ coolify settings email update
 
 | 选项 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
-| `--json` | `string` | 否 | — | 要更新字段的 JSON 对象 |
+| `--json` | `string` | 否 | — | JSON object of fields to update |
 
 ## 查看当前帮助
 

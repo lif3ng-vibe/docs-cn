@@ -36,7 +36,7 @@ Coolify 的日志转发（log drain）会把工作负载容器的输出转发到
   className="not-prose"
   icon={Layers}
   title="日志转发范围"
-  description=“日志转发覆盖已开启转发的工作负载容器，而不是 Coolify 中所有可用的日志。”
+  description="日志转发覆盖已开启转发的工作负载容器，而不是 Coolify 中所有可用的日志。"
 >
 <CoolCompareColumn
   title="会转发"
@@ -99,7 +99,7 @@ Coolify 的日志转发（log drain）会把工作负载容器的输出转发到
 
 1. 打开**服务器（Servers）**，选择运行这些资源的已验证服务器。
 2. 打开**日志转发（Log Drains）**。
-3. 在**状态（Status）**为**禁用（Disabled）**时，输入并保存其中一个目标的设置。
+3. 在**状态**（Status）**为**禁用（Disabled）时，输入并保存其中一个目标的设置。
 4. 把**状态**设为**启用（Enabled）**。对于 Axiom、New Relic 和自定义 Fluent Bit，这一步会启动 `coolify-log-drain`。
 
 <CoolCallout type="info" title="在日志服务商处验证送达">
@@ -112,7 +112,7 @@ Coolify 只检查必填字段的格式，不会验证服务商身份验证，也
 
 ## 为资源启用日志转发
 
-必须先启用服务器级转发，否则 Coolify 会再次关闭资源的**日志转发（Log drain）**设置。
+必须先启用服务器级转发，否则 Coolify 会再次关闭资源的**日志转发**（Log drain）设置。
 
 <CoolCallout type="warning" icon={Warning22} title="更改 Drain Logs 后请重启资源">
 
@@ -135,7 +135,7 @@ Coolify 在创建资源容器时应用 Docker 日志驱动。开启或关闭**�
 
 ### 开启 Drain Logs
 
-在**日志（Logs）**下，把**日志转发（Log drain）**设为**Send logs to the log drain endpoint**（把日志发送到转发端点）。
+在**日志**（Logs）**下，把**日志转发（Log drain）设为**Send logs to the log drain endpoint**（把日志发送到转发端点）。
 
 </Step>
 <Step>
@@ -163,7 +163,7 @@ Coolify 在创建资源容器时应用 Docker 日志驱动。开启或关闭**�
 
 ### 开启 Drain Logs
 
-在**日志投递（Log delivery）**下，把**日志转发（Log drain）**设为**Forward logs to the server drain**（把日志转发到服务器转发器）。
+在**日志投递**（Log delivery）**下，把**日志转发（Log drain）设为**Forward logs to the server drain**（把日志转发到服务器转发器）。
 
 </Step>
 <Step>
@@ -191,7 +191,7 @@ Coolify 在创建资源容器时应用 Docker 日志驱动。开启或关闭**�
 
 ### 开启 Drain Logs
 
-把**日志转发（Log drain）**设为**Send logs to drain**（把日志发送到转发器）。
+把**日志转发**（Log drain）设为**Send logs to drain**（把日志发送到转发器）。
 
 </Step>
 <Step>

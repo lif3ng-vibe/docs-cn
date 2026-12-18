@@ -52,7 +52,7 @@ Coolify 为每个 Compose 服务只使用一个组件。较旧的版本可能把
 
 ## 环境引用
 
-使用 Compose 插值引用一个值，以便在**配置 > 环境变量（Environment Variables）**下管理它：
+使用 Compose 插值引用一个值，以便在**配置 > 环境变量**（Environment Variables）下管理它：
 
 ```yaml
 services:
@@ -159,7 +159,7 @@ volumes:
   app-data:
 ```
 
-Coolify 会为受管的卷名添加前缀以避免冲突，并把解析结果显示在**配置 > 持久化存储（Persistent Storages）**下。存储视图对 Service 组件是只读的；要修改挂载，请编辑 Compose 定义。
+Coolify 会为受管的卷名添加前缀以避免冲突，并把解析结果显示在**配置 > 持久化存储**（Persistent Storages）下。存储视图对 Service 组件是只读的；要修改挂载，请编辑 Compose 定义。
 
 ## 健康检查由 Compose 管理
 

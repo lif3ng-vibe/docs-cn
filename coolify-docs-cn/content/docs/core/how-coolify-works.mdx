@@ -42,7 +42,7 @@ Coolify 通过控制路径发送部署和管理命令，你的用户则通过应
   className="not-prose"
   icon={Layers}
   title="Coolify 如何管理资源并服务流量"
-  description=“Coolify 用控制路径执行部署和管理操作，运行中的 HTTP 资源用应用流量路径处理用户请求。”
+  description="Coolify 用控制路径执行部署和管理操作，运行中的 HTTP 资源用应用流量路径处理用户请求。"
 >
 <CoolCompareColumn
   title="控制路径"
@@ -122,7 +122,7 @@ Coolify 不要求在已连接的服务器上驻留常驻部署代理。它使用
   id="coolify-deployment-control-flow"
   icon={Rocket2}
   title="从配置到运行时"
-  description=“Coolify 把已保存的资源配置转化为选定服务器上的 Docker 资源。”
+  description="Coolify 把已保存的资源配置转化为选定服务器上的 Docker 资源。"
   steps={[
     '保存资源配置',
     '将请求的操作加入队列',
@@ -137,7 +137,7 @@ Coolify 不要求在已连接的服务器上驻留常驻部署代理。它使用
     'Coolify 拉取现有镜像，或在目标服务器或专用构建服务器上构建应用镜像。',
     'Docker 创建或更新容器、网络和存储挂载。对于 HTTP 资源，Coolify 还会应用反向代理路由。',
   ]}
-  endnote=“即使由单独的构建服务器创建镜像，最终的容器也运行在资源的目标（Destination）服务器上。配置的健康检查可以决定新的应用容器何时准备好接收流量。”
+  endnote="即使由单独的构建服务器创建镜像，最终的容器也运行在资源的目标（Destination）服务器上。配置的健康检查可以决定新的应用容器何时准备好接收流量。"
 />
 
 由 Git 构建的应用，比数据库、一键服务或预构建镜像有更多的构建阶段。这些资源各自的路径参阅[构建与部署模型](/core/build-deployment-model)。

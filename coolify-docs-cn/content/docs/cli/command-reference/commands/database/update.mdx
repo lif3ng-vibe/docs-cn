@@ -1,11 +1,11 @@
 ---
 title: "Update"
-description: "通过 UUID 更新数据库配置。"
+description: "Update a database's configuration by UUID."
 ---
 
 # Update
 
-通过 UUID 更新数据库配置。
+Update a database's configuration by UUID.
 
 ## 用法
 
@@ -17,14 +17,14 @@ coolify database update <uuid>
 
 | 选项 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
-| `--description` | `string` | 否 | — | 数据库描述 |
-| `--image` | `string` | 否 | — | Docker 镜像 |
-| `--is-public` | `boolean` | 否 | `false` | 将数据库设为公开访问 |
-| `--limits-cpus` | `string` | 否 | — | CPU 限制 |
-| `--limits-memory` | `string` | 否 | — | 内存限制 |
-| `--name` | `string` | 否 | — | 数据库名称 |
-| `--public-port` | `integer` | 否 | `0` | 公网端口 |
-| `--sqlite-databases` | `string` | 否 | — | 逗号分隔的 SQLite 数据库文件名（仅 SQLite） |
+| `--description` | `string` | 否 | — | Database description |
+| `--image` | `string` | 否 | — | Docker image |
+| `--is-public` | `boolean` | 否 | `false` | Make database publicly accessible |
+| `--limits-cpus` | `string` | 否 | — | CPU limit |
+| `--limits-memory` | `string` | 否 | — | Memory limit |
+| `--name` | `string` | 否 | — | Database name |
+| `--public-port` | `integer` | 否 | `0` | Public port |
+| `--sqlite-databases` | `string` | 否 | — | Comma-separated SQLite database file names (SQLite only) |
 
 ## 查看当前帮助
 

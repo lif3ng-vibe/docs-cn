@@ -1,11 +1,11 @@
 ---
 title: "Backup update"
-description: "更新备份配置设置（频率、保留策略、S3 等）。第一个 UUID 是数据库，第二个是具体的备份配置。"
+description: "Update a backup configuration settings (frequency, retention, S3, etc.). First UUID is the database, second is the specific backup configuration."
 ---
 
 # Backup update
 
-更新备份配置设置（频率、保留策略、S3 等）。第一个 UUID 是数据库，第二个是具体的备份配置。
+Update a backup configuration settings (frequency, retention, S3, etc.). First UUID is the database, second is the specific backup configuration.
 
 ## 用法
 
@@ -17,18 +17,18 @@ coolify database backup update <database_uuid> <backup_uuid>
 
 | 选项 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
-| `--databases-to-backup` | `string` | 否 | — | 要备份的数据库列表（逗号分隔） |
-| `--dump-all` | `boolean` | 否 | `false` | 转储所有数据库 |
-| `--enabled` | `boolean` | 否 | `false` | 启用或禁用备份 |
-| `--frequency` | `string` | 否 | — | 备份频率（cron 表达式） |
-| `--retention-amount-locally` | `integer` | 否 | `0` | 本地保留的备份数量 |
-| `--retention-amount-s3` | `integer` | 否 | `0` | S3 中保留的备份数量 |
-| `--retention-days-locally` | `integer` | 否 | `0` | 备份本地保留天数 |
-| `--retention-days-s3` | `integer` | 否 | `0` | 备份在 S3 的保留天数 |
-| `--retention-max-storage-locally` | `float64` | 否 | `0` | 本地备份的最大存储空间（GB） |
-| `--retention-max-storage-s3` | `float64` | 否 | `0` | S3 备份的最大存储空间（GB） |
-| `--s3-storage-uuid` | `string` | 否 | — | S3 存储 UUID |
-| `--save-s3` | `boolean` | 否 | `false` | 将备份保存到 S3 |
+| `--databases-to-backup` | `string` | 否 | — | Comma-separated list of databases to backup |
+| `--dump-all` | `boolean` | 否 | `false` | Dump all databases |
+| `--enabled` | `boolean` | 否 | `false` | Enable or disable backup |
+| `--frequency` | `string` | 否 | — | Backup frequency (cron expression) |
+| `--retention-amount-locally` | `integer` | 否 | `0` | Number of backups to retain locally |
+| `--retention-amount-s3` | `integer` | 否 | `0` | Number of backups to retain in S3 |
+| `--retention-days-locally` | `integer` | 否 | `0` | Days to retain backups locally |
+| `--retention-days-s3` | `integer` | 否 | `0` | Days to retain backups in S3 |
+| `--retention-max-storage-locally` | `float64` | 否 | `0` | Max storage for local backups (GB) |
+| `--retention-max-storage-s3` | `float64` | 否 | `0` | Max storage for S3 backups (GB) |
+| `--s3-storage-uuid` | `string` | 否 | — | S3 storage UUID |
+| `--save-s3` | `boolean` | 否 | `false` | Save backups to S3 |
 
 ## 查看当前帮助
 

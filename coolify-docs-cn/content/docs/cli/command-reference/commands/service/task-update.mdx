@@ -1,11 +1,11 @@
 ---
 title: "Task update"
-description: "更新服务计划任务"
+description: "Update a service scheduled task"
 ---
 
 # Task update
 
-更新服务计划任务
+Update a service scheduled task
 
 ## 用法
 
@@ -17,12 +17,12 @@ coolify service task update <service_uuid> <task_uuid>
 
 | 选项 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
-| `--command` | `string` | 否 | — | 要运行的命令 |
-| `--container` | `string` | 否 | — | 要在其中运行命令的容器名称 |
-| `--enabled` | `boolean` | 否 | `true` | 任务是否启用 |
-| `--frequency` | `string` | 否 | — | cron 表达式或频率 |
-| `--name` | `string` | 否 | — | 任务名称 |
-| `--timeout` | `integer` | 否 | `300` | 超时时间（秒） |
+| `--command` | `string` | 否 | — | Command to run |
+| `--container` | `string` | 否 | — | Container name to run the command in |
+| `--enabled` | `boolean` | 否 | `true` | Whether the task is enabled |
+| `--frequency` | `string` | 否 | — | Cron expression or frequency |
+| `--name` | `string` | 否 | — | Task name |
+| `--timeout` | `integer` | 否 | `300` | Timeout in seconds |
 
 ## 查看当前帮助
 

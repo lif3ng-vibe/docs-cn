@@ -1,11 +1,11 @@
 ---
 title: "Backup delete execution"
-description: "删除指定的备份执行记录，可选同时从 S3 删除。第一个 UUID 是数据库，第二个是备份配置，第三个是具体的执行记录。"
+description: "Delete a specific backup execution and optionally from S3. First UUID is the database, second is the backup configuration, third is the specific execution."
 ---
 
 # Backup delete execution
 
-删除指定的备份执行记录，可选同时从 S3 删除。第一个 UUID 是数据库，第二个是备份配置，第三个是具体的执行记录。
+Delete a specific backup execution and optionally from S3. First UUID is the database, second is the backup configuration, third is the specific execution.
 
 ## 用法
 
@@ -17,7 +17,7 @@ coolify database backup delete-execution <database_uuid> <backup_uuid> <executio
 
 | 选项 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
-| `--delete-s3` | `boolean` | 否 | `false` | 从 S3 删除备份文件 |
+| `--delete-s3` | `boolean` | 否 | `false` | Delete backup file from S3 |
 
 ## 查看当前帮助
 

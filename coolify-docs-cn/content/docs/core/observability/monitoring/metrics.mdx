@@ -14,7 +14,7 @@ import {
 
 # 指标
 
-Coolify 展示由 Sentinel 采集的资源历史数据。全局**指标（Metrics）**页面汇总你团队所有服务器的使用情况，每台服务器都有详细的图表，受支持的应用和独立数据库也有各自的 CPU 与内存图表。
+Coolify 展示由 Sentinel 采集的资源历史数据。全局**指标**（Metrics）页面汇总你团队所有服务器的使用情况，每台服务器都有详细的图表，受支持的应用和独立数据库也有各自的 CPU 与内存图表。
 
 <CoolCallout icon={ArrowsRight} title="简要版本">
 
@@ -181,7 +181,7 @@ CPU 是各上报服务器百分比的近似平均值，而非按 CPU 核数加�
 
 ## 采样与保留
 
-打开**服务器（Servers）> [server] > 指标（Metrics）**修改这些值：
+打开**服务器**（Servers）> [server] > 指标（Metrics）修改这些值：
 
 - **Collection rate** 控制采集间隔。默认值为 `10`，最小值为 `1`。
 - **History retention** 控制本地保留期。默认值为 `7`，最小值为 `1`。
@@ -190,7 +190,7 @@ CPU 是各上报服务器百分比的近似平均值，而非按 CPU 核数加�
 
 保存设置后即可生效。
 
-图表坐标轴与提示框中的时间按你浏览器的时区显示。若要在提示框中同时显示 UTC 时间（例如便于与服务器日志对照），请打开**个人资料（Profile）> 外观（Appearance）**，并在**图表时间（Chart times）**下选择 **Your time and UTC**（你的时间与 UTC）。
+图表坐标轴与提示框中的时间按你浏览器的时区显示。若要在提示框中同时显示 UTC 时间（例如便于与服务器日志对照），请打开**个人资料**（Profile）> 外观（Appearance）**，并在**图表时间（Chart times）下选择 **Your time and UTC**（你的时间与 UTC）。
 
 Sentinel 把这些历史数据存储在所连接服务器的 `/data/coolify/sentinel` 目录下。采集间隔越短，生成的数据点越多，占用的磁盘空间也越大。
 
@@ -200,7 +200,7 @@ Sentinel 把这些历史数据存储在所连接服务器的 `/data/coolify/sent
 
 ## 禁用指标
 
-打开服务器**指标（Metrics）**页面，选择 **Disable Metrics**（禁用指标）。Coolify 会在禁用采集器的状态下重启 Sentinel。
+打开服务器**指标**（Metrics）页面，选择 **Disable Metrics**（禁用指标）。Coolify 会在禁用采集器的状态下重启 Sentinel。
 
 禁用指标不会禁用 Sentinel 本身。服务器心跳、容器状态、健康信息和磁盘使用报告可以在没有 CPU 与内存历史的情况下继续工作。
 
