@@ -21,7 +21,7 @@ description: 为你的工作负载选择受支持的数据库引擎、版本和�
 | [KeyDB](/databases/keydb) | 兼容 Redis、采用多线程的工作负载。 | `6379` | 不支持 | 不支持 |
 | [ClickHouse](/databases/clickhouse) | 分析型查询与列式数据。 | `9000` | 支持 | 不支持 |
 
-"计划备份"指该数据库资源提供 Coolify 针对特定引擎的备份流程；"面板恢复"指可以通过 **Import Backup**（导入备份）加载备份。ClickHouse 可以按计划备份，但其 **Import Backup** 页面会说明不支持恢复。Redis、Dragonfly 和 KeyDB 两者都不提供。备份有支持并不代表引擎自己不能做备份。每种引擎的部署与备份路径见[数据库](/databases#借助备份自托管数据库)。
+“计划备份”指该数据库资源提供 Coolify 针对特定引擎的备份流程；“面板恢复”指可以在 **Backups**（备份）页面上通过 **Import backup**（导入备份）加载备份。ClickHouse 可以按计划备份，但其 **Import backup** 对话框会说明不支持恢复。Redis、Dragonfly 和 KeyDB 两者都不提供。备份有支持并不代表引擎自己不能做备份。每种引擎的部署与备份路径见[数据库](/databases#借助备份自托管数据库)。
 
 ## 选择一键数据库还是服务
 
@@ -37,7 +37,7 @@ description: 为你的工作负载选择受支持的数据库引擎、版本和�
 
 ## 选择版本与镜像
 
-数据库选择器提供当前 Coolify 版本所支持的版本和镜像。PostgreSQL 目前提供 PostgreSQL 18、17 和 16，以及 Supabase PostgreSQL、PostGIS 和 PGVector 扩展镜像。请根据应用的兼容性、架构和迁移要求选择镜像。
+数据库选择器提供当前 Coolify 版本所支持的版本和镜像。PostgreSQL 目前提供 PostgreSQL 18、17 和 16，以及 Supabase PostgreSQL、PostGIS 和 PGVector 扩展镜像。**Redis / Valkey** 提供 Valkey 9（默认）和 Redis 8。请根据应用的兼容性、架构和迁移要求选择镜像。
 
 在没有确认引擎升级流程、也没有先取得经验证的备份之前，不要把生产数据库镜像换成别的大版本。数据库镜像版本不等于 Coolify 版本。
 

@@ -52,6 +52,10 @@ description: 通过禁用 Cloudflare Rocket Loader、检查服务器位置并优
   - 将 **Rocket Loader** 的开关切换为 **Off**（关闭）。
 - **等待**：等几分钟让改动生效，然后用域名访问你的 Coolify 面板。
 
+<Callout type="info" title="面板页面会要求代理不要改写它们">
+Coolify 面板页面会发送 `Cache-Control: no-transform`，告知 Cloudflare 等代理不要改写其 HTML 和脚本。这可以避免 Rocket Loader 导致的「点击侧边栏链接后出现空白页」。如果通过域名访问时面板仍然缓慢或异常，请按上文说明关闭 Rocket Loader。
+</Callout>
+
 </Step>
 <Step>
 

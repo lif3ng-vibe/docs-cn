@@ -61,7 +61,7 @@ Coolify 创建资源并打开 **General**（常规）。请检查镜像、管理
 | 设置 | 默认值或行为 |
 | :--- | :--- |
 | 原生内部端口 | `9000` |
-| 默认镜像 | `clickhouse/clickhouse-server:25.11` |
+| 默认镜像 | `clickhouse/clickhouse-server:26.8`。已有数据库保留其原镜像。 |
 | HTTP 接口 | 容器内的 `8123` |
 | 管理员用户名 | `default` |
 | 数据库 | 未配置其他数据库时为 `default` |
@@ -90,7 +90,7 @@ clickhouse://<username>:<password>@<database-container>:9000/<database>
 
 Coolify 支持按计划备份 ClickHouse。在 **Backups**（备份）下配置计划，输入一个或多个以逗号分隔的数据库名，并配置本地或 S3 保留策略。Coolify 会创建 ClickHouse 备份归档，并按计划的保留规则清理过期副本。
 
-请使用数据库的 **Terminal**（终端）或经认可的 ClickHouse 客户端来验证恢复出的表。Coolify 内置的[导入备份流程](/databases/restore#支持的备份)不支持 ClickHouse。
+请使用数据库的 **Terminal**（终端）或经认可的 ClickHouse 客户端来验证恢复出的表。Coolify 内置的[导入流程](/databases/restore#支持的备份)不支持 ClickHouse。
 
 <Callout type="warning" title="请单独验证 ClickHouse 备份">
 

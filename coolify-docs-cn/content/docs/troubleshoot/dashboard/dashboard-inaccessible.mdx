@@ -34,6 +34,10 @@ description: 通过检查代理状态、容器健康状况、防火墙端口并�
   - 如果能看到登录页，说明面板不经过代理也工作正常（跳到[第 4 步](#处理代理相关问题)）。
   - 如果看不到登录页，问题可能出在服务器或 Coolify 的 Docker 容器上。
 
+<Callout type="info" title="在端口 8000 上重新登录">
+当 `SESSION_SECURE_COOKIE` 未设置时，端口 `8000` 上的纯 HTTP 会使用自己的一套会话 Cookie，与你域名的 HTTPS Cookie 相互独立。即使你已在域名上登录，也要在 `http://<server-ip>:8000` 上重新登录。如果端口 `8000` 上的登录失败并提示 `419 Page Expired`，请检查 `/data/coolify/source/.env` 中 `SESSION_SECURE_COOKIE` 是否被设成了 `true`。参见[纯 HTTP 下的会话 Cookie](/core/instance-management/environment-variables#纯-http-下的会话-cookie)。
+</Callout>
+
 </Step>
 <Step>
 
