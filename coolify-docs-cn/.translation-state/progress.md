@@ -20,7 +20,7 @@
 | B1 | 新页批（非 CLI added 29）：services 12 / core 11 / applications 2 / mcp 1 / kb 1 / troubleshoot 2 | 29 | ✅ |
 | B2 | services 变更批（changed 97，单页轻量） | 97 | ✅（实际 106 页：上游真实变更面比清单口径多 9 页，全部处理） |
 | B3 | core 变更批（changed 73 + 相关 meta.json） | 73 | ✅（实际 84 页：按上游真实 diff 重算，meta.json 已随 B1 处理；B3a–B3e 五个子批全部落位） |
-| B4 | applications 变更 35 + api 7 + 根级入门 5（+ meta.json） | 47 | ⬜ |
+| B4 | applications 变更 35 + api 7 + 根级入门 5（+ meta.json） | 47 | ✅（实际 48：applications/meta.json 收录 smart-scan；B4a 微改 16 + 传送带 32） |
 | B5 | databases 19 + troubleshoot 12 + integrations 6 | 37 | ⬜ |
 | B6 | mcp 21 + knowledge-base 2 + contribute 3 | 26 | ⬜ |
 | B7 | 终检：residue / CJK 粗体闭合扫描 + 全量带 base 构建 + progress 对齐 + STATUS=done | 0 | ⬜ |
@@ -42,6 +42,8 @@
 
 - [x] B3 终检（2026-12-17）：84 页全量 residue 扫描（仅文档化假阳性命中）；CJK 半角标点规一化——修复自研脚本两处缺陷（fence 误判致覆盖残缺、CJK 类过宽致 `)+全角标点` 断链）后，按「邻接收窄为纯汉字 → 混合括号对/断链修复」管线完成 538 行归一；终态：断链 0、混杂括号对 0、标点工件 0；旧未改动段落半角标点一并规一（B2 同口径）
 
+- [x] B4（2026-12-17/18，c598e0fc / b76b55ce / 7b2ce698 / 收官提交）：48 页全部落位。B4a 微改 16（Smart Scan 提示段 ×3、Forgejo webhook、镜像名唯一性 Callout、meta.json 收录 smart-scan、API /api/v1/team 端点迁移、root 令牌 delete 口径 ×3）；传送带 32 页（api 组 7 页全面对齐 delete 权限/访问范围/Allowed IPs/失败请求限额、deploy-keys SSH 主机密钥节、preview-deployments 8 处含 Docker Compose 预览名称节、advanced 16 hunk + 14 个 span id 字节保留、docker-compose 7 hunk + 主机路径中的变量节、gitea 整页重写 Gitea and Forgejo、start-with-self-hosted 15 处、health-checks 关系反转、rolling-updates RollingUpdateScene + drain time）。跨页锚点钉死 6 处全部闭环（设置 Gitea App/设置 GitLab App/使用 HTTPS 凭据/主机路径中的变量/docker-compose-预览名称/cancel-older-webhook-deployments span）；自动部署→advanced 锚点引用改用显式 span id。终检：断链 0、混杂括号对 0、标点工件 0、residue 仅文档化假阳性
+
 ## 下一步
 
-B4 applications 变更批（36 + api 7 + 根级入门 5 = 48 页，上游新旧版已预提取 /tmp/b4-pages）→ B5 databases 18 + troubleshoot 10 + integrations 6 → B6 mcp 22 + kb 2 + contribute 3 → B7 终检收官；每批 commit + push + issue 回帖进度。
+B5 databases 18 + troubleshoot 10 + integrations 6 = 34 页（上游新旧版已预提取 /tmp/b4-pages）→ B6 mcp 22 + kb 2 + contribute 3 = 27 页 → B7 终检收官；每批 commit + push + issue 回帖进度。

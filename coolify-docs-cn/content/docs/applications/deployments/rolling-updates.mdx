@@ -21,12 +21,29 @@ Coolify 可以让新旧容器并存、等待健康检查通过，并为旧容器
 
 ## 滚动更新的工作方式
 
-对于符合条件的应用部署，Coolify 会：
+<RollingUpdateScene />
 
-1. 在不停止当前容器的情况下启动替换容器
-2. 如果 Coolify 或镜像中配置了健康检查，等待替换容器的健康检查通过
-3. 替换容器变得不健康时，保留当前容器
-4. 替换容器被认定就绪后，停止并移除当前容器
+对于符合条件的应用部署：
+
+1. Coolify 会在不停止当前容器的情况下启动替换容器
+
+   <RollingUpdateStep state="start" />
+
+2. 如果 Coolify 或镜像中配置了健康检查，Coolify 会等待替换容器的健康检查通过
+
+   <RollingUpdateStep state="health" />
+
+3. 如果替换容器变得不健康，Coolify 会将其移除并保留当前容器
+
+   <RollingUpdateStep state="unhealthy" />
+
+4. Coolify 会等待 **Rolling update drain time (seconds)**（滚动更新排空时间，秒），以便代理开始向替换容器发送请求
+
+   <RollingUpdateStep state="drain" />
+
+5. 替换容器被认定就绪后，Coolify 会停止并移除当前容器
+
+   <RollingUpdateStep state="stop" />
 
 没有健康检查时，Coolify 会把成功启动的容器视为就绪。在停止当前容器之前，它无法判断应用是否已完成初始化、能否正确处理请求。
 
@@ -53,6 +70,8 @@ Coolify 可以让新旧容器并存、等待健康检查通过，并为旧容器
 
 加大宽限期可以给旧容器更多时间完成在途工作，但不会给应用增加优雅关闭的行为。应用必须自己处理终止信号并正确退出。
 
+在同一设置区中，**Rolling update drain time (seconds)** 设置替换容器转为健康后、Coolify 停止旧容器之前需要等待的时长。代理需要这段时间来开始向替换容器发送请求。默认值为 5 秒，接受 0 到 300 之间的取值，设为 0 表示关闭该等待。
+
 ## 会阻止滚动更新的设置
 
 新旧容器必须能够同时运行。只要出现下列任一情况，Coolify 就会先停止当前容器：
@@ -68,6 +87,8 @@ Coolify 可以让新旧容器并存、等待健康检查通过，并为旧容器
 可选的自动生成 **Container Name Prefix**（容器名前缀）会保留部署专属的时间戳，不会禁用滚动更新。参见[容器命名](/applications/configuration/advanced#容器名前缀)。
 
 当 Coolify 检测到上述任一情况时，部署日志会说明不支持滚动更新的原因。在启动替换容器之前先停止当前容器，会在替换容器启动期间造成中断。
+
+<RollingUpdateStep state="stop-first" />
 
 ## Docker Compose 与 Docker Swarm
 

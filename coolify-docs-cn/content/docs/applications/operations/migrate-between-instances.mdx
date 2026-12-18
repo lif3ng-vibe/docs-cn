@@ -9,6 +9,14 @@ description: 将一个应用及其持久化状态迁移到另一个 Coolify 实�
 
 Coolify 没有为应用提供一键式的导出导入操作。你需要在目标实例上重建应用，用临时域名验证，迁走所有有状态的依赖，最后再切换生产流量。
 
+<Callout type="info" title="迁移到同一实例上的新服务器">
+要把应用迁移到同一 Coolify 实例管理的新服务器上，请先添加该服务器，再使用 **Clone to another destination**（克隆到其他目标）并选择 **Clone volume data**（克隆卷数据）。参见[克隆或移动应用](/applications/operations/resource-operations)。要把 Coolify 本身迁移到新机器，参见[恢复 Coolify](/core/backup-and-recovery/instance-restore)。
+</Callout>
+
+<Callout type="info" title="迁移整台服务器">
+要迁移一台服务器的全部资源，可以把该服务器转移到另一个实例。资源及其数据都留在同一台主机上。参见[服务器转移](/core/infrastructure/servers/server-transfer)。
+</Callout>
+
 <Callout type="warning" title="为最终复制安排维护窗口">
 
 源应用运行期间数据可能持续变化。在执行最终的数据库导出或文件复制之前，先停止写入或停掉源应用。在确认目标稳定之前，保持源端不再变动。

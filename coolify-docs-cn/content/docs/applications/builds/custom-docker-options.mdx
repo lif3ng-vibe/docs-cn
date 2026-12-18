@@ -33,10 +33,15 @@ Coolify 接受以下选项：
 - `--read-only`
 - `--runtime`
 - `--tmpfs`
+- `-i` 或 `--interactive`、`-t` 或 `--tty`，以及 `-it` 等组合形式
 
 Coolify 只会把上述列出的选项转换为生成的容器配置。其他 Docker run 选项（例如 `--network`、`--name`、`-v`、`-p` 和 `-e`）不会被应用，因为它们可能与 Coolify 管理的网络、存储或生命周期配置发生冲突。部署日志中会出现一条警告，列出每个未被应用的选项。
 
 这类取值请改用 Coolify 的专用设置：卷（volume）用 **持久化存储（Persistent Storage）**，`-e` 用 **环境变量（Environment Variables）**，网络相关配置则用网络与端口设置。
+
+## 为终端控制台保持 stdin 打开
+
+当容器的主进程会从 stdin 读取命令时（例如游戏服务器或 REPL），请添加 `-i`（或 `-it`）。Coolify 会保持 stdin 打开（`stdin_open`），而 `-t` 会分配一个 TTY（`tty`）。之后 Web 终端即可以 **Console** 模式连接到主进程。参见[为容器使用 Console 模式](/core/infrastructure/servers/web-terminal#为容器使用-console-模式)。
 
 ## 使用自定义 seccomp 配置文件
 
@@ -91,6 +96,18 @@ Coolify 接受以下入口点写法：
 ```
 
 只填写一个 `--entrypoint` 值。如果需要传递多个命令参数，请把它们放进带引号的值里，而不要重复该选项。
+
+## GPU 访问
+
+使用 `--gpus` 让容器可以访问服务器上的 GPU。Coolify 会把以下写法转换为使用 `nvidia` 驱动的 Docker Compose GPU 设备请求：
+
+| 选项 | 结果 |
+| :--- | :--- |
+| `--gpus all` | 容器可以使用所有 GPU。 |
+| `--gpus 2` | 容器可以使用 2 个 GPU。 |
+| `--gpus "device=0,1"` | 容器可以使用 ID 为 `0` 和 `1` 的 GPU。 |
+
+当在 [高级 > GPU](/applications/configuration/advanced#enable-gpu) 中启用了 **GPU access**（GPU 访问）时，Coolify 会忽略 `--gpus` 并使用 GPU 设置。部署日志中会出现一条相关提示。两种方式请二选一，不要同时使用。
 
 <Callout type="warning" title="特权选项会扩大容器的访问权限">
 
