@@ -882,5 +882,25 @@
       "upstreamSha": "cee187ab7d46154f86f301749adfafbfdb5cc6c4",
       "upstreamDocs": "md"
     }
+  },
+  {
+    "name": "Agentic Awesome Skills",
+    "slug": "agentic-awesome-skills",
+    "desc": "aaskills.tech 官方站中文镜像（非官方翻译）——3,873 个智能体技能的目录站与 AAS Core 本地检索/选择/校验/规划：30 篇用户文档、各宿主安装配置指南、目录搜索/筛选/候选清单与 Workbench 审阅交互全汉化；技能目录正文（3873 个 SKILL.md，上游第三方技能定义）保留英文原文，页面内可回跳上游查看。React SPA 原班工具链重建（上游 apps/web-app 入仓，VITE_BASE_PATH 子路径构建 + 全量预渲染）。先例口径同 herdr/diagram-design：官方页全译、目录样张保英文。",
+    "tags": [
+      "skills",
+      "ai-agent",
+      "cli-tool"
+    ],
+    "orig": "https://aaskills.tech/",
+    "repo": "https://github.com/sickn33/agentic-awesome-skills",
+    "meta": {
+      "pages": "3924 页构建产物：站点页 + docs 30 篇 + topics 4 页 + 插件/信任/团队等信息页全译；3873 个技能详情页 UI 汉化、正文保留英文",
+      "stack": "原班工具链（上游 Vite+React 19 SPA 入仓重建；docs md 经 import.meta.glob 打进包、SKILL.md 经 setup_web 入 public/skills 运行时 fetch）",
+      "snap": "main@8d8669e 2026-12-20",
+      "translatedAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "upstreamSha": "8d8669e867541f05c3f4de63ccd7d3a15f497452"
+    }
   }
 ]

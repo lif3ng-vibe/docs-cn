@@ -59,6 +59,8 @@ jobs:
             worktrunk-docs-cn/package-lock.json
             opensre-docs-cn/package-lock.json
             openworker-docs-cn/docs-site/package-lock.json
+            agentic-awesome-skills-docs-cn/package-lock.json
+            agentic-awesome-skills-docs-cn/apps/web-app/package-lock.json
 
       - name: Prepare _site
         run: mkdir -p _site
@@ -858,6 +860,34 @@ jobs:
           npm ci
           npm run build
           mv dist ../_site/claude-code-best-practice
+
+      # agentic-awesome-skills 是上游 sickn33/agentic-awesome-skills 的官方站 aaskills.tech
+      # （React 19 SPA + 3924 页全量预渲染，站点工程 apps/web-app 在上游仓库内）。
+      # 原班工具链入仓重建：汉化改内容源（docs/users md、UI 文案、页面数据 JSON），
+      # CI 用 VITE_BASE_PATH + SEO_SITE_URL 原班构建；setup_web 把 skills_index.json
+      # 与 3873 个 SKILL.md 装进 apps/web-app/public/（构建时进 dist，供技能详情页
+      # 运行时 fetch 正文）。技能目录正文本保留英文（上游第三方技能定义，先例同
+      # herdr/diagram-design：官方页全译、目录样张保英文）。
+      - name: Restore agentic-awesome-skills-docs-cn dist
+        id: dist-agentic-awesome-skills
+        uses: actions/cache@v4
+        with:
+          path: _site/agentic-awesome-skills
+          key: dist-agentic-awesome-skills-${{ hashFiles('agentic-awesome-skills-docs-cn/**') }}
+
+      - name: Build agentic-awesome-skills-docs-cn
+        if: steps.dist-agentic-awesome-skills.outputs.cache-hit != 'true'
+        working-directory: agentic-awesome-skills-docs-cn
+        env:
+          VITE_BASE_PATH: /docs-cn/agentic-awesome-skills/
+          SEO_SITE_URL: https://lif3ng-vibe.github.io/docs-cn/agentic-awesome-skills
+        run: |
+          npm ci --ignore-scripts
+          node tools/scripts/setup_web.js
+          npm --prefix apps/web-app ci --ignore-scripts
+          (cd apps/web-app && npm run build)
+          mkdir -p ../_site
+          mv apps/web-app/dist ../_site/agentic-awesome-skills
 
       - name: Assemble Pages artifact
         run: |

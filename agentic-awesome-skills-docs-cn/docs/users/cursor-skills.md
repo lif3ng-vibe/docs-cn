@@ -1,43 +1,43 @@
-# Cursor Skills
+# Cursor 技能
 
-If you searched for **Cursor skills** on GitHub, this repository is built to be a practical starting point: installable skills, clear usage docs, and a large library that works well with Cursor chat workflows.
+如果你在 GitHub 上搜索过 **Cursor 技能**，本仓库正是一个实用的起点：可安装的技能、清晰的用法文档，以及一个能顺畅融入 Cursor 对话工作流的大型技能库。
 
-Agentic Awesome Skills supports Cursor through the `.cursor/skills/` path and keeps the entry point simple: install once, then invoke the skills you need in chat.
+Agentic Awesome Skills 通过 `.cursor/skills/` 路径支持 Cursor，并保持入口足够简单：安装一次，然后在对话中调用你需要的技能。
 
-> Follow the [GitHub installation guide](getting-started.md#不通过-npm-安装与更新). For the installer commands below, first [prepare a source checkout](getting-started.md#使用-github-检出中的安装器).
+> 请遵循 [GitHub 安装指南](getting-started.md#不通过-npm-安装与更新)。使用下文的安装器命令前，请先[准备一个源码检出](getting-started.md#使用-github-检出中的安装器)。
 
-## How to use Agentic Awesome Skills with Cursor
+## 如何在 Cursor 中使用 Agentic Awesome Skills
 
-Install the library into Cursor's skills directory, then call skills directly in chat with `@skill-name`. Cursor works especially well when you combine planning, implementation, and validation skills inside one conversation.
+把技能库安装到 Cursor 的技能目录中，然后在对话里用 `@skill-name` 直接调用技能。当你把规划、实现与校验类技能组合在同一段对话中使用时，Cursor 的表现尤为出色。
 
-## Why use this repo for Cursor
+## 为什么在 Cursor 中使用本仓库
 
-- It supports Cursor directly with a dedicated install flag.
-- It works well for UI-heavy and full-stack workflows where Cursor users often want planning, implementation, validation, and debugging in one place.
-- It includes bundles and workflows, which are helpful when you do not want to hand-pick from a huge catalog immediately.
-- It is broad enough for frontend, backend, infra, testing, product, and growth work without switching repositories.
+- 提供专用安装标志，直接支持 Cursor。
+- 特别适合以 UI 为主和全栈的工作流——Cursor 用户常常希望在同一处完成规划、实现、校验与调试。
+- 内置技能包与工作流，当你还不打算立刻从庞大目录中手动挑选时尤其有用。
+- 覆盖面足够广，前端、后端、基础设施、测试、产品与增长工作都无需切换仓库。
 
-## Install Cursor Skills
+## 安装 Cursor 技能
 
 ```bash
 node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0 --cursor --skills brainstorming --dry-run
 ```
 
-### Verify the install
+### 验证安装结果
 
 ```bash
 test -d .cursor/skills || test -d ~/.cursor/skills
 ```
 
-## Best starter skills for Cursor
+## Cursor 入门技能推荐
 
-- [`frontend-design`](../../skills/frontend-design/): improve UI direction and interaction quality.
-- [`react-best-practices`](../../skills/react-best-practices/): tighten React and Next.js implementation patterns.
-- [`tailwind-patterns`](../../skills/tailwind-patterns/): structure utility-first UI work cleanly.
-- [`testing-patterns`](../../skills/testing-patterns/): add focused unit and integration tests.
-- [`api-design-principles`](../../skills/api-design-principles/): define clean interfaces before implementation spreads.
+- [`frontend-design`](../../skills/frontend-design/)：提升 UI 方向感与交互质量。
+- [`react-best-practices`](../../skills/react-best-practices/)：让 React 与 Next.js 的实现模式更严谨。
+- [`tailwind-patterns`](../../skills/tailwind-patterns/)：以整洁的结构组织工具优先的 UI 工作。
+- [`testing-patterns`](../../skills/testing-patterns/)：补充有针对性的单元与集成测试。
+- [`api-design-principles`](../../skills/api-design-principles/)：在实现铺开之前先定义清晰的接口。
 
-## Example Cursor prompts
+## Cursor 提示词示例
 
 ```text
 @frontend-design redesign this landing page to feel more premium and conversion-focused.
@@ -51,8 +51,8 @@ test -d .cursor/skills || test -d ~/.cursor/skills
 @testing-patterns add tests for the checkout state machine in this folder.
 ```
 
-## What to do next
+## 接下来做什么
 
-- Read [`best-cursor-skills-github.md`](best-cursor-skills-github.md) if you want a shortlist of GitHub options for Cursor-compatible skills.
-- Use [`bundles.md`](bundles.md) if you want a role-based starting point such as Web Wizard or Full-Stack Developer.
-- Open [`usage.md`](usage.md) if you want more prompt examples and execution patterns.
+- 想要一份适配 Cursor 的 GitHub 技能精选清单，请阅读 [`best-cursor-skills-github.md`](best-cursor-skills-github.md)。
+- 想要按角色定位的起点（例如 Web Wizard 或 Full-Stack Developer），请使用 [`bundles.md`](bundles.md)。
+- 想要更多提示词示例与执行模式，请打开 [`usage.md`](usage.md)。
