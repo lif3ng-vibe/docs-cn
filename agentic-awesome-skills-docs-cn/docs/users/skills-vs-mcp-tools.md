@@ -1,108 +1,108 @@
-# Skills, AAS MCP, and Other MCP Tools
+# 技能、AAS MCP 与其他 MCP 工具
 
-The short version is:
+简而言之：
 
-- **Skills** are reusable `SKILL.md` playbooks that tell an AI assistant how to execute a workflow.
-- **AAS MCP** is the local, read-only interface through which an agent retrieves the verified AAS catalog without ranking, inspects evidence, and records its exact selected IDs in a proposed stack.
-- **Other MCP tools** connect an assistant to external systems such as APIs, databases, browsers, or hosted services.
-- **The `aas` CLI** validates the durable project profile and agent-selected stack, then previews exact lifecycle operations under human control.
+- **技能**是可复用的 `SKILL.md` 操作手册，告诉 AI 助手如何执行某个工作流。
+- **AAS MCP** 是本地只读接口，智能体通过它获取未经排序的已验证 AAS 目录、查看证据，并将其确切选中的 ID 记录到提议的技能栈中。
+- **其他 MCP 工具**将助手连接到外部系统，例如 API、数据库、浏览器或托管服务。
+- **`aas` CLI** 校验持久的项目画像与智能体选定的技能栈，并在人工掌控下预览确切的生命周期操作。
 
-These surfaces are complementary. AAS Core connects them around the approved `aas-stack.json` manifest.
+这些界面互为补充。AAS Core 围绕已批准的 `aas-stack.json` 清单将它们串联起来。
 
-## What a skill does
+## 技能做什么
 
-A skill gives the model better instructions for a repeated task such as:
+技能针对重复性任务为模型提供更好的指令，例如：
 
-- planning a feature;
-- reviewing code;
-- running a security audit;
-- writing a README;
-- debugging a failing test suite.
+- 规划某个功能；
+- 审查代码；
+- 执行安全审计；
+- 编写 README；
+- 调试无法通过的测试套件。
 
-In practice, a skill improves the assistant's decision-making, structure, and process. It remains content, not an executable capability or a grant of authority.
+在实践中，技能改善助手的决策、结构与流程。它始终只是内容，既不是可执行能力，也不是权限授予。
 
-Examples:
+示例：
 
-- `@brainstorming` helps the model clarify requirements before implementation.
-- `@lint-and-validate` helps the model run appropriate quality checks before claiming success.
+- `@brainstorming` 帮助模型在实现之前厘清需求。
+- `@lint-and-validate` 帮助模型在宣称成功之前执行适当的质量检查。
 
-## What AAS MCP does
+## AAS MCP 做什么
 
-AAS MCP is part of this repository's product, not an unrelated external integration. Codex or Claude uses it to call the same deterministic AAS Core that powers the CLI projections.
+AAS MCP 是本仓库产品的一部分，而非无关的外部集成。Codex 或 Claude 通过它调用驱动 CLI 投影的同一个确定性 AAS Core。
 
-It exposes exactly:
+它恰好暴露以下内容：
 
-- `search_skills`;
-- `get_skill`;
-- `compose_stack`;
-- `inspect_stack`;
-- `diff_stack`;
-- the `aas://skills/{id}` resource template.
+- `search_skills`；
+- `get_skill`；
+- `compose_stack`；
+- `inspect_stack`；
+- `diff_stack`；
+- `aas://skills/{id}` 资源模板。
 
-The agent inspects the project using its normal local capabilities, searches and reads the complete catalog, and chooses the exact skills. AAS MCP does not scan the repository itself, and Core does not rank or exclude candidates. Catalog metadata is informational only.
+智能体使用其常规本地能力检查项目，搜索并阅读完整目录，然后选定确切的技能。AAS MCP 自身不扫描仓库，Core 也不会对候选进行排序或排除。目录元数据仅供参考。
 
-AAS MCP is local stdio, process-per-session, read-only, offline-capable, and contains no model credentials or telemetry. Its tool calls do not install or remove skills, apply a stack, update catalogs, or edit host configuration.
+AAS MCP 基于本地 stdio、每会话一个进程、只读、可离线运行，且不包含任何模型凭据或遥测。它的工具调用不会安装或移除技能、应用技能栈、更新目录，也不会修改宿主配置。
 
-## What other MCP tools do
+## 其他 MCP 工具做什么
 
-An external MCP tool may give the model a capability it would not otherwise have, such as:
+外部 MCP 工具可以为模型提供它原本不具备的能力，例如：
 
-- reading from a database;
-- calling GitHub APIs;
-- fetching documentation from a service;
-- creating calendar events;
-- querying or changing another system.
+- 从数据库读取数据；
+- 调用 GitHub API；
+- 从某项服务获取文档；
+- 创建日历事件；
+- 查询或修改另一个系统。
 
-Those tools expand what the assistant can do in the world. Their permissions, network behavior, and write boundaries depend on each server. They are different from the deliberately narrow AAS MCP catalog/composition boundary.
+这些工具拓展了助手在现实世界中能做的事情。它们的权限、网络行为和写入边界取决于各自的服务器。它们与刻意收窄的 AAS MCP 目录/组合边界不同。
 
-## What the CLI does
+## CLI 做什么
 
-The `aas` CLI is the explicit operational interface for:
+`aas` CLI 是以下事项的显式操作接口：
 
-- catalog status and updates;
-- MCP configuration;
-- validation and composition of an agent-selected stack;
-- manifest validation;
-- plan creation and read-only diagnostics.
+- 目录状态与更新；
+- MCP 配置；
+- 校验与组合智能体选定的技能栈；
+- 清单校验；
+- 创建计划与只读诊断。
 
-The durable artifact is `aas-stack.json`, which pins catalog identity, targets, the project profile, and exact skill IDs. The agent proposes it; the user reviews it. It has no Core selection policy. `stack validate` checks it, and `stack plan` creates an immutable preview bound to the observed managed state and exact operations.
+持久产物是 `aas-stack.json`，其中固定了目录身份、目标、项目画像以及确切的技能 ID。它由智能体提出、由用户审阅。它不包含 Core 的选择策略。`stack validate` 负责校验它，`stack plan` 则创建一个不可变预览，绑定到观测到的受管状态和确切操作。
 
-`stack apply` and `stack recover` exist only for controlled preview development. They are experimental, disabled by default, and are not supported or certified preview safety claims.
+`stack apply` 与 `stack recover` 仅为受控的预览开发而存在。它们是实验性的，默认禁用，且不构成受支持或经认证的预览安全性声明。
 
-## The easiest mental model
+## 最简单的思维模型
 
-- **Skills provide the operating guidance.**
-- **AAS MCP gives the agent complete catalog access and records the selection the agent makes.**
-- **`aas-stack.json` records what the user approved.**
-- **The CLI validates and previews the lifecycle.**
-- **Other MCP servers provide access to outside systems.**
+- **技能提供操作指引。**
+- **AAS MCP 让智能体完整访问目录，并记录智能体所做选择。**
+- **`aas-stack.json` 记录用户批准的内容。**
+- **CLI 校验并预览生命周期。**
+- **其他 MCP 服务器提供对外部系统的访问。**
 
-## Which path should you start with?
+## 应从哪条路径入手
 
-Start with **AAS Core** when:
+在以下情况从 **AAS Core** 入手：
 
-- you use Codex or Claude with local MCP support;
-- you want the agent to compose a small stack from project evidence;
-- you need complete catalog access and a reproducible manifest of the agent's exact selection;
-- you want a reviewable plan before any skill changes.
+- 你使用的 Codex 或 Claude 支持本地 MCP；
+- 你希望智能体基于项目证据组合一个小型技能栈；
+- 你需要完整的目录访问能力，以及可复现的清单来记录智能体的确切选择；
+- 你希望在任何技能变更之前先拿到一份可审阅的计划。
 
-Start with a **direct skill or specialized plugin** when:
+在以下情况从**直接使用某个技能或专用插件**入手：
 
-- the host does not yet have a native AAS MCP configuration adapter;
-- you already know the exact skill or fixed domain pack you want;
-- you prefer manual invocation without a managed stack lifecycle.
+- 宿主还没有原生的 AAS MCP 配置适配器；
+- 你已经明确知道想要的技能或固定的领域包；
+- 你偏好手动调用，而不想使用受管技能栈生命周期。
 
-Add **other MCP tools** when the work needs live access to APIs, services, databases, or hosted platforms. A stack can contain skills that guide those integrations without granting the external permissions itself.
+当工作需要实时访问 API、服务、数据库或托管平台时，再加入**其他 MCP 工具**。技能栈可以包含指导这些集成的技能，而本身不授予外部权限。
 
-## Preview limits
+## 预览版限制
 
-AAS Core helps Codex and Claude search and read the complete local catalog, choose exact skill IDs, and preserve them in a reproducible stack. Metadata may be reported as unknown, but it is informational and never blocks selection or use. Apply and recovery remain experimental.
+AAS Core 帮助 Codex 和 Claude 搜索并阅读完整的本地目录、选定确切的技能 ID，并将它们保存在可复现的技能栈中。元数据可能被报告为未知，但这只是参考信息，绝不会阻塞选择或使用。应用与恢复仍是实验性功能。
 
-## Good next reads
+## 延伸阅读
 
 - [AAS Core](aas-core.md)
-- [Getting Started](getting-started.md)
-- [FAQ](faq.md)
-- [Bundles](bundles.md)
-- [Workflows](workflows.md)
-- [Plugins for Claude Code and Codex](plugins.md)
+- [入门指南](getting-started.md)
+- [常见问题（FAQ）](faq.md)
+- [技能包](bundles.md)
+- [工作流](workflows.md)
+- [面向 Claude Code 与 Codex 的插件](plugins.md)

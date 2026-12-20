@@ -1,19 +1,19 @@
-# Codex plugins for skill discovery and installation
+# Codex 插件：技能发现与安装
 
-Codex plugins can connect your agent to a service or give it a collection of skills. In Agentic Awesome Skills, the choice depends on what you want Codex to do.
+Codex 插件可以把你的智能体连接到某项服务，或者为它提供一组技能。在 Agentic Awesome Skills 中，如何选择取决于你想让 Codex 做什么。
 
-| Goal | Start here | What you get |
+| 目标 | 从这里开始 | 你能得到什么 |
 | --- | --- | --- |
-| Find and compare skills | [AAS Core for Codex and ChatGPT](https://aaskills.tech/plugins/aas-core/) | Read-only access to the hosted catalog |
-| Use several related skills | [Install a Codex pack](#codex-plugin-surface) | A collection of skills for a workflow |
-| Use one specific skill | [Install a single Codex skill](codex-cli-skills.md#direct-install-and-plugins) | One project folder with its own `SKILL.md` |
-| Use Claude Code | [Claude Code marketplace](#claude-code-plugin-surface) | A root plugin or a focused pack for Claude Code |
+| 查找并比较技能 | [面向 Codex 与 ChatGPT 的 AAS Core](https://aaskills.tech/plugins/aas-core/) | 对托管目录的只读访问 |
+| 使用多个相关技能 | [安装 Codex 技能包](#codex-插件面) | 面向某个工作流的技能集合 |
+| 使用某个特定技能 | [安装单个 Codex 技能](codex-cli-skills.md#直接安装与插件) | 一个自带 `SKILL.md` 的项目文件夹 |
+| 使用 Claude Code | [Claude Code 插件市场](#claude-code-插件面) | 一个根插件，或一个面向 Claude Code 的聚焦技能包 |
 
-## Codex plugin surface
+## Codex 插件面
 
-### Search the catalog with AAS Core
+### 使用 AAS Core 搜索目录
 
-[Open the official AAS Core plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ae34d602f74819183e75f3190913fd3) and follow the installation prompts. Start a new conversation and try this request.
+[打开官方 AAS Core 插件](https://chatgpt.com/plugins/plugin_asdk_app_6ae34d602f74819183e75f3190913fd3)并按安装提示操作。开启一个新对话，试试下面这个请求。
 
 ```text
 Use AAS Core to compare systematic-debugging and test-driven-development
@@ -21,101 +21,101 @@ for a failing CSV import. Show the difference in their first steps and
 flag any instructions you could not read.
 ```
 
-AAS Core can search and compare skills. Some entries expose only their descriptions. The hosted service cannot install files in your project. To use the skills together, review the [available packs](https://aaskills.tech/plugins/).
+AAS Core 可以搜索并比较技能。有些条目只暴露自己的描述。托管服务无法在你的项目中安装文件。要想组合使用这些技能，请查看[可用技能包](https://aaskills.tech/plugins/)。
 
-### Install the Essentials pack in Codex CLI
+### 在 Codex CLI 中安装 Essentials 技能包
 
-The **Essentials** pack includes both skills from the example. Review the [pack files](../../plugins/aasb-essentials/) and the source you plan to add. In a terminal with marketplace support, register this release of the AAS marketplace.
+**Essentials** 技能包包含示例中用到的两个技能。请先审阅[技能包文件](../../plugins/aasb-essentials/)以及你打算加入的源内容。在支持插件市场的终端中，注册 AAS 插件市场的这个发布版本。
 
 ```bash
 codex plugin marketplace add sickn33/agentic-awesome-skills --ref v22.8.0
 ```
 
-1. Open `/plugins` in Codex CLI and find **Agentic Awesome Skills**.
-2. Select **Essentials** (`aasb-essentials`), review the permissions and choose **Install**.
-3. Start a new session. Check the enabled plugin and ask Codex to use systematic-debugging to reproduce a failing test before proposing edits.
+1. 在 Codex CLI 中打开 `/plugins`，找到 **Agentic Awesome Skills**。
+2. 选择 **Essentials**（`aasb-essentials`），审阅权限后选择 **安装**。
+3. 开启一个新会话。检查已启用的插件，并让 Codex 先用 systematic-debugging 复现一个失败的测试，然后再提出修改。
 
-Adding the marketplace only makes its plugins available to install. If you cannot see a pack, check the marketplace and your workspace policy in the [Codex plugins guide](https://learn.chatgpt.com/docs/plugins). You can also [install an individual skill](codex-cli-skills.md) where your workspace permits it.
+添加插件市场只是让其中的插件可供安装。如果你看不到某个技能包，请参考 [Codex 插件指南](https://learn.chatgpt.com/docs/plugins)检查插件市场与你的工作区策略。在工作区允许的情况下，你也可以[安装单个技能](codex-cli-skills.md)。
 
-## What a plugin is in this repo
+## 本仓库中的插件是什么
 
-In Agentic Awesome Skills, a plugin is a packaged, installable distribution of skills plus the metadata a host tool needs to expose that distribution through its plugin or marketplace flow.
+在 Agentic Awesome Skills 中，插件是技能的一种打包好、可安装的分发形态，外加宿主工具通过其插件或插件市场流程暴露这份分发所需的元数据。
 
-Plugins are useful when you want:
+当你想要以下效果时，插件会很有用：
 
-- a marketplace-style install instead of copying files into `.claude/skills/` or `.agents/skills/`
-- a narrower install surface for a team or role
-- a safer default distribution for plugin ecosystems
-- a stable workflow package that can eventually include skills, app integrations, MCP configuration, hooks, and assets
+- 以插件市场风格安装，而不是把文件复制进 `.claude/skills/` 或 `.agents/skills/`
+- 为团队或角色提供更窄的安装面
+- 为插件生态提供更安全的默认分发方式
+- 一个稳定的工作流包，未来可以纳入技能、应用集成、MCP（Model Context Protocol，MCP）配置、钩子和资产
 
-Plugins are **not** different content formats. They still ship `SKILL.md` playbooks. The difference is the packaging, install surface, and filtering.
+插件**不是**另一种内容格式。它们分发的仍然是 `SKILL.md` playbook。区别在于打包方式、安装面和过滤。
 
-## Core orchestration vs delivery surfaces
+## AAS Core 编排与分发面对比
 
-For Codex and Claude Code, start with [AAS Core](aas-core.md) when you want the agent to choose from catalog evidence. Core exposes read-only local MCP tools and keeps validation, planning, and approved changes in the CLI.
+对 Codex 和 Claude Code 而言，当你想让智能体基于目录证据做选择时，请从 [AAS Core](aas-core.md) 开始。Core 暴露只读的本地 MCP 工具，并把校验、规划与经批准的变更保留在 CLI 中。
 
-Once the desired stack is clear, plugins and direct installs are two supported delivery surfaces. They do not replace Core and Core is not another plugin bundle.
+在想要的技术栈明确之后，插件和直接安装是两种受支持的分发面。它们不会取代 Core，Core 也不是另一个插件技能包。
 
-## Full library install vs plugin install
+## 完整库安装与插件安装对比
 
-### Full library install
+### 完整库安装
 
-[Prepare a release checkout](getting-started.md#准备-github-发布版本检出) to inspect the full catalog. Review the files you need before copying skills into an agent directory.
+[准备 GitHub 发布版本检出](getting-started.md#准备-github-发布版本检出)，以查看完整目录。在把技能复制到智能体目录之前，先审阅你需要的文件。
 
-Choose the full library when you want:
+在以下情况选择完整库：
 
-- the largest available catalog
-- repo-only skills that are still being hardened for plugin distribution
-- direct filesystem control over the installed tree
+- 可获得的最大目录
+- 仅存在于仓库中、仍在为插件分发做加固的技能
+- 对已安装目录树的直接文件系统控制
 
-### Plugin install
+### 插件安装
 
-Use the plugin marketplace, repo-local metadata, or portable package when you want a curated, installable distribution:
+当你想要精选、可安装的分发时，可以使用插件市场、仓库本地元数据或可移植包：
 
-- **Claude Code** uses `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json`
-- **Codex** uses `.agents/plugins/marketplace.json` and `plugins/agentic-awesome-skills/.codex-plugin/plugin.json`
-- **Agent Plugins clients** load a specialized bundle's root `plugin.json` and discover its skills from the fixed `skills/` directory
+- **Claude Code** 使用 `.claude-plugin/marketplace.json` 与 `.claude-plugin/plugin.json`
+- **Codex** 使用 `.agents/plugins/marketplace.json` 与 `plugins/agentic-awesome-skills/.codex-plugin/plugin.json`
+- **Agent Plugins 客户端**加载专用技能包的根 `plugin.json`，并从固定的 `skills/` 目录发现其中的技能
 
-Choose the plugin route when you want:
+在以下情况选择插件路线：
 
-- marketplace-friendly installation
-- a cleaner starter surface
-- plugin-safe filtering by default
-- domain-specific installs such as `AAS Web App Builder`, `AAS Security Engineer`, or `AAS Data Analytics & Business Intelligence`
+- 对插件市场友好的安装方式
+- 更干净的入门面
+- 默认启用 plugin-safe 过滤
+- 按领域安装，例如 `AAS Web App Builder`、`AAS Security Engineer` 或 `AAS Data Analytics & Business Intelligence`
 
-## What `plugin-safe` means
+## plugin-safe 是什么意思？
 
-Not every skill in the repository is immediately suitable for plugin publication.
+并非仓库中的每个技能都立即适合随插件发布。
 
-`plugin-safe` means the published plugin excludes skills that still need hardening, portability cleanup, or explicit setup metadata. In practice, plugin-safe filtering avoids shipping skills that rely on:
+plugin-safe 表示已发布的插件会排除仍需加固、可移植性清理或显式安装配置元数据的技能。在实践中，plugin-safe 过滤会避免分发依赖以下内容的技能：
 
-- host-specific local paths
-- undeclared manual setup
-- assumptions that are acceptable in the full repository but too brittle for marketplace distribution
+- 特定宿主的本地路径
+- 未声明的手动安装步骤
+- 在完整仓库中可以接受、但对插件市场分发来说过于脆弱的假设
 
-This is why the **full library** can be larger than the **plugin-safe** subset. That difference is expected and intentional.
+这正是**完整库**可能比 **plugin-safe** 子集更大的原因。这种差异是预料之中且有意为之的。
 
-The important rule is:
+关键规则是：
 
-- the repository remains the source of truth for the complete library
-- plugins publish the hardened subset that is ready for marketplace-style installation
+- 仓库始终是完整库的唯一事实来源
+- 插件发布的只是已加固、可用于插件市场式安装的子集
 
-## Root Plugin Vs Specialized Plugins
+## 根插件与专用插件
 
-The repository now ships two plugin shapes.
+仓库现在提供两种插件形态。
 
-### Root plugin
+### 根插件
 
-The root plugin is the broad installable distribution for each host:
+根插件是面向各宿主的宽泛可安装分发：
 
-- **Claude Code root plugin**: install the plugin-safe AAS library through the Claude marketplace entry
-- **Codex root plugin**: expose the plugin-safe AAS library through the Codex plugin surface
+- **Claude Code 根插件**：通过 Claude 插件市场入口安装 plugin-safe 的 AAS 库
+- **Codex 根插件**：通过 Codex 插件面暴露 plugin-safe 的 AAS 库
 
-Use the root plugin when you want the widest plugin-safe install without picking a specialty bundle. Treat it as an advanced breadth-first option, not the best default for most users.
+当你想要最广的 plugin-safe 安装又不想挑选专用技能包时，请使用根插件。把它视为面向高级用户的广度优先选项，而不是对大多数用户而言的最佳默认选择。
 
-### Specialized plugins
+### 专用插件
 
-Specialized plugins are smaller, role-based or workflow-based distributions generated from the same repository. They are the recommended default when a user can name the job they want Claude Code, Codex, or another supported skills host to help with. Examples include:
+专用插件是从同一个仓库生成的、更小且按角色或工作流划分的分发。当用户能明确说出想让 Claude Code、Codex 或其他受支持技能宿主帮忙完成的工作时，它们是推荐的默认选择。例如：
 
 - `AAS Web App Builder`
 - `AAS Security Engineer`
@@ -123,16 +123,16 @@ Specialized plugins are smaller, role-based or workflow-based distributions gene
 - `AAS Documents & Presentations`
 - `AAS Agent & MCP Builder`
 
-Use a specialized plugin when you want:
+在以下情况选择专用插件：
 
-- a lighter starting point
-- a team-specific plugin install
-- a curated subset instead of the broad root plugin
-- a plugin with a clear promise, such as building web apps, auditing security, maintaining OSS repos, automating documents, or creating growth content
+- 更轻量的起点
+- 面向特定团队的插件安装
+- 精选子集，而不是宽泛的根插件
+- 定位清晰的插件，例如构建 Web 应用、审计安全、维护 OSS 仓库、自动化文档或创作增长内容
 
-## Portable Agent Plugins surface
+## 可移植 Agent Plugins 面
 
-The [Agent Plugins specification](https://agent-plugins.org/specification) defines a shared package floor for Agent Skills and MCP server configuration. A portable AAS bundle has this shape:
+[Agent Plugins 规范](https://agent-plugins.org/specification)为 Agent Skills 与 MCP 服务器配置定义了一个共享的包基线。可移植 AAS 技能包具有如下结构：
 
 ```text
 plugins/agentic-bundle-<bundle-id>/
@@ -142,76 +142,76 @@ plugins/agentic-bundle-<bundle-id>/
         └── SKILL.md
 ```
 
-The root `plugin.json` targets the canonical `1.0.0` schema. It deliberately does not copy the host-specific `skills` or `interface` fields used by Codex: Agent Plugins discovers components from fixed locations and its manifest schema is closed.
+根 `plugin.json` 遵循规范的 `1.0.0` schema。它有意不复制 Codex 所用的宿主特定 `skills` 或 `interface` 字段：Agent Plugins 从固定位置发现组件，其清单 schema 是封闭的。
 
-AAS generates this portable manifest only when every skill in the bundle is plugin-safe for both existing host targets and can be represented as a unique immediate child of `skills/`. Canonical qualified paths are flattened in the generated package without changing their instruction bodies; a basename collision fails the packaging gate. AAS-specific frontmatter such as provenance and risk is preserved as string values under the standard `metadata` field instead of leaking non-standard top-level keys. If any condition fails, the generator omits `plugin.json` instead of making a false portability claim. The per-bundle status in [Bundles](bundles.md) shows that result.
+只有当技能包中的每个技能对两个既有宿主目标都是 plugin-safe，且可以表示为 `skills/` 下唯一的直接子级时，AAS 才会生成这份可移植清单。规范的限定路径会在生成的包中拉平，且不改变其指令正文；basename 冲突则会让打包门禁判定失败。AAS 特有的 frontmatter（如来源与风险）会以字符串值保留在标准 `metadata` 字段下，而不会泄漏为非标准的顶层键。任何条件不满足时，生成器都会省略 `plugin.json`，而不是做出虚假的可移植性声明。[技能包](bundles.md)中每个技能包的状态展示的就是这个结果。
 
-These packages are currently **skills-only**. They do not bundle AAS Core's MCP server, credentials, hooks, or a portable `mcp.json`. Installation and enablement remain client-owned parts of the ecosystem, so use the instructions for your [compatible client](https://agent-plugins.org/compatible-clients) and point it at the desired `plugins/agentic-bundle-*` directory.
+这些包目前**只含技能**。它们不打包 AAS Core 的 MCP 服务器、凭据、钩子或可移植的 `mcp.json`。安装与启用仍是由客户端负责的生态环节，因此请按你所用[兼容客户端](https://agent-plugins.org/compatible-clients)的说明操作，并将其指向目标 `plugins/agentic-bundle-*` 目录。
 
-`AAS Agent & MCP Builder` is the first public-directory flagship. Its version-controlled [submission dossier](../plugin-submissions/aas-agent-mcp-builder/) contains listing copy, public policy and support URLs, starter prompts, and reviewer-reproducible positive and negative evaluations. The dossier being ready does not mean the plugin is already public: OpenAI Platform review and the verified publisher's final publish action remain separate steps.
+`AAS Agent & MCP Builder` 是首个进入公共目录的旗舰插件。它在版本控制中的[提交档案](../plugin-submissions/aas-agent-mcp-builder/)包含上架文案、公开的策略与支持 URL、起步提示词，以及评审者可复现的正向与负向评估。档案就绪并不意味着插件已经公开：OpenAI Platform 评审与已认证发布者的最终发布动作仍是两个独立步骤。
 
-The broad Codex and Claude root plugins remain host-specific because their filtered skill sets are not identical. They intentionally do not have a root Agent Plugins manifest. Choose a portable specialized bundle when cross-client packaging matters.
+宽泛的 Codex 与 Claude 根插件仍是宿主特定的，因为两者过滤后的技能集合并不相同。它们有意不带根 Agent Plugins 清单。当跨客户端打包很重要时，请选择可移植的专用技能包。
 
-## Claude Code plugin surface
+## Claude Code 插件面
 
-Claude Code uses the repository's root `.claude-plugin` metadata.
+Claude Code 使用仓库根部的 `.claude-plugin` 元数据。
 
-Relevant files:
+相关文件：
 
 - `.claude-plugin/marketplace.json`
 - `.claude-plugin/plugin.json`
 
-Typical install flow:
+典型安装流程：
 
 ```text
 /plugin marketplace add sickn33/agentic-awesome-skills
 /plugin install agentic-awesome-skills
 ```
 
-Claude Code bundle plugins are also published through the same marketplace metadata, so you can install a focused bundle instead of the root plugin if you prefer.
+Claude Code 技能包插件也通过同一份插件市场元数据发布，因此如果你愿意，可以安装一个聚焦的技能包来替代根插件。
 
-## Which path should you choose?
+## 该如何选择？
 
-Choose **AAS Core first** if:
+在以下情况优先选择 **AAS Core**：
 
-- you want Codex or Claude to search the complete catalog and preserve its exact selection
-- you want a reviewable `aas-stack.json` and preview plan before any change
-- you want read-only MCP discovery separated from approval-gated CLI operations
+- 你想让 Codex 或 Claude 搜索完整目录，并精确保留其选择
+- 你想在任何变更之前获得可审阅的 `aas-stack.json` 与预览计划
+- 你想把只读的 MCP 发现与需审批的 CLI 操作分开
 
-Choose the **full library** if:
+在以下情况选择**完整库**：
 
-- you want the biggest catalog
-- you are comfortable installing directly into skills directories
-- you want repo-only skills that are not yet published as plugins
+- 你想要最大的目录
+- 你能接受直接安装到技能目录
+- 你想要尚未随插件发布、仅存在于仓库中的技能
 
-Choose the **root plugin** if:
+在以下情况选择**根插件**：
 
-- you want the broad installable plugin-safe distribution
-- you prefer marketplace-style installation
-- you are an advanced user who wants a broad plugin-safe catalog
+- 你想要宽泛、可安装的 plugin-safe 分发
+- 你偏好插件市场式安装
+- 你是想要宽泛 plugin-safe 目录的高级用户
 
-Choose a **specialized plugin** if:
+在以下情况选择**专用插件**：
 
-- you want a smaller role-based install
-- you are onboarding a team around one domain
-- you want plugin convenience without the breadth of the root plugin
-- you want the plugin itself to communicate a clear job, audience, and workflow
-- you want one package directory that compatible Agent Plugins clients can load without host-specific manifest fields
+- 你想要更小的、按角色划分的安装
+- 你正在围绕某个领域为团队做上手引导
+- 你想要插件的便利，但不需要根插件的广度
+- 你想让插件本身传达清晰的工作、受众与工作流
+- 你想要一个兼容的 Agent Plugins 客户端无需宿主特定清单字段即可加载的包目录
 
-The hosted [specialized plugin landing page](https://aaskills.tech/plugins/) is the quickest way to compare the current AAS plugin packs.
+托管的[专用插件落地页](https://aaskills.tech/plugins/)是快速对比当前 AAS 插件技能包的最快方式。
 
-## Related guides
+## 相关指南
 
 - [AAS Core](aas-core.md)
-- [Getting Started](getting-started.md)
-- [FAQ](faq.md)
-- [Claude Code skills](claude-code-skills.md)
-- [Codex skills](codex-cli-skills.md)
-- [Bundles](bundles.md)
-- [Specialized Plugin Roadmap](specialized-plugin-roadmap.md)
-- [Usage](usage.md)
-- [AAS Agent & MCP Builder submission dossier](../plugin-submissions/aas-agent-mcp-builder/)
+- [入门指南](getting-started.md)
+- [常见问题（FAQ）](faq.md)
+- [Claude Code 技能](claude-code-skills.md)
+- [Codex 技能](codex-cli-skills.md)
+- [技能包](bundles.md)
+- [专用插件路线图](specialized-plugin-roadmap.md)
+- [使用指南](usage.md)
+- [AAS Agent & MCP Builder 提交档案](../plugin-submissions/aas-agent-mcp-builder/)
 
-## Consolidated offer
+## 整合后的产品组合
 
-Use the [plugin migration guide](plugin-migration.md) for replacements of overlapping historical packs. Retired IDs are activation lookup aliases, not duplicate marketplace plugins or automatic host migrations.
+要替换相互重叠的历史技能包，请使用[插件迁移指南](plugin-migration.md)。已退役的 ID 只是激活时的查找别名，并非重复的插件市场插件，也不会触发宿主自动迁移。
