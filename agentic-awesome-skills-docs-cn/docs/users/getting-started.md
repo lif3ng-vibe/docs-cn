@@ -213,7 +213,7 @@ node tools/bin/recover.js export "/path/to/skills" skills.aas-history-ABC123 ori
 | :-------------- | :-------------- | :-------------------------------------------------------------------- |
 | **Claude Code** | ✅ 完整支持 | `.claude/skills/` 或通过 `/plugin marketplace add sickn33/agentic-awesome-skills` 安装 |
 | **Gemini CLI**  | ✅ 完整支持 | `.gemini/skills/`                                                     |
-| **Codex** | ✅ 完整支持 | `gh skill install ... --agent codex` 或查看[插件选项](plugins.md#codex-plugin-surface) |
+| **Codex** | ✅ 完整支持 | `gh skill install ... --agent codex` 或查看[插件选项](plugins.md#codex-插件面) |
 | **Kiro CLI**    | ✅ 完整支持 | 全局：`~/.kiro/skills/` · 工作区：`.kiro/skills/`                |
 | **Kiro IDE**    | ✅ 完整支持 | 全局：`~/.kiro/skills/` · 工作区：`.kiro/skills/`                |
 | **Antigravity** | ✅ 原生支持 | 全局：`~/.agents/skills/` · 工作区：`.agent/skills/` |
@@ -252,7 +252,7 @@ _完整列表请查看[技能目录](../../CATALOG.md)。_
 /plugin install agentic-awesome-skills
 ```
 
-对于 Codex，请[比较托管版 AAS Core 插件与仓库技能包](plugins.md#codex-plugin-surface)。
+对于 Codex，请[比较托管版 AAS Core 插件与仓库技能包](plugins.md#codex-插件面)。
 
 对于实现了 Agent Plugins 1.0 的客户端，请使用生成状态标注为 `Agent Plugins 1.0 portable` 的专用技能包。其目录包含标准根文件 `plugin.json` 和可直接发现的 `skills/`；安装本身按该客户端的说明进行。
 

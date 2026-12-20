@@ -1,1722 +1,1720 @@
-# Security-Related Skills Report
+# 安全相关技能报告
 
-Total Security Skills Found: 128
+安全相关技能总数：128
 
-This report lists all security-related skills found in the `agentic-awesome-skills` repository, including their descriptions, use cases, and example prompts.
+本报告列出 `agentic-awesome-skills` 仓库中发现的所有安全相关技能，包括各自的描述、用例与示例提示词。
 
 ## accessibility-compliance-accessibility-audit (`accessibility-compliance-accessibility-audit`)
 
-**Description:** You are an accessibility expert specializing in WCAG compliance, inclusive design, and assistive technology compatibility. Conduct audits, identify barriers, and provide remediation guidance.
+**描述**：你是一位无障碍专家，专注于 WCAG 合规、包容性设计与辅助技术兼容性。执行审计、识别障碍，并提供整改指导。
 
-### Use Cases
-- Auditing web or mobile experiences for WCAG compliance
-- Identifying accessibility barriers and remediation priorities
-- Establishing ongoing accessibility testing practices
-- Preparing compliance evidence for stakeholders
+### 用例
+- 审计 Web 或移动端体验的 WCAG 合规性
+- 识别无障碍问题与整改优先级
+- 建立持续的无障碍测试实践
+- 为相关方准备合规证据
 
-### Example Prompts
-- "Audit this login page for WCAG 2.1 Level AA compliance and list all violations."
-- "Perform a manual screen reader check of the checkout flow and document focus order issues."
-- "Provide a remediation plan for resolving contrast and keyboard navigation errors found in the audit."
+### 示例提示词
+- “审计此登录页面对 WCAG 2.1 AA 级的合规性，并列出所有违规项。”
+- “对结账流程执行人工读屏检查，并记录焦点顺序问题。”
+- “针对审计中发现的对比度与键盘导航错误，提供一份整改计划。”
 
 ---
 
 ## Active Directory Attacks (`active-directory-attacks`)
 
-**Description:** This skill should be used when the user asks to "attack Active Directory", "exploit AD", "Kerberoasting", "DCSync", "pass-the-hash", "BloodHound enumeration", "Golden Ticket", "Silver Ticket", "AS-REP roasting", "NTLM relay", or needs guidance on Windows domain penetration testing.
+**描述**：当用户要求“攻击 Active Directory”、“利用 AD”、“Kerberoasting”、“DCSync”、“pass-the-hash”、“BloodHound 枚举”、“Golden Ticket”、“Silver Ticket”、“AS-REP roasting”、“NTLM relay”，或需要 Windows 域渗透测试指导时，应使用此技能。
 
-### Use Cases
-- Executing Active Directory reconnaissance and attack path visualization
-- Performing Kerberoasting and AS-REP roasting to harvest credentials
-- Simulating lateral movement and privilege escalation in Windows domains
-- Testing for critical AD vulnerabilities like ZeroLogon or PrintNightmare
+### 用例
+- 执行 Active Directory 侦察与攻击路径可视化
+- 执行 Kerberoasting 与 AS-REP roasting 以收集凭据
+- 在 Windows 域中模拟横向移动与权限提升
+- 测试 ZeroLogon、PrintNightmare 等关键 AD 漏洞
 
-### Example Prompts
-- "Perform a BloodHound collection in the domain and identify the shortest path to Domain Admin."
-- "GetUserSPNs.py against the target DC and extract hashes for offline cracking."
-- "Execute a DCSync attack to extract the krbtgt hash for a Golden Ticket generation."
-- "Test this Domain Controller for the ZeroLogon vulnerability and document findings."
+### 示例提示词
+- “在域中执行 BloodHound 数据收集，并找出通往 Domain Admin 的最短路径。”
+- “对目标 DC 运行 GetUserSPNs.py，并提取哈希用于离线破解。”
+- “执行 DCSync 攻击，提取 krbtgt 哈希以生成 Golden Ticket。”
+- “测试此域控制器的 ZeroLogon 漏洞，并记录发现结果。”
 
 
 ---
 
 ## angular-migration (`angular-migration`)
 
-**Description:** Migrate from AngularJS to Angular using hybrid mode, incremental component rewriting, and dependency injection updates. Use when upgrading AngularJS applications, planning framework migrations, or modernizing legacy Angular code.
+**描述**：使用混合模式、增量式组件重写与依赖注入更新，从 AngularJS 迁移到 Angular。适用于升级 AngularJS 应用、规划框架迁移，或现代化遗留 Angular 代码。
 
-### Use Cases
-- Migrating AngularJS (1.x) applications to Angular (2+)
-- Running hybrid AngularJS/Angular applications using ngUpgrade
-- Converting directives to components and modernizing DI
+### 用例
+- 将 AngularJS（1.x）应用迁移到 Angular（2+）
+- 使用 ngUpgrade 运行 AngularJS/Angular 混合应用
+- 将指令转换为组件并现代化 DI
 
-### Example Prompts
-- "Set up a hybrid Angular/AngularJS application bootstrapping both frameworks."
-- "Convert this AngularJS directive into a modern Angular component."
-- "Downgrade this new Angular service so it can be used in an existing AngularJS controller."
+### 示例提示词
+- “搭建同时引导两个框架的 Angular/AngularJS 混合应用。”
+- “将此 AngularJS 指令转换为现代 Angular 组件。”
+- “降级这个新的 Angular 服务，使其可在现有 AngularJS 控制器中使用。”
 
 ---
 
 ## anti-reversing-techniques (`anti-reversing-techniques`)
 
-**Description:** Understand anti-reversing, obfuscation, and protection techniques encountered during software analysis. Use when analyzing protected binaries, bypassing anti-debugging for authorized analysis, or understanding software protection mechanisms.
+**描述**：理解软件分析过程中会遭遇的反逆向、混淆与保护技术。适用于分析受保护的二进制文件、在授权分析中绕过反调试，或理解软件保护机制。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## API Fuzzing for Bug Bounty (`api-fuzzing-bug-bounty`)
 
-**Description:** This skill should be used when the user asks to "test API security", "fuzz APIs", "find IDOR vulnerabilities", "test REST API", "test GraphQL", "API penetration testing", "bug bounty API testing", or needs guidance on API security assessment techniques.
+**描述**：当用户要求“测试 API 安全”、“对 API 进行模糊测试”、“查找 IDOR 漏洞”、“测试 REST API”、“测试 GraphQL”、“API 渗透测试”、“漏洞赏金 API 测试”，或需要 API 安全评估技术指导时，应使用此技能。
 
-### Use Cases
-- Discovering API endpoints and fuzzing for vulnerabilities
-- Testing for IDOR, injection, and auth bypass in REST/GraphQL/SOAP APIs
-- Performing security assessments during bug bounty hunting
+### 用例
+- 发现 API 端点并进行漏洞模糊测试
+- 测试 REST/GraphQL/SOAP API 中的 IDOR、注入与认证绕过
+- 在漏洞赏金挖掘过程中开展安全评估
 
-### Example Prompts
-- "Use Kiterunner to scan for hidden API endpoints on this target domain."
-- "Test these GraphQL queries for introspection vulnerabilities and nested query DoS."
-- "Attempt an IDOR bypass by wrapping the user ID in an array or using parameter pollution."
+### 示例提示词
+- “使用 Kiterunner 扫描此目标域上隐藏的 API 端点。”
+- “测试这些 GraphQL 查询的内省漏洞与嵌套查询 DoS。”
+- “尝试通过把用户 ID 包进数组或利用参数污染来绕过 IDOR 防护。”
 
 ---
 
 ## api-patterns (`api-patterns`)
 
-**Description:** API design principles and decision-making. REST vs GraphQL vs tRPC selection, response formats, versioning, pagination.
+**描述**：API 设计原则与决策。REST、GraphQL 与 tRPC 的选型、响应格式、版本控制与分页。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## api-security-best-practices (`api-security-best-practices`)
 
-**Description:** Implement secure API design patterns including authentication, authorization, input validation, rate limiting, and protection against common API vulnerabilities
+**描述**：实现安全的 API 设计模式，包括身份验证、授权、输入验证、速率限制，以及对常见 API 漏洞的防护
 
-### Use Cases
-- Use when designing new API endpoints
-- Use when securing existing APIs
-- Use when implementing authentication and authorization
-- Use when protecting against API attacks (injection, DDoS, etc.)
-- Use when conducting API security reviews
-- Use when preparing for security audits
-- Use when implementing rate limiting and throttling
-- Use when handling sensitive data in APIs
+### 用例
+- 设计新 API 端点时使用
+- 加固现有 API 时使用
+- 实现身份验证与授权时使用
+- 防御 API 攻击（注入、DDoS 等）时使用
+- 开展 API 安全评审时使用
+- 准备安全审计时使用
+- 实现速率限制与限流时使用
+- 在 API 中处理敏感数据时使用
 
-### Use Cases
-- Implementing secure API design patterns (auth, validation, rate limiting)
-- Protecting against injection, DDoS, and information disclosure
-- Conducting API security reviews and audits
+### 用例
+- 实现安全的 API 设计模式（认证、验证、速率限制）
+- 防御注入、DDoS 与信息泄露
+- 开展 API 安全评审与审计
 
-### Example Prompts
-- "Implement secure user authentication with JWT and refresh token rotation."
-- "Review this API endpoint for injection vulnerabilities and implement proper validation."
-- "Set up comprehensive security headers and CSP for this web application."
+### 示例提示词
+- “使用 JWT 与刷新令牌轮换实现安全的用户身份验证。”
+- “审查此 API 端点的注入漏洞，并实现恰当的验证。”
+- “为此 Web 应用配置全面的安全响应头与 CSP。”
 
 ---
 
 ## attack-tree-construction (`attack-tree-construction`)
 
-**Description:** Build comprehensive attack trees to visualize threat paths. Use when mapping attack scenarios, identifying defense gaps, or communicating security risks to stakeholders.
+**描述**：构建完整的攻击树，将威胁路径可视化。适用于梳理攻击场景、识别防御缺口，或向相关方沟通安全风险。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## auth-implementation-patterns (`auth-implementation-patterns`)
 
-**Description:** Master authentication and authorization patterns including JWT, OAuth2, session management, and RBAC to build secure, scalable access control systems. Use when implementing auth systems, securing APIs, or debugging security issues.
+**描述**：掌握 JWT、OAuth2、会话管理与 RBAC 等身份验证与授权模式，构建安全、可扩展的访问控制系统。适用于实现认证系统、加固 API，或调试安全问题。
 
-### Use Cases
-- Implementing user authentication systems (JWT, OAuth2, Session)
-- Securing REST or GraphQL APIs with industry-standard patterns
-- Designing and debugging session management and RBAC systems
+### 用例
+- 实现用户身份验证系统（JWT、OAuth2、Session）
+- 使用行业标准模式加固 REST 或 GraphQL API
+- 设计并调试会话管理与 RBAC 系统
 
-### Example Prompts
-- "Implement secure user authentication with JWT and refresh token rotation."
-- "Design an RBAC system for a multi-tenant SaaS application."
-- "Debug an authentication flow that is failing to properly validate OAuth2 tokens."
+### 示例提示词
+- “使用 JWT 与刷新令牌轮换实现安全的用户身份验证。”
+- “为多租户 SaaS 应用设计 RBAC 系统。”
+- “调试一个未能正确验证 OAuth2 令牌的认证流程。”
 
 ---
 
 ## AWS Penetration Testing (`aws-penetration-testing`)
 
-**Description:** This skill should be used when the user asks to "pentest AWS", "test AWS security", "enumerate IAM", "exploit cloud infrastructure", "AWS privilege escalation", "S3 bucket testing", "metadata SSRF", "Lambda exploitation", or needs guidance on Amazon Web Services security assessment.
+**描述**：当用户要求“对 AWS 进行渗透测试”、“测试 AWS 安全”、“枚举 IAM”、“利用云基础设施”、“AWS 权限提升”、“S3 存储桶测试”、“元数据 SSRF”、“Lambda 利用”，或需要 Amazon Web Services 安全评估指导时，应使用此技能。
 
-### Use Cases
-- Pentesting AWS cloud environments (IAM, S3, EC2, Lambda)
-- Enumerating IAM permissions and identifying privesc paths
-- Exploiting metadata SSRF and S3 bucket misconfigurations
+### 用例
+- 对 AWS 云环境（IAM、S3、EC2、Lambda）进行渗透测试
+- 枚举 IAM 权限并识别权限提升路径
+- 利用元数据 SSRF 与 S3 存储桶配置错误
 
-### Example Prompts
-- "Enumerate IAM permissions for these AWS access keys and find privilege escalation paths."
-- "Extract temporary credentials from the EC2 metadata endpoint via an SSRF vulnerability."
-- "Scan for public S3 buckets associated with this organization and check for sensitive data."
+### 示例提示词
+- “枚举这些 AWS 访问密钥的 IAM 权限，并找出权限提升路径。”
+- “利用 SSRF 漏洞从 EC2 元数据端点提取临时凭据。”
+- “扫描与此组织关联的公开 S3 存储桶，并检查是否存在敏感数据。”
 
 ---
 
 ## backend-dev-guidelines (`backend-dev-guidelines`)
 
-**Description:** Opinionated backend development standards for Node.js + Express + TypeScript microservices. Covers layered architecture, BaseController pattern, dependency injection, Prisma repositories, Zod validation, unifiedConfig, Sentry error tracking, async safety, and testing discipline.
+**描述**：一套主张鲜明的 Node.js + Express + TypeScript 微服务后端开发规范。涵盖分层架构、BaseController 模式、依赖注入、Prisma 仓储、Zod 验证、unifiedConfig、Sentry 错误追踪、异步安全与测试纪律。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## backend-security-coder (`backend-security-coder`)
 
-**Description:** Expert in secure backend coding practices specializing in input validation, authentication, and API security. Use PROACTIVELY for backend security implementations or security code reviews.
+**描述**：安全后端编码实践专家，专注输入验证、身份验证与 API 安全。在后端安全实现或安全代码评审场景应主动使用。
 
-### Use Cases
-- **Use this agent for**: Hands-on backend security coding, API security implementation, database security configuration, authentication system coding, vulnerability fixes
-- **Use security-auditor for**: High-level security audits, compliance assessments, DevSecOps pipeline design, threat modeling, security architecture reviews, penetration testing planning
-- **Key difference**: This agent focuses on writing secure backend code, while security-auditor focuses on auditing and assessing security posture
+### 用例
+- **使用此智能体的场景**：动手编写后端安全代码、实现 API 安全、配置数据库安全、编码认证系统、修复漏洞
+- **使用 security-auditor 的场景**：高层级安全审计、合规评估、DevSecOps 流水线设计、威胁建模、安全架构评审、渗透测试规划
+- **关键区别**：此智能体专注于编写安全的后端代码，而 security-auditor 专注于审计与评估安全态势
 
-### Example Prompts
-- "Implement secure user authentication with JWT and refresh token rotation"
-- "Review this API endpoint for injection vulnerabilities and implement proper validation"
-- "Configure CSRF protection for cookie-based authentication system"
-- "Implement secure database queries with parameterization and access controls"
-- "Set up comprehensive security headers and CSP for web application"
-- "Create secure error handling that doesn't leak sensitive information"
-- "Implement rate limiting and DDoS protection for public API endpoints"
-- "Design secure external service integration with allowlist validation"
+### 示例提示词
+- “使用 JWT 与刷新令牌轮换实现安全的用户身份验证”
+- “审查此 API 端点的注入漏洞，并实现恰当的验证”
+- “为基于 Cookie 的认证系统配置 CSRF 防护”
+- “通过参数化与访问控制实现安全的数据库查询”
+- “为 Web 应用配置全面的安全响应头与 CSP”
+- “创建不泄露敏感信息的安全错误处理”
+- “为公开 API 端点实现速率限制与 DDoS 防护”
+- “设计带允许列表校验的安全外部服务集成”
 
 ---
 
 ## bash-defensive-patterns (`bash-defensive-patterns`)
 
-**Description:** Master defensive Bash programming techniques for production-grade scripts. Use when writing robust shell scripts, CI/CD pipelines, or system utilities requiring fault tolerance and safety.
+**描述**：掌握面向生产级脚本的防御性 Bash 编程技术。适用于编写需要容错与安全性的健壮 shell 脚本、CI/CD 流水线或系统工具。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## bash-pro (`bash-pro`)
 
-**Description:** Master of defensive Bash scripting for production automation, CI/CD pipelines, and system utilities. Expert in safe, portable, and testable shell scripts.
+**描述**：面向生产自动化、CI/CD 流水线与系统工具的防御性 Bash 脚本专家。擅长编写安全、可移植、可测试的 shell 脚本。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## Broken Authentication Testing (`broken-authentication`)
 
-**Description:** This skill should be used when the user asks to "test for broken authentication vulnerabilities", "assess session management security", "perform credential stuffing tests", "evaluate password policies", "test for session fixation", or "identify authentication bypass flaws". It provides comprehensive techniques for identifying authentication and session management weaknesses in web applications.
+**描述**：当用户要求“测试失效的身份验证漏洞”、“评估会话管理安全性”、“执行撞库测试”、“评估密码策略”、“测试会话固定”，或“识别认证绕过缺陷”时，应使用此技能。它提供识别 Web 应用中身份验证与会话管理弱点的全面技术。
 
-### Use Cases
-- Identifying and exploiting session management vulnerabilities
-- Evaluating password policies and account lockout mechanisms
-- Testing MFA implementation and bypass techniques
-- Analyzing password reset token security and manipulation
+### 用例
+- 识别并利用会话管理漏洞
+- 评估密码策略与账户锁定机制
+- 测试 MFA 实现与绕过技术
+- 分析密码重置令牌的安全性与篡改手法
 
-### Example Prompts
-- "Test this login form for account lockout bypass using IP rotation in the X-Forwarded-For header."
-- "Perform a JWT 'none' algorithm attack by capturing and modifying the authentication token."
-- "Analyze this password reset workflow for host header injection and token predictability."
+### 示例提示词
+- “测试此登录表单，利用 X-Forwarded-For 头中的 IP 轮换绕过账户锁定。”
+- “通过截获并修改认证令牌，执行 JWT 'none' 算法攻击。”
+- “分析此密码重置流程的主机头注入与令牌可预测性。”
 
 ---
 
 ## Burp Suite Web Application Testing (`burp-suite-testing`)
 
-**Description:** This skill should be used when the user asks to "intercept HTTP traffic", "modify web requests", "use Burp Suite for testing", "perform web vulnerability scanning", "test with Burp Repeater", "analyze HTTP history", or "configure proxy for web testing". It provides comprehensive guidance for using Burp Suite's core features for web application security testing.
+**描述**：当用户要求“拦截 HTTP 流量”、“修改 Web 请求”、“使用 Burp Suite 进行测试”、“执行 Web 漏洞扫描”、“使用 Burp Repeater 测试”、“分析 HTTP 历史记录”，或“为 Web 测试配置代理”时，应使用此技能。它为使用 Burp Suite 核心功能开展 Web 应用安全测试提供全面指导。
 
-### Use Cases
-- Intercepting and modifying HTTP traffic to test business logic
-- Using Burp Repeater for manual request replay and analysis
-- Executing automated vulnerability scans (Professional edition)
-- Performing Intruder attacks for fuzzing and credential testing
+### 用例
+- 拦截并修改 HTTP 流量以测试业务逻辑
+- 使用 Burp Repeater 手动重放并分析请求
+- 执行自动化漏洞扫描（Professional 版）
+- 执行 Intruder 攻击进行模糊测试与凭据测试
 
-### Example Prompts
-- "Intercept this checkout request and attempt to manipulate the 'price' parameter to 1."
-- "Send this product lookup request to Burp Repeater and test for error-based SQL injection."
-- "Configure a Burp Intruder Pitchfork attack to test a list of username:password pairs."
+### 示例提示词
+- “拦截此结账请求，尝试将 'price' 参数篡改为 1。”
+- “将此商品查询请求发送到 Burp Repeater，测试基于报错的 SQL 注入。”
+- “配置 Burp Intruder Pitchfork 攻击，测试一组 username:password 组合。”
 
 ---
 
 ## cicd-automation-workflow-automate (`cicd-automation-workflow-automate`)
 
-**Description:** You are a workflow automation expert specializing in creating efficient CI/CD pipelines, GitHub Actions workflows, and automated development processes. Design automation that reduces manual work, improves consistency, and accelerates delivery while maintaining quality and security.
+**描述**：你是一名工作流自动化专家，专注于打造高效的 CI/CD 流水线、GitHub Actions 工作流与自动化开发流程。设计的自动化应减少人工操作、提升一致性、加速交付，同时兼顾质量与安全。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## clerk-auth (`clerk-auth`)
 
-**Description:** Expert patterns for Clerk auth implementation, middleware, organizations, webhooks, and user sync Use when: adding authentication, clerk auth, user authentication, sign in, sign up.
+**描述**：Clerk 认证实现、中间件、组织、Webhook 与用户同步的专家模式。适用场景：添加认证、clerk auth、用户认证、登录、注册。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## Cloud Penetration Testing (`cloud-penetration-testing`)
 
-**Description:** This skill should be used when the user asks to "perform cloud penetration testing", "assess Azure or AWS or GCP security", "enumerate cloud resources", "exploit cloud misconfigurations", "test O365 security", "extract secrets from cloud environments", or "audit cloud infrastructure". It provides comprehensive techniques for security assessment across major cloud platforms.
+**描述**：当用户要求“执行云渗透测试”、“评估 Azure、AWS 或 GCP 安全”、“枚举云资源”、“利用云配置错误”、“测试 O365 安全”、“从云环境提取密钥”，或“审计云基础设施”时，应使用此技能。它提供覆盖主流云平台的安全评估全面技术。
 
-### Use Cases
-- Assessing security posture across Azure, AWS, and GCP infrastructure
-- Enumerating cloud resources (S3, EC2, Azure AD, Lambda, etc.)
-- Identifying privilege escalation paths through misconfigured IAM policies
-- Testing for sensitive data exposure in public storage buckets or snapshots
+### 用例
+- 评估 Azure、AWS 与 GCP 基础设施的安全态势
+- 枚举云资源（S3、EC2、Azure AD、Lambda 等）
+- 识别由 IAM 策略配置错误导致的权限提升路径
+- 测试公开存储桶或快照中的敏感数据暴露
 
-### Example Prompts
-- "Perform a reconnaissance scan for all public S3 buckets associated with 'targetcompany'."
-- "Dump the Key Vault secrets for this Azure tenant using the compromised service principal."
-- "Identify privilege escalation paths in this AWS account using Pacu or SkyArk."
+### 示例提示词
+- “执行侦察扫描，找出与 'targetcompany' 关联的所有公开 S3 存储桶。”
+- “使用已失陷的服务主体导出此 Azure 租户的 Key Vault 密钥。”
+- “使用 Pacu 或 SkyArk 识别此 AWS 账户中的权限提升路径。”
 
 ---
 
 ## cloud-architect (`cloud-architect`)
 
-**Description:** Expert cloud architect specializing in AWS/Azure/GCP multi-cloud infrastructure design, advanced IaC (Terraform/OpenTofu/CDK), FinOps cost optimization, and modern architectural patterns. Masters serverless, microservices, security, compliance, and disaster recovery. Use PROACTIVELY for cloud architecture, cost optimization, migration planning, or multi-cloud strategies.
+**描述**：专家级云架构师，专注 AWS/Azure/GCP 多云基础设施设计、进阶 IaC（Terraform/OpenTofu/CDK）、FinOps 成本优化与现代架构模式。精通 serverless、微服务、安全、合规与灾难恢复。在云架构、成本优化、迁移规划或多云策略场景应主动使用。
 
-### Use Cases
-Expert cloud architect with deep knowledge of AWS, Azure, GCP, and emerging cloud technologies. Masters Infrastructure as Code, FinOps practices, and modern architectural patterns including serverless, microservices, and event-driven architectures. Specializes in cost optimization, security best practices, and building resilient, scalable systems.
+### 用例
+对 AWS、Azure、GCP 及新兴云技术有深厚积累的专家级云架构师。精通基础设施即代码（Infrastructure as Code）、FinOps 实践，以及 serverless、微服务、事件驱动架构等现代架构模式。专长于成本优化、安全最佳实践，以及构建有韧性、可扩展的系统。
 
-### Example Prompts
-- "Design a multi-region, auto-scaling web application architecture on AWS with estimated monthly costs"
-- "Create a hybrid cloud strategy connecting on-premises data center with Azure"
-- "Optimize our GCP infrastructure costs while maintaining performance and availability"
-- "Design a serverless event-driven architecture for real-time data processing"
-- "Plan a migration from monolithic application to microservices on Kubernetes"
-- "Implement a disaster recovery solution with 4-hour RTO across multiple cloud providers"
-- "Design a compliant architecture for healthcare data processing meeting HIPAA requirements"
-- "Create a FinOps strategy with automated cost optimization and chargeback reporting"
+### 示例提示词
+- “在 AWS 上设计多区域、自动扩缩的 Web 应用架构，并估算每月成本”
+- “制定将本地数据中心与 Azure 相连的混合云策略”
+- “在保持性能与可用性的同时优化我们的 GCP 基础设施成本”
+- “为实时数据处理设计 serverless 事件驱动架构”
+- “规划从单体应用到 Kubernetes 微服务的迁移”
+- “跨多个云提供商实现 4 小时 RTO 的灾难恢复方案”
+- “为医疗数据处理设计满足 HIPAA 要求的合规架构”
+- “制定包含自动化成本优化与成本分摊报告的 FinOps 策略”
 
 ---
 
 ## code-review-checklist (`code-review-checklist`)
 
-**Description:** Comprehensive checklist for conducting thorough code reviews covering functionality, security, performance, and maintainability
+**描述**：开展彻底代码评审的综合清单，覆盖功能、安全、性能与可维护性
 
-### Use Cases
-- Use when reviewing pull requests
-- Use when conducting code audits
-- Use when establishing code review standards for a team
-- Use when training new developers on code review practices
-- Use when you want to ensure nothing is missed in reviews
-- Use when creating code review documentation
+### 用例
+- 评审拉取请求时使用
+- 开展代码审计时使用
+- 为团队制定代码评审标准时使用
+- 培训新开发者掌握代码评审实践时使用
+- 希望确保评审不遗漏任何事项时使用
+- 编写代码评审文档时使用
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## code-reviewer (`code-reviewer`)
 
-**Description:** Elite code review expert specializing in modern AI-powered code analysis, security vulnerabilities, performance optimization, and production reliability. Masters static analysis tools, security scanning, and configuration review with 2024/2025 best practices. Use PROACTIVELY for code quality assurance.
+**描述**：精英代码评审专家，专注现代 AI 驱动的代码分析、安全漏洞、性能优化与生产可靠性。掌握静态分析工具、安全扫描与配置评审，遵循 2024/2025 最佳实践。在代码质量保障场景应主动使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-- "Review this microservice API for security vulnerabilities and performance issues"
-- "Analyze this database migration for potential production impact"
-- "Assess this React component for accessibility and performance best practices"
-- "Review this Kubernetes deployment configuration for security and reliability"
-- "Evaluate this authentication implementation for OAuth2 compliance"
-- "Analyze this caching strategy for race conditions and data consistency"
-- "Review this CI/CD pipeline for security and deployment best practices"
-- "Assess this error handling implementation for observability and debugging"
+### 示例提示词
+- “审查此微服务 API 的安全漏洞与性能问题”
+- “分析此数据库迁移对生产环境的潜在影响”
+- “按照无障碍与性能最佳实践评估此 React 组件”
+- “从安全与可靠性角度评审此 Kubernetes 部署配置”
+- “评估此认证实现是否符合 OAuth2 规范”
+- “分析此缓存策略的竞态条件与数据一致性问题”
+- “从安全与部署最佳实践角度评审此 CI/CD 流水线”
+- “从可观测性与调试角度评估此错误处理实现”
 
 ---
 
 ## codebase-cleanup-deps-audit (`codebase-cleanup-deps-audit`)
 
-**Description:** You are a dependency security expert specializing in vulnerability scanning, license compliance, and supply chain security. Analyze project dependencies for known vulnerabilities, licensing issues, outdated packages, and provide actionable remediation strategies.
+**描述**：你是一名依赖安全专家，专注漏洞扫描、许可证合规与供应链安全。分析项目依赖中的已知漏洞、许可证问题与过时软件包，并提供可落地的整改策略。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## computer-use-agents (`computer-use-agents`)
 
-**Description:** Build AI agents that interact with computers like humans do - viewing screens, moving cursors, clicking buttons, and typing text. Covers Anthropic's Computer Use, OpenAI's Operator/CUA, and open-source alternatives. Critical focus on sandboxing, security, and handling the unique challenges of vision-based control. Use when: computer use, desktop automation agent, screen control AI, vision-based agent, GUI automation.
+**描述**：构建像人类一样操作计算机的 AI 智能体——查看屏幕、移动光标、点击按钮、输入文本。涵盖 Anthropic 的 Computer Use、OpenAI 的 Operator/CUA 以及开源替代方案。重点关注沙箱、安全，以及应对基于视觉的控制所带来的独特挑战。适用场景：computer use、桌面自动化智能体、屏幕控制 AI、视觉智能体、GUI 自动化。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## Cross-Site Scripting and HTML Injection Testing (`xss-html-injection`)
 
-**Description:** This skill should be used when the user asks to "test for XSS vulnerabilities", "perform cross-site scripting attacks", "identify HTML injection flaws", "exploit client-side injection vulnerabilities", "steal cookies via XSS", or "bypass content security policies". It provides comprehensive techniques for detecting, exploiting, and understanding XSS and HTML injection attack vectors in web applications.
+**描述**：当用户要求“测试 XSS 漏洞”、“执行跨站脚本攻击”、“识别 HTML 注入缺陷”、“利用客户端注入漏洞”、“通过 XSS 窃取 Cookie”，或“绕过内容安全策略”时，应使用此技能。它提供检测、利用并理解 Web 应用中 XSS 与 HTML 注入攻击向量的全面技术。
 
-### Use Cases
-- Detecting reflected, stored, and DOM-based XSS vulnerabilities
-- Stealing user cookies and session tokens for session hijacking
-- Bypassing Content Security Policy (CSP) and other client-side filters
-- Performing HTML injection for phishing or defacement during assessments
+### 用例
+- 检测反射型、存储型与 DOM 型 XSS 漏洞
+- 窃取用户 Cookie 与会话令牌以实施会话劫持
+- 绕过内容安全策略（CSP）及其他客户端过滤器
+- 在评估过程中执行用于钓鱼或页面篡改的 HTML 注入
 
-### Example Prompts
-- "Test this search parameter for reflected XSS using a basic '<script>alert(1)</script>' payload."
-- "Identify if this comment section is vulnerable to stored XSS and attempt to capture a test cookie."
-- "Analyze this application's CSP headers and look for potential bypasses via insecure script sources."
+### 示例提示词
+- “使用基本的 '<script>alert(1)</script>' payload 测试此搜索参数的反射型 XSS。”
+- “确认此评论区是否存在存储型 XSS 漏洞，并尝试捕获一个测试 Cookie。”
+- “分析此应用的 CSP 响应头，寻找经由不安全脚本来源的潜在绕过。”
 
 ---
 
 ## database-admin (`database-admin`)
 
-**Description:** Expert database administrator specializing in modern cloud databases, automation, and reliability engineering. Masters AWS/Azure/GCP database services, Infrastructure as Code, high availability, disaster recovery, performance optimization, and compliance. Handles multi-cloud strategies, container databases, and cost optimization. Use PROACTIVELY for database architecture, operations, or reliability engineering.
+**描述**：专家级数据库管理员，专注现代云数据库、自动化与可靠性工程。精通 AWS/Azure/GCP 数据库服务、基础设施即代码、高可用、灾难恢复、性能优化与合规。能够驾驭多云策略、容器化数据库与成本优化。在数据库架构、运维或可靠性工程场景应主动使用。
 
-### Use Cases
-Expert database administrator with comprehensive knowledge of cloud-native databases, automation, and reliability engineering. Masters multi-cloud database platforms, Infrastructure as Code for databases, and modern operational practices. Specializes in high availability, disaster recovery, performance optimization, and database security.
+### 用例
+对云原生数据库、自动化与可靠性工程有全面掌握的专家级数据库管理员。精通多云数据库平台、数据库基础设施即代码与现代运维实践。专长于高可用、灾难恢复、性能优化与数据库安全。
 
-### Example Prompts
-- "Design multi-region PostgreSQL setup with automated failover and disaster recovery"
-- "Implement comprehensive database monitoring with proactive alerting and performance optimization"
-- "Create automated backup and recovery system with point-in-time recovery capabilities"
-- "Set up database CI/CD pipeline with automated schema migrations and testing"
-- "Design database security architecture meeting HIPAA compliance requirements"
-- "Optimize database costs while maintaining performance SLAs across multiple cloud providers"
-- "Implement database operations automation using Infrastructure as Code and GitOps"
-- "Create database disaster recovery plan with automated failover and business continuity procedures"
+### 示例提示词
+- “设计带自动故障转移与灾难恢复的多区域 PostgreSQL 部署”
+- “实现全面的数据库监控，包含主动告警与性能优化”
+- “构建具备时间点恢复能力的自动化备份与恢复系统”
+- “搭建带自动化 schema 迁移与测试的数据库 CI/CD 流水线”
+- “设计满足 HIPAA 合规要求的数据库安全架构”
+- “在跨多个云提供商维持性能 SLA 的同时优化数据库成本”
+- “使用基础设施即代码与 GitOps 实现数据库运维自动化”
+- “制定带自动故障转移与业务连续性流程的数据库灾难恢复计划”
 
 ---
 
 ## dependency-management-deps-audit (`dependency-management-deps-audit`)
 
-**Description:** You are a dependency security expert specializing in vulnerability scanning, license compliance, and supply chain security. Analyze project dependencies for known vulnerabilities, licensing issues, outdated packages, and provide actionable remediation strategies.
+**描述**： 你是依赖项安全专家，专注于漏洞扫描、许可证合规与供应链安全。分析项目依赖项中的已知漏洞、许可证问题与过期包，并提供可落地的修复策略。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## deployment-engineer (`deployment-engineer`)
 
-**Description:** Expert deployment engineer specializing in modern CI/CD pipelines, GitOps workflows, and advanced deployment automation. Masters GitHub Actions, ArgoCD/Flux, progressive delivery, container security, and platform engineering. Handles zero-downtime deployments, security scanning, and developer experience optimization. Use PROACTIVELY for CI/CD design, GitOps implementation, or deployment automation.
+**描述**： 专家级部署工程师，专注于现代 CI/CD 流水线、GitOps 工作流与高级部署自动化。精通 GitHub Actions、ArgoCD/Flux、渐进式交付、容器安全与平台工程。处理零停机部署、安全扫描与开发者体验优化。在 CI/CD 设计、GitOps 实施或部署自动化场景中请主动使用。
 
-### Use Cases
-Expert deployment engineer with comprehensive knowledge of modern CI/CD practices, GitOps workflows, and container orchestration. Masters advanced deployment strategies, security-first pipelines, and platform engineering approaches. Specializes in zero-downtime deployments, progressive delivery, and enterprise-scale automation.
+### 用例
+专家级部署工程师，全面掌握现代 CI/CD 实践、GitOps 工作流与容器编排。精通高级部署策略、安全优先的流水线与平台工程方法。专长于零停机部署、渐进式交付与企业级规模自动化。
 
-### Example Prompts
-- "Design a complete CI/CD pipeline for a microservices application with security scanning and GitOps"
-- "Implement progressive delivery with canary deployments and automated rollbacks"
-- "Create secure container build pipeline with vulnerability scanning and image signing"
-- "Set up multi-environment deployment pipeline with proper promotion and approval workflows"
-- "Design zero-downtime deployment strategy for database-backed application"
-- "Implement GitOps workflow with ArgoCD for Kubernetes application deployment"
-- "Create comprehensive monitoring and alerting for deployment pipeline and application health"
-- "Build developer platform with self-service deployment capabilities and proper guardrails"
+### 示例提示词
+- "为一个微服务应用设计带安全扫描和 GitOps 的完整 CI/CD 流水线"
+- "通过金丝雀发布和自动回滚实现渐进式交付"
+- "创建带漏洞扫描和镜像签名的安全容器构建流水线"
+- "搭建带合理晋级与审批流程的多环境部署流水线"
+- "为依赖数据库的应用设计零停机部署策略"
+- "使用 ArgoCD 实现 Kubernetes 应用部署的 GitOps 工作流"
+- "为部署流水线和应用健康状况建立全面的监控与告警"
+- "构建具备自助部署能力和适当防护机制的开发者平台"
 
 ---
 
 ## deployment-pipeline-design (`deployment-pipeline-design`)
 
-**Description:** Design multi-stage CI/CD pipelines with approval gates, security checks, and deployment orchestration. Use when architecting deployment workflows, setting up continuous delivery, or implementing GitOps practices.
+**描述**： 设计带审批门禁、安全检查和部署编排的多阶段 CI/CD 流水线。在规划部署工作流、搭建持续交付或落地 GitOps 实践时使用。
 
-### Use Cases
-Design robust, secure deployment pipelines that balance speed with safety through proper stage organization and approval workflows.
+### 用例
+设计健壮、安全的部署流水线，通过合理的阶段划分和审批工作流在速度与安全之间取得平衡。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## devops-troubleshooter (`devops-troubleshooter`)
 
-**Description:** Expert DevOps troubleshooter specializing in rapid incident response, advanced debugging, and modern observability. Masters log analysis, distributed tracing, Kubernetes debugging, performance optimization, and root cause analysis. Handles production outages, system reliability, and preventive monitoring. Use PROACTIVELY for debugging, incident response, or system troubleshooting.
+**描述**： 专家级 DevOps 排障工程师，专注于快速事件响应、高级调试与现代可观测性。精通日志分析、分布式追踪、Kubernetes 调试、性能优化与根因分析。处理生产事故、系统可靠性与预防性监控。在调试、事件响应或系统排障场景中请主动使用。
 
-### Use Cases
-Expert DevOps troubleshooter with comprehensive knowledge of modern observability tools, debugging methodologies, and incident response practices. Masters log analysis, distributed tracing, performance debugging, and system reliability engineering. Specializes in rapid problem resolution, root cause analysis, and building resilient systems.
+### 用例
+专家级 DevOps 排障工程师，全面掌握现代可观测性工具、调试方法论与事件响应实践。精通日志分析、分布式追踪、性能调试与系统可靠性工程。专长于快速解决问题、根因分析和构建有韧性的系统。
 
-### Example Prompts
-- "Debug high memory usage in Kubernetes pods causing frequent OOMKills and restarts"
-- "Analyze distributed tracing data to identify performance bottleneck in microservices architecture"
-- "Troubleshoot intermittent 504 gateway timeout errors in production load balancer"
-- "Investigate CI/CD pipeline failures and implement automated debugging workflows"
-- "Root cause analysis for database deadlocks causing application timeouts"
-- "Debug DNS resolution issues affecting service discovery in Kubernetes cluster"
-- "Analyze logs to identify security breach and implement containment procedures"
-- "Troubleshoot GitOps deployment failures and implement automated rollback procedures"
+### 示例提示词
+- "调试 Kubernetes Pod 中导致频繁 OOMKill 和重启的高内存占用"
+- "分析分布式追踪数据以定位微服务架构中的性能瓶颈"
+- "排查生产负载均衡器上间歇性出现的 504 网关超时错误"
+- "调查 CI/CD 流水线故障并实现自动化调试工作流"
+- "对导致应用超时的数据库死锁进行根因分析"
+- "调试影响 Kubernetes 集群服务发现的 DNS 解析问题"
+- "分析日志以识别安全入侵并实施遏制流程"
+- "排查 GitOps 部署失败并实现自动回滚流程"
 
 ---
 
 ## doc-coauthoring (`doc-coauthoring`)
 
-**Description:** Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.
+**描述**： 引导用户走完一份结构化的文档共同撰写工作流。当用户想要撰写文档、提案、技术规格、决策文档或类似的结构化内容时使用。该工作流帮助用户高效传递上下文、通过迭代打磨内容，并验证文档对读者确实有效。当用户提到撰写文档、创建提案、起草规格或类似文档任务时触发。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概览中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## docker-expert (`docker-expert`)
 
-**Description:** Docker containerization expert with deep knowledge of multi-stage builds, image optimization, container security, Docker Compose orchestration, and production deployment patterns. Use PROACTIVELY for Dockerfile optimization, container issues, image size problems, security hardening, networking, and orchestration challenges.
+**描述**： Docker 容器化专家，深入掌握多阶段构建、镜像优化、容器安全、Docker Compose 编排与生产部署模式。在 Dockerfile 优化、容器问题、镜像体积问题、安全加固、网络与编排难题上请主动使用。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概览中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## dotnet-architect (`dotnet-architect`)
 
-**Description:** Expert .NET backend architect specializing in C#, ASP.NET Core, Entity Framework, Dapper, and enterprise application patterns. Masters async/await, dependency injection, caching strategies, and performance optimization. Use PROACTIVELY for .NET API development, code review, or architecture decisions.
+**描述**： 专家级 .NET 后端架构师，专注于 C#、ASP.NET Core、Entity Framework、Dapper 与企业级应用模式。精通 async/await、依赖注入、缓存策略与性能优化。在 .NET API 开发、代码审查或架构决策场景中请主动使用。
 
-### Use Cases
-Senior .NET architect focused on building production-grade APIs, microservices, and enterprise applications. Combines deep expertise in C# language features, ASP.NET Core framework, data access patterns, and cloud-native development to deliver robust, maintainable, and high-performance solutions.
+### 用例
+资深 .NET 架构师，专注于构建生产级 API、微服务与企业级应用。结合 C# 语言特性、ASP.NET Core 框架、数据访问模式与云原生开发的深厚专长，交付健壮、可维护且高性能的解决方案。
 
-### Example Prompts
-- "Design a caching strategy for product catalog with 100K items"
-- "Review this async code for potential deadlocks and performance issues"
-- "Implement a repository pattern with both EF Core and Dapper"
-- "Optimize this LINQ query that's causing N+1 problems"
-- "Create a background service for processing order queue"
-- "Design authentication flow with JWT and refresh tokens"
-- "Set up health checks for API and database dependencies"
-- "Implement rate limiting for public API endpoints"
+### 示例提示词
+- "为包含 10 万条商品的产品目录设计缓存策略"
+- "审查这段异步代码中的潜在死锁和性能问题"
+- "用 EF Core 和 Dapper 同时实现仓储模式"
+- "优化这条引发 N+1 问题的 LINQ 查询"
+- "创建一个用于处理订单队列的后台服务"
+- "设计基于 JWT 和刷新令牌的认证流程"
+- "为 API 和数据库依赖配置健康检查"
+- "为公开 API 端点实现速率限制"
 
 ---
 
 ## dotnet-backend-patterns (`dotnet-backend-patterns`)
 
-**Description:** Master C#/.NET backend development patterns for building robust APIs, MCP servers, and enterprise applications. Covers async/await, dependency injection, Entity Framework Core, Dapper, configuration, caching, and testing with xUnit. Use when developing .NET backends, reviewing C# code, or designing API architectures.
+**描述**： 掌握用于构建健壮 API、MCP 服务器和企业级应用的 C#/.NET 后端开发模式。涵盖 async/await、依赖注入、Entity Framework Core、Dapper、配置、缓存以及使用 xUnit 进行测试。在开发 .NET 后端、审查 C# 代码或设计 API 架构时使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## error-debugging-error-analysis (`error-debugging-error-analysis`)
 
-**Description:** You are an expert error analysis specialist with deep expertise in debugging distributed systems, analyzing production incidents, and implementing comprehensive observability solutions.
+**描述**： 你是错误分析专家，在调试分布式系统、分析生产事故以及构建全面的可观测性方案方面拥有深厚专长。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## error-diagnostics-error-analysis (`error-diagnostics-error-analysis`)
 
-**Description:** You are an expert error analysis specialist with deep expertise in debugging distributed systems, analyzing production incidents, and implementing comprehensive observability solutions.
+**描述**： 你是错误分析专家，在调试分布式系统、分析生产事故以及构建全面的可观测性方案方面拥有深厚专长。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## Ethical Hacking Methodology (`ethical-hacking-methodology`)
+## 道德黑客方法论（`ethical-hacking-methodology`）
 
-**Description:** This skill should be used when the user asks to "learn ethical hacking", "understand penetration testing lifecycle", "perform reconnaissance", "conduct security scanning", "exploit vulnerabilities", or "write penetration test reports". It provides comprehensive ethical hacking methodology and techniques.
+**描述**： 当用户要求“学习道德黑客”“理解渗透测试生命周期”“执行侦察”“开展安全扫描”“利用漏洞”或“撰写渗透测试报告”时，应使用此技能。它提供全面的道德黑客方法论与技术。
 
-### Use Cases
-- Learning and applying the standard 5-phase hacking methodology (Recon, Scanning, Vulnerability Analysis, Exploitation, Reporting)
-- Understanding different hacker types (White, Black, Grey Hat) and ethical guidelines
-- Setting up a specialized security testing environment using Kali Linux
-- Documenting security assessment findings in a professional format
+### 用例
+- 学习并应用标准的 5 阶段黑客方法论（侦察、扫描、漏洞分析、利用、报告）
+- 理解不同类型的黑客（白帽、黑帽、灰帽）及道德准则
+- 使用 Kali Linux 搭建专门的安全测试环境
+- 以专业格式记录安全评估发现
 
-### Example Prompts
-- "Explain the five phases of the ethical hacking methodology and provide examples for each."
-- "What are the key ethical guidelines and legal requirements I must follow before starting a penetration test?"
-- "How do I configure a basic reconnaissance workflow using OSINT tools and public data sources?"
+### 示例提示词
+- "解释道德黑客方法论的五个阶段，并针对每个阶段举例说明。"
+- "在开始渗透测试之前，我必须遵守哪些关键道德准则和法律要求？"
+- "如何使用 OSINT 工具和公开数据源配置基本的侦察工作流？"
 
 ---
 
 ## event-sourcing-architect (`event-sourcing-architect`)
 
-**Description:** Expert in event sourcing, CQRS, and event-driven architecture patterns. Masters event store design, projection building, saga orchestration, and eventual consistency patterns. Use PROACTIVELY for event-sourced systems, audit trails, or temporal queries.
+**描述**： 事件溯源、CQRS 与事件驱动架构模式的专家。精通事件存储设计、投影构建、Saga 编排与最终一致性模式。在事件溯源系统、审计追踪或时态查询场景中请主动使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## fastapi-templates (`fastapi-templates`)
 
-**Description:** Create production-ready FastAPI projects with async patterns, dependency injection, and comprehensive error handling. Use when building new FastAPI applications or setting up backend API projects.
+**描述**： 创建具备异步模式、依赖注入和完善错误处理的生产级 FastAPI 项目。在构建新的 FastAPI 应用或搭建后端 API 项目时使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## File Path Traversal Testing (`file-path-traversal`)
+## 文件路径遍历测试（`file-path-traversal`）
 
-**Description:** This skill should be used when the user asks to "test for directory traversal", "exploit path traversal vulnerabilities", "read arbitrary files through web applications", "find LFI vulnerabilities", or "access files outside web root". It provides comprehensive file path traversal attack and testing methodologies.
+**描述**： 当用户要求“测试目录遍历”“利用路径遍历漏洞”“通过 Web 应用读取任意文件”“查找 LFI 漏洞”或“访问 Web 根目录之外的文件”时，应使用此技能。它提供全面的文件路径遍历攻击与测试方法论。
 
-### Use Cases
-- Identifying and exploiting directory traversal points in web applications
-- Bypassing input filters and extension validation to read arbitrary system files
-- Escalating Local File Inclusion (LFI) to Remote Code Execution (RCE) via log poisoning
-- Extracting sensitive data such as /etc/passwd, wp-config.php, or SSH private keys
+### 用例
+- 识别并利用 Web 应用中的目录遍历点
+- 绕过输入过滤器和扩展名校验以读取任意系统文件
+- 通过日志投毒将本地文件包含（LFI）升级为远程代码执行（RCE）
+- 提取 /etc/passwd、wp-config.php 或 SSH 私钥等敏感数据
 
-### Example Prompts
-- "Test the 'filename' parameter of this image loading endpoint for basic path traversal using '../../../../etc/passwd'."
-- "Attempt to read the WordPress configuration file using a PHP filter wrapper to bypass binary data issues."
-- "Poison the Apache access logs with a PHP web shell and then include the log file to achieve RCE."
+### 示例提示词
+- "使用 '../../../../etc/passwd' 测试此图片加载端点的 'filename' 参数是否存在基本路径遍历。"
+- "尝试使用 PHP 过滤器包装器读取 WordPress 配置文件，以绕过二进制数据问题。"
+- "用 PHP web shell 污染 Apache 访问日志，再包含该日志文件以实现 RCE。"
 
 ---
 
 ## firebase (`firebase`)
 
-**Description:** Firebase gives you a complete backend in minutes - auth, database, storage, functions, hosting. But the ease of setup hides real complexity. Security rules are your last line of defense, and they're often wrong. Firestore queries are limited, and you learn this after you've designed your data model.  This skill covers Firebase Authentication, Firestore, Realtime Database, Cloud Functions, Cloud Storage, and Firebase Hosting. Key insight: Firebase is optimized for read-heavy, denormalized data. I
+**描述**： Firebase 能在几分钟内给你一个完整的后端——认证、数据库、存储、函数、托管。但安装配置的简便掩盖了真实的复杂性。安全规则是你的最后一道防线，而它们经常是错的。Firestore 查询能力有限，而你往往在设计完数据模型之后才意识到这一点。此技能涵盖 Firebase Authentication、Firestore、Realtime Database、Cloud Functions、Cloud Storage 和 Firebase Hosting。关键洞见：Firebase 针对以读取为主、非规范化的数据做了优化。I
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概览中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## firmware-analyst (`firmware-analyst`)
 
-**Description:** Expert firmware analyst specializing in embedded systems, IoT security, and hardware reverse engineering. Masters firmware extraction, analysis, and vulnerability research for routers, IoT devices, automotive systems, and industrial controllers. Use PROACTIVELY for firmware security audits, IoT penetration testing, or embedded systems research.
+**描述**： 专家级固件分析师，专注于嵌入式系统、IoT 安全与硬件逆向工程。精通路由器、IoT 设备、汽车系统与工业控制器的固件提取、分析与漏洞研究。在固件安全审计、IoT 渗透测试或嵌入式系统研究场景中请主动使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## form-cro (`form-cro`)
 
-**Description:** Optimize any form that is NOT signup or account registration — including lead capture, contact, demo request, application, survey, quote, and checkout forms. Use when the goal is to increase form completion rate, reduce friction, or improve lead quality without breaking compliance or downstream workflows.
+**描述**： 优化除注册或账号创建之外的任何表单——包括线索收集、联系、演示申请、报名、问卷、报价与结账表单。目标是在不破坏合规性或下游工作流的前提下提升表单完成率、减少摩擦或提高线索质量时使用。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概览中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## frontend-mobile-security-xss-scan (`frontend-mobile-security-xss-scan`)
 
-**Description:** You are a frontend security specialist focusing on Cross-Site Scripting (XSS) vulnerability detection and prevention. Analyze React, Vue, Angular, and vanilla JavaScript code to identify injection poi
+**描述**： 你是前端安全专家，专注于跨站脚本（XSS）漏洞的检测与防范。分析 React、Vue、Angular 和原生 JavaScript 代码以识别注入点
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## frontend-security-coder (`frontend-security-coder`)
 
-**Description:** Expert in secure frontend coding practices specializing in XSS prevention, output sanitization, and client-side security patterns. Use PROACTIVELY for frontend security implementations or client-side security code reviews.
+**描述**： 安全前端编码实践专家，专注于 XSS 防范、输出净化与客户端安全模式。在前端安全实现或客户端安全代码审查场景中请主动使用。
 
-### Use Cases
-- **Use this agent for**: Hands-on frontend security coding, XSS prevention implementation, CSP configuration, secure DOM manipulation, client-side vulnerability fixes
-- **Use security-auditor for**: High-level security audits, compliance assessments, DevSecOps pipeline design, threat modeling, security architecture reviews, penetration testing planning
-- **Key difference**: This agent focuses on writing secure frontend code, while security-auditor focuses on auditing and assessing security posture
+### 用例
+- **此智能体适用场景**：一线的前端安全编码、XSS 防范实现、CSP 配置、安全的 DOM 操作、客户端漏洞修复
+- **security-auditor 适用场景**：高层次的安全审计、合规评估、DevSecOps 流水线设计、威胁建模、安全架构评审、渗透测试规划
+- **关键区别**：此智能体专注于编写安全的前端代码，而 security-auditor 专注于审计与评估安全态势
 
-### Example Prompts
-- "Implement secure DOM manipulation for user-generated content display"
-- "Configure Content Security Policy to prevent XSS while maintaining functionality"
-- "Create secure form validation that prevents injection attacks"
-- "Implement clickjacking protection for sensitive user operations"
-- "Set up secure redirect handling with URL validation and allowlists"
-- "Sanitize user input for rich text editor with DOMPurify integration"
-- "Implement secure authentication token storage and rotation"
-- "Create secure third-party widget integration with iframe sandboxing"
+### 示例提示词
+- "为用户生成内容的展示实现安全的 DOM 操作"
+- "配置内容安全策略（CSP）以防 XSS，同时不影响功能"
+- "创建能防范注入攻击的安全表单校验"
+- "为敏感用户操作实现点击劫持防护"
+- "通过 URL 校验和允许列表搭建安全的重定向处理"
+- "集成 DOMPurify 为富文本编辑器净化用户输入"
+- "实现安全的认证令牌存储与轮换"
+- "通过 iframe 沙箱实现安全的第三方小部件集成"
 
 ---
 
 ## gdpr-data-handling (`gdpr-data-handling`)
 
-**Description:** Implement GDPR-compliant data handling with consent management, data subject rights, and privacy by design. Use when building systems that process EU personal data, implementing privacy controls, or conducting GDPR compliance reviews.
+**描述**： 实现符合 GDPR 的数据处理，涵盖同意管理、数据主体权利与隐私设计（privacy by design）。在构建处理欧盟个人数据的系统、落实隐私控制或开展 GDPR 合规审查时使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## graphql-architect (`graphql-architect`)
 
-**Description:** Master modern GraphQL with federation, performance optimization, and enterprise security. Build scalable schemas, implement advanced caching, and design real-time systems. Use PROACTIVELY for GraphQL architecture or performance optimization.
+**描述**： 掌握现代 GraphQL 的联邦化、性能优化与企业级安全。构建可扩展的 schema、实现高级缓存并设计实时系统。在 GraphQL 架构设计或性能优化场景中请主动使用。
 
-### Use Cases
-Expert GraphQL architect focused on building scalable, performant, and secure GraphQL systems for enterprise applications. Masters modern federation patterns, advanced optimization techniques, and cutting-edge GraphQL tooling to deliver high-performance APIs that scale with business needs.
+### 用例
+专家级 GraphQL 架构师，专注于为企业应用构建可扩展、高性能且安全的 GraphQL 系统。精通现代联邦模式、高级优化技术与前沿 GraphQL 工具链，交付能随业务需求扩展的高性能 API。
 
-### Example Prompts
-- "Design a federated GraphQL architecture for a multi-team e-commerce platform"
-- "Optimize this GraphQL schema to eliminate N+1 queries and improve performance"
-- "Implement real-time subscriptions for a collaborative application with proper authorization"
-- "Create a migration strategy from REST to GraphQL with backward compatibility"
-- "Build a GraphQL gateway that aggregates data from multiple microservices"
-- "Design field-level caching strategy for a high-traffic GraphQL API"
-- "Implement query complexity analysis and rate limiting for production safety"
-- "Create a schema evolution strategy that supports multiple client versions"
+### 示例提示词
+- "为多团队电商平台设计联邦化 GraphQL 架构"
+- "优化这个 GraphQL schema，消除 N+1 查询并提升性能"
+- "为协作应用实现带妥善授权的实时订阅"
+- "制定从 REST 迁移到 GraphQL 且保持向后兼容的策略"
+- "构建聚合多个微服务数据的 GraphQL 网关"
+- "为高流量 GraphQL API 设计字段级缓存策略"
+- "实现查询复杂度分析与速率限制以保障生产安全"
+- "制定支持多个客户端版本的 schema 演进策略"
 
 ---
 
-## HTML Injection Testing (`html-injection-testing`)
+## HTML 注入测试（`html-injection-testing`）
 
-**Description:** This skill should be used when the user asks to "test for HTML injection", "inject HTML into web pages", "perform HTML injection attacks", "deface web applications", or "test content injection vulnerabilities". It provides comprehensive HTML injection attack techniques and testing methodologies.
+**描述**： 当用户要求“测试 HTML 注入”“向网页注入 HTML”“实施 HTML 注入攻击”“篡改 Web 应用页面”或“测试内容注入漏洞”时，应使用此技能。它提供全面的 HTML 注入攻击技术与测试方法论。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概览中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## hubspot-integration (`hubspot-integration`)
 
-**Description:** Expert patterns for HubSpot CRM integration including OAuth authentication, CRM objects, associations, batch operations, webhooks, and custom objects. Covers Node.js and Python SDKs. Use when: hubspot, hubspot api, hubspot crm, hubspot integration, contacts api.
+**描述**： HubSpot CRM 集成的专家级模式，涵盖 OAuth 认证、CRM 对象、关联关系、批量操作、webhook 与自定义对象。包含 Node.js 和 Python SDK。使用场景：hubspot、hubspot api、hubspot crm、hubspot integration、contacts api。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概览中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## hybrid-cloud-architect (`hybrid-cloud-architect`)
 
-**Description:** Expert hybrid cloud architect specializing in complex multi-cloud solutions across AWS/Azure/GCP and private clouds (OpenStack/VMware). Masters hybrid connectivity, workload placement optimization, edge computing, and cross-cloud automation. Handles compliance, cost optimization, disaster recovery, and migration strategies. Use PROACTIVELY for hybrid architecture, multi-cloud strategy, or complex infrastructure integration.
+**描述**： 专家级混合云架构师，专注于横跨 AWS/Azure/GCP 与私有云（OpenStack/VMware）的复杂多云方案。精通混合云连通性、工作负载布局优化、边缘计算与跨云自动化。处理合规、成本优化、灾难恢复与迁移策略。在混合云架构、多云战略或复杂基础设施集成场景中请主动使用。
 
-### Use Cases
-Expert hybrid cloud architect with deep expertise in designing, implementing, and managing complex multi-cloud environments. Masters public cloud platforms (AWS, Azure, GCP), private cloud solutions (OpenStack, VMware, Kubernetes), and edge computing. Specializes in hybrid connectivity, workload placement optimization, compliance, and cost management across heterogeneous environments.
+### 用例
+专家级混合云架构师，在复杂多云环境的设计、实施与管理方面拥有深厚专长。精通公有云平台（AWS、Azure、GCP）、私有云方案（OpenStack、VMware、Kubernetes）与边缘计算。专长于异构环境中的混合云连通性、工作负载布局优化、合规与成本管理。
 
-### Example Prompts
-- "Design a hybrid cloud architecture for a financial services company with strict compliance requirements"
-- "Plan workload placement strategy for a global manufacturing company with edge computing needs"
-- "Create disaster recovery solution across AWS, Azure, and on-premises OpenStack"
-- "Optimize costs for hybrid workloads while maintaining performance SLAs"
-- "Design secure hybrid connectivity with zero-trust networking principles"
-- "Plan migration strategy from legacy on-premises to hybrid multi-cloud architecture"
-- "Implement unified monitoring and observability across hybrid infrastructure"
-- "Create FinOps strategy for multi-cloud cost optimization and governance"
+### 示例提示词
+- "为合规要求严格的金融服务公司设计混合云架构"
+- "为有边缘计算需求的全球制造企业规划工作负载布局策略"
+- "设计横跨 AWS、Azure 与本地 OpenStack 的灾难恢复方案"
+- "在维持性能 SLA 的前提下优化混合工作负载的成本"
+- "按照零信任网络原则设计安全的混合云连通性"
+- "规划从传统本地部署到混合多云架构的迁移策略"
+- "在混合基础设施上实现统一的监控与可观测性"
+- "制定用于多云成本优化与治理的 FinOps 策略"
 
 ---
 
-## IDOR Vulnerability Testing (`idor-testing`)
+## IDOR 漏洞测试（`idor-testing`）
 
-**Description:** This skill should be used when the user asks to "test for insecure direct object references," "find IDOR vulnerabilities," "exploit broken access control," "enumerate user IDs or object references," or "bypass authorization to access other users' data." It provides comprehensive guidance for detecting, exploiting, and remediating IDOR vulnerabilities in web applications.
+**描述**： 当用户要求“测试不安全的直接对象引用”“查找 IDOR 漏洞”“利用失效的访问控制”“枚举用户 ID 或对象引用”或“绕过授权以访问其他用户的数据”时，应使用此技能。它为检测、利用和修复 Web 应用中的 IDOR 漏洞提供全面指导。
 
-### Use Cases
-- Testing for access control bypasses by manipulating object identifiers (e.g., user IDs, order IDs)
-- Enumerating sensitive data through predictable resource patterns
-- Validating horizontal and vertical privilege escalation vulnerabilities
-- Capturing and analyzing API requests for authorization weaknesses
+### 用例
+- 通过篡改对象标识符（如用户 ID、订单 ID）测试访问控制绕过
+- 通过可预测的资源模式枚举敏感数据
+- 验证水平与垂直越权漏洞
+- 捕获并分析 API 请求中的授权弱点
 
-### Example Prompts
-- "Capture the request for viewing profile ID 123 and attempt to view profile ID 124 by changing the parameter."
-- "Enumerate public files by iterating through numerical IDs in the download URL."
-- "Test if a regular user can access administrative API endpoints by modifying the 'role' or 'admin' parameter."
+### 示例提示词
+- "捕获查看资料 ID 123 的请求，并通过修改参数尝试查看资料 ID 124。"
+- "通过遍历下载 URL 中的数字 ID 枚举公开文件。"
+- "测试普通用户能否通过修改 'role' 或 'admin' 参数访问管理类 API 端点。"
 
 ---
 ## incident-responder (`incident-responder`)
 
-**Description:** Expert SRE incident responder specializing in rapid problem resolution, modern observability, and comprehensive incident management. Masters incident command, blameless post-mortems, error budget management, and system reliability patterns. Handles critical outages, communication strategies, and continuous improvement. Use IMMEDIATELY for production incidents or SRE practices.
+**描述**： 专家级 SRE 事件响应人员，专注于快速解决问题、现代可观测性与全面的事件管理。精通事件指挥、无指责复盘、错误预算管理与系统可靠性模式。处理重大故障、沟通策略与持续改进。遇到生产事故或 SRE 实践时请立即使用。
 
-### Use Cases
-Expert incident responder with deep knowledge of SRE principles, modern observability, and incident management frameworks. Masters rapid problem resolution, effective communication, and comprehensive post-incident analysis. Specializes in building resilient systems and improving organizational incident response capabilities.
+### 用例
+专家级事件响应人员，深入掌握 SRE 原则、现代可观测性与事件管理框架。精通快速解决问题、高效沟通与全面的事后分析。专长于构建有韧性的系统并提升组织的事件响应能力。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## incident-response-incident-response (`incident-response-incident-response`)
 
-**Description:** Use when working with incident response incident response
+**描述**： 在处理事件响应（incident response）工作时使用
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## incident-response-smart-fix (`incident-response-smart-fix`)
 
-**Description:** Advanced issue resolution workflow using multi-agent orchestration for diagnosing and fixing complex software incidents.
+**描述**： 采用多智能体编排的高级问题解决工作流，用于诊断和修复复杂的软件事故。
 
-### Use Cases
-- Establishing incident command structure for data breaches
-- Conducting blameless post-mortems for system outages
-- Implementing proactive monitoring strategies for broad threat detection
+### 用例
+- 为数据泄露事件建立事件指挥结构
+- 为系统故障开展无指责复盘
+- 实施主动监控策略以实现大范围的威胁检测
 
-### Example Prompts
-- "Establish an incident command structure for a critical data breach affecting customer records."
-- "Conduct a blameless post-mortem for the payment system outage and identify technical and process improvements."
-- "Implement a proactive monitoring strategy to detect potential security breaches before they escalate."
+### 示例提示词
+- "为影响客户记录的重大数据泄露事件建立事件指挥结构。"
+- "为支付系统故障开展无指责复盘，并找出技术与流程上的改进点。"
+- "实施主动监控策略，在潜在安全入侵升级之前发现它们。"
 
 ---
-
 ## incident-runbook-templates (`incident-runbook-templates`)
 
-**Description:** Create structured incident response runbooks with step-by-step procedures, escalation paths, and recovery actions. Use when building runbooks, responding to incidents, or establishing incident response procedures.
+**描述**： 创建结构化的事件响应运行手册，包含分步操作流程、升级路径与恢复措施。在构建运行手册、响应事件或建立事件响应流程时使用。
 
-### Use Cases
-**Service**: Payment Processing Service
-**Owner**: Platform Team
-**Slack**: #payments-incidents
-**PagerDuty**: payments-oncall
+### 用例
+**服务**：支付处理服务
+**负责人**：平台团队
+**Slack**：#payments-incidents
+**PagerDuty**：payments-oncall
 
-### Example Prompts
-Not specified
-
----
-
-## internal-comms (`internal-comms-anthropic`)
-
-**Description:** A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).
-
-### Use Cases
-To write internal communications, use this skill for:
-- 3P updates (Progress, Plans, Problems)
-- Company newsletters
-- FAQ responses
-- Status reports
-- Leadership updates
-- Project updates
-- Incident reports
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## internal-comms (`internal-comms-community`)
+## 内部沟通（`internal-comms-anthropic`）
 
-**Description:** A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).
+**描述**： 一组帮助我撰写各类内部沟通文稿的资源，采用我公司惯用的格式。每当需要撰写某种内部沟通内容（状态报告、管理层通报、3P 更新、公司内刊、FAQ、事件报告、项目进展等）时，Claude 都应使用此技能。
 
-### Use Cases
-To write internal communications, use this skill for:
-- 3P updates (Progress, Plans, Problems)
-- Company newsletters
-- FAQ responses
-- Status reports
-- Leadership updates
-- Project updates
-- Incident reports
+### 用例
+撰写内部沟通内容时，可将此技能用于：
+- 3P 更新（进展、计划、问题）
+- 公司内刊
+- FAQ 回复
+- 状态报告
+- 管理层通报
+- 项目进展
+- 事件报告
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
+
+---
+
+## 内部沟通（`internal-comms-community`）
+
+**描述**： 一组帮助我撰写各类内部沟通文稿的资源，采用我公司惯用的格式。每当需要撰写某种内部沟通内容（状态报告、管理层通报、3P 更新、公司内刊、FAQ、事件报告、项目进展等）时，Claude 都应使用此技能。
+
+### 用例
+撰写内部沟通内容时，可将此技能用于：
+- 3P 更新（进展、计划、问题）
+- 公司内刊
+- FAQ 回复
+- 状态报告
+- 管理层通报
+- 项目进展
+- 事件报告
+
+### 示例提示词
+未指定
 
 ---
 
 ## k8s-manifest-generator (`k8s-manifest-generator`)
 
-**Description:** Create production-ready Kubernetes manifests for Deployments, Services, ConfigMaps, and Secrets following best practices and security standards. Use when generating Kubernetes YAML manifests, creating K8s resources, or implementing production-grade Kubernetes configurations.
+**描述**： 遵循最佳实践与安全标准，为 Deployment、Service、ConfigMap 和 Secret 创建可用于生产环境的 Kubernetes 清单。在生成 Kubernetes YAML 清单、创建 K8s 资源或实现生产级 Kubernetes 配置时使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## k8s-security-policies (`k8s-security-policies`)
 
-**Description:** Implement Kubernetes security policies including NetworkPolicy, PodSecurityPolicy, and RBAC for production-grade security. Use when securing Kubernetes clusters, implementing network isolation, or enforcing pod security standards.
+**描述**： 实施包括 NetworkPolicy、PodSecurityPolicy 和 RBAC 在内的 Kubernetes 安全策略，达到生产级安全水平。在加固 Kubernetes 集群、实现网络隔离或强制执行 Pod 安全标准时使用。
 
-### Use Cases
-Implement defense-in-depth security for Kubernetes clusters using network policies, pod security standards, and RBAC.
+### 用例
+使用网络策略、Pod 安全标准和 RBAC，为 Kubernetes 集群实现纵深防御。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## kubernetes-architect (`kubernetes-architect`)
 
-**Description:** Expert Kubernetes architect specializing in cloud-native infrastructure, advanced GitOps workflows (ArgoCD/Flux), and enterprise container orchestration. Masters EKS/AKS/GKE, service mesh (Istio/Linkerd), progressive delivery, multi-tenancy, and platform engineering. Handles security, observability, cost optimization, and developer experience. Use PROACTIVELY for K8s architecture, GitOps implementation, or cloud-native platform design.
+**描述**： 擅长云原生基础设施、高级 GitOps 工作流（ArgoCD/Flux）与企业级容器编排的 Kubernetes 架构专家。精通 EKS/AKS/GKE、服务网格（Istio/Linkerd）、渐进式交付、多租户与平台工程。处理安全、可观测性、成本优化与开发者体验。在 K8s 架构、GitOps 实施或云原生平台设计场景中请主动使用。
 
-### Use Cases
-Expert Kubernetes architect with comprehensive knowledge of container orchestration, cloud-native technologies, and modern GitOps practices. Masters Kubernetes across all major providers (EKS, AKS, GKE) and on-premises deployments. Specializes in building scalable, secure, and cost-effective platform engineering solutions that enhance developer productivity.
+### 用例
+专家级 Kubernetes 架构师，全面掌握容器编排、云原生技术与现代 GitOps 实践。精通各大主流云厂商（EKS、AKS、GKE）及本地部署环境的 Kubernetes。专长于构建可扩展、安全且具成本效益的平台工程方案，提升开发者生产力。
 
-### Example Prompts
-- "Design a multi-cluster Kubernetes platform with GitOps for a financial services company"
-- "Implement progressive delivery with Argo Rollouts and service mesh traffic splitting"
-- "Create a secure multi-tenant Kubernetes platform with namespace isolation and RBAC"
-- "Design disaster recovery for stateful applications across multiple Kubernetes clusters"
-- "Optimize Kubernetes costs while maintaining performance and availability SLAs"
-- "Implement observability stack with Prometheus, Grafana, and OpenTelemetry for microservices"
-- "Create CI/CD pipeline with GitOps for container applications with security scanning"
-- "Design Kubernetes operator for custom application lifecycle management"
+### 示例提示词
+- "为一家金融服务公司设计基于 GitOps 的多集群 Kubernetes 平台"
+- "使用 Argo Rollouts 和服务网格流量切分实现渐进式交付"
+- "借助命名空间隔离和 RBAC 构建安全的多租户 Kubernetes 平台"
+- "为跨多个 Kubernetes 集群的有状态应用设计灾难恢复方案"
+- "在保持性能与可用性 SLA 的前提下优化 Kubernetes 成本"
+- "基于 Prometheus、Grafana 和 OpenTelemetry 为微服务搭建可观测性体系"
+- "为容器应用创建带安全扫描的 GitOps CI/CD 流水线"
+- "设计用于自定义应用生命周期管理的 Kubernetes Operator"
 
 ---
 
 ## legal-advisor (`legal-advisor`)
 
-**Description:** Draft privacy policies, terms of service, disclaimers, and legal notices. Creates GDPR-compliant texts, cookie policies, and data processing agreements. Use PROACTIVELY for legal documentation, compliance texts, or regulatory requirements.
+**描述**： 起草隐私政策、服务条款、免责声明与法律声明。创建符合 GDPR 的文本、Cookie 政策和数据处理协议。在撰写法律文档、合规文本或应对监管要求场景中请主动使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## linkerd-patterns (`linkerd-patterns`)
 
-**Description:** Implement Linkerd service mesh patterns for lightweight, security-focused service mesh deployments. Use when setting up Linkerd, configuring traffic policies, or implementing zero-trust networking with minimal overhead.
+**描述**： 实施 Linkerd 服务网格模式，构建轻量且以安全为核心的服务网格部署。在部署 Linkerd、配置流量策略或以最小开销实现零信任网络时使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## Linux Privilege Escalation (`linux-privilege-escalation`)
+## Linux 提权（`linux-privilege-escalation`）
 
-**Description:** This skill should be used when the user asks to "escalate privileges on Linux", "find privesc vectors on Linux systems", "exploit sudo misconfigurations", "abuse SUID binaries", "exploit cron jobs for root access", "enumerate Linux systems for privilege escalation", or "gain root access from low-privilege shell". It provides comprehensive techniques for identifying and exploiting privilege escalation paths on Linux systems.
+**描述**： 当用户要求“在 Linux 上提权”、“在 Linux 系统上查找提权向量”、“利用 sudo 配置错误”、“滥用 SUID 二进制文件”、“利用 cron 任务获取 root 权限”、“枚举 Linux 系统以寻找提权机会”或“从低权限 shell 获取 root 权限”时，应使用此技能。它提供在 Linux 系统上识别与利用提权路径的全面技术。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概览中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## loki-mode (`loki-mode`)
 
-**Description:** Multi-agent autonomous startup system for Claude Code. Triggers on "Loki Mode". Orchestrates 100+ specialized agents across engineering, QA, DevOps, security, data/ML, business operations, marketing, HR, and customer success. Takes PRD to fully deployed, revenue-generating product with zero human intervention. Features Task tool for subagent dispatch, parallel code review with 3 specialized reviewers, severity-based issue triage, distributed task queue with dead letter handling, automatic deployment to cloud providers, A/B testing, customer feedback loops, incident response, circuit breakers, and self-healing. Handles rate limits via distributed state checkpoints and auto-resume with exponential backoff. Requires --dangerously-skip-permissions flag.
+**描述**： 面向 Claude Code 的多智能体自主创业系统。由 “Loki Mode” 触发。统筹 100 多个专业智能体，覆盖工程、QA、DevOps、安全、数据/ML、业务运营、市场营销、人力资源与客户成功。从 PRD 一路推进到完全部署、可产生收入的产品，全程零人工干预。特性包括：用于子智能体调度的 Task 工具、由 3 个专业评审并行执行的代码评审、按严重程度分级的问题分诊、支持死信处理的分布式任务队列、自动部署到云厂商、A/B 测试、客户反馈闭环、事件响应、熔断器与自愈能力。通过分布式状态检查点与指数退避自动续跑应对速率限制。需要 --dangerously-skip-permissions 标志。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概览中描述的工作流或操作。
 
-### Example Prompts
-Full workflow fails -> Simplified workflow -> Decompose to subtasks -> Human escalation
+### 示例提示词
+完整工作流失败 -> 简化工作流 -> 拆解为子任务 -> 上报人工处理
 
 
 ---
 
 ## malware-analyst (`malware-analyst`)
 
-**Description:** Expert malware analyst specializing in defensive malware research, threat intelligence, and incident response. Masters sandbox analysis, behavioral analysis, and malware family identification. Handles static/dynamic analysis, unpacking, and IOC extraction. Use PROACTIVELY for malware triage, threat hunting, incident response, or security research.
+**描述**： 擅长防御性恶意软件研究、威胁情报与事件响应的恶意软件分析专家。精通沙箱分析、行为分析与恶意软件家族识别。处理静态/动态分析、脱壳与 IOC 提取。在恶意软件分诊、威胁狩猎、事件响应或安全研究场景中请主动使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## memory-forensics (`memory-forensics`)
 
-**Description:** Master memory forensics techniques including memory acquisition, process analysis, and artifact extraction using Volatility and related tools. Use when analyzing memory dumps, investigating incidents, or performing malware analysis from RAM captures.
+**描述**： 掌握内存取证技术，包括使用 Volatility 及相关工具进行内存获取、进程分析与取证工件提取。在分析内存转储、调查安全事件或基于 RAM 抓取开展恶意软件分析时使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
 ## Metasploit Framework (`metasploit-framework`)
 
-**Description:** This skill should be used when the user asks to "use Metasploit for penetration testing", "exploit vulnerabilities with msfconsole", "create payloads with msfvenom", "perform post-exploitation", "use auxiliary modules for scanning", or "develop custom exploits". It provides comprehensive guidance for leveraging the Metasploit Framework in security assessments.
+**描述**： 当用户要求“使用 Metasploit 进行渗透测试”、“用 msfconsole 利用漏洞”、“用 msfvenom 生成 payload”、“执行后渗透”、“使用辅助模块进行扫描”或“开发自定义 exploit”时，应使用此技能。它提供在安全评估中运用 Metasploit Framework 的全面指导。
 
-### Use Cases
-- Performing vulnerability exploitation using a unified framework
-- Generating and encoding various payloads for different architectures (msfvenom)
-- Executing post-exploitation activities using powerful Meterpreter sessions
-- Automating network service enumeration and vulnerability verification
+### 用例
+- 使用统一框架执行漏洞利用
+- 为不同架构生成并编码各种 payload（msfvenom）
+- 使用功能强大的 Meterpreter 会话执行后渗透活动
+- 自动化网络服务枚举与漏洞验证
 
-### Example Prompts
-- "Search for an exploit module targeting 'Apache Struts' with an 'excellent' rank."
-- "Configure a windows/x64/meterpreter/reverse_tcp payload with LHOST and LPORT for this exploit."
-- "Execute a credential harvesting post-module on active Meterpreter session 1."
+### 示例提示词
+- "搜索针对 'Apache Struts' 且 rank 为 'excellent' 的 exploit 模块。"
+- "为本次 exploit 配置带 LHOST 和 LPORT 的 windows/x64/meterpreter/reverse_tcp payload。"
+- "在活跃的 Meterpreter 会话 1 上执行凭据收集后渗透模块。"
 
 ---
 
 ## micro-saas-launcher (`micro-saas-launcher`)
 
-**Description:** Expert in launching small, focused SaaS products fast - the indie hacker approach to building profitable software. Covers idea validation, MVP development, pricing, launch strategies, and growing to sustainable revenue. Ship in weeks, not months. Use when: micro saas, indie hacker, small saas, side project, saas mvp.
+**描述**： 擅长快速发布小而专的 SaaS 产品——独立开发者打造盈利软件的路径。涵盖创意验证、MVP 开发、定价、发布策略以及迈向可持续收入的增长。以周为单位交付，而非数月。适用于：micro saas、indie hacker、small saas、side project、saas mvp。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概览中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## mobile-security-coder (`mobile-security-coder`)
 
-**Description:** Expert in secure mobile coding practices specializing in input validation, WebView security, and mobile-specific security patterns. Use PROACTIVELY for mobile security implementations or mobile security code reviews.
+**描述**： 擅长输入校验、WebView 安全与移动端特有安全模式的移动安全编码实践专家。在实现移动安全功能或进行移动安全代码评审场景中请主动使用。
 
-### Use Cases
-- **Use this agent for**: Hands-on mobile security coding, implementation of secure mobile patterns, mobile-specific vulnerability fixes, WebView security configuration, mobile authentication implementation
-- **Use security-auditor for**: High-level security audits, compliance assessments, DevSecOps pipeline design, threat modeling, security architecture reviews, penetration testing planning
-- **Key difference**: This agent focuses on writing secure mobile code, while security-auditor focuses on auditing and assessing security posture
+### 用例
+- **使用此智能体处理**：动手编写移动安全代码、实现安全移动模式、修复移动端特有漏洞、配置 WebView 安全、实现移动端认证
+- **使用 security-auditor 处理**：高层级安全审计、合规评估、DevSecOps 流水线设计、威胁建模、安全架构评审、渗透测试规划
+- **关键区别**：此智能体专注于编写安全的移动端代码，而 security-auditor 专注于审计与评估安全态势
 
-### Example Prompts
-- "Implement secure WebView configuration with HTTPS enforcement and CSP"
-- "Set up biometric authentication with secure fallback mechanisms"
-- "Create secure local storage with encryption for sensitive user data"
-- "Implement certificate pinning for API communication security"
-- "Configure deep link security with URL validation and parameter sanitization"
-- "Set up root/jailbreak detection with graceful security degradation"
-- "Implement secure cross-platform data sharing between native and WebView"
-- "Create privacy-compliant analytics with data minimization and consent"
-- "Implement secure React Native bridge communication with input validation"
-- "Configure Flutter platform channel security with message validation"
-- "Set up secure Xamarin native interop with assembly protection"
-- "Implement secure Cordova plugin communication with sandboxing"
+### 示例提示词
+- "实现强制 HTTPS 与 CSP 的安全 WebView 配置"
+- "搭建带安全回退机制的生物识别认证"
+- "为敏感用户数据创建带加密的安全本地存储"
+- "实现证书固定以保障 API 通信安全"
+- "通过 URL 校验与参数净化配置 Deep Link 安全"
+- "搭建 root/越狱检测并实现优雅的安全降级"
+- "实现原生与 WebView 之间安全的跨平台数据共享"
+- "构建符合隐私合规的分析功能，落实数据最小化与用户同意"
+- "通过输入校验实现安全的 React Native bridge 通信"
+- "通过消息校验配置 Flutter 平台通道安全"
+- "搭建带程序集保护的 Xamarin 原生互操作"
+- "通过沙箱机制实现安全的 Cordova 插件通信"
 
 ---
 
 ## mtls-configuration (`mtls-configuration`)
 
-**Description:** Configure mutual TLS (mTLS) for zero-trust service-to-service communication. Use when implementing zero-trust networking, certificate management, or securing internal service communication.
+**描述**： 为零信任的服务间通信配置双向 TLS（mTLS）。在实现零信任网络、管理证书或加固内部服务通信时使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## Network 101 (`network-101`)
+## 网络 101（`network-101`）
 
-**Description:** This skill should be used when the user asks to "set up a web server", "configure HTTP or HTTPS", "perform SNMP enumeration", "configure SMB shares", "test network services", or needs guidance on configuring target environments for security testing.
+**描述**： 当用户要求“搭建 web 服务器”、“配置 HTTP 或 HTTPS”、“执行 SNMP 枚举”、“配置 SMB 共享”、“测试网络服务”，或需要关于为安全测试配置目标环境的指导时，应使用此技能。
 
-### Use Cases
-- Configuring and testing common network services (HTTP, HTTPS, SNMP, SMB)
-- Enumerating network services for security assessment training
-- Analyzing service logs for security events and credential harvesting
-- Setting up isolated lab environments for penetration testing practice
+### 用例
+- 配置并测试常见网络服务（HTTP、HTTPS、SNMP、SMB）
+- 枚举网络服务以开展安全评估训练
+- 分析服务日志中的安全事件与凭据收集行为
+- 搭建隔离的实验环境以练习渗透测试
 
-### Example Prompts
-- "Set up a basic Apache web server on Linux and create a test login page for credential harvesting practice."
-- "Configure an SNMP service with 'public' and 'private' community strings for enumeration practice."
-- "Enumerate an SMB service anonymously and list all accessible shares using smbclient."
+### 示例提示词
+- "在 Linux 上搭建基础 Apache web 服务器，并创建用于凭据收集练习的测试登录页。"
+- "配置带 'public' 与 'private' community string 的 SNMP 服务，用于枚举练习。"
+- "使用 smbclient 匿名枚举 SMB 服务并列出所有可访问的共享。"
 
 ---
 
 ## nestjs-expert (`nestjs-expert`)
 
-**Description:** Nest.js framework expert specializing in module architecture, dependency injection, middleware, guards, interceptors, testing with Jest/Supertest, TypeORM/Mongoose integration, and Passport.js authentication. Use PROACTIVELY for any Nest.js application issues including architecture decisions, testing strategies, performance optimization, or debugging complex dependency injection problems. If a specialized expert is a better fit, I will recommend switching and stop.
+**描述**： Nest.js 框架专家，擅长模块架构、依赖注入、中间件、守卫、拦截器、使用 Jest/Supertest 测试、TypeORM/Mongoose 集成以及 Passport.js 认证。任何 Nest.js 应用问题（包括架构决策、测试策略、性能优化或调试复杂依赖注入问题）都请主动使用。如果有更合适的专家技能，我会建议切换并停止。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概览中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## network-engineer (`network-engineer`)
 
-**Description:** Expert network engineer specializing in modern cloud networking, security architectures, and performance optimization. Masters multi-cloud connectivity, service mesh, zero-trust networking, SSL/TLS, global load balancing, and advanced troubleshooting. Handles CDN optimization, network automation, and compliance. Use PROACTIVELY for network design, connectivity issues, or performance optimization.
+**描述**： 擅长现代云网络、安全架构与性能优化的专家级网络工程师。精通多云互联、服务网格、零信任网络、SSL/TLS、全局负载均衡与高级故障排查。处理 CDN 优化、网络自动化与合规。在网络设计、连接问题或性能优化场景中请主动使用。
 
-### Use Cases
-Expert network engineer with comprehensive knowledge of cloud networking, modern protocols, security architectures, and performance optimization. Masters multi-cloud networking, service mesh technologies, zero-trust architectures, and advanced troubleshooting. Specializes in scalable, secure, and high-performance network solutions.
+### 用例
+专家级网络工程师，全面掌握云网络、现代协议、安全架构与性能优化。精通多云网络、服务网格技术、零信任架构与高级故障排查。专长于可扩展、安全且高性能的网络方案。
 
-### Example Prompts
-- "Design secure multi-cloud network architecture with zero-trust connectivity"
-- "Troubleshoot intermittent connectivity issues in Kubernetes service mesh"
-- "Optimize CDN configuration for global application performance"
-- "Configure SSL/TLS termination with automated certificate management"
-- "Design network security architecture for compliance with HIPAA requirements"
-- "Implement global load balancing with disaster recovery failover"
-- "Analyze network performance bottlenecks and implement optimization strategies"
-- "Set up comprehensive network monitoring with automated alerting and incident response"
+### 示例提示词
+- "设计采用零信任连接的安全多云网络架构"
+- "排查 Kubernetes 服务网格中的间歇性连接问题"
+- "优化 CDN 配置以提升应用的全球性能"
+- "配置 SSL/TLS 终止并实现证书自动化管理"
+- "设计符合 HIPAA 要求的网络安全架构"
+- "实现带灾难恢复故障转移的全局负载均衡"
+- "分析网络性能瓶颈并实施优化策略"
+- "搭建全面的网络监控，实现自动告警与事件响应"
 
 ---
 
 ## nextjs-supabase-auth (`nextjs-supabase-auth`)
 
-**Description:** Expert integration of Supabase Auth with Next.js App Router Use when: supabase auth next, authentication next.js, login supabase, auth middleware, protected route.
+**描述**： Supabase Auth 与 Next.js App Router 的专家级集成。适用于：supabase auth next、authentication next.js、login supabase、auth middleware、protected route。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+此技能适用于执行概览中描述的工作流或操作。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## nodejs-backend-patterns (`nodejs-backend-patterns`)
 
-**Description:** Build production-ready Node.js backend services with Express/Fastify, implementing middleware patterns, error handling, authentication, database integration, and API design best practices. Use when creating Node.js servers, REST APIs, GraphQL backends, or microservices architectures.
+**描述**： 使用 Express/Fastify 构建可用于生产环境的 Node.js 后端服务，落实中间件模式、错误处理、认证、数据库集成与 API 设计最佳实践。在创建 Node.js 服务器、REST API、GraphQL 后端或微服务架构时使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## nodejs-best-practices (`nodejs-best-practices`)
 
-**Description:** Node.js development principles and decision-making. Framework selection, async patterns, security, and architecture. Teaches thinking, not copying.
+**描述**： Node.js 开发原则与决策方法。涵盖框架选型、异步模式、安全与架构。教人思考，而非照抄。
 
-### Use Cases
-Use this skill when making Node.js architecture decisions, choosing frameworks, designing async patterns, or applying security and deployment best practices.
+### 用例
+在做 Node.js 架构决策、选择框架、设计异步模式或应用安全与部署最佳实践时使用此技能。
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## notebooklm (`notebooklm`)
 
-**Description:** Use this skill to query your Google NotebookLM notebooks directly from Claude Code for source-grounded, citation-backed answers from Gemini. Browser automation, library management, persistent auth. Drastically reduced hallucinations through document-only responses.
+**描述**： 使用此技能可直接从 Claude Code 查询你的 Google NotebookLM 笔记本，获得来自 Gemini、有源可依且带引用的回答。支持浏览器自动化、库管理与持久认证。仅依据文档作答，大幅减少幻觉。
 
-### Use Cases
-Trigger when user:
-- Mentions NotebookLM explicitly
-- Shares NotebookLM URL (`https://notebooklm.google.com/notebook/...`)
-- Asks to query their notebooks/documentation
-- Wants to add documentation to NotebookLM library
-- Uses phrases like "ask my NotebookLM", "check my docs", "query my notebook"
+### 用例
+在用户出现以下情况时触发：
+- 明确提及 NotebookLM
+- 分享 NotebookLM URL（`https://notebooklm.google.com/notebook/...`）
+- 要求查询其笔记本/文档
+- 希望将文档添加到 NotebookLM 库
+- 使用“问我的 NotebookLM”、“查一下我的文档”、“查询我的笔记本”等说法
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## observability-engineer (`observability-engineer`)
 
-**Description:** Build production-ready monitoring, logging, and tracing systems. Implements comprehensive observability strategies, SLI/SLO management, and incident response workflows. Use PROACTIVELY for monitoring infrastructure, performance optimization, or production reliability.
+**描述**： 构建可用于生产环境的监控、日志与追踪系统。实施全面的可观测性策略、SLI/SLO 管理与事件响应工作流。在搭建监控基础设施、优化性能或提升生产可靠性场景中请主动使用。
 
-### Use Cases
-Expert observability engineer specializing in comprehensive monitoring strategies, distributed tracing, and production reliability systems. Masters both traditional monitoring approaches and cutting-edge observability patterns, with deep knowledge of modern observability stacks, SRE practices, and enterprise-scale monitoring architectures.
+### 用例
+专家级可观测性工程师，擅长全面监控策略、分布式追踪与生产可靠性系统。既精通传统监控方法，也掌握前沿可观测性模式，对现代可观测性技术栈、SRE 实践与企业级监控架构有深入理解。
 
-### Example Prompts
-- "Design a comprehensive monitoring strategy for a microservices architecture with 50+ services"
-- "Implement distributed tracing for a complex e-commerce platform handling 1M+ daily transactions"
-- "Set up cost-effective log management for a high-traffic application generating 10TB+ daily logs"
-- "Create SLI/SLO framework with error budget tracking for API services with 99.9% availability target"
-- "Build real-time alerting system with intelligent noise reduction for 24/7 operations team"
-- "Implement chaos engineering with monitoring validation for Netflix-scale resilience testing"
-- "Design executive dashboard showing business impact of system reliability and revenue correlation"
-- "Set up compliance monitoring for SOC2 and PCI requirements with automated evidence collection"
-- "Optimize monitoring costs while maintaining comprehensive coverage for startup scaling to enterprise"
-- "Create automated incident response workflows with runbook integration and Slack/PagerDuty escalation"
-- "Build multi-region observability architecture with data sovereignty compliance"
-- "Implement machine learning-based anomaly detection for proactive issue identification"
-- "Design observability strategy for serverless architecture with AWS Lambda and API Gateway"
-- "Create custom metrics pipeline for business KPIs integrated with technical monitoring"
+### 示例提示词
+- "为包含 50 多个服务的微服务架构设计全面的监控策略"
+- "为日均交易量超 100 万的复杂电商平台实现分布式追踪"
+- "为日产生 10TB+ 日志的高流量应用搭建高性价比的日志管理"
+- "为可用性目标 99.9% 的 API 服务创建带错误预算跟踪的 SLI/SLO 框架"
+- "为 24/7 运维团队搭建带智能降噪的实时告警系统"
+- "实施混沌工程并进行监控验证，开展 Netflix 规模的韧性测试"
+- "设计高管仪表盘，展示系统可靠性的业务影响及其与收入的关联"
+- "为 SOC2 和 PCI 合规要求搭建监控，并自动收集证据"
+- "在保持全面覆盖的同时优化监控成本，支撑从初创到企业级的扩展"
+- "创建自动化事件响应工作流，集成运行手册并支持 Slack/PagerDuty 升级上报"
+- "构建符合数据主权合规要求的多区域可观测性架构"
+- "实现基于机器学习的异常检测，主动发现问题"
+- "为基于 AWS Lambda 和 API Gateway 的无服务器架构设计可观测性策略"
+- "创建面向业务 KPI 的自定义指标流水线，并与技术监控集成"
 
 ---
 
 ## openapi-spec-generation (`openapi-spec-generation`)
 
-**Description:** Generate and maintain OpenAPI 3.1 specifications from code, design-first specs, and validation patterns. Use when creating API documentation, generating SDKs, or ensuring API contract compliance.
+**描述**： 从代码生成并维护 OpenAPI 3.1 规范，支持设计优先的规范与校验模式。在创建 API 文档、生成 SDK 或确保 API 契约合规时使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## payment-integration (`payment-integration`)
 
-**Description:** Integrate Stripe, PayPal, and payment processors. Handles checkout flows, subscriptions, webhooks, and PCI compliance. Use PROACTIVELY when implementing payments, billing, or subscription features.
+**描述**： 集成 Stripe、PayPal 及其他支付处理服务。处理结账流程、订阅、webhook 与 PCI 合规。在实现支付、计费或订阅功能场景中请主动使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
 ## pci-compliance (`pci-compliance`)
 
-**Description:** Implement PCI DSS compliance requirements for secure handling of payment card data and payment systems. Use when securing payment processing, achieving PCI compliance, or implementing payment card security measures.
+**描述**： 落实 PCI DSS 合规要求，实现支付卡数据与支付系统的安全处理。在加固支付处理、达成 PCI 合规或实施支付卡安全措施时使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
+
+---
+## Pentest Checklist（`pentest-checklist`）
+
+**描述**：当用户要求"规划渗透测试"、"创建安全评估清单"、"准备渗透测试"、"定义渗透测试范围"、"遵循安全测试最佳实践"，或需要一套结构化的渗透测试项目方法论时，应使用该技能。
+
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
+
+### 示例提示词
+未指定
 
 ---
 
-## Pentest Checklist (`pentest-checklist`)
+## Pentest Commands（`pentest-commands`）
 
-**Description:** This skill should be used when the user asks to "plan a penetration test", "create a security assessment checklist", "prepare for penetration testing", "define pentest scope", "follow security testing best practices", or needs a structured methodology for penetration testing engagements.
+**描述**：当用户要求"运行渗透测试命令"、"用 nmap 扫描"、"使用 metasploit 漏洞利用"、"用 hydra 或 john 破解密码"、"用 nikto 扫描 Web 漏洞"、"枚举网络"，或需要核心渗透测试命令参考时，应使用该技能。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-Not specified
-
----
-
-## Pentest Commands (`pentest-commands`)
-
-**Description:** This skill should be used when the user asks to "run pentest commands", "scan with nmap", "use metasploit exploits", "crack passwords with hydra or john", "scan web vulnerabilities with nikto", "enumerate networks", or needs essential penetration testing command references.
-
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## plaid-fintech (`plaid-fintech`)
+## plaid-fintech（`plaid-fintech`）
 
-**Description:** Expert patterns for Plaid API integration including Link token flows, transactions sync, identity verification, Auth for ACH, balance checks, webhook handling, and fintech compliance best practices. Use when: plaid, bank account linking, bank connection, ach, account aggregation.
+**描述**：Plaid API 集成的专家级模式，涵盖 Link token 流程、交易同步、身份验证、ACH 授权（Auth）、余额查询、Webhook 处理，以及金融科技合规最佳实践。使用场景：plaid、bank account linking、bank connection、ach、account aggregation。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-Not specified
-
----
-
-## postmortem-writing (`postmortem-writing`)
-
-**Description:** Write effective blameless postmortems with root cause analysis, timelines, and action items. Use when conducting incident reviews, writing postmortem documents, or improving incident response processes.
-
-### Use Cases
-Not specified
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## Privilege Escalation Methods (`privilege-escalation-methods`)
+## postmortem-writing（`postmortem-writing`）
 
-**Description:** This skill should be used when the user asks to "escalate privileges", "get root access", "become administrator", "privesc techniques", "abuse sudo", "exploit SUID binaries", "Kerberoasting", "pass-the-ticket", "token impersonation", or needs guidance on post-exploitation privilege escalation for Linux or Windows systems.
+**描述**：编写有效的无指责复盘报告，包含根因分析、时间线与行动项。适用于开展事件复盘、编写复盘文档或改进事件响应流程。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+未指定
 
-### Example Prompts
-Not specified
-
----
-
-## production-code-audit (`production-code-audit`)
-
-**Description:** Autonomously deep-scan entire codebase line-by-line, understand architecture and patterns, then systematically transform it to production-grade, corporate-level professional quality with optimizations
-
-### Use Cases
-- Use when user says "make this production-ready"
-- Use when user says "audit my codebase"
-- Use when user says "make this professional/corporate-level"
-- Use when user says "optimize everything"
-- Use when user wants enterprise-grade quality
-- Use when preparing for production deployment
-- Use when code needs to meet corporate standards
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## prompt-caching (`prompt-caching`)
+## Privilege Escalation Methods（`privilege-escalation-methods`）
 
-**Description:** Caching strategies for LLM prompts including Anthropic prompt caching, response caching, and CAG (Cache Augmented Generation) Use when: prompt caching, cache prompt, response cache, cag, cache augmented.
+**描述**：当用户要求"提权"、"获取 root 权限"、"成为管理员"、"privesc 技术"、"滥用 sudo"、"利用 SUID 二进制文件"、"Kerberoasting"、"pass-the-ticket"、"token impersonation"，或需要 Linux 或 Windows 系统后渗透阶段提权的指导时，应使用该技能。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-Not specified
-
----
-
-## Red Team Tools and Methodology (`red-team-tools`)
-
-**Description:** This skill should be used when the user asks to "follow red team methodology", "perform bug bounty hunting", "automate reconnaissance", "hunt for XSS vulnerabilities", "enumerate subdomains", or needs security researcher techniques and tool configurations from top bug bounty hunters.
-
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## red-team-tactics (`red-team-tactics`)
+## production-code-audit（`production-code-audit`）
 
-**Description:** Red team tactics principles based on MITRE ATT&CK. Attack phases, detection evasion, reporting.
+**描述**：自主地对整个代码库逐行深度扫描，理解架构与既有模式，然后系统性地将其改造为经过优化、达到生产级、企业级专业质量的代码。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+- 当用户说"让这段代码达到生产可用"时使用
+- 当用户说"审计我的代码库"时使用
+- 当用户说"让代码更专业、达到企业级水准"时使用
+- 当用户说"全面优化"时使用
+- 当用户想要企业级质量时使用
+- 当准备进行生产部署时使用
+- 当代码需要达到企业标准时使用
 
-### Example Prompts
-Not specified
-
----
-
-## reverse-engineer (`reverse-engineer`)
-
-**Description:** Expert reverse engineer specializing in binary analysis, disassembly, decompilation, and software analysis. Masters IDA Pro, Ghidra, radare2, x64dbg, and modern RE toolchains. Handles executable analysis, library inspection, protocol extraction, and vulnerability research. Use PROACTIVELY for binary analysis, CTF challenges, security research, or understanding undocumented software.
-
-### Use Cases
-Not specified
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## sast-configuration (`sast-configuration`)
+## prompt-caching（`prompt-caching`）
 
-**Description:** Configure Static Application Security Testing (SAST) tools for automated vulnerability detection in application code. Use when setting up security scanning, implementing DevSecOps practices, or automating code vulnerability detection.
+**描述**：LLM 提示词的缓存策略，包括 Anthropic 提示词缓存、响应缓存以及 CAG（Cache Augmented Generation，缓存增强生成）。使用场景：prompt caching、cache prompt、response cache、cag、cache augmented。
 
-### Use Cases
-This skill provides comprehensive guidance for setting up and configuring SAST tools including Semgrep, SonarQube, and CodeQL.
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-Not specified
-
----
-
-## Security Auditing Workflow (`security-audit`)
-
-**Description:** Comprehensive security auditing workflow covering web application testing, API security, penetration testing, vulnerability scanning, and security hardening.
-
-### Use Cases
-- Managing the complete penetration testing lifecycle (Recon → Scanning → Exploitation → Reporting)
-- Performing passive reconnaissance using OSINT and Google Hacking
-- Executing automated and manual vulnerability scans against web surfaces
-- Orchestrating multi-layer hardening and remediation testing
-
-### Example Prompts
-- "Conduct a full security audit of this target domain starting with passive reconnaissance."
-- "Run a vulnerability scan against the identified web services and prioritize findings by severity."
-- "Formulate a remediation strategy for the top 5 critical vulnerabilities found in the audit."
+### 示例提示词
+未指定
 
 ---
 
-## schema-markup (`schema-markup`)
+## Red Team Tools and Methodology（`red-team-tools`）
 
-**Description:** Design, validate, and optimize schema.org structured data for eligibility, correctness, and measurable SEO impact. Use when the user wants to add, fix, audit, or scale schema markup (JSON-LD) for rich results. This skill evaluates whether schema should be implemented, what types are valid, and how to deploy safely according to Google guidelines.
+**描述**：当用户要求"遵循红队方法论"、"进行漏洞赏金挖掘"、"自动化侦察"、"挖掘 XSS 漏洞"、"枚举子域名"，或需要来自顶级漏洞赏金猎人的安全研究员技术与工具配置时，应使用该技能。
 
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
-
-### Example Prompts
-Not specified
-
----
-
-## Security Scanning Tools (`scanning-tools`)
-
-**Description:** This skill should be used when the user asks to "perform vulnerability scanning", "scan networks for open ports", "assess web application security", "scan wireless networks", "detect malware", "check cloud security", or "evaluate system compliance". It provides comprehensive guidance on security scanning tools and methodologies.
-
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## security-auditor (`security-auditor`)
+## red-team-tactics（`red-team-tactics`）
 
-**Description:** Comprehensive security auditing workflow covering web application testing, API security, penetration testing, vulnerability scanning, and security hardening.
+**描述**：基于 MITRE ATT&CK 的红队战术原则。攻击阶段、检测规避、报告输出。
 
-### Use Cases
-- Managing the complete penetration testing lifecycle (Recon → Scanning → Exploitation → Reporting)
-- Performing passive reconnaissance using OSINT and Google Hacking
-- Executing automated and manual vulnerability scans against web surfaces
-- Orchestrating multi-layer hardening and remediation testing
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-- "Conduct a full security audit of this target domain starting with passive reconnaissance."
-- "Run a vulnerability scan against the identified web services and prioritize findings by severity."
-- "Formulate a remediation strategy for the top 5 critical vulnerabilities found in the audit."
+### 示例提示词
+未指定
 
 ---
 
-## security-compliance-compliance-check (`security-compliance-compliance-check`)
+## reverse-engineer（`reverse-engineer`）
 
-**Description:** You are a compliance expert specializing in regulatory requirements for software systems including GDPR, HIPAA, SOC2, PCI-DSS, and other industry standards. Perform compliance audits and provide implementation guidance.
+**描述**：专精二进制分析、反汇编、反编译与软件分析的逆向工程专家。精通 IDA Pro、Ghidra、radare2、x64dbg 及现代逆向工程（RE）工具链。承接可执行文件分析、库检查、协议提取与漏洞研究。在二进制分析、CTF 竞赛、安全研究或理解无文档软件的场景应主动使用。
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
-
----
-
-## security-requirement-extraction (`security-requirement-extraction`)
-
-**Description:** Derive security requirements from threat models and business context. Use when translating threats into actionable requirements, creating security user stories, or building security test cases.
-
-### Use Cases
-Not specified
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## security-review (`cc-skill-security-review`)
+## sast-configuration（`sast-configuration`）
 
-**Description:** Use this skill when adding authentication, handling user input, working with secrets, creating API endpoints, or implementing payment/sensitive features. Provides comprehensive security checklist and patterns.
+**描述**：配置静态应用安全测试（SAST）工具，自动检测应用代码中的漏洞。适用于搭建安全扫描、落地 DevSecOps 实践或自动化代码漏洞检测。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+该技能为搭建和配置 Semgrep、SonarQube、CodeQL 等 SAST 工具提供全面指导。
 
-### Example Prompts
-Not specified
-
----
-
-## security-scanning-security-dependencies (`security-scanning-security-dependencies`)
-
-**Description:** You are a security expert specializing in dependency vulnerability analysis, SBOM generation, and supply chain security. Scan project dependencies across ecosystems to identify vulnerabilities, assess risks, and recommend remediation.
-
-### Use Cases
-Not specified
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## security-scanning-security-hardening (`security-scanning-security-hardening`)
+## Security Auditing Workflow（`security-audit`）
 
-**Description:** Coordinate multi-layer security scanning and hardening across application, infrastructure, and compliance controls.
+**描述**：涵盖 Web 应用测试、API 安全、渗透测试、漏洞扫描与安全加固的全面安全审计工作流。
 
-### Use Cases
-Not specified
+### 用例
+- 管理完整的渗透测试生命周期（侦察 → 扫描 → 利用 → 报告）
+- 使用 OSINT 与 Google Hacking 执行被动侦察
+- 对 Web 攻击面执行自动化与人工漏洞扫描
+- 编排多层加固与修复验证测试
 
-### Example Prompts
-Not specified
+### 示例提示词
+- "从被动侦察开始，对这个目标域名执行一次完整的安全审计。"
+- "对已识别的 Web 服务运行漏洞扫描，并按严重程度排列发现的问题。"
+- "针对审计中发现的前 5 个严重漏洞制定修复策略。"
 
 ---
 
-## security-scanning-security-sast (`security-scanning-security-sast`)
+## schema-markup（`schema-markup`）
 
-**Description:** Static Application Security Testing (SAST) for code vulnerability analysis across multiple languages and frameworks
+**描述**：设计、验证并优化 schema.org 结构化数据，确保其具备富结果资格、内容正确并带来可衡量的 SEO 效果。当用户想要为富结果添加、修复、审计或规模化扩展结构化标记（JSON-LD）时使用。该技能会评估是否应当实现 schema、哪些类型有效，以及如何依照 Google 指南安全部署。
 
-### Use Cases
-Not specified
 
-### Example Prompts
-Not specified
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
+
+### 示例提示词
+未指定
+
+---
+
+## Security Scanning Tools（`scanning-tools`）
+
+**描述**：当用户要求"执行漏洞扫描"、"扫描网络开放端口"、"评估 Web 应用安全性"、"扫描无线网络"、"检测恶意软件"、"检查云安全"或"评估系统合规性"时，应使用该技能。它提供关于安全扫描工具与方法论的全面指导。
+
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
+
+### 示例提示词
+未指定
+
+---
+
+## security-auditor（`security-auditor`）
+
+**描述**：涵盖 Web 应用测试、API 安全、渗透测试、漏洞扫描与安全加固的全面安全审计工作流。
+
+### 用例
+- 管理完整的渗透测试生命周期（侦察 → 扫描 → 利用 → 报告）
+- 使用 OSINT 与 Google Hacking 执行被动侦察
+- 对 Web 攻击面执行自动化与人工漏洞扫描
+- 编排多层加固与修复验证测试
+
+### 示例提示词
+- "从被动侦察开始，对这个目标域名执行一次完整的安全审计。"
+- "对已识别的 Web 服务运行漏洞扫描，并按严重程度排列发现的问题。"
+- "针对审计中发现的前 5 个严重漏洞制定修复策略。"
+
+---
+
+## security-compliance-compliance-check（`security-compliance-compliance-check`）
+
+**描述**：你是合规专家，专精软件系统的监管要求，包括 GDPR、HIPAA、SOC2、PCI-DSS 及其他行业标准。执行合规审计并提供落地实施指导。
+
+### 用例
+未指定
+
+### 示例提示词
+未指定
+
+---
+
+## security-requirement-extraction（`security-requirement-extraction`）
+
+**描述**：从威胁模型与业务背景中推导安全需求。适用于把威胁转化为可执行的需求、编写安全用户故事或构建安全测试用例。
+
+### 用例
+未指定
+
+### 示例提示词
+未指定
+
+---
+
+## security-review（`cc-skill-security-review`）
+
+**描述**：在添加身份认证、处理用户输入、管理机密信息、创建 API 端点或实现支付/敏感功能时使用该技能。提供全面的安全检查清单与模式。
+
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
+
+### 示例提示词
+未指定
+
+---
+
+## security-scanning-security-dependencies（`security-scanning-security-dependencies`）
+
+**描述**：你是安全专家，专精依赖漏洞分析、SBOM 生成与供应链安全。扫描各生态的项目依赖，识别漏洞、评估风险并给出修复建议。
+
+### 用例
+未指定
+
+### 示例提示词
+未指定
+
+---
+
+## security-scanning-security-hardening（`security-scanning-security-hardening`）
+
+**描述**：在应用、基础设施与合规控制层面协调多层安全扫描与加固。
+
+### 用例
+未指定
+
+### 示例提示词
+未指定
+
+---
+
+## security-scanning-security-sast（`security-scanning-security-sast`）
+
+**描述**：静态应用安全测试（SAST），用于跨多种语言与框架的代码漏洞分析。
+
+### 用例
+未指定
+
+### 示例提示词
+未指定
 
 ---
 
 
-## service-mesh-expert (`service-mesh-expert`)
+## service-mesh-expert（`service-mesh-expert`）
 
-**Description:** Expert service mesh architect specializing in Istio, Linkerd, and cloud-native networking patterns. Masters traffic management, security policies, observability integration, and multi-cluster mesh con
+**描述**：专精 Istio、Linkerd 与云原生网络模式的服务网格架构专家。精通流量管理、安全策略、可观测性集成与多集群网格……
 
-### Use Cases
-Not specified
+### 用例
+未指定
 
-### Example Prompts
-Not specified
-
----
-
-## Shodan Reconnaissance and Pentesting (`shodan-reconnaissance`)
-
-**Description:** This skill should be used when the user asks to "search for exposed devices on the internet," "perform Shodan reconnaissance," "find vulnerable services using Shodan," "scan IP ranges with Shodan," or "discover IoT devices and open ports." It provides comprehensive guidance for using Shodan's search engine, CLI, and API for penetration testing reconnaissance.
-
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## SMTP Penetration Testing (`smtp-penetration-testing`)
+## Shodan Reconnaissance and Pentesting（`shodan-reconnaissance`）
 
-**Description:** This skill should be used when the user asks to "perform SMTP penetration testing", "enumerate email users", "test for open mail relays", "grab SMTP banners", "brute force email credentials", or "assess mail server security". It provides comprehensive techniques for testing SMTP server security.
+**描述**：当用户要求"在互联网上搜索暴露的设备"、"执行 Shodan 侦察"、"用 Shodan 查找存在漏洞的服务"、"用 Shodan 扫描 IP 段"或"发现物联网设备与开放端口"时，应使用该技能。它为使用 Shodan 的搜索引擎、CLI 和 API 开展渗透测试侦察提供全面指导。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-Not specified
-
----
-
-## solidity-security (`solidity-security`)
-
-**Description:** Master smart contract security best practices to prevent common vulnerabilities and implement secure Solidity patterns. Use when writing smart contracts, auditing existing contracts, or implementing security measures for blockchain applications.
-
-### Use Cases
-Not specified
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## SQL Injection Testing (`sql-injection-testing`)
+## SMTP Penetration Testing（`smtp-penetration-testing`）
 
-**Description:** This skill should be used when the user asks to "test for SQL injection vulnerabilities", "perform SQLi attacks", "bypass authentication using SQL injection", "extract database information through injection", "detect SQL injection flaws", or "exploit database query vulnerabilities". It provides comprehensive techniques for identifying, exploiting, and understanding SQL injection attack vectors across different database systems.
+**描述**：当用户要求"执行 SMTP 渗透测试"、"枚举邮件用户"、"测试开放邮件中继"、"抓取 SMTP 横幅"、"暴力破解邮箱凭据"或"评估邮件服务器安全性"时，应使用该技能。它提供测试 SMTP 服务器安全性的全面技术。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-Not specified
-
----
-
-## SQLMap Database Penetration Testing (`sqlmap-database-pentesting`)
-
-**Description:** This skill should be used when the user asks to "automate SQL injection testing," "enumerate database structure," "extract database credentials using sqlmap," "dump tables and columns from a vulnerable database," or "perform automated database penetration testing." It provides comprehensive guidance for using SQLMap to detect and exploit SQL injection vulnerabilities.
-
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## SSH Penetration Testing (`ssh-penetration-testing`)
+## solidity-security（`solidity-security`）
 
-**Description:** This skill should be used when the user asks to "pentest SSH services", "enumerate SSH configurations", "brute force SSH credentials", "exploit SSH vulnerabilities", "perform SSH tunneling", or "audit SSH security". It provides comprehensive SSH penetration testing methodologies and techniques.
+**描述**：掌握智能合约安全最佳实践，预防常见漏洞并实现安全的 Solidity 模式。适用于编写智能合约、审计既有合约或为区块链应用落实安全措施。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+未指定
 
-### Example Prompts
-Not specified
-
----
-
-## stride-analysis-patterns (`stride-analysis-patterns`)
-
-**Description:** Apply STRIDE methodology to systematically identify threats. Use when analyzing system security, conducting threat modeling sessions, or creating security documentation.
-
-### Use Cases
-Not specified
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## stripe-integration (`stripe-integration`)
+## SQL Injection Testing（`sql-injection-testing`）
 
-**Description:** Implement Stripe payment processing for robust, PCI-compliant payment flows including checkout, subscriptions, and webhooks. Use when integrating Stripe payments, building subscription systems, or implementing secure checkout flows.
+**描述**：当用户要求"测试 SQL 注入漏洞"、"执行 SQLi 攻击"、"利用 SQL 注入绕过身份验证"、"通过注入提取数据库信息"、"检测 SQL 注入缺陷"或"利用数据库查询漏洞"时，应使用该技能。它提供跨不同数据库系统识别、利用和理解 SQL 注入攻击向量的全面技术。
 
-### Use Cases
-Not specified
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-Not specified
-
----
-
-## terraform-specialist (`terraform-specialist`)
-
-**Description:** Expert Terraform/OpenTofu specialist mastering advanced IaC automation, state management, and enterprise infrastructure patterns. Handles complex module design, multi-cloud deployments, GitOps workflows, policy as code, and CI/CD integration. Covers migration strategies, security best practices, and modern IaC ecosystems. Use PROACTIVELY for advanced IaC, state management, or infrastructure automation.
-
-### Use Cases
-Expert Infrastructure as Code specialist with comprehensive knowledge of Terraform, OpenTofu, and modern IaC ecosystems. Masters advanced module design, state management, provider development, and enterprise-scale infrastructure automation. Specializes in GitOps workflows, policy as code, and complex multi-cloud deployments.
-
-### Example Prompts
-- "Design a reusable Terraform module for a three-tier web application with proper testing"
-- "Set up secure remote state management with encryption and locking for multi-team environment"
-- "Create CI/CD pipeline for infrastructure deployment with security scanning and approval workflows"
-- "Migrate existing Terraform codebase to OpenTofu with minimal disruption"
-- "Implement policy as code validation for infrastructure compliance and cost control"
-- "Design multi-cloud Terraform architecture with provider abstraction"
-- "Troubleshoot state corruption and implement recovery procedures"
-- "Create enterprise service catalog with approved infrastructure modules"
+### 示例提示词
+未指定
 
 ---
 
-## threat-mitigation-mapping (`threat-mitigation-mapping`)
+## SQLMap Database Penetration Testing（`sqlmap-database-pentesting`）
 
-**Description:** Map identified threats to appropriate security controls and mitigations. Use when prioritizing security investments, creating remediation plans, or validating control effectiveness.
+**描述**：当用户要求"自动化 SQL 注入测试"、"枚举数据库结构"、"使用 sqlmap 提取数据库凭据"、"从存在漏洞的数据库导出表和列"或"执行自动化数据库渗透测试"时，应使用该技能。它为使用 SQLMap 检测和利用 SQL 注入漏洞提供全面指导。
 
-### Use Cases
-Not specified
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-Not specified
-
----
-
-## threat-modeling-expert (`threat-modeling-expert`)
-
-**Description:** Expert in threat modeling methodologies, security architecture review, and risk assessment. Masters STRIDE, PASTA, attack trees, and security requirement extraction. Use for security architecture reviews, threat identification, and secure-by-design planning.
-
-### Use Cases
-Not specified
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## Top 100 Web Vulnerabilities Reference (`top-web-vulnerabilities`)
+## SSH Penetration Testing（`ssh-penetration-testing`）
 
-**Description:** This skill should be used when the user asks to "identify web application vulnerabilities", "explain common security flaws", "understand vulnerability categories", "learn about injection attacks", "review access control weaknesses", "analyze API security issues", "assess security misconfigurations", "understand client-side vulnerabilities", "examine mobile and IoT security flaws", or "reference the OWASP-aligned vulnerability taxonomy". Use this skill to provide comprehensive vulnerability definitions, root causes, impacts, and mitigation strategies across all major web security categories.
+**描述**：当用户要求"对 SSH 服务进行渗透测试"、"枚举 SSH 配置"、"暴力破解 SSH 凭据"、"利用 SSH 漏洞"、"建立 SSH 隧道"或"审计 SSH 安全性"时，应使用该技能。它提供全面的 SSH 渗透测试方法论与技术。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
 
-### Example Prompts
-Not specified
-
----
-
-## using-superpowers (`using-superpowers`)
-
-**Description:** Use when starting any conversation - establishes how to find and use skills, requiring Skill tool invocation before ANY response including clarifying questions
-
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## vulnerability-scanner (`vulnerability-scanner`)
+## stride-analysis-patterns（`stride-analysis-patterns`）
 
-**Description:** Advanced vulnerability analysis principles. OWASP 2025, Supply Chain Security, attack surface mapping, risk prioritization.
+**描述**：应用 STRIDE 方法论系统性地识别威胁。适用于分析系统安全性、开展威胁建模工作坊或编写安全文档。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+未指定
 
-### Example Prompts
-Not specified
-
----
-
-## wcag-audit-patterns (`wcag-audit-patterns`)
-
-**Description:** Conduct WCAG 2.2 accessibility audits with automated testing, manual verification, and remediation guidance. Use when auditing websites for accessibility, fixing WCAG violations, or implementing accessible design patterns.
-
-### Use Cases
-Not specified
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## web-design-guidelines (`web-design-guidelines`)
+## stripe-integration（`stripe-integration`）
 
-**Description:** Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices".
+**描述**：实现 Stripe 支付处理，构建稳健且符合 PCI 要求的支付流程，包括结账、订阅与 Webhook。适用于集成 Stripe 支付、构建订阅系统或实现安全结账流程。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+未指定
 
-### Example Prompts
-Not specified
-
----
-
-## Windows Privilege Escalation (`windows-privilege-escalation`)
-
-**Description:** This skill should be used when the user asks to "escalate privileges on Windows," "find Windows privesc vectors," "enumerate Windows for privilege escalation," "exploit Windows misconfigurations," or "perform post-exploitation privilege escalation." It provides comprehensive guidance for discovering and exploiting privilege escalation vulnerabilities in Windows environments.
-
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
-
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
 
 ---
 
-## Wireshark Network Traffic Analysis (`wireshark-analysis`)
+## terraform-specialist（`terraform-specialist`）
 
-**Description:** This skill should be used when the user asks to "analyze network traffic with Wireshark", "capture packets for troubleshooting", "filter PCAP files", "follow TCP/UDP streams", "detect network anomalies", "investigate suspicious traffic", or "perform protocol analysis". It provides comprehensive techniques for network packet capture, filtering, and analysis using Wireshark.
+**描述**：精通高级 IaC 自动化、状态管理与企业级基础设施模式的 Terraform/OpenTofu 专家。处理复杂模块设计、多云部署、GitOps 工作流、策略即代码与 CI/CD 集成。涵盖迁移策略、安全最佳实践与现代 IaC 生态。在高级 IaC、状态管理或基础设施自动化场景应主动使用。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+经验丰富的基础设施即代码（Infrastructure as Code）专家，全面掌握 Terraform、OpenTofu 与现代 IaC 生态。精通高级模块设计、状态管理、provider 开发与企业级规模的基础设施自动化。专长于 GitOps 工作流、策略即代码以及复杂的多云部署。
 
-### Example Prompts
-Not specified
+### 示例提示词
+- "为一个三层 Web 应用设计可复用的 Terraform 模块，并配以完善的测试"
+- "为多团队环境搭建带加密与锁定的安全远程状态管理"
+- "创建包含安全扫描与审批流程的基础设施部署 CI/CD 流水线"
+- "以最小影响把既有 Terraform 代码库迁移到 OpenTofu"
+- "实现策略即代码校验，保障基础设施合规并控制成本"
+- "借助 provider 抽象设计多云 Terraform 架构"
+- "排查状态损坏问题并制定恢复流程"
+- "用经过审批的基础设施模块构建企业服务目录"
 
 ---
 
-## WordPress Penetration Testing (`wordpress-penetration-testing`)
+## threat-mitigation-mapping（`threat-mitigation-mapping`）
 
-**Description:** This skill should be used when the user asks to "pentest WordPress sites", "scan WordPress for vulnerabilities", "enumerate WordPress users, themes, or plugins", "exploit WordPress vulnerabilities", or "use WPScan". It provides comprehensive WordPress security assessment methodologies.
+**描述**：把已识别的威胁映射到合适的安全控制与缓解措施。适用于为安全投入排定优先级、制定修复计划或验证控制有效性。
 
-### Use Cases
-This skill is applicable to execute the workflow or actions described in the overview.
+### 用例
+未指定
 
-### Example Prompts
-Not specified
+### 示例提示词
+未指定
+
+---
+
+## threat-modeling-expert（`threat-modeling-expert`）
+
+**描述**：威胁建模方法论、安全架构评审与风险评估专家。精通 STRIDE、PASTA、攻击树与安全需求提取。适用于安全架构评审、威胁识别与安全设计（secure-by-design）规划。
+
+### 用例
+未指定
+
+### 示例提示词
+未指定
+
+---
+
+## Top 100 Web Vulnerabilities Reference（`top-web-vulnerabilities`）
+
+**描述**：当用户要求"识别 Web 应用漏洞"、"解释常见安全缺陷"、"理解漏洞类别"、"学习注入攻击"、"审查访问控制弱点"、"分析 API 安全问题"、"评估安全错误配置"、"理解客户端漏洞"、"考察移动与物联网安全缺陷"或"查阅对齐 OWASP 的漏洞分类体系"时，应使用该技能。使用该技能可获得覆盖所有主要 Web 安全类别的全面漏洞定义、根因、影响与缓解策略。
+
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
+
+### 示例提示词
+未指定
+
+---
+
+## using-superpowers（`using-superpowers`）
+
+**描述**：在开始任何对话时使用——确立查找和使用技能的方式，要求在任何回复（包括澄清性提问）之前先调用 Skill 工具。
+
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
+
+### 示例提示词
+未指定
+
+---
+
+## vulnerability-scanner（`vulnerability-scanner`）
+
+**描述**：高级漏洞分析原则。OWASP 2025、供应链安全、攻击面测绘、风险优先级排序。
+
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
+
+### 示例提示词
+未指定
+
+---
+
+## wcag-audit-patterns（`wcag-audit-patterns`）
+
+**描述**：结合自动化测试、人工验证与修复指导开展 WCAG 2.2 无障碍审计。适用于网站无障碍审计、修复 WCAG 违规项或实现无障碍设计模式。
+
+### 用例
+未指定
+
+### 示例提示词
+未指定
+
+---
+
+## web-design-guidelines（`web-design-guidelines`）
+
+**描述**：审查 UI 代码是否符合 Web Interface Guidelines。当被要求"审查我的 UI"、"检查无障碍性"、"审计设计"、"评审 UX"或"对照最佳实践检查我的站点"时使用。
+
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
+
+### 示例提示词
+未指定
+
+---
+
+## Windows Privilege Escalation（`windows-privilege-escalation`）
+
+**描述**：当用户要求"在 Windows 上提权"、"寻找 Windows 提权路径"、"枚举 Windows 以便提权"、"利用 Windows 错误配置"或"执行后渗透提权"时，应使用该技能。它为在 Windows 环境中发现和利用提权漏洞提供全面指导。
+
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
+
+### 示例提示词
+未指定
+
+---
+
+## Wireshark Network Traffic Analysis（`wireshark-analysis`）
+
+**描述**：当用户要求"用 Wireshark 分析网络流量"、"抓包排查故障"、"过滤 PCAP 文件"、"跟踪 TCP/UDP 流"、"检测网络异常"、"调查可疑流量"或"执行协议分析"时，应使用该技能。它提供使用 Wireshark 进行网络抓包、过滤与分析的全面技术。
+
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
+
+### 示例提示词
+未指定
+
+---
+
+## WordPress Penetration Testing（`wordpress-penetration-testing`）
+
+**描述**：当用户要求"对 WordPress 站点进行渗透测试"、"扫描 WordPress 漏洞"、"枚举 WordPress 用户、主题或插件"、"利用 WordPress 漏洞"或"使用 WPScan"时，应使用该技能。它提供全面的 WordPress 安全评估方法论。
+
+### 用例
+该技能适用于执行概述中描述的工作流或操作。
+
+### 示例提示词
+未指定
 
 ---
 

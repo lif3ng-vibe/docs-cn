@@ -993,6 +993,9 @@ async function main() {
       remarkPlugins: [remarkGfm, remarkHeadings],
       urlTransform: (url, key) => {
         if (key === 'href' && url.startsWith('#')) return `${routeToUrl(routePath, siteBaseUrl)}${url}`;
+        // 镜像：指向原站自身的绝对链接改写为当前部署的内部路由（子路径安全）
+        const hosted = url.match(/^https?:\/\/aaskills\.tech(\/.*)$/i);
+        if (key === 'href' && hosted) return routeToUrl(hosted[1], siteBaseUrl);
         if (/^https?:\/\//i.test(url) || (key === 'href' && /^mailto:/i.test(url))) return url;
         if (/^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith('//') || url.includes('\\')) return '';
         const resolved = new URL(url, `${sourceRoot}docs/users/${doc.slug}.md`);
@@ -1004,7 +1007,7 @@ async function main() {
     }, content)) : `<h1>文档</h1><p>从 AAS Core 开始，探索各宿主集成，把技能用起来。</p>${docsNavigation}`;
     await writePrerenderedRoute(routePath, template, {
       title,
-      description: doc ? doc.description : 'Find Agentic Awesome Skills setup guides, agent integrations, security guidance, and practical workflows. Learn how to discover, select, and use reusable skills.',
+      description: doc ? doc.description : 'Agentic Awesome Skills 安装配置指南、各宿主集成、安全指引与实用工作流：发现、选择并使用可复用技能。',
       canonicalUrl: routeToUrl(routePath, siteBaseUrl),
       ogImage: doc && socialGuides.includes(doc.slug) ? `${siteBaseUrl.replace(/\/+$/, '')}/social/docs/${doc.slug}.png` : socialImage,
       jsonLd: [{
@@ -1013,7 +1016,7 @@ async function main() {
         name: title,
         headline: title,
         ...(metadata ? { dateModified: metadata.modified, version: metadata.commit } : {}),
-        description: doc ? doc.description : 'Find Agentic Awesome Skills setup guides, agent integrations, security guidance, and practical workflows. Learn how to discover, select, and use reusable skills.',
+        description: doc ? doc.description : 'Agentic Awesome Skills 安装配置指南、各宿主集成、安全指引与实用工作流：发现、选择并使用可复用技能。',
         url: routeToUrl(routePath, siteBaseUrl),
         mainEntityOfPage: routeToUrl(routePath, siteBaseUrl),
       }, {
@@ -1025,7 +1028,7 @@ async function main() {
           ...(doc ? [{ '@type': 'ListItem', position: 3, name: doc.title, item: routeToUrl(routePath, siteBaseUrl) }] : []),
         ],
       }],
-    }, `<main><a href="${escapeHtml(routeToUrl('/docs', siteBaseUrl))}">Documentation</a>${fallback}</main>`);
+    }, `<main><a href="${escapeHtml(routeToUrl('/docs', siteBaseUrl))}">文档</a>${fallback}</main>`);
   }
 
   const landingCanonical = routeToUrl('/', siteBaseUrl);

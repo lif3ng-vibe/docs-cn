@@ -6,10 +6,10 @@
 
 ## 清单合约（v1）
 
-- **规范文件：**仓库根目录下的 `skills_index.json`。
-- **镜像文件：**`data/skills_index.json` 必须是与 `skills_index.json` 完全一致的兼容镜像。
-- **格式：**JSON 数组，每个技能一个对象。
-- **Schema：**[`schemas/skills-index.v1.schema.json`](../../schemas/skills-index.v1.schema.json)
+- **规范文件**：仓库根目录下的 `skills_index.json`。
+- **镜像文件**：`data/skills_index.json` 必须是与 `skills_index.json` 完全一致的兼容镜像。
+- **格式**：JSON 数组，每个技能一个对象。
+- **Schema**：[`schemas/skills-index.v1.schema.json`](../../schemas/skills-index.v1.schema.json)
 
 ## 必填字段
 
