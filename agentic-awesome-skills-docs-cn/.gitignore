@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.last-sync-sha
+public/sitemap.xml
+*.log
