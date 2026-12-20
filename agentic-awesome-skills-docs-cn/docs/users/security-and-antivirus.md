@@ -1,65 +1,54 @@
-# Security, Trust, and Antivirus Alerts
+# 安全、信任与杀毒软件告警
 
-> Follow the [GitHub installation guide](getting-started.md#不通过-npm-安装与更新). For the installer commands below, first [prepare a source checkout](getting-started.md#使用-github-检出中的安装器).
+> 请按照 [GitHub 安装指南](getting-started.md#不通过-npm-安装与更新)操作。对于下文的安装器命令，请先[准备源码检出](getting-started.md#使用-github-检出中的安装器)。
 
-## The trust boundary
+## 信任边界
 
-A skill is instruction content, not an executable process. Copying a `SKILL.md`
-does not itself run the commands it contains. The security boundary changes when
-an agent loads those instructions and receives permission to use a shell,
-network, credentials, filesystem, browser, MCP server, or other tool.
+技能是指令内容，不是可执行的进程。复制一份 `SKILL.md`
+本身并不会运行其中包含的命令。当智能体加载这些指令，并获得使用
+shell、网络、凭据、文件系统、浏览器、MCP（Model Context Protocol，MCP）服务器或其他工具的权限时，
+安全边界才发生变化。
 
-Treat every community skill and every bundled file as untrusted input until you
-have reviewed the exact installed revision. A risk label describes intended
-capability; it is not a malware verdict or safety certificate. Repository stars,
-contributors, Markdown-only packaging, and a commit pin are not substitutes for
-review.
+在审阅确切安装的版本之前，把每个社区技能与每个随附文件都当作不可信输入。风险标签描述的是预期能力；
+它不是恶意软件判定，也不是安全证书。仓库 star 数、贡献者、纯 Markdown 打包以及
+commit 固定都不能替代审阅。
 
-## Review before installation
+## 安装前审阅
 
-Use an exact selection and inspect it without execution:
+使用一次精确的选择，并在不执行的情况下检查它：
 
 ```bash
 node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0 audit --skills <skill-id,skill-id>
 node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0 --skills <skill-id,skill-id> --dry-run
 ```
 
-The audit recursively reads the selected skill directories and reports command,
-network, credential, filesystem, privileged, destructive, symlink, and binary
-signals. Read the files behind every finding and ask your agent to explain them.
-Static pattern matching can miss dangerous logic and can flag legitimate
-security examples, so a clean report does not prove safety.
+审计会递归读取所选技能目录，并报告命令、网络、凭据、文件系统、特权、破坏性、符号链接与二进制
+信号。阅读每条发现背后的文件，并让你的智能体解释它们。静态模式匹配可能漏掉危险的逻辑，
+也可能标记正当的安全示例，因此一份干净的报告并不能证明安全。
 
-For external sources, require a full commit pin or immutable release, download
-to a temporary review directory, inspect package scripts and every bundled file,
-and approve the final copy separately. Do not pipe remote content into a shell or
-clone a moving branch directly into an active agent directory.
+对于外部来源，要求完整的 commit 固定或不可变发布版本，下载到临时审阅目录，
+检查 package 脚本与每个随附文件，并单独批准最终副本。不要把远程内容通过管道送入 shell，
+也不要把仍在变动的分支直接克隆到活跃的智能体目录中。
 
-## If antivirus flags a skill
+## 如果杀毒软件标记了某个技能
 
-Security documentation often contains exploit names, commands, or payload
-fragments that signature scanners recognize. A detection in Markdown can be a
-correct content detection without showing that a Trojan executed. Do not dismiss
-it, but distinguish content from activity:
+安全文档常常包含特征扫描器能够识别的漏洞利用名称、命令或载荷片段。对 Markdown 的检测
+可能是正确的内容检测，却并不代表木马已经执行。不要轻视它，但要区分内容与行为：
 
-1. Stop the agent and quarantine or move the flagged skill out of active paths.
-2. Record the exact file, detector name, package version, and file hash.
-3. Review the file and adjacent bundled content without executing anything.
-4. Check agent transcripts, shell history, process logs, downloads, persistence
-   locations, credential access, and unexpected filesystem or network changes.
-5. Run your operating system's trusted security scan. Rotate credentials only
-   when exposure or suspicious activity is plausible; reinstall the system when
-   forensic evidence or incident-response guidance justifies it, not solely
-   because a text signature matched.
-6. Report reproducible findings privately through the process in
-   [`SECURITY.md`](../../SECURITY.md). Include evidence of execution or impact
-   separately from the flagged text.
+1. 停止智能体，将被打标记的技能隔离或移出活跃路径。
+2. 记录确切的文件、检测器名称、包版本与文件哈希。
+3. 在不执行任何内容的前提下审阅该文件及相邻的随附内容。
+4. 检查智能体会话记录、shell 历史、进程日志、下载内容、持久化位置、凭据访问，
+   以及异常的文件系统或网络变更。
+5. 运行你的操作系统自带的可信安全扫描。只有在暴露或可疑活动有可能存在时才轮换凭据；
+   只有在取证证据或事件响应指南支持时才重装系统，而不是仅仅因为一条文本特征匹配。
+6. 按照 [`SECURITY.md`](../../SECURITY.md) 中的流程私下报告可复现的发现。
+   执行或影响的证据要与被打标记的文本分开提供。
 
-## Safer operating defaults
+## 更安全的运行默认项
 
-- Install only the skills needed for the task when practical.
-- Keep agent permissions least-privileged and avoid administrator access.
-- Require current-conversation approval for destructive, privileged, financial,
-  account-write, credential, publishing, and offensive-security actions.
-- Use disposable environments for offensive or untrusted workflows.
-- Preserve logs and backups so actions can be audited and reversed where possible.
+- 在可行时只安装任务所需的技能。
+- 保持智能体的最小权限，避免管理员权限。
+- 对破坏性、特权、财务、账户写入、凭据、发布与进攻性安全操作，要求当前会话内批准。
+- 对进攻性或不可信的工作流使用一次性环境。
+- 保留日志与备份，使操作尽可能可审计、可回滚。

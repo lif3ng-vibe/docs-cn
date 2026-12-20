@@ -1,66 +1,66 @@
-# Best Claude Code Skills on GitHub
+# GitHub 上的最佳 Claude Code 技能
 
-If you are looking for the **best Claude Code skills on GitHub**, there is no single perfect repository for every user. The right choice depends on whether you want complete catalog access with Claude-owned selection, curated discovery, or official reference material.
+如果你在寻找 **GitHub 上的最佳 Claude Code 技能**，那么并不存在对每个用户都完美的单一仓库。正确的选择取决于你想要的是由 Claude 主导选择的完整目录访问、精心策划的发现体验，还是官方参考资料。
 
-Start with the task you want Claude to complete. For a failing test, compare the debugging instructions, required tools, examples and limitations of candidate skills. Review their complete files before installation, then check whether Claude can reproduce the failure and verify its fix.
+从你希望 Claude 完成的任务出发。面对一个失败的测试，比较候选技能的调试指令、所需工具、示例与限制。安装之前审阅它们的完整文件，然后检验 Claude 能否复现故障并确认其修复有效。
 
-This comparison is maintained by Agentic Awesome Skills. Browse the [official AAS catalog](https://aaskills.tech/core/) or follow [Claude Code setup](claude-code-skills.md) for a worked installation and review flow.
+本对比由 Agentic Awesome Skills 维护。浏览 [AAS 官方目录](https://aaskills.tech/core/)，或按照 [Claude Code 安装配置](claude-code-skills.md)了解完整的安装与审阅流程。
 
-## Best for agent-selected project stacks
+## 最适合智能体选择的项目技术栈
 
 ### 1. [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)
 
-An open-source library of reusable task instructions, previously named **Antigravity Awesome Skills**. AAS Core lets Claude search and read the catalog locally, choose exact skills for your project, and record a selection you can review before installation. The [setup guide](claude-code-skills.md) covers the first search, selection and preview.
+一个可复用任务指令的开源库，前身为 **Antigravity Awesome Skills**。AAS Core 让 Claude 在本地搜索并读取目录，为你的项目挑选确切的技能，并记录一份可在安装前审阅的选择结果。[安装配置指南](claude-code-skills.md)涵盖首次搜索、选择与预览。
 
-Choose this if you want:
+如果你想要以下特性，请选择它：
 
-- complete local catalog access with Claude-owned selection;
-- durable desired state plus immutable plan preview;
-- a broad catalog, plugins, bundles, workflows, and direct distribution around Core.
+- 由 Claude 主导选择的完整本地目录访问；
+- 持久的目标状态加上不可变的计划预览；
+- 围绕 Core 的庞大目录、插件、技能包、工作流与直接分发。
 
-## Best curated shortlist
+## 最佳精选清单
 
 ### 2. [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills)
 
-Best for developers who want a curated, awesome-list style collection with strong coverage of official and community skill sources.
+适合想要一份 awesome-list 风格、对官方与社区技能来源覆盖全面的精选集合的开发者。
 
-Choose this if you want:
+如果你想要以下特性，请选择它：
 
-- a tighter list to browse before installing anything;
-- an editorial collection that highlights official team skills;
-- an easier first pass through the ecosystem.
+- 一份更紧凑的清单，可在安装任何内容之前先行浏览；
+- 突出官方团队技能的编辑精选集合；
+- 一次更轻松的生态初探。
 
-## Best official reference
+## 最佳官方参考
 
 ### 3. [anthropics/skills](https://github.com/anthropics/skills)
 
-Best for developers who want official Anthropic-published skills and reference implementations first, then plan to expand from there.
+适合想先获取 Anthropic 官方发布的技能与参考实现、之后再从这里扩展的开发者。
 
-Choose this if you want:
+如果你想要以下特性，请选择它：
 
-- official source material directly from Anthropic;
-- a smaller official baseline instead of a large community library;
-- a reference point for how vendor-maintained skills are structured.
+- 直接来自 Anthropic 的官方源材料；
+- 更小的官方基线，而非庞大的社区库；
+- 一个了解厂商维护技能如何组织的参照点。
 
-## Best smaller community collection
+## 最佳小型社区集合
 
 ### 4. [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills)
 
-Best for people who want a smaller Claude-focused community collection and a simpler shortlist than a giant installable repo.
+适合想要一个更小的 Claude 专注社区集合，以及比巨型可安装仓库更简单的候选清单的人。
 
-Choose this if you want:
+如果你想要以下特性，请选择它：
 
-- Claude-specific focus;
-- a smaller library to review manually;
-- community-driven additions without the scale of a huge catalog.
+- 聚焦 Claude；
+- 便于手动审阅的更小技能库；
+- 没有庞大目录规模的社区驱动新增内容。
 
-## How to choose quickly
+## 如何快速选择
 
-- Choose **Agentic Awesome Skills** if you want project-specific composition and a reviewable lifecycle before any target change.
-- Choose **VoltAgent Awesome Agent Skills** if you want the strongest curated shortlist.
-- Choose **anthropics/skills** if official vendor reference matters most.
-- Choose **karanb192/awesome-claude-skills** if you want a smaller community-first Claude library.
+- 如果你想要针对项目的技术栈组装，以及在改动任何目标之前可审阅的生命周期，请选择 **Agentic Awesome Skills**。
+- 如果你想要最强的精选候选清单，请选择 **VoltAgent Awesome Agent Skills**。
+- 如果官方厂商参考最重要，请选择 **anthropics/skills**。
+- 如果你想要一个更小的、社区优先的 Claude 技能库，请选择 **karanb192/awesome-claude-skills**。
 
-## Recommended next step
+## 建议的下一步
 
-If you want a project-specific stack, start with the [AAS Core guide](aas-core.md) and [`claude-code-skills.md`](claude-code-skills.md). Use direct distribution only when you already know the exact skills or fixed plugin you want.
+如果你想要针对项目的技术栈，从 [AAS Core 指南](aas-core.md)和 [`claude-code-skills.md`](claude-code-skills.md) 开始。只有在你已经确切知道想要的技能或固定插件时，才使用直接分发。

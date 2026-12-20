@@ -1,39 +1,39 @@
-# Windows Recovery for Truncation Crash Loops
+# Windows 截断崩溃循环恢复
 
-Use this guide if Antigravity or a Jetski/Cortex-based integration on Windows gets stuck in a restart loop with an error like:
+如果 Antigravity 或基于 Jetski/Cortex 的集成在 Windows 上陷入重启循环，并出现如下报错，请使用本指南：
 
 > `TrajectoryChatConverter: could not convert a single message before hitting truncation`
 
-This usually means a previous run stored a broken trajectory or tried to load too many skill instructions into one message.
+这通常意味着上一次运行存储了损坏的轨迹（trajectory），或试图把过多技能指令加载进同一条消息。
 
-## When to use this guide
+## 何时使用本指南
 
-- Antigravity crashes immediately after launch on Windows
-- the app keeps resuming the same broken session
-- a newly installed skill or bundle caused the failure
-- you already removed the offending skill but the app still reopens into the same error
+- Antigravity 在 Windows 上启动后立即崩溃
+- 应用不断恢复同一个损坏的会话
+- 新安装的技能或技能包导致了故障
+- 你已移除引发问题的技能，但应用重新打开时仍出现同样的报错
 
-## Safety first
+## 安全第一
 
-Before deleting anything, back up these folders if they exist:
+删除任何内容之前，如以下文件夹存在，请先备份：
 
 - `%USERPROFILE%\.gemini\antigravity-browser-profile\Default`
 - `%AppData%\antigravity`
 - `%USERPROFILE%\.gemini\antigravity`
 
-If you installed skills into a different location, also back up that custom directory.
+如果你把技能安装到了其他位置，也请备份该自定义目录。
 
-## Manual recovery steps
+## 手动恢复步骤
 
-1. Fully close Antigravity.
-2. Remove the offending skill or package from your Antigravity skill install.
-   Default path:
+1. 完全关闭 Antigravity。
+2. 从 Antigravity 的技能安装目录中移除引发问题的技能或技能包。
+   默认路径：
 
    ```text
    %USERPROFILE%\.gemini\antigravity\plugins\skills
    ```
 
-3. Delete the stored browser database folders if they exist:
+3. 如以下已存储的浏览器数据库文件夹存在，请删除：
 
    ```text
    %USERPROFILE%\.gemini\antigravity-browser-profile\Default\Local Storage
@@ -41,41 +41,41 @@ If you installed skills into a different location, also back up that custom dire
    %USERPROFILE%\.gemini\antigravity-browser-profile\Default\IndexedDB
    ```
 
-4. Delete the Antigravity app storage folders if they exist:
+4. 如以下 Antigravity 应用存储文件夹存在，请删除：
 
    ```text
    %AppData%\antigravity\Local Storage
    %AppData%\antigravity\Session Storage
    ```
 
-5. Clear your Windows temp directory:
+5. 清空 Windows 临时目录：
 
    ```text
    %TEMP%
    ```
 
-6. Restart Antigravity.
-7. Reinstall only the skills you actually need, or switch your integration to lazy loading with explicit limits.
+6. 重启 Antigravity。
+7. 只重新安装你真正需要的技能，或将你的集成改为带显式上限的懒加载。
 
-## Recommended prevention
+## 推荐的预防措施
 
-- Do not concatenate every `SKILL.md` into one system prompt.
-- Use the stable manifest contract:
-  - `skills_index.json` as canonical discovery source;
-  - `data/skills_index.json` only as compatibility mirror.
-- Load `SKILL.md` files only when a skill is actually requested.
-- Set explicit limits for skills per turn.
-- Prefer `overflowBehavior: "error"` in the reference Jetski/Gemini loader so the host fails clearly instead of silently overfilling the context window.
-- See the schema and contract details in [`discovery-manifest.md`](discovery-manifest.md).
+- 不要把所有 `SKILL.md` 拼接进同一个系统提示。
+- 使用稳定的清单契约：
+  - 以 `skills_index.json` 作为规范的发现来源；
+  - `data/skills_index.json` 仅作为兼容性镜像。
+- 仅在某项技能被真正请求时才加载其 `SKILL.md` 文件。
+- 为每轮加载的技能数量设置显式上限。
+- 在参考实现 Jetski/Gemini 加载器中优先使用 `overflowBehavior: "error"`，让宿主明确报错，而不是静默地撑爆上下文窗口。
+- schema 与契约细节见 [`discovery-manifest.md`](discovery-manifest.md)。
 
-See:
+另见：
 
 - [`docs/integrations/jetski-cortex.md`](../integrations/jetski-cortex.md)
 - [`docs/integrations/jetski-gemini-loader/README.md`](../integrations/jetski-gemini-loader/README.md)
 
-## Optional Windows batch helper
+## 可选的 Windows 批处理辅助脚本
 
-The following script is adapted from the community recovery workflow shared by [@DiggaX](https://github.com/DiggaX) in [issue #274](https://github.com/sickn33/agentic-awesome-skills/issues/274). Review it before running it.
+以下脚本改编自 [@DiggaX](https://github.com/DiggaX) 在 [issue #274](https://github.com/sickn33/agentic-awesome-skills/issues/274) 中分享的社区恢复流程。运行前请先审阅。
 
 ```bat
 @echo off

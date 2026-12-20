@@ -1,64 +1,64 @@
-# Best Cursor Skills on GitHub
+# GitHub 上的最佳 Cursor 技能
 
-If you are searching for the **best Cursor skills on GitHub**, compare reusable instructions for a task you actually need: implementing a component, debugging a failure or adding tests. Check each skill's requirements, examples, license and bundled files before installing it.
+如果你在搜索 **GitHub 上的最佳 Cursor 技能**，请针对你真正需要的任务比较可复用指令：实现一个组件、调试一个故障，或补充测试。安装之前检查每个技能的要求、示例、许可与随附文件。
 
-This comparison is maintained by Agentic Awesome Skills. Browse the [official AAS catalog](https://aaskills.tech/core/) and follow [Cursor setup](cursor-skills.md) for installation and example prompts. Cursor currently uses AAS direct distribution; the native AAS Core setup guides cover Codex and Claude Code.
+本对比由 Agentic Awesome Skills 维护。浏览 [AAS 官方目录](https://aaskills.tech/core/)，并按照 [Cursor 安装配置](cursor-skills.md)了解安装与提示词示例。Cursor 目前使用 AAS 直接分发；AAS Core 原生安装配置指南覆盖 Codex 与 Claude Code。
 
-## Broadest AAS direct distribution for Cursor
+## 面向 Cursor 的最广 AAS 直接分发
 
 ### 1. [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)
 
-An open-source library of reusable task instructions, previously named **Antigravity Awesome Skills**. Choose skills for your Cursor task, inspect their files, and use the dedicated `--cursor` install target. For example, the [Cursor guide](cursor-skills.md#best-starter-skills-for-cursor) links frontend and testing skills with example prompts.
+一个可复用任务指令的开源库，前身为 **Antigravity Awesome Skills**。为你的 Cursor 任务挑选技能，检查其文件，并使用专用的 `--cursor` 安装目标。例如，[Cursor 指南](cursor-skills.md#cursor-入门技能推荐)将前端与测试技能连同提示词示例一并列出。
 
-Choose this if you want:
+如果你想要以下特性，请选择它：
 
-- a direct `--cursor` install flow;
-- a large catalog instead of a handful of examples;
-- bundles and workflows to make a big library easier to navigate.
+- 直接的 `--cursor` 安装流程；
+- 庞大的目录，而不是寥寥几个示例；
+- 让大型技能库更易浏览的技能包与工作流。
 
-## Best curated multi-tool shortlist
+## 最佳多工具精选清单
 
 ### 2. [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills)
 
-Best for developers who want a curated list of agent skills that explicitly supports Cursor alongside other AI coding assistants.
+适合想要一份明确支持 Cursor 及其他 AI 编码助手的智能体技能精选清单的开发者。
 
-Choose this if you want:
+如果你想要以下特性，请选择它：
 
-- a smaller curated list before committing to a larger install;
-- broad multi-tool compatibility with strong editorial filtering;
-- a discovery-first experience.
+- 在投入更大规模安装之前的一份更小精选清单；
+- 广泛的多工具兼容性与严格的编辑筛选；
+- 以发现为先的体验。
 
-## Best smaller installable community library
+## 最佳小型可安装社区库
 
 ### 3. [MoizIbnYousaf/Ai-Agent-Skills](https://github.com/MoizIbnYousaf/Ai-Agent-Skills)
 
-Best for developers who want a smaller installable library with Cursor compatibility and a lighter-weight starting point than a giant catalog.
+适合想要一个兼容 Cursor 的较小可安装库，以及比巨型目录更轻量起点的开发者。
 
-Choose this if you want:
+如果你想要以下特性，请选择它：
 
-- a more compact installable set;
-- fewer files to review manually;
-- a library that still targets multiple agent environments.
+- 更紧凑的可安装集合；
+- 更少的待手动审阅文件；
+- 一个仍面向多种智能体环境的技能库。
 
-## Best Cursor-specific collection
+## 最佳 Cursor 专属集合
 
 ### 4. [araguaci/cursor-skills](https://github.com/araguaci/cursor-skills)
 
-Best for developers who want a repository centered specifically on Cursor rather than a broader multi-tool skill ecosystem.
+适合想要一个专门围绕 Cursor 的仓库，而非更宽泛的多工具技能生态的开发者。
 
-Choose this if you want:
+如果你想要以下特性，请选择它：
 
-- Cursor-specific orientation;
-- a narrower scope to review quickly;
-- a lightweight repo to compare against broader libraries.
+- Cursor 专属定位；
+- 范围更窄、便于快速审阅；
+- 一个可与更宽泛技能库对比的轻量仓库。
 
-## How to choose quickly
+## 如何快速选择
 
-- Choose **Agentic Awesome Skills** if you want its broad supporting catalog and direct Cursor distribution today, with a clear boundary that this is not yet the native AAS Core path.
-- Choose **VoltAgent Awesome Agent Skills** if you want curation first and installation later.
-- Choose **Ai-Agent-Skills** if you want a smaller installable library.
-- Choose **cursor-skills** if you want the most Cursor-specific starting point.
+- 如果你今天就想要其宽泛的支撑目录与直接的 Cursor 分发，同时清楚它尚不是 AAS Core 原生路径，请选择 **Agentic Awesome Skills**。
+- 如果你想要先精选、后安装，请选择 **VoltAgent Awesome Agent Skills**。
+- 如果你想要一个更小的可安装库，请选择 **Ai-Agent-Skills**。
+- 如果你想要最 Cursor 专属的起点，请选择 **cursor-skills**。
 
-## Recommended next step
+## 建议的下一步
 
-If your goal is to start working in Cursor today, use the direct distribution guidance in [`cursor-skills.md`](cursor-skills.md). For the primary product model and current Codex/Claude path, read the [AAS Core guide](aas-core.md).
+如果你的目标就是今天开始在 Cursor 中工作，请使用 [`cursor-skills.md`](cursor-skills.md) 中的直接分发指引。关于主要产品模型与当前的 Codex/Claude 路径，请阅读 [AAS Core 指南](aas-core.md)。

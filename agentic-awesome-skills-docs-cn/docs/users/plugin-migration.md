@@ -1,18 +1,18 @@
-# Consolidated plugin offer
+# 整合后的插件供给
 
-The editorial offer contains 30 focused packs plus the full-library plugin. Both Codex and Claude marketplaces derive their entries from the same editorial manifest. The 28 overlapping packs are merged into existing destinations, not offered as duplicate compatibility plugins. No canonical skill is deleted.
+编辑精选供给包含 30 个聚焦技能包以及全库插件。Codex 与 Claude 两个市场的条目均派生自同一份编辑精选清单。28 个重叠技能包被合并进现有目的地，而不是以重复的兼容插件形式提供。未删除任何权威技能。
 
-The Web App and Design Studio destination IDs are shortened to `web-app` and `design-studio` so Codex qualified skill names remain within the existing 64-character limit. Their former AAS IDs are lookup aliases only; use the new marketplace entries when migrating.
+Web App 与 Design Studio 的目的地 ID 缩短为 `web-app` 和 `design-studio`，使 Codex 的限定技能名保持在现有 64 字符上限之内。它们原先的 AAS ID 仅作查找别名；迁移时请使用新的市场条目。
 
-## Existing installations
+## 现有安装
 
-Existing installed copies are not automatically replaced or removed. Update the marketplace, inspect the destination pack, install it with your host's normal plugin controls, then disable or uninstall the retired pack to avoid duplicate skill activation. Do not uninstall your old pack until the replacement has been verified. The full-library plugin is unchanged.
+已安装的旧副本不会被自动替换或移除。请更新市场，查看目的地技能包，通过宿主的常规插件控件安装它，然后停用或卸载已退役的技能包，以避免技能重复激活。在验证替换结果之前，不要卸载旧技能包。全库插件保持不变。
 
-Old bundle IDs and former names remain lookup aliases for the activation helper. They resolve to the entire consolidated pack, which may contain more skills than the old pack. They are not installable marketplace aliases; neither Codex nor Claude is claimed to redirect plugin IDs automatically. No account, external connector or credentials are configured by this migration.
+旧技能包 ID 与旧名称仍作为激活助手的查找别名。它们会解析到整个整合后的技能包，其中包含的技能可能多于旧技能包。它们不是可安装的市场别名；Codex 与 Claude 均未声称会自动重定向插件 ID。本次迁移不会配置任何账号、外部连接器或凭据。
 
-## Replacements
+## 替换对照
 
-| Former pack / ID | Replacement | Stable destination ID |
+| 原技能包 / ID | 替代技能包 | 稳定目的地 ID |
 | --- | --- | --- |
 | Security Engineer (`security-engineer`) | AAS Security Engineer | `aas-security-engineer` |
 | Security Developer (`security-developer`) | AAS Secure App Builder | `aas-secure-app-builder` |
@@ -45,10 +45,10 @@ Old bundle IDs and former names remain lookup aliases for the activation helper.
 | AAS Web App Builder (`aas-web-app-builder`) | AAS Web App Builder | `web-app` |
 | AAS Product Design Studio (`aas-product-design-studio`) | AAS Product Design Studio | `design-studio` |
 
-## Choosing between remaining packs
+## 在其余技能包之间选择
 
-Shared individual skills do not create duplicate packs. Security Engineer assesses authorized targets; Secure App Builder implements defensive controls; Privacy & Compliance Engineering maps data controls and evidence. Product Design Studio prepares visual direction; Web App Builder implements browser features; Mobile App Builder implements mobile features. Backend & API Platform covers cross-stack service architecture and contract lifecycle; Python Development covers Python language and framework implementation. Data Analytics & Business Intelligence interprets metrics and decisions; Data Engineering Platform builds ingestion and transformation pipelines. SaaS Launch & Revenue covers product launch and pricing; Marketing, SEO & Growth covers acquisition content. AI Product & Evaluation Ops defines feature success and evaluation; Agent & MCP Builder implements agent tools and workflows.
+共享的单个技能不会造成技能包重复。Security Engineer 负责评估已授权的目标；Secure App Builder 负责实现防御性控制措施；Privacy & Compliance Engineering 负责梳理数据控制与证据。Product Design Studio 负责确定视觉方向；Web App Builder 负责实现浏览器端功能；Mobile App Builder 负责实现移动端功能。Backend & API Platform 覆盖跨技术栈的服务架构与契约生命周期；Python Development 覆盖 Python 语言与框架层面的实现。Data Analytics & Business Intelligence 负责解读指标与决策；Data Engineering Platform 负责构建摄取与转换流水线。SaaS Launch & Revenue 覆盖产品发布与定价；Marketing, SEO & Growth 覆盖获客内容。AI Product & Evaluation Ops 负责定义功能成功标准与评估；Agent & MCP Builder 负责实现智能体工具与工作流。
 
-Odoo ERP, Makepad Builder, Systems Programming, Indie Game Dev, OSS Maintainer, Skill Author and Essentials retain distinct jobs. Other overlapping historical specializations have been absorbed rather than kept as parallel packs.
+Odoo ERP、Makepad Builder、Systems Programming、Indie Game Dev、OSS Maintainer、Skill Author 与 Essentials 仍保有各自独立的职责。其他重叠的历史专项方向已被吸收合并，而不是作为并列技能包保留。
 
-This consolidation is source maintenance. Installation availability follows the next published release; the immutable 19.6.0 marketplace and package are not rewritten.
+本次整合属于源码层面的维护。安装可用性要等下一个发布版本才会生效；不可变的 19.6.0 市场与软件包不会被改写。
