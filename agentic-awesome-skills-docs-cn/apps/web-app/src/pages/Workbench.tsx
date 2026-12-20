@@ -35,6 +35,9 @@ type ImportState<T> =
 
 const EMPTY_IMPORT_STATE = { status: 'empty' } as const;
 
+const KIND_LABEL: Record<WorkbenchArtifactKind, string> = { stack: '技术栈', plan: '计划', evidence: '证据' };
+const SOURCE_LABEL: Record<'paste' | 'file' | 'example' | 'plugin', string> = { paste: '粘贴', file: '文件', example: '示例', plugin: '插件' };
+
 function matchesKind<K extends WorkbenchArtifactKind>(
   artifact: ParsedWorkbenchArtifact,
   kind: K,
@@ -44,7 +47,7 @@ function matchesKind<K extends WorkbenchArtifactKind>(
 
 function parseExpectedArtifact<K extends WorkbenchArtifactKind>(input: string, kind: K): ArtifactOf<K> {
   const artifact = parseWorkbenchArtifact(input, kind);
-  if (!matchesKind(artifact, kind)) throw new WorkbenchImportError(`Expected a ${kind} artifact.`);
+  if (!matchesKind(artifact, kind)) throw new WorkbenchImportError(`应为${KIND_LABEL[kind]}产物。`);
   return artifact;
 }
 
@@ -54,7 +57,7 @@ function verifyArtifact(artifact: ParsedWorkbenchArtifact): Promise<void> | unde
       return undefined;
     case 'plan':
       return verifyPlanDigest(artifact.value).then((matches) => {
-        if (!matches) throw new WorkbenchImportError('Plan digest does not match its canonical payload.');
+        if (!matches) throw new WorkbenchImportError('计划摘要与其规范载荷不匹配。');
       });
     case 'evidence':
       return verifySelectionEvidence(artifact.value);
@@ -62,7 +65,7 @@ function verifyArtifact(artifact: ParsedWorkbenchArtifact): Promise<void> | unde
 }
 
 function displayError(error: unknown): string {
-  return error instanceof WorkbenchImportError ? error.message : 'The artifact could not be reviewed.';
+  return error instanceof WorkbenchImportError ? error.message : '无法审阅该产物。';
 }
 
 function shortDigest(value: string): string {
@@ -85,10 +88,10 @@ function DefinitionList({ entries }: { entries: Array<[string, React.ReactNode]>
 function ProfileReview({ profile }: { profile: StackManifestReview['profile'] }): React.ReactElement {
   return (
     <DefinitionList entries={[
-      ['Project type', profile.projectType ?? 'Not declared'],
-      ['Languages', profile.languages.length > 0 ? profile.languages.join(', ') : 'None declared'],
-      ['Frameworks', profile.frameworks.length > 0 ? profile.frameworks.join(', ') : 'None declared'],
-      ['Constraints', profile.constraints.length > 0 ? profile.constraints.join(', ') : 'None declared'],
+      ['项目类型', profile.projectType ?? '未声明'],
+      ['语言', profile.languages.length > 0 ? profile.languages.join(', ') : '未声明'],
+      ['框架', profile.frameworks.length > 0 ? profile.frameworks.join(', ') : '未声明'],
+      ['约束', profile.constraints.length > 0 ? profile.constraints.join(', ') : '未声明'],
     ]} />
   );
 }
@@ -98,45 +101,45 @@ function StackReview({ stack }: { stack: StackManifestReview }): React.ReactElem
     <article className="workbench-review" aria-labelledby="stack-review-title">
       <header className="workbench-review__heading">
         <div>
-          <p>Structurally valid stack manifest</p>
+          <p>技术栈清单结构校验通过</p>
           <h2 id="stack-review-title">{stack.name}</h2>
         </div>
         <span>Schema v{stack.schemaVersion}</span>
       </header>
 
       <section aria-labelledby="stack-catalog-title">
-        <h3 id="stack-catalog-title">Pinned catalog</h3>
-        <p className="workbench-review__note">Declared identity only. This browser view does not download catalog bytes or prove their integrity.</p>
+        <h3 id="stack-catalog-title">锁定的目录</h3>
+        <p className="workbench-review__note">仅展示声明的标识信息。此浏览器视图不会下载目录字节内容，也不会证明其完整性。</p>
         <DefinitionList entries={[
-          ['Package', <code>{stack.catalog.package}</code>],
-          ['Version', <code>{stack.catalog.version}</code>],
-          ['Integrity', <code title={stack.catalog.integrity}>{shortDigest(stack.catalog.integrity)}</code>],
+          ['包', <code>{stack.catalog.package}</code>],
+          ['版本', <code>{stack.catalog.version}</code>],
+          ['完整性', <code title={stack.catalog.integrity}>{shortDigest(stack.catalog.integrity)}</code>],
         ]} />
       </section>
 
       <div className="workbench-review__columns">
         <section aria-labelledby="stack-targets-title">
-          <h3 id="stack-targets-title">Targets</h3>
+          <h3 id="stack-targets-title">目标</h3>
           <ul className="workbench-review__rows">
             {stack.targets.map((target) => <li key={`${target.host}:${target.scope}`}><strong>{target.host}</strong><span>{target.scope}</span></li>)}
           </ul>
         </section>
         <section aria-labelledby="stack-profile-title">
-          <h3 id="stack-profile-title">Agent-saved project profile</h3>
+          <h3 id="stack-profile-title">智能体保存的项目画像</h3>
           <ProfileReview profile={stack.profile} />
         </section>
       </div>
 
       <div className="workbench-review__columns">
         <section aria-labelledby="stack-goals-title">
-          <h3 id="stack-goals-title">Project goals</h3>
+          <h3 id="stack-goals-title">项目目标</h3>
           <ul className="workbench-review__code-list">
             {stack.profile.goals.map((goal) => <li key={goal}><code>{goal}</code></li>)}
           </ul>
         </section>
         <section aria-labelledby="stack-skills-title">
-          <h3 id="stack-skills-title">Agent-selected skills <span>{stack.skills.length}</span></h3>
-          {stack.skills.length === 0 ? <p className="workbench-review__empty">No skills selected.</p> : (
+          <h3 id="stack-skills-title">智能体选定的技能 <span>{stack.skills.length}</span></h3>
+          {stack.skills.length === 0 ? <p className="workbench-review__empty">未选定任何技能。</p> : (
             <ol className="workbench-review__code-list">
               {stack.skills.map((skill) => <li key={skill.id}><code>{skill.id}</code></li>)}
             </ol>
@@ -153,30 +156,30 @@ function PlanReviewView({ plan }: { plan: PlanReview }): React.ReactElement {
     <article className="workbench-review" aria-labelledby="plan-review-title">
       <header className="workbench-review__heading">
         <div>
-          <p>Structurally valid plan · digest verified</p>
-          <h2 id="plan-review-title">Single-target change review</h2>
+          <p>计划结构校验通过 · 摘要已验证</p>
+          <h2 id="plan-review-title">单目标变更审阅</h2>
         </div>
         <span>Schema v{plan.schemaVersion}</span>
       </header>
 
       <section aria-labelledby="plan-bindings-title">
-        <h3 id="plan-bindings-title">Bound identities</h3>
+        <h3 id="plan-bindings-title">已绑定的标识</h3>
         <DefinitionList entries={[
-          ['Plan digest (verified)', <code title={plan.digest}>{shortDigest(plan.digest)}</code>],
-          ['Manifest digest', <code title={payload.manifestDigest}>{shortDigest(payload.manifestDigest)}</code>],
-          ['Catalog', <><code>{payload.catalog.package}@{payload.catalog.version}</code><br /><code title={payload.catalog.integrity}>{shortDigest(payload.catalog.integrity)}</code></>],
-          ['Runtime', <><code>{payload.runtime.package}@{payload.runtime.version}</code><br /><code title={payload.runtime.closureDigest}>{shortDigest(payload.runtime.closureDigest)}</code></>],
-          ['Installed state', <code title={payload.installedState.digest}>{shortDigest(payload.installedState.digest)}</code>],
+          ['计划摘要（已验证）', <code title={plan.digest}>{shortDigest(plan.digest)}</code>],
+          ['清单摘要', <code title={payload.manifestDigest}>{shortDigest(payload.manifestDigest)}</code>],
+          ['目录', <><code>{payload.catalog.package}@{payload.catalog.version}</code><br /><code title={payload.catalog.integrity}>{shortDigest(payload.catalog.integrity)}</code></>],
+          ['运行时', <><code>{payload.runtime.package}@{payload.runtime.version}</code><br /><code title={payload.runtime.closureDigest}>{shortDigest(payload.runtime.closureDigest)}</code></>],
+          ['安装状态', <code title={payload.installedState.digest}>{shortDigest(payload.installedState.digest)}</code>],
         ]} />
       </section>
 
       <div className="workbench-review__columns">
         <section aria-labelledby="plan-version-title">
-          <h3 id="plan-version-title">Producer versions</h3>
+          <h3 id="plan-version-title">生成方版本</h3>
           <DefinitionList entries={[
-            ['Protocol', payload.versions.protocolVersion],
+            ['协议', payload.versions.protocolVersion],
             ['Core', payload.versions.coreVersion],
-            ['Catalog schema', payload.versions.catalogSchemaVersion],
+            ['目录 Schema', payload.versions.catalogSchemaVersion],
           ]} />
         </section>
         <section aria-labelledby="plan-target-title">

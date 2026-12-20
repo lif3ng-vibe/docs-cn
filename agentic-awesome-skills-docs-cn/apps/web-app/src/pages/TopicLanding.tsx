@@ -17,20 +17,20 @@ export function TopicLanding(): React.ReactElement {
     return (
       <div className="topic-missing">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
-          Topic guide
+          专题指南
         </p>
         <h1 className="mt-3 text-2xl font-bold tracking-normal text-slate-900 dark:text-slate-100">
-          Topic guide not found
+          未找到专题指南
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          This catalog guide is not available. Browse the current topic pages or return to the full skills catalog.
+          该专题指南不存在。浏览现有的专题页，或回到完整的技能目录。
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             to="/core"
             className="inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
           >
-            Browse all skills
+            浏览全部技能
           </Link>
           {seoLandingPages.slice(0, 2).map((landing) => (
             <Link
@@ -86,7 +86,7 @@ export function TopicLanding(): React.ReactElement {
 
         <aside className="topic-intent">
           <h2 className="text-base font-semibold tracking-normal text-slate-900 dark:text-slate-100">
-            Search intent covered
+            覆盖的搜索意图
           </h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {page.keywords.map((keyword) => (
@@ -119,10 +119,10 @@ export function TopicLanding(): React.ReactElement {
 
       <section className="topic-continue" aria-labelledby="recommended-skills-title">
         <h2 id="recommended-skills-title" className="text-xl font-bold tracking-normal text-slate-900 dark:text-slate-100">
-          Recommended skills for this workflow
+          此工作流推荐的技能
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          These catalog entries are selected from the current library using editorial picks and deterministic topic matching.
+          这些目录条目按编辑精选与确定性的专题匹配，从当前技能库中选出。
         </p>
         <div className="mt-5 grid gap-3 md:grid-cols-2">
           {curatedSkills.map((skill) => (
@@ -141,10 +141,10 @@ export function TopicLanding(): React.ReactElement {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-xl font-bold tracking-normal text-slate-900 dark:text-slate-100">
-              Continue exploring the catalog
+              继续探索目录
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              The topic pages are entry points. The full catalog and plugin index remain the fastest way to compare the live skill library.
+              专题页只是入口。要比较实时技能库，完整目录与插件索引始终是最快的路径。
             </p>
           </div>
           <Link
@@ -152,12 +152,12 @@ export function TopicLanding(): React.ReactElement {
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
           >
             <Icon name="search" size={16} className="h-4 w-4" />
-            Search all skills
+            搜索全部技能
           </Link>
         </div>
         <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
           <h2 className="text-base font-semibold tracking-normal text-slate-900 dark:text-slate-100">
-            Related topic guides
+            相关专题指南
           </h2>
           <div className="mt-3 flex flex-wrap gap-3">
             {relatedTopicPages.map((landing) => (

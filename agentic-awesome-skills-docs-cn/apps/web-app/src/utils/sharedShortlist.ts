@@ -26,7 +26,7 @@ export function buildSharedShortlistUrl(ids: string[], version: string, origin: 
   const payload: SharedShortlist = { format: 1, version, ids };
   if (!isSharedShortlist(payload)) throw new Error(`Share between 1 and ${MAX_SHARED_SKILLS} distinct skill IDs.`);
   const fragment = `selection=${encodeURIComponent(JSON.stringify(payload))}`;
-  if (fragment.length > MAX_FRAGMENT_LENGTH) throw new Error('This selection is too large to share in a link.');
+  if (fragment.length > MAX_FRAGMENT_LENGTH) throw new Error('这份选择太大，无法通过链接分享。');
   const url = new URL(`${baseUrl.replace(/\/?$/, '/')}share/`, origin);
   url.hash = fragment;
   return url.href;

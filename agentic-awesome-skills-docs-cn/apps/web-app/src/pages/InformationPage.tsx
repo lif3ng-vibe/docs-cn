@@ -39,7 +39,7 @@ export default function InformationPage(): React.ReactElement {
       <p className="information-page__lede">{page.lede}</p>
       {page.action && <a className="information-page__action" href={page.action.href}>{page.action.label} ↗</a>}
     </header>
-    <nav className="information-page__outline" aria-label="On this page">{page.sections.map((section, index) => <a key={section.title} href={`${page.path}#section-${index}`}>{section.title}</a>)}</nav>
+    <nav className="information-page__outline" aria-label="本页目录">{page.sections.map((section, index) => <a key={section.title} href={`${page.path}#section-${index}`}>{section.title}</a>)}</nav>
     <div className="information-page__sections">{page.sections.map((section, index) => <section key={section.title} id={`section-${index}`} aria-labelledby={`heading-${index}`}>
       <h2 id={`heading-${index}`}>{section.title}</h2><p>{section.body}</p>
       <div className="information-page__links">{section.links.map((link) => link.href.startsWith('/') ? <Link key={link.href} to={link.href}>{link.label} →</Link> : <a key={link.href} href={link.href}>{link.label} ↗</a>)}</div>

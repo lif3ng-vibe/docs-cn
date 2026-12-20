@@ -31,9 +31,9 @@ function fetchMarkdownOnce(url: string, scope: string): Promise<string> {
   if (existing) return existing;
 
   const request = fetch(url).then(async (response) => {
-    if (!response.ok) throw new Error(`Request failed (${response.status}) for ${url}`);
+    if (!response.ok) throw new Error(`请求失败（${response.status}）：${url}`);
     const text = await response.text();
-    if (looksLikeHtmlDocument(text)) throw new Error(`HTML fallback returned instead of markdown for ${url}`);
+    if (looksLikeHtmlDocument(text)) throw new Error(`返回了 HTML 兜底页面而非 markdown：${url}`);
     return text;
   });
 
@@ -178,14 +178,14 @@ export function SkillDetail(): React.ReactElement {
         }
 
         if (markdown === null) {
-          throw lastError || new Error('Skill file not found');
+          throw lastError || new Error('未找到技能文件');
         }
 
         setContent(markdown);
       } catch (err) {
         if (!active) return;
         console.error('Failed to load skill content', err);
-        setError(err instanceof Error ? err.message : 'Could not load skill content.');
+        setError(err instanceof Error ? err.message : '无法加载技能内容。');
       } finally {
         if (active) setContentLoading(false);
       }
@@ -212,7 +212,7 @@ export function SkillDetail(): React.ReactElement {
       await navigator.clipboard.writeText(text);
     } catch {
       if (mounted.current) {
-        setCopyError('Clipboard unavailable. Select and copy the text directly from this page.');
+        setCopyError('剪贴板不可用。请直接在本页选中并复制文本。');
       }
       return;
     }
@@ -248,18 +248,18 @@ export function SkillDetail(): React.ReactElement {
       <div className="relative flex min-h-[55vh] flex-col items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white px-4 text-center shadow-sm dark:border-slate-800 dark:bg-slate-950">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.12),transparent_52%)] dark:bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.22),transparent_55%)]" />
         <div className="relative">
-          <h2 className="mb-2 text-xl font-bold text-slate-900 dark:text-slate-100">Error Loading Skill</h2>
-          <p className="text-slate-600 dark:text-slate-400">{catalogError ? 'The catalog could not be loaded. Please try again.' : 'Skill not found in registry.'}</p>
+          <h2 className="mb-2 text-xl font-bold text-slate-900 dark:text-slate-100">技能加载出错</h2>
+          <p className="text-slate-600 dark:text-slate-400">{catalogError ? '目录加载失败，请重试。' : '注册表中未找到该技能。'}</p>
           {catalogError && (
             <button type="button" onClick={() => void refreshSkills()} className="mt-5 inline-flex rounded-full bg-teal-600 px-4 py-2 text-sm font-semibold text-white">
-              Retry loading catalog
+              重试加载目录
             </button>
           )}
           <Link
             to={backToCatalog}
             className="mt-5 inline-flex items-center rounded-full border border-slate-300/80 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-teal-300 hover:text-teal-600 dark:border-slate-700 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:text-teal-300"
           >
-            Back to Catalog
+            返回目录
           </Link>
         </div>
       </div>
@@ -281,16 +281,16 @@ export function SkillDetail(): React.ReactElement {
     return (
       <div className="mx-auto max-w-2xl rounded-2xl border border-red-200/70 bg-white p-10 text-center shadow-sm dark:border-red-500/20 dark:bg-slate-950">
         <Icon name="alertTriangle" size={48} className="mx-auto mb-4 h-12 w-12 text-red-500" />
-        <h2 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white">Failed to Load Content</h2>
-        <p className="text-slate-500 mt-2">{error || 'Skill details could not be loaded.'}</p>
+        <h2 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white">内容加载失败</h2>
+        <p className="text-slate-500 mt-2">{error || '无法加载技能详情。'}</p>
         <button
           onClick={() => setRetryToken((value) => value + 1)}
           className="mt-6 inline-flex items-center justify-center rounded-full bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-700"
         >
-          Retry loading content
+          重试加载内容
         </button>
         <Link to={backToCatalog} className="mt-8 inline-flex items-center font-medium text-teal-600 hover:underline">
-          <Icon name="arrowLeft" size={16} className="mr-2 h-4 w-4" /> Back to Catalog
+          <Icon name="arrowLeft" size={16} className="mr-2 h-4 w-4" /> 返回目录
         </Link>
       </div>
     );
@@ -305,7 +305,7 @@ export function SkillDetail(): React.ReactElement {
           className="group relative mb-5 inline-flex items-center text-sm font-medium text-slate-600 transition-colors hover:text-teal-600 dark:text-slate-300 dark:hover:text-teal-300"
         >
           <Icon name="arrowLeft" size={16} className="mr-1 h-4 w-4 transform transition-transform group-hover:-translate-x-1" />
-          Back to Catalog
+          返回目录
         </Link>
 
         <div className="skill-detail__summary">
@@ -321,7 +321,7 @@ export function SkillDetail(): React.ReactElement {
               )}
               {skill.date_added && (
                 <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-700 dark:bg-green-900/50 dark:text-green-300">
-                  Added {skill.date_added}
+                  收录于 {skill.date_added}
                 </span>
               )}
             </div>
@@ -344,7 +344,7 @@ export function SkillDetail(): React.ReactElement {
               className="flex min-w-[148px] items-center justify-center space-x-2 rounded-full border border-teal-700 px-4 py-2.5 font-medium text-teal-800 transition-colors hover:bg-teal-50 dark:border-teal-400 dark:text-teal-200 dark:hover:bg-teal-950/40"
             >
               <Icon name="check" size={16} />
-              <span>{skill && shortlistIds.includes(skill.id) ? 'In Shortlist' : 'Add to Shortlist'}</span>
+              <span>{skill && shortlistIds.includes(skill.id) ? '已在候选清单' : '加入候选清单'}</span>
             </button>
             <button
               onClick={copyToClipboard}
@@ -353,7 +353,7 @@ export function SkillDetail(): React.ReactElement {
               {copied
                 ? <Icon name="check" size={16} className="h-4 w-4 text-green-600 dark:text-green-400" />
                 : <Icon name="copy" size={16} className="h-4 w-4" />}
-              <span>{copied ? 'Copied!' : 'Copy @Skill'}</span>
+              <span>{copied ? '已复制！' : '复制 @Skill'}</span>
             </button>
             <button
               onClick={copyFullToClipboard}
@@ -362,7 +362,7 @@ export function SkillDetail(): React.ReactElement {
               {copiedFull
                 ? <Icon name="check" size={16} className="h-4 w-4 text-green-400" />
                 : <Icon name="fileCode" size={16} className="h-4 w-4" />}
-              <span>{copiedFull ? 'Copied SKILL.md!' : 'Copy SKILL.md'}</span>
+              <span>{copiedFull ? '已复制 SKILL.md！' : '复制 SKILL.md'}</span>
             </button>
           </div>
         </div>
@@ -371,10 +371,10 @@ export function SkillDetail(): React.ReactElement {
         <div className="skill-detail__install-and-context">
           <div className="mb-4 border border-slate-300 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-slate-900">
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Canonical skill ID
+              技能规范 ID
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Give this exact ID to your agent when it selects an AAS Core stack, or use it when reviewing a proposed stack. Workbench reviews completed stack and plan artifacts; it does not compose or install them.
+              当智能体选择 AAS Core 技术栈时，请把这个确切的 ID 提供给它；审核候选技术栈时也可以使用它。Workbench 负责审核已完成的 stack 与 plan 产物，不会进行编排或安装。
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <code className="inline-block border border-slate-800 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-50">
@@ -384,31 +384,31 @@ export function SkillDetail(): React.ReactElement {
                 to={toIndexableRoutePath('/workbench')}
                 className="inline-flex items-center border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-800 transition-colors hover:bg-teal-50 dark:border-teal-400 dark:text-teal-200 dark:hover:bg-teal-950/40"
               >
-                Review Core artifacts
+                审核 Core 产物
               </Link>
             </div>
           </div>
 
           {copyError ? <p role="alert">{copyError}</p> : null}
           <label htmlFor="context" className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-            Interactive Prompt Builder (Optional)
+            交互式提示词构建器（可选）
           </label>
           <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">
-            Add specific details below (e.g. &quot;Use React 19 and Tailwind&quot;). Copy @Skill attaches your context. Copy SKILL.md copies the original file only.
+            在下方补充具体要求（例如 &quot;Use React 19 and Tailwind&quot;）。复制 @Skill 会附带你的上下文；复制 SKILL.md 仅复制原始文件。
           </p>
           <textarea
             id="context"
             rows={3}
             className="w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-            placeholder="Type your specific task requirements here..."
+            placeholder="在此输入你的具体任务要求……"
             value={customContext}
             onChange={(e) => setCustomContext(e.target.value)}
           />
-          <section className="skill-requirements-panel" aria-label="Setup and provenance">
-            <h2>Before you use this skill</h2>
+          <section className="skill-requirements-panel" aria-label="要求与来源">
+            <h2>使用该技能前</h2>
             <SkillRequirements skill={skill} />
-            <a href={skillBundleUrl(skill.path)}>Browse all skill files · v{catalogVersion}</a>
-            <p>Copy SKILL.md includes the original file only, without your optional prompt context. Linked scripts, templates, and references open in the same repository release.</p>
+            <a href={skillBundleUrl(skill.path)}>浏览全部技能文件 · v{catalogVersion}</a>
+            <p>复制 SKILL.md 仅包含原始文件，不含你可选填写的提示词上下文。链接的脚本、模板与参考文档均在同一仓库发布版本中打开。</p>
           </section>
         </div>
       </div>
@@ -418,7 +418,7 @@ export function SkillDetail(): React.ReactElement {
           {frontmatterRows.length > 0 && (
             <div className="mb-6">
               <p className="mb-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-                Skill Metadata
+                技能元数据
               </p>
               <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
                 <table className="min-w-full border-collapse text-left text-sm">
@@ -463,41 +463,41 @@ export function SkillDetail(): React.ReactElement {
             </Suspense>
           </div>
         </article>
-        <aside className="skill-detail__toc" aria-label="On this page">
-          <h2>On this page</h2>
+        <aside className="skill-detail__toc" aria-label="本页目录">
+          <h2>本页目录</h2>
           {headingLinks.length > 0 ? (
             <nav>
               {headingLinks.map((heading) => <a key={heading.id} href={`${window.location.href.split('#')[0]}#${heading.id}`}>{heading.label}</a>)}
             </nav>
-          ) : <p>Skill documentation</p>}
+          ) : <p>技能文档</p>}
           <dl>
-            <div><dt>Canonical ID</dt><dd>{skill.id}</dd></div>
-            <div><dt>Category</dt><dd>{skill.category}</dd></div>
-            <div><dt>Risk</dt><dd>{skill.risk || 'unknown'}</dd></div>
-            {skill.source && <div><dt>Source</dt><dd>{skill.source}</dd></div>}
-            {skill.date_added && <div><dt>Added</dt><dd>{skill.date_added}</dd></div>}
+            <div><dt>规范 ID</dt><dd>{skill.id}</dd></div>
+            <div><dt>分类</dt><dd>{skill.category}</dd></div>
+            <div><dt>风险</dt><dd>{skill.risk || '未知'}</dd></div>
+            {skill.source && <div><dt>来源</dt><dd>{skill.source}</dd></div>}
+            {skill.date_added && <div><dt>收录日期</dt><dd>{skill.date_added}</dd></div>}
           </dl>
         </aside>
       </div>
       {relatedTopicPages.length > 0 && (
         <section className="skill-detail__related">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
-            Related topic guides
+            相关专题指南
           </p>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                Place @{skill.name} in the larger AAS catalog
+                在更大的 AAS 目录中定位 @{skill.name}
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                These entry points connect this skill to installable agentic skills, the GitHub repository, and focused plugin packs.
+                这些入口将本技能与可安装的智能体技能、GitHub 仓库以及各类插件与技能包关联起来。
               </p>
             </div>
             <Link
               to={toIndexableRoutePath('/topics/github-ai-skills-repository')}
               className="inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
             >
-              GitHub skills guide
+              GitHub 技能指南
             </Link>
           </div>
           <div className="mt-5 grid gap-3 md:grid-cols-3">
@@ -524,9 +524,9 @@ export function SkillDetail(): React.ReactElement {
 
       {recommendedSkills.length > 0 && (
         <section className="skill-detail__related" aria-labelledby="related-skills-title">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Suggested next</p>
-          <h2 id="related-skills-title" className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Similar skills to consider</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">Suggestions are based on shared catalog category and tags, not a claim that one skill replaces another.</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">接下来推荐</p>
+          <h2 id="related-skills-title" className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">值得考虑的相似技能</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">推荐基于相同的目录分类与标签，并不表示某个技能可以替代另一个。</p>
           <div className="mt-5 grid gap-3 md:grid-cols-3">
             {recommendedSkills.map((recommended) => (
               <Link key={recommended.id} to={toIndexableRoutePath(`/skill/${recommended.id}`)} state={catalogNavigationState(location)} className="rounded-xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-4 transition-colors hover:border-slate-400 dark:border-slate-800 dark:from-slate-950 dark:to-slate-900 dark:hover:border-slate-600">

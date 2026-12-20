@@ -6,9 +6,9 @@ import plan from '../../../../docs/examples/workflows/mcp-contract/plan.json';
 import './CoreRecordedExample.css';
 
 const stages = [
-  { name: 'Goal', description: 'Your agent works on a goal' },
-  { name: 'Agent selection', description: 'It chooses skill IDs from the catalog' },
-  { name: 'Plan preview', description: 'Review the plan before changing anything' },
+  { name: '目标', description: '你的智能体围绕一个目标工作' },
+  { name: '智能体选择', description: '它从目录中选定技能 ID' },
+  { name: '计划预览', description: '在做任何改动之前先审阅计划' },
 ];
 const featuredIds = ['mcp-builder', 'javascript-pro', 'invariant-guard'];
 const additionalIds = stack.skills.map((skill) => skill.id).filter((id) => !featuredIds.includes(id));

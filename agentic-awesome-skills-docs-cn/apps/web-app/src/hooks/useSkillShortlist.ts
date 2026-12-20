@@ -49,7 +49,7 @@ export function useSkillShortlist() {
       // most recent saved IDs, not the snapshot at the last render.
       const current = parseIds(readStoredValue());
       if (current === null) {
-        setSaveError('Unable to save. Your existing shortlist could not be read and was left unchanged.');
+        setSaveError('无法保存。你已有的候选清单读取失败，内容保持不变。');
         return false;
       }
       const next = [...new Set(change(current).filter(isCatalogSkillId))];
@@ -60,7 +60,7 @@ export function useSkillShortlist() {
       setSaveError('');
       return true;
     } catch {
-      setSaveError('Unable to save your shortlist. Check browser storage and try again.');
+      setSaveError('无法保存候选清单。请检查浏览器存储后重试。');
       return false;
     }
   }, []);

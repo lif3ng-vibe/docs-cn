@@ -26,7 +26,7 @@ for (const batch of fs.readdirSync(MAPS)) {
     for (const line of text.split('\n')) {
       const m = line.match(/^\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(\S+)\s*$/);
       if (!m || m[1] === '原英文标题') continue;
-      const enAnchor = siteSlug(m[1].trim());
+      const enAnchor = siteSlug(m[1].trim().replace(/^#+\s*/, ''));
       if (enAnchor) table.set(enAnchor, m[3].trim());
     }
     if (table.size) maps.set(slug, table);
@@ -48,8 +48,10 @@ for (const file of fs.readdirSync(DOCS)) {
   const ownMap = maps.get(slug);
   let out = src.replace(anchorRe, (whole, page, anchor) => {
     const target = page.replace(/\.md$/, '');
+    // 已回修过的锚点（含 CJK）或目标页未翻译：保持原样，跳过
+    if (/\p{Script=Han}/u.test(anchor)) return whole;
     const table = maps.get(target);
-    if (!table) return whole; // 目标页未翻译：保持原样
+    if (!table) return whole;
     const hit = table.get(anchor.toLowerCase());
     if (!hit) { unresolved.push(`${file} -> ${page}#${anchor}`); return whole; }
     if (hit === anchor) return whole;
@@ -59,6 +61,7 @@ for (const file of fs.readdirSync(DOCS)) {
   });
   if (ownMap) {
     out = out.replace(bareRe, (whole, anchor) => {
+      if (/\p{Script=Han}/u.test(anchor)) return whole;
       const hit = ownMap.get(anchor.toLowerCase());
       if (!hit || hit === anchor) return whole; // 已是中文或非英文标题引用
       rewritten += 1;

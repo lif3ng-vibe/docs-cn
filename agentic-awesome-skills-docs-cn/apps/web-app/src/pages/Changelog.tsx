@@ -38,9 +38,9 @@ async function loadArchive(signal: AbortSignal) {
   return bodies;
 }
 
-const formatDate = (value: string) => new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const formatDate = (value: string) => new Date(value).toLocaleDateString('zh-CN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 export default function Changelog() {
-  usePageMeta({ title: 'Changelog | AAS', description: 'Browse AAS release notes, from the first version to today.', canonicalPath: '/changelog/', jsonLd: (url: string) => ({ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Changelog', url }) });
+  usePageMeta({ title: '更新日志 | AAS', description: '浏览 AAS 的发布说明——从第一个版本到今天。', canonicalPath: '/changelog/', jsonLd: (url: string) => ({ '@context': 'https://schema.org', '@type': 'WebPage', name: '更新日志', url }) });
   const [params] = useSearchParams();
   const [query, setQuery] = useState('');
   const [year, setYear] = useState('all');
@@ -79,30 +79,30 @@ export default function Changelog() {
   ), [index, search, year]);
   const searching = needsArchive && Boolean(search) && !failed;
   return <div className="changelog-page brand-wrap">
-    <header className="changelog-heading"><div><h1>Changelog</h1><p>AAS releases, from the first version to today.</p></div><a className="changelog-github" href="https://github.com/sickn33/agentic-awesome-skills/releases"><GithubLogo size={24} aria-hidden="true"/><span>GitHub releases<small>{releases.length} published versions</small></span></a></header>
+    <header className="changelog-heading"><div><h1>更新日志</h1><p>AAS 的发布记录，从第一个版本到今天。</p></div><a className="changelog-github" href="https://github.com/sickn33/agentic-awesome-skills/releases"><GithubLogo size={24} aria-hidden="true"/><span>GitHub 发布<small>已发布 {releases.length} 个版本</small></span></a></header>
     {needsArchive && failed && <p role="alert" className="release-missing">
-      Older release notes could not be loaded. Search covers titles, tags and available notes.
-      {' '}<button type="button" onClick={() => setFailed(false)}>Retry loading notes</button>
+      较早的发布说明加载失败。搜索覆盖标题、标签与可用的说明。
+      {' '}<button type="button" onClick={() => setFailed(false)}>重试加载说明</button>
     </p>}
-    <div className="changelog-layout"><aside className="release-browser" aria-label="Browse releases">
-      <button className="release-mobile-toggle" type="button" aria-expanded={browseOpen} aria-controls="release-browser-fields" onClick={() => setBrowseOpen(value => !value)}>Browse {releases.length} releases <span aria-hidden="true">{browseOpen ? '−' : '+'}</span></button><div id="release-browser-fields" className="release-browser-fields" data-open={browseOpen}><label htmlFor="release-search">Search releases</label><input id="release-search" type="search" placeholder="Version, skill or change" value={query} onChange={e => { setQuery(e.target.value); setLimit(30); }}/>
-      <div className="release-filters"><label htmlFor="release-year">Year</label><select id="release-year" value={year} onChange={e => {setYear(e.target.value); setLimit(30);}}><option value="all">All years</option>{years.map(y => <option key={y}>{y}</option>)}</select><span role="status">{searching ? 'Searching release notes…' : `${matches.length} releases`}</span></div>
-      <nav className="release-list" aria-label="Release versions">{matches.slice(0,limit).map((r,index) => <Fragment key={r.id}>{(index === 0 || matches[index-1].publishedAt.slice(0,7) !== r.publishedAt.slice(0,7)) && <div className="release-month">{new Date(r.publishedAt).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})}</div>}<Link onClick={openRelease} preventScrollReset to={`?version=${encodeURIComponent(r.tag)}`} aria-current={selected.id===r.id ? 'page' : undefined}><span>{r.tag}{r.prerelease && <small>Pre-release</small>}<time dateTime={r.publishedAt}>{new Date(r.publishedAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})}</time></span>{r.title !== r.tag && <div className="release-list-name">{r.title}</div>}</Link></Fragment>)}{!searching && matches.length === 0 && <div className="release-empty"><p>{needsArchive && failed ? 'No matches in available notes.' : 'No releases found.'}</p><button onClick={() => {setQuery(''); setYear('all'); setLimit(30);}}>Clear filters</button></div>}{matches.length > limit && <button type="button" onClick={() => setLimit(n => n+30)}>Show older releases ({matches.length-limit})</button>}</nav>
-      <small className="release-sync">GitHub archive synced {formatDate(headers.fetchedAt)}</small></div>
+    <div className="changelog-layout"><aside className="release-browser" aria-label="浏览发布版本">
+      <button className="release-mobile-toggle" type="button" aria-expanded={browseOpen} aria-controls="release-browser-fields" onClick={() => setBrowseOpen(value => !value)}>浏览全部 {releases.length} 个版本 <span aria-hidden="true">{browseOpen ? '−' : '+'}</span></button><div id="release-browser-fields" className="release-browser-fields" data-open={browseOpen}><label htmlFor="release-search">搜索版本</label><input id="release-search" type="search" placeholder="版本、技能或变更" value={query} onChange={e => { setQuery(e.target.value); setLimit(30); }}/>
+      <div className="release-filters"><label htmlFor="release-year">年份</label><select id="release-year" value={year} onChange={e => {setYear(e.target.value); setLimit(30);}}><option value="all">全部年份</option>{years.map(y => <option key={y}>{y}</option>)}</select><span role="status">{searching ? '正在搜索发布说明……' : `${matches.length} 个版本`}</span></div>
+      <nav className="release-list" aria-label="版本列表">{matches.slice(0,limit).map((r,index) => <Fragment key={r.id}>{(index === 0 || matches[index-1].publishedAt.slice(0,7) !== r.publishedAt.slice(0,7)) && <div className="release-month">{new Date(r.publishedAt).toLocaleDateString('zh-CN',{month:'long',year:'numeric',timeZone:'UTC'})}</div>}<Link onClick={openRelease} preventScrollReset to={`?version=${encodeURIComponent(r.tag)}`} aria-current={selected.id===r.id ? 'page' : undefined}><span>{r.tag}{r.prerelease && <small>预发布</small>}<time dateTime={r.publishedAt}>{new Date(r.publishedAt).toLocaleDateString('zh-CN',{day:'numeric',month:'short',timeZone:'UTC'})}</time></span>{r.title !== r.tag && <div className="release-list-name">{r.title}</div>}</Link></Fragment>)}{!searching && matches.length === 0 && <div className="release-empty"><p>{needsArchive && failed ? '可用说明中没有匹配项。' : '没有找到版本。'}</p><button onClick={() => {setQuery(''); setYear('all'); setLimit(30);}}>清除筛选</button></div>}{matches.length > limit && <button type="button" onClick={() => setLimit(n => n+30)}>显示更早的版本（{matches.length-limit}）</button>}</nav>
+      <small className="release-sync">GitHub 存档同步于 {formatDate(headers.fetchedAt)}</small></div>
     </aside>
-    <article className="release-detail" id="release-detail" key={selected.id} aria-label={`Release ${selected.tag}`}>
-      {requested && requested !== selected.tag && <p role="status" className="release-missing">Version not found. Showing the latest release.</p>}
+    <article className="release-detail" id="release-detail" key={selected.id} aria-label={`发布版本 ${selected.tag}`}>
+      {requested && requested !== selected.tag && <p role="status" className="release-missing">未找到该版本。正在显示最新发布。</p>}
       <header className="release-cover">
-        <div className="release-meta"><span className="release-version">{selected.tag}</span><span className="release-status">{selected.prerelease ? 'Pre-release' : selected.id===releases.find(r=>!r.prerelease)?.id ? 'Latest release' : 'Release'}</span></div>
+        <div className="release-meta"><span className="release-version">{selected.tag}</span><span className="release-status">{selected.prerelease ? '预发布' : selected.id===releases.find(r=>!r.prerelease)?.id ? '最新发布' : '发布版本'}</span></div>
         <div className="release-title"><h2>{presentation.title}</h2></div>
-        <div className="release-cover-bottom"><time dateTime={selected.publishedAt}>{formatDate(selected.publishedAt)}</time><a className="release-source" href={selected.url}><GithubLogo size={20} aria-hidden="true"/>View on GitHub</a></div>
+        <div className="release-cover-bottom"><time dateTime={selected.publishedAt}>{formatDate(selected.publishedAt)}</time><a className="release-source" href={selected.url}><GithubLogo size={20} aria-hidden="true"/>在 GitHub 查看</a></div>
       </header>
       <div className="release-notes" aria-busy={body === undefined && !failed}>
         {body === undefined
-          ? <p>{failed ? 'Open the original notes on GitHub or retry above.' : 'Loading release notes…'}</p>
-          : <Markdown remarkPlugins={[remarkGfm]} skipHtml components={{ h1: props => <h3>{props.children}</h3>, h2: props => <h3>{props.children}</h3>, img: props => <a href={props.src}>{props.alt || 'View image on GitHub'}</a>, a: props => <a {...props} href={props.href?.startsWith('/') ? `https://github.com${props.href}` : props.href} /> }}>{presentation.body || 'No release notes were provided for this version.'}</Markdown>}
+          ? <p>{failed ? '可到 GitHub 查看原始发布说明，或在上方重试。' : '正在加载发布说明……'}</p>
+          : <Markdown remarkPlugins={[remarkGfm]} skipHtml components={{ h1: props => <h3>{props.children}</h3>, h2: props => <h3>{props.children}</h3>, img: props => <a href={props.src}>{props.alt || '在 GitHub 查看图片'}</a>, a: props => <a {...props} href={props.href?.startsWith('/') ? `https://github.com${props.href}` : props.href} /> }}>{presentation.body || '该版本没有提供发布说明。'}</Markdown>}
       </div>
-      <nav className="release-adjacent" aria-label="Adjacent releases">{selectedIndex > 0 && <Link preventScrollReset onClick={openRelease} to={`?version=${encodeURIComponent(releases[selectedIndex-1].tag)}`}><span>Newer release</span>{' '}<strong>{releases[selectedIndex-1].tag}</strong></Link>}{selectedIndex < releases.length-1 && <Link preventScrollReset onClick={openRelease} to={`?version=${encodeURIComponent(releases[selectedIndex+1].tag)}`}><span>Older release</span>{' '}<strong>{releases[selectedIndex+1].tag}</strong></Link>}</nav>
+      <nav className="release-adjacent" aria-label="相邻版本">{selectedIndex > 0 && <Link preventScrollReset onClick={openRelease} to={`?version=${encodeURIComponent(releases[selectedIndex-1].tag)}`}><span>更新的版本</span>{' '}<strong>{releases[selectedIndex-1].tag}</strong></Link>}{selectedIndex < releases.length-1 && <Link preventScrollReset onClick={openRelease} to={`?version=${encodeURIComponent(releases[selectedIndex+1].tag)}`}><span>更早的版本</span>{' '}<strong>{releases[selectedIndex+1].tag}</strong></Link>}</nav>
     </article></div>
   </div>;
 }

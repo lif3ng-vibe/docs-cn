@@ -85,7 +85,7 @@ export function SkillProvider({ children }: { children: React.ReactNode }) {
             }
 
             if (!Array.isArray(data)) {
-                throw lastError || new Error('Unable to load skills.json from any known source');
+                throw lastError || new Error('无法从任何已知来源加载 skills.json');
             }
 
             setSkills(data);
@@ -96,7 +96,7 @@ export function SkillProvider({ children }: { children: React.ReactNode }) {
             );
         } catch (err) {
             if (signal.aborted) return;
-            const message = err instanceof Error ? err.message : 'Unable to load the skills catalog.';
+            const message = err instanceof Error ? err.message : '无法加载技能目录。';
             setError(message);
             console.error('SkillContext: Failed to load skills', err);
         } finally {

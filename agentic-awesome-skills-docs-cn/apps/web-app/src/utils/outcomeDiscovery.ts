@@ -2,12 +2,12 @@ import type { Skill } from '../types';
 import compatibilityAliases from '../../../../docs/contributors/content-aliases.json';
 
 export const OUTCOME_PRESETS = [
-  { label: 'Fix a bug', goal: 'Systematic debugging and regression testing' },
-  { label: 'Ship a web feature', goal: 'Build an accessible React interface with tests' },
-  { label: 'Review security', goal: 'Review application security and authentication vulnerabilities' },
-  { label: 'Understand my data', goal: 'Data analysis, data quality and dashboard design' },
-  { label: 'Improve conversion', goal: 'Improve landing page conversion with copywriting and experiments' },
-  { label: 'Prepare a release', goal: 'Release review and deployment checklist' },
+  { label: '修一个 bug', goal: '系统性调试与回归测试' },
+  { label: '上线一个 Web 功能', goal: '构建无障碍的 React 界面并配好测试' },
+  { label: '审阅安全性', goal: '评审应用安全与认证漏洞' },
+  { label: '读懂数据', goal: '数据分析、数据质量与仪表盘设计' },
+  { label: '提升转化', goal: '用文案与实验改进落地页转化' },
+  { label: '准备发布', goal: '发布评审与部署清单' },
 ] as const;
 
 const STOP_WORDS = new Set('a an and are as at be by for from how i in is it me my of on or our the this to want with without un una e di del della per con che il la le lo gli da come mio voglio'.split(' '));

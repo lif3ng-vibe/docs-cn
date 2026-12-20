@@ -7,7 +7,7 @@ function read(): SkillCollection[] {
 }
 function snapshot(): { collections: SkillCollection[]; error: string } {
   try { return { collections: read(), error: '' }; }
-  catch { return { collections: [], error: 'Saved collections could not be read. Browser storage may be unavailable or the stored file may be invalid.' }; }
+  catch { return { collections: [], error: '无法读取已保存的合集。浏览器存储可能不可用，或存储的文件无效。' }; }
 }
 export function useSkillCollections() {
   const [state, setState] = useState(snapshot);
@@ -28,7 +28,7 @@ export function useSkillCollections() {
       window.dispatchEvent(new Event(COLLECTIONS_EVENT));
       return true;
     } catch (cause) {
-      setState((previous) => ({ ...previous, error: `Collections were not saved. ${cause instanceof Error ? cause.message : 'Browser storage is unavailable.'}` }));
+      setState((previous) => ({ ...previous, error: `合集未保存。${cause instanceof Error ? cause.message : '浏览器存储不可用。'}` }));
       return false;
     }
   }, []);

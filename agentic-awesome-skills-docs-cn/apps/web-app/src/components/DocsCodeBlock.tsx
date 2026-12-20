@@ -6,9 +6,9 @@ export default function DocsCodeBlock({ children, ...props }: ComponentPropsWith
   async function copy() {
     try {
       await navigator.clipboard.writeText(code.current?.textContent ?? '');
-      setMessage('Code copied.');
+      setMessage('代码已复制。');
     } catch {
-      setMessage('Clipboard unavailable. Select and copy the code below.');
+      setMessage('剪贴板不可用。请选择并复制下面的代码。');
     }
   }
   return <div className="docs-code">

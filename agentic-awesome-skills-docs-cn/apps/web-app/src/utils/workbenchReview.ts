@@ -147,62 +147,62 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function record(value: unknown, path: string): Record<string, unknown> {
-  if (!isRecord(value)) fail(`${path} must be an object.`);
+  if (!isRecord(value)) fail(`${path} 必须是对象。`);
   return value;
 }
 
 function exactKeys(value: Record<string, unknown>, allowed: readonly string[], required: readonly string[], path: string): void {
   for (const key of Object.keys(value)) {
-    if (FORBIDDEN_KEYS.has(key)) fail(`${path} contains a forbidden property.`);
-    if (!allowed.includes(key)) fail(`${path} contains unsupported property "${key.slice(0, 80)}".`);
+    if (FORBIDDEN_KEYS.has(key)) fail(`${path} 含有被禁止的属性。`);
+    if (!allowed.includes(key)) fail(`${path} 含有不受支持的属性"${key.slice(0, 80)}"。`);
   }
   for (const key of required) {
-    if (!Object.prototype.hasOwnProperty.call(value, key)) fail(`${path}.${key} is required.`);
+    if (!Object.prototype.hasOwnProperty.call(value, key)) fail(`${path}.${key} 为必填项。`);
   }
 }
 
 function text(value: unknown, path: string, maxLength = 256): string {
   if (typeof value !== 'string' || value.length === 0 || value.length > maxLength) {
-    fail(`${path} must be a non-empty string of at most ${maxLength} characters.`);
+    fail(`${path} 必须是不超过 ${maxLength} 个字符的非空字符串。`);
   }
   return value;
 }
 
 function nonEmptyText(value: unknown, path: string): string {
-  if (typeof value !== 'string' || value.length === 0) fail(`${path} must be a non-empty string.`);
+  if (typeof value !== 'string' || value.length === 0) fail(`${path} 必须是非空字符串。`);
   return value;
 }
 
 function literal<T extends string | number>(value: unknown, expected: T, path: string): T {
-  if (value !== expected) fail(`${path} must equal ${JSON.stringify(expected)}.`);
+  if (value !== expected) fail(`${path} 必须等于 ${JSON.stringify(expected)}。`);
   return expected;
 }
 
 function bool(value: unknown, path: string): boolean {
-  if (typeof value !== 'boolean') fail(`${path} must be a boolean.`);
+  if (typeof value !== 'boolean') fail(`${path} 必须是布尔值。`);
   return value;
 }
 
 function digest(value: unknown, path: string): string {
   const parsed = text(value, path, 71);
-  if (!DIGEST_PATTERN.test(parsed)) fail(`${path} must be a sha256 digest.`);
+  if (!DIGEST_PATTERN.test(parsed)) fail(`${path} 必须是 sha256 摘要。`);
   return parsed;
 }
 
 function id(value: unknown, path: string): string {
   const parsed = text(value, path, 256);
-  if (!ID_PATTERN.test(parsed)) fail(`${path} is not a valid AAS identifier.`);
+  if (!ID_PATTERN.test(parsed)) fail(`${path} 不是有效的 AAS 标识符。`);
   return parsed;
 }
 
 function stringArray(value: unknown, path: string, options: { min?: number; max: number; ids?: boolean; itemMaxLength?: number }): string[] {
   if (!Array.isArray(value) || value.length < (options.min ?? 0) || value.length > options.max) {
-    fail(`${path} must contain ${options.min ?? 0} to ${options.max} items.`);
+    fail(`${path} 必须包含 ${options.min ?? 0} 到 ${options.max} 个条目。`);
   }
   const parsed = value.map((entry, index) => options.ids
     ? id(entry, `${path}[${index}]`)
     : text(entry, `${path}[${index}]`, options.itemMaxLength ?? 256));
-  if (new Set(parsed).size !== parsed.length) fail(`${path} must not contain duplicates.`);
+  if (new Set(parsed).size !== parsed.length) fail(`${path} 不得包含重复项。`);
   return parsed;
 }
 
@@ -226,8 +226,8 @@ function parseCatalog(value: unknown, path: string, mode: CatalogValidationMode)
   const integrity = runtime
     ? text(entry.integrity, `${path}.integrity`, 512)
     : digest(entry.integrity, `${path}.integrity`);
-  if (mode === 'stack' && !PACKAGE_PATTERN.test(packageName)) fail(`${path}.package is not a valid package name.`);
-  if (mode === 'stack' && !VERSION_PATTERN.test(version)) fail(`${path}.version is not a valid version.`);
+  if (mode === 'stack' && !PACKAGE_PATTERN.test(packageName)) fail(`${path}.package 不是有效的包名。`);
+  if (mode === 'stack' && !VERSION_PATTERN.test(version)) fail(`${path}.version 不是有效的版本号。`);
   return runtime
     ? { package: packageName, version, integrity, closureDigest: digest(entry.closureDigest, `${path}.closureDigest`) }
     : { package: packageName, version, integrity };
@@ -237,8 +237,8 @@ function parseTarget(value: unknown, path: string, planned = false): Target & { 
   const entry = record(value, path);
   const keys = planned ? ['host', 'scope', 'adapterVersion', 'identityDigest'] : ['host', 'scope'];
   exactKeys(entry, keys, keys, path);
-  if (typeof entry.host !== 'string' || !HOSTS.has(entry.host)) fail(`${path}.host must be codex or claude.`);
-  if (typeof entry.scope !== 'string' || !SCOPES.has(entry.scope)) fail(`${path}.scope must be project or user.`);
+  if (typeof entry.host !== 'string' || !HOSTS.has(entry.host)) fail(`${path}.host 必须是 codex 或 claude。`);
+  if (typeof entry.scope !== 'string' || !SCOPES.has(entry.scope)) fail(`${path}.scope 必须是 project 或 user。`);
   const base = { host: entry.host as Target['host'], scope: entry.scope as Target['scope'] };
   return planned
     ? { ...base, adapterVersion: text(entry.adapterVersion, `${path}.adapterVersion`, 64), identityDigest: digest(entry.identityDigest, `${path}.identityDigest`) }
@@ -275,12 +275,12 @@ function checkDepth(root: unknown): void {
   while (stack.length > 0) {
     const current = stack.pop();
     if (!current) break;
-    if (current.depth > WORKBENCH_MAX_JSON_DEPTH) fail(`JSON nesting exceeds ${WORKBENCH_MAX_JSON_DEPTH} levels.`);
+    if (current.depth > WORKBENCH_MAX_JSON_DEPTH) fail(`JSON 嵌套超过 ${WORKBENCH_MAX_JSON_DEPTH} 层。`);
     if (Array.isArray(current.value)) {
       for (const child of current.value) stack.push({ value: child, depth: current.depth + 1 });
     } else if (isRecord(current.value)) {
       for (const [key, child] of Object.entries(current.value)) {
-        if (FORBIDDEN_KEYS.has(key)) fail('JSON contains a forbidden property.');
+        if (FORBIDDEN_KEYS.has(key)) fail('JSON 含有被禁止的属性。');
         stack.push({ value: child, depth: current.depth + 1 });
       }
     }
@@ -292,18 +292,18 @@ function parseStack(value: unknown): StackManifestReview {
   const keys = ['schemaVersion', 'name', 'catalog', 'targets', 'profile', 'skills'];
   exactKeys(root, keys, keys, 'stack');
   const name = text(root.name, 'stack.name', 128);
-  if (!NAME_PATTERN.test(name)) fail('stack.name contains unsupported characters.');
-  if (!Array.isArray(root.targets) || root.targets.length < 1 || root.targets.length > 8) fail('stack.targets must contain 1 to 8 targets.');
+  if (!NAME_PATTERN.test(name)) fail('stack.name 含有不受支持的字符。');
+  if (!Array.isArray(root.targets) || root.targets.length < 1 || root.targets.length > 8) fail('stack.targets 必须包含 1 到 8 个目标。');
   const targets = root.targets.map((target, index) => parseTarget(target, `stack.targets[${index}]`));
   const targetKeys = targets.map((target) => `${target.host}:${target.scope}`);
-  if (new Set(targetKeys).size !== targetKeys.length) fail('stack.targets must not contain duplicates.');
-  if (!Array.isArray(root.skills) || root.skills.length > 128) fail('stack.skills must contain at most 128 entries.');
+  if (new Set(targetKeys).size !== targetKeys.length) fail('stack.targets 不得包含重复项。');
+  if (!Array.isArray(root.skills) || root.skills.length > 128) fail('stack.skills 最多包含 128 个条目。');
   const skills = root.skills.map((skill, index) => {
     const entry = record(skill, `stack.skills[${index}]`);
     exactKeys(entry, ['id'], ['id'], `stack.skills[${index}]`);
     return { id: id(entry.id, `stack.skills[${index}].id`) };
   });
-  if (new Set(skills.map((skill) => skill.id)).size !== skills.length) fail('stack.skills must not contain duplicate IDs.');
+  if (new Set(skills.map((skill) => skill.id)).size !== skills.length) fail('stack.skills 不得包含重复 ID。');
   return {
     schemaVersion: literal(root.schemaVersion, 2, 'stack.schemaVersion'),
     name,
@@ -322,7 +322,7 @@ function parseOperation(value: unknown, path: string): PlanOperation {
   const entry = record(value, path);
   const keys = ['kind', 'skillId', 'sourceTreeDigest', 'expectedTreeDigest', 'resultTreeDigest', 'backupRequired'];
   exactKeys(entry, keys, keys, path);
-  if (typeof entry.kind !== 'string' || !OPERATION_KINDS.has(entry.kind)) fail(`${path}.kind is unsupported.`);
+  if (typeof entry.kind !== 'string' || !OPERATION_KINDS.has(entry.kind)) fail(`${path}.kind 不受支持。`);
   return {
     kind: entry.kind as PlanOperation['kind'],
     skillId: id(entry.skillId, `${path}.skillId`),
@@ -354,7 +354,7 @@ function parsePlan(value: unknown): PlanReview {
 
   const installedState = record(payload.installedState, 'plan.payload.installedState');
   exactKeys(installedState, ['digest', 'entries'], ['digest', 'entries'], 'plan.payload.installedState');
-  if (!Array.isArray(installedState.entries) || installedState.entries.length > 128) fail('plan.payload.installedState.entries must contain at most 128 entries.');
+  if (!Array.isArray(installedState.entries) || installedState.entries.length > 128) fail('plan.payload.installedState.entries 最多包含 128 个条目。');
   const installedEntries = installedState.entries.map((installed, index) => {
     const entry = record(installed, `plan.payload.installedState.entries[${index}]`);
     const keys = ['skillId', 'treeDigest', 'catalogIntegrity'];
@@ -366,8 +366,8 @@ function parsePlan(value: unknown): PlanReview {
     };
   });
 
-  if (!Array.isArray(payload.operations) || payload.operations.length > 256) fail('plan.payload.operations must contain at most 256 operations.');
-  if (!Array.isArray(payload.overrides) || payload.overrides.length > 128) fail('plan.payload.overrides must contain at most 128 overrides.');
+  if (!Array.isArray(payload.operations) || payload.operations.length > 256) fail('plan.payload.operations 最多包含 256 个操作。');
+  if (!Array.isArray(payload.overrides) || payload.overrides.length > 128) fail('plan.payload.overrides 最多包含 128 个覆盖项。');
   const stateCommit = record(payload.stateCommit, 'plan.payload.stateCommit');
   exactKeys(stateCommit, ['previousDigest', 'nextDigest', 'position'], ['previousDigest', 'nextDigest', 'position'], 'plan.payload.stateCommit');
 
@@ -418,7 +418,7 @@ function rejectDuplicateJsonProperties(input: string): void {
     else if (token === ':' && current) current.expectingKey = false;
     else if (token.startsWith('"') && current?.expectingKey) {
       const key = JSON.parse(token) as string;
-      if (current.keys.has(key)) fail('Artifact contains a duplicate JSON property.');
+      if (current.keys.has(key)) fail('产物中含有重复的 JSON 属性。');
       current.keys.add(key);
     }
   }
@@ -426,19 +426,19 @@ function rejectDuplicateJsonProperties(input: string): void {
 
 export function parseWorkbenchArtifact(input: string, expectedKind: WorkbenchArtifactKind): ParsedWorkbenchArtifact {
   const byteLength = utf8ByteLength(input);
-  if (byteLength === 0) fail('Paste or select a JSON artifact first.');
+  if (byteLength === 0) fail('请先粘贴或选择一个 JSON 产物。');
   if (byteLength > WORKBENCH_MAX_IMPORT_BYTES) fail(`Artifact exceeds the ${WORKBENCH_MAX_IMPORT_BYTES} byte limit.`);
 
   let parsed: unknown;
   try {
     parsed = JSON.parse(input) as unknown;
   } catch {
-    fail('Artifact is not valid JSON.');
+    fail('产物不是有效的 JSON。');
   }
   rejectDuplicateJsonProperties(input);
   checkDepth(parsed);
   if (expectedKind === 'evidence') {
-    if (!validateEvidenceShape(parsed)) fail('Evidence does not match the supported selection-evidence schema.');
+    if (!validateEvidenceShape(parsed)) fail('证据不符合受支持的选择证据 schema。');
     return { kind: 'evidence', value: parsed };
   }
   return expectedKind === 'stack'
@@ -453,7 +453,7 @@ export async function readWorkbenchFile(file: File): Promise<string> {
   try {
     return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   } catch {
-    fail('Artifact must use valid UTF-8 encoding.');
+    fail('产物必须使用有效的 UTF-8 编码。');
   }
 }
 
@@ -475,21 +475,21 @@ export function canonicalWorkbenchJson(value: unknown): string {
 
 export async function verifySelectionEvidence(evidence: SelectionEvidenceReview): Promise<void> {
   const payload = evidence.payload;
-  if (await sha256WorkbenchDigest(payload) !== evidence.digest) fail('Evidence digest does not match its canonical payload.');
+  if (await sha256WorkbenchDigest(payload) !== evidence.digest) fail('证据摘要与其规范化载荷不匹配。');
   const files = payload.project.files;
   const fileMap = new Map<string, string>();
   for (const file of files) {
     if (file.path !== file.path.normalize('NFC') || /^[A-Za-z]:/.test(file.path)
       || /[\\%]/.test(file.path)
       || [...file.path].some((character) => character.charCodeAt(0) <= 0x1f || character.charCodeAt(0) === 0x7f)
-      || file.path.split('/').some((part) => !part || part === '.' || part === '..')) fail('Evidence contains an unsafe repository-relative path.');
-    if (fileMap.has(file.path) || !Number.isSafeInteger(file.size)) fail('Evidence project files contain duplicate paths or an unsafe size.');
+      || file.path.split('/').some((part) => !part || part === '.' || part === '..')) fail('证据含有不安全的仓库相对路径。');
+    if (fileMap.has(file.path) || !Number.isSafeInteger(file.size)) fail('证据的项目文件含有重复路径或不安全的大小值。');
     fileMap.set(file.path, file.sha256);
   }
   const sortedFiles = [...files].sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
   const descriptor = { schemaVersion: 1, ...(payload.project.commit ? { commit: payload.project.commit } : {}), files: sortedFiles };
   if (canonicalWorkbenchJson(files) !== canonicalWorkbenchJson(sortedFiles)
-    || await sha256WorkbenchDigest(descriptor) !== payload.project.fingerprint) fail('Evidence project fingerprint does not match its file inventory.');
+    || await sha256WorkbenchDigest(descriptor) !== payload.project.fingerprint) fail('证据的项目指纹与其文件清单不匹配。');
   const dimensionIds = new Set(payload.dimensions.map((dimension) => dimension.id));
   const canonicalDimensions = evidenceSchema.$defs.dimension.properties.id.enum;
   if (dimensionIds.size !== 10 || payload.dimensions.some((dimension, index) => dimension.id !== canonicalDimensions[index])) fail('Evidence must declare each of the ten dimensions in canonical order.');
@@ -509,15 +509,15 @@ export async function verifySelectionEvidence(evidence: SelectionEvidenceReview)
     if (capability.status === 'covered') {
       if (!capability.selectedSkillIds.length || !capability.evidence.length) fail('A covered capability needs skill IDs and project evidence.');
       capability.selectedSkillIds.forEach((skillId) => mappedSkills.add(skillId));
-    } else if (capability.selectedSkillIds.length) fail('An uncovered capability cannot claim selected skills.');
-    if (capability.status === 'catalog-gap' && !capability.evidence.length) fail('A catalog gap needs project evidence.');
+    } else if (capability.selectedSkillIds.length) fail('未覆盖的能力不能认领已选技能。');
+    if (capability.status === 'catalog-gap' && !capability.evidence.length) fail('目录缺口需要项目证据支撑。');
     for (const reference of capability.evidence) {
-      if (fileMap.get(reference.path) !== reference.sha256) fail('A capability references an unknown or mismatched project file.');
+      if (fileMap.get(reference.path) !== reference.sha256) fail('某个能力引用了未知或不匹配的项目文件。');
     }
   }
-  if (canonicalWorkbenchJson([...mappedSkills].sort()) !== canonicalWorkbenchJson([...payload.selectedSkillIds].sort())) fail('Evidence skill mappings disagree with its selected IDs.');
+  if (canonicalWorkbenchJson([...mappedSkills].sort()) !== canonicalWorkbenchJson([...payload.selectedSkillIds].sort())) fail('证据的技能映射与其所选 ID 不一致。');
   const calls = payload.processTrace.calls;
-  if (calls.some((call, index) => index > 0 && call.sequence <= calls[index - 1].sequence)) fail('Evidence trace sequences must be increasing.');
+  if (calls.some((call, index) => index > 0 && call.sequence <= calls[index - 1].sequence)) fail('证据追踪的序列号必须递增。');
   const composed = calls.find((call) => call.tool === 'compose_stack' && call.output.ok === true
     && call.output.manifestDigest === payload.manifestDigest
     && canonicalWorkbenchJson(call.input.skillIds) === canonicalWorkbenchJson(payload.selectedSkillIds)
@@ -525,7 +525,7 @@ export async function verifySelectionEvidence(evidence: SelectionEvidenceReview)
   if (!composed || !calls.some((call) => call.sequence > composed.sequence && call.tool === 'inspect_stack'
     && call.output.ok === true && call.output.status === 'valid'
     && call.input.manifestDigest === payload.manifestDigest && call.output.manifestDigest === payload.manifestDigest
-    && canonicalWorkbenchJson(call.output.selectedSkillIds) === canonicalWorkbenchJson(payload.selectedSkillIds))) fail('Evidence lacks a matching composition followed by successful inspection.');
+    && canonicalWorkbenchJson(call.output.selectedSkillIds) === canonicalWorkbenchJson(payload.selectedSkillIds))) fail('证据缺少一次匹配的组合调用及其后的成功检视。');
 }
 
 export function reviewWorkbenchEvidencePair(stack: StackManifestReview, evidence: SelectionEvidenceReview, manifestDigest: string): WorkbenchPairReview {
@@ -585,14 +585,14 @@ export function reviewWorkbenchPair(
 }
 
 export async function sha256WorkbenchDigest(value: unknown): Promise<string> {
-  if (!globalThis.crypto?.subtle) fail('This browser cannot verify artifact digests.');
+  if (!globalThis.crypto?.subtle) fail('此浏览器无法校验产物摘要。');
   const bytes = new TextEncoder().encode(canonicalWorkbenchJson(value));
   const digestBytes = new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', bytes));
   return `sha256-${Array.from(digestBytes, (byte) => byte.toString(16).padStart(2, '0')).join('')}`;
 }
 
 export async function verifyPlanDigest(plan: PlanReview): Promise<boolean> {
-  if (!globalThis.crypto?.subtle) fail('This browser cannot verify the plan digest.');
+  if (!globalThis.crypto?.subtle) fail('此浏览器无法校验计划摘要。');
   const bytes = new TextEncoder().encode(canonicalWorkbenchJson(plan.payload));
   const digestBytes = new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', bytes));
   const computed = `sha256-${Array.from(digestBytes, (byte) => byte.toString(16).padStart(2, '0')).join('')}`;

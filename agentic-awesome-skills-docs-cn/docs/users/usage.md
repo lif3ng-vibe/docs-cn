@@ -70,7 +70,7 @@ in memory, and do not apply it.
 
 ### 示例："AAS Web App Builder" 插件
 
-当你看到 [AAS Web App Builder 插件包](bundles.md#-the-aas-web-app-builder-plugin)时，它列出了：
+当你看到 [AAS Web App Builder 插件包](bundles.md#-aas-web-app-builder插件)时，它列出了：
 
 - `frontend-design`
 - `react-best-practices`

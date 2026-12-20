@@ -5,12 +5,12 @@ import './Sponsors.css';
 
 const page = pages.find((entry) => entry.path === '/sponsors/')!;
 const identities = [
-  { id: 'codex', name: 'Codex', image: 'openai.svg', category: 'Coding & maintenance' },
-  { id: 'vercel', name: 'Vercel', image: 'vercel-oss-2026.png', category: 'Web development' },
-  { id: 'snyk', name: 'Snyk', image: 'snyk.svg', category: 'Security tooling' },
-  { id: 'atlas-cloud', name: 'Atlas Cloud', image: 'atlas-cloud.svg', category: 'AI compute & model credits' },
-  { id: 'browserstack', name: 'BrowserStack', image: 'browserstack.svg', category: 'Browser & device testing' },
-  { id: 'bf16', name: 'bf16.ai', image: 'bf16.svg', category: 'Inference credits' },
+  { id: 'codex', name: 'Codex', image: 'openai.svg', category: '编码与维护' },
+  { id: 'vercel', name: 'Vercel', image: 'vercel-oss-2026.png', category: 'Web 开发' },
+  { id: 'snyk', name: 'Snyk', image: 'snyk.svg', category: '安全工具' },
+  { id: 'atlas-cloud', name: 'Atlas Cloud', image: 'atlas-cloud.svg', category: 'AI 算力与模型额度' },
+  { id: 'browserstack', name: 'BrowserStack', image: 'browserstack.svg', category: '浏览器与设备测试' },
+  { id: 'bf16', name: 'bf16.ai', image: 'bf16.svg', category: '推理额度' },
 ];
 
 export default function Sponsors(): React.ReactElement {
@@ -29,7 +29,7 @@ export default function Sponsors(): React.ReactElement {
       <h1>{page.intro}</h1>
       <div className="sponsors-intro__bottom">
         <p>{page.lede}</p>
-        <a className="sponsors-action" href={`${import.meta.env.BASE_URL}sponsors/#support-aas`}>Support AAS <span aria-hidden="true">↗</span></a>
+        <a className="sponsors-action" href={`${import.meta.env.BASE_URL}sponsors/#support-aas`}>支持 AAS <span aria-hidden="true">↗</span></a>
       </div>
     </header>
     <section id="support-aas" className="sponsors-support" aria-labelledby="sponsors-support-title">
@@ -48,7 +48,7 @@ export default function Sponsors(): React.ReactElement {
           const section = page.sections[index + 2];
           return <article key={identity.id} className="sponsor" aria-labelledby={`sponsor-${identity.id}`}>
             <div className={`sponsor__identity sponsor__identity--${identity.id}`}>
-              <img src={`${import.meta.env.BASE_URL}sponsors/${identity.image}`} alt={identity.id === 'vercel' ? 'Vercel Inc. 2026 Open Source Software Program' : identity.name} width={240} height={72} />
+              <img src={`${import.meta.env.BASE_URL}sponsors/${identity.image}`} alt={identity.id === 'vercel' ? 'Vercel Inc. 2026 开源软件计划' : identity.name} width={240} height={72} />
               {identity.id === 'codex' && <span aria-hidden="true">Codex</span>}
             </div>
             <div className="sponsor__description">
