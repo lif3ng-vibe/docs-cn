@@ -296,7 +296,7 @@ function buildPrerenderFallback({ heading, description, links }) {
     '<main data-prerender-fallback="true">',
     `<h1>${escapeHtml(heading)}</h1>`,
     `<p>${escapeHtml(description)}</p>`,
-    items ? `<nav aria-label="Related topic guides"><ul>${items}</ul></nav>` : '',
+    items ? `<nav aria-label="相关专题指南"><ul>${items}</ul></nav>` : '',
     '</main>',
   ].join('');
 }
@@ -305,26 +305,26 @@ export function buildLandingFallback({ siteBaseUrl, catalogCount }) {
   const links = [
     { href: routeToUrl('/docs/codex-cli-skills', siteBaseUrl), label: 'Codex skills' },
     { href: routeToUrl('/docs/plugins', siteBaseUrl), label: 'Codex plugins' },
-    { href: routeToUrl('/plugins/aas-core', siteBaseUrl), label: 'AAS Core plugin for Codex and ChatGPT' },
+    { href: routeToUrl('/plugins/aas-core', siteBaseUrl), label: '面向 Codex 与 ChatGPT 的 AAS Core 插件' },
     { href: routeToUrl('/docs/claude-code-skills', siteBaseUrl), label: 'Claude Code setup' },
     { href: routeToUrl('/core', siteBaseUrl), label: 'Explore the skill catalog' },
     { href: routeToUrl('/docs/aas-core', siteBaseUrl), label: 'Core, CLI and MCP reference' },
-    { href: routeToUrl('/contribute', siteBaseUrl), label: 'Support and contribute' },
-    { href: 'https://bf16.ai', label: 'Inference supported by bf16.ai' },
-    { href: routeToUrl('/changelog', siteBaseUrl), label: 'Changelog' },
+    { href: routeToUrl('/contribute', siteBaseUrl), label: '支持与参与贡献' },
+    { href: 'https://bf16.ai', label: '推理算力由 bf16.ai 提供' },
+    { href: routeToUrl('/changelog', siteBaseUrl), label: '更新日志' },
   ];
   const identityLinks = projectIdentity.links.map((link) => ({
     ...link,
     href: link.href.startsWith('/') ? routeToUrl(link.href, siteBaseUrl) : link.href,
   }));
-  return `<main data-prerender-fallback="true"><h1>Agentic Awesome Skills</h1><section aria-labelledby="identity-title"><h2 id="identity-title">About ${escapeHtml(projectIdentity.name)}</h2><p>${escapeHtml(projectIdentity.description)}</p><p>${escapeHtml(projectIdentity.licenseSummary)}</p><p>${escapeHtml(projectIdentity.nextStep)}</p><nav aria-label="Project and installation"><ul>${buildStaticLinkList(identityLinks)}</ul></nav></section><h2>Reusable skills for your AI coding agent.</h2><p>Explore ${catalogCount.toLocaleString('en-US')} reusable SKILL.md playbooks for Claude Code, Codex, Cursor and other coding agents. Set up AAS Core from a GitHub release checkout so your agent can inspect the complete catalog, record its selection and preview a plan locally.</p><section id="recorded-example"><h2>Recorded example · Preview only</h2><p>Review an MCP contract. The agent chooses exact IDs; Core records and validates the choice. Review the plan before any separate installation.</p></section><section id="get-started"><h2>Start with your agent</h2><nav>${buildStaticLinkList(links)}</nav></section></main>`;
+  return `<main data-prerender-fallback="true"><h1>Agentic Awesome Skills</h1><section aria-labelledby="identity-title"><h2 id="identity-title">关于 ${escapeHtml(projectIdentity.name)}</h2><p>${escapeHtml(projectIdentity.description)}</p><p>${escapeHtml(projectIdentity.licenseSummary)}</p><p>${escapeHtml(projectIdentity.nextStep)}</p><nav aria-label="项目与安装"><ul>${buildStaticLinkList(identityLinks)}</ul></nav></section><h2>为你的编码智能体准备的可复用技能。</h2><p>探索 ${catalogCount.toLocaleString('en-US')} 个可复用的 SKILL.md playbook，适用于 Claude Code、Codex、Cursor 及其他编码智能体。从 GitHub release 检出配置 AAS Core，让智能体检视完整目录、记录其选择并在本地预览计划。</p><section id="recorded-example"><h2>已记录示例 · 仅供预览</h2><p>审阅一份 MCP 合约：由智能体选定确切 ID，Core 记录并校验这一选择。在任何单独安装之前先审阅计划。</p></section><section id="get-started"><h2>从你的智能体开始</h2><nav>${buildStaticLinkList(links)}</nav></section></main>`;
 }
 
 function buildHomeFallback({ landingPages, siteBaseUrl, skills }) {
   const links = [
-    { href: routeToUrl('/directory', siteBaseUrl), label: 'Browse all skills A–Z' },
-    { href: routeToUrl('/workbench', siteBaseUrl), label: 'Review an AAS stack and plan' },
-    { href: routeToUrl('/plugins', siteBaseUrl), label: 'Compare specialized plugin packs' },
+    { href: routeToUrl('/directory', siteBaseUrl), label: '浏览全部技能 A–Z' },
+    { href: routeToUrl('/workbench', siteBaseUrl), label: '审阅 AAS 技术栈与计划' },
+    { href: routeToUrl('/plugins', siteBaseUrl), label: '比较专项插件包' },
     ...landingPages.filter((page) => page.slug).map((page) => ({
       href: routeToUrl(`/topics/${encodeURIComponent(page.slug)}`, siteBaseUrl),
       label: page.h1,
@@ -333,11 +333,11 @@ function buildHomeFallback({ landingPages, siteBaseUrl, skills }) {
 
   return [
     '<main data-prerender-fallback="true">',
-    '<h1>Find the skills for your next project.</h1>',
+    '<h1>为你的下一个项目找到合适的技能。</h1>',
 
     '<p>Explore reusable playbooks, inspect requirements and sources, and compare candidates.</p>',
-    `<nav aria-label="Catalog hubs"><ul>${buildStaticLinkList(links)}</ul></nav>`,
-    `<section aria-label="Catalog questions">${buildFaqItems(`${skills.length.toLocaleString('en-US')}+`).map((item) => `<h2>${escapeHtml(item.question)}</h2><p>${escapeHtml(item.answer)}</p>`).join('')}</section>`,
+    `<nav aria-label="目录入口"><ul>${buildStaticLinkList(links)}</ul></nav>`,
+    `<section aria-label="目录常见问题">${buildFaqItems(`${skills.length.toLocaleString('en-US')}+`).map((item) => `<h2>${escapeHtml(item.question)}</h2><p>${escapeHtml(item.answer)}</p>`).join('')}</section>`,
     '</main>',
   ].join('');
 }
@@ -348,13 +348,13 @@ export function buildPluginsFallback({ bundles, siteBaseUrl }) {
       href: routeToUrl(`/skill/${encodeURIComponent(skillCatalogId(skill.id))}`, siteBaseUrl),
       label: skill.id,
     }));
-    return `<section data-plugin-pack="${escapeHtml(bundle.id)}"><h2>${escapeHtml(bundle.name)}</h2><p>${escapeHtml(bundle.description)}</p><p>Pack ID: <code>${escapeHtml(bundle.id)}</code></p><h3>Included skills</h3><ul>${buildStaticLinkList(skills)}</ul></section>`;
+    return `<section data-plugin-pack="${escapeHtml(bundle.id)}"><h2>${escapeHtml(bundle.name)}</h2><p>${escapeHtml(bundle.description)}</p><p>技能包 ID：<code>${escapeHtml(bundle.id)}</code></p><h3>包含的技能</h3><ul>${buildStaticLinkList(skills)}</ul></section>`;
   });
-  return `<main data-prerender-fallback="true"><h1>AAS Packs</h1><p>Install related skills as one pack.</p><p>${bundles.length.toLocaleString('en-US')} packs. Browse packs and their included skills.</p><a href="${escapeHtml(routeToUrl('/docs/plugins', siteBaseUrl))}">Installation guide</a><p>Compare individual skills with the <a href="${escapeHtml(routeToUrl('/plugins/aas-core', siteBaseUrl))}">AAS Core plugin for Codex and ChatGPT</a>.</p>${packs.join('')}<section><h2>Using your pack</h2><p>Install it in a compatible agent, then give the agent a task. External tools and services need their own setup.</p><a href="${escapeHtml(routeToUrl('/aas-core', siteBaseUrl))}">Explore AAS Core</a><a href="${escapeHtml(routeToUrl('/core', siteBaseUrl))}">Browse all skills</a></section></main>`;
+  return `<main data-prerender-fallback="true"><h1>AAS 技能包</h1><p>把相关技能作为一个技能包安装。</p><p>共 ${bundles.length.toLocaleString('en-US')} 个技能包。浏览技能包及其包含的技能。</p><a href="${escapeHtml(routeToUrl('/docs/plugins', siteBaseUrl))}">安装配置指南</a><p>想逐个比较技能，可用<a href="${escapeHtml(routeToUrl('/plugins/aas-core', siteBaseUrl))}">面向 Codex 与 ChatGPT 的 AAS Core 插件</a>。</p>${packs.join('')}<section><h2>使用你的技能包</h2><p>把它装进兼容的智能体，然后交给它一个任务。外部工具与服务需要各自另行配置。</p><a href="${escapeHtml(routeToUrl('/aas-core', siteBaseUrl))}">探索 AAS Core</a><a href="${escapeHtml(routeToUrl('/core', siteBaseUrl))}">浏览全部技能</a></section></main>`;
 }
 
 export function buildWorkbenchFallback({ siteBaseUrl }) {
-  return `<main data-prerender-fallback="true"><h1>Review what your agent selected.</h1><p>Review the exact skills, project profile and proposed changes saved by your agent. Import <code>aas-stack.json</code>, an immutable CLI plan, and optional selection evidence.</p><p>Imports stay in memory. Enable JavaScript to import and review artifacts in this browser.</p><section><h2>Need a stack to review?</h2><ol><li><a href="${escapeHtml(routeToUrl('/core', siteBaseUrl))}">Compare skills in the catalog</a> and copy an agent brief with your goal and target.</li><li>Give the brief to your coding agent with AAS MCP configured. Let it inspect your project and select exact IDs; review its choices before saving <code>aas-stack.json</code>.</li><li>Validate the manifest and generate a preview plan with the CLI, then import both files and optional <code>aas-selection-evidence.json</code>.</li></ol><a href="${escapeHtml(routeToUrl('/docs/aas-core', siteBaseUrl))}">Configuration and preview commands</a></section><section><h2>Review surface, not an installer</h2><p>This page cannot install, apply, share, or persist an imported artifact. Files are read only after you select them. Digests check artifact consistency, not author identity or skill suitability; catalog bytes are not downloaded.</p></section></main>`;
+  return `<main data-prerender-fallback="true"><h1>审阅你的智能体选了什么。</h1><p>审阅你的智能体保存的确切技能、项目画像与拟议变更。导入 <code>aas-stack.json</code>、不可变的 CLI 计划，以及可选的选择证据。</p><p>导入仅驻留内存。启用 JavaScript 即可在本浏览器导入并审阅产物。</p><section><h2>还没有可审阅的技术栈？</h2><ol><li><a href="${escapeHtml(routeToUrl('/core', siteBaseUrl))}">在目录中比较技能</a>，复制一份包含你的目标与项目信息的智能体任务简报。</li><li>Give the brief to your coding agent with AAS MCP configured. 让智能体检视你的项目并选定确切 ID；保存 <code>aas-stack.json</code> 之前先审阅它的选择。</li><li>用 CLI 校验清单并生成预览计划，然后导入这两个文件与可选的 <code>aas-selection-evidence.json</code>。</li></ol><a href="${escapeHtml(routeToUrl('/docs/aas-core', siteBaseUrl))}">配置与预览命令</a></section><section><h2>这是审阅界面，不是安装器</h2><p>本页面不会安装、应用、分享或持久化导入的产物。文件只在你主动选择后才被读取。摘要校验的是产物一致性，而非作者身份或技能适用性；目录字节不会被下载。</p></section></main>`;
 }
 
 function buildTopicFallback({ page, landingPages, curatedSkills, siteBaseUrl }) {
@@ -379,8 +379,8 @@ function buildTopicFallback({ page, landingPages, curatedSkills, siteBaseUrl }) 
     `<h1>${escapeHtml(page.h1)}</h1>`,
     `<p>${escapeHtml(page.summary)}</p>`,
     sections,
-    skillLinks.length > 0 ? `<nav aria-label="Recommended skills"><h2>Recommended skills</h2><ul>${buildStaticLinkList(skillLinks)}</ul></nav>` : '',
-    `<nav aria-label="Related topic guides"><h2>Related topic guides</h2><ul>${buildStaticLinkList(relatedLinks)}</ul></nav>`,
+    skillLinks.length > 0 ? `<nav aria-label="推荐技能"><h2>推荐技能</h2><ul>${buildStaticLinkList(skillLinks)}</ul></nav>` : '',
+    `<nav aria-label="相关专题指南"><h2>相关专题指南</h2><ul>${buildStaticLinkList(relatedLinks)}</ul></nav>`,
     '</main>',
   ].join('');
 }
@@ -397,8 +397,8 @@ async function buildSkillFallback({ skill, landingPages, siteBaseUrl }, renderSk
   const body = await renderSkillBody(await fs.promises.readFile(sourcePath, 'utf8'), skill.path, routeToUrl(`/skill/${encodeURIComponent(skill.id)}`, siteBaseUrl));
   return buildPrerenderFallback({
     heading: `@${safeText(skill.name) || safeText(skill.id) || 'Skill'}`,
-    description: safeText(skill.description) || 'Installable skill from Agentic Awesome Skills.',
-    links: [{ href: routeToUrl('/directory', siteBaseUrl), label: 'All skills A–Z' }, ...relatedLinks],
+    description: safeText(skill.description) || '来自 Agentic Awesome Skills 的可安装技能。',
+    links: [{ href: routeToUrl('/directory', siteBaseUrl), label: '全部技能 A–Z' }, ...relatedLinks],
   }).replace('</main>', () => `<article class="markdown-body">${body}</article></main>`);
 }
 
@@ -408,8 +408,8 @@ function buildLandingMeta({ catalogCount, imageUrl, canonicalUrl }) {
     ? visibleCount.toLocaleString('en-US')
     : HOME_CATALOG_COUNT_FALLBACK.toLocaleString('en-US');
   const countLabel = `${formattedCount}+`;
-  const title = 'Agentic Awesome Skills | AI Skills & AAS Core';
-  const description = `Browse the catalog of ${countLabel} reusable skills for Codex, Claude Code, Cursor and Gemini CLI. AAS Core previews a plan from a GitHub release checkout.`;
+  const title = 'Agentic Awesome Skills | AI 技能与 AAS Core';
+  const description = `浏览收录 ${countLabel} 个可复用技能的目录，支持 Codex、Claude Code、Cursor 与 Gemini CLI。AAS Core 基于 GitHub release 检出预览计划。`;
   const catalogBaseUrl = canonicalUrl.replace(/\/$/, '');
 
   return {
@@ -474,14 +474,14 @@ function buildLandingMeta({ catalogCount, imageUrl, canonicalUrl }) {
 function buildHomeMeta({ catalogCount, imageUrl, canonicalUrl }) {
   const visibleCount = Math.max(catalogCount, HOME_CATALOG_COUNT_FALLBACK);
   const formattedCount = visibleCount.toLocaleString('en-US');
-  const title = `Skill Catalog | ${formattedCount}+ reusable skills | AAS`;
-  const description = `Explore ${formattedCount}+ reusable agent skills. Search, inspect requirements and sources, compare candidates, and hand exact IDs to your coding agent.`;
+  const title = `技能目录 | ${formattedCount}+ 个可复用技能 | AAS`;
+  const description = `探索 ${formattedCount}+ 个可复用的智能体技能。搜索、检视要求与来源，比较候选，把确切的 ID 交给你的编码智能体。`;
   const catalogBaseUrl = canonicalUrl.replace(/\/core\/?$/, '/').replace(/\/$/, '');
   const sourceCodeEntity = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareSourceCode',
     name: SITE_NAME,
-    description: `Set up the AAS Core preview from a GitHub release checkout. The local MCP and CLI support agent-owned selection, validation and planning for ${formattedCount}+ agentic skills.`,
+    description: `从 GitHub release 检出配置 AAS Core 预览。本地 MCP 与 CLI 支持智能体自主选择、校验与规划，覆盖 ${formattedCount}+ 个智能体技能。`,
     url: REPOSITORY_URL,
     sameAs: [...new Set([
       canonicalUrl,
@@ -588,9 +588,9 @@ function buildHomeMeta({ catalogCount, imageUrl, canonicalUrl }) {
 }
 
 export function buildSkillMeta({ skill, imageUrl, canonicalUrl }) {
-  const safeName = safeText(skill.name) || 'Unnamed skill';
-  const safeCategory = safeText(skill.category) || 'Tools';
-  const safeSource = safeText(skill.source) || 'community contributors';
+  const safeName = safeText(skill.name) || '未命名技能';
+  const safeCategory = safeText(skill.category) || '工具';
+  const safeSource = safeText(skill.source) || '社区贡献者';
   const title = `${safeName} | ${SITE_NAME}`;
   const description = buildSkillDescription(skill);
 
@@ -633,10 +633,10 @@ export function buildSkillMeta({ skill, imageUrl, canonicalUrl }) {
 
 function buildPluginsMeta({ pluginCount, imageUrl, canonicalUrl }) {
   const countLabel = pluginCount > 0 ? `${pluginCount.toLocaleString('en-US')} ` : '';
-  const description = `Compare ${countLabel}specialized plugin packs for coding, design, data and automation. Explore included skills, scope and installation guides.`;
+  const description = `比较 ${countLabel}个面向编码、设计、数据与自动化的专项插件包。查看包含的技能、范围与安装配置指南。`;
 
   return {
-    title: `AAS Specialized Plugins | ${countLabel}AI coding workflow packs`,
+    title: `AAS 专项插件 | ${countLabel}AI 编码工作流技能包`,
     description,
     canonicalUrl,
     ogTitle: 'AAS Specialized Plugins | AI coding workflow packs',
@@ -674,15 +674,15 @@ function buildPluginsMeta({ pluginCount, imageUrl, canonicalUrl }) {
 }
 
 function buildWorkbenchMeta({ imageUrl, canonicalUrl }) {
-  const title = 'AAS Core Stack Review | Agentic Awesome Skills';
-  const description = 'Review an AAS Core stack manifest and immutable preview plan locally in your browser. Imports stay in memory and cannot install or apply changes.';
+  const title = 'AAS Core 技术栈审阅 | Agentic Awesome Skills';
+  const description = '在浏览器本地审阅 AAS Core 技术栈清单与不可变的预览计划。导入仅驻留内存，不会安装或应用任何更改。';
   const catalogBaseUrl = canonicalUrl.replace(/\/workbench\/?$/, '');
   const catalogRootUrl = `${catalogBaseUrl}/`;
   const sourceCodeEntity = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareSourceCode',
     name: SITE_NAME,
-    description: 'Canonical source for AAS Core, its local MCP and CLI, and the supporting skills catalog and registry evidence.',
+    description: 'AAS Core、其本地 MCP 与 CLI，以及配套技能目录与注册表证据的权威来源。',
     url: REPOSITORY_URL,
     sameAs: [canonicalUrl, catalogRootUrl, GITHUB_RELEASES_URL],
     mainEntityOfPage: canonicalUrl,
@@ -705,7 +705,7 @@ function buildWorkbenchMeta({ imageUrl, canonicalUrl }) {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
         name: 'Agentic Awesome Skills Workbench',
-        headline: 'Review what your agent selected',
+        headline: '审阅你的智能体选了什么',
         description,
         url: canonicalUrl,
         mainEntityOfPage: canonicalUrl,
@@ -762,7 +762,7 @@ function buildTopicLandingMeta({ page, featuredSkills = [], imageUrl, canonicalU
     '@context': 'https://schema.org',
     '@type': 'SoftwareSourceCode',
     name: SITE_NAME,
-    description: 'Set up the AAS Core preview from a GitHub release checkout for local catalog access, agent-owned selection and plan preview.',
+    description: '从 GitHub release 检出配置 AAS Core 预览，获得本地目录访问、智能体自主选择与计划预览。',
     url: REPOSITORY_URL,
     sameAs: [...new Set([
       canonicalUrl,
@@ -982,7 +982,7 @@ async function main() {
   const docs = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'src/data/docs.json'), 'utf8'));
   const docsMetadata = getDocsMetadata();
   const socialGuides = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'src/data/docs-social.json'), 'utf8'));
-  const docsNavigation = `<nav aria-label="Documentation">${docs.map((doc) => `<p><a href="${escapeHtml(routeToUrl(`/docs/${doc.slug}`, siteBaseUrl))}">${escapeHtml(doc.title)}</a></p>`).join('')}</nav>`;
+  const docsNavigation = `<nav aria-label="文档">${docs.map((doc) => `<p><a href="${escapeHtml(routeToUrl(`/docs/${doc.slug}`, siteBaseUrl))}">${escapeHtml(doc.title)}</a></p>`).join('')}</nav>`;
   for (const doc of [null, ...docs]) {
     const metadata = doc ? docsMetadata[doc.slug] : null;
     const routePath = doc ? `/docs/${doc.slug}` : '/docs';
@@ -1001,7 +1001,7 @@ async function main() {
         if (key === 'href' && match && docs.some((entry) => entry.slug === match[1])) return `${routeToUrl(`/docs/${match[1]}`, siteBaseUrl)}${resolved.hash}`;
         return key === 'src' ? resolved.href.replace(`${REPOSITORY_URL}/blob/`, 'https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/') : resolved.href;
       },
-    }, content)) : `<h1>Documentation</h1><p>Start with AAS Core, explore integrations, and put your skills to work.</p>${docsNavigation}`;
+    }, content)) : `<h1>文档</h1><p>从 AAS Core 开始，探索各宿主集成，把技能用起来。</p>${docsNavigation}`;
     await writePrerenderedRoute(routePath, template, {
       title,
       description: doc ? doc.description : 'Find Agentic Awesome Skills setup guides, agent integrations, security guidance, and practical workflows. Learn how to discover, select, and use reusable skills.',
@@ -1048,15 +1048,15 @@ async function main() {
   const directoryLinks = [...skills].sort((a, b) => a.id.localeCompare(b.id, 'en')).map((skill) => ({ href: routeToUrl(`/skill/${encodeURIComponent(skill.id)}`, siteBaseUrl), label: skill.id }));
   await writePrerenderedRoute('/directory', template, {
     title: 'All skills A–Z | Agentic Awesome Skills',
-    description: 'Browse the complete alphabetical directory of reusable AI agent skills.',
+    description: '浏览按字母序排列的可复用 AI 智能体技能完整目录。',
     canonicalUrl: routeToUrl('/directory', siteBaseUrl), ogImage: socialImage, jsonLd: [],
-  }, `<main><h1>All skills A–Z</h1><p>Browse the complete alphabetical directory of reusable AI agent skills.</p><a href="${escapeHtml(homeCanonical)}">Search and filter the catalog</a><ul>${buildStaticLinkList(directoryLinks)}</ul></main>`);
+  }, `<main><h1>全部技能 A–Z</h1><p>浏览按字母序排列的可复用 AI 智能体技能完整目录。</p><a href="${escapeHtml(homeCanonical)}">搜索并筛选目录</a><ul>${buildStaticLinkList(directoryLinks)}</ul></main>`);
   // Shared selections are client state, but their entry route must remain reachable.
   await writePrerenderedRoute('/share', setMetaTag(template, 'name', 'robots', 'noindex, follow'), { ...homeMeta, title: 'Shared skill selection | Agentic Awesome Skills', description: 'Inspect a shared skill selection and prepare a brief for your coding agent.', canonicalUrl: routeToUrl('/share', siteBaseUrl), jsonLd: [] }, '<main><h1>Shared skill selection</h1><p>Open the selection in the catalog.</p></main>');
   const notFound = setRootFallback(applySeoMeta(template, {
     title: 'Page not found | Agentic Awesome Skills', description: 'The requested catalog page does not exist.',
     canonicalUrl: routeToUrl('/404', siteBaseUrl), ogImage: socialImage, jsonLd: [],
-  }), '<main><h1>Page not found</h1><p>The requested catalog page does not exist or has moved.</p><a href="' + escapeHtml(homeCanonical) + '">Browse skills</a></main>');
+  }), '<main><h1>页面未找到</h1><p>请求的目录页不存在，或者已经移动。</p><a href="' + escapeHtml(homeCanonical) + '">浏览技能</a></main>');
   fs.writeFileSync(path.join(DIST_DIR, '404.html'), setMetaTag(notFound, 'name', 'robots', 'noindex, follow'));
 
   const informationPages = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'src/data/informationPages.json'), 'utf8'));

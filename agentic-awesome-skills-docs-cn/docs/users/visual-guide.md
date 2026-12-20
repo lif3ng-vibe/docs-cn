@@ -4,7 +4,7 @@
 
 ---
 
-> 请先阅读 [GitHub 安装指南](getting-started.md#install-and-update-without-npm)。要使用下方的安装命令，请先[准备一份源码检出](getting-started.md#use-the-installer-from-a-github-checkout)。
+> 请先阅读 [GitHub 安装指南](getting-started.md#不通过-npm-安装与更新)。要使用下方的安装命令，请先[准备一份源码检出](getting-started.md#使用-github-检出中的安装器)。
 
 ## 整体流程
 

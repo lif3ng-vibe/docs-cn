@@ -19,11 +19,11 @@ If already configured, begin at step 3. If a step fails, keep its error and resu
 
 - Install Claude Code and confirm it starts normally.
 - Open a bash or zsh terminal inside the project you want to work on. Keep this terminal open for the commands below.
-- [Prepare the GitHub release checkout](getting-started.md#prepare-the-github-release-checkout) with Git 2.25+ and Node.js 22+. Keep its absolute path in `AAS_SOURCE`. After preparing the checkout, AAS configuration and catalog discovery work locally.
+- [Prepare the GitHub release checkout](getting-started.md#准备-github-发布版本检出) with Git 2.25+ and Node.js 22+. Keep its absolute path in `AAS_SOURCE`. After preparing the checkout, AAS configuration and catalog discovery work locally.
 
 This user-scoped setup uses `~/.claude.json`, the Claude Code user MCP configuration. If you use a custom configuration location, set `AAS_CONFIG` to the actual user MCP JSON file read by that client. Project-scoped `.mcp.json` and Claude Desktop are different configurations.
 
-These shell examples are for macOS and Linux. On native Windows, use PowerShell syntax, absolute Windows paths and the same preview/approval steps; see [Windows setup](aas-core.md#native-windows-and-codex). Do not paste bash variable assignments into PowerShell.
+These shell examples are for macOS and Linux. On native Windows, use PowerShell syntax, absolute Windows paths and the same preview/approval steps; see [Windows setup](aas-core.md#原生-windows-与-codex). Do not paste bash variable assignments into PowerShell.
 
 ## 1. Preview the MCP configuration
 
@@ -141,7 +141,7 @@ The [Core reference](aas-core.md) explains evidence exports, advanced configurat
 
 ## Direct install and plugins
 
-Preview and install selected skills using the [GitHub installation guide](getting-started.md#install-one-skill-from-github).
+Preview and install selected skills using the [GitHub installation guide](getting-started.md#从-github-安装单个技能).
 
 ### Claude Code plugin marketplace
 

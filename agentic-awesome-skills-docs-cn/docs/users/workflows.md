@@ -2,7 +2,7 @@
 
 > Workflow playbooks to orchestrate multiple skills with less friction.
 
-> Follow the [GitHub installation guide](getting-started.md#install-and-update-without-npm). For the installer commands below, first [prepare a source checkout](getting-started.md#use-the-installer-from-a-github-checkout).
+> Follow the [GitHub installation guide](getting-started.md#不通过-npm-安装与更新). For the installer commands below, first [prepare a source checkout](getting-started.md#使用-github-检出中的安装器).
 
 ## What Is a Workflow?
 

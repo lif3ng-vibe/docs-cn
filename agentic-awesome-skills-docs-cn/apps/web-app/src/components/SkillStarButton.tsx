@@ -23,12 +23,12 @@ export function SkillStarButton({
   const errorId = React.useId();
   const failure = saveFailed && (
     <p id={errorId} role="alert" className="basis-full text-xs leading-5">
-      Unable to save. Check browser storage and try again.
+      无法保存。请检查浏览器存储后重试。
     </p>
   );
-  const actionLabel = hasSaved ? 'Saved locally' : 'Save locally';
+  const actionLabel = hasSaved ? '已保存到本地' : '保存到本地';
   const communityLabel = communityCount > 0
-    ? `${communityCount.toLocaleString('en-US')} community saves`
+    ? `${communityCount.toLocaleString('en-US')} 次社区保存`
     : null;
 
   const handleClick = async (e: React.MouseEvent) => {
@@ -60,7 +60,7 @@ export function SkillStarButton({
             ? 'flex items-center gap-1.5 rounded-full border border-amber-300/80 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-100 disabled:opacity-50 dark:border-amber-700/60 dark:bg-amber-900/20 dark:text-amber-400 dark:hover:bg-amber-900/35'
             : 'flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-slate-600 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:border-amber-700/60 dark:hover:bg-amber-900/20 dark:hover:text-amber-400'}
           disabled={hasSaved || isSaving}
-          title={hasSaved ? 'Saved in this browser' : 'Save this skill in this browser'}
+          title={hasSaved ? '已保存到此浏览器' : '将此技能保存到此浏览器'}
         >
           <Icon
             name="star"

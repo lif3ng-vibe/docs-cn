@@ -4,7 +4,7 @@ If you searched for **Cursor skills** on GitHub, this repository is built to be 
 
 Agentic Awesome Skills supports Cursor through the `.cursor/skills/` path and keeps the entry point simple: install once, then invoke the skills you need in chat.
 
-> Follow the [GitHub installation guide](getting-started.md#install-and-update-without-npm). For the installer commands below, first [prepare a source checkout](getting-started.md#use-the-installer-from-a-github-checkout).
+> Follow the [GitHub installation guide](getting-started.md#不通过-npm-安装与更新). For the installer commands below, first [prepare a source checkout](getting-started.md#使用-github-检出中的安装器).
 
 ## How to use Agentic Awesome Skills with Cursor
 

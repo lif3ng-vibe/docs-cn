@@ -43,7 +43,7 @@ function assertPageContent(html, label, { requiredText = [], linkPaths = [], bas
 
 function assertPluginsContent(html, { pluginCount, baseUrl } = {}) {
   const content = assertPageContent(html, 'Plugins', {
-    baseUrl, requiredText: ['Install related skills as one pack.', 'Included skills', 'Using your pack'],
+    baseUrl, requiredText: ['把相关技能作为一个技能包安装。', '包含的技能', '使用你的技能包'],
     linkPaths: ['/docs/plugins/', '/core/', '/plugins/aas-core/'],
   });
   const packIds = elements(content.main).map((node) => attribute(node, 'data-plugin-pack')).filter((id) => id !== undefined);
@@ -81,7 +81,7 @@ function assertCorePluginContent(html, { baseUrl }) {
 
 function assertWorkbenchContent(html, { baseUrl } = {}) {
   assertPageContent(html, 'Workbench', {
-    baseUrl, requiredText: ['aas-stack.json', 'aas-selection-evidence.json', 'Imports stay in memory', 'cannot install, apply, share, or persist'],
+    baseUrl, requiredText: ['aas-stack.json', 'aas-selection-evidence.json', '导入仅驻留内存', '不会安装、应用、分享或持久化'],
     linkPaths: ['/core/', '/docs/aas-core/'],
   });
 }

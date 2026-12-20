@@ -129,7 +129,7 @@ function buildWebSiteSchema(canonicalUrl: string): Record<string, unknown> {
     alternateName: projectIdentity.alternateName,
     url: getCatalogBaseUrl(canonicalUrl),
     sameAs: REPOSITORY_URL,
-    inLanguage: 'en',
+    inLanguage: 'zh-CN',
     potentialAction: {
       '@type': 'SearchAction',
       target: `${getCatalogBaseUrl(canonicalUrl).replace(/\/+$/, '')}/core/?q={search_term_string}`,
@@ -140,15 +140,15 @@ function buildWebSiteSchema(canonicalUrl: string): Record<string, unknown> {
 
 function buildSoftwareSourceCodeSchema(canonicalUrl: string, visibleCount: number): Record<string, unknown> {
   const visibleCountLabel = visibleCount > 0
-    ? `${visibleCount.toLocaleString('en-US')} agentic skills`
-    : 'agentic skills';
+    ? `${visibleCount.toLocaleString('en-US')} 个智能体技能`
+    : '智能体技能';
 
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareSourceCode',
     name: SITE_NAME,
     alternateName: projectIdentity.alternateName,
-    description: `从 GitHub release 检出配置 AAS Core 预览。本地 MCP 与 CLI 支持面向 ${visibleCountLabel} 的智能体自主选择、校验与规划。`,
+    description: `从 GitHub release 检出配置 AAS Core 预览。本地 MCP 与 CLI 支持智能体自主选择、校验与规划，覆盖 ${visibleCountLabel}。`,
     url: REPOSITORY_URL,
     sameAs: [
       canonicalUrl,
@@ -383,8 +383,8 @@ export function buildLandingMeta(skillCount = 0): SeoMeta {
 export function buildHomeMeta(skillCount: number): SeoMeta {
   const visibleCount = Math.max(skillCount, 0);
   const visibleCountLabel = visibleCount > 0 ? getCatalogCountLabel(visibleCount) : '';
-  const title = visibleCount > 0 ? `Skill Catalog | ${visibleCountLabel} reusable skills | AAS` : 'Skill Catalog | Agentic Awesome Skills';
-  const description = visibleCount > 0 ? `Explore ${visibleCountLabel} reusable agent skills. Search, inspect requirements and sources, compare candidates, and hand exact IDs to your coding agent.` : 'Explore reusable agent skills. Search, inspect requirements and sources, compare candidates, and hand exact IDs to your coding agent.';
+  const title = visibleCount > 0 ? `技能目录 | ${visibleCountLabel} 个可复用技能 | AAS` : '技能目录 | Agentic Awesome Skills';
+  const description = visibleCount > 0 ? `探索 ${visibleCountLabel} 个可复用的智能体技能。搜索、检视要求与来源，比较候选，把确切的 ID 交给你的编码智能体。` : '探索可复用的智能体技能。搜索、检视要求与来源，比较候选，把确切的 ID 交给你的编码智能体。';
   return {
     title,
     description,
@@ -418,14 +418,14 @@ export function buildHomeMeta(skillCount: number): SeoMeta {
 
 export function buildPluginsMeta(pluginCount: number): SeoMeta {
   const countLabel = pluginCount > 0 ? `${pluginCount.toLocaleString('en-US')} ` : '';
-  const title = `AAS Specialized Plugins | ${countLabel}AI coding workflow packs`;
-  const description = `Compare ${countLabel}specialized plugin packs for coding, design, data and automation. Explore included skills, scope and installation guides.`;
+  const title = `AAS 专项插件 | ${countLabel}AI 编码工作流技能包`;
+  const description = `比较 ${countLabel}个面向编码、设计、数据与自动化的专项插件包。查看包含的技能、范围与安装配置指南。`;
 
   return {
     title,
     description,
     canonicalPath: '/plugins',
-    ogTitle: 'AAS Specialized Plugins | AI coding workflow packs',
+    ogTitle: 'AAS 专项插件 | AI 编码工作流技能包',
     ogDescription: description,
     ogImage: DEFAULT_SOCIAL_IMAGE,
     twitterCard: 'summary_large_image',
@@ -512,8 +512,8 @@ export function buildTopicLandingMeta(page: SeoLandingPage, featuredSkills: Read
 
 export function buildTopicLandingFallbackMeta(slug: string | undefined): SeoMeta {
   const safeSlug = encodeURIComponent((slug || 'topic').trim() || 'topic');
-  const title = `Topic guide not found | ${SITE_NAME}`;
-  const description = 'This topic guide does not exist. Browse the catalog to find available skills and guides.';
+  const title = `未找到专题指南 | ${SITE_NAME}`;
+  const description = '该专题指南不存在。浏览目录寻找可用的技能与指南。';
 
   return {
     title,
@@ -528,9 +528,9 @@ export function buildTopicLandingFallbackMeta(slug: string | undefined): SeoMeta
 }
 
 export function buildSkillMeta(skill: Skill, canonicalPath = '/'): SeoMeta {
-  const safeName = skill.name || 'Unnamed skill';
-  const safeCategory = skill.category || 'Tools';
-  const safeSource = skill.source || 'community contributors';
+  const safeName = skill.name || '未命名技能';
+  const safeCategory = skill.category || '工具';
+  const safeSource = skill.source || '社区贡献者';
   const title = `${safeName} | Agentic Awesome Skills`;
   const description = buildSkillDescription(skill);
   return {
@@ -561,7 +561,7 @@ export function buildSkillMeta(skill: Skill, canonicalPath = '/'): SeoMeta {
           name: 'Agentic Awesome Skills',
         },
         keywords: [safeCategory, safeSource],
-        inLanguage: 'en',
+        inLanguage: 'zh-CN',
         operatingSystem: 'Cross-platform',
         isPartOf: {
           '@type': 'CollectionPage',
@@ -573,7 +573,7 @@ export function buildSkillMeta(skill: Skill, canonicalPath = '/'): SeoMeta {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
         name: safeName,
-        inLanguage: 'en',
+        inLanguage: 'zh-CN',
         isPartOf: {
           '@type': 'WebSite',
           '@id': getCatalogBaseUrl(canonicalUrl),
@@ -588,8 +588,8 @@ export function buildSkillMeta(skill: Skill, canonicalPath = '/'): SeoMeta {
 
 export function buildSkillNotFoundMeta(skillId: string): SeoMeta {
   return {
-    title: `Skill not found | ${SITE_NAME}`,
-    description: 'This skill does not exist in the catalog. Browse available skills to find an alternative.',
+    title: `未找到技能 | ${SITE_NAME}`,
+    description: '目录中不存在该技能。浏览可用技能寻找替代。',
     canonicalPath: `/skill/${encodeURIComponent(skillId || 'skill')}`,
     robots: 'noindex, follow',
   };
@@ -599,10 +599,10 @@ export function buildSkillFallbackMeta(skillId: string): SeoMeta {
   const safeId = skillId || 'skill';
   return {
     title: `${safeId} | Agentic Awesome Skills`,
-    description: 'Installable AI skill details are loading. Browse the catalog and launch the right skill with the agentic-awesome-skills CLI.',
+    description: '可安装的 AI 技能详情正在加载。浏览目录，或用 agentic-awesome-skills CLI 启动合适的技能。',
     canonicalPath: `/skill/${encodeURIComponent(safeId)}`,
     ogTitle: `@${safeId} | Agentic Awesome Skills`,
-    ogDescription: 'Installable AI skill details are loading. Browse the catalog and launch the right skill quickly.',
+    ogDescription: '可安装的 AI 技能详情正在加载。浏览目录，快速启动合适的技能。',
     ogImage: DEFAULT_SOCIAL_IMAGE,
     twitterCard: 'summary',
     jsonLd: (canonicalUrl: string) => [
@@ -617,7 +617,7 @@ export function buildSkillFallbackMeta(skillId: string): SeoMeta {
           '@type': 'Organization',
           name: 'Agentic Awesome Skills',
         },
-        inLanguage: 'en',
+        inLanguage: 'zh-CN',
       },
       {
         '@context': 'https://schema.org',

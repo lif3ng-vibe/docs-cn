@@ -42,7 +42,7 @@ function DiscoverySession({ catalog, onGoalChange }: Props): React.ReactElement 
             if (isSkillsIndex(parsed)) { found = parsed; break; }
           } catch { if (controller.signal.aborted) return; }
         }
-        if (!found) throw new Error('The catalog could not be loaded. Your imported artifacts have not changed.');
+        if (!found) throw new Error('目录无法加载。你导入的工件未发生变化。');
         if (!controller.signal.aborted) setLoaded(found);
       } catch (cause) { if (!controller.signal.aborted) setError((cause as Error).message); }
       finally { if (!controller.signal.aborted) setLoading(false); }
@@ -54,28 +54,28 @@ function DiscoverySession({ catalog, onGoalChange }: Props): React.ReactElement 
   function search(value: string) { setQuery(value); setLimit(6); onGoalChange?.(value); }
 
   return <div className="outcome-content">
-      {!catalog ? <p className="outcome-note">Discovery downloads the public catalog. Your goal and imported artifacts stay in this browser.</p> : null}
-      {loading ? <p role="status">Loading public catalog…</p> : null}
-      {error ? <div role="alert">{error} <button type="button" onClick={() => setRetry((value) => value + 1)}>Retry catalog download</button></div> : null}
+      {!catalog ? <p className="outcome-note">探索功能会下载公开目录。你的目标与导入的工件仅保留在此浏览器中。</p> : null}
+      {loading ? <p role="status">正在加载公开目录……</p> : null}
+      {error ? <div role="alert">{error} <button type="button" onClick={() => setRetry((value) => value + 1)}>重试下载目录</button></div> : null}
       {saveError && <p role="alert">{saveError}</p>}
       {skills.length ? <>
-        <div className="outcome-presets" aria-label="Example outcomes">{OUTCOME_PRESETS.map((preset) => <button type="button" key={preset.label} onClick={() => { setGoal(preset.goal); search(preset.goal); }}>{preset.label}</button>)}</div>
+        <div className="outcome-presets" aria-label="成果示例">{OUTCOME_PRESETS.map((preset) => <button type="button" key={preset.label} onClick={() => { setGoal(preset.goal); search(preset.goal); }}>{preset.label}</button>)}</div>
         <form className="outcome-form" onSubmit={(event) => { event.preventDefault(); search(goal); }}>
-          <label htmlFor="outcome-goal">Describe your goal<textarea id="outcome-goal" value={goal} onChange={(event) => setGoal(event.target.value)} maxLength={1000} rows={3} placeholder="For example: debug a React authentication error and add regression tests" /></label>
-          <button type="submit" disabled={!goal.trim()}>Find relevant skills</button>
+          <label htmlFor="outcome-goal">描述你的目标<textarea id="outcome-goal" value={goal} onChange={(event) => setGoal(event.target.value)} maxLength={1000} rows={3} placeholder="例如：调试一个 React 认证错误并添加回归测试" /></label>
+          <button type="submit" disabled={!goal.trim()}>查找相关技能</button>
         </form>
-        {query ? <div aria-live="polite"><h3>{results.length ? `Showing ${Math.min(limit, results.length)} of ${results.length} matching procedures` : 'No clear matches for this goal'}</h3><p>Start with these candidates, then read their instructions to check they fit your task.</p><details className="outcome-method"><summary>How suggestions work</summary><p>Matches in skill names and tags weigh more than descriptions; distinctive terms weigh more than common ones. Suggestions match words, not complex constraints or proven effectiveness.</p></details>{!results.length ? <p>Try a specific tool, task or technique, or browse the full catalog below.</p> : null}</div> : <p>Choose an example or describe your goal. Nothing is selected automatically.</p>}
-        <p className="outcome-note">Exclude a term with “without Supabase” or “senza Supabase”. Repeat for additional terms; complex constraints still need review.</p>
-        {excluded.length ? <p role="status">Excluded terms: {excluded.join(", ")}</p> : null}
+        {query ? <div aria-live="polite"><h3>{results.length ? `在 ${results.length} 条匹配流程中显示 ${Math.min(limit, results.length)} 条` : '这个目标没有明确的匹配'}</h3><p>先从这些候选入手，再阅读它们的说明，确认是否适合你的任务。</p><details className="outcome-method"><summary>建议是如何生成的</summary><p>技能名称与标签中的匹配权重高于描述；独特的词权重高于常见词。建议按词匹配，不处理复杂约束，也不代表经过验证的效果。</p></details>{!results.length ? <p>试试更具体的工具、任务或技术，或浏览下方完整目录。</p> : null}</div> : <p>选择一个示例，或描述你的目标。不会自动选择任何内容。</p>}
+        <p className="outcome-note">用“without Supabase”或“senza Supabase”即可排除某个词。可对更多词重复使用；复杂约束仍需人工审阅。</p>
+        {excluded.length ? <p role="status">已排除的词：{excluded.join(", ")}</p> : null}
         <div className="outcome-results">{results.slice(0, limit).map(({ skill, matched, totalTerms, alternatives }, index) => <article className="outcome-card" key={skill.id}>
-          <p className="outcome-eyebrow">Candidate {index + 1} · matches {matched.length} of {totalTerms} goal terms</p><h3><Link state={catalogNavigationState(navigationLocation)} to={`/skill/${encodeURIComponent(skill.id)}/`}>{skill.name}</Link></h3><p>{skill.description}</p>
-          <p className="outcome-reason"><strong>Why it appears:</strong> {matched.join(', ')}</p>
-          {alternatives.length ? <details><summary>Same procedure · {alternatives.length} alternative {alternatives.length === 1 ? 'ID' : 'IDs'}</summary><p>These IDs share the procedure. Choose the ID you need; none is selected automatically.</p><ul>{alternatives.map((alias) => <li key={alias.id}><Link state={catalogNavigationState(navigationLocation)} to={`/skill/${encodeURIComponent(alias.id)}/`}>{alias.id}</Link> <button type="button" aria-pressed={ids.includes(alias.id)} onClick={() => toggle(alias.id)}>{ids.includes(alias.id) ? 'Remove' : 'Select'} {alias.id}</button></li>)}</ul></details> : null}
-          <details><summary>Evidence and gaps</summary><dl>{evidenceSignals(skill).map((signal) => <div key={signal.label}><dt>{signal.label}</dt><dd>{signal.value}</dd></div>)}</dl><p>These fields describe the author’s claims and setup requirements. They do not certify effectiveness. Read the complete skill before choosing it.</p></details>
-          <button type="button" aria-label={`${ids.includes(skill.id) ? 'Remove from shortlist' : 'Add to shortlist'} ${skill.name}`} aria-pressed={ids.includes(skill.id)} onClick={() => toggle(skill.id)}>{ids.includes(skill.id) ? 'Remove from shortlist' : 'Add to shortlist'}</button>
+          <p className="outcome-eyebrow">候选 {index + 1} · 匹配 {matched.length} / {totalTerms} 个目标词</p><h3><Link state={catalogNavigationState(navigationLocation)} to={`/skill/${encodeURIComponent(skill.id)}/`}>{skill.name}</Link></h3><p>{skill.description}</p>
+          <p className="outcome-reason"><strong>出现原因：</strong> {matched.join(', ')}</p>
+          {alternatives.length ? <details><summary>同一流程 · {alternatives.length} 个备选 {alternatives.length === 1 ? 'ID' : 'ID'}</summary><p>这些 ID 属于同一流程。选择你需要的那个 ID；不会自动选择任何内容。</p><ul>{alternatives.map((alias) => <li key={alias.id}><Link state={catalogNavigationState(navigationLocation)} to={`/skill/${encodeURIComponent(alias.id)}/`}>{alias.id}</Link> <button type="button" aria-pressed={ids.includes(alias.id)} onClick={() => toggle(alias.id)}>{ids.includes(alias.id) ? '移除' : '选择'} {alias.id}</button></li>)}</ul></details> : null}
+          <details><summary>证据与缺口</summary><dl>{evidenceSignals(skill).map((signal) => <div key={signal.label}><dt>{signal.label}</dt><dd>{signal.value}</dd></div>)}</dl><p>这些字段描述的是作者的主张与安装配置要求，并不证明有效性。选择前请阅读完整技能。</p></details>
+          <button type="button" aria-label={`${ids.includes(skill.id) ? '从候选清单移除' : '加入候选清单'} ${skill.name}`} aria-pressed={ids.includes(skill.id)} onClick={() => toggle(skill.id)}>{ids.includes(skill.id) ? '从候选清单移除' : '加入候选清单'}</button>
         </article>)}</div>
-        {results.length > limit ? <button type="button" onClick={() => setLimit((current) => current + 12)}>Show more candidates</button> : null}
-        <p><Link state={catalogNavigationState(navigationLocation)} to="/core">Browse the complete catalog</Link> · All {skills.length.toLocaleString('en-US')} skills remain available regardless of metadata or this ranking.</p>
+        {results.length > limit ? <button type="button" onClick={() => setLimit((current) => current + 12)}>显示更多候选</button> : null}
+        <p><Link state={catalogNavigationState(navigationLocation)} to="/core">浏览完整目录</Link> · 无论元数据或本排序如何，全部 {skills.length.toLocaleString('en-US')} 个技能仍然可用。</p>
         {!catalog ? <ShortlistReview suggestedGoal={query} skills={skills.filter((skill) => ids.includes(skill.id))} onRemove={toggle} onClear={clear} /> : null}
       </> : null}
     </div>;
@@ -84,8 +84,8 @@ function DiscoverySession({ catalog, onGoalChange }: Props): React.ReactElement 
 export default function OutcomeExplorer(props: Props): React.ReactElement {
   const [open, setOpen] = useState(false);
   return <section className="outcome-explorer" aria-labelledby="outcome-title">
-    <div className="outcome-heading"><div><p className="outcome-eyebrow">Start with an outcome</p><h2 id="outcome-title">What do you want to get done?</h2><p>Find a starting point, compare requirements, and give your agent a focused brief.</p></div>
-      <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>{open ? 'Close discovery' : 'Explore skills by outcome'}</button></div>
+    <div className="outcome-heading"><div><p className="outcome-eyebrow">从成果出发</p><h2 id="outcome-title">你想完成什么？</h2><p>寻找起点、比较要求，然后给你的智能体一份聚焦的简报。</p></div>
+      <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>{open ? '关闭探索' : '按成果探索技能'}</button></div>
     {open ? <DiscoverySession {...props} /> : null}
   </section>;
 }

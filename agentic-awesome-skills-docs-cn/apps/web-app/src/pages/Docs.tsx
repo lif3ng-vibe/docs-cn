@@ -24,7 +24,7 @@ export default function Docs() {
   const [navigationOpen, setNavigationOpen] = useState(false);
   const doc = docs.find((entry) => entry.slug === slug);
   const metadata = doc ? __DOCS_METADATA__[doc.slug] : undefined;
-  const canonical = `https://aaskills.tech/docs/${doc ? `${doc.slug}/` : ''}`;
+  const canonical = `${window.location.origin}${import.meta.env.BASE_URL}docs/${doc ? `${doc.slug}/` : ''}`;
   const [loaded, setLoaded] = useState<{ slug: string; content: string }>();
   const [failedSlug, setFailedSlug] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -98,8 +98,8 @@ export default function Docs() {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://aaskills.tech/' },
-        { '@type': 'ListItem', position: 2, name: 'Documentation', item: 'https://aaskills.tech/docs/' },
+        { '@type': 'ListItem', position: 1, name: '首页', item: 'https://aaskills.tech/' },
+        { '@type': 'ListItem', position: 2, name: '文档', item: 'https://aaskills.tech/docs/' },
         ...(doc ? [{ '@type': 'ListItem', position: 3, name: doc.title, item: canonical }] : []),
       ],
     }],
@@ -115,20 +115,20 @@ export default function Docs() {
   if (!doc) return <NotFound />;
   return (
     <div className="docs-page">
-      <a className="docs-skip" href={`${pathname}#docs-content`}>Skip documentation navigation</a>
+      <a className="docs-skip" href={`${pathname}#docs-content`}>跳过文档导航</a>
       <header className="docs-header">
-        <Link to="/docs/" className="docs-eyebrow">AAS / Documentation</Link>
+        <Link to="/docs/" className="docs-eyebrow">AAS / 文档</Link>
         <p className="docs-title">{doc.title}</p>
         <p>{doc.group}</p>
       </header>
       <div className="docs-layout">
         <aside className="docs-sidebar">
-          <button className="docs-toggle" type="button" aria-expanded={navigationOpen} aria-controls="docs-navigation" onClick={() => setNavigationOpen(!navigationOpen)}>Browse documentation {navigationOpen ? '−' : '+'}</button>
+          <button className="docs-toggle" type="button" aria-expanded={navigationOpen} aria-controls="docs-navigation" onClick={() => setNavigationOpen(!navigationOpen)}>浏览文档 {navigationOpen ? '−' : '+'}</button>
           <div id="docs-navigation" className={`docs-navigation ${navigationOpen ? 'is-open' : ''}`}>
-          <label htmlFor="docs-search">Find a guide</label>
-          <input id="docs-search" type="search" placeholder="Search documentation" value={query} onChange={(event) => setQuery(event.target.value)} />
+          <label htmlFor="docs-search">查找指南</label>
+          <input id="docs-search" type="search" placeholder="搜索文档" value={query} onChange={(event) => setQuery(event.target.value)} />
           {query.trim() ? <DocsSearch query={query} onNavigate={() => { setQuery(''); setNavigationOpen(false); }} /> : <nav aria-label="Documentation">
-            <NavLink to="/docs/" end>Overview</NavLink>
+            <NavLink to="/docs/" end>概览</NavLink>
             {groups.map((group) => {
               const entries = docs.filter((entry) => entry.group === group);
               return <section key={group}><h2>{group}</h2>{entries.map((entry) => <NavLink key={entry.slug} to={`/docs/${entry.slug}/`}>{entry.title}</NavLink>)}</section>;
@@ -137,21 +137,21 @@ export default function Docs() {
           </div>
         </aside>
         <div className="docs-content" id="docs-content" tabIndex={-1}>
-          <nav className="docs-breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/docs/">Documentation</Link><span aria-hidden="true">/</span><span aria-current="page">{doc.title}</span></nav>
+          <nav className="docs-breadcrumbs" aria-label="面包屑"><Link to="/">首页</Link><span aria-hidden="true">/</span><Link to="/docs/">文档</Link><span aria-hidden="true">/</span><span aria-current="page">{doc.title}</span></nav>
           {metadata && <div className="docs-metadata">
-            {metadata.modified && <span>Updated <time dateTime={metadata.modified}>{metadata.modified.slice(0, 10)}</time></span>}
-            <a href={`https://github.com/sickn33/agentic-awesome-skills/blob/${metadata.commit}/${metadata.sourcePath}`}>View source · {metadata.commit.slice(0, 7)}</a>
-            <a href={`https://github.com/sickn33/agentic-awesome-skills/edit/main/${metadata.sourcePath}`}>Edit this page</a>
+            {metadata.modified && <span>更新于 <time dateTime={metadata.modified}>{metadata.modified.slice(0, 10)}</time></span>}
+            <a href={`https://github.com/sickn33/agentic-awesome-skills/blob/${metadata.commit}/${metadata.sourcePath}`}>查看源文件 · {metadata.commit.slice(0, 7)}</a>
+            <a href={`https://github.com/sickn33/agentic-awesome-skills/edit/main/${metadata.sourcePath}`}>编辑此页</a>
           </div>}
           {!content && (failedSlug === doc.slug
-            ? <p role="alert">This guide could not load. <button type="button" onClick={() => { setFailedSlug(''); setAttempt(attempt + 1); }}>Retry guide</button></p>
-            : <p role="status">Loading guide…</p>)}
-          {outline.length > 0 && <details className="docs-outline" open><summary>On this page</summary><nav aria-label="On this page">{outline.map((heading) => <a key={heading.id} href={`${pathname}#${heading.id}`} aria-current={activeHeading === heading.id ? 'location' : undefined}>{heading.label}</a>)}</nav></details>}
+            ? <p role="alert">该指南加载失败。<button type="button" onClick={() => { setFailedSlug(''); setAttempt(attempt + 1); }}>重试</button></p>
+            : <p role="status">正在加载指南……</p>)}
+          {outline.length > 0 && <details className="docs-outline" open><summary>本页目录</summary><nav aria-label="本页目录">{outline.map((heading) => <a key={heading.id} href={`${pathname}#${heading.id}`} aria-current={activeHeading === heading.id ? 'location' : undefined}>{heading.label}</a>)}</nav></details>}
           <article className="markdown-body">
             <Markdown remarkPlugins={[remarkGfm, remarkSkillHeadings]} rehypePlugins={[rehypeBoundedHighlight]} components={{ pre: ({ children, className }) => <DocsCodeBlock className={className}>{children}</DocsCodeBlock> }} urlTransform={(url, key) => docsUrl(url, doc.slug, key === 'src')}>{content}</Markdown>
           </article>
-          <section className="docs-related" aria-label="Related guides"><h2>Continue exploring</h2>{docs.filter((entry) => entry.group === doc.group && entry.slug !== doc.slug).slice(0, 3).map((entry) => <Link key={entry.slug} to={`/docs/${entry.slug}/`}>{entry.title} →</Link>)}</section>
-          <nav className="docs-pagination" aria-label="Adjacent guides">
+          <section className="docs-related" aria-label="相关指南"><h2>继续探索</h2>{docs.filter((entry) => entry.group === doc.group && entry.slug !== doc.slug).slice(0, 3).map((entry) => <Link key={entry.slug} to={`/docs/${entry.slug}/`}>{entry.title} →</Link>)}</section>
+          <nav className="docs-pagination" aria-label="相邻指南">
             {index > 0 && <Link to={`/docs/${docs[index - 1].slug}/`}>← {docs[index - 1].title}</Link>}
             {index < docs.length - 1 && <Link to={`/docs/${docs[index + 1].slug}/`}>{docs[index + 1].title} →</Link>}
           </nav>

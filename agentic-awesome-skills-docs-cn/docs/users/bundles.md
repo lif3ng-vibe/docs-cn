@@ -10,7 +10,7 @@
 
 ## Quick Start
 
-1. **Install selected skills or a bundle plugin** using the [GitHub installation guide](getting-started.md#install-and-update-without-npm).
+1. **Install selected skills or a bundle plugin** using the [GitHub installation guide](getting-started.md#不通过-npm-安装与更新).
 
 2. **Choose your bundle** from the list below based on your role or interests.
 

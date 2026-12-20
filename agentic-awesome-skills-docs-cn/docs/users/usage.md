@@ -2,7 +2,7 @@
 
 > **推荐路径**：让 Codex 或 Claude 检视项目，检索并阅读完整的 AAS 目录，自行选定确切的技能。AAS Core 会记录并校验这一由智能体做出的选择。
 
-> 请先阅读 [GitHub 安装指南](getting-started.md#install-and-update-without-npm)。对于下文的安装命令，请先[准备源码检出](getting-started.md#use-the-installer-from-a-github-checkout)。
+> 请先阅读 [GitHub 安装指南](getting-started.md#不通过-npm-安装与更新)。对于下文的安装命令，请先[准备源码检出](getting-started.md#使用-github-检出中的安装器)。
 
 ## 主工作流：智能体优先的编排
 
@@ -417,7 +417,7 @@ Use @skill-creator to help me build a custom skill for [your task]
 
 完整目录工作流：
 
-1. 从 [GitHub 发布版本检出](getting-started.md#prepare-the-github-release-checkout) 安装配置本地 MCP，然后在 [Codex](codex-cli-skills.md) 或 [Claude Code](claude-code-skills.md) 中验证连接。
+1. 从 [GitHub 发布版本检出](getting-started.md#准备-github-发布版本检出) 安装配置本地 MCP，然后在 [Codex](codex-cli-skills.md) 或 [Claude Code](claude-code-skills.md) 中验证连接。
 2. 让智能体检索完整目录，选定确切的 ID，并解释其选择。
 3. 评审 `aas-stack.json`，校验它，并预览计划。
 

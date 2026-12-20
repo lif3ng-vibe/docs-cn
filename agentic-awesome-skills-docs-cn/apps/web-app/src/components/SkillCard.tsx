@@ -22,7 +22,7 @@ export const SkillCard = React.memo(({ skill, starCount, matchExplanation, short
         state={catalogNavigationState(location)}
         to={toIndexableRoutePath(`/skill/${skill.id}`)}
         className="skill-row__link"
-        aria-label={`Read skill ${skill.name}`}
+        aria-label={`阅读技能 ${skill.name}`}
       >
         <div className="skill-row__mark" aria-hidden="true">
           <Icon name="book" size={22} />
@@ -30,17 +30,17 @@ export const SkillCard = React.memo(({ skill, starCount, matchExplanation, short
         <div className="skill-row__content">
           <div className="skill-row__titleline">
             <h3>@{skill.name}</h3>
-            <span>{skill.category || 'Uncategorized'}</span>
+            <span>{skill.category || '未分类'}</span>
           </div>
           <p>{skill.description}</p>
           {matchExplanation && <p className="skill-row__match">{matchExplanation}</p>}
           <div className="skill-row__meta">
-            <span>Risk: <strong>{skill.risk || 'unknown'}</strong></span>
-            {skill.date_added && <span>Added {skill.date_added}</span>}
+            <span>风险：<strong>{skill.risk || '未知'}</strong></span>
+            {skill.date_added && <span>添加于 {skill.date_added}</span>}
           </div>
         </div>
         <span className="skill-row__open">
-          Open skill
+          打开技能
           <Icon name="arrowRight" size={16} className="ml-1 h-4 w-4" />
         </span>
       </Link>
@@ -50,10 +50,10 @@ export const SkillCard = React.memo(({ skill, starCount, matchExplanation, short
             type="button"
             className={`skill-row__shortlist ${shortlisted ? 'is-active' : ''}`}
             aria-pressed={shortlisted}
-            aria-label={shortlisted ? 'In shortlist' : 'Add to shortlist'}
+            aria-label={shortlisted ? '已在候选清单' : '加入候选清单'}
             onClick={() => onToggleShortlist(skill.id)}
           >
-            <span>{shortlisted ? 'In shortlist' : 'Add to shortlist'}</span>
+            <span>{shortlisted ? '已在候选清单' : '加入候选清单'}</span>
           </button>
         )}
         <SkillStarButton

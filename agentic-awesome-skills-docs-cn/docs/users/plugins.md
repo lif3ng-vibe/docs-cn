@@ -60,7 +60,7 @@ Once the desired stack is clear, plugins and direct installs are two supported d
 
 ### Full library install
 
-[Prepare a release checkout](getting-started.md#prepare-the-github-release-checkout) to inspect the full catalog. Review the files you need before copying skills into an agent directory.
+[Prepare a release checkout](getting-started.md#准备-github-发布版本检出) to inspect the full catalog. Review the files you need before copying skills into an agent directory.
 
 Choose the full library when you want:
 

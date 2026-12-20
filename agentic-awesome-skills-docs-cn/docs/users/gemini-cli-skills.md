@@ -4,7 +4,7 @@ If you are evaluating **Gemini CLI skills** on GitHub, this repository is a stro
 
 Agentic Awesome Skills supports Gemini CLI through the `.gemini/skills/` path and combines general engineering playbooks with specialized skills for AI systems, integrations, infrastructure, testing, product, and growth.
 
-> Follow the [GitHub installation guide](getting-started.md#install-and-update-without-npm). For the installer commands below, first [prepare a source checkout](getting-started.md#use-the-installer-from-a-github-checkout).
+> Follow the [GitHub installation guide](getting-started.md#不通过-npm-安装与更新). For the installer commands below, first [prepare a source checkout](getting-started.md#使用-github-检出中的安装器).
 
 ## How to use Agentic Awesome Skills with Gemini CLI
 

@@ -43,7 +43,7 @@ npm --prefix "$AAS_SOURCE" ci --omit=dev --ignore-scripts
 
 要完成从首次技能选择到安装预览的完整安装配置，请按照 [Codex 安装配置](codex-cli-skills.md) 或 [Claude Code 安装配置](claude-code-skills.md) 操作。
 
-在 22.8.0 发布版本中，`node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview --manifest <file> --destination <skill-directory>` 会基于智能体选定的 ID 准备一次直接安装器的试运行（dry run）。它不会执行安装，也不会挑选技能；目标名称必须满足安装器的文件名限制。参见[清单交接](aas-core.md#use-the-reviewed-selection)。
+在 22.8.0 发布版本中，`node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview --manifest <file> --destination <skill-directory>` 会基于智能体选定的 ID 准备一次直接安装器的试运行（dry run）。它不会执行安装，也不会挑选技能；目标名称必须满足安装器的文件名限制。参见[清单交接](aas-core.md#使用已审阅的选择)。
 
 在本地 AAS Core 安装配置中，Codex 或 Claude 会检查你的项目，通过本地只读的 AAS MCP 搜索并读取完整目录，选定确切的技能 ID，然后用 `compose_stack` 提议生成一份 `aas-stack.json`。在你使用 `aas` CLI 校验清单并预览计划之前，先审阅这些 ID。
 

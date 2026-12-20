@@ -52,11 +52,11 @@ If already configured, begin at step 3. If a step fails, keep its error and resu
 
 - Install Codex and confirm it starts normally.
 - Open a bash or zsh terminal inside the project you want to work on. Keep this terminal open for the commands below.
-- [Prepare the GitHub release checkout](getting-started.md#prepare-the-github-release-checkout) with Git 2.25+ and Node.js 22+. Keep its absolute path in `AAS_SOURCE`. After preparing the checkout, AAS configuration and catalog discovery work locally.
+- [Prepare the GitHub release checkout](getting-started.md#准备-github-发布版本检出) with Git 2.25+ and Node.js 22+. Keep its absolute path in `AAS_SOURCE`. After preparing the checkout, AAS configuration and catalog discovery work locally.
 
 The default Codex configuration is `~/.codex/config.toml`. If you use a custom `CODEX_HOME`, set `AAS_CONFIG` to that directory's absolute `config.toml` path instead.
 
-These shell examples are for macOS and Linux. On native Windows, use PowerShell syntax, absolute Windows paths and the same preview/approval steps; see [Windows setup](aas-core.md#native-windows-and-codex). Do not paste bash variable assignments into PowerShell.
+These shell examples are for macOS and Linux. On native Windows, use PowerShell syntax, absolute Windows paths and the same preview/approval steps; see [Windows setup](aas-core.md#原生-windows-与-codex). Do not paste bash variable assignments into PowerShell.
 
 ## 1. Preview the MCP configuration
 

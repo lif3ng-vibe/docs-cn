@@ -18,11 +18,11 @@ export default function DocsSearch({ query, onNavigate }: { query: string; onNav
     loadSearchCorpus().then((result) => { if (!cancelled) setCorpus(result); }, () => { if (!cancelled) setError(true); });
     return () => { cancelled = true; };
   }, [attempt]);
-  if (error) return <div role="status">Search could not load. <button type="button" onClick={() => { setError(false); setAttempt(attempt + 1); }}>Retry search</button></div>;
-  if (!corpus) return <p role="status">Loading full text search…</p>;
+  if (error) return <div role="status">搜索加载失败。<button type="button" onClick={() => { setError(false); setAttempt(attempt + 1); }}>重试搜索</button></div>;
+  if (!corpus) return <p role="status">正在加载全文搜索……</p>;
   const results = searchGuides(corpus, query);
-  return <section className="docs-search-results" aria-label="Search results">
-    <p role="status">{results.length ? `${results.length} guides found.` : 'No guides found. Try a shorter phrase or a different term.'}</p>
+  return <section className="docs-search-results" aria-label="搜索结果">
+    <p role="status">{results.length ? `找到 ${results.length} 篇指南。` : '未找到指南。请尝试更短的短语或换一个关键词。'}</p>
     {results.map((doc) => <Link key={doc.slug} to={`/docs/${doc.slug}/`} aria-label={doc.title} onClick={onNavigate}>
       <strong><Highlight text={doc.title} query={query} /></strong>
       <span>{doc.group}</span>

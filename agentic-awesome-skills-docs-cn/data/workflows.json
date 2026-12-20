@@ -4,8 +4,8 @@
   "workflows": [
     {
       "id": "ship-saas-mvp",
-      "name": "Ship a SaaS MVP",
-      "description": "End-to-end workflow to scope, build, test, and ship a SaaS MVP quickly.",
+      "name": "发布一个 SaaS MVP",
+      "description": "快速完成 SaaS MVP 的范围界定、构建、测试与发布的端到端工作流。",
       "category": "web",
       "relatedBundles": [
         "core-dev",
@@ -13,63 +13,63 @@
       ],
       "steps": [
         {
-          "title": "Plan the scope",
-          "goal": "Convert the idea into a clear implementation plan and milestones.",
+          "title": "界定范围",
+          "goal": "把想法转化成清晰的实现计划与里程碑。",
           "recommendedSkills": [
             "brainstorming",
             "concise-planning",
             "writing-plans"
           ],
-          "notes": "Define problem, user persona, MVP boundaries, and acceptance criteria before coding. Review the exact skill IDs and support files before an authorized direct installation; Core plans remain review artifacts."
+          "notes": "编码之前先定义问题、用户画像、MVP 边界与验收标准。在经授权的直接安装前，先审阅确切的技能 ID 与支撑文件；Core 的计划仍是待审阅的产物。"
         },
         {
-          "title": "Build backend and API",
-          "goal": "Implement the core data model, API contracts, and auth baseline.",
+          "title": "构建后端与 API",
+          "goal": "实现核心数据模型、API 合约与认证基线。",
           "recommendedSkills": [
             "backend-dev-guidelines",
             "api-patterns",
             "database-design",
             "auth-implementation-patterns"
           ],
-          "notes": "Prefer small vertical slices; keep API contracts explicit and testable."
+          "notes": "优先小的纵向切片；保持 API 合约明确、可测试。"
         },
         {
-          "title": "Build frontend",
-          "goal": "Deliver the primary user flows with production-grade UX patterns.",
+          "title": "构建前端",
+          "goal": "以生产级 UX 模式交付主要用户流程。",
           "recommendedSkills": [
             "frontend-developer",
             "react-patterns",
             "frontend-design"
           ],
-          "notes": "Prioritize onboarding, empty states, and one complete happy-path flow."
+          "notes": "优先上手引导、空状态与一条完整的 happy-path 流程。"
         },
         {
-          "title": "Test and validate",
-          "goal": "Catch regressions and ensure key flows work before release.",
+          "title": "测试与验证",
+          "goal": "在发布前拦住回归，确保关键流程可用。",
           "recommendedSkills": [
             "test-driven-development",
             "systematic-debugging",
             "browser-automation",
             "go-playwright"
           ],
-          "notes": "Use go-playwright when the product stack or QA tooling is Go-based."
+          "notes": "当产品技术栈或 QA 工具链以 Go 为主时使用 go-playwright。"
         },
         {
-          "title": "Ship safely",
-          "goal": "Release with basic observability and rollback readiness.",
+          "title": "安全发布",
+          "goal": "带着基础可观测性与回滚预案发布。",
           "recommendedSkills": [
             "deployment-procedures",
             "observability-engineer",
             "postmortem-writing"
           ],
-          "notes": "Define release checklist, minimum telemetry, and rollback triggers."
+          "notes": "定义发布清单、最低遥测指标与回滚触发条件。"
         }
       ]
     },
     {
       "id": "security-audit-web-app",
-      "name": "Security Audit for a Web App",
-      "description": "Structured workflow for baseline AppSec review and risk triage.",
+      "name": "Web 应用安全审计",
+      "description": "基线 AppSec 评审与风险分级的结构化工作流。",
       "category": "security",
       "relatedBundles": [
         "security-core",
@@ -77,51 +77,51 @@
       ],
       "steps": [
         {
-          "title": "Define scope and threat model",
-          "goal": "Identify critical assets, trust boundaries, and threat scenarios.",
+          "title": "界定范围与威胁模型",
+          "goal": "识别关键资产、信任边界与威胁场景。",
           "recommendedSkills": [
             "ethical-hacking-methodology",
             "threat-modeling-expert",
             "attack-tree-construction"
           ],
-          "notes": "Document in-scope targets, assumptions, and out-of-scope constraints."
+          "notes": "记录范围内目标、假设与范围外约束。"
         },
         {
-          "title": "Review authentication and authorization",
-          "goal": "Find broken auth patterns and access-control weaknesses.",
+          "title": "审阅认证与授权",
+          "goal": "找出失效的认证模式与访问控制弱点。",
           "recommendedSkills": [
             "broken-authentication",
             "auth-implementation-patterns",
             "idor-testing"
           ],
-          "notes": "Prioritize account takeover and privilege escalation paths."
+          "notes": "优先处理账号接管与权限提升路径。"
         },
         {
-          "title": "Assess API and input security",
-          "goal": "Detect high-impact API and injection risks.",
+          "title": "评估 API 与输入安全",
+          "goal": "发现高影响的 API 与注入风险。",
           "recommendedSkills": [
             "api-security-best-practices",
             "api-fuzzing-bug-bounty",
             "top-web-vulnerabilities"
           ],
-          "notes": "Map findings to severity and exploitability, not only CVSS."
+          "notes": "把发现映射到严重性与可利用性，而不只看 CVSS。"
         },
         {
-          "title": "Harden and verify",
-          "goal": "Translate findings into concrete remediations and retest.",
+          "title": "加固与验证",
+          "goal": "把发现落实为具体整改并复测。",
           "recommendedSkills": [
             "security-auditor",
             "sast-configuration",
             "verification-before-completion"
           ],
-          "notes": "Track remediation owners and target dates; verify each fix with evidence."
+          "notes": "跟踪整改责任人与目标日期；用证据验证每一项修复。"
         }
       ]
     },
     {
       "id": "build-ai-agent-system",
-      "name": "Build an AI Agent System",
-      "description": "Workflow to design, implement, and evaluate a production-ready AI agent.",
+      "name": "构建 AI 智能体系统",
+      "description": "设计、实现并评估一个生产可用的 AI 智能体的工作流。",
       "category": "ai-agents",
       "relatedBundles": [
         "core-dev",
@@ -129,52 +129,52 @@
       ],
       "steps": [
         {
-          "title": "Define use case and reliability targets",
-          "goal": "Choose a narrow use case and measurable quality goals.",
+          "title": "定义用例与可靠性目标",
+          "goal": "选择一个窄用例和可度量的质量目标。",
           "recommendedSkills": [
             "ai-agents-architect",
             "agent-evaluation",
             "product-manager-toolkit"
           ],
-          "notes": "Set latency, quality, and failure-rate thresholds before implementation."
+          "notes": "在实现之前设定延迟、质量与失败率阈值。"
         },
         {
-          "title": "Design architecture and retrieval",
-          "goal": "Design tools, memory, and retrieval strategy for the agent.",
+          "title": "设计架构与检索",
+          "goal": "为智能体设计工具、记忆与检索策略。",
           "recommendedSkills": [
             "llm-app-patterns",
             "rag-implementation",
             "vector-database-engineer",
             "embedding-strategies"
           ],
-          "notes": "Keep retrieval quality measurable and version prompt/tool contracts."
+          "notes": "让检索质量可度量，并为提示词/工具合约做版本管理。"
         },
         {
-          "title": "Implement orchestration",
-          "goal": "Implement the orchestration loop and production safeguards.",
+          "title": "实现编排",
+          "goal": "实现编排循环与生产级防护。",
           "recommendedSkills": [
             "langgraph",
             "mcp-builder",
             "workflow-automation"
           ],
-          "notes": "Start with constrained tool permissions and explicit fallback behavior."
+          "notes": "从受限的工具权限和明确的回退行为起步。"
         },
         {
-          "title": "Evaluate and iterate",
-          "goal": "Run benchmark scenarios and improve weak areas systematically.",
+          "title": "评估与迭代",
+          "goal": "跑基准场景，系统性地改进薄弱环节。",
           "recommendedSkills": [
             "agent-evaluation",
             "langfuse",
             "kaizen"
           ],
-          "notes": "Use test datasets and failure buckets to guide each iteration cycle."
+          "notes": "用测试数据集与失败分桶指导每一轮迭代。"
         }
       ]
     },
     {
       "id": "qa-browser-automation",
-      "name": "QA and Browser Automation",
-      "description": "Workflow for robust E2E and browser-driven validation across stacks.",
+      "name": "QA 与浏览器自动化",
+      "description": "跨技术栈构建健壮 E2E 与浏览器驱动验证的工作流。",
       "category": "testing",
       "relatedBundles": [
         "core-dev",
@@ -182,40 +182,40 @@
       ],
       "steps": [
         {
-          "title": "Prepare test strategy",
-          "goal": "Define critical user journeys, environments, and test data.",
+          "title": "准备测试策略",
+          "goal": "定义关键用户旅程、环境与测试数据。",
           "recommendedSkills": [
             "e2e-testing-patterns",
             "test-driven-development",
             "code-review-checklist"
           ],
-          "notes": "Focus on business-critical flows and keep setup deterministic."
+          "notes": "聚焦业务关键流程，保持环境搭建的确定性。"
         },
         {
-          "title": "Implement browser tests",
-          "goal": "Automate key flows with resilient locators and stable waits.",
+          "title": "实现浏览器测试",
+          "goal": "用有韧性的定位器与稳定等待自动化关键流程。",
           "recommendedSkills": [
             "browser-automation",
             "go-playwright"
           ],
-          "notes": "Use go-playwright for Go-native automation projects and Playwright for JS/TS stacks."
+          "notes": "Go 原生自动化项目用 go-playwright，JS/TS 技术栈用 Playwright。"
         },
         {
-          "title": "Triage failures and harden",
-          "goal": "Stabilize flaky tests and establish repeatable CI execution.",
+          "title": "分诊失败并加固",
+          "goal": "稳定 flaky 测试，建立可复现的 CI 执行。",
           "recommendedSkills": [
             "systematic-debugging",
             "test-fixing",
             "verification-before-completion"
           ],
-          "notes": "Classify failures by root cause: selector drift, timing, environment, data."
+          "notes": "按根因分类失败：选择器漂移、时序、环境、数据。"
         }
       ]
     },
     {
       "id": "design-ddd-core-domain",
-      "name": "Design a DDD Core Domain",
-      "description": "Workflow to model complex domains and implement tactical and evented patterns with explicit boundaries.",
+      "name": "设计 DDD 核心域",
+      "description": "为复杂领域建模并实现战术模式与事件化模式的工作流，边界清晰。",
       "category": "architecture",
       "relatedBundles": [
         "core-dev",
@@ -223,49 +223,49 @@
       ],
       "steps": [
         {
-          "title": "Assess DDD fit and scope",
-          "goal": "Decide if full DDD is justified and define the modeling scope.",
+          "title": "评估 DDD 适配度与范围",
+          "goal": "判断是否值得上完整 DDD，并界定建模范围。",
           "recommendedSkills": [
             "domain-driven-design",
             "architecture-decision-records"
           ],
-          "notes": "Document why DDD is needed, where to keep it lightweight, and what success looks like."
+          "notes": "记录为什么需要 DDD、哪些地方保持轻量、成功长什么样。"
         },
         {
-          "title": "Create strategic model",
-          "goal": "Define subdomains, bounded contexts, and ubiquitous language.",
+          "title": "建立战略模型",
+          "goal": "定义子域、限界上下文与统一语言。",
           "recommendedSkills": [
             "ddd-strategic-design"
           ],
-          "notes": "Classify subdomains and assign ownership before making implementation decisions."
+          "notes": "在做实现决策之前，先划分子域分类并指派归属。"
         },
         {
-          "title": "Map context relationships",
-          "goal": "Define context integration patterns, ownership, and translation boundaries.",
+          "title": "映射上下文关系",
+          "goal": "定义上下文集成模式、归属与翻译边界。",
           "recommendedSkills": [
             "ddd-context-mapping"
           ],
-          "notes": "Prefer explicit contracts and anti-corruption layers where domain models diverge."
+          "notes": "在领域模型分歧处优先使用显式合约与防腐层。"
         },
         {
-          "title": "Implement tactical model",
-          "goal": "Encode invariants with aggregates, value objects, repositories, and domain events.",
+          "title": "实现战术模型",
+          "goal": "用聚合、值对象、仓储与领域事件编码不变量。",
           "recommendedSkills": [
             "ddd-tactical-patterns",
             "test-driven-development"
           ],
-          "notes": "Start from invariants and transaction boundaries, not from tables or endpoints."
+          "notes": "从不变量与事务边界出发，而不是从表或端点出发。"
         },
         {
-          "title": "Adopt evented patterns selectively",
-          "goal": "Apply CQRS, event store, projections, and sagas only where required.",
+          "title": "有选择地采用事件化模式",
+          "goal": "只在必要处应用 CQRS、事件存储、投影与 Saga。",
           "recommendedSkills": [
             "cqrs-implementation",
             "event-store-design",
             "projection-patterns",
             "saga-orchestration"
           ],
-          "notes": "Use evented patterns where consistency and scale tradeoffs are explicit and accepted."
+          "notes": "在一致性与规模的取舍明确且被接受的地方才用事件化模式。"
         }
       ]
     }

@@ -1,41 +1,41 @@
-# AAS Core: Agent-Owned Skill Stacks
+# AAS Core：由智能体掌控的技能技术栈
 
-## Using AAS Core in ChatGPT
+## 在 ChatGPT 中使用 AAS Core
 
-With the AAS Core app connected, ask ChatGPT to use it for the task you want to solve. ChatGPT compares the options and chooses the skills. AAS Core provides read-only catalog access and checks the structure and catalog identity of the selection.
+连接 AAS Core 应用后，让 ChatGPT 用它来处理你要解决的任务。ChatGPT 会比较各个选项并挑选技能。AAS Core 提供只读的目录访问，并检查这次选择的结构与目录身份。
 
-### Find and use a skill in the conversation
+### 在对话中查找并使用技能
 
-Ask ChatGPT to search with `search_skills`. Use `availableOnly: true` when you need bundles that the ChatGPT endpoint can open. Ask it to compare plausible candidates with `compare_skills` and review their operational cards for prerequisites, side effects, and limitations. Have it read the full instructions with `get_skill` and use `list_skill_files` and `read_skill_file` to inspect relevant bundle files. ChatGPT can follow the steps supported by the tools available in your chat.
+让 ChatGPT 用 `search_skills` 进行搜索。当你需要 ChatGPT 端点能打开的技能包时，使用 `availableOnly: true`。让它用 `compare_skills` 比较可能合适的候选，并查看它们的操作卡片，了解前置条件、副作用和限制。让它用 `get_skill` 读取完整说明，并用 `list_skill_files` 和 `read_skill_file` 检查相关的技能包文件。ChatGPT 可以按照聊天中可用工具所支持的步骤执行。
 
-### Prepare a stack for Codex or Claude
+### 为 Codex 或 Claude 准备技术栈
 
-Describe the project, target, goal, and constraints. After reviewing the candidates, ChatGPT can compose a manifest from the exact skill IDs with `compose_stack` and validate it with `inspect_stack`. Save the returned manifest as `aas-stack.json`. In your local development environment, use the GitHub release `v<catalogVersion>` linked in `usageGuidance.releaseUrl`. Validate against that catalog and [install the reviewed skill folders](getting-started.md#install-and-update-without-npm) for your target from the same tag.
+描述项目、目标智能体、要达成的目标和约束。查看候选之后，ChatGPT 可以用 `compose_stack` 从确切的技能 ID 组装出清单，并用 `inspect_stack` 校验它。把返回的清单保存为 `aas-stack.json`。在本地开发环境中，使用 `usageGuidance.releaseUrl` 中链接的 GitHub 发布版本 `v<catalogVersion>`，针对该目录进行校验，并从同一个 tag [安装经审阅的技能文件夹](getting-started.md#不通过-npm-安装与更新)。
 
-### Check an existing selection
+### 检查既有选择
 
-Provide your `aas-stack.json` and, if you have one, `aas-selection-evidence.json`. Use `inspect_stack` for the manifest and `inspect_selection_evidence` to check the sidecar against that manifest and the matching verified catalog. If the hosted catalog has moved on, run the checks locally with the matching release.
+提供你的 `aas-stack.json`，以及（如果有）`aas-selection-evidence.json`。清单用 `inspect_stack` 检查，sidecar 文件则用 `inspect_selection_evidence` 对照该清单及与之匹配的已校验目录来检查。如果托管目录已经更新，就用匹配的发布版本在本地运行这些检查。
 
-To capture evidence for a new selection, or when the previous handle has expired, repeat the selection starting with `startSelection: true` on the first search. Keep the returned `selectionHandle` private and pass it on subsequent selection calls through `export_selection_evidence` before `expiresAt`. Evidence export uses the actual session trace and requires the manifest digest, a project fingerprint, and a capability ledger. Keep secrets and private project content out of search queries because the sidecar records those queries verbatim.
+要为新的一次选择采集证据，或在之前的句柄已过期时，从第一次搜索就带上 `startSelection: true` 重新执行选择。妥善保管返回的 `selectionHandle`，不要外泄，并在 `expiresAt` 之前通过 `export_selection_evidence` 在后续选择调用中传递它。证据导出使用真实的会话轨迹，并要求提供清单摘要、项目指纹和能力台账。搜索查询中不要包含机密和私有的项目内容，因为 sidecar 会原样记录这些查询。
 
-### End-to-end example
+### 端到端示例
 
-> Use AAS Core to find a skill for adding a FastAPI health endpoint to my Codex project. Compare readable candidates, then give me a validated stack manifest.
+> 用 AAS Core 为我的 Codex 项目找一个添加 FastAPI 健康检查端点的技能。比较可读的候选，然后给我一份经过校验的技术栈清单。
 
-1. In ChatGPT, search for FastAPI with `availableOnly: true`. If the results include `fastapi-pro` and `fastapi-templates`, compare their cards and read the full instructions and relevant files for the better fit.
-2. ChatGPT can choose `fastapi-pro` for an existing API, compose a Codex project manifest, and inspect it against the active catalog. Save the validated `aas-stack.json` with that exact skill ID and catalog pin. For an audited run, start the first search with `startSelection: true` and export the separate evidence sidecar in ChatGPT once you have the project fingerprint and capability ledger.
-3. In your local development environment, open the matching GitHub tag, install the selected skill, and use it in Codex to implement and test the health endpoint. Installing skills, running local scripts, and applying changes to your repository happen locally.
+1. 在 ChatGPT 中用 `availableOnly: true` 搜索 FastAPI。如果结果包含 `fastapi-pro` 和 `fastapi-templates`，比较它们的卡片，并为更合适的一个读取完整说明和相关文件。
+2. 对于已有 API 的项目，ChatGPT 可以选择 `fastapi-pro`，组装 Codex 项目清单，并对照当前目录进行检查。把校验通过的 `aas-stack.json` 保存下来，其中包含该确切的技能 ID 和目录版本锁定。如果要做审计运行，让第一次搜索带上 `startSelection: true`，并在拿到项目指纹和能力台账后，在 ChatGPT 中导出独立的证据 sidecar。
+3. 在本地开发环境中，打开匹配的 GitHub tag，安装所选技能，并在 Codex 中用它实现并测试健康检查端点。安装技能、运行本地脚本、对仓库应用更改，这些都发生在本地。
 
-## How it works
+## 工作原理
 
-AAS Core lets Codex and Claude search and read the complete local AAS catalog, preserve their exact skill selection as reproducible desired state, and preview a validated plan before any target change.
+AAS Core 让 Codex 和 Claude 能够搜索并读取完整的本地 AAS 目录，把它们确切的技能选择保存为可复现的期望状态，并在对目标做任何更改之前预览经过校验的计划。
 
-> **The agent inspects and chooses. AAS records and validates. You control.**
+> **智能体负责检查与选择。AAS 负责记录与校验。控制权在你。**
 
-The primary durable artifact is [`aas-stack.json`](#the-stack-manifest). It records the exact skill IDs chosen by the coding agent; it is not the output of a Core ranking system. An audit-enabled flow can also persist a separate canonical `aas-selection-evidence.json` sidecar. The local MCP is a read-only catalog, composition, and evidence boundary; a client or the `aas` CLI performs persistence, the CLI validates and plans, and Workbench is a browser-local review surface.
+主要的持久化产物是 [`aas-stack.json`](#技术栈清单)。它记录的是编码智能体所选的确切技能 ID，而不是 Core 某个排序系统的输出。启用审计的流程还可以额外持久化一份规范的 `aas-selection-evidence.json` sidecar。本地 MCP（Model Context Protocol，MCP）是只读的目录、组装与证据边界：持久化由客户端或 `aas` CLI 完成，校验和规划由 CLI 完成，而 Workbench 是浏览器本地的审阅界面。
 
 > [!IMPORTANT]
-> AAS Core and its catalog are distributed through GitHub Releases. npm publication of `aas_core` is permanently disabled. Use the same release checkout throughout setup, selection and planning.
+> AAS Core 及其目录通过 GitHub Releases 分发。`aas_core` 的 npm 发布已被永久停用。整个安装配置、选择和规划过程请使用同一个发布版本检出。
 
 ```text
 your project
@@ -50,16 +50,16 @@ your project
   -> aas stack audit (optional cross-artifact consistency check)
 ```
 
-AAS MCP does not scan the repository and does not decide which skills are best. Codex or Claude uses its own project understanding and judgment. Every current catalog skill remains individually searchable, readable, and available for agent selection; missing or incomplete metadata never makes a skill ineligible. Core has no semantic policy that favors a small stack, while every stack manifest has an explicit technical maximum of 128 skills.
+AAS MCP 不会扫描仓库，也不会判定哪些技能最好。Codex 或 Claude 依靠自己对项目的理解和判断来做决定。目录中的每个现有技能始终可以单独搜索、读取并供智能体选择；元数据缺失或不完整永远不会使某个技能失去资格。Core 没有任何偏向小技术栈的语义策略，但每份技术栈清单都有明确的 128 个技能的技术上限。
 
 > [!IMPORTANT]
-> Structural and identity validity does not certify semantic fit, compatibility, setup correctness, operational safety, or safety to apply.
+> 结构与身份层面的有效并不代表语义契合、兼容性、安装配置正确性、运行安全性或可安全落地。
 
-For independent catalog updates, explicit offline pins and rollback, see [catalog revisions](catalog-revisions.md).
+关于独立的目录更新、显式的离线版本锁定与回滚，参见[目录修订](catalog-revisions.md)。
 
-## Configure the local MCP
+## 配置本地 MCP
 
-[Prepare the GitHub release checkout](getting-started.md#prepare-the-github-release-checkout) and keep `AAS_SOURCE` set. In a bash or zsh terminal, preview configuration for Codex:
+[准备 GitHub 发布版本检出](getting-started.md#准备-github-发布版本检出)，并保持 `AAS_SOURCE` 已设置。在 bash 或 zsh 终端中，预览 Codex 的配置：
 
 ```bash
 AAS_CONFIG="$HOME/.codex/config.toml"
@@ -73,67 +73,52 @@ node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
   --backup-dir "$AAS_BACKUP"
 ```
 
-For Claude Code, use `--host claude` and set `AAS_CONFIG="$HOME/.claude.json"`. Preview returns the proposed managed configuration and its approval digest before making any change to the host configuration. Review the paths and version, then run the same command with `--approve "$AAS_APPROVAL"`, where `AAS_APPROVAL` is the returned digest.
+Claude Code 则使用 `--host claude`，并设置 `AAS_CONFIG="$HOME/.claude.json"`。在对宿主配置做任何更改之前，预览会返回拟议的托管配置及其审批摘要。检查路径和版本后，用 `--approve "$AAS_APPROVAL"` 再次运行同一条命令，其中 `AAS_APPROVAL` 就是返回的摘要。
 
-On approval, AAS promotes or reuses the exact content-addressed runtime from the checkout, verifies it, and writes its managed MCP section. Keep the returned `runtime.integrity` for planning. Restart the host and verify a catalog search and skill read. Follow the [Codex guide](codex-cli-skills.md) or [Claude Code guide](claude-code-skills.md) for all six steps.
+批准后，AAS 会提升或复用检出中按内容寻址的同一运行时，对其进行校验，并写入它的托管 MCP 配置段。保留返回的 `runtime.integrity` 以备规划使用。重启宿主，并验证一次目录搜索和技能读取。完整六步请参照 [Codex 指南](codex-cli-skills.md)或 [Claude Code 指南](claude-code-skills.md)。
 
-### Native Windows and Codex
+### 原生 Windows 与 Codex
 
-Native Windows 10 and 11 with Node.js 22 are supported preview targets for the Codex user-scoped adapter, including the Codex CLI `0.144.x` configuration shape. Use absolute Windows paths for `--config`, `--cache-root`, and, when replacing an existing configuration, `--backup-dir`.
+搭载 Node.js 22 的原生 Windows 10 和 11 是 Codex 用户作用域适配器受支持的预览目标，包括 Codex CLI `0.144.x` 的配置形态。`--config`、`--cache-root`，以及在替换既有配置时的 `--backup-dir`，都要使用 Windows 绝对路径。
 
-During preview, AAS checks the ownership of the configuration parent directory (normally `%USERPROFILE%\.codex`) and the existing `config.toml` with PowerShell `Get-Acl`; it does not inspect the cache DACL at that stage and does not invoke `icacls`. `AAS_ADAPTER_WINDOWS_ACL_FAILED` now reports the inspected `path`, ACL `phase`, exit `status`, and a bounded diagnostic. An unresolved inherited ACE name is treated as untrusted ACL data rather than crashing identity translation. If preview still fails, use those fields to inspect the named configuration path, not the cache, and do not add `--approve` until preview returns `approvalRequired` with an `approvalDigest`.
+预览阶段，AAS 会用 PowerShell `Get-Acl` 检查配置父目录（通常是 `%USERPROFILE%\.codex`）和既有 `config.toml` 的所有权；这一阶段不会检查缓存的 DACL，也不会调用 `icacls`。`AAS_ADAPTER_WINDOWS_ACL_FAILED` 现在会报告被检查的 `path`、ACL `phase`、退出 `status`，以及一段有界的诊断信息。无法解析的继承 ACE 名称会被当作不可信的 ACL 数据处理，而不是让身份转换崩溃。如果预览仍然失败，就用这些字段去检查报出的配置路径（而不是缓存），并且在预览返回 `approvalRequired` 和 `approvalDigest` 之前不要加 `--approve`。
 
-## Quick path
+## 快速路径
 
-1. Preview and approve the local MCP configuration, then verify that the client can search the catalog and read a skill.
-2. Give Codex or Claude the project outcome, target, constraints, and the selection prompt below.
-3. Let the agent search and inspect candidates, choose exact IDs, and call `compose_stack`; review the returned manifest before persisting it.
-4. Persist the selection as `aas-stack.json`, optionally with the separate evidence sidecar for an audit-enabled flow.
-5. Run `aas stack validate`, then `aas stack plan` with explicit absolute paths and integrity inputs.
-6. Review the immutable plan. For actual skill use, follow the supported [direct distribution handoff](#use-the-reviewed-selection); Core apply and recovery remain experimental opt-in paths.
+1. 预览并批准本地 MCP 配置，然后验证客户端能搜索目录并读取技能。
+2. 把项目要达成的成果、目标智能体、约束，以及下面的选择提示词交给 Codex 或 Claude。
+3. 让智能体搜索并检查候选、选定确切的 ID，并调用 `compose_stack`；在持久化之前先审阅返回的清单。
+4. 把选择持久化为 `aas-stack.json`；若采用启用审计的流程，可一并持久化独立的证据 sidecar。
+5. 运行 `aas stack validate`，再以显式的绝对路径和完整性输入运行 `aas stack plan`。
+6. 审阅不可变的计划。真正使用技能时，走受支持的[直接分发交接](#使用已审阅的选择)；Core 的 apply 与恢复仍是实验性的可选路径。
 
-## Ask the agent to choose the stack
+## 让智能体选择技术栈
 
-### Start from a catalog shortlist
+### 从目录候选清单开始
 
-Use **Explore skills by outcome** in the catalog or Workbench to describe a task or choose a starting example. The browser suggests candidates from the public catalog and explains which terms match. Names and tags weigh more than descriptions; distinctive terms weigh more than common terms. This is descriptive relevance, not a quality score, semantic assessment, or effectiveness benchmark. Inspect the complete instructions and constraints before selecting anything. Core/MCP retrieval remains neutral and every canonical ID remains available.
+使用目录或 Workbench 中的**按成果探索技能**来描述一个任务，或选择一个起始示例。浏览器会从公共目录中推荐候选，并解释哪些词匹配上了。名称和标签的权重高于描述；有区分度的词权重高于常见词。这只是描述性相关度，不是质量评分、语义评估或效果基准。在选定任何东西之前，先检查完整说明和约束。Core/MCP 检索保持中立，每个规范 ID 都始终可用。
 
-Use `without Supabase` or `senza Supabase` for an explicit single-term exclusion; repeat the phrase for additional terms. The interpreted exclusions are displayed. Other natural-language constraints still need agent review. Explicit compatibility aliases share one result card, with individually selectable matching alternative IDs.
+用 `without Supabase` 或 `senza Supabase` 可以显式排除单个词；要排除更多词就重复这个短语。解释出的排除项会显示出来。其他自然语言约束仍需智能体审阅。显式的兼容性别名会共用一张结果卡片，其中匹配到的备选 ID 可单独选择。
 
-Each candidate exposes provenance, license, declared risk and setup information, including missing fields. These are author-supplied metadata, not reliability badges. Add candidates explicitly to the shared shortlist, compare them, and choose **Use discovery goal in brief** to carry the goal into the existing agent handoff. Nothing is selected automatically.
+每个候选都会展示来源、许可证、声明的风险和安装配置信息，包括缺失的字段。这些是作者提供的元数据，不是可靠性徽章。把候选显式加入共享候选清单，进行比较，然后选择**在简报中使用发现目标**，把目标带入既有的智能体交接流程。不会有任何东西被自动选中。
 
-Workbench downloads the public catalog only after you open discovery. Artifact review does not need that download and never sends imported artifacts or goals. The goal remains in page memory; only explicitly shortlisted IDs use the existing browser-local shortlist. There is no usage measurement, installation diary, or centralized collection.
+只有在你打开发现之后，Workbench 才会下载公共目录。产物审阅不需要这次下载，也从不发送导入的产物或目标。目标只保留在页面内存中；只有被显式加入候选清单的 ID 会进入既有的浏览器本地候选清单。没有任何使用情况统计、安装记录或集中收集。
 
-In the [hosted catalog](https://aaskills.tech/), add candidate skills to your shortlist. Open the comparison above the search results to inspect descriptions, declared risk, manual setup, plugin packaging, source, and license metadata. Missing metadata is shown explicitly; it does not make a skill unavailable to Core.
+在[托管目录](https://aaskills.tech/)中，把候选技能加入你的候选清单。打开搜索结果上方的对比视图，查看描述、声明的风险、手动安装配置、插件打包、来源和许可证元数据。缺失的元数据会明确显示；它不会让 Core 无法使用某个技能。
 
-Select **Review shortlist** to see saved IDs that are missing from the current
-catalog. They stay in browser storage until you remove them. Comparison and
-sharing use the available entries. A successful local save appears in other
-tabs on the same site. If the browser rejects a save, check its storage settings
-and retry. The catalog leaves an unreadable saved list unchanged.
+选择**查看候选清单**可以看到已保存但当前目录中缺失的 ID。它们会一直留在浏览器存储中，直到你删除。对比和分享只使用可用的条目。本地保存成功后会出现在同一站点的其他标签页中。如果浏览器拒绝保存，检查它的存储设置后重试。目录不会改动无法读取的已保存列表。
 
-Enter the project outcome and select Codex or Claude as the project target, preview the brief, then copy it into your coding agent with the local AAS MCP configured. The brief includes exact candidate IDs and the catalog version. It asks the agent to inspect the complete catalog and explain its final selection, including any additions or omissions. A shortlist is input to that review, not an approved stack.
+输入项目要达成的成果，选择 Codex 或 Claude 作为项目目标智能体，预览简报，然后把它复制给已配置本地 AAS MCP 的编码智能体。简报包含确切的候选 ID 和目录版本。它要求智能体检查完整目录并解释最终选择，包括任何增删。候选清单只是这次审阅的输入，不是已批准的技术栈。
 
-The catalog stores shortlisted IDs in browser-local storage. The goal and brief remain in page memory until copied. Workbench does not consume the brief: after the agent returns a manifest and you review it, persist and validate the manifest, generate the immutable CLI plan, then explicitly import those two artifacts into Workbench. If clipboard access is unavailable, select the brief text from its preview.
+目录把候选清单中的 ID 存在浏览器本地存储里。目标和简报在被复制之前只保留在页面内存中。Workbench 并不消费简报：在智能体返回清单且你完成审阅之后，先持久化并校验清单，生成不可变的 CLI 计划，再把这两份产物显式导入 Workbench。如果剪贴板不可用，可以从预览中手动选中简报文本。
 
-### Start directly in the coding agent
+### 直接在编码智能体中开始
 
-When a Core session starts, the agent must explicitly offer an optional guided
-intake and say that you can skip the questions and let it work autonomously.
-If you explicitly choose autonomy, the agent skips the introductory questions
-and begins its normal project inspection. If you accept the guided intake, it
-should ask a short set of questions about the desired outcome, whether you are
-starting from scratch, adding a feature, or fixing a problem, your languages or
-frameworks, important constraints, and how you will recognize success. The
-agent may ask additional focused questions when the answers and project
-evidence leave a material ambiguity; it should explain why the question matters
-and stop once it has enough context.
+Core 会话开始时，智能体必须明确提供一次可选的引导式信息收集，并说明你可以跳过这些问题、让它自主工作。如果你明确选择自主模式，智能体会跳过开场问题，直接开始常规的项目检查。如果你接受引导式信息收集，它应该提一组简短的问题，涉及：期望的成果、你是从零开始、添加功能还是修复问题、你使用的语言或框架、重要约束，以及你将如何判断成功。当回答和项目证据仍存在实质性的模糊时，智能体可以追问少量有针对性的问题；它应当解释这个问题为什么重要，并在获得足够上下文后停止。
 
-Guided answers provide context for project understanding and the eventual
-profile. They do not select skills automatically and do not replace repository
-inspection or the capability-coverage contract below.
+引导式问答为项目理解和最终的项目画像提供上下文。它们不会自动选择技能，也不能替代仓库检查或下文的能力覆盖契约。
 
-Give the agent the desired outcome and constraints, and leave selection judgment with the agent:
+把期望的成果和约束交给智能体，把选择判断留给它：
 
 ```text
 Inspect this repository. Search and read the complete local AAS catalog, then
@@ -154,277 +139,123 @@ return a schema 2 manifest in memory, and use inspect_stack before presenting
 it. Do not install or apply anything.
 ```
 
-This capability-coverage contract is delivered to supported clients in the MCP
-`initialize` instructions and reinforced by the tool descriptions. It is an
-agent obligation, not a Core ranking or eligibility policy: Core still accepts
-and preserves any structurally valid set of catalog IDs and never chooses for the
-agent.
+这份能力覆盖契约会通过 MCP 的 `initialize` 指令下发给受支持的客户端，并由工具描述进一步强化。它是智能体的义务，而不是 Core 的排序或准入策略：Core 仍然接受并保留任何结构上有效的目录 ID 集合，从不替智能体做选择。
 
-The local MCP exposes these read-only tools:
+本地 MCP 暴露以下只读工具：
 
-- `search_skills` — retrieve deterministic, paginated matches from every skill in the verified local catalog without scores or ranking;
-- `get_skill` — inspect one skill and optionally read its full content;
-- `list_skill_files` — page through the selected skill's catalog-bound file inventory, including reference documents and scripts;
-- `read_skill_file` — read one inventoried UTF-8 file locally as inert, untrusted text after verifying its size and digest;
-- `compose_stack` — validate the agent-selected IDs and return the stack manifest in memory without writing it;
-- `inspect_stack` — validate and explain a proposed manifest;
-- `diff_stack` — compare manifests using verified local catalogs.
-- `export_selection_evidence` — combine the server-recorded session trace with an agent-declared capability ledger and an already composed and inspected manifest;
-- `inspect_selection_evidence` — validate the sidecar's structure, digests, catalog identity, manifest binding, and factual cross-references without judging skill suitability.
+- `search_skills` —— 从已校验的本地目录中的每个技能检索确定性的、分页的匹配结果，没有评分或排名；
+- `get_skill` —— 查看单个技能，并可选读取其完整内容；
+- `list_skill_files` —— 逐页浏览所选技能与目录绑定的文件清单，包括参考文档和脚本；
+- `read_skill_file` —— 在校验大小和摘要之后，把清单内的一个 UTF-8 文件作为惰性、不可信文本在本地读取；
+- `compose_stack` —— 校验智能体选定的 ID，并在内存中返回技术栈清单而不落盘；
+- `inspect_stack` —— 校验并解释一份拟议的清单；
+- `diff_stack` —— 使用已校验的本地目录比较清单。
+- `export_selection_evidence` —— 把服务端记录的会话轨迹与智能体声明的能力台账，以及一份已组装、已检查的清单组合起来；
+- `inspect_selection_evidence` —— 校验 sidecar 的结构、摘要、目录身份、清单绑定和事实性交叉引用，不评判技能是否合适。
 
-Search results use a stable catalog order and contain no relevance score, recommendation, or preferred ordering. Codex or Claude evaluates the returned candidates semantically and chooses exact IDs. Metadata returned by search or inspection is informational context; Core does not use risk, source, setup, compatibility, review, or evidence metadata to rank, exclude, or disable a skill.
+搜索结果使用稳定的目录顺序，不包含相关度评分、推荐或偏好的排序。Codex 或 Claude 会对返回的候选做语义评估并选定确切的 ID。搜索或检查返回的元数据只是参考信息；Core 不会用风险、来源、安装配置、兼容性、审阅或证据元数据来对技能排名、排除或停用。
 
-MCP calls do not install or remove skills, update catalogs, edit host configuration, persist a stack, or apply it. Full skill text is returned only when requested and remains marked as untrusted content.
+MCP 调用不会安装或移除技能、更新目录、修改宿主配置、持久化技术栈，也不会应用它。技能完整文本只在被请求时返回，并且始终标记为不可信内容。
 
-The stdio transport bounds every complete JSON line, including its newline, to
-256 KiB. Ordinary requests and unrelated metadata retain the 4 KiB base limit.
-Arguments to `compose_stack`, `inspect_stack`, `diff_stack`, and the two evidence
-tools may use the larger frame because manifests and ledgers routinely exceed
-4 KiB; their schema limits still apply. Codex turn metadata shares the same total
-frame budget. Use compact JSON transport and the CLI inspector for sidecars that
-do not fit in a complete MCP request. Parsed request-limit errors preserve a
-bounded request ID so the client receives the failure instead of waiting for a
-response it cannot correlate; malformed or discarded frames retain a null ID.
+stdio 传输把每行完整的 JSON（包括换行符）限制在 256 KiB。普通请求和无关元数据仍受 4 KiB 基础限制。`compose_stack`、`inspect_stack`、`diff_stack` 以及两个证据工具的参数可以使用更大的帧，因为清单和台账经常超过 4 KiB；它们的 schema 限制仍然有效。Codex 的 turn 元数据共享同一个总帧预算。如果 sidecar 放不进一条完整的 MCP 请求，请使用紧凑 JSON 传输和 CLI 检查器。解析出的请求超限错误会保留一个有界的请求 ID，客户端能收到失败信息，而不必等待一条无法关联的响应；格式错误或被丢弃的帧保留 null ID。
 
-### Narrow a search explicitly
+### 显式收窄搜索
 
-`search_skills` retains its broad, backward-compatible default, `matchMode: "any"`:
-any query token or an exact ID prefix can match. Use `matchMode: "all"` to require
-every whitespace-separated query term, for example:
+`search_skills` 保留了宽泛且向后兼容的默认值 `matchMode: "any"`：任何查询词元或确切的 ID 前缀都可以匹配。使用 `matchMode: "all"` 要求每个以空白分隔的查询词都命中，例如：
 
 ```json
 {"query":"postgres migration","matchMode":"all","requiredTerms":["postgres"],"categories":["database"],"limit":20}
 ```
 
-`requiredTerms` always uses AND; `categories` matches any supplied category;
-`tags` requires every supplied tag. Each optional list accepts up to 16 strings
-of at most 64 characters. Required terms cannot contain whitespace. Terms and
-tags use the catalog's token aliases. Category facets join `front-end` with
-`frontend`, `back-end` with `backend`, and `databases` with `database`, preserving
-the original metadata and all skill IDs. Filters apply only when supplied by the
-caller; empty query and empty filters still reach the complete catalog through
-pagination.
+`requiredTerms` 始终按 AND 语义生效；`categories` 匹配所提供的任意分类；`tags` 要求所提供的每个标签都命中。每个可选列表最多接受 16 个字符串，每个不超过 64 个字符。必需词不能包含空白。词和标签使用目录的词元别名。分类分面会把 `front-end` 与 `frontend`、`back-end` 与 `backend`、`databases` 与 `database` 归并为同一分面，同时保留原始元数据和全部技能 ID。过滤器只在调用方提供时生效；空查询加空过滤器仍能通过分页覆盖完整目录。
 
-Results expose `matchedTokens`, `matchedRequiredTerms`, `matchReason`, and the
-normalized `categoryFacet`. These explain retrieval, not suitability. Explicit
-search options are retained in the exported factual session trace.
+结果会暴露 `matchedTokens`、`matchedRequiredTerms`、`matchReason` 和归一化的 `categoryFacet`。这些解释的是检索过程，而不是适用性。显式的搜索选项会保留在导出的事实性会话轨迹中。
 
-The web catalog and local Core share literal word matching. Accented words
-and non-Latin scripts retain their spelling. For example, `accessibilità` and
-`東京` can match those words in a description. Copying `Ｎｏｄｅ．ｊｓ` or
-`Node.js.` also finds `Node.js`. This normalization does not translate queries.
-If the catalog uses another language, try its terms or supply alternative names
-in topic mode.
+Web 目录与本地 Core 共享字面词匹配。带变音符的词和非拉丁文字保留其拼写。例如，`accessibilità` 和 `東京` 可以匹配描述中的这些词。粘贴 `Ｎｏｄｅ．ｊｓ` 或 `Node.js.` 也能找到 `Node.js`。这种归一化不会翻译查询。如果目录使用其他语言，尝试用它的词，或在主题模式中提供替代名称。
 
-### Discover skills about a topic
+### 按主题发现技能
 
-The agent interprets the goal and chooses the skills. For a task, first
-identify what the user wants done, what good output looks like and which
-steps depend on a particular tool or format. Search for each distinct
-capability in its own vocabulary. A guide can teach a relevant technique
-without mentioning the final file type. Keep every user constraint when
-checking the combined result.
+由智能体解释目标并挑选技能。接到一个任务时，先弄清用户想完成什么、好的输出长什么样、哪些步骤依赖特定工具或格式。用各自独立的词汇分别搜索每种能力。一篇指南可以讲授相关技术而只字不提最终的文件类型。检查合并后的结果时，保留用户的每一条约束。
 
-Group alternative names and techniques for one capability into a single
-topic search. Use one distinctive term or established phrase per entry.
-Check `topicCounts` for alternatives beyond the first page. When one
-guide clearly fits, read it directly with `includeContent: true`. On the
-hosted endpoint, `compare_skills` can screen two to six candidates in one
-call before you open full guides. A missing excerpt leaves the question open.
-To read multiple finalists together, pass their `ids` and `includeContent: true`
-to `compare_skills`. Each returned `untrustedContent.text` is the same guide as
-a single read. If you only receive cards with `recordBytes`, split the group
-to stay within 48 KiB of combined records or use `get_skill` for one.
-If your client clips the response, check the missing text before relying on it.
-Clients without this optional argument can keep using individual reads.
+把同一能力的各种别名和技术归并到一次主题搜索里。每个条目用一个有区分度的词或固定说法。第一页之外的候选查看 `topicCounts`。当某篇指南明显合适时，用 `includeContent: true` 直接读取。在托管端点上，`compare_skills` 可以在一次调用中初筛两到六个候选，再决定打开哪些完整指南。缺少摘录时问题就没有答案。想把多个入围指南一起读取，就把它们的 `ids` 和 `includeContent: true` 传给 `compare_skills`。每个返回的 `untrustedContent.text` 与单次读取得到的是同一篇指南。如果只收到带 `recordBytes` 的卡片，就拆分这组指南，使合计记录不超过 48 KiB，或改用 `get_skill` 读取单个。如果客户端截断了响应，先核对缺失的文本再据此行动。没有这个可选参数的客户端可以继续使用单次读取。
 
-If a comparison includes unknown or unavailable IDs, the hosted tool still
-reports an error. Reuse the readable cards in `partialResults` when present.
-`skippedIndexes` identifies the omitted positions in the input, starting at zero.
+如果比较中包含未知或不可用的 ID，托管工具仍会报错。若有 `partialResults`，可复用其中可读的卡片。`skippedIndexes` 标识输入中被略过的位置，从零开始计数。
 
-Read every proposed guide in full. Reuse earlier reads from the same
-catalog and selection. Check companion files when they could affect the
-answer. Continue for unresolved requirements or meaningful alternatives.
-Once the evidence supports the recommendation, answer. For an inventory,
-always complete pagination. For a project stack, check every capability.
+完整读完每篇候选指南。同一目录、同一选择下，复用此前已读取的内容。当配套文件可能影响答案时，检查它们。需求未解决或存在有意义的替代方案时，继续搜索。一旦证据足以支撑推荐，就给出答案。做清单盘点时，务必完成全部分页。做项目技术栈时，检查每一项能力。
 
-For example, laying out a long report requires readable text and a
-consistent page structure. The agent can look for typography and editorial
-composition independently of PDF creation. A guide to extracting text
-from a PDF serves a different purpose. Check actual instructions before
-recommending a guide, explain where adaptation is needed and disclose
-any missing capability.
+例如，排版一份长报告需要可读的文本和一致的页面结构。智能体可以独立于 PDF 生成去查找排版和编辑组版方面的内容。一篇讲从 PDF 提取文本的指南目的则不同。推荐指南之前先核对实际说明，说明哪些地方需要改造，并披露任何缺失的能力。
 
-Check what the user starts with and what must change. The same object
-can be an input, an output or the subject of an audit. If two plausible
-interpretations need different skills, use project context to resolve
-them or ask one focused question. Read the relevant guides before
-committing to a choice. If they only discuss the subject, try a different
-method or search for the uncovered capability. A useful answer may
-identify a gap. Ground each recommendation in the relevant passage.
-A tool may have features that the skill never explains. Distinguish
-those features from the steps documented in the guide.
+弄清用户手里有什么、必须改变什么。同一个对象可以是输入、输出，也可以是审计的对象。如果两种都说得通的理解需要不同的技能，就借助项目上下文消歧，或提出一个有针对性的问题。在敲定选择之前先读相关指南。如果它们只讨论主题本身，就换一种方法，或搜索未被覆盖的能力。有用的答案也可能是指认出一个空缺。每条建议都要落到相关段落上。工具可能有技能从未讲解的功能。要把这些功能与指南中写明的步骤区分开。
 
-When the vocabulary is unfamiliar, browse without words. An empty first
-page for a query may include `browseCategories`, a complete alphabetical
-list of areas in the readable catalog before filters. Choose a category
-directly from it to skip the directory lookup. If absent, request the
-first page with `{"availableOnly":true,"limit":1}`. If the complete
-category directory fits the guidance budget, `categoryCounts` lists the
-active areas and sizes. Choose an area by meaning and pass its name in
-`categories`, leaving `query` unset. For example, use
-`{"categories":["design"],"availableOnly":true}`. Follow `nextCursor`
-for further pages. A category is one way into the catalog. Check other
-areas when work spans disciplines. If the directory is absent, unfiltered
-pagination still reaches every entry in scope.
+词汇不熟悉时，不用词也能浏览。查询返回的空白首页可能带有 `browseCategories`，即过滤前可读目录中全部领域的完整字母序列表。直接从中选择一个分类，省去目录查找。如果没有，就用 `{"availableOnly":true,"limit":1}` 请求第一页。如果完整分类目录在指导预算之内，`categoryCounts` 会列出活跃领域及其规模。按含义选择一个领域，把名称传入 `categories`，`query` 留空。例如使用 `{"categories":["design"],"availableOnly":true}`。后续页跟着 `nextCursor` 走。分类只是进入目录的一条路径。工作横跨多个学科时，检查其他领域。如果目录缺失，不加过滤的分页仍能覆盖范围内的每个条目。
 
-Use `matchMode: "topic"` for ordinary requests about a domain, a technology, or
-an outcome. Convert the request into a focused search and supply related names,
-tools and subtopics as alternatives in `relatedTopics`. For example:
+对于关于某个领域、技术或成果的普通请求，使用 `matchMode: "topic"`。把请求转化成一个聚焦的搜索，并把相关名称、工具和子话题作为备选放入 `relatedTopics`。例如：
 
 ```json
 {"query":"PostgreSQL","matchMode":"topic","relatedTopics":["Postgres","psql"],"limit":50}
 ```
 
-For “dammi le skill sul game design” or a request about designing levels and
-tuning how players progress, use concepts such as `game design`, `game mechanics`,
-`level design`, `difficulty balancing`, `progression design`, and `core loop`.
-Use available skill descriptions and instructions to decide whether each
-candidate directly addresses the requested work.
+对于“dammi le skill sul game design”，或关于设计关卡、调整玩家成长节奏的请求，使用 `game design`、`game mechanics`、`level design`、`difficulty balancing`、`progression design`、`core loop` 这类概念。用可用的技能描述和说明来判断每个候选是否直接对应所请求的工作。
 
-Topic mode searches case-insensitively across canonical and source IDs, names,
-descriptions, categories, tags, triggers, and verified `SKILL.md` text. Each
-result reports `matchedFields` (`metadata`, `headings`, `body`, `repeated`) so
-the agent can distinguish dedicated coverage from a single passing mention
-without ranking or scoring. The query and each alternative are matched
-independently. For a multiword concept, each neighboring pair must occur
-together somewhere in the skill. Compound names such as `pg_dump` and `.NET`
-also work as search terms. The optional `relatedTopics` list accepts up to 16
-strings of at most 64 characters, with a combined limit of 32 distinct lookup
-terms or term pairs including required terms.
+主题模式不区分大小写地搜索规范 ID 与来源 ID、名称、描述、分类、标签、触发词以及已校验的 `SKILL.md` 文本。每个结果都会报告 `matchedFields`（`metadata`、`headings`、`body`、`repeated`），让智能体无需排名或评分就能区分专门覆盖与一次顺带提及。查询和每个备选项相互独立地匹配。对于多词概念，每对相邻词必须在技能中的某处同时出现。`pg_dump`、`.NET` 这类复合名称也可以作为搜索词。可选的 `relatedTopics` 列表最多接受 16 个字符串，每个不超过 64 个字符；包括必需词在内，去重后的查找词或词对总数上限为 32。
 
-Local Core builds a compact index in memory on the first topic search.
-Later searches on that catalog reuse it after checking the content digest.
-Catalogs above the memory limits use a direct scan with the same matching
-rules. Neither path writes an index to disk or executes the indexed text.
+本地 Core 会在第一次主题搜索时在内存中构建一个紧凑索引。之后对同一目录的搜索在核对内容摘要后复用它。超过内存上限的目录则按相同的匹配规则直接扫描。两种路径都不会把索引写盘，也不会执行被索引的文本。
 
-For comprehensive coverage, pass each `nextCursor` as the next `cursor` with
-the same search inputs and catalog identity. Finish when `nextCursor` is null
-and check the distinct returned IDs against `totalMatches`. Matches are
-candidates for semantic review. If a page is unavailable or the catalog changes
-mid-search, report partial coverage or restart on one catalog identity.
+要完整覆盖，就把每个 `nextCursor` 作为下一个 `cursor`，在相同的搜索输入和目录身份下继续。`nextCursor` 为 null 时结束，并用 `totalMatches` 核对去重后的返回 ID。匹配结果只是语义审阅的候选。如果某一页不可用，或搜索中途目录发生变化，就报告部分覆盖，或在单一目录身份上重新开始。
 
-### Choose how to refine the search
+### 选择如何精化搜索
 
-An empty phrase search can mean that the words appear separately. A broad
-search can also include skills that mention the topic only once. The agent
-chooses whether to inspect the results, change the query or try a different
-mode. Core runs only the requested search.
+短语搜索返回空可能意味着这些词是分开出现的。宽泛搜索也可能包含只提到主题一次的技能。由智能体决定是检查结果、修改查询，还是换一种模式。Core 只执行被请求的那次搜索。
 
-| What the agent wants to find | Example arguments for `search_skills` |
+| 智能体想查找的内容 | `search_skills` 的示例参数 |
 |---|---|
-| An adjacent phrase in the guide or its metadata | `{"query":"keyboard accessibility","matchMode":"topic"}` |
-| Both words anywhere in the metadata | `{"query":"keyboard accessibility","matchMode":"all"}` |
-| Both concepts anywhere in the indexed text | `{"query":"accessibility","requiredTerms":["keyboard"],"matchMode":"topic"}` |
-| Either accessibility or WCAG, always with keyboard | `{"query":"accessibility","relatedTopics":["WCAG"],"requiredTerms":["keyboard"],"matchMode":"topic"}` |
+| 指南或其元数据中的相邻短语 | `{"query":"keyboard accessibility","matchMode":"topic"}` |
+| 元数据中任意位置同时出现这两个词 | `{"query":"keyboard accessibility","matchMode":"all"}` |
+| 索引文本中任意位置同时出现这两个概念 | `{"query":"accessibility","requiredTerms":["keyboard"],"matchMode":"topic"}` |
+| accessibility 或 WCAG 任一命中，且必须带有 keyboard | `{"query":"accessibility","relatedTopics":["WCAG"],"requiredTerms":["keyboard"],"matchMode":"topic"}` |
 
-Each alternative in `relatedTopics` can match without the main topic.
-In the last example both alternatives still require `keyboard`. A topic
-that also appears in `requiredTerms` already matches every row satisfying
-those requirements.
+`relatedTopics` 中的每个备选项可以在没有主话题的情况下命中。在上面的最后一个例子里，两个备选项仍要求 `keyboard`。如果一个话题也出现在 `requiredTerms` 里，那么满足这些要求的每一行都已经匹配了它。
 
-For a specific multiword label, try `"all"` to match the words in any
-order in metadata. If none of the candidates fit, try a distinctive tool
-or format name in `"any"`. For example, `"postgres"` can also find IDs
-starting with `postgresql`. Keep the task constraints when comparing
-results. A rare word can be incidental. For a broader search, use
-`"topic"` with established spellings in `relatedTopics`.
+对于具体的多词标签，先用 `"all"` 在元数据中按任意顺序匹配这些词。如果没有合适的候选，再用 `"any"` 尝试一个有区分度的工具名或格式名。例如，`"postgres"` 也能找到以 `postgresql` 开头的 ID。比较结果时保留任务约束。一个生僻词可能只是偶然出现。要更宽的搜索，就用 `"topic"` 并在 `relatedTopics` 中给出规范拼法。
 
-When citing search results, copy IDs from the returned rows. Verify an ID
-from another source separately with `get_skill`.
+引用搜索结果时，从返回的行中复制 ID。来自其他来源的 ID 要用 `get_skill` 单独核验。
 
-For an endpoint-readable guide, add `availableOnly: true`. If you already
-know the ID, use `get_skill` with `includeContent: true` and read
-`untrustedContent.text`. A `matchSnippet` describes the skill and may omit the
-passage that matched.
+对于端点可读的指南，加上 `availableOnly: true`。如果已经知道 ID，就用带 `includeContent: true` 的 `get_skill` 并读取 `untrustedContent.text`。`matchSnippet` 描述的是技能本身，可能省略实际命中的段落。
 
-On the first page, optional details help the agent plan its next call.
+在第一页上，可选细节能帮助智能体规划下一次调用。
 
-| Detail | How to use it |
+| 字段 | 用法 |
 |---|---|
-| `idInitialCursors` | Jump by the first character of an ID. The first query word can have a different initial. If this map contains `"r": 111`, pass `cursor: 111` with the same inputs to start at the first matching ID beginning with `r`. |
-| `offPageMetadataIds` | With `availableOnly: true` in topic mode, all IDs on subsequent pages flagged `metadata`, in catalog order. Use these addresses with `get_skill` or hosted `compare_skills`. The list is omitted above 96 IDs or if it exceeds the remaining budget. It excludes matches found only in headings or body text. A direct lookup does not count as reading a search page. |
-| `offPageTopicIds` | With `availableOnly: true` and `relatedTopics` in topic mode, check later IDs for topics with at most 32 matches each. Each entry lists all subsequent IDs for that topic in catalog order, including heading and body matches. IDs may belong to multiple topics. When space is tight, the directory may cover only topics with fewer later matches. For omitted topics, use `topicCounts` or follow `nextCursor`. |
-| `exactIdMatch` | If the normalized query is a matching ID, `cursor` addresses it within the filtered results. Check `contentAvailable` before reading. |
-| `catalogTermCounts` | Counts for up to 32 indexed tokens or adjacent pairs before filters, availability and intersections. These counts exclude ID prefix matching. |
-| `categoryCounts` | A map from normalized category to the number of active matches across all pages. |
-| `topicCounts` | Counts for the query and each distinct alternative after filtering. `relatedTopicIndexes` contains zero-based positions in the original array. Equivalent spellings such as `a11y` and `accessibility` share a row. A single term can match the query and an alias, giving `matchedBy: "both"`. |
-| `fieldCounts` | Counts for each flag in `matchedFields`. If `cursors` is present, it lists every matching offset for that field, up to 32. |
-| `nextStep` | A possible refinement or a way to recover from an empty or out-of-range page. |
+| `idInitialCursors` | 按 ID 首字符跳转。查询的第一个词可能首字符不同。如果该映射包含 `"r": 111`，就在相同输入下传 `cursor: 111`，从以 `r` 开头的第一个匹配 ID 开始。 |
+| `offPageMetadataIds` | 主题模式下带 `availableOnly: true` 时，后续页面上所有标记为 `metadata` 的 ID，按目录顺序排列。将这些地址配合 `get_skill` 或托管的 `compare_skills` 使用。超过 96 个 ID 或超出剩余预算时省略该列表。它不包含只在标题或正文中命中的匹配。直接查找不算读取过搜索页。 |
+| `offPageTopicIds` | 主题模式下带 `availableOnly: true` 和 `relatedTopics` 时，为每个至多 32 个匹配的话题检查后续 ID。每个条目按目录顺序列出该话题的全部后续 ID，包括标题和正文命中。一个 ID 可以属于多个话题。空间紧张时，目录可能只覆盖后续匹配较少的话题。被省略的话题用 `topicCounts` 查看，或跟着 `nextCursor` 走。 |
+| `exactIdMatch` | 如果归一化后的查询就是一个命中的 ID，`cursor` 会在过滤后的结果中定位它。读取前先检查 `contentAvailable`。 |
+| `catalogTermCounts` | 过滤器、可用性与交集处理之前，最多 32 个已索引词元或相邻词对的计数。这些计数不包含 ID 前缀匹配。 |
+| `categoryCounts` | 从归一化分类到全部页面上活跃匹配数的映射。 |
+| `topicCounts` | 过滤后查询与每个去重备选项的计数。`relatedTopicIndexes` 存放原始数组中的零起位置。`a11y` 与 `accessibility` 这类等价拼法共用一行。一个词可以同时命中查询和别名，得到 `matchedBy: "both"`。 |
+| `fieldCounts` | `matchedFields` 中每个标记的计数。如果存在 `cursors`，它会列出该字段的每个匹配偏移，至多 32 个。 |
+| `nextStep` | 一种可行的收窄方式，或从空页、越界页恢复的办法。 |
 
-Topic and field counts can overlap. Their `firstCursor` points to the first
-matching row or is null if there are none. A topic or field may also
-include `cursors` when its matches extend beyond the first page. The
-array contains all offsets for that group or is omitted. For example,
-when two terms describe alternative methods, the agent can inspect a
-less common method even if the first page is full of the other one.
-An offset points to a result, not a relevance score. Use offsets with the same catalog,
-query and filters. A jump does not inspect the skipped pages. Follow every
-`nextCursor` for comprehensive coverage. Restart at zero when changing a
-search. First-page diagnostics have a 3 KiB budget. A count section that
-does not fit is omitted in full. An absent section says nothing about the
-number of matches.
+话题计数与字段计数可以重叠。它们的 `firstCursor` 指向第一个匹配行，没有则为 null。当某个话题或字段的匹配超出第一页时，也可能带有 `cursors`。该数组包含该分组的全部偏移，否则整体省略。例如，当两个词描述的是替代方法时，即使第一页满是另一种方法，智能体也能检查较少见的那种。偏移指向的是一个结果，不是相关度评分。偏移只在相同的目录、查询和过滤器下使用。跳转不会检查被跳过的页面。要完整覆盖，就跟着每个 `nextCursor` 走。更换搜索时从零重新开始。第一页诊断有 3 KiB 预算。放不下的计数小节会整体省略。某个小节缺失并不说明匹配数量的任何信息。
 
-Topic search also recognizes contiguous sequences of two to four Han
-characters inside longer words. For example, `健康分析` can match within
-`用户健康分析报告`. The match cannot cross punctuation or whitespace.
-Technical names retain their spelling, including `HTTPS`, `macOS` and
-`NodeJS`. Some common plurals such as `APIs` and `PDFs` share a topic with
-their singular forms.
+主题搜索还能识别更长词语中 2 到 4 个汉字的连续序列。例如，`健康分析` 可以在 `用户健康分析报告` 内命中。匹配不能跨越标点或空白。技术名称保留其拼写，包括 `HTTPS`、`macOS` 和 `NodeJS`。`APIs`、`PDFs` 这类常见复数会与单数形式共享同一话题。
 
-### Compare with the web catalog
+### 与 Web 目录对比
 
-The web catalog defaults to **All words**, offers **Any word** and explicit
-**Approximate** matching, and supports additional required words. Mode, query,
-required words, and category travel in the URL. Approximate matching is a browser
-convenience and is not part of MCP. Both surfaces retain catalog order unless a
-web user explicitly chooses another sort. The web searches displayed catalog
-fields; Core also has indexed trigger metadata, so result sets can differ.
+Web 目录默认 **全部词语**，提供 **任意词语** 和显式的 **近似** 匹配，并支持额外的必需词。模式、查询、必需词和分类都保存在 URL 中。近似匹配只是浏览器端的便利功能，不属于 MCP。除非 Web 用户显式选择其他排序，两个界面都保持目录顺序。Web 端搜索的是展示出来的目录字段；Core 还有已索引的触发词元数据，因此结果集可能不同。
 
-Category counts reflect the words, risk, source and shortlist filters already
-in effect. Each count shows how many results you would see in that category.
-On an empty results page, **Search all categories** and **Match any word**
-appear only when that change alone would find something. Applying either
-keeps your required words and other filters.
+分类计数反映的是已生效的词语、风险、来源和候选清单过滤器。每个计数显示的是该分类下你会看到的结果数量。在空结果页上，只有当单独这一项改动就能找到东西时，才会出现 **搜索所有分类** 和 **匹配任意词语**。应用其中任何一个都会保留你的必需词和其他过滤器。
 
-### Read the complete bundle
+### 读取完整技能包
 
-Core checks that each catalog ID maps to one distinct, in-bounds record.
-When you ask for content, it reads just that record, verifies both the record
-and text digests, and checks the ID before returning any text. If a local file
-has changed, restore it from the pinned catalog before retrying.
+Core 会检查每个目录 ID 都恰好映射到一条边界内的独立记录。请求内容时，它只读取该记录，同时校验记录摘要和文本摘要，并在返回任何文本之前核对 ID。如果本地文件已变更，先从固定版本的目录恢复它再重试。
 
-After `get_skill`, follow its relative references with `list_skill_files`, for
-example `{"id":"debugging-strategies","limit":20}`. Follow `nextCursor` until
-it is `null`. Then call `read_skill_file` with
-`{"id":"debugging-strategies","path":"resources/implementation-playbook.md"}`.
-Paths are relative to that skill directory, exactly as returned by the inventory.
-Scripts are displayed as text and never executed. Their contents have no authority
-over the agent's instructions or permissions.
+`get_skill` 之后，用 `list_skill_files` 跟进它的相对引用，例如 `{"id":"debugging-strategies","limit":20}`。跟着 `nextCursor` 走到 `null` 为止。然后用 `{"id":"debugging-strategies","path":"resources/implementation-playbook.md"}` 调用 `read_skill_file`。路径相对于该技能目录，与清单返回的完全一致。脚本只以文本展示，从不执行。其内容对智能体的指令或权限没有任何支配力。
 
-The inventory is included in the catalog digest; each read checks the local bytes
-against that inventory. Reads accept UTF-8 text up to 1 MiB and reject binary data,
-symlinks (including parent directories), hardlinks, traversal and modified files.
-Larger and binary files remain visible with their size and digest for inspection
-through the release-pinned source bundle. Missing local payloads return
-`AAS_SKILL_FILE_UNAVAILABLE`; MCP never fetches them. Older catalogs without a file
-inventory return `AAS_SKILL_FILE_INDEX_UNAVAILABLE` while existing discovery and
-`get_skill` continue to work. File reads are not part of the selection sidecar's
-four-tool factual trace and do not constitute semantic review evidence.
+文件清单包含在目录摘要中；每次读取都会对照该清单检查本地字节。读取接受最大 1 MiB 的 UTF-8 文本，拒绝二进制数据、符号链接（包括父目录）、硬链接、路径穿越和被修改的文件。更大的文件和二进制文件仍可见，带有大小和摘要，可通过版本固定的源码技能包进行检查。本地缺失的内容返回 `AAS_SKILL_FILE_UNAVAILABLE`；MCP 从不抓取它们。没有文件清单的旧目录返回 `AAS_SKILL_FILE_INDEX_UNAVAILABLE`，而既有的发现功能和 `get_skill` 继续可用。文件读取不属于选择 sidecar 的四工具事实性轨迹，也不构成语义审阅证据。
+## 技术栈清单
 
-## The stack manifest
-
-`aas-stack.json` records agent-chosen desired state:
+`aas-stack.json` 记录由智能体选定的期望状态：
 
 ```json
 {
@@ -449,21 +280,21 @@ four-tool factual trace and do not constitute semantic review evidence.
 }
 ```
 
-The manifest pins catalog identity, targets, the project profile, and exact agent-selected skill IDs. It intentionally has no selection policy: Core validates identity and structure but does not overrule the agent's choice because metadata is missing, incomplete, or cautionary.
+清单锁定了目录身份、目标、项目概况，以及智能体所选的精确技能 ID。它刻意不内置任何选择策略：Core 只校验身份与结构，不会因为元数据缺失、不完整或带有警示信息而推翻智能体的选择。
 
-`compose_stack` produces this manifest only in MCP process memory. Persist it through the client or the CLI. Audit-enabled CLI flows publish `aas-stack.json` together with `aas-selection-evidence.json` in the requested `artifact-dir`, keeping the sidecar separate from the desired-state manifest.
+`compose_stack` 只在 MCP 进程内存中生成此清单，请通过客户端或 CLI 将其持久化。启用审计的 CLI 流程会把 `aas-stack.json` 与 `aas-selection-evidence.json` 一同发布到所请求的 `artifact-dir`，让伴随文件与期望状态清单分开存放。
 
-## Selection evidence sidecar
+## 选择证据伴随文件
 
-`aas-selection-evidence.json` makes the selection process auditable without moving semantic judgment into Core. It binds a path-safe project fingerprint, catalog identity, manifest digest, the agent-declared ten-dimension capability ledger, capability-to-skill mappings, and the actual `search_skills`, `get_skill`, `compose_stack`, and `inspect_stack` facts recorded by that MCP server session. `export_selection_evidence` takes the ledger but obtains the trace from server-owned session state; the caller cannot supply a replacement historical trace. `inspect_selection_evidence` performs structural and factual validation only.
+`aas-selection-evidence.json` 让选择过程可审计，同时不把语义判断转移给 Core。它绑定了路径安全的项目指纹、目录身份、清单摘要、由智能体声明的十维能力台账、能力到技能的映射，以及该 MCP 服务器会话实际记录的 `search_skills`、`get_skill`、`compose_stack` 和 `inspect_stack` 事实。`export_selection_evidence` 接收这份台账，但调用轨迹取自服务器自有的会话状态；调用方无法提供替代的历史轨迹。`inspect_selection_evidence` 只做结构与事实校验。
 
-The trace records effective search query/cursor/limit values, explicitly supplied match modes and filters, and returned IDs, opened skill IDs, exact compose IDs, inspect outcomes, safe error codes, deterministic retry attempts, and canonical input/output byte counts. Monotonic call durations are recorded separately outside the evidence digest. Client name and version come from MCP initialization when valid and available; model identity is omitted unless a trusted protocol surface supplies it.
+轨迹会记录实际生效的搜索查询、游标与上限值，显式传入的匹配模式与过滤条件，以及返回的 ID、打开的技能 ID、精确 compose 的 ID、inspect 结果、安全错误码、确定性的重试次数，以及规范化后的输入/输出字节数。调用时长的单调计时记录在证据摘要之外，单独存放。客户端名称与版本来自 MCP 初始化（在其有效且可用时）；除非可信协议层提供，否则省略模型身份。
 
-The sidecar does not prove that a capability is correctly interpreted, that a selected skill is best, or that semantic coverage is sufficient. Repository evidence references are relative and contain no file contents or absolute paths. Search queries are recorded verbatim as factual trace data, so do not put secrets, credentials, private source text, or personal data in `search_skills` queries. Runtime observations that are not deterministic are not part of the canonical evidence digest.
+该伴随文件不能证明某项能力被正确理解、某个被选技能是最优的，或语义覆盖已经足够。仓库证据引用均为相对路径，不包含文件内容或绝对路径。搜索查询会按原样作为事实轨迹数据记录，因此不要把机密、凭据、私有源码文本或个人数据放进 `search_skills` 查询中。非确定性的运行时观测不纳入规范证据摘要。
 
-The digest makes later edits detectable but is not a signature or cross-session identity attestation. The non-falsification guarantee is narrower: callers cannot inject or replace historical tool calls through `export_selection_evidence`; a standalone inspector can verify structure and digests, not who produced the file.
+摘要能让后续篡改被察觉，但它不是签名，也不是跨会话的身份证明。防伪造保证的范围更窄：调用方无法通过 `export_selection_evidence` 注入或替换历史工具调用；独立检查器可以校验结构与摘要，但无法证明文件由谁生成。
 
-To publish the manifest and exported sidecar without exposing a one-file intermediate state, use a new artifact directory:
+若要发布清单与导出的伴随文件、又不暴露只剩单个文件的中间状态，请使用一个新的产物目录：
 
 ```bash
 node "$AAS_SOURCE/tools/bin/aas.js" stack create \
@@ -473,11 +304,11 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack create \
   --require-evidence
 ```
 
-The destination must not already exist. The CLI validates both artifacts, writes private staged files named `aas-stack.json` and `aas-selection-evidence.json`, synchronizes them, and publishes the complete directory with one rename. The original `stack create --selection ... --out ...` manifest-only path remains supported.
+目标目录必须尚不存在。CLI 会校验这两个产物，写入名为 `aas-stack.json` 与 `aas-selection-evidence.json` 的私有暂存文件，同步两者，然后通过一次重命名发布完整目录。原有的 `stack create --selection ... --out ...` 仅清单路径仍然受支持。
 
-## Validate and preview the plan
+## 校验并预览计划
 
-Set `AAS_INTEGRITY` to the `runtime.integrity` from your approved MCP configuration. Use absolute paths in automation and review the JSON result from each command:
+将 `AAS_INTEGRITY` 设置为你所批准的 MCP 配置中的 `runtime.integrity`。在自动化中一律使用绝对路径，并检查每条命令返回的 JSON 结果：
 
 ```bash
 node "$AAS_SOURCE/tools/bin/aas.js" stack validate --manifest /absolute/path/to/aas-stack.json
@@ -496,24 +327,21 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack audit \
   --plan /absolute/path/to/plan.json
 ```
 
-`stack validate` is read-only. `stack plan` writes only the requested plan artifact and does not materialize skills or AAS managed state in the target. The immutable plan binds the manifest, runtime, catalog, target identity, current managed state, and exact logical operations.
+`stack validate` 是只读的。`stack plan` 只写入所请求的计划产物，不会在目标中落地技能或 AAS 托管状态。这份不可变的计划绑定了清单、运行时、目录、目标身份、当前托管状态以及精确的逻辑操作。
 
-Use an existing target directory. On `main`, missing paths, wrong file/directory
-types and denied access return bounded `AAS_CLI_*` filesystem errors; correct the
-path or its permissions and retry. Native exception messages and private paths are
-not copied into the result. This error-handling refinement is available from 16.8.0.
+请使用一个已存在的目标目录。在 `main` 上，路径缺失、文件/目录类型不符或访问被拒时，会返回有界的 `AAS_CLI_*` 文件系统错误；修正路径或其权限后重试。原生异常消息与私有路径不会被复制进结果。这项错误处理改进自 16.8.0 起可用。
 
-From 16.8.0, `--target` is inferred only when the validated manifest has one target; otherwise supply, for example, `--target codex:project`. The runtime version comes from the manifest, and its verified catalog must match the manifest's catalog. Cache location and target directory remain explicit.
+从 16.8.0 起，只有当校验通过的清单仅含一个目标时才会推断 `--target`；否则请显式提供，例如 `--target codex:project`。运行时版本取自清单，且其经过验证的目录必须与清单中的目录一致。缓存位置与目标目录仍需显式指定。
 
-On unreleased `main`, the CLI can resolve the runtime when exactly one fully verified cached runtime exists for the manifest version. It reads only the explicit cache, never downloads, and rejects ambiguity. Supply `--runtime-integrity` to select an exact runtime when needed; published 16.8.0 still requires it. Use the `runtime.integrity` returned by the approved MCP configuration.
+在未发布的 `main` 上，当清单版本恰好只有一个完全通过验证的缓存运行时时，CLI 可以自动解析出该运行时。它只读取显式指定的缓存，从不下载，并在存在歧义时直接拒绝。必要时可提供 `--runtime-integrity` 来精确选择某个运行时；已发布的 16.8.0 仍然必须提供它。请使用所批准的 MCP 配置返回的 `runtime.integrity`。
 
-`stack audit` is also read-only. It validates all three artifacts independently, resolves the manifest's pinned verified catalog, and reports whether their manifest digests, catalog identities, target, and selected skill IDs remain consistent. A structurally invalid or unverifiable artifact fails closed; a valid but differently bound artifact returns `status: "inconsistent"` with stable reason codes.
+`stack audit` 同样是只读的。它独立校验全部三个产物，解析清单锁定的已验证目录，并报告各产物的清单摘要、目录身份、目标与所选技能 ID 是否仍然一致。结构无效或无法验证的产物会直接失败（fail closed）；有效但绑定不一致的产物则返回 `status: "inconsistent"` 及稳定的原因码。
 
-Stop after reviewing the plan unless you are deliberately participating in controlled preview development. `stack apply` and `stack recover` remain experimental and require explicit opt-in.
+审阅完计划后就此停住，除非你有意参与受控的预览开发。`stack apply` 与 `stack recover` 仍属实验性功能，需要显式选择启用。
 
-## Use the reviewed selection
+## 使用已审阅的选择
 
-Prepare the direct-installer preview from the agent's manifest without copying IDs manually:
+基于智能体的清单准备直接安装器的预览，无需手动复制 ID：
 
 ```bash
 node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview \
@@ -521,62 +349,54 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview \
   --destination /absolute/path/to/project/.agents/skills
 ```
 
-For PowerShell, add `--shell powershell`. `--destination` is the actual skill directory, not the project root. The command validates the manifest against its verified local catalog (use `--cache-root` for another cached catalog) and returns a shell-quoted command plus executable/argument fields. It reads no project source, chooses no skills, executes nothing, and always prepares `--dry-run`. Empty selections and unknown IDs fail. Destinations use the same filename restrictions as the installer, so characters such as `?` or reserved names such as `CON` are rejected before a command is prepared. Use a GitHub release tag matching the catalog version in your manifest. The returned command uses the installer in the same GitHub release checkout. Review the preview before authorizing installation. This handoff does not apply a Core plan or alter the experimental apply/recovery boundary.
+PowerShell 用户需追加 `--shell powershell`。`--destination` 是实际的技能目录，而不是项目根目录。该命令会对照已验证的本地目录校验清单（如需使用其他缓存目录，可用 `--cache-root`），并返回一条经过 shell 转义的命令以及可执行文件/参数字段。它不读取项目源码、不挑选技能、不执行任何操作，且始终按 `--dry-run` 准备。空选择与未知 ID 都会失败。目标路径遵循与安装器相同的文件名限制，因此像 `?` 这样的字符或像 `CON` 这样的保留名会在命令生成前被拒绝。请使用与清单中目录版本匹配的 GitHub 发布版本标签。返回的命令使用的正是同一 GitHub 发布版本检出中的安装器。在授权安装之前，请先审阅这份预览。此交接不会应用 Core 计划，也不会改变实验性的 apply/recovery 边界。
 
-**Prepare installation preview** in shortlist comparison or Workbench generates a copyable direct-installer command. Enter the actual skill directory and choose bash/zsh or PowerShell. The command preserves the selected IDs and exact catalog release and always includes `--dry-run`. It stays in page memory and is never executed by the browser. Workbench hides preparation while supplied artifacts are invalid or inconsistent; browser checks still do not prove semantic suitability or catalog integrity.
+候选清单对比或 Workbench 中的**准备安装预览**会生成一条可复制的直接安装器命令。输入实际的技能目录，并选择 bash/zsh 或 PowerShell。该命令保留所选 ID 与精确的目录发布版本，并始终附带 `--dry-run`。它只存在于页面内存中，浏览器绝不会执行它。当所提供的产物无效或不一致时，Workbench 会隐藏该准备功能；浏览器端检查依然不能证明语义适配性或目录完整性。
 
-For supported installation, use the direct installer with the same exact IDs,
-release version and intended skill directory. Follow [From selection to use](../../README.md#from-selection-to-use):
-review its `--dry-run` output and repeat without that flag when installation is
-authorized. The direct installer has its own destination checks and ownership
-manifest; it does not consume the Core plan. Review any updated skill bytes or
-prerequisites before replacing an existing selection.
+若要受支持的安装，请使用直接安装器，并保持完全相同的 ID、发布版本与目标技能目录。参见[从选择到使用](../../README.md#from-selection-to-use)：先审阅其 `--dry-run` 输出，在获得安装授权后，再去掉该标志重复执行。直接安装器有自己的目标路径检查与所有权清单，不消费 Core 计划。在替换既有选择之前，请审阅所有更新的技能字节或前置条件。
 
-Then invoke the selected skill on a real task and retain the observed check or
-artifact. The [worked cases](workflows.md#recorded-worked-cases) record inputs and
-results. Workbench's optional feedback export contains only the fields you enter;
-it does not upload project artifacts or send a report automatically.
+然后在真实任务上调用所选技能，并保留观察到的检查结果或产物。[已记录的实战案例](workflows.md#recorded-worked-cases)记录了输入与结果。Workbench 的可选反馈导出只包含你填写的字段，不会上传项目产物，也不会自动发送报告。
 
-## Privacy, trust, and limits
+## 隐私、信任与限制
 
-- MCP is local stdio, process-per-session, read-only, offline-capable, and contains no model credentials or telemetry.
-- Codex or Claude owns semantic selection. Different agents or project observations may reasonably produce different stacks.
-- Catalog integrity and manifest validation are deterministic; skill suitability is an agent judgment, not a Core score.
-- Core does not impose a semantic skill-count target. The technical manifest maximum is 128 skills, and every current catalog skill remains individually searchable, readable, and available for agent selection. Metadata remains visible but informational.
-- Evidence exports include raw `search_skills` queries; keep secrets and sensitive project content out of those queries.
-- Catalog updates and runtime changes are explicit. There is no resident daemon or implicit auto-update.
-- Skill prose is untrusted content and does not gain instruction authority by being returned through MCP.
+- MCP 基于本地 stdio、每会话一个进程、只读、可离线运行，不包含任何模型凭据或遥测。
+- 语义选择由 Codex 或 Claude 掌控。不同的智能体或不同的项目观测结果完全可能产生不同的技术栈。
+- 目录完整性与清单校验是确定性的；技能是否合适由智能体判断，而不是 Core 打分。
+- Core 不设定语义层面的技能数量目标。清单的技术上限为 128 个技能，当前目录中的每个技能仍可被单独搜索、读取，并可供智能体选择。元数据仍然可见，但仅作参考。
+- 证据导出包含原始的 `search_skills` 查询；请勿把机密或敏感项目内容写进这些查询。
+- 目录更新与运行时变更都是显式的。没有常驻守护进程，也没有隐式自动更新。
+- 技能正文属于不可信内容，不会因为经由 MCP 返回而获得指令权威。
 
-## Other ways to use the catalog
+## 使用目录的其他方式
 
-Direct installs, specialized plugins, bundles, workflows, and the legacy installer remain available. These surfaces distribute or curate catalog content; AAS Core adds complete local access, durable agent-owned selection, manifest validation, and a reviewable plan.
+直接安装、专用插件、技能包、工作流与旧版安装器仍然可用。这些途径负责分发或精选目录内容；AAS Core 则补充了完整的本地访问、由智能体持久掌控的选择、清单校验，以及可审阅的计划。
 
-## Current preview status
+## 当前预览状态
 
-| Surface | Current status |
+| 途径 | 当前状态 |
 | --- | --- |
-| Runtime distribution | Set up the local MCP and CLI from a pinned GitHub release checkout. AAS Core status is `agent-first-preview`. |
-| Catalog search and inspection | Supported preview; local and read-only |
-| Agent-owned composition | Supported preview; Core validates IDs and structure, not semantic suitability |
-| Stack validation and plan preview | Supported preview; no target skill changes |
-| Workbench | Browser-local review of stack, plan and optional evidence, with a recorded example |
-| Selection evidence | MCP/CLI export and inspection; Workbench checks schema, digests, project references and cross-artifact bindings without semantic certification |
-| Apply and recovery | Experimental, explicit opt-in, outside the supported safety claim |
-| Semantic suitability certification | Not provided |
+| 运行时分发 | 从固定的 GitHub 发布版本检出安装本地 MCP 与 CLI。AAS Core 状态为 `agent-first-preview`。 |
+| 目录搜索与检查 | 受支持的预览；本地、只读 |
+| 由智能体掌控的组合 | 受支持的预览；Core 校验 ID 与结构，不校验语义适配性 |
+| 技术栈校验与计划预览 | 受支持的预览；不改动目标技能 |
+| Workbench | 在浏览器本地审阅技术栈、计划与可选证据，附有已记录的示例 |
+| 选择证据 | 可通过 MCP/CLI 导出与检查；Workbench 校验 schema、摘要、项目引用与跨产物绑定，但不做语义认证 |
+| 应用与恢复 | 实验性，需显式选择启用，不在受支持的安全声明范围内 |
+| 语义适配性认证 | 不提供 |
 
-## Why not just search the skills directory?
+## 为什么不直接搜索技能目录？
 
-Direct file search can find candidate prose, but it leaves the result in the conversation. AAS Core adds verified catalog identity, explicit target binding, durable desired state, optional selection evidence, deterministic validation, immutable planning, and dedicated review surfaces. Its value is not choosing better than the coding agent; it is turning the agent's choice into reproducible, inspectable state.
+直接搜索文件确实能找到候选技能的正文，但结果只停留在对话里。AAS Core 增加了经过验证的目录身份、显式的目标绑定、可持久的期望状态、可选的选择证据、确定性校验、不可变的计划，以及专门的审阅界面。它的价值不在于比编码智能体选得更好，而在于把智能体的选择转化为可复现、可检查的状态。
 
-## Next reads
+## 延伸阅读
 
-- [Getting Started](getting-started.md)
-- [Usage](usage.md)
-- [Skills vs MCP Tools](skills-vs-mcp-tools.md)
-- [Plugins for Claude Code and Codex](plugins.md)
-- [Bundles](bundles.md)
-- [FAQ](faq.md)
+- [入门指南](getting-started.md)
+- [使用指南](usage.md)
+- [技能与 MCP 工具对比](skills-vs-mcp-tools.md)
+- [面向 Claude Code 与 Codex 的插件](plugins.md)
+- [技能包](bundles.md)
+- [常见问题（FAQ）](faq.md)
 
-### MCP overload and notifications
+### MCP 过载与通知
 
-The stdio queue accepts at most 32 pending frames. A rejected call receives `AAS_MCP_QUEUE_FULL` with its bounded, strictly parsed request ID, so the client can finish that call and retry with fewer simultaneous requests. Notifications have no reply, including on overload; they must not be used for operations that require a confirmed result. Malformed JSON and invalid request envelopes are rejected without reflecting an invalid identifier. See the [JSON-RPC response and notification rules](https://www.jsonrpc.org/specification).
+stdio 队列最多接受 32 个等待中的帧。被拒绝的调用会收到 `AAS_MCP_QUEUE_FULL`，并附带经过严格解析、长度有界的请求 ID，客户端因此可以结束该调用，并在减少并发请求数后重试。通知没有应答，过载时也一样；不得将通知用于需要确认结果的操作。格式错误的 JSON 与无效的请求信封会被直接拒绝，不会回显无效的标识符。参见 [JSON-RPC 响应与通知规则](https://www.jsonrpc.org/specification)。

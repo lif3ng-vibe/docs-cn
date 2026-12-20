@@ -51,7 +51,10 @@ agentic-awesome-skills-docs-cn/
 |---|---|---|---|---|
 | B0 | 工程骨架：上游站点工程裁剪入仓 + 基线构建绿 | — | ✅ | 063358a5 |
 | B1 | UI 骨架文案：index.html、App 导航/页脚、Landing、404、projectIdentity、catalogFaq、landing meta + 构建链修复（apps/ 布局、setup_web 链路、verifier 中文期望同步） | 8 文件 | ✅ | （本批） |
-| B2 | docs/users/*.md 第 1 批（getting-started ✅ usage ✅ walkthrough ✅ visual-guide ✅ faq 进行中 aas-core 拆 2 片待派） | 6 篇 | 🔄 进行中（4/6 落地） | （本批含 4 篇） |
+| B2 | docs/users/*.md 第 1 批：getting-started / usage / walkthrough / visual-guide / faq / aas-core（拆 2 片已合并） | 6 篇 | ✅ | dc216cdd + 本批 |
+| B6 | 数据文件：docs.json 28 条（标题/分组/摘要）、workflows.json 5 工作流、packJourneys.ts、catalogFaq 已随 B1；agentSetups.json 按数据层红线保留原文（深链 prompt 载荷不译） | 4 文件 | ✅ | 本批 |
+| B9 | 目录 UI：Home.tsx（搜索/筛选/排序/空态/选择条）、SkillCard、CatalogNavigation、CategoryRail、SkillStarButton、ShortlistReview、SkillCollections、GuidedDiscovery、OutcomeExplorer、WorkflowExplorer、Docs.tsx 骨架、canonical 改本站 | 17 文件 | ✅ | 本批 |
+| B10 | SEO meta 与预渲染：seo.ts 全部 meta builder、prerender-routes.js（17 处标题/描述 + no-JS 回退正文）、inLanguage=zh-CN、verify 期望同步（plugins/workbench/landing/404） | 3 文件 | ✅ | 本批 |
 | B3 | docs/users/*.md 第 2 批（Skills 概念：skills-library-overview, ai-agent-skills, skills-vs-mcp-tools, discovery-manifest, bundles, plugins, workflows） | 7 篇 | ⬜ | |
 | B4 | docs/users/*.md 第 3 批（各宿主：codex/claude/cursor/gemini/kiro/local-config/plugin-migration/catalog-revisions） | 8 篇 | ⬜ | |
 | B5 | docs/users/*.md 第 4 批（安全/专题/SEO：security-*, agent-overload-recovery, windows-truncation-recovery, nextjs-app-router-code-review, best-*-skills-github, agentic-awesome-skills-vs-awesome-claude-skills, specialized-plugin-roadmap） | 9 篇 | ⬜ | |
