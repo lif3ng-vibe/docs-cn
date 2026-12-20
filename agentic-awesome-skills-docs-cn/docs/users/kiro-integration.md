@@ -1,61 +1,61 @@
-# Kiro CLI Integration Guide
+# Kiro CLI 集成指南
 
-> Follow the [GitHub installation guide](getting-started.md#不通过-npm-安装与更新). For the installer commands below, first [prepare a source checkout](getting-started.md#使用-github-检出中的安装器).
+> 请遵循 [GitHub 安装指南](getting-started.md#不通过-npm-安装与更新)。使用下方的安装器命令之前，先[准备一个源码检出](getting-started.md#使用-github-检出中的安装器)。
 
-## Overview
+## 概述
 
-This guide explains how to use Agentic Awesome Skills with **Kiro CLI**, AWS's agentic AI-powered coding assistant.
+本指南介绍如何在 **Kiro CLI**（AWS 推出的智能体 AI 编码助手）中使用 Agentic Awesome Skills。
 
-## What is Kiro?
+## Kiro 是什么？
 
-Kiro is AWS's agentic AI IDE that combines:
+Kiro 是 AWS 推出的智能体 AI IDE，它结合了：
 
-- **Autonomous coding agents** that work independently for extended periods
-- **Context-aware assistance** with deep understanding of your codebase
-- **AWS service integration** with native support for CDK, SAM, and Terraform
-- **MCP (Model Context Protocol)** for secure external API and database calls
-- **Spec-driven development** that turns natural language into structured specifications
+- **自主运行的编码智能体**，可长时间独立工作
+- **上下文感知辅助**，深度理解你的代码库
+- **AWS 服务集成**，原生支持 CDK、SAM 与 Terraform
+- **MCP**（Model Context Protocol，MCP），用于安全地调用外部 API 与数据库
+- **规格驱动开发**，把自然语言转化为结构化规格
 
-## Why Use Skills with Kiro?
+## 为什么在 Kiro 中使用技能
 
-Kiro's agentic capabilities are enhanced by skills that provide:
+Kiro 的智能体能力可以借助技能进一步增强，技能提供：
 
-- **Domain expertise** across 3,873+ specialized areas
-- **Best practices** from Anthropic, OpenAI, Google, Microsoft, and AWS
-- **Workflow automation** for common development tasks
-- **AWS-specific patterns** for serverless, infrastructure, and cloud architecture
+- 覆盖 3,873+ 个专业领域的**领域专长**
+- 来自 Anthropic、OpenAI、Google、Microsoft 与 AWS 的**最佳实践**
+- 面向常见开发任务的**工作流自动化**
+- 面向无服务器、基础设施与云架构的 **AWS 专属模式**
 
-## Installation
+## 安装
 
-### Quick Install
+### 快速安装
 
 ```bash
-# Install to Kiro's default skills directory
+# 安装到 Kiro 的默认技能目录
 node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0 --kiro --skills brainstorming --dry-run
 ```
 
-This installs skills to `~/.kiro/skills/`
+该命令会把技能安装到 `~/.kiro/skills/`
 
-### Manual Installation
+### 手动安装
 
 ```bash
-# Clone directly to Kiro's skills directory
+# 直接克隆到 Kiro 的技能目录
 git clone https://github.com/sickn33/agentic-awesome-skills.git ~/.kiro/skills
 ```
 
-### Verification
+### 验证安装
 
 ```bash
-# Verify installation
+# 验证安装结果
 test -d ~/.kiro/skills && echo "✓ Skills installed successfully"
 ls ~/.kiro/skills/ | head -10
 ```
 
-## Using Skills with Kiro
+## 在 Kiro 中使用技能
 
-### Basic Invocation
+### 基本调用
 
-Kiro uses natural language prompts to invoke skills:
+Kiro 使用自然语言提示词来调用技能：
 
 ```
 Use the @brainstorming skill to help me design a serverless API
@@ -69,48 +69,48 @@ Apply @aws-serverless patterns to this Lambda function
 Run @security-audit on my CDK stack
 ```
 
-### Recommended Skills for Kiro Users
+### Kiro 用户推荐技能
 
-#### AWS & Cloud Infrastructure
+#### AWS 与云基础设施
 
-- `@aws-serverless` - Serverless architecture patterns
-- `@aws-cdk` - AWS CDK best practices
-- `@aws-sam` - SAM template patterns
-- `@terraform-expert` - Terraform infrastructure as code
-- `@docker-expert` - Container optimization
-- `@kubernetes-expert` - K8s deployment patterns
+- `@aws-serverless` - 无服务器架构模式
+- `@aws-cdk` - AWS CDK 最佳实践
+- `@aws-sam` - SAM 模板模式
+- `@terraform-expert` - Terraform 基础设施即代码
+- `@docker-expert` - 容器优化
+- `@kubernetes-expert` - K8s 部署模式
 
-#### Architecture & Design
+#### 架构与设计
 
-- `@architecture` - System design and ADRs
-- `@c4-context` - C4 model diagrams
-- `@senior-architect` - Scalable architecture patterns
-- `@microservices-patterns` - Microservices design
+- `@architecture` - 系统设计与 ADR
+- `@c4-context` - C4 模型图
+- `@senior-architect` - 可扩展架构模式
+- `@microservices-patterns` - 微服务设计
 
-#### Security
+#### 安全
 
-- `@api-security-best-practices` - API security hardening
-- `@vulnerability-scanner` - Security vulnerability detection
-- `@owasp-top-10` - OWASP security patterns
-- `@aws-security-best-practices` - AWS security configuration
+- `@api-security-best-practices` - API 安全加固
+- `@vulnerability-scanner` - 安全漏洞检测
+- `@owasp-top-10` - OWASP 安全模式
+- `@aws-security-best-practices` - AWS 安全配置
 
-#### Development
+#### 开发
 
-- `@typescript-expert` - TypeScript best practices
-- `@python-patterns` - Python design patterns
-- `@react-patterns` - React component patterns
-- `@test-driven-development` - TDD workflows
+- `@typescript-expert` - TypeScript 最佳实践
+- `@python-patterns` - Python 设计模式
+- `@react-patterns` - React 组件模式
+- `@test-driven-development` - TDD 工作流
 
-#### DevOps & Automation
+#### DevOps 与自动化
 
-- `@ci-cd-pipeline` - CI/CD automation
-- `@github-actions` - GitHub Actions workflows
-- `@monitoring-observability` - Observability patterns
-- `@incident-response` - Incident management
+- `@ci-cd-pipeline` - CI/CD 自动化
+- `@github-actions` - GitHub Actions 工作流
+- `@monitoring-observability` - 可观测性模式
+- `@incident-response` - 事件管理
 
-## Kiro-Specific Workflows
+## Kiro 专属工作流
 
-### 1. Serverless Application Development
+### 1. 无服务器应用开发
 
 ```
 1. Use @brainstorming to design the application architecture
@@ -120,7 +120,7 @@ Run @security-audit on my CDK stack
 5. Apply @ci-cd-pipeline to set up deployment
 ```
 
-### 2. Infrastructure as Code
+### 2. 基础设施即代码
 
 ```
 1. Use @architecture to document the system design
@@ -129,7 +129,7 @@ Run @security-audit on my CDK stack
 4. Use @documentation to generate README and runbooks
 ```
 
-### 3. API Development
+### 3. API 开发
 
 ```
 1. Use @api-design to plan endpoints
@@ -138,26 +138,26 @@ Run @security-audit on my CDK stack
 4. Use @openapi-spec to generate documentation
 ```
 
-## Advanced Features
+## 高级特性
 
-### MCP Integration
+### MCP 集成
 
-Kiro's MCP support allows skills to:
+Kiro 的 MCP 支持让技能能够：
 
-- Call external APIs securely
-- Query databases with context
-- Integrate with AWS services
-- Access documentation in real-time
+- 安全地调用外部 API
+- 结合上下文查询数据库
+- 与 AWS 服务集成
+- 实时获取文档
 
-Skills that leverage MCP:
+借助 MCP 的技能：
 
-- `@rag-engineer` - RAG system implementation
-- `@langgraph` - Agent workflow orchestration
-- `@prompt-engineer` - LLM prompt optimization
+- `@rag-engineer` - RAG 系统实现
+- `@langgraph` - 智能体工作流编排
+- `@prompt-engineer` - LLM 提示词优化
 
-### Autonomous Operation
+### 自主运行
 
-Kiro can work independently for extended periods. Use skills to guide long-running tasks:
+Kiro 可以长时间独立工作。用技能来引导长耗时任务：
 
 ```
 Use @systematic-debugging to investigate and fix all TypeScript errors in the codebase,
@@ -165,9 +165,9 @@ then apply @test-driven-development to add missing tests, and finally run @docum
 to update all README files.
 ```
 
-### Context-Aware Assistance
+### 上下文感知辅助
 
-Kiro maintains deep context. Reference multiple skills in complex workflows:
+Kiro 会维护深度的上下文。在复杂工作流中引用多个技能：
 
 ```
 I'm building a SaaS application. Use @brainstorming for the MVP plan,
@@ -175,11 +175,11 @@ I'm building a SaaS application. Use @brainstorming for the MVP plan,
 @stripe-integration for payments, and @security-audit for hardening.
 ```
 
-## Bundles for Kiro Users
+## 面向 Kiro 用户的技能包
 
-Pre-curated skill collections optimized for common Kiro use cases:
+针对常见 Kiro 使用场景预先精选的技能集合：
 
-### AWS Developer Bundle
+### AWS 开发者技能包
 
 - `@aws-serverless`
 - `@aws-cdk`
@@ -188,7 +188,7 @@ Pre-curated skill collections optimized for common Kiro use cases:
 - `@dynamodb-patterns`
 - `@api-gateway-patterns`
 
-### Full-Stack AWS Bundle
+### AWS 全栈技能包
 
 - `@aws-serverless`
 - `@react-patterns`
@@ -197,7 +197,7 @@ Pre-curated skill collections optimized for common Kiro use cases:
 - `@test-driven-development`
 - `@ci-cd-pipeline`
 
-### DevOps & Infrastructure Bundle
+### DevOps 与基础设施技能包
 
 - `@terraform-expert`
 - `@docker-expert`
@@ -206,48 +206,48 @@ Pre-curated skill collections optimized for common Kiro use cases:
 - `@incident-response`
 - `@security-audit`
 
-See [bundles.md](bundles.md) for complete bundle listings.
+完整的技能包清单见 [bundles.md](bundles.md)。
 
-## Troubleshooting
+## 故障排除
 
-### Skills Not Loading
+### 技能未加载
 
 ```bash
-# Check installation path
+# 检查安装路径
 ls -la ~/.kiro/skills/
 
-# Reinstall if needed
+# 必要时重新安装
 rm -rf ~/.kiro/skills
 node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0 --kiro --skills brainstorming --dry-run
 ```
 
-### Skill Not Found
+### 找不到技能
 
-Ensure you're using the correct skill name:
+确认你使用的技能名称正确无误：
 
 ```bash
-# List all available skills
+# 列出所有可用技能
 ls ~/.kiro/skills/
 ```
 
-### Permission Issues
+### 权限问题
 
 ```bash
-# Fix permissions
+# 修复权限
 chmod -R 755 ~/.kiro/skills/
 ```
 
-## Best Practices
+## 最佳实践
 
-1. **Start with bundles** - Use pre-curated collections for your role
-2. **Combine skills** - Reference multiple skills in complex tasks
-3. **Be specific** - Clearly state which skill to use and what to do
-4. **Iterate** - Let Kiro work autonomously, then refine with additional skills
-5. **Document** - Use `@documentation` to keep your codebase well-documented
+1. **从技能包开始** - 按你的角色使用预先精选的技能集合
+2. **组合技能** - 在复杂任务中引用多个技能
+3. **明确表达** - 清楚说明要使用哪个技能以及要做什么
+4. **持续迭代** - 先让 Kiro 自主工作，再用更多技能细化结果
+5. **沉淀文档** - 使用 `@documentation` 让代码库始终保持良好的文档
 
-## Examples
+## 示例
 
-### Example 1: Build a Serverless API
+### 示例 1：构建无服务器 API
 
 ```
 I need to build a REST API for a todo application using AWS Lambda and DynamoDB.
@@ -259,7 +259,7 @@ and @api-security-best-practices for security hardening.
 Generate the infrastructure using @aws-cdk and add tests with @test-driven-development.
 ```
 
-### Example 2: Migrate to Microservices
+### 示例 2：迁移到微服务
 
 ```
 I want to break down this monolithic application into microservices.
@@ -271,7 +271,7 @@ apply @microservices-patterns for service boundaries,
 Document the migration plan with @documentation.
 ```
 
-### Example 3: Security Audit
+### 示例 3：安全审计
 
 ```
 Perform a comprehensive security audit of this application.
@@ -283,24 +283,24 @@ and @aws-security-best-practices for cloud configuration.
 Generate a report with findings and remediation steps.
 ```
 
-## Resources
+## 资源
 
-- [Kiro Official Documentation](https://kiro.dev)
-- [AWS Blog: Transform DevOps with Kiro](https://aws.amazon.com/blogs/publicsector/transform-devops-practice-with-kiro-ai-powered-agents/)
-- [Complete Skills Catalog](../../CATALOG.md)
-- [Usage Guide](usage.md)
-- [Workflow Examples](workflows.md)
+- [Kiro 官方文档](https://kiro.dev)
+- [AWS 博客：用 Kiro 改造 DevOps](https://aws.amazon.com/blogs/publicsector/transform-devops-practice-with-kiro-ai-powered-agents/)
+- [完整技能目录](../../CATALOG.md)
+- [使用指南](usage.md)
+- [工作流示例](workflows.md)
 
-## Contributing
+## 参与贡献
 
-Found a Kiro-specific use case or workflow? Contribute to this guide:
+发现了 Kiro 专属的使用场景或工作流？欢迎为本指南做出贡献：
 
-1. Fork the repository
-2. Add your examples to this file
-3. Submit a pull request
+1. Fork 本仓库
+2. 把你的示例添加到本文件
+3. 提交 pull request
 
-## Support
+## 支持
 
-- **Issues**: [GitHub Issues](https://github.com/sickn33/agentic-awesome-skills/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/sickn33/agentic-awesome-skills/discussions)
-- **Community**: [Community Guidelines](../contributors/community-guidelines.md)
+- **问题反馈**：[GitHub Issues](https://github.com/sickn33/agentic-awesome-skills/issues)
+- **讨论交流**：[GitHub Discussions](https://github.com/sickn33/agentic-awesome-skills/discussions)
+- **社区**：[社区准则](../contributors/community-guidelines.md)

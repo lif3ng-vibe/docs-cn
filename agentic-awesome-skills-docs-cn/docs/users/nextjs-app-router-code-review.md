@@ -1,26 +1,26 @@
-# Next.js App Router code review playbook
+# Next.js App Router 代码评审 playbook
 
-Use this playbook to review a pull request that changes a route under `app/` or `src/app/`. Start with the changed URL and trace one user action from the page to its data source and back to the screen. The result should tell the author what can break, how to verify it, and which findings should block the merge.
+使用这份 playbook 评审更改了 `app/` 或 `src/app/` 下路由的拉取请求。从被更改的 URL 入手，追踪一个用户操作从页面到数据源、再回到屏幕的完整路径。评审结果应当告诉作者哪些东西可能出问题、如何验证，以及哪些发现应当阻止合并。
 
-For a review in Claude Code or Codex, use [Next.js App Router Patterns](https://aaskills.tech/skill/nextjs-app-router-patterns/) to inspect routing, component boundaries and data fetching. Use the [Code Review Checklist](https://aaskills.tech/skill/code-review-checklist/) to turn observations into findings. You can also run the review manually using the steps below.
+要在 Claude Code 或 Codex 中评审，可使用 [Next.js App Router 模式](https://aaskills.tech/skill/nextjs-app-router-patterns/)来检查路由、组件边界和数据获取；使用[代码评审检查清单](https://aaskills.tech/skill/code-review-checklist/)把观察转化为发现。你也可以按照下面的步骤手动运行评审。
 
-## Review a pull request
+## 评审拉取请求
 
-1. **Identify the route and version.** Read the installed Next.js version from the lockfile and check the project's cache configuration. List the affected page, layouts, route handlers and server actions. Write down what a visitor should see on a direct visit and after navigating from another page.
-2. **Trace the server and client boundary.** Follow imports from each changed `'use client'` entry. Keep database access on the server and check which props reach the client. If only a button needs state, check whether the surrounding layout also needs to ship as client code. [Next.js component boundaries](https://nextjs.org/docs/app/getting-started/server-and-client-components)
-3. **Follow reads and writes together.** For each displayed value, identify who can read it, where it is loaded, how long it may be reused and what refreshes it after a mutation. Check that a server action validates its input and authorizes the current user. Verify cache behavior against the installed version and settings.
-4. **Exercise the changed journey.** Use the project's production build and start scripts. Visit the route directly, navigate to it through an internal link, perform the action, and revisit it. Check the loading, missing-record and error states affected by the diff. Record which paths you actually tested. [Next.js production checklist](https://nextjs.org/docs/app/guides/production-checklist)
+1. **确认路由与版本**。从 lockfile 读取已安装的 Next.js 版本，并检查项目的缓存配置。列出受影响的页面、布局、route handler 和 server action。写下来访者直接访问时以及从其他页面导航过来时应当看到的内容。
+2. **追踪服务端与客户端边界**。从每个被更改的 `'use client'` 入口开始跟进 import。把数据库访问留在服务端，并检查哪些 props 会到达客户端。如果只有一个按钮需要状态，检查外围布局是否也需要作为客户端代码发布。[Next.js 组件边界](https://nextjs.org/docs/app/getting-started/server-and-client-components)
+3. **将读与写一并追踪**。对每个展示的值，确认谁可以读取它、在哪里加载、可以复用多久，以及变更之后由什么刷新它。检查 server action 是否校验输入并为当前用户授权。对照已安装的版本和设置核实缓存行为。
+4. **实际演练被更改的路径**。使用项目的生产构建和启动脚本。直接访问该路由、通过内部链接导航过去、执行操作，然后再次访问。检查受该 diff 影响的加载态、记录缺失态和错误态。记录你实际测试过哪些路径。[Next.js 生产环境检查清单](https://nextjs.org/docs/app/guides/production-checklist)
 
-## Worked example: an edit succeeds but the old title returns
+## 实例：编辑成功但旧标题再次出现
 
-A pull request adds a rename form at `/projects/[id]`. The action writes the new title and the form displays a success message. To review it, rename a test project from “Draft” to “Approved”, navigate back to the project list, then reopen the detail page. Repeat after a reload. Both views should show “Approved”.
+一个拉取请求在 `/projects/[id]` 添加了重命名表单。该操作会写入新标题，表单显示成功消息。要评审它，先把测试项目从“草稿”重命名为“已批准”，导航回项目列表，再重新打开详情页。刷新后重复一次。两个视图都应当显示“已批准”。
 
-If the list still shows “Draft”, record the route, the observed title and the sequence that produced it. Trace the list's read and the action's refresh path before proposing a fix. A regression test should fail on the stale list even when the form itself shows the new title.
+如果列表仍显示“草稿”，记录该路由、观察到的标题以及产生这一结果的操作序列。在提出修复之前，先追踪列表的读取路径和该操作的刷新路径。回归测试应当在列表过期时失败，即使表单本身已显示新标题。
 
-## Prompt for a coding agent
+## 面向编码智能体的提示词
 
-> Review this pull request for the installed Next.js App Router version. Start from the changed route. Trace server and client imports, data reads, mutations and refresh behavior. Check direct visits and client navigation. For each finding, give the file and line, user impact, observed evidence and a regression check. List anything you could not verify. Leave the code unchanged.
+> 针对已安装的 Next.js App Router 版本评审这个拉取请求。从被更改的路由入手。追踪服务端与客户端 import、数据读取、变更操作和刷新行为。检查直接访问和客户端导航两种情况。对每条发现，给出文件与行号、对用户的影响、观察到的证据和一个回归检查。列出你无法验证的内容。不要改动代码。
 
-## What to put in the review
+## 评审意见应包含的内容
 
-Lead with the highest-impact reproducible finding. For the rename example, a useful report reads “After a successful rename, the list still shows the old title on navigation and reload. The detail page shows the new title. Add a test that renames a project and checks both views.” Add the actual file, line and test output from the pull request. Mark a suspected cause as a hypothesis until the code or a failing test confirms it.
+以影响最大且可复现的发现开头。以重命名示例为例，一份有用的报告会写道：“重命名成功后，列表在导航和刷新时仍显示旧标题。详情页显示新标题。请添加一个测试：重命名一个项目，并检查两个视图。”再附上来自该拉取请求的实际文件、行号和测试输出。在代码或失败的测试确认之前，把疑似原因标注为假设。
