@@ -60,6 +60,7 @@ on:
           - gpui
           - context-mode
           - claude-code-best-practice
+          - agentic-awesome-skills
           # CHECK_SITE_OPTIONS:END
 
 concurrency:
