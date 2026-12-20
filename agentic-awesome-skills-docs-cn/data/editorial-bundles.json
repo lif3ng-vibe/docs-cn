@@ -2,12 +2,12 @@
   "bundles": [
     {
       "id": "essentials",
-      "name": "Essentials",
+      "name": "基础必备",
       "group": "Essentials & Core",
       "emoji": "🚀",
       "tagline": "The \"Essentials\" Starter Pack",
-      "audience": "For everyone. Install these first.",
-      "description": "For everyone. Install these first.",
+      "audience": "适合所有人，建议最先安装。",
+      "description": "适合所有人，建议最先安装。",
       "skills": [
         {
           "id": "concise-planning",
@@ -31,20 +31,20 @@
         }
       ],
       "notFor": [
-        "Use a different pack when the project does not match this domain."
+        "项目与该领域不匹配时，请改用其他技能包。"
       ],
       "defaultPrompts": [
-        "Use the Essentials pack for this project. Select only relevant skills, inspect the existing stack, and report observed checks and limitations. Prepare drafts before external actions."
+        "在本项目中使用基础必备技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
       ]
     },
     {
       "id": "indie-game-dev",
-      "name": "Indie Game Dev",
+      "name": "独立游戏开发",
       "group": "🎮 Game Development",
       "emoji": "🎮",
       "tagline": "The \"Indie Game Dev\" Pack",
-      "audience": "For building games with AI assistants.",
-      "description": "For building games with AI assistants.",
+      "audience": "适合用 AI 助手开发游戏。",
+      "description": "适合用 AI 助手开发游戏。",
       "skills": [
         {
           "id": "game-development/game-design",
@@ -76,20 +76,20 @@
         }
       ],
       "notFor": [
-        "Use a different pack when the project does not match this domain."
+        "项目与该领域不匹配时，请改用其他技能包。"
       ],
       "defaultPrompts": [
-        "Use the Indie Game Dev pack for this project. Select only relevant skills, inspect the existing stack, and report observed checks and limitations. Prepare drafts before external actions."
+        "在本项目中使用独立游戏开发技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
       ]
     },
     {
       "id": "systems-programming",
-      "name": "Systems Programming",
+      "name": "系统编程",
       "group": "🐍 Backend & Languages",
       "emoji": "🦀",
       "tagline": "The \"Systems Programming\" Pack",
-      "audience": "For low-level and performance-critical code.",
-      "description": "For low-level and performance-critical code.",
+      "audience": "适合底层与性能敏感的代码。",
+      "description": "适合底层与性能敏感的代码。",
       "skills": [
         {
           "id": "rust-pro",
@@ -113,20 +113,20 @@
         }
       ],
       "notFor": [
-        "Use a different pack when the project does not match this domain."
+        "项目与该领域不匹配时，请改用其他技能包。"
       ],
       "defaultPrompts": [
-        "Use the Systems Programming pack for this project. Select only relevant skills, inspect the existing stack, and report observed checks and limitations. Prepare drafts before external actions."
+        "在本项目中使用系统编程技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
       ]
     },
     {
       "id": "web-app",
-      "name": "AAS Web App Builder",
+      "name": "AAS Web 应用构建器",
       "group": "⭐ Specialized Product Plugins",
       "emoji": "🌐",
       "tagline": "The \"AAS Web App Builder\" Plugin",
-      "audience": "Frontend and full-stack developers shipping modern web apps.",
-      "description": "Build web interfaces in JavaScript or TypeScript, connect APIs and verify accessible interface states in the browser.",
+      "audience": "适合交付现代 Web 应用的前端与全栈开发者。",
+      "description": "用 JavaScript 或 TypeScript 构建网页界面，连接 API，并在浏览器中验证可访问的界面状态。",
       "skills": [
         {
           "id": "frontend-developer",
@@ -213,14 +213,14 @@
         "Startup product engineers"
       ],
       "notFor": [
-        "Native mobile applications: use Mobile App Builder",
-        "Shared API contracts and backend platforms: use API Platform Builder"
+        "原生移动应用：请使用 AAS 移动应用构建器",
+        "共享 API 契约与后端平台：请使用 AAS 后端与 API 平台"
       ],
       "defaultPrompts": [
-        "Inspect this React/Next.js project and implement the requested user journey using its existing design system. Verify loading, empty, error and keyboard states in the browser; report checks actually run and remaining gaps.",
-        "Use this plugin to build a responsive landing page with forms, SEO, and accessibility checks.",
-        "Use this plugin to review this React component for performance, UX, accessibility, and maintainability.",
-        "Review this project for the added coverage: Implement the chosen UI from a concrete brief and existing project conventions; Design loading, empty, error and success states with accessible feedback; Connect client UI to APIs with explicit state, validation and error handling. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "检查这个 React/Next.js 项目，并基于其现有设计系统实现所需的用户路径。在浏览器中验证加载、空态、错误与键盘操作状态；汇报实际执行的检查与尚未覆盖的部分。",
+        "使用这个插件构建一个响应式落地页，覆盖表单、SEO 与无障碍检查。",
+        "使用这个插件从性能、UX、无障碍与可维护性角度评审这个 React 组件。",
+        "用以下新增能力评审本项目：依据具体需求简报与既有项目约定实现选定的 UI；设计加载、空态、错误与成功状态并提供无障碍反馈；以明确的状态、校验和错误处理把客户端 UI 接入 API。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "web-wizard",
@@ -232,12 +232,12 @@
     },
     {
       "id": "design-studio",
-      "name": "AAS Product Design Studio",
+      "name": "AAS 产品设计工作室",
       "group": "⭐ Specialized Product Plugins",
       "emoji": "🎨",
       "tagline": "The \"AAS Product Design Studio\" Plugin",
-      "audience": "Builders who want richer UI, brand, portfolio, and visual product work.",
-      "description": "Turn a visual brief into design rules, creative assets, edited content and responsive interface states before implementation.",
+      "audience": "想在 UI、品牌、作品集与视觉产品上更进一步的开发者。",
+      "description": "在动手实现之前，把视觉需求转化为设计规则、创意素材、润色后的内容与响应式界面状态。",
       "skills": [
         {
           "id": "ui-ux-pro-max",
@@ -316,14 +316,14 @@
         "Founders polishing a product surface"
       ],
       "notFor": [
-        "Application feature implementation: use Web App Builder or Mobile App Builder.",
-        "Unlicensed asset reuse or publication without authorization."
+        "应用功能实现：请使用 AAS Web 应用构建器或 AAS 移动应用构建器。",
+        "未经授权复用素材，或擅自发布。"
       ],
       "defaultPrompts": [
-        "Review this product brief and existing interface. Propose a visual direction, implement one representative responsive screen, and check typography, spacing, contrast and motion. Add 3D or custom artwork only if the brief calls for it.",
-        "Use this plugin to design a responsive accessible product screen and handoff notes for implementation.",
-        "Use this plugin to improve the visual polish, motion, and accessibility of this interface.",
-        "Review this project for the added coverage: Record visual decisions and reusable interface rules in a design document; Translate a supplied screenshot into an interface with explicit assumptions; Design loading, empty, error and success states with accessible feedback. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "评审这份产品需求与现有界面。提出视觉方向，实现一个有代表性的响应式页面，并检查排版、间距、对比度与动效。只有需求明确提出时才加入 3D 或定制美术。",
+        "使用这个插件设计响应式无障碍产品界面，并整理交付实现的交接说明。",
+        "使用这个插件提升这个界面的视觉质感、动效与无障碍表现。",
+        "用以下新增能力评审本项目：在设计文档中记录视觉决策与可复用的界面规则；把提供的截图转化为界面并写明假设；设计加载、空态、错误与成功状态并提供无障碍反馈。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "web-designer",
@@ -335,12 +335,12 @@
     },
     {
       "id": "aas-security-engineer",
-      "name": "AAS Security Engineer",
+      "name": "AAS 安全工程师",
       "group": "⭐ Specialized Product Plugins",
       "emoji": "🛡️",
       "tagline": "The \"AAS Security Engineer\" Plugin",
-      "audience": "Authorized security testing, audit, and hardening teams.",
-      "description": "Map threats and agent-skill risks, assess explicitly authorized targets, and produce reproducible findings, remediation priorities and retest steps.",
+      "audience": "适合获得授权的安全测试、审计与加固团队。",
+      "description": "梳理威胁与智能体技能风险，评估已明确授权的目标，产出可复现的发现、修复优先级与复测步骤。",
       "skills": [
         {
           "id": "ethical-hacking-methodology",
@@ -399,14 +399,14 @@
         "Cloud and app security reviewers"
       ],
       "notFor": [
-        "Targets without explicit authorization",
-        "Routine defensive feature implementation: use Secure App Builder"
+        "未获明确授权的目标",
+        "常规防御性功能实现：请使用 AAS 安全应用构建器"
       ],
       "defaultPrompts": [
-        "Review the supplied assets, written authorization and permitted scope. Prepare a security assessment plan and report template. Before any active test, confirm the exact target, command and expected effect; record findings with evidence and retest steps.",
-        "Use this plugin to validate this vulnerability report and separate confirmed risk from false positives.",
-        "Use this plugin to review this system for web, API, cloud, and SAST coverage gaps.",
-        "Review this project for the added coverage: Map trust boundaries, threats and mitigations before active assessment; Inspect agent skill instructions and bundled files for unsafe authority or data flows. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "审阅提供的资产、书面授权与许可范围。准备安全评估计划与报告模板。在任何主动测试之前，确认确切的目标、命令与预期效果；用证据和复测步骤记录发现。",
+        "使用这个插件验证这份漏洞报告，区分已确认的风险与误报。",
+        "使用这个插件检查这个系统在 Web、API、云与 SAST 方面的覆盖缺口。",
+        "用以下新增能力评审本项目：在主动评估之前梳理信任边界、威胁与缓解措施；检查智能体技能指令与附带文件中不安全的权限或数据流。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "security-engineer",
@@ -415,12 +415,12 @@
     },
     {
       "id": "aas-secure-app-builder",
-      "name": "AAS Secure App Builder",
+      "name": "AAS 安全应用构建器",
       "group": "⭐ Specialized Product Plugins",
       "emoji": "🔐",
       "tagline": "The \"AAS Secure App Builder\" Plugin",
-      "audience": "Application developers who want security embedded while building features.",
-      "description": "Translate threats into security requirements and implement authentication, access control and data protection with negative tests.",
+      "audience": "希望在开发功能时就内嵌安全的应用开发者。",
+      "description": "把威胁转化为安全需求，实现认证、访问控制与数据保护，并配以负面测试。",
       "skills": [
         {
           "id": "api-security-best-practices",
@@ -479,14 +479,14 @@
         "Security-conscious backend and frontend builders"
       ],
       "notFor": [
-        "Offensive security assessment: use Security Engineer",
-        "Formal compliance certification or legal advice"
+        "攻击性安全评估：请使用 AAS 安全工程师",
+        "正式合规认证或法律建议"
       ],
       "defaultPrompts": [
-        "Inspect this feature and trace untrusted input, authentication, authorization and sensitive data. Implement the requested defensive controls, add negative tests for bypasses, and report residual risks. Use PCI or Django guidance only when the project requires it.",
-        "Use this plugin to design a secure API feature with validation, authorization, and auditability.",
-        "Use this plugin to harden this payment, authentication, or user-data flow before release.",
-        "Review this project for the added coverage: Turn identified threats into testable security requirements; Map trust boundaries, threats and mitigations before active assessment. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "检查这个功能，追踪不可信输入、认证、授权与敏感数据。实现所需的防御性控制，为绕过场景补充负面测试，并汇报残余风险。仅当项目需要时才使用 PCI 或 Django 指南。",
+        "使用这个插件设计一个带校验、授权与可审计性的安全 API 功能。",
+        "使用这个插件在发布前加固这条支付、认证或用户数据流程。",
+        "用以下新增能力评审本项目：把已识别的威胁转化为可测试的安全需求；在主动评估之前梳理信任边界、威胁与缓解措施。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "security-developer",
@@ -495,12 +495,12 @@
     },
     {
       "id": "aas-documents-presentations",
-      "name": "AAS Documents & Presentations",
+      "name": "AAS 文档与演示",
       "group": "⭐ Specialized Product Plugins",
       "emoji": "📄",
       "tagline": "The \"AAS Documents & Presentations\" Plugin",
-      "audience": "Users creating, editing, converting, and automating office documents.",
-      "description": "Coauthor and edit content, produce editable office files and PDFs, and review both source content and rendered output.",
+      "audience": "需要创建、编辑、转换与自动化办公文档的用户。",
+      "description": "协作撰写与编辑内容，生成可编辑的办公文件与 PDF，并复查源内容与渲染结果。",
       "skills": [
         {
           "id": "office-productivity",
@@ -539,14 +539,14 @@
         "Teams automating office documents"
       ],
       "notFor": [
-        "A live Google Workspace connection included with installation",
-        "Dashboard pipelines and data platforms: use Data Engineering Platform"
+        "不随安装附带可用的 Google Workspace 连接",
+        "仪表盘流水线与数据平台：请使用 AAS 数据工程平台"
       ],
       "defaultPrompts": [
-        "Use the supplied source material and template to produce the requested editable document, workbook, presentation or PDF. Confirm available format libraries first; check text, tables, formulas or citations as applicable and inspect the rendered output. Google Workspace operations require a separately configured authorized connector.",
-        "Use this plugin to inspect this spreadsheet for formula and formatting issues.",
-        "Use this plugin to convert this PDF content into an editable presentation outline.",
-        "Review this project for the added coverage: Develop document structure through drafting and reader review; Edit supplied content for clarity, consistency and supported claims. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "使用提供的素材与模板生成所需的可编辑文档、工作簿、演示文稿或 PDF。先确认可用的格式库；按需检查文本、表格、公式或引用，并复查渲染结果。Google Workspace 操作需要单独配置已授权的连接器。",
+        "使用这个插件检查这个工作表中的公式与格式问题。",
+        "使用这个插件把这份 PDF 内容转换为可编辑的演示大纲。",
+        "用以下新增能力评审本项目：通过草稿与读者评审打磨文档结构；编辑现有内容，确保清晰、一致且有依据。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "documents-presentations",
@@ -555,12 +555,12 @@
     },
     {
       "id": "aas-data-analytics",
-      "name": "AAS Data Analytics & Business Intelligence",
+      "name": "AAS 数据分析与商业智能",
       "group": "⭐ Specialized Product Plugins",
       "emoji": "📊",
       "tagline": "The \"AAS Data Analytics & Business Intelligence\" Plugin",
-      "audience": "Operators, analysts, and builders working with product analytics, SQL, dashboards, and experiments.",
-      "description": "Validate business metrics and data, analyze SQL and experiments, and explain dashboards, market sizing and financial models with traceable assumptions.",
+      "audience": "从事产品分析、SQL、仪表盘与实验的运营、分析师与开发者。",
+      "description": "校验业务指标与数据，分析 SQL 与实验，并以可追溯的假设解读仪表盘、市场规模与财务模型。",
       "skills": [
         {
           "id": "analytics-tracking",
@@ -635,14 +635,14 @@
         "Founders measuring funnels"
       ],
       "notFor": [
-        "Production ingestion and orchestration: use Data Engineering Platform",
-        "Creating evidence when source data or definitions are unavailable"
+        "生产级数据摄取与编排：请使用 AAS 数据工程平台",
+        "在源数据或口径定义缺失时凭空编造证据"
       ],
       "defaultPrompts": [
-        "Inspect the supplied dataset and business question. Check missing values, duplicates, join cardinality and metric definitions before writing SQL or building a dashboard. Deliver the analysis, validation results and decision limits; propose tracking only if the task requires it.",
-        "Use this plugin to review this SQL model and propose safer metrics and joins.",
-        "Use this plugin to design an A/B test and the KPI dashboard needed to read it.",
-        "Review this project for the added coverage: Review analytical query performance without changing metric semantics; Explain verified analytical results with context, uncertainty and clear visuals. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "检查提供的数据集与业务问题。在编写 SQL 或搭建仪表盘之前，先检查缺失值、重复项、关联基数与指标口径。交付分析、校验结果与决策边界；仅当任务需要时才提出埋点方案。",
+        "使用这个插件评审这个 SQL 模型，并提出更稳妥的指标与关联方式。",
+        "使用这个插件设计 A/B 测试以及解读结果所需的 KPI 仪表盘。",
+        "用以下新增能力评审本项目：在不改变指标语义的前提下评审分析查询性能；结合背景、不确定性与清晰的图表解读已验证的分析结论。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "data-analytics",
@@ -654,12 +654,12 @@
     },
     {
       "id": "aas-agent-mcp-builder",
-      "name": "AAS Agent & MCP Builder",
+      "name": "AAS 智能体与 MCP 构建器",
       "group": "⭐ Specialized Product Plugins",
       "emoji": "🤖",
       "tagline": "The \"AAS Agent & MCP Builder\" Plugin",
-      "audience": "Developers building agentic apps, MCP tools, RAG systems, and evaluation loops.",
-      "description": "Build a bounded agent or MCP tool, inspect skill trust boundaries, exercise controlled failures and report behavioral evaluation evidence.",
+      "audience": "构建智能体应用、MCP 工具、RAG 系统与评估回路的开发者。",
+      "description": "构建有边界的智能体或 MCP 工具，审查技能信任边界，演练受控故障，并汇报行为评估证据。",
       "skills": [
         {
           "id": "ai-agents-architect",
@@ -738,14 +738,14 @@
         "LLM app teams"
       ],
       "notFor": [
-        "AI feature prioritization and product evaluation plans: use AI Product & Evaluation Ops",
-        "Preconfigured MCP servers or hosted model access included in this bundle"
+        "AI 功能优先级与产品评估方案：请使用 AAS AI 产品与评估运营",
+        "本技能包不内置预配置的 MCP 服务器或托管模型访问"
       ],
       "defaultPrompts": [
-        "Inspect the existing agent or MCP project and implement the requested capability. Define tool inputs, permissions, error behavior and context limits; add representative behavioral checks. Choose RAG, LangGraph or tracing only when needed and identify any separate runtime or service setup.",
-        "Use this plugin to create an eval plan for this agent and define reliability metrics.",
-        "Use this plugin to review this RAG or LangGraph architecture for tool, memory, prompt, and observability gaps.",
-        "Review this project for the added coverage: Inspect agent skill instructions and bundled files for unsafe authority or data flows; Exercise bounded agent failures with controlled fault scenarios; Report observed agent results, limitations and reproduction evidence. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "检查现有智能体或 MCP 项目，实现所需能力。定义工具输入、权限、错误行为与上下文限制；补充有代表性的行为检查。只在需要时才选择 RAG、LangGraph 或链路追踪，并指明需要单独部署的运行时或服务。",
+        "使用这个插件为这个智能体制定评估计划，并定义可靠性指标。",
+        "使用这个插件评审这个 RAG 或 LangGraph 架构在工具、记忆、提示词与可观测性方面的缺口。",
+        "用以下新增能力评审本项目：检查智能体技能指令与附带文件中不安全的权限或数据流；用受控故障场景演练有边界的智能体失败；汇报观察到的智能体结果、限制与复现证据。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "agent-architect",
@@ -756,12 +756,12 @@
     },
     {
       "id": "aas-qa-test-automation",
-      "name": "AAS QA & Test Automation",
+      "name": "AAS QA 与测试自动化",
       "group": "⭐ Specialized Product Plugins",
       "emoji": "🧪",
       "tagline": "The \"AAS QA & Test Automation\" Plugin",
-      "audience": "Engineers and QA teams writing, debugging, and stabilizing test suites.",
-      "description": "Reproduce failures, test provider and consumer contracts and add meaningful unit, async, Python and browser regression coverage.",
+      "audience": "编写、调试并稳定测试套件的工程师与 QA 团队。",
+      "description": "复现失败，测试提供方与消费方契约，补充有价值的单元、异步、Python 与浏览器回归覆盖。",
       "skills": [
         {
           "id": "test-driven-development",
@@ -828,14 +828,14 @@
         "Maintainers fixing flaky CI"
       ],
       "notFor": [
-        "Visual direction and branding: use Product Design Studio",
-        "Claiming coverage from tests that were not executed"
+        "视觉方向与品牌设计：请使用 AAS 产品设计工作室",
+        "把未执行的测试宣称为已覆盖"
       ],
       "defaultPrompts": [
-        "Start from this failure or critical user journey. Reproduce it, choose the existing test framework, and add the smallest meaningful regression coverage. Report the original failure, checks run and remaining blind spots; add load or screen-reader testing only when relevant.",
-        "Use this plugin to stabilize this flaky Playwright suite and explain the root cause.",
-        "Use this plugin to add regression coverage for this bug with the smallest useful test.",
-        "Review this project for the added coverage: Write isolated unit tests and correctly await asynchronous outcomes; Trace contract changes across clients and services and expose missed consumers; Build Python fixtures, parametrized cases and async regression tests. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "从这个失败或关键用户路径入手。先复现，选用现有测试框架，补充最小但有意义的回归覆盖。汇报原始失败、已执行的检查与剩余盲区；仅在相关时才加入压测或读屏测试。",
+        "使用这个插件稳定这套不稳定的 Playwright 用例，并解释根本原因。",
+        "使用这个插件用最小的有效用例为这个缺陷补充回归覆盖。",
+        "用以下新增能力评审本项目：编写隔离的单元测试并正确等待异步结果；追踪契约变更在各客户端与服务间的影响，找出遗漏的消费方；构建 Python fixture、参数化用例与异步回归测试。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "qa-testing",
@@ -844,12 +844,12 @@
     },
     {
       "id": "aas-devops-cloud",
-      "name": "AAS DevOps & Cloud",
+      "name": "AAS DevOps 与云",
       "group": "⭐ Specialized Product Plugins",
       "emoji": "☁️",
       "tagline": "The \"AAS DevOps & Cloud\" Plugin",
-      "audience": "Teams shipping infrastructure, deployments, and operational workflows.",
-      "description": "Prepare AWS or Azure infrastructure, containers, CI/CD, identity and secrets with validation, rollback and explicit deployment boundaries.",
+      "audience": "交付基础设施、部署与运维流程的团队。",
+      "description": "准备 AWS 或 Azure 基础设施、容器、CI/CD、身份与密钥，配套验证、回滚与明确的部署边界。",
       "skills": [
         {
           "id": "docker-expert",
@@ -932,14 +932,14 @@
         "Cloud and DevOps maintainers"
       ],
       "notFor": [
-        "An active incident as the primary task: use Observability IR",
-        "Cloud accounts, credentials or managed infrastructure supplied by the plugin"
+        "以进行中的事故处理为主要任务：请使用 AAS 可观测性与事件响应",
+        "插件不提供云账号、凭据或托管基础设施"
       ],
       "defaultPrompts": [
-        "Inspect the deployment target, infrastructure and CI configuration. Prepare the requested change using the existing platform, validate it locally where possible, and provide rollout, rollback and post-deployment checks. Keep production changes for the authorized deployment step.",
-        "Use this plugin to design a small-team cloud deployment plan with Terraform, CI, and runbook steps.",
-        "Use this plugin to troubleshoot this failed deployment and prepare an incident response checklist.",
-        "Review this project for the added coverage: Plan least-privilege secret storage, access and rotation without exposing values. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "检查部署目标、基础设施与 CI 配置。基于现有平台准备所需变更，尽量在本地验证，并给出发布、回滚与部署后检查。生产变更留待获得授权的部署步骤执行。",
+        "使用这个插件为小团队设计包含 Terraform、CI 与运维手册步骤的云部署方案。",
+        "使用这个插件排查这次失败的部署，并准备一份事件响应清单。",
+        "用以下新增能力评审本项目：在不暴露密钥值的前提下规划最小权限的密钥存储、访问与轮换。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "devops-cloud",
@@ -950,12 +950,12 @@
     },
     {
       "id": "aas-marketing-seo-growth",
-      "name": "AAS Marketing, SEO & Growth",
+      "name": "AAS 营销、SEO 与增长",
       "group": "🧩 Specialized Product Plugins - Next Wave",
       "emoji": "📈",
       "tagline": "The \"AAS Marketing, SEO & Growth\" Plugin",
-      "audience": "Founders and growth teams creating content, SEO systems, experiments, and email campaigns.",
-      "description": "Capture product and audience context, prioritize content and create edited acquisition assets grounded in verified search and product evidence.",
+      "audience": "产出内容、搭建 SEO 体系、做实验与邮件营销的创始人与增长团队。",
+      "description": "沉淀产品与受众背景，排定内容优先级，基于可验证的搜索与产品证据产出经过润色的获客素材。",
       "skills": [
         {
           "id": "content-creator",
@@ -1034,14 +1034,14 @@
         "Content and SEO operators"
       ],
       "notFor": [
-        "Pricing and product activation strategy: use SaaS Launch & Revenue",
-        "Guaranteed rankings, traffic or conversion gains"
+        "定价与产品激活策略：请使用 AAS SaaS 发布与营收",
+        "保证排名、流量或转化提升"
       ],
       "defaultPrompts": [
-        "Review the supplied audience, offer, site and available acquisition evidence. Identify the main bottleneck, prepare the relevant SEO, content or email deliverable, and explain how to validate it. Separate observed facts from assumptions and leave publication or sending to an explicitly authorized step.",
-        "Use this plugin to create a growth experiment backlog with measurement and email follow-up.",
-        "Use this plugin to plan a programmatic SEO cluster and the tracking needed to evaluate it.",
-        "Review this project for the added coverage: Capture verified audience, product and positioning inputs for channel work; Edit supplied content for clarity, consistency and supported claims; Prioritize audience-relevant content and define an editorial plan. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "审阅提供的受众、报价、站点与现有获客证据。找出主要瓶颈，准备相应的 SEO、内容或邮件交付物，并说明如何验证效果。区分观察到的事实与假设，把发布或发送留给明确授权的步骤。",
+        "使用这个插件建立增长实验清单，包含度量方式与邮件跟进。",
+        "使用这个插件规划程序化 SEO 集群，以及评估效果所需的埋点。",
+        "用以下新增能力评审本项目：为渠道工作沉淀经验证的受众、产品与定位输入；编辑现有内容，确保清晰、一致且有依据；排定与受众相关的内容优先级并制定编辑计划。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "marketing-growth",
@@ -1052,12 +1052,12 @@
     },
     {
       "id": "aas-automation-builder",
-      "name": "AAS Automation Builder",
+      "name": "AAS 自动化构建器",
       "group": "🧩 Specialized Product Plugins - Next Wave",
       "emoji": "⚙️",
       "tagline": "The \"AAS Automation Builder\" Plugin",
-      "audience": "Teams designing reliable automations across tools, data stores, and communication platforms.",
-      "description": "Build workflow and CRM automations with explicit triggers, authenticated integrations, bounded retries and reviewable test runs.",
+      "audience": "在工具、数据存储与沟通平台之间设计可靠自动化的团队。",
+      "description": "构建工作流与 CRM 自动化，明确触发条件、使用已认证的集成、限制重试并保留可复核的测试运行。",
       "skills": [
         {
           "id": "workflow-automation",
@@ -1148,14 +1148,14 @@
         "Teams connecting SaaS workflows"
       ],
       "notFor": [
-        "Accounts or connectors installed and authenticated by this skill bundle",
-        "Production infrastructure provisioning: use DevOps & Cloud"
+        "本技能包不负责安装和认证账号或连接器",
+        "生产基础设施开通：请使用 AAS DevOps 与云"
       ],
       "defaultPrompts": [
-        "Map this process into triggers, actions, field mappings, deduplication and failure recovery. Inspect which connectors and accounts are actually available, then prepare a test using nonproduction data. Show the intended external writes before enabling the live workflow.",
-        "Use this plugin to design an MCP-backed automation and the tool schemas it needs.",
-        "Use this plugin to review this automation for idempotency, permissions, expressions, and observability gaps.",
-        "Review this project for the added coverage: Design API adapters and authenticated webhook handling with explicit boundaries; Implement replay-safe bounded retries that respect provider wait hints. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "把这个流程拆解为触发器、动作、字段映射、去重与故障恢复。检查实际可用的连接器与账号，然后用非生产数据准备一次测试。在启用正式流程之前，展示计划中的外部写入。",
+        "使用这个插件设计一个基于 MCP 的自动化及其所需的工具模式。",
+        "使用这个插件检查这个自动化在幂等性、权限、表达式与可观测性方面的缺口。",
+        "用以下新增能力评审本项目：以明确的边界设计 API 适配器与已认证的 webhook 处理；实现可重放安全、有界且遵循提供方等待提示的重试。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "automation-builder",
@@ -1166,12 +1166,12 @@
     },
     {
       "id": "aas-observability-ir",
-      "name": "AAS Observability & Incident Response",
+      "name": "AAS 可观测性与事件响应",
       "group": "🧩 Specialized Product Plugins - Next Wave",
       "emoji": "📡",
       "tagline": "The \"AAS Observability & Incident Response\" Plugin",
-      "audience": "Engineering teams monitoring systems, debugging production issues, and writing postmortems.",
-      "description": "Connect logs, metrics and traces to incident diagnosis, including AI service costs and approved fallbacks, then prepare recovery checks and shift handoff.",
+      "audience": "监控系统、排查生产问题并撰写复盘的工程团队。",
+      "description": "把日志、指标与链路接入事故诊断（含 AI 服务成本与已批准的降级方案），并准备恢复检查与值班交接。",
       "skills": [
         {
           "id": "observability-engineer",
@@ -1230,14 +1230,14 @@
         "Incident responders"
       ],
       "notFor": [
-        "Initial infrastructure delivery: use DevOps & Cloud",
-        "Changing production without the required operational authorization"
+        "初始基础设施交付：请使用 AAS DevOps 与云",
+        "未经所需运维授权变更生产环境"
       ],
       "defaultPrompts": [
-        "Review the supplied incident timeline, logs, metrics and recent changes. Separate evidence from hypotheses, propose the next diagnostic step and a reversible mitigation, then define recovery checks and postmortem actions. Use LLM-specific tracing only for an LLM system.",
-        "Use this plugin to build an incident response plan and rollback checklist for this system.",
-        "Use this plugin to draft a blameless postmortem from this timeline and identify action items.",
-        "Review this project for the added coverage: Draft an evidence-based shift handoff with owners and unresolved risks; Investigate AI service incidents with latency, cost and fallback constraints. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "审阅提供的事故时间线、日志、指标与近期变更。区分证据与假设，提出下一步诊断方向与可回退的缓解措施，再定义恢复检查与复盘行动。LLM 专属追踪仅用于 LLM 系统。",
+        "使用这个插件为这个系统制定事件响应计划与回滚清单。",
+        "使用这个插件基于这份时间线起草一份对事不对人的复盘，并整理行动项。",
+        "用以下新增能力评审本项目：起草以证据为依据的值班交接，明确负责人与未解决风险；在延迟、成本与降级约束下调查 AI 服务事故。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "observability-monitoring",
@@ -1247,12 +1247,12 @@
     },
     {
       "id": "aas-python-api-builder",
-      "name": "AAS Python Development",
+      "name": "AAS Python 开发",
       "group": "🧩 Specialized Product Plugins - Next Wave",
       "emoji": "🐍",
       "tagline": "The \"AAS Python Development\" Plugin",
-      "audience": "Python developers building APIs, services, and tests.",
-      "description": "Implement and test Python code, async workflows and FastAPI or Django services with schema validation and bounded external API retries.",
+      "audience": "构建 API、服务与测试的 Python 开发者。",
+      "description": "实现并测试 Python 代码、异步流程与 FastAPI 或 Django 服务，配套 schema 校验与有界的外部 API 重试。",
       "skills": [
         {
           "id": "python-pro",
@@ -1315,14 +1315,14 @@
         "API maintainers"
       ],
       "notFor": [
-        "Cross-stack architecture and API lifecycle decisions: use Backend & API Platform.",
-        "Production deployment without a separate explicit authorization."
+        "跨栈架构与 API 生命周期决策：请使用 AAS 后端与 API 平台。",
+        "未经单独明确授权的生产部署。"
       ],
       "defaultPrompts": [
-        "Inspect this Python service and use its existing FastAPI or Django stack. Implement the requested endpoint with Pydantic or framework-native validation, authentication boundaries, error responses and tests. Update the API contract and report the checks actually run.",
-        "Use this plugin to review this Django API for structure, performance, OpenAPI coverage, and test coverage.",
-        "Use this plugin to refactor this Python service toward clearer API and async patterns.",
-        "Review this project for the added coverage: Apply authorization, validation and security checks to service boundaries; Review analytical query performance without changing metric semantics; Implement replay-safe bounded retries that respect provider wait hints. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "检查这个 Python 服务并沿用其现有 FastAPI 或 Django 技术栈。用 Pydantic 或框架原生校验实现所需端点，涵盖认证边界、错误响应与测试。更新 API 契约，并汇报实际执行的检查。",
+        "使用这个插件从结构、性能、OpenAPI 覆盖与测试覆盖角度评审这个 Django API。",
+        "使用这个插件重构这个 Python 服务，让 API 与异步模式更清晰。",
+        "用以下新增能力评审本项目：在服务边界落实授权、校验与安全检查；在不改变指标语义的前提下评审分析查询性能；实现可重放安全、有界且遵循提供方等待提示的重试。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "python-pro",
@@ -1332,12 +1332,12 @@
     },
     {
       "id": "aas-mobile-app-builder",
-      "name": "AAS Mobile App Builder",
+      "name": "AAS 移动应用构建器",
       "group": "🧩 Specialized Product Plugins - Next Wave",
       "emoji": "📱",
       "tagline": "The \"AAS Mobile App Builder\" Plugin",
-      "audience": "Mobile teams shipping Expo, React Native, Flutter, and iOS apps.",
-      "description": "Build mobile features with React Native, Expo, Flutter or iOS, including platform design, API states and release checks.",
+      "audience": "交付 Expo、React Native、Flutter 与 iOS 应用的移动团队。",
+      "description": "用 React Native、Expo、Flutter 或 iOS 构建移动功能，涵盖平台设计、API 状态与发布检查。",
       "skills": [
         {
           "id": "mobile-developer",
@@ -1424,14 +1424,14 @@
         "Cross-platform app maintainers"
       ],
       "notFor": [
-        "Desktop-only applications",
-        "App-store submission, signing credentials or device testing supplied by the plugin"
+        "仅面向桌面的应用",
+        "插件不提供应用商店提交、签名凭据或真机测试"
       ],
       "defaultPrompts": [
-        "Inspect this mobile app and its chosen Expo, React Native, Flutter or native iOS stack. Implement the requested feature, check platform-specific behavior and offline/error states, and prepare build and store-readiness checks. Identify device, SDK and signing requirements before claiming verification.",
-        "Use this plugin to plan a React Native feature from routing and state to test and release.",
-        "Use this plugin to compare Flutter, React Native, native iOS, and multi-platform tradeoffs for this app.",
-        "Review this project for the added coverage: Build native iOS screens using the existing navigation and UI conventions; Connect client UI to APIs with explicit state, validation and error handling. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "检查这个移动应用及其选定的 Expo、React Native、Flutter 或原生 iOS 技术栈。实现所需功能，检查平台特有行为与离线/错误状态，并准备构建与上架就绪检查。在宣称已验证之前，先明确设备、SDK 与签名要求。",
+        "使用这个插件规划一个 React Native 功能，从路由与状态一直到测试与发布。",
+        "使用这个插件为这个应用比较 Flutter、React Native、原生 iOS 与多平台的取舍。",
+        "用以下新增能力评审本项目：沿用现有导航与 UI 约定构建原生 iOS 页面；以明确的状态、校验和错误处理把客户端 UI 接入 API。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "mobile-developer",
@@ -1444,12 +1444,12 @@
     },
     {
       "id": "architecture-design",
-      "name": "Architecture & Domain Modeling",
+      "name": "架构与领域建模",
       "group": "🔧 Specialized Packs",
       "emoji": "🎯",
       "tagline": "The \"Architecture & Domain Modeling\" Plugin",
-      "audience": "For system design and technical decisions.",
-      "description": "Model system boundaries and architecture decisions using domain-driven design, CQRS, event sourcing and distributed workflow patterns.",
+      "audience": "适合系统设计与技术决策。",
+      "description": "运用领域驱动设计、CQRS、事件溯源与分布式工作流模式，为系统边界与架构决策建模。",
       "skills": [
         {
           "id": "senior-architect",
@@ -1505,10 +1505,10 @@
         }
       ],
       "notFor": [
-        "Framework-specific implementation or authorized deployment."
+        "具体框架的实现细节或已授权的部署操作。"
       ],
       "defaultPrompts": [
-        "Use the Architecture & Design pack for this project. Select only relevant skills, inspect the existing stack, and report observed checks and limitations. Prepare drafts before external actions."
+        "在本项目中使用架构与设计技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
       ],
       "aliases": [
         "ddd-evented-architecture",
@@ -1520,12 +1520,12 @@
     },
     {
       "id": "commerce-payments",
-      "name": "Payments & Service Integrations",
+      "name": "支付与服务集成",
       "group": "🔧 Specialized Packs",
       "emoji": "💳",
       "tagline": "The \"Payments & Service Integrations\" Plugin",
-      "audience": "For monetization, payments, and commerce workflows.",
-      "description": "Integrate payment and service APIs with explicit provider setup, verified account permissions and bounded transaction workflows.",
+      "audience": "适合商业化变现、支付与电商流程。",
+      "description": "集成支付与服务 API，明确提供方配置、核实账号权限，并约束交易流程。",
       "skills": [
         {
           "id": "stripe-integration",
@@ -1561,11 +1561,11 @@
         }
       ],
       "notFor": [
-        "Workflow or CRM trigger automation: use Automation Builder.",
-        "Payment, purchase or account changes without explicit authorization."
+        "工作流或 CRM 触发自动化：请使用 AAS 自动化构建器。",
+        "未经明确授权的支付、购买或账号变更。"
       ],
       "defaultPrompts": [
-        "Use the Commerce & Payments pack for this project. Select only relevant skills, inspect the existing stack, and report observed checks and limitations. Prepare drafts before external actions."
+        "在本项目中使用电商与支付技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
       ],
       "aliases": [
         "integration-apis",
@@ -1581,8 +1581,8 @@
       "group": "🔧 Specialized Packs",
       "emoji": "🏢",
       "tagline": "The \"Odoo ERP\" Pack",
-      "audience": "For teams building or operating around Odoo-based business systems.",
-      "description": "For teams building or operating around Odoo-based business systems.",
+      "audience": "适合围绕 Odoo 构建或运营业务系统的团队。",
+      "description": "适合围绕 Odoo 构建或运营业务系统的团队。",
       "skills": [
         {
           "id": "odoo-module-developer",
@@ -1614,20 +1614,20 @@
         }
       ],
       "notFor": [
-        "Use a different pack when the project does not match this domain."
+        "项目与该领域不匹配时，请改用其他技能包。"
       ],
       "defaultPrompts": [
-        "Use the Odoo ERP pack for this project. Select only relevant skills, inspect the existing stack, and report observed checks and limitations. Prepare drafts before external actions."
+        "在本项目中使用Odoo ERP技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
       ]
     },
     {
       "id": "makepad-builder",
-      "name": "Makepad Builder",
+      "name": "Makepad 构建器",
       "group": "🔧 Specialized Packs",
       "emoji": "🧩",
       "tagline": "The \"Makepad Builder\" Pack",
-      "audience": "For building UI-heavy apps with the Makepad ecosystem.",
-      "description": "For building UI-heavy apps with the Makepad ecosystem.",
+      "audience": "适合用 Makepad 生态开发界面密集型应用。",
+      "description": "适合用 Makepad 生态开发界面密集型应用。",
       "skills": [
         {
           "id": "makepad-basics",
@@ -1655,20 +1655,20 @@
         }
       ],
       "notFor": [
-        "Use a different pack when the project does not match this domain."
+        "项目与该领域不匹配时，请改用其他技能包。"
       ],
       "defaultPrompts": [
-        "Use the Makepad Builder pack for this project. Select only relevant skills, inspect the existing stack, and report observed checks and limitations. Prepare drafts before external actions."
+        "在本项目中使用Makepad 构建器技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
       ]
     },
     {
       "id": "oss-maintainer",
-      "name": "OSS Maintainer",
+      "name": "OSS 维护者",
       "group": "🧰 Maintainer & OSS",
       "emoji": "🛠️",
       "tagline": "The \"OSS Maintainer\" Pack",
-      "audience": "For shipping clean changes in public repositories.",
-      "description": "For shipping clean changes in public repositories.",
+      "audience": "适合在公开仓库中交付干净的变更。",
+      "description": "适合在公开仓库中交付干净的变更。",
       "skills": [
         {
           "id": "commit",
@@ -1712,20 +1712,20 @@
         }
       ],
       "notFor": [
-        "Use a different pack when the project does not match this domain."
+        "项目与该领域不匹配时，请改用其他技能包。"
       ],
       "defaultPrompts": [
-        "Use the OSS Maintainer pack for this project. Select only relevant skills, inspect the existing stack, and report observed checks and limitations. Prepare drafts before external actions."
+        "在本项目中使用OSS 维护者技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
       ]
     },
     {
       "id": "skill-author",
-      "name": "Skill Author",
+      "name": "技能作者",
       "group": "🧰 Maintainer & OSS",
       "emoji": "🧱",
       "tagline": "The \"Skill Author\" Pack",
-      "audience": "For creating and maintaining high-quality SKILL.md assets.",
-      "description": "For creating and maintaining high-quality SKILL.md assets.",
+      "audience": "适合创建和维护高质量的 SKILL.md 技能资产。",
+      "description": "适合创建和维护高质量的 SKILL.md 技能资产。",
       "skills": [
         {
           "id": "skill-creator",
@@ -1753,20 +1753,20 @@
         }
       ],
       "notFor": [
-        "Use a different pack when the project does not match this domain."
+        "项目与该领域不匹配时，请改用其他技能包。"
       ],
       "defaultPrompts": [
-        "Use the Skill Author pack for this project. Select only relevant skills, inspect the existing stack, and report observed checks and limitations. Prepare drafts before external actions."
+        "在本项目中使用技能作者技能包。只选用相关技能，检查现有技术栈，并汇报已执行的检查与限制。在执行外部操作前先准备好草稿。"
       ]
     },
     {
       "id": "aas-accessibility-inclusive-ux",
-      "name": "AAS Accessibility & Inclusive UX",
+      "name": "AAS 无障碍与包容性 UX",
       "group": "⭐ Specialized Product Plugins",
       "emoji": "♿",
       "tagline": "The \"AAS Accessibility & Inclusive UX\" Plugin",
-      "audience": "Design, frontend, QA, and product teams improving accessible user experiences.",
-      "description": "Find and fix barriers across interface states using WCAG criteria, keyboard, automated and screen-reader checks.",
+      "audience": "致力于改进无障碍用户体验的设计、前端、QA 与产品团队。",
+      "description": "用 WCAG 标准、键盘操作、自动化与读屏检查，发现并修复各界面状态下的障碍。",
       "skills": [
         {
           "id": "accesslint-audit",
@@ -1817,24 +1817,24 @@
         "QA teams"
       ],
       "notFor": [
-        "Legal accessibility certification",
-        "Automated scans as a substitute for all manual testing"
+        "法律层面的无障碍认证",
+        "用自动化扫描替代全部人工测试"
       ],
       "defaultPrompts": [
-        "Audit this page or component using the available browser and source. Record reproducible keyboard, focus, label, contrast and motion issues; implement the agreed fixes and retest. Distinguish automated results from screen-reader checks actually performed.",
-        "Use this plugin to create an accessibility regression plan with automated scans, screen-reader checks, and Playwright coverage.",
-        "Use this plugin to review this UI for contrast, keyboard, focus, labels, motion, and semantic HTML.",
-        "Review this project for the added coverage: Map accessibility findings to criteria and verify fixes manually and with tools; Design loading, empty, error and success states with accessible feedback. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "用现有浏览器与源码审计这个页面或组件。记录可复现的键盘、焦点、标签、对比度与动效问题；实现既定修复并复测。区分自动化结果与实际执行的读屏检查。",
+        "使用这个插件制定无障碍回归计划，包含自动化扫描、读屏检查与 Playwright 覆盖。",
+        "使用这个插件检查这个 UI 的对比度、键盘、焦点、标签、动效与语义化 HTML。",
+        "用以下新增能力评审本项目：把无障碍发现对应到具体条款，并用人工与工具双重验证修复；设计加载、空态、错误与成功状态并提供无障碍反馈。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ]
     },
     {
       "id": "aas-api-platform-builder",
-      "name": "AAS Backend & API Platform",
+      "name": "AAS 后端与 API 平台",
       "group": "⭐ Specialized Product Plugins",
       "emoji": "🔌",
       "tagline": "The \"AAS Backend & API Platform\" Plugin",
-      "audience": "Backend and platform teams designing APIs, contracts, auth, security, load tests, and observability.",
-      "description": "Design backend services and API contracts, integrate databases, authentication and payments, and validate consumers, performance and safe migration.",
+      "audience": "设计 API、契约、认证、安全、压测与可观测性的后端与平台团队。",
+      "description": "设计后端服务与 API 契约，集成数据库、认证与支付，并验证消费方、性能与安全迁移。",
       "skills": [
         {
           "id": "api-design-principles",
@@ -1921,14 +1921,14 @@
         "Full-stack teams designing shared APIs"
       ],
       "notFor": [
-        "Python syntax and framework-specific implementation: use Python Development.",
-        "Frontend visual design and browser interface implementation: use Web App Builder."
+        "Python 语法与框架级实现：请使用 AAS Python 开发。",
+        "前端视觉设计与浏览器界面实现：请使用 AAS Web 应用构建器。"
       ],
       "defaultPrompts": [
-        "Review these API requirements and the existing service. Define the contract, authentication and resource authorization, pagination and errors; implement the requested endpoint and update its documentation. Plan load and observability checks suitable for the expected workload.",
-        "Use this plugin to review this API for versioning, endpoint design, security, and load-test gaps.",
-        "Use this plugin to turn these product requirements into API endpoints and a contract-first implementation plan.",
-        "Review this project for the added coverage: Trace contract changes across clients and services and expose missed consumers; Implement replay-safe bounded retries that respect provider wait hints; Plan consumer migration and verified removal of obsolete API behavior. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "审阅这些 API 需求与现有服务。定义契约、认证与资源授权、分页与错误处理；实现所需端点并更新其文档。按预期负载规划压测与可观测性检查。",
+        "使用这个插件检查这个 API 在版本管理、端点设计、安全与压测方面的缺口。",
+        "使用这个插件把这些产品需求转化为 API 端点与契约优先的实现计划。",
+        "用以下新增能力评审本项目：追踪契约变更在各客户端与服务间的影响，找出遗漏的消费方；实现可重放安全、有界且遵循提供方等待提示的重试；规划消费方迁移并经验证地下线过时的 API 行为。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "full-stack-developer",
@@ -1938,12 +1938,12 @@
     },
     {
       "id": "aas-saas-launch-revenue",
-      "name": "AAS SaaS Launch & Revenue",
+      "name": "AAS SaaS 发布与营收",
       "group": "⭐ Specialized Product Plugins",
       "emoji": "💸",
       "tagline": "The \"AAS SaaS Launch & Revenue\" Plugin",
-      "audience": "Founders and product teams launching, pricing, monetizing, measuring, and improving SaaS products.",
-      "description": "Connect product positioning, MVP scope, usage pricing, payments and activation into a concrete launch-readiness review.",
+      "audience": "发布、定价、变现、衡量并改进 SaaS 产品的创始人与产品团队。",
+      "description": "把产品定位、MVP 范围、用量定价、支付与激活串联成一次具体的发布就绪评审。",
       "skills": [
         {
           "id": "saas-mvp-launcher",
@@ -2022,14 +2022,14 @@
         "Growth-minded builders"
       ],
       "notFor": [
-        "Acquisition content as the main task: use Marketing, SEO & Growth",
-        "Guaranteed revenue or fabricated customer validation"
+        "以获客内容为主要任务：请使用 AAS 营销、SEO 与增长",
+        "保证营收或虚构客户验证"
       ],
       "defaultPrompts": [
-        "Review this SaaS product, audience and stage. Produce a launch-readiness plan covering MVP scope, pricing, payment failure cases and lifecycle assets. Use supplied evidence for revenue assumptions and separate implementation, launch preparation and actions requiring publication approval.",
-        "Use this plugin to review this pricing page and activation funnel for revenue opportunities.",
-        "Use this plugin to build a launch checklist with referral, email, analytics, and Stripe readiness.",
-        "Review this project for the added coverage: Model usage meters, unit economics and cost limits with verified inputs; Review activation journeys while preserving verification and consent controls; Capture verified audience, product and positioning inputs for channel work. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "审阅这个 SaaS 产品、受众与阶段。产出一份发布就绪计划，覆盖 MVP 范围、定价、支付失败场景与生命周期素材。营收假设只用提供的证据支撑，并把实现、发布准备与需要发布审批的动作分开。",
+        "使用这个插件从这个定价页与激活漏斗中寻找营收机会。",
+        "使用这个插件制定发布清单，覆盖推荐、邮件、埋点与 Stripe 就绪。",
+        "用以下新增能力评审本项目：用经验证的输入建模用量计量、单位经济与成本上限；在保留验证与同意控制的前提下评审激活路径；为渠道工作沉淀经验证的受众、产品与定位输入。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "startup-founder",
@@ -2038,12 +2038,12 @@
     },
     {
       "id": "aas-ai-product-evaluation-ops",
-      "name": "AAS AI Product & Evaluation Ops",
+      "name": "AAS AI 产品与评估运营",
       "group": "⭐ Specialized Product Plugins",
       "emoji": "🧠",
       "tagline": "The \"AAS AI Product & Evaluation Ops\" Plugin",
-      "audience": "PMs, founders, and AI product teams defining, measuring, and improving AI features.",
-      "description": "Define AI feature success criteria, inspect instruction trust boundaries, calibrate judge rubrics and produce an evidence-based error report.",
+      "audience": "定义、衡量并改进 AI 功能的产品经理、创始人与 AI 产品团队。",
+      "description": "定义 AI 功能的成功标准，审查指令信任边界，校准评审量规，并产出基于证据的错误报告。",
       "skills": [
         {
           "id": "ai-wrapper-product",
@@ -2106,24 +2106,24 @@
         "LLM product teams"
       ],
       "notFor": [
-        "MCP server or agent implementation as the main task: use Agent & MCP Builder",
-        "Evaluation scores without a named dataset, procedure and observed run"
+        "以 MCP 服务器或智能体实现为主要任务：请使用 AAS 智能体与 MCP 构建器",
+        "没有指明数据集、流程与实际运行的评估分数"
       ],
       "defaultPrompts": [
-        "Review this AI feature and its intended users. Define success and failure criteria, representative examples, an evaluation rubric and a process for investigating errors. Use only available observations for conclusions and distinguish a proposed evaluation from one actually run.",
-        "Use this plugin to review this AI feature for product risk, context limits, eval coverage, and KPI gaps.",
-        "Use this plugin to design a dashboard and feedback loop for improving this LLM workflow.",
-        "Review this project for the added coverage: Design judge rubrics, position swaps and human-calibrated evaluation; Inspect agent skill instructions and bundled files for unsafe authority or data flows; Report observed agent results, limitations and reproduction evidence. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "审阅这个 AI 功能及其目标用户。定义成功与失败标准、代表性样例、评估量规以及错误调查流程。结论只用可获得的观察支撑，并区分“提议的评估”与“实际运行过的评估”。",
+        "使用这个插件检查这个 AI 功能在产品风险、上下文限制、评估覆盖与 KPI 方面的缺口。",
+        "使用这个插件为改进这个 LLM 工作流设计仪表盘与反馈回路。",
+        "用以下新增能力评审本项目：设计评审量规、位置交换与人工校准的评估；检查智能体技能指令与附带文件中不安全的权限或数据流；汇报观察到的智能体结果、限制与复现证据。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ]
     },
     {
       "id": "aas-data-engineering-platform",
-      "name": "AAS Data Engineering Platform",
+      "name": "AAS 数据工程平台",
       "group": "🧩 Specialized Product Plugins - Next Wave",
       "emoji": "🛠️",
       "tagline": "The \"AAS Data Engineering Platform\" Plugin",
-      "audience": "Data and AI platform teams building pipelines, warehouses, transforms, embeddings, and RAG-ready data foundations.",
-      "description": "Build ingestion and transformation pipelines with data contracts and recovery planning, then validate warehouse analysis for grain and provenance.",
+      "audience": "构建流水线、数仓、转换、嵌入与 RAG 就绪数据基础的数据与 AI 平台团队。",
+      "description": "构建带数据契约与恢复规划的摄取与转换流水线，并按粒度与溯源校验数仓分析。",
       "skills": [
         {
           "id": "data-engineer",
@@ -2178,14 +2178,14 @@
         "AI platform teams"
       ],
       "notFor": [
-        "Business analysis and dashboard interpretation as the main task: use Data Analytics",
-        "Using production data or changing pipelines without authorized access"
+        "以业务分析与仪表盘解读为主要任务：请使用 AAS 数据分析与商业智能",
+        "未经授权访问生产数据或变更流水线"
       ],
       "defaultPrompts": [
-        "Inspect these sources, destination models and existing pipeline. Prepare the required ingestion or transformation change with schema contracts, data-quality checks, backfill and failure recovery. Add embeddings or vector storage only when retrieval requirements justify them.",
-        "Use this plugin to review this pipeline for reliability, transform quality, SQL modeling, and RAG readiness.",
-        "Use this plugin to plan an embeddings and vector database layer for this product dataset.",
-        "Review this project for the added coverage: Review read-only warehouse analysis for grain, privacy and provenance. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "检查这些数据源、目标模型与现有流水线。结合 schema 契约、数据质量检查、回填与故障恢复，准备所需的摄取或转换变更。只有检索需求确实需要时才引入嵌入或向量存储。",
+        "使用这个插件评审这条流水线的可靠性、转换质量、SQL 建模与 RAG 就绪度。",
+        "使用这个插件为这个产品数据集规划嵌入与向量数据库层。",
+        "用以下新增能力评审本项目：按粒度、隐私与溯源评审只读的数仓分析。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ],
       "aliases": [
         "data-engineering",
@@ -2194,12 +2194,12 @@
     },
     {
       "id": "aas-privacy-compliance-engineering",
-      "name": "AAS Privacy & Compliance Engineering",
+      "name": "AAS 隐私与合规工程",
       "group": "🧩 Specialized Product Plugins - Next Wave",
       "emoji": "🧾",
       "tagline": "The \"AAS Privacy & Compliance Engineering\" Plugin",
-      "audience": "Teams building privacy-aware and compliance-sensitive SaaS, AI, finance, and cloud systems.",
-      "description": "Map data flows to controls, owners and unresolved policy decisions, and draft empty evidence registers for a scoped privacy review.",
+      "audience": "构建重视隐私与合规的 SaaS、AI、金融与云系统的团队。",
+      "description": "把数据流映射到控制措施、负责人与未决的合规决策，并为限定范围的隐私评审起草空白证据清单。",
       "skills": [
         {
           "id": "privacy-by-design",
@@ -2234,24 +2234,24 @@
         "Compliance-sensitive engineering teams"
       ],
       "notFor": [
-        "Legal advice or formal compliance certification",
-        "Offensive testing: use Security Engineer with explicit authorization"
+        "法律建议或正式合规认证",
+        "攻击性测试：请使用 AAS 安全工程师，且须获得明确授权"
       ],
       "defaultPrompts": [
-        "Review the supplied data flows, deployment context and applicable requirements. Map each engineering control to implementation evidence and gaps, then propose data-minimization, retention and access changes. Identify where legal or qualified assessor review is still required; do not claim certification.",
-        "Use this plugin to map compliance-sensitive data flows and identify engineering changes before launch.",
-        "Use this plugin to check whether this implementation satisfies the expected privacy and compliance controls.",
-        "Review this project for the added coverage: Draft empty control registers with owners and unresolved policy decisions. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "审阅提供的数据流、部署上下文与适用要求。把每项工程控制对应到实施证据与缺口，再提出数据最小化、保留与访问方面的调整。标明仍需法律或合格评估人员介入的位置；不得宣称已获认证。",
+        "使用这个插件梳理合规敏感的数据流，并在上线前确定所需的工程调整。",
+        "使用这个插件检查这个实现是否满足预期的隐私与合规控制。",
+        "用以下新增能力评审本项目：起草带负责人与未决合规决策的空白控制清单。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ]
     },
     {
       "id": "aas-localization-international-growth",
-      "name": "AAS Localization & International Growth",
+      "name": "AAS 本地化与国际化增长",
       "group": "🧩 Specialized Product Plugins - Next Wave",
       "emoji": "🌍",
       "tagline": "The \"AAS Localization & International Growth\" Plugin",
-      "audience": "Growth, content, and product teams expanding sites and products across languages and markets.",
-      "description": "Prepare locale-aware interfaces and edited content, refresh verified market claims, and check language, routing and international SEO.",
+      "audience": "让站点与产品跨语言、跨市场扩张的增长、内容与产品团队。",
+      "description": "准备多语言界面与润色后的内容，刷新经验证的市场表述，并检查语言、路由与国际化 SEO。",
       "skills": [
         {
           "id": "i18n-localization",
@@ -2310,14 +2310,14 @@
         "Product teams localizing UI"
       ],
       "notFor": [
-        "Certified legal translation",
-        "General acquisition planning without localization needs: use Marketing, SEO & Growth"
+        "具法律效力的认证翻译",
+        "无本地化需求的一般获客规划：请使用 AAS 营销、SEO 与增长"
       ],
       "defaultPrompts": [
-        "Review the supplied target markets, source content and locale implementation. Prepare the relevant translation structure, locale routing, hreflang and content changes; check language consistency and technical links. Flag cultural or linguistic judgments requiring a native reviewer and any separately configured research tools.",
-        "Use this plugin to audit this site for i18n, localized content, schema, analytics, and market research gaps.",
-        "Use this plugin to create a market-localized content plan with copy, SEO, and measurement.",
-        "Review this project for the added coverage: Edit supplied content for clarity, consistency and supported claims; Refresh verified locale-specific claims without inventing freshness signals. Use only the relevant skills and existing stack. Report observed checks and limitations; prepare drafts before external or production actions."
+        "审阅提供的目标市场、源内容与多语言实现。准备相应的翻译结构、区域路由、hreflang 与内容调整；检查语言一致性与技术链接。标出需要母语审校的文化或语言判断，以及需要单独配置的调研工具。",
+        "使用这个插件审计这个站点在 i18n、本地化内容、结构化数据、埋点与市场调研方面的缺口。",
+        "使用这个插件制定面向特定市场的内容计划，覆盖文案、SEO 与效果度量。",
+        "用以下新增能力评审本项目：编辑现有内容，确保清晰、一致且有依据；在不虚构新鲜度信号的前提下刷新经验证的区域性表述。只使用相关技能与现有技术栈。汇报已执行的检查与限制；在外部或生产操作前先准备草稿。"
       ]
     },
     {
@@ -2326,8 +2326,8 @@
       "group": "🎨 Design",
       "emoji": "🎨",
       "tagline": "Design-system workflows and creative tools",
-      "audience": "For teams building UI systems, fonts, product videos and original logos.",
-      "description": "Nine design.how skills with their scripts, playbooks, references and Remotion starter.",
+      "audience": "适合构建 UI 体系、字体、产品视频与原创标志的团队。",
+      "description": "九个 design.how 技能，附脚本、操作手册、参考资料与 Remotion 起步模板。",
       "skills": [
         {
           "id": "design-how-build-design-system",
@@ -2367,10 +2367,10 @@
         }
       ],
       "notFor": [
-        "Use another pack when the project does not match these tools."
+        "项目与这些工具不匹配时，请改用其他技能包。"
       ],
       "defaultPrompts": [
-        "Use the relevant Design.how skill and its local resources. Run checks in the project workspace and report observed results."
+        "使用相关的 Design.how 技能及其本地资源。在项目工作区中执行检查，并汇报观察到的结果。"
       ]
     },
     {
@@ -2379,8 +2379,8 @@
       "group": "🛠️ Development",
       "emoji": "🛠️",
       "tagline": "Local inference, T3 Code, Effect and vgpu",
-      "audience": "For developers benchmarking local models or working in compatible T3 Code, Effect and WebGPU projects.",
-      "description": "Eighteen workflows found across the public Sybil Solutions repositories, with their installed tools and references.",
+      "audience": "适合对本地模型做基准测试，或在兼容的 T3 Code、Effect 与 WebGPU 项目中工作的开发者。",
+      "description": "整理自 Sybil Solutions 公开仓库的十八个工作流，附其安装的工具与参考资料。",
       "skills": [
         {
           "id": "effect-smol-ai-docs",
@@ -2456,10 +2456,10 @@
         }
       ],
       "notFor": [
-        "Use another pack when the project does not match these tools."
+        "项目与这些工具不匹配时，请改用其他技能包。"
       ],
       "defaultPrompts": [
-        "Use the relevant Sybil Solutions skill and its local resources. Run checks in the project workspace and report observed results."
+        "使用相关的 Sybil Solutions 技能及其本地资源。在项目工作区中执行检查，并汇报观察到的结果。"
       ]
     }
   ],
