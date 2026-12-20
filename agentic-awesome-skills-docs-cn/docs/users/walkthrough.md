@@ -1,46 +1,46 @@
-# Walkthrough: Release v8.2.0 Maintenance Sweep
+# 演练：v8.2.0 发布版本维护清扫
 
-## Overview
+## 概览
 
-This walkthrough captures the maintainer-side documentation and release publication work for **v8.2.0** after the 2026-03-18 maintenance sweep.
+本演练记录了 2026-03-18 维护清扫之后，维护者侧针对 **v8.2.0** 完成的文档更新与发布版本发布工作。
 
-## Changes Verified
+## 已核验的变更
 
-### 1. Community PR batch integrated
+### 1. 社区 PR 批次已合入
 
-- **PR #333**: Repaired missing required frontmatter fields in `skill-anatomy` and `adapter-patterns`
-- **PR #336**: Added `astro`, `hono`, `pydantic-ai`, and `sveltekit`
-- **PR #338**: Repaired malformed markdown in `browser-extension-builder`
-- **PR #343**: Added missing metadata labels to `devcontainer-setup`
-- **PR #340**: Added `openclaw-github-repo-commander`
-- **PR #334**: Added `goldrush-api`
-- **PR #345**: Added `Wolfe-Jam/faf-skills` to README source attributions
+- **PR #333**：修复了 `skill-anatomy` 与 `adapter-patterns` 中缺失的必需 frontmatter 字段
+- **PR #336**：新增了 `astro`、`hono`、`pydantic-ai` 与 `sveltekit`
+- **PR #338**：修复了 `browser-extension-builder` 中格式错误的 markdown
+- **PR #343**：为 `devcontainer-setup` 补充了缺失的元数据标签
+- **PR #340**：新增了 `openclaw-github-repo-commander`
+- **PR #334**：新增了 `goldrush-api`
+- **PR #345**：在 README 的来源致谢中加入了 `Wolfe-Jam/faf-skills`
 
-### 2. Release-facing docs refreshed
+### 2. 面向发布版本的文档已刷新
 
-- **README.md**:
-  - Current release updated to **v8.2.0**
-  - Release summary text aligned with the merged PR batch
-  - Contributor acknowledgements kept in sync with the latest merge set
-- **docs/users/getting-started.md**:
-  - Version header updated to **v8.2.0**
-- **CHANGELOG.md**:
-  - Added the release notes section for **8.2.0**
+- **README.md**：
+  - 当前发布版本更新为 **v8.2.0**
+  - 发布版本摘要文字与已合入的 PR 批次保持一致
+  - 贡献者致谢与最新合并集合保持同步
+- **docs/users/getting-started.md**：
+  - 版本标题更新为 **v8.2.0**
+- **CHANGELOG.md**：
+  - 新增了 **8.2.0** 的发布版本说明小节
 
-### 3. Maintenance fixes verified
+### 3. 维护修复已核验
 
-- **Issue #344**: Corrected `.claude-plugin/marketplace.json` to use `source: "./"` and added a regression test for the Claude Code marketplace entry
-- **.github/MAINTENANCE.md**: Documented the maintainer flow for fork-gated workflows and stale PR metadata
+- **Issue #344**：将 `.claude-plugin/marketplace.json` 修正为使用 `source: "./"`，并为 Claude Code marketplace 条目补充了回归测试
+- **.github/MAINTENANCE.md**：记录了 fork 门控工作流与过期 PR 元数据的维护者流程
 
-### 4. Release protocol executed
+### 4. 发布流程已执行
 
 - `npm run release:preflight`
 - `npm run security:docs`
-- `npm run validate:strict` (diagnostic, optional blocker)
+- `npm run validate:strict`（诊断用，可选的阻塞项）
 - `npm run release:prepare -- 8.2.0`
 - `npm run release:publish -- 8.2.0`
 
-## Expected Outcome
+## 预期结果
 
-- Documentation, changelog, and generated metadata all agree on the release state.
-- The repository published the `v8.2.0` tag and GitHub release successfully.
+- 文档、changelog 与生成的元数据对发布版本状态的描述完全一致。
+- 仓库已成功发布 `v8.2.0` 标签及对应的 GitHub Release。

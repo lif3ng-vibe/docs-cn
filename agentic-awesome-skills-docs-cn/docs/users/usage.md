@@ -1,12 +1,12 @@
-# Usage Guide: Compose and Use an AAS Skill Stack
+# 使用指南：编排并使用 AAS 技能栈
 
-> **Recommended path:** let Codex or Claude inspect the project, search and read the complete AAS catalog, and choose the exact skills. AAS Core records and validates that agent-owned selection.
+> **推荐路径**：让 Codex 或 Claude 检视项目，检索并阅读完整的 AAS 目录，自行选定确切的技能。AAS Core 会记录并校验这一由智能体做出的选择。
 
-> Follow the [GitHub installation guide](getting-started.md#install-and-update-without-npm). For the installer commands below, first [prepare a source checkout](getting-started.md#use-the-installer-from-a-github-checkout).
+> 请先阅读 [GitHub 安装指南](getting-started.md#install-and-update-without-npm)。对于下文的安装命令，请先[准备源码检出](getting-started.md#use-the-installer-from-a-github-checkout)。
 
-## Primary workflow: agent-first composition
+## 主工作流：智能体优先的编排
 
-After configuring the local AAS MCP, ask your agent to inspect the repository and choose a stack for the outcome you want:
+配置好本地 AAS 的 MCP（Model Context Protocol，MCP）后，让你的智能体检视仓库，并为你想要的结果选择一套技术栈：
 
 ```text
 Inspect this repository and enumerate its primary capability areas. For each
@@ -23,71 +23,71 @@ use compose_stack with a project profile, inspect the schema 2 manifest returned
 in memory, and do not apply it.
 ```
 
-The agent must use `search_skills` and `get_skill` across the complete catalog, build a capability-to-skill coverage map, continue searching while a primary capability remains uncovered, choose the exact IDs itself, call `compose_stack`, then check the in-memory proposal with `inspect_stack` before presenting it. Every current catalog skill remains individually searchable, readable, and selectable. A client or the CLI can persist the reviewed `aas-stack.json`; an audit-enabled flow can then call `export_selection_evidence`, validate it with `inspect_selection_evidence`, and atomically publish the manifest and separate `aas-selection-evidence.json` sidecar in an `artifact-dir`. Use `aas stack plan` to preview the exact operations without materializing skills or managed state in the target.
+智能体必须在完整目录中使用 `search_skills` 和 `get_skill`，建立能力到技能的覆盖映射，只要主要能力尚未覆盖就继续检索，自行选定确切的 ID，调用 `compose_stack`，然后在呈现之前用 `inspect_stack` 检查内存中的提案。当前目录中的每个技能仍可单独检索、阅读和选择。客户端或 CLI 可以持久化保存评审过的 `aas-stack.json`；启用审计的流程随后可调用 `export_selection_evidence`，用 `inspect_selection_evidence` 校验证据，并在 `artifact-dir` 中原子性地发布清单和独立的 `aas-selection-evidence.json` 伴随文件。使用 `aas stack plan` 预览确切的操作，而不会在目标位置落地技能或托管状态。
 
-Selection evidence contains the raw `search_skills` queries observed during the MCP session. Do not place secrets, credentials, private source text, or personal data in catalog queries.
+选择证据包含 MCP 会话期间观测到的原始 `search_skills` 查询。不要在目录查询中放置机密、凭据、私有源码文本或个人数据。
 
-Selection belongs to the coding agent. AAS MCP does not inspect the repository itself, rank or exclude skills, install skills, update catalogs, or change configuration. See [AAS Core](aas-core.md) for setup, the exact tool boundary, CLI commands, and preview limitations.
+选择属于编码智能体。AAS MCP 不会自行检视仓库，不会对技能排序或排除，不会安装技能，不会更新目录，也不会更改配置。安装配置、确切的工具边界、CLI 命令和预览限制请见 [AAS Core](aas-core.md)。
 
-`stack apply` and `stack recover` are experimental, disabled by default, and are not supported or certified preview safety claims.
-
----
-
-## Alternative workflow: direct skill installation
-
-If you came in through a **Claude Code** or **Codex** plugin instead of AAS Core or a full library install, invoke individual skills in prompts. Plugins ship a fixed plugin-safe subset; AAS Core instead validates and records the exact stack the agent selected from the verified catalog in `aas-stack.json`. See [plugins.md](plugins.md) for the distribution model.
-
-### What direct distribution provides
-
-When you installed skills from GitHub or cloned the repository, you:
-
-✅ **Downloaded 3,873+ skill files** to your computer (default: `~/.agents/skills/`; or a custom path like `~/.agent/skills/` if you used `--path`)
-✅ **Made them available** to your AI assistant
-❌ **Did NOT enable them all automatically** (they're just sitting there, waiting)
-
-Direct distribution makes skill files available to the host. It does not select a project-specific stack, record desired state, or produce a preview plan; those are AAS Core responsibilities.
+`stack apply` 和 `stack recover` 为实验性功能，默认禁用，不属于受支持或经认证的预览安全声明。
 
 ---
 
-## Direct-install Step 1: Understanding Bundles
+## 备选工作流：直接安装技能
 
-**Common confusion:** "Do I need to download each skill separately?"
+如果你是通过 **Claude Code** 或 **Codex** 插件进入，而不是使用 AAS Core 或完整库安装，请在提示词中直接调用单个技能。插件附带的是固定的插件安全子集；AAS Core 则会对智能体从已验证目录中选出的确切技术栈进行校验并记录到 `aas-stack.json`。分发模型详见 [plugins.md](plugins.md)。
 
-**Answer: NO!** You do not need to download each skill separately. Here's what bundles actually are:
+### 直接分发提供了什么
 
-### What Bundles Are
+当你从 GitHub 安装技能或克隆仓库后，你：
 
-Bundles are **curated groups** of skills organized by role. They help you decide which skills to start using, and they can also be exposed as focused marketplace plugins for Claude Code and Codex.
+✅ **已下载 3,873+ 个技能文件**到你的电脑（默认：`~/.agents/skills/`；如果你用了 `--path`，则是 `~/.agent/skills/` 这样的自定义路径）
+✅ **已让这些文件对你的 AI 助手可用**
+❌ **并未自动全部启用它们**（它们只是静静地躺在那里等待）
 
-Bundles provide editorial shortlists. You can either select individual skills from a bundle or install its focused marketplace plugin where supported.
+直接分发只是让技能文件对宿主可用。它不会选择项目特定的技术栈，不会记录期望状态，也不会生成预览计划；这些是 AAS Core 的职责。
 
-### What Bundles Are NOT
+---
 
-❌ Separate skill downloads
-❌ Invokable mega-skills like `@essentials` or `/web-wizard`
-❌ Something most users need to activate during normal install
-❌ A replacement for invoking the individual skills inside the bundle
+## 直接安装第 1 步：认识技能包
 
-### Example: The "AAS Web App Builder" Plugin
+**常见困惑**："我需要逐个单独下载每个技能吗？"
 
-When you see the [AAS Web App Builder pack](bundles.md#-the-aas-web-app-builder-plugin), it lists:
+**答案**：不需要！你不需要逐个单独下载每个技能。下面说明技能包究竟是什么：
+
+### 技能包是什么
+
+技能包是按角色组织的**精选技能分组**。它们帮助你决定从哪些技能开始使用，也能以聚焦的插件市场插件形式提供给 Claude Code 和 Codex。
+
+技能包提供人工精选的入围清单。你可以从技能包中单独选择技能，也可以在支持的地方安装其对应的聚焦插件市场插件。
+
+### 技能包不是什么
+
+❌ 单独的技能下载包
+❌ 像 `@essentials` 或 `/web-wizard` 那样可调用的超级技能
+❌ 大多数用户在常规安装时需要激活的东西
+❌ 对技能包内各个技能调用的替代品
+
+### 示例："AAS Web App Builder" 插件
+
+当你看到 [AAS Web App Builder 插件包](bundles.md#-the-aas-web-app-builder-plugin)时，它列出了：
 
 - `frontend-design`
 - `react-best-practices`
 - `tailwind-patterns`
-- etc.
+- 等等
 
-These are **recommendations** for which skills a web developer should try first. If you have the full library installed, you just need to **use them in your prompts**. If you prefer a narrower install surface, you can install the matching bundle plugin in Claude Code or Codex where plugin marketplaces are available.
+这些是对 Web 开发者应该先试用哪些技能的**建议**。如果你已安装完整库，只需要**在提示词中使用它们**。如果你想要更窄的安装面，可以在提供插件市场的环境中为 Claude Code 或 Codex 安装对应的技能包插件。
 
-The key distinction is:
+关键区别是：
 
-- **full library install** = broadest catalog
-- **root plugin** = broad plugin-safe distribution
-- **bundle plugin** = curated plugin-safe subset
+- **完整库安装** = 覆盖最广的目录
+- **根插件** = 广泛的插件安全分发
+- **技能包插件** = 精选的插件安全子集
 
-See [plugins.md](plugins.md) for the canonical explanation.
+权威解释见 [plugins.md](plugins.md)。
 
-If you want only one bundle active at a time in Antigravity, use the activation scripts instead of trying to invoke the bundle name directly:
+如果你在 Antigravity 中希望同一时间只激活一个技能包，请使用激活脚本，而不是尝试直接调用技能包名称：
 
 ```bash
 ./scripts/activate-skills.sh --clear Essentials
@@ -96,24 +96,24 @@ If you want only one bundle active at a time in Antigravity, use the activation 
 
 ---
 
-## Direct-install Step 2: Invoke a Skill
+## 直接安装第 2 步：调用技能
 
-### The Simple Answer
+### 简单答案
 
-**Just mention the skill name in your conversation with your AI assistant.**
+**只需在与 AI 助手的对话中提到技能名称**。
 
-### Different Tools, Different Syntax
+### 不同工具，不同语法
 
-The exact syntax varies by tool, but it's always simple:
+确切语法因工具而异，但都很简单：
 
-#### Claude Code (CLI)
+#### Claude Code（CLI）
 
 ```bash
 # In your terminal/chat with Claude Code:
 >> Use @brainstorming to help me design a todo app
 ```
 
-#### Cursor (IDE)
+#### Cursor（IDE）
 
 ```bash
 # In the Cursor chat panel:
@@ -127,7 +127,7 @@ The exact syntax varies by tool, but it's always simple:
 Use the brainstorming skill to help me plan my app
 ```
 
-If Gemini CLI starts hanging after a few turns, try a fresh conversation and temporarily reduce the active set to just 2-5 skills to rule out context growth.
+如果 Gemini CLI 在几轮对话后开始卡住，尝试开一个新会话，并将激活的技能临时减少到 2-5 个，以排除上下文增长的影响。
 
 #### Codex CLI
 
@@ -143,153 +143,153 @@ Apply @brainstorming to design a new feature
 Use @brainstorming to plan this feature
 ```
 
-> **Pro Tip:** Most modern tools use the `@skill-name` syntax. When in doubt, try that first!
+> **小贴士**：大多数现代工具都使用 `@skill-name` 语法。拿不准时先试试它！
 
 ---
 
-## Direct-install Step 3: Write a Focused Prompt
+## 直接安装第 3 步：写一条聚焦的提示词
 
-Here are **real-world examples** of good prompts:
+下面是**来自实战的优秀提示词示例**：
 
-### Example 1: Starting a New Project
+### 示例 1：开始一个新项目
 
-**Bad Prompt:**
+**差的提示词**：
 
-> "Help me build a todo app"
+> "帮我做一个待办事项应用"
 
-**Good Prompt:**
+**好的提示词**：
 
-> "Use @brainstorming to help me design a todo app with user authentication and cloud sync"
+> "用 @brainstorming 帮我设计一个带用户认证和云同步的待办事项应用"
 
-**Why it's better:** You're explicitly invoking the skill and providing context.
-
----
-
-### Example 2: Reviewing Code
-
-**Bad Prompt:**
-
-> "Check my code"
-
-**Good Prompt:**
-
-> "Use @lint-and-validate to check `src/components/Button.tsx` for issues"
-
-**Why it's better:** Specific skill + specific file = precise results.
+**为什么更好**：你显式调用了技能，并提供了上下文。
 
 ---
 
-### Example 3: Security Audit
+### 示例 2：审查代码
 
-**Bad Prompt:**
+**差的提示词**：
 
-> "Make my API secure"
+> "检查我的代码"
 
-**Good Prompt:**
+**好的提示词**：
 
-> "Use @api-security-best-practices to review my REST endpoints in `routes/api/users.js`"
+> "用 @lint-and-validate 检查 `src/components/Button.tsx` 是否有问题"
 
-**Why it's better:** The AI knows exactly which skill's standards to apply.
-
----
-
-### Example 4: Combining Multiple Skills
-
-**Good Prompt:**
-
-> "Use @brainstorming to design a payment flow, then apply @stripe-integration to implement it"
-
-**Why it's good:** You can chain skills together in a single prompt!
+**为什么更好**：具体技能 + 具体文件 = 精确结果。
 
 ---
 
-## Direct-install Step 4: Your First Skill
+### 示例 3：安全审计
 
-Let's actually use a skill right now. Follow these steps:
+**差的提示词**：
 
-### Scenario: You want to plan a new feature
+> "让我的 API 更安全"
 
-1. **Pick a skill:** Let's use `brainstorming` (from the "Essentials" bundle)
+**好的提示词**：
 
-2. **Open your AI assistant** (Claude Code, Cursor, etc.)
+> "用 @api-security-best-practices 审查我在 `routes/api/users.js` 中的 REST 端点"
 
-3. **Type this exact prompt:**
+**为什么更好**：AI 清楚该应用哪个技能的标准。
+
+---
+
+### 示例 4：组合多个技能
+
+**好的提示词**：
+
+> "用 @brainstorming 设计支付流程，然后用 @stripe-integration 实现"
+
+**为什么好用**：你可以在一条提示词中串联多个技能！
+
+---
+
+## 直接安装第 4 步：你的第一个技能
+
+现在就实际用一次技能。按以下步骤操作：
+
+### 场景：你想规划一个新功能
+
+1. **选一个技能**：我们用 `brainstorming`（来自 "Essentials" 技能包）
+
+2. **打开你的 AI 助手**（Claude Code、Cursor 等）
+
+3. **输入这条提示词**：
 
    ```
    Use @brainstorming to help me design a user profile page for my app
    ```
 
-4. **Press Enter**
+4. **按回车**
 
-5. **What happens next:**
-   - The AI loads the brainstorming skill
-   - It will start asking you structured questions (one at a time)
-   - It will guide you through understanding, requirements, and design
-   - You answer each question, and it builds a complete spec
+5. **接下来会发生**：
+   - AI 加载 brainstorming 技能
+   - 它会开始问你结构化的问题（一次一个）
+   - 它会引导你完成理解、需求和设计
+   - 你逐一回答，它就构建出完整的规格说明
 
-6. **Result:** You'll end up with a detailed design document—without writing a single line of code yet!
+6. **结果**：你会得到一份详细的设计文档——还没写一行代码！
 
 ---
 
-## Direct-install Step 5: Pick Skills Manually
+## 直接安装第 5 步：手动挑选技能
 
-Don't try to use all 3,873+ skills at once. Here's a sensible approach:
+不要试图一次用上全部 3,873+ 个技能。这里有一个合理的做法：
 
-If you want a tool-specific starting point before choosing skills, use:
+如果你想在挑选技能前获得特定工具的起点，请看：
 
-- [Claude Code skills](claude-code-skills.md)
-- [Cursor skills](cursor-skills.md)
-- [Codex CLI skills](codex-cli-skills.md)
-- [Gemini CLI skills](gemini-cli-skills.md)
+- [Claude Code 技能](claude-code-skills.md)
+- [Cursor 技能](cursor-skills.md)
+- [Codex CLI 技能](codex-cli-skills.md)
+- [Gemini CLI 技能](gemini-cli-skills.md)
 
-### Start with "The Essentials" (5 skills, everyone needs these)
+### 从 "Essentials" 开始（5 个技能，人人都需要）
 
-1. **`@brainstorming`** - Plan before you build
-2. **`@lint-and-validate`** - Keep code clean
-3. **`@git-pushing`** - Save work safely
-4. **`@systematic-debugging`** - Fix bugs faster
-5. **`@concise-planning`** - Organize tasks
+1. **`@brainstorming`** - 先规划再动手
+2. **`@lint-and-validate`** - 保持代码整洁
+3. **`@git-pushing`** - 安全保存工作
+4. **`@systematic-debugging`** - 更快修复 bug
+5. **`@concise-planning`** - 组织任务
 
-**How to use them:**
+**如何使用**：
 
-- Before writing new code → `@brainstorming`
-- After writing code → `@lint-and-validate`
-- Before committing → `@git-pushing`
-- When stuck → `@systematic-debugging`
+- 写新代码之前 → `@brainstorming`
+- 写完代码之后 → `@lint-and-validate`
+- 提交之前 → `@git-pushing`
+- 卡住时 → `@systematic-debugging`
 
-### Then Add Role-Specific Skills (5-10 more)
+### 然后添加特定角色的技能（再加 5-10 个）
 
-Find your role in [bundles.md](bundles.md) and pick 5-10 skills from that bundle.
+在 [bundles.md](bundles.md) 中找到你的角色，并从对应技能包中挑 5-10 个技能。
 
-**Example for Web Developer:**
+**Web 开发者示例**：
 
 - `@frontend-design`
 - `@react-best-practices`
 - `@tailwind-patterns`
 - `@seo-audit`
 
-**Example for Security Engineer:**
+**安全工程师示例**：
 
 - `@api-security-best-practices`
 - `@vulnerability-scanner`
 - `@ethical-hacking-methodology`
 
-### Finally, Add On-Demand Skills (as needed)
+### 最后，按需添加技能
 
-Keep the [CATALOG.md](../../CATALOG.md) open as reference. When you need something specific:
+把 [CATALOG.md](../../CATALOG.md) 打开作为参考。当你需要某个具体能力时：
 
-> "I need to integrate Stripe payments"
-> → Search catalog → Find `@stripe-integration` → Use it!
+> "我需要集成 Stripe 支付"
+> → 检索目录 → 找到 `@stripe-integration` → 用它！
 
 ---
 
-## Complete Example: Building a Feature End-to-End
+## 完整示例：端到端构建一个功能
 
-Let's walk through a realistic scenario:
+我们来走一遍一个真实的场景：
 
-### Task: "Add a blog to my Next.js website"
+### 任务："给我的 Next.js 网站添加博客"
 
-#### Step 1: Plan (use @brainstorming)
+#### 第 1 步：规划（用 @brainstorming）
 
 ```
 You: Use @brainstorming to design a blog system for my Next.js site
@@ -299,7 +299,7 @@ You: [Answer questions]
 AI: [Produces detailed design spec]
 ```
 
-#### Step 2: Implement (use @nextjs-best-practices)
+#### 第 2 步：实现（用 @nextjs-best-practices）
 
 ```
 You: Use @nextjs-best-practices to scaffold the blog with App Router
@@ -307,7 +307,7 @@ You: Use @nextjs-best-practices to scaffold the blog with App Router
 AI: [Creates file structure, sets up routes, adds components]
 ```
 
-#### Step 3: Style (use @tailwind-patterns)
+#### 第 3 步：样式（用 @tailwind-patterns）
 
 ```
 You: Use @tailwind-patterns to make the blog posts look modern
@@ -315,7 +315,7 @@ You: Use @tailwind-patterns to make the blog posts look modern
 AI: [Applies Tailwind styling with responsive design]
 ```
 
-#### Step 4: SEO (use @seo-audit)
+#### 第 4 步：SEO（用 @seo-audit）
 
 ```
 You: Use @seo-audit to optimize the blog for search engines
@@ -323,7 +323,7 @@ You: Use @seo-audit to optimize the blog for search engines
 AI: [Adds meta tags, sitemaps, structured data]
 ```
 
-#### Step 5: Test & Deploy
+#### 第 5 步：测试与部署
 
 ```
 You: Use @test-driven-development to add tests, then @vercel-deployment to deploy
@@ -331,137 +331,137 @@ You: Use @test-driven-development to add tests, then @vercel-deployment to deplo
 AI: [Creates tests, sets up CI/CD, deploys to Vercel]
 ```
 
-**Result:** Professional blog built with best practices, without manually researching each step!
+**结果**：用最佳实践构建的专业博客，无需手动研究每一步！
 
 ---
 
-## Common Questions
+## 常见问题
 
-### "Which tool should I use? Claude Code, Cursor, Gemini?"
+### "该用哪个工具？Claude Code、Cursor 还是 Gemini？"
 
-**Any of them!** Skills work universally. Pick the tool you already use or prefer:
+**哪个都行！** 技能是通用的。选你已经在用或更喜欢的工具：
 
-- **Claude Code** - Best for terminal/CLI workflows
-- **Cursor** - Best for IDE integration
-- **Gemini CLI** - Best for Google ecosystem
-- **Codex CLI** - Best for OpenAI ecosystem
+- **Claude Code** - 最适合终端/CLI 工作流
+- **Cursor** - 最适合 IDE 集成
+- **Gemini CLI** - 最适合 Google 生态
+- **Codex CLI** - 最适合 OpenAI 生态
 
-### "Can I see all available skills?"
+### "能看到所有可用技能吗？"
 
-Yes. With AAS Core, ask the agent to call `search_skills` and inspect candidates with `get_skill`. On a direct install, you can also:
+可以。使用 AAS Core 时，让智能体调用 `search_skills`，并用 `get_skill` 检视候选。直接安装时，你还可以：
 
-1. Browse [CATALOG.md](../../CATALOG.md) (searchable list)
-2. Run `ls ~/.agents/skills/` (or your actual install path)
-3. Ask your AI: "What skills do you have for [topic]?"
+1. 浏览 [CATALOG.md](../../CATALOG.md)（可搜索的列表）
+2. 运行 `ls ~/.agents/skills/`（或你实际的安装路径）
+3. 问你的 AI："你有哪些关于 [主题] 的技能？"
 
-### "Do I need to restart my IDE after installing?"
+### "安装后需要重启 IDE 吗？"
 
-Usually no, but if your AI doesn't recognize a skill:
+通常不需要，但如果你的 AI 识别不到某个技能：
 
-1. Try restarting your IDE/CLI
-2. Check the installation path matches your tool
-3. Try the explicit path: `node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0 --claude` (or `--cursor`, `--gemini`, etc.)
+1. 尝试重启你的 IDE/CLI
+2. 检查安装路径是否与你的工具匹配
+3. 试试显式路径：`node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0 --claude`（或 `--cursor`、`--gemini` 等）
 
-### "Can I load all skills into the model at once?"
+### "能把所有技能一次性加载进模型吗？"
 
-No. Even though you have 3,873+ skills installed locally, you should **not** concatenate every `SKILL.md` into a single system prompt or context block.
+不能。即使你本地安装了 3,873+ 个技能，也不应该把每个 `SKILL.md` 都拼接进单一系统提示词或上下文块。
 
-The intended pattern is:
+预期用法是：
 
-- use `skills_index.json` (canonical discovery manifest) to discover which skills exist; and
-- use `data/skills_index.json` only when your host reads from `data/` for compatibility;
-- only load the `SKILL.md` files for the specific `@skill-id` values you actually use in a conversation.
+- 使用 `skills_index.json`（权威发现清单）来发现存在哪些技能；并且
+- 仅当你的宿主为了兼容性从 `data/` 读取时，才使用 `data/skills_index.json`；
+- 只加载你在对话中实际使用的那些 `@skill-id` 对应的 `SKILL.md` 文件。
 
-If you are building your own host/agent (e.g. Jetski/Cortex + Gemini), see:
+如果你在构建自己的宿主/智能体（例如 Jetski/Cortex + Gemini），请看：
 
 - [`docs/integrations/jetski-cortex.md`](../integrations/jetski-cortex.md)
 
-The v1 manifest shape is defined in:
+v1 清单结构定义在：
 
 - [`schemas/skills-index.v1.schema.json`](../../schemas/skills-index.v1.schema.json)
 - [`discovery-manifest.md`](discovery-manifest.md)
 
-### "Can I create my own skills?"
+### "能创建自己的技能吗？"
 
-Yes! Use the `@skill-creator` skill:
+可以！使用 `@skill-creator` 技能：
 
 ```
 Use @skill-creator to help me build a custom skill for [your task]
 ```
 
-### "What if a skill doesn't work as expected?"
+### "技能没按预期工作怎么办？"
 
-1. Check the skill's `SKILL.md` file directly in your installed path, for example: `~/.agents/skills/[skill-name]/SKILL.md`
-2. Read the description to ensure you're using it correctly
-3. [Open an issue](https://github.com/sickn33/agentic-awesome-skills/issues) with details
+1. 直接在安装路径下查看该技能的 `SKILL.md` 文件，例如：`~/.agents/skills/[skill-name]/SKILL.md`
+2. 阅读描述，确认你的用法正确
+3. [提交 issue](https://github.com/sickn33/agentic-awesome-skills/issues) 并附上细节
 
 ---
 
-## Quick Reference Card
+## 速查表
 
-**Save this for quick lookup:**
+**收藏这段以便快速查阅**：
 
-| Task             | Skill to Use                   | Example Prompt                                      |
+| 任务             | 要用的技能                      | 提示词示例                                          |
 | ---------------- | ------------------------------ | --------------------------------------------------- |
-| Plan new feature | `@brainstorming`               | `Use @brainstorming to design a login system`       |
-| Review code      | `@lint-and-validate`           | `Use @lint-and-validate on src/app.js`              |
-| Debug issue      | `@systematic-debugging`        | `Use @systematic-debugging to fix login error`      |
-| Security audit   | `@api-security-best-practices` | `Use @api-security-best-practices on my API routes` |
-| SEO check        | `@seo-audit`                   | `Use @seo-audit on my landing page`                 |
-| React component  | `@react-patterns`              | `Use @react-patterns to build a form component`     |
-| Deploy app       | `@vercel-deployment`           | `Use @vercel-deployment to ship this to production` |
+| 规划新功能       | `@brainstorming`               | `Use @brainstorming to design a login system`       |
+| 审查代码         | `@lint-and-validate`           | `Use @lint-and-validate on src/app.js`              |
+| 排查问题         | `@systematic-debugging`        | `Use @systematic-debugging to fix login error`      |
+| 安全审计         | `@api-security-best-practices` | `Use @api-security-best-practices on my API routes` |
+| SEO 检查         | `@seo-audit`                   | `Use @seo-audit on my landing page`                 |
+| React 组件       | `@react-patterns`              | `Use @react-patterns to build a form component`     |
+| 部署应用         | `@vercel-deployment`           | `Use @vercel-deployment to ship this to production` |
 
 ---
 
-## Next Steps
+## 下一步
 
-For the full-catalog workflow:
+完整目录工作流：
 
-1. Set up the local MCP from a [GitHub release checkout](getting-started.md#prepare-the-github-release-checkout), then verify the connection in [Codex](codex-cli-skills.md) or [Claude Code](claude-code-skills.md).
-2. Ask the agent to search the complete catalog, choose exact IDs, and explain its selection.
-3. Review `aas-stack.json`, validate it, and preview the plan.
+1. 从 [GitHub 发布版本检出](getting-started.md#prepare-the-github-release-checkout) 安装配置本地 MCP，然后在 [Codex](codex-cli-skills.md) 或 [Claude Code](claude-code-skills.md) 中验证连接。
+2. 让智能体检索完整目录，选定确切的 ID，并解释其选择。
+3. 评审 `aas-stack.json`，校验它，并预览计划。
 
-For direct/manual use:
+直接/手动使用：
 
-1. ✅ **Try one skill right now** - Start with `@brainstorming` on any idea you have
-2. 📚 **Pick 3-5 skills** from your role's bundle in [bundles.md](bundles.md)
-3. 🔖 **Bookmark** [CATALOG.md](../../CATALOG.md) for when you need something specific
-4. 🎯 **Try a workflow** from [workflows.md](workflows.md) for a complete end-to-end process
-
----
-
-## Pro Tips for Maximum Effectiveness
-
-### Tip 1: Start Every Feature with @brainstorming
-
-> Before writing code, use `@brainstorming` to plan. You'll save hours of refactoring.
-
-### Tip 2: Chain Skills in Order
-
-> Don't try to do everything at once. Use skills sequentially: Plan → Build → Test → Deploy
-
-### Tip 3: Be Specific in Prompts
-
-> Bad: "Use @react-patterns"
-> Good: "Use @react-patterns to build a modal component with animations"
-
-### Tip 4: Reference File Paths
-
-> Help the AI focus: "Use @security-auditor on routes/api/auth.js"
-
-### Tip 5: Combine Skills for Complex Tasks
-
-> "Use @brainstorming to design, then @test-driven-development to implement with tests"
+1. ✅ **现在就试一个技能** - 从 `@brainstorming` 开始，用在你的任意想法上
+2. 📚 **挑 3-5 个技能**，从 [bundles.md](bundles.md) 中你角色对应的技能包里选
+3. 🔖 **收藏** [CATALOG.md](../../CATALOG.md)，需要具体能力时查阅
+4. 🎯 **试试工作流**，来自 [workflows.md](workflows.md)，获得完整的端到端流程
 
 ---
 
-## Still Confused?
+## 效果最大化的进阶技巧
 
-If something still doesn't make sense:
+### 技巧 1：每个功能都从 @brainstorming 开始
 
-1. Check the [FAQ](faq.md)
-2. See [Real-World Examples](../contributors/examples.md)
-3. [Open a Discussion](https://github.com/sickn33/agentic-awesome-skills/discussions)
-4. [File an Issue](https://github.com/sickn33/agentic-awesome-skills/issues) to help us improve this guide!
+> 写代码之前，先用 `@brainstorming` 规划。你会省下数小时的重构时间。
 
-Remember: You're not alone! The whole point of this project is to make AI assistants easier to use. If this guide didn't help, let us know so we can fix it. 🙌
+### 技巧 2：按顺序串联技能
+
+> 不要试图一次做完所有事。按顺序使用技能：规划 → 构建 → 测试 → 部署
+
+### 技巧 3：提示词要具体
+
+> 差："用 @react-patterns"
+> 好："用 @react-patterns 构建一个带动画的模态组件"
+
+### 技巧 4：给出文件路径
+
+> 帮 AI 聚焦："用 @security-auditor 处理 routes/api/auth.js"
+
+### 技巧 5：复杂任务组合多个技能
+
+> "用 @brainstorming 设计，再用 @test-driven-development 带着测试实现"
+
+---
+
+## 还有疑问？
+
+如果还有不明白的地方：
+
+1. 查看 [FAQ](faq.md)
+2. 看[实战示例](../contributors/examples.md)
+3. [发起讨论](https://github.com/sickn33/agentic-awesome-skills/discussions)
+4. [提交 issue](https://github.com/sickn33/agentic-awesome-skills/issues)，帮我们改进这篇指南！
+
+记住：你并不孤单！这个项目的初衷就是让 AI 助手更好用。如果这篇指南没帮到你，请告诉我们，以便我们改进。🙌

@@ -49,9 +49,9 @@ agentic-awesome-skills-docs-cn/
 
 | 批次 | 内容 | 页/文件数 | 状态 | commit |
 |---|---|---|---|---|
-| B0 | 工程骨架：上游站点工程裁剪入仓 + 基线构建绿 | — | ✅ | （见 git log） |
-| B1 | UI 骨架文案：index.html、Landing、导航/页脚、404 | ~8 文件 | ⬜ | |
-| B2 | docs/users/*.md 第 1 批（入门/核心：getting-started, aas-core, usage, walkthrough, visual-guide, faq） | 6 篇 | ⬜ | |
+| B0 | 工程骨架：上游站点工程裁剪入仓 + 基线构建绿 | — | ✅ | 063358a5 |
+| B1 | UI 骨架文案：index.html、App 导航/页脚、Landing、404、projectIdentity、catalogFaq、landing meta + 构建链修复（apps/ 布局、setup_web 链路、verifier 中文期望同步） | 8 文件 | ✅ | （本批） |
+| B2 | docs/users/*.md 第 1 批（getting-started ✅ usage ✅ walkthrough ✅ visual-guide ✅ faq 进行中 aas-core 拆 2 片待派） | 6 篇 | 🔄 进行中（4/6 落地） | （本批含 4 篇） |
 | B3 | docs/users/*.md 第 2 批（Skills 概念：skills-library-overview, ai-agent-skills, skills-vs-mcp-tools, discovery-manifest, bundles, plugins, workflows） | 7 篇 | ⬜ | |
 | B4 | docs/users/*.md 第 3 批（各宿主：codex/claude/cursor/gemini/kiro/local-config/plugin-migration/catalog-revisions） | 8 篇 | ⬜ | |
 | B5 | docs/users/*.md 第 4 批（安全/专题/SEO：security-*, agent-overload-recovery, windows-truncation-recovery, nextjs-app-router-code-review, best-*-skills-github, agentic-awesome-skills-vs-awesome-claude-skills, specialized-plugin-roadmap） | 9 篇 | ⬜ | |
@@ -66,15 +66,19 @@ agentic-awesome-skills-docs-cn/
 ## 锚点状态
 
 - docs/users/*.md 内 `#锚点` 链接随翻译重算；每篇产出锚点映射存 `.anchor-maps/<批次>/<file>.map.md`
-- react-markdown + remarkHeadings（github-slugger 口径）生成标题 id，构建后对 dist 抽查核对
+- slug 算法为站点自带（非 github-slugger）：`label.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s/g,'-')` + 重复 `-2` 后缀；emoji 标题剥 emoji、前导空格变前导连字符（如实行为）
+- 同页锚点：子代理就地重写 ✅
+- 跨页锚点：翻译期间保留英文并记入各 map 的「跨页待回修」；全部翻完后跑
+  `node .translation-state/remap-cross-anchors.cjs` 统一回修（脚本已备），构建的 verify-docs 会校验全部锚点
 
 ## 验证方式（本栈适配）
 
-- `npm run build`（= typecheck + vite build + prerender + verify:docs + verify-discovery）零错误
+- 构建链 = 上游原班：根 `npm ci --ignore-scripts` → `node tools/scripts/setup_web.js`（SKILL.md 入 public/skills/）→ `cd apps/web-app && npm ci --ignore-scripts && VITE_BASE_PATH=… SEO_SITE_URL=… npm run build`（= typecheck + vite + prerender 3924 页 + verify:docs + verify-discovery）
+- verify-docs 校验 docs 内链/锚点/预渲染 HTML 一致性；verify-discovery 校验目录/FAQ/落地页内容——期望串已随翻译同步为中文（tools/scripts/seo-content.js）
 - dist 抽查：中文出现在正文与 UI；skill 页正文保留英文属预期
-- 残留扫描：residue-check.cjs（对 md）；tsx/json 数据文件终检 grep 兜底
-- dist 字面 `**` 扫描（剥 script/style/code/pre）
+- dist 字面 `**` 扫描（剥 script/style/code/pre）在 B12 终检执行
+- 翻译期构建可红（跨页锚点待回修属预期），B12 全链绿才算数
 
 ## 下一步
 
-B0 骨架 commit + push 后进入 B1（UI 骨架文案）。
+B2 收尾（faq 子代理进行中、aas-core 拆 2 片派发）→ B3/B4/B5 其余 docs 批次（大文件 security-skills/bundles/aas-core 已拆片于 /tmp/aask-parts）→ 跨页锚点回修 + 全链构建绿。

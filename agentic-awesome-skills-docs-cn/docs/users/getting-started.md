@@ -1,34 +1,34 @@
-# Getting Started with AAS Core
+# AAS Core 入门
 
-**Start with one real task and reusable instructions your coding agent can follow.** Agentic Awesome Skills provides `SKILL.md` playbooks with examples and resources. AAS Core helps Codex or Claude find and read them, then record the skills it chooses for you to review.
+**从一个真实任务和编码智能体能执行的可复用指令入手**。Agentic Awesome Skills 提供带有示例和资源的 `SKILL.md` playbook。AAS Core 会帮助 Codex 或 Claude 找到并阅读它们，然后记录它替你选择的技能，供你审阅。
 
-For example, ask your agent to investigate a failing test, explain the cause, propose a fix and rerun the relevant checks. Follow [Codex setup](codex-cli-skills.md) or [Claude Code setup](claude-code-skills.md) to connect Core first. If you use Cursor, start with its [direct installation guide](cursor-skills.md).
+例如，你可以让智能体调查一个失败的测试、解释原因、提出修复方案并重跑相关检查。先按照 [Codex 安装配置](codex-cli-skills.md) 或 [Claude Code 安装配置](claude-code-skills.md) 的步骤连接 Core。如果你使用 Cursor，则从它的[直接安装指南](cursor-skills.md)开始。
 
-> **Product boundary:** Codex or Claude owns skill selection. AAS Core provides complete local catalog access, reproducible composition, validation, and plan preview; apply and recovery remain experimental.
+> **产品边界**：技能选择由 Codex 或 Claude 主导。AAS Core 提供完整的本地目录访问、可复现的组合、校验与计划预览；应用与恢复仍属实验性功能。
 
 > [!IMPORTANT]
-> **AAS distribution.** AAS Core and its catalog are distributed through GitHub Releases. npm publication of `aas_core` is permanently disabled.
+> **AAS 分发方式**：AAS Core 及其目录通过 GitHub Releases 分发。`aas_core` 的 npm 发布已永久停用。
 
-## Your first result
+## 你的第一个结果
 
-If you are evaluating skills with colleagues, [run a small team pilot](https://aaskills.tech/teams/) with one shared workflow and agree on what a successful result looks like.
+如果你正与同事一起评估技能，可以用一个共享的工作流[运行小型团队试点](https://aaskills.tech/teams/)，并就"什么样的结果算成功"达成一致。
 
-[Prepare the GitHub release checkout](#prepare-the-github-release-checkout), choose [Codex](codex-cli-skills.md) or [Claude Code](claude-code-skills.md), then follow the six numbered steps in that guide. Already connected? Start at step 3 to verify the connection before selecting skills.
+[准备 GitHub 发布版本检出](#准备-github-发布版本检出)，选择 [Codex](codex-cli-skills.md) 或 [Claude Code](claude-code-skills.md)，然后按照该指南中的六个编号步骤操作。已经连接好了？从第 3 步开始，先验证连接再选择技能。
 
-| Stage | Ready to continue when |
+| 阶段 | 何时可以继续 |
 | --- | --- |
-| Connect (steps 1–3) | A real client search and read return the skill and catalog version. |
-| Select (step 4) | You have inspected the exact IDs, requirements and selection rationale. |
-| Preview (step 5) | Manifest validation succeeds and you have reviewed the plan. |
-| Use (step 6) | You approve the separate installer preview, then check the result of your original task. |
+| 连接（第 1–3 步） | 真实客户端的搜索与读取返回该技能和目录版本。 |
+| 选择（第 4 步） | 你已经核对过确切的 ID、要求和选择理由。 |
+| 预览（第 5 步） | 清单校验通过，并且你已经审阅过计划。 |
+| 使用（第 6 步） | 你确认了独立的安装器预览，然后检查原始任务的结果。 |
 
-Keep the runtime integrity returned during configuration. Stop at any failed check and resolve its reported error before continuing; a copied configuration is not proof of a working connection.
+请保留安装配置过程中返回的运行时完整性信息。任何一项检查失败都要停下，先解决其报告的错误再继续；复制来的配置并不能证明连接可用。
 
-## Prepare the GitHub release checkout
+## 准备 GitHub 发布版本检出
 
-Use Git 2.25+ and Node.js 22+. Run this once in the terminal you will use for setup. If you already have a checkout containing local runtime setup, set `AAS_SOURCE` to its absolute path and run the dependency command there.
+需要 Git 2.25+ 和 Node.js 22+。在你将用于安装配置的终端里运行一次以下命令。如果你已有一个包含本地运行时设置的检出，请把 `AAS_SOURCE` 设为它的绝对路径，并在该目录下运行依赖安装命令。
 
-The published `v22.0.0` tag predates checkout-based runtime setup. The checkout of `main` below provides that setup with the bundled release catalog. Record the checkout commit before configuring your client. Once a GitHub release includes this setup, you can clone its tag and use its matching version in the MCP commands.
+已发布的 `v22.0.0` 标签早于基于检出的运行时设置。下面对 `main` 的检出带有该设置，并捆绑了发布版本目录。配置客户端之前，先记录检出对应的 commit。等某个 GitHub 发布版本包含此设置后，你可以改为克隆它的标签，并在 MCP（Model Context Protocol，MCP）命令中使用其对应版本。
 
 ```bash
 AAS_SOURCE="$HOME/.local/share/aas-source"
@@ -37,113 +37,113 @@ git -C "$AAS_SOURCE" rev-parse HEAD
 npm --prefix "$AAS_SOURCE" ci --omit=dev --ignore-scripts
 ```
 
-`npm ci --omit=dev --ignore-scripts` installs the locked third-party runtime dependencies for this checkout. Once those dependencies are installed, AAS configures and verifies its managed runtime locally from the checkout. Keep `AAS_SOURCE` set in your terminal for the remaining commands.
+`npm ci --omit=dev --ignore-scripts` 会为该检出安装锁定的第三方运行时依赖。这些依赖装好后，AAS 会在本地基于检出配置并校验其托管运行时。后续命令请保持 `AAS_SOURCE` 在终端中处于已设置状态。
 
-## Start with AAS Core
+## 从 AAS Core 开始
 
-For a complete setup through your first skill selection and installation preview, follow [Codex setup](codex-cli-skills.md) or [Claude Code setup](claude-code-skills.md).
+要完成从首次技能选择到安装预览的完整安装配置，请按照 [Codex 安装配置](codex-cli-skills.md) 或 [Claude Code 安装配置](claude-code-skills.md) 操作。
 
-In release 22.8.0, `node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview --manifest <file> --destination <skill-directory>` prepares a direct-installer dry run from the agent-selected IDs. It does not execute installation or choose skills; destination names must satisfy the installer's filename restrictions. See [the manifest handoff](aas-core.md#use-the-reviewed-selection).
+在 22.8.0 发布版本中，`node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview --manifest <file> --destination <skill-directory>` 会基于智能体选定的 ID 准备一次直接安装器的试运行（dry run）。它不会执行安装，也不会挑选技能；目标名称必须满足安装器的文件名限制。参见[清单交接](aas-core.md#use-the-reviewed-selection)。
 
-For a local AAS Core setup, Codex or Claude inspects your project, searches and reads the complete catalog through the local read-only AAS MCP, chooses the exact skill IDs, and uses `compose_stack` to propose an `aas-stack.json`. You review those IDs before using the `aas` CLI to validate the manifest and preview a plan.
+在本地 AAS Core 安装配置中，Codex 或 Claude 会检查你的项目，通过本地只读的 AAS MCP 搜索并读取完整目录，选定确切的技能 ID，然后用 `compose_stack` 提议生成一份 `aas-stack.json`。在你使用 `aas` CLI 校验清单并预览计划之前，先审阅这些 ID。
 
 ```text
 project -> agent -> full local catalog -> agent selection -> compose_stack -> aas-stack.json
         -> human review -> validate -> plan preview
 ```
 
-Start with the canonical [AAS Core guide](aas-core.md) to configure the MCP and run that flow. Then follow [From selection to use](../../README.md#from-selection-to-use) to preview direct installation of those exact IDs. A Core plan is a review artifact; the direct installer provides its own preview before it copies files. The direct installer, plugins, bundles, and manual skill invocation described below remain useful alternatives, especially for hosts without a native AAS MCP adapter.
+先从权威的 [AAS Core 指南](aas-core.md)开始，配置 MCP 并跑通该流程。然后按照[从选择到使用](../../README.md#from-selection-to-use)预览对这些确切 ID 的直接安装。Core 计划是一份供审阅的产物；直接安装器在复制文件之前会提供自己的预览。下文介绍的直接安装器、插件、技能包和手动调用技能仍是实用的备选方式，尤其适合没有原生 AAS MCP 适配器的宿主智能体。
 
-> **Need more examples after setup?** Continue with the [Complete Usage Guide](usage.md).
-
----
-
-## What Are "Skills"?
-
-AI Agents (like **Claude Code**, **Gemini**, **Cursor**) are smart, but they lack specific knowledge about your tools.
-**Skills** are reusable Markdown procedures with task-specific instructions, examples and limitations. The agent still needs to check that the procedure fits your project and verify its output.
-
-A useful first result is one reviewed selection applied to a real task, with an observable check or artifact you can reuse.
+> **安装配置后想要更多示例**？请继续阅读[完整使用指南](usage.md)。
 
 ---
 
-## Alternative Path: Direct Skill Distribution and Starter Packs
+## 什么是"技能"？
 
-Don't panic about the size of the repository. You don't need everything at once.
-We have curated **Starter Packs** to get you running immediately.
+AI 智能体（如 **Claude Code**、**Gemini**、**Cursor**）很聪明，但缺乏关于你所用工具的具体知识。
+**技能**是可复用的 Markdown 流程，包含针对具体任务的指令、示例和限制。智能体仍需检查该流程是否适合你的项目，并验证其输出。
 
-Starter Packs group skills by role to help you choose a focused set to install.
+一个有用的首个结果是：把一次已审阅的选择应用到一个真实任务上，并留下可观察、可复用的检查或产物。
 
-If you prefer a packaged install for **Claude Code**, **Codex**, or another Agent Plugins-compatible client, use the plugin distributions described in [plugins.md](plugins.md).
+---
 
-### Install and update without npm
+## 替代路径：直接分发技能与入门包
 
-#### Install one skill from GitHub
+不必为仓库的规模感到慌张，你不需要一次性用上所有东西。
+我们精选了**入门包**（Starter Packs），让你立刻跑起来。
 
-Install [GitHub CLI](https://cli.github.com/) and sign in with `gh auth login`. Use a version with `gh skill install` available. These commands preview and install the `brainstorming` skill for Codex:
+入门包按角色对技能分组，帮助你挑选一组聚焦的技能来安装。
+
+如果你更希望为 **Claude Code**、**Codex** 或其他兼容 Agent Plugins 的客户端做打包安装，请使用 [plugins.md](plugins.md) 中介绍的插件分发方式。
+
+### 不通过 npm 安装与更新
+
+#### 从 GitHub 安装单个技能
+
+安装 [GitHub CLI](https://cli.github.com/) 并用 `gh auth login` 登录。所使用的版本需提供 `gh skill install`。以下命令为 Codex 预览并安装 `brainstorming` 技能：
 
 ```sh
 gh skill preview sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md@v22.8.0
 gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent codex --scope user --pin v22.8.0
 ```
 
-Use the exact path to the skill's `SKILL.md` on GitHub. Review its instructions and supporting files before activating it. Change `--agent` to your host, such as `claude-code`, `cursor`, or `gemini-cli`. Run `gh skill install --help` for the complete list. Use `--scope project` from your project for a project-level install, or `--dir <directory>` for a custom path. With Antigravity, start with a small selection to avoid context overload.
+使用该技能在 GitHub 上的 `SKILL.md` 精确路径。激活之前，先审阅其指令和配套文件。把 `--agent` 改成你的宿主，例如 `claude-code`、`cursor` 或 `gemini-cli`。运行 `gh skill install --help` 查看完整列表。在你的项目目录中使用 `--scope project` 做项目级安装，或用 `--dir <directory>` 指定自定义路径。在 Antigravity 上，建议从小范围选择开始，以免上下文过载。
 
-#### If GitHub CLI cannot find a skill
+#### 如果 GitHub CLI 找不到技能
 
-A skill can exist at the selected tag even when an exact path reports a missing directory. The [repository contents API](https://docs.github.com/en/rest/repos/contents#get-repository-content) lists at most 1,000 entries per directory. Searching by name can also fail with “repository tree … is too large for full discovery”.
+即使精确路径报告目录缺失，该技能也可能存在于所选标签中。[仓库内容 API](https://docs.github.com/en/rest/repos/contents#get-repository-content) 每个目录最多列出 1,000 个条目。按名称搜索也可能失败，并报错"repository tree … is too large for full discovery"。
 
-Open the exact selected tag under [GitHub Releases](https://github.com/sickn33/agentic-awesome-skills/releases), download **Source code (zip)**, and open its extracted root. Review the entire `skills/little-canary` folder, including `SKILL.md` and the license. With a GitHub CLI that supports `--from-local`, stage a copy in a new directory outside your agent’s skill folders:
+在 [GitHub Releases](https://github.com/sickn33/agentic-awesome-skills/releases) 中打开确切的所选标签，下载 **Source code (zip)**，并打开解压后的根目录。审阅整个 `skills/little-canary` 文件夹，包括 `SKILL.md` 和许可证。如果 GitHub CLI 支持 `--from-local`，先把副本暂存到智能体技能文件夹之外的新目录：
 
 ```sh
 gh skill install ./skills/little-canary little-canary --from-local --dir ../aas-review
 ```
 
-For another skill, substitute its folder path and the `name` in its frontmatter. Inspect the staged files before copying the reviewed skill folder to your agent. GitHub CLI records the local source path in the installed frontmatter. This copy has no remote release pin. Repeat the local steps with a fresh release and staging directory to update it.
+对于其他技能，替换为其文件夹路径及其 frontmatter 中的 `name`。把已审阅的技能文件夹复制给你的智能体之前，先检查暂存的文件。GitHub CLI 会把本地源路径记录进安装后的 frontmatter。这份副本没有固定的远程发布版本。要更新它，请用新的发布版本和新的暂存目录重复上述本地步骤。
 
-#### Update a skill or switch from npm
+#### 更新技能或从 npm 迁移
 
-Find the new tag in [GitHub Releases](https://github.com/sickn33/agentic-awesome-skills/releases/latest). Preview at the new tag, then repeat the install with that tag and the same destination. GitHub CLI skips pinned skills during `gh skill update`, so use the install command to change the pin.
+在 [GitHub Releases](https://github.com/sickn33/agentic-awesome-skills/releases/latest) 中找到新标签。先在新标签上预览，再用该标签和相同目标位置重复安装。`gh skill update` 会跳过已固定的技能，因此请用安装命令来更改固定版本。
 
-For a skill previously installed with npm, point `--dir` at the existing skill root. Back up any local changes outside the agent's skill directory before approving an overwrite. If the terminal cannot prompt, add `--force` only after you have reviewed the replacement and confirmed the destination. A separate skill directory can be used to stage a copy before replacing the installed one.
+对于之前用 npm 安装的技能，把 `--dir` 指向现有的技能根目录。确认覆盖之前，先备份智能体技能目录之外的所有本地改动。如果终端无法交互式询问，只有在审阅过替换内容并确认目标位置之后，才添加 `--force`。可以先在独立的技能目录中暂存一份副本，再替换已安装的那份。
 
-#### Download the repository or update a Git clone
+#### 下载仓库或更新 Git 克隆
 
-For a specific release, open [GitHub Releases](https://github.com/sickn33/agentic-awesome-skills/releases/latest) and download **Source code (zip)**. Extract it outside the agent's skill directory. Copy only the reviewed skill folders from `skills/` into your agent's skill directory, keeping each folder and its support files together. To update, download the new release and replace the selected folders after backing up local changes. If you already cloned a release tag, use a separate checkout for the new tag or download its ZIP.
+要获取特定发布版本，打开 [GitHub Releases](https://github.com/sickn33/agentic-awesome-skills/releases/latest) 并下载 **Source code (zip)**。解压到智能体技能目录之外。只把已审阅的技能文件夹从 `skills/` 复制到智能体的技能目录中，每个文件夹及其配套文件要放在一起。要更新，先备份本地改动，再下载新的发布版本并替换所选文件夹。如果你已经克隆过某个发布版本标签，请为新的标签单独建一个检出，或直接下载它的 ZIP。
 
-For a checkout that follows the latest accepted source changes on `main`, use Git:
+如果检出要跟随 `main` 上最新已合入的源码变更，使用 Git：
 
 ```sh
 git clone --depth 1 --branch main https://github.com/sickn33/agentic-awesome-skills.git ./agentic-awesome-skills
 ```
 
-Update that checkout from its parent directory:
+从其上级目录更新该检出：
 
 ```sh
 git -C ./agentic-awesome-skills pull --ff-only
 ```
 
-Review the changes before copying updated skill folders into your agent's directory. Updating the checkout updates the repository files. Skills copied elsewhere are updated when you replace those copies.
+把更新后的技能文件夹复制进智能体目录之前，先审阅改动。更新检出更新的是仓库文件；复制到别处的技能，只有在你替换那些副本时才会更新。
 
-#### Use the installer from a GitHub checkout
+#### 使用 GitHub 检出中的安装器
 
-For filtered, multi-skill installs, [prepare the GitHub release checkout](#prepare-the-github-release-checkout) and run the installer:
+要做按条件筛选的多技能安装，先[准备 GitHub 发布版本检出](#准备-github-发布版本检出)，然后运行安装器：
 
 ```bash
 node "$AAS_SOURCE/tools/bin/install.js" --tag v22.8.0 --codex --skills brainstorming --dry-run
 ```
 
-Keep `AAS_SOURCE` set in the terminal when using other installer examples. Compare the tag and commit with the corresponding GitHub Release. The installer fetches the Git tag directly, so review the selected files and destination before repeating the command without `--dry-run`.
+使用其他安装器示例时，请保持 `AAS_SOURCE` 在终端中处于已设置状态。将标签和 commit 与对应的 GitHub Release 核对。安装器会直接拉取 Git 标签，因此在去掉 `--dry-run` 重复执行命令之前，请先审阅所选文件和目标位置。
 
-#### Recover files after a directory update
+#### 目录更新后恢复文件
 
-The checkout installer replaces selected directories and removes deselected managed entries. Keep personal skills in separate directories. Local edits inside a replaced directory are **archived, not merged**. Allow space for staging and previous versions. Stop editors and avoid overlapping installations until the update finishes.
+检出安装器会替换所选目录，并移除未选中的托管条目。请把个人技能放在单独的目录中。被替换目录内的本地改动会**被归档，而不是被合并**。为暂存和旧版本预留空间。在更新完成之前，先关闭编辑器并避免并发的重叠安装。
 
-The installer refuses to move a Git checkout by default. For an old AAS clone, first confirm the destination with `--dry-run`. Only for a clone you intend to move, repeat the install with an explicit `--path` and `--migrate-clone`. Linked worktrees must stay in place. Choose a separate skills directory for them.
+安装器默认拒绝移动 Git 检出。对于旧的 AAS 克隆，先用 `--dry-run` 确认目标位置。只有当你确实打算移动某个克隆时，才用显式的 `--path` 和 `--migrate-clone` 重复安装。链接的 worktree 必须留在原处，请为它们选择单独的技能目录。
 
-For a target named `skills`, look beside it for the printed `skills.aas-history-*/recovery` directory. Compare `originals/<relative path>` with your new files and restore personal changes selectively. A migrated Git checkout is under `previous-clone`. A failed update can also leave newer saves under `interrupted` or `partial-clone`. Keep archives private. They are never automatically expired. Remove them only after checking your changes and closing any editors with old files open.
+对于名为 `skills` 的目标，在它旁边找到输出中打印的 `skills.aas-history-*/recovery` 目录。将 `originals/<relative path>` 与你的新文件比对，有选择地恢复个人改动。被迁移的 Git 检出位于 `previous-clone` 之下。更新失败还可能在 `interrupted` 或 `partial-clone` 下留下较新的存档。归档请保持私密，它们永远不会被自动过期清理。只有在核对自己的改动并关闭所有还开着旧文件的编辑器之后，才删除它们。
 
-From the checkout, use the offline helper to list archives and export one section to a **new private sibling directory**. Substitute the exact archive name and section from the list. The export contains regular files for comparison, with executable permissions removed. Never run recovered files without inspecting them. Links and special files stop the export. The helper leaves both the target and the archive untouched.
+在检出中使用离线辅助工具列出归档，并把其中一个分区导出到**新的私密同级目录**。归档名称和分区名称以列表输出的为准。导出内容是用于比对的普通文件，可执行权限已被移除。未经检查，绝不要运行恢复出来的文件。链接和特殊文件会中止导出。该辅助工具不会改动目标和归档本身。
 
 ```sh
 node tools/bin/recover.js doctor "/path/to/skills"
@@ -151,149 +151,149 @@ node tools/bin/recover.js list "/path/to/skills"
 node tools/bin/recover.js export "/path/to/skills" skills.aas-history-ABC123 originals
 ```
 
-Run `doctor` against the installation directory, not the repository that supplied the skills. It reads the manifest and checks managed directories and nonempty guide files. A nonzero exit means the scan failed or found an issue such as a lock, an incomplete archive or a missing guide. It does not check file contents, identify local edits or repair anything. An incomplete history directory without a recovery folder is listed separately and does not prevent exporting other backups. Compare exported files and back up your own changes before using the installer's `--dry-run` with the original selection.
+对安装目录运行 `doctor`，而不是对提供技能的仓库运行。它会读取清单，并检查托管目录和内容非空的指南文件。非零退出码表示扫描失败或发现问题，例如存在锁、归档不完整或缺少指南。它不会检查文件内容、识别本地改动，也不会做任何修复。缺少 recovery 文件夹的不完整 history 目录会单独列出，且不影响导出其他备份。在用原始选择配合安装器的 `--dry-run` 之前，先比对导出的文件并备份你自己的改动。
 
-If `skills.aas-update-lock` remains, first confirm no installer is running. Copy the target and lock directory to a private location. Inspect the same recovery paths inside the lock. When present, `plan.json` lists replacements and the previous manifest encoded in base64. Reconcile both versions in a fresh directory before moving the abandoned lock aside. Never blindly replace a newer save. The lock coordinates this installer on one local target. It cannot guarantee atomic visibility across directories or recovery from disk failure.
+如果 `skills.aas-update-lock` 仍然存在，先确认没有安装器在运行。把目标目录和锁目录复制到一个私密位置，检查锁内部同样的 recovery 路径。如果存在，`plan.json` 会列出替换项以及以 base64 编码的上一份清单。在把被遗弃的锁移开之前，先在一个全新目录中核对两个版本。绝不要盲目地用旧内容覆盖较新的存档。该锁只用于在本地的单个目标上协调此安装器，无法保证跨目录的原子可见性，也无法用于磁盘故障后的恢复。
 
-### 2. Pick Your Persona
+### 2. 选择你的角色定位
 
-Find the bundle that matches your role (see [bundles.md](bundles.md)):
+找到与你的角色匹配的技能包（参见 [bundles.md](bundles.md)）：
 
-| Role | Bundle | Example tasks |
+| 角色 | 技能包 | 示例任务 |
 | --- | --- | --- |
-| Web developer | `AAS Web App Builder` | Design a frontend, improve accessibility and review React patterns |
-| Application developer | `AAS Secure App Builder` | Review API security and authentication |
-| Product manager | `AAS AI Product & Evaluation Ops` | Plan experiments and measure product outcomes |
-| General development | `Essentials` | Plan work, debug issues and run checks |
+| Web 开发者 | `AAS Web App Builder` | 设计前端、改进无障碍性并评审 React 模式 |
+| 应用开发者 | `AAS Secure App Builder` | 评审 API 安全与身份验证 |
+| 产品经理 | `AAS AI Product & Evaluation Ops` | 规划实验并衡量产品成果 |
+| 通用开发 | `Essentials` | 规划工作、调试问题并运行检查 |
 
 ---
 
-## Bundles vs Workflows
+## 技能包 vs 工作流
 
-Bundles and workflows solve different problems:
+技能包和工作流解决的是不同的问题：
 
-- **Bundles** = curated sets by role (what to pick).
-- **Workflows** = step-by-step playbooks (how to execute).
+- **技能包** = 按角色精选的组合（选什么）。
+- **工作流** = 分步执行的 playbook（怎么执行）。
 
-Start with bundles in [bundles.md](bundles.md), then run a workflow from [workflows.md](workflows.md) when you need guided execution.
+先从 [bundles.md](bundles.md) 中的技能包入手，需要引导式执行时再运行 [workflows.md](workflows.md) 中的工作流。
 
-Example:
+示例：
 
-> "Use **@antigravity-workflows** and run `ship-saas-mvp` for my project idea."
-
----
-
-## How to Use a Skill
-
-Once installed, just talk to your AI naturally.
-
-### Example 1: Planning a Feature (**Essentials**)
-
-> "Use **@concise-planning** to plan a new login flow."
-
-**What happens:** The agent turns the request into a short, actionable plan.
-
-### Example 2: Checking Your Code (**Essentials**)
-
-> "Run **@lint-and-validate** on this file and fix errors."
-
-**What happens:** The AI follows strict linting rules defined in the skill to clean your code.
-
-### Example 3: Security Audit (**AAS Secure App Builder**)
-
-> "Use **@api-security-best-practices** to review my API endpoints."
-
-**What happens:** The AI audits your code against OWASP standards.
+> "用 **@antigravity-workflows** 为我的项目想法运行 `ship-saas-mvp`。"
 
 ---
 
-## 🔌 Supported Tools
+## 如何使用技能
 
-| Tool            | Status          | Path                                                                  |
+安装之后，像平常一样跟你的 AI 对话即可。
+
+### 示例 1：规划一个功能（**Essentials**）
+
+> "用 **@concise-planning** 规划一个新的登录流程。"
+
+**会发生什么**：智能体会把请求转化为一份简短、可执行的计划。
+
+### 示例 2：检查你的代码（**Essentials**）
+
+> "对这个文件运行 **@lint-and-validate** 并修复错误。"
+
+**会发生什么**：AI 会遵循技能中定义的严格 lint 规则来清理你的代码。
+
+### 示例 3：安全审计（**AAS Secure App Builder**）
+
+> "用 **@api-security-best-practices** 审查我的 API 端点。"
+
+**会发生什么**：AI 会依据 OWASP 标准审计你的代码。
+
+---
+
+## 🔌 支持的工具
+
+| 工具            | 状态          | 路径                                                                  |
 | :-------------- | :-------------- | :-------------------------------------------------------------------- |
-| **Claude Code** | ✅ Full Support | `.claude/skills/` or install via `/plugin marketplace add sickn33/agentic-awesome-skills` |
-| **Gemini CLI**  | ✅ Full Support | `.gemini/skills/`                                                     |
-| **Codex** | ✅ Full Support | `gh skill install ... --agent codex` or see the [plugin options](plugins.md#codex-plugin-surface) |
-| **Kiro CLI**    | ✅ Full Support | Global: `~/.kiro/skills/` · Workspace: `.kiro/skills/`                |
-| **Kiro IDE**    | ✅ Full Support | Global: `~/.kiro/skills/` · Workspace: `.kiro/skills/`                |
-| **Antigravity** | ✅ Native       | Global: `~/.agents/skills/` · Workspace: `.agent/skills/` |
-| **Antigravity CLI (`agy`)** | ✅ Full Support | Global slash-command directories: `~/.gemini/antigravity-cli/skills/<skill>/SKILL.md` |
-| **Cursor**      | ✅ Native       | `.cursor/skills/`                                                     |
-| **OpenCode**    | ✅ Full Support | `.agents/skills/` (prefer reduced installs with `--risk`, `--category`, or `--tags`) |
-| **AdaL CLI**    | ✅ Full Support | `.adal/skills/`                                                       |
-| **Copilot**     | ✅ Native (preview) | `gh skill install ... --agent github-copilot` at project or user scope |
+| **Claude Code** | ✅ 完整支持 | `.claude/skills/` 或通过 `/plugin marketplace add sickn33/agentic-awesome-skills` 安装 |
+| **Gemini CLI**  | ✅ 完整支持 | `.gemini/skills/`                                                     |
+| **Codex** | ✅ 完整支持 | `gh skill install ... --agent codex` 或查看[插件选项](plugins.md#codex-plugin-surface) |
+| **Kiro CLI**    | ✅ 完整支持 | 全局：`~/.kiro/skills/` · 工作区：`.kiro/skills/`                |
+| **Kiro IDE**    | ✅ 完整支持 | 全局：`~/.kiro/skills/` · 工作区：`.kiro/skills/`                |
+| **Antigravity** | ✅ 原生支持 | 全局：`~/.agents/skills/` · 工作区：`.agent/skills/` |
+| **Antigravity CLI (`agy`)** | ✅ 完整支持 | 全局 slash 命令目录：`~/.gemini/antigravity-cli/skills/<skill>/SKILL.md` |
+| **Cursor**      | ✅ 原生支持 | `.cursor/skills/`                                                     |
+| **OpenCode**    | ✅ 完整支持 | `.agents/skills/`（建议用 `--risk`、`--category` 或 `--tags` 做精简安装） |
+| **AdaL CLI**    | ✅ 完整支持 | `.adal/skills/`                                                       |
+| **Copilot**     | ✅ 原生支持（预览版） | 在项目或用户范围运行 `gh skill install ... --agent github-copilot` |
 
 ---
 
-## Trust & Safety
+## 信任与安全
 
-We classify skills so you know what you're running:
+我们对技能进行了分级，让你清楚自己运行的是什么：
 
-- ⚪ **unknown**: legacy/unclassified content that still needs maintainer triage.
-- 🟢 **none**: pure text/reasoning guidance.
-- 🔵 **safe**: read-only or low-risk operational guidance.
-- 🟠 **critical**: state-changing or deployment-impacting guidance.
-- 🔴 **offensive**: pentest/red-team guidance with an explicit Authorized Use Only warning.
+- ⚪ **unknown**：旧版/未分级内容，仍需维护者甄别处理。
+- 🟢 **none**：纯文本/推理类指导。
+- 🔵 **safe**：只读或低风险的操作指导。
+- 🟠 **critical**：会改变状态或影响部署的指导。
+- 🔴 **offensive**：渗透测试/红队指导，带有明确的"仅限授权使用"警告。
 
-Community PRs may still submit `risk: unknown`, but maintainers now audit and progressively reconcile those labels using the repo-wide audit/report tooling. High-risk guidance is extra-reviewed with repository-wide `security:docs` scanning before release.
+社区 PR 仍可能提交 `risk: unknown`，但维护者现在会借助覆盖全仓库的审计/报告工具来审核并逐步对齐这些标签。高风险指导在发布版本之前会经过额外评审，并辅以覆盖全仓库的 `security:docs` 扫描。
 
-_Check the [Skill Catalog](../../CATALOG.md) for the full list._
+_完整列表请查看[技能目录](../../CATALOG.md)。_
 
 ---
 
-## FAQ
+## 常见问题
 
-If you prefer a plugin install instead of copying skills into tool directories, start with [plugins.md](plugins.md).
+如果你更愿意用插件方式安装，而不是把技能复制进工具目录，请从 [plugins.md](plugins.md) 开始。
 
-For Claude Code, use:
+对于 Claude Code，使用：
 
 ```text
 /plugin marketplace add sickn33/agentic-awesome-skills
 /plugin install agentic-awesome-skills
 ```
 
-For Codex, [compare the hosted AAS Core plugin with the repository packs](plugins.md#codex-plugin-surface).
+对于 Codex，请[比较托管版 AAS Core 插件与仓库技能包](plugins.md#codex-plugin-surface)。
 
-For clients implementing Agent Plugins 1.0, use a specialized bundle whose generated status says `Agent Plugins 1.0 portable`. Its directory contains the standard root `plugin.json` and directly discoverable `skills/`; installation itself follows the client's instructions.
+对于实现了 Agent Plugins 1.0 的客户端，请使用生成状态标注为 `Agent Plugins 1.0 portable` 的专用技能包。其目录包含标准根文件 `plugin.json` 和可直接发现的 `skills/`；安装本身按该客户端的说明进行。
 
-**Q: Do I need to install every skill?**
-A: No. With AAS Core, ask the agent to inspect the project and choose exact IDs from the complete catalog. On the legacy direct-install path, you can install the broad library while the host reads only invoked or relevant skills. **Starter Packs** in [bundles.md](bundles.md) remain human-curated discovery aids.
+**问：我需要安装每一个技能吗？**
+答：不需要。使用 AAS Core 时，让智能体检查项目并从完整目录中选定确切的 ID。在传统的直接安装路径上，你可以安装整个库，而宿主只读取被调用或相关的技能。[bundles.md](bundles.md) 中的**入门包**仍然是由人工精选的发现辅助。
 
-**Q: Can I make my own skills?**
-A: Yes! Use the **@skill-creator** skill to build your own.
+**问：我可以创建自己的技能吗？**
+答：可以！使用 **@skill-creator** 技能来构建你自己的技能。
 
-**Q: What if Antigravity on Windows gets stuck in a truncation crash loop?**
-A: Follow the recovery steps in [windows-truncation-recovery.md](windows-truncation-recovery.md). It explains which Antigravity storage folders to back up and clear, and includes an optional batch helper adapted from [issue #274](https://github.com/sickn33/agentic-awesome-skills/issues/274).
+**问：Windows 上的 Antigravity 陷入截断崩溃循环怎么办？**
+答：按照 [windows-truncation-recovery.md](windows-truncation-recovery.md) 中的恢复步骤操作。它说明了需要备份和清理哪些 Antigravity 存储文件夹，并包含一个改编自 [issue #274](https://github.com/sickn33/agentic-awesome-skills/issues/274) 的可选批处理辅助脚本。
 
-**Q: What if Antigravity overloads on Linux or macOS when too many skills are active?**
-A: Use the activation flow in [agent-overload-recovery.md](agent-overload-recovery.md). It shows how to run `scripts/activate-skills.sh` from a cloned repo so you can keep the full library archived and activate only the bundles or skills you need in the live Antigravity directory.
+**问：激活的技能太多导致 Linux 或 macOS 上的 Antigravity 过载怎么办？**
+答：使用 [agent-overload-recovery.md](agent-overload-recovery.md) 中的激活流程。它展示了如何从克隆的仓库运行 `scripts/activate-skills.sh`，这样你可以把完整库归档保存，只在生效的 Antigravity 目录中激活所需的技能包或技能。
 
-**Q: What if `agy` does not show installed skills when I type `/`?**
-A: The Antigravity CLI reads skill directories from `~/.gemini/antigravity-cli/skills/<skill>/SKILL.md`. Install your selected skills with `--agent antigravity-cli` in the [GitHub CLI command](#install-one-skill-from-github). Restart `agy`, then open `/skills` or type a specific slash command such as `/brainstorming`.
+**问：输入 `/` 时 `agy` 不显示已安装的技能怎么办？**
+答：Antigravity CLI 从 `~/.gemini/antigravity-cli/skills/<skill>/SKILL.md` 读取技能目录。在 [GitHub CLI 命令](#从-github-安装单个技能)中用 `--agent antigravity-cli` 安装你选定的技能。重启 `agy`，然后打开 `/skills` 或输入具体的 slash 命令，例如 `/brainstorming`。
 
-**Q: What if OpenCode or another `.agents/skills` host becomes unstable with a full install?**
-A: Choose a small set from the catalog, then use the [GitHub CLI command](#install-one-skill-from-github) for each exact skill. Keep the same release tag for the entire set.
+**问：OpenCode 或其他 `.agents/skills` 宿主在全量安装后变得不稳定怎么办？**
+答：从目录中挑选一小部分技能，然后对每个确切的技能使用 [GitHub CLI 命令](#从-github-安装单个技能)。整套技能保持使用同一个发布版本标签。
 
-**Q: Is this free?**
-A: Yes. Original code and tooling are MIT-licensed, and original documentation/non-code written content is CC BY 4.0. See [../../LICENSE](../../LICENSE) and [../../LICENSE-CONTENT](../../LICENSE-CONTENT).
+**问：这是免费的吗？**
+答：是的。原创代码和工具采用 MIT 许可证，原创文档/非代码文字内容采用 CC BY 4.0。参见 [../../LICENSE](../../LICENSE) 和 [../../LICENSE-CONTENT](../../LICENSE-CONTENT)。
 
 ---
 
-## Next Steps
+## 后续步骤
 
-Need a tool-specific starting point first?
+需要先看某个工具的入门指引？
 
-- [Claude Code skills](claude-code-skills.md)
-- [Plugins for compatible agent clients](plugins.md)
-- [Cursor skills](cursor-skills.md)
-- [Codex CLI skills](codex-cli-skills.md)
-- [Gemini CLI skills](gemini-cli-skills.md)
+- [Claude Code 技能](claude-code-skills.md)
+- [面向兼容智能体客户端的插件](plugins.md)
+- [Cursor 技能](cursor-skills.md)
+- [Codex CLI 技能](codex-cli-skills.md)
+- [Gemini CLI 技能](gemini-cli-skills.md)
 
-1. [Configure and use AAS Core](aas-core.md)
-2. [Browse the Bundles](bundles.md)
-3. [See Real-World Examples](../contributors/examples.md)
-4. [Contribute a Skill](../../CONTRIBUTING.md)
+1. [配置并使用 AAS Core](aas-core.md)
+2. [浏览技能包](bundles.md)
+3. [查看真实案例](../contributors/examples.md)
+4. [贡献一个技能](../../CONTRIBUTING.md)
 
-## Moving from a retired plugin pack
+## 从已退役的插件包迁移
 
-Consult the [plugin migration guide](plugin-migration.md), install and verify the replacement through your host, then disable the old pack to avoid duplicate activation. The activation helper recognizes former bundle IDs; the marketplace does not redirect them automatically. Use the guide matching your published release.
+查阅[插件迁移指南](plugin-migration.md)，通过你的宿主安装并验证替代方案，然后停用旧的插件包以避免重复激活。激活辅助工具能识别旧的技能包 ID；市场不会自动重定向它们。请使用与你所用发布版本相匹配的指南。

@@ -55,7 +55,7 @@ function assertPluginsContent(html, { pluginCount, baseUrl } = {}) {
 function assertLandingContent(html, { baseUrl } = {}) {
   const content = assertPageContent(html, 'Homepage', {
     baseUrl,
-    requiredText: ['Agentic Awesome Skills', 'formerly Antigravity Awesome Skills', 'open-source library', 'SKILL.md', 'MIT', 'CC BY 4.0', 'imported skills retain their own licenses'],
+    requiredText: ['Agentic Awesome Skills', '前身为 Antigravity Awesome Skills', '开源的 SKILL.md 可复用指令库', 'SKILL.md', 'MIT', 'CC BY 4.0', '导入的技能保留其自身许可与署名要求'],
     linkPaths: ['/docs/getting-started/', '/trust/', '/docs/ai-agent-skills/', '/plugins/aas-core/'],
   });
   assert(content.links.some((link) => link.origin === 'https://github.com' && link.pathname === '/sickn33/agentic-awesome-skills'), 'Homepage initial content must link to the official repository');

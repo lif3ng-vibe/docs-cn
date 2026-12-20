@@ -1,0 +1,15 @@
+{
+  "name": "Agentic Awesome Skills",
+  "alternateName": "Antigravity Awesome Skills",
+  "description": "Agentic Awesome Skills（AAS，前身为 Antigravity Awesome Skills）是一个开源的 SKILL.md 可复用指令库，服务 Codex、Claude Code、Cursor 及其他编码智能体。",
+  "licenseSummary": "原创代码与工具采用 MIT 许可；原创文字内容采用 CC BY 4.0；导入的技能保留其自身许可与署名要求。",
+  "nextStep": "选一个技能或技能包，查看它的文件，再按你所用智能体的安装配置指南操作。",
+  "links": [
+    { "label": "官方 GitHub 仓库", "href": "https://github.com/sickn33/agentic-awesome-skills" },
+    { "label": "安装配置指南", "href": "/docs/getting-started/" },
+    { "label": "来源与许可", "href": "/trust/" },
+    { "label": "面向编码智能体的 AI 技能", "href": "/docs/ai-agent-skills/" },
+    { "label": "浏览技能目录", "href": "/core/" },
+    { "label": "浏览全部技能 A–Z", "href": "/directory/" }
+  ]
+}

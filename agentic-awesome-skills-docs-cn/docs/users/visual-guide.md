@@ -1,12 +1,12 @@
-# Visual Guide: AAS Core and Skill Distribution
+# 可视化指南：AAS Core 与技能分发
 
-This guide shows the primary AAS Core workflow and the supporting catalog and distribution surfaces.
+本指南展示 AAS Core 的主要工作流，以及配套的目录与分发界面。
 
 ---
 
-> Follow the [GitHub installation guide](getting-started.md#install-and-update-without-npm). For the installer commands below, first [prepare a source checkout](getting-started.md#use-the-installer-from-a-github-checkout).
+> 请先阅读 [GitHub 安装指南](getting-started.md#install-and-update-without-npm)。要使用下方的安装命令，请先[准备一份源码检出](getting-started.md#use-the-installer-from-a-github-checkout)。
 
-## The Big Picture
+## 整体流程
 
 ```
 PROJECT
@@ -33,7 +33,7 @@ Apply and recovery remain experimental.
 
 ---
 
-## Repository Structure (Visual)
+## 仓库结构（可视化）
 
 ```
 agentic-awesome-skills/
@@ -74,7 +74,7 @@ agentic-awesome-skills/
 
 ---
 
-## Alternative: Direct Skill Distribution
+## 替代方式：直接分发技能
 
 ```
 ┌──────────────┐
@@ -104,7 +104,7 @@ agentic-awesome-skills/
 
 ---
 
-## Skill Categories (Visual Map)
+## 技能分类（可视化地图）
 
 ```
                     ┌─────────────────────────┐
@@ -140,7 +140,7 @@ agentic-awesome-skills/
 
 ---
 
-## Skill File Anatomy (Visual)
+## 技能文件结构（可视化）
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -184,9 +184,9 @@ agentic-awesome-skills/
 
 ---
 
-## Installation (Visual Steps)
+## 安装（可视化步骤）
 
-### Step 1: Install the Repository
+### 步骤 1：安装仓库
 ```
 ┌─────────────────────────────────────────┐
 │ Terminal                                │
@@ -198,9 +198,9 @@ agentic-awesome-skills/
 └─────────────────────────────────────────┘
 ```
 
-If you want a workspace-style manual install instead, cloning into `.agent/skills/` is still a valid custom path for Antigravity.
+如果你想改用手动的 workspace 式安装，把仓库克隆到 `.agent/skills/` 对 Antigravity 来说仍是有效的自定义路径。
 
-### Step 2: Verify Installation
+### 步骤 2：验证安装
 ```
 ┌─────────────────────────────────────────┐
 │ File Explorer                           │
@@ -213,7 +213,7 @@ If you want a workspace-style manual install instead, cloning into `.agent/skill
 └─────────────────────────────────────────┘
 ```
 
-### Step 3: Use a Skill
+### 步骤 3：使用技能
 ```
 ┌─────────────────────────────────────────┐
 │ AI Assistant Chat                       │
@@ -234,9 +234,9 @@ If you want a workspace-style manual install instead, cloning into `.agent/skill
 
 ---
 
-## Example: Using a Skill (Step-by-Step)
+## 示例：使用技能（分步）
 
-### Scenario: You want to add Stripe payments to your app
+### 场景：想给应用接入 Stripe 支付
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -280,26 +280,26 @@ If you want a workspace-style manual install instead, cloning into `.agent/skill
 
 ---
 
-## Finding Skills (Visual Guide)
+## 查找技能（可视化指南）
 
-### Method 1: Browse by Category
+### 方法 1：按分类浏览
 ```
 README.md → Scroll to "Full Skill Registry" → Find category → Pick skill
 ```
 
-### Method 2: Search by Keyword
+### 方法 2：按关键词搜索
 ```
 Terminal → ls skills/ | grep "keyword" → See matching skills
 ```
 
-### Method 3: Use the Index
+### 方法 3：使用索引
 ```
 Open skills_index.json → Search for keyword → Find skill path
 ```
 
 ---
 
-## Creating Your First Skill (Visual Workflow)
+## 创建你的第一个技能（可视化工作流）
 
 ```
 ┌──────────────┐
@@ -334,7 +334,7 @@ Open skills_index.json → Search for keyword → Find skill path
 
 ---
 
-## Skill Complexity Levels
+## 技能复杂度分级
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -358,7 +358,7 @@ Open skills_index.json → Search for keyword → Find skill path
 
 ---
 
-## Contribution Impact (Visual)
+## 贡献的影响（可视化）
 
 ```
 Your Contribution
@@ -382,7 +382,7 @@ Your Contribution
 
 ---
 
-## Learning Path (Visual Roadmap)
+## 学习路径（可视化路线图）
 
 ```
 START HERE
@@ -434,7 +434,7 @@ START HERE
 
 ---
 
-## Quick Tips (Visual Cheatsheet)
+## 快速提示（可视化速查表）
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -472,7 +472,7 @@ START HERE
 
 ---
 
-## Success Stories (Visual Timeline)
+## 成功故事（可视化时间线）
 
 ```
 Day 1: Install skills
@@ -498,20 +498,20 @@ Month 1: Regular contributor
 
 ---
 
-## Next Steps
+## 下一步
 
-1. ✅ **Understand** the visual structure
-2. ✅ **Install** skills in your AI tool
-3. ✅ **Try** 2-3 skills from different categories
-4. ✅ **Read** CONTRIBUTING.md
-5. ✅ **Create** your first skill
-6. ✅ **Share** with the community
+1. ✅ **理解**可视化结构
+2. ✅ **安装**技能到你的 AI 工具
+3. ✅ **试用**来自不同分类的 2-3 个技能
+4. ✅ **阅读** CONTRIBUTING.md
+5. ✅ **创建**你的第一个技能
+6. ✅ **分享**给社区
 
 ---
 
-**Visual learner?** This guide should help! Still have questions? Check out:
-- [getting-started.md](getting-started.md) - Text-based intro
-- [skill-anatomy.md](../contributors/skill-anatomy.md) - Detailed breakdown
-- [CONTRIBUTING.md](../../CONTRIBUTING.md) - How to contribute
+**喜欢看图学习**？这份指南应该能帮到你！还有疑问？请看：
+- [getting-started.md](getting-started.md) - 纯文字版入门
+- [skill-anatomy.md](../contributors/skill-anatomy.md) - 详细拆解
+- [CONTRIBUTING.md](../../CONTRIBUTING.md) - 如何参与贡献
 
-**Ready to contribute?** You've got this! 💪
+**准备好贡献了吗**？你可以的！💪
