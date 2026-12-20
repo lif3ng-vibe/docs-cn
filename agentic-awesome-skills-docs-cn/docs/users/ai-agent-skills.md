@@ -1,31 +1,31 @@
-# AI skills for coding agents
+# 面向编码智能体的 AI 技能
 
-**AI skills are reusable instructions for tasks you give a coding agent.** A prompt describes the job at hand. A skill records the steps you want the agent to follow each time. The instructions live in a `SKILL.md` file, sometimes alongside scripts, examples and reference files.
+**AI 技能是可复用的指令，供你交给编码智能体的任务使用**。提示词只描述手头的工作；技能则记录你希望智能体每次都遵循的步骤。这些指令保存在一个 `SKILL.md` 文件中，有时还附带脚本、示例和参考文件。
 
-Suppose a CSV import splits `"Rome, Italy"` into two columns. The right skill depends on the stage of your work.
+假设某次 CSV 导入把 `"Rome, Italy"` 拆成了两列。该选用哪个技能，取决于你处在哪个工作阶段。
 
-| Task | Skill to inspect | What to check in the result |
+| 任务 | 要查看的技能 | 应在结果中检查什么 |
 | --- | --- | --- |
-| Find where the extra column appears | [Systematic debugging](https://aaskills.tech/skill/systematic-debugging/) | A failing input and evidence of the first incorrect parsing step |
-| Prevent the bug from returning | [Test-driven development](https://aaskills.tech/skill/test-driven-development/) | A regression test that fails before the fix and passes afterwards |
-| Plan support for another CSV dialect | [Concise planning](https://aaskills.tech/skill/concise-planning/) | A checklist covering the parser, existing files and compatibility tests |
+| 找出多余列出现的位置 | [系统化调试](https://aaskills.tech/skill/systematic-debugging/) | 一个会失败的输入，以及第一步解析出错的证据 |
+| 防止缺陷再次出现 | [测试驱动开发](https://aaskills.tech/skill/test-driven-development/) | 一个回归测试，在修复之前失败、修复之后通过 |
+| 规划对另一种 CSV 方言的支持 | [简明规划](https://aaskills.tech/skill/concise-planning/) | 一份覆盖解析器、现有文件与兼容性测试的清单 |
 
-[Browse the skill catalog](https://aaskills.tech/core/) or [choose your coding agent](#start-with-a-tool-specific-guide).
+[浏览技能目录](https://aaskills.tech/core/)，或[选择你的编码智能体](#从工具专属指南开始)。
 
-## A practical first example
+## 一个实用的入门示例
 
-For a failing test, inspect [`systematic-debugging`](../../skills/systematic-debugging/) and its bundled files, then use the [setup guide for your agent](#start-with-a-tool-specific-guide). Give the agent a concrete task:
+遇到失败的测试时，先查看 [`systematic-debugging`](../../skills/systematic-debugging/) 及其附带文件，再参考[面向你的智能体的安装配置指南](#从工具专属指南开始)。给智能体一个具体任务：
 
 ```text
 Investigate this failing test. Use the reviewed debugging skill to reproduce the
 failure, identify its cause, propose a minimal fix, and rerun the relevant tests.
 ```
 
-The observable result is a reproduced failure, an explained change and test output. Installing a skill alone does not establish that the task succeeded.
+可观察的结果包括：复现出的失败、得到解释的改动以及测试输出。仅仅安装技能，并不能证明任务已经成功。
 
-## Write a small SKILL.md file
+## 编写一个小型 SKILL.md 文件
 
-Create a folder named `check-csv-import` in your agent's skills directory and save this example as `SKILL.md` inside it. For a Codex project the path is `.agents/skills/check-csv-import/SKILL.md`.
+在智能体的技能目录中创建一个名为 `check-csv-import` 的文件夹，并把本示例保存为其中的 `SKILL.md`。对于 Codex 项目，路径是 `.agents/skills/check-csv-import/SKILL.md`。
 
 ```markdown
 ---
@@ -39,54 +39,54 @@ Report the expected and observed field counts for each row.
 If you cannot run the parser, label the observations as unverified.
 ```
 
-Ask your agent to use `check-csv-import` on the rows `1,Rome` and `2,"Rome, Italy"`. Each row should yield two fields. If the second produces three, ask for the failing test and the parser location before approving a fix.
+让智能体对行 `1,Rome` 和 `2,"Rome, Italy"` 应用 `check-csv-import`。每一行都应得到两个字段。如果第二行得到三个，先索要失败的测试和解析器的位置，再批准修复。
 
-## How AAS Core helps
+## AAS Core 如何提供帮助
 
-For Codex and Claude Code, **AAS Core** lets your agent search and read the local catalog, choose skills for your project, and record its selection for review. Follow [Codex setup](codex-cli-skills.md) or [Claude Code setup](claude-code-skills.md) to connect it. For Cursor, follow the [direct installation guide](cursor-skills.md).
+对于 Codex 和 Claude Code，**AAS Core** 让你的智能体搜索并阅读本地目录、为你的项目挑选技能，并记录其选择以供审阅。按照 [Codex 安装配置](codex-cli-skills.md)或 [Claude Code 安装配置](claude-code-skills.md)完成接入。对于 Cursor，请按照[直接安装指南](cursor-skills.md)操作。
 
-The agent uses `compose_stack` to record exact IDs in `aas-stack.json`; the CLI validates that selection and previews a plan before any separate installation. AAS does not scan your repository, choose skills, call a remote model, or write project files through MCP.
+智能体使用 `compose_stack` 把确切的 ID 记录到 `aas-stack.json`；CLI 会对该选择进行校验，并在进行任何独立安装之前预览计划。AAS 不会扫描你的仓库、不会挑选技能、不会调用远程模型，也不会通过 MCP（Model Context Protocol，MCP）写入项目文件。
 
-## What to look for in an AI agent skill system
+## 评价 AI 智能体技能系统时的关注点
 
-- **Explicit input boundary**: is project analysis performed by the coding agent and passed as a reviewable profile?
-- **Agent-owned selection**: can the coding agent search and read every skill before choosing exact IDs?
-- **Reproducibility**: can the chosen IDs be pinned to a catalog identity and replayed without a metadata eligibility gate?
-- **Durable desired state**: can the approved selection be recorded independently of the agent conversation?
-- **Preview before change**: can the system validate the manifest and produce an exact plan without changing the target?
-- **Source and compatibility evidence**: are provenance, risk, host support, and distribution boundaries explicit?
+- **明确的输入边界**：项目分析是否由编码智能体完成，并以可审阅的项目画像的形式传入？
+- **由智能体主导选择**：编码智能体能否在选定确切 ID 之前，搜索并阅读每一项技能？
+- **可复现性**：所选 ID 能否固定到某个目录标识，并在没有元数据资格门控的情况下重放？
+- **持久的目标状态**：获批的选择能否独立于智能体会话被记录下来？
+- **变更前预览**：系统能否在不改动目标的前提下校验清单并产出确切的计划？
+- **来源与兼容性证据**：出处、风险、宿主支持和分发边界是否明确？
 
-## When Agentic Awesome Skills is a good fit
+## 何时适合使用 Agentic Awesome Skills
 
-[Agentic Awesome Skills](https://aaskills.tech/) (AAS), formerly **Antigravity Awesome Skills**, is an open-source library of these instructions for Codex, Claude Code, Cursor and other coding agents. Its canonical source is [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills). Original code uses MIT. Original written content uses CC BY 4.0, with imported skills retaining their own notices. See [sources and licenses](https://aaskills.tech/trust/).
+[Agentic Awesome Skills](https://aaskills.tech/)（AAS），前身为 **Antigravity Awesome Skills**，是一个面向 Codex、Claude Code、Cursor 及其他编码智能体的开源指令库。其规范来源是 [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)。原始代码采用 MIT 许可；原始文字内容采用 CC BY 4.0 许可，导入的技能保留其各自的声明。参见[来源与许可](https://aaskills.tech/trust/)。
 
-- You use Codex or Claude and want the agent to choose a focused stack for a real project.
-- You want complete local search and inspection without repository scanning or remote-model calls by AAS.
-- You need a reviewable `aas-stack.json` and CLI validation and planning before target changes.
-- You also value a broad catalog and multiple distribution options around the Core workflow.
+- 你使用 Codex 或 Claude，希望智能体为真实项目选出一套聚焦的技能栈。
+- 你希望获得完整的本地搜索与检视能力，而 AAS 既不扫描仓库，也不调用远程模型。
+- 你需要在改动目标之前获得可审阅的 `aas-stack.json` 以及 CLI 校验与规划。
+- 你还看重围绕 Core 工作流的广泛目录和多种分发选项。
 
-## When a smaller curated repo may be better
+## 何时更小的精选仓库可能更合适
 
-- You only want a fixed, vendor-maintained shortlist and do not need project-aware composition.
-- You prefer selecting and invoking individual skills manually.
-- Your host does not yet have an AAS Core adapter and direct distribution is sufficient.
+- 你只想要一份固定的、由供应商维护的短名单，不需要感知项目的组装能力。
+- 你偏好手动挑选并调用单个技能。
+- 你的宿主尚无 AAS Core 适配器，直接分发已经足够。
 
-## Start with a tool-specific guide
+## 从工具专属指南开始
 
-- [Claude Code skills](claude-code-skills.md)
-- [Cursor skills](cursor-skills.md)
-- [Codex skills](codex-cli-skills.md)
-- [Gemini CLI skills](gemini-cli-skills.md)
-- [Codex plugins and Claude Code packs](plugins.md)
+- [Claude Code 技能](claude-code-skills.md)
+- [Cursor 技能](cursor-skills.md)
+- [Codex 技能](codex-cli-skills.md)
+- [Gemini CLI 技能](gemini-cli-skills.md)
+- [Codex 插件与 Claude Code 技能包](plugins.md)
 
-## Compare catalogs and distribution models
+## 对比目录与分发模式
 
 - [`agentic-awesome-skills-vs-awesome-claude-skills.md`](agentic-awesome-skills-vs-awesome-claude-skills.md)
 - [`best-claude-code-skills-github.md`](best-claude-code-skills-github.md)
 - [`best-cursor-skills-github.md`](best-cursor-skills-github.md)
 
-## Quick recommendation
+## 快速建议
 
-- Choose **AAS Core** if you want complete local catalog access, agent-owned selection, reproducible stack composition, and a preview plan.
-- Choose direct distribution if you already know the exact skills you want or your host does not support the Core path.
-- Choose a smaller curated repository if a fixed editorial shortlist matters more than complete catalog access and durable desired state.
+- 如果你想要完整的本地目录访问、由智能体主导的选择、可复现的技能栈组装以及预览计划，请选择 **AAS Core**。
+- 如果你已经确切知道自己要哪些技能，或者你的宿主不支持 Core 路径，请选择直接分发。
+- 如果固定的编辑精选名单比完整的目录访问和持久的目标状态更重要，请选择更小的精选仓库。

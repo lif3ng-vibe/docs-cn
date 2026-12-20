@@ -1,48 +1,48 @@
-# Stable Skills Manifest v1 for Custom Integrations
+# 面向自定义集成的稳定技能清单 v1
 
-This page documents the legacy-compatible `skills_index.json` contract used by custom host integrations and lazy loaders.
+本页介绍供自定义宿主集成与懒加载器使用的、兼容旧版的 `skills_index.json` 合约。
 
-For Codex and Claude Code, use [AAS Core](aas-core.md) instead of wiring a host directly to this repository manifest. Core exposes every skill in a verified local catalog through bounded, read-only MCP tools for search, inspection, and agent-owned composition. The raw manifest remains useful for integrations that do not have an AAS Core host adapter.
+对于 Codex 与 Claude Code，请使用 [AAS Core](aas-core.md)，而不要把宿主直接接到本仓库的清单上。AAS Core 会把已验证本地目录中的每个技能，通过受限的只读 MCP（Model Context Protocol，MCP）工具暴露出来，用于搜索、检查以及由智能体自主掌控的组合。对于没有 AAS Core 宿主适配器的集成，原始清单仍然有用。
 
-## Manifest contract (v1)
+## 清单合约（v1）
 
-- **Canonical file:** `skills_index.json` at repository root.
-- **Mirror file:** `data/skills_index.json` must be an exact compatibility mirror of `skills_index.json`.
-- **Format:** JSON array, one object per skill.
-- **Schema:** [`schemas/skills-index.v1.schema.json`](../../schemas/skills-index.v1.schema.json)
+- **规范文件：**仓库根目录下的 `skills_index.json`。
+- **镜像文件：**`data/skills_index.json` 必须是与 `skills_index.json` 完全一致的兼容镜像。
+- **格式：**JSON 数组，每个技能一个对象。
+- **Schema：**[`schemas/skills-index.v1.schema.json`](../../schemas/skills-index.v1.schema.json)
 
-## Required fields
+## 必填字段
 
-Each manifest entry includes:
+每个清单条目包含：
 
-- `id` – skill identifier (same as `@skill-id`).
-- `path` – relative skill folder, e.g. `skills/brainstorming`.
-- `category` – grouping used by UI/search surfaces.
-- `name` – display name.
-- `description` – short purpose/trigger summary.
-- `risk` – one of repo risk labels.
-- `source` – source of authority/trust metadata.
-- `date_added` – ISO date string or `null`.
+- `id` – 技能标识符（与 `@skill-id` 相同）。
+- `path` – 技能文件夹的相对路径，例如 `skills/brainstorming`。
+- `category` – UI/搜索界面使用的分组。
+- `name` – 显示名称。
+- `description` – 用途/触发条件的简短摘要。
+- `risk` – 仓库风险标签之一。
+- `source` – 权威性/信任元数据的来源。
+- `date_added` – ISO 日期字符串或 `null`。
 
-Additional fields are allowed, and `plugin` metadata is optional.
+允许添加额外字段，`plugin` 元数据为可选。
 
-## Recommended host behavior
+## 推荐的宿主行为
 
-Stable integrations must not load every skill instruction file up front.
+稳定的集成不应在启动时加载每个技能的指令文件。
 
-- Read the manifest (`skills_index.json`).
-- Resolve only the requested `@skill-id` values from the conversation.
-- For each resolved skill, read that one `SKILL.md` lazily.
-- Enforce a per-turn maximum so user prompts stay below context limits.
-- Validate each resolved path stays under your configured `SKILLS_ROOT`.
+- 读取清单（`skills_index.json`）。
+- 仅解析对话中所请求的 `@skill-id` 值。
+- 对每个已解析的技能，按需读取对应的那个 `SKILL.md`。
+- 强制每轮上限，确保用户提示保持在上下文限制之内。
+- 校验每个已解析的路径都位于所配置的 `SKILLS_ROOT` 之下。
 
-This is the main prevention for context truncation and trajectory conversion errors in custom multi-skill hosts. It is not the AAS Core catalog or stack lifecycle contract.
+这是防止自定义多技能宿主出现上下文截断与轨迹转换错误的主要手段。它并非 AAS Core 的目录或堆栈生命周期合约。
 
-## Why the `data/` mirror exists
+## 为什么存在 `data/` 镜像
 
-`data/skills_index.json` remains for downstream compatibility where clients still read from the `data/` subtree. The stable contract is that both files contain the same payload.
+保留 `data/skills_index.json` 是为了向下兼容仍在从 `data/` 子树读取的客户端。稳定合约是两个文件包含相同的数据内容。
 
-## Quick structure example
+## 快速结构示例
 
 ```json
 {
@@ -57,7 +57,7 @@ This is the main prevention for context truncation and trajectory conversion err
 }
 ```
 
-## Related docs
+## 相关文档
 
 - [`docs/users/aas-core.md`](aas-core.md)
 - [`docs/integrations/jetski-cortex.md`](../integrations/jetski-cortex.md)
