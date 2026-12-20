@@ -59,12 +59,15 @@ agentic-awesome-skills-docs-cn/
 | B4 | docs/users/*.md 第 3 批（各宿主：codex/claude/cursor/gemini/kiro/local-config/plugin-migration/catalog-revisions） | 8 篇 | ⬜ | |
 | B5 | docs/users/*.md 第 4 批（安全/专题/SEO：security-*, agent-overload-recovery, windows-truncation-recovery, nextjs-app-router-code-review, best-*-skills-github, agentic-awesome-skills-vs-awesome-claude-skills, specialized-plugin-roadmap） | 9 篇 | ⬜ | |
 | B6 | docs.json（标题/分组/摘要）+ agentSetups.json + workflows.ts + packJourneys.ts | 4 文件 | ⬜ | |
-| B7 | informationPages.json（teams/trust/plugins/privacy/terms/support） | 1 文件 | ⬜ | |
-| B8 | seoLandingPages.json（topics 落地页） | 1 文件 | ⬜ | |
+| B7 | informationPages.json 全部 10 页（teams/trust/aas-core 插件/privacy/terms/support/sponsors/contribute/changelog/aas-core）+ 校验器断言同步（插件页 title、'仅可发现'） | 1 文件 | ✅ | 本批 |
+| B8 | seoLandingPages.json 4 个专题落地页（prose/keywords 译，relatedTerms/slug/featuredSkillIds 数据保留） | 1 文件 | ✅ | 本批 |
+| B9b | 补充 UI：stageshow 演示（打字文案/工具标题/校验状态）、PluginWorkbench 状态串、Workbench.tsx（子代理，title 逐字对齐预渲染） | 4 文件 | ✅ | 本批 |
+| B2b | docs 累计 9/30：+ codex-cli-skills、claude-code-skills | 2 篇 | ✅ | 本批 |
 | B9 | Catalog/Directory/SkillDetail 等目录 UI 文案 | ~10 文件 | ⬜ | |
 | B10 | Core/Contribute/Sponsors/Changelog/Workbench 等页面文案 + SEO meta 串 | ~12 文件 | ⬜ | |
-| B11 | skills.json 目录元数据汉化（3873 条 name/description，分片子代理） | 1 文件 | ⬜ | |
-| B12 | 终检：构建绿 + 残留扫描 + `**` 闭合扫描 + README + 阶段 C 五处同步 | — | ⬜ | |
+| B3b | docs 进行中：cursor-skills、gemini-cli-skills（进行中）；其余 19 篇排队（security-skills 81K 拆 4 片） | 21 篇 | 🔄 | |
+| B11 | skills.json 目录元数据汉化（3873 条 name/description，分片子代理；按额度推进，可留待后续 /continue） | 1 文件 | ⬜ | |
+| B12 | 终检：跨页锚点回修收尾 + 构建全链绿 + 残留扫描 + `**` 闭合扫描 + README + 阶段 C 五处同步 | — | ⬜ | |
 
 ## 锚点状态
 

@@ -183,18 +183,18 @@ function PlanReviewView({ plan }: { plan: PlanReview }): React.ReactElement {
           ]} />
         </section>
         <section aria-labelledby="plan-target-title">
-          <h3 id="plan-target-title">Target</h3>
+          <h3 id="plan-target-title">目标</h3>
           <DefinitionList entries={[
-            ['Host', payload.target.host],
-            ['Scope', payload.target.scope],
-            ['Adapter', payload.target.adapterVersion],
-            ['Identity', <code title={payload.target.identityDigest}>{shortDigest(payload.target.identityDigest)}</code>],
+            ['主机', payload.target.host],
+            ['作用域', payload.target.scope],
+            ['适配器', payload.target.adapterVersion],
+            ['标识', <code title={payload.target.identityDigest}>{shortDigest(payload.target.identityDigest)}</code>],
           ]} />
         </section>
       </div>
 
       <section aria-labelledby="plan-profile-title">
-        <h3 id="plan-profile-title">Bound project profile</h3>
+        <h3 id="plan-profile-title">绑定的项目画像</h3>
         <ProfileReview profile={payload.profile} />
         <ul className="workbench-review__code-list">
           {payload.profile.goals.map((goal) => <li key={goal}><code>{goal}</code></li>)}
@@ -203,18 +203,18 @@ function PlanReviewView({ plan }: { plan: PlanReview }): React.ReactElement {
 
       <section aria-labelledby="plan-operations-title">
         <div className="workbench-review__section-heading">
-          <h3 id="plan-operations-title">Operations</h3>
+          <h3 id="plan-operations-title">操作</h3>
           <span>{payload.operations.length}</span>
         </div>
-        {payload.operations.length === 0 ? <p className="workbench-review__empty">No filesystem operations planned.</p> : (
+        {payload.operations.length === 0 ? <p className="workbench-review__empty">未计划任何文件系统操作。</p> : (
           <ol className="workbench-review__operation-list">
             {payload.operations.map((operation) => (
               <li key={`${operation.kind}:${operation.skillId}`}>
-                <header><strong>{operation.kind}</strong><code>{operation.skillId}</code>{operation.backupRequired ? <span>backup required</span> : null}</header>
+                <header><strong>{operation.kind}</strong><code>{operation.skillId}</code>{operation.backupRequired ? <span>需要备份</span> : null}</header>
                 <DefinitionList entries={[
-                  ['Source', operation.sourceTreeDigest ? <code title={operation.sourceTreeDigest}>{shortDigest(operation.sourceTreeDigest)}</code> : 'None'],
-                  ['Expected', operation.expectedTreeDigest ? <code title={operation.expectedTreeDigest}>{shortDigest(operation.expectedTreeDigest)}</code> : 'None'],
-                  ['Result', operation.resultTreeDigest ? <code title={operation.resultTreeDigest}>{shortDigest(operation.resultTreeDigest)}</code> : 'None'],
+                  ['源', operation.sourceTreeDigest ? <code title={operation.sourceTreeDigest}>{shortDigest(operation.sourceTreeDigest)}</code> : '无'],
+                  ['预期', operation.expectedTreeDigest ? <code title={operation.expectedTreeDigest}>{shortDigest(operation.expectedTreeDigest)}</code> : '无'],
+                  ['结果', operation.resultTreeDigest ? <code title={operation.resultTreeDigest}>{shortDigest(operation.resultTreeDigest)}</code> : '无'],
                 ]} />
               </li>
             ))}
@@ -224,15 +224,15 @@ function PlanReviewView({ plan }: { plan: PlanReview }): React.ReactElement {
 
       <section aria-labelledby="plan-overrides-title" className={payload.overrides.length > 0 ? 'workbench-review__attention' : ''}>
         <div className="workbench-review__section-heading">
-          <h3 id="plan-overrides-title">Managed drift overrides</h3>
-          <span>{payload.overrides.length} overrides</span>
+          <h3 id="plan-overrides-title">受管漂移覆盖</h3>
+          <span>{payload.overrides.length} 条覆盖</span>
         </div>
-        {payload.overrides.length === 0 ? <p className="workbench-review__empty">No overrides recorded.</p> : (
+        {payload.overrides.length === 0 ? <p className="workbench-review__empty">未记录任何覆盖。</p> : (
           <ul className="workbench-review__override-list">
             {payload.overrides.map((override) => (
               <li key={`${override.kind}:${override.skillId}`}>
                 <header><strong>{override.kind}</strong><code>{override.skillId}</code></header>
-                <p><span>Reason codes</span> {override.reasonCodes.join(', ')}</p>
+                <p><span>原因代码</span> {override.reasonCodes.join(', ')}</p>
               </li>
             ))}
           </ul>
@@ -240,11 +240,11 @@ function PlanReviewView({ plan }: { plan: PlanReview }): React.ReactElement {
       </section>
 
       <section aria-labelledby="plan-commit-title">
-        <h3 id="plan-commit-title">Final state commit</h3>
+        <h3 id="plan-commit-title">最终状态提交</h3>
         <DefinitionList entries={[
-          ['Previous', <code title={payload.stateCommit.previousDigest}>{shortDigest(payload.stateCommit.previousDigest)}</code>],
-          ['Next', <code title={payload.stateCommit.nextDigest}>{shortDigest(payload.stateCommit.nextDigest)}</code>],
-          ['Commit position', payload.stateCommit.position],
+          ['上一个', <code title={payload.stateCommit.previousDigest}>{shortDigest(payload.stateCommit.previousDigest)}</code>],
+          ['下一个', <code title={payload.stateCommit.nextDigest}>{shortDigest(payload.stateCommit.nextDigest)}</code>],
+          ['提交位置', payload.stateCommit.position],
         ]} />
       </section>
     </article>
@@ -285,10 +285,10 @@ function PairReview({ stack, plan, evidence, allowInstallation }: PairInputs & {
     return () => { active = false; };
   }, [stack, plan, evidence]);
   if (checked.status === 'checking' || checked.inputs.stack !== stack || checked.inputs.plan !== plan || checked.inputs.evidence !== evidence) {
-    return <section className="workbench-pair-review" aria-live="polite"><h2>Artifact consistency</h2><p>Checking bindings…</p></section>;
+    return <section className="workbench-pair-review" aria-live="polite"><h2>产物一致性</h2><p>正在校验绑定……</p></section>;
   }
   if (checked.status === 'error') {
-    return <section className="workbench-pair-review workbench-pair-review--error"><h2>Artifact consistency</h2><p role="alert">{checked.error}</p></section>;
+    return <section className="workbench-pair-review workbench-pair-review--error"><h2>产物一致性</h2><p role="alert">{checked.error}</p></section>;
   }
   const { review } = checked;
   const consistent = review.status === 'consistent';
@@ -296,21 +296,21 @@ function PairReview({ stack, plan, evidence, allowInstallation }: PairInputs & {
     <section className={`workbench-pair-review ${consistent ? 'workbench-pair-review--consistent' : 'workbench-pair-review--inconsistent'}`} aria-labelledby="pair-review-title">
       <header>
         <div>
-          <p>{consistent ? 'All bindings match' : 'Bindings need attention'}</p>
-          <h2 id="pair-review-title">Artifact consistency</h2>
+          <p>{consistent ? '所有绑定一致' : '绑定需要关注'}</p>
+          <h2 id="pair-review-title">产物一致性</h2>
         </div>
-        <span>{consistent ? 'Ready to compare' : `${review.checks.filter((check) => check.status === 'mismatch').length} mismatches`}</span>
+        <span>{consistent ? '可以比对' : `${review.checks.filter((check) => check.status === 'mismatch').length} 处不一致`}</span>
       </header>
       {consistent && allowInstallation ? <InstallationHandoff key={JSON.stringify(stack)} ids={stack.skills.map((skill) => skill.id)} version={stack.catalog.version} packageName={stack.catalog.package} /> : null}
-      <ul aria-label="Artifact consistency checks">
+      <ul aria-label="产物一致性检查">
         {review.checks.map((check) => (
           <li key={check.id}>
             <span>{check.label}</span>
-            <strong>{check.status === 'match' ? 'Match' : 'Mismatch'}</strong>
+            <strong>{check.status === 'match' ? '一致' : '不一致'}</strong>
           </li>
         ))}
       </ul>
-      <p className="workbench-pair-review__note">This comparison uses only the imported artifacts and stays in page memory.</p>
+      <p className="workbench-pair-review__note">此比对仅使用已导入的产物，并保留在页面内存中。</p>
     </section>
   );
 }
@@ -319,22 +319,22 @@ function EvidenceReview({ evidence }: { evidence: SelectionEvidenceReview }): Re
   const { payload } = evidence;
   return (
     <article className="workbench-review" aria-labelledby="evidence-review-title">
-      <header className="workbench-review__heading"><div><p>Schema, digests and references checked</p><h2 id="evidence-review-title">Selection evidence</h2></div></header>
-      <p className="workbench-review__note">The capability ledger is the agent's declaration. These checks do not authenticate its author, prove skill suitability, or certify project coverage. Use Core's inspect_selection_evidence for the full trace contract. Runtime timings are outside the evidence digest.</p>
+      <header className="workbench-review__heading"><div><p>Schema、摘要与引用已校验</p><h2 id="evidence-review-title">选择证据</h2></div></header>
+      <p className="workbench-review__note">能力台账是智能体的声明。这些检查不会验证其作者身份、证明技能适用性或认证项目覆盖范围。完整追溯契约请使用 Core 的 inspect_selection_evidence。运行耗时不在证据摘要覆盖范围内。</p>
       <DefinitionList entries={[
-        ['Evidence digest', <code title={evidence.digest}>{shortDigest(evidence.digest)}</code>],
-        ['Project fingerprint', <code title={payload.project.fingerprint}>{shortDigest(payload.project.fingerprint)}</code>],
-        ['Project files', payload.project.files.length],
-        ['Client', payload.client ? `${payload.client.name} ${payload.client.version}` : 'Not recorded'],
-        ['Recorded calls', payload.processTrace.calls.length],
+        ['证据摘要', <code title={evidence.digest}>{shortDigest(evidence.digest)}</code>],
+        ['项目指纹', <code title={payload.project.fingerprint}>{shortDigest(payload.project.fingerprint)}</code>],
+        ['项目文件', payload.project.files.length],
+        ['客户端', payload.client ? `${payload.client.name} ${payload.client.version}` : '未记录'],
+        ['已记录的调用', payload.processTrace.calls.length],
       ]} />
-      <h3>Declared capabilities</h3>
+      <h3>声明的能力</h3>
       <ul className="workbench-review__code-list">{payload.dimensions.map((dimension) => <li key={dimension.id}><strong>{dimension.id}</strong> · {dimension.status}<ul>{dimension.capabilityIds.map((id) => {
         const capability = payload.capabilities.find((item) => item.id === id)!;
-        return <li key={id}><code>{id}</code> · {capability.status} · {capability.selectedSkillIds.join(', ') || 'No selected skills'}</li>;
+        return <li key={id}><code>{id}</code> · {capability.status} · {capability.selectedSkillIds.join(', ') || '未选择技能'}</li>;
       })}</ul></li>)}</ul>
-      <details><summary>Inspect recorded search and selection calls</summary><ol className="workbench-review__code-list">{payload.processTrace.calls.map((call) => <li key={call.sequence}><strong>{call.sequence}. {call.tool}</strong> · {call.output.ok ? 'Succeeded' : 'Failed'}<pre>{JSON.stringify(call.input, null, 2)}</pre></li>)}</ol></details>
-      <details><summary>Inspect project file references</summary><ul className="workbench-review__code-list">{payload.project.files.map((file) => <li key={file.path}><code>{file.path}</code> · {file.size} bytes · <code>{file.sha256}</code></li>)}</ul></details>
+      <details><summary>查看已记录的搜索与选择调用</summary><ol className="workbench-review__code-list">{payload.processTrace.calls.map((call) => <li key={call.sequence}><strong>{call.sequence}. {call.tool}</strong> · {call.output.ok ? '成功' : '失败'}<pre>{JSON.stringify(call.input, null, 2)}</pre></li>)}</ol></details>
+      <details><summary>查看项目文件引用</summary><ul className="workbench-review__code-list">{payload.project.files.map((file) => <li key={file.path}><code>{file.path}</code> · {file.size} 字节 · <code>{file.sha256}</code></li>)}</ul></details>
     </article>
   );
 }
@@ -401,7 +401,7 @@ function ArtifactImporter<K extends WorkbenchArtifactKind>({
           <p>{description}</p>
         </div>
       </div>
-      <label htmlFor={textareaId}>Paste JSON</label>
+      <label htmlFor={textareaId}>粘贴 JSON</label>
       <textarea
         id={textareaId}
         value={draft}
@@ -414,8 +414,8 @@ function ArtifactImporter<K extends WorkbenchArtifactKind>({
         aria-describedby={state.status === 'error' ? `${textareaId}-error` : undefined}
       />
       <div className="workbench-importer__actions">
-        <button type="button" onClick={() => void importText(draft, 'paste')}>Review pasted {kind}</button>
-        <label htmlFor={fileId}>Choose {kind} JSON</label>
+        <button type="button" onClick={() => void importText(draft, 'paste')}>审阅粘贴的{KIND_LABEL[kind]}</button>
+        <label htmlFor={fileId}>选择{KIND_LABEL[kind]} JSON</label>
         <input
           id={fileId}
           type="file"
@@ -427,12 +427,12 @@ function ArtifactImporter<K extends WorkbenchArtifactKind>({
           }}
         />
         {(state.status !== 'empty' || draft) ? (
-          <button type="button" className="workbench-importer__clear" onClick={() => { importAttempt.current += 1; setDraft(''); onState(EMPTY_IMPORT_STATE); }}>Clear</button>
+          <button type="button" className="workbench-importer__clear" onClick={() => { importAttempt.current += 1; setDraft(''); onState(EMPTY_IMPORT_STATE); }}>清空</button>
         ) : null}
       </div>
       <div aria-live="polite" className="workbench-importer__status">
         {state.status === 'error' ? <p id={`${textareaId}-error`} role="alert">{state.error}</p> : null}
-        {state.status === 'ready' ? <p>Valid {kind} loaded from {state.source}. Held in this page only.</p> : null}
+        {state.status === 'ready' ? <p>已从{SOURCE_LABEL[state.source]}加载有效的{KIND_LABEL[kind]}，仅保存在本页面内存中。</p> : null}
       </div>
     </section>
   );
@@ -504,8 +504,8 @@ export function Workbench({ embedded = false, hostArtifacts }: { embedded?: bool
   };
 
   usePageMeta(useMemo(() => ({
-    title: 'AAS Core Stack Review | Agentic Awesome Skills',
-    description: 'Review an AAS Core stack, immutable preview plan and selection evidence locally in your browser. Imports stay in memory.',
+    title: 'AAS Core 技术栈审阅 | Agentic Awesome Skills',
+    description: '在浏览器本地审阅 AAS Core 技术栈、不可变预览计划与选择证据。导入内容仅保存在内存中。',
     canonicalPath: '/workbench',
   }), []));
 
@@ -519,13 +519,13 @@ export function Workbench({ embedded = false, hostArtifacts }: { embedded?: bool
       <header className="workbench-header">
         <div>
           <div>
-            <h1>Review what your agent selected.</h1>
-            <p>Review the exact skills, project profile and proposed changes saved by your agent. Import <code>aas-stack.json</code>, an immutable CLI plan, and optional selection evidence{embedded ? '. The plugin host can also provide the current stack.' : ', or explore the recorded example below.'}</p>
+            <h1>审阅你的智能体选定的内容。</h1>
+            <p>审阅你的智能体保存的确切技能、项目画像与拟议变更。导入 <code>aas-stack.json</code>、不可变的 CLI 计划，以及可选的选择证据{embedded ? '。插件宿主也可以提供当前技术栈。' : '，或浏览下方已记录的示例。'}</p>
           </div>
           <dl>
-            <div><dt>Imported artifacts</dt><dd>In-memory only</dd></div>
-            <div><dt>Target changes</dt><dd>None</dd></div>
-            <div><dt>Artifact review</dt><dd>No network</dd></div>
+            <div><dt>已导入产物</dt><dd>仅存于内存</dd></div>
+            <div><dt>目标变更</dt><dd>无</dd></div>
+            <div><dt>产物审阅</dt><dd>无网络请求</dd></div>
           </dl>
         </div>
       </header>
@@ -534,49 +534,49 @@ export function Workbench({ embedded = false, hostArtifacts }: { embedded?: bool
 
       {!embedded ? <>
       <section className="workbench-boundary" aria-labelledby="workbench-start-title">
-        <h2 id="workbench-start-title">Need a stack to review?</h2>
+        <h2 id="workbench-start-title">需要一份待审阅的技术栈？</h2>
         <ol>
-          <li><Link to="/core">Compare skills in the catalog</Link> and copy an agent brief with your goal and target.</li>
-          <li>Give the brief to your coding agent with AAS MCP configured. Let it inspect your project and select exact IDs; review its choices before saving <code>aas-stack.json</code>.</li>
-          <li>Validate the manifest and generate a preview plan with the CLI, then import both files and optional <code>aas-selection-evidence.json</code> below.</li>
+          <li><Link to="/core">在目录中比较技能</Link>，并复制一份附带你的目标（goal）与目标（target）的智能体简报。</li>
+          <li>把简报交给已配置 AAS MCP 的编码智能体。让它检查你的项目并选定确切的 ID；在保存 <code>aas-stack.json</code> 之前审阅它的选择。</li>
+          <li>使用 CLI 校验清单并生成预览计划，然后在下方导入这两个文件与可选的 <code>aas-selection-evidence.json</code>。</li>
         </ol>
-        <a href={`${import.meta.env.BASE_URL}docs/aas-core/`}>Configuration and preview commands</a>
+        <a href={`${import.meta.env.BASE_URL}docs/aas-core/`}>配置与预览命令</a>
       </section>
 
       <section className="workbench-boundary workbench-example" aria-labelledby="workbench-example-title">
-        <h2 id="workbench-example-title">Explore a recorded review</h2>
-        <p>A seven-skill MCP contract review, composed through Codex and planned with the published AAS 16.7.0 CLI. Loading it replaces the current review in page memory.</p>
-        <div><button type="button" disabled={exampleLoading} onClick={() => void loadExample()}>{exampleLoading ? 'Checking example…' : 'Load recorded example'}</button><a href={releaseFileUrl('docs/examples/workflows/mcp-contract/README.md')}>Inputs, commands and limits</a></div>
+        <h2 id="workbench-example-title">浏览一份已记录的审阅</h2>
+        <p>一次七技能的 MCP 契约审阅，通过 Codex 编写，并使用已发布的 AAS 16.7.0 CLI 生成计划。加载它会替换页面内存中的当前审阅。</p>
+        <div><button type="button" disabled={exampleLoading} onClick={() => void loadExample()}>{exampleLoading ? '正在检查示例……' : '加载已记录示例'}</button><a href={releaseFileUrl('docs/examples/workflows/mcp-contract/README.md')}>输入、命令与限制</a></div>
         {exampleError ? <p role="alert">{exampleError}</p> : null}
       </section>
 
       </> : null}
 
       <section className="workbench-boundary" aria-labelledby="workbench-boundary-title">
-        <h2 id="workbench-boundary-title">Review surface, not an installer</h2>
-        <p>This page cannot install, apply, share, or persist an imported artifact. Files are read only after you select them. Digests check artifact consistency, not author identity or skill suitability; catalog bytes are not downloaded.</p>
-        <p>Limits: {WORKBENCH_MAX_IMPORT_BYTES.toLocaleString('en-US')} UTF-8 bytes per artifact · {WORKBENCH_MAX_JSON_DEPTH} JSON levels.</p>
+        <h2 id="workbench-boundary-title">审阅界面，而非安装器</h2>
+        <p>此页面无法安装、应用、共享或持久化导入的产物。文件仅在你选择后才会被读取。摘要用于检查产物一致性，而非作者身份或技能适用性；目录字节内容不会被下载。</p>
+        <p>限制：每个产物 {WORKBENCH_MAX_IMPORT_BYTES.toLocaleString('en-US')} 个 UTF-8 字节 · JSON 最多 {WORKBENCH_MAX_JSON_DEPTH} 层。</p>
       </section>
 
-      {exampleLoading ? <p role="status">Checking example artifacts…</p> : <div className="workbench-import-grid">
+      {exampleLoading ? <p role="status">正在检查示例产物……</p> : <div className="workbench-import-grid">
         <ArtifactImporter
           kind="stack"
-          title="Import desired state"
-          description="Paste or explicitly select the stack manifest containing your agent's exact skill choices."
+          title="导入期望状态"
+          description="粘贴或显式选择包含智能体确切技能选择的技术栈清单。"
           state={stack}
           onState={setStack}
         />
         <ArtifactImporter
           kind="plan"
-          title="Import immutable plan"
-          description="Paste or explicitly select the single-target plan generated after validation."
+          title="导入不可变计划"
+          description="粘贴或显式选择校验后生成的单目标计划。"
           state={plan}
           onState={setPlan}
         />
-        <ArtifactImporter kind="evidence" title="Import selection evidence" description="Optionally inspect the agent-declared capability ledger and recorded MCP calls in aas-selection-evidence.json." state={evidence} onState={setEvidence} />
+        <ArtifactImporter kind="evidence" title="导入选择证据" description="可选：查看 aas-selection-evidence.json 中智能体声明的能力台账与已记录的 MCP 调用。" state={evidence} onState={setEvidence} />
       </div>}
 
-      <section className="workbench-review-area" aria-label="Imported artifact review">
+      <section className="workbench-review-area" aria-label="已导入产物审阅">
         {stackValue && (planValue || evidenceValue) ? <PairReview allowInstallation={allowInstallation} stack={stackValue} plan={planValue} evidence={evidenceValue} /> : null}
         {allowInstallation && stackValue && !planValue && !evidenceValue ? <InstallationHandoff key={JSON.stringify(stackValue)} ids={stackValue.skills.map((skill) => skill.id)} version={stackValue.catalog.version} packageName={stackValue.catalog.package} /> : null}
         {stackValue ? <StackReview stack={stackValue} /> : null}
@@ -584,9 +584,9 @@ export function Workbench({ embedded = false, hostArtifacts }: { embedded?: bool
         {evidenceValue ? <EvidenceReview evidence={evidenceValue} /> : null}
         {!stackValue && !planValue && !evidenceValue ? (
           <div className="workbench-review-empty">
-            <p>No artifact loaded</p>
-            <h2>Your review appears here.</h2>
-            <p>Local files are read only after you paste JSON or use a file chooser above. A plugin host may also provide the current tool result.</p>
+            <p>未加载任何产物</p>
+            <h2>你的审阅结果将显示在这里。</h2>
+            <p>只有在你粘贴 JSON 或使用上方文件选择器后，才会读取本地文件。插件宿主也可能提供当前的工具结果。</p>
           </div>
         ) : null}
       </section>

@@ -13,8 +13,8 @@ import {
 } from '@phosphor-icons/react';
 import './core.css';
 type S = { step: number; words: number; reset: boolean };
-const answer = 'Review this selection before using it.';
-const count = answer.split(' ').length;
+const answer = '使用前请先审阅这份选择。';
+const count = answer.length; // 中文按字符逐字显示
 async function script(a: Act<S>) {
   await a.wait(1300);
   a.mark('search');
@@ -57,13 +57,13 @@ export default function CoreDemo() {
     >
       {(s) => (
         <Window
-          title="Your coding agent"
+          title="你的编码智能体"
           lights="grey"
-          toolbar={<span className="cd-connected">AAS Core connected</span>}
+          toolbar={<span className="cd-connected">AAS Core 已连接</span>}
           className="cd-window"
         >
           <div className="cd-body">
-            <div className="cd-question">Find skills for this project.</div>
+            <div className="cd-question">为这个项目找技能。</div>
             <div className="cd-exchange" data-reset={s.reset}>
               <States
                 value={s.step < 3 ? 'search' : 'result'}
@@ -73,13 +73,13 @@ export default function CoreDemo() {
                   search: (
                     <div className="cd-search">
                       <div className="cd-response-title">
-                        Working with your project
+                        正在分析你的项目
                       </div>
                       <div className="cd-tools">
                         <Row
                           pad={12}
                           lead={<FolderOpen size={18} />}
-                          title="Read project context"
+                          title="读取项目上下文"
                           meta={
                             <Check
                               size={16}
@@ -90,7 +90,7 @@ export default function CoreDemo() {
                         <Row
                           pad={12}
                           lead={<Search size={18} />}
-                          title="Search the AAS catalog"
+                          title="检索 AAS 目录"
                           meta={
                             <Check
                               size={16}
@@ -101,7 +101,7 @@ export default function CoreDemo() {
                         <Row
                           pad={12}
                           lead={<ListChecks size={18} />}
-                          title="Read and compare candidates"
+                          title="阅读并比较候选"
                           meta={
                             <Check
                               size={16}
@@ -111,7 +111,7 @@ export default function CoreDemo() {
                         />
                       </div>
                       <p className="cd-note">
-                        The agent chooses the skill IDs.
+                        技能 ID 由智能体选定。
                       </p>
                     </div>
                   ),
@@ -126,7 +126,7 @@ export default function CoreDemo() {
                         <div className="cd-file-head">
                           <FileText size={20} />
                           <span>aas-stack.json</span>
-                          <span className="cd-file-count">7 skills</span>
+                          <span className="cd-file-count">7 个技能</span>
                         </div>
                         <div className="cd-skill-ids">
                           <Row
@@ -156,8 +156,8 @@ export default function CoreDemo() {
                           />
                         </div>
                         <div className="cd-file-foot">
-                          <span>+ 4 more IDs</span>
-                          <span>Catalog pinned</span>
+                          <span>还有 4 个 ID</span>
+                          <span>目录已固定版本</span>
                         </div>
                       </div>
                       <div className="cd-validation">
@@ -165,11 +165,10 @@ export default function CoreDemo() {
                           value={s.step === 4 ? 'done' : 'checking'}
                           align="start"
                           states={{
-                            checking: <span>Core checks the selection</span>,
+                            checking: <span>Core 正在校验选择</span>,
                             done: (
                               <span className="cd-done">
-                                <Check size={16} /> Selection validated · ready
-                                to review
+                                <Check size={16} /> 选择已校验 · 待你审阅
                               </span>
                             ),
                           }}
@@ -180,7 +179,7 @@ export default function CoreDemo() {
                 }}
               />
             </div>
-            <div className="cd-composer">Ask a follow-up</div>
+            <div className="cd-composer">继续追问</div>
           </div>
         </Window>
       )}

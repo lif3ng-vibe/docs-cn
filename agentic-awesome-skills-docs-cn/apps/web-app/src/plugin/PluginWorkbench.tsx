@@ -5,8 +5,8 @@ import { Workbench, type WorkbenchHostArtifacts } from '../pages/Workbench';
 export function PluginWorkbench(): React.ReactElement {
   const [artifacts, setArtifacts] = useState<WorkbenchHostArtifacts>();
   const [status, setStatus] = useState(() => window.parent === window
-    ? 'Standalone preview. Explicitly import your artifacts below.'
-    : 'Local files stay in this view. Connecting to the plugin host…');
+    ? '独立预览。请在下方显式导入你的产物。'
+    : '本地文件只留在本视图。正在连接插件宿主……');
   useEffect(() => {
     if (window.parent === window) return;
     const app = new App({ name: 'AAS Workbench', version: '0.1.0' }, {}, { autoResize: true });
@@ -15,13 +15,13 @@ export function PluginWorkbench(): React.ReactElement {
       if (!current) return;
       const content = result.structuredContent;
       if (result.isError || !content || typeof content !== 'object' || Array.isArray(content)) {
-        setArtifacts({}); setStatus('The tool result could not be reviewed. Import an artifact explicitly.'); return;
+        setArtifacts({}); setStatus('无法审阅该工具结果。请显式导入产物。'); return;
       }
       const { manifest, plan, evidence } = content as WorkbenchHostArtifacts;
       setArtifacts({ manifest, plan, evidence });
-      setStatus('Reviewing the current tool result. Local imports stay in this view.');
+      setStatus('正在审阅当前工具结果。本地导入只留在本视图。');
     };
-    void app.connect().catch(() => { if (current) setStatus('Host connection unavailable. Explicit file review still works.'); });
+    void app.connect().catch(() => { if (current) setStatus('宿主连接不可用。显式文件审阅仍然可用。'); });
     return () => { current = false; void app.close(); };
   }, []);
   return <><p className="plugin-status" role="status">{status}</p><Workbench embedded hostArtifacts={artifacts} /></>;

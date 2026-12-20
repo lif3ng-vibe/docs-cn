@@ -1,33 +1,33 @@
-# AAS Core with Claude Code
+# AAS Core 与 Claude Code
 
-Connect Claude Code to the local AAS catalog, ask it to inspect your project and choose skills, then review a validated selection before installing anything. You do not need to copy the whole library into your project first.
+将 Claude Code 连接到本地 AAS 目录，让它检查你的项目并挑选技能，然后在安装任何内容之前审阅一份经过校验的选择。你无需事先把整个技能库复制进项目。
 
 > [!IMPORTANT]
-> AAS Core and its catalog are distributed through GitHub Releases. npm publication of `aas_core` is permanently disabled. These examples use release `v22.8.0`. Keep that version throughout setup, selection and planning.
+> AAS Core 及其目录通过 GitHub Releases 分发。`aas_core` 的 npm 发布已永久停用。以下示例使用发布版本 `v22.8.0`。请在整个安装配置、选择与规划流程中保持该版本。
 
-## Track your progress
+## 记录你的进度
 
-- [ ] Steps 1–2: preview and approve the exact configuration; save the runtime integrity.
-- [ ] Step 3: search and read a skill through this client.
-- [ ] Step 4: review the selected IDs and approve saving the manifest.
-- [ ] Step 5: validate the manifest and inspect the plan.
-- [ ] Step 6: review the separate installation preview, approve installation, and verify your task result.
+- [ ] 步骤 1–2：预览并批准确切的配置；保存运行时完整性信息。
+- [ ] 步骤 3：通过该客户端搜索并读取一个技能。
+- [ ] 步骤 4：审阅所选 ID 并批准保存清单。
+- [ ] 步骤 5：校验清单并检查计划。
+- [ ] 步骤 6：审阅单独的安装预览、批准安装，并核验你的任务结果。
 
-If already configured, begin at step 3. If a step fails, keep its error and resume there after resolving it. Keep one release and catalog identity throughout the flow.
+如果已经配置完成，可从步骤 3 开始。如果某一步失败，保留其报错信息，解决问题后从该步继续。整个流程中请保持同一个发布版本与目录身份。
 
-## Before you start
+## 开始之前
 
-- Install Claude Code and confirm it starts normally.
-- Open a bash or zsh terminal inside the project you want to work on. Keep this terminal open for the commands below.
-- [Prepare the GitHub release checkout](getting-started.md#准备-github-发布版本检出) with Git 2.25+ and Node.js 22+. Keep its absolute path in `AAS_SOURCE`. After preparing the checkout, AAS configuration and catalog discovery work locally.
+- 安装 Claude Code 并确认它能正常启动。
+- 在你要处理的项目内打开一个 bash 或 zsh 终端，并在执行下文命令期间保持该终端开启。
+- [准备 GitHub 发布版本检出](getting-started.md#准备-github-发布版本检出)，需要 Git 2.25+ 与 Node.js 22+。把检出的绝对路径保存在 `AAS_SOURCE` 中。检出准备好之后，AAS 配置与目录发现都在本地完成。
 
-This user-scoped setup uses `~/.claude.json`, the Claude Code user MCP configuration. If you use a custom configuration location, set `AAS_CONFIG` to the actual user MCP JSON file read by that client. Project-scoped `.mcp.json` and Claude Desktop are different configurations.
+这套用户级安装配置使用 `~/.claude.json`，即 Claude Code 的用户级 MCP（Model Context Protocol，MCP）配置。如果你使用自定义配置位置，请把 `AAS_CONFIG` 设为该客户端实际读取的用户级 MCP JSON 文件。项目级 `.mcp.json` 与 Claude Desktop 属于不同的配置。
 
-These shell examples are for macOS and Linux. On native Windows, use PowerShell syntax, absolute Windows paths and the same preview/approval steps; see [Windows setup](aas-core.md#原生-windows-与-codex). Do not paste bash variable assignments into PowerShell.
+这些 shell 示例适用于 macOS 与 Linux。在原生 Windows 上，请使用 PowerShell 语法、Windows 绝对路径，以及相同的预览/批准步骤；参见 [Windows 安装配置](aas-core.md#原生-windows-与-codex)。不要把 bash 变量赋值粘贴进 PowerShell。
 
-## 1. Preview the MCP configuration
+## 1. 预览 MCP 配置
 
-Set the paths and preview the proposed change. This creates the configuration parent directory if needed; the preview itself does not write the host configuration or install the managed runtime.
+设置路径并预览拟议的变更。这一步会在需要时创建配置文件的父目录；预览本身不会写入宿主配置，也不会安装受管运行时。
 
 <!-- aas-agent-setup:claude:preview -->
 ```bash
@@ -43,11 +43,11 @@ node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
 ```
 <!-- /aas-agent-setup -->
 
-Look for `status: "approvalRequired"`, `approvalDigest`, the exact runtime version and the proposed managed `aas` section. Check that the configuration and cache paths are the ones you intended. The backup directory protects an existing configuration when you approve its replacement. If preview returns an error, resolve it before continuing.
+留意 `status: "approvalRequired"`、`approvalDigest`、确切的运行时版本，以及拟议的受管 `aas` 配置段。确认配置与缓存路径正是你想要的。备份目录会在你批准替换既有配置时对其加以保护。如果预览返回错误，请先解决再继续。
 
-## 2. Approve the change you inspected
+## 2. 批准已检查的变更
 
-Replace the placeholder with the preview's actual `approvalDigest`, then run the same command with approval. Keep every other argument unchanged. If the preview becomes stale, preview again and review the new digest.
+把占位符替换为预览返回的实际 `approvalDigest`，然后带上批准参数运行同一条命令。其余参数保持不变。如果预览已过期，请重新预览并审阅新的摘要。
 
 <!-- aas-agent-setup:claude:approve -->
 ```bash
@@ -60,15 +60,15 @@ node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
 ```
 <!-- /aas-agent-setup -->
 
-Expect `status: "configured"` or `"alreadyConfigured"`. Retain the returned `runtime.integrity` for the plan command below. AAS installs or verifies a content-addressed runtime and edits its managed MCP section; it preserves unrelated host settings and keeps a backup when replacing an existing file.
+应看到 `status: "configured"` 或 `"alreadyConfigured"`。保存返回的 `runtime.integrity`，供下文的计划命令使用。AAS 会安装或校验一个按内容寻址的运行时，并编辑其受管的 MCP 配置段；它不会改动无关的宿主设置，并在替换既有文件时保留备份。
 
-## 3. Verify the connection in Claude Code
+## 3. 在 Claude Code 中验证连接
 
-Run `claude mcp get aas` in your terminal, then open a fresh Claude Code session and run `/mcp`.
+在终端中运行 `claude mcp get aas`，然后打开一个全新的 Claude Code 会话并运行 `/mcp`。
 
-Confirm that `aas` connects and exposes `search_skills`, `get_skill`, `compose_stack` and `inspect_stack`. The terminal command shows configuration; a successful tool call in the client proves the connection. If `aas` is missing, check which configuration path the client uses and restart it. If it cannot connect, inspect its reported error rather than adding a second server entry.
+确认 `aas` 已连接，并暴露出 `search_skills`、`get_skill`、`compose_stack` 与 `inspect_stack`。终端命令只显示配置；客户端中一次成功的工具调用才能证明连接可用。如果看不到 `aas`，请检查该客户端读取的是哪个配置路径并重启它。如果无法连接，请查看它报告的错误，而不是再添加一个服务器条目。
 
-Send this short connection check:
+发送这段简短的连接检查：
 
 ```text
 Use the local AAS MCP to search for systematic-debugging, then read that skill
@@ -76,11 +76,11 @@ with get_skill including its full content. Report its exact ID and catalog
 version. Do not install anything or change project files.
 ```
 
-You should receive actual tool results and the skill content. A directory existing on disk is not enough.
+你应该收到真实的工具结果和技能内容。目录仅仅存在于磁盘上并不够。
 
-## 4. Get your first project selection
+## 4. 获取你的首个项目选择
 
-Give Claude Code your task and constraints, then paste this request:
+把你的任务和约束告诉 Claude Code，然后粘贴这段请求：
 
 ```text
 Work autonomously. Inspect this project and identify its primary capability
@@ -96,13 +96,13 @@ manifest. Use inspect_stack and show me the result and selection rationale.
 Do not install skills or write files yet.
 ```
 
-Success means the agent has read real skills, returned `aas-stack.json` and obtained a valid inspection result. The agent chooses; Core checks IDs, structure and catalog identity. Validity does not establish semantic fit or safety to apply.
+成功的标志是：智能体读取了真实技能、返回了 `aas-stack.json`，并得到了有效的检查结果。由智能体做选择；Core 负责校验 ID、结构与目录身份。校验通过并不代表语义契合，也不代表可以安全落地。
 
-Review the exact IDs and requirements. Once you approve saving the selection, ask the agent to write the returned manifest unchanged to `aas-stack.json` in this project. MCP returns it in memory; the client saves it. Do not use a manifest from another release or substitute a sample manifest for the actual tool result.
+审阅确切的 ID 与要求。在你批准保存该选择之后，让智能体把返回的清单原样写入本项目中的 `aas-stack.json`。MCP 只在内存中返回它；保存动作由客户端完成。不要使用来自其他发布版本的清单，也不要用示例清单顶替真实的工具结果。
 
-## 5. Validate and preview the project plan
+## 5. 校验并预览项目计划
 
-In the same terminal, replace the integrity placeholder with `runtime.integrity` from step 2. `AAS_PROJECT` must be the absolute path to the existing project directory containing your reviewed manifest.
+在同一个终端中，把完整性占位符替换为步骤 2 得到的 `runtime.integrity`。`AAS_PROJECT` 必须是包含你已审阅清单的既有项目目录的绝对路径。
 
 <!-- aas-agent-setup:claude:plan -->
 ```bash
@@ -119,11 +119,11 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack plan \
 ```
 <!-- /aas-agent-setup -->
 
-Run validation first and stop if it fails. Expect `valid`, then `planned`. Review `aas-plan.json`, or import it together with the manifest into [Workbench](https://aaskills.tech/workbench/). Planning writes only the requested plan artifact and leaves target skills unchanged. Core apply and recovery remain experimental.
+先运行校验，失败即停止。应先看到 `valid`，再看到 `planned`。审阅 `aas-plan.json`，或者把它连同清单一起导入 [Workbench](https://aaskills.tech/workbench/)。规划只写入所需的计划产物，不改动目标技能。Core 的应用与恢复流程仍处于实验阶段。
 
-## 6. Use the reviewed skills
+## 6. 使用已审阅的技能
 
-Prepare the separate direct-installer dry run from the exact selected IDs:
+基于确切的所选 ID，准备独立的直接安装器试运行（dry run）：
 
 <!-- aas-agent-setup:claude:install -->
 ```bash
@@ -133,50 +133,50 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview \
 ```
 <!-- /aas-agent-setup -->
 
-This command returns an installation command; it does not execute it. Run the returned command with `--dry-run`, review the destination, release and selected IDs, then remove only `--dry-run` if you approve installation. The destination is this project's `.claude/skills` directory. Keep the generated destination or choose the actual skill directory your client reads. The direct installer distributes complete skill bundles; it does not apply the Core plan.
+这条命令只返回一条安装命令，不会执行它。先用 `--dry-run` 运行返回的命令，核对目标目录、发布版本与所选 ID；如果你批准安装，再只移除 `--dry-run`。目标目录是本项目的 `.claude/skills` 目录。可以保留生成的目标目录，也可以改为你客户端实际读取的技能目录。直接安装器分发完整的技能包（bundle）；它不会应用 Core 的计划。
 
-Reopen the client if needed and ask it to use a selected skill on your original task. Check the resulting test, review or artifact. That is your first useful use, beyond merely producing a valid manifest.
+如有需要可重新打开客户端，让它把某个所选技能用在你最初的任务上。检查产出的测试、评审或工件。这才是第一次真正有用的使用，而不只是生成一份有效的清单。
 
-The [Core reference](aas-core.md) explains evidence exports, advanced configuration and trust boundaries. The direct library and plugin options below remain available when you already know which content you want.
+[Core 参考](aas-core.md)解释了证据导出、高级配置与信任边界。当你已经明确想要哪些内容时，下文的直接安装与插件选项仍然可用。
 
-## Direct install and plugins
+## 直接安装与插件
 
-Preview and install selected skills using the [GitHub installation guide](getting-started.md#从-github-安装单个技能).
+使用 [GitHub 安装指南](getting-started.md#从-github-安装单个技能)来预览并安装所选技能。
 
-### Claude Code plugin marketplace
+### Claude Code 插件市场
 
 ```text
 /plugin marketplace add sickn33/agentic-awesome-skills
 /plugin install agentic-awesome-skills
 ```
 
-The Claude marketplace plugin is a plugin-safe filtered distribution of the repo. Skills that still require portability hardening or explicit setup metadata remain available in the repository, but are excluded from the plugin until they are ready.
+Claude 市场插件是仓库的一个对插件安全的过滤分发版本。仍需可移植性加固或缺少显式安装配置元数据的技能在仓库中依然可用，但在就绪之前不会进入插件。
 
-You can also install a focused bundle plugin instead of the root plugin when you want a narrower starter surface. See [plugins.md](plugins.md) and [bundles.md](bundles.md).
+如果你想要更窄的入门面，也可以安装一个聚焦的技能包插件来替代根插件。参见[插件](plugins.md)与[技能包](bundles.md)。
 
-### Verify the install
+### 验证安装
 
 ```bash
 test -d .claude/skills || test -d ~/.claude/skills
 ```
 
-## Best starter skills for Claude Code
+## Claude Code 最佳入门技能
 
-- [`brainstorming`](../../skills/brainstorming/): plan features and specs before writing code.
-- [`lint-and-validate`](../../skills/lint-and-validate/): run fast quality checks before you commit.
-- [`create-pr`](../../skills/create-pr/): package your work into a clean pull request.
-- [`systematic-debugging`](../../skills/systematic-debugging/): investigate failures with a repeatable process.
-- [`security-auditor`](../../skills/security-auditor/): review APIs, auth, and sensitive flows with a security lens.
+- [`brainstorming`](../../skills/brainstorming/)：在写代码之前规划功能与规格。
+- [`lint-and-validate`](../../skills/lint-and-validate/)：提交之前快速跑一遍质量检查。
+- [`create-pr`](../../skills/create-pr/)：把你的工作打包成一份整洁的 PR。
+- [`systematic-debugging`](../../skills/systematic-debugging/)：用可复现的流程排查故障。
+- [`security-auditor`](../../skills/security-auditor/)：以安全视角审查 API、认证与敏感流程。
 
-## Example Claude Code prompts
+## Claude Code 提示词示例
 
-With AAS Core configured:
+配置好 AAS Core 之后：
 
 ```text
 Inspect this security-review project, search and read the complete AAS catalog, and choose the exact skill IDs you judge most useful. Use compose_stack with a project profile, show me the schema 2 aas-stack.json, inspect it, and preview the plan without applying it.
 ```
 
-After installing or activating a chosen skill, direct invocation still works:
+安装或启用所选技能之后，直接调用依然有效：
 
 ```text
 Use @brainstorming to design a new billing workflow for my SaaS.
@@ -190,10 +190,10 @@ Use @lint-and-validate on src/routes/api.ts and fix the issues you find.
 Use @create-pr to turn these changes into a clean PR summary and checklist.
 ```
 
-## What to do next
+## 下一步
 
-- Start with [`aas-core.md`](aas-core.md) for setup, trust boundaries, and the stack lifecycle.
-- Start with [`bundles.md`](bundles.md) if you want a role-based shortlist.
-- Use [`workflows.md`](workflows.md) if you want step-by-step execution playbooks.
-- Compare options in [`best-claude-code-skills-github.md`](best-claude-code-skills-github.md) if you are still evaluating repositories.
-- Go back to the main landing page in [`README.md`](../../README.md) when you want the full installation matrix.
+- 从 [`aas-core.md`](aas-core.md) 开始，了解安装配置、信任边界与技术栈生命周期。
+- 如果你想要基于角色的候选清单，从 [`bundles.md`](bundles.md) 开始。
+- 如果你想要逐步执行的 playbook，使用 [`workflows.md`](workflows.md)。
+- 如果你还在评估各个仓库，可在 [`best-claude-code-skills-github.md`](best-claude-code-skills-github.md) 中对比选项。
+- 需要完整的安装矩阵时，回到主落地页 [`README.md`](../../README.md)。

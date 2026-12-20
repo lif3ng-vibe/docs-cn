@@ -1,66 +1,66 @@
-# Codex skills you can install and use in a project
+# 可在项目中安装和使用的 Codex 技能
 
-Codex skills give your agent a repeatable procedure for tasks such as planning a change or debugging a test. Each skill lives in a folder with a `SKILL.md` file and can include scripts and examples.
+Codex 技能为你的智能体提供一套可复用的任务流程，适用于规划变更或调试测试等场景。每个技能存放在一个文件夹中，内含一个 `SKILL.md` 文件，并可附带脚本和示例。
 
-- **Know which skill you need?** [Install one skill](#direct-install-and-plugins) and try it on a small task.
-- **Want a set of related skills?** [Compare Codex plugins](plugins.md) and pick a pack.
-- **Want Codex to choose skills for your codebase?** [Set up local AAS Core](#aas-core-with-codex) to review its selection before installing anything.
+- **已经知道需要哪个技能**？[安装一个技能](#直接安装与插件)，先在小任务上试用。
+- **想要一组相关技能**？[对比 Codex 插件](plugins.md)，挑选一套合适的组合。
+- **想让 Codex 为你的代码库挑选技能**？[安装配置本地 AAS Core](#在-codex-中使用-aas-core)，在安装任何东西之前先审阅它的选择。
 
-## Direct install and plugins
+## 直接安装与插件
 
-Start in a Git repository with [GitHub CLI](https://cli.github.com/) installed and signed in. Preview the instructions for [concise-planning](https://aaskills.tech/skill/concise-planning/), a skill that turns a feature request into a checklist.
+先进入一个已安装并登录 [GitHub CLI](https://cli.github.com/) 的 Git 仓库。预览 [concise-planning](https://aaskills.tech/skill/concise-planning/) 的指令内容，这个技能会把功能需求整理成一份检查清单。
 
 ```bash
 gh skill preview sickn33/agentic-awesome-skills skills/concise-planning/SKILL.md@v22.8.0
 ```
 
-Review the files and any scripts first. If you approve, install the same release for this project.
+先审阅这些文件和所有脚本。确认无误后，为本项目安装同一个发布版本。
 
 ```bash
 gh skill install sickn33/agentic-awesome-skills skills/concise-planning/SKILL.md --agent codex --scope project --pin v22.8.0
 ```
 
-### Verify the install
+### 验证安装结果
 
-Check for `.agents/skills/concise-planning/SKILL.md` in the repository. Open a new Codex session in that project. In Codex CLI, run `/skills` and select the skill or type its name with `$`.
+检查仓库中是否存在 `.agents/skills/concise-planning/SKILL.md`。在该项目中打开一个新的 Codex 会话。在 Codex CLI 中运行 `/skills` 并选择该技能，或者用 `$` 加技能名来调用。
 
 ```text
 $concise-planning Plan a CSV export for the orders table. Include a test
 for commas inside a field. Give me the checklist before editing files.
 ```
 
-In the Codex app, ask Codex to use the concise-planning skill with the same request. Check that the plan covers quoting, a test with a value like `Rome, Italy`, and how to verify the export. If the skill is missing, check the project root and restart Codex. See the [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills) for discovery and scope.
+在 Codex 应用中，用同样的请求让 Codex 使用 concise-planning 技能。检查计划是否涵盖引号处理、一个使用 `Rome, Italy` 这类取值的测试，以及如何验证导出结果。如果找不到该技能，检查项目根目录并重启 Codex。发现机制与作用域详见 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills)。
 
-## AAS Core with Codex
+## 在 Codex 中使用 AAS Core
 
-For hosted discovery, [install the official AAS Core plugin for Codex and ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ae34d602f74819183e75f3190913fd3). The [AAS Core plugin guide](https://aaskills.tech/plugins/aas-core/) includes a sample prompt and explains why some skills are available for discovery only. The steps below configure the complete local catalog.
+若要使用托管发现，请[安装面向 Codex 与 ChatGPT 的官方 AAS Core 插件](https://chatgpt.com/plugins/plugin_asdk_app_6ae34d602f74819183e75f3190913fd3)。[AAS Core 插件指南](https://aaskills.tech/plugins/aas-core/)提供了一个示例提示词，并解释了为什么有些技能仅支持发现。以下步骤则配置完整的本地目录。
 
 > [!IMPORTANT]
-> AAS Core and its catalog are distributed through GitHub Releases. npm publication of `aas_core` is permanently disabled. These examples use release `v22.8.0`. Keep that version throughout setup, selection and planning.
+> AAS Core 及其目录通过 GitHub Releases 分发。`aas_core` 的 npm 发布已永久停用。以下示例均使用发布版本 `v22.8.0`。请在整个安装配置、选择与规划过程中保持该版本不变。
 
-## Track your progress
+## 跟踪进度
 
-- [ ] Steps 1–2: preview and approve the exact configuration; save the runtime integrity.
-- [ ] Step 3: search and read a skill through this client.
-- [ ] Step 4: review the selected IDs and approve saving the manifest.
-- [ ] Step 5: validate the manifest and inspect the plan.
-- [ ] Step 6: review the separate installation preview, approve installation, and verify your task result.
+- [ ] 第 1–2 步：预览并批准确切的配置；保存运行时完整性信息。
+- [ ] 第 3 步：通过该客户端搜索并读取一个技能。
+- [ ] 第 4 步：审阅所选 ID，并批准保存清单。
+- [ ] 第 5 步：校验清单并检查计划。
+- [ ] 第 6 步：审阅独立的安装预览，批准安装，并验证你的任务结果。
 
-If already configured, begin at step 3. If a step fails, keep its error and resume there after resolving it. Keep one release and catalog identity throughout the flow.
+如果已经配置完成，可从第 3 步开始。某一步失败时，保留其报错信息，解决问题后从该步继续。整个流程中请始终使用同一个发布版本和目录标识。
 
-## Before you start
+## 开始之前
 
-- Install Codex and confirm it starts normally.
-- Open a bash or zsh terminal inside the project you want to work on. Keep this terminal open for the commands below.
-- [Prepare the GitHub release checkout](getting-started.md#准备-github-发布版本检出) with Git 2.25+ and Node.js 22+. Keep its absolute path in `AAS_SOURCE`. After preparing the checkout, AAS configuration and catalog discovery work locally.
+- 安装 Codex，并确认它能正常启动。
+- 在你要操作的项目内打开一个 bash 或 zsh 终端，并在执行后续命令期间保持它开启。
+- [准备 GitHub 发布版本检出](getting-started.md#准备-github-发布版本检出)，需要 Git 2.25+ 和 Node.js 22+。把检出的绝对路径记录在 `AAS_SOURCE` 中。检出准备好之后，AAS 配置与目录发现即可在本地进行。
 
-The default Codex configuration is `~/.codex/config.toml`. If you use a custom `CODEX_HOME`, set `AAS_CONFIG` to that directory's absolute `config.toml` path instead.
+Codex 默认配置文件是 `~/.codex/config.toml`。如果你使用自定义的 `CODEX_HOME`，请改为把 `AAS_CONFIG` 设为该目录下 `config.toml` 的绝对路径。
 
-These shell examples are for macOS and Linux. On native Windows, use PowerShell syntax, absolute Windows paths and the same preview/approval steps; see [Windows setup](aas-core.md#原生-windows-与-codex). Do not paste bash variable assignments into PowerShell.
+这些 shell 示例适用于 macOS 和 Linux。在原生 Windows 上，请使用 PowerShell 语法、Windows 绝对路径以及同样的预览/批准步骤，参见 [Windows 安装配置](aas-core.md#原生-windows-与-codex)。不要把 bash 变量赋值粘贴进 PowerShell。
 
-## 1. Preview the MCP configuration
+## 1. 预览 MCP 配置
 
-Set the paths and preview the proposed change. This creates the configuration parent directory if needed; the preview itself does not write the host configuration or install the managed runtime.
+设置路径并预览拟议变更。必要时这一步会创建配置文件的父目录；预览本身不会写入宿主配置，也不会安装受管运行时。
 
 <!-- aas-agent-setup:codex:preview -->
 ```bash
@@ -76,11 +76,11 @@ node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
 ```
 <!-- /aas-agent-setup -->
 
-Look for `status: "approvalRequired"`, `approvalDigest`, the exact runtime version and the proposed managed `aas` section. Check that the configuration and cache paths are the ones you intended. The backup directory protects an existing configuration when you approve its replacement. If preview returns an error, resolve it before continuing.
+确认输出中包含 `status: "approvalRequired"`、`approvalDigest`、确切的运行时版本以及拟新增的受管 `aas` 配置段。检查配置路径与缓存路径是否与你的预期一致。备份目录会在你批准替换时保护既有配置。如果预览返回错误，请先解决再继续。
 
-## 2. Approve the change you inspected
+## 2. 批准你已审阅的变更
 
-Replace the placeholder with the preview's actual `approvalDigest`, then run the same command with approval. Keep every other argument unchanged. If the preview becomes stale, preview again and review the new digest.
+把占位符替换为预览返回的实际 `approvalDigest`，然后带批准参数运行同一条命令。其余参数保持不变。如果预览已过期，请重新预览并审阅新的摘要。
 
 <!-- aas-agent-setup:codex:approve -->
 ```bash
@@ -93,15 +93,15 @@ node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
 ```
 <!-- /aas-agent-setup -->
 
-Expect `status: "configured"` or `"alreadyConfigured"`. Retain the returned `runtime.integrity` for the plan command below. AAS installs or verifies a content-addressed runtime and edits its managed MCP section; it preserves unrelated host settings and keeps a backup when replacing an existing file.
+应看到 `status: "configured"` 或 `"alreadyConfigured"`。保留返回的 `runtime.integrity`，供下面的计划命令使用。AAS 会安装或校验一个按内容寻址的运行时，并编辑其受管 MCP 配置段；它不会改动无关的宿主设置，并在替换既有文件时保留备份。
 
-## 3. Verify the connection in Codex
+## 3. 在 Codex 中验证连接
 
-Run `codex mcp get aas` in your terminal, then open a fresh Codex session and run `/mcp`.
+在终端运行 `codex mcp get aas`，然后打开一个全新的 Codex 会话并运行 `/mcp`。
 
-Confirm that `aas` connects and exposes `search_skills`, `get_skill`, `compose_stack` and `inspect_stack`. The terminal command shows configuration; a successful tool call in the client proves the connection. If `aas` is missing, check which configuration path the client uses and restart it. If it cannot connect, inspect its reported error rather than adding a second server entry.
+确认 `aas` 已连接，并暴露了 `search_skills`、`get_skill`、`compose_stack` 和 `inspect_stack`。终端命令只能显示配置；客户端中一次成功的工具调用才能证明连接可用。如果看不到 `aas`，检查客户端使用的配置路径并重启它。如果无法连接，请排查它报告的错误，而不是再添加一个服务器条目。
 
-Send this short connection check:
+发送这段简短的连接检查：
 
 ```text
 Use the local AAS MCP to search for systematic-debugging, then read that skill
@@ -109,11 +109,11 @@ with get_skill including its full content. Report its exact ID and catalog
 version. Do not install anything or change project files.
 ```
 
-You should receive actual tool results and the skill content. A directory existing on disk is not enough.
+你应该收到真实的工具结果和技能内容。目录仅仅存在于磁盘上并不够。
 
-## 4. Get your first project selection
+## 4. 获得你的第一个项目选择
 
-Give Codex your task and constraints, then paste this request:
+把你的任务和约束告诉 Codex，然后粘贴这段请求：
 
 ```text
 Work autonomously. Inspect this project and identify its primary capability
@@ -129,13 +129,13 @@ manifest. Use inspect_stack and show me the result and selection rationale.
 Do not install skills or write files yet.
 ```
 
-Success means the agent has read real skills, returned `aas-stack.json` and obtained a valid inspection result. The agent chooses; Core checks IDs, structure and catalog identity. Validity does not establish semantic fit or safety to apply.
+成功的标志是：智能体读取了真实技能、返回了 `aas-stack.json`，并取得了有效的检查结果。由智能体做选择，Core 负责校验 ID、结构与目录标识。校验通过并不代表语义上契合或可以安全应用。
 
-Review the exact IDs and requirements. Once you approve saving the selection, ask the agent to write the returned manifest unchanged to `aas-stack.json` in this project. MCP returns it in memory; the client saves it. Do not use a manifest from another release or substitute a sample manifest for the actual tool result.
+审阅确切的 ID 与要求。在你批准保存该选择后，让智能体把返回的清单原样写入本项目的 `aas-stack.json`。MCP（Model Context Protocol，MCP）只在内存中返回清单，保存由客户端完成。不要使用来自其他发布版本的清单，也不要用示例清单代替真实的工具结果。
 
-## 5. Validate and preview the project plan
+## 5. 校验并预览项目计划
 
-In the same terminal, replace the integrity placeholder with `runtime.integrity` from step 2. `AAS_PROJECT` must be the absolute path to the existing project directory containing your reviewed manifest.
+在同一个终端里，把完整性占位符替换为第 2 步返回的 `runtime.integrity`。`AAS_PROJECT` 必须是包含你已审阅清单的那个项目目录的绝对路径。
 
 <!-- aas-agent-setup:codex:plan -->
 ```bash
@@ -152,11 +152,11 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack plan \
 ```
 <!-- /aas-agent-setup -->
 
-Run validation first and stop if it fails. Expect `valid`, then `planned`. Review `aas-plan.json`, or import it together with the manifest into [Workbench](https://aaskills.tech/workbench/). Planning writes only the requested plan artifact and leaves target skills unchanged. Core apply and recovery remain experimental.
+先运行校验，失败即停止。应依次看到 `valid`，然后是 `planned`。审阅 `aas-plan.json`，或把它连同清单一起导入 [Workbench](https://aaskills.tech/workbench/)。规划只写入所请求的计划产物，不会改动目标技能。Core 的应用与恢复功能仍属实验性。
 
-## 6. Use the reviewed skills
+## 6. 使用已审阅的技能
 
-Prepare the separate direct-installer dry run from the exact selected IDs:
+用这些确切的所选 ID，准备独立的直接安装器试运行：
 
 <!-- aas-agent-setup:codex:install -->
 ```bash
@@ -166,29 +166,29 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview \
 ```
 <!-- /aas-agent-setup -->
 
-This command returns an installation command; it does not execute it. Run the returned command with `--dry-run`, review the destination, release and selected IDs, then remove only `--dry-run` if you approve installation. The destination is this project's `.agents/skills` directory. Keep the generated destination or choose the actual skill directory your client reads. The direct installer distributes complete skill bundles; it does not apply the Core plan.
+这条命令只返回一条安装命令，并不会执行它。先带 `--dry-run` 运行返回的命令，审阅目标目录、发布版本和所选 ID；如果你批准安装，再仅移除 `--dry-run`。目标目录是本项目的 `.agents/skills` 目录。可以保留生成的目标目录，也可以改用你的客户端实际读取的技能目录。直接安装器分发完整的技能包，它不会执行 Core 的计划。
 
-Reopen the client if needed and ask it to use a selected skill on your original task. Check the resulting test, review or artifact. That is your first useful use, beyond merely producing a valid manifest.
+必要时重新打开客户端，让它用一个所选技能处理你的原始任务。检查由此产生的测试、审阅或产物。这才是第一次真正有用的使用，而不只是产出一份有效的清单。
 
-The [Core reference](aas-core.md) explains evidence exports, advanced configuration and trust boundaries.
+[Core 参考](aas-core.md)说明了证据导出、高级配置与信任边界。
 
-## Best starter skills for Codex CLI
+## Codex CLI 入门技能推荐
 
-- [`brainstorming`](../../skills/brainstorming/): clarify requirements before touching code.
-- [`concise-planning`](../../skills/concise-planning/): turn ambiguous work into an atomic execution plan.
-- [`test-driven-development`](../../skills/test-driven-development/): structure changes around red-green-refactor.
-- [`lint-and-validate`](../../skills/lint-and-validate/): keep quality checks close to the implementation loop.
-- [`create-pr`](../../skills/create-pr/): wrap up work cleanly once implementation is done.
+- [`brainstorming`](../../skills/brainstorming/)：在动手改代码之前理清需求。
+- [`concise-planning`](../../skills/concise-planning/)：把模糊的工作转化为原子化的执行计划。
+- [`test-driven-development`](../../skills/test-driven-development/)：围绕红-绿-重构组织变更。
+- [`lint-and-validate`](../../skills/lint-and-validate/)：让质量检查贴近实现循环。
+- [`create-pr`](../../skills/create-pr/)：实现完成后干净利落地收尾。
 
-## Example Codex CLI prompts
+## Codex CLI 提示词示例
 
-With AAS Core configured:
+配置好 AAS Core 之后：
 
 ```text
 Inspect this parser project, search and read the complete AAS catalog, and choose the exact skill IDs you judge most useful for designing and testing the change. Use compose_stack with a project profile, show me the schema 2 aas-stack.json, inspect it, and preview the plan; do not apply it.
 ```
 
-After installing or activating a chosen skill, direct invocation still works:
+安装或激活某个所选技能后，直接调用依然有效：
 
 ```text
 Use $concise-planning to break this feature request into an implementation checklist.
@@ -202,10 +202,10 @@ Use $test-driven-development to add tests before changing this parser.
 Use $create-pr once everything is passing and summarize the user-facing changes.
 ```
 
-## What to do next
+## 接下来做什么
 
-- Start with [`aas-core.md`](aas-core.md) for setup, trust boundaries, and the stack lifecycle.
-- Read [AI skills for coding agents](ai-agent-skills.md) if you want a framework for choosing between broad and curated skill libraries.
-- Read [Codex plugins and Claude Code packs](plugins.md) to compare installation options.
-- Use [`workflows.md`](workflows.md) when you want step-by-step execution patterns for common engineering goals.
-- Return to [`README.md`](../../README.md) for the full compatibility matrix.
+- 从 [`aas-core.md`](aas-core.md) 开始，了解安装配置、信任边界与技术栈生命周期。
+- 如果想要一个在宽泛技能库与精选技能库之间做取舍的框架，请阅读[面向编码智能体的 AI 技能](ai-agent-skills.md)。
+- 阅读 [Codex 插件与 Claude Code 技能包](plugins.md)，对比各种安装方式。
+- 当你需要针对常见工程目标的逐步执行模式时，请使用 [`workflows.md`](workflows.md)。
+- 返回 [`README.md`](../../README.md) 查看完整兼容性矩阵。

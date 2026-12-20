@@ -37,7 +37,7 @@ export default function Workflow() {
     >
       {(s) => (
         <Window
-          title="Your workspace"
+          title="你的工作区"
           toolbar={<span className="aw-label">Agent</span>}
           className="aw-win"
           lights="grey"
@@ -49,7 +49,7 @@ export default function Workflow() {
               </div>
               <div className="aw-paper">
                 <span className="aw-paper-label">INSTRUCTIONS</span>
-                <h3>How to work</h3>
+                <h3>如何协作</h3>
                 <div className="aw-method">
                   <strong>01 / Context</strong>
                   <Bar
@@ -110,17 +110,17 @@ export default function Workflow() {
               <div className="aw-progress">
                 <Row
                   pad={6}
-                  title="Read instructions"
+                  title="阅读指令"
                   lead={<span className="aw-dot" data-done={s.step >= 1} />}
                 />
                 <Row
                   pad={6}
-                  title="Apply to your project"
+                  title="应用到你的项目"
                   lead={<span className="aw-dot" data-done={s.step >= 2} />}
                 />
                 <Row
                   pad={6}
-                  title="Review changes"
+                  title="审阅变更"
                   lead={<span className="aw-dot" data-done={s.step >= 3} />}
                 />
               </div>

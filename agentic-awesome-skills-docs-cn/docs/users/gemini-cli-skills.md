@@ -1,43 +1,43 @@
-# Gemini CLI Skills
+# Gemini CLI 技能
 
-If you are evaluating **Gemini CLI skills** on GitHub, this repository is a strong broad starting point: installable skills, large coverage, and clear onboarding for day-one use.
+如果你正在 GitHub 上评估 **Gemini CLI 技能**，本仓库是一个覆盖面广的优质起点：技能可直接安装、覆盖范围大，并为第一天上手提供了清晰的引导。
 
-Agentic Awesome Skills supports Gemini CLI through the `.gemini/skills/` path and combines general engineering playbooks with specialized skills for AI systems, integrations, infrastructure, testing, product, and growth.
+Agentic Awesome Skills 通过 `.gemini/skills/` 路径支持 Gemini CLI，并将通用工程实践指南与面向 AI 系统、集成、基础设施、测试、产品和增长的专项技能结合在一起。
 
-> Follow the [GitHub installation guide](getting-started.md#不通过-npm-安装与更新). For the installer commands below, first [prepare a source checkout](getting-started.md#使用-github-检出中的安装器).
+> 请遵循 [GitHub 安装指南](getting-started.md#不通过-npm-安装与更新)。使用下方的安装器命令之前，先[准备一个源码检出](getting-started.md#使用-github-检出中的安装器)。
 
-## How to use Agentic Awesome Skills with Gemini CLI
+## 如何结合 Gemini CLI 使用 Agentic Awesome Skills
 
-Install into the Gemini skills path, then ask Gemini to apply one skill at a time to a specific task. This works best when you keep the active set small and choose a clear workflow-oriented skill for the job in front of you.
+安装到 Gemini 技能路径后，让 Gemini 针对具体任务一次应用一个技能。当你保持启用的技能集足够小，并为手头工作选择一个定位清晰、面向工作流的技能时，效果最佳。
 
-## Why use this repo for Gemini CLI
+## 为什么在 Gemini CLI 中使用本仓库
 
-- It installs directly into the expected Gemini skills path.
-- It includes both core software engineering skills and deeper agent/LLM-oriented skills.
-- It helps new users get started with bundles and workflows rather than forcing a cold start from 3,873+ files.
-- It is useful whether you want a broad internal skill library or a single repo to test many workflows quickly.
+- 它直接安装到 Gemini 预期的技能路径中。
+- 它既包含核心软件工程技能，也包含更深入的面向智能体/LLM 的技能。
+- 它帮助新用户借助技能包和工作流快速上手，而不必从 3,873+ 个文件冷启动。
+- 无论你想要一个覆盖面广的内部技能库，还是想用单个仓库快速测试多种工作流，它都很实用。
 
-## Install Gemini CLI Skills
+## 安装 Gemini CLI 技能
 
 ```bash
 node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0 --gemini --skills brainstorming --dry-run
 ```
 
-### Verify the install
+### 验证安装结果
 
 ```bash
 test -d .gemini/skills || test -d ~/.gemini/skills
 ```
 
-## Best starter skills for Gemini CLI
+## Gemini CLI 入门技能推荐
 
-- [`brainstorming`](../../skills/brainstorming/): turn vague goals into clearer implementation specs.
-- [`prompt-engineering`](../../skills/prompt-engineering/): improve prompting quality and task framing.
-- [`rag-engineer`](../../skills/rag-engineer/): build and evaluate retrieval systems.
-- [`langgraph`](../../skills/langgraph/): design stateful agent workflows.
-- [`mcp-builder`](../../skills/mcp-builder/): add tool integrations and external capabilities.
+- [`brainstorming`](../../skills/brainstorming/)：把模糊的目标转化为更清晰的实现规格。
+- [`prompt-engineering`](../../skills/prompt-engineering/)：提升提示词质量与任务框定。
+- [`rag-engineer`](../../skills/rag-engineer/)：构建并评估检索系统。
+- [`langgraph`](../../skills/langgraph/)：设计有状态的智能体工作流。
+- [`mcp-builder`](../../skills/mcp-builder/)：添加工具集成与外部能力。
 
-## Example Gemini CLI prompts
+## Gemini CLI 提示词示例
 
 ```text
 Use @prompt-engineering to improve this system prompt for a coding assistant.
@@ -51,8 +51,8 @@ Use @langgraph to design a stateful agent workflow for support triage.
 Use @mcp-builder to plan the tools needed for a GitHub + Slack integration.
 ```
 
-## What to do next
+## 接下来做什么
 
-- Start with [`bundles.md`](bundles.md) if you want a smaller curated subset by role.
-- Read [`ai-agent-skills.md`](ai-agent-skills.md) if you are comparing general-purpose agent skill libraries.
-- Use [`usage.md`](usage.md) if you want more examples of how to invoke skills in real prompts.
+- 如果你想按角色获得更小的精选子集，请从 [`bundles.md`](bundles.md) 开始。
+- 如果你正在比较通用智能体技能库，请阅读 [`ai-agent-skills.md`](ai-agent-skills.md)。
+- 如果你想要更多在真实提示词中调用技能的示例，请查阅 [`usage.md`](usage.md)。

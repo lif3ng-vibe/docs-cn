@@ -62,7 +62,7 @@ function assertLandingContent(html, { baseUrl } = {}) {
 }
 
 function assertCorePluginContent(html, { baseUrl }) {
-  const title = 'AAS Core for Codex and ChatGPT';
+  const title = '面向 Codex 与 ChatGPT 的 AAS Core';
   const canonical = new URL('plugins/aas-core/', `${baseUrl.replace(/\/+$/, '')}/`).href;
   const head = parse(html).childNodes.find((node) => node.tagName === 'html')
     .childNodes.find((node) => node.tagName === 'head').childNodes;
@@ -73,7 +73,7 @@ function assertCorePluginContent(html, { baseUrl }) {
     assert.doesNotMatch(attribute(meta, 'content') || '', /\b(noindex|none)\b/i, 'Plugin must allow indexing');
   }
   const { links } = assertPageContent(html, 'AAS Core plugin', {
-    baseUrl, requiredText: ['AAS Core plugin', 'discovery only'],
+    baseUrl, requiredText: ['AAS Core 插件', '仅可发现'],
   });
   assert(links.some((link) => link.href === 'https://chatgpt.com/plugins/plugin_asdk_app_6ae34d602f74819183e75f3190913fd3'),
     'Plugin needs a direct link to the official listing');
