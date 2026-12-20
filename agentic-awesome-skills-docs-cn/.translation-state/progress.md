@@ -40,7 +40,7 @@ agentic-awesome-skills-docs-cn/
 └── .translation-state/    # STATUS/progress.md/remap-cross-anchors.cjs/.anchor-maps/
 ```
 
-## 批次表（全部完成，无遗留 ⬜）
+## 批次表（全部完成，无遗留未完成项）
 
 | 批次 | 内容 | 规模 | 状态 | commit |
 |---|---|---|---|---|
