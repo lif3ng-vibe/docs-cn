@@ -41,8 +41,15 @@
 
 用户已 `/reply 按推荐执行`（2026-12-21）。翻译批次 1→6 全部完成：批次 1（commit 01bd3bd5）、批次 2（58be4237）、批次 3（0d4e7452，参考组 12 改 + models-configuration/subscriptions 两新页；docs.json 导航 3 条新页落位）、批次 4（131d3ea0）、批次 5（86c631c2，extensions.md 整页重写重译）、批次 6（终检收尾：extensions.md 出链 27 处断锚回修至 CLEAN + models-configuration MDX 注释清理 + 带 base 构建演练全绿，commit 号见本日「批次 6」提交）。中途曾于 08:00 额度耗尽暂停，用户 08:16 `/continue` 续跑完成批次 6。
 
-**当前下一步：追加设计阶段**——出 10 个设计候选（impeccable Read mode 口径，单文件 HTML mockup：文档站首页 hero + 文档页侧边栏/正文/代码块/表格，用站内真实中文内容渲染），Playwright 1280×800 截图存 `.translation-state/design-drafts/`，checkpoint push 后 raw 内嵌回帖 → needs-input 暂停等用户 `/reply 选 X`。用户选定后新 run 按选定方向做新 UI 开发，完成后才进入上线（STATUS=done）。**本轮翻译完不直接 done。**
+**当前下一步（暂停等输入）**：设计候选 10 方向已交付并回帖（raw 内嵌截图），等用户 `/reply 选 X`（可带修改意见）。选定后新 run（RESUME=1）按选定方向做新 UI 开发（Mintlify + inject-theme 皮肤层定制，不 fork 框架），完成带 base 构建演练后才进入上线（STATUS=done → workflow auto 合并）。**翻译部分（批次 1-6）已全部完成，勿重做。**
 
 ## 追加阶段（用户 2026-12-21 /reply 指示）
 
 批次 1-6 翻译全部完成后：**出 10 个设计候选**（impeccable 风格 mockup + Playwright 截图，checkpoint push 后 raw 内嵌回帖）→ needs-input 暂停等用户选择 → 用户选定后新 run 按选定方向做新 UI 开发，完成后才进入上线（STATUS=done → workflow auto 合并）。**本轮翻译完不直接 done。**
+
+### 设计候选交付记录（2026-12-21，本 run）
+
+- 10 方向 mockup 完成：`design-drafts/src/design-{a..j}.html`（12-20KB 单文件，两段式：快速上手文档页 + 首页 hero，全部用站内真实中文文案）+ 整页 Playwright 截图 `design-drafts/design-{a..j}.png`（1280 宽）
+- 方向：A 暖纸书坊（官方同族精修）/ B 磷光终端 / C 工装手册 / D 工程蓝图 / E 瑞士网格 / F 午夜霓虹 / G 暖阳学院 / H 石墨信号 / I 琥珀 CRT / J 杂志编辑
+- 渲染修复（CI 机器无本地中文字体踩坑）：①等宽/自定义属性字体栈批量补 `'Noto Sans SC'` 回落（fix-cjk-fallback 脚本口径：font-family 声明 + --font/--mono/--sans/--serif/--deco 自定义属性 + css2 链接兜底）②UA 对 `code` 的默认 monospace 压过继承 → 注入 `pre code{font-family:inherit}` ③c/d 的 `font:` 简写补回落
+- 中途 G+H 代理曾 429 一次（重派成功）；本阶段后 STATUS=paused:needs-input，等用户 `/reply 选 X`

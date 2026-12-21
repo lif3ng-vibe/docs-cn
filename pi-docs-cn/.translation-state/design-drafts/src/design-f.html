@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>快速上手 · pi docs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'JetBrains Mono','Noto Sans SC',monospace;background:#0d0b1e;color:#e6e4f2;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+code,kbd,pre{font-family:'JetBrains Mono','Noto Sans SC',monospace}
+.grad{background:linear-gradient(90deg,#4ee1e6,#e64ecf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+/* ---------- top bar ---------- */
+.top{border-bottom:1px solid #2a2350;background:rgba(22,18,48,.55);backdrop-filter:blur(8px)}
+.top-in{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:22px;height:58px;padding:0 28px}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;color:#fff}
+.brand i{width:12px;height:12px;border-radius:3px;background:linear-gradient(135deg,#4ee1e6,#e64ecf);box-shadow:0 0 12px rgba(78,225,230,.45)}
+.brand span{font-weight:400;color:#a09cc0;font-size:16px}
+.crumb{font-size:13px;color:#8a85b0}
+.crumb b{color:#e6e4f2;font-weight:500}
+.search{margin-left:auto;display:flex;align-items:center;max-width:300px;flex:1;border:1px solid #2a2350;background:rgba(255,255,255,.05);border-radius:8px;padding:6px 12px}
+.search input{border:0;outline:0;font:inherit;font-size:13px;width:100%;color:#e6e4f2;background:transparent}
+.search input::placeholder{color:#8a85b0}
+.search kbd{font-size:10.5px;color:#a09cc0;border:1px solid #2a2350;background:rgba(255,255,255,.04);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.ver{font-size:11.5px;font-weight:700;color:#4ee1e6;border:1px solid rgba(78,225,230,.35);background:rgba(78,225,230,.08);border-radius:999px;padding:3px 10px}
+.gh{font-size:13px;color:#e6e4f2;font-weight:500}
+/* ---------- shell ---------- */
+.shell{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:252px minmax(0,1fr)}
+.side{border-right:1px solid #2a2350;padding:30px 20px 48px 24px}
+.grp{margin-bottom:24px}
+.glab{display:flex;gap:8px;align-items:baseline;font-size:12.5px;font-weight:700;color:#a09cc0;margin-bottom:8px}
+.glab i{font-style:normal;font-size:10px;font-weight:400;color:#8a85b0}
+.nav a{display:block;padding:3.5px 8px;margin-left:-8px;border-left:2px solid transparent;border-radius:0 6px 6px 0;font-size:13.5px;color:#b9b5d6;line-height:1.55}
+.nav a:hover{color:#fff}
+.nav .on a{position:relative;padding-left:14px;margin-left:-10px;border-left:2px solid #4ee1e6;background:rgba(78,225,230,.08);color:#fff;font-weight:700;text-shadow:0 0 12px rgba(78,225,230,.45)}
+/* ---------- reading column ---------- */
+.main{padding:46px 64px 72px}
+.doc{max-width:760px}
+h1{font-size:44px;font-weight:900;line-height:1.18;color:#fff}
+.lede{font-size:16.5px;line-height:1.8;color:#c9c5e8;margin-top:16px}
+.doc p{font-size:15.5px;line-height:1.8;color:#c9c5e8;margin:14px 0}
+.doc p strong{font-weight:700;color:#fff}
+.doc p code{background:rgba(78,225,230,.09);border:1px solid rgba(78,225,230,.18);padding:1px 6px;font-size:13px;border-radius:5px;color:#7feef2}
+h2{font-size:21px;font-weight:700;margin:50px 0 4px;padding-top:26px;border-top:1px solid #2a2350;line-height:1.4;color:#fff}
+h2 .no{font-size:17px;font-weight:700;margin-right:8px}
+/* callout */
+.callout{border-left:3px solid #4ee1e6;background:rgba(78,225,230,.06);border-radius:0 10px 10px 0;padding:14px 18px;margin:22px 0 26px}
+.callout .cl{font-size:12.5px;font-weight:700;margin-bottom:5px;color:#4ee1e6}
+.callout p{font-size:14.5px;line-height:1.75;color:#c9c5e8;margin:0}
+.callout.warn{border-left-color:#e64ecf;background:rgba(230,78,207,.07)}
+.callout.warn .cl{color:#e64ecf}
+/* code block */
+.code{border:1px solid #2a2350;background:#120e28;border-radius:10px;margin:20px 0 26px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.chrome{display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid #2a2350;background:rgba(255,255,255,.03)}
+.dots{display:flex;gap:5px}
+.dots i{width:8px;height:8px;border-radius:50%}
+.dots i:first-child{background:#4ee1e6}
+.dots i:nth-child(2){background:#e64ecf}
+.dots i:last-child{background:#6c5cb8}
+.fname{font-size:11.5px;color:#a09cc0}
+.tabs{margin-left:auto;display:flex;gap:18px}
+.tabs a{font-size:12px;color:#a09cc0;padding:2px 1px;border-bottom:2px solid transparent}
+.tabs .on{color:#4ee1e6;border-bottom-color:#4ee1e6}
+.code pre{padding:14px 16px;font-size:13px;line-height:1.7;color:#e6e4f2;overflow-x:auto}
+.code .c{color:#4ee1e6}
+.code .m{color:#e64ecf}
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin:18px 0 10px}
+.tbl th{text-align:left;font-size:13.5px;font-weight:700;color:#fff;padding:10px 10px;border-bottom:1px solid #3a3366}
+.tbl td{font-size:14.5px;color:#c9c5e8;padding:11px 10px;border-bottom:1px solid #2a2350;line-height:1.6;vertical-align:top}
+.tbl td:first-child{color:#e6e4f2}
+.tbl td code{background:rgba(78,225,230,.09);border:1px solid rgba(78,225,230,.18);padding:1px 6px;font-size:12.5px;border-radius:5px;color:#7feef2}
+/* pager */
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:56px;padding-top:20px;border-top:1px solid #2a2350}
+.pager a{font-size:14px}
+.pager .prev{color:#a09cc0}
+.pager .next{color:#fff;font-weight:700}
+/* ---------- hero ---------- */
+.hero{border-top:1px solid #2a2350;background:radial-gradient(720px 420px at 18% 6%,rgba(78,225,230,.13),transparent 62%),radial-gradient(760px 460px at 84% 22%,rgba(230,78,207,.12),transparent 64%)}
+.hero-in{max-width:1360px;margin:0 auto;padding:96px 64px 56px}
+.over{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:#4ee1e6;margin-bottom:24px}
+.over::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#4ee1e6,#e64ecf);box-shadow:0 0 10px rgba(230,78,207,.5);flex:none}
+.hero h1{font-size:58px;font-weight:900;line-height:1.14;margin-bottom:22px}
+.hero-sub{font-size:17px;line-height:1.8;color:#a09cc0;max-width:660px;margin-bottom:36px}
+.cta{display:flex;gap:14px;margin-bottom:70px}
+.btn{display:inline-block;padding:13px 28px;font-size:15px;border-radius:10px}
+.btn-p{background:linear-gradient(90deg,#4ee1e6,#e64ecf);color:#0d0b1e;font-weight:700;box-shadow:0 0 24px rgba(78,225,230,.35),0 0 52px rgba(230,78,207,.18)}
+.btn-s{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#e6e4f2}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{position:relative;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:24px 22px 20px;backdrop-filter:blur(6px)}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#4ee1e6,#e64ecf)}
+.card .cn{display:block;font-size:11px;font-weight:700;margin-bottom:10px}
+.card h3{font-size:16.5px;font-weight:700;color:#fff;margin-bottom:8px}
+.card p{font-size:13.5px;line-height:1.7;color:#a09cc0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #2a2350;margin-top:60px;padding-top:28px}
+.stat b{display:block;font-size:30px;font-weight:900;line-height:1.1;margin-bottom:6px}
+.stat span{font-size:13px;color:#a09cc0}
+.foot{margin-top:56px;padding-top:18px;border-top:1px solid #2a2350;font-size:12px;color:#8a85b0}
+pre code{font-family:inherit}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#"><i></i>pi<span>docs</span></a>
+    <p class="crumb">文档 / <b>快速上手</b></p>
+    <div class="search"><input placeholder="搜索文档…"><kbd>Ctrl K</kbd></div>
+    <span class="ver">v1.0.0</span>
+    <a class="gh" href="#">GitHub ↗</a>
+  </div>
+</header>
+<div class="shell">
+  <aside class="side">
+    <nav class="nav">
+      <div class="grp"><p class="glab"><i>01</i>快速开始</p>
+        <a href="#">概览</a>
+        <p class="on"><a href="#">快速上手</a></p>
+        <a href="#">Pi 如何工作</a>
+      </div>
+      <div class="grp"><p class="glab"><i>02</i>运行 Pi</p>
+        <a href="#">使用 Pi</a><a href="#">模型</a><a href="#">会话</a><a href="#">安全</a><a href="#">容器化</a><a href="#">llama.cpp</a><a href="#">NVIDIA RTX llama.cpp</a><a href="#">终端设置</a><a href="#">shell 别名</a><a href="#">tmux</a><a href="#">Windows</a><a href="#">Termux</a>
+      </div>
+      <div class="grp"><p class="glab"><i>03</i>自定义 Pi</p>
+        <a href="#">配置</a><a href="#">提示词模板</a><a href="#">技能</a><a href="#">主题</a><a href="#">包</a><a href="#">MCP</a>
+      </div>
+      <div class="grp"><p class="glab"><i>04</i>基于 Pi 构建</p>
+        <a href="#">扩展</a><a href="#">自定义提供商</a><a href="#">虚拟模型</a><a href="#">TUI</a><a href="#">CLI 集成</a><a href="#">SDK</a>
+      </div>
+      <div class="grp"><p class="glab"><i>05</i>参考</p>
+        <a href="#">命令行</a><a href="#">Codemode</a><a href="#">斜杠命令</a><a href="#">设置</a><a href="#">模型配置</a><a href="#">环境变量</a><a href="#">按键绑定</a><a href="#">提供商</a><a href="#">订阅</a><a href="#">会话格式</a><a href="#">压缩</a><a href="#">JSON</a><a href="#">RPC</a><a href="#">RPC 命令</a><a href="#">RPC 扩展 UI</a><a href="#">消息类型</a>
+      </div>
+    </nav>
+  </aside>
+  <main class="main">
+    <article class="doc">
+      <h1>快速上手</h1>
+      <p class="lede">Pi 在你的终端中运行，并操作你机器上的文件。要使用它，你需要通过受支持的提供商（provider）访问一个模型（model）。可以是订阅、API 密钥或本地模型。</p>
+      <div class="callout"><p class="cl">Windows 与 Android</p><p>Windows 原生安装请阅读《Windows 安装指南》。Android 请阅读《Termux 安装指南》。</p></div>
+      <h2><span class="no grad">1.</span>安装 Pi</h2>
+      <p>在 macOS、Linux 或 Windows 上，可以使用安装脚本安装 Pi：</p>
+      <figure class="code">
+        <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="fname">install</span><span class="tabs"><a class="on" href="#">macOS / Linux</a><a href="#">Windows</a></span></div>
+        <pre><code><span class="c">curl</span> -fsSL <span class="m">https://pi.dev/install.sh</span> | sh</code></pre>
+      </figure>
+      <p>两种安装脚本都会锁定全部依赖，并可通过 <code>pi update</code> 更新 Pi。验证安装：</p>
+      <figure class="code">
+        <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="fname">bash</span></div>
+        <pre><code><span class="c">pi --version</span></code></pre>
+      </figure>
+      <h2><span class="no grad">2.</span>启动 Pi</h2>
+      <p>切换到你想让 Pi 处理的目录，然后启动它。工作目录（working folder）帮助 Pi 发现相关文件、指令和配置。</p>
+      <figure class="code">
+        <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="fname">bash</span></div>
+        <pre><code><span class="c">cd</span> /path/to/folder
+<span class="c">pi</span></code></pre>
+      </figure>
+      <h2><span class="no grad">3.</span>选择模型</h2>
+      <p><strong>模型</strong>生成 Pi 的回复。<strong>提供商</strong>是 Pi 用来访问该模型的服务或账户。在 Pi 中运行 <code>/login</code>，选择一个提供商，然后按提示使用订阅或保存 API 密钥。</p>
+      <figure class="code">
+        <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="fname">pi</span></div>
+        <pre><code><span class="m">/login</span></code></pre>
+      </figure>
+      <h2><span class="no grad">4.</span>给 Pi 一个任务</h2>
+      <p>Pi 会展示它执行的每一次文件读取、搜索、命令和编辑。它不会在每次工具调用（tool call）前都请求确认。输入一个符合你工作的任务，例如：</p>
+      <figure class="code">
+        <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="fname">pi</span></div>
+        <pre><code>Summarize <span class="m">@meeting-notes.md</span> and save the action items to <span class="m">action-items.md</span>.</code></pre>
+      </figure>
+      <div class="callout warn"><p class="cl">安全提示</p><p>重要工作请使用版本控制或备份。不受信任或无人值守的工作，请使用容器（container）或其他沙箱（sandbox）。</p></div>
+      <h2>选择如何定制 Pi</h2>
+      <p>从能满足需求的最简单机制开始：</p>
+      <table class="tbl">
+        <thead><tr><th>需求</th><th>起步方式</th></tr></thead>
+        <tbody>
+          <tr><td>让 Pi 为某个目录保留持久指令</td><td><code>AGENTS.md</code></td></tr>
+          <tr><td>从 <code>/</code> 菜单复用一条提示词</td><td>提示词模板</td></tr>
+          <tr><td>添加任务专项指令和配套文件</td><td>技能</td></tr>
+          <tr><td>添加可执行的工具、命令或事件处理器</td><td>扩展</td></tr>
+          <tr><td>构建自定义终端组件</td><td>终端 UI</td></tr>
+          <tr><td>接入未受支持的模型服务</td><td>自定义提供商</td></tr>
+        </tbody>
+      </table>
+      <div class="pager"><a class="prev" href="#">← 概览</a><a class="next" href="#">Pi 如何工作 →</a></div>
+    </article>
+  </main>
+</div>
+<section class="hero">
+  <div class="hero-in">
+    <p class="over">官方文档中文镜像 · 非官方</p>
+    <h1>在终端里，把任务交给 <em class="grad">Pi</em></h1>
+    <p class="hero-sub">Pi 是一个可扩展的 AI 智能体（agent），运行在你的终端中。给它一个目标和一个工作目录（working folder），它就能检查文件、运行命令、编辑内容，并完成多步任务。</p>
+    <div class="cta"><a class="btn btn-p" href="#">快速上手</a><a class="btn btn-s" href="#">查看概览</a></div>
+    <div class="cards">
+      <div class="card"><span class="cn grad">01</span><h3>开始使用 Pi</h3><p>安装 Pi、连接模型，完成你的第一个任务。</p></div>
+      <div class="card"><span class="cn grad">02</span><h3>定制 Pi</h3><p>提示词模板、技能、主题、MCP 与扩展，让 Pi 适应你的工作流。</p></div>
+      <div class="card"><span class="cn grad">03</span><h3>自动化或嵌入</h3><p>打印模式、JSON 事件流、RPC 模式与 TypeScript SDK。</p></div>
+      <div class="card"><span class="cn grad">04</span><h3>查找参考</h3><p>CLI 选项、设置、提供商、按键绑定与环境变量。</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b class="grad">44</b><span>篇文档全译</span></div>
+      <div class="stat"><b class="grad">5</b><span>个导航板块</span></div>
+      <div class="stat"><b class="grad">3410</b><span>行扩展指南</span></div>
+      <div class="stat"><b class="grad">2026-12</b><span>随上游同步</span></div>
+    </div>
+    <p class="foot">非官方中文镜像 · 上游 github.com/earendil-works/pi · 快照 8c9aa787 · 版权归 Earendil 所有</p>
+  </div>
+</section>
+</body>
+</html>

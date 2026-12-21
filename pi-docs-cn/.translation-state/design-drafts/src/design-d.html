@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>快速上手 · pi docs — 设计候选 D：工程蓝图</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0e2a3f;--bg2:#0a1f30;--tx:#cfe3f2;--tx2:#8fb0c7;--cy:#6fd3e8;--wl:rgba(255,255,255,.18);--wl2:rgba(255,255,255,.35)}
+body{background:#0e2a3f;color:#cfe3f2;font:15.5px/1.75 "Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;background-image:repeating-linear-gradient(0deg,#16354d 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,#16354d 0 1px,transparent 1px 32px)}
+a{color:inherit;text-decoration:none}
+/* ---- 顶部栏 ---- */
+.top{background:rgba(10,31,48,.72);border-bottom:1px solid var(--wl)}
+.topin{max-width:1300px;margin:0 auto;height:60px;padding:0 28px;display:flex;align-items:center;gap:18px}
+.brand{font:700 20px/1 "JetBrains Mono",monospace;color:#fff;letter-spacing:-.5px}
+.brand em{font:500 12.5px/1 "JetBrains Mono";font-style:normal;color:var(--cy);margin-left:7px}
+.crumb{font-size:13.5px;color:var(--tx2)}
+.crumb i{font-style:normal;margin:0 7px;color:var(--tx2)}
+.crumb b{color:#fff;font-weight:700}
+.topr{margin-left:auto;display:flex;align-items:center;gap:10px}
+.search{display:flex;align-items:center;gap:22px;border:1px solid var(--wl2);background:rgba(255,255,255,.04);height:34px;padding:0 6px 0 12px;min-width:210px}
+.search input{border:0;background:none;outline:none;font:13px "Noto Sans SC";color:var(--tx);flex:1}
+.search input::placeholder{color:var(--tx2)}
+kbd{font:600 10.5px/1 "JetBrains Mono";border:1px solid var(--wl2);padding:4px 6px;color:var(--tx2)}
+.ver,.gh{font:600 11.5px/1 "JetBrains Mono";border:1px solid var(--cy);color:var(--cy);padding:8px 10px}
+.gh:hover{background:var(--cy);color:var(--bg2)}
+/* ---- 两栏 ---- */
+.shell{max-width:1300px;margin:0 auto;display:flex}
+.side{flex:0 0 252px;border-right:1px solid var(--wl);padding:28px 22px 50px 28px;position:sticky;top:61px;align-self:flex-start;max-height:calc(100vh - 61px);overflow-y:auto}
+.grp{margin-bottom:24px}
+.grp h3{font-size:12.5px;font-weight:700;color:var(--cy);border-bottom:1px solid var(--wl);padding-bottom:7px;margin-bottom:8px}
+.grp a{display:block;font-size:13px;line-height:1.5;color:var(--tx2);padding:3.5px 0 3.5px 12px;border-left:2px solid transparent;margin-left:-14px}
+.grp a:hover{color:#fff}
+.grp a.on{border-left-color:var(--cy);background:rgba(111,211,232,.12);color:#fff;font-weight:700}
+.main{flex:1;min-width:0;padding:44px 56px 90px}
+/* ---- 正文区：四角十字准星 ---- */
+.frame{position:relative;max-width:760px;padding:2px 0}
+.cx{position:absolute;font:700 15px/1 "JetBrains Mono";color:var(--cy)}
+.cx.tl{top:-8px;left:-26px}.cx.tr{top:-8px;right:-26px}.cx.bl{bottom:-8px;left:-26px}.cx.br{bottom:-8px;right:-26px}
+h1{font:700 38px/1.3 "Noto Sans SC";color:#fff}
+.lead{font-size:16.5px;line-height:1.8;margin-top:18px;color:#c3d8e8}
+/* ---- callout：虚线框 + 等宽前缀 ---- */
+.note{border:1px dashed var(--wl2);padding:14px 18px;margin-top:26px}
+.nt{margin:0;font-size:13.5px}
+.nt .tag{font:700 12px/1 "JetBrains Mono";color:var(--cy);letter-spacing:.06em;margin-right:12px}
+.nt b{color:#fff;font-weight:700}
+.note p{font-size:14.5px;line-height:1.75;color:#c3d8e8;margin-top:6px}
+.note a{color:var(--cy);border-bottom:1px dashed var(--cy)}
+h2{margin-top:54px;border-top:1px solid rgba(255,255,255,.25);padding-top:24px;font:700 22px/1.4 "Noto Sans SC";color:#fff;display:flex;align-items:baseline;gap:14px}
+h2 .no{font:700 13px/1 "JetBrains Mono";color:var(--cy)}
+.art p{margin-top:15px;font-size:15.5px;line-height:1.8;color:#c3d8e8}
+strong{font-weight:700;color:#fff}
+.art p code{font:500 13px/1 "JetBrains Mono";background:rgba(255,255,255,.07);border:1px solid var(--wl);padding:2px 6px;color:#eaf4fb;white-space:nowrap}
+/* ---- 代码块：半透明白线框 + 深底 ---- */
+.code{margin-top:20px;border:1px solid var(--wl);background:#0b2233;box-shadow:0 0 0 1px rgba(111,211,232,.12)}
+.cbar{display:flex;align-items:center;gap:18px;padding:8px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--wl)}
+.dots{display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
+.tabs{display:flex;gap:6px}
+.tab{font:500 12px/1 "JetBrains Mono";color:var(--tx2);padding:7px 12px;border:1px solid var(--wl)}
+.tab.on{color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 -2px 0 var(--cy)}
+.cfile{font:500 12px/1 "JetBrains Mono";color:var(--tx2)}
+pre{padding:16px 20px;overflow-x:auto}
+pre code{font:400 13.5px/1.75 "JetBrains Mono","Noto Sans SC",monospace;color:#dcebf7}
+.pr{color:#6c8ba1}
+.cur{display:inline-block;width:8px;height:14px;background:var(--cy);vertical-align:-2px;margin-left:2px}
+/* ---- 表格：半透明白线 ---- */
+.tbl{width:100%;border-collapse:collapse;margin-top:20px;font-size:14.5px}
+.tbl th{font:700 12px/1.4 "JetBrains Mono","Noto Sans SC";text-align:left;padding:9px 14px;border:1px solid rgba(255,255,255,.3);border-bottom:2px solid var(--cy);color:var(--cy);background:rgba(255,255,255,.05)}
+.tbl td{padding:11px 14px;border:1px solid var(--wl);line-height:1.7;color:#c3d8e8;vertical-align:top}
+.tbl td:first-child{width:58%}
+.tbl a{color:#fff;font-weight:500;border-bottom:1px solid var(--tx2)}
+/* ---- 上/下页 ---- */
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:58px;border-top:1px solid rgba(255,255,255,.25);padding-top:26px}
+.pg{border:1px solid var(--wl2);padding:12px 20px;font-size:14px;font-weight:700;color:#fff;display:inline-flex;align-items:center;gap:10px}
+.pg i{font:700 14px/1 "JetBrains Mono";font-style:normal;color:var(--cy)}
+.pg.next{background:var(--cy);border-color:var(--cy);color:var(--bg2)}
+.pg.next i{color:var(--bg2)}
+/* ---- 首页 hero：图纸标题幅面 ---- */
+.hero{background:var(--bg2);background-image:repeating-linear-gradient(0deg,rgba(111,211,232,.09) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(111,211,232,.09) 0 1px,transparent 1px 28px);border-top:2px solid var(--cy);position:relative}
+.hx{position:absolute;font:700 16px/1 "JetBrains Mono";color:var(--cy)}
+.hx.tl{top:14px;left:26px}.hx.tr{top:14px;right:26px}.hx.bl{bottom:14px;left:26px}.hx.br{bottom:14px;right:26px}
+.heroin{max-width:1180px;margin:0 auto;padding:80px 48px 0}
+.ovl{display:inline-flex;align-items:center;gap:10px;font:700 13px/1 "JetBrains Mono","Noto Sans SC";color:var(--cy)}
+.ovl::before,.ovl::after{content:"";width:34px;height:1px;background:var(--cy)}
+.ht{font:700 52px/1.25 "Noto Sans SC";color:#fff;max-width:860px;margin:24px 0 20px}
+.ht span{color:var(--cy)}
+.hs{font-size:17px;line-height:1.85;color:#a5c0d4;max-width:730px}
+.cta{display:flex;gap:14px;margin-top:34px}
+.btn{font:700 15px/1 "Noto Sans SC";padding:15px 28px;background:var(--cy);color:var(--bg2);border:1.5px solid var(--cy)}
+.btn.s{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:60px;border-top:1px dashed var(--wl2);padding-top:38px}
+.card{position:relative;border:1px solid var(--wl);background:rgba(255,255,255,.03);padding:18px 18px 20px}
+.card::before{content:"";position:absolute;top:-1px;left:-1px;width:22px;height:2px;background:var(--cy)}
+.card i{display:block;font:700 11px/1 "JetBrains Mono";font-style:normal;color:var(--cy);letter-spacing:.14em;margin-bottom:12px}
+.card h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:8px}
+.card p{font-size:13.5px;line-height:1.75;color:#a5c0d4}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--wl);border-bottom:1px solid var(--wl);margin-top:52px}
+.stat{padding:22px 26px;border-left:1px solid var(--wl)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font:700 27px/1.1 "JetBrains Mono";color:var(--cy);margin-bottom:7px}
+.stat span{font-size:13px;color:var(--tx2)}
+/* ---- 图纸标题栏 ---- */
+.tblock{display:flex;max-width:1180px;margin:56px auto 0;border:1px solid rgba(255,255,255,.35)}
+.tblock span{flex:1;padding:12px 20px;font:500 12px/1.6 "JetBrains Mono","Noto Sans SC";color:var(--tx2);border-left:1px solid rgba(255,255,255,.25)}
+.tblock span:first-child{border-left:0}
+.tblock b{color:#fff;font-weight:700}
+@media (max-width:1080px){.side{display:none}.main{padding:40px 28px}.cards,.stats{grid-template-columns:repeat(2,1fr)}.tblock{flex-wrap:wrap}.cx{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="#">pi<em>docs</em></a>
+    <nav class="crumb"><a href="#">文档</a><i>/</i><b>快速上手</b></nav>
+    <div class="topr">
+      <label class="search"><input placeholder="搜索文档…"><kbd>Ctrl K</kbd></label>
+      <span class="ver">v1.0.0</span>
+      <a class="gh" href="#">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="side">
+    <div class="grp">
+      <h3>快速开始</h3>
+      <a href="#">概览</a>
+      <a class="on" href="#">快速上手</a>
+      <a href="#">Pi 如何工作</a>
+    </div>
+    <div class="grp">
+      <h3>运行 Pi</h3>
+      <a href="#">使用 Pi</a>
+      <a href="#">模型</a>
+      <a href="#">会话</a>
+      <a href="#">安全</a>
+      <a href="#">容器化</a>
+      <a href="#">llama.cpp</a>
+      <a href="#">NVIDIA RTX llama.cpp</a>
+      <a href="#">终端设置</a>
+      <a href="#">shell 别名</a>
+      <a href="#">tmux</a>
+      <a href="#">Windows</a>
+      <a href="#">Termux</a>
+    </div>
+    <div class="grp">
+      <h3>自定义 Pi</h3>
+      <a href="#">配置</a>
+      <a href="#">提示词模板</a>
+      <a href="#">技能</a>
+      <a href="#">主题</a>
+      <a href="#">包</a>
+      <a href="#">MCP</a>
+    </div>
+    <div class="grp">
+      <h3>基于 Pi 构建</h3>
+      <a href="#">扩展</a>
+      <a href="#">自定义提供商</a>
+      <a href="#">虚拟模型</a>
+      <a href="#">TUI</a>
+      <a href="#">CLI 集成</a>
+      <a href="#">SDK</a>
+    </div>
+    <div class="grp">
+      <h3>参考</h3>
+      <a href="#">命令行</a>
+      <a href="#">Codemode</a>
+      <a href="#">斜杠命令</a>
+      <a href="#">设置</a>
+      <a href="#">模型配置</a>
+      <a href="#">环境变量</a>
+      <a href="#">按键绑定</a>
+      <a href="#">提供商</a>
+      <a href="#">订阅</a>
+      <a href="#">会话格式</a>
+      <a href="#">压缩</a>
+      <a href="#">JSON</a>
+      <a href="#">RPC</a>
+      <a href="#">RPC 命令</a>
+      <a href="#">RPC 扩展 UI</a>
+      <a href="#">消息类型</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="frame">
+      <span class="cx tl">+</span><span class="cx tr">+</span><span class="cx bl">+</span><span class="cx br">+</span>
+      <article class="art">
+        <h1>快速上手</h1>
+        <p class="lead">Pi 在你的终端中运行，并操作你机器上的文件。要使用它，你需要通过受支持的提供商（provider）访问一个模型（model）。可以是订阅、API 密钥或本地模型。</p>
+
+        <div class="note">
+          <p class="nt"><span class="tag">NOTE →</span><b>Windows 与 Android</b></p>
+          <p>Windows 原生安装请阅读<a href="#">《Windows 安装指南》</a>。Android 请阅读<a href="#">《Termux 安装指南》</a>。</p>
+        </div>
+
+        <h2><span class="no">01</span>安装 Pi</h2>
+        <p>在 macOS、Linux 或 Windows 上，可以使用安装脚本安装 Pi：</p>
+        <div class="code">
+          <div class="cbar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="tabs"><span class="tab on">macOS / Linux</span><span class="tab">Windows</span></span>
+          </div>
+          <pre><code><span class="pr">$ </span>curl -fsSL https://pi.dev/install.sh | sh</code></pre>
+        </div>
+        <p>两种安装脚本都会锁定全部依赖，并可通过 <code>pi update</code> 更新 Pi。验证安装：</p>
+        <div class="code">
+          <div class="cbar"><span class="dots"><i></i><i></i><i></i></span><span class="cfile">bash</span></div>
+          <pre><code><span class="pr">$ </span>pi --version</code></pre>
+        </div>
+
+        <h2><span class="no">02</span>启动 Pi</h2>
+        <p>切换到你想让 Pi 处理的目录，然后启动它。工作目录（working folder）帮助 Pi 发现相关文件、指令和配置。</p>
+        <div class="code">
+          <div class="cbar"><span class="dots"><i></i><i></i><i></i></span><span class="cfile">bash</span></div>
+          <pre><code><span class="pr">$ </span>cd /path/to/folder
+<span class="pr">$ </span>pi</code></pre>
+        </div>
+
+        <h2><span class="no">03</span>选择模型</h2>
+        <p><strong>模型</strong>生成 Pi 的回复。<strong>提供商</strong>是 Pi 用来访问该模型的服务或账户。在 Pi 中运行 <code>/login</code>，选择一个提供商，然后按提示使用订阅或保存 API 密钥。</p>
+        <div class="code">
+          <div class="cbar"><span class="dots"><i></i><i></i><i></i></span><span class="cfile">text</span></div>
+          <pre><code>/login<span class="cur"></span></code></pre>
+        </div>
+
+        <h2><span class="no">04</span>给 Pi 一个任务</h2>
+        <p>Pi 会展示它执行的每一次文件读取、搜索、命令和编辑。它不会在每次工具调用（tool call）前都请求确认。输入一个符合你工作的任务，例如：</p>
+        <div class="code">
+          <div class="cbar"><span class="dots"><i></i><i></i><i></i></span><span class="cfile">text</span></div>
+          <pre><code>Summarize @meeting-notes.md and save the action items to action-items.md.<span class="cur"></span></code></pre>
+        </div>
+
+        <div class="note">
+          <p class="nt"><span class="tag">CAUTION →</span><b>安全提示</b></p>
+          <p>重要工作请使用版本控制或备份。不受信任或无人值守的工作，请使用容器（container）或其他沙箱（sandbox）。</p>
+        </div>
+
+        <h2><span class="no">05</span>选择如何定制 Pi</h2>
+        <p>从能满足需求的最简单机制开始：</p>
+        <table class="tbl">
+          <tr><th>需求</th><th>起步方式</th></tr>
+          <tr><td>让 Pi 为某个目录保留持久指令</td><td><code>AGENTS.md</code></td></tr>
+          <tr><td>从 <code>/</code> 菜单复用一条提示词</td><td><a href="#">提示词模板</a></td></tr>
+          <tr><td>添加任务专项指令和配套文件</td><td><a href="#">技能</a></td></tr>
+          <tr><td>添加可执行的工具、命令或事件处理器</td><td><a href="#">扩展</a></td></tr>
+          <tr><td>构建自定义终端组件</td><td><a href="#">终端 UI</a></td></tr>
+          <tr><td>接入未受支持的模型服务</td><td><a href="#">自定义提供商</a></td></tr>
+        </table>
+
+        <div class="pager">
+          <a class="pg" href="#"><i>←</i>概览</a>
+          <a class="pg next" href="#">Pi 如何工作<i>→</i></a>
+        </div>
+      </article>
+    </div>
+  </main>
+</div>
+
+<section class="hero">
+  <span class="hx tl">+</span><span class="hx tr">+</span><span class="hx bl">+</span><span class="hx br">+</span>
+  <div class="heroin">
+    <span class="ovl">官方文档中文镜像 · 非官方</span>
+    <h2 class="ht">在终端里，把任务交给 <span>Pi</span></h2>
+    <p class="hs">Pi 是一个可扩展的 AI 智能体（agent），运行在你的终端中。给它一个目标和一个工作目录（working folder），它就能检查文件、运行命令、编辑内容，并完成多步任务。</p>
+    <div class="cta">
+      <a class="btn" href="#">快速上手</a>
+      <a class="btn s" href="#">查看概览</a>
+    </div>
+    <div class="cards">
+      <div class="card"><i>01</i><h3>开始使用 Pi</h3><p>安装 Pi、连接模型，完成你的第一个任务。</p></div>
+      <div class="card"><i>02</i><h3>定制 Pi</h3><p>提示词模板、技能、主题、MCP 与扩展，让 Pi 适应你的工作流。</p></div>
+      <div class="card"><i>03</i><h3>自动化或嵌入</h3><p>打印模式、JSON 事件流、RPC 模式与 TypeScript SDK。</p></div>
+      <div class="card"><i>04</i><h3>查找参考</h3><p>CLI 选项、设置、提供商、按键绑定与环境变量。</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>44</b><span>篇文档全译</span></div>
+      <div class="stat"><b>5</b><span>个导航板块</span></div>
+      <div class="stat"><b>3410</b><span>行扩展指南</span></div>
+      <div class="stat"><b>2026-12</b><span>随上游同步</span></div>
+    </div>
+  </div>
+  <div class="tblock">
+    <span>非官方中文镜像</span>
+    <span>上游 <b>github.com/earendil-works/pi</b></span>
+    <span>快照 <b>8c9aa787</b></span>
+    <span>版权归 Earendil 所有</span>
+  </div>
+</section>
+
+</body>
+</html>
